@@ -1,5 +1,6 @@
 /** Runs every check over a corpus. Tools come in as ports, so the tests can run without Java. */
 import { LANGS } from '#app/lib/lang';
+import { targetOwners, unsolvedReason } from './blind/owners';
 import { checkBlind, type BlindConfig } from './checks/blind';
 import { checkConcepts } from './checks/concepts';
 import { checkFormTables, formItemsNeedingTable } from './checks/forms';
@@ -7,6 +8,7 @@ import { checkLanguageTool, languageTool, languageToolSentences, type LanguageTo
 import { checkMarks } from './checks/marks';
 import { checkMix } from './checks/mix';
 import { checkSentenceRows, checkSentenceWords } from './checks/sentences';
+import { checkTalk } from './checks/talk';
 import { checkTurkishDrill } from './checks/tr-drill';
 import { checkTurkish } from './checks/turkish';
 import { checkScene, checkUnit, courseForms } from './checks/unit-rules';
@@ -33,6 +35,8 @@ interface Skip {
 
 export interface RunResult {
   outcomes: CheckOutcome[];
+  /** The units and scenes whose recorded blind solve holds for them as they are now. */
+  solved: ReadonlySet<string>;
 }
 
 export async function runChecks(corpus: Corpus, tools: Tools): Promise<RunResult> {
@@ -54,7 +58,17 @@ export async function runChecks(corpus: Corpus, tools: Tools): Promise<RunResult
     if (skip === undefined) return { check, status: 'ran', findings: own };
     return { check, status: 'not-run', cause: skip.cause, reason: skip.reason, findings: own };
   });
-  return { outcomes };
+  const solved = new Set(targetOwners(corpus).filter((owner) => unsolvedReason(corpus, owner) === null).map((owner) => owner.id));
+  return { outcomes, solved };
+}
+
+/** Without an endpoint the recorded solves speak. A missing or stale one fails a release, nothing else. */
+function checkRecords(corpus: Corpus, skips: Map<CheckName, Skip>): void {
+  const open = targetOwners(corpus).flatMap((owner) => {
+    const reason = unsolvedReason(corpus, owner);
+    return reason === null ? [] : [`${owner.id}: ${reason}`];
+  });
+  if (open.length > 0) skips.set('blind2', { cause: 'missing-input', reason: `${open.join('; ')}. See "content blind export"` });
 }
 
 function checkCourse(corpus: Corpus, findings: Finding[]): void {
@@ -64,7 +78,9 @@ function checkCourse(corpus: Corpus, findings: Finding[]): void {
     if (isTarget) checkUnit(value, contextFor(file, value.lang), findings);
   }
   for (const { file, value, isTarget } of corpus.scenes) {
-    if (isTarget) checkScene(value, contextFor(file, value.lang), findings);
+    if (!isTarget) continue;
+    checkScene(value, contextFor(file, value.lang), findings);
+    checkTalk(value, collector('schema', file, findings));
   }
 }
 
@@ -116,10 +132,7 @@ function checkProse(corpus: Corpus, items: PlacedItem[], tool: LanguageTool, fin
 }
 
 async function checkSolvers(corpus: Corpus, items: PlacedItem[], blind: Tools['blind'], findings: Finding[], skips: Map<CheckName, Skip>): Promise<void> {
-  if (blind === null) {
-    skips.set('blind2', { cause: 'missing-input', reason: 'not asked for. It costs money, run it with --blind' });
-    return;
-  }
+  if (blind === null) return checkRecords(corpus, skips);
   if ('reason' in blind) {
     skips.set('blind2', { cause: 'missing-tool', reason: blind.reason });
     return;

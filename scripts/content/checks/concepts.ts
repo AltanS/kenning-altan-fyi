@@ -6,6 +6,8 @@ import { collector, type Finding, type Say } from '../report';
 import { wordsOf } from '../items';
 
 const MAX_EXAMPLE_WORDS = 8;
+/** A noun that nobody counts needs none of these. */
+const PLURAL_SLOTS = new Set(['pl', 'dat.pl']);
 const PERSONS = ['1sg', '2sg', '3sg', '1pl', '2pl', '3pl'];
 
 /** A slot prefix that needs all six persons. The names of the persons are the language's own, so they are counted. */
@@ -56,7 +58,9 @@ function checkNeededForms(concept: Concept, lang: Lang, say: Say): void {
   const needed = perPos[concept.pos];
   if (needed === undefined) return;
   const slots = Object.keys(concept.words[lang].forms);
-  const missing = (needed.slots ?? []).filter((slot) => !slots.includes(slot));
+  const isCounted = concept.words[lang].uncountable !== true;
+  const wanted = (needed.slots ?? []).filter((slot) => isCounted || !PLURAL_SLOTS.has(slot) || concept.pos !== 'noun');
+  const missing = wanted.filter((slot) => !slots.includes(slot));
   if (missing.length > 0) say(concept.id, `words.${lang}.forms of this ${concept.pos} lacks: ${missing.join(', ')}`);
   for (const prefix of needed.persons ?? []) {
     const count = slots.filter((slot) => slot.startsWith(`${prefix}.`)).length;

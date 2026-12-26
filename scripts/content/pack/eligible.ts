@@ -30,8 +30,8 @@ function neededChecks(unit: Unit): UnitCheck[] {
 function missingChecks(result: RunResult, loaded: Loaded<Unit>, { allowUnsolved }: EligibleOptions): UnitCheck[] {
   const passed = passedChecks(result, loaded);
   const missing = neededChecks(loaded.value).filter((check) => !passed.includes(check));
-  // The blind solve costs money and is not repeated here: it counts when `check --blind --write` recorded it.
-  return allowUnsolved || loaded.value.checks.includes('blind2') ? missing : [...missing, 'blind2'];
+  // The blind solve is not repeated here: its record counts while it still holds.
+  return allowUnsolved || passed.includes('blind2') ? missing : [...missing, 'blind2'];
 }
 
 export function eligible(corpus: Corpus, result: RunResult, options: EligibleOptions): Eligible {
@@ -45,12 +45,14 @@ export function eligible(corpus: Corpus, result: RunResult, options: EligibleOpt
     if (missing.length > 0) left.push(`unit ${loaded.value.id}: not passed: ${missing.join(', ')}`);
     return missing.length === 0;
   });
-  const units = withRequired(passing.map((loaded) => loaded.value), left);
+  // The pack states what was proved at this build, not what the file claims.
+  const units = withRequired(passing.map((loaded) => Object.assign({}, loaded.value, { checks: passedChecks(result, loaded) })), left);
   const included = new Set(units.map((unit) => unit.id));
 
   const scenes = corpus.scenes.flatMap(({ file, value }) => {
-    if (!failedFiles.has(file) && included.has(value.after)) return [value];
-    left.push(`scene ${value.id}: ${failedFiles.has(file) ? 'it has findings' : `unit ${value.after} is not in the pack`}`);
+    const problem = sceneProblem({ scene: value, hasFindings: failedFiles.has(file), included, isSolved: options.allowUnsolved || result.solved.has(value.id) });
+    if (problem === null) return [value];
+    left.push(`scene ${value.id}: ${problem}`);
     return [];
   });
 
@@ -62,6 +64,12 @@ export function eligible(corpus: Corpus, result: RunResult, options: EligibleOpt
   };
 
   return { units, scenes, concepts: keep(corpus.concepts, 'word list'), sentences: keep(corpus.sentences, 'sentences'), left };
+}
+
+function sceneProblem({ scene, hasFindings, included, isSolved }: { scene: Scene; hasFindings: boolean; included: ReadonlySet<string>; isSolved: boolean }): string | null {
+  if (hasFindings) return 'it has findings';
+  if (!included.has(scene.after)) return `unit ${scene.after} is not in the pack`;
+  return isSolved ? null : 'not passed: blind2';
 }
 
 /** A unit ships only with every unit it requires. */

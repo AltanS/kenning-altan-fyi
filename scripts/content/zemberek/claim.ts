@@ -4,7 +4,6 @@
  * etmek, yatak odası) and lemmas that are already plural (insanlar).
  */
 import { normalise } from '../engine';
-import { wordsOf } from '../items';
 import type { Analysis } from './runner';
 
 /** A form that must be the right one: the lemma, the accepted morpheme strings, and the key. */
@@ -18,7 +17,11 @@ export interface Claim {
   key: string;
 }
 
-const same = (a: string, b: string): boolean => normalise(a, 'tr') === normalise(b, 'tr');
+/** Zemberek writes "ilâç" where the word list writes "ilaç": the circumflex is optional in Turkish. */
+const fold = (word: string): string => normalise(word, 'tr').replaceAll('â', 'a').replaceAll('î', 'i').replaceAll('û', 'u');
+const same = (a: string, b: string): boolean => fold(a) === fold(b);
+/** Not wordsOf: "e-posta" is one word to Zemberek. */
+const spacedWords = (key: string): string[] => key.split(/\s+/u).map((word) => word.replace(/^[^\p{L}]+|[^\p{L}]+$/gu, ''));
 
 /** The word of the lemma that takes the endings, the last one. */
 export function headOfLemma(claim: Claim): string {
@@ -27,12 +30,12 @@ export function headOfLemma(claim: Claim): string {
 
 /** The word of the key that answers it. A key of more words ("geliyor musun") goes on after it. */
 export function formWord(claim: Claim): string {
-  return wordsOf(claim.key)[claim.lemma.split(' ').length - 1] ?? '';
+  return spacedWords(claim.key)[claim.lemma.split(' ').length - 1] ?? '';
 }
 
 function keepsFirstWords(claim: Claim): boolean {
   const first = claim.lemma.split(' ').slice(0, -1);
-  const words = wordsOf(claim.key);
+  const words = spacedWords(claim.key);
   return first.every((word, index) => same(words[index] ?? '', word));
 }
 

@@ -43,17 +43,28 @@ function applies(check: CheckName, unit: Unit): boolean {
 
 export function passedChecks(result: RunResult, unit: Loaded<Unit>): UnitCheck[] {
   const passed: UnitCheck[] = result.outcomes
-    .filter((outcome) => isProved(outcome, unit.value) && applies(outcome.check, unit.value))
+    .filter((outcome) => outcome.check !== 'blind2' && isProved(outcome, unit.value) && applies(outcome.check, unit.value))
     .filter((outcome) => outcome.findings.every((finding) => finding.file !== unit.file))
     .map((outcome) => outcome.check);
+  // Only a record that still holds counts, whatever the file claims and whatever else ran.
+  if (result.solved.has(unit.value.id)) passed.push('blind2');
   return unit.value.checks.includes('human') ? [...passed, 'human'] : passed;
 }
 
 /** Only the `checks` list changes, the author's formatting stays. */
+function writeCheckList(file: string, checks: readonly UnitCheck[]): void {
+  const list = checks.map((check) => `"${check}"`).join(', ');
+  writeFileSync(file, readFileSync(file, 'utf8').replace(/"checks":\s*\[[^\]]*\]/u, `"checks": [${list}]`));
+}
+
 export function writeChecks(result: RunResult, corpus: Corpus): void {
-  for (const unit of corpus.units.filter((loaded) => loaded.isTarget)) {
-    const text = readFileSync(unit.file, 'utf8');
-    const list = passedChecks(result, unit).map((check) => `"${check}"`).join(', ');
-    writeFileSync(unit.file, text.replace(/"checks":\s*\[[^\]]*\]/u, `"checks": [${list}]`));
+  for (const unit of corpus.units.filter((loaded) => loaded.isTarget)) writeCheckList(unit.file, passedChecks(result, unit));
+}
+
+/** After a blind solve: 'blind2' is in the list of exactly the units whose record holds. */
+export function markSolved(corpus: Corpus, solved: ReadonlySet<string>): void {
+  for (const { file, value } of corpus.units.filter((loaded) => loaded.isTarget)) {
+    const others = value.checks.filter((check) => check !== 'blind2');
+    writeCheckList(file, solved.has(value.id) ? [...others, 'blind2'] : others);
   }
 }
