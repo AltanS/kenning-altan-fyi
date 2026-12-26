@@ -152,9 +152,9 @@
    }
   },
   "tr.a1.12.22": {
-   "hash": "13d1d9430370d690",
+   "hash": "1e9548909d2028d5",
    "solvers": {
-    "claude/opus-5-6": [],
+    "claude/sonnet-5-6": [],
     "google/gemma-4-e4b": []
    }
   },
