@@ -1,294 +1,296 @@
 {
- "feature": "more-examples",
- "target": "de",
- "seen": false,
- "source": "Items with \"tuned\" come from the prompt spike (more.mjs, gate.mjs). The others were written by hand for this run.",
- "items": [
-  {
-   "id": "mx-de-01",
-   "phrase": "sich freuen auf",
-   "meaning": {
-    "en": "to look forward to",
-    "es": "tener muchas ganas de"
-   },
-   "pattern": "freu",
-   "own": "Ich freue mich auf das Wochenende.",
-   "tuned": true
-  },
-  {
-   "id": "mx-de-02",
-   "phrase": "helfen",
-   "meaning": {
-    "en": "to help",
-    "es": "ayudar"
-   },
-   "pattern": "h[eiaäü]lf|geholfen",
-   "own": "Kannst du mir bitte helfen?",
-   "tuned": true
-  },
-  {
-   "id": "mx-de-03",
-   "phrase": "zu Hause bleiben",
-   "meaning": {
-    "en": "to stay at home",
-    "es": "quedarse en casa"
-   },
-   "pattern": "zu\\s?Hause",
-   "own": "Weil es regnet, bleiben wir zu Hause.",
-   "tuned": true
-  },
-  {
-   "id": "mx-de-04",
-   "phrase": "Hunger haben",
-   "meaning": {
-    "en": "to be hungry",
-    "es": "tener hambre"
-   },
-   "pattern": "Hunger",
-   "own": "Ich habe keinen Hunger.",
-   "tuned": true
-  },
-  {
-   "id": "mx-de-05",
-   "phrase": "aufstehen",
-   "meaning": {
-    "en": "to get up",
-    "es": "levantarse"
-   },
-   "pattern": "aufste[h]|aufgestanden|aufzustehen|aufstand|(?<!\\p{L})(steh|stand|stünd)\\p{L}*(?!\\p{L}).*(?<!\\p{L})auf(?!\\p{L})",
-   "own": "Er steht jeden Morgen um sechs Uhr auf.",
-   "tuned": true
-  },
-  {
-   "id": "mx-de-06",
-   "phrase": "hätte gern",
-   "meaning": {
-    "en": "would like",
-    "es": "quisiera"
-   },
-   "pattern": "(hätte\\p{L}*.*(?<!\\p{L})gerne?(?!\\p{L}))|((?<!\\p{L})gerne?(?!\\p{L}).*hätte)",
-   "own": "Ich hätte gern einen Kaffee.",
-   "tuned": true
-  },
-  {
-   "id": "mx-de-07",
-   "phrase": "warten auf",
-   "meaning": {
-    "en": "to wait for",
-    "es": "esperar"
-   },
-   "pattern": "wart|gewartet",
-   "tuned": true
-  },
-  {
-   "id": "mx-de-08",
-   "phrase": "Lust haben auf",
-   "meaning": {
-    "en": "to feel like",
-    "es": "tener ganas de"
-   },
-   "pattern": "Lust",
-   "tuned": true
-  },
-  {
-   "id": "mx-de-09",
-   "phrase": "gefallen",
-   "meaning": {
-    "en": "to please, to like",
-    "es": "gustar"
-   },
-   "pattern": "gef[aäi]ll|gefiel",
-   "tuned": true
-  },
-  {
-   "id": "mx-de-10",
-   "phrase": "Geburtstag haben",
-   "meaning": {
-    "en": "to have one's birthday",
-    "es": "cumplir años"
-   },
-   "pattern": "Geburtstag",
-   "tuned": true
-  },
-  {
-   "id": "mx-de-11",
-   "phrase": "Angst haben vor",
-   "meaning": {
-    "en": "to be afraid of",
-    "es": "tener miedo de"
-   },
-   "pattern": "Angst"
-  },
-  {
-   "id": "mx-de-12",
-   "phrase": "einkaufen gehen",
-   "meaning": {
-    "en": "to go shopping",
-    "es": "ir de compras"
-   },
-   "pattern": "einkauf|eingekauft|einzukaufen|(?<!\\p{L})(kauf)\\p{L}*.*(?<!\\p{L})ein(?!\\p{L})"
-  },
-  {
-   "id": "mx-de-13",
-   "phrase": "anrufen",
-   "meaning": {
-    "en": "to call on the phone",
-    "es": "llamar por teléfono"
-   },
-   "pattern": "anruf|angerufen|anzurufen|anrief|(?<!\\p{L})(ruf|rief)\\p{L}*.*(?<!\\p{L})an(?!\\p{L})"
-  },
-  {
-   "id": "mx-de-14",
-   "phrase": "spazieren gehen",
-   "meaning": {
-    "en": "to go for a walk",
-    "es": "dar un paseo"
-   },
-   "pattern": "spazier"
-  },
-  {
-   "id": "mx-de-15",
-   "phrase": "Zeit haben",
-   "meaning": {
-    "en": "to have time",
-    "es": "tener tiempo"
-   },
-   "pattern": "Zeit"
-  },
-  {
-   "id": "mx-de-16",
-   "phrase": "am Wochenende",
-   "meaning": {
-    "en": "at the weekend",
-    "es": "el fin de semana"
-   },
-   "pattern": "am Wochenende"
-  },
-  {
-   "id": "mx-de-17",
-   "phrase": "Rad fahren",
-   "meaning": {
-    "en": "to ride a bike",
-    "es": "montar en bicicleta"
-   },
-   "pattern": "(Rad|Fahrrad).*(f[aäu]hr|gefahren)|(f[aäu]hr).*(Rad|Fahrrad)"
-  },
-  {
-   "id": "mx-de-18",
-   "phrase": "schon lange",
-   "meaning": {
-    "en": "for a long time",
-    "es": "desde hace mucho"
-   },
-   "pattern": "schon lange"
-  },
-  {
-   "id": "mx-de-19",
-   "phrase": "Bescheid sagen",
-   "meaning": {
-    "en": "to let somebody know",
-    "es": "avisar"
-   },
-   "pattern": "Bescheid"
-  },
-  {
-   "id": "mx-de-20",
-   "phrase": "müde sein",
-   "meaning": {
-    "en": "to be tired",
-    "es": "estar cansado"
-   },
-   "pattern": "müde"
-  },
-  {
-   "id": "mx-de-21",
-   "phrase": "sich erinnern an",
-   "meaning": {
-    "en": "to remember",
-    "es": "acordarse de"
-   },
-   "pattern": "erinner"
-  },
-  {
-   "id": "mx-de-22",
-   "phrase": "Spaß machen",
-   "meaning": {
-    "en": "to be fun",
-    "es": "ser divertido"
-   },
-   "pattern": "Spaß"
-  },
-  {
-   "id": "mx-de-23",
-   "phrase": "vergessen",
-   "meaning": {
-    "en": "to forget",
-    "es": "olvidar"
-   },
-   "pattern": "vergess|vergiss|vergisst|vergaß|vergäß"
-  },
-  {
-   "id": "mx-de-24",
-   "phrase": "einladen",
-   "meaning": {
-    "en": "to invite",
-    "es": "invitar"
-   },
-   "pattern": "einlad|einlud|eingeladen|einzuladen|(?<!\\p{L})(lade|lädst|lädt|laden|ladet|lud)\\p{L}*.*(?<!\\p{L})ein(?!\\p{L})"
-  },
-  {
-   "id": "mx-de-25",
-   "phrase": "zum Arzt gehen",
-   "meaning": {
-    "en": "to see a doctor",
-    "es": "ir al médico"
-   },
-   "pattern": "(zum Arzt|zur Ärztin)"
-  },
-  {
-   "id": "mx-de-26",
-   "phrase": "Lieblingsessen",
-   "meaning": {
-    "en": "favourite food",
-    "es": "comida favorita"
-   },
-   "pattern": "Lieblingsessen"
-  },
-  {
-   "id": "mx-de-27",
-   "phrase": "nach Hause kommen",
-   "meaning": {
-    "en": "to come home",
-    "es": "volver a casa"
-   },
-   "pattern": "nach Hause"
-  },
-  {
-   "id": "mx-de-28",
-   "phrase": "ein bisschen",
-   "meaning": {
-    "en": "a little",
-    "es": "un poco"
-   },
-   "pattern": "ein bisschen"
-  },
-  {
-   "id": "mx-de-29",
-   "phrase": "Glück haben",
-   "meaning": {
-    "en": "to be lucky",
-    "es": "tener suerte"
-   },
-   "pattern": "Glück"
-  },
-  {
-   "id": "mx-de-30",
-   "phrase": "fertig sein",
-   "meaning": {
-    "en": "to be finished",
-    "es": "haber terminado"
-   },
-   "pattern": "fertig"
-  }
- ]
+  "feature": "more-examples",
+  "target": "de",
+  "seen": false,
+  "source": "Written by hand for the second run. The phrases of the first run are left out, because the prompt was changed after it.",
+  "items": [
+    {
+      "id": "mx2-de-01",
+      "phrase": "frühstücken",
+      "meaning": {
+        "en": "to have breakfast"
+      },
+      "pattern": "frühstück"
+    },
+    {
+      "id": "mx2-de-02",
+      "phrase": "aufräumen",
+      "meaning": {
+        "en": "to tidy up"
+      },
+      "pattern": "aufräum|aufgeräumt|aufzuräumen|(?<!\\p{L})(räum\\p{L}*)(?!\\p{L}).*(?<!\\p{L})(auf)(?!\\p{L})"
+    },
+    {
+      "id": "mx2-de-03",
+      "phrase": "einschlafen",
+      "meaning": {
+        "en": "to fall asleep"
+      },
+      "pattern": "einschl[aäi]|eingeschlafen|einzuschlafen|(?<!\\p{L})(schl[aäi]\\p{L}*)(?!\\p{L}).*(?<!\\p{L})(ein)(?!\\p{L})"
+    },
+    {
+      "id": "mx2-de-04",
+      "phrase": "aufwachen",
+      "meaning": {
+        "en": "to wake up"
+      },
+      "pattern": "aufwach|aufgewacht|aufzuwachen|(?<!\\p{L})(wach\\p{L}*)(?!\\p{L}).*(?<!\\p{L})(auf)(?!\\p{L})"
+    },
+    {
+      "id": "mx2-de-05",
+      "phrase": "umziehen",
+      "meaning": {
+        "en": "to move to another flat"
+      },
+      "pattern": "umzieh|umgezogen|umzuziehen|(?<!\\p{L})(zieh\\p{L}*|zog\\p{L}*)(?!\\p{L}).*(?<!\\p{L})(um)(?!\\p{L})"
+    },
+    {
+      "id": "mx2-de-06",
+      "phrase": "sich kümmern um",
+      "meaning": {
+        "en": "to look after"
+      },
+      "pattern": "kümmer"
+    },
+    {
+      "id": "mx2-de-07",
+      "phrase": "denken an",
+      "meaning": {
+        "en": "to think of"
+      },
+      "pattern": "(denk|dacht|gedacht)"
+    },
+    {
+      "id": "mx2-de-08",
+      "phrase": "sprechen über",
+      "meaning": {
+        "en": "to talk about"
+      },
+      "pattern": "(sprech|sprich|sprach|gesprochen).*über|über.*(sprech|sprich|sprach|gesprochen)"
+    },
+    {
+      "id": "mx2-de-09",
+      "phrase": "träumen von",
+      "meaning": {
+        "en": "to dream of"
+      },
+      "pattern": "träum"
+    },
+    {
+      "id": "mx2-de-10",
+      "phrase": "gehören",
+      "meaning": {
+        "en": "to belong to"
+      },
+      "pattern": "gehör"
+    },
+    {
+      "id": "mx2-de-11",
+      "phrase": "brauchen",
+      "meaning": {
+        "en": "to need"
+      },
+      "pattern": "brauch"
+    },
+    {
+      "id": "mx2-de-12",
+      "phrase": "schmecken",
+      "meaning": {
+        "en": "to taste"
+      },
+      "pattern": "schmeck"
+    },
+    {
+      "id": "mx2-de-13",
+      "phrase": "wehtun",
+      "meaning": {
+        "en": "to hurt"
+      },
+      "pattern": "weh"
+    },
+    {
+      "id": "mx2-de-14",
+      "phrase": "Durst haben",
+      "meaning": {
+        "en": "to be thirsty"
+      },
+      "pattern": "Durst"
+    },
+    {
+      "id": "mx2-de-15",
+      "phrase": "recht haben",
+      "meaning": {
+        "en": "to be right"
+      },
+      "pattern": "(?<!\\p{L})(recht)(?!\\p{L})"
+    },
+    {
+      "id": "mx2-de-16",
+      "phrase": "Fieber haben",
+      "meaning": {
+        "en": "to have a fever"
+      },
+      "pattern": "Fieber"
+    },
+    {
+      "id": "mx2-de-17",
+      "phrase": "es eilig haben",
+      "meaning": {
+        "en": "to be in a hurry"
+      },
+      "pattern": "eilig"
+    },
+    {
+      "id": "mx2-de-18",
+      "phrase": "neben",
+      "meaning": {
+        "en": "next to"
+      },
+      "pattern": "(?<!\\p{L})(neben)(?!\\p{L})"
+    },
+    {
+      "id": "mx2-de-19",
+      "phrase": "zu teuer",
+      "meaning": {
+        "en": "too expensive"
+      },
+      "pattern": "zu teuer"
+    },
+    {
+      "id": "mx2-de-20",
+      "phrase": "nicht genug",
+      "meaning": {
+        "en": "not enough"
+      },
+      "pattern": "(nicht|kein\\p{L}*).*genug"
+    },
+    {
+      "id": "mx2-de-21",
+      "phrase": "jeden Morgen",
+      "meaning": {
+        "en": "every morning"
+      },
+      "pattern": "jeden Morgen"
+    },
+    {
+      "id": "mx2-de-22",
+      "phrase": "einmal in der Woche",
+      "meaning": {
+        "en": "once a week"
+      },
+      "pattern": "einmal in der Woche"
+    },
+    {
+      "id": "mx2-de-23",
+      "phrase": "seit gestern",
+      "meaning": {
+        "en": "since yesterday"
+      },
+      "pattern": "seit gestern"
+    },
+    {
+      "id": "mx2-de-24",
+      "phrase": "zu Fuß gehen",
+      "meaning": {
+        "en": "to walk"
+      },
+      "pattern": "zu Fuß"
+    },
+    {
+      "id": "mx2-de-25",
+      "phrase": "mit dem Zug fahren",
+      "meaning": {
+        "en": "to go by train"
+      },
+      "pattern": "mit dem Zug"
+    },
+    {
+      "id": "mx2-de-26",
+      "phrase": "einen Termin haben",
+      "meaning": {
+        "en": "to have an appointment"
+      },
+      "pattern": "Termin"
+    },
+    {
+      "id": "mx2-de-27",
+      "phrase": "eine Pause machen",
+      "meaning": {
+        "en": "to take a break"
+      },
+      "pattern": "Pause"
+    },
+    {
+      "id": "mx2-de-28",
+      "phrase": "sich treffen mit",
+      "meaning": {
+        "en": "to meet somebody"
+      },
+      "pattern": "(treff|triff|traf|getroffen)"
+    },
+    {
+      "id": "mx2-de-29",
+      "phrase": "mitbringen",
+      "meaning": {
+        "en": "to bring along"
+      },
+      "pattern": "mitbring|mitgebracht|mitzubringen|(?<!\\p{L})(bring\\p{L}*|brach\\p{L}*)(?!\\p{L}).*(?<!\\p{L})(mit)(?!\\p{L})"
+    },
+    {
+      "id": "mx2-de-30",
+      "phrase": "abholen",
+      "meaning": {
+        "en": "to pick up"
+      },
+      "pattern": "abhol|abgeholt|abzuholen|(?<!\\p{L})(hol\\p{L}*)(?!\\p{L}).*(?<!\\p{L})(ab)(?!\\p{L})"
+    },
+    {
+      "id": "mx2-de-31",
+      "phrase": "ausleihen",
+      "meaning": {
+        "en": "to borrow"
+      },
+      "pattern": "ausleih|ausgeliehen|auszuleihen|(?<!\\p{L})(leih\\p{L}*|lieh\\p{L}*)(?!\\p{L}).*(?<!\\p{L})(aus)(?!\\p{L})"
+    },
+    {
+      "id": "mx2-de-32",
+      "phrase": "verlieren",
+      "meaning": {
+        "en": "to lose"
+      },
+      "pattern": "verl(ier|or)"
+    },
+    {
+      "id": "mx2-de-33",
+      "phrase": "sich beeilen",
+      "meaning": {
+        "en": "to hurry up"
+      },
+      "pattern": "beeil"
+    },
+    {
+      "id": "mx2-de-34",
+      "phrase": "kennenlernen",
+      "meaning": {
+        "en": "to get to know"
+      },
+      "pattern": "(kennen.?(ge)?lern|kennen.*lern|lern.*kennen)"
+    },
+    {
+      "id": "mx2-de-35",
+      "phrase": "zufrieden sein mit",
+      "meaning": {
+        "en": "to be happy with"
+      },
+      "pattern": "zufrieden"
+    },
+    {
+      "id": "mx2-de-36",
+      "phrase": "sich verlaufen",
+      "meaning": {
+        "en": "to get lost"
+      },
+      "pattern": "verl[aäi]\\p{L}*f"
+    }
+  ]
 }

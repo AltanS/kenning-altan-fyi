@@ -22,13 +22,11 @@ export interface TalkOfferProps {
 
 export function TalkOffer({ scene, unread, onStart, onWritten }: TalkOfferProps) {
   const { t } = useTranslation('explain');
-  const reader = useReaderLang();
   const name = scene.partner.name;
   return (
-    <section>
+    <section className="mt-6">
       <h2 className="font-display text-lg font-semibold tracking-tight">{t('talkTitle', { name })}</h2>
-      <p className="mt-1">{scene.setting[reader]}</p>
-      <p className="mt-2 text-sm text-muted-foreground">{t('talkBody', { name })}</p>
+      <p className="mt-1 text-sm text-muted-foreground">{t('talkBody', { name })}</p>
       <div className="mt-3">
         <MarkedModel unread={unread} />
       </div>
@@ -42,16 +40,12 @@ export function TalkOffer({ scene, unread, onStart, onWritten }: TalkOfferProps)
   );
 }
 
-export function TalkGoal({ scene, unread }: { scene: Scene; unread: boolean }) {
+/** The page above already shows the title and the setting of the scene. */
+export function TalkNotice({ unread }: { unread: boolean }) {
   const { t } = useTranslation('talk');
-  const reader = useReaderLang();
   return (
-    <div>
-      <p className="text-xs text-muted-foreground">{t('goal')}</p>
-      <p className="text-lg">{scene.setting[reader]}</p>
-      <div className="mt-2">
-        <MarkedModel unread={unread} />
-      </div>
+    <div className="mt-5">
+      <MarkedModel unread={unread} />
       <p className="mt-1 text-xs text-muted-foreground">{t('mark')}</p>
     </div>
   );
@@ -82,7 +76,7 @@ export function GoalPhrases({ scene, used, onUse }: GoalPhrasesProps) {
                 <span lang={scene.lang} className="block font-mono">
                   {goal.model}
                 </span>
-                {isUsed && <span className="sr-only">{t('phraseUsed')}</span>}
+                {isUsed && <span className="sr-only">{t('said')}</span>}
               </span>
               <QuietButton onClick={() => onUse(goal.model)}>{t('useLine')}</QuietButton>
             </li>

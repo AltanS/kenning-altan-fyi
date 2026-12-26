@@ -36,6 +36,7 @@ describe('what a line of the learner settles', () => {
 
   it('orders nothing with a question for the price', () => {
     assert.equal(heard(bakery, 'Was kosten zwei Brötchen?').settled.size, 0);
+    assert.equal(heard(bakery, 'Sind zwei Brötchen genug?').settled.size, 0);
     assert.deepEqual(settledIds(heard(bakery, 'Kann ich zwei Brötchen haben?'), 'order'), ['rolls']);
   });
 

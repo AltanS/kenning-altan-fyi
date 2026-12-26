@@ -3,8 +3,16 @@
  * has no say in it. All pure: each step gives a new state.
  */
 import type { TalkLine } from '#app/lib/ai/contracts';
+import {
+  namedAnswer,
+  openAnswer,
+  pointedAnswer,
+  refusedAnswer,
+  takenAnswers,
+  type Said,
+} from '#app/lib/ai/features/talk/loose-answer';
 import { isMeant } from '#app/lib/ai/features/talk/meant';
-import { asksForSomething, hasNegation, isQuestion, sentencesOf, tellingWords } from '#app/lib/ai/features/talk/words';
+import { asksForSomething, asksHowItIs, sentencesOf } from '#app/lib/ai/features/talk/words';
 import type { Lang } from '#app/lib/lang';
 import { phraseOccurs } from '#app/lib/tutor/check/phrase';
 import type { SceneTalk, TalkAnswer, TalkMatter } from '#app/lib/tutor/types';
@@ -27,12 +35,6 @@ export interface TalkState {
 
 export const EMPTY_STATE: TalkState = { lines: [], settled: new Map(), news: 0, asked: new Map() };
 
-interface Said {
-  matter: TalkMatter;
-  text: string;
-  lang: Lang;
-}
-
 /** "Ich möchte nicht mit Karte bezahlen" settles nothing, unless the author wrote the phrase with its "nicht". */
 function answersIn({ matter, text, lang }: Said): TalkAnswer[] {
   const given = matter.answers.filter((answer) => answer.phrases.some((phrase) => isMeant({ phrase, text, lang })));
@@ -42,39 +44,28 @@ function answersIn({ matter, text, lang }: Said): TalkAnswer[] {
 
 /** Sentence by sentence. The whole line counts only for a phrase that runs over a full stop: "Ja. Ich nehme eins." */
 function answersOf(said: Said): TalkAnswer[] {
-  // "Was kostet ein Tee?" orders no tea. "Kann ich einen Tee haben?" does.
-  const sentences = sentencesOf(said.text, said.lang).filter((text) => !asksForSomething(text, said.lang));
+  // "Was kostet ein Tee?" and "Ist das mit Milch?" order nothing. "Kann ich einen Tee haben?" does.
+  const sentences = sentencesOf(said.text, said.lang).filter(
+    (text) => !asksForSomething(text, said.lang) && !asksHowItIs(text, said.lang),
+  );
   const bySentence = sentences.flatMap((text) => answersIn({ ...said, text }));
   const all = bySentence.length > 0 ? bySentence : answersIn({ ...said, text: sentences.join(' ') });
   // Who corrects himself means the last one.
   return said.matter.many ? all : all.slice(-1);
 }
 
-/**
- * The one answer that a line names in other words than the author's: "Der Bus ist besser" for "Ich nehme den Bus". It
- * needs a word that no other answer of the matter has, so a matter with a single answer gives none.
- */
-export function namedAnswer({ matter, text, lang }: Said): TalkAnswer | null {
-  if (matter.many || matter.answers.length < 2) return null;
-  const told = sentencesOf(text, lang).filter(
-    (sentence) => !isQuestion(sentence, lang) && !hasNegation(sentence, lang),
-  );
-  const said = tellingWords(told.join(' '), lang);
-  const words = matter.answers.map((answer) => tellingWords(answer.phrases.join(' '), lang));
-  const named = matter.answers.filter((_answer, index) =>
-    [...words[index]].some((word) => said.has(word) && !words.some((other, at) => at !== index && other.has(word))),
-  );
-  return named.length === 1 ? named[0] : null;
-}
-
 /** Only right after the question for it, because "Ins Kino? Gern!" names no meeting place. */
 function answerToQuestion(card: TalkCard, state: TalkState, said: Said): TalkAnswer[] {
   const last = state.lines[state.lines.length - 1];
   if (last?.who !== 'partner') return [];
-  const asked = sentencesOf(last.text, card.lang).flatMap((sentence) => askedIn(card, sentence));
-  if (!asked.some((matter) => matter.id === said.matter.id)) return [];
-  const named = namedAnswer(said);
-  return named === null ? [] : [named];
+  const questions = sentencesOf(last.text, card.lang).filter((sentence) =>
+    askedIn(card, sentence).some((matter) => matter.id === said.matter.id),
+  );
+  if (questions.length === 0) return [];
+  // "Möchten Sie den Käse probieren?" wants a yes, and "Ein Kilo reicht" is none.
+  const isOpen = questions.some((question) => asksForSomething(question, card.lang));
+  const answer = namedAnswer(said) ?? (isOpen ? openAnswer(said) : null);
+  return answer === null ? [] : [answer];
 }
 
 /** What a line of the learner did. */
@@ -84,15 +75,33 @@ export interface Heard {
   fresh: TalkAnswer[];
 }
 
+/** What a line settles, matter by matter. The author's own phrases come first, then the looser readings. */
+function givenIn(card: TalkCard, state: TalkState, text: string): Map<TalkMatter, TalkAnswer[]> {
+  const { lang, matters } = card;
+  const given = new Map(
+    matters.map((matter) => {
+      const said = { matter, text, lang };
+      const written = answersOf(said);
+      if (written.length > 0) return [matter, written];
+      const answered = answerToQuestion(card, state, said);
+      if (answered.length > 0) return [matter, answered];
+      const refused = refusedAnswer(said);
+      return [matter, refused === null ? takenAnswers(said) : [refused]];
+    }),
+  );
+  if ([...given.values()].some((answers) => answers.length > 0)) return given;
+  // Before "I take it" stands the learner's own line, and the partner's answer to it.
+  const before = [learnerLines(state).at(-1), partnerLines(state).at(-1)].filter((line) => line !== undefined);
+  const pointed = pointedAnswer({ matters, text, before, lang });
+  return pointed === null ? given : new Map([[pointed.matter, [pointed.answer]]]);
+}
+
 /** The state after a line of the learner. */
 export function hear(card: TalkCard, state: TalkState, text: string): Heard {
   const settled = new Map(state.settled);
   const fresh: TalkAnswer[] = [];
-  for (const matter of card.matters) {
+  for (const [matter, given] of givenIn(card, state, text)) {
     const known = settled.get(matter.id) ?? [];
-    const said = { matter, text, lang: card.lang };
-    const written = answersOf(said);
-    const given = written.length > 0 ? written : answerToQuestion(card, state, said);
     const found = new Map(given.map((answer) => [answer.id, answer]));
     for (const answer of known) found.delete(answer.id);
     if (found.size === 0) continue;

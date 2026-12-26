@@ -11,7 +11,7 @@ import type { Scene } from '#app/lib/tutor/types';
 import { useAbortable } from './hooks';
 import { QuietButton } from './quiet-button';
 import { INITIAL_TALK, talkReducer, type TalkProblem } from './talk-state';
-import { GoalPhrases, Script, TalkEnd, TalkGoal, TalkOffer } from './talk-views';
+import { GoalPhrases, Script, TalkEnd, TalkNotice, TalkOffer } from './talk-views';
 
 const MAX_LINE = 300;
 
@@ -114,7 +114,7 @@ export function TalkRun({ scene, session, startsAtOnce, onAgain, children }: Tal
   if (state.phase === 'preparing') {
     return (
       <div>
-        <TalkGoal scene={scene} unread={session.unread} />
+        <TalkNotice unread={session.unread} />
         {state.problem === null && (
           <output className="block mt-4 text-sm text-muted-foreground">{t('explain:talkLoading')}</output>
         )}
@@ -131,7 +131,7 @@ export function TalkRun({ scene, session, startsAtOnce, onAgain, children }: Tal
   };
   return (
     <div className="space-y-5">
-      <TalkGoal scene={scene} unread={session.unread} />
+      <TalkNotice unread={session.unread} />
       <GoalPhrases scene={scene} used={state.used} onUse={useLine} />
       <Script scene={scene} entries={state.entries} isWaiting={state.isWaiting} />
       {state.problem !== null && <Problem problem={state.problem} onRetry={retry} />}

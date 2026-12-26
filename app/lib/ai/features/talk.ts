@@ -5,7 +5,7 @@
 import type { LanguageModel } from '#app/lib/ai/contracts';
 import { generateText, openModel, type FeatureDeps } from '#app/lib/ai/features/feature';
 import { checkLine } from '#app/lib/ai/features/talk/check-line';
-import { fallbackLine, isRemark, linesThatFit } from '#app/lib/ai/features/talk/card-lines';
+import { fallbackLine, freshSayings, isRemark, isTold, linesThatFit } from '#app/lib/ai/features/talk/card-lines';
 import { intercept } from '#app/lib/ai/features/talk/intercept';
 import { isMeant } from '#app/lib/ai/features/talk/meant';
 import { messagesOf, systemText, TALK_LIMITS } from '#app/lib/ai/features/talk/prompt';
@@ -72,12 +72,14 @@ async function modelLine(opts: {
 }): Promise<Answer | null> {
   const { model, scene, card, moment, signal } = opts;
   const system = systemText(card, scene.partner.address);
-  const remark = isRemark(card, moment);
-  const lines = remark ? [] : linesThatFit(card, moment);
+  const told = isTold(card, moment) ? 'told' : null;
+  const react = isRemark(card, moment) ? 'remark' : told;
+  const lines = react === 'remark' ? [] : linesThatFit(card, moment);
+  const sayings = freshSayings(moment, card);
   const settled = settledAnswers(moment.state).map((answer) => answer.note);
   let refused: string | null = null;
   for (const temperature of [TALK_LIMITS.temperature, TALK_LIMITS.againTemperature]) {
-    const messages = messagesOf({ card, state: moment.state, hints: { settled, lines, isRemark: remark, refused } });
+    const messages = messagesOf({ card, state: moment.state, hints: { settled, sayings, lines, react, refused } });
     const answer = await generateText(model, {
       system,
       messages,

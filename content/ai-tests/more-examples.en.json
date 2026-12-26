@@ -1,294 +1,296 @@
 {
- "feature": "more-examples",
- "target": "en",
- "seen": false,
- "source": "Items with \"tuned\" come from the prompt spike (more.mjs, gate.mjs). The others were written by hand for this run.",
- "items": [
-  {
-   "id": "mx-en-01",
-   "phrase": "live",
-   "meaning": {
-    "de": "wohnen",
-    "es": "vivir"
-   },
-   "pattern": "liv",
-   "own": "I have lived here for five years.",
-   "tuned": true
-  },
-  {
-   "id": "mx-en-02",
-   "phrase": "doesn't like",
-   "meaning": {
-    "de": "nicht mögen",
-    "es": "no gustar"
-   },
-   "pattern": "(doesn[’']t|does not) like",
-   "own": "She doesn't like coffee.",
-   "tuned": true
-  },
-  {
-   "id": "mx-en-03",
-   "phrase": "watch TV",
-   "meaning": {
-    "de": "fernsehen",
-    "es": "ver la televisión"
-   },
-   "pattern": "(?<!\\p{L})watch(es|ed|ing)?(?!\\p{L}).*(TV|television)",
-   "own": "We were watching TV when the phone rang.",
-   "tuned": true
-  },
-  {
-   "id": "mx-en-04",
-   "phrase": "stay at home",
-   "meaning": {
-    "de": "zu Hause bleiben",
-    "es": "quedarse en casa"
-   },
-   "pattern": "(?<!\\p{L})stay(s|ed|ing)?(?!\\p{L}).*home",
-   "own": "If it rains, we will stay at home.",
-   "tuned": true
-  },
-  {
-   "id": "mx-en-05",
-   "phrase": "give up",
-   "meaning": {
-    "de": "aufhören mit",
-    "es": "dejar de"
-   },
-   "pattern": "(?<!\\p{L})(give[sn]?|gave|giving)(?!\\p{L}).*(?<!\\p{L})up(?!\\p{L})",
-   "own": "He gave up smoking last year.",
-   "tuned": true
-  },
-  {
-   "id": "mx-en-06",
-   "phrase": "too many",
-   "meaning": {
-    "de": "zu viele",
-    "es": "demasiados"
-   },
-   "pattern": "too many",
-   "own": "There are too many people in this room.",
-   "tuned": true
-  },
-  {
-   "id": "mx-en-07",
-   "phrase": "be used to",
-   "meaning": {
-    "de": "gewohnt sein",
-    "es": "estar acostumbrado a"
-   },
-   "pattern": "used to",
-   "own": "I'm used to getting up early.",
-   "tuned": true
-  },
-  {
-   "id": "mx-en-08",
-   "phrase": "could you tell me",
-   "meaning": {
-    "de": "könnten Sie mir sagen",
-    "es": "podría decirme"
-   },
-   "pattern": "could you tell me",
-   "own": "Could you tell me where the station is?",
-   "tuned": true
-  },
-  {
-   "id": "mx-en-09",
-   "phrase": "look for",
-   "meaning": {
-    "de": "suchen",
-    "es": "buscar"
-   },
-   "pattern": "(?<!\\p{L})look(s|ed|ing)? for(?!\\p{L})"
-  },
-  {
-   "id": "mx-en-10",
-   "phrase": "get up",
-   "meaning": {
-    "de": "aufstehen",
-    "es": "levantarse"
-   },
-   "pattern": "(?<!\\p{L})(get|gets|got|getting|gotten) up(?!\\p{L})"
-  },
-  {
-   "id": "mx-en-11",
-   "phrase": "be afraid of",
-   "meaning": {
-    "de": "Angst haben vor",
-    "es": "tener miedo de"
-   },
-   "pattern": "afraid of"
-  },
-  {
-   "id": "mx-en-12",
-   "phrase": "have to",
-   "meaning": {
-    "de": "müssen",
-    "es": "tener que"
-   },
-   "pattern": "(?<!\\p{L})(have|has|had|having) to(?!\\p{L})"
-  },
-  {
-   "id": "mx-en-13",
-   "phrase": "at the weekend",
-   "meaning": {
-    "de": "am Wochenende",
-    "es": "el fin de semana"
-   },
-   "pattern": "(at|on) the weekend"
-  },
-  {
-   "id": "mx-en-14",
-   "phrase": "for two years",
-   "meaning": {
-    "de": "seit zwei Jahren",
-    "es": "desde hace dos años"
-   },
-   "pattern": "for two years"
-  },
-  {
-   "id": "mx-en-15",
-   "phrase": "would like",
-   "meaning": {
-    "de": "hätte gern",
-    "es": "quisiera"
-   },
-   "pattern": "(would|['’]d) like"
-  },
-  {
-   "id": "mx-en-16",
-   "phrase": "listen to",
-   "meaning": {
-    "de": "zuhören",
-    "es": "escuchar"
-   },
-   "pattern": "(?<!\\p{L})listen(s|ed|ing)? to(?!\\p{L})"
-  },
-  {
-   "id": "mx-en-17",
-   "phrase": "wait for",
-   "meaning": {
-    "de": "warten auf",
-    "es": "esperar"
-   },
-   "pattern": "(?<!\\p{L})wait(s|ed|ing)? for(?!\\p{L})"
-  },
-  {
-   "id": "mx-en-18",
-   "phrase": "be interested in",
-   "meaning": {
-    "de": "sich interessieren für",
-    "es": "interesarse por"
-   },
-   "pattern": "interested in"
-  },
-  {
-   "id": "mx-en-19",
-   "phrase": "go shopping",
-   "meaning": {
-    "de": "einkaufen gehen",
-    "es": "ir de compras"
-   },
-   "pattern": "(?<!\\p{L})(go|goes|went|going|gone) shopping"
-  },
-  {
-   "id": "mx-en-20",
-   "phrase": "take a photo",
-   "meaning": {
-    "de": "ein Foto machen",
-    "es": "hacer una foto"
-   },
-   "pattern": "(?<!\\p{L})(take[sn]?|took|taking)(?!\\p{L}).*(photo|picture)"
-  },
-  {
-   "id": "mx-en-21",
-   "phrase": "be good at",
-   "meaning": {
-    "de": "gut sein in",
-    "es": "ser bueno en"
-   },
-   "pattern": "good at"
-  },
-  {
-   "id": "mx-en-22",
-   "phrase": "not ... yet",
-   "meaning": {
-    "de": "noch nicht",
-    "es": "todavía no"
-   },
-   "pattern": "(n[’']t|not).*(?<!\\p{L})yet(?!\\p{L})"
-  },
-  {
-   "id": "mx-en-23",
-   "phrase": "ask for",
-   "meaning": {
-    "de": "bitten um",
-    "es": "pedir"
-   },
-   "pattern": "(?<!\\p{L})ask(s|ed|ing)? for(?!\\p{L})"
-  },
-  {
-   "id": "mx-en-24",
-   "phrase": "how much",
-   "meaning": {
-    "de": "wie viel",
-    "es": "cuánto"
-   },
-   "pattern": "how much"
-  },
-  {
-   "id": "mx-en-25",
-   "phrase": "by bus",
-   "meaning": {
-    "de": "mit dem Bus",
-    "es": "en autobús"
-   },
-   "pattern": "by bus"
-  },
-  {
-   "id": "mx-en-26",
-   "phrase": "feel better",
-   "meaning": {
-    "de": "sich besser fühlen",
-    "es": "sentirse mejor"
-   },
-   "pattern": "(?<!\\p{L})(feel|feels|felt|feeling) (much )?better"
-  },
-  {
-   "id": "mx-en-27",
-   "phrase": "turn off",
-   "meaning": {
-    "de": "ausschalten",
-    "es": "apagar"
-   },
-   "pattern": "(?<!\\p{L})turn(s|ed|ing)?(?!\\p{L}).*(?<!\\p{L})off(?!\\p{L})"
-  },
-  {
-   "id": "mx-en-28",
-   "phrase": "agree with",
-   "meaning": {
-    "de": "einverstanden sein mit",
-    "es": "estar de acuerdo con"
-   },
-   "pattern": "(?<!\\p{L})agree(s|d|ing)? with(?!\\p{L})"
-  },
-  {
-   "id": "mx-en-29",
-   "phrase": "be late",
-   "meaning": {
-    "de": "zu spät kommen",
-    "es": "llegar tarde"
-   },
-   "pattern": "(?<!\\p{L})late(?!\\p{L})"
-  },
-  {
-   "id": "mx-en-30",
-   "phrase": "on the left",
-   "meaning": {
-    "de": "auf der linken Seite",
-    "es": "a la izquierda"
-   },
-   "pattern": "on the left"
-  }
- ]
+  "feature": "more-examples",
+  "target": "en",
+  "seen": false,
+  "source": "Written by hand for the second run. The phrases of the first run are left out, because the prompt was changed after it.",
+  "items": [
+    {
+      "id": "mx2-en-01",
+      "phrase": "put on",
+      "meaning": {
+        "de": "anziehen"
+      },
+      "pattern": "(?<!\\p{L})(put|puts|putting)(?!\\p{L}).*(?<!\\p{L})(on)(?!\\p{L})"
+    },
+    {
+      "id": "mx2-en-02",
+      "phrase": "take off",
+      "meaning": {
+        "de": "ausziehen"
+      },
+      "pattern": "(?<!\\p{L})(take|takes|took|taken|taking)(?!\\p{L}).*(?<!\\p{L})(off)(?!\\p{L})"
+    },
+    {
+      "id": "mx2-en-03",
+      "phrase": "look forward to",
+      "meaning": {
+        "de": "sich freuen auf"
+      },
+      "pattern": "forward to"
+    },
+    {
+      "id": "mx2-en-04",
+      "phrase": "be tired",
+      "meaning": {
+        "de": "müde sein"
+      },
+      "pattern": "(?<!\\p{L})(tired)(?!\\p{L})"
+    },
+    {
+      "id": "mx2-en-05",
+      "phrase": "be married",
+      "meaning": {
+        "de": "verheiratet sein"
+      },
+      "pattern": "(?<!\\p{L})(married)(?!\\p{L})"
+    },
+    {
+      "id": "mx2-en-06",
+      "phrase": "have breakfast",
+      "meaning": {
+        "de": "frühstücken"
+      },
+      "pattern": "(?<!\\p{L})(have|has|had|having)(?!\\p{L}).*breakfast"
+    },
+    {
+      "id": "mx2-en-07",
+      "phrase": "have a shower",
+      "meaning": {
+        "de": "duschen"
+      },
+      "pattern": "(?<!\\p{L})(have|has|had|having)(?!\\p{L}).*shower"
+    },
+    {
+      "id": "mx2-en-08",
+      "phrase": "go to bed",
+      "meaning": {
+        "de": "ins Bett gehen"
+      },
+      "pattern": "(?<!\\p{L})(go|goes|went|gone|going)(?!\\p{L}) to bed"
+    },
+    {
+      "id": "mx2-en-09",
+      "phrase": "wake up",
+      "meaning": {
+        "de": "aufwachen"
+      },
+      "pattern": "(?<!\\p{L})(wake|wakes|woke|woken|waking)(?!\\p{L}).*(?<!\\p{L})(up)(?!\\p{L})"
+    },
+    {
+      "id": "mx2-en-10",
+      "phrase": "fall asleep",
+      "meaning": {
+        "de": "einschlafen"
+      },
+      "pattern": "(?<!\\p{L})(fall|falls|fell|fallen|falling)(?!\\p{L}) asleep"
+    },
+    {
+      "id": "mx2-en-11",
+      "phrase": "talk about",
+      "meaning": {
+        "de": "sprechen über"
+      },
+      "pattern": "(?<!\\p{L})(talk|talks|talked|talking)(?!\\p{L}).*about"
+    },
+    {
+      "id": "mx2-en-12",
+      "phrase": "think about",
+      "meaning": {
+        "de": "denken an"
+      },
+      "pattern": "(?<!\\p{L})(think|thinks|thought|thinking)(?!\\p{L}).*about"
+    },
+    {
+      "id": "mx2-en-13",
+      "phrase": "pay for",
+      "meaning": {
+        "de": "bezahlen"
+      },
+      "pattern": "(?<!\\p{L})(pay|pays|paid|paying)(?!\\p{L}).*(?<!\\p{L})(for)(?!\\p{L})"
+    },
+    {
+      "id": "mx2-en-14",
+      "phrase": "look at",
+      "meaning": {
+        "de": "ansehen"
+      },
+      "pattern": "(?<!\\p{L})(look|looks|looked|looking)(?!\\p{L}) at"
+    },
+    {
+      "id": "mx2-en-15",
+      "phrase": "look like",
+      "meaning": {
+        "de": "aussehen wie"
+      },
+      "pattern": "(?<!\\p{L})(look|looks|looked|looking)(?!\\p{L}) like"
+    },
+    {
+      "id": "mx2-en-16",
+      "phrase": "come back",
+      "meaning": {
+        "de": "zurückkommen"
+      },
+      "pattern": "(?<!\\p{L})(come|comes|came|coming)(?!\\p{L}).*back"
+    },
+    {
+      "id": "mx2-en-17",
+      "phrase": "find out",
+      "meaning": {
+        "de": "herausfinden"
+      },
+      "pattern": "(?<!\\p{L})(find|finds|found|finding)(?!\\p{L}).*(?<!\\p{L})(out)(?!\\p{L})"
+    },
+    {
+      "id": "mx2-en-18",
+      "phrase": "in front of",
+      "meaning": {
+        "de": "vor"
+      },
+      "pattern": "in front of"
+    },
+    {
+      "id": "mx2-en-19",
+      "phrase": "next to",
+      "meaning": {
+        "de": "neben"
+      },
+      "pattern": "next to"
+    },
+    {
+      "id": "mx2-en-20",
+      "phrase": "a lot of",
+      "meaning": {
+        "de": "viel, viele"
+      },
+      "pattern": "a lot of"
+    },
+    {
+      "id": "mx2-en-21",
+      "phrase": "a few",
+      "meaning": {
+        "de": "ein paar"
+      },
+      "pattern": "(?<!\\p{L})(a few)(?!\\p{L})"
+    },
+    {
+      "id": "mx2-en-22",
+      "phrase": "as soon as",
+      "meaning": {
+        "de": "sobald"
+      },
+      "pattern": "as soon as"
+    },
+    {
+      "id": "mx2-en-23",
+      "phrase": "once a week",
+      "meaning": {
+        "de": "einmal pro Woche"
+      },
+      "pattern": "once a week"
+    },
+    {
+      "id": "mx2-en-24",
+      "phrase": "in the morning",
+      "meaning": {
+        "de": "am Morgen"
+      },
+      "pattern": "in the morning"
+    },
+    {
+      "id": "mx2-en-25",
+      "phrase": "make a mistake",
+      "meaning": {
+        "de": "einen Fehler machen"
+      },
+      "pattern": "(?<!\\p{L})(make|makes|made|making)(?!\\p{L}).*mistake"
+    },
+    {
+      "id": "mx2-en-26",
+      "phrase": "catch a cold",
+      "meaning": {
+        "de": "sich erkälten"
+      },
+      "pattern": "(?<!\\p{L})(catch|catches|caught|catching)(?!\\p{L}).*cold"
+    },
+    {
+      "id": "mx2-en-27",
+      "phrase": "be in a hurry",
+      "meaning": {
+        "de": "es eilig haben"
+      },
+      "pattern": "in a hurry"
+    },
+    {
+      "id": "mx2-en-28",
+      "phrase": "be allergic to",
+      "meaning": {
+        "de": "allergisch sein gegen"
+      },
+      "pattern": "allergic to"
+    },
+    {
+      "id": "mx2-en-29",
+      "phrase": "belong to",
+      "meaning": {
+        "de": "gehören"
+      },
+      "pattern": "(?<!\\p{L})(belong|belongs|belonged)(?!\\p{L}) to"
+    },
+    {
+      "id": "mx2-en-30",
+      "phrase": "on time",
+      "meaning": {
+        "de": "pünktlich"
+      },
+      "pattern": "(?<!\\p{L})(on time)(?!\\p{L})"
+    },
+    {
+      "id": "mx2-en-31",
+      "phrase": "be able to",
+      "meaning": {
+        "de": "können"
+      },
+      "pattern": "able to"
+    },
+    {
+      "id": "mx2-en-32",
+      "phrase": "too expensive",
+      "meaning": {
+        "de": "zu teuer"
+      },
+      "pattern": "too expensive"
+    },
+    {
+      "id": "mx2-en-33",
+      "phrase": "not enough",
+      "meaning": {
+        "de": "nicht genug"
+      },
+      "pattern": "(n['’]t|not).*enough"
+    },
+    {
+      "id": "mx2-en-34",
+      "phrase": "borrow",
+      "meaning": {
+        "de": "ausleihen"
+      },
+      "pattern": "(?<!\\p{L})(borrow|borrows|borrowed|borrowing)(?!\\p{L})"
+    },
+    {
+      "id": "mx2-en-35",
+      "phrase": "miss the bus",
+      "meaning": {
+        "de": "den Bus verpassen"
+      },
+      "pattern": "(?<!\\p{L})(miss|misses|missed|missing)(?!\\p{L}) the bus"
+    },
+    {
+      "id": "mx2-en-36",
+      "phrase": "pick up",
+      "meaning": {
+        "de": "abholen"
+      },
+      "pattern": "(?<!\\p{L})(pick|picks|picked|picking)(?!\\p{L}).*(?<!\\p{L})(up)(?!\\p{L})"
+    }
+  ]
 }

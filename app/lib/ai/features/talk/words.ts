@@ -42,10 +42,25 @@ const ASKS_FOR_SOMETHING = {
   tr: /\b(ne|neler|nasil|nerede|nereye|nereden|nerelisin|nerelisiniz|kim|kac|kaca|hangi|hangisi|neden|niye|ne kadar|ne zaman)\b/,
 } satisfies Record<Lang, RegExp>;
 
-/** true for "Was kostet das" and "Ne kadar?", where "Gern." is no answer. */
+/** In the letters of `keyOf`. */
+const HOW_ARE_YOU = {
+  de: /\bwie geht( es|s)\b/,
+  en: /\bhow (are|re) you( doing| today)?$/,
+  es: /\b(como estas?|que tal|como te va|como le va)\b/,
+  tr: /\b(nasilsin\w*|ne haber|naber)\b/,
+} satisfies Record<Lang, RegExp>;
+
+export function asksHowYouAre(sentence: string, lang: Lang): boolean {
+  return HOW_ARE_YOU[lang].test(keyOf(sentence, lang));
+}
+
+/** true for "Was kostet das" and "Ne kadar?", where "Gern." is no answer. "Gut, danke!" is one to "Wie geht es dir?". */
 export function asksForSomething(line: string, lang: Lang): boolean {
   return sentencesOf(line, lang).some(
-    (sentence) => isQuestion(sentence, lang) && ASKS_FOR_SOMETHING[lang].test(keyOf(sentence, lang)),
+    (sentence) =>
+      isQuestion(sentence, lang) &&
+      ASKS_FOR_SOMETHING[lang].test(keyOf(sentence, lang)) &&
+      !asksHowYouAre(sentence, lang),
   );
 }
 
@@ -53,6 +68,31 @@ export function isQuestion(sentence: string, lang: Lang): boolean {
   return (
     sentence.includes('?') || (lang !== 'tr' && lang !== 'es' && ASKS_FOR_SOMETHING[lang].test(keyOf(sentence, lang)))
   );
+}
+
+/** "It is cold, isn't it?" asks for a nod and for nothing else. */
+const TAG = {
+  de: /,\s*(oder|nicht wahr|nicht|ja|gell)\s*\?\s*$/iu,
+  en: /,\s*(is|are|was|were|do|does|did|can|has|have|will|would)(n['’]t)?\s+(it|you|they|we|he|she)\s*\?\s*$/iu,
+  es: /,\s*¿\s*(verdad|no|a que sí)\s*\?\s*$/iu,
+  tr: /\sdeğil mi\s*\?\s*$/iu,
+} satisfies Record<Lang, RegExp>;
+
+export function asksForNod(sentence: string, lang: Lang): boolean {
+  return TAG[lang].test(sentence);
+}
+
+/** "Ist das mit Frühstück?", "Is it included?" In the letters of `keyOf`. */
+const HOW_IT_IS = {
+  de: /^(und |aber |dann )?(ist|sind)\b|\b(inklusive|inbegriffen)\b/,
+  en: /^(and |but |so )?(is|are)\b|\bincluded\b/,
+  es: /^(y |pero )?(es|son|esta|estan)\b|\binclui\w*/,
+  tr: /\bdahil\b/,
+} satisfies Record<Lang, RegExp>;
+
+/** It asks how a thing is, so it takes nothing. */
+export function asksHowItIs(sentence: string, lang: Lang): boolean {
+  return isQuestion(sentence, lang) && HOW_IT_IS[lang].test(keyOf(sentence, lang));
 }
 
 export function hasQuestion(line: string, lang: Lang): boolean {
@@ -103,6 +143,18 @@ export function startsWithNegation(clause: string, lang: Lang): boolean {
   return negationIn(clause, lang)?.index === 0;
 }
 
+/** "Danke, das war sehr freundlich!" In the letters of `keyOf`. */
+const THANKS = {
+  de: /^(oh )?((vielen|schonen|herzlichen|besten) dank|danke)\b/,
+  en: /^(oh )?(thanks|thank you|many thanks)\b/,
+  es: /^(muchas |muchisimas )?gracias\b/,
+  tr: /^(cok )?(tesekkur\w*|sag ?ol\w*)\b/,
+} satisfies Record<Lang, RegExp>;
+
+export function startsWithThanks(line: string, lang: Lang): boolean {
+  return THANKS[lang].test(keyOf(line, lang));
+}
+
 /** Words that open a line and say nothing about the scene. In the letters of `keyOf`. */
 const OPENERS = {
   de: 'ja nein gern gerne sehr naturlich klar gut schon super toll danke vielen dank bitte okay ok alles stimmt genau prima freut mich ach so aha oh das tut mir leid schade idee gute',
@@ -143,13 +195,13 @@ const COMMON = new Set(
   ].flatMap((words) => words.split(' ')),
 );
 const SHORTEST = 4;
-/** Three letters that say nothing. "Bus" and "Tee" do. */
+/** They say nothing about a thing: three letters, or "good" and "better". "Bus" and "Tee" do. */
 const SMALL = new Set(
   [
-    'ich sie wir ihr der die das den dem ein und ist bin bei mit aus zum zur vor fur auf nur ihn mir uns man',
-    'the and you for are can yes she him her his our out not but too all one get let its was',
-    'con una los las por mis tus del mas muy soy voy que hay sin',
-    'ben sen bir var yok biz siz icin ama cok evet daha olur',
+    'ich sie wir ihr der die das den dem ein und ist bin bei mit aus zum zur vor fur auf nur ihn mir uns man gut besser lieber',
+    'the and you for are can yes she him her his our out not but too all one get let its was good better fine',
+    'con una los las por mis tus del mas muy soy voy que hay sin bien mejor',
+    'ben sen bir var yok biz siz icin ama cok evet daha olur iyi guzel tamam',
   ].flatMap((words) => words.split(' ')),
 );
 /** Endings differ, the start of a word does not: "Wohnung" and "Wohnungen", "çöp" and "çöpü". */
@@ -165,6 +217,37 @@ function contentWords(text: string, lang: Lang): string[] {
 export function tellingWords(text: string, lang: Lang): Set<string> {
   const telling = wordsOf(text, lang).filter((word) => word.length > 2 && !SMALL.has(word) && !COMMON.has(word));
   return new Set(telling.map((word) => word.slice(0, COMPARED)));
+}
+
+/** "Gibt es einen Aufzug?" In the letters of `keyOf`. */
+const ASKS_WHAT_THERE_IS = {
+  de: /\b(gibt es|gibts|haben sie|hast du|habt ihr|verkaufen sie)\b/,
+  en: /\b(is there|are there|(do )?you have|have you|do you sell)\b/,
+  es: /\b(hay|tiene|tienen|tienes|venden|vende)\b/,
+  tr: /\bvar mi\w*\b/,
+} satisfies Record<Lang, RegExp>;
+
+/** "Hast du danach Hunger?" asks for no thing. In the letters of `keyOf`. */
+const NO_THING = new Set(
+  [
+    'heute morgen jetzt danach spater hunger durst zeit lust',
+    'today tomorrow now later afterwards after time',
+    'hoy manana ahora luego despues hambre tiempo ganas',
+    'bugun yarin simdi vakit vaktin vaktiniz zaman zamanin zamaniniz',
+  ].flatMap((words) => words.split(' ')),
+);
+
+/** Whether the question asks for a thing that the known text does not name, and the answer names it too. */
+export function namesUnknownThing(opts: { question: string; answer: string; known: string; lang: Lang }): boolean {
+  const { answer, known, lang } = opts;
+  // "Wie lange haben Sie offen?" and "What do you have?" ask for no thing by its name.
+  if (asksForSomething(opts.question, lang) || !ASKS_WHAT_THERE_IS[lang].test(keyOf(opts.question, lang))) return false;
+  const question = wordsOf(opts.question, lang)
+    .filter((word) => !NO_THING.has(word))
+    .join(' ');
+  const onCard = new Set(contentWords(known, lang));
+  const inAnswer = new Set(contentWords(answer, lang));
+  return contentWords(question, lang).some((word) => inAnswer.has(word) && !onCard.has(word));
 }
 
 /** How many words that carry meaning stand in both texts. */

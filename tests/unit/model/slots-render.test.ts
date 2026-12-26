@@ -1,5 +1,7 @@
 /** The slots on the server, and the inner views with fixed props. There is no DOM library here. */
 import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, it } from 'node:test';
 import { createElement, type ReactElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -17,7 +19,7 @@ import { SecondAnswerSlot } from '#app/components/model/second-answer-slot';
 import { SecondAnswerView } from '#app/components/model/second-answer-view';
 import { SentenceNotesSlot } from '#app/components/model/sentence-notes-slot';
 import { NotesBox } from '#app/components/model/sentence-notes-view';
-import { Script, TalkOffer } from '#app/components/model/talk-views';
+import { GoalPhrases, Script, TalkOffer } from '#app/components/model/talk-views';
 import type { Scene } from '#app/lib/tutor/types';
 import enExplain from '#app/locales/en/explain.json';
 import enSettings from '#app/locales/en/settings.json';
@@ -45,7 +47,15 @@ const SCENE: Scene = {
   title: { en: 'Bakery', de: 'Bäckerei' },
   setting: { en: 'You buy bread.', de: 'Du kaufst Brot.' },
   partner: { name: 'Frau Kern', who: { en: 'baker', de: 'Bäckerin' }, address: 'Sie' },
-  goals: [],
+  goals: [
+    {
+      id: 'buy',
+      say: { en: 'Buy bread.', de: 'Kaufe Brot.' },
+      phrases: ['ein brot'],
+      model: 'Ein Brot, bitte.',
+      gloss: { en: 'A loaf, please.', es: 'Un pan, por favor.', tr: 'Bir ekmek, lütfen.' },
+    },
+  ],
   turns: [],
 };
 
@@ -105,7 +115,45 @@ describe('model text on the screen', () => {
     );
     assert.ok(markup.includes(enWord.sourceAi));
     assert.ok(markup.includes(enExplain.unread));
-    assert.ok(markup.includes('You buy bread.'));
+    // The page that holds the slot shows the setting, and twice is once too often.
+    assert.ok(!markup.includes('You buy bread.'));
+  });
+
+  it('a phrase that was used says so in words', () => {
+    const [goal] = SCENE.goals;
+    assert.ok(goal !== undefined);
+    const phrases = (used: string[]) => render(createElement(GoalPhrases, { scene: SCENE, used, onUse: () => {} }));
+    assert.ok(phrases([goal.id]).includes(enTalk.said));
+    assert.ok(!phrases([]).includes(enTalk.said));
+  });
+});
+
+describe('the copy of the slots', () => {
+  const folder = join(import.meta.dirname, '../../../app/components/model');
+  const copy = new Map([
+    ['explain', new Set(Object.keys(enExplain))],
+    ['settings', new Set(Object.keys(enSettings))],
+    ['talk', new Set(Object.keys(enTalk))],
+    ['word', new Set(Object.keys(enWord))],
+  ]);
+
+  // i18next shows the bare key when there is no text for it, and the compiler does not know the keys.
+  it('has a text for every key that a component names', () => {
+    let count = 0;
+    for (const name of readdirSync(folder).filter((file) => file.endsWith('.tsx'))) {
+      const code = readFileSync(join(folder, name), 'utf8');
+      const own = [...code.matchAll(/useTranslation\('(\w+)'\)/g)].map((match) => match[1]);
+      for (const [, key] of code.matchAll(/\bt\('([\w:]+)'/g)) {
+        const [text, space] = key.split(':').toReversed();
+        const spaces = space === undefined ? own : [space];
+        assert.ok(
+          spaces.some((candidate) => copy.get(candidate)?.has(text)),
+          `${name}: ${key}`,
+        );
+        count += 1;
+      }
+    }
+    assert.ok(count > 30, `${count} keys`);
   });
 });
 

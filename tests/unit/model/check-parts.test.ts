@@ -75,6 +75,60 @@ const TABLES: Table[] = [
     accepted: [['de-tr', 'Wer ist an der Tür?', 'Kapıda kim var?', 'Wer ist = kim var / an der Tür = Kapıda']],
   },
   {
+    rule: 'a form of "to be" or a "from" that only one side of a part shows',
+    refused: [
+      [
+        'en-de',
+        'There is no rice at home.',
+        'Zu Hause ist kein Reis.',
+        'There is no rice = kein Reis / at home = Zu Hause ist',
+      ],
+      [
+        'en-de',
+        'Which country are you from?',
+        'Aus welchem Land kommst du?',
+        'Which country = Aus welchem Land / are you from = kommst du',
+      ],
+    ],
+    accepted: [
+      // Written for the test.
+      [
+        'en-de',
+        'There is no rice at home.',
+        'Zu Hause ist kein Reis.',
+        'There is no rice = ist kein Reis / at home = Zu Hause',
+      ],
+      // Written for the test: German has no "to be" here.
+      [
+        'en-de',
+        'It is raining and I am tired.',
+        'Es regnet und ich bin müde.',
+        'It is raining = Es regnet / and = und / I am tired = ich bin müde',
+      ],
+    ],
+  },
+  {
+    rule: 'a subject pronoun at Turkish words that hold no person',
+    refused: [
+      [
+        'en-tr',
+        'He often forgets my name.',
+        'İsmimi sık sık unutuyor.',
+        'He often = sık sık / forgets = unutuyor / my name = ismimi',
+      ],
+    ],
+    accepted: [
+      // Written for the test.
+      [
+        'en-tr',
+        'He often forgets my name.',
+        'İsmimi sık sık unutuyor.',
+        'often = sık sık / He forgets = unutuyor / my name = İsmimi',
+      ],
+      ['en-tr', 'I think he is right.', 'Bence o haklı.', 'I think = Bence / he is right = o haklı'],
+    ],
+  },
+  {
     rule: 'a dative pronoun as a subject pronoun',
     refused: [
       [
