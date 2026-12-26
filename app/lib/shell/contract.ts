@@ -20,7 +20,6 @@ export const APP_SCREENS = [
   '/practice/talk/:sceneId',
   '/history',
   '/saved',
-  '/lists/:listId',
   '/notes',
   '/notes/:id',
   '/settings',
@@ -41,33 +40,14 @@ export const APP_REDIRECTS = {
   '/entry/:headwordId': '/',
   '/favourites': '/saved',
   '/lists': '/saved',
+  '/lists/:listId': '/saved',
   '/lists/:listId/review': '/practice',
   '/quiz': '/practice',
   '/review': '/practice',
 } as const;
 
-/**
- * TRANSITION. Paths of the two lists above whose screen still reads a server loader, so a server route answers them.
- *
- * They are NOT app paths yet: the shell document would open, ask the server for route data, and be told to load the
- * document again, for ever. Whoever removes the loader takes the path out of this list and moves the route in
- * `app/routes.ts` under `_app` (or drops it, and the redirect of APP_REDIRECTS takes over). A test names every path
- * that can leave. The list is empty at the end of slice 4.
- */
-export const SERVER_SCREENS: readonly string[] = [
-  '/explain',
-  '/explanations',
-  '/explanations/:id',
-  '/rooms',
-  '/rooms/:id',
-  '/entry/:headwordId',
-  '/welcome',
-];
-
 /** Every path that gets the shell document. Server pages (_doc), /api, /packs and /assets are not in it. */
-export const APP_PATHS: readonly string[] = [...APP_SCREENS, ...Object.keys(APP_REDIRECTS)].filter(
-  (path) => !SERVER_SCREENS.includes(path),
-);
+export const APP_PATHS: readonly string[] = [...APP_SCREENS, ...Object.keys(APP_REDIRECTS)];
 
 function segmentsOf(path: string): string[] {
   return path.split('/').filter((segment) => segment !== '');
@@ -114,7 +94,7 @@ export function tabOf(pathname: string): TabId | null {
   if (pathname === '/') return 'translate';
   if (!hasTabBar(pathname)) return null;
   if (pathname === '/practice' || pathname.startsWith('/practice/')) return 'practice';
-  const isNotebook = ['/history', '/saved', '/notes', '/lists'].some((root) => pathname === root || pathname.startsWith(`${root}/`));
+  const isNotebook = ['/history', '/saved', '/notes'].some((root) => pathname === root || pathname.startsWith(`${root}/`));
   return isNotebook ? 'notebook' : null;
 }
 

@@ -16,7 +16,7 @@ import { canonicalHostRedirect } from '#app/lib/canonical-host';
 import { PACKS_PATH } from '#app/lib/packs/manifest';
 import { dropTrailingSlash, guideOldTabs, isolate, logWithoutQuery } from '#app/lib/shell/request-rules.server';
 import { servePacks } from '#app/lib/shell/serve-packs.server';
-import { readBuiltShell, serveShell } from '#app/lib/shell/serve-shell.server';
+import { readBuiltShell, serveAssets, serveShell } from '#app/lib/shell/serve-shell.server';
 
 const { logger, logServerStart, logShutdown, logServerClosed } = createServerLogger({
   serviceName: 'translate-altan-fyi',
@@ -113,13 +113,7 @@ if (viteDevServer) {
   // THE APP. Every app path gets the same bytes, and nothing about the reader is
   // read or written. While developing React Router renders that document.
   app.use(serveShell(readBuiltShell('build')));
-  app.use(
-    '/assets',
-    express.static('build/client/assets', {
-      immutable: true,
-      maxAge: '1y',
-    }),
-  );
+  app.use('/assets', serveAssets('build'));
 }
 app.use(guideOldTabs);
 

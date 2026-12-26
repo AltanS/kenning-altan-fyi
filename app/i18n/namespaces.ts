@@ -14,8 +14,8 @@ export type Catalog = { readonly [key: string]: string | Catalog };
 
 /**
  * Every registered namespace. `welcome` is not in the contract, because
- * `/welcome` becomes a redirect to `/`. It leaves this list when
- * `routes/welcome.tsx` leaves `app/routes.ts`.
+ * `/welcome` is a redirect to `/` now. Its copy stays registered as long as the
+ * unlinked `routes/welcome.tsx` that reads it is in the tree.
  */
 export const NAMESPACES = [...SHELL_NAMESPACES, 'welcome'] as const;
 

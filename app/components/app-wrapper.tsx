@@ -9,7 +9,6 @@ import { KenningMark } from '#app/components/kenning-mark';
 import { routeTitle } from '#app/lib/route-title';
 import { hasTabBar } from '#app/lib/shell/contract';
 import { cn } from '#app/lib/utils';
-import { useEffectiveUserId } from '#app/hooks/use-effective-user-id';
 import { useInstallPrompt } from '#app/hooks/use-install-prompt';
 import {
   activeNavigationHref,
@@ -18,7 +17,6 @@ import {
   navigationItems,
   primaryNavigationItems,
   useIsSuperadmin,
-  visibleEarlierNavigationItems,
   visibleFooterNavigationItems,
   type NavigationItem,
 } from './app-sidebar';
@@ -136,7 +134,6 @@ function NavDrawer() {
   const footerItems = visibleFooterNavigationItems(useIsSuperadmin());
   // The effective id, so a reader who is still signed in keeps the drawer rows
   // while offline. See `useEffectiveUserId`.
-  const earlierItems = visibleEarlierNavigationItems(useEffectiveUserId() !== null);
 
   return (
     <Sheet open={isOpen} onOpenChange={setIsOpen}>
@@ -167,12 +164,7 @@ function NavDrawer() {
           {primaryNavigationItems.map((item) => (
             <DrawerRow key={item.to} item={item} isActive={activeHref === item.to} onNavigate={close} />
           ))}
-          {/* The same two rules the sidebar draws: the earlier screens under
-              the three places, and the things you set once under both. */}
-          <Separator className="my-2" />
-          {earlierItems.map((item) => (
-            <DrawerRow key={item.to} item={item} isActive={activeHref === item.to} onNavigate={close} />
-          ))}
+          {/* The same rule the sidebar draws: the things you set once are under it. */}
           <Separator className="my-2" />
           {footerItems.map((item) => (
             <DrawerRow key={item.to} item={item} isActive={activeHref === item.to} onNavigate={close} />

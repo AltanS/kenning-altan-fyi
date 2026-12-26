@@ -1,7 +1,6 @@
 /**
  * The layout around every page that a server writes: the account doors, the legal
- * pages, sources, the public answers, the operator screens, the 404, and the old
- * screens that still read a loader.
+ * pages, sources, the public answers, the operator screens and the 404.
  *
  * It draws nothing. It is the one place for what all of them need from a request:
  * the language, which `meta()` can only get from loader data, and the toast that

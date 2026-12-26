@@ -10,7 +10,7 @@ import { Outlet } from 'react-router';
 
 import AppWrapper from '#app/components/app-wrapper';
 import { useAccountSync } from '#app/hooks/use-account-sync';
-import { useHintConfirmation } from './_app';
+import { useHintConfirmation } from '#app/hooks/use-hint-confirmation';
 
 export default function ServerScreensLayout() {
   useHintConfirmation();

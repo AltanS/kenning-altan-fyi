@@ -1,54 +1,71 @@
 /**
- * What a visitor with no account can reach, read off the routing tree itself
- * (M199, moved to the static shell).
+ * What a visitor with no account can reach, read off the routing tree itself.
  *
  * WHAT WENT WRONG ONCE, AND WHY A TEST HOLDS THE SHAPE
- *   A visitor without an account was handed screens whose every control refused
- *   them, and an open `/?q=` once let a stranger start paid work. Moving a route
- *   out of the gated block is a two-word edit in `app/routes.ts` that no
+ *   An open `/?q=` once let a stranger start paid work, and screens with one
+ *   reader's rows depended on a two-word edit in `app/routes.ts` that no
  *   typecheck, lint or build notices. So this file walks the REAL config.
  *
- * WHAT CHANGED WITH THE SHELL
- *   `/` and the other app paths are one static file with nobody's data in it, so
- *   they need no gate: `shell/app-routes.test.ts` holds that they have no server
- *   half at all. What still needs an account are the earlier screens that read a
- *   loader, and they are what is checked here.
+ * WHAT IT GUARDS NOW
+ *   The app paths are one static file with nobody's data in it:
+ *   `shell/app-routes.test.ts` holds that they have no server half. The old
+ *   screens behind the account gate are not served any more. So every page that
+ *   still has a server half is on the short list below, with its reason. A new one
+ *   fails here until somebody has thought about who may open it.
  */
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { WELCOME_PATH } from '../../app/lib/auth/paths';
-import { SERVER_SCREENS } from '../../app/lib/shell/contract';
-import { layoutsOf, readAppFile } from './shell/route-tree';
+import { ROUTE_CLASSIFICATION } from '../../app/lib/route-classification';
+import { readAppFile, serverExportsOf, servedRoutes } from './shell/route-tree';
 
-const DOCUMENT_LAYOUT = 'routes/_doc.tsx';
-const SCREENS_LAYOUT = 'routes/_doc.screens.tsx';
-const GATED_LAYOUT = 'routes/_app.gated.tsx';
-const PUBLIC_LAYOUT = 'routes/_public.tsx';
+const OPERATOR_LAYOUT = 'routes/_super.tsx';
 
-/** It has no gate, and the case below says why. */
-const NOT_GATED = new Set([WELCOME_PATH]);
+/** The pages with a loader or an action that anybody may open. */
+const OPEN_PAGES = [
+  // Says "nobody" to a stranger, and shows one reader their own account.
+  '/account',
+  // Names the sources of the dictionary, which their licences ask for.
+  '/attribution',
+  // The public list of answers, and one answer.
+  '/browse/explanations',
+  '/browse/explanations/:id',
+  // The account doors. A reader at one of them has no session yet.
+  '/forgot-password',
+  '/reset-password',
+  '/sign-in',
+  '/sign-up',
+  '/verify-email',
+  // Ends a session, so it must work from any state.
+  '/sign-out',
+  // Says 404.
+  '*',
+];
 
-describe('the gated app surface', () => {
-  for (const path of SERVER_SCREENS.filter((screen) => !NOT_GATED.has(screen))) {
-    it(`keeps ${path} under the gated layout`, () => {
-      assert.deepEqual(
-        layoutsOf(path),
-        [DOCUMENT_LAYOUT, SCREENS_LAYOUT, GATED_LAYOUT],
-        `${path} reads rows of one account or can start paid work, so it has to sit under ${GATED_LAYOUT}.`,
-      );
-    });
-  }
+const pages = servedRoutes().filter(({ path }) => !path.startsWith('/api/') && path !== '/healthcheck');
+const pagesWithServerHalf = pages.filter(({ file }) => serverExportsOf(readAppFile(file)).length > 0);
 
-  it('has a gate in the gated layout', () => {
-    assert.match(readAppFile(GATED_LAYOUT), /export const middleware[^=]*= \[.*[mM]iddleware.*\]/);
+describe('the pages that anybody can open', () => {
+  it('have a server half only where somebody decided so', () => {
+    const open = pagesWithServerHalf.filter(({ layouts }) => !layouts.includes(OPERATOR_LAYOUT)).map(({ path }) => path);
+    assert.deepEqual(open.toSorted(), OPEN_PAGES.toSorted());
   });
 
-  it(`keeps ${WELCOME_PATH} in the public layout, with no gate in front of it`, () => {
-    assert.deepEqual(
-      layoutsOf(WELCOME_PATH),
-      [DOCUMENT_LAYOUT, PUBLIC_LAYOUT],
-      `${WELCOME_PATH} is where a visitor without an account is sent, so a gate in front of it is a redirect loop.`,
-    );
+  it('are not the old screens, whose gate was a layout that is gone too', () => {
+    const served = new Set(pages.flatMap(({ file, layouts }) => [file, ...layouts]));
+    const unlinked = Object.entries(ROUTE_CLASSIFICATION)
+      .filter(([, { access }]) => access === 'unlinked')
+      .map(([file]) => `routes/${file}`);
+
+    assert.ok(unlinked.includes('routes/_app.gated.tsx'), 'the list of old screens is empty or wrong');
+    assert.deepEqual(unlinked.filter((file) => served.has(file)), []);
+  });
+});
+
+describe('the operator screens', () => {
+  it('sit under a layout with a gate', () => {
+    assert.ok(pages.some(({ layouts }) => layouts.includes(OPERATOR_LAYOUT)));
+    assert.deepEqual(pages.filter(({ path, layouts }) => path.startsWith('/super') && !layouts.includes(OPERATOR_LAYOUT)), []);
+    assert.match(readAppFile(OPERATOR_LAYOUT), /export const middleware[^=]*= \[.*[mM]iddleware.*\]/);
   });
 });

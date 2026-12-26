@@ -39,8 +39,13 @@ describe('reloadTarget', () => {
     assert.equal(reloadTarget(get('/account.data', '?_routes=routes%2Faccount')), null);
   });
 
-  it('never touches a post, a page or an API call', () => {
-    assert.equal(reloadTarget({ method: 'POST', path: '/lists.data', search: '' }), null);
+  it('sends the form of an old Settings screen to the Settings screen', () => {
+    assert.equal(reloadTarget({ method: 'POST', path: '/settings.data', search: '' }), '/settings');
+  });
+
+  it('never touches the form of a server page, a page or an API call', () => {
+    assert.equal(reloadTarget({ method: 'POST', path: '/account.data', search: '' }), null);
+    assert.equal(reloadTarget({ method: 'POST', path: '/settings', search: '' }), null);
     assert.equal(reloadTarget(get('/lists')), null);
     assert.equal(reloadTarget(get('/api/me')), null);
   });

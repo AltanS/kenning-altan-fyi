@@ -79,8 +79,8 @@ describe('who clears the signed-in hint', () => {
 });
 
 describe('who writes the signed-in hint', () => {
-  it('only the _app.tsx confirm effect confirms it against a server answer', () => {
-    assert.deepEqual(filesImporting('confirmSignedInHint'), ['app/routes/_app.tsx']);
+  it('only the one confirming hook checks it against a server answer', () => {
+    assert.deepEqual(filesImporting('confirmSignedInHint'), ['app/hooks/use-hint-confirmation.ts']);
   });
 
   it('only the pause helper and sign-out.tsx set a pause', () => {

@@ -27,6 +27,11 @@ const ignore = (): void => undefined;
 const noNetwork = (): Promise<Response> => Promise.reject(new TypeError('Failed to fetch'));
 const answers = (user: typeof READER | null) => (): Promise<Response> => Promise.resolve(Response.json({ user, build: 'abc' }));
 
+const DEVICE_NOW = Date.parse('2026-12-26T12:00:00Z');
+const HOUR_MS = 3_600_000;
+const withDate = (init: ResponseInit = {}) => (): Promise<Response> =>
+  Promise.resolve(Response.json({ user: READER, build: 'abc' }, { ...init, headers: { Date: 'Sat, 26 Dec 2026 14:00:00 GMT' } }));
+
 function openPage(first: () => Promise<Response>): Page {
   let next = first;
   let questions = 0;
@@ -37,6 +42,7 @@ function openPage(first: () => Promise<Response>): Page {
       questions += 1;
       return next();
     },
+    now: () => DEVICE_NOW,
     onOnline: (listener) => {
       goOnline = listener;
       return () => undefined;
@@ -75,7 +81,7 @@ describe('the me store', () => {
       calls += 1;
     });
     await page.settled();
-    assert.deepEqual(page.store.getSnapshot(), { status: 'known', user: READER });
+    assert.deepEqual(page.store.getSnapshot(), { status: 'known', user: READER, serverOffsetMs: null });
     assert.equal(calls, 1);
   });
 
@@ -83,7 +89,7 @@ describe('the me store', () => {
     const page = openPage(answers(null));
     page.store.subscribe(ignore);
     await page.settled();
-    assert.deepEqual(page.store.getSnapshot(), { status: 'known', user: null });
+    assert.deepEqual(page.store.getSnapshot(), { status: 'known', user: null, serverOffsetMs: null });
   });
 
   const failures = {
@@ -97,7 +103,7 @@ describe('the me store', () => {
       const page = openPage(failure);
       page.store.subscribe(ignore);
       await page.settled();
-      assert.deepEqual(page.store.getSnapshot(), { status: 'unknown' });
+      assert.deepEqual(page.store.getSnapshot(), { status: 'unknown', serverOffsetMs: null });
     });
   }
 
@@ -119,7 +125,7 @@ describe('the me store', () => {
     page.store.subscribe(ignore);
     await page.settled();
     page.signOut();
-    assert.deepEqual(page.store.getSnapshot(), { status: 'known', user: null });
+    assert.deepEqual(page.store.getSnapshot(), { status: 'known', user: null, serverOffsetMs: null });
     assert.equal(page.questions(), 1);
   });
 
@@ -128,6 +134,42 @@ describe('the me store', () => {
     page.store.subscribe(ignore);
     page.signOut();
     await page.settled();
-    assert.deepEqual(page.store.getSnapshot(), { status: 'known', user: null });
+    assert.deepEqual(page.store.getSnapshot(), { status: 'known', user: null, serverOffsetMs: null });
+  });
+});
+
+describe('the clock of the server', () => {
+  it('is known with the reader, as the difference to the clock of the device', async () => {
+    const page = openPage(withDate());
+    page.store.subscribe(ignore);
+    await page.settled();
+    assert.deepEqual(page.store.getSnapshot(), { status: 'known', user: READER, serverOffsetMs: 2 * HOUR_MS });
+  });
+
+  it('is known after a failed answer too, and the reader stays unknown', async () => {
+    const page = openPage(withDate({ status: 503 }));
+    let calls = 0;
+    page.store.subscribe(() => {
+      calls += 1;
+    });
+    await page.settled();
+    assert.deepEqual(page.store.getSnapshot(), { status: 'unknown', serverOffsetMs: 2 * HOUR_MS });
+    assert.equal(calls, 1, 'a component that plans with it has to hear of it');
+  });
+
+  it('stays when the reader signs out, also from an answer that comes after it', async () => {
+    const page = openPage(withDate());
+    page.store.subscribe(ignore);
+    page.signOut();
+    assert.deepEqual(page.store.getSnapshot(), { status: 'known', user: null, serverOffsetMs: null });
+    await page.settled();
+    assert.deepEqual(page.store.getSnapshot(), { status: 'known', user: null, serverOffsetMs: 2 * HOUR_MS });
+  });
+
+  it('is not known without a network', async () => {
+    const page = openPage(noNetwork);
+    page.store.subscribe(ignore);
+    await page.settled();
+    assert.equal(page.store.getSnapshot().serverOffsetMs, null);
   });
 });

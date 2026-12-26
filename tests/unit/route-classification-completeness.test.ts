@@ -143,8 +143,8 @@ describe('route classification completeness', () => {
   });
 
   it('catches an unlinked file that is still served, and a live one that is not (guards the comparison)', () => {
-    // No file is unlinked yet, so the case above cannot show that it would
-    // notice one. These four can.
+    // The case above is green when nothing is wrong. These four show that it
+    // would notice.
     const classified = [
       { file: 'old-and-gone.tsx', access: 'unlinked' },
       { file: 'old-and-served.tsx', access: 'unlinked' },
@@ -156,6 +156,18 @@ describe('route classification completeness', () => {
       "old-and-served.tsx is 'unlinked' and is registered",
       "forgotten.tsx is 'gated-layout' and is not registered",
     ]);
+  });
+
+  it('keeps hand-written route types for unlinked files only', () => {
+    // React Router writes the types of a served route. A file here for a served
+    // one would shadow them, and its loader data would be whatever somebody typed
+    // once.
+    const byHand = readdirSync(resolve(ROUTES_DIR, '+types'), { encoding: 'utf8' }).map((file) => file.replace(/\.ts$/, '.tsx'));
+    const unlinked = new Set(
+      Object.entries(ROUTE_CLASSIFICATION).filter(([, { access }]) => access === 'unlinked').map(([file]) => file),
+    );
+
+    assert.deepEqual(byHand.filter((file) => !unlinked.has(file)), []);
   });
 
   it('gives every entry a reason a reader can act on', () => {
@@ -186,29 +198,19 @@ describe('route classification completeness', () => {
     assert.equal(ROUTE_CLASSIFICATION['api.enrichment-vote.ts'].access, 'gated-inline');
   });
 
-  it('keeps the two explanation screens gated', () => {
-    // THE ROWS ARE FREE TEXT A PERSON TYPED, which makes these two the screens
-    // on this product with the most to lose from a missing gate: a search log
-    // says which words somebody looked up, an ask log says what they wanted to
-    // understand, in their own sentence. Both sit under `_app.gated`, and the
-    // detail screen is gated a second time by its own query, which matches the
-    // reader AND the id so another account's row reads as a 404.
-    assert.equal(ROUTE_CLASSIFICATION['explanations.tsx'].access, 'gated-layout');
-    assert.equal(ROUTE_CLASSIFICATION['explanations.$id.tsx'].access, 'gated-layout');
-    assert.ok(!PUBLIC_ROUTE_FILES.includes('explanations.tsx'));
-    assert.ok(!PUBLIC_ROUTE_FILES.includes('explanations.$id.tsx'));
-  });
-
-  it('has translate.tsx public because it has no server half, and keeps the front door open', () => {
+  it('has translate.tsx public because it has no server half', () => {
     // The page translates on the device, so there is no loader left for a rule to
     // stand in. What used to be the danger, an open `/?q=` that starts paid work,
     // needs a server half: `page/routes.test.ts` fails when one comes back.
     assert.equal(ROUTE_CLASSIFICATION['translate.tsx'].access, 'public');
-    assert.equal(ROUTE_CLASSIFICATION['explain.tsx'].access, 'gated-layout');
+  });
 
-    // The gate of the remaining screens sends a stranger to `/welcome`, so it has
-    // to stay open, or the redirect is a loop.
-    assert.equal(ROUTE_CLASSIFICATION['welcome.tsx'].access, 'public');
-    assert.ok(PUBLIC_ROUTE_FILES.includes('welcome.tsx'));
+  it('calls no unlinked screen public', () => {
+    // THE ROWS BEHIND THEM ARE FREE TEXT A PERSON TYPED, and their gate was a
+    // layout that is not served any more. Whoever links one again has to choose a
+    // live class first, and that choice is where the gate gets thought about.
+    for (const file of ['explanations.tsx', 'explanations.$id.tsx', 'rooms.tsx', 'rooms.$id.tsx', 'explain.tsx']) {
+      assert.ok(!PUBLIC_ROUTE_FILES.includes(file), file);
+    }
   });
 });

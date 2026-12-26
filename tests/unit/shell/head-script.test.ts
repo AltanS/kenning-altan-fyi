@@ -27,11 +27,12 @@ interface Page {
   cookie: string;
   stored: Record<string, string>;
   zodConfig: object | undefined;
+  events: string[];
 }
 
 interface WindowStub {
   matchMedia: () => { matches: boolean };
-  addEventListener: () => void;
+  addEventListener: (name: string) => void;
   __zod_globalConfig?: object;
 }
 
@@ -63,12 +64,15 @@ function run({
     },
     head: { appendChild: () => undefined },
   };
+  const events: string[] = [];
   const guard = (): void => {
     if (isStorageBlocked) throw new Error('blocked');
   };
   const windowStub: WindowStub = {
     matchMedia: () => ({ matches: isSystemDark }),
-    addEventListener: () => undefined,
+    addEventListener: (name) => {
+      events.push(name);
+    },
   };
   const context = createContext({
     document: documentStub,
@@ -93,6 +97,7 @@ function run({
     cookie: documentStub.cookie,
     stored: Object.fromEntries(store),
     zodConfig: windowStub.__zod_globalConfig,
+    events,
   };
 }
 
@@ -116,6 +121,13 @@ describe('the language of the app document', () => {
 
   it('ignores a value that is no language of ours', () => {
     assert.equal(run({ cookie: 'translate-language=xx"><script>', languages: ['de'] }).lang, 'de');
+  });
+});
+
+describe('the way out of a failed start', () => {
+  it('is only in the app document, a server page shows its text without any script', () => {
+    assert.ok(run({}).events.includes('unhandledrejection'));
+    assert.ok(!run({ serverLanguage: 'de' }).events.includes('unhandledrejection'));
   });
 });
 
