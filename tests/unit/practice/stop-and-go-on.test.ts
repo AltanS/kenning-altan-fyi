@@ -3,25 +3,17 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
 import type { LanguageContent } from '#app/components/practice/content/language-content';
-import { learnerSetup } from '#app/components/practice/learner/learner-setup';
-import { readPlan, type PlanPage } from '#app/components/practice/plan/read-plan';
-import { endSession } from '#app/components/practice/session/end-session';
-import { planToKeep } from '#app/components/practice/session/keep-plan';
-import { answerEvent, markEvent } from '#app/components/practice/session/review-events';
-import {
-  currentEntry,
-  openSession,
-  sessionReducer,
-  type SessionState,
-} from '#app/components/practice/session/session-state';
-import { startSession, type StartedSession } from '#app/components/practice/session/start-session';
-import type { Entry } from '#app/components/practice/session/task';
+import { markEvent } from '#app/components/practice/session/review-events';
+import { currentEntry } from '#app/components/practice/session/session-state';
+import { COURSE_FLOOR } from '#app/lib/page/learning';
 import { parseKv } from '#app/lib/store/kv-values';
 import type { Store } from '#app/lib/store/ports';
-import { COURSE_FLOOR } from '#app/lib/page/learning';
-import { DAY_MS } from '#app/lib/tutor/types';
+import { restOfPlan } from '#app/lib/tutor/today/resume-plan';
+import { settingsOf, type StartedPlan } from '#app/lib/tutor/today/started-plan';
+import { DAY_MS, skillKey } from '#app/lib/tutor/types';
 import { answer } from '../tutor/events';
-import { content, gap, language, NOW, pack, plannerFor, storeWith, TODAY, unit, word, wordKeyOf } from './helpers';
+import { content, gap, language, NOW, pack, storeWith, TODAY, unit, word, wordKeyOf } from './helpers';
+import { finish, hasAnswer, left, names, openPage, planPage, solve, solveMany } from './session-driver';
 
 const LEMMAS = ['durak', 'kitap', 'pencere', 'okul', 'ev'];
 
@@ -32,60 +24,6 @@ async function learnerStore(): Promise<Store> {
     await store.reviews.append(answer({ id: lemma, itemKey: wordKeyOf(lemma), day: TODAY - 4 }));
   return store;
 }
-
-interface OpenPage {
-  started: StartedSession;
-  state: SessionState;
-}
-
-/** Everything is new but the store, as after a reload. */
-async function openPage(store: Store, from: LanguageContent = content(), now = NOW): Promise<OpenPage> {
-  const [profiles, items] = await Promise.all([store.rows.profile.list(), store.rows.items.list()]);
-  const setup = learnerSetup({ profiles, items, uiLanguage: 'en' });
-  const started = await startSession({
-    store,
-    planner: plannerFor(store, from),
-    content: from,
-    setup,
-    request: { kind: 'plan', isShort: false },
-    clock: { now, isConfirmed: true },
-  });
-  return { started, state: openSession(started) };
-}
-
-async function planPage(store: Store): Promise<PlanPage> {
-  return readPlan(store, { planner: plannerFor(store), content: content(), profile: null, glossLang: 'en', now: NOW });
-}
-
-const hasAnswer = ({ task }: Entry): boolean => task.kind !== 'meet' && task.kind !== 'rule';
-
-/** What the hook of the page does for one line: the answer first, then the line, then the place in the plan. */
-async function solve(
-  store: Store,
-  { started, state }: OpenPage,
-  { isMiss = false, goesOn = true }: { isMiss?: boolean; goesOn?: boolean } = {},
-): Promise<OpenPage> {
-  const entry = currentEntry(state);
-  assert.ok(entry !== null && started.place !== null);
-  if (hasAnswer(entry)) {
-    const verdict = isMiss ? ({ kind: 'miss', errorTag: null } as const) : ({ kind: 'correct', slip: null } as const);
-    const place = { day: started.day, deviceId: 'phone', now: NOW };
-    await store.reviews.append(answerEvent({ entry, verdict, isHinted: false, self: null, askedAt: NOW }, place));
-  }
-  const next = goesOn ? sessionReducer(state, { type: 'advance', line: null, comesBack: isMiss }) : state;
-  if (goesOn) await store.kv.set('startedPlan', planToKeep(next, started.place));
-  return { started, state: next };
-}
-
-async function solveMany(store: Store, page: OpenPage, count: number): Promise<OpenPage> {
-  let at = page;
-  for (let line = 0; line < count; line += 1) at = await solve(store, at);
-  return at;
-}
-
-const nameOf = ({ step, isRepeat }: Entry): string => `${JSON.stringify(step)} ${isRepeat}`;
-const names = (queue: readonly Entry[]): string[] => queue.map(nameOf);
-const left = ({ state }: OpenPage): string[] => names(state.queue.slice(state.index));
 
 describe('a session that was stopped', () => {
   it('goes on with the same lines in the same order, wherever it stopped', async () => {
@@ -166,32 +104,54 @@ describe('the page of the day after a stop', () => {
 
   it('has "A few more" as a new plan once the first one is through', async () => {
     const store = await learnerStore();
-    const page = await openPage(store);
-    const end = await solveMany(store, page, page.started.queue.length);
-    assert.equal(currentEntry(end.state), null);
-    const facts = await endSession({
-      store,
-      planner: plannerFor(store),
-      content: content(),
-      glossLang: 'en',
-      day: TODAY,
-      countsForDay: true,
-      before: page.started.cards,
-      itemKeys: [],
-      now: NOW,
-    });
+    const facts = await finish(store, await openPage(store));
     const more = await openPage(store);
     assert.equal(facts.hasMore, more.started.queue.length > 0);
     assert.equal(more.started.place?.done, 0);
   });
 });
 
-describe('a started plan that does not fit any more', () => {
-  const fresh = async (store: Store, from?: LanguageContent, now?: number) => {
-    const { started } = await openPage(store, from, now);
-    assert.equal(started.place?.done, 0, 'the day is planned new');
-    return started;
+const fresh = async (store: Store, from?: LanguageContent, now?: number) => {
+  const { started } = await openPage(store, { from, now });
+  assert.equal(started.place?.done, 0, 'the day is planned new');
+  return started;
+};
+
+describe('a rule that was practised today', () => {
+  const itemKey = skillKey('tr', 'tr.a1.01');
+  const step = { kind: 'exercise', itemKey, exerciseId: 'tr.a1.01.1', why: 'weak-spot' } as const;
+  const started: StartedPlan = {
+    day: TODAY,
+    lang: 'tr',
+    settings: settingsOf(null),
+    mode: 'normal',
+    done: 1,
+    rest: [{ step, isRepeat: false, wordKey: null }],
   };
+  const answered = ['tr.a1.01.2', 'tr.a1.01.3'].map((exerciseId) =>
+    answer({ id: exerciseId, itemKey, day: TODAY, exercise: 'gap', exerciseId }),
+  );
+  const leftWhen = (isExtra: boolean): number | undefined =>
+    restOfPlan({
+      started,
+      isExtra,
+      learner: { lang: 'tr', today: TODAY, profile: null, answered },
+      units: [unit(1)],
+      skills: new Map([
+        [
+          itemKey,
+          { itemKey, reps: 2, introduced: true, heat: 2, pool: [{ id: step.exerciseId, type: 'gap', lastSeen: null }] },
+        ],
+      ]),
+      openWords: new Set(),
+    })?.rest.length;
+
+  it('has had its turn in the plan of the day, and may come again in "A few more"', () => {
+    assert.deepEqual([leftWhen(false), leftWhen(true)], [0, 1]);
+  });
+});
+
+describe('a started plan that does not fit any more', () => {
   const stoppedStore = async (): Promise<Store> => {
     const store = await learnerStore();
     await solveMany(store, await openPage(store), 3);

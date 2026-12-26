@@ -11,6 +11,7 @@ import {
   RETURN_BUDGET,
   SKILL_EXERCISES,
   UNIT_EXERCISES,
+  WEAK_SPOT_EXERCISES,
 } from '#app/lib/tutor/plan/budget';
 import { interleave } from '#app/lib/tutor/plan/interleave';
 import { pickItems, stagesFor } from '#app/lib/tutor/plan/pick-items';
@@ -28,6 +29,8 @@ interface DrawInput {
   why: StepWhy;
   /** Which exercises of the pool may be drawn at all. All of them when left out. */
   allow?: (item: PoolItem) => boolean;
+  /** Its own chance, when the draw must not depend on what was drawn before it. */
+  random?: Random;
 }
 
 type Draw = (input: DrawInput) => Step[];
@@ -40,10 +43,10 @@ interface Drawer {
 }
 
 /** Hands out exercises and never the same one twice in a session. */
-function drawer({ skills, today, random }: { skills: ReadonlyMap<string, Skill>; today: number; random: Random }): Drawer {
+function drawer({ skills, today, random: shared }: { skills: ReadonlyMap<string, Skill>; today: number; random: Random }): Drawer {
   const used = new Set<string>();
   const freeOf = (skill: Skill, allow: (item: PoolItem) => boolean): PoolItem[] => skill.pool.filter((item) => !used.has(item.id) && allow(item));
-  const draw: Draw = ({ itemKey, count, stages, why, allow = () => true }) => {
+  const draw: Draw = ({ itemKey, count, stages, why, allow = () => true, random = shared }) => {
     const skill = skills.get(itemKey);
     if (skill === undefined) return [];
     return pickItems({ skill: { ...skill, pool: freeOf(skill, allow) }, count, stages, today, random }).map((item): Step => {
@@ -136,7 +139,7 @@ function productionStep({ ready, inSession, exercises, today, random }: { ready:
   const left = exercises.withExercise(ready, allow);
   const near = left.filter((skill) => inSession.some((card) => card.itemKey === skill.itemKey));
   const [source] = shuffled(near.length > 0 ? near : left, random);
-  return source === undefined ? [] : exercises.draw({ itemKey: source.itemKey, count: 1, stages: [3], why: 'production', allow });
+  return source === undefined ? [] : exercises.draw({ itemKey: source.itemKey, count: 1, stages: [3], why: 'production', allow, random });
 }
 
 /** Ported from design/O3/ref/planner.ts, which was simulated. Pure: the same input gives the same steps. */
@@ -164,15 +167,16 @@ export const planSession: PlanSession = (input) => {
     return [{ kind: 'rule', itemKey: card.itemKey, form: 'recap' }, ...drills];
   });
 
-  const hottest = mode === 'normal' && !input.short && left >= 2 ? hottestSkill(skills, due.skills) : null;
+  const hottest = mode === 'normal' && !input.short && left >= WEAK_SPOT_EXERCISES ? hottestSkill(skills, due.skills) : null;
   if (hottest !== null) {
-    groups.push(draw({ itemKey: hottest.itemKey, count: 2, stages: [1, 2], why: 'weak-spot' }));
-    left -= 2;
+    groups.push(draw({ itemKey: hottest.itemKey, count: WEAK_SPOT_EXERCISES, stages: [1, 2], why: 'weak-spot' }));
+    left -= WEAK_SPOT_EXERCISES;
   }
 
   const allPlaced = due.words.length + due.skills.length === askable.length;
   const fresh = allPlaced && !input.short ? newMaterial({ input, mode, left, draw, random }) : [];
-  const production = productionStep({ ready, inSession: due.skills, exercises, today, random });
+  // The same sentence on another device, also when its plan holds other new things.
+  const production = productionStep({ ready, inSession: due.skills, exercises, today, random: seededFrom(`${input.seed}:make`) });
 
   const review = interleave([otherWords.map((card): Step => ({ kind: 'review-word', itemKey: card.itemKey })), ...groups], random);
   const opener: Step[] = easiest === undefined ? [] : [{ kind: 'review-word', itemKey: easiest.itemKey }];

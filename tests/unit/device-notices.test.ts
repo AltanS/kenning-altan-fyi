@@ -188,7 +188,7 @@ describe('words of an account that is signed out', () => {
   });
 
   it('are not mentioned before somebody has looked', () => {
-    const words = { areHere: async () => true, remove: async () => undefined };
+    const words = { areHere: async () => true, unsentCount: async () => 0, remove: async () => undefined };
     assert.equal(markup(createElement(ClosedWordsRow, { words })), '');
   });
 });

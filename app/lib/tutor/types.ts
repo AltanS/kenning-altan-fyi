@@ -467,7 +467,7 @@ export interface Skill {
 
 export interface PlanInput {
   today: number;
-  /** "<deviceId>:<day>:<session number>". */
+  /** "<day>:<session number>". Without the device, so that two devices of one learner draw the same exercises. */
   seed: string;
   size: Size;
   /** Days since the last answer, null when there is no history at all. */
@@ -574,11 +574,12 @@ export interface PlanLine {
 }
 
 /**
- * Derived on every opening of /practice. Nothing is stored for it but KvValues.lastFinishedDay.
+ * Derived on every opening of /practice from the review log, so that every device of the learner says the same.
+ * KvValues.lastFinishedDay only keeps the device that finished the day from opening it again.
  *   'first'    no answer exists at all.
  *   'ready'    the plan has steps and none was answered today.
  *   'started'  answers of today exist and steps remain: "Go on" plans again from the log.
- *   'done'     a session was finished today.
+ *   'done'     the answers of today, from any device, leave nothing of the plan of the day.
  *   'quiet'    the plan has no step: nothing is due and nothing new waits.
  */
 export type DayState = 'first' | 'ready' | 'started' | 'done' | 'quiet';

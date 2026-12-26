@@ -88,6 +88,20 @@ describe('GET /api/v2/sync/pull', () => {
     assert.equal(body.rows.length + rest.rows.length, 200);
   });
 
+  it('counts what the writers had seen as a part of the page', async () => {
+    const reader = await newReader();
+    const s = Object.fromEntries(Array.from({ length: SYNC_LIMITS.seenDevices }, (_, index) => [`${'字'.repeat(SYNC_LIMITS.deviceIdChars - 1)}${index}`, [SYNC_LIMITS.lamportMax]]));
+    const rows = Array.from({ length: SYNC_LIMITS.pullRows }, (_, index) => ({ ...listRow(`row ${index}`, { name: 'x'.repeat(1000) }), s }));
+    for (const half of [rows.slice(0, 250), rows.slice(250)]) {
+      const pushed = await send(pushRoute, { path: '/api/v2/sync/push', reader, json: { deviceId: 'device-a', epoch: null, rows: half } });
+      assert.equal(pushed.status, 200);
+    }
+    const response = await pull(reader, { since: '0' });
+    const bytes = (await response.clone().arrayBuffer()).byteLength;
+    assert.ok(bytes <= SYNC_LIMITS.pullBytes, `${bytes} bytes`);
+    assert.equal((await read(response, pullAnswer)).body.more, true);
+  });
+
   it('tells a device to start again when it knew another copy', async () => {
     const reader = await newReader();
     const epoch = await given(reader, ['one', 'two']);

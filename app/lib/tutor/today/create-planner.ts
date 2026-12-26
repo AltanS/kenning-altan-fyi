@@ -1,6 +1,11 @@
 /**
  * The plan for today, read through the store ports. `planToday` also keeps the exercises of its plan,
  * so that `resolveExercise` answers without another read.
+ *
+ * WHAT IS DONE TODAY FOLLOWS FROM THE LOG, because the log is what travels between two devices. Once an answer of
+ * today exists, the day is planned again from what was known before the first one, and the answers are taken out.
+ * Nothing left means done. What this device wrote down for itself comes first: the plan it started, and that it
+ * finished the day.
  */
 import type { Lang } from '#app/lib/lang';
 import type { FavoriteRow, LearnerItem, Stored } from '#app/lib/store/ports';
@@ -16,7 +21,7 @@ import { conceptStates, type ConceptStates } from '#app/lib/tutor/today/concepts
 import { courseWords, isStarred, ownCandidates, ownConcepts, type CourseWord } from '#app/lib/tutor/today/new-words';
 import type { PlannerDeps } from '#app/lib/tutor/today/ports';
 import { readLearner, type Learner } from '#app/lib/tutor/today/read-learner';
-import { restOfPlan } from '#app/lib/tutor/today/resume-plan';
+import { restOfDay, restOfPlan } from '#app/lib/tutor/today/resume-plan';
 import { sentenceTasks, type PlanWord } from '#app/lib/tutor/today/sentences';
 import type { StartedPlan } from '#app/lib/tutor/today/started-plan';
 import { foldCard, liveEvents } from '#app/lib/tutor/schedule/fold';
@@ -32,6 +37,7 @@ import {
   type PlanToday,
   type ResolvedExercise,
   type ResolveExercise,
+  type ReviewEvent,
   type SessionPlan,
   type Skill,
   type Step,
@@ -75,13 +81,13 @@ function daysAwayOf({ last, hasAnswers, today }: Learner): number | null {
   return hasAnswers ? 0 : null;
 }
 
-/** The skill cards without the answers from the future, so that such an answer opens or blocks no unit. */
-async function trustedCards({ deps, learner, cards, itemKeys }: { deps: PlannerDeps; learner: Learner; cards: ReadonlyMap<string, Card>; itemKeys: readonly string[] }): Promise<Map<string, Card>> {
+/** The cards as they are without some of their answers. */
+async function cardsWithout({ deps, isOut, cards, itemKeys }: { deps: PlannerDeps; isOut: (event: ReviewEvent) => boolean; cards: ReadonlyMap<string, Card>; itemKeys: readonly string[] }): Promise<Map<string, Card>> {
   const trusted = new Map(cards);
   await Promise.all(
     itemKeys.map(async (itemKey) => {
       const events = await deps.store.reviews.forItem(itemKey);
-      const kept = events.filter((event) => !learner.isAhead(event));
+      const kept = events.filter((event) => !isOut(event));
       if (kept.length === events.length) return;
       const card = foldCard(itemKey, kept);
       trusted.delete(itemKey);
@@ -90,6 +96,9 @@ async function trustedCards({ deps, learner, cards, itemKeys }: { deps: PlannerD
   );
   return trusted;
 }
+
+/** A second session of the day draws other exercises than the first. */
+const seedOf = ({ today, isFinishedToday }: { today: number; isFinishedToday: boolean }): string => `${today}:${isFinishedToday ? 1 : 0}`;
 
 /** Steps already due on each of the next seven days. */
 function loadOf(upcoming: readonly Card[], today: number): number[] {
@@ -108,8 +117,25 @@ async function readableRows({ deps, learner }: { deps: PlannerDeps; learner: Lea
   return [...rows.filter((row) => row.glossLang === glossLang), ...others.filter((_, index) => (listed[index] ?? null) !== null)];
 }
 
-async function gather({ deps, learner, now }: { deps: PlannerDeps; learner: Learner; now: number }): Promise<Gathered> {
-  const { lang, today, profile, rows, events } = learner;
+const isWordKey = (itemKey: string): boolean => cardKindOf(itemKey) === 'word';
+
+/**
+ * Words that came too late for the plan of today: they were looked up after its last new word was asked, or they came
+ * with a course that was started after it. Without this a finished day would open again with every word looked up.
+ */
+function lateWords({ learner, begun, rows, courseWordList }: { learner: Learner; begun: ReadonlySet<string>; rows: readonly LearnerItem[]; courseWordList: readonly CourseWord[] }): Set<string> {
+  const { answered, profile } = learner;
+  const ofNewWords = answered.filter(({ itemKey }) => begun.has(itemKey));
+  const until = Math.max(...(ofNewWords.length > 0 ? ofNewWords : answered).map(({ at }) => at));
+  const late = rows.filter(({ lastLookupAt }) => lastLookupAt > until).flatMap(candidateKeys);
+  return new Set(profile !== null && profile.updatedAt > until ? [...late, ...courseWordList.map(({ itemKey }) => itemKey)] : late);
+}
+
+/** `isMorning` reads the day as it was before its first answer. The new words and the new rule of the day keep their place in it. */
+async function gather({ deps, learner: found, now, isMorning = false }: { deps: PlannerDeps; learner: Learner; now: number; isMorning?: boolean }): Promise<Gathered> {
+  const learner: Learner = isMorning ? { ...found, ...found.before } : found;
+  const { lang, today, profile, rows, events, answered } = learner;
+  const isOut = (event: ReviewEvent): boolean => isMorning && event.kind === 'answer' && event.day === today;
   const { store } = deps;
   const pack = lang === null ? null : await deps.course(lang);
   const courseUnits = (pack?.units ?? []).toSorted((a, b) => a.order - b.order);
@@ -125,23 +151,30 @@ async function gather({ deps, learner, now }: { deps: PlannerDeps; learner: Lear
     store.kv.get('startedPlan'),
   ]);
   const skillKeys = lang === null ? [] : units.map((unit) => skillKey(lang, unit.id));
-  const todayKeys = events.filter((event) => event.kind === 'answer' && event.day === today).map((event) => event.itemKey);
+  const todayKeys = [...new Set(answered.map((event) => event.itemKey))];
   const vocabKeys = lang === null ? [] : courseWords({ lang, topics, units: courseUnits }).flatMap((word) => [word.itemKey, word.itemKey.replace(/:p$/u, ':r')]);
   // A meaning left out in one direction is left out in the other, so both are read for every due card.
   const siblingKeys = [...dueAll, ...upcomingAll].flatMap(({ itemKey }) => (itemKey.startsWith('c:') ? [itemKey.replace(/:p$/u, ':r'), itemKey.replace(/:r$/u, ':p')] : []));
   const startedKeys = (started?.rest ?? []).map(({ step, wordKey }) => wordKey ?? step.itemKey);
   const read = await readCards(deps, [...new Set([...startedKeys, ...skillKeys, ...todayKeys, ...vocabKeys, ...siblingKeys, ...rows.flatMap(candidateKeys)])]);
-  const cards = new Map([...read, ...dueAll.map((card) => [card.itemKey, card] as const)]);
+  const cardsNow = new Map([...read, ...dueAll.map((card) => [card.itemKey, card] as const)]);
+  const cards = isMorning ? await cardsWithout({ deps, isOut, cards: cardsNow, itemKeys: todayKeys }) : cardsNow;
+  const scheduled = [...dueAll, ...upcomingAll].filter(({ itemKey }) => !todayKeys.includes(itemKey)).concat(todayKeys.flatMap((itemKey) => cards.get(itemKey) ?? []));
 
   const heat = heatByUnit({ events, tags: [...(pack?.tags ?? []), ...own.tags], today });
-  const skills = lang === null ? new Map<string, Skill>() : await courseSkills({ lang, units, cards, heat, eventsOf: (itemKey) => store.reviews.forItem(itemKey) });
+  const skills = lang === null ? new Map<string, Skill>() : await courseSkills({ lang, units, cards, heat, eventsOf: async (itemKey) => (await store.reviews.forItem(itemKey)).filter((event) => !isOut(event)) });
   const empty = new Set([...skills.values()].filter((skill) => skill.pool.length === 0).map((skill) => skill.itemKey));
   // Only the course has an order in which units open.
   const order = skillKeys.slice(0, courseUnits.length);
-  const gateCards = await trustedCards({ deps, learner, cards, itemKeys: order });
+  // An answer from the future opens or blocks no unit.
+  const gateCards = await cardsWithout({ deps, isOut: (event) => isOut(event) || learner.isAhead(event), cards, itemKeys: order });
   const requires = new Map(courseUnits.map((unit, index) => [order[index] ?? '', unit.requires.map((id) => (lang === null ? id : skillKey(lang, id)))]));
   const startAt = Math.max(0, courseUnits.findIndex((unit) => unit.id === profile?.startUnit));
-  const nextSkill = isCourse ? unitGate({ order, requires, cards: gateCards, startAt, empty }) : null;
+  const introduced = [...cardsNow.values()].filter((card) => card.firstDay === today && card.status === 'active').map((card) => card.itemKey);
+  const begunSkills = introduced.filter((itemKey) => !isWordKey(itemKey));
+  const opens = isCourse ? unitGate({ order, requires, cards: gateCards, startAt, empty }) : null;
+  // A unit or a part of an own course that was begun by hand is the new one of the day.
+  const nextSkill = isMorning && isCourse && !begunSkills.includes(opens ?? '') ? (begunSkills[0] ?? opens) : opens;
 
   // Words of the units the learner has met, and of the one that may open now.
   const openUnits = courseUnits.filter((_, index) => cards.has(order[index] ?? '') || order[index] === nextSkill);
@@ -158,26 +191,28 @@ async function gather({ deps, learner, now }: { deps: PlannerDeps; learner: Lear
   const ownWords = ownCandidates({ ...owned, concepts });
   const isKnownSkill = (card: Card): boolean => card.kind !== 'skill' || skills.has(card.itemKey);
   const ofLang = (card: Card): boolean => langOfKey(card.itemKey) === lang && isKnownSkill(card) && !unreadable.has(card.itemKey);
-  const introduced = [...cards.values()].filter((card) => card.firstDay === today && card.status === 'active');
-  const session = sessionDay === today ? 1 : 0;
-  const deviceId = (await store.kv.get('deviceId')) ?? '';
+  const begunWords = new Set(introduced.filter(isWordKey));
+  const candidates = [...ownWords, ...fromCourse];
+  const late = isMorning ? lateWords({ learner, begun: begunWords, rows: readable, courseWordList }) : new Set<string>();
+  const waiting = candidates.filter((itemKey) => !begunWords.has(itemKey) && !late.has(itemKey));
+  // The mark of this device names no language. Answers of today in another one only: that was the plan it finished.
+  const isOfOther = answered.length === 0 && learner.last?.day === today;
+  const isFinishedToday = sessionDay === today && !isOfOther;
 
+  const planned = scheduled.filter(ofLang).filter(isKept);
   const input: PlanInput = {
     today,
-    seed: `${deviceId}:${today}:${session}`,
+    seed: seedOf({ today, isFinishedToday }),
     size: profile?.size ?? 'normal',
     daysAway: daysAwayOf(learner),
-    due: dueAll.filter(ofLang).filter(isKept),
-    load: loadOf(upcomingAll.filter(ofLang).filter(isKept), today),
-    introducedToday: {
-      words: introduced.filter((card) => cardKindOf(card.itemKey) === 'word').length,
-      units: introduced.filter((card) => cardKindOf(card.itemKey) === 'skill').length,
-    },
-    newWords: [...ownWords, ...fromCourse],
+    due: planned.filter((card) => card.dueDay <= today),
+    load: loadOf(planned, today),
+    introducedToday: isMorning ? { words: 0, units: 0 } : { words: begunWords.size, units: begunSkills.length },
+    newWords: isMorning ? [...candidates.filter((itemKey) => begunWords.has(itemKey)), ...waiting] : candidates,
     nextSkill,
     skills,
   };
-  return { learner: { ...learner, rows: readable }, input, cards, courseUnits, units, courseWordList, favorites, isFinishedToday: sessionDay === today, concepts, started };
+  return { learner: { ...learner, rows: readable }, input, cards, courseUnits, units, courseWordList, favorites, isFinishedToday, concepts, started };
 }
 
 /** The lemma of a word of the plan: from its row, from its own key, or from the word list. */
@@ -274,27 +309,46 @@ async function sentenceAgain({ deps, gathered, wordKey, exerciseId }: { deps: Pl
   return task ?? null;
 }
 
+function planOf(mode: SessionPlan['mode'], steps: Step[]): SessionPlan {
+  return { mode, steps, dueShown: steps.filter((step) => partOf(step) === 'bring-back').length, seconds: secondsOf(steps) };
+}
+
 interface Resumed extends Built {
   resumed: NonNullable<Today['resumed']>;
 }
 
-/** The plan of today from where the learner stopped. null when none was started, or when it does not fit any more. */
+/** The plan of today from where the learner stopped, without a step when it is through. null when there is none that fits. */
 async function resume({ deps, gathered }: { deps: PlannerDeps; gathered: Gathered }): Promise<Resumed | null> {
   const { started, learner, units, input } = gathered;
   const itemKeys = (started?.rest ?? []).flatMap(({ step, wordKey }) => wordKey ?? (step.kind === 'exercise' || step.kind === 'rule' ? [] : step.itemKey));
-  const kept = restOfPlan({ started, learner, units, skills: input.skills, openWords: await openWords({ deps, gathered, itemKeys }) });
+  const kept = restOfPlan({ started, learner, isExtra: gathered.isFinishedToday, units, skills: input.skills, openWords: await openWords({ deps, gathered, itemKeys }) });
   if (kept === null) return null;
   const found = await Promise.all(
     kept.rest.map(async ({ step, wordKey }) => (step.kind !== 'exercise' || wordKey === null ? null : sentenceAgain({ deps, gathered, wordKey, exerciseId: step.exerciseId }))),
   );
   const rest = kept.rest.filter(({ wordKey }, index) => wordKey === null || (found[index] ?? null) !== null);
-  if (rest.length === 0) return null;
-  const steps = rest.map(({ step }) => step);
   return {
-    plan: { mode: kept.mode, steps, dueShown: steps.filter((step) => partOf(step) === 'bring-back').length, seconds: secondsOf(steps) },
+    plan: planOf(kept.mode, rest.map(({ step }) => step)),
     tasks: found.filter((task) => task !== null),
     resumed: { done: kept.done, isRepeat: rest.map(({ isRepeat }) => isRepeat) },
   };
+}
+
+/** The plan of a day that has not begun, and the short one. */
+async function buildBoth({ deps, gathered, input }: { deps: PlannerDeps; gathered: Gathered; input: PlanInput }): Promise<{ full: Built; short: Built }> {
+  const [full, short] = await Promise.all([buildPlan({ deps, gathered, input }), buildPlan({ deps, gathered, input: { ...input, short: true } })]);
+  return { full, short };
+}
+
+/** What the answers of today, of any device, leave of the plan of the day. */
+async function restOfToday({ deps, learner, now }: { deps: PlannerDeps; learner: Learner; now: number }): Promise<{ full: Built; short: Built; hadSteps: boolean }> {
+  const morning = await gather({ deps, learner, now, isMorning: true });
+  const { full, short } = await buildBoth({ deps, gathered: morning, input: morning.input });
+  const restOf = ({ plan, tasks }: Built): Built => {
+    const entries = plan.steps.map((step) => ({ step, isRepeat: false, wordKey: null }));
+    return { plan: planOf(plan.mode, restOfDay(entries, learner.answered).map(({ step }) => step)), tasks };
+  };
+  return { full: restOf(full), short: restOf(short), hadSteps: full.plan.steps.length > 0 };
 }
 
 interface Plans {
@@ -337,22 +391,35 @@ export function createPlanner(deps: PlannerDeps): Planner {
   let units: Unit[] = [];
   const tasks = new Map<string, ResolvedExercise>();
 
+  // Added, never replaced: a session that is running keeps its sentences when the plan is made again.
+  const keepTasks = (built: readonly Built[]): void => {
+    for (const task of built.flatMap((one) => one.tasks)) tasks.set(task.item.id, task);
+  };
+
   const planToday: PlanToday = async (now) => {
     const learner = await readLearner({ store: deps.store, now, buildTime: deps.buildTime });
     const gathered = await gather({ deps, learner, now });
-    const kept = await resume({ deps, gathered });
     units = gathered.units;
-    if (kept !== null) {
-      for (const task of kept.tasks) tasks.set(task.item.id, task);
+    const kept = await resume({ deps, gathered });
+    if (kept !== null && kept.plan.steps.length > 0) {
+      keepTasks([kept]);
       return toToday({ deps, gathered, full: kept.plan, short: null, resumed: kept.resumed });
     }
-    const [full, short] = await Promise.all([
-      buildPlan({ deps, gathered, input: gathered.input }),
-      buildPlan({ deps, gathered, input: { ...gathered.input, short: true } }),
-    ]);
-    // Added, never replaced: a session that is running keeps its sentences when the plan is made again.
-    for (const task of [...short.tasks, ...full.tasks]) tasks.set(task.item.id, task);
-    return toToday({ deps, gathered, full: full.plan, short: short.plan });
+
+    const hasBegun = learner.answered.length > 0;
+    const isOver = gathered.isFinishedToday || (hasBegun && kept !== null);
+    const rest = hasBegun && !isOver ? await restOfToday({ deps, learner, now }) : null;
+    if (rest !== null && rest.full.plan.steps.length > 0) {
+      keepTasks([rest.short, rest.full]);
+      return toToday({ deps, gathered, full: rest.full.plan, short: rest.short.plan });
+    }
+
+    const isThrough = isOver || rest !== null;
+    const { full, short } = await buildBoth({ deps, gathered, input: { ...gathered.input, seed: seedOf({ today: learner.today, isFinishedToday: isThrough }) } });
+    keepTasks([short, full]);
+    // A day that never had a step, and has none now, is quiet and not done.
+    const isFinishedToday = isOver || (rest !== null && (rest.hadSteps || full.plan.steps.length > 0));
+    return toToday({ deps, gathered: { ...gathered, isFinishedToday }, full: full.plan, short: short.plan });
   };
 
   const resolveExercise: ResolveExercise = ({ itemKey, exerciseId }) => {

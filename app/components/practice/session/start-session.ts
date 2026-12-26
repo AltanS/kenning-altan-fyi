@@ -162,6 +162,8 @@ export async function startSession({
   await repairClock(store, clock);
   const today = await planner.planToday(now);
   const { day } = today.card;
+  // "A few more" after another device has finished the day: from here on this one knows it too.
+  if (request.kind === 'plan' && today.card.state === 'done') await store.kv.set('lastFinishedDay', day);
 
   const units = coursePackOf(content)?.units ?? [];
   if (request.kind === 'unit' && units.some((unit) => unit.id === request.unitId))

@@ -28,6 +28,8 @@ function earlyRepeats(run: readonly SimulatedDay[]): string[] {
   );
 }
 
+const sentenceOf = ({ steps }: SessionPlan): Step | undefined => steps.find((step) => step.kind === 'exercise' && step.why === 'production');
+
 describe('simulation of 180 days', () => {
   const everyDay: SimulatedDay[][] = [];
   const all: SimulatedDay[][] = [];
@@ -51,6 +53,12 @@ describe('simulation of 180 days', () => {
 
   it('makes the same plan from the same input', () => {
     for (const { input, plan } of everyDay[0] ?? []) assert.deepEqual(planSession(input), plan);
+  });
+
+  it('draws the same sentence whatever else is new that day, so that two devices do not ask for two', () => {
+    const days = everyDay.flat().filter(({ plan }) => sentenceOf(plan) !== undefined);
+    assert.ok(days.length > 100);
+    for (const { input, plan } of days) assert.deepEqual(sentenceOf(planSession({ ...input, newWords: [], nextSkill: null })), sentenceOf(plan));
   });
 
   // One seed is luck: single runs spread from 37 to 47. The middle of twenty is the claim.

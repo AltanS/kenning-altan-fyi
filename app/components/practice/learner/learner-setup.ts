@@ -1,6 +1,7 @@
 /** Which language is learned, and in which languages its meanings and its rules are read. */
 import { EXPLAIN_LANGS, LANGS, type ExplainLang, type Gloss, type Lang } from '#app/lib/lang';
 import type { LanguageProfile, LearnerItem, PersonProfile, ProfileRow } from '#app/lib/store/ports';
+import { activeLangOf } from '#app/lib/tutor/own-words/active-lang';
 import { glossLangOf } from '#app/lib/tutor/own-words/gloss-lang';
 
 export interface LearnerSetup {
@@ -35,8 +36,7 @@ export interface SetupInput {
 /** The rules for both languages are those of the planner (read-learner.ts), so the page and the plan never disagree. */
 export function learnerSetup({ profiles, items, uiLanguage }: SetupInput): LearnerSetup {
   const person = profiles.find((row): row is PersonProfile => row.kind === 'person') ?? null;
-  const [newest] = items.toSorted((a, b) => b.lastLookupAt - a.lastLookupAt);
-  const lang = person?.activeLang ?? newest?.lang ?? null;
+  const lang = activeLangOf({ profiles, items });
   const profileOf = (of: Lang | null): LanguageProfile | null =>
     profiles.find((row): row is LanguageProfile => row.kind === 'language' && row.id === of) ?? null;
   const explainIn = person?.explainIn ?? toExplainLang(uiLanguage);

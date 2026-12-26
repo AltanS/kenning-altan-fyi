@@ -16,6 +16,7 @@
   "noPack": "The course for {{language}} is not on this device yet.",
   "getCourse": "Get the course, {{size}}",
   "storedHere": "Your answers are kept on this device.",
+  "storedInAccount": "Your answers are kept on this device and copied to your account.",
   "newWords_one": "{{count}} new word",
   "newWords_other": "{{count}} new words",
   "noPackBody": "Practice with your own words works without it.",

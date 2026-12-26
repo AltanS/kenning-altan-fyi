@@ -1,6 +1,7 @@
 /** One read of everything the plan of today is made from. */
 import type { Lang } from '#app/lib/lang';
 import type { LanguageProfile, LearnerItem, PersonProfile, Stored } from '#app/lib/store/ports';
+import { activeLangOf } from '#app/lib/tutor/own-words/active-lang';
 import { glossLangOf } from '#app/lib/tutor/own-words/gloss-lang';
 import { langOfKey } from '#app/lib/tutor/plan/item-key';
 import { isFutureDay, resolveToday } from '#app/lib/tutor/schedule/clock';
@@ -15,7 +16,7 @@ const RECENT = 500;
 
 export interface Learner {
   lang: Lang | null;
-  profile: LanguageProfile | null;
+  profile: Stored<LanguageProfile> | null;
   /** The one language of all meanings, null before there is a word or a setting. */
   glossLang: Lang | null;
   lookupsIn: boolean;
@@ -27,6 +28,10 @@ export interface Learner {
   /** True for an answer dated after tomorrow: a clock ran ahead, or this one runs behind. */
   isAhead: (event: ReviewEvent) => boolean;
   events: ReviewEvent[];
+  /** The answers of today that count, in this language and from any device. */
+  answered: AnswerEvent[];
+  /** What the log said before the first of them. */
+  before: Pick<Learner, 'last' | 'hasAnswers' | 'events'>;
 }
 
 export async function readLearner({ store, now, buildTime }: { store: PlannerStore; now: number; buildTime: number }): Promise<Learner> {
@@ -37,14 +42,16 @@ export async function readLearner({ store, now, buildTime }: { store: PlannerSto
     store.reviews.since(now - LOG_DAYS * DAY_MS),
   ]);
   const person = profiles.find((row): row is Stored<PersonProfile> => row.kind === 'person');
-  // Before a profile exists, the newest looked-up word says which language is learned.
-  const [newest] = items.toSorted((a, b) => b.lastLookupAt - a.lastLookupAt);
-  const lang = person?.activeLang ?? newest?.lang ?? null;
+  const lang = activeLangOf({ profiles, items });
   const answers = liveEvents([...recent, ...events]).filter((event): event is AnswerEvent => event.kind === 'answer');
   // A clock behind the build is broken, so it judges no date.
   const clockDay = now < buildTime ? null : learningDay(now);
   const isAhead = (event: ReviewEvent): boolean => event.kind === 'answer' && clockDay !== null && isFutureDay(event.day, clockDay);
   const last = answers.findLast((event) => !isAhead(event)) ?? null;
+  const today = resolveToday({ now, buildTime, lastEventDay: last?.day ?? null });
+  const ofLang = events.filter((event) => langOfKey(event.itemKey) === lang);
+  const isOfToday = (event: ReviewEvent): boolean => event.kind === 'answer' && event.day === today && langOfKey(event.itemKey) === lang;
+  const earlier = answers.filter((event) => !isOfToday(event));
   const profile = profiles.find((row): row is Stored<LanguageProfile> => row.kind === 'language' && row.id === lang) ?? null;
   return {
     lang,
@@ -52,10 +59,12 @@ export async function readLearner({ store, now, buildTime }: { store: PlannerSto
     glossLang: glossLangOf({ lang, profile, rows: items }),
     lookupsIn: person?.lookupsIn ?? true,
     rows: items.filter((row) => row.lang === lang),
-    today: resolveToday({ now, buildTime, lastEventDay: last?.day ?? null }),
+    today,
     last,
     hasAnswers: answers.length > 0,
     isAhead,
-    events: events.filter((event) => langOfKey(event.itemKey) === lang),
+    events: ofLang,
+    answered: answers.filter(isOfToday),
+    before: { last: earlier.findLast((event) => !isAhead(event)) ?? null, hasAnswers: earlier.length > 0, events: ofLang.filter((event) => !isOfToday(event)) },
   };
 }
