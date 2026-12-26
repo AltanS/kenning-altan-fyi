@@ -16,6 +16,11 @@ export interface TestRun extends Direction {
   browserRefused: boolean;
 }
 
+export interface StartTest extends Direction {
+  /** True when nothing answers yet, or the reader asked for the better translator. */
+  getReady: boolean;
+}
+
 /** `onSettled` runs after every run, a failed one too. */
 export function useTestRun(onSettled: () => void) {
   const [run, setRun] = useState<TestRun | null>(null);
@@ -23,7 +28,7 @@ export function useTestRun(onSettled: () => void) {
   useEffect(() => () => running.current?.abort(), []);
 
   const start = useCallback(
-    ({ from, to }: Direction) => {
+    ({ from, to, getReady }: StartTest) => {
       running.current?.abort();
       const controller = new AbortController();
       running.current = controller;
@@ -42,9 +47,10 @@ export function useTestRun(onSettled: () => void) {
         to,
         sentences: TEST_SENTENCES[from],
         signal,
+        getReady,
         now: () => performance.now(),
         onProgress: (progress) => change(() => ({ progress })),
-        onReady: (readyMs) => change(() => ({ phase: 'running', readyMs })),
+        onFirstAnswer: (readyMs) => change(() => ({ phase: 'running', readyMs })),
         onSentence: (sentence) => change((shown) => ({ sentences: [...shown.sentences, sentence] })),
       });
       const settle = async (): Promise<void> => {

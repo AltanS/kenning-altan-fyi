@@ -5,6 +5,7 @@
 import type {
   DeviceTier,
   EngineChoice,
+  EngineOffer,
   EngineStatus,
   EngineTable,
   SecondAnswer,
@@ -48,18 +49,38 @@ function bestStatus(answers: EngineAnswer[]): EngineStatus {
   return (ready ?? browser ?? bergamot)?.status ?? { state: 'unavailable' };
 }
 
-/** A missing tap is for the screen to solve. Every other failure of the browser engine goes on with ours. */
-async function orElse(
-  preparing: Promise<void>,
-  fallback: () => Promise<void>,
-  signal: AbortSignal | undefined,
-): Promise<void> {
+function needsTap(error: Error): boolean {
+  return error instanceof EngineError && error.reason === 'needs-tap';
+}
+
+/** What it takes to get an engine that was passed over. None for one that is on its way or cannot work here. */
+function offerFor({ id, status }: EngineAnswer): EngineOffer | undefined {
+  if (status.state !== 'needs-download' && status.state !== 'failed') return undefined;
+  const offer: EngineOffer = { engine: id, needs: 'download' };
+  return status.bytes === undefined ? offer : { ...offer, bytes: status.bytes };
+}
+
+interface Fallback {
+  run: () => Promise<void>;
+  /** Whether ours translates this pair right now. */
+  isReady: () => Promise<boolean>;
+  signal: AbortSignal | undefined;
+}
+
+/**
+ * A missing tap is an error only while nothing else can answer: the screen then has to ask for the tap. Every
+ * other failure of the browser engine goes on with ours.
+ */
+async function orElse(preparing: Promise<void>, { run, isReady, signal }: Fallback): Promise<void> {
   try {
     await preparing;
   } catch (error) {
     signal?.throwIfAborted();
-    if (error instanceof EngineError && error.reason === 'needs-tap') throw error;
-    await fallback();
+    if (error instanceof Error && needsTap(error)) {
+      if (await isReady()) return;
+      throw error;
+    }
+    await run();
   }
 }
 
@@ -100,7 +121,11 @@ export function createTranslator(deps: TranslatorDeps): Translator {
       if (from === to) return Promise.resolve();
       const { browser, bergamot } = deps.engines;
       if (browserUnavailable.has(pairKey(from, to))) return bergamot.prepare(from, to, opts);
-      return orElse(browser.prepare(from, to, opts), () => bergamot.prepare(from, to, opts), opts?.signal);
+      return orElse(browser.prepare(from, to, opts), {
+        run: () => bergamot.prepare(from, to, opts),
+        isReady: async () => (await bergamot.status(from, to)).state === 'ready',
+        signal: opts?.signal,
+      });
     },
     async translate(request): Promise<TranslationResult> {
       const { text, from, to, signal } = request;
@@ -110,17 +135,25 @@ export function createTranslator(deps: TranslatorDeps): Translator {
       const choice = await choiceFor(from, to);
       const answers: EngineAnswer[] = [];
       const failures: Error[] = [];
+      // The first engine that was passed over is the best one, so only it is offered.
+      let offer: EngineOffer | undefined;
       for (const id of choice.first) {
         const answer = await ask(id, from, to);
         signal?.throwIfAborted();
         answers.push(answer);
-        if (answer.status.state !== 'ready') continue;
+        if (answer.status.state !== 'ready') {
+          offer ??= offerFor(answer);
+          continue;
+        }
         try {
           const result = await engineFor(id).translate(request);
-          return { ...result, role: 'first', weak: choice.weak.includes(id) };
+          const answered: TranslationResult = { ...result, role: 'first', weak: choice.weak.includes(id) };
+          return offer === undefined ? answered : { ...answered, offer };
         } catch (error) {
           signal?.throwIfAborted();
-          failures.push(error instanceof Error ? error : new Error(String(error)));
+          const failure = error instanceof Error ? error : new Error(String(error));
+          failures.push(failure);
+          if (needsTap(failure)) offer ??= { engine: id, needs: 'tap' };
         }
       }
       const failure = failures.at(-1);

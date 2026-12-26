@@ -7,7 +7,7 @@ import { useLabels } from './labels';
 import { isSameDirection, type Direction } from './pairs';
 import { TEST_SENTENCES } from './sentences';
 import type { Read } from './use-device-facts';
-import type { TestRun } from './use-test-run';
+import type { StartTest, TestRun } from './use-test-run';
 
 function RunStatus({ run }: { run: TestRun }) {
   const { t } = useTranslation('check');
@@ -50,11 +50,16 @@ function Sentences({ run }: { run: TestRun }) {
   );
 }
 
+/** Whether a translator for the pair answers without getting anything first. */
+function isInstalled(row: PairRow | undefined): boolean {
+  return row !== undefined && (row.reason === 'browser-ready' || row.pack === 'here');
+}
+
 export interface TestSectionProps {
   pair: Direction | null;
   pairs: Read<PairRow[]>;
   run: TestRun | null;
-  onStart: (direction: Direction) => void;
+  onStart: (test: StartTest) => void;
 }
 
 export function TestSection({ pair, pairs, run, onStart }: TestSectionProps) {
@@ -68,13 +73,26 @@ export function TestSection({ pair, pairs, run, onStart }: TestSectionProps) {
       {row?.packBytes !== null && row?.packBytes !== undefined && (
         <p className="mt-1 text-sm text-muted-foreground">{t('test.download', { size: labels.size(row.packBytes) })}</p>
       )}
-      <Button type="button" className="mt-3 min-h-11" disabled={pair === null || isBusy} onClick={() => pair !== null && onStart(pair)}>
+      <Button
+        type="button"
+        className="mt-3 min-h-11"
+        disabled={pair === null || pairs === undefined || isBusy}
+        onClick={() => pair !== null && onStart({ ...pair, getReady: !isInstalled(row) })}
+      >
         {t('test.button')}
       </Button>
       <div className="mt-2 text-sm" aria-live="polite">
         {run?.browserRefused === true && <p>{t('test.browserRefused')}</p>}
         {run !== null && <RunStatus run={run} />}
       </div>
+      {run?.phase === 'done' && run.sentences.some((sentence) => sentence.offer !== null) && (
+        <div className="mb-2 text-sm">
+          <p>{t('test.offer')}</p>
+          <Button type="button" variant="outline" className="mt-2 min-h-11" onClick={() => onStart({ from: run.from, to: run.to, getReady: true })}>
+            {t('test.getBetter')}
+          </Button>
+        </div>
+      )}
       {run !== null && <Sentences run={run} />}
     </SettingsSection>
   );

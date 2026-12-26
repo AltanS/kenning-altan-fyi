@@ -3,7 +3,7 @@
  * every device. It takes only the facts listed here: no typed text, no voice
  * name, no device name and no address, so nothing in it names the reader.
  */
-import type { Capability, TranslationEngineId } from '#app/lib/ai/contracts';
+import type { Capability, EngineOffer, TranslationEngineId } from '#app/lib/ai/contracts';
 import { pairKey, type Lang } from '#app/lib/lang';
 import type { PairChoice } from './choice';
 import type { Direction } from './pairs';
@@ -24,7 +24,7 @@ export interface ReportFacts {
   persisted: boolean | null;
   voiceCounts: readonly { lang: Lang; count: number }[];
   pairs: readonly (Direction & PairChoice)[];
-  test: (Direction & { readyMs: number | null; times: readonly number[]; engines: readonly TranslationEngineId[]; failure: TestFailure | null; browserRefused: boolean }) | null;
+  test: (Direction & { readyMs: number | null; times: readonly number[]; engines: readonly TranslationEngineId[]; failure: TestFailure | null; browserRefused: boolean; offer: EngineOffer | null }) | null;
 }
 
 /** Name and major version only. The whole user agent says more than a bug needs. */
@@ -60,10 +60,11 @@ function deviceLines(capability: Capability | null): string[] {
 function testLines(test: ReportFacts['test']): string[] {
   if (test === null) return ['test: not run'];
   const lines = [
-    `test ${pairKey(test.from, test.to)}: engine ${[...new Set(test.engines)].join(', ') || 'none'}, ready after ${test.readyMs === null ? 'never' : `${Math.round(test.readyMs)} ms`}`,
+    `test ${pairKey(test.from, test.to)}: engine ${[...new Set(test.engines)].join(', ') || 'none'}, first answer after ${test.readyMs === null ? 'never' : `${Math.round(test.readyMs)} ms`}`,
     `sentence ms: ${test.times.map((ms) => Math.round(ms)).join(' ') || 'none'}`,
   ];
   if (test.browserRefused) lines.push('browser translator: asked for another tap and was skipped');
+  if (test.offer !== null) lines.push(`offered: ${test.offer.engine}, needs a ${test.offer.needs}`);
   if (test.failure !== null) lines.push(`test failed: ${test.failure}`);
   return lines;
 }

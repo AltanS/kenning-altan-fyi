@@ -37,7 +37,7 @@
     "preparing": "Wird vorbereitet…",
     "preparingPercent": "Wird vorbereitet, {{percent}} %…",
     "running": "Übersetzt, {{done}} von {{total}} fertig.",
-    "done": "Bereit nach {{ready}} s. Ein typischer Satz dauerte {{typical}} ms. Übersetzer: {{translator}}.",
+    "done": "Erste Antwort nach {{ready}} s. Ein typischer Satz dauerte {{typical}} ms. Übersetzer: {{translator}}.",
     "ms": "{{ms}} ms",
     "failed": {
       "not-ready": "Auf diesem Gerät ist kein Übersetzer bereit.",
@@ -53,7 +53,9 @@
       "metered": "Der Download wartet, weil die Verbindung getaktet ist.",
       "unknown": "Der Test ist fehlgeschlagen. Kopiere das Ergebnis und schicke es mit einer Fehlermeldung."
     },
-    "browserRefused": "Der Übersetzer deines Browsers ließ sich nicht starten, deshalb wird der von Kenning getestet."
+    "browserRefused": "Der Übersetzer deines Browsers ließ sich nicht starten, deshalb wird der von Kenning getestet.",
+    "offer": "Für dieses Sprachpaar gibt es einen besseren Übersetzer.",
+    "getBetter": "Bessere Übersetzung holen"
   },
   "model": {
     "title": "Sprachmodell",
