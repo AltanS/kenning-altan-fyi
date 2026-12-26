@@ -1,0 +1,36 @@
+{
+ "items": {
+  "de.scene.plan.1": {
+   "hash": "a634134662ad50f8",
+   "solvers": {
+    "claude/sonnet-5-6": []
+   }
+  },
+  "de.scene.plan.3": {
+   "hash": "f91e538f3eb04ffc",
+   "solvers": {
+    "claude/sonnet-5-6": []
+   }
+  },
+  "de.scene.plan.4": {
+   "hash": "23596f7d97f10e87",
+   "solvers": {
+    "claude/sonnet-5-6": []
+   }
+  },
+  "de.scene.plan.5": {
+   "hash": "1a211b74012f13cc",
+   "solvers": {
+    "claude/sonnet-5-6": []
+   }
+  },
+  "de.scene.plan.6": {
+   "hash": "640b0b25f92ecfbd",
+   "solvers": {
+    "claude/sonnet-5-6": [
+     "Ja, ich rufe Sie morgen an."
+    ]
+   }
+  }
+ }
+}

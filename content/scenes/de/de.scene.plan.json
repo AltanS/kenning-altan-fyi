@@ -62,7 +62,7 @@
       "task": {
         "id": "de.scene.plan.2", "type": "translate",
         "gloss": {"en": "Yes, I am coming along.", "es": "Sí, voy contigo.", "tr": "Evet, ben de geliyorum."},
-        "accepted": ["Ja, ich komme (auch) (gern) mit.", "Ja, ich komme mit dir mit.", "Ja, (sehr) gern."],
+        "accepted": ["Ja, ich komme (auch) (gern) mit.", "Ja, ich komme mit dir mit.", "Ja, ich komme auch (gern).", "Ja, (sehr) gern."],
         "wrong": [
           {"answer": "Ja, ich mitkomme.", "tag": "de.sep.not-split"},
           {"answer": "Ja, mitkomme ich.", "tag": "de.sep.not-split"},

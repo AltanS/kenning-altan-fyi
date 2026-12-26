@@ -106,8 +106,8 @@
     },
     {
       "id": "5",
-      "partner": "Und, wie ist die Suppe?",
-      "gloss": {"en": "And how is the soup?", "es": "¿Y qué tal la sopa?", "tr": "Çorba nasıl?"},
+      "partner": "Ist die Suppe gut?",
+      "gloss": {"en": "Is the soup good?", "es": "¿Está buena la sopa?", "tr": "Çorba güzel mi?"},
       "task": {
         "id": "de.scene.cafe.5", "type": "gap",
         "sentence": "Ja, ___ ist sehr gut.",
