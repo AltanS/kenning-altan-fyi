@@ -62,7 +62,9 @@ document.getElementById('copy').addEventListener('click', async (event) => {
   const field = document.getElementById('result');
   field.hidden = false;
   field.value = resultText();
-  field.select();
+  // Phones need the focus and an explicit range: select() alone leaves a read only field unselected on some.
+  field.focus();
+  field.setSelectionRange(0, field.value.length);
   let isCopied = document.execCommand('copy');
   if (!isCopied && navigator.clipboard) isCopied = await navigator.clipboard.writeText(field.value).then(() => true, () => false);
   event.target.textContent = isCopied ? 'Copied' : 'Select the text below and copy it';

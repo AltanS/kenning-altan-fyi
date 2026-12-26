@@ -15,6 +15,7 @@ Answer as a fluent speaker of the course language would:
   inf is the infinitive.
 - "order": one sentence made of all "chips", each used once.
 - "translate": the sentence in the course language.
+- "before" is in a dialogue: what the other person said just before. Your answer replies to it.
 
 Give up to 3 answers per exercise: only ones a fluent person would really give, the most natural first.
 Do not look for tricks. If no answer is possible, give an empty list.

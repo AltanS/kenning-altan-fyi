@@ -22,7 +22,7 @@ import { eligible } from '../../scripts/content/pack/eligible';
 import { buildBank } from '../../scripts/content/sentences/bank';
 import { proofread } from '../../scripts/content/sentences/proofread';
 import { downloadExports, exportsIn } from '../../scripts/content/sentences/tatoeba-files';
-import { formatResult, isGreen, markSolved, writeChecks } from '../../scripts/content/results';
+import { formatResult, markSolved, redReasons, writeChecks } from '../../scripts/content/results';
 import { REAL_TOOLS, runChecks } from '../../scripts/content/run';
 import { printError } from '../lib/output';
 
@@ -220,5 +220,9 @@ async function check(path: string, flags: CheckFlags): Promise<void> {
   const result = await runChecks(corpus, { ...REAL_TOOLS, blind: flags.blind === true ? blindConfig(process.env) : null });
   console.log(formatResult(result, process.cwd()).join('\n'));
   if (flags.write === true) writeChecks(result, corpus);
-  if (!isGreen(result, flags.release === true)) process.exitCode = 1;
+  const reasons = redReasons(result, flags.release === true);
+  if (reasons.length === 0) return;
+  // The exit code never stands alone: a missing tool is not a finding, and reads like a pass above the fold.
+  printError(`not green: ${reasons.join(', ')}`);
+  process.exitCode = 1;
 }

@@ -28,8 +28,17 @@ export function headOfLemma(claim: Claim): string {
   return claim.lemma.split(' ').at(-1) ?? claim.lemma;
 }
 
+/** "iş yerine" for the cue "iş": the key goes on from the cue itself, so its last word carries the case. */
+function goesOnFromLemma(claim: Claim): boolean {
+  if (claim.match !== 'case') return false;
+  const words = spacedWords(claim.key);
+  const lemma = claim.lemma.split(' ');
+  return words.length > lemma.length && lemma.every((word, index) => same(words[index] ?? '', word));
+}
+
 /** The word of the key that answers it. A key of more words ("geliyor musun") goes on after it. */
 export function formWord(claim: Claim): string {
+  if (goesOnFromLemma(claim)) return spacedWords(claim.key).at(-1) ?? '';
   return spacedWords(claim.key)[claim.lemma.split(' ').length - 1] ?? '';
 }
 
@@ -101,6 +110,8 @@ function isWanted(claim: Claim, morphemes: string, kind: LemmaKind): boolean {
 export function holds(claim: Claim, formHits: readonly Analysis[], lemmaHits: readonly Analysis[]): boolean {
   if (!keepsFirstWords(claim)) return false;
   const kind = kindOfLemma(claim, lemmaHits);
+  // The last word of "iş yerine" is no form of iş, only its case is asked.
+  if (goesOnFromLemma(claim)) return formHits.some((hit) => isWanted(claim, hit.morphemes, kind));
   const made = derivations(lemmaHits);
   return formHits.some(
     (hit) =>

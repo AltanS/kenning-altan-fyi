@@ -8,11 +8,16 @@ import type { CheckName } from './report';
 import type { RunResult } from './run';
 
 /** With `release`, a check that did not run is a failure too. */
-export function isGreen({ outcomes }: RunResult, release: boolean): boolean {
-  return outcomes.every((outcome) => {
-    if (outcome.findings.length > 0) return false;
-    return outcome.status === 'ran' || (!release && outcome.cause === 'missing-input');
+export function redReasons({ outcomes }: RunResult, release: boolean): string[] {
+  return outcomes.flatMap((outcome) => {
+    if (outcome.findings.length > 0) return [`${outcome.check} rejected something`];
+    if (outcome.status === 'ran' || (!release && outcome.cause === 'missing-input')) return [];
+    return [`${outcome.check} did not run (${outcome.cause.replace('-', ' ')})`];
   });
+}
+
+export function isGreen(result: RunResult, release: boolean): boolean {
+  return redReasons(result, release).length === 0;
 }
 
 export function formatResult({ outcomes }: RunResult, cwd: string): string[] {

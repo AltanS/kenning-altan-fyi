@@ -9,7 +9,8 @@ import { keysOf, rightSentences, wordsOf, type PlacedItem } from '../items';
 import type { Corpus } from '../load';
 import { collector, type Finding, type Say } from '../report';
 import { formWord, headOfLemma, holds, type Claim } from '../zemberek/claim';
-import { slotMorphemes, isVerbSlot } from '../zemberek/slots';
+import { holdsQuestion, questionWords } from '../zemberek/question';
+import { slotMorphemes, isVerbSlot, questionMorphemes } from '../zemberek/slots';
 import type { Morphology } from '../zemberek/runner';
 
 interface Text {
@@ -77,6 +78,7 @@ function gapClaim(file: string, item: ExerciseItem): Claim[] {
 }
 
 function formClaims(file: string, item: FormItem, say: Say): Claim[] {
+  if (questionMorphemes(item.slot) !== null) return [];
   const wanted = slotMorphemes(item.slot);
   if (wanted === null) {
     say(item.id, `slot ${item.slot} cannot be checked, add it to scripts/content/zemberek/slots.ts`);
@@ -86,6 +88,7 @@ function formClaims(file: string, item: FormItem, say: Say): Claim[] {
 }
 
 function checkForms(corpus: Corpus, items: readonly PlacedItem[], morphology: Morphology, into: Finding[]): void {
+  checkQuestions(items, morphology, into);
   const claims: Claim[] = items.flatMap(({ file, item }) =>
     item.type === 'form' ? formClaims(file, item, collector('forms', file, into)) : gapClaim(file, item),
   );
@@ -107,6 +110,19 @@ function checkForms(corpus: Corpus, items: readonly PlacedItem[], morphology: Mo
     const hint = right.length > 0 ? `Zemberek builds ${right.join(' or ')}` : 'Zemberek builds no such form';
     const kind = isVerbSlot(fullMorphemes(claim)) ? 'verb form' : 'form';
     collector('forms', claim.file, into)(claim.id, `"${claim.key}" is not the ${kind} ${fullMorphemes(claim)} of ${claim.lemma}. ${hint}`);
+  }
+}
+
+function checkQuestions(items: readonly PlacedItem[], morphology: Morphology, into: Finding[]): void {
+  const claims = items.flatMap(({ file, item }) => {
+    if (item.type !== 'form') return [];
+    const particle = questionMorphemes(item.slot);
+    return particle === null ? [] : keysOf(item, TR).map((key) => ({ file, id: item.id, lemma: item.lemma, particle, key }));
+  });
+  if (claims.length === 0) return;
+  const analyses = morphology.analyse(claims.flatMap(questionWords));
+  for (const claim of claims.filter((entry) => !holdsQuestion(entry, (word) => analyses.get(word) ?? []))) {
+    collector('forms', claim.file, into)(claim.id, `"${claim.key}" is not the question form ${claim.particle} of ${claim.lemma}: the word, then the particle, as in "geliyor musun"`);
   }
 }
 

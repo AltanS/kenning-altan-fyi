@@ -21,6 +21,15 @@ const NOUN = new Map(Object.entries({
 /** The lemma of a verb slot is the infinitive. */
 const VERB = new Map(Object.entries({ yor: 'Verb,Prog1', 'neg.yor': 'Verb,Neg,Prog1', past: 'Verb,Past', 'neg.past': 'Verb,Neg,Past' }));
 
+/**
+ * "question.2sg": the question particle with its person, after the asked word ("geliyor musun",
+ * "yorgun musun"). The morphemes are those of the particle. null for another slot.
+ */
+export function questionMorphemes(slot: string): string | null {
+  const ending = PERSONS.get(/^question\.([123](?:sg|pl))$/u.exec(slot)?.[1] ?? '');
+  return ending === undefined ? null : `Ques,Pres,${ending}`;
+}
+
 /** The accepted morpheme strings for a slot, or null when the slot cannot be checked this way. */
 export function slotMorphemes(slot: string): string[] | null {
   const noun = NOUN.get(slot);

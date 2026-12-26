@@ -19,6 +19,8 @@ export interface SolverTask {
   type: ExerciseItem['type'];
   meaningLanguage: Lang;
   meaning: string;
+  /** In a scene: what the partner said just before, without it "Ja, ___ ist sehr gut." has no answer. */
+  before?: string;
   sentence?: string;
   hint?: string;
   word?: string;
@@ -32,6 +34,11 @@ export function solverTask(item: ExerciseItem, meaningLanguage: Lang): SolverTas
   if (item.type === 'form') return { ...base, word: item.lemma, form: item.slot };
   if (item.type === 'order') return { ...base, chips: item.tokens.toSorted() };
   return base;
+}
+
+/** Task id to the partner's line of its turn. */
+function partnerLines(corpus: Corpus): Map<string, string> {
+  return new Map(corpus.scenes.flatMap(({ value }) => value.turns.map((turn) => [turn.task.id, turn.partner] as const)));
 }
 
 /** Items that two families have not solved as they are now. */
@@ -57,6 +64,7 @@ export function exportTasks(corpus: Corpus, { out, all = false, only }: ExportOp
   if (existsSync(out) && readdirSync(out).length > 0) throw new Error(`${out} is not empty, export into a new folder`);
   const hashes = new Map<string, string>();
   const files = new Map<string, { courseLanguage: Lang; exercises: SolverTask[] }>();
+  const before = partnerLines(corpus);
   const owners = targetOwners(corpus).toSorted((a, b) => (a.id < b.id ? -1 : 1));
   for (const lang of LANGS.filter((candidate) => only === undefined || candidate === only)) {
     const glossLangs = LANGS.filter((other) => other !== lang);
@@ -66,7 +74,7 @@ export function exportTasks(corpus: Corpus, { out, all = false, only }: ExportOp
         // The language follows the place in the unit, so a second export asks the same way.
         const glossLang = glossLangs[owner.items.indexOf(item) % glossLangs.length] ?? 'en';
         hashes.set(item.id, itemHash(item, lang));
-        return solverTask(item, glossLang);
+        return Object.assign(solverTask(item, glossLang), { before: before.get(item.id) });
       }),
     );
     for (let start = 0; start < tasks.length; start += ITEMS_PER_FILE) {

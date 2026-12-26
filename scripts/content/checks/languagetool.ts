@@ -36,24 +36,54 @@ interface Sentence {
   text: string;
 }
 
+/** Per word the lemmas of LanguageTool's tagger dictionary, in the order of the words. */
+export type Tagger = (code: string, words: readonly string[]) => string[][];
+
 const outputSchema = z.looseObject({
   matches: z.array(z.looseObject({ offset: z.number(), length: z.number(), message: z.string(), rule: z.looseObject({ id: z.string(), issueType: z.string().default('') }) })),
 });
 
-export const languageTool: LanguageTool = (code, text) => {
+/** One run of the command line over a text, which it reads from a file. */
+function runOn(text: string, flags: readonly string[]): string {
   const directory = mkdtempSync(join(tmpdir(), 'kenning-lt-'));
   try {
     const file = join(directory, 'sentences.txt');
     writeFileSync(file, text);
     const bin = process.env.LANGUAGETOOL_BIN ?? 'languagetool-commandline';
-    const result = spawnSync(bin, ['--json', '-c', 'utf-8', '-l', code, file], { encoding: 'utf8', maxBuffer: 1 << 28 });
+    const result = spawnSync(bin, [...flags, file], { encoding: 'utf8', maxBuffer: 1 << 28 });
     if (result.error !== undefined) throw new ToolMissing(`${bin} did not start: ${result.error.message}`);
     if (result.status !== 0) throw new Error(`LanguageTool failed: ${result.stderr}`);
-    const json = result.stdout.slice(result.stdout.indexOf('{'));
-    return outputSchema.parse(JSON.parse(json)).matches.map((match) => ({ offset: match.offset, length: match.length, message: match.message, rule: match.rule.id, issueType: match.rule.issueType }));
+    return result.stdout;
   } finally {
     rmSync(directory, { recursive: true, force: true });
   }
+}
+
+export const languageTool: LanguageTool = (code, text) => {
+  const output = runOn(text, ['--json', '-c', 'utf-8', '-l', code]);
+  const json = output.slice(output.indexOf('{'));
+  return outputSchema.parse(JSON.parse(json)).matches.map((match) => ({ offset: match.offset, length: match.length, message: match.message, rule: match.rule.id, issueType: match.rule.issueType }));
+};
+
+/**
+ * "<S> Annas[Anna/EIG:GEN,O] ..." One paragraph per word gives one such line per word. The first bracket
+ * is the word, or its first part where the tokenizer cuts it ("Ali's"), which is the part with the lemma.
+ */
+export function parseTagged(output: string): string[][] {
+  return output
+    .split('\n')
+    .filter((line) => line.startsWith('<S> '))
+    .map((line) => {
+      const entries = /^<S> [^[]*\[([^\]]*)\]/u.exec(line)?.[1]?.split(',') ?? [];
+      // "lemma/TAG". Tags that start with "_" are chunk labels, entries without "/" are not readings.
+      return Array.from(new Set(entries.flatMap((entry) => /^([^/<]+)\/(?!_)/u.exec(entry)?.[1] ?? [])));
+    });
+}
+
+export const tagger: Tagger = (code, words) => {
+  const lines = parseTagged(runOn(words.join('\n\n'), ['--taggeronly', '-c', 'utf-8', '-l', code]));
+  if (lines.length !== words.length) throw new Error(`LanguageTool tagged ${lines.length} of ${words.length} words`);
+  return lines;
 };
 
 function sentences(corpus: Corpus, items: readonly PlacedItem[], lang: LtLang): Sentence[] {

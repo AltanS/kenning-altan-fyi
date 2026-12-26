@@ -9,7 +9,7 @@ import { loadCorpus } from '../../../scripts/content/load.ts';
 import { isGreen, passedChecks, writeChecks } from '../../../scripts/content/results.ts';
 import { runChecks, type Tools } from '../../../scripts/content/run.ts';
 import { jarPath, zemberek, ToolMissing } from '../../../scripts/content/zemberek/runner.ts';
-import { messages, NO_TOOLS, outcomesOf, readUnit, writeTree } from './harness.ts';
+import { concept, messages, NO_TOOLS, outcomesOf, readUnit, writeTree } from './harness.ts';
 
 /** Reads every word, and knows no case ending. */
 const DEAF: Tools = {
@@ -63,9 +63,19 @@ describe('LanguageTool', () => {
   });
 });
 
+describe('the word list and the lemmas', () => {
+  it('takes any form of a listed word, and keeps a word without a listed lemma', async () => {
+    const unit = readUnit('de');
+    const tree = writeTree(unit, { 'words.json': JSON.stringify([concept('x', {})]) });
+    const found = async (lemmas: string[]) => messages(await outcomesOf(tree, { ...NO_TOOLS, tagger: (_code, words) => words.map(() => lemmas) }), 'vocabulary');
+    assert.deepEqual(await found(['x']), []);
+    assert.ok((await found(['y'])).some((message) => message.includes('not known for this unit')));
+  });
+});
+
 describe('the word list', () => {
   const word = { lemma: 'x', forms: {} };
-  const concept = {
+  const noun = {
     id: 'x', topic: 'home', band: 1, pos: 'noun',
     words: { en: word, de: word, es: word, tr: word },
     example: { en: 'x', de: 'x', es: 'x', tr: 'x' },
@@ -73,7 +83,7 @@ describe('the word list', () => {
   };
 
   it('rejects a sentence with a word that is not known for the unit', async () => {
-    const outcomes = await outcomesOf(writeTree(readUnit('de'), { 'words.json': JSON.stringify([concept]) }));
+    const outcomes = await outcomesOf(writeTree(readUnit('de'), { 'words.json': JSON.stringify([noun]) }));
     assert.ok(messages(outcomes, 'vocabulary').some((message) => message.includes('not known for this unit')));
   });
 

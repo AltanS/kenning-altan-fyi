@@ -1,15 +1,26 @@
 /**
  * Every word the course shows is known for its unit (SPEC 5): the word list up to the unit's band,
- * the function words, the unit's and earlier units' new concepts, and the names. Of the accepted answers
- * only the first counts: the others are what a learner may bring from elsewhere.
+ * the function words, the unit's and earlier units' new concepts, and the names, in any of their forms.
+ * Of the accepted answers only the first counts: the others are what a learner may bring from elsewhere.
  */
-import { plain, type Lang } from '#app/lib/lang';
+import { LANGS, plain, type Lang } from '#app/lib/lang';
 import type { ExerciseItem, Scene, Unit } from '#app/lib/tutor/types';
-import { normalise } from '../engine';
 import { rightSentences, wordsOf } from '../items';
+import { lemmasOf, unlisted, withoutKnownLemma, type LemmaTools } from '../known';
 import type { Corpus, Loaded } from '../load';
-import { collector, type Finding } from '../report';
+import { collector, type Finding, type Say } from '../report';
 import { formsOf, wordSet } from '../words';
+
+/** A text of a course that must hold only known words. */
+export interface Shown {
+  say: Say;
+  id: string;
+  /** Before the list of unknown words. */
+  message: string;
+  lang: Lang;
+  known: ReadonlySet<string>;
+  words: string[];
+}
 
 function bandFor(order: number): number {
   return order <= 4 ? 1 : order <= 8 ? 2 : 3;
@@ -32,16 +43,12 @@ function itemTexts(item: ExerciseItem, lang: Lang): string[] {
   return [model, item.sentence, item.cue ?? ''];
 }
 
-function checkOne(corpus: Corpus, { file, value: unit }: Loaded<Unit>, into: Finding[]): void {
+function shownByUnit(corpus: Corpus, { file, value: unit }: Loaded<Unit>, into: Finding[]): Shown[] {
   const say = collector('vocabulary', file, into);
   const known = knownFor(corpus, unit);
-  const report = (id: string, texts: readonly string[]): void => {
-    const unknown = new Set(texts.flatMap(wordsOf).filter((word) => !known.has(normalise(word, unit.lang))));
-    if (unknown.size > 0) say(id, `not known for this unit: ${[...unknown].join(', ')}`);
-  };
-  for (const item of unit.items) report(item.id, itemTexts(item, unit.lang));
+  const shown = (id: string, texts: readonly string[]): Shown => ({ say, id, message: 'not known for this unit', lang: unit.lang, known, words: texts.flatMap(wordsOf) });
   const examples = [...unit.rule.examples, ...(unit.rule.mix ?? [])].map((example) => plain(example.target));
-  report('rule', examples);
+  return [...unit.items.map((item) => shown(item.id, itemTexts(item, unit.lang))), shown('rule', examples)];
 }
 
 /** What of a scene is said in the course language. `talk.role` is an order to the model and is never said. */
@@ -60,23 +67,41 @@ function sceneTexts({ turns, talk, lang }: Scene): [string, string][] {
 }
 
 /** A scene may use what the unit it follows may use, and the partner's name. */
-function checkScene(corpus: Corpus, { file, value: scene }: Loaded<Scene>, into: Finding[]): void {
+function shownByScene(corpus: Corpus, { file, value: scene }: Loaded<Scene>, into: Finding[]): Shown[] {
   const say = collector('vocabulary', file, into);
   const unit = corpus.units.map((loaded) => loaded.value).find((candidate) => candidate.id === scene.after);
   if (unit === undefined) {
     say(scene.id, `the unit ${scene.after} that it follows is not here, so its words cannot be checked`);
-    return;
+    return [];
   }
   const known = new Set([...knownFor(corpus, unit), ...wordSet([scene.partner.name], scene.lang)]);
-  const unknown = new Map<string, Set<string>>();
-  for (const [where, text] of sceneTexts(scene)) {
-    const words = wordsOf(text).filter((word) => !known.has(normalise(word, scene.lang)));
-    if (words.length > 0) unknown.set(where, new Set([...(unknown.get(where) ?? []), ...words]));
-  }
-  for (const [where, words] of unknown) say(where, `not known after ${scene.after}: ${[...words].join(', ')}`);
+  const byPlace = new Map<string, string[]>();
+  for (const [where, text] of sceneTexts(scene)) byPlace.set(where, [...(byPlace.get(where) ?? []), ...wordsOf(text)]);
+  return [...byPlace].map(([id, words]) => ({ say, id, message: `not known after ${scene.after}`, lang: scene.lang, known, words }));
 }
 
-export function checkVocabulary(corpus: Corpus, into: Finding[]): void {
-  for (const unit of corpus.units.filter((loaded) => loaded.isTarget)) checkOne(corpus, unit, into);
-  for (const scene of corpus.scenes.filter((loaded) => loaded.isTarget)) checkScene(corpus, scene, into);
+export function shownByCourse(corpus: Corpus, into: Finding[]): Shown[] {
+  return [
+    ...corpus.units.filter((loaded) => loaded.isTarget).flatMap((unit) => shownByUnit(corpus, unit, into)),
+    ...corpus.scenes.filter((loaded) => loaded.isTarget).flatMap((scene) => shownByScene(corpus, scene, into)),
+  ];
+}
+
+/** Reports the unknown words. The tools are asked once per language, and only about words that are not listed. */
+export function reportUnknown(corpus: Corpus, shown: readonly Shown[], tools: LemmaTools): void {
+  const names = new Map(LANGS.map((lang) => [lang, wordSet(corpus.names, lang)]));
+  const open = shown.map((text) => ({
+    text,
+    words: unlisted({ lang: text.lang, words: text.words, known: text.known, names: names.get(text.lang) ?? new Set() }),
+  }));
+  const lemmas = new Map(
+    [...new Set(open.map(({ text }) => text.lang))].map((lang) => [
+      lang,
+      lemmasOf(tools, lang, open.filter(({ text }) => text.lang === lang).flatMap(({ words }) => words)),
+    ]),
+  );
+  for (const { text, words } of open) {
+    const unknown = withoutKnownLemma(text.lang, words, text.known, lemmas.get(text.lang) ?? new Map());
+    if (unknown.length > 0) text.say(text.id, `${text.message}: ${[...new Set(unknown)].join(', ')}`);
+  }
 }

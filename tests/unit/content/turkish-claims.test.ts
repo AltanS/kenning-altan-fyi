@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { holds, type Claim } from '../../../scripts/content/zemberek/claim.ts';
+import { formWord, holds, type Claim } from '../../../scripts/content/zemberek/claim.ts';
 
 const claim = (lemma: string, wanted: string, key: string): Claim => ({ file: 'f', id: 'i', lemma, wanted: [wanted], match: 'exact', key });
 const hit = (lemma: string, morphemes: string) => ({ lemma, pos: morphemes.split(',')[0] ?? '', morphemes });
@@ -41,6 +41,13 @@ describe('a Turkish form claim', () => {
   it('reads a hyphenated word as one, and a circumflex as optional', () => {
     assert.ok(holds(claim('e-posta', 'Noun,A3pl', 'e-postalar'), [hit('e-posta', 'Noun,A3pl')], [hit('e-posta', 'Noun,A3sg')]));
     assert.ok(holds(claim('ilaç', 'Noun,A3sg,Loc', 'ilaçta'), [hit('ilâç', 'Noun,A3sg,Loc')], [hit('ilâç', 'Noun,A3sg')]));
+  });
+
+  it('reads the case on the last word of a key that goes on from its cue', () => {
+    const work: Claim = { file: 'f', id: 'i', lemma: 'iş', wanted: ['Dat'], match: 'case', key: 'iş yerine' };
+    assert.equal(formWord(work), 'yerine');
+    assert.ok(holds(work, [hit('yer', 'Noun,A3sg,P3sg,Dat')], [hit('iş', 'Noun,A3sg')]));
+    assert.ok(!holds(work, [hit('yer', 'Noun,A3sg,P3sg,Loc')], [hit('iş', 'Noun,A3sg')]));
   });
 
   it('keeps a plural lemma plural, and leaves a single noun strict', () => {
