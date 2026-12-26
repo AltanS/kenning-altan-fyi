@@ -1,13 +1,16 @@
 /**
  * The script that runs before the first paint. It is text, so no typechecker and
  * no bundler reads it, and it runs here in a vm context with a small page around it.
+ *
+ * What it does when the scripts of the app do not arrive is in `start-rescue.test.ts`.
  */
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { createContext, Script } from 'node:vm';
+import { constants, createContext, Script } from 'node:vm';
 import { z } from 'zod';
 
-import { HEAD_SCRIPT } from '#app/lib/shell/head-script';
+import { APP_SCREENS, hasTabBar } from '#app/lib/shell/contract';
+import { DOCUMENT_FACTS_PLACEHOLDER, HEAD_SCRIPT, type DocumentFacts } from '#app/lib/shell/head-script';
 
 interface PageOptions {
   /** What the server wrote into `data-server-lang`, or nothing for the app document. */
@@ -18,6 +21,11 @@ interface PageOptions {
   isSystemDark?: boolean;
   /** A browser that blocks storage throws on every read. */
   isStorageBlocked?: boolean;
+  pathname?: string;
+  /** What the build wrote in. Without it the document is one of the dev server. */
+  facts?: DocumentFacts;
+  /** The places for a text in the frame, by the key of the text. */
+  places?: string[];
 }
 
 interface Page {
@@ -27,11 +35,16 @@ interface Page {
   cookie: string;
   stored: Record<string, string>;
   zodConfig: object | undefined;
+  events: string[];
+  /** The attributes that the script has set on `<html>`. */
+  marks: Record<string, string>;
+  /** The texts in the places of the frame, by key. */
+  texts: Record<string, string>;
 }
 
 interface WindowStub {
   matchMedia: () => { matches: boolean };
-  addEventListener: () => void;
+  addEventListener: (name: string) => void;
   __zod_globalConfig?: object;
 }
 
@@ -43,19 +56,35 @@ function run({
   languages = ['en-US'],
   isSystemDark = false,
   isStorageBlocked = false,
+  pathname = '/',
+  facts,
+  places = [],
 }: PageOptions): Page {
   const store = new Map(Object.entries(stored));
   const classes = new Set<string>();
   const metas: Array<Map<string, string>> = [];
+  const marks: Record<string, string> = {};
   const root = {
     lang: serverLanguage ?? 'en',
-    getAttribute: () => serverLanguage ?? null,
+    getAttribute: (name: string) => (name === 'data-server-lang' ? (serverLanguage ?? null) : null),
+    setAttribute: (name: string, value: string) => {
+      marks[name] = value;
+    },
     classList: { toggle: (name: string, isOn: boolean) => (isOn ? classes.add(name) : classes.delete(name)) },
   };
+  const texts: Record<string, string> = {};
+  const copyPlaces = places.map((key) => ({
+    getAttribute: () => key,
+    set textContent(text: string) {
+      texts[key] = text;
+    },
+  }));
   const documentStub = {
     documentElement: root,
     cookie,
+    readyState: 'complete',
     querySelector: () => null,
+    querySelectorAll: () => copyPlaces,
     createElement: () => {
       const attributes = new Map<string, string>();
       metas.push(attributes);
@@ -63,17 +92,21 @@ function run({
     },
     head: { appendChild: () => undefined },
   };
+  const events: string[] = [];
   const guard = (): void => {
     if (isStorageBlocked) throw new Error('blocked');
   };
   const windowStub: WindowStub = {
     matchMedia: () => ({ matches: isSystemDark }),
-    addEventListener: () => undefined,
+    addEventListener: (name) => {
+      events.push(name);
+    },
   };
   const context = createContext({
     document: documentStub,
     window: windowStub,
     navigator: { languages },
+    location: { pathname },
     localStorage: {
       getItem: (key: string) => {
         guard();
@@ -85,7 +118,8 @@ function run({
       },
     },
   });
-  new Script(HEAD_SCRIPT).runInContext(context);
+  const source = facts === undefined ? HEAD_SCRIPT : HEAD_SCRIPT.replace(DOCUMENT_FACTS_PLACEHOLDER, () => JSON.stringify(facts));
+  new Script(source, { importModuleDynamically: constants.USE_MAIN_CONTEXT_DEFAULT_LOADER }).runInContext(context);
   return {
     lang: root.lang,
     isDark: classes.has('dark'),
@@ -93,8 +127,32 @@ function run({
     cookie: documentStub.cookie,
     stored: Object.fromEntries(store),
     zodConfig: windowStub.__zod_globalConfig,
+    events,
+    marks,
+    texts,
   };
 }
+
+interface TextsStub {
+  common: { nav: { practice: string } };
+  translate: { submit: string };
+}
+
+const textFile = (texts: TextsStub): string =>
+  `data:text/javascript,${encodeURIComponent(`export default ${JSON.stringify(texts)}`)}`;
+
+const FACTS: DocumentFacts = {
+  version: 'abc',
+  texts: {
+    en: textFile({ common: { nav: { practice: 'Practice' } }, translate: { submit: 'Translate' } }),
+    de: textFile({ common: { nav: { practice: 'Üben' } }, translate: { submit: 'Übersetzen' } }),
+  },
+};
+const PLACES = ['common.nav.practice', 'translate.submit'];
+
+const settled = async (): Promise<void> => {
+  await new Promise((resolve) => setTimeout(resolve, 20));
+};
 
 describe('the language of the app document', () => {
   it('is the cookie, before the stored copy and the browser', () => {
@@ -116,6 +174,68 @@ describe('the language of the app document', () => {
 
   it('ignores a value that is no language of ours', () => {
     assert.equal(run({ cookie: 'translate-language=xx"><script>', languages: ['de'] }).lang, 'de');
+  });
+});
+
+describe('the texts of the static frame', () => {
+  it('are asked for in the language of the page and written into their places', async () => {
+    const page = run({ facts: FACTS, languages: ['de'], places: PLACES });
+    await settled();
+    assert.deepEqual(page.texts, { 'common.nav.practice': 'Üben', 'translate.submit': 'Übersetzen' });
+  });
+
+  it('leave a place empty when there is no such text, and never write a key on the screen', async () => {
+    const page = run({ facts: FACTS, places: ['common.nav.gone', 'gone.nav.practice', 'translate.submit'] });
+    await settled();
+    assert.deepEqual(page.texts, { 'translate.submit': 'Translate' });
+  });
+
+  it('break nothing when their file is gone', async () => {
+    const gone = 'data:text/javascript,throw new Error("gone")';
+    const page = run({ facts: { version: 'abc', texts: { en: gone, de: gone } }, places: PLACES });
+    await settled();
+    assert.deepEqual(page.texts, {});
+    assert.equal(page.lang, 'en');
+  });
+
+  it('are nothing for a server page, which has its text, and for the dev server, which has no such file', async () => {
+    const pages = [run({ facts: FACTS, serverLanguage: 'de', places: PLACES }), run({ places: PLACES })];
+    await settled();
+    assert.deepEqual(pages.map((page) => page.texts), [{}, {}]);
+  });
+});
+
+describe('what the frame knows about the address', () => {
+  it('is that a device was never here, and nothing else counts as the first time', () => {
+    const start = (options: PageOptions): string | undefined => run(options).marks['data-start'];
+    assert.equal(start({}), 'first');
+    assert.equal(start({ cookie: 'translate-language=en' }), 'again');
+    assert.equal(start({ stored: { 'translate-language': 'en' } }), 'again');
+    // A device of the last build: it wrote no language down, and its words are still to be moved.
+    assert.equal(start({ stored: { 'kenning.persist-storage-asked': '1' } }), 'again');
+  });
+
+  it('is the box only on "/"', () => {
+    for (const pathname of APP_SCREENS) {
+      assert.equal('data-start' in run({ pathname }).marks, pathname === '/', pathname);
+    }
+  });
+
+  it('is the tab bar, by the same rule as the app', () => {
+    for (const pathname of APP_SCREENS) {
+      assert.equal(run({ pathname }).marks['data-tabs'] !== 'none', hasTabBar(pathname), pathname);
+    }
+  });
+
+  it('is nothing in a server page', () => {
+    assert.deepEqual(run({ serverLanguage: 'en' }).marks, {});
+  });
+});
+
+describe('the way out of a failed start', () => {
+  it('is only in the app document, a server page shows its text without any script', () => {
+    assert.ok(run({}).events.includes('unhandledrejection'));
+    assert.ok(!run({ serverLanguage: 'de' }).events.includes('unhandledrejection'));
   });
 });
 

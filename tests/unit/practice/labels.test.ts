@@ -5,6 +5,7 @@ import { formTable } from '#app/components/practice/session/form-table';
 import { lineNote } from '#app/components/practice/session/line-status';
 import type { LineStatus } from '#app/components/practice/session/written-line';
 import { dayLabel } from '#app/components/practice/text/day-label';
+import { quote, SLOT } from '#app/components/practice/text/fill';
 import { reasonText } from '#app/components/practice/text/reason-text';
 import { slotName } from '#app/components/practice/text/slot-label';
 import { LANGS, type Lang } from '#app/lib/lang';
@@ -31,6 +32,22 @@ function slotsOfContent(): Set<string> {
     );
   return new Set([...asked, ...listed]);
 }
+const SLOTS = [...slotsOfContent()];
+
+const nameOfPair = (pair: string, lng: 'en' | 'de'): string => {
+  const [lang = '', slot = ''] = pair.split(' ');
+  return nameOf(slot, { lang: LANGS.find((one) => one === lang) ?? 'en', lng });
+};
+
+/** A form with a person that is not "my" or "your", and the one past of English. An infinitive has no time. */
+const VERB_FORM =
+  /^\S+ (?:past$|(?!poss\.)(?:\S+\.)(?:[123](?:sg|pl)|i|you|she|we|they|ich|du|er|wir|ihr|sie|yo|tu|el|nosotros|vosotros|ellos)$)/u;
+/** "I am" and "Ich bin" say it with their own verb. */
+const TIMES = {
+  en: /: .*(?:now|in general|in the present|in the past|\b(?:am|are|is))$/iu,
+  de: /: .*(?:jetzt|allgemein|in der Gegenwart|in der Vergangenheit|\b(?:bin|bist|ist|sind|seid))$/iu,
+} as const;
+
 const dayAt = (distance: number) => dayLabel({ day: TODAY + distance, today: TODAY, uiLanguage: 'en' });
 const fromPage = (day: string | null, lookups: number) =>
   reasonText(
@@ -45,24 +62,55 @@ describe('the name of a form', () => {
     assert.equal(nameOf('something.new', { lang: 'tr' }), copy('session')('slot.other'));
   });
 
-  it('is the person in the learned language, and the tense unless it is the present', () => {
-    assert.equal(nameOf('pres.ich', { lang: 'de' }), 'ich');
-    assert.equal(nameOf('indef.tu', { lang: 'es' }), 'tú, simple past');
-    assert.equal(nameOf('neg.she', { lang: 'en' }), 'she, not');
-    assert.equal(nameOf('neg.yor.1sg', { lang: 'tr', lng: 'de' }), 'ich, gerade nicht');
+  it('is the person in the learned language, and the time', () => {
+    assert.equal(nameOf('pres.ich', { lang: 'de' }), 'ich, in the present');
+    assert.equal(nameOf('indef.tu', { lang: 'es' }), 'tú, once in the past');
+    assert.equal(nameOf('neg.she', { lang: 'en' }), 'she, not, in general');
+    assert.equal(nameOf('question.2sg', { lang: 'tr' }), 'you, a question, now');
+    assert.equal(nameOf('neg.yor.1sg', { lang: 'tr', lng: 'de' }), 'ich, nicht, jetzt');
+  });
+
+  it('names the time of every form of a verb, in both languages', () => {
+    const verbForms = SLOTS.filter((pair) => VERB_FORM.test(pair));
+    assert.ok(verbForms.length > 40);
+    for (const lng of ['en', 'de'] as const) {
+      const timeless = verbForms
+        .map((pair) => `${pair}: ${nameOfPair(pair, lng)}`)
+        .filter((line) => !TIMES[lng].test(line));
+      assert.deepEqual(timeless, []);
+    }
   });
 
   it('is there for every form of the courses and the word list, in both languages', () => {
-    const slots = [...slotsOfContent()];
-    assert.ok(slots.length > 50);
+    assert.ok(SLOTS.length > 50);
     for (const lng of ['en', 'de'] as const) {
       const other = copy('session', lng)('slot.other');
-      const unnamed = slots.filter((pair) => {
-        const [lang = '', slot = ''] = pair.split(' ');
-        return nameOf(slot, { lang: LANGS.find((one) => one === lang) ?? 'en', lng }) === other;
-      });
-      assert.deepEqual(unnamed, []);
+      assert.deepEqual(
+        SLOTS.filter((pair) => nameOfPair(pair, lng) === other),
+        [],
+      );
     }
+  });
+});
+
+const said = (template: string, typed: string): string => {
+  const quoted = quote(template, typed);
+  return quoted.text.replace(SLOT, quoted.answer);
+};
+
+describe('an answer inside a sentence of the interface', () => {
+  const here = copy('session')('here', { answer: SLOT });
+  const chose = copy('session', 'de')('chose', { given: SLOT });
+
+  it('has one full stop, also when the answer is a sentence', () => {
+    assert.equal(said(here, 'okula'), 'Here it is okula.');
+    assert.equal(said(here, 'Ich bin müde.'), 'Here it is Ich bin müde.');
+    assert.equal(said(here, 'Wo wohnst du?'), 'Here it is Wo wohnst du?');
+  });
+
+  it('does not stop in the middle', () => {
+    assert.equal(said(chose, 'Ich ist müde.'), 'Du hast Ich ist müde gewählt.');
+    assert.equal(said(chose, 'Wo du wohnst?'), 'Du hast Wo du wohnst? gewählt.');
   });
 });
 
@@ -84,15 +132,29 @@ describe('why a word is on the page', () => {
 
 describe('what stands beside a solved line', () => {
   const itemKey = 's:tr:tr.a1.01';
-  const note = (status: LineStatus, ratings: ('good' | 'again')[]) => {
+  const note = (status: LineStatus, ratings: ('good' | 'again')[], isFinal = true) => {
     const events = ratings.map((rating, index) => answer({ id: `${index}`, itemKey, day: TODAY, rating }));
     return lineNote({
       line: { status },
       card: foldCard(itemKey, events) ?? undefined,
       today: TODAY,
+      isFinal,
       t: copy('session'),
     });
   };
+
+  it('names no day while the session runs, because the next answer to the same rule can move it', () => {
+    for (const ratings of [['good'], ['good', 'good'], ['good', 'again']] as const)
+      assert.deepEqual(note('right', [...ratings], false), { icon: 'check', text: 'right' });
+    assert.deepEqual(note('missed', ['again'], false), { icon: 'again', text: 'comes again' });
+    assert.match(note('right', ['good'])?.text ?? '', /^back /u);
+  });
+
+  it('says how the answer went also before its card is written', () => {
+    const line = { status: 'right' } as const;
+    const running = lineNote({ line, card: undefined, today: TODAY, isFinal: false, t: copy('session') });
+    assert.equal(running?.text, 'right');
+  });
 
   it('never puts the tick on a missed line, also when one miss does not reset the rule', () => {
     const missed = note('missed', ['again', 'good', 'good']);
@@ -106,7 +168,10 @@ describe('what stands beside a solved line', () => {
   });
 
   it('promises nothing while the card is not known', () => {
-    assert.equal(lineNote({ line: { status: 'right' }, card: undefined, today: TODAY, t: copy('session') }), null);
+    assert.equal(
+      lineNote({ line: { status: 'right' }, card: undefined, today: TODAY, isFinal: true, t: copy('session') }),
+      null,
+    );
   });
 });
 

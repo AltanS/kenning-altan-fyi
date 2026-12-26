@@ -14,9 +14,9 @@ de: pl Länder
 
 [street]
 ex: There is a school in this *street*. | In dieser *Straße* ist eine Schule. | En esta *calle* hay una escuela. | Bu *sokakta* bir okul var.
-en: also road
+en: near road
 de: pl Straßen
-tr: also cadde; near yol
+tr: near yol, cadde
 
 [way]
 ex: Do you know the *way*? | Kennst du den *Weg*? | ¿Conoces el *camino*? | *Yolu* biliyor musun?
@@ -28,7 +28,7 @@ tr: near sokak
 [car]
 ex: My *car* is very old. | Mein *Auto* ist sehr alt. | Mi *coche* es muy viejo. | *Arabam* çok eski.
 de: also Wagen; pl Autos
-es: also carro, auto
+es: also auto; near carro
 tr: also otomobil
 
 [bus]
@@ -47,7 +47,7 @@ de: also Rad; pl Fahrräder
 es: also bici
 
 [aeroplane]
-ex: The *plane* leaves in an hour. | Das *Flugzeug* startet in einer Stunde. | El *avión* sale en una hora. | *Uçak* bir saat sonra kalkıyor.
+ex: The *plane* leaves in an hour. | Das *Flugzeug* startet in einer Stunde. | El *avión* sale dentro de una hora. | *Uçak* bir saat sonra kalkıyor.
 en: also aeroplane, airplane
 de: also Flieger; pl Flugzeuge
 
@@ -79,7 +79,7 @@ tr: also havalimanı
 [ticket.travel]
 ex: Where can I buy a *ticket*? | Wo kann ich eine *Fahrkarte* kaufen? | ¿Dónde puedo comprar un *billete*? | Nereden *bilet* alabilirim?
 de: also Ticket, Fahrschein; pl Fahrkarten; near Eintrittskarte
-es: also boleto, pasaje; near entrada
+es: near entrada, boleto, pasaje
 
 [hotel]
 ex: The *hotel* is near the beach. | Das *Hotel* ist nah am Strand. | El *hotel* está cerca de la playa. | *Otel* plaja yakın.
@@ -95,7 +95,7 @@ ex: We are meeting in a *café*. | Wir treffen uns in einem *Café*. | Quedamos 
 en: also coffee shop; var cafe
 de: pl Cafés
 es: also café
-tr: also kafeterya; var cafe
+tr: near kafeterya; var cafe
 
 [bank.money]
 ex: The *bank* closes at four. | Die *Bank* schließt um vier. | El *banco* cierra a las cuatro. | *Banka* saat dörtte kapanıyor.
@@ -155,7 +155,7 @@ tr: also uzakta
 [drive]
 ex: I want to *drive* today. | Ich möchte heute *Auto fahren*. | Hoy quiero *conducir*. | Bugün *araba kullanmak* istiyorum.
 de: also fahren
-es: also manejar
+es: near manejar
 tr: also araba sürmek
 
 [travel.verb]
@@ -168,7 +168,7 @@ es: near venir
 tr: also ulaşmak; near gelmek
 
 [depart]
-ex: The train is going to *leave* now. | Der Zug wird jetzt *abfahren*. | El tren va a *salir* ahora. | Tren şimdi *kalkıyor*.
+ex: The train has to *leave* now. | Der Zug muss jetzt *abfahren*. | El tren tiene que *salir* ahora. | Tren şimdi *kalkmak* zorunda.
 en: also depart
 de: also losfahren; near fahren
 es: also partir
@@ -190,14 +190,14 @@ es: also regresar
 tr: also geri dönmek
 
 [walk]
-ex: We want to *walk* to the station. | Wir wollen zum Bahnhof *zu Fuß gehen*. | Queremos *caminar* hasta la estación. | İstasyona *yürümek* istiyoruz.
+ex: Today we want to *walk*. | Heute wollen wir *zu Fuß gehen*. | Hoy queremos *caminar*. | Bugün *yürümek* istiyoruz.
 en: also go on foot
 de: also laufen; near spazieren gehen
 es: also andar, ir a pie; near pasear
 
 [place]
 ex: This is a beautiful *place*. | Das ist ein schöner *Ort*. | Este es un *lugar* bonito. | Burası güzel bir *yer*.
-de: also Platz; pl Orte; near Stelle
+de: pl Orte; near Stelle, Platz
 es: also sitio
 
 [square]

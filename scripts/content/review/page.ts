@@ -89,7 +89,7 @@ function section(title: string, blocks: readonly string[]): string {
 function sceneSection(scene: Scene, context: ItemContext): string {
   const { talk, partner } = scene;
   const card = talk === undefined ? [] : [
-    ['role', talk.role], ...talk.facts.map((fact) => ['fact', fact]), ['opening', talk.opening],
+    ['role', talk.role], ...talk.facts.map((fact) => ['fact', fact]), ...(talk.knows ?? []).map((fact) => ['also knows', fact]), ['opening', talk.opening],
     ...talk.lines.map((line) => ['line', line]), ['total', talk.total ?? ''], ['unknown', talk.unknown], ['close', talk.close],
   ].filter(([, text]) => text !== '').map(([field = '', text = '']) => `<li><b>${field}</b> ${esc(text)}</li>`);
   const settled = (talk?.matters ?? []).flatMap((matter) => matter.answers.map((answer) => {

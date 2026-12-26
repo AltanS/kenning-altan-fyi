@@ -90,6 +90,23 @@ export async function resolveUser(request: Request): Promise<AuthenticatedUser |
   return { id: user.id, email: user.email, isSuperadmin: user.isSuperadmin };
 }
 
+/**
+ * The account that a sealed cookie names and that does not exist any more, or `null`.
+ *
+ * Every other "no" of {@link resolveUser} can end with the same account signing
+ * in again: an old password, an address that is not confirmed yet. This one
+ * cannot, and the device has to know, because it still holds the words of that
+ * account. Only a browser that was once signed in to it can ask.
+ *
+ * @param request the incoming request, read only for its cookie header.
+ */
+export async function readGoneUserId(request: Request): Promise<number | null> {
+  const session = await readUserSession(request);
+  if (session === null) return null;
+  const user = await db.query.users.findFirst({ where: eq(users.id, session.id), columns: { id: true } });
+  return user === undefined ? session.id : null;
+}
+
 /** The three facts the client is given about the signed-in reader. None is a credential. */
 export interface DisplayUser {
   /** Keys the device's own sync state and decides whether a cycle is worth starting. The cookie is what authorises one. */

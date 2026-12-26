@@ -3,163 +3,194 @@
   "en.a1.07.01": {
    "hash": "bc3e1f86811eec50",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "en.a1.07.02": {
    "hash": "512389e8967ca330",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "en.a1.07.03": {
    "hash": "7a60ae373cc33a89",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "en.a1.07.04": {
    "hash": "3e2ca2976fc10c12",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "en.a1.07.05": {
    "hash": "2d8af04d71c49b7a",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "en.a1.07.06": {
    "hash": "9a9d41d7e847ecb6",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "en.a1.07.07": {
    "hash": "66f5cd89e8d6b639",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "en.a1.07.08": {
    "hash": "12cc9ea716bb00d1",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "en.a1.07.09": {
    "hash": "d785af0db466d683",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "en.a1.07.10": {
    "hash": "0fe11b444016cfd2",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "en.a1.07.11": {
    "hash": "1251315f2143a740",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "en.a1.07.12": {
    "hash": "5519cec8d8077ecf",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "en.a1.07.13": {
    "hash": "a32ea0315e384bbf",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "en.a1.07.14": {
    "hash": "a3dcb597a08b991e",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "en.a1.07.15": {
    "hash": "f73da69952d181b8",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "en.a1.07.16": {
    "hash": "1ceda61e717b2ee5",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "en.a1.07.17": {
    "hash": "42b070c1794d61c6",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "en.a1.07.18": {
    "hash": "65fff1b615a5567c",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "en.a1.07.19": {
    "hash": "d96e0d3e8b76a28f",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "en.a1.07.20": {
    "hash": "4b2a0621e0156b16",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "en.a1.07.21": {
    "hash": "4ac0b4c50e73894a",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": [
+     "I'm not now, I'm working."
+    ]
    }
   },
   "en.a1.07.22": {
    "hash": "70a214f233355ba3",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "en.a1.07.23": {
    "hash": "a1c66a720cb3e0d1",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "en.a1.07.24": {
    "hash": "67e491348c21594f",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "en.a1.07.25": {
    "hash": "9f9ce06d36749cb2",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "en.a1.07.26": {
-   "hash": "2c5197a4f51a0e98",
+   "hash": "b35fdbb4168644c4",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": [
+     "Tom is watching Mia eat breakfast right now."
+    ]
    }
   },
   "en.a1.07.27": {
    "hash": "9cc909d89a7c214d",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   }
  }

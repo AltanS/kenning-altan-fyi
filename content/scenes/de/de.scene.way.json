@@ -34,7 +34,7 @@
     {
       "id": "1",
       "partner": "Guten Tag! Suchen Sie etwas?",
-      "gloss": {"en": "Good afternoon! Are you looking for something?", "es": "¡Buenas tardes! ¿Busca algo?", "tr": "İyi günler! Bir şey mi arıyorsunuz?"},
+      "gloss": {"en": "Hello! Are you looking for something?", "es": "¡Buenas! ¿Busca algo?", "tr": "İyi günler! Bir şey mi arıyorsunuz?"},
       "goal": "ask",
       "task": {
         "id": "de.scene.way.1", "type": "gap",

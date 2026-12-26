@@ -1,5 +1,16 @@
 [
   {
+    "id": "how-many", "topic": "shopping", "band": 1, "pos": "function",
+    "words": {
+      "en": {"lemma":"how many","forms":{},"near":["how much"]},
+      "de": {"lemma":"wie viele","forms":{},"near":["wie viel"]},
+      "tr": {"lemma":"kaç","forms":{},"also":["kaç tane"],"near":["ne kadar"]},
+      "es": {"lemma":"cuántos","forms":{},"also":["cuántas"],"near":["cuánto"]}
+    },
+    "example": {"en":"How many children do you have?","de":"Wie viele Kinder hast du?","es":"¿Cuántos hijos tienes?","tr":"Kaç çocuğun var?"},
+    "exampleForm": {"en":"How many","de":"Wie viele","es":"Cuántos","tr":"Kaç"}
+  },
+  {
     "id": "zero", "topic": "shopping", "band": 1, "pos": "function",
     "words": {
       "en": {"lemma":"zero","forms":{}},
@@ -183,7 +194,7 @@
       "en": {"lemma":"money","forms":{},"uncountable":true},
       "de": {"lemma":"Geld","forms":{},"article":"das","gender":"n","uncountable":true},
       "tr": {"lemma":"para","forms":{"pl":"para|lar|","loc.sg":"para|da|","abl.sg":"para|dan|","acc.sg":"para|yı|","dat.sg":"para|ya|","gen.sg":"para|nın|","poss.1sg":"para|m|","poss.2sg":"para|n|","poss.3sg":"para|sı|"}},
-      "es": {"lemma":"dinero","forms":{"pl":"dinero|s|"},"article":"el","gender":"m","also":["plata"]}
+      "es": {"lemma":"dinero","forms":{},"article":"el","gender":"m","near":["plata"],"uncountable":true}
     },
     "example": {"en":"I don't have any money.","de":"Ich habe kein Geld.","es":"No tengo dinero.","tr":"Param yok."},
     "exampleForm": {"en":"money","de":"Geld","es":"dinero","tr":"Param"}
@@ -197,7 +208,7 @@
       "tr": {"lemma":"fiyat","forms":{"pl":"fiyat|lar|","loc.sg":"fiyat|ta|","abl.sg":"fiyat|tan|","acc.sg":"fiyat|ı|","dat.sg":"fiyat|a|","gen.sg":"fiyat|ın|","poss.1sg":"fiyat|ım|","poss.2sg":"fiyat|ın|","poss.3sg":"fiyat|ı|"},"near":["ücret"]},
       "es": {"lemma":"precio","forms":{"pl":"precio|s|"},"article":"el","gender":"m"}
     },
-    "example": {"en":"The price is too high.","de":"Der Preis ist zu hoch.","es":"El precio es demasiado alto.","tr":"Fiyat çok yüksek."},
+    "example": {"en":"The price is too high.","de":"Der Preis ist zu hoch.","es":"El precio es demasiado alto.","tr":"Fiyat fazla yüksek."},
     "exampleForm": {"en":"price","de":"Preis","es":"precio","tr":"Fiyat"}
   },
   {
@@ -209,7 +220,7 @@
       "tr": {"lemma":"dükkân","forms":{"pl":"dükkân|lar|","loc.sg":"dükkân|da|","abl.sg":"dükkân|dan|","acc.sg":"dükkân|ı|","dat.sg":"dükkân|a|","gen.sg":"dükkân|ın|","poss.1sg":"dükkân|ım|","poss.2sg":"dükkân|ın|","poss.3sg":"dükkân|ı|"},"also":["mağaza"],"variants":["dükkan"]},
       "es": {"lemma":"tienda","forms":{"pl":"tienda|s|"},"article":"la","gender":"f"}
     },
-    "example": {"en":"This shop is closed on Sunday.","de":"Dieses Geschäft ist am Sonntag geschlossen.","es":"Esta tienda está cerrada los domingos.","tr":"Bu dükkân pazar günü kapalı."},
+    "example": {"en":"This shop is closed on Sunday.","de":"Dieses Geschäft ist am Sonntag geschlossen.","es":"Esta tienda está cerrada el domingo.","tr":"Bu dükkân pazar günü kapalı."},
     "exampleForm": {"en":"shop","de":"Geschäft","es":"tienda","tr":"dükkân"}
   },
   {
@@ -265,7 +276,7 @@
       "tr": {"lemma":"bu ne kadar?","forms":{},"also":["ne kadar?","kaç para?"]},
       "es": {"lemma":"¿cuánto cuesta?","forms":{},"also":["¿cuánto es?","¿cuánto vale?","¿cuánto cuesta esto?"]}
     },
-    "example": {"en":"The bag is beautiful, how much is it?","de":"Die Tasche ist schön, was kostet das?","es":"El bolso es bonito, ¿cuánto cuesta?","tr":"Çanta güzel, bu ne kadar?"},
+    "example": {"en":"Excuse me, how much is it?","de":"Entschuldigung, was kostet das?","es":"Perdón, ¿cuánto cuesta?","tr":"Affedersiniz, bu ne kadar?"},
     "exampleForm": {"en":"how much is it?","de":"was kostet das?","es":"¿cuánto cuesta?","tr":"bu ne kadar?"}
   },
   {
@@ -297,7 +308,7 @@
       "en": {"lemma":"bag","forms":{"pl":"bag|s|"},"also":["handbag"]},
       "de": {"lemma":"Tasche","forms":{"pl":"Tasche|n|","dat.pl":"Tasche|n|"},"article":"die","gender":"f","also":["Handtasche"],"near":["Tüte","Rucksack"]},
       "tr": {"lemma":"çanta","forms":{"pl":"çanta|lar|","loc.sg":"çanta|da|","abl.sg":"çanta|dan|","acc.sg":"çanta|yı|","dat.sg":"çanta|ya|","gen.sg":"çanta|nın|","poss.1sg":"çanta|m|","poss.2sg":"çanta|n|","poss.3sg":"çanta|sı|"}},
-      "es": {"lemma":"bolso","forms":{"pl":"bolso|s|"},"article":"el","gender":"m","also":["bolsa"],"near":["mochila"]}
+      "es": {"lemma":"bolso","forms":{"pl":"bolso|s|"},"article":"el","gender":"m","near":["mochila","bolsa"]}
     },
     "example": {"en":"My bag is very heavy.","de":"Meine Tasche ist sehr schwer.","es":"Mi bolso es muy pesado.","tr":"Çantam çok ağır."},
     "exampleForm": {"en":"bag","de":"Tasche","es":"bolso","tr":"Çantam"}
@@ -307,7 +318,7 @@
     "words": {
       "en": {"lemma":"clothes","forms":{"pl":"clothes"},"also":["clothing"]},
       "de": {"lemma":"Kleidung","forms":{},"article":"die","gender":"f","also":["Kleider","Klamotten"],"uncountable":true},
-      "tr": {"lemma":"kıyafet","forms":{"pl":"kıyafet|ler|","loc.sg":"kıyafet|te|","abl.sg":"kıyafet|ten|","acc.sg":"kıyafet|i|","dat.sg":"kıyafet|e|","gen.sg":"kıyafet|in|","poss.1sg":"kıyafet|im|","poss.2sg":"kıyafet|in|","poss.3sg":"kıyafet|i|"},"also":["giysi","elbise"]},
+      "tr": {"lemma":"kıyafet","forms":{"pl":"kıyafet|ler|","loc.sg":"kıyafet|te|","abl.sg":"kıyafet|ten|","acc.sg":"kıyafet|i|","dat.sg":"kıyafet|e|","gen.sg":"kıyafet|in|","poss.1sg":"kıyafet|im|","poss.2sg":"kıyafet|in|","poss.3sg":"kıyafet|i|"},"also":["giysi"],"near":["elbise"]},
       "es": {"lemma":"ropa","forms":{},"article":"la","gender":"f","uncountable":true}
     },
     "example": {"en":"These clothes are very expensive.","de":"Diese Kleidung ist sehr teuer.","es":"Esta ropa es muy cara.","tr":"Bu kıyafetler çok pahalı."},
@@ -321,7 +332,7 @@
       "tr": {"lemma":"ayakkabı","forms":{"pl":"ayakkabı|lar|","loc.sg":"ayakkabı|da|","abl.sg":"ayakkabı|dan|","acc.sg":"ayakkabı|yı|","dat.sg":"ayakkabı|ya|","gen.sg":"ayakkabı|nın|","poss.1sg":"ayakkabı|m|","poss.2sg":"ayakkabı|n|","poss.3sg":"ayakkabı|sı|"}},
       "es": {"lemma":"zapato","forms":{"pl":"zapato|s|"},"article":"el","gender":"m"}
     },
-    "example": {"en":"These shoes are too small.","de":"Diese Schuhe sind zu klein.","es":"Estos zapatos son demasiado pequeños.","tr":"Bu ayakkabılar çok küçük."},
+    "example": {"en":"These shoes are too small.","de":"Diese Schuhe sind zu klein.","es":"Estos zapatos son demasiado pequeños.","tr":"Bu ayakkabılar fazla küçük."},
     "exampleForm": {"en":"shoes","de":"Schuhe","es":"zapatos","tr":"ayakkabılar"}
   },
   {
@@ -442,9 +453,9 @@
     "id": "shop.groceries", "topic": "shopping", "band": 1, "pos": "verb",
     "hint": {"en":"for food","de":"Lebensmittel","es":"de comida","tr":"yiyecek için"},
     "words": {
-      "en": {"lemma":"do the shopping","forms":{"pres.she":"do|es| the shopping","ing":"do|ing| the shopping","past":"d|id| the shopping","part":"do|ne| the shopping"},"also":["go shopping","go grocery shopping"]},
+      "en": {"lemma":"do the shopping","forms":{"pres.she":"do|es| the shopping","ing":"do|ing| the shopping","past":"d|id| the shopping","part":"do|ne| the shopping"},"also":["go grocery shopping"],"near":["go shopping"]},
       "de": {"lemma":"einkaufen","forms":{"pres.ich":"kauf|e| |ein|","pres.du":"kauf|st| |ein|","pres.er":"kauf|t| |ein|","pres.wir":"kauf|en| |ein|","pres.ihr":"kauf|t| |ein|","pres.sie":"kauf|en| |ein|","part":"ein|ge|kauf|t|"},"aux":"haben","sep":"ein"},
-      "tr": {"lemma":"alışveriş yapmak","forms":{"yor.1sg":"alışveriş yap|ıyorum|","yor.2sg":"alışveriş yap|ıyorsun|","yor.3sg":"alışveriş yap|ıyor|","yor.1pl":"alışveriş yap|ıyoruz|","yor.2pl":"alışveriş yap|ıyorsunuz|","yor.3pl":"alışveriş yap|ıyorlar|","neg.yor.3sg":"alışveriş yap|mıyor|","past.1sg":"alışveriş yap|tım|","past.2sg":"alışveriş yap|tın|","past.3sg":"alışveriş yap|tı|","past.1pl":"alışveriş yap|tık|","past.2pl":"alışveriş yap|tınız|","past.3pl":"alışveriş yap|tılar|","inf":"alışveriş yap|mak|"},"also":["alışverişe çıkmak"]},
+      "tr": {"lemma":"alışveriş yapmak","forms":{"yor.1sg":"alışveriş yap|ıyorum|","yor.2sg":"alışveriş yap|ıyorsun|","yor.3sg":"alışveriş yap|ıyor|","yor.1pl":"alışveriş yap|ıyoruz|","yor.2pl":"alışveriş yap|ıyorsunuz|","yor.3pl":"alışveriş yap|ıyorlar|","neg.yor.3sg":"alışveriş yap|mıyor|","past.1sg":"alışveriş yap|tım|","past.2sg":"alışveriş yap|tın|","past.3sg":"alışveriş yap|tı|","past.1pl":"alışveriş yap|tık|","past.2pl":"alışveriş yap|tınız|","past.3pl":"alışveriş yap|tılar|","inf":"alışveriş yap|mak|"},"near":["alışverişe çıkmak"]},
       "es": {"lemma":"hacer la compra","forms":{"pres.yo":"ha|go| la compra","pres.tu":"hac|es| la compra","pres.el":"hac|e| la compra","pres.nosotros":"hac|emos| la compra","pres.vosotros":"hac|éis| la compra","pres.ellos":"hac|en| la compra","indef.yo":"h|i|c|e| la compra","indef.tu":"h|i|c|iste| la compra","indef.el":"hizo la compra","indef.nosotros":"h|i|c|imos| la compra","indef.vosotros":"h|i|c|isteis| la compra","indef.ellos":"h|i|c|ieron| la compra","part":"h|e|c|ho| la compra","ger":"hac|iendo| la compra"},"also":["hacer las compras"],"near":["ir de compras","comprar"]}
     },
     "example": {"en":"We do the shopping on Saturday.","de":"Am Samstag gehen wir einkaufen.","es":"El sábado hacemos la compra.","tr":"Cumartesi günü alışveriş yapıyoruz."},
@@ -609,10 +620,10 @@
     "words": {
       "en": {"lemma":"jacket","forms":{"pl":"jacket|s|"}},
       "de": {"lemma":"Jacke","forms":{"pl":"Jacke|n|","dat.pl":"Jacke|n|"},"article":"die","gender":"f"},
-      "tr": {"lemma":"ceket","forms":{"pl":"ceket|ler|","loc.sg":"ceket|te|","abl.sg":"ceket|ten|","acc.sg":"ceket|i|","dat.sg":"ceket|e|","gen.sg":"ceket|in|","poss.1sg":"ceket|im|","poss.2sg":"ceket|in|","poss.3sg":"ceket|i|"},"also":["mont"]},
-      "es": {"lemma":"chaqueta","forms":{"pl":"chaqueta|s|"},"article":"la","gender":"f","also":["cazadora","chamarra","campera"]}
+      "tr": {"lemma":"ceket","forms":{"pl":"ceket|ler|","loc.sg":"ceket|te|","abl.sg":"ceket|ten|","acc.sg":"ceket|i|","dat.sg":"ceket|e|","gen.sg":"ceket|in|","poss.1sg":"ceket|im|","poss.2sg":"ceket|in|","poss.3sg":"ceket|i|"},"near":["mont"]},
+      "es": {"lemma":"chaqueta","forms":{"pl":"chaqueta|s|"},"article":"la","gender":"f","also":["cazadora","chamarra"],"near":["campera"]}
     },
-    "example": {"en":"This jacket is too small.","de":"Diese Jacke ist zu klein.","es":"Esta chaqueta es demasiado pequeña.","tr":"Bu ceket çok küçük."},
+    "example": {"en":"This jacket is too small.","de":"Diese Jacke ist zu klein.","es":"Esta chaqueta es demasiado pequeña.","tr":"Bu ceket fazla küçük."},
     "exampleForm": {"en":"jacket","de":"Jacke","es":"chaqueta","tr":"ceket"}
   },
   {
@@ -621,7 +632,7 @@
       "en": {"lemma":"coat","forms":{"pl":"coat|s|"}},
       "de": {"lemma":"Mantel","forms":{"pl":"M|ä|ntel","dat.pl":"M|ä|ntel|n|"},"article":"der","gender":"m"},
       "tr": {"lemma":"palto","forms":{"pl":"palto|lar|","loc.sg":"palto|da|","abl.sg":"palto|dan|","acc.sg":"palto|yu|","dat.sg":"palto|ya|","gen.sg":"palto|nun|","poss.1sg":"palto|m|","poss.2sg":"palto|n|","poss.3sg":"palto|su|"},"also":["kaban","manto"]},
-      "es": {"lemma":"abrigo","forms":{"pl":"abrigo|s|"},"article":"el","gender":"m","also":["tapado"]}
+      "es": {"lemma":"abrigo","forms":{"pl":"abrigo|s|"},"article":"el","gender":"m","near":["tapado"]}
     },
     "example": {"en":"Her coat is black.","de":"Ihr Mantel ist schwarz.","es":"Su abrigo es negro.","tr":"Paltosu siyah."},
     "exampleForm": {"en":"coat","de":"Mantel","es":"abrigo","tr":"Paltosu"}
@@ -632,7 +643,7 @@
       "en": {"lemma":"T-shirt","forms":{"pl":"T-shirt|s|"}},
       "de": {"lemma":"T-Shirt","forms":{"pl":"T-Shirt|s|","dat.pl":"T-Shirt|s|"},"article":"das","gender":"n","also":["Shirt"]},
       "tr": {"lemma":"tişört","forms":{"pl":"tişört|ler|","loc.sg":"tişört|te|","abl.sg":"tişört|ten|","acc.sg":"tişört|ü|","dat.sg":"tişört|e|","gen.sg":"tişört|ün|","poss.1sg":"tişört|üm|","poss.2sg":"tişört|ün|","poss.3sg":"tişört|ü|"}},
-      "es": {"lemma":"camiseta","forms":{"pl":"camiseta|s|"},"article":"la","gender":"f","also":["playera","remera","polera"]}
+      "es": {"lemma":"camiseta","forms":{"pl":"camiseta|s|"},"article":"la","gender":"f","also":["remera"],"near":["playera","polera"]}
     },
     "example": {"en":"I'd like two white T-shirts.","de":"Ich möchte zwei weiße T-Shirts.","es":"Quiero dos camisetas blancas.","tr":"İki beyaz tişört istiyorum."},
     "exampleForm": {"en":"T-shirts","de":"T-Shirts","es":"camisetas","tr":"tişört"}
@@ -645,7 +656,7 @@
       "tr": {"lemma":"etek","forms":{"pl":"etek|ler|","loc.sg":"etek|te|","abl.sg":"etek|ten|","acc.sg":"eteğ|i|","dat.sg":"eteğ|e|","gen.sg":"eteğ|in|","poss.1sg":"eteğ|im|","poss.2sg":"eteğ|in|","poss.3sg":"eteğ|i|"}},
       "es": {"lemma":"falda","forms":{"pl":"falda|s|"},"article":"la","gender":"f","also":["pollera"]}
     },
-    "example": {"en":"This skirt is too short.","de":"Dieser Rock ist zu kurz.","es":"Esta falda es demasiado corta.","tr":"Bu etek çok kısa."},
+    "example": {"en":"This skirt is too short.","de":"Dieser Rock ist zu kurz.","es":"Esta falda es demasiado corta.","tr":"Bu etek fazla kısa."},
     "exampleForm": {"en":"skirt","de":"Rock","es":"falda","tr":"etek"}
   },
   {
@@ -653,7 +664,7 @@
     "words": {
       "en": {"lemma":"jumper","forms":{"pl":"jumper|s|"},"also":["sweater","pullover"]},
       "de": {"lemma":"Pullover","forms":{"pl":"Pullover","dat.pl":"Pullover|n|"},"article":"der","gender":"m","also":["Pulli"]},
-      "tr": {"lemma":"kazak","forms":{"pl":"kazak|lar|","loc.sg":"kazak|ta|","abl.sg":"kazak|tan|","acc.sg":"kazağ|ı|","dat.sg":"kazağ|a|","gen.sg":"kazağ|ın|","poss.1sg":"kazağ|ım|","poss.2sg":"kazağ|ın|","poss.3sg":"kazağ|ı|"},"also":["süveter"]},
+      "tr": {"lemma":"kazak","forms":{"pl":"kazak|lar|","loc.sg":"kazak|ta|","abl.sg":"kazak|tan|","acc.sg":"kazağ|ı|","dat.sg":"kazağ|a|","gen.sg":"kazağ|ın|","poss.1sg":"kazağ|ım|","poss.2sg":"kazağ|ın|","poss.3sg":"kazağ|ı|"},"near":["süveter"]},
       "es": {"lemma":"jersey","forms":{"pl":"jers|éis|"},"article":"el","gender":"m","also":["suéter","pulóver"]}
     },
     "example": {"en":"The blue jumper is cheaper.","de":"Der blaue Pullover ist billiger.","es":"El jersey azul es más barato.","tr":"Mavi kazak daha ucuz."},
@@ -665,7 +676,7 @@
       "en": {"lemma":"sock","forms":{"pl":"sock|s|"}},
       "de": {"lemma":"Socke","forms":{"pl":"Socke|n|","dat.pl":"Socke|n|"},"article":"die","gender":"f","also":["Strumpf"]},
       "tr": {"lemma":"çorap","forms":{"pl":"çorap|lar|","loc.sg":"çorap|ta|","abl.sg":"çorap|tan|","acc.sg":"çorab|ı|","dat.sg":"çorab|a|","gen.sg":"çorab|ın|","poss.1sg":"çorab|ım|","poss.2sg":"çorab|ın|","poss.3sg":"çorab|ı|"}},
-      "es": {"lemma":"calcetín","forms":{"pl":"calcet|i|n|es|"},"article":"el","gender":"m","also":["media"]}
+      "es": {"lemma":"calcetín","forms":{"pl":"calcet|i|n|es|"},"article":"el","gender":"m","near":["media"]}
     },
     "example": {"en":"There is a sock under the bed.","de":"Unter dem Bett liegt eine Socke.","es":"Hay un calcetín debajo de la cama.","tr":"Yatağın altında bir çorap var."},
     "exampleForm": {"en":"sock","de":"Socke","es":"calcetín","tr":"çorap"}
@@ -678,7 +689,7 @@
       "tr": {"lemma":"şapka","forms":{"pl":"şapka|lar|","loc.sg":"şapka|da|","abl.sg":"şapka|dan|","acc.sg":"şapka|yı|","dat.sg":"şapka|ya|","gen.sg":"şapka|nın|","poss.1sg":"şapka|m|","poss.2sg":"şapka|n|","poss.3sg":"şapka|sı|"},"near":["bere"]},
       "es": {"lemma":"sombrero","forms":{"pl":"sombrero|s|"},"article":"el","gender":"m","near":["gorra","gorro"]}
     },
-    "example": {"en":"This hat is too big.","de":"Dieser Hut ist zu groß.","es":"Este sombrero es demasiado grande.","tr":"Bu şapka çok büyük."},
+    "example": {"en":"This hat is too big.","de":"Dieser Hut ist zu groß.","es":"Este sombrero es demasiado grande.","tr":"Bu şapka fazla büyük."},
     "exampleForm": {"en":"hat","de":"Hut","es":"sombrero","tr":"şapka"}
   },
   {
@@ -688,7 +699,7 @@
       "en": {"lemma":"size","forms":{"pl":"size|s|"}},
       "de": {"lemma":"Größe","forms":{"pl":"Größe|n|","dat.pl":"Größe|n|"},"article":"die","gender":"f","also":["Kleidergröße"]},
       "tr": {"lemma":"beden","forms":{"pl":"beden|ler|","loc.sg":"beden|de|","abl.sg":"beden|den|","acc.sg":"beden|i|","dat.sg":"beden|e|","gen.sg":"beden|in|","poss.1sg":"beden|im|","poss.2sg":"beden|in|","poss.3sg":"beden|i|"},"near":["numara"]},
-      "es": {"lemma":"talla","forms":{"pl":"talla|s|"},"article":"la","gender":"f","also":["talle"]}
+      "es": {"lemma":"talla","forms":{"pl":"talla|s|"},"article":"la","gender":"f"}
     },
     "example": {"en":"This is not my size.","de":"Das ist nicht meine Größe.","es":"Esta no es mi talla.","tr":"Bu benim bedenim değil."},
     "exampleForm": {"en":"size","de":"Größe","es":"talla","tr":"bedenim"}
@@ -724,7 +735,7 @@
       "en": {"lemma":"take off","forms":{"pres.she":"take|s| off","ing":"tak|ing| off","past":"took off","part":"take|n| off"}},
       "de": {"lemma":"ausziehen","forms":{"pres.ich":"zieh|e| |aus|","pres.du":"zieh|st| |aus|","pres.er":"zieh|t| |aus|","pres.wir":"zieh|en| |aus|","pres.ihr":"zieh|t| |aus|","pres.sie":"zieh|en| |aus|","part":"aus|ge|zogen"},"aux":"haben","sep":"aus"},
       "tr": {"lemma":"çıkarmak","forms":{"yor.1sg":"çıkar|ıyorum|","yor.2sg":"çıkar|ıyorsun|","yor.3sg":"çıkar|ıyor|","yor.1pl":"çıkar|ıyoruz|","yor.2pl":"çıkar|ıyorsunuz|","yor.3pl":"çıkar|ıyorlar|","neg.yor.3sg":"çıkar|mıyor|","past.1sg":"çıkar|dım|","past.2sg":"çıkar|dın|","past.3sg":"çıkar|dı|","past.1pl":"çıkar|dık|","past.2pl":"çıkar|dınız|","past.3pl":"çıkar|dılar|","inf":"çıkar|mak|"}},
-      "es": {"lemma":"quitarse","forms":{"pres.yo":"|me| quit|o|","pres.tu":"|te| quit|as|","pres.el":"|se| quit|a|","pres.nosotros":"|nos| quit|amos|","pres.vosotros":"|os| quit|áis|","pres.ellos":"|se| quit|an|","indef.yo":"|me| quit|é|","indef.tu":"|te| quit|aste|","indef.el":"|se| quit|ó|","indef.nosotros":"|nos| quit|amos|","indef.vosotros":"|os| quit|asteis|","indef.ellos":"|se| quit|aron|","part":"quit|ado|","ger":"quit|ándose|"},"also":["sacarse"]}
+      "es": {"lemma":"quitarse","forms":{"pres.yo":"|me| quit|o|","pres.tu":"|te| quit|as|","pres.el":"|se| quit|a|","pres.nosotros":"|nos| quit|amos|","pres.vosotros":"|os| quit|áis|","pres.ellos":"|se| quit|an|","indef.yo":"|me| quit|é|","indef.tu":"|te| quit|aste|","indef.el":"|se| quit|ó|","indef.nosotros":"|nos| quit|amos|","indef.vosotros":"|os| quit|asteis|","indef.ellos":"|se| quit|aron|","part":"quit|ado|","ger":"quit|ándose|"},"near":["sacarse"]}
     },
     "example": {"en":"She wants to take off her shoes.","de":"Sie will die Schuhe ausziehen.","es":"Quiere quitarse los zapatos.","tr":"Ayakkabılarını çıkarmak istiyor."},
     "exampleForm": {"en":"take off","de":"ausziehen","es":"quitarse","tr":"çıkarmak"}
@@ -759,7 +770,7 @@
       "en": {"lemma":"change","forms":{},"uncountable":true},
       "de": {"lemma":"Wechselgeld","forms":{},"article":"das","gender":"n","also":["Rückgeld"],"uncountable":true},
       "tr": {"lemma":"para üstü","forms":{"pl":"para üst|leri|","acc.sg":"para üstü|nü|","dat.sg":"para üstü|ne|","loc.sg":"para üstü|nde|","abl.sg":"para üstü|nden|","gen.sg":"para üstü|nün|","poss.1sg":"para üst|üm|","poss.2sg":"para üst|ün|","poss.3sg":"para üstü"},"near":["bozuk para"]},
-      "es": {"lemma":"cambio","forms":{"pl":"cambio|s|"},"article":"el","gender":"m","also":["vuelta","vuelto"]}
+      "es": {"lemma":"cambio","forms":{},"article":"el","gender":"m","also":["vuelta","vuelto"],"uncountable":true}
     },
     "example": {"en":"The change is wrong.","de":"Das Wechselgeld stimmt nicht.","es":"El cambio no está bien.","tr":"Para üstü yanlış."},
     "exampleForm": {"en":"change","de":"Wechselgeld","es":"cambio","tr":"Para üstü"}
@@ -767,10 +778,10 @@
   {
     "id": "wallet", "topic": "shopping", "band": 2, "pos": "noun",
     "words": {
-      "en": {"lemma":"wallet","forms":{"pl":"wallet|s|"},"also":["purse"]},
+      "en": {"lemma":"wallet","forms":{"pl":"wallet|s|"},"near":["purse"]},
       "de": {"lemma":"Portemonnaie","forms":{"pl":"Portemonnaie|s|","dat.pl":"Portemonnaie|s|"},"article":"das","gender":"n","also":["Geldbeutel","Geldbörse","Brieftasche"],"variants":["Portmonee"]},
       "tr": {"lemma":"cüzdan","forms":{"pl":"cüzdan|lar|","loc.sg":"cüzdan|da|","abl.sg":"cüzdan|dan|","acc.sg":"cüzdan|ı|","dat.sg":"cüzdan|a|","gen.sg":"cüzdan|ın|","poss.1sg":"cüzdan|ım|","poss.2sg":"cüzdan|ın|","poss.3sg":"cüzdan|ı|"}},
-      "es": {"lemma":"cartera","forms":{"pl":"cartera|s|"},"article":"la","gender":"f","also":["billetera","monedero"]}
+      "es": {"lemma":"cartera","forms":{"pl":"cartera|s|"},"article":"la","gender":"f","also":["billetera"],"near":["monedero"]}
     },
     "example": {"en":"My wallet is in the bag.","de":"Mein Portemonnaie ist in der Tasche.","es":"Mi cartera está en el bolso.","tr":"Cüzdanım çantada."},
     "exampleForm": {"en":"wallet","de":"Portemonnaie","es":"cartera","tr":"Cüzdanım"}
@@ -780,11 +791,11 @@
     "words": {
       "en": {"lemma":"receipt","forms":{"pl":"receipt|s|"}},
       "de": {"lemma":"Kassenbon","forms":{"pl":"Kassenbon|s|","dat.pl":"Kassenbon|s|"},"article":"der","gender":"m","also":["Bon","Kassenzettel","Quittung"]},
-      "tr": {"lemma":"fiş","forms":{"pl":"fiş|ler|","loc.sg":"fiş|te|","abl.sg":"fiş|ten|","acc.sg":"fiş|i|","dat.sg":"fiş|e|","gen.sg":"fiş|in|","poss.1sg":"fiş|im|","poss.2sg":"fiş|in|","poss.3sg":"fiş|i|"},"also":["makbuz"]},
-      "es": {"lemma":"recibo","forms":{"pl":"recibo|s|"},"article":"el","gender":"m","also":["tique","ticket","tíquet"]}
+      "tr": {"lemma":"fiş","forms":{"pl":"fiş|ler|","loc.sg":"fiş|te|","abl.sg":"fiş|ten|","acc.sg":"fiş|i|","dat.sg":"fiş|e|","gen.sg":"fiş|in|","poss.1sg":"fiş|im|","poss.2sg":"fiş|in|","poss.3sg":"fiş|i|"},"near":["makbuz"]},
+      "es": {"lemma":"tique","forms":{"pl":"tique|s|"},"article":"el","gender":"m","also":["ticket","tíquet"],"near":["recibo"]}
     },
-    "example": {"en":"Do you need the receipt?","de":"Brauchen Sie den Kassenbon?","es":"¿Necesita el recibo?","tr":"Fişe ihtiyacınız var mı?"},
-    "exampleForm": {"en":"receipt","de":"Kassenbon","es":"recibo","tr":"Fişe"}
+    "example": {"en":"Do you need the receipt?","de":"Brauchen Sie den Kassenbon?","es":"¿Necesita el tique?","tr":"Fişe ihtiyacınız var mı?"},
+    "exampleForm": {"en":"receipt","de":"Kassenbon","es":"tique","tr":"Fişe"}
   },
   {
     "id": "till", "topic": "shopping", "band": 2, "pos": "noun",
@@ -801,7 +812,7 @@
   {
     "id": "customer", "topic": "shopping", "band": 2, "pos": "noun",
     "words": {
-      "en": {"lemma":"customer","forms":{"pl":"customer|s|"},"also":["client"]},
+      "en": {"lemma":"customer","forms":{"pl":"customer|s|"},"near":["client"]},
       "de": {"lemma":"Kunde","forms":{"pl":"Kunde|n|","dat.pl":"Kunde|n|","acc.sg":"Kunde|n|"},"article":"der","gender":"m","also":["Kundin"]},
       "tr": {"lemma":"müşteri","forms":{"pl":"müşteri|ler|","loc.sg":"müşteri|de|","abl.sg":"müşteri|den|","acc.sg":"müşteri|yi|","dat.sg":"müşteri|ye|","gen.sg":"müşteri|nin|","poss.1sg":"müşteri|m|","poss.2sg":"müşteri|n|","poss.3sg":"müşteri|si|"}},
       "es": {"lemma":"cliente","forms":{"pl":"cliente|s|"},"article":"el","gender":"m","also":["clienta"]}
@@ -848,7 +859,7 @@
     "id": "discount", "topic": "shopping", "band": 2, "pos": "noun",
     "words": {
       "en": {"lemma":"discount","forms":{"pl":"discount|s|"}},
-      "de": {"lemma":"Rabatt","forms":{"pl":"Rabatt|e|","dat.pl":"Rabatt|en|"},"article":"der","gender":"m","also":["Ermäßigung"]},
+      "de": {"lemma":"Rabatt","forms":{"pl":"Rabatt|e|","dat.pl":"Rabatt|en|"},"article":"der","gender":"m","near":["Ermäßigung"]},
       "tr": {"lemma":"indirim","forms":{"pl":"indirim|ler|","loc.sg":"indirim|de|","abl.sg":"indirim|den|","acc.sg":"indirim|i|","dat.sg":"indirim|e|","gen.sg":"indirim|in|","poss.1sg":"indirim|im|","poss.2sg":"indirim|in|","poss.3sg":"indirim|i|"},"also":["iskonto"]},
       "es": {"lemma":"descuento","forms":{"pl":"descuento|s|"},"article":"el","gender":"m","also":["rebaja"]}
     },
@@ -868,10 +879,10 @@
   },
   {
     "id": "bring", "topic": "shopping", "band": 2, "pos": "verb",
-    "hint": {"en":"to the speaker","de":"zu mir","es":"a donde estoy yo","tr":"buraya"},
+    "hint": {"en":"a coffee to the table, for example","de":"zum Beispiel einen Kaffee an den Tisch","es":"por ejemplo, un café a la mesa","tr":"örneğin masaya bir kahve"},
     "words": {
       "en": {"lemma":"bring","forms":{"pres.she":"bring|s|","ing":"bring|ing|","past":"br|ou|g|ht|","part":"br|ou|g|ht|"},"near":["take"]},
-      "de": {"lemma":"bringen","forms":{"pres.ich":"bring|e|","pres.du":"bring|st|","pres.er":"bring|t|","pres.wir":"bring|en|","pres.ihr":"bring|t|","pres.sie":"bring|en|","part":"|ge|bracht"},"also":["mitbringen"],"aux":"haben"},
+      "de": {"lemma":"bringen","forms":{"pres.ich":"bring|e|","pres.du":"bring|st|","pres.er":"bring|t|","pres.wir":"bring|en|","pres.ihr":"bring|t|","pres.sie":"bring|en|","part":"|ge|bracht"},"near":["mitbringen"],"aux":"haben"},
       "tr": {"lemma":"getirmek","forms":{"yor.1sg":"getir|iyorum|","yor.2sg":"getir|iyorsun|","yor.3sg":"getir|iyor|","yor.1pl":"getir|iyoruz|","yor.2pl":"getir|iyorsunuz|","yor.3pl":"getir|iyorlar|","neg.yor.3sg":"getir|miyor|","past.1sg":"getir|dim|","past.2sg":"getir|din|","past.3sg":"getir|di|","past.1pl":"getir|dik|","past.2pl":"getir|diniz|","past.3pl":"getir|diler|","inf":"getir|mek|"},"near":["götürmek"]},
       "es": {"lemma":"traer","forms":{"pres.yo":"tra|igo|","pres.tu":"tra|es|","pres.el":"tra|e|","pres.nosotros":"tra|emos|","pres.vosotros":"tra|éis|","pres.ellos":"tra|en|","indef.yo":"tra|je|","indef.tu":"tra|jiste|","indef.el":"tra|jo|","indef.nosotros":"tra|jimos|","indef.vosotros":"tra|jisteis|","indef.ellos":"tra|jeron|","part":"tra|ído|","ger":"tra|yendo|"},"near":["llevar"]}
     },
@@ -944,7 +955,7 @@
       "en": {"lemma":"wear","forms":{"pres.she":"wear|s|","ing":"wear|ing|","past":"w|o|r|e|","part":"w|o|r|n|"},"also":["have on"]},
       "de": {"lemma":"tragen","forms":{"pres.ich":"trag|e|","pres.du":"tr|ä|g|st|","pres.er":"tr|ä|g|t|","pres.wir":"trag|en|","pres.ihr":"trag|t|","pres.sie":"trag|en|","part":"|ge|trag|en|"},"also":["anhaben"],"aux":"haben"},
       "tr": {"lemma":"giymek","forms":{"yor.1sg":"giy|iyorum|","yor.2sg":"giy|iyorsun|","yor.3sg":"giy|iyor|","yor.1pl":"giy|iyoruz|","yor.2pl":"giy|iyorsunuz|","yor.3pl":"giy|iyorlar|","neg.yor.3sg":"giy|miyor|","past.1sg":"giy|dim|","past.2sg":"giy|din|","past.3sg":"giy|di|","past.1pl":"giy|dik|","past.2pl":"giy|diniz|","past.3pl":"giy|diler|","inf":"giy|mek|"},"near":["takmak"]},
-      "es": {"lemma":"llevar","forms":{"pres.yo":"llev|o|","pres.tu":"llev|as|","pres.el":"llev|a|","pres.nosotros":"llev|amos|","pres.vosotros":"llev|áis|","pres.ellos":"llev|an|","indef.yo":"llev|é|","indef.tu":"llev|aste|","indef.el":"llev|ó|","indef.nosotros":"llev|amos|","indef.vosotros":"llev|asteis|","indef.ellos":"llev|aron|","part":"llev|ado|","ger":"llev|ando|"},"also":["llevar puesto","usar"]}
+      "es": {"lemma":"llevar","forms":{"pres.yo":"llev|o|","pres.tu":"llev|as|","pres.el":"llev|a|","pres.nosotros":"llev|amos|","pres.vosotros":"llev|áis|","pres.ellos":"llev|an|","indef.yo":"llev|é|","indef.tu":"llev|aste|","indef.el":"llev|ó|","indef.nosotros":"llev|amos|","indef.vosotros":"llev|asteis|","indef.ellos":"llev|aron|","part":"llev|ado|","ger":"llev|ando|"},"also":["llevar puesto"],"near":["usar"]}
     },
     "example": {"en":"She often wears trousers.","de":"Sie trägt oft Hosen.","es":"Lleva pantalones a menudo.","tr":"Sık sık pantolon giyiyor."},
     "exampleForm": {"en":"wears","de":"trägt","es":"Lleva","tr":"giyiyor"}
@@ -955,7 +966,7 @@
       "en": {"lemma":"swimsuit","forms":{"pl":"swimsuit|s|"},"also":["bathing suit","swimming costume"]},
       "de": {"lemma":"Badeanzug","forms":{"pl":"Badeanz|ü|g|e|","dat.pl":"Badeanz|ü|g|en|"},"article":"der","gender":"m","near":["Badehose","Bikini"]},
       "tr": {"lemma":"mayo","forms":{"pl":"mayo|lar|","loc.sg":"mayo|da|","abl.sg":"mayo|dan|","acc.sg":"mayo|yu|","dat.sg":"mayo|ya|","gen.sg":"mayo|nun|","poss.1sg":"mayo|m|","poss.2sg":"mayo|n|","poss.3sg":"mayo|su|"},"near":["bikini"]},
-      "es": {"lemma":"bañador","forms":{"pl":"bañador|es|"},"article":"el","gender":"m","also":["traje de baño","malla"],"near":["bikini"]}
+      "es": {"lemma":"bañador","forms":{"pl":"bañador|es|"},"article":"el","gender":"m","also":["traje de baño"],"near":["bikini","malla"]}
     },
     "example": {"en":"My swimsuit is still wet.","de":"Mein Badeanzug ist noch nass.","es":"Mi bañador todavía está mojado.","tr":"Mayom hâlâ ıslak."},
     "exampleForm": {"en":"swimsuit","de":"Badeanzug","es":"bañador","tr":"Mayom"}

@@ -118,6 +118,18 @@ export function checkLanguageTool(corpus: Corpus, items: readonly PlacedItem[], 
   }
 }
 
+/** What a match says about one sentence. Some rules only state a preference, or look at the text as a whole. */
+function isFault({ issueType, rule }: Match): boolean {
+  // Style is not a fault of a key: a colloquial answer is meant to be accepted, and "three sentences start
+  // with the same word" only means that the sentences were checked in one file.
+  if (issueType === 'style') return false;
+  // A coherency rule compares spellings across the whole text ("yogurt" here, "yoghurt" there). These are
+  // unrelated sentences, and both spellings are right.
+  if (rule.endsWith('_COHERENCY')) return false;
+  // British "apologise" is right, and this rule says so itself. It only offers the Oxford spelling.
+  return rule !== 'OXFORD_SPELLING_Z_NOT_S';
+}
+
 function checkLanguage(list: readonly Sentence[], codes: readonly string[], names: ReadonlySet<string>, tool: LanguageTool, into: Finding[]): void {
   // One run per language: paragraphs, so no rule reaches across two sentences.
   const text = list.map((sentence) => sentence.text).join('\n\n');
@@ -127,16 +139,8 @@ function checkLanguage(list: readonly Sentence[], codes: readonly string[], name
     start += sentence.text.length + 2;
     return own;
   });
-  const perCode = codes.map((code) => tool(code, text));
-  const [first = [], ...others] = perCode;
-  // Style is not a fault of a key: a colloquial answer is meant to be accepted, and "three sentences start
-  // with the same word" only means that the sentences were checked in one file.
-  const inAll = first
-    .filter((match) => match.issueType !== 'style')
-    // A coherency rule compares spellings across the whole text ("yogurt" here, "yoghurt" there). These are
-    // unrelated sentences, and both spellings are right.
-    .filter((match) => !match.rule.endsWith('_COHERENCY'))
-    .filter((match) => others.every((matches) => matches.some((other) => other.offset === match.offset)));
+  const [first = [], ...others] = codes.map((code) => tool(code, text).filter(isFault));
+  const inAll = first.filter((match) => others.every((matches) => matches.some((other) => other.offset === match.offset)));
   const reported = new Set<string>();
   for (const match of inAll) {
     const index = starts.findLastIndex((own) => own <= match.offset);

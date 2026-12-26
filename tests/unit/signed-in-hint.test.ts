@@ -26,7 +26,6 @@ import {
   clearSignedInHint,
   confirmSignedInHint,
   markSignedOut,
-  pauseForOwner,
   readDeviceAccount,
   readSignedInHint,
   replaceSignedInHint,
@@ -255,15 +254,6 @@ describe('after a sign-out', () => {
     const storage = memoryStorage();
     markSignedOut(storage);
     assert.equal(storage.values.size, 0);
-  });
-});
-
-describe('pauseForOwner', () => {
-  it('corrects a hint that names somebody else than the store does', () => {
-    const storage = memoryStorage();
-    replaceSignedInHint(9, storage);
-    pauseForOwner(4, storage);
-    assert.deepEqual([readSignedInHint(storage)?.userId, readSignedInHint(storage)?.pause?.reason], [4, 'other-account']);
   });
 });
 

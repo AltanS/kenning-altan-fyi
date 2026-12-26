@@ -1,5 +1,5 @@
 /** One sync for the account that is signed in on this page, with everything that has to be right before it. */
-import { pauseForOwner, readSignedInHint } from '#app/lib/auth/signed-in-hint';
+import { readSignedInHint } from '#app/lib/auth/signed-in-hint';
 import { appDevice } from '#app/lib/store/app-device';
 import type { DeviceStore } from '#app/lib/store/dexie-store';
 import { pauseSync } from '#app/lib/sync/session-pause';
@@ -18,7 +18,7 @@ export interface SyncOnceOptions {
 }
 
 /**
- * False when there was nothing to do: nobody is signed in here, sync is paused, or an Erase had to sign out first.
+ * False when there was nothing to do: nobody is signed in here, sync is paused, or a sign-out was still owed.
  * Throws `SyncFailed`. A refusal of the account has paused sync by then.
  */
 export async function syncOnce({ scope = 'all', device = appDevice, fetch }: SyncOnceOptions = {}): Promise<boolean> {
@@ -29,7 +29,7 @@ export async function syncOnce({ scope = 'all', device = appDevice, fetch }: Syn
     if (userId === null) return false;
     setSyncStatus({ isRunning: true });
     try {
-      if (await payOwedSignOut({ kv: device.store.kv, fetch })) {
+      if (await payOwedSignOut(fetch)) {
         setSyncStatus({ isRunning: false, failure: null });
         return false;
       }
@@ -60,10 +60,9 @@ interface SyncFor {
 async function syncFor({ userId, scope, device, fetch }: SyncFor): Promise<void> {
   const { store } = device;
   const owner = await store.device.owner();
-  if (owner !== null && owner !== userId) {
-    // The hint said otherwise, or this would not have started. The store is right about its own rows.
-    pauseForOwner(owner);
-    throw new SyncFailed({ failure: 'other-account', message: 'The rows on this device belong to another account.' });
+  if ((owner !== null && owner !== userId) || (await store.device.isLeftOver())) {
+    // The hint said otherwise, or this would not have started. The next page asks the store (open-account.ts).
+    throw new SyncFailed({ failure: 'other-account', message: 'The rows on this device do not belong to this account.' });
   }
   await store.device.adopt(userId);
   const pause = (await store.kv.get('syncPause')) ?? null;

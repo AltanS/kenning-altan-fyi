@@ -8,10 +8,10 @@
   "goal": {"en": "Say where something is, and what there is or is not.", "de": "Du sagst, wo etwas ist und was es gibt oder nicht gibt."},
   "requires": ["tr.a1.01", "tr.a1.02"],
   "rule": {
-    "short": {"en": "Where: -de or -da, after f, s, t, k, ç, ş, h, p -te or -ta. There is: var. There is not: yok.", "de": "Wo: -de oder -da, nach f, s, t, k, ç, ş, h, p -te oder -ta. Es gibt: var. Es gibt nicht: yok."},
+    "short": {"en": "Where: -de or -da, after f, s, t, k, ç, ş, h, p -te or -ta. There is: var. There is not: yok.", "de": "Wo: -de oder -da, nach f, s, t, k, ç, ş, h, p steht -te oder -ta. Es gibt: var. Es gibt nicht: yok."},
     "body": {
-      "en": "Turkish has no word for \"in\", \"on\" or \"at\". The ending {-de} or {-da} says where something is: {evde}, at home, {masada}, on the table. The last vowel chooses between e and a, as in the plural.\n\nAfter f, s, t, k, ç, ş, h and p the ending starts with t: {parkta}, {otobüste}. After a name comes an apostrophe: {Ankara'da}.\n\nIf it is about you, the ending for the person comes after it: {evdeyim}, I am at home.\n\n{Var} says that something exists, {yok} says that it does not: {Evde bir kedi var.} {Evde süt yok.} For a thing that both of us know, the place is enough: {Anahtar masada.}",
-      "de": "Das Türkische hat kein Wort für \"in\", \"auf\" oder \"an\". Die Endung {-de} oder {-da} sagt, wo etwas ist: {evde}, zu Hause, {masada}, auf dem Tisch. Der letzte Vokal entscheidet zwischen e und a, wie beim Plural.\n\nNach f, s, t, k, ç, ş, h und p beginnt die Endung mit t: {parkta}, {otobüste}. Nach einem Namen steht ein Apostroph: {Ankara'da}.\n\nGeht es um dich, kommt danach die Endung für die Person: {evdeyim}, ich bin zu Hause.\n\n{Var} sagt, dass es etwas gibt, {yok} sagt, dass es fehlt: {Evde bir kedi var.} {Evde süt yok.} Bei einer Sache, die wir beide kennen, reicht der Ort: {Anahtar masada.}"
+      "en": "For \"in\", \"on\" and \"at\" Turkish uses an ending. {-de} or {-da} says where something is: {evde}, at home, {masada}, on the table. The last vowel chooses between e and a, as in the plural.\n\nAfter f, s, t, k, ç, ş, h and p the ending starts with t: {parkta}, {otobüste}. After a name comes an apostrophe: {Ankara'da}.\n\nThe ending for the person comes after the place ending: {evdeyim}, I am at home, {evdeyiz}, we are at home.\n\n{Var} says that something exists, {yok} says that it does not: {Evde bir kedi var.} {Evde süt yok.} For a thing that both of us know, the place is enough: {Anahtar masada.}",
+      "de": "Für \"in\", \"auf\" und \"an\" nimmt das Türkische eine Endung. {-de} oder {-da} sagt, wo etwas ist: {evde}, zu Hause, {masada}, auf dem Tisch. Der letzte Vokal entscheidet zwischen e und a, wie beim Plural.\n\nNach f, s, t, k, ç, ş, h und p beginnt die Endung mit t: {parkta}, {otobüste}. Nach einem Namen steht ein Apostroph: {Ankara'da}.\n\nNach der Ortsendung kommt die Endung für die Person: {evdeyim}, ich bin zu Hause, {evdeyiz}, wir sind zu Hause.\n\n{Var} sagt, dass es etwas gibt, {yok} sagt, dass es fehlt: {Evde bir kedi var.} {Evde süt yok.} Bei einer Sache, die wir beide kennen, reicht der Ort: {Anahtar masada.}"
     },
     "table": {
       "head": [{"en": "Word", "de": "Wort"}, {"en": "Where?", "de": "Wo?"}, {"en": "I am there", "de": "Ich bin dort"}],
@@ -33,7 +33,7 @@
     "contrast": {
       "en": {"en": "English chooses between \"in\", \"on\" and \"at\". Turkish has one ending for all three: {parkta}, {masada}, {okulda}.", "de": "Im Englischen wählst du zwischen \"in\", \"on\" und \"at\". Im Türkischen gibt es dafür eine Endung: {parkta}, {masada}, {okulda}."},
       "de": {"en": "German chooses between \"in\", \"auf\", \"an\" and \"bei\". Turkish has one ending for all of them: {parkta}, {masada}, {okulda}.", "de": "Im Deutschen wählst du zwischen in, auf, an und bei. Im Türkischen gibt es dafür eine Endung: {parkta}, {masada}, {okulda}."},
-      "es": {"en": "Spanish \"en\" covers the same places as this ending. {Var} works like \"hay\", but it stands at the end: {Evde bir kedi var.}", "de": "Das spanische \"en\" deckt dieselben Orte ab wie diese Endung. {Var} arbeitet wie \"hay\", steht aber am Ende: {Evde bir kedi var.}"}
+      "es": {"en": "Spanish \"en\" covers the same places as this ending. {Var} works like \"hay\", but it stands at the end: {Evde bir kedi var.}", "de": "Das spanische \"en\" deckt dieselben Orte ab wie diese Endung. {Var} funktioniert wie \"hay\", steht aber am Ende: {Evde bir kedi var.}"}
     },
     "mix": [
       {"target": "Masada bir anahtar |var|.", "gloss": {"en": "There is a key on the table.", "de": "Auf dem Tisch liegt ein Schlüssel.", "es": "Hay una llave en la mesa."}, "says": {"en": "The key is new to you.", "de": "Der Schlüssel ist für dich neu."}},
@@ -121,7 +121,7 @@
       "sentence": "Anna ___.",
       "cue": "okul",
       "gloss": {"en": "Anna is at school.", "de": "Anna ist in der Schule.", "es": "Anna está en la escuela."},
-      "accepted": ["okulda", "okulunda"],
+      "accepted": ["okulda", "okulunda", "okuldadır"],
       "wrong": [
         {"answer": "okul", "tag": "tr.case.missing-loc"},
         {"answer": "okulde", "tag": "tr.harmony.two"},
@@ -133,7 +133,7 @@
       "sentence": "Telefon ___.",
       "cue": "çanta",
       "gloss": {"en": "The phone is in the bag.", "de": "Das Telefon ist in der Tasche.", "es": "El teléfono está en el bolso."},
-      "accepted": ["çantada", "çantanın içinde"],
+      "accepted": ["çantada", "çantanın içinde", "çantadadır"],
       "wrong": [
         {"answer": "çanta", "tag": "tr.case.missing-loc"},
         {"answer": "çantade", "tag": "tr.harmony.two"},
@@ -158,7 +158,7 @@
       "sentence": "Kemal ___.",
       "cue": "İstanbul",
       "gloss": {"en": "Kemal is in Istanbul.", "de": "Kemal ist in Istanbul.", "es": "Kemal está en Estambul."},
-      "accepted": ["İstanbul'da"],
+      "accepted": ["İstanbul'da", "İstanbul'dadır"],
       "wrong": [
         {"answer": "İstanbul'de", "tag": "tr.harmony.two"},
         {"answer": "İstanbul", "tag": "tr.case.missing-loc"},
@@ -207,7 +207,7 @@
       "sentence": "Kedi ___.",
       "cue": "mutfak",
       "gloss": {"en": "The cat is in the kitchen.", "de": "Die Katze ist in der Küche.", "es": "El gato está en la cocina."},
-      "accepted": ["mutfakta"],
+      "accepted": ["mutfakta", "mutfaktadır"],
       "wrong": [
         {"answer": "mutfakda", "tag": "tr.loc.consonant"},
         {"answer": "mutfak", "tag": "tr.case.missing-loc"},
@@ -233,7 +233,7 @@
       "sentence": "Paul ve Emma ___.",
       "cue": "tren",
       "gloss": {"en": "Paul and Emma are on the train.", "de": "Paul und Emma sind im Zug.", "es": "Paul y Emma están en el tren."},
-      "accepted": ["trende", "trendeler"],
+      "accepted": ["trende", "trendeler", "trendedir", "trendedirler"],
       "wrong": [
         {"answer": "trenda", "tag": "tr.harmony.two"},
         {"answer": "tren", "tag": "tr.case.missing-loc"},
@@ -245,7 +245,7 @@
       "sentence": "Bardaklar ___.",
       "cue": "dolap",
       "gloss": {"en": "The glasses are in the cupboard.", "de": "Die Gläser sind im Schrank.", "es": "Los vasos están en el armario."},
-      "accepted": ["dolapta", "dolabın içinde"],
+      "accepted": ["dolapta", "dolabın içinde", "dolaptadır"],
       "wrong": [
         {"answer": "dolapda", "tag": "tr.loc.consonant"},
         {"answer": "dolap", "tag": "tr.case.missing-loc"},
@@ -303,7 +303,7 @@
       "id": "tr.a1.04.23", "type": "order",
       "tokens": ["süt", "yok", "bugün", "evde"],
       "gloss": {"en": "There is no milk at home today.", "de": "Heute ist keine Milch zu Hause.", "es": "Hoy no hay leche en casa."},
-      "accepted": ["Bugün evde süt yok.", "Evde bugün süt yok."],
+      "accepted": ["Bugün evde süt yok.", "Evde bugün süt yok.", "Evde süt yok bugün."],
       "wrong": []
     },
     {
@@ -382,5 +382,5 @@
     }
   ],
   "triggers": {"slots": ["loc.sg"], "words": ["var", "yok"]},
-  "checks": ["schema", "keys", "forms", "vocabulary", "zemberek"]
+  "checks": ["schema", "keys", "forms", "vocabulary", "zemberek", "blind2"]
 }

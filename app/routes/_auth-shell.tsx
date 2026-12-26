@@ -21,11 +21,17 @@
  *
  * `/sign-out` is not here either. It has no component at all, only a POST.
  */
+import { useEffect } from 'react';
 import { Outlet } from 'react-router';
 
 import PublicWrapper from '#app/components/public-wrapper';
+import { watchOwedSignOut } from '#app/lib/sync/client/owed-sign-out';
+
+const nothingToDraw = (): void => undefined;
 
 export default function AuthShellLayout() {
+  // Settled before the reader signs in. Afterwards it would take the new session for the old one.
+  useEffect(() => watchOwedSignOut({ onSignedOut: nothingToDraw }), []);
   return (
     <PublicWrapper>
       <Outlet />

@@ -7,9 +7,11 @@ import { Button } from '#app/components/ui/button';
 import { LANGS, type Lang } from '#app/lib/lang';
 import type { Scene } from '#app/lib/tutor/types';
 import { coursePackOf, type LanguageContent } from '../content/language-content';
-import { useLanguageContent } from '../content/use-language-content';
+import { useCourseArrival, useLanguageContent } from '../content/use-language-content';
+import { CourseNotice } from '../course/course-notice';
 import { setupFor, type LearnerSetup } from '../learner/learner-setup';
 import { useLearner } from '../learner/use-learner';
+import { ContentLoading } from '../ui/content-loading';
 import { PageTitle } from '../ui/page-title';
 import { RuledLines } from '../ui/ruled';
 import { SceneDialogue } from './scene-dialogue';
@@ -51,8 +53,11 @@ function SceneView({ scene, content, setup }: { scene: Scene; content: LanguageC
 }
 
 function SceneOf({ sceneId, lang, setup }: { sceneId: string; lang: Lang; setup: LearnerSetup }) {
-  const { content } = useLanguageContent(lang);
-  if (content === null) return <RuledLines isLoading />;
+  const loaded = useLanguageContent(lang);
+  const { content, reload } = loaded;
+  useCourseArrival(loaded);
+  if (content === null) return <ContentLoading />;
+  if (content.course.state !== 'ready') return <CourseNotice content={content} onReload={reload} />;
   const scene = (coursePackOf(content)?.scenes ?? []).find((candidate) => candidate.id === sceneId);
   return scene === undefined ?
       <NoScene />
@@ -65,7 +70,7 @@ export function TalkScreen({ sceneId }: { sceneId: string }) {
   const lang = LANGS.find((candidate) => sceneId.startsWith(`${candidate}.`)) ?? setup?.lang ?? null;
   return (
     <div className="mx-auto w-full max-w-[42rem]">
-      {setup === null && <RuledLines isLoading />}
+      {setup === null && <RuledLines />}
       {setup !== null &&
         (lang === null ? <NoScene /> : <SceneOf key={sceneId} sceneId={sceneId} lang={lang} setup={setup} />)}
     </div>

@@ -11,7 +11,7 @@ import type { LanguageContent } from '../content/language-content';
 import { RuleBody } from '../course/rule-body';
 import type { LearnerSetup } from '../learner/learner-setup';
 import { ExplainText } from '../text/explain-text';
-import { Fill, SLOT } from '../text/fill';
+import { Fill, quote, SLOT } from '../text/fill';
 import { DiffText, Target } from '../text/target-text';
 import { TextButton } from '../ui/text-link';
 import { FormRows } from './form-rows';
@@ -31,6 +31,7 @@ function RightHead({
   isArticleUnchecked: boolean;
 }) {
   const { t } = useTranslation('session');
+  const almost = quote(t('almost', { answer: SLOT }), feedback.right);
   return (
     <>
       <p className={HEAD}>
@@ -38,8 +39,8 @@ function RightHead({
         <span>
           {feedback.frame === 'right' ?
             t('right')
-          : <Fill text={t('almost', { answer: SLOT })}>
-              <Target lang={lang}>{feedback.right}</Target>
+          : <Fill text={almost.text}>
+              <Target lang={lang}>{almost.answer}</Target>
             </Fill>
           }
         </span>
@@ -52,20 +53,22 @@ function RightHead({
 /** "You wrote okulda. Here it is okula." After "Show me" only the second half. */
 function MissHead({ feedback, isChosen, lang }: { feedback: Feedback; isChosen: boolean; lang: Lang }) {
   const { t } = useTranslation('session');
+  const given = quote(t(isChosen ? 'chose' : 'wrote', { given: SLOT }), feedback.given);
+  const right = quote(t('here', { answer: SLOT }), feedback.right);
   return (
     <p className={HEAD}>
       <Pencil aria-hidden="true" className="mt-0.5 size-5 shrink-0" />
       <span className="min-w-0 wrap-anywhere">
         {feedback.given !== '' && (
           <>
-            <Fill text={t(isChosen ? 'chose' : 'wrote', { given: SLOT })}>
+            <Fill text={given.text}>
               <Target lang={lang} className="font-medium">
-                {feedback.given}
+                {given.answer}
               </Target>
             </Fill>{' '}
           </>
         )}
-        <Fill text={t('here', { answer: SLOT })}>
+        <Fill text={right.text}>
           <Target lang={lang}>
             {feedback.diff.length > 1 && feedback.given !== '' ?
               <DiffText parts={feedback.diff} />

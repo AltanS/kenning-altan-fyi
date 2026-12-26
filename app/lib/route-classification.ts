@@ -3,11 +3,9 @@
  * it (M184, ADR-0009).
  *
  * WHY A MANIFEST AT ALL, WHEN THE ROUTING TREE ALREADY SAYS MOST OF THIS.
- *   Because it does not say all of it, and the parts it leaves out are the ones
- *   that cost money. Three of this app's gates are invisible in `routes.ts`:
- *   `translate.tsx` decides per REQUEST inside its loader, `api.v1.transcribe.ts`
- *   and `api.enrichment-vote.ts` each carry their own check in the file, and
- *   the `/api/v1/*` routes answer to a bearer token rather than to a session.
+ *   Because it does not say all of it. Some gates are invisible in `routes.ts`:
+ *   a file can carry its own check, a `/api/v1/*` route answers to a bearer
+ *   token rather than to a session, and an `ended` route answers nobody at all.
  *   A reader auditing "what can an anonymous stranger reach" would otherwise
  *   have to open seventy files to find out, and the first draft of this
  *   milestone proved what happens when somebody reads the tree and stops: it
@@ -44,10 +42,8 @@ export type RouteAccess =
    * A rule keyed on the REQUEST inside the file's own loader, where an empty
    * `q` is a PUBLIC landing page and any non-empty `q` requires an account.
    *
-   * NO FILE IS THIS TODAY. `translate.tsx` and `explain.tsx` both were until
-   * M199, which gave a visitor with no account a front door of their own at
-   * `/welcome`. There is no public landing state left on either screen, so
-   * `translate.tsx` is `gated-inline` and `explain.tsx` is `gated-layout`.
+   * NO FILE IS THIS TODAY. `translate.tsx` was until M199, and it has no loader
+   * at all now.
    *
    * The category stays for the reason `unrouted` does. It is the shape of a
    * real mistake: `translate.tsx` was one file under TWO route ids, `/` and
@@ -60,6 +56,16 @@ export type RouteAccess =
   | 'gated-layout'
   /** Gated by a check written in the file itself: its own `middleware` export, or a session read in its loader or action. */
   | 'gated-inline'
+  /**
+   * Answers 410 to everybody, whoever asks. It reads no session, no body and no
+   * row, so there is nothing to gate and nothing it could start.
+   *
+   * These routes started a billed run or sent a reader's text or voice to a
+   * provider, or they were the public questions. They stay registered because an
+   * old tab understands this answer better than a 404.
+   * `tests/unit/no-reader-reaches-a-provider.test.ts` holds all of it.
+   */
+  | 'ended'
   /** A `/api/v1/*` resource route authenticated by an API key, through `requireApiKey` or `requireSuperadminApiKey`. */
   | 'bearer-token'
   /** A helper module that happens to live under `app/routes/`. It is imported, never routed. */
@@ -124,7 +130,7 @@ export const ROUTE_CLASSIFICATION = {
   '_doc.screens.tsx': {
     access: 'public',
     reason:
-      'The chrome of the server pages that look like the app. It carries no gate, because `/account` and `/attribution` answer everybody. The screens that need an account sit under `_app.gated` inside it.',
+      'The chrome of the server pages that look like the app. It carries no gate, because `/account` and `/attribution` answer everybody.',
   },
   '_auth-shell.tsx': {
     access: 'public',
@@ -132,24 +138,19 @@ export const ROUTE_CLASSIFICATION = {
       'The chrome around the five account doors, and nothing else. It carries no middleware and refuses nobody: it exists to give those screens a viewport-centred container without the app shell sidebar.',
   },
   '_app.gated.tsx': {
-    access: 'gated-layout',
+    access: 'unlinked',
     reason:
-      'The pathless layout that carries the account middleware. Everything nested under it inherits the gate. It sits under `_doc.screens`, never under `_app`: a middleware needs a server request, and the static app has none.',
+      'It put the account gate in front of the screens that read a loader. None of them is served any more, and the static app has no server request that a gate could stand in.',
   },
   'translate.tsx': {
     access: 'public',
     reason:
       'The index of the static app. It translates on the device and has no loader and no action, so no text a visitor types can start work on the server. `tests/unit/page/routes.test.ts` holds that.',
   },
-  'explain.tsx': {
-    access: 'gated-layout',
-    reason:
-      'Under `_app.gated` since M199. It was `landing-loader-split` until then, and the request-keyed rule in its own loader is deliberately left in place: redundant under the layout, harmless, and the thing that still holds if the route is ever moved back out.',
-  },
   'welcome.tsx': {
-    access: 'public',
+    access: 'unlinked',
     reason:
-      'The front door, and the one screen a visitor with no account is meant to see. Its loader sends a reader who ALREADY holds a session on to `/`: it refuses nobody, it answers a finished question, exactly as `sign-in.tsx` does.',
+      'The front door for a reader without an account. The app needs no account, so `redirects.tsx` sends `/welcome` to `/`.',
   },
   'search-redirect.ts': {
     access: 'unlinked',
@@ -197,41 +198,41 @@ export const ROUTE_CLASSIFICATION = {
       'The service-worker fallback. It renders with no network, which is not a state in which a session can be resolved.',
   },
   'entry.$headwordId.tsx': {
-    access: 'gated-layout',
-    reason: 'Under `_app.gated`. It enqueues enrichment, so leaving it public would move the hole here from `/?q=`.',
+    access: 'unlinked',
+    reason:
+      'One word of the server dictionary. The word note on the translate page replaced it, and `redirects.tsx` sends the address to `/`.',
   },
   'attribution.tsx': {
     access: 'public',
-    reason: 'The sources and their licences. Everybody who can see the data has to be able to read them.',
+    reason:
+      'Who made what the app shows and runs. Some of the licences ask for this page, so everybody can read it. It reads no database.',
   },
-  'lists.tsx': { access: 'public', reason: 'A screen of the static app. It reads the device only, so there is nothing to gate.' },
-  'lists.$listId.tsx': { access: 'public', reason: 'A screen of the static app. It reads the device only, so there is nothing to gate.' },
-  'lists.$listId.review.tsx': { access: 'public', reason: 'A screen of the static app. It reads the device only, so there is nothing to gate.' },
-  'review.tsx': { access: 'public', reason: 'A screen of the static app. It reads the device only, so there is nothing to gate.' },
+  'lists.tsx': {
+    access: 'unlinked',
+    reason:
+      'The notebook shows the lists as filters. `redirects.tsx` sends `/lists` to `/saved`.',
+  },
+  'lists.$listId.tsx': {
+    access: 'unlinked',
+    reason:
+      'The notebook shows one list as a filter. `redirects.tsx` sends the address to `/saved#list=`.',
+  },
   'rooms.tsx': {
-    access: 'gated-layout',
-    reason: 'Under `_app.gated`. Its action can start a billed room build, and the rows belong to one account.',
+    access: 'unlinked',
+    reason:
+      'No new room is built. The rooms a reader has are in the notes, and `redirects.tsx` sends `/rooms` to `/notes`.',
   },
   'rooms.$id.tsx': {
-    access: 'gated-layout',
-    reason: 'Under `_app.gated`. One room, read by its owner only, and any other id answers 404.',
-  },
-  'explanations.tsx': {
-    access: 'gated-layout',
+    access: 'unlinked',
     reason:
-      'Under `_app.gated`. The rows are free text this reader typed, so the gate is the whole point rather than a formality.',
+      'The rooms a reader has are in the notes. `redirects.tsx` sends the address to `/notes`.',
   },
-  'explanations.$id.tsx': {
-    access: 'gated-layout',
+  'favourites.tsx': {
+    access: 'unlinked',
     reason:
-      'Under `_app.gated`, and gated a second time by the query: `getExplanationAsk` matches the user AND the id, so another account\'s row reads as a 404. Its loader resolves the panel READ-ONLY and can never enqueue. Its two authorship switches are gated a THIRD time, against `explanation_authorship` rather than against the ask: `resolveOwnAuthorship` turns the ask id into the explanation it resolves to right now and answers null unless that row names this reader, so a reader served an answer somebody else authored sees no switch and its action writes nothing.',
+      'The notebook holds the starred words. `redirects.tsx` sends `/favourites` to `/saved`.',
   },
-  'favourites.tsx': { access: 'public', reason: 'A screen of the static app. It reads the device only, so there is nothing to gate.' },
   'history.tsx': { access: 'public', reason: 'A screen of the static app. It reads the device only, so there is nothing to gate.' },
-  'quiz.tsx': {
-    access: 'public',
-    reason: 'A screen of the static app. It reads the device and `/api/quiz-deck`, which refuses a caller without an account.',
-  },
   'settings.tsx': { access: 'public', reason: 'A screen of the static app. It reads the device only, so there is nothing to gate.' },
 
   // ── The new screens of the local-first app ─────────────────────────────
@@ -255,14 +256,9 @@ export const ROUTE_CLASSIFICATION = {
   'legal/privacy.tsx': { access: 'public', reason: 'A legal document.' },
   'legal/terms.tsx': { access: 'public', reason: 'A legal document.' },
   'browse.explanations.tsx': {
-    access: 'public',
+    access: 'ended',
     reason:
-      'The public list of answered questions (M200). Under `_public`, which carries no middleware, and the file exports no gate of its own: its loader reads `resolveUser` only to decide whether the footer offers the two doors or a link back to the app, and answers a request with no cookie in full. The loader is read only and can never enqueue, so an anonymous caller spends nothing. The rows it may show are decided by `app/models/explanation-browse.server.ts`, whose parameter list has no reader-shaped slot at all.',
-  },
-  'browse.explanations.$id.tsx': {
-    access: 'public',
-    reason:
-      'One public answer (M200), same layout and same argument as the list beside it. Its own `action` records a report and is the one gated half: it calls `resolveUser` first and answers a plain `unauthenticated` object rather than a thrown redirect, because a stranger is legitimately looking at this page and a redirect would be the wrong refusal. Every reason it will not serve a row, including a hidden or un-listed one, is the same 404.',
+      'The public questions and answers, both addresses. Nothing is published any more. The rows stay in the database.',
   },
   '$.tsx': { access: 'public', reason: 'The 404. Every unmatched URL lands here, signed in or not.' },
   'healthcheck.ts': { access: 'public', reason: 'Read by Docker and by Gatus, neither of which holds a session.' },
@@ -285,21 +281,17 @@ export const ROUTE_CLASSIFICATION = {
   'legal/operator.ts': { access: 'module', reason: 'The operator details the legal pages render. Not a route.' },
   'legal/page-links.tsx': { access: 'module', reason: 'The shared cross-links between the legal pages. Not a route.' },
 
-  // ── The enrichment endpoints a rendered page talks to ──────────────────
+  // ── What a tab of an old build still asks for ──────────────────────────
   'api.enrichment.$headwordId.ts': {
     access: 'public',
     reason: 'The read-only poll a pending panel drives. It reads the cache, it never enqueues, so it spends nothing.',
   },
   'api.enrichment-vote.ts': {
-    access: 'gated-inline',
+    access: 'ended',
     reason:
-      'Its action calls `requireVoterAccount` first and answers 401 before any path that could reach `enqueueEnrichment` on a downvote.',
+      'A vote on a written explanation, where a bad score could order a billed second run.',
   },
-  'api.enrichment-request.$headwordId.ts': {
-    access: 'gated-inline',
-    reason:
-      'It exports `middleware = [authMiddleware]`, which under `/api/` refuses with a 401 in JSON. It queues a billed enrichment job, through the same rate limit and budget guard a page load runs, so it is the half of the enrichment pair that needs an account.',
-  },
+  'api.enrichment-request.$headwordId.ts': { access: 'ended', reason: 'It started a billed explanation of a word.' },
   'api.translation-vote.ts': {
     access: 'gated-inline',
     reason:
@@ -318,58 +310,34 @@ export const ROUTE_CLASSIFICATION = {
   'api.quiz-deck.ts': {
     access: 'gated-inline',
     reason:
-      'Its loader calls `resolveUser` first and answers an empty deck for a signed-out caller rather than 401, because the fetch behind it has no navigation to fail: every row it would otherwise read (search history, explanation asks) belongs to the reader the cookie names, and it may enqueue a billed scaffold run, so there is nothing useful or spendable here without an account.',
+      'Its loader calls `resolveUser` first and answers an empty deck to a signed-out caller. It reads the rows of the reader the cookie names and the shared words of the pair, and it starts nothing.',
   },
   'api.translation.$headwordId.ts': {
     access: 'public',
     reason:
       'The read-only poll the translation pane drives. It resolves the panel and never enqueues, so it spends nothing. It serves what the entry at the same id already serves anyone.',
   },
-  'api.translation.$headwordId.retry.ts': {
-    access: 'gated-inline',
-    reason:
-      'It exports `middleware = [authMiddleware]`, which under `/api/` refuses with a 401 in JSON. It starts a billed run, so it is the one half of the translation pair that needs an account.',
-  },
+  'api.translation.$headwordId.retry.ts': { access: 'ended', reason: 'It started a billed translation of a word.' },
   'api.translation.$headwordId.reject.ts': {
-    access: 'gated-inline',
+    access: 'ended',
     reason:
-      'It exports `middleware = [authMiddleware]`, and its action reads the account before the body. A rejection row names the reader who wrote it, and the rejection may order a billed re-run, so neither half of it works without an account.',
+      'It recorded that a translation is wrong and could order a billed second run.',
   },
   'api.translation-phrase.ts': {
     access: 'gated-inline',
     reason:
-      'It exports `middleware = [authMiddleware]`, which under `/api/` refuses with a 401 in JSON. It never enqueues, but no public surface serves a translated sentence, so reading one needs the account every search needs.',
+      'It exports `middleware = [authMiddleware]`, which under `/api/` refuses with a 401 in JSON. It reads the state of one sentence and starts nothing. No public page serves a translated sentence, so reading one needs an account.',
   },
-  'api.translation-phrase.retry.ts': {
-    access: 'gated-inline',
-    reason:
-      'It exports `middleware = [authMiddleware]`. It starts a billed phrase run, so it is the half of the phrase pair that spends money.',
-  },
-  'api.explain.ts': {
-    access: 'gated-inline',
-    reason:
-      'It exports `middleware = [authMiddleware]`, which under `/api/` refuses with a 401 in JSON. It never enqueues, but no public surface serves an explanation, so reading one needs an account.',
-  },
-  'api.explain.retry.ts': {
-    access: 'gated-inline',
-    reason:
-      'It exports `middleware = [authMiddleware]`. It starts a billed explain run, so it is the half of the explain pair that spends money.',
-  },
+  'api.translation-phrase.retry.ts': { access: 'ended', reason: 'It sent a typed sentence to a model.' },
+  'api.explain.ts': { access: 'ended', reason: 'It reported where the answer to a typed question stood.' },
+  'api.explain.retry.ts': { access: 'ended', reason: 'It sent a typed question to a model.' },
   'api.rooms.$id.ts': {
     access: 'gated-inline',
     reason:
       'It exports `middleware = [authMiddleware]`, which under `/api/` refuses with a 401 in JSON. It never enqueues, and it reads the owner\'s room only.',
   },
-  'api.rooms.$id.retry.ts': {
-    access: 'gated-inline',
-    reason:
-      'It exports `middleware = [authMiddleware]`. It starts a billed room build for the owner of the room.',
-  },
-  'api.v1.transcribe.ts': {
-    access: 'gated-inline',
-    reason:
-      'Its action reads the session first and answers a 401 refusal in JSON. A redirect would be unusable to the `fetch` that calls it.',
-  },
+  'api.rooms.$id.retry.ts': { access: 'ended', reason: 'It started a billed build of a room.' },
+  'api.v1.transcribe.ts': { access: 'ended', reason: 'It sent a recording to a model.' },
 
   // ── The synced personal document ───────────────────────────────────────
   'api.v1.sync.blob.ts': {
@@ -401,10 +369,11 @@ export const ROUTE_CLASSIFICATION = {
   'api.v1.admin.db.tables.ts': { access: 'bearer-token', reason: 'requireSuperadminApiKey.' },
   'api.v1.admin.db.describe.$table.ts': { access: 'bearer-token', reason: 'requireSuperadminApiKey.' },
   'api.v1.admin.db.query.ts': { access: 'bearer-token', reason: 'requireSuperadminApiKey.' },
-  // The product's own verb over the API (M195/03). An ORDINARY key, not a
-  // superadmin one: translating is what this application is for, and every
-  // spend guard the screen applies runs inside the shared resolver behind it.
-  'api.v1.translate.ts': { access: 'bearer-token', reason: 'requireApiKey.' },
+  'api.v1.translate.ts': {
+    access: 'bearer-token',
+    reason:
+      'requireApiKey, then a 410 for every key that is not a superadmin key. It may start a billed run.',
+  },
   'api.v1.translation-votes.ts': { access: 'bearer-token', reason: 'requireSuperadminApiKey.' },
   // The quiz scaffold pool's delete-by-pair escape hatch (M203/04). Superadmin
   // only, the same tier as revoking an API key: it removes shared,
@@ -429,7 +398,7 @@ export const ROUTE_CLASSIFICATION = {
   'super/explanations.tsx': {
     access: 'gated-layout',
     reason:
-      'Under `_super`. The moderation queue for the public browse pages: it takes a question off them and puts it back. Its action reads the operator out of the context `authMiddleware` filled, so it cannot run for a caller the layout did not admit.',
+      'Under `_super`. What readers reported on the public questions while there were some, and what was taken down. Its action reads the operator out of the context `authMiddleware` filled, so it cannot run for a caller the layout did not admit.',
   },
   'super/whoami-ip.tsx': { access: 'gated-layout', reason: 'Under `_super`.' },
 } as const satisfies Record<string, RouteClassification>;

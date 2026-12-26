@@ -7,7 +7,7 @@ export interface TurkishNounRule {
   isFront?: true;
   /** Two vowels or more, and the last letter stays hard: hukuk, hukuku. */
   isHard?: true;
-  /** Compounds that end in "its": otobüs durağı has the base otobüs durak. */
+  /** Compounds that end in "its": otobüs durağı has the base otobüs durak. An empty rule says that a phrase is none. */
   base?: string;
 }
 
@@ -128,6 +128,11 @@ export const TR_NOUNS = new Map(
     gökkuşağı: { base: 'gökkuşak' },
     'gök gürültüsü': { base: 'gök gürültü' },
     'hava durumu': { base: 'hava durum' },
+    'sığır eti': { base: 'sığır et' },
+    'kuzu eti': { base: 'kuzu et' },
+    'domuz eti': { base: 'domuz et' },
+    'fotoğraf makinesi': { base: 'fotoğraf makine' },
+    'iş günü': { base: 'iş gün' },
   }),
 );
 

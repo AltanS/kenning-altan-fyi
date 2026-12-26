@@ -9,12 +9,12 @@
   "requires": ["en.a1.04"],
   "rule": {
     "short": {
-      "en": "After can and must comes the plain verb. After want and would like comes to: I want to go.",
-      "de": "Nach can und must steht die Grundform. Nach want und would like steht to: I want to go."
+      "en": "After can and must the next verb follows directly. After want and would like it takes to: I want to go.",
+      "de": "Nach can und must folgt das nächste Verb direkt, nach want und would like mit to: I want to go."
     },
     "body": {
-      "en": "{can} says that somebody is able to do something or may do it: {I can swim.} {You can pay here.} {must} says that it is necessary: {I must work today.} After both the next verb follows directly.\n\nThese two never change: {she can}, {he must}. They make questions and negatives alone: {Can you help me?} {I can't come.}\n\n{want} is a normal verb, and the next verb takes {to}: {I want to go home.} {She wants to sleep.} Its question needs a helper: {Do you want to come?}\n\n{would like} means the same as want, but it is more polite. In speech it gets short: {I'd like to pay.} {Would you like to sit down?}",
-      "de": "{can} heißt, dass jemand etwas kann oder darf: {I can swim.} {You can pay here.} {must} heißt, dass etwas nötig ist: {I must work today.} Nach beiden folgt das nächste Verb direkt.\n\nDie zwei ändern sich nie: {she can}, {he must}. Frage und Verneinung bilden sie selbst: {Can you help me?} {I can't come.}\n\n{want} ist ein normales Verb, und das nächste Verb bekommt {to}: {I want to go home.} {She wants to sleep.} Die Frage braucht ein Hilfsverb: {Do you want to come?}\n\n{would like} heißt dasselbe wie want, ist aber höflicher. Beim Sprechen wird es kurz: {I'd like to pay.} {Would you like to sit down?}"
+      "en": "{can} says that somebody is able to do something or may do it: {I can swim.} {You can pay here.} {must} says that it is necessary: {I must work today.} After both the next verb follows directly.\n\nThese two are the same for every person: {she can}, {he must}. They make questions and negatives alone: {Can you help me?} {I can't come.}\n\n{want} is a normal verb, and the next verb takes {to}: {I want to go home.} {She wants to sleep.} Its question needs a helper: {Do you want to come?}\n\n{would like} means the same as want, but it is more polite. In speech it gets short: {I'd like to pay.} {Would you like to sit down?} Before a thing there is no {to}: {I'd like a tea.}",
+      "de": "{can} heißt, dass jemand etwas kann oder darf: {I can swim.} {You can pay here.} {must} heißt, dass etwas nötig ist: {I must work today.} Nach beiden folgt das nächste Verb direkt.\n\nDie zwei sind bei jeder Person gleich: {she can}, {he must}. Frage und Verneinung bilden sie selbst: {Can you help me?} {I can't come.}\n\n{want} ist ein normales Verb, und das nächste Verb bekommt {to}: {I want to go home.} {She wants to sleep.} Die Frage braucht ein Hilfsverb: {Do you want to come?}\n\n{would like} heißt dasselbe wie want, ist aber höflicher. Beim Sprechen wird es kurz: {I'd like to pay.} {Would you like to sit down?} Vor einer Sache steht kein {to}: {I'd like a tea.}"
     },
     "table": {
       "head": [{"en": "Statement", "de": "Aussage"}, {"en": "Question", "de": "Frage"}, {"en": "No", "de": "Verneinung"}],
@@ -31,8 +31,8 @@
       {"target": "I'd like |to| pay, please.", "gloss": {"de": "Ich möchte bitte zahlen.", "es": "Quisiera pagar, por favor.", "tr": "Ödemek istiyorum, lütfen."}}
     ],
     "mix": [
-      {"target": "I |can| swim.", "gloss": {"de": "Ich kann schwimmen.", "es": "Sé nadar.", "tr": "Yüzebilirim."}, "says": {"en": "You are able to do it. No to.", "de": "Du bist dazu fähig. Kein to."}},
-      {"target": "I |want to| swim.", "gloss": {"de": "Ich will schwimmen.", "es": "Quiero nadar.", "tr": "Yüzmek istiyorum."}, "says": {"en": "It is your wish. With to.", "de": "Es ist dein Wunsch. Mit to."}}
+      {"target": "I |can| swim.", "gloss": {"de": "Ich kann schwimmen.", "es": "Sé nadar.", "tr": "Yüzebilirim."}, "says": {"en": "You are able to do it. No to.", "de": "Du kannst es. Kein to."}},
+      {"target": "I |want to| swim.", "gloss": {"de": "Ich will schwimmen.", "es": "Quiero nadar.", "tr": "Yüzmek istiyorum."}, "says": {"en": "It is your wish. With to.", "de": "Du willst es. Mit to."}}
     ],
     "contrast": {
       "de": {
@@ -49,7 +49,7 @@
       }
     }
   },
-  "tags": ["en.modal.to", "en.modal.s", "en.modal.do", "en.modal.question", "en.to.missing", "en.verb.third-s", "en.order.statement", "en.do.missing", "en.tense.state-verb"],
+  "tags": ["en.modal.to", "en.modal.s", "en.modal.do", "en.modal.question", "en.modal.know", "en.to.missing", "en.verb.third-s", "en.order.statement", "en.do.missing", "en.tense.state-verb"],
   "vocab": ["guitar", "drive", "help.verb", "pay", "card.payment", "ticket.travel", "homework", "table", "film", "tomorrow", "dance", "learn"],
   "triggers": {"slots": [], "words": ["can", "can't", "must", "would"]},
   "items": [
@@ -79,6 +79,7 @@
       "gloss": {"de": "Lena kann Gitarre spielen.", "es": "Lena sabe tocar la guitarra.", "tr": "Lena gitar çalabiliyor."},
       "accepted": ["can"],
       "wrong": [
+        {"answer": "knows", "tag": "en.modal.know"},
         {"answer": "cans", "tag": "en.modal.s"},
         {"answer": "can to", "tag": "en.modal.to"}
       ]
@@ -119,10 +120,10 @@
       "sentence": "You must ___ this film!",
       "cue": "see",
       "gloss": {"de": "Du musst diesen Film sehen!", "es": "¡Tienes que ver esta película!", "tr": "Bu filmi mutlaka görmelisin!"},
-      "accepted": ["see"],
+      "accepted": ["see", "watch"],
       "wrong": [
-        {"answer": "to see", "tag": "en.modal.to"},
-        {"answer": "sees", "tag": "en.modal.s"}
+        {"answer": "[to see|to watch]", "tag": "en.modal.to"},
+        {"answer": "[sees|watches]", "tag": "en.modal.s"}
       ]
     },
     {
@@ -169,13 +170,14 @@
     },
     {
       "id": "en.a1.09.12", "type": "gap",
-      "sentence": "My sister ___ to live by the sea.",
-      "cue": "want",
+      "sentence": "My sister ___ by the sea.",
+      "cue": "want, live",
       "gloss": {"de": "Meine Schwester will am Meer leben.", "es": "Mi hermana quiere vivir junto al mar.", "tr": "Kız kardeşim deniz kenarında yaşamak istiyor."},
-      "accepted": ["wants"],
+      "accepted": ["wants to live"],
       "wrong": [
-        {"answer": "want", "tag": "en.verb.third-s"},
-        {"answer": "is wanting", "tag": "en.tense.state-verb"}
+        {"answer": "[wants live|wants living]", "tag": "en.to.missing"},
+        {"answer": "want to live", "tag": "en.verb.third-s"},
+        {"answer": "is wanting to live", "tag": "en.tense.state-verb"}
       ]
     },
     {
@@ -281,6 +283,7 @@
       "gloss": {"de": "Mehmet kann sehr gut kochen.", "es": "Mehmet sabe cocinar muy bien.", "tr": "Mehmet çok iyi yemek yapabiliyor."},
       "accepted": ["Mehmet can cook [very|really] well.", "Mehmet cooks [very|really] well.", "[Mehmet is|Mehmet's] a [very|really] good cook."],
       "wrong": [
+        {"answer": "Mehmet knows [cook|to cook] [very|really] well.", "tag": "en.modal.know"},
         {"answer": "Mehmet [cans cook|can cooks] [very|really] well.", "tag": "en.modal.s"},
         {"answer": "Mehmet can to cook [very|really] well.", "tag": "en.modal.to"},
         {"answer": "Mehmet can [very|really] well cook.", "tag": "en.order.statement"}
@@ -305,5 +308,5 @@
       ]
     }
   ],
-  "checks": []
+  "checks": ["blind2"]
 }

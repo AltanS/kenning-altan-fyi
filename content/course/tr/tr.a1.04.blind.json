@@ -3,189 +3,222 @@
   "tr.a1.04.01": {
    "hash": "e8e79955d9aac662",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/opus-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "tr.a1.04.02": {
    "hash": "5c6380173772191a",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/opus-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "tr.a1.04.03": {
    "hash": "81fe91b76c5366f2",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/opus-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "tr.a1.04.04": {
    "hash": "7430b50d1c482033",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/opus-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "tr.a1.04.05": {
    "hash": "b8abfb7273b51e1d",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/opus-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "tr.a1.04.06": {
    "hash": "da02c043d4cd04b7",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/opus-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "tr.a1.04.07": {
-   "hash": "b845279f3d4656f2",
+   "hash": "9990ae051b65f3f4",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "tr.a1.04.08": {
-   "hash": "f790cc9b5048d21e",
+   "hash": "9da3a5e8e2260f71",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "tr.a1.04.09": {
    "hash": "3cc16f8e40135b2a",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/opus-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "tr.a1.04.10": {
-   "hash": "d99977aadaadb019",
+   "hash": "84f73407927dfc46",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "tr.a1.04.11": {
    "hash": "dbdca16a6e0525bc",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/opus-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "tr.a1.04.12": {
    "hash": "fcfb0a824dd14e16",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/opus-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "tr.a1.04.32": {
-   "hash": "9e7dbe5489aed0cc",
+   "hash": "eace067d9e6187c4",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "tr.a1.04.14": {
-   "hash": "5e63714a32648dcc",
+   "hash": "f6557b70ae23728c",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "tr.a1.04.15": {
    "hash": "54cf93905d038b25",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/opus-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "tr.a1.04.16": {
-   "hash": "e807f72d7d083eb8",
+   "hash": "78ee2bce8402a5a8",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "tr.a1.04.17": {
-   "hash": "94bd22ebd4834a5d",
+   "hash": "c771a16a70632fd6",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/sonnet-5-6": [
+     "dolaptalar"
+    ],
+    "google/gemma-4-e4b": []
    }
   },
   "tr.a1.04.18": {
    "hash": "e362e470245d1b33",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/opus-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "tr.a1.04.19": {
    "hash": "7733e822cd152313",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/opus-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "tr.a1.04.20": {
    "hash": "28b12036310f4dcd",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/opus-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "tr.a1.04.21": {
    "hash": "5e8ec10de017482c",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/opus-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "tr.a1.04.33": {
    "hash": "6318fe2841550ff4",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "tr.a1.04.23": {
-   "hash": "da86181f5f6c1040",
+   "hash": "67a2a10309e7d325",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/opus-5-6": [],
+    "google/gemma-4-e4b": [
+     "evde süt yok"
+    ]
    }
   },
   "tr.a1.04.24": {
    "hash": "be93bcfa23e041c6",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/opus-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "tr.a1.04.25": {
    "hash": "1d5e9b9bb209db9a",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/opus-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "tr.a1.04.26": {
    "hash": "b8d3b205354ed9ee",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/opus-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "tr.a1.04.27": {
    "hash": "ab6daac2ebd9ecfa",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/opus-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "tr.a1.04.34": {
-   "hash": "35f64abce0fa2e20",
+   "hash": "eca5a000a729389e",
    "solvers": {
-    "claude/sonnet-5-6": [
-     "Fatura masanın üstünde."
-    ]
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "tr.a1.04.29": {
    "hash": "e1f384f698f1a59e",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/opus-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "tr.a1.04.30": {
    "hash": "63e5c89cc7820df9",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/opus-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "tr.a1.04.31": {
    "hash": "14cb333a0b41936d",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/opus-5-6": [],
+    "google/gemma-4-e4b": []
    }
   }
  }

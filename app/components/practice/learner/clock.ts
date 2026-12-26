@@ -1,4 +1,5 @@
 /** The time of Practice: every day, every new event and every plan takes it from here. */
+import { deviceClock } from '#app/lib/store/clock';
 import { trueNow } from '#app/lib/tutor/schedule/clock';
 
 export interface Clock {
@@ -7,12 +8,9 @@ export interface Clock {
   isConfirmed: boolean;
 }
 
-/**
- * The server's time minus the one of this device, null while the server has not answered.
- * THE ONE PLACE TO CHANGE: the me store will hold `serverOffsetMs`. Until then it is not known.
- */
+/** The server's time minus the one of this device, null while the server has not answered for a day. The edits are stamped with the same one. */
 function serverOffset(): number | null {
-  return null;
+  return deviceClock.offsetMs();
 }
 
 export function readClock(): Clock {

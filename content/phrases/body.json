@@ -816,7 +816,7 @@
       ],
       "es": [
         {
-          "text": "Me duele una muela."
+          "text": "Tengo dolor de muelas."
         }
       ],
       "tr": [
@@ -840,10 +840,10 @@
       ],
       "es": [
         "Me duele un diente.",
-        "Tengo dolor de muelas.",
         "Me duele la muela.",
         "Me duelen los dientes.",
-        "Me duelen las muelas."
+        "Me duelen las muelas.",
+        "Me duele una muela."
       ],
       "tr": [
         "Benim dişim ağrıyor.",
@@ -942,6 +942,52 @@
       "tr": [
         "Benim sırtım ağrıyor.",
         "Sırt ağrım var."
+      ]
+    }
+  },
+  {
+    "id": "doctor.my-lower-back-hurts",
+    "topic": "body",
+    "texts": {
+      "en": [
+        {
+          "text": "My lower back hurts."
+        }
+      ],
+      "de": [
+        {
+          "text": "Mir tut der untere Rücken weh."
+        }
+      ],
+      "es": [
+        {
+          "text": "Me duele la parte baja de la espalda."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Belim ağrıyor."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I have lower back pain.",
+        "I've got lower back pain.",
+        "My lower back is hurting."
+      ],
+      "de": [
+        "Ich habe Schmerzen im unteren Rücken.",
+        "Mein unterer Rücken tut weh."
+      ],
+      "es": [
+        "Tengo dolor en la parte baja de la espalda.",
+        "Me duele la zona lumbar.",
+        "Tengo dolor lumbar."
+      ],
+      "tr": [
+        "Benim belim ağrıyor.",
+        "Bel ağrım var."
       ]
     }
   },
@@ -1275,7 +1321,6 @@
         "Tomo medicinas."
       ],
       "tr": [
-        "İlaç alıyorum.",
         "Ben ilaç kullanıyorum.",
         "İlaç içiyorum."
       ]

@@ -76,6 +76,37 @@ describe('browser translate', () => {
     assert.deepEqual(chrome.argumentCounts, [1, 1]);
   });
 
+  it('throws a broken object away, so the next try gets a new one', async () => {
+    const chrome = fakeChrome();
+    const create = chrome.api.create.bind(chrome.api);
+    let made = 0;
+    // The first object rejects once with UnknownError and then for ever.
+    chrome.api.create = async (options) => {
+      const object = await create(options);
+      made += 1;
+      if (made > 1) return object;
+      return { ...object, translate: () => Promise.reject(new DOMException('Other generic failures occurred', 'UnknownError')) };
+    };
+    const engine = createBrowserEngine({ api: () => chrome.api, wait: async () => {}, cache: createSentenceCache() });
+    await engine.prepare('de', 'en');
+
+    assert.equal((await engine.translate({ text: 'Eins.', from: 'de', to: 'en' })).text, 'en(Eins.)');
+    assert.equal(made, 2);
+    assert.ok(chrome.log.includes('destroy'));
+  });
+
+  it('keeps no object when the new one fails too', async () => {
+    const chrome = fakeChrome({ stale: 3 });
+    const engine = createBrowserEngine({ api: () => chrome.api, wait: async () => {}, cache: createSentenceCache() });
+    const request = { text: 'Eins.', from: 'de', to: 'en' } as const;
+
+    await assert.rejects(engine.translate(request));
+    assert.equal(chrome.log.filter((line) => line === 'destroy').length, 2);
+    // The next try makes new ones: the first of them still fails, the second answers.
+    assert.equal((await engine.translate(request)).text, 'en(Eins.)');
+    assert.equal(chrome.log.filter((line) => line === 'create de-en').length, 4);
+  });
+
   it('makes a destroyed object again and repeats once', async () => {
     const { engine, chrome } = setup({ stale: 1 });
     await engine.prepare('de', 'en');

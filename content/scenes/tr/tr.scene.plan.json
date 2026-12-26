@@ -10,7 +10,7 @@
   "goals": [
     {"id": "yesterday", "say": {"en": "Say what you did yesterday.", "de": "Sag, was du gestern gemacht hast."}, "phrases": ["dün *"], "model": "Dün çok çalıştım.", "gloss": {"en": "I worked a lot yesterday.", "de": "Ich habe gestern viel gearbeitet.", "es": "Ayer trabajé mucho."}},
     {"id": "wish", "say": {"en": "Say that you want to go to the cinema.", "de": "Sag, dass du ins Kino gehen möchtest."}, "phrases": ["sinemaya * istiyorum"], "model": "Sinemaya gitmek istiyorum.", "gloss": {"en": "I want to go to the cinema.", "de": "Ich möchte ins Kino gehen.", "es": "Quiero ir al cine."}},
-    {"id": "time", "say": {"en": "Agree on a time.", "de": "Einige dich auf eine Uhrzeit."}, "phrases": ["yedide", "dokuzda"], "model": "Saat dokuzda gitmek istiyorum.", "gloss": {"en": "I want to go at nine o'clock.", "de": "Ich möchte um neun Uhr gehen.", "es": "Quiero ir a las nueve."}},
+    {"id": "time", "say": {"en": "Agree on a time.", "de": "Einige dich mit Ali auf eine Uhrzeit."}, "phrases": ["yedide", "dokuzda"], "model": "Saat dokuzda gitmek istiyorum.", "gloss": {"en": "I want to go at nine o'clock.", "de": "Ich möchte um neun Uhr gehen.", "es": "Quiero ir a las nueve."}},
     {"id": "place", "say": {"en": "Say where you are meeting.", "de": "Sag, wo ihr euch trefft."}, "phrases": ["sinemada", "meydanda"], "model": "Meydanda buluşuyoruz.", "gloss": {"en": "We are meeting in the square.", "de": "Wir treffen uns am Platz.", "es": "Quedamos en la plaza."}}
   ],
   "turns": [

@@ -17,17 +17,21 @@
 import { useEffect } from 'react';
 import { Outlet } from 'react-router';
 
-import AppWrapper, { AppFrame } from '#app/components/app-wrapper';
+import { AppFrame } from '#app/components/app-frame';
+import AppWrapper from '#app/components/app-wrapper';
 import { useAccountSync } from '#app/hooks/use-account-sync';
-import { useMe } from '#app/hooks/use-me';
-import { confirmSignedInHint } from '#app/lib/auth/signed-in-hint';
+import { useHintConfirmation } from '#app/hooks/use-hint-confirmation';
 import { appStore } from '#app/lib/shell/app-store';
+import { announceFirstText } from '#app/lib/shell/late-part';
+import { markAppStarted } from '#app/lib/shell/start-rescue';
 import { stayInWorld } from '#app/lib/shell/world-guard';
 import { StoreProvider } from '#app/lib/store/use-live';
 
 export const clientMiddleware = [stayInWorld('app')];
 
 export function clientLoader(): null {
+  // Opens the store while the frame is drawn. A store that cannot be opened is reported by the first screen that reads it.
+  appStore.kv.get('deviceId').catch(() => undefined);
   return null;
 }
 
@@ -40,27 +44,13 @@ export function HydrateFallback() {
   return <AppFrame />;
 }
 
-/**
- * Checks the signed-in hint against the account that the server names.
- *
- * IT IS THE ONLY PLACE WHERE A SERVER ANSWER WRITES THE HINT. It adopts the first
- * account, clears a pause when the SAME account signs in again, and pauses sync
- * when a DIFFERENT account signs in on a device holding someone else's data. An
- * unknown answer is skipped, because a hint cannot confirm itself.
- *
- * `_doc.screens.tsx` uses it too, so signing in on the way to a server page counts.
- */
-export function useHintConfirmation(): void {
-  const me = useMe();
-  const userId = me.status === 'known' ? (me.user?.id ?? null) : null;
-  useEffect(() => {
-    if (userId !== null) confirmSignedInHint(userId);
-  }, [userId]);
-}
-
 export default function AppLayout() {
   useHintConfirmation();
   useAccountSync();
+  useEffect(() => {
+    markAppStarted();
+    announceFirstText();
+  }, []);
   return (
     <StoreProvider value={appStore}>
       <AppWrapper>

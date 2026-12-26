@@ -1,0 +1,3 @@
+[beard]
+ex: My uncle has a long *beard*. | Mein Onkel hat einen langen *Bart*. | Mi tío tiene una *barba* larga. | Amcamın uzun bir *sakalı* var.
+de: pl Bärte

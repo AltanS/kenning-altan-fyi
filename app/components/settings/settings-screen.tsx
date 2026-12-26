@@ -1,6 +1,7 @@
 import { InstallApp } from '#app/components/install-app';
 import { ModelSettingsSlot } from '#app/components/model/model-settings-slot';
 import type { Packs } from '#app/lib/packs/manifest';
+import type { LeftOverWords } from '#app/lib/sync/client/left-over-words';
 import { AboutSection } from './about-section';
 import { AccountSection } from './account-section';
 import { DataSection } from './data-section';
@@ -16,18 +17,20 @@ export interface SettingsScreenProps {
   voices: Voices | null;
   /** null while the store has no export and import. */
   files?: DeviceFiles | null;
+  /** The words on this device that are in no account. null on a page that has no closed databases. */
+  leftOver?: LeftOverWords | null;
   readStorage?: ReadStorage;
   onErased?: () => void;
 }
 
-export function SettingsScreen({ packs, voices, files = null, readStorage = readBrowserStorage, onErased }: SettingsScreenProps) {
+export function SettingsScreen({ packs, voices, files = null, leftOver = null, readStorage = readBrowserStorage, onErased }: SettingsScreenProps) {
   return (
     <div className="mx-auto w-full max-w-2xl">
       <LanguagesSection />
       <DeviceSection packs={packs} readStorage={readStorage} />
       <ModelSettingsSlot />
       <VoiceSection voices={voices} />
-      <DataSection files={files} onErased={onErased} />
+      <DataSection files={files} leftOver={leftOver} onErased={onErased} />
       {/* Renders nothing until the browser has said whether it can install. */}
       <div className="py-2">
         <InstallApp />

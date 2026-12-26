@@ -834,7 +834,7 @@
       ],
       "es": [
         {
-          "text": "¿Están incluidos la luz, la calefacción y el agua en el alquiler?"
+          "text": "¿Están incluidas la luz, la calefacción y el agua en el alquiler?"
         }
       ],
       "tr": [
@@ -845,13 +845,9 @@
     },
     "also": {
       "en": [
-        "Are the bills included?",
-        "Are bills included?",
-        "Are bills included in the rent?",
-        "Are utilities included?",
-        "Are utilities included in the rent?",
-        "Does the rent include bills?",
-        "Are the bills included in the rent?"
+        "Does the rent include electricity, heating and water?",
+        "Is the rent inclusive of electricity, heating and water?",
+        "Are electricity, heating and water included?"
       ],
       "de": [
         "Sind Strom, Heizung und Wasser in der Miete drin?",
@@ -864,13 +860,9 @@
         "¿Entran la luz, la calefacción y el agua en el alquiler?"
       ],
       "tr": [
-        "Faturalar kiraya dahil mi?",
-        "Kiraya faturalar dahil mi?",
-        "Faturalar dahil mi?",
-        "Faturalar dâhil mi?",
-        "Kira faturalar dahil mi?",
-        "Faturalar kiraya dâhil mi?",
-        "Elektrik, ısınma ve su kiraya dahil mi?"
+        "Elektrik, ısınma ve su kiraya dahil mi?",
+        "Kiraya elektrik, ısınma ve su dâhil mi?",
+        "Kiraya elektrik, ısınma ve su dahil mi?"
       ]
     }
   },
@@ -1328,7 +1320,6 @@
         "Darf ich das Fenster öffnen?"
       ],
       "es": [
-        "¿Podría abrir yo la ventana?",
         "¿Puedo abrir la ventana, por favor?",
         "Perdone, ¿puedo abrir la ventana?"
       ],

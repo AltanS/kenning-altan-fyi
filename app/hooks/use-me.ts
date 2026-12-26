@@ -6,10 +6,8 @@
  */
 import { useSyncExternalStore } from 'react';
 
-import { meStore, type MeState } from '#app/lib/shell/me-store';
-
-const SERVER_SNAPSHOT: MeState = { status: 'unknown' };
+import { meStore, NOTHING_KNOWN, type MeState } from '#app/lib/shell/me-store';
 
 export function useMe(): MeState {
-  return useSyncExternalStore(meStore.subscribe, meStore.getSnapshot, () => SERVER_SNAPSHOT);
+  return useSyncExternalStore(meStore.subscribe, meStore.getSnapshot, () => NOTHING_KNOWN);
 }

@@ -867,7 +867,8 @@
       "de": [
         "Wo ist die nächste U-Bahn-Haltestelle?",
         "Wo ist die nächste U-Bahn?",
-        "Wo ist hier die nächste U-Bahn-Station?"
+        "Wo ist hier die nächste U-Bahn-Station?",
+        "Wo ist die nächste U-Bahnstation?"
       ],
       "es": [
         "¿Dónde está el metro más cercano?",
@@ -1426,7 +1427,7 @@
       ],
       "de": [
         {
-          "text": "Ein Ticket, bitte."
+          "text": "Eine Fahrkarte, bitte."
         }
       ],
       "es": [
@@ -1447,9 +1448,9 @@
         "Can I have a ticket, please?"
       ],
       "de": [
-        "Eine Fahrkarte, bitte.",
         "Einen Fahrschein, bitte.",
-        "Ich hätte gern ein Ticket."
+        "Ich hätte gern ein Ticket.",
+        "Ein Ticket, bitte."
       ],
       "es": [
         "Quería un billete, por favor.",
@@ -1474,7 +1475,7 @@
       ],
       "de": [
         {
-          "text": "Zwei Tickets, bitte."
+          "text": "Zwei Fahrkarten, bitte."
         }
       ],
       "es": [
@@ -1495,9 +1496,9 @@
         "2 tickets, please."
       ],
       "de": [
-        "Zwei Fahrkarten, bitte.",
         "Zwei Fahrscheine, bitte.",
-        "Ich hätte gern zwei Tickets."
+        "Ich hätte gern zwei Tickets.",
+        "Zwei Tickets, bitte."
       ],
       "es": [
         "Quería dos billetes, por favor.",
@@ -2490,13 +2491,11 @@
         "My suitcase has not come yet."
       ],
       "de": [
-        "Mein Koffer ist nicht da.",
-        "Mein Koffer fehlt."
+        "Mein Koffer ist nicht da."
       ],
       "es": [
         "No ha llegado mi maleta.",
-        "Mi maleta no llegó.",
-        "Mi maleta no aparece."
+        "Mi maleta no llegó."
       ],
       "tr": [
         "Valizim gelmedi.",
@@ -3083,7 +3082,7 @@
     "texts": {
       "en": [
         {
-          "text": "One admission ticket, please."
+          "text": "One admission, please."
         }
       ],
       "de": [
@@ -3105,7 +3104,8 @@
     "also": {
       "en": [
         "An entrance ticket, please.",
-        "One entry ticket, please."
+        "One entry ticket, please.",
+        "One admission ticket, please."
       ],
       "de": [
         "Ich hätte gern eine Eintrittskarte.",
@@ -3118,6 +3118,51 @@
       "tr": [
         "Bir giriş bileti alabilir miyim?",
         "Bir giriş bileti istiyorum."
+      ]
+    }
+  },
+  {
+    "id": "travel.two-admission-tickets",
+    "topic": "town",
+    "texts": {
+      "en": [
+        {
+          "text": "Two admissions, please."
+        }
+      ],
+      "de": [
+        {
+          "text": "Zwei Eintrittskarten, bitte."
+        }
+      ],
+      "es": [
+        {
+          "text": "Dos entradas, por favor."
+        }
+      ],
+      "tr": [
+        {
+          "text": "İki giriş bileti, lütfen."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Two admission tickets, please.",
+        "Two entrance tickets, please.",
+        "Two entry tickets, please."
+      ],
+      "de": [
+        "Ich hätte gern zwei Eintrittskarten.",
+        "Ich möchte zwei Eintrittskarten, bitte."
+      ],
+      "es": [
+        "Quería dos entradas, por favor.",
+        "¿Me da dos entradas, por favor?"
+      ],
+      "tr": [
+        "İki giriş bileti alabilir miyim?",
+        "İki giriş bileti istiyorum."
       ]
     }
   },
@@ -3178,7 +3223,7 @@
       ],
       "de": [
         {
-          "text": "Wann macht es auf?"
+          "text": "Wann wird geöffnet?"
         }
       ],
       "es": [
@@ -3198,7 +3243,7 @@
       ],
       "de": [
         "Wann öffnet es?",
-        "Wann wird geöffnet?"
+        "Wann macht es auf?"
       ],
       "es": [
         "¿Esto cuándo abre?"
@@ -3220,7 +3265,7 @@
       ],
       "de": [
         {
-          "text": "Um wie viel Uhr macht es auf?"
+          "text": "Um wie viel Uhr wird geöffnet?"
         }
       ],
       "es": [
@@ -3241,7 +3286,7 @@
       ],
       "de": [
         "Um wie viel Uhr öffnet es?",
-        "Um wie viel Uhr wird geöffnet?"
+        "Um wie viel Uhr macht es auf?"
       ],
       "es": [
         "¿Esto a qué hora abre?"
@@ -3263,7 +3308,7 @@
       ],
       "de": [
         {
-          "text": "Wann macht es zu?"
+          "text": "Wann wird geschlossen?"
         }
       ],
       "es": [
@@ -3283,7 +3328,7 @@
       ],
       "de": [
         "Wann schließt es?",
-        "Wann wird geschlossen?"
+        "Wann macht es zu?"
       ],
       "es": [
         "¿Esto cuándo cierra?"
@@ -3305,7 +3350,7 @@
       ],
       "de": [
         {
-          "text": "Um wie viel Uhr macht es zu?"
+          "text": "Um wie viel Uhr wird geschlossen?"
         }
       ],
       "es": [
@@ -3326,7 +3371,7 @@
       ],
       "de": [
         "Um wie viel Uhr schließt es?",
-        "Um wie viel Uhr wird geschlossen?"
+        "Um wie viel Uhr macht es zu?"
       ],
       "es": [
         "¿Esto a qué hora cierra?"
@@ -3912,7 +3957,8 @@
         "Ich habe meinen Geldbeutel verloren.",
         "Ich habe meine Geldbörse verloren.",
         "Ich habe meine Brieftasche verloren.",
-        "Mein Portemonnaie ist weg."
+        "Mein Portemonnaie ist weg.",
+        "Ich habe mein Portmonee verloren."
       ],
       "es": [
         "He perdido mi cartera.",

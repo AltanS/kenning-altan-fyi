@@ -65,7 +65,7 @@ describe('Bergamot prepare', () => {
     const progress: number[] = [];
     await engine.prepare('de', 'tr', { onProgress: (value) => progress.push(value) });
     assert.deepEqual(packs.downloads, ['engine-bergamot', 'mt-en-tr']);
-    assert.deepEqual(progress, [1 / 35, 6 / 35, 1]);
+    assert.deepEqual(progress, [0, 1 / 35, 5 / 35, 6 / 35, 1]);
     assert.equal(workers.spawned[0]?.requests[0]?.text, 'Hallo.');
   });
 

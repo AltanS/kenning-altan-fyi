@@ -1,5 +1,6 @@
 import type { Route } from './+types/api.translation-phrase';
-import { phraseKeyFromRequest, resolvePhrasePanel, type TranslationPanel } from '#app/lib/translation/phrase-panel.server';
+import type { TranslationPanel } from '#app/lib/translation/panel-read.server';
+import { phraseKeyFromRequest, resolvePhrasePanel } from '#app/lib/translation/phrase-panel-read.server';
 import { authMiddleware } from '#app/middleware/auth';
 import { getRawDb } from '#drizzle/db';
 

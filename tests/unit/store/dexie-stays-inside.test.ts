@@ -43,6 +43,13 @@ describe('Dexie', () => {
     assert.deepEqual(importers.filter((path) => !path.startsWith(`${STORE}/`)), []);
   });
 
+  it('gets an async function for every transaction', () => {
+    // Without the word `async` Dexie does not see the `await`s inside, and the transaction can end between two of them.
+    const calls = sourceFiles(STORE).flatMap((path) => [...read(path).matchAll(/\bdb\.transaction\((.*)$/gm)].map(([, rest]) => ({ path, rest: rest ?? '' })));
+    assert.ok(calls.length > 10, 'the check no longer finds the calls');
+    assert.deepEqual(calls.filter(({ rest }) => rest.includes('=>') && !rest.includes('async ')), []);
+  });
+
   it('does not come along with the React hook or the in-memory store', () => {
     assert.ok(reachableInStore(`${STORE}/dexie-store.ts`).has(`${STORE}/db.ts`), 'the walk no longer follows imports');
     for (const entry of ['use-live', 'memory']) {

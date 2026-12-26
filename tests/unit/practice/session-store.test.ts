@@ -12,7 +12,14 @@ import { bankSentenceId, skillKey } from '#app/lib/tutor/types';
 import { answer } from '../tutor/events';
 import { content, NOW, plannerFor, storeWith, TODAY, word, wordKeyOf } from './helpers';
 
-const setup = { lang: 'tr', profile: null, person: null, explainIn: 'en', glossLang: 'en' } as const;
+const setup = {
+  lang: 'tr',
+  profile: null,
+  person: null,
+  explainIn: 'en',
+  glossLang: 'en',
+  glossLangs: { de: 'en', en: 'de', es: 'en', tr: 'en' },
+} as const;
 const plan: SessionRequest = { kind: 'plan', isShort: false };
 const unconfirmed: Clock = { now: NOW, isConfirmed: false };
 
@@ -74,11 +81,20 @@ describe('a session of the plan', () => {
     );
   });
 
-  it('draws a sentence of the sentence bank again, through the word it was asked for', async () => {
+  it('draws a sentence of the sentence bank again, with its authors, through the word it was asked for', async () => {
     const store = await withDueWords('own');
     const from = content({
       sentencesWith: async (lemma) =>
-        lemma === 'kitap' ? [{ id: 'b1', target: 'Kitap masada.', gloss: { en: 'The book is on the table.' } }] : [],
+        lemma === 'kitap' ?
+          [
+            {
+              id: 'b1',
+              target: 'Kitap masada.',
+              gloss: { en: 'The book is on the table.' },
+              credit: { target: { id: '7', author: 'Ada' }, gloss: { en: { id: '8', author: 'Ben' } } },
+            },
+          ]
+        : [],
     });
     const itemKey = wordKeyOf('kitap');
     await store.reviews.append(
@@ -86,8 +102,8 @@ describe('a session of the plan', () => {
     );
     const { lines } = await start(store, plan, { from });
     assert.deepEqual(
-      lines.map(({ parts }) => parts.map((part) => part.text).join('')),
-      ['Kitap masada.'],
+      lines.map(({ parts, authors }) => [parts.map((part) => part.text).join(''), authors.map(({ author }) => author)]),
+      [['Kitap masada.', ['Ben', 'Ada']]],
     );
   });
 });
@@ -123,7 +139,8 @@ describe('a session of one unit', () => {
     await endSession({
       store,
       planner: plannerFor(store),
-      lang: 'tr',
+      content: content(),
+      glossLang: 'en',
       day: TODAY,
       countsForDay: started.countsForDay,
       before: started.cards,
@@ -204,7 +221,8 @@ describe('the end card', () => {
     const facts = await endSession({
       store,
       planner: plannerFor(store),
-      lang: 'tr',
+      content: content(),
+      glossLang: 'en',
       day: TODAY,
       countsForDay: true,
       before: started.cards,
@@ -220,7 +238,8 @@ describe('the end card', () => {
     const second = await endSession({
       store,
       planner: plannerFor(store),
-      lang: 'tr',
+      content: content(),
+      glossLang: 'en',
       day: TODAY,
       countsForDay: true,
       before: after,
@@ -228,5 +247,34 @@ describe('the end card', () => {
       now: NOW,
     });
     assert.equal(second.safeNow, 0);
+  });
+
+  it('leads to the page only when the reader has written on it', async () => {
+    const store = await storeWith({ source: 'course' });
+    const end = {
+      store,
+      planner: plannerFor(store),
+      content: content(),
+      glossLang: 'en',
+      day: TODAY,
+      countsForDay: true,
+      before: new Map(),
+      itemKeys: [],
+      now: NOW,
+    } as const;
+    assert.equal((await endSession(end)).hasPage, false);
+    await store.rows.history.put({
+      id: 'h1',
+      day: '2026-12-26',
+      at: NOW,
+      query: 'durak',
+      from: 'tr',
+      to: 'en',
+      headwordId: null,
+      translation: 'stop',
+      kind: 'word',
+      answeredBy: 'list',
+    });
+    assert.equal((await endSession(end)).hasPage, true);
   });
 });

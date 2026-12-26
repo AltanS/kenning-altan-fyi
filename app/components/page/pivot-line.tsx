@@ -25,7 +25,7 @@ export function PivotLine({ answer, to }: { answer: SentenceAnswer; to: Lang }) 
       {answer.pivot !== null && (
         <>
           <p className="text-xs text-muted-foreground">{t('viaEnglish')}</p>
-          <p lang="en" className="mt-0.5">
+          <p lang="en" className="mt-0.5 whitespace-pre-line">
             {answer.pivot}
           </p>
         </>

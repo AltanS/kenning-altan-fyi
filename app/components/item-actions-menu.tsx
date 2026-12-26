@@ -135,7 +135,7 @@ export function resolveItemActions(rows: readonly (ItemAction | null)[]): ItemAc
 }
 
 /** Shared classes for one row, so the four kinds cannot drift apart. */
-const MENU_ROW = 'cursor-pointer py-2';
+const MENU_ROW = 'min-h-11 cursor-pointer py-2';
 
 /** The state colour a destructive row is drawn in, kept on focus so the hover does not wash it out. */
 const DESTRUCTIVE_ROW = 'text-destructive focus:text-destructive';

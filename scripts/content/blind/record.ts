@@ -25,7 +25,8 @@ export const decisionsSchema = z.array(
 );
 export type Decision = z.infer<typeof decisionsSchema>[number];
 
-export function itemHash(item: ExerciseItem, lang: Lang): string {
+/** Without `why`: no solver sees that sentence and no answer is judged by it, so a better wording keeps the solve. */
+export function itemHash({ why: _why, ...item }: ExerciseItem, lang: Lang): string {
   return createHash('sha256').update(canonicalJson({ lang, item })).digest('hex').slice(0, 16);
 }
 

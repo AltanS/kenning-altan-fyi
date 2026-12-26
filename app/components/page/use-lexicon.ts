@@ -1,22 +1,24 @@
 import { useEffect, useState } from 'react';
 
 import type { Lexicon } from '#app/lib/dictionary/lexicon';
+import { arrivingLexicon } from '#app/lib/page/read-patiently';
 import { usePageServices } from '#app/lib/page/services';
 
 const LOOK_AGAIN_MS = 15_000;
 
-/** The word list. undefined while it is read, null when it is not on this device. */
+/** The word list. undefined while it is read or on its way, null when it is not on this device and does not come. */
 export function useLexicon(): Lexicon | null | undefined {
-  const { lexicon } = usePageServices();
+  const services = usePageServices();
   const [found, setFound] = useState<Lexicon | null | undefined>(undefined);
   useEffect(() => {
     let isCurrent = true;
     let timer: ReturnType<typeof setTimeout> | undefined;
     const read = async (): Promise<void> => {
-      const list = await lexicon();
+      // A lookup stops waiting for a slow list. The screen does not: "not here" would name a cost that may not exist.
+      const list = await arrivingLexicon(services);
       if (!isCurrent) return;
       setFound(list);
-      // It can still be on its way, or the network comes back.
+      // The network can come back.
       if (list === null) timer = setTimeout(() => void read(), LOOK_AGAIN_MS);
     };
     void read();
@@ -24,6 +26,6 @@ export function useLexicon(): Lexicon | null | undefined {
       isCurrent = false;
       clearTimeout(timer);
     };
-  }, [lexicon]);
+  }, [services]);
   return found;
 }

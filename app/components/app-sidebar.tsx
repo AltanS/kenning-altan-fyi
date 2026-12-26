@@ -1,18 +1,12 @@
 import * as React from 'react';
 import {
-  BookMarked,
-  DoorOpen,
   Download,
   GraduationCap,
-  Layers,
-  MessagesSquare,
   NotebookPen,
   ScrollText,
   Search,
   Settings,
   ShieldCheck,
-  Sparkles,
-  Star,
   UserRound,
   type LucideIcon,
 } from 'lucide-react';
@@ -22,7 +16,6 @@ import { cn } from '#app/lib/utils';
 import { Link } from '#app/components/link';
 import { APP_NAME } from '#app/lib/app-name';
 import { KenningMark } from '#app/components/kenning-mark';
-import { useEffectiveUserId } from '#app/hooks/use-effective-user-id';
 import { useInstallPrompt } from '#app/hooks/use-install-prompt';
 import { useMe } from '#app/hooks/use-me';
 import { TABS, tabOf, type TabId } from '#app/lib/shell/contract';
@@ -45,12 +38,9 @@ import {
  * Where a destination sits in the drawer and the sidebar.
  *
  *   `primary`  the three places, which are also the three tabs.
- *   `earlier`  the screens of before that still hold something of the reader's.
- *              Each one leaves the catalog when Practice or Notebook has taken
- *              over what it does.
  *   `footer`   the things you set once (Settings, Account), below a rule.
  */
-export type NavigationGroup = 'primary' | 'earlier' | 'footer';
+export type NavigationGroup = 'primary' | 'footer';
 
 export type NavigationItem = {
   /**
@@ -73,17 +63,6 @@ export type NavigationItem = {
    * never have the row in the DOM at all, not merely hidden with CSS.
    */
   requiresSuperadmin?: boolean;
-  /**
-   * Present on every destination that keeps its rows on the server, under an
-   * account.
-   *
-   * IT DESCRIBES THE DESTINATION, IT DOES NOT GATE IT. The gate is
-   * `authMiddleware` on `_app.gated.tsx`, on the server, and that is still the
-   * only thing that refuses anybody. This flag exists so the sidebar and the
-   * drawer do not OFFER a signed-out reader rows that all end at `/sign-in`.
-   * What lives on the device needs no account and carries no flag.
-   */
-  requiresAccount?: true;
 };
 
 /**
@@ -95,20 +74,11 @@ export type NavigationItem = {
  * THREE PLACES: translate something, practise it, look back over it. The tabs and
  * their addresses are `TABS` of the shell contract. They are equal, with no raised
  * centre button. Settings is not a place, it is in the avatar menu and the footer.
- *
- * The rows after them are the earlier screens. They stay reachable because they
- * still hold a reader's words, and they are not tabs.
  */
 export const navigationItems: NavigationItem[] = [
   { labelKey: 'nav.translate', to: '/', icon: Search, group: 'primary', tab: 'translate' },
   { labelKey: 'nav.practice', to: '/practice', icon: GraduationCap, group: 'primary', tab: 'practice' },
   { labelKey: 'nav.notebook', to: '/history', icon: NotebookPen, group: 'primary', tab: 'notebook' },
-  { labelKey: 'nav.lists', to: '/lists', icon: BookMarked, group: 'earlier' },
-  { labelKey: 'nav.favourites', to: '/favourites', icon: Star, group: 'earlier' },
-  { labelKey: 'nav.quiz', to: '/quiz', icon: Layers, group: 'earlier' },
-  { labelKey: 'nav.explain', to: '/explain', icon: MessagesSquare, group: 'earlier', requiresAccount: true },
-  { labelKey: 'nav.explanations', to: '/explanations', icon: Sparkles, group: 'earlier', requiresAccount: true },
-  { labelKey: 'nav.rooms', to: '/rooms', icon: DoorOpen, group: 'earlier', requiresAccount: true },
   { labelKey: 'nav.settings', to: '/settings', icon: Settings, group: 'footer' },
   { labelKey: 'nav.account', to: '/account', icon: UserRound, group: 'footer' },
   // Sources is a licence obligation the reader consults once, not a place they
@@ -156,20 +126,6 @@ export const primaryNavigationItems: NavigationItem[] = navigationItems.filter((
 
 /** The separated group at the bottom of the drawer and the sidebar. */
 export const footerNavigationItems: NavigationItem[] = navigationItems.filter((item) => item.group === 'footer');
-
-/**
- * The earlier screens as a reader in this session should actually see them.
- *
- * A ROW BEHIND THE ACCOUNT GATE IS DROPPED FOR A SIGNED-OUT READER, not merely
- * dimmed, and the reasoning is `visibleFooterNavigationItems`'s: a row that is
- * in the DOM is a row a keyboard and a screen reader can reach, and reaching it
- * only leads to `/sign-in`.
- *
- * @param isSignedIn - a display convenience: `authMiddleware` is the actual gate.
- */
-export function visibleEarlierNavigationItems(isSignedIn: boolean): NavigationItem[] {
-  return navigationItems.filter((item) => item.group === 'earlier' && (item.requiresAccount !== true || isSignedIn));
-}
 
 /**
  * The footer group as a reader with `isSuperadmin` should actually see it.
@@ -232,12 +188,12 @@ function Logo() {
     <Link
       to="/"
       className={cn(
-        'flex items-center gap-3 px-4 transition-all duration-200 ease-in-out hover:opacity-80',
+        'flex items-center gap-3 px-4 transition-all duration-200 ease-in-out hover:opacity-80 pointer-coarse:min-h-11',
         // The collapsed rail is `--sidebar-width-icon` (3rem) minus the
         // header's own padding, which leaves exactly the 2rem the mark
         // occupies. Any leftover padding or gap here squeezes it, so both
         // collapse to zero and the mark centers.
-        isCollapsed && 'justify-center gap-0 px-0',
+        isCollapsed && 'justify-center gap-0 px-0 pointer-coarse:min-w-11',
       )}
     >
       <KenningMark className="size-8 shrink-0" />
@@ -248,13 +204,21 @@ function Logo() {
   );
 }
 
+/**
+ * A tablet shows this sidebar too, and there a finger needs 44 px. The collapsed rail is 47 px wide inside its
+ * border, so its groups give up their side padding for it.
+ */
+const TOUCH_ROW =
+  'pointer-coarse:h-11 pointer-coarse:group-data-[collapsible=icon]:size-11! pointer-coarse:group-data-[collapsible=icon]:p-3.5!';
+const TOUCH_GROUP = 'pointer-coarse:group-data-[collapsible=icon]:px-px';
+
 /** One sidebar row, shared by the primary group and the footer group. */
 function NavigationRow({ item, isActive }: { item: NavigationItem; isActive: boolean }) {
   const { t } = useTranslation();
 
   return (
     <SidebarMenuItem>
-      <SidebarMenuButton asChild isActive={isActive}>
+      <SidebarMenuButton asChild isActive={isActive} className={TOUCH_ROW}>
         <Link to={item.to}>
           <item.icon />
           <span>{t(item.labelKey)}</span>
@@ -280,7 +244,7 @@ function InstallRow() {
 
   return (
     <SidebarMenuItem>
-      <SidebarMenuButton onClick={offer.install}>
+      <SidebarMenuButton onClick={offer.install} className={TOUCH_ROW}>
         <installNavigationAction.icon />
         <span>{t(installNavigationAction.labelKey)}</span>
       </SidebarMenuButton>
@@ -302,7 +266,6 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
   // A PRESENCE CHECK, NEVER A CREDENTIAL. It says which rows are worth offering;
   // `authMiddleware` is what refuses anybody. It is the EFFECTIVE id, so a reader
   // who is still signed in keeps the rows while offline.
-  const earlierItems = visibleEarlierNavigationItems(useEffectiveUserId() !== null);
 
   return (
     <Sidebar collapsible="icon" {...props}>
@@ -315,7 +278,7 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
         </div>
       </SidebarHeader>
       <SidebarContent>
-        <SidebarGroup>
+        <SidebarGroup className={TOUCH_GROUP}>
           <SidebarGroupLabel>{t('nav.groupLabel')}</SidebarGroupLabel>
           <SidebarMenu>
             {primaryNavigationItems.map((item) => (
@@ -323,18 +286,10 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
             ))}
           </SidebarMenu>
         </SidebarGroup>
-        <SidebarSeparator className="mx-0" />
-        <SidebarGroup>
-          <SidebarMenu>
-            {earlierItems.map((item) => (
-              <NavigationRow key={item.to} item={item} isActive={activeHref === item.to} />
-            ))}
-          </SidebarMenu>
-        </SidebarGroup>
       </SidebarContent>
       {/* Settings and Account are things you set once, not places you go every
           day, so they sit below a rule rather than as two more equal rows. */}
-      <SidebarFooter>
+      <SidebarFooter className={TOUCH_GROUP}>
         <SidebarSeparator className="mx-0" />
         <SidebarMenu>
           {footerItems.map((item) => (
@@ -343,7 +298,8 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
           <InstallRow />
         </SidebarMenu>
       </SidebarFooter>
-      <SidebarRail />
+      {/* It lies over 8 px of every row. A finger has the button in the header for it. */}
+      <SidebarRail className="pointer-coarse:pointer-events-none" />
     </Sidebar>
   );
 }

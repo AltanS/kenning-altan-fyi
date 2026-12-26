@@ -3,37 +3,43 @@
   "en.scene.cafe.1": {
    "hash": "8169dc016bc532a5",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "en.scene.cafe.2": {
    "hash": "3e8207c68f38d789",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "en.scene.cafe.3": {
-   "hash": "c98e128aaea5fe0e",
+   "hash": "de3fa1f7d8dcbdf5",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "en.scene.cafe.4": {
    "hash": "2a24bbfb75d172b5",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "en.scene.cafe.5": {
    "hash": "e8ff0c9b4904e582",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "en.scene.cafe.6": {
    "hash": "deddba7fdd327030",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   }
  }

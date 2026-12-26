@@ -15,8 +15,8 @@
   "historyEmptyBody": "Everything you look up is written here by day.",
   "savedEmptyTitle": "Your saved words collect here.",
   "savedEmptyBody": "Tap the star on a word to keep it. Saved words come back first.",
-  "notesEmptyTitle": "Longer notes collect here.",
-  "notesEmptyBody": "When you keep an explanation, you find it here again.",
+  "notesEmptyTitle": "Your notes collect here.",
+  "notesEmptyBody": "Write a note on a word or a sentence, or keep an explanation. You find it here again.",
   "noMatchTitle": "{{query}} is not on your pages.",
   "noMatchAction": "Translate it",
   "clear": "Clear the pages",
@@ -64,5 +64,13 @@
   "note": "Note",
   "addNote": "Add a note",
   "editNote": "Edit note",
-  "noteFor": "Note on {{word}}"
+  "noteFor": "Note on {{word}}",
+  "noteLeft_one": "{{count}} character left",
+  "noteLeft_other": "{{count}} characters left",
+  "noteTooLong_one": "{{count}} character too many. Shorten the note to save it.",
+  "noteTooLong_other": "{{count}} characters too many. Shorten the note to save it.",
+  "noteKept": "A newer text took its place. This one was kept for you.",
+  "deleteNote": "Delete this note",
+  "noteDeleted": "Note deleted.",
+  "noStorage": "Your browser does not let Kenning store anything, so your notebook stays empty here."
 }

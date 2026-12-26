@@ -82,15 +82,35 @@ export function createBrowserEngine(env: BrowserEngineEnv): TranslationEngine {
     return create(api, { from, to });
   }
 
-  async function translatePiece(text: string, from: Lang, to: Lang): Promise<string> {
+  /** Out of the map first: nothing may get this object again, also when Chrome cannot destroy it. */
+  function discard(key: PairKey, translator: ChromeTranslatorObject): void {
+    if (held.get(key) === translator) held.delete(key);
+    try {
+      translator.destroy();
+    } catch {
+      // It is broken already, and nobody holds it now.
+    }
+  }
+
+  async function translateWithHeld(text: string, from: Lang, to: Lang): Promise<string> {
     const translator = await obtain(from, to);
     try {
       return await translator.translate(text);
     } catch (error) {
-      if (!(error instanceof Error) || error.name !== 'InvalidStateError') throw error;
-      // Chrome destroyed the object behind our back. A new one takes some ten milliseconds.
-      if (held.get(pairKey(from, to)) === translator) held.delete(pairKey(from, to));
-      return (await obtain(from, to)).translate(text);
+      discard(pairKey(from, to), translator);
+      throw error;
+    }
+  }
+
+  /**
+   * An object that failed once can fail for ever ("UnknownError"), so any failure throws it away and a new one
+   * tries. A new one takes some ten milliseconds. When that fails too, the caller goes to another engine.
+   */
+  async function translatePiece(text: string, from: Lang, to: Lang): Promise<string> {
+    try {
+      return await translateWithHeld(text, from, to);
+    } catch {
+      return translateWithHeld(text, from, to);
     }
   }
 

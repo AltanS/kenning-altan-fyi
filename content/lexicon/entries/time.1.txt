@@ -195,13 +195,13 @@ de: pl Daten
 
 [before]
 ex: I wash my hands *before* the meal. | *Vor* dem Essen wasche ich mir die Hände. | Me lavo las manos *antes de* comer. | Yemekten *önce* ellerimi yıkıyorum.
-de: also bevor; near vorher
+de: near vorher, bevor
 es: also antes
-tr: near evvel
+tr: also evvel
 
 [after]
 ex: I'm tired *after* work. | *Nach* der Arbeit bin ich müde. | *Después de* trabajar estoy cansado. | İşten *sonra* yorgunum.
-de: also nachdem; near danach, nachher
+de: near danach, nachher, nachdem
 es: also después, tras
 
 [again]

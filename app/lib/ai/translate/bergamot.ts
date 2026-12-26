@@ -114,7 +114,11 @@ export function createBergamotEngine(env: BergamotEngineEnv): TranslationEngine 
       try {
         await packs.download(id, {
           signal: opts.signal,
-          onProgress: (received) => opts.onProgress(total === 0 ? 0 : (done + received) / total),
+          onProgress: (received, all) => {
+            // The packs that this one requires are in `received` and in `all`, and `done` has them already.
+            const own = Math.max(0, received - (all - bytes));
+            opts.onProgress(total === 0 ? 0 : (done + own) / total);
+          },
         });
       } catch (error) {
         opts.signal?.throwIfAborted();

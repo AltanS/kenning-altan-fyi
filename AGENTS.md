@@ -40,7 +40,8 @@ pnpm drizzle:migrate    # Apply schema migrations
   - Never use Zod `.max()` on room LLM schema arrays (causes Gemini 400 "too many states"); use `atMost` in `app/lib/rooms/llm-schema.ts`.
   - `phrase_translations`, `explanations`, and `quiz_scaffold_cards` are NOT dictionary data: never write them into `headwords`/`senses`/`translations`, and never truncate over-length phrase or room inputs (refuse instead).
   - `app/lib/local-dictionary/` must NEVER be imported by `.server` modules, models, workflows, API routes, or CLI (enforced by unit test). Never log or send device-dictionary hits, offline lookups, search queries, or `(user, topic)` pairs.
-  - Public `/browse/explanations` (`app/models/explanation-browse.server.ts`) must never accept or filter by `userId` (enforced by unit test).
+  - No route a reader can reach may load the provider client or the job queue. Only `/api/v1/translate` (superadmin key) and `/super/llm` do (enforced by `tests/unit/no-reader-reaches-a-provider.test.ts`).
+  - The authorship of an explanation is private: no public read may ask which explanations one reader wrote.
 
 ## Reference Docs
 

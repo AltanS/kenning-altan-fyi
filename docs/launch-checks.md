@@ -57,7 +57,7 @@ on `https://matomo.sprqvntrs.com/`.
 
 **Tag:** `app/components/site/matomo.tsx`, rendered from `app/root.tsx` only when
 the request host is `translate.altan.fyi` (`app/lib/analytics-host.ts`). Stage and
-localhost render no tag, which `tests/unit/landing-and-analytics.test.ts` proves.
+localhost render no tag, which `tests/unit/analytics-host.test.ts` proves.
 
 **No cookie banner, on purpose.** The snippet calls `disableCookies` and
 `setDoNotTrack`, so nothing is stored on the device and a Do Not Track browser is

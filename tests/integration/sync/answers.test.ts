@@ -65,7 +65,14 @@ async function askMe(cookie?: string) {
   const args = { request, url: new URL(request.url), pattern: '/api/me', params: {}, context: new RouterContextProvider() };
   const response = await meRoute.loader(args);
   assert.equal(response.headers.get('Cache-Control'), 'no-store');
-  return z.strictObject({ user: z.json(), build: z.string().min(1) }).parse(await response.json());
+  return z
+    .strictObject({
+      user: z.json(),
+      goneUserId: z.number().optional(),
+      build: z.string().min(1),
+      signUp: z.enum(['open', 'invite']),
+    })
+    .parse(await response.json());
 }
 
 describe('GET /api/me', () => {
@@ -79,6 +86,21 @@ describe('GET /api/me', () => {
     await setPublicName(getRawDb(), { userId: id, publicName: 'Reader' });
     await getRawDb().update(users).set({ isSuperadmin: true }).where(eq(users.id, id));
     assert.deepEqual((await askMe(cookie)).user, { id, email, name: 'Reader', isAdmin: true });
+  });
+
+  it('says that an account is gone only when it is, and only to a browser that was signed in to it', async () => {
+    const { userId: id, cookie } = await newReader();
+    const isSilent = async (sent: string | undefined, why: string) => assert.equal('goneUserId' in (await askMe(sent)), false, why);
+    await isSilent(cookie, 'signed in');
+    await getRawDb().update(users).set({ emailVerifiedAt: null }).where(eq(users.id, id));
+    assert.equal((await askMe(cookie)).user, null);
+    await isSilent(cookie, 'not confirmed, so it can sign in again');
+
+    await getRawDb().delete(users).where(eq(users.id, id));
+    const { user, goneUserId } = await askMe(cookie);
+    assert.deepEqual({ user, goneUserId }, { user: null, goneUserId: id });
+    await isSilent(undefined, 'no cookie');
+    await isSilent(`${cookie}x`, 'a cookie that was changed on the way');
   });
 });
 

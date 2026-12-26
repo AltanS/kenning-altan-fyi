@@ -1,13 +1,15 @@
 /**
- * What the search pane says about a translation, and whether asking a model for
- * one is the right move.
+ * Whether asking a model for a translation is the right move, and the asking.
+ *
+ * ONLY THE OWNER'S KEY REACHES THIS FILE, through `translate-request.server.ts`
+ * and the CLI. No screen and no route of a reader starts a run any more.
  *
  * THE SPLIT IS THE SAME ONE `app/lib/enrichment/` MAKES, AND FOR THE SAME
  * REASON.
- *   `resolveTranslationPanel` READS and never enqueues, so the polling route can
- *   call it every three seconds without queueing a fresh job on every poll.
- *   `resolveTriggeredTranslationPanel` is the half that may start work, and the
- *   loader calls it once per search. Folding the two together is how a reader
+ *   `resolveTranslationPanel` in `panel-read.server.ts` READS and never enqueues,
+ *   so a poll can call it every three seconds without queueing a fresh job.
+ *   `resolveTriggeredTranslationPanel` is the half that may start work, and a
+ *   caller runs it once per question. Folding the two together is how somebody
  *   who waits a minute pays for twenty runs of one translation.
  *
  * THE ZERO-SENSE SHORT CIRCUIT IS GONE, AND THAT IS WHY THIS FILE EXISTS AT
@@ -18,168 +20,25 @@
  *   headword with no sense is not a reason to stop: it is exactly the case the
  *   job was written to answer, so it falls through to the guards and enqueues.
  *
- * `no-entry` IS NOT THE ENRICHMENT PANEL'S "NO PROVIDER KEY" REASON, AND IT
- * NEVER MAPS ONTO IT.
- *   That panel keeps its two idle reasons apart because collapsing them made a
- *   server with a healthy provider key read exactly like one with no key, which
- *   cost a debugging session. This union carries no configuration reason at all:
- *   `no-entry` means the query matched no headword, it is produced by the LOADER
- *   rather than by either function here, and nothing in this file knows or asks
- *   whether a provider is configured.
- *
  * THE DATABASE IS A PARAMETER, NEVER AN IMPORT.
  */
 
 import { isBudgetExhausted } from '#app/lib/abuse/budget.server';
 import { checkTriggerRateLimit } from '#app/lib/abuse/rate-limit.server';
-import type { LanguageCode } from '#app/lib/dictionary/detect-language';
 import type { DictionaryDb } from '#app/lib/dictionary/queries.server';
 import { enqueueTranslation } from '#app/lib/translation/enqueue.server';
 import type { RejectionReason } from '#app/lib/translation/rejection';
 import { MAX_TRANSLATION_RUNS_PER_DAY } from '#app/lib/translation/limits';
-import { listTranslationsInto, type TranslationRow } from '#app/lib/translation/translations-query.server';
-import { countRunsToday, latestRun } from '#app/models/translation-runs.server';
+import {
+  resolveTranslationPanel,
+  type TranslationPanel,
+  type TranslationPanelKey,
+  type TranslationRefusal,
+} from '#app/lib/translation/panel-read.server';
+import { countRunsToday } from '#app/models/translation-runs.server';
 import { PROMPT_VERSION } from '#app/prompts/translation/version';
 
-export type { TranslationRow } from '#app/lib/translation/translations-query.server';
-
-/**
- * Which guard turned a trigger away.
- *
- * THE FIRST THREE RENDER THE SAME SENTENCE, and the distinction is kept anyway.
- * The reader is told one thing, that today's limit is reached and tomorrow is
- * when to come back, because none of the three is actionable and naming the
- * machinery would only be noise. An operator reading a log, or a test asserting
- * the gate ORDER, needs to know which of the three spoke, and a union that
- * collapsed them could not say.
- *
- * `too-long` IS THE ONE THAT READS DIFFERENTLY, AND ONLY THE PHRASE PATH EVER
- * PRODUCES IT. It is the one refusal a reader can act on: their text is over
- * the cap, and a shorter one goes through immediately, so telling them to come
- * back tomorrow would be a lie. It lives in this union rather than in a sixth
- * panel state because the pane has exactly five states and renders one
- * component for both branches; a reader must not be able to tell which branch
- * answered them.
- */
-export type TranslationRefusal = 'rate-limited' | 'budget' | 'daily-cap' | 'too-long';
-
-/** Translations exist for this pair. Nothing is queued and nothing is spent. */
-export interface TranslationPanelReady {
-  state: 'ready';
-  translations: TranslationRow[];
-}
-
-/** A run for this key is open. The pane polls until it is not. */
-export interface TranslationPanelTranslating {
-  state: 'translating';
-}
-
-/**
- * The latest run for this key ended badly.
- *
- * `canRetry` is a literal `true` rather than a boolean, because there is no
- * failed state this product offers no retry for: a translation run is cheap, it
- * writes a NEW append-only row rather than rewriting this one, and the three
- * guards run again on the way. A boolean here would invite a future caller to
- * set it false and leave a reader with a dead end and no way back.
- */
-export interface TranslationPanelFailed {
-  state: 'failed';
-  canRetry: true;
-  /** The developer-facing reason, for a log. It is never rendered: the pane shows one translated line. */
-  error: string | null;
-}
-
-/** A guard refused. Nothing was queued, and nothing is coming today. */
-export interface TranslationPanelBudget {
-  state: 'budget';
-  reason: TranslationRefusal;
-}
-
-/**
- * No headword matched the query at all.
- *
- * PRODUCED BY THE LOADER, NEVER BY EITHER FUNCTION HERE. Both of them are given
- * a headword id, so by the time they run the entry exists by construction. The
- * loader is the only caller that can see an empty hit list, so it is the only
- * one that can say this.
- */
-export interface TranslationPanelNoEntry {
-  state: 'no-entry';
-}
-
-/**
- * Nothing has happened for this pair yet.
- *
- * IT IS AN INTERNAL ANSWER, NOT A PANE STATE. The resolver cannot decide what
- * "no translation and no run" should look like, because that depends on whether
- * the caller is allowed to start work: the loader turns it into `translating` or
- * `budget`, and the read-only polling route passes it through unchanged, where
- * the pane treats it as "the run has not been recorded yet, ask again".
- */
-export interface TranslationPanelNone {
-  state: 'none';
-}
-
-/** Everything the translation pane can be told, as one discriminated union. */
-export type TranslationPanel =
-  | TranslationPanelReady
-  | TranslationPanelTranslating
-  | TranslationPanelFailed
-  | TranslationPanelBudget
-  | TranslationPanelNoEntry
-  | TranslationPanelNone;
-
-/** The pair a panel is about. One headword, one direction. */
-export interface TranslationPanelKey {
-  headwordId: string;
-  from: LanguageCode;
-  to: LanguageCode;
-  /**
-   * Whose votes to mark as "mine" on the rows this panel carries.
-   *
-   * IT IS ON THE KEY SO EVERY CALLER HAS TO SEE IT. The reader who is looking
-   * at an answer is the reader whose own vote has to be pressed on it, and the
-   * three routes that resolve a panel all have a session in hand. Omitting it,
-   * or passing `null`, means no per-account read is issued at all and every
-   * `myVote` is `null`, which is the right answer for the public polling route
-   * when nobody is signed in.
-   */
-  accountId?: number | null;
-}
-
-/**
- * Read the corpus and the run ledger, and say where this pair stands.
- *
- * IT NEVER ENQUEUES AND IT NEVER REFUSES. It holds no request, so it cannot ask
- * the rate limiter anything, and it starts nothing, so it has nothing to refuse.
- *
- * THE CORPUS IS READ FIRST AND WINS OUTRIGHT. A pair with rows is `ready` even
- * when the latest run failed, because a later reader is served the rows and does
- * not care that some earlier attempt to add more of them went wrong.
- *
- * @param db The database handle.
- * @param key The headword and the direction.
- * @returns One of `ready`, `translating`, `failed`, `budget` or `none`.
- */
-export async function resolveTranslationPanel(db: DictionaryDb, key: TranslationPanelKey): Promise<TranslationPanel> {
-  const translations = await listTranslationsInto(db, {
-    headwordId: key.headwordId,
-    to: key.to,
-    accountId: key.accountId,
-  });
-  if (translations.length > 0) return { state: 'ready', translations };
-
-  const run = await latestRun(db, key);
-  if (run === null) return { state: 'none' };
-  if (run.status === 'pending') return { state: 'translating' };
-  if (run.status === 'failed') return { state: 'failed', canRetry: true, error: run.error };
-  if (run.status === 'budget') return { state: 'budget', reason: 'budget' };
-  // `ok` with no rows: the run finished and the model had nothing to add, so
-  // there is no answer and nothing is coming. The trigger half decides what to
-  // do about that, exactly as it does for a pair nobody has ever asked about.
-  return { state: 'none' };
-}
+export type { TranslationPanel, TranslationRefusal, TranslationRow } from '#app/lib/translation/panel-read.server';
 
 export interface ResolveTriggeredTranslationPanelParams extends TranslationPanelKey {
   /** The screen's own request. The rate limiter reads its cookie and its address. */
@@ -189,8 +48,9 @@ export interface ResolveTriggeredTranslationPanelParams extends TranslationPanel
    *
    * `false`, the search path: a failed pair stays failed, so one provider outage
    * does not re-queue a job on every reload of every word it touched.
-   * `true`, the retry button: the reader asked, so the failure is stepped over
-   * and the three guards decide.
+   * `true`: somebody asked again on purpose, so the failure is stepped over and
+   * the three guards decide. No caller passes it today, the retry button of the
+   * old screen is answered with a 410.
    */
   retry?: boolean;
   /**
@@ -205,9 +65,9 @@ export interface ResolveTriggeredTranslationPanelParams extends TranslationPanel
    * THE COOLDOWN IS THE CALLER'S, NOT THIS FUNCTION'S. This module owns the
    * three guards, which are about the installation's money and the caller's
    * rate; the re-run cooldown is keyed on the reader's ACT of rejecting, on a
-   * `(headword, direction)` pair, and nothing here has ever heard of it. So
-   * `app/routes/api.translation.$headwordId.reject.ts` reads and stamps it, and
-   * that route is the ONLY caller allowed to pass this field.
+   * `(headword, direction)` pair, and nothing here has ever heard of it. The
+   * route of the reject button used to read and stamp it. That route answers with
+   * a 410 now, so no caller passes this field today.
    */
   rerun?: { reason: RejectionReason } | null;
 }
@@ -267,8 +127,8 @@ export async function resolveTriggeredTranslationPanel(
   //
   // THE COOLDOWN THAT BOUNDS THIS IS THE CALLER'S. It is keyed on the reader's
   // act of rejecting rather than on the state of the pane, so this function
-  // cannot own it and does not try; the reject route reads it before calling
-  // here and stamps it only when work actually started.
+  // cannot own it and does not try: a caller reads it before calling here and
+  // stamps it only when work actually started.
   if (resolved.state === 'ready' && rerun === null) return resolved;
 
   // `failed` keeps its own rule: the search path leaves a failure alone, the

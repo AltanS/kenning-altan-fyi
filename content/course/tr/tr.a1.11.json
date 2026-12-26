@@ -8,10 +8,10 @@
   "goal": {"en": "Say what you did and what you did not do.", "de": "Du sagst, was du getan hast und was nicht."},
   "requires": ["tr.a1.03", "tr.a1.05"],
   "rule": {
-    "short": {"en": "The past is -di, -dı, -du or -dü: geldi, aldı. After f, s, t, k, ç, ş, h, p it is -ti: gitti.", "de": "Vergangenheit ist -di, -dı, -du oder -dü: geldi, aldı. Nach f, s, t, k, ç, ş, h, p steht -ti: gitti."},
+    "short": {"en": "The past is -di, -dı, -du or -dü: geldi, aldı. After f, s, t, k, ç, ş, h, p it starts with t: gitti.", "de": "Vergangenheit ist -di, -dı, -du, -dü: geldi, aldı. Nach f, s, t, k, ç, ş, h, p beginnt sie mit t: gitti."},
     "body": {
       "en": "For something that is over, the verb takes {-di}, {-dı}, {-du} or {-dü}: {geldi}, {aldı}, {okudu}, {gördü}. After f, s, t, k, ç, ş, h and p the ending starts with t: {gitti}, {içti}, {çalıştı}.\n\nThen comes a short ending for the person: {geldim}, I came, {geldin}, you came, {geldik}, we came. He, she and it have none.\n\nFor \"not\", put {-me} or {-ma} before it. After that it is always d: {gitmedim}, {almadım}.\n\nIn a question the person stays on the verb, and {mi} stands alone after it: {Ali'yi gördün mü?} That is different from {görüyor musun}.",
-      "de": "Für etwas, das vorbei ist, bekommt das Verb {-di}, {-dı}, {-du} oder {-dü}: {geldi}, {aldı}, {okudu}, {gördü}. Nach f, s, t, k, ç, ş, h und p beginnt die Endung mit t: {gitti}, {içti}, {çalıştı}.\n\nDann kommt eine kurze Endung für die Person: {geldim}, ich kam, {geldin}, du kamst, {geldik}, wir kamen. Bei er, sie und es steht keine.\n\nFür \"nicht\" steht {-me} oder {-ma} davor. Danach kommt immer d: {gitmedim}, {almadım}.\n\nIn der Frage bleibt die Person am Verb, und {mi} steht allein dahinter: {Ali'yi gördün mü?} Das ist anders als bei {görüyor musun}."
+      "de": "Für etwas, das vorbei ist, bekommt das Verb {-di}, {-dı}, {-du} oder {-dü}: {geldi}, {aldı}, {okudu}, {gördü}. Nach f, s, t, k, ç, ş, h und p beginnt die Endung mit t: {gitti}, {içti}, {çalıştı}.\n\nDann kommt eine kurze Endung für die Person: {geldim}, ich kam, {geldin}, du kamst, {geldik}, wir kamen. Bei er, sie und es steht keine Endung.\n\nFür \"nicht\" steht {-me} oder {-ma} davor. Danach kommt immer d: {gitmedim}, {almadım}.\n\nIn der Frage bleibt die Endung für die Person am Verb, und {mi} steht allein dahinter: {Ali'yi gördün mü?} Das ist anders als bei {görüyor musun}."
     },
     "table": {
       "head": [{"en": "Who", "de": "Wer"}, {"en": "came", "de": "kam"}, {"en": "went", "de": "ging"}, {"en": "did not come", "de": "kam nicht"}],
@@ -31,9 +31,9 @@
       {"target": "Ali'yi gör|dün| mü?", "gloss": {"en": "Did you see Ali?", "de": "Hast du Ali gesehen?", "es": "¿Viste a Ali?"}}
     ],
     "contrast": {
-      "en": {"en": "English needs \"did\" for \"not\" and for questions. Turkish keeps everything in the verb: {gelmedim}, I did not come.", "de": "Das Englische braucht \"did\" für \"not\" und für Fragen. Im Türkischen steckt alles im Verb: {gelmedim}, I did not come."},
-      "de": {"en": "German often needs two words: \"ich habe gesehen\", \"ich bin gekommen\". Turkish needs one: {gördüm}, {geldim}. There is no choice between haben and sein.", "de": "Im Deutschen sind es oft zwei Wörter: \"ich habe gesehen\", \"ich bin gekommen\". Im Türkischen ist es eins: {gördüm}, {geldim}. Haben oder sein spielt keine Rolle."},
-      "es": {"en": "This works like \"hablé, hablaste, habló\": one word, and the ending says who. {Geldim} is \"vine\" and also \"he venido\".", "de": "Das geht wie \"hablé, hablaste, habló\": ein Wort, und die Endung sagt, wer. {Geldim} heißt \"vine\" und auch \"he venido\"."}
+      "en": {"en": "English needs \"did\" for \"not\" and for questions. Turkish has no such word: {gelmedim}, I did not come, {geldin mi}, did you come.", "de": "Das Englische braucht \"did\" für \"not\" und für Fragen. Das Türkische hat so ein Wort nicht: {gelmedim}, \"I did not come\", {geldin mi}, \"did you come\"."},
+      "de": {"en": "German often needs two words: \"ich habe gesehen\", \"ich bin gekommen\". Turkish needs one: {gördüm}, {geldim}. There is no choice between haben and sein.", "de": "Im Deutschen sind es oft zwei Wörter: \"ich habe gesehen\", \"ich bin gekommen\". Im Türkischen ist es eins: {gördüm}, {geldim}. Zwischen haben und sein musst du nicht wählen."},
+      "es": {"en": "This works like \"hablé, hablaste, habló\": one word, and the ending says who. {Geldim} is \"vine\" and also \"he venido\".", "de": "Das funktioniert wie \"hablé, hablaste, habló\": ein Wort, und die Endung zeigt die Person. {Geldim} heißt \"vine\" und auch \"he venido\"."}
     },
     "mix": [
       {"target": "Şimdi eve gid|iyorum|.", "gloss": {"en": "I am going home now.", "de": "Ich gehe jetzt nach Hause.", "es": "Ahora voy a casa."}, "says": {"en": "It is going on now.", "de": "Es passiert gerade."}},
@@ -310,7 +310,7 @@
       "id": "tr.a1.11.22", "type": "order",
       "tokens": ["dün", "geç", "biz", "geldik", "eve"],
       "gloss": {"en": "We came home late yesterday.", "de": "Wir sind gestern spät nach Hause gekommen.", "es": "Ayer llegamos tarde a casa."},
-      "accepted": ["Biz dün eve geç geldik.", "Dün biz eve geç geldik.", "Biz dün geç geldik eve.", "Dün eve geç geldik biz.", "Biz eve dün geç geldik."],
+      "accepted": ["Biz dün eve geç geldik.", "Dün biz eve geç geldik.", "Biz dün geç eve geldik.", "Dün biz geç eve geldik.", "Biz dün geç geldik eve.", "Dün eve geç geldik biz.", "Biz eve dün geç geldik."],
       "wrong": []
     },
     {
@@ -387,5 +387,5 @@
     }
   ],
   "triggers": {"slots": ["past.1sg", "past.2sg", "past.3sg", "past.1pl", "past.2pl", "past.3pl", "neg.past.1sg", "neg.past.2sg", "neg.past.3sg", "neg.past.1pl", "neg.past.2pl", "neg.past.3pl"], "words": ["dün"]},
-  "checks": ["schema", "keys", "forms", "vocabulary", "zemberek"]
+  "checks": ["schema", "keys", "forms", "vocabulary", "zemberek", "blind2"]
 }

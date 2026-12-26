@@ -7,9 +7,10 @@ import { Button } from '#app/components/ui/button';
 import { useLive, useStore } from '#app/lib/store/use-live';
 import type { Unit } from '#app/lib/tutor/types';
 import { coursePackOf, type LanguageContent } from '../content/language-content';
-import { useLanguageContent } from '../content/use-language-content';
+import { useCourseArrival, useLanguageContent } from '../content/use-language-content';
 import { setupFor, type LearnerSetup } from '../learner/learner-setup';
 import { useLearner } from '../learner/use-learner';
+import { ContentLoading } from '../ui/content-loading';
 import { PageTitle } from '../ui/page-title';
 import { RuledLines } from '../ui/ruled';
 import { CourseNotice } from './course-notice';
@@ -33,9 +34,10 @@ function RuleCard({
 }) {
   const { t } = useTranslation('course');
   const store = useStore();
+  const { glossLang } = setup;
   const query = useCallback(
-    async () => ownWordRows({ unit, rows: await store.rows.items.list(), content }),
-    [store, unit, content],
+    async () => ownWordRows({ unit, rows: await store.rows.items.list(), content, setup: { glossLang } }),
+    [store, unit, content, glossLang],
   );
   const rows = useLive(query, NO_ROWS);
   return (
@@ -77,9 +79,11 @@ function NoUnit() {
 
 function UnitOf({ unitId, setup }: { unitId: string; setup: LearnerSetup }) {
   const lang = langOfUnit(unitId);
-  const { content, reload } = useLanguageContent(lang);
+  const loaded = useLanguageContent(lang);
+  const { content, reload } = loaded;
+  useCourseArrival(loaded);
   if (lang === null) return <NoUnit />;
-  if (content === null) return <RuledLines isLoading />;
+  if (content === null) return <ContentLoading />;
   if (content.course.state !== 'ready') return <CourseNotice content={content} onReload={reload} />;
   const units = coursePackOf(content)?.units ?? [];
   const index = units.findIndex((unit) => unit.id === unitId);
@@ -93,7 +97,7 @@ export function UnitScreen({ unitId }: { unitId: string }) {
   return (
     <div className="mx-auto w-full max-w-[42rem]">
       {setup === null ?
-        <RuledLines isLoading />
+        <RuledLines />
       : <UnitOf key={unitId} unitId={unitId} setup={setup} />}
     </div>
   );

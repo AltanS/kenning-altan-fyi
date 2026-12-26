@@ -9,11 +9,11 @@ de: pl Knie
 
 [neck]
 ex: The horse has a long *neck*. | Das Pferd hat einen langen *Hals*. | El caballo tiene el *cuello* largo. | Atın uzun bir *boynu* var.
-de: also Nacken; pl Hälse
+de: near Nacken; pl Hälse
 
 [throat]
-ex: My *throat* is dry. | Mein *Hals* ist trocken. | Tengo la *garganta* seca. | *Boğazım* kuru.
-de: also Rachen; pl Hälse
+ex: My *throat* is dry. | Mein *Hals* ist trocken. | Tengo la *garganta* seca. | *Boğazım* kurudu.
+de: near Rachen; pl Hälse
 
 [shoulder]
 ex: My left *shoulder* hurts. | Meine linke *Schulter* tut weh. | Me duele el *hombro* izquierdo. | Sol *omzum* ağrıyor.
@@ -39,15 +39,11 @@ de: pl Knochen
 
 [chest]
 ex: My *chest* hurts when I cough. | Meine *Brust* tut weh, wenn ich huste. | Me duele el *pecho* cuando toso. | Öksürünce *göğsüm* ağrıyor.
-de: near Busen; pl Brüste
-
-[beard]
-ex: My uncle has a long *beard*. | Mein Onkel hat einen langen *Bart*. | Mi tío tiene una *barba* larga. | Amcamın uzun bir *sakalı* var.
-de: pl Bärte
+de: near Busen; pl -
 
 [cold.illness]
-ex: The *cold* lasts a week. | Die *Erkältung* dauert eine Woche. | El *resfriado* dura una semana. | *Nezle* bir hafta sürüyor.
-de: also Schnupfen; pl Erkältungen
+ex: A *cold* lasts a week. | Eine *Erkältung* dauert eine Woche. | Un *resfriado* dura una semana. | *Nezle* bir hafta sürer.
+de: near Schnupfen; pl Erkältungen
 es: also catarro, constipado, resfrío
 tr: also soğuk algınlığı
 
@@ -63,14 +59,14 @@ es: also gripa
 [tablet.pill]
 ex: Take one *tablet* in the evening. | Nehmen Sie am Abend eine *Tablette*. | Tome una *pastilla* por la noche. | Akşam bir *hap* alın.
 en: also pill
-de: also Pille; pl Tabletten
+de: near Pille; pl Tabletten
 es: also píldora, comprimido
 tr: also tablet
 
 [injured]
 ex: The driver is *injured*. | Der Fahrer ist *verletzt*. | El conductor está *herido*. | Şoför *yaralı*.
-en: also hurt, wounded
-es: also lesionado
+en: also hurt; near wounded
+es: near lesionado
 
 [accident]
 ex: There is an *accident* in our street. | In unserer Straße ist ein *Unfall*. | Hay un *accidente* en nuestra calle. | Sokağımızda bir *kaza* var.
@@ -79,7 +75,7 @@ de: pl Unfälle
 [ambulance]
 ex: We need an *ambulance*. | Wir brauchen einen *Krankenwagen*. | Necesitamos una *ambulancia*. | *Ambulansa* ihtiyacımız var.
 de: also Rettungswagen; pl Krankenwagen
-tr: also cankurtaran
+tr: near cankurtaran
 
 [dentist]
 ex: I'm afraid of the *dentist*. | Ich habe Angst vor dem *Zahnarzt*. | Tengo miedo al *dentista*. | *Diş hekiminden* korkuyorum.
@@ -90,7 +86,7 @@ tr: also dişçi, diş doktoru
 ex: The *nurse* is coming immediately. | Der *Krankenpfleger* kommt sofort. | El *enfermero* viene enseguida. | *Hemşire* hemen geliyor.
 de: also Krankenschwester, Krankenpflegerin, Pfleger, Pflegerin; pl Krankenpfleger
 es: also enfermera
-tr: also hasta bakıcı
+tr: near hasta bakıcı
 
 [patient.person]
 ex: The *patient* is sleeping now. | Der *Patient* schläft jetzt. | El *paciente* duerme ahora. | *Hasta* şimdi uyuyor.
@@ -100,9 +96,9 @@ es: also enfermo
 [stomach-ache]
 ex: Our daughter has a *stomach ache*. | Unsere Tochter hat *Bauchschmerzen*. | Nuestra hija tiene *dolor de estómago*. | Kızımızın *karın ağrısı* var.
 en: also tummy ache
-de: also Bauchweh, Magenschmerzen
+de: also Bauchweh; near Magenschmerzen
 es: also dolor de barriga, dolor de tripa
-tr: also mide ağrısı
+tr: near mide ağrısı
 
 [toothbrush]
 ex: My *toothbrush* is green. | Meine *Zahnbürste* ist grün. | Mi *cepillo de dientes* es verde. | *Diş fırçam* yeşil.
@@ -124,7 +120,6 @@ tr: also diş fırçalamak
 [shampoo]
 ex: This *shampoo* smells good. | Dieses *Shampoo* riecht gut. | Este *champú* huele bien. | Bu *şampuan* güzel kokuyor.
 de: also Haarwaschmittel; pl Shampoos
-es: also shampoo
 
 [breathe]
 ex: The baby is *breathing* quietly. | Das Baby *atmet* ruhig. | El bebé *respira* tranquilo. | Bebek sakin sakin *nefes alıyor*.
@@ -139,48 +134,48 @@ de: also fallen, stürzen
 ex: I'm *lying down*, I'm tired. | Ich *lege mich hin*, ich bin müde. | *Me tumbo*, estoy cansado. | *Uzanıyorum*, yorgunum.
 en: near lie
 de: near liegen
-es: also echarse, acostarse, recostarse
-tr: also yatmak
+es: also echarse; near acostarse, recostarse
+tr: near yatmak
 
 [stand]
 ex: The teacher is *standing* at the door. | Der Lehrer *steht* an der Tür. | El profesor *está de pie* en la puerta. | Öğretmen kapıda *ayakta duruyor*.
 en: near stand up
 de: near aufstehen
-es: also estar parado
+es: near estar parado
 tr: near ayağa kalkmak
 
 [jump]
 ex: The cat *jumps* on the table. | Die Katze *springt* auf den Tisch. | El gato *salta* a la mesa. | Kedi masaya *atlıyor*.
-de: also hüpfen
+de: near hüpfen
 tr: also zıplamak, sıçramak
 
 [lift.raise]
 ex: She is *lifting* the heavy box. | Sie *hebt* die schwere Kiste. | *Levanta* la caja pesada. | Ağır kutuyu *kaldırıyor*.
-en: also raise
+en: near raise
 de: also hochheben
 es: also alzar
 
 [push]
 ex: We have to *push* the car. | Wir müssen das Auto *schieben*. | Tenemos que *empujar* el coche. | Arabayı *itmek* zorundayız.
-de: also drücken
+de: near drücken
 
 [pull]
 ex: The child is *pulling* the suitcase. | Das Kind *zieht* den Koffer. | El niño *tira* de la maleta. | Çocuk bavulu *çekiyor*.
-es: also jalar, halar
+es: also halar; near jalar
 
 [touch]
-ex: The child *touches* everything. | Das Kind *berührt* alles. | El niño lo *toca* todo. | Çocuk her şeye *dokunuyor*.
+ex: The mother is *touching* the baby's face. | Die Mutter *berührt* das Gesicht des Babys. | La madre *toca* la cara del bebé. | Anne bebeğin yüzüne *dokunuyor*.
 de: also anfassen
-tr: also ellemek
+tr: near ellemek
 
 [smell.verb]
 ex: She *smells* the flower. | Sie *riecht* an der Blume. | *Huele* la flor. | Çiçeği *kokluyor*.
-tr: also koku almak; near kokmak
+tr: near kokmak, koku almak
 
 [fat]
-ex: Our cat is too *fat*. | Unsere Katze ist zu *dick*. | Nuestro gato está demasiado *gordo*. | Kedimiz çok *şişman*.
+ex: Our cat is too *fat*. | Unsere Katze ist zu *dick*. | Nuestro gato está demasiado *gordo*. | Kedimiz fazla *şişman*.
 en: also overweight
-de: also fett, übergewichtig
+de: also übergewichtig; near fett
 tr: also kilolu
 
 [thin]

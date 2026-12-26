@@ -1,0 +1,4 @@
+[
+  {"item":"en.a1.07.21","answer":"I'm not now, I'm working.","reason":"Not English: Ahora no is Not now, without I'm."},
+  {"item":"en.a1.07.26","answer":"Tom is watching Mia eat breakfast right now.","reason":"Another meaning: Tom and Mia are both eating. The solver misread the Turkish ve, which means and."}
+]

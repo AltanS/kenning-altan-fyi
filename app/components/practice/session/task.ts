@@ -1,5 +1,6 @@
 /** What a step of the plan becomes on the page. */
-import type { ExerciseItem, GapItem, RecallKey, StepReason, Unit } from '#app/lib/tutor/types';
+import type { LangNote } from '#app/lib/dictionary/contracts';
+import type { ExerciseItem, GapItem, RecallKey, SentenceCredit, Step, StepReason, Unit } from '#app/lib/tutor/types';
 import type { ShownGloss } from '../learner/learner-setup';
 
 /** The sentence a word was opened in, with the word as it stands there. */
@@ -18,6 +19,8 @@ export interface WordView {
   gloss: ShownGloss | null;
   /** Tells two words with the same meaning apart: "for a door". */
   hint: string | null;
+  /** What the learned language does with the word. It can hold the answer, so only a card that shows the word shows it. */
+  notes?: LangNote[];
   /** The meaning came from the translation engine, and the page says so. */
   isMachineGuess: boolean;
   key: RecallKey;
@@ -40,6 +43,8 @@ export type Task =
       unit: Unit | null;
       /** The word of an own gap sentence, whose meaning is part of the question. */
       word: WordView | null;
+      /** Only for a sentence of the bank. */
+      credit?: SentenceCredit;
     };
 
 export type ExerciseTask = Extract<Task, { kind: 'exercise' }>;
@@ -49,6 +54,8 @@ export type WordTask = Extract<Task, { kind: 'recall' }>;
 export interface Entry {
   id: string;
   task: Task;
+  /** The step of the plan that the line stands for. null in a talk, which has no plan. */
+  step: Step | null;
   reason: StepReason | null;
   /** The repeat of a miss. It is recorded, and the schedule ignores it. */
   isRepeat: boolean;

@@ -22,5 +22,7 @@
   "next": "Go on",
   "notFoundTitle": "This talk is not here.",
   "notFoundBody": "It belongs to a course that is not on this device.",
-  "scriptLabel": "The talk so far"
+  "scriptLabel": "The talk so far",
+  "metaTitle": "Talk",
+  "metaDescription": "A short talk with a goal, in the language you learn."
 }

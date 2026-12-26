@@ -1,164 +1,88 @@
-import type { Route } from './+types/attribution';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { MetaFunction } from 'react-router';
-import { documentTitle, metaLanguage, metaTitle } from '#app/i18n/meta-title';
-import { isGeneratedSource } from '#app/lib/dictionary/generated-source';
-import { listSources } from '#app/lib/dictionary/sources.server';
-import { getRawDb } from '#drizzle/db';
 
+import { documentTitle, metaLanguage, metaTitle } from '#app/i18n/meta-title';
+import { SOURCE_CREDITS, type SourceCredit } from '#app/lib/source-credits';
+
+/**
+ * Who made what Kenning shows and runs, and under which licence. Some of the
+ * licences ask for this page, so it answers everybody and needs no database.
+ */
 export const meta: MetaFunction = ({ matches }) => {
   const language = metaLanguage(matches);
   return [
-    { title: documentTitle(language, 'attribution.metaTitle') },
-    { name: 'description', content: metaTitle(language, 'attribution.metaDescription') },
+    { title: documentTitle(language, 'legal:meta.sourcesTitle') },
+    { name: 'description', content: metaTitle(language, 'legal:meta.sourcesDescription') },
   ];
 };
 
-/**
- * Where a licence's own text lives.
- *
- * A Map rather than an object literal, so the lookup has one shape and an
- * unknown licence is a plain `undefined` instead of a prototype surprise.
- *
- * The generated source is in here like any other, because it now carries
- * `CC0-1.0`, a real public licence with a real text. It used to carry its own
- * identifier, `LLM-GENERATED`, and was deliberately absent from this map for
- * that reason. That changed with the decision that generated entries are
- * released under CC0 like the imported data.
- */
-const LICENCE_URLS = new Map<string, string>([
-  ['CC0-1.0', 'https://creativecommons.org/publicdomain/zero/1.0/'],
-  ['CC-BY-2.0-FR', 'https://creativecommons.org/licenses/by/2.0/fr/'],
-  ['CC-BY-4.0', 'https://creativecommons.org/licenses/by/4.0/'],
-]);
-
-/**
- * The STABLE anchor for the generated-content card.
- *
- * Every enrichment panel carries a credit link to `/attribution#llm-generated`,
- * and that link must not depend on whatever slug the generated source row
- * happens to hold. The card keeps its slug anchor as well, so a credit written
- * against either address lands on it.
- */
-const GENERATED_ANCHOR = 'llm-generated';
-
-/** One source card's data, with the timestamp already reduced to a stable string. */
-interface SourceCard {
-  id: string;
-  slug: string;
-  name: string;
-  url: string | null;
-  licence: string;
-  attribution: string;
-  /** ISO calendar date, or `null`. */
-  importedOn: string | null;
-  version: string | null;
+function ExternalLink({ url, children }: { url: string; children: ReactNode }) {
+  return (
+    <a href={url} rel="noreferrer" target="_blank" className="text-brand-ink underline-offset-2 underline">
+      {children}
+    </a>
+  );
 }
 
-/**
- * Attribution for CC BY sources is a licence obligation, so this page is a
- * legal surface, not a credits roll. It reads the sources table directly.
- *
- * The import timestamp is reduced to an ISO calendar date HERE rather than
- * formatted in the component. A locale-formatted date is rendered against the
- * server's timezone first and the reader's second, which is a hydration
- * mismatch waiting on the first reader outside UTC.
- */
-export async function loader() {
-  const rows = await listSources(getRawDb());
-  const sources: SourceCard[] = rows.map((row) => ({
-    id: row.id,
-    slug: row.slug,
-    name: row.name,
-    url: row.url,
-    licence: row.licence,
-    attribution: row.attribution,
-    importedOn: row.importedAt === null ? null : row.importedAt.toISOString().slice(0, 10),
-    version: row.version,
-  }));
-  return { sources };
-}
-
-/** One labelled line inside a source card. */
+/** One labelled line, or several under one label. */
 function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="flex flex-wrap gap-x-2 text-sm">
       <dt className="text-muted-foreground">{label}</dt>
-      {/* `anywhere` lets a long URL break at 360px; the dd must also be allowed
+      {/* `anywhere` lets a long URL break at 360px. The dd must also be allowed
           to shrink below its content or the wrap never triggers. */}
-      <dd className="min-w-0 [overflow-wrap:anywhere]">{children}</dd>
+      <dd className="flex min-w-0 flex-col [overflow-wrap:anywhere]">{children}</dd>
     </div>
   );
 }
 
-/** One source, addressable by `#slug` so a credit link anywhere lands on it. */
-function SourceCardView({ source }: { source: SourceCard }) {
-  const { t } = useTranslation();
-  const licenceUrl = LICENCE_URLS.get(source.licence);
-  // THE GENERATED SOURCE IS FOUND BY ITS SLUG, NOT BY ITS LICENCE -- see
-  // isGeneratedSource in #app/lib/dictionary/generated-source, tested there
-  // without a database.
-  const isGenerated = isGeneratedSource(source);
-
+function SourceCard({ source: { id, credits, licences, websites } }: { source: SourceCredit }) {
+  const { t } = useTranslation('legal');
   return (
-    // `scroll-mt-24` clears the sticky app header, so a `#slug` jump lands on
-    // the card's title rather than behind the chrome.
-    <section id={source.slug} className="scroll-mt-24 rounded-lg border bg-card p-4 shadow-sm">
-      {/* `scroll-mt-24` again, because the jump target is this element rather
-          than the card, and the sticky app header would otherwise cover the
-          title the reader was sent here to read. */}
-      {isGenerated && <span id={GENERATED_ANCHOR} className="block scroll-mt-24" aria-hidden="true" />}
-      <h2 className="font-display text-base font-semibold">{isGenerated ? t('attribution.generatedTitle') : source.name}</h2>
-      {isGenerated && <p className="mt-1 text-sm text-muted-foreground">{t('attribution.generatedBody')}</p>}
+    // `scroll-mt-24` keeps the title clear of the sticky header after a jump to the anchor.
+    <section id={id} className="scroll-mt-24 rounded-lg border bg-card p-4 shadow-sm">
+      <h2 className="font-display text-base font-semibold">{t(`sources.${id}.title`)}</h2>
+      <p className="mt-1 text-sm text-muted-foreground">{t(`sources.${id}.body`)}</p>
       <dl className="mt-3 space-y-1">
-        <Field label={t('attribution.licenceLabel')}>
-          {licenceUrl === undefined && source.licence}
-          {licenceUrl !== undefined && (
-            <a href={licenceUrl} rel="noreferrer" target="_blank" className="text-brand-ink underline-offset-2 underline">
-              {source.licence}
-            </a>
-          )}
+        <Field label={t('sources.creditLabel')}>
+          {credits.map((credit) => (
+            <span key={credit}>{credit}</span>
+          ))}
         </Field>
-        <Field label={t('attribution.attributionLabel')}>{source.attribution}</Field>
-        {source.url !== null && (
-          <Field label={t('attribution.urlLabel')}>
-            <a href={source.url} rel="noreferrer" target="_blank" className="text-brand-ink underline-offset-2 underline">
-              {source.url}
-            </a>
-          </Field>
-        )}
-        <Field label={t('attribution.importedAtLabel')}>
-          <span className="tabular-nums">{source.importedOn ?? t('attribution.notImported')}</span>
+        <Field label={t('sources.licenceLabel')}>
+          {licences.map(({ name, url }) => (
+            <ExternalLink key={name} url={url}>
+              {name}
+            </ExternalLink>
+          ))}
         </Field>
-        {source.version !== null && <Field label={t('attribution.versionLabel')}>{source.version}</Field>}
+        <Field label={t('sources.websiteLabel')}>
+          {websites.map((url) => (
+            <ExternalLink key={url} url={url}>
+              {url}
+            </ExternalLink>
+          ))}
+        </Field>
       </dl>
     </section>
   );
 }
 
-export default function AttributionRoute({ loaderData }: Route.ComponentProps) {
-  const { t } = useTranslation();
-  const { sources } = loaderData;
+export default function AttributionRoute() {
+  const { t } = useTranslation('legal');
 
   return (
     <div className="mx-auto flex w-full max-w-2xl flex-col gap-6">
       <div className="rounded-xl border bg-card p-6">
-        <h2 className="font-display text-base font-semibold">{t('attribution.title')}</h2>
-        <p className="mt-2 text-sm text-muted-foreground">{t('attribution.intro')}</p>
+        <h2 className="font-display text-base font-semibold">{t('sources.title')}</h2>
+        <p className="mt-2 text-sm text-muted-foreground">{t('sources.intro')}</p>
       </div>
-      {sources.length === 0 && (
-        <div className="surface-brand-soft rounded-xl border border-dashed p-6">
-          <p className="text-sm text-muted-foreground">{t('attribution.empty')}</p>
-        </div>
-      )}
-      {sources.length > 0 && (
-        <div className="flex flex-col gap-3">
-          {sources.map((source) => (
-            <SourceCardView key={source.id} source={source} />
-          ))}
-        </div>
-      )}
+      <div className="flex flex-col gap-3">
+        {SOURCE_CREDITS.map((source) => (
+          <SourceCard key={source.id} source={source} />
+        ))}
+      </div>
     </div>
   );
 }

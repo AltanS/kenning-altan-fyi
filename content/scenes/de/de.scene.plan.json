@@ -4,7 +4,7 @@
   "lang": "de",
   "level": "A1",
   "after": "de.a1.08",
-  "title": {"en": "Making a plan", "de": "Einen Plan machen"},
+  "title": {"en": "Making a plan", "de": "Sich verabreden"},
   "setting": {"en": "Your friend Tom wants to go to the cinema on Saturday. Agree on a time with him.", "de": "Dein Freund Tom möchte am Samstag ins Kino gehen. Mach mit ihm eine Uhrzeit aus."},
   "partner": {"name": "Tom", "who": {"en": "a friend", "de": "ein Freund"}, "address": "du"},
   "goals": [
@@ -120,7 +120,7 @@
           {"answer": "Um halb acht ich komme.", "tag": "de.order.v2"},
           {"answer": "Ich um halb acht komme.", "tag": "de.order.verb-last"}
         ],
-        "why": {"en": "Halb acht is half past seven, half way to eight.", "de": "Halb acht heißt 7:30 Uhr, auf halbem Weg bis acht."}
+        "why": {"en": "Halb acht is half past seven, half way to eight.", "de": "Halb acht heißt 7:30 Uhr: Die Hälfte der Stunde bis acht ist vorbei."}
       }
     },
     {

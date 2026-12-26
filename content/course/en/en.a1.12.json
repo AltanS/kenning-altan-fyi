@@ -13,8 +13,8 @@
       "de": "Ein Plan: I'm going to stay. Ein Angebot in diesem Moment: I'll help you. Ein Wunsch: I want to go."
     },
     "body": {
-      "en": "English has no future form of the verb. It has two ways, and they do different jobs.\n\nFor a plan that you already have, use {am}, {are} or {is} and {going to}: {I'm going to visit my aunt on Sunday.} You also use it for something you can see coming: {Look at the sky. It's going to rain.}\n\nWhen you decide in this moment, or offer or promise something, use {will}: {The bag is heavy. I'll help you.} {will} is also good after {I think}: {I think she'll come.}\n\nAfter {will} the verb is plain and the same for all persons: {she will call}. The negative is {won't}.\n\nA wish is not the future. For a wish you need {want}: {I want to go home.}",
-      "de": "Das Englische hat keine Zukunftsform des Verbs. Es hat zwei Wege, und sie haben verschiedene Aufgaben.\n\nFür einen Plan, den du schon hast, nimmst du {am}, {are} oder {is} und {going to}: {I'm going to visit my aunt on Sunday.} So sagst du auch, was man schon kommen sieht: {Look at the sky. It's going to rain.}\n\nWenn du dich in diesem Moment entscheidest, etwas anbietest oder versprichst, nimmst du {will}: {The bag is heavy. I'll help you.} {will} passt auch nach {I think}: {I think she'll come.}\n\nNach {will} steht die Grundform, für alle Personen gleich: {she will call}. Die Verneinung heißt {won't}.\n\nEin Wunsch ist keine Zukunft. Für einen Wunsch brauchst du {want}: {I want to go home.}"
+      "en": "English has no future form of the verb. Here you learn two ways, and they do different jobs.\n\nFor a plan that you already have, use {am}, {are} or {is} and {going to}: {I'm going to visit my aunt on Sunday.} You also use it for something you can see coming: {Look at the sky. It's going to rain.}\n\nWhen you decide in this moment, or offer or promise something, use {will}: {The bag is heavy. I'll help you.} {will} is also good after {I think}: {I think she'll come.}\n\nAfter {will} the verb is plain and the same for all persons: {she will call}. The negative is {won't}.\n\nA wish is not the future. For a wish use {want} or {would like}: {I want to go home.}",
+      "de": "Das Englische hat keine Zukunftsform des Verbs. Hier lernst du zwei Wege, und jeder hat seine eigene Aufgabe.\n\nFür einen Plan, den du schon hast, nimmst du {am}, {are} oder {is} und {going to}: {I'm going to visit my aunt on Sunday.} So sagst du auch, was man schon kommen sieht: {Look at the sky. It's going to rain.}\n\nWenn du dich in diesem Moment entscheidest, etwas anbietest oder versprichst, nimmst du {will}: {The bag is heavy. I'll help you.} {will} passt auch nach {I think}: {I think she'll come.}\n\nNach {will} steht die Grundform, für alle Personen gleich: {she will call}. Die Verneinung heißt {won't}.\n\nEin Wunsch ist keine Zukunft. Für einen Wunsch nimmst du {want} oder {would like}: {I want to go home.}"
     },
     "table": {
       "head": [{"en": "A plan", "de": "Ein Plan"}, {"en": "This moment", "de": "Dieser Moment"}, {"en": "A wish", "de": "Ein Wunsch"}],
@@ -41,15 +41,15 @@
       },
       "es": {
         "en": "\"Voy a comer\" matches I'm going to eat. For an offer Spanish uses the present, \"te ayudo\", and English uses will: I'll help you.",
-        "de": "\"Voy a comer\" passt zu I'm going to eat. Für ein Angebot nimmt das Spanische die Gegenwart, \"te ayudo\", das Englische will: I'll help you."
+        "de": "\"Voy a comer\" passt zu I'm going to eat. Für ein Angebot nimmt das Spanische die Gegenwart, \"te ayudo\", im Englischen steht will: I'll help you."
       },
       "tr": {
-        "en": "The Turkish ending -ecek covers both ways. For an offer Turkish often has -ir, \"yardım ederim\", and there English has will. A plan is going to.",
-        "de": "Die türkische Endung -ecek steht für beide Wege. Für ein Angebot hat das Türkische oft -ir, \"yardım ederim\", und dort steht im Englischen will. Ein Plan heißt going to."
+        "en": "The Turkish ending -ecek covers both ways. For an offer Turkish often has -er, \"yardım ederim\", and there English has will. For a plan English has going to.",
+        "de": "Die türkische Endung -ecek steht für beide Wege. Für ein Angebot hat das Türkische oft -er, \"yardım ederim\", und dort steht im Englischen will. Für einen Plan steht going to."
       }
     }
   },
-  "tags": ["en.future.missing-be", "en.future.going-to", "en.future.will-want", "en.future.to-extra", "en.future.missing-will", "en.be.person", "en.article.missing", "en.article.a-an", "en.verb.third-s", "en.order.statement", "en.do.with-be", "en.modal.s", "en.modal.do", "en.to.missing"],
+  "tags": ["en.future.missing-be", "en.future.going-to", "en.future.will-want", "en.future.to-extra", "en.future.missing-will", "en.be.person", "en.article.missing", "en.article.a-an", "en.verb.third-s", "en.order.statement", "en.modal.s", "en.modal.do", "en.to.missing"],
   "vocab": ["tomorrow", "heavy", "later", "sell", "move-house", "visit", "rain.noun", "ice-cream", "window", "exam", "tonight", "want"],
   "triggers": {"slots": [], "words": ["will", "won't", "going to"]},
   "items": [
@@ -118,7 +118,7 @@
     {
       "id": "en.a1.12.07", "type": "gap",
       "sentence": "My parents ___ their house soon.",
-      "cue": "go, sell",
+      "cue": "going to, sell",
       "gloss": {"de": "Meine Eltern verkaufen bald ihr Haus.", "es": "Mis padres van a vender su casa pronto.", "tr": "Annemle babam yakında evlerini satacak."},
       "accepted": ["are going to sell", "are selling"],
       "wrong": [
@@ -153,7 +153,7 @@
     {
       "id": "en.a1.12.10", "type": "gap",
       "sentence": "Tonight ___ at home.",
-      "cue": "I, go, stay",
+      "cue": "I, going to, stay",
       "gloss": {"de": "Heute Abend bleibe ich zu Hause, das habe ich so geplant.", "es": "Esta noche me voy a quedar en casa.", "tr": "Bu akşam evde kalacağım, planım bu."},
       "accepted": ["I am going to stay", "I am staying"],
       "wrong": [
@@ -182,7 +182,7 @@
       "accepted": ["going to visit", "visiting"],
       "wrong": [
         {"answer": "[going visit|go to visit|go visit]", "tag": "en.future.going-to"},
-        {"answer": "will visit", "tag": "en.future.to-extra"}
+        {"answer": "will visit", "tag": "en.future.going-to"}
       ]
     },
     {
@@ -225,7 +225,7 @@
     {
       "id": "en.a1.12.16", "type": "gap",
       "sentence": "We ___ a baby in May.",
-      "cue": "go, have",
+      "cue": "going to, have",
       "gloss": {"de": "Wir bekommen im Mai ein Baby.", "es": "Vamos a tener un bebé en mayo.", "tr": "Mayısta bebeğimiz olacak."},
       "accepted": ["are going to have", "are having"],
       "wrong": [
@@ -312,11 +312,11 @@
       "accepted": ["We're not going to sell the car.", "We won't sell the car.", "We're not selling the car."],
       "wrong": [
         {"answer": "We not going to sell the car.", "tag": "en.future.missing-be"},
-        {"answer": "We don't going to sell the car.", "tag": "en.do.with-be"},
+        {"answer": "We don't going to sell the car.", "tag": "en.future.missing-be"},
         {"answer": "We don't will sell the car.", "tag": "en.modal.do"},
         {"answer": "We won't to sell the car.", "tag": "en.future.to-extra"}
       ]
     }
   ],
-  "checks": []
+  "checks": ["blind2"]
 }

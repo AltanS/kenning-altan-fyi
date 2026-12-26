@@ -88,7 +88,7 @@ tr: also öfkeli, sinirli
 ex: The new doctor is very *kind*. | Der neue Arzt ist sehr *nett*. | El nuevo médico es muy *amable*. | Yeni doktor çok *nazik*.
 en: also nice, friendly
 de: also freundlich, lieb
-es: also simpático
+es: near simpático
 tr: also kibar
 
 [colour]
@@ -111,7 +111,7 @@ ex: The small flower is *yellow*. | Die kleine Blume ist *gelb*. | La flor peque
 
 [black]
 ex: My bag is *black*. | Meine Tasche ist *schwarz*. | Mi bolso es *negro*. | Çantam *siyah*.
-tr: also kara
+tr: near kara
 
 [white]
 ex: The snow is *white*. | Der Schnee ist *weiß*. | La nieve es *blanca*. | Kar *beyaz*.
@@ -119,7 +119,7 @@ tr: near ak
 
 [brown]
 ex: The horse is *brown*. | Das Pferd ist *braun*. | El caballo es *marrón*. | At *kahverengi*.
-es: also café, castaño
+es: near castaño, café
 
 [much]
 ex: We have *a lot of* time. | Wir haben *viel* Zeit. | Tenemos *mucho* tiempo. | *Çok* zamanımız var.
@@ -140,7 +140,7 @@ ex: I need *more* money. | Ich brauche *mehr* Geld. | Necesito *más* dinero. | 
 tr: also daha çok; near daha
 
 [everything]
-ex: *Everything* is expensive here. | *Alles* ist hier teuer. | Aquí *todo* es caro. | Burada *her şey* pahalı.
+ex: *Everything* is expensive here. | Hier ist *alles* teuer. | Aquí *todo* es caro. | Burada *her şey* pahalı.
 en: near all
 de: near alle
 tr: near hepsi
@@ -171,7 +171,7 @@ ex: This table is very *heavy*. | Dieser Tisch ist sehr *schwer*. | Esta mesa es
 [quiet]
 ex: At night the street is *quiet*. | In der Nacht ist die Straße *ruhig*. | Por la noche la calle está *silenciosa*. | Sokak gece *sessiz*.
 de: also leise, still
-es: also tranquilo, callado
+es: also tranquilo; near callado
 tr: also sakin
 
 [really]
@@ -207,4 +207,4 @@ ex: Why are you *crying*? | Warum *weinst* du? | ¿Por qué *lloras*? | Neden *a
 ex: I'd like the *other* bag. | Ich möchte die *andere* Tasche. | Quiero el *otro* bolso. | *Diğer* çantayı istiyorum.
 en: near another, different
 de: also andere, anderes, anderen; near verschieden
-tr: also öbür, öteki, başka
+tr: also öbür, öteki; near başka

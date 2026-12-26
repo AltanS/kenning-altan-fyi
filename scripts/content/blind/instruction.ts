@@ -8,10 +8,15 @@ Each exercise gives the meaning in ONE other language: "meaningLanguage" says wh
 
 Answer as a fluent speaker of the course language would:
 
-- "gap" and "choose": only the text that fills ___. "hint" is the word to use or a clue.
+- "gap" and "choose": only the text that fills ___, without the words that stand outside it. "hint" is the word to use
+  or a clue.
 - "form": the asked form of "word". "form" names it: pres.she, ing, past, part are English verb forms;
   pl is the plural, dat.sg / acc.sg / loc.sg / abl.sg / gen.sg are cases; poss.1sg is "my", poss.2sg "your",
-  poss.3sg "his or her"; pres.ich ... pres.sie, yor.1sg ... past.3pl are persons of a tense; neg. means "not";
+  poss.3sg "his or her"; pres.ich ... pres.sie, yor.1sg ... past.3pl are persons of a tense;
+  indef.yo ... indef.ellos are the Spanish simple past (hablé, habló); neg. means "not";
+  be.1sg ... be.3pl say "I am ... they are" with the word: the noun or adjective with its personal ending;
+  question.1sg ... question.3pl ask that person a yes or no question: a verb in the -yor present, a noun or an
+  adjective as it is;
   inf is the infinitive.
 - "order": one sentence made of all "chips", each used once.
 - "translate": the sentence in the course language.

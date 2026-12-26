@@ -11,62 +11,54 @@ import { OPERATOR } from './operator';
 /**
  * The privacy policy, and the one page where a vague sentence is a liability.
  *
- * THE ACCOUNT IS PLAIN NOW, AND SO IS THIS PAGE. Since ADR-0011 there is no
- * encrypted personal zone to describe. Anonymous use still keeps everything on
- * the device, but an account means the operator holds an address, a password
- * hash and a READABLE copy of the lists, notes, revision progress and history.
- * Section 8 says that in the plain words a reader needs, including the sentence
- * about not writing into a note what you would not want the operator to see.
+ * THE DEVICE COMES FIRST. A reader without an account sends no text that they
+ * type, so the page starts with what stays on the device, then says what every
+ * visit sends, then what an account copies to the server. That copy is readable,
+ * and section 7 says so, including the sentence about not writing into a note
+ * what you would not want the operator to see.
  *
- * EVERY CLAIM HERE WAS READ OUT OF THE CODE, NOT INFERRED FROM THE PLAN:
- *   - the account row: `drizzle/schema/users.ts`, an email, a bcrypt hash and
- *     the verification and password-change timestamps.
- *   - the single-use mailed links, stored as SHA-256 hashes: `user_tokens` in
- *     the same schema, and `app/services/auth.server.ts`.
- *   - the readable sync copy: `sync_blobs.payload`, a `jsonb` column.
- *   - the device's own store: `app/lib/local-store/`.
- *   - history capped on the device: `HISTORY_MAX_ENTRIES` (500) and
- *     `HISTORY_MAX_AGE_DAYS` (90) in `app/lib/local-store/schema.ts`.
- *   - the two mails and nothing else: `app/services/email.server.ts`.
- *   - the provider: `app/lib/llm/catalog.ts`, Gemini routed over OpenRouter.
- *   - what the provider receives: `app/lib/enrichment/job-payload.ts`, a
- *     `z.strictObject` with a headword and a language pair and no user field.
- *   - the AI Act label: `app/lib/ai-disclosure.ts`.
- *   - voice: `app/routes/api.v1.transcribe.ts` stores no clip.
- *   - the abuse counters: `app/lib/abuse/rate-limit.server.ts` (peppered hash,
- *     hourly counts) and `app/lib/abuse/budget.server.ts` (daily spend rows).
- *   - the explain ledger, one row per attempt at one question, carrying no
- *     account id, no session id and no address: `drizzle/schema/explanations.ts`
- *     and `app/models/explanations.server.ts`.
- *   - the reader's own list of what they asked:
- *     `drizzle/schema/explanation-asks.ts`.
- *   - the private link between an account and the answer its question opened:
- *     `drizzle/schema/explanation-authorship.ts`, written inside the
- *     transaction in `app/lib/translation/explain-enqueue.server.ts` and
- *     deleted by `app/lib/authorship/withdraw-own-authorship.server.ts`.
- *   - the public name, and whether new questions start out hidden, both the
- *     reader's own: `drizzle/schema/user-profiles.ts`.
- *   - the votes: `explanationVotes` in `drizzle/schema/votes.ts`. The reports
- *     and the operator's hides: `drizzle/schema/explanation-reports.ts` and
- *     `drizzle/schema/explanation-moderation.ts`.
- *   - what a public page may show, in one predicate:
- *     `app/models/explanation-browse.server.ts`, read by
- *     `app/routes/browse.explanations.tsx` and
- *     `app/routes/browse.explanations.$id.tsx`.
- *   - what the queued job and the model that answers it receive:
- *     `app/lib/translation/explain-job-payload.ts`, a `z.strictObject` holding
- *     a folded question, two language codes, a prompt version and a row id, and
- *     no reader.
- *   - a reader's rooms, the topic included, and the room builds counted per
- *     day: `drizzle/schema/rooms.ts`. Both cascade off `users`.
- *   - what the model receives for a room: `app/prompts/room/`, the topic, the
- *     two languages and the draft under review. The queued job holds a room id
- *     and an attempt: `app/lib/rooms/job-payload.ts`.
- *   - deletion in one statement: `deleteAccount` in
- *     `app/services/auth.server.ts`. The ask log, the authorship link, the
- *     votes, the reports and the profile row all cascade off `users`.
+ * EVERY CLAIM HERE WAS READ OUT OF THE CODE. A change to one of these files is a
+ * change to this page:
+ *   - section 3, the data: the collections in `app/lib/sync/wire.ts`, the limits
+ *     in `app/lib/store/history-limit.ts` and `app/lib/store/ports.ts`. The order of
+ *     the translators: `app/lib/ai/engine-table.ts`. Only voices of the device:
+ *     `app/lib/ai/speech.ts`. The files: `scripts/content/pack/build.ts` and
+ *     `scripts/packs/pins.json`. Erase: `app/lib/sync/client/erase-device.ts`.
+ *   - section 4, what each visit sends: `app/lib/shell/me-store.ts`,
+ *     `app/lib/update-store.ts` and `app/lib/packs/client.ts`. The log of the app,
+ *     without the query: `app/lib/shell/request-rules.server.ts`. The old links with
+ *     a word in them: `app/lib/shell/old-address.ts`.
+ *   - section 5: `app/components/site/matomo.tsx` and `app/lib/analytics-host.ts`.
+ *   - section 6, the account: `drizzle/schema/users.ts`. Invitations:
+ *     `cli/commands/invite.ts` and `app/models/signup-requests.server.ts`. The mail:
+ *     `app/services/auth.server.ts`. "Only one kind of email" is true while
+ *     `SIGN_UP` is not `open`. Limits: `app/middleware/rate-limit.ts` in memory,
+ *     `app/models/mail-quota.server.ts` in the database.
+ *   - section 7: `drizzle/schema/sync-v2.ts` and `app/models/sync-rows.server.ts`.
+ *     The refused entries: `app/middleware/sync/push-body.ts`. The marks of deleted
+ *     words: `favoriteId` and `learnerItemId` in `app/lib/store/ports.ts`.
+ *   - section 8: `app/routes/sign-out.tsx`, `app/lib/sync/client/owed-sign-out.ts`,
+ *     `open-account.ts` beside it, and `deleteAccount` in
+ *     `app/services/auth.server.ts`. Every table of a reader cascades off `users`.
+ *     The words that stay: the choice in `app/routes/account.tsx`,
+ *     `keep-data-without-account.ts`, the question to the next account in
+ *     `app/components/left-over-notice.tsx`, and `goneUserId` in
+ *     `app/routes/api.me.ts`, which needs the cookie of the deleted account.
+ *   - section 9, the old app: `carryOver` in `app/models/sync-rows.server.ts`, the
+ *     public pages that answer 410 in `app/routes/browse.explanations.tsx`, the
+ *     tables `explanation-asks`, `explanation-authorship`, `explanation-reports`,
+ *     `votes`, `rooms` and `user-profiles` in `drizzle/schema/`. What an old tab
+ *     can still store: the block for old builds in `app/routes.ts`.
+ *   - section 10: `app/lib/ended-answer.server.ts`, the ended block in
+ *     `app/routes.ts`, and `app/routes/api.v1.translate.ts`, which only the owner's
+ *     key gets past. `tests/unit/no-reader-reaches-a-provider.test.ts` holds it. The
+ *     label is `olderAnswer` in `app/components/notebook/note-screen.tsx`.
+ *   - section 11: `app/lib/shell/head-script.ts`, `app/lib/auth/session-renewal.ts`,
+ *     `app/components/ui/sidebar.tsx`, `app/utils/toast.server.ts` and
+ *     `STORAGE_KEYS` in `app/lib/shell/contract.ts`.
  *
- * A change to any of those files is a change to this page.
+ * NOT IN THIS REPO: the access log and its 15 days, CrowdSec, and the backups.
+ * They belong to the server that Kenning runs on, and its configuration decides.
  *
  * TYPOGRAPHY: `H2 variant="sectionHeader"` rather than the `default` variant
  * the ts-factory-stack boilerplate used. `default` is `text-3xl`, which is
@@ -82,8 +74,8 @@ export const meta: MetaFunction = ({ matches }) => [
  * Whether THIS instance actually measures anything.
  *
  * TRUE SINCE M175/03. `app/components/site/matomo.tsx` carries the tag and
- * `app/root.tsx` renders it on the production host, so `s11BodyMatomo` is now
- * the honest sentence and `s11BodyNone` would be a false one. A self-hosted
+ * `app/root.tsx` renders it on the server pages of the production host, so `s5BodyMatomo` is now
+ * the honest sentence and `s5BodyNone` would be a false one. A self-hosted
  * install that drops the tag flips this back in the same change.
  *
  * The rule this encodes, taken from openplate's own correction: a policy that
@@ -131,36 +123,48 @@ export function PrivacyContent() {
         <H2 variant="sectionHeader">{t('privacy.s3Heading')}</H2>
         <P className="mt-4">{t('privacy.s3Body1')}</P>
         <P className="mt-4">{t('privacy.s3Body2')}</P>
+        <P className="mt-4">{t('privacy.s3Body3')}</P>
+        <P className="mt-4">{t('privacy.s3Body4')}</P>
+        <P className="mt-4">{t('privacy.s3Body5')}</P>
       </section>
 
       <section className="mb-8">
         <H2 variant="sectionHeader">{t('privacy.s4Heading')}</H2>
         <P className="mt-4">{t('privacy.s4Body1')}</P>
         <P className="mt-4">{t('privacy.s4Body2')}</P>
+        <P className="mt-4">{t('privacy.s4Body3')}</P>
+        <P className="mt-4">{t('privacy.s4Body4')}</P>
+        <P className="mt-4">{t('privacy.s4Body5')}</P>
       </section>
 
       <section className="mb-8">
         <H2 variant="sectionHeader">{t('privacy.s5Heading')}</H2>
-        <P className="mt-4">{t('privacy.s5Body1')}</P>
-        <P className="mt-4">{t('privacy.s5Body2')}</P>
-        <P className="mt-4">{t('privacy.s5Body3')}</P>
-        <P className="mt-4">{t('privacy.s5Body4')}</P>
-        <P className="mt-4">{t('privacy.s5Body5')}</P>
-        <P className="mt-4">{t('privacy.s5Body6')}</P>
-        <P className="mt-4">{t('privacy.s5Body7')}</P>
-        <P className="mt-4">{t('privacy.s5Body8')}</P>
+        <P className="mt-4">{t(ANALYTICS_ENABLED ? 'privacy.s5BodyMatomo' : 'privacy.s5BodyNone')}</P>
+        {ANALYTICS_ENABLED && (
+          <>
+            <P className="mt-4">{t('privacy.s5Body2')}</P>
+            <P className="mt-4">{t('privacy.s5Body3')}</P>
+          </>
+        )}
       </section>
 
       <section className="mb-8">
         <H2 variant="sectionHeader">{t('privacy.s6Heading')}</H2>
         <P className="mt-4">{t('privacy.s6Body1')}</P>
         <P className="mt-4">{t('privacy.s6Body2')}</P>
+        <P className="mt-4">{t('privacy.s6Body3')}</P>
+        <P className="mt-4">{t('privacy.s6Body4')}</P>
+        <P className="mt-4">{t('privacy.s6Body5')}</P>
+        <P className="mt-4">{t('privacy.s6Body6')}</P>
       </section>
 
       <section className="mb-8">
         <H2 variant="sectionHeader">{t('privacy.s7Heading')}</H2>
         <P className="mt-4">{t('privacy.s7Body1')}</P>
         <P className="mt-4">{t('privacy.s7Body2')}</P>
+        <P className="mt-4">{t('privacy.s7Body3')}</P>
+        <P className="mt-4">{t('privacy.s7Body4')}</P>
+        <P className="mt-4">{t('privacy.s7Body5')}</P>
       </section>
 
       <section className="mb-8">
@@ -175,21 +179,40 @@ export function PrivacyContent() {
         <H2 variant="sectionHeader">{t('privacy.s9Heading')}</H2>
         <P className="mt-4">{t('privacy.s9Body1')}</P>
         <P className="mt-4">{t('privacy.s9Body2')}</P>
+        <P className="mt-4">{t('privacy.s9Body3')}</P>
       </section>
 
       <section className="mb-8">
         <H2 variant="sectionHeader">{t('privacy.s10Heading')}</H2>
-        <P className="mt-4">{t('privacy.s10Body')}</P>
+        <P className="mt-4">{t('privacy.s10Body1')}</P>
+        <P className="mt-4">{t('privacy.s10Body2')}</P>
+        <P className="mt-4">{t('privacy.s10Body3')}</P>
+        <P className="mt-4">{t('privacy.s10Body4')}</P>
       </section>
 
       <section className="mb-8">
         <H2 variant="sectionHeader">{t('privacy.s11Heading')}</H2>
-        <P className="mt-4">{t(ANALYTICS_ENABLED ? 'privacy.s11BodyMatomo' : 'privacy.s11BodyNone')}</P>
+        <P className="mt-4">{t('privacy.s11Body1')}</P>
+        <ul className="mt-4">
+          <li>{t('privacy.s11Item1')}</li>
+          <li>{t('privacy.s11Item2')}</li>
+          <li>{t('privacy.s11Item3')}</li>
+          <li>{t('privacy.s11Item4')}</li>
+        </ul>
+        <P className="mt-4">{t('privacy.s11Body2')}</P>
       </section>
 
       <section className="mb-8">
         <H2 variant="sectionHeader">{t('privacy.s12Heading')}</H2>
-        <P className="mt-4">{t('privacy.s12Body')}</P>
+        <P className="mt-4">{t('privacy.s12Body1')}</P>
+        <ul className="mt-4">
+          <li>{t('privacy.s12Item1')}</li>
+          <li>{t('privacy.s12Item2')}</li>
+          <li>{t('privacy.s12Item3')}</li>
+          <li>{t('privacy.s12Item4')}</li>
+          <li>{t('privacy.s12Item5')}</li>
+        </ul>
+        <P className="mt-4">{t('privacy.s12Body2')}</P>
       </section>
 
       <section className="mb-8">

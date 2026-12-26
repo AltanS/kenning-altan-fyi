@@ -5,11 +5,11 @@
   "level": "A1",
   "after": "en.a1.09",
   "title": {"en": "At the café", "de": "Im Café"},
-  "setting": {"en": "You are at a café in Dublin. Order something to drink and to eat, then pay.", "de": "Du bist in einem Café in Dublin. Bestelle etwas zu trinken und zu essen und bezahle dann."},
+  "setting": {"en": "You are at a café in Dublin. Order something to drink and to eat, then pay.", "de": "Du bist in einem Café in Dublin. Bestell etwas zu trinken und zu essen und bezahl dann."},
   "partner": {"name": "Lucy", "who": {"en": "the waitress", "de": "die Kellnerin"}, "address": "you"},
   "goals": [
-    {"id": "drink", "say": {"en": "Order a drink.", "de": "Bestelle ein Getränk."}, "phrases": ["i would like * tea", "i'd like * tea", "i would like * juice", "i'd like * juice", "i would like * coffee", "i'd like * coffee"], "model": "I'd like a tea with milk, please.", "gloss": {"de": "Ich möchte einen Tee mit Milch, bitte.", "es": "Quisiera un té con leche, por favor.", "tr": "Sütlü bir çay istiyorum, lütfen."}},
-    {"id": "food", "say": {"en": "Order something to eat.", "de": "Bestelle etwas zu essen."}, "phrases": ["i would like * cake", "i'd like * cake", "i would like * sandwich", "i'd like * sandwich"], "model": "I'd like a piece of chocolate cake, please.", "gloss": {"de": "Ich möchte ein Stück Schokoladenkuchen, bitte.", "es": "Quisiera un trozo de tarta de chocolate, por favor.", "tr": "Bir dilim çikolatalı pasta istiyorum, lütfen."}},
+    {"id": "drink", "say": {"en": "Order a drink.", "de": "Bestell ein Getränk."}, "phrases": ["i would like * tea", "i'd like * tea", "i would like * juice", "i'd like * juice", "i would like * coffee", "i'd like * coffee"], "model": "I'd like a tea with milk, please.", "gloss": {"de": "Ich möchte einen Tee mit Milch, bitte.", "es": "Quisiera un té con leche, por favor.", "tr": "Sütlü bir çay istiyorum, lütfen."}},
+    {"id": "food", "say": {"en": "Order something to eat.", "de": "Bestell etwas zu essen."}, "phrases": ["i would like * cake", "i'd like * cake", "i would like * sandwich", "i'd like * sandwich"], "model": "I'd like a piece of chocolate cake, please.", "gloss": {"de": "Ich möchte ein Stück Schokoladenkuchen, bitte.", "es": "Quisiera un trozo de tarta de chocolate, por favor.", "tr": "Bir dilim çikolatalı pasta istiyorum, lütfen."}},
     {"id": "bill", "say": {"en": "Say that you want to pay.", "de": "Sag, dass du bezahlen möchtest."}, "phrases": ["i would like to pay", "i'd like to pay", "the bill please", "can i pay *"], "model": "I'd like to pay, please.", "gloss": {"de": "Ich möchte bezahlen, bitte.", "es": "Quisiera pagar, por favor.", "tr": "Hesabı ödemek istiyorum, lütfen."}},
     {"id": "pay", "say": {"en": "Say how you pay.", "de": "Sag, wie du bezahlst."}, "phrases": ["by card", "with card", "card please", "cash please"], "model": "By card, please.", "gloss": {"de": "Mit Karte, bitte.", "es": "Con tarjeta, por favor.", "tr": "Kartla, lütfen."}}
   ],
@@ -56,8 +56,7 @@
         "gloss": {"de": "Ich möchte ein Stück Schokoladenkuchen, bitte.", "es": "Quisiera un trozo de tarta de chocolate, por favor.", "tr": "Bir dilim çikolatalı pasta istiyorum, lütfen."},
         "accepted": ["[I'd like|I would like|I'll have|I'll take|I want] [a piece of|a slice of|some|the] chocolate cake, please.", "[Can|Could] I have [a piece of|a slice of|some|the] chocolate cake, please?"],
         "wrong": [
-          {"answer": "[I'd like|I would like|I'll have] [piece|slice] of chocolate cake, please.", "tag": "en.article.missing"},
-          {"answer": "[I'd like|I would like] to a piece of chocolate cake, please.", "tag": "en.modal.to"}
+          {"answer": "[I'd like|I would like|I'll have] [piece|slice] of chocolate cake, please.", "tag": "en.article.missing"}
         ]
       }
     },

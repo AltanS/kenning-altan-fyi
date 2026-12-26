@@ -10,13 +10,20 @@ import { liveQuery } from 'dexie';
 
 import { reportError } from '#app/lib/report-error';
 import type { FoldCard } from '#app/lib/tutor/types';
+import { inside } from './account-databases';
+import { rowsOfBackup, type ParsedBackup } from './backup';
+import { unconfirmedClock, type Clock } from './clock';
 import { dexieRows } from './collections';
 import { KenningDb, type QuarantinedRow } from './db';
 import { dexieDevice } from './device';
 import { parseKv } from './kv-values';
+import { takeIn } from './left-over';
 import { migrateOldDatabase, type OldBuild } from './migrate-legacy';
+import { createOldWords, type OldWords } from './old-words';
 import type { Kv, Live, OpenStore, Store } from './ports';
+import { readAgain } from './quarantine';
 import { dexieReplica, type Replica } from './replica';
+import { importRows, type ImportResult } from './restore';
 import { dexieCards, dexieReviews } from './review-log';
 import { dexieTallies, type Tallies } from './tallies';
 
@@ -30,6 +37,8 @@ export interface StoreDeps {
   alsoErase?: () => Promise<readonly string[]>;
   /** With it, the rows of the old build are copied at every start, before any call gets an answer. */
   oldBuild?: OldBuild;
+  /** The app passes the one that the server corrects. Without it, `now` counts as not confirmed. */
+  clock?: Clock;
   now?: () => number;
   name?: string;
   /** This tab let go of the database, for a newer build or an Erase in another tab. The page has to load again. */
@@ -42,6 +51,12 @@ export interface DeviceStore {
   tallies: Tallies;
   /** Rows that this build cannot read. No screen shows them, but the export file holds them. */
   unreadable: () => Promise<QuarantinedRow[]>;
+  /** Brings an export file in, as a whole or not at all. */
+  importBackup: (backup: ParsedBackup) => Promise<ImportResult>;
+  /** Copies the words of a database that is left over into this one, as a whole or not at all. Throws when this one is not of `userId`. */
+  takeIn: (input: { name: string; userId: number }) => Promise<void>;
+  /** Whether the words of the old build came over. */
+  oldWords: OldWords;
   replicaOf: (userId: number) => Replica;
 }
 
@@ -49,30 +64,42 @@ export interface DeviceStore {
  * Nothing touches IndexedDB before the first call, so a module may create the store while the server
  * renders. A call on the server rejects, because there is no IndexedDB.
  */
-export function createDeviceStore({ fold, alsoErase = async () => [], oldBuild, now = Date.now, name, onClosed }: StoreDeps): DeviceStore {
+export function createDeviceStore(deps: StoreDeps): DeviceStore {
+  const { fold, alsoErase = async () => [], oldBuild, now = Date.now, clock = unconfirmedClock(now), name, onClosed } = deps;
+  const oldWords = createOldWords(async (opened) => {
+    if (oldBuild !== undefined) await migrateOldDatabase({ db: opened, clock, fold, oldBuild });
+  });
   const beforeUse = async (opened: KenningDb): Promise<void> => {
-    if (oldBuild === undefined) return;
+    // When it fails, the old database is as it was, and the next start tries again. Until then the reader
+    // must still get at the rows that are here. The shell says that the old ones are missing.
+    await oldWords.copyInto(opened);
     try {
-      await migrateOldDatabase({ db: opened, fold, now, oldBuild });
+      await readAgain({ db: opened, clock, fold });
     } catch (cause) {
-      // The old database is as it was and no fingerprint is saved, so the next start tries again. Until
-      // then the reader must still get at the rows that are here.
-      reportError(cause, { scope: 'store-migration' });
+      reportError(cause, { scope: 'store-quarantine' });
     }
   };
   const db = new KenningDb({ name, onClosed, beforeUse });
   return {
     store: {
-      rows: dexieRows({ db, now }),
-      reviews: dexieReviews({ db, fold }),
+      rows: dexieRows({ db, clock }),
+      reviews: dexieReviews({ db, clock, fold }),
       cards: dexieCards(db),
       kv: dexieKv(db),
       device: dexieDevice({ db, alsoErase }),
       live: dexieLive,
     },
-    tallies: dexieTallies({ db, fold, now }),
+    tallies: dexieTallies({ db, clock }),
     unreadable: async () => db.quarantine.toArray(),
-    replicaOf: (userId) => dexieReplica({ db, fold, now, userId }),
+    importBackup: async (backup) => {
+      const record = await db.kv.get('deviceId');
+      const deviceId = parseKv('deviceId', record?.value);
+      if (deviceId === undefined) throw new Error('The store has no device id.');
+      return importRows({ db, clock, fold, file: await rowsOfBackup({ backup, clock, deviceId }) });
+    },
+    takeIn: ({ name: leftOver, userId }) => inside(leftOver, (from) => takeIn({ db, clock, fold, userId, from })),
+    oldWords: oldWords.forReader(() => db),
+    replicaOf: (userId) => dexieReplica({ db, clock, fold, userId }),
   };
 }
 

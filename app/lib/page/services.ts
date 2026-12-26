@@ -24,13 +24,15 @@ export interface DetectHints {
 }
 
 /** `detectLanguage` of app/lib/ai/detect.ts fits. */
-export type DetectText = (text: string, hints?: DetectHints) => { lang: Lang; sure: boolean };
+export type DetectText = (text: string, hints?: DetectHints) => { lang: Lang; sure: boolean; known?: boolean };
 
 export interface PageServices {
   translator: Translator;
   speech: Speech;
   /** null while the word list is not on this device. */
   lexicon: () => Promise<Lexicon | null>;
+  /** True while the word list is on its way, also when `lexicon` stopped waiting for it. */
+  isLexiconComing: () => boolean;
   course: (lang: Lang) => Promise<CoursePack | null>;
   lookUp: LookUpWord;
   detect: DetectText;
@@ -43,6 +45,7 @@ export interface PageServiceParts extends Pick<
 > {
   /** The content of the word list pack, null while it is not on this device. */
   lexiconPack: () => Promise<LexiconPack | null>;
+  isLexiconComing: () => boolean;
   /** One entry of the reader's own dictionary file. */
   deviceEntry: (query: WordQuery) => Promise<DeviceAnswer | null>;
   /** The language of the app at this moment. */
@@ -87,7 +90,7 @@ function orNothing<Args extends unknown[], T>(
 }
 
 export function createPageServices(parts: PageServiceParts): PageServices {
-  const { translator, speech, course, detect, planToday, lexiconPack, deviceEntry, appLang } = parts;
+  const { translator, speech, course, detect, planToday, lexiconPack, isLexiconComing, deviceEntry, appLang } = parts;
   let loaded: Promise<Lexicon | null> | null = null;
 
   const readLexicon = async (): Promise<Lexicon | null> => {
@@ -113,7 +116,7 @@ export function createPageServices(parts: PageServiceParts): PageServices {
       return pack?.units.find((unit) => unit.triggers?.slots.includes(slot))?.id ?? null;
     }),
   });
-  return { translator, speech, lexicon, course, lookUp, detect, planToday };
+  return { translator, speech, lexicon, isLexiconComing, course, lookUp, detect, planToday };
 }
 
 const PageServicesContext = createContext<PageServices | null>(null);

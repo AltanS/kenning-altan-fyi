@@ -15,6 +15,8 @@
  *   3. NO KEY, NO ANSWER. A request with no Authorization header is refused 401
  *      and reaches no queue, so the endpoint cannot be a free way to spend this
  *      installation's budget.
+ *   4. ONLY THE OWNER'S KEY. An ordinary key is answered with a 410 and opens no
+ *      row, because this is the one address left that can start a billed run.
  *
  *   This file must not be made green by weakening an assertion.
  *
@@ -67,8 +69,11 @@ let fixture: TranslationFixture = {
   seededHeadwordIds: [],
 };
 
-/** The key every authorised case sends, and the row to delete afterwards. */
+/** The owner's key every authorised case sends, and the row to delete afterwards. */
 let apiKey = { id: '', secret: '' };
+
+/** A key of anybody else. */
+let ordinaryKey = { id: '', secret: '' };
 
 /** The single word one case asks about, and the entry behind it. */
 let word = { lemma: '', headwordId: '' };
@@ -123,8 +128,10 @@ before(async () => {
   word.headwordId = await seedHeadword(fixture, { lemma: word.lemma, languageCode: FROM, pos: 'noun' });
   sentence = `zzsatz ${fixture.run} das auto volltanken`;
 
-  const minted = await createApiKey({ name: `api-translate-${fixture.run}`, isSuperadmin: false });
+  const minted = await createApiKey({ name: `api-translate-${fixture.run}`, isSuperadmin: true });
   apiKey = { id: minted.record.id, secret: minted.key };
+  const ordinary = await createApiKey({ name: `api-translate-ordinary-${fixture.run}`, isSuperadmin: false });
+  ordinaryKey = { id: ordinary.record.id, secret: ordinary.key };
 
   // Registers the templates so an enqueue can resolve its workflow. The WORKER
   // is deliberately not started.
@@ -147,7 +154,7 @@ after(async () => {
     sql`delete from pgboss.job where name = ${TRANSLATION_QUEUE} and singleton_key like ${`${word.headwordId}%`}`,
   );
   await db.delete(phraseTranslations).where(like(phraseTranslations.sourceNormalized, `zz%${fixture.run}%`));
-  if (apiKey.id !== '') await db.delete(apiKeys).where(eq(apiKeys.id, apiKey.id));
+  for (const { id } of [apiKey, ordinaryKey]) if (id !== '') await db.delete(apiKeys).where(eq(apiKeys.id, id));
 
   await tearDownTranslationFixture(fixture, []);
   await pool.end();
@@ -205,6 +212,23 @@ describe('POST /api/v1/translate', () => {
         rowsBefore.length,
         'an unauthenticated call opened a phrase row. The refusal must happen before any work is started.',
       );
+    },
+  );
+
+  it(
+    'answers an ordinary key with a 410, and starts nothing',
+    { skip: !DB_HOST ? 'DB_HOST not set' : false },
+    async () => {
+      const refused = `zzfremd ${fixture.run} ein anderer satz`;
+
+      const response = await post({ q: refused, from: FROM, to: TO, wait: false }, ordinaryKey.secret);
+
+      assert.equal(response.status, 410);
+      const opened = await db
+        .select({ id: phraseTranslations.id })
+        .from(phraseTranslations)
+        .where(eq(phraseTranslations.sourceNormalized, refused));
+      assert.equal(opened.length, 0, 'an ordinary key opened a phrase row');
     },
   );
 

@@ -19,7 +19,13 @@ async function read(
 ): Promise<{ page: PlanPage; lines: PlanLineText[] }> {
   const row = await store.rows.profile.get('tr');
   const profile = row?.kind === 'language' ? row : null;
-  const page = await readPlan(store, { planner: plannerFor(store, from), content: from, profile, now: NOW });
+  const page = await readPlan(store, {
+    planner: plannerFor(store, from),
+    content: from,
+    profile,
+    glossLang: 'en',
+    now: NOW,
+  });
   const units = page.units.map((state) => state.unit);
   return {
     page,
@@ -66,7 +72,7 @@ describe('the five states of the day', () => {
     await store.kv.set('lastFinishedDay', TODAY);
     const { page } = await read(store);
     assert.equal(page.today.card.state, 'done');
-    assert.equal(page.dueTomorrow, 3);
+    assert.deepEqual(page.dueTomorrow, { words: 3, rules: 0 });
   });
 
   it('is quiet when nothing is due, and names the real next day', async () => {

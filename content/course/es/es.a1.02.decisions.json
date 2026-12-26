@@ -1,0 +1,5 @@
+[
+  {"item":"es.a1.02.03","answer":"las","reason":"Mistake of the solver: las alone leaves out the keys, and it is no option of this choose item."},
+  {"item":"es.a1.02.06","answer":"Esta","reason":"Another meaning: esta agua is right Spanish for this water, but the gloss says the water, and Esta is no option of this choose item."},
+  {"item":"es.a1.02.27","answer":"Es importante.","reason":"Mistake of the solver: the sentence leaves out the water, which all three glosses name."}
+]

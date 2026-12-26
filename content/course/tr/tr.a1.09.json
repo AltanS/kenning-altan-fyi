@@ -10,8 +10,8 @@
   "rule": {
     "short": {"en": "My is -im, your is -in, his or her is -i or -si. I have: arabam var. I do not have: arabam yok.", "de": "Mein ist -im, dein ist -in, sein oder ihr ist -i oder -si. Ich habe: arabam var. Ich habe nicht: arabam yok."},
     "body": {
-      "en": "The owner is an ending on the thing: {evim}, my house, {evin}, your house, {evi}, his or her house. The vowel follows the last vowel of the word: {kızım}, {okulum}, {gözüm}.\n\nAfter a vowel, my and your lose their vowel: {arabam}, {araban}. His or her takes an s: {arabası}. The soft letters come back too: {kitap}, {kitabım}.\n\nTurkish has no verb for \"to have\". You say that the thing exists, and the ending says whose it is: {Arabam var}, I have a car, {Arabam yok}, I have no car. To ask, you add {mı}: {Araban var mı?}\n\n{Benim}, my, and {senin}, your, only add weight: {Bu benim kitabım.} The ending stays all the same.",
-      "de": "Der Besitzer ist eine Endung an der Sache: {evim}, mein Haus, {evin}, dein Haus, {evi}, sein oder ihr Haus. Der Vokal richtet sich nach dem letzten Vokal im Wort: {kızım}, {okulum}, {gözüm}.\n\nNach einem Vokal verlieren mein und dein ihren Vokal: {arabam}, {araban}. Sein oder ihr bekommt ein s: {arabası}. Auch die weichen Buchstaben sind wieder da: {kitap}, {kitabım}.\n\nDas Türkische hat kein Verb für \"haben\". Du sagst, dass es die Sache gibt, und die Endung sagt, wem sie gehört: {Arabam var}, ich habe ein Auto, {Arabam yok}, ich habe kein Auto. Für die Frage kommt {mı} dazu: {Araban var mı?}\n\n{Benim}, mein, und {senin}, dein, betonen nur: {Bu benim kitabım.} Die Endung bleibt trotzdem."
+      "en": "The owner is an ending on the thing: {evim}, my house, {evin}, your house, {evi}, his or her house. The vowel follows the last vowel of the word: {kızım}, {okulum}, {gözüm}.\n\nAfter a vowel, my and your lose their vowel: {arabam}, {araban}. His or her takes an s: {arabası}. The soft letters come back too: {kitap}, {kitabım}.\n\nTurkish has no verb for \"to have\". You say that the thing exists, and the ending says whose it is: {Arabam var}, I have a car, {Arabam yok}, I have no car. To ask, you add {mı}: {Araban var mı?}\n\nYou can often leave out {benim}, my, and {senin}, your. If they are there, the ending still stays: {Bu benim kitabım.}",
+      "de": "Den Besitzer zeigt eine Endung an der Sache: {evim}, mein Haus, {evin}, dein Haus, {evi}, sein oder ihr Haus. Der Vokal richtet sich nach dem letzten Vokal im Wort: {kızım}, {okulum}, {gözüm}.\n\nNach einem Vokal fällt bei mein und dein der Vokal der Endung weg: {arabam}, {araban}. Sein oder ihr bekommt ein s: {arabası}. Auch die weichen Buchstaben sind wieder da: {kitap}, {kitabım}.\n\nDas Türkische hat kein Verb für \"haben\". Du sagst, dass es die Sache gibt, und die Endung sagt, wem sie gehört: {Arabam var}, ich habe ein Auto, {Arabam yok}, ich habe kein Auto. Für die Frage kommt {mı} dazu: {Araban var mı?}\n\n{Benim}, mein, und {senin}, dein, kannst du oft weglassen. Stehen sie da, bleibt die Endung trotzdem: {Bu benim kitabım.}"
     },
     "table": {
       "head": [{"en": "Whose", "de": "Wessen"}, {"en": "house", "de": "Haus"}, {"en": "car", "de": "Auto"}, {"en": "book", "de": "Buch"}],
@@ -31,9 +31,9 @@
       {"target": "Ad|ım| Elif.", "gloss": {"en": "My name is Elif.", "de": "Ich heiße Elif.", "es": "Me llamo Elif."}}
     ],
     "contrast": {
-      "en": {"en": "English needs \"have\" and \"my\". Turkish needs one ending and {var}: {Arabam var}, word for word \"my car exists\".", "de": "Das Englische braucht \"have\" und \"my\". Das Türkische braucht eine Endung und {var}: {Arabam var}, Wort für Wort \"mein Auto existiert\"."},
-      "de": {"en": "German has \"haben\". Turkish has an ending and {var}: {Arabam var}, word for word \"mein Auto existiert\". The ending does not change for gender.", "de": "Im Deutschen gibt es \"haben\". Im Türkischen gibt es eine Endung und {var}: {Arabam var}, Wort für Wort \"mein Auto existiert\". Ein Geschlecht spielt keine Rolle."},
-      "es": {"en": "Spanish puts \"mi, tu, su\" before the noun and uses \"tener\". Turkish puts the owner after the noun and uses {var}: {Arabam var}.", "de": "Im Spanischen stehen \"mi, tu, su\" vor dem Nomen, dazu kommt \"tener\". Im Türkischen steht der Besitzer hinter dem Nomen, dazu kommt {var}: {Arabam var}."}
+      "en": {"en": "English says \"I have a car\", with a verb. Turkish has an ending and {var}: {Arabam var}, word for word \"my car exists\".", "de": "Im Englischen heißt es \"I have a car\", mit einem Verb. Im Türkischen gibt es eine Endung und {var}: {Arabam var}, Wort für Wort \"mein Auto existiert\"."},
+      "de": {"en": "German has \"haben\". Turkish has an ending and {var}: {Arabam var}, word for word \"mein Auto existiert\". The ending does not change for gender.", "de": "Im Deutschen gibt es \"haben\". Im Türkischen gibt es eine Endung und {var}: {Arabam var}, Wort für Wort \"mein Auto existiert\". Maskulin und feminin gibt es dabei nicht."},
+      "es": {"en": "Spanish puts \"mi, tu, su\" before the noun and uses \"tener\". Turkish puts the owner on the noun as an ending and uses {var}: {Arabam var}.", "de": "Im Spanischen stehen \"mi, tu, su\" vor dem Nomen, dazu kommt \"tener\". Im Türkischen steht der Besitzer als Endung am Nomen, dazu kommt {var}: {Arabam var}."}
     },
     "mix": [
       {"target": "Araba|m| var.", "gloss": {"en": "I have a car.", "de": "Ich habe ein Auto.", "es": "Tengo coche."}, "says": {"en": "The ending says whose it is.", "de": "Die Endung sagt, wem es gehört."}},
@@ -387,5 +387,5 @@
     }
   ],
   "triggers": {"slots": ["poss.1sg", "poss.2sg", "poss.3sg"], "words": ["benim", "senin", "onun", "bizim", "sizin"]},
-  "checks": ["schema", "keys", "forms", "vocabulary", "zemberek"]
+  "checks": ["schema", "keys", "forms", "vocabulary", "zemberek", "blind2"]
 }

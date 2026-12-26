@@ -1,10 +1,13 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { defaultGloss, glossChoices, languageProfile } from '../../../app/components/settings/profile-model.ts';
+import { learnerSetup } from '../../../app/components/practice/learner/learner-setup.ts';
+import { glossChoices, languageProfile } from '../../../app/components/settings/profile-model.ts';
 import { arrangePacks, listedPacks, sizeText } from '../../../app/components/settings/packs-model.ts';
 import type { Lang } from '../../../app/lib/lang.ts';
 import type { PackEntry, PackState } from '../../../app/lib/packs/manifest.ts';
+import type { LanguageProfile, PersonProfile, ProfileRow } from '../../../app/lib/store/ports.ts';
+import { word } from '../practice/helpers.ts';
 
 function pack(id: string, kind: PackEntry['kind']): PackEntry {
   return { id, kind, version: '1', files: [], requires: [], resumable: false, licence: 'x', attribution: 'x' };
@@ -12,10 +15,25 @@ function pack(id: string, kind: PackEntry['kind']): PackEntry {
 
 describe('settings models', () => {
   it('never offers the learned language as the language of meanings', () => {
-    assert.equal(defaultGloss('de', 'de'), 'en');
-    assert.equal(defaultGloss('en', 'en'), 'de');
-    assert.equal(languageProfile([], 'tr', 'de').glossLang, 'de');
+    const nothing = { profiles: [], items: [] };
+    assert.equal(languageProfile({ ...nothing, lang: 'de', uiLanguage: 'de' }).glossLang, 'en');
+    assert.equal(languageProfile({ ...nothing, lang: 'en', uiLanguage: 'en' }).glossLang, 'de');
+    assert.equal(languageProfile({ ...nothing, lang: 'tr', uiLanguage: 'de' }).glossLang, 'de');
     assert.ok(!glossChoices('es').includes('es'));
+  });
+
+  it('shows the meaning language that Practice reads in, before and after the reader set one', () => {
+    const items = [word('ekmek', { glossLang: 'es' }), word('su', { glossLang: 'es' }), word('yol', { glossLang: 'de' })];
+    const inTurkish: PersonProfile = { id: 'me', kind: 'person', activeLang: 'tr', explainIn: 'en', lookupsIn: true };
+    const set: LanguageProfile = { id: 'tr', kind: 'language', glossLang: 'de', size: 'long', source: 'own', startUnit: null };
+    const shown = (profiles: ProfileRow[]) => {
+      const input = { profiles, items, uiLanguage: 'en' };
+      const { glossLang } = languageProfile({ ...input, lang: 'tr' });
+      assert.equal(glossLang, learnerSetup(input).glossLang);
+      return glossLang;
+    };
+    assert.equal(shown([inTurkish]), 'es');
+    assert.equal(shown([inTurkish, set]), 'de');
   });
 
   it('leaves the model and its runtimes to the model slot', () => {

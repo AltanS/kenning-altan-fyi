@@ -14,13 +14,16 @@ import {
 import { Button } from '#app/components/ui/button';
 import { reportError } from '#app/lib/report-error';
 import { useStore } from '#app/lib/store/use-live';
+import { RefusedRows } from './only-here';
+
+const NOTHING = { unsent: 0, refused: { tooLong: 0, unreadable: 0 } };
 
 /** Signs out at once when everything is in the account. With changes not sent yet, it asks first. */
 export function SignOutButton() {
   const { t } = useTranslation('settings');
   const store = useStore();
   const submit = useSubmit();
-  const [unsent, setUnsent] = useState(0);
+  const [onlyHere, setOnlyHere] = useState(NOTHING);
   const [open, setOpen] = useState(false);
 
   function signOut(): void {
@@ -28,14 +31,19 @@ export function SignOutButton() {
     void submit(null, { method: 'post', action: '/sign-out' });
   }
 
+  async function countOnlyHere(): Promise<typeof NOTHING> {
+    const [unsent, refused] = await Promise.all([store.device.unsentCount(), store.device.refusedCount()]);
+    return { unsent, refused };
+  }
+
   async function handleClick(): Promise<void> {
     // A store that cannot count must not keep a reader signed in.
-    const count = await store.device.unsentCount().catch((cause: unknown) => {
+    const counted = await countOnlyHere().catch((cause: unknown) => {
       reportError(cause, { operation: 'count-unsent' });
-      return 0;
+      return NOTHING;
     });
-    if (count === 0) return signOut();
-    setUnsent(count);
+    if (counted.unsent === 0) return signOut();
+    setOnlyHere(counted);
     setOpen(true);
   }
 
@@ -47,8 +55,9 @@ export function SignOutButton() {
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle>{t('signOutTitle')}</AlertDialogTitle>
-          <AlertDialogDescription>{t('signOutUnsent', { count: unsent })}</AlertDialogDescription>
+          <AlertDialogDescription>{t('signOutUnsent', { count: onlyHere.unsent })}</AlertDialogDescription>
         </AlertDialogHeader>
+        <RefusedRows refused={onlyHere.refused} />
         <AlertDialogFooter>
           <AlertDialogCancel className="min-h-11">{t('common:common.cancel')}</AlertDialogCancel>
           <Button type="button" className="min-h-11" onClick={signOut}>

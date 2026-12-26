@@ -26,5 +26,9 @@
   "ownForm": "In this form",
   "ownMeaning": "Meaning",
   "notFoundTitle": "This unit is not in the course.",
-  "notFoundBody": "The course may have changed since you opened it."
+  "notFoundBody": "The course may have changed since you opened it.",
+  "metaTitle": "Course",
+  "metaDescription": "All units of the course. Each one is a rule on one card, with exercises.",
+  "unitMetaTitle": "Rule",
+  "unitMetaDescription": "One rule with its forms, with examples, and with what it is often mixed up with."
 }

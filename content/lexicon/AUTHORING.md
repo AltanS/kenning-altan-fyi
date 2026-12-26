@@ -27,7 +27,7 @@ The last two need the tools: `LANGUAGETOOL_BIN` is the path of `languagetool-com
 
 ## The state
 
-Bands 1 and 2 are complete (1,000 entries). Band 3 has its inventory rows, and seven entries, most of them words that a course uses. When a band is complete, add it to `COMPLETE_BANDS` in `scripts/lexicon/build.ts`. From then on a missing entry is an error. Two authors can work at the same time, because each topic and band has its own file.
+Bands 1 and 2 are complete (1,000 entries). Band 3 has its inventory rows, and a few entries, most of them words that a course uses. When a band is complete, add it to `COMPLETE_BANDS` in `scripts/lexicon/build.ts`. From then on a missing entry is an error. Two authors can work at the same time, because each topic and band has its own file.
 
 ## The inventory
 
@@ -50,13 +50,23 @@ es: near clave, tecla
 
 - `ex` has four sentences, in the order English, German, Spanish, Turkish. The stars mark the word.
 - A language line has parts with `;` between them. A list has commas, so a phrase in it cannot have a comma.
-- `also`: the same meaning at the same level. The learner gets it right.
-- `near`: a possible answer that is not this word. The learner gets a nudge and tries again. Use it for words that a learner of one of the other languages will really type.
+- `also`: the same meaning at the same level. A learner who types it is right, in every context of this meaning.
+- `near`: a possible answer that is not this word. The learner gets a nudge and tries again. Use it for words that a learner of one of the other languages will really type, and for a word that is right only in some contexts: abla is only an older sister, tief is no word for a low table, telefonieren needs mit.
 - `var`: another spelling of the lemma (color, kağıt, rüzgar).
 - Any other key is a slot with a form by hand: `acc.sg Studenten`, `short buen`.
-- `as verb`: this language has a verb where the concept is a phrase or a function word (be-called: heißen, llamarse). The build then makes the verb forms.
-- `pl -`: nobody counts this noun in this language. The build takes the plural away and sets `uncountable`.
+- `as verb`: this language has a verb where the concept is a phrase or a function word (be-called: heißen, llamarse). The build then makes the verb forms. be, have and can are function words for this reason: Turkish says them with an ending or with var, and a table of olmak would teach "oluyorum" for "I am". Their `tr note` says it to the learner.
+- `tr note: ... | ... | ... | ...`: what only this language does with the meaning, for its learners. It is a line of its own, with four texts in the order of `ex`. A word of the language stands in braces, the same words in all four texts: `In Turkish mostly an ending: {doktorum}`. The app shows it only when one of the languages on the card is this one. So what is true for one language only belongs there and not in the hint, which everybody reads. Every language can have one (`de note`, `es note`, `en note`).
+- `pl -`: nobody counts this noun in this language, or its plural means something else (Brüste, cambios). The build takes the plural away and sets `uncountable`.
 - A line that starts with `#` is a comment.
+
+## Both directions
+
+A learner sees the word of the other language and your lemma as its meaning. So read each concept twelve times, from each language to each other one, and ask: is this true for somebody who knows only this card?
+
+- "guten Tag" is a right answer for "good afternoon", but "good afternoon" is a wrong meaning of "guten Tag", because people say it all day. Greetings, farewells, wishes and polite words do this most of the time.
+- When a word is wider in one language, give the other sense a concept of its own (good-day, have-a-nice-day, goodbye.staying), and put the wider one first in the inventory.
+- A hint must be true for all four words. "after midday" is a limit, and it is false for "guten Tag". "at four in the afternoon, for example" is a case, and it is true for all of them.
+- A word that is right only in one direction does not belong in `also`. "gerne" answers a thank you, but it does not mean "you're welcome" in "Ich male gerne", so it is in `near`.
 
 ## The slots
 
@@ -69,10 +79,12 @@ es: near clave, tecla
 
 The build makes the regular forms. By hand:
 
-- Every German plural. The build stops without it.
+- Every German plural. The build stops without it. The app shows it with die, so a noun like Erwachsene has the plural Erwachsenen.
 - A German noun with -n in the accusative (Student, Nachbar, Name, Junge): `acc.sg`.
 - Irregular verbs and nouns: add them to the exceptions table of the language, not to the entry, and add a row to `forms.test.ts`. A German verb with be-, ver-, ent- and so on takes the forms of its simple verb.
-- Turkish compounds that end in "its" (yatak odası, buzdolabı): add the `base` to `exceptions/turkish.ts`. Without it the build writes "yatak odasılar".
+- Turkish compounds that end in "its" (yatak odası, sığır eti, buzdolabı): add the `base` to `exceptions/turkish.ts`. The build stops at a phrase that ends like one and is not in the table. It cannot see a compound in one word (buzdolabı), and then it writes "buzdolabılar".
+
+A part of a phrase that goes with the person changes by rule: she brushes *her* teeth, *dişlerimi* fırçalıyorum, estamos *sentados*. A new kind of such a phrase needs a new rule and a test, not a form by hand.
 
 Read the forms of each new word in the JSON file once. The rules do not know when they are wrong.
 
@@ -91,7 +103,7 @@ Read the forms of each new word in the JSON file once. The rules do not know whe
 ## The varieties
 
 - English: British first. American words in `also`, American spelling in `var`.
-- Spanish: Spain first. Latin American words in `also` (coche: carro, auto).
+- Spanish: Spain first. Latin American words in `also` (ordenador: computadora), when they mean the same there and nothing else in Spain. A word that means something else in Spain goes in `near` (calcetín: media, coche: carro) or out.
 - German: Germany first. Regional words in `also` (Samstag: Sonnabend).
 - Turkish: the spelling of the Turkish Language Association, with the circumflex (kâğıt). The form without it goes in `var`.
 - Words for people have the masculine form as the lemma and the feminine form in `also` (Lehrer: Lehrerin).
@@ -100,5 +112,5 @@ Read the forms of each new word in the JSON file once. The rules do not know whe
 
 1. Read every entry again as a teacher who does not trust the author. Fix what you find, and say how many you changed.
 2. Run the six commands above.
-3. Read the Zemberek findings one by one. Some are mistakes in the list. Some words are only unknown to the tool. Today these are book.verb, exchange.goods, hug.verb, introduce, patient.person, print, save.money and teenager.
+3. Read the Zemberek findings one by one. Some are mistakes in the list. Some words are only unknown to the tool. Today these are book.verb, brush-teeth, can, exchange.goods, hug.verb, introduce, patient.person, print, save.money and teenager. They are in `scripts/content/zemberek/accepted.ts`, each with its reason.
 4. Read each finding of `dictionary.ts`. When the list is right, add the finding to `scripts/lexicon/exceptions/dictionary.ts`. A word that the dictionary does not have is a finding too, because a form that the rules got wrong (maked) is mostly no word at all.

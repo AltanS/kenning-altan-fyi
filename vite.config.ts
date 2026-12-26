@@ -6,6 +6,8 @@ import tailwindcss from '@tailwindcss/vite';
 import { defineConfig, loadEnv, type Plugin } from 'vite';
 import { z } from 'zod';
 
+import { startChunks } from './scripts/start-chunks.ts';
+
 /**
  * ── THE BUILD STAMP ───────────────────────────────────────────────────────
  *
@@ -136,6 +138,8 @@ function oneLanguagePlugin(): Plugin {
   };
 }
 
+const chunks = startChunks(import.meta.dirname);
+
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
   const hmrPort = env.HMR_PORT ? parseInt(env.HMR_PORT, 10) : 24678;
@@ -153,7 +157,7 @@ export default defineConfig(({ mode }) => {
   const stamp = buildStamp(env.KENNING_BUILD_SHA);
 
   return {
-    plugins: [oneLanguagePlugin(), tailwindcss(), reactRouter(), buildInfoFilePlugin(stamp)],
+    plugins: [oneLanguagePlugin(), tailwindcss(), reactRouter(), chunks.plugin, buildInfoFilePlugin(stamp)],
     define: {
       __KENNING_BUILD__: JSON.stringify(stamp.build),
       // The raw value. `app/lib/ai/gates.ts` reads it, and there everything but "preview" means enforced.
@@ -200,6 +204,9 @@ export default defineConfig(({ mode }) => {
       noExternal: ['lucide-react'],
     },
     environments: {
+      client: {
+        build: { rollupOptions: { output: { codeSplitting: { groups: [...chunks.groups, chunks.rest] } } } },
+      },
       ssr: {
         build: { rollupOptions: { external: [/^@sprqvntrs\//] } },
       },

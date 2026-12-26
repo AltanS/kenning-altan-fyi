@@ -10,8 +10,8 @@
   "rule": {
     "short": {"en": "Both words carry an ending: the owner -in or -nin, the thing -i or -si. Ali'nin arabası, Elif'in evi.", "de": "Beide Wörter tragen eine Endung: Besitzer -in oder -nin, Sache -i oder -si. Ali'nin arabası, Elif'in evi."},
     "body": {
-      "en": "Ali's car is {Ali'nin arabası}. Both words are marked. The owner takes {-in}, {-ın}, {-un} or {-ün}, and the thing takes the ending for his or her that you know from {arabası} and {evi}.\n\nAfter a vowel the owner gets an n in front: {Ayşe}, {Ayşe'nin}. After a consonant there is none: {Zeynep}, {Zeynep'in}. A name has its apostrophe, other words do not: {annemin evi}, my mother's house.\n\nThe owner comes first, then the thing. Other words can stand between them: {Ali'nin yeni arabası}, Ali's new car.\n\nTo ask, use {kimin}, whose: {Bu kimin çantası?}",
-      "de": "Alis Auto heißt {Ali'nin arabası}. Beide Wörter sind markiert. Der Besitzer bekommt {-in}, {-ın}, {-un} oder {-ün}, und die Sache bekommt die Endung für sein oder ihr, die du von {arabası} und {evi} kennst.\n\nNach einem Vokal steht beim Besitzer ein n davor: {Ayşe}, {Ayşe'nin}. Nach einem Konsonanten steht keins: {Zeynep}, {Zeynep'in}. Ein Name hat seinen Apostroph, andere Wörter nicht: {annemin evi}, das Haus meiner Mutter.\n\nZuerst kommt der Besitzer, dann die Sache. Andere Wörter können dazwischenstehen: {Ali'nin yeni arabası}, Alis neues Auto.\n\nFür die Frage nimmst du {kimin}, wessen: {Bu kimin çantası?}"
+      "en": "Ali's car is {Ali'nin arabası}. Both words are marked. The owner takes {-in}, {-ın}, {-un} or {-ün}, and the thing takes the ending for his or her that you know from {arabası} and {evi}.\n\nAfter a vowel an n goes in before the ending of the owner: {Ayşe}, {Ayşe'nin}. After a consonant there is none: {Zeynep}, {Zeynep'in}. A name has its apostrophe, other words do not: {annemin evi}, my mother's house.\n\nThe owner comes first, then the thing. Other words can stand between them: {Ali'nin yeni arabası}, Ali's new car.\n\nTo ask, use {kimin}, whose: {Bu kimin çantası?}",
+      "de": "Alis Auto heißt {Ali'nin arabası}. Beide Wörter bekommen eine Endung. Beim Besitzer ist es {-in}, {-ın}, {-un} oder {-ün}, und bei der Sache ist es die Endung für sein oder ihr, die du von {arabası} und {evi} kennst.\n\nNach einem Vokal steht beim Besitzer ein n davor: {Ayşe}, {Ayşe'nin}. Nach einem Konsonanten steht keins: {Zeynep}, {Zeynep'in}. Nach einem Namen steht ein Apostroph, bei anderen Wörtern nicht: {annemin evi}, das Haus meiner Mutter.\n\nZuerst kommt der Besitzer, dann die Sache. Andere Wörter können dazwischenstehen: {Ali'nin yeni arabası}, Alis neues Auto.\n\nFür die Frage nimmst du {kimin}, wessen: {Bu kimin çantası?}"
     },
     "table": {
       "head": [{"en": "Owner", "de": "Besitzer"}, {"en": "Thing", "de": "Sache"}, {"en": "Together", "de": "Zusammen"}],
@@ -378,5 +378,5 @@
     }
   ],
   "triggers": {"slots": ["gen.sg"], "words": ["kimin"]},
-  "checks": ["schema", "keys", "forms", "vocabulary", "zemberek"]
+  "checks": ["schema", "keys", "forms", "vocabulary", "zemberek", "blind2"]
 }

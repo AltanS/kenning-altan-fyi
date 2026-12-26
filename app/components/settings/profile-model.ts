@@ -1,4 +1,5 @@
 /** The two kinds of profile rows, and what they are before the reader chose anything. */
+import { learnerSetup, type SetupInput } from '#app/components/practice/learner/learner-setup';
 import { LANGS, type ExplainLang, type Lang } from '#app/lib/lang';
 import type { LanguageProfile, PersonProfile, ProfileRow } from '#app/lib/store/ports';
 
@@ -7,15 +8,10 @@ export function personProfile(rows: readonly ProfileRow[], uiLanguage: ExplainLa
   return found ?? { id: 'me', kind: 'person', activeLang: null, explainIn: uiLanguage, lookupsIn: true };
 }
 
-/** The app language, unless it is the language being learned. */
-export function defaultGloss(lang: Lang, uiLanguage: ExplainLang): Lang {
-  if (uiLanguage !== lang) return uiLanguage;
-  return lang === 'en' ? 'de' : 'en';
-}
-
-export function languageProfile(rows: readonly ProfileRow[], lang: Lang, uiLanguage: ExplainLang): LanguageProfile {
-  const found = rows.find((row): row is LanguageProfile & ProfileRow => row.kind === 'language' && row.id === lang);
-  return found ?? { id: lang, kind: 'language', glossLang: defaultGloss(lang, uiLanguage), size: 'normal', source: 'own', startUnit: null };
+/** What the reader set for this language. Before that, the meaning language is the one Practice reads the meanings in. */
+export function languageProfile({ lang, ...rows }: SetupInput & { lang: Lang }): LanguageProfile {
+  const found = rows.profiles.find((row): row is LanguageProfile & ProfileRow => row.kind === 'language' && row.id === lang);
+  return found ?? { id: lang, kind: 'language', glossLang: learnerSetup(rows).glossLangs[lang], size: 'normal', source: 'own', startUnit: null };
 }
 
 export function glossChoices(lang: Lang): Lang[] {

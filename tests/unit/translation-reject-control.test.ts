@@ -24,7 +24,7 @@ import { z } from 'zod';
 import { REJECTION_REASON_KEYS, rejectResolution } from '#app/components/translation-pane';
 import { REJECTION_REASONS } from '#app/lib/translation/rejection';
 import type { TranslationPanel } from '#app/lib/translation/panel.server';
-import type { RejectOutcome, RejectRerun } from '#app/routes/api.translation.$headwordId.reject';
+import type { RejectOutcome, RejectRerun } from '#app/components/translation-pane';
 import enCommon from '#app/locales/en/common.json';
 
 /** The panel a bought re-run hands back, which is what moves the pane. */

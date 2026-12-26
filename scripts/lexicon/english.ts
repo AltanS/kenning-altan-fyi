@@ -37,14 +37,14 @@ function regularPast(verb: string): string {
   return CONSONANT_Y.test(verb) ? verb.slice(0, -1) + 'ied' : doubled(verb) + 'ed';
 }
 
-/** In a phrase (get up, look at) only the first word changes. */
+/** In a phrase (get up, look at) the first word changes, and "your" goes with the person: she brushes her teeth. */
 export function englishVerb(lemma: string): Forms {
   const { word, after } = firstWord(lemma);
   const irregular = EN_VERBS.get(lemma) ?? EN_VERBS.get(word);
   const regular = regularPast(word);
   const show = (form: string): string => ink(word, form) + after;
   return {
-    'pres.she': show(irregular?.she ?? thirdPerson(word)),
+    'pres.she': ink(word, irregular?.she ?? thirdPerson(word)) + after.replace(/ your\b/u, ' her'),
     ing: show(irregular?.ing ?? ingForm(word)),
     past: show(irregular?.past ?? regular),
     part: show(irregular?.part ?? regular),

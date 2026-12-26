@@ -6,7 +6,7 @@ import { ThumbsDown, ThumbsUp } from 'lucide-react';
 import { Link } from '#app/components/link';
 import { Button } from '#app/components/ui/button';
 import { applyVote, submittedVote, type VoteChoice, type VoteTallyView } from '#app/lib/votes/optimistic';
-import type { VoteOutcome } from '#app/routes/api.enrichment-vote';
+import type { VoteValue } from '#app/models/votes.server';
 
 /**
  * The two vote controls under ONE cached enrichment.
@@ -30,6 +30,12 @@ import type { VoteOutcome } from '#app/routes/api.enrichment-vote';
  *   is deliberately silent: it cannot be produced by these buttons, and copy
  *   invented for it would be one untranslated sentence in a translated page.
  */
+
+/** What these buttons read from `/api/enrichment-vote`. The route answers `invalid` with a 410 now. */
+export type VoteOutcome =
+  | { state: 'unauthenticated'; messageKey: string }
+  | { state: 'invalid' }
+  | { state: 'recorded' | 'improving' | 'flagged' | 'budget'; myVote: VoteValue; up: number; down: number };
 
 export interface EnrichmentVotesProps {
   enrichmentId: string;

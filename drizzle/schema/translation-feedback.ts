@@ -119,9 +119,8 @@ export type SelectTranslationRejection = InferSelectModel<typeof translationReje
 // carry the new code.
 //
 // APPENDED, NOT UPSERTED. One row per accepted rejection, so the table is a
-// tally. The fact table's primary key is what stops one reader appending twice;
-// see `recordRejection` in `app/models/translation-rejections.server.ts`, which
-// writes the signal ONLY when the fact row was genuinely new.
+// tally. The fact table's primary key stopped one reader from appending twice.
+// Nothing writes either table any more: the reject route has ended.
 // =============================================================================
 
 /** `'missing', 'wrong', 'register', 'other'`, as SQL, from the one tuple that declares them. */

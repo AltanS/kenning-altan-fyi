@@ -9,8 +9,8 @@
   "requires": ["en.a1.01", "en.a1.03"],
   "rule": {
     "short": {
-      "en": "Questions and \"not\" need do or does. The verb after it stays plain: Does she work?",
-      "de": "Fragen und Verneinung brauchen do oder does. Das Verb danach bleibt in der Grundform: Does she work?"
+      "en": "Most verbs need do or does for a question and for \"not\". The verb after it stays plain: Does she work?",
+      "de": "Frage und Verneinung brauchen meist do oder does. Das Verb danach bleibt in der Grundform: Does she work?"
     },
     "body": {
       "en": "Most English verbs cannot make a question alone. They need a helper: {do}. It goes before the person: {Do you work here?}\n\nWith he, she and it the helper is {does}: {Does she work here?} The helper has the ending now, so the verb after it stays plain.\n\nTo say no, put {don't} or {doesn't} before the verb: {I don't know.} {He doesn't smoke.}\n\nA question word goes in front of everything: {Where do you live?}\n\nThe verb {be} needs no helper: {Are you tired?} {I'm not tired.}\n\nA short answer uses the helper again: {Yes, I do.} {No, she doesn't.}",
@@ -86,16 +86,16 @@
     ],
     "contrast": {
       "de": {
-        "en": "German turns the verb around: \"Wohnst du hier?\" English keeps person and verb in order and puts do or does in front.",
-        "de": "Im Deutschen drehst du das Verb um: \"Wohnst du hier?\" Im Englischen bleibt die Folge Person, Verb, und do oder does steht davor."
+        "en": "In German the person and the verb change places: \"Wohnst du hier?\" English keeps person and verb in order and puts do or does in front.",
+        "de": "Im Deutschen tauschen Person und Verb den Platz: \"Wohnst du hier?\" Im Englischen bleibt die Reihenfolge Person, Verb, und do oder does steht davor."
       },
       "es": {
         "en": "Spanish asks with the voice alone and says no with one word: \"¿Trabajas aquí? No trabajo aquí.\" English needs do or does both times.",
-        "de": "Im Spanischen reicht für die Frage die Stimme und für die Verneinung ein Wort: \"¿Trabajas aquí? No trabajo aquí.\" Im Englischen steht beide Male do oder does."
+        "de": "Im Spanischen reicht für die Frage der Tonfall und für die Verneinung ein Wort: \"¿Trabajas aquí? No trabajo aquí.\" Im Englischen steht beide Male do oder does."
       },
       "tr": {
-        "en": "Turkish puts the question word \"mu\" and the negative \"-ma-\" at the verb or after it. In English the signal comes before the verb: do, does, don't, doesn't.",
-        "de": "Im Türkischen stehen das Fragewort \"mu\" und die Verneinung \"-ma-\" am Verb oder dahinter. Im Englischen steht das Zeichen vor dem Verb: do, does, don't, doesn't."
+        "en": "Turkish puts \"mu\" for the question and \"-ma-\" for the negative at the verb or after it. In English a helper comes before the verb: do, does, don't, doesn't.",
+        "de": "Im Türkischen stehen \"mu\" für die Frage und \"-ma-\" für die Verneinung am Verb oder dahinter. Im Englischen steht dafür ein Hilfsverb vor dem Verb: do, does, don't, doesn't."
       }
     }
   },
@@ -405,5 +405,5 @@
       ]
     }
   ],
-  "checks": ["schema", "keys", "languagetool"]
+  "checks": ["schema", "keys", "languagetool", "blind2"]
 }

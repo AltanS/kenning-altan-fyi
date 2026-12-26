@@ -8,7 +8,6 @@
  *     searched, so a ten-minute quiz spends two of its ten cards on one word.
  *   - A deck longer than `QUIZ_DECK_TARGET_COUNT`, or one that drops below it
  *     for no reason when enough material exists.
- *   - `needsScaffold` reading the wrong side of its own threshold.
  */
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
@@ -16,9 +15,7 @@ import assert from 'node:assert/strict';
 import type { ReviewCard } from '#app/lib/review/session';
 import {
   assembleQuizDeck,
-  needsScaffold,
   QUIZ_DECK_TARGET_COUNT,
-  QUIZ_MIN_ORGANIC_BEFORE_SCAFFOLD,
   type QuizDeckSources,
 } from '#app/lib/quiz/build-deck';
 
@@ -72,14 +69,5 @@ describe('assembleQuizDeck', () => {
   it('offers every card when there are fewer than the target, rather than padding', () => {
     const deck = assembleQuizDeck(sources({ favorites: [card('one', 'bir')] }));
     assert.equal(deck.length, 1);
-  });
-});
-
-describe('needsScaffold', () => {
-  it('is true below the threshold and false at or above it', () => {
-    assert.equal(needsScaffold(0), true);
-    assert.equal(needsScaffold(QUIZ_MIN_ORGANIC_BEFORE_SCAFFOLD - 1), true);
-    assert.equal(needsScaffold(QUIZ_MIN_ORGANIC_BEFORE_SCAFFOLD), false);
-    assert.equal(needsScaffold(QUIZ_MIN_ORGANIC_BEFORE_SCAFFOLD + 10), false);
   });
 });

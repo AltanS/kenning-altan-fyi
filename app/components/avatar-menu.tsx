@@ -27,6 +27,7 @@
  * server has answered, and offline, the signed-in hint says which door to show,
  * and the line for the address is left out.
  */
+import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSubmit } from 'react-router';
 import { LogIn, LogOut, Settings, User } from 'lucide-react';
@@ -45,8 +46,7 @@ import {
 import { BUILD, formatBuildLabel } from '#app/lib/build-info';
 import { cn } from '#app/lib/utils';
 
-import { Avatar, AvatarFallback } from './ui/avatar';
-import { Button } from './ui/button';
+import { AvatarButton } from './avatar-button';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -81,7 +81,7 @@ export function resolveAvatarMenuDoor({ isSignedIn }: { isSignedIn: boolean }): 
 }
 
 /** Shared classes for the two plain destination rows, so they cannot drift apart. */
-const MENU_ROW = 'cursor-pointer py-2';
+const MENU_ROW = 'min-h-11 cursor-pointer py-2';
 
 /** Shared classes for one cell of a segmented strip, theme or language. */
 const SEGMENT_CELL = cn(
@@ -89,7 +89,7 @@ const SEGMENT_CELL = cn(
   // segmented cell says "selected" with the whole filled cell instead, so the
   // dot, and the `pl-8` reserved for it, both go away.
   '[&>span:first-child]:hidden',
-  'min-w-0 cursor-pointer justify-center rounded-md px-2 py-2 text-[11px] font-medium',
+  'min-h-11 min-w-0 cursor-pointer justify-center rounded-md px-2 py-2 text-[11px] font-medium',
   'text-muted-foreground data-[state=checked]:bg-background data-[state=checked]:text-foreground',
   'data-[state=checked]:shadow-sm data-[state=checked]:ring-1 data-[state=checked]:ring-brand-ink/20',
 );
@@ -253,31 +253,31 @@ function LanguageRow() {
   );
 }
 
-export function AvatarMenu() {
+export interface AvatarMenuProps {
+  /** The button was tapped before this menu was there. */
+  defaultOpen: boolean;
+  /** The keyboard stood on the button that this one replaces. */
+  takesFocus: boolean;
+}
+
+export function AvatarMenu({ defaultOpen, takesFocus }: AvatarMenuProps) {
   const { t } = useTranslation();
   const me = useMe();
   const isSignedIn = useEffectiveUserId() !== null;
   const email = me.status === 'known' ? (me.user?.email ?? null) : null;
   const door = resolveAvatarMenuDoor({ isSignedIn });
+  const button = useRef<HTMLButtonElement>(null);
+
+  // An open menu takes the keyboard itself.
+  const isFocusOwed = takesFocus && !defaultOpen;
+  useEffect(() => {
+    if (isFocusOwed) button.current?.focus();
+  }, [isFocusOwed]);
 
   return (
-    <DropdownMenu>
+    <DropdownMenu defaultOpen={defaultOpen}>
       <DropdownMenuTrigger asChild>
-        {/* Below `sm` the trigger is the circle alone, so the `aria-label`
-            carries the meaning whether or not the word beside it is drawn. The
-            label is never the address: an address is a long, variable string
-            and it is the thing that made the old header overflow. `pr-2 -mr-2`
-            cancels the ghost button's right padding, so this control sits the
-            same distance from the header's right edge as the drawer trigger
-            sits from the left. */}
-        <Button variant="ghost" className="-mr-2 flex items-center gap-2 pr-2" aria-label={t('account.menuLabel')}>
-          <Avatar className="h-7 w-7">
-            <AvatarFallback className="text-sm">
-              <User className="h-4 w-4" aria-hidden="true" />
-            </AvatarFallback>
-          </Avatar>
-          <span className="hidden text-sm sm:inline">{t('nav.account')}</span>
-        </Button>
+        <AvatarButton ref={button} />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-64">
         {/* Signed in with no answer from the server yet: there is no address to show, and "signed out" would be wrong. */}

@@ -1,27 +1,28 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { Trash2 } from 'lucide-react';
+import { useId, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { Link } from '#app/components/link';
-import { AnswerLayers } from '#app/components/page/answer-layers';
+import { runUndoable } from '#app/components/notebook/undo-toast';
+import { deleteEntry } from '#app/components/page/delete-entry';
 import { EntryNote } from '#app/components/page/entry-note';
-import { CopyButton, ListenButton } from '#app/components/page/icon-button';
-import { StarButton } from '#app/components/page/star-button';
+import { CopyButton, IconButton, ListenButton } from '#app/components/page/icon-button';
+import { OpenWord } from '#app/components/page/open-word';
 import { StudyLine } from '#app/components/page/study-line';
 import { useEscape } from '#app/components/page/use-escape';
-import type { WordAnswer } from '#app/lib/dictionary/contracts';
 import type { Lang } from '#app/lib/lang';
 import { dayText } from '#app/lib/page/days';
 import { answerOf, isWordEntry } from '#app/lib/page/entry-text';
 import { entryAddress } from '#app/lib/page/fragment';
-import { headOf, layerOf, learnerWord, type LearnerWord } from '#app/lib/page/learner-word';
 import { studiedSide } from '#app/lib/page/pair';
-import { usePageServices } from '#app/lib/page/services';
-import { reportError } from '#app/lib/report-error';
 import type { EntryRow as Entry } from '#app/lib/store/ports';
+import { useStore } from '#app/lib/store/use-live';
 import { cn } from '#app/lib/utils';
 
 export interface EntryRowProps {
   entry: Entry;
+  /** The reader's own line on it. */
+  note: string | null;
   /** The newest other day of the same lookup. */
   otherDay: string | null;
   today: string;
@@ -43,52 +44,6 @@ function FullEntryLink({ entry }: { entry: Entry }) {
   );
 }
 
-interface FoundWord {
-  answer: WordAnswer;
-  word: LearnerWord | null;
-}
-
-/** Looking at an old entry again is reading, not a lookup, so it writes nothing. */
-function useFoundWord({ query, from, to }: Entry, studied: Lang, round: number): FoundWord | null {
-  const { lookUp, lexicon } = usePageServices();
-  const [found, setFound] = useState<FoundWord | null>(null);
-  useEffect(() => {
-    let isOpen = true;
-    const read = async (): Promise<void> => {
-      const [answer, list] = await Promise.all([lookUp({ surface: query, lang: from, into: to }), lexicon()]);
-      if (isOpen) setFound({ answer, word: learnerWord({ answer, studied, conceptId: null, lexicon: list }) });
-    };
-    read().catch((cause: Error) => reportError(cause, { operation: 'open-entry' }));
-    return () => {
-      isOpen = false;
-    };
-  }, [lookUp, lexicon, query, from, to, studied, round]);
-  return found;
-}
-
-function OpenWord({ entry, studied }: { entry: Entry; studied: Lang }) {
-  const { t } = useTranslation('word');
-  const [round, setRound] = useState(0);
-  const found = useFoundWord(entry, studied, round);
-  const head = found === null ? null : layerOf(found.answer, 'list');
-  return (
-    <div className="mt-1 rounded-lg bg-muted p-4 dark:**:border-foreground/20" aria-busy={found === null}>
-      <div className="-mt-1.5 -mr-2 flex items-start gap-1">
-        <p className="min-w-0 flex-1 pt-1.5">
-          <b lang={entry.from} className="mr-2 font-mono text-xl font-semibold tracking-tight wrap-anywhere">
-            {head === null ? entry.query : headOf(head)}
-          </b>
-          {head !== null && <span className="text-sm text-muted-foreground">{t(`pos.${head.pos}`)}</span>}
-        </p>
-        {found?.word && <StarButton word={found.word} entryId={entry.id} context={null} />}
-        <ListenButton text={entry.query} lang={entry.from} />
-      </div>
-      {found === null && <p className="mt-2 text-sm text-muted-foreground">{t('lookingUp')}</p>}
-      {found !== null && <AnswerLayers answer={found.answer} onArrived={() => setRound(round + 1)} />}
-    </div>
-  );
-}
-
 function OpenSentence({ entry, studied }: { entry: Entry; studied: Lang }) {
   const { query, from, to, id } = entry;
   const answer = answerOf(entry);
@@ -98,7 +53,7 @@ function OpenSentence({ entry, studied }: { entry: Entry; studied: Lang }) {
       { text: answer, lang: to, gloss: query, into: from }
     : { text: query, lang: from, gloss: answer, into: to };
   const other = line.gloss !== null && (
-    <p lang={line.into} className="text-[1.0625rem] wrap-anywhere">
+    <p lang={line.into} className="text-[1.0625rem] whitespace-pre-line wrap-anywhere">
       {line.gloss}
     </p>
   );
@@ -111,8 +66,34 @@ function OpenSentence({ entry, studied }: { entry: Entry; studied: Lang }) {
   );
 }
 
+/** The keyboard goes to a neighbour, because the row it stands on is about to go. */
+function focusNeighbour(row: HTMLElement | null): void {
+  const neighbour = [row?.nextElementSibling, row?.previousElementSibling].find((element) =>
+    element?.matches('article'),
+  );
+  neighbour?.querySelector('button')?.focus();
+}
+
+function DeleteEntryButton({ entry, hasNote, onDelete }: { entry: Entry; hasNote: boolean; onDelete: () => void }) {
+  const { t } = useTranslation(['translate', 'notebook']);
+  const store = useStore();
+  const remove = (): void => {
+    onDelete();
+    void runUndoable(() => deleteEntry(store, entry.id), {
+      done: t(hasNote ? 'entryAndNoteDeleted' : 'entryDeleted'),
+      undoLabel: t('notebook:undo'),
+      failed: t('notebook:writeFailed'),
+    });
+  };
+  return (
+    <IconButton aria-label={t('deleteEntry')} className="ml-auto" onClick={remove}>
+      <Trash2 className="size-4.5" aria-hidden="true" />
+    </IconButton>
+  );
+}
+
 /** One line of the page. Closed it is quiet, opened in place its words can be tapped again. */
-export function EntryRow({ entry, otherDay, today, ui, active, isCovered = false, onReveal }: EntryRowProps) {
+export function EntryRow({ entry, note, otherDay, today, ui, active, isCovered = false, onReveal }: EntryRowProps) {
   const { t, i18n } = useTranslation(['translate', 'notebook']);
   const [isOpen, setIsOpen] = useState(false);
   const row = useRef<HTMLElement>(null);
@@ -145,7 +126,10 @@ export function EntryRow({ entry, otherDay, today, ui, active, isCovered = false
       >
         <span
           lang={entry.from}
-          className={cn('line-clamp-3 min-w-0 font-medium wrap-anywhere', isOpen && 'invisible h-0')}
+          className={cn(
+            'line-clamp-3 min-w-0 font-medium whitespace-pre-line wrap-anywhere',
+            isOpen && 'invisible h-0',
+          )}
         >
           {entry.query}
         </span>
@@ -155,9 +139,15 @@ export function EntryRow({ entry, otherDay, today, ui, active, isCovered = false
         {!isOpen && !isAnswerCovered && answer !== null && (
           <span
             lang={entry.to}
-            className="col-span-2 line-clamp-3 min-w-0 text-[0.9375rem] text-muted-foreground wrap-anywhere"
+            className="col-span-2 line-clamp-3 min-w-0 text-[0.9375rem] whitespace-pre-line text-muted-foreground wrap-anywhere"
           >
             {answer}
+          </span>
+        )}
+        {/* A note often holds the meaning, so it is covered with it. */}
+        {!isOpen && !isAnswerCovered && note !== null && (
+          <span className="col-span-2 mt-0.5 line-clamp-2 min-w-0 text-sm whitespace-pre-line wrap-anywhere">
+            <span className="text-muted-foreground">{t('yourNote')}:</span> {note}
           </span>
         )}
       </button>
@@ -174,7 +164,14 @@ export function EntryRow({ entry, otherDay, today, ui, active, isCovered = false
       {isOpen && (
         <div id={bodyId} className="pb-3">
           {isWord ?
-            <OpenWord entry={entry} studied={studied} />
+            <OpenWord
+              surface={entry.query}
+              lang={entry.from}
+              into={entry.to}
+              studied={studied}
+              entryId={entry.id}
+              isLookup={false}
+            />
           : <OpenSentence entry={entry} studied={studied} />}
           {otherDay !== null && (
             <p className="mt-1 text-xs text-muted-foreground">
@@ -183,18 +180,29 @@ export function EntryRow({ entry, otherDay, today, ui, active, isCovered = false
           )}
           <EntryNote
             entryId={entry.id}
-            before={
-              <>
-                {!isWord && (
-                  <ListenButton
-                    text={studied === entry.to ? (answer ?? entry.query) : entry.query}
-                    lang={studied === entry.to && answer !== null ? entry.to : entry.from}
+            actions={{
+              before: (
+                <>
+                  {!isWord && (
+                    <ListenButton
+                      text={studied === entry.to ? (answer ?? entry.query) : entry.query}
+                      lang={studied === entry.to && answer !== null ? entry.to : entry.from}
+                    />
+                  )}
+                  {answer !== null && <CopyButton text={answer} />}
+                </>
+              ),
+              after: (
+                <>
+                  <FullEntryLink entry={entry} />
+                  <DeleteEntryButton
+                    entry={entry}
+                    hasNote={note !== null}
+                    onDelete={() => focusNeighbour(row.current)}
                   />
-                )}
-                {answer !== null && <CopyButton text={answer} />}
-              </>
-            }
-            after={<FullEntryLink entry={entry} />}
+                </>
+              ),
+            }}
           />
         </div>
       )}

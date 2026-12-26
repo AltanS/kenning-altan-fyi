@@ -31,7 +31,7 @@
     },
     {
       "id": "ask",
-      "say": {"en": "Ask Lena a question about herself.", "de": "Stell Lena eine Frage über sie."},
+      "say": {"en": "Ask Lena a question about herself.", "de": "Stell Lena eine Frage, um sie kennenzulernen."},
       "phrases": ["wo arbeitest du", "was machst du", "wo wohnst du", "woher kommst du", "und du"],
       "model": "Wo arbeitest du?",
       "gloss": {"en": "Where do you work?", "es": "¿Dónde trabajas?", "tr": "Nerede çalışıyorsun?"}

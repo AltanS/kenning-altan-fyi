@@ -1,4 +1,15 @@
 [
+  {"item":"tr.a1.07.01","answer":"geliyorsun","reason":"Wrong: a yes or no question needs musun. It is a wrong option of the item."},
+  {"item":"tr.a1.07.02","answer":"yaşıyorsun","reason":"Right Turkish with another verb, but this is a choose item and it is not one of the options."},
+  {"item":"tr.a1.07.04","answer":"yorgun","reason":"Wrong: the question needs musun after it. It is not one of the options either."},
+  {"item":"tr.a1.07.05","answer":"öğretmen mi","reason":"The solver repeated öğretmen, which stands before the gap. Its answer holds the right option, mi."},
+  {"item":"tr.a1.07.07","answer":"konuşuyor musun","reason":"Right Turkish with another verb. The cue is bilmek and the app prints bil in the gap, so the learner cannot give it."},
+  {"item":"tr.a1.07.11","answer":"mı","reason":"Wrong vowel, the question word follows the last vowel of the word before it, and the person ending -siniz is missing."},
+  {"item":"tr.a1.07.12","answer":"mı","reason":"Wrong vowel: the question word follows the last vowel of the word before it."},
+  {"item":"tr.a1.07.13","answer":"mı","reason":"Wrong vowel, the question word follows the last vowel of the word before it, and the person ending -sun is missing."},
+  {"item":"tr.a1.07.16","answer":"mi","reason":"Wrong vowel: the question word follows the last vowel of the word before it."},
   {"item":"tr.a1.07.28","answer":"Gelir misin?","reason":"Another tense. The learner sees the name of the tense beside the word, the solver saw only the slot id."},
+  {"item":"tr.a1.07.28","answer":"geliyorsun","reason":"Wrong: this is the statement. The slot asks for the question, geliyor musun. The item names this error."},
+  {"item":"tr.a1.07.29","answer":"yorgunsunuz","reason":"Wrong: this is the statement. The slot asks for the question, yorgun musunuz. The item names this error."},
   {"item":"tr.a1.07.30","answer":"Çalışır mı?","reason":"Another tense. The learner sees the name of the tense beside the word, the solver saw only the slot id."}
 ]

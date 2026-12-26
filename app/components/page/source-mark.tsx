@@ -35,3 +35,17 @@ export function SourceMark({ source, isPhrase = false }: { source: Source; isPhr
     </span>
   );
 }
+
+/**
+ * The mark of what Kenning brings itself, with a plain word about who made it. An AI wrote the word list and the
+ * phrasebook, and no person has checked them. So this says it openly, wherever such an answer stands.
+ */
+export function OwnSource({ isPhrase, className }: { isPhrase?: boolean; className?: string }) {
+  const { t } = useTranslation('word');
+  return (
+    <div className={cn('flex flex-wrap items-center gap-x-3 gap-y-1', className)}>
+      <SourceMark source="list" isPhrase={isPhrase} />
+      <span className="text-xs text-muted-foreground">{t('sourceOwnHint')}</span>
+    </div>
+  );
+}

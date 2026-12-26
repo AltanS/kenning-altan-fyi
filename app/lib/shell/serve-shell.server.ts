@@ -1,5 +1,6 @@
 /**
- * Express answers every app path with the one document that the build wrote.
+ * Express answers every app path with the one document that the build wrote, and
+ * serves the scripts it names.
  *
  * READ ONCE, AT THE START. A build is a folder that never changes while a server
  * runs. A server without it, or with a document that is not the one the build
@@ -9,10 +10,10 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import type { RequestHandler } from 'express';
+import express, { type RequestHandler } from 'express';
 
 import { isAppPath } from './contract';
-import { POLICY_HEADER, shellPolicy } from './policy';
+import { POLICY_HEADER, shellPolicy, WORKER_POLICY } from './policy';
 import { shellFileSchema } from './shell-file';
 
 export interface BuiltShell {
@@ -45,6 +46,23 @@ export function serveShell({ html, policy, etag }: BuiltShell): RequestHandler {
     res.setHeader('Cache-Control', 'no-cache');
     res.setHeader('ETag', etag);
     res.setHeader(POLICY_HEADER, policy);
+    // An old link can still hold typed text, `/?q=Haus`. The first request has to carry it, the ones after it do not.
+    res.setHeader('Referrer-Policy', 'strict-origin');
     res.type('html').send(html);
   };
+}
+
+/**
+ * The scripts, styles and pictures of a build. Each name holds a hash of its
+ * content, so a browser never has to ask again.
+ */
+export function serveAssets(buildDirectory: string): RequestHandler {
+  return express.static(join(buildDirectory, 'client/assets'), {
+    immutable: true,
+    maxAge: '1y',
+    // Some of the scripts are workers, and a worker takes its policy from its own file.
+    setHeaders: (res) => {
+      res.setHeader(POLICY_HEADER, WORKER_POLICY);
+    },
+  });
 }

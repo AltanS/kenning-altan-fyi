@@ -6,18 +6,20 @@ export interface LineToken {
   /** Empty for a token that is only a mark, such as a dash between two words. */
   word: string;
   after: string;
+  /** Line breaks of the text right before this token: 1 starts a new line, 2 leaves one empty. */
+  breaks: number;
 }
 
 const EDGES = /^([^\p{L}\p{N}]*)(.*?)([^\p{L}\p{N}]*)$/su;
 
 export function lineTokens(sentence: string): LineToken[] {
-  return sentence
-    .normalize('NFC')
-    .split(/\s+/u)
-    .filter((token) => token !== '')
-    .map((token, position) => {
+  // With a capturing group, `split` gives token, space, token, space: the space before a token stands before it.
+  const parts = sentence.normalize('NFC').trim().split(/(\s+)/u);
+  return parts
+    .flatMap((part, at) => (at % 2 === 0 && part !== '' ? [{ token: part, space: parts[at - 1] ?? '' }] : []))
+    .map(({ token, space }, position) => {
       const [, before = '', word = '', after = ''] = EDGES.exec(token) ?? [];
-      return { key: `${position} ${token}`, before, word, after };
+      return { key: `${position} ${token}`, before, word, after, breaks: space.split('\n').length - 1 };
     });
 }
 

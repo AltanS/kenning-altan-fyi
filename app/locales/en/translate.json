@@ -53,5 +53,8 @@
   "betterFailed": "That did not work. The translation above stays.",
   "betterOffline": "There is no network now. The translation above stays.",
   "forFriend": "To a friend or a child",
-  "forStranger": "To a stranger, politely"
+  "forStranger": "To a stranger, politely",
+  "deleteEntry": "Delete this entry",
+  "entryDeleted": "Entry deleted.",
+  "entryAndNoteDeleted": "Entry and note deleted."
 }

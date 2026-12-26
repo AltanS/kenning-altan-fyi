@@ -3,32 +3,25 @@ import { useLocation, useMatches, useNavigation } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { ArrowLeft, Menu } from 'lucide-react';
 import { Link } from '#app/components/link';
-import { AvatarMenu } from '#app/components/avatar-menu';
+import { AvatarMenuLater } from '#app/components/avatar-menu-later';
+import { late } from '#app/components/late';
 import { APP_NAME } from '#app/lib/app-name';
 import { KenningMark } from '#app/components/kenning-mark';
 import { routeTitle } from '#app/lib/route-title';
 import { hasTabBar } from '#app/lib/shell/contract';
 import { cn } from '#app/lib/utils';
-import { useEffectiveUserId } from '#app/hooks/use-effective-user-id';
-import { useInstallPrompt } from '#app/hooks/use-install-prompt';
-import {
-  activeNavigationHref,
-  AppSidebar,
-  installNavigationAction,
-  navigationItems,
-  primaryNavigationItems,
-  useIsSuperadmin,
-  visibleEarlierNavigationItems,
-  visibleFooterNavigationItems,
-  type NavigationItem,
-} from './app-sidebar';
+import { activeNavigationHref, AppSidebar, navigationItems } from './app-sidebar';
 import { BottomNav } from './bottom-nav';
-import { SyncPausedRibbon } from './sync-paused-ribbon';
 import { UpdateRibbon } from './update-ribbon';
 import { Button } from './ui/button';
 import { Separator } from './ui/separator';
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from './ui/sheet';
 import { SidebarInset, SidebarProvider, SidebarTrigger } from './ui/sidebar';
+
+// Nobody has opened the drawer yet when the first text appears, and most readers never see one of the notices.
+const NavDrawerSheet = late(async () => (await import('./nav-drawer-sheet')).NavDrawerSheet);
+const SyncPausedRibbon = late(async () => (await import('./sync-paused-ribbon')).SyncPausedRibbon);
+const OldWordsNotice = late(async () => (await import('./old-words-notice')).OldWordsNotice);
+const LeftOverNotice = late(async () => (await import('./left-over-notice')).LeftOverNotice);
 
 /**
  * A thin navigation indicator across the top of the chrome, shown only while a
@@ -43,70 +36,6 @@ function ProgressBar() {
     <div className="fixed inset-x-0 top-0 z-50 h-0.5 overflow-hidden" aria-hidden="true">
       <div className="h-full w-1/3 animate-loading-bar bg-primary" />
     </div>
-  );
-}
-
-/** One drawer row's classes. Active rows carry the brand the same way the sidebar's do. */
-function drawerItemClasses(isActive: boolean): string {
-  return cn(
-    'flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm font-medium transition-colors',
-    isActive ? 'bg-primary/10 text-brand-ink' : 'text-foreground hover:bg-muted',
-  );
-}
-
-/** One drawer destination, the drawer's counterpart to the sidebar's row. */
-function DrawerRow({
-  item,
-  isActive,
-  onNavigate,
-}: {
-  item: NavigationItem;
-  isActive: boolean;
-  onNavigate: () => void;
-}) {
-  const { t } = useTranslation();
-
-  return (
-    <Link
-      to={item.to}
-      onClick={onNavigate}
-      aria-current={isActive ? 'page' : undefined}
-      className={drawerItemClasses(isActive)}
-    >
-      <item.icon className="h-4 w-4" aria-hidden="true" />
-      <span>{t(item.labelKey)}</span>
-    </Link>
-  );
-}
-
-/**
- * The install row in the drawer, the mobile counterpart of the sidebar's.
- *
- * It shares `useInstallPrompt` with the sidebar row and the settings card, and
- * like them it is absent, never disabled, until the browser has actually
- * offered an install. A button is used rather than a link because there is no
- * destination: the browser's own dialog opens over the current screen.
- *
- * @param onNavigate - closes the drawer, as with every other row in it.
- */
-function InstallDrawerRow({ onNavigate }: { onNavigate: () => void }) {
-  const { t } = useTranslation();
-  const offer = useInstallPrompt();
-
-  if (offer.kind !== 'ready') return null;
-
-  return (
-    <button
-      type="button"
-      onClick={() => {
-        onNavigate();
-        offer.install();
-      }}
-      className={cn(drawerItemClasses(false), 'w-full border-0 bg-transparent text-left')}
-    >
-      <installNavigationAction.icon className="h-4 w-4" aria-hidden="true" />
-      <span>{t(installNavigationAction.labelKey)}</span>
-    </button>
   );
 }
 
@@ -125,85 +54,43 @@ function InstallDrawerRow({ onNavigate }: { onNavigate: () => void }) {
  * mark alone gave no hint that it opens anything, so the icon sits beside it.
  * The button keeps its accessible name, `nav.openMenu`: both drawings stay
  * `aria-hidden`, so what a screen reader hears is still what the control does.
+ *
+ * THE BUTTON IS HERE AND THE SHEET COMES AFTER THE FIRST TEXT. A tap that is
+ * faster than the sheet opens it when it is there.
  */
 function NavDrawer() {
   const { t } = useTranslation();
-  const location = useLocation();
   const [isOpen, setIsOpen] = React.useState(false);
-  const close = (): void => setIsOpen(false);
-  const activeHref = activeNavigationHref(location.pathname);
-  // Same source and same convenience-not-a-gate reasoning as `AppSidebar`.
-  const footerItems = visibleFooterNavigationItems(useIsSuperadmin());
-  // The effective id, so a reader who is still signed in keeps the drawer rows
-  // while offline. See `useEffectiveUserId`.
-  const earlierItems = visibleEarlierNavigationItems(useEffectiveUserId() !== null);
+  const button = React.useRef<HTMLButtonElement>(null);
 
   return (
-    <Sheet open={isOpen} onOpenChange={setIsOpen}>
-      <SheetTrigger asChild>
-        <Button variant="ghost" className="h-11 min-w-11 shrink-0 gap-1.5 px-2 md:hidden" aria-label={t('nav.openMenu')}>
-          {/* THE `aria-hidden` SITS ON A WRAPPER, because `KenningMark` takes a
-              class list and nothing else, and it names itself with an
-              `aria-label` and a `<title>`. Hidden here, the button's own
-              `nav.openMenu` is the single name a screen reader reads; left
-              visible, the mark offers the product's name from inside a control
-              that opens a menu. */}
-          <span aria-hidden="true" className="contents">
-            <KenningMark className="size-7" />
-          </span>
-          {/* THE MENU ICON IS WHAT SAYS "THIS OPENS A MENU". The mark alone read
-              as a logo, so nobody tried tapping it. Hidden from assistive tech
-              for the same reason as the mark: the button's own label is the
-              name. */}
-          <Menu className="size-5" aria-hidden="true" />
-        </Button>
-      </SheetTrigger>
-      <SheetContent side="left" className="w-72 gap-0 p-0 md:hidden">
-        <SheetHeader className="border-b">
-          <SheetTitle className="font-display text-lg">{APP_NAME}</SheetTitle>
-          <SheetDescription className="sr-only">{t('nav.drawerDescription')}</SheetDescription>
-        </SheetHeader>
-        <nav className="flex flex-col gap-1 p-2">
-          {primaryNavigationItems.map((item) => (
-            <DrawerRow key={item.to} item={item} isActive={activeHref === item.to} onNavigate={close} />
-          ))}
-          {/* The same two rules the sidebar draws: the earlier screens under
-              the three places, and the things you set once under both. */}
-          <Separator className="my-2" />
-          {earlierItems.map((item) => (
-            <DrawerRow key={item.to} item={item} isActive={activeHref === item.to} onNavigate={close} />
-          ))}
-          <Separator className="my-2" />
-          {footerItems.map((item) => (
-            <DrawerRow key={item.to} item={item} isActive={activeHref === item.to} onNavigate={close} />
-          ))}
-          <InstallDrawerRow onNavigate={close} />
-        </nav>
-      </SheetContent>
-    </Sheet>
-  );
-}
-
-/**
- * The chrome with nothing in it, which is what the static app document shows
- * until the screen is there.
- *
- * NO WORD AND NO CONTROL. The same bytes go out for every address, language and
- * reader, so anything readable here would be wrong for somebody. The boxes have
- * the sizes of the real ones, so nothing moves when they arrive.
- */
-export function AppFrame() {
-  return (
-    <div className="flex min-h-svh w-full" aria-hidden="true">
-      <div className="hidden w-64 shrink-0 border-r bg-sidebar md:block">
-        <div className="min-h-16 border-b border-brand-ink/20" />
-      </div>
-      <div className="flex min-w-0 flex-1 flex-col bg-background">
-        <div className="flex min-h-14 shrink-0 items-center border-b border-brand-ink/20 bg-card px-6 md:min-h-16">
-          <KenningMark className="size-7 md:hidden" />
-        </div>
-      </div>
-    </div>
+    <>
+      <Button
+        ref={button}
+        variant="ghost"
+        className="h-11 min-w-11 shrink-0 gap-1.5 px-2 md:hidden"
+        aria-label={t('nav.openMenu')}
+        aria-haspopup="dialog"
+        aria-expanded={isOpen}
+        onClick={() => setIsOpen(true)}
+      >
+        {/* THE `aria-hidden` SITS ON A WRAPPER, because `KenningMark` takes a
+            class list and nothing else, and it names itself with an
+            `aria-label` and a `<title>`. Hidden here, the button's own
+            `nav.openMenu` is the single name a screen reader reads; left
+            visible, the mark offers the product's name from inside a control
+            that opens a menu. */}
+        <span aria-hidden="true" className="contents">
+          <KenningMark className="size-7" />
+        </span>
+        {/* THE MENU ICON IS WHAT SAYS "THIS OPENS A MENU". The mark alone read
+            as a logo, so nobody tried tapping it. Hidden from assistive tech
+            for the same reason as the mark: the button's own label is the
+            name. */}
+        <Menu className="size-5" aria-hidden="true" />
+      </Button>
+      <NavDrawerSheet isOpen={isOpen} onOpenChange={setIsOpen} opener={button} />
+    </>
   );
 }
 
@@ -263,6 +150,8 @@ function InnerContent({ title, backTo, children }: { title?: string; backTo?: st
           hint carries a pause, and then it is one line with one control. See
           `#app/components/sync-paused-ribbon`. */}
       <SyncPausedRibbon />
+      <OldWordsNotice />
+      <LeftOverNotice />
       {/* The chrome sits on `bg-card`, not `bg-background`, so the header is a
           treated surface rather than the same fill as the page under it.
           `border-brand-ink/20` tints the closing hairline the way the active tab
@@ -283,7 +172,7 @@ function InnerContent({ title, backTo, children }: { title?: string; backTo?: st
         <div className="flex w-full items-center gap-2.5 px-4">
           {/* Desktop only. Below md the drawer trigger beside it opens the same
               list, and two triggers for one sheet is one too many. */}
-          <SidebarTrigger className="-ml-1 hidden md:inline-flex" />
+          <SidebarTrigger className="-ml-1 hidden md:inline-flex pointer-coarse:size-11" />
           <Separator orientation="vertical" className="mr-2 hidden h-4 md:block" />
           <NavDrawer />
           <div className="flex flex-1 items-center justify-between">
@@ -311,7 +200,7 @@ function InnerContent({ title, backTo, children }: { title?: string; backTo?: st
                 left to truncate. `shrink-0` keeps it whole when the title
                 beside it is long. */}
             <div className="flex shrink-0 items-center">
-              <AvatarMenu />
+              <AvatarMenuLater />
             </div>
           </div>
         </div>

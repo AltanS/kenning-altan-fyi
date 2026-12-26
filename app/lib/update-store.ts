@@ -17,6 +17,12 @@
  * releases: kenning publishes none, and a ribbon reporting on a release feed
  * that does not exist would be checking nothing.
  *
+ * ── A FILE THAT IS GONE IS AN ANSWER TOO ────────────────────────────────────
+ *
+ * A part of the page that comes late (`shell/late-part.ts`) and does not arrive
+ * was taken away by a deploy. That is stronger than two polls, so the ribbon
+ * shows at once, and it stays: the part is missing until the page loads again.
+ *
  * ── NOTHING IS PERSISTED, AND THERE IS NO DISMISS ───────────────────────────
  *
  * The one thing this store can say is resolved by the button beside it: taking
@@ -26,6 +32,7 @@
  */
 import { BUILD, buildInfoSchema } from '#app/lib/build-info';
 import { FRESH_BUNDLE, observeServerBuild, type BundleFreshness } from '#app/lib/bundle-freshness';
+import { isPartMissing, onMissingPart } from '#app/lib/shell/missing-part';
 
 /** How often a visible tab asks the server again. */
 export const POLL_INTERVAL_MS = 30 * 60 * 1000;
@@ -35,7 +42,7 @@ export const BUILD_ENDPOINT = '/api/build';
 
 /** Everything a component needs to render the update subject. */
 export interface UpdateSnapshot {
-  /** True once this page has seen two consecutive newer server commits. */
+  /** True once this page has seen two consecutive newer server commits, or misses a file of its own build. */
   bundleStale: boolean;
 }
 
@@ -46,6 +53,7 @@ let snapshot: UpdateSnapshot = SERVER_SNAPSHOT;
 let freshness: BundleFreshness = FRESH_BUNDLE;
 let lastPolledAt = 0;
 let pollTimer: ReturnType<typeof setInterval> | null = null;
+let stopHearing: (() => void) | null = null;
 
 const listeners = new Set<() => void>();
 
@@ -67,11 +75,15 @@ async function poll(): Promise<void> {
     const parsed = buildInfoSchema.safeParse(await response.json());
     if (!parsed.success) return;
     freshness = observeServerBuild({ state: freshness, serverSha: parsed.data.sha, bundleSha: BUILD.sha });
-    emit({ bundleStale: freshness.isStale });
+    emit({ bundleStale: freshness.isStale || isPartMissing() });
   } catch {
     // Offline, a blocked request, or a body that is not JSON. All three mean
     // "no new evidence", which is what leaving the snapshot alone says.
   }
+}
+
+function showMissingPart(): void {
+  emit({ bundleStale: true });
 }
 
 /** Polls if the tab is visible and the last poll is older than the interval. */
@@ -95,6 +107,8 @@ export function subscribeUpdateStatus(listener: () => void): () => void {
   const isFirst = listeners.size === 0;
   listeners.add(listener);
   if (isFirst) {
+    stopHearing = onMissingPart(showMissingPart);
+    if (isPartMissing()) showMissingPart();
     void poll();
     pollTimer = setInterval(pollIfDue, POLL_INTERVAL_MS);
     document.addEventListener('visibilitychange', onVisibilityChange);
@@ -102,6 +116,8 @@ export function subscribeUpdateStatus(listener: () => void): () => void {
   return () => {
     listeners.delete(listener);
     if (listeners.size > 0) return;
+    stopHearing?.();
+    stopHearing = null;
     if (pollTimer !== null) clearInterval(pollTimer);
     pollTimer = null;
     document.removeEventListener('visibilitychange', onVisibilityChange);

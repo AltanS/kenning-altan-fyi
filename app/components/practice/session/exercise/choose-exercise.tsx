@@ -8,7 +8,7 @@ import { chooseOptions } from '#app/lib/tutor/exercise/choose-options';
 import type { ChooseItem } from '#app/lib/tutor/types';
 import { cn } from '#app/lib/utils';
 import { pickGloss, type LearnerSetup } from '../../learner/learner-setup';
-import { splitGap } from '../word-view';
+import { isGapAll, splitGap } from '../word-view';
 import { ActionRow } from './actions';
 import { Question } from './typed-exercise';
 import { useNumberKeys } from './use-number-keys';
@@ -47,7 +47,7 @@ function optionClasses({
   return cn(OPTION, isPicked ? 'border-transparent bg-primary text-primary-foreground' : 'opacity-45');
 }
 
-/** One sentence with a blank and two to four words for it. A tap is the answer. */
+/** One sentence with a blank and two to four words for it, or two to four whole sentences. A tap is the answer. */
 export function ChooseExercise({
   item,
   lang,
@@ -63,6 +63,7 @@ export function ChooseExercise({
   const firstRef = useRef<HTMLButtonElement>(null);
   const isAnswered = picked !== null;
   const { before, after } = splitGap(item.sentence);
+  const isSentence = isGapAll(item.sentence);
 
   useEffect(() => {
     firstRef.current?.focus({ preventScroll: true });
@@ -80,15 +81,20 @@ export function ChooseExercise({
   return (
     <div>
       <Question gloss={pickGloss(item.gloss, setup)} isLarge={false} />
-      <p lang={lang} className="mt-2 text-[1.375rem] leading-[2.75rem]">
-        {before}
-        <span aria-hidden="true" className="inline-block h-7 min-w-18 border-b-2 border-brand-ink/50 align-baseline" />
-        <span className="sr-only">...</span>
-        {after}
-      </p>
+      {!isSentence && (
+        <p lang={lang} className="mt-2 text-[1.375rem] leading-[2.75rem]">
+          {before}
+          <span
+            aria-hidden="true"
+            className="inline-block h-7 min-w-18 border-b-2 border-brand-ink/50 align-baseline"
+          />
+          <span className="sr-only">...</span>
+          {after}
+        </p>
+      )}
       <fieldset
-        aria-label={t('choose')}
-        className={cn('mt-4 grid gap-2', options.length === 4 ? 'sm:grid-cols-2' : 'sm:grid-cols-3')}
+        aria-label={t(isSentence ? 'chooseSentence' : 'choose')}
+        className={cn('mt-4 grid gap-2', !isSentence && (options.length === 4 ? 'sm:grid-cols-2' : 'sm:grid-cols-3'))}
       >
         {options.map((option, index) => (
           <button

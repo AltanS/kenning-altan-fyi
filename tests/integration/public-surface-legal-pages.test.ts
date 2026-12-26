@@ -12,14 +12,15 @@
  *   one layout over, in `_public`. One wrong line of nesting reaches them.
  *
  * THREE LINKS, AND THE LAST ONE IS THE HONESTY CHECK
- *   Link one: each of the three files sits under `routes/_public.tsx` and under
+ *   Link one: each of the three files sits under `routes/_public.tsx` in `routes/_doc.tsx` and under
  *   no other layout, asserted by walking the real `app/routes.ts` config rather
  *   than by reading it.
- *   Link two: no module in that chain carries anything that could refuse an
+ *   Link two: no module from `_public` inwards carries anything that could refuse an
  *   anonymous caller. Today none of them exports a `loader` or a `middleware`
  *   at all, and the assertion says exactly that. If a legal page ever needs
  *   one, this case is where somebody has to come and prove it serves a request
  *   with no cookie, instead of quietly shipping a page nobody can open.
+ *   `_doc` has one, for the language and the toast, so it is run here.
  *   Link three: both assertions above would also pass on an instance whose
  *   account gate did nothing, so the gate is run against an anonymous request
  *   and must refuse it. Without that, a green run here would prove only that
@@ -41,6 +42,7 @@ import routes from '../../app/routes';
 import { closePool, poolInitialized } from '../../drizzle/db';
 import { authMiddleware } from '../../app/middleware/auth';
 import { SIGN_IN_PATH } from '../../app/lib/auth/paths';
+import * as documentLayoutModule from '../../app/routes/_doc';
 import * as publicLayoutModule from '../../app/routes/_public';
 import * as imprintModule from '../../app/routes/legal/imprint';
 import * as privacyModule from '../../app/routes/legal/privacy';
@@ -48,7 +50,10 @@ import * as termsModule from '../../app/routes/legal/terms';
 
 const DB_HOST = process.env.DB_HOST;
 
-/** The layout the three documents are expected to sit under, and nothing else. */
+/** The layout of every page that the server writes. It has a loader, so a case below runs it. */
+const DOCUMENT_LAYOUT_FILE = 'routes/_doc.tsx';
+
+/** The layout the three documents are expected to sit under inside it, and nothing else. */
 const PUBLIC_LAYOUT_FILE = 'routes/_public.tsx';
 
 const LEGAL_ROUTE_FILES = [
@@ -130,7 +135,7 @@ describe('the legal documents stay public', () => {
       assert.ok(ancestors !== null, `${file} is not registered in app/routes.ts at all, so nothing serves it.`);
       assert.deepEqual(
         ancestors,
-        [PUBLIC_LAYOUT_FILE],
+        [DOCUMENT_LAYOUT_FILE, PUBLIC_LAYOUT_FILE],
         `${file} sits under ${ancestors?.join(' > ')} rather than under ${PUBLIC_LAYOUT_FILE} alone. Every layout ` +
           'in front of a legal document can redirect, and a provider identification a stranger cannot open does ' +
           'not satisfy the duty to publish one.',
@@ -150,6 +155,22 @@ describe('the legal documents stay public', () => {
           'here, then relax this case. Do not relax it first.',
       );
     }
+  });
+
+  it('gets an answer from the outer layout for a request with no cookie', { skip: !DB_HOST ? 'DB_HOST not set' : false }, async () => {
+    assert.equal('middleware' in documentLayoutModule, false, `${DOCUMENT_LAYOUT_FILE} has a server middleware now. Run it here too.`);
+
+    const request = new Request('https://kenning.altan.fyi/legal/imprint');
+    const answer = await documentLayoutModule.loader({
+      request,
+      url: new URL(request.url),
+      params: {},
+      pattern: '/legal/imprint',
+      context: new RouterContextProvider(),
+    });
+
+    // A refusal is a thrown redirect, so reaching this line is most of the claim.
+    assert.deepEqual(answer.data, { language: 'en', toast: null });
   });
 
   it('is checked against a gate that is actually live', { skip: !DB_HOST ? 'DB_HOST not set' : false }, async () => {

@@ -21,17 +21,27 @@ interface Page {
   answerNext: (answer: () => Promise<Response>) => void;
   goOnline: () => void;
   signOut: () => void;
+  /** The server has refused the session, as a sync hears it. */
+  refuse: () => void;
+  /** The reader has signed out without a network, so the cookie is still there. */
+  oweSignOut: () => void;
+  times: () => (string | null)[];
 }
 
 const ignore = (): void => undefined;
 const noNetwork = (): Promise<Response> => Promise.reject(new TypeError('Failed to fetch'));
 const answers = (user: typeof READER | null) => (): Promise<Response> => Promise.resolve(Response.json({ user, build: 'abc' }));
 
+const byInvitation = (): Promise<Response> => Promise.resolve(Response.json({ user: null, build: 'abc', signUp: 'invite' }));
+
 function openPage(first: () => Promise<Response>): Page {
   let next = first;
   let questions = 0;
   let goOnline = ignore;
   let signOut = ignore;
+  let refuse = ignore;
+  let isLeaving = false;
+  const times: (string | null)[] = [];
   const store = createMeStore({
     fetchMe: () => {
       questions += 1;
@@ -45,6 +55,12 @@ function openPage(first: () => Promise<Response>): Page {
       signOut = listener;
       return () => undefined;
     },
+    onRefused: (listener) => {
+      refuse = listener;
+      return () => undefined;
+    },
+    owesSignOut: () => isLeaving,
+    learnTime: (answer) => void times.push(answer.headers.get('Date')),
   });
   return {
     store,
@@ -55,6 +71,11 @@ function openPage(first: () => Promise<Response>): Page {
     },
     goOnline: () => goOnline(),
     signOut: () => signOut(),
+    refuse: () => refuse(),
+    oweSignOut: () => {
+      isLeaving = true;
+    },
+    times: () => times,
   };
 }
 
@@ -75,7 +96,7 @@ describe('the me store', () => {
       calls += 1;
     });
     await page.settled();
-    assert.deepEqual(page.store.getSnapshot(), { status: 'known', user: READER });
+    assert.deepEqual(page.store.getSnapshot(), { status: 'known', user: READER, signUp: null });
     assert.equal(calls, 1);
   });
 
@@ -83,7 +104,7 @@ describe('the me store', () => {
     const page = openPage(answers(null));
     page.store.subscribe(ignore);
     await page.settled();
-    assert.deepEqual(page.store.getSnapshot(), { status: 'known', user: null });
+    assert.deepEqual(page.store.getSnapshot(), { status: 'known', user: null, signUp: null });
   });
 
   const failures = {
@@ -97,7 +118,7 @@ describe('the me store', () => {
       const page = openPage(failure);
       page.store.subscribe(ignore);
       await page.settled();
-      assert.deepEqual(page.store.getSnapshot(), { status: 'unknown' });
+      assert.deepEqual(page.store.getSnapshot(), { status: 'unknown', signUp: null });
     });
   }
 
@@ -119,8 +140,40 @@ describe('the me store', () => {
     page.store.subscribe(ignore);
     await page.settled();
     page.signOut();
-    assert.deepEqual(page.store.getSnapshot(), { status: 'known', user: null });
+    assert.deepEqual(page.store.getSnapshot(), { status: 'known', user: null, signUp: null });
     assert.equal(page.questions(), 1);
+  });
+
+  it('knows nobody while the cookie of a reader who has signed out is still there', async () => {
+    const page = openPage(answers(READER));
+    page.oweSignOut();
+    page.store.subscribe(ignore);
+    await page.settled();
+    assert.deepEqual(page.store.getSnapshot(), { status: 'known', user: null, signUp: null });
+  });
+
+  it('asks again when the server refuses the session, and hears that the account is gone', async () => {
+    const page = openPage(answers(READER));
+    page.store.subscribe(ignore);
+    await page.settled();
+    page.answerNext(() => Promise.resolve(Response.json({ user: null, goneUserId: READER.id, build: 'abc' })));
+    page.refuse();
+    await page.settled();
+    assert.equal(page.questions(), 2);
+    assert.deepEqual(page.store.getSnapshot(), { status: 'known', user: null, goneUserId: READER.id, signUp: null });
+    page.signOut();
+    assert.deepEqual(page.store.getSnapshot(), { status: 'known', user: null, signUp: null });
+  });
+
+  it('takes the time from an answer of the app, and not from the page of a proxy', async () => {
+    const Date = 'Sat, 26 Dec 2026 12:00:00 GMT';
+    const page = openPage(() => Promise.resolve(Response.json({ user: 6 }, { headers: { Date: 'Mon, 01 Jan 2024 00:00:00 GMT' } })));
+    page.store.subscribe(ignore);
+    await page.settled();
+    page.answerNext(() => Promise.resolve(Response.json({ user: READER, build: 'abc' }, { headers: { Date } })));
+    page.goOnline();
+    await page.settled();
+    assert.deepEqual(page.times(), [Date]);
   });
 
   it('drops an answer that was asked for before the sign-out', async () => {
@@ -128,6 +181,25 @@ describe('the me store', () => {
     page.store.subscribe(ignore);
     page.signOut();
     await page.settled();
-    assert.deepEqual(page.store.getSnapshot(), { status: 'known', user: null });
+    assert.deepEqual(page.store.getSnapshot(), { status: 'known', user: null, signUp: null });
+  });
+});
+
+describe('whether sign-up is open', () => {
+  it('is known from the answer of the server, and stays when the reader signs out', async () => {
+    const page = openPage(byInvitation);
+    page.store.subscribe(ignore);
+    assert.equal(page.store.getSnapshot().signUp, null);
+    await page.settled();
+    assert.equal(page.store.getSnapshot().signUp, 'invite');
+    page.signOut();
+    assert.equal(page.store.getSnapshot().signUp, 'invite');
+  });
+
+  it('is not known from a server of the build before, which still names the reader', async () => {
+    const page = openPage(answers(null));
+    page.store.subscribe(ignore);
+    await page.settled();
+    assert.deepEqual(page.store.getSnapshot(), { status: 'known', user: null, signUp: null });
   });
 });

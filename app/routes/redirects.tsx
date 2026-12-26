@@ -9,11 +9,11 @@
 import { redirect } from 'react-router';
 
 import type { Route } from './+types/redirects';
-import { redirectTarget } from '#app/lib/shell/old-address';
+import { addressToday } from '#app/lib/shell/old-address';
 
 export function clientLoader({ request }: Route.ClientLoaderArgs): never {
   const { pathname } = new URL(request.url);
-  throw redirect(`${redirectTarget(pathname) ?? '/'}${window.location.hash}`);
+  throw redirect(addressToday({ pathname, hash: window.location.hash }));
 }
 
 /** Never on the screen. Without a component React Router takes the route for an endpoint. */

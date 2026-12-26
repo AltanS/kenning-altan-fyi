@@ -1,6 +1,7 @@
 /** The two choices Practice writes into the profile: the language, and the start of the course. */
 import type { ExplainLang, Lang } from '#app/lib/lang';
 import type { LanguageProfile, PersonProfile, Store } from '#app/lib/store/ports';
+import { glossLangOf } from '#app/lib/tutor/own-words/gloss-lang';
 import { defaultGlossLang } from './learner-setup';
 
 type ProfileStore = Pick<Store, 'rows'>;
@@ -14,10 +15,12 @@ async function personOf(store: ProfileStore, explainIn: ExplainLang): Promise<Pe
 async function languageOf(store: ProfileStore, lang: Lang, explainIn: ExplainLang): Promise<LanguageProfile> {
   const row = await store.rows.profile.get(lang);
   if (row?.kind === 'language') return row;
+  // The first setting must not turn the meanings around: it keeps the language they are read in now.
+  const used = glossLangOf({ lang, profile: null, rows: await store.rows.items.list() });
   return {
     id: lang,
     kind: 'language',
-    glossLang: defaultGlossLang({ lang, explainIn }),
+    glossLang: used ?? defaultGlossLang({ lang, explainIn }),
     size: 'normal',
     source: 'own',
     startUnit: null,

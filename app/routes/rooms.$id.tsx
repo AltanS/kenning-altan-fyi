@@ -9,7 +9,7 @@ import { RoomProgress, RoomUnbuilt } from '#app/components/rooms/room-status';
 import { useRoom, type RoomController } from '#app/components/rooms/use-room';
 import { documentTitle, metaLanguage } from '#app/i18n/meta-title';
 import { localizedLanguageName } from '#app/lib/rooms/language-names';
-import { loadRoomView } from '#app/lib/rooms/service.server';
+import { loadRoomView } from '#app/lib/rooms/room-view.server';
 import type { TitleHandle } from '#app/lib/route-title';
 import { resolveUser } from '#app/middleware/auth';
 import { getOwnedRoom } from '#app/models/rooms.server';

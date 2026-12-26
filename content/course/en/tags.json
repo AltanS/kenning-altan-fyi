@@ -19,16 +19,16 @@
     "id": "en.be.have-age",
     "unit": "en.a1.01",
     "say": {
-      "en": "Age, hunger, thirst and cold go with be: I am 30. I am hungry. I am cold.",
-      "de": "Alter, Hunger, Durst und Kälte stehen mit be: I am 30. I am hungry. I am cold."
+      "en": "Here English uses be, not have: I am 30. I am hungry. I am cold. I am on holiday.",
+      "de": "Hier steht im Englischen be und nicht have: I am 30. I am hungry. I am cold. I am on holiday."
     }
   },
   {
     "id": "en.be.question",
     "unit": "en.a1.01",
     "say": {
-      "en": "In a question the form of be comes before the person or the thing: Are you tired? Where is my bag?",
-      "de": "In der Frage steht die Form von be vor der Person oder der Sache: Are you tired? Where is my bag?"
+      "en": "In a question the form of be comes before the person, the thing or the word there: Are you tired? Where is my bag? Is there a bank here?",
+      "de": "In der Frage steht die Form von be vor der Person, der Sache oder dem Wort there: Are you tired? Where is my bag? Is there a bank here?"
     }
   },
   {
@@ -51,32 +51,32 @@
     "id": "en.pron.he-she-it",
     "unit": "en.a1.01",
     "say": {
-      "en": "He is for a man or a boy, she for a woman or a girl, it for a thing.",
-      "de": "He steht für einen Mann oder einen Jungen, she für eine Frau oder ein Mädchen, it für eine Sache."
+      "en": "He is for a man or a boy, she for a woman or a girl, it for a thing and for the weather.",
+      "de": "He steht für einen Mann oder einen Jungen, she für eine Frau oder ein Mädchen, it für eine Sache und für das Wetter."
     }
   },
   {
     "id": "en.pron.me",
     "unit": "en.a1.01",
     "say": {
-      "en": "The one who is or does something is I, he, she, we or they. Me, him, her, us and them come after the verb.",
-      "de": "Wer etwas ist oder tut, heißt I, he, she, we oder they. Me, him, her, us und them stehen nach dem Verb."
+      "en": "The one who is or does something is I, he, she, we or they. Me, him, her, us and them come after the verb and after words such as with.",
+      "de": "Für die Person, die etwas ist oder tut, steht I, he, she, we oder they. Me, him, her, us und them stehen nach dem Verb und nach Wörtern wie with."
     }
   },
   {
     "id": "en.article.missing",
     "unit": "en.a1.02",
     "say": {
-      "en": "One thing needs a small word before it: a or an for one of many, the for the one that is meant. Jobs too: She is a teacher.",
-      "de": "Vor einem einzelnen Ding steht ein kleines Wort: a oder an für eines von vielen, the für das, das gemeint ist. Auch bei Berufen: She is a teacher."
+      "en": "One thing that you can count usually needs a small word before it: a or an for one of many, the for the one that is meant. Jobs too: She is a teacher.",
+      "de": "Vor einer einzelnen Sache, die man zählen kann, steht meist ein Artikel: a oder an für eine von vielen, the für eine bestimmte. Auch bei Berufen: She is a teacher."
     }
   },
   {
     "id": "en.article.extra",
     "unit": "en.a1.02",
     "say": {
-      "en": "Things in general, meals and languages stand without the: Life is beautiful. English is not difficult.",
-      "de": "Was allgemein gemeint ist, Mahlzeiten und Sprachen stehen ohne the: Life is beautiful. English is not difficult."
+      "en": "Things in general, meals and languages usually take no small word: Life is beautiful. English is not difficult.",
+      "de": "Allgemeines, Mahlzeiten und Sprachen stehen meist ohne Artikel: Life is beautiful. English is not difficult."
     }
   },
   {
@@ -84,15 +84,15 @@
     "unit": "en.a1.02",
     "say": {
       "en": "The sound decides: an before a vowel sound, a before all others. An old house, an hour, a university.",
-      "de": "Der Klang entscheidet: an vor einem gesprochenen Vokal, a vor allen anderen Lauten. An old house, an hour, a university."
+      "de": "Der Laut entscheidet: an vor gesprochenen Vokalen, a vor anderen Lauten. An old house, an hour, a university."
     }
   },
   {
     "id": "en.article.a-the",
     "unit": "en.a1.02",
     "say": {
-      "en": "A is one of many, or one that is new here. The is the one that both of you know, or the only one: the moon.",
-      "de": "A ist eines von vielen oder etwas Neues. The ist das, das ihr beide kennt, oder das einzige: the moon."
+      "en": "A is one of many, or one that is new here. The is for what both of you know, or for the only one: the moon.",
+      "de": "A steht für eines von vielen oder für etwas Neues. The steht für das, was ihr beide kennt oder was es nur einmal gibt: the moon."
     }
   },
   {
@@ -100,31 +100,31 @@
     "unit": "en.a1.02",
     "say": {
       "en": "A and an mean one. Before several things there is no a: teachers, two rooms.",
-      "de": "A und an bedeuten eins. Vor mehreren Dingen steht kein a: teachers, two rooms."
+      "de": "A und an bedeuten eins. Vor einem Plural steht kein a: teachers, two rooms."
     }
   },
   {
     "id": "en.plural.form",
     "unit": "en.a1.02",
     "say": {
-      "en": "Several things take -s or -es, also after a number: two cars, three glasses. Some words have a form of their own: children, women, feet, knives, babies.",
-      "de": "Mehrere Dinge bekommen -s oder -es, auch nach einer Zahl: two cars, three glasses. Manche Wörter haben eine eigene Form: children, women, feet, knives, babies."
+      "en": "For several things the word takes -s or -es, also after a number: two cars, three glasses. Some words change: children, women, feet, knives, babies.",
+      "de": "Im Plural bekommt das Nomen -s oder -es, auch nach einer Zahl: two cars, three glasses. Manche Wörter ändern sich dabei: children, women, feet, knives, babies."
     }
   },
   {
     "id": "en.verb.third-s",
     "unit": "en.a1.03",
     "say": {
-      "en": "With he, she, it or one name the verb ends in -s: She works here. Tom has a dog.",
-      "de": "Bei he, she, it oder einem Namen endet das Verb auf -s: She works here. Tom has a dog."
+      "en": "With he, she, it, one name or one thing the verb ends in -s: She works here. Tom has a dog. The train leaves at nine.",
+      "de": "Bei he, she, it, einem Namen oder einer Sache endet das Verb auf -s: She works here. Tom has a dog. The train leaves at nine."
     }
   },
   {
     "id": "en.verb.s-extra",
     "unit": "en.a1.03",
     "say": {
-      "en": "Only he, she and it take -s. With I, you, we and they the verb stays plain: They work here.",
-      "de": "Nur he, she und it bekommen -s. Bei I, you, we und they bleibt die Grundform: They work here."
+      "en": "With I, you, we and they the verb takes no -s. Several people are they: My friends work here.",
+      "de": "Bei I, you, we und they bekommt das Verb kein -s. Mehrere Personen sind they: My friends work here."
     }
   },
   {
@@ -147,36 +147,36 @@
     "id": "en.adv.position",
     "unit": "en.a1.03",
     "say": {
-      "en": "Always, often and never stand before the verb: I always drink tea. After be they come second: She is always late.",
-      "de": "Always, often und never stehen vor dem Verb: I always drink tea. Bei be stehen sie danach: She is always late."
+      "en": "Words such as always, often and never usually stand between the person and the verb: I always drink tea. With be they come after it: She is always late.",
+      "de": "Wörter wie always, often und never stehen meist zwischen Person und Verb: I always drink tea. Bei be stehen sie danach: She is always late."
     }
   },
   {
     "id": "en.order.statement",
     "unit": "en.a1.03",
     "say": {
-      "en": "The order is person, verb, thing. A time word in front does not change it: On Sundays Paul reads the newspaper.",
-      "de": "Die Reihenfolge ist Person, Verb, Sache. Eine Zeitangabe am Anfang ändert daran nichts: On Sundays Paul reads the newspaper."
+      "en": "The order is person, verb, then the rest, also after a time word: On Sundays Paul reads the newspaper. Two verbs usually stay together: I can cook well.",
+      "de": "Die Reihenfolge ist Person, Verb, Rest, auch nach einer Zeitangabe: On Sundays Paul reads the newspaper. Zwei Verben stehen meist zusammen: I can cook well."
     }
   },
   {
     "id": "en.do.missing",
     "unit": "en.a1.04",
     "ask": {
-      "en": "Which small word starts the question?",
-      "de": "Welches kleine Wort beginnt die Frage?"
+      "en": "Which helper is missing in this question?",
+      "de": "Welches Hilfsverb fehlt in dieser Frage?"
     },
     "say": {
-      "en": "The question needs do or does before the person.",
-      "de": "Die Frage braucht do oder does vor der Person."
+      "en": "The question needs do or does before the person or the thing.",
+      "de": "Die Frage braucht do oder does vor der Person oder der Sache."
     }
   },
   {
     "id": "en.do.agree",
     "unit": "en.a1.04",
     "ask": {
-      "en": "Who is it about?",
-      "de": "Um wen geht es?"
+      "en": "Who or what is it about?",
+      "de": "Um wen oder was geht es?"
     },
     "say": {
       "en": "He, she and it take does or doesn't. I, you, we and they take do or don't.",
@@ -187,12 +187,12 @@
     "id": "en.do.plain-verb",
     "unit": "en.a1.04",
     "ask": {
-      "en": "What form does the verb take after do or does?",
-      "de": "Welche Form hat das Verb nach do oder does?"
+      "en": "What form does the verb take after the helper?",
+      "de": "Welche Form hat das Verb nach dem Hilfsverb?"
     },
     "say": {
-      "en": "Do and does carry the grammar. The verb after them stays plain, with no ending.",
-      "de": "Do und does tragen die Grammatik. Das Verb danach bleibt in der Grundform, ohne Endung."
+      "en": "After the helper the verb stays plain, with no ending and without to: Does he smoke?",
+      "de": "Nach dem Hilfsverb steht die Grundform, ohne Endung und ohne to: Does he smoke?"
     }
   },
   {
@@ -203,8 +203,8 @@
       "de": "Was steht bei der Verneinung vor dem Verb?"
     },
     "say": {
-      "en": "No and not cannot do it alone. Put don't or doesn't before the verb.",
-      "de": "No oder not allein reicht nicht. Vor dem Verb steht don't oder doesn't."
+      "en": "Here no or not alone is not enough. Put don't or doesn't before the verb.",
+      "de": "Hier reicht no oder not allein nicht. Vor dem Verb steht don't oder doesn't."
     }
   },
   {
@@ -215,16 +215,16 @@
       "de": "Steht hier eine Form von be oder ein anderes Verb?"
     },
     "say": {
-      "en": "Be makes its own questions: Are you tired? Every other verb uses do or does.",
-      "de": "Be bildet eigene Fragen: Are you tired? Jedes andere Verb braucht do oder does."
+      "en": "Be makes questions and negatives without a helper: Are you tired? I'm not tired. Almost all other verbs need do or does.",
+      "de": "Be bildet Frage und Verneinung ohne Hilfsverb: Are you tired? I'm not tired. Fast alle anderen Verben brauchen do oder does."
     }
   },
   {
     "id": "en.order.question",
     "unit": "en.a1.04",
     "ask": {
-      "en": "Which comes first, the helper or the person?",
-      "de": "Was kommt zuerst, das Hilfsverb oder die Person?"
+      "en": "In which order do the helper, the person and the verb stand?",
+      "de": "In welcher Reihenfolge stehen Hilfsverb, Person und Verb?"
     },
     "say": {
       "en": "The order is question word, helper, person, verb: Where do you live?",
@@ -247,23 +247,23 @@
     "id": "en.there.have",
     "unit": "en.a1.05",
     "say": {
-      "en": "To say what is somewhere, English uses there is or there are, and no form of have or give: There is a bank in my street.",
-      "de": "Was es irgendwo gibt, sagst du mit there is oder there are und nicht mit have oder give: There is a bank in my street."
+      "en": "To say what is somewhere, use there is or there are, not it has, there has or it gives: There is a bank in my street.",
+      "de": "Was es irgendwo gibt, sagst du mit there is oder there are, nicht mit it has, there has oder it gives: There is a bank in my street."
     }
   },
   {
     "id": "en.there.agree",
     "unit": "en.a1.05",
     "say": {
-      "en": "There is goes with one thing, there are with two or more: There is a shop. There are two shops.",
-      "de": "There is steht bei einer Sache, there are bei zwei oder mehr: There is a shop. There are two shops."
+      "en": "There is goes with one thing, and with water, milk or bread: There is a shop. There is some milk. There are goes with several things: There are two shops.",
+      "de": "There is steht bei einer Sache und bei water, milk oder bread: There is a shop. There is some milk. There are steht beim Plural: There are two shops."
     }
   },
   {
     "id": "en.there.missing",
     "unit": "en.a1.05",
     "say": {
-      "en": "The word there is needed when you say or ask what is somewhere: There is a cat in the garden. Is there a bank here?",
+      "en": "To say or ask what is somewhere, you need the word there: There is a cat in the garden. Is there a bank here?",
       "de": "Das Wort there gehört dazu, wenn du sagst oder fragst, was irgendwo ist: There is a cat in the garden. Is there a bank here?"
     }
   },
@@ -279,16 +279,16 @@
     "id": "en.some-any",
     "unit": "en.a1.05",
     "say": {
-      "en": "Some stands in a statement. After not comes any, because one negative word is enough: There isn't any milk.",
-      "de": "Some steht im Aussagesatz. Nach not steht any, denn ein verneinendes Wort reicht: There isn't any milk."
+      "en": "In a statement without not, use some: There are some eggs. After not, use any: There isn't any milk. One negative word is enough.",
+      "de": "Im Aussagesatz ohne Verneinung steht some: There are some eggs. Nach not steht any: There isn't any milk. Ein verneinendes Wort reicht."
     }
   },
   {
     "id": "en.poss.his-her",
     "unit": "en.a1.06",
     "say": {
-      "en": "Look at the owner: his belongs to a man or a boy, her to a woman or a girl, their to several people.",
-      "de": "Schau auf den Besitzer: his gehört zu einem Mann oder Jungen, her zu einer Frau oder einem Mädchen, their zu mehreren Personen."
+      "en": "Look at the owner, not at the thing: he and his, she and her, we and our, they and their. Emma and her brother.",
+      "de": "Schau auf den Besitzer, nicht auf die Sache: he und his, she und her, we und our, they und their. Emma and her brother."
     }
   },
   {
@@ -303,8 +303,8 @@
     "id": "en.poss.pronoun-form",
     "unit": "en.a1.06",
     "say": {
-      "en": "Before a thing stand my, your, his, her, our and their: your car. Yours, hers and ours stand alone.",
-      "de": "Vor einer Sache stehen my, your, his, her, our und their: your car. Yours, hers und ours stehen allein."
+      "en": "Before a person or a thing stand my, your, his, her, its, our and their: your car, her husband. Mine, yours, hers, ours and theirs stand alone.",
+      "de": "Vor einer Person oder Sache stehen my, your, his, her, its, our und their: your car, her husband. Mine, yours, hers, ours und theirs stehen allein."
     }
   },
   {
@@ -343,16 +343,16 @@
     "id": "en.cont.missing-ing",
     "unit": "en.a1.07",
     "say": {
-      "en": "For now, the verb after am, are or is ends in -ing: She is working.",
-      "de": "Für jetzt endet das Verb nach am, are oder is auf -ing: She is working."
+      "en": "When something is happening now, the verb after am, are or is ends in -ing: She is working.",
+      "de": "Wenn etwas gerade passiert, endet das Verb nach am, are oder is auf -ing: She is working."
     }
   },
   {
     "id": "en.cont.spelling",
     "unit": "en.a1.07",
     "say": {
-      "en": "A silent -e at the end falls away: write, writing. After one short vowel the last letter doubles: swim, swimming.",
-      "de": "Ein stummes -e am Ende fällt weg: write, writing. Nach einem kurzen Vokal verdoppelt sich der letzte Buchstabe: swim, swimming."
+      "en": "A silent -e at the end falls away: write, writing. In short verbs that end in one short vowel and one consonant, the last letter usually doubles: swim, swimming.",
+      "de": "Ein stummes -e am Ende fällt weg: write, writing. Endet ein kurzes Verb auf einen kurzen Vokal und einen Konsonanten, verdoppelt sich meist der letzte Buchstabe: swim, swimming."
     }
   },
   {
@@ -375,8 +375,8 @@
     "id": "en.prep.place",
     "unit": "en.a1.08",
     "say": {
-      "en": "In is inside, on is on a surface, at is a point or a place where you do something: in the fridge, on the wall, at the bus stop, at work.",
-      "de": "In heißt drinnen, on heißt auf oder an einer Fläche, at heißt an einem Punkt oder dort, wo man etwas tut: in the fridge, on the wall, at the bus stop, at work."
+      "en": "In is inside: in the fridge. On is on a surface or on a floor of a house: on the wall, on the second floor. At is a point or a place where you do something: at the bus stop, at work.",
+      "de": "In heißt drinnen: in the fridge. On heißt auf oder an einer Fläche und steht auch beim Stockwerk: on the wall, on the second floor. At heißt an einem Punkt oder dort, wo man etwas tut: at the bus stop, at work."
     }
   },
   {
@@ -391,32 +391,32 @@
     "id": "en.prep.none",
     "unit": "en.a1.08",
     "say": {
-      "en": "Before this, next, last and every there is no in, on or at: next week, every morning.",
-      "de": "Vor this, next, last und every steht kein in, on oder at: next week, every morning."
+      "en": "When you say when, this, next, last and every stand without in, on or at: next week, every morning.",
+      "de": "Bei Zeitangaben stehen this, next, last und every ohne in, on oder at: next week, every morning."
     }
   },
   {
     "id": "en.modal.to",
     "unit": "en.a1.09",
     "say": {
-      "en": "After can and must the next verb follows directly, without to: I can swim.",
-      "de": "Nach can und must folgt das nächste Verb direkt, ohne to: I can swim."
+      "en": "After can, must and would the next verb follows directly, without to: I can swim. I would like a tea.",
+      "de": "Nach can, must und would folgt das nächste Verb direkt, ohne to: I can swim. I would like a tea."
     }
   },
   {
     "id": "en.modal.s",
     "unit": "en.a1.09",
     "say": {
-      "en": "Can, must and will are the same for every person, and the verb after them stays plain: She can swim.",
-      "de": "Can, must und will sind bei jeder Person gleich, und das Verb danach bleibt in der Grundform: She can swim."
+      "en": "Can, must, will and would are the same for every person, and the verb after them stays plain: She can swim.",
+      "de": "Can, must, will und would sind bei jeder Person gleich, und das Verb danach bleibt in der Grundform: She can swim."
     }
   },
   {
     "id": "en.modal.do",
     "unit": "en.a1.09",
     "say": {
-      "en": "Can makes its own questions and negatives, without do: Can you swim? I can't swim.",
-      "de": "Can bildet Frage und Verneinung selbst, ohne do: Can you swim? I can't swim."
+      "en": "Can and will make their own questions and negatives, without do: Can you swim? I can't swim. She won't come.",
+      "de": "Can und will bilden Frage und Verneinung selbst, ohne do: Can you swim? I can't swim. She won't come."
     }
   },
   {
@@ -425,6 +425,14 @@
     "say": {
       "en": "In a question can or would comes before the person: What can you cook? What would you like?",
       "de": "In der Frage steht can oder would vor der Person: What can you cook? What would you like?"
+    }
+  },
+  {
+    "id": "en.modal.know",
+    "unit": "en.a1.09",
+    "say": {
+      "en": "For something that you have learned to do, English takes can: I can swim. Know is for facts and people: I know the answer.",
+      "de": "Für etwas, das du gelernt hast, nimmt das Englische can: I can swim. Know steht bei Wissen und bei Personen: I know the answer."
     }
   },
   {
@@ -447,16 +455,16 @@
     "id": "en.past.present-form",
     "unit": "en.a1.10",
     "say": {
-      "en": "Yesterday, last week and ago need the past form: Yesterday I went home. Yesterday I was tired.",
-      "de": "Yesterday, last week und ago brauchen die Vergangenheitsform: Yesterday I went home. Yesterday I was tired."
+      "en": "When something is over, the verb takes the past form: Yesterday I went home. It was cold.",
+      "de": "Wenn etwas vorbei ist, steht das Verb in der Vergangenheitsform: Yesterday I went home. It was cold."
     }
   },
   {
     "id": "en.past.perfect-for-past",
     "unit": "en.a1.10",
     "say": {
-      "en": "With a finished time such as yesterday or last week, one word makes the past, without have: I saw him yesterday.",
-      "de": "Bei einer abgeschlossenen Zeit wie yesterday oder last week reicht ein Wort für die Vergangenheit, ohne have: I saw him yesterday."
+      "en": "With a time that is over, such as yesterday or last week, English puts no have before the verb: I saw him yesterday. Did you see him yesterday?",
+      "de": "Bei einer Zeit, die vorbei ist, zum Beispiel gestern oder letzte Woche, steht im Englischen kein have vor dem Verb: I saw him yesterday. Did you see him yesterday?"
     }
   },
   {
@@ -464,47 +472,47 @@
     "unit": "en.a1.10",
     "say": {
       "en": "Was goes with I, he, she and it, were goes with you, we and they.",
-      "de": "Was steht bei I, he, she und it, were steht bei you, we und they."
+      "de": "Bei I, he, she und it steht was, bei you, we und they steht were."
     }
   },
   {
     "id": "en.past.spelling",
     "unit": "en.a1.10",
     "say": {
-      "en": "A consonant and -y become -ied: study, studied. After one short vowel the last letter doubles: stop, stopped.",
-      "de": "Aus Konsonant und -y wird -ied: study, studied. Nach einem kurzen Vokal verdoppelt sich der letzte Buchstabe: stop, stopped."
+      "en": "A consonant and -y become -ied: study, studied. In short verbs that end in one short vowel and one consonant, the last letter usually doubles: stop, stopped.",
+      "de": "Aus Konsonant und -y wird -ied: study, studied. Endet ein kurzes Verb auf einen kurzen Vokal und einen Konsonanten, verdoppelt sich meist der letzte Buchstabe: stop, stopped."
     }
   },
   {
     "id": "en.did.double-past",
     "unit": "en.a1.11",
     "say": {
-      "en": "Did carries the past. The verb after it stays plain: Did you go? I didn't go.",
-      "de": "Did trägt die Vergangenheit. Das Verb danach bleibt in der Grundform: Did you go? I didn't go."
+      "en": "Did shows the past. The verb after it stays plain: Did you go? I didn't go.",
+      "de": "Did zeigt die Vergangenheit an. Das Verb danach bleibt in der Grundform: Did you go? I didn't go."
     }
   },
   {
     "id": "en.did.missing",
     "unit": "en.a1.11",
     "say": {
-      "en": "Questions and negatives about the past need did or didn't: Did you go home? I didn't go home.",
-      "de": "Fragen und Verneinungen in der Vergangenheit brauchen did oder didn't: Did you go home? I didn't go home."
+      "en": "Most questions and negatives about the past need did or didn't, and then the plain verb: Did you go home? I didn't go home.",
+      "de": "Die meisten Fragen und Verneinungen in der Vergangenheit brauchen did oder didn't und danach die Grundform: Did you go home? I didn't go home."
     }
   },
   {
     "id": "en.did.with-be",
     "unit": "en.a1.11",
     "say": {
-      "en": "Was and were make their own questions and negatives: Were you tired? I wasn't tired. Every other verb uses did.",
-      "de": "Was und were bilden Frage und Verneinung selbst: Were you tired? I wasn't tired. Jedes andere Verb braucht did."
+      "en": "Was and were make their own questions and negatives: Were you tired? I wasn't tired. Almost all other verbs need did.",
+      "de": "Was und were bilden Frage und Verneinung selbst: Were you tired? I wasn't tired. Fast alle anderen Verben brauchen did."
     }
   },
   {
     "id": "en.did.tense",
     "unit": "en.a1.11",
     "say": {
-      "en": "The helper shows the time: do and does are for now, did is for the past: Did you see him yesterday?",
-      "de": "Das Hilfsverb zeigt die Zeit: do und does stehen für jetzt, did für die Vergangenheit: Did you see him yesterday?"
+      "en": "The helper shows the time. Do and does are for the present, did is for the past: Did you see him yesterday?",
+      "de": "Am Hilfsverb siehst du die Zeit. Do und does stehen in der Gegenwart, did in der Vergangenheit: Did you see him yesterday?"
     }
   },
   {
@@ -519,16 +527,16 @@
     "id": "en.future.going-to",
     "unit": "en.a1.12",
     "say": {
-      "en": "A plan takes going to and then the plain verb: She is going to visit us.",
-      "de": "Ein Plan braucht going to und danach die Grundform: She is going to visit us."
+      "en": "Use am, are or is, then going to, and then the plain verb: She is going to visit us.",
+      "de": "Nimm am, are oder is, dann going to und danach die Grundform: She is going to visit us."
     }
   },
   {
     "id": "en.future.will-want",
     "unit": "en.a1.12",
     "say": {
-      "en": "Will speaks about the future and not about a wish. For a wish say want or would like: I want a coffee.",
-      "de": "Will spricht über die Zukunft und nicht über einen Wunsch. Für einen Wunsch sagst du want oder would like: I want a coffee."
+      "en": "Will is for the future. Want and would like are for a wish: She will come tomorrow. I want a coffee.",
+      "de": "Will steht für die Zukunft. Want und would like stehen für einen Wunsch: She will come tomorrow. I want a coffee."
     }
   },
   {
@@ -543,8 +551,8 @@
     "id": "en.future.missing-will",
     "unit": "en.a1.12",
     "say": {
-      "en": "An offer or a decision of this moment takes will: Wait, I'll help you.",
-      "de": "Ein Angebot oder ein Entschluss in diesem Moment braucht will: Wait, I'll help you."
+      "en": "This is about the future. An offer, a decision of this moment or a guess takes will: I'll help you. A plan takes going to: I'm going to cook.",
+      "de": "Hier geht es um die Zukunft. Bei einem Angebot, einem Entschluss in diesem Moment oder einer Vermutung steht will: I'll help you. Bei einem Plan steht going to: I'm going to cook."
     }
   }
 ]

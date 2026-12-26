@@ -8,30 +8,39 @@ import { useCallback, useEffect, useEffectEvent, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router';
 
+import { late } from '#app/components/late';
 import { Link } from '#app/components/link';
-import { DayList } from '#app/components/page/day-list';
 import { FirstExample, FirstHeading } from '#app/components/page/first-visit';
-import { PracticeStrip } from '#app/components/page/practice-strip';
-import { RunView } from '#app/components/page/run-view';
 import { TranslateBox } from '#app/components/page/translate-box';
+import { TranslateFrame } from '#app/components/page/translate-frame';
 import { useAttempt } from '#app/components/page/use-attempt';
 import { useEngineStatus } from '#app/components/page/use-engine-status';
 import { useLexicon } from '#app/components/page/use-lexicon';
 import { useReadyPhrases } from '#app/components/page/use-ready-phrases';
 import { useCalmState, useTranslateRun } from '#app/components/page/use-translate-run';
 import { useExplainLang } from '#app/components/page/use-unit-title';
+import type { EngineStatus } from '#app/lib/ai/contracts';
+import type { Lexicon } from '#app/lib/dictionary/lexicon';
 import type { Lang } from '#app/lib/lang';
 import { byDay, newestDays, otherDays } from '#app/lib/page/days';
+import { notesByEntry } from '#app/lib/page/entry-notes';
 import { hashOf, readAddress } from '#app/lib/page/fragment';
 import { directionOf, firstPair, type Pair } from '#app/lib/page/pair';
-import { readPatiently } from '#app/lib/page/read-patiently';
-import { detectedLanguage, readRequest, startsDownload, type PageRequest } from '#app/lib/page/request';
+import { arrivingLexicon, readPatiently } from '#app/lib/page/read-patiently';
+import { detectedLanguage, readRequest, shownCost, type PageRequest } from '#app/lib/page/request';
 import { usePageServices } from '#app/lib/page/services';
 import { spokenAnswer } from '#app/lib/page/spoken-answer';
 import type { RunState } from '#app/lib/page/translate-run';
+import { useFirstTextHold } from '#app/lib/shell/late-part';
+import { isFirstStart } from '#app/lib/shell/start-attribute';
 import { localDay } from '#app/lib/store/entry-id';
 import type { EntryRow } from '#app/lib/store/ports';
 import { useLive, useStore } from '#app/lib/store/use-live';
+
+// The answers and what was looked up before. A first visit shows none of them, and the box does not wait for them.
+const DayList = late(async () => (await import('#app/components/page/day-list')).DayList);
+const PracticeStrip = late(async () => (await import('#app/components/page/practice-strip')).PracticeStrip);
+const RunView = late(async () => (await import('#app/components/page/run-view')).RunView);
 
 /** Older entries stand in the notebook. */
 const SHOWN = { count: 3, most: 24 };
@@ -40,24 +49,31 @@ interface Kept {
   pair: Pair;
   active: Lang | null;
   entries: EntryRow[];
+  /** The reader's own line on each entry that has one. */
+  notes: ReadonlyMap<string, string>;
 }
 
-/** What the store holds for this screen, null until the first read. */
+/** What the store holds for this screen, null until the first read. On the first start of a device that is known without one. */
 function useKept(ui: Lang): Kept | null {
   const store = useStore();
+  const [atStart] = useState<Kept | null>(() =>
+    isFirstStart() ? { pair: firstPair(ui), active: null, entries: [], notes: new Map() } : null,
+  );
   return useLive(
     useCallback(async () => {
-      const [from, to, me, entries] = await Promise.all([
+      const [from, to, me, entries, notes] = await Promise.all([
         store.kv.get('sourceLanguage'),
         store.kv.get('targetLanguage'),
         store.rows.profile.get('me'),
         store.rows.history.list(),
+        store.rows.notes.list(),
       ]);
       const first = firstPair(ui);
       const pair = from === undefined || to === undefined || from === to ? first : { from, to };
-      return { pair, active: me?.kind === 'person' ? me.activeLang : null, entries };
+      const active = me?.kind === 'person' ? me.activeLang : null;
+      return { pair, active, entries, notes: notesByEntry(notes) };
     }, [store, ui]),
-    null,
+    atStart,
   );
 }
 
@@ -67,14 +83,21 @@ function entryIdOf(state: RunState): string | null {
 
 function WrittenPage({ kept, shownId, ui }: { kept: Kept; shownId: string | null; ui: Lang }) {
   const { t } = useTranslation('translate');
-  const { entries, active } = kept;
+  const { entries, notes, active } = kept;
   // The entry that is open above is not written twice on one screen.
   const days = newestDays(byDay(entries.filter((entry) => entry.id !== shownId)), SHOWN);
   if (days.length === 0) return <p className="border-t py-3 text-sm text-muted-foreground">{t('emptyPage')}</p>;
   // Each day brings its own room above, so the gap of the column is taken back.
   return (
     <div className="-mt-4">
-      <DayList days={days} others={otherDays(entries)} today={localDay(Date.now())} ui={ui} active={active} />
+      <DayList
+        days={days}
+        others={otherDays(entries)}
+        notes={notes}
+        today={localDay(Date.now())}
+        ui={ui}
+        active={active}
+      />
       <Link
         to="/history"
         className="mt-4 inline-flex min-h-11 items-center text-sm underline underline-offset-4 hover:no-underline"
@@ -85,11 +108,18 @@ function WrittenPage({ kept, shownId, ui }: { kept: Kept; shownId: string | null
   );
 }
 
-function Page({ kept, ui }: { kept: Kept; ui: Lang }) {
+interface PageProps {
+  kept: Kept;
+  ui: Lang;
+  /** undefined while it is on its way. */
+  list: Lexicon | null | undefined;
+}
+
+function Page({ kept, ui, list }: PageProps) {
   const store = useStore();
   const attempt = useAttempt();
-  const { detect, lexicon: readLexicon } = usePageServices();
-  const list = useLexicon();
+  const services = usePageServices();
+  const { detect, translator } = services;
   const lexicon = list ?? null;
   useReadyPhrases(list);
   const { hash } = useLocation();
@@ -107,9 +137,17 @@ function Page({ kept, ui }: { kept: Kept; ui: Lang }) {
   const direction = directionOf(pair, detected ?? ui, ui);
   const request = text.trim() === '' ? null : readRequest({ text, pair, ui, lexicon, detect });
   const status = useEngineStatus(direction, state.step);
-  // Without a text the cost is that of a sentence, so it is known before the first letter.
-  const cost = startsDownload(status, request ?? { needsEngine: true }) ? status : null;
+  const isHeldUp = state.step === 'needs-tap' && state.request.text === request?.text;
+  const cost = shownCost({ status, request, isListComing: list === undefined, isHeldUp });
 
+  const readWithList = (asked: { text: string; pair: Pair }): Promise<PageRequest> =>
+    readPatiently({
+      ...asked,
+      ui,
+      detect,
+      readLexicon: () => arrivingLexicon(services),
+      isEngineReady: async ({ from, to }) => (await translator.status(from, to)).state === 'ready',
+    });
   const openAddress = useEffectEvent((address: string) => {
     const asked = readAddress(address, pair);
     if (asked === null) {
@@ -121,7 +159,7 @@ function Page({ kept, ui }: { kept: Kept; ui: Lang }) {
     setText(asked.text);
     setPair(asked.pair);
     attempt('open-address', async () => {
-      const wanted = await readPatiently({ ...asked, ui, detect, readLexicon });
+      const wanted = await readWithList(asked);
       if (shownHash.current === address) run.open(wanted);
     });
   });
@@ -145,29 +183,38 @@ function Page({ kept, ui }: { kept: Kept; ui: Lang }) {
       await Promise.all([store.kv.set('sourceLanguage', next.from), store.kv.set('targetLanguage', next.to)]);
     });
   };
-  const start = (asked: PageRequest): void => {
-    // The cost on the screen is that of one direction. For another one the run shows its cost first.
-    const isShown = asked.from === direction.from && asked.to === direction.to;
-    run.submit(asked, isShown ? status : null);
+  /** `seen` is the cost that the reader could see. Without it the run downloads nothing and shows it first. */
+  const start = (asked: PageRequest, seen: EngineStatus | null): void => {
+    run.submit(asked, seen);
     const next = hashOf({ text: asked.text, pair });
     if (next === hash) return;
     shownHash.current = next;
     void navigate({ hash: next }, { preventScrollReset: true });
   };
 
+  const again = (asked: PageRequest): void => {
+    // The status is that of one direction, and the reader can have changed the pair meanwhile.
+    start(asked, asked.from === direction.from && asked.to === direction.to ? status : null);
+  };
   const submit = (asked: PageRequest): void => {
-    if (list !== undefined) {
-      start(asked);
+    if (list !== undefined || cost !== null) {
+      start(asked, cost);
       return;
     }
     const address = shownHash.current;
     setIsReading(true);
     attempt('read-word-list', async () => {
-      const wanted = await readPatiently({ text: asked.text, pair, ui, detect, readLexicon });
-      setIsReading(false);
-      if (shownHash.current === address) start(wanted);
+      const wanted = await readWithList({ text: asked.text, pair }).finally(() => setIsReading(false));
+      if (shownHash.current === address) start(wanted, null);
     });
   };
+  const answerLate = useEffectEvent(() => {
+    if (isHeldUp && request !== null && !request.needsEngine) start(request, null);
+  });
+  useEffect(() => {
+    // The reader tapped, the list was too slow, and the cost was shown. Now it is here and may have the answer.
+    if (list) answerLate();
+  }, [list]);
 
   const busy = state.step === 'working' || state.step === 'getting' ? state.step : null;
   const spoken = spokenAnswer(drawn);
@@ -202,7 +249,7 @@ function Page({ kept, ui }: { kept: Kept; ui: Lang }) {
         state={drawn}
         ui={ui}
         active={kept.active}
-        onAgain={start}
+        onAgain={again}
         onCancel={run.cancel}
         onImprove={run.improve}
       />
@@ -215,9 +262,13 @@ function Page({ kept, ui }: { kept: Kept; ui: Lang }) {
 }
 
 export function TranslateScreen() {
+  const { t } = useTranslation();
   const ui = useExplainLang();
   const kept = useKept(ui);
-  // Nothing for the few milliseconds of the first read: a heading for new readers must not flash at the others.
-  if (kept === null) return <div className="mx-auto w-full max-w-2xl" aria-busy="true" />;
-  return <Page kept={kept} ui={ui} />;
+  useFirstTextHold(kept === null);
+  // Asked for before the store has answered, and before any other pack: most first questions need nothing else.
+  const list = useLexicon();
+  // No heading for new readers until the first read is done: it must not flash at the others. See `TranslateFrame`.
+  if (kept === null) return <TranslateFrame textOf={(place) => t(place.replace('.', ':'))} />;
+  return <Page kept={kept} ui={ui} list={list} />;
 }

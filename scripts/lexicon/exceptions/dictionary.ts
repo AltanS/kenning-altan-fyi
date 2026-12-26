@@ -17,6 +17,10 @@ export const DICTIONARY_IS_WRONG = new Map(
 export const NOT_IN_THE_DICTIONARY = new Map(
   Object.entries<string>({
     'napkin de article': 'die Serviette',
+    'platform de article': 'der Bahnsteig',
+    'platform de pl': 'Bahnsteige',
+    'platform de dat.pl': 'Bahnsteigen',
+    'platform de acc.sg is the lemma': 'den Bahnsteig',
     'walnut de article': 'die Walnuss',
     'spice de article': 'das Gewürz',
     'new-year de article': 'das Neujahr',

@@ -9,11 +9,17 @@ import { toKnownForms } from '#app/lib/tutor/check/normalise';
 import type { WordFacts } from '#app/lib/tutor/own-words/recall-items';
 import type { BankSentence } from '#app/lib/tutor/today/ports';
 import type { CoursePack, ErrorTag, Unit } from '#app/lib/tutor/types';
+import type { Held } from './course-arrival';
 
 export type CourseState =
   | { state: 'ready'; pack: CoursePack }
-  /** Published, but not on this device. */
-  | { state: 'absent'; bytes: number }
+  /** Not on this device, and why it did not come by itself. A reader who saves data sees what it costs. */
+  | { state: 'absent'; why: 'saving'; bytes: number }
+  | { state: 'absent'; why: Exclude<Held, 'saving'> }
+  /** On its way for longer than a screen waits. `settled` ends with the download, also with a failed one. */
+  | { state: 'arriving'; settled: Promise<void> }
+  /** On this device, but its file cannot be read. A new download is the way out. */
+  | { state: 'unreadable' }
   /** The list of packs did not load, so nobody knows if there is a course. */
   | { state: 'unknown' }
   /** This language has no course that may be shown. */
@@ -26,6 +32,8 @@ export interface LanguageContent {
   course: CourseState;
   tags: ReadonlyMap<string, ErrorTag>;
   conceptOf: (conceptId: string) => Concept | null;
+  /** Every meaning the word list has for a dictionary form, in its order. A lookup keeps the first one. */
+  sensesOf: (lemma: string) => readonly Concept[];
   /** The word list entry of a dictionary form, for its table of forms. */
   wordOf: (lemma: string) => ListWord | null;
   /** What the word list knows about a word, in the form the answer check takes it. */
@@ -76,11 +84,17 @@ export function buildLanguageContent({
   const byId = new Map(concepts.map((concept) => [concept.id, concept]));
   const words = concepts.map((concept) => concept.words[lang]);
   const byLemma = new Map(words.map((word) => [word.lemma, word]));
+  const senses = new Map<string, Concept[]>();
+  for (const concept of concepts) {
+    const { lemma } = concept.words[lang];
+    senses.set(lemma, [...(senses.get(lemma) ?? []), concept]);
+  }
   return {
     lang,
     course,
     tags: new Map((pack?.tags ?? []).map((tag) => [tag.id, tag])),
     conceptOf: (conceptId) => byId.get(conceptId) ?? null,
+    sensesOf: (lemma) => senses.get(lemma) ?? [],
     wordOf: (lemma) => byLemma.get(lemma) ?? null,
     factsOf: (word) => ({
       gender: word.gender ?? null,

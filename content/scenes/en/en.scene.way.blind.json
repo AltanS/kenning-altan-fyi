@@ -3,37 +3,45 @@
   "en.scene.way.1": {
    "hash": "6ef8f20527bb4e42",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": [
+     "Yes, please. Is there a post office nearby?"
+    ]
    }
   },
   "en.scene.way.2": {
    "hash": "7e9c73f4ca5932ed",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "en.scene.way.3": {
-   "hash": "5b43e3deb303345a",
+   "hash": "6ca210bc52d3bfc8",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "en.scene.way.4": {
    "hash": "9bda5f92d563a217",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "en.scene.way.5": {
    "hash": "2a2cf320e778f875",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "en.scene.way.6": {
    "hash": "d9b063906e7ba8d9",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   }
  }

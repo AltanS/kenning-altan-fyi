@@ -40,12 +40,12 @@
         "de": "Das Deutsche fragt \"Hast du ihn gesehen?\", mit haben und einem veränderten Verb. Das Englische fragt mit did und der Grundform: Did you see him?"
       },
       "es": {
-        "en": "Spanish changes only the voice: \"¿Viste la película?\" English puts did in front, and the past leaves the verb: Did you see the film?",
-        "de": "Das Spanische ändert nur die Stimme: \"¿Viste la película?\" Das Englische stellt did nach vorn, und das Verb verliert die Vergangenheit: Did you see the film?"
+        "en": "Spanish changes only the voice: \"¿Viste la película?\" English puts did in front, and the verb goes back to its plain form: Did you see the film?",
+        "de": "Im Spanischen ändert sich nur der Tonfall: \"¿Viste la película?\" Das Englische stellt did nach vorn, und das Verb steht wieder in der Grundform: Did you see the film?"
       },
       "tr": {
-        "en": "Turkish has the past in the verb and adds \"mi\": \"Gördün mü?\" In English did holds the past and stands first, and the verb is plain: Did you see?",
-        "de": "Im Türkischen steckt die Vergangenheit im Verb, dazu kommt \"mi\": \"Gördün mü?\" Im Englischen trägt did die Vergangenheit und steht vorn, das Verb ist in der Grundform: Did you see?"
+        "en": "Turkish has the past in the verb and adds \"mü\": \"Gördün mü?\" In English did holds the past and stands first, and the verb is plain: Did you see?",
+        "de": "Im Türkischen steckt die Vergangenheit im Verb, dazu kommt \"mü\": \"Gördün mü?\" Im Englischen zeigt did die Vergangenheit und steht vorn, das Verb ist in der Grundform: Did you see?"
       }
     }
   },
@@ -294,8 +294,8 @@
     },
     {
       "id": "en.a1.11.23", "type": "translate",
-      "gloss": {"de": "Waren deine Eltern böse?", "es": "¿Tus padres estaban enfadados?", "tr": "Annenle baban kızgın mıydı?"},
-      "accepted": ["Were your parents [angry|mad|cross]?"],
+      "gloss": {"de": "Waren deine Eltern böse?", "es": "¿Tus padres estaban enfadados?", "tr": "Annen ve baban kızgın mıydı?"},
+      "accepted": ["Were your parents [angry|mad|cross]?", "Were your [mother|mum|mom] and [father|dad] [angry|mad|cross]?"],
       "wrong": [
         {"answer": "Did your parents [be|were] angry?", "tag": "en.did.with-be"},
         {"answer": "Was your parents angry?", "tag": "en.past.was-were"},
@@ -325,5 +325,5 @@
       ]
     }
   ],
-  "checks": []
+  "checks": ["blind2"]
 }

@@ -1,0 +1,7 @@
+[
+  {"item":"tr.a1.06.08","answer":"süpermarketten","reason":"Right Turkish with another word for the shop. The app prints market in the gap, so the learner types only the ending."},
+  {"item":"tr.a1.06.09","answer":"Eskişehir'den","reason":"Another city. The cue and the gloss say İzmir."},
+  {"item":"tr.a1.06.14","answer":"şarkıyı","reason":"Wrong: hoşlanmak wants -dan, şarkıdan. The item names this error."},
+  {"item":"tr.a1.06.14","answer":"bu şarkıyı","reason":"Wrong case, hoşlanmak takes -dan. It also repeats Bu, which stands before the gap."},
+  {"item":"tr.a1.06.15","answer":"eczane","reason":"Wrong: where from needs the ending -den, eczaneden. The item names this error."}
+]

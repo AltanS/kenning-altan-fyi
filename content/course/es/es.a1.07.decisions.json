@@ -1,0 +1,6 @@
+[
+  {"item":"es.a1.07.09","answer":"tienen mucho frío","reason":"Mistake of the solver: the verb is right, but mucho frío already stands after the gap."},
+  {"item":"es.a1.07.12","answer":"de","reason":"Wrong: duty is tener que with the verb, and the item names tengo de as a mistake."},
+  {"item":"es.a1.07.15","answer":"mucho","reason":"Wrong: hambre is feminine and takes mucha, and the item names this mistake."},
+  {"item":"es.a1.07.17","answer":"está","reason":"Wrong: fear goes with tener in Spanish, and the item names this mistake."}
+]

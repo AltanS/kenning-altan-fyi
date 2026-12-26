@@ -2,7 +2,7 @@
   "goal": "Dein Ziel",
   "phrases": "Was du sagen kannst",
   "useLine": "Diesen Satz verwenden",
-  "mark": "Die KI auf deinem Gerät übernimmt die andere Rolle. Sie kann merkwürdige Dinge sagen. Sie prüft deine Sprache nicht.",
+  "mark": "Die KI auf dem Gerät übernimmt die andere Rolle. Sie kann merkwürdige Dinge sagen. Sie prüft deine Sprache nicht.",
   "turn": "Runde {{n}} von {{total}}",
   "you": "Du",
   "inputLabel": "Dein Satz auf {{language}}",
@@ -17,10 +17,12 @@
   "again": "Noch einmal sprechen",
   "stopped": "Das Modell hat mittendrin abgebrochen. Deine Sätze bleiben erhalten.",
   "said": "hast du gesagt",
-  "written": "Dieses Gespräch ist geschrieben. {{name}} antwortet mit festen Sätzen.",
+  "written": "Dieses Gespräch ist vorgegeben. {{name}} antwortet mit festen Sätzen.",
   "back": "Zurück zum Üben",
   "next": "Weiter",
   "notFoundTitle": "Dieses Gespräch gibt es hier nicht.",
   "notFoundBody": "Es gehört zu einem Kurs, der nicht auf diesem Gerät ist.",
-  "scriptLabel": "Das Gespräch bis hierher"
+  "scriptLabel": "Das Gespräch bis hierher",
+  "metaTitle": "Gespräch",
+  "metaDescription": "Ein kurzes Gespräch mit einem Ziel, in der Sprache, die du lernst."
 }

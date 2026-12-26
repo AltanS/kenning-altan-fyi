@@ -11,6 +11,7 @@ import type { LanguageContent } from '../content/language-content';
 import { pickGloss, type LearnerSetup, type ShownGloss } from '../learner/learner-setup';
 import { AfterAnswer } from '../session/after-answer';
 import { ExerciseView } from '../session/exercise/exercise-view';
+import { useLineInView } from '../session/use-line-in-view';
 import { VerdictNote } from '../session/verdict';
 import { AnswerLine, Target } from '../text/target-text';
 import { Section } from '../ui/section';
@@ -163,18 +164,16 @@ function YourLine({
   const { t } = useTranslation('talk');
   const { state, task } = talk;
   const { shown } = state;
-  const ref = useRef<HTMLElement>(null);
-  const { index } = state;
-
-  useEffect(() => {
-    if (index === 0) return;
-    const isStill = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    ref.current?.scrollIntoView({ block: 'center', behavior: isStill ? 'auto' : 'smooth' });
-  }, [index]);
+  const { lineRef } = useLineInView({
+    lineId: `${state.index}`,
+    isFirst: state.index === 0,
+    hasLead: true,
+    isAnswered: shown !== null,
+  });
 
   if (task === null) return null;
   return (
-    <section ref={ref} aria-label={t('you')} className="border-t-2 border-brand-ink pt-3">
+    <section ref={lineRef} aria-label={t('you')} className="border-t-2 border-brand-ink pt-3">
       <p className="text-[0.8125rem] font-semibold">{t('you')}</p>
       <ExerciseView
         task={task}
@@ -220,7 +219,8 @@ export function SceneDialogue({ scene, content, setup, onAgain }: SceneDialogueP
   const { lines, index, attempt } = state;
   if (task === null) return <SceneEnd scene={scene} said={said} setup={setup} onAgain={onAgain} />;
   return (
-    <>
+    // The browser would hold on to the text at the end of the page, and so push the words of the partner out of sight.
+    <div className="[overflow-anchor:none]">
       <p className="mt-2 text-xs text-muted-foreground">{t('written', { name: scene.partner.name })}</p>
       <Section title={t('phrases')} className="mt-5">
         <Goals goals={scene.goals} talk={talk} explainIn={setup.explainIn} />
@@ -244,6 +244,6 @@ export function SceneDialogue({ scene, content, setup, onAgain }: SceneDialogueP
           {t('turn', { n: index + 1, total: scene.turns.length })}
         </p>
       </div>
-    </>
+    </div>
   );
 }

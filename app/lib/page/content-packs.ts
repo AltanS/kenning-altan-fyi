@@ -43,8 +43,9 @@ const bankSchema = z.object({
     z.object({
       id: z.string(),
       text: z.string(),
+      author: z.string(),
       concepts: z.array(z.string()),
-      pairs: z.array(z.object({ lang: langSchema, text: z.string() })),
+      pairs: z.array(z.object({ lang: langSchema, id: z.string(), text: z.string(), author: z.string() })),
     }),
   ),
 });
@@ -53,6 +54,8 @@ type Bank = z.infer<typeof bankSchema>;
 
 export interface ContentPacks {
   lexiconPack: () => Promise<LexiconPack | null>;
+  /** True while the word list downloads. `lexiconPack` can give up waiting before that ends. */
+  isLexiconComing: () => boolean;
   course: (lang: Lang) => Promise<CoursePack | null>;
   /** What the planner of the practice strip asks. */
   planner: Pick<PlannerDeps, 'course' | 'topicWords' | 'lemmaOf' | 'bankSentences'>;
@@ -87,10 +90,15 @@ export function parseLexicon(file: JsonValue): LexiconPack {
   };
 }
 
-function bankSentence({ id, text, pairs }: Bank['sentences'][number]): BankSentence {
+function bankSentence({ id, text, author, pairs }: Bank['sentences'][number]): BankSentence {
   const gloss: BankSentence['gloss'] = {};
-  for (const pair of pairs) gloss[pair.lang] ??= pair.text;
-  return { id, target: text, gloss };
+  const credit: BankSentence['credit'] = { target: { id, author }, gloss: {} };
+  for (const pair of pairs) {
+    if (gloss[pair.lang] !== undefined) continue;
+    gloss[pair.lang] = pair.text;
+    credit.gloss[pair.lang] = { id: pair.id, author: pair.author };
+  }
+  return { id, target: text, gloss, credit };
 }
 
 /** Read once. A pack that is not here is asked for again, because it can arrive while the page is open. */
@@ -173,6 +181,7 @@ export function createContentPacks({
 
   return {
     lexiconPack: words,
+    isLexiconComing: () => arriving !== null,
     course,
     planner: {
       course,

@@ -10,11 +10,11 @@
   "rule": {
     "short": {
       "en": "The object of haben, kaufen or suchen changes for der words: der Hund, ich habe den Hund.",
-      "de": "Das Objekt von haben, kaufen oder suchen ändert sich bei der-Wörtern: der Hund, ich habe den Hund."
+      "de": "Das Objekt von haben, kaufen oder suchen ändert sich bei Wörtern mit der: der Hund, ich habe den Hund."
     },
     "body": {
       "en": "In {Ali kauft den Tisch} there are two nouns. Ali does something. The table is what he buys, it is the object. The form of the object is called accusative.\n\nOnly der words change: {der} becomes {den}, and {ein} becomes {einen}: {Ich habe einen Bruder.} Words with {die} and {das} stay as they are: {Ich habe eine Schwester.} {Ich kaufe das Brot.}\n\nThe one who acts never changes: {Der Hund ist hier.} After {sein} nothing changes either: {Das ist ein Hund.}\n\nThe verb {haben} loses its b with {du} and {er}: {du hast}, {er hat}.",
-      "de": "In {Ali kauft den Tisch} stehen zwei Nomen. Ali tut etwas. Der Tisch ist das, was er kauft, er ist das Objekt. Die Form des Objekts heißt Akkusativ.\n\nNur Wörter mit der ändern sich: Aus {der} wird {den}, aus {ein} wird {einen}: {Ich habe einen Bruder.} Wörter mit {die} und {das} bleiben, wie sie sind: {Ich habe eine Schwester.} {Ich kaufe das Brot.}\n\nWer etwas tut, ändert sich nie: {Der Hund ist hier.} Auch nach {sein} ändert sich nichts: {Das ist ein Hund.}\n\nDas Verb {haben} verliert bei {du} und {er} sein b: {du hast}, {er hat}."
+      "de": "In {Ali kauft den Tisch} stehen zwei Nomen. Ali tut etwas. Der Tisch wird gekauft. Er ist das Objekt. Die Form des Objekts heißt Akkusativ.\n\nNur Wörter mit der ändern sich: Aus {der} wird {den}, aus {ein} wird {einen}: {Ich habe einen Bruder.} Wörter mit {die} und {das} bleiben, wie sie sind: {Ich habe eine Schwester.} {Ich kaufe das Brot.}\n\nBei der Person oder Sache, die etwas tut, ändert sich nichts: {Der Hund ist hier.} Auch nach {sein} ändert sich nichts: {Das ist ein Hund.}\n\nDas Verb {haben} verliert bei {du} und {er} sein b: {du hast}, {er hat}."
     },
     "table": {
       "head": [{"en": "Group", "de": "Gruppe"}, {"en": "The one who acts", "de": "Wer etwas tut"}, {"en": "The object", "de": "Das Objekt"}],
@@ -32,12 +32,12 @@
     ],
     "contrast": {
       "en": {
-        "en": "English keeps this only in \"he\" and \"him\". Where you would say \"him\", a der word takes den: I see him, ich sehe den Mann.",
-        "de": "Das Englische hat das nur noch bei \"he\" und \"him\". Wo man \"him\" sagt, steht bei der-Wörtern den: I see him, ich sehe den Mann."
+        "en": "English keeps this only in words such as \"he\" and \"him\". Compare: \"He is here\", der Mann ist hier. \"I see him\", ich sehe den Mann.",
+        "de": "Das Englische hat das nur noch bei Wörtern wie \"he\" und \"him\". Vergleiche: \"He is here\", der Mann ist hier. \"I see him\", ich sehe den Mann."
       },
       "es": {
-        "en": "Spanish articles never change like this, and people take \"a\": \"veo a Lisa\". German has no extra word there: Ich sehe Lisa. The article shows the object.",
-        "de": "Spanische Artikel ändern sich so nicht, und bei Personen steht \"a\": \"veo a Lisa\". Das Deutsche hat dort kein Extrawort: Ich sehe Lisa. Das Objekt zeigt der Artikel."
+        "en": "Spanish articles never change like this, and people take \"a\": \"veo a Lisa\". German has no extra word there: Ich sehe Lisa. With der words the article shows the object: Ich sehe den Mann.",
+        "de": "Spanische Artikel ändern sich beim Objekt nicht, und vor Personen steht \"a\": \"veo a Lisa\". Das Deutsche hat dort kein zusätzliches Wort: Ich sehe Lisa. Bei Wörtern mit der zeigt der Artikel das Objekt: Ich sehe den Mann."
       },
       "tr": {
         "en": "Turkish marks the object too, but only a definite one: \"masayı\", \"bir masa\". In German ein changes as well: einen Tisch. And \"var\" becomes a verb, haben.",
@@ -221,7 +221,7 @@
       "wrong": [
         {"answer": "[hat|haben|habt|hast]", "tag": "de.verb.ending"}
       ],
-      "why": {"en": "German has hunger and thirst: Ich habe Hunger.", "de": "Hunger und Durst stehen mit haben: Ich habe Hunger."}
+      "why": {"en": "Hunger and thirst go with haben: Ich habe Hunger.", "de": "Hunger und Durst stehen mit haben: Ich habe Hunger."}
     },
     {
       "id": "de.a1.05.17", "type": "gap",
@@ -238,7 +238,7 @@
       "id": "de.a1.05.18", "type": "form",
       "lemma": "haben",
       "slot": "pres.er",
-      "gloss": {"en": "to have", "es": "tener", "tr": "sahip olmak"},
+      "gloss": {"en": "to have", "es": "tener", "tr": "var (birinin bir şeyi var)"},
       "accepted": ["[hat|er hat|sie hat|es hat]"],
       "wrong": [
         {"answer": "(er) [habt|habe|haben|hast]", "tag": "de.verb.ending"}
@@ -249,7 +249,7 @@
       "id": "de.a1.05.19", "type": "form",
       "lemma": "haben",
       "slot": "pres.du",
-      "gloss": {"en": "to have", "es": "tener", "tr": "sahip olmak"},
+      "gloss": {"en": "to have", "es": "tener", "tr": "var (birinin bir şeyi var)"},
       "accepted": ["(du) hast"],
       "wrong": [
         {"answer": "(du) [habst|hat|habe|haben|habt]", "tag": "de.verb.ending"}
@@ -260,7 +260,7 @@
       "id": "de.a1.05.20", "type": "form",
       "lemma": "haben",
       "slot": "pres.ihr",
-      "gloss": {"en": "to have", "es": "tener", "tr": "sahip olmak"},
+      "gloss": {"en": "to have", "es": "tener", "tr": "var (birinin bir şeyi var)"},
       "accepted": ["(ihr) habt"],
       "wrong": [
         {"answer": "(ihr) [hat|haben|hast|habe]", "tag": "de.verb.ending"}
@@ -274,7 +274,8 @@
         {"answer": "Paul hat ein Bruder und eine Schwester.", "tag": "de.case.acc-article"},
         {"answer": "Paul hat einen Bruder und [einen|ein] Schwester.", "tag": "de.gender.article"},
         {"answer": "Paul [habt|haben|habe] einen Bruder und eine Schwester.", "tag": "de.verb.ending"}
-      ]
+      ],
+      "why": {"en": "Haben loses its b with du, er and sie: du hast, er hat.", "de": "Haben verliert bei du, er und sie das b: du hast, er hat."}
     },
     {
       "id": "de.a1.05.22", "type": "translate",

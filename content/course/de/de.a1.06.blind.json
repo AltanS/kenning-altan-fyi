@@ -85,7 +85,7 @@
    }
   },
   "de.a1.06.13": {
-   "hash": "62f616159f9b6348",
+   "hash": "d574ea2901bfb827",
    "solvers": {
     "claude/sonnet-5-6": [],
     "google/gemma-4-e4b": []
@@ -134,7 +134,7 @@
    }
   },
   "de.a1.06.20": {
-   "hash": "3f256bc1d520a398",
+   "hash": "5c694b282ce6f808",
    "solvers": {
     "claude/sonnet-5-6": [],
     "google/gemma-4-e4b": []
@@ -169,7 +169,7 @@
    }
   },
   "de.a1.06.25": {
-   "hash": "5a26200ada53ad93",
+   "hash": "e28ac5a91014ec2c",
    "solvers": {
     "claude/sonnet-5-6": [],
     "google/gemma-4-e4b": []

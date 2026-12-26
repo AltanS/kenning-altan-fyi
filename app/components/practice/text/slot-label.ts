@@ -1,7 +1,10 @@
 /**
- * The plain name of a form: "Where to?" for the Turkish dative, "she, not" for a person in a negative.
- * The learner never sees a slot id. The names live in session.json: under `slot` the whole slot, first for one
- * language and then for all, under `tense` the word that follows a person. The present needs none.
+ * The plain name of a form: "Where to?" for the Turkish dative, "you, a question, now" for a person of a verb.
+ * The learner never sees a slot id. The names live in session.json: under `slot` the whole slot and under `tense`
+ * the words that follow a person, each first for one language and then for all.
+ *
+ * THE TIME IS ALWAYS NAMED. "You, a question" for gelmek is "geliyor musun" and "gelir misin", and in a review
+ * weeks after the unit nothing else on the screen says which one is meant.
  */
 import type { TFunction } from 'i18next';
 
@@ -35,8 +38,7 @@ export function slotName({ slot, lang, t }: { slot: string; lang: Lang; t: TFunc
   const pronoun = pronounOf(last, lang);
   const person = named(last);
   const tense = parts.slice(0, -1).join('_');
-  const when = tense === 'pres' ? '' : t(`tense.${tense}`, { defaultValue: '' });
-  const isKnown = (pronoun !== '' || person !== '') && (when !== '' || tense === 'pres');
-  if (!isKnown) return { pronoun: '', rest: named('other') };
-  return { pronoun, rest: `${pronoun === '' ? person : ''}${when === '' ? '' : `, ${when}`}` };
+  const when = t(`tense.${lang}_${tense}`, { defaultValue: '' }) || t(`tense.${tense}`, { defaultValue: '' });
+  if (when === '' || (pronoun === '' && person === '')) return { pronoun: '', rest: named('other') };
+  return { pronoun, rest: `${pronoun === '' ? person : ''}, ${when}` };
 }

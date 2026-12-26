@@ -5,19 +5,19 @@
   "level": "A1",
   "after": "de.a1.05",
   "title": {"en": "At the café", "de": "Im Café"},
-  "setting": {"en": "You are at a café. Order something to drink and to eat, then pay.", "de": "Du bist im Café. Bestelle etwas zu trinken und zu essen und bezahle dann."},
+  "setting": {"en": "You are at a café. Order something to drink and to eat, then pay.", "de": "Du bist im Café. Bestell etwas zu trinken und zu essen und bezahl dann."},
   "partner": {"name": "Jonas", "who": {"en": "the waiter", "de": "der Kellner"}, "address": "Sie"},
   "goals": [
     {
       "id": "drink",
-      "say": {"en": "Order a drink.", "de": "Bestelle ein Getränk."},
+      "say": {"en": "Order a drink.", "de": "Bestell ein Getränk."},
       "phrases": ["nehme * kaffee", "möchte * kaffee", "einen kaffee", "nehme * tee", "möchte * tee", "einen tee", "ein wasser"],
       "model": "Ich nehme einen Tee, bitte.",
       "gloss": {"en": "I will have a tea, please.", "es": "Un té, por favor.", "tr": "Ben bir çay alayım, lütfen."}
     },
     {
       "id": "food",
-      "say": {"en": "Order something to eat.", "de": "Bestelle etwas zu essen."},
+      "say": {"en": "Order something to eat.", "de": "Bestell etwas zu essen."},
       "phrases": ["nehme * suppe", "möchte * suppe", "nehme * kuchen", "möchte * kuchen", "ein stück kuchen", "haben sie suppe", "haben sie * suppe", "haben sie kuchen", "haben sie * kuchen"],
       "model": "Ich möchte eine Suppe. Dann nehme ich ein Stück Kuchen, bitte.",
       "gloss": {"en": "I would like a soup. Then I will have a piece of cake, please.", "es": "Quisiera una sopa. Después tomo un trozo de tarta, por favor.", "tr": "Bir çorba istiyorum. Sonra bir dilim kek alayım, lütfen."}
@@ -41,7 +41,7 @@
     {
       "id": "1",
       "partner": "Guten Tag! Was möchten Sie trinken?",
-      "gloss": {"en": "Good afternoon! What would you like to drink?", "es": "¡Buenas tardes! ¿Qué desea beber?", "tr": "İyi günler! Ne içmek istersiniz?"},
+      "gloss": {"en": "Hello! What would you like to drink?", "es": "¡Buenas! ¿Qué desea beber?", "tr": "İyi günler! Ne içmek istersiniz?"},
       "goal": "drink",
       "task": {
         "id": "de.scene.cafe.1", "type": "gap",

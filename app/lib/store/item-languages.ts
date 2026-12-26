@@ -8,28 +8,29 @@
 import { isLang, type Lang } from '#app/lib/lang';
 import { legacyReviewId } from '#app/lib/sync/wire';
 import { learningDay, wordKey, type FoldCard, type ReviewEvent } from '#app/lib/tutor/types';
+import type { Clock } from './clock';
 import type { KenningDb, Tally } from './db';
 import { parseKv } from './kv-values';
 import { addEvents } from './merge-rows';
 import type { ListItemRow } from './ports';
-import { editedRow, isLive, toStoredList, type LiveRow } from './saved-row';
+import { isLive, toStoredList, type LiveRow } from './saved-row';
 
 export interface FillLanguages {
   db: KenningDb;
+  clock: Clock;
   fold: FoldCard;
-  now: () => number;
   /** The language of a word on the server, by its headword id. */
   languages?: Readonly<Record<string, Lang>>;
 }
 
-/** Call it inside a read-write transaction on lists, listItems, reviewState, reviews, cards and kv. */
-export async function fillLanguages({ db, fold, now, languages = {} }: FillLanguages): Promise<void> {
-  const [deviceId, target, source] = await Promise.all([
-    readValue(db, 'deviceId'),
-    readValue(db, 'targetLanguage'),
-    readValue(db, 'sourceLanguage'),
-  ]);
-  if (deviceId === undefined) throw new Error('The store has no device id.');
+/**
+ * Call it inside a read-write transaction on lists, listItems, reviewState, reviews, cards and kv.
+ *
+ * This is no edit. The row keeps its stamp and is not sent for it, and every device fills in its own copy.
+ * With a new stamp, a program would win over what the reader wrote on another device in the meantime.
+ */
+export async function fillLanguages({ db, clock, fold, languages = {} }: FillLanguages): Promise<void> {
+  const [target, source] = await Promise.all([readValue(db, 'targetLanguage'), readValue(db, 'sourceLanguage')]);
   const lists = new Map(toStoredList(await db.rows('lists').toArray()).map((list) => [list.id, pairOf(list.languagePair)]));
 
   const saved = await db.rows('listItems').toArray();
@@ -40,10 +41,10 @@ export async function fillLanguages({ db, fold, now, languages = {} }: FillLangu
     const to = item.to ?? pair?.to ?? [target, source].find((lang) => lang !== 'detect' && lang !== from) ?? null;
     // Without `from` the other side would be a guess, and a guess would never be asked about again.
     if (from === null || to === null || to === 'detect') return [];
-    return [editedRow({ row: { ...item, from, to }, current: item, edit: { deviceId, at: now() } })];
+    return [{ ...item, from, to }];
   });
   await db.rows('listItems').bulkPut(filled);
-  await addEvents({ db, fold, events: await eventsOfTallies(db) });
+  await addEvents({ db, clock, fold, events: await eventsOfTallies(db) });
 }
 
 /** The server knows the language of these words, by headword id. */
@@ -51,7 +52,7 @@ export function headwordsWithoutLanguage(items: readonly ListItemRow[]): string[
   return [...new Set(items.flatMap((item) => (item.from === null && item.headwordId !== null ? [item.headwordId] : [])))];
 }
 
-async function readValue<K extends 'deviceId' | 'targetLanguage' | 'sourceLanguage'>(db: KenningDb, key: K) {
+async function readValue<K extends 'targetLanguage' | 'sourceLanguage'>(db: KenningDb, key: K) {
   const record = await db.kv.get(key);
   return parseKv(key, record?.value);
 }

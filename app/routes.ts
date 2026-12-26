@@ -1,5 +1,7 @@
 import { type RouteConfig, route, layout, index } from '@react-router/dev/routes';
 
+import { APP_REDIRECTS } from './lib/shell/contract';
+
 export default [
   // =============================================================================
   // Public Routes (No Auth Required)
@@ -16,13 +18,8 @@ export default [
   // because enrichment writes them and the CLI reads them; the REST surface
   // over them had no caller at all.
 
-  // The product's own verb, over the API (M195/03). ONE endpoint answers a word
-  // and a sentence, and the body carries no `kind`: the branch is decided by the
-  // same `normalizeQuery` call the search loader makes, so the API and the
-  // screen can never disagree about what a phrase is. It is a bearer-token route
-  // rather than a session one because its caller is a script or the CLI, not a
-  // fetcher inside a rendered page, which is the same line `/api/v1/transcribe`
-  // sits on the other side of.
+  // One word or one sentence, over the API (M195/03). SUPERADMIN ONLY: it may
+  // start a billed run, and an ordinary key gets a 410.
   route('/api/v1/translate', 'routes/api.v1.translate.ts'),
   // The operator's complaint queue, the rows `/super/llm` renders. Superadmin
   // only: a score is an operator's instrument here, never public data.
@@ -48,17 +45,6 @@ export default [
   // to serve. The endpoints that served it, `/api/v1/auth/*` and
   // `/api/v1/sync/key-records`, went with the encrypted layer.
   route('/api/v1/sync/blob', 'routes/api.v1.sync.blob.ts'),
-
-  // Voice input's server half: a recorded clip in, a line of text out. It sits
-  // under `/api/v1/` for the flat naming, NOT for the bearer token: the caller
-  // is a browser with no Web Speech API, not an API client.
-  //
-  // GATED INLINE since M184, by its own account check rather than by a layout:
-  // it is a resource route with no chrome and it must answer a refusal in JSON,
-  // because a `fetch` cannot make sense of a redirect to a sign-in page. The
-  // per-IP and per-session hourly limits and the daily budget cap all stay
-  // behind that check, as defence in depth.
-  route('/api/v1/transcribe', 'routes/api.v1.transcribe.ts'),
 
   // What build this server is running. PUBLIC and unauthenticated, like
   // `/healthcheck` and unlike every other `/api/` route here: its caller is the
@@ -86,91 +72,36 @@ export default [
   route('/api/v2/sync/carry-over', 'routes/api.v2.sync.carry-over.ts'),
   route('/api/v2/headwords/languages', 'routes/api.v2.headwords.languages.ts'),
 
-  // Public and read only, unlike the bearer-token `/api/v1/*` routes above.
+  // =============================================================================
+  // For tabs that still run an old build: they read or record, they start nothing
+  // =============================================================================
+  // Where a cached answer stands. Public and read only.
   route('/api/enrichment/:headwordId', 'routes/api.enrichment.$headwordId.ts'),
-
-  // A public POST, gated by the SESSION rather than by a bearer token: the
-  // caller is a fetcher inside an already-rendered entry page, not an API
-  // client. The path deliberately sits BESIDE `/api/enrichment/`, not under it:
-  // as `/api/enrichment/vote` it would be shadowed by the `:headwordId` dynamic
-  // segment above and every vote would reach the poll loader instead.
-  route('/api/enrichment-vote', 'routes/api.enrichment-vote.ts'),
-
-  // The "Write the explanation" button's POST (M209). It sits BESIDE
-  // `/api/enrichment/`, for the reason the vote route does: as
-  // `/api/enrichment/request/:headwordId` the `:headwordId` segment above would
-  // swallow it. It spends, so it carries `authMiddleware` in the file, and it
-  // runs the same two guards (rate limit, budget) a page load does.
-  route('/api/enrichment-request/:headwordId', 'routes/api.enrichment-request.$headwordId.ts'),
-
-  // The translation pane's two halves (M193/02). The GET is public and read
-  // only, exactly like `/api/enrichment/:headwordId`: it reports where a pair
-  // stands and never enqueues, because the pane polls it every three seconds.
-  // The retry POST is the only other place a translation run is ever started,
-  // and it carries `authMiddleware` in the file: it spends money, so it needs an
-  // account, and under `/api/` that middleware refuses with a 401 in JSON rather
-  // than a redirect a `fetch` could not act on.
-  //
-  // THE RETRY PATH SITS UNDER THE DYNAMIC SEGMENT, NOT BESIDE IT, and that is
-  // safe here where `/api/enrichment-vote` was not: `retry` is a THIRD segment,
-  // so it cannot be swallowed by `:headwordId`, which matches exactly one.
-  // The vote on ONE translated word (M194/03). It sits BESIDE `/api/translation/`
-  // for the reason the enrichment vote sits beside `/api/enrichment/`: as
-  // `/api/translation/vote` the `:headwordId` segment below would swallow it and
-  // every vote would reach the poll loader instead of the action.
+  route('/api/translation/:headwordId', 'routes/api.translation.$headwordId.ts'),
+  // A sentence and a room belong to a reader, so these two need the session.
+  route('/api/translation-phrase', 'routes/api.translation-phrase.ts'),
+  route('/api/rooms/:id', 'routes/api.rooms.$id.ts'),
+  // One row for the reader who sent it. No run follows a vote.
   route('/api/translation-vote', 'routes/api.translation-vote.ts'),
-  // The reader's own search log, written from the screen that ran the search.
-  // Session-authenticated, like every other fetcher route here: its caller is a
-  // component inside a rendered page, not a script. The two screens that RENDER
-  // the log read it through their own loaders, so this path only writes.
+  route('/api/explanation-vote', 'routes/api.explanation-vote.ts'),
   route('/api/search-history', 'routes/api.search-history.ts'),
-  // One quiz deck's server half: this reader's matching search history, their
-  // answered `/explain` questions, and the shared scaffold pool for the pair
-  // (M203). It resolves the session itself rather than sitting under
-  // `_app.gated`, because `routes/quiz.tsx`'s `clientLoader` calls it with
-  // `fetch`, the same way `routes/api.search-history.ts` is called from
-  // `RecordSearch`.
+  // The cards that are there already. It orders no new ones.
   route('/api/quiz-deck', 'routes/api.quiz-deck.ts'),
 
-  route('/api/translation/:headwordId', 'routes/api.translation.$headwordId.ts'),
-  route('/api/translation/:headwordId/retry', 'routes/api.translation.$headwordId.retry.ts'),
-  // Where a reader says the generated answer is wrong (M197). A THIRD segment,
-  // like `retry` above and for the same reason: `:headwordId` matches exactly
-  // one segment, so this path cannot be swallowed by it. It carries
-  // `authMiddleware` in the file too, because it records a row against an
-  // account and may order a paid re-run.
-  route('/api/translation/:headwordId/reject', 'routes/api.translation.$headwordId.reject.ts'),
-
-  // The same two halves for a typed SENTENCE (M195/01). Both sit BESIDE
-  // `/api/translation/`, for the reason the vote route does: as
-  // `/api/translation/phrase` the `:headwordId` segment above would swallow them
-  // and every poll would reach the word loader. Both carry `authMiddleware` in
-  // the file, and the GET is gated where the word poll is public: no public
-  // surface serves a translated sentence, so an ungated read here would be a way
-  // to reach this installation's paid answers without ever signing in.
-  route('/api/translation-phrase', 'routes/api.translation-phrase.ts'),
-  route('/api/translation-phrase/retry', 'routes/api.translation-phrase.retry.ts'),
-
-  // The same two halves for a typed QUESTION (M198). Both carry
-  // `authMiddleware` in the file, for the reason the phrase pair does: no public
-  // surface serves an explanation, so an ungated read here would be a way to
-  // reach this installation's paid answers without ever signing in. The retry
-  // path sits under the `/api/explain` prefix as a SECOND segment, and nothing
-  // dynamic stands above it, so there is no segment for it to be swallowed by.
+  // =============================================================================
+  // Ended: they started a billed run, or sent a text or a voice to a provider
+  // =============================================================================
+  // Each answers 410 to everybody and imports nothing but that answer. The body
+  // has the shape its old screen reads, so an old tab says that it did not work
+  // and keeps what it shows. `no-reader-reaches-a-provider.test.ts` holds both.
+  route('/api/v1/transcribe', 'routes/api.v1.transcribe.ts'),
   route('/api/explain', 'routes/api.explain.ts'),
   route('/api/explain/retry', 'routes/api.explain.retry.ts'),
-  // The vote on ONE written explanation (M200/02). Flat, beside the other two
-  // vote paths rather than under `/api/explain/`, for the reason they are flat:
-  // a vote is an action on a row the reader already has, not a second read of
-  // the question, and keeping the three votes side by side is what makes it
-  // obvious they share a gate and a shape.
-  route('/api/explanation-vote', 'routes/api.explanation-vote.ts'),
-
-  // One topic room's two halves, the same shape as the explain pair. Both carry
-  // `authMiddleware` in the file and both are filtered by the owner. The GET is
-  // what the room page polls and it never enqueues; the retry POST is, with the
-  // create form on `/rooms`, the only place a room build starts.
-  route('/api/rooms/:id', 'routes/api.rooms.$id.ts'),
+  route('/api/enrichment-vote', 'routes/api.enrichment-vote.ts'),
+  route('/api/enrichment-request/:headwordId', 'routes/api.enrichment-request.$headwordId.ts'),
+  route('/api/translation/:headwordId/retry', 'routes/api.translation.$headwordId.retry.ts'),
+  route('/api/translation/:headwordId/reject', 'routes/api.translation.$headwordId.reject.ts'),
+  route('/api/translation-phrase/retry', 'routes/api.translation-phrase.retry.ts'),
   route('/api/rooms/:id/retry', 'routes/api.rooms.$id.retry.ts'),
 
   // =============================================================================
@@ -196,24 +127,8 @@ export default [
     // Where the service worker sends a server page that it could not reach.
     route('/offline', 'routes/offline.tsx'),
 
-    // The earlier screens that never had a server loader. They read the device's
-    // own store, and they stay until Practice and Notebook have taken over what
-    // they do. Then `redirects.tsx` answers their paths.
-    route('/lists', 'routes/lists.tsx'),
-    route('/lists/:listId', 'routes/lists.$listId.tsx'),
-    route('/lists/:listId/review', 'routes/lists.$listId.review.tsx'),
-    // The daily nudge's session. The three words it picks come from ANY list,
-    // so there is no list id to hang them off: the entry ids travel in
-    // `?entries=`, and the screen resolves them against the device's own store.
-    route('/review', 'routes/review.tsx'),
-    route('/favourites', 'routes/favourites.tsx'),
-    // Favourites come from the device and the rest of the deck from
-    // `/api/quiz-deck`, so offline it is a shorter deck, not an error.
-    route('/quiz', 'routes/quiz.tsx'),
-
-    // Every other old app path (`APP_REDIRECTS` of the contract).
-    route('/search', 'routes/redirects.tsx'),
-    route('/translate', 'routes/redirects.tsx', { id: 'redirects-translate' }),
+    // Every old app path. One file answers them all, so each needs an id.
+    ...Object.keys(APP_REDIRECTS).map((path) => route(path, 'routes/redirects.tsx', { id: `redirect ${path}` })),
   ]),
 
   // =============================================================================
@@ -236,27 +151,6 @@ export default [
       // Attribution is a licence obligation, so it has to be readable by anybody
       // who can see the data, and that is everybody now.
       route('/attribution', 'routes/attribution.tsx'),
-
-      // TRANSITION, from here to the end of this layout: the old screens that
-      // still read a loader (`SERVER_SCREENS` of the contract). Whoever removes
-      // the loader moves the route up under `_app`.
-      //
-      // `/translate` STAYS OUTSIDE THE GATED BLOCK. Its own loader decides per
-      // request: an empty `q` without an account goes to `/welcome`, any other
-      // `q` to `/sign-in?next=`. Behind the gate a stranger who opens the app
-      // would land on a sign-in form instead of the front door.
-      layout('routes/_app.gated.tsx', { id: '_app_gated' }, [
-        route('/explain', 'routes/explain.tsx'),
-        // What this reader has asked, and one page per question (M198). The rows
-        // live in `explanation_asks`, which carries the reader; the ANSWERS live
-        // in the readerless `explanations` ledger. The gate is doing real work
-        // here: these rows are free text a person typed.
-        route('/explanations', 'routes/explanations.tsx'),
-        route('/explanations/:id', 'routes/explanations.$id.tsx'),
-        route('/entry/:headwordId', 'routes/entry.$headwordId.tsx'),
-        route('/rooms', 'routes/rooms.tsx'),
-        route('/rooms/:id', 'routes/rooms.$id.tsx'),
-      ]),
     ]),
 
     // ── The account doors (M191/03) ──────────────────────────────────────
@@ -276,18 +170,6 @@ export default [
     ]),
 
     layout('routes/_public.tsx', { id: '_public' }, [
-      // The front door (M199). One card: what this product does, then the two
-      // doors. It is in `_public` and not in the app shell on purpose, and that
-      // is the whole change: a stranger used to be handed the sidebar, the
-      // language bar, the mode switch and the input card, and could operate none
-      // of them. This layout has no navigation at all, so there is nothing on
-      // screen here that refuses the reader looking at it.
-      //
-      // ITS LOADER SENDS A SIGNED-IN READER TO `/`. It refuses nobody: it
-      // answers a question the reader has already finished, exactly as
-      // `/sign-in` and `/sign-up` do.
-      route('/welcome', 'routes/welcome.tsx'),
-
       // The three legal documents, all under `/legal/` rather than at the root.
       // One prefix keeps them together in a sitemap, in a footer and in a link
       // somebody pastes into a support thread, and it leaves the root namespace
@@ -299,20 +181,9 @@ export default [
       route('/legal/privacy', 'routes/legal/privacy.tsx'),
       route('/legal/terms', 'routes/legal/terms.tsx'),
 
-      // The public browse section (M200): answered questions anyone may read,
-      // signed in or not. It is in `_public` rather than in the app shell for the
-      // reason `/welcome` is: the shell's sidebar offers lists, favourites and
-      // history, every one of them a dead end for a stranger. The two doors sit
-      // in the page's own body instead.
-      //
-      // ABOVE THE CATCH-ALL, because `route('*')` below matches everything and a
-      // route registered after it never runs.
-      //
-      // `:id` HERE IS `explanations.id`, a different id space from the private
-      // `/explanations/:id`, which addresses the reader's own ask log. The file
-      // names differ by the `browse.` prefix on purpose.
-      route('/browse/explanations', 'routes/browse.explanations.tsx'),
-      route('/browse/explanations/:id', 'routes/browse.explanations.$id.tsx'),
+      // Questions and answers that were public. Both addresses say 410 now. Above
+      // the catch-all, which would answer 404.
+      route('/browse/explanations/:id?', 'routes/browse.explanations.tsx'),
 
       // Catch-all: unmatched URLs get 404 inside the layout
       route('*', 'routes/$.tsx'),
@@ -331,9 +202,9 @@ export default [
       route('/super', 'routes/super/index-redirect.ts'),
       // The model configuration enrichment reads out of `app_settings`.
       route('/super/llm', 'routes/super/llm.tsx'),
-      // The moderation queue for the public browse pages (M200): what readers
-      // have reported, and what has been taken down. A hide is written against
-      // the question's own cache key, so the ledger row itself is never touched.
+      // What readers reported on the public pages while there were some (M200), and
+      // what was taken down. A hide is written against the question's own cache
+      // key, so the ledger row itself is never touched.
       route('/super/explanations', 'routes/super/explanations.tsx'),
       // What the server believes the caller's IP is, for checking the
       // `TRUST_PROXY` hop count against a live reverse proxy.

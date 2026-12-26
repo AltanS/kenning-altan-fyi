@@ -4,18 +4,19 @@
  * The file holds everything on this device, also what this build cannot read. Two things are not in it:
  * text of an imported dictionary, which must not leave the device, and what the reader deleted.
  *
- * A row that comes back is a NEW EDIT of this device. The reader asks for it now, so it wins over what
- * other devices have, also over a deletion. A file is read to its end before the first row is written.
+ * How the rows of a file meet the ones that are here stands in restore.ts.
  */
 import { z } from 'zod';
 
-import { jsonValueSchema } from '#app/lib/json';
+import { jsonValueSchema, type JsonValue } from '#app/lib/json';
 import type { ReviewEvent } from '#app/lib/tutor/types';
-import type { QuarantinedRow, Tally } from './db';
+import type { Clock } from './clock';
+import { ASIDE, type QuarantinedRow, type Tally } from './db';
 import type { DeviceStore } from './dexie-store';
+import type { OldText } from './legacy-file';
 import { readOldRows } from './legacy-rows';
 import type { LocalOnly, RowCollection, Rows, Store, Stored } from './ports';
-import { eventSchema, rowSchemas } from './row-schemas';
+import { readFileRows, type FileRows, type FileTables } from './restore';
 import { isLive } from './saved-row';
 
 /** Versions 1 to 3 are files of the old build. */
@@ -75,72 +76,83 @@ function withoutLocal<T extends { id: string; local?: LocalOnly }>(row: T): T {
   return copy;
 }
 
-const tallySchema = z.object({
-  id: z.string().min(1),
-  gotItCount: z.int().nonnegative(),
-  stillLearningCount: z.int().nonnegative(),
-  lastReviewedAt: z.int(),
-}) satisfies z.ZodType<Tally>;
+const fileSchema = z.object({
+  schemaVersion: z.int().positive(),
+  exportedAt: z.string(),
+  data: z.record(z.string(), z.array(jsonValueSchema)),
+});
+const withId = z.object({ id: z.string() });
+const asideSchema = z.object({ source: z.string(), id: z.string(), text: z.string() }) satisfies z.ZodType<QuarantinedRow>;
 
-const dataSchema = z.object({
-  lists: z.array(rowSchemas.lists).default([]),
-  listItems: z.array(rowSchemas.listItems).default([]),
-  notes: z.array(rowSchemas.notes).default([]),
-  favorites: z.array(rowSchemas.favorites).default([]),
-  history: z.array(rowSchemas.history).default([]),
-  documents: z.array(rowSchemas.documents).default([]),
-  profile: z.array(rowSchemas.profile).default([]),
-  items: z.array(rowSchemas.items).default([]),
-  reviews: z.array(eventSchema).default([]),
-  tallies: z.array(tallySchema).default([]),
-  unreadable: z.array(z.object({ source: z.string(), id: z.string(), text: z.string() })).default([]),
-}) satisfies z.ZodType<BackupData>;
+/** A file that was read, before its rows are. */
+export interface ParsedBackup {
+  schemaVersion: number;
+  exportedAt: string;
+  tables: FileTables;
+  /** What the device that made the file could not read. */
+  unreadable: QuarantinedRow[];
+}
 
-const fileSchema = z.object({ schemaVersion: z.int().positive(), exportedAt: z.string(), data: jsonValueSchema });
-const oldDataSchema = z.record(z.string(), z.array(z.looseObject({ id: z.string() })));
+/** Why a file cannot come in. The message holds nothing of the file, because that can be anything. */
+export class BackupError extends Error {
+  /** 'not-ours': no export of this app, or a damaged one. 'newer': made by a newer build. */
+  readonly kind: 'not-ours' | 'newer';
 
-/** Throws on a file that is not whole, and on one of a newer build. */
-export async function parseBackup(text: string): Promise<BackupFile> {
-  const { schemaVersion, exportedAt, data } = fileSchema.parse(JSON.parse(text));
+  constructor({ kind, message }: { kind: BackupError['kind']; message: string }) {
+    super(message);
+    this.name = 'BackupError';
+    this.kind = kind;
+  }
+}
+
+/** Throws a {@link BackupError}. A single bad row is no reason to. */
+export function parseBackup(text: string): ParsedBackup {
+  const file = fileSchema.safeParse(parsedJson(text));
+  if (!file.success) throw new BackupError({ kind: 'not-ours', message: 'The file is no export of this app, or it is damaged.' });
+  const { schemaVersion, exportedAt, data } = file.data;
   if (schemaVersion > BACKUP_VERSION) {
-    throw new Error(`The backup has version ${schemaVersion}. This build reads up to version ${BACKUP_VERSION}.`);
+    throw new BackupError({ kind: 'newer', message: `The backup has version ${schemaVersion}. This build reads up to version ${BACKUP_VERSION}.` });
   }
-  const current = schemaVersion === BACKUP_VERSION ? data : await fromOldFile(oldDataSchema.parse(data));
-  return { schemaVersion: BACKUP_VERSION, exportedAt, data: dataSchema.parse(current) };
+  const { unreadable = [], ...rows } = data;
+  return {
+    schemaVersion,
+    exportedAt,
+    tables: new Map(Object.entries(rows).map(([table, values]) => [table, values.map((value, index) => textOf(value, index))] as const)),
+    unreadable: unreadable.map((value, index) => asideSchema.safeParse(value).data ?? unnamed(value, index)),
+  };
 }
 
-/** The old build also exported what was deleted. Nothing brings that back. */
-async function fromOldFile(data: z.infer<typeof oldDataSchema>) {
-  const tables = Object.entries(data).map(([table, rows]) => {
-    return [table, rows.map((row) => ({ id: row.id, text: JSON.stringify(row) }))] as const;
-  });
-  const { rows, tallies, unreadable } = await readOldRows({ tables: new Map(tables), source: 'backup', deviceId: 'backup' });
-  const [bad] = unreadable;
-  if (bad !== undefined) throw new Error(`The backup holds a row that cannot be read: ${bad.source} ${bad.id}.`);
-  const live = [...rows].map(([collection, list]) => [collection, list.filter((row) => isLive(row))] as const);
-  return { ...Object.fromEntries(live), tallies: tallies.filter((tally) => isLive(tally)) };
-}
-
-/** Rows under `unreadable` stay in the file only. This build could not read them, so it has nowhere to put them. */
-export async function writeBackup({ target, file }: { target: BackupSource; file: BackupFile }): Promise<void> {
-  const { store, tallies } = target;
-  const { data } = file;
-  await putAll({ store, name: 'lists', rows: data.lists });
-  await putAll({ store, name: 'listItems', rows: data.listItems });
-  await putAll({ store, name: 'notes', rows: data.notes });
-  await putAll({ store, name: 'favorites', rows: data.favorites });
-  await putAll({ store, name: 'history', rows: data.history });
-  await putAll({ store, name: 'documents', rows: data.documents });
-  await putAll({ store, name: 'profile', rows: data.profile });
-  await putAll({ store, name: 'items', rows: data.items });
-  // The log is insert-only, so an answer that is here already stays as it is.
-  const known = new Set((await store.reviews.since(0)).map((event) => event.id));
-  for (const event of data.reviews) {
-    if (!known.has(event.id)) await store.reviews.append(event);
+/** null when it is no JSON, which is no file of this app either. */
+function parsedJson(text: string): JsonValue {
+  try {
+    return jsonValueSchema.parse(JSON.parse(text));
+  } catch {
+    return null;
   }
-  await tallies.restore(data.tallies);
 }
 
-async function putAll<C extends RowCollection>({ store, name, rows }: { store: Store; name: C; rows: readonly Rows[C][] }): Promise<void> {
-  for (const row of rows) await store.rows[name].put(row);
+function unnamed(value: JsonValue, index: number): QuarantinedRow {
+  const { id, text } = textOf(value, index);
+  return { source: `${ASIDE.file}:unreadable`, id, text };
+}
+
+function textOf(value: JsonValue, index: number): OldText {
+  return { id: withId.safeParse(value).data?.id ?? `#${index}`, text: JSON.stringify(value) };
+}
+
+/** Reads the rows of a file, of this build or of the old one. */
+export async function rowsOfBackup({ backup, clock, deviceId }: { backup: ParsedBackup; clock: Clock; deviceId: string }): Promise<FileRows> {
+  const { schemaVersion, tables, unreadable } = backup;
+  if (schemaVersion === BACKUP_VERSION) {
+    const file = readFileRows({ tables, clock, deviceId });
+    return { ...file, unreadable: [...file.unreadable, ...unreadable] };
+  }
+  // The old build also exported what was deleted. Nothing brings that back.
+  const old = await readOldRows({ tables, source: ASIDE.oldFile, deviceId });
+  return {
+    rows: new Map([...old.rows].map(([collection, rows]) => [collection, rows.filter((row) => isLive(row))] as const)),
+    reviews: [],
+    tallies: old.tallies.filter((tally) => isLive(tally)),
+    unreadable: [...old.unreadable, ...unreadable],
+  };
 }

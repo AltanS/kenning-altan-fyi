@@ -4,7 +4,7 @@ import { describe, it } from 'node:test';
 import { filterFragment, listAddress, readFilterFragment } from '../../../app/components/notebook/list-address.ts';
 import { loadSavedPage } from '../../../app/components/notebook/load-saved.ts';
 import { createList, moveToList, removeFromList, toggleStar, writeNote } from '../../../app/components/notebook/saved-actions.ts';
-import { noteItem, notesOf, selectWords, type SavedWord } from '../../../app/components/notebook/saved-model.ts';
+import { notePlace, notesOf, selectWords, type SavedWord } from '../../../app/components/notebook/saved-model.ts';
 import { createMemoryStore } from '../../../app/lib/store/memory.ts';
 import { favoriteId, type Store } from '../../../app/lib/store/ports.ts';
 
@@ -50,9 +50,9 @@ describe('newest first', () => {
 
     it(`stays put when the note is edited or the word changes lists, ${rows}`, async () => {
       const { store, listId } = await seeded({ addedAt });
-      const item = noteItem(await wordOf(store, 'old'), null);
-      assert.ok(item);
-      await writeNote({ store, item, note: 'n' });
+      const place = notePlace(await wordOf(store, 'old'), null);
+      assert.ok(place);
+      await writeNote({ store, place, note: 'n' });
       assert.deepEqual(await newestFirst(store), ['young', 'old']);
       const other = await createList({ store, name: 'Trip' });
       await moveToList({ store, word: await wordOf(store, 'old'), listId: other });
@@ -78,9 +78,10 @@ describe('the note of a word', () => {
     const row = { headwordId: null, senseId: null, lemma: 'old', translationSnapshot: 'x', from: 'tr', to: 'en' } as const;
     await store.rows.listItems.put({ id: 'second', listId: other, note: 'kept', ...row });
     const word = await wordOf(store, 'old');
-    assert.equal(noteItem(word, null)?.id, 'second');
-    assert.equal(noteItem(word, listId)?.id, 'old');
-    await writeNote({ store, item: noteItem(word, listId)!, note: '  mine ' });
+    assert.equal(notePlace(word, null)?.item?.id, 'second');
+    const place = notePlace(word, listId);
+    assert.equal(place?.item?.id, 'old');
+    await writeNote({ store, place: place!, note: '  mine ' });
     assert.deepEqual(notesOf(await wordOf(store, 'old'), null).toSorted(), ['kept', 'mine']);
   });
 });

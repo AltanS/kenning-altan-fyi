@@ -8,7 +8,7 @@
   "goal": {"en": "Say what somebody is, how they feel and where they are.", "de": "Du sagst, was jemand ist, wie es ihm geht und wo er ist."},
   "requires": ["es.a1.01", "es.a1.03"],
   "rule": {
-    "short": {"en": "Ser says what something is: es alta. Estar says how it is now and where: está cansada, está aquí.", "de": "Ser sagt, was etwas ist: es alta. Estar sagt, wie es gerade ist und wo: está cansada, está aquí."},
+    "short": {"en": "Ser says what somebody or something is: es alta. Estar says the state and the place: está cansada, está aquí.", "de": "Ser sagt, was jemand oder etwas ist: es alta. Estar nennt Zustand und Ort: está cansada, está aquí."},
     "body": {
       "en": "Spanish has two verbs for \"to be\".\n\n{ser} says who or what somebody is: the name, the job, where they come from, what they look like, what they are like. {Clara es médica.} {Clara es alta.} The day and the time go with {ser} too: {Hoy es lunes.}\n\n{estar} says how somebody feels, what state a thing is in, and where it is: {Clara está cansada.} {La puerta está cerrada.} {Madrid está en España.}\n\nThe question helps. {¿Cómo es Clara?} asks what she is like. {¿Cómo está Clara?} asks how she is feeling.\n\nDo not think of \"for ever\" and \"for now\". A city never moves, and still it is {está}, because the sentence says where.",
       "de": "Das Spanische hat zwei Verben für \"sein\".\n\n{ser} sagt, wer oder was jemand ist: Name, Beruf, Herkunft, Aussehen und Art. {Clara es médica.} {Clara es alta.} Auch der Tag und die Uhrzeit stehen mit {ser}: {Hoy es lunes.}\n\n{estar} sagt, wie es jemandem geht, in welchem Zustand etwas ist und wo es ist: {Clara está cansada.} {La puerta está cerrada.} {Madrid está en España.}\n\nDie Frage hilft dir. {¿Cómo es Clara?} fragt nach Aussehen und Art. {¿Cómo está Clara?} fragt, wie es ihr geht.\n\nDenk nicht an \"für immer\" und \"nur jetzt\". Eine Stadt bewegt sich nie, und trotzdem heißt es {está}, denn der Satz sagt, wo sie ist."
@@ -32,21 +32,21 @@
     ],
     "contrast": {
       "en": {
-        "en": "English has one verb: \"she is tall, she is tired, she is here\". Ask what the sentence tells you: what she is, {es}, or how and where she is, {está}.",
+        "en": "English has one verb: \"she is tall, she is tired, she is here\". Ask what the sentence tells you: what she is, {es}, or how she feels and where she is, {está}.",
         "de": "Das Englische hat ein Verb: \"she is tall, she is tired, she is here\". Frag dich, was der Satz sagt: was sie ist, {es}, oder wie es ihr geht und wo sie ist, {está}."
       },
       "de": {
-        "en": "German has one verb, \"sein\". When you could say \"sich befinden\" or \"sich fühlen\", take {estar}. For the rest take {ser}.",
-        "de": "Das Deutsche hat ein Verb, \"sein\". Passt \"sich befinden\" oder \"sich fühlen\", nimm {estar}. Sonst nimm {ser}."
+        "en": "German has one verb, \"sein\". Take {estar} when \"sich befinden\" or \"sich fühlen\" fits, or when it is about a state. For the rest take {ser}.",
+        "de": "Das Deutsche hat ein Verb, \"sein\". Nimm {estar}, wenn \"sich befinden\" oder \"sich fühlen\" passt oder wenn es um einen Zustand geht. Sonst nimm {ser}."
       },
       "tr": {
-        "en": "Turkish has one ending for both. The ending -de is a bridge: where Turkish says \"evde\", Spanish says {está en casa}. How somebody feels takes {estar} too: {está cansada}, yorgun.",
-        "de": "Das Türkische hat für beides eine Endung. Die Endung -de ist eine Brücke: Wo das Türkische \"evde\" sagt, heißt es {está en casa}. Auch wie sich jemand fühlt, steht mit {estar}: {está cansada}, yorgun."
+        "en": "Turkish uses the same endings for both. The ending -de helps you: where Turkish says \"evde\", Spanish says {está en casa}. How somebody feels takes {estar} too: {está cansada}, yorgun.",
+        "de": "Das Türkische nimmt für beides dieselben Endungen. Die Endung -de hilft dir: Wo das Türkische \"evde\" sagt, heißt es {está en casa}. Auch wie sich jemand fühlt, steht mit {estar}: {está cansada}, yorgun."
       }
     },
     "mix": [
-      {"target": "¿Cómo |es| Ana?", "gloss": {"en": "What is Ana like?", "de": "Wie ist Ana so?", "tr": "Ana nasıl biri?"}, "says": {"en": "It asks what kind of person she is.", "de": "Es fragt, was für ein Mensch sie ist."}},
-      {"target": "¿Cómo |está| Ana?", "gloss": {"en": "How is Ana?", "de": "Wie geht es Ana?", "tr": "Ana nasıl, iyi mi?"}, "says": {"en": "It asks how she is feeling.", "de": "Es fragt, wie es ihr geht."}}
+      {"target": "¿Cómo |es| Ana?", "gloss": {"en": "What is Ana like?", "de": "Wie ist Ana so?", "tr": "Ana nasıl biri?"}, "says": {"en": "It asks what kind of person she is.", "de": "Die Frage ist, was für ein Mensch sie ist."}},
+      {"target": "¿Cómo |está| Ana?", "gloss": {"en": "How is Ana?", "de": "Wie geht es Ana?", "tr": "Ana nasıl, iyi mi?"}, "says": {"en": "It asks how she is feeling.", "de": "Die Frage ist, wie es ihr geht."}}
     ]
   },
   "tags": ["es.ser-for-estar", "es.estar.person", "es.estar-for-ser", "es.ser.person", "es.ser.missing", "es.adj.agreement", "es.article.missing", "es.ser.de-origin"],
@@ -327,5 +327,5 @@
     }
   ],
   "triggers": {"slots": [], "words": ["estoy", "estás", "está", "estamos", "estáis", "están", "estar"]},
-  "checks": []
+  "checks": ["blind2"]
 }

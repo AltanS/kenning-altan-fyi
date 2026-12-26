@@ -120,8 +120,23 @@ function checkWord(concept: Concept, lang: Lang): string[] {
   return problems;
 }
 
+const CITED = /\{([^{}]+)\}/gu;
+
+/** The note about one language cites words of it, so all four texts cite the same ones. */
+function checkNote(concept: Concept, about: Lang): string[] {
+  const note = concept.notes?.[about];
+  if (note === undefined) return [];
+  const cited = (text: string): string => [...text.matchAll(CITED)].map(([, word]) => word).join(', ');
+  const say = (lang: Lang, text: string): string => concept.id + ' ' + about + ' note, ' + lang + ': ' + text;
+  return LANGS.flatMap((lang) => [
+    ...(/[–—!]/u.test(note[lang]) ? [say(lang, 'a long dash or an exclamation mark in "' + note[lang] + '"')] : []),
+    ...(/[{}]/u.test(note[lang].replace(CITED, '')) ? [say(lang, 'a brace without its other half in "' + note[lang] + '"')] : []),
+    ...(cited(note[lang]) === cited(note.en) ? [] : [say(lang, 'cites "' + cited(note[lang]) + '", and English cites "' + cited(note.en) + '"')]),
+  ]);
+}
+
 export function checkConcepts(concepts: readonly Concept[]): string[] {
-  const problems = concepts.flatMap((concept) => LANGS.flatMap((lang) => [...checkWord(concept, lang), ...checkSentence(concept, lang)]));
+  const problems = concepts.flatMap((concept) => LANGS.flatMap((lang) => [...checkWord(concept, lang), ...checkSentence(concept, lang), ...checkNote(concept, lang)]));
   for (const lang of LANGS) {
     for (const [text, group] of repeated(concepts, (concept) => concept.example[lang])) problems.push(lang + ' "' + text + '" is the example of ' + group.map((concept) => concept.id).join(', '));
   }

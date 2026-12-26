@@ -3,41 +3,59 @@ import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { Link } from '#app/components/link';
+import type { DocumentRow } from '#app/lib/store/ports';
 import { useLive, useStore } from '#app/lib/store/use-live';
 import { EmptyPage } from './empty-page';
 import { NotebookViews } from './notebook-views';
 import { NOTE_KIND_KEYS, noteDay, titleLang } from './notes-model';
+import { runUndoable } from './undo-toast';
+import { WrittenNoteEntry } from './written-note-entry';
+import { deleteNote, writtenNotes, type WrittenNote } from './written-notes';
+
+function DocumentEntry({ doc }: { doc: DocumentRow }) {
+  const { t, i18n } = useTranslation('notebook');
+  return (
+    <Link
+      to={`/notes/${encodeURIComponent(doc.id)}`}
+      className="group flex min-h-14 items-center gap-4 py-3 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+    >
+      <span className="min-w-0 flex-1">
+        <span lang={titleLang(doc)} className="block font-semibold wrap-anywhere group-hover:underline group-hover:underline-offset-4">
+          {doc.title}
+        </span>
+        <span className="block text-xs text-muted-foreground">
+          {t(NOTE_KIND_KEYS[doc.kind])}, {noteDay(doc.at, i18n.language)}
+        </span>
+      </span>
+      <ChevronRight className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+    </Link>
+  );
+}
 
 export function NotesScreen() {
-  const { t, i18n } = useTranslation('notebook');
+  const { t } = useTranslation('notebook');
   const store = useStore();
-  const documents = useLive(
-    useCallback(async () => (await store.rows.documents.list()).toSorted((a, b) => b.at - a.at), [store]),
+  const entries = useLive(
+    useCallback(async () => {
+      const documents = (await store.rows.documents.list()).map((doc) => ({ id: `d:${doc.id}`, at: doc.at, doc, note: null }));
+      const notes = (await writtenNotes(store)).map((note) => ({ id: `n:${note.id}`, at: note.at, doc: null, note }));
+      return [...documents, ...notes].toSorted((a, b) => b.at - a.at);
+    }, [store]),
     null,
   );
+  const remove = (note: WrittenNote) =>
+    void runUndoable(() => deleteNote({ store, note }), { done: t('noteDeleted'), undoLabel: t('undo'), failed: t('writeFailed') });
 
   return (
     <div className="mx-auto flex w-full max-w-2xl flex-col gap-4">
       <NotebookViews current="notes" />
-      {documents !== null && documents.length === 0 && <EmptyPage title={t('notesEmptyTitle')} body={t('notesEmptyBody')} />}
-      {documents !== null && documents.length > 0 && (
+      {entries !== null && entries.length === 0 && <EmptyPage title={t('notesEmptyTitle')} body={t('notesEmptyBody')} />}
+      {entries !== null && entries.length > 0 && (
         <ul className="mt-2 border-t">
-          {documents.map((doc) => (
-            <li key={doc.id} className="border-b">
-              <Link
-                to={`/notes/${encodeURIComponent(doc.id)}`}
-                className="group flex min-h-14 items-center gap-4 py-3 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
-              >
-                <span className="min-w-0 flex-1">
-                  <span lang={titleLang(doc)} className="block font-semibold wrap-anywhere group-hover:underline group-hover:underline-offset-4">
-                    {doc.title}
-                  </span>
-                  <span className="block text-xs text-muted-foreground">
-                    {t(NOTE_KIND_KEYS[doc.kind])}, {noteDay(doc.at, i18n.language)}
-                  </span>
-                </span>
-                <ChevronRight className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-              </Link>
+          {entries.map(({ id, doc, note }) => (
+            <li key={id} className="border-b">
+              {doc !== null && <DocumentEntry doc={doc} />}
+              {note !== null && <WrittenNoteEntry note={note} onDelete={() => remove(note)} />}
             </li>
           ))}
         </ul>

@@ -23,7 +23,7 @@ export interface SceneTalk {
   goOn: (isOwn: boolean) => void;
 }
 
-const NOTHING = { lines: [], cards: new Map(), hidden: new Set<string>() };
+const NOTHING = { lines: [], cards: new Map(), hidden: new Set<string>(), asked: new Set<string>() };
 
 /** The same page machine as the session, without a store: a talk is not graded and not kept. */
 export function useScene({

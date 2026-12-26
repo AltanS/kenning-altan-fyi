@@ -4,23 +4,37 @@ import { useTranslation } from 'react-i18next';
 
 import { plain, type Lang } from '#app/lib/lang';
 import type { RuleTable, Unit } from '#app/lib/tutor/types';
-import { pickGloss, type LearnerSetup } from '../learner/learner-setup';
+import { cn } from '#app/lib/utils';
+import { withMeaning, type LearnerSetup } from '../learner/learner-setup';
 import { ExplainParagraphs, ExplainText } from '../text/explain-text';
 import { languageName } from '../text/language-name';
 import { InkedText, Target } from '../text/target-text';
 import { Section } from '../ui/section';
+import { tableParts } from './table-parts';
 
 const CELL = 'px-2 py-2 text-left align-baseline first:pl-0 last:pr-0';
+/** From this many columns on, a table of a phone is set tighter: a cut last column reads like another word. */
+const WIDE = 4;
 
-function Table({ table, lang, explainIn }: { table: RuleTable; lang: Lang; explainIn: LearnerSetup['explainIn'] }) {
+interface TableProps {
+  table: RuleTable;
+  /** Which columns to draw, by their place in the table. */
+  columns: readonly number[];
+  lang: Lang;
+  explainIn: LearnerSetup['explainIn'];
+}
+
+function Table({ table, columns, lang, explainIn }: TableProps) {
+  const isWide = table.head.length >= WIDE;
+  const cellClass = cn(CELL, isWide && 'max-sm:px-1');
   return (
     <div className="mt-4 overflow-x-auto">
-      <table className="w-full border-collapse text-[0.9375rem]">
+      <table className={cn('w-full border-collapse text-[0.9375rem]', isWide && 'max-sm:text-[0.8125rem]')}>
         <thead>
           <tr className="border-b border-brand-ink">
-            {table.head.map((head) => (
-              <th key={head.en} scope="col" className={`${CELL} text-xs font-medium text-muted-foreground`}>
-                {head[explainIn]}
+            {columns.map((column) => (
+              <th key={column} scope="col" className={cn(cellClass, 'text-xs font-medium text-muted-foreground')}>
+                {table.head[column]?.[explainIn]}
               </th>
             ))}
           </tr>
@@ -28,10 +42,10 @@ function Table({ table, lang, explainIn }: { table: RuleTable; lang: Lang; expla
         <tbody>
           {table.rows.map((cells) => (
             <tr key={cells.join('/')} className="border-b">
-              {cells.map((cell, index) => (
-                <td key={table.head[index]?.en} className={CELL}>
+              {columns.map((column) => (
+                <td key={column} className={cellClass}>
                   <Target lang={lang}>
-                    <InkedText text={cell} />
+                    <InkedText text={cells[column] ?? ''} />
                   </Target>
                 </td>
               ))}
@@ -39,6 +53,25 @@ function Table({ table, lang, explainIn }: { table: RuleTable; lang: Lang; expla
           ))}
         </tbody>
       </table>
+    </div>
+  );
+}
+
+/** Whole where there is room. In a narrow box, a table that is too wide stands there in parts, one under the other. */
+function FittingTable({ table, lang, explainIn }: Omit<TableProps, 'columns'>) {
+  const whole = (
+    <Table table={table} columns={table.head.map((_, column) => column)} lang={lang} explainIn={explainIn} />
+  );
+  const parts = tableParts(table);
+  if (parts.length < 2) return whole;
+  return (
+    <div className="@container">
+      <div className="@max-xl:hidden">{whole}</div>
+      <div className="@xl:hidden">
+        {parts.map((columns) => (
+          <Table key={columns.join('/')} table={table} columns={columns} lang={lang} explainIn={explainIn} />
+        ))}
+      </div>
     </div>
   );
 }
@@ -56,6 +89,8 @@ export function RuleBody({ unit, lang, setup, ownWords }: RuleBodyProps) {
   const { explainIn, glossLang } = setup;
   const { rule } = unit;
   const contrast = rule.contrast[glossLang];
+  const mix = withMeaning(rule.mix ?? [], setup);
+  const examples = withMeaning(rule.examples, setup);
   return (
     <div>
       <p className="text-[1.375rem] leading-snug font-semibold tracking-tight text-balance">
@@ -64,28 +99,23 @@ export function RuleBody({ unit, lang, setup, ownWords }: RuleBodyProps) {
       <div className="mt-3 grid max-w-[60ch] gap-3">
         <ExplainParagraphs text={rule.body[explainIn]} lang={lang} />
       </div>
-      {rule.table !== undefined && <Table table={rule.table} lang={lang} explainIn={explainIn} />}
-      {rule.mix !== undefined && (
+      {rule.table !== undefined && <FittingTable table={rule.table} lang={lang} explainIn={explainIn} />}
+      {mix.length > 0 && (
         <Section title={t('confused')}>
           <div className="grid grid-cols-2 gap-x-6 border-y py-4">
-            {rule.mix.map(({ target, gloss, says }) => {
-              const meaning = pickGloss(gloss, setup);
-              return (
-                <div key={plain(target)}>
-                  <p lang={lang} className="font-mono text-xl">
-                    <InkedText text={target} />
-                  </p>
-                  {meaning !== null && (
-                    <p lang={meaning.lang} className="mt-1 text-sm">
-                      {meaning.text}
-                    </p>
-                  )}
-                  <p className="text-sm text-muted-foreground">
-                    <ExplainText text={says[explainIn]} lang={lang} />
-                  </p>
-                </div>
-              );
-            })}
+            {mix.map(({ entry: { target, says }, meaning }) => (
+              <div key={plain(target)}>
+                <p lang={lang} className="font-mono text-xl">
+                  <InkedText text={target} />
+                </p>
+                <p lang={meaning.lang} className="mt-1 text-sm">
+                  {meaning.text}
+                </p>
+                <p className="text-sm text-muted-foreground">
+                  <ExplainText text={says[explainIn]} lang={lang} />
+                </p>
+              </div>
+            ))}
           </div>
         </Section>
       )}
@@ -97,24 +127,19 @@ export function RuleBody({ unit, lang, setup, ownWords }: RuleBodyProps) {
         </Section>
       )}
       {ownWords}
-      {rule.examples.length > 0 && (
+      {examples.length > 0 && (
         <Section title={t('examples')}>
           <ul className="border-t">
-            {rule.examples.map(({ target, gloss }) => {
-              const meaning = pickGloss(gloss, setup);
-              return (
-                <li key={target} className="border-b py-3">
-                  <p lang={lang} className="text-lg">
-                    <InkedText text={target} />
-                  </p>
-                  {meaning !== null && (
-                    <p lang={meaning.lang} className="text-sm text-muted-foreground">
-                      {meaning.text}
-                    </p>
-                  )}
-                </li>
-              );
-            })}
+            {examples.map(({ entry: { target }, meaning }) => (
+              <li key={target} className="border-b py-3">
+                <p lang={lang} className="text-lg">
+                  <InkedText text={target} />
+                </p>
+                <p lang={meaning.lang} className="text-sm text-muted-foreground">
+                  {meaning.text}
+                </p>
+              </li>
+            ))}
           </ul>
         </Section>
       )}

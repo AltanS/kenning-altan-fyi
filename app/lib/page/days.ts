@@ -62,7 +62,8 @@ export function dayName(day: string, today: string): DayName {
   return day === dayBefore(today) ? 'yesterday' : null;
 }
 
-function lookupKey({ from, to, query }: Pick<EntryRow, 'from' | 'to' | 'query'>): string {
+/** The same text in the same direction, whatever the day. */
+export function lookupKey({ from, to, query }: Pick<EntryRow, 'from' | 'to' | 'query'>): string {
   return `${from} ${to} ${query}`;
 }
 

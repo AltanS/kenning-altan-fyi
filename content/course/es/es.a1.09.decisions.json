@@ -1,5 +1,7 @@
 [
+  {"item":"es.a1.09.06","answer":"nos gusta","reason":"Mistake of the solver: nos is right, but gusta already stands after the gap."},
   {"item":"es.a1.09.09","answer":"encanta","reason":"Mistake of the solver: the cue is gustar, and encantar does not go with mucho (nos encanta la música, without mucho)."},
-  {"item":"es.a1.09.24","answer":"A Ana le encantan los libros.","reason":"Another meaning: encantar says that she loves books. The English and German glosses say likes and mag, and the Turkish seviyor covers both."},
-  {"item":"es.a1.09.23","answer":"Me gusta mucho cocinar.","reason":"Good Spanish, but it says more than the meaning: I like cooking a lot."}
+  {"item":"es.a1.09.09","answer":"gustamos","reason":"Wrong: the verb follows la música and is gusta, and the item names this mistake."},
+  {"item":"es.a1.09.23","answer":"Me gusta mucho cocinar.","reason":"Good Spanish, but it says more than the meaning: I like cooking a lot."},
+  {"item":"es.a1.09.24","answer":"A Ana le encantan los libros.","reason":"Another meaning: encantar says that she loves books. The English and German glosses say likes and mag, and the Turkish seviyor covers both."}
 ]

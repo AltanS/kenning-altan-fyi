@@ -15,7 +15,7 @@
       ],
       "es": [
         {
-          "text": "¿De parte de quién?"
+          "text": "¿Quién llama, por favor?"
         }
       ],
       "tr": [
@@ -39,8 +39,8 @@
       ],
       "es": [
         "¿De parte de quién, por favor?",
-        "¿Quién llama, por favor?",
-        "¿Quién llama?"
+        "¿Quién llama?",
+        "¿De parte de quién?"
       ],
       "tr": [
         "Kim arıyordu acaba?",
@@ -227,7 +227,6 @@
       "en": [
         "Can you call back later?",
         "Could you call again later, please?",
-        "Can you call me later?",
         "Could you call me back later, please?",
         "Please call back later."
       ],

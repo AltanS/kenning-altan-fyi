@@ -9,12 +9,12 @@
   "requires": ["es.a1.02", "es.a1.04"],
   "rule": {
     "short": {
-      "en": "The verb follows the thing you like: me gusta el café, me gustan los gatos.",
+      "en": "The verb matches the thing you like: me gusta el café, me gustan los gatos.",
       "de": "Das Verb richtet sich nach dem, was gefällt: me gusta el café, me gustan los gatos."
     },
     "body": {
-      "en": "Spanish turns the sentence around. It does not say \"I like coffee\". It says that coffee pleases me: {Me gusta el café.}\n\nThe person is a small word before the verb: {me}, {te}, {le}, {nos}, {os}, {les}. The verb follows the thing. One thing takes {gusta}. An action takes {gusta} too: {Me gusta bailar.} Several things take {gustan}: {Me gustan los gatos.}\n\nA thing in general keeps its article: {el café}, {los gatos}.\n\nTo say no, start with {no}: {No me gusta el té.}\n\nTo name the person, add {a}. The small word stays: {A Ana le gusta el cine.} With {a mí} you make a contrast: {A mí me gusta.}",
-      "de": "Das Spanische dreht den Satz um. Es sagt nicht \"ich mag Kaffee\", sondern \"mir gefällt der Kaffee\": {Me gusta el café.}\n\nDie Person ist ein kleines Wort vor dem Verb: {me}, {te}, {le}, {nos}, {os}, {les}. Das Verb richtet sich nach der Sache. Bei einer Sache steht {gusta}. Auch bei einer Tätigkeit steht {gusta}: {Me gusta bailar.} Bei mehreren Sachen steht {gustan}: {Me gustan los gatos.}\n\nEine Sache im Allgemeinen behält ihren Artikel: {el café}, {los gatos}.\n\nFür die Verneinung steht {no} ganz vorn: {No me gusta el té.}\n\nNennst du die Person, steht {a} davor. Das kleine Wort bleibt: {A Ana le gusta el cine.} Mit {a mí} betonst du einen Gegensatz: {A mí me gusta.}"
+      "en": "Spanish turns the sentence around. It does not say \"I like coffee\". It says that coffee pleases me: {Me gusta el café.}\n\nThe person is a small word before the verb: {me}, {te}, {le}, {nos}, {os}, {les}. The verb matches the thing. One thing takes {gusta}. An action takes {gusta} too: {Me gusta bailar.} Several things take {gustan}: {Me gustan los gatos.}\n\nWith {gusta} and {gustan} a thing in general has its article too: {el café}, {los gatos}.\n\nTo say no, put {no} right before the small word: {No me gusta el té.}\n\nTo name the person, add {a}. The small word stays: {A Ana le gusta el cine.} {A Ana no le gusta el té.} With {a mí} you make a contrast: {A mí me gusta.}",
+      "de": "Das Spanische dreht den Satz um. Es sagt nicht \"ich mag Kaffee\", sondern \"mir gefällt der Kaffee\": {Me gusta el café.}\n\nDie Person ist ein kleines Wort vor dem Verb: {me}, {te}, {le}, {nos}, {os}, {les}. Das Verb richtet sich nach der Sache. Bei einer Sache steht {gusta}. Auch bei einer Tätigkeit steht {gusta}: {Me gusta bailar.} Bei mehreren Sachen steht {gustan}: {Me gustan los gatos.}\n\nBei {gusta} und {gustan} steht der Artikel auch dann, wenn du etwas allgemein meinst: {el café}, {los gatos}.\n\nFür die Verneinung steht {no} direkt vor dem kleinen Wort: {No me gusta el té.}\n\nNennst du die Person, steht {a} davor. Das kleine Wort bleibt: {A Ana le gusta el cine.} {A Ana no le gusta el té.} Mit {a mí} betonst du einen Gegensatz: {A mí me gusta.}"
     },
     "table": {
       "head": [
@@ -225,7 +225,7 @@
       "accepted": ["los"],
       "wrong": [
         {"answer": "las", "tag": "es.gender.article"},
-        {"answer": "el", "tag": "es.gustar.agree"}
+        {"answer": "el", "tag": "es.gender.article"}
       ]
     },
     {
@@ -277,7 +277,7 @@
       "accepted": ["el"],
       "wrong": [
         {"answer": "la", "tag": "es.gender.article"},
-        {"answer": "los", "tag": "es.gustar.agree"}
+        {"answer": "los", "tag": "es.gender.article"}
       ]
     },
     {
@@ -317,7 +317,7 @@
       "wrong": [
         {"answer": "(A mí) me gusta café.", "tag": "es.gustar.article"},
         {"answer": "[Yo gusto|Gusto] (el) café.", "tag": "es.gustar.subject"},
-        {"answer": "Yo me gusta (el) café.", "tag": "es.gustar.subject"},
+        {"answer": "Yo me gusta (el) café.", "tag": "es.gustar.a-missing"},
         {"answer": "Me gusto (el) café.", "tag": "es.gustar.subject"},
         {"answer": "Me gustan el café.", "tag": "es.gustar.agree"}
       ]
@@ -389,5 +389,5 @@
       ]
     }
   ],
-  "checks": ["schema", "keys", "forms", "languagetool"]
+  "checks": ["schema", "keys", "forms", "languagetool", "blind2"]
 }

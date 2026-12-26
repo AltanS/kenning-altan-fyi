@@ -1,0 +1,5 @@
+[
+  {"item":"tr.a1.10.03","answer":"Zeynep'in babası","reason":"The solver repeated Zeynep'in, which stands before the gap. Its answer holds the right option, babası."},
+  {"item":"tr.a1.10.04","answer":"Annem","reason":"Wrong: the owner needs the ending -in, annemin. It is a wrong option of the item."},
+  {"item":"tr.a1.10.27","answer":"Annem Lena'dır.","reason":"Another meaning: my mother is Lena. The gloss gives her name, and an open item does not count this as a miss."}
+]

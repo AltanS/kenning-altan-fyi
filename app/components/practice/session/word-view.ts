@@ -1,14 +1,16 @@
+import type { Lang } from '#app/lib/lang';
 import { langOfKey } from '#app/lib/tutor/plan/item-key';
 import type { LearnerItem } from '#app/lib/store/ports';
 import { candidateKeys, recallItems } from '#app/lib/tutor/own-words/recall-items';
 import { GAP_MARK, type Card, type GapItem } from '#app/lib/tutor/types';
 import type { LanguageContent } from '../content/language-content';
-import { pickGloss, type LearnerSetup } from '../learner/learner-setup';
+import type { LearnerSetup } from '../learner/learner-setup';
+import { conceptMeaning, rowMeaning } from '../learner/word-meaning';
 import type { Task, WordContext, WordView } from './task';
 
 export interface WordSources {
   content: LanguageContent;
-  setup: Pick<LearnerSetup, 'glossLang' | 'explainIn'>;
+  setup: Pick<LearnerSetup, 'glossLang'>;
   rows: readonly LearnerItem[];
   cardOf: (itemKey: string) => Card | null;
   /** Exercises that the learner took out. */
@@ -20,35 +22,35 @@ interface FoundWord {
   gap: GapItem | null;
 }
 
-function contextOf(row: LearnerItem): WordContext | null {
-  const { context, contextForm, contextGloss, glossLang } = row;
+function contextOf(row: LearnerItem, glossLang: Lang): WordContext | null {
+  const { context, contextForm, contextGloss } = row;
+  const isReadable = row.glossLang === glossLang && contextGloss !== null && contextGloss !== '';
   const at = context === null || contextForm === null || contextForm === '' ? -1 : context.indexOf(contextForm);
   if (context === null || contextForm === null || at < 0) return null;
   return {
     before: context.slice(0, at),
     form: contextForm,
     after: context.slice(at + contextForm.length),
-    gloss: contextGloss === null || contextGloss === '' ? null : { text: contextGloss, lang: glossLang },
+    gloss: isReadable ? { text: contextGloss, lang: glossLang } : null,
   };
 }
 
+/** null when the word has no meaning in the learner's language, or is too long to be asked. */
 function fromRow(row: LearnerItem, itemKey: string, { content, cardOf, setup }: WordSources): FoundWord | null {
+  const { glossLang } = setup;
+  const meaning = rowMeaning(row, { content, glossLang });
   const concept = row.conceptId === null ? null : content.conceptOf(row.conceptId);
   const facts = concept === null ? null : content.factsOf(concept.words[content.lang]);
   const items = recallItems({ row, facts, cardOf });
   const item = items.find((candidate) => candidate.itemKey === itemKey) ?? items[0];
-  if (item === undefined) return null;
-  // The meaning from an imported dictionary stays on the device that has the dictionary.
-  const meaning = item.gloss === '' ? (row.local?.gloss ?? '') : item.gloss;
+  if (item === undefined || meaning === null) return null;
   const word: WordView = {
     itemKey,
     lemma: row.lemma,
     article: item.key.article,
-    gloss: meaning === '' ? null : { text: meaning, lang: row.glossLang },
-    hint: concept?.hint?.[setup.glossLang] ?? null,
-    isMachineGuess: item.isMachineGuess,
+    ...meaning,
     key: item.key,
-    context: contextOf(row),
+    context: contextOf(row, glossLang),
   };
   return { word, gap: item.gap };
 }
@@ -68,9 +70,7 @@ function fromList(itemKey: string, { content, setup }: WordSources): FoundWord |
     itemKey,
     lemma: word.lemma,
     article: facts.article,
-    gloss: pickGloss({ [glossLang]: concept.words[glossLang].lemma }, setup),
-    hint: concept.hint?.[glossLang] ?? null,
-    isMachineGuess: false,
+    ...conceptMeaning(concept, { lang: content.lang, glossLang, text: concept.words[glossLang].lemma }),
     key: { lemma: word.lemma, ...facts },
     context:
       at < 0 ? null : (
@@ -87,8 +87,14 @@ function fromList(itemKey: string, { content, setup }: WordSources): FoundWord |
 
 function findWord(itemKey: string, sources: WordSources): FoundWord | null {
   if (langOfKey(itemKey) !== sources.content.lang) return null;
-  const row = sources.rows.find((candidate) => candidateKeys(candidate).includes(itemKey));
-  return row === undefined ? fromList(itemKey, sources) : fromRow(row, itemKey, sources);
+  const { glossLang } = sources.setup;
+  const rows = sources.rows.filter((candidate) => candidateKeys(candidate).includes(itemKey));
+  // Two rows can share a card. The one that was looked up in the learner's language also has its sentence translated.
+  const [own] = [...rows.filter((row) => row.glossLang === glossLang), ...rows].flatMap(
+    (row) => fromRow(row, itemKey, sources) ?? [],
+  );
+  if (own !== undefined) return own;
+  return rows.length === 0 ? fromList(itemKey, sources) : null;
 }
 
 /** The dictionary form behind an item key. null when the word is gone. */
@@ -124,4 +130,9 @@ export interface GapParts {
 export function splitGap(sentence: string): GapParts {
   const [before = '', after = ''] = sentence.split(GAP_MARK);
   return { before, after };
+}
+
+/** The gap is the whole sentence, so whole sentences are the choice and a blank would say nothing. */
+export function isGapAll(sentence: string): boolean {
+  return sentence.trim() === GAP_MARK;
 }

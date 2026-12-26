@@ -11,11 +11,14 @@
  * its policy does not name the tracker's host, and a screen that holds typed
  * text could not send it there by mistake.
  *
- * REPORT ONLY in this slice: the browser says what it would block and blocks
- * nothing. The name of the header is the only thing that changes later.
+ * A WORKER HAS A POLICY OF ITS OWN. The page's policy ends at the worker, and a
+ * worker that came without the header may do anything. The engines run there, on
+ * the reader's text. So every script under `/assets` carries one, and a script
+ * that is no worker ignores it. A worker that an engine makes from a blob takes
+ * the policy of the worker that made it.
  */
 
-export const POLICY_HEADER = 'Content-Security-Policy-Report-Only';
+export const POLICY_HEADER = 'Content-Security-Policy';
 
 /** Our own Matomo. `app/components/site/matomo.tsx` loads its script and posts to it. */
 const ANALYTICS_ORIGIN = 'https://matomo.sprqvntrs.com';
@@ -49,6 +52,17 @@ function writePolicy({ inlineScripts, isAnalyticsEnabled }: PolicyParts): string
     .map(([name, sources]) => [name, ...sources].join(' '))
     .join('; ');
 }
+
+/**
+ * The policy of a worker of ours: our own files, WebAssembly, and the threads
+ * that an engine starts from a blob.
+ */
+export const WORKER_POLICY = [
+  "default-src 'none'",
+  "script-src 'self' 'wasm-unsafe-eval'",
+  "connect-src 'self'",
+  "worker-src 'self' blob:",
+].join('; ');
 
 /**
  * The policy of the shell document.

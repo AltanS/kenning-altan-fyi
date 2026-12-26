@@ -4,14 +4,14 @@
   "lang": "es",
   "order": 6,
   "level": "A1",
-  "title": {"en": "There is and it is there: hay, está", "de": "Es gibt und es ist da: hay, está"},
+  "title": {"en": "There is and it is there: hay, está", "de": "Es gibt etwas, es ist dort: hay, está"},
   "goal": {"en": "Say what there is in a place, and where things are.", "de": "Du sagst, was es an einem Ort gibt und wo etwas ist."},
   "requires": ["es.a1.02", "es.a1.05"],
   "rule": {
     "short": {"en": "Hay for something new: hay un banco. Está for something you both know: el banco está aquí.", "de": "Hay für etwas Neues: hay un banco. Está für etwas, das man schon kennt: el banco está aquí."},
     "body": {
-      "en": "{hay} brings something new into the talk. It means \"there is\" and also \"there are\", and it never changes: {Hay un banco aquí.} {Hay dos bancos aquí.}\n\nAfter it comes {un} or {una}, a number, a word such as {muchos}, or the noun alone: {Hay leche.} The words {el}, {la}, {los} and {las} do not go with it.\n\nWhen you both know which thing is meant, you say where it is with {está} or {están}: {El banco está en la plaza.} People with a name take {está} too: {Ana está en casa.}\n\nSo there are two questions. {¿Hay una farmacia por aquí?} asks if one exists. {¿Dónde está la farmacia?} asks for the way to one you know of.\n\nFor \"no\" and \"not any\": {No hay pan.}",
-      "de": "{hay} bringt etwas Neues ins Gespräch. Es heißt \"es gibt\" oder \"es ist da\" und ändert sich nie: {Hay un banco aquí.} {Hay dos bancos aquí.}\n\nDanach steht {un} oder {una}, eine Zahl, ein Wort wie {muchos} oder das Nomen allein: {Hay leche.} Die Wörter {el}, {la}, {los} und {las} passen nicht dazu.\n\nWeiß man schon, welches Ding gemeint ist, sagst du mit {está} oder {están}, wo es ist: {El banco está en la plaza.} Auch Menschen mit Namen stehen mit {está}: {Ana está en casa.}\n\nEs gibt also zwei Fragen. {¿Hay una farmacia por aquí?} fragt, ob es eine gibt. {¿Dónde está la farmacia?} fragt nach einer, die du kennst.\n\nFür \"kein\" sagst du: {No hay pan.}"
+      "en": "{hay} brings something new into the talk. It means \"there is\" and also \"there are\", and it is the same for one thing and for several: {Hay un banco aquí.} {Hay dos bancos aquí.}\n\nAfter it comes {un} or {una}, a number, a word such as {muchos}, or the noun alone: {Hay leche.} The words {el}, {la}, {los} and {las} do not go with it.\n\nWhen you both know which thing is meant, you say where it is with {está} or {están}: {El banco está en la plaza.} People with a name take {está} too: {Ana está en casa.}\n\nSo there are two questions. {¿Hay una farmacia por aquí?} asks if one exists. {¿Dónde está la farmacia?} asks for the way to one you know of.\n\nFor \"no\" and \"not any\": {No hay pan.}",
+      "de": "{hay} bringt etwas Neues ins Gespräch. Es heißt \"es gibt\" oder \"da ist\" und bleibt gleich, für eine Sache und für mehrere: {Hay un banco aquí.} {Hay dos bancos aquí.}\n\nDanach steht {un} oder {una}, eine Zahl, ein Wort wie {muchos} oder das Nomen allein: {Hay leche.} Die Wörter {el}, {la}, {los} und {las} passen nicht dazu.\n\nWeiß man schon, welches Ding gemeint ist, sagst du mit {está} oder {están}, wo es ist: {El banco está en la plaza.} Auch Menschen mit Namen stehen mit {está}: {Ana está en casa.}\n\nEs gibt also zwei Fragen. {¿Hay una farmacia por aquí?} fragt, ob es eine gibt. {¿Dónde está la farmacia?} fragt nach einer, von der du schon weißt.\n\nFür \"kein\" sagst du: {No hay pan.}"
     },
     "examples": [
       {"target": "|Hay| un perro en el jardín.", "gloss": {"en": "There is a dog in the garden.", "de": "Im Garten ist ein Hund.", "tr": "Bahçede bir köpek var."}},
@@ -29,13 +29,13 @@
         "de": "{hay} ist nah an \"es gibt\", auch das hat nur eine Form. Aber auf Deutsch sagt man auch \"Auf dem Tisch ist ein Buch\". Dort bleibt es im Spanischen bei {hay}."
       },
       "tr": {
-        "en": "{hay} is \"var\" and {no hay} is \"yok\". The ending -de is {está en}: \"Banka meydanda\", {El banco está en la plaza}. {hay} stands before the thing, \"var\" after it.",
-        "de": "{hay} ist \"var\" und {no hay} ist \"yok\". Die Endung -de ist {está en}: \"Banka meydanda\", {El banco está en la plaza}. {hay} steht vor der Sache, \"var\" dahinter."
+        "en": "{hay} is \"var\" and {no hay} is \"yok\". Without \"var\", the ending -de is {está en}: \"Banka meydanda\", {El banco está en la plaza}. {hay} stands before the thing, \"var\" after it.",
+        "de": "{hay} ist \"var\" und {no hay} ist \"yok\". Ohne \"var\" ist die Endung -de {está en}: \"Banka meydanda\", {El banco está en la plaza}. {hay} steht vor der Sache, \"var\" dahinter."
       }
     },
     "mix": [
       {"target": "¿|Hay| un banco por aquí?", "gloss": {"en": "Is there a bank around here?", "de": "Gibt es hier eine Bank?", "tr": "Buralarda bir banka var mı?"}, "says": {"en": "You do not know if there is one.", "de": "Du weißt nicht, ob es eine gibt."}},
-      {"target": "¿Dónde |está| el banco?", "gloss": {"en": "Where is the bank?", "de": "Wo ist die Bank?", "tr": "Banka nerede?"}, "says": {"en": "You know the bank and want the place.", "de": "Du kennst die Bank und willst wissen, wo sie ist."}}
+      {"target": "¿Dónde |está| el banco?", "gloss": {"en": "Where is the bank?", "de": "Wo ist die Bank?", "tr": "Banka nerede?"}, "says": {"en": "You know that there is a bank and want to know where it is.", "de": "Du weißt, dass es die Bank gibt, und willst wissen, wo sie ist."}}
     ]
   },
   "tags": ["es.hay-estar", "es.estar.person", "es.hay.number", "es.hay.article", "es.gender.article", "es.neg.position", "es.ser-for-estar", "es.article.missing"],
@@ -311,5 +311,5 @@
     }
   ],
   "triggers": {"slots": [], "words": ["hay"]},
-  "checks": []
+  "checks": ["blind2"]
 }

@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 
 import type { Lang } from '#app/lib/lang';
 import type { Card } from '#app/lib/tutor/types';
+import { SentenceAuthors } from '../text/sentence-authors';
 import { AnswerLine } from '../text/target-text';
 import { lineNote, type StatusIcon } from './line-status';
 import type { WrittenLine } from './written-line';
@@ -20,16 +21,18 @@ export interface WrittenLinesProps {
   lang: Lang;
   /** Lines from this index on were written in this session. Only they move into place. */
   firstNew: number;
+  /** True at the end, when no answer can move a date any more. */
+  isFinal: boolean;
 }
 
 /** The page so far: every solved line whole, with its answer in ink. */
-export function WrittenLines({ lines, cards, today, lang, firstNew }: WrittenLinesProps) {
+export function WrittenLines({ lines, cards, today, lang, firstNew, isFinal }: WrittenLinesProps) {
   const { t } = useTranslation('session');
   if (lines.length === 0) return null;
   return (
     <ol aria-label={t('endPage')} className="border-t">
       {lines.map((line, index) => {
-        const note = lineNote({ line, card: cards.get(line.itemKey), today, t });
+        const note = lineNote({ line, card: cards.get(line.itemKey), today, isFinal, t });
         return (
           <li
             key={line.id}
@@ -51,6 +54,7 @@ export function WrittenLines({ lines, cards, today, lang, firstNew }: WrittenLin
                 {line.gloss.text}
               </p>
             )}
+            <SentenceAuthors authors={line.authors} className="col-span-2 -mb-3" />
           </li>
         );
       })}

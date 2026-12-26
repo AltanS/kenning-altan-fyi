@@ -9,6 +9,7 @@ import { z } from 'zod';
 
 import type { JsonValue } from '#app/lib/json';
 import { LANGS } from '#app/lib/lang';
+import { StartedPlanSchema } from '#app/lib/tutor/today/started-plan';
 import type { KvValues } from './ports';
 
 export type KvKey = keyof KvValues;
@@ -23,6 +24,7 @@ type KvSchemas = { readonly [K in KvKey]: z.ZodType<KvValues[K]> };
 const KV_SCHEMAS: KvSchemas = {
   deviceId: z.string().min(1),
   ownerUserId: z.number().int().nullable(),
+  leftOver: z.object({ leftBy: z.array(z.number().int()) }),
   syncPause: z.object({ reason: z.enum(['expired', 'other-account', 'signed-out']), at: z.number() }).nullable(),
   syncCursor: z.object({ epoch: z.string().nullable(), seq: z.number() }),
   legacyFingerprint: z.string(),
@@ -34,6 +36,7 @@ const KV_SCHEMAS: KvSchemas = {
   nudgeShownOn: z.string(),
   tier: z.enum(['a', 'b', 'c', 'd']),
   lastFinishedDay: z.number(),
+  startedPlan: StartedPlanSchema,
   stripHiddenDay: z.number(),
   stripOff: z.boolean(),
   sentencesTranslated: z.number(),

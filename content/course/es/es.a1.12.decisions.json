@@ -1,3 +1,8 @@
 [
-  {"item":"es.a1.12.03","answer":"fue","reason":"Right Spanish, but this is a choose item and fue is not one of the options, so no learner can give it."}
+  {"item":"es.a1.12.03","answer":"fue","reason":"Right Spanish, but this is a choose item and fue is not one of the options, so no learner can give it."},
+  {"item":"es.a1.12.19","answer":"hablador","reason":"Wrong: hablador is the adjective talkative, the item asks for the past form habló."},
+  {"item":"es.a1.12.20","answer":"vivo","reason":"Wrong tense: vivo is the present, the learner sees that the past is asked, and the item names this mistake."},
+  {"item":"es.a1.12.21","answer":"van","reason":"Wrong tense: van is the present, the learner sees that the past is asked, and the item names this mistake."},
+  {"item":"es.a1.12.22","answer":"hago","reason":"Wrong tense: hago is the present, the learner sees that the past is asked, and the item names this mistake."},
+  {"item":"es.a1.12.24","answer":"Emma compró una bicicleta delgada.","reason":"Mistake of the solver: it says a thin bicycle and leaves out yesterday."}
 ]

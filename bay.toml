@@ -24,6 +24,14 @@ SIGN_UP = "invite"
 TRUST_PROXY = "1"
 EMAIL_FROM = "no-reply@kenning.altan.fyi"
 OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
+PACKS_DIR = "/packs"
+
+# Engines, models, word lists and courses, about 7 GB. scripts/packs/push.ts fills it, and it can be built
+# again, so it is not in the backup.
+[[mounts]]
+path = "/packs"
+volume = "packs"
+backup = false
 
 [access]
 mode = "public"

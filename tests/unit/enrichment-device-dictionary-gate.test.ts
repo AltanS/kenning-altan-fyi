@@ -65,8 +65,8 @@ mock.module('#app/models/app-settings.server', {
   },
 });
 
-mock.module('#app/lib/llm/registry.server', {
-  namedExports: { registry: { describeConfiguration: () => ({ configured: true }) } },
+mock.module('#app/lib/llm/configuration.server', {
+  namedExports: { describeConfiguration: () => ({ configured: true }) },
 });
 
 mock.module('#app/models/enrichments.server', {

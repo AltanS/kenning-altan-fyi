@@ -5,12 +5,12 @@
   "level": "A1",
   "after": "en.a1.08",
   "title": {"en": "Finding the way", "de": "Nach dem Weg fragen"},
-  "setting": {"en": "You are in a small town in England and you need a post office. Ask a woman in the street.", "de": "Du bist in einer kleinen Stadt in England und brauchst eine Post. Frag eine Frau auf der Straße."},
+  "setting": {"en": "You are in a small town in England and you need a post office. Ask a woman in the street.", "de": "Du bist in einer kleinen englischen Stadt und suchst eine Post. Frag eine Frau auf der Straße."},
   "partner": {"name": "Clara", "who": {"en": "a woman in the street", "de": "eine Frau auf der Straße"}, "address": "you"},
   "goals": [
     {"id": "place", "say": {"en": "Ask for a post office.", "de": "Frag nach einer Post."}, "phrases": ["is there a post office *", "is there a post office", "where is the post office"], "model": "Is there a post office near here?", "gloss": {"de": "Gibt es hier in der Nähe eine Post?", "es": "¿Hay una oficina de correos cerca de aquí?", "tr": "Buraya yakın bir postane var mı?"}},
     {"id": "far", "say": {"en": "Ask if it is far.", "de": "Frag, ob es weit ist."}, "phrases": ["is it far *", "is it far"], "model": "Is it far from here?", "gloss": {"de": "Ist es weit von hier?", "es": "¿Está lejos de aquí?", "tr": "Buradan uzak mı?"}},
-    {"id": "hours", "say": {"en": "Ask when it is open.", "de": "Frag, wann sie offen ist."}, "phrases": ["is it open *", "when does it *"], "model": "Is it open on Saturday?", "gloss": {"de": "Ist sie am Samstag offen?", "es": "¿Está abierta el sábado?", "tr": "Cumartesi günü açık mı?"}},
+    {"id": "hours", "say": {"en": "Ask when it is open.", "de": "Frag, wann die Post geöffnet ist."}, "phrases": ["is it open *", "when does it *"], "model": "Is it open on Saturday?", "gloss": {"de": "Ist sie am Samstag offen?", "es": "¿Está abierta el sábado?", "tr": "Cumartesi günü açık mı?"}},
     {"id": "thanks", "say": {"en": "Say thank you and goodbye.", "de": "Bedank dich und verabschiede dich."}, "phrases": ["thank you", "thanks", "goodbye"], "model": "Thank you! Goodbye!", "gloss": {"de": "Danke! Auf Wiedersehen!", "es": "¡Gracias! ¡Adiós!", "tr": "Teşekkürler! Hoşça kalın!"}}
   ],
   "turns": [
@@ -51,16 +51,14 @@
       "partner": "No, it is only five minutes. Go to the bridge and turn left.",
       "gloss": {"de": "Nein, es sind nur fünf Minuten. Gehen Sie bis zur Brücke und dann nach links.", "es": "No, son solo cinco minutos. Vaya hasta el puente y gire a la izquierda.", "tr": "Hayır, sadece beş dakika. Köprüye kadar gidin ve sola dönün."},
       "task": {
-        "id": "en.scene.way.3", "type": "gap",
-        "sentence": "Good. And ___ a bank there too?",
-        "cue": "there, be",
-        "gloss": {"de": "Gut. Und gibt es dort auch eine Bank?", "es": "Bien. ¿Y también hay un banco allí?", "tr": "İyi. Peki orada bir banka da var mı?"},
-        "accepted": ["is there"],
+        "id": "en.scene.way.3", "type": "translate",
+        "gloss": {"de": "Und gibt es dort auch eine Bank?", "es": "¿Y también hay un banco allí?", "tr": "Peki orada bir banka da var mı?"},
+        "accepted": ["[And is|Is] there [a bank there too|also a bank there|a bank there as well]?"],
         "wrong": [
-          {"answer": "[there is|there's]", "tag": "en.be.question"},
-          {"answer": "are there", "tag": "en.there.agree"},
-          {"answer": "is", "tag": "en.there.missing"},
-          {"answer": "[has it|it has]", "tag": "en.there.have"}
+          {"answer": "And [there is|there's] a bank there too?", "tag": "en.be.question"},
+          {"answer": "And are there a bank there too?", "tag": "en.there.agree"},
+          {"answer": "And is a bank there too?", "tag": "en.there.missing"},
+          {"answer": "And [has it|it has] a bank there too?", "tag": "en.there.have"}
         ]
       }
     },

@@ -10,8 +10,8 @@
   "rule": {
     "short": {"en": "Ir a names a place or a plan: voy a la playa, voy a comer. A and el become al: voy al cine.", "de": "Ir a nennt ein Ziel oder einen Plan: voy a la playa, voy a comer. Aus a und el wird al: voy al cine."},
     "body": {
-      "en": "{ir} means \"to go\". Its forms are short: {voy}, {vas}, {va}, {vamos}, {vais}, {van}.\n\nWhere you go stands with {a}: {Voy a la playa.} Together with {el} it becomes one word: {Voy al cine.} In the same way {de} and {el} become {del}: {Vengo del cine.} Before {la}, {los} and {las} both stay as they are.\n\nWhere you are stands with {en}: {Estoy en el cine.}\n\nA plan works the same way: {ir}, then {a}, then the verb in its basic form. {Voy a comer.} {Mañana vamos a nadar.} Only {ir} names the person. {¿Vamos?} is an offer to go together.\n\n\"Home\" is {a casa}, without an article: {Voy a casa.}",
-      "de": "{ir} heißt \"gehen\" oder \"fahren\". Die Formen sind kurz: {voy}, {vas}, {va}, {vamos}, {vais}, {van}.\n\nWohin du gehst, steht mit {a}: {Voy a la playa.} Mit {el} wird daraus ein Wort: {Voy al cine.} Ebenso werden {de} und {el} zu {del}: {Vengo del cine.} Vor {la}, {los} und {las} bleiben beide, wie sie sind.\n\nWo du bist, steht mit {en}: {Estoy en el cine.}\n\nEin Plan geht genauso: {ir}, dann {a}, dann das Verb in der Grundform. {Voy a comer.} {Mañana vamos a nadar.} Nur {ir} nennt die Person. Mit {¿Vamos?} schlägst du vor, zusammen zu gehen.\n\n\"Nach Hause\" heißt {a casa}, ohne Artikel: {Voy a casa.}"
+      "en": "{ir} means \"to go\". Its forms are short: {voy}, {vas}, {va}, {vamos}, {vais}, {van}.\n\nWhere you go stands with {a}: {Voy a la playa.} Together with {el} it becomes one word: {Voy al cine.} In the same way {de} and {el} become {del}: {Vengo del cine.} {a} and {de} stay as they are before {la}, {los} and {las}.\n\nWhere you are stands with {en}: {Estoy en el cine.}\n\nA plan works the same way: {ir}, then {a}, then the verb in its basic form. {Voy a comer.} {Mañana vamos a nadar.} Only {ir} names the person. With {¿Vamos?} you suggest going together.\n\n\"Home\" is {a casa}, without an article: {Voy a casa.}",
+      "de": "{ir} heißt \"gehen\" oder \"fahren\". Die Formen sind kurz: {voy}, {vas}, {va}, {vamos}, {vais}, {van}.\n\nWohin du gehst, steht mit {a}: {Voy a la playa.} Mit {el} wird daraus ein Wort: {Voy al cine.} Ebenso werden {de} und {el} zu {del}: {Vengo del cine.} Vor {la}, {los} und {las} bleiben {a} und {de}, wie sie sind.\n\nWo du bist, steht mit {en}: {Estoy en el cine.}\n\nEin Plan geht genauso: {ir}, dann {a}, dann das Verb in der Grundform. {Voy a comer.} {Mañana vamos a nadar.} Nur {ir} nennt die Person. Mit {¿Vamos?} schlägst du vor, zusammen zu gehen.\n\n\"Nach Hause\" heißt {a casa}, ohne Artikel: {Voy a casa.}"
     },
     "table": {
       "head": [{"en": "Person", "de": "Person"}, {"en": "place", "de": "Ziel"}, {"en": "plan", "de": "Plan"}],
@@ -33,15 +33,15 @@
     "contrast": {
       "en": {
         "en": "\"I am going to eat\" is {Voy a comer}, almost word for word. The new part is the place: \"to the cinema\" is one short word and the noun, {al cine}.",
-        "de": "\"I am going to eat\" ist {Voy a comer}, fast Wort für Wort. Neu ist das Ziel: \"to the cinema\" wird zu einem kurzen Wort und dem Nomen, {al cine}."
+        "de": "\"I am going to eat\" ist {Voy a comer}, fast Wort für Wort. Neu ist die kurze Form beim Ziel: \"to the cinema\" heißt {al cine}."
       },
       "de": {
-        "en": "German has \"ins\", \"zum\", \"nach\" and \"an den\". Spanish has {a} for all of them. For a plan German often takes \"morgen\" and the present. Spanish says {voy a comer}.",
-        "de": "Das Deutsche hat \"ins\", \"zum\", \"nach\" und \"an den\". Das Spanische hat für alle {a}. Für einen Plan reicht auf Deutsch oft \"morgen\" mit dem Präsens. Auf Spanisch sagst du {voy a comer}."
+        "en": "German has \"ins\", \"zum\", \"nach\" and \"an den\". Spanish has {a} for all of them. For a plan German often takes \"morgen\" and the present. Spanish usually says {voy a comer}.",
+        "de": "Das Deutsche hat \"ins\", \"zum\", \"nach\" und \"an den\". Das Spanische hat dafür nur {a}. Für einen Plan reicht auf Deutsch oft \"morgen\" und die Gegenwart. Auf Spanisch sagst du meistens {voy a comer}."
       },
       "tr": {
         "en": "The endings -e and -de are {a} and {en}: \"sinemaya\", {al cine}, \"sinemada\", {en el cine}. The ending -ecek for a plan is {ir a} and the verb: \"yiyeceğim\", {voy a comer}.",
-        "de": "Die Endungen -e und -de sind {a} und {en}: \"sinemaya\", {al cine}, \"sinemada\", {en el cine}. Die Endung -ecek für einen Plan ist {ir a} mit dem Verb: \"yiyeceğim\", {voy a comer}."
+        "de": "Die Endungen -e und -de entsprechen {a} und {en}: \"sinemaya\", {al cine}, \"sinemada\", {en el cine}. Die Endung -ecek für Pläne entspricht {ir a} mit Verb: \"yiyeceğim\", {voy a comer}."
       }
     },
     "mix": [
@@ -80,7 +80,7 @@
       "accepted": ["en"],
       "wrong": [
         {"answer": "a", "tag": "es.prep.a-en"},
-        {"answer": "al", "tag": "es.prep.al-del"}
+        {"answer": "al", "tag": "es.prep.a-en"}
       ]
     },
     {
@@ -92,7 +92,7 @@
         {"answer": "en", "tag": "es.prep.a-en"},
         {"answer": "al", "tag": "es.prep.al-del"}
       ],
-      "why": {"en": "Al stands for a and el. Playa has la, so a stays: a la playa.", "de": "Al steht für a und el. Bei playa steht la, also bleibt a: a la playa."}
+      "why": {"en": "Al stands for a and el. Playa has la, so a stays: a la playa.", "de": "Al steht für a und el. Vor playa steht la, deshalb bleibt es bei a: a la playa."}
     },
     {
       "id": "es.a1.08.05", "type": "choose",
@@ -102,7 +102,8 @@
       "wrong": [
         {"answer": "de el", "tag": "es.prep.al-del"},
         {"answer": "al", "tag": "es.prep.al-del"}
-      ]
+      ],
+      "why": {"en": "Whose it is stands with de: es de Ana, es del profesor.", "de": "Wem etwas gehört, steht mit de: es de Ana, es del profesor."}
     },
     {
       "id": "es.a1.08.06", "type": "choose",
@@ -195,7 +196,7 @@
       "accepted": ["a"],
       "wrong": [
         {"answer": "[de|que|por|para]", "tag": "es.ir.a-missing"},
-        {"answer": "en", "tag": "es.prep.a-en"}
+        {"answer": "en", "tag": "es.ir.a-missing"}
       ]
     },
     {
@@ -324,5 +325,5 @@
     }
   ],
   "triggers": {"slots": [], "words": ["voy", "vas", "va", "vamos", "vais", "van", "al", "del"]},
-  "checks": []
+  "checks": ["blind2"]
 }

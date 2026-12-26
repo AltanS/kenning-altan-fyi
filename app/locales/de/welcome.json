@@ -1,10 +1,9 @@
 {
   "meta": {
     "title": "Willkommen",
-    "description": "Schlage ein Wort in vier Sprachen nach oder frage, wie sich zwei Wörter unterscheiden."
+    "description": "Schlag ein Wort in vier Sprachen nach oder frag, wie sich zwei Wörter unterscheiden."
   },
-  "body": "Schlage ein Wort in vier Sprachen nach oder frage, wie sich zwei Wörter unterscheiden.",
-  "createAction": "Konto erstellen",
+  "body": "Schlag ein Wort in vier Sprachen nach oder frag, wie sich zwei Wörter unterscheiden.",
   "signInAction": "Anmelden",
   "example": {
     "term": "awkward",

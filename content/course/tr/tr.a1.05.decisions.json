@@ -1,0 +1,6 @@
+[
+  {"item":"tr.a1.05.01","answer":"her","reason":"Wrong: her means every and stands in the sentence already. The gap needs the place."},
+  {"item":"tr.a1.05.07","answer":"iş","reason":"Wrong: başlamak wants the ending -e, işe. The item names this error."},
+  {"item":"tr.a1.05.09","answer":"banka","reason":"Wrong: the goal needs the ending -ya, bankaya. The item names this error."},
+  {"item":"tr.a1.05.10","answer":"araba","reason":"Wrong: bakmak wants the ending -ya, arabaya. The item names this error."}
+]

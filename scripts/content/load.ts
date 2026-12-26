@@ -62,7 +62,8 @@ export function loadCorpus(path: string): Corpus {
 
 function listContentFiles(directory: string): string[] {
   return readdirSync(directory, { recursive: true, encoding: 'utf8' })
-    .filter((name) => /\.jsonl?$/u.test(name))
+    // The test items of the on-device model are no content of the app, scripts/ai-gates reads and checks them.
+    .filter((name) => /\.jsonl?$/u.test(name) && !name.startsWith(`ai-tests${sep}`))
     .map((name) => join(directory, name))
     .toSorted();
 }

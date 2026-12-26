@@ -2,7 +2,8 @@
  * Sign-out keeps every row, for every way in which the last sync can end.
  *
  * The old `/sign-out` tried one last sync, swallowed the failure and deleted the local databases. A reader
- * who signed out on a train lost every edit since the last good sync.
+ * who signed out on a train lost every edit since the last good sync, and was signed in again at home,
+ * because the cookie was still there.
  *
  * Everything here is the code of the app: the route, the sync client and the store. Only the network and
  * the server's session module are stand-ins.
@@ -21,19 +22,18 @@ mock.module('#app/lib/report-error', { namedExports: { reportError: (cause: unkn
 
 const { clientAction } = await import('#app/routes/sign-out');
 const { readDeviceAccount, readSignedInHint, replaceSignedInHint } = await import('#app/lib/auth/signed-in-hint');
+const { owesSignOut, payOwedSignOut } = await import('#app/lib/sync/client/owed-sign-out');
 const { getSyncSession, setSyncSession } = await import('#app/lib/sync/sync-session');
 const { appStore } = await import('#app/lib/store/app-store');
 
 const ME = 4;
 let server: FakeServer;
-let hasSignedOut = false;
 let edits = 0;
 
 beforeEach(async () => {
   installLocalStorage();
   server = new FakeServer();
   globalThis.fetch = server.fetch;
-  hasSignedOut = false;
   reported.length = 0;
   replaceSignedInHint(ME);
   setSyncSession({ userId: ME });
@@ -42,17 +42,10 @@ beforeEach(async () => {
 });
 
 async function signOut(): Promise<void> {
-  // SAFETY: `clientAction` reads only `serverAction` from its args.
-  await clientAction({
-    serverAction: () => {
-      hasSignedOut = true;
-      return Promise.resolve(new Response(null, { status: 302 }));
-    },
-  } as never);
+  assert.equal((await clientAction()).headers.get('Location'), '/');
 }
 
 async function assertNothingLost(): Promise<void> {
-  assert.ok(hasSignedOut, 'the reader must be signed out all the same');
   assert.equal((await appStore.rows.lists.list()).length, edits);
   assert.equal(readSignedInHint(), null, 'the shell draws a signed-out page');
   assert.equal(readDeviceAccount()?.userId, ME, 'and the device still knows whose rows these are');
@@ -66,6 +59,7 @@ describe('sign-out', () => {
     await assertNothingLost();
     assert.ok(server.live(ME).includes(`lists/edit-${edits}`));
     assert.equal(await appStore.device.unsentCount(), 0);
+    assert.deepEqual([server.cookieUser, owesSignOut()], [null, false]);
   });
 
   const failures = {
@@ -82,12 +76,15 @@ describe('sign-out', () => {
   } satisfies Record<string, Interceptor>;
 
   for (const [name, answer] of Object.entries(failures)) {
-    it(`keeps every row, unsent, when ${name}`, async () => {
+    it(`keeps every row, unsent, when ${name}, and the cookie goes later`, async () => {
       server.intercept = answer;
       await signOut();
       await assertNothingLost();
       assert.ok((await appStore.device.unsentCount()) > 0);
       assert.deepEqual(reported, []);
+      server.intercept = () => undefined;
+      assert.equal(await payOwedSignOut(), true);
+      assert.deepEqual([server.cookieUser, owesSignOut()], [null, false]);
     });
   }
 
@@ -100,12 +97,15 @@ describe('sign-out', () => {
     await signOut();
     assert.ok(Date.now() - before < 5000);
     await assertNothingLost();
+    assert.equal(owesSignOut(), true);
   });
 
   it('brings the edits up after the next sign-in of the same account', async () => {
     server.intercept = () => 'no-network';
     await signOut();
     server.intercept = () => undefined;
+    await payOwedSignOut();
+    server.cookieUser = ME;
     replaceSignedInHint(ME);
     setSyncSession({ userId: ME });
     const { syncNow } = await import('#app/components/account/sync-client');

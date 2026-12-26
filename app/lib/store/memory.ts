@@ -8,6 +8,7 @@
 import type { JsonValue } from '#app/lib/json';
 import { reportError } from '#app/lib/report-error';
 import { DAY_MS, type Card, type FoldCard, type ReviewEvent } from '#app/lib/tutor/types';
+import { unconfirmedClock, type Clock } from './clock';
 import { parseKv, parseOwner, type KvKey } from './kv-values';
 import {
   HISTORY_KEEP,
@@ -27,6 +28,7 @@ import {
   adoptedOwner,
   compareIds,
   duplicateEvent,
+  editBy,
   editedRow,
   forNextAccount,
   indexFor,
@@ -36,23 +38,27 @@ import {
   toEvent,
   toStored,
   toStoredList,
+  UNSENT,
   visible,
   type SavedEvent,
   type SavedRow,
 } from './saved-row';
 import { StoreError } from './store-error';
+import { wellFormedRow, wellFormedText } from './well-formed';
 
 export interface MemoryStoreOptions {
   /** Without a fold the log is kept and no card is written. A test that reads cards passes one. */
   fold?: FoldCard;
   now?: () => number;
+  /** Without it, `now` counts as a time that no server has confirmed. */
+  clock?: Clock;
 }
 
 type Tables = { [C in RowCollection]: Map<string, SavedRow<Rows[C]>> };
 
 interface Memory {
   deviceId: string;
-  now: () => number;
+  clock: Clock;
   tables: Tables;
   events: Map<string, SavedEvent>;
   cards: Map<string, Card>;
@@ -61,11 +67,11 @@ interface Memory {
   isErased: boolean;
 }
 
-export function createMemoryStore({ fold = () => null, now = Date.now }: MemoryStoreOptions = {}): Store {
+export function createMemoryStore({ fold = () => null, now = Date.now, clock = unconfirmedClock(now) }: MemoryStoreOptions = {}): Store {
   const deviceId = crypto.randomUUID();
   const memory: Memory = {
     deviceId,
-    now,
+    clock,
     tables: {
       lists: new Map(),
       listItems: new Map(),
@@ -113,8 +119,9 @@ function memoryRows(memory: Memory): Store['rows'] {
   return {
     lists: {
       ...collection(memory, 'lists'),
-      remove: (id) =>
+      remove: (asked) =>
         write(memory, () => {
+          const id = wellFormedText(asked);
           entomb({ memory, table: lists, id });
           const items = toStoredList([...listItems.values()]).filter((item) => item.listId === id);
           for (const item of items) entomb({ memory, table: listItems, id: item.id });
@@ -141,7 +148,7 @@ function memoryRows(memory: Memory): Store['rows'] {
 function collection<C extends RowCollection>(memory: Memory, name: C): Collection<Rows[C]> {
   const table: Tables[C] = memory.tables[name];
   return {
-    get: (id) => read(memory, () => toStored(table.get(id))),
+    get: (id) => read(memory, () => toStored(table.get(wellFormedText(id)))),
     list: () => read(memory, () => toStoredList([...table.values()])),
     where: (field, value) =>
       read(memory, () => {
@@ -149,7 +156,7 @@ function collection<C extends RowCollection>(memory: Memory, name: C): Collectio
         return toStoredList([...table.values()].filter((row) => isLive(row) && row[field] === value));
       }),
     put: (row) => write(memory, () => save({ memory, table, row })),
-    remove: (id) => write(memory, () => entomb({ memory, table, id })),
+    remove: (id) => write(memory, () => entomb({ memory, table, id: wellFormedText(id) })),
   };
 }
 
@@ -159,22 +166,21 @@ interface TableOf<T> {
 }
 
 function save<T extends { id: string }>({ memory, table, row }: TableOf<T> & { row: T }): Stored<T> {
-  const edit = { deviceId: memory.deviceId, at: memory.now() };
-  const next = editedRow({ row: structuredClone(row), current: table.get(row.id), edit });
-  table.set(row.id, next);
+  const next = editedRow({ row: structuredClone(row), current: table.get(wellFormedText(row.id)), edit: editBy(memory) });
+  table.set(next.id, next);
   return visible(next);
 }
 
 function entomb<T>({ memory, table, id }: TableOf<T> & { id: string }): void {
   const current = table.get(id);
   if (!isLive(current)) return;
-  table.set(id, tombstoneOf({ id, lamport: current.lamport }, { deviceId: memory.deviceId, at: memory.now() }));
+  table.set(id, tombstoneOf({ ...current, id }, editBy(memory)));
 }
 
 /** Pruned entries leave no tombstone: they are old, the reader did not delete them. */
-function pruneHistory({ tables, now }: Memory): void {
+function pruneHistory({ tables, clock }: Memory): void {
   const oldestFirst = toStoredList([...tables.history.values()]).toSorted((a, b) => a.at - b.at);
-  const cutoff = now() - HISTORY_MAX_AGE_DAYS * DAY_MS;
+  const cutoff = clock.isConfirmed() ? clock.now() - HISTORY_MAX_AGE_DAYS * DAY_MS : -Infinity;
   const surplus = oldestFirst.length - HISTORY_KEEP;
   for (const [index, entry] of oldestFirst.entries()) {
     if (entry.at < cutoff || index < surplus) tables.history.delete(entry.id);
@@ -191,7 +197,7 @@ function memoryReviews(memory: Memory, fold: FoldCard): ReviewLog {
         const ofItem = inLogOrder([...log().filter((known) => known.itemKey === event.itemKey), event]);
         // Folded before anything is written: a fold that throws must leave no event behind.
         const card = fold(event.itemKey, structuredClone(ofItem));
-        events.set(event.id, { ...structuredClone(event), dirty: 1 });
+        events.set(event.id, { ...wellFormedRow(structuredClone(event)), dirty: UNSENT });
         if (card === null) cards.delete(event.itemKey);
         if (card !== null) cards.set(event.itemKey, structuredClone(card));
         return card;
@@ -227,14 +233,22 @@ function memoryDevice(memory: Memory): Device {
   const owner = () => parseOwner(kv.get('ownerUserId'));
   return {
     owner: () => read(memory, owner),
-    adopt: (userId) => write(memory, () => void kv.set('ownerUserId', adoptedOwner({ current: owner(), userId }))),
+    adopt: (userId) =>
+      write(memory, () => {
+        if (kv.has('leftOver')) throw new StoreError({ kind: 'other-owner', message: 'The words here are left over. No account takes them over unasked.' });
+        kv.set('ownerUserId', adoptedOwner({ current: owner(), userId }));
+      }),
     // Nothing here ever sends a row, so every row and event is unsent already.
     detach: () =>
       write(memory, () => {
         for (const name of ROW_COLLECTIONS) detachTable(tables, name);
         for (const key of ['ownerUserId', 'syncCursor', 'syncPause'] as const) kv.delete(key);
+        kv.set('leftOver', { leftBy: [] });
       }),
+    isLeftOver: () => read(memory, () => kv.has('leftOver')),
     unsentCount: () => read(memory, () => Object.values(tables).reduce((sum, table) => sum + table.size, events.size)),
+    refusedCount: () => read(memory, () => ({ tooLong: 0, unreadable: 0 })),
+    otherAccounts: () => read(memory, () => ({ count: 0, unsent: 0 })),
     erase: async () => {
       memory.isErased = true;
       watchers.clear();

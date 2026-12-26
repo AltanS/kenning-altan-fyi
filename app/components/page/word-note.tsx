@@ -10,6 +10,7 @@ import type { WordAnswer } from '#app/lib/dictionary/contracts';
 import type { Lang } from '#app/lib/lang';
 import { headOf, learnerWord, layerOf, type LearnerWord } from '#app/lib/page/learner-word';
 import { learnWord, takesLookups, type WordContext } from '#app/lib/page/record';
+import { byItsSentence } from '#app/lib/page/sense-in-sentence';
 import { usePageServices } from '#app/lib/page/services';
 import { reportError } from '#app/lib/report-error';
 import { useStore } from '#app/lib/store/use-live';
@@ -44,7 +45,8 @@ function useOpenedWord(props: WordNoteProps, round: number): Found | null {
   useEffect(() => {
     let isOpen = true;
     const open = async (): Promise<void> => {
-      const [answer, list] = await Promise.all([lookUp({ surface, lang, into }), lexicon()]);
+      const [looked, list] = await Promise.all([lookUp({ surface, lang, into }), lexicon()]);
+      const answer = byItsSentence(looked, { translation: sentenceGloss, lexicon: list });
       const word = learnerWord({ answer, studied: lang, conceptId: null, lexicon: list, isFirst });
       if (!isOpen) return;
       setFound({ answer, word });

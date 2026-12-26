@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict';
-import { describe, it } from 'node:test';
+import { afterEach, beforeEach, describe, it, mock } from 'node:test';
 
 import { createLexicon, type Lexicon } from '#app/lib/dictionary/lexicon';
 import type { Lang } from '#app/lib/lang';
 import { byDay, dayName, dayText, newestDays, otherDays } from '#app/lib/page/days';
 import { directionOf, firstPair, studiedSide, swapped, withFrom, withTo } from '#app/lib/page/pair';
-import { readPatiently } from '#app/lib/page/read-patiently';
-import { readRequest, startsDownload } from '#app/lib/page/request';
+import { arrivingLexicon, readPatiently } from '#app/lib/page/read-patiently';
+import { readRequest, shownCost, startsDownload } from '#app/lib/page/request';
 import type { DetectText } from '#app/lib/page/services';
 import { addressesPerson } from '#app/lib/page/register';
 import { megabytes, percent } from '#app/lib/page/sizes';
@@ -22,6 +22,22 @@ const lexicon = createLexicon(LEXICON);
 
 function arrivesAfter(ms: number): Promise<Lexicon> {
   return new Promise((resolve) => setTimeout(() => resolve(createLexicon(PHRASEBOOK)), ms));
+}
+
+const never = (): Promise<null> => new Promise(() => undefined);
+
+/** What the page knows `ms` after the tap. The clock is moved, so a version that waits for ever fails and does not hang. */
+async function knownAfter(ms: number, readLexicon: () => Promise<Lexicon | null>, isReady: boolean) {
+  const asked = { text: 'How are you?', pair: { from: 'en', to: 'tr' }, ui: 'en', detect: fakeDetect } as const;
+  const answers: string[] = [];
+  void readPatiently({ ...asked, readLexicon, isEngineReady: async () => isReady }).then(({ needsEngine }) =>
+    answers.push(needsEngine ? 'engine' : 'phrasebook'),
+  );
+  for (let at = 0; at < ms; at += 250) {
+    mock.timers.tick(250);
+    await new Promise((resolve) => setImmediate(resolve));
+  }
+  return answers[0] ?? 'waits';
 }
 
 function says(lang: Lang): DetectText {
@@ -93,17 +109,13 @@ describe('finding on the pages', () => {
   const entry = { query: 'Işık', from: 'tr', to: 'de', translation: 'Licht' } as const;
 
   it('looks in both texts, each by the letters of its language', () => {
-    assert.equal(matchesEntry(entry, 'ışı'), true);
-    assert.equal(matchesEntry(entry, 'LICHT'), true);
-    assert.equal(matchesEntry(entry, 'isi'), false);
-    assert.equal(matchesEntry(entry, '  '), true);
+    const finds = (search: string): boolean => matchesEntry(entry, { search, note: null });
+    assert.deepEqual([finds('ışı'), finds('LICHT'), finds('isi'), finds('  ')], [true, true, false, true]);
   });
 
   it('finds an answer of the own dictionary file too', () => {
-    assert.equal(
-      matchesEntry({ ...entry, translation: null, local: { translationSnapshot: 'Helligkeit' } }, 'hell'),
-      true,
-    );
+    const own = { ...entry, translation: null, local: { translationSnapshot: 'Helligkeit' } };
+    assert.equal(matchesEntry(own, { search: 'hell', note: null }), true);
   });
 });
 
@@ -226,15 +238,34 @@ describe('what the reader asked for', () => {
     });
   });
 
-  it('waits a moment for a word list that is on its way, and not for long', async (test) => {
-    test.mock.timers.enable({ apis: ['setTimeout'] });
-    const asked = { text: 'How are you?', pair: { from: 'en', to: 'tr' }, ui: 'en', detect: fakeDetect } as const;
-    const inTime = readPatiently({ ...asked, readLexicon: () => arrivesAfter(1000) });
-    const tooLate = readPatiently({ ...asked, readLexicon: () => new Promise(() => undefined) });
-    // The clock moves on before the first wait, so that a broken version fails and does not hang.
-    test.mock.timers.tick(2000);
-    assert.equal((await inTime).needsEngine, false);
-    assert.equal((await tooLate).needsEngine, true);
+  describe('a tap before the word list is here', () => {
+    beforeEach(() => mock.timers.enable({ apis: ['setTimeout'] }));
+    afterEach(() => mock.timers.reset());
+
+    it('waits for the list when the other way is a download', async () => {
+      assert.equal(await knownAfter(4000, () => arrivesAfter(5000), false), 'waits');
+      assert.equal(await knownAfter(6000, () => arrivesAfter(5000), false), 'phrasebook');
+    });
+
+    it('does not wait for ever, because a download can hang', async () => {
+      assert.equal(await knownAfter(9000, never, false), 'engine');
+    });
+
+    it('waits only a moment when the engine is on the device', async () => {
+      assert.equal(await knownAfter(1250, () => arrivesAfter(1000), true), 'phrasebook');
+      assert.equal(await knownAfter(2000, never, true), 'engine');
+    });
+
+    it('goes on at once when the list does not come', async () => {
+      assert.equal(await knownAfter(250, async () => null, false), 'engine');
+    });
+
+    it('asks again for a list that a lookup stopped waiting for', async () => {
+      const answers = [null, null, createLexicon(PHRASEBOOK)];
+      const services = { lexicon: async () => answers.shift() ?? null, isLexiconComing: () => answers.length > 0 };
+      assert.notEqual(await arrivingLexicon(services), null);
+      assert.equal(await arrivingLexicon(services), null);
+    });
   });
 
   it('starts a download only for what needs the engine', () => {
@@ -242,6 +273,45 @@ describe('what the reader asked for', () => {
     assert.equal(startsDownload(status, { needsEngine: true }), true);
     assert.equal(startsDownload(status, { needsEngine: false }), false);
     assert.equal(startsDownload(null, { needsEngine: true }), false);
+  });
+
+  describe('the cost above the button', () => {
+    const status = { state: 'needs-download' as const, bytes: 1 };
+    const known = createLexicon(PHRASEBOOK);
+    const costOf = (text: string, more: { list?: Lexicon | null; isHeldUp?: boolean } = {}) => {
+      // As on the screen: a list that is on its way is no list yet.
+      const { list = known, isHeldUp = false } = more;
+      const asked = { text, pair: { from: 'en', to: 'tr' }, ui: 'en', lexicon: list, detect: fakeDetect } as const;
+      const request = text === '' ? null : readRequest(asked);
+      return shownCost({ status, request, isListComing: list === null, isHeldUp });
+    };
+
+    it('stands there only for a text that nothing on the device can answer', () => {
+      assert.equal(costOf('Where is the stop?'), status);
+      assert.equal(costOf('How are you?'), null);
+      assert.equal(costOf('Good morning'), null);
+      assert.equal(costOf(''), null);
+    });
+
+    it('is not named for a text over the limit, which is refused and not translated', () => {
+      assert.equal(costOf('Where is the stop? '.repeat(110).trim()), null);
+      assert.equal(costOf('Where is the stop? '.repeat(100).trim()), status);
+    });
+
+    it('is not named while the word list is on its way, because the answer may be in it', () => {
+      assert.equal(costOf('How are you?', { list: null }), null);
+      assert.equal(costOf('Where is the stop?', { list: null }), null);
+    });
+
+    it('is named when the reader asked and the list was too slow', () => {
+      assert.equal(costOf('Where is the stop?', { list: null, isHeldUp: true }), status);
+    });
+
+    it('is named when the word list does not come at all', () => {
+      const asked = { text: 'How are you?', pair: { from: 'en', to: 'tr' }, ui: 'en', detect: fakeDetect } as const;
+      const request = readRequest({ ...asked, lexicon: null });
+      assert.equal(shownCost({ status, request, isListComing: false, isHeldUp: false }), status);
+    });
   });
 });
 

@@ -34,33 +34,12 @@ import {
 } from '#app/models/rooms.server';
 import { ROOM_PROMPT_VERSION } from '#app/prompts/room/version';
 
-import { findLinkableTermIds } from './dictionary-links.server';
 import { enqueueRoomBuild } from './enqueue.server';
 import { refuseRoomBuild } from './guards';
 import { checkRoomRequest, normalizeRoomTopic, type RoomRefusal, type RoomRequestInput } from './request';
-import { isRoomRetryable, roomFailureReason, type RoomView } from './view';
+import { isRoomRetryable } from './view';
 
 const log = createComponentLogger('Rooms');
-
-/** A row as the room screen and the poll route read it, with the dictionary asked which terms it holds. */
-export async function loadRoomView(db: DictionaryDb, room: RoomRecord, now: Date = new Date()): Promise<RoomView> {
-  const content = room.status === 'ok' ? room.content : null;
-  const linkableTermIds =
-    content === null ? [] : await findLinkableTermIds(db, { content, termLanguage: room.termLanguage });
-  return {
-    id: room.id,
-    topic: room.topic,
-    termLanguage: room.termLanguage,
-    glossLanguage: room.glossLanguage,
-    status: room.status,
-    stage: room.stage,
-    canRetry: isRoomRetryable(room, now),
-    failureReason: roomFailureReason(room),
-    content,
-    linkableTermIds,
-    removedCount: room.removedCount,
-  };
-}
 
 interface Caller {
   /** The request that asked, for the rate limiter. */

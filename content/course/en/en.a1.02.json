@@ -5,16 +5,16 @@
   "order": 2,
   "level": "A1",
   "title": {"en": "A car, an apple, two children", "de": "A car, an apple, two children"},
-  "goal": {"en": "Name things with the right small word, one of them or several.", "de": "Du benennst Dinge mit dem richtigen kleinen Wort, eines oder mehrere."},
+  "goal": {"en": "Name things with the right small word, one of them or several.", "de": "Du benennst Dinge mit dem richtigen Artikel, einzeln und im Plural."},
   "requires": ["en.a1.01"],
   "rule": {
     "short": {
       "en": "One of many: a or an. The one that you both know: the. Things in general: no small word.",
-      "de": "Eines von vielen: a oder an. Das, was ihr beide kennt: the. Allgemeines: kein kleines Wort."
+      "de": "Eines von vielen: a oder an. Das, was ihr beide kennt: the. Allgemeines: kein Artikel."
     },
     "body": {
-      "en": "{a} is one of many, or one that is new in the conversation: {a car}. Before a vowel sound it becomes {an}: {an apple}, {an hour}. The sound counts, not the letter: {a university} starts like {you}.\n\n{the} is the one that both of you know, or the only one: {the door}, {the sun}. It never changes.\n\nThings in general take no small word: {Life is beautiful.} Languages do not either: {English is easy.}\n\nJobs always take {a} or {an}: {She is a teacher.}\n\nSeveral things end in -s, also after a number: {two cars}. Some words have a form of their own: {child, children}, {foot, feet}.",
-      "de": "{a} ist eines von vielen oder etwas, das im Gespräch neu ist: {a car}. Vor einem gesprochenen Vokal wird daraus {an}: {an apple}, {an hour}. Es zählt der Klang, nicht der Buchstabe: {a university} beginnt wie {you}.\n\n{the} ist das, was ihr beide kennt, oder das einzige: {the door}, {the sun}. Es ändert sich nie.\n\nAllgemeines steht ohne kleines Wort: {Life is beautiful.} Sprachen auch: {English is easy.}\n\nBerufe stehen immer mit {a} oder {an}: {She is a teacher.}\n\nMehrere Dinge enden auf -s, auch nach einer Zahl: {two cars}. Manche Wörter haben eine eigene Form: {child, children}, {foot, feet}."
+      "en": "{a} is one of many, or one that is new in the conversation: {a car}. Before a vowel sound it becomes {an}: {an apple}, {an hour}. The sound counts, not the letter: {a university} starts like {you}.\n\n{the} is the one that both of you know, or the only one: {the door}, {the sun}. It never changes.\n\nThings in general take no small word: {Life is beautiful.} Languages do not either: {English is easy.}\n\nThe job of one person takes {a} or {an}: {She is a teacher.} Several people take no small word: {They are teachers.}\n\nFor several things the word ends in -s, also after a number: {two cars}. Some words have a form of their own: {child, children}, {foot, feet}.",
+      "de": "{a} steht für eines von vielen oder für etwas, das im Gespräch neu ist: {a car}. Vor einem gesprochenen Vokal wird daraus {an}: {an apple}, {an hour}. Es zählt der Laut, nicht der Buchstabe: {a university} beginnt wie {you}.\n\n{the} steht für das, was ihr beide kennt oder was es nur einmal gibt: {the door}, {the sun}. Es ändert sich nie.\n\nAllgemeines steht ohne Artikel: {Life is beautiful.} Sprachen auch: {English is easy.}\n\nBei einer Person steht vor dem Beruf {a} oder {an}: {She is a teacher.} Bei mehreren steht kein Artikel: {They are teachers.}\n\nIm Plural enden Nomen auf -s, auch nach einer Zahl: {two cars}. Manche Wörter haben eine eigene Form: {child, children}, {foot, feet}."
     },
     "table": {
       "head": [{"en": "One", "de": "Eins"}, {"en": "Several", "de": "Mehrere"}],
@@ -41,15 +41,15 @@
     "contrast": {
       "de": {
         "en": "German leaves the small word out with jobs: \"Sie ist Lehrerin.\" English needs it: She is a teacher. And der, die, das are all the same word here: the.",
-        "de": "Bei Berufen steht im Deutschen kein kleines Wort: \"Sie ist Lehrerin.\" Im Englischen schon: She is a teacher. Und der, die, das sind hier ein einziges Wort: the."
+        "de": "Bei Berufen steht im Deutschen kein Artikel: \"Sie ist Lehrerin.\" Im Englischen schon: She is a teacher. Und der, die, das heißen hier immer the."
       },
       "es": {
-        "en": "Spanish says \"la vida\" and \"el inglés\" when it means the thing in general. English leaves the out: Life is beautiful. With jobs it is the other way round: \"es profesora\", but She is a teacher.",
+        "en": "Spanish says \"la vida\" and \"el inglés\" when it means the thing in general. English has no small word there: Life is beautiful. With jobs it is the other way round: \"es profesora\", but She is a teacher.",
         "de": "Das Spanische sagt \"la vida\" und \"el inglés\", auch wenn es allgemein gemeint ist. Das Englische lässt the weg: Life is beautiful. Bei Berufen ist es umgekehrt: \"es profesora\", aber She is a teacher."
       },
       "tr": {
         "en": "Turkish has \"bir\" but no word for the, so the is easy to forget. After a number a Turkish noun stays as it is: \"iki araba\". In English it still takes -s: two cars.",
-        "de": "Das Türkische hat \"bir\", aber kein Wort für the. Deshalb fehlt the leicht. Nach einer Zahl bleibt das Nomen im Türkischen, wie es ist: \"iki araba\". Im Englischen steht trotzdem -s: two cars."
+        "de": "Das Türkische kennt \"bir\", hat aber kein Wort für the. Deshalb vergisst man the leicht. Nach einer Zahl bleibt das Nomen im Türkischen unverändert: \"iki araba\". Im Englischen steht trotzdem ein -s: two cars."
       }
     }
   },
@@ -118,7 +118,7 @@
         {"answer": "a", "tag": "en.article.a-an"},
         {"answer": "the", "tag": "en.article.a-the"}
       ],
-      "why": {"en": "The h in hour is silent, so the word starts with a vowel sound.", "de": "Das h in hour spricht man nicht. Das Wort beginnt also mit einem Vokal."}
+      "why": {"en": "The h in hour is silent, so the word starts with a vowel sound.", "de": "Das h in hour spricht man nicht. Man hört also zuerst einen Vokal."}
     },
     {
       "id": "en.a1.02.07", "type": "gap",
@@ -233,8 +233,7 @@
       "accepted": ["teachers"],
       "wrong": [
         {"answer": "teacher", "tag": "en.plural.form"},
-        {"answer": "[a teacher|a teachers]", "tag": "en.article.a-many"},
-        {"answer": "the teachers", "tag": "en.article.a-the"}
+        {"answer": "[a teacher|a teachers]", "tag": "en.article.a-many"}
       ]
     },
     {
@@ -355,5 +354,5 @@
       ]
     }
   ],
-  "checks": []
+  "checks": ["blind2"]
 }

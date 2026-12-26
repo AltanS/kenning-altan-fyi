@@ -2,11 +2,13 @@
 import { useId, useRef, useState, type KeyboardEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { late } from '#app/components/late';
 import { useEscape } from '#app/components/page/use-escape';
-import { WordNote } from '#app/components/page/word-note';
 import type { Lang } from '#app/lib/lang';
 import { lineTokens, nextWord } from '#app/lib/page/tokens';
 import { cn } from '#app/lib/utils';
+
+const WordNote = late(async () => (await import('#app/components/page/word-note')).WordNote);
 
 export interface StudyLineProps {
   text: string;
@@ -71,17 +73,27 @@ export function StudyLine({
       <fieldset
         aria-label={t('wordsGroup')}
         className={cn(
-          'min-w-0 font-mono wrap-anywhere',
+          // The line breaks of the text stand between the words. All other white space is one space, as anywhere.
+          'min-w-0 font-mono whitespace-pre-line wrap-anywhere',
           size === 'large' ? 'text-[1.375rem] leading-11' : 'text-lg leading-10',
         )}
         lang={lang}
       >
         {tokens.map((token) => {
-          if (token.word === '') return <span key={token.key}>{token.before} </span>;
+          const breaks = '\n'.repeat(token.breaks);
+          if (token.word === '') {
+            return (
+              <span key={token.key}>
+                {breaks}
+                {token.before}{' '}
+              </span>
+            );
+          }
           const at = words.indexOf(token);
           return (
             // A mark stays with its word at the end of a line. A long word may still break inside.
             <span key={token.key}>
+              {breaks}
               <span className="whitespace-nowrap">
                 {token.before}
                 <button

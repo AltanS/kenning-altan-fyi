@@ -1,3 +1,9 @@
+[world]
+ex: The *world* is big and beautiful. | Die *Welt* ist groß und schön. | El *mundo* es grande y bonito. | *Dünya* büyük ve güzel.
+en: near earth
+de: near Erde; pl Welten
+es: near tierra
+
 [cloud]
 ex: There are no *clouds* in the sky. | Am Himmel sind keine *Wolken*. | No hay *nubes* en el cielo. | Gökyüzünde *bulut* yok.
 de: pl Wolken
@@ -20,8 +26,8 @@ de: pl Wälder
 [grass]
 ex: The *grass* is very green. | Das *Gras* ist sehr grün. | La *hierba* está muy verde. | *Çimen* çok yeşil.
 en: pl -
-de: also Rasen; pl Gräser
-es: also césped, pasto
+de: near Rasen; pl Gräser
+es: near césped, pasto
 tr: also çim; near ot
 
 [cow]
@@ -54,7 +60,8 @@ de: pl Inseln
 ex: The children love *nature*. | Die Kinder lieben die *Natur*. | A los niños les encanta la *naturaleza*. | Çocuklar *doğayı* çok seviyor.
 en: pl -
 de: pl -
-tr: also tabiat
+es: pl -
+tr: also tabiat; pl -
 
 [stone]
 ex: This *stone* is very heavy. | Dieser *Stein* ist sehr schwer. | Esta *piedra* es muy pesada. | Bu *taş* çok ağır.
@@ -106,7 +113,7 @@ de: pl Grade
 [temperature]
 ex: The *temperature* is very high today. | Die *Temperatur* ist heute sehr hoch. | Hoy la *temperatura* es muy alta. | *Sıcaklık* bugün çok yüksek.
 de: pl Temperaturen
-tr: also ısı
+tr: near ısı
 
 [wet]
 ex: My shoes are *wet*. | Meine Schuhe sind *nass*. | Mis zapatos están *mojados*. | Ayakkabılarım *ıslak*.
@@ -122,10 +129,10 @@ de: also Boden; pl -
 [farm]
 ex: There are many animals on the *farm*. | Auf dem *Bauernhof* gibt es viele Tiere. | En la *granja* hay muchos animales. | *Çiftlikte* çok hayvan var.
 de: also Hof; pl Bauernhöfe
-es: also finca
+es: near finca
 
 [coast]
-ex: We live on the *coast*. | Wir wohnen an der *Küste*. | Vivimos en la *costa*. | *Kıyıda* oturuyoruz.
+ex: We live on the *coast*. | Wir wohnen an der *Küste*. | Vivimos en la *costa*. | *Kıyıda* yaşıyoruz.
 de: pl Küsten
 tr: also sahil
 
@@ -135,7 +142,7 @@ en: pl -
 de: pl -
 
 [leaf]
-ex: The *leaves* are yellow in autumn. | Im Herbst sind die *Blätter* gelb. | En otoño las *hojas* son amarillas. | Sonbaharda *yapraklar* sarı.
+ex: The *leaves* are yellow in autumn. | Im Herbst sind die *Blätter* gelb. | En otoño las *hojas* están amarillas. | Sonbaharda *yapraklar* sarı.
 de: pl Blätter
 
 [plant]
@@ -152,7 +159,7 @@ de: pl Mäuse
 
 [rabbit]
 ex: The *rabbit* is eating a carrot. | Das *Kaninchen* frisst eine Karotte. | El *conejo* come una zanahoria. | *Tavşan* bir havuç yiyor.
-de: also Hase; pl Kaninchen
+de: near Hase; pl Kaninchen
 es: near liebre
 
 [sheep]
@@ -187,13 +194,13 @@ de: pl Bären; acc.sg Bären
 [snake]
 ex: There is a *snake* in the grass. | Im Gras ist eine *Schlange*. | Hay una *serpiente* en la hierba. | Çimende bir *yılan* var.
 de: pl Schlangen
-es: also culebra
+es: near culebra
 
 [insect]
 ex: This *insect* has six legs. | Dieses *Insekt* hat sechs Beine. | Este *insecto* tiene seis patas. | Bu *böceğin* altı bacağı var.
 en: also bug
 de: pl Insekten
-es: also bicho
+es: near bicho
 
 [bee]
 ex: The *bee* is on the flower. | Die *Biene* ist auf der Blume. | La *abeja* está en la flor. | *Arı* çiçeğin üstünde.
@@ -210,13 +217,14 @@ ex: I have to *water* the flowers. | Ich muss die Blumen *gießen*. | Tengo que 
 
 [shine]
 ex: The sun is *shining* today. | Heute *scheint* die Sonne. | Hoy *brilla* el sol. | Bugün güneş *parlıyor*.
-de: also leuchten
+de: near leuchten
 
 [environment]
 ex: We want to protect the *environment*. | Wir wollen die *Umwelt* schützen. | Queremos proteger el *medio ambiente*. | *Çevreyi* korumak istiyoruz.
 en: pl -
 de: pl -
 es: var medioambiente; pl -
+tr: pl -
 
 [pet]
 ex: Do you have a *pet*? | Hast du ein *Haustier*? | ¿Tienes una *mascota*? | *Evcil hayvanın* var mı?

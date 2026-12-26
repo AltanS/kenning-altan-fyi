@@ -33,6 +33,20 @@ export function dropTrailingSlash(req: Request, res: Response, next: NextFunctio
   res.redirect(301, target);
 }
 
+/**
+ * How long an old tab waits for the hint.
+ *
+ * WITHOUT THE WAIT THE READER LOSES A WORD. The old build answers a tap first and
+ * writes to IndexedDB after it, and in between it asks for route data. A hint
+ * that comes at once loads the new document while that write is open, and the
+ * browser drops the write. In Chrome on a fast computer 4 of 20 new lists were
+ * lost, every time with a reload within 75 ms. A slow phone needs much longer.
+ *
+ * It must stay under 3 seconds: the old service worker gives up on route data
+ * after that when the network looked down a moment before.
+ */
+export const OLD_TAB_HOLD_MS = 1500;
+
 /** Sends a tab of an older build to the new document instead of an error. See `addresses.ts`. */
 export function guideOldTabs(req: Request, res: Response, next: NextFunction): void {
   const target = reloadTarget(addressOf(req));
@@ -44,7 +58,8 @@ export function guideOldTabs(req: Request, res: Response, next: NextFunction): v
   res.setHeader(RELOAD_HINT_HEADERS.status, '302');
   res.setHeader(RELOAD_HINT_HEADERS.reloadDocument, 'true');
   res.setHeader('Cache-Control', 'no-store');
-  res.status(204).end();
+  res.status(204);
+  setTimeout(() => res.end(), OLD_TAB_HOLD_MS);
 }
 
 /**

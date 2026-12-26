@@ -3,13 +3,16 @@ import { useTranslation } from 'react-i18next';
 import { ModelOfferSlot } from '#app/components/model/model-offer-slot';
 import { SecondAnswerSlot } from '#app/components/model/second-answer-slot';
 import { SentenceNotesSlot } from '#app/components/model/sentence-notes-slot';
+import { AlsoListed } from '#app/components/page/also-listed';
 import { AnswerCard } from '#app/components/page/answer-card';
 import { BetterAnswerOffer } from '#app/components/page/better-answer';
 import { CopyButton, ListenButton } from '#app/components/page/icon-button';
 import { PivotLine } from '#app/components/page/pivot-line';
 import { RuleLinks } from '#app/components/page/rule-links';
+import { OwnSource } from '#app/components/page/source-mark';
+import { StandingNote } from '#app/components/page/standing-note';
 import { StudyLine } from '#app/components/page/study-line';
-import { ForWhom, WrittenMark } from '#app/components/page/written-line';
+import { ForWhom } from '#app/components/page/written-line';
 import type { PhraseText } from '#app/lib/dictionary/contracts';
 import { nativeName } from '#app/lib/dictionary/languages';
 import type { Lang } from '#app/lib/lang';
@@ -57,7 +60,7 @@ export function SentenceCard({ request, answer, entryId, studied, better, onImpr
           )}
           {isTargetStudied ?
             <StudyLine text={translation} lang={to} into={from} gloss={text} entryId={entryId} />
-          : <p lang={to} className="pt-1.5 pb-2 text-xl font-medium wrap-anywhere">
+          : <p lang={to} className="pt-1.5 pb-2 text-xl font-medium whitespace-pre-line wrap-anywhere">
               {translation}
             </p>
           }
@@ -66,7 +69,12 @@ export function SentenceCard({ request, answer, entryId, studied, better, onImpr
       {!isTargetStudied && (
         <StudyLine key={text} text={text} lang={from} into={to} gloss={answer.text} entryId={entryId} size="small" />
       )}
-      {answer.written !== null && <WrittenMark />}
+      {answer.written !== null && (
+        <>
+          <OwnSource isPhrase className="mt-3" />
+          <AlsoListed request={request} entryId={entryId} studied={studied} />
+        </>
+      )}
       <PivotLine answer={answer} to={to} />
       {better !== null && <BetterAnswerOffer direction={{ from, to }} better={better} onImprove={onImprove} />}
       {/* A sentence of the phrasebook needs no second opinion. */}
@@ -79,6 +87,7 @@ export function SentenceCard({ request, answer, entryId, studied, better, onImpr
         entryId={entryId}
       />
       <RuleLinks text={studiedText} lang={studied} />
+      <StandingNote entryId={entryId} />
       <ModelOfferSlot />
     </AnswerCard>
   );

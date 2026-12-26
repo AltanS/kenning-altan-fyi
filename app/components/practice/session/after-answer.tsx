@@ -1,48 +1,15 @@
 /** What the learner can do under a verdict: write it once, go on, take a slip back, take the exercise out. */
-import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef } from 'react';
 import { Undo2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { Button } from '#app/components/ui/button';
 import type { Lang } from '#app/lib/lang';
-import { normalise } from '#app/lib/tutor/check/normalise';
 import { TextButton } from '../ui/text-link';
 import { ActionRow, MAIN_ACTION } from './exercise/actions';
-import { InkField } from './exercise/ink-field';
-import { LetterKeys, type Field } from './exercise/letter-keys';
 import type { Shown } from './session-state';
 import type { Task } from './task';
-
-function WriteOnce({ answer, lang, onWritten }: { answer: string; lang: Lang; onWritten: () => void }) {
-  const { t } = useTranslation('session');
-  const [text, setText] = useState('');
-  const fieldRef = useRef<Field | null>(null);
-  const labelId = useId();
-
-  const submit = (event: FormEvent): void => {
-    event.preventDefault();
-    if (normalise(text, lang) === normalise(answer, lang)) return onWritten();
-    fieldRef.current?.select();
-  };
-
-  return (
-    <form noValidate onSubmit={submit} className="mt-5 rounded-lg bg-muted p-4">
-      <p id={labelId} className="text-sm">
-        {t('writeOnce')}
-      </p>
-      <InkField
-        kind="line"
-        lang={lang}
-        value={text}
-        onChange={setText}
-        isLocked={false}
-        fieldRef={fieldRef}
-        describedBy={labelId}
-      />
-      <LetterKeys lang={lang} fieldRef={fieldRef} onChange={setText} />
-    </form>
-  );
-}
+import { WriteOnce } from './write-once';
 
 const canWriteOnce = (task: Task): boolean =>
   task.kind === 'recall' || (task.kind === 'exercise' && task.item.type !== 'choose' && task.item.type !== 'order');
@@ -71,7 +38,7 @@ export function AfterAnswer({ shown, task, lang, onNext, onJudge, onRedo, onRemo
   return (
     <div>
       {isMiss && canWriteOnce(task) && (
-        <WriteOnce answer={feedback.right} lang={lang} onWritten={() => mainRef.current?.focus()} />
+        <WriteOnce answer={feedback.right} lang={lang} onDone={() => mainRef.current?.focus()} />
       )}
       {kind === 'not-checked' && <p className="mt-5 font-semibold">{t('judge')}</p>}
       <ActionRow>

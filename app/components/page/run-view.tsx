@@ -9,6 +9,7 @@ import { usePairName } from '#app/components/page/use-pair-name';
 import { WaitWords } from '#app/components/page/wait-words';
 import { WaitingLines } from '#app/components/page/waiting-lines';
 import { WordCard } from '#app/components/page/word-card';
+import { UnknownLanguageNote } from '#app/components/unknown-language-note';
 import { studiedSide } from '#app/lib/page/pair';
 import { MAX_CHARS, type PageRequest } from '#app/lib/page/request';
 import type { RunState } from '#app/lib/page/translate-run';
@@ -59,6 +60,8 @@ export function RunView({ state, ui, active, onAgain, onCancel, onImprove }: Run
           <WaitingLines label={t('submitting')} />
         </div>
       );
+    case 'unknown-language':
+      return <UnknownLanguageNote />;
     case 'needs-tap':
       return <NeedsTap request={state.request} />;
     case 'getting': {

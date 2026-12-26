@@ -1,14 +1,15 @@
-/** Whose rows these are, how many are unsent, and the one wipe. */
+/** Whose rows these are, how many are only here, and the one wipe. */
 import { reportError } from '#app/lib/report-error';
 import { SYNC_COLLECTIONS } from '#app/lib/sync/wire';
+import { countOthers, countUnsent } from './account-databases';
 import type { KenningDb } from './db';
 import { assertDeletable, deleteDatabase } from './delete-database';
-import { parseOwner } from './kv-values';
+import { letGo } from './left-over';
+import { OLD_DATABASES } from './legacy-file';
+import { isLeftOver, readOwner } from './owner';
 import type { Device } from './ports';
-import { adoptedOwner, forNextAccount, isLive, ROW_COLLECTIONS } from './saved-row';
-
-/** The TinyBase databases of the old build. If one survived Erase, the next start would copy its rows back. */
-const OLD_DATABASES = ['translate-primary', 'translate-outbox'] as const;
+import { adoptedOwner, REFUSED } from './saved-row';
+import { StoreError } from './store-error';
 
 export interface DexieDeviceDeps {
   db: KenningDb;
@@ -21,15 +22,23 @@ export function dexieDevice({ db, alsoErase }: DexieDeviceDeps): Device {
     owner: () => readOwner(db),
     adopt: async (userId) => {
       await db.transaction('rw', db.kv, async () => {
+        if (await isLeftOver(db)) throw new StoreError({ kind: 'other-owner', message: 'The words here are left over. No account takes them over unasked.' });
         const owner = adoptedOwner({ current: await readOwner(db), userId });
         await db.kv.put({ key: 'ownerUserId', value: owner });
       });
     },
-    detach: () => detach(db),
-    unsentCount: async () => {
-      const counts = await Promise.all(SYNC_COLLECTIONS.map((name) => db.table(name).where('dirty').equals(1).count()));
-      return counts.reduce((sum, count) => sum + count, 0);
+    detach: () => letGo(db),
+    isLeftOver: async () => isLeftOver(db),
+    unsentCount: async () => countUnsent(db),
+    refusedCount: async () => {
+      const refused = await Promise.all(
+        SYNC_COLLECTIONS.map((name) => db.table<{ refused?: string }>(name).where('dirty').equals(REFUSED).toArray()),
+      );
+      const reasons = refused.flat().map((row) => row.refused);
+      const tooLong = reasons.filter((reason) => reason === 'too-large').length;
+      return { tooLong, unreadable: reasons.length - tooLong };
     },
+    otherAccounts: async () => countOthers(db.name),
     erase: async () => {
       const others = [...new Set([...OLD_DATABASES, ...(await alsoErase())])].filter((name) => name !== db.name);
       // Every database is tried before one goes, so an Erase that fails has erased nothing. The store is
@@ -49,35 +58,10 @@ export function dexieDevice({ db, alsoErase }: DexieDeviceDeps): Device {
   };
 }
 
-export async function readOwner(db: KenningDb): Promise<number | null> {
-  const record = await db.kv.get('ownerUserId');
-  return parseOwner(record?.value);
-}
-
 async function reopen(db: KenningDb): Promise<void> {
   try {
     await db.open();
   } catch (cause) {
     reportError(cause, { scope: 'store-erase' });
   }
-}
-
-async function detach(db: KenningDb): Promise<void> {
-  const synced = SYNC_COLLECTIONS.map((name) => db.table(name));
-  await db.transaction('rw', [...synced, db.kv], async () => {
-    for (const name of ROW_COLLECTIONS) {
-      const table = db.synced(name);
-      const rows = await table.toArray();
-      // What the last account deleted is none of the next one's business: with an id made from content, the
-      // tombstone would delete a row of that account.
-      await table.bulkDelete(rows.filter((row) => !isLive(row)).map((row) => row.id));
-      await table.bulkPut(rows.filter((row) => isLive(row)).map((row) => forNextAccount(row)));
-    }
-    await db.reviews.toCollection().modify((event) => {
-      event.dirty = 1;
-      delete event.refused;
-    });
-    // The cursor and the pause belong to the account that is gone. The other sync values name their user.
-    await db.kv.bulkDelete(['ownerUserId', 'syncCursor', 'syncPause']);
-  });
 }

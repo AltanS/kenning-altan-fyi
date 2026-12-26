@@ -2,8 +2,8 @@
   {
     "id": "speak", "topic": "work", "band": 1, "pos": "verb",
     "words": {
-      "en": {"lemma":"speak","forms":{"pres.she":"speak|s|","ing":"speak|ing|","past":"sp|o|k|e|","part":"sp|o|k|en|"},"also":["talk"],"near":["say"]},
-      "de": {"lemma":"sprechen","forms":{"pres.ich":"sprech|e|","pres.du":"spr|i|ch|st|","pres.er":"spr|i|ch|t|","pres.wir":"sprech|en|","pres.ihr":"sprech|t|","pres.sie":"sprech|en|","part":"|ge|spr|o|ch|en|"},"also":["reden"],"near":["sagen"],"aux":"haben"},
+      "en": {"lemma":"speak","forms":{"pres.she":"speak|s|","ing":"speak|ing|","past":"sp|o|k|e|","part":"sp|o|k|en|"},"near":["say","talk"]},
+      "de": {"lemma":"sprechen","forms":{"pres.ich":"sprech|e|","pres.du":"spr|i|ch|st|","pres.er":"spr|i|ch|t|","pres.wir":"sprech|en|","pres.ihr":"sprech|t|","pres.sie":"sprech|en|","part":"|ge|spr|o|ch|en|"},"near":["sagen","reden"],"aux":"haben"},
       "tr": {"lemma":"konuşmak","forms":{"yor.1sg":"konuş|uyorum|","yor.2sg":"konuş|uyorsun|","yor.3sg":"konuş|uyor|","yor.1pl":"konuş|uyoruz|","yor.2pl":"konuş|uyorsunuz|","yor.3pl":"konuş|uyorlar|","neg.yor.3sg":"konuş|muyor|","past.1sg":"konuş|tum|","past.2sg":"konuş|tun|","past.3sg":"konuş|tu|","past.1pl":"konuş|tuk|","past.2pl":"konuş|tunuz|","past.3pl":"konuş|tular|","inf":"konuş|mak|"},"near":["söylemek"]},
       "es": {"lemma":"hablar","forms":{"pres.yo":"habl|o|","pres.tu":"habl|as|","pres.el":"habl|a|","pres.nosotros":"habl|amos|","pres.vosotros":"habl|áis|","pres.ellos":"habl|an|","indef.yo":"habl|é|","indef.tu":"habl|aste|","indef.el":"habl|ó|","indef.nosotros":"habl|amos|","indef.vosotros":"habl|asteis|","indef.ellos":"habl|aron|","part":"habl|ado|","ger":"habl|ando|"},"near":["decir"]}
     },
@@ -26,7 +26,7 @@
     "hint": {"en":"your homework, sport","de":"Hausaufgaben, Sport","es":"los deberes, deporte","tr":"ödev, spor"},
     "words": {
       "en": {"lemma":"do","forms":{"pres.she":"do|es|","ing":"do|ing|","past":"d|id|","part":"do|ne|"},"near":["make"]},
-      "de": {"lemma":"machen","forms":{"pres.ich":"mach|e|","pres.du":"mach|st|","pres.er":"mach|t|","pres.wir":"mach|en|","pres.ihr":"mach|t|","pres.sie":"mach|en|","part":"|ge|mach|t|"},"also":["tun"],"aux":"haben"},
+      "de": {"lemma":"machen","forms":{"pres.ich":"mach|e|","pres.du":"mach|st|","pres.er":"mach|t|","pres.wir":"mach|en|","pres.ihr":"mach|t|","pres.sie":"mach|en|","part":"|ge|mach|t|"},"near":["tun"],"aux":"haben"},
       "tr": {"lemma":"yapmak","forms":{"yor.1sg":"yap|ıyorum|","yor.2sg":"yap|ıyorsun|","yor.3sg":"yap|ıyor|","yor.1pl":"yap|ıyoruz|","yor.2pl":"yap|ıyorsunuz|","yor.3pl":"yap|ıyorlar|","neg.yor.3sg":"yap|mıyor|","past.1sg":"yap|tım|","past.2sg":"yap|tın|","past.3sg":"yap|tı|","past.1pl":"yap|tık|","past.2pl":"yap|tınız|","past.3pl":"yap|tılar|","inf":"yap|mak|"},"near":["etmek"]},
       "es": {"lemma":"hacer","forms":{"pres.yo":"ha|go|","pres.tu":"hac|es|","pres.el":"hac|e|","pres.nosotros":"hac|emos|","pres.vosotros":"hac|éis|","pres.ellos":"hac|en|","indef.yo":"h|i|c|e|","indef.tu":"h|i|c|iste|","indef.el":"hizo","indef.nosotros":"h|i|c|imos|","indef.vosotros":"h|i|c|isteis|","indef.ellos":"h|i|c|ieron|","part":"h|e|c|ho|","ger":"hac|iendo|"}}
     },
@@ -110,7 +110,7 @@
       "en": {"lemma":"lesson","forms":{"pl":"lesson|s|"},"also":["class"]},
       "de": {"lemma":"Unterricht","forms":{},"article":"der","gender":"m","also":["Stunde","Unterrichtsstunde"],"near":["Klasse"],"uncountable":true},
       "tr": {"lemma":"ders","forms":{"pl":"ders|ler|","loc.sg":"ders|te|","abl.sg":"ders|ten|","acc.sg":"ders|i|","dat.sg":"ders|e|","gen.sg":"ders|in|","poss.1sg":"ders|im|","poss.2sg":"ders|in|","poss.3sg":"ders|i|"},"near":["sınıf"]},
-      "es": {"lemma":"clase","forms":{"pl":"clase|s|"},"article":"la","gender":"f","also":["lección"]}
+      "es": {"lemma":"clase","forms":{"pl":"clase|s|"},"article":"la","gender":"f","near":["lección"]}
     },
     "example": {"en":"The lesson starts at nine.","de":"Der Unterricht beginnt um neun.","es":"La clase empieza a las nueve.","tr":"Ders saat dokuzda başlıyor."},
     "exampleForm": {"en":"lesson","de":"Unterricht","es":"clase","tr":"Ders"}
@@ -133,7 +133,7 @@
       "en": {"lemma":"pen","forms":{"pl":"pen|s|"},"near":["pencil"]},
       "de": {"lemma":"Kugelschreiber","forms":{"pl":"Kugelschreiber","dat.pl":"Kugelschreiber|n|"},"article":"der","gender":"m","also":["Stift","Kuli"],"near":["Bleistift"]},
       "tr": {"lemma":"kalem","forms":{"pl":"kalem|ler|","loc.sg":"kalem|de|","abl.sg":"kalem|den|","acc.sg":"kalem|i|","dat.sg":"kalem|e|","gen.sg":"kalem|in|","poss.1sg":"kalem|im|","poss.2sg":"kalem|in|","poss.3sg":"kalem|i|"},"also":["tükenmez kalem"]},
-      "es": {"lemma":"bolígrafo","forms":{"pl":"bolígrafo|s|"},"article":"el","gender":"m","also":["boli","pluma","lapicera"],"near":["lápiz"]}
+      "es": {"lemma":"bolígrafo","forms":{"pl":"bolígrafo|s|"},"article":"el","gender":"m","also":["boli","lapicera"],"near":["lápiz","pluma"]}
     },
     "example": {"en":"Do you have a pen?","de":"Hast du einen Kugelschreiber?","es":"¿Tienes un bolígrafo?","tr":"Kalemin var mı?"},
     "exampleForm": {"en":"pen","de":"Kugelschreiber","es":"bolígrafo","tr":"Kalemin"}
@@ -337,7 +337,7 @@
     "words": {
       "en": {"lemma":"explain","forms":{"pres.she":"explain|s|","ing":"explain|ing|","past":"explain|ed|","part":"explain|ed|"}},
       "de": {"lemma":"erklären","forms":{"pres.ich":"erklär|e|","pres.du":"erklär|st|","pres.er":"erklär|t|","pres.wir":"erklär|en|","pres.ihr":"erklär|t|","pres.sie":"erklär|en|","part":"erklär|t|"},"aux":"haben"},
-      "tr": {"lemma":"açıklamak","forms":{"yor.1sg":"açıkl|ıyorum|","yor.2sg":"açıkl|ıyorsun|","yor.3sg":"açıkl|ıyor|","yor.1pl":"açıkl|ıyoruz|","yor.2pl":"açıkl|ıyorsunuz|","yor.3pl":"açıkl|ıyorlar|","neg.yor.3sg":"açıkla|mıyor|","past.1sg":"açıkla|dım|","past.2sg":"açıkla|dın|","past.3sg":"açıkla|dı|","past.1pl":"açıkla|dık|","past.2pl":"açıkla|dınız|","past.3pl":"açıkla|dılar|","inf":"açıkla|mak|"},"also":["anlatmak"]},
+      "tr": {"lemma":"açıklamak","forms":{"yor.1sg":"açıkl|ıyorum|","yor.2sg":"açıkl|ıyorsun|","yor.3sg":"açıkl|ıyor|","yor.1pl":"açıkl|ıyoruz|","yor.2pl":"açıkl|ıyorsunuz|","yor.3pl":"açıkl|ıyorlar|","neg.yor.3sg":"açıkla|mıyor|","past.1sg":"açıkla|dım|","past.2sg":"açıkla|dın|","past.3sg":"açıkla|dı|","past.1pl":"açıkla|dık|","past.2pl":"açıkla|dınız|","past.3pl":"açıkla|dılar|","inf":"açıkla|mak|"},"near":["anlatmak"]},
       "es": {"lemma":"explicar","forms":{"pres.yo":"explic|o|","pres.tu":"explic|as|","pres.el":"explic|a|","pres.nosotros":"explic|amos|","pres.vosotros":"explic|áis|","pres.ellos":"explic|an|","indef.yo":"expli|qué|","indef.tu":"explic|aste|","indef.el":"explic|ó|","indef.nosotros":"explic|amos|","indef.vosotros":"explic|asteis|","indef.ellos":"explic|aron|","part":"explic|ado|","ger":"explic|ando|"}}
     },
     "example": {"en":"The teacher explains the sentence.","de":"Der Lehrer erklärt den Satz.","es":"El profesor explica la frase.","tr":"Öğretmen cümleyi açıklıyor."},
@@ -393,7 +393,7 @@
     "words": {
       "en": {"lemma":"easy","forms":{},"also":["simple"]},
       "de": {"lemma":"einfach","forms":{},"also":["leicht"]},
-      "tr": {"lemma":"kolay","forms":{},"near":["basit"]},
+      "tr": {"lemma":"kolay","forms":{},"also":["basit"]},
       "es": {"lemma":"fácil","forms":{"f":"fácil","pl":"fácil|es|","f.pl":"fácil|es|"},"also":["sencillo"]}
     },
     "example": {"en":"This question is easy.","de":"Diese Frage ist einfach.","es":"Esta pregunta es fácil.","tr":"Bu soru kolay."},
@@ -497,8 +497,8 @@
     "words": {
       "en": {"lemma":"colleague","forms":{"pl":"colleague|s|"},"also":["coworker","workmate"]},
       "de": {"lemma":"Kollege","forms":{"pl":"Kollege|n|","dat.pl":"Kollege|n|","acc.sg":"Kollege|n|"},"article":"der","gender":"m","also":["Kollegin","Arbeitskollege"]},
-      "tr": {"lemma":"iş arkadaşı","forms":{"pl":"iş arkadaş|ları|","acc.sg":"iş arkadaşı|nı|","dat.sg":"iş arkadaşı|na|","loc.sg":"iş arkadaşı|nda|","abl.sg":"iş arkadaşı|ndan|","gen.sg":"iş arkadaşı|nın|","poss.1sg":"iş arkadaş|ım|","poss.2sg":"iş arkadaş|ın|","poss.3sg":"iş arkadaşı"},"also":["meslektaş"]},
-      "es": {"lemma":"compañero de trabajo","forms":{"pl":"compañero|s| de trabajo"},"article":"el","gender":"m","also":["compañera de trabajo","colega"]}
+      "tr": {"lemma":"iş arkadaşı","forms":{"pl":"iş arkadaş|ları|","acc.sg":"iş arkadaşı|nı|","dat.sg":"iş arkadaşı|na|","loc.sg":"iş arkadaşı|nda|","abl.sg":"iş arkadaşı|ndan|","gen.sg":"iş arkadaşı|nın|","poss.1sg":"iş arkadaş|ım|","poss.2sg":"iş arkadaş|ın|","poss.3sg":"iş arkadaşı"},"near":["meslektaş"]},
+      "es": {"lemma":"compañero de trabajo","forms":{"pl":"compañero|s| de trabajo"},"article":"el","gender":"m","also":["compañera de trabajo"],"near":["colega"]}
     },
     "example": {"en":"My colleague is ill.","de":"Mein Kollege ist krank.","es":"Mi compañero de trabajo está enfermo.","tr":"İş arkadaşım hasta."},
     "exampleForm": {"en":"colleague","de":"Kollege","es":"compañero de trabajo","tr":"İş arkadaşım"}
@@ -609,7 +609,7 @@
     "id": "salary", "topic": "work", "band": 2, "pos": "noun",
     "words": {
       "en": {"lemma":"salary","forms":{"pl":"salar|ies|"},"also":["pay"],"near":["wage"]},
-      "de": {"lemma":"Gehalt","forms":{"pl":"Geh|ä|lt|er|","dat.pl":"Geh|ä|lt|ern|"},"article":"das","gender":"n","also":["Lohn"]},
+      "de": {"lemma":"Gehalt","forms":{"pl":"Geh|ä|lt|er|","dat.pl":"Geh|ä|lt|ern|"},"article":"das","gender":"n","near":["Lohn"]},
       "tr": {"lemma":"maaş","forms":{"pl":"maaş|lar|","loc.sg":"maaş|ta|","abl.sg":"maaş|tan|","acc.sg":"maaş|ı|","dat.sg":"maaş|a|","gen.sg":"maaş|ın|","poss.1sg":"maaş|ım|","poss.2sg":"maaş|ın|","poss.3sg":"maaş|ı|"},"near":["ücret"]},
       "es": {"lemma":"sueldo","forms":{"pl":"sueldo|s|"},"article":"el","gender":"m","also":["salario"]}
     },
@@ -623,7 +623,7 @@
       "en": {"lemma":"board","forms":{"pl":"board|s|"},"also":["blackboard","whiteboard"]},
       "de": {"lemma":"Tafel","forms":{"pl":"Tafel|n|","dat.pl":"Tafel|n|"},"article":"die","gender":"f","near":["Whiteboard"]},
       "tr": {"lemma":"tahta","forms":{"pl":"tahta|lar|","loc.sg":"tahta|da|","abl.sg":"tahta|dan|","acc.sg":"tahta|yı|","dat.sg":"tahta|ya|","gen.sg":"tahta|nın|","poss.1sg":"tahta|m|","poss.2sg":"tahta|n|","poss.3sg":"tahta|sı|"}},
-      "es": {"lemma":"pizarra","forms":{"pl":"pizarra|s|"},"article":"la","gender":"f","also":["pizarrón","tablero"]}
+      "es": {"lemma":"pizarra","forms":{"pl":"pizarra|s|"},"article":"la","gender":"f","also":["pizarrón"],"near":["tablero"]}
     },
     "example": {"en":"The teacher writes on the board.","de":"Der Lehrer schreibt an die Tafel.","es":"El profesor escribe en la pizarra.","tr":"Öğretmen tahtaya yazıyor."},
     "exampleForm": {"en":"board","de":"Tafel","es":"pizarra","tr":"tahtaya"}
@@ -852,16 +852,16 @@
       "tr": {"lemma":"dikkat etmek","forms":{"yor.1sg":"dikkat ed|iyorum|","yor.2sg":"dikkat ed|iyorsun|","yor.3sg":"dikkat ed|iyor|","yor.1pl":"dikkat ed|iyoruz|","yor.2pl":"dikkat ed|iyorsunuz|","yor.3pl":"dikkat ed|iyorlar|","neg.yor.3sg":"dikkat et|miyor|","past.1sg":"dikkat et|tim|","past.2sg":"dikkat et|tin|","past.3sg":"dikkat et|ti|","past.1pl":"dikkat et|tik|","past.2pl":"dikkat et|tiniz|","past.3pl":"dikkat et|tiler|","inf":"dikkat et|mek|"}},
       "es": {"lemma":"prestar atención","forms":{"pres.yo":"prest|o| atención","pres.tu":"prest|as| atención","pres.el":"prest|a| atención","pres.nosotros":"prest|amos| atención","pres.vosotros":"prest|áis| atención","pres.ellos":"prest|an| atención","indef.yo":"prest|é| atención","indef.tu":"prest|aste| atención","indef.el":"prest|ó| atención","indef.nosotros":"prest|amos| atención","indef.vosotros":"prest|asteis| atención","indef.ellos":"prest|aron| atención","part":"prest|ado| atención","ger":"prest|ando| atención"},"also":["poner atención","atender"]}
     },
-    "example": {"en":"You must pay attention now.","de":"Du musst jetzt aufpassen.","es":"Ahora tienes que prestar atención.","tr":"Şimdi dikkat etmek lazım."},
+    "example": {"en":"You must pay attention now.","de":"Du musst jetzt aufpassen.","es":"Ahora tienes que prestar atención.","tr":"Şimdi dikkat etmek zorundasın."},
     "exampleForm": {"en":"pay attention","de":"aufpassen","es":"prestar atención","tr":"dikkat etmek"}
   },
   {
     "id": "mobile-phone", "topic": "work", "band": 2, "pos": "noun",
     "words": {
-      "en": {"lemma":"mobile phone","forms":{"pl":"mobile phone|s|"},"also":["mobile","cell phone","smartphone"]},
-      "de": {"lemma":"Handy","forms":{"pl":"Handy|s|","dat.pl":"Handy|s|"},"article":"das","gender":"n","also":["Mobiltelefon","Smartphone"]},
-      "tr": {"lemma":"cep telefonu","forms":{"pl":"cep telefon|ları|","acc.sg":"cep telefonu|nu|","dat.sg":"cep telefonu|na|","loc.sg":"cep telefonu|nda|","abl.sg":"cep telefonu|ndan|","gen.sg":"cep telefonu|nun|","poss.1sg":"cep telefon|um|","poss.2sg":"cep telefon|un|","poss.3sg":"cep telefonu"},"also":["akıllı telefon","cep"]},
-      "es": {"lemma":"móvil","forms":{"pl":"móvil|es|"},"article":"el","gender":"m","also":["celular","teléfono móvil","smartphone"]}
+      "en": {"lemma":"mobile phone","forms":{"pl":"mobile phone|s|"},"also":["mobile","cell phone"],"near":["smartphone"]},
+      "de": {"lemma":"Handy","forms":{"pl":"Handy|s|","dat.pl":"Handy|s|"},"article":"das","gender":"n","also":["Mobiltelefon"],"near":["Smartphone"]},
+      "tr": {"lemma":"cep telefonu","forms":{"pl":"cep telefon|ları|","acc.sg":"cep telefonu|nu|","dat.sg":"cep telefonu|na|","loc.sg":"cep telefonu|nda|","abl.sg":"cep telefonu|ndan|","gen.sg":"cep telefonu|nun|","poss.1sg":"cep telefon|um|","poss.2sg":"cep telefon|un|","poss.3sg":"cep telefonu"},"also":["cep"],"near":["akıllı telefon"]},
+      "es": {"lemma":"móvil","forms":{"pl":"móvil|es|"},"article":"el","gender":"m","also":["celular","teléfono móvil"],"near":["smartphone"]}
     },
     "example": {"en":"My mobile phone is new.","de":"Mein Handy ist neu.","es":"Mi móvil es nuevo.","tr":"Cep telefonum yeni."},
     "exampleForm": {"en":"mobile phone","de":"Handy","es":"móvil","tr":"Cep telefonum"}
@@ -896,7 +896,7 @@
       "tr": {"lemma":"ekran","forms":{"pl":"ekran|lar|","loc.sg":"ekran|da|","abl.sg":"ekran|dan|","acc.sg":"ekran|ı|","dat.sg":"ekran|a|","gen.sg":"ekran|ın|","poss.1sg":"ekran|ım|","poss.2sg":"ekran|ın|","poss.3sg":"ekran|ı|"}},
       "es": {"lemma":"pantalla","forms":{"pl":"pantalla|s|"},"article":"la","gender":"f","near":["monitor"]}
     },
-    "example": {"en":"The screen is too small.","de":"Der Bildschirm ist zu klein.","es":"La pantalla es demasiado pequeña.","tr":"Ekran çok küçük."},
+    "example": {"en":"The screen is too small.","de":"Der Bildschirm ist zu klein.","es":"La pantalla es demasiado pequeña.","tr":"Ekran fazla küçük."},
     "exampleForm": {"en":"screen","de":"Bildschirm","es":"pantalla","tr":"Ekran"}
   },
   {
@@ -948,7 +948,7 @@
     "id": "information", "topic": "work", "band": 2, "pos": "noun",
     "words": {
       "en": {"lemma":"information","forms":{},"uncountable":true},
-      "de": {"lemma":"Information","forms":{"pl":"Information|en|","dat.pl":"Information|en|"},"article":"die","gender":"f","also":["Auskunft"]},
+      "de": {"lemma":"Information","forms":{"pl":"Information|en|","dat.pl":"Information|en|"},"article":"die","gender":"f","near":["Auskunft"]},
       "tr": {"lemma":"bilgi","forms":{"pl":"bilgi|ler|","loc.sg":"bilgi|de|","abl.sg":"bilgi|den|","acc.sg":"bilgi|yi|","dat.sg":"bilgi|ye|","gen.sg":"bilgi|nin|","poss.1sg":"bilgi|m|","poss.2sg":"bilgi|n|","poss.3sg":"bilgi|si|"}},
       "es": {"lemma":"información","forms":{"pl":"informaci|o|n|es|"},"article":"la","gender":"f"}
     },
@@ -984,8 +984,8 @@
     "words": {
       "en": {"lemma":"try","forms":{"pres.she":"tr|ies|","ing":"try|ing|","past":"tr|ied|","part":"tr|ied|"}},
       "de": {"lemma":"versuchen","forms":{"pres.ich":"versuch|e|","pres.du":"versuch|st|","pres.er":"versuch|t|","pres.wir":"versuch|en|","pres.ihr":"versuch|t|","pres.sie":"versuch|en|","part":"versuch|t|"},"also":["probieren"],"aux":"haben"},
-      "tr": {"lemma":"denemek","forms":{"yor.1sg":"den|iyorum|","yor.2sg":"den|iyorsun|","yor.3sg":"den|iyor|","yor.1pl":"den|iyoruz|","yor.2pl":"den|iyorsunuz|","yor.3pl":"den|iyorlar|","neg.yor.3sg":"dene|miyor|","past.1sg":"dene|dim|","past.2sg":"dene|din|","past.3sg":"dene|di|","past.1pl":"dene|dik|","past.2pl":"dene|diniz|","past.3pl":"dene|diler|","inf":"dene|mek|"},"also":["çalışmak"]},
-      "es": {"lemma":"intentar","forms":{"pres.yo":"intent|o|","pres.tu":"intent|as|","pres.el":"intent|a|","pres.nosotros":"intent|amos|","pres.vosotros":"intent|áis|","pres.ellos":"intent|an|","indef.yo":"intent|é|","indef.tu":"intent|aste|","indef.el":"intent|ó|","indef.nosotros":"intent|amos|","indef.vosotros":"intent|asteis|","indef.ellos":"intent|aron|","part":"intent|ado|","ger":"intent|ando|"},"also":["probar","tratar"]}
+      "tr": {"lemma":"denemek","forms":{"yor.1sg":"den|iyorum|","yor.2sg":"den|iyorsun|","yor.3sg":"den|iyor|","yor.1pl":"den|iyoruz|","yor.2pl":"den|iyorsunuz|","yor.3pl":"den|iyorlar|","neg.yor.3sg":"dene|miyor|","past.1sg":"dene|dim|","past.2sg":"dene|din|","past.3sg":"dene|di|","past.1pl":"dene|dik|","past.2pl":"dene|diniz|","past.3pl":"dene|diler|","inf":"dene|mek|"},"near":["çalışmak"]},
+      "es": {"lemma":"intentar","forms":{"pres.yo":"intent|o|","pres.tu":"intent|as|","pres.el":"intent|a|","pres.nosotros":"intent|amos|","pres.vosotros":"intent|áis|","pres.ellos":"intent|an|","indef.yo":"intent|é|","indef.tu":"intent|aste|","indef.el":"intent|ó|","indef.nosotros":"intent|amos|","indef.vosotros":"intent|asteis|","indef.ellos":"intent|aron|","part":"intent|ado|","ger":"intent|ando|"},"also":["probar","tratar de"]}
     },
     "example": {"en":"She tries everything.","de":"Sie versucht alles.","es":"Lo intenta todo.","tr":"Her şeyi deniyor."},
     "exampleForm": {"en":"tries","de":"versucht","es":"intenta","tr":"deniyor"}

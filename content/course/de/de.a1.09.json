@@ -5,16 +5,16 @@
   "order": 9,
   "level": "A1",
   "title": {"en": "Mein Bruder, ihre Mutter", "de": "Mein Bruder, ihre Mutter"},
-  "goal": {"en": "Say whose family, whose things and whose home it is.", "de": "Du sagst, wessen Familie, wessen Sachen und wessen Zuhause es ist."},
+  "goal": {"en": "Say whose family, whose things and whose home it is.", "de": "Du sagst, zu wem eine Familie, eine Sache oder ein Zuhause gehört."},
   "requires": ["de.a1.03", "de.a1.05"],
   "rule": {
     "short": {
-      "en": "The word follows the owner, its ending follows the noun: Emma und ihr Bruder, Emma und ihre Mutter.",
-      "de": "Das Wort folgt dem Besitzer, die Endung folgt dem Nomen: Emma und ihr Bruder, Emma und ihre Mutter."
+      "en": "The word depends on the owner, its ending on the noun: Emma und ihr Bruder, Emma und ihre Mutter.",
+      "de": "Das Wort richtet sich nach dem Besitzer, die Endung nach dem Nomen: Emma und ihr Bruder, Emma und ihre Mutter."
     },
     "body": {
-      "en": "Two questions lead to the right word.\n\nFirst: whose is it? {ich} has {mein}, {du} has {dein}, {er} has {sein}, {sie} has {ihr}, {wir} has {unser}. For several people it is {ihr} again: {Ali und Emma suchen ihr Auto.} The polite form is {Ihr} with a capital letter.\n\nSecond: what follows? The endings are those of {ein}. Before der and das words there is none: {mein Bruder}, {mein Auto}. Before die words and before several things it is -e: {meine Mutter}, {meine Schuhe}.\n\nAs an object, der words take -en: {Ich suche meinen Schlüssel.}",
-      "de": "Zwei Fragen führen zum richtigen Wort.\n\nErstens: Wem gehört es? Zu {ich} gehört {mein}, zu {du} {dein}, zu {er} {sein}, zu {sie} {ihr}, zu {wir} {unser}. Bei mehreren Personen heißt es wieder {ihr}: {Ali und Emma suchen ihr Auto.} Die höfliche Form ist {Ihr} mit großem I.\n\nZweitens: Was folgt? Die Endungen sind wie bei {ein}. Vor Wörtern mit der und das steht keine: {mein Bruder}, {mein Auto}. Vor Wörtern mit die und vor mehreren Dingen steht -e: {meine Mutter}, {meine Schuhe}.\n\nAls Objekt bekommen Wörter mit der -en: {Ich suche meinen Schlüssel.}"
+      "en": "Two questions lead to the right word.\n\nFirst: whose is it? {ich} has {mein}, {du} has {dein}, {er} has {sein}, {sie} has {ihr}, {wir} has {unser}, {ihr} has {euer}. When {sie} means several people, it is {ihr} again: {Ali und Emma suchen ihr Auto.} The polite form is {Ihr} with a capital letter.\n\nSecond: what follows? The endings are those of {ein}. Before der and das words there is none: {mein Bruder}, {mein Auto}. Before die words and before a plural it is -e: {meine Mutter}, {meine Schuhe}.\n\nAs an object, der words take -en: {Ich suche meinen Schlüssel.}",
+      "de": "Zwei Fragen führen zum richtigen Wort.\n\nErstens: Wem gehört es? Zu {ich} gehört {mein}, zu {du} {dein}, zu {er} {sein}, zu {sie} {ihr}, zu {wir} {unser}, zu {ihr} {euer}. Auch zu {sie} im Plural gehört {ihr}: {Ali und Emma suchen ihr Auto.} Die höfliche Form ist {Ihr} mit großem I.\n\nZweitens: Was folgt? Die Endungen sind wie bei {ein}. Vor Wörtern mit der und das steht keine: {mein Bruder}, {mein Auto}. Vor Wörtern mit die und vor einem Plural steht -e: {meine Mutter}, {meine Schuhe}.\n\nVor Wörtern mit der steht -en, wenn sie das Objekt sind: {Ich suche meinen Schlüssel.}"
     },
     "table": {
       "head": [{"en": "Owner", "de": "Besitzer"}, {"en": "der, das", "de": "der, das"}, {"en": "die, several", "de": "die, mehrere"}, {"en": "der as object", "de": "der als Objekt"}],
@@ -24,7 +24,8 @@
         ["er", "sein", "sein|e|", "sein|en|"],
         ["sie", "ihr", "ihr|e|", "ihr|en|"],
         ["wir", "unser", "unser|e|", "unser|en|"],
-        ["sie (several), Sie", "ihr, Ihr", "ihr|e|, Ihr|e|", "ihr|en|, Ihr|en|"]
+        ["ihr", "euer", "eur|e|", "eur|en|"],
+        ["sie (Plural), Sie", "ihr, Ihr", "ihr|e|, Ihr|e|", "ihr|en|, Ihr|en|"]
       ]
     },
     "examples": [
@@ -36,20 +37,20 @@
     "contrast": {
       "en": {
         "en": "You know his and her from English, so the owner is familiar. New is the ending: it looks at the noun, not at the owner. Sein Bruder, but seine Mutter.",
-        "de": "His und her kennst du aus dem Englischen, der Besitzer ist also vertraut. Neu ist die Endung: Sie richtet sich nach dem Nomen, nicht nach dem Besitzer. Sein Bruder, aber seine Mutter."
+        "de": "His und her kennst du aus dem Englischen. Neu ist die Endung: Sie richtet sich nach dem Nomen, nicht nach dem Besitzer. Sein Bruder, aber seine Mutter."
       },
       "es": {
         "en": "Spanish \"su\" can mean his, her, their or your. German has to choose: sein for him, ihr for her and for them, Ihr for Sie. Ask first who the owner is.",
-        "de": "Das spanische \"su\" steht für ihn, für sie, für mehrere und für usted. Das Deutsche muss sich entscheiden: sein für ihn, ihr für sie, Ihr für Sie. Frag zuerst nach dem Besitzer."
+        "de": "Das spanische \"su\" steht für ihn, für sie, für mehrere Personen und für usted. Im Deutschen musst du wählen: sein für ihn, ihr für sie und für mehrere, Ihr für Sie. Frag zuerst nach dem Besitzer."
       },
       "tr": {
         "en": "In Turkish the ending sits on the thing: \"annesi\" is his or her mother. In German a word stands before the thing, and it tells whether the owner is er or sie: seine Mutter, ihre Mutter.",
-        "de": "Im Türkischen steht die Endung am Ding: \"annesi\" ist die Mutter von ihm oder von ihr. Im Deutschen steht ein Wort davor, und es zeigt, ob er oder sie gemeint ist: seine Mutter, ihre Mutter."
+        "de": "Im Türkischen steht die Endung am Nomen: \"annesi\" heißt seine oder ihre Mutter. Im Deutschen steht ein Wort davor, und es zeigt, ob er oder sie gemeint ist: seine Mutter, ihre Mutter."
       }
     },
     "mix": [
-      {"target": "Felix sucht |seine| Tasche.", "gloss": {"en": "Felix is looking for his bag.", "es": "Felix busca su bolso.", "tr": "Felix kendi çantasını arıyor."}, "says": {"en": "The owner is er, so the word is sein.", "de": "Der Besitzer ist er, also heißt es sein."}},
-      {"target": "Lisa sucht |ihre| Tasche.", "gloss": {"en": "Lisa is looking for her bag.", "es": "Lisa busca su bolso.", "tr": "Lisa kendi çantasını arıyor."}, "says": {"en": "The owner is sie, so the word is ihr.", "de": "Die Besitzerin ist sie, also heißt es ihr."}}
+      {"target": "Felix sucht |seine| Tasche.", "gloss": {"en": "Felix is looking for his bag.", "es": "Felix busca su bolso.", "tr": "Felix kendi çantasını arıyor."}, "says": {"en": "The owner is er, so the word is sein.", "de": "Der Besitzer ist Felix, also heißt es sein."}},
+      {"target": "Lisa sucht |ihre| Tasche.", "gloss": {"en": "Lisa is looking for her bag.", "es": "Lisa busca su bolso.", "tr": "Lisa kendi çantasını arıyor."}, "says": {"en": "The owner is sie, so the word is ihr.", "de": "Die Besitzerin ist Lisa, also heißt es ihr."}}
     ]
   },
   "tags": ["de.poss.ending", "de.poss.owner", "de.case.acc-article", "de.pron.du-sie", "de.case.acc-overuse", "de.verb.sein-person"],

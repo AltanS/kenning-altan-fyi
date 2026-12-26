@@ -13,8 +13,8 @@
       "de": "Jede Person hat eine Endung: ich wohne, du wohnst, er wohnt. Manche Verben ändern auch den Vokal."
     },
     "body": {
-      "en": "Take away {-en} from the verb and add the ending of the person: {ich wohne}, {du wohnst}, {er wohnt}. With {wir} and {sie} the verb keeps its full form: {wir wohnen}.\n\nAfter t or d an e comes in between: {du arbeitest}, {sie arbeitet}.\n\nSome verbs also change their vowel, but only with {du}, {er}, {sie} and {es}: {sprechen} gives {er spricht}, {fahren} gives {sie fährt}. With {ich}, {wir} and {ihr} the vowel stays: {ihr sprecht}. Learn the form with {er} together with the verb.\n\nGerman has one form for \"I work\" and \"I am working\": {ich arbeite}.",
-      "de": "Nimm {-en} vom Verb weg und setze die Endung der Person dazu: {ich wohne}, {du wohnst}, {er wohnt}. Bei {wir} und {sie} behält das Verb die ganze Form: {wir wohnen}.\n\nNach t oder d steht ein e dazwischen: {du arbeitest}, {sie arbeitet}.\n\nManche Verben ändern auch den Vokal, aber nur bei {du}, {er}, {sie} und {es}: Aus {sprechen} wird {er spricht}, aus {fahren} wird {sie fährt}. Bei {ich}, {wir} und {ihr} bleibt der Vokal: {ihr sprecht}. Lerne die Form mit {er} gleich zusammen mit dem Verb.\n\nDas Deutsche hat eine Form für das, was man oft tut, und für das, was man gerade tut: {ich arbeite}."
+      "en": "Take away {-en} from the verb and add the ending of the person: {ich wohne}, {du wohnst}, {er wohnt}. With {wir} and with {sie} for several people the verb keeps its full form: {wir wohnen}.\n\nAfter t or d an e comes in between: {du arbeitest}, {sie arbeitet}. After s or ß the ending with {du} is only {-t}: {du heißt}, {du isst}.\n\nSome verbs also change their vowel, but only with {du}, {er}, {es} and {sie} for one person: {sprechen} gives {er spricht}, {fahren} gives {sie fährt}. With the other persons the vowel stays: {ich spreche}, {ihr sprecht}. Learn the form with {er} together with the verb.\n\nGerman has one form for \"I work\" and \"I am working\": {ich arbeite}.",
+      "de": "Nimm {-en} vom Verb weg und hänge die Endung der Person an: {ich wohne}, {du wohnst}, {er wohnt}. Bei {wir} und bei {sie} im Plural bleibt das Verb in der Grundform: {wir wohnen}.\n\nNach t oder d steht ein e dazwischen: {du arbeitest}, {sie arbeitet}. Nach s oder ß ist die Endung bei {du} nur {-t}: {du heißt}, {du isst}.\n\nManche Verben ändern auch den Vokal, aber nur bei {du}, {er}, {es} und {sie} für eine Person: Aus {sprechen} wird {er spricht}, aus {fahren} wird {sie fährt}. Bei den anderen Personen bleibt der Vokal: {ich spreche}, {ihr sprecht}. Lerne die Form mit {er} gleich zusammen mit dem Verb.\n\nOb man etwas oft tut oder gerade jetzt, die Form ist im Deutschen dieselbe: {ich arbeite}."
     },
     "table": {
       "head": [{"en": "Person", "de": "Person"}, {"en": "to live", "de": "wohnen"}, {"en": "to work", "de": "arbeiten"}, {"en": "to speak", "de": "sprechen"}, {"en": "to go, to drive", "de": "fahren"}],
@@ -35,8 +35,8 @@
     ],
     "contrast": {
       "en": {
-        "en": "English has one ending, -s. German has one for almost every person. And there is no second form with \"am\" or \"is\": \"I am working\" is ich arbeite.",
-        "de": "Das Englische hat nur die Endung -s. Das Deutsche hat für fast jede Person eine. Und eine zweite Form wie \"I am working\" gibt es nicht: Das heißt einfach ich arbeite."
+        "en": "English has one ending, -s. German has four: -e, -st, -t and -en. And there is no second form with \"am\" or \"is\": \"I am working\" is ich arbeite.",
+        "de": "Das Englische hat nur die Endung -s. Das Deutsche hat vier: -e, -st, -t und -en. Und eine zweite Form wie \"I am working\" gibt es im Deutschen nicht: Das heißt einfach ich arbeite."
       },
       "es": {
         "en": "You know endings from Spanish. You also know vowels that change, as in \"dormir, duermo\". In German the change comes with du and er, not with ich.",
@@ -229,7 +229,7 @@
       "wrong": [
         {"answer": "[kocht|kochen|kochst]", "tag": "de.verb.ending"}
       ],
-      "why": {"en": "Gern after the verb says that you like doing something.", "de": "Gern nach dem Verb sagt, dass du etwas magst."}
+      "why": {"en": "Gern after the verb says that you like doing something.", "de": "Gern nach dem Verb zeigt, dass dir etwas Spaß macht."}
     },
     {
       "id": "de.a1.02.18", "type": "form",
@@ -261,7 +261,8 @@
       "wrong": [
         {"answer": "(er) nehmt", "tag": "de.verb.stem-vowel"},
         {"answer": "(er) [nehme|nehmen]", "tag": "de.verb.ending"}
-      ]
+      ],
+      "why": {"en": "Nehmen changes more than the vowel: er nimmt, without h and with two m.", "de": "Bei nehmen ändert sich mehr als der Vokal: er nimmt, ohne h und mit zwei m."}
     },
     {
       "id": "de.a1.02.21", "type": "form",
@@ -328,7 +329,8 @@
       "wrong": [
         {"answer": "Du [arbeitst|arbeite|arbeiten|arbeitet] viel.", "tag": "de.verb.ending"},
         {"answer": "Du bist [arbeiten|arbeitest] viel.", "tag": "de.verb.extra-sein"}
-      ]
+      ],
+      "why": {"en": "After the t of arbeit- an e comes before the ending.", "de": "Nach dem t von arbeit- steht ein e vor der Endung."}
     }
   ],
   "triggers": {"slots": ["pres.ich","pres.du","pres.er","pres.wir","pres.ihr","pres.sie"], "words": []},

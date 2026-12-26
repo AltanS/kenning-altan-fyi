@@ -35,3 +35,24 @@ export function useLanguageContent(lang: Lang | null): LoadedContent {
   const reload = useCallback(() => setRound((count) => count + 1), []);
   return { content: content?.lang === lang ? content : null, reload };
 }
+
+/**
+ * Loads the content again when the course has come, or when a network is back that it waited for. Not for a
+ * session: the exercises there must not change under the hands of the learner.
+ */
+export function useCourseArrival({ content, reload }: LoadedContent): void {
+  const course = content?.course ?? null;
+  useEffect(() => {
+    if (course === null) return;
+    if (course.state === 'arriving') {
+      let isCurrent = true;
+      void course.settled.then(() => isCurrent && reload());
+      return () => {
+        isCurrent = false;
+      };
+    }
+    if (course.state !== 'absent' && course.state !== 'unknown') return;
+    globalThis.addEventListener('online', reload);
+    return () => globalThis.removeEventListener('online', reload);
+  }, [course, reload]);
+}

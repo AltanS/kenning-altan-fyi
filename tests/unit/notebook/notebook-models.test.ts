@@ -13,12 +13,19 @@ const word = (lemma: string, at: number, from: SavedWord['from'] = 'tr'): SavedW
   meaning: 'm',
   favorite: null,
   items: [],
+  note: '',
   at,
 });
 
 describe('saved words', () => {
   it('finds a Turkish dotless i from a capital I', () => {
     assert.ok(matchesQuery(word('ılık', 1), 'ILIK'));
+  });
+
+  it('finds a word by the note on it', () => {
+    const noted = { ...word('anahtar', 1), note: 'Anna has the second one' };
+    assert.ok(matchesQuery(noted, 'anna'));
+    assert.ok(!matchesQuery(noted, 'ben'));
   });
 
   it('knows its row in practice, and none while its language is not known', () => {

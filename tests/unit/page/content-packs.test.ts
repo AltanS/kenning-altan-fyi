@@ -63,6 +63,35 @@ describe('the word list of this device', () => {
     assert.equal(state.downloads, 1);
   });
 
+  it('is still on its way when a lookup stopped waiting for it', async () => {
+    const waits: (() => void)[] = [];
+    const arrivals: (() => void)[] = [];
+    const state = { here: false };
+    const packs = createContentPacks({
+      packs: {
+        installed: async (id) => (state.here && id === 'lexicon' ? entryOf(id) : null),
+        download: () => new Promise((resolve) => arrivals.push(resolve)),
+      },
+      isOnline: () => true,
+      now: () => 0,
+      wait: () => new Promise((resolve) => waits.push(resolve)),
+      readFile: async () => new TextEncoder().encode(JSON.stringify(FILE)).slice().buffer,
+    });
+    assert.equal(packs.isLexiconComing(), false);
+    const first = packs.lexiconPack();
+    await new Promise((resolve) => setImmediate(resolve));
+    waits[0]?.();
+    assert.equal(await first, null);
+    assert.equal(packs.isLexiconComing(), true);
+
+    const second = packs.lexiconPack();
+    await new Promise((resolve) => setImmediate(resolve));
+    state.here = true;
+    arrivals[0]?.();
+    assert.equal((await second)?.version, 'v1');
+    assert.equal(packs.isLexiconComing(), false);
+  });
+
   it('is not asked for without a network', async () => {
     const { state, packs } = device({ isOnline: false });
     assert.equal(await packs.lexiconPack(), null);
@@ -89,5 +118,43 @@ describe('the word list of this device', () => {
       concepts.map((concept) => concept.id),
       ['castle', 'lock'],
     );
+  });
+});
+
+describe('a sentence of the bank', () => {
+  it('keeps the author of both of its texts', async () => {
+    const [castle] = CONCEPTS;
+    assert.ok(castle);
+    const pair = { lang: 'en', id: '8', text: 'The castle is old.', author: 'Ben', licence: 'CC BY 2.0 FR' };
+    const sentences = {
+      schema: 1,
+      sentences: [
+        {
+          id: '7',
+          lang: 'de',
+          text: 'Das Schloss ist alt.',
+          author: 'Ada',
+          licence: 'CC BY 2.0 FR',
+          concepts: ['castle'],
+          pairs: [pair, { ...pair, id: '9', text: 'The castle is ancient.', author: 'Cem' }],
+        },
+      ],
+    };
+    const packs = createContentPacks({
+      packs: { installed: async (id) => entryOf(id), download: async () => undefined },
+      isOnline: () => false,
+      now: () => 0,
+      wait: () => new Promise(() => undefined),
+      readFile: async (url) =>
+        new TextEncoder().encode(JSON.stringify(url.includes('lexicon') ? FILE : sentences)).slice().buffer,
+    });
+    assert.deepEqual(await packs.planner.bankSentences('de', castle.words.de.lemma), [
+      {
+        id: '7',
+        target: 'Das Schloss ist alt.',
+        gloss: { en: 'The castle is old.' },
+        credit: { target: { id: '7', author: 'Ada' }, gloss: { en: { id: '8', author: 'Ben' } } },
+      },
+    ]);
   });
 });

@@ -1,12 +1,12 @@
 /** Everything the page for today shows, read from the store in one go. */
 import type { Store } from '#app/lib/store/ports';
-import { langOfKey } from '#app/lib/tutor/plan/item-key';
 import type { Planner } from '#app/lib/tutor/today/create-planner';
 import { skillKey, type Card, type Scene, type Today } from '#app/lib/tutor/types';
 import { coursePackOf, type LanguageContent } from '../content/language-content';
 import { unitStates, type UnitRow } from '../course/unit-states';
 import type { LearnerSetup } from '../learner/learner-setup';
-import { countDueBy } from '../session/end-session';
+import { countDueBy, countedCards } from '../session/end-session';
+import type { WordsAndRules } from '../text/count-text';
 
 /** The next day on which something comes back. */
 export interface NextDue {
@@ -20,7 +20,7 @@ export interface PlanPage {
   units: UnitRow[];
   /** Scenes whose unit the learner has met. */
   scenes: Scene[];
-  dueTomorrow: number;
+  dueTomorrow: WordsAndRules;
   next: NextDue | null;
 }
 
@@ -28,13 +28,14 @@ export interface ReadPlanInput {
   planner: Pick<Planner, 'planToday'>;
   content: LanguageContent;
   profile: LearnerSetup['profile'];
+  glossLang: LearnerSetup['glossLang'];
   now: number;
 }
 
 const LOOK_AHEAD_DAYS = 365;
 
-function nextDue(cards: readonly Card[], { lang }: LanguageContent): NextDue | null {
-  const own = cards.filter((card) => langOfKey(card.itemKey) === lang).toSorted((a, b) => a.dueDay - b.dueDay);
+function nextDue(cards: readonly Card[]): NextDue | null {
+  const own = cards.toSorted((a, b) => a.dueDay - b.dueDay);
   const [first] = own;
   if (first === undefined) return null;
   return { day: first.dueDay, hasWords: own.some((card) => card.dueDay === first.dueDay && card.kind === 'word') };
@@ -54,13 +55,17 @@ export async function readUnits(
   });
 }
 
-export async function readPlan(store: Store, { planner, content, profile, now }: ReadPlanInput): Promise<PlanPage> {
+export async function readPlan(
+  store: Store,
+  { planner, content, profile, glossLang, now }: ReadPlanInput,
+): Promise<PlanPage> {
   const today = await planner.planToday(now);
   const { day } = today.card;
-  const [units, upcoming, dueTomorrow] = await Promise.all([
+  const [units, upcoming, dueTomorrow, isCounted] = await Promise.all([
     readUnits(store, { content, profile }),
     store.cards.upcoming(day + 1, day + LOOK_AHEAD_DAYS),
-    countDueBy(store, { day: day + 1, lang: content.lang }),
+    countDueBy(store, { day: day + 1, content, glossLang }),
+    countedCards(store, { content, glossLang }),
   ]);
   const met = new Set(
     units.filter(({ state }) => state === 'practising' || state === 'now').map(({ unit }) => unit.id),
@@ -70,6 +75,6 @@ export async function readPlan(store: Store, { planner, content, profile, now }:
     units,
     scenes: (coursePackOf(content)?.scenes ?? []).filter((scene) => met.has(scene.after)),
     dueTomorrow,
-    next: nextDue(upcoming, content),
+    next: nextDue(upcoming.filter(isCounted)),
   };
 }

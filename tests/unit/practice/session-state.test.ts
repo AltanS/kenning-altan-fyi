@@ -18,12 +18,14 @@ const recordKey = skillKey('tr', course.id);
 
 const ruleEntry = (at: number): Entry => ({
   id: `${at}`,
+  step: { kind: 'exercise', itemKey: recordKey, exerciseId: `${course.id}.${at + 1}`, why: 'new' },
   task: { kind: 'exercise', item: course.items[at] ?? gap('none'), recordKey, unit: course, word: null },
   reason: null,
   isRepeat: false,
 });
 const wordEntry = (lemma: string): Entry => ({
   id: lemma,
+  step: { kind: 'review-word', itemKey: wordKeyOf(lemma) },
   task: {
     kind: 'recall',
     word: {
@@ -41,7 +43,8 @@ const wordEntry = (lemma: string): Entry => ({
   isRepeat: false,
 });
 
-const start = (queue: Entry[]): SessionState => openSession({ queue, lines: [], cards: new Map(), hidden: new Set() });
+const start = (queue: Entry[]): SessionState =>
+  openSession({ queue, lines: [], cards: new Map(), hidden: new Set(), asked: new Set() });
 const run = (state: SessionState, ...actions: SessionAction[]): SessionState => actions.reduce(sessionReducer, state);
 const feedback: Feedback = {
   frame: 'different',

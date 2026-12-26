@@ -131,7 +131,7 @@ describe('plan of today, with the course', () => {
 });
 
 async function bankSentences() {
-  return [{ id: '7', target: 'Das Haus ist alt.', gloss: { en: 'The house is old.' } }];
+  return [{ id: '7', target: 'Das Haus ist alt.', gloss: { en: 'The house is old.' }, credit: { target: { id: '7', author: 'Ada' }, gloss: { en: { id: '8', author: 'Ben' } } } }];
 }
 
 /** A sentence is only asked for from the second day on. */
@@ -167,6 +167,7 @@ describe('make a sentence', () => {
     const step = makeStep(today);
     const resolved = planner.resolveExercise(step);
     assert.deepEqual([resolved?.recordKey, resolved?.item.id, resolved?.item.type], ['w:de:Hund:en:r', 'own:i:de:en:Hund', 'translate']);
+    assert.equal(resolved?.credit, undefined);
     assert.deepEqual(today.reasons.at(-1), { kind: 'make', from: 'own-sentence' });
   });
 
@@ -178,7 +179,9 @@ describe('make a sentence', () => {
   it('falls back to the sentence bank', async () => {
     const { planner, today } = await plan({ items: [word('Haus')], events: [yesterday] }, { bankSentences });
     const step = makeStep(today);
-    assert.deepEqual([step.exerciseId, planner.resolveExercise(step)?.recordKey], ['bank:7', 'w:de:Haus:en:r']);
+    const resolved = planner.resolveExercise(step);
+    assert.deepEqual([step.exerciseId, resolved?.recordKey], ['bank:7', 'w:de:Haus:en:r']);
+    assert.deepEqual([resolved?.credit?.target.author, resolved?.credit?.gloss.en?.author], ['Ada', 'Ben']);
   });
 
   it('draws two lines when there is nothing to write', async () => {

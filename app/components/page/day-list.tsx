@@ -9,6 +9,8 @@ export interface DayListProps {
   days: readonly PageDay<Entry>[];
   /** For each entry, the newest other day of the same lookup. */
   others: ReadonlyMap<string, string>;
+  /** The reader's own line on each entry that has one. */
+  notes: ReadonlyMap<string, string>;
   today: string;
   ui: Lang;
   active: Lang | null;
@@ -17,7 +19,7 @@ export interface DayListProps {
 }
 
 /** The written page: a day, then its lookups as ruled rows. */
-export function DayList({ days, others, today, ui, active, covers, onReveal }: DayListProps) {
+export function DayList({ days, others, notes, today, ui, active, covers, onReveal }: DayListProps) {
   const { t, i18n } = useTranslation('translate');
   return days.map(({ day, entries }) => {
     const name = dayName(day, today);
@@ -32,6 +34,7 @@ export function DayList({ days, others, today, ui, active, covers, onReveal }: D
           <EntryRow
             key={entry.id}
             entry={entry}
+            note={notes.get(entry.id) ?? null}
             otherDay={others.get(entry.id) ?? null}
             today={today}
             ui={ui}

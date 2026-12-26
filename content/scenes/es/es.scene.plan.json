@@ -5,7 +5,7 @@
   "level": "A1",
   "after": "es.a1.10",
   "title": {"en": "A day at the lake", "de": "Ein Tag am See"},
-  "setting": {"en": "Your friend Lucía calls. She wants to do something with you on Sunday. Make a plan with her.", "de": "Deine Freundin Lucía ruft an. Sie will am Sonntag etwas mit dir unternehmen. Mach mit ihr einen Plan."},
+  "setting": {"en": "Your friend Lucía calls. She wants to do something with you on Sunday. Make a plan with her.", "de": "Deine Freundin Lucía ruft an. Sie will am Sonntag etwas mit dir unternehmen. Verabrede dich mit ihr."},
   "partner": {"name": "Lucía", "who": {"en": "your friend", "de": "deine Freundin"}, "address": "tú"},
   "goals": [
     {"id": "yes", "say": {"en": "Say that you like the idea.", "de": "Sag, dass dir die Idee gefällt."}, "phrases": ["me gusta *", "me gusta", "quiero ir *", "quiero nadar"], "model": "¡Sí! Quiero ir al lago.", "gloss": {"en": "Yes! I want to go to the lake.", "de": "Ja! Ich möchte an den See fahren.", "tr": "Evet! Göle gitmek istiyorum."}},
@@ -22,13 +22,15 @@
       "goal": "yes",
       "task": {
         "id": "es.scene.plan.1", "type": "gap",
-        "sentence": "¡Sí! Me ___ mucho nadar.",
+        "sentence": "¡Sí! ___ mucho nadar.",
         "cue": "gustar",
         "gloss": {"en": "Yes! I like swimming a lot.", "de": "Ja! Ich schwimme sehr gern.", "tr": "Evet! Yüzmeyi çok seviyorum."},
-        "accepted": ["gusta"],
+        "accepted": ["Me gusta", "A mí me gusta"],
         "wrong": [
-          {"answer": "gustan", "tag": "es.gustar.agree"},
-          {"answer": "[gusto|gustar]", "tag": "es.gustar.subject"}
+          {"answer": "(A mí) me gustan", "tag": "es.gustar.agree"},
+          {"answer": "[Gusto|Yo gusto|Me gusto]", "tag": "es.gustar.subject"},
+          {"answer": "Yo me gusta", "tag": "es.gustar.a-missing"},
+          {"answer": "[Gusta|A mí gusta]", "tag": "es.gustar.small-word"}
         ]
       }
     },

@@ -1,10 +1,10 @@
 [suitcase]
-ex: This *suitcase* is too heavy. | Dieser *Koffer* ist zu schwer. | Esta *maleta* es demasiado pesada. | Bu *bavul* çok ağır.
+ex: This *suitcase* is too heavy. | Dieser *Koffer* ist zu schwer. | Esta *maleta* es demasiado pesada. | Bu *bavul* fazla ağır.
 de: pl Koffer
 tr: also valiz
 
 [taxi]
-ex: The *taxi* is already here. | Das *Taxi* ist schon da. | El *taxi* ya está aquí. | *Taksi* burada.
+ex: The *taxi* is already here. | Das *Taxi* ist schon da. | El *taxi* ya está aquí. | *Taksi* çoktan geldi.
 en: also cab
 de: pl Taxis
 
@@ -16,7 +16,7 @@ tr: near sayı
 [pick-up]
 ex: I want to *pick up* my sister. | Ich will meine Schwester *abholen*. | Quiero *recoger* a mi hermana. | Kız kardeşimi *almak* istiyorum.
 en: also collect
-es: also ir a buscar, buscar
+es: also ir a buscar; near buscar
 tr: near karşılamak
 
 [ship]
@@ -39,10 +39,10 @@ en: also streetcar
 de: also Tram; pl Straßenbahnen
 
 [platform]
-ex: The train leaves from *platform* three. | Der Zug fährt von *Gleis* drei ab. | El tren sale del *andén* tres. | Tren üçüncü *perondan* kalkıyor.
+ex: We are waiting on the *platform*. | Wir warten auf dem *Bahnsteig*. | Esperamos en el *andén*. | *Peronda* bekliyoruz.
 en: near track
-de: also Bahnsteig; pl Gleise
-es: also vía
+de: near Gleis; pl Bahnsteige
+es: near vía
 
 [driver]
 ex: The *driver* speaks Spanish. | Der *Fahrer* spricht Spanisch. | El *conductor* habla español. | *Şoför* İspanyolca konuşuyor.
@@ -82,9 +82,9 @@ tr: also benzinlik, benzinci
 [car-park]
 ex: The *car park* is behind the hotel. | Der *Parkplatz* ist hinter dem Hotel. | El *aparcamiento* está detrás del hotel. | *Otopark* otelin arkasında.
 en: also parking lot
-de: also Parkhaus; pl Parkplätze
+de: near Parkhaus; pl Parkplätze
 es: also parking, estacionamiento
-tr: also park yeri
+tr: near park yeri
 
 [park.verb]
 ex: I want to *park* here. | Ich will hier *parken*. | Quiero *aparcar* aquí. | Buraya *park etmek* istiyorum.
@@ -118,9 +118,9 @@ de: pl Kirchen
 [castle]
 ex: We want to visit the *castle*. | Wir wollen das *Schloss* besuchen. | Queremos visitar el *castillo*. | *Şatoyu* ziyaret etmek istiyoruz.
 en: near palace
-de: also Burg; pl Schlösser
+de: near Burg; pl Schlösser
 es: near palacio
-tr: also kale; near saray
+tr: near saray, kale
 
 [building]
 ex: This *building* has ten floors. | Dieses *Gebäude* hat zehn Stockwerke. | Este *edificio* tiene diez plantas. | Bu *binada* on kat var.
@@ -135,7 +135,7 @@ tr: also şehir merkezi
 
 [neighbourhood]
 ex: This *neighbourhood* is very quiet. | Dieses *Viertel* ist sehr ruhig. | Este *barrio* es muy tranquilo. | Bu *mahalle* çok sakin.
-en: also neighborhood, area
+en: also neighborhood; near area
 de: also Stadtviertel, Stadtteil; near Nachbarschaft; pl Viertel
 tr: also semt
 
@@ -145,7 +145,7 @@ de: also Touristin; pl Touristen; acc.sg Touristen
 
 [departure]
 ex: The *departure* is at nine. | Die *Abfahrt* ist um neun. | La *salida* es a las nueve. | *Kalkış* saat dokuzda.
-de: also Abflug; near Abreise; pl Abfahrten
+de: near Abreise, Abflug; pl Abfahrten
 es: near partida
 tr: also hareket
 
@@ -207,7 +207,7 @@ de: also sich verirren
 tr: also yolunu kaybetmek
 
 [turn]
-ex: You have to *turn* left here. | Hier musst du links *abbiegen*. | Aquí tienes que *girar* a la izquierda. | Burada sola *dönmek* lazım.
+ex: You have to *turn* left here. | Hier musst du links *abbiegen*. | Aquí tienes que *girar* a la izquierda. | Burada sola *dönmek* zorundasın.
 es: also doblar, torcer
 tr: also sapmak
 
@@ -227,7 +227,7 @@ ex: The café is *between* the two shops. | Das Café ist *zwischen* den zwei Ge
 
 [in-front-of]
 ex: The car is *in front of* the house. | Das Auto steht *vor* dem Haus. | El coche está *delante de* la casa. | Araba evin *önünde*.
-es: also delante, enfrente de
+es: also delante; near enfrente de
 
 [behind]
 ex: The garden is *behind* the house. | Der Garten ist *hinter* dem Haus. | El jardín está *detrás de* la casa. | Bahçe evin *arkasında*.
@@ -235,7 +235,7 @@ es: also detrás
 
 [under]
 ex: The shoes are *under* the bed. | Die Schuhe sind *unter* dem Bett. | Los zapatos están *debajo de* la cama. | Ayakkabılar yatağın *altında*.
-en: also below, underneath
+en: also underneath; near below
 es: also debajo, bajo
 
 [stay.hotel]
