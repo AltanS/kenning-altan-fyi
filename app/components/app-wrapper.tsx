@@ -17,10 +17,11 @@ import { Button } from './ui/button';
 import { Separator } from './ui/separator';
 import { SidebarInset, SidebarProvider, SidebarTrigger } from './ui/sidebar';
 
-// Nobody has opened the drawer yet when the first text appears, and most readers never see one of the two notices.
+// Nobody has opened the drawer yet when the first text appears, and most readers never see one of the notices.
 const NavDrawerSheet = late(async () => (await import('./nav-drawer-sheet')).NavDrawerSheet);
 const SyncPausedRibbon = late(async () => (await import('./sync-paused-ribbon')).SyncPausedRibbon);
 const OldWordsNotice = late(async () => (await import('./old-words-notice')).OldWordsNotice);
+const LeftOverNotice = late(async () => (await import('./left-over-notice')).LeftOverNotice);
 
 /**
  * A thin navigation indicator across the top of the chrome, shown only while a
@@ -150,6 +151,7 @@ function InnerContent({ title, backTo, children }: { title?: string; backTo?: st
           `#app/components/sync-paused-ribbon`. */}
       <SyncPausedRibbon />
       <OldWordsNotice />
+      <LeftOverNotice />
       {/* The chrome sits on `bg-card`, not `bg-background`, so the header is a
           treated surface rather than the same fill as the page under it.
           `border-brand-ink/20` tints the closing hairline the way the active tab

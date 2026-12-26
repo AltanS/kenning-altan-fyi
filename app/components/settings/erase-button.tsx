@@ -34,7 +34,7 @@ async function readLosses(device: Device): Promise<Losses> {
   return { unsent, refused, others };
 }
 
-function LossLines({ losses }: { losses: Losses }) {
+function LossLines({ losses, leftOver }: { losses: Losses; leftOver: number }) {
   const { t } = useTranslation('settings');
   return (
     <div className="flex flex-col gap-2 text-sm font-semibold empty:hidden">
@@ -42,12 +42,19 @@ function LossLines({ losses }: { losses: Losses }) {
       <RefusedRows refused={losses.refused} />
       {losses.others.count > 0 && <p>{t('eraseOthers', { count: losses.others.count })}</p>}
       {losses.others.unsent > 0 && <p>{t('eraseOthersUnsent', { count: losses.others.unsent })}</p>}
+      {leftOver > 0 && <p>{t('eraseLeftOver', { count: leftOver })}</p>}
     </div>
   );
 }
 
+export interface EraseButtonProps {
+  onErased: () => void;
+  /** Words on this device that are in no account and not on the page. */
+  leftOver?: number;
+}
+
 /** Erase cannot be undone, so it takes a second, separate step that says what goes and what is not yet safe. */
-export function EraseButton({ onErased }: { onErased: () => void }) {
+export function EraseButton({ onErased, leftOver = 0 }: EraseButtonProps) {
   const { t } = useTranslation('settings');
   const store = useStore();
   /** Erase then signs out too, and the reader has to know it before. */
@@ -96,7 +103,7 @@ export function EraseButton({ onErased }: { onErased: () => void }) {
           <AlertDialogTitle>{t('eraseTitle')}</AlertDialogTitle>
           <AlertDialogDescription>{isSignedIn ? t('eraseBodySignedIn') : t('eraseBody')}</AlertDialogDescription>
         </AlertDialogHeader>
-        {losses !== null && <LossLines losses={losses} />}
+        {losses !== null && <LossLines losses={losses} leftOver={leftOver} />}
         {failure !== null && (
           <p role="alert" className="text-sm text-destructive">
             {failure === 'blocked' ? t('eraseBlocked') : t('eraseFailed')}

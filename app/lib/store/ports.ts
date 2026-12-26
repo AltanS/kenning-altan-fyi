@@ -302,6 +302,8 @@ export type PauseReason = 'expired' | 'other-account' | 'signed-out';
 export interface KvValues {
   deviceId: string;
   ownerUserId: number | null;
+  /** Set when the words here are left over (app/lib/store/left-over.ts). `leftBy`: the accounts whose reader has chosen to leave them. */
+  leftOver: { leftBy: number[] };
   syncPause: { reason: PauseReason; at: number } | null;
   syncCursor: { epoch: string | null; seq: number };
   legacyFingerprint: string;
@@ -331,10 +333,12 @@ export interface Kv {
 /** Whose rows these are. Sign-out never wipes. `erase` is the only wipe. */
 export interface Device {
   owner(): Promise<number | null>;
-  /** Throws when another owner is set. */
+  /** Throws when another owner is set, and when the words here are left over. */
   adopt(userId: number): Promise<void>;
-  /** Account deleted: no owner, all rows dirty, data stays. */
+  /** The words here belong to no account any more: no owner, all rows dirty, marked as left over. The data stays. */
   detach(): Promise<void>;
+  /** Whether no account may take over what is here by itself, because it came from an account that is gone. */
+  isLeftOver(): Promise<boolean>;
   /** Changes that are only on this device: not sent yet, or refused by the server. */
   unsentCount(): Promise<number>;
   /** How many of them the server refused, and why. They are not sent again until the reader changes them. */

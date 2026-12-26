@@ -45,8 +45,9 @@
  *   - `markSignedOut`, from `session-pause.ts`, when the reader signs out. See SIGNED OUT below.
  * WHO CLEARS IT
  *   - `clearSignedInHint`, from Erase, when the data is gone, from the sign-out
- *     that an Erase without a network still owes, and after the account was
- *     deleted, when the data belongs to nobody. Nothing else.
+ *     that an Erase without a network still owes, after the account was
+ *     deleted, when the data belongs to nobody, and when a signed-out reader
+ *     opens the words that are left over from an account. Nothing else.
  *
  * SIGNED OUT. The data stays on the device after a sign-out, so the device must
  * go on saying whose it is, or the next account would get it. But the shell must

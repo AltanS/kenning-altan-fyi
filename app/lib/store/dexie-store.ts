@@ -10,12 +10,14 @@ import { liveQuery } from 'dexie';
 
 import { reportError } from '#app/lib/report-error';
 import type { FoldCard } from '#app/lib/tutor/types';
+import { inside } from './account-databases';
 import { rowsOfBackup, type ParsedBackup } from './backup';
 import { unconfirmedClock, type Clock } from './clock';
 import { dexieRows } from './collections';
 import { KenningDb, type QuarantinedRow } from './db';
 import { dexieDevice } from './device';
 import { parseKv } from './kv-values';
+import { takeIn } from './left-over';
 import { migrateOldDatabase, type OldBuild } from './migrate-legacy';
 import { createOldWords, type OldWords } from './old-words';
 import type { Kv, Live, OpenStore, Store } from './ports';
@@ -51,6 +53,8 @@ export interface DeviceStore {
   unreadable: () => Promise<QuarantinedRow[]>;
   /** Brings an export file in, as a whole or not at all. */
   importBackup: (backup: ParsedBackup) => Promise<ImportResult>;
+  /** Copies the words of a database that is left over into this one, as a whole or not at all. Throws when this one is not of `userId`. */
+  takeIn: (input: { name: string; userId: number }) => Promise<void>;
   /** Whether the words of the old build came over. */
   oldWords: OldWords;
   replicaOf: (userId: number) => Replica;
@@ -93,6 +97,7 @@ export function createDeviceStore(deps: StoreDeps): DeviceStore {
       if (deviceId === undefined) throw new Error('The store has no device id.');
       return importRows({ db, clock, fold, file: await rowsOfBackup({ backup, clock, deviceId }) });
     },
+    takeIn: ({ name: leftOver, userId }) => inside(leftOver, (from) => takeIn({ db, clock, fold, userId, from })),
     oldWords: oldWords.forReader(() => db),
     replicaOf: (userId) => dexieReplica({ db, clock, fold, userId }),
   };

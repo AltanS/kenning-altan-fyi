@@ -27,13 +27,13 @@ interface Phone extends DeviceStore {
 
 let phones = 0;
 
-async function newPhone(): Promise<Phone> {
+async function newPhone(userId = ME): Promise<Phone> {
   phones += 1;
   const name = `replica-${phones}`;
   // Every page comes with the time of the server.
   const opened = createDeviceStore({ fold: countingFold, clock: confirmedClock(), name });
-  await opened.store.device.adopt(ME);
-  return { ...opened, name, replica: opened.replicaOf(ME) };
+  await opened.store.device.adopt(userId);
+  return { ...opened, name, replica: opened.replicaOf(userId) };
 }
 
 interface Incoming {
@@ -151,10 +151,10 @@ describe('a page of the server', () => {
 
   it('writes nothing for an account that is not the owner any more', async () => {
     const { store, replica } = phone;
+    const page = pageOf([fromServer({ id: 'a', p: named('Not yours') })]);
+    await assert.rejects(phone.replicaOf(ME + 1).applyPage(page), { kind: 'other-owner' });
     await store.device.detach();
-    await assert.rejects(replica.applyPage(pageOf([fromServer({ id: 'a', p: named('Not yours') })])), { kind: 'other-owner' });
-    await store.device.adopt(ME + 1);
-    await assert.rejects(replica.applyPage(pageOf([fromServer({ id: 'a', p: named('Not yours') })])), { kind: 'other-owner' });
+    await assert.rejects(replica.applyPage(page), { kind: 'other-owner' });
     assert.deepEqual(await store.rows.lists.list(), []);
     assert.deepEqual(await replica.cursor(), { epoch: null, seq: 0 });
   });
@@ -290,37 +290,55 @@ describe('practice answers of other devices', () => {
   });
 });
 
-describe('the next account on this device', () => {
-  it('keeps its own rows, and gets the ones it does not have', async () => {
-    const phone = await newPhone();
-    const { store } = phone;
-    for (const text of ['1', '2', '3']) await store.rows.lists.put(list('shared-id', `Old account ${text}`));
-    await store.rows.lists.put(list('only-old'));
-    await store.rows.lists.put(list('deleted-in-old'));
-    await store.rows.lists.remove('deleted-in-old');
-    await store.device.detach();
+describe('an account that takes in what is left over from another one', () => {
+  const NEXT = ME + 1;
 
-    const next = ME + 1;
-    await store.device.adopt(next);
-    const replica = phone.replicaOf(next);
-    await replica.applyPage(
-      pageOf([
-        fromServer({ id: 'shared-id', l: 1, p: named('New account') }),
-        fromServer({ id: 'deleted-in-old', l: 1, p: named('Still wanted') }),
-      ]),
-    );
-    const names = (await store.rows.lists.list()).map((row) => row.name);
-    assert.deepEqual(names, ['Still wanted', 'List only-old', 'New account']);
-    assert.deepEqual((await replica.unsent(ALL)).map((row) => row.id), ['only-old']);
-  });
+  // The reader can answer before the first page of the account is here, or long after it.
+  for (const isAnsweredFirst of [true, false]) {
+    it(`keeps its own rows, and gets the ones it does not have, ${isAnsweredFirst ? 'before' : 'after'} its first page`, async () => {
+      const gone = await newPhone();
+      for (const text of ['1', '2', '3']) await gone.store.rows.lists.put(list('shared-id', `Old account ${text}`));
+      await gone.store.rows.lists.put(list('only-old'));
+      await gone.store.rows.lists.put(list('deleted-in-old'));
+      await gone.store.rows.lists.remove('deleted-in-old');
+      await gone.store.device.detach();
+
+      const { store, replica, takeIn } = await newPhone(NEXT);
+      if (isAnsweredFirst) await takeIn({ name: gone.name, userId: NEXT });
+      await replica.applyPage(
+        pageOf([
+          fromServer({ id: 'shared-id', l: 1, p: named('New account') }),
+          fromServer({ id: 'deleted-in-old', l: 1, p: named('Still wanted') }),
+        ]),
+      );
+      if (!isAnsweredFirst) await takeIn({ name: gone.name, userId: NEXT });
+      const names = (await store.rows.lists.list()).map((row) => row.name);
+      assert.deepEqual(names.toSorted(), ['List only-old', 'New account', 'Still wanted']);
+      assert.deepEqual((await replica.unsent(ALL)).map((row) => row.id), ['only-old']);
+      assert.equal((await gone.store.rows.lists.list()).length, 2, 'and it only reads the other database');
+    });
+  }
 
   it('loses to a row that the server copied from the old tables of that account', async () => {
-    const phone = await newPhone();
-    await phone.store.rows.history.put(entry('h:1', NOW));
-    await phone.store.device.detach();
-    await phone.store.device.adopt(ME + 1);
+    const gone = await newPhone();
+    await gone.store.rows.history.put(entry('h:1', NOW));
+    await gone.store.device.detach();
+    const { store, replica, takeIn } = await newPhone(NEXT);
+    await takeIn({ name: gone.name, userId: NEXT });
     const theirs = { ...payloadOf(entry('h:1', NOW)), translation: 'theirs' };
-    await phone.replicaOf(ME + 1).applyPage(pageOf([fromServer({ c: 'history', id: 'h:1', l: 0, d: 'legacy', p: theirs })]));
-    assert.equal((await phone.store.rows.history.get('h:1'))?.translation, 'theirs');
+    await replica.applyPage(pageOf([fromServer({ c: 'history', id: 'h:1', l: 0, d: 'legacy', p: theirs })]));
+    assert.equal((await store.rows.history.get('h:1'))?.translation, 'theirs');
+  });
+
+  it('keeps the note of both when they wrote about the same word', async () => {
+    const gone = await newPhone();
+    await gone.store.rows.notes.put({ id: 'n', headwordId: null, text: 'from the old account' });
+    await gone.store.device.detach();
+    const { store, takeIn } = await newPhone(NEXT);
+    await store.rows.notes.put({ id: 'n', headwordId: null, text: 'my own' });
+    await takeIn({ name: gone.name, userId: NEXT });
+    const text = (await store.rows.notes.list()).map((row) => row.text).join('\n');
+    assert.match(text, /my own/);
+    assert.match(text, /from the old account/);
   });
 });

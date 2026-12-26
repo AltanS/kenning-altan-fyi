@@ -21,6 +21,8 @@ interface Page {
   answerNext: (answer: () => Promise<Response>) => void;
   goOnline: () => void;
   signOut: () => void;
+  /** The server has refused the session, as a sync hears it. */
+  refuse: () => void;
   /** The reader has signed out without a network, so the cookie is still there. */
   oweSignOut: () => void;
   times: () => (string | null)[];
@@ -37,6 +39,7 @@ function openPage(first: () => Promise<Response>): Page {
   let questions = 0;
   let goOnline = ignore;
   let signOut = ignore;
+  let refuse = ignore;
   let isLeaving = false;
   const times: (string | null)[] = [];
   const store = createMeStore({
@@ -52,6 +55,10 @@ function openPage(first: () => Promise<Response>): Page {
       signOut = listener;
       return () => undefined;
     },
+    onRefused: (listener) => {
+      refuse = listener;
+      return () => undefined;
+    },
     owesSignOut: () => isLeaving,
     learnTime: (answer) => void times.push(answer.headers.get('Date')),
   });
@@ -64,6 +71,7 @@ function openPage(first: () => Promise<Response>): Page {
     },
     goOnline: () => goOnline(),
     signOut: () => signOut(),
+    refuse: () => refuse(),
     oweSignOut: () => {
       isLeaving = true;
     },
@@ -142,6 +150,19 @@ describe('the me store', () => {
     page.store.subscribe(ignore);
     await page.settled();
     assert.deepEqual(page.store.getSnapshot(), { status: 'known', user: null, signUp: null });
+  });
+
+  it('asks again when the server refuses the session, and hears that the account is gone', async () => {
+    const page = openPage(answers(READER));
+    page.store.subscribe(ignore);
+    await page.settled();
+    page.answerNext(() => Promise.resolve(Response.json({ user: null, goneUserId: READER.id, build: 'abc' })));
+    page.refuse();
+    await page.settled();
+    assert.equal(page.questions(), 2);
+    assert.deepEqual(page.store.getSnapshot(), { status: 'known', user: null, goneUserId: READER.id, serverOffsetMs: null });
+    page.signOut();
+    assert.deepEqual(page.store.getSnapshot(), { status: 'known', user: null, serverOffsetMs: null });
   });
 
   it('takes the time from an answer of the app, and not from the page of a proxy', async () => {

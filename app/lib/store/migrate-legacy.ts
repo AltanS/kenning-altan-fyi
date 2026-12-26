@@ -14,7 +14,7 @@ import type { FoldCard } from '#app/lib/tutor/types';
 import type { Clock } from './clock';
 import { ASIDE, type KenningDb } from './db';
 import { deleteDatabase } from './delete-database';
-import { readOwner } from './owner';
+import { isLeftOver, readOwner } from './owner';
 import { fillLanguages } from './item-languages';
 import { parseKv } from './kv-values';
 import { fingerprintOf, OLD_DATABASES, readOldDatabase, type OldContent } from './legacy-file';
@@ -44,7 +44,7 @@ const VALUES = ['lastExportAt', 'nudgeShownOn', 'sourceLanguage', 'targetLanguag
 export async function migrateOldDatabase({ db, clock, fold, oldBuild }: MigrateDeps): Promise<void> {
   if (oldBuild.wasErased()) {
     // Not awaited. While an old tab holds the database, the browser keeps the request until that tab closes.
-    void deleteWhatCameBack();
+    void deleteOldDatabases();
     return;
   }
   const old = await readOldDatabase();
@@ -91,7 +91,8 @@ export function tablesOf(db: KenningDb) {
   ];
 }
 
-async function deleteWhatCameBack(): Promise<void> {
+/** Never throws. What an old tab still holds goes when that tab closes. */
+export async function deleteOldDatabases(): Promise<void> {
   try {
     await Promise.all(OLD_DATABASES.map((name) => deleteDatabase(name)));
   } catch (cause) {
@@ -122,6 +123,8 @@ async function takesOver({ db, account }: { db: KenningDb; account: ReturnType<O
   const owner = await readOwner(db);
   if (owner !== null) return owner === account?.userId;
   if (account === null) return true;
+  // The account came after the one that is gone. An owner here would hand it the words that are left over.
+  if (await isLeftOver(db)) return false;
   // Without an owner the rows would go to whoever signs in next.
   await db.kv.put({ key: 'ownerUserId', value: account.userId });
   if (account.pause !== null) await db.kv.put({ key: 'syncPause', value: account.pause });

@@ -23,6 +23,7 @@ type KvSchemas = { readonly [K in KvKey]: z.ZodType<KvValues[K]> };
 const KV_SCHEMAS: KvSchemas = {
   deviceId: z.string().min(1),
   ownerUserId: z.number().int().nullable(),
+  leftOver: z.object({ leftBy: z.array(z.number().int()) }),
   syncPause: z.object({ reason: z.enum(['expired', 'other-account', 'signed-out']), at: z.number() }).nullable(),
   syncCursor: z.object({ epoch: z.string().nullable(), seq: z.number() }),
   legacyFingerprint: z.string(),

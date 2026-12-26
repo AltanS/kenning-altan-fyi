@@ -12,10 +12,11 @@ import {
   recordSearch,
   serializeBackup as serializeOldBackup,
 } from '#app/lib/local-store/tinybase';
-import { parseBackup, readBackup, type BackupFile } from '#app/lib/store/backup';
+import { BackupError, parseBackup, readBackup, type BackupFile } from '#app/lib/store/backup';
 import { exportFile, hasAnythingToExport, importFile } from '#app/lib/store/device-files';
 import { KenningDb } from '#app/lib/store/db';
 import { createDeviceStore, type DeviceStore } from '#app/lib/store/dexie-store';
+import { HISTORY_MAX_AGE_DAYS } from '#app/lib/store/ports';
 import type { ImportResult } from '#app/lib/store/restore';
 import { SYNC_COLLECTIONS } from '#app/lib/sync/wire';
 import { DAY_MS } from '#app/lib/tutor/types';
@@ -42,6 +43,9 @@ function nextName(): string {
 function backupOf(source: DeviceStore): Promise<BackupFile> {
   return readBackup({ source, now: () => NOW });
 }
+
+const NONE = { words: 0, lists: 0, notes: 0, answers: 0 };
+const NOTHING: ImportResult = { added: NONE, here: NONE, newerHere: 0, tooOld: 0, unreadable: 0 };
 
 async function restore({ text, target }: { text: string; target: DeviceStore }): Promise<ImportResult> {
   return target.importBackup(parseBackup(text));
@@ -127,7 +131,7 @@ describe('an import', () => {
     await device.store.rows.lists.put(list('l1'));
     const text = JSON.stringify(await backupOf(device));
     await device.store.rows.lists.remove('l1');
-    assert.deepEqual(await restore({ text, target: device }), { added: 1, newerHere: 0, unreadable: 0 });
+    assert.deepEqual(await restore({ text, target: device }), { ...NOTHING, added: { ...NONE, lists: 1 } });
     assert.equal((await device.store.rows.lists.get('l1'))?.lamport, NOW_S + 2);
   });
 
@@ -137,7 +141,7 @@ describe('an import', () => {
     const text = JSON.stringify(await backupOf(device));
     time += 150 * DAY_MS;
     await device.store.rows.notes.put({ id: 'n1', headwordId: null, text: 'June' });
-    assert.deepEqual(await restore({ text, target: device }), { added: 0, newerHere: 1, unreadable: 0 });
+    assert.deepEqual(await restore({ text, target: device }), { ...NOTHING, here: { ...NONE, notes: 1, lists: 1 }, newerHere: 1 });
     assert.equal((await device.store.rows.notes.get('n1'))?.text, 'June');
 
     const other = newDevice();
@@ -159,8 +163,8 @@ describe('an import', () => {
     const file = await editableFile(device);
     file.data.reviews.push(answer('e2'), answer('e2'));
     const text = JSON.stringify(file);
-    assert.equal((await restore({ text, target: device })).added, 1);
-    assert.deepEqual(await restore({ text, target: device }), { added: 0, newerHere: 0, unreadable: 0 });
+    assert.deepEqual(await restore({ text, target: device }), { ...NOTHING, added: { ...NONE, answers: 1 }, here: { ...NONE, answers: 1 } });
+    assert.deepEqual(await restore({ text, target: device }), { ...NOTHING, here: { ...NONE, answers: 2 } });
     assert.equal((await device.store.cards.get('c:house:de:r'))?.reps, 2);
   });
 
@@ -189,9 +193,42 @@ describe('an import', () => {
     assert.equal(await hasAnythingToExport(newDevice(name)), false);
   });
 
+  it('counts in words, lists, notes and answers, and a word only once', async () => {
+    const other = newDevice();
+    // "Haus" is on a page, saved, and in a list. "h1" is a lookup, and "kapı" is in practice.
+    await fill(other);
+    await other.store.rows.history.put({ ...entry('again', NOW), query: 'Haus' });
+    const text = JSON.stringify(await backupOf(other));
+    const all = { words: 3, lists: 1, notes: 2, answers: 1 };
+    assert.deepEqual(await restore({ text, target: device }), { ...NOTHING, added: all });
+    assert.deepEqual(await restore({ text, target: device }), { ...NOTHING, here: all });
+
+    // One of the three rows of "Haus" is gone here. It comes back, so the word came in and was not here.
+    await device.store.rows.favorites.remove('f1');
+    assert.deepEqual(await restore({ text, target: device }), { ...NOTHING, added: { ...NONE, words: 1 }, here: { ...all, words: 2 } });
+  });
+
+  it('does not count a lookup that the history does not keep, and says how many there were', async () => {
+    const file = await editableFile(device);
+    file.data.history.push(entry('new', NOW), entry('old', NOW - (HISTORY_MAX_AGE_DAYS + 1) * DAY_MS));
+    const text = JSON.stringify(file);
+    assert.deepEqual(await restore({ text, target: device }), { ...NOTHING, added: { ...NONE, words: 1 }, tooOld: 1 });
+    assert.deepEqual((await device.store.rows.history.list()).map((row) => row.id), ['new']);
+  });
+
   it('refuses what is no file of this app, and changes nothing', async () => {
-    for (const text of ['{', '{"hello":"world"}', '[]']) await assert.rejects(async () => restore({ text, target: device }));
-    assert.equal(await hasAnythingToExport(device), false);
+    await device.store.rows.lists.put(list('mine'));
+    const before = JSON.stringify(await backupOf(device));
+    const cut = before.slice(0, -20);
+    for (const text of ['', '{', '{"hello":"my secret"}', '[]', cut]) {
+      await assert.rejects(importFile(new Blob([text]), device), (cause) => {
+        assert.ok(cause instanceof BackupError);
+        assert.equal(cause.kind, 'not-ours');
+        assert.doesNotMatch(cause.message, /secret|mine/, 'the text of a file goes into no log');
+        return true;
+      });
+    }
+    assert.equal(JSON.stringify(await backupOf(device)), before);
   });
 
   it('takes no stamp from the far future, which would win over every later edit', async () => {
@@ -206,7 +243,7 @@ describe('an import', () => {
 
   it('refuses a file of a newer build', async () => {
     const text = JSON.stringify({ ...(await editableFile(device)), schemaVersion: 5 });
-    await assert.rejects(async () => restore({ text, target: device }), /version 5/);
+    await assert.rejects(async () => restore({ text, target: device }), { kind: 'newer', message: /version 5/ });
   });
 });
 
@@ -242,7 +279,7 @@ describe('a file of the old build', () => {
     const file = JSON.parse(await oldFile());
     file.data.history[0].from = 'fr';
     const { added, unreadable } = await restore({ text: JSON.stringify(file), target: device });
-    assert.deepEqual([added > 0, unreadable], [true, 1]);
+    assert.deepEqual({ added, unreadable }, { added: { ...NONE, words: 1, lists: 1 }, unreadable: 1 });
     assert.equal((await device.store.rows.lists.list()).length, 1);
   });
 

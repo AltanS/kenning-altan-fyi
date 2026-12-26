@@ -127,9 +127,10 @@ export function datedRow<T extends SavedRow<AnyRow>>(row: T, clock: Clock): T {
 /**
  * Where a row with a stamp of its own comes from.
  * 'old-database' is the TinyBase database of this browser, 'old-document' the one document that the old
- * build kept on the server. No new server knows their rows, so both come in unsent.
+ * build kept on the server, 'left-over' a database that belongs to no account any more (left-over.ts). No
+ * new server knows their rows, so all three come in unsent.
  */
-export type RowSource = 'server' | 'old-database' | 'old-document';
+export type RowSource = 'server' | 'old-database' | 'old-document' | 'left-over';
 
 export interface Merge {
   incoming: SavedRow<AnyRow>;

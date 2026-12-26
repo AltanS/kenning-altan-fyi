@@ -317,6 +317,18 @@ describe('whose rows they are', () => {
     assert.equal(await store.device.owner(), 4);
   });
 
+  it('gives the words that are left over to nobody, whoever the hint names', async () => {
+    const first = start();
+    await first.store.device.adopt(4);
+    await first.store.rows.lists.put({ id: 'left', name: 'Left over', languagePair: '' });
+    await first.store.device.detach();
+    await fillOldBuild();
+    account = { userId: 9, pause: null };
+    const { store } = start();
+    assert.deepEqual((await store.rows.lists.list()).map((row) => row.id), ['left']);
+    assert.equal(await store.device.owner(), null);
+  });
+
   it('keeps out what a guest wrote in an old tab after the owner signed out there', async () => {
     const first = start();
     await first.store.device.adopt(4);

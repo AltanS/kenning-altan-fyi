@@ -432,7 +432,10 @@
     "signingOut": "Du wirst abgemeldet.",
     "deletingAccount": "Dein Konto wird gelöscht.",
     "deleteConfirmTitle": "Dein Konto löschen?",
-    "deleteConfirmBody": "Damit wird auch die Kopie deiner Wörter, Listen und deines Verlaufs auf unserem Server gelöscht. Was auf diesem Gerät ist, bleibt. Das lässt sich nicht rückgängig machen.",
+    "deleteConfirmBody": "Damit wird auch die Kopie deiner Wörter, Listen und deines Verlaufs auf unserem Server gelöscht. Das lässt sich nicht rückgängig machen.",
+    "deleteWordsToo": "Auch meine Wörter auf diesem Gerät löschen",
+    "deleteWordsHint": "Sonst bleiben sie hier, ohne Konto. Alle, die dieses Gerät benutzen, können sie lesen.",
+    "deleteWordsFailed": "Dein Konto ist gelöscht, aber deine Wörter sind noch auf diesem Gerät. Lösche sie in den Einstellungen.",
     "deleteConfirmAction": "Mein Konto löschen",
     "changePasswordSubmit": "Passwort ändern",
     "exportTitle": "Daten exportieren",
@@ -443,7 +446,7 @@
     "signOutBody": "Deine Wörter bleiben auf diesem Gerät, und neue kommen dazu. Wenn auch andere dieses Gerät benutzen, lösche alles in den Einstellungen.",
     "signOutAction": "Abmelden",
     "deleteTitle": "Konto löschen",
-    "deleteBody": "Das löscht das Konto und die Kopie auf unserem Server. Deine Wörter bleiben auf diesem Gerät. Gib zur Bestätigung dein Passwort ein.",
+    "deleteBody": "Das löscht das Konto und die Kopie auf unserem Server. Deine Wörter bleiben auf diesem Gerät, wenn du sie nicht mitlöschst. Gib zur Bestätigung dein Passwort ein.",
     "deleteSubmit": "Konto löschen",
     "passwordStrength": {
       "weak": "Schwach",
@@ -819,5 +822,26 @@
     "failedAgain": "Auch dieses Mal hat es nicht geklappt.",
     "tryAgain": "Noch einmal versuchen",
     "save": "Als Datei speichern"
+  },
+  "leftOver": {
+    "ask_one": "{{count}} Wort auf diesem Gerät gehört zu keinem Konto. In dieses Konto übernehmen?",
+    "ask_other": "{{count}} Wörter auf diesem Gerät gehören zu keinem Konto. In dieses Konto übernehmen?",
+    "askOther": "Einige Einträge auf diesem Gerät gehören zu keinem Konto. In dieses Konto übernehmen?",
+    "add_one": "Übernehmen",
+    "add_other": "Übernehmen",
+    "leave_one": "Nicht übernehmen",
+    "leave_other": "Nicht übernehmen",
+    "here_one": "{{count}} Wort auf diesem Gerät gehört zu keinem Konto.",
+    "here_other": "{{count}} Wörter auf diesem Gerät gehören zu keinem Konto.",
+    "hereOther": "Einige Einträge auf diesem Gerät gehören zu keinem Konto.",
+    "addHere_one": "In dieses Konto übernehmen",
+    "addHere_other": "In dieses Konto übernehmen",
+    "show_one": "Anzeigen",
+    "show_other": "Anzeigen",
+    "remove_one": "Löschen",
+    "remove_other": "Löschen",
+    "removeTitle": "Alles löschen, was zu keinem Konto gehört?",
+    "removeBody": "Wörter, Notizen und Übungsstand ohne Konto werden aus diesem Browser entfernt. Auf unserem Server gibt es keine Kopie. Du kannst das nicht rückgängig machen.",
+    "failed": "Das hat nicht geklappt. Es ist noch alles da."
   }
 }

@@ -60,9 +60,9 @@ interface SyncFor {
 async function syncFor({ userId, scope, device, fetch }: SyncFor): Promise<void> {
   const { store } = device;
   const owner = await store.device.owner();
-  if (owner !== null && owner !== userId) {
+  if ((owner !== null && owner !== userId) || (await store.device.isLeftOver())) {
     // The hint said otherwise, or this would not have started. The next page asks the store (open-account.ts).
-    throw new SyncFailed({ failure: 'other-account', message: 'The rows on this device belong to another account.' });
+    throw new SyncFailed({ failure: 'other-account', message: 'The rows on this device do not belong to this account.' });
   }
   await store.device.adopt(userId);
   const pause = (await store.kv.get('syncPause')) ?? null;

@@ -1,94 +1,40 @@
 /**
  * Two people on one device. Each account has a database of its own, so no word of one can reach the account
- * of the other, and nobody has to erase anything to make room.
- *
- * A "page" here does what the app does at a start: the register names the database, the server names the
- * reader, and the page loads again when the two do not fit.
+ * of the other, and nobody has to erase anything to make room. What happens to the words of an account that
+ * was deleted is in left-over-words.test.ts.
  */
 import 'fake-indexeddb/auto';
 import { beforeEach, describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { readDeviceAccount, readSignedInHint } from '#app/lib/auth/signed-in-hint';
+import { readSignedInHint } from '#app/lib/auth/signed-in-hint';
 import { putLocalNote } from '#app/lib/local-store/tinybase';
 import { setErrorReporter } from '#app/lib/report-error';
 import { STORAGE_KEYS } from '#app/lib/shell/contract';
 import { accountDatabase, readDatabases } from '#app/lib/store/databases';
-import { createDeviceStore, type DeviceStore } from '#app/lib/store/dexie-store';
 import { STORE_NAME } from '#app/lib/store/ports';
-import { openAccount, type OpenAccountOutcome } from '#app/lib/sync/client/open-account';
-import { signOutOrOwe } from '#app/lib/sync/client/owed-sign-out';
+import { openAccount } from '#app/lib/sync/client/open-account';
 import { syncOnce } from '#app/lib/sync/client/sync-once';
-import { pauseSync } from '#app/lib/sync/session-pause';
-import { clearSyncSession, setSyncSession } from '#app/lib/sync/sync-session';
-import { confirmedClock, countingFold, list, NOW } from '../store/fixtures';
-import { inOldTab, opened } from '../store/old-build';
-import { installLocalStorage } from './browser';
-import { FakeServer } from './fake-server';
+import { setSyncSession } from '#app/lib/sync/sync-session';
+import { list, NOW } from '../store/fixtures';
+import { inOldTab } from '../store/old-build';
+import type { FakeServer } from './fake-server';
+import { names, newPage, newSharedDevice, type SharedDevice } from './shared-device';
 
 const ANNA = 4;
 const BEN = 9;
 
 let server: FakeServer;
 let values: Map<string, string>;
+let visit: SharedDevice['visit'];
+let signOut: SharedDevice['signOut'];
 const reported: unknown[] = [];
 setErrorReporter((cause) => void reported.push(cause));
 
 beforeEach(async () => {
-  for (const { name } of await indexedDB.databases()) await opened(indexedDB.deleteDatabase(name ?? ''));
-  values = installLocalStorage();
-  server = new FakeServer();
-  server.cookieUser = null;
+  ({ server, values, visit, signOut } = await newSharedDevice());
   reported.length = 0;
-  clearSyncSession();
 });
-
-interface Page {
-  device: DeviceStore;
-  name: string;
-}
-
-/** A new page on the database that the register names. */
-function newPage(): Page {
-  const name = readDatabases().open;
-  const oldBuild = {
-    account: () => {
-      const account = readDeviceAccount();
-      return account === null ? null : { userId: account.userId, pause: account.pause ?? null };
-    },
-    wasErased: () => false,
-  };
-  const device = createDeviceStore({ fold: countingFold, clock: confirmedClock(), name, oldBuild: name === STORE_NAME ? oldBuild : undefined });
-  return { device, name };
-}
-
-function openOn({ device, name }: Page, userId: number): Promise<OpenAccountOutcome> {
-  return openAccount({ userId, device: device.store.device, open: name, loadAgain: () => undefined });
-}
-
-/** The reader opens the app. The server names whoever its cookie names. */
-async function visit(): Promise<DeviceStore> {
-  clearSyncSession();
-  const userId = server.cookieUser;
-  let page = newPage();
-  if (userId === null) return page.device;
-  if ((await openOn(page, userId)) === 'moved') {
-    page = newPage();
-    assert.equal(await openOn(page, userId), 'here', 'one more load is enough');
-  }
-  setSyncSession({ userId });
-  await syncOnce({ device: page.device, fetch: server.fetch });
-  return page.device;
-}
-
-async function signOut(device: DeviceStore): Promise<void> {
-  await pauseSync('signed-out', device.store.kv);
-  await signOutOrOwe(server.fetch);
-}
-
-async function names(device: DeviceStore): Promise<string[]> {
-  return (await device.store.rows.lists.list()).map((row) => row.name);
-}
 
 /** Anna has used this device, and has signed out with one change that never went out. */
 async function annaWasHere(): Promise<void> {
