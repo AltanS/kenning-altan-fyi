@@ -73,7 +73,13 @@ describe('the rule on own words', () => {
     ['burun', { lemma: 'burun', forms: { 'dat.sg': 'burn|a|' } }],
     ['ve', { lemma: 've', forms: {} }],
   ]);
-  const content = { lang: 'tr', wordOf: (lemma: string) => table.get(lemma) ?? null } as const;
+  const content = {
+    lang: 'tr',
+    wordOf: (lemma: string) => table.get(lemma) ?? null,
+    conceptOf: () => null,
+    sensesOf: () => [],
+  } as const;
+  const setup = { glossLang: 'en' } as const;
   const dative = unit(5, { triggers: { slots: ['dat.sg'], words: [] } });
 
   it('uses the table of forms, newest first, and leaves out what has no such form', () => {
@@ -84,18 +90,18 @@ describe('the rule on own words', () => {
       word('yok'),
     ];
     assert.deepEqual(
-      ownWordRows({ unit: dative, rows, content }).map((row) => plain(row.form)),
+      ownWordRows({ unit: dative, rows, content, setup }).map((row) => plain(row.form)),
       ['kitaba', 'okula'],
     );
   });
 
   it('shows a word once, also with two meanings', () => {
-    const rows = [word('okul'), word('okul', { id: 'other', glossLang: 'de', gloss: 'Schule' })];
-    assert.equal(ownWordRows({ unit: dative, rows, content }).length, 1);
+    const rows = [word('okul'), word('okul', { id: 'other', gloss: 'school building' })];
+    assert.equal(ownWordRows({ unit: dative, rows, content, setup }).length, 1);
   });
 
   it('is empty for a rule that is not about a form', () => {
-    assert.deepEqual(ownWordRows({ unit: unit(6), rows: [word('okul')], content }), []);
+    assert.deepEqual(ownWordRows({ unit: unit(6), rows: [word('okul')], content, setup }), []);
   });
 
   it('names the letter that changes', () => {

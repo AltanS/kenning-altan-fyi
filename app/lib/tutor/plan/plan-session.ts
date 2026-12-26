@@ -59,6 +59,10 @@ function sentenceFor(today: number): (item: PoolItem) => boolean {
   return (item) => item.type === 'translate' && (item.lastSeen === null || today - item.lastSeen >= REST_DAYS);
 }
 
+export function secondsOf(steps: readonly Step[]): number {
+  return steps.reduce((sum, step) => sum + SECONDS[step.kind], 0);
+}
+
 function modeOf(daysAway: number | null): Mode {
   if (daysAway === null) return 'first';
   return daysAway >= RETURN_AFTER_DAYS ? 'return' : 'normal';
@@ -177,6 +181,6 @@ export const planSession: PlanSession = (input) => {
     mode,
     steps,
     dueShown: due.words.length + due.skills.length,
-    seconds: steps.reduce((sum, step) => sum + SECONDS[step.kind], 0),
+    seconds: secondsOf(steps),
   };
 };

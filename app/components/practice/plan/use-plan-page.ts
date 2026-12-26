@@ -25,6 +25,7 @@ async function planInputs({ rows, reviews, cards, kv }: Store) {
     reviews.recent(NEWEST),
     cards.upcoming(0, Number.MAX_SAFE_INTEGER),
     kv.get('lastFinishedDay'),
+    kv.get('startedPlan'),
   ]);
 }
 
@@ -32,10 +33,10 @@ async function planInputs({ rows, reviews, cards, kv }: Store) {
 export function usePlanPage({
   content,
   profile,
+  glossLang,
 }: {
   content: LanguageContent;
-  profile: LearnerSetup['profile'];
-}): PlanPage | null {
+} & Pick<LearnerSetup, 'profile' | 'glossLang'>): PlanPage | null {
   const store = useStore();
   const { planner } = useContentSource();
   const wakes = useWake();
@@ -49,14 +50,14 @@ export function usePlanPage({
     if (inputs === null) return;
     let isCurrent = true;
     const plan = async (): Promise<void> => {
-      const next = await readPlan(store, { planner, content, profile, now: readClock().now });
+      const next = await readPlan(store, { planner, content, profile, glossLang, now: readClock().now });
       if (isCurrent) setPage(next);
     };
     plan().catch((error: Error) => reportError(error, { operation: 'plan-today' }));
     return () => {
       isCurrent = false;
     };
-  }, [inputs, wakes, store, planner, content, profile]);
+  }, [inputs, wakes, store, planner, content, profile, glossLang]);
 
   return page;
 }

@@ -53,12 +53,18 @@ export function reasonFor(step: Step, today: Pick<Today, 'full' | 'reasons'>): S
   return today.reasons[at] ?? null;
 }
 
+export interface PlannedStep {
+  step: Step;
+  /** A second try after a miss, from the session that was stopped. */
+  isRepeat: boolean;
+}
+
 export function entriesOf(
-  steps: readonly Step[],
+  steps: readonly PlannedStep[],
   { sources, reasonOf }: { sources: StepSources; reasonOf: (step: Step) => StepReason | null },
 ): Entry[] {
-  return steps.flatMap((step, index) => {
+  return steps.flatMap(({ step, isRepeat }, index) => {
     const task = taskOf(step, sources);
-    return task === null ? [] : [{ id: `${index}`, task, reason: reasonOf(step), isRepeat: false }];
+    return task === null ? [] : [{ id: `${index}`, task, step, reason: reasonOf(step), isRepeat }];
   });
 }

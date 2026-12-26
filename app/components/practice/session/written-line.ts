@@ -47,7 +47,10 @@ function partsOf(task: Task, answer: string): MarkedPart[] {
 }
 
 /** The names that belong to what stands on the page now. The author of the answer comes with the answer. */
-export function authorsOf(task: Task, { glossLang, isAnswered }: { glossLang: Lang | null; isAnswered: boolean }): SentenceAuthor[] {
+export function authorsOf(
+  task: Task,
+  { glossLang, isAnswered }: { glossLang: Lang | null; isAnswered: boolean },
+): SentenceAuthor[] {
   if (task.kind !== 'exercise' || task.credit === undefined) return [];
   const { target, gloss } = task.credit;
   const asked = glossLang === null ? undefined : gloss[glossLang];
@@ -59,7 +62,7 @@ export interface LineInput {
   task: Task;
   answer: string;
   status: LineStatus;
-  setup: Pick<LearnerSetup, 'glossLang' | 'explainIn'>;
+  setup: Pick<LearnerSetup, 'glossLang'>;
 }
 
 /** null for a rule or a new word: they are read, not written. */

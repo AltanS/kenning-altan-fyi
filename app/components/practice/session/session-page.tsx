@@ -1,5 +1,5 @@
 /** The session: one page that fills downward. The exercise is its last line, and at the end the result is its first. */
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { TriangleAlert } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
@@ -23,6 +23,7 @@ import { CurrentLine } from './current-line';
 import { EndCard, NothingHere, SessionFailed } from './end-card';
 import { SessionBar } from './session-bar';
 import type { SessionRequest, StartedSession } from './start-session';
+import { useLineInView } from './use-line-in-view';
 import { useSession } from './use-session';
 import { useStartedSession } from './use-started-session';
 import { WrittenLines } from './written-lines';
@@ -47,24 +48,6 @@ function StopDialog({ isOpen, onClose, onStop }: { isOpen: boolean; onClose: () 
   );
 }
 
-interface LineInView {
-  lineId: string;
-  /** The first line of an empty page stays where it is. */
-  isFirst: boolean;
-  isOver: boolean;
-}
-
-/** Brings the new line to the top of the screen, under the bar. The end stands over the whole list, so it does not glide past it. */
-function useLineInView({ lineId, isFirst, isOver }: LineInView) {
-  const ref = useRef<HTMLElement>(null);
-  useEffect(() => {
-    if (isFirst) return;
-    const isStill = isOver || matchMedia('(prefers-reduced-motion: reduce)').matches;
-    ref.current?.scrollIntoView({ block: 'start', behavior: isStill ? 'auto' : 'smooth' });
-  }, [lineId, isFirst, isOver]);
-  return ref;
-}
-
 interface RunningProps {
   started: StartedSession;
   content: LanguageContent;
@@ -81,7 +64,17 @@ function RunningSession({ started, content, setup, onMore }: RunningProps) {
   const { queue, index, lines, cards, attempt } = state;
   const lineId = entry === null ? 'end' : `${entry.id}:${attempt}`;
   const isOver = entry === null;
-  const nowRef = useLineInView({ lineId, isFirst: lines.length === 0 && index === 0, isOver });
+  /** Lines of today's plan from before it was stopped. */
+  const done = started.place?.done ?? 0;
+  const { lineRef, barRef } = useLineInView({
+    lineId,
+    isFirst: isOver || (lines.length === 0 && index === 0),
+    isAnswered: state.shown !== null,
+  });
+  // The end stands over the whole list, at the top of the page.
+  useEffect(() => {
+    if (isOver) globalThis.scrollTo({ top: 0 });
+  }, [isOver]);
 
   const leave = (): void => void navigate('/practice');
   const written = (
@@ -91,6 +84,7 @@ function RunningSession({ started, content, setup, onMore }: RunningProps) {
       today={started.day}
       lang={content.lang}
       firstNew={isOver ? lines.length : started.lines.length}
+      isFinal={facts !== null}
     />
   );
   const isAnswered = lines.length > started.lines.length || state.shown !== null;
@@ -98,11 +92,12 @@ function RunningSession({ started, content, setup, onMore }: RunningProps) {
 
   return (
     <>
-      <SessionBar done={index} total={queue.length} onStop={isOver ? null : stop} />
-      <div className={cn('mx-auto w-full max-w-[44rem]', isOver ? 'pb-8' : 'pb-[40vh]')}>
+      <SessionBar barRef={barRef} done={done + index} total={done + queue.length} onStop={isOver ? null : stop} />
+      {/* useLineInView moves the page. The browser, with its own idea of what to hold on to, would move it once more. */}
+      <div className={cn('mx-auto w-full max-w-[44rem] [overflow-anchor:none]', isOver ? 'pb-8' : 'pb-[40vh]')}>
         <h1 className="sr-only">{t('back')}</h1>
         {!isOver && written}
-        <section ref={nowRef} key={lineId} className="scroll-mt-14 pt-6">
+        <section ref={lineRef} key={lineId} className="pt-6">
           {isUnsaved && (
             <p role="alert" className="mb-4 flex items-start gap-2 text-sm">
               <TriangleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0" />

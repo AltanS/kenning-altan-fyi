@@ -1,5 +1,5 @@
 import { unitIdOfKey } from '#app/lib/tutor/plan/item-key';
-import { partOf, type PlanCard, type PlanLine, type PlanPart, type SessionPlan, type StepReason, type DayState } from '#app/lib/tutor/types';
+import { partOf, type PlanCard, type PlanLine, type PlanPart, type SessionPlan, type Step, type StepReason, type DayState } from '#app/lib/tutor/types';
 
 /** Two reasons are one line of copy when kind, unit and origin agree. */
 function reasonGroup(reason: StepReason): string {
@@ -19,14 +19,17 @@ function rankReasons(reasons: readonly StepReason[]): StepReason[] {
   return [...groups.values()].toSorted((a, b) => b.count - a.count).map((group) => group.reason);
 }
 
+/** The card of a new rule, or an exercise of it when the learner has read the card already. */
+const isOfNewUnit = (step: Step): boolean => (step.kind === 'rule' && step.form === 'full') || (step.kind === 'exercise' && step.why === 'new');
+
 export function planLines(plan: SessionPlan, reasons: readonly StepReason[]): PlanCard['parts'] {
   const line = (part: PlanPart): PlanLine => {
     const own = reasons.filter((_, index) => {
       const step = plan.steps[index];
       return step !== undefined && partOf(step) === part;
     });
-    const newRule = part === 'new' ? plan.steps.find((step) => step.kind === 'rule' && step.form === 'full') : undefined;
-    return { steps: own.length, reasons: rankReasons(own), unitId: newRule === undefined ? null : unitIdOfKey(newRule.itemKey) };
+    const newUnit = part === 'new' ? plan.steps.find(isOfNewUnit) : undefined;
+    return { steps: own.length, reasons: rankReasons(own), unitId: newUnit === undefined ? null : unitIdOfKey(newUnit.itemKey) };
   };
   return { 'bring-back': line('bring-back'), new: line('new'), make: line('make') };
 }

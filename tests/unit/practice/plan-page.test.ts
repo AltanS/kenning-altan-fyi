@@ -19,7 +19,13 @@ async function read(
 ): Promise<{ page: PlanPage; lines: PlanLineText[] }> {
   const row = await store.rows.profile.get('tr');
   const profile = row?.kind === 'language' ? row : null;
-  const page = await readPlan(store, { planner: plannerFor(store, from), content: from, profile, now: NOW });
+  const page = await readPlan(store, {
+    planner: plannerFor(store, from),
+    content: from,
+    profile,
+    glossLang: 'en',
+    now: NOW,
+  });
   const units = page.units.map((state) => state.unit);
   return {
     page,

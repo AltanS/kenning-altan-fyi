@@ -9,6 +9,7 @@ export function sceneEntries(scene: Scene): Entry[] {
   return scene.turns.map((turn) => ({
     id: turn.id,
     task: { kind: 'exercise', item: turn.task, recordKey: `talk:${scene.id}`, unit: null, word: null },
+    step: null,
     reason: null,
     isRepeat: false,
   }));

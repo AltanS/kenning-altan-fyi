@@ -25,6 +25,7 @@
   "wrote": "You wrote {{given}}.",
   "here": "Here it is {{answer}}.",
   "writeOnce": "Write it once, then it stays on the page.",
+  "writtenRight": "Right. That is how it is written.",
   "ruleLink": "The rule: {{title}}",
   "slip": "That was a slip, let me redo it",
   "formsOf": "The forms of {{word}}",
@@ -93,6 +94,8 @@
   "endUnitTitle": "That is it for this unit.",
   "toPractice": "Back to practice",
   "back": "Practice",
+  "lineRight": "right",
+  "lineMissed": "comes again",
   "lineRepeat": "practised again",
   "lineHidden": "left out",
   "slot": {

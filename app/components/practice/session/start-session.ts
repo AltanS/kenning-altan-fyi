@@ -6,6 +6,7 @@ import { langOfKey, unitIdOfKey } from '#app/lib/tutor/plan/item-key';
 import { liveEvents } from '#app/lib/tutor/schedule/fold';
 import type { Planner } from '#app/lib/tutor/today/create-planner';
 import { bankTask } from '#app/lib/tutor/today/sentences';
+import { settingsOf } from '#app/lib/tutor/today/started-plan';
 import {
   bankSentenceId,
   DAY_MS,
@@ -15,7 +16,6 @@ import {
   type Card,
   type Mode,
   type ResolvedExercise,
-  type Step,
   type Today,
   type TranslateItem,
   type Unit,
@@ -25,7 +25,8 @@ import type { Clock } from '../learner/clock';
 import { repairClock } from '../learner/clock-repair';
 import type { LearnerSetup } from '../learner/learner-setup';
 import { startCourse } from '../learner/profile-writes';
-import { entriesOf, reasonFor, type StepSources } from './resolve-step';
+import type { PlanPlace } from './keep-plan';
+import { entriesOf, reasonFor, type PlannedStep, type StepSources } from './resolve-step';
 import type { SessionStart } from './session-state';
 import type { Task } from './task';
 import { unitSteps } from './unit-steps';
@@ -40,6 +41,8 @@ export interface StartedSession extends SessionStart {
   /** Fixes the order of the options, so that a redraw does not shuffle them. */
   seed: string;
   mode: Mode;
+  /** Where the plan of today is written down. null while one unit is practised by hand. */
+  place: PlanPlace | null;
   /** Finishing the plan finishes the day. Practising one unit by hand does not. */
   countsForDay: boolean;
 }
@@ -125,13 +128,17 @@ async function stepsOf({
   store: Store;
   units: readonly Unit[];
   seed: string;
-}): Promise<readonly Step[]> {
-  if (request.kind === 'plan') return (request.isShort ? (today.short ?? today.full) : today.full).steps;
+}): Promise<readonly PlannedStep[]> {
+  if (request.kind === 'plan') {
+    const { full, short, resumed } = today;
+    const { steps } = request.isShort ? (short ?? full) : full;
+    return steps.map((step, index) => ({ step, isRepeat: resumed?.isRepeat[index] ?? false }));
+  }
   const unit = units.find((candidate) => candidate.id === request.unitId);
   if (unit === undefined) return [];
   const itemKey = skillKey(unit.lang, unit.id);
   const [card, events] = await Promise.all([store.cards.get(itemKey), store.reviews.forItem(itemKey)]);
-  return unitSteps({ unit, card, events, today: today.card.day, seed });
+  return unitSteps({ unit, card, events, today: today.card.day, seed }).map((step) => ({ step, isRepeat: false }));
 }
 
 /** Exercises the learner took out of the words of this session. The planner knows the ones of the course itself. */
@@ -164,7 +171,7 @@ export async function startSession({
   const answers = answersOf(recent, { day, lang: content.lang });
   const seed = `${deviceId}:${day}:${answers.length}`;
   const steps = await stepsOf({ request, today, store, units, seed });
-  const stepKeys = steps.map((step) => step.itemKey);
+  const stepKeys = steps.map(({ step }) => step.itemKey);
   const [cards, hidden] = await Promise.all([
     readCards(store, [...rows.flatMap(candidateKeys), ...stepKeys, ...answers.map((event) => event.itemKey)]),
     hiddenExercises(store, stepKeys),
@@ -187,10 +194,21 @@ export async function startSession({
     lines: await linesOfToday(answers, sources),
     cards,
     hidden,
+    asked: new Set(answers.flatMap(({ exerciseId }) => exerciseId ?? [])),
     day,
     deviceId,
     seed,
     mode: request.kind === 'unit' ? 'normal' : today.full.mode,
+    place:
+      request.kind === 'unit' ?
+        null
+      : {
+          day,
+          lang: content.lang,
+          settings: settingsOf(setup.profile),
+          mode: today.full.mode,
+          done: today.resumed?.done ?? 0,
+        },
     countsForDay: request.kind === 'plan',
   };
 }

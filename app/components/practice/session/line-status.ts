@@ -1,8 +1,11 @@
-/** What stands beside a solved line. It is read from the card of today, so an older line never turns false. */
+/**
+ * What stands beside a solved line. While the session runs it says how that one answer went. The day on which the
+ * card comes back stands there only at the end: every later answer to the same rule can still move it.
+ */
 import type { TFunction } from 'i18next';
 
 import type { Card } from '#app/lib/tutor/types';
-import type { WrittenLine } from './written-line';
+import type { LineStatus, WrittenLine } from './written-line';
 
 export type StatusIcon = 'check' | 'again' | 'pencil' | 'none';
 
@@ -15,18 +18,25 @@ export interface LineNoteInput {
   line: Pick<WrittenLine, 'status'>;
   card: Card | undefined;
   today: number;
+  /** True once every answer of the session is written. */
+  isFinal: boolean;
   t: TFunction<'session'>;
 }
 
-/** null while the card is not known, for example after an answer that could not be saved. */
-export function lineNote({ line, card, today, t }: LineNoteInput): LineNote | null {
-  if (line.status === 'repeat') return { icon: 'again', text: t('lineRepeat') };
+const RUNNING = {
+  right: { icon: 'check', key: 'lineRight' },
+  missed: { icon: 'again', key: 'lineMissed' },
+  judged: { icon: 'pencil', key: 'endSelf' },
+  repeat: { icon: 'again', key: 'lineRepeat' },
+} as const satisfies Record<LineStatus, { icon: StatusIcon; key: string }>;
+
+/** null at the end for a card that is not known, for example after an answer that could not be saved. */
+export function lineNote({ line, card, today, isFinal, t }: LineNoteInput): LineNote | null {
+  const { icon, key } = RUNNING[line.status];
+  if (line.status !== 'repeat' && card?.status === 'hidden') return { icon: 'none', text: t('lineHidden') };
+  if (!isFinal || line.status === 'repeat') return { icon, text: t(key) };
   if (card === undefined) return null;
-  if (card.status === 'hidden') return { icon: 'none', text: t('lineHidden') };
-  if (line.status === 'judged') return { icon: 'pencil', text: t('endSelf') };
+  if (line.status === 'judged') return { icon, text: t(key) };
   const days = card.dueDay - today;
-  return {
-    icon: line.status === 'missed' ? 'again' : 'check',
-    text: days <= 1 ? t('endAgain') : t('endLater', { days }),
-  };
+  return { icon, text: days <= 1 ? t('endAgain') : t('endLater', { days }) };
 }

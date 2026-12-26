@@ -41,7 +41,7 @@ export function OwnWordsTable({ rows, lang }: { rows: readonly OwnWordRow[]; lan
                 </Target>
               </td>
               <td className="py-2 pl-2">
-                {gloss !== null && <span lang={gloss.lang}>{gloss.text}</span>}
+                <span lang={gloss.lang}>{gloss.text}</span>
                 {change !== null && <ChangeNote change={change} />}
               </td>
             </tr>

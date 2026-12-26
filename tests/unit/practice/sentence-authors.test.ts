@@ -41,7 +41,7 @@ describe('the authors of a sentence', () => {
       task: task(CREDIT),
       answer: 'Ev.',
       status: 'right',
-      setup: { glossLang: 'en', explainIn: 'en' },
+      setup: { glossLang: 'en' },
     });
     assert.deepEqual(line?.authors, [CREDIT.gloss.en, CREDIT.target]);
   });

@@ -1,5 +1,5 @@
 /** What a step of the plan becomes on the page. */
-import type { ExerciseItem, GapItem, RecallKey, SentenceCredit, StepReason, Unit } from '#app/lib/tutor/types';
+import type { ExerciseItem, GapItem, RecallKey, SentenceCredit, Step, StepReason, Unit } from '#app/lib/tutor/types';
 import type { ShownGloss } from '../learner/learner-setup';
 
 /** The sentence a word was opened in, with the word as it stands there. */
@@ -51,6 +51,8 @@ export type WordTask = Extract<Task, { kind: 'recall' }>;
 export interface Entry {
   id: string;
   task: Task;
+  /** The step of the plan that the line stands for. null in a talk, which has no plan. */
+  step: Step | null;
   reason: StepReason | null;
   /** The repeat of a miss. It is recorded, and the schedule ignores it. */
   isRepeat: boolean;

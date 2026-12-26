@@ -9,6 +9,7 @@ import { readClock } from '../learner/clock';
 import type { LearnerSetup } from '../learner/learner-setup';
 import { checkAnswer, revealAnswer, type AnswerTask } from './check-answer';
 import { endSession, type EndFacts } from './end-session';
+import { planToKeep } from './keep-plan';
 import { answerEvent, markEvent } from './review-events';
 import { currentEntry, openSession, sessionReducer, type SessionState } from './session-state';
 import type { StartedSession } from './start-session';
@@ -74,6 +75,7 @@ export function useSession({ started, content, setup }: SessionInput): Session {
   const writes = useRef<Promise<void>>(Promise.resolve());
   const askedAt = useRef(0);
   const isEnding = useRef(false);
+  const keptPlan = useRef<string | null>(null);
   const entry = currentEntry(state);
   const { index, attempt, shown, lines } = state;
 
@@ -94,6 +96,25 @@ export function useSession({ started, content, setup }: SessionInput): Session {
     };
     writes.current = writes.current.then(write);
   };
+
+  /** Writes down where the learner is, after the answers that led there. */
+  useEffect(() => {
+    if (started.place === null) return;
+    const plan = planToKeep(state, started.place);
+    const text = JSON.stringify(plan);
+    // To open the page is not to start the plan: until the first line is done it may still change.
+    const isUntouched = plan.done === started.place.done && state.queue === started.queue;
+    if (text === keptPlan.current || (keptPlan.current === null && isUntouched)) return;
+    keptPlan.current = text;
+    const keep = async (): Promise<void> => {
+      try {
+        await store.kv.set('startedPlan', plan);
+      } catch (error) {
+        reportError(error, { operation: 'keep-plan' });
+      }
+    };
+    writes.current = writes.current.then(keep);
+  }, [state, started, store]);
 
   const place = () => ({ day: started.day, deviceId: started.deviceId, now: readClock().now });
 
@@ -127,7 +148,8 @@ export function useSession({ started, content, setup }: SessionInput): Session {
         await endSession({
           store,
           planner,
-          lang: content.lang,
+          content,
+          glossLang: setup.glossLang,
           day: started.day,
           countsForDay: started.countsForDay,
           before: started.cards,
@@ -140,7 +162,7 @@ export function useSession({ started, content, setup }: SessionInput): Session {
       reportError(error, { operation: 'end-session' });
       setFacts({ safeNow: 0, tomorrow: { words: 0, rules: 0 }, hasMore: false, hasPage: false });
     });
-  }, [entry, lines, started, store, planner, content]);
+  }, [entry, lines, started, store, planner, content, setup.glossLang]);
 
   /** Marks that can be taken back write the mark now and its void later. */
   const mark = (itemKey: string, ref: string): (() => void) => {

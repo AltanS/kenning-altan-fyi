@@ -34,9 +34,10 @@ function RuleCard({
 }) {
   const { t } = useTranslation('course');
   const store = useStore();
+  const { glossLang } = setup;
   const query = useCallback(
-    async () => ownWordRows({ unit, rows: await store.rows.items.list(), content }),
-    [store, unit, content],
+    async () => ownWordRows({ unit, rows: await store.rows.items.list(), content, setup: { glossLang } }),
+    [store, unit, content, glossLang],
   );
   const rows = useLive(query, NO_ROWS);
   return (

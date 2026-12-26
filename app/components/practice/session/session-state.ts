@@ -27,6 +27,8 @@ export interface SessionState {
   /** The newest card of each item on the page. "Back in 9 days" is read from here. */
   cards: ReadonlyMap<string, Card>;
   hidden: ReadonlySet<string>;
+  /** Exercises that were answered today, before this session. None of them comes back as "another sentence". */
+  asked: ReadonlySet<string>;
   isHinted: boolean;
   nudge: NudgeReason | null;
   /** One nudge per answer. The second time the same answer counts. */
@@ -49,6 +51,7 @@ export interface SessionStart {
   lines: WrittenLine[];
   cards: ReadonlyMap<string, Card>;
   hidden: ReadonlySet<string>;
+  asked: ReadonlySet<string>;
 }
 
 const FRESH = { isHinted: false, nudge: null, isNudged: false, shown: null } as const;
@@ -63,7 +66,8 @@ export function currentEntry(state: SessionState): Entry | null {
 
 /** Another exercise for the same rule, of the same type when there is one. */
 function otherExercise(task: ExerciseTask, state: SessionState): ExerciseItem | null {
-  const used = new Set(state.queue.flatMap(({ task: other }) => (other.kind === 'exercise' ? [other.item.id] : [])));
+  const inQueue = state.queue.flatMap(({ task: other }) => (other.kind === 'exercise' ? [other.item.id] : []));
+  const used = new Set([...state.asked, ...inQueue]);
   const free = (task.unit?.items ?? []).filter((item) => !used.has(item.id) && !state.hidden.has(item.id));
   return free.find((item) => item.type === task.item.type) ?? free.find((item) => item.type !== 'translate') ?? null;
 }
@@ -73,7 +77,8 @@ function repeatOf(entry: Entry, state: SessionState): Entry {
   const { task } = entry;
   const other = task.kind === 'exercise' && task.unit !== null ? otherExercise(task, state) : null;
   const again: Task = task.kind === 'exercise' && other !== null ? { ...task, item: other } : task;
-  return { id: `${entry.id}r`, task: again, reason: entry.reason, isRepeat: true };
+  const step = other !== null && entry.step?.kind === 'exercise' ? { ...entry.step, exerciseId: other.id } : entry.step;
+  return { id: `${entry.id}r`, task: again, step, reason: entry.reason, isRepeat: true };
 }
 
 function queueAfter(state: SessionState, comesBack: boolean): Entry[] {
@@ -89,6 +94,16 @@ function without(state: SessionState, isSame: (task: Task) => boolean): SessionS
     (entry, index) => index < state.index || (index > state.index && !isSame(entry.task)),
   );
   return { ...state, queue, ...FRESH };
+}
+
+/**
+ * The page as it goes on after now. An answer under its verdict is given, also when the learner has not tapped
+ * "Go on" yet, and an unchecked one is still to be judged.
+ */
+export function afterAnswer(state: SessionState): SessionState {
+  const { shown } = state;
+  if (shown === null || shown.eventId === null) return state;
+  return sessionReducer(state, { type: 'advance', line: null, comesBack: shown.kind !== 'right' });
 }
 
 const wordKeyOf = (task: Task): string | null => (task.kind === 'meet' ? task.word.itemKey : recordKeyOf(task));

@@ -25,6 +25,7 @@
   "wrote": "Du hast {{given}} geschrieben.",
   "here": "Hier heißt es {{answer}}.",
   "writeOnce": "Schreib es einmal, dann bleibt es auf der Seite.",
+  "writtenRight": "Richtig. So schreibt man es.",
   "ruleLink": "Die Regel: {{title}}",
   "slip": "Das war ein Versehen, noch einmal",
   "formsOf": "Die Formen von {{word}}",
@@ -93,6 +94,8 @@
   "endUnitTitle": "Das war es mit dieser Einheit.",
   "toPractice": "Zurück zum Üben",
   "back": "Üben",
+  "lineRight": "richtig",
+  "lineMissed": "kommt noch einmal",
   "lineRepeat": "noch einmal geübt",
   "lineHidden": "weggelassen",
   "slot": {

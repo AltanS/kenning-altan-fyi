@@ -203,7 +203,7 @@ function Day(props: PageProps & { onReload: () => void }) {
 }
 
 function PlanOf({ content, setup, onReload }: { content: LanguageContent; setup: LearnerSetup; onReload: () => void }) {
-  const page = usePlanPage({ content, profile: setup.profile });
+  const page = usePlanPage({ content, profile: setup.profile, glossLang: setup.glossLang });
   return page === null ?
       <ContentLoading isPlanning />
     : <Day page={page} content={content} setup={setup} onReload={onReload} />;
