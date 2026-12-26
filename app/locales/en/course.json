@@ -1,6 +1,5 @@
 {
   "heading": "{{language}} course",
-  "intro": "Twelve units. Each one is a rule on one card and practice with checked answers.",
   "stateDone": "In your practice",
   "stateNow": "You are here",
   "stateLater": "After unit {{n}}",
@@ -9,8 +8,23 @@
   "yourWords": "The rule on your own words",
   "yourWordsBody": "Built from your page with the form table.",
   "examples": "Examples",
-  "confused": "Easy to mix up",
+  "confused": "Often mixed up",
   "practiseThis": "Practise this rule",
   "allUnits": "All units",
-  "unit": "Unit {{n}}"
+  "unit": "Unit {{n}}",
+  "intro_one": "{{count}} unit. It is a rule on one card and practice with checked answers.",
+  "intro_other": "{{count}} units. Each one is a rule on one card and practice with checked answers.",
+  "stateStart": "Starts here",
+  "back": "Back to practice",
+  "backCourse": "Back to the course",
+  "notRead": "No fluent reader has read this course yet.",
+  "humanRead": "A fluent reader has read every unit.",
+  "contrast": "If you come from {{language}}",
+  "stemChange": "{{from}} turns into {{to}}",
+  "stemMoves": "the word itself changes",
+  "ownWord": "Your word",
+  "ownForm": "In this form",
+  "ownMeaning": "Meaning",
+  "notFoundTitle": "This unit is not in the course.",
+  "notFoundBody": "The course may have changed since you opened it."
 }

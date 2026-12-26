@@ -1,0 +1,69 @@
+/** The two facts of the end card, and the mark that the day is done. */
+import type { Store } from '#app/lib/store/ports';
+import { langOfKey } from '#app/lib/tutor/plan/item-key';
+import type { Planner } from '#app/lib/tutor/today/create-planner';
+import { SAFE_STABILITY_DAYS, type Card } from '#app/lib/tutor/types';
+import type { Lang } from '#app/lib/lang';
+
+export interface EndFacts {
+  /** Words that passed two weeks in this session. */
+  safeNow: number;
+  /** Words and rules that wait tomorrow. */
+  tomorrow: number;
+  /** True when a second session today would hold something. */
+  hasMore: boolean;
+}
+
+const isSafeWord = (card: Card | undefined): boolean =>
+  card !== undefined && card.kind === 'word' && card.stability >= SAFE_STABILITY_DAYS;
+
+export function newlySafe(before: ReadonlyMap<string, Card>, after: ReadonlyMap<string, Card>): number {
+  return [...after.values()].filter(
+    (card) => card.status === 'active' && isSafeWord(card) && !isSafeWord(before.get(card.itemKey)),
+  ).length;
+}
+
+const ALL = 100_000;
+
+/** Cards of this language that are due by `day`. */
+export async function countDueBy(
+  store: Pick<Store, 'cards'>,
+  { day, lang }: { day: number; lang: Lang },
+): Promise<number> {
+  const due = await store.cards.due(day, ALL);
+  return due.filter((card) => langOfKey(card.itemKey) === lang).length;
+}
+
+export interface EndInput {
+  store: Store;
+  planner: Pick<Planner, 'planToday'>;
+  lang: Lang;
+  day: number;
+  countsForDay: boolean;
+  /** The cards as they were when the session started. */
+  before: ReadonlyMap<string, Card>;
+  /** What was answered in the session. */
+  itemKeys: readonly string[];
+  now: number;
+}
+
+export async function endSession({
+  store,
+  planner,
+  lang,
+  day,
+  countsForDay,
+  before,
+  itemKeys,
+  now,
+}: EndInput): Promise<EndFacts> {
+  const cards = await store.cards.getMany([...new Set(itemKeys)]);
+  const after = new Map(cards.flatMap((card) => (card === null ? [] : [[card.itemKey, card] as const])));
+  if (countsForDay) await store.kv.set('lastFinishedDay', day);
+  const next = await planner.planToday(now);
+  return {
+    safeNow: newlySafe(before, after),
+    tomorrow: await countDueBy(store, { day: day + 1, lang }),
+    hasMore: next.full.steps.length > 0,
+  };
+}

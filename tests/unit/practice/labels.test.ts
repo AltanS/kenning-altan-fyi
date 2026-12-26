@@ -1,0 +1,151 @@
+import assert from 'node:assert/strict';
+import { describe, it } from 'node:test';
+
+import { formTable } from '#app/components/practice/session/form-table';
+import { lineNote } from '#app/components/practice/session/line-status';
+import type { LineStatus } from '#app/components/practice/session/written-line';
+import { dayLabel } from '#app/components/practice/text/day-label';
+import { reasonText } from '#app/components/practice/text/reason-text';
+import { slotName } from '#app/components/practice/text/slot-label';
+import { LANGS, type Lang } from '#app/lib/lang';
+import { foldCard } from '#app/lib/tutor/schedule/fold';
+import { loadCorpus } from '../../../scripts/content/load';
+import { answer } from '../tutor/events';
+import { copy, TODAY, unit } from './helpers';
+
+const nameOf = (slot: string, { lang, lng = 'en' }: { lang: Lang; lng?: 'en' | 'de' }): string => {
+  const { pronoun, rest } = slotName({ slot, lang, t: copy('session', lng) });
+  return `${pronoun}${rest}`;
+};
+
+/** Every form that an exercise asks for or a table of forms shows, as "tr dat.sg". */
+function slotsOfContent(): Set<string> {
+  const { units, concepts } = loadCorpus('content');
+  const asked = units.flatMap(({ value }) =>
+    value.items.flatMap((item) => (item.type === 'form' ? [`${value.lang} ${item.slot}`] : [])),
+  );
+  const listed = concepts
+    .flatMap(({ value }) => value)
+    .flatMap(({ words }) =>
+      Object.entries(words).flatMap(([lang, { forms }]) => Object.keys(forms).map((slot) => `${lang} ${slot}`)),
+    );
+  return new Set([...asked, ...listed]);
+}
+const dayAt = (distance: number) => dayLabel({ day: TODAY + distance, today: TODAY, uiLanguage: 'en' });
+const fromPage = (day: string | null, lookups: number) =>
+  reasonText(
+    { kind: 'origin', origin: { kind: 'page', entryId: null, day }, lookups },
+    { today: TODAY, uiLanguage: 'en', explainIn: 'en', units: [unit(1)], t: copy('practice') },
+  );
+
+describe('the name of a form', () => {
+  it('asks a question for a Turkish case and never shows the slot id', () => {
+    assert.equal(nameOf('dat.sg', { lang: 'tr' }), 'Where to?');
+    assert.equal(nameOf('dat.sg', { lang: 'tr', lng: 'de' }), 'Wohin?');
+    assert.equal(nameOf('something.new', { lang: 'tr' }), copy('session')('slot.other'));
+  });
+
+  it('is the person in the learned language, and the tense unless it is the present', () => {
+    assert.equal(nameOf('pres.ich', { lang: 'de' }), 'ich');
+    assert.equal(nameOf('indef.tu', { lang: 'es' }), 'tú, simple past');
+    assert.equal(nameOf('neg.she', { lang: 'en' }), 'she, not');
+    assert.equal(nameOf('neg.yor.1sg', { lang: 'tr', lng: 'de' }), 'ich, gerade nicht');
+  });
+
+  it('is there for every form of the courses and the word list, in both languages', () => {
+    const slots = [...slotsOfContent()];
+    assert.ok(slots.length > 50);
+    for (const lng of ['en', 'de'] as const) {
+      const other = copy('session', lng)('slot.other');
+      const unnamed = slots.filter((pair) => {
+        const [lang = '', slot = ''] = pair.split(' ');
+        return nameOf(slot, { lang: LANGS.find((one) => one === lang) ?? 'en', lng }) === other;
+      });
+      assert.deepEqual(unnamed, []);
+    }
+  });
+});
+
+describe('a day next to today', () => {
+  it('is a weekday within a week and a date beyond it', () => {
+    assert.deepEqual([dayAt(0).kind, dayAt(-1).kind, dayAt(1).kind], ['today', 'yesterday', 'tomorrow']);
+    assert.deepEqual(dayAt(-6), { kind: 'date', text: 'Sunday' });
+    assert.deepEqual(dayAt(-7), { kind: 'date', text: 'December 19' });
+  });
+});
+
+describe('why a word is on the page', () => {
+  it('names the day of the lookup, how often, or neither when it is not known', () => {
+    assert.equal(fromPage('2026-12-25', 1), 'From your page, yesterday');
+    assert.equal(fromPage('2026-12-25', 3), 'Looked up on 3 days');
+    assert.equal(fromPage(null, 1), 'From your page');
+  });
+});
+
+describe('what stands beside a solved line', () => {
+  const itemKey = 's:tr:tr.a1.01';
+  const note = (status: LineStatus, ratings: ('good' | 'again')[]) => {
+    const events = ratings.map((rating, index) => answer({ id: `${index}`, itemKey, day: TODAY, rating }));
+    return lineNote({
+      line: { status },
+      card: foldCard(itemKey, events) ?? undefined,
+      today: TODAY,
+      t: copy('session'),
+    });
+  };
+
+  it('never puts the tick on a missed line, also when one miss does not reset the rule', () => {
+    const missed = note('missed', ['again', 'good', 'good']);
+    assert.equal(missed?.icon, 'again');
+    assert.match(missed?.text ?? '', /^back/u);
+    assert.equal(note('right', ['again', 'good', 'good'])?.icon, 'check');
+  });
+
+  it('says that the learner judged it', () => {
+    assert.equal(note('judged', ['good'])?.text, 'you judged it');
+  });
+
+  it('promises nothing while the card is not known', () => {
+    assert.equal(lineNote({ line: { status: 'right' }, card: undefined, today: TODAY, t: copy('session') }), null);
+  });
+});
+
+describe('the table of forms', () => {
+  const word = {
+    lemma: 'okul',
+    forms: { pl: 'okul|lar|', 'loc.sg': 'okul|da|', 'dat.sg': 'okul|a|', 'dat.pl': 'okullar|a|' },
+  };
+
+  it('holds the cases of one number and marks the one that was asked', () => {
+    const rows = formTable({ word, slot: 'dat.sg', answer: 'okula' });
+    assert.deepEqual(
+      rows.map(({ slot, isAsked }) => [slot, isAsked]),
+      [
+        [null, false],
+        ['dat.sg', true],
+        ['loc.sg', false],
+      ],
+    );
+  });
+
+  it('goes from "ich" to "sie", in whatever order the pack keeps the forms', () => {
+    const forms = {
+      'pres.du': 'schl|ä|fst',
+      'pres.er': 'schl|ä|ft',
+      'pres.ich': 'schlaf|e|',
+      'pres.ihr': 'schlaf|t|',
+      'pres.sie': 'schlaf|en|',
+      'pres.wir': 'schlaf|en|',
+    };
+    const rows = formTable({ word: { lemma: 'schlafen', forms }, slot: 'pres.du', answer: 'schläfst' });
+    assert.deepEqual(
+      rows.map(({ slot }) => slot),
+      [null, 'pres.ich', 'pres.du', 'pres.er', 'pres.wir', 'pres.ihr', 'pres.sie'],
+    );
+  });
+
+  it('is empty when there is nothing to compare with', () => {
+    assert.deepEqual(formTable({ word, slot: 'pl', answer: 'okullar' }), []);
+    assert.deepEqual(formTable({ word: null, slot: 'dat.sg', answer: 'okula' }), []);
+  });
+});

@@ -1,6 +1,5 @@
-import { useTranslation } from 'react-i18next';
+import { PlanScreen } from '#app/components/practice/plan/plan-screen';
 
 export default function PracticeRoute() {
-  const { t } = useTranslation('practice');
-  return <h2 className="font-display text-base font-semibold">{t('comingBack')}</h2>;
+  return <PlanScreen />;
 }

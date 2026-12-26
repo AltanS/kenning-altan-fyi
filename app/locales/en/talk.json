@@ -1,7 +1,6 @@
 {
   "goal": "Your goal",
-  "phrases": "Phrases to use",
-  "phraseUsed": "used",
+  "phrases": "What to say",
   "useLine": "Use this line",
   "mark": "On-device AI plays the other person. It can say odd things. It does not check your language.",
   "turn": "Turn {{n}} of {{total}}",
@@ -10,11 +9,18 @@
   "send": "Say it",
   "writing": "Writing...",
   "finish": "Finish",
-  "endTitle": "You said {{used}} of {{total}} phrases.",
+  "endTitle": "You said {{used}} of {{total}}.",
   "endTry": "Still to try",
-  "endUsed": "You used",
-  "lineFor": "A written line for it",
+  "endUsed": "You said",
+  "lineFor": "One way to say it",
   "backToPractice": "Back to practice",
   "again": "Talk again",
-  "stopped": "The model stopped in the middle. Your lines are kept."
+  "stopped": "The model stopped in the middle. Your lines are kept.",
+  "said": "you said it",
+  "written": "This talk is written. {{name}} answers with fixed lines.",
+  "back": "Back to practice",
+  "next": "Go on",
+  "notFoundTitle": "This talk is not here.",
+  "notFoundBody": "It belongs to a course that is not on this device.",
+  "scriptLabel": "The talk so far"
 }
