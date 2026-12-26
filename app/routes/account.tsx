@@ -167,8 +167,7 @@ export default function AccountRoute({ loaderData, actionData }: Route.Component
       </div>
 
       <AccountSection title={t('account.signOutTitle')} body={t('account.signOutBody')}>
-        {/* Posts to `/sign-out`, which syncs once and then empties this device.
-            The wipe is why the sentence above warns rather than reassures. */}
+        {/* Posts to `/sign-out`, which syncs once more and leaves the words on this device. */}
         <Form method="post" action="/sign-out" className="flex flex-col">
           <Button type="submit" variant="outline" className={AUTH_BUTTON_CLASSES} pending={isSigningOut}>
             {isSigningOut ? t('account.signingOut') : t('account.signOutAction')}
