@@ -104,6 +104,7 @@ const wordSchema = z.strictObject({
   variants: z.array(text).optional(),
   aux: z.enum(['haben', 'sein']).optional(),
   sep: text.optional(),
+  uncountable: z.literal(true).optional(),
   forms: formsSchema,
 });
 const perLang = <Schema extends z.ZodType>(schema: Schema) => z.strictObject({ en: schema, de: schema, es: schema, tr: schema });
@@ -132,9 +133,6 @@ export const namesSchema = z.array(text);
 
 export type FunctionWords = Partial<Record<Lang, string[]>>;
 
-/** SPEC 6 gives a German verb its auxiliary and split part. The dictionary contract does not name them yet. */
-type ConceptWithVerbFields = Omit<Concept, 'words'> & { words: Record<Lang, Concept['words'][Lang] & { aux?: 'haben' | 'sein'; sep?: string }> };
-
 type Mutual<A, B> = [A] extends [B] ? ([B] extends [A] ? true : false) : false;
 /** With every field required, a field that only one side has shows up, also an optional one. */
 type Full<T> = T extends object ? { [Key in keyof T]-?: Full<T[Key]> } : T;
@@ -144,6 +142,6 @@ export const matchesContract: [
   Same<z.infer<typeof unitSchema>, Unit>,
   Same<z.infer<typeof tagSchema>, ErrorTag>,
   Same<z.infer<typeof sceneSchema>, Scene>,
-  Same<z.infer<typeof conceptSchema>, ConceptWithVerbFields>,
+  Same<z.infer<typeof conceptSchema>, Concept>,
   Same<z.infer<typeof sentenceSchema>, SentenceRow>,
 ] = [true, true, true, true, true, true];

@@ -36,6 +36,12 @@ export interface Word {
   /** As spoken: der, la, and el for "el agua". */
   article?: string;
   gender?: 'm' | 'f' | 'n';
+  /** German verbs: the helper of the past, "ich bin gegangen". */
+  aux?: 'haben' | 'sein';
+  /** German verbs in two parts: the part that goes to the end, "auf" for aufstehen. */
+  sep?: string;
+  /** A noun that nobody counts in this language (milk, people). It has no plural form, and the check asks for none. */
+  uncountable?: true;
   /** Same meaning, same level: accepted as an answer. */
   also?: string[];
   /** A possible answer to the prompt, but not this word: a nudge. */
@@ -78,6 +84,14 @@ export interface SentenceRow {
   licence: string;
   concepts: string[];
   pairs: { lang: Lang; id: string; text: string; author: string; licence: string }[];
+}
+
+/** The content of a sentence pack file, one language each. */
+export interface SentencePack {
+  schema: 1;
+  lang: Lang;
+  version: string;
+  sentences: SentenceRow[];
 }
 
 // ───────────────────────── looking a word up ─────────────────────────
