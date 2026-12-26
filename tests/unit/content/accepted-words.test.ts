@@ -1,4 +1,4 @@
-/** The Turkish words that a person accepted: the rules check their forms, and the list cannot go stale. */
+/** The accepted Turkish words, which Zemberek does not know: the rules check their forms, and the list cannot go stale. */
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -9,9 +9,12 @@ import { z } from 'zod';
 import { conceptSchema } from '../../../content/schema.ts';
 import type { Concept } from '../../../app/lib/dictionary/contracts.ts';
 import { checkAccepted } from '../../../scripts/content/checks/accepted.ts';
+import { checkTurkish } from '../../../scripts/content/checks/turkish.ts';
+import { loadCorpus } from '../../../scripts/content/load.ts';
+import type { Finding } from '../../../scripts/content/report.ts';
 import { ACCEPTED_WORDS } from '../../../scripts/content/zemberek/accepted.ts';
 import type { Morphology } from '../../../scripts/content/zemberek/runner.ts';
-import { concept } from './harness.ts';
+import { concept, readUnit, writeTree } from './harness.ts';
 
 const word = { id: 'print', lemma: 'yazdırmak', reason: 'test' };
 const print = (forms: Record<string, string>, lemma = 'yazdırmak'): Concept => concept('print', { tr: { lemma, forms } }, { pos: 'verb' });
@@ -50,6 +53,23 @@ describe('an accepted Turkish word', () => {
       generate: () => [],
     };
     assert.match(findings(print({}), knows)[0] ?? '', /take print off/u);
+  });
+
+  it('lets an accepted form in running text through until Zemberek reads it', () => {
+    const row = { id: '1', lang: 'tr' as const, text: 'Çok sıcakladım.', author: 'a', licence: 'CC0 1.0' as const, concepts: [], pairs: [] };
+    const corpus = { ...loadCorpus(writeTree(readUnit('tr'))), units: [], sentences: [{ file: 'bank', value: [row], json: null, isTarget: true }] };
+    const about = (known: readonly string[]): string[] => {
+      const found: Finding[] = [];
+      const morphology: Morphology = {
+        analyse: (words) => new Map(words.map((entry) => [entry, known.includes(entry) ? [{ lemma: entry, pos: 'Verb', morphemes: 'Verb' }] : []])),
+        generate: () => [],
+      };
+      checkTurkish(corpus, [], morphology, found);
+      return found.map((finding) => finding.message);
+    };
+    assert.deepEqual(about(['Çok']), []);
+    assert.match(about(['Çok', 'sıcakladım'])[0] ?? '', /Zemberek reads "sıcakladım" now, take it off/u);
+    assert.match(about([])[0] ?? '', /cannot read "Çok"/u);
   });
 
   it('names a concept of the word list, with its lemma', () => {

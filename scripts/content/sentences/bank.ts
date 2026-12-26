@@ -7,6 +7,7 @@ import { LANGS, type Lang } from '#app/lib/lang';
 import type { FunctionWords } from '../../../content/schema';
 import { normalise } from '../engine';
 import { formsOf, wordSet } from '../words';
+import { mentionFinder, supportedConcepts, translatedFinder, type Mention } from './concepts';
 import { sentenceProblem, unknownWords } from './filters';
 import { topicProblem } from './topics';
 
@@ -51,30 +52,7 @@ interface Candidate {
   id: string;
   text: string;
   author: string;
-  concepts: string[];
-}
-
-/** Which concepts a sentence shows: a form of one or more words that stands in it whole. */
-function conceptFinder(concepts: readonly Concept[], lang: Lang): (text: string) => string[] {
-  const byForm = new Map<string, Set<string>>();
-  for (const concept of concepts) {
-    // The article alone says nothing about the concept.
-    const forms = formsOf(concept, lang).filter((form) => form !== '' && form !== concept.words[lang].article);
-    for (const form of forms.map((value) => normalise(value, lang))) {
-      byForm.set(form, (byForm.get(form) ?? new Set()).add(concept.id));
-    }
-  }
-  const longest = Math.max(1, ...[...byForm.keys()].map((form) => form.split(' ').length));
-  return (text) => {
-    const words = normalise(text, lang).split(' ');
-    const found = new Set<string>();
-    for (let start = 0; start < words.length; start += 1) {
-      for (let size = 1; size <= longest && start + size <= words.length; size += 1) {
-        for (const id of byForm.get(words.slice(start, start + size).join(' ')) ?? []) found.add(id);
-      }
-    }
-    return [...found].toSorted();
-  };
+  mentions: Mention[];
 }
 
 function isFit(text: string, lang: Lang): boolean {
@@ -89,15 +67,15 @@ function parseSentence(line: string): { id: string; text: string; author: string
 
 async function candidates({ lang, concepts, functionWords, names, exports }: BankInput): Promise<Candidate[]> {
   const known = wordSet([...concepts.flatMap((concept) => formsOf(concept, lang)), ...(functionWords[lang] ?? []), ...names], lang);
-  const conceptsIn = conceptFinder(concepts, lang);
+  const mentionsIn = mentionFinder(concepts, lang, functionWords[lang] ?? []);
   const byText = new Map<string, Candidate>();
   for await (const line of exports.sentences(lang)) {
     const sentence = parseSentence(line);
     if (sentence === null || !isFit(sentence.text, lang) || unknownWords(sentence.text, lang, known).length > 0) continue;
-    const found = conceptsIn(sentence.text);
-    if (found.length === 0) continue;
+    const mentions = mentionsIn(sentence.text);
+    if (mentions.length === 0) continue;
     const key = normalise(sentence.text, lang);
-    if (!byText.has(key)) byText.set(key, { ...sentence, concepts: found });
+    if (!byText.has(key)) byText.set(key, { ...sentence, mentions });
   }
   return [...byText.values()];
 }
@@ -175,14 +153,15 @@ export async function buildBank(input: BankInput): Promise<SentenceRow[]> {
   const pairs = await pairsOf(new Set(all.map((candidate) => candidate.id)), lang, exports);
   const sorted = all.filter((candidate) => pairs.has(candidate.id)).toSorted(compareSentences);
   const free = await cc0Among(new Set(sorted.map((candidate) => candidate.id)), lang, exports);
-  const rows = sorted.map(({ id, text, author, concepts }): SentenceRow => ({
-    id,
-    lang,
-    text,
-    author,
-    licence: free.has(id) ? 'CC0 1.0' : 'CC BY 2.0 FR',
-    concepts,
-    pairs: (pairs.get(id) ?? []).map((origin) => ({ lang: origin.lang, id: origin.id, text: origin.text, author: origin.author, licence: origin.licence })),
-  }));
+  const translatedIn = translatedFinder(input.concepts, input.functionWords);
+  const rows = sorted.flatMap(({ id, text, author, mentions }): SentenceRow[] => {
+    const translations = pairs.get(id) ?? [];
+    const concepts = supportedConcepts(mentions, translatedIn(translations));
+    // A sentence that shows no concept for certain helps nobody.
+    if (concepts.length === 0) return [];
+    const licence = free.has(id) ? 'CC0 1.0' : 'CC BY 2.0 FR';
+    const origins = translations.map((origin) => ({ lang: origin.lang, id: origin.id, text: origin.text, author: origin.author, licence: origin.licence }));
+    return [{ id, lang, text, author, licence, concepts, pairs: origins }];
+  });
   return choose(rows, { perConcept, maxBytes });
 }

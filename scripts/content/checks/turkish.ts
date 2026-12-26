@@ -8,7 +8,7 @@ import type { ExerciseItem, FormItem, Unit } from '#app/lib/tutor/types';
 import { keysOf, rightSentences, wordsOf, type PlacedItem } from '../items';
 import type { Corpus } from '../load';
 import { collector, type Finding, type Say } from '../report';
-import { ACCEPTED_WORDS } from '../zemberek/accepted';
+import { ACCEPTED_FORMS, ACCEPTED_WORDS } from '../zemberek/accepted';
 import { checkAccepted } from './accepted';
 import { phraseTexts } from './phrases';
 import { formWord, headOfLemma, holds, type Claim } from '../zemberek/claim';
@@ -50,12 +50,18 @@ function checkWords(corpus: Corpus, items: readonly PlacedItem[], morphology: Mo
   ];
   const names = new Set(corpus.names.map((name) => name.toLocaleLowerCase(TR)));
   const analyses = morphology.analyse(texts.flatMap((entry) => wordsOf(entry.text)));
+  const accepted = new Set(ACCEPTED_FORMS.map((entry) => entry.form));
   const reported = new Set<string>();
   for (const { file, id, text } of texts) {
     for (const word of wordsOf(text)) {
-      if ((analyses.get(word)?.length ?? 0) > 0 || names.has(word.toLocaleLowerCase(TR)) || reported.has(`${id} ${word}`)) continue;
+      const lower = word.toLocaleLowerCase(TR);
+      const isRead = (analyses.get(word)?.length ?? 0) > 0;
+      const isAccepted = accepted.has(lower);
+      // An accepted form is an error once Zemberek reads it, any other word while it does not.
+      if (isRead !== isAccepted || names.has(lower) || reported.has(`${id} ${word}`)) continue;
       reported.add(`${id} ${word}`);
-      collector('zemberek', file, into)(id, `Zemberek cannot read "${word}" in: ${text}`);
+      const message = isRead ? `Zemberek reads "${word}" now, take it off scripts/content/zemberek/accepted.ts` : `Zemberek cannot read "${word}" in: ${text}`;
+      collector('zemberek', file, into)(id, message);
     }
   }
 }
