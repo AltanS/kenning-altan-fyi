@@ -63,7 +63,6 @@ export const SERVER_SCREENS: readonly string[] = [
   '/rooms/:id',
   '/entry/:headwordId',
   '/history',
-  '/settings',
   '/welcome',
 ];
 

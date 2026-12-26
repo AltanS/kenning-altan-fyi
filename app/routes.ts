@@ -190,6 +190,7 @@ export default [
     route('/saved', 'routes/saved.tsx'),
     route('/notes', 'routes/notes.tsx'),
     route('/notes/:id', 'routes/notes.$id.tsx'),
+    route('/settings', 'routes/settings.tsx'),
     route('/check', 'routes/check.tsx'),
     // Where the service worker sends a server page that it could not reach.
     route('/offline', 'routes/offline.tsx'),
@@ -255,7 +256,6 @@ export default [
         route('/rooms', 'routes/rooms.tsx'),
         route('/rooms/:id', 'routes/rooms.$id.tsx'),
         route('/history', 'routes/history.tsx'),
-        route('/settings', 'routes/settings.tsx'),
       ]),
     ]),
 
