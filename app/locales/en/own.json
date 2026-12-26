@@ -127,5 +127,21 @@
   "pasteBad": "This is not the whole answer. Copy it from the first { to the last }.",
   "pastePoor": "One part has too few good exercises. Ask the chat to write the course again, then paste it once more.",
   "againAction": "Write again",
-  "notHere": "Not in this course: {{text}}"
+  "notHere": "Not in this course: {{text}}",
+  "writtenBy": "Written by {{model}} on {{day}}.",
+  "writtenByChat": "Written in a chat on {{day}}.",
+  "solvedBy": "{{model}} solved {{solved}} of {{total}} exercises without seeing the answers.",
+  "noSecondModel": "No second model has checked it.",
+  "readByNobody": "No fluent person has read this.",
+  "readBy": "{{name}} speaks {{language}} well and has read all of it.",
+  "courseBy": "A course by {{name}}.",
+  "writtenByFile": "The file says it was written by {{model}} on {{day}}.",
+  "writtenByChatFile": "The file says it was written in a chat on {{day}}.",
+  "checkedByCode": "Code has checked the forms.",
+  "checkedWrong": "The wrong answers were checked too.",
+  "keptAgainst_one": "In {{count}} exercise the writer kept its answer, although the second model answered otherwise.",
+  "keptAgainst_other": "In {{count}} exercises the writer kept its answer, although the second model answered otherwise.",
+  "rough": "Has rough words.",
+  "tags": "Search words",
+  "notHereTitle": "Not in this course"
 }

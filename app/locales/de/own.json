@@ -127,5 +127,21 @@
   "pasteBad": "Das ist nicht die ganze Antwort. Kopiere alles von der ersten { bis zur letzten }.",
   "pastePoor": "Ein Teil hat zu wenige gute Übungen. Bitte den Chat, den Kurs neu zu schreiben, und füge ihn noch mal ein.",
   "againAction": "Neu schreiben",
-  "notHere": "Nicht in diesem Kurs: {{text}}"
+  "notHere": "Nicht in diesem Kurs: {{text}}",
+  "writtenBy": "Geschrieben von {{model}} am {{day}}.",
+  "writtenByChat": "In einem Chat geschrieben am {{day}}.",
+  "solvedBy": "{{model}} hat {{solved}} von {{total}} Übungen gelöst, ohne die Antworten zu sehen.",
+  "noSecondModel": "Kein zweites Modell hat ihn geprüft.",
+  "readByNobody": "Noch niemand, der die Sprache fließend spricht, hat das gelesen.",
+  "readBy": "{{name}} spricht gut {{language}} und hat alles gelesen.",
+  "courseBy": "Ein Kurs von {{name}}.",
+  "writtenByFile": "Laut Datei von {{model}} am {{day}} erstellt.",
+  "writtenByChatFile": "Laut Datei am {{day}} im Chat erstellt.",
+  "checkedByCode": "Die Formen wurden automatisch geprüft.",
+  "checkedWrong": "Auch falsche Antworten wurden geprüft.",
+  "keptAgainst_one": "Bei {{count}} Übung blieb die Lösung stehen, obwohl das zweite Modell anders antwortete.",
+  "keptAgainst_other": "Bei {{count}} Übungen blieb die Lösung stehen, obwohl das zweite Modell anders antwortete.",
+  "rough": "Enthält derbe Wörter.",
+  "tags": "Suchwörter",
+  "notHereTitle": "Nicht in diesem Kurs"
 }
