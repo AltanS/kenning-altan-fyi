@@ -149,6 +149,16 @@ describe('German verbs', () => {
     mögen: mag, magst, mag, mögen, mögt, mögen, gemocht
     haben: habe, hast, hat, haben, habt, haben, gehabt
     tun: tue, tust, tut, tun, tut, tun, getan
+    sein: bin, bist, ist, sind, seid, sind, gewesen
+    können: kann, kannst, kann, können, könnt, können, gekonnt
+    müssen: muss, musst, muss, müssen, müsst, müssen, gemusst
+    heißen: heiße, heißt, heißt, heißen, heißt, heißen, geheißen
+    bleiben: bleibe, bleibst, bleibt, bleiben, bleibt, bleiben, geblieben
+    liegen: liege, liegst, liegt, liegen, liegt, liegen, gelegen
+    sitzen: sitze, sitzt, sitzt, sitzen, sitzt, sitzen, gesessen
+    hängen: hänge, hängst, hängt, hängen, hängt, hängen, gehangen
+    gefallen: gefalle, gefällst, gefällt, gefallen, gefallt, gefallen, gefallen
+    bestehen: bestehe, bestehst, besteht, bestehen, besteht, bestehen, bestanden
     gewinnen: gewinne, gewinnst, gewinnt, gewinnen, gewinnt, gewinnen, gewonnen
     vergessen: vergesse, vergisst, vergisst, vergessen, vergesst, vergessen, vergessen
     verstehen: verstehe, verstehst, versteht, verstehen, versteht, verstehen, verstanden
@@ -158,6 +168,8 @@ describe('German verbs', () => {
     unterschreiben: unterschreibe, unterschreibst, unterschreibt, unterschreiben, unterschreibt, unterschreiben, unterschrieben
     aufstehen: stehe auf, stehst auf, steht auf, stehen auf, steht auf, stehen auf, aufgestanden
     anrufen: rufe an, rufst an, ruft an, rufen an, ruft an, rufen an, angerufen
+    abholen: hole ab, holst ab, holt ab, holen ab, holt ab, holen ab, abgeholt
+    mitkommen: komme mit, kommst mit, kommt mit, kommen mit, kommt mit, kommen mit, mitgekommen
     einladen: lade ein, lädst ein, lädt ein, laden ein, ladet ein, laden ein, eingeladen
     anfangen: fange an, fängst an, fängt an, fangen an, fangt an, fangen an, angefangen
     einkaufen: kaufe ein, kaufst ein, kauft ein, kaufen ein, kauft ein, kaufen ein, eingekauft
@@ -176,6 +188,8 @@ describe('German verbs', () => {
   it('names the helper and the separable part', () => {
     assert.equal(germanVerb('gehen').aux, 'sein');
     assert.equal(germanVerb('aufstehen').aux, 'sein');
+    assert.equal(germanVerb('bleiben').aux, 'sein');
+    assert.equal(germanVerb('sein').aux, 'sein');
     assert.equal(germanVerb('zu Fuß gehen').aux, 'sein');
     assert.equal(germanVerb('anrufen').aux, 'haben');
     assert.equal(germanVerb('anrufen').sep, 'an');
@@ -213,6 +227,10 @@ describe('Spanish verbs', () => {
     corregir: corrijo, corrige, corregimos, corregís, corrigen, corregí, corrigió, corrigieron, corregido, corrigiendo
     ir: voy, va, vamos, vais, van, fui, fue, fueron, ido, yendo
     hacer: hago, hace, hacemos, hacéis, hacen, hice, hizo, hicieron, hecho, haciendo
+    ser: soy, es, somos, sois, son, fui, fue, fueron, sido, siendo
+    estar: estoy, está, estamos, estáis, están, estuve, estuvo, estuvieron, estado, estando
+    poder: puedo, puede, podemos, podéis, pueden, pude, pudo, pudieron, podido, pudiendo
+    tener que: tengo que, tiene que, tenemos que, tenéis que, tienen que, tuve que, tuvo que, tuvieron que, tenido que, teniendo que
     tener: tengo, tiene, tenemos, tenéis, tienen, tuve, tuvo, tuvieron, tenido, teniendo
     venir: vengo, viene, venimos, venís, vienen, vine, vino, vinieron, venido, viniendo
     querer: quiero, quiere, queremos, queréis, quieren, quise, quiso, quisieron, querido, queriendo
@@ -298,6 +316,7 @@ describe('English', () => {
     see: sees, seeing, saw, seen
     go: goes, going, went, gone
     do: does, doing, did, done
+    make: makes, making, made, made
     have a shower: has a shower, having a shower, had a shower, had a shower
     buy: buys, buying, bought, bought
     write: writes, writing, wrote, written

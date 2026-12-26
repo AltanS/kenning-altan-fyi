@@ -1,0 +1,3 @@
+[perfect]
+ex: The weather is *perfect* today. | Das Wetter ist heute *perfekt*. | Hoy el tiempo es *perfecto*. | Hava bugün *mükemmel*.
+tr: also kusursuz; near harika

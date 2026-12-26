@@ -1,0 +1,5 @@
+[doorbell]
+ex: The *doorbell* is broken. | Die *Klingel* ist kaputt. | El *timbre* está roto. | *Zil* bozuk.
+en: also bell
+de: also Türklingel; pl Klingeln
+tr: also kapı zili

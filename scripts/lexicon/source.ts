@@ -94,6 +94,8 @@ export interface WordNotes {
   also: string[];
   near: string[];
   var: string[];
+  /** "as verb": a verb in this language, in a concept that is no verb in all four (can, must, be called). */
+  isVerb: boolean;
   /** Slot id to a form written by hand. "-" takes a slot away. */
   slots: Record<string, string>;
 }
@@ -107,13 +109,18 @@ export interface Entry {
 }
 
 function parseNotes(line: string): WordNotes {
-  const notes: WordNotes = { also: [], near: [], var: [], slots: {} };
+  const notes: WordNotes = { also: [], near: [], var: [], isVerb: false, slots: {} };
   for (const part of line.split(';').map((piece) => piece.trim())) {
     const at = part.indexOf(' ');
     const key = at === -1 ? part : part.slice(0, at);
     const value = at === -1 ? '' : part.slice(at + 1).trim();
     if (key === '') continue;
     if (value === '') throw new Error('Nothing after "' + key + '" in: ' + line);
+    if (key === 'as') {
+      if (value !== 'verb') throw new Error('Only "as verb" is known, not: ' + part);
+      notes.isVerb = true;
+      continue;
+    }
     if (key === 'also' || key === 'near' || key === 'var') notes[key].push(...value.split(',').map((word) => word.trim()));
     else notes.slots[key] = value;
   }

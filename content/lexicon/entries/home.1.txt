@@ -28,13 +28,13 @@ es: also cuarto de baño
 [bedroom]
 ex: There is no television in the *bedroom*. | Im *Schlafzimmer* gibt es keinen Fernseher. | En el *dormitorio* no hay televisión. | *Yatak odasında* televizyon yok.
 de: pl Schlafzimmer
-es: also habitación
+es: also habitación, recámara
 
 [living-room]
 ex: The children play in the *living room*. | Die Kinder spielen im *Wohnzimmer*. | Los niños juegan en el *salón*. | Çocuklar *oturma odasında* oynuyor.
 en: also sitting room, lounge
 de: pl Wohnzimmer
-es: also sala de estar, sala
+es: also sala de estar, sala, living
 tr: also salon
 
 [door]
@@ -80,10 +80,10 @@ tr: near tuş
 
 [toilet]
 ex: Excuse me, where is the *toilet*? | Entschuldigung, wo ist die *Toilette*? | Perdón, ¿dónde está el *servicio*? | Affedersiniz, *tuvalet* nerede?
-en: also loo, bathroom
+en: also loo, bathroom, restroom, WC
 de: also Klo, WC; pl Toiletten
-es: also baño, aseo, váter, inodoro
-tr: also lavabo
+es: also baño, aseo, váter, inodoro, lavabo
+tr: also lavabo, WC
 
 [shower]
 ex: The flat has a *shower*. | Die Wohnung hat eine *Dusche*. | El piso tiene *ducha*. | Dairede *duş* var.
@@ -94,13 +94,6 @@ ex: The dog is in the *garden*. | Der Hund ist im *Garten*. | El perro está en 
 en: also yard
 de: pl Gärten
 
-[floor.ground]
-ex: Your book is on the *floor*. | Dein Buch liegt auf dem *Boden*. | Tu libro está en el *suelo*. | Kitabın *yerde*.
-en: near ground
-de: also Fußboden; pl Böden; near Stock
-es: also piso; near planta
-tr: also zemin; near kat
-
 [wall]
 ex: The *walls* are white. | Die *Wände* sind weiß. | Las *paredes* son blancas. | *Duvarlar* beyaz.
 de: near Mauer; pl Wände
@@ -110,13 +103,8 @@ es: near muro
 ex: The cups are in the *cupboard*. | Die Tassen sind im *Schrank*. | Las tazas están en el *armario*. | Fincanlar *dolapta*.
 en: also wardrobe, closet
 de: pl Schränke
+es: also ropero, clóset
 tr: near buzdolabı
-
-[sofa]
-ex: The cat sleeps on the *sofa*. | Die Katze schläft auf dem *Sofa*. | El gato duerme en el *sofá*. | Kedi *kanepede* uyuyor.
-en: also couch
-de: also Couch; pl Sofas
-tr: also koltuk, divan
 
 [at-home]
 ex: I'm not *at home* today. | Ich bin heute nicht *zu Hause*. | Hoy no estoy *en casa*. | Bugün *evde* değilim.
@@ -129,14 +117,14 @@ tr: near eve
 ex: This *picture* is very beautiful. | Dieses *Bild* ist sehr schön. | Este *cuadro* es muy bonito. | Bu *resim* çok güzel.
 en: near photo
 de: pl Bilder; near Foto
-es: also imagen; near foto
+es: near imagen, foto
 tr: also tablo; near fotoğraf
 
 [fridge]
 ex: There is no milk in the *fridge*. | Im *Kühlschrank* ist keine Milch. | No hay leche en la *nevera*. | *Buzdolabında* süt yok.
 en: also refrigerator
 de: pl Kühlschränke
-es: also frigorífico, refrigerador
+es: also frigorífico, refrigerador, heladera
 tr: near dolap
 
 [glass.drink]
@@ -168,8 +156,8 @@ ex: There is no *spoon* on the table. | Auf dem Tisch ist kein *Löffel*. | No h
 de: pl Löffel
 
 [clean.verb]
-ex: On Saturday we *clean* the flat. | Am Samstag *putzen* wir die Wohnung. | El sábado *limpiamos* el piso. | Cumartesi günü daireyi *temizliyoruz*.
-de: also sauber machen, reinigen; near waschen
+ex: On Saturday we *clean* the house. | Am Samstag *putzen* wir das Haus. | El sábado *limpiamos* la casa. | Cumartesi günü evi *temizliyoruz*.
+de: also sauber machen, saubermachen, reinigen; near waschen
 es: near lavar
 tr: near yıkamak
 
@@ -193,10 +181,10 @@ tr: also kapamak; near kilitlemek
 ex: I *sleep* eight hours. | Ich *schlafe* acht Stunden. | *Duermo* ocho horas. | Sekiz saat *uyuyorum*.
 
 [phone]
-ex: Your *phone* is on the sofa. | Dein *Telefon* liegt auf dem Sofa. | Tu *teléfono* está en el sofá. | *Telefonun* kanepede.
-en: also telephone, mobile
+ex: Your *phone* is on the table. | Dein *Telefon* ist auf dem Tisch. | Tu *teléfono* está en la mesa. | *Telefonun* masada.
+en: also telephone, mobile, mobile phone, cell phone
 de: also Handy; pl Telefone
-es: also móvil
+es: also móvil, celular, teléfono móvil
 tr: also cep telefonu
 
 [television]
@@ -212,3 +200,9 @@ ex: The kitchen is *clean* now. | Die Küche ist jetzt *sauber*. | La cocina ya 
 ex: My shoes are *dirty*. | Meine Schuhe sind *schmutzig*. | Mis zapatos están *sucios*. | Ayakkabılarım *kirli*.
 de: also dreckig
 tr: also pis
+
+[put]
+ex: She *puts* the book on the table. | Sie *legt* das Buch auf den Tisch. | *Pone* el libro en la mesa. | Kitabı masaya *koyuyor*.
+de: also hinlegen; near stellen
+es: near dejar
+tr: near bırakmak

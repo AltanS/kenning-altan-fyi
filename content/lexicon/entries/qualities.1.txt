@@ -1,3 +1,29 @@
+[very]
+ex: Your sister is *very* kind. | Deine Schwester ist *sehr* nett. | Tu hermana es *muy* amable. | Kız kardeşin *çok* nazik.
+de: near viel
+es: near mucho
+
+[nothing]
+ex: There is *nothing* in the bag. | In der Tasche ist *nichts*. | No hay *nada* en el bolso. | Çantada *hiçbir şey* yok.
+en: near anything
+de: near nicht
+tr: near hiç
+
+[something]
+ex: I want to ask you *something*. | Ich will dich *etwas* fragen. | Quiero preguntarte *algo*. | Sana *bir şey* sormak istiyorum.
+en: near anything
+de: also irgendetwas
+
+[maybe]
+ex: *Maybe* the shop is open. | *Vielleicht* ist das Geschäft offen. | *Quizás* la tienda está abierta. | *Belki* dükkân açıktır.
+en: also perhaps
+es: also quizá, tal vez, a lo mejor
+
+[there-is]
+ex: *There is* a hotel in this street. | *Es gibt* ein Hotel in dieser Straße. | *Hay* un hotel en esta calle. | Bu sokakta bir otel *var*.
+en: also there are; pl there are
+de: near da ist; var gibt es
+
 [big]
 ex: This garden is very *big*. | Dieser Garten ist sehr *groß*. | Este jardín es muy *grande*. | Bu bahçe çok *büyük*.
 en: also large
@@ -23,9 +49,6 @@ de: also hübsch
 es: also bello, hermoso, lindo, precioso
 tr: near hoş
 
-[ugly]
-ex: This picture is *ugly*. | Dieses Bild ist *hässlich*. | Este cuadro es *feo*. | Bu resim *çirkin*.
-
 [long]
 ex: This street is very *long*. | Diese Straße ist sehr *lang*. | Esta calle es muy *larga*. | Bu sokak çok *uzun*.
 
@@ -42,7 +65,7 @@ tr: near uzun
 ex: His new car is very *fast*. | Sein neues Auto ist sehr *schnell*. | Su coche nuevo es muy *rápido*. | Yeni arabası çok *hızlı*.
 en: also quick
 es: also veloz
-tr: also çabuk
+tr: near çabuk
 
 [slow]
 ex: The old bus is *slow*. | Der alte Bus ist *langsam*. | El autobús viejo es *lento*. | Eski otobüs *yavaş*.
@@ -50,7 +73,7 @@ ex: The old bus is *slow*. | Der alte Bus ist *langsam*. | El autobús viejo es 
 [happy]
 ex: My mother is very *happy* today. | Meine Mutter ist heute sehr *glücklich*. | Mi madre está muy *feliz* hoy. | Annem bugün çok *mutlu*.
 de: also froh; near fröhlich
-es: also contento
+es: also contento; near alegre
 
 [sad]
 ex: Why is she so *sad*? | Warum ist sie so *traurig*? | ¿Por qué está tan *triste*? | Neden bu kadar *üzgün*?
@@ -145,18 +168,14 @@ tr: also kuvvetli
 [heavy]
 ex: This table is very *heavy*. | Dieser Tisch ist sehr *schwer*. | Esta mesa es muy *pesada*. | Bu masa çok *ağır*.
 
-[light.weight]
-ex: My new computer is very *light*. | Mein neuer Computer ist sehr *leicht*. | Mi ordenador nuevo es muy *ligero*. | Yeni bilgisayarım çok *hafif*.
-es: also liviano
-
 [quiet]
-ex: At night the street is *quiet*. | In der Nacht ist die Straße *ruhig*. | Por la noche la calle está *tranquila*. | Sokak gece *sessiz*.
+ex: At night the street is *quiet*. | In der Nacht ist die Straße *ruhig*. | Por la noche la calle está *silenciosa*. | Sokak gece *sessiz*.
 de: also leise, still
-es: also silencioso
+es: also tranquilo, callado
 tr: also sakin
 
 [really]
-ex: Is that *really* your dog? | Ist das *wirklich* dein Hund? | ¿Es *de verdad* tu perro? | Bu *gerçekten* senin köpeğin mi?
+ex: Is that *really* your dog? | Ist das *wirklich* dein Hund? | ¿*De verdad* es tu perro? | Bu *gerçekten* senin köpeğin mi?
 en: also truly
 de: also echt
 es: also realmente, en serio
@@ -182,4 +201,10 @@ es: near bueno
 tr: near güzel
 
 [cry]
-ex: The baby *cries* at night. | Das Baby *weint* in der Nacht. | El bebé *llora* por la noche. | Bebek gece *ağlıyor*.
+ex: Why are you *crying*? | Warum *weinst* du? | ¿Por qué *lloras*? | Neden *ağlıyorsun*?
+
+[other]
+ex: I'd like the *other* bag. | Ich möchte die *andere* Tasche. | Quiero el *otro* bolso. | *Diğer* çantayı istiyorum.
+en: near another, different
+de: also andere, anderes, anderen; near verschieden
+tr: also öbür, öteki, başka

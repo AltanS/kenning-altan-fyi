@@ -1,0 +1,228 @@
+[heart]
+ex: He has a good *heart*. | Er hat ein gutes *Herz*. | Tiene buen *corazón*. | İyi bir *kalbi* var.
+de: pl Herzen
+tr: also yürek
+
+[knee]
+ex: My right *knee* hurts. | Mein rechtes *Knie* tut weh. | Me duele la *rodilla* derecha. | Sağ *dizim* ağrıyor.
+de: pl Knie
+
+[neck]
+ex: The horse has a long *neck*. | Das Pferd hat einen langen *Hals*. | El caballo tiene el *cuello* largo. | Atın uzun bir *boynu* var.
+de: also Nacken; pl Hälse
+
+[throat]
+ex: My *throat* is dry. | Mein *Hals* ist trocken. | Tengo la *garganta* seca. | *Boğazım* kuru.
+de: also Rachen; pl Hälse
+
+[shoulder]
+ex: My left *shoulder* hurts. | Meine linke *Schulter* tut weh. | Me duele el *hombro* izquierdo. | Sol *omzum* ağrıyor.
+de: pl Schultern
+
+[tongue]
+ex: The dog has a long *tongue*. | Der Hund hat eine lange *Zunge*. | El perro tiene la *lengua* larga. | Köpeğin uzun bir *dili* var.
+de: pl Zungen
+
+[skin]
+ex: Her *skin* is very soft. | Ihre *Haut* ist sehr weich. | Su *piel* es muy suave. | *Cildi* çok yumuşak.
+de: pl Häute
+tr: also deri, ten
+
+[blood]
+ex: There is *blood* on the floor. | Auf dem Boden ist *Blut*. | Hay *sangre* en el suelo. | Yerde *kan* var.
+en: pl -
+de: pl -
+
+[bone]
+ex: The dog is eating a *bone*. | Der Hund frisst einen *Knochen*. | El perro come un *hueso*. | Köpek bir *kemik* yiyor.
+de: pl Knochen
+
+[chest]
+ex: My *chest* hurts when I cough. | Meine *Brust* tut weh, wenn ich huste. | Me duele el *pecho* cuando toso. | Öksürünce *göğsüm* ağrıyor.
+de: near Busen; pl Brüste
+
+[beard]
+ex: My uncle has a long *beard*. | Mein Onkel hat einen langen *Bart*. | Mi tío tiene una *barba* larga. | Amcamın uzun bir *sakalı* var.
+de: pl Bärte
+
+[cold.illness]
+ex: The *cold* lasts a week. | Die *Erkältung* dauert eine Woche. | El *resfriado* dura una semana. | *Nezle* bir hafta sürüyor.
+de: also Schnupfen; pl Erkältungen
+es: also catarro, constipado, resfrío
+tr: also soğuk algınlığı
+
+[cough.verb]
+ex: The child is *coughing* a lot. | Das Kind *hustet* viel. | El niño *tose* mucho. | Çocuk çok *öksürüyor*.
+
+[flu]
+ex: The whole family has the *flu*. | Die ganze Familie hat *Grippe*. | Toda la familia tiene *gripe*. | Bütün aile *grip* oldu.
+en: also influenza; pl -
+de: pl -
+es: also gripa
+
+[tablet.pill]
+ex: Take one *tablet* in the evening. | Nehmen Sie am Abend eine *Tablette*. | Tome una *pastilla* por la noche. | Akşam bir *hap* alın.
+en: also pill
+de: also Pille; pl Tabletten
+es: also píldora, comprimido
+tr: also tablet
+
+[injured]
+ex: The driver is *injured*. | Der Fahrer ist *verletzt*. | El conductor está *herido*. | Şoför *yaralı*.
+en: also hurt, wounded
+es: also lesionado
+
+[accident]
+ex: There is an *accident* in our street. | In unserer Straße ist ein *Unfall*. | Hay un *accidente* en nuestra calle. | Sokağımızda bir *kaza* var.
+de: pl Unfälle
+
+[ambulance]
+ex: We need an *ambulance*. | Wir brauchen einen *Krankenwagen*. | Necesitamos una *ambulancia*. | *Ambulansa* ihtiyacımız var.
+de: also Rettungswagen; pl Krankenwagen
+tr: also cankurtaran
+
+[dentist]
+ex: I'm afraid of the *dentist*. | Ich habe Angst vor dem *Zahnarzt*. | Tengo miedo al *dentista*. | *Diş hekiminden* korkuyorum.
+de: also Zahnärztin; pl Zahnärzte
+tr: also dişçi, diş doktoru
+
+[nurse]
+ex: The *nurse* is coming immediately. | Der *Krankenpfleger* kommt sofort. | El *enfermero* viene enseguida. | *Hemşire* hemen geliyor.
+de: also Krankenschwester, Krankenpflegerin, Pfleger, Pflegerin; pl Krankenpfleger
+es: also enfermera
+tr: also hasta bakıcı
+
+[patient.person]
+ex: The *patient* is sleeping now. | Der *Patient* schläft jetzt. | El *paciente* duerme ahora. | *Hasta* şimdi uyuyor.
+de: also Patientin; pl Patienten; acc.sg Patienten
+es: also enfermo
+
+[stomach-ache]
+ex: Our daughter has a *stomach ache*. | Unsere Tochter hat *Bauchschmerzen*. | Nuestra hija tiene *dolor de estómago*. | Kızımızın *karın ağrısı* var.
+en: also tummy ache
+de: also Bauchweh, Magenschmerzen
+es: also dolor de barriga, dolor de tripa
+tr: also mide ağrısı
+
+[toothbrush]
+ex: My *toothbrush* is green. | Meine *Zahnbürste* ist grün. | Mi *cepillo de dientes* es verde. | *Diş fırçam* yeşil.
+de: pl Zahnbürsten
+
+[toothpaste]
+ex: We need *toothpaste*. | Wir brauchen *Zahnpasta*. | Necesitamos *pasta de dientes*. | *Diş macununa* ihtiyacımız var.
+en: pl -
+de: also Zahncreme; pl Zahnpasten
+es: also dentífrico, crema dental
+
+[brush-teeth]
+ex: You're *brushing your teeth*, very good. | Du *putzt dir die Zähne*, sehr gut. | *Te lavas los dientes*, muy bien. | *Dişlerini fırçalıyorsun*, çok iyi.
+en: also clean your teeth
+de: also Zähne putzen
+es: also cepillarse los dientes
+tr: also diş fırçalamak
+
+[shampoo]
+ex: This *shampoo* smells good. | Dieses *Shampoo* riecht gut. | Este *champú* huele bien. | Bu *şampuan* güzel kokuyor.
+de: also Haarwaschmittel; pl Shampoos
+es: also shampoo
+
+[breathe]
+ex: The baby is *breathing* quietly. | Das Baby *atmet* ruhig. | El bebé *respira* tranquilo. | Bebek sakin sakin *nefes alıyor*.
+tr: also soluk almak
+
+[fall.verb]
+ex: The child *fell* yesterday. | Das Kind ist gestern *hingefallen*. | El niño *se cayó* ayer. | Çocuk dün *düştü*.
+en: also fall over, fall down
+de: also fallen, stürzen
+
+[lie-down]
+ex: I'm *lying down*, I'm tired. | Ich *lege mich hin*, ich bin müde. | *Me tumbo*, estoy cansado. | *Uzanıyorum*, yorgunum.
+en: near lie
+de: near liegen
+es: also echarse, acostarse, recostarse
+tr: also yatmak
+
+[stand]
+ex: The teacher is *standing* at the door. | Der Lehrer *steht* an der Tür. | El profesor *está de pie* en la puerta. | Öğretmen kapıda *ayakta duruyor*.
+en: near stand up
+de: near aufstehen
+es: also estar parado
+tr: near ayağa kalkmak
+
+[jump]
+ex: The cat *jumps* on the table. | Die Katze *springt* auf den Tisch. | El gato *salta* a la mesa. | Kedi masaya *atlıyor*.
+de: also hüpfen
+tr: also zıplamak, sıçramak
+
+[lift.raise]
+ex: She is *lifting* the heavy box. | Sie *hebt* die schwere Kiste. | *Levanta* la caja pesada. | Ağır kutuyu *kaldırıyor*.
+en: also raise
+de: also hochheben
+es: also alzar
+
+[push]
+ex: We have to *push* the car. | Wir müssen das Auto *schieben*. | Tenemos que *empujar* el coche. | Arabayı *itmek* zorundayız.
+de: also drücken
+
+[pull]
+ex: The child is *pulling* the suitcase. | Das Kind *zieht* den Koffer. | El niño *tira* de la maleta. | Çocuk bavulu *çekiyor*.
+es: also jalar, halar
+
+[touch]
+ex: The child *touches* everything. | Das Kind *berührt* alles. | El niño lo *toca* todo. | Çocuk her şeye *dokunuyor*.
+de: also anfassen
+tr: also ellemek
+
+[smell.verb]
+ex: She *smells* the flower. | Sie *riecht* an der Blume. | *Huele* la flor. | Çiçeği *kokluyor*.
+tr: also koku almak; near kokmak
+
+[fat]
+ex: Our cat is too *fat*. | Unsere Katze ist zu *dick*. | Nuestro gato está demasiado *gordo*. | Kedimiz çok *şişman*.
+en: also overweight
+de: also fett, übergewichtig
+tr: also kilolu
+
+[thin]
+ex: My brother is very *thin*. | Mein Bruder ist sehr *dünn*. | Mi hermano está muy *delgado*. | Erkek kardeşim çok *zayıf*.
+en: also slim, skinny
+de: also schlank
+es: also flaco
+tr: also ince
+
+[dream.verb]
+ex: The dog is sleeping and *dreaming*. | Der Hund schläft und *träumt*. | El perro duerme y *sueña*. | Köpek uyuyor ve *rüya görüyor*.
+tr: also düş görmek
+
+[dream.noun]
+ex: I had a beautiful *dream*. | Ich hatte einen schönen *Traum*. | Tuve un *sueño* bonito. | Güzel bir *rüya* gördüm.
+de: pl Träume
+tr: also düş
+
+[sleep.noun]
+ex: *Sleep* is good for children. | *Schlaf* ist gut für Kinder. | El *sueño* es bueno para los niños. | *Uyku* çocuklar için iyidir.
+en: pl -
+de: pl -
+es: pl -
+
+[i-am-cold]
+ex: *I'm cold*, the window is open. | *Mir ist kalt*, das Fenster ist offen. | *Tengo frío*, la ventana está abierta. | *Üşüyorum*, pencere açık.
+en: also I am cold
+de: also ich friere
+
+[allergy]
+ex: She has an *allergy* to milk. | Sie hat eine *Allergie* gegen Milch. | Tiene *alergia* a la leche. | Süte *alerjisi* var.
+de: pl Allergien
+
+[careful]
+ex: *Be careful*, the plate is hot. | *Vorsicht*, der Teller ist heiß. | *Cuidado*, el plato está caliente. | *Dikkat*, tabak sıcak.
+en: also careful, watch out
+de: also pass auf, Achtung, sei vorsichtig
+es: also ten cuidado
+tr: also dikkat et, dikkatli ol
+
+[plaster]
+ex: Do you have a *plaster*? | Hast du ein *Pflaster*? | ¿Tienes una *tirita*? | *Yara bandın* var mı?
+en: also Band-Aid
+de: pl Pflaster
+es: also curita

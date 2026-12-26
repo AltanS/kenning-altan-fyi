@@ -1,0 +1,177 @@
+[jacket]
+ex: This *jacket* is too small. | Diese *Jacke* ist zu klein. | Esta *chaqueta* es demasiado pequeña. | Bu *ceket* çok küçük.
+de: pl Jacken
+es: also cazadora, chamarra, campera
+tr: also mont
+
+[coat]
+ex: Her *coat* is black. | Ihr *Mantel* ist schwarz. | Su *abrigo* es negro. | *Paltosu* siyah.
+de: pl Mäntel
+es: also tapado
+tr: also kaban, manto
+
+[t-shirt]
+ex: I'd like two white *T-shirts*. | Ich möchte zwei weiße *T-Shirts*. | Quiero dos *camisetas* blancas. | İki beyaz *tişört* istiyorum.
+de: also Shirt; pl T-Shirts
+es: also playera, remera, polera
+
+[skirt]
+ex: This *skirt* is too short. | Dieser *Rock* ist zu kurz. | Esta *falda* es demasiado corta. | Bu *etek* çok kısa.
+de: pl Röcke
+es: also pollera
+
+[jumper]
+ex: The blue *jumper* is cheaper. | Der blaue *Pullover* ist billiger. | El *jersey* azul es más barato. | Mavi *kazak* daha ucuz.
+en: also sweater, pullover
+de: also Pulli; pl Pullover
+es: also suéter, pulóver
+tr: also süveter
+
+[sock]
+ex: There is a *sock* under the bed. | Unter dem Bett liegt eine *Socke*. | Hay un *calcetín* debajo de la cama. | Yatağın altında bir *çorap* var.
+de: also Strumpf; pl Socken
+es: also media
+
+[hat]
+ex: This *hat* is too big. | Dieser *Hut* ist zu groß. | Este *sombrero* es demasiado grande. | Bu *şapka* çok büyük.
+en: near cap
+de: near Mütze; pl Hüte
+es: near gorra, gorro
+tr: near bere
+
+[size.clothes]
+ex: This is not my *size*. | Das ist nicht meine *Größe*. | Esta no es mi *talla*. | Bu benim *bedenim* değil.
+de: also Kleidergröße; pl Größen
+es: also talle
+tr: near numara
+
+[try-on]
+ex: She wants to *try on* the dress. | Sie will das Kleid *anprobieren*. | Quiere *probarse* el vestido. | Elbiseyi *denemek* istiyor.
+en: near try
+de: near probieren
+
+[put-on]
+ex: He wants to *put on* a jacket. | Er will eine Jacke *anziehen*. | Quiere *ponerse* una chaqueta. | Bir ceket *giymek* istiyor.
+en: near wear
+
+[take-off.clothes]
+ex: She wants to *take off* her shoes. | Sie will die Schuhe *ausziehen*. | Quiere *quitarse* los zapatos. | Ayakkabılarını *çıkarmak* istiyor.
+es: also sacarse
+
+[card.payment]
+ex: My *card* doesn't work. | Meine *Karte* funktioniert nicht. | Mi *tarjeta* no funciona. | *Kartım* çalışmıyor.
+en: also credit card, bank card, debit card
+de: also Kreditkarte, Bankkarte; pl Karten
+es: also tarjeta de crédito
+tr: also kredi kartı, banka kartı
+
+[cash]
+ex: Do you have any *cash*? | Hast du *Bargeld*? | ¿Tienes *efectivo*? | *Nakit* paran var mı?
+en: pl -
+de: near bar; pl -
+es: also dinero en efectivo; pl -
+tr: also nakit para; pl -
+
+[change.money]
+ex: The *change* is wrong. | Das *Wechselgeld* stimmt nicht. | El *cambio* no está bien. | *Para üstü* yanlış.
+en: pl -
+de: also Rückgeld; pl -
+es: also vuelta, vuelto
+tr: near bozuk para
+
+[wallet]
+ex: My *wallet* is in the bag. | Mein *Portemonnaie* ist in der Tasche. | Mi *cartera* está en el bolso. | *Cüzdanım* çantada.
+en: also purse
+de: also Geldbeutel, Geldbörse, Brieftasche; var Portmonee; pl Portemonnaies
+es: also billetera, monedero
+
+[receipt]
+ex: Do you need the *receipt*? | Brauchen Sie den *Kassenbon*? | ¿Necesita el *recibo*? | *Fişe* ihtiyacınız var mı?
+de: also Bon, Kassenzettel, Quittung; pl Kassenbons
+es: also tique, ticket, tíquet
+tr: also makbuz
+
+[till]
+ex: Please pay at the *till*. | Bitte zahlen Sie an der *Kasse*. | Pague en la *caja*, por favor. | Lütfen *kasada* ödeyin.
+en: also checkout, cash desk, cash register
+de: pl Kassen
+
+[customer]
+ex: The *customer* is still waiting. | Der *Kunde* wartet noch. | El *cliente* todavía espera. | *Müşteri* hâlâ bekliyor.
+en: also client
+de: also Kundin; pl Kunden; acc.sg Kunden
+es: also clienta
+
+[shop-assistant]
+ex: The *shop assistant* is very friendly. | Der *Verkäufer* ist sehr freundlich. | El *dependiente* es muy amable. | *Satıcı* çok nazik.
+en: also sales assistant, salesperson, sales clerk
+de: also Verkäuferin; pl Verkäufer
+es: also dependienta, vendedor, vendedora
+tr: also tezgâhtar
+
+[market]
+ex: I buy vegetables at the *market*. | Ich kaufe Gemüse auf dem *Markt*. | Compro la verdura en el *mercado*. | Sebzeyi *pazardan* alıyorum.
+de: also Wochenmarkt; pl Märkte
+es: also mercadillo
+tr: near çarşı
+
+[bakery]
+ex: The *bakery* opens at six. | Die *Bäckerei* öffnet um sechs. | La *panadería* abre a las seis. | *Fırın* saat altıda açılıyor.
+en: also baker's
+de: also Bäcker; pl Bäckereien
+tr: near pastane
+
+[discount]
+ex: Is there a *discount* today? | Gibt es heute *Rabatt*? | ¿Hay *descuento* hoy? | Bugün *indirim* var mı?
+de: also Ermäßigung; pl Rabatte
+es: also rebaja
+tr: also iskonto
+
+[kilo]
+ex: Two *kilos* of tomatoes, please. | Zwei *Kilo* Tomaten, bitte. | Dos *kilos* de tomates, por favor. | İki *kilo* domates, lütfen.
+en: also kilogram
+de: also Kilogramm; pl Kilos
+es: also kilogramo
+tr: also kilogram
+
+[bring]
+ex: I'm *bringing* you a coffee. | Ich *bringe* dir einen Kaffee. | Te *traigo* un café. | Sana bir kahve *getiriyorum*.
+en: near take
+de: also mitbringen
+es: near llevar
+tr: near götürmek
+
+[free.cost]
+ex: The water is *free*. | Das Wasser ist *kostenlos*. | El agua es *gratis*. | Su *bedava*.
+en: also free of charge
+de: also gratis, umsonst
+es: also gratuito
+tr: also ücretsiz
+
+[choose]
+ex: She *chooses* the red dress. | Sie *wählt* das rote Kleid. | *Elige* el vestido rojo. | Kırmızı elbiseyi *seçiyor*.
+en: also pick
+de: also aussuchen, auswählen
+es: also escoger
+
+[exchange.goods]
+ex: I'd like to *exchange* this shirt. | Ich möchte dieses Hemd *umtauschen*. | Quiero *cambiar* esta camisa. | Bu gömleği *değiştirmek* istiyorum.
+en: also change, swap
+de: near tauschen, zurückgeben
+es: near devolver
+tr: near iade etmek
+
+[spend.money]
+ex: I don't want to *spend* much money. | Ich will nicht viel Geld *ausgeben*. | No quiero *gastar* mucho dinero. | Çok para *harcamak* istemiyorum.
+
+[save.money]
+ex: We are *saving* for a new car. | Wir *sparen* für ein neues Auto. | *Ahorramos* para un coche nuevo. | Yeni bir araba için *para biriktiriyoruz*.
+en: also save up
+tr: also tasarruf etmek
+
+[wear]
+ex: She often *wears* trousers. | Sie *trägt* oft Hosen. | *Lleva* pantalones a menudo. | Sık sık pantolon *giyiyor*.
+en: also have on
+de: also anhaben
+es: also llevar puesto, usar
+tr: near takmak

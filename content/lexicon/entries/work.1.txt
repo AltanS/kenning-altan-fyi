@@ -1,3 +1,20 @@
+[speak]
+ex: My mother *speaks* three languages. | Meine Mutter *spricht* drei Sprachen. | Mi madre *habla* tres idiomas. | Annem üç dil *konuşuyor*.
+en: also talk; near say
+de: also reden; near sagen
+es: near decir
+tr: near söylemek
+
+[understand]
+ex: I *understand* the question. | Ich *verstehe* die Frage. | *Entiendo* la pregunta. | Soruyu *anlıyorum*.
+es: also comprender
+
+[do]
+ex: I *do* my homework in the evening. | Ich *mache* am Abend meine Hausaufgaben. | *Hago* los deberes por la noche. | Ödevimi akşam *yapıyorum*.
+en: near make
+de: also tun
+tr: near etmek
+
 [work.noun]
 ex: My *work* is interesting. | Meine *Arbeit* ist interessant. | Mi *trabajo* es interesante. | *İşim* ilginç.
 en: also job; pl -
@@ -6,6 +23,7 @@ es: also empleo
 
 [work.verb]
 ex: My sister *works* in a bank. | Meine Schwester *arbeitet* in einer Bank. | Mi hermana *trabaja* en un banco. | Kız kardeşim bir bankada *çalışıyor*.
+en: neg.she doesn't work
 
 [school]
 ex: The *school* is next to the park. | Die *Schule* ist neben dem Park. | La *escuela* está al lado del parque. | *Okul* parkın yanında.
@@ -30,12 +48,6 @@ en: near pupil
 de: also Studentin; near Schüler; pl Studenten; acc.sg Studenten
 es: near alumno
 
-[class.group]
-ex: The *class* is very big. | Die *Klasse* ist sehr groß. | La *clase* es muy grande. | *Sınıf* çok büyük.
-en: near lesson
-de: near Unterricht; pl Klassen
-tr: near ders
-
 [lesson]
 ex: The *lesson* starts at nine. | Der *Unterricht* beginnt um neun. | La *clase* empieza a las nueve. | *Ders* saat dokuzda başlıyor.
 en: also class
@@ -47,17 +59,11 @@ tr: near sınıf
 ex: This *book* is very interesting. | Dieses *Buch* ist sehr interessant. | Este *libro* es muy interesante. | Bu *kitap* çok ilginç.
 de: pl Bücher
 
-[notebook]
-ex: My *notebook* is in the bag. | Mein *Heft* ist in der Tasche. | Mi *cuaderno* está en el bolso. | *Defterim* çantada.
-en: also exercise book
-de: also Notizbuch; pl Hefte
-es: also libreta
-
 [pen]
 ex: Do you have a *pen*? | Hast du einen *Kugelschreiber*? | ¿Tienes un *bolígrafo*? | *Kalemin* var mı?
 en: near pencil
 de: also Stift, Kuli; near Bleistift; pl Kugelschreiber
-es: also boli; near lápiz
+es: also boli, pluma, lapicera; near lápiz
 tr: also tükenmez kalem
 
 [paper]
@@ -96,6 +102,7 @@ ex: The *homework* is very easy. | Die *Hausaufgabe* ist sehr einfach. | Los *de
 en: pl -
 de: also Hausaufgaben; pl Hausaufgaben
 es: also tarea, tareas
+tr: also ev ödevi
 
 [exam]
 ex: The *exam* was very difficult. | Die *Prüfung* war sehr schwierig. | El *examen* fue muy difícil. | *Sınav* çok zordu.
@@ -138,14 +145,15 @@ de: pl Büros
 tr: also büro
 
 [job.occupation]
-ex: What is your *profession*? | Was ist dein *Beruf*? | ¿Cuál es tu *profesión*? | *Mesleğin* ne?
-en: also occupation, job
+ex: What is your *job*? | Was ist dein *Beruf*? | ¿Cuál es tu *profesión*? | *Mesleğin* ne?
+en: also occupation, profession
 de: near Arbeit; pl Berufe
 es: near trabajo
 tr: near iş
 
 [know.fact]
 ex: He doesn't *know* the answer. | Er *weiß* die Antwort nicht. | No *sabe* la respuesta. | Cevabı *bilmiyor*.
+en: neg.i don't know
 de: near kennen
 es: near conocer
 tr: near tanımak
@@ -194,7 +202,7 @@ de: also korrekt
 [wrong]
 ex: The number is *wrong*. | Die Zahl ist *falsch*. | El número es *incorrecto*. | Sayı *yanlış*.
 en: also incorrect
-es: also equivocado; near falso
+es: also equivocado; near falso, mal
 
 [number]
 ex: Seven is a small *number*. | Sieben ist eine kleine *Zahl*. | El siete es un *número* pequeño. | Yedi küçük bir *sayı*.
@@ -204,7 +212,7 @@ tr: near numara
 [email]
 ex: I'm writing an *email*. | Ich schreibe eine *E-Mail*. | Escribo un *correo electrónico*. | Bir *e-posta* yazıyorum.
 de: also Mail; pl E-Mails
-es: also correo, email
+es: also correo, email, mail
 tr: also mail
 
 [break.rest]

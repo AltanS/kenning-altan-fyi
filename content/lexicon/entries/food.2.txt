@@ -1,0 +1,240 @@
+[butter]
+ex: The *butter* is on the table. | Die *Butter* ist auf dem Tisch. | La *mantequilla* está en la mesa. | *Tereyağı* masada.
+en: pl -
+de: pl -
+
+[onion]
+ex: There is no *onion* in the salad. | Im Salat ist keine *Zwiebel*. | No hay *cebolla* en la ensalada. | Salatada *soğan* yok.
+de: pl Zwiebeln
+
+[lemon]
+ex: The *lemon* is sour. | Die *Zitrone* ist sauer. | El *limón* es ácido. | *Limon* ekşi.
+de: pl Zitronen
+
+[strawberry]
+ex: The *strawberries* are sweet. | Die *Erdbeeren* sind süß. | Las *fresas* son dulces. | *Çilekler* tatlı.
+de: pl Erdbeeren
+es: also frutilla
+
+[grape]
+ex: I'd like a kilo of *grapes*. | Ich möchte ein Kilo *Trauben*. | Quiero un kilo de *uvas*. | Bir kilo *üzüm* istiyorum.
+de: also Weintraube; pl Trauben
+
+[pear]
+ex: This *pear* is still hard. | Diese *Birne* ist noch hart. | Esta *pera* todavía está dura. | Bu *armut* hâlâ sert.
+de: pl Birnen
+
+[watermelon]
+ex: We often eat *watermelon* in summer. | Im Sommer essen wir oft *Wassermelone*. | En verano comemos a menudo *sandía*. | Yazın sık sık *karpuz* yiyoruz.
+de: near Melone; pl Wassermelonen
+
+[carrot]
+ex: There are *carrots* in the soup. | In der Suppe sind *Karotten*. | Hay *zanahorias* en la sopa. | Çorbada *havuç* var.
+de: also Möhre, Mohrrübe; pl Karotten
+
+[cucumber]
+ex: I'd like a *cucumber* and two tomatoes. | Ich möchte eine *Gurke* und zwei Tomaten. | Quiero un *pepino* y dos tomates. | Bir *salatalık* ve iki domates istiyorum.
+de: also Salatgurke; pl Gurken
+tr: also hıyar
+
+[pepper.vegetable]
+ex: This red *pepper* is sweet. | Diese rote *Paprika* ist süß. | Este *pimiento* rojo es dulce. | Bu kırmızı *biber* tatlı.
+en: also bell pepper
+de: also Paprikaschote; pl Paprikas
+es: also pimentón, morrón
+tr: also dolmalık biber
+
+[pepper.spice]
+ex: There is too much *pepper* in the soup. | In der Suppe ist zu viel *Pfeffer*. | Hay demasiada *pimienta* en la sopa. | Çorbada çok *karabiber* var.
+en: also black pepper; pl -
+de: pl -
+
+[garlic]
+ex: I don't eat *garlic*. | Ich esse keinen *Knoblauch*. | No como *ajo*. | *Sarımsak* yemiyorum.
+en: pl -
+de: pl -
+tr: var sarmısak
+
+[mushroom]
+ex: The *mushrooms* are from the forest. | Die *Pilze* sind aus dem Wald. | Las *setas* son del bosque. | *Mantarlar* ormandan.
+de: also Champignon; pl Pilze
+es: also champiñón, hongo
+
+[bean]
+ex: Today we are eating white *beans*. | Heute essen wir weiße *Bohnen*. | Hoy comemos *judías* blancas. | Bugün beyaz *fasulye* yiyoruz.
+de: pl Bohnen
+es: also alubia, frijol, habichuela
+
+[olive]
+ex: I love green *olives*. | Ich liebe grüne *Oliven*. | Me encantan las *aceitunas* verdes. | Yeşil *zeytini* çok seviyorum.
+de: pl Oliven
+es: also oliva
+
+[oil]
+ex: We need more *oil* for the salad. | Wir brauchen mehr *Öl* für den Salat. | Necesitamos más *aceite* para la ensalada. | Salata için daha fazla *yağ* lazım.
+de: also Speiseöl; pl Öle
+tr: also sıvı yağ; near zeytinyağı
+
+[sausage]
+ex: The *sausage* is very hot. | Die *Wurst* ist sehr heiß. | La *salchicha* está muy caliente. | *Sosis* çok sıcak.
+de: also Würstchen; pl Würste
+tr: near sucuk
+
+[ham]
+ex: There is still *ham* in the fridge. | Im Kühlschrank ist noch *Schinken*. | Todavía hay *jamón* en la nevera. | Buzdolabında hâlâ *jambon* var.
+de: pl Schinken
+
+[yoghurt]
+ex: Children like this *yoghurt*. | Kinder mögen diesen *Joghurt*. | A los niños les gusta este *yogur*. | Çocuklar bu *yoğurdu* seviyor.
+en: var yogurt
+de: var Jogurt; pl Joghurts
+
+[ice-cream]
+ex: The children want *ice cream*. | Die Kinder wollen *Eis*. | Los niños quieren *helado*. | Çocuklar *dondurma* istiyor.
+de: also Eiscreme, Speiseeis; pl -
+
+[biscuit]
+ex: I'm eating a *biscuit* with my tea. | Ich esse einen *Keks* zum Tee. | Como una *galleta* con el té. | Çayla bir *bisküvi* yiyorum.
+en: also cookie
+de: also Plätzchen; pl Kekse
+tr: also kurabiye
+
+[sweet.noun]
+ex: The child wants a *sweet*. | Das Kind will ein *Bonbon*. | El niño quiere un *caramelo*. | Çocuk bir *şeker* istiyor.
+en: also candy
+de: also Süßigkeit; pl Bonbons
+es: also dulce, golosina
+tr: also şekerleme, bonbon
+
+[jam]
+ex: There is no *jam* on the table. | Auf dem Tisch ist keine *Marmelade*. | No hay *mermelada* en la mesa. | Masada *reçel* yok.
+en: near jelly, marmalade
+de: also Konfitüre; pl Marmeladen
+
+[honey]
+ex: Bears love *honey*. | Bären lieben *Honig*. | A los osos les encanta la *miel*. | Ayılar *balı* çok seviyor.
+en: pl -
+de: pl -
+
+[sandwich]
+ex: I'm buying a *sandwich* at the station. | Ich kaufe am Bahnhof ein *Sandwich*. | Compro un *bocadillo* en la estación. | İstasyonda bir *sandviç* alıyorum.
+de: also belegtes Brot, belegtes Brötchen; pl Sandwiches
+es: also sándwich, bocata, emparedado
+tr: near tost
+
+[dessert]
+ex: What is there for *dessert*? | Was gibt es zum *Nachtisch*? | ¿Qué hay de *postre*? | *Tatlı* olarak ne var?
+en: also pudding
+de: also Dessert, Nachspeise; pl Nachtische
+
+[menu]
+ex: Can we have the *menu*, please? | Können wir bitte die *Speisekarte* haben? | ¿Nos trae la *carta*, por favor? | *Menüyü* alabilir miyiz lütfen?
+de: also Karte; near Menü; pl Speisekarten
+es: also menú
+
+[bill]
+ex: The *bill*, please. | Die *Rechnung*, bitte. | La *cuenta*, por favor. | *Hesap*, lütfen.
+en: also check
+de: pl Rechnungen
+
+[waiter]
+ex: The *waiter* brings the coffee. | Der *Kellner* bringt den Kaffee. | El *camarero* trae el café. | *Garson* kahveyi getiriyor.
+en: also waitress, server
+de: also Kellnerin, Ober; pl Kellner
+es: also camarera, mesero, mozo
+
+[here-you-are]
+ex: *Here you are*, your coffee. | *Bitte schön*, Ihr Kaffee. | *Aquí tiene*, su café. | *Buyurun*, kahveniz.
+en: also here you go
+de: also bitte, bitte sehr, hier bitte; var bitteschön
+es: also aquí tienes, tenga, toma
+tr: also buyur, al; var buyrun
+
+[cook.person]
+ex: The *cook* is very good. | Der *Koch* ist sehr gut. | El *cocinero* es muy bueno. | *Aşçı* çok iyi.
+en: also chef
+de: also Köchin; pl Köche
+es: also cocinera, chef
+tr: also şef; var ahçı
+
+[recipe]
+ex: Do you have a *recipe* for this soup? | Hast du ein *Rezept* für diese Suppe? | ¿Tienes una *receta* para esta sopa? | Sende bu çorbanın *tarifi* var mı?
+de: also Kochrezept; pl Rezepte
+tr: also yemek tarifi
+
+[taste.verb]
+ex: Do you want to *taste* the soup? | Willst du die Suppe *probieren*? | ¿Quieres *probar* la sopa? | Çorbayı *tatmak* ister misin?
+en: also try
+de: also kosten
+es: near saborear
+tr: also tadına bakmak, denemek
+
+[sweet.adj]
+ex: The cake is too *sweet*. | Der Kuchen ist zu *süß*. | La tarta es demasiado *dulce*. | Pasta çok *tatlı*.
+tr: also şekerli
+
+[salty]
+ex: The soup is too *salty*. | Die Suppe ist zu *salzig*. | La sopa está demasiado *salada*. | Çorba çok *tuzlu*.
+
+[sour]
+ex: This orange is very *sour*. | Diese Orange ist sehr *sauer*. | Esta naranja es muy *ácida*. | Bu portakal çok *ekşi*.
+es: also agrio
+
+[spicy]
+ex: Is this food *spicy*? | Ist dieses Essen *scharf*? | ¿Esta comida es *picante*? | Bu yemek *acı* mı?
+en: also hot
+es: also picoso
+tr: near baharatlı
+
+[fresh]
+ex: The bread is still *fresh*. | Das Brot ist noch *frisch*. | El pan todavía está *fresco*. | Ekmek hâlâ *taze*.
+
+[cut]
+ex: I'm *cutting* the bread. | Ich *schneide* das Brot. | *Corto* el pan. | Ekmeği *kesiyorum*.
+
+[bake]
+ex: We are *baking* the bread. | Wir *backen* das Brot. | *Horneamos* el pan. | Ekmeği *fırında pişiriyoruz*.
+es: also cocer
+tr: also pişirmek
+
+[fry]
+ex: I'm *frying* the fish. | Ich *brate* den Fisch. | *Frío* el pescado. | Balığı *kızartıyorum*.
+de: also frittieren, anbraten
+
+[beer]
+ex: My father is drinking a *beer*. | Mein Vater trinkt ein *Bier*. | Mi padre bebe una *cerveza*. | Babam bir *bira* içiyor.
+de: pl Biere
+
+[wine]
+ex: This *wine* is from Spain. | Dieser *Wein* kommt aus Spanien. | Este *vino* es de España. | Bu *şarap* İspanya'dan.
+de: pl Weine
+
+[enjoy-your-meal]
+ex: The food is ready, *enjoy your meal*. | Das Essen ist fertig, *guten Appetit*. | La comida está lista, *que aproveche*. | Yemek hazır, *afiyet olsun*.
+en: also bon appetit
+de: near Mahlzeit
+es: also buen provecho, buen apetito
+
+[vegetarian]
+ex: This soup is *vegetarian*. | Diese Suppe ist *vegetarisch*. | Esta sopa es *vegetariana*. | Bu çorba *vejetaryen*.
+en: also veggie
+tr: also etsiz
+
+[piece]
+ex: Would you like a *piece* of cake? | Möchtest du ein *Stück* Kuchen? | ¿Quieres un *trozo* de tarta? | Bir *parça* pasta ister misin?
+en: also slice, bit
+de: pl Stücke
+es: also pedazo, porción, pieza
+tr: also dilim
+
+[have-breakfast]
+ex: I *have breakfast* at seven. | Ich *frühstücke* um sieben. | *Desayuno* a las siete. | Saat yedide *kahvaltı yapıyorum*.
+en: also eat breakfast
+tr: also kahvaltı etmek
+
+[beef]
+ex: We eat *beef* with rice. | Wir essen *Rindfleisch* mit Reis. | Comemos *ternera* con arroz. | Pilavla *sığır eti* yiyoruz.
+en: pl -
+de: also Rind; pl -
+es: also carne de vaca, carne de res, vacuno
+tr: also dana eti

@@ -91,17 +91,6 @@
     "exampleForm": {"en":"cheese","de":"Käse","es":"queso","tr":"peynir"}
   },
   {
-    "id": "butter", "topic": "food", "band": 1, "pos": "noun",
-    "words": {
-      "en": {"lemma":"butter","forms":{},"uncountable":true},
-      "de": {"lemma":"Butter","forms":{},"article":"die","gender":"f","uncountable":true},
-      "tr": {"lemma":"tereyağı","forms":{"pl":"tereyağ|ları|","acc.sg":"tereyağı|nı|","dat.sg":"tereyağı|na|","loc.sg":"tereyağı|nda|","abl.sg":"tereyağı|ndan|","gen.sg":"tereyağı|nın|","poss.1sg":"tereyağ|ım|","poss.2sg":"tereyağ|ın|","poss.3sg":"tereyağı"}},
-      "es": {"lemma":"mantequilla","forms":{"pl":"mantequilla|s|"},"article":"la","gender":"f"}
-    },
-    "example": {"en":"The butter is on the table.","de":"Die Butter ist auf dem Tisch.","es":"La mantequilla está en la mesa.","tr":"Tereyağı masada."},
-    "exampleForm": {"en":"butter","de":"Butter","es":"mantequilla","tr":"Tereyağı"}
-  },
-  {
     "id": "meat", "topic": "food", "band": 1, "pos": "noun",
     "words": {
       "en": {"lemma":"meat","forms":{},"uncountable":true},
@@ -150,10 +139,10 @@
   {
     "id": "pasta", "topic": "food", "band": 1, "pos": "noun",
     "words": {
-      "en": {"lemma":"pasta","forms":{},"also":["noodles"],"uncountable":true},
+      "en": {"lemma":"pasta","forms":{},"near":["noodles"],"uncountable":true},
       "de": {"lemma":"Nudeln","forms":{"pl":"Nudeln","dat.pl":"Nudeln"},"article":"die","also":["Pasta"]},
       "tr": {"lemma":"makarna","forms":{"pl":"makarna|lar|","loc.sg":"makarna|da|","abl.sg":"makarna|dan|","acc.sg":"makarna|yı|","dat.sg":"makarna|ya|","gen.sg":"makarna|nın|","poss.1sg":"makarna|m|","poss.2sg":"makarna|n|","poss.3sg":"makarna|sı|"}},
-      "es": {"lemma":"pasta","forms":{"pl":"pasta|s|"},"article":"la","gender":"f","also":["macarrones"]}
+      "es": {"lemma":"pasta","forms":{"pl":"pasta|s|"},"article":"la","gender":"f","near":["macarrones","fideos"]}
     },
     "example": {"en":"The children love pasta.","de":"Die Kinder lieben Nudeln.","es":"A los niños les encanta la pasta.","tr":"Çocuklar makarnayı çok seviyor."},
     "exampleForm": {"en":"pasta","de":"Nudeln","es":"pasta","tr":"makarnayı"}
@@ -175,21 +164,10 @@
       "en": {"lemma":"tomato","forms":{"pl":"tomato|es|"}},
       "de": {"lemma":"Tomate","forms":{"pl":"Tomate|n|","dat.pl":"Tomate|n|"},"article":"die","gender":"f"},
       "tr": {"lemma":"domates","forms":{"pl":"domates|ler|","loc.sg":"domates|te|","abl.sg":"domates|ten|","acc.sg":"domates|i|","dat.sg":"domates|e|","gen.sg":"domates|in|","poss.1sg":"domates|im|","poss.2sg":"domates|in|","poss.3sg":"domates|i|"}},
-      "es": {"lemma":"tomate","forms":{"pl":"tomate|s|"},"article":"el","gender":"m"}
+      "es": {"lemma":"tomate","forms":{"pl":"tomate|s|"},"article":"el","gender":"m","also":["jitomate"]}
     },
     "example": {"en":"The tomatoes are very cheap today.","de":"Die Tomaten sind heute sehr billig.","es":"Los tomates están muy baratos hoy.","tr":"Domatesler bugün çok ucuz."},
     "exampleForm": {"en":"tomatoes","de":"Tomaten","es":"tomates","tr":"Domatesler"}
-  },
-  {
-    "id": "onion", "topic": "food", "band": 1, "pos": "noun",
-    "words": {
-      "en": {"lemma":"onion","forms":{"pl":"onion|s|"}},
-      "de": {"lemma":"Zwiebel","forms":{"pl":"Zwiebel|n|","dat.pl":"Zwiebel|n|"},"article":"die","gender":"f"},
-      "tr": {"lemma":"soğan","forms":{"pl":"soğan|lar|","loc.sg":"soğan|da|","abl.sg":"soğan|dan|","acc.sg":"soğan|ı|","dat.sg":"soğan|a|","gen.sg":"soğan|ın|","poss.1sg":"soğan|ım|","poss.2sg":"soğan|ın|","poss.3sg":"soğan|ı|"}},
-      "es": {"lemma":"cebolla","forms":{"pl":"cebolla|s|"},"article":"la","gender":"f"}
-    },
-    "example": {"en":"There is no onion in the salad.","de":"Im Salat ist keine Zwiebel.","es":"No hay cebolla en la ensalada.","tr":"Salatada soğan yok."},
-    "exampleForm": {"en":"onion","de":"Zwiebel","es":"cebolla","tr":"soğan"}
   },
   {
     "id": "salad", "topic": "food", "band": 1, "pos": "noun",
@@ -219,7 +197,7 @@
       "en": {"lemma":"vegetable","forms":{"pl":"vegetable|s|"}},
       "de": {"lemma":"Gemüse","forms":{"pl":"Gemüse","dat.pl":"Gemüse|n|"},"article":"das","gender":"n"},
       "tr": {"lemma":"sebze","forms":{"pl":"sebze|ler|","loc.sg":"sebze|de|","abl.sg":"sebze|den|","acc.sg":"sebze|yi|","dat.sg":"sebze|ye|","gen.sg":"sebze|nin|","poss.1sg":"sebze|m|","poss.2sg":"sebze|n|","poss.3sg":"sebze|si|"}},
-      "es": {"lemma":"verdura","forms":{"pl":"verdura|s|"},"article":"la","gender":"f","also":["hortaliza"],"near":["legumbre"]}
+      "es": {"lemma":"verdura","forms":{"pl":"verdura|s|"},"article":"la","gender":"f","also":["hortaliza","verduras"],"near":["legumbre"]}
     },
     "example": {"en":"We eat a lot of vegetables.","de":"Wir essen viel Gemüse.","es":"Comemos mucha verdura.","tr":"Çok sebze yiyoruz."},
     "exampleForm": {"en":"vegetables","de":"Gemüse","es":"verdura","tr":"sebze"}
@@ -252,7 +230,7 @@
       "en": {"lemma":"banana","forms":{"pl":"banana|s|"}},
       "de": {"lemma":"Banane","forms":{"pl":"Banane|n|","dat.pl":"Banane|n|"},"article":"die","gender":"f"},
       "tr": {"lemma":"muz","forms":{"pl":"muz|lar|","loc.sg":"muz|da|","abl.sg":"muz|dan|","acc.sg":"muz|u|","dat.sg":"muz|a|","gen.sg":"muz|un|","poss.1sg":"muz|um|","poss.2sg":"muz|un|","poss.3sg":"muz|u|"}},
-      "es": {"lemma":"plátano","forms":{"pl":"plátano|s|"},"article":"el","gender":"m","also":["banana"]}
+      "es": {"lemma":"plátano","forms":{"pl":"plátano|s|"},"article":"el","gender":"m","also":["banana","banano"]}
     },
     "example": {"en":"The banana is yellow.","de":"Die Banane ist gelb.","es":"El plátano es amarillo.","tr":"Muz sarı."},
     "exampleForm": {"en":"banana","de":"Banane","es":"plátano","tr":"Muz"}
@@ -298,7 +276,7 @@
     "words": {
       "en": {"lemma":"cake","forms":{"pl":"cake|s|"}},
       "de": {"lemma":"Kuchen","forms":{"pl":"Kuchen","dat.pl":"Kuchen"},"article":"der","gender":"m","also":["Torte"]},
-      "tr": {"lemma":"pasta","forms":{"pl":"pasta|lar|","loc.sg":"pasta|da|","abl.sg":"pasta|dan|","acc.sg":"pasta|yı|","dat.sg":"pasta|ya|","gen.sg":"pasta|nın|","poss.1sg":"pasta|m|","poss.2sg":"pasta|n|","poss.3sg":"pasta|sı|"},"also":["kek"],"near":["tatlı"]},
+      "tr": {"lemma":"pasta","forms":{"pl":"pasta|lar|","loc.sg":"pasta|da|","abl.sg":"pasta|dan|","acc.sg":"pasta|yı|","dat.sg":"pasta|ya|","gen.sg":"pasta|nın|","poss.1sg":"pasta|m|","poss.2sg":"pasta|n|","poss.3sg":"pasta|sı|"},"near":["kek","tatlı"]},
       "es": {"lemma":"tarta","forms":{"pl":"tarta|s|"},"article":"la","gender":"f","also":["pastel","torta"],"near":["bizcocho"]}
     },
     "example": {"en":"This cake is for your birthday.","de":"Dieser Kuchen ist für deinen Geburtstag.","es":"Esta tarta es para tu cumpleaños.","tr":"Bu pasta doğum günün için."},
@@ -357,7 +335,7 @@
       "en": {"lemma":"food","forms":{"pl":"food|s|"},"near":["meal"]},
       "de": {"lemma":"Essen","forms":{},"article":"das","gender":"n","near":["Lebensmittel"],"uncountable":true},
       "tr": {"lemma":"yemek","forms":{"pl":"yemek|ler|","loc.sg":"yemek|te|","abl.sg":"yemek|ten|","acc.sg":"yemeğ|i|","dat.sg":"yemeğ|e|","gen.sg":"yemeğ|in|","poss.1sg":"yemeğ|im|","poss.2sg":"yemeğ|in|","poss.3sg":"yemeğ|i|"},"also":["yiyecek"]},
-      "es": {"lemma":"comida","forms":{"pl":"comida|s|"},"article":"la","gender":"f","also":["alimento"]}
+      "es": {"lemma":"comida","forms":{"pl":"comida|s|"},"article":"la","gender":"f","near":["alimento"]}
     },
     "example": {"en":"The food here is very good.","de":"Das Essen ist hier sehr gut.","es":"Aquí la comida es muy buena.","tr":"Burada yemek çok güzel."},
     "exampleForm": {"en":"food","de":"Essen","es":"comida","tr":"yemek"}
@@ -382,7 +360,7 @@
       "tr": {"lemma":"yemek","forms":{"yor.1sg":"y|iyorum|","yor.2sg":"y|iyorsun|","yor.3sg":"y|iyor|","yor.1pl":"y|iyoruz|","yor.2pl":"y|iyorsunuz|","yor.3pl":"y|iyorlar|","neg.yor.3sg":"ye|miyor|","past.1sg":"ye|dim|","past.2sg":"ye|din|","past.3sg":"ye|di|","past.1pl":"ye|dik|","past.2pl":"ye|diniz|","past.3pl":"ye|diler|","inf":"ye|mek|"},"also":["yemek yemek"]},
       "es": {"lemma":"comer","forms":{"pres.yo":"com|o|","pres.tu":"com|es|","pres.el":"com|e|","pres.nosotros":"com|emos|","pres.vosotros":"com|éis|","pres.ellos":"com|en|","indef.yo":"com|í|","indef.tu":"com|iste|","indef.el":"com|ió|","indef.nosotros":"com|imos|","indef.vosotros":"com|isteis|","indef.ellos":"com|ieron|","part":"com|ido|","ger":"com|iendo|"},"near":["cenar","tomar"]}
     },
-    "example": {"en":"We eat at seven.","de":"Wir essen um sieben.","es":"Comemos a las siete.","tr":"Saat yedide yiyoruz."},
+    "example": {"en":"We eat a lot of fruit.","de":"Wir essen viel Obst.","es":"Comemos mucha fruta.","tr":"Çok meyve yiyoruz."},
     "exampleForm": {"en":"eat","de":"essen","es":"Comemos","tr":"yiyoruz"}
   },
   {
@@ -423,7 +401,7 @@
     "id": "tasty", "topic": "food", "band": 1, "pos": "adj",
     "hint": {"en":"food","de":"vom Essen","es":"comida","tr":"yemek için"},
     "words": {
-      "en": {"lemma":"tasty","forms":{},"also":["delicious"],"near":["good"]},
+      "en": {"lemma":"tasty","forms":{},"also":["delicious","yummy"],"near":["good"]},
       "de": {"lemma":"lecker","forms":{},"also":["köstlich"],"near":["gut"]},
       "tr": {"lemma":"lezzetli","forms":{},"also":["nefis"],"near":["güzel"]},
       "es": {"lemma":"rico","forms":{"f":"ric|a|","pl":"ric|os|","f.pl":"ric|as|"},"also":["delicioso","sabroso","buenísimo"],"near":["bueno"]}
@@ -453,5 +431,551 @@
     },
     "example": {"en":"We would like to order, please.","de":"Wir möchten bitte bestellen.","es":"Queremos pedir, por favor.","tr":"Sipariş vermek istiyoruz, lütfen."},
     "exampleForm": {"en":"order","de":"bestellen","es":"pedir","tr":"Sipariş vermek"}
+  },
+  {
+    "id": "butter", "topic": "food", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"butter","forms":{},"uncountable":true},
+      "de": {"lemma":"Butter","forms":{},"article":"die","gender":"f","uncountable":true},
+      "tr": {"lemma":"tereyağı","forms":{"pl":"tereyağ|ları|","acc.sg":"tereyağı|nı|","dat.sg":"tereyağı|na|","loc.sg":"tereyağı|nda|","abl.sg":"tereyağı|ndan|","gen.sg":"tereyağı|nın|","poss.1sg":"tereyağ|ım|","poss.2sg":"tereyağ|ın|","poss.3sg":"tereyağı"}},
+      "es": {"lemma":"mantequilla","forms":{"pl":"mantequilla|s|"},"article":"la","gender":"f"}
+    },
+    "example": {"en":"The butter is on the table.","de":"Die Butter ist auf dem Tisch.","es":"La mantequilla está en la mesa.","tr":"Tereyağı masada."},
+    "exampleForm": {"en":"butter","de":"Butter","es":"mantequilla","tr":"Tereyağı"}
+  },
+  {
+    "id": "onion", "topic": "food", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"onion","forms":{"pl":"onion|s|"}},
+      "de": {"lemma":"Zwiebel","forms":{"pl":"Zwiebel|n|","dat.pl":"Zwiebel|n|"},"article":"die","gender":"f"},
+      "tr": {"lemma":"soğan","forms":{"pl":"soğan|lar|","loc.sg":"soğan|da|","abl.sg":"soğan|dan|","acc.sg":"soğan|ı|","dat.sg":"soğan|a|","gen.sg":"soğan|ın|","poss.1sg":"soğan|ım|","poss.2sg":"soğan|ın|","poss.3sg":"soğan|ı|"}},
+      "es": {"lemma":"cebolla","forms":{"pl":"cebolla|s|"},"article":"la","gender":"f"}
+    },
+    "example": {"en":"There is no onion in the salad.","de":"Im Salat ist keine Zwiebel.","es":"No hay cebolla en la ensalada.","tr":"Salatada soğan yok."},
+    "exampleForm": {"en":"onion","de":"Zwiebel","es":"cebolla","tr":"soğan"}
+  },
+  {
+    "id": "lemon", "topic": "food", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"lemon","forms":{"pl":"lemon|s|"}},
+      "de": {"lemma":"Zitrone","forms":{"pl":"Zitrone|n|","dat.pl":"Zitrone|n|"},"article":"die","gender":"f"},
+      "tr": {"lemma":"limon","forms":{"pl":"limon|lar|","loc.sg":"limon|da|","abl.sg":"limon|dan|","acc.sg":"limon|u|","dat.sg":"limon|a|","gen.sg":"limon|un|","poss.1sg":"limon|um|","poss.2sg":"limon|un|","poss.3sg":"limon|u|"}},
+      "es": {"lemma":"limón","forms":{"pl":"lim|o|n|es|"},"article":"el","gender":"m"}
+    },
+    "example": {"en":"The lemon is sour.","de":"Die Zitrone ist sauer.","es":"El limón es ácido.","tr":"Limon ekşi."},
+    "exampleForm": {"en":"lemon","de":"Zitrone","es":"limón","tr":"Limon"}
+  },
+  {
+    "id": "strawberry", "topic": "food", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"strawberry","forms":{"pl":"strawberr|ies|"}},
+      "de": {"lemma":"Erdbeere","forms":{"pl":"Erdbeere|n|","dat.pl":"Erdbeere|n|"},"article":"die","gender":"f"},
+      "tr": {"lemma":"çilek","forms":{"pl":"çilek|ler|","loc.sg":"çilek|te|","abl.sg":"çilek|ten|","acc.sg":"çileğ|i|","dat.sg":"çileğ|e|","gen.sg":"çileğ|in|","poss.1sg":"çileğ|im|","poss.2sg":"çileğ|in|","poss.3sg":"çileğ|i|"}},
+      "es": {"lemma":"fresa","forms":{"pl":"fresa|s|"},"article":"la","gender":"f","also":["frutilla"]}
+    },
+    "example": {"en":"The strawberries are sweet.","de":"Die Erdbeeren sind süß.","es":"Las fresas son dulces.","tr":"Çilekler tatlı."},
+    "exampleForm": {"en":"strawberries","de":"Erdbeeren","es":"fresas","tr":"Çilekler"}
+  },
+  {
+    "id": "grape", "topic": "food", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"grape","forms":{"pl":"grape|s|"}},
+      "de": {"lemma":"Traube","forms":{"pl":"Traube|n|","dat.pl":"Traube|n|"},"article":"die","gender":"f","also":["Weintraube"]},
+      "tr": {"lemma":"üzüm","forms":{"pl":"üzüm|ler|","loc.sg":"üzüm|de|","abl.sg":"üzüm|den|","acc.sg":"üzüm|ü|","dat.sg":"üzüm|e|","gen.sg":"üzüm|ün|","poss.1sg":"üzüm|üm|","poss.2sg":"üzüm|ün|","poss.3sg":"üzüm|ü|"}},
+      "es": {"lemma":"uva","forms":{"pl":"uva|s|"},"article":"la","gender":"f"}
+    },
+    "example": {"en":"I'd like a kilo of grapes.","de":"Ich möchte ein Kilo Trauben.","es":"Quiero un kilo de uvas.","tr":"Bir kilo üzüm istiyorum."},
+    "exampleForm": {"en":"grapes","de":"Trauben","es":"uvas","tr":"üzüm"}
+  },
+  {
+    "id": "pear", "topic": "food", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"pear","forms":{"pl":"pear|s|"}},
+      "de": {"lemma":"Birne","forms":{"pl":"Birne|n|","dat.pl":"Birne|n|"},"article":"die","gender":"f"},
+      "tr": {"lemma":"armut","forms":{"pl":"armut|lar|","loc.sg":"armut|ta|","abl.sg":"armut|tan|","acc.sg":"armud|u|","dat.sg":"armud|a|","gen.sg":"armud|un|","poss.1sg":"armud|um|","poss.2sg":"armud|un|","poss.3sg":"armud|u|"}},
+      "es": {"lemma":"pera","forms":{"pl":"pera|s|"},"article":"la","gender":"f"}
+    },
+    "example": {"en":"This pear is still hard.","de":"Diese Birne ist noch hart.","es":"Esta pera todavía está dura.","tr":"Bu armut hâlâ sert."},
+    "exampleForm": {"en":"pear","de":"Birne","es":"pera","tr":"armut"}
+  },
+  {
+    "id": "watermelon", "topic": "food", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"watermelon","forms":{"pl":"watermelon|s|"}},
+      "de": {"lemma":"Wassermelone","forms":{"pl":"Wassermelone|n|","dat.pl":"Wassermelone|n|"},"article":"die","gender":"f","near":["Melone"]},
+      "tr": {"lemma":"karpuz","forms":{"pl":"karpuz|lar|","loc.sg":"karpuz|da|","abl.sg":"karpuz|dan|","acc.sg":"karpuz|u|","dat.sg":"karpuz|a|","gen.sg":"karpuz|un|","poss.1sg":"karpuz|um|","poss.2sg":"karpuz|un|","poss.3sg":"karpuz|u|"}},
+      "es": {"lemma":"sandía","forms":{"pl":"sandía|s|"},"article":"la","gender":"f"}
+    },
+    "example": {"en":"We often eat watermelon in summer.","de":"Im Sommer essen wir oft Wassermelone.","es":"En verano comemos a menudo sandía.","tr":"Yazın sık sık karpuz yiyoruz."},
+    "exampleForm": {"en":"watermelon","de":"Wassermelone","es":"sandía","tr":"karpuz"}
+  },
+  {
+    "id": "carrot", "topic": "food", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"carrot","forms":{"pl":"carrot|s|"}},
+      "de": {"lemma":"Karotte","forms":{"pl":"Karotte|n|","dat.pl":"Karotte|n|"},"article":"die","gender":"f","also":["Möhre","Mohrrübe"]},
+      "tr": {"lemma":"havuç","forms":{"pl":"havuç|lar|","loc.sg":"havuç|ta|","abl.sg":"havuç|tan|","acc.sg":"havuc|u|","dat.sg":"havuc|a|","gen.sg":"havuc|un|","poss.1sg":"havuc|um|","poss.2sg":"havuc|un|","poss.3sg":"havuc|u|"}},
+      "es": {"lemma":"zanahoria","forms":{"pl":"zanahoria|s|"},"article":"la","gender":"f"}
+    },
+    "example": {"en":"There are carrots in the soup.","de":"In der Suppe sind Karotten.","es":"Hay zanahorias en la sopa.","tr":"Çorbada havuç var."},
+    "exampleForm": {"en":"carrots","de":"Karotten","es":"zanahorias","tr":"havuç"}
+  },
+  {
+    "id": "cucumber", "topic": "food", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"cucumber","forms":{"pl":"cucumber|s|"}},
+      "de": {"lemma":"Gurke","forms":{"pl":"Gurke|n|","dat.pl":"Gurke|n|"},"article":"die","gender":"f","also":["Salatgurke"]},
+      "tr": {"lemma":"salatalık","forms":{"pl":"salatalık|lar|","loc.sg":"salatalık|ta|","abl.sg":"salatalık|tan|","acc.sg":"salatalığ|ı|","dat.sg":"salatalığ|a|","gen.sg":"salatalığ|ın|","poss.1sg":"salatalığ|ım|","poss.2sg":"salatalığ|ın|","poss.3sg":"salatalığ|ı|"},"also":["hıyar"]},
+      "es": {"lemma":"pepino","forms":{"pl":"pepino|s|"},"article":"el","gender":"m"}
+    },
+    "example": {"en":"I'd like a cucumber and two tomatoes.","de":"Ich möchte eine Gurke und zwei Tomaten.","es":"Quiero un pepino y dos tomates.","tr":"Bir salatalık ve iki domates istiyorum."},
+    "exampleForm": {"en":"cucumber","de":"Gurke","es":"pepino","tr":"salatalık"}
+  },
+  {
+    "id": "pepper.vegetable", "topic": "food", "band": 2, "pos": "noun",
+    "hint": {"en":"the vegetable","de":"das Gemüse","es":"la verdura","tr":"sebze"},
+    "words": {
+      "en": {"lemma":"pepper","forms":{"pl":"pepper|s|"},"also":["bell pepper"]},
+      "de": {"lemma":"Paprika","forms":{"pl":"Paprika|s|","dat.pl":"Paprika|s|"},"article":"die","gender":"f","also":["Paprikaschote"]},
+      "tr": {"lemma":"biber","forms":{"pl":"biber|ler|","loc.sg":"biber|de|","abl.sg":"biber|den|","acc.sg":"biber|i|","dat.sg":"biber|e|","gen.sg":"biber|in|","poss.1sg":"biber|im|","poss.2sg":"biber|in|","poss.3sg":"biber|i|"},"also":["dolmalık biber"]},
+      "es": {"lemma":"pimiento","forms":{"pl":"pimiento|s|"},"article":"el","gender":"m","also":["pimentón","morrón"]}
+    },
+    "example": {"en":"This red pepper is sweet.","de":"Diese rote Paprika ist süß.","es":"Este pimiento rojo es dulce.","tr":"Bu kırmızı biber tatlı."},
+    "exampleForm": {"en":"pepper","de":"Paprika","es":"pimiento","tr":"biber"}
+  },
+  {
+    "id": "pepper.spice", "topic": "food", "band": 2, "pos": "noun",
+    "hint": {"en":"the spice, with salt","de":"das Gewürz, mit Salz","es":"la especia, con sal","tr":"baharat, tuzla birlikte"},
+    "words": {
+      "en": {"lemma":"pepper","forms":{},"also":["black pepper"],"uncountable":true},
+      "de": {"lemma":"Pfeffer","forms":{},"article":"der","gender":"m","uncountable":true},
+      "tr": {"lemma":"karabiber","forms":{"pl":"karabiber|ler|","loc.sg":"karabiber|de|","abl.sg":"karabiber|den|","acc.sg":"karabiber|i|","dat.sg":"karabiber|e|","gen.sg":"karabiber|in|","poss.1sg":"karabiber|im|","poss.2sg":"karabiber|in|","poss.3sg":"karabiber|i|"}},
+      "es": {"lemma":"pimienta","forms":{"pl":"pimienta|s|"},"article":"la","gender":"f"}
+    },
+    "example": {"en":"There is too much pepper in the soup.","de":"In der Suppe ist zu viel Pfeffer.","es":"Hay demasiada pimienta en la sopa.","tr":"Çorbada çok karabiber var."},
+    "exampleForm": {"en":"pepper","de":"Pfeffer","es":"pimienta","tr":"karabiber"}
+  },
+  {
+    "id": "garlic", "topic": "food", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"garlic","forms":{},"uncountable":true},
+      "de": {"lemma":"Knoblauch","forms":{},"article":"der","gender":"m","uncountable":true},
+      "tr": {"lemma":"sarımsak","forms":{"pl":"sarımsak|lar|","loc.sg":"sarımsak|ta|","abl.sg":"sarımsak|tan|","acc.sg":"sarımsağ|ı|","dat.sg":"sarımsağ|a|","gen.sg":"sarımsağ|ın|","poss.1sg":"sarımsağ|ım|","poss.2sg":"sarımsağ|ın|","poss.3sg":"sarımsağ|ı|"},"variants":["sarmısak"]},
+      "es": {"lemma":"ajo","forms":{"pl":"ajo|s|"},"article":"el","gender":"m"}
+    },
+    "example": {"en":"I don't eat garlic.","de":"Ich esse keinen Knoblauch.","es":"No como ajo.","tr":"Sarımsak yemiyorum."},
+    "exampleForm": {"en":"garlic","de":"Knoblauch","es":"ajo","tr":"Sarımsak"}
+  },
+  {
+    "id": "mushroom", "topic": "food", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"mushroom","forms":{"pl":"mushroom|s|"}},
+      "de": {"lemma":"Pilz","forms":{"pl":"Pilz|e|","dat.pl":"Pilz|en|"},"article":"der","gender":"m","also":["Champignon"]},
+      "tr": {"lemma":"mantar","forms":{"pl":"mantar|lar|","loc.sg":"mantar|da|","abl.sg":"mantar|dan|","acc.sg":"mantar|ı|","dat.sg":"mantar|a|","gen.sg":"mantar|ın|","poss.1sg":"mantar|ım|","poss.2sg":"mantar|ın|","poss.3sg":"mantar|ı|"}},
+      "es": {"lemma":"seta","forms":{"pl":"seta|s|"},"article":"la","gender":"f","also":["champiñón","hongo"]}
+    },
+    "example": {"en":"The mushrooms are from the forest.","de":"Die Pilze sind aus dem Wald.","es":"Las setas son del bosque.","tr":"Mantarlar ormandan."},
+    "exampleForm": {"en":"mushrooms","de":"Pilze","es":"setas","tr":"Mantarlar"}
+  },
+  {
+    "id": "bean", "topic": "food", "band": 2, "pos": "noun",
+    "hint": {"en":"food","de":"Essen","es":"comida","tr":"yemek"},
+    "words": {
+      "en": {"lemma":"bean","forms":{"pl":"bean|s|"}},
+      "de": {"lemma":"Bohne","forms":{"pl":"Bohne|n|","dat.pl":"Bohne|n|"},"article":"die","gender":"f"},
+      "tr": {"lemma":"fasulye","forms":{"pl":"fasulye|ler|","loc.sg":"fasulye|de|","abl.sg":"fasulye|den|","acc.sg":"fasulye|yi|","dat.sg":"fasulye|ye|","gen.sg":"fasulye|nin|","poss.1sg":"fasulye|m|","poss.2sg":"fasulye|n|","poss.3sg":"fasulye|si|"}},
+      "es": {"lemma":"judía","forms":{"pl":"judía|s|"},"article":"la","gender":"f","also":["alubia","frijol","habichuela"]}
+    },
+    "example": {"en":"Today we are eating white beans.","de":"Heute essen wir weiße Bohnen.","es":"Hoy comemos judías blancas.","tr":"Bugün beyaz fasulye yiyoruz."},
+    "exampleForm": {"en":"beans","de":"Bohnen","es":"judías","tr":"fasulye"}
+  },
+  {
+    "id": "olive", "topic": "food", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"olive","forms":{"pl":"olive|s|"}},
+      "de": {"lemma":"Olive","forms":{"pl":"Olive|n|","dat.pl":"Olive|n|"},"article":"die","gender":"f"},
+      "tr": {"lemma":"zeytin","forms":{"pl":"zeytin|ler|","loc.sg":"zeytin|de|","abl.sg":"zeytin|den|","acc.sg":"zeytin|i|","dat.sg":"zeytin|e|","gen.sg":"zeytin|in|","poss.1sg":"zeytin|im|","poss.2sg":"zeytin|in|","poss.3sg":"zeytin|i|"}},
+      "es": {"lemma":"aceituna","forms":{"pl":"aceituna|s|"},"article":"la","gender":"f","also":["oliva"]}
+    },
+    "example": {"en":"I love green olives.","de":"Ich liebe grüne Oliven.","es":"Me encantan las aceitunas verdes.","tr":"Yeşil zeytini çok seviyorum."},
+    "exampleForm": {"en":"olives","de":"Oliven","es":"aceitunas","tr":"zeytini"}
+  },
+  {
+    "id": "oil", "topic": "food", "band": 2, "pos": "noun",
+    "hint": {"en":"for cooking","de":"zum Kochen","es":"para cocinar","tr":"yemek için"},
+    "words": {
+      "en": {"lemma":"oil","forms":{"pl":"oil|s|"}},
+      "de": {"lemma":"Öl","forms":{"pl":"Öl|e|","dat.pl":"Öl|en|"},"article":"das","gender":"n","also":["Speiseöl"]},
+      "tr": {"lemma":"yağ","forms":{"pl":"yağ|lar|","loc.sg":"yağ|da|","abl.sg":"yağ|dan|","acc.sg":"yağ|ı|","dat.sg":"yağ|a|","gen.sg":"yağ|ın|","poss.1sg":"yağ|ım|","poss.2sg":"yağ|ın|","poss.3sg":"yağ|ı|"},"also":["sıvı yağ"],"near":["zeytinyağı"]},
+      "es": {"lemma":"aceite","forms":{"pl":"aceite|s|"},"article":"el","gender":"m"}
+    },
+    "example": {"en":"We need more oil for the salad.","de":"Wir brauchen mehr Öl für den Salat.","es":"Necesitamos más aceite para la ensalada.","tr":"Salata için daha fazla yağ lazım."},
+    "exampleForm": {"en":"oil","de":"Öl","es":"aceite","tr":"yağ"}
+  },
+  {
+    "id": "sausage", "topic": "food", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"sausage","forms":{"pl":"sausage|s|"}},
+      "de": {"lemma":"Wurst","forms":{"pl":"W|ü|rst|e|","dat.pl":"W|ü|rst|en|"},"article":"die","gender":"f","also":["Würstchen"]},
+      "tr": {"lemma":"sosis","forms":{"pl":"sosis|ler|","loc.sg":"sosis|te|","abl.sg":"sosis|ten|","acc.sg":"sosis|i|","dat.sg":"sosis|e|","gen.sg":"sosis|in|","poss.1sg":"sosis|im|","poss.2sg":"sosis|in|","poss.3sg":"sosis|i|"},"near":["sucuk"]},
+      "es": {"lemma":"salchicha","forms":{"pl":"salchicha|s|"},"article":"la","gender":"f"}
+    },
+    "example": {"en":"The sausage is very hot.","de":"Die Wurst ist sehr heiß.","es":"La salchicha está muy caliente.","tr":"Sosis çok sıcak."},
+    "exampleForm": {"en":"sausage","de":"Wurst","es":"salchicha","tr":"Sosis"}
+  },
+  {
+    "id": "ham", "topic": "food", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"ham","forms":{"pl":"ham|s|"}},
+      "de": {"lemma":"Schinken","forms":{"pl":"Schinken","dat.pl":"Schinken"},"article":"der","gender":"m"},
+      "tr": {"lemma":"jambon","forms":{"pl":"jambon|lar|","loc.sg":"jambon|da|","abl.sg":"jambon|dan|","acc.sg":"jambon|u|","dat.sg":"jambon|a|","gen.sg":"jambon|un|","poss.1sg":"jambon|um|","poss.2sg":"jambon|un|","poss.3sg":"jambon|u|"}},
+      "es": {"lemma":"jamón","forms":{"pl":"jam|o|n|es|"},"article":"el","gender":"m"}
+    },
+    "example": {"en":"There is still ham in the fridge.","de":"Im Kühlschrank ist noch Schinken.","es":"Todavía hay jamón en la nevera.","tr":"Buzdolabında hâlâ jambon var."},
+    "exampleForm": {"en":"ham","de":"Schinken","es":"jamón","tr":"jambon"}
+  },
+  {
+    "id": "yoghurt", "topic": "food", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"yoghurt","forms":{"pl":"yoghurt|s|"},"variants":["yogurt"]},
+      "de": {"lemma":"Joghurt","forms":{"pl":"Joghurt|s|","dat.pl":"Joghurt|s|"},"article":"der","gender":"m","variants":["Jogurt"]},
+      "tr": {"lemma":"yoğurt","forms":{"pl":"yoğurt|lar|","loc.sg":"yoğurt|ta|","abl.sg":"yoğurt|tan|","acc.sg":"yoğurd|u|","dat.sg":"yoğurd|a|","gen.sg":"yoğurd|un|","poss.1sg":"yoğurd|um|","poss.2sg":"yoğurd|un|","poss.3sg":"yoğurd|u|"}},
+      "es": {"lemma":"yogur","forms":{"pl":"yogur|es|"},"article":"el","gender":"m"}
+    },
+    "example": {"en":"Children like this yoghurt.","de":"Kinder mögen diesen Joghurt.","es":"A los niños les gusta este yogur.","tr":"Çocuklar bu yoğurdu seviyor."},
+    "exampleForm": {"en":"yoghurt","de":"Joghurt","es":"yogur","tr":"yoğurdu"}
+  },
+  {
+    "id": "ice-cream", "topic": "food", "band": 2, "pos": "noun",
+    "hint": {"en":"cold and sweet","de":"kalt und süß","es":"frío y dulce","tr":"soğuk ve tatlı"},
+    "words": {
+      "en": {"lemma":"ice cream","forms":{"pl":"ice cream|s|"}},
+      "de": {"lemma":"Eis","forms":{},"article":"das","gender":"n","also":["Eiscreme","Speiseeis"],"uncountable":true},
+      "tr": {"lemma":"dondurma","forms":{"pl":"dondurma|lar|","loc.sg":"dondurma|da|","abl.sg":"dondurma|dan|","acc.sg":"dondurma|yı|","dat.sg":"dondurma|ya|","gen.sg":"dondurma|nın|","poss.1sg":"dondurma|m|","poss.2sg":"dondurma|n|","poss.3sg":"dondurma|sı|"}},
+      "es": {"lemma":"helado","forms":{"pl":"helado|s|"},"article":"el","gender":"m"}
+    },
+    "example": {"en":"The children want ice cream.","de":"Die Kinder wollen Eis.","es":"Los niños quieren helado.","tr":"Çocuklar dondurma istiyor."},
+    "exampleForm": {"en":"ice cream","de":"Eis","es":"helado","tr":"dondurma"}
+  },
+  {
+    "id": "biscuit", "topic": "food", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"biscuit","forms":{"pl":"biscuit|s|"},"also":["cookie"]},
+      "de": {"lemma":"Keks","forms":{"pl":"Keks|e|","dat.pl":"Keks|en|"},"article":"der","gender":"m","also":["Plätzchen"]},
+      "tr": {"lemma":"bisküvi","forms":{"pl":"bisküvi|ler|","loc.sg":"bisküvi|de|","abl.sg":"bisküvi|den|","acc.sg":"bisküvi|yi|","dat.sg":"bisküvi|ye|","gen.sg":"bisküvi|nin|","poss.1sg":"bisküvi|m|","poss.2sg":"bisküvi|n|","poss.3sg":"bisküvi|si|"},"also":["kurabiye"]},
+      "es": {"lemma":"galleta","forms":{"pl":"galleta|s|"},"article":"la","gender":"f"}
+    },
+    "example": {"en":"I'm eating a biscuit with my tea.","de":"Ich esse einen Keks zum Tee.","es":"Como una galleta con el té.","tr":"Çayla bir bisküvi yiyorum."},
+    "exampleForm": {"en":"biscuit","de":"Keks","es":"galleta","tr":"bisküvi"}
+  },
+  {
+    "id": "sweet.noun", "topic": "food", "band": 2, "pos": "noun",
+    "hint": {"en":"small, children love it","de":"klein, Kinder lieben es","es":"pequeño, gusta a los niños","tr":"küçük, çocuklar sever"},
+    "words": {
+      "en": {"lemma":"sweet","forms":{"pl":"sweet|s|"},"also":["candy"]},
+      "de": {"lemma":"Bonbon","forms":{"pl":"Bonbon|s|","dat.pl":"Bonbon|s|"},"article":"das","gender":"n","also":["Süßigkeit"]},
+      "tr": {"lemma":"şeker","forms":{"pl":"şeker|ler|","loc.sg":"şeker|de|","abl.sg":"şeker|den|","acc.sg":"şeker|i|","dat.sg":"şeker|e|","gen.sg":"şeker|in|","poss.1sg":"şeker|im|","poss.2sg":"şeker|in|","poss.3sg":"şeker|i|"},"also":["şekerleme","bonbon"]},
+      "es": {"lemma":"caramelo","forms":{"pl":"caramelo|s|"},"article":"el","gender":"m","also":["dulce","golosina"]}
+    },
+    "example": {"en":"The child wants a sweet.","de":"Das Kind will ein Bonbon.","es":"El niño quiere un caramelo.","tr":"Çocuk bir şeker istiyor."},
+    "exampleForm": {"en":"sweet","de":"Bonbon","es":"caramelo","tr":"şeker"}
+  },
+  {
+    "id": "jam", "topic": "food", "band": 2, "pos": "noun",
+    "hint": {"en":"on bread","de":"auf dem Brot","es":"en el pan","tr":"ekmeğin üstünde"},
+    "words": {
+      "en": {"lemma":"jam","forms":{"pl":"jam|s|"},"near":["jelly","marmalade"]},
+      "de": {"lemma":"Marmelade","forms":{"pl":"Marmelade|n|","dat.pl":"Marmelade|n|"},"article":"die","gender":"f","also":["Konfitüre"]},
+      "tr": {"lemma":"reçel","forms":{"pl":"reçel|ler|","loc.sg":"reçel|de|","abl.sg":"reçel|den|","acc.sg":"reçel|i|","dat.sg":"reçel|e|","gen.sg":"reçel|in|","poss.1sg":"reçel|im|","poss.2sg":"reçel|in|","poss.3sg":"reçel|i|"}},
+      "es": {"lemma":"mermelada","forms":{"pl":"mermelada|s|"},"article":"la","gender":"f"}
+    },
+    "example": {"en":"There is no jam on the table.","de":"Auf dem Tisch ist keine Marmelade.","es":"No hay mermelada en la mesa.","tr":"Masada reçel yok."},
+    "exampleForm": {"en":"jam","de":"Marmelade","es":"mermelada","tr":"reçel"}
+  },
+  {
+    "id": "honey", "topic": "food", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"honey","forms":{},"uncountable":true},
+      "de": {"lemma":"Honig","forms":{},"article":"der","gender":"m","uncountable":true},
+      "tr": {"lemma":"bal","forms":{"pl":"bal|lar|","loc.sg":"bal|da|","abl.sg":"bal|dan|","acc.sg":"bal|ı|","dat.sg":"bal|a|","gen.sg":"bal|ın|","poss.1sg":"bal|ım|","poss.2sg":"bal|ın|","poss.3sg":"bal|ı|"}},
+      "es": {"lemma":"miel","forms":{"pl":"miel|es|"},"article":"la","gender":"f"}
+    },
+    "example": {"en":"Bears love honey.","de":"Bären lieben Honig.","es":"A los osos les encanta la miel.","tr":"Ayılar balı çok seviyor."},
+    "exampleForm": {"en":"honey","de":"Honig","es":"miel","tr":"balı"}
+  },
+  {
+    "id": "sandwich", "topic": "food", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"sandwich","forms":{"pl":"sandwich|es|"}},
+      "de": {"lemma":"Sandwich","forms":{"pl":"Sandwich|es|","dat.pl":"Sandwich|es|"},"article":"das","gender":"n","also":["belegtes Brot","belegtes Brötchen"]},
+      "tr": {"lemma":"sandviç","forms":{"pl":"sandviç|ler|","loc.sg":"sandviç|te|","abl.sg":"sandviç|ten|","acc.sg":"sandviç|i|","dat.sg":"sandviç|e|","gen.sg":"sandviç|in|","poss.1sg":"sandviç|im|","poss.2sg":"sandviç|in|","poss.3sg":"sandviç|i|"},"near":["tost"]},
+      "es": {"lemma":"bocadillo","forms":{"pl":"bocadillo|s|"},"article":"el","gender":"m","also":["sándwich","bocata","emparedado"]}
+    },
+    "example": {"en":"I'm buying a sandwich at the station.","de":"Ich kaufe am Bahnhof ein Sandwich.","es":"Compro un bocadillo en la estación.","tr":"İstasyonda bir sandviç alıyorum."},
+    "exampleForm": {"en":"sandwich","de":"Sandwich","es":"bocadillo","tr":"sandviç"}
+  },
+  {
+    "id": "dessert", "topic": "food", "band": 2, "pos": "noun",
+    "hint": {"en":"after the meal","de":"nach dem Essen","es":"después de comer","tr":"yemekten sonra"},
+    "words": {
+      "en": {"lemma":"dessert","forms":{"pl":"dessert|s|"},"also":["pudding"]},
+      "de": {"lemma":"Nachtisch","forms":{"pl":"Nachtisch|e|","dat.pl":"Nachtisch|en|"},"article":"der","gender":"m","also":["Dessert","Nachspeise"]},
+      "tr": {"lemma":"tatlı","forms":{"pl":"tatlı|lar|","loc.sg":"tatlı|da|","abl.sg":"tatlı|dan|","acc.sg":"tatlı|yı|","dat.sg":"tatlı|ya|","gen.sg":"tatlı|nın|","poss.1sg":"tatlı|m|","poss.2sg":"tatlı|n|","poss.3sg":"tatlı|sı|"}},
+      "es": {"lemma":"postre","forms":{"pl":"postre|s|"},"article":"el","gender":"m"}
+    },
+    "example": {"en":"What is there for dessert?","de":"Was gibt es zum Nachtisch?","es":"¿Qué hay de postre?","tr":"Tatlı olarak ne var?"},
+    "exampleForm": {"en":"dessert","de":"Nachtisch","es":"postre","tr":"Tatlı"}
+  },
+  {
+    "id": "menu", "topic": "food", "band": 2, "pos": "noun",
+    "hint": {"en":"in a restaurant","de":"im Restaurant","es":"en un restaurante","tr":"restoranda"},
+    "words": {
+      "en": {"lemma":"menu","forms":{"pl":"menu|s|"}},
+      "de": {"lemma":"Speisekarte","forms":{"pl":"Speisekarte|n|","dat.pl":"Speisekarte|n|"},"article":"die","gender":"f","also":["Karte"],"near":["Menü"]},
+      "tr": {"lemma":"menü","forms":{"pl":"menü|ler|","loc.sg":"menü|de|","abl.sg":"menü|den|","acc.sg":"menü|yü|","dat.sg":"menü|ye|","gen.sg":"menü|nün|","poss.1sg":"menü|m|","poss.2sg":"menü|n|","poss.3sg":"menü|sü|"}},
+      "es": {"lemma":"carta","forms":{"pl":"carta|s|"},"article":"la","gender":"f","also":["menú"]}
+    },
+    "example": {"en":"Can we have the menu, please?","de":"Können wir bitte die Speisekarte haben?","es":"¿Nos trae la carta, por favor?","tr":"Menüyü alabilir miyiz lütfen?"},
+    "exampleForm": {"en":"menu","de":"Speisekarte","es":"carta","tr":"Menüyü"}
+  },
+  {
+    "id": "bill", "topic": "food", "band": 2, "pos": "noun",
+    "hint": {"en":"in a restaurant","de":"im Restaurant","es":"en un restaurante","tr":"restoranda"},
+    "words": {
+      "en": {"lemma":"bill","forms":{"pl":"bill|s|"},"also":["check"]},
+      "de": {"lemma":"Rechnung","forms":{"pl":"Rechnung|en|","dat.pl":"Rechnung|en|"},"article":"die","gender":"f"},
+      "tr": {"lemma":"hesap","forms":{"pl":"hesap|lar|","loc.sg":"hesap|ta|","abl.sg":"hesap|tan|","acc.sg":"hesab|ı|","dat.sg":"hesab|a|","gen.sg":"hesab|ın|","poss.1sg":"hesab|ım|","poss.2sg":"hesab|ın|","poss.3sg":"hesab|ı|"}},
+      "es": {"lemma":"cuenta","forms":{"pl":"cuenta|s|"},"article":"la","gender":"f"}
+    },
+    "example": {"en":"The bill, please.","de":"Die Rechnung, bitte.","es":"La cuenta, por favor.","tr":"Hesap, lütfen."},
+    "exampleForm": {"en":"bill","de":"Rechnung","es":"cuenta","tr":"Hesap"}
+  },
+  {
+    "id": "waiter", "topic": "food", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"waiter","forms":{"pl":"waiter|s|"},"also":["waitress","server"]},
+      "de": {"lemma":"Kellner","forms":{"pl":"Kellner","dat.pl":"Kellner|n|"},"article":"der","gender":"m","also":["Kellnerin","Ober"]},
+      "tr": {"lemma":"garson","forms":{"pl":"garson|lar|","loc.sg":"garson|da|","abl.sg":"garson|dan|","acc.sg":"garson|u|","dat.sg":"garson|a|","gen.sg":"garson|un|","poss.1sg":"garson|um|","poss.2sg":"garson|un|","poss.3sg":"garson|u|"}},
+      "es": {"lemma":"camarero","forms":{"pl":"camarero|s|"},"article":"el","gender":"m","also":["camarera","mesero","mozo"]}
+    },
+    "example": {"en":"The waiter brings the coffee.","de":"Der Kellner bringt den Kaffee.","es":"El camarero trae el café.","tr":"Garson kahveyi getiriyor."},
+    "exampleForm": {"en":"waiter","de":"Kellner","es":"camarero","tr":"Garson"}
+  },
+  {
+    "id": "here-you-are", "topic": "food", "band": 2, "pos": "phrase",
+    "hint": {"en":"you give something to somebody","de":"du gibst jemandem etwas","es":"das algo a alguien","tr":"birine bir şey verirken"},
+    "words": {
+      "en": {"lemma":"here you are","forms":{},"also":["here you go"]},
+      "de": {"lemma":"bitte schön","forms":{},"also":["bitte","bitte sehr","hier bitte"],"variants":["bitteschön"]},
+      "tr": {"lemma":"buyurun","forms":{},"also":["buyur","al"],"variants":["buyrun"]},
+      "es": {"lemma":"aquí tiene","forms":{},"also":["aquí tienes","tenga","toma"]}
+    },
+    "example": {"en":"Here you are, your coffee.","de":"Bitte schön, Ihr Kaffee.","es":"Aquí tiene, su café.","tr":"Buyurun, kahveniz."},
+    "exampleForm": {"en":"Here you are","de":"Bitte schön","es":"Aquí tiene","tr":"Buyurun"}
+  },
+  {
+    "id": "cook.person", "topic": "food", "band": 2, "pos": "noun",
+    "hint": {"en":"the person","de":"die Person","es":"la persona","tr":"kişi"},
+    "words": {
+      "en": {"lemma":"cook","forms":{"pl":"cook|s|"},"also":["chef"]},
+      "de": {"lemma":"Koch","forms":{"pl":"K|ö|ch|e|","dat.pl":"K|ö|ch|en|"},"article":"der","gender":"m","also":["Köchin"]},
+      "tr": {"lemma":"aşçı","forms":{"pl":"aşçı|lar|","loc.sg":"aşçı|da|","abl.sg":"aşçı|dan|","acc.sg":"aşçı|yı|","dat.sg":"aşçı|ya|","gen.sg":"aşçı|nın|","poss.1sg":"aşçı|m|","poss.2sg":"aşçı|n|","poss.3sg":"aşçı|sı|"},"also":["şef"],"variants":["ahçı"]},
+      "es": {"lemma":"cocinero","forms":{"pl":"cocinero|s|"},"article":"el","gender":"m","also":["cocinera","chef"]}
+    },
+    "example": {"en":"The cook is very good.","de":"Der Koch ist sehr gut.","es":"El cocinero es muy bueno.","tr":"Aşçı çok iyi."},
+    "exampleForm": {"en":"cook","de":"Koch","es":"cocinero","tr":"Aşçı"}
+  },
+  {
+    "id": "recipe", "topic": "food", "band": 2, "pos": "noun",
+    "hint": {"en":"for cooking","de":"zum Kochen","es":"de cocina","tr":"yemek için"},
+    "words": {
+      "en": {"lemma":"recipe","forms":{"pl":"recipe|s|"}},
+      "de": {"lemma":"Rezept","forms":{"pl":"Rezept|e|","dat.pl":"Rezept|en|"},"article":"das","gender":"n","also":["Kochrezept"]},
+      "tr": {"lemma":"tarif","forms":{"pl":"tarif|ler|","loc.sg":"tarif|te|","abl.sg":"tarif|ten|","acc.sg":"tarif|i|","dat.sg":"tarif|e|","gen.sg":"tarif|in|","poss.1sg":"tarif|im|","poss.2sg":"tarif|in|","poss.3sg":"tarif|i|"},"also":["yemek tarifi"]},
+      "es": {"lemma":"receta","forms":{"pl":"receta|s|"},"article":"la","gender":"f"}
+    },
+    "example": {"en":"Do you have a recipe for this soup?","de":"Hast du ein Rezept für diese Suppe?","es":"¿Tienes una receta para esta sopa?","tr":"Sende bu çorbanın tarifi var mı?"},
+    "exampleForm": {"en":"recipe","de":"Rezept","es":"receta","tr":"tarifi"}
+  },
+  {
+    "id": "taste.verb", "topic": "food", "band": 2, "pos": "verb",
+    "hint": {"en":"a little food","de":"ein wenig Essen","es":"un poco de comida","tr":"biraz yemek"},
+    "words": {
+      "en": {"lemma":"taste","forms":{"pres.she":"taste|s|","ing":"tast|ing|","past":"taste|d|","part":"taste|d|"},"also":["try"]},
+      "de": {"lemma":"probieren","forms":{"pres.ich":"probier|e|","pres.du":"probier|st|","pres.er":"probier|t|","pres.wir":"probier|en|","pres.ihr":"probier|t|","pres.sie":"probier|en|","part":"probier|t|"},"also":["kosten"],"aux":"haben"},
+      "tr": {"lemma":"tatmak","forms":{"yor.1sg":"tad|ıyorum|","yor.2sg":"tad|ıyorsun|","yor.3sg":"tad|ıyor|","yor.1pl":"tad|ıyoruz|","yor.2pl":"tad|ıyorsunuz|","yor.3pl":"tad|ıyorlar|","neg.yor.3sg":"tat|mıyor|","past.1sg":"tat|tım|","past.2sg":"tat|tın|","past.3sg":"tat|tı|","past.1pl":"tat|tık|","past.2pl":"tat|tınız|","past.3pl":"tat|tılar|","inf":"tat|mak|"},"also":["tadına bakmak","denemek"]},
+      "es": {"lemma":"probar","forms":{"pres.yo":"pr|ue|b|o|","pres.tu":"pr|ue|b|as|","pres.el":"pr|ue|b|a|","pres.nosotros":"prob|amos|","pres.vosotros":"prob|áis|","pres.ellos":"pr|ue|b|an|","indef.yo":"prob|é|","indef.tu":"prob|aste|","indef.el":"prob|ó|","indef.nosotros":"prob|amos|","indef.vosotros":"prob|asteis|","indef.ellos":"prob|aron|","part":"prob|ado|","ger":"prob|ando|"},"near":["saborear"]}
+    },
+    "example": {"en":"Do you want to taste the soup?","de":"Willst du die Suppe probieren?","es":"¿Quieres probar la sopa?","tr":"Çorbayı tatmak ister misin?"},
+    "exampleForm": {"en":"taste","de":"probieren","es":"probar","tr":"tatmak"}
+  },
+  {
+    "id": "sweet.adj", "topic": "food", "band": 2, "pos": "adj",
+    "hint": {"en":"like sugar","de":"wie Zucker","es":"como el azúcar","tr":"şeker gibi"},
+    "words": {
+      "en": {"lemma":"sweet","forms":{}},
+      "de": {"lemma":"süß","forms":{}},
+      "tr": {"lemma":"tatlı","forms":{},"also":["şekerli"]},
+      "es": {"lemma":"dulce","forms":{"f":"dulce","pl":"dulce|s|","f.pl":"dulce|s|"}}
+    },
+    "example": {"en":"The cake is too sweet.","de":"Der Kuchen ist zu süß.","es":"La tarta es demasiado dulce.","tr":"Pasta çok tatlı."},
+    "exampleForm": {"en":"sweet","de":"süß","es":"dulce","tr":"tatlı"}
+  },
+  {
+    "id": "salty", "topic": "food", "band": 2, "pos": "adj",
+    "words": {
+      "en": {"lemma":"salty","forms":{}},
+      "de": {"lemma":"salzig","forms":{}},
+      "tr": {"lemma":"tuzlu","forms":{}},
+      "es": {"lemma":"salado","forms":{"f":"salad|a|","pl":"salad|os|","f.pl":"salad|as|"}}
+    },
+    "example": {"en":"The soup is too salty.","de":"Die Suppe ist zu salzig.","es":"La sopa está demasiado salada.","tr":"Çorba çok tuzlu."},
+    "exampleForm": {"en":"salty","de":"salzig","es":"salada","tr":"tuzlu"}
+  },
+  {
+    "id": "sour", "topic": "food", "band": 2, "pos": "adj",
+    "hint": {"en":"like a lemon","de":"wie eine Zitrone","es":"como un limón","tr":"limon gibi"},
+    "words": {
+      "en": {"lemma":"sour","forms":{}},
+      "de": {"lemma":"sauer","forms":{}},
+      "tr": {"lemma":"ekşi","forms":{}},
+      "es": {"lemma":"ácido","forms":{"f":"ácid|a|","pl":"ácid|os|","f.pl":"ácid|as|"},"also":["agrio"]}
+    },
+    "example": {"en":"This orange is very sour.","de":"Diese Orange ist sehr sauer.","es":"Esta naranja es muy ácida.","tr":"Bu portakal çok ekşi."},
+    "exampleForm": {"en":"sour","de":"sauer","es":"ácida","tr":"ekşi"}
+  },
+  {
+    "id": "spicy", "topic": "food", "band": 2, "pos": "adj",
+    "hint": {"en":"hot food","de":"vom Essen","es":"la comida","tr":"yemek, biberli"},
+    "words": {
+      "en": {"lemma":"spicy","forms":{},"also":["hot"]},
+      "de": {"lemma":"scharf","forms":{}},
+      "tr": {"lemma":"acı","forms":{},"near":["baharatlı"]},
+      "es": {"lemma":"picante","forms":{"f":"picante","pl":"picante|s|","f.pl":"picante|s|"},"also":["picoso"]}
+    },
+    "example": {"en":"Is this food spicy?","de":"Ist dieses Essen scharf?","es":"¿Esta comida es picante?","tr":"Bu yemek acı mı?"},
+    "exampleForm": {"en":"spicy","de":"scharf","es":"picante","tr":"acı"}
+  },
+  {
+    "id": "fresh", "topic": "food", "band": 2, "pos": "adj",
+    "hint": {"en":"bread or fish","de":"Brot oder Fisch","es":"el pan o el pescado","tr":"ekmek ya da balık"},
+    "words": {
+      "en": {"lemma":"fresh","forms":{}},
+      "de": {"lemma":"frisch","forms":{}},
+      "tr": {"lemma":"taze","forms":{}},
+      "es": {"lemma":"fresco","forms":{"f":"fresc|a|","pl":"fresc|os|","f.pl":"fresc|as|"}}
+    },
+    "example": {"en":"The bread is still fresh.","de":"Das Brot ist noch frisch.","es":"El pan todavía está fresco.","tr":"Ekmek hâlâ taze."},
+    "exampleForm": {"en":"fresh","de":"frisch","es":"fresco","tr":"taze"}
+  },
+  {
+    "id": "cut", "topic": "food", "band": 2, "pos": "verb",
+    "words": {
+      "en": {"lemma":"cut","forms":{"pres.she":"cut|s|","ing":"cut|ting|","past":"cut","part":"cut"}},
+      "de": {"lemma":"schneiden","forms":{"pres.ich":"schneid|e|","pres.du":"schneid|est|","pres.er":"schneid|et|","pres.wir":"schneid|en|","pres.ihr":"schneid|et|","pres.sie":"schneid|en|","part":"|ge|schn|itten|"},"aux":"haben"},
+      "tr": {"lemma":"kesmek","forms":{"yor.1sg":"kes|iyorum|","yor.2sg":"kes|iyorsun|","yor.3sg":"kes|iyor|","yor.1pl":"kes|iyoruz|","yor.2pl":"kes|iyorsunuz|","yor.3pl":"kes|iyorlar|","neg.yor.3sg":"kes|miyor|","past.1sg":"kes|tim|","past.2sg":"kes|tin|","past.3sg":"kes|ti|","past.1pl":"kes|tik|","past.2pl":"kes|tiniz|","past.3pl":"kes|tiler|","inf":"kes|mek|"}},
+      "es": {"lemma":"cortar","forms":{"pres.yo":"cort|o|","pres.tu":"cort|as|","pres.el":"cort|a|","pres.nosotros":"cort|amos|","pres.vosotros":"cort|áis|","pres.ellos":"cort|an|","indef.yo":"cort|é|","indef.tu":"cort|aste|","indef.el":"cort|ó|","indef.nosotros":"cort|amos|","indef.vosotros":"cort|asteis|","indef.ellos":"cort|aron|","part":"cort|ado|","ger":"cort|ando|"}}
+    },
+    "example": {"en":"I'm cutting the bread.","de":"Ich schneide das Brot.","es":"Corto el pan.","tr":"Ekmeği kesiyorum."},
+    "exampleForm": {"en":"cutting","de":"schneide","es":"Corto","tr":"kesiyorum"}
+  },
+  {
+    "id": "bake", "topic": "food", "band": 2, "pos": "verb",
+    "words": {
+      "en": {"lemma":"bake","forms":{"pres.she":"bake|s|","ing":"bak|ing|","past":"bake|d|","part":"bake|d|"}},
+      "de": {"lemma":"backen","forms":{"pres.ich":"back|e|","pres.du":"back|st|","pres.er":"back|t|","pres.wir":"back|en|","pres.ihr":"back|t|","pres.sie":"back|en|","part":"|ge|back|en|"},"aux":"haben"},
+      "tr": {"lemma":"fırında pişirmek","forms":{"yor.1sg":"fırında pişir|iyorum|","yor.2sg":"fırında pişir|iyorsun|","yor.3sg":"fırında pişir|iyor|","yor.1pl":"fırında pişir|iyoruz|","yor.2pl":"fırında pişir|iyorsunuz|","yor.3pl":"fırında pişir|iyorlar|","neg.yor.3sg":"fırında pişir|miyor|","past.1sg":"fırında pişir|dim|","past.2sg":"fırında pişir|din|","past.3sg":"fırında pişir|di|","past.1pl":"fırında pişir|dik|","past.2pl":"fırında pişir|diniz|","past.3pl":"fırında pişir|diler|","inf":"fırında pişir|mek|"},"also":["pişirmek"]},
+      "es": {"lemma":"hornear","forms":{"pres.yo":"horne|o|","pres.tu":"horne|as|","pres.el":"horne|a|","pres.nosotros":"horne|amos|","pres.vosotros":"horne|áis|","pres.ellos":"horne|an|","indef.yo":"horne|é|","indef.tu":"horne|aste|","indef.el":"horne|ó|","indef.nosotros":"horne|amos|","indef.vosotros":"horne|asteis|","indef.ellos":"horne|aron|","part":"horne|ado|","ger":"horne|ando|"},"also":["cocer"]}
+    },
+    "example": {"en":"We are baking the bread.","de":"Wir backen das Brot.","es":"Horneamos el pan.","tr":"Ekmeği fırında pişiriyoruz."},
+    "exampleForm": {"en":"baking","de":"backen","es":"Horneamos","tr":"fırında pişiriyoruz"}
+  },
+  {
+    "id": "fry", "topic": "food", "band": 2, "pos": "verb",
+    "words": {
+      "en": {"lemma":"fry","forms":{"pres.she":"fr|ies|","ing":"fry|ing|","past":"fr|ied|","part":"fr|ied|"}},
+      "de": {"lemma":"braten","forms":{"pres.ich":"brat|e|","pres.du":"br|ä|t|st|","pres.er":"br|ä|t","pres.wir":"brat|en|","pres.ihr":"brat|et|","pres.sie":"brat|en|","part":"|ge|brat|en|"},"also":["frittieren","anbraten"],"aux":"haben"},
+      "tr": {"lemma":"kızartmak","forms":{"yor.1sg":"kızart|ıyorum|","yor.2sg":"kızart|ıyorsun|","yor.3sg":"kızart|ıyor|","yor.1pl":"kızart|ıyoruz|","yor.2pl":"kızart|ıyorsunuz|","yor.3pl":"kızart|ıyorlar|","neg.yor.3sg":"kızart|mıyor|","past.1sg":"kızart|tım|","past.2sg":"kızart|tın|","past.3sg":"kızart|tı|","past.1pl":"kızart|tık|","past.2pl":"kızart|tınız|","past.3pl":"kızart|tılar|","inf":"kızart|mak|"}},
+      "es": {"lemma":"freír","forms":{"pres.yo":"fr|ío|","pres.tu":"fr|íes|","pres.el":"fr|íe|","pres.nosotros":"fre|ímos|","pres.vosotros":"fre|ís|","pres.ellos":"fr|íen|","indef.yo":"fre|í|","indef.tu":"fre|íste|","indef.el":"fr|io|","indef.nosotros":"fre|ímos|","indef.vosotros":"fre|ísteis|","indef.ellos":"fr|ieron|","part":"fr|ito|","ger":"fr|iendo|"}}
+    },
+    "example": {"en":"I'm frying the fish.","de":"Ich brate den Fisch.","es":"Frío el pescado.","tr":"Balığı kızartıyorum."},
+    "exampleForm": {"en":"frying","de":"brate","es":"Frío","tr":"kızartıyorum"}
+  },
+  {
+    "id": "beer", "topic": "food", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"beer","forms":{"pl":"beer|s|"}},
+      "de": {"lemma":"Bier","forms":{"pl":"Bier|e|","dat.pl":"Bier|en|"},"article":"das","gender":"n"},
+      "tr": {"lemma":"bira","forms":{"pl":"bira|lar|","loc.sg":"bira|da|","abl.sg":"bira|dan|","acc.sg":"bira|yı|","dat.sg":"bira|ya|","gen.sg":"bira|nın|","poss.1sg":"bira|m|","poss.2sg":"bira|n|","poss.3sg":"bira|sı|"}},
+      "es": {"lemma":"cerveza","forms":{"pl":"cerveza|s|"},"article":"la","gender":"f"}
+    },
+    "example": {"en":"My father is drinking a beer.","de":"Mein Vater trinkt ein Bier.","es":"Mi padre bebe una cerveza.","tr":"Babam bir bira içiyor."},
+    "exampleForm": {"en":"beer","de":"Bier","es":"cerveza","tr":"bira"}
+  },
+  {
+    "id": "wine", "topic": "food", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"wine","forms":{"pl":"wine|s|"}},
+      "de": {"lemma":"Wein","forms":{"pl":"Wein|e|","dat.pl":"Wein|en|"},"article":"der","gender":"m"},
+      "tr": {"lemma":"şarap","forms":{"pl":"şarap|lar|","loc.sg":"şarap|ta|","abl.sg":"şarap|tan|","acc.sg":"şarab|ı|","dat.sg":"şarab|a|","gen.sg":"şarab|ın|","poss.1sg":"şarab|ım|","poss.2sg":"şarab|ın|","poss.3sg":"şarab|ı|"}},
+      "es": {"lemma":"vino","forms":{"pl":"vino|s|"},"article":"el","gender":"m"}
+    },
+    "example": {"en":"This wine is from Spain.","de":"Dieser Wein kommt aus Spanien.","es":"Este vino es de España.","tr":"Bu şarap İspanya'dan."},
+    "exampleForm": {"en":"wine","de":"Wein","es":"vino","tr":"şarap"}
+  },
+  {
+    "id": "enjoy-your-meal", "topic": "food", "band": 2, "pos": "phrase",
+    "words": {
+      "en": {"lemma":"enjoy your meal","forms":{},"also":["bon appetit"]},
+      "de": {"lemma":"guten Appetit","forms":{},"near":["Mahlzeit"]},
+      "tr": {"lemma":"afiyet olsun","forms":{}},
+      "es": {"lemma":"que aproveche","forms":{},"also":["buen provecho","buen apetito"]}
+    },
+    "example": {"en":"The food is ready, enjoy your meal.","de":"Das Essen ist fertig, guten Appetit.","es":"La comida está lista, que aproveche.","tr":"Yemek hazır, afiyet olsun."},
+    "exampleForm": {"en":"enjoy your meal","de":"guten Appetit","es":"que aproveche","tr":"afiyet olsun"}
+  },
+  {
+    "id": "vegetarian", "topic": "food", "band": 2, "pos": "adj",
+    "words": {
+      "en": {"lemma":"vegetarian","forms":{},"also":["veggie"]},
+      "de": {"lemma":"vegetarisch","forms":{}},
+      "tr": {"lemma":"vejetaryen","forms":{},"also":["etsiz"]},
+      "es": {"lemma":"vegetariano","forms":{"f":"vegetarian|a|","pl":"vegetarian|os|","f.pl":"vegetarian|as|"}}
+    },
+    "example": {"en":"This soup is vegetarian.","de":"Diese Suppe ist vegetarisch.","es":"Esta sopa es vegetariana.","tr":"Bu çorba vejetaryen."},
+    "exampleForm": {"en":"vegetarian","de":"vegetarisch","es":"vegetariana","tr":"vejetaryen"}
+  },
+  {
+    "id": "piece", "topic": "food", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"piece","forms":{"pl":"piece|s|"},"also":["slice","bit"]},
+      "de": {"lemma":"Stück","forms":{"pl":"Stück|e|","dat.pl":"Stück|en|"},"article":"das","gender":"n"},
+      "tr": {"lemma":"parça","forms":{"pl":"parça|lar|","loc.sg":"parça|da|","abl.sg":"parça|dan|","acc.sg":"parça|yı|","dat.sg":"parça|ya|","gen.sg":"parça|nın|","poss.1sg":"parça|m|","poss.2sg":"parça|n|","poss.3sg":"parça|sı|"},"also":["dilim"]},
+      "es": {"lemma":"trozo","forms":{"pl":"trozo|s|"},"article":"el","gender":"m","also":["pedazo","porción","pieza"]}
+    },
+    "example": {"en":"Would you like a piece of cake?","de":"Möchtest du ein Stück Kuchen?","es":"¿Quieres un trozo de tarta?","tr":"Bir parça pasta ister misin?"},
+    "exampleForm": {"en":"piece","de":"Stück","es":"trozo","tr":"parça"}
+  },
+  {
+    "id": "have-breakfast", "topic": "food", "band": 2, "pos": "verb",
+    "words": {
+      "en": {"lemma":"have breakfast","forms":{"pres.she":"ha|s| breakfast","ing":"hav|ing| breakfast","past":"ha|d| breakfast","part":"ha|d| breakfast"},"also":["eat breakfast"]},
+      "de": {"lemma":"frühstücken","forms":{"pres.ich":"frühstück|e|","pres.du":"frühstück|st|","pres.er":"frühstück|t|","pres.wir":"frühstück|en|","pres.ihr":"frühstück|t|","pres.sie":"frühstück|en|","part":"|ge|frühstück|t|"},"aux":"haben"},
+      "tr": {"lemma":"kahvaltı yapmak","forms":{"yor.1sg":"kahvaltı yap|ıyorum|","yor.2sg":"kahvaltı yap|ıyorsun|","yor.3sg":"kahvaltı yap|ıyor|","yor.1pl":"kahvaltı yap|ıyoruz|","yor.2pl":"kahvaltı yap|ıyorsunuz|","yor.3pl":"kahvaltı yap|ıyorlar|","neg.yor.3sg":"kahvaltı yap|mıyor|","past.1sg":"kahvaltı yap|tım|","past.2sg":"kahvaltı yap|tın|","past.3sg":"kahvaltı yap|tı|","past.1pl":"kahvaltı yap|tık|","past.2pl":"kahvaltı yap|tınız|","past.3pl":"kahvaltı yap|tılar|","inf":"kahvaltı yap|mak|"},"also":["kahvaltı etmek"]},
+      "es": {"lemma":"desayunar","forms":{"pres.yo":"desayun|o|","pres.tu":"desayun|as|","pres.el":"desayun|a|","pres.nosotros":"desayun|amos|","pres.vosotros":"desayun|áis|","pres.ellos":"desayun|an|","indef.yo":"desayun|é|","indef.tu":"desayun|aste|","indef.el":"desayun|ó|","indef.nosotros":"desayun|amos|","indef.vosotros":"desayun|asteis|","indef.ellos":"desayun|aron|","part":"desayun|ado|","ger":"desayun|ando|"}}
+    },
+    "example": {"en":"I have breakfast at seven.","de":"Ich frühstücke um sieben.","es":"Desayuno a las siete.","tr":"Saat yedide kahvaltı yapıyorum."},
+    "exampleForm": {"en":"have breakfast","de":"frühstücke","es":"Desayuno","tr":"kahvaltı yapıyorum"}
+  },
+  {
+    "id": "beef", "topic": "food", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"beef","forms":{},"uncountable":true},
+      "de": {"lemma":"Rindfleisch","forms":{},"article":"das","gender":"n","also":["Rind"],"uncountable":true},
+      "tr": {"lemma":"sığır eti","forms":{"pl":"sığır eti|ler|","loc.sg":"sığır eti|de|","abl.sg":"sığır eti|den|","acc.sg":"sığır eti|yi|","dat.sg":"sığır eti|ye|","gen.sg":"sığır eti|nin|","poss.1sg":"sığır eti|m|","poss.2sg":"sığır eti|n|","poss.3sg":"sığır eti|si|"},"also":["dana eti"]},
+      "es": {"lemma":"ternera","forms":{"pl":"ternera|s|"},"article":"la","gender":"f","also":["carne de vaca","carne de res","vacuno"]}
+    },
+    "example": {"en":"We eat beef with rice.","de":"Wir essen Rindfleisch mit Reis.","es":"Comemos ternera con arroz.","tr":"Pilavla sığır eti yiyoruz."},
+    "exampleForm": {"en":"beef","de":"Rindfleisch","es":"ternera","tr":"sığır eti"}
   }
 ]

@@ -1,0 +1,233 @@
+[ball]
+ex: The dog wants the *ball*. | Der Hund will den *Ball*. | El perro quiere la *pelota*. | Köpek *topu* istiyor.
+de: pl Bälle
+es: also balón
+
+[swimming-pool]
+ex: The hotel has a *swimming pool*. | Das Hotel hat ein *Schwimmbad*. | El hotel tiene *piscina*. | Otelin *yüzme havuzu* var.
+en: also pool
+de: also Pool; pl Schwimmbäder
+es: also alberca, pileta
+tr: also havuz
+
+[concert]
+ex: The *concert* starts at nine. | Das *Konzert* beginnt um neun. | El *concierto* empieza a las nueve. | *Konser* saat dokuzda başlıyor.
+de: pl Konzerte
+
+[radio]
+ex: There is a *radio* in the kitchen. | In der Küche ist ein *Radio*. | Hay una *radio* en la cocina. | Mutfakta bir *radyo* var.
+de: pl Radios
+
+[win]
+ex: My friend often *wins*. | Mein Freund *gewinnt* oft. | Mi amigo *gana* a menudo. | Arkadaşım sık sık *kazanıyor*.
+
+[lose.game]
+ex: We *lose* every game. | Wir *verlieren* jedes Spiel. | *Perdemos* todos los partidos. | Her maçı *kaybediyoruz*.
+tr: also yenilmek
+
+[theatre]
+ex: We often go to the *theatre*. | Wir gehen oft ins *Theater*. | Vamos a menudo al *teatro*. | Sık sık *tiyatroya* gidiyoruz.
+en: also theater
+de: pl Theater
+
+[piano]
+ex: The *piano* is in the living room. | Das *Klavier* steht im Wohnzimmer. | El *piano* está en el salón. | *Piyano* oturma odasında.
+de: also Piano; pl Klaviere
+
+[paint.verb]
+ex: The children are *painting* in the kitchen. | Die Kinder *malen* in der Küche. | Los niños *pintan* en la cocina. | Çocuklar mutfakta *resim yapıyor*.
+tr: also boyamak
+
+[draw.verb]
+ex: He is *drawing* a house. | Er *zeichnet* ein Haus. | *Dibuja* una casa. | Bir ev *çiziyor*.
+de: near malen
+tr: also resim çizmek
+
+[toy]
+ex: The *toy* is broken. | Das *Spielzeug* ist kaputt. | El *juguete* está roto. | *Oyuncak* bozuk.
+de: also Spielsachen; pl Spielzeuge
+
+[video]
+ex: I'm watching a *video* about animals. | Ich sehe ein *Video* über Tiere. | Veo un *vídeo* sobre animales. | Hayvanlar hakkında bir *video* izliyorum.
+de: pl Videos
+es: var video
+
+[celebrate]
+ex: We are *celebrating* her birthday. | Wir *feiern* ihren Geburtstag. | *Celebramos* su cumpleaños. | Onun doğum gününü *kutluyoruz*.
+es: also festejar
+
+[come-along]
+ex: My sister wants to *come along*. | Meine Schwester will *mitkommen*. | Mi hermana nos quiere *acompañar*. | Kız kardeşim *birlikte gelmek* istiyor.
+en: also come too, come with us, join
+de: also mitgehen
+es: also venir, venir también
+tr: also beraber gelmek, eşlik etmek
+
+[take-photo]
+ex: I want to *take a photo* here. | Ich will hier *fotografieren*. | Quiero *hacer una foto* aquí. | Burada *fotoğraf çekmek* istiyorum.
+en: also take a picture, photograph
+de: also ein Foto machen, Fotos machen
+es: also sacar una foto, tomar una foto, fotografiar
+
+[tennis]
+ex: They play *tennis* on Sunday. | Sie spielen am Sonntag *Tennis*. | Juegan al *tenis* el domingo. | Pazar günü *tenis* oynuyorlar.
+en: pl -
+de: pl -
+es: pl -
+tr: pl -
+
+[basketball]
+ex: *Basketball* is a fast game. | *Basketball* ist ein schnelles Spiel. | El *baloncesto* es un juego rápido. | *Basketbol* hızlı bir oyun.
+en: pl -
+de: pl -
+es: also básquetbol, básquet; pl -
+tr: pl -
+
+[chess]
+ex: My grandfather loves *chess*. | Mein Großvater liebt *Schach*. | A mi abuelo le encanta el *ajedrez*. | Büyükbabam *satrancı* çok seviyor.
+en: pl -
+de: pl -
+es: pl -
+tr: pl -
+
+[team]
+ex: The *team* is very strong. | Die *Mannschaft* ist sehr stark. | El *equipo* es muy fuerte. | *Takım* çok güçlü.
+de: also Team; pl Mannschaften
+tr: also ekip
+
+[player]
+ex: This *player* is very fast. | Dieser *Spieler* ist sehr schnell. | Este *jugador* es muy rápido. | Bu *oyuncu* çok hızlı.
+de: also Spielerin; pl Spieler
+es: also jugadora
+
+[goal.sport]
+ex: That's a beautiful *goal*. | Das ist ein schönes *Tor*. | Es un *gol* bonito. | Bu güzel bir *gol*.
+de: also Treffer; pl Tore
+
+[stadium]
+ex: The *stadium* is full today. | Das *Stadion* ist heute voll. | Hoy el *estadio* está lleno. | *Stadyum* bugün dolu.
+de: pl Stadien
+tr: also stat
+
+[gym]
+ex: I go to the *gym* twice a week. | Ich gehe zweimal pro Woche ins *Fitnessstudio*. | Voy al *gimnasio* dos veces por semana. | Haftada iki kez *spor salonuna* gidiyorum.
+en: also fitness centre
+de: also Fitnesscenter; pl Fitnessstudios
+
+[train.verb]
+ex: The team *trains* every morning. | Die Mannschaft *trainiert* jeden Morgen. | El equipo *entrena* todas las mañanas. | Takım her sabah *antrenman yapıyor*.
+en: also practise, work out
+es: also entrenarse
+tr: also idman yapmak
+
+[ride-a-bike]
+ex: My daughter wants to *ride a bike*. | Meine Tochter will *Fahrrad fahren*. | Mi hija quiere *montar en bicicleta*. | Kızım *bisiklete binmek* istiyor.
+en: also cycle
+de: also Rad fahren
+es: also andar en bicicleta, ir en bicicleta
+tr: also bisiklet sürmek
+
+[hike]
+ex: We often *hike* in the mountains. | Wir *wandern* oft in den Bergen. | A menudo *hacemos senderismo* en la montaña. | Dağlarda sık sık *doğa yürüyüşü yapıyoruz*.
+en: also go hiking
+es: also ir de excursión
+
+[novel]
+ex: This *novel* is very exciting. | Dieser *Roman* ist sehr spannend. | Esta *novela* es muy emocionante. | Bu *roman* çok heyecanlı.
+de: pl Romane
+
+[magazine]
+ex: I'm reading a *magazine* about cars. | Ich lese eine *Zeitschrift* über Autos. | Leo una *revista* de coches. | Arabalar hakkında bir *dergi* okuyorum.
+de: also Magazin; pl Zeitschriften
+
+[actor]
+ex: The *actor* is very famous. | Der *Schauspieler* ist sehr berühmt. | El *actor* es muy famoso. | *Oyuncu* çok ünlü.
+en: also actress
+de: also Schauspielerin; pl Schauspieler
+es: also actriz
+tr: also aktör, aktris
+
+[singer]
+ex: The *singer* has a beautiful voice. | Der *Sänger* hat eine schöne Stimme. | El *cantante* tiene una voz bonita. | *Şarkıcının* güzel bir sesi var.
+de: also Sängerin; pl Sänger
+
+[ticket.entry]
+ex: The *tickets* are too expensive. | Die *Eintrittskarten* sind zu teuer. | Las *entradas* son demasiado caras. | *Biletler* çok pahalı.
+de: also Ticket, Karte; pl Eintrittskarten
+es: also boleto, tique
+
+[programme]
+ex: This *programme* is for children. | Diese *Sendung* ist für Kinder. | Este *programa* es para niños. | Bu *program* çocuklar için.
+en: also show, program
+de: also Fernsehsendung, Programm; pl Sendungen
+
+[series]
+ex: We're watching a new *series*. | Wir sehen eine neue *Serie*. | Vemos una *serie* nueva. | Yeni bir *dizi* izliyoruz.
+de: pl Serien
+
+[news]
+ex: My father watches the *news*. | Mein Vater sieht die *Nachrichten*. | Mi padre ve las *noticias*. | Babam *haberleri* izliyor.
+en: pl -
+es: also telediario, noticiero, informativo
+
+[have-fun]
+ex: The children are *having fun*. | Die Kinder *haben Spaß*. | Los niños *se divierten*. | Çocuklar *eğleniyor*.
+en: also enjoy yourself
+de: also sich amüsieren
+es: also pasarlo bien, pasarla bien
+
+[picnic]
+ex: We're having a *picnic* in the park. | Wir machen ein *Picknick* im Park. | Hacemos un *pícnic* en el parque. | Parkta *piknik* yapıyoruz.
+de: pl Picknicks
+es: var picnic
+
+[fish.verb]
+ex: My uncle *fishes* in the lake. | Mein Onkel *angelt* im See. | Mi tío *pesca* en el lago. | Amcam gölde *balık tutuyor*.
+en: also go fishing
+de: also fischen
+
+[funny]
+ex: This film is very *funny*. | Dieser Film ist sehr *lustig*. | Esta película es muy *divertida*. | Bu film çok *komik*.
+en: also amusing
+de: also witzig, komisch
+es: also gracioso
+tr: also gülünç
+
+[exciting]
+ex: The game is very *exciting*. | Das Spiel ist sehr *spannend*. | El partido es muy *emocionante*. | Maç çok *heyecanlı*.
+de: also aufregend
+es: also apasionante
+tr: also heyecan verici
+
+[popular]
+ex: This song is very *popular*. | Dieses Lied ist sehr *beliebt*. | Esta canción es muy *popular*. | Bu şarkı çok *popüler*.
+de: also populär
+
+[surprise.noun]
+ex: I have a *surprise* for you. | Ich habe eine *Überraschung* für dich. | Tengo una *sorpresa* para ti. | Sana bir *sürprizim* var.
+de: pl Überraschungen
+
+[smile.verb]
+ex: She always *smiles*. | Sie *lächelt* immer. | Siempre *sonríe*. | Her zaman *gülümsüyor*.
+
+[prefer]
+ex: I *prefer* tea. | Ich *bevorzuge* Tee. | *Prefiero* el té. | Çayı *tercih ediyorum*.
+de: also lieber mögen, vorziehen
+tr: also yeğlemek
+
+[camera]
+ex: My *camera* takes good photos. | Meine *Kamera* macht gute Fotos. | Mi *cámara* hace buenas fotos. | *Kameram* iyi fotoğraf çekiyor.
+de: also Fotoapparat; pl Kameras
+es: also cámara de fotos
+tr: also fotoğraf makinesi
+
+[relax]
+ex: I *relax* on the beach. | Ich *entspanne mich* am Strand. | *Me relajo* en la playa. | Plajda *rahatlıyorum*.
+de: also entspannen; near sich ausruhen
+es: near descansar
+tr: also gevşemek; near dinlenmek
+
+[headphones]
+ex: These *headphones* are very good. | Diese *Kopfhörer* sind sehr gut. | Estos *auriculares* son muy buenos. | Bu *kulaklık* çok iyi.
+en: also earphones
+es: also cascos, audífonos

@@ -81,6 +81,7 @@ export const EN_VERBS = new Map(
     'lie down': { past: 'lay', part: 'lain' },
     lose: { past: 'lost', part: 'lost' },
     mean: { past: 'meant', part: 'meant' },
+    make: { past: 'made', part: 'made' },
     meet: { past: 'met', part: 'met' },
     pay: { past: 'paid', part: 'paid' },
     put: { past: 'put', part: 'put' },

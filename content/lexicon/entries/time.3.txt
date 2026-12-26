@@ -1,0 +1,17 @@
+[moment]
+ex: It's a beautiful *moment*. | Das ist ein schöner *Moment*. | Es un *momento* bonito. | Bu güzel bir *an*.
+de: also Augenblick; pl Momente
+es: also instante
+
+[one-moment]
+ex: *One moment, please*, I'm coming. | *Einen Moment, bitte*, ich komme. | *Un momento, por favor*, ya voy. | *Bir dakika lütfen*, geliyorum.
+en: also one moment, just a moment
+de: also einen Moment, Moment bitte, einen Augenblick
+es: also un momento
+tr: also bir dakika, bir saniye
+
+[stop.halt]
+ex: The bus has to *stop* here. | Der Bus muss hier *anhalten*. | El autobús tiene que *pararse* aquí. | Otobüs burada *durmak* zorunda.
+de: also halten, stoppen
+es: also parar, detenerse
+tr: near durdurmak

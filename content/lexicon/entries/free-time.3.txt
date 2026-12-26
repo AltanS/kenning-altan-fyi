@@ -1,0 +1,4 @@
+[barbecue]
+ex: We're *having a barbecue* in the garden. | Wir *grillen* im Garten. | *Hacemos una barbacoa* en el jardín. | Bahçede *mangal yapıyoruz*.
+en: also barbecue, grill
+es: also hacer un asado

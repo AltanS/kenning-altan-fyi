@@ -1,10 +1,17 @@
+[like]
+ex: I *like* this song. | Ich *mag* dieses Lied. | Me *gusta* esta canción. | Bu şarkıyı *seviyorum*.
+en: near love
+de: also gefallen, gernhaben; near lieben
+es: near querer, amar
+tr: also hoşlanmak, beğenmek
+
 [music]
 ex: This *music* is very beautiful. | Diese *Musik* ist sehr schön. | Esta *música* es muy bonita. | Bu *müzik* çok güzel.
 en: pl -
 de: pl -
 
 [song]
-ex: She is singing an old *song*. | Sie singt ein altes *Lied*. | Canta una *canción* vieja. | Eski bir *şarkı* söylüyor.
+ex: She is singing an old *song*. | Sie singt ein altes *Lied*. | Canta una *canción* antigua. | Eski bir *şarkı* söylüyor.
 de: also Song; pl Lieder
 
 [film]
@@ -39,12 +46,8 @@ de: pl -
 ex: The boys play *football* in the park. | Die Jungen spielen im Park *Fußball*. | Los chicos juegan al *fútbol* en el parque. | Erkek çocuklar parkta *futbol* oynuyor.
 en: also soccer; pl -
 de: pl -
-es: pl -
-
-[ball]
-ex: The dog wants the *ball*. | Der Hund will den *Ball*. | El perro quiere la *pelota*. | Köpek *topu* istiyor.
-de: pl Bälle
-es: also balón
+es: var futbol; pl -
+tr: pl -
 
 [game]
 ex: This *game* is very easy. | Dieses *Spiel* ist sehr einfach. | Este *juego* es muy fácil. | Bu *oyun* çok kolay.
@@ -64,7 +67,7 @@ es: near jugar
 tr: near oynamak
 
 [swim]
-ex: In summer we *swim* in the sea. | Im Sommer *schwimmen* wir im Meer. | En verano *nadamos* en el mar. | Yazın denizde *yüzüyoruz*.
+ex: We *swim* in the sea in summer. | Im Sommer *schwimmen* wir im Meer. | En verano *nadamos* en el mar. | Yazın denizde *yüzüyoruz*.
 
 [dance]
 ex: They are *dancing* in the kitchen. | Sie *tanzen* in der Küche. | *Bailan* en la cocina. | Mutfakta *dans ediyorlar*.
@@ -96,13 +99,14 @@ tr: near bakmak
 [look-at]
 ex: We want to *look at* the photos. | Wir wollen die Fotos *ansehen*. | Queremos *mirar* las fotos. | Fotoğraflara *bakmak* istiyoruz.
 en: near see
-de: also anschauen; near sehen
+de: also anschauen, schauen, gucken, angucken; near sehen
 es: near ver
 tr: near görmek
 
 [watch-tv]
 ex: Today I want to *watch television*. | Heute will ich *fernsehen*. | Hoy quiero *ver la televisión*. | Bugün *televizyon izlemek* istiyorum.
 en: also watch TV
+de: also Fernsehen schauen
 es: also ver la tele
 tr: also televizyon seyretmek
 
@@ -138,30 +142,12 @@ de: also einen Spaziergang machen
 es: also dar un paseo; near caminar
 tr: also yürüyüşe çıkmak; near yürümek
 
-[swimming-pool]
-ex: The hotel has a *swimming pool*. | Das Hotel hat ein *Schwimmbad*. | El hotel tiene *piscina*. | Otelin *yüzme havuzu* var.
-en: also pool
-de: also Pool; pl Schwimmbäder
-es: also alberca, pileta
-tr: also havuz
-
-[concert]
-ex: The *concert* starts at nine. | Das *Konzert* beginnt um neun. | El *concierto* empieza a las nueve. | *Konser* saat dokuzda başlıyor.
-de: pl Konzerte
-
-[guitar]
-ex: This *guitar* is very old. | Diese *Gitarre* ist sehr alt. | Esta *guitarra* es muy vieja. | Bu *gitar* çok eski.
-de: pl Gitarren
-
-[radio]
-ex: There is a *radio* in the kitchen. | In der Küche ist ein *Radio*. | Hay una *radio* en la cocina. | Mutfakta bir *radyo* var.
-de: pl Radios
-
 [internet]
 ex: The *internet* is very slow today. | Das *Internet* ist heute sehr langsam. | Hoy *internet* va muy lento. | *İnternet* bugün çok yavaş.
 en: pl -
 de: pl -
 es: pl -
+tr: pl -
 
 [gift]
 ex: This *present* is from my brother. | Dieses *Geschenk* ist von meinem Bruder. | Este *regalo* es de mi hermano. | Bu *hediye* erkek kardeşimden.
@@ -182,9 +168,6 @@ en: also spare time; pl -
 de: pl -
 es: pl -
 tr: also boş vakit
-
-[win]
-ex: My friend often *wins*. | Mein Freund *gewinnt* oft. | Mi amigo *gana* a menudo. | Arkadaşım sık sık *kazanıyor*.
 
 [interesting]
 ex: The story is very *interesting*. | Die Geschichte ist sehr *interessant*. | La historia es muy *interesante*. | Hikâye çok *ilginç*.
@@ -209,3 +192,7 @@ tr: also yollamak
 ex: I have a *message* from Ana. | Ich habe eine *Nachricht* von Ana. | Tengo un *mensaje* de Ana. | Ana'dan bir *mesajım* var.
 en: also text, text message
 de: also SMS; pl Nachrichten
+
+[guitar]
+ex: This *guitar* is very old. | Diese *Gitarre* ist sehr alt. | Esta *guitarra* es muy vieja. | Bu *gitar* çok eski.
+de: pl Gitarren

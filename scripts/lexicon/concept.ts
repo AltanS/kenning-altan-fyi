@@ -35,7 +35,7 @@ const VERB_FORMS = {
 
 function ruleForms(lang: Lang, row: InventoryRow, word: Lemma, notes: WordNotes): Forms {
   if (row.pos === 'noun') return nounForms(lang, word, notes, row.id);
-  if (row.pos === 'verb') return VERB_FORMS[lang](word.lemma);
+  if (row.pos === 'verb' || notes.isVerb) return VERB_FORMS[lang](word.lemma);
   if (row.pos !== 'adj') return {};
   if (lang === 'en') return englishAdjective(word.lemma);
   return lang === 'es' ? spanishAdjective(word.lemma) : {};
@@ -60,7 +60,7 @@ function buildWord(lang: Lang, row: InventoryRow, entry: Entry): Word {
   if (notes.var.length > 0) word.variants = notes.var;
   if (notes.slots['pl'] === NO_FORM) word.uncountable = true;
   word.forms = wordForms(lang, row, lemma, notes);
-  if (lang !== 'de' || row.pos !== 'verb') return word;
+  if (lang !== 'de' || (row.pos !== 'verb' && !notes.isVerb)) return word;
   const { aux, sep } = germanVerb(lemma.lemma);
   return sep === undefined ? { ...word, aux } : { ...word, aux, sep };
 }

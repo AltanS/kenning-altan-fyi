@@ -53,7 +53,22 @@ export function checkCoverage(rows: readonly InventoryRow[], entries: readonly E
 }
 
 /** Nouns that people use without an article. The inventory leaves it out on purpose. */
-const BARE_NOUNS = new Set(['internet']);
+const BARE_NOUNS = new Set([
+  'internet',
+  'Weihnachten',
+  'enero',
+  'febrero',
+  'marzo',
+  'abril',
+  'mayo',
+  'junio',
+  'julio',
+  'agosto',
+  'septiembre',
+  'octubre',
+  'noviembre',
+  'diciembre',
+]);
 
 const LETTER = /[\p{L}\p{N}]/u;
 

@@ -34,8 +34,8 @@ tr: near iyi akşamlar
 [goodbye]
 ex: *Goodbye*, Ana, and thank you. | *Auf Wiedersehen*, Ana, und danke. | *Adiós*, Ana, y gracias. | *Hoşça kal* Ana, teşekkürler.
 en: also bye; near see you later
-de: also tschüss; near bis später
-es: also chao; near hasta luego
+de: also tschüss, ciao; near bis später; var tschüs
+es: also chao, chau; near hasta luego
 tr: also hoşça kalın, güle güle; near görüşürüz; var hoşçakal
 
 [see-you-later]
@@ -51,15 +51,15 @@ ex: A glass of water, *please*. | Ein Glas Wasser, *bitte*. | Un vaso de agua, *
 [thank-you]
 ex: *Thank you*, the food is very good. | *Danke*, das Essen ist sehr gut. | *Gracias*, la comida está muy buena. | *Teşekkür ederim*, yemek çok güzel.
 en: also thanks, thank you very much
-de: also danke schön, vielen Dank
+de: also danke schön, dankeschön, vielen Dank
 es: also muchas gracias
 tr: also teşekkürler, teşekkür ederiz, sağ ol, sağ olun
 
 [you-are-welcome]
 ex: *You're welcome*, no problem. | *Gern geschehen*, kein Problem. | *De nada*, no hay problema. | *Rica ederim*, sorun değil.
-en: also not at all; var you are welcome
+en: also not at all, no problem; var you are welcome
 de: also bitte, bitte schön, gerne, gerne geschehen
-es: also no hay de qué
+es: also no hay de qué, por nada
 tr: also bir şey değil
 
 [sorry]
@@ -72,7 +72,7 @@ tr: also kusura bakma; near affedersiniz, üzgünüm
 [excuse-me]
 ex: *Excuse me*, where is the station? | *Entschuldigung*, wo ist der Bahnhof? | *Perdón*, ¿dónde está la estación? | *Affedersiniz*, istasyon nerede?
 en: near sorry
-de: also entschuldigen Sie, entschuldige; near es tut mir leid
+de: also entschuldigen Sie, entschuldige, Verzeihung; near es tut mir leid
 es: also perdone, disculpe, perdona, disculpa; near lo siento
 tr: also pardon; near özür dilerim; var afedersiniz
 
@@ -160,6 +160,20 @@ de: pl wie viele
 es: f cuánta; pl cuántos; f.pl cuántas
 tr: near kaç
 
+[how-many]
+ex: *How many* children do you have? | *Wie viele* Kinder hast du? | ¿*Cuántos* hijos tienes? | *Kaç* çocuğun var?
+en: near how much
+de: near wie viel
+es: also cuántas; near cuánto
+tr: also kaç tane; near ne kadar
+
+[which]
+ex: *Which* train goes to Berlin? | *Welcher* Zug fährt nach Berlin? | ¿*Cuál* es el tren a Berlín? | *Hangi* tren Berlin'e gidiyor?
+en: near what
+de: also welche, welches; near was
+es: also qué; pl cuáles
+tr: also hangisi; near ne
+
 [here]
 ex: My friends live *here*. | Meine Freunde wohnen *hier*. | Mis amigos viven *aquí*. | Arkadaşlarım *burada* oturuyor.
 es: also acá
@@ -175,8 +189,15 @@ tr: near şurada, orası, oraya
 ex: What is *this*? | Was ist *das*? | ¿Qué es *esto*? | *Bu* ne?
 en: near that; pl these
 de: also dies; near es
-es: also este; near eso; f esta; pl estos; f.pl estas
+es: near eso, este
 tr: near şu; pl bunlar; acc.sg bunu; dat.sg buna; loc.sg bunda; abl.sg bundan; gen.sg bunun
+
+[that]
+ex: What is *that*? | Was ist *das da*? | ¿Qué es *eso*? | *Şu* ne?
+en: near this; pl those
+de: also das, jenes; near dies
+es: also aquello, ese; near esto
+tr: also o; near bu; pl şunlar; acc.sg şunu; dat.sg şuna; loc.sg şunda; abl.sg şundan; gen.sg şunun
 
 [i]
 ex: *I* work in a hotel. | *Ich* arbeite in einem Hotel. | *Yo* trabajo en un hotel. | *Ben* bir otelde çalışıyorum.
@@ -234,6 +255,20 @@ de: acc.sg sie; dat.sg ihnen
 es: also ellas; acc.sg los; dat.sg les
 tr: acc.sg onları; dat.sg onlara; loc.sg onlarda; abl.sg onlardan; gen.sg onların
 
+[my]
+ex: This is *my* house. | Das ist *mein* Haus. | Esta es *mi* casa. | Bu *benim* evim.
+en: near mine
+de: also meine
+es: pl mis; near mío
+tr: near bana
+
+[your]
+ex: Is this *your* dog? | Ist das *dein* Hund? | ¿Este es *tu* perro? | Bu *senin* köpeğin mi?
+en: near yours
+de: also deine; near Ihr, euer
+es: pl tus; near su, tuyo
+tr: near sizin, sana
+
 [my-name-is]
 ex: *My name is* Lucía, what's your name? | *Ich heiße* Lucía, wie heißt du? | *Me llamo* Lucía, ¿cómo te llamas? | *Benim adım* Lucía, senin adın ne?
 en: near I am; var my name's
@@ -244,15 +279,8 @@ tr: also adım, ismim, benim ismim
 [how-are-you]
 ex: Hello, Mia, *how are you?* | Hallo Mia, *wie geht's?* | Hola, Mia, *¿cómo estás?* | Merhaba Mia, *nasılsın?*
 de: also wie geht es dir?, wie geht es Ihnen?, wie geht es euch?; var wie geht es?
-es: also ¿qué tal?, ¿cómo está?, ¿cómo estáis?
+es: also ¿qué tal?, ¿cómo está?, ¿cómo estáis?, ¿cómo te va?
 tr: also nasılsınız?, ne haber?
-
-[nice-to-meet-you]
-ex: I'm Tom, *nice to meet you*. | Ich bin Tom, *freut mich*. | Soy Tom, *mucho gusto*. | Ben Tom, *memnun oldum*.
-en: also pleased to meet you
-de: also es freut mich, sehr erfreut
-es: also encantado, encantada
-tr: also tanıştığımıza memnun oldum
 
 [welcome]
 ex: *Welcome* to Berlin, Carlos. | *Willkommen* in Berlin, Carlos. | *Bienvenido* a Berlín, Carlos. | Berlin'e *hoş geldin*, Carlos.
@@ -260,34 +288,10 @@ de: also herzlich willkommen
 es: also bienvenida, bienvenidos, bienvenidas
 tr: also hoş geldiniz
 
-[speak]
-ex: My mother *speaks* three languages. | Meine Mutter *spricht* drei Sprachen. | Mi madre *habla* tres idiomas. | Annem üç dil *konuşuyor*.
-en: also talk; near say
-de: also reden; near sagen
-es: near decir
-tr: near söylemek
-
-[understand]
-ex: I *understand* the question. | Ich *verstehe* die Frage. | *Entiendo* la pregunta. | Soruyu *anlıyorum*.
-es: also comprender
-
 [want]
 ex: I *want* a new phone. | Ich *will* ein neues Telefon. | *Quiero* un teléfono nuevo. | Yeni bir telefon *istiyorum*.
 de: near möchten, mögen
 es: near desear
-
-[like]
-ex: I *like* this song. | Ich *mag* dieses Lied. | Me *gusta* esta canción. | Bu şarkıyı *seviyorum*.
-en: near love
-de: also gefallen, gernhaben; near lieben
-es: near querer, amar
-tr: also hoşlanmak, beğenmek
-
-[do]
-ex: I *do* my homework in the evening. | Ich *mache* am Abend meine Hausaufgaben. | *Hago* los deberes por la noche. | Ödevimi akşam *yapıyorum*.
-en: also make
-de: also tun
-tr: also etmek
 
 [go]
 ex: On Sunday we *go* to the park. | Am Sonntag *gehen* wir in den Park. | El domingo *vamos* al parque. | Pazar günü parka *gidiyoruz*.
@@ -309,11 +313,6 @@ de: near schlimm, böse
 es: near mal; short mal
 tr: near fena
 
-[very]
-ex: Your sister is *very* kind. | Deine Schwester ist *sehr* nett. | Tu hermana es *muy* amable. | Kız kardeşin *çok* nazik.
-de: near viel
-es: near mucho
-
 [with]
 ex: I'm going to the cinema *with* Ana. | Ich gehe *mit* Ana ins Kino. | Voy al cine *con* Ana. | Ana *ile* sinemaya gidiyorum.
 tr: near birlikte
@@ -322,22 +321,6 @@ tr: near birlikte
 ex: This present is *for* you. | Dieses Geschenk ist *für* dich. | Este regalo es *para* ti. | Bu hediye senin *için*.
 es: near por
 
-[nothing]
-ex: There is *nothing* in the bag. | In der Tasche ist *nichts*. | No hay *nada* en el bolso. | Çantada *hiçbir şey* yok.
-en: near anything
-de: near nicht
-tr: near hiç
-
-[something]
-ex: I want to ask you *something*. | Ich will dich *etwas* fragen. | Quiero preguntarte *algo*. | Sana *bir şey* sormak istiyorum.
-en: near anything
-de: also irgendetwas
-
-[maybe]
-ex: *Maybe* the shop is open. | *Vielleicht* ist das Geschäft offen. | *Quizás* la tienda está abierta. | *Belki* dükkân açıktır.
-en: also perhaps
-es: also quizá, tal vez, a lo mejor
-
 [of-course]
 ex: *Of course*, I'll help you. | *Natürlich* helfe ich dir. | *Claro*, te ayudo. | *Tabii*, sana yardım ederim.
 en: also sure, certainly
@@ -345,7 +328,38 @@ de: also klar, selbstverständlich
 es: also claro que sí, por supuesto
 tr: also tabii ki, elbette
 
-[there-is]
-ex: *There is* a hotel in this street. | *Es gibt* ein Hotel in dieser Straße. | *Hay* un hotel en esta calle. | Bu sokakta bir otel *var*.
-en: pl there are
-de: near da ist; var gibt es
+[be]
+# Turkish has no verb for am, is and are: it uses endings (yorgunum). olmak is the verb after "I want to".
+ex: I want to *be* happy. | Ich will glücklich *sein*. | Quiero *ser* feliz. | Mutlu *olmak* istiyorum.
+en: pres.i am; pres.you are; pres.we are; pres.they are
+es: near estar
+
+[be.state]
+# See [be]. Spanish has two verbs, the other three languages have one.
+ex: I want to *be* at home. | Ich will zu Hause *sein*. | Quiero *estar* en casa. | Evde *olmak* istiyorum.
+en: pres.i am; pres.you are; pres.we are; pres.they are
+es: near ser
+tr: also bulunmak
+
+[have]
+# In daily Turkish, "I have" is var with an ending (arabam var). sahip olmak is the only verb.
+ex: I want to *have* a big house. | Ich will ein großes Haus *haben*. | Quiero *tener* una casa grande. | Büyük bir eve *sahip olmak* istiyorum.
+en: also have got; near own; pres.i have; pres.you have; pres.we have; pres.they have
+de: near besitzen
+es: near haber
+tr: near var
+
+[can]
+# English can has no other forms. Turkish says it with an ending, -ebilmek: yapabilmek is "can do".
+ex: I *can* do this. | Ich *kann* das machen. | *Puedo* hacer esto. | Bunu *yapabilirim*.
+en: also be able to; near may; past could
+de: as verb; near dürfen
+es: as verb; near saber
+tr: also -ebilmek, edebilmek
+
+[must]
+ex: We *must* wait here. | Wir *müssen* hier warten. | *Tenemos que* esperar aquí. | Burada beklemek *zorundayız*.
+en: also have to; near should
+de: as verb; near sollen
+es: as verb; also deber; near hay que
+tr: also gerek, mecbur olmak; near lazım

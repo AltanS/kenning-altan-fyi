@@ -19,12 +19,15 @@ node --import tsx scripts/lexicon/build.ts             # build and check
 node --import tsx scripts/lexicon/build.ts --words     # example words that the band does not know
 node --import tsx scripts/lexicon/build.ts --stacked   # Turkish example forms outside the nine slots
 node --import tsx --test scripts/lexicon/*.test.ts     # the tests of the forms
-pnpm cli content check content/lexicon                 # the official check, with Zemberek for Turkish
+node --import tsx scripts/lexicon/dictionary.ts        # articles, plurals and verb forms against LanguageTool
+pnpm cli content check content/lexicon                 # the official check, with Zemberek for Turkish and LanguageTool
 ```
+
+The last two need the tools: `LANGUAGETOOL_BIN` is the path of `languagetool-commandline`, `ZEMBEREK_JAR` is the Zemberek jar, and Zemberek needs Java. Without `LANGUAGETOOL_BIN`, `dictionary.ts` says "tool missing" and is red.
 
 ## The state
 
-Band 1 is complete (500 entries). Bands 2 and 3 have their inventory rows only. When a band is complete, add it to `COMPLETE_BANDS` in `scripts/lexicon/build.ts`. From then on a missing entry is an error. Two authors can work at the same time, because each topic and band has its own file.
+Bands 1 and 2 are complete (1,000 entries). Band 3 has its inventory rows, and seven entries, most of them words that a course uses. When a band is complete, add it to `COMPLETE_BANDS` in `scripts/lexicon/build.ts`. From then on a missing entry is an error. Two authors can work at the same time, because each topic and band has its own file.
 
 ## The inventory
 
@@ -32,7 +35,7 @@ Band 1 is complete (500 entries). Bands 2 and 3 have their inventory rows only. 
 - `(pl)`: only used in the plural, `las gafas(pl)`.
 - `el agua(f)`: feminine, but with el.
 - `el/la dentista`, `der/die Erwachsene`: one form for men and women. The list stores no gender, so the exercise does not ask for the article.
-- No article where people use none: `internet`, `enero`.
+- No article where people use none: `internet`, `enero`, `Weihnachten`. These words are in `BARE_NOUNS` in `scripts/lexicon/check.ts`.
 - An id never changes and is never used again.
 - A concept needs a hint in all four languages when a word has two common meanings in any of them. The build finds two concepts with the same word. It cannot find a second meaning that is not in the list (Schloss, banco, çay), so think about each word.
 
@@ -51,6 +54,7 @@ es: near clave, tecla
 - `near`: a possible answer that is not this word. The learner gets a nudge and tries again. Use it for words that a learner of one of the other languages will really type.
 - `var`: another spelling of the lemma (color, kağıt, rüzgar).
 - Any other key is a slot with a form by hand: `acc.sg Studenten`, `short buen`.
+- `as verb`: this language has a verb where the concept is a phrase or a function word (be-called: heißen, llamarse). The build then makes the verb forms.
 - `pl -`: nobody counts this noun in this language. The build takes the plural away and sets `uncountable`.
 - A line that starts with `#` is a comment.
 
@@ -78,6 +82,8 @@ Read the forms of each new word in the JSON file once. The rules do not know whe
 - Use words of this band or lower, function words and names. Run `--words` and read the list. Inflected forms (kleines, evlerini) are fine there. A word from a higher band is not.
 - The marked form stands in the sentence once, and it is a form in the slots. It must not stand inside another word either (day in "Today").
 - A German separable verb must stay in one piece: use a modal verb or the past (Ich will meine Mutter *anrufen*).
+- In English, do not start with a phrase that needs a comma: "We eat on the balcony in summer", not "In summer we ...".
+- In Spanish, a sentence must be right in Spain and not odd in Latin America. Use the present: "hoy me he despertado" and "hoy me desperté" each sound wrong to one half of the readers.
 - In Turkish, use one ending of the nine slots where you can: "Kız kardeşim okulda", not "Kız kardeşimin".
 - Each sentence should say something about the word. "This is a ..." teaches little.
 - Do not use the sentences of the course.
@@ -93,5 +99,6 @@ Read the forms of each new word in the JSON file once. The rules do not know whe
 ## Before you say that a band is done
 
 1. Read every entry again as a teacher who does not trust the author. Fix what you find, and say how many you changed.
-2. Run the five commands above.
-3. Read the Zemberek findings one by one. Some are mistakes in the list. Some words (ilaç, tabela, klavye) are only unknown to the tool.
+2. Run the six commands above.
+3. Read the Zemberek findings one by one. Some are mistakes in the list. Some words are only unknown to the tool. Today these are book.verb, exchange.goods, hug.verb, introduce, patient.person, print, save.money and teenager.
+4. Read each finding of `dictionary.ts`. When the list is right, add the finding to `scripts/lexicon/exceptions/dictionary.ts`. A word that the dictionary does not have is a finding too, because a form that the rules got wrong (maked) is mostly no word at all.

@@ -1,0 +1,250 @@
+[suitcase]
+ex: This *suitcase* is too heavy. | Dieser *Koffer* ist zu schwer. | Esta *maleta* es demasiado pesada. | Bu *bavul* çok ağır.
+de: pl Koffer
+tr: also valiz
+
+[taxi]
+ex: The *taxi* is already here. | Das *Taxi* ist schon da. | El *taxi* ya está aquí. | *Taksi* burada.
+en: also cab
+de: pl Taxis
+
+[number.bus]
+ex: What is the bus *number*? | Welche *Nummer* hat der Bus? | ¿Qué *número* tiene el autobús? | Otobüsün *numarası* ne?
+de: pl Nummern
+tr: near sayı
+
+[pick-up]
+ex: I want to *pick up* my sister. | Ich will meine Schwester *abholen*. | Quiero *recoger* a mi hermana. | Kız kardeşimi *almak* istiyorum.
+en: also collect
+es: also ir a buscar, buscar
+tr: near karşılamak
+
+[ship]
+ex: The *ship* leaves tomorrow. | Das *Schiff* fährt morgen ab. | El *barco* sale mañana. | *Gemi* yarın kalkıyor.
+en: near boat
+de: near Boot; pl Schiffe
+es: also buque
+tr: near vapur, tekne
+
+[motorbike]
+ex: My uncle has an old *motorbike*. | Mein Onkel hat ein altes *Motorrad*. | Mi tío tiene una *moto* vieja. | Amcamın eski bir *motosikleti* var.
+en: also motorcycle
+de: pl Motorräder
+es: also motocicleta
+tr: also motor
+
+[tram]
+ex: The *tram* stops here. | Die *Straßenbahn* hält hier. | El *tranvía* para aquí. | *Tramvay* burada duruyor.
+en: also streetcar
+de: also Tram; pl Straßenbahnen
+
+[platform]
+ex: The train leaves from *platform* three. | Der Zug fährt von *Gleis* drei ab. | El tren sale del *andén* tres. | Tren üçüncü *perondan* kalkıyor.
+en: near track
+de: also Bahnsteig; pl Gleise
+es: also vía
+
+[driver]
+ex: The *driver* speaks Spanish. | Der *Fahrer* spricht Spanisch. | El *conductor* habla español. | *Şoför* İspanyolca konuşuyor.
+de: also Fahrerin; pl Fahrer
+es: also conductora, chófer
+tr: also sürücü
+
+[traffic]
+ex: There is a lot of *traffic* today. | Heute ist viel *Verkehr*. | Hoy hay mucho *tráfico*. | Bugün çok *trafik* var.
+en: pl -
+de: pl -
+es: also tránsito; pl -
+tr: pl -
+
+[traffic-light]
+ex: The *traffic light* is red. | Die *Ampel* ist rot. | El *semáforo* está en rojo. | *Trafik ışığı* kırmızı.
+en: also traffic lights
+de: pl Ampeln
+tr: also trafik lambası
+
+[bridge]
+ex: The *bridge* is very long. | Die *Brücke* ist sehr lang. | El *puente* es muy largo. | *Köprü* çok uzun.
+de: pl Brücken
+
+[corner]
+ex: The shop is on the *corner*. | Das Geschäft ist an der *Ecke*. | La tienda está en la *esquina*. | Dükkân *köşede*.
+de: pl Ecken
+es: near rincón
+
+[petrol-station]
+ex: Is there a *petrol station* here? | Gibt es hier eine *Tankstelle*? | ¿Hay una *gasolinera* aquí? | Burada *benzin istasyonu* var mı?
+en: also gas station
+de: pl Tankstellen
+es: also estación de servicio
+tr: also benzinlik, benzinci
+
+[car-park]
+ex: The *car park* is behind the hotel. | Der *Parkplatz* ist hinter dem Hotel. | El *aparcamiento* está detrás del hotel. | *Otopark* otelin arkasında.
+en: also parking lot
+de: also Parkhaus; pl Parkplätze
+es: also parking, estacionamiento
+tr: also park yeri
+
+[park.verb]
+ex: I want to *park* here. | Ich will hier *parken*. | Quiero *aparcar* aquí. | Buraya *park etmek* istiyorum.
+es: also estacionar, parquear
+
+[police]
+ex: The *police* are coming. | Die *Polizei* kommt. | Viene la *policía*. | *Polis* geliyor.
+en: pl -
+de: pl -
+es: pl -
+
+[post-office]
+ex: Where is the *post office*? | Wo ist die *Post*? | ¿Dónde está la *oficina de correos*? | *Postane* nerede?
+de: also Postamt; pl -
+es: also correos
+
+[library]
+ex: She reads in the *library*. | Sie liest in der *Bibliothek*. | Lee en la *biblioteca*. | *Kütüphanede* okuyor.
+de: also Bücherei; near Buchhandlung; pl Bibliotheken
+es: near librería
+tr: near kitaplık
+
+[museum]
+ex: The *museum* is closed on Monday. | Das *Museum* ist am Montag geschlossen. | El *museo* está cerrado el lunes. | *Müze* pazartesi günü kapalı.
+de: pl Museen
+
+[church]
+ex: The *church* is very old. | Die *Kirche* ist sehr alt. | La *iglesia* es muy antigua. | *Kilise* çok eski.
+de: pl Kirchen
+
+[castle]
+ex: We want to visit the *castle*. | Wir wollen das *Schloss* besuchen. | Queremos visitar el *castillo*. | *Şatoyu* ziyaret etmek istiyoruz.
+en: near palace
+de: also Burg; pl Schlösser
+es: near palacio
+tr: also kale; near saray
+
+[building]
+ex: This *building* has ten floors. | Dieses *Gebäude* hat zehn Stockwerke. | Este *edificio* tiene diez plantas. | Bu *binada* on kat var.
+de: near Haus; pl Gebäude
+tr: near apartman
+
+[centre]
+ex: We live in the *centre*. | Wir wohnen im *Zentrum*. | Vivimos en el *centro*. | *Merkezde* oturuyoruz.
+en: also city centre, town centre, center, downtown
+de: also Innenstadt, Stadtzentrum; pl Zentren
+tr: also şehir merkezi
+
+[neighbourhood]
+ex: This *neighbourhood* is very quiet. | Dieses *Viertel* ist sehr ruhig. | Este *barrio* es muy tranquilo. | Bu *mahalle* çok sakin.
+en: also neighborhood, area
+de: also Stadtviertel, Stadtteil; near Nachbarschaft; pl Viertel
+tr: also semt
+
+[tourist]
+ex: Many *tourists* come in summer. | Im Sommer kommen viele *Touristen*. | En verano vienen muchos *turistas*. | Yazın çok *turist* geliyor.
+de: also Touristin; pl Touristen; acc.sg Touristen
+
+[departure]
+ex: The *departure* is at nine. | Die *Abfahrt* ist um neun. | La *salida* es a las nueve. | *Kalkış* saat dokuzda.
+de: also Abflug; near Abreise; pl Abfahrten
+es: near partida
+tr: also hareket
+
+[delay]
+ex: There is a *delay* of one hour. | Es gibt eine *Verspätung* von einer Stunde. | Hay un *retraso* de una hora. | Bir saat *gecikme* var.
+de: pl Verspätungen
+es: also demora
+tr: also rötar
+
+[miss.bus]
+ex: We often *miss* the bus. | Wir *verpassen* oft den Bus. | *Perdemos* el autobús a menudo. | Sık sık otobüsü *kaçırıyoruz*.
+
+[change.trains]
+ex: We must *change trains* in Madrid. | In Madrid müssen wir *umsteigen*. | Tenemos que *hacer transbordo* en Madrid. | Madrid'de *aktarma yapmak* zorundayız.
+en: also change
+es: also cambiar de tren
+tr: also tren değiştirmek
+
+[fly.verb]
+ex: We're *flying* to Spain tomorrow. | Morgen *fliegen* wir nach Spanien. | Mañana *volamos* a España. | Yarın İspanya'ya *uçuyoruz*.
+es: near ir en avión
+
+[book.verb]
+ex: I'd like to *book* a room. | Ich möchte ein Zimmer *buchen*. | Quiero *reservar* una habitación. | Bir oda *ayırtmak* istiyorum.
+en: also reserve
+de: also reservieren
+tr: also rezervasyon yapmak, rezerve etmek
+
+[luggage]
+ex: The *luggage* is still in the car. | Das *Gepäck* ist noch im Auto. | El *equipaje* todavía está en el coche. | *Bagaj* hâlâ arabada.
+en: also baggage; pl -
+de: pl -
+es: near maleta
+tr: near bavul, valiz
+
+[border]
+ex: The *border* is not far. | Die *Grenze* ist nicht weit. | La *frontera* no está lejos. | *Sınır* uzak değil.
+de: pl Grenzen
+
+[entrance]
+ex: Where is the *entrance*? | Wo ist der *Eingang*? | ¿Dónde está la *entrada*? | *Giriş* nerede?
+en: also way in
+de: pl Eingänge
+
+[exit]
+ex: The *exit* is on the left. | Der *Ausgang* ist links. | La *salida* está a la izquierda. | *Çıkış* solda.
+en: also way out
+de: pl Ausgänge
+
+[sign]
+ex: I can't see the *sign*. | Ich kann das *Schild* nicht sehen. | No puedo ver la *señal*. | *Tabelayı* göremiyorum.
+de: also Verkehrsschild; near Zeichen; pl Schilder
+es: also cartel, letrero
+tr: also levha; near işaret
+
+[get-lost]
+ex: We often *get lost* here. | Wir *verlaufen uns* hier oft. | *Nos perdemos* aquí a menudo. | Burada sık sık *kayboluyoruz*.
+de: also sich verirren
+tr: also yolunu kaybetmek
+
+[turn]
+ex: You have to *turn* left here. | Hier musst du links *abbiegen*. | Aquí tienes que *girar* a la izquierda. | Burada sola *dönmek* lazım.
+es: also doblar, torcer
+tr: also sapmak
+
+[next-to]
+ex: The bank is *next to* my house. | Die Bank ist *neben* meinem Haus. | El banco está *al lado de* mi casa. | Banka evimin *yanında*.
+en: also beside
+es: also junto a, al lado
+tr: also yanı başında
+
+[opposite]
+ex: The school is *opposite* the church. | Die Schule ist *gegenüber* der Kirche. | La escuela está *enfrente de* la iglesia. | Okul kilisenin *karşısında*.
+en: also across from
+es: also frente a, enfrente
+
+[between]
+ex: The café is *between* the two shops. | Das Café ist *zwischen* den zwei Geschäften. | La cafetería está *entre* las dos tiendas. | Kafe iki dükkânın *arasında*.
+
+[in-front-of]
+ex: The car is *in front of* the house. | Das Auto steht *vor* dem Haus. | El coche está *delante de* la casa. | Araba evin *önünde*.
+es: also delante, enfrente de
+
+[behind]
+ex: The garden is *behind* the house. | Der Garten ist *hinter* dem Haus. | El jardín está *detrás de* la casa. | Bahçe evin *arkasında*.
+es: also detrás
+
+[under]
+ex: The shoes are *under* the bed. | Die Schuhe sind *unter* dem Bett. | Los zapatos están *debajo de* la cama. | Ayakkabılar yatağın *altında*.
+en: also below, underneath
+es: also debajo, bajo
+
+[stay.hotel]
+ex: We're *staying* at a small hotel. | Wir *übernachten* in einem kleinen Hotel. | *Nos alojamos* en un hotel pequeño. | Küçük bir otelde *kalıyoruz*.
+de: near bleiben
+es: also quedarse, hospedarse
+tr: also konaklamak
+
+[kilometre]
+ex: The beach is five *kilometres* away. | Der Strand ist fünf *Kilometer* entfernt. | La playa está a cinco *kilómetros*. | Plaj beş *kilometre* uzakta.
+en: also kilometer
+de: pl Kilometer

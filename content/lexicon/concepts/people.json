@@ -1,7 +1,18 @@
 [
   {
+    "id": "nice-to-meet-you", "topic": "people", "band": 1, "pos": "phrase",
+    "words": {
+      "en": {"lemma":"nice to meet you","forms":{},"also":["pleased to meet you"]},
+      "de": {"lemma":"freut mich","forms":{},"also":["es freut mich","sehr erfreut","schön dich kennenzulernen","schön Sie kennenzulernen"]},
+      "tr": {"lemma":"memnun oldum","forms":{},"also":["tanıştığımıza memnun oldum"]},
+      "es": {"lemma":"encantado","forms":{},"also":["encantada","mucho gusto","un placer"]}
+    },
+    "example": {"en":"I'm Tom, nice to meet you.","de":"Ich bin Tom, freut mich.","es":"Soy Tom, encantado.","tr":"Ben Tom, memnun oldum."},
+    "exampleForm": {"en":"nice to meet you","de":"freut mich","es":"encantado","tr":"memnun oldum"}
+  },
+  {
     "id": "man", "topic": "people", "band": 1, "pos": "noun",
-    "hint": {"en":"a person","de":"eine Person","es":"una persona","tr":"kişi"},
+    "hint": {"en":"an adult, not a husband","de":"erwachsen, nicht der Ehemann","es":"adulto, no el marido","tr":"yetişkin, koca değil"},
     "words": {
       "en": {"lemma":"man","forms":{"pl":"m|e|n"}},
       "de": {"lemma":"Mann","forms":{"pl":"M|ä|nn|er|","dat.pl":"M|ä|nn|ern|"},"article":"der","gender":"m"},
@@ -13,7 +24,7 @@
   },
   {
     "id": "woman", "topic": "people", "band": 1, "pos": "noun",
-    "hint": {"en":"a person","de":"eine Person","es":"una persona","tr":"kişi"},
+    "hint": {"en":"an adult, not a wife","de":"erwachsen, nicht die Ehefrau","es":"adulta, no la esposa","tr":"yetişkin, eş değil"},
     "words": {
       "en": {"lemma":"woman","forms":{"pl":"wom|e|n"}},
       "de": {"lemma":"Frau","forms":{"pl":"Frau|en|","dat.pl":"Frau|en|"},"article":"die","gender":"f"},
@@ -88,7 +99,7 @@
       "tr": {"lemma":"baba","forms":{"pl":"baba|lar|","loc.sg":"baba|da|","abl.sg":"baba|dan|","acc.sg":"baba|yı|","dat.sg":"baba|ya|","gen.sg":"baba|nın|","poss.1sg":"baba|m|","poss.2sg":"baba|n|","poss.3sg":"baba|sı|"}},
       "es": {"lemma":"padre","forms":{"pl":"padre|s|"},"article":"el","gender":"m","also":["papá"]}
     },
-    "example": {"en":"Her father is from Spain.","de":"Ihr Vater kommt aus Spanien.","es":"Su padre es de España.","tr":"Babası İspanyol."},
+    "example": {"en":"Her father is from Spain.","de":"Ihr Vater kommt aus Spanien.","es":"Su padre es de España.","tr":"Babası İspanya'dan."},
     "exampleForm": {"en":"father","de":"Vater","es":"padre","tr":"Babası"}
   },
   {
@@ -138,7 +149,7 @@
   },
   {
     "id": "daughter", "topic": "people", "band": 1, "pos": "noun",
-    "hint": {"en":"child of her parents","de":"Kind ihrer Eltern","es":"de sus padres","tr":"evlat"},
+    "hint": {"en":"not a son","de":"nicht der Sohn","es":"no es un hijo","tr":"oğul değil"},
     "words": {
       "en": {"lemma":"daughter","forms":{"pl":"daughter|s|"}},
       "de": {"lemma":"Tochter","forms":{"pl":"T|ö|chter","dat.pl":"T|ö|chter|n|"},"article":"die","gender":"f"},
@@ -164,11 +175,11 @@
     "words": {
       "en": {"lemma":"wife","forms":{"pl":"wi|v|e|s|"}},
       "de": {"lemma":"Ehefrau","forms":{"pl":"Ehefrau|en|","dat.pl":"Ehefrau|en|"},"article":"die","gender":"f","also":["Frau"]},
-      "tr": {"lemma":"karı","forms":{"pl":"karı|lar|","loc.sg":"karı|da|","abl.sg":"karı|dan|","acc.sg":"karı|yı|","dat.sg":"karı|ya|","gen.sg":"karı|nın|","poss.1sg":"karı|m|","poss.2sg":"karı|n|","poss.3sg":"karı|sı|"},"also":["eş"],"near":["hanım"]},
+      "tr": {"lemma":"eş","forms":{"pl":"eş|ler|","loc.sg":"eş|te|","abl.sg":"eş|ten|","acc.sg":"eş|i|","dat.sg":"eş|e|","gen.sg":"eş|in|","poss.1sg":"eş|im|","poss.2sg":"eş|in|","poss.3sg":"eş|i|"},"also":["karı","hanım"]},
       "es": {"lemma":"esposa","forms":{"pl":"esposa|s|"},"article":"la","gender":"f","also":["mujer"]}
     },
-    "example": {"en":"His wife is a doctor.","de":"Seine Ehefrau ist Ärztin.","es":"Su esposa es médica.","tr":"Karısı doktor."},
-    "exampleForm": {"en":"wife","de":"Ehefrau","es":"esposa","tr":"Karısı"}
+    "example": {"en":"His wife is a doctor.","de":"Seine Ehefrau ist Ärztin.","es":"Su esposa es médica.","tr":"Eşi doktor."},
+    "exampleForm": {"en":"wife","de":"Ehefrau","es":"esposa","tr":"Eşi"}
   },
   {
     "id": "family", "topic": "people", "band": 1, "pos": "noun",
@@ -396,8 +407,8 @@
       "tr": {"lemma":"söylemek","forms":{"yor.1sg":"söyl|üyorum|","yor.2sg":"söyl|üyorsun|","yor.3sg":"söyl|üyor|","yor.1pl":"söyl|üyoruz|","yor.2pl":"söyl|üyorsunuz|","yor.3pl":"söyl|üyorlar|","neg.yor.3sg":"söyle|miyor|","past.1sg":"söyle|dim|","past.2sg":"söyle|din|","past.3sg":"söyle|di|","past.1pl":"söyle|dik|","past.2pl":"söyle|diniz|","past.3pl":"söyle|diler|","inf":"söyle|mek|"},"also":["demek"],"near":["konuşmak"]},
       "es": {"lemma":"decir","forms":{"pres.yo":"digo","pres.tu":"d|i|c|es|","pres.el":"d|i|c|e|","pres.nosotros":"dec|imos|","pres.vosotros":"dec|ís|","pres.ellos":"d|i|c|en|","indef.yo":"dije","indef.tu":"dijiste","indef.el":"dijo","indef.nosotros":"dijimos","indef.vosotros":"dijisteis","indef.ellos":"dijeron","part":"d|i|c|ho|","ger":"d|i|c|iendo|"},"near":["hablar","contar"]}
     },
-    "example": {"en":"What are you saying?","de":"Was sagst du?","es":"¿Qué dices?","tr":"Ne söylüyorsun?"},
-    "exampleForm": {"en":"saying","de":"sagst","es":"dices","tr":"söylüyorsun"}
+    "example": {"en":"She says nothing.","de":"Sie sagt nichts.","es":"No dice nada.","tr":"Hiçbir şey söylemiyor."},
+    "exampleForm": {"en":"says","de":"sagt","es":"dice","tr":"söylemiyor"}
   },
   {
     "id": "wait", "topic": "people", "band": 1, "pos": "verb",
@@ -419,7 +430,7 @@
       "tr": {"lemma":"birlikte","forms":{},"also":["beraber"]},
       "es": {"lemma":"juntos","forms":{"f.pl":"junt|a|s"}}
     },
-    "example": {"en":"We eat together in the evening.","de":"Am Abend essen wir zusammen.","es":"Por la noche comemos juntos.","tr":"Akşamları birlikte yemek yiyoruz."},
+    "example": {"en":"We eat together in the evening.","de":"Am Abend essen wir zusammen.","es":"Por la noche cenamos juntos.","tr":"Akşamları birlikte yemek yiyoruz."},
     "exampleForm": {"en":"together","de":"zusammen","es":"juntos","tr":"birlikte"}
   },
   {
@@ -452,9 +463,565 @@
       "en": {"lemma":"old","forms":{}},
       "de": {"lemma":"alt","forms":{}},
       "tr": {"lemma":"yaşlı","forms":{},"also":["ihtiyar"],"near":["eski"]},
-      "es": {"lemma":"viejo","forms":{"f":"viej|a|","pl":"viej|os|","f.pl":"viej|as|"},"also":["mayor","anciano"]}
+      "es": {"lemma":"mayor","forms":{"f":"mayor","pl":"mayor|es|","f.pl":"mayor|es|"},"also":["viejo","anciano"]}
     },
-    "example": {"en":"My grandfather is very old.","de":"Mein Großvater ist sehr alt.","es":"Mi abuelo es muy viejo.","tr":"Büyükbabam çok yaşlı."},
-    "exampleForm": {"en":"old","de":"alt","es":"viejo","tr":"yaşlı"}
+    "example": {"en":"My grandfather is very old.","de":"Mein Großvater ist sehr alt.","es":"Mi abuelo es muy mayor.","tr":"Büyükbabam çok yaşlı."},
+    "exampleForm": {"en":"old","de":"alt","es":"mayor","tr":"yaşlı"}
+  },
+  {
+    "id": "uncle", "topic": "people", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"uncle","forms":{"pl":"uncle|s|"}},
+      "de": {"lemma":"Onkel","forms":{"pl":"Onkel","dat.pl":"Onkel|n|"},"article":"der","gender":"m"},
+      "tr": {"lemma":"amca","forms":{"pl":"amca|lar|","loc.sg":"amca|da|","abl.sg":"amca|dan|","acc.sg":"amca|yı|","dat.sg":"amca|ya|","gen.sg":"amca|nın|","poss.1sg":"amca|m|","poss.2sg":"amca|n|","poss.3sg":"amca|sı|"},"also":["dayı"],"near":["enişte"]},
+      "es": {"lemma":"tío","forms":{"pl":"tío|s|"},"article":"el","gender":"m"}
+    },
+    "example": {"en":"My uncle works in a hotel.","de":"Mein Onkel arbeitet in einem Hotel.","es":"Mi tío trabaja en un hotel.","tr":"Amcam bir otelde çalışıyor."},
+    "exampleForm": {"en":"uncle","de":"Onkel","es":"tío","tr":"Amcam"}
+  },
+  {
+    "id": "be-called", "topic": "people", "band": 2, "pos": "phrase",
+    "words": {
+      "en": {"lemma":"be called","forms":{"pres.she":"is called","ing":"be|ing| called","past":"was called","part":"be|en| called","pres.i":"|am| called","pres.you":"|ar|e called","pres.we":"|ar|e called","pres.they":"|ar|e called"}},
+      "de": {"lemma":"heißen","forms":{"pres.ich":"heiß|e|","pres.du":"heiß|t|","pres.er":"heiß|t|","pres.wir":"heiß|en|","pres.ihr":"heiß|t|","pres.sie":"heiß|en|","part":"|ge|heiß|en|"},"aux":"haben"},
+      "tr": {"lemma":"adı olmak","forms":{},"also":["ismi olmak","adı","denmek"]},
+      "es": {"lemma":"llamarse","forms":{"pres.yo":"|me| llam|o|","pres.tu":"|te| llam|as|","pres.el":"|se| llam|a|","pres.nosotros":"|nos| llam|amos|","pres.vosotros":"|os| llam|áis|","pres.ellos":"|se| llam|an|","indef.yo":"|me| llam|é|","indef.tu":"|te| llam|aste|","indef.el":"|se| llam|ó|","indef.nosotros":"|nos| llam|amos|","indef.vosotros":"|os| llam|asteis|","indef.ellos":"|se| llam|aron|","part":"llam|ado|","ger":"llam|ándose|"}}
+    },
+    "example": {"en":"The dog is called Max.","de":"Der Hund heißt Max.","es":"El perro se llama Max.","tr":"Köpeğin adı Max."},
+    "exampleForm": {"en":"is called","de":"heißt","es":"se llama","tr":"adı"}
+  },
+  {
+    "id": "live.alive", "topic": "people", "band": 2, "pos": "verb",
+    "hint": {"en":"be alive","de":"nicht tot sein","es":"estar vivo","tr":"ölü olmamak"},
+    "words": {
+      "en": {"lemma":"live","forms":{"pres.she":"live|s|","ing":"liv|ing|","past":"live|d|","part":"live|d|"},"also":["be alive"]},
+      "de": {"lemma":"leben","forms":{"pres.ich":"leb|e|","pres.du":"leb|st|","pres.er":"leb|t|","pres.wir":"leb|en|","pres.ihr":"leb|t|","pres.sie":"leb|en|","part":"|ge|leb|t|"},"also":["am Leben sein"],"near":["wohnen"],"aux":"haben"},
+      "tr": {"lemma":"yaşamak","forms":{"yor.1sg":"yaş|ıyorum|","yor.2sg":"yaş|ıyorsun|","yor.3sg":"yaş|ıyor|","yor.1pl":"yaş|ıyoruz|","yor.2pl":"yaş|ıyorsunuz|","yor.3pl":"yaş|ıyorlar|","neg.yor.3sg":"yaşa|mıyor|","past.1sg":"yaşa|dım|","past.2sg":"yaşa|dın|","past.3sg":"yaşa|dı|","past.1pl":"yaşa|dık|","past.2pl":"yaşa|dınız|","past.3pl":"yaşa|dılar|","inf":"yaşa|mak|"},"also":["hayatta olmak"],"near":["oturmak"]},
+      "es": {"lemma":"vivir","forms":{"pres.yo":"viv|o|","pres.tu":"viv|es|","pres.el":"viv|e|","pres.nosotros":"viv|imos|","pres.vosotros":"viv|ís|","pres.ellos":"viv|en|","indef.yo":"viv|í|","indef.tu":"viv|iste|","indef.el":"viv|ió|","indef.nosotros":"viv|imos|","indef.vosotros":"viv|isteis|","indef.ellos":"viv|ieron|","part":"viv|ido|","ger":"viv|iendo|"},"also":["estar vivo"]}
+    },
+    "example": {"en":"Elephants live for a very long time.","de":"Elefanten leben sehr lange.","es":"Los elefantes viven muchos años.","tr":"Filler uzun yıllar yaşıyor."},
+    "exampleForm": {"en":"live","de":"leben","es":"viven","tr":"yaşıyor"}
+  },
+  {
+    "id": "aunt", "topic": "people", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"aunt","forms":{"pl":"aunt|s|"},"also":["auntie"]},
+      "de": {"lemma":"Tante","forms":{"pl":"Tante|n|","dat.pl":"Tante|n|"},"article":"die","gender":"f"},
+      "tr": {"lemma":"teyze","forms":{"pl":"teyze|ler|","loc.sg":"teyze|de|","abl.sg":"teyze|den|","acc.sg":"teyze|yi|","dat.sg":"teyze|ye|","gen.sg":"teyze|nin|","poss.1sg":"teyze|m|","poss.2sg":"teyze|n|","poss.3sg":"teyze|si|"},"also":["hala"],"near":["yenge"]},
+      "es": {"lemma":"tía","forms":{"pl":"tía|s|"},"article":"la","gender":"f"}
+    },
+    "example": {"en":"My aunt lives in Berlin.","de":"Meine Tante wohnt in Berlin.","es":"Mi tía vive en Berlín.","tr":"Teyzem Berlin'de oturuyor."},
+    "exampleForm": {"en":"aunt","de":"Tante","es":"tía","tr":"Teyzem"}
+  },
+  {
+    "id": "cousin", "topic": "people", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"cousin","forms":{"pl":"cousin|s|"}},
+      "de": {"lemma":"Cousin","forms":{"pl":"Cousin|s|","dat.pl":"Cousin|s|"},"article":"der","gender":"m","also":["Cousine","Vetter","Kusine"]},
+      "tr": {"lemma":"kuzen","forms":{"pl":"kuzen|ler|","loc.sg":"kuzen|de|","abl.sg":"kuzen|den|","acc.sg":"kuzen|i|","dat.sg":"kuzen|e|","gen.sg":"kuzen|in|","poss.1sg":"kuzen|im|","poss.2sg":"kuzen|in|","poss.3sg":"kuzen|i|"}},
+      "es": {"lemma":"primo","forms":{"pl":"primo|s|"},"article":"el","gender":"m","also":["prima"]}
+    },
+    "example": {"en":"My cousin is very funny.","de":"Mein Cousin ist sehr lustig.","es":"Mi primo es muy divertido.","tr":"Kuzenim çok komik."},
+    "exampleForm": {"en":"cousin","de":"Cousin","es":"primo","tr":"Kuzenim"}
+  },
+  {
+    "id": "grandchild", "topic": "people", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"grandchild","forms":{"pl":"grandchild|ren|"},"also":["grandson","granddaughter"]},
+      "de": {"lemma":"Enkelkind","forms":{"pl":"Enkelkind|er|","dat.pl":"Enkelkind|ern|"},"article":"das","gender":"n","also":["Enkel","Enkelin"]},
+      "tr": {"lemma":"torun","forms":{"pl":"torun|lar|","loc.sg":"torun|da|","abl.sg":"torun|dan|","acc.sg":"torun|u|","dat.sg":"torun|a|","gen.sg":"torun|un|","poss.1sg":"torun|um|","poss.2sg":"torun|un|","poss.3sg":"torun|u|"}},
+      "es": {"lemma":"nieto","forms":{"pl":"nieto|s|"},"article":"el","gender":"m","also":["nieta"]}
+    },
+    "example": {"en":"She has one grandchild.","de":"Sie hat ein Enkelkind.","es":"Tiene un nieto.","tr":"Bir torunu var."},
+    "exampleForm": {"en":"grandchild","de":"Enkelkind","es":"nieto","tr":"torunu"}
+  },
+  {
+    "id": "siblings", "topic": "people", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"siblings","forms":{"pl":"siblings"},"also":["brothers and sisters"]},
+      "de": {"lemma":"Geschwister","forms":{"pl":"Geschwister","dat.pl":"Geschwister|n|"},"article":"die","also":["Brüder und Schwestern"]},
+      "tr": {"lemma":"kardeşler","forms":{"pl":"kardeşler","loc.sg":"kardeşler|de|","abl.sg":"kardeşler|den|","acc.sg":"kardeşler|i|","dat.sg":"kardeşler|e|","gen.sg":"kardeşler|in|","poss.1sg":"kardeşler|im|","poss.2sg":"kardeşler|in|","poss.3sg":"kardeşler|i|"},"also":["kardeş"]},
+      "es": {"lemma":"hermanos","forms":{"pl":"hermanos"},"article":"los","gender":"m","also":["hermanos y hermanas"]}
+    },
+    "example": {"en":"Do you have any siblings?","de":"Hast du Geschwister?","es":"¿Tienes hermanos?","tr":"Kardeşlerin var mı?"},
+    "exampleForm": {"en":"siblings","de":"Geschwister","es":"hermanos","tr":"Kardeşlerin"}
+  },
+  {
+    "id": "guest", "topic": "people", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"guest","forms":{"pl":"guest|s|"},"also":["visitor"]},
+      "de": {"lemma":"Gast","forms":{"pl":"G|ä|st|e|","dat.pl":"G|ä|st|en|"},"article":"der","gender":"m","near":["Besucher"]},
+      "tr": {"lemma":"misafir","forms":{"pl":"misafir|ler|","loc.sg":"misafir|de|","abl.sg":"misafir|den|","acc.sg":"misafir|i|","dat.sg":"misafir|e|","gen.sg":"misafir|in|","poss.1sg":"misafir|im|","poss.2sg":"misafir|in|","poss.3sg":"misafir|i|"},"also":["konuk"]},
+      "es": {"lemma":"invitado","forms":{"pl":"invitado|s|"},"article":"el","gender":"m","also":["invitada"],"near":["huésped","visita"]}
+    },
+    "example": {"en":"The guests are coming today.","de":"Die Gäste kommen heute.","es":"Los invitados vienen hoy.","tr":"Misafirler bugün geliyor."},
+    "exampleForm": {"en":"guests","de":"Gäste","es":"invitados","tr":"Misafirler"}
+  },
+  {
+    "id": "couple", "topic": "people", "band": 2, "pos": "noun",
+    "hint": {"en":"two people in love","de":"zwei Verliebte","es":"dos personas que se quieren","tr":"birbirini seven iki kişi"},
+    "words": {
+      "en": {"lemma":"couple","forms":{"pl":"couple|s|"}},
+      "de": {"lemma":"Paar","forms":{"pl":"Paar|e|","dat.pl":"Paar|en|"},"article":"das","gender":"n","also":["Pärchen","Ehepaar"]},
+      "tr": {"lemma":"çift","forms":{"pl":"çift|ler|","loc.sg":"çift|te|","abl.sg":"çift|ten|","acc.sg":"çift|i|","dat.sg":"çift|e|","gen.sg":"çift|in|","poss.1sg":"çift|im|","poss.2sg":"çift|in|","poss.3sg":"çift|i|"}},
+      "es": {"lemma":"pareja","forms":{"pl":"pareja|s|"},"article":"la","gender":"f"}
+    },
+    "example": {"en":"They are a happy couple.","de":"Sie sind ein glückliches Paar.","es":"Son una pareja feliz.","tr":"Onlar mutlu bir çift."},
+    "exampleForm": {"en":"couple","de":"Paar","es":"pareja","tr":"çift"}
+  },
+  {
+    "id": "boyfriend", "topic": "people", "band": 2, "pos": "noun",
+    "hint": {"en":"in love","de":"in der Liebe","es":"en el amor","tr":"sevgili"},
+    "words": {
+      "en": {"lemma":"boyfriend","forms":{"pl":"boyfriend|s|"}},
+      "de": {"lemma":"Freund","forms":{"pl":"Freund|e|","dat.pl":"Freund|en|"},"article":"der","gender":"m","also":["fester Freund"]},
+      "tr": {"lemma":"erkek arkadaş","forms":{"pl":"erkek arkadaş|lar|","loc.sg":"erkek arkadaş|ta|","abl.sg":"erkek arkadaş|tan|","acc.sg":"erkek arkadaş|ı|","dat.sg":"erkek arkadaş|a|","gen.sg":"erkek arkadaş|ın|","poss.1sg":"erkek arkadaş|ım|","poss.2sg":"erkek arkadaş|ın|","poss.3sg":"erkek arkadaş|ı|"},"also":["sevgili"]},
+      "es": {"lemma":"novio","forms":{"pl":"novio|s|"},"article":"el","gender":"m"}
+    },
+    "example": {"en":"Her boyfriend plays the guitar.","de":"Ihr Freund spielt Gitarre.","es":"Su novio toca la guitarra.","tr":"Erkek arkadaşı gitar çalıyor."},
+    "exampleForm": {"en":"boyfriend","de":"Freund","es":"novio","tr":"Erkek arkadaşı"}
+  },
+  {
+    "id": "girlfriend", "topic": "people", "band": 2, "pos": "noun",
+    "hint": {"en":"in love","de":"in der Liebe","es":"en el amor","tr":"sevgili"},
+    "words": {
+      "en": {"lemma":"girlfriend","forms":{"pl":"girlfriend|s|"}},
+      "de": {"lemma":"Freundin","forms":{"pl":"Freundin|nen|","dat.pl":"Freundin|nen|"},"article":"die","gender":"f","also":["feste Freundin"]},
+      "tr": {"lemma":"kız arkadaş","forms":{"pl":"kız arkadaş|lar|","loc.sg":"kız arkadaş|ta|","abl.sg":"kız arkadaş|tan|","acc.sg":"kız arkadaş|ı|","dat.sg":"kız arkadaş|a|","gen.sg":"kız arkadaş|ın|","poss.1sg":"kız arkadaş|ım|","poss.2sg":"kız arkadaş|ın|","poss.3sg":"kız arkadaş|ı|"},"also":["sevgili"]},
+      "es": {"lemma":"novia","forms":{"pl":"novia|s|"},"article":"la","gender":"f"}
+    },
+    "example": {"en":"His girlfriend speaks Turkish.","de":"Seine Freundin spricht Türkisch.","es":"Su novia habla turco.","tr":"Kız arkadaşı Türkçe konuşuyor."},
+    "exampleForm": {"en":"girlfriend","de":"Freundin","es":"novia","tr":"Kız arkadaşı"}
+  },
+  {
+    "id": "adult", "topic": "people", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"adult","forms":{"pl":"adult|s|"},"also":["grown-up"]},
+      "de": {"lemma":"Erwachsene","forms":{"pl":"Erwachsene","dat.pl":"Erwachsene|n|"},"article":"der","also":["Erwachsener"]},
+      "tr": {"lemma":"yetişkin","forms":{"pl":"yetişkin|ler|","loc.sg":"yetişkin|de|","abl.sg":"yetişkin|den|","acc.sg":"yetişkin|i|","dat.sg":"yetişkin|e|","gen.sg":"yetişkin|in|","poss.1sg":"yetişkin|im|","poss.2sg":"yetişkin|in|","poss.3sg":"yetişkin|i|"}},
+      "es": {"lemma":"adulto","forms":{"pl":"adulto|s|"},"article":"el","gender":"m","also":["adulta"]}
+    },
+    "example": {"en":"This film is only for adults.","de":"Dieser Film ist nur für Erwachsene.","es":"Esta película es solo para adultos.","tr":"Bu film sadece yetişkinler için."},
+    "exampleForm": {"en":"adults","de":"Erwachsene","es":"adultos","tr":"yetişkinler"}
+  },
+  {
+    "id": "teenager", "topic": "people", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"teenager","forms":{"pl":"teenager|s|"},"also":["teen"]},
+      "de": {"lemma":"Teenager","forms":{"pl":"Teenager","dat.pl":"Teenager|n|"},"article":"der","gender":"m","also":["Jugendliche","Jugendlicher"]},
+      "tr": {"lemma":"ergen","forms":{"pl":"ergen|ler|","loc.sg":"ergen|de|","abl.sg":"ergen|den|","acc.sg":"ergen|i|","dat.sg":"ergen|e|","gen.sg":"ergen|in|","poss.1sg":"ergen|im|","poss.2sg":"ergen|in|","poss.3sg":"ergen|i|"},"also":["genç"]},
+      "es": {"lemma":"adolescente","forms":{"pl":"adolescente|s|"},"article":"el"}
+    },
+    "example": {"en":"Teenagers sleep a lot.","de":"Teenager schlafen viel.","es":"Los adolescentes duermen mucho.","tr":"Ergenler çok uyuyor."},
+    "exampleForm": {"en":"Teenagers","de":"Teenager","es":"adolescentes","tr":"Ergenler"}
+  },
+  {
+    "id": "group", "topic": "people", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"group","forms":{"pl":"group|s|"}},
+      "de": {"lemma":"Gruppe","forms":{"pl":"Gruppe|n|","dat.pl":"Gruppe|n|"},"article":"die","gender":"f"},
+      "tr": {"lemma":"grup","forms":{"pl":"grup|lar|","loc.sg":"grup|ta|","abl.sg":"grup|tan|","acc.sg":"grub|u|","dat.sg":"grub|a|","gen.sg":"grub|un|","poss.1sg":"grub|um|","poss.2sg":"grub|un|","poss.3sg":"grub|u|"}},
+      "es": {"lemma":"grupo","forms":{"pl":"grupo|s|"},"article":"el","gender":"m"}
+    },
+    "example": {"en":"The group is very small.","de":"Die Gruppe ist sehr klein.","es":"El grupo es muy pequeño.","tr":"Grup çok küçük."},
+    "exampleForm": {"en":"group","de":"Gruppe","es":"grupo","tr":"Grup"}
+  },
+  {
+    "id": "single", "topic": "people", "band": 2, "pos": "adj",
+    "hint": {"en":"not married","de":"nicht verheiratet","es":"no casado","tr":"evli değil"},
+    "words": {
+      "en": {"lemma":"single","forms":{},"also":["unmarried"]},
+      "de": {"lemma":"ledig","forms":{},"also":["Single","unverheiratet","alleinstehend"]},
+      "tr": {"lemma":"bekâr","forms":{},"variants":["bekar"]},
+      "es": {"lemma":"soltero","forms":{"f":"solter|a|","pl":"solter|os|","f.pl":"solter|as|"}}
+    },
+    "example": {"en":"My brother is still single.","de":"Mein Bruder ist noch ledig.","es":"Mi hermano todavía está soltero.","tr":"Erkek kardeşim hâlâ bekâr."},
+    "exampleForm": {"en":"single","de":"ledig","es":"soltero","tr":"bekâr"}
+  },
+  {
+    "id": "marry", "topic": "people", "band": 2, "pos": "verb",
+    "words": {
+      "en": {"lemma":"marry","forms":{"pres.she":"marr|ies|","ing":"marry|ing|","past":"marr|ied|","part":"marr|ied|"},"also":["get married"]},
+      "de": {"lemma":"heiraten","forms":{"pres.ich":"heirat|e|","pres.du":"heirat|est|","pres.er":"heirat|et|","pres.wir":"heirat|en|","pres.ihr":"heirat|et|","pres.sie":"heirat|en|","part":"|ge|heirat|et|"},"aux":"haben"},
+      "tr": {"lemma":"evlenmek","forms":{"yor.1sg":"evlen|iyorum|","yor.2sg":"evlen|iyorsun|","yor.3sg":"evlen|iyor|","yor.1pl":"evlen|iyoruz|","yor.2pl":"evlen|iyorsunuz|","yor.3pl":"evlen|iyorlar|","neg.yor.3sg":"evlen|miyor|","past.1sg":"evlen|dim|","past.2sg":"evlen|din|","past.3sg":"evlen|di|","past.1pl":"evlen|dik|","past.2pl":"evlen|diniz|","past.3pl":"evlen|diler|","inf":"evlen|mek|"}},
+      "es": {"lemma":"casarse","forms":{"pres.yo":"|me| cas|o|","pres.tu":"|te| cas|as|","pres.el":"|se| cas|a|","pres.nosotros":"|nos| cas|amos|","pres.vosotros":"|os| cas|áis|","pres.ellos":"|se| cas|an|","indef.yo":"|me| cas|é|","indef.tu":"|te| cas|aste|","indef.el":"|se| cas|ó|","indef.nosotros":"|nos| cas|amos|","indef.vosotros":"|os| cas|asteis|","indef.ellos":"|se| cas|aron|","part":"cas|ado|","ger":"cas|ándose|"}}
+    },
+    "example": {"en":"He wants to marry her.","de":"Er will sie heiraten.","es":"Quiere casarse con ella.","tr":"Onunla evlenmek istiyor."},
+    "exampleForm": {"en":"marry","de":"heiraten","es":"casarse","tr":"evlenmek"}
+  },
+  {
+    "id": "wedding", "topic": "people", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"wedding","forms":{"pl":"wedding|s|"}},
+      "de": {"lemma":"Hochzeit","forms":{"pl":"Hochzeit|en|","dat.pl":"Hochzeit|en|"},"article":"die","gender":"f"},
+      "tr": {"lemma":"düğün","forms":{"pl":"düğün|ler|","loc.sg":"düğün|de|","abl.sg":"düğün|den|","acc.sg":"düğün|ü|","dat.sg":"düğün|e|","gen.sg":"düğün|ün|","poss.1sg":"düğün|üm|","poss.2sg":"düğün|ün|","poss.3sg":"düğün|ü|"},"also":["nikâh"]},
+      "es": {"lemma":"boda","forms":{"pl":"boda|s|"},"article":"la","gender":"f","also":["casamiento"]}
+    },
+    "example": {"en":"The wedding is on Saturday.","de":"Die Hochzeit ist am Samstag.","es":"La boda es el sábado.","tr":"Düğün cumartesi günü."},
+    "exampleForm": {"en":"wedding","de":"Hochzeit","es":"boda","tr":"Düğün"}
+  },
+  {
+    "id": "be-born", "topic": "people", "band": 2, "pos": "verb",
+    "hint": {"en":"a baby","de":"ein Baby","es":"un bebé","tr":"bebek"},
+    "words": {
+      "en": {"lemma":"be born","forms":{"pres.she":"is born","ing":"be|ing| born","past":"was born","part":"be|en| born"}},
+      "de": {"lemma":"geboren werden","forms":{"pres.ich":"werd|e| |geboren|","pres.du":"wirst |geboren|","pres.er":"w|i|rd |geboren|","pres.wir":"werd|en| |geboren|","pres.ihr":"werd|et| |geboren|","pres.sie":"werd|en| |geboren|","part":"geboren w|o|rd|en|"},"also":["geboren","geboren sein","auf die Welt kommen"],"aux":"sein","sep":"geboren"},
+      "tr": {"lemma":"doğmak","forms":{"yor.1sg":"doğ|uyorum|","yor.2sg":"doğ|uyorsun|","yor.3sg":"doğ|uyor|","yor.1pl":"doğ|uyoruz|","yor.2pl":"doğ|uyorsunuz|","yor.3pl":"doğ|uyorlar|","neg.yor.3sg":"doğ|muyor|","past.1sg":"doğ|dum|","past.2sg":"doğ|dun|","past.3sg":"doğ|du|","past.1pl":"doğ|duk|","past.2pl":"doğ|dunuz|","past.3pl":"doğ|dular|","inf":"doğ|mak|"}},
+      "es": {"lemma":"nacer","forms":{"pres.yo":"na|zco|","pres.tu":"nac|es|","pres.el":"nac|e|","pres.nosotros":"nac|emos|","pres.vosotros":"nac|éis|","pres.ellos":"nac|en|","indef.yo":"nac|í|","indef.tu":"nac|iste|","indef.el":"nac|ió|","indef.nosotros":"nac|imos|","indef.vosotros":"nac|isteis|","indef.ellos":"nac|ieron|","part":"nac|ido|","ger":"nac|iendo|"}}
+    },
+    "example": {"en":"I was born in Berlin.","de":"Ich bin in Berlin geboren.","es":"Nací en Berlín.","tr":"Berlin'de doğdum."},
+    "exampleForm": {"en":"was born","de":"geboren","es":"Nací","tr":"doğdum"}
+  },
+  {
+    "id": "grow-up", "topic": "people", "band": 2, "pos": "verb",
+    "words": {
+      "en": {"lemma":"grow up","forms":{"pres.she":"grow|s| up","ing":"grow|ing| up","past":"gr|e|w up","part":"grow|n| up"}},
+      "de": {"lemma":"aufwachsen","forms":{"pres.ich":"wachs|e| |auf|","pres.du":"w|ä|chs|t| |auf|","pres.er":"w|ä|chs|t| |auf|","pres.wir":"wachs|en| |auf|","pres.ihr":"wachs|t| |auf|","pres.sie":"wachs|en| |auf|","part":"auf|ge|wachs|en|"},"also":["groß werden"],"near":["wachsen"],"aux":"sein","sep":"auf"},
+      "tr": {"lemma":"büyümek","forms":{"yor.1sg":"büy|üyorum|","yor.2sg":"büy|üyorsun|","yor.3sg":"büy|üyor|","yor.1pl":"büy|üyoruz|","yor.2pl":"büy|üyorsunuz|","yor.3pl":"büy|üyorlar|","neg.yor.3sg":"büyü|müyor|","past.1sg":"büyü|düm|","past.2sg":"büyü|dün|","past.3sg":"büyü|dü|","past.1pl":"büyü|dük|","past.2pl":"büyü|dünüz|","past.3pl":"büyü|düler|","inf":"büyü|mek|"}},
+      "es": {"lemma":"crecer","forms":{"pres.yo":"cre|zco|","pres.tu":"crec|es|","pres.el":"crec|e|","pres.nosotros":"crec|emos|","pres.vosotros":"crec|éis|","pres.ellos":"crec|en|","indef.yo":"crec|í|","indef.tu":"crec|iste|","indef.el":"crec|ió|","indef.nosotros":"crec|imos|","indef.vosotros":"crec|isteis|","indef.ellos":"crec|ieron|","part":"crec|ido|","ger":"crec|iendo|"},"also":["criarse"]}
+    },
+    "example": {"en":"I grew up in a village.","de":"Ich bin in einem Dorf aufgewachsen.","es":"Crecí en un pueblo.","tr":"Bir köyde büyüdüm."},
+    "exampleForm": {"en":"grew up","de":"aufgewachsen","es":"Crecí","tr":"büyüdüm"}
+  },
+  {
+    "id": "die", "topic": "people", "band": 2, "pos": "verb",
+    "words": {
+      "en": {"lemma":"die","forms":{"pres.she":"die|s|","ing":"dying","past":"die|d|","part":"die|d|"},"also":["pass away"]},
+      "de": {"lemma":"sterben","forms":{"pres.ich":"sterb|e|","pres.du":"st|i|rb|st|","pres.er":"st|i|rb|t|","pres.wir":"sterb|en|","pres.ihr":"sterb|t|","pres.sie":"sterb|en|","part":"|ge|st|o|rb|en|"},"aux":"sein"},
+      "tr": {"lemma":"ölmek","forms":{"yor.1sg":"öl|üyorum|","yor.2sg":"öl|üyorsun|","yor.3sg":"öl|üyor|","yor.1pl":"öl|üyoruz|","yor.2pl":"öl|üyorsunuz|","yor.3pl":"öl|üyorlar|","neg.yor.3sg":"öl|müyor|","past.1sg":"öl|düm|","past.2sg":"öl|dün|","past.3sg":"öl|dü|","past.1pl":"öl|dük|","past.2pl":"öl|dünüz|","past.3pl":"öl|düler|","inf":"öl|mek|"},"also":["vefat etmek"]},
+      "es": {"lemma":"morir","forms":{"pres.yo":"m|ue|r|o|","pres.tu":"m|ue|r|es|","pres.el":"m|ue|r|e|","pres.nosotros":"mor|imos|","pres.vosotros":"mor|ís|","pres.ellos":"m|ue|r|en|","indef.yo":"mor|í|","indef.tu":"mor|iste|","indef.el":"m|u|r|ió|","indef.nosotros":"mor|imos|","indef.vosotros":"mor|isteis|","indef.ellos":"m|u|r|ieron|","part":"m|ue|r|to|","ger":"m|u|r|iendo|"},"also":["fallecer"]}
+    },
+    "example": {"en":"Our old cat died yesterday.","de":"Unsere alte Katze ist gestern gestorben.","es":"Nuestra gata vieja murió ayer.","tr":"Yaşlı kedimiz dün öldü."},
+    "exampleForm": {"en":"died","de":"gestorben","es":"murió","tr":"öldü"}
+  },
+  {
+    "id": "surname", "topic": "people", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"surname","forms":{"pl":"surname|s|"},"also":["last name","family name"]},
+      "de": {"lemma":"Nachname","forms":{"pl":"Nachname|n|","dat.pl":"Nachname|n|","acc.sg":"Nachname|n|"},"article":"der","gender":"m","also":["Familienname"]},
+      "tr": {"lemma":"soyadı","forms":{"pl":"soyad|ları|","acc.sg":"soyadı|nı|","dat.sg":"soyadı|na|","loc.sg":"soyadı|nda|","abl.sg":"soyadı|ndan|","gen.sg":"soyadı|nın|","poss.1sg":"soyad|ım|","poss.2sg":"soyad|ın|","poss.3sg":"soyadı"},"also":["soyisim"]},
+      "es": {"lemma":"apellido","forms":{"pl":"apellido|s|"},"article":"el","gender":"m"}
+    },
+    "example": {"en":"What is your surname?","de":"Wie ist dein Nachname?","es":"¿Cuál es tu apellido?","tr":"Soyadın ne?"},
+    "exampleForm": {"en":"surname","de":"Nachname","es":"apellido","tr":"Soyadın"}
+  },
+  {
+    "id": "conversation", "topic": "people", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"conversation","forms":{"pl":"conversation|s|"},"also":["talk","chat"]},
+      "de": {"lemma":"Gespräch","forms":{"pl":"Gespräch|e|","dat.pl":"Gespräch|en|"},"article":"das","gender":"n","also":["Unterhaltung"]},
+      "tr": {"lemma":"konuşma","forms":{"pl":"konuşma|lar|","loc.sg":"konuşma|da|","abl.sg":"konuşma|dan|","acc.sg":"konuşma|yı|","dat.sg":"konuşma|ya|","gen.sg":"konuşma|nın|","poss.1sg":"konuşma|m|","poss.2sg":"konuşma|n|","poss.3sg":"konuşma|sı|"},"also":["sohbet"]},
+      "es": {"lemma":"conversación","forms":{"pl":"conversaci|o|n|es|"},"article":"la","gender":"f","also":["charla"]}
+    },
+    "example": {"en":"The conversation is very interesting.","de":"Das Gespräch ist sehr interessant.","es":"La conversación es muy interesante.","tr":"Konuşma çok ilginç."},
+    "exampleForm": {"en":"conversation","de":"Gespräch","es":"conversación","tr":"Konuşma"}
+  },
+  {
+    "id": "chat.verb", "topic": "people", "band": 2, "pos": "verb",
+    "words": {
+      "en": {"lemma":"chat","forms":{"pres.she":"chat|s|","ing":"chat|ting|","past":"chat|ted|","part":"chat|ted|"},"also":["talk"]},
+      "de": {"lemma":"plaudern","forms":{"pres.ich":"plauder|e|","pres.du":"plauder|st|","pres.er":"plauder|t|","pres.wir":"plauder|n|","pres.ihr":"plauder|t|","pres.sie":"plauder|n|","part":"|ge|plauder|t|"},"also":["sich unterhalten","quatschen","chatten"],"aux":"haben"},
+      "tr": {"lemma":"sohbet etmek","forms":{"yor.1sg":"sohbet ed|iyorum|","yor.2sg":"sohbet ed|iyorsun|","yor.3sg":"sohbet ed|iyor|","yor.1pl":"sohbet ed|iyoruz|","yor.2pl":"sohbet ed|iyorsunuz|","yor.3pl":"sohbet ed|iyorlar|","neg.yor.3sg":"sohbet et|miyor|","past.1sg":"sohbet et|tim|","past.2sg":"sohbet et|tin|","past.3sg":"sohbet et|ti|","past.1pl":"sohbet et|tik|","past.2pl":"sohbet et|tiniz|","past.3pl":"sohbet et|tiler|","inf":"sohbet et|mek|"},"also":["çene çalmak"],"near":["konuşmak"]},
+      "es": {"lemma":"charlar","forms":{"pres.yo":"charl|o|","pres.tu":"charl|as|","pres.el":"charl|a|","pres.nosotros":"charl|amos|","pres.vosotros":"charl|áis|","pres.ellos":"charl|an|","indef.yo":"charl|é|","indef.tu":"charl|aste|","indef.el":"charl|ó|","indef.nosotros":"charl|amos|","indef.vosotros":"charl|asteis|","indef.ellos":"charl|aron|","part":"charl|ado|","ger":"charl|ando|"},"also":["platicar","chatear"]}
+    },
+    "example": {"en":"We often chat in the kitchen.","de":"Wir plaudern oft in der Küche.","es":"Charlamos a menudo en la cocina.","tr":"Sık sık mutfakta sohbet ediyoruz."},
+    "exampleForm": {"en":"chat","de":"plaudern","es":"Charlamos","tr":"sohbet ediyoruz"}
+  },
+  {
+    "id": "tell", "topic": "people", "band": 2, "pos": "verb",
+    "hint": {"en":"a story","de":"eine Geschichte","es":"una historia","tr":"bir hikâye"},
+    "words": {
+      "en": {"lemma":"tell","forms":{"pres.she":"tell|s|","ing":"tell|ing|","past":"t|o|l|d|","part":"t|o|l|d|"},"near":["say"]},
+      "de": {"lemma":"erzählen","forms":{"pres.ich":"erzähl|e|","pres.du":"erzähl|st|","pres.er":"erzähl|t|","pres.wir":"erzähl|en|","pres.ihr":"erzähl|t|","pres.sie":"erzähl|en|","part":"erzähl|t|"},"near":["sagen","berichten"],"aux":"haben"},
+      "tr": {"lemma":"anlatmak","forms":{"yor.1sg":"anlat|ıyorum|","yor.2sg":"anlat|ıyorsun|","yor.3sg":"anlat|ıyor|","yor.1pl":"anlat|ıyoruz|","yor.2pl":"anlat|ıyorsunuz|","yor.3pl":"anlat|ıyorlar|","neg.yor.3sg":"anlat|mıyor|","past.1sg":"anlat|tım|","past.2sg":"anlat|tın|","past.3sg":"anlat|tı|","past.1pl":"anlat|tık|","past.2pl":"anlat|tınız|","past.3pl":"anlat|tılar|","inf":"anlat|mak|"},"near":["söylemek"]},
+      "es": {"lemma":"contar","forms":{"pres.yo":"c|ue|nt|o|","pres.tu":"c|ue|nt|as|","pres.el":"c|ue|nt|a|","pres.nosotros":"cont|amos|","pres.vosotros":"cont|áis|","pres.ellos":"c|ue|nt|an|","indef.yo":"cont|é|","indef.tu":"cont|aste|","indef.el":"cont|ó|","indef.nosotros":"cont|amos|","indef.vosotros":"cont|asteis|","indef.ellos":"cont|aron|","part":"cont|ado|","ger":"cont|ando|"},"near":["decir"]}
+    },
+    "example": {"en":"She tells the children a story.","de":"Sie erzählt den Kindern eine Geschichte.","es":"Les cuenta una historia a los niños.","tr":"Çocuklara bir hikâye anlatıyor."},
+    "exampleForm": {"en":"tells","de":"erzählt","es":"cuenta","tr":"anlatıyor"}
+  },
+  {
+    "id": "greet", "topic": "people", "band": 2, "pos": "verb",
+    "words": {
+      "en": {"lemma":"greet","forms":{"pres.she":"greet|s|","ing":"greet|ing|","past":"greet|ed|","part":"greet|ed|"},"also":["say hello"]},
+      "de": {"lemma":"grüßen","forms":{"pres.ich":"grüß|e|","pres.du":"grüß|t|","pres.er":"grüß|t|","pres.wir":"grüß|en|","pres.ihr":"grüß|t|","pres.sie":"grüß|en|","part":"|ge|grüß|t|"},"also":["begrüßen"],"aux":"haben"},
+      "tr": {"lemma":"selamlamak","forms":{"yor.1sg":"selaml|ıyorum|","yor.2sg":"selaml|ıyorsun|","yor.3sg":"selaml|ıyor|","yor.1pl":"selaml|ıyoruz|","yor.2pl":"selaml|ıyorsunuz|","yor.3pl":"selaml|ıyorlar|","neg.yor.3sg":"selamla|mıyor|","past.1sg":"selamla|dım|","past.2sg":"selamla|dın|","past.3sg":"selamla|dı|","past.1pl":"selamla|dık|","past.2pl":"selamla|dınız|","past.3pl":"selamla|dılar|","inf":"selamla|mak|"},"also":["selam vermek"]},
+      "es": {"lemma":"saludar","forms":{"pres.yo":"salud|o|","pres.tu":"salud|as|","pres.el":"salud|a|","pres.nosotros":"salud|amos|","pres.vosotros":"salud|áis|","pres.ellos":"salud|an|","indef.yo":"salud|é|","indef.tu":"salud|aste|","indef.el":"salud|ó|","indef.nosotros":"salud|amos|","indef.vosotros":"salud|asteis|","indef.ellos":"salud|aron|","part":"salud|ado|","ger":"salud|ando|"}}
+    },
+    "example": {"en":"He greets all the neighbours.","de":"Er grüßt alle Nachbarn.","es":"Saluda a todos los vecinos.","tr":"Bütün komşuları selamlıyor."},
+    "exampleForm": {"en":"greets","de":"grüßt","es":"Saluda","tr":"selamlıyor"}
+  },
+  {
+    "id": "introduce", "topic": "people", "band": 2, "pos": "verb",
+    "hint": {"en":"a person to another","de":"eine Person einer anderen","es":"a una persona a otra","tr":"birini başka birine"},
+    "words": {
+      "en": {"lemma":"introduce","forms":{"pres.she":"introduce|s|","ing":"introduc|ing|","past":"introduce|d|","part":"introduce|d|"}},
+      "de": {"lemma":"vorstellen","forms":{"pres.ich":"stell|e| |vor|","pres.du":"stell|st| |vor|","pres.er":"stell|t| |vor|","pres.wir":"stell|en| |vor|","pres.ihr":"stell|t| |vor|","pres.sie":"stell|en| |vor|","part":"vor|ge|stell|t|"},"aux":"haben","sep":"vor"},
+      "tr": {"lemma":"tanıştırmak","forms":{"yor.1sg":"tanıştır|ıyorum|","yor.2sg":"tanıştır|ıyorsun|","yor.3sg":"tanıştır|ıyor|","yor.1pl":"tanıştır|ıyoruz|","yor.2pl":"tanıştır|ıyorsunuz|","yor.3pl":"tanıştır|ıyorlar|","neg.yor.3sg":"tanıştır|mıyor|","past.1sg":"tanıştır|dım|","past.2sg":"tanıştır|dın|","past.3sg":"tanıştır|dı|","past.1pl":"tanıştır|dık|","past.2pl":"tanıştır|dınız|","past.3pl":"tanıştır|dılar|","inf":"tanıştır|mak|"},"also":["tanıtmak"]},
+      "es": {"lemma":"presentar","forms":{"pres.yo":"present|o|","pres.tu":"present|as|","pres.el":"present|a|","pres.nosotros":"present|amos|","pres.vosotros":"present|áis|","pres.ellos":"present|an|","indef.yo":"present|é|","indef.tu":"present|aste|","indef.el":"present|ó|","indef.nosotros":"present|amos|","indef.vosotros":"present|asteis|","indef.ellos":"present|aron|","part":"present|ado|","ger":"present|ando|"}}
+    },
+    "example": {"en":"I'd like to introduce my wife to you.","de":"Ich möchte Ihnen meine Frau vorstellen.","es":"Le quiero presentar a mi mujer.","tr":"Sizi eşimle tanıştırmak istiyorum."},
+    "exampleForm": {"en":"introduce","de":"vorstellen","es":"presentar","tr":"tanıştırmak"}
+  },
+  {
+    "id": "thank.verb", "topic": "people", "band": 2, "pos": "verb",
+    "words": {
+      "en": {"lemma":"thank","forms":{"pres.she":"thank|s|","ing":"thank|ing|","past":"thank|ed|","part":"thank|ed|"}},
+      "de": {"lemma":"danken","forms":{"pres.ich":"dank|e|","pres.du":"dank|st|","pres.er":"dank|t|","pres.wir":"dank|en|","pres.ihr":"dank|t|","pres.sie":"dank|en|","part":"|ge|dank|t|"},"also":["sich bedanken"],"aux":"haben"},
+      "tr": {"lemma":"teşekkür etmek","forms":{"yor.1sg":"teşekkür ed|iyorum|","yor.2sg":"teşekkür ed|iyorsun|","yor.3sg":"teşekkür ed|iyor|","yor.1pl":"teşekkür ed|iyoruz|","yor.2pl":"teşekkür ed|iyorsunuz|","yor.3pl":"teşekkür ed|iyorlar|","neg.yor.3sg":"teşekkür et|miyor|","past.1sg":"teşekkür et|tim|","past.2sg":"teşekkür et|tin|","past.3sg":"teşekkür et|ti|","past.1pl":"teşekkür et|tik|","past.2pl":"teşekkür et|tiniz|","past.3pl":"teşekkür et|tiler|","inf":"teşekkür et|mek|"}},
+      "es": {"lemma":"agradecer","forms":{"pres.yo":"agrade|zco|","pres.tu":"agradec|es|","pres.el":"agradec|e|","pres.nosotros":"agradec|emos|","pres.vosotros":"agradec|éis|","pres.ellos":"agradec|en|","indef.yo":"agradec|í|","indef.tu":"agradec|iste|","indef.el":"agradec|ió|","indef.nosotros":"agradec|imos|","indef.vosotros":"agradec|isteis|","indef.ellos":"agradec|ieron|","part":"agradec|ido|","ger":"agradec|iendo|"},"also":["dar las gracias"]}
+    },
+    "example": {"en":"I thank you for the help.","de":"Ich danke dir für die Hilfe.","es":"Te agradezco la ayuda.","tr":"Yardımın için teşekkür ediyorum."},
+    "exampleForm": {"en":"thank","de":"danke","es":"agradezco","tr":"teşekkür ediyorum"}
+  },
+  {
+    "id": "kiss.verb", "topic": "people", "band": 2, "pos": "verb",
+    "words": {
+      "en": {"lemma":"kiss","forms":{"pres.she":"kiss|es|","ing":"kiss|ing|","past":"kiss|ed|","part":"kiss|ed|"}},
+      "de": {"lemma":"küssen","forms":{"pres.ich":"küss|e|","pres.du":"küss|t|","pres.er":"küss|t|","pres.wir":"küss|en|","pres.ihr":"küss|t|","pres.sie":"küss|en|","part":"|ge|küss|t|"},"also":["einen Kuss geben"],"aux":"haben"},
+      "tr": {"lemma":"öpmek","forms":{"yor.1sg":"öp|üyorum|","yor.2sg":"öp|üyorsun|","yor.3sg":"öp|üyor|","yor.1pl":"öp|üyoruz|","yor.2pl":"öp|üyorsunuz|","yor.3pl":"öp|üyorlar|","neg.yor.3sg":"öp|müyor|","past.1sg":"öp|tüm|","past.2sg":"öp|tün|","past.3sg":"öp|tü|","past.1pl":"öp|tük|","past.2pl":"öp|tünüz|","past.3pl":"öp|tüler|","inf":"öp|mek|"}},
+      "es": {"lemma":"besar","forms":{"pres.yo":"bes|o|","pres.tu":"bes|as|","pres.el":"bes|a|","pres.nosotros":"bes|amos|","pres.vosotros":"bes|áis|","pres.ellos":"bes|an|","indef.yo":"bes|é|","indef.tu":"bes|aste|","indef.el":"bes|ó|","indef.nosotros":"bes|amos|","indef.vosotros":"bes|asteis|","indef.ellos":"bes|aron|","part":"bes|ado|","ger":"bes|ando|"},"also":["dar un beso"]}
+    },
+    "example": {"en":"The mother kisses her baby.","de":"Die Mutter küsst ihr Baby.","es":"La madre besa a su bebé.","tr":"Anne bebeğini öpüyor."},
+    "exampleForm": {"en":"kisses","de":"küsst","es":"besa","tr":"öpüyor"}
+  },
+  {
+    "id": "hug.verb", "topic": "people", "band": 2, "pos": "verb",
+    "words": {
+      "en": {"lemma":"hug","forms":{"pres.she":"hug|s|","ing":"hug|ging|","past":"hug|ged|","part":"hug|ged|"},"also":["embrace","give a hug"]},
+      "de": {"lemma":"umarmen","forms":{"pres.ich":"umarm|e|","pres.du":"umarm|st|","pres.er":"umarm|t|","pres.wir":"umarm|en|","pres.ihr":"umarm|t|","pres.sie":"umarm|en|","part":"umarm|t|"},"aux":"haben"},
+      "tr": {"lemma":"sarılmak","forms":{"yor.1sg":"sarıl|ıyorum|","yor.2sg":"sarıl|ıyorsun|","yor.3sg":"sarıl|ıyor|","yor.1pl":"sarıl|ıyoruz|","yor.2pl":"sarıl|ıyorsunuz|","yor.3pl":"sarıl|ıyorlar|","neg.yor.3sg":"sarıl|mıyor|","past.1sg":"sarıl|dım|","past.2sg":"sarıl|dın|","past.3sg":"sarıl|dı|","past.1pl":"sarıl|dık|","past.2pl":"sarıl|dınız|","past.3pl":"sarıl|dılar|","inf":"sarıl|mak|"},"also":["kucaklamak"]},
+      "es": {"lemma":"abrazar","forms":{"pres.yo":"abraz|o|","pres.tu":"abraz|as|","pres.el":"abraz|a|","pres.nosotros":"abraz|amos|","pres.vosotros":"abraz|áis|","pres.ellos":"abraz|an|","indef.yo":"abra|cé|","indef.tu":"abraz|aste|","indef.el":"abraz|ó|","indef.nosotros":"abraz|amos|","indef.vosotros":"abraz|asteis|","indef.ellos":"abraz|aron|","part":"abraz|ado|","ger":"abraz|ando|"},"also":["dar un abrazo"]}
+    },
+    "example": {"en":"The child hugs the dog.","de":"Das Kind umarmt den Hund.","es":"El niño abraza al perro.","tr":"Çocuk köpeğe sarılıyor."},
+    "exampleForm": {"en":"hugs","de":"umarmt","es":"abraza","tr":"sarılıyor"}
+  },
+  {
+    "id": "foreigner", "topic": "people", "band": 2, "pos": "noun",
+    "hint": {"en":"from another country","de":"aus einem anderen Land","es":"de otro país","tr":"başka bir ülkeden"},
+    "words": {
+      "en": {"lemma":"foreigner","forms":{"pl":"foreigner|s|"}},
+      "de": {"lemma":"Ausländer","forms":{"pl":"Ausländer","dat.pl":"Ausländer|n|"},"article":"der","gender":"m","also":["Ausländerin"]},
+      "tr": {"lemma":"yabancı","forms":{"pl":"yabancı|lar|","loc.sg":"yabancı|da|","abl.sg":"yabancı|dan|","acc.sg":"yabancı|yı|","dat.sg":"yabancı|ya|","gen.sg":"yabancı|nın|","poss.1sg":"yabancı|m|","poss.2sg":"yabancı|n|","poss.3sg":"yabancı|sı|"}},
+      "es": {"lemma":"extranjero","forms":{"pl":"extranjero|s|"},"article":"el","gender":"m","also":["extranjera"]}
+    },
+    "example": {"en":"Many foreigners live in this town.","de":"In dieser Stadt wohnen viele Ausländer.","es":"En esta ciudad viven muchos extranjeros.","tr":"Bu şehirde çok yabancı yaşıyor."},
+    "exampleForm": {"en":"foreigners","de":"Ausländer","es":"extranjeros","tr":"yabancı"}
+  },
+  {
+    "id": "relative", "topic": "people", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"relative","forms":{"pl":"relative|s|"}},
+      "de": {"lemma":"Verwandte","forms":{"pl":"Verwandte","dat.pl":"Verwandte|n|"},"article":"der","also":["Verwandter"]},
+      "tr": {"lemma":"akraba","forms":{"pl":"akraba|lar|","loc.sg":"akraba|da|","abl.sg":"akraba|dan|","acc.sg":"akraba|yı|","dat.sg":"akraba|ya|","gen.sg":"akraba|nın|","poss.1sg":"akraba|m|","poss.2sg":"akraba|n|","poss.3sg":"akraba|sı|"}},
+      "es": {"lemma":"pariente","forms":{"pl":"pariente|s|"},"article":"el","gender":"m","also":["familiar"]}
+    },
+    "example": {"en":"I have many relatives in Spain.","de":"Ich habe viele Verwandte in Spanien.","es":"Tengo muchos parientes en España.","tr":"İspanya'da çok akrabam var."},
+    "exampleForm": {"en":"relatives","de":"Verwandte","es":"parientes","tr":"akrabam"}
+  },
+  {
+    "id": "relationship", "topic": "people", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"relationship","forms":{"pl":"relationship|s|"},"near":["relation"]},
+      "de": {"lemma":"Beziehung","forms":{"pl":"Beziehung|en|","dat.pl":"Beziehung|en|"},"article":"die","gender":"f","also":["Verhältnis"]},
+      "tr": {"lemma":"ilişki","forms":{"pl":"ilişki|ler|","loc.sg":"ilişki|de|","abl.sg":"ilişki|den|","acc.sg":"ilişki|yi|","dat.sg":"ilişki|ye|","gen.sg":"ilişki|nin|","poss.1sg":"ilişki|m|","poss.2sg":"ilişki|n|","poss.3sg":"ilişki|si|"}},
+      "es": {"lemma":"relación","forms":{"pl":"relaci|o|n|es|"},"article":"la","gender":"f"}
+    },
+    "example": {"en":"He has a good relationship with his father.","de":"Er hat eine gute Beziehung zu seinem Vater.","es":"Tiene una buena relación con su padre.","tr":"Babasıyla iyi bir ilişkisi var."},
+    "exampleForm": {"en":"relationship","de":"Beziehung","es":"relación","tr":"ilişkisi"}
+  },
+  {
+    "id": "trust", "topic": "people", "band": 2, "pos": "verb",
+    "words": {
+      "en": {"lemma":"trust","forms":{"pres.she":"trust|s|","ing":"trust|ing|","past":"trust|ed|","part":"trust|ed|"}},
+      "de": {"lemma":"vertrauen","forms":{"pres.ich":"vertrau|e|","pres.du":"vertrau|st|","pres.er":"vertrau|t|","pres.wir":"vertrau|en|","pres.ihr":"vertrau|t|","pres.sie":"vertrau|en|","part":"vertrau|t|"},"near":["glauben"],"aux":"haben"},
+      "tr": {"lemma":"güvenmek","forms":{"yor.1sg":"güven|iyorum|","yor.2sg":"güven|iyorsun|","yor.3sg":"güven|iyor|","yor.1pl":"güven|iyoruz|","yor.2pl":"güven|iyorsunuz|","yor.3pl":"güven|iyorlar|","neg.yor.3sg":"güven|miyor|","past.1sg":"güven|dim|","past.2sg":"güven|din|","past.3sg":"güven|di|","past.1pl":"güven|dik|","past.2pl":"güven|diniz|","past.3pl":"güven|diler|","inf":"güven|mek|"},"near":["inanmak"]},
+      "es": {"lemma":"confiar","forms":{"pres.yo":"conf|ío|","pres.tu":"conf|ías|","pres.el":"conf|ía|","pres.nosotros":"confi|amos|","pres.vosotros":"confi|áis|","pres.ellos":"conf|ían|","indef.yo":"confi|é|","indef.tu":"confi|aste|","indef.el":"confi|ó|","indef.nosotros":"confi|amos|","indef.vosotros":"confi|asteis|","indef.ellos":"confi|aron|","part":"confi|ado|","ger":"confi|ando|"},"also":["fiarse"]}
+    },
+    "example": {"en":"I trust my doctor.","de":"Ich vertraue meinem Arzt.","es":"Confío en mi médico.","tr":"Doktoruma güveniyorum."},
+    "exampleForm": {"en":"trust","de":"vertraue","es":"Confío","tr":"güveniyorum"}
+  },
+  {
+    "id": "argue", "topic": "people", "band": 2, "pos": "verb",
+    "hint": {"en":"with angry words","de":"mit bösen Worten","es":"con palabras de enfado","tr":"kızgın sözlerle"},
+    "words": {
+      "en": {"lemma":"argue","forms":{"pres.she":"argue|s|","ing":"argu|ing|","past":"argue|d|","part":"argue|d|"},"also":["quarrel","fight"]},
+      "de": {"lemma":"streiten","forms":{"pres.ich":"streit|e|","pres.du":"streit|est|","pres.er":"streit|et|","pres.wir":"streit|en|","pres.ihr":"streit|et|","pres.sie":"streit|en|","part":"|ge|str|i|t|ten|"},"also":["sich streiten"],"aux":"haben"},
+      "tr": {"lemma":"tartışmak","forms":{"yor.1sg":"tartış|ıyorum|","yor.2sg":"tartış|ıyorsun|","yor.3sg":"tartış|ıyor|","yor.1pl":"tartış|ıyoruz|","yor.2pl":"tartış|ıyorsunuz|","yor.3pl":"tartış|ıyorlar|","neg.yor.3sg":"tartış|mıyor|","past.1sg":"tartış|tım|","past.2sg":"tartış|tın|","past.3sg":"tartış|tı|","past.1pl":"tartış|tık|","past.2pl":"tartış|tınız|","past.3pl":"tartış|tılar|","inf":"tartış|mak|"},"also":["kavga etmek"]},
+      "es": {"lemma":"discutir","forms":{"pres.yo":"discut|o|","pres.tu":"discut|es|","pres.el":"discut|e|","pres.nosotros":"discut|imos|","pres.vosotros":"discut|ís|","pres.ellos":"discut|en|","indef.yo":"discut|í|","indef.tu":"discut|iste|","indef.el":"discut|ió|","indef.nosotros":"discut|imos|","indef.vosotros":"discut|isteis|","indef.ellos":"discut|ieron|","part":"discut|ido|","ger":"discut|iendo|"},"also":["pelearse","pelear"]}
+    },
+    "example": {"en":"The children argue every day.","de":"Die Kinder streiten jeden Tag.","es":"Los niños discuten todos los días.","tr":"Çocuklar her gün tartışıyor."},
+    "exampleForm": {"en":"argue","de":"streiten","es":"discuten","tr":"tartışıyor"}
+  },
+  {
+    "id": "promise.verb", "topic": "people", "band": 2, "pos": "verb",
+    "words": {
+      "en": {"lemma":"promise","forms":{"pres.she":"promise|s|","ing":"promis|ing|","past":"promise|d|","part":"promise|d|"}},
+      "de": {"lemma":"versprechen","forms":{"pres.ich":"versprech|e|","pres.du":"verspr|i|ch|st|","pres.er":"verspr|i|ch|t|","pres.wir":"versprech|en|","pres.ihr":"versprech|t|","pres.sie":"versprech|en|","part":"verspr|o|ch|en|"},"aux":"haben"},
+      "tr": {"lemma":"söz vermek","forms":{"yor.1sg":"söz ver|iyorum|","yor.2sg":"söz ver|iyorsun|","yor.3sg":"söz ver|iyor|","yor.1pl":"söz ver|iyoruz|","yor.2pl":"söz ver|iyorsunuz|","yor.3pl":"söz ver|iyorlar|","neg.yor.3sg":"söz ver|miyor|","past.1sg":"söz ver|dim|","past.2sg":"söz ver|din|","past.3sg":"söz ver|di|","past.1pl":"söz ver|dik|","past.2pl":"söz ver|diniz|","past.3pl":"söz ver|diler|","inf":"söz ver|mek|"}},
+      "es": {"lemma":"prometer","forms":{"pres.yo":"promet|o|","pres.tu":"promet|es|","pres.el":"promet|e|","pres.nosotros":"promet|emos|","pres.vosotros":"promet|éis|","pres.ellos":"promet|en|","indef.yo":"promet|í|","indef.tu":"promet|iste|","indef.el":"promet|ió|","indef.nosotros":"promet|imos|","indef.vosotros":"promet|isteis|","indef.ellos":"promet|ieron|","part":"promet|ido|","ger":"promet|iendo|"}}
+    },
+    "example": {"en":"He never promises anything.","de":"Er verspricht nie etwas.","es":"Nunca promete nada.","tr":"Hiç söz vermiyor."},
+    "exampleForm": {"en":"promises","de":"verspricht","es":"promete","tr":"söz vermiyor"}
+  },
+  {
+    "id": "miss.person", "topic": "people", "band": 2, "pos": "verb",
+    "hint": {"en":"a person who is away","de":"eine Person, die weg ist","es":"a alguien que está lejos","tr":"uzaktaki birini"},
+    "words": {
+      "en": {"lemma":"miss","forms":{"pres.she":"miss|es|","ing":"miss|ing|","past":"miss|ed|","part":"miss|ed|"}},
+      "de": {"lemma":"vermissen","forms":{"pres.ich":"vermiss|e|","pres.du":"vermiss|t|","pres.er":"vermiss|t|","pres.wir":"vermiss|en|","pres.ihr":"vermiss|t|","pres.sie":"vermiss|en|","part":"vermiss|t|"},"near":["fehlen"],"aux":"haben"},
+      "tr": {"lemma":"özlemek","forms":{"yor.1sg":"özl|üyorum|","yor.2sg":"özl|üyorsun|","yor.3sg":"özl|üyor|","yor.1pl":"özl|üyoruz|","yor.2pl":"özl|üyorsunuz|","yor.3pl":"özl|üyorlar|","neg.yor.3sg":"özle|miyor|","past.1sg":"özle|dim|","past.2sg":"özle|din|","past.3sg":"özle|di|","past.1pl":"özle|dik|","past.2pl":"özle|diniz|","past.3pl":"özle|diler|","inf":"özle|mek|"}},
+      "es": {"lemma":"echar de menos","forms":{"pres.yo":"ech|o| de menos","pres.tu":"ech|as| de menos","pres.el":"ech|a| de menos","pres.nosotros":"ech|amos| de menos","pres.vosotros":"ech|áis| de menos","pres.ellos":"ech|an| de menos","indef.yo":"ech|é| de menos","indef.tu":"ech|aste| de menos","indef.el":"ech|ó| de menos","indef.nosotros":"ech|amos| de menos","indef.vosotros":"ech|asteis| de menos","indef.ellos":"ech|aron| de menos","part":"ech|ado| de menos","ger":"ech|ando| de menos"},"also":["extrañar"]}
+    },
+    "example": {"en":"I miss my family.","de":"Ich vermisse meine Familie.","es":"Echo de menos a mi familia.","tr":"Ailemi özlüyorum."},
+    "exampleForm": {"en":"miss","de":"vermisse","es":"Echo de menos","tr":"özlüyorum"}
+  },
+  {
+    "id": "congratulations", "topic": "people", "band": 2, "pos": "phrase",
+    "words": {
+      "en": {"lemma":"congratulations","forms":{},"also":["congrats"]},
+      "de": {"lemma":"herzlichen Glückwunsch","forms":{},"also":["Glückwunsch","ich gratuliere","gratuliere"]},
+      "tr": {"lemma":"tebrikler","forms":{},"also":["tebrik ederim","kutlarım"]},
+      "es": {"lemma":"felicidades","forms":{},"also":["enhorabuena","felicitaciones"]}
+    },
+    "example": {"en":"Congratulations, your baby is very beautiful.","de":"Herzlichen Glückwunsch, dein Baby ist sehr schön.","es":"Felicidades, tu bebé es muy bonito.","tr":"Tebrikler, bebeğin çok güzel."},
+    "exampleForm": {"en":"Congratulations","de":"Herzlichen Glückwunsch","es":"Felicidades","tr":"Tebrikler"}
+  },
+  {
+    "id": "opinion", "topic": "people", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"opinion","forms":{"pl":"opinion|s|"},"near":["view","idea"]},
+      "de": {"lemma":"Meinung","forms":{"pl":"Meinung|en|","dat.pl":"Meinung|en|"},"article":"die","gender":"f","near":["Ansicht"]},
+      "tr": {"lemma":"görüş","forms":{"pl":"görüş|ler|","loc.sg":"görüş|te|","abl.sg":"görüş|ten|","acc.sg":"görüş|ü|","dat.sg":"görüş|e|","gen.sg":"görüş|ün|","poss.1sg":"görüş|üm|","poss.2sg":"görüş|ün|","poss.3sg":"görüş|ü|"},"also":["fikir","düşünce"]},
+      "es": {"lemma":"opinión","forms":{"pl":"opini|o|n|es|"},"article":"la","gender":"f"}
+    },
+    "example": {"en":"What is your opinion?","de":"Was ist deine Meinung?","es":"¿Cuál es tu opinión?","tr":"Senin görüşün ne?"},
+    "exampleForm": {"en":"opinion","de":"Meinung","es":"opinión","tr":"görüşün"}
+  },
+  {
+    "id": "life", "topic": "people", "band": 2, "pos": "noun",
+    "hint": {"en":"the noun","de":"das Substantiv","es":"el sustantivo","tr":"isim olarak"},
+    "words": {
+      "en": {"lemma":"life","forms":{"pl":"li|v|e|s|"}},
+      "de": {"lemma":"Leben","forms":{"pl":"Leben","dat.pl":"Leben"},"article":"das","gender":"n"},
+      "tr": {"lemma":"hayat","forms":{"pl":"hayat|lar|","loc.sg":"hayat|ta|","abl.sg":"hayat|tan|","acc.sg":"hayat|ı|","dat.sg":"hayat|a|","gen.sg":"hayat|ın|","poss.1sg":"hayat|ım|","poss.2sg":"hayat|ın|","poss.3sg":"hayat|ı|"},"also":["yaşam"]},
+      "es": {"lemma":"vida","forms":{"pl":"vida|s|"},"article":"la","gender":"f"}
+    },
+    "example": {"en":"Life is beautiful.","de":"Das Leben ist schön.","es":"La vida es bonita.","tr":"Hayat güzel."},
+    "exampleForm": {"en":"Life","de":"Leben","es":"vida","tr":"Hayat"}
+  },
+  {
+    "id": "everyone", "topic": "people", "band": 2, "pos": "function",
+    "hint": {"en":"all people","de":"die ganze Gruppe","es":"todas las personas","tr":"bütün insanlar"},
+    "words": {
+      "en": {"lemma":"everyone","forms":{},"also":["everybody"],"near":["all"]},
+      "de": {"lemma":"alle","forms":{},"also":["jeder"]},
+      "tr": {"lemma":"herkes","forms":{},"near":["hepsi"]},
+      "es": {"lemma":"todos","forms":{},"also":["todo el mundo"]}
+    },
+    "example": {"en":"Everyone likes this song.","de":"Alle mögen dieses Lied.","es":"A todos les gusta esta canción.","tr":"Bu şarkıyı herkes seviyor."},
+    "exampleForm": {"en":"Everyone","de":"Alle","es":"todos","tr":"herkes"}
+  },
+  {
+    "id": "nobody", "topic": "people", "band": 2, "pos": "function",
+    "words": {
+      "en": {"lemma":"nobody","forms":{},"also":["no one"]},
+      "de": {"lemma":"niemand","forms":{},"also":["keiner"]},
+      "tr": {"lemma":"hiç kimse","forms":{},"also":["kimse"]},
+      "es": {"lemma":"nadie","forms":{}}
+    },
+    "example": {"en":"Nobody is at home.","de":"Niemand ist zu Hause.","es":"No hay nadie en casa.","tr":"Evde hiç kimse yok."},
+    "exampleForm": {"en":"Nobody","de":"Niemand","es":"nadie","tr":"hiç kimse"}
+  },
+  {
+    "id": "somebody", "topic": "people", "band": 2, "pos": "function",
+    "words": {
+      "en": {"lemma":"somebody","forms":{},"also":["someone"],"near":["anybody"]},
+      "de": {"lemma":"jemand","forms":{},"also":["irgendjemand"]},
+      "tr": {"lemma":"biri","forms":{},"also":["birisi"]},
+      "es": {"lemma":"alguien","forms":{}}
+    },
+    "example": {"en":"Somebody is at the door.","de":"Jemand ist an der Tür.","es":"Hay alguien en la puerta.","tr":"Kapıda biri var."},
+    "exampleForm": {"en":"Somebody","de":"Jemand","es":"alguien","tr":"biri"}
+  },
+  {
+    "id": "good-luck", "topic": "people", "band": 2, "pos": "phrase",
+    "words": {
+      "en": {"lemma":"good luck","forms":{}},
+      "de": {"lemma":"viel Glück","forms":{},"also":["viel Erfolg"]},
+      "tr": {"lemma":"bol şans","forms":{},"also":["iyi şanslar","başarılar"]},
+      "es": {"lemma":"buena suerte","forms":{},"also":["suerte","mucha suerte"]}
+    },
+    "example": {"en":"You have an exam today, good luck.","de":"Du hast heute eine Prüfung, viel Glück.","es":"Hoy tienes un examen, buena suerte.","tr":"Bugün sınavın var, bol şans."},
+    "exampleForm": {"en":"good luck","de":"viel Glück","es":"buena suerte","tr":"bol şans"}
+  },
+  {
+    "id": "problem", "topic": "people", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"problem","forms":{"pl":"problem|s|"}},
+      "de": {"lemma":"Problem","forms":{"pl":"Problem|e|","dat.pl":"Problem|en|"},"article":"das","gender":"n"},
+      "tr": {"lemma":"sorun","forms":{"pl":"sorun|lar|","loc.sg":"sorun|da|","abl.sg":"sorun|dan|","acc.sg":"sorun|u|","dat.sg":"sorun|a|","gen.sg":"sorun|un|","poss.1sg":"sorun|um|","poss.2sg":"sorun|un|","poss.3sg":"sorun|u|"},"also":["problem"]},
+      "es": {"lemma":"problema","forms":{"pl":"problema|s|"},"article":"el","gender":"m"}
+    },
+    "example": {"en":"I have a small problem.","de":"Ich habe ein kleines Problem.","es":"Tengo un problema pequeño.","tr":"Küçük bir sorunum var."},
+    "exampleForm": {"en":"problem","de":"Problem","es":"problema","tr":"sorunum"}
+  },
+  {
+    "id": "help.noun", "topic": "people", "band": 2, "pos": "noun",
+    "hint": {"en":"you get it or give it","de":"man bekommt oder gibt sie","es":"se recibe o se da","tr":"alınır ya da verilir"},
+    "words": {
+      "en": {"lemma":"help","forms":{},"uncountable":true},
+      "de": {"lemma":"Hilfe","forms":{},"article":"die","gender":"f","near":["Unterstützung"],"uncountable":true},
+      "tr": {"lemma":"yardım","forms":{"pl":"yardım|lar|","loc.sg":"yardım|da|","abl.sg":"yardım|dan|","acc.sg":"yardım|ı|","dat.sg":"yardım|a|","gen.sg":"yardım|ın|","poss.1sg":"yardım|ım|","poss.2sg":"yardım|ın|","poss.3sg":"yardım|ı|"}},
+      "es": {"lemma":"ayuda","forms":{"pl":"ayuda|s|"},"article":"la","gender":"f"}
+    },
+    "example": {"en":"Thank you for your help.","de":"Danke für deine Hilfe.","es":"Gracias por tu ayuda.","tr":"Yardımın için teşekkürler."},
+    "exampleForm": {"en":"help","de":"Hilfe","es":"ayuda","tr":"Yardımın"}
+  },
+  {
+    "id": "lie.untruth", "topic": "people", "band": 2, "pos": "verb",
+    "hint": {"en":"say something that is not true","de":"etwas Falsches sagen","es":"decir algo falso","tr":"doğru olmayan bir şey demek"},
+    "words": {
+      "en": {"lemma":"lie","forms":{"pres.she":"lie|s|","ing":"lying","past":"lie|d|","part":"lie|d|"},"also":["tell a lie"]},
+      "de": {"lemma":"lügen","forms":{"pres.ich":"lüg|e|","pres.du":"lüg|st|","pres.er":"lüg|t|","pres.wir":"lüg|en|","pres.ihr":"lüg|t|","pres.sie":"lüg|en|","part":"|ge|l|o|g|en|"},"aux":"haben"},
+      "tr": {"lemma":"yalan söylemek","forms":{"yor.1sg":"yalan söyl|üyorum|","yor.2sg":"yalan söyl|üyorsun|","yor.3sg":"yalan söyl|üyor|","yor.1pl":"yalan söyl|üyoruz|","yor.2pl":"yalan söyl|üyorsunuz|","yor.3pl":"yalan söyl|üyorlar|","neg.yor.3sg":"yalan söyle|miyor|","past.1sg":"yalan söyle|dim|","past.2sg":"yalan söyle|din|","past.3sg":"yalan söyle|di|","past.1pl":"yalan söyle|dik|","past.2pl":"yalan söyle|diniz|","past.3pl":"yalan söyle|diler|","inf":"yalan söyle|mek|"}},
+      "es": {"lemma":"mentir","forms":{"pres.yo":"m|ie|nt|o|","pres.tu":"m|ie|nt|es|","pres.el":"m|ie|nt|e|","pres.nosotros":"ment|imos|","pres.vosotros":"ment|ís|","pres.ellos":"m|ie|nt|en|","indef.yo":"ment|í|","indef.tu":"ment|iste|","indef.el":"m|i|nt|ió|","indef.nosotros":"ment|imos|","indef.vosotros":"ment|isteis|","indef.ellos":"m|i|nt|ieron|","part":"ment|ido|","ger":"m|i|nt|iendo|"},"also":["decir mentiras"]}
+    },
+    "example": {"en":"He often lies.","de":"Er lügt oft.","es":"Miente a menudo.","tr":"Sık sık yalan söylüyor."},
+    "exampleForm": {"en":"lies","de":"lügt","es":"Miente","tr":"yalan söylüyor"}
+  },
+  {
+    "id": "joke", "topic": "people", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"joke","forms":{"pl":"joke|s|"}},
+      "de": {"lemma":"Witz","forms":{"pl":"Witz|e|","dat.pl":"Witz|en|"},"article":"der","gender":"m","near":["Scherz"]},
+      "tr": {"lemma":"şaka","forms":{"pl":"şaka|lar|","loc.sg":"şaka|da|","abl.sg":"şaka|dan|","acc.sg":"şaka|yı|","dat.sg":"şaka|ya|","gen.sg":"şaka|nın|","poss.1sg":"şaka|m|","poss.2sg":"şaka|n|","poss.3sg":"şaka|sı|"},"also":["fıkra","espri"]},
+      "es": {"lemma":"chiste","forms":{"pl":"chiste|s|"},"article":"el","gender":"m","also":["broma"]}
+    },
+    "example": {"en":"That is a good joke.","de":"Das ist ein guter Witz.","es":"Es un buen chiste.","tr":"Bu iyi bir şaka."},
+    "exampleForm": {"en":"joke","de":"Witz","es":"chiste","tr":"şaka"}
+  },
+  {
+    "id": "mr", "topic": "people", "band": 2, "pos": "function",
+    "hint": {"en":"with a man's name","de":"mit dem Namen eines Mannes","es":"con el nombre de un hombre","tr":"erkek adıyla"},
+    "words": {
+      "en": {"lemma":"Mr","forms":{},"near":["sir"]},
+      "de": {"lemma":"Herr","forms":{}},
+      "tr": {"lemma":"bey","forms":{},"also":["bay"]},
+      "es": {"lemma":"señor","forms":{},"near":["don"]}
+    },
+    "example": {"en":"Mr Deniz works in a bank.","de":"Herr Deniz arbeitet in einer Bank.","es":"El señor Deniz trabaja en un banco.","tr":"Deniz Bey bir bankada çalışıyor."},
+    "exampleForm": {"en":"Mr","de":"Herr","es":"señor","tr":"Bey"}
+  },
+  {
+    "id": "mrs", "topic": "people", "band": 2, "pos": "function",
+    "hint": {"en":"with a woman's name","de":"mit dem Namen einer Frau","es":"con el nombre de una mujer","tr":"kadın adıyla"},
+    "words": {
+      "en": {"lemma":"Mrs","forms":{},"also":["Ms","Miss"]},
+      "de": {"lemma":"Frau","forms":{}},
+      "tr": {"lemma":"hanım","forms":{},"also":["bayan"]},
+      "es": {"lemma":"señora","forms":{},"near":["doña"]}
+    },
+    "example": {"en":"Mrs Deniz is our teacher.","de":"Frau Deniz ist unsere Lehrerin.","es":"La señora Deniz es nuestra profesora.","tr":"Deniz Hanım bizim öğretmenimiz."},
+    "exampleForm": {"en":"Mrs","de":"Frau","es":"señora","tr":"Hanım"}
   }
 ]
