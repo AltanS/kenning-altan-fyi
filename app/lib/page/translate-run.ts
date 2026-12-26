@@ -58,6 +58,8 @@ export interface BetterAnswer {
 export type RunState =
   | { step: 'idle' }
   | { step: 'too-long' }
+  /** Not one of the four languages. Nothing was translated and nothing was kept. */
+  | { step: 'unknown-language' }
   | { step: 'working'; request: PageRequest }
   /** The engine is not here, and the reader did not see the cost yet. It stands above the button now. */
   | { step: 'needs-tap'; request: PageRequest }
@@ -278,12 +280,17 @@ export function createTranslateRun(deps: RunDeps): TranslateRun {
     void run();
   }
 
+  /** True when the request ends here, before anything is asked, downloaded or written. */
+  function isRefused(request: PageRequest): boolean {
+    const isTooLong = request.text.length > MAX_CHARS;
+    if (!isTooLong && request.isUnknownLanguage !== true) return false;
+    show({ step: isTooLong ? 'too-long' : 'unknown-language' });
+    return true;
+  }
+
   function submit(request: PageRequest, shown: EngineStatus | null): void {
     const signal = begin();
-    if (request.text.length > MAX_CHARS) {
-      show({ step: 'too-long' });
-      return;
-    }
+    if (isRefused(request)) return;
     if (!startsDownload(shown, request)) {
       show({ step: 'working', request });
       carry(request, signal, async () => {
@@ -354,10 +361,7 @@ export function createTranslateRun(deps: RunDeps): TranslateRun {
 
   function open(request: PageRequest): void {
     const signal = begin();
-    if (request.text.length > MAX_CHARS) {
-      show({ step: 'too-long' });
-      return;
-    }
+    if (isRefused(request)) return;
     show({ step: 'working', request });
     carry(request, signal, async () => {
       const known = await storedEntry(request);

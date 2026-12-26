@@ -146,6 +146,30 @@ describe('an installed engine answers at once, the better one is an offer', () =
   });
 });
 
+const echo = async () => 'Je voudrais une baguette!';
+
+describe('a sentence that comes back as it went in', () => {
+  const request = { text: 'je voudrais une baguette.', from: 'de', to: 'en' } as const;
+
+  it('is no answer of an engine, so the next one is asked', async () => {
+    const { translator } = setup({ translate: echo });
+
+    assert.equal((await translator.translate(request)).engine, 'bergamot');
+  });
+
+  it('is an error when every engine gives it back', async () => {
+    const { translator } = setup({ translate: echo }, { translate: echo });
+
+    await assert.rejects(translator.translate(request), /gave the text back/u);
+  });
+
+  it('stands for one or two words', async () => {
+    const { translator } = setup({ translate: async () => 'Berlin Mitte' });
+
+    assert.equal((await translator.translate({ text: 'Berlin Mitte', from: 'de', to: 'en' })).engine, 'browser');
+  });
+});
+
 describe('prepare', () => {
   it('reaches the browser engine before it returns', async () => {
     const { translator, log } = setup();

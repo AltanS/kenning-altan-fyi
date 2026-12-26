@@ -84,6 +84,17 @@ async function orElse(preparing: Promise<void>, { run, isReady, signal }: Fallba
   }
 }
 
+/** The words of a text without case and marks, to see whether two texts say the same. */
+function wordsOf(text: string): string[] {
+  return text.normalize('NFC').toLowerCase().match(/[\p{L}\p{M}\p{N}]+/gu) ?? [];
+}
+
+/** A sentence that comes back as it went in was not translated. Names and short texts can rightly stay. */
+function isEcho(input: string, output: string): boolean {
+  const words = wordsOf(input);
+  return words.filter((word) => /\p{L}/u.test(word)).length >= 3 && words.join(' ') === wordsOf(output).join(' ');
+}
+
 export function createTranslator(deps: TranslatorDeps): Translator {
   /** Whether the browser engine could be used at the last look. prepare() cannot wait to find out. */
   const browserUnavailable = new Set<PairKey>();
@@ -147,6 +158,8 @@ export function createTranslator(deps: TranslatorDeps): Translator {
         }
         try {
           const result = await engineFor(id).translate(request);
+          // Never an answer: a screen would keep it as one.
+          if (isEcho(text, result.text)) throw new Error('The engine gave the text back');
           const answered: TranslationResult = { ...result, role: 'first', weak: choice.weak.includes(id) };
           return offer === undefined ? answered : { ...answered, offer };
         } catch (error) {

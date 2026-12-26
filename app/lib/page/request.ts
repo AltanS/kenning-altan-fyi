@@ -17,6 +17,8 @@ export interface PageRequest extends Direction {
   written: readonly PhraseText[] | null;
   /** False when the word list alone can answer. Then nothing has to be downloaded for it. */
   needsEngine: boolean;
+  /** "Detect" found a language Kenning does not have. Nothing is translated and nothing is kept. */
+  isUnknownLanguage?: true;
 }
 
 export interface ReadRequestInput {
@@ -27,9 +29,15 @@ export interface ReadRequestInput {
   detect: DetectText;
 }
 
+/** Neither the detector nor the phrasebook takes the text for one of the four languages. */
+function isForeign({ text, ui, lexicon, detect }: Omit<ReadRequestInput, 'pair'>): boolean {
+  if ((lexicon?.phraseLangs(text) ?? []).length > 0) return false;
+  return detect(text, { hits: lexicon?.hits(text) ?? {}, ui }).known === false;
+}
+
 /** The language of the text in the box, null while the box is empty or nobody can say. */
 export function detectedLanguage({ text, ui, lexicon, detect }: Omit<ReadRequestInput, 'pair'>): Lang | null {
-  if (text.trim() === '') return null;
+  if (text.trim() === '' || isForeign({ text, ui, lexicon, detect })) return null;
   const spoken = lexicon?.phraseLangs(text) ?? [];
   const [first] = spoken;
   const { lang } = detect(text, { hits: lexicon?.hits(text) ?? {}, ui });
@@ -49,6 +57,9 @@ export function readRequest(input: ReadRequestInput): PageRequest {
   // Only "Detect" asks for the language. It reads the phrasebook of all four, and a phone feels that.
   const detected = pair.from === 'detect' ? detectedLanguage({ ...input, text }) : null;
   const direction = directionOf(pair, detected ?? ui, ui);
+  if (pair.from === 'detect' && isForeign({ ...input, text })) {
+    return { ...direction, text, kind: 'sentence', written: null, needsEngine: false, isUnknownLanguage: true };
+  }
   const isWord = (lexicon?.words(text, direction.from).length ?? 0) > 0;
   const phrase = writtenFor(lexicon, text, direction);
   // The word list goes first. "Good morning" is in both, and the card of a word has more: an example and practice.
