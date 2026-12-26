@@ -143,5 +143,8 @@
   "keptAgainst_other": "In {{count}} exercises the writer kept its answer, although the second model answered otherwise.",
   "rough": "Has rough words.",
   "tags": "Search words",
-  "notHereTitle": "Not in this course"
+  "notHereTitle": "Not in this course",
+  "chatParts": "The prompt asks for 1 or 2 parts, because a chat writes 4 parts at once badly.",
+  "waitLast": "Waiting for the last answer.",
+  "waitLastBody": "The calls from before you stopped are still running. The writing goes on when they end."
 }

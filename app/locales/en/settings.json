@@ -155,7 +155,6 @@
   "modelKey": "Key from OpenRouter",
   "modelKeyUse": "Use this key",
   "modelKeyBad": "OpenRouter does not know this key. Copy it once more, all of it.",
-  "modelKeyOpen": "This key has no spending limit. Set one at OpenRouter, so that a mistake stays cheap.",
   "modelStay": "Stay connected on this device",
   "modelStayHint": "If this is off, the key is gone when you close the tab. If it is on, the key is stored in this browser, and a harmful script or extension could read it.",
   "modelConnecting": "Connecting to OpenRouter",
@@ -177,5 +176,10 @@
   "modelSame": "Both models come from {{company}}. A model often misses its own mistakes. A checker from another company finds more.",
   "modelLimit": "Limit for one course",
   "modelLimitHint": "The writing stops there and asks you.",
-  "modelNone": "No account there? Any chat can write a course, by copy and paste."
+  "modelNone": "No account there? Any chat can write a course, by copy and paste.",
+  "modelConnectedNoEnd": "Connected. {{left}} of {{limit}} left.",
+  "modelConnectedPlain": "Connected.",
+  "modelNoLimit": "This key has no limit.",
+  "modelNoLimitBody": "It can spend all the money in your account. The app stops at {{limit}} for one course. The key is not kept on this device.",
+  "modelNoLimitFix": "A new connection makes a key with a limit."
 }

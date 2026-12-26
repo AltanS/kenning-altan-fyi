@@ -32,7 +32,7 @@ function Step({ n, title, children }: { n: number; title: string; children: Reac
 const newId = (): string => newCourseId(() => (crypto.getRandomValues(new Uint32Array(1))[0] ?? 0) / 2 ** 32);
 
 export function PasteCourse({ draft, setup }: { draft: WishDraft; setup: LearnerSetup }) {
-  const { t } = useTranslation('own');
+  const { t } = useTranslation(['own', 'states']);
   const { keep, hasFailed } = useKeep(() => wishDraft.clear());
   const [answer, setAnswer] = useState('');
   const [isCopied, setIsCopied] = useState(false);
@@ -55,6 +55,7 @@ export function PasteCourse({ draft, setup }: { draft: WishDraft; setup: Learner
       <p className="mt-6 max-w-[60ch] text-sm">{t('chatIntro')}</p>
       <ol className="mt-4 border-t">
         <Step n={1} title={t('chatStepCopy')}>
+          <p className="mt-1 max-w-[60ch] text-sm text-muted-foreground">{t('chatParts')}</p>
           <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
             <Button type="button" variant="outline" className={BUTTON} onClick={() => void copyText(pastePrompt(wish)).then(setIsCopied)}>
               <Copy aria-hidden="true" />
@@ -81,7 +82,7 @@ export function PasteCourse({ draft, setup }: { draft: WishDraft; setup: Learner
           {(fault !== null || hasFailed) && (
             <p role="alert" className="mt-2 flex items-start gap-2 text-sm">
               <TriangleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-warning" />
-              {hasFailed ? t('haltFailed') : t(fault === 'part-failed' ? 'pastePoor' : 'pasteBad')}
+              {hasFailed ? t('states:notSaved') : t(fault === 'part-failed' ? 'pastePoor' : 'pasteBad')}
             </p>
           )}
           <div className="mt-3 flex">

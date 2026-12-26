@@ -143,5 +143,8 @@
   "keptAgainst_other": "Bei {{count}} Übungen blieb die Lösung stehen, obwohl das zweite Modell anders antwortete.",
   "rough": "Enthält derbe Wörter.",
   "tags": "Suchwörter",
-  "notHereTitle": "Nicht in diesem Kurs"
+  "notHereTitle": "Nicht in diesem Kurs",
+  "chatParts": "Der Prompt fragt nach 1 oder 2 Teilen, weil ein Chat 4 Teile auf einmal schlecht schreibt.",
+  "waitLast": "Warten auf die letzte Antwort.",
+  "waitLastBody": "Die Aufrufe von vor deinem Stopp laufen noch. Das Schreiben geht weiter, wenn sie enden."
 }

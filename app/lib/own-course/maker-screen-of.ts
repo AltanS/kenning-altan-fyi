@@ -17,6 +17,13 @@ function isUnfinished({ status, plan }: RunView): boolean {
   return status === 'planned' || status === 'making' || (status === 'stopped' && plan !== null);
 }
 
+/** The screens before and while money is spent: there a key without a limit is said. */
+const SPENDS: ReadonlySet<string> = new Set(['wish', 'question', 'plan', 'writing']);
+
+export function showsNoLimit(screen: string): boolean {
+  return SPENDS.has(screen);
+}
+
 export function screenOf({ isReady, run, wantsNew, isPasting }: ScreenInput): MakerScreenName {
   if (!isReady) return 'loading';
   const form = isPasting ? 'paste' : 'wish';

@@ -1,5 +1,6 @@
 /** The parts as they are written, or why nothing moves. */
 import { useCallback } from 'react';
+import { Hourglass } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { TextButton } from '#app/components/practice/ui/text-link';
@@ -12,11 +13,12 @@ import { partState, readyParts } from '#app/lib/own-course/part-line-of';
 import type { Account, RunView } from '#app/lib/own-course/worker/protocol';
 import { BUTTON } from './buttons';
 import { HaltNotice } from './halt-notice';
+import { Notice } from './notice';
 import { PartLine } from './part-line';
 import type { ModelChoice } from './use-choice';
 import { useConnect } from './use-connect';
 import { formatDuration, useMoney } from './use-format';
-import { usePrice } from './use-maker';
+import { useMaker, usePrice } from './use-maker';
 import { useElapsed, useWakeLock, useWhenOnline } from './use-writing';
 import { AccountFault } from './account-fault';
 import { WishLine } from './wish-line';
@@ -36,6 +38,7 @@ export function WritingView({ run, account, accountProblem, choice, onChange }: 
   const money = useMoney();
   const price = usePrice(run.models);
   const { connect, failed } = useConnect({ back: MAKE_PATH, stay: choice.stay });
+  const { isGoPending } = useMaker();
   const isWriting = run.status === 'making';
   const elapsed = useElapsed(`${run.startedAt}`, isWriting);
   const halt = isWriting ? null : haltOf({ problem: run.problem, account, accountProblem });
@@ -79,7 +82,16 @@ export function WritingView({ run, account, accountProblem, choice, onChange }: 
           </div>
         </>
       )}
-      {halt !== null && (
+      {isGoPending && (
+        <div className={total > 0 ? '-mt-px' : 'mt-6'}>
+          <Notice icon={Hourglass} title={t('waitLast')} body={[t('waitLastBody')]}>
+            <Button type="button" className={BUTTON} pending>
+              {t('goOn')}
+            </Button>
+          </Notice>
+        </div>
+      )}
+      {!isGoPending && halt !== null && (
         <div className={total > 0 ? '-mt-px' : 'mt-6'}>
           <HaltNotice
             kind={halt}
@@ -97,7 +109,7 @@ export function WritingView({ run, account, accountProblem, choice, onChange }: 
       <ol>
         {run.parts.map((part, index) => (
           <PartLine key={part.title} n={index + 1} part={part} state={partState(part, run)} models={run.models} lang={run.wish.lang}>
-            {account.connected && (
+            {account.connected && !isGoPending && (
               <>
                 <Button type="button" variant="outline" className={BUTTON} onClick={goOn}>
                   {price ? `${t('againAction')}, ${money(price.partUsd)}` : t('againAction')}
