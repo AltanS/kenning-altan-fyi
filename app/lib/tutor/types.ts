@@ -225,6 +225,39 @@ export interface SceneTurn {
   task: ExerciseItem;
 }
 
+/** What the learner says to settle a matter, and what follows from it. Every text is in the language of the scene. */
+export interface TalkAnswer {
+  /** Unique in the scene. `SceneTalk.totalOf` points at it. */
+  id: string;
+  /**
+   * Same rules as SceneGoal.phrases. Write what only this answer would say: "ich nehme * kuchen", not "kuchen",
+   * because "Haben Sie Kuchen?" orders nothing. A sentence with a negation settles nothing, unless the phrase has it too.
+   */
+  phrases: string[];
+  /** One short sentence for the model, never shown: "Die andere Person bezahlt mit Karte." */
+  note: string;
+  /** What the partner says at this moment. Code says it when the guards stop the model twice: "Gern, mit Karte." */
+  say?: string;
+  /** The price sentence, copied from `facts`. Code says it for a question about the sum when `total` does not fit. */
+  price?: string;
+}
+
+/**
+ * One thing that is settled in a talk: what is ordered, how it is paid, which time is agreed.
+ * Code owns it. It reads it from the learner's lines, tells the model, and stops a partner line that asks for it again.
+ */
+export interface TalkMatter {
+  id: string;
+  /** Empty for a matter that only waits for others, such as "Noch einen Wunsch?". */
+  answers: TalkAnswer[];
+  /** Words of a partner sentence that asks for this matter or offers it: "bar oder mit karte". Same rules as phrases. */
+  asks: string[];
+  /** Things ordered add up. Without it a new answer replaces the old one, and `asks` is over after the first. */
+  many?: true;
+  /** Ids of matters that must be settled before the partner may ask for this one. */
+  after?: string[];
+}
+
 /**
  * The scene card of a talk with the model. Every text is in the language of the scene.
  * Any language may have one. The 'talk' gate decides if it is used, the content does not.
@@ -240,6 +273,10 @@ export interface SceneTalk {
   total?: string;
   /** What the partner says about a thing that is not in `facts`: "Das weiß ich leider nicht." */
   unknown: string;
+  /** What can be settled here. A scene without it keeps the written dialogue, the model does not play it. */
+  matters?: TalkMatter[];
+  /** The answers that `total` adds up. Code says `total` only when exactly these are settled. */
+  totalOf?: string[];
   opening: string;
   close: string;
   maxTurns: number;
