@@ -1,0 +1,1356 @@
+[
+  {
+    "id": "time.what-time-is-it",
+    "topic": "time",
+    "texts": {
+      "en": [
+        {
+          "text": "What time is it?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Wie spät ist es?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Qué hora es?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Saat kaç?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "What's the time?",
+        "What is the time?",
+        "Do you have the time?",
+        "Have you got the time?",
+        "Could you tell me the time?",
+        "Can you tell me what time it is?"
+      ],
+      "de": [
+        "Wie viel Uhr ist es?",
+        "Wieviel Uhr ist es?",
+        "Wie viel Uhr haben wir?",
+        "Können Sie mir sagen, wie spät es ist?",
+        "Kannst du mir sagen, wie spät es ist?"
+      ],
+      "es": [
+        "¿Tienes hora?",
+        "¿Tiene hora?",
+        "¿Me dices la hora?",
+        "¿Me dice la hora?",
+        "¿Me puede decir la hora?",
+        "¿Qué hora tienes?"
+      ],
+      "tr": [
+        "Saat kaç acaba?",
+        "Saat kaç oldu?",
+        "Saatiniz kaç?",
+        "Saatin kaç?",
+        "Saat kaç söyler misiniz?"
+      ]
+    }
+  },
+  {
+    "id": "time.what-day-is-it",
+    "topic": "time",
+    "texts": {
+      "en": [
+        {
+          "text": "What day is it today?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Welcher Wochentag ist heute?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Qué día de la semana es hoy?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Bugün günlerden ne?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "What day is today?",
+        "What day of the week is it?",
+        "What day of the week is it today?",
+        "Which day is it today?"
+      ],
+      "de": [
+        "Was für ein Wochentag ist heute?",
+        "Welchen Wochentag haben wir heute?",
+        "Was für ein Tag ist heute?"
+      ],
+      "es": [
+        "¿Hoy qué día de la semana es?",
+        "¿En qué día de la semana estamos?"
+      ],
+      "tr": [
+        "Bugün haftanın hangi günü?",
+        "Günlerden ne bugün?",
+        "Bugün hangi gün?"
+      ]
+    }
+  },
+  {
+    "id": "time.what-date-is-it",
+    "topic": "time",
+    "texts": {
+      "en": [
+        {
+          "text": "What's the date today?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Welches Datum haben wir heute?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Qué fecha es hoy?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Bugün ayın kaçı?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "What is the date today?",
+        "What's today's date?",
+        "What is today's date?",
+        "What date is it today?"
+      ],
+      "de": [
+        "Den Wievielten haben wir heute?",
+        "Der Wievielte ist heute?",
+        "Welches Datum ist heute?",
+        "Was ist heute für ein Datum?"
+      ],
+      "es": [
+        "¿A qué día estamos?",
+        "¿A cuántos estamos?",
+        "¿A cuántos estamos hoy?",
+        "¿Cuál es la fecha de hoy?"
+      ],
+      "tr": [
+        "Ayın kaçı bugün?",
+        "Bugünün tarihi ne?",
+        "Bugünün tarihi nedir?",
+        "Bugün ayın kaçı acaba?"
+      ]
+    }
+  },
+  {
+    "id": "time.when-does-it-start",
+    "topic": "time",
+    "texts": {
+      "en": [
+        {
+          "text": "What time does it start?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Wann fängt es an?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿A qué hora empieza?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Saat kaçta başlıyor?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "When does it start?",
+        "When does it begin?",
+        "What time does it begin?",
+        "What time is it starting?"
+      ],
+      "de": [
+        "Um wie viel Uhr fängt es an?",
+        "Wann geht es los?",
+        "Wann beginnt es?",
+        "Wann geht's los?",
+        "Um wie viel Uhr beginnt es?"
+      ],
+      "es": [
+        "¿Cuándo empieza?",
+        "¿A qué hora comienza?",
+        "¿Cuándo comienza?"
+      ],
+      "tr": [
+        "Kaçta başlıyor?",
+        "Ne zaman başlıyor?",
+        "Saat kaçta başlayacak?",
+        "Ne zaman başlayacak?"
+      ]
+    }
+  },
+  {
+    "id": "time.how-long-does-it-take",
+    "topic": "time",
+    "texts": {
+      "en": [
+        {
+          "text": "How long does it take?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Wie lange dauert das?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Cuánto se tarda?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Ne kadar sürer?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "How long will it take?",
+        "How long does that take?",
+        "How long will that take?",
+        "How much time does it take?"
+      ],
+      "de": [
+        "Wie lange dauert es?",
+        "Wie lang dauert das?",
+        "Wie viel Zeit braucht das?",
+        "Wie lange wird das dauern?"
+      ],
+      "es": [
+        "¿Cuánto tiempo se tarda?",
+        "¿Cuánto tarda?",
+        "¿Cuánto tiempo tarda?"
+      ],
+      "tr": [
+        "Ne kadar sürüyor?",
+        "Bu ne kadar sürer?",
+        "Ne kadar zaman alır?",
+        "Ne kadar vakit alır?"
+      ]
+    }
+  },
+  {
+    "id": "time.what-time-shall-we-meet",
+    "topic": "time",
+    "texts": {
+      "en": [
+        {
+          "text": "What time shall we meet?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Um wie viel Uhr treffen wir uns?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿A qué hora quedamos?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Saat kaçta buluşalım?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "When shall we meet?",
+        "What time should we meet?",
+        "When should we meet?",
+        "What time are we meeting?",
+        "When are we meeting?"
+      ],
+      "de": [
+        "Wann treffen wir uns?",
+        "Wann sollen wir uns treffen?",
+        "Um wie viel Uhr sollen wir uns treffen?",
+        "Wann wollen wir uns treffen?"
+      ],
+      "es": [
+        "¿Cuándo quedamos?",
+        "¿A qué hora nos vemos?",
+        "¿Cuándo nos vemos?",
+        "¿A qué hora nos encontramos?"
+      ],
+      "tr": [
+        "Kaçta buluşalım?",
+        "Ne zaman buluşalım?",
+        "Saat kaçta buluşuyoruz?",
+        "Ne zaman buluşuyoruz?",
+        "Kaçta buluşuyoruz?"
+      ]
+    }
+  },
+  {
+    "id": "time.tomorrow-ok",
+    "topic": "time",
+    "texts": {
+      "en": [
+        {
+          "text": "Is tomorrow okay for you?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Passt es dir morgen?",
+          "register": "informal"
+        },
+        {
+          "text": "Passt es Ihnen morgen?",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Te viene bien mañana?",
+          "register": "informal"
+        },
+        {
+          "text": "¿Le viene bien mañana?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Yarın sana uyar mı?",
+          "register": "informal"
+        },
+        {
+          "text": "Yarın size uyar mı?",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Does tomorrow suit you?",
+        "Is tomorrow good for you?",
+        "Does tomorrow work for you?",
+        "Would tomorrow suit you?",
+        "Is tomorrow OK for you?"
+      ],
+      "de": [
+        "Passt dir morgen?",
+        "Passt Ihnen morgen?",
+        "Geht es bei dir morgen?",
+        "Geht es morgen bei Ihnen?",
+        "Würde es dir morgen passen?"
+      ],
+      "es": [
+        "¿Mañana te viene bien?",
+        "¿Mañana le viene bien?",
+        "¿Te va bien mañana?",
+        "¿Le va bien mañana?",
+        "¿Os viene bien mañana?"
+      ],
+      "tr": [
+        "Yarın senin için uygun mu?",
+        "Yarın sizin için uygun mu?",
+        "Sana yarın uyar mı?",
+        "Size yarın uyar mı?"
+      ]
+    }
+  },
+  {
+    "id": "time.another-day",
+    "topic": "time",
+    "texts": {
+      "en": [
+        {
+          "text": "Can we do it another day?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Können wir das an einem anderen Tag machen?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Podemos hacerlo otro día?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Bunu başka bir gün yapabilir miyiz?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Could we do it another day?",
+        "Can we do it some other day?",
+        "Could we do that another day?",
+        "Can we do this another day?"
+      ],
+      "de": [
+        "Geht das auch an einem anderen Tag?",
+        "Können wir das auf einen anderen Tag verschieben?",
+        "Könnten wir das an einem anderen Tag machen?"
+      ],
+      "es": [
+        "¿Lo podemos hacer otro día?",
+        "¿Lo hacemos otro día?",
+        "¿Podríamos hacerlo otro día?",
+        "¿Lo podemos dejar para otro día?"
+      ],
+      "tr": [
+        "Bunu başka gün yapabilir miyiz?",
+        "Bunu başka bir gün yapsak olur mu?",
+        "Başka bir gün yapsak olur mu?"
+      ]
+    }
+  },
+  {
+    "id": "time.sorry-im-late",
+    "topic": "time",
+    "texts": {
+      "en": [
+        {
+          "text": "Sorry I'm late."
+        }
+      ],
+      "de": [
+        {
+          "text": "Entschuldigung für die Verspätung."
+        }
+      ],
+      "es": [
+        {
+          "text": "Perdón por llegar tarde."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Geç kaldığım için özür dilerim."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I'm sorry I'm late.",
+        "Sorry for being late.",
+        "Sorry that I'm late.",
+        "I'm sorry for being late.",
+        "Apologies for being late."
+      ],
+      "de": [
+        "Tut mir leid, dass ich zu spät komme.",
+        "Es tut mir leid, dass ich zu spät komme.",
+        "Entschuldigung, dass ich zu spät komme.",
+        "Sorry für die Verspätung.",
+        "Entschuldigt die Verspätung.",
+        "Entschuldigen Sie die Verspätung.",
+        "Tut mir leid, dass ich zu spät bin."
+      ],
+      "es": [
+        "Siento llegar tarde.",
+        "Perdona por llegar tarde.",
+        "Perdone por llegar tarde.",
+        "Perdón por el retraso.",
+        "Lo siento, llego tarde.",
+        "Disculpe el retraso.",
+        "Perdona el retraso."
+      ],
+      "tr": [
+        "Kusura bakma, geç kaldım.",
+        "Kusura bakmayın, geç kaldım.",
+        "Özür dilerim, geç kaldım.",
+        "Geciktiğim için özür dilerim.",
+        "Geç kaldığım için kusura bakma.",
+        "Geç kaldığım için kusura bakmayın."
+      ]
+    }
+  },
+  {
+    "id": "time.im-going-to-be-late",
+    "topic": "time",
+    "texts": {
+      "en": [
+        {
+          "text": "I'm going to be late."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich verspäte mich."
+        }
+      ],
+      "es": [
+        {
+          "text": "Voy a llegar tarde."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Geç kalacağım."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I'll be late.",
+        "I'm running late."
+      ],
+      "de": [
+        "Ich komme zu spät.",
+        "Ich werde mich verspäten."
+      ],
+      "es": [
+        "Llegaré tarde.",
+        "Llego tarde.",
+        "Voy con retraso."
+      ],
+      "tr": [
+        "Gecikeceğim.",
+        "Geç geleceğim."
+      ]
+    }
+  },
+  {
+    "id": "time.ten-minutes-late",
+    "topic": "time",
+    "texts": {
+      "en": [
+        {
+          "text": "I'll be ten minutes late."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich komme zehn Minuten später."
+        }
+      ],
+      "es": [
+        {
+          "text": "Llego diez minutos tarde."
+        }
+      ],
+      "tr": [
+        {
+          "text": "On dakika gecikeceğim."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I'm going to be ten minutes late.",
+        "I'll be 10 minutes late.",
+        "I'm going to be 10 minutes late.",
+        "I'm running ten minutes late."
+      ],
+      "de": [
+        "Ich komme 10 Minuten später.",
+        "Ich verspäte mich um zehn Minuten.",
+        "Ich verspäte mich um 10 Minuten.",
+        "Ich komme zehn Minuten zu spät.",
+        "Ich bin zehn Minuten später da."
+      ],
+      "es": [
+        "Llego 10 minutos tarde.",
+        "Voy a llegar diez minutos tarde.",
+        "Llegaré diez minutos tarde.",
+        "Voy a llegar 10 minutos tarde.",
+        "Llegaré 10 minutos tarde."
+      ],
+      "tr": [
+        "10 dakika gecikeceğim.",
+        "On dakika geç kalacağım.",
+        "10 dakika geç kalacağım.",
+        "On dakika geç geleceğim.",
+        "10 dakika geç geleceğim."
+      ]
+    }
+  },
+  {
+    "id": "time.im-in-a-hurry",
+    "topic": "time",
+    "texts": {
+      "en": [
+        {
+          "text": "I'm in a hurry."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich habe es eilig."
+        }
+      ],
+      "es": [
+        {
+          "text": "Tengo prisa."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Acelem var."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I'm in a rush.",
+        "Sorry, I'm in a hurry."
+      ],
+      "de": [
+        "Ich hab's eilig.",
+        "Ich bin in Eile."
+      ],
+      "es": [
+        "Voy con prisa.",
+        "Tengo apuro.",
+        "Estoy apurado.",
+        "Estoy apurada."
+      ],
+      "tr": [
+        "Benim acelem var.",
+        "Acelem var benim."
+      ]
+    }
+  },
+  {
+    "id": "time.no-time",
+    "topic": "time",
+    "texts": {
+      "en": [
+        {
+          "text": "I don't have time."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich habe keine Zeit."
+        }
+      ],
+      "es": [
+        {
+          "text": "No tengo tiempo."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Vaktim yok."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I have no time.",
+        "I've got no time.",
+        "I haven't got time.",
+        "I don't have any time."
+      ],
+      "de": [
+        "Ich hab keine Zeit.",
+        "Keine Zeit."
+      ],
+      "es": [
+        "Yo no tengo tiempo.",
+        "Lo siento, no tengo tiempo."
+      ],
+      "tr": [
+        "Zamanım yok.",
+        "Benim vaktim yok."
+      ]
+    }
+  },
+  {
+    "id": "time.hurry-up",
+    "topic": "time",
+    "texts": {
+      "en": [
+        {
+          "text": "Hurry up!"
+        }
+      ],
+      "de": [
+        {
+          "text": "Beeil dich!",
+          "register": "informal"
+        },
+        {
+          "text": "Beeilen Sie sich!",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¡Date prisa!",
+          "register": "informal"
+        },
+        {
+          "text": "¡Dese prisa!",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Acele et!",
+          "register": "informal"
+        },
+        {
+          "text": "Acele edin!",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Come on, hurry up!",
+        "Be quick!",
+        "Hurry up, please!",
+        "Please hurry!"
+      ],
+      "de": [
+        "Beeil dich bitte!",
+        "Bitte beeilen Sie sich!",
+        "Beeilt euch!",
+        "Mach schnell!",
+        "Machen Sie schnell!",
+        "Los, beeil dich!"
+      ],
+      "es": [
+        "¡Apúrate!",
+        "¡Apúrese!",
+        "¡Date prisa, por favor!",
+        "¡Dese prisa, por favor!",
+        "¡Venga, date prisa!",
+        "¡Daos prisa!"
+      ],
+      "tr": [
+        "Çabuk ol!",
+        "Çabuk olun!",
+        "Hadi, acele et!",
+        "Lütfen acele edin!",
+        "Elini çabuk tut!"
+      ]
+    }
+  },
+  {
+    "id": "time.when-are-you-back",
+    "topic": "time",
+    "texts": {
+      "en": [
+        {
+          "text": "When will you be back?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Wann kommst du zurück?",
+          "register": "informal"
+        },
+        {
+          "text": "Wann kommen Sie zurück?",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Cuándo vuelves?",
+          "register": "informal"
+        },
+        {
+          "text": "¿Cuándo vuelve usted?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Ne zaman döneceksin?",
+          "register": "informal"
+        },
+        {
+          "text": "Ne zaman döneceksiniz?",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "When are you coming back?",
+        "When will you come back?",
+        "When are you back?",
+        "What time will you be back?"
+      ],
+      "de": [
+        "Wann bist du wieder da?",
+        "Wann sind Sie wieder da?",
+        "Wann kommst du wieder?",
+        "Wann bist du zurück?",
+        "Wann sind Sie zurück?"
+      ],
+      "es": [
+        "¿A qué hora vuelves?",
+        "¿Cuándo volverás?",
+        "¿Cuándo regresas?",
+        "¿Cuándo volvéis?",
+        "¿A qué hora vas a volver?"
+      ],
+      "tr": [
+        "Ne zaman dönüyorsun?",
+        "Ne zaman dönüyorsunuz?",
+        "Ne zaman geri döneceksin?",
+        "Ne zaman geri geleceksin?",
+        "Kaçta döneceksin?"
+      ]
+    }
+  },
+  {
+    "id": "time.when-are-you-coming",
+    "topic": "time",
+    "texts": {
+      "en": [
+        {
+          "text": "When are you coming?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Wann kommst du?",
+          "register": "informal"
+        },
+        {
+          "text": "Wann kommen Sie?",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Cuándo vienes?",
+          "register": "informal"
+        },
+        {
+          "text": "¿Cuándo viene usted?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Ne zaman geliyorsun?",
+          "register": "informal"
+        },
+        {
+          "text": "Ne zaman geliyorsunuz?",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "What time are you coming?",
+        "When will you come?",
+        "When will you be here?",
+        "When will you get here?",
+        "What time will you be here?"
+      ],
+      "de": [
+        "Um wie viel Uhr kommst du?",
+        "Wann bist du da?",
+        "Wann sind Sie da?",
+        "Wann kommst du denn?",
+        "Um wie viel Uhr kommen Sie?"
+      ],
+      "es": [
+        "¿A qué hora vienes?",
+        "¿Cuándo vas a venir?",
+        "¿Cuándo venís?",
+        "¿Cuándo llegas?",
+        "¿A qué hora llegas?"
+      ],
+      "tr": [
+        "Ne zaman geleceksin?",
+        "Ne zaman geleceksiniz?",
+        "Kaçta geliyorsun?",
+        "Saat kaçta geliyorsun?",
+        "Kaçta geleceksin?",
+        "Saat kaçta geleceksiniz?"
+      ]
+    }
+  },
+  {
+    "id": "time.i-have-to-go",
+    "topic": "time",
+    "texts": {
+      "en": [
+        {
+          "text": "I have to go now."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich muss jetzt gehen."
+        }
+      ],
+      "es": [
+        {
+          "text": "Me tengo que ir ya."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Artık gitmem lazım."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I have to go.",
+        "I've got to go.",
+        "I need to go.",
+        "I must go now.",
+        "I've got to go now.",
+        "Sorry, I have to go."
+      ],
+      "de": [
+        "Ich muss gehen.",
+        "Ich muss los.",
+        "Ich muss jetzt los.",
+        "Tut mir leid, ich muss los.",
+        "Ich muss leider gehen.",
+        "Ich muss jetzt leider los."
+      ],
+      "es": [
+        "Me tengo que ir.",
+        "Tengo que irme.",
+        "Tengo que irme ya.",
+        "Ya me tengo que ir.",
+        "Me tengo que marchar.",
+        "Lo siento, me tengo que ir."
+      ],
+      "tr": [
+        "Gitmem lazım.",
+        "Gitmem gerekiyor.",
+        "Artık gitmem gerekiyor.",
+        "Şimdi gitmem lazım.",
+        "Şimdi gitmem gerekiyor.",
+        "Benim gitmem lazım."
+      ]
+    }
+  },
+  {
+    "id": "time.its-late",
+    "topic": "time",
+    "texts": {
+      "en": [
+        {
+          "text": "It's late."
+        }
+      ],
+      "de": [
+        {
+          "text": "Es ist spät."
+        }
+      ],
+      "es": [
+        {
+          "text": "Es tarde."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Geç oldu."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "It's already late.",
+        "It's late already."
+      ],
+      "de": [
+        "Es ist schon spät.",
+        "Es ist ja schon spät."
+      ],
+      "es": [
+        "Ya es tarde.",
+        "Se ha hecho tarde.",
+        "Se hizo tarde."
+      ],
+      "tr": [
+        "Vakit geç oldu.",
+        "Saat geç oldu.",
+        "Artık geç oldu."
+      ]
+    }
+  },
+  {
+    "id": "time.not-yet",
+    "topic": "time",
+    "texts": {
+      "en": [
+        {
+          "text": "Not yet."
+        }
+      ],
+      "de": [
+        {
+          "text": "Noch nicht."
+        }
+      ],
+      "es": [
+        {
+          "text": "Todavía no."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Henüz değil."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "No, not yet.",
+        "Not just yet.",
+        "Not yet, no."
+      ],
+      "de": [
+        "Nein, noch nicht.",
+        "Jetzt noch nicht."
+      ],
+      "es": [
+        "Aún no.",
+        "No, todavía no.",
+        "No, aún no."
+      ],
+      "tr": [
+        "Hayır, henüz değil.",
+        "Daha değil.",
+        "Hayır, daha değil."
+      ]
+    }
+  },
+  {
+    "id": "time.when-is-your-birthday",
+    "topic": "time",
+    "texts": {
+      "en": [
+        {
+          "text": "When's your birthday?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Wann hast du Geburtstag?",
+          "register": "informal"
+        },
+        {
+          "text": "Wann haben Sie Geburtstag?",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Cuándo es tu cumpleaños?",
+          "register": "informal"
+        },
+        {
+          "text": "¿Cuándo es su cumpleaños?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Doğum günün ne zaman?",
+          "register": "informal"
+        },
+        {
+          "text": "Doğum gününüz ne zaman?",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "When is your birthday?",
+        "What date is your birthday?",
+        "What day is your birthday?",
+        "When do you have your birthday?"
+      ],
+      "de": [
+        "Wann ist dein Geburtstag?",
+        "Wann ist Ihr Geburtstag?",
+        "Wann hast du denn Geburtstag?"
+      ],
+      "es": [
+        "¿Cuándo cumples años?",
+        "¿Cuándo cumple años usted?",
+        "¿Qué día es tu cumpleaños?",
+        "¿Qué día cumples años?"
+      ],
+      "tr": [
+        "Senin doğum günün ne zaman?",
+        "Sizin doğum gününüz ne zaman?",
+        "Ne zaman doğum günün?"
+      ]
+    }
+  },
+  {
+    "id": "wishes.happy-birthday",
+    "topic": "time",
+    "texts": {
+      "en": [
+        {
+          "text": "Happy birthday!"
+        }
+      ],
+      "de": [
+        {
+          "text": "Alles Gute zum Geburtstag!"
+        }
+      ],
+      "es": [
+        {
+          "text": "¡Feliz cumpleaños!"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Doğum günün kutlu olsun!",
+          "register": "informal"
+        },
+        {
+          "text": "Doğum gününüz kutlu olsun!",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Happy birthday to you!",
+        "Many happy returns!",
+        "Have a very happy birthday!",
+        "Wishing you a happy birthday!",
+        "A very happy birthday!"
+      ],
+      "de": [
+        "Herzlichen Glückwunsch zum Geburtstag!",
+        "Alles Liebe zum Geburtstag!",
+        "Glückwunsch zum Geburtstag!",
+        "Ich wünsche dir alles Gute zum Geburtstag!",
+        "Ich wünsche Ihnen alles Gute zum Geburtstag!",
+        "Ich gratuliere dir zum Geburtstag!"
+      ],
+      "es": [
+        "¡Muy feliz cumpleaños!",
+        "¡Felicidades por tu cumpleaños!",
+        "¡Te deseo un feliz cumpleaños!",
+        "¡Le deseo un feliz cumpleaños!",
+        "¡Feliz cumple!"
+      ],
+      "tr": [
+        "İyi ki doğdun!",
+        "İyi ki doğdunuz!",
+        "Doğum gününü kutlarım!",
+        "Doğum gününüzü kutlarım!",
+        "Mutlu yaşlar!",
+        "Nice mutlu yaşlara!"
+      ]
+    }
+  },
+  {
+    "id": "wishes.happy-new-year",
+    "topic": "time",
+    "texts": {
+      "en": [
+        {
+          "text": "Happy New Year!"
+        }
+      ],
+      "de": [
+        {
+          "text": "Frohes neues Jahr!"
+        }
+      ],
+      "es": [
+        {
+          "text": "¡Feliz Año Nuevo!"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Yeni yılın kutlu olsun!",
+          "register": "informal"
+        },
+        {
+          "text": "Yeni yılınız kutlu olsun!",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Happy New Year to you!",
+        "A happy new year!",
+        "Have a happy new year!",
+        "Wishing you a happy new year!"
+      ],
+      "de": [
+        "Ein frohes neues Jahr!",
+        "Gutes neues Jahr!",
+        "Ein gutes neues Jahr!",
+        "Ich wünsche dir ein frohes neues Jahr!",
+        "Ich wünsche Ihnen ein frohes neues Jahr!",
+        "Frohes Neues!"
+      ],
+      "es": [
+        "¡Feliz año!",
+        "¡Próspero Año Nuevo!",
+        "¡Te deseo un feliz año nuevo!",
+        "¡Le deseo un feliz año nuevo!",
+        "¡Feliz año a todos!"
+      ],
+      "tr": [
+        "Yeni yılını kutlarım!",
+        "Yeni yılınızı kutlarım!",
+        "Mutlu bir yeni yıl dilerim!"
+      ]
+    }
+  },
+  {
+    "id": "wishes.merry-christmas",
+    "topic": "time",
+    "texts": {
+      "en": [
+        {
+          "text": "Merry Christmas!"
+        }
+      ],
+      "de": [
+        {
+          "text": "Frohe Weihnachten!"
+        }
+      ],
+      "es": [
+        {
+          "text": "¡Feliz Navidad!"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Mutlu Noeller!"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Happy Christmas!",
+        "A merry Christmas!",
+        "Merry Christmas to you!",
+        "Merry Christmas everyone!"
+      ],
+      "de": [
+        "Fröhliche Weihnachten!",
+        "Schöne Weihnachten!",
+        "Ich wünsche dir frohe Weihnachten!",
+        "Ich wünsche Ihnen frohe Weihnachten!",
+        "Frohe Weihnachten zusammen!"
+      ],
+      "es": [
+        "¡Feliz Navidad a todos!",
+        "¡Te deseo una feliz Navidad!",
+        "¡Le deseo una feliz Navidad!",
+        "¡Que tengas una feliz Navidad!"
+      ],
+      "tr": [
+        "Noel'in kutlu olsun!",
+        "Size mutlu Noeller!",
+        "Sana mutlu Noeller!",
+        "Noel'iniz kutlu olsun!",
+        "Noelin kutlu olsun!",
+        "Noeliniz kutlu olsun!"
+      ]
+    }
+  },
+  {
+    "id": "wishes.nice-weekend",
+    "topic": "time",
+    "texts": {
+      "en": [
+        {
+          "text": "Have a nice weekend!"
+        }
+      ],
+      "de": [
+        {
+          "text": "Schönes Wochenende!"
+        }
+      ],
+      "es": [
+        {
+          "text": "¡Buen fin de semana!"
+        }
+      ],
+      "tr": [
+        {
+          "text": "İyi hafta sonları!"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Have a good weekend!",
+        "Have a great weekend!",
+        "Enjoy your weekend!",
+        "Have a lovely weekend!",
+        "Enjoy the weekend!"
+      ],
+      "de": [
+        "Ein schönes Wochenende!",
+        "Ich wünsche dir ein schönes Wochenende!",
+        "Ich wünsche Ihnen ein schönes Wochenende!",
+        "Hab ein schönes Wochenende!",
+        "Dann ein schönes Wochenende!"
+      ],
+      "es": [
+        "¡Que tengas un buen fin de semana!",
+        "¡Que tenga un buen fin de semana!",
+        "¡Que pases un buen fin de semana!",
+        "¡Que pase un buen fin de semana!",
+        "¡Buen finde!"
+      ],
+      "tr": [
+        "İyi hafta sonları dilerim!",
+        "Sana iyi hafta sonları!",
+        "Size iyi hafta sonları!",
+        "Hafta sonun güzel geçsin!",
+        "Hafta sonunuz güzel geçsin!",
+        "Güzel bir hafta sonu dilerim!"
+      ]
+    }
+  }
+]

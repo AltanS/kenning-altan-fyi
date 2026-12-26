@@ -1,0 +1,1826 @@
+[
+  {
+    "id": "plans.at-the-weekend",
+    "topic": "free-time",
+    "texts": {
+      "en": [
+        {
+          "text": "What are you doing at the weekend?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Was machst du am Wochenende?",
+          "register": "informal"
+        },
+        {
+          "text": "Was machen Sie am Wochenende?",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Qué haces el fin de semana?",
+          "register": "informal"
+        },
+        {
+          "text": "¿Qué hace usted el fin de semana?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Hafta sonu ne yapıyorsun?",
+          "register": "informal"
+        },
+        {
+          "text": "Hafta sonu ne yapıyorsunuz?",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "What are you doing this weekend?",
+        "What are you doing on the weekend?",
+        "What are your plans for the weekend?",
+        "Have you got any plans for the weekend?",
+        "Do you have any plans for the weekend?",
+        "What are you up to this weekend?"
+      ],
+      "de": [
+        "Was hast du am Wochenende vor?",
+        "Was haben Sie am Wochenende vor?",
+        "Was machst du dieses Wochenende?",
+        "Was macht ihr am Wochenende?",
+        "Hast du am Wochenende schon was vor?"
+      ],
+      "es": [
+        "¿Qué haces este fin de semana?",
+        "¿Qué vas a hacer el fin de semana?",
+        "¿Qué vas a hacer este fin de semana?",
+        "¿Tienes planes para el fin de semana?",
+        "¿Qué planes tienes para el fin de semana?",
+        "¿Qué haces el finde?"
+      ],
+      "tr": [
+        "Bu hafta sonu ne yapıyorsun?",
+        "Hafta sonu ne yapacaksın?",
+        "Hafta sonu ne yapacaksınız?",
+        "Hafta sonu için planın var mı?",
+        "Hafta sonu bir planın var mı?"
+      ]
+    }
+  },
+  {
+    "id": "plans.tonight",
+    "topic": "free-time",
+    "texts": {
+      "en": [
+        {
+          "text": "What are you doing tonight?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Was machst du heute Abend?",
+          "register": "informal"
+        },
+        {
+          "text": "Was machen Sie heute Abend?",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Qué haces esta noche?",
+          "register": "informal"
+        },
+        {
+          "text": "¿Qué hace usted esta noche?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Bu akşam ne yapıyorsun?",
+          "register": "informal"
+        },
+        {
+          "text": "Bu akşam ne yapıyorsunuz?",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "What are you doing this evening?",
+        "What are you up to tonight?",
+        "What are your plans for tonight?",
+        "Do you have any plans for tonight?",
+        "Have you got any plans tonight?"
+      ],
+      "de": [
+        "Was hast du heute Abend vor?",
+        "Was haben Sie heute Abend vor?",
+        "Hast du heute Abend schon was vor?",
+        "Was macht ihr heute Abend?"
+      ],
+      "es": [
+        "¿Qué vas a hacer esta noche?",
+        "¿Tienes planes para esta noche?",
+        "¿Qué planes tienes para esta noche?",
+        "¿Qué hacéis esta noche?"
+      ],
+      "tr": [
+        "Bu akşam ne yapacaksın?",
+        "Bu akşam ne yapacaksınız?",
+        "Bu akşam için planın var mı?",
+        "Bu akşam bir planın var mı?"
+      ]
+    }
+  },
+  {
+    "id": "plans.free-tomorrow",
+    "topic": "free-time",
+    "texts": {
+      "en": [
+        {
+          "text": "Are you free tomorrow?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Hast du morgen Zeit?",
+          "register": "informal"
+        },
+        {
+          "text": "Haben Sie morgen Zeit?",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Estás libre mañana?",
+          "register": "informal"
+        },
+        {
+          "text": "¿Está usted libre mañana?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Yarın müsait misin?",
+          "register": "informal"
+        },
+        {
+          "text": "Yarın müsait misiniz?",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Do you have time tomorrow?",
+        "Have you got time tomorrow?",
+        "Are you available tomorrow?",
+        "Will you be free tomorrow?"
+      ],
+      "de": [
+        "Hättest du morgen Zeit?",
+        "Hätten Sie morgen Zeit?",
+        "Habt ihr morgen Zeit?"
+      ],
+      "es": [
+        "¿Tienes tiempo mañana?",
+        "¿Tiene tiempo mañana?",
+        "¿Mañana estás libre?",
+        "¿Puedes mañana?",
+        "¿Mañana tienes tiempo?"
+      ],
+      "tr": [
+        "Yarın boş musun?",
+        "Yarın boş musunuz?",
+        "Yarın vaktin var mı?",
+        "Yarın vaktiniz var mı?",
+        "Yarın zamanın var mı?"
+      ]
+    }
+  },
+  {
+    "id": "plans.go-for-a-coffee",
+    "topic": "free-time",
+    "texts": {
+      "en": [
+        {
+          "text": "Shall we go for a coffee?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Wollen wir einen Kaffee trinken gehen?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Vamos a tomar un café?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Kahve içmeye gidelim mi?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Do you want to go for a coffee?",
+        "Shall we get a coffee?",
+        "Let's go for a coffee.",
+        "Do you want to get a coffee?",
+        "Shall we grab a coffee?",
+        "Would you like to go for a coffee?"
+      ],
+      "de": [
+        "Gehen wir einen Kaffee trinken?",
+        "Lust auf einen Kaffee?",
+        "Sollen wir einen Kaffee trinken gehen?",
+        "Wollen wir Kaffee trinken gehen?",
+        "Hast du Lust, einen Kaffee trinken zu gehen?"
+      ],
+      "es": [
+        "¿Nos tomamos un café?",
+        "¿Quieres ir a tomar un café?",
+        "¿Te apetece un café?",
+        "¿Tomamos un café?",
+        "¿Quieres tomar un café?",
+        "¿Te apetece ir a tomar un café?"
+      ],
+      "tr": [
+        "Bir kahve içelim mi?",
+        "Kahve içelim mi?",
+        "Gidip bir kahve içelim mi?",
+        "Kahve içmeye gitmek ister misin?",
+        "Kahve içmeye ne dersin?"
+      ]
+    }
+  },
+  {
+    "id": "plans.go-out-to-eat",
+    "topic": "free-time",
+    "texts": {
+      "en": [
+        {
+          "text": "Shall we go out for something to eat?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Wollen wir essen gehen?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Salimos a comer algo?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Dışarıda yemek yiyelim mi?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Do you want to go out for something to eat?",
+        "Shall we go out to eat?",
+        "Shall we eat out?",
+        "Do you want to go out to eat?",
+        "Shall we go for a meal?"
+      ],
+      "de": [
+        "Gehen wir essen?",
+        "Sollen wir essen gehen?",
+        "Hast du Lust, essen zu gehen?",
+        "Wollen wir was essen gehen?",
+        "Gehen wir was essen?"
+      ],
+      "es": [
+        "¿Vamos a comer algo?",
+        "¿Quieres salir a comer algo?",
+        "¿Vamos a comer fuera?",
+        "¿Te apetece ir a comer algo?",
+        "¿Comemos fuera?"
+      ],
+      "tr": [
+        "Yemeğe çıkalım mı?",
+        "Yemeğe gidelim mi?",
+        "Dışarıda bir şeyler yiyelim mi?",
+        "Bir şeyler yemeye gidelim mi?"
+      ]
+    }
+  },
+  {
+    "id": "plans.cinema",
+    "topic": "free-time",
+    "texts": {
+      "en": [
+        {
+          "text": "Would you like to go to the cinema?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Möchtest du ins Kino gehen?",
+          "register": "informal"
+        },
+        {
+          "text": "Möchten Sie ins Kino gehen?",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Quieres ir al cine?",
+          "register": "informal"
+        },
+        {
+          "text": "¿Quiere ir al cine?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Sinemaya gitmek ister misin?",
+          "register": "informal"
+        },
+        {
+          "text": "Sinemaya gitmek ister misiniz?",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Do you want to go to the cinema?",
+        "Shall we go to the cinema?",
+        "Do you fancy going to the cinema?",
+        "Do you want to go to the movies?",
+        "Would you like to go to the movies?",
+        "Do you feel like going to the cinema?"
+      ],
+      "de": [
+        "Hast du Lust, ins Kino zu gehen?",
+        "Wollen wir ins Kino gehen?",
+        "Willst du ins Kino gehen?",
+        "Gehen wir ins Kino?",
+        "Hast du Lust auf Kino?"
+      ],
+      "es": [
+        "¿Te apetece ir al cine?",
+        "¿Vamos al cine?",
+        "¿Le apetece ir al cine?",
+        "¿Te gustaría ir al cine?",
+        "¿Quieres que vayamos al cine?"
+      ],
+      "tr": [
+        "Sinemaya gidelim mi?",
+        "Sinemaya gitmeye ne dersin?",
+        "Sinemaya gitmek istiyor musun?"
+      ]
+    }
+  },
+  {
+    "id": "plans.come-along",
+    "topic": "free-time",
+    "texts": {
+      "en": [
+        {
+          "text": "Do you want to come along?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Möchtest du mitkommen?",
+          "register": "informal"
+        },
+        {
+          "text": "Möchten Sie mitkommen?",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Te quieres venir?",
+          "register": "informal"
+        },
+        {
+          "text": "¿Se quiere venir?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Sen de gelmek ister misin?",
+          "register": "informal"
+        },
+        {
+          "text": "Siz de gelmek ister misiniz?",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Would you like to come along?",
+        "Do you want to come too?",
+        "Do you want to come with us?",
+        "Would you like to come with us?",
+        "Are you coming along?"
+      ],
+      "de": [
+        "Willst du mitkommen?",
+        "Kommst du mit?",
+        "Kommen Sie mit?",
+        "Willst du mit uns mitkommen?",
+        "Wollen Sie mitkommen?",
+        "Hast du Lust mitzukommen?"
+      ],
+      "es": [
+        "¿Te vienes?",
+        "¿Quieres venir?",
+        "¿Quieres venir con nosotros?",
+        "¿Quiere venir con nosotros?",
+        "¿Te apetece venir?",
+        "¿Quieres venirte?"
+      ],
+      "tr": [
+        "Sen de gelir misin?",
+        "Siz de gelir misiniz?",
+        "Bizimle gelmek ister misin?",
+        "Bizimle gelmek ister misiniz?",
+        "Sen de geliyor musun?"
+      ]
+    }
+  },
+  {
+    "id": "plans.id-love-to",
+    "topic": "free-time",
+    "texts": {
+      "en": [
+        {
+          "text": "I'd love to!"
+        }
+      ],
+      "de": [
+        {
+          "text": "Das würde ich sehr gern!"
+        }
+      ],
+      "es": [
+        {
+          "text": "¡Me encantaría!"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Çok isterim!"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I would love to!",
+        "Yes, I'd love to!",
+        "I'd really like to!"
+      ],
+      "de": [
+        "Das würde ich sehr gerne!",
+        "Ja, das würde ich sehr gern!",
+        "Das würde ich gern!",
+        "Das würde ich gerne machen!"
+      ],
+      "es": [
+        "¡Sí, me encantaría!",
+        "¡Me gustaría mucho!",
+        "¡Claro, me encantaría!"
+      ],
+      "tr": [
+        "Evet, çok isterim!",
+        "Tabii, çok isterim!",
+        "Ben de çok isterim!"
+      ]
+    }
+  },
+  {
+    "id": "plans.cant-come",
+    "topic": "free-time",
+    "texts": {
+      "en": [
+        {
+          "text": "Sorry, I can't come."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich kann leider nicht kommen."
+        }
+      ],
+      "es": [
+        {
+          "text": "Lo siento, no puedo ir."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Maalesef gelemem."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I'm sorry, I can't come.",
+        "I'm afraid I can't come.",
+        "Unfortunately I can't come.",
+        "I can't come, sorry.",
+        "Sorry, I can't make it.",
+        "I'm afraid I can't make it."
+      ],
+      "de": [
+        "Tut mir leid, ich kann nicht kommen.",
+        "Leider kann ich nicht kommen.",
+        "Ich schaffe es leider nicht.",
+        "Es tut mir leid, ich kann nicht kommen.",
+        "Sorry, ich kann nicht kommen."
+      ],
+      "es": [
+        "Lo siento, no podré ir.",
+        "Lo siento, no voy a poder ir.",
+        "No puedo ir, lo siento.",
+        "Me temo que no puedo ir.",
+        "Por desgracia no puedo ir."
+      ],
+      "tr": [
+        "Maalesef gelemiyorum.",
+        "Maalesef gelemeyeceğim.",
+        "Kusura bakma, gelemem.",
+        "Kusura bakmayın, gelemiyorum.",
+        "Üzgünüm, gelemem.",
+        "Özür dilerim, gelemiyorum."
+      ]
+    }
+  },
+  {
+    "id": "plans.another-time",
+    "topic": "free-time",
+    "texts": {
+      "en": [
+        {
+          "text": "Maybe another time."
+        }
+      ],
+      "de": [
+        {
+          "text": "Vielleicht ein andermal."
+        }
+      ],
+      "es": [
+        {
+          "text": "Quizás en otro momento."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Belki başka zaman."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Perhaps another time.",
+        "Some other time, maybe.",
+        "Maybe some other time.",
+        "Another time, perhaps."
+      ],
+      "de": [
+        "Vielleicht ein anderes Mal.",
+        "Ein andermal vielleicht.",
+        "Dann vielleicht ein andermal.",
+        "Ein anderes Mal vielleicht."
+      ],
+      "es": [
+        "Quizá en otro momento.",
+        "Quizás otro día.",
+        "Quizá otro día.",
+        "Otro día, quizás.",
+        "A lo mejor otro día.",
+        "Tal vez en otro momento."
+      ],
+      "tr": [
+        "Belki başka bir zaman.",
+        "Belki başka sefere.",
+        "Başka zaman belki.",
+        "Belki başka bir gün."
+      ]
+    }
+  },
+  {
+    "id": "plans.sounds-good",
+    "topic": "free-time",
+    "texts": {
+      "en": [
+        {
+          "text": "That sounds good."
+        }
+      ],
+      "de": [
+        {
+          "text": "Das klingt gut."
+        }
+      ],
+      "es": [
+        {
+          "text": "Suena bien."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Güzel olur."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Sounds good.",
+        "Sounds good to me.",
+        "That sounds great.",
+        "Sounds great."
+      ],
+      "de": [
+        "Klingt gut.",
+        "Das hört sich gut an.",
+        "Hört sich gut an.",
+        "Das klingt super."
+      ],
+      "es": [
+        "Me parece bien.",
+        "Eso suena bien.",
+        "Suena genial."
+      ],
+      "tr": [
+        "Kulağa güzel geliyor.",
+        "Olur, güzel olur.",
+        "Kulağa iyi geliyor.",
+        "İyi olur.",
+        "Kulağa hoş geliyor."
+      ]
+    }
+  },
+  {
+    "id": "plans.good-idea",
+    "topic": "free-time",
+    "texts": {
+      "en": [
+        {
+          "text": "Good idea!"
+        }
+      ],
+      "de": [
+        {
+          "text": "Gute Idee!"
+        }
+      ],
+      "es": [
+        {
+          "text": "¡Buena idea!"
+        }
+      ],
+      "tr": [
+        {
+          "text": "İyi fikir!"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "That's a good idea!",
+        "That is a good idea!",
+        "Great idea!",
+        "What a good idea!",
+        "That's a great idea!"
+      ],
+      "de": [
+        "Das ist eine gute Idee!",
+        "Super Idee!",
+        "Das ist eine super Idee!",
+        "Tolle Idee!"
+      ],
+      "es": [
+        "¡Es una buena idea!",
+        "¡Qué buena idea!",
+        "¡Muy buena idea!",
+        "¡Es buena idea!"
+      ],
+      "tr": [
+        "Bu iyi bir fikir!",
+        "Güzel fikir!",
+        "Harika fikir!",
+        "Çok iyi fikir!"
+      ]
+    }
+  },
+  {
+    "id": "plans.where-shall-we-meet",
+    "topic": "free-time",
+    "texts": {
+      "en": [
+        {
+          "text": "Where shall we meet?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Wo treffen wir uns?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Dónde quedamos?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Nerede buluşalım?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Where should we meet?",
+        "Where are we meeting?",
+        "Where do you want to meet?",
+        "Where are we going to meet?"
+      ],
+      "de": [
+        "Wo sollen wir uns treffen?",
+        "Wo wollen wir uns treffen?",
+        "Wo sehen wir uns?"
+      ],
+      "es": [
+        "¿Dónde nos vemos?",
+        "¿Dónde nos encontramos?",
+        "¿Dónde quieres que quedemos?",
+        "¿En dónde quedamos?"
+      ],
+      "tr": [
+        "Nerede buluşuyoruz?",
+        "Nerede buluşacağız?",
+        "Nerede görüşelim?"
+      ]
+    }
+  },
+  {
+    "id": "plans.lets-go",
+    "topic": "free-time",
+    "texts": {
+      "en": [
+        {
+          "text": "Let's go!"
+        }
+      ],
+      "de": [
+        {
+          "text": "Gehen wir!"
+        }
+      ],
+      "es": [
+        {
+          "text": "¡Vámonos!"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Hadi gidelim!"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Come on, let's go!",
+        "Let's get going!",
+        "Okay, let's go!",
+        "Right, let's go!"
+      ],
+      "de": [
+        "Lass uns gehen!",
+        "Lasst uns gehen!",
+        "Komm, wir gehen!",
+        "Dann gehen wir!",
+        "Los, gehen wir!"
+      ],
+      "es": [
+        "¡Venga, vámonos!",
+        "¡Vamos, vámonos!",
+        "¡Vámonos ya!",
+        "¡Hala, vámonos!"
+      ],
+      "tr": [
+        "Haydi gidelim!",
+        "Gidelim artık!",
+        "Hadi, gidelim artık!",
+        "Hadi kalk gidelim!"
+      ]
+    }
+  },
+  {
+    "id": "plans.have-fun",
+    "topic": "free-time",
+    "texts": {
+      "en": [
+        {
+          "text": "Have fun!"
+        }
+      ],
+      "de": [
+        {
+          "text": "Viel Spaß!"
+        }
+      ],
+      "es": [
+        {
+          "text": "¡Que te diviertas!",
+          "register": "informal"
+        },
+        {
+          "text": "¡Que se divierta!",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "İyi eğlenceler!"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Enjoy yourself!",
+        "Enjoy yourselves!",
+        "Have a good time!",
+        "Have a great time!",
+        "Have lots of fun!"
+      ],
+      "de": [
+        "Viel Vergnügen!",
+        "Hab Spaß!",
+        "Habt Spaß!",
+        "Ich wünsche dir viel Spaß!",
+        "Ich wünsche Ihnen viel Spaß!",
+        "Ganz viel Spaß!"
+      ],
+      "es": [
+        "¡Que lo pases bien!",
+        "¡Que lo pase bien!",
+        "¡Pásalo bien!",
+        "¡Diviértete!",
+        "¡Que os divirtáis!",
+        "¡Que lo paséis bien!"
+      ],
+      "tr": [
+        "Sana iyi eğlenceler!",
+        "Size iyi eğlenceler!",
+        "İyi eğlenceler dilerim!"
+      ]
+    }
+  },
+  {
+    "id": "plans.good-trip",
+    "topic": "free-time",
+    "texts": {
+      "en": [
+        {
+          "text": "Have a good trip!"
+        }
+      ],
+      "de": [
+        {
+          "text": "Gute Reise!"
+        }
+      ],
+      "es": [
+        {
+          "text": "¡Buen viaje!"
+        }
+      ],
+      "tr": [
+        {
+          "text": "İyi yolculuklar!"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Have a nice trip!",
+        "Have a safe trip!",
+        "Have a great trip!",
+        "Have a good journey!",
+        "Have a safe journey!",
+        "Safe travels!"
+      ],
+      "de": [
+        "Eine gute Reise!",
+        "Ich wünsche dir eine gute Reise!",
+        "Ich wünsche Ihnen eine gute Reise!",
+        "Gute Fahrt!"
+      ],
+      "es": [
+        "¡Que tengas un buen viaje!",
+        "¡Que tenga un buen viaje!",
+        "¡Que tengas buen viaje!",
+        "¡Feliz viaje!",
+        "¡Que tenga buen viaje!"
+      ],
+      "tr": [
+        "Sana iyi yolculuklar!",
+        "Size iyi yolculuklar!",
+        "Hayırlı yolculuklar!",
+        "Yolun açık olsun!",
+        "Yolunuz açık olsun!",
+        "İyi yolculuklar dilerim!"
+      ]
+    }
+  },
+  {
+    "id": "plans.thanks-for-inviting-me",
+    "topic": "free-time",
+    "texts": {
+      "en": [
+        {
+          "text": "Thank you for the invitation."
+        }
+      ],
+      "de": [
+        {
+          "text": "Danke für die Einladung."
+        }
+      ],
+      "es": [
+        {
+          "text": "Gracias por la invitación."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Davet için teşekkür ederim."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Thanks for the invitation.",
+        "Thank you for inviting me.",
+        "Thanks for inviting me.",
+        "Thank you very much for the invitation.",
+        "Thanks a lot for the invitation."
+      ],
+      "de": [
+        "Vielen Dank für die Einladung.",
+        "Danke für deine Einladung.",
+        "Danke für Ihre Einladung.",
+        "Vielen Dank für Ihre Einladung.",
+        "Danke, dass du mich eingeladen hast."
+      ],
+      "es": [
+        "Gracias por invitarme.",
+        "Muchas gracias por la invitación.",
+        "Muchas gracias por invitarme.",
+        "Te agradezco la invitación.",
+        "Le agradezco la invitación."
+      ],
+      "tr": [
+        "Davetin için teşekkür ederim.",
+        "Davetiniz için teşekkür ederim.",
+        "Davet için teşekkürler.",
+        "Davetin için teşekkürler.",
+        "Davet ettiğin için teşekkür ederim.",
+        "Davet ettiğiniz için teşekkür ederim."
+      ]
+    }
+  },
+  {
+    "id": "plans.bring-something",
+    "topic": "free-time",
+    "texts": {
+      "en": [
+        {
+          "text": "Shall I bring anything?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Soll ich etwas mitbringen?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Quieres que lleve algo?",
+          "register": "informal"
+        },
+        {
+          "text": "¿Quiere que lleve algo?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Bir şey getireyim mi?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Should I bring anything?",
+        "Should I bring something?",
+        "Shall I bring something?",
+        "Can I bring anything?",
+        "Do you want me to bring anything?",
+        "Do you want me to bring something?"
+      ],
+      "de": [
+        "Soll ich was mitbringen?",
+        "Kann ich etwas mitbringen?",
+        "Kann ich was mitbringen?",
+        "Möchtest du, dass ich etwas mitbringe?"
+      ],
+      "es": [
+        "¿Queréis que lleve algo?",
+        "¿Hace falta que lleve algo?",
+        "¿Puedo llevar algo?"
+      ],
+      "tr": [
+        "Gelirken bir şey getireyim mi?",
+        "Bir şeyler getireyim mi?",
+        "Bir şey getirmemi ister misin?",
+        "Bir şey getirmemi ister misiniz?"
+      ]
+    }
+  },
+  {
+    "id": "plans.i-had-fun",
+    "topic": "free-time",
+    "texts": {
+      "en": [
+        {
+          "text": "I had a lot of fun."
+        }
+      ],
+      "de": [
+        {
+          "text": "Es hat mir viel Spaß gemacht."
+        }
+      ],
+      "es": [
+        {
+          "text": "Me lo he pasado muy bien."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Çok eğlendim."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I had a great time.",
+        "I had so much fun.",
+        "I had lots of fun.",
+        "I had a really good time.",
+        "It was a lot of fun."
+      ],
+      "de": [
+        "Ich hatte viel Spaß.",
+        "Das hat mir viel Spaß gemacht.",
+        "Es hat viel Spaß gemacht.",
+        "Ich hatte eine Menge Spaß."
+      ],
+      "es": [
+        "Me lo he pasado genial.",
+        "Me lo pasé muy bien.",
+        "Lo he pasado muy bien.",
+        "Me he divertido mucho.",
+        "Me lo pasé genial.",
+        "La pasé muy bien."
+      ],
+      "tr": [
+        "Ben çok eğlendim.",
+        "Çok eğlenceliydi.",
+        "Çok güzel vakit geçirdim."
+      ]
+    }
+  },
+  {
+    "id": "talk.what-are-you-doing",
+    "topic": "free-time",
+    "texts": {
+      "en": [
+        {
+          "text": "What are you doing?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Was machst du gerade?",
+          "register": "informal"
+        },
+        {
+          "text": "Was machen Sie gerade?",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Qué estás haciendo?",
+          "register": "informal"
+        },
+        {
+          "text": "¿Qué está haciendo usted?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Ne yapıyorsun?",
+          "register": "informal"
+        },
+        {
+          "text": "Ne yapıyorsunuz?",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "What are you up to?",
+        "What are you doing right now?",
+        "What are you doing at the moment?",
+        "What are you up to right now?"
+      ],
+      "de": [
+        "Was machst du?",
+        "Was machst du da?",
+        "Was machen Sie da?",
+        "Was macht ihr gerade?",
+        "Was treibst du gerade?"
+      ],
+      "es": [
+        "¿Qué haces?",
+        "¿Tú qué haces?",
+        "¿Qué estáis haciendo?",
+        "¿Qué haces ahora?",
+        "¿Qué estás haciendo ahora?"
+      ],
+      "tr": [
+        "Şu an ne yapıyorsun?",
+        "Şu an ne yapıyorsunuz?",
+        "Napıyorsun?",
+        "Sen ne yapıyorsun?"
+      ]
+    }
+  },
+  {
+    "id": "talk.how-was-your-day",
+    "topic": "free-time",
+    "texts": {
+      "en": [
+        {
+          "text": "How was your day?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Wie war dein Tag?",
+          "register": "informal"
+        },
+        {
+          "text": "Wie war Ihr Tag?",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Qué tal tu día?",
+          "register": "informal"
+        },
+        {
+          "text": "¿Qué tal su día?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Günün nasıl geçti?",
+          "register": "informal"
+        },
+        {
+          "text": "Gününüz nasıl geçti?",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "How was your day today?",
+        "How did your day go?",
+        "So, how was your day?"
+      ],
+      "de": [
+        "Wie war dein Tag heute?",
+        "Und, wie war dein Tag?",
+        "Wie war dein Tag so?"
+      ],
+      "es": [
+        "¿Cómo ha ido el día?",
+        "¿Qué tal el día?",
+        "¿Cómo te ha ido el día?",
+        "¿Cómo fue tu día?",
+        "¿Qué tal te ha ido el día?",
+        "¿Cómo estuvo tu día?"
+      ],
+      "tr": [
+        "Günün nasıldı?",
+        "Gününüz nasıldı?",
+        "Bugün günün nasıl geçti?"
+      ]
+    }
+  },
+  {
+    "id": "talk.how-was-your-weekend",
+    "topic": "free-time",
+    "texts": {
+      "en": [
+        {
+          "text": "How was your weekend?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Wie war dein Wochenende?",
+          "register": "informal"
+        },
+        {
+          "text": "Wie war Ihr Wochenende?",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Qué tal tu fin de semana?",
+          "register": "informal"
+        },
+        {
+          "text": "¿Qué tal su fin de semana?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Hafta sonun nasıl geçti?",
+          "register": "informal"
+        },
+        {
+          "text": "Hafta sonunuz nasıl geçti?",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Did you have a good weekend?",
+        "Did you have a nice weekend?",
+        "So, how was your weekend?"
+      ],
+      "de": [
+        "Und, wie war dein Wochenende?",
+        "Hattest du ein schönes Wochenende?",
+        "Hatten Sie ein schönes Wochenende?"
+      ],
+      "es": [
+        "¿Qué tal el fin de semana?",
+        "¿Qué tal el finde?",
+        "¿Cómo ha ido el fin de semana?",
+        "¿Cómo estuvo tu fin de semana?",
+        "¿Cómo te ha ido el fin de semana?"
+      ],
+      "tr": [
+        "Hafta sonun nasıldı?",
+        "Hafta sonunuz nasıldı?",
+        "Hafta sonu nasıl geçti?"
+      ]
+    }
+  },
+  {
+    "id": "talk.free-time",
+    "topic": "free-time",
+    "texts": {
+      "en": [
+        {
+          "text": "What do you do in your free time?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Was machst du in deiner Freizeit?",
+          "register": "informal"
+        },
+        {
+          "text": "Was machen Sie in Ihrer Freizeit?",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Qué haces en tu tiempo libre?",
+          "register": "informal"
+        },
+        {
+          "text": "¿Qué hace usted en su tiempo libre?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Boş zamanlarında ne yaparsın?",
+          "register": "informal"
+        },
+        {
+          "text": "Boş zamanlarınızda ne yaparsınız?",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "What do you like doing in your free time?",
+        "What do you like to do in your free time?",
+        "What do you do in your spare time?",
+        "What are your hobbies?",
+        "Do you have any hobbies?"
+      ],
+      "de": [
+        "Was machst du gern in deiner Freizeit?",
+        "Was machen Sie gern in Ihrer Freizeit?",
+        "Was sind deine Hobbys?",
+        "Was sind Ihre Hobbys?",
+        "Welche Hobbys hast du?"
+      ],
+      "es": [
+        "¿Qué te gusta hacer en tu tiempo libre?",
+        "¿Qué le gusta hacer en su tiempo libre?",
+        "¿Cuáles son tus aficiones?",
+        "¿Qué aficiones tienes?"
+      ],
+      "tr": [
+        "Boş zamanlarında neler yaparsın?",
+        "Boş zamanlarınızda neler yaparsınız?",
+        "Boş vakitlerinde ne yaparsın?",
+        "Hobilerin neler?",
+        "Hobileriniz neler?"
+      ]
+    }
+  },
+  {
+    "id": "text.on-my-way",
+    "topic": "free-time",
+    "texts": {
+      "en": [
+        {
+          "text": "I'm on my way."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich bin unterwegs."
+        }
+      ],
+      "es": [
+        {
+          "text": "Estoy de camino."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Yoldayım."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "On my way.",
+        "I'm on the way.",
+        "I'm already on my way.",
+        "I'm on my way now."
+      ],
+      "de": [
+        "Bin unterwegs.",
+        "Ich bin auf dem Weg.",
+        "Bin auf dem Weg.",
+        "Ich bin schon unterwegs.",
+        "Ich bin schon auf dem Weg."
+      ],
+      "es": [
+        "Voy de camino.",
+        "Ya estoy de camino.",
+        "Estoy en camino.",
+        "Ya voy de camino.",
+        "Voy para allá."
+      ],
+      "tr": [
+        "Ben yoldayım.",
+        "Şu an yoldayım.",
+        "Yola çıktım.",
+        "Yoldayım, geliyorum."
+      ]
+    }
+  },
+  {
+    "id": "text.where-are-you",
+    "topic": "free-time",
+    "texts": {
+      "en": [
+        {
+          "text": "Where are you?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Wo bist du?",
+          "register": "informal"
+        },
+        {
+          "text": "Wo sind Sie?",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Dónde estás?",
+          "register": "informal"
+        },
+        {
+          "text": "¿Dónde está usted?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Neredesin?",
+          "register": "informal"
+        },
+        {
+          "text": "Neredesiniz?",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Where are you now?",
+        "Where are you right now?",
+        "Where are you at the moment?"
+      ],
+      "de": [
+        "Wo bist du gerade?",
+        "Wo sind Sie gerade?",
+        "Wo seid ihr?",
+        "Wo bist du denn?",
+        "Wo steckst du?"
+      ],
+      "es": [
+        "¿Dónde estás ahora?",
+        "¿Por dónde andas?",
+        "¿Dónde estáis?",
+        "¿En dónde estás?"
+      ],
+      "tr": [
+        "Şu an neredesin?",
+        "Şu an neredesiniz?",
+        "Nerdesin?",
+        "Neredesin şimdi?"
+      ]
+    }
+  },
+  {
+    "id": "text.home-safe",
+    "topic": "free-time",
+    "texts": {
+      "en": [
+        {
+          "text": "Text me when you get home."
+        }
+      ],
+      "de": [
+        {
+          "text": "Schreib mir, wenn du zu Hause bist.",
+          "register": "informal"
+        }
+      ],
+      "es": [
+        {
+          "text": "Escríbeme cuando llegues a casa.",
+          "register": "informal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Eve varınca bana yaz.",
+          "register": "informal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Message me when you get home.",
+        "Text me when you're home.",
+        "Let me know when you get home.",
+        "Send me a message when you get home."
+      ],
+      "de": [
+        "Schreib mir, wenn du zuhause bist.",
+        "Schreib mir, wenn du zu Hause angekommen bist.",
+        "Melde dich, wenn du zu Hause bist.",
+        "Meld dich, wenn du zu Hause bist."
+      ],
+      "es": [
+        "Avísame cuando llegues a casa.",
+        "Mándame un mensaje cuando llegues a casa.",
+        "Dime algo cuando llegues a casa."
+      ],
+      "tr": [
+        "Eve varınca haber ver.",
+        "Eve gidince bana yaz.",
+        "Eve varınca mesaj at.",
+        "Eve gidince haber ver."
+      ]
+    }
+  },
+  {
+    "id": "text.call-me",
+    "topic": "free-time",
+    "texts": {
+      "en": [
+        {
+          "text": "Call me!"
+        }
+      ],
+      "de": [
+        {
+          "text": "Ruf mich an!",
+          "register": "informal"
+        },
+        {
+          "text": "Rufen Sie mich an!",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¡Llámame!",
+          "register": "informal"
+        },
+        {
+          "text": "¡Llámeme!",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Beni ara!",
+          "register": "informal"
+        },
+        {
+          "text": "Beni arayın!",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Give me a call!",
+        "Call me, please!",
+        "Please call me!",
+        "Phone me!",
+        "Give me a ring!"
+      ],
+      "de": [
+        "Ruf mich bitte an!",
+        "Rufen Sie mich bitte an!",
+        "Bitte ruf mich an!",
+        "Ruf an!"
+      ],
+      "es": [
+        "¡Llámame, por favor!",
+        "¡Llámeme, por favor!"
+      ],
+      "tr": [
+        "Lütfen beni ara!",
+        "Lütfen beni arayın!",
+        "Bana telefon et!"
+      ]
+    }
+  },
+  {
+    "id": "text.got-your-message",
+    "topic": "free-time",
+    "texts": {
+      "en": [
+        {
+          "text": "I got your message."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich habe deine Nachricht bekommen.",
+          "register": "informal"
+        },
+        {
+          "text": "Ich habe Ihre Nachricht bekommen.",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "He recibido tu mensaje.",
+          "register": "informal"
+        },
+        {
+          "text": "He recibido su mensaje.",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Mesajını aldım.",
+          "register": "informal"
+        },
+        {
+          "text": "Mesajınızı aldım.",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I've got your message.",
+        "I received your message.",
+        "I've received your message.",
+        "I got your text."
+      ],
+      "de": [
+        "Ich habe deine Nachricht erhalten.",
+        "Ich habe Ihre Nachricht erhalten.",
+        "Ich hab deine Nachricht bekommen.",
+        "Deine Nachricht ist angekommen."
+      ],
+      "es": [
+        "Recibí tu mensaje.",
+        "Recibí su mensaje.",
+        "Me ha llegado tu mensaje.",
+        "Me llegó tu mensaje."
+      ],
+      "tr": [
+        "Mesajın geldi.",
+        "Mesajınız geldi.",
+        "Mesajın bana ulaştı."
+      ]
+    }
+  },
+  {
+    "id": "text.sorry-late-reply",
+    "topic": "free-time",
+    "texts": {
+      "en": [
+        {
+          "text": "Sorry for the late reply."
+        }
+      ],
+      "de": [
+        {
+          "text": "Entschuldigung für die späte Antwort."
+        }
+      ],
+      "es": [
+        {
+          "text": "Perdón por contestar tan tarde."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Geç cevap verdiğim için özür dilerim."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Sorry for replying so late.",
+        "I'm sorry for the late reply.",
+        "Sorry for the late response.",
+        "Sorry it took me so long to reply.",
+        "Apologies for the late reply."
+      ],
+      "de": [
+        "Tut mir leid, dass ich so spät antworte.",
+        "Entschuldige die späte Antwort.",
+        "Sorry für die späte Antwort.",
+        "Entschuldigen Sie die späte Antwort.",
+        "Tut mir leid, dass ich erst jetzt antworte."
+      ],
+      "es": [
+        "Perdona por contestar tan tarde.",
+        "Siento contestar tan tarde.",
+        "Perdón por tardar en contestar.",
+        "Perdona que conteste tan tarde.",
+        "Perdón por responder tan tarde."
+      ],
+      "tr": [
+        "Geç cevap verdiğim için kusura bakma.",
+        "Kusura bakma, geç cevap verdim.",
+        "Kusura bakmayın, geç cevap verdim.",
+        "Geç yazdığım için kusura bakma."
+      ]
+    }
+  },
+  {
+    "id": "text.send-me-the-photo",
+    "topic": "free-time",
+    "texts": {
+      "en": [
+        {
+          "text": "Can you send me the photo?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Kannst du mir das Foto schicken?",
+          "register": "informal"
+        },
+        {
+          "text": "Können Sie mir das Foto schicken?",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Me mandas la foto?",
+          "register": "informal"
+        },
+        {
+          "text": "¿Me manda la foto?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Fotoğrafı bana gönderir misin?",
+          "register": "informal"
+        },
+        {
+          "text": "Fotoğrafı bana gönderir misiniz?",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Could you send me the photo?",
+        "Can you send me the picture?",
+        "Could you send me the photo, please?",
+        "Send me the photo, please.",
+        "Could you send me the picture?"
+      ],
+      "de": [
+        "Kannst du mir bitte das Foto schicken?",
+        "Schick mir bitte das Foto.",
+        "Schickst du mir das Foto?",
+        "Kannst du mir das Bild schicken?",
+        "Können Sie mir bitte das Foto schicken?"
+      ],
+      "es": [
+        "¿Me puedes mandar la foto?",
+        "¿Me puede mandar la foto?",
+        "¿Me envías la foto?",
+        "¿Me puedes enviar la foto?",
+        "¿Me pasas la foto?",
+        "Mándame la foto, por favor."
+      ],
+      "tr": [
+        "Fotoğrafı bana atar mısın?",
+        "Bana fotoğrafı gönderir misin?",
+        "Fotoğrafı gönderir misin?",
+        "Fotoğrafı bana gönderebilir misin?",
+        "Fotoğrafı bana gönderebilir misiniz?"
+      ]
+    }
+  }
+]

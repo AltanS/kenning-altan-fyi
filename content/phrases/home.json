@@ -1,0 +1,1402 @@
+[
+  {
+    "id": "home.come-in",
+    "topic": "home",
+    "texts": {
+      "en": [
+        {
+          "text": "Come in!"
+        }
+      ],
+      "de": [
+        {
+          "text": "Komm rein!",
+          "register": "informal"
+        },
+        {
+          "text": "Kommen Sie rein!",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¡Pasa, pasa!",
+          "register": "informal"
+        },
+        {
+          "text": "¡Pase, por favor!",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Gel içeri!",
+          "register": "informal"
+        },
+        {
+          "text": "Buyurun, içeri gelin!",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Come on in!",
+        "Please come in!",
+        "Do come in!",
+        "Come inside!"
+      ],
+      "de": [
+        "Komm herein!",
+        "Kommen Sie herein!",
+        "Bitte kommen Sie herein!",
+        "Kommt rein!",
+        "Komm doch rein!",
+        "Kommen Sie doch herein!",
+        "Herein, bitte!"
+      ],
+      "es": [
+        "¡Pasa, por favor!",
+        "¡Pase, pase!",
+        "¡Entre, por favor!",
+        "¡Pasad!",
+        "¡Adelante, pasa!",
+        "¡Adelante, pase!"
+      ],
+      "tr": [
+        "İçeri gel!",
+        "İçeri gelin!",
+        "İçeri buyurun!",
+        "İçeri girin!",
+        "Lütfen içeri gelin!",
+        "Buyur, içeri gel!"
+      ]
+    }
+  },
+  {
+    "id": "home.take-a-seat",
+    "topic": "home",
+    "texts": {
+      "en": [
+        {
+          "text": "Please have a seat."
+        }
+      ],
+      "de": [
+        {
+          "text": "Setz dich doch.",
+          "register": "informal"
+        },
+        {
+          "text": "Setzen Sie sich bitte.",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "Siéntate, por favor.",
+          "register": "informal"
+        },
+        {
+          "text": "Siéntese, por favor.",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Buyur, otur.",
+          "register": "informal"
+        },
+        {
+          "text": "Buyurun, oturun.",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Have a seat.",
+        "Take a seat.",
+        "Please take a seat.",
+        "Please sit down.",
+        "Do sit down.",
+        "Sit down, please.",
+        "Do take a seat."
+      ],
+      "de": [
+        "Setz dich.",
+        "Setz dich bitte.",
+        "Nimm Platz.",
+        "Nehmen Sie Platz.",
+        "Bitte nehmen Sie Platz.",
+        "Bitte setzen Sie sich.",
+        "Setzen Sie sich doch."
+      ],
+      "es": [
+        "Siéntate.",
+        "Siéntese.",
+        "Toma asiento.",
+        "Tome asiento.",
+        "Tome asiento, por favor.",
+        "Sentaos, por favor."
+      ],
+      "tr": [
+        "Otursana.",
+        "Lütfen oturun.",
+        "Oturun lütfen.",
+        "Otur lütfen.",
+        "Oturmaz mısınız?",
+        "Oturmaz mısın?"
+      ]
+    }
+  },
+  {
+    "id": "home.make-yourself-at-home",
+    "topic": "home",
+    "texts": {
+      "en": [
+        {
+          "text": "Make yourself at home."
+        }
+      ],
+      "de": [
+        {
+          "text": "Fühl dich wie zu Hause.",
+          "register": "informal"
+        },
+        {
+          "text": "Fühlen Sie sich wie zu Hause.",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "Estás en tu casa.",
+          "register": "informal"
+        },
+        {
+          "text": "Está usted en su casa.",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Kendi evindeymiş gibi rahat et.",
+          "register": "informal"
+        },
+        {
+          "text": "Kendi evinizdeymiş gibi rahat edin.",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Please make yourself at home.",
+        "Make yourselves at home.",
+        "Feel at home."
+      ],
+      "de": [
+        "Fühl dich ganz wie zu Hause.",
+        "Fühlen Sie sich ganz wie zu Hause.",
+        "Fühlt euch wie zu Hause.",
+        "Fühl dich wie zuhause."
+      ],
+      "es": [
+        "Siéntete como en casa.",
+        "Siéntase como en su casa.",
+        "Siéntete como en tu casa.",
+        "Ponte cómodo, estás en tu casa.",
+        "Ponte cómoda, estás en tu casa."
+      ],
+      "tr": [
+        "Kendini evinde gibi hisset.",
+        "Kendinizi evinizde gibi hissedin.",
+        "Kendini evinde hisset.",
+        "Kendinizi evinizde hissedin.",
+        "Burası senin de evin.",
+        "Burası sizin de eviniz."
+      ]
+    }
+  },
+  {
+    "id": "home.something-to-drink",
+    "topic": "home",
+    "texts": {
+      "en": [
+        {
+          "text": "Would you like something to drink?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Möchtest du etwas trinken?",
+          "register": "informal"
+        },
+        {
+          "text": "Möchten Sie etwas trinken?",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Quieres beber algo?",
+          "register": "informal"
+        },
+        {
+          "text": "¿Quiere beber algo?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Bir şey içer misin?",
+          "register": "informal"
+        },
+        {
+          "text": "Bir şey içer misiniz?",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Do you want something to drink?",
+        "Can I get you something to drink?",
+        "Can I offer you something to drink?",
+        "Would you like anything to drink?",
+        "Do you want anything to drink?",
+        "Can I get you anything to drink?"
+      ],
+      "de": [
+        "Willst du was trinken?",
+        "Willst du etwas trinken?",
+        "Kann ich dir etwas zu trinken anbieten?",
+        "Kann ich Ihnen etwas zu trinken anbieten?",
+        "Darf ich Ihnen etwas zu trinken anbieten?",
+        "Möchtest du was trinken?"
+      ],
+      "es": [
+        "¿Te apetece beber algo?",
+        "¿Le apetece beber algo?",
+        "¿Quieres algo de beber?",
+        "¿Quiere algo de beber?",
+        "¿Te pongo algo de beber?",
+        "¿Queréis beber algo?"
+      ],
+      "tr": [
+        "Bir şey içmek ister misin?",
+        "Bir şey içmek ister misiniz?",
+        "İçecek bir şey ister misin?",
+        "İçecek bir şey ister misiniz?",
+        "Bir şeyler içer misin?",
+        "Bir şeyler içer misiniz?"
+      ]
+    }
+  },
+  {
+    "id": "home.shoes-off",
+    "topic": "home",
+    "texts": {
+      "en": [
+        {
+          "text": "Shall I take my shoes off?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Soll ich die Schuhe ausziehen?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Me quito los zapatos?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Ayakkabılarımı çıkarayım mı?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Should I take my shoes off?",
+        "Should I take off my shoes?",
+        "Shall I take off my shoes?",
+        "Do I need to take my shoes off?",
+        "Do I have to take my shoes off?"
+      ],
+      "de": [
+        "Soll ich meine Schuhe ausziehen?",
+        "Muss ich die Schuhe ausziehen?",
+        "Muss ich meine Schuhe ausziehen?",
+        "Soll ich mir die Schuhe ausziehen?"
+      ],
+      "es": [
+        "¿Tengo que quitarme los zapatos?",
+        "¿Me tengo que quitar los zapatos?",
+        "¿Debo quitarme los zapatos?",
+        "¿Hay que quitarse los zapatos?"
+      ],
+      "tr": [
+        "Ayakkabıları çıkarayım mı?",
+        "Ayakkabılarımı çıkarmam gerekiyor mu?",
+        "Ayakkabılarımı çıkarmam lazım mı?",
+        "Ayakkabı çıkarılıyor mu?"
+      ]
+    }
+  },
+  {
+    "id": "home.food-is-ready",
+    "topic": "home",
+    "texts": {
+      "en": [
+        {
+          "text": "The food's ready!"
+        }
+      ],
+      "de": [
+        {
+          "text": "Das Essen ist fertig!"
+        }
+      ],
+      "es": [
+        {
+          "text": "¡A la mesa, que ya está la comida!"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Yemek hazır!"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "The food is ready!",
+        "Food's ready!",
+        "Food is ready!",
+        "The meal is ready!",
+        "Dinner's ready!",
+        "Dinner is ready!"
+      ],
+      "de": [
+        "Essen ist fertig!",
+        "Das Essen steht auf dem Tisch!",
+        "Das Essen ist angerichtet!"
+      ],
+      "es": [
+        "¡La comida está lista!",
+        "¡Ya está la comida!",
+        "¡La cena está lista!",
+        "¡Ya está la cena!",
+        "¡A la mesa!",
+        "¡La comida ya está lista!"
+      ],
+      "tr": [
+        "Yemekler hazır!",
+        "Sofra hazır!",
+        "Akşam yemeği hazır!",
+        "Yemek hazır, sofraya gelin!"
+      ]
+    }
+  },
+  {
+    "id": "home.at-home",
+    "topic": "home",
+    "texts": {
+      "en": [
+        {
+          "text": "I'm at home."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich bin zu Hause."
+        }
+      ],
+      "es": [
+        {
+          "text": "Estoy en casa."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Evdeyim."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I'm home.",
+        "I am home now.",
+        "I'm at home now.",
+        "I'm at home right now."
+      ],
+      "de": [
+        "Ich bin zuhause.",
+        "Ich bin daheim.",
+        "Bin zu Hause.",
+        "Ich bin gerade zu Hause."
+      ],
+      "es": [
+        "Ya estoy en casa.",
+        "Yo estoy en casa.",
+        "Ahora estoy en casa."
+      ],
+      "tr": [
+        "Ben evdeyim.",
+        "Şu an evdeyim.",
+        "Şimdi evdeyim."
+      ]
+    }
+  },
+  {
+    "id": "home.cant-find-keys",
+    "topic": "home",
+    "texts": {
+      "en": [
+        {
+          "text": "I can't find my keys."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich finde meine Schlüssel nicht."
+        }
+      ],
+      "es": [
+        {
+          "text": "No encuentro mis llaves."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Anahtarlarımı bulamıyorum."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I can't find my key.",
+        "I can't find the keys.",
+        "I'm not able to find my keys."
+      ],
+      "de": [
+        "Ich kann meine Schlüssel nicht finden.",
+        "Ich finde meinen Schlüssel nicht.",
+        "Ich kann meinen Schlüssel nicht finden.",
+        "Ich finde den Schlüssel nicht."
+      ],
+      "es": [
+        "No encuentro las llaves.",
+        "No puedo encontrar mis llaves.",
+        "No encuentro mi llave.",
+        "No encuentro la llave."
+      ],
+      "tr": [
+        "Anahtarımı bulamıyorum.",
+        "Anahtarları bulamıyorum.",
+        "Anahtarı bulamıyorum."
+      ]
+    }
+  },
+  {
+    "id": "home.locked-out",
+    "topic": "home",
+    "texts": {
+      "en": [
+        {
+          "text": "I've locked myself out."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich habe mich ausgesperrt."
+        }
+      ],
+      "es": [
+        {
+          "text": "Me he dejado las llaves dentro de casa."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Kapıda kaldım, anahtarım içeride."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I locked myself out.",
+        "I'm locked out.",
+        "I've locked myself out of my flat.",
+        "I've locked myself out of the house.",
+        "I locked myself out of my apartment."
+      ],
+      "de": [
+        "Ich hab mich ausgesperrt.",
+        "Ich bin ausgesperrt.",
+        "Ich habe mich aus meiner Wohnung ausgesperrt.",
+        "Ich habe mich aus der Wohnung ausgesperrt."
+      ],
+      "es": [
+        "Me he dejado las llaves dentro.",
+        "Me he quedado fuera de casa sin llaves.",
+        "Me he quedado fuera sin llaves.",
+        "Me dejé las llaves adentro.",
+        "Me dejé las llaves dentro de casa."
+      ],
+      "tr": [
+        "Kapıda kaldım.",
+        "Anahtarım içeride kaldı.",
+        "Anahtarı içeride unuttum.",
+        "Anahtarım içeride kaldı, dışarıda kaldım."
+      ]
+    }
+  },
+  {
+    "id": "home.heating-broken",
+    "topic": "home",
+    "texts": {
+      "en": [
+        {
+          "text": "The heating isn't working."
+        }
+      ],
+      "de": [
+        {
+          "text": "Die Heizung funktioniert nicht."
+        }
+      ],
+      "es": [
+        {
+          "text": "La calefacción no funciona."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Kalorifer çalışmıyor."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "The heating doesn't work.",
+        "The heating is broken.",
+        "The heating's not working.",
+        "The heater isn't working.",
+        "The heat isn't working.",
+        "The heating has stopped working."
+      ],
+      "de": [
+        "Die Heizung geht nicht.",
+        "Die Heizung ist kaputt.",
+        "Die Heizung läuft nicht.",
+        "Die Heizung ist ausgefallen.",
+        "Unsere Heizung geht nicht."
+      ],
+      "es": [
+        "No funciona la calefacción.",
+        "La calefacción está estropeada.",
+        "La calefacción no va.",
+        "No va la calefacción."
+      ],
+      "tr": [
+        "Kaloriferler çalışmıyor.",
+        "Kalorifer yanmıyor.",
+        "Kaloriferler yanmıyor.",
+        "Isıtma çalışmıyor.",
+        "Kalorifer bozuk."
+      ]
+    }
+  },
+  {
+    "id": "home.no-hot-water",
+    "topic": "home",
+    "texts": {
+      "en": [
+        {
+          "text": "There's no hot water."
+        }
+      ],
+      "de": [
+        {
+          "text": "Es gibt kein warmes Wasser."
+        }
+      ],
+      "es": [
+        {
+          "text": "No hay agua caliente."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Sıcak su yok."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "There is no hot water.",
+        "There isn't any hot water.",
+        "We have no hot water.",
+        "We don't have any hot water.",
+        "The hot water isn't working."
+      ],
+      "de": [
+        "Wir haben kein warmes Wasser.",
+        "Es kommt kein warmes Wasser.",
+        "Das warme Wasser geht nicht.",
+        "Wir haben kein Warmwasser.",
+        "Das Warmwasser funktioniert nicht."
+      ],
+      "es": [
+        "No tenemos agua caliente.",
+        "No sale agua caliente.",
+        "No funciona el agua caliente."
+      ],
+      "tr": [
+        "Sıcak su gelmiyor.",
+        "Sıcak su akmıyor.",
+        "Sıcak suyumuz yok."
+      ]
+    }
+  },
+  {
+    "id": "home.looking-for-a-flat",
+    "topic": "home",
+    "texts": {
+      "en": [
+        {
+          "text": "I'm looking for a flat."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich suche eine Wohnung."
+        }
+      ],
+      "es": [
+        {
+          "text": "Estoy buscando piso."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Daire arıyorum."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I'm looking for an apartment.",
+        "I'm searching for a flat.",
+        "I am flat hunting.",
+        "I'm trying to find a flat."
+      ],
+      "de": [
+        "Ich bin auf Wohnungssuche.",
+        "Ich suche gerade eine Wohnung.",
+        "Ich bin auf der Suche nach einer Wohnung."
+      ],
+      "es": [
+        "Busco piso.",
+        "Busco un piso.",
+        "Estoy buscando un piso.",
+        "Busco un apartamento.",
+        "Estoy buscando un apartamento.",
+        "Estoy buscando departamento."
+      ],
+      "tr": [
+        "Bir daire arıyorum.",
+        "Kendime daire arıyorum.",
+        "Oturmak için daire arıyorum."
+      ]
+    }
+  },
+  {
+    "id": "home.flat-still-available",
+    "topic": "home",
+    "texts": {
+      "en": [
+        {
+          "text": "Is the flat still available?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Ist die Wohnung noch frei?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Sigue disponible el piso?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Daire hâlâ boş mu?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Is the apartment still available?",
+        "Is the flat still free?",
+        "Is the flat still to let?",
+        "Is the apartment still free?"
+      ],
+      "de": [
+        "Ist die Wohnung noch zu haben?",
+        "Ist die Wohnung noch verfügbar?",
+        "Ist die Wohnung immer noch frei?"
+      ],
+      "es": [
+        "¿El piso sigue disponible?",
+        "¿Sigue libre el piso?",
+        "¿El piso sigue libre?",
+        "¿Todavía está disponible el piso?",
+        "¿El apartamento sigue disponible?",
+        "¿Sigue disponible el apartamento?"
+      ],
+      "tr": [
+        "Daire hala boş mu?",
+        "Ev hâlâ boş mu?",
+        "Ev hala boş mu?",
+        "Daire hâlâ kiralık mı?",
+        "Daire hala kiralık mı?"
+      ]
+    }
+  },
+  {
+    "id": "home.how-much-rent",
+    "topic": "home",
+    "texts": {
+      "en": [
+        {
+          "text": "How much is the rent?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Wie hoch ist die Miete?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Cuánto es el alquiler?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Kira ne kadar?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "What's the rent?",
+        "What is the rent?",
+        "How much is the rent per month?",
+        "How much is the monthly rent?",
+        "How high is the rent?"
+      ],
+      "de": [
+        "Wie hoch ist die Miete im Monat?",
+        "Was kostet die Miete?",
+        "Wie viel kostet die Miete?",
+        "Wie teuer ist die Miete?",
+        "Wie viel Miete muss ich zahlen?"
+      ],
+      "es": [
+        "¿Cuánto cuesta el alquiler?",
+        "¿De cuánto es el alquiler?",
+        "¿Cuánto es el alquiler al mes?",
+        "¿Cuánto se paga de alquiler?",
+        "¿Cuánto es la renta?"
+      ],
+      "tr": [
+        "Kirası ne kadar?",
+        "Aylık kira ne kadar?",
+        "Kirası kaç para?",
+        "Kira kaç para?"
+      ]
+    }
+  },
+  {
+    "id": "home.bills-included",
+    "topic": "home",
+    "texts": {
+      "en": [
+        {
+          "text": "Are the bills included in the rent?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Sind die Nebenkosten in der Miete enthalten?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Están incluidos los gastos en el alquiler?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Faturalar kiraya dâhil mi?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Are the bills included?",
+        "Are bills included?",
+        "Are bills included in the rent?",
+        "Are utilities included?",
+        "Are utilities included in the rent?",
+        "Does the rent include bills?"
+      ],
+      "de": [
+        "Sind die Nebenkosten inklusive?",
+        "Sind die Nebenkosten schon dabei?",
+        "Sind die Nebenkosten inbegriffen?",
+        "Sind die Nebenkosten schon enthalten?",
+        "Ist die Miete inklusive Nebenkosten?"
+      ],
+      "es": [
+        "¿Los gastos están incluidos?",
+        "¿Están incluidos los gastos?",
+        "¿El alquiler incluye los gastos?",
+        "¿Entran los gastos en el alquiler?",
+        "¿Están los gastos incluidos en el alquiler?"
+      ],
+      "tr": [
+        "Faturalar kiraya dahil mi?",
+        "Kiraya faturalar dahil mi?",
+        "Faturalar dahil mi?",
+        "Faturalar dâhil mi?",
+        "Kira faturalar dahil mi?"
+      ]
+    }
+  },
+  {
+    "id": "home.see-the-flat",
+    "topic": "home",
+    "texts": {
+      "en": [
+        {
+          "text": "When can I see the flat?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Wann kann ich die Wohnung besichtigen?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Cuándo puedo ver el piso?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Daireyi ne zaman görebilirim?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "When can I view the flat?",
+        "When could I see the flat?",
+        "When can I look at the flat?",
+        "When can I see the apartment?",
+        "When can I view the apartment?",
+        "When can I come and see the flat?"
+      ],
+      "de": [
+        "Wann kann ich die Wohnung sehen?",
+        "Wann kann ich mir die Wohnung ansehen?",
+        "Wann kann ich mir die Wohnung anschauen?",
+        "Wann könnte ich die Wohnung besichtigen?",
+        "Wann könnte ich mir die Wohnung ansehen?"
+      ],
+      "es": [
+        "¿Cuándo podría ver el piso?",
+        "¿Cuándo puedo visitar el piso?",
+        "¿Cuándo se puede ver el piso?",
+        "¿Cuándo puedo ver el apartamento?",
+        "¿Cuándo puedo ir a ver el piso?"
+      ],
+      "tr": [
+        "Evi ne zaman görebilirim?",
+        "Ne zaman daireyi görebilirim?",
+        "Daireyi ne zaman gezebilirim?",
+        "Evi ne zaman gezebilirim?"
+      ]
+    }
+  },
+  {
+    "id": "home.when-move-in",
+    "topic": "home",
+    "texts": {
+      "en": [
+        {
+          "text": "When can I move in?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Wann kann ich einziehen?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Cuándo puedo entrar a vivir?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Ne zaman taşınabilirim?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "When could I move in?",
+        "When would I be able to move in?",
+        "When am I able to move in?"
+      ],
+      "de": [
+        "Ab wann kann ich einziehen?",
+        "Wann könnte ich einziehen?",
+        "Ab wann könnte ich einziehen?"
+      ],
+      "es": [
+        "¿Cuándo podría entrar a vivir?",
+        "¿Cuándo me puedo mudar?",
+        "¿Cuándo puedo mudarme?",
+        "¿A partir de cuándo puedo entrar a vivir?",
+        "¿A partir de cuándo me puedo mudar?"
+      ],
+      "tr": [
+        "Eve ne zaman taşınabilirim?",
+        "Daireye ne zaman taşınabilirim?",
+        "Ne zamandan itibaren taşınabilirim?"
+      ]
+    }
+  },
+  {
+    "id": "home.just-moved-in",
+    "topic": "home",
+    "texts": {
+      "en": [
+        {
+          "text": "I've just moved in."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich bin gerade erst eingezogen."
+        }
+      ],
+      "es": [
+        {
+          "text": "Me acabo de mudar aquí."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Buraya yeni taşındım."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I just moved in.",
+        "I've only just moved in.",
+        "I just moved in here.",
+        "I've just moved in here."
+      ],
+      "de": [
+        "Ich bin gerade eingezogen.",
+        "Ich bin neu eingezogen.",
+        "Ich bin hier gerade eingezogen.",
+        "Ich bin hier neu eingezogen.",
+        "Ich bin frisch eingezogen."
+      ],
+      "es": [
+        "Me acabo de mudar.",
+        "Acabo de mudarme.",
+        "Acabo de mudarme aquí.",
+        "Me he mudado hace poco."
+      ],
+      "tr": [
+        "Yeni taşındım.",
+        "Daha yeni taşındım.",
+        "Ben buraya yeni taşındım.",
+        "Buraya daha yeni taşındım."
+      ]
+    }
+  },
+  {
+    "id": "home.music-down",
+    "topic": "home",
+    "texts": {
+      "en": [
+        {
+          "text": "Could you turn the music down, please?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Kannst du bitte die Musik leiser machen?",
+          "register": "informal"
+        },
+        {
+          "text": "Können Sie bitte die Musik leiser machen?",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Puedes bajar la música, por favor?",
+          "register": "informal"
+        },
+        {
+          "text": "¿Puede bajar la música, por favor?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Müziğin sesini kısar mısın, lütfen?",
+          "register": "informal"
+        },
+        {
+          "text": "Müziğin sesini kısar mısınız, lütfen?",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Can you turn the music down?",
+        "Can you turn the music down, please?",
+        "Could you turn down the music, please?",
+        "Can you turn down the music?",
+        "Could you turn the music down a bit, please?",
+        "Can you turn the music down a bit?",
+        "Please turn the music down."
+      ],
+      "de": [
+        "Kannst du die Musik leiser machen?",
+        "Können Sie die Musik leiser machen?",
+        "Könnten Sie die Musik bitte etwas leiser machen?",
+        "Könnten Sie bitte die Musik leiser machen?",
+        "Kannst du die Musik ein bisschen leiser machen?",
+        "Mach bitte die Musik leiser.",
+        "Machen Sie bitte die Musik leiser."
+      ],
+      "es": [
+        "¿Puedes bajar la música?",
+        "¿Puede bajar la música?",
+        "Baja la música, por favor.",
+        "Baje la música, por favor.",
+        "¿Puedes bajar un poco la música?",
+        "¿Puede bajar un poco la música?",
+        "¿Podría bajar un poco la música?"
+      ],
+      "tr": [
+        "Müziğin sesini kısar mısın?",
+        "Müziğin sesini kısar mısınız?",
+        "Müziği kısar mısın?",
+        "Müziği kısar mısınız?",
+        "Müziğin sesini biraz kısar mısınız?",
+        "Müziği biraz kısar mısın?",
+        "Müziğin sesini kısabilir misiniz?"
+      ]
+    }
+  },
+  {
+    "id": "home.sorry-about-noise",
+    "topic": "home",
+    "texts": {
+      "en": [
+        {
+          "text": "Sorry about the noise."
+        }
+      ],
+      "de": [
+        {
+          "text": "Entschuldigung für den Lärm."
+        }
+      ],
+      "es": [
+        {
+          "text": "Perdón por el ruido."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Gürültü için özür dilerim."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I'm sorry about the noise.",
+        "Sorry for the noise.",
+        "I'm sorry for the noise.",
+        "Apologies for the noise.",
+        "Please excuse the noise."
+      ],
+      "de": [
+        "Tut mir leid wegen des Lärms.",
+        "Tut mir leid wegen dem Lärm.",
+        "Es tut mir leid wegen des Lärms.",
+        "Entschuldige den Lärm.",
+        "Entschuldigen Sie den Lärm.",
+        "Sorry für den Lärm."
+      ],
+      "es": [
+        "Perdona por el ruido.",
+        "Perdone por el ruido.",
+        "Lo siento por el ruido.",
+        "Siento lo del ruido.",
+        "Disculpe por el ruido.",
+        "Disculpa el ruido."
+      ],
+      "tr": [
+        "Gürültü için kusura bakma.",
+        "Gürültü için kusura bakmayın.",
+        "Gürültüden dolayı özür dilerim.",
+        "Gürültüden dolayı kusura bakmayın."
+      ]
+    }
+  },
+  {
+    "id": "home.parcel-for-me",
+    "topic": "home",
+    "texts": {
+      "en": [
+        {
+          "text": "Do you have a parcel for me?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Hast du ein Paket für mich?",
+          "register": "informal"
+        },
+        {
+          "text": "Haben Sie ein Paket für mich?",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Tienes un paquete para mí?",
+          "register": "informal"
+        },
+        {
+          "text": "¿Tiene un paquete para mí?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Sende bana gelen bir paket var mı?",
+          "register": "informal"
+        },
+        {
+          "text": "Sizde bana gelen bir paket var mı?",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Have you got a parcel for me?",
+        "Do you have a package for me?",
+        "Have you got a package for me?",
+        "Is there a parcel for me?"
+      ],
+      "de": [
+        "Ist ein Paket für mich da?",
+        "Ist bei Ihnen ein Paket für mich?",
+        "Ist bei dir ein Paket für mich?",
+        "Gibt es ein Paket für mich?"
+      ],
+      "es": [
+        "¿Tienes algún paquete para mí?",
+        "¿Tiene algún paquete para mí?",
+        "¿Hay un paquete para mí?",
+        "¿Hay algún paquete para mí?"
+      ],
+      "tr": [
+        "Bana gelen bir paket var mı?",
+        "Benim için bir paket var mı?",
+        "Sizde benim için bir paket var mı?",
+        "Bana gelen bir kargo var mı?",
+        "Sizde bana gelen bir kargo var mı?"
+      ]
+    }
+  },
+  {
+    "id": "home.where-rubbish",
+    "topic": "home",
+    "texts": {
+      "en": [
+        {
+          "text": "Where does the rubbish go?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Wohin kommt der Müll?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Dónde se tira la basura?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Çöpü nereye atayım?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Where do I put the rubbish?",
+        "Where should I put the rubbish?",
+        "Where does the trash go?",
+        "Where do I put the trash?",
+        "Where can I put the rubbish?",
+        "Where does the garbage go?"
+      ],
+      "de": [
+        "Wo kommt der Müll hin?",
+        "Wohin mit dem Müll?",
+        "Wohin soll ich den Müll bringen?",
+        "Wo soll ich den Müll hintun?",
+        "Wo kann ich den Müll wegwerfen?"
+      ],
+      "es": [
+        "¿Dónde tiro la basura?",
+        "¿Dónde va la basura?",
+        "¿Dónde puedo tirar la basura?",
+        "¿Dónde echo la basura?",
+        "¿Dónde hay que tirar la basura?"
+      ],
+      "tr": [
+        "Çöpü nereye atıyoruz?",
+        "Çöp nereye atılıyor?",
+        "Çöpü nereye atabilirim?",
+        "Çöpü nereye koyayım?",
+        "Çöpü nereye atacağım?"
+      ]
+    }
+  },
+  {
+    "id": "home.open-the-window",
+    "topic": "home",
+    "texts": {
+      "en": [
+        {
+          "text": "Can I open the window?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Kann ich das Fenster aufmachen?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Puedo abrir la ventana?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Pencereyi açabilir miyim?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Could I open the window?",
+        "May I open the window?",
+        "Is it okay if I open the window?",
+        "Can I open a window?"
+      ],
+      "de": [
+        "Darf ich das Fenster aufmachen?",
+        "Kann ich das Fenster öffnen?",
+        "Darf ich das Fenster öffnen?"
+      ],
+      "es": [
+        "¿Podría abrir yo la ventana?",
+        "¿Puedo abrir la ventana, por favor?",
+        "Perdone, ¿puedo abrir la ventana?"
+      ],
+      "tr": [
+        "Camı açabilir miyim?",
+        "Pencereyi açsam olur mu?",
+        "Camı açsam olur mu?"
+      ]
+    }
+  },
+  {
+    "id": "home.close-the-window",
+    "topic": "home",
+    "texts": {
+      "en": [
+        {
+          "text": "Can I close the window?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Kann ich das Fenster zumachen?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Puedo cerrar la ventana?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Pencereyi kapatabilir miyim?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Could I close the window?",
+        "May I close the window?",
+        "Can I shut the window?",
+        "Is it okay if I close the window?"
+      ],
+      "de": [
+        "Darf ich das Fenster zumachen?",
+        "Kann ich das Fenster schließen?",
+        "Darf ich das Fenster schließen?"
+      ],
+      "es": [
+        "¿Puedo cerrar la ventana, por favor?",
+        "Perdone, ¿puedo cerrar la ventana?"
+      ],
+      "tr": [
+        "Camı kapatabilir miyim?",
+        "Pencereyi kapatsam olur mu?",
+        "Camı kapatsam olur mu?"
+      ]
+    }
+  }
+]

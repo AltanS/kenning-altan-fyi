@@ -1,0 +1,1960 @@
+[
+  {
+    "id": "shop.how-much-is-this",
+    "topic": "shopping",
+    "texts": {
+      "en": [
+        {
+          "text": "How much is this?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Was kostet das?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Cuánto cuesta esto?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Bu ne kadar?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "How much does this cost?",
+        "How much is it?",
+        "How much does it cost?",
+        "How much is that?",
+        "How much does that cost?",
+        "What does this cost?",
+        "How much are you asking for this?"
+      ],
+      "de": [
+        "Wie viel kostet das?",
+        "Was kostet das hier?",
+        "Wieviel kostet das?",
+        "Wie teuer ist das?",
+        "Was kostet es?",
+        "Wie viel kostet das hier?"
+      ],
+      "es": [
+        "¿Cuánto cuesta?",
+        "¿Cuánto vale esto?",
+        "¿Cuánto vale?",
+        "¿Qué precio tiene esto?",
+        "¿Qué precio tiene?",
+        "¿Cuánto cuesta eso?",
+        "¿Esto cuánto cuesta?"
+      ],
+      "tr": [
+        "Bunun fiyatı ne kadar?",
+        "Bunun fiyatı ne?",
+        "Bu kaç para?",
+        "Bu kaç lira?",
+        "Ne kadar bu?",
+        "Fiyatı ne kadar?",
+        "Bu ne kadar acaba?"
+      ]
+    }
+  },
+  {
+    "id": "shop.how-much-altogether",
+    "topic": "shopping",
+    "texts": {
+      "en": [
+        {
+          "text": "How much is that altogether?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Was macht das zusammen?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Cuánto es en total?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Hepsi ne kadar?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "How much is it altogether?",
+        "How much is it in total?",
+        "How much is that in total?",
+        "What does it come to?",
+        "How much does it come to?",
+        "What's the total?"
+      ],
+      "de": [
+        "Wie viel macht das zusammen?",
+        "Was kostet das zusammen?",
+        "Was kostet alles zusammen?",
+        "Was macht das insgesamt?",
+        "Wie viel macht das insgesamt?"
+      ],
+      "es": [
+        "¿Cuánto es todo?",
+        "¿Cuánto es todo junto?",
+        "¿Cuánto sale en total?",
+        "¿Cuánto cuesta en total?",
+        "¿Cuánto suma todo?"
+      ],
+      "tr": [
+        "Toplam ne kadar?",
+        "Hepsi toplam ne kadar?",
+        "Toplam ne kadar tuttu?",
+        "Hepsi ne kadar tuttu?",
+        "Hepsi birlikte ne kadar?"
+      ]
+    }
+  },
+  {
+    "id": "shop.too-expensive",
+    "topic": "shopping",
+    "texts": {
+      "en": [
+        {
+          "text": "That's too expensive for me."
+        }
+      ],
+      "de": [
+        {
+          "text": "Das ist mir zu teuer."
+        }
+      ],
+      "es": [
+        {
+          "text": "Es demasiado caro para mí."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Bu benim için çok pahalı."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "That is too expensive for me.",
+        "This is too expensive for me.",
+        "It's too expensive for me.",
+        "It's a bit too expensive for me."
+      ],
+      "de": [
+        "Das ist zu teuer für mich.",
+        "Es ist mir zu teuer.",
+        "Das ist mir etwas zu teuer.",
+        "Das ist mir leider zu teuer."
+      ],
+      "es": [
+        "Es muy caro para mí.",
+        "Me parece demasiado caro.",
+        "Me parece muy caro.",
+        "Para mí es demasiado caro.",
+        "Eso es demasiado caro para mí."
+      ],
+      "tr": [
+        "Bu bana çok pahalı.",
+        "Benim için çok pahalı.",
+        "Bu benim için fazla pahalı.",
+        "Bana çok pahalı geldi."
+      ]
+    }
+  },
+  {
+    "id": "shop.anything-cheaper",
+    "topic": "shopping",
+    "texts": {
+      "en": [
+        {
+          "text": "Do you have anything cheaper?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Habt ihr etwas Günstigeres?",
+          "register": "informal"
+        },
+        {
+          "text": "Haben Sie etwas Günstigeres?",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Tenéis algo más barato?",
+          "register": "informal"
+        },
+        {
+          "text": "¿Tienen algo más barato?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Daha ucuz bir şey var mı?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Do you have something cheaper?",
+        "Have you got anything cheaper?",
+        "Is there anything cheaper?",
+        "Have you got something cheaper?",
+        "Do you have a cheaper one?"
+      ],
+      "de": [
+        "Haben Sie etwas Billigeres?",
+        "Habt ihr etwas Billigeres?",
+        "Haben Sie auch etwas Günstigeres?",
+        "Gibt es etwas Günstigeres?",
+        "Haben Sie was Günstigeres?"
+      ],
+      "es": [
+        "¿Tiene algo más barato?",
+        "¿Hay algo más barato?",
+        "¿Tienen algo más económico?",
+        "¿No tienen algo más barato?"
+      ],
+      "tr": [
+        "Daha ucuzu var mı?",
+        "Daha ucuz bir şeyiniz var mı?",
+        "Bunun daha ucuzu var mı?",
+        "Daha uygun fiyatlı bir şey var mı?"
+      ]
+    }
+  },
+  {
+    "id": "shop.just-looking",
+    "topic": "shopping",
+    "texts": {
+      "en": [
+        {
+          "text": "I'm just looking, thanks."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich schaue mich nur um, danke."
+        }
+      ],
+      "es": [
+        {
+          "text": "Solo estoy mirando, gracias."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Sadece bakıyorum, teşekkürler."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I'm just looking, thank you.",
+        "I'm just looking.",
+        "Just looking, thanks.",
+        "I'm only looking, thanks.",
+        "I'm just browsing, thanks.",
+        "I'm just looking around, thanks."
+      ],
+      "de": [
+        "Ich möchte mich nur umsehen, danke.",
+        "Ich schaue nur, danke.",
+        "Ich schaue mich nur um.",
+        "Ich gucke nur, danke.",
+        "Danke, ich schaue nur.",
+        "Ich sehe mich nur um, danke."
+      ],
+      "es": [
+        "Estoy mirando, gracias.",
+        "Solo estoy mirando.",
+        "Solo miraba, gracias.",
+        "Gracias, solo estoy mirando."
+      ],
+      "tr": [
+        "Sadece bakıyorum.",
+        "Sadece bakıyorum, teşekkür ederim.",
+        "Teşekkürler, sadece bakıyorum.",
+        "Öyle bakıyorum, teşekkürler.",
+        "Sadece bakıyorum, sağ olun."
+      ]
+    }
+  },
+  {
+    "id": "shop.looking-for-a-present",
+    "topic": "shopping",
+    "texts": {
+      "en": [
+        {
+          "text": "I'm looking for a present."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich suche ein Geschenk."
+        }
+      ],
+      "es": [
+        {
+          "text": "Estoy buscando un regalo."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Hediye arıyorum."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I'm looking for a gift.",
+        "I am trying to find a present.",
+        "I'd like to buy a present."
+      ],
+      "de": [
+        "Ich bin auf der Suche nach einem Geschenk.",
+        "Ich möchte ein Geschenk kaufen.",
+        "Ich suche nach einem Geschenk."
+      ],
+      "es": [
+        "Busco un regalo.",
+        "Quiero comprar un regalo.",
+        "Quería comprar un regalo."
+      ],
+      "tr": [
+        "Bir hediye arıyorum.",
+        "Hediye almak istiyorum.",
+        "Bir hediye bakıyorum.",
+        "Hediye bakıyorum."
+      ]
+    }
+  },
+  {
+    "id": "shop.my-size",
+    "topic": "shopping",
+    "texts": {
+      "en": [
+        {
+          "text": "Do you have this in my size?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Habt ihr das in meiner Größe?",
+          "register": "informal"
+        },
+        {
+          "text": "Haben Sie das in meiner Größe?",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Lo tenéis en mi talla?",
+          "register": "informal"
+        },
+        {
+          "text": "¿Lo tienen en mi talla?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Bunun bana uygun bedeni var mı?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Have you got this in my size?",
+        "Do you have it in my size?",
+        "Do you have my size?",
+        "Have you got my size?",
+        "Is there one in my size?"
+      ],
+      "de": [
+        "Gibt es das in meiner Größe?",
+        "Haben Sie das auch in meiner Größe?",
+        "Gibt es das auch in meiner Größe?",
+        "Habt ihr meine Größe?",
+        "Haben Sie meine Größe?"
+      ],
+      "es": [
+        "¿Lo tiene en mi talla?",
+        "¿Tienen mi talla?",
+        "¿Tenéis mi talla?",
+        "¿Tienen esto en mi talla?",
+        "¿Hay de mi talla?"
+      ],
+      "tr": [
+        "Bunun benim bedenim var mı?",
+        "Benim bedenim var mı?",
+        "Bu benim bedenimde var mı?",
+        "Bunun benim bedenime uygun olanı var mı?"
+      ]
+    }
+  },
+  {
+    "id": "shop.bigger-size",
+    "topic": "shopping",
+    "texts": {
+      "en": [
+        {
+          "text": "Do you have this in a bigger size?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Habt ihr das eine Nummer größer?",
+          "register": "informal"
+        },
+        {
+          "text": "Haben Sie das eine Nummer größer?",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Tenéis una talla más grande?",
+          "register": "informal"
+        },
+        {
+          "text": "¿Tienen una talla más grande?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Bunun bir beden büyüğü var mı?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Have you got this in a bigger size?",
+        "Do you have a bigger size?",
+        "Do you have this in a larger size?",
+        "Do you have it in a bigger size?",
+        "Have you got a bigger size?",
+        "Do you have a larger size?"
+      ],
+      "de": [
+        "Haben Sie das auch größer?",
+        "Haben Sie das eine Größe größer?",
+        "Gibt es das eine Nummer größer?",
+        "Gibt es das auch größer?",
+        "Habt ihr das auch größer?"
+      ],
+      "es": [
+        "¿Tiene una talla más grande?",
+        "¿Tienen una talla más?",
+        "¿Lo tienen en una talla más grande?",
+        "¿Lo tenéis en una talla más grande?",
+        "¿Hay una talla más grande?"
+      ],
+      "tr": [
+        "Bunun daha büyüğü var mı?",
+        "Bir beden büyüğü var mı?",
+        "Bunun daha büyük bedeni var mı?"
+      ]
+    }
+  },
+  {
+    "id": "shop.smaller-size",
+    "topic": "shopping",
+    "texts": {
+      "en": [
+        {
+          "text": "Do you have this in a smaller size?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Habt ihr das eine Nummer kleiner?",
+          "register": "informal"
+        },
+        {
+          "text": "Haben Sie das eine Nummer kleiner?",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Tenéis una talla más pequeña?",
+          "register": "informal"
+        },
+        {
+          "text": "¿Tienen una talla más pequeña?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Bunun bir beden küçüğü var mı?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Have you got this in a smaller size?",
+        "Do you have a smaller size?",
+        "Do you have it in a smaller size?",
+        "Have you got a smaller size?"
+      ],
+      "de": [
+        "Haben Sie das auch kleiner?",
+        "Haben Sie das eine Größe kleiner?",
+        "Gibt es das eine Nummer kleiner?",
+        "Gibt es das auch kleiner?",
+        "Habt ihr das auch kleiner?"
+      ],
+      "es": [
+        "¿Tiene una talla más pequeña?",
+        "¿Tienen una talla menos?",
+        "¿Lo tienen en una talla más pequeña?",
+        "¿Lo tenéis en una talla más pequeña?",
+        "¿Tienen una talla más chica?"
+      ],
+      "tr": [
+        "Bunun daha küçüğü var mı?",
+        "Bir beden küçüğü var mı?",
+        "Bunun daha küçük bedeni var mı?"
+      ]
+    }
+  },
+  {
+    "id": "shop.another-colour",
+    "topic": "shopping",
+    "texts": {
+      "en": [
+        {
+          "text": "Do you have this in another colour?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Habt ihr das in einer anderen Farbe?",
+          "register": "informal"
+        },
+        {
+          "text": "Haben Sie das in einer anderen Farbe?",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Lo tenéis en otro color?",
+          "register": "informal"
+        },
+        {
+          "text": "¿Lo tienen en otro color?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Bunun başka rengi var mı?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Do you have this in another color?",
+        "Do you have this in a different colour?",
+        "Have you got this in another colour?",
+        "Do you have it in another colour?",
+        "Do you have this in a different color?",
+        "Does this come in other colours?"
+      ],
+      "de": [
+        "Gibt es das in einer anderen Farbe?",
+        "Haben Sie das auch in einer anderen Farbe?",
+        "Gibt es das auch in einer anderen Farbe?",
+        "Gibt es das in anderen Farben?",
+        "Haben Sie das auch in anderen Farben?"
+      ],
+      "es": [
+        "¿Lo tiene en otro color?",
+        "¿Lo hay en otro color?",
+        "¿Tienen esto en otro color?",
+        "¿Hay otros colores?",
+        "¿Lo tienen en otros colores?"
+      ],
+      "tr": [
+        "Bunun başka renkleri var mı?",
+        "Bunun farklı bir rengi var mı?",
+        "Başka rengi var mı?",
+        "Bunun diğer renkleri var mı?"
+      ]
+    }
+  },
+  {
+    "id": "shop.try-this-on",
+    "topic": "shopping",
+    "texts": {
+      "en": [
+        {
+          "text": "Can I try this on?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Kann ich das anprobieren?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Me lo puedo probar?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Bunu deneyebilir miyim?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Could I try this on?",
+        "May I try this on?",
+        "Can I try it on?",
+        "Could I try it on, please?",
+        "Can I try these on?"
+      ],
+      "de": [
+        "Darf ich das anprobieren?",
+        "Kann ich das mal anprobieren?",
+        "Könnte ich das anprobieren?",
+        "Kann ich es anprobieren?"
+      ],
+      "es": [
+        "¿Puedo probármelo?",
+        "¿Me puedo probar esto?",
+        "¿Puedo probarme esto?",
+        "¿Me lo podría probar?",
+        "¿Me lo puedo medir?"
+      ],
+      "tr": [
+        "Bunu üzerimde deneyebilir miyim?",
+        "Bunu üstümde deneyebilir miyim?",
+        "Bunu giyip deneyebilir miyim?",
+        "Bunu bir deneyebilir miyim?"
+      ]
+    }
+  },
+  {
+    "id": "shop.fitting-rooms",
+    "topic": "shopping",
+    "texts": {
+      "en": [
+        {
+          "text": "Where are the fitting rooms?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Wo sind die Umkleidekabinen?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Dónde están los probadores?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Deneme kabinleri nerede?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Where is the fitting room?",
+        "Where's the fitting room?",
+        "Where are the changing rooms?",
+        "Where is the changing room?",
+        "Where can I try this on?"
+      ],
+      "de": [
+        "Wo ist die Umkleidekabine?",
+        "Wo sind die Umkleiden?",
+        "Wo ist die Umkleide?",
+        "Wo kann ich das anprobieren?"
+      ],
+      "es": [
+        "¿Dónde está el probador?",
+        "¿Dónde hay un probador?",
+        "¿Dónde me lo puedo probar?",
+        "¿Dónde me puedo probar esto?"
+      ],
+      "tr": [
+        "Deneme kabini nerede?",
+        "Kabinler nerede?",
+        "Kabin nerede?",
+        "Bunu nerede deneyebilirim?",
+        "Soyunma kabini nerede?"
+      ]
+    }
+  },
+  {
+    "id": "shop.doesnt-fit",
+    "topic": "shopping",
+    "texts": {
+      "en": [
+        {
+          "text": "It doesn't fit me."
+        }
+      ],
+      "de": [
+        {
+          "text": "Das passt mir nicht."
+        }
+      ],
+      "es": [
+        {
+          "text": "No me queda bien."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Bu bana olmuyor."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "It doesn't fit.",
+        "This doesn't fit me.",
+        "This doesn't fit."
+      ],
+      "de": [
+        "Es passt mir nicht.",
+        "Das passt nicht.",
+        "Es passt nicht."
+      ],
+      "es": [
+        "Esto no me queda bien.",
+        "No me está bien.",
+        "No es de mi talla.",
+        "Esta no es mi talla."
+      ],
+      "tr": [
+        "Bana olmuyor.",
+        "Bu bana olmadı.",
+        "Bana olmadı.",
+        "Üzerime olmuyor."
+      ]
+    }
+  },
+  {
+    "id": "shop.ill-take-it",
+    "topic": "shopping",
+    "texts": {
+      "en": [
+        {
+          "text": "I'll take it."
+        }
+      ],
+      "de": [
+        {
+          "text": "Das nehme ich."
+        }
+      ],
+      "es": [
+        {
+          "text": "Me lo llevo."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Bunu alıyorum."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I'll take this one.",
+        "I'll take this.",
+        "I'll take that one.",
+        "I'll have this one.",
+        "Okay, I'll take it."
+      ],
+      "de": [
+        "Ich nehme es.",
+        "Ich nehme das.",
+        "Ich nehme das hier.",
+        "Okay, das nehme ich.",
+        "Dann nehme ich das."
+      ],
+      "es": [
+        "Me llevo este.",
+        "Me llevo esto.",
+        "Me lo quedo.",
+        "Vale, me lo llevo.",
+        "Me quedo con este."
+      ],
+      "tr": [
+        "Bunu alayım.",
+        "Bunu alacağım.",
+        "Tamam, bunu alıyorum.",
+        "Tamam, alıyorum bunu.",
+        "Tamam, bunu alayım."
+      ]
+    }
+  },
+  {
+    "id": "shop.ill-think-about-it",
+    "topic": "shopping",
+    "texts": {
+      "en": [
+        {
+          "text": "I'll think about it."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich überlege es mir."
+        }
+      ],
+      "es": [
+        {
+          "text": "Me lo voy a pensar."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Bir düşüneyim."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I need to think about it.",
+        "Let me think about it.",
+        "I'll have to think about it.",
+        "I'll have a think about it.",
+        "I'd like to think about it."
+      ],
+      "de": [
+        "Ich überlege es mir noch.",
+        "Ich muss es mir noch überlegen.",
+        "Ich denke darüber nach.",
+        "Ich überleg's mir noch.",
+        "Das muss ich mir noch überlegen."
+      ],
+      "es": [
+        "Me lo pensaré.",
+        "Tengo que pensármelo.",
+        "Lo pensaré.",
+        "Lo voy a pensar.",
+        "Déjame pensarlo.",
+        "Déjeme pensarlo."
+      ],
+      "tr": [
+        "Biraz düşüneyim.",
+        "Düşüneceğim.",
+        "Biraz düşünmem lazım.",
+        "Bunu bir düşüneyim.",
+        "Düşünmem gerekiyor."
+      ]
+    }
+  },
+  {
+    "id": "shop.what-time-close",
+    "topic": "shopping",
+    "texts": {
+      "en": [
+        {
+          "text": "What time do you close?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Wann macht ihr zu?",
+          "register": "informal"
+        },
+        {
+          "text": "Wann schließen Sie?",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿A qué hora cerráis?",
+          "register": "informal"
+        },
+        {
+          "text": "¿A qué hora cierran?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Saat kaçta kapatıyorsunuz?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "When do you close?",
+        "What time does the shop close?",
+        "What time are you open until?",
+        "How late are you open?",
+        "When does the shop close?"
+      ],
+      "de": [
+        "Wann machen Sie zu?",
+        "Wie lange haben Sie geöffnet?",
+        "Wie lange habt ihr offen?",
+        "Um wie viel Uhr schließen Sie?",
+        "Wann schließt das Geschäft?",
+        "Bis wann haben Sie geöffnet?",
+        "Bis wann habt ihr auf?"
+      ],
+      "es": [
+        "¿Cuándo cierran?",
+        "¿Hasta qué hora están abiertos?",
+        "¿Hasta qué hora abren?",
+        "¿Hasta qué hora abrís?",
+        "¿A qué hora cierra la tienda?",
+        "¿Cuándo cerráis?"
+      ],
+      "tr": [
+        "Kaçta kapatıyorsunuz?",
+        "Saat kaçta kapanıyorsunuz?",
+        "Kaça kadar açıksınız?",
+        "Saat kaça kadar açıksınız?",
+        "Kaçta kapanıyorsunuz?"
+      ]
+    }
+  },
+  {
+    "id": "shop.what-time-open",
+    "topic": "shopping",
+    "texts": {
+      "en": [
+        {
+          "text": "What time do you open?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Wann macht ihr auf?",
+          "register": "informal"
+        },
+        {
+          "text": "Wann öffnen Sie?",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿A qué hora abrís?",
+          "register": "informal"
+        },
+        {
+          "text": "¿A qué hora abren?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Saat kaçta açıyorsunuz?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "When do you open?",
+        "What time does the shop open?",
+        "When does the shop open?",
+        "From what time are you open?"
+      ],
+      "de": [
+        "Wann machen Sie auf?",
+        "Um wie viel Uhr öffnen Sie?",
+        "Ab wann haben Sie geöffnet?",
+        "Ab wann habt ihr offen?",
+        "Wann öffnet das Geschäft?",
+        "Ab wann habt ihr auf?"
+      ],
+      "es": [
+        "¿Cuándo abren?",
+        "¿Cuándo abrís?",
+        "¿A qué hora abre la tienda?",
+        "¿Desde qué hora están abiertos?"
+      ],
+      "tr": [
+        "Kaçta açıyorsunuz?",
+        "Saat kaçta açılıyorsunuz?",
+        "Kaçta açılıyorsunuz?",
+        "Saat kaçtan itibaren açıksınız?"
+      ]
+    }
+  },
+  {
+    "id": "shop.open-on-sundays",
+    "topic": "shopping",
+    "texts": {
+      "en": [
+        {
+          "text": "Are you open on Sundays?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Habt ihr sonntags geöffnet?",
+          "register": "informal"
+        },
+        {
+          "text": "Haben Sie sonntags geöffnet?",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Abrís los domingos?",
+          "register": "informal"
+        },
+        {
+          "text": "¿Abren los domingos?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Pazar günleri açık mısınız?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Are you open on Sunday?",
+        "Do you open on Sundays?",
+        "Are you open Sundays?",
+        "Is the shop open on Sundays?"
+      ],
+      "de": [
+        "Haben Sie sonntags offen?",
+        "Haben Sie sonntags auf?",
+        "Habt ihr sonntags offen?",
+        "Habt ihr sonntags auf?",
+        "Haben Sie am Sonntag geöffnet?",
+        "Ist am Sonntag geöffnet?"
+      ],
+      "es": [
+        "¿Está abierto los domingos?",
+        "¿Abren el domingo?",
+        "¿Abrís el domingo?",
+        "¿Están abiertos los domingos?"
+      ],
+      "tr": [
+        "Pazar günü açık mısınız?",
+        "Pazarları açık mısınız?",
+        "Pazar açık mısınız?",
+        "Pazar günleri açık mı?"
+      ]
+    }
+  },
+  {
+    "id": "shop.where-do-i-pay",
+    "topic": "shopping",
+    "texts": {
+      "en": [
+        {
+          "text": "Where do I pay?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Wo kann ich bezahlen?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Dónde se paga?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Ödemeyi nerede yapabilirim?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Where can I pay?",
+        "Where's the checkout?",
+        "Where is the checkout?",
+        "Where do we pay?",
+        "Where is the till?",
+        "Where's the till?"
+      ],
+      "de": [
+        "Wo kann ich zahlen?",
+        "Wo bezahle ich?",
+        "Wo ist die Kasse?",
+        "Wo zahlt man hier?",
+        "Wo kann man hier bezahlen?"
+      ],
+      "es": [
+        "¿Dónde puedo pagar?",
+        "¿Dónde pago?",
+        "¿Dónde tengo que pagar?",
+        "¿Dónde se paga esto?"
+      ],
+      "tr": [
+        "Nerede ödeyebilirim?",
+        "Ödeme nerede yapılıyor?",
+        "Kasa nerede?",
+        "Nereye ödeyeceğim?",
+        "Nerede ödüyoruz?"
+      ]
+    }
+  },
+  {
+    "id": "shop.a-bag-please",
+    "topic": "shopping",
+    "texts": {
+      "en": [
+        {
+          "text": "Could I have a bag, please?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Kann ich bitte eine Tüte haben?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Me das una bolsa, por favor?",
+          "register": "informal"
+        },
+        {
+          "text": "¿Me da una bolsa, por favor?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Bir poşet alabilir miyim, lütfen?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Can I have a bag, please?",
+        "A bag, please.",
+        "Can I get a bag, please?",
+        "Could I get a bag?"
+      ],
+      "de": [
+        "Eine Tüte, bitte.",
+        "Könnte ich bitte eine Tüte haben?",
+        "Ich hätte gern eine Tüte.",
+        "Haben Sie eine Tüte für mich?",
+        "Kann ich eine Tüte bekommen?"
+      ],
+      "es": [
+        "Una bolsa, por favor.",
+        "¿Me puedes dar una bolsa?",
+        "¿Me puede dar una bolsa, por favor?",
+        "¿Me pone una bolsa, por favor?"
+      ],
+      "tr": [
+        "Bir poşet alabilir miyim?",
+        "Poşet alabilir miyim?",
+        "Bir poşet, lütfen.",
+        "Bir poşet verir misiniz?",
+        "Bir torba alabilir miyim?"
+      ]
+    }
+  },
+  {
+    "id": "shop.no-bag",
+    "topic": "shopping",
+    "texts": {
+      "en": [
+        {
+          "text": "I don't need a bag, thanks."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich brauche keine Tüte, danke."
+        }
+      ],
+      "es": [
+        {
+          "text": "No necesito bolsa, gracias."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Poşete gerek yok, teşekkürler."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I don't need a bag, thank you.",
+        "I don't need a bag.",
+        "No bag, thanks.",
+        "No bag, thank you.",
+        "No bag, please."
+      ],
+      "de": [
+        "Ich brauche keine Tüte.",
+        "Keine Tüte, danke.",
+        "Danke, ich brauche keine Tüte.",
+        "Nein danke, keine Tüte."
+      ],
+      "es": [
+        "No necesito bolsa.",
+        "Sin bolsa, gracias.",
+        "No hace falta bolsa, gracias.",
+        "No quiero bolsa, gracias.",
+        "No me hace falta bolsa, gracias."
+      ],
+      "tr": [
+        "Poşete gerek yok.",
+        "Poşet istemiyorum, teşekkürler.",
+        "Poşet istemiyorum.",
+        "Poşet lazım değil, teşekkürler.",
+        "Poşete ihtiyacım yok, teşekkürler."
+      ]
+    }
+  },
+  {
+    "id": "shop.receipt",
+    "topic": "shopping",
+    "texts": {
+      "en": [
+        {
+          "text": "Could I have a receipt, please?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Kann ich bitte den Kassenbon haben?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Me das el tique, por favor?",
+          "register": "informal"
+        },
+        {
+          "text": "¿Me da el tique, por favor?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Fiş alabilir miyim, lütfen?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Can I have a receipt, please?",
+        "Can I have the receipt, please?",
+        "Could I have the receipt, please?",
+        "The receipt, please.",
+        "Can I get a receipt?",
+        "A receipt, please."
+      ],
+      "de": [
+        "Den Kassenbon, bitte.",
+        "Kann ich bitte den Bon haben?",
+        "Den Bon, bitte.",
+        "Kann ich bitte eine Quittung haben?",
+        "Eine Quittung, bitte.",
+        "Könnte ich bitte eine Quittung haben?",
+        "Kann ich den Kassenzettel haben?"
+      ],
+      "es": [
+        "El tique, por favor.",
+        "¿Me das el ticket, por favor?",
+        "¿Me da el ticket, por favor?",
+        "¿Me da el recibo, por favor?",
+        "¿Me da un recibo, por favor?",
+        "¿Me puede dar el tique?"
+      ],
+      "tr": [
+        "Fiş alabilir miyim?",
+        "Fişi alabilir miyim?",
+        "Fiş, lütfen.",
+        "Fiş verir misiniz?",
+        "Fişimi alabilir miyim?"
+      ]
+    }
+  },
+  {
+    "id": "shop.return-this",
+    "topic": "shopping",
+    "texts": {
+      "en": [
+        {
+          "text": "I'd like to return this."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich möchte das zurückgeben."
+        }
+      ],
+      "es": [
+        {
+          "text": "Quisiera devolver esto."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Bunu iade etmek istiyorum."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I would like to return this.",
+        "I want to return this.",
+        "Can I return this?",
+        "I'd like to take this back.",
+        "I'd like to bring this back."
+      ],
+      "de": [
+        "Ich würde das gern zurückgeben.",
+        "Kann ich das zurückgeben?",
+        "Ich möchte das gerne zurückgeben.",
+        "Ich will das zurückgeben."
+      ],
+      "es": [
+        "Quiero devolver esto.",
+        "Quería devolver esto.",
+        "Me gustaría devolver esto.",
+        "¿Puedo devolver esto?",
+        "Vengo a devolver esto."
+      ],
+      "tr": [
+        "Bunu geri vermek istiyorum.",
+        "Bunu iade edebilir miyim?",
+        "İade etmek istiyorum bunu.",
+        "Bu ürünü iade etmek istiyorum."
+      ]
+    }
+  },
+  {
+    "id": "shop.exchange-this",
+    "topic": "shopping",
+    "texts": {
+      "en": [
+        {
+          "text": "I'd like to exchange this item."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich möchte das umtauschen."
+        }
+      ],
+      "es": [
+        {
+          "text": "Quisiera cambiar este artículo."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Bu ürünü değiştirmek istiyorum."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I'd like to exchange this.",
+        "I would like to exchange this.",
+        "I want to exchange this.",
+        "Can I exchange this?",
+        "Could I exchange this, please?"
+      ],
+      "de": [
+        "Ich würde das gern umtauschen.",
+        "Kann ich das umtauschen?",
+        "Ich möchte das gerne umtauschen.",
+        "Ich will das umtauschen."
+      ],
+      "es": [
+        "Quiero cambiar este artículo.",
+        "Quería cambiar este artículo.",
+        "¿Puedo cambiar este artículo?",
+        "Me gustaría cambiar este artículo."
+      ],
+      "tr": [
+        "Bu ürünü değiştirebilir miyim?",
+        "Bu ürünü değiştirmek istiyordum.",
+        "Aldığım ürünü değiştirmek istiyorum."
+      ]
+    }
+  },
+  {
+    "id": "shop.money-back",
+    "topic": "shopping",
+    "texts": {
+      "en": [
+        {
+          "text": "Can I get my money back?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Bekomme ich mein Geld zurück?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Me pueden devolver el dinero?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Paramı geri alabilir miyim?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Can I have my money back?",
+        "Could I get my money back?",
+        "Can I get a refund?",
+        "Could I have a refund, please?",
+        "Do I get my money back?",
+        "Can I have a refund?"
+      ],
+      "de": [
+        "Kann ich mein Geld zurückbekommen?",
+        "Kann ich mein Geld zurückhaben?",
+        "Kriege ich mein Geld zurück?",
+        "Könnte ich mein Geld zurückbekommen?"
+      ],
+      "es": [
+        "¿Me devuelven el dinero?",
+        "¿Me puede devolver el dinero?",
+        "¿Podrían devolverme el dinero?",
+        "¿Me devolvéis el dinero?",
+        "¿Me pueden hacer un reembolso?"
+      ],
+      "tr": [
+        "Paramın iadesini alabilir miyim?",
+        "Para iadesi alabilir miyim?",
+        "Para iadesi yapıyor musunuz?",
+        "Paramı iade edebilir misiniz?"
+      ]
+    }
+  },
+  {
+    "id": "shop.it-doesnt-work",
+    "topic": "shopping",
+    "texts": {
+      "en": [
+        {
+          "text": "It doesn't work."
+        }
+      ],
+      "de": [
+        {
+          "text": "Das funktioniert nicht."
+        }
+      ],
+      "es": [
+        {
+          "text": "No funciona."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Bu çalışmıyor."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "It isn't working.",
+        "It's not working.",
+        "This doesn't work.",
+        "This isn't working."
+      ],
+      "de": [
+        "Es funktioniert nicht.",
+        "Das hier funktioniert nicht.",
+        "Das Ding funktioniert nicht."
+      ],
+      "es": [
+        "Esto no funciona.",
+        "No está funcionando.",
+        "Eso no funciona.",
+        "Esto no va."
+      ],
+      "tr": [
+        "Bu şey çalışmıyor.",
+        "Çalışmıyor bu."
+      ]
+    }
+  },
+  {
+    "id": "shop.gift-wrap",
+    "topic": "shopping",
+    "texts": {
+      "en": [
+        {
+          "text": "Could you gift-wrap it, please?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Kannst du das bitte als Geschenk einpacken?",
+          "register": "informal"
+        },
+        {
+          "text": "Können Sie das bitte als Geschenk einpacken?",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Me lo envuelves para regalo, por favor?",
+          "register": "informal"
+        },
+        {
+          "text": "¿Me lo envuelve para regalo, por favor?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Hediye paketi yapar mısın, lütfen?",
+          "register": "informal"
+        },
+        {
+          "text": "Hediye paketi yapar mısınız, lütfen?",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Can you gift-wrap it?",
+        "Can you gift wrap this, please?",
+        "Could you wrap it as a present, please?",
+        "Can you wrap it as a gift?",
+        "Could you gift wrap it for me, please?",
+        "It's a present, could you wrap it, please?"
+      ],
+      "de": [
+        "Können Sie das als Geschenk einpacken?",
+        "Könnten Sie das bitte als Geschenk einpacken?",
+        "Können Sie es mir als Geschenk einpacken?",
+        "Bitte als Geschenk einpacken."
+      ],
+      "es": [
+        "¿Me lo puede envolver para regalo?",
+        "¿Me lo puedes envolver para regalo?",
+        "¿Me lo envuelve, por favor? Es para regalo.",
+        "Es para regalo, ¿me lo envuelve?"
+      ],
+      "tr": [
+        "Hediye paketi yapar mısınız?",
+        "Hediye paketi yapabilir misiniz?",
+        "Bunu hediye paketi yapar mısınız?",
+        "Bunu hediye paketi yapabilir misiniz?"
+      ]
+    }
+  },
+  {
+    "id": "shop.pay-in-cash",
+    "topic": "shopping",
+    "texts": {
+      "en": [
+        {
+          "text": "Can I pay in cash?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Kann ich bar zahlen?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Puedo pagar en efectivo?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Nakit ödeyebilir miyim?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Can I pay cash?",
+        "Can I pay with cash?",
+        "Could I pay in cash?",
+        "Do you take cash?",
+        "Do you accept cash?"
+      ],
+      "de": [
+        "Kann ich bar bezahlen?",
+        "Kann ich in bar zahlen?",
+        "Kann ich in bar bezahlen?",
+        "Kann man bar zahlen?",
+        "Nehmen Sie auch Bargeld?"
+      ],
+      "es": [
+        "¿Se puede pagar en efectivo?",
+        "¿Podría pagar en efectivo?",
+        "¿Aceptan efectivo?",
+        "¿Puedo pagar en metálico?"
+      ],
+      "tr": [
+        "Nakit olarak ödeyebilir miyim?",
+        "Nakit ödeme yapabilir miyim?",
+        "Nakit geçiyor mu?"
+      ]
+    }
+  },
+  {
+    "id": "shop.give-me-a-discount",
+    "topic": "shopping",
+    "texts": {
+      "en": [
+        {
+          "text": "Could you give me a discount?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Kannst du mir einen Rabatt geben?",
+          "register": "informal"
+        },
+        {
+          "text": "Können Sie mir einen Rabatt geben?",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Me haces un descuento?",
+          "register": "informal"
+        },
+        {
+          "text": "¿Me hace un descuento?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "İndirim yapar mısın?",
+          "register": "informal"
+        },
+        {
+          "text": "İndirim yapar mısınız?",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Can you give me a discount?",
+        "Can you give me a better price?",
+        "Could you give me a better price?",
+        "Could you make it a bit cheaper?",
+        "Can you do it a bit cheaper?"
+      ],
+      "de": [
+        "Können Sie mir einen besseren Preis machen?",
+        "Kannst du mir einen besseren Preis machen?",
+        "Könnten Sie mir einen Rabatt geben?",
+        "Können Sie mir mit dem Preis entgegenkommen?"
+      ],
+      "es": [
+        "¿Me puedes hacer un descuento?",
+        "¿Me puede hacer un descuento?",
+        "¿Me hace una rebaja?",
+        "¿Me haces una rebaja?",
+        "¿Podría hacerme un descuento?"
+      ],
+      "tr": [
+        "Biraz indirim yapar mısın?",
+        "Biraz indirim yapar mısınız?",
+        "İndirim yapabilir misiniz?",
+        "Bana indirim yapar mısınız?",
+        "Bir indirim yapar mısınız?"
+      ]
+    }
+  },
+  {
+    "id": "shop.anything-else",
+    "topic": "shopping",
+    "texts": {
+      "en": [
+        {
+          "text": "Anything else?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Sonst noch etwas?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Algo más?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Başka bir şey var mı?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Would you like anything else?",
+        "Is there anything else?",
+        "Will there be anything else?",
+        "Do you need anything else?",
+        "Can I get you anything else?"
+      ],
+      "de": [
+        "Darf es sonst noch etwas sein?",
+        "Darf's sonst noch was sein?",
+        "Sonst noch was?",
+        "Möchten Sie sonst noch etwas?",
+        "Darf es noch etwas sein?"
+      ],
+      "es": [
+        "¿Quiere algo más?",
+        "¿Quieres algo más?",
+        "¿Desea algo más?",
+        "¿Alguna cosa más?",
+        "¿Le pongo algo más?"
+      ],
+      "tr": [
+        "Başka bir şey ister misiniz?",
+        "Başka bir şey ister misin?",
+        "Başka bir isteğiniz var mı?",
+        "Başka bir arzunuz var mı?"
+      ]
+    }
+  },
+  {
+    "id": "shop.thats-all",
+    "topic": "shopping",
+    "texts": {
+      "en": [
+        {
+          "text": "That's all, thank you."
+        }
+      ],
+      "de": [
+        {
+          "text": "Das ist alles, danke."
+        }
+      ],
+      "es": [
+        {
+          "text": "Eso es todo, gracias."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Bu kadar, teşekkürler."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "That's all, thanks.",
+        "That is all, thank you.",
+        "That's everything, thank you.",
+        "That's it, thanks.",
+        "That's everything, thanks.",
+        "No, that's all, thanks."
+      ],
+      "de": [
+        "Das war's, danke.",
+        "Das wäre alles, danke.",
+        "Das ist alles.",
+        "Danke, das ist alles.",
+        "Danke, das war's.",
+        "Nein, das ist alles, danke."
+      ],
+      "es": [
+        "Eso es todo.",
+        "Es todo, gracias.",
+        "Nada más, gracias.",
+        "Gracias, eso es todo.",
+        "No, nada más, gracias."
+      ],
+      "tr": [
+        "Hepsi bu kadar, teşekkürler.",
+        "Hepsi bu, teşekkürler.",
+        "Hepsi bu kadar.",
+        "Bu kadar, teşekkür ederim.",
+        "Hayır, bu kadar, teşekkürler."
+      ]
+    }
+  },
+  {
+    "id": "shop.are-you-in-the-queue",
+    "topic": "shopping",
+    "texts": {
+      "en": [
+        {
+          "text": "Are you in the queue?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Stehst du an?",
+          "register": "informal"
+        },
+        {
+          "text": "Stehen Sie an?",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Estás en la cola?",
+          "register": "informal"
+        },
+        {
+          "text": "¿Está usted en la cola?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Sırada mısın?",
+          "register": "informal"
+        },
+        {
+          "text": "Sırada mısınız?",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Are you queuing?",
+        "Are you in line?",
+        "Are you waiting in line?",
+        "Are you waiting in the queue?"
+      ],
+      "de": [
+        "Stehst du in der Schlange?",
+        "Stehen Sie in der Schlange?",
+        "Steht ihr an?",
+        "Stehen Sie hier an?",
+        "Stehst du hier an?"
+      ],
+      "es": [
+        "¿Estás haciendo cola?",
+        "¿Está usted haciendo cola?",
+        "¿Estáis en la cola?",
+        "¿Está en la cola?",
+        "¿Está haciendo fila?"
+      ],
+      "tr": [
+        "Siz sırada mısınız?",
+        "Sen sırada mısın?",
+        "Sırada mı bekliyorsunuz?",
+        "Sıra mı bekliyorsunuz?"
+      ]
+    }
+  },
+  {
+    "id": "shop.do-you-have-change",
+    "topic": "shopping",
+    "texts": {
+      "en": [
+        {
+          "text": "Do you have any change?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Hast du Kleingeld?",
+          "register": "informal"
+        },
+        {
+          "text": "Haben Sie Kleingeld?",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Tienes suelto?",
+          "register": "informal"
+        },
+        {
+          "text": "¿Tiene suelto?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Bozuk paran var mı?",
+          "register": "informal"
+        },
+        {
+          "text": "Bozuk paranız var mı?",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Do you have change?",
+        "Have you got any change?",
+        "Have you got change?",
+        "Do you have any coins?",
+        "Do you have small change?"
+      ],
+      "de": [
+        "Hast du etwas Kleingeld?",
+        "Haben Sie etwas Kleingeld?",
+        "Hast du Kleingeld dabei?",
+        "Haben Sie Kleingeld dabei?"
+      ],
+      "es": [
+        "¿Llevas suelto?",
+        "¿Lleva suelto?",
+        "¿Tienes algo suelto?",
+        "¿Tienes monedas?",
+        "¿Tiene monedas?"
+      ],
+      "tr": [
+        "Bozukluğun var mı?",
+        "Bozukluğunuz var mı?",
+        "Bozuk para var mı?",
+        "Hiç bozuk paran var mı?"
+      ]
+    }
+  }
+]
