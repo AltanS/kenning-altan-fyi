@@ -2,6 +2,7 @@
  * Runs the maker of the app from the command line: the same code as in the worker, with the store in memory.
  * It spends money: about one course per run, plus one cheap call for the pasted way. Usage:
  *   OPENROUTER_API_KEY=... node --import tsx scripts/own-course/maker-try.ts <out.json> <lang> "<wish>" [paste-model]
+ * REWRITE="what was wrong" writes the first part of the finished course once more, with that note.
  */
 import { writeFileSync } from 'node:fs';
 
@@ -51,6 +52,19 @@ await maker.handle({ type: 'open', database: 'memory' });
 await maker.handle({ type: 'paste-key', key: apiKey, stay: false });
 await maker.handle({ type: 'plan', wish, models: { advanced: 'anthropic/claude-sonnet-5.6', fast: 'google/gemini-3.8-flash' }, limitUsd: 1.5 });
 await maker.handle({ type: 'go' });
+
+const rewriteNote = process.env.REWRITE ?? '';
+/** The callback of the maker sets the view, which the type checker cannot see at the top level. */
+const shown = (): RunView | null => view;
+const made = shown()?.course ?? null;
+if (rewriteNote !== '' && made !== null) {
+  const models = { advanced: 'anthropic/claude-sonnet-5.6', fast: 'google/gemini-3.8-flash' };
+  await maker.handle({ type: 'rewrite', course: made, partId: 'p1', note: rewriteNote, models, limitUsd: 1 });
+  const again = shown()?.course;
+  const before = new Set(made.parts[0]?.items.map((item) => item.id));
+  const reused = again?.parts[0]?.items.filter((item) => before.has(item.id)).length;
+  console.log('rewritten', `version ${again?.version}, ${again?.parts[0]?.items.length} exercises, ${reused} ids used before`);
+}
 
 let pasted = null;
 if (pasteModel !== '') {

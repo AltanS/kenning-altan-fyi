@@ -21,7 +21,7 @@ function tabStorage(): Storage {
 
 async function started() {
   const storage = tabStorage();
-  const address = new URL(await startConnect({ origin: 'https://kenning.test', storage }));
+  const address = new URL(await startConnect({ origin: 'https://kenning.test', stay: true, back: '/practice/own/new', draft: 'the wish', storage }));
   const replaced: string[] = [];
   const comeBack = (query: string) =>
     finishConnect({ address: `https://kenning.test/settings/connect?${query}`, replace: (path) => replaced.push(path), storage });
@@ -35,7 +35,7 @@ describe('the sign-in with PKCE', () => {
 
     assert.deepEqual([sent.get('limit'), sent.get('expiration'), sent.get('code_challenge_method')], ['5', '30-days', 'S256']);
     const back = comeBack(`code=abc&state=${sent.get('state')}`);
-    assert.equal(sent.get('code_challenge'), createHash('sha256').update(back?.verifier ?? '').digest('base64url'));
+    assert.equal(sent.get('code_challenge'), createHash('sha256').update(back.answer?.verifier ?? '').digest('base64url'));
   });
 
   it('takes the code out of the address at once and forgets the verifier', async () => {
@@ -50,7 +50,20 @@ describe('the sign-in with PKCE', () => {
   it('refuses an answer to another question', async () => {
     const { comeBack } = await started();
 
-    assert.equal(comeBack('code=abc&state=other'), null);
+    assert.equal(comeBack('code=abc&state=other').answer, null);
+  });
+
+  it('brings back the wish, the way back and "stay", also after a no', async () => {
+    const { comeBack } = await started();
+
+    assert.deepEqual(comeBack(''), { answer: null, back: '/practice/own/new', stay: true, draft: 'the wish' });
+  });
+
+  it('never comes back to another site', async () => {
+    const storage = tabStorage();
+    await startConnect({ origin: 'https://kenning.test', stay: false, back: '//evil.test/x', storage });
+
+    assert.equal(finishConnect({ address: 'https://kenning.test/settings/connect', replace: () => {}, storage }).back, '/');
   });
 });
 

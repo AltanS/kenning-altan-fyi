@@ -5,7 +5,7 @@ import { createMaker, type MakerStore } from '#app/lib/own-course/worker/maker';
 import type { OpenRouter } from '#app/lib/own-course/worker/openrouter';
 import type { MakerEvent, RunView } from '#app/lib/own-course/worker/protocol';
 import type { MakerState } from '#app/lib/own-course/run';
-import { HAPPY, WISH } from './fixtures';
+import { fakePorts, HAPPY, PART, PLAN, solutions, WISH } from './fixtures';
 
 const MODELS = { advanced: 'a/writer', fast: 'b/solver' };
 
@@ -25,19 +25,44 @@ function memory() {
   return { kept, store };
 }
 
-function setUp(device = memory()) {
+type Script = Parameters<typeof fakePorts>[0];
+
+const PRICES = new Map([
+  ['a/writer', { prompt: 2e-6, completion: 10e-6 }],
+  ['b/solver', { prompt: 1e-6, completion: 4e-6 }],
+  ['c/other', { prompt: 2e-6, completion: 10e-6 }],
+]);
+
+/** Two parts, of which the second never keeps enough exercises. */
+const THIN = { ...PART, items: PART.items.slice(0, 3) };
+const TWO_PARTS: Script = {
+  ...HAPPY,
+  plan: { ...PLAN, parts: [...PLAN.parts, { title: 'Away', goal: 'Say where you go.', teaches: '-e', leavesOut: 'the rest' }] },
+  'part:2.1': THIN,
+  'part:2.2': THIN,
+  'solve:2.1.1': thinSolutions(),
+  'solve:2.2.1': thinSolutions(),
+};
+
+function thinSolutions() {
+  return { solved: [1, 2, 3].map((place) => ({ id: `2.0${place}`, answers: ['oturuyor'], remark: null })) };
+}
+
+function setUp(device = memory(), script: Script = HAPPY) {
   const events: MakerEvent[] = [];
   const asked: string[] = [];
-  const answers = new Map(Object.entries(HAPPY));
+  const models: string[] = [];
+  const answers = new Map(Object.entries(script));
   const router: OpenRouter = {
-    ask: async ({ step }) => {
+    ask: async ({ step, model }) => {
       asked.push(step);
+      models.push(model);
       return { ok: true, usd: 0.01, text: JSON.stringify(answers.get(step)) };
     },
     keyInfo: async (key) =>
       key === 'sk-good' ? { ok: true, info: { limitUsd: 5, leftUsd: 4, endsAt: null } } : { ok: false, problem: 'key-ended' },
     exchange: async () => null,
-    prices: async () => new Map(),
+    prices: async () => PRICES,
   };
   const maker = createMaker({
     router,
@@ -49,14 +74,14 @@ function setUp(device = memory()) {
     lock: (work) => work(),
   });
   const run = (): RunView | null => events.findLast((event) => event.type === 'run')?.run ?? null;
-  return { maker, events, asked, run, kept: device.kept };
+  return { maker, events, asked, models, run, kept: device.kept, device };
 }
 
-async function planned(stay = false) {
-  const setup = setUp();
+async function planned(stay = false, script: Script = HAPPY, limitUsd = 2) {
+  const setup = setUp(memory(), script);
   await setup.maker.handle({ type: 'open', database: 'test' });
   await setup.maker.handle({ type: 'paste-key', key: 'sk-good', stay });
-  await setup.maker.handle({ type: 'plan', wish: WISH, models: MODELS, limitUsd: 2 });
+  await setup.maker.handle({ type: 'plan', wish: WISH, models: MODELS, limitUsd });
   return setup;
 }
 
@@ -101,6 +126,78 @@ describe('the maker', () => {
 
     assert.equal(second.run()?.status, 'planned');
     assert.deepEqual(second.asked, []);
+  });
+
+  it('goes on past its limit with a higher one and another model, and keeps what is saved', async () => {
+    const { maker, asked, models, run } = await planned(false, HAPPY, 0.1);
+    await maker.handle({ type: 'go' });
+    assert.equal(run()?.problem, 'limit');
+    assert.ok((run()?.allowUsd ?? 0) > 0);
+
+    await maker.handle({ type: 'go', limitUsd: 2, models: { advanced: 'c/other', fast: 'b/solver' } });
+
+    assert.deepEqual(asked, ['plan', 'part:1.1', 'solve:1.1.1']);
+    assert.deepEqual(models, ['a/writer', 'c/other', 'b/solver']);
+    assert.equal(run()?.course?.madeBy.advanced, 'a/writer, c/other');
+  });
+
+  it('finishes with the parts that are ready, and pays nothing for it', async () => {
+    const { maker, asked, run } = await planned(false, TWO_PARTS);
+    await maker.handle({ type: 'go' });
+    assert.equal(run()?.problem, 'part-failed');
+    assert.deepEqual(run()?.parts.map((part) => part.step), ['done', 'failed']);
+    const paid = asked.length;
+
+    await maker.handle({ type: 'finish' });
+
+    assert.equal(run()?.status, 'done');
+    assert.deepEqual(run()?.course?.parts.map((part) => part.id), ['p1']);
+    assert.equal(asked.length, paid);
+  });
+
+  it('tells the progress of each part again after the tab closed', async () => {
+    const first = await planned(true, TWO_PARTS);
+    await first.maker.handle({ type: 'go' });
+    const second = setUp(first.device, TWO_PARTS);
+
+    await second.maker.handle({ type: 'open', database: 'test' });
+
+    assert.deepEqual(second.run()?.parts, first.run()?.parts);
+    assert.deepEqual(second.asked, []);
+  });
+
+  it('writes one part of a saved course again, with new exercise ids and one version up', async () => {
+    const first = await planned();
+    await first.maker.handle({ type: 'go' });
+    const course = first.run()?.course;
+    assert.ok(course);
+    const ids = solutions(() => ['oturuyor']).solved.map(({ id, ...entry }) => Object.assign({ id: id.replace('1.', '1.v2.') }, entry));
+    const second = setUp(memory(), { 'part:1.1': PART, 'solve:1.1.1': { solved: ids } });
+    await second.maker.handle({ type: 'open', database: 'test' });
+    await second.maker.handle({ type: 'paste-key', key: 'sk-good', stay: false });
+
+    await second.maker.handle({ type: 'rewrite', course, partId: 'p1', note: 'too easy', models: MODELS, limitUsd: 1 });
+
+    const again = second.run()?.course;
+    assert.equal(again?.id, course.id);
+    assert.equal(again?.version, 2);
+    const before = new Set(course.parts[0]?.items.map((item) => item.id));
+    assert.ok(again?.parts[0]?.items.every((item) => !before.has(item.id)));
+    assert.deepEqual(second.asked, ['part:1.1', 'solve:1.1.1']);
+    assert.doesNotMatch(JSON.stringify(again), /too easy/u);
+  });
+
+  it('names a price before there is a plan, and none for a model it does not know', async () => {
+    const { maker, events } = setUp();
+    await maker.handle({ type: 'open', database: 'test' });
+
+    await maker.handle({ type: 'price', models: MODELS });
+    const known = events.at(-1);
+    await maker.handle({ type: 'price', models: { advanced: 'x/unknown', fast: 'b/solver' } });
+    const unknown = events.at(-1);
+
+    assert.ok(known?.type === 'price' && known.price !== null && known.price.lowUsd < known.price.highUsd);
+    assert.ok(unknown?.type === 'price' && unknown.price === null);
   });
 
   it('forgets the run on discard', async () => {

@@ -56,7 +56,7 @@ export const unitSchema = z.strictObject({
   id: text,
   lang: langSchema,
   order: z.number().int().min(1),
-  level: levelSchema,
+  level: z.enum(['A1', 'A2', 'B1', 'B2', 'C1']),
   title: bothSchema,
   goal: bothSchema,
   requires: z.array(text),

@@ -194,7 +194,8 @@ export interface Unit {
   id: string;
   lang: Lang;
   order: number;
-  level: 'A1' | 'A2';
+  /** Our own courses are A1 and A2. A course a learner made can go higher. */
+  level: 'A1' | 'A2' | 'B1' | 'B2' | 'C1';
   title: Both;
   goal: Both;
   requires: string[];
