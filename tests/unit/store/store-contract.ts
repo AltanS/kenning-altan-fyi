@@ -330,7 +330,16 @@ export function describeStoreContract(name: string, openEmpty: OpenEmpty): void 
         assert.equal(await store.kv.get('syncCursor'), undefined);
         assert.equal((await store.rows.lists.list()).length, 1);
         assert.equal(await store.device.unsentCount(), 2);
-        await store.device.adopt(4);
+      });
+
+      it('gives what is left over to no account by itself, not even to the same one', async () => {
+        assert.equal(await store.device.isLeftOver(), false, 'what a guest writes is not left over');
+        await store.device.adopt(3);
+        assert.equal(await store.device.isLeftOver(), false);
+        await store.device.detach();
+        assert.equal(await store.device.isLeftOver(), true);
+        for (const userId of [3, 4]) await assert.rejects(store.device.adopt(userId), { kind: 'other-owner' });
+        assert.equal(await store.device.owner(), null);
       });
 
       it('gives the next account no deletion, and no row that would win over one of its own', async () => {

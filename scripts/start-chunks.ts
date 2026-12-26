@@ -28,9 +28,6 @@ const EVERY_PAGE = [ENTRY, 'app/root.tsx'];
 /** The files that the app document names: the frame and the screen at "/". */
 const APP_START = ['app/routes/_app.tsx', 'app/routes/translate.tsx'];
 
-/** Modules of other screens that at least two of them share go together until a file has this size. */
-const SMALL_FILE_BYTES = 20_000;
-
 /** Everything a set of modules imports, directly or through others. `import()` is not followed. */
 export function importedBy({
   starts,
@@ -61,7 +58,7 @@ interface StartChunks {
   plugin: Plugin;
   /** For `output.codeSplitting` of the browser build. */
   groups: { name: string; test: (id: string) => boolean; priority: number }[];
-  rest: { name: string; minShareCount: number; entriesAware: true; entriesAwareMergeThreshold: number };
+  rest: { name: string; minShareCount: number; entriesAware: true };
 }
 
 export function startChunks(root: string): StartChunks {
@@ -84,6 +81,15 @@ export function startChunks(root: string): StartChunks {
         for (const entry of ids.filter((id) => pathOf({ id, root }) === ENTRY)) everyPage.delete(entry);
         appStart = from(APP_START);
       },
+      // Such a file runs before the one it needs, and the screen breaks with "x is not a function".
+      generateBundle(_options, bundle) {
+        const importsOf = (name: string): readonly string[] => {
+          const file = bundle[name];
+          return file?.type === 'chunk' ? file.imports : [];
+        };
+        const inCircle = Object.keys(bundle).filter((name) => importedBy({ starts: importsOf(name), importsOf }).has(name));
+        if (inCircle.length > 0) throw new Error(`These files import each other in a circle: ${inCircle.join(', ')}.`);
+      },
     },
     groups: [
       { name: 'page-libraries', priority: 4, test: (id) => everyPage.has(id) && isLibrary(id) },
@@ -91,6 +97,8 @@ export function startChunks(root: string): StartChunks {
       { name: 'app-libraries', priority: 2, test: (id) => appStart.has(id) && isLibrary(id) },
       { name: 'app', priority: 1, test: (id) => appStart.has(id) },
     ],
-    rest: { name: 'shared', minShareCount: 2, entriesAware: true, entriesAwareMergeThreshold: SMALL_FILE_BYTES },
+    // One file for each set of screens that share something. No `entriesAwareMergeThreshold`: it puts modules of
+    // different sets into one file, and then two files can import each other.
+    rest: { name: 'shared', minShareCount: 2, entriesAware: true },
   };
 }

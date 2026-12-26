@@ -1,11 +1,12 @@
-/** Finds, makes and counts the databases of the other accounts in this browser (databases.ts). */
+/** Finds, makes and counts the databases of this browser beside the one of the page (databases.ts). */
 import { SYNC_COLLECTIONS } from '#app/lib/sync/wire';
 import { accountDatabase, isStoreDatabase, readDatabases } from './databases';
 import { KenningDb } from './db';
 import { databaseExists } from './delete-database';
-import { readOwner } from './owner';
+import { emptyDatabase, letGo, markLeft, readRemains, type Remains } from './left-over';
+import { isLeftOver, readOwner } from './owner';
 import { STORE_NAME } from './ports';
-import { adoptedOwner, UNSENT } from './saved-row';
+import { adoptedOwner, compareIds, UNSENT } from './saved-row';
 
 /** Every database of the store in this browser. */
 export async function storeDatabases(): Promise<string[]> {
@@ -37,6 +38,8 @@ export async function makeDatabaseFor(userId: number): Promise<string> {
   await inside(name, (db) =>
     db.transaction('rw', db.kv, async () => {
       await db.kv.put({ key: 'ownerUserId', value: adoptedOwner({ current: await readOwner(db), userId }) });
+      // The name holds the id. So what is left over in it is of this account, which the server had lost for a while.
+      await db.kv.delete('leftOver');
     }),
   );
   return name;
@@ -52,15 +55,15 @@ export interface OtherAccounts {
 export async function countOthers(open: string): Promise<OtherAccounts> {
   const others: number[] = [];
   for (const name of (await storeDatabases()).filter((each) => each !== open)) {
-    const { hasContent, unsent } = await inside(name, contentOf);
-    if (hasContent) others.push(unsent);
+    const { hasContent, isNobodys, unsent } = await inside(name, contentOf);
+    if (hasContent && !isNobodys) others.push(unsent);
   }
   return { count: others.length, unsent: others.reduce((sum, unsent) => sum + unsent, 0) };
 }
 
-async function contentOf(db: KenningDb): Promise<{ hasContent: boolean; unsent: number }> {
+async function contentOf(db: KenningDb): Promise<{ hasContent: boolean; isNobodys: boolean; unsent: number }> {
   const rows = await Promise.all(SYNC_COLLECTIONS.map((name) => db.table(name).count()));
-  return { hasContent: rows.some((count) => count > 0), unsent: await countUnsent(db) };
+  return { hasContent: rows.some((count) => count > 0), isNobodys: await isLeftOver(db), unsent: await countUnsent(db) };
 }
 
 /** Also what the server refused: it is only here. */
@@ -69,8 +72,37 @@ export async function countUnsent(db: KenningDb): Promise<number> {
   return counts.reduce((sum, count) => sum + count, 0);
 }
 
-/** Opens a database that is not the one of this page, and lets go of it again. */
-async function inside<T>(name: string, work: (db: KenningDb) => Promise<T>): Promise<T> {
+/** A database with words that belong to no account any more. */
+export interface LeftOver extends Remains {
+  name: string;
+  /** It is the one of this page, so the reader sees these words. */
+  isOpen: boolean;
+}
+
+/** In the order of their names, the same on every page. */
+export async function findLeftOver(open: string): Promise<LeftOver[]> {
+  const found: LeftOver[] = [];
+  for (const name of (await storeDatabases()).toSorted(compareIds)) {
+    const remains = await inside(name, async (db) => ((await isLeftOver(db)) ? readRemains(db) : null));
+    if (remains !== null && !remains.isEmpty) found.push({ ...remains, name, isOpen: name === open });
+  }
+  return found;
+}
+
+export function letGoOf(name: string): Promise<void> {
+  return inside(name, letGo);
+}
+
+export function emptyDatabaseOf(name: string): Promise<void> {
+  return inside(name, emptyDatabase);
+}
+
+export function leaveDatabase({ name, userId }: { name: string; userId: number }): Promise<void> {
+  return inside(name, (db) => markLeft(db, userId));
+}
+
+/** Opens a database, most of the time not the one of this page, and lets go of it again. */
+export async function inside<T>(name: string, work: (db: KenningDb) => Promise<T>): Promise<T> {
   const db = new KenningDb({ name });
   try {
     return await work(db);

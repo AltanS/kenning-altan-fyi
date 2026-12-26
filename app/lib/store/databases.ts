@@ -3,7 +3,8 @@
  *
  * The first database of this browser is `kenning`. Whoever signs in first takes it over, with everything a
  * guest wrote before. When somebody else signs in, they get a database of their own, and the first one stays
- * where it is, closed, until its owner comes back.
+ * where it is, closed, until its owner comes back. When its account is deleted, it belongs to nobody, and
+ * the next account does not take it over by itself (left-over.ts).
  *
  * This register says whose is which and which one is open. It is in localStorage, because the name has to be
  * known before a database is. Losing it loses nothing: each database holds its owner too, and
@@ -18,8 +19,8 @@ const ACCOUNT_PREFIX = `${STORE_NAME}-account-`;
 
 const registerSchema = z.object({
   open: z.string().refine((name) => isStoreDatabase(name)),
-  /** The user id by the name of the database. */
-  owners: z.record(z.string(), z.number().int()),
+  /** The user id by the name of the database. null: nobody's. Its name stays, because old browsers cannot list databases. */
+  owners: z.record(z.string(), z.number().int().nullable()),
 });
 export type DatabaseRegister = z.infer<typeof registerSchema>;
 
@@ -55,8 +56,7 @@ export function writeDatabases(register: DatabaseRegister): boolean {
 /** Who owns a database. null: nobody any more, because the account was deleted. */
 export function noteOwner({ name, userId }: { name: string; userId: number | null }): void {
   const { open, owners } = readDatabases();
-  const others = Object.entries(owners).filter(([known]) => known !== name);
-  writeDatabases({ open, owners: Object.fromEntries(userId === null ? others : [...others, [name, userId] as const]) });
+  writeDatabases({ open, owners: { ...owners, [name]: userId } });
 }
 
 /** After an Erase there is no database to know about. */

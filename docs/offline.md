@@ -66,6 +66,23 @@ sends. An old `/?q=Haus` link reaches the server once, on a device without the
 worker. The server does not log it, and the document's `Referrer-Policy` keeps it out
 of every later request.
 
+## Accounts on one device
+
+- Each account has its own database (`app/lib/store/databases.ts`). When another
+  account signs in, the page opens that one, and the first stays closed on the
+  device until its owner comes back.
+- Signing out works without a network. The device is signed out at once. The
+  mark `kenning-sign-out-owed` stays until the server has taken the cookie back,
+  and nothing syncs before that.
+- When an account is deleted, its words stay on the device, unless the reader
+  deletes them in the same dialog. They are left over then
+  (`app/lib/store/left-over.ts`): no account takes them over by itself. Each
+  account that signs in is asked once. Settings can add, show and delete them.
+- When the account was deleted on another device, `GET /api/me` says so with
+  `goneUserId`, and the words are left over here too.
+- What a guest writes who never had an account goes to the first account that
+  signs in, without a question.
+
 ## Roll back
 
 Swap in the kill worker and deploy again:

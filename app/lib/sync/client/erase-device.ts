@@ -1,6 +1,6 @@
 /**
- * Erase: the only thing in this app that deletes the data of a reader. It deletes the words of every account
- * that has used this browser.
+ * Erase deletes the words of every account that has used this browser, and those that are left over from one.
+ * The two smaller deletes are in keep-data-without-account.ts (one account, with it) and left-over-words.ts.
  *
  * It also signs out. Else the copy in the account would be back at the next load, and Erase would look broken.
  *

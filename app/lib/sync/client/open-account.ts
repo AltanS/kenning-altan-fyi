@@ -1,9 +1,10 @@
 /**
  * Opens the database of the account that the server names. Each account has its own (app/lib/store/databases.ts).
  *
- * Words that belong to nobody go to the first account that signs in here. Words of another account stay where
+ * What a guest wrote goes to the first account that signs in here. Words of another account stay where
  * they are, closed and complete, until their owner comes back. So nothing that one reader wrote can reach the
- * account of another one.
+ * account of another one. The same holds for words that are left over from an account that is gone: they stay,
+ * and the reader is asked (app/components/left-over-notice.tsx).
  *
  * A page has one database for its whole life. Another account therefore means another page.
  */
@@ -15,9 +16,11 @@ import { noteOwner, readDatabases, writeDatabases } from '#app/lib/store/databas
 import type { Device } from '#app/lib/store/ports';
 import { withSyncLock } from './lock';
 
+type AccountDevice = Pick<Device, 'owner' | 'adopt' | 'detach' | 'isLeftOver'>;
+
 export interface OpenAccountOptions {
   userId: number;
-  device?: Pick<Device, 'owner' | 'adopt'>;
+  device?: AccountDevice;
   /** The database of this page. */
   open?: string;
   loadAgain?: () => void;
@@ -39,8 +42,10 @@ export async function openAccount({
   confirmSignedInHint(userId);
   return withSyncLock(async () => {
     const owner = await device.owner();
-    // An account whose first sync never came stands only in the hint.
-    const holder = owner ?? readDeviceAccount()?.userId ?? userId;
+    const isLeftOver = owner === null && (await device.isLeftOver());
+    // An account whose first sync never came stands only in the hint. After the line above it names the
+    // reader too when a guest was here.
+    const holder = isLeftOver ? null : (owner ?? readDeviceAccount()?.userId ?? userId);
     const own = owner === userId ? open : await findDatabaseOf({ userId, except: open });
 
     if (own === open || (holder === userId && own === null)) {
@@ -50,11 +55,10 @@ export async function openAccount({
       return 'here';
     }
 
-    if (owner === null && holder !== userId) await device.adopt(holder);
+    const closed = owner ?? (await nameOwner({ device, holder, userId }));
     const name = own ?? (await makeDatabaseFor(userId));
     const { owners } = readDatabases();
-    const known = holder === userId ? owners : { ...owners, [open]: holder };
-    if (!writeDatabases({ open: name, owners: { ...known, [name]: userId } })) {
+    if (!writeDatabases({ open: name, owners: { ...owners, [open]: closed, [name]: userId } })) {
       reportError(new Error('The browser did not keep the name of the database.'), { operation: 'open-account' });
       return 'stuck';
     }
@@ -62,4 +66,26 @@ export async function openAccount({
     loadAgain();
     return 'moved';
   });
+}
+
+interface NameOwner {
+  device: AccountDevice;
+  /** null: nobody, the words are left over already. */
+  holder: number | null;
+  userId: number;
+}
+
+/**
+ * The database of this page is about to be closed, and says itself whose it is from then on. The hint will
+ * name somebody else.
+ */
+async function nameOwner({ device, holder, userId }: NameOwner): Promise<number | null> {
+  if (holder === null) return null;
+  if (holder !== userId) {
+    await device.adopt(holder);
+    return holder;
+  }
+  // A guest wrote here, and the account has words of its own already. The reader is asked about these.
+  await device.detach();
+  return null;
 }

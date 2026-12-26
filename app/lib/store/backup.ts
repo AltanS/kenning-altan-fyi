@@ -93,11 +93,25 @@ export interface ParsedBackup {
   unreadable: QuarantinedRow[];
 }
 
-/** Throws on a text that is no file of this app, and on one of a newer build. A single bad row is no reason to. */
+/** Why a file cannot come in. The message holds nothing of the file, because that can be anything. */
+export class BackupError extends Error {
+  /** 'not-ours': no export of this app, or a damaged one. 'newer': made by a newer build. */
+  readonly kind: 'not-ours' | 'newer';
+
+  constructor({ kind, message }: { kind: BackupError['kind']; message: string }) {
+    super(message);
+    this.name = 'BackupError';
+    this.kind = kind;
+  }
+}
+
+/** Throws a {@link BackupError}. A single bad row is no reason to. */
 export function parseBackup(text: string): ParsedBackup {
-  const { schemaVersion, exportedAt, data } = fileSchema.parse(JSON.parse(text));
+  const file = fileSchema.safeParse(parsedJson(text));
+  if (!file.success) throw new BackupError({ kind: 'not-ours', message: 'The file is no export of this app, or it is damaged.' });
+  const { schemaVersion, exportedAt, data } = file.data;
   if (schemaVersion > BACKUP_VERSION) {
-    throw new Error(`The backup has version ${schemaVersion}. This build reads up to version ${BACKUP_VERSION}.`);
+    throw new BackupError({ kind: 'newer', message: `The backup has version ${schemaVersion}. This build reads up to version ${BACKUP_VERSION}.` });
   }
   const { unreadable = [], ...rows } = data;
   return {
@@ -106,6 +120,15 @@ export function parseBackup(text: string): ParsedBackup {
     tables: new Map(Object.entries(rows).map(([table, values]) => [table, values.map((value, index) => textOf(value, index))] as const)),
     unreadable: unreadable.map((value, index) => asideSchema.safeParse(value).data ?? unnamed(value, index)),
   };
+}
+
+/** null when it is no JSON, which is no file of this app either. */
+function parsedJson(text: string): JsonValue {
+  try {
+    return jsonValueSchema.parse(JSON.parse(text));
+  } catch {
+    return null;
+  }
 }
 
 function unnamed(value: JsonValue, index: number): QuarantinedRow {

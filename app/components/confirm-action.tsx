@@ -35,6 +35,8 @@ type ConfirmActionProps = ConfirmOpener & {
   title: string;
   /** Description shown in the confirmation dialog */
   description: string;
+  /** What the reader can still choose. It stands between the description and the buttons. */
+  children?: React.ReactNode;
   /** Hidden form fields to submit */
   formData?: Record<string, string | number>;
   /** Text for the confirm button (defaults to "Continue") */
@@ -65,6 +67,7 @@ export function ConfirmAction({
   control,
   title,
   description,
+  children,
   formData = EMPTY_FORM_DATA,
   confirmText = 'Continue',
   confirmPendingText,
@@ -116,6 +119,7 @@ export function ConfirmAction({
           <AlertDialogTitle>{title}</AlertDialogTitle>
           <AlertDialogDescription>{description}</AlertDialogDescription>
         </AlertDialogHeader>
+        {children}
         {fetcher.data?.error && (
           <div className="text-sm text-destructive bg-destructive/10 p-3 rounded-lg">
             {fetcher.data.error}

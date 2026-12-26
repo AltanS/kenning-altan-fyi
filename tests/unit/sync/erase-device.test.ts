@@ -1,10 +1,10 @@
-/** Erase is the only thing that deletes the reader's data, and it either deletes all of it or nothing. */
+/** Erase is the only thing that deletes the databases of the reader, and it either deletes all of them or nothing. */
 import 'fake-indexeddb/auto';
 import { beforeEach, describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 
-import { readDeviceAccount, replaceSignedInHint } from '#app/lib/auth/signed-in-hint';
+import { replaceSignedInHint } from '#app/lib/auth/signed-in-hint';
 import { putLocalList } from '#app/lib/local-store/tinybase';
 import { STORAGE_KEYS } from '#app/lib/shell/contract';
 import { appStore } from '#app/lib/store/app-store';
@@ -12,13 +12,11 @@ import { noteOwner, readDatabases } from '#app/lib/store/databases';
 import { createDeviceStore } from '#app/lib/store/dexie-store';
 import { StoreError } from '#app/lib/store/store-error';
 import { eraseDevice } from '#app/lib/sync/client/erase-device';
-import { keepDataWithoutAccount } from '#app/lib/sync/client/keep-data-without-account';
 import { getSyncSession, setSyncSession } from '#app/lib/sync/sync-session';
-import { answer, countingFold, list } from '../store/fixtures';
+import { countingFold, list } from '../store/fixtures';
 import { inOldTab, opened } from '../store/old-build';
 import { installLocalStorage } from './browser';
 import { FakeServer } from './fake-server';
-import { newDevice } from './phone';
 
 const ME = 4;
 let values: Map<string, string>;
@@ -81,22 +79,6 @@ describe('an Erase that another tab blocks', () => {
     await assert.rejects(eraseDevice({ wipe: blocked }));
     assert.equal(values.get(STORAGE_KEYS.erasedAt), '123', 'the time of an earlier Erase still counts');
     assert.equal(server.cookieUser, ME, 'and the reader stays signed in');
-  });
-});
-
-describe('after the account was deleted', () => {
-  it('the rows stay, belong to nobody, and go to the next account', async () => {
-    const { store } = newDevice();
-    await store.device.adopt(ME);
-    await store.rows.lists.put(list('a'));
-    await store.reviews.append(answer('e1'));
-    await keepDataWithoutAccount(store.device);
-    assert.equal(await store.device.owner(), null);
-    assert.equal(readDeviceAccount(), null);
-    assert.equal(getSyncSession(), null);
-    assert.equal((await store.rows.lists.list()).length, 1);
-    await store.device.adopt(9);
-    assert.equal(await store.device.unsentCount(), 2);
   });
 });
 

@@ -233,13 +233,19 @@ function memoryDevice(memory: Memory): Device {
   const owner = () => parseOwner(kv.get('ownerUserId'));
   return {
     owner: () => read(memory, owner),
-    adopt: (userId) => write(memory, () => void kv.set('ownerUserId', adoptedOwner({ current: owner(), userId }))),
+    adopt: (userId) =>
+      write(memory, () => {
+        if (kv.has('leftOver')) throw new StoreError({ kind: 'other-owner', message: 'The words here are left over. No account takes them over unasked.' });
+        kv.set('ownerUserId', adoptedOwner({ current: owner(), userId }));
+      }),
     // Nothing here ever sends a row, so every row and event is unsent already.
     detach: () =>
       write(memory, () => {
         for (const name of ROW_COLLECTIONS) detachTable(tables, name);
         for (const key of ['ownerUserId', 'syncCursor', 'syncPause'] as const) kv.delete(key);
+        kv.set('leftOver', { leftBy: [] });
       }),
+    isLeftOver: () => read(memory, () => kv.has('leftOver')),
     unsentCount: () => read(memory, () => Object.values(tables).reduce((sum, table) => sum + table.size, events.size)),
     refusedCount: () => read(memory, () => ({ tooLong: 0, unreadable: 0 })),
     otherAccounts: () => read(memory, () => ({ count: 0, unsent: 0 })),

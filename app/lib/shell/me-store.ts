@@ -17,6 +17,8 @@
  * network comes back while the answer is unknown. A sign-out that clears the hint
  * is an answer by itself: nobody is signed in. Asking then would be wrong, since
  * the hint goes first and the cookie last. Signing in ends on a new document.
+ * It also asks again when the server has refused the session while the page was
+ * open: the account may be gone, and only this answer says so (`goneUserId`).
  *
  * A SIGN-OUT WITHOUT A NETWORK leaves the cookie behind. The server then still
  * names the reader, and this store says "nobody" until the cookie is gone.
@@ -36,7 +38,7 @@ import { owesSignOut } from '#app/lib/sync/client/owed-sign-out';
 import { serverOffsetOf } from '#app/lib/tutor/schedule/clock';
 import { API_PATHS, type MeAnswer } from './contract';
 
-type Reader = { status: 'unknown' } | { status: 'known'; user: MeAnswer['user'] };
+type Reader = { status: 'unknown' } | ({ status: 'known' } & Pick<MeAnswer, 'user' | 'goneUserId'>);
 
 interface ServerClock {
   /** The server's time minus the device's. `null` until a server has answered. */
@@ -52,6 +54,7 @@ const meAnswerSchema: z.ZodType<MeAnswer> = z.object({
   user: z
     .object({ id: z.number().int().positive(), email: z.string(), name: z.string().nullable(), isAdmin: z.boolean() })
     .nullable(),
+  goneUserId: z.number().int().positive().optional(),
   build: z.string(),
 });
 
@@ -64,6 +67,8 @@ export interface MePorts {
   onOnline: (listener: () => void) => () => void;
   /** Calls back when the hint was cleared, which only a sign-out does. Returns a stop function. */
   onSignedOut: (listener: () => void) => () => void;
+  /** Calls back when the server has refused the session of this page. Returns a stop function. */
+  onRefused: (listener: () => void) => () => void;
   /** Whether the reader has signed out while the server could not be told. */
   owesSignOut: () => boolean;
   /** Gets each answer that is surely from our own server, for the clock that stamps the edits. */
@@ -79,7 +84,9 @@ async function readReader(response: Response): Promise<Reader> {
   if (!response.ok) return { status: 'unknown' };
   try {
     const answer = meAnswerSchema.safeParse(await response.json());
-    return answer.success ? { status: 'known', user: answer.data.user } : { status: 'unknown' };
+    if (!answer.success) return { status: 'unknown' };
+    const { user, goneUserId } = answer.data;
+    return { status: 'known', user, ...(goneUserId !== undefined && { goneUserId }) };
   } catch {
     // Not JSON, for example the page of a proxy. It says nothing about the reader.
     return { status: 'unknown' };
@@ -97,14 +104,14 @@ async function askServer({ fetchMe, now, owesSignOut: isLeaving, learnTime }: Se
     if (reader.status === 'unknown') return { ...reader, serverOffsetMs };
     // Only an answer of our own server may set the clock that stamps every edit.
     learnTime(response);
-    return { status: 'known', user: isLeaving() ? null : reader.user, serverOffsetMs };
+    return { ...reader, user: isLeaving() ? null : reader.user, serverOffsetMs };
   } catch {
     // No network, so no answer and no time.
     return NOTHING_KNOWN;
   }
 }
 
-export function createMeStore({ onOnline, onSignedOut, ...server }: MePorts): MeStore {
+export function createMeStore({ onOnline, onSignedOut, onRefused, ...server }: MePorts): MeStore {
   let state: MeState = NOTHING_KNOWN;
   let hasStarted = false;
   /** Rises with every question and every sign-out, so a slow old answer cannot replace what came after it. */
@@ -134,7 +141,7 @@ export function createMeStore({ onOnline, onSignedOut, ...server }: MePorts): Me
     settle({ status: 'known', user: null, serverOffsetMs: state.serverOffsetMs });
   }
 
-  /** The two listeners live as long as the page, like the answer itself. */
+  /** The listeners live as long as the page, like the answer itself. */
   function start(): void {
     if (hasStarted) return;
     hasStarted = true;
@@ -142,6 +149,7 @@ export function createMeStore({ onOnline, onSignedOut, ...server }: MePorts): Me
       if (state.status === 'unknown') void ask();
     });
     onSignedOut(forget);
+    onRefused(() => void ask());
     void ask();
   }
 
@@ -168,12 +176,27 @@ function watchSignOut(listener: () => void): () => void {
   });
 }
 
+function isRefused(): boolean {
+  return readSignedInHint()?.pause?.reason === 'expired';
+}
+
+/** Once for each refusal. The hint can change again while it says so. */
+function watchRefusal(listener: () => void): () => void {
+  let wasRefused = isRefused();
+  return subscribeSignedInHint(() => {
+    const hasBeen = wasRefused;
+    wasRefused = isRefused();
+    if (wasRefused && !hasBeen) listener();
+  });
+}
+
 /** The one store of the page. */
 export const meStore: MeStore = createMeStore({
   fetchMe: () => fetch(API_PATHS.me, { headers: { Accept: 'application/json' }, cache: 'no-store' }),
   now: Date.now,
   onOnline: watchConnection,
   onSignedOut: watchSignOut,
+  onRefused: watchRefusal,
   owesSignOut,
   learnTime: (answer) => deviceClock.learnFrom(answer),
 });

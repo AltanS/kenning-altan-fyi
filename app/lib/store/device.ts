@@ -4,10 +4,12 @@ import { SYNC_COLLECTIONS } from '#app/lib/sync/wire';
 import { countOthers, countUnsent } from './account-databases';
 import type { KenningDb } from './db';
 import { assertDeletable, deleteDatabase } from './delete-database';
+import { letGo } from './left-over';
 import { OLD_DATABASES } from './legacy-file';
-import { readOwner } from './owner';
+import { isLeftOver, readOwner } from './owner';
 import type { Device } from './ports';
-import { adoptedOwner, forNextAccount, isLive, REFUSED, ROW_COLLECTIONS, UNSENT } from './saved-row';
+import { adoptedOwner, REFUSED } from './saved-row';
+import { StoreError } from './store-error';
 
 export interface DexieDeviceDeps {
   db: KenningDb;
@@ -20,11 +22,13 @@ export function dexieDevice({ db, alsoErase }: DexieDeviceDeps): Device {
     owner: () => readOwner(db),
     adopt: async (userId) => {
       await db.transaction('rw', db.kv, async () => {
+        if (await isLeftOver(db)) throw new StoreError({ kind: 'other-owner', message: 'The words here are left over. No account takes them over unasked.' });
         const owner = adoptedOwner({ current: await readOwner(db), userId });
         await db.kv.put({ key: 'ownerUserId', value: owner });
       });
     },
-    detach: () => detach(db),
+    detach: () => letGo(db),
+    isLeftOver: async () => isLeftOver(db),
     unsentCount: async () => countUnsent(db),
     refusedCount: async () => {
       const refused = await Promise.all(
@@ -60,24 +64,4 @@ async function reopen(db: KenningDb): Promise<void> {
   } catch (cause) {
     reportError(cause, { scope: 'store-erase' });
   }
-}
-
-async function detach(db: KenningDb): Promise<void> {
-  const synced = SYNC_COLLECTIONS.map((name) => db.table(name));
-  await db.transaction('rw', [...synced, db.kv], async () => {
-    for (const name of ROW_COLLECTIONS) {
-      const table = db.synced(name);
-      const rows = await table.toArray();
-      // What the last account deleted is none of the next one's business: with an id made from content, the
-      // tombstone would delete a row of that account.
-      await table.bulkDelete(rows.filter((row) => !isLive(row)).map((row) => row.id));
-      await table.bulkPut(rows.filter((row) => isLive(row)).map((row) => forNextAccount(row)));
-    }
-    await db.reviews.toCollection().modify((event) => {
-      event.dirty = UNSENT;
-      delete event.refused;
-    });
-    // The cursor and the pause belong to the account that is gone. The other sync values name their user.
-    await db.kv.bulkDelete(['ownerUserId', 'syncCursor', 'syncPause']);
-  });
 }

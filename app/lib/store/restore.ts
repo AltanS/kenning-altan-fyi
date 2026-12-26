@@ -21,6 +21,7 @@ import type { OldText } from './legacy-file';
 import { addEvents } from './merge-rows';
 import { tablesOf } from './migrate-legacy';
 import { isNewer, type RowCollection } from './ports';
+import { countForReader, wordOf, wordsOf, type ReaderCounts, type RowOf } from './reader-counts';
 import { eventSchema, isReadableRow } from './row-schemas';
 import { isSameValue } from './same-value';
 import {
@@ -49,10 +50,14 @@ export interface FileRows {
 }
 
 export interface ImportResult {
-  /** Rows that were not here, or that are newer in the file. */
-  added: number;
+  /** What was not here, or is newer in the file. */
+  added: ReaderCounts;
+  /** What was here already. A word counts once, so one that came in with another row is not in here. */
+  here: ReaderCounts;
   /** Rows that read differently here, and that somebody changed after the file was made. They stayed. */
   newerHere: number;
+  /** Lookups beyond the limit of the history (history-limit.ts). */
+  tooOld: number;
   /** Rows that this build cannot read. They are set aside and in the next export. */
   unreadable: number;
 }
@@ -156,7 +161,8 @@ export async function writeFileRows({ db, clock, fold, file }: WriteFileRows): P
   if (deviceId === undefined) throw new Error('The store has no device id.');
   const edit = editBy({ deviceId, clock });
 
-  let added = 0;
+  const taken: RowOf[] = [];
+  const stayed: RowOf[] = [];
   let newerHere = 0;
   for (const [collection, incoming] of file.rows) {
     const table = db.synced(collection);
@@ -164,16 +170,40 @@ export async function writeFileRows({ db, clock, fold, file }: WriteFileRows): P
     const mine = await table.bulkGet(newest.map((row) => row.id));
     const verdicts = newest.map((row, index) => judge({ row, current: mine[index], edit }));
     await table.bulkPut(verdicts.flatMap((verdict) => (verdict.kind === 'take' ? [verdict.row] : [])));
-    added += verdicts.filter(({ kind }) => kind === 'take').length;
+    for (const [index, row] of newest.entries()) (verdicts[index]?.kind === 'take' ? taken : stayed).push({ collection, row });
     newerHere += verdicts.filter(({ kind }) => kind === 'newer-here').length;
   }
   await pruneHistory(db.rows('history'), clock);
+  const kept = await withoutPruned(db, taken);
   // The log is insert-only, so an answer that is here already stays as it is.
-  added += (await addEvents({ db, clock, fold, events: file.reviews })).length;
+  const fresh = await addEvents({ db, clock, fold, events: file.reviews });
   await addTallies({ db, tallies: file.tallies });
   await fillLanguages({ db, clock, fold });
   await db.quarantine.bulkPut(file.unreadable);
-  return { added, newerHere, unreadable: file.unreadable.length };
+
+  const cameIn = wordsOf(kept);
+  const freshIds = new Set(fresh.map((event) => event.id));
+  return {
+    added: countForReader({ rows: kept, events: fresh }),
+    here: countForReader({
+      rows: stayed.filter(({ row }) => {
+        const word = wordOf(row);
+        return word === null || !cameIn.has(word);
+      }),
+      events: file.reviews.filter((event) => !freshIds.has(event.id)),
+    }),
+    newerHere,
+    tooOld: taken.length - kept.length,
+    unreadable: file.unreadable.length,
+  };
+}
+
+/** What is still there after the limit of the history was applied. */
+async function withoutPruned(db: KenningDb, taken: readonly RowOf[]): Promise<RowOf[]> {
+  const ids = taken.filter(({ collection }) => collection === 'history').map(({ row }) => row.id);
+  const saved = await db.synced('history').bulkGet(ids);
+  const pruned = new Set(ids.filter((_id, index) => saved[index] === undefined));
+  return taken.filter(({ collection, row }) => collection !== 'history' || !pruned.has(row.id));
 }
 
 /** A file that somebody put together by hand can name a row twice. */

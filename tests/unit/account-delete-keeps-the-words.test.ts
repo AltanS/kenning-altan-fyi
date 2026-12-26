@@ -1,6 +1,7 @@
 /**
- * Deleting the account on `/account`: the words stay on this device and belong to nobody, but only when the
- * server really deleted the account. Every other end leaves the device as it is.
+ * Deleting the account on `/account`: the words stay on this device and belong to nobody, or they go too when
+ * the reader has chosen that. Both only when the server really deleted the account. Every other end leaves the
+ * device as it is.
  *
  * Both halves of the route run here, one behind the other as in the app, so a change of the answer on the
  * server side cannot slip past the client side. Only the account services and the network are stand-ins.
@@ -8,6 +9,9 @@
 import 'fake-indexeddb/auto';
 import { beforeEach, describe, it, mock } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 
 import { list } from './store/fixtures';
 import { installLocalStorage } from './sync/browser';
@@ -32,9 +36,15 @@ mock.module('#app/utils/toast.server', {
 const reported: unknown[] = [];
 mock.module('#app/lib/report-error', { namedExports: { reportError: (cause: unknown) => void reported.push(cause) } });
 
-const { action, clientAction } = await import('#app/routes/account');
+const toasts: string[] = [];
+mock.module('#app/lib/shell/late-toast', {
+  namedExports: { withToast: (show: (toast: { error: (text: string) => void }) => void) => show({ error: (text) => void toasts.push(text) }) },
+});
+
+const { action, clientAction, WordsChoice } = await import('#app/routes/account');
 const { readDeviceAccount, replaceSignedInHint } = await import('#app/lib/auth/signed-in-hint');
-const { appDevice } = await import('#app/lib/store/app-device');
+const { emptyDatabaseOf } = await import('#app/lib/store/account-databases');
+const { appDevice, OPEN_DATABASE } = await import('#app/lib/store/app-device');
 const { getSyncSession, setSyncSession } = await import('#app/lib/sync/sync-session');
 
 const { store } = appDevice;
@@ -43,9 +53,12 @@ beforeEach(async () => {
   installLocalStorage();
   cookieUser = ME;
   reported.length = 0;
+  toasts.length = 0;
   replaceSignedInHint(ME);
   setSyncSession({ userId: ME });
-  if ((await store.device.owner()) === null) await store.device.adopt(ME);
+  // Each case starts on the database of the account, whatever the one before it left there.
+  await emptyDatabaseOf(OPEN_DATABASE);
+  await store.device.adopt(ME);
   await store.rows.lists.put(list('a'));
 });
 
@@ -65,6 +78,9 @@ async function post(fields: Fields, serverAction = answerOf) {
   // SAFETY: `clientAction` reads only these two from its args.
   return clientAction({ request, serverAction: () => serverAction(request) } as never);
 }
+
+/** What the dialog sends. */
+const deletion = (words: 'keep' | 'delete', deleteCurrent = PASSWORD) => ({ intent: 'delete', deleteCurrent, userId: String(ME), words });
 
 const lostNetwork = () => Promise.reject(new TypeError('Failed to fetch'));
 const brokenServer = () => Promise.reject(new Response(null, { status: 500 }));
@@ -90,44 +106,66 @@ async function assertStillTheReaders(): Promise<void> {
 
 describe('deleting the account', () => {
   it('keeps the words, and they belong to nobody from then on', async () => {
-    assert.equal(await redirectAfter({ intent: 'delete', deleteCurrent: PASSWORD }), '/');
-    assert.equal(await store.device.owner(), null);
+    assert.equal(await redirectAfter(deletion('keep')), '/');
+    assert.deepEqual([await store.device.owner(), await store.device.isLeftOver()], [null, true]);
     assert.equal(readDeviceAccount(), null);
     assert.equal(getSyncSession(), null);
     assert.equal((await store.rows.lists.list()).length, 1);
-    assert.deepEqual(reported, []);
+    assert.deepEqual([reported, toasts], [[], []]);
+  });
+
+  it('deletes them too when the reader has chosen that', async () => {
+    assert.equal(await redirectAfter(deletion('delete')), '/');
+    assert.deepEqual([await store.device.owner(), await store.device.isLeftOver()], [null, false]);
+    assert.deepEqual([readDeviceAccount(), getSyncSession()], [null, null]);
+    assert.deepEqual(await store.rows.lists.list(), []);
+    assert.deepEqual([reported, toasts], [[], []]);
+  });
+
+  it('asks about it in the dialog, and keeps them when the reader does nothing', () => {
+    const off = renderToStaticMarkup(createElement(WordsChoice, { isChecked: false, onChange: () => undefined }));
+    assert.match(off, /<label[^>]*>.*type="checkbox"/);
+    assert.doesNotMatch(off, /checked=""/);
+    // The dialog renders only in a browser. A wrong preset would delete words that nobody meant to delete.
+    const source = readFileSync(new URL('../../app/routes/account.tsx', import.meta.url), 'utf8');
+    assert.match(source, /\[alsoWords, setAlsoWords\] = useState\(false\)/);
   });
 
   it('changes nothing on this device after a wrong password, and passes the sentence on', async () => {
-    const answer = await post({ intent: 'delete', deleteCurrent: 'a guess' });
-    assert.ok(answer !== undefined && 'error' in answer);
-    assert.equal(answer.status, 'delete-wrong-password');
-    await assertStillTheReaders();
+    for (const words of ['keep', 'delete'] as const) {
+      const answer = await post(deletion(words, 'a guess'));
+      assert.ok(answer !== undefined && 'error' in answer);
+      assert.equal(answer.status, 'delete-wrong-password');
+      await assertStillTheReaders();
+    }
   });
 
   it('changes nothing when the session had ended, because then the account is still there', async () => {
     cookieUser = null;
-    assert.equal(await redirectAfter({ intent: 'delete', deleteCurrent: PASSWORD }), '/sign-in');
+    assert.equal(await redirectAfter(deletion('delete')), '/sign-in');
     await assertStillTheReaders();
   });
 
   it('changes nothing when the network is gone, and says so', async () => {
-    await assert.rejects(post({ intent: 'delete', deleteCurrent: PASSWORD }, lostNetwork), TypeError);
+    await assert.rejects(post(deletion('delete'), lostNetwork), TypeError);
     await assertStillTheReaders();
   });
 
   it('changes nothing when the server fails', async () => {
-    await assert.rejects(post({ intent: 'delete', deleteCurrent: PASSWORD }, brokenServer));
+    await assert.rejects(post(deletion('delete'), brokenServer));
     await assertStillTheReaders();
   });
 
-  it('still takes the reader on when this device cannot let go of the rows', async () => {
-    const detach = mock.method(store.device, 'detach', () => Promise.reject(new Error('the disk is broken')));
-    assert.equal(await redirectAfter({ intent: 'delete', deleteCurrent: PASSWORD }), '/');
-    detach.mock.restore();
-    assert.equal(reported.length, 1);
-    assert.deepEqual(readDeviceAccount(), { userId: ME }, 'and the device still knows whose rows these are');
-  });
+  for (const words of ['keep', 'delete'] as const) {
+    it(`still takes the reader on when this device cannot ${words} the rows`, async () => {
+      const owner = mock.method(store.device, 'owner', () => Promise.reject(new Error('the disk is broken')));
+      assert.equal(await redirectAfter(deletion(words)), '/');
+      owner.mock.restore();
+      assert.equal(reported.length, 1);
+      assert.deepEqual(readDeviceAccount(), { userId: ME }, 'and the device still knows whose rows these are');
+      assert.equal(toasts.length, words === 'delete' ? 1 : 0, 'a reader who wanted them gone has to hear that they are not');
+    });
+  }
 });
 
 describe('changing the password', () => {

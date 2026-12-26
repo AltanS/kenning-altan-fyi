@@ -432,7 +432,10 @@
     "signingOut": "Signing out.",
     "deletingAccount": "Deleting your account.",
     "deleteConfirmTitle": "Delete your account?",
-    "deleteConfirmBody": "The copy of your words, lists and history on our server goes with it. What is on this device stays. This cannot be undone.",
+    "deleteConfirmBody": "The copy of your words, lists and history on our server goes with it. This cannot be undone.",
+    "deleteWordsToo": "Also delete my words on this device",
+    "deleteWordsHint": "If not, they stay here without an account. Everybody who uses this device can read them.",
+    "deleteWordsFailed": "Your account is deleted, but your words are still on this device. Delete them in Settings.",
     "deleteConfirmAction": "Delete my account.",
     "changePasswordSubmit": "Change password",
     "exportTitle": "Export data",
@@ -443,7 +446,7 @@
     "signOutBody": "Your words stay on this device, and new ones are added to them. If other people use this device, erase everything in Settings.",
     "signOutAction": "Sign out",
     "deleteTitle": "Delete account",
-    "deleteBody": "This removes the account and the copy on our server. Your words stay on this device. Enter your password to confirm.",
+    "deleteBody": "This removes the account and the copy on our server. Your words stay on this device, unless you delete them too. Enter your password to confirm.",
     "deleteSubmit": "Delete account",
     "passwordStrength": {
       "weak": "Weak",
@@ -819,5 +822,26 @@
     "failedAgain": "It did not work this time either.",
     "tryAgain": "Try again",
     "save": "Save as a file"
+  },
+  "leftOver": {
+    "ask_one": "{{count}} word on this device is not in an account. Add it to this account?",
+    "ask_other": "{{count}} words on this device are not in an account. Add them to this account?",
+    "askOther": "Some entries on this device are not in an account. Add them to this account?",
+    "add_one": "Add it",
+    "add_other": "Add them",
+    "leave_one": "Leave it",
+    "leave_other": "Leave them",
+    "here_one": "{{count}} word on this device is not in an account.",
+    "here_other": "{{count}} words on this device are not in an account.",
+    "hereOther": "Some entries on this device are not in an account.",
+    "addHere_one": "Add it to this account",
+    "addHere_other": "Add them to this account",
+    "show_one": "Show it",
+    "show_other": "Show them",
+    "remove_one": "Delete it",
+    "remove_other": "Delete them",
+    "removeTitle": "Delete what is in no account?",
+    "removeBody": "Words, notes and practice that are in no account are removed from this browser. There is no copy on our server. You cannot undo it.",
+    "failed": "That did not work. Everything is still here."
   }
 }
