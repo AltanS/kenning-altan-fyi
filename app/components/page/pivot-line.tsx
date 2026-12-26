@@ -2,15 +2,8 @@ import { TriangleAlert } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import type { Lang } from '#app/lib/lang';
+import { ADDRESS } from '#app/lib/page/register';
 import type { SentenceAnswer } from '#app/lib/page/translate-run';
-
-/** The two ways to speak to one person. English has only "you", so the English step loses the difference. */
-const ADDRESS = {
-  de: { informal: 'du', formal: 'Sie' },
-  tr: { informal: 'sen', formal: 'siz' },
-  es: { informal: 'tú', formal: 'usted' },
-  en: null,
-} satisfies Record<Lang, { informal: string; formal: string } | null>;
 
 function Caution({ children }: { children: string }) {
   return (

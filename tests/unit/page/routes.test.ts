@@ -142,6 +142,7 @@ describe('a lookup with a marker as its text', () => {
       from: 'en',
       to: 'tr',
       kind: 'sentence',
+      written: null,
       needsEngine: true,
     } as const;
     run.submit(sentence, { state: 'ready' });

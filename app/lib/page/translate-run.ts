@@ -14,11 +14,19 @@ import type {
   Translator,
 } from '#app/lib/ai/contracts';
 import { EngineError } from '#app/lib/ai/translate/engine-error';
-import type { LookUpWord, WordAnswer } from '#app/lib/dictionary/contracts';
+import type { LookUpWord, PhraseText, WordAnswer } from '#app/lib/dictionary/contracts';
 import type { Lexicon } from '#app/lib/dictionary/lexicon';
+import { wantsTap, type GetOutcome } from '#app/lib/page/get-pair';
 import { learnerWord, listMeanings, type LearnerWord } from '#app/lib/page/learner-word';
 import { studiedSide } from '#app/lib/page/pair';
-import { improveSentence, learnWord, recordSentence, recordWordEntry, takesLookups } from '#app/lib/page/record';
+import {
+  improveSentence,
+  learnWord,
+  recordSentence,
+  recordWordEntry,
+  takesLookups,
+  type GivenSentence,
+} from '#app/lib/page/record';
 import { addressesPerson } from '#app/lib/page/register';
 import { MAX_CHARS, startsDownload, type PageRequest } from '#app/lib/page/request';
 import type { EntryRow, Store } from '#app/lib/store/ports';
@@ -34,6 +42,8 @@ export interface SentenceAnswer {
   isWeak: boolean;
   isRegisterUnknown: boolean;
   engine: TranslationEngineId | null;
+  /** The texts of the phrasebook, the informal one first. null when an engine answered. */
+  written: readonly PhraseText[] | null;
 }
 
 /** The button beside an answer that leads to a better one. */
@@ -42,7 +52,7 @@ export interface BetterAnswer {
   /** 0 to 1 from the tap until the better answer stands there, else null. */
   progress: number | null;
   /** What the last tap came to. */
-  outcome: 'tap-again' | 'failed' | 'offline' | null;
+  outcome: GetOutcome | null;
 }
 
 export type RunState =
@@ -88,7 +98,14 @@ const IDLE: RunState = { step: 'idle' };
 function fromEntry(entry: EntryRow, text: string): SentenceAnswer {
   const pivot = entry.pivot ?? null;
   const engine = entry.answeredBy === 'list' || entry.answeredBy === 'device' ? null : (entry.answeredBy ?? null);
-  return { text, pivot, isWeak: false, isRegisterUnknown: pivot !== null && addressesPerson(pivot), engine };
+  return {
+    text,
+    pivot,
+    isWeak: false,
+    isRegisterUnknown: pivot !== null && addressesPerson(pivot),
+    engine,
+    written: null,
+  };
 }
 
 function fromResult(result: TranslationResult): SentenceAnswer {
@@ -98,6 +115,7 @@ function fromResult(result: TranslationResult): SentenceAnswer {
     isWeak: result.weak,
     isRegisterUnknown: result.registerUnknown,
     engine: result.engine,
+    written: null,
   };
 }
 
@@ -166,7 +184,22 @@ export function createTranslateRun(deps: RunDeps): TranslateRun {
     showIf(signal, { step: 'sentence', request, answer: fromResult(result), entryId: entry.id, better });
   }
 
+  /** A sentence of the phrasebook. No engine is asked, and an older answer of an engine gives way to it. */
+  async function answerWritten(
+    request: PageRequest,
+    signal: AbortSignal,
+    { written, known }: { written: readonly PhraseText[]; known: EntryRow | null },
+  ): Promise<void> {
+    const text = written[0]?.text ?? '';
+    const given: GivenSentence = { text, engine: 'list', pivot: null };
+    const entry = known ?? (await recordSentence(store, request, given, now()));
+    if (entry.translation !== text) await improveSentence(store, entry.id, given);
+    const answer = { text, pivot: null, isWeak: false, isRegisterUnknown: false, engine: null, written };
+    showIf(signal, { step: 'sentence', request, answer, entryId: entry.id, better: null });
+  }
+
   function answerIt(request: PageRequest, signal: AbortSignal): Promise<void> {
+    if (request.written !== null) return answerWritten(request, signal, { written: request.written, known: null });
     return request.kind === 'word' ? answerWord(request, signal, null) : answerSentence(request, signal);
   }
 
@@ -311,7 +344,7 @@ export function createTranslateRun(deps: RunDeps): TranslateRun {
         await finish();
       } catch (cause) {
         if (signal.aborted) return;
-        const isTapMissing = cause instanceof EngineError && cause.reason === 'needs-tap';
+        const isTapMissing = wantsTap(cause);
         if (!isTapMissing) reportError(cause, { operation: 'better-translation' });
         showBetter(null, isTapMissing ? 'tap-again' : 'failed');
       }
@@ -329,6 +362,10 @@ export function createTranslateRun(deps: RunDeps): TranslateRun {
     carry(request, signal, async () => {
       const known = await storedEntry(request);
       if (signal.aborted) return;
+      if (request.written !== null) {
+        await answerWritten(request, signal, { written: request.written, known });
+        return;
+      }
       if (known !== null && request.kind === 'word') {
         await answerWord(request, signal, known);
         return;

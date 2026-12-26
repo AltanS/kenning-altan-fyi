@@ -2,9 +2,8 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
 import { noteDay, parseNoteBody, titleLang } from '../../../app/components/notebook/notes-model.ts';
-import { matchesQuery, practiceStatus, selectWords, type SavedWord } from '../../../app/components/notebook/saved-model.ts';
-import { wordKey, type Card } from '../../../app/lib/tutor/types.ts';
-import type { LearnerItem } from '../../../app/lib/store/ports.ts';
+import { matchesQuery, practisedAs, selectWords, type SavedWord } from '../../../app/components/notebook/saved-model.ts';
+import { learnerItemId } from '../../../app/lib/store/ports.ts';
 
 const word = (lemma: string, at: number, from: SavedWord['from'] = 'tr'): SavedWord => ({
   key: lemma,
@@ -22,27 +21,16 @@ describe('saved words', () => {
     assert.ok(matchesQuery(word('ılık', 1), 'ILIK'));
   });
 
+  it('knows its row in practice, and none while its language is not known', () => {
+    assert.equal(practisedAs(word('su', 1)), learnerItemId({ lang: 'tr', lemma: 'su', glossLang: 'en' }));
+    assert.equal(practisedAs(word('su', 1, null)), null);
+  });
+
   it('sorts newest first or by the alphabet', () => {
     const words = [word('b', 1), word('a', 0), word('c', 2)];
     const shown = (order: 'newest' | 'az') => selectWords({ words, filter: { kind: 'all' }, query: '', order }).map((w) => w.lemma);
     assert.deepEqual(shown('newest'), ['c', 'b', 'a']);
     assert.deepEqual(shown('az'), ['a', 'b', 'c']);
-  });
-
-  it('says when a word comes back', () => {
-    const item: LearnerItem = {
-      id: '1', lang: 'tr', lemma: 'su', glossLang: 'en', gloss: 'water', glossSource: 'list', conceptId: null, source: 'starred',
-      entryId: null, context: null, contextGloss: null, contextForm: null, addedAt: 0, lookups: 1, lastLookupAt: 0,
-    };
-    const card: Card = { itemKey: '', kind: 'word', status: 'active', firstDay: 1, lastDay: 1, dueDay: 1, stability: 1, difficulty: 1, reps: 1, lapses: 0, lastRating: 'good' };
-    const key = wordKey({ lang: 'tr', lemma: 'su', glossLang: 'en', direction: 'r' });
-    const status = (dueDay: number | null) =>
-      practiceStatus({ word: word('su', 1), items: [item], cards: new Map(dueDay === null ? [] : [[key, { ...card, dueDay }]]), today: 10 });
-    assert.deepEqual(status(null), { kind: 'waiting' });
-    assert.deepEqual(status(8), { kind: 'today' });
-    assert.deepEqual(status(11), { kind: 'tomorrow' });
-    assert.deepEqual(status(14), { kind: 'days', days: 4 });
-    assert.deepEqual(practiceStatus({ word: word('su', 1), items: [], cards: new Map(), today: 10 }), { kind: 'none' });
   });
 });
 

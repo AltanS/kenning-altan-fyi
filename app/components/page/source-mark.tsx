@@ -19,7 +19,8 @@ const MARKS = {
   model: { icon: Cpu, name: 'word:sourceAi', className: 'border-brand-ink font-semibold' },
 } satisfies Record<Source, Mark>;
 
-export function SourceMark({ source }: { source: Source }) {
+/** `isPhrase`: the phrasebook is a part of the list and has its mark, under its own name. */
+export function SourceMark({ source, isPhrase = false }: { source: Source; isPhrase?: boolean }) {
   const { t } = useTranslation('word');
   const { icon: Icon, name, className } = MARKS[source];
   return (
@@ -30,7 +31,7 @@ export function SourceMark({ source }: { source: Source }) {
       )}
     >
       <Icon className="size-3.25" aria-hidden="true" />
-      {t(name)}
+      {t(isPhrase ? 'word:sourcePhrasebook' : name)}
     </span>
   );
 }

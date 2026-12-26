@@ -1,10 +1,13 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { createLexicon } from '#app/lib/dictionary/lexicon';
+import { createLexicon, type Lexicon } from '#app/lib/dictionary/lexicon';
+import type { Lang } from '#app/lib/lang';
 import { byDay, dayName, dayText, newestDays, otherDays } from '#app/lib/page/days';
 import { directionOf, firstPair, studiedSide, swapped, withFrom, withTo } from '#app/lib/page/pair';
+import { readPatiently } from '#app/lib/page/read-patiently';
 import { readRequest, startsDownload } from '#app/lib/page/request';
+import type { DetectText } from '#app/lib/page/services';
 import { addressesPerson } from '#app/lib/page/register';
 import { megabytes, percent } from '#app/lib/page/sizes';
 import { slotLabel } from '#app/lib/page/slot-label';
@@ -13,9 +16,17 @@ import { rulesInLine } from '#app/lib/page/rules-in-line';
 import { isSingleWord, lineTokens, nextWord } from '#app/lib/page/tokens';
 import { waitWords } from '#app/lib/page/wait-words';
 import { metaTitle } from '#app/i18n/meta-title';
-import { COURSE_UNITS, fakeDetect, LEXICON } from './fixtures';
+import { COURSE_UNITS, fakeDetect, LEXICON, PHRASEBOOK } from './fixtures';
 
 const lexicon = createLexicon(LEXICON);
+
+function arrivesAfter(ms: number): Promise<Lexicon> {
+  return new Promise((resolve) => setTimeout(() => resolve(createLexicon(PHRASEBOOK)), ms));
+}
+
+function says(lang: Lang): DetectText {
+  return () => ({ lang, sure: true });
+}
 
 describe('the words of a line', () => {
   it('keeps the marks around a word out of the word', () => {
@@ -65,6 +76,7 @@ describe('what the word list knows of a sentence', () => {
       from: 'de',
       to: 'tr',
       kind: 'sentence',
+      written: null,
       needsEngine: true,
     });
     assert.deepEqual(
@@ -134,6 +146,7 @@ describe('what the reader asked for', () => {
       from: 'de',
       to: 'tr',
       kind: 'word',
+      written: null,
       needsEngine: false,
     });
     assert.equal(read('Guten Morgen', 'de').kind, 'word');
@@ -147,8 +160,81 @@ describe('what the reader asked for', () => {
       from: 'de',
       to: 'tr',
       kind: 'word',
+      written: null,
       needsEngine: true,
     });
+  });
+
+  describe('when the sentence is in the phrasebook', () => {
+    const book = createLexicon(PHRASEBOOK);
+    const ask = (text: string, from: 'detect' | 'en' | 'de' | 'tr' = 'detect', to: 'tr' | 'es' | 'en' = 'tr') =>
+      readRequest({ text, pair: { from, to }, ui: 'en', lexicon: book, detect: fakeDetect });
+    const texts = (...asked: Parameters<typeof ask>) => ask(...asked).written?.map((line) => line.text) ?? null;
+
+    it('needs no engine, whatever the capitals and the marks, shown or only known', () => {
+      assert.equal(ask('could i have the bill please', 'en').needsEngine, false);
+      assert.deepEqual(texts('could i have the bill please', 'en'), ['Hesabı alabilir miyim?']);
+      assert.deepEqual(texts('The bill, please', 'en'), ['Hesabı alabilir miyim?']);
+      assert.deepEqual(texts('Koennte ich bitte die Rechnung haben?', 'de'), ['Hesabı alabilir miyim?']);
+    });
+
+    it('finds a sentence without its accents, umlauts and Turkish letters, and in capitals', () => {
+      assert.deepEqual(texts('hesabi alabilir miyim', 'tr', 'en'), ['Could I have the bill, please?']);
+      assert.deepEqual(texts('HESABI ALABILIR MIYIM', 'tr', 'en'), ['Could I have the bill, please?']);
+      assert.deepEqual(texts('Konnte ich bitte die Rechnung haben', 'de'), ['Hesabı alabilir miyim?']);
+      assert.deepEqual(texts('gec kalacağim', 'tr', 'en'), ["I'm going to be late."]);
+    });
+
+    it('does not take another mark for a missing one: "llegó" is not "llego"', () => {
+      const from = (text: string) =>
+        readRequest({ text, pair: { from: 'es', to: 'tr' }, ui: 'en', lexicon: book, detect: fakeDetect }).written;
+      assert.notEqual(from('Llego tarde'), null);
+      assert.equal(from('Llegó tarde'), null);
+    });
+
+    it('leaves a text to the word list when that has it too, because its card has more', () => {
+      const { kind, written, needsEngine } = ask('Guten Morgen!', 'de');
+      assert.deepEqual({ kind, written, needsEngine }, { kind: 'word', written: null, needsEngine: false });
+    });
+
+    it('is a sentence, also when it is one word', () => {
+      assert.equal(ask('Nein', 'de').kind, 'sentence');
+    });
+
+    it('puts the informal text first', () => {
+      assert.deepEqual(ask('How are you?', 'en').written, [
+        { text: 'Nasılsın?', register: 'informal' },
+        { text: 'Nasılsınız?', register: 'formal' },
+      ]);
+    });
+
+    it('matches the whole text in the source language and nothing else', () => {
+      assert.equal(texts('Could I have the bill, please? How are you?', 'en'), null);
+      assert.equal(texts('Could I have the bill', 'en'), null);
+      assert.equal(texts('How are you?', 'de'), null);
+      assert.equal(ask('?').written, null);
+    });
+
+    it('names the language itself when only one has the phrase, and lets the detector choose between two', () => {
+      const source = (text: string, detect: DetectText) =>
+        readRequest({ text, pair: { from: 'detect', to: 'tr' }, ui: 'en', lexicon: book, detect }).from;
+      assert.equal(source('How are you?', says('de')), 'en');
+      assert.equal(source('No', says('es')), 'es');
+      assert.equal(source('No', says('de')), 'en');
+      assert.equal(source('Where is the stop?', says('de')), 'de');
+      assert.equal(source('gec kalacagim', says('de')), 'tr');
+    });
+  });
+
+  it('waits a moment for a word list that is on its way, and not for long', async (test) => {
+    test.mock.timers.enable({ apis: ['setTimeout'] });
+    const asked = { text: 'How are you?', pair: { from: 'en', to: 'tr' }, ui: 'en', detect: fakeDetect } as const;
+    const inTime = readPatiently({ ...asked, readLexicon: () => arrivesAfter(1000) });
+    const tooLate = readPatiently({ ...asked, readLexicon: () => new Promise(() => undefined) });
+    // The clock moves on before the first wait, so that a broken version fails and does not hang.
+    test.mock.timers.tick(2000);
+    assert.equal((await inTime).needsEngine, false);
+    assert.equal((await tooLate).needsEngine, true);
   });
 
   it('starts a download only for what needs the engine', () => {

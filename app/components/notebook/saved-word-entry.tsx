@@ -6,14 +6,16 @@ import { ItemActionsMenu } from '#app/components/item-actions-menu';
 import { Link } from '#app/components/link';
 import { Button } from '#app/components/ui/button';
 import { writeFragment } from '#app/lib/shell/contract';
+import type { PracticeState } from '#app/lib/page/practice-mark';
 import type { ListRow } from '#app/lib/store/ports';
 import { cn } from '#app/lib/utils';
 import { NoteForm } from './note-form';
-import { noteItem, notesOf, type PracticeStatus, type SavedWord } from './saved-model';
+import { noteItem, notesOf, type SavedWord } from './saved-model';
 
 export interface SavedWordEntryProps {
   word: SavedWord;
-  status: PracticeStatus;
+  /** null while the plan is made. */
+  status: PracticeState | null;
   lists: readonly ListRow[];
   /** The list being looked at, when the page is filtered to one. */
   listId: string | null;
@@ -26,13 +28,14 @@ export interface SavedWordEntryProps {
   onNote: (item: SavedWord['items'][number], note: string) => void;
 }
 
-function StatusText({ status }: { status: PracticeStatus }) {
+/** The same states as under a word on the page, in fewer words. */
+function StatusText({ status }: { status: PracticeState | null }) {
   const { t } = useTranslation('notebook');
-  if (status.kind === 'days') return <>{t('inPractice', { days: status.days })}</>;
-  if (status.kind === 'tomorrow') return <>{t('tomorrow')}</>;
-  if (status.kind === 'today') return <>{t('dueToday')}</>;
-  if (status.kind === 'waiting') return <>{t('waiting')}</>;
-  return <>{t('notPractised')}</>;
+  if (status === null) return null;
+  if (status.state === 'out') return <>{t('notPractised')}</>;
+  if (status.state === 'waiting') return <>{t('waiting')}</>;
+  if (status.inDays === 0) return <>{t('dueToday')}</>;
+  return <>{status.inDays === 1 ? t('tomorrow') : t('inPractice', { days: status.inDays })}</>;
 }
 
 /** One ruled row: the word, when it comes back, its meaning, the star and the menu. */

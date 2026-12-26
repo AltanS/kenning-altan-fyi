@@ -34,8 +34,8 @@ interface Found {
   word: LearnerWord | null;
 }
 
-/** Looks the word up when the note opens, and writes the one row that brings it back. */
-function useOpenedWord(props: WordNoteProps): Found | null {
+/** Looks the word up when the note opens and in each new round, and writes the one row that brings it back. */
+function useOpenedWord(props: WordNoteProps, round: number): Found | null {
   const { surface, isFirst, lang, into, sentence, sentenceGloss, entryId, goesIntoPractice } = props;
   const store = useStore();
   const { lookUp, lexicon } = usePageServices();
@@ -56,7 +56,7 @@ function useOpenedWord(props: WordNoteProps): Found | null {
     return () => {
       isOpen = false;
     };
-  }, [store, lookUp, lexicon, surface, isFirst, lang, into, sentence, sentenceGloss, entryId, goesIntoPractice]);
+  }, [store, lookUp, lexicon, surface, isFirst, lang, into, sentence, sentenceGloss, entryId, goesIntoPractice, round]);
 
   return found;
 }
@@ -65,7 +65,8 @@ function useOpenedWord(props: WordNoteProps): Found | null {
 export function WordNote(props: WordNoteProps) {
   const { id, surface, lang, sentence, sentenceGloss, entryId, onClose } = props;
   const { t } = useTranslation('word');
-  const found = useOpenedWord(props);
+  const [round, setRound] = useState(0);
+  const found = useOpenedWord(props, round);
   const list = found === null ? null : layerOf(found.answer, 'list');
   const head = list === null ? (found?.word?.lemma ?? surface) : headOf(list);
   return (
@@ -91,7 +92,7 @@ export function WordNote(props: WordNoteProps) {
         </IconButton>
       </div>
       {found === null && <p className="mt-2 text-sm text-muted-foreground">{t('lookingUp')}</p>}
-      {found !== null && <AnswerLayers answer={found.answer} />}
+      {found !== null && <AnswerLayers answer={found.answer} onArrived={() => setRound(round + 1)} />}
       {found?.word && <PracticeFoot word={found.word} />}
     </section>
   );

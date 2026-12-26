@@ -49,7 +49,7 @@ interface FoundWord {
 }
 
 /** Looking at an old entry again is reading, not a lookup, so it writes nothing. */
-function useFoundWord({ query, from, to }: Entry, studied: Lang): FoundWord | null {
+function useFoundWord({ query, from, to }: Entry, studied: Lang, round: number): FoundWord | null {
   const { lookUp, lexicon } = usePageServices();
   const [found, setFound] = useState<FoundWord | null>(null);
   useEffect(() => {
@@ -62,13 +62,14 @@ function useFoundWord({ query, from, to }: Entry, studied: Lang): FoundWord | nu
     return () => {
       isOpen = false;
     };
-  }, [lookUp, lexicon, query, from, to, studied]);
+  }, [lookUp, lexicon, query, from, to, studied, round]);
   return found;
 }
 
 function OpenWord({ entry, studied }: { entry: Entry; studied: Lang }) {
   const { t } = useTranslation('word');
-  const found = useFoundWord(entry, studied);
+  const [round, setRound] = useState(0);
+  const found = useFoundWord(entry, studied, round);
   const head = found === null ? null : layerOf(found.answer, 'list');
   return (
     <div className="mt-1 rounded-lg bg-muted p-4 dark:**:border-foreground/20" aria-busy={found === null}>
@@ -83,7 +84,7 @@ function OpenWord({ entry, studied }: { entry: Entry; studied: Lang }) {
         <ListenButton text={entry.query} lang={entry.from} />
       </div>
       {found === null && <p className="mt-2 text-sm text-muted-foreground">{t('lookingUp')}</p>}
-      {found !== null && <AnswerLayers answer={found.answer} />}
+      {found !== null && <AnswerLayers answer={found.answer} onArrived={() => setRound(round + 1)} />}
     </div>
   );
 }

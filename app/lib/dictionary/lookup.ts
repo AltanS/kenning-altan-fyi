@@ -15,9 +15,12 @@ type ListLayer = Extract<WordLayer, { source: 'list' }>;
 export interface LookUpSources {
   lexicon: () => Promise<Lexicon | null>;
   device: (query: WordQuery) => Promise<DeviceAnswer | null>;
-  guess: (query: WordQuery) => Promise<GuessAnswer | null>;
+  /** `isAlone`: nothing else knows the word, so the guess holds nothing back and gets more time. */
+  guess: (query: WordQuery, isAlone: boolean) => Promise<GuessAnswer | null>;
   /** The course unit that teaches a form slot. */
   unitOfSlot: (lang: Lang, slot: string) => Promise<string | null>;
+  /** The language of the app. A hint tells two meanings apart, so it must be in the one language every reader reads. */
+  hintLang: () => Lang;
 }
 
 /** "die Schlösser", "las casas": as it is said, so the article comes along where the language has one. */
@@ -36,17 +39,21 @@ export function glossOf(found: Pick<ListWord, 'concept'>, into: Lang): string {
   return [lemma, ...also].join(', ');
 }
 
-function senseOf({ concept }: ListWord, { lang, into }: WordQuery): ListSense {
+interface ShownQuery extends WordQuery {
+  hintLang: Lang;
+}
+
+function senseOf({ concept }: ListWord, { lang, into, hintLang }: ShownQuery): ListSense {
   return {
     conceptId: concept.id,
     gloss: glossOf({ concept }, into),
-    hint: concept.hint?.[into] ?? null,
+    hint: concept.hint?.[hintLang] ?? null,
     example: { target: concept.example[lang], gloss: concept.example[into] },
   };
 }
 
 /** One layer per word: "Essen" the noun and "essen" the verb are two, the two meanings of "Schloss" are one. */
-function listLayers(found: readonly ListWord[], query: WordQuery): ListLayer[] {
+function listLayers(found: readonly ListWord[], query: ShownQuery): ListLayer[] {
   const groups = groupBy(found, ({ headword, concept }) => `${concept.pos} ${headword}`);
   return [...groups.values()].flatMap((group) => {
     const [first] = group;
@@ -85,10 +92,10 @@ async function formMatches(
   );
 }
 
-export function createLookUpWord({ lexicon, device, guess, unitOfSlot }: LookUpSources): LookUpWord {
+export function createLookUpWord({ lexicon, device, guess, unitOfSlot, hintLang }: LookUpSources): LookUpWord {
   return async (query) => {
     const { surface, lang, into } = query;
-    const [list, ownFile, engine] = await Promise.all([lexicon(), device(query), guess(query)]);
+    const [list, ownFile] = await Promise.all([lexicon(), device(query)]);
     const words = list?.words(surface, lang) ?? [];
     const forms = list?.forms(surface, lang) ?? [];
     const inflected = forms.map((form): ListWord => ({
@@ -96,11 +103,12 @@ export function createLookUpWord({ lexicon, device, guess, unitOfSlot }: LookUpS
       word: form.word,
       headword: form.word.lemma,
     }));
-    const layers: WordLayer[] = listLayers([...words, ...inflected], query);
+    const layers: WordLayer[] = listLayers([...words, ...inflected], { ...query, hintLang: hintLang() });
     // The reader's file holds dictionary forms, so "okula" is asked again as "okul".
     const lemma = inflected[0]?.headword;
     const own = ownFile ?? (lemma === undefined ? null : await device({ ...query, surface: lemma }));
     if (own !== null) layers.push({ source: 'device', ...own });
+    const engine = await guess(query, layers.length === 0);
     if (engine !== null) layers.push({ source: 'guess', ...engine });
     return { surface, lang, into, layers, forms: await formMatches(forms, query, unitOfSlot) };
   };

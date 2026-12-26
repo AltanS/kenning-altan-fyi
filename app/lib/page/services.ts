@@ -45,20 +45,28 @@ export interface PageServiceParts extends Pick<
   lexiconPack: () => Promise<LexiconPack | null>;
   /** One entry of the reader's own dictionary file. */
   deviceEntry: (query: WordQuery) => Promise<DeviceAnswer | null>;
+  /** The language of the app at this moment. */
+  appLang: () => Lang;
 }
 
 /** One word is a short job. A busy engine must not hold back what the word list already knows. */
 const GUESS_LIMIT_MS = 2500;
+/** The first word of a direction also starts its engine, which takes seconds on a phone. */
+const LONE_GUESS_LIMIT_MS = 20_000;
 
 /** What the engine makes of the word alone. It never starts a download. */
-async function guessWith(translator: Translator, { surface, lang, into }: WordQuery): Promise<GuessAnswer | null> {
+async function guessWith(
+  translator: Translator,
+  { surface, lang, into }: WordQuery,
+  isAlone: boolean,
+): Promise<GuessAnswer | null> {
   const { state } = await translator.status(lang, into);
   if (state !== 'ready') return null;
   const { text, engine } = await translator.translate({
     text: surface,
     from: lang,
     to: into,
-    signal: AbortSignal.timeout(GUESS_LIMIT_MS),
+    signal: AbortSignal.timeout(isAlone ? LONE_GUESS_LIMIT_MS : GUESS_LIMIT_MS),
   });
   return text.trim() === '' ? null : { text, engine };
 }
@@ -79,7 +87,7 @@ function orNothing<Args extends unknown[], T>(
 }
 
 export function createPageServices(parts: PageServiceParts): PageServices {
-  const { translator, speech, course, detect, planToday, lexiconPack, deviceEntry } = parts;
+  const { translator, speech, course, detect, planToday, lexiconPack, deviceEntry, appLang } = parts;
   let loaded: Promise<Lexicon | null> | null = null;
 
   const readLexicon = async (): Promise<Lexicon | null> => {
@@ -98,7 +106,8 @@ export function createPageServices(parts: PageServiceParts): PageServices {
   const lookUp = createLookUpWord({
     lexicon,
     device: orNothing('device', deviceEntry),
-    guess: orNothing('guess', (query: WordQuery) => guessWith(translator, query)),
+    guess: orNothing('guess', (query: WordQuery, isAlone: boolean) => guessWith(translator, query, isAlone)),
+    hintLang: appLang,
     unitOfSlot: orNothing('course', async (lang: Lang, slot: string) => {
       const pack = await course(lang);
       return pack?.units.find((unit) => unit.triggers?.slots.includes(slot))?.id ?? null;

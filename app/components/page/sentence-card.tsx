@@ -9,10 +9,13 @@ import { CopyButton, ListenButton } from '#app/components/page/icon-button';
 import { PivotLine } from '#app/components/page/pivot-line';
 import { RuleLinks } from '#app/components/page/rule-links';
 import { StudyLine } from '#app/components/page/study-line';
+import { ForWhom, WrittenMark } from '#app/components/page/written-line';
+import type { PhraseText } from '#app/lib/dictionary/contracts';
 import { nativeName } from '#app/lib/dictionary/languages';
 import type { Lang } from '#app/lib/lang';
 import type { PageRequest } from '#app/lib/page/request';
 import type { BetterAnswer, SentenceAnswer } from '#app/lib/page/translate-run';
+import { cn } from '#app/lib/utils';
 
 export interface SentenceCardProps {
   request: PageRequest;
@@ -28,42 +31,54 @@ export function SentenceCard({ request, answer, entryId, studied, better, onImpr
   const { t } = useTranslation('translate');
   const { text, from, to } = request;
   const isTargetStudied = studied === to;
-  const line =
+  const lines: readonly PhraseText[] = answer.written ?? [{ text: answer.text }];
+  // Two texts for two kinds of people: each has its own label and its own buttons. One text alone gets no label,
+  // there is nothing to choose, and "To a friend or a child" is wrong above "Will you marry me?".
+  const isPaired = lines.length > 1;
+  const studiedText = isTargetStudied ? lines.map((line) => line.text).join(' ') : text;
+  const first =
     isTargetStudied ? { text: answer.text, gloss: text, into: from } : { text, gloss: answer.text, into: to };
+  const actionsFor = (translation: string) => (
+    <>
+      <ListenButton text={translation} lang={to} />
+      <CopyButton text={translation} />
+    </>
+  );
   return (
     <AnswerCard label={t('answer')}>
-      <div className="-mt-2 -mr-2 mb-1 flex items-center justify-between">
+      <div className="-mt-2 -mr-2 mb-1 flex min-h-11 items-center justify-between">
         <span className="text-sm font-medium">{nativeName(to)}</span>
-        <div className="flex">
-          <ListenButton text={answer.text} lang={to} />
-          <CopyButton text={answer.text} />
-        </div>
+        {!isPaired && <div className="flex">{actionsFor(answer.text)}</div>}
       </div>
+      {lines.map(({ text: translation, register }) => (
+        <div key={translation} className={cn(isPaired && 'mb-2 border-t pt-1')}>
+          {isPaired && register !== undefined && (
+            <ForWhom register={register} lang={to} actions={actionsFor(translation)} />
+          )}
+          {isTargetStudied ?
+            <StudyLine text={translation} lang={to} into={from} gloss={text} entryId={entryId} />
+          : <p lang={to} className="pt-1.5 pb-2 text-xl font-medium wrap-anywhere">
+              {translation}
+            </p>
+          }
+        </div>
+      ))}
       {!isTargetStudied && (
-        <p lang={to} className="pt-1.5 pb-2 text-xl font-medium wrap-anywhere">
-          {answer.text}
-        </p>
+        <StudyLine key={text} text={text} lang={from} into={to} gloss={answer.text} entryId={entryId} size="small" />
       )}
-      <StudyLine
-        key={line.text}
-        text={line.text}
-        lang={studied}
-        into={line.into}
-        gloss={line.gloss}
-        entryId={entryId}
-        size={isTargetStudied ? 'large' : 'small'}
-      />
+      {answer.written !== null && <WrittenMark />}
       <PivotLine answer={answer} to={to} />
       {better !== null && <BetterAnswerOffer direction={{ from, to }} better={better} onImprove={onImprove} />}
-      <SecondAnswerSlot text={text} from={from} to={to} first={answer.text} />
+      {/* A sentence of the phrasebook needs no second opinion. */}
+      {answer.written === null && <SecondAnswerSlot text={text} from={from} to={to} first={answer.text} />}
       <SentenceNotesSlot
-        sentence={line.text}
+        sentence={first.text}
         lang={studied}
-        translation={line.gloss}
-        translationLang={line.into}
+        translation={first.gloss}
+        translationLang={first.into}
         entryId={entryId}
       />
-      <RuleLinks text={line.text} lang={studied} />
+      <RuleLinks text={studiedText} lang={studied} />
       <ModelOfferSlot />
     </AnswerCard>
   );

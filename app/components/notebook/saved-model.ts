@@ -1,7 +1,6 @@
 /** What /saved shows, computed from the store's rows. No store access, no writes. */
 import type { Lang } from '#app/lib/lang';
-import type { LearnerItem, ListItemRow, FavoriteRow, Stored } from '#app/lib/store/ports';
-import { conceptKey, wordKey, type Card, type Direction } from '#app/lib/tutor/types';
+import { learnerItemId, type ListItemRow, type FavoriteRow, type Stored } from '#app/lib/store/ports';
 
 export interface SavedWord {
   key: string;
@@ -23,15 +22,6 @@ export function savedAt(row: { addedAt?: number; updatedAt: number }): number {
 
 export type ListFilter = { kind: 'all' } | { kind: 'starred' } | { kind: 'list'; listId: string };
 export type SortOrder = 'newest' | 'az';
-
-export type PracticeStatus =
-  | { kind: 'none' }
-  | { kind: 'waiting' }
-  | { kind: 'today' }
-  | { kind: 'tomorrow' }
-  | { kind: 'days'; days: number };
-
-const DIRECTIONS = ['r', 'p'] as const satisfies readonly Direction[];
 
 function wordIdentity(row: { lemma: string; from: Lang | null; to: Lang | null }): string {
   return [row.from ?? '?', row.to ?? '?', row.lemma].join('\u0000');
@@ -130,41 +120,7 @@ export function selectWords({
   return shown.toSorted((a, b) => b.at - a.at || a.key.localeCompare(b.key));
 }
 
-function itemsOf(word: SavedWord, items: readonly LearnerItem[]): LearnerItem[] {
-  return items.filter((item) => item.lemma === word.lemma && item.lang === word.from && item.glossLang === word.to);
-}
-
-/** The card keys a saved word can have. A word with a concept is keyed by the concept. */
-export function cardKeysOf(word: SavedWord, items: readonly LearnerItem[]): string[] {
-  return itemsOf(word, items).flatMap((item) =>
-    DIRECTIONS.map((direction) =>
-      item.conceptId === null
-        ? wordKey({ lang: item.lang, lemma: item.lemma, glossLang: item.glossLang, direction })
-        : conceptKey({ conceptId: item.conceptId, lang: item.lang, direction }),
-    ),
-  );
-}
-
-/** When the word comes back: the earlier of its two cards. A word without a card is waiting for its first turn. */
-export function practiceStatus({
-  word,
-  items,
-  cards,
-  today,
-}: {
-  word: SavedWord;
-  items: readonly LearnerItem[];
-  cards: ReadonlyMap<string, Card>;
-  today: number;
-}): PracticeStatus {
-  if (itemsOf(word, items).length === 0) return { kind: 'none' };
-  const own = cardKeysOf(word, items).flatMap((key) => cards.get(key) ?? []);
-  if (own.length === 0) return { kind: 'waiting' };
-  const active = own.filter((card) => card.status === 'active');
-  // A card that is known or hidden has no next day.
-  if (active.length === 0) return { kind: 'none' };
-  const days = Math.min(...active.map((card) => card.dueDay)) - today;
-  if (days <= 0) return { kind: 'today' };
-  if (days === 1) return { kind: 'tomorrow' };
-  return { kind: 'days', days };
+/** The word as it stands in practice, null for one that never went in. */
+export function practisedAs(word: SavedWord): string | null {
+  return word.from === null || word.to === null ? null : learnerItemId({ lang: word.from, lemma: word.lemma, glossLang: word.to });
 }
