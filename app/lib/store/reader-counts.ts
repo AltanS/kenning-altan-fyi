@@ -30,8 +30,16 @@ export function wordOf(row: AnyKind): string | null {
   return wordSchema.safeParse(row).data?.trim() ?? null;
 }
 
+const practiceWordSchema = z.object({ entryId: z.string() });
+
+/** "Haus" on a page and "ev" in practice are one word to the reader, who typed only one. */
+function withoutTwins(rows: readonly RowOf[]): readonly RowOf[] {
+  const pageIds = new Set(rows.filter(({ collection }) => collection === 'history').map(({ row }) => row.id));
+  return rows.filter(({ collection, row }) => collection !== 'items' || !pageIds.has(practiceWordSchema.safeParse(row).data?.entryId ?? ''));
+}
+
 export function wordsOf(rows: readonly RowOf[]): Set<string> {
-  return new Set(rows.flatMap(({ row }) => wordOf(row) ?? []));
+  return new Set(withoutTwins(rows).flatMap(({ row }) => wordOf(row) ?? []));
 }
 
 export function countForReader({ rows, events }: { rows: readonly RowOf[]; events: readonly ReviewEvent[] }): ReaderCounts {
