@@ -34,6 +34,30 @@ const UNKNOWN_CLIENT_KEY = 'unknown';
 /** One bucket: the timestamps of the attempts still inside the window. */
 const buckets = new Map<string, number[]>();
 
+/**
+ * Counts one request against a bucket, if there is room for it.
+ *
+ * For a limit whose key is not the address, such as the account behind a sync
+ * request. {@link rateLimit} below is this with the address as the key.
+ *
+ * @param input.key the whole bucket name, for example `sync:7`.
+ * @returns `null` when the request may go on, else the seconds to wait.
+ */
+export function spendRequest(input: { key: string; limit: number; windowMs: number }): number | null {
+  const now = Date.now();
+  const recent = (buckets.get(input.key) ?? []).filter((at) => now - at < input.windowMs);
+
+  if (recent.length >= input.limit) {
+    buckets.set(input.key, recent);
+    const oldest = recent[0] ?? now;
+    return Math.max(Math.ceil((input.windowMs - (now - oldest)) / 1000), 1);
+  }
+
+  recent.push(now);
+  buckets.set(input.key, recent);
+  return null;
+}
+
 export interface RateLimitOptions {
   /** How many requests are allowed inside the window. */
   limit: number;
@@ -55,22 +79,13 @@ export function rateLimit(options: RateLimitOptions): MiddlewareFunction {
     // would throttle a reader reloading the form they just failed to submit.
     if (request.method === 'GET' || request.method === 'HEAD') return;
 
-    const key = `${options.name}:${clientAddress(request)}`;
-    const now = Date.now();
-    const recent = (buckets.get(key) ?? []).filter((at) => now - at < options.windowMs);
-
-    if (recent.length >= options.limit) {
-      buckets.set(key, recent);
-      const oldest = recent[0] ?? now;
-      const retryAfter = Math.ceil((options.windowMs - (now - oldest)) / 1000);
-      throw new Response('Too Many Requests', {
-        status: 429,
-        headers: { 'Retry-After': String(Math.max(retryAfter, 1)) },
-      });
-    }
-
-    recent.push(now);
-    buckets.set(key, recent);
+    const retryAfter = spendRequest({
+      key: `${options.name}:${clientAddress(request)}`,
+      limit: options.limit,
+      windowMs: options.windowMs,
+    });
+    if (retryAfter === null) return;
+    throw new Response('Too Many Requests', { status: 429, headers: { 'Retry-After': String(retryAfter) } });
   };
 }
 
