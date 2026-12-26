@@ -14,7 +14,8 @@ Answer as a fluent speaker of the course language would:
   pl is the plural, dat.sg / acc.sg / loc.sg / abl.sg / gen.sg are cases; poss.1sg is "my", poss.2sg "your",
   poss.3sg "his or her"; pres.ich ... pres.sie, yor.1sg ... past.3pl are persons of a tense; neg. means "not";
   be.1sg ... be.3pl say "I am ... they are" with the word: the noun or adjective with its personal ending;
-  question.1sg ... question.3pl ask a yes or no question in the -yor present of that person;
+  question.1sg ... question.3pl ask that person a yes or no question: a verb in the -yor present, a noun or an
+  adjective as it is;
   inf is the infinitive.
 - "order": one sentence made of all "chips", each used once.
 - "translate": the sentence in the course language.
