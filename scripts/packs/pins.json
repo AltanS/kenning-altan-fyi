@@ -1,0 +1,329 @@
+{
+  "comment": "What the packs are made of. bytes and sha256 describe the source file, before gzip. origin says where it comes from. {hash} in publish is the start of the sha256 of the published file.",
+  "packs": [
+    {
+      "id": "engine-bergamot",
+      "kind": "engine",
+      "requires": [],
+      "resumable": false,
+      "licence": "MPL-2.0",
+      "attribution": "Mozilla, bergamot-translator 3.0 (v0.6.0)",
+      "files": [
+        {
+          "source": "bergamot-translator.wasm",
+          "publish": "bergamot-translator.{hash}.wasm",
+          "bytes": 4960506,
+          "sha256": "a3a89d9ad0a4ed8f27bf3e403701b23f5709816f6376438503f2fa5b0182c2dc",
+          "origin": "https://raw.githubusercontent.com/mozilla/application-services/a6b1d205afbf7cf118051ce97705ceb1c69288c2/components/remote_settings/dumps/main/attachments/translations-wasm/4fd32605-9889-4dd9-9fc7-577ad1136746"
+        }
+      ]
+    },
+    {
+      "id": "mt-de-en",
+      "kind": "mt",
+      "pair": {
+        "from": "de",
+        "to": "en"
+      },
+      "requires": ["engine-bergamot"],
+      "resumable": false,
+      "licence": "MPL-2.0",
+      "attribution": "Mozilla, Firefox translation models",
+      "files": [
+        {
+          "source": "de-en.model",
+          "publish": "de-en.{hash}.model.gz",
+          "gzip": true,
+          "bytes": 31561787,
+          "sha256": "3e6f7c2c2425d10824797270b382bee718ff34af2cab9308841c82ca46dc6f20",
+          "origin": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/de-en/retrain_hr2_WZOW24i4QJmIib61LeHfwg/exported/model.deen.intgemm.alphas.bin.gz"
+        },
+        {
+          "source": "de-en.lexicalShortlist",
+          "publish": "de-en.{hash}.lex.gz",
+          "gzip": true,
+          "bytes": 4945796,
+          "sha256": "113b98460468360cca68c042e1cddf49c4e1931cbb975ed04349c9a3bd607010",
+          "origin": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/de-en/retrain_hr2_WZOW24i4QJmIib61LeHfwg/exported/lex.50.50.deen.s2t.bin.gz"
+        },
+        {
+          "source": "de-en.vocab",
+          "publish": "de-en.{hash}.vocab.gz",
+          "gzip": true,
+          "bytes": 810073,
+          "sha256": "69f730becafa48e3bb2c244eab66456877c08959a02f2bd5519b5a3088b62f9c",
+          "origin": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/de-en/retrain_hr2_WZOW24i4QJmIib61LeHfwg/exported/vocab.deen.spm.gz"
+        }
+      ]
+    },
+    {
+      "id": "mt-en-de",
+      "kind": "mt",
+      "pair": {
+        "from": "en",
+        "to": "de"
+      },
+      "requires": ["engine-bergamot"],
+      "resumable": false,
+      "licence": "MPL-2.0",
+      "attribution": "Mozilla, Firefox translation models",
+      "files": [
+        {
+          "source": "en-de.model",
+          "publish": "en-de.{hash}.model.gz",
+          "gzip": true,
+          "bytes": 31561787,
+          "sha256": "8df29d9494d19f47fd5d97c6a73474c6f657e9f81c1a607c431d02befdf3810f",
+          "origin": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/en-de/retrain_hr_fix_names_SCgGhxUPQ2WAECHLRtzrMg/exported/model.ende.intgemm.alphas.bin.gz"
+        },
+        {
+          "source": "en-de.lexicalShortlist",
+          "publish": "en-de.{hash}.lex.gz",
+          "gzip": true,
+          "bytes": 4347672,
+          "sha256": "7ed39f1cffbd68a27ddf05bbfe068de2060f1d7e69f1a20e27ae923551dd7393",
+          "origin": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/en-de/retrain_hr_fix_names_SCgGhxUPQ2WAECHLRtzrMg/exported/lex.50.50.ende.s2t.bin.gz"
+        },
+        {
+          "source": "en-de.vocab",
+          "publish": "en-de.{hash}.vocab.gz",
+          "gzip": true,
+          "bytes": 810073,
+          "sha256": "69f730becafa48e3bb2c244eab66456877c08959a02f2bd5519b5a3088b62f9c",
+          "origin": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/en-de/retrain_hr_fix_names_SCgGhxUPQ2WAECHLRtzrMg/exported/vocab.ende.spm.gz"
+        }
+      ]
+    },
+    {
+      "id": "mt-tr-en",
+      "kind": "mt",
+      "pair": {
+        "from": "tr",
+        "to": "en"
+      },
+      "requires": ["engine-bergamot"],
+      "resumable": false,
+      "licence": "MPL-2.0",
+      "attribution": "Mozilla, Firefox translation models",
+      "files": [
+        {
+          "source": "tr-en.model",
+          "publish": "tr-en.{hash}.model.gz",
+          "gzip": true,
+          "bytes": 17140836,
+          "sha256": "bd18594ac5a7f1d9997e7ea5bd80272082219cf8b1ce604766e4f207eb86abbf",
+          "origin": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/tr-en/statmt_xxxxxxxxRxSxxxxxxxxxxA/exported/model.tren.intgemm.alphas.bin.gz"
+        },
+        {
+          "source": "tr-en.lexicalShortlist",
+          "publish": "tr-en.{hash}.lex.gz",
+          "gzip": true,
+          "bytes": 4662492,
+          "sha256": "d3374ab5267a73ee1aa1d926a298bd349426835f40856991ee959bc5cd4f9fce",
+          "origin": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/tr-en/statmt_xxxxxxxxRxSxxxxxxxxxxA/exported/lex.50.50.tren.s2t.bin.gz"
+        },
+        {
+          "source": "tr-en.vocab",
+          "publish": "tr-en.{hash}.vocab.gz",
+          "gzip": true,
+          "bytes": 811353,
+          "sha256": "ed328e589a3ccd70fd3ce7773fc3c01d8b7b18c687464cacf17fd40a8c0daadd",
+          "origin": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/tr-en/statmt_xxxxxxxxRxSxxxxxxxxxxA/exported/vocab.tren.spm.gz"
+        }
+      ]
+    },
+    {
+      "id": "mt-en-tr",
+      "kind": "mt",
+      "pair": {
+        "from": "en",
+        "to": "tr"
+      },
+      "requires": ["engine-bergamot"],
+      "resumable": false,
+      "licence": "MPL-2.0",
+      "attribution": "Mozilla, Firefox translation models",
+      "files": [
+        {
+          "source": "en-tr.model",
+          "publish": "en-tr.{hash}.model.gz",
+          "gzip": true,
+          "bytes": 17141051,
+          "sha256": "ea3cd4ee09de190df265c78d84260e277a9a8a3ddff05eb55d72afe7fc0fdbf4",
+          "origin": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/en-tr/spring-2024_LiFGeNrEQpKdNlziG2qP_A/exported/model.entr.intgemm.alphas.bin.gz"
+        },
+        {
+          "source": "en-tr.lexicalShortlist",
+          "publish": "en-tr.{hash}.lex.gz",
+          "gzip": true,
+          "bytes": 3261300,
+          "sha256": "3aba0be842bd4c192659c781e6fdce8eb9b2b1fff29a40d22f75da369d59f46f",
+          "origin": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/en-tr/spring-2024_LiFGeNrEQpKdNlziG2qP_A/exported/lex.50.50.entr.s2t.bin.gz"
+        },
+        {
+          "source": "en-tr.vocab",
+          "publish": "en-tr.{hash}.vocab.gz",
+          "gzip": true,
+          "bytes": 798793,
+          "sha256": "a220363d60391f7ce3df8ec9785424dbc00c24d5786d1a4308cf8ca3ed3385c2",
+          "origin": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/en-tr/spring-2024_LiFGeNrEQpKdNlziG2qP_A/exported/vocab.entr.spm.gz"
+        }
+      ]
+    },
+    {
+      "id": "mt-es-en",
+      "kind": "mt",
+      "pair": {
+        "from": "es",
+        "to": "en"
+      },
+      "requires": ["engine-bergamot"],
+      "resumable": false,
+      "licence": "MPL-2.0",
+      "attribution": "Mozilla, Firefox translation models",
+      "files": [
+        {
+          "source": "es-en.model",
+          "publish": "es-en.{hash}.model.gz",
+          "gzip": true,
+          "bytes": 31561787,
+          "sha256": "4aed7734152ae0045d1a69ae49c86cfda18f53c61f90e95e1d1de1c7c7c3b033",
+          "origin": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/es-en/retrain_hr_HbNjJ60BTwmVTbhfFxuduA/exported/model.esen.intgemm.alphas.bin.gz"
+        },
+        {
+          "source": "es-en.lexicalShortlist",
+          "publish": "es-en.{hash}.lex.gz",
+          "gzip": true,
+          "bytes": 4636248,
+          "sha256": "e2610211d3b9577d012638fe7e7e74ed7b4b708ce96b9e792e67c282a6492daa",
+          "origin": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/es-en/retrain_hr_HbNjJ60BTwmVTbhfFxuduA/exported/lex.50.50.esen.s2t.bin.gz"
+        },
+        {
+          "source": "es-en.vocab",
+          "publish": "es-en.{hash}.vocab.gz",
+          "gzip": true,
+          "bytes": 816054,
+          "sha256": "5ae254fa9b15aa182e70fd2a6186b1333c63a29a48043a9224c6aa4fcac058ad",
+          "origin": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/es-en/retrain_hr_HbNjJ60BTwmVTbhfFxuduA/exported/vocab.esen.spm.gz"
+        }
+      ]
+    },
+    {
+      "id": "mt-en-es",
+      "kind": "mt",
+      "pair": {
+        "from": "en",
+        "to": "es"
+      },
+      "requires": ["engine-bergamot"],
+      "resumable": false,
+      "licence": "MPL-2.0",
+      "attribution": "Mozilla, Firefox translation models",
+      "files": [
+        {
+          "source": "en-es.model",
+          "publish": "en-es.{hash}.model.gz",
+          "gzip": true,
+          "bytes": 31561787,
+          "sha256": "3b1c399511c01c84c36fae5c0524df44096288efdc8236e182b5c97d7ad2244c",
+          "origin": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/en-es/retrain_hr_fix_names_CUAEXUHoQum_cFqh-ZAryw/exported/model.enes.intgemm.alphas.bin.gz"
+        },
+        {
+          "source": "en-es.lexicalShortlist",
+          "publish": "en-es.{hash}.lex.gz",
+          "gzip": true,
+          "bytes": 4198436,
+          "sha256": "7d51237c0a07027dcd61643cfbbb0f8c48597d19907ef53d2cae9d6bec2cf25c",
+          "origin": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/en-es/retrain_hr_fix_names_CUAEXUHoQum_cFqh-ZAryw/exported/lex.50.50.enes.s2t.bin.gz"
+        },
+        {
+          "source": "en-es.vocab",
+          "publish": "en-es.{hash}.vocab.gz",
+          "gzip": true,
+          "bytes": 816054,
+          "sha256": "5ae254fa9b15aa182e70fd2a6186b1333c63a29a48043a9224c6aa4fcac058ad",
+          "origin": "https://storage.googleapis.com/moz-fx-translations-data--303e-prod-translations-data/models/en-es/retrain_hr_fix_names_CUAEXUHoQum_cFqh-ZAryw/exported/vocab.enes.spm.gz"
+        }
+      ]
+    },
+    {
+      "id": "engine-wllama",
+      "kind": "engine",
+      "runtime": "wllama",
+      "requires": [],
+      "resumable": false,
+      "licence": "MIT",
+      "attribution": "wllama 4.1.0 by Xuan Son Nguyen, with llama.cpp by the ggml authors",
+      "files": [
+        {
+          "source": "npm:@wllama/wllama/esm/wasm/wllama.wasm",
+          "publish": "wllama.{hash}.wasm",
+          "bytes": 10126184,
+          "sha256": "4479bbad00e1d88b434c846313ceac3e47b4fb96107e691546e78ea3d99f62f5",
+          "origin": "npm:@wllama/wllama@4.1.0"
+        }
+      ]
+    },
+    {
+      "id": "engine-litert",
+      "kind": "engine",
+      "runtime": "litert",
+      "requires": [],
+      "resumable": false,
+      "licence": "Apache-2.0",
+      "attribution": "Google, LiteRT-LM 0.21.0",
+      "files": [
+        {
+          "source": "npm:@litert-lm/core/wasm/litertlm_wasm_internal.js",
+          "publish": "litert-lm.{pack}/litertlm_wasm_internal.js",
+          "bytes": 328026,
+          "sha256": "53f443b0016b3f2c783546d3f90d1636a543b3897ab1e0297a853b5ea942faa5",
+          "origin": "npm:@litert-lm/core@0.21.0"
+        },
+        {
+          "source": "npm:@litert-lm/core/wasm/litertlm_wasm_internal.wasm",
+          "publish": "litert-lm.{pack}/litertlm_wasm_internal.wasm",
+          "bytes": 25196780,
+          "sha256": "93dee611c20e6ca91a4ece766fa84743d4bc6ed4bc5db558b3953f28e5045fa3",
+          "origin": "npm:@litert-lm/core@0.21.0"
+        }
+      ]
+    },
+    {
+      "id": "lm-gemma-4-e4b-gguf",
+      "kind": "lm",
+      "runtime": "wllama",
+      "requires": ["engine-wllama"],
+      "resumable": true,
+      "licence": "Apache-2.0",
+      "attribution": "Google, Gemma 4 E4B, converted to GGUF by Unsloth",
+      "files": [
+        {
+          "source": "gemma-4-E4B-it-qat-UD-Q4_K_XL.gguf",
+          "publish": "gemma-4-E4B-it-qat-UD-Q4_K_XL.{hash}.gguf",
+          "bytes": 4215695776,
+          "sha256": "df0fd4ee07072c607c29a0a1cb4f98918426cca12f45a2776bdd6ee6d09a4de3",
+          "origin": "https://huggingface.co/unsloth/gemma-4-E4B-it-qat-GGUF/resolve/8c5a9e4fd5482e2be20fe0bf013b4c262a8f4265/gemma-4-E4B-it-qat-UD-Q4_K_XL.gguf"
+        }
+      ]
+    },
+    {
+      "id": "lm-gemma-4-e4b-web",
+      "kind": "lm",
+      "runtime": "litert",
+      "requires": ["engine-litert"],
+      "resumable": true,
+      "licence": "Apache-2.0",
+      "attribution": "Google, Gemma 4 E4B, web build by the LiteRT community",
+      "files": [
+        {
+          "source": "gemma-4-E4B-it-web.litertlm",
+          "publish": "gemma-4-E4B-it-web.{hash}.litertlm",
+          "bytes": 2969059328,
+          "sha256": "3904d826d5dddd25ea173e85204caec09e68ba038116e9b992b69cbdc94f57a0",
+          "origin": "https://huggingface.co/litert-community/gemma-4-E4B-it-litert-lm/resolve/b36a48015f01c40eb6f973fc4dd3b7e67d1f734e/gemma-4-E4B-it-web.litertlm"
+        }
+      ]
+    }
+  ]
+}

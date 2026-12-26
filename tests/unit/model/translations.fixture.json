@@ -1,0 +1,116 @@
+[
+  {
+    "run": "litert",
+    "dir": "de>tr",
+    "source": "Unser Aufzug ist seit Montag kaputt, deshalb trage ich die Einkäufe in den vierten Stock.",
+    "out": "Asansörümüz pazartesiden beri bozuk, bu yüzden alışverişleri dördüncü kata taşıyorum."
+  },
+  {
+    "run": "litert",
+    "dir": "de>tr",
+    "source": "Am Samstag wollen wir auf dem Markt frisches Gemüse kaufen.",
+    "out": "Cumartesi günü pazardan taze sebze alacağız."
+  },
+  {
+    "run": "litert",
+    "dir": "de>tr",
+    "source": "Ich habe mir beim Kochen in den Finger geschnitten.",
+    "out": "Yemek yaparken parmağımı kestim."
+  },
+  {
+    "run": "litert",
+    "dir": "de>tr",
+    "source": "Setz dich und erzähl mir alles.",
+    "out": "Otur ve bana her şeyi anlat."
+  },
+  {
+    "run": "litert",
+    "dir": "de>tr",
+    "source": "Ruf mich an, wenn du angekommen bist.",
+    "out": "Geldiğinde beni ara."
+  },
+  {
+    "run": "litert",
+    "dir": "tr>de",
+    "source": "Hadi, acele et, seni bekliyoruz.",
+    "out": "Komm schon, beeil dich, wir warten auf dich."
+  },
+  {
+    "run": "cpu",
+    "dir": "de>tr",
+    "source": "Unser Aufzug ist seit Montag kaputt, deshalb trage ich die Einkäufe in den vierten Stock.",
+    "out": "Asansörümüz pazartesiden beri bozuk, bu yüzden alışverişleri dördüncü kata taşıyorum."
+  },
+  {
+    "run": "cpu",
+    "dir": "de>tr",
+    "source": "Am Samstag wollen wir auf dem Markt frisches Gemüse kaufen.",
+    "out": "Cumartesi günü pazardan taze sebze alacağız."
+  },
+  {
+    "run": "cpu",
+    "dir": "de>tr",
+    "source": "Ich habe mir beim Kochen in den Finger geschnitten.",
+    "out": "Yemek yaparken parmağımı kestim."
+  },
+  {
+    "run": "cpu",
+    "dir": "de>tr",
+    "source": "Setz dich und erzähl mir alles.",
+    "out": "Otur ve bana her şeyi anlat."
+  },
+  {
+    "run": "cpu",
+    "dir": "de>tr",
+    "source": "Ruf mich an, wenn du angekommen bist.",
+    "out": "Varışını yaptığında beni ara."
+  },
+  {
+    "run": "cpu",
+    "dir": "tr>de",
+    "source": "Hadi, acele et, seni bekliyoruz.",
+    "out": "Komm schon, beeil dich, wir warten auf dich."
+  },
+  {
+    "run": "bench",
+    "dir": "de>tr",
+    "source": "Unser Aufzug ist seit Montag kaputt, deshalb trage ich die Einkäufe in den vierten Stock.",
+    "out": "Asansörümüz Pazartesi'den beri bozuk, bu yüzden alışverişleri dördüncü kata taşıyorum."
+  },
+  {
+    "run": "bench",
+    "dir": "de>tr",
+    "source": "Meine Tochter ist gestern zum ersten Mal allein zur Schule gegangen.",
+    "out": "Kızım dün ilk kez tek başına okula gitti."
+  },
+  {
+    "run": "bench",
+    "dir": "de>tr",
+    "source": "Bevor du gehst, vergiss nicht, den Müll rauszubringen.",
+    "out": "Gitmeden önce çöpü dışarı çıkarmayı unutma."
+  },
+  {
+    "run": "bench",
+    "dir": "tr>de",
+    "source": "Annemler hafta sonu bize gelecekmiş.",
+    "out": "Meine Eltern kommen am Wochenende zu uns."
+  },
+  {
+    "run": "bench",
+    "dir": "de>tr",
+    "source": "Kannst du mir kurz deinen Stift leihen?",
+    "out": "Bana kısa bir süreliğine kalemin ödünç verebilir misin?"
+  },
+  {
+    "run": "bench",
+    "dir": "tr>de",
+    "source": "Gelirken ekmek alır mısın?",
+    "out": "Kaufst du mir auf dem Weg Brot?"
+  },
+  {
+    "run": "bench",
+    "dir": "de>tr",
+    "source": "Du nimmst mich doch auf den Arm.",
+    "out": "Beni kandırıyorsun."
+  }
+]

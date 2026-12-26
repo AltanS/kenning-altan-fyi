@@ -20,6 +20,9 @@ importers:
       '@fontsource-variable/victor-mono':
         specifier: ^5.2.8
         version: 5.3.0
+      '@litert-lm/core':
+        specifier: 0.21.0
+        version: 0.21.0
       '@paralleldrive/cuid2':
         specifier: ^2.3.1
         version: 2.3.1
@@ -83,6 +86,9 @@ importers:
       '@sprqvntrs/workflows':
         specifier: ^0.2.5
         version: 0.2.5(drizzle-orm@0.39.3(@types/pg@8.23.1)(pg@8.23.0))(pg@8.23.0)
+      '@wllama/wllama':
+        specifier: 4.1.0
+        version: 4.1.0
       bcryptjs:
         specifier: ^3.0.3
         version: 3.0.3
@@ -826,6 +832,12 @@ packages:
 
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
+
+  '@litert-lm/core@0.21.0':
+    resolution: {integrity: sha512-M/iVJujd5lLngyQ2cjhsA381Ooyax3IUQWn6Ec0bs5EOIHg0vt5/TPDCErcSQv3CClhvMz197McTbhUNkShc2w==}
+
+  '@litertjs/utils@2.6.0':
+    resolution: {integrity: sha512-eQCk6M2AadRXhPqVn0ax8g9Dgw790Q2cBXfkivBiuSWTUra68KSacglfdok96yKyxHcCDhQnm0wk+xLfNNIX3A==}
 
   '@napi-rs/wasm-runtime@1.2.6':
     resolution: {integrity: sha512-mRyDmEw9/fCDXCGfL1sbgIw/GUK0PVxRW4YwgPN61F3LQ+fSyoBFarJVzgGyhF6kRzEQZ0FejDqm4WLXSeqQmw==}
@@ -1866,6 +1878,9 @@ packages:
     engines: {node: '>=16.20.0'}
     cpu: [x64]
     os: [win32]
+
+  '@wllama/wllama@4.1.0':
+    resolution: {integrity: sha512-xth8DsL5/pxqZXf48TiY7Y+kRz/mmpxe8DMwuxeid8Mbzj5NoymuLVk4NpAlHxg2R8eD3bcFJv/IIVqGlF8HxQ==}
 
   accepts@1.3.8:
     resolution: {integrity: sha512-PYAthTa2m2VKxuvSD3DPC/Gy+U+sOA1LAuT8mkmRuvw+NACSaeXEQ+NHcVF7rONl6qcaxV3Uuemwawk+7+SJLw==}
@@ -3872,6 +3887,12 @@ snapshots:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.5.5
 
+  '@litert-lm/core@0.21.0':
+    dependencies:
+      '@litertjs/utils': 2.6.0
+
+  '@litertjs/utils@2.6.0': {}
+
   '@napi-rs/wasm-runtime@1.2.6(@emnapi/core@2.0.0-beta.2)(@emnapi/runtime@2.0.0-beta.2)':
     dependencies:
       '@emnapi/core': 2.0.0-beta.2
@@ -4767,6 +4788,8 @@ snapshots:
 
   '@typescript/typescript-win32-x64@7.0.2':
     optional: true
+
+  '@wllama/wllama@4.1.0': {}
 
   accepts@1.3.8:
     dependencies:
