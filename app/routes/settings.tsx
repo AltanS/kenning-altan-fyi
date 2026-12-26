@@ -1,7 +1,11 @@
+import { useEffect, useState } from 'react';
 import type { MetaFunction } from 'react-router';
 
 import { SettingsScreen } from '#app/components/settings/settings-screen';
+import type { Voices } from '#app/components/settings/device-facts';
 import { documentTitle, metaLanguage, metaTitle } from '#app/i18n/meta-title';
+import { getPacks, getSpeech } from '#app/lib/ai/device';
+import type { Packs } from '#app/lib/packs/manifest';
 
 export const meta: MetaFunction = ({ matches }) => {
   const language = metaLanguage(matches);
@@ -11,7 +15,12 @@ export const meta: MetaFunction = ({ matches }) => {
   ];
 };
 
+/** A browser with no speech output has no voice of any language. */
+const NO_VOICES: Voices = { localVoices: async () => [] };
+
 export default function SettingsRoute() {
-  // The pack downloader of app/lib/packs replaces this null.
-  return <SettingsScreen packs={null} />;
+  const [device, setDevice] = useState<{ packs: Packs; voices: Voices } | null>(null);
+  // The pack client and the voices need the browser, so they are made after the first render, never on a server.
+  useEffect(() => setDevice({ packs: getPacks(), voices: getSpeech() ?? NO_VOICES }), []);
+  return <SettingsScreen packs={device?.packs ?? null} voices={device?.voices ?? null} />;
 }

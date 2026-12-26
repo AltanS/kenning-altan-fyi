@@ -1,5 +1,6 @@
 import { useCallback, useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useLocation, useNavigate } from 'react-router';
 
 import { Link } from '#app/components/link';
 import { Button } from '#app/components/ui/button';
@@ -11,10 +12,11 @@ import { writeFragment } from '#app/lib/shell/contract';
 import { useLive, useStore } from '#app/lib/store/use-live';
 import { learningDay } from '#app/lib/tutor/types';
 import { EmptyPage } from './empty-page';
+import { filterFragment, readFilterFragment } from './list-address';
 import { ListBar } from './list-bar';
 import { loadSavedPage } from './load-saved';
 import { NotebookViews } from './notebook-views';
-import { createList, deleteList, deleteWord, moveToList, removeFromList, renameList, toggleStar } from './saved-actions';
+import { createList, deleteList, deleteWord, moveToList, removeFromList, renameList, toggleStar, writeNote } from './saved-actions';
 import { selectWords, type ListFilter, type SortOrder } from './saved-model';
 import { SavedWordEntry } from './saved-word-entry';
 import { runUndoable, runWrite } from './undo-toast';
@@ -42,13 +44,23 @@ export function SavedScreen() {
     useCallback(() => loadSavedPage({ store, today }), [store, today]),
     null,
   );
-  const [chosen, setFilter] = useState<ListFilter>({ kind: 'all' });
+  // The filter lives in the address fragment, so a list has its own address.
+  const chosen = readFilterFragment(useLocation().hash);
+  const navigate = useNavigate();
+  const setFilter = (next: ListFilter) => void navigate({ hash: filterFragment(next) }, { replace: true, preventScrollReset: true });
   const [query, setQuery] = useState('');
   const [order, setOrder] = useState<SortOrder>('newest');
   const cover = useCover();
   const coverId = useId();
 
-  if (page === null) return <div className="mx-auto w-full max-w-2xl" aria-busy="true" />;
+  if (page === null) {
+    // The switch stands where it will stand, so the answer moves nothing.
+    return (
+      <div className="mx-auto flex w-full max-w-2xl flex-col gap-4" aria-busy="true">
+        <NotebookViews current="saved" />
+      </div>
+    );
+  }
 
   const { lists, entries } = page;
   // A list that was deleted, here or in another tab, falls back to everything.
@@ -134,6 +146,7 @@ export function SavedScreen() {
                   void runUndoable(() => removeFromList({ store, word, listId: from }), { ...notice, done: t('removedFromList') })
                 }
                 onDelete={() => remove(word)}
+                onNote={(item, note) => void runWrite(() => writeNote({ store, item, note }), t('writeFailed'))}
               />
             ))}
           </ul>

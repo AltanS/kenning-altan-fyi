@@ -87,19 +87,25 @@
   "downloading": "{{done}} von {{total}}",
   "otherTab": "Ein anderer Tab lädt es gerade.",
   "failed": {
-    "network": "Das Netzwerk hat den Download abgebrochen.",
-    "hash": "Die Datei kam beschädigt an.",
-    "no-room": "Auf diesem Gerät ist nicht genug Platz.",
-    "evicted": "Der Browser hat diese Datei entfernt.",
-    "cancelled": "Der Download wurde angehalten."
+    "network": "Das Netzwerk hat den Download abgebrochen. Prüfe deine Verbindung und versuch es noch einmal.",
+    "hash": "Die Datei kam beschädigt an. Versuch es noch einmal, dann wird sie neu geladen.",
+    "no-room": "Auf diesem Gerät ist nicht genug Platz. Gib Speicher frei und versuch es dann noch einmal.",
+    "evicted": "Der Browser hat diese Datei entfernt. Lade sie noch einmal. Eine installierte App behält ihre Dateien eher.",
+    "cancelled": "Du hast diesen Download angehalten. Versuch es noch einmal, wenn du so weit bist."
   },
   "packsFailed": "Die Liste der Downloads wurde nicht geladen.",
-  "packsUnavailable": "Downloads gibt es in dieser Version noch nicht.",
   "storageUnknown": "Dein Browser sagt nicht, wie lange er diese Daten behält.",
   "eraseUnsent_one": "{{count}} Änderung ist noch nicht in deinem Konto. Sie geht verloren.",
   "eraseUnsent_other": "{{count}} Änderungen sind noch nicht in deinem Konto. Sie gehen verloren.",
-  "eraseFailed": "Die Daten wurden nicht gelöscht. Schließe andere Tabs von Kenning und versuch es noch einmal.",
+  "eraseFailed": "Die Daten wurden nicht gelöscht. Versuch es bitte noch einmal.",
   "signedInBody": "Du bist angemeldet. Deine Seiten, gespeicherten Wörter, Notizen und dein Übungsstand werden in dein Konto kopiert.",
   "manageAccount": "Konto verwalten",
-  "signOut": "Abmelden"
+  "signOut": "Abmelden",
+  "moreLanguages": "Weitere Sprachen",
+  "filesNotReady": "Export und Import gibt es in dieser Version noch nicht.",
+  "eraseBlocked": "Kenning ist noch in einem anderen Tab offen. Schließe ihn und versuch es dann noch einmal. Es wurde nichts gelöscht.",
+  "signOutTitle": "Jetzt abmelden?",
+  "signOutUnsent_one": "{{count}} Änderung wurde noch nicht an dein Konto gesendet. Sie bleibt auf diesem Gerät.",
+  "signOutUnsent_other": "{{count}} Änderungen wurden noch nicht an dein Konto gesendet. Sie bleiben auf diesem Gerät.",
+  "signOutAnyway": "Trotzdem abmelden"
 }

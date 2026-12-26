@@ -1,11 +1,15 @@
-import { FolderInput, FolderMinus, Star, Trash2 } from 'lucide-react';
+import { FolderInput, FolderMinus, NotebookPen, Star, Trash2 } from 'lucide-react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { ItemActionsMenu } from '#app/components/item-actions-menu';
+import { Link } from '#app/components/link';
 import { Button } from '#app/components/ui/button';
+import { writeFragment } from '#app/lib/shell/contract';
 import type { ListRow } from '#app/lib/store/ports';
 import { cn } from '#app/lib/utils';
-import type { PracticeStatus, SavedWord } from './saved-model';
+import { NoteForm } from './note-form';
+import { noteItem, notesOf, type PracticeStatus, type SavedWord } from './saved-model';
 
 export interface SavedWordEntryProps {
   word: SavedWord;
@@ -19,6 +23,7 @@ export interface SavedWordEntryProps {
   onMove: (list: ListRow) => void;
   onRemoveFromList: (listId: string) => void;
   onDelete: () => void;
+  onNote: (item: SavedWord['items'][number], note: string) => void;
 }
 
 function StatusText({ status }: { status: PracticeStatus }) {
@@ -32,17 +37,26 @@ function StatusText({ status }: { status: PracticeStatus }) {
 
 /** One ruled row: the word, when it comes back, its meaning, the star and the menu. */
 export function SavedWordEntry(props: SavedWordEntryProps) {
-  const { word, status, lists, listId, isCovered, onReveal, onStar, onMove, onRemoveFromList, onDelete } = props;
+  const { word, status, lists, listId, isCovered, onReveal, onStar, onMove, onRemoveFromList, onDelete, onNote } = props;
   const { t } = useTranslation('notebook');
   const canStar = word.favorite !== null || (word.from !== null && word.to !== null);
+  const [isEditing, setIsEditing] = useState(false);
+  const notes = notesOf(word, listId);
+  const editable = noteItem(word, listId);
+  // The text goes into the fragment, which a browser never sends.
+  const lookup = `/${writeFragment({ q: word.lemma, from: word.from ?? 'detect', to: word.to })}`;
 
   return (
-    <li className="flex items-center gap-1 border-b">
+    <li className="flex flex-wrap items-center gap-x-1 border-b">
       <div className="min-w-0 flex-1 py-2.5">
         <div className="flex items-baseline justify-between gap-3">
-          <span lang={word.from ?? undefined} className="min-w-0 text-base font-medium wrap-anywhere">
+          <Link
+            to={lookup}
+            lang={word.from ?? undefined}
+            className="relative min-w-0 rounded-sm text-base font-medium wrap-anywhere underline-offset-4 outline-none after:absolute after:-inset-x-1 after:-inset-y-2.5 hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50"
+          >
             {word.lemma}
-          </span>
+          </Link>
           <span className="shrink-0 text-xs text-muted-foreground tabular-nums">
             <StatusText status={status} />
           </span>
@@ -64,6 +78,13 @@ export function SavedWordEntry(props: SavedWordEntryProps) {
             </span>
           )}
         </div>
+        {/* A note often holds the meaning, so it is covered with it. */}
+        {!isCovered && !isEditing && notes.map((note) => (
+          <p key={note} className="text-sm wrap-anywhere">
+            <span className="text-muted-foreground">{t('note')}: </span>
+            {note}
+          </p>
+        ))}
       </div>
       <Button
         type="button"
@@ -97,9 +118,29 @@ export function SavedWordEntry(props: SavedWordEntryProps) {
                 icon: FolderMinus,
                 onSelect: () => onRemoveFromList(listId),
               },
+          editable === null
+            ? null
+            : {
+                kind: 'button',
+                key: 'note',
+                label: t(editable.note === '' ? 'addNote' : 'editNote'),
+                icon: NotebookPen,
+                onSelect: () => setIsEditing(true),
+              },
           { kind: 'button', key: 'delete', label: t('delete'), icon: Trash2, destructive: true, onSelect: onDelete },
         ]}
       />
+      {isEditing && editable !== null && (
+        <NoteForm
+          word={word.lemma}
+          initial={editable.note}
+          onCancel={() => setIsEditing(false)}
+          onSubmit={(note) => {
+            setIsEditing(false);
+            onNote(editable, note);
+          }}
+        />
+      )}
     </li>
   );
 }

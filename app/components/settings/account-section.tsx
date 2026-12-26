@@ -1,10 +1,10 @@
 import { useTranslation } from 'react-i18next';
-import { Form } from 'react-router';
 
 import { Link } from '#app/components/link';
 import { Button } from '#app/components/ui/button';
 import { useSignedInHint } from '#app/hooks/use-signed-in-hint';
 import { SettingsSection } from './row';
+import { SignOutButton } from './sign-out-button';
 
 /** The door to an account. The hint only decides what is shown: the server checks every request itself. */
 export function AccountSection() {
@@ -28,11 +28,7 @@ export function AccountSection() {
           <Button asChild variant="outline" className="min-h-11">
             <Link to="/account">{t('manageAccount')}</Link>
           </Button>
-          <Form method="post" action="/sign-out">
-            <Button type="submit" variant="ghost" className="min-h-11">
-              {t('signOut')}
-            </Button>
-          </Form>
+          <SignOutButton />
         </div>
       )}
     </SettingsSection>

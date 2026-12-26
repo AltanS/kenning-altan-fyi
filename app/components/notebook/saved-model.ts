@@ -12,8 +12,13 @@ export interface SavedWord {
   meaning: string;
   favorite: Stored<FavoriteRow> | null;
   items: Stored<ListItemRow>[];
-  /** When it was last written, for "newest first". */
+  /** When it was first saved, for "newest first". */
   at: number;
+}
+
+/** Rows copied from the old app have no `addedAt`: there the last write stands in. */
+export function savedAt(row: { addedAt?: number; updatedAt: number }): number {
+  return row.addedAt ?? row.updatedAt;
 }
 
 export type ListFilter = { kind: 'all' } | { kind: 'starred' } | { kind: 'list'; listId: string };
@@ -56,7 +61,7 @@ export function buildSavedWords({
       meaning: meaningOf(favorite),
       favorite,
       items: [],
-      at: favorite.updatedAt,
+      at: savedAt(favorite),
     });
   }
   for (const item of listItems) {
@@ -69,9 +74,9 @@ export function buildSavedWords({
       meaning: meaningOf(item),
       favorite: null,
       items: [],
-      at: item.updatedAt,
+      at: savedAt(item),
     };
-    words.set(key, { ...word, meaning: word.meaning || meaningOf(item), items: [...word.items, item], at: Math.max(word.at, item.updatedAt) });
+    words.set(key, { ...word, meaning: word.meaning || meaningOf(item), items: [...word.items, item], at: Math.min(word.at, savedAt(item)) });
   }
   return [...words.values()];
 }
@@ -79,6 +84,22 @@ export function buildSavedWords({
 /** Case folding per language, so that Turkish "I" finds "ı". */
 function fold(text: string, lang: Lang | null): string {
   return text.normalize('NFC').toLocaleLowerCase(lang ?? undefined);
+}
+
+/** The rows that carry the word's note: the item of the list looked at, else every item. */
+function noteRows(word: SavedWord, listId: string | null): Stored<ListItemRow>[] {
+  return listId === null ? word.items : word.items.filter((item) => item.listId === listId);
+}
+
+/** The notes to read, each text once. */
+export function notesOf(word: SavedWord, listId: string | null): string[] {
+  return [...new Set(noteRows(word, listId).map((item) => item.note).filter((note) => note !== ''))];
+}
+
+/** The one item an edit writes to: the one whose note reads first, so no other note is overwritten. null for a word on no list. */
+export function noteItem(word: SavedWord, listId: string | null): Stored<ListItemRow> | null {
+  const rows = noteRows(word, listId);
+  return rows.find((item) => item.note !== '') ?? rows[0] ?? null;
 }
 
 export function matchesQuery(word: SavedWord, query: string): boolean {

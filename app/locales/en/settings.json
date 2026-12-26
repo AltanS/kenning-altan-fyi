@@ -87,19 +87,25 @@
   "downloading": "{{done}} of {{total}}",
   "otherTab": "Another tab is downloading it.",
   "failed": {
-    "network": "The network stopped the download.",
-    "hash": "The file arrived damaged.",
-    "no-room": "There is not enough room on this device.",
-    "evicted": "The browser removed this file.",
-    "cancelled": "The download was stopped."
+    "network": "The network stopped the download. Check your connection, then try again.",
+    "hash": "The file arrived damaged. Try again to get a new copy.",
+    "no-room": "There is not enough room on this device. Free some space, then try again.",
+    "evicted": "The browser removed this file. Get it again. An installed app keeps its files better.",
+    "cancelled": "You stopped this download. Try again when you are ready."
   },
   "packsFailed": "The list of downloads did not load.",
-  "packsUnavailable": "Downloads are not available in this version yet.",
   "storageUnknown": "Your browser does not say how long it keeps this data.",
   "eraseUnsent_one": "{{count}} change is not in your account yet. It will be lost.",
   "eraseUnsent_other": "{{count}} changes are not in your account yet. They will be lost.",
-  "eraseFailed": "The data was not erased. Close other tabs of Kenning and try again.",
+  "eraseFailed": "The data was not erased. Please try again.",
   "signedInBody": "You are signed in. Your pages, saved words, notes and practice are copied to your account.",
   "manageAccount": "Manage account",
-  "signOut": "Sign out"
+  "signOut": "Sign out",
+  "moreLanguages": "More languages",
+  "filesNotReady": "Export and import are not ready in this version.",
+  "eraseBlocked": "Another tab still has Kenning open. Close it, then try again. Nothing was erased.",
+  "signOutTitle": "Sign out now?",
+  "signOutUnsent_one": "{{count}} change has not been sent to your account yet. It stays on this device.",
+  "signOutUnsent_other": "{{count}} changes have not been sent to your account yet. They stay on this device.",
+  "signOutAnyway": "Sign out anyway"
 }

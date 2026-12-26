@@ -2,8 +2,9 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
 import { defaultGloss, glossChoices, languageProfile } from '../../../app/components/settings/profile-model.ts';
-import { listedPacks, sizeText } from '../../../app/components/settings/packs-model.ts';
-import type { PackEntry } from '../../../app/lib/packs/manifest.ts';
+import { arrangePacks, listedPacks, sizeText } from '../../../app/components/settings/packs-model.ts';
+import type { Lang } from '../../../app/lib/lang.ts';
+import type { PackEntry, PackState } from '../../../app/lib/packs/manifest.ts';
 
 function pack(id: string, kind: PackEntry['kind']): PackEntry {
   return { id, kind, version: '1', files: [], requires: [], resumable: false, licence: 'x', attribution: 'x' };
@@ -25,5 +26,30 @@ describe('settings models', () => {
   it('never calls a small file zero megabytes', () => {
     assert.deepEqual(sizeText(10_000, 'en'), { key: 'common.mb', n: '1' });
     assert.deepEqual(sizeText(2_500_000_000, 'de'), { key: 'common.gb', n: '2,5' });
+  });
+});
+
+function ids(list: { pack: PackEntry }[]): string[] {
+  return list.map((row) => row.pack.id);
+}
+
+describe('the order of the packs', () => {
+  const mt = (from: Lang, to: Lang, state: PackState = { state: 'absent' }) => ({ pack: { ...pack(`${from}-${to}`, 'mt'), pair: { from, to } }, state });
+  const rows = [
+    { pack: pack('engine', 'engine'), state: { state: 'absent' } as const },
+    mt('en', 'es'),
+    mt('de', 'tr'),
+    mt('tr', 'de'),
+    mt('es', 'en', { state: 'ready', version: '1' }),
+  ];
+
+  it('puts the reader\'s pairs first, the learned language leading, and the other languages behind', () => {
+    const { main, more } = arrangePacks(rows, { learning: 'tr', own: 'de' });
+    assert.deepEqual(ids(main), ['tr-de', 'de-tr', 'engine', 'es-en']);
+    assert.deepEqual(ids(more), ['en-es']);
+  });
+
+  it('offers the pairs of the app language while nothing is learned', () => {
+    assert.deepEqual(ids(arrangePacks(rows, { learning: null, own: 'de' }).more), ['en-es']);
   });
 });

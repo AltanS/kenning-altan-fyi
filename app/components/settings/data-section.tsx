@@ -1,8 +1,8 @@
 import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { ExportDataButton } from '#app/components/account/export-data-button';
 import { useLive, useStore } from '#app/lib/store/use-live';
+import { DataFileButtons, type DeviceFiles } from './data-files';
 import { EraseButton } from './erase-button';
 import { SettingsSection } from './row';
 
@@ -10,7 +10,7 @@ function leaveErasedPage(): void {
   globalThis.location.assign('/');
 }
 
-export function DataSection({ onErased = leaveErasedPage }: { onErased?: () => void }) {
+export function DataSection({ files, onErased = leaveErasedPage }: { files: DeviceFiles | null; onErased?: () => void }) {
   const { t } = useTranslation('settings');
   const store = useStore();
   const counts = useLive(
@@ -38,11 +38,8 @@ export function DataSection({ onErased = leaveErasedPage }: { onErased?: () => v
     <SettingsSection id="data" title={t('data')}>
       <p className="mt-2 min-h-5 text-sm tabular-nums">{counts !== null && t('dataCounts', counts)}</p>
       <p className="mt-1 text-sm text-muted-foreground">{t('privacy')}</p>
-      {/* Export is the store hand's control. Import has none yet. */}
-      <div className="mt-4">
-        <ExportDataButton />
-      </div>
-      <div className="mt-2 flex flex-wrap gap-2">
+      <div className="mt-4 flex flex-wrap gap-2">
+        <DataFileButtons files={files} />
         <EraseButton onErased={onErased} />
       </div>
     </SettingsSection>
