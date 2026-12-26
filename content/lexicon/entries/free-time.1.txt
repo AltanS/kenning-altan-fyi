@@ -1,0 +1,211 @@
+[music]
+ex: This *music* is very beautiful. | Diese *Musik* ist sehr schön. | Esta *música* es muy bonita. | Bu *müzik* çok güzel.
+en: pl -
+de: pl -
+
+[song]
+ex: She is singing an old *song*. | Sie singt ein altes *Lied*. | Canta una *canción* vieja. | Eski bir *şarkı* söylüyor.
+de: also Song; pl Lieder
+
+[film]
+ex: The *film* is very long. | Der *Film* ist sehr lang. | La *película* es muy larga. | *Film* çok uzun.
+en: also movie
+de: pl Filme
+es: also peli, film
+
+[cinema]
+ex: The *cinema* is next to the bank. | Das *Kino* ist neben der Bank. | El *cine* está al lado del banco. | *Sinema* bankanın yanında.
+en: also movie theater, movies
+de: pl Kinos
+
+[newspaper]
+ex: The *newspaper* is on the table. | Die *Zeitung* liegt auf dem Tisch. | El *periódico* está en la mesa. | *Gazete* masada.
+en: also paper
+de: pl Zeitungen
+es: also diario
+
+[photo]
+ex: This is a *photo* of my family. | Das ist ein *Foto* von meiner Familie. | Es una *foto* de mi familia. | Bu, ailemin bir *fotoğrafı*.
+en: also photograph, picture
+de: near Bild; pl Fotos
+es: also fotografía; near imagen
+tr: also foto; near resim
+
+[sport]
+ex: *Sport* is good for the body. | *Sport* ist gut für den Körper. | El *deporte* es bueno para el cuerpo. | *Spor* vücut için iyidir.
+de: pl -
+
+[football]
+ex: The boys play *football* in the park. | Die Jungen spielen im Park *Fußball*. | Los chicos juegan al *fútbol* en el parque. | Erkek çocuklar parkta *futbol* oynuyor.
+en: also soccer; pl -
+de: pl -
+es: pl -
+
+[ball]
+ex: The dog wants the *ball*. | Der Hund will den *Ball*. | El perro quiere la *pelota*. | Köpek *topu* istiyor.
+de: pl Bälle
+es: also balón
+
+[game]
+ex: This *game* is very easy. | Dieses *Spiel* ist sehr einfach. | Este *juego* es muy fácil. | Bu *oyun* çok kolay.
+en: near match
+de: pl Spiele
+es: near partido
+tr: near maç
+
+[play.game]
+ex: The children *play* in the garden. | Die Kinder *spielen* im Garten. | Los niños *juegan* en el jardín. | Çocuklar bahçede *oynuyor*.
+es: near tocar
+tr: near çalmak
+
+[play.instrument]
+ex: My daughter *plays* the guitar. | Meine Tochter *spielt* Gitarre. | Mi hija *toca* la guitarra. | Kızım gitar *çalıyor*.
+es: near jugar
+tr: near oynamak
+
+[swim]
+ex: In summer we *swim* in the sea. | Im Sommer *schwimmen* wir im Meer. | En verano *nadamos* en el mar. | Yazın denizde *yüzüyoruz*.
+
+[dance]
+ex: They are *dancing* in the kitchen. | Sie *tanzen* in der Küche. | *Bailan* en la cocina. | Mutfakta *dans ediyorlar*.
+
+[sing]
+ex: My grandfather *sings* very well. | Mein Großvater *singt* sehr gut. | Mi abuelo *canta* muy bien. | Büyükbabam çok güzel *şarkı söylüyor*.
+
+[listen]
+ex: The teacher speaks and we *listen*. | Der Lehrer spricht und wir *hören zu*. | El profesor habla y nosotros *escuchamos*. | Öğretmen konuşuyor, biz *dinliyoruz*.
+en: near hear
+de: near hören
+es: near oír
+tr: near duymak
+
+[hear]
+ex: I *hear* a car. | Ich *höre* ein Auto. | *Oigo* un coche. | Bir araba sesi *duyuyorum*.
+en: near listen
+de: near zuhören
+es: near escuchar
+tr: also işitmek; near dinlemek
+
+[see]
+ex: I *see* a cat in the garden. | Ich *sehe* eine Katze im Garten. | *Veo* un gato en el jardín. | Bahçede bir kedi *görüyorum*.
+en: near look at
+de: near ansehen
+es: near mirar
+tr: near bakmak
+
+[look-at]
+ex: We want to *look at* the photos. | Wir wollen die Fotos *ansehen*. | Queremos *mirar* las fotos. | Fotoğraflara *bakmak* istiyoruz.
+en: near see
+de: also anschauen; near sehen
+es: near ver
+tr: near görmek
+
+[watch-tv]
+ex: Today I want to *watch television*. | Heute will ich *fernsehen*. | Hoy quiero *ver la televisión*. | Bugün *televizyon izlemek* istiyorum.
+en: also watch TV
+es: also ver la tele
+tr: also televizyon seyretmek
+
+[holiday.break]
+ex: My *holiday* starts tomorrow. | Mein *Urlaub* beginnt morgen. | Mis *vacaciones* empiezan mañana. | *Tatilim* yarın başlıyor.
+en: also holidays, vacation
+de: also Ferien; pl Urlaube
+
+[party]
+ex: The *party* was very good. | Die *Party* war sehr gut. | La *fiesta* fue muy buena. | *Parti* çok güzeldi.
+de: also Feier, Fest; pl Partys
+
+[go-out]
+ex: On Friday I want to *go out*. | Am Freitag will ich *ausgehen*. | El viernes quiero *salir*. | Cuma günü *dışarı çıkmak* istiyorum.
+tr: also çıkmak
+
+[meet.friends]
+ex: We are *meeting* at eight. | Wir *treffen uns* um acht. | *Quedamos* a las ocho. | Saat sekizde *buluşuyoruz*.
+en: also meet up
+de: also treffen; near kennenlernen
+es: also encontrarse, verse; near conocer
+tr: near tanışmak
+
+[hobby]
+ex: Music is my *hobby*. | Musik ist mein *Hobby*. | La música es mi *afición*. | Müzik benim *hobim*.
+de: pl Hobbys
+es: also hobby, pasatiempo
+
+[go-for-a-walk]
+ex: Today we want to *go for a walk*. | Heute wollen wir *spazieren gehen*. | Hoy queremos *pasear*. | Bugün *yürüyüş yapmak* istiyoruz.
+en: near walk
+de: also einen Spaziergang machen
+es: also dar un paseo; near caminar
+tr: also yürüyüşe çıkmak; near yürümek
+
+[swimming-pool]
+ex: The hotel has a *swimming pool*. | Das Hotel hat ein *Schwimmbad*. | El hotel tiene *piscina*. | Otelin *yüzme havuzu* var.
+en: also pool
+de: also Pool; pl Schwimmbäder
+es: also alberca, pileta
+tr: also havuz
+
+[concert]
+ex: The *concert* starts at nine. | Das *Konzert* beginnt um neun. | El *concierto* empieza a las nueve. | *Konser* saat dokuzda başlıyor.
+de: pl Konzerte
+
+[guitar]
+ex: This *guitar* is very old. | Diese *Gitarre* ist sehr alt. | Esta *guitarra* es muy vieja. | Bu *gitar* çok eski.
+de: pl Gitarren
+
+[radio]
+ex: There is a *radio* in the kitchen. | In der Küche ist ein *Radio*. | Hay una *radio* en la cocina. | Mutfakta bir *radyo* var.
+de: pl Radios
+
+[internet]
+ex: The *internet* is very slow today. | Das *Internet* ist heute sehr langsam. | Hoy *internet* va muy lento. | *İnternet* bugün çok yavaş.
+en: pl -
+de: pl -
+es: pl -
+
+[gift]
+ex: This *present* is from my brother. | Dieses *Geschenk* ist von meinem Bruder. | Este *regalo* es de mi hermano. | Bu *hediye* erkek kardeşimden.
+en: also gift
+de: pl Geschenke
+tr: also armağan
+
+[laugh]
+ex: The baby *laughs* a lot. | Das Baby *lacht* viel. | El bebé *se ríe* mucho. | Bebek çok *gülüyor*.
+en: near smile
+de: near lächeln
+es: also reír; near sonreír
+tr: near gülümsemek
+
+[free-time]
+ex: I don't have much *free time*. | Ich habe nicht viel *Freizeit*. | No tengo mucho *tiempo libre*. | Fazla *boş zamanım* yok.
+en: also spare time; pl -
+de: pl -
+es: pl -
+tr: also boş vakit
+
+[win]
+ex: My friend often *wins*. | Mein Freund *gewinnt* oft. | Mi amigo *gana* a menudo. | Arkadaşım sık sık *kazanıyor*.
+
+[interesting]
+ex: The story is very *interesting*. | Die Geschichte ist sehr *interessant*. | La historia es muy *interesante*. | Hikâye çok *ilginç*.
+tr: also enteresan, ilgi çekici
+
+[boring]
+ex: This film is very *boring*. | Dieser Film ist sehr *langweilig*. | Esta película es muy *aburrida*. | Bu film çok *sıkıcı*.
+
+[story]
+ex: The children love this *story*. | Die Kinder lieben diese *Geschichte*. | A los niños les encanta esta *historia*. | Çocuklar bu *hikâyeyi* çok seviyor.
+de: near Märchen; pl Geschichten
+es: also cuento
+tr: also öykü; near masal; var hikaye
+
+[send]
+ex: I'm *sending* you a photo. | Ich *schicke* dir ein Foto. | Te *envío* una foto. | Sana bir fotoğraf *gönderiyorum*.
+de: also senden
+es: also mandar
+tr: also yollamak
+
+[message]
+ex: I have a *message* from Ana. | Ich habe eine *Nachricht* von Ana. | Tengo un *mensaje* de Ana. | Ana'dan bir *mesajım* var.
+en: also text, text message
+de: also SMS; pl Nachrichten

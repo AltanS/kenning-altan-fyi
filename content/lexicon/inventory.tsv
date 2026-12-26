@@ -1,0 +1,1501 @@
+id	topic	band	pos	en	de	es	tr	hint.en	hint.de	hint.es	hint.tr
+hello	first-words	1	phrase	hello	hallo	hola	merhaba				
+good-morning	first-words	1	phrase	good morning	guten Morgen	buenos días	günaydın				
+good-afternoon	first-words	1	phrase	good afternoon	guten Tag	buenas tardes	iyi günler	after midday	am Nachmittag	después de comer	öğleden sonra
+good-evening	first-words	1	phrase	good evening	guten Abend	buenas noches	iyi akşamlar	when you arrive	wenn du kommst	al llegar	gelince
+good-night	first-words	1	phrase	good night	gute Nacht	buenas noches	iyi geceler	before you sleep	vor dem Schlafen	antes de dormir	uyumadan önce
+goodbye	first-words	1	phrase	goodbye	auf Wiedersehen	adiós	hoşça kal				
+see-you-later	first-words	1	phrase	see you later	bis später	hasta luego	görüşürüz				
+please	first-words	1	adv	please	bitte	por favor	lütfen	when you ask for something	wenn du um etwas bittest	cuando pides algo	bir şey isterken
+thank-you	first-words	1	phrase	thank you	danke	gracias	teşekkür ederim				
+you-are-welcome	first-words	1	phrase	you're welcome	gern geschehen	de nada	rica ederim	after a thank you	nach einem Dank	después de un gracias	teşekkürden sonra
+sorry	first-words	1	phrase	I'm sorry	es tut mir leid	lo siento	özür dilerim				
+excuse-me	first-words	1	phrase	excuse me	Entschuldigung	perdón	affedersiniz	to speak to a stranger	um jemanden anzusprechen	para llamar la atención	birine seslenirken
+yes	first-words	1	adv	yes	ja	sí	evet				
+no	first-words	1	adv	no	nein	no	hayır	as an answer	als Antwort	como respuesta	cevap olarak
+okay	first-words	1	phrase	okay	okay	vale	tamam				
+not	first-words	1	function	not	nicht	no	değil	inside a sentence	mitten im Satz	dentro de una frase	cümle içinde
+and	first-words	1	function	and	und	y	ve				
+or	first-words	1	function	or	oder	o	veya				
+but	first-words	1	function	but	aber	pero	ama				
+because	first-words	1	function	because	weil	porque	çünkü				
+too	first-words	1	adv	too	auch	también	de	as in "me too"	wie in "ich auch"	como en "yo también"	"ben de" gibi
+what	first-words	1	function	what	was	qué	ne				
+who	first-words	1	function	who	wer	quién	kim				
+where	first-words	1	function	where	wo	dónde	nerede				
+when	first-words	1	function	when	wann	cuándo	ne zaman	in questions	in Fragen	en preguntas	sorularda
+why	first-words	1	function	why	warum	por qué	neden	in questions	in Fragen	en preguntas	sorularda
+how	first-words	1	function	how	wie	cómo	nasıl	in questions	in Fragen	en preguntas	sorularda
+how-much	first-words	1	function	how much	wie viel	cuánto	ne kadar				
+here	first-words	1	adv	here	hier	aquí	burada				
+there	first-words	1	adv	there	dort	allí	orada	in that place	an jenem Ort	en aquel lugar	o yerde
+this	first-words	1	function	this	das	esto	bu	you point at something near	du zeigst auf etwas in der Nähe	señalas algo cercano	yakın bir şeyi gösterirken
+i	first-words	1	function	I	ich	yo	ben				
+you.one	first-words	1	function	you	du	tú	sen	to one friend	zu einem Freund	a un amigo	bir arkadaşa
+you.formal	first-words	1	function	you	Sie	usted	siz	to one stranger, polite	höflich zu einer Person	a una persona, con respeto	bir kişiye, kibarca
+he	first-words	1	function	he	er	él	o	a man	ein Mann	un hombre	erkek
+she	first-words	1	function	she	sie	ella	o	a woman	eine Frau	una mujer	kadın
+we	first-words	1	function	we	wir	nosotros	biz				
+you.several	first-words	1	function	you	ihr	vosotros	siz	to several friends	zu mehreren Freunden	a varios amigos	birkaç arkadaşa
+they	first-words	1	function	they	sie	ellos	onlar	several people	mehrere Personen	varias personas	birden çok kişi
+my-name-is	first-words	1	phrase	my name is	ich heiße	me llamo	benim adım				
+how-are-you	first-words	1	phrase	how are you?	wie geht's?	¿cómo estás?	nasılsın?				
+nice-to-meet-you	first-words	1	phrase	nice to meet you	freut mich	mucho gusto	memnun oldum				
+welcome	first-words	1	phrase	welcome	willkommen	bienvenido	hoş geldin	to a person who arrives	zu jemandem, der ankommt	a alguien que llega	gelen birine
+speak	first-words	1	verb	speak	sprechen	hablar	konuşmak				
+understand	first-words	1	verb	understand	verstehen	entender	anlamak				
+want	first-words	1	verb	want	wollen	querer	istemek	to wish for something	einen Wunsch haben	desear algo	bir dileği olmak
+like	first-words	1	verb	like	mögen	gustar	sevmek	things, food, music	Dinge, Essen, Musik	cosas, comida, música	eşya, yemek, müzik
+do	first-words	1	verb	do	machen	hacer	yapmak				
+go	first-words	1	verb	go	gehen	ir	gitmek				
+come	first-words	1	verb	come	kommen	venir	gelmek				
+good	first-words	1	adj	good	gut	bueno	iyi	not bad	nicht schlecht	no malo	kötü değil
+bad	first-words	1	adj	bad	schlecht	malo	kötü				
+very	first-words	1	adv	very	sehr	muy	çok	before an adjective	vor einem Adjektiv	delante de un adjetivo	sıfattan önce
+with	first-words	1	function	with	mit	con	ile				
+for	first-words	1	function	for	für	para	için	who gets it	wer es bekommt	quién lo recibe	kimin alacağını söyler
+nothing	first-words	1	function	nothing	nichts	nada	hiçbir şey				
+something	first-words	1	function	something	etwas	algo	bir şey				
+maybe	first-words	1	adv	maybe	vielleicht	quizás	belki				
+of-course	first-words	1	phrase	of course	natürlich	claro	tabii	as an answer	als Antwort	como respuesta	cevap olarak
+there-is	first-words	1	phrase	there is	es gibt	hay	var				
+man	people	1	noun	man	der Mann	el hombre	adam	a person	eine Person	una persona	kişi
+woman	people	1	noun	woman	die Frau	la mujer	kadın	a person	eine Person	una persona	kişi
+child	people	1	noun	child	das Kind	el niño	çocuk				
+boy	people	1	noun	boy	der Junge	el chico	erkek çocuk				
+girl	people	1	noun	girl	das Mädchen	la chica	kız	a child or a young person	ein Kind	una niña o una joven	küçük ya da genç
+baby	people	1	noun	baby	das Baby	el bebé	bebek	very small child	sehr kleines Kind	niño muy pequeño	çok küçük çocuk
+mother	people	1	noun	mother	die Mutter	la madre	anne				
+father	people	1	noun	father	der Vater	el padre	baba				
+parents	people	1	noun	parents(pl)	die Eltern(pl)	los padres(pl)	anne baba	mother and father	Mutter und Vater	madre y padre	ikisi birden
+brother	people	1	noun	brother	der Bruder	el hermano	erkek kardeş				
+sister	people	1	noun	sister	die Schwester	la hermana	kız kardeş				
+son	people	1	noun	son	der Sohn	el hijo	oğul				
+daughter	people	1	noun	daughter	die Tochter	la hija	kız	child of her parents	Kind ihrer Eltern	de sus padres	evlat
+husband	people	1	noun	husband	der Ehemann	el marido	koca				
+wife	people	1	noun	wife	die Ehefrau	la esposa	karı				
+family	people	1	noun	family	die Familie	la familia	aile				
+grandmother	people	1	noun	grandmother	die Großmutter	la abuela	büyükanne				
+grandfather	people	1	noun	grandfather	der Großvater	el abuelo	büyükbaba				
+friend	people	1	noun	friend	der Freund	el amigo	arkadaş	someone you like and know well	jemand, den du gut kennst	alguien que conoces bien	iyi tanıdığın biri
+person	people	1	noun	person	die Person	la persona	kişi				
+people	people	1	noun	people(pl)	die Leute(pl)	la gente	insanlar(pl)				
+neighbour	people	1	noun	neighbour	der Nachbar	el vecino	komşu				
+name	people	1	noun	name	der Name	el nombre	isim				
+married	people	1	adj	married	verheiratet	casado	evli				
+meet.first	people	1	verb	meet	kennenlernen	conocer	tanışmak	for the first time	zum ersten Mal	por primera vez	ilk kez
+know.person	people	1	verb	know	kennen	conocer	tanımak	a person	eine Person	a una persona	bir kişiyi
+love	people	1	verb	love	lieben	querer	sevmek	a person	eine Person	a una persona	bir kişiyi
+help.verb	people	1	verb	help	helfen	ayudar	yardım etmek	the action	die Handlung	la acción	eylem
+live.reside	people	1	verb	live	wohnen	vivir	oturmak	have your home somewhere	ein Zuhause haben	tener la casa en un lugar	evi bir yerde olmak
+invite	people	1	verb	invite	einladen	invitar	davet etmek				
+visit	people	1	verb	visit	besuchen	visitar	ziyaret etmek				
+call.phone	people	1	verb	call	anrufen	llamar	aramak	by phone	mit dem Telefon	por teléfono	telefonla
+ask	people	1	verb	ask	fragen	preguntar	sormak	a question	eine Frage stellen	hacer una pregunta	soru yöneltmek
+answer.verb	people	1	verb	answer	antworten	contestar	cevap vermek	the action	die Handlung	la acción	eylem
+say	people	1	verb	say	sagen	decir	söylemek				
+wait	people	1	verb	wait	warten	esperar	beklemek	for a bus or a person	auf den Bus oder eine Person	el autobús o a una persona	otobüsü ya da birini
+together	people	1	adv	together	zusammen	juntos	birlikte				
+alone	people	1	adj	alone	allein	solo	yalnız	without other people	ohne andere Leute	sin compañía	yanında kimse yok
+young	people	1	adj	young	jung	joven	genç				
+old.person	people	1	adj	old	alt	viejo	yaşlı	a person	eine Person	una persona	kişi
+house	home	1	noun	house	das Haus	la casa	ev				
+flat	home	1	noun	flat	die Wohnung	el piso	daire	a home in a building	ein Zuhause in einem Gebäude	una vivienda en un edificio	binada bir konut
+room	home	1	noun	room	das Zimmer	la habitación	oda	in a house	in einem Haus	en una casa	evin içinde
+kitchen	home	1	noun	kitchen	die Küche	la cocina	mutfak	the room	der Raum	el cuarto	oda olarak
+bathroom	home	1	noun	bathroom	das Badezimmer	el baño	banyo				
+bedroom	home	1	noun	bedroom	das Schlafzimmer	el dormitorio	yatak odası				
+living-room	home	1	noun	living room	das Wohnzimmer	el salón	oturma odası				
+door	home	1	noun	door	die Tür	la puerta	kapı				
+window	home	1	noun	window	das Fenster	la ventana	pencere				
+table	home	1	noun	table	der Tisch	la mesa	masa	furniture	Möbel	mueble	mobilya
+chair	home	1	noun	chair	der Stuhl	la silla	sandalye				
+bed	home	1	noun	bed	das Bett	la cama	yatak				
+lamp	home	1	noun	lamp	die Lampe	la lámpara	lamba				
+light.lamp	home	1	noun	light	das Licht	la luz	ışık	you turn it on	man macht es an	se enciende	açılır, kapanır
+key.lock	home	1	noun	key	der Schlüssel	la llave	anahtar	for a door	für die Tür	para la puerta	kapı için
+toilet	home	1	noun	toilet	die Toilette	el servicio	tuvalet	the small room	der kleine Raum	el cuarto pequeño	küçük oda
+shower	home	1	noun	shower	die Dusche	la ducha	duş	the thing in the bathroom	im Badezimmer	en el baño	banyoda
+garden	home	1	noun	garden	der Garten	el jardín	bahçe				
+floor.ground	home	1	noun	floor	der Boden	el suelo	yer	you walk on it	man geht darauf	se pisa	üzerinde yürünür
+wall	home	1	noun	wall	die Wand	la pared	duvar				
+cupboard	home	1	noun	cupboard	der Schrank	el armario	dolap				
+sofa	home	1	noun	sofa	das Sofa	el sofá	kanepe				
+at-home	home	1	phrase	at home	zu Hause	en casa	evde				
+picture	home	1	noun	picture	das Bild	el cuadro	resim	it hangs on the wall	es hängt an der Wand	está en la pared	duvarda asılı
+fridge	home	1	noun	fridge	der Kühlschrank	la nevera	buzdolabı				
+glass.drink	home	1	noun	glass	das Glas	el vaso	bardak	you drink from it	man trinkt daraus	para beber	içmek için
+cup	home	1	noun	cup	die Tasse	la taza	fincan	for coffee or tea	für Kaffee oder Tee	para café o té	kahve ya da çay için
+plate	home	1	noun	plate	der Teller	el plato	tabak	you eat from it	man isst davon	se come en él	içinden yemek yenir
+knife	home	1	noun	knife	das Messer	el cuchillo	bıçak				
+fork	home	1	noun	fork	die Gabel	el tenedor	çatal				
+spoon	home	1	noun	spoon	der Löffel	la cuchara	kaşık				
+clean.verb	home	1	verb	clean	putzen	limpiar	temizlemek	the action	die Handlung	la acción	eylem
+wash	home	1	verb	wash	waschen	lavar	yıkamak				
+open.verb	home	1	verb	open	öffnen	abrir	açmak	a door or a window	eine Tür oder ein Fenster	una puerta o una ventana	kapıyı ya da pencereyi
+close	home	1	verb	close	schließen	cerrar	kapatmak	a door or a window	eine Tür oder ein Fenster	una puerta o una ventana	kapıyı ya da pencereyi
+sleep.verb	home	1	verb	sleep	schlafen	dormir	uyumak	the action	die Handlung	la acción	eylem
+phone	home	1	noun	phone	das Telefon	el teléfono	telefon				
+television	home	1	noun	television	der Fernseher	la televisión	televizyon				
+clean.adj	home	1	adj	clean	sauber	limpio	temiz	not dirty	ohne Schmutz	sin suciedad	üzerinde kir yok
+dirty	home	1	adj	dirty	schmutzig	sucio	kirli				
+water	food	1	noun	water	das Wasser	el agua(f)	su	the drink	das Getränk	la bebida	içecek
+bread	food	1	noun	bread	das Brot	el pan	ekmek				
+milk	food	1	noun	milk	die Milch	la leche	süt				
+coffee	food	1	noun	coffee	der Kaffee	el café	kahve	the drink	das Getränk	la bebida	içecek
+tea	food	1	noun	tea	der Tee	el té	çay	the drink	das Getränk	la bebida	içecek
+juice	food	1	noun	juice	der Saft	el zumo	meyve suyu				
+egg	food	1	noun	egg	das Ei	el huevo	yumurta				
+cheese	food	1	noun	cheese	der Käse	el queso	peynir				
+butter	food	1	noun	butter	die Butter	la mantequilla	tereyağı				
+meat	food	1	noun	meat	das Fleisch	la carne	et				
+chicken.food	food	1	noun	chicken	das Hähnchen	el pollo	tavuk	food	Essen	comida	yemek
+fish.food	food	1	noun	fish	der Fisch	el pescado	balık	food	Essen	comida	yemek
+rice	food	1	noun	rice	der Reis	el arroz	pirinç				
+pasta	food	1	noun	pasta	die Nudeln(pl)	la pasta	makarna				
+potato	food	1	noun	potato	die Kartoffel	la patata	patates				
+tomato	food	1	noun	tomato	die Tomate	el tomate	domates				
+onion	food	1	noun	onion	die Zwiebel	la cebolla	soğan				
+salad	food	1	noun	salad	der Salat	la ensalada	salata				
+soup	food	1	noun	soup	die Suppe	la sopa	çorba				
+vegetable	food	1	noun	vegetable	das Gemüse	la verdura	sebze				
+fruit	food	1	noun	fruit	das Obst	la fruta	meyve				
+apple	food	1	noun	apple	der Apfel	la manzana	elma				
+banana	food	1	noun	banana	die Banane	el plátano	muz				
+orange.fruit	food	1	noun	orange	die Orange	la naranja	portakal	the fruit	die Frucht	la fruta	meyve
+sugar	food	1	noun	sugar	der Zucker	el azúcar	şeker	white and sweet, for tea	weiß und süß, für den Tee	blanco y dulce, para el té	beyaz ve tatlı, çay için
+salt	food	1	noun	salt	das Salz	la sal	tuz				
+cake	food	1	noun	cake	der Kuchen	la tarta	pasta	sweet, for a birthday	süß, zum Geburtstag	dulce, de cumpleaños	tatlı, doğum gününde
+chocolate	food	1	noun	chocolate	die Schokolade	el chocolate	çikolata				
+breakfast	food	1	noun	breakfast	das Frühstück	el desayuno	kahvaltı				
+lunch	food	1	noun	lunch	das Mittagessen	la comida	öğle yemeği	at midday	am Mittag	a mediodía	öğlen
+dinner	food	1	noun	dinner	das Abendessen	la cena	akşam yemeği	in the evening	am Abend	por la noche	akşamları
+food	food	1	noun	food	das Essen	la comida	yemek	what you eat	was man isst	lo que se come	yenen şey
+drink.verb	food	1	verb	drink	trinken	beber	içmek				
+eat	food	1	verb	eat	essen	comer	yemek	the action	die Handlung	la acción	eylem
+cook.verb	food	1	verb	cook	kochen	cocinar	yemek yapmak	to make a meal	Essen machen	preparar la comida	mutfakta
+i-am-hungry	food	1	phrase	I'm hungry	ich habe Hunger	tengo hambre	acıktım				
+i-am-thirsty	food	1	phrase	I'm thirsty	ich habe Durst	tengo sed	susadım				
+tasty	food	1	adj	tasty	lecker	rico	lezzetli	food	vom Essen	comida	yemek için
+bottle	food	1	noun	bottle	die Flasche	la botella	şişe				
+order.food	food	1	verb	order	bestellen	pedir	sipariş vermek	in a restaurant	im Restaurant	en un restaurante	restoranda
+zero	shopping	1	function	zero	null	cero	sıfır				
+one	shopping	1	function	one	eins	uno	bir	the number	die Zahl	el número	sayı
+two	shopping	1	function	two	zwei	dos	iki				
+three	shopping	1	function	three	drei	tres	üç				
+four	shopping	1	function	four	vier	cuatro	dört				
+five	shopping	1	function	five	fünf	cinco	beş				
+six	shopping	1	function	six	sechs	seis	altı				
+seven	shopping	1	function	seven	sieben	siete	yedi				
+eight	shopping	1	function	eight	acht	ocho	sekiz				
+nine	shopping	1	function	nine	neun	nueve	dokuz				
+ten	shopping	1	function	ten	zehn	diez	on				
+eleven	shopping	1	function	eleven	elf	once	on bir				
+twelve	shopping	1	function	twelve	zwölf	doce	on iki				
+twenty	shopping	1	function	twenty	zwanzig	veinte	yirmi				
+hundred	shopping	1	function	hundred	hundert	cien	yüz	the number	die Zahl	el número	sayı
+thousand	shopping	1	function	thousand	tausend	mil	bin				
+money	shopping	1	noun	money	das Geld	el dinero	para				
+price	shopping	1	noun	price	der Preis	el precio	fiyat	what it costs	was es kostet	lo que cuesta	ne kadar olduğu
+shop.place	shopping	1	noun	shop	das Geschäft	la tienda	dükkân	you buy things there	dort kauft man ein	allí se compra	alışveriş yapılan yer
+supermarket	shopping	1	noun	supermarket	der Supermarkt	el supermercado	süpermarket				
+buy	shopping	1	verb	buy	kaufen	comprar	satın almak				
+sell	shopping	1	verb	sell	verkaufen	vender	satmak				
+pay	shopping	1	verb	pay	bezahlen	pagar	ödemek				
+how-much-is-it	shopping	1	phrase	how much is it?	was kostet das?	¿cuánto cuesta?	bu ne kadar?	the price	der Preis	el precio	fiyat
+expensive	shopping	1	adj	expensive	teuer	caro	pahalı				
+cheap	shopping	1	adj	cheap	billig	barato	ucuz				
+bag	shopping	1	noun	bag	die Tasche	el bolso	çanta	you carry it with you	man trägt sie bei sich	se lleva en la mano	elde taşınır
+clothes	shopping	1	noun	clothes(pl)	die Kleidung	la ropa	giysi				
+shoe	shopping	1	noun	shoe	der Schuh	el zapato	ayakkabı				
+shirt	shopping	1	noun	shirt	das Hemd	la camisa	gömlek				
+trousers	shopping	1	noun	trousers(pl)	die Hose	los pantalones(pl)	pantolon				
+dress	shopping	1	noun	dress	das Kleid	el vestido	elbise	for a woman or a girl	für eine Frau oder ein Mädchen	de mujer	kadın için
+i-need	shopping	1	phrase	I need	ich brauche	necesito	ihtiyacım var				
+give	shopping	1	verb	give	geben	dar	vermek				
+take	shopping	1	verb	take	nehmen	coger	almak	with your hand	mit der Hand	con la mano	elle
+open.adj	shopping	1	adj	open	offen	abierto	açık	a shop, not closed	ein Geschäft, nicht zu	una tienda, no cerrada	dükkân, kapalı değil
+closed	shopping	1	adj	closed	geschlossen	cerrado	kapalı				
+look-for	shopping	1	verb	look for	suchen	buscar	aramak	something you lost	etwas, das du verloren hast	algo que has perdido	kaybettiğin bir şeyi
+find	shopping	1	verb	find	finden	encontrar	bulmak				
+shop.groceries	shopping	1	verb	go shopping	einkaufen	hacer la compra	alışveriş yapmak	for food	Lebensmittel	de comida	yiyecek için
+city	town	1	noun	city	die Stadt	la ciudad	şehir				
+village	town	1	noun	village	das Dorf	el pueblo	köy				
+country	town	1	noun	country	das Land	el país	ülke	like Spain or Turkey	wie Spanien oder die Türkei	como España o Turquía	İspanya ya da Türkiye gibi
+street	town	1	noun	street	die Straße	la calle	sokak				
+way	town	1	noun	way	der Weg	el camino	yol	the way to a place	zu einem Ort	a un lugar	bir yere giden
+car	town	1	noun	car	das Auto	el coche	araba				
+bus	town	1	noun	bus	der Bus	el autobús	otobüs				
+train	town	1	noun	train	der Zug	el tren	tren	it goes on rails	er fährt auf Schienen	va sobre raíles	raylarda gider
+bicycle	town	1	noun	bicycle	das Fahrrad	la bicicleta	bisiklet				
+aeroplane	town	1	noun	plane	das Flugzeug	el avión	uçak				
+underground	town	1	noun	underground	die U-Bahn	el metro	metro	the train under the city	der Zug unter der Stadt	el tren bajo la ciudad	yer altındaki tren
+station	town	1	noun	station	der Bahnhof	la estación	istasyon	for trains	für Züge	de trenes	tren için
+bus-stop	town	1	noun	bus stop	die Haltestelle	la parada	durak				
+airport	town	1	noun	airport	der Flughafen	el aeropuerto	havaalanı				
+ticket.travel	town	1	noun	ticket	die Fahrkarte	el billete	bilet	for the bus or the train	für Bus oder Bahn	de autobús o tren	otobüs ya da tren için
+hotel	town	1	noun	hotel	das Hotel	el hotel	otel				
+restaurant	town	1	noun	restaurant	das Restaurant	el restaurante	restoran				
+cafe	town	1	noun	café	das Café	la cafetería	kafe	the place	der Ort	el lugar	mekân
+bank.money	town	1	noun	bank	die Bank	el banco	banka	for money	für Geld	para el dinero	para için
+park	town	1	noun	park	der Park	el parque	park	trees and grass in a city	Bäume und Gras in der Stadt	árboles y hierba en la ciudad	şehirde ağaçlı yer
+map	town	1	noun	map	die Karte	el mapa	harita	it shows streets and places	sie zeigt Straßen und Orte	muestra calles y lugares	sokakları ve yerleri gösterir
+trip	town	1	noun	trip	die Reise	el viaje	yolculuk				
+suitcase	town	1	noun	suitcase	der Koffer	la maleta	bavul				
+passport	town	1	noun	passport	der Reisepass	el pasaporte	pasaport				
+left	town	1	adv	left	links	a la izquierda	solda	the side	die Seite	el lado	yön
+right.direction	town	1	adv	right	rechts	a la derecha	sağda	the side	die Seite	el lado	yön
+straight-on	town	1	adv	straight on	geradeaus	todo recto	düz	the way to go	die Richtung	la dirección	yön
+near.place	town	1	adv	near	nah	cerca	yakın	a place	ein Ort	un lugar	yer
+far	town	1	adv	far	weit	lejos	uzak				
+drive	town	1	verb	drive	Auto fahren	conducir	araba kullanmak				
+travel.verb	town	1	verb	travel	reisen	viajar	seyahat etmek				
+arrive	town	1	verb	arrive	ankommen	llegar	varmak	at a place	an einem Ort	a un lugar	bir yere
+depart	town	1	verb	leave	abfahren	salir	kalkmak	a train or a bus	ein Zug oder ein Bus	un tren o un autobús	tren ya da otobüs
+get-on	town	1	verb	get on	einsteigen	subir	binmek	a bus or a train	in den Bus oder den Zug	al autobús o al tren	otobüse ya da trene
+get-off	town	1	verb	get off	aussteigen	bajar	inmek	a bus or a train	aus dem Bus oder dem Zug	del autobús o del tren	otobüsten ya da trenden
+go-back	town	1	verb	go back	zurückgehen	volver	dönmek	to a place	an einen Ort	a un lugar	bir yere
+walk	town	1	verb	walk	zu Fuß gehen	caminar	yürümek				
+place	town	1	noun	place	der Ort	el lugar	yer	on the map	auf der Karte	en el mapa	haritada
+square	town	1	noun	square	der Platz	la plaza	meydan	in a town	in einer Stadt	en una ciudad	şehirde
+address	town	1	noun	address	die Adresse	la dirección	adres	street and number	Straße und Nummer	calle y número	sokak ve numara
+hour	time	1	noun	hour	die Stunde	la hora	saat	60 minutes	60 Minuten	60 minutos	60 dakika
+minute	time	1	noun	minute	die Minute	el minuto	dakika				
+clock	time	1	noun	clock	die Uhr	el reloj	saat	the thing on the wall	das Ding an der Wand	el objeto en la pared	duvardaki eşya
+day	time	1	noun	day	der Tag	el día	gün				
+week	time	1	noun	week	die Woche	la semana	hafta				
+month	time	1	noun	month	der Monat	el mes	ay	about 30 days	etwa 30 Tage	unos 30 días	yaklaşık 30 gün
+year	time	1	noun	year	das Jahr	el año	yıl				
+today	time	1	adv	today	heute	hoy	bugün				
+tomorrow	time	1	adv	tomorrow	morgen	mañana	yarın	the next day	der nächste Tag	el día siguiente	bir sonraki gün
+yesterday	time	1	adv	yesterday	gestern	ayer	dün				
+now	time	1	adv	now	jetzt	ahora	şimdi				
+morning	time	1	noun	morning	der Morgen	la mañana	sabah	part of the day	Teil des Tages	parte del día	günün bölümü
+afternoon	time	1	noun	afternoon	der Nachmittag	la tarde	öğleden sonra	about 2 to 6 o'clock	etwa 14 bis 18 Uhr	de 2 a 6, más o menos	yaklaşık 2 ile 6 arası
+evening	time	1	noun	evening	der Abend	la noche	akşam	when you have dinner	wenn man zu Abend isst	la hora de cenar	yemek vakti
+night	time	1	noun	night	die Nacht	la noche	gece	when people sleep	wenn man schläft	cuando se duerme	uyku vakti
+monday	time	1	noun	Monday	der Montag	el lunes	pazartesi				
+tuesday	time	1	noun	Tuesday	der Dienstag	el martes	salı				
+wednesday	time	1	noun	Wednesday	der Mittwoch	el miércoles	çarşamba				
+thursday	time	1	noun	Thursday	der Donnerstag	el jueves	perşembe				
+friday	time	1	noun	Friday	der Freitag	el viernes	cuma				
+saturday	time	1	noun	Saturday	der Samstag	el sábado	cumartesi				
+sunday	time	1	noun	Sunday	der Sonntag	el domingo	pazar	day of the week	Wochentag	día de la semana	haftanın günü
+always	time	1	adv	always	immer	siempre	her zaman				
+often	time	1	adv	often	oft	a menudo	sık sık				
+sometimes	time	1	adv	sometimes	manchmal	a veces	bazen				
+never	time	1	adv	never	nie	nunca	hiç	not one time	kein einziges Mal	ninguna vez	tek bir kez bile
+early	time	1	adv	early	früh	temprano	erken				
+late	time	1	adv	late	spät	tarde	geç	the time	die Zeit	la hora	zaman
+then	time	1	adv	then	dann	luego	sonra	what comes next	was als Nächstes kommt	lo que sigue	ardından gelen
+weekend	time	1	noun	weekend	das Wochenende	el fin de semana	hafta sonu				
+birthday	time	1	noun	birthday	der Geburtstag	el cumpleaños	doğum günü				
+get-up	time	1	verb	get up	aufstehen	levantarse	kalkmak	in the morning	am Morgen	por la mañana	sabahleyin
+start	time	1	verb	start	anfangen	empezar	başlamak				
+finish	time	1	verb	finish	aufhören	terminar	bitmek	a lesson or a film, it is over	eine Stunde oder ein Film ist zu Ende	una clase o una película llega al final	ders ya da film sona erer
+every-day	time	1	phrase	every day	jeden Tag	todos los días	her gün				
+time.general	time	1	noun	time	die Zeit	el tiempo	zaman	hours and days	Stunden und Tage	horas y días	saatler ve günler
+soon	time	1	adv	soon	bald	pronto	yakında				
+still	time	1	adv	still	noch	todavía	hâlâ	it has not ended	es ist nicht zu Ende	no ha terminado	bitmedi
+what-time-is-it	time	1	phrase	what time is it?	wie spät ist es?	¿qué hora es?	saat kaç?				
+date	time	1	noun	date	das Datum	la fecha	tarih	day, month and year	Tag, Monat und Jahr	día, mes y año	gün, ay ve yıl
+work.noun	work	1	noun	work	die Arbeit	el trabajo	iş	the job	die Tätigkeit	el empleo	görev yeri
+work.verb	work	1	verb	work	arbeiten	trabajar	çalışmak	the action	die Handlung	la acción	eylem
+school	work	1	noun	school	die Schule	la escuela	okul				
+teacher	work	1	noun	teacher	der Lehrer	el profesor	öğretmen				
+pupil	work	1	noun	pupil	der Schüler	el alumno	öğrenci	at school	in der Schule	en la escuela	okulda
+student	work	1	noun	student	der Student	el/la estudiante	öğrenci	at university	an der Universität	en la universidad	üniversitede
+class.group	work	1	noun	class	die Klasse	la clase	sınıf	the group of pupils	die Gruppe von Schülern	el grupo de alumnos	öğrenci grubu
+lesson	work	1	noun	lesson	der Unterricht	la clase	ders	the hour with a teacher	die Zeit mit dem Lehrer	la hora con el profesor	öğretmenle geçen saat
+book	work	1	noun	book	das Buch	el libro	kitap	you read it	man liest es	se lee	okunur
+notebook	work	1	noun	notebook	das Heft	el cuaderno	defter	for writing, paper	zum Schreiben, aus Papier	para escribir, de papel	yazmak için, kâğıttan
+pen	work	1	noun	pen	der Kugelschreiber	el bolígrafo	kalem				
+paper	work	1	noun	paper	das Papier	el papel	kâğıt	you write on it	man schreibt darauf	se escribe en él	üzerine yazılır
+word	work	1	noun	word	das Wort	la palabra	kelime				
+language	work	1	noun	language	die Sprache	el idioma	dil	like German or Spanish	wie Deutsch oder Spanisch	como el alemán o el español	Almanca ya da İspanyolca gibi
+sentence	work	1	noun	sentence	der Satz	la frase	cümle	several words together	mehrere Wörter zusammen	varias palabras juntas	birkaç kelime bir arada
+question	work	1	noun	question	die Frage	la pregunta	soru				
+answer.noun	work	1	noun	answer	die Antwort	la respuesta	cevap	to a question	auf eine Frage	a una pregunta	bir soruya
+homework	work	1	noun	homework	die Hausaufgabe	los deberes(pl)	ödev				
+exam	work	1	noun	exam	die Prüfung	el examen	sınav				
+university	work	1	noun	university	die Universität	la universidad	üniversite				
+learn	work	1	verb	learn	lernen	aprender	öğrenmek	something new	etwas Neues	algo nuevo	yeni bir şey
+study	work	1	verb	study	lernen	estudiar	ders çalışmak	for an exam	für eine Prüfung	para un examen	sınav için
+read	work	1	verb	read	lesen	leer	okumak				
+write	work	1	verb	write	schreiben	escribir	yazmak				
+computer	work	1	noun	computer	der Computer	el ordenador	bilgisayar				
+office	work	1	noun	office	das Büro	la oficina	ofis				
+job.occupation	work	1	noun	profession	der Beruf	la profesión	meslek				
+know.fact	work	1	verb	know	wissen	saber	bilmek	a fact	eine Tatsache	un dato	bir bilgiyi
+explain	work	1	verb	explain	erklären	explicar	açıklamak				
+repeat	work	1	verb	repeat	wiederholen	repetir	tekrar etmek				
+think	work	1	verb	think	denken	pensar	düşünmek				
+forget	work	1	verb	forget	vergessen	olvidar	unutmak				
+remember	work	1	verb	remember	sich erinnern	recordar	hatırlamak				
+easy	work	1	adj	easy	einfach	fácil	kolay	not difficult	nicht schwierig	no difícil	zor değil
+difficult	work	1	adj	difficult	schwierig	difícil	zor				
+right.correct	work	1	adj	right	richtig	correcto	doğru	an answer without a mistake	eine Antwort ohne Fehler	una respuesta sin errores	hatasız cevap
+wrong	work	1	adj	wrong	falsch	incorrecto	yanlış				
+number	work	1	noun	number	die Zahl	el número	sayı	like 7 or 100	wie 7 oder 100	como 7 o 100	7 ya da 100 gibi
+email	work	1	noun	email	die E-Mail	el correo electrónico	e-posta				
+break.rest	work	1	noun	break	die Pause	el descanso	mola	between two lessons or at work	zwischen zwei Stunden oder bei der Arbeit	entre dos clases o en el trabajo	iki ders arasında ya da işte
+body	body	1	noun	body	der Körper	el cuerpo	vücut				
+head	body	1	noun	head	der Kopf	la cabeza	baş				
+face	body	1	noun	face	das Gesicht	la cara	yüz	eyes, nose and mouth	Augen, Nase und Mund	ojos, nariz y boca	göz, burun ve ağız
+eye	body	1	noun	eye	das Auge	el ojo	göz				
+ear	body	1	noun	ear	das Ohr	la oreja	kulak				
+nose	body	1	noun	nose	die Nase	la nariz	burun				
+mouth	body	1	noun	mouth	der Mund	la boca	ağız				
+tooth	body	1	noun	tooth	der Zahn	el diente	diş				
+hair	body	1	noun	hair	das Haar	el pelo	saç	on your head	auf dem Kopf	en la cabeza	başta
+arm	body	1	noun	arm	der Arm	el brazo	kol	part of the body	Körperteil	parte del cuerpo	vücudun bir parçası
+hand	body	1	noun	hand	die Hand	la mano	el				
+finger	body	1	noun	finger	der Finger	el dedo	parmak				
+leg	body	1	noun	leg	das Bein	la pierna	bacak				
+foot	body	1	noun	foot	der Fuß	el pie	ayak				
+back	body	1	noun	back	der Rücken	la espalda	sırt	part of the body	Körperteil	parte del cuerpo	vücudun bir parçası
+stomach	body	1	noun	stomach	der Bauch	el estómago	karın				
+heart	body	1	noun	heart	das Herz	el corazón	kalp				
+doctor	body	1	noun	doctor	der Arzt	el médico	doktor				
+hospital	body	1	noun	hospital	das Krankenhaus	el hospital	hastane				
+pharmacy	body	1	noun	pharmacy	die Apotheke	la farmacia	eczane				
+medicine	body	1	noun	medicine	das Medikament	el medicamento	ilaç	you take it when you are ill	man nimmt es, wenn man krank ist	se toma cuando uno está enfermo	hastayken alınır
+pain	body	1	noun	pain	der Schmerz	el dolor	ağrı				
+hurt.verb	body	1	verb	hurt	wehtun	doler	ağrımak	a part of the body	ein Körperteil	una parte del cuerpo	vücudun bir parçası
+ill	body	1	adj	ill	krank	enfermo	hasta	not healthy	nicht gesund	no sano	sağlıklı değil
+healthy	body	1	adj	healthy	gesund	sano	sağlıklı				
+tired	body	1	adj	tired	müde	cansado	yorgun				
+fever	body	1	noun	fever	das Fieber	la fiebre	ateş	38 degrees or more	38 Grad oder mehr	38 grados o más	38 derece ve üstü
+headache	body	1	noun	headache	die Kopfschmerzen(pl)	el dolor de cabeza	baş ağrısı				
+shower.verb	body	1	verb	have a shower	duschen	ducharse	duş almak				
+smoke.verb	body	1	verb	smoke	rauchen	fumar	sigara içmek	cigarettes	Zigaretten	cigarrillos	tütün
+feel	body	1	verb	feel	sich fühlen	sentirse	hissetmek	well or ill, happy or sad	gut oder krank, froh oder traurig	bien o mal, feliz o triste	iyi ya da kötü, mutlu ya da üzgün
+appointment	body	1	noun	appointment	der Termin	la cita	randevu	with a doctor	beim Arzt	con el médico	doktorda
+glasses	body	1	noun	glasses(pl)	die Brille	las gafas(pl)	gözlük	to see better	um besser zu sehen	para ver mejor	daha iyi görmek için
+knee	body	1	noun	knee	das Knie	la rodilla	diz				
+rest.verb	body	1	verb	rest	sich ausruhen	descansar	dinlenmek	when you are tired	wenn man müde ist	cuando estás cansado	yorgunken
+wake-up	body	1	verb	wake up	aufwachen	despertarse	uyanmak				
+get-well	body	1	phrase	get well soon	gute Besserung	que te mejores	geçmiş olsun				
+health	body	1	noun	health	die Gesundheit	la salud	sağlık	you are not ill	man ist nicht krank	no estar enfermo	hasta olmamak
+sit-down	body	1	verb	sit down	sich setzen	sentarse	oturmak	on a chair	auf einen Stuhl	en una silla	sandalyeye
+run	body	1	verb	run	laufen	correr	koşmak	fast, on foot	schnell, zu Fuß	rápido, a pie	hızlı, yayan
+music	free-time	1	noun	music	die Musik	la música	müzik				
+song	free-time	1	noun	song	das Lied	la canción	şarkı				
+film	free-time	1	noun	film	der Film	la película	film				
+cinema	free-time	1	noun	cinema	das Kino	el cine	sinema				
+newspaper	free-time	1	noun	newspaper	die Zeitung	el periódico	gazete				
+photo	free-time	1	noun	photo	das Foto	la foto	fotoğraf				
+sport	free-time	1	noun	sport	der Sport	el deporte	spor				
+football	free-time	1	noun	football	der Fußball	el fútbol	futbol	the game	das Spiel	el deporte	oyun
+ball	free-time	1	noun	ball	der Ball	la pelota	top	you play with it	man spielt damit	se juega con ella	onunla oynanır
+game	free-time	1	noun	game	das Spiel	el juego	oyun				
+play.game	free-time	1	verb	play	spielen	jugar	oynamak	a game	ein Spiel	a un juego	bir oyun
+play.instrument	free-time	1	verb	play	spielen	tocar	çalmak	an instrument	ein Instrument	un instrumento	bir müzik aleti
+swim	free-time	1	verb	swim	schwimmen	nadar	yüzmek				
+dance	free-time	1	verb	dance	tanzen	bailar	dans etmek				
+sing	free-time	1	verb	sing	singen	cantar	şarkı söylemek				
+listen	free-time	1	verb	listen	zuhören	escuchar	dinlemek	with attention	aufmerksam	con atención	dikkatle
+hear	free-time	1	verb	hear	hören	oír	duymak	a noise	ein Geräusch	un ruido	bir ses
+see	free-time	1	verb	see	sehen	ver	görmek	with your eyes	mit den Augen	con los ojos	gözle
+look-at	free-time	1	verb	look at	ansehen	mirar	bakmak				
+watch-tv	free-time	1	verb	watch television	fernsehen	ver la televisión	televizyon izlemek				
+holiday.break	free-time	1	noun	holiday	der Urlaub	las vacaciones(pl)	tatil	free weeks, to travel	freie Wochen, zum Reisen	semanas libres, para viajar	boş haftalar, gezmek için
+party	free-time	1	noun	party	die Party	la fiesta	parti	with music and friends	mit Musik und Freunden	con música y amigos	müzikli, arkadaşlarla
+go-out	free-time	1	verb	go out	ausgehen	salir	dışarı çıkmak	in the evening, for fun	am Abend, zum Spaß	por la noche, para divertirse	akşam, eğlenmek için
+meet.friends	free-time	1	verb	meet	sich treffen	quedar	buluşmak	friends, at a time and place	Freunde, zu einer Zeit an einem Ort	con amigos, a una hora y en un lugar	arkadaşlarla, belli bir yer ve saatte
+hobby	free-time	1	noun	hobby	das Hobby	la afición	hobi				
+go-for-a-walk	free-time	1	verb	go for a walk	spazieren gehen	pasear	yürüyüş yapmak				
+swimming-pool	free-time	1	noun	swimming pool	das Schwimmbad	la piscina	yüzme havuzu				
+concert	free-time	1	noun	concert	das Konzert	el concierto	konser				
+guitar	free-time	1	noun	guitar	die Gitarre	la guitarra	gitar				
+radio	free-time	1	noun	radio	das Radio	la radio	radyo				
+internet	free-time	1	noun	internet	das Internet	internet	internet				
+gift	free-time	1	noun	present	das Geschenk	el regalo	hediye	for a birthday	zum Geburtstag	de cumpleaños	doğum günü için
+laugh	free-time	1	verb	laugh	lachen	reírse	gülmek				
+free-time	free-time	1	noun	free time	die Freizeit	el tiempo libre	boş zaman				
+win	free-time	1	verb	win	gewinnen	ganar	kazanmak	a game	ein Spiel	un partido	bir oyunu
+interesting	free-time	1	adj	interesting	interessant	interesante	ilginç				
+boring	free-time	1	adj	boring	langweilig	aburrido	sıkıcı				
+story	free-time	1	noun	story	die Geschichte	la historia	hikâye	you tell it or read it	man erzählt oder liest sie	se cuenta o se lee	anlatılır ya da okunur
+send	free-time	1	verb	send	schicken	enviar	göndermek				
+message	free-time	1	noun	message	die Nachricht	el mensaje	mesaj	on the phone	auf dem Handy	en el móvil	telefonda
+sun	nature	1	noun	sun	die Sonne	el sol	güneş				
+rain.noun	nature	1	noun	rain	der Regen	la lluvia	yağmur				
+it-is-raining	nature	1	phrase	it's raining	es regnet	está lloviendo	yağmur yağıyor				
+snow.noun	nature	1	noun	snow	der Schnee	la nieve	kar	white and cold	weiß und kalt	blanca y fría	beyaz ve soğuk
+wind	nature	1	noun	wind	der Wind	el viento	rüzgâr				
+cloud	nature	1	noun	cloud	die Wolke	la nube	bulut				
+sky	nature	1	noun	sky	der Himmel	el cielo	gökyüzü	blue, above us	blau, über uns	azul, sobre nosotros	mavi, üstümüzde
+weather	nature	1	noun	weather	das Wetter	el tiempo	hava	sun, rain or snow	Sonne, Regen oder Schnee	sol, lluvia o nieve	güneş, yağmur ya da kar
+sea	nature	1	noun	sea	das Meer	el mar	deniz				
+beach	nature	1	noun	beach	der Strand	la playa	plaj				
+lake	nature	1	noun	lake	der See	el lago	göl				
+river	nature	1	noun	river	der Fluss	el río	nehir				
+mountain	nature	1	noun	mountain	der Berg	la montaña	dağ				
+forest	nature	1	noun	forest	der Wald	el bosque	orman				
+tree	nature	1	noun	tree	der Baum	el árbol	ağaç				
+flower	nature	1	noun	flower	die Blume	la flor	çiçek				
+grass	nature	1	noun	grass	das Gras	la hierba	çimen				
+animal	nature	1	noun	animal	das Tier	el animal	hayvan				
+dog	nature	1	noun	dog	der Hund	el perro	köpek				
+cat	nature	1	noun	cat	die Katze	el gato	kedi				
+bird	nature	1	noun	bird	der Vogel	el pájaro	kuş				
+horse	nature	1	noun	horse	das Pferd	el caballo	at				
+cow	nature	1	noun	cow	die Kuh	la vaca	inek				
+fish.animal	nature	1	noun	fish	der Fisch	el pez	balık	the animal in the water	das Tier im Wasser	el animal en el agua	sudaki hayvan
+summer	nature	1	noun	summer	der Sommer	el verano	yaz				
+winter	nature	1	noun	winter	der Winter	el invierno	kış				
+spring.season	nature	1	noun	spring	der Frühling	la primavera	ilkbahar	after winter	nach dem Winter	después del invierno	kıştan sonra
+autumn	nature	1	noun	autumn	der Herbst	el otoño	sonbahar				
+hot	nature	1	adj	hot	heiß	caliente	sıcak	35 degrees, or fresh tea	35 Grad, oder frischer Tee	el té recién hecho	35 derece ya da yeni çay
+warm	nature	1	adj	warm	warm	templado	ılık	between hot and cold	zwischen heiß und kalt	entre caliente y frío	sıcakla soğuk arası
+cold.adj	nature	1	adj	cold	kalt	frío	soğuk	like snow	wie Schnee	como la nieve	kar gibi
+star	nature	1	noun	star	der Stern	la estrella	yıldız	in the sky at night	nachts am Himmel	en el cielo de noche	gece gökyüzünde
+moon	nature	1	noun	moon	der Mond	la luna	ay	in the sky at night	nachts am Himmel	en el cielo de noche	gece gökyüzünde
+world	nature	1	noun	world	die Welt	el mundo	dünya	all countries and people	alle Länder und Menschen	todos los países y su gente	bütün ülkeler ve insanlar
+fire	nature	1	noun	fire	das Feuer	el fuego	ateş	hot, it burns wood	heiß, es verbrennt Holz	quema la madera	sıcak, odunu yakar
+air	nature	1	noun	air	die Luft	el aire	hava	we breathe it	wir atmen sie	lo respiramos	onu soluruz
+island	nature	1	noun	island	die Insel	la isla	ada				
+nature	nature	1	noun	nature	die Natur	la naturaleza	doğa				
+stone	nature	1	noun	stone	der Stein	la piedra	taş				
+umbrella	nature	1	noun	umbrella	der Regenschirm	el paraguas	şemsiye	for the rain	für den Regen	para la lluvia	yağmur için
+big	qualities	1	adj	big	groß	grande	büyük	a house or a city	ein Haus oder eine Stadt	una casa o una ciudad	ev ya da şehir
+small	qualities	1	adj	small	klein	pequeño	küçük				
+new	qualities	1	adj	new	neu	nuevo	yeni				
+old.thing	qualities	1	adj	old	alt	viejo	eski	a thing	ein Ding	una cosa	eşya
+beautiful	qualities	1	adj	beautiful	schön	bonito	güzel				
+ugly	qualities	1	adj	ugly	hässlich	feo	çirkin				
+long	qualities	1	adj	long	lang	largo	uzun				
+short	qualities	1	adj	short	kurz	corto	kısa	not long	nicht lang	no largo	uzun değil
+high	qualities	1	adj	high	hoch	alto	yüksek	a mountain or a wall	ein Berg oder eine Mauer	una montaña o un muro	dağ ya da duvar
+fast	qualities	1	adj	fast	schnell	rápido	hızlı				
+slow	qualities	1	adj	slow	langsam	lento	yavaş				
+happy	qualities	1	adj	happy	glücklich	feliz	mutlu				
+sad	qualities	1	adj	sad	traurig	triste	üzgün				
+angry	qualities	1	adj	angry	wütend	enfadado	kızgın				
+kind	qualities	1	adj	kind	nett	amable	nazik	good to other people	gut zu anderen	bueno con los demás	başkalarına iyi davranan
+colour	qualities	1	noun	colour	die Farbe	el color	renk	red, blue or green	Rot, Blau oder Grün	rojo, azul o verde	kırmızı, mavi ya da yeşil
+red	qualities	1	adj	red	rot	rojo	kırmızı				
+blue	qualities	1	adj	blue	blau	azul	mavi				
+green	qualities	1	adj	green	grün	verde	yeşil				
+yellow	qualities	1	adj	yellow	gelb	amarillo	sarı				
+black	qualities	1	adj	black	schwarz	negro	siyah				
+white	qualities	1	adj	white	weiß	blanco	beyaz				
+brown	qualities	1	adj	brown	braun	marrón	kahverengi				
+much	qualities	1	adj	a lot of	viel	mucho	çok	a large amount	eine große Menge	una gran cantidad	büyük miktarda
+little.quantity	qualities	1	adj	little	wenig	poco	az	not much	nicht viel	no mucho	çok değil
+more	qualities	1	adv	more	mehr	más	daha fazla				
+everything	qualities	1	function	everything	alles	todo	her şey				
+full	qualities	1	adj	full	voll	lleno	dolu	a glass or a bus	ein Glas oder ein Bus	un vaso o un autobús	bardak ya da otobüs
+empty	qualities	1	adj	empty	leer	vacío	boş	nothing is inside	nichts ist drin	no hay nada dentro	içinde hiçbir şey yok
+important	qualities	1	adj	important	wichtig	importante	önemli				
+same	qualities	1	adj	same	gleich	mismo	aynı	not different	nicht anders	no diferente	farklı değil
+strong	qualities	1	adj	strong	stark	fuerte	güçlü	a person	eine Person	una persona	kişi
+heavy	qualities	1	adj	heavy	schwer	pesado	ağır	many kilos	viele Kilo	de muchos kilos	çok kilolu
+light.weight	qualities	1	adj	light	leicht	ligero	hafif	few kilos	wenige Kilo	de pocos kilos	az kilolu
+quiet	qualities	1	adj	quiet	ruhig	tranquilo	sessiz	without noise	ohne Lärm	sin ruido	gürültü yok
+really	qualities	1	adv	really	wirklich	de verdad	gerçekten				
+only	qualities	1	adv	only	nur	solo	sadece	and nothing more	und nichts weiter	y nada más	başka bir şey değil
+a-little	qualities	1	adv	a little	ein bisschen	un poco	biraz				
+well.adv	qualities	1	adv	well	gut	bien	iyi	how you do something	wie du etwas machst	cómo haces algo	bir şeyi nasıl yaptığın
+cry	qualities	1	verb	cry	weinen	llorar	ağlamak	with tears	mit Tränen	con lágrimas	gözyaşıyla
+uncle	people	2	noun	uncle	der Onkel	el tío	amca				
+aunt	people	2	noun	aunt	die Tante	la tía	teyze				
+cousin	people	2	noun	cousin	der Cousin	el primo	kuzen				
+grandchild	people	2	noun	grandchild	das Enkelkind	el nieto	torun				
+siblings	people	2	noun	siblings(pl)	die Geschwister(pl)	los hermanos(pl)	kardeşler(pl)				
+guest	people	2	noun	guest	der Gast	el invitado	misafir				
+couple	people	2	noun	couple	das Paar	la pareja	çift	two people in love	zwei Verliebte	dos personas que se quieren	birbirini seven iki kişi
+boyfriend	people	2	noun	boyfriend	der Freund	el novio	erkek arkadaş	in love	in der Liebe	en el amor	sevgili
+girlfriend	people	2	noun	girlfriend	die Freundin	la novia	kız arkadaş	in love	in der Liebe	en el amor	sevgili
+adult	people	2	noun	adult	der/die Erwachsene	el adulto	yetişkin				
+teenager	people	2	noun	teenager	der Teenager	el/la adolescente	ergen				
+group	people	2	noun	group	die Gruppe	el grupo	grup				
+single	people	2	adj	single	ledig	soltero	bekâr	not married	nicht verheiratet	no casado	evli değil
+marry	people	2	verb	marry	heiraten	casarse	evlenmek				
+wedding	people	2	noun	wedding	die Hochzeit	la boda	düğün				
+be-born	people	2	verb	be born	geboren werden	nacer	doğmak	a baby	ein Baby	un bebé	bebek
+grow-up	people	2	verb	grow up	aufwachsen	crecer	büyümek				
+die	people	2	verb	die	sterben	morir	ölmek				
+surname	people	2	noun	surname	der Nachname	el apellido	soyadı				
+conversation	people	2	noun	conversation	das Gespräch	la conversación	konuşma				
+chat.verb	people	2	verb	chat	plaudern	charlar	sohbet etmek				
+tell	people	2	verb	tell	erzählen	contar	anlatmak	a story	eine Geschichte	una historia	bir hikâye
+greet	people	2	verb	greet	grüßen	saludar	selamlamak				
+introduce	people	2	verb	introduce	vorstellen	presentar	tanıştırmak	a person to another	eine Person einer anderen	a una persona a otra	birini başka birine
+thank.verb	people	2	verb	thank	danken	agradecer	teşekkür etmek				
+kiss.verb	people	2	verb	kiss	küssen	besar	öpmek				
+hug.verb	people	2	verb	hug	umarmen	abrazar	sarılmak				
+foreigner	people	2	noun	foreigner	der Ausländer	el extranjero	yabancı	from another country	aus einem anderen Land	de otro país	başka bir ülkeden
+relative	people	2	noun	relative	der/die Verwandte	el pariente	akraba				
+twin	people	2	noun	twin	der Zwilling	el gemelo	ikiz				
+relationship	people	2	noun	relationship	die Beziehung	la relación	ilişki				
+trust	people	2	verb	trust	vertrauen	confiar	güvenmek				
+argue	people	2	verb	argue	streiten	discutir	tartışmak	with angry words	mit bösen Worten	con palabras de enfado	kızgın sözlerle
+promise.verb	people	2	verb	promise	versprechen	prometer	söz vermek				
+miss.person	people	2	verb	miss	vermissen	echar de menos	özlemek	a person who is away	eine Person, die weg ist	a alguien que está lejos	uzaktaki birini
+congratulations	people	2	phrase	congratulations	herzlichen Glückwunsch	felicidades	tebrikler				
+opinion	people	2	noun	opinion	die Meinung	la opinión	görüş				
+life	people	2	noun	life	das Leben	la vida	hayat				
+everyone	people	2	function	everyone	alle	todos	herkes	all people	die ganze Gruppe	todas las personas	bütün insanlar
+nobody	people	2	function	nobody	niemand	nadie	hiç kimse				
+somebody	people	2	function	somebody	jemand	alguien	biri				
+good-luck	people	2	phrase	good luck	viel Glück	buena suerte	bol şans				
+problem	people	2	noun	problem	das Problem	el problema	sorun				
+help.noun	people	2	noun	help	die Hilfe	la ayuda	yardım	you get it or give it	man bekommt oder gibt sie	se recibe o se da	alınır ya da verilir
+lie.untruth	people	2	verb	lie	lügen	mentir	yalan söylemek	say something that is not true	etwas Falsches sagen	decir algo falso	doğru olmayan bir şey demek
+joke	people	2	noun	joke	der Witz	el chiste	şaka				
+mirror	home	2	noun	mirror	der Spiegel	el espejo	ayna				
+stairs	home	2	noun	stairs(pl)	die Treppe	la escalera	merdiven				
+lift	home	2	noun	lift	der Aufzug	el ascensor	asansör	it takes you up in a building	er bringt dich im Haus nach oben	te sube en un edificio	binada seni yukarı çıkarır
+roof	home	2	noun	roof	das Dach	el tejado	çatı				
+balcony	home	2	noun	balcony	der Balkon	el balcón	balkon				
+corridor	home	2	noun	corridor	der Flur	el pasillo	koridor				
+floor.storey	home	2	noun	floor	der Stock	la planta	kat	first, second, third	erster, zweiter, dritter	primera, segunda, tercera	birinci, ikinci, üçüncü
+dining-room	home	2	noun	dining room	das Esszimmer	el comedor	yemek odası				
+cellar	home	2	noun	cellar	der Keller	el sótano	bodrum				
+garage	home	2	noun	garage	die Garage	el garaje	garaj				
+shelf	home	2	noun	shelf	das Regal	la estantería	raf				
+desk	home	2	noun	desk	der Schreibtisch	el escritorio	çalışma masası				
+armchair	home	2	noun	armchair	der Sessel	el sillón	koltuk	furniture for one person	Möbel für eine Person	mueble para una persona	bir kişilik mobilya
+curtain	home	2	noun	curtain	der Vorhang	la cortina	perde				
+carpet	home	2	noun	carpet	der Teppich	la alfombra	halı				
+pillow	home	2	noun	pillow	das Kissen	la almohada	yastık				
+blanket	home	2	noun	blanket	die Decke	la manta	battaniye	it keeps you warm in bed	sie wärmt dich im Bett	te da calor en la cama	yatakta seni ısıtır
+towel	home	2	noun	towel	das Handtuch	la toalla	havlu				
+soap	home	2	noun	soap	die Seife	el jabón	sabun				
+washing-machine	home	2	noun	washing machine	die Waschmaschine	la lavadora	çamaşır makinesi				
+dishwasher	home	2	noun	dishwasher	die Spülmaschine	el lavavajillas	bulaşık makinesi				
+oven	home	2	noun	oven	der Backofen	el horno	fırın	in the kitchen	in der Küche	en la cocina	mutfakta
+cooker	home	2	noun	cooker	der Herd	la cocina	ocak	you cook on it	man kocht darauf	el aparato para cocinar	üstünde yemek pişirilir
+bin	home	2	noun	bin	der Mülleimer	el cubo de basura	çöp kutusu				
+rubbish	home	2	noun	rubbish	der Müll	la basura	çöp				
+pot	home	2	noun	pot	der Topf	la olla	tencere				
+pan	home	2	noun	pan	die Pfanne	la sartén	tava				
+tidy-up	home	2	verb	tidy up	aufräumen	ordenar	toplamak	a room	ein Zimmer	una habitación	odayı
+turn-on	home	2	verb	turn on	einschalten	encender	açmak	the light or the TV	das Licht oder den Fernseher	la luz o la tele	ışığı ya da televizyonu
+turn-off	home	2	verb	turn off	ausschalten	apagar	kapatmak	the light or the TV	das Licht oder den Fernseher	la luz o la tele	ışığı ya da televizyonu
+move-house	home	2	verb	move	umziehen	mudarse	taşınmak	to another home	in eine andere Wohnung	a otra casa	başka bir eve
+rent.verb	home	2	verb	rent	mieten	alquilar	kiralamak	the action	die Handlung	la acción	eylem
+rent.noun	home	2	noun	rent	die Miete	el alquiler	kira	the money every month	das Geld jeden Monat	el dinero de cada mes	her ay ödenen para
+furniture	home	2	noun	furniture	die Möbel(pl)	los muebles(pl)	mobilya				
+tap	home	2	noun	tap	der Wasserhahn	el grifo	musluk				
+heating	home	2	noun	heating	die Heizung	la calefacción	kalorifer				
+alarm-clock	home	2	noun	alarm clock	der Wecker	el despertador	çalar saat				
+repair	home	2	verb	repair	reparieren	reparar	tamir etmek				
+break.verb	home	2	verb	break	zerbrechen	romper	kırmak	a glass or a plate	ein Glas oder einen Teller	un vaso o un plato	bardak ya da tabak
+broken	home	2	adj	broken	kaputt	roto	bozuk	it does not work	es funktioniert nicht	no funciona	çalışmıyor
+put	home	2	verb	put	legen	poner	koymak	on the table	auf den Tisch	en la mesa	masaya
+scissors	home	2	noun	scissors(pl)	die Schere	las tijeras(pl)	makas				
+comfortable	home	2	adj	comfortable	bequem	cómodo	rahat				
+noise	home	2	noun	noise	der Lärm	el ruido	gürültü				
+box	home	2	noun	box	die Kiste	la caja	kutu	you put things in it	man legt Dinge hinein	se guardan cosas dentro	içine eşya konur
+lemon	food	2	noun	lemon	die Zitrone	el limón	limon				
+strawberry	food	2	noun	strawberry	die Erdbeere	la fresa	çilek				
+grape	food	2	noun	grape	die Traube	la uva	üzüm				
+pear	food	2	noun	pear	die Birne	la pera	armut				
+watermelon	food	2	noun	watermelon	die Wassermelone	la sandía	karpuz				
+carrot	food	2	noun	carrot	die Karotte	la zanahoria	havuç				
+cucumber	food	2	noun	cucumber	die Gurke	el pepino	salatalık				
+pepper.vegetable	food	2	noun	pepper	die Paprika	el pimiento	biber	the vegetable	das Gemüse	la verdura	sebze
+pepper.spice	food	2	noun	pepper	der Pfeffer	la pimienta	karabiber	the spice, with salt	das Gewürz, mit Salz	la especia, con sal	baharat, tuzla birlikte
+garlic	food	2	noun	garlic	der Knoblauch	el ajo	sarımsak				
+mushroom	food	2	noun	mushroom	der Pilz	la seta	mantar				
+bean	food	2	noun	bean	die Bohne	la judía	fasulye	food	Essen	comida	yemek
+olive	food	2	noun	olive	die Olive	la aceituna	zeytin				
+oil	food	2	noun	oil	das Öl	el aceite	yağ	for cooking	zum Kochen	para cocinar	yemek için
+sausage	food	2	noun	sausage	die Wurst	la salchicha	sosis				
+ham	food	2	noun	ham	der Schinken	el jamón	jambon				
+yoghurt	food	2	noun	yoghurt	der Joghurt	el yogur	yoğurt				
+ice-cream	food	2	noun	ice cream	das Eis	el helado	dondurma	cold and sweet	kalt und süß	frío y dulce	soğuk ve tatlı
+biscuit	food	2	noun	biscuit	der Keks	la galleta	bisküvi				
+sweet.noun	food	2	noun	sweet	das Bonbon	el caramelo	şeker	small, children love it	klein, Kinder lieben es	pequeño, gusta a los niños	küçük, çocuklar sever
+jam	food	2	noun	jam	die Marmelade	la mermelada	reçel	on bread	auf dem Brot	en el pan	ekmeğin üstünde
+honey	food	2	noun	honey	der Honig	la miel	bal				
+sandwich	food	2	noun	sandwich	das Sandwich	el bocadillo	sandviç				
+dessert	food	2	noun	dessert	der Nachtisch	el postre	tatlı	after the meal	nach dem Essen	después de comer	yemekten sonra
+menu	food	2	noun	menu	die Speisekarte	la carta	menü	in a restaurant	im Restaurant	en un restaurante	restoranda
+bill	food	2	noun	bill	die Rechnung	la cuenta	hesap	in a restaurant	im Restaurant	en un restaurante	restoranda
+waiter	food	2	noun	waiter	der Kellner	el camarero	garson				
+cook.person	food	2	noun	cook	der Koch	el cocinero	aşçı	the person	die Person	la persona	kişi
+recipe	food	2	noun	recipe	das Rezept	la receta	tarif	for cooking	zum Kochen	de cocina	yemek için
+taste.verb	food	2	verb	taste	probieren	probar	tatmak	a little food	ein wenig Essen	un poco de comida	biraz yemek
+sweet.adj	food	2	adj	sweet	süß	dulce	tatlı	like sugar	wie Zucker	como el azúcar	şeker gibi
+salty	food	2	adj	salty	salzig	salado	tuzlu				
+sour	food	2	adj	sour	sauer	ácido	ekşi	like a lemon	wie eine Zitrone	como un limón	limon gibi
+spicy	food	2	adj	spicy	scharf	picante	acı	hot food	vom Essen	la comida	yemek, biberli
+fresh	food	2	adj	fresh	frisch	fresco	taze	bread or fish	Brot oder Fisch	el pan o el pescado	ekmek ya da balık
+cut	food	2	verb	cut	schneiden	cortar	kesmek				
+bake	food	2	verb	bake	backen	hornear	fırında pişirmek				
+fry	food	2	verb	fry	braten	freír	kızartmak				
+beer	food	2	noun	beer	das Bier	la cerveza	bira				
+wine	food	2	noun	wine	der Wein	el vino	şarap				
+enjoy-your-meal	food	2	phrase	enjoy your meal	guten Appetit	que aproveche	afiyet olsun				
+vegetarian	food	2	adj	vegetarian	vegetarisch	vegetariano	vejetaryen				
+piece	food	2	noun	piece	das Stück	el trozo	parça				
+napkin	food	2	noun	napkin	die Serviette	la servilleta	peçete				
+have-breakfast	food	2	verb	have breakfast	frühstücken	desayunar	kahvaltı yapmak				
+beef	food	2	noun	beef	das Rindfleisch	la ternera	sığır eti				
+thirteen	shopping	2	function	thirteen	dreizehn	trece	on üç				
+fourteen	shopping	2	function	fourteen	vierzehn	catorce	on dört				
+fifteen	shopping	2	function	fifteen	fünfzehn	quince	on beş				
+sixteen	shopping	2	function	sixteen	sechzehn	dieciséis	on altı				
+seventeen	shopping	2	function	seventeen	siebzehn	diecisiete	on yedi				
+eighteen	shopping	2	function	eighteen	achtzehn	dieciocho	on sekiz				
+nineteen	shopping	2	function	nineteen	neunzehn	diecinueve	on dokuz				
+thirty	shopping	2	function	thirty	dreißig	treinta	otuz				
+forty	shopping	2	function	forty	vierzig	cuarenta	kırk				
+fifty	shopping	2	function	fifty	fünfzig	cincuenta	elli				
+sixty	shopping	2	function	sixty	sechzig	sesenta	altmış				
+seventy	shopping	2	function	seventy	siebzig	setenta	yetmiş				
+eighty	shopping	2	function	eighty	achtzig	ochenta	seksen				
+ninety	shopping	2	function	ninety	neunzig	noventa	doksan				
+jacket	shopping	2	noun	jacket	die Jacke	la chaqueta	ceket				
+coat	shopping	2	noun	coat	der Mantel	el abrigo	palto				
+t-shirt	shopping	2	noun	T-shirt	das T-Shirt	la camiseta	tişört				
+skirt	shopping	2	noun	skirt	der Rock	la falda	etek				
+jumper	shopping	2	noun	jumper	der Pullover	el jersey	kazak				
+sock	shopping	2	noun	sock	die Socke	el calcetín	çorap				
+hat	shopping	2	noun	hat	der Hut	el sombrero	şapka				
+size.clothes	shopping	2	noun	size	die Größe	la talla	beden	of clothes	von Kleidung	de la ropa	giysinin
+try-on	shopping	2	verb	try on	anprobieren	probarse	denemek	clothes in a shop	Kleidung im Geschäft	ropa en la tienda	mağazada giysi
+put-on	shopping	2	verb	put on	anziehen	ponerse	giymek	clothes, in the morning	Kleidung, am Morgen	ropa, por la mañana	giysi, sabahleyin
+take-off.clothes	shopping	2	verb	take off	ausziehen	quitarse	çıkarmak	clothes or shoes	Kleidung oder Schuhe	ropa o zapatos	giysi ya da ayakkabı
+card.payment	shopping	2	noun	card	die Karte	la tarjeta	kart	you pay with it	man bezahlt damit	se paga con ella	onunla ödenir
+cash	shopping	2	noun	cash	das Bargeld	el efectivo	nakit				
+coin	shopping	2	noun	coin	die Münze	la moneda	madeni para				
+change.money	shopping	2	noun	change	das Wechselgeld	el cambio	para üstü	the money you get back	das Geld, das du zurückbekommst	el dinero que te devuelven	geri aldığın para
+wallet	shopping	2	noun	wallet	das Portemonnaie	la cartera	cüzdan				
+receipt	shopping	2	noun	receipt	der Kassenbon	el recibo	fiş				
+till	shopping	2	noun	till	die Kasse	la caja	kasa	where you pay	wo man bezahlt	donde se paga	ödeme yapılan yer
+customer	shopping	2	noun	customer	der Kunde	el cliente	müşteri				
+shop-assistant	shopping	2	noun	shop assistant	der Verkäufer	el dependiente	satıcı				
+market	shopping	2	noun	market	der Markt	el mercado	pazar	fruit and vegetables, outside	Obst und Gemüse, draußen	fruta y verdura, en la calle	açık havada meyve ve sebze
+bakery	shopping	2	noun	bakery	die Bäckerei	la panadería	fırın	you buy bread there	dort kauft man Brot	allí se compra pan	ekmek alınan yer
+discount	shopping	2	noun	discount	der Rabatt	el descuento	indirim				
+kilo	shopping	2	noun	kilo	das Kilo	el kilo	kilo				
+bring	shopping	2	verb	bring	bringen	traer	getirmek	to the speaker	zu mir	a donde estoy yo	buraya
+free.cost	shopping	2	adj	free	kostenlos	gratis	bedava	you pay nothing	man bezahlt nichts	no se paga nada	para ödenmez
+choose	shopping	2	verb	choose	wählen	elegir	seçmek				
+exchange.goods	shopping	2	verb	exchange	umtauschen	cambiar	değiştirmek	a thing in the shop	etwas im Geschäft	algo en la tienda	mağazada bir ürün
+spend.money	shopping	2	verb	spend	ausgeben	gastar	harcamak	money	Geld	dinero	para
+save.money	shopping	2	verb	save	sparen	ahorrar	para biriktirmek	money, for later	Geld, für später	dinero, para más tarde	sonrası için
+wear	shopping	2	verb	wear	tragen	llevar	giymek	to have clothes on	Kleidung am Körper haben	tener la ropa puesta	üstünde olmak
+taxi	town	2	noun	taxi	das Taxi	el taxi	taksi				
+ship	town	2	noun	ship	das Schiff	el barco	gemi				
+motorbike	town	2	noun	motorbike	das Motorrad	la moto	motosiklet				
+lorry	town	2	noun	lorry	der Lastwagen	el camión	kamyon				
+tram	town	2	noun	tram	die Straßenbahn	el tranvía	tramvay				
+platform	town	2	noun	platform	das Gleis	el andén	peron	where the train stops	wo der Zug hält	donde para el tren	trenin durduğu yer
+driver	town	2	noun	driver	der Fahrer	el conductor	şoför				
+traffic	town	2	noun	traffic	der Verkehr	el tráfico	trafik				
+traffic-light	town	2	noun	traffic light	die Ampel	el semáforo	trafik ışığı				
+bridge	town	2	noun	bridge	die Brücke	el puente	köprü	over a river	über einen Fluss	sobre un río	nehrin üzerinde
+corner	town	2	noun	corner	die Ecke	la esquina	köşe				
+motorway	town	2	noun	motorway	die Autobahn	la autopista	otoyol				
+petrol-station	town	2	noun	petrol station	die Tankstelle	la gasolinera	benzin istasyonu				
+car-park	town	2	noun	car park	der Parkplatz	el aparcamiento	otopark				
+park.verb	town	2	verb	park	parken	aparcar	park etmek	a car	ein Auto	un coche	araba
+police	town	2	noun	police	die Polizei	la policía	polis	the organisation	die Organisation	la organización	kurum
+post-office	town	2	noun	post office	die Post	correos	postane	the place	der Ort	el lugar	yer
+library	town	2	noun	library	die Bibliothek	la biblioteca	kütüphane				
+museum	town	2	noun	museum	das Museum	el museo	müze				
+church	town	2	noun	church	die Kirche	la iglesia	kilise				
+castle	town	2	noun	castle	das Schloss	el castillo	şato	a king lives there	dort wohnt ein König	allí vive un rey	kral orada oturur
+building	town	2	noun	building	das Gebäude	el edificio	bina				
+centre	town	2	noun	centre	das Zentrum	el centro	merkez	of a town	einer Stadt	de una ciudad	şehrin
+neighbourhood	town	2	noun	neighbourhood	das Viertel	el barrio	mahalle	a part of the town	ein Teil der Stadt	una parte de la ciudad	şehrin bir bölümü
+tourist	town	2	noun	tourist	der Tourist	el/la turista	turist				
+departure	town	2	noun	departure	die Abfahrt	la salida	kalkış	of a train or a bus	eines Zugs oder Busses	de un tren o un autobús	trenin ya da otobüsün
+delay	town	2	noun	delay	die Verspätung	el retraso	gecikme				
+miss.bus	town	2	verb	miss	verpassen	perder	kaçırmak	a bus or a train	einen Bus oder Zug	el autobús o el tren	otobüsü ya da treni
+change.trains	town	2	verb	change trains	umsteigen	hacer transbordo	aktarma yapmak				
+fly.verb	town	2	verb	fly	fliegen	volar	uçmak	with a plane or like a bird	mit dem Flugzeug oder wie ein Vogel	en avión o como un pájaro	uçakla ya da kuş gibi
+book.verb	town	2	verb	book	buchen	reservar	ayırtmak	a room or a table	ein Zimmer oder einen Tisch	una habitación o una mesa	oda ya da masa
+luggage	town	2	noun	luggage	das Gepäck	el equipaje	bagaj				
+border	town	2	noun	border	die Grenze	la frontera	sınır	between two countries	zwischen zwei Ländern	entre dos países	iki ülke arasında
+entrance	town	2	noun	entrance	der Eingang	la entrada	giriş	the door into a building	die Tür ins Gebäude	la puerta de un edificio	binaya girilen yer
+exit	town	2	noun	exit	der Ausgang	la salida	çıkış	the way out of a building	der Weg aus dem Gebäude	por donde se sale de un edificio	binadan çıkılan yer
+sign	town	2	noun	sign	das Schild	la señal	tabela	at the side of the road	am Straßenrand	al lado de la carretera	yol kenarında
+get-lost	town	2	verb	get lost	sich verlaufen	perderse	kaybolmak				
+turn	town	2	verb	turn	abbiegen	girar	dönmek	left or right	nach links oder rechts	a la izquierda o a la derecha	sağa ya da sola
+next-to	town	2	function	next to	neben	al lado de	yanında				
+opposite	town	2	function	opposite	gegenüber	enfrente de	karşısında	on the other side of the street	auf der anderen Seite der Straße	al otro lado de la calle	sokağın öbür tarafında
+between	town	2	function	between	zwischen	entre	arasında				
+in-front-of	town	2	function	in front of	vor	delante de	önünde	the place	der Ort	el lugar	yer
+behind	town	2	function	behind	hinter	detrás de	arkasında				
+under	town	2	function	under	unter	debajo de	altında				
+stay.hotel	town	2	verb	stay	übernachten	alojarse	kalmak	in a hotel, for a night	im Hotel, für eine Nacht	en un hotel, una noche	otelde, bir gece
+kilometre	town	2	noun	kilometre	der Kilometer	el kilómetro	kilometre				
+january	time	2	noun	January	der Januar	enero	ocak	month	Monat	mes	yılın ayı
+february	time	2	noun	February	der Februar	febrero	şubat				
+march	time	2	noun	March	der März	marzo	mart	month	Monat	mes	yılın ayı
+april	time	2	noun	April	der April	abril	nisan				
+may	time	2	noun	May	der Mai	mayo	mayıs	month	Monat	mes	yılın ayı
+june	time	2	noun	June	der Juni	junio	haziran				
+july	time	2	noun	July	der Juli	julio	temmuz				
+august	time	2	noun	August	der August	agosto	ağustos				
+september	time	2	noun	September	der September	septiembre	eylül				
+october	time	2	noun	October	der Oktober	octubre	ekim				
+november	time	2	noun	November	der November	noviembre	kasım				
+december	time	2	noun	December	der Dezember	diciembre	aralık				
+second.time	time	2	noun	second	die Sekunde	el segundo	saniye	60 make a minute	60 sind eine Minute	60 son un minuto	60 tanesi bir dakika
+noon	time	2	noun	noon	der Mittag	el mediodía	öğle				
+midnight	time	2	noun	midnight	die Mitternacht	la medianoche	gece yarısı				
+quarter	time	2	noun	quarter	das Viertel	el cuarto	çeyrek	15 minutes	15 Minuten	15 minutos	15 dakika
+before	time	2	function	before	vor	antes de	önce	in time	zeitlich	en el tiempo	zaman olarak
+after	time	2	function	after	nach	después de	sonra	later than this time	später als diese Zeit	más tarde que ese momento	bu zamandan daha geç
+last.previous	time	2	adj	last	letzter	pasado	geçen	week or year, before this one	Woche oder Jahr, vor diesem	la semana o el año de antes	bundan önceki hafta ya da yıl
+next	time	2	adj	next	nächster	próximo	gelecek	week or year, after this one	Woche oder Jahr, nach diesem	la semana o el año que viene	bundan sonraki hafta ya da yıl
+day-after-tomorrow	time	2	adv	the day after tomorrow	übermorgen	pasado mañana	öbür gün				
+day-before-yesterday	time	2	adv	the day before yesterday	vorgestern	anteayer	evvelsi gün				
+tonight	time	2	adv	tonight	heute Abend	esta noche	bu akşam				
+already	time	2	adv	already	schon	ya	çoktan				
+again	time	2	adv	again	wieder	otra vez	tekrar				
+once	time	2	adv	once	einmal	una vez	bir kez	one time	nicht zweimal	no dos veces	iki değil
+twice	time	2	adv	twice	zweimal	dos veces	iki kez				
+usually	time	2	adv	usually	normalerweise	normalmente	genellikle				
+rarely	time	2	adv	rarely	selten	rara vez	nadiren				
+suddenly	time	2	adv	suddenly	plötzlich	de repente	aniden				
+immediately	time	2	adv	immediately	sofort	enseguida	hemen				
+finally	time	2	adv	finally	endlich	por fin	sonunda	after a long wait	nach langem Warten	después de esperar mucho	uzun bir bekleyişten sonra
+first.adv	time	2	adv	first	zuerst	primero	ilk önce	before the other things	vor den anderen Dingen	antes que lo demás	diğer şeylerden önce
+later	time	2	adv	later	später	más tarde	daha sonra				
+until	time	2	function	until	bis	hasta	kadar	up to a time	zu einem Zeitpunkt hin	un momento en el tiempo	bir zamana değin
+last.verb	time	2	verb	last	dauern	durar	sürmek	two hours, for example	zum Beispiel zwei Stunden	dos horas, por ejemplo	örneğin iki saat
+calendar	time	2	noun	calendar	der Kalender	el calendario	takvim				
+public-holiday	time	2	noun	public holiday	der Feiertag	el día festivo	bayram				
+christmas	time	2	noun	Christmas	Weihnachten	la Navidad	Noel				
+new-year	time	2	noun	New Year	das Neujahr	el Año Nuevo	yılbaşı				
+happy-birthday	time	2	phrase	happy birthday	alles Gute zum Geburtstag	feliz cumpleaños	doğum günün kutlu olsun				
+be-late	time	2	verb	be late	sich verspäten	llegar tarde	geç kalmak				
+hurry	time	2	verb	hurry	sich beeilen	darse prisa	acele etmek				
+go-to-bed	time	2	verb	go to bed	ins Bett gehen	acostarse	yatmak				
+punctual	time	2	adj	punctual	pünktlich	puntual	dakik				
+future	time	2	noun	future	die Zukunft	el futuro	gelecek	the time after now	die Zeit nach heute	el tiempo después de hoy	bugünden sonraki zaman
+colleague	work	2	noun	colleague	der Kollege	el compañero de trabajo	iş arkadaşı				
+boss	work	2	noun	boss	der Chef	el jefe	patron				
+company	work	2	noun	company	die Firma	la empresa	şirket	people work there	dort arbeiten Menschen	allí trabaja gente	orada insanlar çalışır
+meeting	work	2	noun	meeting	die Besprechung	la reunión	toplantı				
+factory	work	2	noun	factory	die Fabrik	la fábrica	fabrika				
+worker	work	2	noun	worker	der Arbeiter	el trabajador	işçi	in a factory	in einer Fabrik	en una fábrica	fabrikada
+police-officer	work	2	noun	police officer	der Polizist	el/la policía	polis	the person	die Person	la persona	kişi
+engineer	work	2	noun	engineer	der Ingenieur	el ingeniero	mühendis				
+lawyer	work	2	noun	lawyer	der Anwalt	el abogado	avukat				
+farmer	work	2	noun	farmer	der Bauer	el agricultor	çiftçi				
+salary	work	2	noun	salary	das Gehalt	el sueldo	maaş				
+board.classroom	work	2	noun	board	die Tafel	la pizarra	tahta	in a classroom	im Klassenzimmer	en el aula	sınıfta
+pencil	work	2	noun	pencil	der Bleistift	el lápiz	kurşun kalem				
+dictionary	work	2	noun	dictionary	das Wörterbuch	el diccionario	sözlük				
+page	work	2	noun	page	die Seite	la página	sayfa	of a book	eines Buches	de un libro	kitabın
+text	work	2	noun	text	der Text	el texto	metin				
+letter.post	work	2	noun	letter	der Brief	la carta	mektup	you send it by post	man schickt ihn mit der Post	se envía por correo	postayla gönderilir
+letter.alphabet	work	2	noun	letter	der Buchstabe	la letra	harf	A, B or C	A, B oder C	A, B o C	A, B ya da C
+exercise	work	2	noun	exercise	die Übung	el ejercicio	alıştırma	in a language course	im Sprachkurs	en un curso de idiomas	dil kursunda
+mistake	work	2	noun	mistake	der Fehler	el error	hata				
+example	work	2	noun	example	das Beispiel	el ejemplo	örnek				
+course	work	2	noun	course	der Kurs	el curso	kurs				
+classroom	work	2	noun	classroom	das Klassenzimmer	el aula(f)	sınıf	the room	der Raum	el cuarto	oda
+mathematics	work	2	noun	mathematics	die Mathematik	las matemáticas(pl)	matematik				
+translate	work	2	verb	translate	übersetzen	traducir	çevirmek				
+practise	work	2	verb	practise	üben	practicar	pratik yapmak				
+teach	work	2	verb	teach	unterrichten	enseñar	öğretmek				
+pass.exam	work	2	verb	pass	bestehen	aprobar	geçmek	an exam	eine Prüfung	un examen	sınavı
+mean.verb	work	2	verb	mean	bedeuten	significar	anlamına gelmek	what a word says	was ein Wort sagt	lo que dice una palabra	bir kelimenin söylediği
+print	work	2	verb	print	drucken	imprimir	yazdırmak				
+correct.verb	work	2	verb	correct	korrigieren	corregir	düzeltmek				
+pay-attention	work	2	verb	pay attention	aufpassen	prestar atención	dikkat etmek				
+mobile-phone	work	2	noun	mobile phone	das Handy	el móvil	cep telefonu				
+website	work	2	noun	website	die Website	la página web	web sitesi				
+password	work	2	noun	password	das Passwort	la contraseña	şifre				
+screen	work	2	noun	screen	der Bildschirm	la pantalla	ekran				
+busy	work	2	adj	busy	beschäftigt	ocupado	meşgul	a person with a lot to do	eine Person mit viel Arbeit	una persona con mucho que hacer	işi çok olan kişi
+unemployed	work	2	adj	unemployed	arbeitslos	desempleado	işsiz				
+experience	work	2	noun	experience	die Erfahrung	la experiencia	deneyim				
+idea	work	2	noun	idea	die Idee	la idea	fikir				
+information	work	2	noun	information	die Information	la información	bilgi				
+mark.school	work	2	noun	mark	die Note	la nota	not	at school, for an exam	in der Schule, für eine Prüfung	en la escuela, de un examen	okulda, sınav için
+use	work	2	verb	use	benutzen	usar	kullanmak				
+try	work	2	verb	try	versuchen	intentar	denemek	to do something difficult	etwas Schwieriges zu tun	hacer algo difícil	zor bir şey yapmayı
+plan.noun	work	2	noun	plan	der Plan	el plan	plan				
+neck	body	2	noun	neck	der Nacken	el cuello	boyun				
+throat	body	2	noun	throat	der Hals	la garganta	boğaz	it hurts when you have a cold	er tut bei einer Erkältung weh	duele con un resfriado	nezlede ağrır
+shoulder	body	2	noun	shoulder	die Schulter	el hombro	omuz				
+tongue	body	2	noun	tongue	die Zunge	la lengua	dil	in the mouth	im Mund	en la boca	ağızda
+skin	body	2	noun	skin	die Haut	la piel	cilt				
+blood	body	2	noun	blood	das Blut	la sangre	kan				
+bone	body	2	noun	bone	der Knochen	el hueso	kemik				
+brain	body	2	noun	brain	das Gehirn	el cerebro	beyin				
+chest	body	2	noun	chest	die Brust	el pecho	göğüs				
+beard	body	2	noun	beard	der Bart	la barba	sakal				
+cold.illness	body	2	noun	cold	die Erkältung	el resfriado	nezle	you sneeze and cough	man niest und hustet	estornudas y toses	hapşırır ve öksürürsün
+cough.verb	body	2	verb	cough	husten	toser	öksürmek				
+flu	body	2	noun	flu	die Grippe	la gripe	grip				
+tablet.pill	body	2	noun	tablet	die Tablette	la pastilla	hap	medicine	Medizin	medicina	ilaç
+injured	body	2	adj	injured	verletzt	herido	yaralı				
+accident	body	2	noun	accident	der Unfall	el accidente	kaza				
+ambulance	body	2	noun	ambulance	der Krankenwagen	la ambulancia	ambulans				
+dentist	body	2	noun	dentist	der Zahnarzt	el/la dentista	diş hekimi				
+nurse	body	2	noun	nurse	der Krankenpfleger	el enfermero	hemşire				
+patient.person	body	2	noun	patient	der Patient	el/la paciente	hasta	a person in hospital	eine Person im Krankenhaus	una persona en el hospital	hastanedeki kişi
+stomach-ache	body	2	noun	stomach ache	die Bauchschmerzen(pl)	el dolor de estómago	karın ağrısı				
+toothbrush	body	2	noun	toothbrush	die Zahnbürste	el cepillo de dientes	diş fırçası				
+toothpaste	body	2	noun	toothpaste	die Zahnpasta	la pasta de dientes	diş macunu				
+brush-teeth	body	2	verb	brush your teeth	sich die Zähne putzen	lavarse los dientes	dişlerini fırçalamak				
+comb	body	2	noun	comb	der Kamm	el peine	tarak				
+shampoo	body	2	noun	shampoo	das Shampoo	el champú	şampuan				
+breathe	body	2	verb	breathe	atmen	respirar	nefes almak				
+fall.verb	body	2	verb	fall	hinfallen	caerse	düşmek				
+lie-down	body	2	verb	lie down	sich hinlegen	tumbarse	uzanmak	on a bed or a sofa	auf ein Bett oder Sofa	en una cama o un sofá	yatağa ya da kanepeye
+stand	body	2	verb	stand	stehen	estar de pie	ayakta durmak				
+jump	body	2	verb	jump	springen	saltar	atlamak				
+lift.raise	body	2	verb	lift	heben	levantar	kaldırmak	something heavy	etwas Schweres	algo pesado	ağır bir şey
+push	body	2	verb	push	schieben	empujar	itmek				
+pull	body	2	verb	pull	ziehen	tirar	çekmek				
+touch	body	2	verb	touch	berühren	tocar	dokunmak	with your hand	mit der Hand	con la mano	elle
+smell.verb	body	2	verb	smell	riechen	oler	koklamak				
+fat	body	2	adj	fat	dick	gordo	şişman	a person or an animal	eine Person oder ein Tier	una persona o un animal	insan ya da hayvan
+thin	body	2	adj	thin	dünn	delgado	zayıf	a person or an animal	eine Person oder ein Tier	una persona o un animal	insan ya da hayvan
+dream.verb	body	2	verb	dream	träumen	soñar	rüya görmek	the action	die Handlung	la acción	eylem
+dream.noun	body	2	noun	dream	der Traum	el sueño	rüya	when you sleep	wenn man schläft	al dormir	uykuda
+sleep.noun	body	2	noun	sleep	der Schlaf	el sueño	uyku	the rest at night	die Ruhe in der Nacht	el descanso de la noche	gece dinlenmesi
+i-am-cold	body	2	phrase	I'm cold	mir ist kalt	tengo frío	üşüyorum				
+allergy	body	2	noun	allergy	die Allergie	la alergia	alerji				
+careful	body	2	phrase	be careful	Vorsicht	cuidado	dikkat	you warn somebody	du warnst jemanden	avisas a alguien	birini uyarırken
+plaster	body	2	noun	plaster	das Pflaster	la tirita	yara bandı	for a small cut	für einen kleinen Schnitt	para un corte pequeño	küçük bir kesik için
+lose.game	free-time	2	verb	lose	verlieren	perder	kaybetmek	a game	ein Spiel	un partido	bir oyunu
+theatre	free-time	2	noun	theatre	das Theater	el teatro	tiyatro				
+piano	free-time	2	noun	piano	das Klavier	el piano	piyano				
+paint.verb	free-time	2	verb	paint	malen	pintar	resim yapmak	a picture	ein Bild	un cuadro	fırçayla
+draw.verb	free-time	2	verb	draw	zeichnen	dibujar	çizmek	with a pencil	mit dem Bleistift	con un lápiz	kalemle
+toy	free-time	2	noun	toy	das Spielzeug	el juguete	oyuncak				
+video	free-time	2	noun	video	das Video	el vídeo	video				
+celebrate	free-time	2	verb	celebrate	feiern	celebrar	kutlamak				
+come-along	free-time	2	verb	come along	mitkommen	acompañar	birlikte gelmek				
+take-photo	free-time	2	verb	take a photo	fotografieren	hacer una foto	fotoğraf çekmek				
+tennis	free-time	2	noun	tennis	das Tennis	el tenis	tenis				
+basketball	free-time	2	noun	basketball	der Basketball	el baloncesto	basketbol				
+chess	free-time	2	noun	chess	das Schach	el ajedrez	satranç				
+team	free-time	2	noun	team	die Mannschaft	el equipo	takım	in sport	im Sport	en el deporte	sporda
+player	free-time	2	noun	player	der Spieler	el jugador	oyuncu	in sport	im Sport	en el deporte	sporda
+goal.sport	free-time	2	noun	goal	das Tor	el gol	gol	in football	im Fußball	en el fútbol	futbolda
+stadium	free-time	2	noun	stadium	das Stadion	el estadio	stadyum				
+gym	free-time	2	noun	gym	das Fitnessstudio	el gimnasio	spor salonu				
+train.verb	free-time	2	verb	train	trainieren	entrenar	antrenman yapmak	for a sport	für einen Sport	para un deporte	spor için
+ride-a-bike	free-time	2	verb	ride a bike	Fahrrad fahren	montar en bicicleta	bisiklete binmek				
+hike	free-time	2	verb	hike	wandern	hacer senderismo	doğa yürüyüşü yapmak				
+climb	free-time	2	verb	climb	klettern	escalar	tırmanmak				
+ski	free-time	2	verb	ski	Ski fahren	esquiar	kayak yapmak				
+novel	free-time	2	noun	novel	der Roman	la novela	roman				
+magazine	free-time	2	noun	magazine	die Zeitschrift	la revista	dergi				
+actor	free-time	2	noun	actor	der Schauspieler	el actor	oyuncu	in a film	im Film	en una película	filmde
+singer	free-time	2	noun	singer	der Sänger	el/la cantante	şarkıcı				
+ticket.entry	free-time	2	noun	ticket	die Eintrittskarte	la entrada	bilet	for a museum or a concert	für ein Museum oder Konzert	para un museo o un concierto	müze ya da konser için
+programme	free-time	2	noun	programme	die Sendung	el programa	program	on television or radio	im Fernsehen oder Radio	en la televisión o la radio	televizyonda ya da radyoda
+series	free-time	2	noun	series	die Serie	la serie	dizi				
+news	free-time	2	noun	news	die Nachrichten(pl)	las noticias(pl)	haberler(pl)	on television	im Fernsehen	en la televisión	televizyonda
+have-fun	free-time	2	verb	have fun	Spaß haben	divertirse	eğlenmek				
+barbecue	free-time	2	verb	have a barbecue	grillen	hacer una barbacoa	mangal yapmak				
+picnic	free-time	2	noun	picnic	das Picknick	el pícnic	piknik				
+fish.verb	free-time	2	verb	fish	angeln	pescar	balık tutmak	the action	die Handlung	la acción	eylem
+exhibition	free-time	2	noun	exhibition	die Ausstellung	la exposición	sergi				
+funny	free-time	2	adj	funny	lustig	divertido	komik	you laugh about it	man lacht darüber	hace reír	güldürür
+exciting	free-time	2	adj	exciting	spannend	emocionante	heyecanlı				
+popular	free-time	2	adj	popular	beliebt	popular	popüler				
+surprise.noun	free-time	2	noun	surprise	die Überraschung	la sorpresa	sürpriz				
+smile.verb	free-time	2	verb	smile	lächeln	sonreír	gülümsemek				
+prefer	free-time	2	verb	prefer	bevorzugen	preferir	tercih etmek				
+camera	free-time	2	noun	camera	die Kamera	la cámara	kamera				
+relax	free-time	2	verb	relax	sich entspannen	relajarse	rahatlamak				
+race	free-time	2	noun	race	das Rennen	la carrera	yarış	who is the fastest?	wer ist am schnellsten?	¿quién es el más rápido?	kim en hızlı?
+headphones	free-time	2	noun	headphones(pl)	die Kopfhörer(pl)	los auriculares(pl)	kulaklık				
+season	nature	2	noun	season	die Jahreszeit	la estación	mevsim	spring, summer, autumn, winter	Frühling, Sommer, Herbst, Winter	primavera, verano, otoño, invierno	ilkbahar, yaz, sonbahar, kış
+sunny	nature	2	adj	sunny	sonnig	soleado	güneşli				
+cloudy	nature	2	adj	cloudy	bewölkt	nublado	bulutlu				
+windy	nature	2	adj	windy	windig	ventoso	rüzgârlı				
+it-is-snowing	nature	2	phrase	it's snowing	es schneit	está nevando	kar yağıyor				
+storm	nature	2	noun	storm	der Sturm	la tormenta	fırtına				
+ice	nature	2	noun	ice	das Eis	el hielo	buz	frozen water	gefrorenes Wasser	agua congelada	donmuş su
+fog	nature	2	noun	fog	der Nebel	la niebla	sis				
+degree	nature	2	noun	degree	der Grad	el grado	derece	of temperature	der Temperatur	de temperatura	sıcaklıkta
+temperature	nature	2	noun	temperature	die Temperatur	la temperatura	sıcaklık				
+wet	nature	2	adj	wet	nass	mojado	ıslak				
+dry	nature	2	adj	dry	trocken	seco	kuru				
+earth.soil	nature	2	noun	earth	die Erde	la tierra	toprak	plants grow in it	Pflanzen wachsen darin	en ella crecen las plantas	bitkiler onda büyür
+hill	nature	2	noun	hill	der Hügel	la colina	tepe				
+field	nature	2	noun	field	das Feld	el campo	tarla	of a farmer	eines Bauern	de un agricultor	çiftçinin
+farm	nature	2	noun	farm	der Bauernhof	la granja	çiftlik				
+coast	nature	2	noun	coast	die Küste	la costa	kıyı				
+wave	nature	2	noun	wave	die Welle	la ola	dalga	in the sea	im Meer	en el mar	denizde
+sand	nature	2	noun	sand	der Sand	la arena	kum				
+leaf	nature	2	noun	leaf	das Blatt	la hoja	yaprak	on a tree	am Baum	de un árbol	ağaçta
+plant	nature	2	noun	plant	die Pflanze	la planta	bitki	it is green and grows	sie ist grün und wächst	es verde y crece	yeşildir, büyür
+rose	nature	2	noun	rose	die Rose	la rosa	gül	the flower	die Blume	la flor	çiçek
+mouse	nature	2	noun	mouse	die Maus	el ratón	fare	the small animal	das kleine Tier	el animal pequeño	küçük hayvan
+rabbit	nature	2	noun	rabbit	das Kaninchen	el conejo	tavşan				
+sheep	nature	2	noun	sheep	das Schaf	la oveja	koyun				
+goat	nature	2	noun	goat	die Ziege	la cabra	keçi				
+pig	nature	2	noun	pig	das Schwein	el cerdo	domuz	the animal	das Tier	el animal	hayvan
+hen	nature	2	noun	hen	das Huhn	la gallina	tavuk	the animal	das Tier	el animal	hayvan
+duck	nature	2	noun	duck	die Ente	el pato	ördek				
+lion	nature	2	noun	lion	der Löwe	el león	aslan				
+elephant	nature	2	noun	elephant	der Elefant	el elefante	fil				
+monkey	nature	2	noun	monkey	der Affe	el mono	maymun				
+bear	nature	2	noun	bear	der Bär	el oso	ayı				
+wolf	nature	2	noun	wolf	der Wolf	el lobo	kurt				
+snake	nature	2	noun	snake	die Schlange	la serpiente	yılan	the animal	das Tier	el animal	hayvan
+insect	nature	2	noun	insect	das Insekt	el insecto	böcek				
+bee	nature	2	noun	bee	die Biene	la abeja	arı				
+fly.insect	nature	2	noun	fly	die Fliege	la mosca	sinek	the small animal	das kleine Tier	el animal pequeño	küçük hayvan
+butterfly	nature	2	noun	butterfly	der Schmetterling	la mariposa	kelebek				
+water.verb	nature	2	verb	water	gießen	regar	sulamak	the flowers	die Blumen	las flores	çiçekleri
+shine	nature	2	verb	shine	scheinen	brillar	parlamak	the sun	die Sonne	el sol	güneş
+environment	nature	2	noun	environment	die Umwelt	el medio ambiente	çevre				
+pet	nature	2	noun	pet	das Haustier	la mascota	evcil hayvan				
+cool	nature	2	adj	cool	kühl	fresco	serin	a little cold	ein wenig kalt	un poco frío	biraz soğuk
+desert	nature	2	noun	desert	die Wüste	el desierto	çöl				
+tall	qualities	2	adj	tall	groß	alto	uzun boylu	a person	eine Person	una persona	kişi
+low	qualities	2	adj	low	niedrig	bajo	alçak	a table or a wall	ein Tisch oder eine Mauer	una mesa o un muro	masa ya da duvar
+wide	qualities	2	adj	wide	breit	ancho	geniş				
+narrow	qualities	2	adj	narrow	schmal	estrecho	dar				
+deep	qualities	2	adj	deep	tief	profundo	derin				
+thick	qualities	2	adj	thick	dick	grueso	kalın	a book or a wall	ein Buch oder eine Wand	un libro o un muro	kitap ya da duvar
+weak	qualities	2	adj	weak	schwach	débil	güçsüz				
+hard.material	qualities	2	adj	hard	hart	duro	sert	like a stone	wie ein Stein	como una piedra	taş gibi
+soft	qualities	2	adj	soft	weich	blando	yumuşak				
+round	qualities	2	adj	round	rund	redondo	yuvarlak				
+grey	qualities	2	adj	grey	grau	gris	gri				
+orange.colour	qualities	2	adj	orange	orange	naranja	turuncu	the colour	die Farbe	el color	renk
+pink	qualities	2	adj	pink	rosa	rosa	pembe	the colour	die Farbe	el color	renk
+purple	qualities	2	adj	purple	lila	morado	mor				
+light.colour	qualities	2	adj	light	hell	claro	açık	a colour, not dark	eine Farbe, nicht dunkel	un color, no oscuro	renk, koyu değil
+dark	qualities	2	adj	dark	dunkel	oscuro	karanlık				
+loud	qualities	2	adj	loud	laut	ruidoso	gürültülü				
+polite	qualities	2	adj	polite	höflich	educado	kibar				
+serious	qualities	2	adj	serious	ernst	serio	ciddi				
+clever	qualities	2	adj	clever	klug	inteligente	akıllı				
+lazy	qualities	2	adj	lazy	faul	perezoso	tembel				
+hard-working	qualities	2	adj	hard-working	fleißig	trabajador	çalışkan	not lazy	nicht faul	no perezoso	tembel değil
+shy	qualities	2	adj	shy	schüchtern	tímido	utangaç				
+nervous	qualities	2	adj	nervous	nervös	nervioso	gergin				
+calm	qualities	2	adj	calm	gelassen	sereno	sakin				
+worried	qualities	2	adj	worried	besorgt	preocupado	endişeli				
+satisfied	qualities	2	adj	satisfied	zufrieden	satisfecho	memnun				
+be-afraid	qualities	2	verb	be afraid	Angst haben	tener miedo	korkmak				
+hope.verb	qualities	2	verb	hope	hoffen	esperar	ummak	for something good	etwas Gutes	algo bueno	iyi bir şey
+believe	qualities	2	verb	believe	glauben	creer	inanmak				
+hate	qualities	2	verb	hate	hassen	odiar	nefret etmek				
+be-glad	qualities	2	verb	be glad	sich freuen	alegrarse	sevinmek				
+enough	qualities	2	adv	enough	genug	suficiente	yeterince				
+almost	qualities	2	adv	almost	fast	casi	neredeyse				
+different	qualities	2	adj	different	verschieden	diferente	farklı				
+other	qualities	2	adj	other	anderer	otro	başka				
+possible	qualities	2	adj	possible	möglich	posible	mümkün				
+famous	qualities	2	adj	famous	berühmt	famoso	ünlü				
+better	qualities	2	adj	better	besser	mejor	daha iyi				
+worse	qualities	2	adj	worse	schlechter	peor	daha kötü				
+dangerous	qualities	2	adj	dangerous	gefährlich	peligroso	tehlikeli				
+safe	qualities	2	adj	safe	sicher	seguro	güvenli	without danger	ohne Gefahr	sin peligro	tehlikesiz
+ready	qualities	2	adj	ready	fertig	listo	hazır	you can start or go	du kannst anfangen oder gehen	puedes empezar o salir	başlayabilir ya da gidebilirsin
+strange	qualities	2	adj	strange	seltsam	raro	garip				
+great	qualities	2	adj	great	toll	genial	harika	very good	sehr gut	muy bueno	çok iyi
+mr	people	3	noun	Mr	Herr	señor	bey	with a man's name	mit dem Namen eines Mannes	con el nombre de un hombre	erkek adıyla
+mrs	people	3	noun	Mrs	Frau	señora	hanım	with a woman's name	mit dem Namen einer Frau	con el nombre de una mujer	kadın adıyla
+nephew	people	3	noun	nephew	der Neffe	el sobrino	erkek yeğen				
+niece	people	3	noun	niece	die Nichte	la sobrina	kız yeğen				
+mother-in-law	people	3	noun	mother-in-law	die Schwiegermutter	la suegra	kayınvalide				
+father-in-law	people	3	noun	father-in-law	der Schwiegervater	el suegro	kayınpeder				
+divorced	people	3	adj	divorced	geschieden	divorciado	boşanmış				
+widow	people	3	noun	widow	die Witwe	la viuda	dul kadın				
+stranger	people	3	noun	stranger	der/die Fremde	el desconocido	yabancı	somebody you do not know	jemand, den du nicht kennst	alguien que no conoces	tanımadığın biri
+nationality	people	3	noun	nationality	die Nationalität	la nacionalidad	uyruk				
+citizen	people	3	noun	citizen	der Bürger	el ciudadano	vatandaş				
+generation	people	3	noun	generation	die Generation	la generación	kuşak				
+childhood	people	3	noun	childhood	die Kindheit	la infancia	çocukluk				
+youth	people	3	noun	youth	die Jugend	la juventud	gençlik	the young years	die jungen Jahre	los años jóvenes	genç yıllar
+friendship	people	3	noun	friendship	die Freundschaft	la amistad	arkadaşlık				
+enemy	people	3	noun	enemy	der Feind	el enemigo	düşman				
+love.noun	people	3	noun	love	die Liebe	el amor	aşk	the feeling	das Gefühl	el sentimiento	duygu
+marriage	people	3	noun	marriage	die Ehe	el matrimonio	evlilik				
+crowd	people	3	noun	crowd	die Menschenmenge	la multitud	kalabalık				
+society	people	3	noun	society	die Gesellschaft	la sociedad	toplum	all people of a country	alle Menschen eines Landes	toda la gente de un país	bir ülkenin bütün insanları
+culture	people	3	noun	culture	die Kultur	la cultura	kültür				
+tradition	people	3	noun	tradition	die Tradition	la tradición	gelenek				
+religion	people	3	noun	religion	die Religion	la religión	din				
+character	people	3	noun	character	der Charakter	el carácter	karakter	how a person is	wie jemand ist	cómo es una persona	bir kişinin nasıl olduğu
+behave	people	3	verb	behave	sich benehmen	comportarse	davranmak				
+apologise	people	3	verb	apologise	sich entschuldigen	disculparse	özür dilemek				
+forgive	people	3	verb	forgive	verzeihen	perdonar	affetmek				
+complain	people	3	verb	complain	sich beschweren	quejarse	şikâyet etmek				
+advice	people	3	noun	advice	der Rat	el consejo	tavsiye	what a friend says will help	was ein Freund empfiehlt	lo que recomienda un amigo	arkadaşın önerdiği şey
+recommend	people	3	verb	recommend	empfehlen	recomendar	önermek				
+suggestion	people	3	noun	suggestion	der Vorschlag	la sugerencia	öneri				
+invitation	people	3	noun	invitation	die Einladung	la invitación	davet				
+secret	people	3	noun	secret	das Geheimnis	el secreto	sır				
+respect	people	3	noun	respect	der Respekt	el respeto	saygı				
+raise.child	people	3	verb	raise	erziehen	educar	yetiştirmek	a child	ein Kind	a un niño	çocuk
+pregnant	people	3	adj	pregnant	schwanger	embarazada	hamile				
+support	people	3	verb	support	unterstützen	apoyar	desteklemek	help a person	einer Person helfen	ayudar a una persona	birine yardım etmek
+hero	people	3	noun	hero	der Held	el héroe	kahraman				
+king	people	3	noun	king	der König	el rey	kral				
+queen	people	3	noun	queen	die Königin	la reina	kraliçe				
+member	people	3	noun	member	das Mitglied	el miembro	üye				
+pensioner	people	3	noun	pensioner	der Rentner	el jubilado	emekli				
+owner	people	3	noun	owner	der Besitzer	el dueño	sahip				
+shout	people	3	verb	shout	schreien	gritar	bağırmak				
+accept	people	3	verb	accept	annehmen	aceptar	kabul etmek				
+refuse	people	3	verb	refuse	ablehnen	rechazar	reddetmek				
+ceiling	home	3	noun	ceiling	die Decke	el techo	tavan	the top of a room	oben im Zimmer	la parte de arriba de una habitación	odanın üst tarafı
+ground-floor	home	3	noun	ground floor	das Erdgeschoss	la planta baja	zemin kat				
+sheet.bed	home	3	noun	sheet	das Bettlaken	la sábana	çarşaf	on a bed	auf dem Bett	en la cama	yatakta
+bathtub	home	3	noun	bathtub	die Badewanne	la bañera	küvet				
+washbasin	home	3	noun	washbasin	das Waschbecken	el lavabo	lavabo				
+candle	home	3	noun	candle	die Kerze	la vela	mum				
+socket	home	3	noun	socket	die Steckdose	el enchufe	priz	for electricity	für Strom	para la electricidad	elektrik için
+light-bulb	home	3	noun	light bulb	die Glühbirne	la bombilla	ampul				
+lock.noun	home	3	noun	lock	das Schloss	la cerradura	kilit	in a door	in der Tür	en la puerta	kapıda
+lock.verb	home	3	verb	lock	abschließen	cerrar con llave	kilitlemek	a door	eine Tür	una puerta	kapıyı
+doorbell	home	3	noun	doorbell	die Klingel	el timbre	zil				
+iron.noun	home	3	noun	iron	das Bügeleisen	la plancha	ütü	for clothes	für Kleidung	para la ropa	giysiler için
+iron.verb	home	3	verb	iron	bügeln	planchar	ütülemek	clothes	Kleidung	la ropa	giysileri
+vacuum-cleaner	home	3	noun	vacuum cleaner	der Staubsauger	la aspiradora	elektrikli süpürge				
+broom	home	3	noun	broom	der Besen	la escoba	süpürge				
+bucket	home	3	noun	bucket	der Eimer	el cubo	kova				
+sponge	home	3	noun	sponge	der Schwamm	la esponja	sünger				
+detergent	home	3	noun	detergent	das Waschmittel	el detergente	deterjan				
+laundry	home	3	noun	laundry	die Wäsche	la colada	çamaşır	clothes to wash	Kleidung zum Waschen	ropa para lavar	yıkanacak giysiler
+microwave	home	3	noun	microwave	die Mikrowelle	el microondas	mikrodalga				
+kettle	home	3	noun	kettle	der Wasserkocher	el hervidor	su ısıtıcısı				
+lid	home	3	noun	lid	der Deckel	la tapa	kapak	on a pot	auf einem Topf	de una olla	tencerede
+bowl	home	3	noun	bowl	die Schüssel	el bol	kâse				
+tray	home	3	noun	tray	das Tablett	la bandeja	tepsi				
+jug	home	3	noun	jug	der Krug	la jarra	sürahi				
+drawer	home	3	noun	drawer	die Schublade	el cajón	çekmece				
+hanger	home	3	noun	hanger	der Kleiderbügel	la percha	askı				
+fence	home	3	noun	fence	der Zaun	la valla	çit				
+tool	home	3	noun	tool	das Werkzeug	la herramienta	alet				
+hammer	home	3	noun	hammer	der Hammer	el martillo	çekiç				
+nail.metal	home	3	noun	nail	der Nagel	el clavo	çivi	for a hammer	für den Hammer	para el martillo	çekiç için
+screwdriver	home	3	noun	screwdriver	der Schraubendreher	el destornillador	tornavida				
+build	home	3	verb	build	bauen	construir	inşa etmek				
+decorate	home	3	verb	decorate	dekorieren	decorar	süslemek				
+dust	home	3	noun	dust	der Staub	el polvo	toz				
+landlord	home	3	noun	landlord	der Vermieter	el casero	ev sahibi				
+tenant	home	3	noun	tenant	der Mieter	el inquilino	kiracı				
+electricity	home	3	noun	electricity	der Strom	la electricidad	elektrik	for lamps and machines	für Lampen und Maschinen	para lámparas y máquinas	lambalar ve makineler için
+battery	home	3	noun	battery	die Batterie	la pila	pil	small, for a remote control	klein, für die Fernbedienung	pequeña, para el mando	küçük, kumanda için
+cable	home	3	noun	cable	das Kabel	el cable	kablo				
+remote-control	home	3	noun	remote control	die Fernbedienung	el mando	kumanda				
+air-conditioning	home	3	noun	air conditioning	die Klimaanlage	el aire acondicionado	klima				
+match.fire	home	3	noun	match	das Streichholz	la cerilla	kibrit	it makes fire	es macht Feuer	da fuego	ateş yakar
+basket	home	3	noun	basket	der Korb	la cesta	sepet				
+hang-up	home	3	verb	hang up	aufhängen	colgar	asmak	a coat or a picture	einen Mantel oder ein Bild	un abrigo o un cuadro	palto ya da resim
+cherry	food	3	noun	cherry	die Kirsche	la cereza	kiraz				
+peach	food	3	noun	peach	der Pfirsich	el melocotón	şeftali				
+apricot	food	3	noun	apricot	die Aprikose	el albaricoque	kayısı				
+plum	food	3	noun	plum	die Pflaume	la ciruela	erik				
+melon	food	3	noun	melon	die Melone	el melón	kavun				
+pineapple	food	3	noun	pineapple	die Ananas	la piña	ananas				
+fig	food	3	noun	fig	die Feige	el higo	incir				
+corn	food	3	noun	corn	der Mais	el maíz	mısır	the yellow vegetable	das gelbe Gemüse	la verdura amarilla	sarı sebze
+cabbage	food	3	noun	cabbage	der Kohl	la col	lahana				
+spinach	food	3	noun	spinach	der Spinat	las espinacas(pl)	ıspanak				
+aubergine	food	3	noun	aubergine	die Aubergine	la berenjena	patlıcan				
+courgette	food	3	noun	courgette	die Zucchini	el calabacín	kabak				
+pumpkin	food	3	noun	pumpkin	der Kürbis	la calabaza	balkabağı				
+lettuce	food	3	noun	lettuce	der Kopfsalat	la lechuga	marul				
+pea	food	3	noun	pea	die Erbse	el guisante	bezelye				
+lentil	food	3	noun	lentil	die Linse	la lenteja	mercimek	the food	das Essen	la comida	yiyecek
+chickpea	food	3	noun	chickpea	die Kichererbse	el garbanzo	nohut				
+parsley	food	3	noun	parsley	die Petersilie	el perejil	maydanoz				
+mint	food	3	noun	mint	die Minze	la menta	nane				
+walnut	food	3	noun	walnut	die Walnuss	la nuez	ceviz				
+hazelnut	food	3	noun	hazelnut	die Haselnuss	la avellana	fındık				
+almond	food	3	noun	almond	die Mandel	la almendra	badem				
+vinegar	food	3	noun	vinegar	der Essig	el vinagre	sirke				
+flour	food	3	noun	flour	das Mehl	la harina	un				
+cream	food	3	noun	cream	die Sahne	la nata	krema	from milk, for cooking	aus Milch, zum Kochen	de la leche, para cocinar	sütten, yemek için
+lamb.meat	food	3	noun	lamb	das Lammfleisch	el cordero	kuzu eti	meat	Fleisch	carne	et
+pork	food	3	noun	pork	das Schweinefleisch	el cerdo	domuz eti	meat	Fleisch	carne	et
+shrimp	food	3	noun	prawn	die Garnele	la gamba	karides				
+dough	food	3	noun	dough	der Teig	la masa	hamur	for bread	für Brot	para el pan	ekmek için
+sauce	food	3	noun	sauce	die Soße	la salsa	sos				
+spice	food	3	noun	spice	das Gewürz	la especia	baharat				
+starter	food	3	noun	starter	die Vorspeise	el entrante	meze	the first dish	das erste Gericht	el primer plato pequeño	ana yemekten önce
+main-course	food	3	noun	main course	das Hauptgericht	el plato principal	ana yemek				
+taste.noun	food	3	noun	taste	der Geschmack	el sabor	tat	of food	vom Essen	de la comida	yemeğin
+bitter	food	3	adj	bitter	bitter	amargo	acı	like coffee without sugar	wie Kaffee ohne Zucker	como el café sin azúcar	şekersiz kahve gibi
+raw	food	3	adj	raw	roh	crudo	çiğ				
+boil	food	3	verb	boil	kochen	hervir	kaynatmak	water	Wasser	agua	su
+mix	food	3	verb	mix	mischen	mezclar	karıştırmak				
+peel	food	3	verb	peel	schälen	pelar	soymak				
+pour	food	3	verb	pour	eingießen	echar	dökmek	water into a glass	Wasser in ein Glas	agua en un vaso	bardağa su
+add	food	3	verb	add	hinzufügen	añadir	eklemek				
+slice	food	3	noun	slice	die Scheibe	la rebanada	dilim				
+tin	food	3	noun	tin	die Dose	la lata	konserve	food from the shop	Essen aus dem Geschäft	comida de la tienda	marketten alınan yiyecek
+ingredient	food	3	noun	ingredient	die Zutat	el ingrediente	malzeme	for a recipe	für ein Rezept	de una receta	tarif için
+cheers	food	3	phrase	cheers	prost	salud	şerefe	when people drink together	wenn man zusammen trinkt	cuando se brinda	birlikte içerken
+tip.money	food	3	noun	tip	das Trinkgeld	la propina	bahşiş	for the waiter	für den Kellner	para el camarero	garson için
+million	shopping	3	function	million	die Million	millón	milyon				
+percent	shopping	3	function	percent	das Prozent	por ciento	yüzde				
+gram	shopping	3	noun	gram	das Gramm	el gramo	gram				
+litre	shopping	3	noun	litre	der Liter	el litro	litre				
+metre	shopping	3	noun	metre	der Meter	el metro	metre	100 centimetres	100 Zentimeter	100 centímetros	100 santimetre
+pair	shopping	3	noun	pair	das Paar	el par	çift	two shoes	zwei Schuhe	dos zapatos	iki ayakkabı
+belt	shopping	3	noun	belt	der Gürtel	el cinturón	kemer				
+scarf	shopping	3	noun	scarf	der Schal	la bufanda	atkı				
+glove	shopping	3	noun	glove	der Handschuh	el guante	eldiven				
+tie	shopping	3	noun	tie	die Krawatte	la corbata	kravat	a man wears it	ein Mann trägt sie	la lleva un hombre	erkek takar
+suit	shopping	3	noun	suit	der Anzug	el traje	takım elbise				
+blouse	shopping	3	noun	blouse	die Bluse	la blusa	bluz				
+underwear	shopping	3	noun	underwear	die Unterwäsche	la ropa interior	iç çamaşırı				
+swimsuit	shopping	3	noun	swimsuit	der Badeanzug	el bañador	mayo				
+boot	shopping	3	noun	boot	der Stiefel	la bota	çizme	the high shoe	der hohe Schuh	el zapato alto	uzun ayakkabı
+pyjamas	shopping	3	noun	pyjamas(pl)	der Schlafanzug	el pijama	pijama				
+button	shopping	3	noun	button	der Knopf	el botón	düğme	on a shirt	am Hemd	de una camisa	gömlekte
+pocket	shopping	3	noun	pocket	die Hosentasche	el bolsillo	cep				
+ring.jewellery	shopping	3	noun	ring	der Ring	el anillo	yüzük	on a finger	am Finger	en el dedo	parmakta
+necklace	shopping	3	noun	necklace	die Halskette	el collar	kolye				
+earring	shopping	3	noun	earring	der Ohrring	el pendiente	küpe				
+gold	shopping	3	noun	gold	das Gold	el oro	altın				
+silver	shopping	3	noun	silver	das Silber	la plata	gümüş				
+cotton	shopping	3	noun	cotton	die Baumwolle	el algodón	pamuk				
+wool	shopping	3	noun	wool	die Wolle	la lana	yün				
+leather	shopping	3	noun	leather	das Leder	el cuero	deri	for shoes and bags	für Schuhe und Taschen	para zapatos y bolsos	ayakkabı ve çanta için
+fashion	shopping	3	noun	fashion	die Mode	la moda	moda				
+butchers	shopping	3	noun	butcher's	die Metzgerei	la carnicería	kasap				
+bookshop	shopping	3	noun	bookshop	die Buchhandlung	la librería	kitapçı				
+shopping-centre	shopping	3	noun	shopping centre	das Einkaufszentrum	el centro comercial	alışveriş merkezi				
+queue	shopping	3	noun	queue	die Schlange	la cola	kuyruk	people who wait	Menschen, die warten	gente que espera	bekleyen insanlar
+plastic-bag	shopping	3	noun	plastic bag	die Plastiktüte	la bolsa de plástico	poşet				
+quality	shopping	3	noun	quality	die Qualität	la calidad	kalite				
+brand	shopping	3	noun	brand	die Marke	la marca	marka				
+bank-account	shopping	3	noun	account	das Konto	la cuenta	hesap	at the bank	bei der Bank	en el banco	bankada
+debt	shopping	3	noun	debt	die Schulden(pl)	la deuda	borç				
+borrow	shopping	3	verb	borrow	ausleihen	pedir prestado	ödünç almak	you get it	du bekommst es	tú lo recibes	sen alırsın
+lend	shopping	3	verb	lend	leihen	prestar	ödünç vermek	you give it	du gibst es	tú lo das	sen verirsin
+earn	shopping	3	verb	earn	verdienen	ganar	kazanmak	money at work	Geld bei der Arbeit	dinero en el trabajo	işte para
+tax	shopping	3	noun	tax	die Steuer	el impuesto	vergi				
+rich	shopping	3	adj	rich	reich	rico	zengin	with a lot of money	mit viel Geld	con mucho dinero	çok parası olan
+poor	shopping	3	adj	poor	arm	pobre	fakir	with little money	mit wenig Geld	con poco dinero	az parası olan
+parcel	shopping	3	noun	parcel	das Paket	el paquete	paket				
+deliver	shopping	3	verb	deliver	liefern	entregar	teslim etmek				
+count.verb	shopping	3	verb	count	zählen	contar	saymak	one, two, three	eins, zwei, drei	uno, dos, tres	bir, iki, üç
+weigh	shopping	3	verb	weigh	wiegen	pesar	tartmak	on the scales	auf der Waage	en la balanza	terazide
+boat	town	3	noun	boat	das Boot	la barca	tekne	small	klein	pequeña	küçük
+passenger	town	3	noun	passenger	der Passagier	el pasajero	yolcu				
+crossing	town	3	noun	crossroads	die Kreuzung	el cruce	kavşak				
+petrol	town	3	noun	petrol	das Benzin	la gasolina	benzin				
+town-hall	town	3	noun	town hall	das Rathaus	el ayuntamiento	belediye binası				
+fire-brigade	town	3	noun	fire brigade	die Feuerwehr	los bomberos(pl)	itfaiye				
+mosque	town	3	noun	mosque	die Moschee	la mezquita	cami				
+zoo	town	3	noun	zoo	der Zoo	el zoo	hayvanat bahçesi				
+ticket-office	town	3	noun	ticket office	der Schalter	la taquilla	gişe	where you buy a ticket	wo man eine Karte kauft	donde se compra un billete	bilet alınan yer
+arrival	town	3	noun	arrival	die Ankunft	la llegada	varış				
+abroad	town	3	adv	abroad	im Ausland	en el extranjero	yurt dışında				
+harbour	town	3	noun	harbour	der Hafen	el puerto	liman				
+tunnel	town	3	noun	tunnel	der Tunnel	el túnel	tünel				
+pavement	town	3	noun	pavement	der Gehweg	la acera	kaldırım	next to the street, for people on foot	neben der Straße, für Leute zu Fuß	junto a la calle, para ir a pie	yolun kenarında, yayalar için
+pedestrian	town	3	noun	pedestrian	der Fußgänger	el peatón	yaya				
+tyre	town	3	noun	tyre	der Reifen	el neumático	lastik				
+engine	town	3	noun	engine	der Motor	el motor	motor				
+brake.verb	town	3	verb	brake	bremsen	frenar	fren yapmak				
+driving-licence	town	3	noun	driving licence	der Führerschein	el carné de conducir	ehliyet				
+seat	town	3	noun	seat	der Sitzplatz	el asiento	koltuk	on a train or a plane	im Zug oder im Flugzeug	en el tren o el avión	trende ya da uçakta
+flight	town	3	noun	flight	der Flug	el vuelo	uçuş				
+tent	town	3	noun	tent	das Zelt	la tienda de campaña	çadır				
+backpack	town	3	noun	backpack	der Rucksack	la mochila	sırt çantası				
+tower	town	3	noun	tower	der Turm	la torre	kule				
+monument	town	3	noun	monument	das Denkmal	el monumento	anıt				
+fountain	town	3	noun	fountain	der Brunnen	la fuente	çeşme	water in a square	Wasser auf einem Platz	agua en una plaza	meydanda su
+palace	town	3	noun	palace	der Palast	el palacio	saray				
+statue	town	3	noun	statue	die Statue	la estatua	heykel				
+capital	town	3	noun	capital	die Hauptstadt	la capital	başkent	the first city of a country	die erste Stadt eines Landes	la ciudad del gobierno	ülkenin yönetildiği şehir
+region	town	3	noun	region	die Region	la región	bölge				
+north	town	3	noun	north	der Norden	el norte	kuzey				
+south	town	3	noun	south	der Süden	el sur	güney				
+east	town	3	noun	east	der Osten	el este	doğu				
+west	town	3	noun	west	der Westen	el oeste	batı				
+visa	town	3	noun	visa	das Visum	el visado	vize				
+customs	town	3	noun	customs(pl)	der Zoll	la aduana	gümrük	at the border	an der Grenze	en la frontera	sınırda
+guide.person	town	3	noun	guide	der Reiseführer	el/la guía	rehber	a person who shows a place	eine Person, die einen Ort zeigt	una persona que enseña un lugar	bir yeri gezdiren kişi
+postcard	town	3	noun	postcard	die Postkarte	la postal	kartpostal				
+stamp	town	3	noun	stamp	die Briefmarke	el sello	pul	on a letter	auf einem Brief	en una carta	mektupta
+letterbox	town	3	noun	letterbox	der Briefkasten	el buzón	posta kutusu				
+bench	town	3	noun	bench	die Bank	el banco	bank	you sit on it in the park	man sitzt darauf im Park	para sentarse en el parque	parkta üstüne oturulur
+outside	town	3	adv	outside	draußen	fuera	dışarıda				
+inside	town	3	adv	inside	drinnen	dentro	içeride				
+up	town	3	adv	up	oben	arriba	yukarıda	in a high place	an einer hohen Stelle	en un lugar alto	yüksek bir yerde
+down	town	3	adv	down	unten	abajo	aşağıda	in a low place	an einer tiefen Stelle	en un lugar bajo	alçak bir yerde
+helmet	town	3	noun	helmet	der Helm	el casco	kask				
+easter	time	3	noun	Easter	Ostern	la Pascua	Paskalya				
+ramadan	time	3	noun	Ramadan	der Ramadan	el Ramadán	Ramazan				
+century	time	3	noun	century	das Jahrhundert	el siglo	yüzyıl				
+decade	time	3	noun	decade	das Jahrzehnt	la década	on yıl				
+past	time	3	noun	past	die Vergangenheit	el pasado	geçmiş	the time before now	die Zeit vor heute	el tiempo antes de hoy	bugünden önceki zaman
+half	time	3	noun	half	die Hälfte	la mitad	yarı				
+half-an-hour	time	3	noun	half an hour	eine halbe Stunde	media hora	yarım saat				
+since	time	3	function	since	seit	desde	beri				
+during	time	3	function	during	während	durante	sırasında	the holidays, for example	zum Beispiel die Ferien	las vacaciones, por ejemplo	örneğin tatil
+moment	time	3	noun	moment	der Moment	el momento	an				
+one-moment	time	3	phrase	one moment, please	einen Moment, bitte	un momento, por favor	bir dakika lütfen				
+beginning	time	3	noun	beginning	der Anfang	el principio	başlangıç				
+end.noun	time	3	noun	end	das Ende	el final	son	of a film or a street	eines Films oder einer Straße	de una película o una calle	filmin ya da sokağın
+daily	time	3	adj	daily	täglich	diario	günlük	every day	jeden Tag	de todos los días	her gün olan
+weekly	time	3	adj	weekly	wöchentlich	semanal	haftalık				
+monthly	time	3	adj	monthly	monatlich	mensual	aylık				
+yearly	time	3	adj	yearly	jährlich	anual	yıllık				
+recently	time	3	adv	recently	vor Kurzem	hace poco	geçenlerde				
+nowadays	time	3	adv	nowadays	heutzutage	hoy en día	günümüzde				
+so-far	time	3	adv	so far	bisher	hasta ahora	şimdiye kadar				
+from-now-on	time	3	adv	from now on	ab jetzt	a partir de ahora	bundan sonra				
+for-ever	time	3	adv	for ever	für immer	para siempre	sonsuza kadar				
+at-the-same-time	time	3	adv	at the same time	gleichzeitig	al mismo tiempo	aynı anda				
+meanwhile	time	3	adv	meanwhile	inzwischen	mientras tanto	bu arada				
+sunrise	time	3	noun	sunrise	der Sonnenaufgang	el amanecer	gün doğumu				
+sunset	time	3	noun	sunset	der Sonnenuntergang	la puesta de sol	gün batımı				
+anniversary	time	3	noun	anniversary	der Jahrestag	el aniversario	yıl dönümü				
+event	time	3	noun	event	die Veranstaltung	el evento	etkinlik				
+history	time	3	noun	history	die Geschichte	la historia	tarih	the past of a country	die Vergangenheit eines Landes	el pasado de un país	bir ülkenin geçmişi
+postpone	time	3	verb	postpone	verschieben	aplazar	ertelemek				
+cancel	time	3	verb	cancel	absagen	cancelar	iptal etmek				
+continue	time	3	verb	continue	weitermachen	continuar	devam etmek				
+stop.halt	time	3	verb	stop	anhalten	pararse	durmak	a car or a bus	ein Auto oder ein Bus	un coche o un autobús	araba ya da otobüs
+pass.time	time	3	verb	pass	vergehen	pasar	geçmek	time goes by	die Zeit geht weiter	el tiempo se va	zaman ilerler
+spend.time	time	3	verb	spend	verbringen	pasar	geçirmek	time with friends	Zeit mit Freunden	tiempo con amigos	arkadaşlarla zaman
+timetable	time	3	noun	timetable	der Fahrplan	el horario	tarife	of the bus or the train	von Bus oder Bahn	del autobús o del tren	otobüsün ya da trenin
+deadline	time	3	noun	deadline	die Frist	la fecha límite	son tarih				
+happy-new-year	time	3	phrase	happy New Year	frohes neues Jahr	feliz Año Nuevo	mutlu yıllar				
+period	time	3	noun	period	der Zeitraum	el período	dönem	a part of time	ein Teil der Zeit	una parte del tiempo	zamanın bir bölümü
+first.ordinal	time	3	adj	first	erster	primero	birinci	number one	Nummer eins	el número uno	bir numara
+second.ordinal	time	3	adj	second	zweiter	segundo	ikinci	number two	Nummer zwei	el número dos	iki numara
+third.ordinal	time	3	adj	third	dritter	tercero	üçüncü				
+last.final	time	3	adj	last	letzter	último	son	nothing comes after it	danach kommt nichts mehr	no hay nada después	ondan sonra bir şey yok
+working-day	time	3	noun	working day	der Werktag	el día laborable	iş günü				
+a-long-time	time	3	adv	a long time	lange	mucho tiempo	uzun zaman				
+secretary	work	3	noun	secretary	der Sekretär	el secretario	sekreter				
+architect	work	3	noun	architect	der Architekt	el arquitecto	mimar				
+journalist	work	3	noun	journalist	der Journalist	el/la periodista	gazeteci				
+scientist	work	3	noun	scientist	der Wissenschaftler	el científico	bilim insanı				
+programmer	work	3	noun	programmer	der Programmierer	el programador	programcı				
+electrician	work	3	noun	electrician	der Elektriker	el/la electricista	elektrikçi				
+plumber	work	3	noun	plumber	der Klempner	el fontanero	tesisatçı				
+carpenter	work	3	noun	carpenter	der Tischler	el carpintero	marangoz				
+hairdresser	work	3	noun	hairdresser	der Friseur	el peluquero	kuaför				
+judge	work	3	noun	judge	der Richter	el juez	yargıç				
+soldier	work	3	noun	soldier	der Soldat	el soldado	asker				
+employee	work	3	noun	employee	der/die Angestellte	el empleado	çalışan				
+manager	work	3	noun	manager	der Manager	el gerente	müdür				
+department	work	3	noun	department	die Abteilung	el departamento	bölüm	of a company	einer Firma	de una empresa	şirketin
+contract	work	3	noun	contract	der Vertrag	el contrato	sözleşme				
+application.job	work	3	noun	application	die Bewerbung	la solicitud	başvuru	for a job	um eine Stelle	para un trabajo	iş için
+job-interview	work	3	noun	job interview	das Vorstellungsgespräch	la entrevista de trabajo	iş görüşmesi				
+cv	work	3	noun	CV	der Lebenslauf	el currículum	öz geçmiş				
+project	work	3	noun	project	das Projekt	el proyecto	proje				
+task	work	3	noun	task	die Aufgabe	la tarea	görev				
+document	work	3	noun	document	das Dokument	el documento	belge				
+form.paper	work	3	noun	form	das Formular	el formulario	form	you fill it in	man füllt es aus	se rellena	doldurulur
+signature	work	3	noun	signature	die Unterschrift	la firma	imza				
+sign.verb	work	3	verb	sign	unterschreiben	firmar	imzalamak	a contract	einen Vertrag	un contrato	sözleşme
+fill-in	work	3	verb	fill in	ausfüllen	rellenar	doldurmak	a form	ein Formular	un formulario	form
+copy.verb	work	3	verb	copy	kopieren	copiar	kopyalamak				
+file.computer	work	3	noun	file	die Datei	el archivo	dosya	on a computer	auf dem Computer	en el ordenador	bilgisayarda
+keyboard	work	3	noun	keyboard	die Tastatur	el teclado	klavye				
+printer	work	3	noun	printer	der Drucker	la impresora	yazıcı				
+download	work	3	verb	download	herunterladen	descargar	indirmek	from the internet	aus dem Internet	de internet	internetten
+science	work	3	noun	science	die Wissenschaft	la ciencia	bilim				
+subject.school	work	3	noun	subject	das Fach	la asignatura	ders	mathematics or history	Mathematik oder Geschichte	matemáticas o historia	matematik ya da tarih
+grammar	work	3	noun	grammar	die Grammatik	la gramática	dil bilgisi				
+pronunciation	work	3	noun	pronunciation	die Aussprache	la pronunciación	telaffuz				
+nursery-school	work	3	noun	nursery school	der Kindergarten	la guardería	anaokulu				
+primary-school	work	3	noun	primary school	die Grundschule	la escuela primaria	ilkokul				
+rubber	work	3	noun	rubber	der Radiergummi	la goma	silgi	for pencil	für Bleistift	para el lápiz	kurşun kalem için
+ruler	work	3	noun	ruler	das Lineal	la regla	cetvel	to measure and draw lines	zum Messen und Zeichnen	para medir y trazar líneas	ölçmek ve çizgi çekmek için
+glue	work	3	noun	glue	der Klebstoff	el pegamento	yapıştırıcı				
+success	work	3	noun	success	der Erfolg	el éxito	başarı				
+goal.aim	work	3	noun	goal	das Ziel	el objetivo	hedef	what you want to reach	was du erreichen willst	lo que quieres lograr	ulaşmak istediğin şey
+decide	work	3	verb	decide	entscheiden	decidir	karar vermek				
+organise	work	3	verb	organise	organisieren	organizar	düzenlemek				
+solve	work	3	verb	solve	lösen	resolver	çözmek				
+compare	work	3	verb	compare	vergleichen	comparar	karşılaştırmak				
+describe	work	3	verb	describe	beschreiben	describir	tarif etmek				
+lip	body	3	noun	lip	die Lippe	el labio	dudak				
+toe	body	3	noun	toe	der Zeh	el dedo del pie	ayak parmağı				
+elbow	body	3	noun	elbow	der Ellbogen	el codo	dirsek				
+nail.finger	body	3	noun	nail	der Fingernagel	la uña	tırnak	on your finger	am Finger	en el dedo	parmakta
+eyebrow	body	3	noun	eyebrow	die Augenbraue	la ceja	kaş				
+cheek	body	3	noun	cheek	die Wange	la mejilla	yanak				
+forehead	body	3	noun	forehead	die Stirn	la frente	alın				
+chin	body	3	noun	chin	das Kinn	la barbilla	çene				
+moustache	body	3	noun	moustache	der Schnurrbart	el bigote	bıyık				
+muscle	body	3	noun	muscle	der Muskel	el músculo	kas				
+lung	body	3	noun	lung	die Lunge	el pulmón	akciğer				
+liver	body	3	noun	liver	die Leber	el hígado	karaciğer				
+kidney	body	3	noun	kidney	die Niere	el riñón	böbrek				
+wrist	body	3	noun	wrist	das Handgelenk	la muñeca	bilek	between hand and arm	zwischen Hand und Arm	entre la mano y el brazo	el ile kol arasında
+wound	body	3	noun	wound	die Wunde	la herida	yara				
+sweat.verb	body	3	verb	sweat	schwitzen	sudar	terlemek				
+sneeze	body	3	verb	sneeze	niesen	estornudar	hapşırmak				
+toothache	body	3	noun	toothache	die Zahnschmerzen(pl)	el dolor de muelas	diş ağrısı				
+bless-you	body	3	phrase	bless you	Gesundheit	salud	çok yaşa	after a sneeze	nach dem Niesen	después de un estornudo	hapşırınca
+blind	body	3	adj	blind	blind	ciego	kör				
+deaf	body	3	adj	deaf	taub	sordo	sağır	you cannot hear	man kann nicht hören	no se puede oír	işitmeyen
+weight	body	3	noun	weight	das Gewicht	el peso	ağırlık				
+height.person	body	3	noun	height	die Körpergröße	la estatura	boy	of a person	einer Person	de una persona	kişinin
+operation	body	3	noun	operation	die Operation	la operación	ameliyat	in a hospital	im Krankenhaus	en el hospital	hastanede
+treatment	body	3	noun	treatment	die Behandlung	el tratamiento	tedavi				
+illness	body	3	noun	illness	die Krankheit	la enfermedad	hastalık				
+virus	body	3	noun	virus	das Virus	el virus	virüs				
+infection	body	3	noun	infection	die Infektion	la infección	enfeksiyon				
+vaccine	body	3	noun	vaccine	die Impfung	la vacuna	aşı				
+injection	body	3	noun	injection	die Spritze	la inyección	iğne	from a doctor	vom Arzt	del médico	doktorun yaptığı
+blood-pressure	body	3	noun	blood pressure	der Blutdruck	la tensión	tansiyon				
+examine	body	3	verb	examine	untersuchen	examinar	muayene etmek	a doctor and a patient	ein Arzt einen Patienten	un médico a un paciente	doktor hastayı
+bandage	body	3	noun	bandage	der Verband	la venda	sargı	on a wound	auf einer Wunde	en una herida	yaranın üstünde
+ointment	body	3	noun	ointment	die Salbe	la pomada	merhem				
+wheelchair	body	3	noun	wheelchair	der Rollstuhl	la silla de ruedas	tekerlekli sandalye				
+emergency	body	3	noun	emergency	der Notfall	la emergencia	acil durum				
+recover	body	3	verb	recover	sich erholen	recuperarse	iyileşmek				
+stress	body	3	noun	stress	der Stress	el estrés	stres				
+voice	body	3	noun	voice	die Stimme	la voz	ses	you speak with it	man spricht damit	se habla con ella	onunla konuşulur
+tear	body	3	noun	tear	die Träne	la lágrima	gözyaşı	when you cry	wenn man weint	al llorar	ağlarken
+sunscreen	body	3	noun	sunscreen	die Sonnencreme	la crema solar	güneş kremi				
+shave	body	3	verb	shave	sich rasieren	afeitarse	tıraş olmak				
+i-am-dizzy	body	3	phrase	I'm dizzy	mir ist schwindelig	estoy mareado	başım dönüyor				
+swallow.verb	body	3	verb	swallow	schlucken	tragar	yutmak				
+bite	body	3	verb	bite	beißen	morder	ısırmak				
+playing-card	free-time	3	noun	playing card	die Spielkarte	la carta	iskambil kâğıdı	for a game	für ein Spiel	para jugar	oyun için
+collect	free-time	3	verb	collect	sammeln	coleccionar	toplamak	stamps, as a hobby	Briefmarken, als Hobby	sellos, como afición	hobi olarak, pul gibi
+poem	free-time	3	noun	poem	das Gedicht	el poema	şiir				
+band.music	free-time	3	noun	band	die Band	el grupo de música	müzik grubu	it plays music	sie macht Musik	toca música	müzik yapar
+channel	free-time	3	noun	channel	der Sender	el canal	kanal	on television	im Fernsehen	de televisión	televizyonda
+enjoy	free-time	3	verb	enjoy	genießen	disfrutar	tadını çıkarmak				
+fun.noun	free-time	3	noun	fun	der Spaß	la diversión	eğlence				
+knit	free-time	3	verb	knit	stricken	tejer	örgü örmek				
+sew	free-time	3	verb	sew	nähen	coser	dikiş dikmek				
+drum	free-time	3	noun	drum	die Trommel	el tambor	davul				
+violin	free-time	3	noun	violin	die Geige	el violín	keman				
+instrument	free-time	3	noun	instrument	das Instrument	el instrumento	müzik aleti	for music	für Musik	de música	çalınır
+orchestra	free-time	3	noun	orchestra	das Orchester	la orquesta	orkestra				
+opera	free-time	3	noun	opera	die Oper	la ópera	opera				
+stage	free-time	3	noun	stage	die Bühne	el escenario	sahne	in a theatre	im Theater	en un teatro	tiyatroda
+audience	free-time	3	noun	audience	das Publikum	el público	seyirci				
+painter	free-time	3	noun	painter	der Maler	el pintor	ressam	an artist	ein Künstler	un artista	sanatçı
+painting	free-time	3	noun	painting	das Gemälde	la pintura	tablo	a work of art	ein Kunstwerk	una obra de arte	sanat eseri
+art	free-time	3	noun	art	die Kunst	el arte	sanat				
+artist	free-time	3	noun	artist	der Künstler	el/la artista	sanatçı				
+writer	free-time	3	noun	writer	der Schriftsteller	el escritor	yazar				
+comic	free-time	3	noun	comic	der Comic	el cómic	çizgi roman				
+fairy-tale	free-time	3	noun	fairy tale	das Märchen	el cuento	masal				
+puzzle	free-time	3	noun	jigsaw puzzle	das Puzzle	el puzle	yapboz				
+dice	free-time	3	noun	dice	der Würfel	el dado	zar	for a game	für ein Spiel	para jugar	oyun için
+board-game	free-time	3	noun	board game	das Brettspiel	el juego de mesa	kutu oyunu				
+playground	free-time	3	noun	playground	der Spielplatz	el parque infantil	oyun parkı				
+doll	free-time	3	noun	doll	die Puppe	la muñeca	oyuncak bebek	a toy	ein Spielzeug	un juguete	oyuncak
+kite	free-time	3	noun	kite	der Drachen	la cometa	uçurtma				
+rule	free-time	3	noun	rule	die Regel	la regla	kural	what you may do and what not	was man darf und was nicht	lo que se puede hacer y lo que no	ne yapılır, ne yapılmaz
+point.score	free-time	3	noun	point	der Punkt	el punto	puan	in a game	im Spiel	en un juego	oyunda
+champion	free-time	3	noun	champion	der Champion	el campeón	şampiyon				
+competition	free-time	3	noun	competition	der Wettbewerb	el concurso	yarışma				
+prize	free-time	3	noun	prize	der Preis	el premio	ödül	for the winner	für den Sieger	para el ganador	kazanan için
+medal	free-time	3	noun	medal	die Medaille	la medalla	madalya				
+coach	free-time	3	noun	coach	der Trainer	el entrenador	antrenör	in sport	im Sport	en el deporte	sporda
+referee	free-time	3	noun	referee	der Schiedsrichter	el árbitro	hakem				
+athlete	free-time	3	noun	athlete	der Sportler	el/la deportista	sporcu				
+dive	free-time	3	verb	dive	tauchen	bucear	dalmak	under the water	unter Wasser	bajo el agua	suyun altına
+ride-a-horse	free-time	3	verb	ride a horse	reiten	montar a caballo	ata binmek				
+ice-skate	free-time	3	verb	ice-skate	Schlittschuh laufen	patinar sobre hielo	buz pateni yapmak				
+adventure	free-time	3	noun	adventure	das Abenteuer	la aventura	macera				
+souvenir	free-time	3	noun	souvenir	das Souvenir	el recuerdo	hediyelik eşya	from a trip	von einer Reise	de un viaje	geziden
+circus	free-time	3	noun	circus	der Zirkus	el circo	sirk				
+record.verb	free-time	3	verb	record	aufnehmen	grabar	kaydetmek	a song or a video	ein Lied oder ein Video	una canción o un vídeo	şarkı ya da video
+valley	nature	3	noun	valley	das Tal	el valle	vadi				
+branch	nature	3	noun	branch	der Ast	la rama	dal	of a tree	eines Baums	de un árbol	ağacın
+root	nature	3	noun	root	die Wurzel	la raíz	kök				
+cock	nature	3	noun	cockerel	der Hahn	el gallo	horoz	the animal	das Tier	el animal	hayvan
+tortoise	nature	3	noun	tortoise	die Schildkröte	la tortuga	kaplumbağa				
+spider	nature	3	noun	spider	die Spinne	la araña	örümcek				
+frog	nature	3	noun	frog	der Frosch	la rana	kurbağa				
+mosquito	nature	3	noun	mosquito	die Mücke	el mosquito	sivrisinek				
+ant	nature	3	noun	ant	die Ameise	la hormiga	karınca				
+tiger	nature	3	noun	tiger	der Tiger	el tigre	kaplan				
+fox	nature	3	noun	fox	der Fuchs	el zorro	tilki				
+deer	nature	3	noun	deer	der Hirsch	el ciervo	geyik				
+donkey	nature	3	noun	donkey	der Esel	el burro	eşek				
+camel	nature	3	noun	camel	das Kamel	el camello	deve				
+whale	nature	3	noun	whale	der Wal	la ballena	balina				
+dolphin	nature	3	noun	dolphin	der Delfin	el delfín	yunus				
+shark	nature	3	noun	shark	der Hai	el tiburón	köpek balığı				
+octopus	nature	3	noun	octopus	der Oktopus	el pulpo	ahtapot				
+eagle	nature	3	noun	eagle	der Adler	el águila(f)	kartal				
+pigeon	nature	3	noun	pigeon	die Taube	la paloma	güvercin				
+wing	nature	3	noun	wing	der Flügel	el ala(f)	kanat				
+tail	nature	3	noun	tail	der Schwanz	la cola	kuyruk	of an animal	eines Tiers	de un animal	hayvanın
+feather	nature	3	noun	feather	die Feder	la pluma	tüy	of a bird	eines Vogels	de un pájaro	kuşun
+nest	nature	3	noun	nest	das Nest	el nido	yuva				
+rainbow	nature	3	noun	rainbow	der Regenbogen	el arcoíris	gökkuşağı				
+shade	nature	3	noun	shade	der Schatten	la sombra	gölge				
+lightning	nature	3	noun	lightning	der Blitz	el rayo	şimşek				
+thunder	nature	3	noun	thunder	der Donner	el trueno	gök gürültüsü				
+weather-forecast	nature	3	noun	weather forecast	der Wetterbericht	el pronóstico del tiempo	hava durumu				
+climate	nature	3	noun	climate	das Klima	el clima	iklim				
+earthquake	nature	3	noun	earthquake	das Erdbeben	el terremoto	deprem				
+flood	nature	3	noun	flood	die Überschwemmung	la inundación	sel				
+volcano	nature	3	noun	volcano	der Vulkan	el volcán	yanardağ				
+waterfall	nature	3	noun	waterfall	der Wasserfall	la cascada	şelale				
+cave	nature	3	noun	cave	die Höhle	la cueva	mağara				
+rock	nature	3	noun	rock	der Felsen	la roca	kaya	a very big stone	ein sehr großer Stein	una piedra muy grande	çok büyük taş
+ocean	nature	3	noun	ocean	der Ozean	el océano	okyanus				
+seed	nature	3	noun	seed	der Samen	la semilla	tohum				
+smoke.noun	nature	3	noun	smoke	der Rauch	el humo	duman	it comes from a fire	er kommt vom Feuer	sale del fuego	ateşten çıkar
+planet	nature	3	noun	planet	der Planet	el planeta	gezegen				
+space	nature	3	noun	space	das Weltall	el espacio	uzay	the stars and planets are there	dort sind Sterne und Planeten	donde están las estrellas y los planetas	yıldızlar ve gezegenler oradadır
+energy	nature	3	noun	energy	die Energie	la energía	enerji				
+recycle	nature	3	verb	recycle	recyceln	reciclar	geri dönüştürmek				
+protect	nature	3	verb	protect	schützen	proteger	korumak				
+burn	nature	3	verb	burn	brennen	arder	yanmak	a fire or a house	ein Feuer oder ein Haus	un fuego o una casa	ateş ya da ev
+special	qualities	3	adj	special	besonderer	especial	özel				
+normal	qualities	3	adj	normal	normal	normal	normal				
+terrible	qualities	3	adj	terrible	schrecklich	terrible	berbat				
+impossible	qualities	3	adj	impossible	unmöglich	imposible	imkânsız				
+honest	qualities	3	adj	honest	ehrlich	honesto	dürüst				
+brave	qualities	3	adj	brave	mutig	valiente	cesur				
+proud	qualities	3	adj	proud	stolz	orgulloso	gururlu				
+jealous	qualities	3	adj	jealous	eifersüchtig	celoso	kıskanç				
+surprised	qualities	3	adj	surprised	überrascht	sorprendido	şaşkın				
+friendly	qualities	3	adj	friendly	freundlich	simpático	cana yakın				
+generous	qualities	3	adj	generous	großzügig	generoso	cömert				
+selfish	qualities	3	adj	selfish	egoistisch	egoísta	bencil				
+patient.adj	qualities	3	adj	patient	geduldig	paciente	sabırlı	able to wait	jemand, der warten kann	que sabe esperar	bekleyebilen
+curious	qualities	3	adj	curious	neugierig	curioso	meraklı				
+modern	qualities	3	adj	modern	modern	moderno	modern				
+true	qualities	3	adj	true	wahr	cierto	gerçek	a story that really happened	eine Geschichte, die passiert ist	una historia que pasó de verdad	gerçekten olmuş bir hikâye
+sharp	qualities	3	adj	sharp	scharf	afilado	keskin	a knife	ein Messer	un cuchillo	bıçak
+flat.surface	qualities	3	adj	flat	flach	plano	düz	without hills	ohne Hügel	sin colinas	tepesiz
+useful	qualities	3	adj	useful	nützlich	útil	faydalı				
+necessary	qualities	3	adj	necessary	nötig	necesario	gerekli				
+perfect	qualities	3	adj	perfect	perfekt	perfecto	mükemmel				
+similar	qualities	3	adj	similar	ähnlich	parecido	benzer				
+both	qualities	3	function	both	beide	ambos	ikisi de				
+exact	qualities	3	adj	exact	genau	exacto	kesin				
+luck	qualities	3	noun	luck	das Glück	la suerte	şans	in a game, for example	zum Beispiel im Spiel	en un juego, por ejemplo	örneğin oyunda
+joy	qualities	3	noun	joy	die Freude	la alegría	neşe				
+fear.noun	qualities	3	noun	fear	die Angst	el miedo	korku				
+anger	qualities	3	noun	anger	die Wut	la rabia	öfke				
+feeling	qualities	3	noun	feeling	das Gefühl	el sentimiento	duygu				
+hope.noun	qualities	3	noun	hope	die Hoffnung	la esperanza	umut	the feeling	das Gefühl	el sentimiento	duygu
+patience	qualities	3	noun	patience	die Geduld	la paciencia	sabır				
+interest	qualities	3	noun	interest	das Interesse	el interés	ilgi	you want to know more	man will mehr wissen	quieres saber más	daha çok bilmek istersin
+doubt.verb	qualities	3	verb	doubt	zweifeln	dudar	şüphe etmek				
+regret	qualities	3	verb	regret	bereuen	arrepentirse	pişman olmak				
+worry.verb	qualities	3	verb	worry	sich Sorgen machen	preocuparse	endişelenmek				
+reason	qualities	3	noun	reason	der Grund	la razón	sebep	why something happens	warum etwas passiert	por qué pasa algo	bir şeyin niçin olduğu
+difference	qualities	3	noun	difference	der Unterschied	la diferencia	fark				
+shape	qualities	3	noun	shape	die Form	la forma	şekil	round or square	rund oder eckig	redonda o cuadrada	yuvarlak ya da köşeli
+side	qualities	3	noun	side	die Seite	el lado	taraf	left or right	links oder rechts	izquierdo o derecho	sağ ya da sol
+middle	qualities	3	noun	middle	die Mitte	el medio	orta				
+truth	qualities	3	noun	truth	die Wahrheit	la verdad	gerçek	not a lie	keine Lüge	no es mentira	yalan değil
+probably	qualities	3	adv	probably	wahrscheinlich	probablemente	muhtemelen				
+unfortunately	qualities	3	adv	unfortunately	leider	por desgracia	maalesef				
+at-least	qualities	3	adv	at least	mindestens	por lo menos	en az				
+especially	qualities	3	adv	especially	besonders	sobre todo	özellikle				

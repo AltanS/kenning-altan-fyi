@@ -1,0 +1,197 @@
+[sun]
+ex: The *sun* is very strong today. | Die *Sonne* ist heute sehr stark. | Hoy el *sol* está muy fuerte. | *Güneş* bugün çok güçlü.
+de: pl Sonnen
+
+[rain.noun]
+ex: I don't like the *rain*. | Ich mag den *Regen* nicht. | No me gusta la *lluvia*. | *Yağmuru* sevmiyorum.
+en: pl -
+de: pl -
+
+[it-is-raining]
+ex: *It's raining*, where is my umbrella? | *Es regnet*, wo ist mein Regenschirm? | *Está lloviendo*, ¿dónde está mi paraguas? | *Yağmur yağıyor*, şemsiyem nerede?
+en: var it is raining
+es: also llueve
+
+[snow.noun]
+ex: There is *snow* on the mountains. | Auf den Bergen liegt *Schnee*. | Hay *nieve* en las montañas. | Dağlarda *kar* var.
+en: pl -
+de: pl -
+
+[wind]
+ex: The *wind* is cold today. | Der *Wind* ist heute kalt. | Hoy el *viento* es frío. | *Rüzgâr* bugün soğuk.
+de: pl Winde
+tr: var rüzgar
+
+[cloud]
+ex: There are no *clouds* in the sky. | Am Himmel sind keine *Wolken*. | No hay *nubes* en el cielo. | Gökyüzünde *bulut* yok.
+de: pl Wolken
+
+[sky]
+ex: The *sky* is blue today. | Der *Himmel* ist heute blau. | Hoy el *cielo* está azul. | *Gökyüzü* bugün mavi.
+de: pl Himmel
+tr: also gök
+
+[weather]
+ex: The *weather* is good today. | Das *Wetter* ist heute gut. | Hoy hace buen *tiempo*. | *Hava* bugün güzel.
+en: pl -
+de: pl -
+es: near clima; pl -
+
+[sea]
+ex: The *sea* is cold in winter. | Das *Meer* ist im Winter kalt. | El *mar* está frío en invierno. | *Deniz* kışın soğuk.
+en: near ocean
+de: near Ozean; pl Meere
+es: near océano
+tr: near okyanus
+
+[beach]
+ex: The *beach* is long and white. | Der *Strand* ist lang und weiß. | La *playa* es larga y blanca. | *Plaj* uzun ve beyaz.
+de: pl Strände
+tr: also kumsal; near sahil
+
+[lake]
+ex: We are swimming in the *lake*. | Wir schwimmen im *See*. | Nadamos en el *lago*. | *Gölde* yüzüyoruz.
+de: pl Seen
+
+[river]
+ex: The *river* is very long. | Der *Fluss* ist sehr lang. | El *río* es muy largo. | *Nehir* çok uzun.
+de: pl Flüsse
+tr: also ırmak
+
+[mountain]
+ex: This *mountain* is very high. | Dieser *Berg* ist sehr hoch. | Esta *montaña* es muy alta. | Bu *dağ* çok yüksek.
+de: pl Berge
+es: also monte
+
+[forest]
+ex: The *forest* is very quiet. | Der *Wald* ist sehr ruhig. | El *bosque* es muy tranquilo. | *Orman* çok sessiz.
+en: also wood, woods
+de: pl Wälder
+
+[tree]
+ex: There is a *tree* in the garden. | Im Garten steht ein *Baum*. | En el jardín hay un *árbol*. | Bahçede bir *ağaç* var.
+de: pl Bäume
+
+[flower]
+ex: These *flowers* are for my mother. | Diese *Blumen* sind für meine Mutter. | Estas *flores* son para mi madre. | Bu *çiçekler* annem için.
+de: near Blüte; pl Blumen
+
+[grass]
+ex: The *grass* is very green. | Das *Gras* ist sehr grün. | La *hierba* está muy verde. | *Çimen* çok yeşil.
+en: pl -
+de: also Rasen; pl Gräser
+es: also césped, pasto
+tr: also çim; near ot
+
+[animal]
+ex: The cat is a quiet *animal*. | Die Katze ist ein ruhiges *Tier*. | El gato es un *animal* tranquilo. | Kedi sessiz bir *hayvan*.
+de: pl Tiere
+
+[dog]
+ex: My *dog* is big and strong. | Mein *Hund* ist groß und stark. | Mi *perro* es grande y fuerte. | *Köpeğim* büyük ve güçlü.
+de: pl Hunde
+es: also perra
+
+[cat]
+ex: The *cat* is sleeping on the chair. | Die *Katze* schläft auf dem Stuhl. | El *gato* duerme en la silla. | *Kedi* sandalyede uyuyor.
+de: near Kater; pl Katzen
+es: also gata
+
+[bird]
+ex: A *bird* is singing in the tree. | Ein *Vogel* singt im Baum. | Un *pájaro* canta en el árbol. | Ağaçta bir *kuş* ötüyor.
+de: pl Vögel
+es: also ave
+
+[horse]
+ex: The *horse* is running very fast. | Das *Pferd* läuft sehr schnell. | El *caballo* corre muy rápido. | *At* çok hızlı koşuyor.
+de: pl Pferde
+
+[cow]
+ex: The *cow* is white and brown. | Die *Kuh* ist weiß und braun. | La *vaca* es blanca y marrón. | *İnek* beyaz ve kahverengi.
+de: pl Kühe
+
+[fish.animal]
+ex: There are many *fish* in this lake. | In diesem See sind viele *Fische*. | En este lago hay muchos *peces*. | Bu gölde çok *balık* var.
+de: pl Fische
+es: near pescado
+
+[summer]
+ex: I love the *summer*. | Ich liebe den *Sommer*. | Me encanta el *verano*. | *Yazı* çok seviyorum.
+de: pl Sommer
+
+[winter]
+ex: The *winter* is long and cold. | Der *Winter* ist lang und kalt. | El *invierno* es largo y frío. | *Kış* uzun ve soğuk.
+de: pl Winter
+
+[spring.season]
+ex: The garden is beautiful in *spring*. | Im *Frühling* ist der Garten schön. | En *primavera* el jardín está bonito. | Bahçe *ilkbaharda* çok güzel.
+de: also Frühjahr; pl Frühlinge
+tr: also bahar
+
+[autumn]
+ex: In *autumn* we go to the forest. | Im *Herbst* gehen wir in den Wald. | En *otoño* vamos al bosque. | *Sonbaharda* ormana gidiyoruz.
+en: also fall
+de: pl Herbste
+tr: also güz
+
+[hot]
+ex: The tea is still very *hot*. | Der Tee ist noch sehr *heiß*. | El té todavía está muy *caliente*. | Çay hâlâ çok *sıcak*.
+en: near warm
+de: near warm
+es: near templado
+tr: near ılık
+
+[warm]
+ex: The water in the lake is *warm*. | Das Wasser im See ist *warm*. | El agua del lago está *templada*. | Göldeki su *ılık*.
+en: near hot
+de: near heiß
+es: also tibio, cálido; near caliente
+tr: near sıcak
+
+[cold.adj]
+ex: The soup is *cold*. | Die Suppe ist *kalt*. | La sopa está *fría*. | Çorba *soğuk*.
+
+[star]
+ex: I see a *star* in the sky. | Ich sehe einen *Stern* am Himmel. | Veo una *estrella* en el cielo. | Gökyüzünde bir *yıldız* görüyorum.
+de: pl Sterne
+
+[moon]
+ex: Today the *moon* is very big. | Heute ist der *Mond* sehr groß. | Hoy la *luna* está muy grande. | *Ay* bugün çok büyük.
+de: pl Monde
+
+[world]
+ex: The *world* is big and beautiful. | Die *Welt* ist groß und schön. | El *mundo* es grande y bonito. | *Dünya* büyük ve güzel.
+en: near earth
+de: near Erde; pl Welten
+es: near tierra
+
+[fire]
+ex: The *fire* is very hot. | Das *Feuer* ist sehr heiß. | El *fuego* está muy caliente. | *Ateş* çok sıcak.
+de: pl Feuer
+tr: near yangın
+
+[air]
+ex: The *air* in the mountains is good. | Die *Luft* in den Bergen ist gut. | El *aire* de la montaña es bueno. | Dağ *havası* çok iyi.
+en: pl -
+de: pl -
+
+[island]
+ex: We live on a small *island*. | Wir wohnen auf einer kleinen *Insel*. | Vivimos en una *isla* pequeña. | Küçük bir *adada* yaşıyoruz.
+de: pl Inseln
+
+[nature]
+ex: The children love *nature*. | Die Kinder lieben die *Natur*. | A los niños les encanta la *naturaleza*. | Çocuklar *doğayı* çok seviyor.
+en: pl -
+de: pl -
+tr: also tabiat
+
+[stone]
+ex: This *stone* is very heavy. | Dieser *Stein* ist sehr schwer. | Esta *piedra* es muy pesada. | Bu *taş* çok ağır.
+en: also rock
+de: pl Steine
+es: near roca
+tr: near kaya
+
+[umbrella]
+ex: I don't have an *umbrella* today. | Heute habe ich keinen *Regenschirm*. | Hoy no tengo *paraguas*. | Bugün *şemsiyem* yok.
+de: also Schirm; pl Regenschirme

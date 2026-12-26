@@ -1,0 +1,194 @@
+[hour]
+ex: I work eight *hours* a day. | Ich arbeite acht *Stunden* am Tag. | Trabajo ocho *horas* al día. | Günde sekiz *saat* çalışıyorum.
+en: near clock
+de: near Uhr; pl Stunden
+es: near reloj
+
+[minute]
+ex: I need five *minutes*. | Ich brauche fünf *Minuten*. | Necesito cinco *minutos*. | Beş *dakikaya* ihtiyacım var.
+de: pl Minuten
+
+[clock]
+ex: The *clock* is on the wall. | Die *Uhr* ist an der Wand. | El *reloj* está en la pared. | *Saat* duvarda.
+en: near watch, hour
+de: also Wanduhr; near Stunde; pl Uhren
+es: near hora
+tr: also duvar saati
+
+[day]
+ex: It's a beautiful *day*. | Es ist ein schöner *Tag*. | Hace un *día* bonito. | Güzel bir *gün*.
+de: pl Tage
+
+[week]
+ex: I have a lot of work this *week*. | Diese *Woche* habe ich viel Arbeit. | Esta *semana* tengo mucho trabajo. | Bu *hafta* çok işim var.
+de: pl Wochen
+
+[month]
+ex: My birthday is this *month*. | Mein Geburtstag ist diesen *Monat*. | Mi cumpleaños es este *mes*. | Doğum günüm bu *ay*.
+de: pl Monate
+
+[year]
+ex: I'm going to Spain this *year*. | Dieses *Jahr* fahre ich nach Spanien. | Este *año* voy a España. | Bu *yıl* İspanya'ya gidiyorum.
+de: pl Jahre
+tr: also sene
+
+[today]
+ex: I'm not working *today*. | Ich arbeite *heute* nicht. | *Hoy* no trabajo. | *Bugün* çalışmıyorum.
+
+[tomorrow]
+ex: *Tomorrow* we are going to the beach. | *Morgen* gehen wir zum Strand. | *Mañana* vamos a la playa. | *Yarın* plaja gidiyoruz.
+
+[yesterday]
+ex: *Yesterday* I was at home. | *Gestern* war ich zu Hause. | *Ayer* estuve en casa. | *Dün* evdeydim.
+
+[now]
+ex: What are you doing *now*? | Was machst du *jetzt*? | ¿Qué haces *ahora*? | *Şimdi* ne yapıyorsun?
+de: also nun
+es: also ahora mismo
+tr: also şu an, şu anda
+
+[morning]
+ex: I drink coffee in the *morning*. | Am *Morgen* trinke ich Kaffee. | Por la *mañana* bebo café. | *Sabah* kahve içiyorum.
+de: near Vormittag; pl Morgen
+
+[afternoon]
+ex: In the *afternoon* I go to the park. | Am *Nachmittag* gehe ich in den Park. | Por la *tarde* voy al parque. | *Öğleden sonra* parka gidiyorum.
+de: pl Nachmittage
+tr: near ikindi
+
+[evening]
+ex: In the *evening* we are at home. | Am *Abend* sind wir zu Hause. | Por la *noche* estamos en casa. | *Akşam* evdeyiz.
+en: near night
+de: near Nacht; pl Abende
+es: near tarde
+tr: near gece
+
+[night]
+ex: The *night* is very long. | Die *Nacht* ist sehr lang. | La *noche* es muy larga. | *Gece* çok uzun.
+en: near evening
+de: near Abend; pl Nächte
+tr: near akşam
+
+[monday]
+ex: On *Monday* I go to the doctor. | Am *Montag* gehe ich zum Arzt. | El *lunes* voy al médico. | *Pazartesi* günü doktora gidiyorum.
+de: pl Montage
+
+[tuesday]
+ex: The exam is on *Tuesday*. | Die Prüfung ist am *Dienstag*. | El examen es el *martes*. | Sınav *salı* günü.
+de: pl Dienstage
+
+[wednesday]
+ex: On *Wednesday* the shop is closed. | Am *Mittwoch* ist das Geschäft geschlossen. | El *miércoles* la tienda está cerrada. | Dükkân *çarşamba* günü kapalı.
+de: pl Mittwoche
+
+[thursday]
+ex: On *Thursday* I have an exam. | Am *Donnerstag* habe ich eine Prüfung. | El *jueves* tengo un examen. | *Perşembe* günü sınavım var.
+de: pl Donnerstage
+
+[friday]
+ex: On *Friday* we are going to the cinema. | Am *Freitag* gehen wir ins Kino. | El *viernes* vamos al cine. | *Cuma* günü sinemaya gidiyoruz.
+de: pl Freitage
+
+[saturday]
+ex: The party is on *Saturday*. | Die Party ist am *Samstag*. | La fiesta es el *sábado*. | Parti *cumartesi* günü.
+de: also Sonnabend; pl Samstage
+
+[sunday]
+ex: On *Sunday* we go to the beach. | Am *Sonntag* gehen wir zum Strand. | El *domingo* vamos a la playa. | *Pazar* günü plaja gidiyoruz.
+de: pl Sonntage
+
+[always]
+ex: The bus is *always* full. | Der Bus ist *immer* voll. | El autobús *siempre* está lleno. | Otobüs *her zaman* dolu.
+tr: also hep, daima
+
+[often]
+ex: We *often* eat fish. | Wir essen *oft* Fisch. | Comemos pescado *a menudo*. | *Sık sık* balık yiyoruz.
+de: also häufig
+es: also muchas veces, con frecuencia, frecuentemente
+tr: near çoğu zaman
+
+[sometimes]
+ex: *Sometimes* I work at home. | *Manchmal* arbeite ich zu Hause. | *A veces* trabajo en casa. | *Bazen* evde çalışıyorum.
+es: also algunas veces
+tr: also ara sıra, bazı zamanlar
+
+[never]
+ex: He *never* drinks coffee. | Er trinkt *nie* Kaffee. | *Nunca* bebe café. | *Hiç* kahve içmiyor.
+de: also niemals
+es: also jamás
+tr: also asla, hiçbir zaman
+
+[early]
+ex: It's still very *early*. | Es ist noch sehr *früh*. | Todavía es muy *temprano*. | Saat hâlâ çok *erken*.
+es: also pronto
+
+[late]
+ex: It's *late*, I'm going home. | Es ist *spät*, ich gehe nach Hause. | Es *tarde*, me voy a casa. | *Geç* oldu, eve gidiyorum.
+
+[then]
+ex: We eat, *then* we go out. | Wir essen, *dann* gehen wir aus. | Comemos y *luego* salimos. | Yemek yiyoruz, *sonra* dışarı çıkıyoruz.
+en: also after that, afterwards
+de: also danach
+es: also después; near entonces
+tr: also ondan sonra, daha sonra
+
+[weekend]
+ex: What are you doing at the *weekend*? | Was machst du am *Wochenende*? | ¿Qué haces el *fin de semana*? | *Hafta sonu* ne yapıyorsun?
+de: pl Wochenenden
+
+[birthday]
+ex: My *birthday* is in summer. | Mein *Geburtstag* ist im Sommer. | Mi *cumpleaños* es en verano. | *Doğum günüm* yazın.
+de: pl Geburtstage
+es: also cumple
+
+[get-up]
+ex: Yesterday I *got up* late. | Gestern bin ich spät *aufgestanden*. | Ayer *me levanté* tarde. | Dün geç *kalktım*.
+en: near wake up
+de: near aufwachen
+es: near despertarse
+tr: near uyanmak
+
+[start]
+ex: The film *started* at eight. | Der Film hat um acht *angefangen*. | La película *empezó* a las ocho. | Film saat sekizde *başladı*.
+en: also begin
+de: also beginnen
+es: also comenzar
+
+[finish]
+ex: The lesson *finished* at twelve. | Der Unterricht hat um zwölf *aufgehört*. | La clase *terminó* a las doce. | Ders saat on ikide *bitti*.
+en: also end; near stop
+de: also enden, zu Ende sein
+es: also acabar
+tr: also sona ermek
+
+[every-day]
+ex: I drink tea *every day*. | Ich trinke *jeden Tag* Tee. | Bebo té *todos los días*. | *Her gün* çay içiyorum.
+de: also täglich
+es: also cada día
+
+[time.general]
+ex: I don't have *time* today. | Ich habe heute keine *Zeit*. | Hoy no tengo *tiempo*. | Bugün *zamanım* yok.
+en: pl -
+de: near Uhr, Stunde; pl Zeiten
+es: near hora
+tr: also vakit; near saat
+
+[soon]
+ex: Summer is coming *soon*. | Der Sommer kommt *bald*. | El verano llega *pronto*. | Yaz *yakında* geliyor.
+es: also dentro de poco
+tr: also birazdan
+
+[still]
+ex: She is *still* sleeping. | Sie schläft *noch*. | *Todavía* está durmiendo. | *Hâlâ* uyuyor.
+de: also immer noch
+es: also aún
+tr: also daha; var hala
+
+[what-time-is-it]
+ex: Excuse me, *what time is it?* | Entschuldigung, *wie spät ist es?* | Perdón, *¿qué hora es?* | Affedersiniz, *saat kaç?*
+en: also what's the time?
+de: also wie viel Uhr ist es?
+
+[date]
+ex: What is the *date* today? | Welches *Datum* ist heute? | ¿Qué *fecha* es hoy? | Bugünün *tarihi* ne?
+de: pl Daten

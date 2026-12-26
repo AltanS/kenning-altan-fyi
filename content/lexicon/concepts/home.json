@@ -1,0 +1,460 @@
+[
+  {
+    "id": "house", "topic": "home", "band": 1, "pos": "noun",
+    "words": {
+      "en": {"lemma":"house","forms":{"pl":"house|s|"},"near":["home"]},
+      "de": {"lemma":"Haus","forms":{"pl":"H|ä|us|er|","dat.pl":"H|ä|us|ern|"},"article":"das","gender":"n"},
+      "tr": {"lemma":"ev","forms":{"pl":"ev|ler|","loc.sg":"ev|de|","abl.sg":"ev|den|","acc.sg":"ev|i|","dat.sg":"ev|e|","gen.sg":"ev|in|","poss.1sg":"ev|im|","poss.2sg":"ev|in|","poss.3sg":"ev|i|"}},
+      "es": {"lemma":"casa","forms":{"pl":"casa|s|"},"article":"la","gender":"f"}
+    },
+    "example": {"en":"The house has a small garden.","de":"Das Haus hat einen kleinen Garten.","es":"La casa tiene un jardín pequeño.","tr":"Evin küçük bir bahçesi var."},
+    "exampleForm": {"en":"house","de":"Haus","es":"casa","tr":"Evin"}
+  },
+  {
+    "id": "flat", "topic": "home", "band": 1, "pos": "noun",
+    "hint": {"en":"a home in a building","de":"ein Zuhause in einem Gebäude","es":"una vivienda en un edificio","tr":"binada bir konut"},
+    "words": {
+      "en": {"lemma":"flat","forms":{"pl":"flat|s|"},"also":["apartment"]},
+      "de": {"lemma":"Wohnung","forms":{"pl":"Wohnung|en|","dat.pl":"Wohnung|en|"},"article":"die","gender":"f","also":["Apartment"]},
+      "tr": {"lemma":"daire","forms":{"pl":"daire|ler|","loc.sg":"daire|de|","abl.sg":"daire|den|","acc.sg":"daire|yi|","dat.sg":"daire|ye|","gen.sg":"daire|nin|","poss.1sg":"daire|m|","poss.2sg":"daire|n|","poss.3sg":"daire|si|"},"also":["apartman dairesi"],"near":["ev","apartman"]},
+      "es": {"lemma":"piso","forms":{"pl":"piso|s|"},"article":"el","gender":"m","also":["apartamento","departamento"]}
+    },
+    "example": {"en":"The flat has three rooms.","de":"Die Wohnung hat drei Zimmer.","es":"El piso tiene tres habitaciones.","tr":"Dairenin üç odası var."},
+    "exampleForm": {"en":"flat","de":"Wohnung","es":"piso","tr":"Dairenin"}
+  },
+  {
+    "id": "room", "topic": "home", "band": 1, "pos": "noun",
+    "hint": {"en":"in a house","de":"in einem Haus","es":"en una casa","tr":"evin içinde"},
+    "words": {
+      "en": {"lemma":"room","forms":{"pl":"room|s|"}},
+      "de": {"lemma":"Zimmer","forms":{"pl":"Zimmer","dat.pl":"Zimmer|n|"},"article":"das","gender":"n","also":["Raum"]},
+      "tr": {"lemma":"oda","forms":{"pl":"oda|lar|","loc.sg":"oda|da|","abl.sg":"oda|dan|","acc.sg":"oda|yı|","dat.sg":"oda|ya|","gen.sg":"oda|nın|","poss.1sg":"oda|m|","poss.2sg":"oda|n|","poss.3sg":"oda|sı|"}},
+      "es": {"lemma":"habitación","forms":{"pl":"habitaci|o|n|es|"},"article":"la","gender":"f","also":["cuarto"]}
+    },
+    "example": {"en":"My room is very small.","de":"Mein Zimmer ist sehr klein.","es":"Mi habitación es muy pequeña.","tr":"Odam çok küçük."},
+    "exampleForm": {"en":"room","de":"Zimmer","es":"habitación","tr":"Odam"}
+  },
+  {
+    "id": "kitchen", "topic": "home", "band": 1, "pos": "noun",
+    "hint": {"en":"the room","de":"der Raum","es":"el cuarto","tr":"oda olarak"},
+    "words": {
+      "en": {"lemma":"kitchen","forms":{"pl":"kitchen|s|"}},
+      "de": {"lemma":"Küche","forms":{"pl":"Küche|n|","dat.pl":"Küche|n|"},"article":"die","gender":"f"},
+      "tr": {"lemma":"mutfak","forms":{"pl":"mutfak|lar|","loc.sg":"mutfak|ta|","abl.sg":"mutfak|tan|","acc.sg":"mutfağ|ı|","dat.sg":"mutfağ|a|","gen.sg":"mutfağ|ın|","poss.1sg":"mutfağ|ım|","poss.2sg":"mutfağ|ın|","poss.3sg":"mutfağ|ı|"}},
+      "es": {"lemma":"cocina","forms":{"pl":"cocina|s|"},"article":"la","gender":"f"}
+    },
+    "example": {"en":"We eat in the kitchen.","de":"Wir essen in der Küche.","es":"Comemos en la cocina.","tr":"Mutfakta yemek yiyoruz."},
+    "exampleForm": {"en":"kitchen","de":"Küche","es":"cocina","tr":"Mutfakta"}
+  },
+  {
+    "id": "bathroom", "topic": "home", "band": 1, "pos": "noun",
+    "words": {
+      "en": {"lemma":"bathroom","forms":{"pl":"bathroom|s|"},"near":["toilet"]},
+      "de": {"lemma":"Badezimmer","forms":{"pl":"Badezimmer","dat.pl":"Badezimmer|n|"},"article":"das","gender":"n","also":["Bad"]},
+      "tr": {"lemma":"banyo","forms":{"pl":"banyo|lar|","loc.sg":"banyo|da|","abl.sg":"banyo|dan|","acc.sg":"banyo|yu|","dat.sg":"banyo|ya|","gen.sg":"banyo|nun|","poss.1sg":"banyo|m|","poss.2sg":"banyo|n|","poss.3sg":"banyo|su|"}},
+      "es": {"lemma":"baño","forms":{"pl":"baño|s|"},"article":"el","gender":"m","also":["cuarto de baño"]}
+    },
+    "example": {"en":"The bathroom is next to my room.","de":"Das Badezimmer ist neben meinem Zimmer.","es":"El baño está al lado de mi habitación.","tr":"Banyo odamın yanında."},
+    "exampleForm": {"en":"bathroom","de":"Badezimmer","es":"baño","tr":"Banyo"}
+  },
+  {
+    "id": "bedroom", "topic": "home", "band": 1, "pos": "noun",
+    "words": {
+      "en": {"lemma":"bedroom","forms":{"pl":"bedroom|s|"}},
+      "de": {"lemma":"Schlafzimmer","forms":{"pl":"Schlafzimmer","dat.pl":"Schlafzimmer|n|"},"article":"das","gender":"n"},
+      "tr": {"lemma":"yatak odası","forms":{"pl":"yatak oda|ları|","acc.sg":"yatak odası|nı|","dat.sg":"yatak odası|na|","loc.sg":"yatak odası|nda|","abl.sg":"yatak odası|ndan|","gen.sg":"yatak odası|nın|","poss.1sg":"yatak oda|m|","poss.2sg":"yatak oda|n|","poss.3sg":"yatak odası"}},
+      "es": {"lemma":"dormitorio","forms":{"pl":"dormitorio|s|"},"article":"el","gender":"m","also":["habitación"]}
+    },
+    "example": {"en":"There is no television in the bedroom.","de":"Im Schlafzimmer gibt es keinen Fernseher.","es":"En el dormitorio no hay televisión.","tr":"Yatak odasında televizyon yok."},
+    "exampleForm": {"en":"bedroom","de":"Schlafzimmer","es":"dormitorio","tr":"Yatak odasında"}
+  },
+  {
+    "id": "living-room", "topic": "home", "band": 1, "pos": "noun",
+    "words": {
+      "en": {"lemma":"living room","forms":{"pl":"living room|s|"},"also":["sitting room","lounge"]},
+      "de": {"lemma":"Wohnzimmer","forms":{"pl":"Wohnzimmer","dat.pl":"Wohnzimmer|n|"},"article":"das","gender":"n"},
+      "tr": {"lemma":"oturma odası","forms":{"pl":"oturma oda|ları|","acc.sg":"oturma odası|nı|","dat.sg":"oturma odası|na|","loc.sg":"oturma odası|nda|","abl.sg":"oturma odası|ndan|","gen.sg":"oturma odası|nın|","poss.1sg":"oturma oda|m|","poss.2sg":"oturma oda|n|","poss.3sg":"oturma odası"},"also":["salon"]},
+      "es": {"lemma":"salón","forms":{"pl":"sal|o|n|es|"},"article":"el","gender":"m","also":["sala de estar","sala"]}
+    },
+    "example": {"en":"The children play in the living room.","de":"Die Kinder spielen im Wohnzimmer.","es":"Los niños juegan en el salón.","tr":"Çocuklar oturma odasında oynuyor."},
+    "exampleForm": {"en":"living room","de":"Wohnzimmer","es":"salón","tr":"oturma odasında"}
+  },
+  {
+    "id": "door", "topic": "home", "band": 1, "pos": "noun",
+    "words": {
+      "en": {"lemma":"door","forms":{"pl":"door|s|"}},
+      "de": {"lemma":"Tür","forms":{"pl":"Tür|en|","dat.pl":"Tür|en|"},"article":"die","gender":"f"},
+      "tr": {"lemma":"kapı","forms":{"pl":"kapı|lar|","loc.sg":"kapı|da|","abl.sg":"kapı|dan|","acc.sg":"kapı|yı|","dat.sg":"kapı|ya|","gen.sg":"kapı|nın|","poss.1sg":"kapı|m|","poss.2sg":"kapı|n|","poss.3sg":"kapı|sı|"}},
+      "es": {"lemma":"puerta","forms":{"pl":"puerta|s|"},"article":"la","gender":"f"}
+    },
+    "example": {"en":"The door is open.","de":"Die Tür ist offen.","es":"La puerta está abierta.","tr":"Kapı açık."},
+    "exampleForm": {"en":"door","de":"Tür","es":"puerta","tr":"Kapı"}
+  },
+  {
+    "id": "window", "topic": "home", "band": 1, "pos": "noun",
+    "words": {
+      "en": {"lemma":"window","forms":{"pl":"window|s|"}},
+      "de": {"lemma":"Fenster","forms":{"pl":"Fenster","dat.pl":"Fenster|n|"},"article":"das","gender":"n"},
+      "tr": {"lemma":"pencere","forms":{"pl":"pencere|ler|","loc.sg":"pencere|de|","abl.sg":"pencere|den|","acc.sg":"pencere|yi|","dat.sg":"pencere|ye|","gen.sg":"pencere|nin|","poss.1sg":"pencere|m|","poss.2sg":"pencere|n|","poss.3sg":"pencere|si|"},"also":["cam"]},
+      "es": {"lemma":"ventana","forms":{"pl":"ventana|s|"},"article":"la","gender":"f"}
+    },
+    "example": {"en":"The window in the kitchen is open.","de":"Das Fenster in der Küche ist offen.","es":"La ventana de la cocina está abierta.","tr":"Mutfaktaki pencere açık."},
+    "exampleForm": {"en":"window","de":"Fenster","es":"ventana","tr":"pencere"}
+  },
+  {
+    "id": "table", "topic": "home", "band": 1, "pos": "noun",
+    "hint": {"en":"furniture","de":"Möbel","es":"mueble","tr":"mobilya"},
+    "words": {
+      "en": {"lemma":"table","forms":{"pl":"table|s|"}},
+      "de": {"lemma":"Tisch","forms":{"pl":"Tisch|e|","dat.pl":"Tisch|en|"},"article":"der","gender":"m"},
+      "tr": {"lemma":"masa","forms":{"pl":"masa|lar|","loc.sg":"masa|da|","abl.sg":"masa|dan|","acc.sg":"masa|yı|","dat.sg":"masa|ya|","gen.sg":"masa|nın|","poss.1sg":"masa|m|","poss.2sg":"masa|n|","poss.3sg":"masa|sı|"},"near":["sofra"]},
+      "es": {"lemma":"mesa","forms":{"pl":"mesa|s|"},"article":"la","gender":"f"}
+    },
+    "example": {"en":"The bread is on the table.","de":"Das Brot ist auf dem Tisch.","es":"El pan está en la mesa.","tr":"Ekmek masada."},
+    "exampleForm": {"en":"table","de":"Tisch","es":"mesa","tr":"masada"}
+  },
+  {
+    "id": "chair", "topic": "home", "band": 1, "pos": "noun",
+    "words": {
+      "en": {"lemma":"chair","forms":{"pl":"chair|s|"}},
+      "de": {"lemma":"Stuhl","forms":{"pl":"St|ü|hl|e|","dat.pl":"St|ü|hl|en|"},"article":"der","gender":"m"},
+      "tr": {"lemma":"sandalye","forms":{"pl":"sandalye|ler|","loc.sg":"sandalye|de|","abl.sg":"sandalye|den|","acc.sg":"sandalye|yi|","dat.sg":"sandalye|ye|","gen.sg":"sandalye|nin|","poss.1sg":"sandalye|m|","poss.2sg":"sandalye|n|","poss.3sg":"sandalye|si|"},"near":["koltuk"]},
+      "es": {"lemma":"silla","forms":{"pl":"silla|s|"},"article":"la","gender":"f"}
+    },
+    "example": {"en":"There are four chairs in the kitchen.","de":"In der Küche sind vier Stühle.","es":"En la cocina hay cuatro sillas.","tr":"Mutfakta dört sandalye var."},
+    "exampleForm": {"en":"chairs","de":"Stühle","es":"sillas","tr":"sandalye"}
+  },
+  {
+    "id": "bed", "topic": "home", "band": 1, "pos": "noun",
+    "words": {
+      "en": {"lemma":"bed","forms":{"pl":"bed|s|"}},
+      "de": {"lemma":"Bett","forms":{"pl":"Bett|en|","dat.pl":"Bett|en|"},"article":"das","gender":"n"},
+      "tr": {"lemma":"yatak","forms":{"pl":"yatak|lar|","loc.sg":"yatak|ta|","abl.sg":"yatak|tan|","acc.sg":"yatağ|ı|","dat.sg":"yatağ|a|","gen.sg":"yatağ|ın|","poss.1sg":"yatağ|ım|","poss.2sg":"yatağ|ın|","poss.3sg":"yatağ|ı|"}},
+      "es": {"lemma":"cama","forms":{"pl":"cama|s|"},"article":"la","gender":"f"}
+    },
+    "example": {"en":"Your bed is very big.","de":"Dein Bett ist sehr groß.","es":"Tu cama es muy grande.","tr":"Yatağın çok büyük."},
+    "exampleForm": {"en":"bed","de":"Bett","es":"cama","tr":"Yatağın"}
+  },
+  {
+    "id": "lamp", "topic": "home", "band": 1, "pos": "noun",
+    "words": {
+      "en": {"lemma":"lamp","forms":{"pl":"lamp|s|"}},
+      "de": {"lemma":"Lampe","forms":{"pl":"Lampe|n|","dat.pl":"Lampe|n|"},"article":"die","gender":"f"},
+      "tr": {"lemma":"lamba","forms":{"pl":"lamba|lar|","loc.sg":"lamba|da|","abl.sg":"lamba|dan|","acc.sg":"lamba|yı|","dat.sg":"lamba|ya|","gen.sg":"lamba|nın|","poss.1sg":"lamba|m|","poss.2sg":"lamba|n|","poss.3sg":"lamba|sı|"},"near":["ışık"]},
+      "es": {"lemma":"lámpara","forms":{"pl":"lámpara|s|"},"article":"la","gender":"f","near":["luz"]}
+    },
+    "example": {"en":"The lamp is on the table.","de":"Die Lampe steht auf dem Tisch.","es":"La lámpara está en la mesa.","tr":"Lamba masanın üstünde."},
+    "exampleForm": {"en":"lamp","de":"Lampe","es":"lámpara","tr":"Lamba"}
+  },
+  {
+    "id": "light.lamp", "topic": "home", "band": 1, "pos": "noun",
+    "hint": {"en":"you turn it on","de":"man macht es an","es":"se enciende","tr":"açılır, kapanır"},
+    "words": {
+      "en": {"lemma":"light","forms":{"pl":"light|s|"}},
+      "de": {"lemma":"Licht","forms":{"pl":"Licht|er|","dat.pl":"Licht|ern|"},"article":"das","gender":"n"},
+      "tr": {"lemma":"ışık","forms":{"pl":"ışık|lar|","loc.sg":"ışık|ta|","abl.sg":"ışık|tan|","acc.sg":"ışığ|ı|","dat.sg":"ışığ|a|","gen.sg":"ışığ|ın|","poss.1sg":"ışığ|ım|","poss.2sg":"ışığ|ın|","poss.3sg":"ışığ|ı|"},"near":["lamba"]},
+      "es": {"lemma":"luz","forms":{"pl":"lu|ces|"},"article":"la","gender":"f","near":["lámpara"]}
+    },
+    "example": {"en":"There is no light in this room.","de":"In diesem Zimmer ist kein Licht.","es":"No hay luz en esta habitación.","tr":"Bu odada ışık yok."},
+    "exampleForm": {"en":"light","de":"Licht","es":"luz","tr":"ışık"}
+  },
+  {
+    "id": "key.lock", "topic": "home", "band": 1, "pos": "noun",
+    "hint": {"en":"for a door","de":"für die Tür","es":"para la puerta","tr":"kapı için"},
+    "words": {
+      "en": {"lemma":"key","forms":{"pl":"key|s|"}},
+      "de": {"lemma":"Schlüssel","forms":{"pl":"Schlüssel","dat.pl":"Schlüssel|n|"},"article":"der","gender":"m"},
+      "tr": {"lemma":"anahtar","forms":{"pl":"anahtar|lar|","loc.sg":"anahtar|da|","abl.sg":"anahtar|dan|","acc.sg":"anahtar|ı|","dat.sg":"anahtar|a|","gen.sg":"anahtar|ın|","poss.1sg":"anahtar|ım|","poss.2sg":"anahtar|ın|","poss.3sg":"anahtar|ı|"},"near":["tuş"]},
+      "es": {"lemma":"llave","forms":{"pl":"llave|s|"},"article":"la","gender":"f","near":["clave","tecla"]}
+    },
+    "example": {"en":"Where is my key?","de":"Wo ist mein Schlüssel?","es":"¿Dónde está mi llave?","tr":"Anahtarım nerede?"},
+    "exampleForm": {"en":"key","de":"Schlüssel","es":"llave","tr":"Anahtarım"}
+  },
+  {
+    "id": "toilet", "topic": "home", "band": 1, "pos": "noun",
+    "hint": {"en":"the small room","de":"der kleine Raum","es":"el cuarto pequeño","tr":"küçük oda"},
+    "words": {
+      "en": {"lemma":"toilet","forms":{"pl":"toilet|s|"},"also":["loo","bathroom"]},
+      "de": {"lemma":"Toilette","forms":{"pl":"Toilette|n|","dat.pl":"Toilette|n|"},"article":"die","gender":"f","also":["Klo","WC"]},
+      "tr": {"lemma":"tuvalet","forms":{"pl":"tuvalet|ler|","loc.sg":"tuvalet|te|","abl.sg":"tuvalet|ten|","acc.sg":"tuvalet|i|","dat.sg":"tuvalet|e|","gen.sg":"tuvalet|in|","poss.1sg":"tuvalet|im|","poss.2sg":"tuvalet|in|","poss.3sg":"tuvalet|i|"},"also":["lavabo"]},
+      "es": {"lemma":"servicio","forms":{"pl":"servicio|s|"},"article":"el","gender":"m","also":["baño","aseo","váter","inodoro"]}
+    },
+    "example": {"en":"Excuse me, where is the toilet?","de":"Entschuldigung, wo ist die Toilette?","es":"Perdón, ¿dónde está el servicio?","tr":"Affedersiniz, tuvalet nerede?"},
+    "exampleForm": {"en":"toilet","de":"Toilette","es":"servicio","tr":"tuvalet"}
+  },
+  {
+    "id": "shower", "topic": "home", "band": 1, "pos": "noun",
+    "hint": {"en":"the thing in the bathroom","de":"im Badezimmer","es":"en el baño","tr":"banyoda"},
+    "words": {
+      "en": {"lemma":"shower","forms":{"pl":"shower|s|"}},
+      "de": {"lemma":"Dusche","forms":{"pl":"Dusche|n|","dat.pl":"Dusche|n|"},"article":"die","gender":"f"},
+      "tr": {"lemma":"duş","forms":{"pl":"duş|lar|","loc.sg":"duş|ta|","abl.sg":"duş|tan|","acc.sg":"duş|u|","dat.sg":"duş|a|","gen.sg":"duş|un|","poss.1sg":"duş|um|","poss.2sg":"duş|un|","poss.3sg":"duş|u|"}},
+      "es": {"lemma":"ducha","forms":{"pl":"ducha|s|"},"article":"la","gender":"f"}
+    },
+    "example": {"en":"The flat has a shower.","de":"Die Wohnung hat eine Dusche.","es":"El piso tiene ducha.","tr":"Dairede duş var."},
+    "exampleForm": {"en":"shower","de":"Dusche","es":"ducha","tr":"duş"}
+  },
+  {
+    "id": "garden", "topic": "home", "band": 1, "pos": "noun",
+    "words": {
+      "en": {"lemma":"garden","forms":{"pl":"garden|s|"},"also":["yard"]},
+      "de": {"lemma":"Garten","forms":{"pl":"G|ä|rten","dat.pl":"G|ä|rten"},"article":"der","gender":"m"},
+      "tr": {"lemma":"bahçe","forms":{"pl":"bahçe|ler|","loc.sg":"bahçe|de|","abl.sg":"bahçe|den|","acc.sg":"bahçe|yi|","dat.sg":"bahçe|ye|","gen.sg":"bahçe|nin|","poss.1sg":"bahçe|m|","poss.2sg":"bahçe|n|","poss.3sg":"bahçe|si|"}},
+      "es": {"lemma":"jardín","forms":{"pl":"jard|i|n|es|"},"article":"el","gender":"m"}
+    },
+    "example": {"en":"The dog is in the garden.","de":"Der Hund ist im Garten.","es":"El perro está en el jardín.","tr":"Köpek bahçede."},
+    "exampleForm": {"en":"garden","de":"Garten","es":"jardín","tr":"bahçede"}
+  },
+  {
+    "id": "floor.ground", "topic": "home", "band": 1, "pos": "noun",
+    "hint": {"en":"you walk on it","de":"man geht darauf","es":"se pisa","tr":"üzerinde yürünür"},
+    "words": {
+      "en": {"lemma":"floor","forms":{"pl":"floor|s|"},"near":["ground"]},
+      "de": {"lemma":"Boden","forms":{"pl":"B|ö|den","dat.pl":"B|ö|den"},"article":"der","gender":"m","also":["Fußboden"],"near":["Stock"]},
+      "tr": {"lemma":"yer","forms":{"pl":"yer|ler|","loc.sg":"yer|de|","abl.sg":"yer|den|","acc.sg":"yer|i|","dat.sg":"yer|e|","gen.sg":"yer|in|","poss.1sg":"yer|im|","poss.2sg":"yer|in|","poss.3sg":"yer|i|"},"also":["zemin"],"near":["kat"]},
+      "es": {"lemma":"suelo","forms":{"pl":"suelo|s|"},"article":"el","gender":"m","also":["piso"],"near":["planta"]}
+    },
+    "example": {"en":"Your book is on the floor.","de":"Dein Buch liegt auf dem Boden.","es":"Tu libro está en el suelo.","tr":"Kitabın yerde."},
+    "exampleForm": {"en":"floor","de":"Boden","es":"suelo","tr":"yerde"}
+  },
+  {
+    "id": "wall", "topic": "home", "band": 1, "pos": "noun",
+    "words": {
+      "en": {"lemma":"wall","forms":{"pl":"wall|s|"}},
+      "de": {"lemma":"Wand","forms":{"pl":"W|ä|nd|e|","dat.pl":"W|ä|nd|en|"},"article":"die","gender":"f","near":["Mauer"]},
+      "tr": {"lemma":"duvar","forms":{"pl":"duvar|lar|","loc.sg":"duvar|da|","abl.sg":"duvar|dan|","acc.sg":"duvar|ı|","dat.sg":"duvar|a|","gen.sg":"duvar|ın|","poss.1sg":"duvar|ım|","poss.2sg":"duvar|ın|","poss.3sg":"duvar|ı|"}},
+      "es": {"lemma":"pared","forms":{"pl":"pared|es|"},"article":"la","gender":"f","near":["muro"]}
+    },
+    "example": {"en":"The walls are white.","de":"Die Wände sind weiß.","es":"Las paredes son blancas.","tr":"Duvarlar beyaz."},
+    "exampleForm": {"en":"walls","de":"Wände","es":"paredes","tr":"Duvarlar"}
+  },
+  {
+    "id": "cupboard", "topic": "home", "band": 1, "pos": "noun",
+    "words": {
+      "en": {"lemma":"cupboard","forms":{"pl":"cupboard|s|"},"also":["wardrobe","closet"]},
+      "de": {"lemma":"Schrank","forms":{"pl":"Schr|ä|nk|e|","dat.pl":"Schr|ä|nk|en|"},"article":"der","gender":"m"},
+      "tr": {"lemma":"dolap","forms":{"pl":"dolap|lar|","loc.sg":"dolap|ta|","abl.sg":"dolap|tan|","acc.sg":"dolab|ı|","dat.sg":"dolab|a|","gen.sg":"dolab|ın|","poss.1sg":"dolab|ım|","poss.2sg":"dolab|ın|","poss.3sg":"dolab|ı|"},"near":["buzdolabı"]},
+      "es": {"lemma":"armario","forms":{"pl":"armario|s|"},"article":"el","gender":"m"}
+    },
+    "example": {"en":"The cups are in the cupboard.","de":"Die Tassen sind im Schrank.","es":"Las tazas están en el armario.","tr":"Fincanlar dolapta."},
+    "exampleForm": {"en":"cupboard","de":"Schrank","es":"armario","tr":"dolapta"}
+  },
+  {
+    "id": "sofa", "topic": "home", "band": 1, "pos": "noun",
+    "words": {
+      "en": {"lemma":"sofa","forms":{"pl":"sofa|s|"},"also":["couch"]},
+      "de": {"lemma":"Sofa","forms":{"pl":"Sofa|s|","dat.pl":"Sofa|s|"},"article":"das","gender":"n","also":["Couch"]},
+      "tr": {"lemma":"kanepe","forms":{"pl":"kanepe|ler|","loc.sg":"kanepe|de|","abl.sg":"kanepe|den|","acc.sg":"kanepe|yi|","dat.sg":"kanepe|ye|","gen.sg":"kanepe|nin|","poss.1sg":"kanepe|m|","poss.2sg":"kanepe|n|","poss.3sg":"kanepe|si|"},"also":["koltuk","divan"]},
+      "es": {"lemma":"sofá","forms":{"pl":"sofá|s|"},"article":"el","gender":"m"}
+    },
+    "example": {"en":"The cat sleeps on the sofa.","de":"Die Katze schläft auf dem Sofa.","es":"El gato duerme en el sofá.","tr":"Kedi kanepede uyuyor."},
+    "exampleForm": {"en":"sofa","de":"Sofa","es":"sofá","tr":"kanepede"}
+  },
+  {
+    "id": "at-home", "topic": "home", "band": 1, "pos": "phrase",
+    "words": {
+      "en": {"lemma":"at home","forms":{},"near":["home"]},
+      "de": {"lemma":"zu Hause","forms":{},"also":["daheim","zuhause"],"near":["nach Hause"]},
+      "tr": {"lemma":"evde","forms":{},"near":["eve"]},
+      "es": {"lemma":"en casa","forms":{},"near":["a casa"]}
+    },
+    "example": {"en":"I'm not at home today.","de":"Ich bin heute nicht zu Hause.","es":"Hoy no estoy en casa.","tr":"Bugün evde değilim."},
+    "exampleForm": {"en":"at home","de":"zu Hause","es":"en casa","tr":"evde"}
+  },
+  {
+    "id": "picture", "topic": "home", "band": 1, "pos": "noun",
+    "hint": {"en":"it hangs on the wall","de":"es hängt an der Wand","es":"está en la pared","tr":"duvarda asılı"},
+    "words": {
+      "en": {"lemma":"picture","forms":{"pl":"picture|s|"},"near":["photo"]},
+      "de": {"lemma":"Bild","forms":{"pl":"Bild|er|","dat.pl":"Bild|ern|"},"article":"das","gender":"n","near":["Foto"]},
+      "tr": {"lemma":"resim","forms":{"pl":"resim|ler|","loc.sg":"resim|de|","abl.sg":"resim|den|","acc.sg":"resm|i|","dat.sg":"resm|e|","gen.sg":"resm|in|","poss.1sg":"resm|im|","poss.2sg":"resm|in|","poss.3sg":"resm|i|"},"also":["tablo"],"near":["fotoğraf"]},
+      "es": {"lemma":"cuadro","forms":{"pl":"cuadro|s|"},"article":"el","gender":"m","also":["imagen"],"near":["foto"]}
+    },
+    "example": {"en":"This picture is very beautiful.","de":"Dieses Bild ist sehr schön.","es":"Este cuadro es muy bonito.","tr":"Bu resim çok güzel."},
+    "exampleForm": {"en":"picture","de":"Bild","es":"cuadro","tr":"resim"}
+  },
+  {
+    "id": "fridge", "topic": "home", "band": 1, "pos": "noun",
+    "words": {
+      "en": {"lemma":"fridge","forms":{"pl":"fridge|s|"},"also":["refrigerator"]},
+      "de": {"lemma":"Kühlschrank","forms":{"pl":"Kühlschr|ä|nk|e|","dat.pl":"Kühlschr|ä|nk|en|"},"article":"der","gender":"m"},
+      "tr": {"lemma":"buzdolabı","forms":{"pl":"buzdolap|ları|","acc.sg":"buzdolabı|nı|","dat.sg":"buzdolabı|na|","loc.sg":"buzdolabı|nda|","abl.sg":"buzdolabı|ndan|","gen.sg":"buzdolabı|nın|","poss.1sg":"buzdolab|ım|","poss.2sg":"buzdolab|ın|","poss.3sg":"buzdolabı"},"near":["dolap"]},
+      "es": {"lemma":"nevera","forms":{"pl":"nevera|s|"},"article":"la","gender":"f","also":["frigorífico","refrigerador"]}
+    },
+    "example": {"en":"There is no milk in the fridge.","de":"Im Kühlschrank ist keine Milch.","es":"No hay leche en la nevera.","tr":"Buzdolabında süt yok."},
+    "exampleForm": {"en":"fridge","de":"Kühlschrank","es":"nevera","tr":"Buzdolabında"}
+  },
+  {
+    "id": "glass.drink", "topic": "home", "band": 1, "pos": "noun",
+    "hint": {"en":"you drink from it","de":"man trinkt daraus","es":"para beber","tr":"içmek için"},
+    "words": {
+      "en": {"lemma":"glass","forms":{"pl":"glass|es|"}},
+      "de": {"lemma":"Glas","forms":{"pl":"Gl|ä|s|er|","dat.pl":"Gl|ä|s|ern|"},"article":"das","gender":"n"},
+      "tr": {"lemma":"bardak","forms":{"pl":"bardak|lar|","loc.sg":"bardak|ta|","abl.sg":"bardak|tan|","acc.sg":"bardağ|ı|","dat.sg":"bardağ|a|","gen.sg":"bardağ|ın|","poss.1sg":"bardağ|ım|","poss.2sg":"bardağ|ın|","poss.3sg":"bardağ|ı|"},"near":["cam"]},
+      "es": {"lemma":"vaso","forms":{"pl":"vaso|s|"},"article":"el","gender":"m","near":["copa","cristal"]}
+    },
+    "example": {"en":"Would you like a glass of water?","de":"Möchtest du ein Glas Wasser?","es":"¿Quieres un vaso de agua?","tr":"Bir bardak su ister misin?"},
+    "exampleForm": {"en":"glass","de":"Glas","es":"vaso","tr":"bardak"}
+  },
+  {
+    "id": "cup", "topic": "home", "band": 1, "pos": "noun",
+    "hint": {"en":"for coffee or tea","de":"für Kaffee oder Tee","es":"para café o té","tr":"kahve ya da çay için"},
+    "words": {
+      "en": {"lemma":"cup","forms":{"pl":"cup|s|"},"near":["mug","glass"]},
+      "de": {"lemma":"Tasse","forms":{"pl":"Tasse|n|","dat.pl":"Tasse|n|"},"article":"die","gender":"f","near":["Becher"]},
+      "tr": {"lemma":"fincan","forms":{"pl":"fincan|lar|","loc.sg":"fincan|da|","abl.sg":"fincan|dan|","acc.sg":"fincan|ı|","dat.sg":"fincan|a|","gen.sg":"fincan|ın|","poss.1sg":"fincan|ım|","poss.2sg":"fincan|ın|","poss.3sg":"fincan|ı|"},"near":["bardak"]},
+      "es": {"lemma":"taza","forms":{"pl":"taza|s|"},"article":"la","gender":"f"}
+    },
+    "example": {"en":"Another cup of tea, please.","de":"Noch eine Tasse Tee, bitte.","es":"Otra taza de té, por favor.","tr":"Bir fincan çay daha, lütfen."},
+    "exampleForm": {"en":"cup","de":"Tasse","es":"taza","tr":"fincan"}
+  },
+  {
+    "id": "plate", "topic": "home", "band": 1, "pos": "noun",
+    "hint": {"en":"you eat from it","de":"man isst davon","es":"se come en él","tr":"içinden yemek yenir"},
+    "words": {
+      "en": {"lemma":"plate","forms":{"pl":"plate|s|"}},
+      "de": {"lemma":"Teller","forms":{"pl":"Teller","dat.pl":"Teller|n|"},"article":"der","gender":"m","near":["Platte"]},
+      "tr": {"lemma":"tabak","forms":{"pl":"tabak|lar|","loc.sg":"tabak|ta|","abl.sg":"tabak|tan|","acc.sg":"tabağ|ı|","dat.sg":"tabağ|a|","gen.sg":"tabağ|ın|","poss.1sg":"tabağ|ım|","poss.2sg":"tabağ|ın|","poss.3sg":"tabağ|ı|"}},
+      "es": {"lemma":"plato","forms":{"pl":"plato|s|"},"article":"el","gender":"m"}
+    },
+    "example": {"en":"The plates are on the table.","de":"Die Teller stehen auf dem Tisch.","es":"Los platos están en la mesa.","tr":"Tabaklar masada."},
+    "exampleForm": {"en":"plates","de":"Teller","es":"platos","tr":"Tabaklar"}
+  },
+  {
+    "id": "knife", "topic": "home", "band": 1, "pos": "noun",
+    "words": {
+      "en": {"lemma":"knife","forms":{"pl":"kni|v|e|s|"}},
+      "de": {"lemma":"Messer","forms":{"pl":"Messer","dat.pl":"Messer|n|"},"article":"das","gender":"n"},
+      "tr": {"lemma":"bıçak","forms":{"pl":"bıçak|lar|","loc.sg":"bıçak|ta|","abl.sg":"bıçak|tan|","acc.sg":"bıçağ|ı|","dat.sg":"bıçağ|a|","gen.sg":"bıçağ|ın|","poss.1sg":"bıçağ|ım|","poss.2sg":"bıçağ|ın|","poss.3sg":"bıçağ|ı|"}},
+      "es": {"lemma":"cuchillo","forms":{"pl":"cuchillo|s|"},"article":"el","gender":"m"}
+    },
+    "example": {"en":"This knife is not clean.","de":"Dieses Messer ist nicht sauber.","es":"Este cuchillo no está limpio.","tr":"Bu bıçak temiz değil."},
+    "exampleForm": {"en":"knife","de":"Messer","es":"cuchillo","tr":"bıçak"}
+  },
+  {
+    "id": "fork", "topic": "home", "band": 1, "pos": "noun",
+    "words": {
+      "en": {"lemma":"fork","forms":{"pl":"fork|s|"}},
+      "de": {"lemma":"Gabel","forms":{"pl":"Gabel|n|","dat.pl":"Gabel|n|"},"article":"die","gender":"f"},
+      "tr": {"lemma":"çatal","forms":{"pl":"çatal|lar|","loc.sg":"çatal|da|","abl.sg":"çatal|dan|","acc.sg":"çatal|ı|","dat.sg":"çatal|a|","gen.sg":"çatal|ın|","poss.1sg":"çatal|ım|","poss.2sg":"çatal|ın|","poss.3sg":"çatal|ı|"}},
+      "es": {"lemma":"tenedor","forms":{"pl":"tenedor|es|"},"article":"el","gender":"m"}
+    },
+    "example": {"en":"I need a knife and a fork.","de":"Ich brauche Messer und Gabel.","es":"Necesito un cuchillo y un tenedor.","tr":"Bana bıçak ve çatal lazım."},
+    "exampleForm": {"en":"fork","de":"Gabel","es":"tenedor","tr":"çatal"}
+  },
+  {
+    "id": "spoon", "topic": "home", "band": 1, "pos": "noun",
+    "words": {
+      "en": {"lemma":"spoon","forms":{"pl":"spoon|s|"}},
+      "de": {"lemma":"Löffel","forms":{"pl":"Löffel","dat.pl":"Löffel|n|"},"article":"der","gender":"m"},
+      "tr": {"lemma":"kaşık","forms":{"pl":"kaşık|lar|","loc.sg":"kaşık|ta|","abl.sg":"kaşık|tan|","acc.sg":"kaşığ|ı|","dat.sg":"kaşığ|a|","gen.sg":"kaşığ|ın|","poss.1sg":"kaşığ|ım|","poss.2sg":"kaşığ|ın|","poss.3sg":"kaşığ|ı|"}},
+      "es": {"lemma":"cuchara","forms":{"pl":"cuchara|s|"},"article":"la","gender":"f"}
+    },
+    "example": {"en":"There is no spoon on the table.","de":"Auf dem Tisch ist kein Löffel.","es":"No hay ninguna cuchara en la mesa.","tr":"Masada kaşık yok."},
+    "exampleForm": {"en":"spoon","de":"Löffel","es":"cuchara","tr":"kaşık"}
+  },
+  {
+    "id": "clean.verb", "topic": "home", "band": 1, "pos": "verb",
+    "hint": {"en":"the action","de":"die Handlung","es":"la acción","tr":"eylem"},
+    "words": {
+      "en": {"lemma":"clean","forms":{"pres.she":"clean|s|","ing":"clean|ing|","past":"clean|ed|","part":"clean|ed|"}},
+      "de": {"lemma":"putzen","forms":{"pres.ich":"putz|e|","pres.du":"putz|t|","pres.er":"putz|t|","pres.wir":"putz|en|","pres.ihr":"putz|t|","pres.sie":"putz|en|","part":"|ge|putz|t|"},"also":["sauber machen","reinigen"],"near":["waschen"],"aux":"haben"},
+      "tr": {"lemma":"temizlemek","forms":{"yor.1sg":"temizl|iyorum|","yor.2sg":"temizl|iyorsun|","yor.3sg":"temizl|iyor|","yor.1pl":"temizl|iyoruz|","yor.2pl":"temizl|iyorsunuz|","yor.3pl":"temizl|iyorlar|","neg.yor.3sg":"temizle|miyor|","past.1sg":"temizle|dim|","past.2sg":"temizle|din|","past.3sg":"temizle|di|","past.1pl":"temizle|dik|","past.2pl":"temizle|diniz|","past.3pl":"temizle|diler|","inf":"temizle|mek|"},"near":["yıkamak"]},
+      "es": {"lemma":"limpiar","forms":{"pres.yo":"limpi|o|","pres.tu":"limpi|as|","pres.el":"limpi|a|","pres.nosotros":"limpi|amos|","pres.vosotros":"limpi|áis|","pres.ellos":"limpi|an|","indef.yo":"limpi|é|","indef.tu":"limpi|aste|","indef.el":"limpi|ó|","indef.nosotros":"limpi|amos|","indef.vosotros":"limpi|asteis|","indef.ellos":"limpi|aron|","part":"limpi|ado|","ger":"limpi|ando|"},"near":["lavar"]}
+    },
+    "example": {"en":"On Saturday we clean the flat.","de":"Am Samstag putzen wir die Wohnung.","es":"El sábado limpiamos el piso.","tr":"Cumartesi günü daireyi temizliyoruz."},
+    "exampleForm": {"en":"clean","de":"putzen","es":"limpiamos","tr":"temizliyoruz"}
+  },
+  {
+    "id": "wash", "topic": "home", "band": 1, "pos": "verb",
+    "words": {
+      "en": {"lemma":"wash","forms":{"pres.she":"wash|es|","ing":"wash|ing|","past":"wash|ed|","part":"wash|ed|"}},
+      "de": {"lemma":"waschen","forms":{"pres.ich":"wasch|e|","pres.du":"w|ä|sch|st|","pres.er":"w|ä|sch|t|","pres.wir":"wasch|en|","pres.ihr":"wasch|t|","pres.sie":"wasch|en|","part":"|ge|wasch|en|"},"near":["putzen"],"aux":"haben"},
+      "tr": {"lemma":"yıkamak","forms":{"yor.1sg":"yık|ıyorum|","yor.2sg":"yık|ıyorsun|","yor.3sg":"yık|ıyor|","yor.1pl":"yık|ıyoruz|","yor.2pl":"yık|ıyorsunuz|","yor.3pl":"yık|ıyorlar|","neg.yor.3sg":"yıka|mıyor|","past.1sg":"yıka|dım|","past.2sg":"yıka|dın|","past.3sg":"yıka|dı|","past.1pl":"yıka|dık|","past.2pl":"yıka|dınız|","past.3pl":"yıka|dılar|","inf":"yıka|mak|"},"near":["temizlemek"]},
+      "es": {"lemma":"lavar","forms":{"pres.yo":"lav|o|","pres.tu":"lav|as|","pres.el":"lav|a|","pres.nosotros":"lav|amos|","pres.vosotros":"lav|áis|","pres.ellos":"lav|an|","indef.yo":"lav|é|","indef.tu":"lav|aste|","indef.el":"lav|ó|","indef.nosotros":"lav|amos|","indef.vosotros":"lav|asteis|","indef.ellos":"lav|aron|","part":"lav|ado|","ger":"lav|ando|"},"near":["limpiar"]}
+    },
+    "example": {"en":"He is washing the car.","de":"Er wäscht das Auto.","es":"Está lavando el coche.","tr":"Arabayı yıkıyor."},
+    "exampleForm": {"en":"washing","de":"wäscht","es":"lavando","tr":"yıkıyor"}
+  },
+  {
+    "id": "open.verb", "topic": "home", "band": 1, "pos": "verb",
+    "hint": {"en":"a door or a window","de":"eine Tür oder ein Fenster","es":"una puerta o una ventana","tr":"kapıyı ya da pencereyi"},
+    "words": {
+      "en": {"lemma":"open","forms":{"pres.she":"open|s|","ing":"open|ing|","past":"open|ed|","part":"open|ed|"}},
+      "de": {"lemma":"öffnen","forms":{"pres.ich":"öffn|e|","pres.du":"öffn|est|","pres.er":"öffn|et|","pres.wir":"öffn|en|","pres.ihr":"öffn|et|","pres.sie":"öffn|en|","part":"|ge|öffn|et|"},"also":["aufmachen"],"aux":"haben"},
+      "tr": {"lemma":"açmak","forms":{"yor.1sg":"aç|ıyorum|","yor.2sg":"aç|ıyorsun|","yor.3sg":"aç|ıyor|","yor.1pl":"aç|ıyoruz|","yor.2pl":"aç|ıyorsunuz|","yor.3pl":"aç|ıyorlar|","neg.yor.3sg":"aç|mıyor|","past.1sg":"aç|tım|","past.2sg":"aç|tın|","past.3sg":"aç|tı|","past.1pl":"aç|tık|","past.2pl":"aç|tınız|","past.3pl":"aç|tılar|","inf":"aç|mak|"}},
+      "es": {"lemma":"abrir","forms":{"pres.yo":"abr|o|","pres.tu":"abr|es|","pres.el":"abr|e|","pres.nosotros":"abr|imos|","pres.vosotros":"abr|ís|","pres.ellos":"abr|en|","indef.yo":"abr|í|","indef.tu":"abr|iste|","indef.el":"abr|ió|","indef.nosotros":"abr|imos|","indef.vosotros":"abr|isteis|","indef.ellos":"abr|ieron|","part":"ab|ierto|","ger":"abr|iendo|"}}
+    },
+    "example": {"en":"I'm opening the window.","de":"Ich öffne das Fenster.","es":"Abro la ventana.","tr":"Pencereyi açıyorum."},
+    "exampleForm": {"en":"opening","de":"öffne","es":"Abro","tr":"açıyorum"}
+  },
+  {
+    "id": "close", "topic": "home", "band": 1, "pos": "verb",
+    "hint": {"en":"a door or a window","de":"eine Tür oder ein Fenster","es":"una puerta o una ventana","tr":"kapıyı ya da pencereyi"},
+    "words": {
+      "en": {"lemma":"close","forms":{"pres.she":"close|s|","ing":"clos|ing|","past":"close|d|","part":"close|d|"},"also":["shut"]},
+      "de": {"lemma":"schließen","forms":{"pres.ich":"schließ|e|","pres.du":"schließ|t|","pres.er":"schließ|t|","pres.wir":"schließ|en|","pres.ihr":"schließ|t|","pres.sie":"schließ|en|","part":"|ge|schl|ossen|"},"also":["zumachen"],"near":["abschließen"],"aux":"haben"},
+      "tr": {"lemma":"kapatmak","forms":{"yor.1sg":"kapat|ıyorum|","yor.2sg":"kapat|ıyorsun|","yor.3sg":"kapat|ıyor|","yor.1pl":"kapat|ıyoruz|","yor.2pl":"kapat|ıyorsunuz|","yor.3pl":"kapat|ıyorlar|","neg.yor.3sg":"kapat|mıyor|","past.1sg":"kapat|tım|","past.2sg":"kapat|tın|","past.3sg":"kapat|tı|","past.1pl":"kapat|tık|","past.2pl":"kapat|tınız|","past.3pl":"kapat|tılar|","inf":"kapat|mak|"},"also":["kapamak"],"near":["kilitlemek"]},
+      "es": {"lemma":"cerrar","forms":{"pres.yo":"c|ie|rr|o|","pres.tu":"c|ie|rr|as|","pres.el":"c|ie|rr|a|","pres.nosotros":"cerr|amos|","pres.vosotros":"cerr|áis|","pres.ellos":"c|ie|rr|an|","indef.yo":"cerr|é|","indef.tu":"cerr|aste|","indef.el":"cerr|ó|","indef.nosotros":"cerr|amos|","indef.vosotros":"cerr|asteis|","indef.ellos":"cerr|aron|","part":"cerr|ado|","ger":"cerr|ando|"}}
+    },
+    "example": {"en":"I'm closing the door.","de":"Ich schließe die Tür.","es":"Cierro la puerta.","tr":"Kapıyı kapatıyorum."},
+    "exampleForm": {"en":"closing","de":"schließe","es":"Cierro","tr":"kapatıyorum"}
+  },
+  {
+    "id": "sleep.verb", "topic": "home", "band": 1, "pos": "verb",
+    "hint": {"en":"the action","de":"die Handlung","es":"la acción","tr":"eylem"},
+    "words": {
+      "en": {"lemma":"sleep","forms":{"pres.she":"sleep|s|","ing":"sleep|ing|","past":"sle|pt|","part":"sle|pt|"}},
+      "de": {"lemma":"schlafen","forms":{"pres.ich":"schlaf|e|","pres.du":"schl|ä|f|st|","pres.er":"schl|ä|f|t|","pres.wir":"schlaf|en|","pres.ihr":"schlaf|t|","pres.sie":"schlaf|en|","part":"|ge|schlaf|en|"},"aux":"haben"},
+      "tr": {"lemma":"uyumak","forms":{"yor.1sg":"uy|uyorum|","yor.2sg":"uy|uyorsun|","yor.3sg":"uy|uyor|","yor.1pl":"uy|uyoruz|","yor.2pl":"uy|uyorsunuz|","yor.3pl":"uy|uyorlar|","neg.yor.3sg":"uyu|muyor|","past.1sg":"uyu|dum|","past.2sg":"uyu|dun|","past.3sg":"uyu|du|","past.1pl":"uyu|duk|","past.2pl":"uyu|dunuz|","past.3pl":"uyu|dular|","inf":"uyu|mak|"}},
+      "es": {"lemma":"dormir","forms":{"pres.yo":"d|ue|rm|o|","pres.tu":"d|ue|rm|es|","pres.el":"d|ue|rm|e|","pres.nosotros":"dorm|imos|","pres.vosotros":"dorm|ís|","pres.ellos":"d|ue|rm|en|","indef.yo":"dorm|í|","indef.tu":"dorm|iste|","indef.el":"d|u|rm|ió|","indef.nosotros":"dorm|imos|","indef.vosotros":"dorm|isteis|","indef.ellos":"d|u|rm|ieron|","part":"dorm|ido|","ger":"d|u|rm|iendo|"}}
+    },
+    "example": {"en":"I sleep eight hours.","de":"Ich schlafe acht Stunden.","es":"Duermo ocho horas.","tr":"Sekiz saat uyuyorum."},
+    "exampleForm": {"en":"sleep","de":"schlafe","es":"Duermo","tr":"uyuyorum"}
+  },
+  {
+    "id": "phone", "topic": "home", "band": 1, "pos": "noun",
+    "words": {
+      "en": {"lemma":"phone","forms":{"pl":"phone|s|"},"also":["telephone","mobile"]},
+      "de": {"lemma":"Telefon","forms":{"pl":"Telefon|e|","dat.pl":"Telefon|en|"},"article":"das","gender":"n","also":["Handy"]},
+      "tr": {"lemma":"telefon","forms":{"pl":"telefon|lar|","loc.sg":"telefon|da|","abl.sg":"telefon|dan|","acc.sg":"telefon|u|","dat.sg":"telefon|a|","gen.sg":"telefon|un|","poss.1sg":"telefon|um|","poss.2sg":"telefon|un|","poss.3sg":"telefon|u|"},"also":["cep telefonu"]},
+      "es": {"lemma":"teléfono","forms":{"pl":"teléfono|s|"},"article":"el","gender":"m","also":["móvil"]}
+    },
+    "example": {"en":"Your phone is on the sofa.","de":"Dein Telefon liegt auf dem Sofa.","es":"Tu teléfono está en el sofá.","tr":"Telefonun kanepede."},
+    "exampleForm": {"en":"phone","de":"Telefon","es":"teléfono","tr":"Telefonun"}
+  },
+  {
+    "id": "television", "topic": "home", "band": 1, "pos": "noun",
+    "words": {
+      "en": {"lemma":"television","forms":{"pl":"television|s|"},"also":["TV","telly"]},
+      "de": {"lemma":"Fernseher","forms":{"pl":"Fernseher","dat.pl":"Fernseher|n|"},"article":"der","gender":"m","also":["Fernsehen"]},
+      "tr": {"lemma":"televizyon","forms":{"pl":"televizyon|lar|","loc.sg":"televizyon|da|","abl.sg":"televizyon|dan|","acc.sg":"televizyon|u|","dat.sg":"televizyon|a|","gen.sg":"televizyon|un|","poss.1sg":"televizyon|um|","poss.2sg":"televizyon|un|","poss.3sg":"televizyon|u|"}},
+      "es": {"lemma":"televisión","forms":{"pl":"televisi|o|n|es|"},"article":"la","gender":"f","also":["televisor","tele"]}
+    },
+    "example": {"en":"The television is in the living room.","de":"Der Fernseher steht im Wohnzimmer.","es":"La televisión está en el salón.","tr":"Televizyon oturma odasında."},
+    "exampleForm": {"en":"television","de":"Fernseher","es":"televisión","tr":"Televizyon"}
+  },
+  {
+    "id": "clean.adj", "topic": "home", "band": 1, "pos": "adj",
+    "hint": {"en":"not dirty","de":"ohne Schmutz","es":"sin suciedad","tr":"üzerinde kir yok"},
+    "words": {
+      "en": {"lemma":"clean","forms":{}},
+      "de": {"lemma":"sauber","forms":{}},
+      "tr": {"lemma":"temiz","forms":{}},
+      "es": {"lemma":"limpio","forms":{"f":"limpi|a|","pl":"limpi|os|","f.pl":"limpi|as|"}}
+    },
+    "example": {"en":"The kitchen is clean now.","de":"Die Küche ist jetzt sauber.","es":"La cocina ya está limpia.","tr":"Mutfak şimdi temiz."},
+    "exampleForm": {"en":"clean","de":"sauber","es":"limpia","tr":"temiz"}
+  },
+  {
+    "id": "dirty", "topic": "home", "band": 1, "pos": "adj",
+    "words": {
+      "en": {"lemma":"dirty","forms":{}},
+      "de": {"lemma":"schmutzig","forms":{},"also":["dreckig"]},
+      "tr": {"lemma":"kirli","forms":{},"also":["pis"]},
+      "es": {"lemma":"sucio","forms":{"f":"suci|a|","pl":"suci|os|","f.pl":"suci|as|"}}
+    },
+    "example": {"en":"My shoes are dirty.","de":"Meine Schuhe sind schmutzig.","es":"Mis zapatos están sucios.","tr":"Ayakkabılarım kirli."},
+    "exampleForm": {"en":"dirty","de":"schmutzig","es":"sucios","tr":"kirli"}
+  }
+]

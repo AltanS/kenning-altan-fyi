@@ -1,0 +1,453 @@
+[
+  {
+    "id": "zero", "topic": "shopping", "band": 1, "pos": "function",
+    "words": {
+      "en": {"lemma":"zero","forms":{}},
+      "de": {"lemma":"null","forms":{}},
+      "tr": {"lemma":"sıfır","forms":{}},
+      "es": {"lemma":"cero","forms":{}}
+    },
+    "example": {"en":"Zero is a number too.","de":"Null ist auch eine Zahl.","es":"El cero también es un número.","tr":"Sıfır da bir sayı."},
+    "exampleForm": {"en":"Zero","de":"Null","es":"cero","tr":"Sıfır"}
+  },
+  {
+    "id": "one", "topic": "shopping", "band": 1, "pos": "function",
+    "hint": {"en":"the number","de":"die Zahl","es":"el número","tr":"sayı"},
+    "words": {
+      "en": {"lemma":"one","forms":{}},
+      "de": {"lemma":"eins","forms":{},"also":["ein","eine"]},
+      "tr": {"lemma":"bir","forms":{}},
+      "es": {"lemma":"uno","forms":{},"also":["un","una"]}
+    },
+    "example": {"en":"One and two are three.","de":"Eins und zwei sind drei.","es":"Uno y dos son tres.","tr":"Bir iki daha üç eder."},
+    "exampleForm": {"en":"One","de":"Eins","es":"Uno","tr":"Bir"}
+  },
+  {
+    "id": "two", "topic": "shopping", "band": 1, "pos": "function",
+    "words": {
+      "en": {"lemma":"two","forms":{}},
+      "de": {"lemma":"zwei","forms":{}},
+      "tr": {"lemma":"iki","forms":{}},
+      "es": {"lemma":"dos","forms":{}}
+    },
+    "example": {"en":"I have two sisters.","de":"Ich habe zwei Schwestern.","es":"Tengo dos hermanas.","tr":"İki kız kardeşim var."},
+    "exampleForm": {"en":"two","de":"zwei","es":"dos","tr":"İki"}
+  },
+  {
+    "id": "three", "topic": "shopping", "band": 1, "pos": "function",
+    "words": {
+      "en": {"lemma":"three","forms":{}},
+      "de": {"lemma":"drei","forms":{}},
+      "tr": {"lemma":"üç","forms":{}},
+      "es": {"lemma":"tres","forms":{}}
+    },
+    "example": {"en":"We live here with three cats.","de":"Wir wohnen hier mit drei Katzen.","es":"Vivimos aquí con tres gatos.","tr":"Burada üç kediyle yaşıyoruz."},
+    "exampleForm": {"en":"three","de":"drei","es":"tres","tr":"üç"}
+  },
+  {
+    "id": "four", "topic": "shopping", "band": 1, "pos": "function",
+    "words": {
+      "en": {"lemma":"four","forms":{}},
+      "de": {"lemma":"vier","forms":{}},
+      "tr": {"lemma":"dört","forms":{}},
+      "es": {"lemma":"cuatro","forms":{}}
+    },
+    "example": {"en":"My daughter is four years old.","de":"Meine Tochter ist vier Jahre alt.","es":"Mi hija tiene cuatro años.","tr":"Kızım dört yaşında."},
+    "exampleForm": {"en":"four","de":"vier","es":"cuatro","tr":"dört"}
+  },
+  {
+    "id": "five", "topic": "shopping", "band": 1, "pos": "function",
+    "words": {
+      "en": {"lemma":"five","forms":{}},
+      "de": {"lemma":"fünf","forms":{}},
+      "tr": {"lemma":"beş","forms":{}},
+      "es": {"lemma":"cinco","forms":{}}
+    },
+    "example": {"en":"He works five days a week.","de":"Er arbeitet fünf Tage in der Woche.","es":"Trabaja cinco días a la semana.","tr":"Haftada beş gün çalışıyor."},
+    "exampleForm": {"en":"five","de":"fünf","es":"cinco","tr":"beş"}
+  },
+  {
+    "id": "six", "topic": "shopping", "band": 1, "pos": "function",
+    "words": {
+      "en": {"lemma":"six","forms":{}},
+      "de": {"lemma":"sechs","forms":{}},
+      "tr": {"lemma":"altı","forms":{"loc.sg":"altı|da|"}},
+      "es": {"lemma":"seis","forms":{}}
+    },
+    "example": {"en":"The shop closes at six.","de":"Das Geschäft schließt um sechs.","es":"La tienda cierra a las seis.","tr":"Dükkân saat altıda kapanıyor."},
+    "exampleForm": {"en":"six","de":"sechs","es":"seis","tr":"altıda"}
+  },
+  {
+    "id": "seven", "topic": "shopping", "band": 1, "pos": "function",
+    "words": {
+      "en": {"lemma":"seven","forms":{}},
+      "de": {"lemma":"sieben","forms":{}},
+      "tr": {"lemma":"yedi","forms":{}},
+      "es": {"lemma":"siete","forms":{}}
+    },
+    "example": {"en":"A week has seven days.","de":"Eine Woche hat sieben Tage.","es":"Una semana tiene siete días.","tr":"Bir haftada yedi gün var."},
+    "exampleForm": {"en":"seven","de":"sieben","es":"siete","tr":"yedi"}
+  },
+  {
+    "id": "eight", "topic": "shopping", "band": 1, "pos": "function",
+    "words": {
+      "en": {"lemma":"eight","forms":{}},
+      "de": {"lemma":"acht","forms":{}},
+      "tr": {"lemma":"sekiz","forms":{}},
+      "es": {"lemma":"ocho","forms":{}}
+    },
+    "example": {"en":"There are eight people in the room.","de":"Im Zimmer sind acht Personen.","es":"Hay ocho personas en la habitación.","tr":"Odada sekiz kişi var."},
+    "exampleForm": {"en":"eight","de":"acht","es":"ocho","tr":"sekiz"}
+  },
+  {
+    "id": "nine", "topic": "shopping", "band": 1, "pos": "function",
+    "words": {
+      "en": {"lemma":"nine","forms":{}},
+      "de": {"lemma":"neun","forms":{}},
+      "tr": {"lemma":"dokuz","forms":{}},
+      "es": {"lemma":"nueve","forms":{}}
+    },
+    "example": {"en":"The baby is nine months old.","de":"Das Baby ist neun Monate alt.","es":"El bebé tiene nueve meses.","tr":"Bebek dokuz aylık."},
+    "exampleForm": {"en":"nine","de":"neun","es":"nueve","tr":"dokuz"}
+  },
+  {
+    "id": "ten", "topic": "shopping", "band": 1, "pos": "function",
+    "words": {
+      "en": {"lemma":"ten","forms":{}},
+      "de": {"lemma":"zehn","forms":{}},
+      "tr": {"lemma":"on","forms":{"loc.sg":"on|da|"}},
+      "es": {"lemma":"diez","forms":{}}
+    },
+    "example": {"en":"The shop opens at ten.","de":"Das Geschäft öffnet um zehn.","es":"La tienda abre a las diez.","tr":"Dükkân saat onda açılıyor."},
+    "exampleForm": {"en":"ten","de":"zehn","es":"diez","tr":"onda"}
+  },
+  {
+    "id": "eleven", "topic": "shopping", "band": 1, "pos": "function",
+    "words": {
+      "en": {"lemma":"eleven","forms":{}},
+      "de": {"lemma":"elf","forms":{}},
+      "tr": {"lemma":"on bir","forms":{}},
+      "es": {"lemma":"once","forms":{}}
+    },
+    "example": {"en":"There are eleven children in the class.","de":"In der Klasse sind elf Kinder.","es":"Hay once niños en la clase.","tr":"Sınıfta on bir çocuk var."},
+    "exampleForm": {"en":"eleven","de":"elf","es":"once","tr":"on bir"}
+  },
+  {
+    "id": "twelve", "topic": "shopping", "band": 1, "pos": "function",
+    "words": {
+      "en": {"lemma":"twelve","forms":{}},
+      "de": {"lemma":"zwölf","forms":{}},
+      "tr": {"lemma":"on iki","forms":{}},
+      "es": {"lemma":"doce","forms":{}}
+    },
+    "example": {"en":"A year has twelve months.","de":"Ein Jahr hat zwölf Monate.","es":"Un año tiene doce meses.","tr":"Bir yılda on iki ay var."},
+    "exampleForm": {"en":"twelve","de":"zwölf","es":"doce","tr":"on iki"}
+  },
+  {
+    "id": "twenty", "topic": "shopping", "band": 1, "pos": "function",
+    "words": {
+      "en": {"lemma":"twenty","forms":{}},
+      "de": {"lemma":"zwanzig","forms":{}},
+      "tr": {"lemma":"yirmi","forms":{}},
+      "es": {"lemma":"veinte","forms":{}}
+    },
+    "example": {"en":"The ticket costs twenty euros.","de":"Die Fahrkarte kostet zwanzig Euro.","es":"El billete cuesta veinte euros.","tr":"Bilet yirmi avro."},
+    "exampleForm": {"en":"twenty","de":"zwanzig","es":"veinte","tr":"yirmi"}
+  },
+  {
+    "id": "hundred", "topic": "shopping", "band": 1, "pos": "function",
+    "hint": {"en":"the number","de":"die Zahl","es":"el número","tr":"sayı"},
+    "words": {
+      "en": {"lemma":"hundred","forms":{},"also":["one hundred"]},
+      "de": {"lemma":"hundert","forms":{},"also":["einhundert"]},
+      "tr": {"lemma":"yüz","forms":{}},
+      "es": {"lemma":"cien","forms":{},"also":["ciento"]}
+    },
+    "example": {"en":"This tree is a hundred years old.","de":"Dieser Baum ist hundert Jahre alt.","es":"Este árbol tiene cien años.","tr":"Bu ağaç yüz yaşında."},
+    "exampleForm": {"en":"hundred","de":"hundert","es":"cien","tr":"yüz"}
+  },
+  {
+    "id": "thousand", "topic": "shopping", "band": 1, "pos": "function",
+    "words": {
+      "en": {"lemma":"thousand","forms":{},"also":["one thousand"]},
+      "de": {"lemma":"tausend","forms":{},"also":["eintausend"]},
+      "tr": {"lemma":"bin","forms":{}},
+      "es": {"lemma":"mil","forms":{}}
+    },
+    "example": {"en":"The phone costs a thousand euros.","de":"Das Telefon kostet tausend Euro.","es":"El teléfono cuesta mil euros.","tr":"Telefon bin avro."},
+    "exampleForm": {"en":"thousand","de":"tausend","es":"mil","tr":"bin"}
+  },
+  {
+    "id": "money", "topic": "shopping", "band": 1, "pos": "noun",
+    "words": {
+      "en": {"lemma":"money","forms":{},"uncountable":true},
+      "de": {"lemma":"Geld","forms":{},"article":"das","gender":"n","uncountable":true},
+      "tr": {"lemma":"para","forms":{"pl":"para|lar|","loc.sg":"para|da|","abl.sg":"para|dan|","acc.sg":"para|yı|","dat.sg":"para|ya|","gen.sg":"para|nın|","poss.1sg":"para|m|","poss.2sg":"para|n|","poss.3sg":"para|sı|"}},
+      "es": {"lemma":"dinero","forms":{"pl":"dinero|s|"},"article":"el","gender":"m","also":["plata"]}
+    },
+    "example": {"en":"I don't have any money.","de":"Ich habe kein Geld.","es":"No tengo dinero.","tr":"Param yok."},
+    "exampleForm": {"en":"money","de":"Geld","es":"dinero","tr":"Param"}
+  },
+  {
+    "id": "price", "topic": "shopping", "band": 1, "pos": "noun",
+    "hint": {"en":"what it costs","de":"was es kostet","es":"lo que cuesta","tr":"ne kadar olduğu"},
+    "words": {
+      "en": {"lemma":"price","forms":{"pl":"price|s|"}},
+      "de": {"lemma":"Preis","forms":{"pl":"Preis|e|","dat.pl":"Preis|en|"},"article":"der","gender":"m"},
+      "tr": {"lemma":"fiyat","forms":{"pl":"fiyat|lar|","loc.sg":"fiyat|ta|","abl.sg":"fiyat|tan|","acc.sg":"fiyat|ı|","dat.sg":"fiyat|a|","gen.sg":"fiyat|ın|","poss.1sg":"fiyat|ım|","poss.2sg":"fiyat|ın|","poss.3sg":"fiyat|ı|"},"also":["ücret"]},
+      "es": {"lemma":"precio","forms":{"pl":"precio|s|"},"article":"el","gender":"m"}
+    },
+    "example": {"en":"The price is too high.","de":"Der Preis ist zu hoch.","es":"El precio es demasiado alto.","tr":"Fiyat çok yüksek."},
+    "exampleForm": {"en":"price","de":"Preis","es":"precio","tr":"Fiyat"}
+  },
+  {
+    "id": "shop.place", "topic": "shopping", "band": 1, "pos": "noun",
+    "hint": {"en":"you buy things there","de":"dort kauft man ein","es":"allí se compra","tr":"alışveriş yapılan yer"},
+    "words": {
+      "en": {"lemma":"shop","forms":{"pl":"shop|s|"},"also":["store"]},
+      "de": {"lemma":"Geschäft","forms":{"pl":"Geschäft|e|","dat.pl":"Geschäft|en|"},"article":"das","gender":"n","also":["Laden"]},
+      "tr": {"lemma":"dükkân","forms":{"pl":"dükkân|lar|","loc.sg":"dükkân|da|","abl.sg":"dükkân|dan|","acc.sg":"dükkân|ı|","dat.sg":"dükkân|a|","gen.sg":"dükkân|ın|","poss.1sg":"dükkân|ım|","poss.2sg":"dükkân|ın|","poss.3sg":"dükkân|ı|"},"also":["mağaza"],"variants":["dükkan"]},
+      "es": {"lemma":"tienda","forms":{"pl":"tienda|s|"},"article":"la","gender":"f"}
+    },
+    "example": {"en":"This shop is closed on Sunday.","de":"Dieses Geschäft ist am Sonntag geschlossen.","es":"Esta tienda está cerrada los domingos.","tr":"Bu dükkân pazar günü kapalı."},
+    "exampleForm": {"en":"shop","de":"Geschäft","es":"tienda","tr":"dükkân"}
+  },
+  {
+    "id": "supermarket", "topic": "shopping", "band": 1, "pos": "noun",
+    "words": {
+      "en": {"lemma":"supermarket","forms":{"pl":"supermarket|s|"}},
+      "de": {"lemma":"Supermarkt","forms":{"pl":"Superm|ä|rkt|e|","dat.pl":"Superm|ä|rkt|en|"},"article":"der","gender":"m"},
+      "tr": {"lemma":"süpermarket","forms":{"pl":"süpermarket|ler|","loc.sg":"süpermarket|te|","abl.sg":"süpermarket|ten|","acc.sg":"süpermarket|i|","dat.sg":"süpermarket|e|","gen.sg":"süpermarket|in|","poss.1sg":"süpermarket|im|","poss.2sg":"süpermarket|in|","poss.3sg":"süpermarket|i|"},"also":["market"]},
+      "es": {"lemma":"supermercado","forms":{"pl":"supermercado|s|"},"article":"el","gender":"m"}
+    },
+    "example": {"en":"The supermarket is next to the station.","de":"Der Supermarkt ist neben dem Bahnhof.","es":"El supermercado está al lado de la estación.","tr":"Süpermarket istasyonun yanında."},
+    "exampleForm": {"en":"supermarket","de":"Supermarkt","es":"supermercado","tr":"Süpermarket"}
+  },
+  {
+    "id": "buy", "topic": "shopping", "band": 1, "pos": "verb",
+    "words": {
+      "en": {"lemma":"buy","forms":{"pres.she":"buy|s|","ing":"buy|ing|","past":"bought","part":"bought"}},
+      "de": {"lemma":"kaufen","forms":{"pres.ich":"kauf|e|","pres.du":"kauf|st|","pres.er":"kauf|t|","pres.wir":"kauf|en|","pres.ihr":"kauf|t|","pres.sie":"kauf|en|","part":"|ge|kauf|t|"},"near":["einkaufen"],"aux":"haben"},
+      "tr": {"lemma":"satın almak","forms":{"yor.1sg":"satın al|ıyorum|","yor.2sg":"satın al|ıyorsun|","yor.3sg":"satın al|ıyor|","yor.1pl":"satın al|ıyoruz|","yor.2pl":"satın al|ıyorsunuz|","yor.3pl":"satın al|ıyorlar|","neg.yor.3sg":"satın al|mıyor|","past.1sg":"satın al|dım|","past.2sg":"satın al|dın|","past.3sg":"satın al|dı|","past.1pl":"satın al|dık|","past.2pl":"satın al|dınız|","past.3pl":"satın al|dılar|","inf":"satın al|mak|"},"also":["almak"]},
+      "es": {"lemma":"comprar","forms":{"pres.yo":"compr|o|","pres.tu":"compr|as|","pres.el":"compr|a|","pres.nosotros":"compr|amos|","pres.vosotros":"compr|áis|","pres.ellos":"compr|an|","indef.yo":"compr|é|","indef.tu":"compr|aste|","indef.el":"compr|ó|","indef.nosotros":"compr|amos|","indef.vosotros":"compr|asteis|","indef.ellos":"compr|aron|","part":"compr|ado|","ger":"compr|ando|"}}
+    },
+    "example": {"en":"I want to buy a new car.","de":"Ich will ein neues Auto kaufen.","es":"Quiero comprar un coche nuevo.","tr":"Yeni bir araba satın almak istiyorum."},
+    "exampleForm": {"en":"buy","de":"kaufen","es":"comprar","tr":"satın almak"}
+  },
+  {
+    "id": "sell", "topic": "shopping", "band": 1, "pos": "verb",
+    "words": {
+      "en": {"lemma":"sell","forms":{"pres.she":"sell|s|","ing":"sell|ing|","past":"s|o|l|d|","part":"s|o|l|d|"}},
+      "de": {"lemma":"verkaufen","forms":{"pres.ich":"verkauf|e|","pres.du":"verkauf|st|","pres.er":"verkauf|t|","pres.wir":"verkauf|en|","pres.ihr":"verkauf|t|","pres.sie":"verkauf|en|","part":"verkauf|t|"},"aux":"haben"},
+      "tr": {"lemma":"satmak","forms":{"yor.1sg":"sat|ıyorum|","yor.2sg":"sat|ıyorsun|","yor.3sg":"sat|ıyor|","yor.1pl":"sat|ıyoruz|","yor.2pl":"sat|ıyorsunuz|","yor.3pl":"sat|ıyorlar|","neg.yor.3sg":"sat|mıyor|","past.1sg":"sat|tım|","past.2sg":"sat|tın|","past.3sg":"sat|tı|","past.1pl":"sat|tık|","past.2pl":"sat|tınız|","past.3pl":"sat|tılar|","inf":"sat|mak|"}},
+      "es": {"lemma":"vender","forms":{"pres.yo":"vend|o|","pres.tu":"vend|es|","pres.el":"vend|e|","pres.nosotros":"vend|emos|","pres.vosotros":"vend|éis|","pres.ellos":"vend|en|","indef.yo":"vend|í|","indef.tu":"vend|iste|","indef.el":"vend|ió|","indef.nosotros":"vend|imos|","indef.vosotros":"vend|isteis|","indef.ellos":"vend|ieron|","part":"vend|ido|","ger":"vend|iendo|"}}
+    },
+    "example": {"en":"They are selling their house.","de":"Sie verkaufen ihr Haus.","es":"Venden su casa.","tr":"Evlerini satıyorlar."},
+    "exampleForm": {"en":"selling","de":"verkaufen","es":"Venden","tr":"satıyorlar"}
+  },
+  {
+    "id": "pay", "topic": "shopping", "band": 1, "pos": "verb",
+    "words": {
+      "en": {"lemma":"pay","forms":{"pres.she":"pay|s|","ing":"pay|ing|","past":"pa|id|","part":"pa|id|"}},
+      "de": {"lemma":"bezahlen","forms":{"pres.ich":"bezahl|e|","pres.du":"bezahl|st|","pres.er":"bezahl|t|","pres.wir":"bezahl|en|","pres.ihr":"bezahl|t|","pres.sie":"bezahl|en|","part":"bezahl|t|"},"also":["zahlen"],"aux":"haben"},
+      "tr": {"lemma":"ödemek","forms":{"yor.1sg":"öd|üyorum|","yor.2sg":"öd|üyorsun|","yor.3sg":"öd|üyor|","yor.1pl":"öd|üyoruz|","yor.2pl":"öd|üyorsunuz|","yor.3pl":"öd|üyorlar|","neg.yor.3sg":"öde|miyor|","past.1sg":"öde|dim|","past.2sg":"öde|din|","past.3sg":"öde|di|","past.1pl":"öde|dik|","past.2pl":"öde|diniz|","past.3pl":"öde|diler|","inf":"öde|mek|"}},
+      "es": {"lemma":"pagar","forms":{"pres.yo":"pag|o|","pres.tu":"pag|as|","pres.el":"pag|a|","pres.nosotros":"pag|amos|","pres.vosotros":"pag|áis|","pres.ellos":"pag|an|","indef.yo":"pag|ué|","indef.tu":"pag|aste|","indef.el":"pag|ó|","indef.nosotros":"pag|amos|","indef.vosotros":"pag|asteis|","indef.ellos":"pag|aron|","part":"pag|ado|","ger":"pag|ando|"}}
+    },
+    "example": {"en":"I want to pay, please.","de":"Ich möchte bitte bezahlen.","es":"Quiero pagar, por favor.","tr":"Ödemek istiyorum, lütfen."},
+    "exampleForm": {"en":"pay","de":"bezahlen","es":"pagar","tr":"Ödemek"}
+  },
+  {
+    "id": "how-much-is-it", "topic": "shopping", "band": 1, "pos": "phrase",
+    "hint": {"en":"the price","de":"der Preis","es":"el precio","tr":"fiyat"},
+    "words": {
+      "en": {"lemma":"how much is it?","forms":{},"also":["how much does it cost?"]},
+      "de": {"lemma":"was kostet das?","forms":{},"also":["wie viel kostet das?"]},
+      "tr": {"lemma":"bu ne kadar?","forms":{},"also":["ne kadar?","kaç para?"]},
+      "es": {"lemma":"¿cuánto cuesta?","forms":{},"also":["¿cuánto es?","¿cuánto vale?"]}
+    },
+    "example": {"en":"This bag is beautiful, how much is it?","de":"Diese Tasche ist schön, was kostet das?","es":"Este bolso es bonito, ¿cuánto cuesta?","tr":"Bu çanta güzel, bu ne kadar?"},
+    "exampleForm": {"en":"how much is it?","de":"was kostet das?","es":"¿cuánto cuesta?","tr":"bu ne kadar?"}
+  },
+  {
+    "id": "expensive", "topic": "shopping", "band": 1, "pos": "adj",
+    "words": {
+      "en": {"lemma":"expensive","forms":{}},
+      "de": {"lemma":"teuer","forms":{}},
+      "tr": {"lemma":"pahalı","forms":{}},
+      "es": {"lemma":"caro","forms":{"f":"car|a|","pl":"car|os|","f.pl":"car|as|"}}
+    },
+    "example": {"en":"This hotel is very expensive.","de":"Dieses Hotel ist sehr teuer.","es":"Este hotel es muy caro.","tr":"Bu otel çok pahalı."},
+    "exampleForm": {"en":"expensive","de":"teuer","es":"caro","tr":"pahalı"}
+  },
+  {
+    "id": "cheap", "topic": "shopping", "band": 1, "pos": "adj",
+    "words": {
+      "en": {"lemma":"cheap","forms":{}},
+      "de": {"lemma":"billig","forms":{},"also":["günstig","preiswert"]},
+      "tr": {"lemma":"ucuz","forms":{}},
+      "es": {"lemma":"barato","forms":{"f":"barat|a|","pl":"barat|os|","f.pl":"barat|as|"}}
+    },
+    "example": {"en":"Vegetables are cheap here.","de":"Gemüse ist hier billig.","es":"Aquí la verdura es barata.","tr":"Burada sebze ucuz."},
+    "exampleForm": {"en":"cheap","de":"billig","es":"barata","tr":"ucuz"}
+  },
+  {
+    "id": "bag", "topic": "shopping", "band": 1, "pos": "noun",
+    "hint": {"en":"you carry it with you","de":"man trägt sie bei sich","es":"se lleva en la mano","tr":"elde taşınır"},
+    "words": {
+      "en": {"lemma":"bag","forms":{"pl":"bag|s|"},"also":["handbag"]},
+      "de": {"lemma":"Tasche","forms":{"pl":"Tasche|n|","dat.pl":"Tasche|n|"},"article":"die","gender":"f"},
+      "tr": {"lemma":"çanta","forms":{"pl":"çanta|lar|","loc.sg":"çanta|da|","abl.sg":"çanta|dan|","acc.sg":"çanta|yı|","dat.sg":"çanta|ya|","gen.sg":"çanta|nın|","poss.1sg":"çanta|m|","poss.2sg":"çanta|n|","poss.3sg":"çanta|sı|"}},
+      "es": {"lemma":"bolso","forms":{"pl":"bolso|s|"},"article":"el","gender":"m","also":["bolsa"],"near":["mochila"]}
+    },
+    "example": {"en":"My bag is very heavy.","de":"Meine Tasche ist sehr schwer.","es":"Mi bolso es muy pesado.","tr":"Çantam çok ağır."},
+    "exampleForm": {"en":"bag","de":"Tasche","es":"bolso","tr":"Çantam"}
+  },
+  {
+    "id": "clothes", "topic": "shopping", "band": 1, "pos": "noun",
+    "words": {
+      "en": {"lemma":"clothes","forms":{"pl":"clothes"},"also":["clothing"]},
+      "de": {"lemma":"Kleidung","forms":{},"article":"die","gender":"f","also":["Kleider","Klamotten"],"uncountable":true},
+      "tr": {"lemma":"giysi","forms":{"pl":"giysi|ler|","loc.sg":"giysi|de|","abl.sg":"giysi|den|","acc.sg":"giysi|yi|","dat.sg":"giysi|ye|","gen.sg":"giysi|nin|","poss.1sg":"giysi|m|","poss.2sg":"giysi|n|","poss.3sg":"giysi|si|"},"also":["kıyafet","elbise"]},
+      "es": {"lemma":"ropa","forms":{},"article":"la","gender":"f","uncountable":true}
+    },
+    "example": {"en":"These clothes are very expensive.","de":"Diese Kleidung ist sehr teuer.","es":"Esta ropa es muy cara.","tr":"Bu giysiler çok pahalı."},
+    "exampleForm": {"en":"clothes","de":"Kleidung","es":"ropa","tr":"giysiler"}
+  },
+  {
+    "id": "shoe", "topic": "shopping", "band": 1, "pos": "noun",
+    "words": {
+      "en": {"lemma":"shoe","forms":{"pl":"shoe|s|"}},
+      "de": {"lemma":"Schuh","forms":{"pl":"Schuh|e|","dat.pl":"Schuh|en|"},"article":"der","gender":"m"},
+      "tr": {"lemma":"ayakkabı","forms":{"pl":"ayakkabı|lar|","loc.sg":"ayakkabı|da|","abl.sg":"ayakkabı|dan|","acc.sg":"ayakkabı|yı|","dat.sg":"ayakkabı|ya|","gen.sg":"ayakkabı|nın|","poss.1sg":"ayakkabı|m|","poss.2sg":"ayakkabı|n|","poss.3sg":"ayakkabı|sı|"}},
+      "es": {"lemma":"zapato","forms":{"pl":"zapato|s|"},"article":"el","gender":"m"}
+    },
+    "example": {"en":"These shoes are too small.","de":"Diese Schuhe sind zu klein.","es":"Estos zapatos son demasiado pequeños.","tr":"Bu ayakkabılar çok küçük."},
+    "exampleForm": {"en":"shoes","de":"Schuhe","es":"zapatos","tr":"ayakkabılar"}
+  },
+  {
+    "id": "shirt", "topic": "shopping", "band": 1, "pos": "noun",
+    "words": {
+      "en": {"lemma":"shirt","forms":{"pl":"shirt|s|"}},
+      "de": {"lemma":"Hemd","forms":{"pl":"Hemd|en|","dat.pl":"Hemd|en|"},"article":"das","gender":"n"},
+      "tr": {"lemma":"gömlek","forms":{"pl":"gömlek|ler|","loc.sg":"gömlek|te|","abl.sg":"gömlek|ten|","acc.sg":"gömleğ|i|","dat.sg":"gömleğ|e|","gen.sg":"gömleğ|in|","poss.1sg":"gömleğ|im|","poss.2sg":"gömleğ|in|","poss.3sg":"gömleğ|i|"},"near":["tişört"]},
+      "es": {"lemma":"camisa","forms":{"pl":"camisa|s|"},"article":"la","gender":"f","near":["camiseta"]}
+    },
+    "example": {"en":"My white shirt is dirty.","de":"Mein weißes Hemd ist schmutzig.","es":"Mi camisa blanca está sucia.","tr":"Beyaz gömleğim kirli."},
+    "exampleForm": {"en":"shirt","de":"Hemd","es":"camisa","tr":"gömleğim"}
+  },
+  {
+    "id": "trousers", "topic": "shopping", "band": 1, "pos": "noun",
+    "words": {
+      "en": {"lemma":"trousers","forms":{"pl":"trousers"},"also":["pants"]},
+      "de": {"lemma":"Hose","forms":{"pl":"Hose|n|","dat.pl":"Hose|n|"},"article":"die","gender":"f"},
+      "tr": {"lemma":"pantolon","forms":{"pl":"pantolon|lar|","loc.sg":"pantolon|da|","abl.sg":"pantolon|dan|","acc.sg":"pantolon|u|","dat.sg":"pantolon|a|","gen.sg":"pantolon|un|","poss.1sg":"pantolon|um|","poss.2sg":"pantolon|un|","poss.3sg":"pantolon|u|"}},
+      "es": {"lemma":"pantalones","forms":{"pl":"pantalones"},"article":"los","gender":"m","also":["pantalón"]}
+    },
+    "example": {"en":"My new trousers are blue.","de":"Meine neue Hose ist blau.","es":"Mis pantalones nuevos son azules.","tr":"Yeni pantolonum mavi."},
+    "exampleForm": {"en":"trousers","de":"Hose","es":"pantalones","tr":"pantolonum"}
+  },
+  {
+    "id": "dress", "topic": "shopping", "band": 1, "pos": "noun",
+    "hint": {"en":"for a woman or a girl","de":"für eine Frau oder ein Mädchen","es":"de mujer","tr":"kadın için"},
+    "words": {
+      "en": {"lemma":"dress","forms":{"pl":"dress|es|"}},
+      "de": {"lemma":"Kleid","forms":{"pl":"Kleid|er|","dat.pl":"Kleid|ern|"},"article":"das","gender":"n"},
+      "tr": {"lemma":"elbise","forms":{"pl":"elbise|ler|","loc.sg":"elbise|de|","abl.sg":"elbise|den|","acc.sg":"elbise|yi|","dat.sg":"elbise|ye|","gen.sg":"elbise|nin|","poss.1sg":"elbise|m|","poss.2sg":"elbise|n|","poss.3sg":"elbise|si|"},"near":["giysi"]},
+      "es": {"lemma":"vestido","forms":{"pl":"vestido|s|"},"article":"el","gender":"m","near":["ropa"]}
+    },
+    "example": {"en":"This red dress is very beautiful.","de":"Dieses rote Kleid ist sehr schön.","es":"Este vestido rojo es muy bonito.","tr":"Bu kırmızı elbise çok güzel."},
+    "exampleForm": {"en":"dress","de":"Kleid","es":"vestido","tr":"elbise"}
+  },
+  {
+    "id": "i-need", "topic": "shopping", "band": 1, "pos": "phrase",
+    "words": {
+      "en": {"lemma":"I need","forms":{}},
+      "de": {"lemma":"ich brauche","forms":{}},
+      "tr": {"lemma":"ihtiyacım var","forms":{},"also":["bana lazım"]},
+      "es": {"lemma":"necesito","forms":{},"also":["me hace falta"]}
+    },
+    "example": {"en":"I need a new phone.","de":"Ich brauche ein neues Telefon.","es":"Necesito un teléfono nuevo.","tr":"Yeni bir telefona ihtiyacım var."},
+    "exampleForm": {"en":"I need","de":"Ich brauche","es":"Necesito","tr":"ihtiyacım var"}
+  },
+  {
+    "id": "give", "topic": "shopping", "band": 1, "pos": "verb",
+    "words": {
+      "en": {"lemma":"give","forms":{"pres.she":"give|s|","ing":"giv|ing|","past":"g|a|ve","part":"give|n|"}},
+      "de": {"lemma":"geben","forms":{"pres.ich":"geb|e|","pres.du":"g|i|b|st|","pres.er":"g|i|b|t|","pres.wir":"geb|en|","pres.ihr":"geb|t|","pres.sie":"geb|en|","part":"|ge|geb|en|"},"near":["schenken"],"aux":"haben"},
+      "tr": {"lemma":"vermek","forms":{"yor.1sg":"ver|iyorum|","yor.2sg":"ver|iyorsun|","yor.3sg":"ver|iyor|","yor.1pl":"ver|iyoruz|","yor.2pl":"ver|iyorsunuz|","yor.3pl":"ver|iyorlar|","neg.yor.3sg":"ver|miyor|","past.1sg":"ver|dim|","past.2sg":"ver|din|","past.3sg":"ver|di|","past.1pl":"ver|dik|","past.2pl":"ver|diniz|","past.3pl":"ver|diler|","inf":"ver|mek|"}},
+      "es": {"lemma":"dar","forms":{"pres.yo":"d|oy|","pres.tu":"d|as|","pres.el":"d|a|","pres.nosotros":"d|amos|","pres.vosotros":"d|ais|","pres.ellos":"d|an|","indef.yo":"d|i|","indef.tu":"d|iste|","indef.el":"d|io|","indef.nosotros":"d|imos|","indef.vosotros":"d|isteis|","indef.ellos":"d|ieron|","part":"d|ado|","ger":"d|ando|"},"near":["regalar"]}
+    },
+    "example": {"en":"She is giving her brother a book.","de":"Sie gibt ihrem Bruder ein Buch.","es":"Le da un libro a su hermano.","tr":"Erkek kardeşine bir kitap veriyor."},
+    "exampleForm": {"en":"giving","de":"gibt","es":"da","tr":"veriyor"}
+  },
+  {
+    "id": "take", "topic": "shopping", "band": 1, "pos": "verb",
+    "hint": {"en":"with your hand","de":"mit der Hand","es":"con la mano","tr":"elle"},
+    "words": {
+      "en": {"lemma":"take","forms":{"pres.she":"take|s|","ing":"tak|ing|","past":"took","part":"take|n|"}},
+      "de": {"lemma":"nehmen","forms":{"pres.ich":"nehm|e|","pres.du":"n|i|m|mst|","pres.er":"n|i|m|mt|","pres.wir":"nehm|en|","pres.ihr":"nehm|t|","pres.sie":"nehm|en|","part":"|ge|n|o|m|men|"},"aux":"haben"},
+      "tr": {"lemma":"almak","forms":{"yor.1sg":"al|ıyorum|","yor.2sg":"al|ıyorsun|","yor.3sg":"al|ıyor|","yor.1pl":"al|ıyoruz|","yor.2pl":"al|ıyorsunuz|","yor.3pl":"al|ıyorlar|","neg.yor.3sg":"al|mıyor|","past.1sg":"al|dım|","past.2sg":"al|dın|","past.3sg":"al|dı|","past.1pl":"al|dık|","past.2pl":"al|dınız|","past.3pl":"al|dılar|","inf":"al|mak|"}},
+      "es": {"lemma":"coger","forms":{"pres.yo":"co|jo|","pres.tu":"cog|es|","pres.el":"cog|e|","pres.nosotros":"cog|emos|","pres.vosotros":"cog|éis|","pres.ellos":"cog|en|","indef.yo":"cog|í|","indef.tu":"cog|iste|","indef.el":"cog|ió|","indef.nosotros":"cog|imos|","indef.vosotros":"cog|isteis|","indef.ellos":"cog|ieron|","part":"cog|ido|","ger":"cog|iendo|"},"also":["tomar"]}
+    },
+    "example": {"en":"I'm taking the red bag.","de":"Ich nehme die rote Tasche.","es":"Cojo el bolso rojo.","tr":"Kırmızı çantayı alıyorum."},
+    "exampleForm": {"en":"taking","de":"nehme","es":"Cojo","tr":"alıyorum"}
+  },
+  {
+    "id": "open.adj", "topic": "shopping", "band": 1, "pos": "adj",
+    "hint": {"en":"a shop, not closed","de":"ein Geschäft, nicht zu","es":"una tienda, no cerrada","tr":"dükkân, kapalı değil"},
+    "words": {
+      "en": {"lemma":"open","forms":{}},
+      "de": {"lemma":"offen","forms":{},"also":["geöffnet","auf"]},
+      "tr": {"lemma":"açık","forms":{}},
+      "es": {"lemma":"abierto","forms":{"f":"abiert|a|","pl":"abiert|os|","f.pl":"abiert|as|"}}
+    },
+    "example": {"en":"The bank is open today.","de":"Die Bank ist heute offen.","es":"El banco está abierto hoy.","tr":"Banka bugün açık."},
+    "exampleForm": {"en":"open","de":"offen","es":"abierto","tr":"açık"}
+  },
+  {
+    "id": "closed", "topic": "shopping", "band": 1, "pos": "adj",
+    "words": {
+      "en": {"lemma":"closed","forms":{},"also":["shut"]},
+      "de": {"lemma":"geschlossen","forms":{},"also":["zu"]},
+      "tr": {"lemma":"kapalı","forms":{}},
+      "es": {"lemma":"cerrado","forms":{"f":"cerrad|a|","pl":"cerrad|os|","f.pl":"cerrad|as|"}}
+    },
+    "example": {"en":"The shop is closed today.","de":"Das Geschäft ist heute geschlossen.","es":"La tienda está cerrada hoy.","tr":"Dükkân bugün kapalı."},
+    "exampleForm": {"en":"closed","de":"geschlossen","es":"cerrada","tr":"kapalı"}
+  },
+  {
+    "id": "look-for", "topic": "shopping", "band": 1, "pos": "verb",
+    "hint": {"en":"something you lost","de":"etwas, das du verloren hast","es":"algo que has perdido","tr":"kaybettiğin bir şeyi"},
+    "words": {
+      "en": {"lemma":"look for","forms":{"pres.she":"look|s| for","ing":"look|ing| for","past":"look|ed| for","part":"look|ed| for"},"near":["find"]},
+      "de": {"lemma":"suchen","forms":{"pres.ich":"such|e|","pres.du":"such|st|","pres.er":"such|t|","pres.wir":"such|en|","pres.ihr":"such|t|","pres.sie":"such|en|","part":"|ge|such|t|"},"near":["finden"],"aux":"haben"},
+      "tr": {"lemma":"aramak","forms":{"yor.1sg":"ar|ıyorum|","yor.2sg":"ar|ıyorsun|","yor.3sg":"ar|ıyor|","yor.1pl":"ar|ıyoruz|","yor.2pl":"ar|ıyorsunuz|","yor.3pl":"ar|ıyorlar|","neg.yor.3sg":"ara|mıyor|","past.1sg":"ara|dım|","past.2sg":"ara|dın|","past.3sg":"ara|dı|","past.1pl":"ara|dık|","past.2pl":"ara|dınız|","past.3pl":"ara|dılar|","inf":"ara|mak|"},"near":["bulmak"]},
+      "es": {"lemma":"buscar","forms":{"pres.yo":"busc|o|","pres.tu":"busc|as|","pres.el":"busc|a|","pres.nosotros":"busc|amos|","pres.vosotros":"busc|áis|","pres.ellos":"busc|an|","indef.yo":"bus|qué|","indef.tu":"busc|aste|","indef.el":"busc|ó|","indef.nosotros":"busc|amos|","indef.vosotros":"busc|asteis|","indef.ellos":"busc|aron|","part":"busc|ado|","ger":"busc|ando|"},"near":["encontrar"]}
+    },
+    "example": {"en":"I'm looking for my glasses.","de":"Ich suche meine Brille.","es":"Busco mis gafas.","tr":"Gözlüğümü arıyorum."},
+    "exampleForm": {"en":"looking for","de":"suche","es":"Busco","tr":"arıyorum"}
+  },
+  {
+    "id": "find", "topic": "shopping", "band": 1, "pos": "verb",
+    "words": {
+      "en": {"lemma":"find","forms":{"pres.she":"find|s|","ing":"find|ing|","past":"f|ou|nd","part":"f|ou|nd"}},
+      "de": {"lemma":"finden","forms":{"pres.ich":"find|e|","pres.du":"find|est|","pres.er":"find|et|","pres.wir":"find|en|","pres.ihr":"find|et|","pres.sie":"find|en|","part":"|ge|f|u|nd|en|"},"near":["suchen"],"aux":"haben"},
+      "tr": {"lemma":"bulmak","forms":{"yor.1sg":"bul|uyorum|","yor.2sg":"bul|uyorsun|","yor.3sg":"bul|uyor|","yor.1pl":"bul|uyoruz|","yor.2pl":"bul|uyorsunuz|","yor.3pl":"bul|uyorlar|","neg.yor.3sg":"bul|muyor|","past.1sg":"bul|dum|","past.2sg":"bul|dun|","past.3sg":"bul|du|","past.1pl":"bul|duk|","past.2pl":"bul|dunuz|","past.3pl":"bul|dular|","inf":"bul|mak|"},"near":["aramak"]},
+      "es": {"lemma":"encontrar","forms":{"pres.yo":"enc|ue|ntr|o|","pres.tu":"enc|ue|ntr|as|","pres.el":"enc|ue|ntr|a|","pres.nosotros":"encontr|amos|","pres.vosotros":"encontr|áis|","pres.ellos":"enc|ue|ntr|an|","indef.yo":"encontr|é|","indef.tu":"encontr|aste|","indef.el":"encontr|ó|","indef.nosotros":"encontr|amos|","indef.vosotros":"encontr|asteis|","indef.ellos":"encontr|aron|","part":"encontr|ado|","ger":"encontr|ando|"},"also":["hallar"],"near":["buscar"]}
+    },
+    "example": {"en":"I want to find my keys.","de":"Ich will meine Schlüssel finden.","es":"Quiero encontrar mis llaves.","tr":"Anahtarlarımı bulmak istiyorum."},
+    "exampleForm": {"en":"find","de":"finden","es":"encontrar","tr":"bulmak"}
+  },
+  {
+    "id": "shop.groceries", "topic": "shopping", "band": 1, "pos": "verb",
+    "hint": {"en":"for food","de":"Lebensmittel","es":"de comida","tr":"yiyecek için"},
+    "words": {
+      "en": {"lemma":"go shopping","forms":{"pres.she":"go|es| shopping","ing":"go|ing| shopping","past":"went shopping","part":"go|ne| shopping"},"also":["do the shopping"]},
+      "de": {"lemma":"einkaufen","forms":{"pres.ich":"kauf|e| |ein|","pres.du":"kauf|st| |ein|","pres.er":"kauf|t| |ein|","pres.wir":"kauf|en| |ein|","pres.ihr":"kauf|t| |ein|","pres.sie":"kauf|en| |ein|","part":"ein|ge|kauf|t|"},"aux":"haben","sep":"ein"},
+      "tr": {"lemma":"alışveriş yapmak","forms":{"yor.1sg":"alışveriş yap|ıyorum|","yor.2sg":"alışveriş yap|ıyorsun|","yor.3sg":"alışveriş yap|ıyor|","yor.1pl":"alışveriş yap|ıyoruz|","yor.2pl":"alışveriş yap|ıyorsunuz|","yor.3pl":"alışveriş yap|ıyorlar|","neg.yor.3sg":"alışveriş yap|mıyor|","past.1sg":"alışveriş yap|tım|","past.2sg":"alışveriş yap|tın|","past.3sg":"alışveriş yap|tı|","past.1pl":"alışveriş yap|tık|","past.2pl":"alışveriş yap|tınız|","past.3pl":"alışveriş yap|tılar|","inf":"alışveriş yap|mak|"},"also":["alışverişe çıkmak"]},
+      "es": {"lemma":"hacer la compra","forms":{"pres.yo":"ha|go| la compra","pres.tu":"hac|es| la compra","pres.el":"hac|e| la compra","pres.nosotros":"hac|emos| la compra","pres.vosotros":"hac|éis| la compra","pres.ellos":"hac|en| la compra","indef.yo":"h|i|c|e| la compra","indef.tu":"h|i|c|iste| la compra","indef.el":"hizo la compra","indef.nosotros":"h|i|c|imos| la compra","indef.vosotros":"h|i|c|isteis| la compra","indef.ellos":"h|i|c|ieron| la compra","part":"h|e|c|ho| la compra","ger":"hac|iendo| la compra"},"also":["ir de compras"],"near":["comprar"]}
+    },
+    "example": {"en":"We go shopping on Saturday.","de":"Am Samstag gehen wir einkaufen.","es":"El sábado hacemos la compra.","tr":"Cumartesi günü alışveriş yapıyoruz."},
+    "exampleForm": {"en":"go shopping","de":"einkaufen","es":"hacemos la compra","tr":"alışveriş yapıyoruz"}
+  }
+]

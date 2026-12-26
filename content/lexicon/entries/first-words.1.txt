@@ -1,0 +1,351 @@
+[hello]
+ex: *Hello*, is Ana at home? | *Hallo*, ist Ana zu Hause? | *Hola*, ¿está Ana en casa? | *Merhaba*, Ana evde mi?
+en: also hi
+de: near guten Tag
+es: near buenos días
+tr: also selam
+
+[good-morning]
+ex: *Good morning*, did you sleep well? | *Guten Morgen*, hast du gut geschlafen? | *Buenos días*, ¿has dormido bien? | *Günaydın*, iyi uyudun mu?
+de: also Morgen; near guten Tag
+es: near buenas tardes
+tr: near iyi günler
+
+[good-afternoon]
+ex: *Good afternoon*, one coffee, please. | *Guten Tag*, einen Kaffee, bitte. | *Buenas tardes*, un café, por favor. | *İyi günler*, bir kahve lütfen.
+en: near good morning, hello
+de: near guten Morgen, hallo
+es: near buenos días, hola
+tr: also tünaydın; near merhaba
+
+[good-evening]
+ex: *Good evening*, do you have a table? | *Guten Abend*, haben Sie einen Tisch? | *Buenas noches*, ¿tienen una mesa? | *İyi akşamlar*, bir masanız var mı?
+en: near good night
+de: near gute Nacht
+es: also buenas tardes
+tr: near iyi geceler
+
+[good-night]
+ex: *Good night*, see you tomorrow. | *Gute Nacht*, bis morgen. | *Buenas noches*, hasta mañana. | *İyi geceler*, yarın görüşürüz.
+en: near good evening
+de: near guten Abend, schlaf gut
+tr: near iyi akşamlar
+
+[goodbye]
+ex: *Goodbye*, Ana, and thank you. | *Auf Wiedersehen*, Ana, und danke. | *Adiós*, Ana, y gracias. | *Hoşça kal* Ana, teşekkürler.
+en: also bye; near see you later
+de: also tschüss; near bis später
+es: also chao; near hasta luego
+tr: also hoşça kalın, güle güle; near görüşürüz; var hoşçakal
+
+[see-you-later]
+ex: I'm going home, *see you later*. | Ich gehe nach Hause, *bis später*. | Me voy a casa, *hasta luego*. | Eve gidiyorum, *görüşürüz*.
+en: also see you; near goodbye, see you soon
+de: also bis nachher, bis dann; near bis bald, tschüss
+es: near hasta pronto, adiós
+tr: also sonra görüşürüz; near hoşça kal
+
+[please]
+ex: A glass of water, *please*. | Ein Glas Wasser, *bitte*. | Un vaso de agua, *por favor*. | Bir bardak su, *lütfen*.
+
+[thank-you]
+ex: *Thank you*, the food is very good. | *Danke*, das Essen ist sehr gut. | *Gracias*, la comida está muy buena. | *Teşekkür ederim*, yemek çok güzel.
+en: also thanks, thank you very much
+de: also danke schön, vielen Dank
+es: also muchas gracias
+tr: also teşekkürler, teşekkür ederiz, sağ ol, sağ olun
+
+[you-are-welcome]
+ex: *You're welcome*, no problem. | *Gern geschehen*, kein Problem. | *De nada*, no hay problema. | *Rica ederim*, sorun değil.
+en: also not at all; var you are welcome
+de: also bitte, bitte schön, gerne, gerne geschehen
+es: also no hay de qué
+tr: also bir şey değil
+
+[sorry]
+ex: *I'm sorry*, I'm late. | *Es tut mir leid*, ich bin zu spät. | *Lo siento*, llego tarde. | *Özür dilerim*, geç kaldım.
+en: also sorry; near excuse me; var I am sorry
+de: also tut mir leid; near Entschuldigung
+es: near perdón
+tr: also kusura bakma; near affedersiniz, üzgünüm
+
+[excuse-me]
+ex: *Excuse me*, where is the station? | *Entschuldigung*, wo ist der Bahnhof? | *Perdón*, ¿dónde está la estación? | *Affedersiniz*, istasyon nerede?
+en: near sorry
+de: also entschuldigen Sie, entschuldige; near es tut mir leid
+es: also perdone, disculpe, perdona, disculpa; near lo siento
+tr: also pardon; near özür dilerim; var afedersiniz
+
+[yes]
+ex: *Yes*, I speak German. | *Ja*, ich spreche Deutsch. | *Sí*, hablo alemán. | *Evet*, Almanca konuşuyorum.
+
+[no]
+ex: *No*, she is my sister. | *Nein*, sie ist meine Schwester. | *No*, es mi hermana. | *Hayır*, o benim kız kardeşim.
+en: near not
+de: near nicht, kein
+tr: near değil, yok
+
+[okay]
+ex: *Okay*, we are going tomorrow. | *Okay*, wir gehen morgen. | *Vale*, vamos mañana. | *Tamam*, yarın gidiyoruz.
+en: also all right; var ok
+de: also in Ordnung; var ok
+es: also de acuerdo, okay; near bien
+tr: also peki, olur
+
+[not]
+ex: Ana is *not* here. | Ana ist *nicht* hier. | Ana *no* está aquí. | Ana burada *değil*.
+en: near no
+de: near nein, kein
+tr: near hayır, yok
+
+[and]
+ex: My brother *and* my sister are here. | Mein Bruder *und* meine Schwester sind hier. | Mi hermano *y* mi hermana están aquí. | Erkek kardeşim *ve* kız kardeşim burada.
+es: var e
+tr: near ile
+
+[or]
+ex: She wants tea *or* coffee. | Sie möchte Tee *oder* Kaffee. | Quiere té *o* café. | Çay *veya* kahve istiyor.
+es: var u
+tr: also ya da, veyahut; near yoksa
+
+[but]
+ex: The house is small *but* beautiful. | Das Haus ist klein, *aber* schön. | La casa es pequeña, *pero* bonita. | Ev küçük *ama* güzel.
+de: near sondern
+es: near sino
+tr: also fakat; near ancak
+
+[because]
+ex: I'm at home *because* I'm ill. | Ich bin zu Hause, *weil* ich krank bin. | Estoy en casa *porque* estoy enfermo. | Evdeyim, *çünkü* hastayım.
+de: also denn; near da
+es: near por qué
+tr: near için
+
+[too]
+ex: I'm tired *too*. | Ich bin *auch* müde. | Yo *también* estoy cansado. | Ben *de* yorgunum.
+en: also also, as well
+tr: var da
+
+[what]
+ex: *What* are you doing today? | *Was* machst du heute? | ¿*Qué* haces hoy? | Bugün *ne* yapıyorsun?
+
+[who]
+ex: *Who* is at the door? | *Wer* ist an der Tür? | ¿*Quién* está en la puerta? | Kapıda *kim* var?
+de: acc.sg wen; dat.sg wem
+es: pl quiénes
+tr: pl kimler; acc.sg kimi; dat.sg kime; loc.sg kimde; abl.sg kimden; gen.sg kimin
+
+[where]
+ex: *Where* is my phone? | *Wo* ist mein Telefon? | ¿*Dónde* está mi teléfono? | Telefonum *nerede*?
+de: near wohin, woher
+es: near adónde
+tr: near nereye, nereden
+
+[when]
+ex: *When* does the film start? | *Wann* fängt der Film an? | ¿*Cuándo* empieza la película? | Film *ne zaman* başlıyor?
+de: near wenn
+
+[why]
+ex: *Why* are you sad? | *Warum* bist du traurig? | ¿*Por qué* estás triste? | *Neden* üzgünsün?
+de: also wieso, weshalb
+es: near porque
+tr: also niçin, niye
+
+[how]
+ex: *How* is the new school? | *Wie* ist die neue Schule? | ¿*Cómo* es la nueva escuela? | Yeni okul *nasıl*?
+
+[how-much]
+ex: *How much* does the bag cost? | *Wie viel* kostet die Tasche? | ¿*Cuánto* cuesta el bolso? | Çanta *ne kadar*?
+en: near how many
+de: pl wie viele
+es: f cuánta; pl cuántos; f.pl cuántas
+tr: near kaç
+
+[here]
+ex: My friends live *here*. | Meine Freunde wohnen *hier*. | Mis amigos viven *aquí*. | Arkadaşlarım *burada* oturuyor.
+es: also acá
+tr: near burası, buraya
+
+[there]
+ex: My car is *there*. | Mein Auto steht *dort*. | Mi coche está *allí*. | Arabam *orada*.
+de: also da; near dorthin
+es: also ahí, allá
+tr: near şurada, orası, oraya
+
+[this]
+ex: What is *this*? | Was ist *das*? | ¿Qué es *esto*? | *Bu* ne?
+en: near that; pl these
+de: also dies; near es
+es: also este; near eso; f esta; pl estos; f.pl estas
+tr: near şu; pl bunlar; acc.sg bunu; dat.sg buna; loc.sg bunda; abl.sg bundan; gen.sg bunun
+
+[i]
+ex: *I* work in a hotel. | *Ich* arbeite in einem Hotel. | *Yo* trabajo en un hotel. | *Ben* bir otelde çalışıyorum.
+en: acc.sg me
+de: acc.sg mich; dat.sg mir
+es: acc.sg me; dat.sg me
+tr: acc.sg beni; dat.sg bana; loc.sg bende; abl.sg benden; gen.sg benim
+
+[you.one]
+ex: I'm tired, and *you*? | Ich bin müde, und *du*? | Yo estoy cansado, ¿y *tú*? | Ben yorgunum, ya *sen*?
+en: acc.sg you
+de: near Sie, ihr; acc.sg dich; dat.sg dir
+es: also vos; near usted; acc.sg te; dat.sg te
+tr: near siz; acc.sg seni; dat.sg sana; loc.sg sende; abl.sg senden; gen.sg senin
+
+[you.formal]
+ex: Are *you* the new doctor? | Sind *Sie* der neue Arzt? | ¿Es *usted* el nuevo médico? | Yeni doktor *siz* misiniz?
+en: acc.sg you
+de: near du, ihr; acc.sg Sie; dat.sg Ihnen
+es: near tú; pl ustedes
+tr: near sen; acc.sg sizi; dat.sg size; loc.sg sizde; abl.sg sizden; gen.sg sizin
+
+[he]
+ex: *He* is my brother. | *Er* ist mein Bruder. | *Él* es mi hermano. | *O* benim erkek kardeşim.
+en: acc.sg him
+de: acc.sg ihn; dat.sg ihm
+es: acc.sg lo; dat.sg le
+tr: acc.sg onu; dat.sg ona; loc.sg onda; abl.sg ondan; gen.sg onun
+
+[she]
+ex: *She* is my mother. | *Sie* ist meine Mutter. | *Ella* es mi madre. | *O* benim annem.
+en: acc.sg her
+de: acc.sg sie; dat.sg ihr
+es: acc.sg la; dat.sg le
+tr: acc.sg onu; dat.sg ona; loc.sg onda; abl.sg ondan; gen.sg onun
+
+[we]
+ex: *We* are going to the cinema. | *Wir* gehen ins Kino. | *Nosotros* vamos al cine. | *Biz* sinemaya gidiyoruz.
+en: acc.sg us
+de: acc.sg uns; dat.sg uns
+es: also nosotras; acc.sg nos; dat.sg nos
+tr: acc.sg bizi; dat.sg bize; loc.sg bizde; abl.sg bizden; gen.sg bizim
+
+[you.several]
+ex: We live here, and *you* two? | Wir wohnen hier, und *ihr*? | Nosotros vivimos aquí, ¿y *vosotros*? | Biz burada oturuyoruz, ya *siz*?
+en: acc.sg you
+de: near Sie, du; acc.sg euch; dat.sg euch
+es: also vosotras, ustedes; acc.sg os; dat.sg os
+tr: near sizler; acc.sg sizi; dat.sg size; loc.sg sizde; abl.sg sizden; gen.sg sizin
+
+[they]
+ex: *They* are my parents. | *Sie* sind meine Eltern. | *Ellos* son mis padres. | *Onlar* benim annem ve babam.
+en: acc.sg them
+de: acc.sg sie; dat.sg ihnen
+es: also ellas; acc.sg los; dat.sg les
+tr: acc.sg onları; dat.sg onlara; loc.sg onlarda; abl.sg onlardan; gen.sg onların
+
+[my-name-is]
+ex: *My name is* Lucía, what's your name? | *Ich heiße* Lucía, wie heißt du? | *Me llamo* Lucía, ¿cómo te llamas? | *Benim adım* Lucía, senin adın ne?
+en: near I am; var my name's
+de: also mein Name ist; near ich bin
+es: also mi nombre es; near soy
+tr: also adım, ismim, benim ismim
+
+[how-are-you]
+ex: Hello, Mia, *how are you?* | Hallo Mia, *wie geht's?* | Hola, Mia, *¿cómo estás?* | Merhaba Mia, *nasılsın?*
+de: also wie geht es dir?, wie geht es Ihnen?, wie geht es euch?; var wie geht es?
+es: also ¿qué tal?, ¿cómo está?, ¿cómo estáis?
+tr: also nasılsınız?, ne haber?
+
+[nice-to-meet-you]
+ex: I'm Tom, *nice to meet you*. | Ich bin Tom, *freut mich*. | Soy Tom, *mucho gusto*. | Ben Tom, *memnun oldum*.
+en: also pleased to meet you
+de: also es freut mich, sehr erfreut
+es: also encantado, encantada
+tr: also tanıştığımıza memnun oldum
+
+[welcome]
+ex: *Welcome* to Berlin, Carlos. | *Willkommen* in Berlin, Carlos. | *Bienvenido* a Berlín, Carlos. | Berlin'e *hoş geldin*, Carlos.
+de: also herzlich willkommen
+es: also bienvenida, bienvenidos, bienvenidas
+tr: also hoş geldiniz
+
+[speak]
+ex: My mother *speaks* three languages. | Meine Mutter *spricht* drei Sprachen. | Mi madre *habla* tres idiomas. | Annem üç dil *konuşuyor*.
+en: also talk; near say
+de: also reden; near sagen
+es: near decir
+tr: near söylemek
+
+[understand]
+ex: I *understand* the question. | Ich *verstehe* die Frage. | *Entiendo* la pregunta. | Soruyu *anlıyorum*.
+es: also comprender
+
+[want]
+ex: I *want* a new phone. | Ich *will* ein neues Telefon. | *Quiero* un teléfono nuevo. | Yeni bir telefon *istiyorum*.
+de: near möchten, mögen
+es: near desear
+
+[like]
+ex: I *like* this song. | Ich *mag* dieses Lied. | Me *gusta* esta canción. | Bu şarkıyı *seviyorum*.
+en: near love
+de: also gefallen, gernhaben; near lieben
+es: near querer, amar
+tr: also hoşlanmak, beğenmek
+
+[do]
+ex: I *do* my homework in the evening. | Ich *mache* am Abend meine Hausaufgaben. | *Hago* los deberes por la noche. | Ödevimi akşam *yapıyorum*.
+en: also make
+de: also tun
+tr: also etmek
+
+[go]
+ex: On Sunday we *go* to the park. | Am Sonntag *gehen* wir in den Park. | El domingo *vamos* al parque. | Pazar günü parka *gidiyoruz*.
+de: near fahren
+es: near andar
+
+[come]
+ex: Are you *coming* to the party? | *Kommst* du zur Party? | ¿*Vienes* a la fiesta? | Partiye *geliyor* musun?
+
+[good]
+ex: This book is very *good*. | Dieses Buch ist sehr *gut*. | Este libro es muy *bueno*. | Bu kitap çok *iyi*.
+de: near schön
+es: near bien; short buen
+tr: near güzel
+
+[bad]
+ex: The film is not *bad*. | Der Film ist nicht *schlecht*. | La película no es *mala*. | Film *kötü* değil.
+de: near schlimm, böse
+es: near mal; short mal
+tr: near fena
+
+[very]
+ex: Your sister is *very* kind. | Deine Schwester ist *sehr* nett. | Tu hermana es *muy* amable. | Kız kardeşin *çok* nazik.
+de: near viel
+es: near mucho
+
+[with]
+ex: I'm going to the cinema *with* Ana. | Ich gehe *mit* Ana ins Kino. | Voy al cine *con* Ana. | Ana *ile* sinemaya gidiyorum.
+tr: near birlikte
+
+[for]
+ex: This present is *for* you. | Dieses Geschenk ist *für* dich. | Este regalo es *para* ti. | Bu hediye senin *için*.
+es: near por
+
+[nothing]
+ex: There is *nothing* in the bag. | In der Tasche ist *nichts*. | No hay *nada* en el bolso. | Çantada *hiçbir şey* yok.
+en: near anything
+de: near nicht
+tr: near hiç
+
+[something]
+ex: I want to ask you *something*. | Ich will dich *etwas* fragen. | Quiero preguntarte *algo*. | Sana *bir şey* sormak istiyorum.
+en: near anything
+de: also irgendetwas
+
+[maybe]
+ex: *Maybe* the shop is open. | *Vielleicht* ist das Geschäft offen. | *Quizás* la tienda está abierta. | *Belki* dükkân açıktır.
+en: also perhaps
+es: also quizá, tal vez, a lo mejor
+
+[of-course]
+ex: *Of course*, I'll help you. | *Natürlich* helfe ich dir. | *Claro*, te ayudo. | *Tabii*, sana yardım ederim.
+en: also sure, certainly
+de: also klar, selbstverständlich
+es: also claro que sí, por supuesto
+tr: also tabii ki, elbette
+
+[there-is]
+ex: *There is* a hotel in this street. | *Es gibt* ein Hotel in dieser Straße. | *Hay* un hotel en esta calle. | Bu sokakta bir otel *var*.
+en: pl there are
+de: near da ist; var gibt es

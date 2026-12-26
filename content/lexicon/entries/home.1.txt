@@ -1,0 +1,214 @@
+[house]
+ex: The *house* has a small garden. | Das *Haus* hat einen kleinen Garten. | La *casa* tiene un jardín pequeño. | *Evin* küçük bir bahçesi var.
+en: near home
+de: pl Häuser
+
+[flat]
+ex: The *flat* has three rooms. | Die *Wohnung* hat drei Zimmer. | El *piso* tiene tres habitaciones. | *Dairenin* üç odası var.
+en: also apartment
+de: also Apartment; pl Wohnungen
+es: also apartamento, departamento
+tr: also apartman dairesi; near ev, apartman
+
+[room]
+ex: My *room* is very small. | Mein *Zimmer* ist sehr klein. | Mi *habitación* es muy pequeña. | *Odam* çok küçük.
+de: also Raum; pl Zimmer
+es: also cuarto
+
+[kitchen]
+ex: We eat in the *kitchen*. | Wir essen in der *Küche*. | Comemos en la *cocina*. | *Mutfakta* yemek yiyoruz.
+de: pl Küchen
+
+[bathroom]
+ex: The *bathroom* is next to my room. | Das *Badezimmer* ist neben meinem Zimmer. | El *baño* está al lado de mi habitación. | *Banyo* odamın yanında.
+en: near toilet
+de: also Bad; pl Badezimmer
+es: also cuarto de baño
+
+[bedroom]
+ex: There is no television in the *bedroom*. | Im *Schlafzimmer* gibt es keinen Fernseher. | En el *dormitorio* no hay televisión. | *Yatak odasında* televizyon yok.
+de: pl Schlafzimmer
+es: also habitación
+
+[living-room]
+ex: The children play in the *living room*. | Die Kinder spielen im *Wohnzimmer*. | Los niños juegan en el *salón*. | Çocuklar *oturma odasında* oynuyor.
+en: also sitting room, lounge
+de: pl Wohnzimmer
+es: also sala de estar, sala
+tr: also salon
+
+[door]
+ex: The *door* is open. | Die *Tür* ist offen. | La *puerta* está abierta. | *Kapı* açık.
+de: pl Türen
+
+[window]
+ex: The *window* in the kitchen is open. | Das *Fenster* in der Küche ist offen. | La *ventana* de la cocina está abierta. | Mutfaktaki *pencere* açık.
+de: pl Fenster
+tr: also cam
+
+[table]
+ex: The bread is on the *table*. | Das Brot ist auf dem *Tisch*. | El pan está en la *mesa*. | Ekmek *masada*.
+de: pl Tische
+tr: near sofra
+
+[chair]
+ex: There are four *chairs* in the kitchen. | In der Küche sind vier *Stühle*. | En la cocina hay cuatro *sillas*. | Mutfakta dört *sandalye* var.
+de: pl Stühle
+tr: near koltuk
+
+[bed]
+ex: Your *bed* is very big. | Dein *Bett* ist sehr groß. | Tu *cama* es muy grande. | *Yatağın* çok büyük.
+de: pl Betten
+
+[lamp]
+ex: The *lamp* is on the table. | Die *Lampe* steht auf dem Tisch. | La *lámpara* está en la mesa. | *Lamba* masanın üstünde.
+de: pl Lampen
+es: near luz
+tr: near ışık
+
+[light.lamp]
+ex: There is no *light* in this room. | In diesem Zimmer ist kein *Licht*. | No hay *luz* en esta habitación. | Bu odada *ışık* yok.
+de: pl Lichter
+es: near lámpara
+tr: near lamba
+
+[key.lock]
+ex: Where is my *key*? | Wo ist mein *Schlüssel*? | ¿Dónde está mi *llave*? | *Anahtarım* nerede?
+de: pl Schlüssel
+es: near clave, tecla
+tr: near tuş
+
+[toilet]
+ex: Excuse me, where is the *toilet*? | Entschuldigung, wo ist die *Toilette*? | Perdón, ¿dónde está el *servicio*? | Affedersiniz, *tuvalet* nerede?
+en: also loo, bathroom
+de: also Klo, WC; pl Toiletten
+es: also baño, aseo, váter, inodoro
+tr: also lavabo
+
+[shower]
+ex: The flat has a *shower*. | Die Wohnung hat eine *Dusche*. | El piso tiene *ducha*. | Dairede *duş* var.
+de: pl Duschen
+
+[garden]
+ex: The dog is in the *garden*. | Der Hund ist im *Garten*. | El perro está en el *jardín*. | Köpek *bahçede*.
+en: also yard
+de: pl Gärten
+
+[floor.ground]
+ex: Your book is on the *floor*. | Dein Buch liegt auf dem *Boden*. | Tu libro está en el *suelo*. | Kitabın *yerde*.
+en: near ground
+de: also Fußboden; pl Böden; near Stock
+es: also piso; near planta
+tr: also zemin; near kat
+
+[wall]
+ex: The *walls* are white. | Die *Wände* sind weiß. | Las *paredes* son blancas. | *Duvarlar* beyaz.
+de: near Mauer; pl Wände
+es: near muro
+
+[cupboard]
+ex: The cups are in the *cupboard*. | Die Tassen sind im *Schrank*. | Las tazas están en el *armario*. | Fincanlar *dolapta*.
+en: also wardrobe, closet
+de: pl Schränke
+tr: near buzdolabı
+
+[sofa]
+ex: The cat sleeps on the *sofa*. | Die Katze schläft auf dem *Sofa*. | El gato duerme en el *sofá*. | Kedi *kanepede* uyuyor.
+en: also couch
+de: also Couch; pl Sofas
+tr: also koltuk, divan
+
+[at-home]
+ex: I'm not *at home* today. | Ich bin heute nicht *zu Hause*. | Hoy no estoy *en casa*. | Bugün *evde* değilim.
+en: near home
+de: also daheim, zuhause; near nach Hause
+es: near a casa
+tr: near eve
+
+[picture]
+ex: This *picture* is very beautiful. | Dieses *Bild* ist sehr schön. | Este *cuadro* es muy bonito. | Bu *resim* çok güzel.
+en: near photo
+de: pl Bilder; near Foto
+es: also imagen; near foto
+tr: also tablo; near fotoğraf
+
+[fridge]
+ex: There is no milk in the *fridge*. | Im *Kühlschrank* ist keine Milch. | No hay leche en la *nevera*. | *Buzdolabında* süt yok.
+en: also refrigerator
+de: pl Kühlschränke
+es: also frigorífico, refrigerador
+tr: near dolap
+
+[glass.drink]
+ex: Would you like a *glass* of water? | Möchtest du ein *Glas* Wasser? | ¿Quieres un *vaso* de agua? | Bir *bardak* su ister misin?
+de: pl Gläser
+es: near copa, cristal
+tr: near cam
+
+[cup]
+ex: Another *cup* of tea, please. | Noch eine *Tasse* Tee, bitte. | Otra *taza* de té, por favor. | Bir *fincan* çay daha, lütfen.
+en: near mug, glass
+de: pl Tassen; near Becher
+tr: near bardak
+
+[plate]
+ex: The *plates* are on the table. | Die *Teller* stehen auf dem Tisch. | Los *platos* están en la mesa. | *Tabaklar* masada.
+de: pl Teller; near Platte
+
+[knife]
+ex: This *knife* is not clean. | Dieses *Messer* ist nicht sauber. | Este *cuchillo* no está limpio. | Bu *bıçak* temiz değil.
+de: pl Messer
+
+[fork]
+ex: I need a knife and a *fork*. | Ich brauche Messer und *Gabel*. | Necesito un cuchillo y un *tenedor*. | Bana bıçak ve *çatal* lazım.
+de: pl Gabeln
+
+[spoon]
+ex: There is no *spoon* on the table. | Auf dem Tisch ist kein *Löffel*. | No hay ninguna *cuchara* en la mesa. | Masada *kaşık* yok.
+de: pl Löffel
+
+[clean.verb]
+ex: On Saturday we *clean* the flat. | Am Samstag *putzen* wir die Wohnung. | El sábado *limpiamos* el piso. | Cumartesi günü daireyi *temizliyoruz*.
+de: also sauber machen, reinigen; near waschen
+es: near lavar
+tr: near yıkamak
+
+[wash]
+ex: He is *washing* the car. | Er *wäscht* das Auto. | Está *lavando* el coche. | Arabayı *yıkıyor*.
+de: near putzen
+es: near limpiar
+tr: near temizlemek
+
+[open.verb]
+ex: I'm *opening* the window. | Ich *öffne* das Fenster. | *Abro* la ventana. | Pencereyi *açıyorum*.
+de: also aufmachen
+
+[close]
+ex: I'm *closing* the door. | Ich *schließe* die Tür. | *Cierro* la puerta. | Kapıyı *kapatıyorum*.
+en: also shut
+de: also zumachen; near abschließen
+tr: also kapamak; near kilitlemek
+
+[sleep.verb]
+ex: I *sleep* eight hours. | Ich *schlafe* acht Stunden. | *Duermo* ocho horas. | Sekiz saat *uyuyorum*.
+
+[phone]
+ex: Your *phone* is on the sofa. | Dein *Telefon* liegt auf dem Sofa. | Tu *teléfono* está en el sofá. | *Telefonun* kanepede.
+en: also telephone, mobile
+de: also Handy; pl Telefone
+es: also móvil
+tr: also cep telefonu
+
+[television]
+ex: The *television* is in the living room. | Der *Fernseher* steht im Wohnzimmer. | La *televisión* está en el salón. | *Televizyon* oturma odasında.
+en: also TV, telly
+de: also Fernsehen; pl Fernseher
+es: also televisor, tele
+
+[clean.adj]
+ex: The kitchen is *clean* now. | Die Küche ist jetzt *sauber*. | La cocina ya está *limpia*. | Mutfak şimdi *temiz*.
+
+[dirty]
+ex: My shoes are *dirty*. | Meine Schuhe sind *schmutzig*. | Mis zapatos están *sucios*. | Ayakkabılarım *kirli*.
+de: also dreckig
+tr: also pis

@@ -1,0 +1,213 @@
+[city]
+ex: Istanbul is a big *city*. | Istanbul ist eine große *Stadt*. | Estambul es una *ciudad* grande. | İstanbul büyük bir *şehir*.
+en: near town
+de: pl Städte
+tr: also kent
+
+[village]
+ex: The *village* is in the mountains. | Das *Dorf* liegt in den Bergen. | El *pueblo* está en las montañas. | *Köy* dağlarda.
+de: pl Dörfer
+
+[country]
+ex: Which *country* are you from? | Aus welchem *Land* kommst du? | ¿De qué *país* eres? | Hangi *ülkeden* geliyorsun?
+de: pl Länder
+
+[street]
+ex: There is a school in this *street*. | In dieser *Straße* ist eine Schule. | En esta *calle* hay una escuela. | Bu *sokakta* bir okul var.
+en: also road
+de: pl Straßen
+tr: also cadde; near yol
+
+[way]
+ex: Do you know the *way*? | Kennst du den *Weg*? | ¿Conoces el *camino*? | *Yolu* biliyor musun?
+en: near street, road
+de: pl Wege; near Straße
+es: near calle
+tr: near sokak
+
+[car]
+ex: My *car* is very old. | Mein *Auto* ist sehr alt. | Mi *coche* es muy viejo. | *Arabam* çok eski.
+de: also Wagen; pl Autos
+es: also carro, auto
+tr: also otomobil
+
+[bus]
+ex: The *bus* leaves at nine. | Der *Bus* fährt um neun. | El *autobús* sale a las nueve. | *Otobüs* saat dokuzda kalkıyor.
+de: pl Busse
+es: also bus
+
+[train]
+ex: The *train* to Berlin is late. | Der *Zug* nach Berlin ist zu spät. | El *tren* a Berlín llega tarde. | Berlin *treni* geç kalıyor.
+de: also Bahn; pl Züge
+
+[bicycle]
+ex: My *bicycle* is in the garden. | Mein *Fahrrad* steht im Garten. | Mi *bicicleta* está en el jardín. | *Bisikletim* bahçede.
+en: also bike
+de: also Rad; pl Fahrräder
+es: also bici
+
+[aeroplane]
+ex: The *plane* leaves in an hour. | Das *Flugzeug* fliegt in einer Stunde. | El *avión* sale en una hora. | *Uçak* bir saat sonra kalkıyor.
+en: also aeroplane, airplane
+de: pl Flugzeuge
+tr: also tayyare
+
+[underground]
+ex: The *underground* is very fast. | Die *U-Bahn* ist sehr schnell. | El *metro* es muy rápido. | *Metro* çok hızlı.
+en: also subway, metro, tube
+de: also Metro; pl U-Bahnen
+
+[station]
+ex: The *station* is not far from here. | Der *Bahnhof* ist nicht weit von hier. | La *estación* no está lejos de aquí. | *İstasyon* buradan uzak değil.
+en: also railway station, train station
+de: pl Bahnhöfe
+es: also estación de tren
+tr: also gar, tren istasyonu
+
+[bus-stop]
+ex: The *bus stop* is next to the school. | Die *Haltestelle* ist neben der Schule. | La *parada* está al lado de la escuela. | *Durak* okulun yanında.
+en: also stop
+de: also Bushaltestelle; pl Haltestellen
+es: also parada de autobús
+tr: also otobüs durağı
+
+[airport]
+ex: Excuse me, where is the *airport*? | Entschuldigung, wo ist der *Flughafen*? | Perdón, ¿dónde está el *aeropuerto*? | Affedersiniz, *havaalanı* nerede?
+de: pl Flughäfen
+tr: also havalimanı
+
+[ticket.travel]
+ex: Where can I buy a *ticket*? | Wo kann ich eine *Fahrkarte* kaufen? | ¿Dónde puedo comprar un *billete*? | Nereden *bilet* alabilirim?
+de: also Ticket, Fahrschein; pl Fahrkarten; near Eintrittskarte
+es: also boleto, pasaje; near entrada
+
+[hotel]
+ex: The *hotel* is near the beach. | Das *Hotel* ist nah am Strand. | El *hotel* está cerca de la playa. | *Otel* plaja yakın.
+de: pl Hotels
+
+[restaurant]
+ex: The *restaurant* opens at twelve. | Das *Restaurant* öffnet um zwölf. | El *restaurante* abre a las doce. | *Restoran* saat on ikide açılıyor.
+de: also Gaststätte; pl Restaurants
+tr: also lokanta
+
+[cafe]
+ex: We are meeting in a *café*. | Wir treffen uns in einem *Café*. | Quedamos en una *cafetería*. | Bir *kafede* buluşuyoruz.
+en: also coffee shop; var cafe
+de: pl Cafés
+es: also café
+
+[bank.money]
+ex: The *bank* closes at four. | Die *Bank* schließt um vier. | El *banco* cierra a las cuatro. | *Banka* saat dörtte kapanıyor.
+de: pl Banken
+
+[park]
+ex: The children are playing in the *park*. | Die Kinder spielen im *Park*. | Los niños juegan en el *parque*. | Çocuklar *parkta* oynuyor.
+de: pl Parks
+
+[map]
+ex: Do you have a *map* of Spain? | Hast du eine *Karte* von Spanien? | ¿Tienes un *mapa* de España? | İspanya *haritan* var mı?
+de: also Landkarte, Stadtplan; pl Karten
+es: near plano
+
+[trip]
+ex: The *trip* is very long. | Die *Reise* ist sehr lang. | El *viaje* es muy largo. | *Yolculuk* çok uzun.
+en: also journey
+de: also Fahrt; pl Reisen
+tr: also seyahat, gezi
+
+[suitcase]
+ex: This *suitcase* is too heavy. | Dieser *Koffer* ist zu schwer. | Esta *maleta* es demasiado pesada. | Bu *bavul* çok ağır.
+de: pl Koffer
+tr: also valiz
+
+[passport]
+ex: My *passport* is in the suitcase. | Mein *Reisepass* ist im Koffer. | Mi *pasaporte* está en la maleta. | *Pasaportum* bavulda.
+de: also Pass; pl Reisepässe
+
+[left]
+ex: The bank is on the *left*. | Die Bank ist *links*. | El banco está *a la izquierda*. | Banka *solda*.
+en: also on the left
+de: also auf der linken Seite
+es: also izquierda
+tr: also sol, sol tarafta; near sola
+
+[right.direction]
+ex: The toilet is on the *right*. | Die Toilette ist *rechts*. | El baño está *a la derecha*. | Tuvalet *sağda*.
+en: also on the right
+de: also auf der rechten Seite
+es: also derecha
+tr: also sağ, sağ tarafta; near sağa
+
+[straight-on]
+ex: Go *straight on*, then left. | Gehen Sie *geradeaus*, dann links. | Siga *todo recto*, luego a la izquierda. | *Düz* gidin, sonra sola dönün.
+en: also straight ahead
+es: also recto, derecho
+tr: also dümdüz, dosdoğru
+
+[near.place]
+ex: Our hotel is very *near*. | Unser Hotel ist sehr *nah*. | Nuestro hotel está muy *cerca*. | Otelimiz çok *yakın*.
+en: also close, nearby
+de: also nahe, in der Nähe
+tr: also yakında
+
+[far]
+ex: Is the airport *far*? | Ist der Flughafen *weit*? | ¿Está *lejos* el aeropuerto? | Havaalanı *uzak* mı?
+en: also far away
+de: also weit weg
+tr: also uzakta
+
+[drive]
+ex: I want to *drive* today. | Ich möchte heute *Auto fahren*. | Hoy quiero *conducir*. | Bugün *araba kullanmak* istiyorum.
+de: also fahren
+es: also manejar
+tr: also araba sürmek
+
+[travel.verb]
+ex: We *travel* a lot in summer. | Im Sommer *reisen* wir viel. | En verano *viajamos* mucho. | Yazın çok *seyahat ediyoruz*.
+tr: near gezmek
+
+[arrive]
+ex: We want to *arrive* before eight. | Wir wollen vor acht *ankommen*. | Queremos *llegar* antes de las ocho. | Saat sekizden önce *varmak* istiyoruz.
+es: near venir
+tr: also ulaşmak; near gelmek
+
+[depart]
+ex: The train is going to *leave* now. | Der Zug wird jetzt *abfahren*. | El tren va a *salir* ahora. | Tren şimdi *kalkıyor*.
+en: also depart
+de: also losfahren; near fahren
+es: also partir
+tr: also hareket etmek
+
+[get-on]
+ex: We want to *get on* here. | Wir wollen hier *einsteigen*. | Queremos *subir* aquí. | Burada *binmek* istiyoruz.
+es: also montar
+
+[get-off]
+ex: You have to *get off* here. | Hier musst du *aussteigen*. | Tienes que *bajar* aquí. | Burada *inmek* zorundasın.
+es: also bajarse
+
+[go-back]
+ex: I want to *go back* to the hotel. | Ich möchte ins Hotel *zurückgehen*. | Quiero *volver* al hotel. | Otele *dönmek* istiyorum.
+en: also return
+de: also zurückkommen, zurückkehren
+es: also regresar
+tr: also geri dönmek
+
+[walk]
+ex: We want to *walk* to the station. | Wir wollen zum Bahnhof *zu Fuß gehen*. | Queremos *caminar* hasta la estación. | İstasyona *yürümek* istiyoruz.
+en: also go on foot
+de: also laufen; near spazieren gehen
+es: also andar, ir a pie; near pasear
+
+[place]
+ex: This is a beautiful *place*. | Das ist ein schöner *Ort*. | Este es un *lugar* bonito. | Burası güzel bir *yer*.
+de: also Platz; pl Orte; near Stelle
+es: also sitio
+
+[square]
+ex: The café is in the *square*. | Das Café ist am *Platz*. | La cafetería está en la *plaza*. | Kafe *meydanda*.
+de: pl Plätze; near Ort
+
+[address]
+ex: What is your *address*? | Wie ist deine *Adresse*? | ¿Cuál es tu *dirección*? | *Adresin* ne?
+de: also Anschrift; pl Adressen

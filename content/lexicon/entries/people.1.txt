@@ -1,0 +1,214 @@
+[man]
+ex: Who is the *man* in the car? | Wer ist der *Mann* im Auto? | ¿Quién es el *hombre* del coche? | Arabadaki *adam* kim?
+de: pl Männer
+es: near marido
+tr: also erkek; near koca, insan
+
+[woman]
+ex: That *woman* is my teacher. | Diese *Frau* ist meine Lehrerin. | Esa *mujer* es mi profesora. | O *kadın* benim öğretmenim.
+de: pl Frauen
+es: near esposa, señora
+tr: near hanım, karı
+
+[child]
+ex: The *child* is playing in the garden. | Das *Kind* spielt im Garten. | El *niño* juega en el jardín. | *Çocuk* bahçede oynuyor.
+en: also kid
+de: pl Kinder
+es: also niña; near hijo
+
+[boy]
+ex: The *boy* is ten years old. | Der *Junge* ist zehn Jahre alt. | El *chico* tiene diez años. | *Erkek çocuk* on yaşında.
+de: pl Jungen; acc.sg Jungen
+es: also niño, muchacho
+tr: also oğlan; near oğul
+
+[girl]
+ex: The *girl* is reading a book. | Das *Mädchen* liest ein Buch. | La *chica* lee un libro. | *Kız* kitap okuyor.
+de: pl Mädchen
+es: also niña, muchacha
+tr: also kız çocuğu
+
+[baby]
+ex: The *baby* is sleeping now. | Das *Baby* schläft jetzt. | El *bebé* está durmiendo ahora. | *Bebek* şimdi uyuyor.
+de: pl Babys
+
+[mother]
+ex: My *mother* works in a hospital. | Meine *Mutter* arbeitet in einem Krankenhaus. | Mi *madre* trabaja en un hospital. | *Annem* bir hastanede çalışıyor.
+en: also mum, mom
+de: also Mama; pl Mütter
+es: also mamá
+
+[father]
+ex: Her *father* is from Spain. | Ihr *Vater* kommt aus Spanien. | Su *padre* es de España. | *Babası* İspanyol.
+en: also dad
+de: also Papa; pl Väter
+es: also papá
+
+[parents]
+ex: My *parents* live in Izmir. | Meine *Eltern* wohnen in Izmir. | Mis *padres* viven en Esmirna. | *Anne babam* İzmir'de oturuyor.
+tr: also ebeveyn, anne ve baba
+
+[brother]
+ex: My *brother* works in Berlin. | Mein *Bruder* arbeitet in Berlin. | Mi *hermano* trabaja en Berlín. | *Erkek kardeşim* Berlin'de çalışıyor.
+de: pl Brüder
+tr: also abi, ağabey; near kardeş
+
+[sister]
+ex: My *sister* is at school. | Meine *Schwester* ist in der Schule. | Mi *hermana* está en la escuela. | *Kız kardeşim* okulda.
+de: pl Schwestern
+tr: also abla; near kardeş
+
+[son]
+ex: My *son* is five years old. | Mein *Sohn* ist fünf Jahre alt. | Mi *hijo* tiene cinco años. | *Oğlum* beş yaşında.
+de: pl Söhne
+es: near niño
+tr: near erkek çocuk
+
+[daughter]
+ex: My *daughter* lives in Madrid. | Meine *Tochter* wohnt in Madrid. | Mi *hija* vive en Madrid. | *Kızım* Madrid'de oturuyor.
+de: pl Töchter
+es: near niña
+
+[husband]
+ex: My *husband* cooks very well. | Mein *Ehemann* kocht sehr gut. | Mi *marido* cocina muy bien. | *Kocam* çok güzel yemek yapıyor.
+de: also Mann; pl Ehemänner
+es: also esposo
+tr: also eş
+
+[wife]
+ex: His *wife* is a doctor. | Seine *Ehefrau* ist Ärztin. | Su *esposa* es médica. | *Karısı* doktor.
+de: also Frau; pl Ehefrauen
+es: also mujer
+tr: also eş; near hanım
+
+[family]
+ex: My *family* is very big. | Meine *Familie* ist sehr groß. | Mi *familia* es muy grande. | *Ailem* çok büyük.
+de: pl Familien
+
+[grandmother]
+ex: My *grandmother* drinks a lot of tea. | Meine *Großmutter* trinkt viel Tee. | Mi *abuela* bebe mucho té. | *Büyükannem* çok çay içiyor.
+en: also grandma, granny
+de: also Oma; pl Großmütter
+tr: also anneanne, babaanne, nine
+
+[grandfather]
+ex: My *grandfather* lives in a village. | Mein *Großvater* wohnt in einem Dorf. | Mi *abuelo* vive en un pueblo. | *Büyükbabam* bir köyde oturuyor.
+en: also grandpa
+de: also Opa; pl Großväter
+tr: also dede
+
+[friend]
+ex: Tom is a good *friend*. | Tom ist ein guter *Freund*. | Tom es un buen *amigo*. | Tom iyi bir *arkadaş*.
+de: also Freundin; pl Freunde
+es: also amiga
+tr: also dost
+
+[person]
+ex: How much does it cost per *person*? | Was kostet das pro *Person*? | ¿Cuánto cuesta por *persona*? | *Kişi* başı ne kadar?
+de: also Mensch; pl Personen
+tr: near insan, kimse
+
+[people]
+ex: There are many *people* here. | Hier sind viele *Leute*. | Aquí hay mucha *gente*. | Burada çok *insan* var.
+de: also Menschen
+es: pl -; near personas
+tr: also insan; near halk
+
+[neighbour]
+ex: My new *neighbour* is very kind. | Mein neuer *Nachbar* ist sehr nett. | Mi nuevo *vecino* es muy amable. | Yeni *komşum* çok nazik.
+en: var neighbor
+de: also Nachbarin; pl Nachbarn; acc.sg Nachbarn
+es: also vecina
+
+[name]
+ex: Your *name* is very beautiful. | Dein *Name* ist sehr schön. | Tu *nombre* es muy bonito. | *İsmin* çok güzel.
+de: pl Namen; acc.sg Namen
+es: near apellido
+tr: also ad
+
+[married]
+ex: Are you *married*? | Sind Sie *verheiratet*? | ¿Está usted *casado*? | *Evli* misiniz?
+
+[meet.first]
+ex: I *met* Mia at a party. | Ich habe Mia auf einer Party *kennengelernt*. | *Conocí* a Mia en una fiesta. | Mia'yla bir partide *tanıştım*.
+en: also get to know
+de: near treffen
+es: near encontrar, quedar
+tr: near buluşmak
+
+[know.person]
+ex: Do you *know* my brother? | *Kennst* du meinen Bruder? | ¿*Conoces* a mi hermano? | Erkek kardeşimi *tanıyor* musun?
+de: near wissen
+es: near saber
+tr: near bilmek
+
+[love]
+ex: I *love* my children very much. | Ich *liebe* meine Kinder sehr. | *Quiero* mucho a mis hijos. | Çocuklarımı çok *seviyorum*.
+en: near like
+de: also liebhaben; near mögen
+es: also amar; near gustar
+tr: near hoşlanmak
+
+[help.verb]
+ex: She *helps* her grandmother every day. | Sie *hilft* jeden Tag ihrer Großmutter. | *Ayuda* a su abuela todos los días. | Her gün büyükannesine *yardım ediyor*.
+tr: near yardımcı olmak
+
+[live.reside]
+ex: I *live* in a small flat. | Ich *wohne* in einer kleinen Wohnung. | *Vivo* en un piso pequeño. | Küçük bir dairede *oturuyorum*.
+de: also leben
+tr: also yaşamak
+
+[invite]
+ex: I want to *invite* our neighbours. | Ich will unsere Nachbarn *einladen*. | Quiero *invitar* a nuestros vecinos. | Komşularımızı *davet etmek* istiyorum.
+tr: also çağırmak
+
+[visit]
+ex: On Sunday I *visit* my parents. | Am Sonntag *besuche* ich meine Eltern. | El domingo *visito* a mis padres. | Pazar günü anne babamı *ziyaret ediyorum*.
+
+[call.phone]
+ex: I want to *call* my mother. | Ich will meine Mutter *anrufen*. | Quiero *llamar* a mi madre. | Annemi *aramak* istiyorum.
+en: also phone, ring
+de: also telefonieren
+es: also telefonear
+tr: also telefon etmek
+
+[ask]
+ex: The children *ask* a lot of questions. | Die Kinder *fragen* viel. | Los niños *preguntan* mucho. | Çocuklar çok soru *soruyor*.
+es: near pedir
+tr: near istemek
+de: near bitten
+
+[answer.verb]
+ex: He isn't *answering* my question. | Er *antwortet* nicht auf meine Frage. | No *contesta* a mi pregunta. | Soruma *cevap vermiyor*.
+en: also reply
+es: also responder
+tr: also yanıt vermek, cevaplamak
+
+[say]
+ex: What are you *saying*? | Was *sagst* du? | ¿Qué *dices*? | Ne *söylüyorsun*?
+en: near tell, speak
+de: near sprechen, erzählen
+es: near hablar, contar
+tr: also demek; near konuşmak
+
+[wait]
+ex: We are *waiting* for the bus. | Wir *warten* auf den Bus. | Estamos *esperando* el autobús. | Otobüsü *bekliyoruz*.
+
+[together]
+ex: We eat *together* in the evening. | Am Abend essen wir *zusammen*. | Por la noche comemos *juntos*. | Akşamları *birlikte* yemek yiyoruz.
+de: also gemeinsam; near miteinander
+es: f.pl juntas
+tr: also beraber
+
+[alone]
+ex: She lives *alone*. | Sie wohnt *allein*. | Vive *sola*. | *Yalnız* yaşıyor.
+de: also alleine; near einsam
+tr: also tek başına, yalnız başına
+
+[young]
+ex: The new teacher is very *young*. | Der neue Lehrer ist sehr *jung*. | El nuevo profesor es muy *joven*. | Yeni öğretmen çok *genç*.
+
+[old.person]
+ex: My grandfather is very *old*. | Mein Großvater ist sehr *alt*. | Mi abuelo es muy *viejo*. | Büyükbabam çok *yaşlı*.
+es: also mayor, anciano
+tr: also ihtiyar; near eski

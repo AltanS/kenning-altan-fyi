@@ -1,0 +1,181 @@
+[zero]
+ex: *Zero* is a number too. | *Null* ist auch eine Zahl. | El *cero* también es un número. | *Sıfır* da bir sayı.
+
+[one]
+ex: *One* and two are three. | *Eins* und zwei sind drei. | *Uno* y dos son tres. | *Bir* iki daha üç eder.
+de: also ein, eine
+es: also un, una
+
+[two]
+ex: I have *two* sisters. | Ich habe *zwei* Schwestern. | Tengo *dos* hermanas. | *İki* kız kardeşim var.
+
+[three]
+ex: We live here with *three* cats. | Wir wohnen hier mit *drei* Katzen. | Vivimos aquí con *tres* gatos. | Burada *üç* kediyle yaşıyoruz.
+
+[four]
+ex: My daughter is *four* years old. | Meine Tochter ist *vier* Jahre alt. | Mi hija tiene *cuatro* años. | Kızım *dört* yaşında.
+
+[five]
+ex: He works *five* days a week. | Er arbeitet *fünf* Tage in der Woche. | Trabaja *cinco* días a la semana. | Haftada *beş* gün çalışıyor.
+
+[six]
+ex: The shop closes at *six*. | Das Geschäft schließt um *sechs*. | La tienda cierra a las *seis*. | Dükkân saat *altıda* kapanıyor.
+tr: loc.sg altıda
+
+[seven]
+ex: A week has *seven* days. | Eine Woche hat *sieben* Tage. | Una semana tiene *siete* días. | Bir haftada *yedi* gün var.
+
+[eight]
+ex: There are *eight* people in the room. | Im Zimmer sind *acht* Personen. | Hay *ocho* personas en la habitación. | Odada *sekiz* kişi var.
+
+[nine]
+ex: The baby is *nine* months old. | Das Baby ist *neun* Monate alt. | El bebé tiene *nueve* meses. | Bebek *dokuz* aylık.
+
+[ten]
+ex: The shop opens at *ten*. | Das Geschäft öffnet um *zehn*. | La tienda abre a las *diez*. | Dükkân saat *onda* açılıyor.
+tr: loc.sg onda
+
+[eleven]
+ex: There are *eleven* children in the class. | In der Klasse sind *elf* Kinder. | Hay *once* niños en la clase. | Sınıfta *on bir* çocuk var.
+
+[twelve]
+ex: A year has *twelve* months. | Ein Jahr hat *zwölf* Monate. | Un año tiene *doce* meses. | Bir yılda *on iki* ay var.
+
+[twenty]
+ex: The ticket costs *twenty* euros. | Die Fahrkarte kostet *zwanzig* Euro. | El billete cuesta *veinte* euros. | Bilet *yirmi* avro.
+
+[hundred]
+ex: This tree is a *hundred* years old. | Dieser Baum ist *hundert* Jahre alt. | Este árbol tiene *cien* años. | Bu ağaç *yüz* yaşında.
+en: also one hundred
+de: also einhundert
+es: also ciento
+
+[thousand]
+ex: The phone costs a *thousand* euros. | Das Telefon kostet *tausend* Euro. | El teléfono cuesta *mil* euros. | Telefon *bin* avro.
+en: also one thousand
+de: also eintausend
+
+[money]
+ex: I don't have any *money*. | Ich habe kein *Geld*. | No tengo *dinero*. | *Param* yok.
+en: pl -
+de: pl -
+es: also plata
+
+[price]
+ex: The *price* is too high. | Der *Preis* ist zu hoch. | El *precio* es demasiado alto. | *Fiyat* çok yüksek.
+de: pl Preise
+tr: also ücret
+
+[shop.place]
+ex: This *shop* is closed on Sunday. | Dieses *Geschäft* ist am Sonntag geschlossen. | Esta *tienda* está cerrada los domingos. | Bu *dükkân* pazar günü kapalı.
+en: also store
+de: also Laden; pl Geschäfte
+tr: also mağaza; var dükkan
+
+[supermarket]
+ex: The *supermarket* is next to the station. | Der *Supermarkt* ist neben dem Bahnhof. | El *supermercado* está al lado de la estación. | *Süpermarket* istasyonun yanında.
+de: pl Supermärkte
+tr: also market
+
+[buy]
+ex: I want to *buy* a new car. | Ich will ein neues Auto *kaufen*. | Quiero *comprar* un coche nuevo. | Yeni bir araba *satın almak* istiyorum.
+de: near einkaufen
+tr: also almak
+
+[sell]
+ex: They are *selling* their house. | Sie *verkaufen* ihr Haus. | *Venden* su casa. | Evlerini *satıyorlar*.
+
+[pay]
+ex: I want to *pay*, please. | Ich möchte bitte *bezahlen*. | Quiero *pagar*, por favor. | *Ödemek* istiyorum, lütfen.
+de: also zahlen
+
+[how-much-is-it]
+ex: This bag is beautiful, *how much is it?* | Diese Tasche ist schön, *was kostet das?* | Este bolso es bonito, *¿cuánto cuesta?* | Bu çanta güzel, *bu ne kadar?*
+en: also how much does it cost?
+de: also wie viel kostet das?
+es: also ¿cuánto es?, ¿cuánto vale?
+tr: also ne kadar?, kaç para?
+
+[expensive]
+ex: This hotel is very *expensive*. | Dieses Hotel ist sehr *teuer*. | Este hotel es muy *caro*. | Bu otel çok *pahalı*.
+
+[cheap]
+ex: Vegetables are *cheap* here. | Gemüse ist hier *billig*. | Aquí la verdura es *barata*. | Burada sebze *ucuz*.
+de: also günstig, preiswert
+
+[bag]
+ex: My *bag* is very heavy. | Meine *Tasche* ist sehr schwer. | Mi *bolso* es muy pesado. | *Çantam* çok ağır.
+en: also handbag
+de: pl Taschen
+es: also bolsa; near mochila
+
+[clothes]
+ex: These *clothes* are very expensive. | Diese *Kleidung* ist sehr teuer. | Esta *ropa* es muy cara. | Bu *giysiler* çok pahalı.
+en: also clothing
+de: also Kleider, Klamotten; pl -
+es: pl -
+tr: also kıyafet, elbise
+
+[shoe]
+ex: These *shoes* are too small. | Diese *Schuhe* sind zu klein. | Estos *zapatos* son demasiado pequeños. | Bu *ayakkabılar* çok küçük.
+de: pl Schuhe
+
+[shirt]
+ex: My white *shirt* is dirty. | Mein weißes *Hemd* ist schmutzig. | Mi *camisa* blanca está sucia. | Beyaz *gömleğim* kirli.
+de: pl Hemden
+es: near camiseta
+tr: near tişört
+
+[trousers]
+ex: My new *trousers* are blue. | Meine neue *Hose* ist blau. | Mis *pantalones* nuevos son azules. | Yeni *pantolonum* mavi.
+en: also pants
+de: pl Hosen
+es: also pantalón
+
+[dress]
+ex: This red *dress* is very beautiful. | Dieses rote *Kleid* ist sehr schön. | Este *vestido* rojo es muy bonito. | Bu kırmızı *elbise* çok güzel.
+de: pl Kleider
+es: near ropa
+tr: near giysi
+
+[i-need]
+ex: *I need* a new phone. | *Ich brauche* ein neues Telefon. | *Necesito* un teléfono nuevo. | Yeni bir telefona *ihtiyacım var*.
+es: also me hace falta
+tr: also bana lazım
+
+[give]
+ex: She is *giving* her brother a book. | Sie *gibt* ihrem Bruder ein Buch. | Le *da* un libro a su hermano. | Erkek kardeşine bir kitap *veriyor*.
+de: near schenken
+es: near regalar
+
+[take]
+ex: I'm *taking* the red bag. | Ich *nehme* die rote Tasche. | *Cojo* el bolso rojo. | Kırmızı çantayı *alıyorum*.
+es: also tomar
+
+[open.adj]
+ex: The bank is *open* today. | Die Bank ist heute *offen*. | El banco está *abierto* hoy. | Banka bugün *açık*.
+de: also geöffnet, auf
+
+[closed]
+ex: The shop is *closed* today. | Das Geschäft ist heute *geschlossen*. | La tienda está *cerrada* hoy. | Dükkân bugün *kapalı*.
+en: also shut
+de: also zu
+
+[look-for]
+ex: I'm *looking for* my glasses. | Ich *suche* meine Brille. | *Busco* mis gafas. | Gözlüğümü *arıyorum*.
+en: near find
+de: near finden
+es: near encontrar
+tr: near bulmak
+
+[find]
+ex: I want to *find* my keys. | Ich will meine Schlüssel *finden*. | Quiero *encontrar* mis llaves. | Anahtarlarımı *bulmak* istiyorum.
+de: near suchen
+es: also hallar; near buscar
+tr: near aramak
+
+[shop.groceries]
+ex: We *go shopping* on Saturday. | Am Samstag gehen wir *einkaufen*. | El sábado *hacemos la compra*. | Cumartesi günü *alışveriş yapıyoruz*.
+en: also do the shopping
+es: also ir de compras; near comprar
+tr: also alışverişe çıkmak

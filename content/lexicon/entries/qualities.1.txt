@@ -1,0 +1,185 @@
+[big]
+ex: This garden is very *big*. | Dieser Garten ist sehr *groß*. | Este jardín es muy *grande*. | Bu bahçe çok *büyük*.
+en: also large
+es: short gran
+tr: near kocaman
+
+[small]
+ex: The hotel is *small* but good. | Das Hotel ist *klein*, aber gut. | El hotel es *pequeño*, pero bueno. | Otel *küçük* ama iyi.
+en: also little
+
+[new]
+ex: My shoes are *new*. | Meine Schuhe sind *neu*. | Mis zapatos son *nuevos*. | Ayakkabılarım *yeni*.
+
+[old.thing]
+ex: This house is very *old*. | Dieses Haus ist sehr *alt*. | Esta casa es muy *vieja*. | Bu ev çok *eski*.
+es: also antiguo
+tr: near yaşlı
+
+[beautiful]
+ex: The beach is very *beautiful*. | Der Strand ist sehr *schön*. | La playa es muy *bonita*. | Plaj çok *güzel*.
+en: also pretty, lovely
+de: also hübsch
+es: also bello, hermoso, lindo, precioso
+tr: near hoş
+
+[ugly]
+ex: This picture is *ugly*. | Dieses Bild ist *hässlich*. | Este cuadro es *feo*. | Bu resim *çirkin*.
+
+[long]
+ex: This street is very *long*. | Diese Straße ist sehr *lang*. | Esta calle es muy *larga*. | Bu sokak çok *uzun*.
+
+[short]
+ex: The story is very *short*. | Die Geschichte ist sehr *kurz*. | La historia es muy *corta*. | Hikâye çok *kısa*.
+es: also breve; near bajo
+
+[high]
+ex: The wall is very *high*. | Die Wand ist sehr *hoch*. | La pared es muy *alta*. | Duvar çok *yüksek*.
+en: near tall
+tr: near uzun
+
+[fast]
+ex: His new car is very *fast*. | Sein neues Auto ist sehr *schnell*. | Su coche nuevo es muy *rápido*. | Yeni arabası çok *hızlı*.
+en: also quick
+es: also veloz
+tr: also çabuk
+
+[slow]
+ex: The old bus is *slow*. | Der alte Bus ist *langsam*. | El autobús viejo es *lento*. | Eski otobüs *yavaş*.
+
+[happy]
+ex: My mother is very *happy* today. | Meine Mutter ist heute sehr *glücklich*. | Mi madre está muy *feliz* hoy. | Annem bugün çok *mutlu*.
+de: also froh; near fröhlich
+es: also contento
+
+[sad]
+ex: Why is she so *sad*? | Warum ist sie so *traurig*? | ¿Por qué está tan *triste*? | Neden bu kadar *üzgün*?
+
+[angry]
+ex: My father is very *angry*. | Mein Vater ist sehr *wütend*. | Mi padre está muy *enfadado*. | Babam çok *kızgın*.
+de: also böse, sauer
+es: also enojado
+tr: also öfkeli, sinirli
+
+[kind]
+ex: The new doctor is very *kind*. | Der neue Arzt ist sehr *nett*. | El nuevo médico es muy *amable*. | Yeni doktor çok *nazik*.
+en: also nice, friendly
+de: also freundlich, lieb
+es: also simpático
+tr: also kibar
+
+[colour]
+ex: What *colour* is your car? | Welche *Farbe* hat dein Auto? | ¿De qué *color* es tu coche? | Araban ne *renk*?
+en: var color
+de: pl Farben
+
+[red]
+ex: The apple is *red*. | Der Apfel ist *rot*. | La manzana es *roja*. | Elma *kırmızı*.
+tr: near kızıl
+
+[blue]
+ex: The sea is *blue* today. | Das Meer ist heute *blau*. | Hoy el mar está *azul*. | Deniz bugün *mavi*.
+
+[green]
+ex: The tree is *green* in summer. | Der Baum ist im Sommer *grün*. | En verano el árbol está *verde*. | Ağaç yazın *yeşil*.
+
+[yellow]
+ex: The small flower is *yellow*. | Die kleine Blume ist *gelb*. | La flor pequeña es *amarilla*. | Küçük çiçek *sarı*.
+
+[black]
+ex: My bag is *black*. | Meine Tasche ist *schwarz*. | Mi bolso es *negro*. | Çantam *siyah*.
+tr: also kara
+
+[white]
+ex: The snow is *white*. | Der Schnee ist *weiß*. | La nieve es *blanca*. | Kar *beyaz*.
+tr: near ak
+
+[brown]
+ex: The horse is *brown*. | Das Pferd ist *braun*. | El caballo es *marrón*. | At *kahverengi*.
+es: also café, castaño
+
+[much]
+ex: We have *a lot of* time. | Wir haben *viel* Zeit. | Tenemos *mucho* tiempo. | *Çok* zamanımız var.
+en: also much, many, lots of
+de: near sehr
+es: near muy
+tr: also bir sürü
+
+[little.quantity]
+ex: I have *little* time today. | Ich habe heute *wenig* Zeit. | Hoy tengo *poco* tiempo. | Bugün *az* zamanım var.
+en: also not much; near a little
+de: near ein bisschen
+es: near un poco
+tr: near biraz
+
+[more]
+ex: I need *more* money. | Ich brauche *mehr* Geld. | Necesito *más* dinero. | *Daha fazla* paraya ihtiyacım var.
+tr: also daha çok; near daha
+
+[everything]
+ex: *Everything* is expensive here. | *Alles* ist hier teuer. | Aquí *todo* es caro. | Burada *her şey* pahalı.
+en: near all
+de: near alle
+tr: near hepsi
+
+[full]
+ex: The glass is *full*. | Das Glas ist *voll*. | El vaso está *lleno*. | Bardak *dolu*.
+
+[empty]
+ex: The bottle is *empty*. | Die Flasche ist *leer*. | La botella está *vacía*. | Şişe *boş*.
+
+[important]
+ex: This exam is very *important*. | Diese Prüfung ist sehr *wichtig*. | Este examen es muy *importante*. | Bu sınav çok *önemli*.
+tr: also mühim
+
+[same]
+ex: Our names are the *same*. | Unsere Namen sind *gleich*. | Tenemos el *mismo* nombre. | İsimlerimiz *aynı*.
+de: also derselbe, dieselbe, dasselbe
+es: also igual
+
+[strong]
+ex: My brother is very *strong*. | Mein Bruder ist sehr *stark*. | Mi hermano es muy *fuerte*. | Erkek kardeşim çok *güçlü*.
+de: also kräftig
+tr: also kuvvetli
+
+[heavy]
+ex: This table is very *heavy*. | Dieser Tisch ist sehr *schwer*. | Esta mesa es muy *pesada*. | Bu masa çok *ağır*.
+
+[light.weight]
+ex: My new computer is very *light*. | Mein neuer Computer ist sehr *leicht*. | Mi ordenador nuevo es muy *ligero*. | Yeni bilgisayarım çok *hafif*.
+es: also liviano
+
+[quiet]
+ex: At night the street is *quiet*. | In der Nacht ist die Straße *ruhig*. | Por la noche la calle está *tranquila*. | Sokak gece *sessiz*.
+de: also leise, still
+es: also silencioso
+tr: also sakin
+
+[really]
+ex: Is that *really* your dog? | Ist das *wirklich* dein Hund? | ¿Es *de verdad* tu perro? | Bu *gerçekten* senin köpeğin mi?
+en: also truly
+de: also echt
+es: also realmente, en serio
+tr: also cidden, sahiden
+
+[only]
+ex: I have *only* ten euros. | Ich habe *nur* zehn Euro. | *Solo* tengo diez euros. | *Sadece* on avrom var.
+en: also just
+es: also solamente, únicamente; var sólo
+tr: also yalnızca, yalnız
+
+[a-little]
+ex: I speak *a little* Spanish. | Ich spreche *ein bisschen* Spanisch. | Hablo *un poco* de español. | *Biraz* İspanyolca konuşuyorum.
+en: also a bit; near little
+de: also ein wenig, etwas; near wenig
+es: also un poquito; near poco
+tr: also azıcık; near az
+
+[well.adv]
+ex: You speak German very *well*. | Du sprichst sehr *gut* Deutsch. | Hablas alemán muy *bien*. | Çok *iyi* Almanca konuşuyorsun.
+en: near good
+es: near bueno
+tr: near güzel
+
+[cry]
+ex: The baby *cries* at night. | Das Baby *weint* in der Nacht. | El bebé *llora* por la noche. | Bebek gece *ağlıyor*.
