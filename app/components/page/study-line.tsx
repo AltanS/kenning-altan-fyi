@@ -1,0 +1,128 @@
+/** A sentence in the language the reader studies. Each word is a button, and its note opens under the line. */
+import { useId, useRef, useState, type KeyboardEvent } from 'react';
+import { useTranslation } from 'react-i18next';
+
+import { useEscape } from '#app/components/page/use-escape';
+import { WordNote } from '#app/components/page/word-note';
+import type { Lang } from '#app/lib/lang';
+import { lineTokens, nextWord } from '#app/lib/page/tokens';
+import { cn } from '#app/lib/utils';
+
+export interface StudyLineProps {
+  text: string;
+  lang: Lang;
+  /** The language the notes explain the words in. */
+  into: Lang;
+  /** The same sentence in `into`, kept with a word as its context. */
+  gloss: string | null;
+  entryId: string | null;
+  goesIntoPractice?: boolean;
+  size?: 'large' | 'small';
+}
+
+/** An ink line under each word, and the marker over the open one. The marker is the one amber thing in the line. */
+const WORD = cn(
+  'relative -mx-[0.06em] max-w-full cursor-pointer whitespace-normal border-b border-brand-ink/50 bg-[linear-gradient(var(--color-primary),var(--color-primary))] bg-[length:0_100%] bg-no-repeat px-[0.14em] pt-[0.1em] pb-[0.06em] leading-tight',
+  // The word is as high as its letters, the place to tap is 44 px.
+  'before:absolute before:inset-x-0 before:top-1/2 before:h-11 before:-translate-y-1/2',
+  'hover:border-brand-ink hover:shadow-[inset_0_-1px_0_var(--color-brand-ink)]',
+  'aria-expanded:rounded-[3px] aria-expanded:border-transparent aria-expanded:bg-[length:100%_100%] aria-expanded:text-primary-foreground aria-expanded:shadow-none',
+  'motion-safe:transition-[background-size,color] motion-safe:duration-150 motion-safe:ease-out',
+);
+
+export function StudyLine({
+  text,
+  lang,
+  into,
+  gloss,
+  entryId,
+  goesIntoPractice = true,
+  size = 'large',
+}: StudyLineProps) {
+  const { t } = useTranslation('translate');
+  const noteId = useId();
+  const line = useRef<HTMLDivElement>(null);
+  const buttons = useRef(new Map<number, HTMLButtonElement>());
+  const [open, setOpen] = useState<number | null>(null);
+  // One stop for the Tab key, and the arrows move inside the line.
+  const [stop, setStop] = useState(0);
+  const tokens = lineTokens(text);
+  const words = tokens.filter((token) => token.word !== '');
+  const opened = open === null ? undefined : words[open];
+
+  const close = (): void => {
+    if (open !== null) buttons.current.get(open)?.focus();
+    setOpen(null);
+  };
+  const onWordKey = (event: KeyboardEvent, at: number): void => {
+    const next = nextWord(event.key, { at, count: words.length });
+    if (next === null) return;
+    event.preventDefault();
+    setStop(next);
+    buttons.current.get(next)?.focus();
+  };
+  useEscape(line, open !== null, close);
+
+  return (
+    <div ref={line}>
+      <p lang={lang} className="sr-only">
+        {text}
+      </p>
+      <fieldset
+        aria-label={t('wordsGroup')}
+        className={cn(
+          'min-w-0 font-mono wrap-anywhere',
+          size === 'large' ? 'text-[1.375rem] leading-11' : 'text-lg leading-10',
+        )}
+        lang={lang}
+      >
+        {tokens.map((token) => {
+          if (token.word === '') return <span key={token.key}>{token.before} </span>;
+          const at = words.indexOf(token);
+          return (
+            // A mark stays with its word at the end of a line. A long word may still break inside.
+            <span key={token.key}>
+              <span className="whitespace-nowrap">
+                {token.before}
+                <button
+                  ref={(element) => {
+                    if (element === null) buttons.current.delete(at);
+                    if (element !== null) buttons.current.set(at, element);
+                  }}
+                  type="button"
+                  tabIndex={at === stop ? 0 : -1}
+                  aria-expanded={at === open}
+                  aria-controls={at === open ? noteId : undefined}
+                  className={WORD}
+                  onClick={() => {
+                    setStop(at);
+                    setOpen(at === open ? null : at);
+                  }}
+                  onKeyDown={(event) => onWordKey(event, at)}
+                >
+                  {token.word}
+                </button>
+                {token.after}
+              </span>{' '}
+            </span>
+          );
+        })}
+      </fieldset>
+      {opened !== undefined && open !== null && (
+        <WordNote
+          key={opened.key}
+          id={noteId}
+          surface={opened.word}
+          isFirst={open === 0}
+          lang={lang}
+          into={into}
+          sentence={text}
+          sentenceGloss={gloss}
+          entryId={entryId}
+          goesIntoPractice={goesIntoPractice}
+          onClose={close}
+        />
+      )}
+    </div>
+  );
+}

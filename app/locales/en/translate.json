@@ -26,7 +26,6 @@
   "copyFailed": "That did not reach your clipboard. Select the text and copy it by hand.",
   "wordsGroup": "Look up a word in this sentence",
   "viaEnglish": "The step through English",
-  "viaEnglishBody": "There is no direct engine for this pair. It reads the sentence in English first: {{text}}",
   "ruleHere": "A rule in this sentence",
   "today": "Today",
   "yesterday": "Yesterday",
@@ -36,5 +35,21 @@
   "yourNote": "Your note",
   "addNote": "Add a note",
   "noteSaved": "Note saved.",
-  "answer": "Translation"
+  "answer": "Translation",
+  "downloadedPercent": "{{n}} percent",
+  "metered": "Your device says that this connection is limited. The download counts against it.",
+  "needsTap": "{{pair}} is not on this device yet. The button above gets it.",
+  "otherTab": "Another Kenning tab is getting this pair. It goes on here when that is done.",
+  "weakPair": "The translation is weaker in this direction. Check a text that matters.",
+  "register": "English has one word for {{informal}} and {{formal}}. Check which one this sentence uses.",
+  "moreDays": "Show older days",
+  "example": {
+    "source": "Where is the nearest stop?"
+  },
+  "betterGet": "Get the better translation",
+  "betterGetSize": "Get the better translation, {{size}}",
+  "betterGetting": "Getting it",
+  "betterAgain": "It is not ready yet. Tap once more.",
+  "betterFailed": "That did not work. The translation above stays.",
+  "betterOffline": "There is no network now. The translation above stays."
 }

@@ -1,0 +1,202 @@
+/**
+ * "/": the box, its answer, and the written page of what was looked up.
+ *
+ * TYPED TEXT STAYS HERE. It goes to the engine on this device, to the store on this device, and into the
+ * fragment of the address, which a browser never sends. It is in no path, no query, no log and no request.
+ */
+import { useCallback, useEffect, useEffectEvent, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useLocation, useNavigate } from 'react-router';
+
+import { Link } from '#app/components/link';
+import { DayList } from '#app/components/page/day-list';
+import { FirstExample, FirstHeading } from '#app/components/page/first-visit';
+import { PracticeStrip } from '#app/components/page/practice-strip';
+import { RunView } from '#app/components/page/run-view';
+import { TranslateBox } from '#app/components/page/translate-box';
+import { useAttempt } from '#app/components/page/use-attempt';
+import { useEngineStatus } from '#app/components/page/use-engine-status';
+import { useLexicon } from '#app/components/page/use-lexicon';
+import { useCalmState, useTranslateRun } from '#app/components/page/use-translate-run';
+import { useExplainLang } from '#app/components/page/use-unit-title';
+import type { Lang } from '#app/lib/lang';
+import { byDay, newestDays, otherDays } from '#app/lib/page/days';
+import { hashOf, readAddress } from '#app/lib/page/fragment';
+import { directionOf, firstPair, type Pair } from '#app/lib/page/pair';
+import { detectedLanguage, readRequest, startsDownload, type PageRequest } from '#app/lib/page/request';
+import { usePageServices } from '#app/lib/page/services';
+import { spokenAnswer } from '#app/lib/page/spoken-answer';
+import type { RunState } from '#app/lib/page/translate-run';
+import { localDay } from '#app/lib/store/entry-id';
+import type { EntryRow } from '#app/lib/store/ports';
+import { useLive, useStore } from '#app/lib/store/use-live';
+
+/** Older entries stand in the notebook. */
+const SHOWN = { count: 3, most: 24 };
+
+const LIST_PATIENCE_MS = 1500;
+
+interface Kept {
+  pair: Pair;
+  active: Lang | null;
+  entries: EntryRow[];
+}
+
+/** What the store holds for this screen, null until the first read. */
+function useKept(ui: Lang): Kept | null {
+  const store = useStore();
+  return useLive(
+    useCallback(async () => {
+      const [from, to, me, entries] = await Promise.all([
+        store.kv.get('sourceLanguage'),
+        store.kv.get('targetLanguage'),
+        store.rows.profile.get('me'),
+        store.rows.history.list(),
+      ]);
+      const first = firstPair(ui);
+      const pair = from === undefined || to === undefined || from === to ? first : { from, to };
+      return { pair, active: me?.kind === 'person' ? me.activeLang : null, entries };
+    }, [store, ui]),
+    null,
+  );
+}
+
+function entryIdOf(state: RunState): string | null {
+  return state.step === 'word' || state.step === 'sentence' ? state.entryId : null;
+}
+
+function WrittenPage({ kept, shownId, ui }: { kept: Kept; shownId: string | null; ui: Lang }) {
+  const { t } = useTranslation('translate');
+  const { entries, active } = kept;
+  // The entry that is open above is not written twice on one screen.
+  const days = newestDays(byDay(entries.filter((entry) => entry.id !== shownId)), SHOWN);
+  if (days.length === 0) return <p className="border-t py-3 text-sm text-muted-foreground">{t('emptyPage')}</p>;
+  // Each day brings its own room above, so the gap of the column is taken back.
+  return (
+    <div className="-mt-4">
+      <DayList days={days} others={otherDays(entries)} today={localDay(Date.now())} ui={ui} active={active} />
+      <Link
+        to="/history"
+        className="mt-4 inline-flex min-h-11 items-center text-sm underline underline-offset-4 hover:no-underline"
+      >
+        {t('olderPages')}
+      </Link>
+    </div>
+  );
+}
+
+function Page({ kept, ui }: { kept: Kept; ui: Lang }) {
+  const store = useStore();
+  const attempt = useAttempt();
+  const { detect, lexicon: readLexicon } = usePageServices();
+  const lexicon = useLexicon() ?? null;
+  const { hash } = useLocation();
+  const navigate = useNavigate();
+  const { run, state } = useTranslateRun(ui);
+  const drawn = useCalmState(state);
+  const [text, setText] = useState(() => readAddress(hash, kept.pair)?.text ?? '');
+  const [pair, setPair] = useState(() => readAddress(hash, kept.pair)?.pair ?? kept.pair);
+  /** The address whose text is on the screen already. */
+  const shownHash = useRef<string | null>(null);
+
+  const detected = pair.from === 'detect' ? detectedLanguage({ text, ui, lexicon, detect }) : null;
+  const direction = directionOf(pair, detected ?? ui, ui);
+  const request = text.trim() === '' ? null : readRequest({ text, pair, ui, lexicon, detect });
+  const status = useEngineStatus(direction, state.step);
+  // Without a text the cost is that of a sentence, so it is known before the first letter.
+  const cost = startsDownload(status, request ?? { needsEngine: true }) ? status : null;
+
+  const openAddress = useEffectEvent((address: string) => {
+    const asked = readAddress(address, pair);
+    if (asked === null) {
+      // "/" without a text: the tab was tapped, or the reader went back to the start.
+      setText('');
+      run.cancel();
+      return;
+    }
+    setText(asked.text);
+    setPair(asked.pair);
+    attempt('open-address', async () => {
+      // The word list decides whether this needs the engine, so it is asked first. A slow one is not waited for.
+      const list = await Promise.race([
+        readLexicon(),
+        new Promise<null>((resolve) => setTimeout(() => resolve(null), LIST_PATIENCE_MS)),
+      ]);
+      if (shownHash.current === address) run.open(readRequest({ ...asked, ui, lexicon: list, detect }));
+    });
+  });
+  useEffect(() => {
+    if (shownHash.current === hash) return;
+    const isStart = shownHash.current === null && hash === '';
+    shownHash.current = hash;
+    if (!isStart) openAddress(hash);
+  }, [hash, run]);
+  useEffect(
+    () => () => {
+      run.cancel();
+      shownHash.current = null;
+    },
+    [run],
+  );
+
+  const changePair = (next: Pair): void => {
+    setPair(next);
+    attempt('keep-pair', async () => {
+      await Promise.all([store.kv.set('sourceLanguage', next.from), store.kv.set('targetLanguage', next.to)]);
+    });
+  };
+  const start = (asked: PageRequest): void => {
+    run.submit(asked, status);
+    const next = hashOf({ text: asked.text, pair });
+    if (next === hash) return;
+    shownHash.current = next;
+    void navigate({ hash: next }, { preventScrollReset: true });
+  };
+
+  const busy = state.step === 'working' || state.step === 'getting' ? state.step : null;
+  const spoken = spokenAnswer(drawn);
+  const isFirst = kept.entries.length === 0;
+  const isQuiet = drawn.step === 'idle';
+  return (
+    <div className="mx-auto flex w-full max-w-2xl flex-col gap-4">
+      {isFirst && isQuiet && <FirstHeading />}
+      <TranslateBox
+        text={text}
+        pair={pair}
+        detected={detected}
+        direction={direction}
+        ui={ui}
+        cost={cost}
+        busy={drawn.step === 'working' || busy === 'getting' ? busy : null}
+        onText={setText}
+        onPair={changePair}
+        onSubmit={() => {
+          if (request !== null && busy === null) start(request);
+        }}
+      />
+      <output className="sr-only" lang={spoken?.lang}>
+        {spoken?.text}
+      </output>
+      <RunView
+        state={drawn}
+        ui={ui}
+        active={kept.active}
+        onAgain={start}
+        onCancel={run.cancel}
+        onImprove={run.improve}
+      />
+      {isQuiet && !isFirst && <PracticeStrip />}
+      {isFirst && isQuiet ?
+        <FirstExample ui={ui} />
+      : <WrittenPage kept={kept} shownId={entryIdOf(drawn)} ui={ui} />}
+    </div>
+  );
+}
+
+export function TranslateScreen() {
+  const ui = useExplainLang();
+  const kept = useKept(ui);
+  // Nothing for the few milliseconds of the first read: a heading for new readers must not flash at the others.
+  if (kept === null) return <div className="mx-auto w-full max-w-2xl" aria-busy="true" />;
+  return <Page kept={kept} ui={ui} />;
+}

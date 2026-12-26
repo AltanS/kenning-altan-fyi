@@ -7,17 +7,16 @@
  *   The reason for the whole feature is money. A word the corpus has never
  *   translated used to queue a paid model call the moment it was searched. A
  *   reader who has brought their own dictionary should not pay for that until
- *   they say so. Three things keep the promise, and each is asserted here:
+ *   they say so. Two things keep the promise, and each is asserted here:
  *     1. The decision. Cookie set means the read-only resolver; cookie absent
  *        means the triggering resolver, untouched.
  *     2. The effect. Run through the REAL `panel.server` resolvers over faked
  *        reads, a deferred `none` calls no budget check, no rate limit and no
  *        enqueue, and an undeferred one still does. Asserting only the decision
  *        would pass on a loader that chose right and then called both anyway.
- *     3. The wiring. A phrase never reads the cookie, every loader return carries
- *        the flag, and the enrichment panel is not deferred. The loader needs a
- *        database to run, so this reads its source, the way
- *        `phrase-branch-routes-to-search-phrase.test.ts` does.
+ *
+ * THE SCREEN ITSELF HAS NO LOADER ANY MORE. That a search on the translate page starts
+ * no paid work is held by tests/unit/page/routes.test.ts.
  *
  * THE READS ARE FAKED THE WAY `translation-panel-gate.test.ts` FAKES THEM, and
  * for the same reason: `#drizzle/db` connects at module load, so it is stubbed to
@@ -25,7 +24,6 @@
  */
 import { describe, it, beforeEach, mock } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 
 import type { TranslationRow } from '#app/lib/translation/translations-query.server';
 import type { TranslationRunView } from '#app/models/translation-runs.server';
@@ -292,69 +290,5 @@ describe('what the real resolvers do under each choice', () => {
     fake.run = run('failed');
     assert.equal((await loaderPanel(true)).state, 'failed');
     assert.equal(calls.includes('enqueue'), false);
-  });
-});
-
-/** The loader, as text. Read once, questioned below. */
-const ROUTE_SOURCE = readFileSync(new URL('../../app/routes/translate.tsx', import.meta.url), 'utf8');
-
-/** The body of the loader's phrase branch, matched by shape the way the phrase-branch test does. */
-function phraseBranchBody(): string {
-  const match = /if \(\w+\.isPhrase\) \{([\s\S]*?)\n {2}\}/.exec(ROUTE_SOURCE);
-  assert.ok(match, 'translate.tsx has no `if (<query>.isPhrase) { ... }` branch in its loader.');
-  return match[1] ?? '';
-}
-
-describe('the loader wires the gate into the single-word branch only', () => {
-  it('a phrase never reads the cookie, and says so in its return', () => {
-    const body = phraseBranchBody();
-    assert.doesNotMatch(
-      body,
-      /isDeviceDictionaryDirection|parseDeviceDictionaryCookie|cookieHeader|resolveWordTranslationPanel/,
-      'the phrase branch reads the device dictionary cookie. A phrase never uses it.',
-    );
-    assert.match(body, /deviceDictionary: false,/);
-  });
-
-  it('reads the cookie after the phrase branch has closed', () => {
-    const phrase = /if \(\w+\.isPhrase\) \{[\s\S]*?\n {2}\}/.exec(ROUTE_SOURCE);
-    assert.ok(phrase, 'no phrase branch');
-    const readAt = ROUTE_SOURCE.indexOf('isDeviceDictionaryDirection({');
-    assert.ok(readAt > -1, 'the loader no longer reads the device dictionary cookie');
-    assert.ok(readAt > phrase.index + phrase[0].length, 'the cookie is read before the phrase branch has returned');
-  });
-
-  it('puts deviceDictionary in EVERY loader return: landing, phrase and word', () => {
-    const loaderSource = ROUTE_SOURCE.slice(
-      ROUTE_SOURCE.indexOf('export async function loader'),
-      ROUTE_SOURCE.indexOf('function paneTarget'),
-    );
-    const returns = [...loaderSource.matchAll(/\n {2,6}return \{/g)];
-    const flags = [...loaderSource.matchAll(/\n {2,6}deviceDictionary(?:: false)?,/g)];
-    assert.equal(returns.length, 3, 'the loader no longer has exactly three object returns');
-    assert.equal(flags.length, returns.length, 'a loader return is missing the deviceDictionary flag');
-    assert.equal(
-      [...loaderSource.matchAll(/deviceDictionary: false,/g)].length,
-      2,
-      'landing and phrase must say false',
-    );
-  });
-
-  it('routes the word panel through the gate and keeps the trigger call as the cookie-less path', () => {
-    assert.match(ROUTE_SOURCE, /resolveWordTranslationPanel\(\{\s*isDeferred: deviceDictionary,/);
-    assert.match(ROUTE_SOURCE, /trigger: \(\) =>\s*resolveTriggeredTranslationPanel\(db, \{\s*request,/);
-    assert.match(ROUTE_SOURCE, /read: \(\) =>\s*resolveTranslationPanel\(db, \{/);
-  });
-
-  it('defers the enrichment panel through its own gate, from the same flag (M209)', () => {
-    // This case used to assert the opposite, "leaves the enrichment panel
-    // un-deferred", when the explanation job was a follow-up. M209 deferred it,
-    // through `resolveWordEnrichmentPanel` and not through the translation gate;
-    // `enrichment-device-dictionary-gate.test.ts` holds the rest of that wiring.
-    assert.match(ROUTE_SOURCE, /resolveWordEnrichmentPanel\(\{\s*isDeferred: deviceDictionary,/);
-  });
-
-  it('defers the controller from the same flag the loader returned', () => {
-    assert.match(ROUTE_SOURCE, /deferred: deviceDictionary,/);
   });
 });

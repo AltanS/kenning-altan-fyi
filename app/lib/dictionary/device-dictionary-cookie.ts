@@ -40,9 +40,6 @@ import { isPairLanguage } from './language-pair';
 /** Where the list of imported pairs is mirrored for the server to read. */
 export const DEVICE_DICTIONARY_COOKIE = 'device-dict';
 
-/** 1 year, a durable per-device fact, like the language pair and the theme. */
-const MAX_AGE_SECONDS = 60 * 60 * 24 * 365;
-
 /** The separator between pairs inside the cookie value. */
 const PAIR_SEPARATOR = ',';
 
@@ -140,16 +137,15 @@ export function parseDeviceDictionaryCookie(header: string | null): ReadonlySet<
 }
 
 /**
- * CLIENT: mirror the pair list into the cookie, so the next request's loader
- * already knows it. No-op on the server.
+ * CLIENT: takes the cookie away. No-op on the server.
  *
- * 1 year, `Path=/`, `SameSite=Lax`, and not httpOnly, written the way
- * `writeLanguagePairCookie` writes the language pair and for the same reason.
- * An empty list writes an empty value, which the parser reads as no pairs.
+ * NOTHING WRITES THE LIST ANY MORE. No search runs on the server, so it has no decision left that needs the
+ * list, and the list of a reader's dictionaries stays on their device. The name and the argument stay until
+ * the settings card stops calling it. Until then every call removes what an older version left behind.
  *
- * @param pairs Pair keys for every dictionary the device holds.
+ * @param _pairs Pair keys. They are not written anywhere.
  */
-export function writeDeviceDictionaryCookie(pairs: Iterable<string>): void {
+export function writeDeviceDictionaryCookie(_pairs: Iterable<string>): void {
   if (globalThis.document === undefined) return;
-  document.cookie = `${DEVICE_DICTIONARY_COOKIE}=${serializeDeviceDictionaryPairs(pairs)}; Path=/; Max-Age=${MAX_AGE_SECONDS}; SameSite=Lax`;
+  document.cookie = `${DEVICE_DICTIONARY_COOKIE}=; Path=/; Max-Age=0; SameSite=Lax`;
 }

@@ -1,0 +1,105 @@
+import { Languages, TriangleAlert } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+
+import { NoteBox } from '#app/components/page/note-box';
+import { PackProgress } from '#app/components/page/pack-progress';
+import { SentenceCard } from '#app/components/page/sentence-card';
+import { StoppedNote } from '#app/components/page/stopped-note';
+import { usePairName } from '#app/components/page/use-pair-name';
+import { WaitWords } from '#app/components/page/wait-words';
+import { WaitingLines } from '#app/components/page/waiting-lines';
+import { WordCard } from '#app/components/page/word-card';
+import { studiedSide } from '#app/lib/page/pair';
+import { MAX_CHARS, type PageRequest } from '#app/lib/page/request';
+import type { RunState } from '#app/lib/page/translate-run';
+import type { Lang } from '#app/lib/lang';
+
+export interface RunViewProps {
+  state: RunState;
+  ui: Lang;
+  /** The language the reader is learning, when they said so. */
+  active: Lang | null;
+  onAgain: (request: PageRequest) => void;
+  onCancel: () => void;
+  onImprove: () => void;
+}
+
+function NeedsTap({ request }: { request: PageRequest }) {
+  const { t } = useTranslation('translate');
+  const pair = usePairName(request);
+  return (
+    <div>
+      <p className="flex gap-3 rounded-lg border p-4 text-sm">
+        <Languages className="size-5 shrink-0" aria-hidden="true" />
+        {t('needsTap', { pair })}
+      </p>
+      <WaitWords request={request} className="pt-4" />
+    </div>
+  );
+}
+
+/** The place of the answer. One lookup shows one thing here at a time. */
+export function RunView({ state, ui, active, onAgain, onCancel, onImprove }: RunViewProps) {
+  const { t, i18n } = useTranslation(['translate', 'states']);
+  switch (state.step) {
+    case 'idle':
+      return null;
+    case 'too-long':
+      return (
+        <NoteBox
+          icon={TriangleAlert}
+          title={t('states:tooLongTitle', { max: new Intl.NumberFormat(i18n.language).format(MAX_CHARS) })}
+          body={t('states:tooLongBody')}
+          isWarning
+        />
+      );
+    case 'working':
+      return (
+        <div className="rounded-2xl border bg-card px-5 pt-1 pb-5">
+          <WaitingLines label={t('submitting')} />
+        </div>
+      );
+    case 'needs-tap':
+      return <NeedsTap request={state.request} />;
+    case 'getting': {
+      const { request, progress, bytes, isElsewhere } = state;
+      return (
+        <PackProgress
+          request={request}
+          progress={progress}
+          bytes={bytes}
+          isElsewhere={isElsewhere}
+          onCancel={onCancel}
+        />
+      );
+    }
+    case 'stopped':
+      return <StoppedNote stopped={state} onAgain={() => onAgain(state.request)} />;
+    case 'sentence': {
+      const { request, answer, entryId, better } = state;
+      return (
+        <SentenceCard
+          key={entryId}
+          request={request}
+          answer={answer}
+          entryId={entryId}
+          studied={studiedSide(request, { active, ui })}
+          better={better}
+          onImprove={onImprove}
+        />
+      );
+    }
+    case 'word': {
+      const { request, answer, word, entryId } = state;
+      return (
+        <WordCard
+          key={entryId}
+          answer={answer}
+          word={word}
+          entryId={entryId}
+          studied={studiedSide(request, { active, ui })}
+        />
+      );
+    }
+  }
+}
