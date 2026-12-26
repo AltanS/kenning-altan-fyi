@@ -24,10 +24,9 @@ function readUrl(): URL {
 /** The server. Each test file creates its own database on it and drops it again. */
 export const SERVER_URL = readUrl();
 export const DB_NAME = `kenning_sync_${randomUUID().replaceAll('-', '')}`;
-export const DB_HOST = SERVER_URL.hostname;
 
 Object.assign(process.env, {
-  DB_HOST,
+  DB_HOST: SERVER_URL.hostname,
   DB_PORT: SERVER_URL.port === '' ? '5432' : SERVER_URL.port,
   DB_USER: decodeURIComponent(SERVER_URL.username),
   DB_PASSWORD: decodeURIComponent(SERVER_URL.password),

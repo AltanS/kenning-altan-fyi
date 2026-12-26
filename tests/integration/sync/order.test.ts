@@ -6,7 +6,7 @@
  * happens when row 2 becomes visible before row 1. So these cases talk to the
  * model with many real connections at once.
  */
-import { DB_HOST, listRow, newReader } from './harness';
+import { listRow, newReader } from './harness';
 
 import assert from 'node:assert/strict';
 import { EventEmitter, once } from 'node:events';
@@ -27,7 +27,6 @@ function pageOf(outcome: PullOutcome) {
 describe('the order of the rows of one account', () => {
   it(
     'gives a constant reader every row of 40 parallel pushes, once and in order',
-    { skip: !DB_HOST ? 'needs a live Postgres: PG_URL' : false },
     async () => {
       const { userId } = await newReader();
       const db = getRawDb();
@@ -71,7 +70,6 @@ describe('the order of the rows of one account', () => {
 
   it(
     'lets a second push wait for the first, while a pull answers at once and shows nothing half done',
-    { skip: !DB_HOST ? 'needs a live Postgres: PG_URL' : false },
     async () => {
       const { userId } = await newReader();
       const db = getRawDb();
@@ -105,7 +103,6 @@ describe('the order of the rows of one account', () => {
 
   it(
     'does not let the push of one account wait for another account',
-    { skip: !DB_HOST ? 'needs a live Postgres: PG_URL' : false },
     async () => {
       const [one, other] = await Promise.all([newReader(), newReader()]);
       const db = getRawDb();

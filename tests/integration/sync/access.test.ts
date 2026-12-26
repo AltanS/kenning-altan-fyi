@@ -1,7 +1,7 @@
 /**
  * Who may reach the synced rows, and in which order a request is refused.
  */
-import { DB_HOST, listRow, newReader, read, send } from './harness';
+import { listRow, newReader, read, send } from './harness';
 
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
@@ -17,7 +17,6 @@ import { getRawDb } from '../../../drizzle/db';
 import { syncRows, users } from '../../../drizzle/schema';
 import { pullAnswer, pushAnswer, refusal } from './schemas';
 
-const NO_DATABASE = 'needs a live Postgres: PG_URL';
 
 const routes = [
   { route: pushRoute, path: '/api/v2/sync/push', method: 'POST', wrongMethod: 'GET' },
@@ -38,7 +37,7 @@ function ask(reader: Reader): Promise<Response> {
 }
 
 describe('access to the synced rows', () => {
-  it('refuses in the order of the contract, on every route', { skip: !DB_HOST ? NO_DATABASE : false }, async () => {
+  it('refuses in the order of the contract, on every route', async () => {
     const [reader, other] = await Promise.all([newReader(), newReader()]);
     const tooOld = { 'X-Kenning-Sync': '1' };
     const forOther = { 'X-Kenning-Expected-User': String(other.userId) };
@@ -59,7 +58,7 @@ describe('access to the synced rows', () => {
     }
   });
 
-  it('never shows or changes a row of another account', { skip: !DB_HOST ? NO_DATABASE : false }, async () => {
+  it('never shows or changes a row of another account', async () => {
     const [reader, other] = await Promise.all([newReader(), newReader()]);
     const mine = await pushSameId(reader, { name: 'mine', l: 1 });
     const theirs = await pushSameId(other, { name: 'theirs', l: 9 });
@@ -73,7 +72,7 @@ describe('access to the synced rows', () => {
     assert.equal(crossed.status, 409);
   });
 
-  it('forgets every row with the account', { skip: !DB_HOST ? NO_DATABASE : false }, async () => {
+  it('forgets every row with the account', async () => {
     const reader = await newReader();
     const json = { deviceId: 'device-a', epoch: null, rows: [listRow('one')] };
     await send(pushRoute, { path: '/api/v2/sync/push', reader, json });
@@ -81,7 +80,7 @@ describe('access to the synced rows', () => {
     assert.deepEqual(await getRawDb().select().from(syncRows).where(eq(syncRows.userId, reader.userId)), []);
   });
 
-  it('slows down one account that asks too often, and no other', { skip: !DB_HOST ? NO_DATABASE : false }, async () => {
+  it('slows down one account that asks too often, and no other', async () => {
     const [busy, quiet] = await Promise.all([newReader(), newReader()]);
     for (let asked = 0; asked < SYNC_LIMITS.requestsPerMinute; asked += 1) {
       assert.equal((await ask(busy)).status, 200);

@@ -2,7 +2,7 @@
  * The three small endpoints beside the sync: languages of headwords, who is
  * signed in, and whether the packs are on the disk.
  */
-import { DB_HOST, newReader, read, send } from './harness';
+import { newReader, read, send } from './harness';
 
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
@@ -25,13 +25,12 @@ import { getRawDb } from '../../../drizzle/db';
 import { headwords, sources, users } from '../../../drizzle/schema';
 import { refusal } from './schemas';
 
-const NO_DATABASE = 'needs a live Postgres: PG_URL';
 
 describe('POST /api/v2/headwords/languages', () => {
   const path = '/api/v2/headwords/languages';
   const languages = z.strictObject({ languages: z.record(z.string(), z.enum(LANGS)) });
 
-  it('names the language of the ids it knows, and leaves out the others', { skip: !DB_HOST ? NO_DATABASE : false }, async () => {
+  it('names the language of the ids it knows, and leaves out the others', async () => {
     const reader = await newReader();
     const db = getRawDb();
     const [source] = await db
@@ -49,7 +48,7 @@ describe('POST /api/v2/headwords/languages', () => {
     assert.deepEqual((await read(await send(languagesRoute, { path, reader, json: { ids: [] } }), languages)).body, { languages: {} });
   });
 
-  it('takes a thousand ids and not one more', { skip: !DB_HOST ? NO_DATABASE : false }, async () => {
+  it('takes a thousand ids and not one more', async () => {
     const reader = await newReader();
     const ids = Array.from({ length: 1000 }, () => randomUUID());
     assert.equal((await send(languagesRoute, { path, reader, json: { ids } })).status, 200);
@@ -70,7 +69,7 @@ async function askMe(cookie?: string) {
 }
 
 describe('GET /api/me', () => {
-  it('names the reader, and nobody without a session', { skip: !DB_HOST ? NO_DATABASE : false }, async () => {
+  it('names the reader, and nobody without a session', async () => {
     const reader = await newReader();
     const { userId: id, email, cookie } = reader;
     assert.deepEqual((await askMe(cookie)).user, { id, email, name: null, isAdmin: false });
@@ -101,7 +100,7 @@ describe('GET /api/ready', () => {
     await rm(dir, { recursive: true });
   });
 
-  it('compares the manifest with the files, by name and size', { skip: !DB_HOST ? NO_DATABASE : false }, async () => {
+  it('compares the manifest with the files, by name and size', async () => {
     assert.deepEqual(await askReady(), { status: 503, ready: false, problems: [{ problem: 'no-manifest' }] });
     await writeFile(join(dir, 'manifest.json'), '{');
     assert.deepEqual((await askReady()).problems, [{ problem: 'bad-manifest' }]);

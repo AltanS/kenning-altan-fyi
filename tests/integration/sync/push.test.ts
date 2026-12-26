@@ -1,7 +1,7 @@
 /**
  * What a push stores, what it hands back, and what it refuses.
  */
-import { DB_HOST, listRow, newReader, read, send } from './harness';
+import { listRow, newReader, read, send } from './harness';
 
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
@@ -17,7 +17,6 @@ import { searchHistory, syncRows, syncUsers } from '../../../drizzle/schema';
 import type { TestUserSession } from '../../fixtures/user-session';
 import { pushAnswer, refusal } from './schemas';
 
-const NO_DATABASE = 'needs a live Postgres: PG_URL';
 
 function push(reader: TestUserSession, rows: readonly object[]): Promise<Response> {
   return send(pushRoute, { path: '/api/v2/sync/push', reader, json: { deviceId: 'device-a', epoch: null, rows } });
@@ -71,6 +70,7 @@ const samples = {
     entryId: null,
     context: null,
     contextGloss: null,
+    contextForm: null,
     addedAt: at,
     lookups: 1,
     lastLookupAt: at,
@@ -95,7 +95,6 @@ const sampleRows = Object.entries(samples).map(([c, p]) => ({ c, id: 'one', l: 1
 describe('POST /api/v2/sync/push', () => {
   it(
     'stores one row of every collection of the contract, with fields it does not know',
-    { skip: !DB_HOST ? NO_DATABASE : false },
     async () => {
       const reader = await newReader();
       const fromTheFuture = sampleRows.map((row) => ({ ...row, p: { ...row.p, addedNextYear: { deep: [1] } } }));
@@ -109,7 +108,7 @@ describe('POST /api/v2/sync/push', () => {
     },
   );
 
-  it('keeps the last write, by lamport and then by device id', { skip: !DB_HOST ? NO_DATABASE : false }, async () => {
+  it('keeps the last write, by lamport and then by device id', async () => {
     const reader = await newReader();
     const name = async () => (await stored(reader))[0]?.payload?.name;
 
@@ -130,7 +129,7 @@ describe('POST /api/v2/sync/push', () => {
     await assertCountersMatch(reader);
   });
 
-  it('changes nothing when a push is sent again', { skip: !DB_HOST ? NO_DATABASE : false }, async () => {
+  it('changes nothing when a push is sent again', async () => {
     const reader = await newReader();
     const rows = [listRow('one'), listRow('two')];
     await accepted(reader, rows);
@@ -140,7 +139,7 @@ describe('POST /api/v2/sync/push', () => {
     await assertCountersMatch(reader);
   });
 
-  it('keeps no content of a deleted row', { skip: !DB_HOST ? NO_DATABASE : false }, async () => {
+  it('keeps no content of a deleted row', async () => {
     const reader = await newReader();
     await accepted(reader, [listRow('list')]);
     await accepted(reader, [{ ...listRow('list'), l: 2, del: true, p: null }]);
@@ -149,7 +148,7 @@ describe('POST /api/v2/sync/push', () => {
     await assertCountersMatch(reader);
   });
 
-  it('never changes or deletes a review', { skip: !DB_HOST ? NO_DATABASE : false }, async () => {
+  it('never changes or deletes a review', async () => {
     const reader = await newReader();
     const review = sampleRows.find(({ c }) => c === 'reviews');
     if (review === undefined) throw new Error('the samples have no review');
@@ -161,7 +160,7 @@ describe('POST /api/v2/sync/push', () => {
     assert.equal(row?.payload?.rating, 'good');
   });
 
-  it('refuses a bad row by name and stores the rest', { skip: !DB_HOST ? NO_DATABASE : false }, async () => {
+  it('refuses a bad row by name and stores the rest', async () => {
     const reader = await newReader();
     const good = Array.from({ length: 499 }, (_, index) => listRow(`good ${index}`));
     const nul = await accepted(reader, [...good, listRow('bad', { name: 'pasted\u0000text' })]);
@@ -190,7 +189,7 @@ describe('POST /api/v2/sync/push', () => {
     assert.deepEqual((await stored(reader)).slice(499).map(({ rowId }) => rowId), ['still fine']);
   });
 
-  it('refuses a row that nests too deep for Postgres, and stores the rest', { skip: !DB_HOST ? NO_DATABASE : false }, async () => {
+  it('refuses a row that nests too deep for Postgres, and stores the rest', async () => {
     const reader = await newReader();
     const rows = [listRow('deep', { name: 'DEEP' }), listRow('fine')];
     // Built as text, because `JSON.stringify` runs out of stack on it as well.
@@ -203,7 +202,7 @@ describe('POST /api/v2/sync/push', () => {
     assert.deepEqual((await stored(reader)).map(({ rowId }) => rowId), ['fine']);
   });
 
-  it('keeps text that only looks like a bad character', { skip: !DB_HOST ? NO_DATABASE : false }, async () => {
+  it('keeps text that only looks like a bad character', async () => {
     const reader = await newReader();
     const names = ['\\u0000', '\\\\u0000', '\\ud83d', '👋 \ud83d\ude00', '\ufffd', '\u0001'];
     const body = await accepted(reader, names.map((name, index) => listRow(`name ${index}`, { name })));
@@ -211,7 +210,7 @@ describe('POST /api/v2/sync/push', () => {
     assert.deepEqual((await stored(reader)).map(({ payload }) => payload?.name), names);
   });
 
-  it('refuses a body it cannot read, and stores nothing of it', { skip: !DB_HOST ? NO_DATABASE : false }, async () => {
+  it('refuses a body it cannot read, and stores nothing of it', async () => {
     const reader = await newReader();
     const path = '/api/v2/sync/push';
     const envelope = { deviceId: 'device-a', epoch: null, rows: [listRow('one')] };
@@ -233,7 +232,7 @@ describe('POST /api/v2/sync/push', () => {
     assert.deepEqual(await stored(reader), []);
   });
 
-  it('stops reading a stream that never says how long it is', { skip: !DB_HOST ? NO_DATABASE : false }, async () => {
+  it('stops reading a stream that never says how long it is', async () => {
     const reader = await newReader();
     let sent = 0;
     const endless = new ReadableStream<Uint8Array>({
@@ -247,7 +246,7 @@ describe('POST /api/v2/sync/push', () => {
     assert.ok(sent <= SYNC_LIMITS.pushBytes + 3 * 65_536, `it read ${sent} bytes`);
   });
 
-  it('stops at the limit of the account, in rows and in bytes', { skip: !DB_HOST ? NO_DATABASE : false }, async () => {
+  it('stops at the limit of the account, in rows and in bytes', async () => {
     const limits = [{ rowCount: SYNC_LIMITS.accountRows }, { payloadBytes: SYNC_LIMITS.accountBytes }];
     for (const full of limits) {
       const reader = await newReader();
@@ -259,7 +258,7 @@ describe('POST /api/v2/sync/push', () => {
     }
   });
 
-  it('keeps the newest lookups only', { skip: !DB_HOST ? NO_DATABASE : false }, async () => {
+  it('keeps the newest lookups only', async () => {
     const reader = await newReader();
     const lookups: WireRow[] = Array.from({ length: HISTORY_KEEP + 120 }, (_, index) => ({
       c: 'history', id: `lookup ${index}`, l: 1, d: 'device-a', u: at + index, del: false, p: samples.history,
@@ -274,7 +273,7 @@ describe('POST /api/v2/sync/push', () => {
     await assertCountersMatch(reader);
   });
 
-  it('deletes a lookup from the old log too, and only that one', { skip: !DB_HOST ? NO_DATABASE : false }, async () => {
+  it('deletes a lookup from the old log too, and only that one', async () => {
     const [reader, other] = await Promise.all([newReader(), newReader()]);
     const db = getRawDb();
     const old = ['Haus', 'Baum'].flatMap((query) =>

@@ -1,7 +1,7 @@
 /**
  * What a pull hands out, page by page, and when it tells a device to start again.
  */
-import { DB_HOST, listRow, newReader, read, send } from './harness';
+import { listRow, newReader, read, send } from './harness';
 
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
@@ -19,7 +19,6 @@ import { syncUsers } from '../../../drizzle/schema';
 import type { TestUserSession } from '../../fixtures/user-session';
 import { epochChanged, pullAnswer, pushAnswer, refusal } from './schemas';
 
-const NO_DATABASE = 'needs a live Postgres: PG_URL';
 
 function pull(reader: TestUserSession, query: Record<string, string>): Promise<Response> {
   return send(pullRoute, { path: `/api/v2/sync/pull?${new URLSearchParams(query)}`, method: 'GET', reader });
@@ -44,13 +43,13 @@ function epochRowOf(reader: TestUserSession) {
 }
 
 describe('GET /api/v2/sync/pull', () => {
-  it('answers a new account with an empty page and writes nothing', { skip: !DB_HOST ? NO_DATABASE : false }, async () => {
+  it('answers a new account with an empty page and writes nothing', async () => {
     const reader = await newReader();
     assert.deepEqual(await page(reader, { since: '0' }), { epoch: null, rows: [], cursor: 0, more: false, blobVersion: 0 });
     assert.deepEqual(await epochRowOf(reader), []);
   });
 
-  it('gives back what was pushed, with deletes, and nothing twice', { skip: !DB_HOST ? NO_DATABASE : false }, async () => {
+  it('gives back what was pushed, with deletes, and nothing twice', async () => {
     const reader = await newReader();
     const gone = { ...listRow('gone'), del: true as const, p: null };
     const sent = [listRow('one'), gone];
@@ -66,7 +65,7 @@ describe('GET /api/v2/sync/pull', () => {
     assert.deepEqual((await page(reader, { since: '2', epoch })).rows, []);
   });
 
-  it('hands out pages that together hold every row', { skip: !DB_HOST ? NO_DATABASE : false }, async () => {
+  it('hands out pages that together hold every row', async () => {
     const reader = await newReader();
     const ids = Array.from({ length: 7 }, (_, index) => `row ${index}`);
     const epoch = await given(reader, ids);
@@ -77,7 +76,7 @@ describe('GET /api/v2/sync/pull', () => {
     assert.deepEqual([first, second, third].flatMap(({ rows }) => rows.map(({ id }) => id)), ids);
   });
 
-  it('keeps a page near its byte limit, and passes a full page on', { skip: !DB_HOST ? NO_DATABASE : false }, async () => {
+  it('keeps a page near its byte limit, and passes a full page on', async () => {
     const reader = await newReader();
     const epoch = await given(reader, Array.from({ length: 200 }, (_, index) => `large ${index}`), 'x'.repeat(8000));
     const response = await pull(reader, { since: '0', epoch });
@@ -89,7 +88,7 @@ describe('GET /api/v2/sync/pull', () => {
     assert.equal(body.rows.length + rest.rows.length, 200);
   });
 
-  it('tells a device to start again when it knew another copy', { skip: !DB_HOST ? NO_DATABASE : false }, async () => {
+  it('tells a device to start again when it knew another copy', async () => {
     const reader = await newReader();
     const epoch = await given(reader, ['one', 'two']);
     const startAgain: Record<string, string>[] = [
@@ -108,7 +107,7 @@ describe('GET /api/v2/sync/pull', () => {
     assert.deepEqual(lost, { status: 409, body: { error: 'epoch-changed', epoch: null } });
   });
 
-  it('refuses a push that names another copy, and names an epoch that stays', { skip: !DB_HOST ? NO_DATABASE : false }, async () => {
+  it('refuses a push that names another copy, and names an epoch that stays', async () => {
     // The account has no row at all, as after a restore that lost it.
     const reader = await newReader();
     const json = { deviceId: 'device-a', epoch: randomUUID(), rows: [listRow('one')] };
@@ -119,7 +118,7 @@ describe('GET /api/v2/sync/pull', () => {
     assert.deepEqual((await page(reader, { since: '0', epoch: account?.epoch ?? '' })).rows, []);
   });
 
-  it('says when an old build has written the old document', { skip: !DB_HOST ? NO_DATABASE : false }, async () => {
+  it('says when an old build has written the old document', async () => {
     const reader = await newReader();
     const blob = { userId: reader.userId, payload: {}, sizeBytes: 2 };
     await putBlobIfVersionMatches({ ...blob, baseVersion: 0 });
@@ -129,7 +128,7 @@ describe('GET /api/v2/sync/pull', () => {
     assert.equal((await page(reader, { since: '1', epoch })).blobVersion, 2, 'also when there is no new row');
   });
 
-  it('refuses a query it cannot read, and caps the page size', { skip: !DB_HOST ? NO_DATABASE : false }, async () => {
+  it('refuses a query it cannot read, and caps the page size', async () => {
     const reader = await newReader();
     const bad: Record<string, string>[] = [
       {}, { since: '-1' }, { since: '1e3' }, { since: '' }, { since: '99999999999999999999' },

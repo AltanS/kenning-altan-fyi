@@ -1,7 +1,7 @@
 /**
  * The old lookups, questions and rooms reach the synced rows once.
  */
-import { DB_HOST, newReader, read, send } from './harness';
+import { newReader, read, send } from './harness';
 
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
@@ -16,7 +16,6 @@ import * as carryOverRoute from '../../../app/routes/api.v2.sync.carry-over';
 import { getRawDb } from '../../../drizzle/db';
 import { explanationAsks, explanations, rooms, searchHistory, syncRows, syncUsers } from '../../../drizzle/schema';
 
-const NO_DATABASE = 'needs a live Postgres: PG_URL';
 const answerSchema = z.strictObject({ state: z.enum(['copied', 'already']), rows: z.number() });
 
 type Reader = Awaited<ReturnType<typeof newReader>>;
@@ -82,7 +81,7 @@ function copied(reader: Reader) {
 }
 
 describe('POST /api/v2/sync/carry-over', () => {
-  it('copies everything once, also when two devices ask together', { skip: !DB_HOST ? NO_DATABASE : false }, async () => {
+  it('copies everything once, also when two devices ask together', async () => {
     const reader = await givenAnOldAccount();
     const answers = await Promise.all([carryOver(reader), carryOver(reader), carryOver(reader)]);
     assert.deepEqual(answers.toSorted((a, b) => b.rows - a.rows), [
@@ -108,7 +107,7 @@ describe('POST /api/v2/sync/carry-over', () => {
     assert.deepEqual({ rows: account?.rowCount, seq: account?.lastSeq }, { rows: 32, seq: 32 });
   });
 
-  it('copies rows that a device may send back after a restore', { skip: !DB_HOST ? NO_DATABASE : false }, async () => {
+  it('copies rows that a device may send back after a restore', async () => {
     const reader = await givenAnOldAccount();
     await carryOver(reader);
     const outcome = await pullRows(getRawDb(), { userId: reader.userId, since: 0, epoch: null, limit: 500, maxBytes: 1e6 });
@@ -121,7 +120,7 @@ describe('POST /api/v2/sync/carry-over', () => {
     assert.deepEqual({ accepted: accepted.length, rejected }, { accepted: 32, rejected: [] });
   });
 
-  it('loses against what a device has written before', { skip: !DB_HOST ? NO_DATABASE : false }, async () => {
+  it('loses against what a device has written before', async () => {
     const reader = await givenAnOldAccount();
     const { userId } = reader;
     const own = { c: 'history', l: 1, d: 'device-a', u: start } as const;
@@ -144,7 +143,7 @@ describe('POST /api/v2/sync/carry-over', () => {
     assert.deepEqual(await getRawDb().select().from(searchHistory).where(old), []);
   });
 
-  it('leaves out what the app cannot show', { skip: !DB_HOST ? NO_DATABASE : false }, async () => {
+  it('leaves out what the app cannot show', async () => {
     const reader = await newReader();
     const { userId } = reader;
     const search = { userId, toLanguage: 'en', at: new Date(start) };
@@ -157,7 +156,7 @@ describe('POST /api/v2/sync/carry-over', () => {
     assert.deepEqual((await copied(reader)).map(({ payload }) => payload?.translation), ['newer']);
   });
 
-  it('marks an account that has nothing to copy', { skip: !DB_HOST ? NO_DATABASE : false }, async () => {
+  it('marks an account that has nothing to copy', async () => {
     const reader = await newReader();
     assert.deepEqual(await carryOver(reader), { state: 'copied', rows: 0 });
     assert.deepEqual(await carryOver(reader), { state: 'already', rows: 0 });

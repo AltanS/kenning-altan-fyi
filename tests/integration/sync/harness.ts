@@ -5,7 +5,7 @@
  * IMPORT THIS FILE FIRST. It decides which database the application talks to, and
  * it refuses to run against any other one.
  */
-import { DB_HOST, DB_NAME, SERVER_URL } from './postgres-url';
+import { DB_NAME, SERVER_URL } from './postgres-url';
 
 import assert from 'node:assert/strict';
 import { after, before } from 'node:test';
@@ -20,8 +20,6 @@ import { SYNC_HEADER, SYNC_VERSION, type WireRow } from '../../../app/lib/sync/w
 import { CONFIG } from '../../../app/config';
 import { closePool, pool } from '../../../drizzle/db';
 import { createTestUserSession, type TestUserSession } from '../../fixtures/user-session';
-
-export { DB_HOST };
 
 async function onServer(statement: string): Promise<void> {
   const client = new pg.Client({ connectionString: SERVER_URL.href });

@@ -249,6 +249,14 @@ export const ROUTE_CLASSIFICATION = {
   },
   '$.tsx': { access: 'public', reason: 'The 404. Every unmatched URL lands here, signed in or not.' },
   'healthcheck.ts': { access: 'public', reason: 'Read by Docker and by Gatus, neither of which holds a session.' },
+  'api.ready.ts': {
+    access: 'public',
+    reason: 'Read by a deploy script without a session. It answers names and sizes from the public pack manifest.',
+  },
+  'api.me.ts': {
+    access: 'public',
+    reason: 'It answers who is signed in, and nobody is one of the answers. It shows a caller only their own account.',
+  },
   'api.build.ts': {
     access: 'public',
     reason:
@@ -350,6 +358,22 @@ export const ROUTE_CLASSIFICATION = {
   'api.v1.sync.blob.ts': {
     access: 'gated-inline',
     reason: 'Reads the session and answers 401 in JSON. The document belongs to one user.',
+  },
+  'api.v2.sync.push.ts': {
+    access: 'gated-inline',
+    reason: '`serveSync` answers 401 in JSON before the body is read. The account comes from the session only.',
+  },
+  'api.v2.sync.pull.ts': {
+    access: 'gated-inline',
+    reason: '`serveSync` answers 401 in JSON. The account comes from the session only.',
+  },
+  'api.v2.sync.carry-over.ts': {
+    access: 'gated-inline',
+    reason: '`serveSync` answers 401 in JSON. It copies the rows of the signed-in account only.',
+  },
+  'api.v2.headwords.languages.ts': {
+    access: 'gated-inline',
+    reason: '`serveSync` answers 401 in JSON. It reads the shared dictionary, no personal row.',
   },
 
   // ── The bearer-token REST surface, inherited from ts-factory-stack ─────

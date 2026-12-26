@@ -132,6 +132,7 @@ const payloadSchemas = {
     entryId: z.string().nullable(),
     context: z.string().nullable(),
     contextGloss: z.string().nullable(),
+    contextForm: z.string().nullable(),
     addedAt: z.number(),
     lookups: z.number(),
     lastLookupAt: z.number(),
