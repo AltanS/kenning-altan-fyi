@@ -1,0 +1,289 @@
+{
+  "schema": 1,
+  "id": "de.a1.03",
+  "lang": "de",
+  "order": 3,
+  "level": "A1",
+  "title": {"en": "Der Tisch, die Lampe, das Buch", "de": "Der Tisch, die Lampe, das Buch"},
+  "goal": {"en": "Name the things around you and say what they are like.", "de": "Du nennst die Dinge um dich herum und sagst, wie sie sind."},
+  "requires": ["de.a1.01"],
+  "rule": {
+    "short": {
+      "en": "Every noun has der, die or das: der Tisch, die Lampe, das Buch. Learn it with the word.",
+      "de": "Jedes Nomen hat der, die oder das: der Tisch, die Lampe, das Buch. Lerne es mit dem Wort."
+    },
+    "body": {
+      "en": "Every German noun belongs to one of three groups: {der Tisch}, {die Lampe}, {das Buch}. The group is called gender. It is a fact about the word, not about the thing, so learn {der}, {die} or {das} together with the noun.\n\n\"A\" is {ein} for der and das words: {ein Tisch}, {ein Buch}. For die words it is {eine}: {eine Lampe}.\n\nWhen you speak about the thing again, the small word follows the group. {Der Tisch ist neu. Er ist groß.} {Die Lampe ist alt. Sie ist schön.} {Das Buch ist gut. Es ist neu.}\n\nWords for one thing need {der} or {ein} before them: {Das ist ein Tisch.}",
+      "de": "Jedes deutsche Nomen gehört zu einer von drei Gruppen: {der Tisch}, {die Lampe}, {das Buch}. Die Gruppe heißt Genus. Sie gehört zum Wort und nicht zum Ding, deshalb lernst du {der}, {die} oder {das} immer mit dem Nomen.\n\nBei Wörtern mit der und das heißt es {ein}: {ein Tisch}, {ein Buch}. Bei Wörtern mit die heißt es {eine}: {eine Lampe}.\n\nSprichst du noch einmal über das Ding, folgt das kleine Wort der Gruppe. {Der Tisch ist neu. Er ist groß.} {Die Lampe ist alt. Sie ist schön.} {Das Buch ist gut. Es ist neu.}\n\nEin einzelnes Ding braucht ein Wort wie {der} oder {ein} davor: {Das ist ein Tisch.}"
+    },
+    "table": {
+      "head": [{"en": "Group", "de": "Gruppe"}, {"en": "the", "de": "bestimmt"}, {"en": "a", "de": "unbestimmt"}, {"en": "it", "de": "Ersatz"}],
+      "rows": [
+        ["der", "|der| Tisch", "|ein| Tisch", "|er|"],
+        ["die", "|die| Lampe", "|eine| Lampe", "|sie|"],
+        ["das", "|das| Buch", "|ein| Buch", "|es|"]
+      ]
+    },
+    "examples": [
+      {"target": "|Der| Tisch ist neu. |Er| ist groß.", "gloss": {"en": "The table is new. It is big.", "es": "La mesa es nueva. Es grande.", "tr": "Masa yeni. Büyük."}},
+      {"target": "Wo ist |die| Lampe?", "gloss": {"en": "Where is the lamp?", "es": "¿Dónde está la lámpara?", "tr": "Lamba nerede?"}},
+      {"target": "Das ist |ein| Buch.", "gloss": {"en": "This is a book.", "es": "Esto es un libro.", "tr": "Bu bir kitap."}},
+      {"target": "Hier ist |eine| Tasche.", "gloss": {"en": "Here is a bag.", "es": "Aquí hay un bolso.", "tr": "Burada bir çanta var."}}
+    ],
+    "contrast": {
+      "en": {
+        "en": "English has only \"the\" and calls every thing \"it\". In German a table is er, a lamp is sie and a book is es.",
+        "de": "Das Englische hat nur \"the\" und nennt jedes Ding \"it\". Im Deutschen ist ein Tisch er, eine Lampe sie und ein Buch es."
+      },
+      "es": {
+        "en": "Spanish has two groups, German has three, and they often differ: \"la mesa\" is der Tisch, \"el sol\" is die Sonne. Do not carry the Spanish article over.",
+        "de": "Das Spanische hat zwei Gruppen, das Deutsche drei, und oft passen sie nicht zusammen: \"la mesa\" ist der Tisch, \"el sol\" ist die Sonne. Übernimm den spanischen Artikel nicht."
+      },
+      "tr": {
+        "en": "Turkish has \"bir\" but no word for \"the\", and no groups. In German the noun nearly always has a small word before it, and \"o\" becomes er, sie or es.",
+        "de": "Das Türkische hat \"bir\", aber kein Wort für \"der\", und es hat keine Gruppen. Im Deutschen steht fast immer ein kleines Wort vor dem Nomen, und aus \"o\" wird er, sie oder es."
+      }
+    }
+  },
+  "tags": ["de.gender.article", "de.article.missing", "de.gender.thing-pronoun"],
+  "vocab": ["table", "chair", "lamp", "book", "bed", "bag", "key.lock", "house", "flat", "car", "big", "shine"],
+  "items": [
+    {
+      "id": "de.a1.03.01", "type": "choose",
+      "sentence": "___ Tisch ist alt.",
+      "gloss": {"en": "The table is old.", "es": "La mesa es vieja.", "tr": "Masa eski."},
+      "accepted": ["Der"],
+      "wrong": [
+        {"answer": "Die", "tag": "de.gender.article"},
+        {"answer": "Das", "tag": "de.gender.article"}
+      ]
+    },
+    {
+      "id": "de.a1.03.02", "type": "choose",
+      "sentence": "___",
+      "gloss": {"en": "That is a lamp.", "es": "Eso es una lámpara.", "tr": "Bu bir lamba."},
+      "accepted": ["Das ist eine Lampe."],
+      "wrong": [
+        {"answer": "Das ist ein Lampe.", "tag": "de.gender.article"},
+        {"answer": "Das ist Lampe.", "tag": "de.article.missing"}
+      ]
+    },
+    {
+      "id": "de.a1.03.03", "type": "choose",
+      "sentence": "Der Stuhl ist neu. ___ ist sehr schön.",
+      "gloss": {"en": "The chair is new. It is very nice.", "es": "La silla es nueva. Es muy bonita.", "tr": "Sandalye yeni. Çok güzel."},
+      "accepted": ["Er"],
+      "wrong": [
+        {"answer": "Es", "tag": "de.gender.thing-pronoun"},
+        {"answer": "Sie", "tag": "de.gender.thing-pronoun"}
+      ]
+    },
+    {
+      "id": "de.a1.03.04", "type": "choose",
+      "sentence": "Die Tasche ist teuer. Aber ___ ist schön.",
+      "gloss": {"en": "The bag is expensive. But it is beautiful.", "es": "El bolso es caro. Pero es bonito.", "tr": "Çanta pahalı. Ama güzel."},
+      "accepted": ["sie"],
+      "wrong": [
+        {"answer": "es", "tag": "de.gender.thing-pronoun"},
+        {"answer": "er", "tag": "de.gender.thing-pronoun"}
+      ]
+    },
+    {
+      "id": "de.a1.03.05", "type": "choose",
+      "sentence": "Wo ist ___ Buch?",
+      "gloss": {"en": "Where is the book?", "es": "¿Dónde está el libro?", "tr": "Kitap nerede?"},
+      "accepted": ["das"],
+      "wrong": [
+        {"answer": "der", "tag": "de.gender.article"},
+        {"answer": "die", "tag": "de.gender.article"}
+      ]
+    },
+    {
+      "id": "de.a1.03.06", "type": "choose",
+      "sentence": "___ Sonne scheint.",
+      "gloss": {"en": "The sun is shining.", "es": "El sol brilla.", "tr": "Güneş parlıyor."},
+      "accepted": ["Die"],
+      "wrong": [
+        {"answer": "Der", "tag": "de.gender.article"},
+        {"answer": "Das", "tag": "de.gender.article"}
+      ]
+    },
+    {
+      "id": "de.a1.03.07", "type": "gap",
+      "sentence": "___ Haus ist sehr groß.",
+      "cue": "der, die, das",
+      "gloss": {"en": "The house is very big.", "es": "La casa es muy grande.", "tr": "Ev çok büyük."},
+      "accepted": ["Das"],
+      "wrong": [
+        {"answer": "[Der|Die]", "tag": "de.gender.article"}
+      ]
+    },
+    {
+      "id": "de.a1.03.08", "type": "gap",
+      "sentence": "___ Schlüssel ist hier.",
+      "cue": "der, die, das",
+      "gloss": {"en": "The key is here.", "es": "La llave está aquí.", "tr": "Anahtar burada."},
+      "accepted": ["Der"],
+      "wrong": [
+        {"answer": "[Die|Das]", "tag": "de.gender.article"}
+      ]
+    },
+    {
+      "id": "de.a1.03.09", "type": "gap",
+      "sentence": "___ Milch ist kalt.",
+      "cue": "der, die, das",
+      "gloss": {"en": "The milk is cold.", "es": "La leche está fría.", "tr": "Süt soğuk."},
+      "accepted": ["Die"],
+      "wrong": [
+        {"answer": "[Der|Das]", "tag": "de.gender.article"}
+      ]
+    },
+    {
+      "id": "de.a1.03.10", "type": "gap",
+      "sentence": "___ Kind ist müde.",
+      "cue": "der, die, das",
+      "gloss": {"en": "The child is tired.", "es": "El niño está cansado.", "tr": "Çocuk yorgun."},
+      "accepted": ["Das"],
+      "wrong": [
+        {"answer": "[Der|Die]", "tag": "de.gender.article"}
+      ],
+      "why": {"en": "Kind is a das word, for a boy and for a girl.", "de": "Kind hat immer das, bei einem Jungen und bei einem Mädchen."}
+    },
+    {
+      "id": "de.a1.03.11", "type": "gap",
+      "sentence": "Das ist ___ Stuhl.",
+      "cue": "ein, eine",
+      "gloss": {"en": "This is a chair.", "es": "Esto es una silla.", "tr": "Bu bir sandalye."},
+      "accepted": ["ein"],
+      "wrong": [
+        {"answer": "eine", "tag": "de.gender.article"}
+      ]
+    },
+    {
+      "id": "de.a1.03.12", "type": "gap",
+      "sentence": "Das ist ___ Tasche.",
+      "cue": "ein, eine",
+      "gloss": {"en": "This is a bag.", "es": "Esto es un bolso.", "tr": "Bu bir çanta."},
+      "accepted": ["eine"],
+      "wrong": [
+        {"answer": "ein", "tag": "de.gender.article"}
+      ]
+    },
+    {
+      "id": "de.a1.03.13", "type": "gap",
+      "sentence": "Hier ist ___ Apfel.",
+      "cue": "ein, eine",
+      "gloss": {"en": "Here is an apple.", "es": "Aquí hay una manzana.", "tr": "Burada bir elma var."},
+      "accepted": ["ein"],
+      "wrong": [
+        {"answer": "eine", "tag": "de.gender.article"}
+      ]
+    },
+    {
+      "id": "de.a1.03.14", "type": "gap",
+      "sentence": "Das Bett ist neu. ___ ist sehr groß.",
+      "cue": "er, sie, es",
+      "gloss": {"en": "The bed is new. It is very big.", "es": "La cama es nueva. Es muy grande.", "tr": "Yatak yeni. Çok büyük."},
+      "accepted": ["Es"],
+      "wrong": [
+        {"answer": "[Er|Sie]", "tag": "de.gender.thing-pronoun"}
+      ]
+    },
+    {
+      "id": "de.a1.03.15", "type": "gap",
+      "sentence": "Die Wohnung ist klein. Aber ___ ist schön.",
+      "cue": "er, sie, es",
+      "gloss": {"en": "The apartment is small. But it is nice.", "es": "El piso es pequeño. Pero es bonito.", "tr": "Daire küçük. Ama güzel."},
+      "accepted": ["sie"],
+      "wrong": [
+        {"answer": "[es|er]", "tag": "de.gender.thing-pronoun"}
+      ]
+    },
+    {
+      "id": "de.a1.03.16", "type": "gap",
+      "sentence": "Wo ist der Schlüssel? ___ ist hier.",
+      "cue": "er, sie, es",
+      "gloss": {"en": "Where is the key? It is here.", "es": "¿Dónde está la llave? Está aquí.", "tr": "Anahtar nerede? Burada."},
+      "accepted": ["Er"],
+      "wrong": [
+        {"answer": "[Es|Sie]", "tag": "de.gender.thing-pronoun"}
+      ]
+    },
+    {
+      "id": "de.a1.03.17", "type": "gap",
+      "sentence": "Der Kaffee ist gut, aber ___ ist kalt.",
+      "cue": "er, sie, es",
+      "gloss": {"en": "The coffee is good, but it is cold.", "es": "El café está bueno, pero está frío.", "tr": "Kahve güzel ama soğuk."},
+      "accepted": ["er"],
+      "wrong": [
+        {"answer": "[es|sie]", "tag": "de.gender.thing-pronoun"}
+      ]
+    },
+    {
+      "id": "de.a1.03.18", "type": "translate",
+      "gloss": {"en": "The table is new.", "es": "La mesa es nueva.", "tr": "Masa yeni."},
+      "accepted": ["Der Tisch ist neu."],
+      "wrong": [
+        {"answer": "[Die|Das] Tisch ist neu.", "tag": "de.gender.article"},
+        {"answer": "Tisch ist neu.", "tag": "de.article.missing"}
+      ]
+    },
+    {
+      "id": "de.a1.03.19", "type": "translate",
+      "gloss": {"en": "That is a book.", "es": "Eso es un libro.", "tr": "Bu bir kitap."},
+      "accepted": ["Das ist ein Buch.", "[Dies|Dieses] ist ein Buch."],
+      "wrong": [
+        {"answer": "Das ist eine Buch.", "tag": "de.gender.article"},
+        {"answer": "Das ist Buch.", "tag": "de.article.missing"}
+      ]
+    },
+    {
+      "id": "de.a1.03.20", "type": "translate",
+      "gloss": {"en": "Where is the car?", "es": "¿Dónde está el coche?", "tr": "Araba nerede?"},
+      "accepted": ["Wo [ist|steht] das Auto?", "Wo [ist|steht] der Wagen?"],
+      "wrong": [
+        {"answer": "Wo ist [der|die] Auto?", "tag": "de.gender.article"},
+        {"answer": "Wo ist Auto?", "tag": "de.article.missing"}
+      ]
+    },
+    {
+      "id": "de.a1.03.21", "type": "translate",
+      "gloss": {"en": "The bag is old, but it is beautiful.", "es": "El bolso es viejo, pero es bonito.", "tr": "Çanta eski ama güzel."},
+      "accepted": ["Die [Tasche|Handtasche] ist alt, aber sie ist [schön|hübsch].", "Die [Tasche|Handtasche] ist alt, aber [schön|hübsch]."],
+      "wrong": [
+        {"answer": "Die Tasche ist alt, aber [es|er] ist [schön|hübsch].", "tag": "de.gender.thing-pronoun"},
+        {"answer": "[Der|Das] Tasche ist alt, aber [es|er|sie] ist schön.", "tag": "de.gender.article"}
+      ]
+    },
+    {
+      "id": "de.a1.03.22", "type": "translate",
+      "gloss": {"en": "The city is very beautiful.", "es": "La ciudad es muy bonita.", "tr": "Şehir çok güzel."},
+      "accepted": ["Die Stadt ist sehr [schön|hübsch]."],
+      "wrong": [
+        {"answer": "[Der|Das] Stadt ist sehr schön.", "tag": "de.gender.article"},
+        {"answer": "Stadt ist sehr schön.", "tag": "de.article.missing"}
+      ]
+    },
+    {
+      "id": "de.a1.03.23", "type": "translate",
+      "gloss": {"en": "Here is a key.", "es": "Aquí hay una llave.", "tr": "Burada bir anahtar var."},
+      "accepted": ["[Hier|Da] [ist|liegt] ein Schlüssel."],
+      "wrong": [
+        {"answer": "Hier ist eine Schlüssel.", "tag": "de.gender.article"},
+        {"answer": "Hier ist Schlüssel.", "tag": "de.article.missing"}
+      ]
+    },
+    {
+      "id": "de.a1.03.24", "type": "translate",
+      "gloss": {"en": "Where is the lamp? It is here.", "es": "¿Dónde está la lámpara? Está aquí.", "tr": "Lamba nerede? Burada."},
+      "accepted": ["Wo [ist|steht] die Lampe? [Sie|Die] [ist|steht] [hier|da]."],
+      "wrong": [
+        {"answer": "Wo ist die Lampe? [Es|Er] ist [hier|da].", "tag": "de.gender.thing-pronoun"},
+        {"answer": "Wo ist [der|das] Lampe? [Sie|Er|Es] ist [hier|da].", "tag": "de.gender.article"},
+        {"answer": "Wo ist Lampe? Sie ist [hier|da].", "tag": "de.article.missing"}
+      ]
+    }
+  ],
+  "triggers": {"slots": [], "words": ["der","die","das","ein","eine"]},
+  "checks": ["schema", "keys", "forms", "languagetool"]
+}

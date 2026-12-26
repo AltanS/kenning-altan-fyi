@@ -1,0 +1,297 @@
+{
+  "schema": 1,
+  "id": "de.a1.09",
+  "lang": "de",
+  "order": 9,
+  "level": "A1",
+  "title": {"en": "Mein Bruder, ihre Mutter", "de": "Mein Bruder, ihre Mutter"},
+  "goal": {"en": "Say whose family, whose things and whose home it is.", "de": "Du sagst, wessen Familie, wessen Sachen und wessen Zuhause es ist."},
+  "requires": ["de.a1.03", "de.a1.05"],
+  "rule": {
+    "short": {
+      "en": "The word follows the owner, its ending follows the noun: Emma und ihr Bruder, Emma und ihre Mutter.",
+      "de": "Das Wort folgt dem Besitzer, die Endung folgt dem Nomen: Emma und ihr Bruder, Emma und ihre Mutter."
+    },
+    "body": {
+      "en": "Two questions lead to the right word.\n\nFirst: whose is it? {ich} has {mein}, {du} has {dein}, {er} has {sein}, {sie} has {ihr}, {wir} has {unser}. For several people it is {ihr} again: {Ali und Emma suchen ihr Auto.} The polite form is {Ihr} with a capital letter.\n\nSecond: what follows? The endings are those of {ein}. Before der and das words there is none: {mein Bruder}, {mein Auto}. Before die words and before several things it is -e: {meine Mutter}, {meine Schuhe}.\n\nAs an object, der words take -en: {Ich suche meinen Schlüssel.}",
+      "de": "Zwei Fragen führen zum richtigen Wort.\n\nErstens: Wem gehört es? Zu {ich} gehört {mein}, zu {du} {dein}, zu {er} {sein}, zu {sie} {ihr}, zu {wir} {unser}. Bei mehreren Personen heißt es wieder {ihr}: {Ali und Emma suchen ihr Auto.} Die höfliche Form ist {Ihr} mit großem I.\n\nZweitens: Was folgt? Die Endungen sind wie bei {ein}. Vor Wörtern mit der und das steht keine: {mein Bruder}, {mein Auto}. Vor Wörtern mit die und vor mehreren Dingen steht -e: {meine Mutter}, {meine Schuhe}.\n\nAls Objekt bekommen Wörter mit der -en: {Ich suche meinen Schlüssel.}"
+    },
+    "table": {
+      "head": [{"en": "Owner", "de": "Besitzer"}, {"en": "der, das", "de": "der, das"}, {"en": "die, several", "de": "die, mehrere"}, {"en": "der as object", "de": "der als Objekt"}],
+      "rows": [
+        ["ich", "mein", "mein|e|", "mein|en|"],
+        ["du", "dein", "dein|e|", "dein|en|"],
+        ["er", "sein", "sein|e|", "sein|en|"],
+        ["sie", "ihr", "ihr|e|", "ihr|en|"],
+        ["wir", "unser", "unser|e|", "unser|en|"],
+        ["sie (several), Sie", "ihr, Ihr", "ihr|e|, Ihr|e|", "ihr|en|, Ihr|en|"]
+      ]
+    },
+    "examples": [
+      {"target": "Das ist mein|e| Schwester.", "gloss": {"en": "This is my sister.", "es": "Esta es mi hermana.", "tr": "Bu benim kız kardeşim."}},
+      {"target": "Carlos besucht |seine| Mutter.", "gloss": {"en": "Carlos is visiting his mother.", "es": "Carlos visita a su madre.", "tr": "Carlos annesini ziyaret ediyor."}},
+      {"target": "Emma besucht |ihre| Mutter.", "gloss": {"en": "Emma is visiting her mother.", "es": "Emma visita a su madre.", "tr": "Emma annesini ziyaret ediyor."}},
+      {"target": "Hast du dein|en| Schlüssel?", "gloss": {"en": "Do you have your key?", "es": "¿Tienes tu llave?", "tr": "Anahtarın yanında mı?"}}
+    ],
+    "contrast": {
+      "en": {
+        "en": "You know his and her from English, so the owner is familiar. New is the ending: it looks at the noun, not at the owner. Sein Bruder, but seine Mutter.",
+        "de": "His und her kennst du aus dem Englischen, der Besitzer ist also vertraut. Neu ist die Endung: Sie richtet sich nach dem Nomen, nicht nach dem Besitzer. Sein Bruder, aber seine Mutter."
+      },
+      "es": {
+        "en": "Spanish \"su\" can mean his, her, their or your. German has to choose: sein for him, ihr for her and for them, Ihr for Sie. Ask first who the owner is.",
+        "de": "Das spanische \"su\" steht für ihn, für sie, für mehrere und für usted. Das Deutsche muss sich entscheiden: sein für ihn, ihr für sie, Ihr für Sie. Frag zuerst nach dem Besitzer."
+      },
+      "tr": {
+        "en": "In Turkish the ending sits on the thing: \"annesi\" is his or her mother. In German a word stands before the thing, and it tells whether the owner is er or sie: seine Mutter, ihre Mutter.",
+        "de": "Im Türkischen steht die Endung am Ding: \"annesi\" ist die Mutter von ihm oder von ihr. Im Deutschen steht ein Wort davor, und es zeigt, ob er oder sie gemeint ist: seine Mutter, ihre Mutter."
+      }
+    },
+    "mix": [
+      {"target": "Felix sucht |seine| Tasche.", "gloss": {"en": "Felix is looking for his bag.", "es": "Felix busca su bolso.", "tr": "Felix kendi çantasını arıyor."}, "says": {"en": "The owner is er, so the word is sein.", "de": "Der Besitzer ist er, also heißt es sein."}},
+      {"target": "Lisa sucht |ihre| Tasche.", "gloss": {"en": "Lisa is looking for her bag.", "es": "Lisa busca su bolso.", "tr": "Lisa kendi çantasını arıyor."}, "says": {"en": "The owner is sie, so the word is ihr.", "de": "Die Besitzerin ist sie, also heißt es ihr."}}
+    ]
+  },
+  "tags": ["de.poss.ending", "de.poss.owner", "de.case.acc-article", "de.pron.du-sie", "de.case.acc-overuse", "de.verb.sein-person"],
+  "vocab": ["mother", "father", "parents", "husband", "shoe", "visit", "love", "family", "sell", "mobile-phone", "mr"],
+  "items": [
+    {
+      "id": "de.a1.09.01", "type": "choose",
+      "sentence": "Das ist ___ Mutter.",
+      "gloss": {"en": "This is my mother.", "es": "Esta es mi madre.", "tr": "Bu benim annem."},
+      "accepted": ["meine"],
+      "wrong": [
+        {"answer": "mein", "tag": "de.poss.ending"},
+        {"answer": "meinen", "tag": "de.poss.ending"}
+      ]
+    },
+    {
+      "id": "de.a1.09.02", "type": "choose",
+      "sentence": "Lisa sucht ___ Hund.",
+      "gloss": {"en": "Lisa is looking for her dog.", "es": "Lisa busca a su perro.", "tr": "Lisa kendi köpeğini arıyor."},
+      "accepted": ["ihren"],
+      "wrong": [
+        {"answer": "seinen", "tag": "de.poss.owner"},
+        {"answer": "ihr", "tag": "de.case.acc-article"}
+      ]
+    },
+    {
+      "id": "de.a1.09.03", "type": "choose",
+      "sentence": "Felix und ___ Schwester wohnen hier.",
+      "gloss": {"en": "Felix and his sister live here.", "es": "Felix y su hermana viven aquí.", "tr": "Felix ve kız kardeşi burada oturuyor."},
+      "accepted": ["seine"],
+      "wrong": [
+        {"answer": "ihre", "tag": "de.poss.owner"},
+        {"answer": "sein", "tag": "de.poss.ending"}
+      ]
+    },
+    {
+      "id": "de.a1.09.04", "type": "choose",
+      "sentence": "Ist das ___ Auto, Frau Keller?",
+      "gloss": {"en": "Is that your car, Mrs Keller?", "es": "¿Es ese su coche, señora Keller?", "tr": "Bu sizin arabanız mı, Bayan Keller?"},
+      "accepted": ["Ihr"],
+      "wrong": [
+        {"answer": "dein", "tag": "de.pron.du-sie"},
+        {"answer": "Ihre", "tag": "de.poss.ending"}
+      ]
+    },
+    {
+      "id": "de.a1.09.05", "type": "choose",
+      "sentence": "Wir besuchen ___ Eltern.",
+      "gloss": {"en": "We are visiting our parents.", "es": "Visitamos a nuestros padres.", "tr": "Annemizi ve babamızı ziyaret ediyoruz."},
+      "accepted": ["unsere"],
+      "wrong": [
+        {"answer": "unser", "tag": "de.poss.ending"},
+        {"answer": "ihre", "tag": "de.poss.owner"}
+      ]
+    },
+    {
+      "id": "de.a1.09.06", "type": "choose",
+      "sentence": "Carlos und Marta suchen ___ Schlüssel.",
+      "gloss": {"en": "Carlos and Marta are looking for their key.", "es": "Carlos y Marta buscan su llave.", "tr": "Carlos ve Marta anahtarlarını arıyor."},
+      "accepted": ["ihren"],
+      "wrong": [
+        {"answer": "seinen", "tag": "de.poss.owner"},
+        {"answer": "ihr", "tag": "de.case.acc-article"}
+      ]
+    },
+    {
+      "id": "de.a1.09.07", "type": "gap",
+      "sentence": "Wo sind ___ Schuhe?",
+      "cue": "mein",
+      "gloss": {"en": "Where are my shoes?", "es": "¿Dónde están mis zapatos?", "tr": "Ayakkabılarım nerede?"},
+      "accepted": ["meine"],
+      "wrong": [
+        {"answer": "[mein|meinen]", "tag": "de.poss.ending"}
+      ]
+    },
+    {
+      "id": "de.a1.09.08", "type": "gap",
+      "sentence": "Das ist Ali, und das ist ___ Schwester.",
+      "gloss": {"en": "This is Ali, and this is his sister.", "es": "Este es Ali y esta es su hermana.", "tr": "Bu Ali, bu da onun kız kardeşi."},
+      "accepted": ["seine"],
+      "wrong": [
+        {"answer": "[ihre|ihr]", "tag": "de.poss.owner"},
+        {"answer": "[sein|seinen]", "tag": "de.poss.ending"}
+      ]
+    },
+    {
+      "id": "de.a1.09.09", "type": "gap",
+      "sentence": "Das ist Emma, und das ist ___ Mann.",
+      "gloss": {"en": "This is Emma, and this is her husband.", "es": "Esta es Emma y este es su marido.", "tr": "Bu Emma, bu da onun kocası."},
+      "accepted": ["ihr"],
+      "wrong": [
+        {"answer": "[sein|seine]", "tag": "de.poss.owner"},
+        {"answer": "ihre", "tag": "de.poss.ending"},
+        {"answer": "ihren", "tag": "de.case.acc-overuse"}
+      ]
+    },
+    {
+      "id": "de.a1.09.10", "type": "gap",
+      "sentence": "Ich besuche morgen ___ Bruder.",
+      "cue": "mein",
+      "gloss": {"en": "I am visiting my brother tomorrow.", "es": "Mañana visito a mi hermano.", "tr": "Yarın erkek kardeşimi ziyaret ediyorum."},
+      "accepted": ["meinen"],
+      "wrong": [
+        {"answer": "[mein|meinem]", "tag": "de.case.acc-article"},
+        {"answer": "meine", "tag": "de.poss.ending"}
+      ]
+    },
+    {
+      "id": "de.a1.09.11", "type": "gap",
+      "sentence": "Wie heißt ___ Lehrerin?",
+      "cue": "dein",
+      "gloss": {"en": "What is your teacher's name?", "es": "¿Cómo se llama tu profesora?", "tr": "Öğretmeninin adı ne?"},
+      "accepted": ["deine"],
+      "wrong": [
+        {"answer": "[dein|deinen]", "tag": "de.poss.ending"}
+      ]
+    },
+    {
+      "id": "de.a1.09.12", "type": "gap",
+      "sentence": "Paul sucht ___ Handy.",
+      "gloss": {"en": "Paul is looking for his phone.", "es": "Paul busca su móvil.", "tr": "Paul kendi telefonunu arıyor."},
+      "accepted": ["sein"],
+      "wrong": [
+        {"answer": "ihr", "tag": "de.poss.owner"},
+        {"answer": "[seine|seinen]", "tag": "de.poss.ending"}
+      ]
+    },
+    {
+      "id": "de.a1.09.13", "type": "gap",
+      "sentence": "Lena liest ___ Buch.",
+      "gloss": {"en": "Lena is reading her book.", "es": "Lena lee su libro.", "tr": "Lena kendi kitabını okuyor."},
+      "accepted": ["ihr"],
+      "wrong": [
+        {"answer": "sein", "tag": "de.poss.owner"},
+        {"answer": "[ihre|ihren]", "tag": "de.poss.ending"}
+      ]
+    },
+    {
+      "id": "de.a1.09.14", "type": "gap",
+      "sentence": "___ Kinder sind heute müde.",
+      "cue": "unser",
+      "gloss": {"en": "Our children are tired today.", "es": "Nuestros hijos están cansados hoy.", "tr": "Çocuklarımız bugün yorgun."},
+      "accepted": ["Unsere"],
+      "wrong": [
+        {"answer": "[Unser|Unseren]", "tag": "de.poss.ending"}
+      ]
+    },
+    {
+      "id": "de.a1.09.15", "type": "gap",
+      "sentence": "Hast du ___ Schlüssel?",
+      "cue": "dein",
+      "gloss": {"en": "Do you have your key?", "es": "¿Tienes tu llave?", "tr": "Anahtarın yanında mı?"},
+      "accepted": ["deinen"],
+      "wrong": [
+        {"answer": "[dein|deinem]", "tag": "de.case.acc-article"},
+        {"answer": "deine", "tag": "de.poss.ending"}
+      ]
+    },
+    {
+      "id": "de.a1.09.16", "type": "gap",
+      "sentence": "Lena und Tom verkaufen ___ Haus.",
+      "gloss": {"en": "Lena and Tom are selling their house.", "es": "Lena y Tom venden su casa.", "tr": "Lena ve Tom kendi evlerini satıyor."},
+      "accepted": ["ihr"],
+      "wrong": [
+        {"answer": "[sein|unser]", "tag": "de.poss.owner"},
+        {"answer": "[ihre|ihren]", "tag": "de.poss.ending"}
+      ]
+    },
+    {
+      "id": "de.a1.09.17", "type": "gap",
+      "sentence": "Herr Keller, ist das ___ Tasche?",
+      "gloss": {"en": "Mr Keller, is this your bag?", "es": "Señor Keller, ¿es este su bolso?", "tr": "Bay Keller, bu sizin çantanız mı?"},
+      "accepted": ["Ihre"],
+      "wrong": [
+        {"answer": "[deine|dein|eure]", "tag": "de.pron.du-sie"},
+        {"answer": "[Ihr|Ihren]", "tag": "de.poss.ending"}
+      ]
+    },
+    {
+      "id": "de.a1.09.18", "type": "translate",
+      "gloss": {"en": "My sister is a doctor.", "es": "Mi hermana es médica.", "tr": "Kız kardeşim doktor."},
+      "accepted": ["Meine Schwester ist (eine) Ärztin."],
+      "wrong": [
+        {"answer": "Mein Schwester ist (eine) Ärztin.", "tag": "de.poss.ending"},
+        {"answer": "Meine Schwester Ärztin.", "tag": "de.verb.sein-person"}
+      ]
+    },
+    {
+      "id": "de.a1.09.19", "type": "translate",
+      "gloss": {"en": "This is my dog.", "es": "Este es mi perro.", "tr": "Bu benim köpeğim."},
+      "accepted": ["Das (hier) ist mein Hund.", "Dies ist mein Hund.", "Das (hier) ist meine Hündin."],
+      "wrong": [
+        {"answer": "Das ist meine Hund.", "tag": "de.poss.ending"},
+        {"answer": "Das ist meinen Hund.", "tag": "de.case.acc-overuse"}
+      ]
+    },
+    {
+      "id": "de.a1.09.20", "type": "translate",
+      "gloss": {"en": "Ali is visiting his mother.", "es": "Ali visita a su madre.", "tr": "Ali annesini ziyaret ediyor."},
+      "accepted": ["Ali besucht (gerade) seine [Mutter|Mama]."],
+      "wrong": [
+        {"answer": "Ali besucht ihre Mutter.", "tag": "de.poss.owner"},
+        {"answer": "Ali besucht [sein|seinen] Mutter.", "tag": "de.poss.ending"}
+      ]
+    },
+    {
+      "id": "de.a1.09.21", "type": "translate",
+      "gloss": {"en": "Where is your car?", "es": "¿Dónde está tu coche?", "tr": "Araban nerede?"},
+      "accepted": ["Wo [ist|steht] [dein|euer|Ihr] [Auto|Wagen]?"],
+      "wrong": [
+        {"answer": "Wo ist [deine|eure|Ihre] Auto?", "tag": "de.poss.ending"},
+        {"answer": "Wo ist deinen Auto?", "tag": "de.poss.ending"}
+      ]
+    },
+    {
+      "id": "de.a1.09.22", "type": "translate",
+      "gloss": {"en": "Marta loves her children.", "es": "Marta quiere mucho a sus hijos.", "tr": "Marta çocuklarını çok seviyor."},
+      "accepted": ["Marta liebt ihre Kinder (sehr).", "Marta hat ihre Kinder (sehr) lieb."],
+      "wrong": [
+        {"answer": "Marta liebt seine Kinder.", "tag": "de.poss.owner"},
+        {"answer": "Marta liebt [ihr|ihren] Kinder.", "tag": "de.poss.ending"}
+      ]
+    },
+    {
+      "id": "de.a1.09.23", "type": "translate",
+      "gloss": {"en": "We are looking for our key.", "es": "Buscamos nuestra llave.", "tr": "Anahtarımızı arıyoruz."},
+      "accepted": ["Wir suchen (gerade) [unseren|unsren|unsern] Schlüssel."],
+      "wrong": [
+        {"answer": "Wir suchen [unser|unserem] Schlüssel.", "tag": "de.case.acc-article"},
+        {"answer": "Wir suchen ihren Schlüssel.", "tag": "de.poss.owner"}
+      ]
+    },
+    {
+      "id": "de.a1.09.24", "type": "translate",
+      "gloss": {"en": "Is that your brother?", "es": "¿Es ese tu hermano?", "tr": "Bu senin erkek kardeşin mi?"},
+      "accepted": ["Ist das [dein|euer|Ihr] Bruder?"],
+      "wrong": [
+        {"answer": "Ist das [deine|eure|Ihre] Bruder?", "tag": "de.poss.ending"},
+        {"answer": "Ist das deinen Bruder?", "tag": "de.case.acc-overuse"}
+      ]
+    }
+  ],
+  "triggers": {"slots": [], "words": ["mein","meine","meinen","dein","deine","deinen","sein","seine","seinen","ihr","ihre","ihren","unser","unsere","unseren"]},
+  "checks": ["schema", "keys", "forms", "languagetool"]
+}

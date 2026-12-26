@@ -1,0 +1,233 @@
+{
+  "schema": 1,
+  "id": "de.scene.plan",
+  "lang": "de",
+  "level": "A1",
+  "after": "de.a1.08",
+  "title": {"en": "Making a plan", "de": "Einen Plan machen"},
+  "setting": {"en": "Your friend Tom wants to go to the cinema on Saturday. Agree on a time with him.", "de": "Dein Freund Tom möchte am Samstag ins Kino gehen. Mach mit ihm eine Uhrzeit aus."},
+  "partner": {"name": "Tom", "who": {"en": "a friend", "de": "ein Freund"}, "address": "du"},
+  "goals": [
+    {
+      "id": "yes",
+      "say": {"en": "Say that you have time or that you will come.", "de": "Sag, dass du Zeit hast oder mitkommst."},
+      "phrases": ["habe ich zeit", "ich habe zeit", "ich habe * zeit", "ich komme * mit"],
+      "model": "Ich habe am Samstag Zeit.",
+      "gloss": {"en": "I have time on Saturday.", "es": "Tengo tiempo el sábado.", "tr": "Cumartesi günü vaktim var."}
+    },
+    {
+      "id": "start",
+      "say": {"en": "Ask when the film starts.", "de": "Frag, wann der Film anfängt."},
+      "phrases": ["wann fängt * an", "wann beginnt *", "um wie viel uhr *"],
+      "model": "Wann fängt der Film an?",
+      "gloss": {"en": "When does the film start?", "es": "¿Cuándo empieza la película?", "tr": "Film ne zaman başlıyor?"}
+    },
+    {
+      "id": "pickup",
+      "say": {"en": "Offer to pick Tom up.", "de": "Biete an, Tom abzuholen."},
+      "phrases": ["ich kann dich * abholen", "ich kann dich abholen", "ich hole dich * ab", "ich hole dich ab"],
+      "model": "Ich kann dich abholen.",
+      "gloss": {"en": "I can pick you up.", "es": "Puedo pasar a recogerte.", "tr": "Seni alabilirim."}
+    },
+    {
+      "id": "time",
+      "say": {"en": "Say when you are coming.", "de": "Sag, wann du kommst."},
+      "phrases": ["um halb *", "um * uhr", "ich komme um *"],
+      "model": "Ich komme um sieben Uhr.",
+      "gloss": {"en": "I am coming at seven o'clock.", "es": "Voy a las siete.", "tr": "Saat yedide geliyorum."}
+    }
+  ],
+  "turns": [
+    {
+      "id": "1",
+      "partner": "Hallo! Hast du am Samstag Zeit?",
+      "gloss": {"en": "Hi! Do you have time on Saturday?", "es": "¡Hola! ¿Tienes tiempo el sábado?", "tr": "Merhaba! Cumartesi günü vaktin var mı?"},
+      "goal": "yes",
+      "task": {
+        "id": "de.scene.plan.1", "type": "gap",
+        "sentence": "Ja, am Samstag ___ Zeit.",
+        "cue": "ich habe",
+        "gloss": {"en": "Yes, I have time on Saturday.", "es": "Sí, el sábado tengo tiempo.", "tr": "Evet, cumartesi günü vaktim var."},
+        "accepted": ["habe ich"],
+        "wrong": [
+          {"answer": "ich habe", "tag": "de.order.v2"}
+        ]
+      }
+    },
+    {
+      "id": "2",
+      "partner": "Schön! Ich möchte ins Kino gehen. Kommst du mit?",
+      "gloss": {"en": "Nice! I would like to go to the cinema. Are you coming along?", "es": "¡Qué bien! Me gustaría ir al cine. ¿Vienes conmigo?", "tr": "Güzel! Sinemaya gitmek istiyorum. Sen de gelir misin?"},
+      "goal": "yes",
+      "task": {
+        "id": "de.scene.plan.2", "type": "translate",
+        "gloss": {"en": "Yes, I am coming along.", "es": "Sí, voy contigo.", "tr": "Evet, ben de geliyorum."},
+        "accepted": ["Ja, ich komme (auch) (gern) mit.", "Ja, ich komme mit dir mit.", "Ja, (sehr) gern."],
+        "wrong": [
+          {"answer": "Ja, ich mitkomme.", "tag": "de.sep.not-split"},
+          {"answer": "Ja, mitkomme ich.", "tag": "de.sep.not-split"},
+          {"answer": "Ja, ich komme mit gern.", "tag": "de.sep.part-early"}
+        ]
+      }
+    },
+    {
+      "id": "3",
+      "partner": "Das freut mich! Es ist ein Film aus Spanien.",
+      "gloss": {"en": "I am glad! It is a film from Spain.", "es": "¡Me alegro! Es una película española.", "tr": "Sevindim! İspanyol filmi."},
+      "goal": "start",
+      "task": {
+        "id": "de.scene.plan.3", "type": "gap",
+        "sentence": "Wann ___ der Film an?",
+        "cue": "anfangen",
+        "gloss": {"en": "When does the film start?", "es": "¿Cuándo empieza la película?", "tr": "Film ne zaman başlıyor?"},
+        "accepted": ["fängt"],
+        "wrong": [
+          {"answer": "fangt", "tag": "de.verb.stem-vowel"},
+          {"answer": "[anfängt|anfangen|anfangt]", "tag": "de.sep.not-split"},
+          {"answer": "[fangen|fange]", "tag": "de.verb.ending"}
+        ]
+      }
+    },
+    {
+      "id": "4",
+      "partner": "Um acht Uhr. Aber ich muss bis sieben Uhr arbeiten.",
+      "gloss": {"en": "At eight. But I have to work until seven.", "es": "A las ocho. Pero tengo que trabajar hasta las siete.", "tr": "Saat sekizde. Ama yediye kadar çalışmam gerekiyor."},
+      "goal": "pickup",
+      "task": {
+        "id": "de.scene.plan.4", "type": "gap",
+        "sentence": "Kein Problem, ich kann dich ___.",
+        "cue": "abholen",
+        "gloss": {"en": "No problem, I can pick you up.", "es": "No hay problema, puedo pasar a recogerte.", "tr": "Sorun değil, seni alabilirim."},
+        "accepted": ["abholen"],
+        "wrong": [
+          {"answer": "[holen ab|hole ab]", "tag": "de.sep.modal-split"},
+          {"answer": "holen", "tag": "de.sep.part-missing"},
+          {"answer": "[abzuholen|zu abholen]", "tag": "de.modal.zu"}
+        ]
+      }
+    },
+    {
+      "id": "5",
+      "partner": "Das ist nett! Wann kommst du?",
+      "gloss": {"en": "That is kind! When will you come?", "es": "¡Qué amable! ¿A qué hora vienes?", "tr": "Çok naziksin! Ne zaman gelirsin?"},
+      "goal": "time",
+      "task": {
+        "id": "de.scene.plan.5", "type": "order",
+        "tokens": ["um halb acht", "ich", "komme"],
+        "gloss": {"en": "I am coming at half past seven.", "es": "Voy a las siete y media.", "tr": "Yedi buçukta geliyorum."},
+        "accepted": ["Ich komme um halb acht.", "Um halb acht komme ich."],
+        "wrong": [
+          {"answer": "Um halb acht ich komme.", "tag": "de.order.v2"},
+          {"answer": "Ich um halb acht komme.", "tag": "de.order.verb-last"}
+        ],
+        "why": {"en": "Halb acht is half past seven, half way to eight.", "de": "Halb acht heißt 7:30 Uhr, auf halbem Weg bis acht."}
+      }
+    },
+    {
+      "id": "6",
+      "partner": "Sehr gut! Rufst du mich morgen an?",
+      "gloss": {"en": "Very good! Will you call me tomorrow?", "es": "¡Muy bien! ¿Me llamas mañana?", "tr": "Çok iyi! Yarın beni arar mısın?"},
+      "task": {
+        "id": "de.scene.plan.6", "type": "translate",
+        "gloss": {"en": "Yes, I will call you tomorrow.", "es": "Sí, te llamo mañana.", "tr": "Evet, yarın seni ararım."},
+        "accepted": ["Ja, ich rufe dich morgen an.", "Ja, morgen rufe ich dich an.", "Ja, ich werde dich morgen anrufen."],
+        "wrong": [
+          {"answer": "Ja, ich anrufe dich morgen.", "tag": "de.sep.not-split"},
+          {"answer": "Ja, ich rufe an dich morgen.", "tag": "de.sep.part-early"},
+          {"answer": "Ja, ich rufe dich morgen.", "tag": "de.sep.part-missing"},
+          {"answer": "Ja, morgen ich rufe dich an.", "tag": "de.order.v2"}
+        ]
+      }
+    }
+  ],
+  "talk": {
+    "role": "Tom, ein Freund der anderen Person",
+    "facts": [
+      "Der Film fängt um 20 Uhr an.",
+      "Es ist ein Film aus Spanien.",
+      "Eine Karte kostet 9 Euro.",
+      "Ich muss am Samstag bis 19 Uhr arbeiten.",
+      "Das Kino ist am Bahnhof."
+    ],
+    "lines": [
+      "Kommst du mit ins Kino?",
+      "Der Film fängt um 20 Uhr an.",
+      "Wann kommst du?",
+      "Ich muss am Samstag bis sieben Uhr arbeiten."
+    ],
+    "unknown": "Das weiß ich leider nicht.",
+    "matters": [
+      {
+        "id": "join",
+        "asks": [
+          "kommst du mit",
+          "hast du * zeit"
+        ],
+        "answers": [
+          {
+            "id": "yes",
+            "phrases": [
+              "ich komme mit",
+              "ich komme * mit",
+              "habe ich zeit",
+              "ich habe * zeit"
+            ],
+            "note": "Die andere Person hat am Samstag Zeit und kommt mit.",
+            "say": "Schön, das freut mich!"
+          }
+        ]
+      },
+      {
+        "id": "pickup",
+        "after": [
+          "join"
+        ],
+        "asks": [
+          "holst du mich ab",
+          "kannst du mich abholen"
+        ],
+        "answers": [
+          {
+            "id": "collect",
+            "phrases": [
+              "dich abholen"
+            ],
+            "note": "Die andere Person holt dich ab.",
+            "say": "Das ist nett, danke!"
+          }
+        ]
+      },
+      {
+        "id": "time",
+        "after": [
+          "join"
+        ],
+        "asks": [
+          "wann kommst du",
+          "um wie viel uhr kommst du"
+        ],
+        "answers": [
+          {
+            "id": "seven",
+            "phrases": [
+              "um sieben"
+            ],
+            "note": "Die andere Person kommt um sieben Uhr.",
+            "say": "Gut, bis Samstag um sieben!"
+          },
+          {
+            "id": "half-past-seven",
+            "phrases": [
+              "um halb acht"
+            ],
+            "note": "Die andere Person kommt um halb acht.",
+            "say": "Gut, bis Samstag um halb acht!"
+          }
+        ]
+      }
+    ],
+    "opening": "Hallo! Hast du am Samstag Zeit? Ich möchte ins Kino gehen.",
+    "close": "Schön, dann bis Samstag! Tschüs!",
+    "maxTurns": 8
+  }
+}

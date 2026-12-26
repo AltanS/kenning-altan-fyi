@@ -1,0 +1,334 @@
+{
+  "schema": 1,
+  "id": "de.a1.06",
+  "lang": "de",
+  "order": 6,
+  "level": "A1",
+  "title": {"en": "Ich habe keine Zeit, ich komme nicht", "de": "Ich habe keine Zeit, ich komme nicht"},
+  "goal": {"en": "Say what you do not have, do not do and never do.", "de": "Du sagst, was du nicht hast, nicht tust und nie tust."},
+  "requires": ["de.a1.04", "de.a1.05"],
+  "rule": {
+    "short": {
+      "en": "Kein stands before a noun with ein or without an article: keine Zeit. Everything else takes nicht.",
+      "de": "Kein steht vor einem Nomen mit ein oder ohne Artikel: keine Zeit. Alles andere bekommt nicht."
+    },
+    "body": {
+      "en": "German has two words for \"not\".\n\n{kein} belongs to a noun. Use it where a positive sentence would have {ein} or no article: {Ich habe ein Auto} becomes {Ich habe kein Auto}, and {Ich habe Zeit} becomes {Ich habe keine Zeit}. It has the same endings as {ein}: {keinen Hund}, {keine Tasche}, {kein Brot}.\n\n{nicht} is for everything else. It never stands before the verb in second place. When it denies the whole sentence, it comes late: {Ich komme heute nicht.} When it denies one word, it stands before that word: {Das ist nicht teuer.}\n\nOne such word is enough. {nie} and {nichts} already say no: {Ich trinke nie Kaffee.}",
+      "de": "Für die Verneinung hat das Deutsche zwei Wörter.\n\n{kein} gehört zu einem Nomen. Es steht dort, wo sonst {ein} oder gar kein Artikel steht: Aus {Ich habe ein Auto} wird {Ich habe kein Auto}, aus {Ich habe Zeit} wird {Ich habe keine Zeit}. Es hat die gleichen Endungen wie {ein}: {keinen Hund}, {keine Tasche}, {kein Brot}.\n\n{nicht} steht bei allem anderen, aber nie vor dem Verb an zweiter Stelle. Verneint es den ganzen Satz, kommt es spät: {Ich komme heute nicht.} Verneint es ein einzelnes Wort, steht es davor: {Das ist nicht teuer.}\n\nEin solches Wort reicht. {nie} und {nichts} sagen schon nein: {Ich trinke nie Kaffee.}"
+    },
+    "table": {
+      "head": [{"en": "Yes", "de": "Ja"}, {"en": "No", "de": "Nein"}],
+      "rows": [
+        ["Ich habe Zeit.", "Ich habe |keine| Zeit."],
+        ["Ich habe einen Hund.", "Ich habe |keinen| Hund."],
+        ["Ich komme heute.", "Ich komme heute |nicht|."],
+        ["Das ist teuer.", "Das ist |nicht| teuer."],
+        ["Ich trinke immer Tee.", "Ich trinke |nie| Tee."]
+      ]
+    },
+    "examples": [
+      {"target": "Ich habe |keine| Zeit.", "gloss": {"en": "I have no time.", "es": "No tengo tiempo.", "tr": "Vaktim yok."}},
+      {"target": "Deniz arbeitet heute |nicht|.", "gloss": {"en": "Deniz is not working today.", "es": "Deniz no trabaja hoy.", "tr": "Deniz bugün çalışmıyor."}},
+      {"target": "Das ist |kein| Problem.", "gloss": {"en": "That is not a problem.", "es": "Eso no es un problema.", "tr": "Bu bir sorun değil."}},
+      {"target": "Tom trinkt |nie| Kaffee.", "gloss": {"en": "Tom never drinks coffee.", "es": "Tom nunca toma café.", "tr": "Tom hiç kahve içmez."}}
+    ],
+    "contrast": {
+      "en": {
+        "en": "There is no helper like \"don't\". \"I don't come\" is ich komme nicht, and \"I don't have a car\" becomes \"I have no car\": Ich habe kein Auto.",
+        "de": "Ein Hilfsverb wie \"don't\" gibt es nicht. \"I don't come\" heißt ich komme nicht, und aus \"I don't have a car\" wird Ich habe kein Auto."
+      },
+      "es": {
+        "en": "Spanish \"no\" stands before the verb. German nicht comes after it. And where Spanish says no twice, as in \"no veo nada\", German says it once: Ich sehe nichts.",
+        "de": "Das spanische \"no\" steht vor dem Verb, das deutsche nicht danach. Und wo das Spanische zweimal verneint, wie in \"no veo nada\", verneint das Deutsche einmal: Ich sehe nichts."
+      },
+      "tr": {
+        "en": "In Turkish the \"no\" sits inside the verb, as in \"gelmiyorum\", or is \"yok\" or \"değil\". These do not match kein and nicht one to one. Look at the noun: \"arabam yok\" is ich habe kein Auto.",
+        "de": "Im Türkischen steckt die Verneinung im Verb, wie in \"gelmiyorum\", oder in \"yok\" und \"değil\". Das passt nicht eins zu eins auf kein und nicht. Achte auf das Nomen: \"arabam yok\" heißt ich habe kein Auto."
+      }
+    },
+    "mix": [
+      {"target": "Das ist |kein| Kaffee.", "gloss": {"en": "That is not coffee.", "es": "Eso no es café.", "tr": "Bu kahve değil."}, "says": {"en": "Kaffee is a noun without an article.", "de": "Kaffee ist ein Nomen ohne Artikel."}},
+      {"target": "Das ist |nicht| der Kaffee.", "gloss": {"en": "That is not the coffee.", "es": "Ese no es el café.", "tr": "Bu o kahve değil."}, "says": {"en": "With der, die or das the word is nicht.", "de": "Bei der, die oder das heißt es nicht."}}
+    ]
+  },
+  "tags": ["de.neg.kein-nicht", "de.gender.article", "de.neg.position", "de.verb.extra-sein", "de.neg.double", "de.order.v2", "de.case.acc-overuse", "de.case.acc-article", "de.order.verb-last", "de.order.question", "de.verb.stem-vowel"],
+  "vocab": ["time.general", "meat", "expensive", "understand", "never", "nothing", "problem", "right.correct", "why", "child"],
+  "items": [
+    {
+      "id": "de.a1.06.01", "type": "choose",
+      "sentence": "Ich habe ___ Zeit.",
+      "gloss": {"en": "I have no time.", "es": "No tengo tiempo.", "tr": "Vaktim yok."},
+      "accepted": ["keine"],
+      "wrong": [
+        {"answer": "nicht", "tag": "de.neg.kein-nicht"},
+        {"answer": "kein", "tag": "de.gender.article"}
+      ]
+    },
+    {
+      "id": "de.a1.06.02", "type": "choose",
+      "sentence": "Ich komme heute ___.",
+      "gloss": {"en": "I am not coming today.", "es": "Hoy no vengo.", "tr": "Bugün gelmiyorum."},
+      "accepted": ["nicht"],
+      "wrong": [
+        {"answer": "kein", "tag": "de.neg.kein-nicht"},
+        {"answer": "keine", "tag": "de.neg.kein-nicht"}
+      ]
+    },
+    {
+      "id": "de.a1.06.03", "type": "choose",
+      "sentence": "___",
+      "gloss": {"en": "I am not working.", "es": "No trabajo.", "tr": "Çalışmıyorum."},
+      "accepted": ["Ich arbeite nicht."],
+      "wrong": [
+        {"answer": "Ich nicht arbeite.", "tag": "de.neg.position"},
+        {"answer": "Ich bin nicht arbeite.", "tag": "de.verb.extra-sein"}
+      ]
+    },
+    {
+      "id": "de.a1.06.04", "type": "choose",
+      "sentence": "___",
+      "gloss": {"en": "I never drink coffee.", "es": "Nunca tomo café.", "tr": "Hiç kahve içmem."},
+      "accepted": ["Ich trinke nie Kaffee."],
+      "wrong": [
+        {"answer": "Ich trinke nicht nie Kaffee.", "tag": "de.neg.double"},
+        {"answer": "Ich nie trinke Kaffee.", "tag": "de.order.v2"}
+      ]
+    },
+    {
+      "id": "de.a1.06.05", "type": "choose",
+      "sentence": "Das ist ___ teuer.",
+      "gloss": {"en": "That is not expensive.", "es": "Eso no es caro.", "tr": "Bu pahalı değil."},
+      "accepted": ["nicht"],
+      "wrong": [
+        {"answer": "kein", "tag": "de.neg.kein-nicht"},
+        {"answer": "keine", "tag": "de.neg.kein-nicht"}
+      ]
+    },
+    {
+      "id": "de.a1.06.06", "type": "choose",
+      "sentence": "Das ist ___ Hund, das ist eine Katze.",
+      "gloss": {"en": "That is not a dog, that is a cat.", "es": "Eso no es un perro, es un gato.", "tr": "Bu köpek değil, kedi."},
+      "accepted": ["kein"],
+      "wrong": [
+        {"answer": "nicht", "tag": "de.neg.kein-nicht"},
+        {"answer": "keinen", "tag": "de.case.acc-overuse"}
+      ]
+    },
+    {
+      "id": "de.a1.06.07", "type": "gap",
+      "sentence": "Wir haben ___ Auto.",
+      "cue": "kein, nicht",
+      "gloss": {"en": "We do not have a car.", "es": "No tenemos coche.", "tr": "Arabamız yok."},
+      "accepted": ["kein"],
+      "wrong": [
+        {"answer": "nicht", "tag": "de.neg.kein-nicht"},
+        {"answer": "keine", "tag": "de.gender.article"},
+        {"answer": "keinen", "tag": "de.case.acc-article"}
+      ]
+    },
+    {
+      "id": "de.a1.06.08", "type": "gap",
+      "sentence": "Ali hat ___ Bruder.",
+      "cue": "kein, nicht",
+      "gloss": {"en": "Ali does not have a brother.", "es": "Ali no tiene ningún hermano.", "tr": "Ali'nin erkek kardeşi yok."},
+      "accepted": ["keinen"],
+      "wrong": [
+        {"answer": "nicht", "tag": "de.neg.kein-nicht"},
+        {"answer": "kein", "tag": "de.case.acc-article"},
+        {"answer": "keine", "tag": "de.gender.article"}
+      ]
+    },
+    {
+      "id": "de.a1.06.09", "type": "gap",
+      "sentence": "Ich esse ___ Fleisch.",
+      "cue": "kein, nicht",
+      "gloss": {"en": "I do not eat meat.", "es": "No como carne.", "tr": "Et yemiyorum."},
+      "accepted": ["kein"],
+      "wrong": [
+        {"answer": "nicht", "tag": "de.neg.kein-nicht"},
+        {"answer": "keine", "tag": "de.gender.article"},
+        {"answer": "keinen", "tag": "de.case.acc-article"}
+      ]
+    },
+    {
+      "id": "de.a1.06.10", "type": "gap",
+      "sentence": "Marta ist ___ müde.",
+      "cue": "kein, nicht",
+      "gloss": {"en": "Marta is not tired.", "es": "Marta no está cansada.", "tr": "Marta yorgun değil."},
+      "accepted": ["nicht"],
+      "wrong": [
+        {"answer": "[kein|keine]", "tag": "de.neg.kein-nicht"}
+      ]
+    },
+    {
+      "id": "de.a1.06.11", "type": "gap",
+      "sentence": "Ich verstehe das ___.",
+      "cue": "kein, nicht",
+      "gloss": {"en": "I do not understand that.", "es": "No entiendo eso.", "tr": "Bunu anlamıyorum."},
+      "accepted": ["nicht"],
+      "wrong": [
+        {"answer": "[kein|keine]", "tag": "de.neg.kein-nicht"}
+      ]
+    },
+    {
+      "id": "de.a1.06.12", "type": "gap",
+      "sentence": "Das ist ___ Problem.",
+      "cue": "kein, nicht",
+      "gloss": {"en": "That is not a problem.", "es": "Eso no es un problema.", "tr": "Bu bir sorun değil."},
+      "accepted": ["kein"],
+      "wrong": [
+        {"answer": "nicht", "tag": "de.neg.kein-nicht"},
+        {"answer": "keine", "tag": "de.gender.article"},
+        {"answer": "keinen", "tag": "de.case.acc-overuse"}
+      ]
+    },
+    {
+      "id": "de.a1.06.13", "type": "gap",
+      "sentence": "Ich sehe ___.",
+      "cue": "nicht, nichts",
+      "gloss": {"en": "I do not see anything.", "es": "No veo nada.", "tr": "Hiçbir şey görmüyorum."},
+      "accepted": ["nichts"],
+      "wrong": [
+        {"answer": "[nicht nichts|nichts nicht]", "tag": "de.neg.double"}
+      ],
+      "why": {"en": "Nichts is nothing, nicht is not.", "de": "Nichts heißt: keine einzige Sache. Nicht verneint nur den Satz."}
+    },
+    {
+      "id": "de.a1.06.14", "type": "gap",
+      "sentence": "Deniz ist ___ zu Hause.",
+      "gloss": {"en": "Deniz is never at home.", "es": "Deniz nunca está en casa.", "tr": "Deniz hiçbir zaman evde değil."},
+      "accepted": ["[nie|niemals]"],
+      "wrong": [
+        {"answer": "[nicht nie|nie nicht|nicht niemals]", "tag": "de.neg.double"}
+      ]
+    },
+    {
+      "id": "de.a1.06.15", "type": "gap",
+      "sentence": "Felix arbeitet am Sonntag ___.",
+      "cue": "kein, nicht",
+      "gloss": {"en": "Felix does not work on Sunday.", "es": "Felix no trabaja el domingo.", "tr": "Felix pazar günü çalışmıyor."},
+      "accepted": ["nicht"],
+      "wrong": [
+        {"answer": "[kein|keine]", "tag": "de.neg.kein-nicht"}
+      ]
+    },
+    {
+      "id": "de.a1.06.16", "type": "gap",
+      "sentence": "Nein danke, ich habe ___ Hunger.",
+      "cue": "kein, nicht",
+      "gloss": {"en": "No thank you, I am not hungry.", "es": "No, gracias, no tengo hambre.", "tr": "Hayır, teşekkürler, karnım aç değil."},
+      "accepted": ["keinen"],
+      "wrong": [
+        {"answer": "nicht", "tag": "de.neg.kein-nicht"},
+        {"answer": "kein", "tag": "de.case.acc-article"},
+        {"answer": "keine", "tag": "de.gender.article"}
+      ]
+    },
+    {
+      "id": "de.a1.06.17", "type": "order",
+      "tokens": ["nicht", "ich", "heute", "koche"],
+      "gloss": {"en": "I am not cooking today.", "es": "Hoy no cocino.", "tr": "Bugün yemek yapmıyorum."},
+      "accepted": ["Ich koche heute nicht.", "Heute koche ich nicht."],
+      "wrong": [
+        {"answer": "Ich nicht koche heute.", "tag": "de.neg.position"},
+        {"answer": "Heute nicht ich koche.", "tag": "de.neg.position"},
+        {"answer": "Heute ich koche nicht.", "tag": "de.order.v2"},
+        {"answer": "Ich heute nicht koche.", "tag": "de.order.verb-last"}
+      ]
+    },
+    {
+      "id": "de.a1.06.18", "type": "order",
+      "tokens": ["kommst", "warum", "nicht", "du"],
+      "gloss": {"en": "Why are you not coming?", "es": "¿Por qué no vienes?", "tr": "Neden gelmiyorsun?"},
+      "accepted": ["Warum kommst du nicht?"],
+      "wrong": [
+        {"answer": "Warum nicht kommst du?", "tag": "de.neg.position"},
+        {"answer": "Warum du nicht kommst?", "tag": "de.order.question"},
+        {"answer": "Warum du kommst nicht?", "tag": "de.order.question"}
+      ]
+    },
+    {
+      "id": "de.a1.06.19", "type": "order",
+      "tokens": ["Kaffee", "trinkt", "nie", "Emma"],
+      "gloss": {"en": "Emma never drinks coffee.", "es": "Emma nunca toma café.", "tr": "Emma hiç kahve içmez."},
+      "accepted": ["Emma trinkt nie Kaffee.", "Kaffee trinkt Emma nie.", "Nie trinkt Emma Kaffee."],
+      "wrong": [
+        {"answer": "Emma nie trinkt Kaffee.", "tag": "de.order.v2"},
+        {"answer": "Emma nie Kaffee trinkt.", "tag": "de.order.verb-last"}
+      ]
+    },
+    {
+      "id": "de.a1.06.20", "type": "translate",
+      "gloss": {"en": "Lisa has no children.", "es": "Lisa no tiene hijos.", "tr": "Lisa'nın çocuğu yok."},
+      "accepted": ["Lisa hat [keine Kinder|kein Kind]."],
+      "wrong": [
+        {"answer": "Lisa hat nicht Kinder.", "tag": "de.neg.kein-nicht"},
+        {"answer": "Lisa nicht hat Kinder.", "tag": "de.neg.position"},
+        {"answer": "Lisa hat kein Kinder.", "tag": "de.gender.article"}
+      ]
+    },
+    {
+      "id": "de.a1.06.21", "type": "translate",
+      "gloss": {"en": "I am not tired.", "es": "No estoy cansado.", "tr": "Yorgun değilim."},
+      "accepted": ["Ich bin nicht müde."],
+      "wrong": [
+        {"answer": "Ich bin [kein|keine] müde.", "tag": "de.neg.kein-nicht"},
+        {"answer": "Ich nicht bin müde.", "tag": "de.neg.position"},
+        {"answer": "Ich bin müde nicht.", "tag": "de.neg.position"}
+      ]
+    },
+    {
+      "id": "de.a1.06.22", "type": "translate",
+      "gloss": {"en": "That is not right.", "es": "Eso no es correcto.", "tr": "Bu doğru değil."},
+      "accepted": ["Das ist nicht [richtig|korrekt].", "Das stimmt nicht."],
+      "wrong": [
+        {"answer": "Das nicht ist [richtig|korrekt].", "tag": "de.neg.position"},
+        {"answer": "Das ist [richtig|korrekt] nicht.", "tag": "de.neg.position"},
+        {"answer": "Das ist kein [richtig|korrekt].", "tag": "de.neg.kein-nicht"}
+      ]
+    },
+    {
+      "id": "de.a1.06.23", "type": "translate",
+      "gloss": {"en": "Felix never sleeps.", "es": "Felix no duerme nunca.", "tr": "Felix hiçbir zaman uyumuyor."},
+      "accepted": ["Felix schläft [nie|niemals]."],
+      "wrong": [
+        {"answer": "Felix schläft nicht nie.", "tag": "de.neg.double"},
+        {"answer": "Felix nie schläft.", "tag": "de.order.verb-last"},
+        {"answer": "Felix schlaft nie.", "tag": "de.verb.stem-vowel"}
+      ]
+    },
+    {
+      "id": "de.a1.06.24", "type": "translate",
+      "gloss": {"en": "Marta is not working tomorrow.", "es": "Marta no trabaja mañana.", "tr": "Marta yarın çalışmıyor."},
+      "accepted": ["Marta arbeitet morgen nicht.", "Morgen arbeitet Marta nicht."],
+      "wrong": [
+        {"answer": "Marta nicht arbeitet morgen.", "tag": "de.neg.position"},
+        {"answer": "Marta morgen nicht arbeitet.", "tag": "de.order.verb-last"},
+        {"answer": "Morgen Marta arbeitet nicht.", "tag": "de.order.v2"},
+        {"answer": "Marta ist nicht [arbeiten|arbeitet] morgen.", "tag": "de.verb.extra-sein"}
+      ]
+    },
+    {
+      "id": "de.a1.06.25", "type": "translate",
+      "gloss": {"en": "I do not need a bag.", "es": "No necesito ningún bolso.", "tr": "Çantaya ihtiyacım yok."},
+      "accepted": ["Ich brauche keine [Tasche|Handtasche|Tüte]."],
+      "wrong": [
+        {"answer": "Ich brauche nicht (eine) Tasche.", "tag": "de.neg.kein-nicht"},
+        {"answer": "Ich brauche kein Tasche.", "tag": "de.gender.article"},
+        {"answer": "Ich nicht brauche (eine) Tasche.", "tag": "de.neg.position"}
+      ]
+    },
+    {
+      "id": "de.a1.06.26", "type": "translate",
+      "gloss": {"en": "We are not buying anything.", "es": "No compramos nada.", "tr": "Hiçbir şey satın almıyoruz."},
+      "accepted": ["Wir kaufen (gar) nichts."],
+      "wrong": [
+        {"answer": "Wir kaufen nicht nichts.", "tag": "de.neg.double"},
+        {"answer": "Wir nicht kaufen nichts.", "tag": "de.neg.double"},
+        {"answer": "Wir nichts kaufen.", "tag": "de.order.verb-last"}
+      ]
+    }
+  ],
+  "triggers": {"slots": [], "words": ["kein","keine","keinen","nicht","nichts","nie"]},
+  "checks": ["schema", "keys", "forms", "languagetool"]
+}

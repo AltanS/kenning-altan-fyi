@@ -1,0 +1,339 @@
+{
+  "schema": 1,
+  "id": "de.a1.05",
+  "lang": "de",
+  "order": 5,
+  "level": "A1",
+  "title": {"en": "Ich habe einen Bruder", "de": "Ich habe einen Bruder"},
+  "goal": {"en": "Say what you have, buy, need and look for.", "de": "Du sagst, was du hast, kaufst, brauchst und suchst."},
+  "requires": ["de.a1.02", "de.a1.03"],
+  "rule": {
+    "short": {
+      "en": "The object of haben, kaufen or suchen changes for der words: der Hund, ich habe den Hund.",
+      "de": "Das Objekt von haben, kaufen oder suchen ändert sich bei der-Wörtern: der Hund, ich habe den Hund."
+    },
+    "body": {
+      "en": "In {Ali kauft den Tisch} there are two nouns. Ali does something. The table is what he buys, it is the object. The form of the object is called accusative.\n\nOnly der words change: {der} becomes {den}, and {ein} becomes {einen}: {Ich habe einen Bruder.} Words with {die} and {das} stay as they are: {Ich habe eine Schwester.} {Ich kaufe das Brot.}\n\nThe one who acts never changes: {Der Hund ist hier.} After {sein} nothing changes either: {Das ist ein Hund.}\n\nThe verb {haben} loses its b with {du} and {er}: {du hast}, {er hat}.",
+      "de": "In {Ali kauft den Tisch} stehen zwei Nomen. Ali tut etwas. Der Tisch ist das, was er kauft, er ist das Objekt. Die Form des Objekts heißt Akkusativ.\n\nNur Wörter mit der ändern sich: Aus {der} wird {den}, aus {ein} wird {einen}: {Ich habe einen Bruder.} Wörter mit {die} und {das} bleiben, wie sie sind: {Ich habe eine Schwester.} {Ich kaufe das Brot.}\n\nWer etwas tut, ändert sich nie: {Der Hund ist hier.} Auch nach {sein} ändert sich nichts: {Das ist ein Hund.}\n\nDas Verb {haben} verliert bei {du} und {er} sein b: {du hast}, {er hat}."
+    },
+    "table": {
+      "head": [{"en": "Group", "de": "Gruppe"}, {"en": "The one who acts", "de": "Wer etwas tut"}, {"en": "The object", "de": "Das Objekt"}],
+      "rows": [
+        ["der", "der Hund, ein Hund", "d|en| Hund, ein|en| Hund"],
+        ["die", "die Tasche, eine Tasche", "die Tasche, eine Tasche"],
+        ["das", "das Auto, ein Auto", "das Auto, ein Auto"]
+      ]
+    },
+    "examples": [
+      {"target": "Ich habe ein|en| Bruder.", "gloss": {"en": "I have a brother.", "es": "Tengo un hermano.", "tr": "Bir erkek kardeşim var."}},
+      {"target": "Ali kauft d|en| Tisch.", "gloss": {"en": "Ali is buying the table.", "es": "Ali compra la mesa.", "tr": "Ali masayı satın alıyor."}},
+      {"target": "Der Hund ist hier.", "gloss": {"en": "The dog is here.", "es": "El perro está aquí.", "tr": "Köpek burada."}},
+      {"target": "Paul ha|t| eine Schwester.", "gloss": {"en": "Paul has a sister.", "es": "Paul tiene una hermana.", "tr": "Paul'un bir kız kardeşi var."}}
+    ],
+    "contrast": {
+      "en": {
+        "en": "English keeps this only in \"he\" and \"him\". Where you would say \"him\", a der word takes den: I see him, ich sehe den Mann.",
+        "de": "Das Englische hat das nur noch bei \"he\" und \"him\". Wo man \"him\" sagt, steht bei der-Wörtern den: I see him, ich sehe den Mann."
+      },
+      "es": {
+        "en": "Spanish articles never change like this, and people take \"a\": \"veo a Lisa\". German has no extra word there: Ich sehe Lisa. The article shows the object.",
+        "de": "Spanische Artikel ändern sich so nicht, und bei Personen steht \"a\": \"veo a Lisa\". Das Deutsche hat dort kein Extrawort: Ich sehe Lisa. Das Objekt zeigt der Artikel."
+      },
+      "tr": {
+        "en": "Turkish marks the object too, but only a definite one: \"masayı\", \"bir masa\". In German ein changes as well: einen Tisch. And \"var\" becomes a verb, haben.",
+        "de": "Auch das Türkische markiert das Objekt, aber nur ein bestimmtes: \"masayı\", \"bir masa\". Im Deutschen ändert sich auch ein: einen Tisch. Und aus \"var\" wird ein Verb, haben."
+      }
+    },
+    "mix": [
+      {"target": "D|er| Hund ist hier.", "gloss": {"en": "The dog is here.", "es": "El perro está aquí.", "tr": "Köpek burada."}, "says": {"en": "The sentence says something about the dog.", "de": "Der Satz sagt etwas über den Hund."}},
+      {"target": "Ich suche d|en| Hund.", "gloss": {"en": "I am looking for the dog.", "es": "Busco al perro.", "tr": "Köpeği arıyorum."}, "says": {"en": "I do something, and the dog is the object.", "de": "Ich tue etwas, und der Hund ist das Objekt."}}
+    ]
+  },
+  "tags": ["de.case.acc-article", "de.gender.article", "de.case.acc-overuse", "de.verb.ending", "de.article.missing"],
+  "vocab": ["buy", "look-for", "i-need", "see", "know.person", "brother", "sister", "dog", "apple", "soup", "i-am-hungry"],
+  "items": [
+    {
+      "id": "de.a1.05.01", "type": "choose",
+      "sentence": "Ich habe ___ Bruder.",
+      "gloss": {"en": "I have a brother.", "es": "Tengo un hermano.", "tr": "Bir erkek kardeşim var."},
+      "accepted": ["einen"],
+      "wrong": [
+        {"answer": "ein", "tag": "de.case.acc-article"},
+        {"answer": "eine", "tag": "de.gender.article"}
+      ]
+    },
+    {
+      "id": "de.a1.05.02", "type": "choose",
+      "sentence": "Das ist ___ Hund.",
+      "gloss": {"en": "This is a dog.", "es": "Esto es un perro.", "tr": "Bu bir köpek."},
+      "accepted": ["ein"],
+      "wrong": [
+        {"answer": "einen", "tag": "de.case.acc-overuse"},
+        {"answer": "eine", "tag": "de.gender.article"}
+      ]
+    },
+    {
+      "id": "de.a1.05.03", "type": "choose",
+      "sentence": "Siehst du ___ Hund?",
+      "gloss": {"en": "Do you see the dog?", "es": "¿Ves al perro?", "tr": "Köpeği görüyor musun?"},
+      "accepted": ["den"],
+      "wrong": [
+        {"answer": "der", "tag": "de.case.acc-article"},
+        {"answer": "das", "tag": "de.gender.article"}
+      ]
+    },
+    {
+      "id": "de.a1.05.04", "type": "choose",
+      "sentence": "___",
+      "gloss": {"en": "The doctor has a dog.", "es": "El médico tiene un perro.", "tr": "Doktorun bir köpeği var."},
+      "accepted": ["Der Arzt hat einen Hund."],
+      "wrong": [
+        {"answer": "Den Arzt hat einen Hund.", "tag": "de.case.acc-overuse"},
+        {"answer": "Der Arzt hat ein Hund.", "tag": "de.case.acc-article"}
+      ]
+    },
+    {
+      "id": "de.a1.05.05", "type": "choose",
+      "sentence": "Ich suche ___ Tasche.",
+      "gloss": {"en": "I am looking for the bag.", "es": "Busco el bolso.", "tr": "Çantayı arıyorum."},
+      "accepted": ["die"],
+      "wrong": [
+        {"answer": "den", "tag": "de.case.acc-article"},
+        {"answer": "das", "tag": "de.gender.article"}
+      ]
+    },
+    {
+      "id": "de.a1.05.06", "type": "choose",
+      "sentence": "Paul ___ eine Schwester.",
+      "gloss": {"en": "Paul has a sister.", "es": "Paul tiene una hermana.", "tr": "Paul'un bir kız kardeşi var."},
+      "accepted": ["hat"],
+      "wrong": [
+        {"answer": "habt", "tag": "de.verb.ending"},
+        {"answer": "haben", "tag": "de.verb.ending"}
+      ],
+      "why": {"en": "Haben loses its b with du, er and sie: du hast, er hat.", "de": "Haben verliert bei du, er und sie das b: du hast, er hat."}
+    },
+    {
+      "id": "de.a1.05.07", "type": "gap",
+      "sentence": "Ich habe ___ Hund.",
+      "cue": "ein",
+      "gloss": {"en": "I have a dog.", "es": "Tengo un perro.", "tr": "Bir köpeğim var."},
+      "accepted": ["einen"],
+      "wrong": [
+        {"answer": "[ein|einem]", "tag": "de.case.acc-article"},
+        {"answer": "eine", "tag": "de.gender.article"}
+      ]
+    },
+    {
+      "id": "de.a1.05.08", "type": "gap",
+      "sentence": "Wir kaufen ___ Tisch.",
+      "cue": "der",
+      "gloss": {"en": "We are buying the table.", "es": "Compramos la mesa.", "tr": "Masayı satın alıyoruz."},
+      "accepted": ["den"],
+      "wrong": [
+        {"answer": "[der|dem]", "tag": "de.case.acc-article"},
+        {"answer": "[die|das]", "tag": "de.gender.article"}
+      ]
+    },
+    {
+      "id": "de.a1.05.09", "type": "gap",
+      "sentence": "Ich nehme ___ Suppe.",
+      "cue": "die",
+      "gloss": {"en": "I will take the soup.", "es": "Tomo la sopa.", "tr": "Ben çorbayı alıyorum."},
+      "accepted": ["die"],
+      "wrong": [
+        {"answer": "[den|der]", "tag": "de.case.acc-article"},
+        {"answer": "das", "tag": "de.gender.article"}
+      ]
+    },
+    {
+      "id": "de.a1.05.10", "type": "gap",
+      "sentence": "Brauchst du heute ___ Auto?",
+      "cue": "das",
+      "gloss": {"en": "Do you need the car today?", "es": "¿Necesitas hoy el coche?", "tr": "Bugün arabaya ihtiyacın var mı?"},
+      "accepted": ["das"],
+      "wrong": [
+        {"answer": "[den|dem]", "tag": "de.case.acc-article"},
+        {"answer": "[der|die]", "tag": "de.gender.article"}
+      ]
+    },
+    {
+      "id": "de.a1.05.11", "type": "gap",
+      "sentence": "Wo ist ___ Schlüssel?",
+      "cue": "der",
+      "gloss": {"en": "Where is the key?", "es": "¿Dónde está la llave?", "tr": "Anahtar nerede?"},
+      "accepted": ["der"],
+      "wrong": [
+        {"answer": "den", "tag": "de.case.acc-overuse"},
+        {"answer": "[die|das]", "tag": "de.gender.article"}
+      ]
+    },
+    {
+      "id": "de.a1.05.12", "type": "gap",
+      "sentence": "Das ist ___ Apfel.",
+      "cue": "ein",
+      "gloss": {"en": "This is an apple.", "es": "Esto es una manzana.", "tr": "Bu bir elma."},
+      "accepted": ["ein"],
+      "wrong": [
+        {"answer": "einen", "tag": "de.case.acc-overuse"},
+        {"answer": "eine", "tag": "de.gender.article"}
+      ]
+    },
+    {
+      "id": "de.a1.05.13", "type": "gap",
+      "sentence": "Jonas isst ___ Apfel.",
+      "cue": "ein",
+      "gloss": {"en": "Jonas is eating an apple.", "es": "Jonas está comiendo una manzana.", "tr": "Jonas bir elma yiyor."},
+      "accepted": ["einen"],
+      "wrong": [
+        {"answer": "[ein|einem]", "tag": "de.case.acc-article"},
+        {"answer": "eine", "tag": "de.gender.article"}
+      ]
+    },
+    {
+      "id": "de.a1.05.14", "type": "gap",
+      "sentence": "___ Bus kommt.",
+      "cue": "der",
+      "gloss": {"en": "The bus is coming.", "es": "Viene el autobús.", "tr": "Otobüs geliyor."},
+      "accepted": ["Der"],
+      "wrong": [
+        {"answer": "Den", "tag": "de.case.acc-overuse"},
+        {"answer": "[Die|Das]", "tag": "de.gender.article"}
+      ]
+    },
+    {
+      "id": "de.a1.05.15", "type": "gap",
+      "sentence": "Kennst du ___ Film?",
+      "cue": "der",
+      "gloss": {"en": "Do you know the film?", "es": "¿Conoces la película?", "tr": "Filmi biliyor musun?"},
+      "accepted": ["den"],
+      "wrong": [
+        {"answer": "[der|dem]", "tag": "de.case.acc-article"},
+        {"answer": "[die|das]", "tag": "de.gender.article"}
+      ]
+    },
+    {
+      "id": "de.a1.05.16", "type": "gap",
+      "sentence": "Ich ___ Hunger.",
+      "cue": "haben",
+      "gloss": {"en": "I am hungry.", "es": "Tengo hambre.", "tr": "Karnım aç."},
+      "accepted": ["habe"],
+      "wrong": [
+        {"answer": "[hat|haben|habt|hast]", "tag": "de.verb.ending"}
+      ],
+      "why": {"en": "German has hunger and thirst: Ich habe Hunger.", "de": "Hunger und Durst stehen mit haben: Ich habe Hunger."}
+    },
+    {
+      "id": "de.a1.05.17", "type": "gap",
+      "sentence": "___ du Zeit?",
+      "cue": "haben",
+      "gloss": {"en": "Do you have time?", "es": "¿Tienes tiempo?", "tr": "Vaktin var mı?"},
+      "accepted": ["Hast"],
+      "wrong": [
+        {"answer": "[Habst|Hat|Haben|Habt|Habe]", "tag": "de.verb.ending"}
+      ],
+      "why": {"en": "Haben loses its b with du, er and sie: du hast, er hat.", "de": "Haben verliert bei du, er und sie das b: du hast, er hat."}
+    },
+    {
+      "id": "de.a1.05.18", "type": "form",
+      "lemma": "haben",
+      "slot": "pres.er",
+      "gloss": {"en": "to have", "es": "tener", "tr": "sahip olmak"},
+      "accepted": ["[hat|er hat|sie hat|es hat]"],
+      "wrong": [
+        {"answer": "(er) [habt|habe|haben|hast]", "tag": "de.verb.ending"}
+      ],
+      "why": {"en": "Haben loses its b with du, er and sie: du hast, er hat.", "de": "Haben verliert bei du, er und sie das b: du hast, er hat."}
+    },
+    {
+      "id": "de.a1.05.19", "type": "form",
+      "lemma": "haben",
+      "slot": "pres.du",
+      "gloss": {"en": "to have", "es": "tener", "tr": "sahip olmak"},
+      "accepted": ["(du) hast"],
+      "wrong": [
+        {"answer": "(du) [habst|hat|habe|haben|habt]", "tag": "de.verb.ending"}
+      ],
+      "why": {"en": "Haben loses its b with du, er and sie: du hast, er hat.", "de": "Haben verliert bei du, er und sie das b: du hast, er hat."}
+    },
+    {
+      "id": "de.a1.05.20", "type": "form",
+      "lemma": "haben",
+      "slot": "pres.ihr",
+      "gloss": {"en": "to have", "es": "tener", "tr": "sahip olmak"},
+      "accepted": ["(ihr) habt"],
+      "wrong": [
+        {"answer": "(ihr) [hat|haben|hast|habe]", "tag": "de.verb.ending"}
+      ]
+    },
+    {
+      "id": "de.a1.05.21", "type": "translate",
+      "gloss": {"en": "Paul has a brother and a sister.", "es": "Paul tiene un hermano y una hermana.", "tr": "Paul'un bir erkek kardeşi ve bir kız kardeşi var."},
+      "accepted": ["Paul hat einen Bruder und eine Schwester."],
+      "wrong": [
+        {"answer": "Paul hat ein Bruder und eine Schwester.", "tag": "de.case.acc-article"},
+        {"answer": "Paul hat einen Bruder und [einen|ein] Schwester.", "tag": "de.gender.article"},
+        {"answer": "Paul [habt|haben|habe] einen Bruder und eine Schwester.", "tag": "de.verb.ending"}
+      ]
+    },
+    {
+      "id": "de.a1.05.22", "type": "translate",
+      "gloss": {"en": "I am looking for the key.", "es": "Busco la llave.", "tr": "Anahtarı arıyorum."},
+      "accepted": ["Ich suche (gerade) den Schlüssel."],
+      "wrong": [
+        {"answer": "Ich suche [der|dem] Schlüssel.", "tag": "de.case.acc-article"},
+        {"answer": "Ich suche [die|das] Schlüssel.", "tag": "de.gender.article"},
+        {"answer": "Ich suche Schlüssel.", "tag": "de.article.missing"}
+      ]
+    },
+    {
+      "id": "de.a1.05.23", "type": "translate",
+      "gloss": {"en": "Emma is buying a bag.", "es": "Emma compra un bolso.", "tr": "Emma bir çanta satın alıyor."},
+      "accepted": ["Emma kauft (sich) (gerade) eine [Tasche|Handtasche]."],
+      "wrong": [
+        {"answer": "Emma kauft einen Tasche.", "tag": "de.case.acc-article"},
+        {"answer": "Emma kauft ein Tasche.", "tag": "de.gender.article"},
+        {"answer": "Emma kauft Tasche.", "tag": "de.article.missing"}
+      ]
+    },
+    {
+      "id": "de.a1.05.24", "type": "translate",
+      "gloss": {"en": "The dog is hungry.", "es": "El perro tiene hambre.", "tr": "Köpeğin karnı aç."},
+      "accepted": ["Der Hund hat Hunger.", "Der Hund ist hungrig."],
+      "wrong": [
+        {"answer": "Den Hund hat Hunger.", "tag": "de.case.acc-overuse"},
+        {"answer": "[Die|Das] Hund hat Hunger.", "tag": "de.gender.article"}
+      ]
+    },
+    {
+      "id": "de.a1.05.25", "type": "translate",
+      "gloss": {"en": "Do you know the doctor?", "es": "¿Conoces al médico?", "tr": "Doktoru tanıyor musun?"},
+      "accepted": ["[Kennst du|Kennt ihr|Kennen Sie] [den Arzt|die Ärztin|den Doktor]?"],
+      "wrong": [
+        {"answer": "[Kennst du|Kennt ihr|Kennen Sie] [der|dem] Arzt?", "tag": "de.case.acc-article"},
+        {"answer": "[Kennst du|Kennt ihr|Kennen Sie] das Arzt?", "tag": "de.gender.article"}
+      ]
+    },
+    {
+      "id": "de.a1.05.26", "type": "translate",
+      "gloss": {"en": "I need a computer.", "es": "Necesito un ordenador.", "tr": "Bir bilgisayara ihtiyacım var."},
+      "accepted": ["Ich brauche einen [Computer|Rechner]."],
+      "wrong": [
+        {"answer": "Ich brauche [ein|einem] Computer.", "tag": "de.case.acc-article"},
+        {"answer": "Ich brauche eine Computer.", "tag": "de.gender.article"},
+        {"answer": "Ich brauche Computer.", "tag": "de.article.missing"}
+      ]
+    },
+    {
+      "id": "de.a1.05.27", "type": "translate",
+      "gloss": {"en": "This is the key.", "es": "Esta es la llave.", "tr": "Anahtar bu."},
+      "accepted": ["Das (hier) ist der Schlüssel.", "Dies ist der Schlüssel."],
+      "wrong": [
+        {"answer": "Das ist den Schlüssel.", "tag": "de.case.acc-overuse"},
+        {"answer": "Das ist [die|das] Schlüssel.", "tag": "de.gender.article"}
+      ]
+    }
+  ],
+  "triggers": {"slots": ["acc.sg"], "words": ["den","einen"]},
+  "checks": ["schema", "keys", "languagetool"]
+}

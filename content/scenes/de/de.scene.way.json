@@ -1,0 +1,233 @@
+{
+  "schema": 1,
+  "id": "de.scene.way",
+  "lang": "de",
+  "level": "A1",
+  "after": "de.a1.11",
+  "title": {"en": "The way to the station", "de": "Der Weg zum Bahnhof"},
+  "setting": {"en": "You are new in town and have to get to the station. A woman on the street wants to help you.", "de": "Du bist neu in der Stadt und musst zum Bahnhof. Eine Frau auf der Straße möchte dir helfen."},
+  "partner": {"name": "Frau Keller", "who": {"en": "a woman on the street", "de": "eine Frau auf der Straße"}, "address": "Sie"},
+  "goals": [
+    {
+      "id": "ask",
+      "say": {"en": "Ask the way to the station.", "de": "Frag nach dem Weg zum Bahnhof."},
+      "phrases": ["wie komme ich zum bahnhof", "wo ist der bahnhof", "ich suche den bahnhof", "ich möchte zum bahnhof", "ich muss zum bahnhof"],
+      "model": "Wie komme ich zum Bahnhof?",
+      "gloss": {"en": "How do I get to the station?", "es": "¿Cómo llego a la estación?", "tr": "İstasyona nasıl giderim?"}
+    },
+    {
+      "id": "how",
+      "say": {"en": "Say if you want to walk or take the bus.", "de": "Sag, ob du zu Fuß gehen oder den Bus nehmen möchtest."},
+      "phrases": ["zu fuß", "ich nehme * bus", "ich nehme den bus", "welcher bus *", "wo ist die haltestelle", "wo ist die bushaltestelle"],
+      "model": "Ich nehme den Bus.",
+      "gloss": {"en": "I am taking the bus.", "es": "Tomo el autobús.", "tr": "Otobüse biniyorum."}
+    },
+    {
+      "id": "thanks",
+      "say": {"en": "Say thank you.", "de": "Bedanke dich."},
+      "phrases": ["danke", "vielen dank", "ich danke ihnen"],
+      "model": "Vielen Dank!",
+      "gloss": {"en": "Thank you very much!", "es": "¡Muchas gracias!", "tr": "Çok teşekkür ederim!"}
+    }
+  ],
+  "turns": [
+    {
+      "id": "1",
+      "partner": "Guten Tag! Suchen Sie etwas?",
+      "gloss": {"en": "Good afternoon! Are you looking for something?", "es": "¡Buenas tardes! ¿Busca algo?", "tr": "İyi günler! Bir şey mi arıyorsunuz?"},
+      "goal": "ask",
+      "task": {
+        "id": "de.scene.way.1", "type": "gap",
+        "sentence": "Ja, wie komme ich ___ Bahnhof?",
+        "gloss": {"en": "Yes, how do I get to the station?", "es": "Sí, ¿cómo llego a la estación?", "tr": "Evet, istasyona nasıl giderim?"},
+        "accepted": ["[zum|zu dem]"],
+        "wrong": [
+          {"answer": "[nach|nach dem]", "tag": "de.prep.nach-zu"},
+          {"answer": "[zur|zu der|zu den]", "tag": "de.case.dat-article"}
+        ]
+      }
+    },
+    {
+      "id": "2",
+      "partner": "Das ist nicht weit. Gehen Sie geradeaus und dann links.",
+      "gloss": {"en": "It is not far. Go straight on and then left.", "es": "No está lejos. Siga recto y luego a la izquierda.", "tr": "Uzak değil. Düz gidin, sonra sola dönün."},
+      "goal": "how",
+      "task": {
+        "id": "de.scene.way.2", "type": "order",
+        "tokens": ["gehen", "ich", "zu Fuß", "kann"],
+        "gloss": {"en": "Can I go on foot?", "es": "¿Puedo ir a pie?", "tr": "Yürüyerek gidebilir miyim?"},
+        "accepted": ["Kann ich zu Fuß gehen?"],
+        "wrong": [
+          {"answer": "Kann ich gehen zu Fuß?", "tag": "de.modal.infinitive-end"},
+          {"answer": "Ich zu Fuß gehen kann?", "tag": "de.order.question"},
+          {"answer": "Ich zu Fuß kann gehen?", "tag": "de.order.question"}
+        ]
+      }
+    },
+    {
+      "id": "3",
+      "partner": "Ja, natürlich, es sind nur zehn Minuten. Sie können auch den Bus nehmen.",
+      "gloss": {"en": "Yes, of course, it is only ten minutes. You can also take the bus.", "es": "Sí, claro, son solo diez minutos. También puede tomar el autobús.", "tr": "Evet, tabii, sadece on dakika. Otobüse de binebilirsiniz."},
+      "goal": "how",
+      "task": {
+        "id": "de.scene.way.3", "type": "translate",
+        "gloss": {"en": "Where is the bus stop?", "es": "¿Dónde está la parada de autobús?", "tr": "Otobüs durağı nerede?"},
+        "accepted": ["Wo ist die [Haltestelle|Bushaltestelle]?"],
+        "wrong": [
+          {"answer": "Wo die [Haltestelle|Bushaltestelle] ist?", "tag": "de.order.question"},
+          {"answer": "Wo ist [der|das] [Haltestelle|Bushaltestelle]?", "tag": "de.gender.article"}
+        ]
+      }
+    },
+    {
+      "id": "4",
+      "partner": "Dort, am Supermarkt.",
+      "gloss": {"en": "There, by the supermarket.", "es": "Allí, junto al supermercado.", "tr": "Orada, süpermarketin yanında."},
+      "goal": "how",
+      "task": {
+        "id": "de.scene.way.4", "type": "gap",
+        "sentence": "Und welcher Bus ___ zum Bahnhof?",
+        "cue": "fahren",
+        "gloss": {"en": "And which bus goes to the station?", "es": "¿Y qué autobús va a la estación?", "tr": "Peki hangi otobüs istasyona gidiyor?"},
+        "accepted": ["fährt"],
+        "wrong": [
+          {"answer": "fahrt", "tag": "de.verb.stem-vowel"},
+          {"answer": "[fahren|fahre|fährst]", "tag": "de.verb.ending"}
+        ]
+      }
+    },
+    {
+      "id": "5",
+      "partner": "Der Bus Nummer 5. Wann müssen Sie dort sein?",
+      "gloss": {"en": "Bus number 5. When do you have to be there?", "es": "El autobús número 5. ¿A qué hora tiene que estar allí?", "tr": "5 numaralı otobüs. Saat kaçta orada olmanız gerekiyor?"},
+      "task": {
+        "id": "de.scene.way.5", "type": "choose",
+        "sentence": "Um drei Uhr muss ich ___ Bahnhof sein.",
+        "gloss": {"en": "I have to be at the station at three.", "es": "A las tres tengo que estar en la estación.", "tr": "Saat üçte istasyonda olmam gerekiyor."},
+        "accepted": ["am"],
+        "wrong": [
+          {"answer": "an den", "tag": "de.case.wo-wohin"},
+          {"answer": "in den", "tag": "de.case.wo-wohin"}
+        ]
+      }
+    },
+    {
+      "id": "6",
+      "partner": "Dann nehmen Sie den Bus. Er kommt in fünf Minuten.",
+      "gloss": {"en": "Then take the bus. It is coming in five minutes.", "es": "Entonces tome el autobús. Llega en cinco minutos.", "tr": "O zaman otobüse binin. Beş dakika sonra geliyor."},
+      "goal": "thanks",
+      "task": {
+        "id": "de.scene.way.6", "type": "gap",
+        "sentence": "Sehr gut. Ich danke ___!",
+        "cue": "Sie",
+        "gloss": {"en": "Very good. Thank you!", "es": "Muy bien. ¡Se lo agradezco!", "tr": "Çok iyi. Size teşekkür ederim!"},
+        "accepted": ["Ihnen"],
+        "wrong": [
+          {"answer": "Sie", "tag": "de.case.dat-verb"},
+          {"answer": "[dir|dich]", "tag": "de.pron.du-sie"}
+        ]
+      }
+    },
+    {
+      "id": "7",
+      "partner": "Gern geschehen! Gute Reise!",
+      "gloss": {"en": "You are welcome! Have a good trip!", "es": "¡De nada! ¡Buen viaje!", "tr": "Rica ederim! İyi yolculuklar!"},
+      "goal": "thanks",
+      "task": {
+        "id": "de.scene.way.7", "type": "translate",
+        "gloss": {"en": "Thank you! Goodbye!", "es": "¡Gracias! ¡Adiós!", "tr": "Teşekkürler! Hoşça kalın!"},
+        "accepted": ["[Danke|Vielen Dank|Danke schön|Danke sehr]! [Auf Wiedersehen|Tschüs|Tschüss|Wiedersehen]!"],
+        "wrong": []
+      }
+    }
+  ],
+  "talk": {
+    "role": "Frau Keller, eine Frau auf der Straße, die sich in der Stadt gut auskennt",
+    "facts": [
+      "Zum Bahnhof geht man geradeaus und dann links.",
+      "Zu Fuß sind es 10 Minuten bis zum Bahnhof.",
+      "Der Bus Nummer 5 fährt zum Bahnhof.",
+      "Mit dem Bus sind es 3 Minuten.",
+      "Die Haltestelle ist am Supermarkt.",
+      "Der Bus fährt alle 10 Minuten.",
+      "Eine Fahrkarte kostet 2 Euro 80."
+    ],
+    "lines": [
+      "Gehen Sie geradeaus und dann links.",
+      "Möchten Sie zu Fuß gehen oder den Bus nehmen?",
+      "Die Haltestelle ist am Supermarkt.",
+      "Wann müssen Sie am Bahnhof sein?"
+    ],
+    "unknown": "Das weiß ich leider nicht.",
+    "matters": [
+      {
+        "id": "place",
+        "asks": [
+          "wohin möchten sie",
+          "was suchen sie"
+        ],
+        "answers": [
+          {
+            "id": "station",
+            "phrases": [
+              "zum bahnhof"
+            ],
+            "note": "Die andere Person möchte zum Bahnhof.",
+            "say": "Zum Bahnhof? Das ist nicht weit."
+          }
+        ]
+      },
+      {
+        "id": "means",
+        "after": [
+          "place"
+        ],
+        "asks": [
+          "zu fuß gehen oder den bus nehmen",
+          "zu fuß oder mit dem bus"
+        ],
+        "answers": [
+          {
+            "id": "walk",
+            "phrases": [
+              "zu fuß gehen"
+            ],
+            "note": "Die andere Person möchte zu Fuß gehen.",
+            "say": "Gut, dann gehen Sie geradeaus und dann links."
+          },
+          {
+            "id": "by-bus",
+            "phrases": [
+              "ich nehme den bus",
+              "ich nehme * bus"
+            ],
+            "note": "Die andere Person nimmt den Bus.",
+            "say": "Gut, der Bus Nummer 5 fährt zum Bahnhof."
+          }
+        ]
+      },
+      {
+        "id": "when",
+        "after": [
+          "place"
+        ],
+        "asks": [
+          "wann müssen sie"
+        ],
+        "answers": [
+          {
+            "id": "hour",
+            "phrases": [
+              "um * uhr"
+            ],
+            "note": "Die andere Person hat gesagt, wann sie am Bahnhof sein muss.",
+            "say": "Gut, dann haben Sie noch Zeit."
+          }
+        ]
+      }
+    ],
+    "opening": "Guten Tag! Suchen Sie etwas?",
+    "close": "Gern geschehen! Auf Wiedersehen und gute Reise!",
+    "maxTurns": 8
+  }
+}

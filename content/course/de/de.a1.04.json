@@ -1,0 +1,310 @@
+{
+  "schema": 1,
+  "id": "de.a1.04",
+  "lang": "de",
+  "order": 4,
+  "level": "A1",
+  "title": {"en": "Heute gehe ich ins Kino. Wo wohnst du?", "de": "Heute gehe ich ins Kino. Wo wohnst du?"},
+  "goal": {"en": "Say what you do and when, and ask others about it.", "de": "Du sagst, was du wann machst, und fragst andere danach."},
+  "requires": ["de.a1.01", "de.a1.02"],
+  "rule": {
+    "short": {
+      "en": "The verb stands in second place: Heute gehe ich ins Kino. A yes or no question starts with it.",
+      "de": "Das Verb steht an zweiter Stelle: Heute gehe ich ins Kino. Eine Ja-Nein-Frage beginnt damit."
+    },
+    "body": {
+      "en": "In a German statement the verb always stands in second place. In first place there can be the person: {Ich gehe heute ins Kino.} There can also be the time or something else: {Heute gehe ich ins Kino.} Then the person moves behind the verb.\n\nSecond place does not mean second word. {Am Montag} is one place: {Am Montag arbeite ich.}\n\nA question with a question word works the same way. The question word is first, the verb is second: {Wo wohnst du?} {Wann kommt Ali?}\n\nIn a yes or no question the verb comes first: {Wohnst du in Berlin?} There is no helper word.",
+      "de": "Im deutschen Aussagesatz steht das Verb immer an zweiter Stelle. An erster Stelle kann die Person stehen: {Ich gehe heute ins Kino.} Dort kann auch die Zeit oder etwas anderes stehen: {Heute gehe ich ins Kino.} Dann rückt die Person hinter das Verb.\n\nZweite Stelle heißt nicht zweites Wort. {Am Montag} ist eine Stelle: {Am Montag arbeite ich.}\n\nEine Frage mit Fragewort ist genauso gebaut. Zuerst kommt das Fragewort, dann das Verb: {Wo wohnst du?} {Wann kommt Ali?}\n\nIn einer Ja-Nein-Frage steht das Verb ganz vorn: {Wohnst du in Berlin?}"
+    },
+    "table": {
+      "head": [{"en": "Place 1", "de": "Stelle 1"}, {"en": "Verb", "de": "Verb"}, {"en": "The rest", "de": "Der Rest"}],
+      "rows": [
+        ["Ich", "|gehe|", "heute ins Kino."],
+        ["Heute", "|gehe|", "ich ins Kino."],
+        ["Wo", "|wohnst|", "du?"],
+        ["", "|Wohnst|", "du in Berlin?"]
+      ]
+    },
+    "examples": [
+      {"target": "Heute |gehe| ich ins Kino.", "gloss": {"en": "Today I am going to the cinema.", "es": "Hoy voy al cine.", "tr": "Bugün sinemaya gidiyorum."}},
+      {"target": "Am Montag |arbeitet| Marta.", "gloss": {"en": "Marta is working on Monday.", "es": "Marta trabaja el lunes.", "tr": "Marta pazartesi günü çalışıyor."}},
+      {"target": "Wo |wohnst| du?", "gloss": {"en": "Where do you live?", "es": "¿Dónde vives?", "tr": "Nerede yaşıyorsun?"}},
+      {"target": "|Sprichst| du Deutsch?", "gloss": {"en": "Do you speak German?", "es": "¿Hablas alemán?", "tr": "Almanca konuşuyor musun?"}}
+    ],
+    "contrast": {
+      "en": {
+        "en": "English keeps the person before the verb: \"Today I go\". German turns them around: Heute gehe ich. And a question needs no \"do\": Wohnst du hier?",
+        "de": "Im Englischen bleibt die Person vor dem Verb: \"Today I go\". Das Deutsche dreht um: Heute gehe ich. Und eine Frage braucht kein \"do\": Wohnst du hier?"
+      },
+      "es": {
+        "en": "In Spanish the order is quite free, and the voice alone can make a question. In German the place of the verb shows it: second in a statement, first in a yes or no question.",
+        "de": "Im Spanischen ist die Reihenfolge ziemlich frei, und die Stimme allein kann eine Frage machen. Im Deutschen zeigt es der Platz des Verbs: an zweiter Stelle in der Aussage, vorn in der Ja-Nein-Frage."
+      },
+      "tr": {
+        "en": "In Turkish the verb likes to come last. In a German main clause it stands second, and the rest follows. A question needs no \"mi\", the verb goes to the front.",
+        "de": "Im Türkischen steht das Verb gern am Ende. Im deutschen Hauptsatz steht es an zweiter Stelle, und der Rest folgt. Eine Frage braucht kein \"mi\", das Verb rückt nach vorn."
+      }
+    },
+    "mix": [
+      {"target": "Du |gehst| heute ins Kino.", "gloss": {"en": "You are going to the cinema today.", "es": "Hoy vas al cine.", "tr": "Bugün sinemaya gidiyorsun."}, "says": {"en": "A statement: the verb is second.", "de": "Eine Aussage: Das Verb steht an zweiter Stelle."}},
+      {"target": "|Gehst| du heute ins Kino?", "gloss": {"en": "Are you going to the cinema today?", "es": "¿Vas hoy al cine?", "tr": "Bugün sinemaya gidiyor musun?"}, "says": {"en": "A yes or no question: the verb is first.", "de": "Eine Ja-Nein-Frage: Das Verb steht vorn."}}
+    ]
+  },
+  "tags": ["de.order.v2", "de.order.verb-last", "de.order.question"],
+  "vocab": ["today", "tomorrow", "now", "cinema", "morning", "evening", "sunday", "at-home", "when", "train", "summer", "tennis"],
+  "items": [
+    {
+      "id": "de.a1.04.01", "type": "choose",
+      "sentence": "___",
+      "gloss": {"en": "Today I am going to the cinema.", "es": "Hoy voy al cine.", "tr": "Bugün sinemaya gidiyorum."},
+      "accepted": ["Heute gehe ich ins Kino."],
+      "wrong": [
+        {"answer": "Heute ich gehe ins Kino.", "tag": "de.order.v2"},
+        {"answer": "Heute ich ins Kino gehe.", "tag": "de.order.verb-last"}
+      ]
+    },
+    {
+      "id": "de.a1.04.02", "type": "choose",
+      "sentence": "___",
+      "gloss": {"en": "Where do you live?", "es": "¿Dónde vives?", "tr": "Nerede yaşıyorsun?"},
+      "accepted": ["Wo wohnst du?"],
+      "wrong": [
+        {"answer": "Wo du wohnst?", "tag": "de.order.question"},
+        {"answer": "Du wo wohnst?", "tag": "de.order.question"}
+      ]
+    },
+    {
+      "id": "de.a1.04.03", "type": "choose",
+      "sentence": "___",
+      "gloss": {"en": "Do you speak English?", "es": "¿Hablas inglés?", "tr": "İngilizce konuşuyor musun?"},
+      "accepted": ["Sprichst du Englisch?"],
+      "wrong": [
+        {"answer": "Du Englisch sprichst?", "tag": "de.order.question"},
+        {"answer": "Englisch du sprichst?", "tag": "de.order.question"}
+      ]
+    },
+    {
+      "id": "de.a1.04.04", "type": "choose",
+      "sentence": "___",
+      "gloss": {"en": "Tomorrow Marta is working at home.", "es": "Mañana Marta trabaja en casa.", "tr": "Yarın Marta evde çalışıyor."},
+      "accepted": ["Morgen arbeitet Marta zu Hause."],
+      "wrong": [
+        {"answer": "Morgen Marta arbeitet zu Hause.", "tag": "de.order.v2"},
+        {"answer": "Morgen Marta zu Hause arbeitet.", "tag": "de.order.verb-last"}
+      ]
+    },
+    {
+      "id": "de.a1.04.05", "type": "choose",
+      "sentence": "___",
+      "gloss": {"en": "I drink coffee in the morning.", "es": "Por la mañana tomo café.", "tr": "Sabahları kahve içiyorum."},
+      "accepted": ["Ich trinke am Morgen Kaffee."],
+      "wrong": [
+        {"answer": "Ich am Morgen Kaffee trinke.", "tag": "de.order.verb-last"},
+        {"answer": "Am Morgen ich trinke Kaffee.", "tag": "de.order.v2"}
+      ]
+    },
+    {
+      "id": "de.a1.04.06", "type": "choose",
+      "sentence": "___",
+      "gloss": {"en": "When is the train coming?", "es": "¿Cuándo viene el tren?", "tr": "Tren ne zaman geliyor?"},
+      "accepted": ["Wann kommt der Zug?"],
+      "wrong": [
+        {"answer": "Wann der Zug kommt?", "tag": "de.order.question"},
+        {"answer": "Der Zug wann kommt?", "tag": "de.order.question"}
+      ]
+    },
+    {
+      "id": "de.a1.04.07", "type": "gap",
+      "sentence": "Am Montag ___ Tennis.",
+      "cue": "ich spiele",
+      "gloss": {"en": "On Monday I am playing tennis.", "es": "El lunes juego al tenis.", "tr": "Pazartesi günü tenis oynuyorum."},
+      "accepted": ["spiele ich"],
+      "wrong": [
+        {"answer": "ich spiele", "tag": "de.order.v2"}
+      ]
+    },
+    {
+      "id": "de.a1.04.08", "type": "gap",
+      "sentence": "Jetzt ___ Musik.",
+      "cue": "wir hören",
+      "gloss": {"en": "Now we are listening to music.", "es": "Ahora escuchamos música.", "tr": "Şimdi müzik dinliyoruz."},
+      "accepted": ["hören wir"],
+      "wrong": [
+        {"answer": "wir hören", "tag": "de.order.v2"}
+      ]
+    },
+    {
+      "id": "de.a1.04.09", "type": "gap",
+      "sentence": "Im Sommer ___ nach Spanien.",
+      "cue": "Deniz fährt",
+      "gloss": {"en": "In summer Deniz is going to Spain.", "es": "En verano Deniz viaja a España.", "tr": "Deniz yazın İspanya'ya gidiyor."},
+      "accepted": ["fährt Deniz"],
+      "wrong": [
+        {"answer": "Deniz fährt", "tag": "de.order.v2"}
+      ]
+    },
+    {
+      "id": "de.a1.04.10", "type": "gap",
+      "sentence": "Was ___ heute?",
+      "cue": "ihr macht",
+      "gloss": {"en": "What are you two doing today?", "es": "¿Qué hacéis hoy vosotros dos?", "tr": "Siz ikiniz bugün ne yapıyorsunuz?"},
+      "accepted": ["macht ihr"],
+      "wrong": [
+        {"answer": "ihr macht", "tag": "de.order.question"}
+      ]
+    },
+    {
+      "id": "de.a1.04.11", "type": "gap",
+      "sentence": "Wann ___ nach Hause?",
+      "cue": "Felix kommt",
+      "gloss": {"en": "When is Felix coming home?", "es": "¿Cuándo viene Felix a casa?", "tr": "Felix eve ne zaman geliyor?"},
+      "accepted": ["kommt Felix"],
+      "wrong": [
+        {"answer": "Felix kommt", "tag": "de.order.question"}
+      ]
+    },
+    {
+      "id": "de.a1.04.12", "type": "gap",
+      "sentence": "Heute Abend ___ zu Hause.",
+      "cue": "Lisa kocht",
+      "gloss": {"en": "This evening Lisa is cooking at home.", "es": "Esta noche Lisa cocina en casa.", "tr": "Bu akşam Lisa evde yemek yapıyor."},
+      "accepted": ["kocht Lisa"],
+      "wrong": [
+        {"answer": "Lisa kocht", "tag": "de.order.v2"}
+      ],
+      "why": {"en": "Heute Abend fills the first place, although it is two words.", "de": "Heute Abend füllt die erste Stelle, auch wenn es zwei Wörter sind."}
+    },
+    {
+      "id": "de.a1.04.13", "type": "order",
+      "tokens": ["wir", "essen", "Fisch", "morgen"],
+      "gloss": {"en": "We are eating fish tomorrow.", "es": "Mañana comemos pescado.", "tr": "Yarın balık yiyoruz."},
+      "accepted": ["Wir essen morgen Fisch.", "Morgen essen wir Fisch.", "Fisch essen wir morgen."],
+      "wrong": [
+        {"answer": "Morgen wir essen Fisch.", "tag": "de.order.v2"},
+        {"answer": "Wir morgen essen Fisch.", "tag": "de.order.v2"},
+        {"answer": "Wir morgen Fisch essen.", "tag": "de.order.verb-last"},
+        {"answer": "Morgen wir Fisch essen.", "tag": "de.order.verb-last"}
+      ]
+    },
+    {
+      "id": "de.a1.04.14", "type": "order",
+      "tokens": ["Ali", "arbeitet", "wo"],
+      "gloss": {"en": "Where does Ali work?", "es": "¿Dónde trabaja Ali?", "tr": "Ali nerede çalışıyor?"},
+      "accepted": ["Wo arbeitet Ali?"],
+      "wrong": [
+        {"answer": "Wo Ali arbeitet?", "tag": "de.order.question"},
+        {"answer": "Ali wo arbeitet?", "tag": "de.order.question"}
+      ]
+    },
+    {
+      "id": "de.a1.04.15", "type": "order",
+      "tokens": ["am Abend", "kocht", "Ali"],
+      "gloss": {"en": "Ali cooks in the evening.", "es": "Ali cocina por la noche.", "tr": "Ali akşamları yemek yapıyor."},
+      "accepted": ["Ali kocht am Abend.", "Am Abend kocht Ali."],
+      "wrong": [
+        {"answer": "Am Abend Ali kocht.", "tag": "de.order.v2"},
+        {"answer": "Ali am Abend kocht.", "tag": "de.order.verb-last"}
+      ]
+    },
+    {
+      "id": "de.a1.04.16", "type": "order",
+      "tokens": ["nach Hause", "du", "heute", "kommst"],
+      "gloss": {"en": "Are you coming home today?", "es": "¿Vienes hoy a casa?", "tr": "Bugün eve geliyor musun?"},
+      "accepted": ["Kommst du heute nach Hause?"],
+      "wrong": [
+        {"answer": "Du heute nach Hause kommst?", "tag": "de.order.question"},
+        {"answer": "Du heute kommst nach Hause?", "tag": "de.order.question"},
+        {"answer": "Heute du kommst nach Hause?", "tag": "de.order.question"}
+      ]
+    },
+    {
+      "id": "de.a1.04.17", "type": "order",
+      "tokens": ["du", "was", "am Morgen", "trinkst"],
+      "gloss": {"en": "What do you drink in the morning?", "es": "¿Qué bebes por la mañana?", "tr": "Sabahları ne içiyorsun?"},
+      "accepted": ["Was trinkst du am Morgen?"],
+      "wrong": [
+        {"answer": "Was du trinkst am Morgen?", "tag": "de.order.question"},
+        {"answer": "Was du am Morgen trinkst?", "tag": "de.order.question"},
+        {"answer": "Du was trinkst am Morgen?", "tag": "de.order.question"}
+      ]
+    },
+    {
+      "id": "de.a1.04.18", "type": "order",
+      "tokens": ["jetzt", "Deutsch", "lernen", "wir"],
+      "gloss": {"en": "We are learning German now.", "es": "Ahora aprendemos alemán.", "tr": "Şimdi Almanca öğreniyoruz."},
+      "accepted": ["Wir lernen jetzt Deutsch.", "Jetzt lernen wir Deutsch.", "Deutsch lernen wir jetzt."],
+      "wrong": [
+        {"answer": "Jetzt wir lernen Deutsch.", "tag": "de.order.v2"},
+        {"answer": "Wir jetzt lernen Deutsch.", "tag": "de.order.v2"},
+        {"answer": "Wir jetzt Deutsch lernen.", "tag": "de.order.verb-last"},
+        {"answer": "Jetzt wir Deutsch lernen.", "tag": "de.order.verb-last"}
+      ]
+    },
+    {
+      "id": "de.a1.04.19", "type": "translate",
+      "gloss": {"en": "Tomorrow I am working.", "es": "Mañana trabajo.", "tr": "Yarın çalışıyorum."},
+      "accepted": ["Morgen arbeite ich.", "Ich arbeite morgen."],
+      "wrong": [
+        {"answer": "Morgen ich arbeite.", "tag": "de.order.v2"},
+        {"answer": "Ich morgen arbeite.", "tag": "de.order.verb-last"}
+      ]
+    },
+    {
+      "id": "de.a1.04.20", "type": "translate",
+      "gloss": {"en": "What are you drinking?", "es": "¿Qué bebes?", "tr": "Ne içiyorsun?"},
+      "accepted": ["Was [trinkst du|trinkt ihr|trinken Sie] (gerade)?"],
+      "wrong": [
+        {"answer": "Was [du trinkst|ihr trinkt|Sie trinken]?", "tag": "de.order.question"}
+      ]
+    },
+    {
+      "id": "de.a1.04.21", "type": "translate",
+      "gloss": {"en": "When is Ali coming?", "es": "¿Cuándo viene Ali?", "tr": "Ali ne zaman geliyor?"},
+      "accepted": ["[Wann|Um wie viel Uhr] kommt Ali?"],
+      "wrong": [
+        {"answer": "Wann Ali kommt?", "tag": "de.order.question"},
+        {"answer": "Ali wann kommt?", "tag": "de.order.question"}
+      ]
+    },
+    {
+      "id": "de.a1.04.22", "type": "translate",
+      "gloss": {"en": "Do you live in Berlin?", "es": "¿Vives en Berlín?", "tr": "Berlin'de yaşıyor musun?"},
+      "accepted": ["[Wohnst|Lebst] du in Berlin?", "[Wohnt|Lebt] ihr in Berlin?", "[Wohnen|Leben] Sie in Berlin?"],
+      "wrong": [
+        {"answer": "[Du|Ihr] in Berlin [wohnst|lebst|wohnt|lebt]?", "tag": "de.order.question"}
+      ]
+    },
+    {
+      "id": "de.a1.04.23", "type": "translate",
+      "gloss": {"en": "We are playing football on Sunday.", "es": "El domingo jugamos al fútbol.", "tr": "Pazar günü futbol oynuyoruz."},
+      "accepted": ["(Am) Sonntag spielen wir Fußball.", "Wir spielen (am) Sonntag Fußball."],
+      "wrong": [
+        {"answer": "(Am) Sonntag wir spielen Fußball.", "tag": "de.order.v2"},
+        {"answer": "Wir (am) Sonntag Fußball spielen.", "tag": "de.order.verb-last"},
+        {"answer": "(Am) Sonntag wir Fußball spielen.", "tag": "de.order.verb-last"}
+      ]
+    },
+    {
+      "id": "de.a1.04.24", "type": "translate",
+      "gloss": {"en": "Today Felix is at home.", "es": "Hoy Felix está en casa.", "tr": "Bugün Felix evde."},
+      "accepted": ["Heute ist Felix [zu Hause|daheim].", "Felix ist heute [zu Hause|daheim]."],
+      "wrong": [
+        {"answer": "Heute Felix ist zu Hause.", "tag": "de.order.v2"},
+        {"answer": "Felix heute zu Hause ist.", "tag": "de.order.verb-last"},
+        {"answer": "Heute Felix zu Hause ist.", "tag": "de.order.verb-last"}
+      ]
+    },
+    {
+      "id": "de.a1.04.25", "type": "translate",
+      "gloss": {"en": "Now I am going home.", "es": "Ahora me voy a casa.", "tr": "Şimdi eve gidiyorum."},
+      "accepted": ["Jetzt [gehe|fahre] ich [nach Hause|heim].", "Ich [gehe|fahre] jetzt [nach Hause|heim]."],
+      "wrong": [
+        {"answer": "Jetzt ich [gehe|fahre] nach Hause.", "tag": "de.order.v2"},
+        {"answer": "Ich jetzt nach Hause [gehe|fahre].", "tag": "de.order.verb-last"},
+        {"answer": "Jetzt ich nach Hause [gehe|fahre].", "tag": "de.order.verb-last"}
+      ]
+    }
+  ],
+  "triggers": {"slots": [], "words": ["wo","wann","was"]},
+  "checks": ["schema", "keys", "forms", "languagetool"]
+}
