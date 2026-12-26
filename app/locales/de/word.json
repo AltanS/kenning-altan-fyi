@@ -1,6 +1,6 @@
 {
   "sourceList": "Wortliste",
-  "sourceListHint": "Die eigene Liste von Kenning, immer dieselbe Antwort",
+  "sourceListHint": "Kennings eigene Liste, immer dieselbe Antwort",
   "sourceDevice": "WikDict",
   "sourceDeviceHint": "Die Wörterbuchdatei, die du hinzugefügt hast. Sie bleibt auf diesem Gerät.",
   "sourceGuess": "Maschinelle Vermutung",
@@ -24,22 +24,22 @@
   "closeNote": "Notiz zu {{word}} schließen",
   "comesBackToday": "Kommt heute wieder",
   "formNotInTable": "Genau diese Form, {{word}}, steht nicht in unserer Tabelle.",
-  "formTwo": "Diese Form kann mehr als eines sein.",
+  "formTwo": "Diese Form kann für mehreres stehen.",
   "formOther": "eine Form von {{word}}",
   "lookingUp": "Wird nachgeschlagen",
-  "nothingFound": "Auf diesem Gerät kennt noch nichts dieses Wort.",
+  "nothingFound": "Zu diesem Wort gibt es auf diesem Gerät noch nichts.",
   "pos": {
-    "noun": "Substantiv",
+    "noun": "Nomen",
     "verb": "Verb",
     "adj": "Adjektiv",
     "adv": "Adverb",
-    "phrase": "Wendung",
+    "phrase": "Ausdruck",
     "function": "Funktionswort"
   },
   "slot": {
     "tr": {
       "pl": "Plural",
-      "acc_sg": "das Bestimmte (Akkusativ)",
+      "acc_sg": "das, was du meinst (Akkusativ)",
       "dat_sg": "zu einem Ort oder einer Person (Dativ)",
       "loc_sg": "in, auf oder an (Lokativ)",
       "abl_sg": "von oder aus (Ablativ)",
@@ -64,7 +64,7 @@
       "dat_sg": "zu oder für jemanden",
       "part": "Partizip, mit haber",
       "ger": "die Verlaufsform (gerundio)",
-      "short": "die Kurzform vor einem Substantiv"
+      "short": "die Kurzform vor einem Nomen"
     },
     "en": {
       "pl": "Plural",
@@ -98,6 +98,6 @@
   "waiting": "Wartet, bis es drankommt",
   "guessGet": "Maschinelle Vermutung holen",
   "guessFailed": "Das hat nicht geklappt. Versuche es später noch einmal.",
-  "guessOffline": "Gerade gibt es kein Netzwerk.",
+  "guessOffline": "Gerade gibt es kein Netz.",
   "alsoListed": "Auch in der Wortliste"
 }

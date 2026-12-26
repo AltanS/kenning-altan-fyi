@@ -12,14 +12,14 @@
   "practiseThis": "Diese Regel üben",
   "allUnits": "Alle Einheiten",
   "unit": "Einheit {{n}}",
-  "intro_one": "{{count}} Einheit. Sie ist eine Regel auf einer Karte und Übungen mit geprüften Antworten.",
-  "intro_other": "{{count}} Einheiten. Jede ist eine Regel auf einer Karte und Übungen mit geprüften Antworten.",
+  "intro_one": "{{count}} Einheit: eine Regel auf einer Karte und Übungen mit geprüften Antworten.",
+  "intro_other": "{{count}} Einheiten: jeweils eine Regel auf einer Karte und Übungen mit geprüften Antworten.",
   "stateStart": "Hier geht es los",
   "back": "Zurück zum Üben",
   "backCourse": "Zurück zum Kurs",
   "notRead": "Diesen Kurs hat noch niemand gelesen, der die Sprache fließend spricht.",
   "humanRead": "Jede Einheit hat jemand gelesen, der die Sprache fließend spricht.",
-  "contrast": "Wenn du von {{language}} kommst",
+  "contrast": "Wenn du {{language}} sprichst",
   "stemChange": "{{from}} wird zu {{to}}",
   "stemMoves": "das Wort selbst ändert sich",
   "ownWord": "Dein Wort",
@@ -28,7 +28,7 @@
   "notFoundTitle": "Diese Einheit gibt es im Kurs nicht.",
   "notFoundBody": "Vielleicht hat sich der Kurs geändert, seit du ihn geöffnet hast.",
   "metaTitle": "Kurs",
-  "metaDescription": "Alle Einheiten des Kurses. Jede ist eine Regel auf einer Karte, mit Übungen.",
+  "metaDescription": "Alle Einheiten des Kurses: jeweils eine Regel auf einer Karte, mit Übungen.",
   "unitMetaTitle": "Regel",
-  "unitMetaDescription": "Eine Regel mit ihren Formen, mit Beispielen und mit dem, womit sie oft verwechselt wird."
+  "unitMetaDescription": "Eine Regel mit Formen, Beispielen und typischen Verwechslungen."
 }
