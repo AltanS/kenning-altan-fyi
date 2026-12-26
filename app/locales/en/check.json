@@ -1,3 +1,104 @@
 {
-  "title": "Device check"
+  "title": "Device check",
+  "intro": "What this device can do. Nothing here leaves the device.",
+  "reading": "Reading…",
+  "unreadable": "Your browser did not answer.",
+  "unknown": "Unknown",
+  "pairs": {
+    "title": "Translators",
+    "yours": "{{pair}}, your pair",
+    "others": "All other pairs",
+    "throughEnglish": "It translates into English first."
+  },
+  "translator": {
+    "browser": "Your browser’s own translator",
+    "bergamot": "Kenning’s translator, on this device",
+    "none": "No translator"
+  },
+  "reason": {
+    "browser-ready": "It is built into this browser and ready.",
+    "browser-not-loaded": "Your browser has a translator too, but it has not loaded this pair yet.",
+    "browser-needs-load": "It is built into this browser. It loads this pair the first time you use it.",
+    "no-browser-translator": "This browser has no translator of its own.",
+    "no-browser-pair": "Your browser’s translator does not know this pair.",
+    "nothing": "Neither the browser nor Kenning can translate this pair here now."
+  },
+  "pack": {
+    "here": "Kenning’s pack is on this device.",
+    "missing": "Kenning’s pack is not on this device.",
+    "missingSize": "Kenning’s pack is not on this device ({{size}}).",
+    "unknown": "Whether Kenning has a pack for this pair could not be read."
+  },
+  "test": {
+    "title": "Test translation",
+    "body": "Twelve sentences, {{pair}}, timed one by one.",
+    "download": "If no translator is loaded yet, the test downloads Kenning’s pack first ({{size}}).",
+    "button": "Test translation",
+    "preparing": "Getting ready…",
+    "preparingPercent": "Getting ready, {{percent}} %…",
+    "running": "Translating, {{done}} of {{total}} done.",
+    "done": "Ready after {{ready}} s. A typical sentence took {{typical}} ms. Translator: {{translator}}.",
+    "ms": "{{ms}} ms",
+    "failed": {
+      "not-ready": "No translator is ready on this device.",
+      "network": "The download did not arrive. Check the connection and try again.",
+      "hash": "The downloaded file was damaged. Try again.",
+      "no-room": "There is not enough room on this device.",
+      "evicted": "The browser removed the pack. Try again to download it.",
+      "other-tab": "Another tab is downloading the pack. Try again when it is done.",
+      "needs-tap": "Your browser needs another tap. Press the button again.",
+      "device-lost": "The graphics chip stopped. Try again.",
+      "not-isolated": "The server did not send the header the translator needs.",
+      "too-little-memory": "This device does not have enough memory.",
+      "metered": "The download waits because the connection is metered.",
+      "unknown": "The test failed. Copy the result and send it with a bug report."
+    },
+    "browserRefused": "Your browser’s own translator would not start, so Kenning’s is tested."
+  },
+  "model": {
+    "title": "Language model",
+    "yes": "This device can run it.",
+    "no": "This device cannot run it.",
+    "why": {
+      "laptop": "It is a computer with enough memory, and the browser can use the graphics chip.",
+      "laptop-cpu": "The browser cannot use the graphics chip for it, so it runs on the processor, which is slower.",
+      "phone": "Phones and tablets get no language model in this version.",
+      "no-webgpu": "This browser has no WebGPU, the way to use the graphics chip.",
+      "adapter-refused": "The browser did not give access to the graphics chip.",
+      "not-isolated": "The server did not send the header that lets the browser use several processor threads.",
+      "too-little-memory": "It needs 16 GB of memory, and the browser reports less or does not say.",
+      "too-few-cores": "Without the graphics chip it needs 8 processor threads, and this device has fewer.",
+      "browser-not-tested": "It needs a Chromium browser such as Chrome. This one has not been tested with it."
+    }
+  },
+  "storage": {
+    "title": "Storage",
+    "used": "Used by Kenning",
+    "packs": "Packs: {{size}}",
+    "free": "Free for Kenning",
+    "freeHint": "The browser’s own figure. The disk may have less.",
+    "permanent": "Kept permanently",
+    "kept": {
+      "yes": "The browser agreed to keep this data.",
+      "no": "The browser may delete this data when room runs short.",
+      "unknown": "Your browser does not say."
+    },
+    "answer": {
+      "yes": "Yes",
+      "no": "No",
+      "unknown": "Unknown"
+    }
+  },
+  "voices": {
+    "title": "Voices",
+    "body": "Voices on this device, used to read aloud.",
+    "none": "No voice on this device"
+  },
+  "report": {
+    "title": "Bug report",
+    "body": "The result names the browser, the figures on this page and the test times. It holds no text of yours and no voice names.",
+    "copy": "Copy result",
+    "copied": "Result copied",
+    "failed": "Could not copy"
+  }
 }

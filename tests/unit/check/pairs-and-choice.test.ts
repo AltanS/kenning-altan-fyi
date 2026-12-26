@@ -1,0 +1,59 @@
+import assert from 'node:assert/strict';
+import { describe, it } from 'node:test';
+
+import { choosePair } from '#app/components/check/choice';
+import { allDirections, readerPair } from '#app/components/check/pairs';
+import type { ProfileRow } from '#app/lib/store/ports';
+
+describe('readerPair', () => {
+  it('goes from the learned language into its meaning language', () => {
+    const rows: ProfileRow[] = [{ id: 'me', kind: 'person', activeLang: 'tr', explainIn: 'de', lookupsIn: true }];
+
+    assert.deepEqual(readerPair({ rows, uiLanguage: 'de', cookie: 'translate-pair=en:es' }), { from: 'tr', to: 'de' });
+  });
+
+  it('takes the pair of the translator when no language is learned', () => {
+    assert.deepEqual(readerPair({ rows: [], uiLanguage: 'en', cookie: 'translate-pair=tr:es' }), { from: 'tr', to: 'es' });
+  });
+
+  it('names a source when the translator is set to detect', () => {
+    assert.deepEqual(readerPair({ rows: [], uiLanguage: 'en', cookie: '' }), { from: 'en', to: 'de' });
+  });
+
+  it('lists all twelve directions once', () => {
+    assert.equal(new Set(allDirections().map(({ from, to }) => `${from}-${to}`)).size, 12);
+  });
+});
+
+describe('choosePair', () => {
+  const unavailable = { state: 'unavailable' } as const;
+  const ready = { state: 'ready' } as const;
+  const missing = { state: 'needs-download', bytes: 500 } as const;
+
+  it('prefers a ready browser translator', () => {
+    const choice = choosePair({ browser: ready, bergamot: ready, hasBrowserApi: true });
+
+    assert.equal(choice.translator, 'browser');
+    assert.equal(choice.pack, 'here');
+  });
+
+  it('takes our pack while the browser has not loaded the pair', () => {
+    const choice = choosePair({ browser: missing, bergamot: ready, hasBrowserApi: true });
+
+    assert.deepEqual([choice.translator, choice.reason], ['bergamot', 'browser-not-loaded']);
+  });
+
+  it('says whether the browser has no translator or only not this pair', () => {
+    const without = choosePair({ browser: unavailable, bergamot: missing, hasBrowserApi: false });
+    const notThis = choosePair({ browser: unavailable, bergamot: missing, hasBrowserApi: true });
+
+    assert.deepEqual([without.reason, without.packBytes], ['no-browser-translator', 500]);
+    assert.equal(notThis.reason, 'no-browser-pair');
+  });
+
+  it('claims no translator when neither has one', () => {
+    const choice = choosePair({ browser: unavailable, bergamot: unavailable, hasBrowserApi: true });
+
+    assert.deepEqual([choice.translator, choice.reason, choice.pack], [null, 'nothing', 'unknown']);
+  });
+});
