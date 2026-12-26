@@ -1,292 +1,281 @@
 /**
- * Guards the exclusion rules in `public/sw.js`, the hand-rolled service worker.
+ * Guards what `public/sw.js`, the hand-written service worker, keeps and answers.
  *
- * This app exists to tell you what a word means, and a cached answer is
- * indistinguishable from a live one. A service worker that serves yesterday's
- * loader response shows a wrong translation with full confidence, in a screen
- * that looks completely normal, and the user has no way to tell. So the worker
- * must never cache route data: no react-router `.data` request, no `/api/`
- * call, and nothing carrying a query string. Those three exclusions are the
- * whole safety property, and each one is a single line that a refactor can
- * delete without breaking anything visible.
+ * THE GUARANTEE IS THE OLD ONE. This app tells people what a word means, and an
+ * answer of the server from a cache cannot be told from a live one. A page that
+ * was written for one reader must not reach the next one. So the worker keeps the
+ * static document and the files of the build, and nothing else, ever. The packs a
+ * reader downloaded are kept by the app, and the worker only reads them.
  *
- * The assertions run against the file's TEXT. The worker is plain browser JS
- * that references `self` and `caches`, so node cannot import it, and no bundler
- * or typechecker ever reads it either. That last part is why the syntax check
- * at the end of this file matters: a stray typo in `sw.js` reaches production
- * silently, and the only symptom is that the worker never installs.
+ * It used to be checked by searching the file for the lines that did it. The
+ * worker is run here instead, with a network and caches that the test holds.
  */
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { createContext, Script } from 'node:vm';
+import { readFileSync } from 'node:fs';
 
-const REPO_ROOT = fileURLToPath(new URL('../../', import.meta.url));
-const WORKER_FILE = 'public/sw.js';
-const WORKER_PATH = join(REPO_ROOT, WORKER_FILE);
+import { PACKS_CACHE } from '#app/lib/packs/manifest';
+import { APP_PATHS, ISOLATION_HEADER } from '#app/lib/shell/contract';
+import { describeShell } from '#app/lib/shell/shell-file';
+import { fillServiceWorker } from '../../scripts/build-precache';
+import { newCaches, ORIGIN, runWorker, type SandboxOptions, type WorkerSandbox } from './shell/service-worker-sandbox';
 
-/** Written as an escape on purpose, so this file does not trip the em dash rule. */
-const EM_DASH = '\u2014';
+const readRepoFile = (path: string): string => readFileSync(new URL(`../../${path}`, import.meta.url), 'utf8');
 
-/** Read once. A missing file is reported by the first test rather than crashing on import. */
-const source = existsSync(WORKER_PATH) ? readFileSync(WORKER_PATH, 'utf8') : '';
+const WORKER_SOURCE = readRepoFile('public/sw.js');
+const HTML = '<!DOCTYPE html><script>start()</script>';
+const ASSETS = ['/assets/a-1.js', '/icons/icon-192.png'];
+const SHELL = describeShell({ html: HTML, files: ASSETS });
+const SOURCE = fillServiceWorker({ source: WORKER_SOURCE, shell: SHELL });
+const STATIC_CACHE = 'static-v4';
 
-/**
- * One no-cache rule, paired with the source text that implements it. The
- * failure message names the rule, because "string not found" tells the next
- * reader nothing about what they broke.
- */
-type Rule = {
-  rule: string;
-  needle: string;
-};
-
-const NO_CACHE_RULES: readonly Rule[] = [
-  {
-    rule: 'react-router route data (a `.data` request) must never be cached, it is a live loader response',
-    needle: "endsWith('.data')",
-  },
-  {
-    rule: 'API calls must never be cached, `/api/` is live data by definition',
-    needle: "startsWith('/api/')",
-  },
-  {
-    rule: 'a URL with a query string names a specific answer, never a shell, so it must never be cached',
-    needle: "url.search !== ''",
-  },
-  {
-    rule: 'the account screens must never be cached, each one renders a different page for a different reader',
-    needle: 'AUTH_PATHS.has(url.pathname)',
-  },
-  {
-    rule: 'the public browse pages must never be cached, an operator can hide one and a cached copy stays readable',
-    needle: "startsWith('/browse/')",
-  },
-  {
-    rule: 'the exclusions must be applied in the fetch handler, a classifier nobody calls protects nothing',
-    needle: 'isUncacheable(url)',
-  },
-];
-
-/**
- * Live API paths the worker must refuse to cache, checked through the worker's
- * OWN classifier rather than by searching its text.
- *
- * WHY THIS IS NOT ANOTHER NEEDLE. The rules above assert that a line of source
- * still exists; this asserts what that line DOES. `/api/translation/:id` is a
- * poll that reports whether a run has finished, and `/api/translation/:id/retry`
- * starts one: a cached answer to either is a reader watching a spinner for a run
- * that finished a minute ago, or a retry that appears to work and never happens.
- * Neither path is named in `sw.js`, and neither should be, because the `/api/`
- * prefix rule already covers every one of them. What has to be guarded is that
- * it still does, for these paths, whatever the rule is rewritten into.
- */
-const ORIGIN = 'https://example.test';
-
-const REQUIRED_UNCACHEABLE_PATHS = [
-  '/api/translation/99a991dc-8e80-4b65-82e5-effbbaf84269',
-  '/api/translation/99a991dc-8e80-4b65-82e5-effbbaf84269/retry',
-  '/api/enrichment/99a991dc-8e80-4b65-82e5-effbbaf84269',
-  // The public pages. An operator can take either one down at any moment, and a
-  // cached copy would keep it readable on the device that opened it.
-  '/browse/explanations',
-  '/browse/explanations/99a991dc-8e80-4b65-82e5-effbbaf84269',
-];
-
-/**
- * The globals `sw.js` touches while it loads, plus the two slots this test uses
- * to ask the worker a question and read the answer back out.
- */
-interface WorkerSandbox {
-  self: { addEventListener: (name: string) => void; location: { origin: string } };
-  caches: { open: () => Promise<Record<string, never>>; keys: () => Promise<string[]> };
-  URL: typeof URL;
-  fetch: () => Promise<never>;
-  /** The URLs to classify, read by the appended line below. */
-  probes: string[];
-  /** What the worker's own classifier said about each one, written by that line. */
-  verdicts: boolean[];
-}
-
-/**
- * Ask the REAL worker whether it would cache each URL.
- *
- * The worker is browser JavaScript that node cannot import, so it runs in a vm
- * context with the globals it touches at load stubbed out. The classifier is not
- * pulled out of the context and called from here: one appended line calls it
- * INSIDE the context and writes the answers back, which keeps this test free of
- * any claim about the shape of a value it did not create.
- *
- * A worker that no longer declares `isUncacheable` throws a ReferenceError here,
- * which is the correct failure: the rule check above asserts the call site
- * exists, and this one asserts the thing it calls still does.
- */
-function classifyWithWorker(worker: string, urls: readonly string[]): boolean[] {
-  const sandbox: WorkerSandbox = {
-    self: { addEventListener: () => undefined, location: { origin: ORIGIN } },
-    caches: { open: () => Promise.resolve({}), keys: () => Promise.resolve([]) },
-    URL,
-    fetch: () => Promise.reject(new Error('the unit tier makes no requests')),
-    probes: [...urls],
-    verdicts: [],
-  };
-  const context = createContext(sandbox);
-  const probe = `${worker}
-;verdicts = probes.map(function (path) { return isUncacheable(new URL(path)); });`;
-  new Script(probe, { filename: WORKER_FILE }).runInContext(context);
-  return sandbox.verdicts;
-}
-
-/** Every account path the worker must refuse to cache. A path missing from the list is a page that would be cached. */
-const REQUIRED_AUTH_PATHS = [
-  '/sign-in',
-  '/sign-up',
-  '/sign-out',
-  '/verify-email',
-  '/forgot-password',
-  '/reset-password',
-];
-
-/** The no-cache rules a given worker source no longer implements. */
-function findBrokenRules(worker: string): Rule[] {
-  return NO_CACHE_RULES.filter((entry) => !worker.includes(entry.needle));
-}
-
-/** The string literals inside a named array literal in the worker source. */
-function parseArrayLiteral(worker: string, name: string): string[] {
-  // `new Set([...])` and a bare `[...]` both count: the worker uses whichever
-  // shape reads best, and this test is about the CONTENTS.
-  const declaration = new RegExp(`${name}\\s*=\\s*(?:new Set\\()?\\[([\\s\\S]*?)\\]`).exec(worker);
-  if (!declaration) return [];
-  const body = declaration[1] ?? '';
-  return [...body.matchAll(/['"`]([^'"`]*)['"`]/g)].map((match) => match[1] ?? '');
-}
-
-/** The string literals inside the worker's `APP_SHELL` array literal. */
-function parseAppShell(worker: string): string[] {
-  return parseArrayLiteral(worker, 'APP_SHELL');
-}
-
-function lineOf(worker: string, needle: string): number {
-  const lines = worker.split('\n');
-  for (let index = 0; index < lines.length; index += 1) {
-    if ((lines[index] ?? '').includes(needle)) return index + 1;
+/** A server that has this build, and answers every other address with its own name. */
+function thisBuild(url: URL): Promise<Response> {
+  if (url.pathname === '/') return Promise.resolve(new Response(HTML));
+  if (url.pathname === '/precache.json') {
+    return Promise.resolve(Response.json({ version: 1, stamp: SHELL.stamp, assets: ASSETS }));
   }
-  return -1;
+  return Promise.resolve(new Response(`live ${url.pathname}`));
 }
 
-describe('service worker exclusions', () => {
-  it('reads a non-empty public/sw.js', () => {
-    assert.ok(existsSync(WORKER_PATH), `${WORKER_FILE} is missing, the PWA has no offline shell`);
-    // A guard over an empty string would pass nothing but still look green.
-    assert.ok(source.length > 500, `${WORKER_FILE} holds only ${source.length} characters`);
+const noNetwork = (): Promise<Response> => Promise.reject(new TypeError('Failed to fetch'));
+
+/** A worker that is installed and active, whose network a test can then take away. */
+async function installed(options: Partial<SandboxOptions> = {}): Promise<{ worker: WorkerSandbox; goOffline: () => void }> {
+  let network = options.network ?? thisBuild;
+  const worker = runWorker({ source: SOURCE, ...options, network: (url) => network(url) });
+  await worker.fire('install');
+  await worker.fire('activate');
+  worker.asked.length = 0;
+  return {
+    worker,
+    goOffline: () => {
+      network = noNetwork;
+    },
+  };
+}
+
+const navigate = { mode: 'navigate' };
+
+describe('an app screen', () => {
+  const addresses = APP_PATHS.map((path) => path.replaceAll(/:\w+/g, 'abc-123'));
+
+  it('comes from the cache, for every path of the contract, and asks the network nothing', async () => {
+    const { worker, goOffline } = await installed();
+    goOffline();
+    for (const address of addresses) {
+      const answer = await worker.ask(address, navigate);
+      assert.equal(await answer?.text(), HTML, address);
+    }
+    assert.deepEqual(worker.asked, []);
   });
 
-  it('excludes route data, API calls and query strings from every cache', () => {
-    const broken = findBrokenRules(source);
-    const report = broken.map((entry) => `  ${entry.rule}\n    expected to find: ${entry.needle}`).join('\n');
-    assert.deepEqual(broken, [], `${WORKER_FILE} no longer enforces its no-stale-answers rules:\n${report}`);
+  it('comes from the cache with a query too, because an old /?q= link is still an app screen', async () => {
+    const { worker, goOffline } = await installed();
+    goOffline();
+    assert.equal(await (await worker.ask('/?q=Haus', navigate))?.text(), HTML);
   });
 
-  it('precaches the build and the offline page, not page HTML', () => {
-    assert.ok(source.includes("'/precache.json'"), `${WORKER_FILE} no longer reads the build file list`);
-    assert.ok(source.includes("'/offline'"), `${WORKER_FILE} no longer names the offline page`);
-    assert.equal(
-      source.split("'__PRECACHE_STAMP__'").length - 1,
-      1,
-      `${WORKER_FILE} must hold the quoted stamp placeholder exactly once, or the build step cannot stamp it`,
-    );
-    assert.ok(!source.includes('APP_SHELL'), `${WORKER_FILE} caches page HTML again: a cached page shows stale loader data as live`);
+  it('is a page that says what is wrong when the browser has thrown everything away', async () => {
+    const { worker, goOffline } = await installed();
+    goOffline();
+    worker.caches.byName.clear();
+    const answer = await worker.ask('/practice', navigate);
+    assert.match((await answer?.text()) ?? '', /No internet connection/);
+    assert.equal(answer?.headers.get(ISOLATION_HEADER.name), ISOLATION_HEADER.value);
+  });
+});
+
+describe('a server page', () => {
+  it('is the answer of the server, whatever its status', async () => {
+    const { worker } = await installed({
+      network: (url) => (url.pathname === '/account' ? Promise.resolve(new Response('broken', { status: 500 })) : thisBuild(url)),
+    });
+    const answer = await worker.ask('/account', navigate);
+    assert.equal(answer?.status, 500);
   });
 
-  it('answers a navigation before the query-string rule', () => {
-    const fetchHandler = source.slice(source.indexOf("addEventListener('fetch'"));
-    const navigation = fetchHandler.indexOf("request.mode === 'navigate'");
-    const queryRule = fetchHandler.indexOf('isUncacheable(url)');
-    assert.ok(navigation > 0 && queryRule > 0, 'could not find the navigation rule or the uncacheable rule in the fetch handler');
-    assert.ok(
-      navigation < queryRule,
-      `${WORKER_FILE} checks the query-string rule first, so offline /?q=word never reaches the offline page`,
-    );
+  it('leads to the offline screen, with the way back, when the server does not answer', async () => {
+    const { worker, goOffline } = await installed();
+    goOffline();
+    const answer = await worker.ask('/history?page=2', navigate);
+    assert.equal(answer?.status, 302);
+    assert.equal(answer?.headers.get('location'), `${ORIGIN}/offline?next=%2Fhistory%3Fpage%3D2`);
   });
 
-  it('never writes a navigation or a route data response to a cache', () => {
-    const answers = source.slice(source.indexOf('async function answerNavigation'), source.indexOf('async function cacheFirst'));
-    assert.ok(answers.length > 100, 'could not locate the navigation and data answers');
-    assert.ok(!answers.includes('.put('), `${WORKER_FILE} writes a navigation or a .data response to a cache`);
+  it('leads there after four seconds of silence too', async () => {
+    const waits: number[] = [];
+    const { worker } = await installed({
+      network: (url) => (url.pathname === '/account' ? new Promise(() => undefined) : thisBuild(url)),
+      setTimeout: (callback, ms) => {
+        waits.push(ms);
+        queueMicrotask(callback);
+        return 1;
+      },
+    });
+    assert.equal((await worker.ask('/account', navigate))?.status, 302);
+    assert.deepEqual(waits, [4000]);
+  });
+});
+
+describe('what the worker keeps', () => {
+  /** Every one of these is live data, or a page for one reader. */
+  const NEVER_KEPT = [
+    '/practice.data',
+    '/_root.data',
+    '/api/me',
+    '/api/translation/99a991dc-8e80-4b65-82e5-effbbaf84269',
+    '/api/translation/99a991dc-8e80-4b65-82e5-effbbaf84269/retry',
+    '/api/v2/sync/pull',
+    '/packs/manifest.json',
+    '/assets/a-1.js?v=2',
+    '/sw.js',
+    '/precache.json',
+  ];
+  for (const path of NEVER_KEPT) {
+    it(`leaves ${path} to the network`, async () => {
+      const { worker } = await installed();
+      assert.equal(await worker.ask(path), null);
+    });
+  }
+
+  it('is the document and the files of the build, also after every kind of page was read', async () => {
+    const { worker } = await installed();
+    const pages = ['/', '/practice', '/account', '/sign-in', '/sign-out', '/settings', '/browse/explanations', '/legal/privacy'];
+    for (const page of pages) await worker.ask(page, navigate);
+    for (const path of [...NEVER_KEPT, '/assets/late-2.js', '/packs/en-de.3f2a9c1d.bin']) await worker.ask(path);
+
+    const kept = [...worker.caches.byName].flatMap(([name, cache]) => [...cache.held.keys()].map((url) => `${name} ${new URL(url).pathname}`));
+    assert.deepEqual(kept.toSorted(), [
+      `shell-${SHELL.stamp} /`,
+      'static-v4 /assets/a-1.js',
+      'static-v4 /icons/icon-192.png',
+      'sw-meta /__sw-manifest-current',
+      'sw-meta /__sw-meta',
+    ]);
   });
 
-  it('names every account screen in the no-cache list', () => {
-    const listed = parseArrayLiteral(source, 'AUTH_PATHS');
-    assert.ok(listed.length > 0, `could not parse the AUTH_PATHS array out of ${WORKER_FILE}`);
-    const missing = REQUIRED_AUTH_PATHS.filter((path) => !listed.includes(path));
-    assert.deepEqual(
-      missing,
-      [],
-      `${WORKER_FILE} AUTH_PATHS is missing ${missing.join(', ')}, those pages would be served from cache to the next reader. Found: ${listed.join(', ')}`,
-    );
+  it('is not read for another method or another site', async () => {
+    const { worker } = await installed();
+    assert.equal(await worker.ask('/sign-out', { method: 'POST', ...navigate }), null);
+    assert.equal(await worker.ask('https://matomo.example.test/assets/a-1.js'), null);
+  });
+});
+
+describe('a file of the build', () => {
+  it('comes from the cache, with the isolation header even when an older worker kept it without one', async () => {
+    const { worker, goOffline } = await installed();
+    goOffline();
+    const answer = await worker.ask('/assets/a-1.js');
+    assert.equal(await answer?.text(), 'live /assets/a-1.js');
+    assert.equal(answer?.headers.get(ISOLATION_HEADER.name), ISOLATION_HEADER.value);
+  });
+});
+
+describe('a language pack or a part of an engine', () => {
+  const PACK = '/packs/engine.3f2a9c1d.wasm';
+
+  it('comes from the copy that the app has kept, with no network', async () => {
+    const { worker, goOffline } = await installed();
+    await (await worker.caches.open(PACKS_CACHE)).put(PACK, new Response('kept'));
+    goOffline();
+    const answer = await worker.ask(PACK);
+    assert.equal(await answer?.text(), 'kept');
+    assert.equal(answer?.headers.get(ISOLATION_HEADER.name), ISOLATION_HEADER.value);
   });
 
-  it('refuses to cache the translation poll, the retry, the enrichment poll and the browse pages', () => {
-    // The last probe is a shell route the worker MUST cache. Without it this
-    // case would be green against a classifier that returns true for every
-    // input, which caches nothing and breaks the app offline instead.
-    const probes = [...REQUIRED_UNCACHEABLE_PATHS, '/lists'];
-    const verdicts = classifyWithWorker(source, probes.map((path) => `${ORIGIN}${path}`));
-    const cached = REQUIRED_UNCACHEABLE_PATHS.filter((_path, index) => verdicts[index] !== true);
-    assert.deepEqual(
-      cached,
-      [],
-      `${WORKER_FILE} would cache ${cached.join(', ')}. A cached poll shows a finished run as still running, and a cached retry never reaches the server.`,
-    );
-    assert.equal(verdicts.at(-1), false, `${WORKER_FILE} now refuses to cache /lists, so the shell cannot open offline`);
+  it('comes from the network when there is no copy, and is not stored', async () => {
+    const { worker } = await installed();
+    assert.equal(await (await worker.ask(PACK))?.text(), `live ${PACK}`);
+    assert.ok(!worker.caches.byName.has(PACKS_CACHE), 'only the app decides what stays on the device');
   });
 
-  it('shortens the data timeout while the network looks down, and leaves the other timeouts alone', () => {
-    assert.ok(source.includes('let networkLooksDown'), `${WORKER_FILE} no longer tracks whether the network looks down`);
-    assert.ok(source.includes('DATA_TIMEOUT_DOWN_MS = 3000'), `${WORKER_FILE} lost the three second data timeout`);
-    assert.ok(source.includes('DATA_TIMEOUT_MS = 15000'), `${WORKER_FILE} changed the normal data timeout`);
-    assert.ok(source.includes('NAVIGATION_TIMEOUT_MS = 4000'), `${WORKER_FILE} changed the navigation timeout`);
-    const data = source.slice(source.indexOf('async function answerData'), source.indexOf('async function cacheFirst'));
-    assert.ok(data.includes('dataTimeoutMs()'), `${WORKER_FILE} answerData no longer picks its timeout from the network state`);
+  it('is left alone when a download asks for a range, even with a copy', async () => {
+    const { worker } = await installed();
+    await (await worker.caches.open(PACKS_CACHE)).put(PACK, new Response('kept'));
+    assert.equal(await worker.ask(PACK, { headers: new Headers({ Range: 'bytes=0-' }) }), null);
   });
 
+  it('is not the list of packs, which only the server knows', async () => {
+    const { worker } = await installed();
+    await (await worker.caches.open(PACKS_CACHE)).put('/packs/manifest.json', new Response('old list'));
+    assert.equal(await worker.ask('/packs/manifest.json'), null);
+  });
+});
+
+describe('the install', () => {
+  const failing = (network: (url: URL) => Promise<Response>): WorkerSandbox => runWorker({ source: SOURCE, network });
+
+  const failures = {
+    'the document of another build': (url: URL) => (url.pathname === '/' ? Promise.resolve(new Response(`${HTML} `)) : thisBuild(url)),
+    'the file list of another build': (url: URL) =>
+      url.pathname === '/precache.json' ?
+        Promise.resolve(Response.json({ version: 1, stamp: '000000000000', assets: ASSETS }))
+      : thisBuild(url),
+    'a file that is missing': (url: URL) =>
+      url.pathname === '/assets/a-1.js' ? Promise.resolve(new Response('no', { status: 404 })) : thisBuild(url),
+  } satisfies Record<string, SandboxOptions['network']>;
+  for (const [name, network] of Object.entries(failures)) {
+    it(`refuses ${name}, so the worker of before keeps serving`, async () => {
+      const worker = failing(network);
+      await assert.rejects(worker.fire('install'), /install:/);
+      assert.equal(worker.hasSkippedWaiting(), false);
+      assert.equal(worker.caches.byName.get('sw-meta')?.held.size ?? 0, 0, 'the app would call the device ready for offline use');
+    });
+  }
+
+  it('takes over when everything is there', async () => {
+    const { worker } = await installed();
+    assert.equal(worker.hasSkippedWaiting(), true);
+  });
+});
+
+describe('the change from one build to the next', () => {
+  it('drops the old documents and pages, keeps the files of an open tab, and never touches a pack', async () => {
+    const caches = newCaches();
+    for (const name of ['pages-v3', 'static-v3', 'shell-000000000000', 'packs-models', 'packs-engines']) {
+      await (await caches.open(name)).put('/x', new Response('x'));
+    }
+    const before = await caches.open(STATIC_CACHE);
+    await before.put('/assets/of-the-open-tab-1.js', new Response('old'));
+    await before.put('/assets/of-long-ago-1.js', new Response('older'));
+    const meta = await caches.open('sw-meta');
+    await meta.put('/__sw-meta', Response.json({ stamp: 'before', installedAt: 1, count: 1 }));
+    await meta.put('/__sw-manifest-current', Response.json(['/assets/of-the-open-tab-1.js']));
+
+    await installed({ caches });
+
+    assert.deepEqual([...caches.byName.keys()].toSorted(), [
+      'packs-engines',
+      'packs-models',
+      `shell-${SHELL.stamp}`,
+      'static-v4',
+      'sw-meta',
+    ]);
+    const files = [...before.held.keys()].map((url) => new URL(url).pathname);
+    assert.deepEqual(files.toSorted(), ['/assets/a-1.js', '/assets/of-the-open-tab-1.js', '/icons/icon-192.png']);
+  });
+});
+
+describe('docs/sw-kill.js, the stop switch', () => {
+  it('empties the app, reloads its pages, answers nothing, and keeps every pack', async () => {
+    const caches = newCaches();
+    for (const name of ['static-v4', `shell-${SHELL.stamp}`, 'sw-meta', 'packs-models']) await caches.open(name);
+    const reloaded: string[] = [];
+    const page = { url: `${ORIGIN}/practice`, navigate: (url: string) => Promise.resolve(void reloaded.push(url)) };
+    const worker = runWorker({ source: readRepoFile('docs/sw-kill.js'), network: thisBuild, caches, pages: [page] });
+
+    await worker.fire('install');
+    await worker.fire('activate');
+
+    assert.deepEqual([...caches.byName.keys()], ['packs-models']);
+    assert.deepEqual(reloaded, [page.url]);
+    assert.equal(await worker.ask('/', navigate), null);
+  });
+});
+
+describe('the worker file', () => {
   it('uses no em dash', () => {
-    const lines = source.split('\n');
-    const hits = lines
-      .map((line, index) => ({ line: index + 1, text: line.trim() }))
-      .filter((entry) => entry.text.includes(EM_DASH))
-      .map((entry) => `  ${WORKER_FILE}:${entry.line}  ${entry.text}`);
-    assert.deepEqual(hits, [], `Never use em dashes in copy, use a comma instead.\n${hits.join('\n')}`);
-  });
-
-  it('parses as JavaScript', () => {
-    // No bundler, typechecker or test ever compiles this file, so a syntax error
-    // ships and the worker silently never installs. Compiling without running it
-    // is the whole check: `self` and `caches` do not exist in node.
-    try {
-      assert.ok(new Script(source, { filename: WORKER_FILE }));
-    } catch (error: unknown) {
-      const reason = error instanceof Error ? error.message : String(error);
-      assert.fail(`${WORKER_FILE} is not valid JavaScript: ${reason}`);
-    }
-  });
-
-  it('locates the rules it asserts on (guards the text search itself)', () => {
-    // A text guard that matches the wrong line is a guard that cannot fail.
-    for (const entry of NO_CACHE_RULES) {
-      assert.ok(lineOf(source, entry.needle) > 0, `${entry.needle} not found in ${WORKER_FILE}`);
-    }
-    assert.deepEqual(parseAppShell("const APP_SHELL = ['/', '/offline'];"), ['/', '/offline']);
-    assert.deepEqual(parseAppShell('const NOT_THE_SHELL = [];'), []);
-    // A worker that dropped the API exclusion must be reported, or the rule
-    // check above is green no matter what the real file says.
-    const withoutApiRule = source.replace("startsWith('/api/')", "startsWith('/assets/')");
-    assert.deepEqual(
-      findBrokenRules(withoutApiRule).map((entry) => entry.needle),
-      ["startsWith('/api/')"],
-    );
+    assert.ok(!WORKER_SOURCE.includes('\u2014'), 'Never use em dashes, use a comma instead.');
   });
 });

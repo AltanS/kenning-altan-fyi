@@ -101,7 +101,7 @@ app.use((req, res, next) => {
 });
 
 // Before compression, the log and the session. See the module for why.
-app.use(PACKS_PATH, servePacks({ directory: process.env.PACKS_DIR }));
+app.use(PACKS_PATH, servePacks({ directory: CONFIG.packs.dir }));
 
 app.use(compression());
 app.use(dropTrailingSlash);

@@ -25,6 +25,12 @@
  *   event on `window` for `use-install-prompt.ts`. `preventDefault` keeps the
  *   browser's own bar away, and `appinstalled` drops an event that is used up.
  *
+ *   ZOD. It compiles a schema with `new Function` where it can, and finds out by
+ *   trying. The policy forbids that, so every page would report a violation. The
+ *   switch must be set before the first schema is made, and the order of the built
+ *   files does not promise that to any module. Zod keeps its settings on this
+ *   global, and a test holds the name.
+ *
  * EVERY PART SURVIVES A BROWSER THAT BLOCKS STORAGE. Reading `localStorage` can
  * throw there, and a thrown error in the first part would lose the other two.
  *
@@ -78,6 +84,8 @@ export const HEAD_SCRIPT = `(function () {
     try { localStorage.setItem(${JSON.stringify(STORAGE_KEYS.uiLanguage)}, chosen); } catch (e) {}
   }
   if (!served) root.lang = chosen;
+
+  window.__zod_globalConfig = { jitless: true };
 
   window.__installPromptEvent = null;
   window.addEventListener('beforeinstallprompt', function (event) {

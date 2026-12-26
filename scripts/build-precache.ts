@@ -9,8 +9,9 @@
  *
  * Every function here is pure. The disk is `after-build.ts`'s business.
  */
-import type { ShellFile } from '#app/lib/shell/shell-file';
+import { PACKS_CACHE, PACKS_PATH } from '#app/lib/packs/manifest';
 import { ISOLATION_HEADER } from '#app/lib/shell/contract';
+import type { ShellFile } from '#app/lib/shell/shell-file';
 
 /** The one literal in `public/sw.js` that the build replaces. It appears there once, in quotes. */
 const BUILD_PLACEHOLDER = "'__BUILD__'";
@@ -75,5 +76,6 @@ export function fillServiceWorker({ source, shell }: { source: string; shell: Sh
     throw new Error(`sw.js must contain ${BUILD_PLACEHOLDER} exactly once, found ${parts.length - 1}.`);
   }
   const { stamp, sha256, appPaths } = shell;
-  return parts.join(JSON.stringify({ stamp, sha256, appPaths, isolationHeader: ISOLATION_HEADER }));
+  const packs = { path: PACKS_PATH, manifest: `${PACKS_PATH}manifest.json`, cache: PACKS_CACHE };
+  return parts.join(JSON.stringify({ stamp, sha256, appPaths, packs, isolationHeader: ISOLATION_HEADER }));
 }

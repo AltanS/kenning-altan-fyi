@@ -2,7 +2,6 @@ import '@fontsource-variable/inter';
 import '@fontsource-variable/victor-mono';
 import { useEffect, useSyncExternalStore } from 'react';
 import { isRouteErrorResponse, Links, Meta, Outlet, Scripts, ScrollRestoration } from 'react-router';
-import type { MiddlewareFunction } from 'react-router';
 import type { Route } from './+types/root';
 import { sessionRenewalMiddleware } from '#app/middleware/session-renewal';
 import stylesheet from './app.css?url';
@@ -12,7 +11,6 @@ import { reportError } from '#app/lib/report-error';
 import { I18nProvider } from '#app/i18n/I18nProvider';
 import { APP_NAME } from '#app/lib/app-name';
 import { registerServiceWorker } from '#app/lib/service-worker';
-import { isBuildRequest } from '#app/lib/shell/build-request';
 import { documentAttributes, useDocumentInfo } from '#app/lib/shell/document-info';
 import { HEAD_SCRIPT } from '#app/lib/shell/head-script';
 import { Matomo, MatomoRouteTracker } from '#app/components/site/matomo';
@@ -40,19 +38,16 @@ export const links: Route.LinksFunction = () => [
   { rel: 'apple-touch-icon', href: '/icons/apple-touch-icon.png' },
 ];
 
+/** The title of every screen that has none of its own. A tab without a title shows the address. */
+export const meta: Route.MetaFunction = () => [{ title: APP_NAME }];
+
 /**
  * THE SESSION COOKIE SLIDES FROM HERE, not from `authMiddleware`. The root is an
  * ancestor of every route, so this one middleware renews a server page, a
  * `.data` fetch and an `/api/` resource route, gated or not. It reads no
  * database. See `app/middleware/session-renewal.ts`.
- *
- * Not while the build writes the app document: there is no reader, and no secret
- * to open a cookie with.
  */
-const slideSessionCookie: MiddlewareFunction = (args, next) =>
-  isBuildRequest() ? next() : sessionRenewalMiddleware(args, next);
-
-export const middleware = [slideSessionCookie];
+export const middleware = [sessionRenewalMiddleware];
 
 const neverChanges = (): (() => void) => () => undefined;
 

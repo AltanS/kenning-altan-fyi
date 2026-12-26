@@ -22,8 +22,8 @@
  * WHAT THIS MODULE IS NOT. It is not a gate and nothing enforces anything from
  * it at runtime. A rule that read this map to decide access would be keyed on
  * the path, and a path-keyed rule is exactly the defect M184 exists to remove:
- * `/` and `/translate` are two paths over one file, so no map keyed on either of
- * them could ever describe that file's real rule. The gates live where the
+ * `/` and `/translate` were two paths over one file then, and no map keyed on
+ * either of them could describe that file's real rule. The gates live where the
  * decision is made, this map records where to find them.
  *
  * KEYS ARE PATHS RELATIVE TO `app/routes/`, with forward slashes, exactly as
@@ -50,9 +50,9 @@ export type RouteAccess =
    * `translate.tsx` is `gated-inline` and `explain.tsx` is `gated-layout`.
    *
    * The category stays for the reason `unrouted` does. It is the shape of a
-   * real mistake: `translate.tsx` is still one file under TWO route ids, `/`
-   * and `/translate`, and a path-keyed rule gated the alias and left the
-   * primary URL open once already. If a public landing state ever comes back
+   * real mistake: `translate.tsx` was one file under TWO route ids, `/` and
+   * `/translate`, and a path-keyed rule gated the alias and left the primary
+   * URL open once already. If a public landing state ever comes back
    * to a half-gated screen, it is this and not `public`.
    */
   | 'landing-loader-split'
@@ -110,7 +110,25 @@ export const ROUTE_CLASSIFICATION = {
   '_app.tsx': {
     access: 'public',
     reason:
-      'The shell itself. It carries no middleware on purpose: `/`, `/account`, `/offline` and `/sign-out` all sit directly under it and each has to answer a caller with no session, so the gate belongs on the `_app.gated` block beside them rather than here.',
+      'The layout of the static app. Every path under it is answered with the same bytes, which hold nobody\'s data, so there is nothing to gate. No route under it may export a `loader` or an `action`: tests/unit/shell/app-routes.test.ts.',
+  },
+  '_app.home.tsx': {
+    access: 'public',
+    reason: 'The index of the static app. It reads nothing on the server.',
+  },
+  'redirects.tsx': {
+    access: 'public',
+    reason: 'Sends an old app path to the screen that replaced it, in the browser. The target decides for itself.',
+  },
+  '_doc.tsx': {
+    access: 'public',
+    reason:
+      'The layout of the pages that the server writes per request. It carries no gate: the account doors and the legal pages sit under it and have to answer a caller with no session.',
+  },
+  '_doc.screens.tsx': {
+    access: 'public',
+    reason:
+      'The chrome of the server pages that look like the app. It carries no gate, because `/account` and `/attribution` answer everybody. The screens that need an account sit under `_app.gated` inside it.',
   },
   '_auth-shell.tsx': {
     access: 'public',
@@ -119,12 +137,13 @@ export const ROUTE_CLASSIFICATION = {
   },
   '_app.gated.tsx': {
     access: 'gated-layout',
-    reason: 'The pathless layout that carries `authMiddleware`. Everything nested under it inherits the gate.',
+    reason:
+      'The pathless layout that carries the account middleware. Everything nested under it inherits the gate. It sits under `_doc.screens`, never under `_app`: a middleware needs a server request, and the static app has none.',
   },
   'translate.tsx': {
     access: 'gated-inline',
     reason:
-      'Served at `/` and at `/translate`, and the rule for both is the request-keyed one at the top of the one loader they share: an empty `q` hops to `/welcome` and any other `q` to `/sign-in?next=`, so no signed-out caller is served either way. `/translate` also sits under `_app.gated` since M199, as a second gate; `/` cannot, because a route sits in one layout and the index must keep the app shell for the reader who is signed in. Do not delete the loader rule and trust the layout: that reopens `/?q=`, which is the hole M184 closed.',
+      'The request-keyed rule at the top of its loader: an empty `q` hops to `/welcome` and any other `q` to `/sign-in?next=`, so no signed-out caller is served. It sits OUTSIDE `_app.gated` on purpose, because that gate would show a stranger a sign-in form instead of the front door. The loader rule is therefore the only gate: deleting it reopens `/translate?q=`, which is the hole M184 closed.',
   },
   'explain.tsx': {
     access: 'gated-layout',
@@ -137,9 +156,9 @@ export const ROUTE_CLASSIFICATION = {
       'The front door, and the one screen a visitor with no account is meant to see. Its loader sends a reader who ALREADY holds a session on to `/`: it refuses nobody, it answers a finished question, exactly as `sign-in.tsx` does.',
   },
   'search-redirect.ts': {
-    access: 'public',
+    access: 'unlinked',
     reason:
-      '`/search` is the old `/translate` route id. A permanent redirect that carries the query string, reachable by anyone: the destination gates itself per request, so a gate here would only be a gate in front of a signpost.',
+      'It answered `/search` with a server redirect. `redirects.tsx` does that in the browser now, because `/search` is a path of the static app.',
   },
   'account.tsx': {
     access: 'public',
@@ -185,14 +204,14 @@ export const ROUTE_CLASSIFICATION = {
     access: 'gated-layout',
     reason: 'Under `_app.gated`. It enqueues enrichment, so leaving it public would move the hole here from `/?q=`.',
   },
-  'attribution.tsx': { access: 'gated-layout', reason: 'Under `_app.gated`.' },
-  'lists.tsx': {
-    access: 'gated-layout',
-    reason: 'Under `_app.gated`. The device keeps its own copy either way, the gate blocks the screen only.',
+  'attribution.tsx': {
+    access: 'public',
+    reason: 'The sources and their licences. Everybody who can see the data has to be able to read them.',
   },
-  'lists.$listId.tsx': { access: 'gated-layout', reason: 'Under `_app.gated`.' },
-  'lists.$listId.review.tsx': { access: 'gated-layout', reason: 'Under `_app.gated`.' },
-  'review.tsx': { access: 'gated-layout', reason: 'Under `_app.gated`.' },
+  'lists.tsx': { access: 'public', reason: 'A screen of the static app. It reads the device only, so there is nothing to gate.' },
+  'lists.$listId.tsx': { access: 'public', reason: 'A screen of the static app. It reads the device only, so there is nothing to gate.' },
+  'lists.$listId.review.tsx': { access: 'public', reason: 'A screen of the static app. It reads the device only, so there is nothing to gate.' },
+  'review.tsx': { access: 'public', reason: 'A screen of the static app. It reads the device only, so there is nothing to gate.' },
   'rooms.tsx': {
     access: 'gated-layout',
     reason: 'Under `_app.gated`. Its action can start a billed room build, and the rows belong to one account.',
@@ -211,23 +230,25 @@ export const ROUTE_CLASSIFICATION = {
     reason:
       'Under `_app.gated`, and gated a second time by the query: `getExplanationAsk` matches the user AND the id, so another account\'s row reads as a 404. Its loader resolves the panel READ-ONLY and can never enqueue. Its two authorship switches are gated a THIRD time, against `explanation_authorship` rather than against the ask: `resolveOwnAuthorship` turns the ask id into the explanation it resolves to right now and answers null unless that row names this reader, so a reader served an answer somebody else authored sees no switch and its action writes nothing.',
   },
-  'favourites.tsx': { access: 'gated-layout', reason: 'Under `_app.gated`.' },
+  'favourites.tsx': { access: 'public', reason: 'A screen of the static app. It reads the device only, so there is nothing to gate.' },
   'history.tsx': { access: 'gated-layout', reason: 'Under `_app.gated`.' },
-  'quiz.tsx': { access: 'gated-layout', reason: 'Under `_app.gated`.' },
+  'quiz.tsx': {
+    access: 'public',
+    reason: 'A screen of the static app. It reads the device and `/api/quiz-deck`, which refuses a caller without an account.',
+  },
   'settings.tsx': { access: 'gated-layout', reason: 'Under `_app.gated`.' },
 
   // ── The new screens of the local-first app ─────────────────────────────
-  // Placeholders: one heading each, no loader and no action. They sit under the
-  // gate only until the static shell replaces it, and then they are public.
-  'practice.tsx': { access: 'gated-layout', reason: 'Under `_app.gated`. Placeholder, reads nothing.' },
-  'practice.session.tsx': { access: 'gated-layout', reason: 'Under `_app.gated`. Placeholder, reads nothing.' },
-  'practice.course.tsx': { access: 'gated-layout', reason: 'Under `_app.gated`. Placeholder, reads nothing.' },
-  'practice.course.$unitId.tsx': { access: 'gated-layout', reason: 'Under `_app.gated`. Placeholder, reads nothing.' },
-  'practice.talk.$sceneId.tsx': { access: 'gated-layout', reason: 'Under `_app.gated`. Placeholder, reads nothing.' },
-  'saved.tsx': { access: 'gated-layout', reason: 'Under `_app.gated`. Placeholder, reads nothing.' },
-  'notes.tsx': { access: 'gated-layout', reason: 'Under `_app.gated`. Placeholder, reads nothing.' },
-  'notes.$id.tsx': { access: 'gated-layout', reason: 'Under `_app.gated`. Placeholder, reads nothing.' },
-  'check.tsx': { access: 'gated-layout', reason: 'Under `_app.gated`. Placeholder, reads nothing.' },
+  // Under `_app`: no loader, no action, and everything they show is on the device.
+  'practice.tsx': { access: 'public', reason: 'A screen of the static app. It reads the device only, so there is nothing to gate.' },
+  'practice.session.tsx': { access: 'public', reason: 'A screen of the static app. It reads the device only, so there is nothing to gate.' },
+  'practice.course.tsx': { access: 'public', reason: 'A screen of the static app. It reads the device only, so there is nothing to gate.' },
+  'practice.course.$unitId.tsx': { access: 'public', reason: 'A screen of the static app. It reads the device only, so there is nothing to gate.' },
+  'practice.talk.$sceneId.tsx': { access: 'public', reason: 'A screen of the static app. It reads the device only, so there is nothing to gate.' },
+  'saved.tsx': { access: 'public', reason: 'A screen of the static app. It reads the device only, so there is nothing to gate.' },
+  'notes.tsx': { access: 'public', reason: 'A screen of the static app. It reads the device only, so there is nothing to gate.' },
+  'notes.$id.tsx': { access: 'public', reason: 'A screen of the static app. It reads the device only, so there is nothing to gate.' },
+  'check.tsx': { access: 'public', reason: 'A screen of the static app. It reads the device only, so there is nothing to gate.' },
 
   // ── The public layout ──────────────────────────────────────────────────
   '_public.tsx': { access: 'public', reason: 'The chrome around the legal pages and the catch-all.' },

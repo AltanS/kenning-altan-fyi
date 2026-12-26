@@ -44,13 +44,14 @@ function describeDocument(request: Request): DocumentInfo {
     language: resolveDocumentLanguage(request.headers),
     // Behind Traefik the browser's host arrives in `X-Forwarded-Host`; direct, it is `Host`.
     isAnalyticsEnabled: isAnalyticsHost(request.headers.get('x-forwarded-host') ?? request.headers.get('host')),
-    nonce: randomBytes(NONCE_BYTES).toString('base64'),
+    // Without a policy header a nonce has no use, and React warns about it while developing.
+    nonce: import.meta.env.PROD ? randomBytes(NONCE_BYTES).toString('base64') : undefined,
   };
 }
 
 function setDocumentHeaders(headers: Headers, { nonce, isAnalyticsEnabled }: DocumentInfo): void {
   headers.set('Content-Type', 'text/html; charset=utf-8');
-  if (nonce === undefined || !import.meta.env.PROD) return;
+  if (nonce === undefined) return;
   headers.set(POLICY_HEADER, documentPolicy({ nonce, isAnalyticsEnabled }));
 }
 

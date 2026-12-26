@@ -10,8 +10,10 @@ import { Outlet } from 'react-router';
 
 import AppWrapper from '#app/components/app-wrapper';
 import { useAccountSync } from '#app/hooks/use-account-sync';
+import { useHintConfirmation } from './_app';
 
 export default function ServerScreensLayout() {
+  useHintConfirmation();
   useAccountSync();
   return (
     <AppWrapper>

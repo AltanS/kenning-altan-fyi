@@ -6,8 +6,6 @@ import tailwindcss from '@tailwindcss/vite';
 import { defineConfig, loadEnv, type Plugin } from 'vite';
 import { z } from 'zod';
 
-import { aiGatesFromEnv } from './app/lib/shell/ai-gates.ts';
-
 /**
  * ── THE BUILD STAMP ───────────────────────────────────────────────────────
  *
@@ -158,7 +156,8 @@ export default defineConfig(({ mode }) => {
     plugins: [oneLanguagePlugin(), tailwindcss(), reactRouter(), buildInfoFilePlugin(stamp)],
     define: {
       __KENNING_BUILD__: JSON.stringify(stamp.build),
-      __AI_GATES__: JSON.stringify(aiGatesFromEnv(env.AI_GATES)),
+      // The raw value. `app/lib/ai/gates.ts` reads it, and there everything but "preview" means enforced.
+      __KENNING_AI_GATES__: JSON.stringify(env.AI_GATES ?? ''),
     },
     /**
      * EVERY WEB WORKER IS ONE FILE WITHOUT IMPORTS. A browser runs such a file as

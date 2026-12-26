@@ -18,8 +18,10 @@
 //      the old one. Then the browser tries again at the next start.
 //   4. A server page needs the server. When it does not answer in four seconds,
 //      the reader lands on the app's offline screen, which knows the way back.
-//   5. Language packs and models are the reader's own downloads. This worker never
-//      answers for `/packs/` and never deletes a cache named `packs-`.
+//   5. Language packs and models are the reader's own downloads, and the app keeps
+//      them. This worker only reads that cache, because an engine loads its parts
+//      itself and has to find them with no network. It never writes to it and never
+//      deletes a cache named `packs-`.
 //
 // The value below is replaced by `scripts/after-build.ts`. It names this build and
 // makes the file differ between builds, which is what makes the browser install it.
@@ -230,7 +232,11 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(APP_PATHS.test(url.pathname) ? answerAppScreen(request) : answerServerPage(url, request));
     return;
   }
-  if (isBuildFile(url)) event.respondWith(answerBuildFile(request));
+  if (isBuildFile(url)) {
+    event.respondWith(answerBuildFile(request));
+    return;
+  }
+  if (isPackFile(url, request)) event.respondWith(answerPackFile(url, request));
 });
 
 /**
@@ -248,6 +254,16 @@ function isBuildFile(url) {
     url.pathname === '/favicon.ico' ||
     url.pathname === '/manifest.webmanifest'
   );
+}
+
+/**
+ * Whether a request is for a whole pack file. The list of packs is not one: only
+ * the server knows today's. A range belongs to a download that is under way, and
+ * a cache cannot answer a part of a file.
+ */
+function isPackFile(url, request) {
+  if (!url.pathname.startsWith(BUILD.packs.path)) return false;
+  return url.pathname !== BUILD.packs.manifest && !request.headers.has('range');
 }
 
 // ---------------------------------------------------------------------------
@@ -321,6 +337,12 @@ async function fetchWithin(request, ms) {
 async function answerBuildFile(request) {
   const cache = await caches.open(STATIC_CACHE);
   const kept = await cache.match(request, { ignoreVary: true });
+  return kept === undefined ? fetch(request) : withIsolation(kept);
+}
+
+/** The reader's own copy of a pack file, else the network. Never stored here: the app decides what stays. */
+async function answerPackFile(url, request) {
+  const kept = await caches.match(url.pathname, { cacheName: BUILD.packs.cache, ignoreVary: true });
   return kept === undefined ? fetch(request) : withIsolation(kept);
 }
 

@@ -2,9 +2,10 @@
  * Keeps this device's data in step with the account, for as long as a screen
  * that reads the local store is open.
  *
- * TWO LAYOUTS CALL IT: `_app` and `_doc.screens`, the chrome of the old screens
- * that a server still renders. The doors and the legal pages read nothing local
- * and do not.
+ * TWO LAYOUTS CALL IT, `_app` and `_doc.screens`, the chrome of the pages that a
+ * server writes. The doors and the legal pages read nothing local and do not.
+ * Both call `useHintConfirmation` of `_app.tsx` first, so a fresh sign-in has
+ * settled whose data this device holds before the session below is decided.
  *
  * IT COSTS A SIGNED-OUT READER NOTHING. `startSyncScheduler` checks for a sync
  * session at every trigger, so without an account it issues no request. That is
@@ -16,20 +17,11 @@
  * route change, which turns a debounced burst of edits into a queue of
  * half-settled ones.
  *
- * ── THE TWO EFFECTS AFTER IT, IN THIS ORDER ──────────────────────────────
- *
- * 1. CONFIRM. When the server names a user, that answer is checked against the
- *    signed-in hint (`confirmSignedInHint`). It is the only place the hint is
- *    written from a server answer: it adopts the first account, clears a pause
- *    when the SAME account signs in again, and pauses sync when a DIFFERENT
- *    account signs in on a device holding someone else's data. An unknown answer
- *    is skipped, because a hint cannot confirm itself.
- *
- * 2. SESSION. The sync session is installed from `decideSyncSession`, the one
- *    function that weighs the answer, the connectivity flag and the hint. It
- *    runs again whenever the decision changes, so a fresh sign-in pulls
- *    immediately and a pause or a sign-out drops the session. An unchanged user
- *    is left alone, since installing the same session twice starts a second sync.
+ * THE SESSION is installed from `decideSyncSession`, the one function that weighs
+ * the server's answer, the connectivity flag and the hint. The effect runs again
+ * whenever the decision changes, so a fresh sign-in pulls immediately and a pause
+ * or a sign-out drops the session. An unchanged user is left alone, since
+ * installing the same session twice starts a second sync.
  *
  * The hint is read through `useSignedInHint`, so a pause the scheduler writes
  * renders the layout again and the decision changes in the same tick. Nothing
@@ -44,7 +36,6 @@ import { useEffect } from 'react';
 import { useIsOffline } from '#app/hooks/use-is-offline';
 import { useMe } from '#app/hooks/use-me';
 import { useSignedInHint } from '#app/hooks/use-signed-in-hint';
-import { confirmSignedInHint } from '#app/lib/auth/signed-in-hint';
 import { startSyncScheduler } from '#app/lib/sync/scheduler';
 import { decideSyncSession } from '#app/lib/sync/sync-decision';
 import { clearSyncSession, getSyncSession, setSyncSession } from '#app/lib/sync/sync-session';
@@ -53,15 +44,11 @@ export function useAccountSync(): void {
   const me = useMe();
   const hint = useSignedInHint();
   const isOnline = !useIsOffline();
-  const namedUserId = me.status === 'known' ? (me.user?.id ?? null) : null;
-  const decision = decideSyncSession({ rootUserId: namedUserId, isOnline, hint });
+  const rootUserId = me.status === 'known' ? (me.user?.id ?? null) : null;
+  const decision = decideSyncSession({ rootUserId, isOnline, hint });
   const syncUserId = decision.kind === 'sync' ? decision.userId : null;
 
   useEffect(() => startSyncScheduler(), []);
-
-  useEffect(() => {
-    if (namedUserId !== null) confirmSignedInHint(namedUserId);
-  }, [namedUserId]);
 
   useEffect(() => {
     if (syncUserId === null) {

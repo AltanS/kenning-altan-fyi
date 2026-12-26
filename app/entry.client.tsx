@@ -11,8 +11,9 @@ import { hydrateRoot } from 'react-dom/client';
 import { HydratedRouter } from 'react-router/dom';
 
 import { loadLanguage } from '#app/i18n/load-language';
-import { DocumentInfoProvider, readDocumentInfo } from '#app/lib/shell/document-info';
+import { DocumentInfoProvider } from '#app/lib/shell/document-info';
 import { addressWithFragment } from '#app/lib/shell/old-address';
+import { readDocumentInfo } from '#app/lib/shell/read-document-info';
 
 const info = readDocumentInfo(document.documentElement);
 

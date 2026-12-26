@@ -164,6 +164,8 @@ export const STORAGE_KEYS = {
   persistAsked: 'kenning.persist-storage-asked',
   /** Epoch ms of the last Erase. The migration ignores older rows of the old database. */
   erasedAt: 'kenning-erased-at',
+  /** Which packs and models are on this device. The packs module owns the value (app/lib/packs/ledger.ts). */
+  packs: 'kenning.packs',
 } as const;
 
 // ───────────────────────── server ─────────────────────────

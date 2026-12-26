@@ -16,7 +16,8 @@
  */
 import { redirectDocument, type MiddlewareFunction } from 'react-router';
 
-import { readDocumentInfo, type World } from './document-info';
+import type { World } from './document-info';
+import { readDocumentInfo } from './read-document-info';
 
 /** The `clientMiddleware` entry of a layout whose routes belong to `world`. */
 export function stayInWorld(world: World): MiddlewareFunction {

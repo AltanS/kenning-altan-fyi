@@ -1,12 +1,13 @@
 /**
  * `/packs/`: the language packs, engines and models that a reader downloads on
- * purpose. They are files in a folder beside the app, named by `PACKS_DIR`.
+ * purpose. They are files in a folder beside the app, named by `PACKS_DIR`
+ * (`CONFIG.packs.dir`, the same folder that `/api/ready` compares).
  *
  * IT SITS BEFORE COMPRESSION, THE SESSION AND THE LOG. The files are compressed
  * already, a download resumes by byte ranges that a second compression would
  * break, and which pack somebody fetched is nobody's business.
  *
- * WITHOUT `PACKS_DIR` every address here answers 404, and the app says that a
+ * WITHOUT THAT FOLDER every address here answers 404, and the app says that a
  * download is not available.
  */
 import { stat } from 'node:fs/promises';
@@ -82,29 +83,27 @@ function limitLargeDownloads({ directory, largeFileBytes }: { directory: string;
 }
 
 /**
- * @param directory `PACKS_DIR`, or nothing when this installation has no packs.
+ * @param directory the folder. It may be missing, then there is no pack to serve.
  * @param largeFileBytes only a test sets it, because no test wants to write 100 MB.
  */
 export function servePacks({
   directory,
   largeFileBytes = LARGE_FILE_BYTES,
 }: {
-  directory: string | undefined;
+  directory: string;
   largeFileBytes?: number;
 }): Router {
   const router = Router();
-  if (directory !== undefined && directory !== '') {
-    router.use(limitLargeDownloads({ directory, largeFileBytes }));
-    router.use(
-      express.static(directory, {
-        cacheControl: false,
-        dotfiles: 'ignore',
-        index: false,
-        redirect: false,
-        setHeaders: setPackHeaders,
-      }),
-    );
-  }
+  router.use(limitLargeDownloads({ directory, largeFileBytes }));
+  router.use(
+    express.static(directory, {
+      cacheControl: false,
+      dotfiles: 'ignore',
+      index: false,
+      redirect: false,
+      setHeaders: setPackHeaders,
+    }),
+  );
   // Nothing after this may see the request: the app would answer with a page.
   router.use((_req, res) => {
     res.status(404).setHeader('Cache-Control', 'no-store').end();

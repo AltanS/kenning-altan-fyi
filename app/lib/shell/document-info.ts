@@ -18,7 +18,7 @@
  */
 import { createContext, useContext } from 'react';
 
-import { DEFAULT_LANGUAGE, toLanguageCode, type LanguageCode } from '#app/i18n/language-prefs';
+import type { LanguageCode } from '#app/i18n/language-prefs';
 
 export type World = 'app' | 'server';
 
@@ -33,7 +33,7 @@ export interface DocumentInfo {
 
 const DocumentInfoContext = createContext<DocumentInfo>({
   world: 'server',
-  language: DEFAULT_LANGUAGE,
+  language: 'en',
   isAnalyticsEnabled: false,
 });
 
@@ -53,19 +53,4 @@ export function documentAttributes({ world, language, isAnalyticsEnabled }: Docu
   if (world === 'app') return {};
   if (!isAnalyticsEnabled) return { 'data-server-lang': language };
   return { 'data-server-lang': language, 'data-analytics': '' };
-}
-
-/** The part of `document.documentElement` this module reads. */
-export interface DocumentRoot {
-  lang: string;
-  hasAttribute(name: string): boolean;
-}
-
-/** Reads back what {@link documentAttributes} wrote. The head script has set `lang` in the app world. */
-export function readDocumentInfo(root: DocumentRoot): DocumentInfo {
-  return {
-    world: root.hasAttribute('data-server-lang') ? 'server' : 'app',
-    language: toLanguageCode(root.lang),
-    isAnalyticsEnabled: root.hasAttribute('data-analytics'),
-  };
 }
