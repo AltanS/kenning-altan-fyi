@@ -38,6 +38,11 @@ describe('a Turkish form claim', () => {
     assert.ok(holds(claim('altı', 'Noun,A3sg,Loc', 'altıda'), [hit('altı', 'Num,Zero,Noun,A3sg,Loc')], [hit('altı', 'Num')]));
   });
 
+  it('reads a hyphenated word as one, and a circumflex as optional', () => {
+    assert.ok(holds(claim('e-posta', 'Noun,A3pl', 'e-postalar'), [hit('e-posta', 'Noun,A3pl')], [hit('e-posta', 'Noun,A3sg')]));
+    assert.ok(holds(claim('ilaç', 'Noun,A3sg,Loc', 'ilaçta'), [hit('ilâç', 'Noun,A3sg,Loc')], [hit('ilâç', 'Noun,A3sg')]));
+  });
+
   it('keeps a plural lemma plural, and leaves a single noun strict', () => {
     const people = [hit('insan', 'Noun,A3pl')];
     assert.ok(holds(claim('insanlar', 'Noun,A3sg,Loc', 'insanlarda'), [hit('insan', 'Noun,A3pl,Loc')], people));

@@ -10,7 +10,7 @@ import { z } from 'zod';
 
 import { LANGS, type Lang } from '#app/lib/lang';
 import { PACKS_PATH, type PackEntry, type PackKind } from '#app/lib/packs/manifest';
-import type { LexiconPack, SentenceRow } from '#app/lib/dictionary/contracts';
+import type { LexiconPack, SentencePack } from '#app/lib/dictionary/contracts';
 import type { CoursePack, ErrorTag } from '#app/lib/tutor/types';
 import { lexiconShortfalls, sentenceShortfall, unitShortfall, type Shortfall } from '../floors';
 import { canonicalJson } from './canonical';
@@ -20,13 +20,6 @@ const OWN_KINDS: ReadonlySet<PackKind> = new Set(['course', 'lexicon', 'sentence
 const HASH_LENGTH = 8;
 const OWN_LICENCE = { licence: 'MIT', attribution: 'Kenning course content' };
 const BANK_LICENCE = { licence: 'CC BY 2.0 FR', attribution: 'Sentences from Tatoeba, tatoeba.org, each with its author. Some are CC0 1.0.' };
-
-export interface SentencePack {
-  schema: 1;
-  lang: Lang;
-  version: string;
-  sentences: SentenceRow[];
-}
 
 export interface PackFileOut {
   name: string;

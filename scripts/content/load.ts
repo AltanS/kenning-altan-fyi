@@ -15,6 +15,7 @@ import {
   conceptSchema, functionWordsSchema, namesSchema, sceneSchema, sentenceSchema, tagFileSchema, unitSchema,
   type FunctionWords,
 } from '../../content/schema';
+import { decisionsSchema, recordSchema, type BlindRecord, type Decision } from './blind/record';
 import type { Finding } from './report';
 
 export interface Loaded<Value> {
@@ -34,6 +35,9 @@ export interface Corpus {
   tags: Map<Lang, ErrorTag[]>;
   functionWords: FunctionWords;
   names: string[];
+  /** The blind solve records and the authors' decisions, by unit or scene id. */
+  records: Map<string, BlindRecord>;
+  decisions: Map<string, Decision[]>;
   findings: Finding[];
 }
 
@@ -42,6 +46,7 @@ export function loadCorpus(path: string): Corpus {
   if (!existsSync(target)) throw new Error(`No such file or directory: ${path}`);
   const corpus: Corpus = {
     units: [], scenes: [], concepts: [], sentences: [], tags: new Map(), functionWords: {}, names: [], findings: [],
+    records: new Map(), decisions: new Map(),
   };
   const isFile = statSync(target).isFile();
   const targets = isFile ? [target] : listContentFiles(target);
@@ -66,13 +71,13 @@ function contentRoot(path: string): string | null {
   return index === -1 ? null : parts.slice(0, index + 1).join(sep);
 }
 
-/** Tags and sibling units for a single file, and the word list of the tree the path lies in. */
+/** Tags and sibling units for a single file, and the word list and course of the tree the path lies in. */
 function contextFiles(target: string, isFile: boolean): string[] {
   const beside = isFile ? listContentFiles(dirname(target)) : [];
   const root = contentRoot(target);
-  const lexicon = root === null ? null : join(root, 'lexicon');
-  const words = lexicon !== null && existsSync(lexicon) ? listContentFiles(lexicon) : [];
-  return [...beside, ...words];
+  // The course too: a scene is checked against the words of the unit it follows.
+  const trees = root === null ? [] : [join(root, 'lexicon'), join(root, 'course')].filter((tree) => existsSync(tree));
+  return [...new Set([...beside, ...trees.flatMap(listContentFiles)])];
 }
 
 function readOne(corpus: Corpus, file: string, isTarget: boolean): void {
@@ -84,6 +89,12 @@ function readOne(corpus: Corpus, file: string, isTarget: boolean): void {
   if (name === 'tags.json') return readTags(corpus, file, json);
   if (name === 'function-words.json') return readInto(corpus, file, functionWordsSchema, json, (value) => Object.assign(corpus.functionWords, value));
   if (name === 'names.json') return readInto(corpus, file, namesSchema, json, (value) => corpus.names.push(...value));
+  if (name.endsWith('.blind.json')) {
+    return readInto(corpus, file, recordSchema, json, (value) => corpus.records.set(name.slice(0, -'.blind.json'.length), value));
+  }
+  if (name.endsWith('.decisions.json')) {
+    return readInto(corpus, file, decisionsSchema, json, (value) => corpus.decisions.set(name.slice(0, -'.decisions.json'.length), value));
+  }
   const loaded = { file, json, isTarget };
   if (Array.isArray(json)) return readInto(corpus, file, z.array(conceptSchema), json, (value) => corpus.concepts.push({ ...loaded, value }));
   if (z.looseObject({ turns: z.array(z.json()) }).safeParse(json).success) {
