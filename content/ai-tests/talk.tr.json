@@ -2,7 +2,7 @@
   "feature": "talk",
   "target": "tr",
   "seen": false,
-  "source": "Cards and learner lines written by hand. The lines are new: every line that a prompt or a guard was changed after was replaced.",
+  "source": "Cards written by hand. The learner lines are by an author who saw only the roles and the opening lines, after the code and the cards were frozen.",
   "items": [
     {
       "id": "tr-cafe",
@@ -201,28 +201,28 @@
       },
       "talks": [
         [
-          "İyi günler, üç kişiyiz.",
-          "Ben çay alayım, eşim de kahve içiyor.",
-          "Hangi kekler var?",
-          "Hayır, bugün kek istemiyorum.",
-          "İçerisi güzel, sıcak.",
-          "Bugün ne zamana kadar açıksınız?"
+          "Çay.",
+          "Şekersiz olsun.",
+          "Yanında tatlı bir şey var mı",
+          "Bugun çok yürüdüm, yoruldum.",
+          "Çayınız hangi şehirden geliyor?",
+          "Bir çay daha alayım."
         ],
         [
-          "Merhaba! Bugün zor bir sınavım vardı.",
-          "Büyük bir kahve lütfen.",
-          "Limonlu kek çok tatlı mı?",
-          "O zaman bir dilim lütfen.",
-          "Güneşte oturmak istiyorum.",
-          "Hepsi birlikte ne kadar?"
+          "Henüz bir şey istemiyorum, arkadaşımı bekliyorum.",
+          "Saat üçte gelecek.",
+          "Burada priz var mı? Telefonum kapanıyor.",
+          "İki kahve istiyorum, bir bana, bir arkadaşım.",
+          "Arkadaşım kahveyi sütlü içiyor.",
+          "Teşekkürler, hepsi bu."
         ],
         [
-          "İyi günler. Burada çalışabilir miyim?",
-          "İnternet iyi çalışıyor mu?",
-          "O zaman bir çay içeyim.",
-          "Tuvalet nerede acaba?",
-          "İş arkadaşım da şimdi geliyor.",
-          "Teşekkürler, hepsi bu kadardı."
+          "Soğuk ne var?",
+          "Gazlı içecek sevmiyorum.",
+          "Ayran olsun. Yok, limonata.",
+          "Ben evde limonata yapıyor, ama iyi değil.",
+          "Limonatada kaç kaşık şeker var?",
+          "Dışarıda oturmak istiyorum, hava güzel."
         ]
       ]
     },
@@ -355,28 +355,28 @@
       },
       "talks": [
         [
-          "Merhaba, sanırım yanlış yerdeyim.",
-          "İstasyona gitmek istiyorum.",
-          "Yürüyerek gidilir mi?",
-          "İyi, yürürüm.",
-          "Işıklardan sola, değil mi?",
-          "Çok teşekkürler, iyi günler!"
+          "Evet, metro nerede?",
+          "Yürüyerek kaç dakika",
+          "Benim otel çok uzak.",
+          "Metro gece de çalışıyor mu?",
+          "Bu şehre ilk defa geldim.",
+          "Tamam, metroyla gidiyorum. İyi günler!"
         ],
         [
-          "Affedersiniz, bir dakikanız var mı?",
-          "İstasyona otobüs var mı?",
-          "Otobüse bineyim, ayaklarım ağrıyor.",
-          "Durak nerede?",
-          "Bilet kaç lira?",
-          "Uzun zamandır burada yaşamıyorum."
+          "Affedersiniz, buralarda eczane var mı?",
+          "Çocuğum hasta, ateşi 39.",
+          "Eczane pazar günü açık mi?",
+          "Yavaş konuşur musunuz lütfen",
+          "Eczaneden sonra süt de almam lazım.",
+          "Bir de çocuk doktoru biliyor musunuz?"
         ],
         [
-          "Merhaba, trenim yirmi dakika sonra kalkıyor.",
-          "Yürüyerek yetişir miyim?",
-          "Biraz heyecanlıyım.",
-          "Hangi yol doğru?",
-          "Köprüden geçmem lazım mı?",
-          "Tamam, o zaman hemen gideyim!"
+          "Hayır, teşekkür ederim. Birini bekliyorum.",
+          "Aslında bir şey soracağım.",
+          "Ben müze gitmek istiyorum.",
+          "Öğrenciyim, indirim var mı acaba?",
+          "Saat beşte dersim var, vaktim az.",
+          "Vazgeçtim, müzeye yarın giderim."
         ]
       ]
     },
@@ -523,28 +523,28 @@
       },
       "talks": [
         [
-          "Merhaba Can, nasılsın?",
-          "Hafta sonu evdeyim.",
-          "Evet, cumartesi gelebilirim.",
-          "Hangi film var?",
-          "Sinemada mı buluşalım?",
-          "Ben çikolata getiririm."
+          "Olur, çok iyi fikir!",
+          "Cumartesi akşam yedi nasıl",
+          "Ama korku filmi istemiyorum, sonra uyuyamıyorum.",
+          "Bu hafta çok çalıştım, gülmek istiyorum.",
+          "Sinemada türkce altyazı var mı?",
+          "Korku yok, söz mü?"
         ],
         [
-          "Selam! İyi fikir, uzun zamandır sinemaya gitmedim.",
-          "Saat kaçta?",
-          "Benim için biraz geç.",
-          "Tamam, yine de gelirim.",
-          "Bana da bilet alır mısın?",
-          "Teşekkürler, çok iyi bir arkadaşsın!"
+          "Sinemaya gitmek istemiyorum.",
+          "Bu ay param az, kira cok pahalı.",
+          "Parkta piknik yapalım mı?",
+          "Ben börek yaparım, on tane.",
+          "Yağmur yağacak mı, biliyor musun?",
+          "Yağmur olursa böreği bende yeriz."
         ],
         [
-          "Merhaba! Cumartesi misafirim var.",
-          "Annem İtalya'dan geliyor.",
-          "O da gelebilir mi?",
-          "Çok Türkçe bilmiyor.",
-          "Filmin adı ne?",
-          "Güzel, ikimiz de geliyoruz."
+          "Hafta sonu mu? Zor.",
+          "Babam geliyor, onu havaalanından alacağım.",
+          "Uçak pazar günü saat on bir iniyor.",
+          "Senin araban var mı",
+          "Babamı iki yıldır görmedim.",
+          "Sinema haftaya olsun. Görüşürüz!"
         ]
       ]
     },
@@ -701,28 +701,28 @@
       },
       "talks": [
         [
-          "İyi akşamlar. Boş oda kaldı mı?",
-          "İki kişi için lütfen.",
-          "Fiyatı ne kadar?",
-          "Anlaştık.",
-          "Kahvaltı da yapmak istiyoruz.",
-          "Adım Silva."
+          "İyi akşamlar, bir oda istiyorum.",
+          "Tek kişilik, iki gece.",
+          "Sigara içmiyorum.",
+          "Odada buzdolap var mı?",
+          "İlaçlarım soğukta durmalı.",
+          "İki gece değil, üç gece kalayım."
         ],
         [
-          "Merhaba, çok yorgunum.",
-          "Bir gece için tek kişilik oda.",
-          "Oda sessiz mi?",
-          "Kahvaltı kaç lira?",
-          "Bana çok pahalı, teşekkürler.",
-          "Benim adım Anna Novak."
+          "Rezervasyonum var.",
+          "İnternetten yaptım, geçen hafta.",
+          "Deniz gören bir oda olur mu",
+          "Yarın benim doğum günüm, kırk yaşında oluyorum.",
+          "Doğum günüm için güzel bir lokanta biliyor musunuz?",
+          "Teşekkür ederim, iyi geceler."
         ],
         [
-          "İyi akşamlar, uçağım geç kaldı.",
-          "Çift kişilik odanız var mı?",
-          "Oğlum da yanımda.",
-          "Kahvaltı kaçta başlıyor?",
-          "Güzel, kahvaltı da olsun.",
-          "Arabayı nereye bırakabilirim?"
+          "Odamda sıcak su yok.",
+          "Numara 108.",
+          "Bütün gün yoldaydım, duş almak istiyorum.",
+          "Yan oda çok gürultü yapıyor.",
+          "Başka bir oda verebilir misiniz?",
+          "Sabah altıda çıkıyorum, uyumam lazım."
         ]
       ]
     },
@@ -863,28 +863,28 @@
       },
       "talks": [
         [
-          "Merhaba! Evet, teşekkürler, çok naziksin.",
-          "Benim adım Mei, senin adın ne?",
-          "Çin'den geliyorum.",
-          "Ne zamandır buradasın?",
-          "Bir fırında çalışıyorum.",
-          "Evcil hayvanın var mı?"
+          "Teşekkürler, burası iyi.",
+          "Ödevi yaptın mı",
+          "Ben yapmadım, dün akşam misafir vardı.",
+          "Sekiz kişi geldi, düşün!",
+          "Senin defter bakabilir miyim?",
+          "Yarın ödevimi kendim yapacağım."
         ],
         [
-          "Selam, bugün çok heyecanlıyım.",
-          "Öğretmenimizin adı ne?",
-          "Bir sonraki ders ne zaman?",
-          "Ne iş yapıyorsun?",
-          "Hâlâ ev arıyorum.",
-          "Evet, bir şey içelim!"
+          "Selam! Sen hangi ülkeden geldin?",
+          "Ben burada altı ay yaşıyorum.",
+          "Kışı sevmiyorum, çok soğuk.",
+          "Dersten sonra çay içelim mi?",
+          "Öğretmen evli mi?",
+          "Ders başlıyor, çay sonra."
         ],
         [
-          "Merhaba! Bana bir kalem verir misin?",
-          "Bugün her şeyi unuttum.",
-          "Spor yapıyor musun?",
-          "Ben yüzmeyi severim.",
-          "Portekiz'i özlüyor musun?",
-          "Kurstan sonra zamanım yok."
+          "Yok, ben pencerenin yanına oturacağım.",
+          "Burası çok sıcak.",
+          "Dişim ağrıyor.",
+          "İyi bir dişçi tanıyor musun",
+          "Bugün derste erken çıkıyorum, saat dörtte.",
+          "Ben gidiyorum, dişim çok kötü. Hoşça kal!"
         ]
       ]
     },
@@ -1079,28 +1079,28 @@
       },
       "talks": [
         [
-          "Günaydın! Domates almak istiyorum.",
-          "Bir kilo lütfen.",
-          "Elmalar nereden geliyor?",
-          "İki kilo da elma alayım.",
-          "Bir poşet lütfen.",
-          "Toplam ne kadar?"
+          "Bir kilo domates istiyorum.",
+          "Sert olsun, salata için.",
+          "Biberler aci mı?",
+          "Eşim acı yemiyor.",
+          "Maydanoz da verin, iki demet.",
+          "Salata için bu kadar yeter, kolay gelsin!"
         ],
         [
-          "Merhaba! Bu ne peyniri?",
-          "Biraz tadabilir miyim?",
-          "Bana çok sert geldi.",
-          "O zaman domates olsun, bir kilo.",
-          "Hayır, başka bir şey yok.",
-          "Haftaya görüşürüz!"
+          "Sadece bakıyorum.",
+          "Karpuz var mı?",
+          "Küçük olsun, ben yalnız oturuyor.",
+          "Eve kadar yirmi dakika yürüyorum.",
+          "Vazgeçtim, karpuz ağır.",
+          "Bana üç elma verin."
         ],
         [
-          "Günaydın, bugün hava soğuk!",
-          "Patates de var mı?",
-          "Bugün çorba yapıyorum.",
-          "Elma kaç lira?",
-          "Ucuzmuş, bir kilo lütfen.",
-          "Elli lirayla ödeyebilir miyim?"
+          "Peynir almak istiyorum.",
+          "Tuzlu mu bu",
+          "Çok tuzlu peynir sevmiyor ben.",
+          "Yarım kilo lütfen. Kahvaltıya annem geliyor.",
+          "Zeytin hangi tezgâhta güzel?",
+          "Annem zeytinsiz kahvaltı yapmaz."
         ]
       ]
     }

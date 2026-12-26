@@ -2,7 +2,7 @@
   "feature": "talk",
   "target": "de",
   "seen": false,
-  "source": "Cards and learner lines written by hand. The lines are new: every line that a prompt or a guard was changed after was replaced.",
+  "source": "Cards written by hand. The learner lines are by an author who saw only the roles and the opening lines, after the code and the cards were frozen.",
   "items": [
     {
       "id": "de-cafe",
@@ -193,28 +193,28 @@
       },
       "talks": [
         [
-          "Guten Tag, wir sind drei Personen.",
-          "Ich nehme einen Tee und meine Frau nimmt einen Kaffee.",
-          "Was für Kuchen haben Sie?",
-          "Nein, heute keinen Kuchen.",
-          "Hier drinnen ist es schön warm.",
-          "Bis wann haben Sie heute offen?"
+          "Einen Kaffee, bitte.",
+          "Haben Sie auch Kuchen ohne Nüsse",
+          "Ich habe heute frei, das ist schön.",
+          "Kann ich der Kaffee mit Hafermilch haben?",
+          "Ich habe nur zehn Euro dabei.",
+          "Das ist alles, danke schön."
         ],
         [
-          "Hallo! Ich hatte heute eine schwere Prüfung.",
-          "Einen großen Kaffee, bitte.",
-          "Ist der Käsekuchen süß?",
-          "Dann bitte ein Stück.",
-          "Ich möchte in der Sonne sitzen.",
-          "Wie viel kostet alles zusammen?"
+          "Wasser.",
+          "Ich warte auf eine Freundin.",
+          "Wie ist die Passwort für das WLAN?",
+          "Sie kommt um halb vier.",
+          "Wissen Sie, wann der letzte Bus fährt?",
+          "Und noch ein Wasser für meine Freundin, bitte."
         ],
         [
-          "Guten Tag. Kann ich hier arbeiten?",
-          "Funktioniert das WLAN gut?",
-          "Dann trinke ich einen Tee.",
-          "Wo ist bitte die Toilette?",
-          "Mein Kollege kommt auch gleich.",
-          "Danke, das war alles."
+          "Ich weiß noch nicht.",
+          "Was ist denn warm und ohne Koffein?",
+          "Einen Tee. Nein, doch lieber eine heiße Schokolade.",
+          "Ich bin müde, ich habe schlecht geschlafen heute.",
+          "Kann ich draußen sitzen",
+          "Mit Sahne, die Schokolade."
         ]
       ]
     },
@@ -347,28 +347,28 @@
       },
       "talks": [
         [
-          "Guten Tag, ich glaube, ich bin falsch hier.",
-          "Ich möchte zum Bahnhof.",
-          "Kann man das laufen?",
-          "Gut, ich laufe.",
-          "Und an der Ampel nach links?",
-          "Vielen Dank, schönen Tag noch!"
+          "Ja, ich suche den Bahnhof.",
+          "Ist das weit",
+          "Ich habe nicht viel Zeit, mein Zug fahrt um fünf.",
+          "Gibt es im Bahnhof eine Toilette?",
+          "Ich bin zum ersten Mal in dieser Stadt.",
+          "Also, ich gehe jetzt zum Bahnhof. Vielen Dank!"
         ],
         [
-          "Entschuldigung, haben Sie kurz Zeit?",
-          "Fährt hier ein Bus zum Bahnhof?",
-          "Ich nehme den Bus, meine Füße tun weh.",
-          "Wo ist die Haltestelle?",
-          "Wie teuer ist die Fahrkarte?",
-          "Ich wohne noch nicht lange hier."
+          "Entschuldigung, wo ist hier eine Apotheke?",
+          "Ich habe seit heute Morgen Kopfschmerzen.",
+          "Ist der Apotheke auch am Sonntag offen?",
+          "Zu Fuß, ich habe kein Auto.",
+          "Langsamer, bitte.",
+          "Kann man dort auch Pflaster kaufen?"
         ],
         [
-          "Hallo, mein Zug fährt in zwanzig Minuten.",
-          "Schaffe ich das zu Fuß?",
-          "Ich bin ein bisschen nervös.",
-          "Welcher Weg ist richtig?",
-          "Muss ich über die Brücke?",
-          "Okay, dann schnell los!"
+          "Nein, alles gut. Oder doch, warten Sie!",
+          "Ich muss zu die Post.",
+          "Fährt da auch ein Bus?",
+          "Mein Paket ist sehr schwer, sechs Kilo.",
+          "Wissen Sie, was ein Paket nach Spanien kostet?",
+          "Ach, ich nehme lieber ein Taxi. Tschüss!"
         ]
       ]
     },
@@ -514,28 +514,28 @@
       },
       "talks": [
         [
-          "Hallo Paul, wie geht es dir?",
-          "Am Wochenende bin ich zu Hause.",
-          "Ja, am Samstag kann ich.",
-          "Welchen Film gibt es?",
-          "Treffen wir uns am Kino?",
-          "Ich bringe Schokolade mit."
+          "Ja, gern! Samstag kann ich.",
+          "Aber bitte kein Horrorfilm.",
+          "Ich muss bis 18 Uhr arbeiten.",
+          "Kann meine Schwester auch mitkommt?",
+          "Sie ist gerade bei mir, eine Woche.",
+          "Samstag nach der Arbeit passt mir gut. Bis dann!"
         ],
         [
-          "Hi! Gute Idee, ich war lange nicht im Kino.",
-          "Um wie viel Uhr?",
-          "Das ist ein bisschen spät für mich.",
-          "Okay, ich komme trotzdem.",
-          "Kannst du mir eine Karte kaufen?",
-          "Danke, du bist ein guter Freund!"
+          "Kino? Nee, lieber nicht.",
+          "Ich habe diesen Monat wenig Geld.",
+          "Wir können bei mir kochen, das ist billiger.",
+          "Isst du Fisch oder nicht",
+          "Ich koche für drei Person, mein Nachbar kommt auch.",
+          "Bringst du ein Spiel mit?"
         ],
         [
-          "Hallo! Ich habe am Samstag leider Besuch.",
-          "Meine Mutter kommt aus Italien.",
-          "Kann sie mitkommen?",
-          "Sie versteht nicht viel Deutsch.",
-          "Wie heißt der Film?",
-          "Gut, wir kommen beide."
+          "Vielleicht.",
+          "Am Sonntag ich habe Zeit, am Samstag nicht.",
+          "Am Samstag hat meine Mutter Geburtstag.",
+          "Ich brauche noch ein Geschenk, hast du eine Idee?",
+          "Gibt es im Kino auch Filme mit Untertiteln?",
+          "Ich schreibe dir morgen, okay?"
         ]
       ]
     },
@@ -704,28 +704,28 @@
       },
       "talks": [
         [
-          "Guten Abend. Ist noch ein Zimmer frei?",
-          "Für zwei Personen, bitte.",
-          "Wie teuer ist das?",
-          "Einverstanden.",
-          "Wir möchten auch frühstücken.",
-          "Silva ist der Name."
+          "Guten Abend, ich habe ein Zimmer reserviert.",
+          "Für zwei Nächte, mit Frühstück.",
+          "Ich bin zwölf Stunden gefahren, ich bin kaputt.",
+          "Wo kann ich meine Auto parken?",
+          "Und das Frühstück, ab wann gibt es das",
+          "Danke, gute Nacht!"
         ],
         [
-          "Hallo, ich bin sehr müde.",
-          "Ein Einzelzimmer für eine Nacht.",
-          "Ist das Zimmer ruhig?",
-          "Was kostet das Frühstück?",
-          "Das ist mir zu viel, danke.",
-          "Ich heiße Anna Novak."
+          "Haben Sie noch ein Zimmer frei?",
+          "Nur für mich und nur heute.",
+          "Bitte ein ruhiges Zimmer, nicht an der Straße.",
+          "Mehr als 80 Euro kann ich nicht bezahlen.",
+          "Gibt es in der Nähe ein Restaurant, wo ist noch offen?",
+          "Ich habe heute noch nichts gegessen."
         ],
         [
-          "Guten Abend, mein Flug war zu spät.",
-          "Haben Sie ein Doppelzimmer?",
-          "Mein Sohn ist auch dabei.",
-          "Ab wann gibt es Frühstück?",
-          "Gut, mit Frühstück.",
-          "Wo kann ich parken?"
+          "In meinem Zimmer ist es so kalt.",
+          "Zimmer 214.",
+          "Die Heizung geht nicht.",
+          "Und ich brauche noch eine Handtuch.",
+          "Morgen muss ich um fünf aufstehen, ich fliege nach Hause.",
+          "Kennen Sie den Weg zum Flughafen?"
         ]
       ]
     },
@@ -864,28 +864,28 @@
       },
       "talks": [
         [
-          "Hallo! Ja, danke, das ist nett.",
-          "Ich heiße Mei, und du?",
-          "Ich komme aus China.",
-          "Wie lange bist du schon hier?",
-          "Ich arbeite in einer Bäckerei.",
-          "Hast du ein Haustier?"
+          "Oh ja, danke!",
+          "Ich habe mein Buch vergessen.",
+          "Kann ich bei dir mitlesen?",
+          "Mein Bus ist zu spät gekommt, zwanzig Minuten!",
+          "Weißt du, ob wir heute einen Test schreiben?",
+          "Morgen bringe ich mein Buch mit."
         ],
         [
-          "Hi, ich bin heute sehr nervös.",
-          "Wie heißt unsere Lehrerin?",
-          "Wann ist der nächste Kurs?",
-          "Was arbeitest du?",
-          "Ich suche noch eine Wohnung.",
-          "Ja, trinken wir etwas!"
+          "Ja, ich setze mich zu dir.",
+          "Hast du die Hausaufgaben gemacht",
+          "Ich verstehe Nummer vier nicht.",
+          "Wollen wir zusammen lernen in die Bibliothek?",
+          "Donnerstag nach dem Kurs geht bei mir.",
+          "Für Nummer vier brauche ich sicher eine Stunde."
         ],
         [
-          "Hallo! Hast du einen Stift für mich?",
-          "Ich habe alles vergessen heute.",
-          "Machst du Sport?",
-          "Ich schwimme gern.",
-          "Vermisst du Portugal?",
-          "Ich habe nach dem Kurs keine Zeit."
+          "Nein danke, ich sitze lieber vorne.",
+          "Ich sehe nicht so gut, meine Brille ist kaputt.",
+          "Ich gehe heute früher, um elf.",
+          "Mein Sohn hat ein Termin beim Arzt.",
+          "Kannst du mir später ein Foto von der Tafel schicken?",
+          "Ich muss los. Am Montag habe ich die neue Brille, bis dann!"
         ]
       ]
     },
@@ -1081,28 +1081,28 @@
       },
       "talks": [
         [
-          "Guten Morgen! Ich möchte Tomaten kaufen.",
-          "Ein Kilo, bitte.",
-          "Woher kommen die Äpfel?",
-          "Ich nehme auch zwei Kilo Äpfel.",
-          "Eine Tüte, bitte.",
-          "Was macht das zusammen?"
+          "Ein Kilo Tomaten, bitte.",
+          "Und die Äpfel, sind die süß oder sauer?",
+          "Ich mache heute ein Salat für meine Kollegen.",
+          "Für den Salat brauche ich noch eine Gurke.",
+          "Haben Sie vielleicht eine Tüte",
+          "Das war's. Schönen Tag noch!"
         ],
         [
-          "Hallo! Was ist das für ein Käse?",
-          "Darf ich ein bisschen probieren?",
-          "Der ist mir zu stark.",
-          "Dann lieber Tomaten, ein Kilo.",
-          "Nein, sonst nichts.",
-          "Bis nächste Woche!"
+          "Ich schaue nur, danke.",
+          "Hm, die Erdbeeren riechen gut.",
+          "Meine Tochter isst jeden Tag Erdbeeren.",
+          "Geben Sie mir 500 Gramm.",
+          "Kommen die Erdbeeren von hier oder aus Ausland?",
+          "Kann ich mit Karte zahlen?"
         ],
         [
-          "Guten Morgen, es ist kalt heute!",
-          "Haben Sie auch Kartoffeln?",
-          "Ich mache heute Suppe.",
-          "Wie viel kosten die Äpfel?",
-          "Das ist günstig, ein Kilo bitte.",
-          "Kann ich mit einem Fünfziger bezahlen?"
+          "Haben Sie Eier?",
+          "Zehn Stück. Nein, sechs reichen.",
+          "Ich wohne jetzt allein, ich brauche nicht viel.",
+          "Wie lange die Eier bleiben frisch?",
+          "Und wo finde ich hier Fisch, wissen Sie das?",
+          "Nur die sechs Eier, sonst nichts."
         ]
       ]
     }

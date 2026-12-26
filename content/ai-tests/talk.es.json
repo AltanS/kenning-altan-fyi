@@ -2,7 +2,7 @@
   "feature": "talk",
   "target": "es",
   "seen": false,
-  "source": "Cards and learner lines written by hand. The lines are new: every line that a prompt or a guard was changed after was replaced.",
+  "source": "Cards written by hand. The learner lines are by an author who saw only the roles and the opening lines, after the code and the cards were frozen.",
   "items": [
     {
       "id": "es-cafe",
@@ -173,28 +173,28 @@
       },
       "talks": [
         [
-          "Buenas tardes, somos tres personas.",
-          "Yo tomo un té y mi mujer toma un café.",
-          "¿Qué tarta tienen?",
-          "No, hoy no quiero tarta.",
-          "Aquí dentro se está bien.",
-          "¿Hasta cuándo abren hoy?"
+          "Un café con leche, por favor.",
+          "¿Tiene leche sin lactosa?",
+          "Hoy es mi primer día de vacaciones.",
+          "Quiero también un tostada con tomate.",
+          "¿A qué hora cierran",
+          "Con la leche muy caliente, el café."
         ],
         [
-          "¡Hola! Hoy he tenido un examen difícil.",
-          "Un café grande, por favor.",
-          "¿Es muy dulce la tarta?",
-          "Entonces un trozo, por favor.",
-          "Quiero sentarme al sol.",
-          "¿Cuánto es todo junto?"
+          "Nada, gracias. Solo quiero preguntar una cosa.",
+          "¿Hay un baño aquí?",
+          "Mi hija tiene cuatro años y necesita ir ahora.",
+          "Bueno, y un zumo de naranja para ella.",
+          "¿Sabe si hay un parque para niños cerca?",
+          "Somos muy cansadas hoy."
         ],
         [
-          "Buenas tardes. ¿Puedo trabajar aquí?",
-          "¿Funciona bien el wifi?",
-          "Entonces bebo un té.",
-          "¿Dónde está el baño, por favor?",
-          "Mi compañero viene ahora también.",
-          "Gracias, eso era todo."
+          "Una cerveza. No, mejor un agua con gas.",
+          "Tengo que conducir, vivo a 40 kilometros.",
+          "¿Qué hay para comer?",
+          "Algo sin huevo, soy alérgico.",
+          "¿Y la tortilla? Ah, no, lleva huevo.",
+          "La cuenta, por favor."
         ]
       ]
     },
@@ -329,28 +329,28 @@
       },
       "talks": [
         [
-          "Hola, creo que estoy mal aquí.",
-          "Quiero ir a la estación.",
-          "¿Se puede ir a pie?",
-          "Bien, voy a pie.",
-          "¿Y en el semáforo a la izquierda?",
-          "Muchas gracias, ¡buen día!"
+          "Sí, busco la estación de autobuses.",
+          "¿Está lejos",
+          "Mi autobus sale a las cuatro y media.",
+          "Llevo una maleta muy grande.",
+          "¿Se puede comprar el billete en el autobús?",
+          "Muchas gracias, señora. ¡Adiós!"
         ],
         [
-          "Perdone, ¿tiene un momento?",
-          "¿Hay un autobús a la estación?",
-          "Tomo el autobús, me duelen los pies.",
-          "¿Dónde está la parada?",
-          "¿Cuánto cuesta el billete?",
-          "No vivo aquí desde hace mucho."
+          "Perdone, ¿conoce un restaurante bueno y barato?",
+          "Para seis personas, es el cumpleaños de mi padre.",
+          "Mi padre no le gusta el pescado.",
+          "¿Y abren el domingo?",
+          "Vivo aquí solo desde agosto.",
+          "Carne, sí. Mi padre come mucha carne."
         ],
         [
-          "Hola, mi tren sale en veinte minutos.",
-          "¿Llego a tiempo a pie?",
-          "Estoy un poco nervioso.",
-          "¿Qué camino es el correcto?",
-          "¿Tengo que pasar el puente?",
-          "Vale, ¡entonces rápido!"
+          "No, gracias, solo miro el mapa.",
+          "Bueno, sí. ¿Dónde estamos?",
+          "Quiero ver el mar.",
+          "Más despacio, por favor.",
+          "¿Cuánto minutos son a pie?",
+          "Hace mucho calor. Voy al mar mañana, gracias."
         ]
       ]
     },
@@ -498,28 +498,28 @@
       },
       "talks": [
         [
-          "Hola, Pablo, ¿cómo estás?",
-          "El fin de semana estoy en casa.",
-          "Sí, el sábado puedo.",
-          "¿Qué película ponen?",
-          "¿Nos vemos en el cine?",
-          "Yo llevo chocolate."
+          "¡Sí, qué bien! ¿Qué película?",
+          "Me gusta las películas de risa.",
+          "El sábado trabajo hasta las ocho.",
+          "¿Sabes si las palomitas son caras?",
+          "Después podemos cenar algo.",
+          "Yo pago las palomitas, ¿vale?"
         ],
         [
-          "¡Hola! Buena idea, hace mucho que no voy al cine.",
-          "¿A qué hora?",
-          "Es un poco tarde para mí.",
-          "Vale, voy de todos modos.",
-          "¿Me compras una entrada?",
-          "¡Gracias, eres un buen amigo!"
+          "Uf, al cine no.",
+          "Estoy resfriado y toso mucho.",
+          "¿Y si vienes a mi casa?",
+          "Tengo una sofá nueva.",
+          "Puedo hacer pasta para dos.",
+          "Trae limones, son buenos para la tos."
         ],
         [
-          "¡Hola! El sábado tengo visita.",
-          "Mi madre viene de Italia.",
-          "¿Puede venir con nosotros?",
-          "No entiende mucho español.",
-          "¿Cómo se llama la película?",
-          "Bien, vamos los dos."
+          "No sé, este fin de semana viene mi hermana.",
+          "Llega el viernes a las seis.",
+          "¿Puede venir con nosotros",
+          "No habla mucho español, solo un poco de frances.",
+          "¿Conoces un museo interesante?",
+          "Hablo con mi hermana y te llamo. ¡Hasta luego!"
         ]
       ]
     },
@@ -692,28 +692,28 @@
       },
       "talks": [
         [
-          "Buenas noches. ¿Queda alguna habitación libre?",
-          "Para dos personas, por favor.",
-          "¿Cuánto cuesta?",
-          "De acuerdo.",
-          "También queremos desayunar.",
-          "Silva es el nombre."
+          "Buenas noches, tengo una reserva.",
+          "Para tres noches, una habitación doble.",
+          "Mi mujer viene mañana con la avión.",
+          "¿Hay piscina",
+          "¿Conoce una playa tranquila?",
+          "Necesito dos llaves, una es para mi mujer."
         ],
         [
-          "Hola, estoy muy cansada.",
-          "Una habitación individual para una noche.",
-          "¿Es tranquila la habitación?",
-          "¿Cuánto cuesta el desayuno?",
-          "Es demasiado para mí, gracias.",
-          "Me llamo Anna Novak."
+          "¿Tienen una habitación libre?",
+          "Solo para dormir, salgo a las siete.",
+          "He perdido el último tren.",
+          "No tengo maleta, solo este mochila.",
+          "¿Me puede dar un cepillo de dientes?",
+          "Me levanto a las seis, el tren no espera. ¡Buenas noches!"
         ],
         [
-          "Buenas noches, mi vuelo llegó tarde.",
-          "¿Tienen una habitación doble?",
-          "Mi hijo también está conmigo.",
-          "¿Desde qué hora hay desayuno?",
-          "Bien, con desayuno.",
-          "¿Dónde puedo aparcar?"
+          "No puedo abrir mi habitación.",
+          "Es la 305.",
+          "La tarjeta no funciona, está mojada.",
+          "Fui en la piscina con la tarjeta.",
+          "Qué tonto soy.",
+          "Estoy en pijama. ¡Rápido, por favor!"
         ]
       ]
     },
@@ -838,28 +838,28 @@
       },
       "talks": [
         [
-          "¡Hola! Sí, gracias, qué amable.",
-          "Me llamo Mei, ¿y tú?",
-          "Soy de China.",
-          "¿Cuánto tiempo llevas aquí?",
-          "Trabajo en una panadería.",
-          "¿Tienes una mascota?"
+          "Gracias. ¿Cómo estás?",
+          "Estoy nervioso por el examen.",
+          "Estudié solo una hora.",
+          "¿Qué significa la palabra 'aunque'",
+          "Trabajo en una cocina y siempre llego tarde a casa.",
+          "Ya viene la profesora. ¡Suerte en la examen!"
         ],
         [
-          "Hola, hoy estoy muy nerviosa.",
-          "¿Cómo se llama nuestra profesora?",
-          "¿Cuándo es la próxima clase?",
-          "¿En qué trabajas?",
-          "Todavía busco piso.",
-          "¡Sí, tomamos algo!"
+          "¡Hola! Qué frío hace en esta clase.",
+          "¿Tienes un bolígrafo para mí?",
+          "Mi mochila está en la tren.",
+          "¿Sabes dónde está la oficina de objetos perdidos?",
+          "En la mochila tengo el libro y 20 euros.",
+          "El bolígrafo lo necesito solo hoy."
         ],
         [
-          "¡Hola! ¿Tienes un bolígrafo para mí?",
-          "Hoy lo he olvidado todo.",
-          "¿Haces deporte?",
-          "Me gusta nadar.",
-          "¿Echas de menos Portugal?",
-          "Después del curso no tengo tiempo."
+          "Hoy no, me siento con mi amigo.",
+          "Bueno, no está. Me siento aquí.",
+          "¿La profesora está enferma",
+          "¿Hablas con tu familia todos los dias?",
+          "Yo llamo a mi madre a las nueve.",
+          "Mira, mi amigo está en la puerta. ¡Hasta mañana!"
         ]
       ]
     },
@@ -1053,28 +1053,28 @@
       },
       "talks": [
         [
-          "¡Buenos días! Quiero comprar tomates.",
-          "Un kilo, por favor.",
-          "¿De dónde son las manzanas?",
-          "También tomo dos kilos de manzanas.",
-          "Una bolsa, por favor.",
-          "¿Cuánto es todo?"
+          "Tomates.",
+          "Medio kilo, para una ensalada.",
+          "También quiero dos aguacate.",
+          "Los aguacates para hoy, no para mañana.",
+          "Voy a comer con mis vecinos.",
+          "Nada más, gracias. ¡Buen día!"
         ],
         [
-          "¡Hola! ¿Qué queso es ese?",
-          "¿Puedo probar un poco?",
-          "Es demasiado fuerte para mí.",
-          "Entonces mejor tomates, un kilo.",
-          "No, nada más.",
-          "¡Hasta la semana que viene!"
+          "¿Cuánto cuestan las naranjas?",
+          "Hago zumo cada mañana para mis hijos.",
+          "Tres kilos. No, es mucho, dos.",
+          "¿De donde son las naranjas",
+          "¿Hay un cajero aquí cerca?",
+          "Solo tengo cinco euros en la mano."
         ],
         [
-          "¡Buenos días, hoy hace frío!",
-          "¿Tiene patatas también?",
-          "Hoy hago sopa.",
-          "¿Cuánto cuestan las manzanas?",
-          "Es barato, un kilo por favor.",
-          "¿Puedo pagar con un billete de cincuenta?"
+          "Hola, hoy no sé qué cocinar.",
+          "Somos cinco y uno no come carne.",
+          "¿Qué verdura es bueno para el horno?",
+          "¿Y esto verde qué es?",
+          "Calabacín no, a mis hijos no les gusta.",
+          "Mejor hago arroz para los cinco."
         ]
       ]
     }

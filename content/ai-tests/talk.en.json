@@ -2,7 +2,7 @@
   "feature": "talk",
   "target": "en",
   "seen": false,
-  "source": "Cards and learner lines written by hand. The lines are new: every line that a prompt or a guard was changed after was replaced.",
+  "source": "Cards written by hand. The learner lines are by an author who saw only the roles and the opening lines, after the code and the cards were frozen.",
   "items": [
     {
       "id": "en-cafe",
@@ -188,28 +188,28 @@
       },
       "talks": [
         [
-          "Good afternoon, we are three people.",
-          "I take a tea and my wife takes a coffee.",
-          "What cake do you have?",
-          "No, no cake today.",
-          "It is nice and warm inside.",
-          "Until when are you open today?"
+          "A black coffee, please.",
+          "Do you have something small for eat?",
+          "I didn't have breakfast today.",
+          "No meat for me, I'm vegetarian.",
+          "What time do you close",
+          "I will sit here with my coffee and read a little."
         ],
         [
-          "Hello! I had a difficult exam today.",
-          "A big coffee, please.",
-          "Is the lemon cake sweet?",
-          "Then one piece, please.",
-          "I want to sit in the sun.",
-          "How much is everything together?"
+          "Nothing to drink, thank you.",
+          "I only want a piece of cake.",
+          "Two pieces, one is for my wife.",
+          "She is wait in the car.",
+          "Is there a cash machine near here?",
+          "Can I get the cake in a box?"
         ],
         [
-          "Good afternoon. Can I work here?",
-          "Does the wifi work well?",
-          "Then I drink a tea.",
-          "Where is the toilet, please?",
-          "My colleague is coming soon too.",
-          "Thanks, that was all."
+          "Tea.",
+          "My doctor say no coffee for one month.",
+          "So a tea without caffeine, please.",
+          "It's cold outside, my hands are like ice.",
+          "Who sings this song? I like it.",
+          "That's all. Can I pay now?"
         ]
       ]
     },
@@ -341,28 +341,28 @@
       },
       "talks": [
         [
-          "Hello, I think I am wrong here.",
-          "I want to go to the museum.",
-          "Can I walk there?",
-          "Good, I walk.",
-          "And at the church to the right?",
-          "Thank you very much, have a nice day!"
+          "Yes please, where is the museum?",
+          "I walk since one hour.",
+          "Do I need a ticket or is it free",
+          "My phone is dead, so I have no map.",
+          "Sorry, left or right?",
+          "Thank you, have a nice day!"
         ],
         [
-          "Excuse me, do you have a minute?",
-          "Is there a bus to the museum?",
-          "I take the bus, my feet hurt.",
-          "Where is the bus stop?",
-          "How expensive is the ticket?",
-          "I don't live here for long."
+          "I think I'm lost.",
+          "My hotel is next to a big church.",
+          "It has a green door and a small garden.",
+          "I arrived yesterday with the train.",
+          "Is there maybe a second church here?",
+          "I want to be at the hotel before eight, my sister is calling."
         ],
         [
-          "Hello, the museum closes in one hour.",
-          "Can I make it on foot?",
-          "I am a bit nervous.",
-          "Which way is right?",
-          "Do I have to go over the bridge?",
-          "Okay, then I go quickly!"
+          "Oh, sorry, I thought you were my neighbour!",
+          "But one question. Is there a bakery here?",
+          "I need bread for six people.",
+          "We have guests this evening and I forgot it.",
+          "Is the bakery open in Sunday too?",
+          "Never mind the bread, I can make rice. Bye!"
         ]
       ]
     },
@@ -514,28 +514,28 @@
       },
       "talks": [
         [
-          "Hello Emma, how are you?",
-          "At the weekend I am at home.",
-          "Yes, on Saturday I can.",
-          "What music do they play?",
-          "Do we meet at the park?",
-          "I bring chocolate with me."
+          "Yes! What about a walk by the lake?",
+          "I can bring sandwiches.",
+          "Saturday at eleven?",
+          "I was sitting in the office all the week.",
+          "Do you know if dogs can go there",
+          "My sandwiches are with cheese, is that okay?"
         ],
         [
-          "Hi! Good idea, I was not at a concert for a long time.",
-          "At what time?",
-          "That is a bit late for me.",
-          "Okay, I come anyway.",
-          "Can you bring something to drink?",
-          "Thanks, you are a good friend!"
+          "Sorry, I can't this weekend.",
+          "I'm moving to a new flat on Sunday.",
+          "It's on the fourth floor and there is no lift!",
+          "Do you know someone who have a van?",
+          "After the move I'm free again.",
+          "Let's talk next week. Bye!"
         ],
         [
-          "Hello! On Saturday I have visitors.",
-          "My mother comes from Italy.",
-          "Can she come with us?",
-          "She doesn't understand much English.",
-          "Where is the concert?",
-          "Good, we both come."
+          "Maybe.",
+          "Something quiet, please. No party.",
+          "We could cook or watch a old film.",
+          "Not before three, I sleep long on Sundays.",
+          "Can my cousin come too?",
+          "Hm, no. Just you and me, my cousin talks too much."
         ]
       ]
     },
@@ -709,28 +709,28 @@
       },
       "talks": [
         [
-          "Good evening. Is there still a free room?",
-          "For two people, please.",
-          "How expensive is that?",
-          "Agreed.",
-          "We also want to have breakfast.",
-          "Silva is the name."
+          "Hello, I need a room.",
+          "One person, two nights. No, three nights.",
+          "My flight was cancelled, so I'm still here.",
+          "Is the breakfast in the price inside?",
+          "Do you know a laundry near the hotel?",
+          "After three nights I have no clean shirts."
         ],
         [
-          "Hello, I am very tired.",
-          "A single room for one night.",
-          "Is the room quiet?",
-          "How much is the breakfast?",
-          "That is too much for me, thanks.",
-          "I am called Anna Novak."
+          "I booked a room last week.",
+          "Here is my passport.",
+          "Can I have a room on a high floor",
+          "I would like see the city from the window.",
+          "Tomorrow I must leave at six in the morning.",
+          "Good night, I'm going to bed now."
         ],
         [
-          "Good evening, my flight was late.",
-          "Do you have a double room?",
-          "My son is with me too.",
-          "From when is there breakfast?",
-          "Good, with breakfast.",
-          "Where can I park?"
+          "Hi, I don't need a room.",
+          "I'm meeting a friend here at half past nine.",
+          "He is always late, I know him.",
+          "Can I wait on the sofa?",
+          "Is possible to get a glass of water?",
+          "If my friend comes, I'm outside. I need some fresh air."
         ]
       ]
     },
@@ -856,28 +856,28 @@
       },
       "talks": [
         [
-          "Hello! Yes, thanks, that is nice.",
-          "My name is Mei, and you?",
-          "I come from China.",
-          "How long are you here already?",
-          "I work in a bakery.",
-          "Do you have a pet?"
+          "Thanks! I'm new here.",
+          "I came to this country in March.",
+          "Is the teacher nice?",
+          "I'm nervous, my english is not good.",
+          "How many people are in the group",
+          "My last course had twenty people, that was too much."
         ],
         [
-          "Hi, I am very nervous today.",
-          "What is the name of our teacher?",
-          "When is the next lesson?",
-          "What is your job?",
-          "I am still looking for a flat.",
-          "Yes, let's drink something!"
+          "Hello! One moment, I must switch off my phone.",
+          "Did we have homework?",
+          "I didn't understood page 30.",
+          "Yesterday I worked until ten at night.",
+          "Can we look at page 30 together?",
+          "And do you know what 'although' means?"
         ],
         [
-          "Hello! Do you have a pen for me?",
-          "I forgot everything today.",
-          "Do you do sport?",
-          "I like swimming.",
-          "Do you miss Portugal?",
-          "I have no time after the course."
+          "No thanks, I need a place near the door.",
+          "My wife is having a baby soon, maybe today!",
+          "So my phone stays on the table.",
+          "Can you explain me the homework later?",
+          "We don't have a name for the baby. Do you like old names?",
+          "My phone! I have to go, bye!"
         ]
       ]
     },
@@ -1075,28 +1075,28 @@
       },
       "talks": [
         [
-          "Good morning! I want to buy tomatoes.",
-          "One kilo, please.",
-          "Where do the apples come from?",
-          "I take two kilos of apples too.",
-          "A bag, please.",
-          "How much is that together?"
+          "Bananas, please.",
+          "Five. Not too green.",
+          "They are for my childrens.",
+          "Do you know a good recipe with bananas?",
+          "My oven is broken, so no cake.",
+          "Only the bananas, thanks. Bye!"
         ],
         [
-          "Hello! What kind of cheese is that?",
-          "May I try a little?",
-          "It is too strong for me.",
-          "Then rather tomatoes, one kilo.",
-          "No, nothing else.",
-          "See you next week!"
+          "Do you have fresh fish?",
+          "I want to make fish soup on Friday.",
+          "How much costs one kilo",
+          "I have never cooked fish before.",
+          "What else goes in the soup?",
+          "I have carrots at home. Half a kilo of onions, please."
         ],
         [
-          "Good morning, it is cold today!",
-          "Do you have potatoes too?",
-          "I make soup today.",
-          "How much do the apples cost?",
-          "That is cheap, one kilo please.",
-          "Can I pay with a fifty?"
+          "Hello, do you have goat cheese?",
+          "My husband don't like it, but I love it.",
+          "Can I try a little?",
+          "I'll take 200 grams. No, wait, 300.",
+          "Is the market also open at Christmas?",
+          "And something for my husband. Is there sausage?"
         ]
       ]
     }
