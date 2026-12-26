@@ -9,7 +9,7 @@ import type { Packs } from '#app/lib/packs/manifest';
 import { useStorageFacts, type ReadStorage } from './device-facts';
 import { PackRows } from './pack-rows';
 import { sizeText, type ReaderLanguages } from './packs-model';
-import { languageProfile, personProfile } from './profile-model';
+import { readerProfile } from './profile-model';
 import { SettingsRow, SettingsSection } from './row';
 import { useProfileRows } from './use-profile-rows';
 
@@ -52,8 +52,8 @@ function useReaderLanguages(): ReaderLanguages | null {
   const rows = useProfileRows();
   if (rows === null) return null;
   const uiLanguage = isLanguageCode(i18n.resolvedLanguage) ? i18n.resolvedLanguage : DEFAULT_LANGUAGE;
-  const learning = personProfile(rows.profiles, uiLanguage).activeLang;
-  return { learning, own: learning === null ? uiLanguage : languageProfile({ ...rows, lang: learning, uiLanguage }).glossLang };
+  const { lang, profile } = readerProfile({ ...rows, uiLanguage });
+  return { learning: lang, own: profile?.glossLang ?? uiLanguage };
 }
 
 export function DeviceSection({ packs, readStorage }: { packs: Packs | null; readStorage: ReadStorage }) {

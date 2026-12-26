@@ -7,7 +7,7 @@ import { TextButton } from '#app/components/page/text-button';
 import { useAttempt } from '#app/components/page/use-attempt';
 import { Button } from '#app/components/ui/button';
 import { usePageServices } from '#app/lib/page/services';
-import { stripOf, type Strip } from '#app/lib/page/strip';
+import { readStripFacts, stripOf, type Strip } from '#app/lib/page/strip';
 import { reportError } from '#app/lib/report-error';
 import { useLive, useStore } from '#app/lib/store/use-live';
 import { learningDay } from '#app/lib/tutor/types';
@@ -18,17 +18,7 @@ function useStrip(): Strip | null {
   const { planToday } = usePageServices();
   const [strip, setStrip] = useState<Strip | null>(null);
   const known = useLive(
-    useCallback(async () => {
-      const day = learningDay(Date.now());
-      const [items, due, off, hiddenDay, finishedDay] = await Promise.all([
-        store.rows.items.list(),
-        store.cards.countDue(day),
-        store.kv.get('stripOff'),
-        store.kv.get('stripHiddenDay'),
-        store.kv.get('lastFinishedDay'),
-      ]);
-      return { items, due, isOff: off ?? false, hiddenDay: hiddenDay ?? null, finishedDay: finishedDay ?? null };
-    }, [store]),
+    useCallback(() => readStripFacts(store, learningDay(Date.now())), [store]),
     null,
   );
 
