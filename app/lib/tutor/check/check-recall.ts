@@ -76,11 +76,12 @@ function matchEntry({ typed, entry, options }: { typed: string; entry: string; o
 const withArticle = ({ article, lemma }: Pick<RecallKey, 'article' | 'lemma'>): string => (article === null ? lemma : `${article} ${lemma}`);
 
 /** Typed recall of one word. A noun of a gender language is learned with its article. */
-export const checkRecall: CheckRecall = (key, typed, { lang, knownForms, nudged }) => {
+export const checkRecall: CheckRecall = (key, typed, { lang, knownForms, nudged, isBaseForm }) => {
   if (normalise(typed, lang) === '') return { kind: 'nudge', reason: 'empty' };
   const closest = withArticle(key);
   const options: CompareOptions = { lang, knownForms, strict: false, allowTypo: true };
-  const matchOf = (entry: string): EntryMatch | null => matchEntry({ typed, entry, options });
+  // What is recalled is a dictionary form, so it has no ending.
+  const matchOf = (entry: string): EntryMatch | null => matchEntry({ typed, entry, options: { ...options, base: entry, isBaseForm } });
   // A synonym or a near word counts with a missing accent or dot, never by a typo: that would guess the word.
   const asWritten = (entry: string): EntryMatch | null => {
     const found = matchOf(entry);

@@ -5,6 +5,7 @@
 import { lowerCaseFor } from '#app/lib/dictionary/locale-fold';
 import type { Lang, Marked } from '#app/lib/lang';
 import { baseLetters, normalise, unmarked } from '#app/lib/tutor/check/normalise';
+import { stemLength } from '#app/lib/tutor/check/stem';
 
 /** `right` is empty for a letter too many, `given` for a missing one. Two swapped letters are one pair. */
 export interface LetterPair {
@@ -27,6 +28,8 @@ export interface LetterSlipInput {
   isBaseForm: (word: string) => boolean;
   /** Normalised. A slip that makes another word is another word. */
   knownForms: ReadonlySet<string>;
+  /** True when the check has passed the answer. Then it is spelling wherever the letter stands. */
+  isForgiven?: boolean;
 }
 
 interface Edit extends LetterPair {
@@ -35,8 +38,6 @@ interface Edit extends LetterPair {
 }
 
 const MAX_EDITS = 3;
-/** An answer take a known dictionary form: the grammar is in the last letters, as in the check of a typo. */
-const ENDING_LENGTH = 2;
 const MIN_SHARED = 2;
 const NO_LETTERS = /^\P{L}+|\P{L}+$/gu;
 
@@ -73,11 +74,6 @@ function editsBetween(
   return ways.toSorted((a, b) => others(a, lang) - others(b, lang) || a.length - b.length)[0] ?? null;
 }
 
-const sharedLength = (a: readonly string[], b: readonly string[]): number => {
-  const end = a.findIndex((letter, index) => letter !== b[index]);
-  return end === -1 ? a.length : end;
-};
-
 /** The one word that is different. An accent alone makes no word different, as in every answer. */
 function differentWord({ typed, right, lang }: LetterSlipInput) {
   const words = right.split(' ');
@@ -88,14 +84,6 @@ function differentWord({ typed, right, lang }: LetterSlipInput) {
     bare(word) === bare(given[index] ?? '') ? [] : [{ index, word, given: given[index] ?? '' }],
   );
   return first === undefined || second !== undefined ? null : { ...first, words };
-}
-
-/** How many letters of the word are no ending. */
-function stemLength(word: string, { base, isBaseForm, lang }: LetterSlipInput): number {
-  const letters = Array.from(lowerCaseFor(word, lang));
-  const shared = base === null ? 0 : sharedLength(Array.from(lowerCaseFor(base, lang)), letters);
-  if (shared >= MIN_SHARED) return shared;
-  return isBaseForm(word) || isBaseForm(lowerCaseFor(word, lang)) ? letters.length : letters.length - ENDING_LENGTH;
 }
 
 /** null when it is more than a slip in the spelling: another word, another ending, or more than one word. */
@@ -116,11 +104,11 @@ export function letterSlip(input: LetterSlipInput): LetterSlip | null {
   if (otherLetters > 1 || (otherLetters === 1 && right.length <= MIN_SHARED)) return null;
   if (otherLetters === 1 && knownForms.has(normalise(different.given, lang))) return null;
 
-  const stem = stemLength(word, input);
+  const stem = stemLength({ word, base: input.base, isBaseForm: input.isBaseForm, lang });
   const isInStem = ({ at, given: extra, right: wanted }: Edit): boolean =>
     // "kitapplar": the letter too many is the last one of the stem, written twice.
     at + Array.from(wanted).length <= stem && (at < stem || extra === right[at - 1]);
-  if (!edits.filter((edit) => !isAccent(edit, lang)).every(isInStem)) return null;
+  if (input.isForgiven !== true && !edits.filter((edit) => !isAccent(edit, lang)).every(isInStem)) return null;
 
   const inked = new Set(edits.flatMap((edit) => Array.from(edit.right, (_, index) => edit.at + index)));
   const marked = Array.from(word, (letter, index) => (inked.has(index) ? `|${letter}|` : letter)).join('');

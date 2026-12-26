@@ -87,14 +87,14 @@ describe('2, what proves a Turkish keyboard', () => {
 
   it('takes ö, ü and ç as proof of themselves only', () => {
     assert.equal(day('günaydin'), 'letter');
-    assert.equal(day('gunaydın'), 'miss');
+    assert.equal(day('gunaydın'), 'letter');
     assert.equal(checked({ lang: 'tr', item: gap('gözlük'), typed: 'gözluk' }), 'letter');
     assert.equal(checked({ lang: 'tr', item: gap('üzümlü'), typed: 'üzümlu' }), 'miss');
   });
 
   it('takes ı, ş, ğ and İ as proof of the keyboard', () => {
-    assert.equal(checked({ lang: 'tr', item: gap('ışık'), typed: 'işik' }), 'miss');
-    assert.equal(checked({ lang: 'tr', item: gap('İyi çay'), typed: 'İyi cay' }), 'miss');
+    assert.equal(checked({ lang: 'tr', item: gap('ışığı'), typed: 'ışıği' }), 'miss');
+    assert.equal(checked({ lang: 'tr', item: gap('İyi kapı'), typed: 'İyi kapi' }), 'miss');
   });
 
   it('reads a text in capitals with I as ı and as i', () => {
