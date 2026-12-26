@@ -18,6 +18,15 @@ const SAME_AS_FUNCTION_WORD: ReadonlySet<string> = new Set([
   'who', 'what', 'where', 'when', 'why', 'how', 'which', 'not', 'be', 'be.state', 'have', 'do', 'can', 'must', 'want', 'like',
 ]);
 
+/**
+ * Greetings and polite answers made of everyday words: "a good day", "gracias por nada", "bu iyi bir şey
+ * değil" say something else. Such a form is the greeting only when it is a whole part of the sentence, set
+ * off by punctuation.
+ */
+const FORMULAS: ReadonlySet<string> = new Set([
+  'good-morning', 'good-day', 'good-afternoon', 'good-evening', 'have-a-nice-day', 'have-a-nice-evening', 'you-are-welcome',
+]);
+
 /** One written form in a sentence, with every concept it can stand for. */
 export interface Mention {
   ids: string[];
@@ -63,20 +72,25 @@ export function mentionFinder(concepts: readonly Concept[], lang: Lang, function
   }
   const alsoFunction = new Set(functionWords.map((word) => normalise(word, lang)));
   const longest = Math.max(1, ...[...byForm.keys()].map((form) => form.split(' ').length));
-  return (text) => {
+  const read = (text: string): string => {
     const normalised = normalise(text, lang);
-    const words = (lang === 'en' ? spellOutS(normalised) : normalised).split(' ');
+    return lang === 'en' ? spellOutS(normalised) : normalised;
+  };
+  return (text) => {
+    const words = read(text).split(' ');
+    const parts = new Set(text.split(/[.,!?;:…"„“”«»¿¡–—()]+/u).map((part) => read(part.trim())));
+    const idsOf = (form: string): string[] => [...(byForm.get(form) ?? [])].filter((id) => parts.has(form) || !FORMULAS.has(id));
     const spans: Span[] = [];
     for (let start = 0; start < words.length; start += 1) {
       for (let end = start + 1; end <= Math.min(words.length, start + longest); end += 1) {
         const form = words.slice(start, end).join(' ');
-        if (byForm.has(form)) spans.push({ start, end, form });
+        if (idsOf(form).length > 0) spans.push({ start, end, form });
       }
     }
     return spans
       .filter((span) => !spans.some((other) => isInside(span, other)))
       .map(({ form }) => {
-        const ids = [...(byForm.get(form) ?? [])];
+        const ids = idsOf(form);
         const isOtherWord = alsoFunction.has(form) && !ids.every((id) => SAME_AS_FUNCTION_WORD.has(id));
         return { ids, isAmbiguous: ids.length > 1 || isOtherWord };
       });

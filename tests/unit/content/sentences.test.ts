@@ -58,6 +58,15 @@ describe('the sentence bank', () => {
     assert.deepEqual(await buildBank({ ...INPUT, exports: two, maxBytes: 1 }), []);
   });
 
+  it('leaves out a row that is excluded by its id', async () => {
+    const renamed: Exports = {
+      ...EXPORTS,
+      sentences: (lang) => lines((SENTENCES.get(lang) ?? []).map((line) => line.replace(/^1\t/u, '5783637\t'))),
+      links: (from, to) => lines(from === 'de' && to === 'en' ? ['5783637\t11'] : []),
+    };
+    assert.deepEqual(await buildBank({ ...INPUT, exports: renamed }), []);
+  });
+
   it('leaves out what a teacher would not show a beginner, as whole words only', () => {
     for (const [text, lang] of [['I am drunk.', 'en'], ['Ich danke ab.', 'de'], ['Tú eres feo.', 'es'], ['Bilgisayarı yok et.', 'tr'], ['Bir sigara içti.', 'tr']] as const) {
       assert.notEqual(topicProblem(text, lang), null, text);
