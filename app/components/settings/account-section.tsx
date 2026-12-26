@@ -1,12 +1,12 @@
 import { useTranslation } from 'react-i18next';
 
+import { SignOutButton } from '#app/components/account/sign-out';
 import { Link } from '#app/components/link';
 import { Button } from '#app/components/ui/button';
+import { useEffectiveUserId, useReaderState, type ReaderState } from '#app/hooks/use-effective-user-id';
 import { useMe } from '#app/hooks/use-me';
-import { useSignedInHint } from '#app/hooks/use-signed-in-hint';
 import type { SignUpMode } from '#app/lib/shell/contract';
 import { SettingsSection } from './row';
-import { SignOutButton } from './sign-out-button';
 
 /**
  * The way in for a reader without an account. "Create an account" stands here only when the server says that anybody
@@ -32,26 +32,34 @@ export function AccountDoor({ signUp }: { signUp: SignUpMode | null }) {
   );
 }
 
-/** The hint only decides what is shown: the server checks every request itself. */
+const BODY = { 'signed-in': 'signedInBody', 'signed-out': 'signedOutBody', guest: 'accountBody' } as const satisfies Record<ReaderState, string>;
+
+/** Who is signed in, and what that means for the words. */
+export function AccountState({ reader }: { reader: ReaderState }) {
+  const { t } = useTranslation('settings');
+  return <p className="mt-2 text-sm">{t(BODY[reader])}</p>;
+}
+
+/** What it says only decides what is shown: the server checks every request itself. */
 export function AccountSection() {
   const { t } = useTranslation('settings');
-  const hint = useSignedInHint();
+  const userId = useEffectiveUserId();
+  const reader = useReaderState();
   const { signUp } = useMe();
 
   return (
     <SettingsSection id="account" title={t('account')}>
-      <p className="mt-2 text-sm">{hint === null ? t('accountBody') : t('signedInBody')}</p>
-      {hint === null ? (
+      <AccountState reader={reader} />
+      {userId === null ? (
         <AccountDoor signUp={signUp} />
       ) : (
         <div className="mt-4 flex flex-wrap gap-2">
           <Button asChild variant="outline" className="min-h-11">
             <Link to="/account">{t('manageAccount')}</Link>
           </Button>
-          <SignOutButton />
+          <SignOutButton userId={userId} variant="ghost" className="min-h-11" />
         </div>
       )}
-      {hint !== null && <p className="mt-2 text-sm text-muted-foreground">{t('common:account.signOutBody')}</p>}
     </SettingsSection>
   );
 }

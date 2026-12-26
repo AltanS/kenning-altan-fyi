@@ -208,6 +208,14 @@ describe('an import', () => {
     assert.deepEqual(await restore({ text, target: device }), { ...NOTHING, added: { ...NONE, words: 1 }, here: { ...all, words: 2 } });
   });
 
+  it('counts a page and its word in practice as one word', async () => {
+    const other = newDevice();
+    await other.store.rows.history.put({ ...entry('h1', NOW), query: 'Haus' });
+    await other.store.rows.items.put({ ...learnerItem('li1', 'tr'), entryId: 'h1' });
+    const text = JSON.stringify(await backupOf(other));
+    assert.deepEqual((await restore({ text, target: device })).added, { ...NONE, words: 1 });
+  });
+
   it('does not count a lookup that the history does not keep, and says how many there were', async () => {
     const file = await editableFile(device);
     file.data.history.push(entry('new', NOW), entry('old', NOW - (HISTORY_MAX_AGE_DAYS + 1) * DAY_MS));

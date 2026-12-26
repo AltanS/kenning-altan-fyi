@@ -103,6 +103,32 @@ export async function closedDatabases(open: string): Promise<string[]> {
   return found;
 }
 
+/**
+ * Whether the next account takes over what a guest wrote here, unasked (app/lib/sync/client/open-account.ts).
+ * With words of another account in this browser nobody can say so before the sign-in.
+ */
+export async function hasGuestWords(open: string): Promise<boolean> {
+  if (!(await databaseExists(open))) return false;
+  const areHere = await inside(open, async (db) => {
+    if ((await readOwner(db)) !== null || (await isLeftOver(db))) return false;
+    return !(await readRemains(db)).isEmpty;
+  });
+  return areHere && (await closedDatabases(open)).length === 0;
+}
+
+/**
+ * The database for a page that is nobody's, while the first one belongs to an account. Whoever signs in next
+ * is asked about what is written there.
+ */
+export async function makeNobodysDatabase(): Promise<string> {
+  await inside(LEFT_OVER_DATABASE, (db) =>
+    db.transaction('rw', db.kv, async () => {
+      if (!(await isLeftOver(db))) await db.kv.put({ key: 'leftOver', value: { leftBy: [] } });
+    }),
+  );
+  return LEFT_OVER_DATABASE;
+}
+
 export function letGoOf(name: string): Promise<void> {
   return inside(name, letGo);
 }

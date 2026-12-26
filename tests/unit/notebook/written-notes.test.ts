@@ -23,6 +23,9 @@ async function write(fields: Partial<NoteRow>): Promise<void> {
 const shown = async (): Promise<Pick<WrittenNote, 'text' | 'word' | 'place'>[]> =>
   (await writtenNotes(store)).map(({ text, word, place }) => ({ text, word, place }));
 
+/** The rows get new stamps with each write. */
+const withoutRows = (notes: readonly WrittenNote[]) => notes.map(({ rows: _rows, ...note }) => note);
+
 describe('the notes of the reader', () => {
   it('stand there with their lookup and the way back to it', async () => {
     const lookup = { ...entry('h1', NOW), query: 'Wie geht’s?' };
@@ -35,8 +38,9 @@ describe('the notes of the reader', () => {
     await store.rows.history.put(entry('h1', NOW));
     await write({ entryId: 'h1' });
     await store.rows.history.remove('h1');
+    const [row] = await store.rows.notes.list();
     assert.deepEqual(await writtenNotes(store), [
-      { id: 'n1', text: 'Mine', at: NOW, word: null, isKept: false, place: null, rows: { notes: ['n1'], listItems: [] } },
+      { id: 'n1', text: 'Mine', at: NOW, word: null, isKept: false, place: null, rows: { notes: [row], listItems: [] } },
     ]);
   });
 
@@ -70,7 +74,38 @@ describe('the notes of the reader', () => {
     const undo = await deleteNote({ store, note: before[0]! });
     assert.deepEqual(await writtenNotes(store), []);
     await undo();
-    assert.deepEqual(await writtenNotes(store), before);
+    assert.deepEqual(withoutRows(await writtenNotes(store)), withoutRows(before));
+  });
+
+  it('can be taken back after two taps on the button, by either of the two notices', async () => {
+    await write({});
+    const [note] = await writtenNotes(store);
+    const undos = [await deleteNote({ store, note: note! }), await deleteNote({ store, note: note! })];
+    for (const undo of undos.toReversed()) {
+      await undo();
+      assert.deepEqual((await shown()).map(({ text }) => text), ['Mine']);
+    }
+  });
+
+  it('can be taken back on a list too when the text was gone already, but a word that left the list stays away', async () => {
+    await store.rows.listItems.put(listItem('i1', { note: 'with a garden' }));
+    await store.rows.listItems.put(listItem('i2', { listId: 'l2', note: 'with a garden' }));
+    const [note] = await writtenNotes(store);
+    await deleteNote({ store, note: note! });
+    await store.rows.listItems.remove('i2');
+    const undo = await deleteNote({ store, note: note! });
+    await undo();
+    assert.deepEqual((await store.rows.listItems.list()).map(({ id, note: text }) => [id, text]), [['i1', 'with a garden']]);
+  });
+
+  it('leave a newer text in their place alone, also when the reader takes the delete back', async () => {
+    await write({});
+    const [note] = await writtenNotes(store);
+    await write({ text: 'Newer' });
+    const undo = await deleteNote({ store, note: note! });
+    assert.deepEqual((await shown()).map(({ text }) => text), ['Newer']);
+    await undo();
+    assert.deepEqual((await shown()).map(({ text }) => text), ['Newer']);
   });
 
   it('can be deleted on every list at once, and the word stays on them', async () => {

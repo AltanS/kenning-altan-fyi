@@ -3,7 +3,7 @@
  * because their lookup is gone, they come from the old app, or a newer text took their place.
  */
 import { entryAddress } from '#app/lib/page/fragment';
-import type { NoteRow, Store, Stored } from '#app/lib/store/ports';
+import type { ListItemRow, NoteRow, Store, Stored } from '#app/lib/store/ports';
 import { loadSavedPage } from './load-saved';
 import type { Undo } from './saved-actions';
 import { notesOf, savedAt, wordNoteId, wordOfNoteId, type SavedWord } from './saved-model';
@@ -19,8 +19,8 @@ export interface WrittenNote {
   isKept: boolean;
   /** The page on which it stands with its word. null when that place is gone. */
   place: string | null;
-  /** The rows that hold the text. A word on two lists can hold it twice. */
-  rows: { notes: string[]; listItems: string[] };
+  /** The rows that hold the text, as the reader saw them. A word on two lists can hold it twice. */
+  rows: { notes: Stored<NoteRow>[]; listItems: Stored<ListItemRow>[] };
 }
 
 const SAVED = '/saved';
@@ -48,7 +48,7 @@ function notesOnWord(word: SavedWord, notes: readonly Stored<NoteRow>[]): Writte
       word: word.lemma,
       isKept: false,
       place: SAVED,
-      rows: { notes: ownHere.map((note) => note.id), listItems: items.map((item) => item.id) },
+      rows: { notes: ownHere, listItems: items },
     };
   });
 }
@@ -63,7 +63,7 @@ async function noteElsewhere({ store, note, words }: { store: Store; note: Store
     word: note.keptFrom?.word ?? entry?.query ?? wordOfNoteId(note.keptFrom?.id ?? note.id) ?? wordOf(note, words),
     isKept,
     place: entry === null || isKept ? null : entryAddress(entry),
-    rows: { notes: [note.id], listItems: [] },
+    rows: { notes: [note], listItems: [] },
   };
 }
 
@@ -77,14 +77,23 @@ function wordOf({ headwordId }: NoteRow, words: readonly SavedWord[]): string | 
 /**
  * A note is a row of its own, except on a list: there the text in the row of the word is emptied. A row that
  * holds another text by now stays. The reader deleted the one that they saw.
+ *
+ * THE UNDO BRINGS BACK WHAT THE READER SAW, also when it was gone before the delete came to it: a sync brought
+ * the delete of another device while the list still showed the note, or the button was tapped twice. The page
+ * says "deleted" and offers the way back then too. Only a word that has left its list does not come back.
  */
 export async function deleteNote({ store, note }: { store: Store; note: WrittenNote }): Promise<Undo> {
-  const rows = (await Promise.all(note.rows.notes.map((id) => store.rows.notes.get(id)))).flatMap((row) => (row?.text === note.text ? [row] : []));
-  const items = (await Promise.all(note.rows.listItems.map((id) => store.rows.listItems.get(id)))).flatMap((item) => (item?.note === note.text ? [item] : []));
-  for (const row of rows) await store.rows.notes.remove(row.id, { over: row });
-  for (const item of items) await store.rows.listItems.put({ ...stripStamp(item), addedAt: savedAt(item), note: '' }, { over: item });
+  const read = await Promise.all(note.rows.notes.map(async (seen) => ({ seen, now: await store.rows.notes.get(seen.id) })));
+  const rows = read.filter(({ now }) => now === null || now.text === note.text);
+  const items = (await Promise.all(note.rows.listItems.map(({ id }) => store.rows.listItems.get(id)))).flatMap((item) =>
+    item?.note === note.text || item?.note === '' ? [item] : [],
+  );
+  for (const { now } of rows) if (now !== null) await store.rows.notes.remove(now.id, { over: now });
+  for (const item of items) {
+    if (item.note !== '') await store.rows.listItems.put({ ...stripStamp(item), addedAt: savedAt(item), note: '' }, { over: item });
+  }
   return async () => {
-    for (const row of rows) await store.rows.notes.put(stripStamp(row), { over: row });
-    for (const item of items) await store.rows.listItems.put({ ...stripStamp(item), addedAt: savedAt(item) }, { over: item });
+    for (const { seen, now } of rows) await store.rows.notes.put(stripStamp(now ?? seen), { over: now ?? seen });
+    for (const item of items) await store.rows.listItems.put({ ...stripStamp(item), addedAt: savedAt(item), note: note.text }, { over: item });
   };
 }
