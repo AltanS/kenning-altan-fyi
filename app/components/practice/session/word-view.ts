@@ -125,3 +125,8 @@ export function splitGap(sentence: string): GapParts {
   const [before = '', after = ''] = sentence.split(GAP_MARK);
   return { before, after };
 }
+
+/** The gap is the whole sentence, so whole sentences are the choice and a blank would say nothing. */
+export function isGapAll(sentence: string): boolean {
+  return sentence.trim() === GAP_MARK;
+}

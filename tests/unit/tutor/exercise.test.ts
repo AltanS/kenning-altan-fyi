@@ -115,6 +115,27 @@ describe('a printed stem', () => {
     assert.deepEqual(read('durakta', durak), ['miss loc', 'durakta']);
   });
 
+  it('reads any article before the whole word as the whole word', () => {
+    const rows: [Lang, GapItem, string[]][] = [
+      ['de', gap(['Tür'], 'T'), ['Tür', 'die Tür', 'Die Tür', 'der Tür', 'eine  Tür', 'die tür']],
+      ['es', gap(['casas'], 'casa'), ['las casas', 'unas casas', 'la casas']],
+      ['en', gap(['cities'], 'cit'), ['the cities', 'a cities']],
+      ['tr', gap(['okula'], 'okul'), ['bir okula']],
+    ];
+    for (const [lang, of, answers] of rows) {
+      for (const typed of answers) {
+        const { written, result } = readAnswer({ item: of, typed, context: { ...context, lang } });
+        assert.equal(result.kind === 'verdict' && result.verdict.kind, 'correct', typed);
+        assert.equal(written.includes(' '), false, typed);
+      }
+    }
+  });
+
+  it('shows the word alone when it is another one than the key', () => {
+    const { written } = readAnswer({ item: gap(['Tür'], 'T'), typed: 'die Tasse', context: { ...context, lang: 'de' } });
+    assert.equal(written, 'Tasse');
+  });
+
   it('reads a proper name without its apostrophe', () => {
     const city: GapItem = { ...gap(["İstanbul'a"], 'İstanbul'), wrong: [{ answer: "İstanbul'da", tag: 'loc' }] };
     for (const typed of ['a', "'a", '’a', "İstanbul'a", 'Istanbula']) assert.equal(read(typed, city)[0], 'correct', typed);

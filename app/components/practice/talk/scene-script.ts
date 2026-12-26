@@ -1,6 +1,6 @@
 /** The written talk: the partner's lines are fixed, the learner's lines are exercises. It writes no review event. */
+import { isMeant } from '#app/lib/ai/features/talk/meant';
 import { plain } from '#app/lib/lang';
-import { phraseOccurs } from '#app/lib/tutor/check/phrase';
 import type { Scene, SceneGoal } from '#app/lib/tutor/types';
 import type { Entry } from '../session/task';
 import type { WrittenLine } from '../session/written-line';
@@ -25,9 +25,12 @@ export interface SaidInput {
   ticks: ReadonlyMap<string, boolean>;
 }
 
-/** The goals that are ticked: by hand, or because their phrase occurs in a line. A goal that stays open is not a mistake. */
+/**
+ * The goals that are ticked: by hand, or because a line says their phrase and does not refuse it. A goal that stays
+ * open is not a mistake.
+ */
 export function saidGoals({ scene, spoken, ticks }: SaidInput): SceneGoal[] {
   const isHeard = (goal: SceneGoal): boolean =>
-    goal.phrases.some((phrase) => spoken.some((text) => phraseOccurs({ phrase, text, lang: scene.lang })));
+    goal.phrases.some((phrase) => spoken.some((text) => isMeant({ phrase, text, lang: scene.lang })));
   return scene.goals.filter((goal) => ticks.get(goal.id) ?? isHeard(goal));
 }

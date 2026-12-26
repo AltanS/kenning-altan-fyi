@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 
 import { Link } from '#app/components/link';
 import { Button } from '#app/components/ui/button';
+import { countText } from '../text/count-text';
 import { TextButton } from '../ui/text-link';
 import type { EndFacts } from './end-session';
 
@@ -16,8 +17,11 @@ export interface EndCardProps {
 /** Two facts, and the way out. No points and no praise. */
 export function EndCard({ facts, isUnit, onMore }: EndCardProps) {
   const { t } = useTranslation('session');
+  const { t: tPractice } = useTranslation('practice');
   const headRef = useRef<HTMLHeadingElement>(null);
-  const { safeNow, tomorrow, hasMore } = facts;
+  const { safeNow, tomorrow, hasMore, hasPage } = facts;
+  const back = tomorrow.words + tomorrow.rules;
+  const isToPage = hasPage && !isUnit;
 
   useEffect(() => {
     headRef.current?.focus({ preventScroll: true });
@@ -25,7 +29,7 @@ export function EndCard({ facts, isUnit, onMore }: EndCardProps) {
 
   const sentences = [
     safeNow > 0 ? t('endMoved', { count: safeNow }) : '',
-    tomorrow > 0 ? t('endTomorrow', { count: tomorrow }) : '',
+    back > 0 ? t('endTomorrow', { count: back, what: countText(tomorrow, tPractice) }) : '',
   ].filter((text) => text !== '');
   return (
     <div>
@@ -39,7 +43,7 @@ export function EndCard({ facts, isUnit, onMore }: EndCardProps) {
       {sentences.length > 0 && <p className="mt-2 max-w-[60ch]">{sentences.join(' ')}</p>}
       <div className="mt-5 flex flex-wrap gap-2">
         <Button asChild className="h-11 px-4">
-          <Link to={isUnit ? '/practice' : '/'}>{t(isUnit ? 'toPractice' : 'toPage')}</Link>
+          <Link to={isToPage ? '/' : '/practice'}>{t(isToPage ? 'toPage' : 'toPractice')}</Link>
         </Button>
         {hasMore && (
           <Button type="button" variant="outline" className="h-11 px-4" onClick={onMore}>

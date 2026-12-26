@@ -26,5 +26,9 @@
   "ownForm": "In dieser Form",
   "ownMeaning": "Bedeutung",
   "notFoundTitle": "Diese Einheit gibt es im Kurs nicht.",
-  "notFoundBody": "Vielleicht hat sich der Kurs geändert, seit du ihn geöffnet hast."
+  "notFoundBody": "Vielleicht hat sich der Kurs geändert, seit du ihn geöffnet hast.",
+  "metaTitle": "Kurs",
+  "metaDescription": "Alle Einheiten des Kurses. Jede ist eine Regel auf einer Karte, mit Übungen.",
+  "unitMetaTitle": "Regel",
+  "unitMetaDescription": "Eine Regel mit ihren Formen, mit Beispielen und mit dem, womit sie oft verwechselt wird."
 }

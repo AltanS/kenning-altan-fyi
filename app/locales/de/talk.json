@@ -22,5 +22,7 @@
   "next": "Weiter",
   "notFoundTitle": "Dieses Gespräch gibt es hier nicht.",
   "notFoundBody": "Es gehört zu einem Kurs, der nicht auf diesem Gerät ist.",
-  "scriptLabel": "Das Gespräch bis hierher"
+  "scriptLabel": "Das Gespräch bis hierher",
+  "metaTitle": "Gespräch",
+  "metaDescription": "Ein kurzes Gespräch mit einem Ziel, in der Sprache, die du lernst."
 }

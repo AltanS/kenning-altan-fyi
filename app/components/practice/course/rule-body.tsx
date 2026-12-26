@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 
 import { plain, type Lang } from '#app/lib/lang';
 import type { RuleTable, Unit } from '#app/lib/tutor/types';
+import { cn } from '#app/lib/utils';
 import { pickGloss, type LearnerSetup } from '../learner/learner-setup';
 import { ExplainParagraphs, ExplainText } from '../text/explain-text';
 import { languageName } from '../text/language-name';
@@ -11,15 +12,19 @@ import { InkedText, Target } from '../text/target-text';
 import { Section } from '../ui/section';
 
 const CELL = 'px-2 py-2 text-left align-baseline first:pl-0 last:pr-0';
+/** From this many columns on, a table of a phone is set tighter: a cut last column reads like another word. */
+const WIDE = 4;
 
 function Table({ table, lang, explainIn }: { table: RuleTable; lang: Lang; explainIn: LearnerSetup['explainIn'] }) {
+  const isWide = table.head.length >= WIDE;
+  const cellClass = cn(CELL, isWide && 'max-sm:px-1');
   return (
     <div className="mt-4 overflow-x-auto">
-      <table className="w-full border-collapse text-[0.9375rem]">
+      <table className={cn('w-full border-collapse text-[0.9375rem]', isWide && 'max-sm:text-[0.8125rem]')}>
         <thead>
           <tr className="border-b border-brand-ink">
             {table.head.map((head) => (
-              <th key={head.en} scope="col" className={`${CELL} text-xs font-medium text-muted-foreground`}>
+              <th key={head.en} scope="col" className={cn(cellClass, 'text-xs font-medium text-muted-foreground')}>
                 {head[explainIn]}
               </th>
             ))}
@@ -29,7 +34,7 @@ function Table({ table, lang, explainIn }: { table: RuleTable; lang: Lang; expla
           {table.rows.map((cells) => (
             <tr key={cells.join('/')} className="border-b">
               {cells.map((cell, index) => (
-                <td key={table.head[index]?.en} className={CELL}>
+                <td key={table.head[index]?.en} className={cellClass}>
                   <Target lang={lang}>
                     <InkedText text={cell} />
                   </Target>

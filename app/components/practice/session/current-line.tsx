@@ -19,6 +19,7 @@ import type { Session } from './use-session';
 import { useReadBack } from './use-read-back';
 import { VerdictNote } from './verdict';
 import { FlipWord, MeetWord } from './word-card';
+import { isGapAll } from './word-view';
 
 function kindText(
   task: Task,
@@ -27,6 +28,7 @@ function kindText(
   if (task.kind === 'rule') return t(task.form === 'full' ? 'ruleNew' : 'ruleRecap');
   if (task.kind !== 'exercise') return t(task.kind);
   if (task.item.type === 'translate') return t('translate', { language });
+  if (task.item.type === 'choose' && isGapAll(task.item.sentence)) return t('chooseSentence');
   return task.item.type === 'gap' && !isStemPrinted ? t('gapWord') : t(task.item.type);
 }
 
@@ -54,9 +56,9 @@ function LineHead({
       null
     : reasonText(reason, { today, uiLanguage: i18n.language, explainIn: setup.explainIn, units, t: tPractice });
   return (
-    <p>
+    <p className="flex flex-wrap items-baseline gap-x-2">
       <span className="text-sm font-semibold">{isRepeat ? `${t('again')}: ${kind}` : kind}</span>
-      {from !== null && <span className="ml-2 inline-block text-[0.8125rem] text-muted-foreground">{from}</span>}
+      {from !== null && <span className="text-[0.8125rem] text-muted-foreground">{from}</span>}
     </p>
   );
 }

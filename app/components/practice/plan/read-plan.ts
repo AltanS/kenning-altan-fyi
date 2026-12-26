@@ -7,6 +7,7 @@ import { coursePackOf, type LanguageContent } from '../content/language-content'
 import { unitStates, type UnitRow } from '../course/unit-states';
 import type { LearnerSetup } from '../learner/learner-setup';
 import { countDueBy } from '../session/end-session';
+import type { WordsAndRules } from '../text/count-text';
 
 /** The next day on which something comes back. */
 export interface NextDue {
@@ -20,7 +21,7 @@ export interface PlanPage {
   units: UnitRow[];
   /** Scenes whose unit the learner has met. */
   scenes: Scene[];
-  dueTomorrow: number;
+  dueTomorrow: WordsAndRules;
   next: NextDue | null;
 }
 

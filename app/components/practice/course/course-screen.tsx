@@ -7,12 +7,14 @@ import { Button } from '#app/components/ui/button';
 import { plain, type Lang } from '#app/lib/lang';
 import { cn } from '#app/lib/utils';
 import type { LanguageContent } from '../content/language-content';
-import { useLanguageContent } from '../content/use-language-content';
+import { useCourseArrival, useLanguageContent } from '../content/use-language-content';
 import { useClockRepair } from '../learner/clock-repair';
 import type { LearnerSetup } from '../learner/learner-setup';
 import { useLearner } from '../learner/use-learner';
 import { LanguageSelect } from '../plan/language-select';
+import { PickLanguage } from '../plan/pick-language';
 import { languageName } from '../text/language-name';
+import { ContentLoading } from '../ui/content-loading';
 import { PageTitle } from '../ui/page-title';
 import { RuledLines } from '../ui/ruled';
 import { checkClaim } from './check-claim';
@@ -80,7 +82,7 @@ function UnitLine({ row, lang, explainIn }: { row: UnitRow; lang: Lang; explainI
 function Units({ content, setup }: { content: LanguageContent; setup: LearnerSetup }) {
   const { t } = useTranslation('course');
   const rows = useUnits(content, setup);
-  if (rows === null) return <RuledLines isLoading />;
+  if (rows === null) return <RuledLines />;
   return (
     <>
       <p className="mt-4 max-w-[60ch] text-muted-foreground">{t('intro', { count: rows.length })}</p>
@@ -95,9 +97,10 @@ function Units({ content, setup }: { content: LanguageContent; setup: LearnerSet
 }
 
 function CourseOf({ setup }: { setup: LearnerSetup }) {
-  const { content, reload } = useLanguageContent(setup.lang);
-  if (setup.lang === null) return <RuledLines />;
-  if (content === null) return <RuledLines isLoading />;
+  const loaded = useLanguageContent(setup.lang);
+  const { content, reload } = loaded;
+  useCourseArrival(loaded);
+  if (content === null) return <ContentLoading />;
   if (content.course.state === 'ready') return <Units content={content} setup={setup} />;
   return (
     <div className="mt-6">
@@ -111,7 +114,7 @@ export function CourseScreen() {
   const { t: tPractice } = useTranslation('practice');
   useClockRepair();
   const setup = useLearner();
-  if (setup === null) return <RuledLines isLoading />;
+  if (setup === null) return <RuledLines />;
   const title =
     setup.lang === null ?
       tPractice('courseHeading')
@@ -122,9 +125,14 @@ export function CourseScreen() {
         {title}
       </PageTitle>
       <div className="mt-3">
-        <LanguageSelect setup={setup} />
+        {setup.lang === null ?
+          <PickLanguage setup={setup} />
+        : <>
+            <LanguageSelect setup={setup} />
+            <CourseOf setup={setup} />
+          </>
+        }
       </div>
-      <CourseOf setup={setup} />
     </div>
   );
 }

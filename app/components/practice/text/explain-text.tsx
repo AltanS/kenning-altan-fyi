@@ -3,10 +3,16 @@ import type { Lang } from '#app/lib/lang';
 import { placeParts } from './parts';
 
 const CITED = /\{([^{}]+)\}/u;
+const ENDING = /(?<![\p{L}\d])-(?=\p{L})/gu;
+
+/** A browser may end a line after any hyphen. The word joiner keeps "-ler" in one piece, and nobody sees it. */
+const keepEndings = (text: string): string => text.replace(ENDING, '-\u2060');
 
 export function ExplainText({ text, lang }: { text: string; lang: Lang }) {
   // Splitting at a pattern with one group gives plain and cited parts in turn.
-  const parts = text.split(CITED).map((piece, index) => ({ text: piece, isCited: index % 2 === 1 }));
+  const parts = keepEndings(text)
+    .split(CITED)
+    .map((piece, index) => ({ text: piece, isCited: index % 2 === 1 }));
   return placeParts(parts).map(({ at, part }) =>
     part.isCited ?
       <b key={at} lang={lang} className="font-semibold">

@@ -5,6 +5,7 @@ import { useLanguageContent } from '../content/use-language-content';
 import { langOfUnit } from '../course/unit-lang';
 import { setupFor, type LearnerSetup } from '../learner/learner-setup';
 import { useLearner } from '../learner/use-learner';
+import { ContentLoading } from '../ui/content-loading';
 import { RuledLines } from '../ui/ruled';
 import { NothingHere } from './end-card';
 import { SessionBar } from './session-bar';
@@ -34,7 +35,7 @@ function SessionOf({ setup }: { setup: LearnerSetup }) {
       </>
     );
   }
-  if (content === null) return <RuledLines isLoading />;
+  if (content === null) return <ContentLoading />;
 
   // "A few more" is a plan of its own, also after a short one or after one unit.
   const again = (): void => {
@@ -54,5 +55,5 @@ function SessionOf({ setup }: { setup: LearnerSetup }) {
 
 export function SessionScreen() {
   const setup = useLearner();
-  return setup === null ? <RuledLines isLoading /> : <SessionOf key={setup.lang} setup={setup} />;
+  return setup === null ? <RuledLines /> : <SessionOf key={setup.lang} setup={setup} />;
 }
