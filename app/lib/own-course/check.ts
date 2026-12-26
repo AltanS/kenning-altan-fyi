@@ -74,22 +74,42 @@ function markFaults(exercise: ExerciseItem, lang: Lang): string[] {
   return faults;
 }
 
+export interface FaultsInput {
+  exercise: ExerciseItem;
+  lang: Lang;
+  mistakes: readonly string[];
+}
+
 /** Every fault in plain words. The same words go back to the model that wrote the exercise. */
-export function faultsOf({ exercise, lang, mistakes }: { exercise: ExerciseItem; lang: Lang; mistakes: readonly string[] }): string[] {
+export function faultsOf(input: FaultsInput): string[] {
+  const steps = faultSteps(input);
+  let step = steps.next();
+  while (step.done !== true) step = steps.next();
+  return step.value;
+}
+
+/**
+ * `faultsOf` with a stop before each answer. 96 long answers take up to a second, and a server has other requests to
+ * answer in that time.
+ */
+export function* faultSteps({ exercise, lang, mistakes }: FaultsInput): Generator<undefined, string[]> {
   const faults = [...structureFaults(exercise, lang), ...markFaults(exercise, lang)];
   const context = { lang, knownForms: NO_FORMS, nudged: true };
   for (const key of exercise.accepted.flatMap((pattern) => expand(pattern, lang))) {
+    yield;
     const result = checkItem(exercise, key, context);
     if (result.kind !== 'verdict' || result.verdict.kind !== 'correct') faults.push(`the app does not accept the right answer "${key}"`);
   }
   for (const entry of exercise.wrong) {
     if (!mistakes.includes(entry.tag)) faults.push(`the mistake "${entry.tag}" is not in the list of mistakes`);
     for (const answer of expand(entry.answer, lang)) {
+      yield;
       const result = checkItem(exercise, answer, context);
       if (result.kind !== 'verdict' || result.verdict.kind !== 'miss') faults.push(`the wrong answer "${answer}" counts as right, it is too close to a right one`);
     }
   }
   for (const answer of (exercise.other ?? []).flatMap((entry) => expand(entry.answer, lang))) {
+    yield;
     const result = checkItem(exercise, answer, context);
     if (result.kind !== 'nudge' || !(result.reason instanceof Object)) faults.push(`the "other" answer "${answer}" counts as right, it is too close to a right one`);
   }

@@ -67,6 +67,8 @@ const day = z.iso.date();
 const sharedBy = z.string().nullable();
 /** The name of a person who speaks the language well and has read this version, or `null`: no person has. */
 const readBy = z.string().nullable();
+/** Has rough words: the author says so, or the owner of the server marked it. */
+const rough = z.boolean();
 
 /** The search of `GET /api/v2/courses`. A filter that is left out does not filter. */
 export const courseQuerySchema = z.object({
@@ -90,6 +92,7 @@ export const courseCardSchema = z.object({
   exercises: z.int(),
   sharedBy,
   readBy,
+  rough,
   /** When this version became public. */
   day,
 });
@@ -108,13 +111,14 @@ export type CourseList = z.infer<typeof courseListSchema>;
 /**
  * `GET /api/v2/courses/:id`
  *
- * `readBy` beside the course is what counts. The one inside, `course.checked.readBy`, is always `null` here: the
- * file comes from the author, and only the owner of the server says who has read it.
+ * `rough` beside the course is what counts. The one inside, `course.rough`, is what the author said, and nobody
+ * changes the file of an author.
  */
 export const publicCourseSchema = z.object({
   course: ownCourseSchema,
   sharedBy,
   readBy,
+  rough,
   day,
   /** The id of the licence that the author agreed to. */
   licence: z.string(),

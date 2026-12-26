@@ -6,6 +6,7 @@ import { useId, useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { ReadExercises } from '#app/components/own-course/course-reader';
+import { exercisePlaces } from '#app/components/own-course/exercise-places';
 import { Button } from '#app/components/ui/button';
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '#app/components/ui/sheet';
 import { Textarea } from '#app/components/ui/textarea';
@@ -18,7 +19,7 @@ import { MAIN_BUTTON } from './parts';
 const REASON_KEYS = { language: 'reportLanguage', insult: 'reportHurts', copied: 'reportCopied', other: 'reportOther' } as const satisfies Record<ReportReason, string>;
 
 export interface ReportSheetProps {
-  course: Pick<OwnCourse, 'id' | 'version' | 'lang' | 'explainIn'>;
+  course: Pick<OwnCourse, 'id' | 'version' | 'lang' | 'explainIn' | 'parts'>;
   /** null reports the whole course. */
   exercise: OwnItem | null;
   open: boolean;
@@ -71,7 +72,7 @@ function ReportForm({ course, exercise }: Pick<ReportSheetProps, 'course' | 'exe
   }
   return (
     <form className="px-4 pb-6" onSubmit={submit}>
-      {exercise !== null && <ReadExercises items={[exercise]} lang={course.lang} explainIn={course.explainIn} />}
+      {exercise !== null && <ReadExercises items={[exercise]} places={exercisePlaces(course.parts)} lang={course.lang} explainIn={course.explainIn} />}
       <fieldset className="mt-5">
         <legend className="mb-2 text-sm font-semibold">{t('reportWhat')}</legend>
         <div className="border-t">

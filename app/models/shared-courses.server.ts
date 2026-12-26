@@ -66,7 +66,7 @@ export function shareCourse(db: DictionaryDb, input: SharedCourseInput): Promise
   return inLine(db, async (tx) => {
     const { userId, course, contentHash } = input;
     const versions = await tx
-      .select({ userId: sharedCourses.userId, version: sharedCourses.version, state: sharedCourses.state, contentHash: sharedCourses.contentHash })
+      .select({ userId: sharedCourses.userId, version: sharedCourses.version, state: sharedCourses.state, contentHash: sharedCourses.contentHash, rough: sharedCourses.rough })
       .from(sharedCourses)
       .where(eq(sharedCourses.courseId, course.id))
       .orderBy(desc(sharedCourses.version));
@@ -82,7 +82,8 @@ export function shareCourse(db: DictionaryDb, input: SharedCourseInput): Promise
     if (await isNameOfAnother(tx, input)) return refused('name-taken');
     if ((await countOtherWaiting(tx, input)) >= COURSE_LIMITS.waiting) return refused('too-many-waiting');
 
-    await putInQueue(tx, input);
+    // What the owner marked in the last version stays marked until the owner takes the mark off.
+    await putInQueue(tx, { ...input, rough: course.rough || newest?.rough === true });
     return { taken: true, state: 'waiting' };
   });
 }
@@ -129,7 +130,7 @@ async function countOtherWaiting(tx: DictionaryDb, { userId, course }: SharedCou
   return row?.waiting ?? 0;
 }
 
-async function putInQueue(tx: DictionaryDb, { userId, course, publicName, bytes, contentHash, licence }: SharedCourseInput): Promise<void> {
+async function putInQueue(tx: DictionaryDb, { userId, course, publicName, bytes, contentHash, licence, rough }: SharedCourseInput & { rough: boolean }): Promise<void> {
   // Nobody but its author has seen it, so nothing points at it.
   await tx.delete(sharedCourses).where(and(eq(sharedCourses.courseId, course.id), eq(sharedCourses.state, 'waiting')));
 
@@ -145,6 +146,7 @@ async function putInQueue(tx: DictionaryDb, { userId, course, publicName, bytes,
     goal,
     body: course,
     bytes,
+    rough,
     licence,
     licenceAgreedAt: now,
     contentHash,
@@ -260,6 +262,21 @@ export function takeDownCourse(db: DictionaryDb, { reason, ...decision }: Decisi
   });
 }
 
+/**
+ * Says whether learners read "Has rough words" at this version. The owner can add the mark to a course and take their
+ * own mark off again, but not deny what the author says.
+ */
+export function markRough(db: DictionaryDb, { courseId, version, rough }: Omit<Decision, 'decidedBy'> & { rough: boolean }): Promise<DecisionOutcome> {
+  return inLine(db, async (tx) => {
+    const marked = await tx
+      .update(sharedCourses)
+      .set({ rough: sql`${rough} or (${sharedCourses.body} ->> 'rough')::boolean`, updatedAt: new Date() })
+      .where(and(eq(sharedCourses.courseId, courseId), eq(sharedCourses.version, version), inArray(sharedCourses.state, ['waiting', 'public'])))
+      .returning({ version: sharedCourses.version });
+    return marked.length === 0 ? 'too-late' : 'done';
+  });
+}
+
 interface Step {
   decision: Decision;
   from: CourseState;
@@ -313,6 +330,7 @@ export async function listPublicCourses(db: DictionaryDb, { lang, level, explain
       exercises: sql`(select sum(jsonb_array_length(part -> 'items'))::int from jsonb_array_elements(${body} -> 'parts') as part)`,
       sharedBy: sharedCourses.publicName,
       readBy: sharedCourses.readBy,
+      rough: sharedCourses.rough,
       day: sql`to_char(${sharedCourses.decidedAt} at time zone 'UTC', 'YYYY-MM-DD')`,
     })
     .from(sharedCourses)
@@ -332,7 +350,7 @@ export async function readPublicCourse(db: DictionaryDb, courseId: string): Prom
     .from(sharedCourses)
     .where(and(eq(sharedCourses.courseId, courseId), eq(sharedCourses.state, 'public')));
   if (row === undefined) return null;
-  const { body: course, publicName: sharedBy, readBy, licence } = row;
+  const { body: course, publicName: sharedBy, readBy, rough, licence } = row;
   if (course === null) throw new Error(`The public course ${courseId} has no body`);
-  return { course, sharedBy, readBy, day: sinceDay(row), licence };
+  return { course, sharedBy, readBy, rough, day: sinceDay(row), licence };
 }

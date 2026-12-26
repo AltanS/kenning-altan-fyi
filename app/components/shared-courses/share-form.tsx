@@ -141,7 +141,7 @@ function WordForWord({ course }: { course: OwnCourse }) {
               {t('own:tags')}: {course.tags.join(', ')}
             </p>
           )}
-          <CourseClaims course={course} isMadeHere readBy={null} />
+          <CourseClaims course={course} isMadeHere readBy={null} rough={course.rough} />
           <ReadCourse course={course} />
         </div>
       )}

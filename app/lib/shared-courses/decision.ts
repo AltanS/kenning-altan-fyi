@@ -1,7 +1,7 @@
 /** What the owner can do on the page of one shared course. The form and the action both read it from here. */
 import type { ReportReason } from './contract';
 
-export const INTENT = { PUBLISH: 'publish', REFUSE: 'refuse', TAKE_DOWN: 'take-down', REPORT_DONE: 'report-done' } as const;
+export const INTENT = { PUBLISH: 'publish', REFUSE: 'refuse', TAKE_DOWN: 'take-down', REPORT_DONE: 'report-done', ROUGH: 'rough' } as const;
 export type ReasonIntent = typeof INTENT.REFUSE | typeof INTENT.TAKE_DOWN;
 
 /** Why a course was refused or taken down. The author reads this sentence first, and the words of the owner after it. */

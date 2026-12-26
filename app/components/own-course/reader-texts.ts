@@ -11,12 +11,15 @@ export interface ItemTexts {
   alsoRight: string[];
   /** The wrong answers that the course has foreseen. */
   mistakes: string[];
+  /** Answers that are no mistake and not what the exercise asks for, each with what the app says to it. */
+  others: { answers: string[]; says: string }[];
 }
 
 export function itemTexts(item: OwnItem, lang: Lang): ItemTexts {
   const [answer = '', ...alsoRight] = writtenOut(item.answers, lang);
   const mistakes = writtenOut(item.wrong.map((wrong) => wrong.answer), lang);
-  return { solved: solvedSentence(item, answer), alsoRight, mistakes };
+  const others = item.other.map((other) => ({ answers: writtenOut([other.answer], lang), says: other.says }));
+  return { solved: solvedSentence(item, answer), alsoRight, mistakes, others };
 }
 
 /** "(Ben) geldim." stands for "Geldim." and "Ben geldim.", and both are shown. */

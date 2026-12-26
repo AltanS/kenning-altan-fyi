@@ -83,6 +83,7 @@ describe('the pages of the owner', () => {
       day: today(),
       check: { total: 8, faults: [] },
       bytes: Buffer.byteLength(JSON.stringify(course)),
+      rough: false,
       publicName: null,
       reason: null,
       licence: LICENCE.id,
@@ -116,7 +117,7 @@ describe('a decision', () => {
     const operator = await newOperator();
     const { author, course } = await waitingCourse();
     await publish(operator, course);
-    assert.deepEqual(await shownCourse(course.id), { course, sharedBy: null, readBy: null, day: today(), licence: LICENCE.id });
+    assert.deepEqual(await shownCourse(course.id), { course, sharedBy: null, readBy: null, rough: false, day: today(), licence: LICENCE.id });
     assert.deepEqual(await statesOf(author, course.id), ['v1 public']);
     const [row] = await rowsOf(course.id);
     assert.equal(row?.decidedBy, operator.userId);
@@ -127,6 +128,43 @@ describe('a decision', () => {
     const { course } = await waitingCourse();
     assert.equal(await decide(operator, course.id, { intent: 'publish', version: '1', hasRead: 'on', readBy: 'Deniz' }), null);
     assert.equal((await shownCourse(course.id)).readBy, null);
+  });
+
+  it('marks rough words for learners, for the next version too, and leaves the file of the author alone', async () => {
+    const operator = await newOperator();
+    const { author, course } = await waitingCourse();
+    const mark = (version: number, rough: string) => decide(operator, course.id, { intent: 'rough', version: String(version), rough });
+    const shown = async () => {
+      const answer = await shownCourse(course.id);
+      return [answer.rough, answer.course.rough];
+    };
+
+    assert.equal(await mark(1, 'yes'), null);
+    assert.equal((await visitCourse(operator, course.id)).rough, true);
+    await publish(operator, course);
+    assert.deepEqual(await shown(), [true, false]);
+    assert.deepEqual(await shownCourse(course.id).then((answer) => answer.course), course);
+
+    const second = { ...course, version: 2, title: `Second ${course.id}` };
+    await shareOk(author, second);
+    assert.equal((await visitCourse(operator, course.id)).rough, true);
+    assert.equal(await mark(2, 'no'), null);
+    await publish(operator, second);
+    assert.deepEqual(await shown(), [false, false]);
+
+    // Nobody can read these any more.
+    assert.match(String(await mark(1, 'yes')), /not in that state/);
+    assert.match(String(await mark(2, 'maybe')), /could not be read/);
+    assert.equal(await thrownStatus(decide(author, course.id, { intent: 'rough', version: '2', rough: 'yes' })), 404);
+    assert.deepEqual(await shown(), [false, false]);
+  });
+
+  it('says what the author says about rough words, and the owner cannot deny it', async () => {
+    const [operator, author, course] = [await newOperator(), await newReader(), sampleCourse({ rough: true })];
+    await shareOk(author, course);
+    assert.equal((await visitCourse(operator, course.id)).rough, true);
+    assert.equal(await decide(operator, course.id, { intent: 'rough', version: '1', rough: 'no' }), null);
+    assert.equal((await visitCourse(operator, course.id)).rough, true);
   });
 
   it('refuses a course only with a reason, and the author reads it', async () => {

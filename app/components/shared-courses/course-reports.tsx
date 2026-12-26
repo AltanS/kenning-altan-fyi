@@ -5,6 +5,7 @@ import { Form } from 'react-router';
 import { dayInWords } from '#app/lib/shared-courses/day-in-words';
 import { INTENT, REPORT_WORDS } from '#app/lib/shared-courses/decision';
 import type { ReportLine } from '#app/models/course-review.server';
+import type { ExercisePlaces } from '../own-course/exercise-places';
 import { TextButton } from '../practice/ui/text-link';
 import { ExerciseLink } from './exercise-link';
 
@@ -58,21 +59,27 @@ export function ReportsAtExercise({ reports, isBusy }: ReportsProps) {
   );
 }
 
-/** `exerciseIds` are the exercises on this page. A report about another one can only be read and closed up here. */
-export function ReportList({ reports, isBusy, exerciseIds }: ReportsProps & { exerciseIds: ReadonlySet<string> }) {
+/** What a report is about, for somebody who reads the places on the page and the ids in the database. */
+function subjectOf({ exerciseId, place }: { exerciseId: string | null; place: string | undefined }): string {
+  if (exerciseId === null) return 'The whole course';
+  return place === undefined ? `Exercise ${exerciseId}, not in this version` : `Exercise ${place} (${exerciseId})`;
+}
+
+/** `places` are the exercises on this page. A report about another one can only be read and closed up here. */
+export function ReportList({ reports, isBusy, places }: ReportsProps & { places: ExercisePlaces }) {
   return (
     <section className="mt-8 text-sm">
       <h3 className="mb-2 font-semibold">Reports, {reports.length}</h3>
       <ul className="border-t">
         {reports.map((report) => (
           <li key={report.id} className="border-b py-3">
-            {report.exerciseId !== null && exerciseIds.has(report.exerciseId) ?
+            {report.exerciseId !== null && places.has(report.exerciseId) ?
               <p className="wrap-anywhere">
-                <ExerciseLink exerciseId={report.exerciseId}>Exercise {report.exerciseId}</ExerciseLink>
+                <ExerciseLink exerciseId={report.exerciseId}>{subjectOf({ exerciseId: report.exerciseId, place: places.get(report.exerciseId) })}</ExerciseLink>
                 <span className="text-muted-foreground">, {reportInWords(report)}</span>
               </p>
             : <>
-                <p className="font-semibold">{report.exerciseId === null ? 'The whole course' : `Exercise ${report.exerciseId}, not in this version`}</p>
+                <p className="font-semibold">{subjectOf({ exerciseId: report.exerciseId, place: undefined })}</p>
                 <Says report={report} />
                 <Close reports={[report]} isBusy={isBusy} />
               </>
