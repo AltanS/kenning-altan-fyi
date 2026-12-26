@@ -332,5 +332,5 @@
     }
   ],
   "triggers": {"slots": ["pres.ich","pres.du","pres.er","pres.wir","pres.ihr","pres.sie"], "words": []},
-  "checks": ["schema", "keys", "forms", "languagetool"]
+  "checks": ["schema", "keys", "forms", "languagetool", "blind2"]
 }

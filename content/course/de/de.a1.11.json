@@ -293,5 +293,5 @@
     }
   ],
   "triggers": {"slots": [], "words": ["in","auf","an","im","ins","am","ans"]},
-  "checks": ["schema", "keys", "forms", "languagetool"]
+  "checks": ["schema", "keys", "forms", "languagetool", "blind2"]
 }

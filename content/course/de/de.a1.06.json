@@ -330,5 +330,5 @@
     }
   ],
   "triggers": {"slots": [], "words": ["kein","keine","keinen","nicht","nichts","nie"]},
-  "checks": ["schema", "keys", "forms", "languagetool"]
+  "checks": ["schema", "keys", "forms", "languagetool", "blind2"]
 }

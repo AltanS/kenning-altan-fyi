@@ -3,43 +3,52 @@
   "de.scene.way.1": {
    "hash": "f54f47a4c433dbbf",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "de.scene.way.2": {
    "hash": "ab1a2b87bbd55e0c",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": [
+     "Ich kann zu Fuß gehen."
+    ]
    }
   },
   "de.scene.way.3": {
    "hash": "6dd22b0a8ed95448",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "de.scene.way.4": {
    "hash": "ed68320484ab9338",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "de.scene.way.5": {
    "hash": "6933e47f8e9f95f6",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "de.scene.way.6": {
    "hash": "7f5dfe2ec4c07f3b",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "de.scene.way.7": {
    "hash": "dc0657300b9803ed",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   }
  }

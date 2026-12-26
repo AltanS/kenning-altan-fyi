@@ -325,5 +325,5 @@
     }
   ],
   "triggers": {"slots": ["dat.sg","dat.pl"], "words": ["mit","bei","von","zu","aus","nach","seit","dem","zum","zur","mir","dir","ihm","uns","euch","ihnen"]},
-  "checks": ["schema", "keys", "languagetool"]
+  "checks": ["schema", "keys", "languagetool", "blind2"]
 }

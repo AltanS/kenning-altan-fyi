@@ -3,25 +3,29 @@
   "de.a1.04.01": {
    "hash": "181861d3279ab1c6",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "de.a1.04.02": {
    "hash": "e12cc6e4e2b56874",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "de.a1.04.03": {
    "hash": "9a4b5d4e039fc369",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "de.a1.04.04": {
    "hash": "881d0a7341a3914c",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "de.a1.04.05": {
@@ -29,127 +33,152 @@
    "solvers": {
     "claude/sonnet-5-6": [
      "Morgens trinke ich Kaffee."
+    ],
+    "google/gemma-4-e4b": [
+     "Ich trinke morgens Kaffee."
     ]
    }
   },
   "de.a1.04.06": {
    "hash": "18c4dab5e4013d09",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "de.a1.04.07": {
    "hash": "41e059e576348e32",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "de.a1.04.08": {
    "hash": "addec2365517aae5",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "de.a1.04.09": {
    "hash": "0a21dbb27d1d9c6a",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "de.a1.04.10": {
    "hash": "fbfee0209c31fbdc",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "de.a1.04.11": {
    "hash": "4434fa8f390b623f",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "de.a1.04.12": {
    "hash": "ad428e300b851169",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "de.a1.04.13": {
    "hash": "dd2708bad9ab82c0",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "de.a1.04.14": {
    "hash": "9e4926c70eda4417",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "de.a1.04.15": {
    "hash": "6cc2455d76c1fd18",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "de.a1.04.16": {
    "hash": "e4365efdc6acc597",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "de.a1.04.17": {
    "hash": "1ba3c3508e60874a",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "de.a1.04.18": {
    "hash": "d3d7061296a7c9ae",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "de.a1.04.19": {
    "hash": "162f6384d20250f6",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "de.a1.04.20": {
    "hash": "8d5cc6049a98d870",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "de.a1.04.21": {
    "hash": "fe2a5b0d6baa8f35",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "de.a1.04.22": {
    "hash": "574809936197bf1f",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "de.a1.04.23": {
    "hash": "ecf3ae2ce4bdab57",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "de.a1.04.24": {
    "hash": "2269869a0b0f93ed",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": [
+     "Hoy Felix está en casa."
+    ]
    }
   },
   "de.a1.04.25": {
    "hash": "f3e473ab0139edd5",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   }
  }

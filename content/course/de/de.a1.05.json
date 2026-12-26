@@ -335,5 +335,5 @@
     }
   ],
   "triggers": {"slots": ["acc.sg"], "words": ["den","einen"]},
-  "checks": ["schema", "keys", "languagetool"]
+  "checks": ["schema", "keys", "languagetool", "blind2"]
 }

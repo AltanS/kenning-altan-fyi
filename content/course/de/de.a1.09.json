@@ -293,5 +293,5 @@
     }
   ],
   "triggers": {"slots": [], "words": ["mein","meine","meinen","dein","deine","deinen","sein","seine","seinen","ihr","ihre","ihren","unser","unsere","unseren"]},
-  "checks": ["schema", "keys", "forms", "languagetool"]
+  "checks": ["schema", "keys", "forms", "languagetool", "blind2"]
 }

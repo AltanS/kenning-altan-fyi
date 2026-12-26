@@ -329,5 +329,5 @@
     }
   ],
   "triggers": {"slots": [], "words": ["kann","kannst","können","könnt","muss","musst","müssen","müsst","will","willst","wollen","wollt","möchte","möchtest","möchten","möchtet"]},
-  "checks": ["schema", "keys", "languagetool"]
+  "checks": ["schema", "keys", "languagetool", "blind2"]
 }
