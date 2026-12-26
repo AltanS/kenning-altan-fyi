@@ -21,7 +21,7 @@ function entry(id: string, urls: string[], bytes: number): PackEntry {
 function mt(from: Lang, to: Lang): PackEntry {
   const direction = pairKey(from, to);
   const urls = ['model', 'lex', 'vocab'].map((part) => `/packs/${direction}.${part}.gz`);
-  return entry(`mt-${direction}`, urls, 10);
+  return { ...entry(`mt-${direction}`, urls, 10), requires: ['engine-bergamot'] };
 }
 
 export const MANIFEST: PackManifest = {
@@ -32,6 +32,10 @@ export const MANIFEST: PackManifest = {
     ...(['de', 'tr', 'es'] as const).flatMap((lang) => [mt(lang, 'en'), mt('en', lang)]),
   ],
 };
+
+function bytesOf(packs: PackEntry[]): number {
+  return packs.flatMap((pack) => pack.files).reduce((sum, file) => sum + file.bytes, 0);
+}
 
 export function fakePacks(options: { ready?: string[]; states?: Map<string, PackState>; offline?: boolean } = {}) {
   const ready = new Set(options.ready);
@@ -53,7 +57,13 @@ export function fakePacks(options: { ready?: string[]; states?: Map<string, Pack
     },
     async download(id, opts) {
       downloads.push(id);
-      opts?.onProgress?.(1, 1);
+      // As the real client does: the bytes of the required packs count too, and they come first.
+      const wanted = MANIFEST.packs.filter((pack) => pack.id === id);
+      const required = new Set(wanted.flatMap((pack) => pack.requires));
+      const before = bytesOf(MANIFEST.packs.filter((pack) => required.has(pack.id)));
+      const total = before + bytesOf(wanted);
+      opts?.onProgress?.(before, total);
+      opts?.onProgress?.(before + 1, total);
       ready.add(id);
     },
     async remove() {},
