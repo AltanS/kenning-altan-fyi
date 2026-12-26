@@ -75,7 +75,7 @@ function CourseProblemNotice({ problem, here, onRetry }: { problem: CourseProble
 function Found({ found, local }: { found: PublicCourse; local: Local }) {
   const { t } = useTranslation(['shared', 'own']);
   const [isReporting, setIsReporting] = useState(false);
-  const { course, sharedBy, readBy } = found;
+  const { course, sharedBy, readBy, rough } = found;
   return (
     <div className="mx-auto w-full max-w-[42rem]">
       <BackTitle backTo={SHARED_PATH} backLabel={t('back')}>
@@ -83,7 +83,7 @@ function Found({ found, local }: { found: PublicCourse; local: Local }) {
       </BackTitle>
       <p className="mt-3 max-w-[60ch] text-[1.0625rem] break-words">{course.goal}</p>
       {sharedBy !== null && <p className="mt-3 text-sm break-words">{t('own:courseBy', { name: sharedBy })}</p>}
-      <CourseClaims course={course} isMadeHere={false} readBy={readBy} />
+      <CourseClaims course={course} isMadeHere={false} readBy={readBy} rough={rough} />
       {local.isReadable ?
         <AddAction course={course} here={local.found} />
       : <Notice>

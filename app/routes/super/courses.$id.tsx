@@ -1,23 +1,15 @@
 import type { Route } from './+types/courses.$id';
-import { useId, useState, type ReactNode } from 'react';
 import { useNavigation } from 'react-router';
 import { parseWithZod } from '@conform-to/zod/v4';
 import { z } from 'zod';
 
-import { ExplainText } from '#app/components/practice/text/explain-text';
-import { ReadCourse } from '#app/components/own-course/course-reader';
-import { CourseFacts } from '#app/components/shared-courses/course-facts';
-import { ReportList, ReportsAtExercise } from '#app/components/shared-courses/course-reports';
-import { CourseVerdict } from '#app/components/shared-courses/course-verdict';
-import { Switch } from '#app/components/ui/switch';
-import type { OwnCourse, OwnItem } from '#app/lib/own-course/format';
+import { CourseReview } from '#app/components/shared-courses/course-review';
 import { COURSE_LIMITS, courseIdSchema } from '#app/lib/shared-courses/contract';
 import { DECISION_REASON_IDS, DECISION_REASONS, INTENT } from '#app/lib/shared-courses/decision';
-import { withReported, type CourseNews } from '#app/lib/shared-courses/what-is-new';
 import { requireSuperadmin } from '#app/middleware/auth';
 import { closeReports } from '#app/models/course-reports.server';
-import { readCourseUnderReview, type ReportLine } from '#app/models/course-review.server';
-import { publishCourse, refuseCourse, takeDownCourse, type DecisionOutcome } from '#app/models/shared-courses.server';
+import { readCourseUnderReview } from '#app/models/course-review.server';
+import { markRough, publishCourse, refuseCourse, takeDownCourse, type DecisionOutcome } from '#app/models/shared-courses.server';
 import { getRawDb } from '#drizzle/db';
 
 export const handle = {
@@ -53,6 +45,7 @@ const decisionSchema = z.discriminatedUnion('intent', [
   z.object({ intent: z.literal(INTENT.PUBLISH), version }),
   z.object({ intent: z.literal(INTENT.REFUSE), ...refusal }),
   z.object({ intent: z.literal(INTENT.TAKE_DOWN), ...refusal }),
+  z.object({ intent: z.literal(INTENT.ROUGH), version, rough: z.enum(['yes', 'no']) }),
   z.object({ intent: z.literal(INTENT.REPORT_DONE), reportId: z.array(z.uuid()).min(1).max(COURSE_LIMITS.openReports) }),
 ]);
 type SentDecision = z.output<typeof decisionSchema>;
@@ -101,6 +94,7 @@ async function carryOut({ decision, courseId, decidedBy }: Order): Promise<keyof
     await closeReports(db, { courseId, reportIds: decision.reportId });
     return 'done';
   }
+  if (decision.intent === INTENT.ROUGH) return markRough(db, { courseId, version: decision.version, rough: decision.rough === 'yes' });
   const about = { courseId, version: decision.version, decidedBy };
   if (decision.intent === INTENT.PUBLISH) return publishCourse(db, about);
   const reason = `${DECISION_REASONS[decision.reason]} ${decision.text}`.trim();
@@ -108,60 +102,8 @@ async function carryOut({ decision, courseId, decidedBy }: Order): Promise<keyof
   return decision.intent === INTENT.REFUSE ? refuseCourse(db, { ...about, reason }) : takeDownCourse(db, { ...about, reason });
 }
 
-function NewsSwitch({ count, isOn, onChange }: { count: number; isOn: boolean; onChange: (isOn: boolean) => void }) {
-  const id = useId();
-  return (
-    <div className="mt-3 flex min-h-11 items-center gap-3 text-sm">
-      <Switch id={id} checked={isOn} onCheckedChange={onChange} />
-      <label htmlFor={id} className="cursor-pointer">
-        Show only what is new ({count})
-      </label>
-    </div>
-  );
-}
-
-interface ReadingProps {
-  course: OwnCourse;
-  news: CourseNews | null;
-  reports: ReportLine[];
-  isBusy: boolean;
-}
-
-function Reading({ course, news, reports, isBusy }: ReadingProps) {
-  const [isNewOnly, setIsNewOnly] = useState(false);
-  const exerciseIds = new Set(course.parts.flatMap((part) => part.items.map((item) => item.id)));
-  const below = ({ id }: OwnItem): ReactNode => {
-    const about = reports.filter((report) => report.exerciseId === id);
-    return about.length === 0 ? null : <ReportsAtExercise reports={about} isBusy={isBusy} />;
-  };
-  return (
-    <>
-      {news !== null && <NewsSwitch count={news.parts.length + news.exercises.length + (news.isDialogueNew ? 1 : 0)} isOn={isNewOnly} onChange={setIsNewOnly} />}
-      {reports.length > 0 && <ReportList reports={reports} isBusy={isBusy} exerciseIds={exerciseIds} />}
-      <ReadCourse course={course} only={isNewOnly && news !== null ? withReported(news, reports) : null} below={below} />
-    </>
-  );
-}
-
-export default function SuperCourse({ loaderData: found, actionData }: Route.ComponentProps) {
-  const { course, news, reports, title } = found;
-  const navigation = useNavigation();
-  const sending = navigation.formData?.get('intent')?.toString() ?? null;
+export default function SuperCourse({ loaderData, actionData }: Route.ComponentProps) {
+  const sending = useNavigation().formData?.get('intent')?.toString() ?? null;
   const problem = actionData === undefined || actionData.error === null ? null : { intent: actionData.intent, error: actionData.error };
-
-  return (
-    <div className="mx-auto w-full max-w-3xl">
-      <h2 className="text-[1.75rem] leading-tight font-semibold tracking-tight text-balance wrap-anywhere">{title}</h2>
-      {course !== null && (
-        <p lang={course.explainIn} className="mt-2 max-w-[60ch] text-[1.0625rem] wrap-anywhere">
-          <ExplainText text={course.goal} lang={course.lang} />
-        </p>
-      )}
-      <CourseFacts found={found} />
-      {/* The key puts the switch back when the owner goes on to another version. */}
-      {course !== null && <Reading key={`${found.courseId} ${found.version}`} course={course} news={news} reports={reports} isBusy={sending !== null} />}
-      {course === null && <p className="mt-8 text-sm text-muted-foreground">The author took it back. Its content is not on the server any more.</p>}
-      <CourseVerdict found={found} sending={sending} problem={problem} />
-    </div>
-  );
+  return <CourseReview found={loaderData} sending={sending} problem={problem} />;
 }

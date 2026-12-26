@@ -1,14 +1,17 @@
 /** What the owner knows about a shared course before the first line of it. */
 import type { ReactNode } from 'react';
+import { Form } from 'react-router';
 
 import { languageName } from '#app/lib/dictionary/languages';
 import { OWN_COURSE_BYTES, type OwnCourse } from '#app/lib/own-course/format';
 import type { CourseState } from '#app/lib/shared-courses/contract';
 import { dayInWords } from '#app/lib/shared-courses/day-in-words';
-import { MAY_OBJECT } from '#app/lib/shared-courses/decision';
+import { INTENT, MAY_OBJECT } from '#app/lib/shared-courses/decision';
 import type { AuthorRecord, CourseUnderReview } from '#app/models/course-review.server';
+import { exercisePlaces, type ExercisePlaces } from '../own-course/exercise-places';
 import { inPlace } from '../own-course/in-place';
 import { ExplainText } from '../practice/text/explain-text';
+import { TextButton } from '../practice/ui/text-link';
 import { ExerciseLink } from './exercise-link';
 
 function Fact({ name, children }: { name: string; children: ReactNode }) {
@@ -29,8 +32,46 @@ const STATE_WORDS = {
   replaced: 'replaced by a newer version',
 } as const satisfies Record<CourseState, string>;
 
+/** The server cannot know any of it, so the page says that it is the file that says so. */
+const HOW_WORDS = {
+  run: 'Made in the app',
+  paste: 'Pasted from a chat',
+  file: 'Opened from a file',
+} as const satisfies Record<OwnCourse['madeBy']['how'], string>;
+
+const CHECK_WORDS = {
+  code: 'code read every exercise',
+  solved: 'a second model solved them',
+  'wrong-answers': 'a model read the wrong answers',
+} as const satisfies Record<OwnCourse['checked']['checks'][number], string>;
+
+function Origin({ course: { madeBy, checked, from } }: { course: OwnCourse }) {
+  return (
+    <>
+      <Fact name="Models">
+        The file says: {madeBy.advanced}, {madeBy.fast ?? 'no second model'}.
+        <span className="block text-muted-foreground">
+          {HOW_WORDS[madeBy.how]}, {dayInWords(madeBy.day)}, prompt {madeBy.promptVersion}.
+        </span>
+      </Fact>
+      <Fact name="Checks">
+        The file says: {checked.checks.length === 0 ? 'nothing was checked' : checked.checks.map((check) => CHECK_WORDS[check]).join(', ')}.
+        <span className="block text-muted-foreground">
+          {checked.solvedBlind} solved without the answers, {checked.changed} changed, {checked.dropped} left out, {checked.keptAgainst} kept against the
+          second model.
+        </span>
+      </Fact>
+      {from !== null && (
+        <Fact name="Copy of">
+          Course {from.id}, version {from.version}
+        </Fact>
+      )}
+    </>
+  );
+}
+
 function FactsOfFile({ course, publicName }: { course: OwnCourse; publicName: string | null }) {
-  const { lang, level, explainIn, name, assumes, madeBy, checked } = course;
+  const { lang, level, explainIn, name, assumes, tags, notHere } = course;
   return (
     <>
       <Fact name="Course">
@@ -48,25 +89,51 @@ function FactsOfFile({ course, publicName }: { course: OwnCourse; publicName: st
           </ul>
         </Fact>
       )}
-      <Fact name="Models">
-        {madeBy.advanced}, {madeBy.fast ?? 'no second model'}
-        <span className="block text-muted-foreground">
-          {dayInWords(madeBy.day)}, prompt {madeBy.promptVersion}. The file says: {checked.solvedBlind} solved without the answers, {checked.changed}{' '}
-          changed, {checked.dropped} left out.
-        </span>
-      </Fact>
+      {notHere !== '' && (
+        <Fact name="Not in it">
+          <span lang={explainIn}>
+            <ExplainText text={notHere} lang={lang} />
+          </span>
+        </Fact>
+      )}
+      {tags.length > 0 && <Fact name="Search words">{tags.join(', ')}</Fact>}
+      <Origin course={course} />
     </>
   );
 }
 
-function Check({ check, bytes }: { check: NonNullable<CourseUnderReview['check']>; bytes: number }) {
+interface RoughWordsProps {
+  found: CourseUnderReview;
+  course: OwnCourse;
+  isBusy: boolean;
+}
+
+/** The owner can mark a course that waits or is public, unless its author has said it. The file stays as it is. */
+function RoughWords({ found: { rough, state, version }, course, isBusy }: RoughWordsProps) {
+  return (
+    <Fact name="Rough words">
+      {rough ? 'Marked "Has rough words" for learners.' : 'Not marked.'} The author says that it has {course.rough ? 'some' : 'none'}.
+      {!course.rough && (state === 'waiting' || state === 'public') && (
+        <Form method="post" preventScrollReset>
+          <input type="hidden" name="version" value={version} />
+          <input type="hidden" name="rough" value={rough ? 'no' : 'yes'} />
+          <TextButton type="submit" name="intent" value={INTENT.ROUGH} disabled={isBusy}>
+            {rough ? 'Take the mark off' : 'Mark it: has rough words'}
+          </TextButton>
+        </Form>
+      )}
+    </Fact>
+  );
+}
+
+function Check({ check, bytes, places }: { check: NonNullable<CourseUnderReview['check']>; bytes: number; places: ExercisePlaces }) {
   return (
     <Fact name="Server">
       The server read it again: {check.total - check.faults.length} of {check.total} exercises pass, {Math.ceil(bytes / 1000)} of{' '}
       {OWN_COURSE_BYTES / 1000} KB.
       {check.faults.map(({ at, says }) => (
         <span key={at} className="block">
-          <ExerciseLink exerciseId={at}>{at}</ExerciseLink> {says}
+          <ExerciseLink exerciseId={at}>{places.get(at)}</ExerciseLink> {says}
         </span>
       ))}
     </Fact>
@@ -78,7 +145,7 @@ function recordInWords({ public: published, refused, takenDown, accountSince }: 
   return `${published} public, ${refused} refused${down}, account since ${dayInWords(accountSince)}`;
 }
 
-export function CourseFacts({ found }: { found: CourseUnderReview }) {
+export function CourseFacts({ found, isBusy }: { found: CourseUnderReview; isBusy: boolean }) {
   const { course, publicName, version, state, day, publicVersion, check, bytes, author, reason, licence } = found;
   return (
     <dl className="mt-4 border-t">
@@ -93,7 +160,8 @@ export function CourseFacts({ found }: { found: CourseUnderReview }) {
           <span className="block text-muted-foreground">{MAY_OBJECT}</span>
         </Fact>
       )}
-      {check !== null && <Check check={check} bytes={bytes} />}
+      {course !== null && <RoughWords found={found} course={course} isBusy={isBusy} />}
+      {course !== null && check !== null && <Check check={check} bytes={bytes} places={exercisePlaces(course.parts)} />}
       <Fact name="Author">{recordInWords(author)}</Fact>
       <Fact name="Licence">{licence}</Fact>
     </dl>

@@ -1,6 +1,6 @@
 /**
  * Who wrote a course, what was checked and who read it: one paragraph, the same everywhere. It comes from what
- * the course says about itself, except for the reader of it.
+ * the course says about itself, except for the reader of it and the mark for rough words.
  */
 import { useTranslation } from 'react-i18next';
 
@@ -16,11 +16,13 @@ export interface CourseClaimsProps {
   isMadeHere: boolean;
   /** The fluent person who read this version, or null. For a shared course it is the server's word, not the file's. */
   readBy: string | null;
+  /** Has rough words. For a shared course it is the server's word too, where the owner can add the mark. */
+  rough: boolean;
 }
 
-export function CourseClaims({ course, isMadeHere, readBy }: CourseClaimsProps) {
+export function CourseClaims({ course, isMadeHere, readBy, rough }: CourseClaimsProps) {
   const { t, i18n } = useTranslation('own');
-  const { madeBy, checked, lang, rough } = course;
+  const { madeBy, checked, lang } = course;
   const day = formatDay(madeBy.day, { uiLanguage: i18n.language, withYear: true });
   /** A pasted answer, a file and a course by others can claim any model, so that is called a claim. */
   function writtenSentence(): string {

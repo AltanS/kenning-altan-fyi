@@ -29,7 +29,7 @@ function clientFor({ status = 200, body = null, text, seen = [] }: Canned) {
   });
 }
 
-const answerFor = (sent: JsonValue): JsonValue => ({ course: sent, sharedBy: null, readBy: 'Deniz', day: '2026-12-26', licence: 'cc0-1.0' });
+const answerFor = (sent: JsonValue): JsonValue => ({ course: sent, sharedBy: null, readBy: 'Deniz', rough: false, day: '2026-12-26', licence: 'cc0-1.0' });
 const asJson = (value: OwnCourse): JsonValue => JSON.parse(JSON.stringify(value));
 
 describe('one course from the community', () => {

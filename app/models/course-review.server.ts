@@ -107,6 +107,8 @@ export interface CourseUnderReview {
   /** What the checker of today says, not what it said when the course came in. */
   check: ExerciseCheck | null;
   bytes: number;
+  /** Whether learners read "Has rough words". What the author says stands in the course. */
+  rough: boolean;
   publicName: string | null;
   reason: string | null;
   licence: string;
@@ -138,7 +140,7 @@ export async function readCourseUnderReview(db: DictionaryDb, { courseId, versio
     readOpenReports(db, courseId),
     row.body === null ? null : checkExercises(row.body),
   ]);
-  const { state, title, body: course, bytes, publicName, reason, licence } = row;
+  const { state, title, body: course, bytes, rough, publicName, reason, licence } = row;
   const publicVersion = inState('public')?.version ?? null;
   // The versions come newest first.
   const before = versions.find((entry) => entry.version < row.version && (entry.state === 'public' || entry.state === 'replaced'));
@@ -151,6 +153,7 @@ export async function readCourseUnderReview(db: DictionaryDb, { courseId, versio
     course,
     check,
     bytes,
+    rough,
     publicName,
     reason,
     licence,

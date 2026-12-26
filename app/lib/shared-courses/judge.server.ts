@@ -3,14 +3,14 @@
  * checks, but a request does not have to come from our app.
  *
  * THE WORK IS BOUNDED BEFORE IT IS DONE. The checker compares every right and wrong answer with every other one, so
- * `ownCourseSchema` counts the answers written out before anything is checked, and other requests get their turn
- * between two exercises.
+ * `ownCourseSchema` counts the answers written out before anything is checked. A course at all limits still takes
+ * seconds, so other requests get their turn between two answers.
  */
 import { createHash } from 'node:crypto';
 import { setImmediate as othersFirst } from 'node:timers/promises';
 
 import type { JsonValue } from '#app/lib/json';
-import { faultsOf, toExercise } from '#app/lib/own-course/check';
+import { faultSteps, toExercise } from '#app/lib/own-course/check';
 import type { ItemDraft } from '#app/lib/own-course/draft';
 import { OWN_COURSE_BYTES, ownCourseSchema, type OwnCourse, type OwnItem, type OwnPart } from '#app/lib/own-course/format';
 import { COURSE_LIMITS, type CourseFault } from '#app/lib/shared-courses/contract';
@@ -65,8 +65,7 @@ export async function checkExercises(course: OwnCourse): Promise<ExerciseCheck> 
   let total = 0;
   for (const part of course.parts) {
     for (const item of part.items) {
-      await othersFirst();
-      const [says] = faultsOfItem({ course, part, item });
+      const [says] = await faultsOfItem({ course, part, item });
       if (says !== undefined) faults.push({ at: item.id, says });
       total += 1;
     }
@@ -74,10 +73,16 @@ export async function checkExercises(course: OwnCourse): Promise<ExerciseCheck> 
   return { total, faults };
 }
 
-function faultsOfItem({ course, part, item }: { course: OwnCourse; part: OwnPart; item: OwnItem }): string[] {
+async function faultsOfItem({ course, part, item }: { course: OwnCourse; part: OwnPart; item: OwnItem }): Promise<string[]> {
   const { lang, explainIn } = course;
   const exercise = toExercise({ id: item.id, item: toDraft(item), explainIn });
-  return faultsOf({ exercise, lang, mistakes: part.mistakes.map((mistake) => mistake.id) });
+  const steps = faultSteps({ exercise, lang, mistakes: part.mistakes.map((mistake) => mistake.id) });
+  let step = steps.next();
+  while (step.done !== true) {
+    await othersFirst();
+    step = steps.next();
+  }
+  return step.value;
 }
 
 /** The one difference between a stored exercise and what `toExercise` takes: "choose" has one answer, not a list. */

@@ -3,6 +3,7 @@
  */
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
+import { setImmediate } from 'node:timers/promises';
 
 import type { JsonObject, JsonValue } from '#app/lib/json';
 import type { OwnCourse, OwnItem, OwnPart } from '#app/lib/own-course/format';
@@ -150,6 +151,22 @@ describe('a shared course', () => {
     const started = performance.now();
     assert.deepEqual(await faultsIn(sampleCourse({ parts: [samplePart({ items })] })), [': more than 700 answers written out']);
     assert.ok(performance.now() - started < 1_000, 'it was counted, not checked');
+  });
+
+  it('lets others go first between two answers, because a full course takes seconds', async () => {
+    const short = samplePart().items.slice(1);
+    const parts = [samplePart({ items: [translation('ex0001', [pattern('a', 6)]), ...short] })];
+    // 64 answers of the first exercise, and one right and one wrong answer in each of the others.
+    const answers = 64 + 2 * short.length;
+    let isDone = false;
+    const judging = judgeCourse(sent(sampleCourse({ parts }))).finally(() => {
+      isDone = true;
+    });
+    for (let turn = 0; turn < answers; turn += 1) {
+      assert.ok(!isDone, `it left only ${turn} turns to others`);
+      await setImmediate();
+    }
+    assert.ok((await judging).ok);
   });
 
   it('is the same course under another id, version, day and model', async () => {

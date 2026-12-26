@@ -15,8 +15,9 @@ const SLIP_WEIGHT = { mark: 1, letter: 2, typo: 3 } as const satisfies Record<Sl
 
 function closestKey({ keys, typed, lang }: { keys: readonly string[]; typed: string; lang: Lang }): string {
   const given = normalise(typed, lang);
-  const distanceTo = (key: string): number => editDistance({ from: given, to: normalise(key, lang) });
-  return keys.toSorted((a, b) => distanceTo(a) - distanceTo(b))[0] ?? '';
+  // Measured once for each key. Inside a sort it was measured twice for every comparison, which took seconds for a long sentence with 64 keys.
+  const distances = keys.map((key) => editDistance({ from: given, to: normalise(key, lang) }));
+  return keys[distances.indexOf(Math.min(...distances))] ?? '';
 }
 
 /** The named wrong answer that was typed. `loosely` also reads one with its apostrophe left out. */

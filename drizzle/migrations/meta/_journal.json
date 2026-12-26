@@ -260,6 +260,13 @@
       "when": 1798318063367,
       "tag": "0036_curly_alice",
       "breakpoints": true
+    },
+    {
+      "idx": 37,
+      "version": "7",
+      "when": 1798320899252,
+      "tag": "0037_overrated_lucky_pierre",
+      "breakpoints": true
     }
   ]
 }

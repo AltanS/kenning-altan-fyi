@@ -6,7 +6,7 @@ import { decide, newOperator, newReader, openPage, publish, report, routes, rows
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { eq } from 'drizzle-orm';
+import { desc, eq } from 'drizzle-orm';
 import { RouterContextProvider } from 'react-router';
 
 import { COURSE_LIMITS, courseListSchema } from '../../../app/lib/shared-courses/contract';
@@ -29,7 +29,7 @@ async function list(search: string) {
 
 describe('the public list', () => {
   it('names a course with what a learner needs to choose, and nothing else', async () => {
-    const { course } = await publicCourse({ lang: 'es', level: 'C1', explainIn: 'de' }, 'Marta');
+    const { course } = await publicCourse({ lang: 'es', level: 'C1', explainIn: 'de', rough: true }, 'Marta');
     const response = await openPage('/api/v2/courses?lang=es&level=C1&explainIn=de');
     assert.deepEqual((await response.json()).courses, [
       {
@@ -44,12 +44,13 @@ describe('the public list', () => {
         exercises: 8,
         sharedBy: 'Marta',
         readBy: null,
+        rough: true,
         day: today(),
       },
     ]);
   });
 
-  it('filters, and has pages', async () => {
+  it('filters, has pages, and begins with the newest', async () => {
     const { course, operator, author } = await publicCourse({ level: 'B2' });
     const [row] = await rowsOf(course.id);
     assert.ok(row);
@@ -62,6 +63,8 @@ describe('the public list', () => {
     const second = await list('?level=B2&page=2');
     assert.deepEqual([first.total, first.pages, first.page, first.courses.length], [more + 1, 2, 1, COURSE_LIMITS.page]);
     assert.equal(new Set([...first.courses, ...second.courses].map(({ id }) => id)).size, more + 1);
+    const rows = await getRawDb().select({ id: sharedCourses.courseId }).from(sharedCourses).where(eq(sharedCourses.level, 'B2')).orderBy(desc(sharedCourses.decidedAt));
+    assert.deepEqual([...first.courses, ...second.courses].map(({ id }) => id), rows.map(({ id }) => id), 'the newest is first, also over two pages');
     assert.deepEqual((await list('?level=B2&page=9')).courses, []);
     assert.deepEqual(await list('?level=B2&lang=de'), { courses: [], page: 1, pages: 1, total: 0 });
     for (const wrong of ['?lang=xx', '?page=0', '?level=%00', '?page=-1']) {

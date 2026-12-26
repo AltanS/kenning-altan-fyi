@@ -81,3 +81,69 @@ export function sampleCourse(over: Partial<OwnCourse> = {}): OwnCourse {
     ...over,
   };
 }
+
+const asked = {
+  before: { who: 'Ayşe', text: 'Neredesin?', meaning: 'Where are you now?' },
+  other: [],
+  situation: 'Your friend calls you.',
+  why: 'Because of {ev}.',
+  meaning: 'I am at home.',
+};
+
+interface SampleKinds {
+  choose: Extract<OwnItem, { type: 'choose' }>;
+  order: Extract<OwnItem, { type: 'order' }>;
+  translate: Extract<OwnItem, { type: 'translate' }>;
+}
+
+/** One exercise of each other kind. The gap is `sampleItem`. */
+export const sampleKinds: SampleKinds = {
+  choose: {
+    ...asked,
+    id: 'ex0009',
+    type: 'choose',
+    sentence: 'Ben ___ değilim.',
+    hint: 'okul',
+    answers: ['okulda'],
+    wrong: [
+      { answer: 'okulde', mistake: 'person' },
+      { answer: 'okula', mistake: 'person' },
+    ],
+  },
+  order: { ...asked, id: 'ex0010', type: 'order', chips: ['evdeyim', 'şimdi', 'ben'], answers: ['Ben şimdi evdeyim', 'Şimdi ben evdeyim'], wrong: [] },
+  translate: {
+    ...asked,
+    id: 'ex0011',
+    type: 'translate',
+    answers: ['(Ben) [evdeyim|evimdeyim].'],
+    other: [{ answer: '[Evde|Burada] duruyorum.', says: 'It says that you {stand} there.' }],
+    wrong: [{ answer: 'Ben evim.', mistake: 'person' }],
+  },
+};
+
+/** A course that has something in every field, for a page that must not leave one out. */
+export function fullCourse(): OwnCourse {
+  const part = samplePart();
+  const side = { one: { target: 'ev|de|', meaning: 'at home', says: 'It {rests}.' }, other: { target: 'ev|e|', meaning: 'to home', says: 'It moves.' } };
+  const { choose, order, translate } = sampleKinds;
+  const second = samplePart({
+    id: 'p2',
+    title: 'At school',
+    goal: 'Say where {others} are.',
+    rule: { ...part.rule, short: 'The place comes first.', body: 'First text.\n\nSecond text.' },
+    mistakes: [{ id: 'place', say: 'The {place} is another one.' }],
+    items: part.items.map(({ id }, at) => ({ ...sampleItem(`two${id.slice(3)}`, `Yer${at}`), wrong: [{ answer: 'oturuyoruz', mistake: 'place' }] })),
+  });
+  return sampleCourse({
+    version: 3,
+    level: 'B1',
+    assumes: ['the letters', 'the {ben} form'],
+    tags: ['locative', 'where am I'],
+    notHere: 'The way {to} a place is not in it.',
+    rough: true,
+    from: { id: 'abcdefgh12345678', version: 41 },
+    parts: [{ ...part, rule: { ...part.rule, mixUp: side }, items: [...part.items, choose, order, translate] }, second],
+    madeBy: { advanced: 'vendor/writer', fast: 'other/reader', how: 'paste', promptVersion: 42, day: '2026-11-05' },
+    checked: { solvedBlind: 43, changed: 44, dropped: 45, checks: ['code', 'solved', 'wrong-answers'], keptAgainst: 46 },
+  });
+}

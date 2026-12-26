@@ -9,7 +9,7 @@ import { sharedCoursePath } from '#app/lib/shared-courses/paths';
 
 /** One course of the list. `localVersion` is the version on this device, or null. */
 export function ListRow({ card, localVersion }: { card: CourseCard; localVersion: number | null }) {
-  const { t } = useTranslation('shared');
+  const { t } = useTranslation(['shared', 'own']);
   const here = hereOf({ local: localVersion, offered: card.version });
   const size = t('size', { count: card.parts, level: card.level, items: card.exercises });
   const by = card.sharedBy === null ? t('noName') : t('by', { name: card.sharedBy });
@@ -27,6 +27,7 @@ export function ListRow({ card, localVersion }: { card: CourseCard; localVersion
         <span className="mt-0.5 block text-xs break-words text-muted-foreground">
           {size}, {by}
         </span>
+        {card.rough && <span className="mt-1 block text-xs">{t('own:rough')}</span>}
         {card.readBy !== null && (
           <span className="mt-1 flex items-center gap-2 text-xs">
             <Check aria-hidden="true" className="size-4 text-success" />

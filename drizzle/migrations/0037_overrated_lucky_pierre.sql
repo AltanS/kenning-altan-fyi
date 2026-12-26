@@ -1,0 +1,1 @@
+ALTER TABLE "shared_courses" ADD COLUMN "rough" boolean DEFAULT false NOT NULL;

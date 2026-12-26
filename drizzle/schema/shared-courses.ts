@@ -16,7 +16,7 @@
  * A REPORT NAMES NOBODY, unless a signed-in person asked for an answer. It has no column for an address.
  */
 import { sql, type InferInsertModel, type InferSelectModel } from 'drizzle-orm';
-import { check, foreignKey, index, integer, jsonb, pgTable, primaryKey, text, timestamp, uniqueIndex, uuid } from 'drizzle-orm/pg-core';
+import { boolean, check, foreignKey, index, integer, jsonb, pgTable, primaryKey, text, timestamp, uniqueIndex, uuid } from 'drizzle-orm/pg-core';
 
 import type { ExplainLang, Lang } from '#app/lib/lang';
 import type { OwnCourse } from '#app/lib/own-course/format';
@@ -41,6 +41,8 @@ export const sharedCourses = pgTable(
     goal: text('goal').notNull(),
     body: jsonb('body').$type<OwnCourse>(),
     bytes: integer('bytes').notNull(),
+    /** Learners read "Has rough words": the author says so, or the owner marked it. The body stays as it was sent. */
+    rough: boolean('rough').default(false).notNull(),
     /** The id of the `COURSE_LICENCE` that the author ticked, and when. */
     licence: text('licence').notNull(),
     licenceAgreedAt: timestamp('licence_agreed_at', { withTimezone: true }).notNull(),
