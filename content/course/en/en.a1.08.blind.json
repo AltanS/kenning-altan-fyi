@@ -144,6 +144,18 @@
     "claude/sonnet-5-6": []
    }
   },
+  "en.a1.08.25": {
+   "hash": "e01a28986aa890dd",
+   "solvers": {
+    "claude/sonnet-5-6": []
+   }
+  },
+  "en.a1.08.26": {
+   "hash": "3be2d4c862182401",
+   "solvers": {
+    "claude/sonnet-5-6": []
+   }
+  },
   "en.a1.08.27": {
    "hash": "284620c061f88024",
    "solvers": {

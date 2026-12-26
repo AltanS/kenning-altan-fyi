@@ -72,10 +72,10 @@
     "claude/opus-5-6": []
    }
   },
-  "tr.a1.04.13": {
-   "hash": "88a6a5740af91984",
+  "tr.a1.04.32": {
+   "hash": "9e7dbe5489aed0cc",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/sonnet-5-6": []
    }
   },
   "tr.a1.04.14": {
@@ -126,10 +126,10 @@
     "claude/opus-5-6": []
    }
   },
-  "tr.a1.04.22": {
-   "hash": "93160f6d60bf7933",
+  "tr.a1.04.33": {
+   "hash": "6318fe2841550ff4",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/sonnet-5-6": []
    }
   },
   "tr.a1.04.23": {
@@ -162,10 +162,12 @@
     "claude/opus-5-6": []
    }
   },
-  "tr.a1.04.28": {
-   "hash": "a18bfa9fb98101e3",
+  "tr.a1.04.34": {
+   "hash": "35f64abce0fa2e20",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/sonnet-5-6": [
+     "Fatura masanın üstünde."
+    ]
    }
   },
   "tr.a1.04.29": {

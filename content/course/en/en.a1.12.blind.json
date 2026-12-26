@@ -36,6 +36,12 @@
     "claude/sonnet-5-6": []
    }
   },
+  "en.a1.12.07": {
+   "hash": "11a2722eed63c1e8",
+   "solvers": {
+    "claude/sonnet-5-6": []
+   }
+  },
   "en.a1.12.08": {
    "hash": "944c8ede22c1c49b",
    "solvers": {
@@ -116,6 +122,18 @@
   },
   "en.a1.12.21": {
    "hash": "d9bbca23a4511cb4",
+   "solvers": {
+    "claude/sonnet-5-6": []
+   }
+  },
+  "en.a1.12.22": {
+   "hash": "0ca89f2308e113e1",
+   "solvers": {
+    "claude/sonnet-5-6": []
+   }
+  },
+  "en.a1.12.23": {
+   "hash": "fa7d2ae1282a715f",
    "solvers": {
     "claude/sonnet-5-6": []
    }

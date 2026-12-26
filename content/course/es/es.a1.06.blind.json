@@ -121,11 +121,9 @@
    }
   },
   "es.a1.06.21": {
-   "hash": "318062b5d1af6e09",
+   "hash": "11cd8c98fab1f9b6",
    "solvers": {
-    "claude/sonnet-5-6": [
-     "¿Hay aseos aquí?"
-    ]
+    "claude/sonnet-5-6": []
    }
   },
   "es.a1.06.22": {
@@ -147,7 +145,7 @@
    }
   },
   "es.a1.06.25": {
-   "hash": "0ef7cd45a0ed4264",
+   "hash": "ba980d687fb672be",
    "solvers": {
     "claude/sonnet-5-6": []
    }

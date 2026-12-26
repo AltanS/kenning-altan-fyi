@@ -25,9 +25,9 @@
    }
   },
   "tr.scene.yol.5": {
-   "hash": "04d76a72d33bda99",
+   "hash": "ebb3831a18f66c39",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/sonnet-5-6": []
    }
   },
   "tr.scene.yol.6": {

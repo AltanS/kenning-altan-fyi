@@ -49,9 +49,9 @@
    }
   },
   "tr.a1.06.09": {
-   "hash": "89a93d67a1f328e3",
+   "hash": "4d5018f7147bebbf",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/sonnet-5-6": []
    }
   },
   "tr.a1.06.10": {

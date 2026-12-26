@@ -102,6 +102,34 @@
     "claude/opus-5-6": []
    }
   },
+  "tr.a1.07.28": {
+   "hash": "cf2e003a06a6afbb",
+   "solvers": {
+    "claude/sonnet-5-6": [
+     "Gelir misin?"
+    ]
+   }
+  },
+  "tr.a1.07.29": {
+   "hash": "b0142da17bc004a2",
+   "solvers": {
+    "claude/sonnet-5-6": []
+   }
+  },
+  "tr.a1.07.30": {
+   "hash": "daf4c39f0d4ffad9",
+   "solvers": {
+    "claude/sonnet-5-6": [
+     "Çalışır mı?"
+    ]
+   }
+  },
+  "tr.a1.07.31": {
+   "hash": "0f87d9c5facd8b07",
+   "solvers": {
+    "claude/sonnet-5-6": []
+   }
+  },
   "tr.a1.07.18": {
    "hash": "da4fa50a627be4a2",
    "solvers": {
@@ -133,11 +161,9 @@
    }
   },
   "tr.a1.07.23": {
-   "hash": "d0a98e8911437517",
+   "hash": "5634a9297f71676a",
    "solvers": {
-    "claude/opus-5-6": [
-     "Şu an ne yapıyorsun?"
-    ]
+    "claude/sonnet-5-6": []
    }
   },
   "tr.a1.07.24": {

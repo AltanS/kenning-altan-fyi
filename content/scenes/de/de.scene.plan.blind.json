@@ -6,6 +6,12 @@
     "claude/sonnet-5-6": []
    }
   },
+  "de.scene.plan.2": {
+   "hash": "9072c01e7cf99986",
+   "solvers": {
+    "claude/sonnet-5-6": []
+   }
+  },
   "de.scene.plan.3": {
    "hash": "f91e538f3eb04ffc",
    "solvers": {

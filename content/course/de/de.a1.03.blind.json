@@ -131,6 +131,18 @@
    "solvers": {
     "claude/sonnet-5-6": []
    }
+  },
+  "de.a1.03.23": {
+   "hash": "3dcd348903e4957e",
+   "solvers": {
+    "claude/sonnet-5-6": []
+   }
+  },
+  "de.a1.03.24": {
+   "hash": "14c8d656fd1ab44c",
+   "solvers": {
+    "claude/sonnet-5-6": []
+   }
   }
  }
 }

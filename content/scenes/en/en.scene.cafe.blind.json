@@ -12,6 +12,12 @@
     "claude/sonnet-5-6": []
    }
   },
+  "en.scene.cafe.3": {
+   "hash": "c98e128aaea5fe0e",
+   "solvers": {
+    "claude/sonnet-5-6": []
+   }
+  },
   "en.scene.cafe.4": {
    "hash": "2a24bbfb75d172b5",
    "solvers": {
@@ -20,6 +26,12 @@
   },
   "en.scene.cafe.5": {
    "hash": "e8ff0c9b4904e582",
+   "solvers": {
+    "claude/sonnet-5-6": []
+   }
+  },
+  "en.scene.cafe.6": {
+   "hash": "deddba7fdd327030",
    "solvers": {
     "claude/sonnet-5-6": []
    }

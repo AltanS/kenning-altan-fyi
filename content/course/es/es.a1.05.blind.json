@@ -121,19 +121,15 @@
    }
   },
   "es.a1.05.21": {
-   "hash": "6553727eb5e5dbc0",
+   "hash": "08e5a48a52c622e7",
    "solvers": {
-    "claude/sonnet-5-6": [
-     "¿Dónde está mi mochila?"
-    ]
+    "claude/sonnet-5-6": []
    }
   },
   "es.a1.05.22": {
-   "hash": "5dbce81607dfa651",
+   "hash": "5e43a8232ce17b0a",
    "solvers": {
-    "claude/sonnet-5-6": [
-     "Pablo es todavía muy joven."
-    ]
+    "claude/sonnet-5-6": []
    }
   },
   "es.a1.05.23": {
@@ -143,7 +139,7 @@
    }
   },
   "es.a1.05.24": {
-   "hash": "876dba4c7c7a6dca",
+   "hash": "876ed9393fbbbebd",
    "solvers": {
     "claude/sonnet-5-6": []
    }

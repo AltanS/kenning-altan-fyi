@@ -55,11 +55,9 @@
    }
   },
   "tr.a1.09.10": {
-   "hash": "cccf4819a404c2e5",
+   "hash": "d9ffc0ea7b3c4063",
    "solvers": {
-    "claude/opus-5-6": [
-     "Bizim arabamız"
-    ]
+    "claude/sonnet-5-6": []
    }
   },
   "tr.a1.09.11": {
@@ -69,31 +67,27 @@
    }
   },
   "tr.a1.09.12": {
-   "hash": "4d1a39466ebbcce7",
+   "hash": "e8daa24f912899bf",
    "solvers": {
-    "claude/opus-5-6": [
-     "Benim bisikletim"
-    ]
+    "claude/sonnet-5-6": []
    }
   },
   "tr.a1.09.13": {
-   "hash": "43e5e675c7fd33ef",
+   "hash": "f227c1365067e594",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/sonnet-5-6": []
    }
   },
   "tr.a1.09.14": {
-   "hash": "b4cd5abdea6d242d",
+   "hash": "963eadb9dd642da8",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/sonnet-5-6": []
    }
   },
   "tr.a1.09.15": {
-   "hash": "c26d4326aece6af8",
+   "hash": "6d40ff16d126613b",
    "solvers": {
-    "claude/opus-5-6": [
-     "Senin adın"
-    ]
+    "claude/sonnet-5-6": []
    }
   },
   "tr.a1.09.16": {
@@ -103,9 +97,9 @@
    }
   },
   "tr.a1.09.17": {
-   "hash": "5c9cf849db0808ad",
+   "hash": "01f54fa49423237c",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/sonnet-5-6": []
    }
   },
   "tr.a1.09.18": {
@@ -133,9 +127,9 @@
    }
   },
   "tr.a1.09.22": {
-   "hash": "1a54a473e0dae364",
+   "hash": "7be3479286fb7a0a",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/sonnet-5-6": []
    }
   },
   "tr.a1.09.23": {

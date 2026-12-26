@@ -1,5 +1,11 @@
 {
  "items": {
+  "en.a1.11.01": {
+   "hash": "9b66f5e5442ebefe",
+   "solvers": {
+    "claude/sonnet-5-6": []
+   }
+  },
   "en.a1.11.02": {
    "hash": "31f0a04821ea5a20",
    "solvers": {

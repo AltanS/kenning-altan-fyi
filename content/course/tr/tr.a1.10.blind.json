@@ -73,11 +73,9 @@
    }
   },
   "tr.a1.10.13": {
-   "hash": "2924f9b948ea8a2c",
+   "hash": "087e1139d7e0bec4",
    "solvers": {
-    "claude/opus-5-6": [
-     "erkek kardeşi"
-    ]
+    "claude/sonnet-5-6": []
    }
   },
   "tr.a1.10.14": {

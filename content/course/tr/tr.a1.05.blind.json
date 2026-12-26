@@ -157,11 +157,9 @@
    }
   },
   "tr.a1.05.27": {
-   "hash": "27bc642f7796d1a7",
+   "hash": "a9502084adb5dedc",
    "solvers": {
-    "claude/opus-5-6": [
-     "Otobüse bindik."
-    ]
+    "claude/sonnet-5-6": []
    }
   },
   "tr.a1.05.28": {

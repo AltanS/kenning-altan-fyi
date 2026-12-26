@@ -127,11 +127,9 @@
    }
   },
   "es.a1.07.22": {
-   "hash": "1820aae97b52ec6e",
+   "hash": "8d45432852dfdd70",
    "solvers": {
-    "claude/sonnet-5-6": [
-     "Tengo que comprar el pan."
-    ]
+    "claude/sonnet-5-6": []
    }
   },
   "es.a1.07.23": {
@@ -141,15 +139,13 @@
    }
   },
   "es.a1.07.24": {
-   "hash": "b4791573ebd118b0",
+   "hash": "f85f7152d31a0258",
    "solvers": {
-    "claude/sonnet-5-6": [
-     "¿Qué edad tiene Emma?"
-    ]
+    "claude/sonnet-5-6": []
    }
   },
   "es.a1.07.25": {
-   "hash": "b588f47cfef0a9e6",
+   "hash": "8704be75d191e682",
    "solvers": {
     "claude/sonnet-5-6": []
    }

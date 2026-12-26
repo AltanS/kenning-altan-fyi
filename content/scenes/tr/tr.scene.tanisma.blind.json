@@ -7,9 +7,9 @@
    }
   },
   "tr.scene.tanisma.2": {
-   "hash": "f56254abe5ce9200",
+   "hash": "21386983c116e937",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/sonnet-5-6": []
    }
   },
   "tr.scene.tanisma.3": {

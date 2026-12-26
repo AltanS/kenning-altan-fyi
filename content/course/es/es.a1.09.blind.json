@@ -135,9 +135,11 @@
    }
   },
   "es.a1.09.23": {
-   "hash": "28ea9261b5e7c7ca",
+   "hash": "54b10d5eea35c0e5",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [
+     "Me gusta mucho cocinar."
+    ]
    }
   },
   "es.a1.09.24": {

@@ -39,11 +39,9 @@
    }
   },
   "es.scene.plan.7": {
-   "hash": "a24718da3f788d63",
+   "hash": "5292a1f14f895517",
    "solvers": {
-    "claude/sonnet-5-6": [
-     "¡Estupendo! ¡Nos vemos el domingo, Lucía!"
-    ]
+    "claude/sonnet-5-6": []
    }
   }
  }

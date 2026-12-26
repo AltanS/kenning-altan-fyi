@@ -90,6 +90,12 @@
     "claude/sonnet-5-6": []
    }
   },
+  "en.a1.07.16": {
+   "hash": "1ceda61e717b2ee5",
+   "solvers": {
+    "claude/sonnet-5-6": []
+   }
+  },
   "en.a1.07.17": {
    "hash": "42b070c1794d61c6",
    "solvers": {

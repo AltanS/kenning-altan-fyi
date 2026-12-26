@@ -163,9 +163,9 @@
    }
   },
   "tr.a1.03.28": {
-   "hash": "cd0db54905b9b2ca",
+   "hash": "9de3ff321002682e",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/sonnet-5-6": []
    }
   },
   "tr.a1.03.29": {
@@ -175,9 +175,9 @@
    }
   },
   "tr.a1.03.30": {
-   "hash": "7d619a3efbfdd557",
+   "hash": "1a30032d15ccbc67",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/sonnet-5-6": []
    }
   },
   "tr.a1.03.31": {

@@ -79,7 +79,7 @@
    }
   },
   "es.a1.08.14": {
-   "hash": "22b8a84f6e04140d",
+   "hash": "0d867d5d6ec18a05",
    "solvers": {
     "claude/sonnet-5-6": []
    }
@@ -127,11 +127,9 @@
    }
   },
   "es.a1.08.22": {
-   "hash": "8e3ecad9c40bce9e",
+   "hash": "0d8db6701ec58118",
    "solvers": {
-    "claude/sonnet-5-6": [
-     "Lena va a comprarse un coche."
-    ]
+    "claude/sonnet-5-6": []
    }
   },
   "es.a1.08.23": {

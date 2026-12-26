@@ -169,11 +169,9 @@
    }
   },
   "tr.a1.11.29": {
-   "hash": "3b95e73241771dd6",
+   "hash": "28f0e26cd0f5aeb9",
    "solvers": {
-    "claude/opus-5-6": [
-     "Bir şey yedin mi?"
-    ]
+    "claude/sonnet-5-6": []
    }
   }
  }
