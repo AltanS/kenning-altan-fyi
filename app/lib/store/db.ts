@@ -15,7 +15,16 @@ export interface Tally {
   lastReviewedAt: number;
 }
 
-/** A row of the old build that this build cannot read, kept as it was. The export file contains it. */
+/** Where a row came from that this build cannot read. The full `source` is one of these, a colon and the table. */
+export const ASIDE = {
+  server: 'server',
+  oldDatabase: 'legacy',
+  oldDocument: 'old-document',
+  file: 'backup',
+  oldFile: 'old-backup',
+} as const;
+
+/** A row that this build cannot read, kept as it was. The export file contains it, and each start tries it again. */
 export interface QuarantinedRow {
   source: string;
   id: string;
@@ -23,7 +32,7 @@ export interface QuarantinedRow {
 }
 
 export interface KenningDbOptions {
-  /** Only a test passes a name. */
+  /** Each account has a database of its own (databases.ts). */
   name?: string;
   /** Another tab upgraded or erased the store. This tab has let go of it and cannot use it any more. */
   onClosed?: () => void;

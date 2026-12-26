@@ -8,6 +8,7 @@ import { z } from 'zod';
 
 import { jsonValueSchema, type JsonValue } from '#app/lib/json';
 import { LANGS } from '#app/lib/lang';
+import { deviceClock, type DeviceClock } from '#app/lib/store/clock';
 import {
   EXPECTED_USER_HEADER,
   SYNC_COLLECTIONS,
@@ -44,6 +45,8 @@ export interface SyncHttpOptions {
   /** Ends every request, when the session ends. */
   signal: AbortSignal;
   fetch?: typeof globalThis.fetch;
+  /** Every answer of the server says what time it is. */
+  clock?: Pick<DeviceClock, 'learnFrom'>;
 }
 
 /** A phone that lost its network can leave a request open for minutes. */
@@ -81,7 +84,7 @@ const languagesSchema = z.object({ languages: z.record(z.string(), z.enum(LANGS)
 const oldDocumentSchema = z.object({ blobVersion: z.number(), payload: jsonValueSchema });
 const refusalSchema = z.object({ error: z.string() });
 
-export function createSyncHttp({ userId, signal, fetch = globalThis.fetch }: SyncHttpOptions): SyncHttp {
+export function createSyncHttp({ userId, signal, fetch = globalThis.fetch, clock = deviceClock }: SyncHttpOptions): SyncHttp {
   async function send({ path, method, body }: Request): Promise<Response> {
     const headers = new Headers({ [SYNC_HEADER]: String(SYNC_VERSION), [EXPECTED_USER_HEADER]: String(userId) });
     if (body !== undefined) headers.set('Content-Type', 'application/json');
@@ -103,6 +106,8 @@ export function createSyncHttp({ userId, signal, fetch = globalThis.fetch }: Syn
 
   async function ask<T>({ schema, ...request }: Request & { schema: z.ZodType<T> }): Promise<T> {
     const response = await send(request);
+    // Not from a hotel's sign-in page.
+    if (response.headers.has(SYNC_HEADER)) clock.learnFrom(response);
     const failure = await failureOf(response);
     if (failure !== null) throw refusal({ path: request.path, response, failure });
     return readAnswer({ path: request.path, response, schema });

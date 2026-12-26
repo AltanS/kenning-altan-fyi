@@ -21,6 +21,7 @@ import { pauseSync } from '#app/lib/sync/session-pause';
 import { clearSyncSession, getSyncSession, setSyncSession } from '#app/lib/sync/sync-session';
 import { SYNC_PATHS, type WireRow } from '#app/lib/sync/wire';
 import { countingFold, NOW } from '../store/fixtures';
+import { quiet, until } from '../until';
 import { FakePage, installLocalStorage } from './browser';
 import { FakeServer, type Interceptor } from './fake-server';
 
@@ -99,13 +100,11 @@ describe('Erase while signed in', () => {
   });
 
   it('also when the store cannot be read, which is a reason to erase it', async () => {
-    values.clear();
-    values.set(STORAGE_KEYS.erasedAt, '123');
     const get = mock.method(appDevice.store.kv, 'get', () => Promise.reject(new Error('the disk is broken')));
     await erase();
     get.mock.restore();
     assert.equal(server.cookieUser, null);
-    assert.equal(reported.length, 1);
+    assert.deepEqual(reported, []);
   });
 
   it('asks nothing when nobody is signed in', async () => {
@@ -189,11 +188,6 @@ describe('a sign-out that is not owed', () => {
   });
 });
 
-/** Long enough for a sign-out that nothing holds up. */
-async function settle(): Promise<void> {
-  await new Promise((resolve) => setTimeout(resolve, 50));
-}
-
 describe('a page settles what is owed by itself', () => {
   const browser = new FakePage();
   let stop: (() => void) | null = null;
@@ -209,17 +203,16 @@ describe('a page settles what is owed by itself', () => {
     browser.remove();
   });
 
-  async function start(): Promise<void> {
-    const { store } = createDeviceStore({ fold: countingFold });
-    stop = watchOwedSignOut({ kv: store.kv, onSignedOut: () => void (signedOut += 1) });
-    await settle();
+  function start(): void {
+    stop = watchOwedSignOut({ onSignedOut: () => void (signedOut += 1) });
   }
 
   it('when it starts, also when the server has not said yet who is signed in', async () => {
     server.intercept = noNetwork;
     await erase();
     server.intercept = () => undefined;
-    await start();
+    start();
+    await until('the sign-out', () => signedOut > 0);
     assert.equal(server.cookieUser, null);
     assert.equal(signedOut, 1);
   });
@@ -227,23 +220,24 @@ describe('a page settles what is owed by itself', () => {
   it('when the network comes back, once', async () => {
     server.intercept = noNetwork;
     await erase();
-    await start();
+    start();
+    await until('the first try', () => server.count(SIGN_OUT) > 1);
+    await quiet();
     assert.equal(signedOut, 0);
     server.intercept = () => undefined;
     browser.goOnline();
-    await settle();
+    await until('the sign-out', () => signedOut > 0);
     browser.goOnline();
-    await settle();
+    await quiet();
     assert.equal(server.cookieUser, null);
     assert.equal(signedOut, 1);
     assert.equal(server.count(SIGN_OUT), 3, 'Erase, the start and the network');
   });
 
-  it('and costs everybody else nothing, not even an open store', async () => {
-    const kv = { get: mock.fn(async () => undefined), set: async () => undefined };
-    stop = watchOwedSignOut({ kv, onSignedOut: () => void (signedOut += 1) });
-    await settle();
-    assert.equal(kv.get.mock.callCount(), 0);
+  it('and costs everybody else nothing', async () => {
+    start();
+    browser.goOnline();
+    await quiet();
     assert.deepEqual([server.seen.length, signedOut, server.cookieUser], [0, 0, ME]);
   });
 });

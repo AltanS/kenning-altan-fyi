@@ -64,5 +64,12 @@
   "note": "Note",
   "addNote": "Add a note",
   "editNote": "Edit note",
-  "noteFor": "Note on {{word}}"
+  "noteFor": "Note on {{word}}",
+  "noteLeft_one": "{{count}} character left",
+  "noteLeft_other": "{{count}} characters left",
+  "noteTooLong_one": "{{count}} character too many. Shorten the note to save it.",
+  "noteTooLong_other": "{{count}} characters too many. Shorten the note to save it.",
+  "noteKept": "A newer text took its place. This one was kept for you.",
+  "deleteNote": "Delete this note",
+  "noteDeleted": "Note deleted."
 }

@@ -114,5 +114,20 @@
     "imprint": "Impressum",
     "privacy": "Datenschutz",
     "terms": "Nutzungsbedingungen"
-  }
+  },
+  "refusedTooLong_one": "{{count}} Eintrag ist zu lang für dein Konto. Er ist nur auf diesem Gerät. Kürze ihn, dann wird er gesendet.",
+  "refusedTooLong_other": "{{count}} Einträge sind zu lang für dein Konto. Sie sind nur auf diesem Gerät. Kürze sie, dann werden sie gesendet.",
+  "refusedUnreadable_one": "{{count}} Eintrag konnte der Server nicht lesen. Er ist nur auf diesem Gerät.",
+  "refusedUnreadable_other": "{{count}} Einträge konnte der Server nicht lesen. Sie sind nur auf diesem Gerät.",
+  "eraseOthers_one": "Das löscht auch die Wörter des anderen Kontos auf diesem Gerät.",
+  "eraseOthers_other": "Das löscht auch die Wörter von {{count}} anderen Konten auf diesem Gerät.",
+  "eraseOthersUnsent_one": "{{count}} Änderung davon ist noch nicht im anderen Konto. Sie geht verloren.",
+  "eraseOthersUnsent_other": "{{count}} Änderungen davon sind noch nicht im jeweiligen Konto. Sie gehen verloren.",
+  "importAdded_one": "{{count}} Eintrag ist dazugekommen.",
+  "importAdded_other": "{{count}} Einträge sind dazugekommen.",
+  "importNewerHere_one": "{{count}} Eintrag war hier neuer und ist geblieben.",
+  "importNewerHere_other": "{{count}} Einträge waren hier neuer und sind geblieben.",
+  "importUnreadable_one": "{{count}} Eintrag ließ sich nicht lesen und fehlt.",
+  "importUnreadable_other": "{{count}} Einträge ließen sich nicht lesen und fehlen.",
+  "importNothingNew": "Alles aus dieser Datei ist schon hier."
 }

@@ -206,17 +206,21 @@ async function upsertRows(
   return changeSchema.parse(result.rows[0]);
 }
 
-/** Lookups are the one collection that grows without anybody deciding it, so the oldest go. */
+/**
+ * Lookups are the one collection that grows without anybody deciding it, so the oldest go.
+ *
+ * Only living ones count, and only living ones go. A deleted lookup is what tells the other devices to
+ * delete it too. Without it a phone that was away for a month would keep showing it.
+ */
 async function pruneHistory(tx: DictionaryDb, userId: number): Promise<Change> {
   const result = await tx.execute(sql`
     WITH gone AS (
       DELETE FROM sync_rows
-      WHERE user_id = ${userId} AND collection = 'history' AND seq <= (
-        SELECT seq FROM sync_rows WHERE user_id = ${userId} AND collection = 'history'
+      WHERE user_id = ${userId} AND collection = 'history' AND NOT deleted AND seq <= (
+        SELECT seq FROM sync_rows WHERE user_id = ${userId} AND collection = 'history' AND NOT deleted
         ORDER BY seq DESC OFFSET ${HISTORY_KEEP} LIMIT 1)
-      RETURNING deleted, payload_bytes)
-    SELECT count(*) FILTER (WHERE NOT deleted)::int AS rows, count(*) FILTER (WHERE deleted)::int AS tombstones,
-      coalesce(sum(payload_bytes), 0)::float8 AS bytes
+      RETURNING payload_bytes)
+    SELECT count(*)::int AS rows, 0 AS tombstones, coalesce(sum(payload_bytes), 0)::float8 AS bytes
     FROM gone
   `);
   return changeSchema.parse(result.rows[0]);

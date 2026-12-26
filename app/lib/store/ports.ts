@@ -20,9 +20,11 @@ import type { Card, FoldCard, ReviewEvent, Size } from '#app/lib/tutor/types';
 // ───────────────────────── stamps ─────────────────────────
 
 /**
- * Lamport is PER ROW: a local write sets it to the row's own value plus 1.
+ * The newest edit wins. A local write sets the lamport to the seconds since 1970, and always at least to the
+ * row's own value plus 1. The time is the one that the server confirmed (app/lib/store/clock.ts). Without
+ * such a time the lamport only counts, and gets its time before the row is sent.
  * Greater wins: lamport first, then deviceId as text. `updatedAt` is for display and never decides.
- * The new store makes its own device id. Copied rows keep their old stamps.
+ * The new store makes its own device id. The old build only counted, so copied rows get the seconds of their `updatedAt`.
  */
 export interface Stamp {
   lamport: number;
@@ -53,7 +55,7 @@ export interface LocalOnly {
   gloss?: string;
 }
 
-/** A live row as the store returns it. `refused` is set when the server rejected the row: "Only on this device". */
+/** A live row as the store returns it. `refused` is set when the server rejected the row: "Only on this device". It counts as unsent. */
 export type Stored<T> = T & Stamp & { refused?: string };
 
 // ───────────────────────── rows ─────────────────────────
@@ -73,7 +75,7 @@ export interface ListItemRow {
   lemma: string;
   translationSnapshot: string;
   note: string;
-  /** null on a copied row until the language is known. Filling it in is a normal edit. */
+  /** null on a copied row until the language is known. Filling it in is no edit: the row keeps its stamp, and every device does it for itself. */
   from: Lang | null;
   to: Lang | null;
   /** When it was saved, for "Newest first". Absent on rows of the old app: then `updatedAt` stands in. An edit keeps it. */
@@ -87,7 +89,15 @@ export interface NoteRow {
   text: string;
   /** The history row this note belongs to, when it was written on an entry. */
   entryId?: string;
+  /**
+   * Set on a text that lost its place to a newer one from another device, and says where it stood.
+   * `word` is the word of the list item. A note on an entry has `entryId` instead. The screen supplies the words around it.
+   */
+  keptFrom?: KeptFrom;
 }
+
+/** A type and not an interface, because a row that holds one is JSON. */
+export type KeptFrom = { collection: 'notes' | 'listItems'; id: string; word: string | null };
 
 export interface FavoriteRow {
   /** Old rows: "<headwordId>::<senseId>::<to>". New rows: favoriteId(). */
@@ -325,8 +335,13 @@ export interface Device {
   adopt(userId: number): Promise<void>;
   /** Account deleted: no owner, all rows dirty, data stays. */
   detach(): Promise<void>;
+  /** Changes that are only on this device: not sent yet, or refused by the server. */
   unsentCount(): Promise<number>;
-  /** Deletes the store, the old TinyBase databases and the imported dictionary. Language packs stay. */
+  /** How many of them the server refused, and why. They are not sent again until the reader changes them. */
+  refusedCount(): Promise<{ tooLong: number; unreadable: number }>;
+  /** Other accounts that keep words in this browser, and how many of their changes are only here. */
+  otherAccounts(): Promise<{ count: number; unsent: number }>;
+  /** Deletes the stores of all accounts, the old TinyBase databases and the imported dictionary. Language packs stay. */
   erase(): Promise<void>;
 }
 
@@ -342,7 +357,10 @@ export interface Store {
 /** The tutor owner hands in the fold. The store never imports the scheduler. */
 export type OpenStore = (deps: { fold: FoldCard }) => Promise<Store>;
 
-/** The one Dexie schema of version 1. Later versions only add tables and indexes. */
+/**
+ * The one Dexie schema of version 1. Later versions only add tables and indexes.
+ * `STORE_NAME` is the first database of a browser. Each further account gets its own (app/lib/store/databases.ts).
+ */
 export const STORE_NAME = 'kenning';
 export const STORE_TABLES_V1 = {
   lists: 'id, dirty',

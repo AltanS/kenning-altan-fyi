@@ -28,23 +28,21 @@
  *   `expired`        the server ended the session (a 401). The data on the device
  *                    is still this account's. Signing in as the same account
  *                    resumes sync.
- *   `other-account`  somebody else signed in on a device that holds this
- *                    account's data. Nothing syncs until the data is erased or
- *                    the original account signs back in.
+ *   `other-account`  somebody else is signed in than the account whose data this
+ *                    page shows. It lasts until the app has opened the database
+ *                    of the other account (`open-account.ts`). No screen shows it.
  *
  * Old values, `{ userId }` alone, still parse: a hint with no pause is a hint
  * with sync allowed.
  *
  * WHO WRITES IT
- *   - `confirmSignedInHint`, from the `_app.tsx` confirm effect, when a live
- *     root answer names a user: adopts the first account, clears a pause for the
+ *   - `confirmSignedInHint`, from `open-account.ts`, when a live answer of the
+ *     server names a user: adopts the first account, clears a pause for the
  *     same account, or pauses for a different one.
  *   - `setSyncPause`, from `session-pause.ts` (a 401 or a 412 on a sync request).
- *   - `replaceSignedInHint`, from Erase when another account takes the device
- *     over, once the databases of the old one are gone.
+ *   - `replaceSignedInHint`, from `open-account.ts`, once the database of the
+ *     account is the one to open.
  *   - `markSignedOut`, from `session-pause.ts`, when the reader signs out. See SIGNED OUT below.
- *   - `pauseForOwner`, from the sync client, when the store says that its rows
- *     belong to another account than the hint does. The store is right.
  * WHO CLEARS IT
  *   - `clearSignedInHint`, from Erase, when the data is gone, from the sign-out
  *     that an Erase without a network still owes, and after the account was
@@ -294,21 +292,10 @@ export function markSignedOut(storage: HintStorage | null = defaultStorage()): v
 }
 
 /**
- * Name the account that the store says its rows belong to, and withhold sync for the one that is signed in.
- *
- * @param ownerId The owner in the store.
- * @param storage Where to write. Left out, the browser's `localStorage`.
- */
-export function pauseForOwner(ownerId: number, storage: HintStorage | null = defaultStorage()): void {
-  writeHint({ hint: { userId: ownerId, pause: { reason: 'other-account', at: Date.now() } }, storage });
-}
-
-/**
  * Replace the hint with a fresh one for another account, with no pause.
  *
- * ONLY ERASE CALLS THIS, after the old account's databases are gone:
- * the device then holds nothing, and the account signed in now is the one whose
- * data it will pull.
+ * ONLY open-account.ts CALLS THIS, when the page is about to show, or already
+ * shows, the database of that account.
  *
  * @param userId The account the device will hold data for from now on.
  * @param storage Where to write. Left out, the browser's `localStorage`.

@@ -3,6 +3,9 @@
  * on the server hold the same rows in the same shape, so both come through here.
  *
  * Every row is read alone. One that this build cannot read goes to the quarantine with its text.
+ *
+ * The old build only counted the edits of a row. The newest edit wins now, so each lamport is raised to the
+ * time of the edit. That depends on nothing but the row, so every device reads the same stamp.
  */
 import { z } from 'zod';
 
@@ -12,11 +15,15 @@ import type { QuarantinedRow, Tally } from './db';
 import type { OldTables, OldText } from './legacy-file';
 import type { RowCollection } from './ports';
 import { isReadableRow } from './row-schemas';
-import type { AnyRow, LiveRow, SavedRow } from './saved-row';
+import { datedLamport, type AnyRow, type LiveRow, type SavedRow } from './saved-row';
+import { wellFormedRow } from './well-formed';
 import { asLive } from './wire-rows';
 
 const STAMPED = ['lists', 'listItems', 'notes', 'favorites'] as const satisfies readonly RowCollection[];
 type Stamped = (typeof STAMPED)[number];
+
+/** Every table of the old build that holds rows. */
+export const OLD_TABLES: readonly string[] = [...STAMPED, 'reviewState', 'history'];
 
 export interface OldRows {
   rows: ReadonlyMap<RowCollection, SavedRow<AnyRow>[]>;
@@ -26,7 +33,7 @@ export interface OldRows {
 
 export interface ReadOldRows {
   tables: OldTables;
-  /** Names the place in the quarantine: 'legacy' or 'old-document'. */
+  /** Names the place in the quarantine, one of ASIDE. */
   source: string;
   /** Old searches carry no stamp. This device signs them. */
   deviceId: string;
@@ -89,11 +96,12 @@ function readStamped({ collection, old }: { collection: Stamped; old: OldText })
   const parsed = stampedSchema.safeParse(parseJson(old.text));
   if (!parsed.success || parsed.data.id !== old.id) return null;
   const { id, lamport, deviceId, updatedAt, deleted, ...content } = parsed.data;
-  const stamp = { id, lamport, deviceId, updatedAt };
+  const stamp = { id, lamport: datedLamport({ lamport, updatedAt }), deviceId, updatedAt };
   // The old build kept the text of a deleted row. This one does not.
   if (deleted) return { ...stamp, deleted: true };
   // An old list item says nothing about its languages. item-languages.ts finds them.
-  const row = asLive({ content: collection === 'listItems' ? { from: null, to: null, ...content } : content, stamp });
+  const live = asLive({ content: collection === 'listItems' ? { from: null, to: null, ...content } : content, stamp });
+  const row = wellFormedRow(live);
   return isReadableRow({ collection, row }) ? row : null;
 }
 
@@ -101,7 +109,7 @@ function readTally(old: OldText): SavedRow<Tally> | null {
   const parsed = tallySchema.safeParse(parseJson(old.text));
   if (!parsed.success || parsed.data.id !== old.id) return null;
   const { id, lamport, deviceId, updatedAt, deleted, gotItCount, stillLearningCount, lastReviewedAt } = parsed.data;
-  const stamp = { id, lamport, deviceId, updatedAt };
+  const stamp = { id, lamport: datedLamport({ lamport, updatedAt }), deviceId, updatedAt };
   if (deleted) return { ...stamp, deleted: true };
   return { ...stamp, deleted: false, gotItCount, stillLearningCount, lastReviewedAt };
 }
@@ -113,7 +121,8 @@ async function readSearch({ old, deviceId }: { old: OldText; deviceId: string })
   const search = parsed.data;
   const day = utcDay(search.at);
   const id = await entryId({ day, from: search.from, to: search.to, query: search.query });
-  const row = asLive({ content: { ...search, day }, stamp: { id, lamport: 1, deviceId, updatedAt: search.at } });
+  const stamp = { id, lamport: datedLamport({ lamport: 1, updatedAt: search.at }), deviceId, updatedAt: search.at };
+  const row = wellFormedRow(asLive({ content: { ...search, day }, stamp }));
   return isReadableRow({ collection: 'history', row }) ? row : null;
 }
 

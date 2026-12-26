@@ -440,7 +440,7 @@
     "exportButton": "Download export file",
     "exportEmpty": "There is nothing saved to export.",
     "signOutTitle": "Sign out",
-    "signOutBody": "Your words stay on this device. If other people use it, erase them in Settings.",
+    "signOutBody": "Your words stay on this device, and new ones are added to them. If other people use this device, erase everything in Settings.",
     "signOutAction": "Sign out",
     "deleteTitle": "Delete account",
     "deleteBody": "This removes the account and the copy on our server. Your words stay on this device. Enter your password to confirm.",
@@ -593,14 +593,7 @@
     "offline": "Offline. Changes are sent once you reconnect.",
     "genericError": "Something went wrong. Try again.",
     "pausedExpired": "Sync is paused. Everything stays on this device.",
-    "pausedExpiredAction": "Sign in again to sync",
-    "pausedOtherAccount": "This device holds another account's data. It is not synced.",
-    "eraseOtherAccountAction": "Erase it",
-    "eraseOtherAccountTitle": "Erase the other account's data?",
-    "eraseOtherAccountBody": "This removes the lists, favourites and history on this device. Changes the other account never synced are lost.",
-    "eraseOtherAccountConfirm": "Erase and sync",
-    "eraseOtherAccountCancel": "Cancel",
-    "eraseOtherAccountBlocked": "Could not erase. Close other Kenning tabs and try again."
+    "pausedExpiredAction": "Sign in again to sync"
   },
   "addToList": {
     "trigger": "Save to list",
@@ -820,5 +813,11 @@
   "update": {
     "bundleReady": "A newer version of this page is ready.",
     "reload": "Reload"
+  },
+  "oldWords": {
+    "unread": "Your earlier words could not be read. They are still on this device.",
+    "failedAgain": "It did not work this time either.",
+    "tryAgain": "Try again",
+    "save": "Save as a file"
   }
 }

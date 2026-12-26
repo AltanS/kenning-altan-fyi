@@ -9,11 +9,16 @@ import assert from 'node:assert/strict';
 
 import { HISTORY_KEEP, HISTORY_MAX_AGE_DAYS, type Store } from '#app/lib/store/ports';
 import { DAY_MS, NEVER, type FoldCard } from '#app/lib/tutor/types';
-import { answer, countingFold, document, entry, learnerItem, list, listItem, NOW, voidOf } from './fixtures';
+import type { Clock } from '#app/lib/store/clock';
+import { until } from '../until';
+import { answer, confirmedClock, countingFold, document, entry, learnerItem, list, listItem, NOW, NOW_S, voidOf } from './fixtures';
 
 export interface ContractDeps {
   fold: FoldCard;
-  now: () => number;
+  /** A clock that no server has confirmed. */
+  now?: () => number;
+  /** One that the server has confirmed. */
+  clock?: Clock;
 }
 
 /** Opens an empty store. Each call is another device. */
@@ -114,6 +119,37 @@ export function describeStoreContract(name: string, openEmpty: OpenEmpty): void 
       });
     });
 
+    describe('the stamp', () => {
+      it('is the time in seconds once the server has confirmed the clock, and always more than before', async () => {
+        const confirmed = openEmpty({ fold: countingFold, clock: confirmedClock(() => clock) });
+        const lamports: number[] = [];
+        for (const later of [0, 0, 60_000, -DAY_MS]) {
+          clock += later;
+          lamports.push((await confirmed.rows.lists.put(list('a'))).lamport);
+        }
+        assert.deepEqual(lamports, [NOW_S, NOW_S + 1, NOW_S + 60, NOW_S + 61]);
+      });
+
+      it('only counts while nobody has confirmed the clock', async () => {
+        clock = NOW + 700 * DAY_MS;
+        assert.equal((await store.rows.lists.put(list('a'))).lamport, 1);
+      });
+    });
+
+    describe('text', () => {
+      it('is repaired where half an emoji or a zero byte would keep it off the server', async () => {
+        await store.rows.notes.put({ id: 'n1', headwordId: null, text: 'Merken \ud83d, \u0000und 😀' });
+        assert.equal((await store.rows.notes.get('n1'))?.text, 'Merken \ufffd, und 😀');
+      });
+
+      it('is repaired in an id too, and the row is found by the old spelling', async () => {
+        await store.rows.lists.put(list('f:\ud83d', 'Name'));
+        assert.equal((await store.rows.lists.get('f:\ud83d'))?.id, 'f:\ufffd');
+        await store.rows.lists.remove('f:\ud83d');
+        assert.deepEqual(await store.rows.lists.list(), []);
+      });
+    });
+
     describe('where', () => {
       it('finds rows by an indexed field, by id order', async () => {
         await store.rows.items.put(learnerItem('i2', 'tr'));
@@ -145,12 +181,20 @@ export function describeStoreContract(name: string, openEmpty: OpenEmpty): void 
 
     describe('history', () => {
       it('lets go of entries that are too old', async () => {
-        await store.rows.history.put(entry('old', NOW));
+        const confirmed = openEmpty({ fold: countingFold, clock: confirmedClock(() => clock) });
+        await confirmed.rows.history.put(entry('old', NOW));
         clock = NOW + HISTORY_MAX_AGE_DAYS * DAY_MS + 1;
-        await store.rows.history.put(entry('new', clock));
-        assert.deepEqual((await store.rows.history.list()).map((row) => row.id), ['new']);
+        await confirmed.rows.history.put(entry('new', clock));
+        assert.deepEqual((await confirmed.rows.history.list()).map((row) => row.id), ['new']);
         // No tombstone: another device keeps its copy.
-        assert.equal(await store.device.unsentCount(), 1);
+        assert.equal(await confirmed.device.unsentCount(), 1);
+      });
+
+      it('lets go of nothing because of a clock that may be wrong by years', async () => {
+        await store.rows.history.put(entry('mine', NOW));
+        clock = NOW + 2 * HISTORY_MAX_AGE_DAYS * DAY_MS;
+        await store.rows.history.put(entry('future', clock));
+        assert.deepEqual((await store.rows.history.list()).map((row) => row.id), ['future', 'mine']);
       });
 
       it('keeps the newest entries when there are too many', async () => {
@@ -315,15 +359,19 @@ export function describeStoreContract(name: string, openEmpty: OpenEmpty): void 
     describe('live queries', () => {
       it('gives the first answer, then a new one after each write that matters', async () => {
         const seen: number[] = [];
+        const notes: number[] = [];
         const stop = store.live.watch(async () => (await store.rows.lists.list()).length, (count) => seen.push(count));
-        await settled();
+        // Hears of the note, and only after the first one would have.
+        const stopNotes = store.live.watch(async () => (await store.rows.notes.list()).length, (count) => notes.push(count));
+        await until('the first answers', () => seen.length > 0 && notes.length > 0);
         await store.rows.lists.put(list('a'));
-        await settled();
+        await until('the answer after the list', () => seen.length > 1);
         await store.rows.notes.put({ id: 'n', headwordId: null, text: 'not a list' });
-        await settled();
+        await until('the answer after the note', () => notes.at(-1) === 1);
         await store.rows.lists.remove('a');
-        await settled();
+        await until('the answer after the removal', () => seen.length > 2);
         stop();
+        stopNotes();
         assert.deepEqual(seen, [0, 1, 0]);
       });
 
@@ -340,26 +388,29 @@ export function describeStoreContract(name: string, openEmpty: OpenEmpty): void 
           },
           (text) => seen.push(text),
         );
-        await settled();
+        await until('the first answer', () => seen.length > 0);
         await store.rows.listItems.put(listItem('i1'));
-        await settled();
+        await until('the answer after the word', () => seen.length > 1);
         await store.rows.profile.put({ id: 'me', kind: 'person', activeLang: null, explainIn: 'en', lookupsIn: true });
-        await settled();
+        await until('the answer after the profile', () => seen.length > 2);
         await store.reviews.append(answer('e1'));
-        await settled();
+        await until('the answer after the practice answer', () => seen.length > 3);
         await store.rows.notes.put({ id: 'n', headwordId: null, text: '' });
-        await settled();
+        await until('the answer after the note', () => seen.length > 4);
         stop();
         assert.deepEqual(seen, ['0 0 0 0 0', '0 1 0 0 1', '0 1 1 0 2', '0 1 1 1 3', '0 1 1 1 4']);
       });
 
       it('is silent after stop', async () => {
         const seen: number[] = [];
+        const others: number[] = [];
         const stop = store.live.watch(() => store.device.unsentCount(), (count) => seen.push(count));
-        await settled();
+        const stopOther = store.live.watch(() => store.device.unsentCount(), (count) => others.push(count));
+        await until('the first answers', () => seen.length > 0 && others.length > 0);
         stop();
         await store.rows.lists.put(list('a'));
-        await settled();
+        await until('the answer of the one that goes on', () => others.at(-1) === 1);
+        stopOther();
         assert.deepEqual(seen, [0]);
       });
 
@@ -370,18 +421,11 @@ export function describeStoreContract(name: string, openEmpty: OpenEmpty): void 
           () => assert.fail('a failed query has no answer'),
           (cause) => failures.push(cause),
         );
-        await settled();
+        await until('the failure', () => failures.length > 0);
         stop();
         assert.match(String(failures[0]), /query bug/);
         assert.equal(failures.length, 1);
       });
     });
-  });
-}
-
-/** Long enough for a write to reach a live query and for its answer to come back. */
-export function settled(): Promise<void> {
-  return new Promise((resolve) => {
-    setTimeout(resolve, 40);
   });
 }

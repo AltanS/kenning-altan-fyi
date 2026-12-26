@@ -33,7 +33,13 @@ export const rowSchemas = {
     addedAt: time.optional(),
     local,
   }),
-  notes: z.looseObject({ id, headwordId: z.string().nullable(), text: z.string(), entryId: z.string().optional() }),
+  notes: z.looseObject({
+    id,
+    headwordId: z.string().nullable(),
+    text: z.string(),
+    entryId: z.string().optional(),
+    keptFrom: z.object({ collection: z.enum(['notes', 'listItems']), id: z.string(), word: z.string().nullable() }).optional(),
+  }),
   favorites: z.looseObject({
     id,
     headwordId: z.string().nullable(),

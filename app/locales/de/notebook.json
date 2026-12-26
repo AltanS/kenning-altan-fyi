@@ -64,5 +64,12 @@
   "note": "Notiz",
   "addNote": "Notiz hinzufügen",
   "editNote": "Notiz bearbeiten",
-  "noteFor": "Notiz zu {{word}}"
+  "noteFor": "Notiz zu {{word}}",
+  "noteLeft_one": "Noch {{count}} Zeichen",
+  "noteLeft_other": "Noch {{count}} Zeichen",
+  "noteTooLong_one": "{{count}} Zeichen zu viel. Kürze die Notiz, um sie zu speichern.",
+  "noteTooLong_other": "{{count}} Zeichen zu viel. Kürze die Notiz, um sie zu speichern.",
+  "noteKept": "Ein neuerer Text hat seinen Platz eingenommen. Dieser hier wurde für dich aufgehoben.",
+  "deleteNote": "Diese Notiz löschen",
+  "noteDeleted": "Notiz gelöscht."
 }

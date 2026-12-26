@@ -323,6 +323,22 @@ describe('POST /api/v2/sync/push', () => {
     await assertCountersMatch(reader);
   });
 
+  it('counts only living lookups, and keeps a deleted one for the device that was away', async () => {
+    const reader = await newReader();
+    const lookup = (id: string): WireRow => ({ c: 'history', id, l: 1, d: 'device-a', u: at, del: false, p: samples.history });
+    await accepted(reader, [lookup('regretted'), lookup('oldest')]);
+    await accepted(reader, [{ c: 'history', id: 'regretted', l: 2, d: 'device-a', u: at, del: true, p: null }]);
+    const later = Array.from({ length: HISTORY_KEEP }, (_, index) => lookup(`lookup ${index}`));
+    for (let start = 0; start < later.length; start += SYNC_LIMITS.pushRows) {
+      const rows = later.slice(start, start + SYNC_LIMITS.pushRows);
+      await pushRows(getRawDb(), { userId: reader.userId, epoch: null, rows });
+    }
+    const kept = await stored(reader, 'history');
+    assert.deepEqual([kept.length, kept.filter(({ deleted }) => !deleted).length], [HISTORY_KEEP + 1, HISTORY_KEEP]);
+    assert.deepEqual(kept.slice(0, 2).map(({ rowId }) => rowId), ['regretted', 'lookup 0']);
+    await assertCountersMatch(reader);
+  });
+
   it('deletes a lookup from the old log too, and only that one', async () => {
     const [reader, other] = await Promise.all([newReader(), newReader()]);
     const db = getRawDb();

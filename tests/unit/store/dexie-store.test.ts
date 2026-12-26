@@ -11,7 +11,8 @@ import { createStore, openStore } from '#app/lib/store/dexie-store';
 import { STORE_NAME, type Store } from '#app/lib/store/ports';
 import { isLive } from '#app/lib/store/saved-row';
 import { answer, countingFold, list, NOW } from './fixtures';
-import { describeStoreContract, settled } from './store-contract';
+import { quiet, until } from '../until';
+import { describeStoreContract } from './store-contract';
 
 let devices = 0;
 
@@ -57,7 +58,7 @@ describe('what lies in the database', () => {
     await store.rows.notes.remove('n');
     const deviceId = await store.kv.get('deviceId');
     const saved = await new KenningDb({ name }).rows('notes').toArray();
-    assert.deepEqual(saved, [{ id: 'n', lamport: 2, deviceId, updatedAt: NOW, deleted: true, dirty: 1 }]);
+    assert.deepEqual(saved, [{ id: 'n', lamport: 2, deviceId, updatedAt: NOW, deleted: true, dirty: 1, undated: 1, writtenOver: null }]);
   });
 
   it('detach marks rows and events unsent again and forgets the refusal', async () => {
@@ -104,9 +105,9 @@ describe('two tabs on one device', () => {
     const [one, two] = [tab({ name }), tab({ name })];
     const seen: number[] = [];
     const stop = two.live.watch(() => two.device.unsentCount(), (count) => seen.push(count));
-    await settled();
+    await until('the first answer', () => seen.length > 0);
     await one.rows.lists.put(list('a'));
-    await settled();
+    await until('the news from the other tab', () => seen.length > 1);
     stop();
     assert.deepEqual(seen, [0, 1]);
   });
@@ -233,7 +234,7 @@ describe('Erase', () => {
     // The other tab closes later, and the reader works on in this one.
     held.close();
     await store.rows.lists.put(list('b'));
-    await settled();
+    await quiet();
     const left = await databaseNames();
     assert.deepEqual(['translate-primary', 'held-too', name].filter((known) => left.includes(known)), ['translate-primary', 'held-too', name]);
     assert.equal((await store.rows.lists.list()).length, 2);
@@ -249,7 +250,7 @@ describe('Erase', () => {
     const waiting = store.rows.lists.put(list('b'));
     deaf.close();
     await waiting;
-    await settled();
+    await quiet();
     assert.equal((await store.rows.lists.list()).length, 2);
   });
 });

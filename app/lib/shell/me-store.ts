@@ -18,6 +18,9 @@
  * is an answer by itself: nobody is signed in. Asking then would be wrong, since
  * the hint goes first and the cookie last. Signing in ends on a new document.
  *
+ * A SIGN-OUT WITHOUT A NETWORK leaves the cookie behind. The server then still
+ * names the reader, and this store says "nobody" until the cookie is gone.
+ *
  * IT GATES NOTHING. It picks which rows a menu shows.
  *
  * THE CLOCK COMES WITH IT. Every answer of a server carries its time, also a
@@ -28,6 +31,8 @@
 import { z } from 'zod';
 
 import { readSignedInHint, subscribeSignedInHint } from '#app/lib/auth/signed-in-hint';
+import { deviceClock } from '#app/lib/store/clock';
+import { owesSignOut } from '#app/lib/sync/client/owed-sign-out';
 import { serverOffsetOf } from '#app/lib/tutor/schedule/clock';
 import { API_PATHS, type MeAnswer } from './contract';
 
@@ -59,6 +64,10 @@ export interface MePorts {
   onOnline: (listener: () => void) => () => void;
   /** Calls back when the hint was cleared, which only a sign-out does. Returns a stop function. */
   onSignedOut: (listener: () => void) => () => void;
+  /** Whether the reader has signed out while the server could not be told. */
+  owesSignOut: () => boolean;
+  /** Gets each answer that is surely from our own server, for the clock that stamps the edits. */
+  learnTime: (answer: Response) => void;
 }
 
 export interface MeStore {
@@ -77,19 +86,25 @@ async function readReader(response: Response): Promise<Reader> {
   }
 }
 
-async function askServer({ fetchMe, now }: Pick<MePorts, 'fetchMe' | 'now'>): Promise<MeState> {
+type Server = Pick<MePorts, 'fetchMe' | 'now' | 'owesSignOut' | 'learnTime'>;
+
+async function askServer({ fetchMe, now, owesSignOut: isLeaving, learnTime }: Server): Promise<MeState> {
   try {
     const response = await fetchMe();
     // Before the body: reading it takes time, and that time would count as a wrong clock.
     const serverOffsetMs = serverOffsetOf({ dateHeader: response.headers.get('date'), deviceNow: now() });
-    return { ...(await readReader(response)), serverOffsetMs };
+    const reader = await readReader(response);
+    if (reader.status === 'unknown') return { ...reader, serverOffsetMs };
+    // Only an answer of our own server may set the clock that stamps every edit.
+    learnTime(response);
+    return { status: 'known', user: isLeaving() ? null : reader.user, serverOffsetMs };
   } catch {
     // No network, so no answer and no time.
     return NOTHING_KNOWN;
   }
 }
 
-export function createMeStore({ fetchMe, now, onOnline, onSignedOut }: MePorts): MeStore {
+export function createMeStore({ onOnline, onSignedOut, ...server }: MePorts): MeStore {
   let state: MeState = NOTHING_KNOWN;
   let hasStarted = false;
   /** Rises with every question and every sign-out, so a slow old answer cannot replace what came after it. */
@@ -104,7 +119,7 @@ export function createMeStore({ fetchMe, now, onOnline, onSignedOut }: MePorts):
   async function ask(): Promise<void> {
     latestQuestion += 1;
     const question = latestQuestion;
-    const answer = await askServer({ fetchMe, now });
+    const answer = await askServer(server);
     // The time is right whoever is signed in, so it counts even when the rest of the answer does not.
     const serverOffsetMs = answer.serverOffsetMs ?? state.serverOffsetMs;
     if (question === latestQuestion && answer.status === 'known') {
@@ -159,4 +174,6 @@ export const meStore: MeStore = createMeStore({
   now: Date.now,
   onOnline: watchConnection,
   onSignedOut: watchSignOut,
+  owesSignOut,
+  learnTime: (answer) => deviceClock.learnFrom(answer),
 });
