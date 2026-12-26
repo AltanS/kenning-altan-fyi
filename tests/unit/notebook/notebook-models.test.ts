@@ -22,6 +22,12 @@ describe('saved words', () => {
     assert.ok(matchesQuery(word('ılık', 1), 'ILIK'));
   });
 
+  it('finds a word by the note on it', () => {
+    const noted = { ...word('anahtar', 1), note: 'Anna has the second one' };
+    assert.ok(matchesQuery(noted, 'anna'));
+    assert.ok(!matchesQuery(noted, 'ben'));
+  });
+
   it('knows its row in practice, and none while its language is not known', () => {
     assert.equal(practisedAs(word('su', 1)), learnerItemId({ lang: 'tr', lemma: 'su', glossLang: 'en' }));
     assert.equal(practisedAs(word('su', 1, null)), null);

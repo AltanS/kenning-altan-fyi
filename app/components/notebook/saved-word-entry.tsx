@@ -51,12 +51,13 @@ export function SavedWordEntry(props: SavedWordEntryProps) {
 
   return (
     <li className="flex flex-wrap items-center gap-x-1 border-b">
-      <div className="min-w-0 flex-1 py-2.5">
+      {/* The word and its cover are two places to tap, 44 px each, and neither lies on the other. */}
+      <div className="min-w-0 flex-1 pt-4 pb-3">
         <div className="flex items-baseline justify-between gap-3">
           <Link
             to={lookup}
             lang={word.from ?? undefined}
-            className="relative min-w-0 rounded-sm text-base font-medium wrap-anywhere underline-offset-4 outline-none after:absolute after:-inset-x-1 after:-inset-y-2.5 hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50"
+            className="relative min-w-0 rounded-sm text-base font-medium wrap-anywhere underline-offset-4 outline-none after:absolute after:-inset-x-1 after:-top-4 after:-bottom-1 after:min-w-11 hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50"
           >
             {word.lemma}
           </Link>
@@ -65,11 +66,11 @@ export function SavedWordEntry(props: SavedWordEntryProps) {
           </span>
         </div>
         {/* The covered and the shown meaning take the same height, so uncovering moves nothing. */}
-        <div className="flex min-h-8 items-center">
+        <div className="mt-1.5 flex min-h-8 items-center">
           {isCovered ? (
             <button
               type="button"
-              className="relative min-h-8 rounded-md border border-dashed border-brand-ink/50 px-3 text-[0.8125rem] outline-none after:absolute after:-inset-1.5 focus-visible:ring-[3px] focus-visible:ring-ring/50"
+              className="relative min-h-8 rounded-md border border-dashed border-brand-ink/50 px-3 text-[0.8125rem] outline-none after:absolute after:-inset-x-1.5 after:-top-0.5 after:-bottom-3 focus-visible:ring-[3px] focus-visible:ring-ring/50"
               aria-label={t('uncoverWord', { word: word.lemma })}
               onClick={onReveal}
             >

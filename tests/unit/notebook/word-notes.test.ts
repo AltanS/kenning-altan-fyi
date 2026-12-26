@@ -3,9 +3,9 @@ import { beforeEach, describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 
 import { loadSavedPage } from '#app/components/notebook/load-saved';
-import { deleteNote, looseNotes } from '#app/components/notebook/loose-notes';
 import { createList, deleteWord, moveToList, toggleStar, writeNote } from '#app/components/notebook/saved-actions';
 import { notePlace, notesOf, wordNoteId, wordOfNoteId, type SavedWord } from '#app/components/notebook/saved-model';
+import { deleteNote, writtenNotes } from '#app/components/notebook/written-notes';
 import { createMemoryStore } from '#app/lib/store/memory';
 import { favoriteId, type Store } from '#app/lib/store/ports';
 
@@ -58,21 +58,22 @@ describe('a note on a starred word that is on no list', () => {
   });
 
   it('is not lost with the star: it stands under Notes with its word, and is on the word again after a new star', async () => {
+    const underNotes = async () => (await writtenNotes(store)).map(({ word, text, place }) => [word, text, place]);
     await note('with a garden');
-    assert.deepEqual(await looseNotes(store), []);
+    assert.deepEqual(await underNotes(), [['Haus', 'with a garden', '/saved']]);
     await toggleStar({ store, word: await onlyWord() });
-    const [loose] = await looseNotes(store);
-    assert.deepEqual([loose?.word, loose?.text, loose?.isKept], ['Haus', 'with a garden', false]);
+    assert.deepEqual(await underNotes(), [['Haus', 'with a garden', null]]);
     await store.rows.favorites.put({ id: favoriteId(HAUS), ...HAUS });
-    assert.deepEqual([notesOf(await onlyWord(), null), await looseNotes(store)], [['with a garden'], []]);
+    assert.deepEqual([notesOf(await onlyWord(), null), await underNotes()], [['with a garden'], [['Haus', 'with a garden', '/saved']]]);
   });
 
   it('names its word when a text from another device took its place', async () => {
     await note('newer');
     const id = wordNoteId(HAUS)!;
     await store.rows.notes.put({ id: 'kept:1', headwordId: null, text: 'older', keptFrom: { collection: 'notes', id, word: null } });
-    assert.deepEqual((await looseNotes(store)).map(({ word, text, isKept }) => [word, text, isKept]), [['Haus', 'older', true]]);
-    await deleteNote({ store, id: 'kept:1' });
+    const kept = (await writtenNotes(store)).filter(({ isKept }) => isKept);
+    assert.deepEqual(kept.map(({ word, text }) => [word, text]), [['Haus', 'older']]);
+    await deleteNote({ store, note: kept[0]! });
     assert.deepEqual(notesOf(await onlyWord(), null), ['newer']);
   });
 

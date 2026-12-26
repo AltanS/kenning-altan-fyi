@@ -14,7 +14,7 @@
   "stopped": "Das Modell hat angehalten. Deine Seite ist unverändert.",
   "otherTab": "Das Modell ist in einem anderen Tab geöffnet. Schließe den anderen Tab und versuche es noch einmal.",
   "tryAgain": "Noch einmal versuchen",
-  "offer": "Dieser Laptop kann Sätze auch mit einem Sprachmodell erklären. Dafür ist ein einmaliger Download von {{size}} nötig.",
+  "offer": "Dieser Computer kann Sätze auch mit einem Sprachmodell erklären. Dafür ist ein einmaliger Download von {{size}} nötig.",
   "offerAction": "Mehr dazu",
   "offerNo": "Nein, danke",
   "secondAction": "Auch mit der KI auf dem Gerät übersetzen",

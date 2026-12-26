@@ -14,7 +14,7 @@
   "stopped": "The model stopped. Your page is not touched.",
   "otherTab": "The model is open in another tab. Close that tab and try again.",
   "tryAgain": "Try again",
-  "offer": "This laptop can also explain sentences with a language model. That needs one download of {{size}}.",
+  "offer": "This computer can also explain sentences with a language model. That needs one download of {{size}}.",
   "offerAction": "See what it does",
   "offerNo": "No, thank you",
   "secondAction": "Translate it with on-device AI too",

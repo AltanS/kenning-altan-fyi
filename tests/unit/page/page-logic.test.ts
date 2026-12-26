@@ -109,17 +109,13 @@ describe('finding on the pages', () => {
   const entry = { query: 'Işık', from: 'tr', to: 'de', translation: 'Licht' } as const;
 
   it('looks in both texts, each by the letters of its language', () => {
-    assert.equal(matchesEntry(entry, 'ışı'), true);
-    assert.equal(matchesEntry(entry, 'LICHT'), true);
-    assert.equal(matchesEntry(entry, 'isi'), false);
-    assert.equal(matchesEntry(entry, '  '), true);
+    const finds = (search: string): boolean => matchesEntry(entry, { search, note: null });
+    assert.deepEqual([finds('ışı'), finds('LICHT'), finds('isi'), finds('  ')], [true, true, false, true]);
   });
 
   it('finds an answer of the own dictionary file too', () => {
-    assert.equal(
-      matchesEntry({ ...entry, translation: null, local: { translationSnapshot: 'Helligkeit' } }, 'hell'),
-      true,
-    );
+    const own = { ...entry, translation: null, local: { translationSnapshot: 'Helligkeit' } };
+    assert.equal(matchesEntry(own, { search: 'hell', note: null }), true);
   });
 });
 
@@ -295,6 +291,11 @@ describe('what the reader asked for', () => {
       assert.equal(costOf('How are you?'), null);
       assert.equal(costOf('Good morning'), null);
       assert.equal(costOf(''), null);
+    });
+
+    it('is not named for a text over the limit, which is refused and not translated', () => {
+      assert.equal(costOf('Where is the stop? '.repeat(110).trim()), null);
+      assert.equal(costOf('Where is the stop? '.repeat(100).trim()), status);
     });
 
     it('is not named while the word list is on its way, because the answer may be in it', () => {

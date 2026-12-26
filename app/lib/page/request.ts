@@ -91,9 +91,10 @@ export interface ShownCostInput {
 /**
  * The cost that stands above the button. A cost that may not exist sends people away, so it is named only when
  * there is a text and nothing on this device can answer it. A tap without it downloads nothing, it shows the cost.
+ * A text over the limit is refused, so nothing is downloaded for it.
  */
 export function shownCost({ status, request, isListComing, isHeldUp }: ShownCostInput): EngineStatus | null {
-  if (request === null || (isListComing && !isHeldUp)) return null;
+  if (request === null || request.text.length > MAX_CHARS || (isListComing && !isHeldUp)) return null;
   return startsDownload(status, request) ? status : null;
 }
 

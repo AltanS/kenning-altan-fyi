@@ -14,6 +14,8 @@ type Words = Record<Lang, string | (Omit<Word, 'forms'> & { forms?: Word['forms'
 
 interface ConceptInput {
   id: string;
+  /** 1 is the common half of the list. */
+  band?: Concept['band'];
   pos?: PartOfSpeech;
   words: Words;
   hint?: Record<Lang, string>;
@@ -24,12 +26,12 @@ function wordOf(input: Words[Lang]): Word {
   return input instanceof Object ? { forms: {}, ...input } : { lemma: input, forms: {} };
 }
 
-function concept({ id, pos = 'noun', words, hint, example }: ConceptInput): Concept {
+export function concept({ id, band = 1, pos = 'noun', words, hint, example }: ConceptInput): Concept {
   const all = { en: wordOf(words.en), de: wordOf(words.de), tr: wordOf(words.tr), es: wordOf(words.es) };
   const made: Concept = {
     id,
     topic: 'town',
-    band: 1,
+    band,
     pos,
     words: all,
     example: example ?? { en: all.en.lemma, de: all.de.lemma, tr: all.tr.lemma, es: all.es.lemma },

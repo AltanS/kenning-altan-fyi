@@ -81,7 +81,7 @@ export function resolveAvatarMenuDoor({ isSignedIn }: { isSignedIn: boolean }): 
 }
 
 /** Shared classes for the two plain destination rows, so they cannot drift apart. */
-const MENU_ROW = 'cursor-pointer py-2';
+const MENU_ROW = 'min-h-11 cursor-pointer py-2';
 
 /** Shared classes for one cell of a segmented strip, theme or language. */
 const SEGMENT_CELL = cn(
@@ -89,7 +89,7 @@ const SEGMENT_CELL = cn(
   // segmented cell says "selected" with the whole filled cell instead, so the
   // dot, and the `pl-8` reserved for it, both go away.
   '[&>span:first-child]:hidden',
-  'min-w-0 cursor-pointer justify-center rounded-md px-2 py-2 text-[11px] font-medium',
+  'min-h-11 min-w-0 cursor-pointer justify-center rounded-md px-2 py-2 text-[11px] font-medium',
   'text-muted-foreground data-[state=checked]:bg-background data-[state=checked]:text-foreground',
   'data-[state=checked]:shadow-sm data-[state=checked]:ring-1 data-[state=checked]:ring-brand-ink/20',
 );

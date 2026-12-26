@@ -6,11 +6,11 @@ import { Link } from '#app/components/link';
 import type { DocumentRow } from '#app/lib/store/ports';
 import { useLive, useStore } from '#app/lib/store/use-live';
 import { EmptyPage } from './empty-page';
-import { LooseNoteEntry } from './loose-note-entry';
-import { deleteNote, looseNotes } from './loose-notes';
 import { NotebookViews } from './notebook-views';
 import { NOTE_KIND_KEYS, noteDay, titleLang } from './notes-model';
 import { runUndoable } from './undo-toast';
+import { WrittenNoteEntry } from './written-note-entry';
+import { deleteNote, writtenNotes, type WrittenNote } from './written-notes';
 
 function DocumentEntry({ doc }: { doc: DocumentRow }) {
   const { t, i18n } = useTranslation('notebook');
@@ -38,13 +38,13 @@ export function NotesScreen() {
   const entries = useLive(
     useCallback(async () => {
       const documents = (await store.rows.documents.list()).map((doc) => ({ id: `d:${doc.id}`, at: doc.at, doc, note: null }));
-      const notes = (await looseNotes(store)).map((note) => ({ id: `n:${note.id}`, at: note.at, doc: null, note }));
+      const notes = (await writtenNotes(store)).map((note) => ({ id: `n:${note.id}`, at: note.at, doc: null, note }));
       return [...documents, ...notes].toSorted((a, b) => b.at - a.at);
     }, [store]),
     null,
   );
-  const remove = (id: string) =>
-    void runUndoable(() => deleteNote({ store, id }), { done: t('noteDeleted'), undoLabel: t('undo'), failed: t('writeFailed') });
+  const remove = (note: WrittenNote) =>
+    void runUndoable(() => deleteNote({ store, note }), { done: t('noteDeleted'), undoLabel: t('undo'), failed: t('writeFailed') });
 
   return (
     <div className="mx-auto flex w-full max-w-2xl flex-col gap-4">
@@ -55,7 +55,7 @@ export function NotesScreen() {
           {entries.map(({ id, doc, note }) => (
             <li key={id} className="border-b">
               {doc !== null && <DocumentEntry doc={doc} />}
-              {note !== null && <LooseNoteEntry note={note} onDelete={() => remove(note.id)} />}
+              {note !== null && <WrittenNoteEntry note={note} onDelete={() => remove(note)} />}
             </li>
           ))}
         </ul>

@@ -118,7 +118,7 @@ export function SavedScreen() {
           />
           <div className="flex flex-wrap items-center justify-between gap-x-4">
             <div className="flex min-h-11 items-center gap-3">
-              <Switch id={coverId} checked={cover.isCovered} onCheckedChange={cover.setCovered} className="relative after:absolute after:-inset-3" />
+              <Switch id={coverId} checked={cover.isCovered} onCheckedChange={cover.setCovered} className="relative after:absolute after:-inset-3.5" />
               <Label htmlFor={coverId} className="py-3 font-normal">
                 {t('cover')}
               </Label>
@@ -128,8 +128,8 @@ export function SavedScreen() {
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="newest">{t('sortNewest')}</SelectItem>
-                <SelectItem value="az">{t('sortAz')}</SelectItem>
+                <SelectItem value="newest" className="min-h-11">{t('sortNewest')}</SelectItem>
+                <SelectItem value="az" className="min-h-11">{t('sortAz')}</SelectItem>
               </SelectContent>
             </Select>
           </div>

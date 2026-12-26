@@ -138,7 +138,9 @@ export function notePlace(word: SavedWord, listId: string | null): NotePlace | n
 export function matchesQuery(word: SavedWord, query: string): boolean {
   const needle = query.trim();
   if (needle === '') return true;
-  return fold(word.lemma, word.from).includes(fold(needle, word.from)) || fold(word.meaning, word.to).includes(fold(needle, word.to));
+  const holds = (text: string, lang: Lang | null): boolean => fold(text, lang).includes(fold(needle, lang));
+  if (holds(word.lemma, word.from) || holds(word.meaning, word.to)) return true;
+  return notesOf(word, null).some((note) => holds(note, word.from) || holds(note, word.to));
 }
 
 function inFilter(word: SavedWord, filter: ListFilter): boolean {
