@@ -60,7 +60,7 @@ function sceneTexts({ turns, talk, lang }: Scene): [string, string][] {
   if (talk === undefined) return spoken;
   const card = [
     ['total', talk.total ?? ''], ['unknown', talk.unknown], ['opening', talk.opening], ['close', talk.close],
-    ...talk.facts.map((fact) => ['facts', fact]), ...talk.lines.map((line) => ['lines', line]),
+    ...talk.facts.map((fact) => ['facts', fact]), ...(talk.knows ?? []).map((fact) => ['knows', fact]), ...talk.lines.map((line) => ['lines', line]),
     ...(talk.matters ?? []).flatMap((matter) => matter.answers).flatMap((answer) => [[`answer ${answer.id} say`, answer.say ?? ''], [`answer ${answer.id} price`, answer.price ?? '']]),
   ];
   return [...spoken, ...card.map(([field = '', text = '']): [string, string] => [`talk.${field}`, text])];

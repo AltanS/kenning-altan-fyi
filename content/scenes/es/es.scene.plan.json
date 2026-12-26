@@ -5,7 +5,7 @@
   "level": "A1",
   "after": "es.a1.10",
   "title": {"en": "A day at the lake", "de": "Ein Tag am See"},
-  "setting": {"en": "Your friend Lucía calls. She wants to do something with you on Sunday. Make a plan with her.", "de": "Deine Freundin Lucía ruft an. Sie will am Sonntag etwas mit dir unternehmen. Mach mit ihr einen Plan."},
+  "setting": {"en": "Your friend Lucía calls. She wants to do something with you on Sunday. Make a plan with her.", "de": "Deine Freundin Lucía ruft an. Sie will am Sonntag etwas mit dir unternehmen. Verabrede dich mit ihr."},
   "partner": {"name": "Lucía", "who": {"en": "your friend", "de": "deine Freundin"}, "address": "tú"},
   "goals": [
     {"id": "yes", "say": {"en": "Say that you like the idea.", "de": "Sag, dass dir die Idee gefällt."}, "phrases": ["me gusta *", "me gusta", "quiero ir *", "quiero nadar"], "model": "¡Sí! Quiero ir al lago.", "gloss": {"en": "Yes! I want to go to the lake.", "de": "Ja! Ich möchte an den See fahren.", "tr": "Evet! Göle gitmek istiyorum."}},

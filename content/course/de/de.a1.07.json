@@ -14,7 +14,7 @@
     },
     "body": {
       "en": "{können}, {müssen}, {wollen} and {möchten} say that you can, must, want to or would like to do something. They are called modal verbs.\n\nThe modal verb takes the second place. The other verb keeps its basic form with -en and closes the sentence: {Ich muss heute arbeiten.} Everything else stands in between. No {zu} comes before it: {Ali kann schwimmen.}\n\nIn a yes or no question the modal verb comes first: {Kannst du morgen kommen?}\n\nWith {ich} and {er} these verbs have the same form, without -t: {ich kann}, {er kann}. The vowel changes too: {können}, {ich kann}, but {wir können}. {möchten} keeps its vowel: {ich möchte}, {er möchte}.",
-      "de": "Mit {können}, {müssen}, {wollen} und {möchten} sagst du, was jemand kann, muss, will oder gern tun würde. Sie heißen Modalverben.\n\nDas Modalverb steht an zweiter Stelle. Das andere Verb behält seine Grundform mit -en und schließt den Satz ab: {Ich muss heute arbeiten.} Alles andere steht dazwischen. Ein {zu} steht nicht davor: {Ali kann schwimmen.}\n\nIn einer Ja-Nein-Frage steht das Modalverb vorn: {Kannst du morgen kommen?}\n\nBei {ich} und {er} haben diese Verben die gleiche Form, ohne -t: {ich kann}, {er kann}. Auch der Vokal ändert sich: {können}, {ich kann}, aber {wir können}. {möchten} behält seinen Vokal: {ich möchte}, {er möchte}."
+      "de": "Mit {können}, {müssen}, {wollen} und {möchten} sagst du, was jemand kann, muss, will oder gern tun würde. Sie heißen Modalverben.\n\nDas Modalverb steht an zweiter Stelle. Das andere Verb behält seine Grundform mit -en und steht am Ende: {Ich muss heute arbeiten.} Alles andere steht dazwischen. Vor dem zweiten Verb steht kein {zu}: {Ali kann schwimmen.}\n\nIn einer Ja-Nein-Frage steht das Modalverb vorn: {Kannst du morgen kommen?}\n\nBei {ich} und {er} haben diese Verben die gleiche Form, ohne -t: {ich kann}, {er kann}. Auch der Vokal ändert sich: {können}, {ich kann}, aber {wir können}. {möchten} behält seinen Vokal: {ich möchte}, {er möchte}."
     },
     "table": {
       "head": [{"en": "Person", "de": "Person"}, {"en": "can", "de": "können"}, {"en": "must", "de": "müssen"}, {"en": "want to", "de": "wollen"}, {"en": "would like to", "de": "möchten"}],
@@ -36,11 +36,11 @@
     "contrast": {
       "en": {
         "en": "English keeps the two verbs together: \"I must work today\". German puts everything else between them. And ich will means \"I want to\", it does not speak about the future.",
-        "de": "Im Englischen bleiben die zwei Verben zusammen: \"I must work today\". Im Deutschen steht alles andere dazwischen. Und ich will heißt \"I want to\", es spricht nicht von der Zukunft."
+        "de": "Im Englischen bleiben die zwei Verben zusammen: \"I must work today\". Im Deutschen steht alles andere dazwischen. Und ich will heißt \"I want to\" und hat nichts mit der Zukunft zu tun."
       },
       "es": {
         "en": "In Spanish the two verbs stay close: \"tengo que trabajar hoy\". In German the second one waits for the end. The \"que\" of \"tener que\" has no partner in German.",
-        "de": "Im Spanischen bleiben die zwei Verben nah beieinander: \"tengo que trabajar hoy\". Im Deutschen wartet das zweite bis zum Schluss. Für das \"que\" in \"tener que\" gibt es kein deutsches Wort."
+        "de": "Im Spanischen bleiben die zwei Verben nah beieinander: \"tengo que trabajar hoy\". Im Deutschen steht das zweite ganz am Ende. Für das \"que\" in \"tener que\" steht im Deutschen nichts."
       },
       "tr": {
         "en": "In Turkish \"can\" and \"must\" are endings of one verb, as in \"yüzebilirim\". German uses two verbs. That the main verb comes last is what you know already.",

@@ -4,7 +4,7 @@
     "unit": "de.a1.01",
     "ask": {
       "en": "Who is the sentence about, and which form of sein goes with that person?",
-      "de": "Um wen geht es, und welche Form von sein passt zu dieser Person?"
+      "de": "Um wen geht es? Welche Form von sein passt zu dieser Person?"
     },
     "say": {
       "en": "The sentence needs a form of sein, and the form follows the person: ich bin, du bist, er ist, wir sind, ihr seid, sie sind.",
@@ -16,11 +16,11 @@
     "unit": "de.a1.01",
     "ask": {
       "en": "Who is it about? Look at the end of the verb.",
-      "de": "Um wen geht es? Achte auf das Ende des Verbs."
+      "de": "Um wen geht es? Achte auf die Endung des Verbs."
     },
     "say": {
       "en": "Heißen and kommen change with the person: ich heiße, du heißt, er heißt, wir heißen, and ich komme, du kommst, er kommt, wir kommen.",
-      "de": "Heißen und kommen ändern sich mit der Person: ich heiße, du heißt, er heißt, wir heißen, und ich komme, du kommst, er kommt, wir kommen."
+      "de": "Heißen und kommen ändern sich mit der Person: ich heiße, du heißt, er heißt, wir heißen. Genauso: ich komme, du kommst, er kommt, wir kommen."
     }
   },
   {
@@ -80,7 +80,7 @@
     },
     "say": {
       "en": "The ending follows the person: ich -e, du -st, er and sie -t, wir -en, ihr -t, sie -en.",
-      "de": "Die Endung richtet sich nach der Person: ich -e, du -st, er und sie -t, wir -en, ihr -t, sie -en."
+      "de": "Die Endung richtet sich nach der Person: ich -e, du -st, er, sie und es -t, wir -en, ihr -t, sie im Plural -en."
     }
   },
   {
@@ -104,7 +104,7 @@
     },
     "say": {
       "en": "One verb is enough in the present. \"I work\" and \"I am working\" are both ich arbeite.",
-      "de": "Im Präsens reicht ein Verb. Das englische \"I work\" und \"I am working\" heißen beide ich arbeite."
+      "de": "In der Gegenwart reicht ein Verb. \"I work\" und \"I am working\" heißen beide ich arbeite."
     }
   },
   {
@@ -116,7 +116,7 @@
     },
     "say": {
       "en": "Every noun belongs to der, die or das, and ein or eine follows from that: der Tisch, ein Tisch, die Lampe, eine Lampe, das Buch, ein Buch.",
-      "de": "Jedes Nomen gehört zu der, die oder das. Daraus folgt ein oder eine: der Tisch, ein Tisch, die Lampe, eine Lampe, das Buch, ein Buch."
+      "de": "Jedes Nomen hat der, die oder das. Daraus folgt ein oder eine: der Tisch, ein Tisch, die Lampe, eine Lampe, das Buch, ein Buch."
     }
   },
   {
@@ -124,11 +124,11 @@
     "unit": "de.a1.03",
     "ask": {
       "en": "Which small word stands before the noun?",
-      "de": "Welches kleine Wort steht vor dem Nomen?"
+      "de": "Welcher Artikel gehört vor das Nomen?"
     },
     "say": {
       "en": "One thing that you can count needs a small word before it: der Tisch, ein Tisch.",
-      "de": "Ein einzelnes Ding, das man zählen kann, braucht ein kleines Wort davor: der Tisch, ein Tisch."
+      "de": "Ein einzelnes Ding, das man zählen kann, braucht einen Artikel: der Tisch, ein Tisch."
     }
   },
   {
@@ -136,11 +136,11 @@
     "unit": "de.a1.03",
     "ask": {
       "en": "Which noun does the word stand for? Is that one der, die or das?",
-      "de": "Für welches Nomen steht das Wort? Ist es der, die oder das?"
+      "de": "Für welches Nomen steht das Wort? Hat dieses Nomen der, die oder das?"
     },
     "say": {
       "en": "The word for a thing follows its article: der Tisch is er, die Lampe is sie, das Buch is es.",
-      "de": "Das Wort für ein Ding folgt dem Artikel: der Tisch wird er, die Lampe wird sie, das Buch wird es."
+      "de": "Das Wort für ein Ding richtet sich nach dem Artikel: Zu der Tisch gehört er, zu die Lampe gehört sie, zu das Buch gehört es."
     }
   },
   {
@@ -188,7 +188,7 @@
     },
     "say": {
       "en": "The direct object takes the accusative. Only the masculine changes: der becomes den, ein becomes einen, ihr becomes ihren.",
-      "de": "Das direkte Objekt steht im Akkusativ. Nur das Maskulinum ändert sich: der wird den, ein wird einen, ihr wird ihren."
+      "de": "Das direkte Objekt steht im Akkusativ. Nur bei Wörtern mit der ändert sich etwas: Aus der wird den, aus ein wird einen, aus ihr wird ihren."
     }
   },
   {
@@ -196,7 +196,7 @@
     "unit": "de.a1.05",
     "ask": {
       "en": "Is this the one who acts, or the object?",
-      "de": "Ist das die handelnde Person oder das Objekt?"
+      "de": "Tut diese Person oder Sache etwas, oder ist sie das Objekt?"
     },
     "say": {
       "en": "Den and einen are for the object of a verb such as haben or kaufen. The one who acts, and the noun after sein, keep der and ein.",
@@ -208,11 +208,11 @@
     "unit": "de.a1.06",
     "ask": {
       "en": "Is there a noun, and would it have ein or no article?",
-      "de": "Steht da ein Nomen, und hätte es ein oder keinen Artikel?"
+      "de": "Steht da ein Nomen? Hätte es ohne Verneinung ein oder gar keinen Artikel?"
     },
     "say": {
       "en": "A noun that would have ein or no article takes kein: kein Auto, keine Zeit. Everything else takes nicht.",
-      "de": "Ein Nomen, das sonst ein oder keinen Artikel hat, bekommt kein: kein Auto, keine Zeit. Alles andere bekommt nicht."
+      "de": "Steht ein Nomen sonst mit ein oder ohne Artikel, verneinst du es mit kein: kein Auto, keine Zeit. Alles andere verneinst du mit nicht."
     }
   },
   {
@@ -220,11 +220,11 @@
     "unit": "de.a1.06",
     "ask": {
       "en": "What does nicht belong to?",
-      "de": "Wozu gehört nicht?"
+      "de": "Was wird verneint: der ganze Satz oder nur ein Wort?"
     },
     "say": {
       "en": "Nicht never stands before the verb in second place. It comes late in the sentence, or before the word it denies: Ich komme heute nicht. Das ist nicht teuer.",
-      "de": "Nicht steht nie vor dem Verb an zweiter Stelle. Es kommt spät im Satz oder vor dem Wort, das es verneint: Ich komme heute nicht. Das ist nicht teuer."
+      "de": "Nicht steht nie vor dem Verb an zweiter Stelle. Es steht weit hinten im Satz oder direkt vor dem Wort, das es verneint: Ich komme heute nicht. Das ist nicht teuer."
     }
   },
   {
@@ -272,7 +272,7 @@
     },
     "say": {
       "en": "With ich and er these verbs are the same and have no -t: ich kann, er kann. The vowel is different from wir können: ich muss, ich will.",
-      "de": "Bei ich und er sind diese Verben gleich und haben kein -t: ich kann, er kann. Der Vokal ist anders als bei wir können: ich muss, ich will."
+      "de": "Bei ich und er sind diese Verben gleich und haben kein -t: ich kann, er kann. Der Vokal ist oft anders als bei wir: ich muss, wir müssen."
     }
   },
   {
@@ -320,7 +320,7 @@
     },
     "say": {
       "en": "After a modal verb the verb stays in one piece at the end: aufstehen, anrufen.",
-      "de": "Nach einem Modalverb bleibt das Verb ganz und steht am Ende: aufstehen, anrufen."
+      "de": "Nach einem Modalverb trennt sich das Verb nicht. Es steht am Ende: aufstehen, anrufen."
     }
   },
   {
@@ -344,7 +344,7 @@
     },
     "say": {
       "en": "The first part carries the meaning: aufstehen is to get up, ankommen is to arrive, einkaufen is to shop.",
-      "de": "Der erste Teil trägt die Bedeutung: aufstehen, ankommen und einkaufen sind verschiedene Verben."
+      "de": "Der erste Teil gehört zur Bedeutung: aufstehen, ankommen und einkaufen sind verschiedene Verben."
     }
   },
   {
@@ -380,7 +380,7 @@
     },
     "say": {
       "en": "After mit, bei, von, zu, aus, nach and seit, der and das become dem, die becomes der, and die for several becomes den.",
-      "de": "Nach mit, bei, von, zu, aus, nach und seit wird aus der und das dem, aus die wird der, und aus die für mehrere wird den."
+      "de": "Nach mit, bei, von, zu, aus, nach und seit wird aus der und das dem, aus die wird der, und aus die im Plural wird den."
     }
   },
   {
@@ -404,7 +404,7 @@
     },
     "say": {
       "en": "Nach goes with cities, most countries and nach Hause. Zu goes with people, shops and many places: zum Arzt, zur Arbeit.",
-      "de": "Nach steht bei Städten, den meisten Ländern und in nach Hause. Zu steht bei Personen, Geschäften und vielen Orten: zum Arzt, zur Arbeit."
+      "de": "Nach steht bei Städten, bei den meisten Ländern und in dem Ausdruck nach Hause. Zu steht bei Personen, Geschäften und vielen Orten: zum Arzt, zur Arbeit."
     }
   },
   {
@@ -412,7 +412,7 @@
     "unit": "de.a1.11",
     "ask": {
       "en": "Is this where something is, or where it goes?",
-      "de": "Ist das der Ort, an dem etwas ist, oder das Ziel?"
+      "de": "Geht es darum, wo etwas ist, oder darum, wohin es geht?"
     },
     "say": {
       "en": "Where something is: im, in der, auf dem, an der. Where it goes: in den, in die, auf den, an die.",
@@ -424,11 +424,11 @@
     "unit": "de.a1.11",
     "ask": {
       "en": "Is it inside, on top or at the side?",
-      "de": "Ist es drinnen, oben drauf oder an der Seite?"
+      "de": "Ist es drinnen, obendrauf oder an der Seite?"
     },
     "say": {
       "en": "In is inside, auf is on top, an is at the side or the edge: im Schrank, auf dem Tisch, an der Wand.",
-      "de": "In heißt drinnen, auf heißt oben drauf, an heißt an der Seite oder am Rand: im Schrank, auf dem Tisch, an der Wand."
+      "de": "In heißt drinnen, auf heißt obendrauf, an heißt an der Seite oder am Rand: im Schrank, auf dem Tisch, an der Wand."
     }
   },
   {
@@ -440,7 +440,7 @@
     },
     "say": {
       "en": "Most verbs take haben. Verbs of going somewhere take sein, and so do bleiben, sein and aufstehen: ich bin gegangen, ich bin geblieben.",
-      "de": "Die meisten Verben stehen mit haben. Verben der Bewegung an einen anderen Ort stehen mit sein, auch bleiben, sein und aufstehen: ich bin gegangen, ich bin geblieben."
+      "de": "Die meisten Verben stehen mit haben. Verben der Bewegung von einem Ort zum anderen stehen mit sein. Das gilt auch für bleiben, sein und aufstehen: ich bin gegangen, ich bin geblieben."
     }
   },
   {
@@ -452,7 +452,7 @@
     },
     "say": {
       "en": "Many verbs have ge- and -t: gekocht. Others have -en, often with a new vowel: gegangen. Verbs with be-, ver-, er- and verbs in -ieren have no ge-.",
-      "de": "Viele Verben haben ge- und -t: gekocht. Andere haben -en, oft mit einem neuen Vokal: gegangen. Verben mit be-, ver-, er- und Verben auf -ieren haben kein ge-."
+      "de": "Viele Partizipien haben ge- und -t: gekocht. Andere haben ge- und -en, oft mit einem neuen Vokal: gegangen. Verben mit be-, ver- oder er- und Verben auf -ieren haben kein ge-."
     }
   },
   {
@@ -464,7 +464,7 @@
     },
     "say": {
       "en": "Haben or sein stands in second place, and the second form closes the sentence: Ich habe ein Auto gekauft.",
-      "de": "Haben oder sein steht an zweiter Stelle, und die zweite Form schließt den Satz ab: Ich habe ein Auto gekauft."
+      "de": "Haben oder sein steht an zweiter Stelle, das Partizip steht am Ende: Ich habe ein Auto gekauft."
     }
   }
 ]

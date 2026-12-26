@@ -31,8 +31,8 @@
       {"target": "I'd like |to| pay, please.", "gloss": {"de": "Ich möchte bitte zahlen.", "es": "Quisiera pagar, por favor.", "tr": "Ödemek istiyorum, lütfen."}}
     ],
     "mix": [
-      {"target": "I |can| swim.", "gloss": {"de": "Ich kann schwimmen.", "es": "Sé nadar.", "tr": "Yüzebilirim."}, "says": {"en": "You are able to do it. No to.", "de": "Du bist dazu fähig. Kein to."}},
-      {"target": "I |want to| swim.", "gloss": {"de": "Ich will schwimmen.", "es": "Quiero nadar.", "tr": "Yüzmek istiyorum."}, "says": {"en": "It is your wish. With to.", "de": "Es ist dein Wunsch. Mit to."}}
+      {"target": "I |can| swim.", "gloss": {"de": "Ich kann schwimmen.", "es": "Sé nadar.", "tr": "Yüzebilirim."}, "says": {"en": "You are able to do it. No to.", "de": "Du kannst es. Kein to."}},
+      {"target": "I |want to| swim.", "gloss": {"de": "Ich will schwimmen.", "es": "Quiero nadar.", "tr": "Yüzmek istiyorum."}, "says": {"en": "It is your wish. With to.", "de": "Du willst es. Mit to."}}
     ],
     "contrast": {
       "de": {

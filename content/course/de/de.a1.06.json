@@ -10,11 +10,11 @@
   "rule": {
     "short": {
       "en": "Kein stands before a noun with ein or without an article: keine Zeit. Everything else takes nicht.",
-      "de": "Kein steht vor einem Nomen mit ein oder ohne Artikel: keine Zeit. Alles andere bekommt nicht."
+      "de": "Ein Nomen mit ein oder ohne Artikel verneinst du mit kein: keine Zeit. Alles andere verneinst du mit nicht."
     },
     "body": {
       "en": "German has two words for \"not\".\n\n{kein} belongs to a noun. Use it where a positive sentence would have {ein} or no article: {Ich habe ein Auto} becomes {Ich habe kein Auto}, and {Ich habe Zeit} becomes {Ich habe keine Zeit}. It has the same endings as {ein}: {keinen Hund}, {keine Tasche}, {kein Brot}.\n\n{nicht} is for everything else. It never stands before the verb in second place. When it denies the whole sentence, it comes late: {Ich komme heute nicht.} When it denies one word, it stands before that word: {Das ist nicht teuer.}\n\nOne such word is enough. {nie} and {nichts} already say no: {Ich trinke nie Kaffee.}",
-      "de": "Für die Verneinung hat das Deutsche zwei Wörter.\n\n{kein} gehört zu einem Nomen. Es steht dort, wo sonst {ein} oder gar kein Artikel steht: Aus {Ich habe ein Auto} wird {Ich habe kein Auto}, aus {Ich habe Zeit} wird {Ich habe keine Zeit}. Es hat die gleichen Endungen wie {ein}: {keinen Hund}, {keine Tasche}, {kein Brot}.\n\n{nicht} steht bei allem anderen, aber nie vor dem Verb an zweiter Stelle. Verneint es den ganzen Satz, kommt es spät: {Ich komme heute nicht.} Verneint es ein einzelnes Wort, steht es davor: {Das ist nicht teuer.}\n\nEin solches Wort reicht. {nie} und {nichts} sagen schon nein: {Ich trinke nie Kaffee.}"
+      "de": "Für die Verneinung hat das Deutsche zwei Wörter.\n\n{kein} gehört zu einem Nomen. Es steht dort, wo sonst {ein} oder gar kein Artikel steht: Aus {Ich habe ein Auto} wird {Ich habe kein Auto}, aus {Ich habe Zeit} wird {Ich habe keine Zeit}. Es hat die gleichen Endungen wie {ein}: {keinen Hund}, {keine Tasche}, {kein Brot}.\n\n{nicht} steht bei allem anderen, aber nie vor dem Verb an zweiter Stelle. Verneint es den ganzen Satz, steht es weit hinten: {Ich komme heute nicht.} Verneint es ein einzelnes Wort, steht es davor: {Das ist nicht teuer.}\n\nEin verneinendes Wort reicht. {nie} und {nichts} sagen schon nein: {Ich trinke nie Kaffee.}"
     },
     "table": {
       "head": [{"en": "Yes", "de": "Ja"}, {"en": "No", "de": "Nein"}],
@@ -35,7 +35,7 @@
     "contrast": {
       "en": {
         "en": "There is no helper like \"don't\". \"I don't come\" is ich komme nicht, and \"I don't have a car\" becomes \"I have no car\": Ich habe kein Auto.",
-        "de": "Ein Hilfsverb wie \"don't\" gibt es nicht. \"I don't come\" heißt ich komme nicht, und aus \"I don't have a car\" wird Ich habe kein Auto."
+        "de": "Ein Hilfsverb wie \"don't\" gibt es im Deutschen nicht. \"I don't come\" heißt ich komme nicht, und aus \"I don't have a car\" wird Ich habe kein Auto."
       },
       "es": {
         "en": "Spanish \"no\" stands before the verb. German nicht comes after it. And where Spanish says no twice, as in \"no veo nada\", German says it once: Ich sehe nichts.",
@@ -48,7 +48,7 @@
     },
     "mix": [
       {"target": "Das ist |kein| Kaffee.", "gloss": {"en": "That is not coffee.", "es": "Eso no es café.", "tr": "Bu kahve değil."}, "says": {"en": "Kaffee is a noun without an article.", "de": "Kaffee ist ein Nomen ohne Artikel."}},
-      {"target": "Das ist |nicht| der Kaffee.", "gloss": {"en": "That is not the coffee.", "es": "Ese no es el café.", "tr": "Bu o kahve değil."}, "says": {"en": "With der, die or das the word is nicht.", "de": "Bei der, die oder das heißt es nicht."}}
+      {"target": "Das ist |nicht| der Kaffee.", "gloss": {"en": "That is not the coffee.", "es": "Ese no es el café.", "tr": "Bu o kahve değil."}, "says": {"en": "With der, die or das the word is nicht.", "de": "Ein Nomen mit der, die oder das verneinst du mit nicht."}}
     ]
   },
   "tags": ["de.neg.kein-nicht", "de.gender.article", "de.neg.position", "de.verb.extra-sein", "de.neg.double", "de.order.v2", "de.case.acc-overuse", "de.case.acc-article", "de.order.verb-last", "de.order.question", "de.verb.stem-vowel"],
@@ -191,7 +191,7 @@
       "wrong": [
         {"answer": "[nicht nichts|nichts nicht]", "tag": "de.neg.double"}
       ],
-      "why": {"en": "Nichts is nothing, nicht is not.", "de": "Nichts heißt: keine einzige Sache. Nicht verneint nur den Satz."}
+      "why": {"en": "Nichts is nothing, nicht is not.", "de": "Nichts heißt: keine einzige Sache. Nicht verneint einen Satz oder ein einzelnes Wort."}
     },
     {
       "id": "de.a1.06.14", "type": "gap",

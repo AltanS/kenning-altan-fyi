@@ -15,14 +15,14 @@
    }
   },
   "es.a1.05.03": {
-   "hash": "8a5c2ca640dc14c4",
+   "hash": "b2ce1c05fdf28bc0",
    "solvers": {
     "claude/sonnet-5-6": [],
     "google/gemma-4-e4b": []
    }
   },
   "es.a1.05.04": {
-   "hash": "7c5ae2291032088f",
+   "hash": "ad9e4703b7cbb872",
    "solvers": {
     "claude/sonnet-5-6": [],
     "google/gemma-4-e4b": []

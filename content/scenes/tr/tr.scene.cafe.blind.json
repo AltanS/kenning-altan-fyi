@@ -40,7 +40,7 @@
    }
   },
   "tr.scene.cafe.6": {
-   "hash": "2e35c7c34f945c15",
+   "hash": "a0a872afa2629062",
    "solvers": {
     "claude/opus-5-6": [],
     "google/gemma-4-e4b": [

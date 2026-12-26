@@ -4,7 +4,7 @@
   "lang": "de",
   "order": 8,
   "level": "A1",
-  "title": {"en": "Verbs in two parts: ich stehe auf", "de": "Verben in zwei Teilen: ich stehe auf"},
+  "title": {"en": "Verbs in two parts: ich stehe auf", "de": "Verben mit zwei Teilen: ich stehe auf"},
   "goal": {"en": "Say when you get up, whom you call and what you do in the evening.", "de": "Du sagst, wann du aufstehst, wen du anrufst und was du am Abend machst."},
   "requires": ["de.a1.04", "de.a1.07"],
   "rule": {
@@ -14,7 +14,7 @@
     },
     "body": {
       "en": "Some German verbs have two parts: {aufstehen}, {anrufen}, {einkaufen}. In a main clause they come apart.\n\nThe verb takes its ending and stands in second place. The first part goes to the very end: {Ich stehe um sieben Uhr auf.} Everything else stands between the two. In a yes or no question the verb comes first, and the first part still comes last: {Rufst du mich heute an?}\n\nAfter a modal verb such as {können} or {müssen} the verb stays in one piece: {Ich muss früh aufstehen.}\n\nYou can hear which verbs split: the stress is on the first part. Verbs with be-, ge-, er-, ver- or zer- never split: {Ich besuche dich am Sonntag.}",
-      "de": "Manche deutschen Verben haben zwei Teile: {aufstehen}, {anrufen}, {einkaufen}. Im Hauptsatz trennen sie sich.\n\nDas Verb bekommt seine Endung und steht an zweiter Stelle. Der erste Teil geht ganz ans Ende: {Ich stehe um sieben Uhr auf.} Alles andere steht dazwischen. In einer Ja-Nein-Frage steht das Verb vorn, der erste Teil steht trotzdem am Ende: {Rufst du mich heute an?}\n\nNach einem Modalverb wie {können} oder {müssen} bleibt das Verb ganz: {Ich muss früh aufstehen.}\n\nMan hört, welche Verben trennbar sind: Der erste Teil ist betont. Verben mit be-, ge-, er-, ver- oder zer- sind nie trennbar: {Ich besuche dich am Sonntag.}"
+      "de": "Manche deutschen Verben haben zwei Teile: {aufstehen}, {anrufen}, {einkaufen}. Im Hauptsatz trennen sie sich.\n\nDer Teil mit der Endung steht an zweiter Stelle. Der erste Teil steht ganz am Ende: {Ich stehe um sieben Uhr auf.} Alles andere steht dazwischen. In einer Ja-Nein-Frage steht das Verb vorn, der erste Teil steht trotzdem am Ende: {Rufst du mich heute an?}\n\nNach einem Modalverb wie {können} oder {müssen} bleibt das Verb zusammen: {Ich muss früh aufstehen.}\n\nMan hört, welche Verben trennbar sind: Der erste Teil ist betont. Verben mit be-, ge-, er-, ver- oder zer- sind nie trennbar: {Ich besuche dich am Sonntag.}"
     },
     "table": {
       "head": [{"en": "Verb", "de": "Verb"}, {"en": "ich", "de": "ich"}, {"en": "er, sie", "de": "er, sie"}, {"en": "after a modal verb", "de": "nach einem Modalverb"}],
@@ -38,7 +38,7 @@
       },
       "es": {
         "en": "A Spanish verb is always one word. Read to the end of a German sentence before you decide what the verb means.",
-        "de": "Ein spanisches Verb ist immer ein einziges Wort. Lies einen deutschen Satz bis zum Ende, bevor du entscheidest, was das Verb bedeutet."
+        "de": "Ein spanisches Verb kann man nicht so trennen. Lies einen deutschen Satz bis zum Ende, bevor du entscheidest, was das Verb bedeutet."
       },
       "tr": {
         "en": "In Turkish the whole verb comes last. In German only the first part comes last, and the part with the ending stands in second place.",

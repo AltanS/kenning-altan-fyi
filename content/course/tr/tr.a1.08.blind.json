@@ -121,7 +121,7 @@
    }
   },
   "tr.a1.08.17": {
-   "hash": "66c5afcd728b0337",
+   "hash": "aa3b440000382484",
    "solvers": {
     "claude/opus-5-6": [],
     "google/gemma-4-e4b": [

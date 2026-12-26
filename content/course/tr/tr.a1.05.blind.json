@@ -24,7 +24,7 @@
    }
   },
   "tr.a1.05.04": {
-   "hash": "ad134c6fd1246c5b",
+   "hash": "2b2fa8eb354c13e3",
    "solvers": {
     "claude/opus-5-6": [],
     "google/gemma-4-e4b": []
@@ -45,7 +45,7 @@
    }
   },
   "tr.a1.05.07": {
-   "hash": "18f3a47229a86b7d",
+   "hash": "64b5bffdf0cbb86c",
    "solvers": {
     "claude/opus-5-6": [],
     "google/gemma-4-e4b": [
@@ -70,7 +70,7 @@
    }
   },
   "tr.a1.05.10": {
-   "hash": "3feb4dc8635560c1",
+   "hash": "f8c4c14970367cf2",
    "solvers": {
     "claude/opus-5-6": [],
     "google/gemma-4-e4b": [

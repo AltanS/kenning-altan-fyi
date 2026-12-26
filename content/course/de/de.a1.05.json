@@ -10,11 +10,11 @@
   "rule": {
     "short": {
       "en": "The object of haben, kaufen or suchen changes for der words: der Hund, ich habe den Hund.",
-      "de": "Das Objekt von haben, kaufen oder suchen ändert sich bei der-Wörtern: der Hund, ich habe den Hund."
+      "de": "Das Objekt von haben, kaufen oder suchen ändert sich bei Wörtern mit der: der Hund, ich habe den Hund."
     },
     "body": {
       "en": "In {Ali kauft den Tisch} there are two nouns. Ali does something. The table is what he buys, it is the object. The form of the object is called accusative.\n\nOnly der words change: {der} becomes {den}, and {ein} becomes {einen}: {Ich habe einen Bruder.} Words with {die} and {das} stay as they are: {Ich habe eine Schwester.} {Ich kaufe das Brot.}\n\nThe one who acts never changes: {Der Hund ist hier.} After {sein} nothing changes either: {Das ist ein Hund.}\n\nThe verb {haben} loses its b with {du} and {er}: {du hast}, {er hat}.",
-      "de": "In {Ali kauft den Tisch} stehen zwei Nomen. Ali tut etwas. Der Tisch ist das, was er kauft, er ist das Objekt. Die Form des Objekts heißt Akkusativ.\n\nNur Wörter mit der ändern sich: Aus {der} wird {den}, aus {ein} wird {einen}: {Ich habe einen Bruder.} Wörter mit {die} und {das} bleiben, wie sie sind: {Ich habe eine Schwester.} {Ich kaufe das Brot.}\n\nWer etwas tut, ändert sich nie: {Der Hund ist hier.} Auch nach {sein} ändert sich nichts: {Das ist ein Hund.}\n\nDas Verb {haben} verliert bei {du} und {er} sein b: {du hast}, {er hat}."
+      "de": "In {Ali kauft den Tisch} stehen zwei Nomen. Ali tut etwas. Der Tisch wird gekauft. Er ist das Objekt. Die Form des Objekts heißt Akkusativ.\n\nNur Wörter mit der ändern sich: Aus {der} wird {den}, aus {ein} wird {einen}: {Ich habe einen Bruder.} Wörter mit {die} und {das} bleiben, wie sie sind: {Ich habe eine Schwester.} {Ich kaufe das Brot.}\n\nBei der Person oder Sache, die etwas tut, ändert sich nichts: {Der Hund ist hier.} Auch nach {sein} ändert sich nichts: {Das ist ein Hund.}\n\nDas Verb {haben} verliert bei {du} und {er} sein b: {du hast}, {er hat}."
     },
     "table": {
       "head": [{"en": "Group", "de": "Gruppe"}, {"en": "The one who acts", "de": "Wer etwas tut"}, {"en": "The object", "de": "Das Objekt"}],
@@ -33,11 +33,11 @@
     "contrast": {
       "en": {
         "en": "English keeps this only in \"he\" and \"him\". Where you would say \"him\", a der word takes den: I see him, ich sehe den Mann.",
-        "de": "Das Englische hat das nur noch bei \"he\" und \"him\". Wo man \"him\" sagt, steht bei der-Wörtern den: I see him, ich sehe den Mann."
+        "de": "Das Englische hat das nur noch bei Wörtern wie \"he\" und \"him\". Wo man im Englischen \"him\" sagt, heißt es den statt der: I see him, ich sehe den Mann."
       },
       "es": {
         "en": "Spanish articles never change like this, and people take \"a\": \"veo a Lisa\". German has no extra word there: Ich sehe Lisa. The article shows the object.",
-        "de": "Spanische Artikel ändern sich so nicht, und bei Personen steht \"a\": \"veo a Lisa\". Das Deutsche hat dort kein Extrawort: Ich sehe Lisa. Das Objekt zeigt der Artikel."
+        "de": "Spanische Artikel ändern sich beim Objekt nicht, und vor Personen steht \"a\": \"veo a Lisa\". Das Deutsche hat dort kein zusätzliches Wort: Ich sehe Lisa. Das Objekt zeigt der Artikel."
       },
       "tr": {
         "en": "Turkish marks the object too, but only a definite one: \"masayı\", \"bir masa\". In German ein changes as well: einen Tisch. And \"var\" becomes a verb, haben.",

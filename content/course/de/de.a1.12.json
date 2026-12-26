@@ -14,7 +14,7 @@
     },
     "body": {
       "en": "To talk about yesterday, spoken German uses two parts: {Ich habe gestern gekocht.} {haben} stands in second place and follows the person. The other part is called the participle. It never changes, and it closes the sentence.\n\nMost verbs take {haben}. Verbs of going from one place to another take {sein}: {Ich bin nach Hause gegangen.} So do {bleiben}, {sein} and {aufstehen}.\n\nMany participles have ge- and -t: {gekocht}, {gekauft}. Others have ge- and -en, often with a new vowel: {gegessen}, {getrunken}. Verbs with be- or ver- have no ge-: {besucht}. In verbs with two parts ge- goes into the middle: {aufgestanden}.",
-      "de": "Über gestern sprichst du im Alltag mit zwei Teilen: {Ich habe gestern gekocht.} {haben} steht an zweiter Stelle und richtet sich nach der Person. Der andere Teil heißt Partizip. Er ändert sich nie und schließt den Satz ab.\n\nDie meisten Verben stehen mit {haben}. Verben der Bewegung von einem Ort zum anderen stehen mit {sein}: {Ich bin nach Hause gegangen.} Das gilt auch für {bleiben}, {sein} und {aufstehen}.\n\nViele Partizipien haben ge- und -t: {gekocht}, {gekauft}. Andere haben ge- und -en, oft mit einem neuen Vokal: {gegessen}, {getrunken}. Verben mit be- oder ver- haben kein ge-: {besucht}. Bei Verben mit zwei Teilen steht ge- in der Mitte: {aufgestanden}."
+      "de": "Was gestern war, erzählst du im Alltag mit zwei Teilen: {Ich habe gestern gekocht.} {haben} steht an zweiter Stelle und richtet sich nach der Person. Der andere Teil heißt Partizip. Er ändert sich nie und steht am Ende des Satzes.\n\nDie meisten Verben stehen mit {haben}. Verben der Bewegung von einem Ort zum anderen stehen mit {sein}: {Ich bin nach Hause gegangen.} Das gilt auch für {bleiben}, {sein} und {aufstehen}.\n\nViele Partizipien haben ge- und -t: {gekocht}, {gekauft}. Andere haben ge- und -en, oft mit einem neuen Vokal: {gegessen}, {getrunken}. Verben mit be- oder ver- haben kein ge-: {besucht}. Bei Verben mit zwei Teilen steht ge- in der Mitte: {aufgestanden}."
     },
     "table": {
       "head": [{"en": "Verb", "de": "Verb"}, {"en": "With haben", "de": "Mit haben"}, {"en": "Verb", "de": "Verb"}, {"en": "With sein", "de": "Mit sein"}],
@@ -35,7 +35,7 @@
     "contrast": {
       "en": {
         "en": "\"I have cooked\" looks the same, but German uses it with yesterday too: Ich habe gestern gekocht. The participle goes to the end, and with verbs of going the helper is sein.",
-        "de": "\"I have cooked\" sieht gleich aus, aber das Deutsche nimmt es auch mit gestern: Ich habe gestern gekocht. Das Partizip steht am Ende, und bei Verben der Bewegung heißt es sein."
+        "de": "\"I have cooked\" ist ähnlich gebaut, aber im Deutschen geht das auch mit gestern: Ich habe gestern gekocht. Das Partizip steht am Ende, und bei Verben der Bewegung steht sein statt haben."
       },
       "es": {
         "en": "\"He comido\" is built in the same way, but Spanish always takes \"haber\" and keeps both words together. German puts the rest of the sentence between them and sometimes takes sein.",
@@ -47,7 +47,7 @@
       }
     },
     "mix": [
-      {"target": "Ich |habe| gut geschlafen.", "gloss": {"en": "I slept well.", "es": "He dormido bien.", "tr": "İyi uyudum."}, "says": {"en": "Nobody goes anywhere: haben.", "de": "Niemand geht irgendwohin: haben."}},
+      {"target": "Ich |habe| gut geschlafen.", "gloss": {"en": "I slept well.", "es": "He dormido bien.", "tr": "İyi uyudum."}, "says": {"en": "Nobody goes anywhere: haben.", "de": "Niemand geht an einen anderen Ort: haben."}},
       {"target": "Ich |bin| nach Berlin gefahren.", "gloss": {"en": "I went to Berlin.", "es": "Fui a Berlín.", "tr": "Berlin'e gittim."}, "says": {"en": "From one place to another: sein.", "de": "Von einem Ort zum anderen: sein."}}
     ]
   },
@@ -208,7 +208,7 @@
       "wrong": [
         {"answer": "[gebesucht|besuchen|gebesuchen]", "tag": "de.perf.participle"}
       ],
-      "why": {"en": "Verbs with be- have no ge- in this form.", "de": "Verben mit be- haben in dieser Form kein ge-."}
+      "why": {"en": "Verbs with be- have no ge- in this form.", "de": "Verben mit be- haben im Partizip kein ge-."}
     },
     {
       "id": "de.a1.12.16", "type": "form",

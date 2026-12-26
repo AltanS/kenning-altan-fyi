@@ -10,7 +10,7 @@
   "goals": [
     {"id": "invite", "say": {"en": "Ask her to come with you.", "de": "Frag sie, ob sie mitkommt."}, "phrases": ["do you want to come *", "would you like to come *"], "model": "Do you want to come with me?", "gloss": {"de": "Willst du mitkommen?", "es": "¿Quieres venir conmigo?", "tr": "Benimle gelmek ister misin?"}},
     {"id": "time", "say": {"en": "Say when the train leaves.", "de": "Sag, wann der Zug fährt."}, "phrases": ["at nine", "it leaves at *"], "model": "It leaves at nine.", "gloss": {"de": "Er fährt um neun ab.", "es": "Sale a las nueve.", "tr": "Dokuzda kalkıyor."}},
-    {"id": "place", "say": {"en": "Agree on a place.", "de": "Mach einen Ort aus."}, "phrases": ["we can meet *", "at the station"], "model": "We can meet at the station.", "gloss": {"de": "Wir können uns am Bahnhof treffen.", "es": "Podemos quedar en la estación.", "tr": "İstasyonda buluşabiliriz."}},
+    {"id": "place", "say": {"en": "Agree on a place.", "de": "Mach einen Treffpunkt aus."}, "phrases": ["we can meet *", "at the station"], "model": "We can meet at the station.", "gloss": {"de": "Wir können uns am Bahnhof treffen.", "es": "Podemos quedar en la estación.", "tr": "İstasyonda buluşabiliriz."}},
     {"id": "offer", "say": {"en": "Offer to bring something.", "de": "Biete an, etwas mitzubringen."}, "phrases": ["i will bring *", "i'll bring *"], "model": "I'll bring some fruit.", "gloss": {"de": "Ich bringe Obst mit.", "es": "Yo llevo fruta.", "tr": "Ben meyve getiririm."}},
     {"id": "bye", "say": {"en": "Say goodbye.", "de": "Verabschiede dich."}, "phrases": ["see you *", "bye"], "model": "See you on Sunday!", "gloss": {"de": "Bis Sonntag!", "es": "¡Hasta el domingo!", "tr": "Pazar günü görüşürüz!"}}
   ],

@@ -22,7 +22,7 @@
    }
   },
   "tr.a1.06.04": {
-   "hash": "be457baddb0e9ecd",
+   "hash": "c5cf2c87b034138f",
    "solvers": {
     "claude/opus-5-6": [],
     "google/gemma-4-e4b": []
@@ -75,14 +75,14 @@
    }
   },
   "tr.a1.06.11": {
-   "hash": "8b5354bb261f651b",
+   "hash": "2aaab23d9763ebcb",
    "solvers": {
     "claude/opus-5-6": [],
     "google/gemma-4-e4b": []
    }
   },
   "tr.a1.06.12": {
-   "hash": "c14778e99129cd71",
+   "hash": "ac5d5422ed3125e4",
    "solvers": {
     "claude/opus-5-6": [],
     "google/gemma-4-e4b": []
@@ -96,7 +96,7 @@
    }
   },
   "tr.a1.06.14": {
-   "hash": "4c77d97cf356c66b",
+   "hash": "0cc16b958bb7e59f",
    "solvers": {
     "claude/sonnet-5-6": [],
     "google/gemma-4-e4b": [

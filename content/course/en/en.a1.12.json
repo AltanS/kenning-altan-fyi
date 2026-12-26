@@ -14,7 +14,7 @@
     },
     "body": {
       "en": "English has no future form of the verb. It has two ways, and they do different jobs.\n\nFor a plan that you already have, use {am}, {are} or {is} and {going to}: {I'm going to visit my aunt on Sunday.} You also use it for something you can see coming: {Look at the sky. It's going to rain.}\n\nWhen you decide in this moment, or offer or promise something, use {will}: {The bag is heavy. I'll help you.} {will} is also good after {I think}: {I think she'll come.}\n\nAfter {will} the verb is plain and the same for all persons: {she will call}. The negative is {won't}.\n\nA wish is not the future. For a wish you need {want}: {I want to go home.}",
-      "de": "Das Englische hat keine Zukunftsform des Verbs. Es hat zwei Wege, und sie haben verschiedene Aufgaben.\n\nFür einen Plan, den du schon hast, nimmst du {am}, {are} oder {is} und {going to}: {I'm going to visit my aunt on Sunday.} So sagst du auch, was man schon kommen sieht: {Look at the sky. It's going to rain.}\n\nWenn du dich in diesem Moment entscheidest, etwas anbietest oder versprichst, nimmst du {will}: {The bag is heavy. I'll help you.} {will} passt auch nach {I think}: {I think she'll come.}\n\nNach {will} steht die Grundform, für alle Personen gleich: {she will call}. Die Verneinung heißt {won't}.\n\nEin Wunsch ist keine Zukunft. Für einen Wunsch brauchst du {want}: {I want to go home.}"
+      "de": "Das Englische hat keine Zukunftsform des Verbs. Es gibt zwei Wege, und jeder hat seine eigene Aufgabe.\n\nFür einen Plan, den du schon hast, nimmst du {am}, {are} oder {is} und {going to}: {I'm going to visit my aunt on Sunday.} So sagst du auch, was man schon kommen sieht: {Look at the sky. It's going to rain.}\n\nWenn du dich in diesem Moment entscheidest, etwas anbietest oder versprichst, nimmst du {will}: {The bag is heavy. I'll help you.} {will} passt auch nach {I think}: {I think she'll come.}\n\nNach {will} steht die Grundform, für alle Personen gleich: {she will call}. Die Verneinung heißt {won't}.\n\nEin Wunsch ist keine Zukunft. Für einen Wunsch brauchst du {want}: {I want to go home.}"
     },
     "table": {
       "head": [{"en": "A plan", "de": "Ein Plan"}, {"en": "This moment", "de": "Dieser Moment"}, {"en": "A wish", "de": "Ein Wunsch"}],
@@ -45,7 +45,7 @@
       },
       "tr": {
         "en": "The Turkish ending -ecek covers both ways. For an offer Turkish often has -ir, \"yardım ederim\", and there English has will. A plan is going to.",
-        "de": "Die türkische Endung -ecek steht für beide Wege. Für ein Angebot hat das Türkische oft -ir, \"yardım ederim\", und dort steht im Englischen will. Ein Plan heißt going to."
+        "de": "Die türkische Endung -ecek steht für beide Wege. Für ein Angebot hat das Türkische oft -ir, \"yardım ederim\", und dort steht im Englischen will. Für einen Plan steht going to."
       }
     }
   },

@@ -29,7 +29,7 @@
    }
   },
   "tr.a1.02.05": {
-   "hash": "0b72af88b63edf9a",
+   "hash": "a7490a513277b7d2",
    "solvers": {
     "claude/opus-5-6": [],
     "google/gemma-4-e4b": []
@@ -114,7 +114,7 @@
    }
   },
   "tr.a1.02.16": {
-   "hash": "d809ff4842dd5b01",
+   "hash": "b5caed647d206832",
    "solvers": {
     "claude/opus-5-6": [],
     "google/gemma-4-e4b": []

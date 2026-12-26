@@ -11,7 +11,7 @@
     "short": {"en": "First the noun, then the word that describes it, with the same ending: una casa blanca.", "de": "Zuerst das Nomen, dann das Wort, das es beschreibt, mit passender Endung: una casa blanca."},
     "body": {
       "en": "The word that describes a thing comes after it: {una casa blanca}, {un coche rojo}.\n\nIt follows the noun, also when {es} or {son} stands between them: {La casa es blanca.} With -o there are four forms: {rojo}, {roja}, {rojos}, {rojas}. With -e, or with a consonant at the end, there are only two: {verde}, {verdes}, {azul}, {azules}.\n\nWords for countries and languages add -a for a feminine noun, also after a consonant: {español}, {española}.\n\nA group of men and women counts as masculine: {Carlos y Lucía son altos.}\n\nSome common words, such as {bueno}, {nuevo} and {pequeño}, can also stand before the noun. Words for colours and countries stand after it.",
-      "de": "Das Wort, das ein Ding beschreibt, steht dahinter: {una casa blanca}, {un coche rojo}.\n\nEs richtet sich nach dem Nomen, auch wenn {es} oder {son} dazwischensteht: {La casa es blanca.} Auf -o gibt es vier Formen: {rojo}, {roja}, {rojos}, {rojas}. Auf -e oder auf Konsonant gibt es nur zwei: {verde}, {verdes}, {azul}, {azules}.\n\nWörter für Länder und Sprachen bekommen bei einem femininen Nomen ein -a, auch nach einem Konsonanten: {español}, {española}.\n\nEine Gruppe aus Männern und Frauen zählt als maskulin: {Carlos y Lucía son altos.}\n\nEinige häufige Wörter, etwa {bueno}, {nuevo} und {pequeño}, können auch vor dem Nomen stehen. Wörter für Farben und Länder stehen dahinter."
+      "de": "Das Wort, das ein Ding beschreibt, steht dahinter: {una casa blanca}, {un coche rojo}.\n\nEs richtet sich nach dem Nomen, auch wenn {es} oder {son} dazwischensteht: {La casa es blanca.} Wörter auf -o haben vier Formen: {rojo}, {roja}, {rojos}, {rojas}. Wörter auf -e oder auf Konsonant haben nur zwei: {verde}, {verdes}, {azul}, {azules}.\n\nWörter für Länder und Sprachen bekommen bei einem femininen Nomen ein -a, auch nach einem Konsonanten: {español}, {española}.\n\nEine Gruppe aus Männern und Frauen zählt als maskulin: {Carlos y Lucía son altos.}\n\nEinige häufige Wörter, etwa {bueno}, {nuevo} und {pequeño}, können auch vor dem Nomen stehen. Wörter für Farben und Länder stehen dahinter."
     },
     "table": {
       "head": [{"en": "Noun", "de": "Nomen"}, {"en": "ends in -o", "de": "auf -o"}, {"en": "ends in -e", "de": "auf -e"}, {"en": "ends in a consonant", "de": "auf Konsonant"}, {"en": "country", "de": "Land"}],
@@ -39,7 +39,7 @@
       },
       "tr": {
         "en": "Turkish says \"beyaz ev, beyaz evler\": the colour comes first and stays the same. In Spanish it comes last and takes the ending of the noun: {casa blanca, casas blancas}.",
-        "de": "Im Türkischen heißt es \"beyaz ev, beyaz evler\": Die Farbe steht vorn und bleibt gleich. Im Spanischen steht sie hinten und bekommt die Endung des Nomens: {casa blanca, casas blancas}."
+        "de": "Im Türkischen heißt es \"beyaz ev, beyaz evler\": Die Farbe steht vorn und bleibt gleich. Im Spanischen steht sie hinten und richtet sich nach dem Nomen: {casa blanca, casas blancas}."
       }
     }
   },

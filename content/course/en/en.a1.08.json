@@ -14,7 +14,7 @@
     },
     "body": {
       "en": "Time first. {on} goes with days and dates: {on Monday}, {on 5 May}. {at} goes with clock times and with {night}: {at seven}, {at night}. {in} goes with months, seasons, years and parts of the day: {in May}, {in summer}, {in the evening}.\n\nNow the place. {in} is inside: {in the fridge}. {on} is on a surface: {on the table}, {on the wall}. {at} is a point, or a place where you do something: {at the bus stop}, {at work}.\n\n{home} is special: {I am at home}, but {I go home}.\n\nBefore {this}, {next}, {last} and {every} there is no small word: {next week}, {every morning}.\n\nBritish people say {at the weekend}, Americans say {on the weekend}.",
-      "de": "Zuerst die Zeit. {on} steht bei Tagen und Daten: {on Monday}, {on 5 May}. {at} steht bei Uhrzeiten und bei {night}: {at seven}, {at night}. {in} steht bei Monaten, Jahreszeiten, Jahren und Tageszeiten: {in May}, {in summer}, {in the evening}.\n\nJetzt der Ort. {in} heißt drinnen: {in the fridge}. {on} heißt auf oder an einer Fläche: {on the table}, {on the wall}. {at} ist ein Punkt oder ein Ort, an dem man etwas tut: {at the bus stop}, {at work}.\n\n{home} ist besonders: {I am at home}, aber {I go home}.\n\nVor {this}, {next}, {last} und {every} steht kein kleines Wort: {next week}, {every morning}.\n\nIn Großbritannien sagt man {at the weekend}, in den USA {on the weekend}."
+      "de": "Zuerst die Zeit. {on} steht bei Tagen und Daten: {on Monday}, {on 5 May}. {at} steht bei Uhrzeiten und bei {night}: {at seven}, {at night}. {in} steht bei Monaten, Jahreszeiten, Jahren und Tageszeiten: {in May}, {in summer}, {in the evening}.\n\nJetzt der Ort. {in} heißt drinnen: {in the fridge}. {on} heißt auf oder an einer Fläche: {on the table}, {on the wall}. {at} ist ein Punkt oder ein Ort, an dem man etwas tut: {at the bus stop}, {at work}.\n\n{home} ist eine Ausnahme: {I am at home}, aber {I go home}.\n\nVor {this}, {next}, {last} und {every} steht keines dieser Wörter: {next week}, {every morning}.\n\nIn Großbritannien sagt man {at the weekend}, in den USA {on the weekend}."
     },
     "table": {
       "head": [{"en": "Word", "de": "Wort"}, {"en": "When", "de": "Wann"}, {"en": "Where", "de": "Wo"}],
@@ -45,7 +45,7 @@
       },
       "tr": {
         "en": "The Turkish ending -de covers in, on and at, for time and for place. English has three words before the noun. With days Turkish often has nothing: \"pazartesi\" is on Monday.",
-        "de": "Die türkische Endung -de steht für in, on und at, bei der Zeit und beim Ort. Das Englische hat drei Wörter vor dem Nomen. Bei Tagen hat das Türkische oft nichts: \"pazartesi\" heißt on Monday."
+        "de": "Die türkische Endung -de steht für in, on und at, bei der Zeit und beim Ort. Das Englische hat drei Wörter, und sie stehen vor dem Nomen. Bei Tagen steht im Türkischen oft keine Endung: \"pazartesi\" heißt on Monday."
       }
     }
   },

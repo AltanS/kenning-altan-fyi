@@ -10,7 +10,7 @@
    }
   },
   "tr.scene.tanisma.2": {
-   "hash": "21386983c116e937",
+   "hash": "265390b56dfaf478",
    "solvers": {
     "claude/sonnet-5-6": [],
     "google/gemma-4-e4b": []

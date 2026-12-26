@@ -24,7 +24,7 @@
    }
   },
   "es.a1.08.04": {
-   "hash": "28e2c97019db2fc6",
+   "hash": "dfc17a06103f5153",
    "solvers": {
     "claude/sonnet-5-6": [],
     "google/gemma-4-e4b": []

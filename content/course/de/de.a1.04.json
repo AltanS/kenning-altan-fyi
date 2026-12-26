@@ -10,7 +10,7 @@
   "rule": {
     "short": {
       "en": "The verb stands in second place: Heute gehe ich ins Kino. A yes or no question starts with it.",
-      "de": "Das Verb steht an zweiter Stelle: Heute gehe ich ins Kino. Eine Ja-Nein-Frage beginnt damit."
+      "de": "Das Verb steht an zweiter Stelle: Heute gehe ich ins Kino. Eine Ja-Nein-Frage beginnt mit dem Verb."
     },
     "body": {
       "en": "In a German statement the verb always stands in second place. In first place there can be the person: {Ich gehe heute ins Kino.} There can also be the time or something else: {Heute gehe ich ins Kino.} Then the person moves behind the verb.\n\nSecond place does not mean second word. {Am Montag} is one place: {Am Montag arbeite ich.}\n\nA question with a question word works the same way. The question word is first, the verb is second: {Wo wohnst du?} {Wann kommt Ali?}\n\nIn a yes or no question the verb comes first: {Wohnst du in Berlin?} There is no helper word.",
@@ -34,15 +34,15 @@
     "contrast": {
       "en": {
         "en": "English keeps the person before the verb: \"Today I go\". German turns them around: Heute gehe ich. And a question needs no \"do\": Wohnst du hier?",
-        "de": "Im Englischen bleibt die Person vor dem Verb: \"Today I go\". Das Deutsche dreht um: Heute gehe ich. Und eine Frage braucht kein \"do\": Wohnst du hier?"
+        "de": "Im Englischen bleibt die Person vor dem Verb: \"Today I go\". Im Deutschen rückt sie dahinter: Heute gehe ich. Und eine Frage braucht kein \"do\": Wohnst du hier?"
       },
       "es": {
         "en": "In Spanish the order is quite free, and the voice alone can make a question. In German the place of the verb shows it: second in a statement, first in a yes or no question.",
-        "de": "Im Spanischen ist die Reihenfolge ziemlich frei, und die Stimme allein kann eine Frage machen. Im Deutschen zeigt es der Platz des Verbs: an zweiter Stelle in der Aussage, vorn in der Ja-Nein-Frage."
+        "de": "Im Spanischen ist die Reihenfolge ziemlich frei, und oft zeigt nur der Tonfall, dass etwas eine Frage ist. Im Deutschen zeigt es der Platz des Verbs: an zweiter Stelle in der Aussage, vorn in der Ja-Nein-Frage."
       },
       "tr": {
         "en": "In Turkish the verb likes to come last. In a German main clause it stands second, and the rest follows. A question needs no \"mi\", the verb goes to the front.",
-        "de": "Im Türkischen steht das Verb gern am Ende. Im deutschen Hauptsatz steht es an zweiter Stelle, und der Rest folgt. Eine Frage braucht kein \"mi\", das Verb rückt nach vorn."
+        "de": "Im Türkischen steht das Verb meist am Ende. Im deutschen Hauptsatz steht es an zweiter Stelle, und der Rest folgt. Eine Frage braucht kein \"mi\", das Verb rückt nach vorn."
       }
     },
     "mix": [
@@ -172,7 +172,7 @@
       "wrong": [
         {"answer": "Lisa kocht", "tag": "de.order.v2"}
       ],
-      "why": {"en": "Heute Abend fills the first place, although it is two words.", "de": "Heute Abend füllt die erste Stelle, auch wenn es zwei Wörter sind."}
+      "why": {"en": "Heute Abend fills the first place, although it is two words.", "de": "Heute Abend besetzt die erste Stelle, obwohl es zwei Wörter sind."}
     },
     {
       "id": "de.a1.04.13", "type": "order",

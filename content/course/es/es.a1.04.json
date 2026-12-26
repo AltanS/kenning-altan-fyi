@@ -8,10 +8,10 @@
   "goal": {"en": "Say what you do, and what you do not do.", "de": "Du sagst, was du tust und was nicht."},
   "requires": ["es.a1.01"],
   "rule": {
-    "short": {"en": "The ending says who: hablo, hablas, habla. For \"not\", no stands before the verb: no hablo.", "de": "Die Endung sagt, wer: hablo, hablas, habla. Für \"nicht\" steht no vor dem Verb: no hablo."},
+    "short": {"en": "The ending says who: hablo, hablas, habla. For \"not\", no stands before the verb: no hablo.", "de": "Die Endung zeigt die Person: hablo, hablas, habla. Für \"nicht\" steht no vor dem Verb: no hablo."},
     "body": {
       "en": "Spanish verbs end in -ar, -er or -ir: {hablar}, {comer}, {vivir}. Take that ending off, and add a new one that names the person.\n\nFor \"I\" it is always -o: {hablo}, {como}, {vivo}. For the others the vowel of the group stays: {hablas}, {comes}. Verbs in -ir go with -er, {vive}, {viven}, except for \"we\" and \"you all\": {vivimos}, {vivís}.\n\nThe ending is enough, so the pronoun can stay away: {Vivo en Madrid.} One form covers \"I work\" and \"I am working\": {trabajo}.\n\n{usted} takes the same form as {él} and {ella}: {¿Usted trabaja aquí?}\n\nFor \"not\", {no} stands before the verb: {No hablo inglés.} There is no extra helper.",
-      "de": "Spanische Verben enden auf -ar, -er oder -ir: {hablar}, {comer}, {vivir}. Nimm diese Endung weg und hänge eine neue an, die die Person nennt.\n\nBei \"ich\" ist es immer -o: {hablo}, {como}, {vivo}. Bei den anderen bleibt der Vokal der Gruppe: {hablas}, {comes}. Verben auf -ir gehen wie die auf -er, {vive}, {viven}, außer bei \"wir\" und \"ihr\": {vivimos}, {vivís}.\n\nDie Endung genügt, das Pronomen kann also wegfallen: {Vivo en Madrid.}\n\n{usted} hat dieselbe Form wie {él} und {ella}: {¿Usted trabaja aquí?}\n\nFür \"nicht\" und \"kein\" steht {no} vor dem Verb: {No hablo inglés.} Mehr brauchst du nicht."
+      "de": "Spanische Verben enden auf -ar, -er oder -ir: {hablar}, {comer}, {vivir}. Nimm diese Endung weg und hänge eine neue an, die zur Person passt.\n\nBei \"ich\" ist es hier immer -o: {hablo}, {como}, {vivo}. Bei den anderen bleibt der Vokal der Gruppe: {hablas}, {comes}. Verben auf -ir gehen wie die auf -er, {vive}, {viven}, außer bei \"wir\" und \"ihr\": {vivimos}, {vivís}.\n\nDie Endung genügt, das Pronomen kann also wegfallen: {Vivo en Madrid.}\n\n{usted} hat dieselbe Form wie {él} und {ella}: {¿Usted trabaja aquí?}\n\nFür \"nicht\" und \"kein\" steht {no} vor dem Verb: {No hablo inglés.} Mehr brauchst du nicht."
     },
     "table": {
       "head": [{"en": "Person", "de": "Person"}, {"en": "hablar", "de": "hablar"}, {"en": "comer", "de": "comer"}, {"en": "vivir", "de": "vivir"}],
@@ -33,7 +33,7 @@
     "contrast": {
       "en": {
         "en": "English has one ending, the -s in \"works\". Spanish has six, and they do the work of \"I\", \"you\" and \"we\". For \"don't\" there is only {no}: {No como carne.}",
-        "de": "Das Englische hat eine Endung, das -s in \"works\". Das Spanische hat sechs, und sie leisten die Arbeit von \"I\", \"you\" und \"we\". Für \"don't\" gibt es nur {no}: {No como carne.}"
+        "de": "Das Englische hat eine Endung, das -s in \"works\". Das Spanische hat sechs, und sie sagen schon, was im Englischen \"I\", \"you\" und \"we\" sagen. Für \"don't\" gibt es nur {no}: {No como carne.}"
       },
       "de": {
         "en": "Endings for each person are familiar from German. The place of \"not\" is new: German says \"Ich rauche nicht\", Spanish puts {no} first: {No fumo.}",
@@ -45,7 +45,7 @@
       }
     },
     "mix": [
-      {"target": "Beb|e| café.", "gloss": {"en": "He or she drinks coffee.", "de": "Er oder sie trinkt Kaffee.", "tr": "O kahve içer."}, "says": {"en": "One verb, and the ending says who.", "de": "Ein Verb, und die Endung sagt, wer."}},
+      {"target": "Beb|e| café.", "gloss": {"en": "He or she drinks coffee.", "de": "Er oder sie trinkt Kaffee.", "tr": "O kahve içer."}, "says": {"en": "One verb, and the ending says who.", "de": "Ein Verb, und die Endung zeigt die Person."}},
       {"target": "|No| bebe café.", "gloss": {"en": "He or she doesn't drink coffee.", "de": "Er oder sie trinkt keinen Kaffee.", "tr": "O kahve içmez."}, "says": {"en": "No stands before the verb. The verb stays the same.", "de": "No steht vor dem Verb. Das Verb bleibt gleich."}}
     ]
   },
@@ -190,7 +190,7 @@
         {"answer": "[hablas|hablo|hablan|hablar]", "tag": "es.verb.ending"},
         {"answer": "hable", "tag": "es.verb.class"}
       ],
-      "why": {"en": "Usted takes the same form as él and ella.", "de": "Usted hat dieselbe Form wie él und ella."}
+      "why": {"en": "Usted takes the same form as él and ella.", "de": "Bei usted hat das Verb dieselbe Form wie bei él und ella."}
     },
     {
       "id": "es.a1.04.14", "type": "gap",

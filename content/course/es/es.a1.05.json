@@ -37,16 +37,16 @@
       },
       "de": {
         "en": "German has one verb, \"sein\". When you could say \"sich befinden\" or \"sich fühlen\", take {estar}. For the rest take {ser}.",
-        "de": "Das Deutsche hat ein Verb, \"sein\". Passt \"sich befinden\" oder \"sich fühlen\", nimm {estar}. Sonst nimm {ser}."
+        "de": "Das Deutsche hat ein Verb, \"sein\". Nimm {estar}, wenn \"sich befinden\" oder \"sich fühlen\" passt oder wenn es um einen Zustand geht. Sonst nimm {ser}."
       },
       "tr": {
         "en": "Turkish has one ending for both. The ending -de is a bridge: where Turkish says \"evde\", Spanish says {está en casa}. How somebody feels takes {estar} too: {está cansada}, yorgun.",
-        "de": "Das Türkische hat für beides eine Endung. Die Endung -de ist eine Brücke: Wo das Türkische \"evde\" sagt, heißt es {está en casa}. Auch wie sich jemand fühlt, steht mit {estar}: {está cansada}, yorgun."
+        "de": "Das Türkische hat für beides eine Endung. Die Endung -de hilft dir: Wo das Türkische \"evde\" sagt, heißt es {está en casa}. Auch wie sich jemand fühlt, steht mit {estar}: {está cansada}, yorgun."
       }
     },
     "mix": [
-      {"target": "¿Cómo |es| Ana?", "gloss": {"en": "What is Ana like?", "de": "Wie ist Ana so?", "tr": "Ana nasıl biri?"}, "says": {"en": "It asks what kind of person she is.", "de": "Es fragt, was für ein Mensch sie ist."}},
-      {"target": "¿Cómo |está| Ana?", "gloss": {"en": "How is Ana?", "de": "Wie geht es Ana?", "tr": "Ana nasıl, iyi mi?"}, "says": {"en": "It asks how she is feeling.", "de": "Es fragt, wie es ihr geht."}}
+      {"target": "¿Cómo |es| Ana?", "gloss": {"en": "What is Ana like?", "de": "Wie ist Ana so?", "tr": "Ana nasıl biri?"}, "says": {"en": "It asks what kind of person she is.", "de": "Die Frage ist, was für ein Mensch sie ist."}},
+      {"target": "¿Cómo |está| Ana?", "gloss": {"en": "How is Ana?", "de": "Wie geht es Ana?", "tr": "Ana nasıl, iyi mi?"}, "says": {"en": "It asks how she is feeling.", "de": "Die Frage ist, wie es ihr geht."}}
     ]
   },
   "tags": ["es.ser-for-estar", "es.estar.person", "es.estar-for-ser", "es.ser.person", "es.ser.missing", "es.adj.agreement", "es.article.missing", "es.ser.de-origin"],

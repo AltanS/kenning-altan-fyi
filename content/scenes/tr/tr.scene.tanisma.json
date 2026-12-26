@@ -47,7 +47,7 @@
           {"answer": "(Ben) Berlinliim.", "tag": "tr.be.buffer"},
           {"answer": "(Ben) Berlin'de geliyorum.", "tag": "tr.case.loc-for-abl"}
         ],
-        "why": {"en": "Nerelisin asks where someone is from. The answer is the place with -li, -lı, -lu or -lü, then the ending for I: Berlinli, Berlinliyim.", "de": "Nerelisin fragt, woher jemand stammt. Die Antwort ist der Ort mit -li, -lı, -lu oder -lü, dann die Endung für ich: Berlinli, Berlinliyim."}
+        "why": {"en": "Nerelisin asks where someone is from. The answer is the place with -li, -lı, -lu or -lü, then the ending for I: Berlinli, Berlinliyim.", "de": "Mit Nerelisin fragst du, woher jemand kommt. Die Antwort ist der Ort mit -li, -lı, -lu oder -lü und danach die Endung für ich: Berlinli, Berlinliyim."}
       }
     },
     {

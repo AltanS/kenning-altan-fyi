@@ -14,7 +14,7 @@
     },
     "body": {
       "en": "To say who, how or where somebody is, English uses {be}. It has three forms: {I am}, {he is}, {we are}. The word {you} takes {are}, for one person and for several.\n\nIn speech and in messages the forms get short: {I'm}, {she's}, {they're}. Both are right.\n\nThe person or the thing is always named: {This is Lucy. She is my sister.} For things and for the weather the word is {it}: {It is cold.}\n\nIn a question the verb comes first: {Are you tired?} To say no, put {not} after the verb: {I'm not tired.} {She isn't here.}\n\nAge, hunger, thirst and cold go with {be} too: {I am 30.} {I am hungry.}",
-      "de": "Wer, wie oder wo jemand ist, sagst du mit {be}. Es hat drei Formen: {I am}, {he is}, {we are}. Zu {you} gehört {are}, egal ob du eine Person meinst oder mehrere.\n\nBeim Sprechen und in Nachrichten werden die Formen kurz: {I'm}, {she's}, {they're}. Beides ist richtig.\n\nDie Person oder die Sache steht immer dabei: {This is Lucy. She is my sister.} Für Dinge und für das Wetter steht {it}: {It is cold.}\n\nIn der Frage kommt das Verb zuerst: {Are you tired?} Für die Verneinung steht {not} nach dem Verb: {I'm not tired.} {She isn't here.}\n\nAuch Alter, Hunger, Durst und Kälte stehen mit {be}: {I am 30.} {I am hungry.}"
+      "de": "Wer, wie oder wo jemand ist, sagst du mit {be}. Es hat drei Formen: {I am}, {he is}, {we are}. Zu {you} gehört {are}, egal ob du eine Person meinst oder mehrere.\n\nBeim Sprechen und in Chats nimmt man meist die kurzen Formen: {I'm}, {she's}, {they're}. Beides ist richtig.\n\nDie Person oder die Sache steht immer dabei: {This is Lucy. She is my sister.} Für Dinge und für das Wetter steht {it}: {It is cold.}\n\nIn der Frage kommt das Verb zuerst: {Are you tired?} Für die Verneinung steht {not} nach dem Verb: {I'm not tired.} {She isn't here.}\n\nAuch Alter, Hunger, Durst und Kälte stehen mit {be}: {I am 30.} {I am hungry.}"
     },
     "table": {
       "head": [{"en": "Person", "de": "Person"}, {"en": "be", "de": "be"}, {"en": "Short", "de": "Kurz"}, {"en": "No", "de": "Verneinung"}],
@@ -37,15 +37,15 @@
     "contrast": {
       "de": {
         "en": "Be works much like sein. Two things differ: hunger and thirst are not something you have, and it is \"I am cold\", where German says \"mir ist kalt\". The person is I, never me.",
-        "de": "Be funktioniert fast wie sein. Zwei Dinge sind anders: Hunger und Durst hast du nicht, du bist es: I am hungry. Und aus \"mir ist kalt\" wird I am cold. Die Person heißt I, nie me."
+        "de": "Be funktioniert fast wie sein. Zwei Dinge sind anders: Im Englischen hast du nicht Hunger oder Durst, du bist es: I am hungry. Und aus \"mir ist kalt\" wird I am cold: Es heißt I, nie me."
       },
       "es": {
         "en": "Spanish can leave out the person: \"es mi hermana\". English always says she, he or it. Ser and estar are one verb here. Age, hunger and cold go with be, where Spanish has \"tener\".",
-        "de": "Im Spanischen kann die Person wegfallen: \"es mi hermana\". Im Englischen steht immer she, he oder it. Ser und estar sind hier ein Verb. Alter, Hunger und Kälte stehen mit be, wo das Spanische \"tener\" hat."
+        "de": "Im Spanischen kann die Person wegfallen: \"es mi hermana\". Im Englischen steht immer she, he oder it. Für ser und estar gibt es hier nur ein Verb: be. Alter, Hunger und Kälte stehen mit be, wo das Spanische \"tener\" hat."
       },
       "tr": {
         "en": "In Turkish \"to be\" is an ending, and with \"o\" there is often nothing at all: \"annem öğretmen\". English always needs am, are or is. And \"o\" is three words: he, she and it.",
-        "de": "Im Türkischen ist \"sein\" eine Endung, und bei \"o\" steht oft gar nichts: \"annem öğretmen\". Im Englischen steht immer am, are oder is. Und \"o\" sind drei Wörter: he, she und it."
+        "de": "Im Türkischen ist \"sein\" eine Endung, und bei \"o\" steht oft gar nichts: \"annem öğretmen\". Im Englischen steht immer am, are oder is. Und für \"o\" gibt es drei Wörter: he, she und it."
       }
     }
   },

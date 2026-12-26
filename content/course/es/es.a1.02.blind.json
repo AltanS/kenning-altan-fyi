@@ -31,14 +31,14 @@
    }
   },
   "es.a1.02.05": {
-   "hash": "6c1698e438fae54a",
+   "hash": "80f2aa70bb7132a4",
    "solvers": {
     "claude/sonnet-5-6": [],
     "google/gemma-4-e4b": []
    }
   },
   "es.a1.02.06": {
-   "hash": "4b8a97262ba63ffa",
+   "hash": "fc52f9c2b8a1a616",
    "solvers": {
     "claude/sonnet-5-6": [],
     "google/gemma-4-e4b": [
@@ -68,14 +68,14 @@
    }
   },
   "es.a1.02.10": {
-   "hash": "c678e13de76748e4",
+   "hash": "eee1a90ab6623774",
    "solvers": {
     "claude/sonnet-5-6": [],
     "google/gemma-4-e4b": []
    }
   },
   "es.a1.02.11": {
-   "hash": "62b57f3d19e8671b",
+   "hash": "c61748019e91e600",
    "solvers": {
     "claude/sonnet-5-6": [],
     "google/gemma-4-e4b": []
@@ -103,7 +103,7 @@
    }
   },
   "es.a1.02.15": {
-   "hash": "e40bc91b15fe5149",
+   "hash": "ac969b98e6c4690e",
    "solvers": {
     "claude/sonnet-5-6": [],
     "google/gemma-4-e4b": []
@@ -117,7 +117,7 @@
    }
   },
   "es.a1.02.17": {
-   "hash": "d6b03011e112be2d",
+   "hash": "b111ac1b94bf87aa",
    "solvers": {
     "claude/sonnet-5-6": [],
     "google/gemma-4-e4b": []
@@ -152,7 +152,7 @@
    }
   },
   "es.a1.02.22": {
-   "hash": "554165553e76da53",
+   "hash": "4cb0be1d06d06320",
    "solvers": {
     "claude/sonnet-5-6": [],
     "google/gemma-4-e4b": []
@@ -187,7 +187,7 @@
    }
   },
   "es.a1.02.27": {
-   "hash": "f3d9076414fa4428",
+   "hash": "e6f699062246a581",
    "solvers": {
     "claude/sonnet-5-6": [],
     "google/gemma-4-e4b": [

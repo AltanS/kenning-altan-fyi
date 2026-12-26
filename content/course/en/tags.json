@@ -60,7 +60,7 @@
     "unit": "en.a1.01",
     "say": {
       "en": "The one who is or does something is I, he, she, we or they. Me, him, her, us and them come after the verb.",
-      "de": "Wer etwas ist oder tut, heißt I, he, she, we oder they. Me, him, her, us und them stehen nach dem Verb."
+      "de": "Für die Person, die etwas ist oder tut, steht I, he, she, we oder they. Me, him, her, us und them stehen nach dem Verb und nach Wörtern wie with."
     }
   },
   {
@@ -68,7 +68,7 @@
     "unit": "en.a1.02",
     "say": {
       "en": "One thing needs a small word before it: a or an for one of many, the for the one that is meant. Jobs too: She is a teacher.",
-      "de": "Vor einem einzelnen Ding steht ein kleines Wort: a oder an für eines von vielen, the für das, das gemeint ist. Auch bei Berufen: She is a teacher."
+      "de": "Vor einem einzelnen Ding steht ein Artikel: a oder an für eines von vielen, the für ein bestimmtes. Auch bei Berufen: She is a teacher."
     }
   },
   {
@@ -76,7 +76,7 @@
     "unit": "en.a1.02",
     "say": {
       "en": "Things in general, meals and languages stand without the: Life is beautiful. English is not difficult.",
-      "de": "Was allgemein gemeint ist, Mahlzeiten und Sprachen stehen ohne the: Life is beautiful. English is not difficult."
+      "de": "Allgemeines, Mahlzeiten und Sprachen stehen ohne the: Life is beautiful. English is not difficult."
     }
   },
   {
@@ -84,7 +84,7 @@
     "unit": "en.a1.02",
     "say": {
       "en": "The sound decides: an before a vowel sound, a before all others. An old house, an hour, a university.",
-      "de": "Der Klang entscheidet: an vor einem gesprochenen Vokal, a vor allen anderen Lauten. An old house, an hour, a university."
+      "de": "Der Laut entscheidet: an vor gesprochenen Vokalen, a vor anderen Lauten. An old house, an hour, a university."
     }
   },
   {
@@ -92,7 +92,7 @@
     "unit": "en.a1.02",
     "say": {
       "en": "A is one of many, or one that is new here. The is the one that both of you know, or the only one: the moon.",
-      "de": "A ist eines von vielen oder etwas Neues. The ist das, das ihr beide kennt, oder das einzige: the moon."
+      "de": "A steht für eines von vielen oder für etwas Neues. The steht für das, was ihr beide kennt oder was es nur einmal gibt: the moon."
     }
   },
   {
@@ -100,7 +100,7 @@
     "unit": "en.a1.02",
     "say": {
       "en": "A and an mean one. Before several things there is no a: teachers, two rooms.",
-      "de": "A und an bedeuten eins. Vor mehreren Dingen steht kein a: teachers, two rooms."
+      "de": "A und an bedeuten eins. Vor einem Plural steht kein a: teachers, two rooms."
     }
   },
   {
@@ -108,7 +108,7 @@
     "unit": "en.a1.02",
     "say": {
       "en": "Several things take -s or -es, also after a number: two cars, three glasses. Some words have a form of their own: children, women, feet, knives, babies.",
-      "de": "Mehrere Dinge bekommen -s oder -es, auch nach einer Zahl: two cars, three glasses. Manche Wörter haben eine eigene Form: children, women, feet, knives, babies."
+      "de": "Im Plural bekommt das Nomen -s oder -es, auch nach einer Zahl: two cars, three glasses. Manche Wörter haben eine eigene Form: children, women, feet, knives, babies."
     }
   },
   {
@@ -164,7 +164,7 @@
     "unit": "en.a1.04",
     "ask": {
       "en": "Which small word starts the question?",
-      "de": "Welches kleine Wort beginnt die Frage?"
+      "de": "Mit welchem Wort beginnt die Frage?"
     },
     "say": {
       "en": "The question needs do or does before the person.",
@@ -192,7 +192,7 @@
     },
     "say": {
       "en": "Do and does carry the grammar. The verb after them stays plain, with no ending.",
-      "de": "Do und does tragen die Grammatik. Das Verb danach bleibt in der Grundform, ohne Endung."
+      "de": "Die Endung steckt schon in does. Das Verb nach do und does bleibt in der Grundform, ohne Endung."
     }
   },
   {
@@ -216,7 +216,7 @@
     },
     "say": {
       "en": "Be makes its own questions: Are you tired? Every other verb uses do or does.",
-      "de": "Be bildet eigene Fragen: Are you tired? Jedes andere Verb braucht do oder does."
+      "de": "Be bildet Fragen ohne Hilfsverb: Are you tired? Fast alle anderen Verben brauchen do oder does."
     }
   },
   {
@@ -280,7 +280,7 @@
     "unit": "en.a1.05",
     "say": {
       "en": "Some stands in a statement. After not comes any, because one negative word is enough: There isn't any milk.",
-      "de": "Some steht im Aussagesatz. Nach not steht any, denn ein verneinendes Wort reicht: There isn't any milk."
+      "de": "Some steht im Aussagesatz ohne Verneinung. Nach not steht any, denn ein verneinendes Wort reicht: There isn't any milk."
     }
   },
   {
@@ -352,7 +352,7 @@
     "unit": "en.a1.07",
     "say": {
       "en": "A silent -e at the end falls away: write, writing. After one short vowel the last letter doubles: swim, swimming.",
-      "de": "Ein stummes -e am Ende fällt weg: write, writing. Nach einem kurzen Vokal verdoppelt sich der letzte Buchstabe: swim, swimming."
+      "de": "Ein stummes -e am Ende fällt weg: write, writing. Bei kurzen Verben mit kurzem Vokal verdoppelt sich oft der letzte Buchstabe: swim, swimming."
     }
   },
   {
@@ -472,7 +472,7 @@
     "unit": "en.a1.10",
     "say": {
       "en": "Was goes with I, he, she and it, were goes with you, we and they.",
-      "de": "Was steht bei I, he, she und it, were steht bei you, we und they."
+      "de": "Bei I, he, she und it steht was, bei you, we und they steht were."
     }
   },
   {
@@ -480,7 +480,7 @@
     "unit": "en.a1.10",
     "say": {
       "en": "A consonant and -y become -ied: study, studied. After one short vowel the last letter doubles: stop, stopped.",
-      "de": "Aus Konsonant und -y wird -ied: study, studied. Nach einem kurzen Vokal verdoppelt sich der letzte Buchstabe: stop, stopped."
+      "de": "Aus Konsonant und -y wird -ied: study, studied. Bei kurzen Verben mit kurzem Vokal verdoppelt sich oft der letzte Buchstabe: stop, stopped."
     }
   },
   {
@@ -488,7 +488,7 @@
     "unit": "en.a1.11",
     "say": {
       "en": "Did carries the past. The verb after it stays plain: Did you go? I didn't go.",
-      "de": "Did trägt die Vergangenheit. Das Verb danach bleibt in der Grundform: Did you go? I didn't go."
+      "de": "Did zeigt die Vergangenheit an. Das Verb danach bleibt in der Grundform: Did you go? I didn't go."
     }
   },
   {
@@ -504,7 +504,7 @@
     "unit": "en.a1.11",
     "say": {
       "en": "Was and were make their own questions and negatives: Were you tired? I wasn't tired. Every other verb uses did.",
-      "de": "Was und were bilden Frage und Verneinung selbst: Were you tired? I wasn't tired. Jedes andere Verb braucht did."
+      "de": "Was und were bilden Frage und Verneinung selbst: Were you tired? I wasn't tired. Fast alle anderen Verben brauchen did."
     }
   },
   {
@@ -512,7 +512,7 @@
     "unit": "en.a1.11",
     "say": {
       "en": "The helper shows the time: do and does are for now, did is for the past: Did you see him yesterday?",
-      "de": "Das Hilfsverb zeigt die Zeit: do und does stehen für jetzt, did für die Vergangenheit: Did you see him yesterday?"
+      "de": "Am Hilfsverb siehst du die Zeit. Do und does stehen in der Gegenwart, did in der Vergangenheit: Did you see him yesterday?"
     }
   },
   {
@@ -528,7 +528,7 @@
     "unit": "en.a1.12",
     "say": {
       "en": "A plan takes going to and then the plain verb: She is going to visit us.",
-      "de": "Ein Plan braucht going to und danach die Grundform: She is going to visit us."
+      "de": "Für einen Plan steht going to und danach die Grundform: She is going to visit us."
     }
   },
   {
@@ -536,7 +536,7 @@
     "unit": "en.a1.12",
     "say": {
       "en": "Will speaks about the future and not about a wish. For a wish say want or would like: I want a coffee.",
-      "de": "Will spricht über die Zukunft und nicht über einen Wunsch. Für einen Wunsch sagst du want oder would like: I want a coffee."
+      "de": "Will steht für die Zukunft und nicht für einen Wunsch. Für einen Wunsch sagst du want oder would like: I want a coffee."
     }
   },
   {
@@ -552,7 +552,7 @@
     "unit": "en.a1.12",
     "say": {
       "en": "An offer or a decision of this moment takes will: Wait, I'll help you.",
-      "de": "Ein Angebot oder ein Entschluss in diesem Moment braucht will: Wait, I'll help you."
+      "de": "Für ein Angebot oder einen Entschluss in diesem Moment steht will: Wait, I'll help you."
     }
   }
 ]

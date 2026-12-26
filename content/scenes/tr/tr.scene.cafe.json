@@ -5,11 +5,11 @@
   "level": "A1",
   "after": "tr.a1.04",
   "title": {"en": "At the café", "de": "Im Café"},
-  "setting": {"en": "You are at a café with a friend. Order something, and pay.", "de": "Du bist mit einem Freund im Café. Bestelle etwas und bezahle."},
+  "setting": {"en": "You are at a café with a friend. Order something, and pay.", "de": "Du bist mit einem Freund im Café. Bestell etwas und bezahl."},
   "partner": {"name": "Emre", "who": {"en": "the waiter", "de": "der Kellner"}, "address": "siz"},
   "goals": [
     {"id": "people", "say": {"en": "Say how many you are.", "de": "Sag, wie viele ihr seid."}, "phrases": ["iki kişi*"], "model": "Biz iki kişiyiz.", "gloss": {"en": "There are two of us.", "de": "Wir sind zu zweit.", "es": "Somos dos."}},
-    {"id": "drink", "say": {"en": "Order two teas and two waters.", "de": "Bestelle zwei Tee und zwei Wasser."}, "phrases": ["iki çay*"], "model": "İki çay ve iki su, lütfen.", "gloss": {"en": "Two teas and two waters, please.", "de": "Zwei Tee und zwei Wasser, bitte.", "es": "Dos tés y dos aguas, por favor."}},
+    {"id": "drink", "say": {"en": "Order two teas and two waters.", "de": "Bestell zwei Tee und zwei Wasser."}, "phrases": ["iki çay*"], "model": "İki çay ve iki su, lütfen.", "gloss": {"en": "Two teas and two waters, please.", "de": "Zwei Tee und zwei Wasser, bitte.", "es": "Dos tés y dos aguas, por favor."}},
     {"id": "sugar", "say": {"en": "Say that there is no sugar on the table.", "de": "Sag, dass auf dem Tisch kein Zucker ist."}, "phrases": ["şeker yok*"], "model": "Affedersiniz, masada şeker yok.", "gloss": {"en": "Excuse me, there is no sugar on the table.", "de": "Entschuldigung, auf dem Tisch ist kein Zucker.", "es": "Perdone, no hay azúcar en la mesa."}},
     {"id": "bill", "say": {"en": "Ask for the bill.", "de": "Bitte um die Rechnung."}, "phrases": ["hesap*", "hesabı*"], "model": "Hesap, lütfen.", "gloss": {"en": "The bill, please.", "de": "Die Rechnung, bitte.", "es": "La cuenta, por favor."}},
     {"id": "pay", "say": {"en": "Say if you pay in cash or by card.", "de": "Sag, ob du bar oder mit Karte bezahlst."}, "phrases": ["nakit*", "kart*"], "model": "Nakit, lütfen.", "gloss": {"en": "In cash, please.", "de": "Bar, bitte.", "es": "En efectivo, por favor."}}

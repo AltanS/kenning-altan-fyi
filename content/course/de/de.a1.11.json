@@ -14,7 +14,7 @@
     },
     "body": {
       "en": "{in}, {auf} and {an} have two forms after them. The question decides.\n\n{Wo?} Something is there and stays there. Then comes the dative: {Ich bin in der Küche.} {Das Buch liegt auf dem Tisch.}\n\n{Wohin?} Something moves to that place. Then comes the accusative: {Ich gehe in die Küche.} {Ich lege das Buch auf den Tisch.}\n\nSome pairs grow together: {im} is in dem, {ins} is in das, {am} is an dem, {ans} is an das.\n\nWhich word do you need? {in} is inside, {auf} is on top, {an} is at the side or the edge: {im Schrank}, {auf dem Schrank}, {an der Wand}.",
-      "de": "Nach {in}, {auf} und {an} gibt es zwei Formen. Die Frage entscheidet.\n\n{Wo?} Etwas ist dort und bleibt dort. Dann folgt der Dativ: {Ich bin in der Küche.} {Das Buch liegt auf dem Tisch.}\n\n{Wohin?} Etwas bewegt sich an diesen Ort. Dann folgt der Akkusativ: {Ich gehe in die Küche.} {Ich lege das Buch auf den Tisch.}\n\nManche Paare wachsen zusammen: {im} ist in dem, {ins} ist in das, {am} ist an dem, {ans} ist an das.\n\nWelches Wort brauchst du? {in} heißt drinnen, {auf} heißt oben drauf, {an} heißt an der Seite oder am Rand: {im Schrank}, {auf dem Schrank}, {an der Wand}."
+      "de": "Nach {in}, {auf} und {an} gibt es zwei Formen. Die Frage entscheidet.\n\n{Wo?} Etwas ist dort und bleibt dort. Dann folgt der Dativ: {Ich bin in der Küche.} {Das Buch liegt auf dem Tisch.}\n\n{Wohin?} Etwas bewegt sich an diesen Ort. Dann folgt der Akkusativ: {Ich gehe in die Küche.} {Ich lege das Buch auf den Tisch.}\n\nManche Paare wachsen zusammen: {im} ist in dem, {ins} ist in das, {am} ist an dem, {ans} ist an das.\n\nWelches Wort brauchst du? {in} heißt drinnen, {auf} heißt obendrauf, {an} heißt an der Seite oder am Rand: {im Schrank}, {auf dem Schrank}, {an der Wand}."
     },
     "table": {
       "head": [{"en": "Group", "de": "Gruppe"}, {"en": "Where is it?", "de": "Wo?"}, {"en": "Where to?", "de": "Wohin?"}],
@@ -33,7 +33,7 @@
     "contrast": {
       "en": {
         "en": "\"In\" and \"into\" show the same idea, but English often leaves it out. German always shows it. And \"on the wall\" is an der Wand, because the wall is a side and not a top.",
-        "de": "\"In\" und \"into\" zeigen dieselbe Idee, aber das Englische lässt sie oft weg. Das Deutsche zeigt sie immer. Und \"on the wall\" heißt an der Wand, denn die Wand ist eine Seite."
+        "de": "\"In\" und \"into\" zeigen denselben Unterschied, aber das Englische macht ihn oft nicht. Das Deutsche macht ihn immer. Und \"on the wall\" heißt an der Wand, denn auf heißt obendrauf."
       },
       "es": {
         "en": "Spanish uses \"en\" for where and \"a\" for where to. German keeps the same small word and changes the article. For \"en\" you choose between in, auf and an.",
@@ -174,7 +174,7 @@
         {"answer": "[auf dem|im|in dem]", "tag": "de.prep.in-auf-an"},
         {"answer": "an den", "tag": "de.case.wo-wohin"}
       ],
-      "why": {"en": "You sit at the side of the table. Auf dem Tisch is on top of it.", "de": "Du sitzt an der Seite des Tisches. Auf dem Tisch heißt oben drauf."}
+      "why": {"en": "You sit at the side of the table. Auf dem Tisch is on top of it.", "de": "Du sitzt an der Seite des Tisches. Auf dem Tisch heißt obendrauf."}
     },
     {
       "id": "de.a1.11.13", "type": "gap",

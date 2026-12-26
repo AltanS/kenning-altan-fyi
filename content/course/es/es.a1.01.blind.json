@@ -38,7 +38,7 @@
    }
   },
   "es.a1.01.06": {
-   "hash": "3403edbc1bd8a956",
+   "hash": "1492f8810f5fa807",
    "solvers": {
     "claude/sonnet-5-6": [],
     "google/gemma-4-e4b": [
@@ -82,7 +82,7 @@
    }
   },
   "es.a1.01.12": {
-   "hash": "5d2165a524d21e44",
+   "hash": "73a49f9d3b404b1b",
    "solvers": {
     "claude/sonnet-5-6": [],
     "google/gemma-4-e4b": []

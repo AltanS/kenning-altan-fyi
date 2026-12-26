@@ -14,7 +14,7 @@
     },
     "body": {
       "en": "To say what is in a place, start with {there}: {There is a bank in my street.} With two or more things it is {there are}: {There are two shops.} In speech {there is} becomes {there's}.\n\nIn a question the two words change places: {Is there a bank here?}\n\nTo say no, use {not} and {any}: {There isn't any milk.} {There aren't any eggs.} Or use {no}: {There is no milk.} One negative word is enough.\n\n{some} is an amount or a number that you do not name: {There is some bread.}\n\nFor a thing that was already named, use {it is}: {Where is my bag? It is on the chair.}",
-      "de": "Was es an einem Ort gibt, beginnt mit {there}: {There is a bank in my street.} Bei zwei oder mehr Dingen heißt es {there are}: {There are two shops.} Beim Sprechen wird {there is} zu {there's}.\n\nIn der Frage tauschen die zwei Wörter den Platz: {Is there a bank here?}\n\nFür die Verneinung nimmst du {not} und {any}: {There isn't any milk.} {There aren't any eggs.} Oder du nimmst {no}: {There is no milk.} Ein verneinendes Wort reicht.\n\n{some} ist eine Menge oder Zahl, die du nicht nennst: {There is some bread.}\n\nFür eine Sache, die schon genannt ist, sagst du {it is}: {Where is my bag? It is on the chair.}"
+      "de": "Wenn du sagst, was es an einem Ort gibt, beginnst du mit {there}: {There is a bank in my street.} Bei zwei oder mehr Dingen heißt es {there are}: {There are two shops.} Beim Sprechen wird {there is} zu {there's}.\n\nIn der Frage tauschen die zwei Wörter den Platz: {Is there a bank here?}\n\nFür die Verneinung nimmst du {not} und {any}: {There isn't any milk.} {There aren't any eggs.} Oder du nimmst {no}: {There is no milk.} Ein verneinendes Wort reicht.\n\n{some} steht für eine Menge oder Zahl, die du nicht genau nennst: {There is some bread.}\n\nWenn die Sache schon genannt ist, sagst du {it is}: {Where is my bag? It is on the chair.}"
     },
     "table": {
       "head": [{"en": "One thing", "de": "Eine Sache"}, {"en": "Several", "de": "Mehrere"}],
@@ -31,7 +31,7 @@
       {"target": "There aren't |any| chairs here.", "gloss": {"de": "Hier sind keine Stühle.", "es": "Aquí no hay sillas.", "tr": "Burada hiç sandalye yok."}}
     ],
     "mix": [
-      {"target": "|There is| a cat in the garden.", "gloss": {"de": "Im Garten ist eine Katze.", "es": "Hay un gato en el jardín.", "tr": "Bahçede bir kedi var."}, "says": {"en": "The cat is new here. You tell what you see.", "de": "Die Katze ist hier neu. Du sagst, was du siehst."}},
+      {"target": "|There is| a cat in the garden.", "gloss": {"de": "Im Garten ist eine Katze.", "es": "Hay un gato en el jardín.", "tr": "Bahçede bir kedi var."}, "says": {"en": "The cat is new here. You tell what you see.", "de": "Von der Katze war noch nicht die Rede. Du sagst, was du siehst."}},
       {"target": "|The cat is| in the garden.", "gloss": {"de": "Die Katze ist im Garten.", "es": "El gato está en el jardín.", "tr": "Kedi bahçede."}, "says": {"en": "You both know the cat. You say where it is.", "de": "Ihr kennt die Katze beide. Du sagst, wo sie ist."}}
     ],
     "contrast": {
@@ -41,7 +41,7 @@
       },
       "es": {
         "en": "Spanish \"hay\" has one form, English has two: there is, there are. When Spanish says \"está\", English says it is, and the thing was already named.",
-        "de": "Das spanische \"hay\" hat eine Form, das Englische zwei: there is, there are. Wo das Spanische \"está\" sagt, sagt das Englische it is, und die Sache ist schon genannt."
+        "de": "Das spanische \"hay\" hat eine Form, das Englische zwei: there is, there are. Wo das Spanische \"está\" sagt, heißt es im Englischen it is. Die Sache ist dann schon genannt."
       },
       "tr": {
         "en": "Turkish \"var\" comes last and has one form. English starts with there and looks at the number: there is one, there are two. For \"yok\" there is there isn't, there aren't or there is no.",

@@ -100,7 +100,7 @@
           {"answer": "(Ben) Hamburgluum.", "tag": "tr.be.buffer"},
           {"answer": "(Ben) Hamburg'da geliyorum.", "tag": "tr.case.loc-for-abl"}
         ],
-        "why": {"en": "Nerelisiniz asks where someone is from. The answer is the place with -li, -lı, -lu or -lü, then the ending for I: Hamburglu, Hamburgluyum.", "de": "Nerelisiniz fragt, woher jemand stammt. Die Antwort ist der Ort mit -li, -lı, -lu oder -lü, dann die Endung für ich: Hamburglu, Hamburgluyum."}
+        "why": {"en": "Nerelisiniz asks where someone is from. The answer is the place with -li, -lı, -lu or -lü, then the ending for I: Hamburglu, Hamburgluyum.", "de": "Mit Nerelisiniz fragst du, woher jemand kommt. Die Antwort ist der Ort mit -li, -lı, -lu oder -lü und danach die Endung für ich: Hamburglu, Hamburgluyum."}
       }
     },
     {

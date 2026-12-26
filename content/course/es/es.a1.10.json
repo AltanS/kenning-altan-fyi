@@ -8,10 +8,10 @@
   "goal": {"en": "Tell somebody about your day, from getting up to going to bed.", "de": "Du erzählst von deinem Tag, vom Aufstehen bis zum Schlafengehen."},
   "requires": ["es.a1.04"],
   "rule": {
-    "short": {"en": "Me levanto, te levantas: the small word follows the person. In duermo and quiero the vowel changes.", "de": "Me levanto, te levantas: Das kleine Wort folgt der Person. Bei duermo und quiero ändert sich der Vokal."},
+    "short": {"en": "Me levanto, te levantas: the small word follows the person. In duermo and quiero the vowel changes.", "de": "Me levanto, te levantas: Das kleine Wort passt zur Person. Bei duermo und quiero ändert sich der Vokal."},
     "body": {
       "en": "Two things are new here.\n\nFirst, many verbs of the day carry a small word for the same person: {me levanto}, \"I get up\". In the dictionary they end in -se: {levantarse}, {ducharse}, {acostarse}. The small word stands before the verb and changes with the person: {me}, {te}, {se}, {nos}, {os}, {se}.\n\nSecond, in some verbs the vowel changes: {dormir}, {duermo}, {querer}, {quiero}. An o becomes ue, and an e becomes ie. It happens where the voice is strong on that vowel. With {nosotros} and {vosotros} the voice is strong on the ending, so the old vowel stays: {dormimos}, {queréis}.\n\nSome verbs do both: {acostarse}, {me acuesto}, {nos acostamos}.\n\nThe endings are the ones you know.",
-      "de": "Zwei Dinge sind neu.\n\nErstens tragen viele Verben des Tages ein kleines Wort für dieselbe Person: {me levanto}, \"ich stehe auf\". Im Wörterbuch enden sie auf -se: {levantarse}, {ducharse}, {acostarse}. Das kleine Wort steht vor dem Verb und ändert sich mit der Person: {me}, {te}, {se}, {nos}, {os}, {se}.\n\nZweitens ändert sich bei manchen Verben der Vokal: {dormir}, {duermo}, {querer}, {quiero}. Aus o wird ue, aus e wird ie. Das passiert dort, wo dieser Vokal betont ist. Bei {nosotros} und {vosotros} ist die Endung betont, also bleibt der alte Vokal: {dormimos}, {queréis}.\n\nManche Verben tun beides: {acostarse}, {me acuesto}, {nos acostamos}.\n\nDie Endungen kennst du schon."
+      "de": "Zwei Dinge sind neu.\n\nErstens haben viele Verben für den Alltag ein kleines Wort bei sich, das dieselbe Person meint: {me levanto}, \"ich stehe auf\". Im Wörterbuch enden sie auf -se: {levantarse}, {ducharse}, {acostarse}. Das kleine Wort steht vor dem Verb und ändert sich mit der Person: {me}, {te}, {se}, {nos}, {os}, {se}.\n\nZweitens ändert sich bei manchen Verben der Vokal: {dormir}, {duermo}, {querer}, {quiero}. Aus o wird ue, aus e wird ie. Das passiert dort, wo dieser Vokal betont ist. Bei {nosotros} und {vosotros} ist die Endung betont, also bleibt der alte Vokal: {dormimos}, {queréis}.\n\nManche Verben tun beides: {acostarse}, {me acuesto}, {nos acostamos}.\n\nDie Endungen kennst du schon."
     },
     "table": {
       "head": [{"en": "Person", "de": "Person"}, {"en": "levantarse", "de": "levantarse"}, {"en": "dormir", "de": "dormir"}, {"en": "querer", "de": "querer"}],
@@ -41,7 +41,7 @@
       },
       "tr": {
         "en": "In Turkish such a verb is one word: kalkıyorum. In Spanish the person shows twice, in the small word and in the ending: {me levanto}. A Turkish stem keeps its vowel, a Spanish one may change it: {dormir, duermo}.",
-        "de": "Im Türkischen ist so ein Verb ein Wort: kalkıyorum. Im Spanischen siehst du die Person zweimal, im kleinen Wort und in der Endung: {me levanto}. Der türkische Stamm behält seinen Vokal, der spanische kann ihn ändern: {dormir, duermo}."
+        "de": "Im Türkischen ist so ein Verb ein einziges Wort: kalkıyorum. Im Spanischen siehst du die Person zweimal, im kleinen Wort und in der Endung: {me levanto}. Der türkische Stamm behält meist seinen Vokal, der spanische kann ihn ändern: {dormir, duermo}."
       }
     },
     "mix": [
@@ -242,7 +242,7 @@
         {"answer": "[os|les] levantan", "tag": "es.reflexive.pronoun"},
         {"answer": "se levanta", "tag": "es.verb.ending"}
       ],
-      "why": {"en": "Ustedes takes the same forms as ellos: se levantan.", "de": "Ustedes hat dieselben Formen wie ellos: se levantan."}
+      "why": {"en": "Ustedes takes the same forms as ellos: se levantan.", "de": "Bei ustedes hat das Verb dieselbe Form wie bei ellos: se levantan."}
     },
     {
       "id": "es.a1.10.18", "type": "gap",
@@ -366,7 +366,7 @@
         {"answer": "Hoy no puedo [vengo|voy].", "tag": "es.verb.second-plain"},
         {"answer": "Hoy puedo no [venir|ir].", "tag": "es.neg.position"}
       ],
-      "why": {"en": "When you mean the place of the person you talk to, Spanish says ir: no puedo ir.", "de": "Meinst du den Ort der Person, mit der du sprichst, sagt das Spanische ir: no puedo ir."}
+      "why": {"en": "When you mean the place of the person you talk to, Spanish says ir: no puedo ir.", "de": "Wenn du zu der Person gehst, mit der du sprichst, sagt das Spanische meistens ir: no puedo ir."}
     }
   ],
   "triggers": {"slots": ["pres.yo", "pres.tu", "pres.el", "pres.ellos"], "words": ["me", "te", "se", "nos", "os"]},

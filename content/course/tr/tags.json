@@ -52,7 +52,7 @@
   {
     "id": "tr.yor.person", "unit": "tr.a1.03",
     "ask": {"en": "Who does it?", "de": "Wer tut es?"},
-    "say": {"en": "After -yor comes the person: -um I, -sun you, -uz we, -sunuz you all, -lar they. He, she and it have no ending.", "de": "Nach -yor kommt die Person: -um ich, -sun du, -uz wir, -sunuz ihr oder Sie, -lar sie. Bei er, sie und es steht keine Endung."}
+    "say": {"en": "After -yor comes the person: -um I, -sun you, -uz we, -sunuz you all, -lar they. He, she and it have no ending.", "de": "Nach -yor kommt die Endung für die Person: -um ich, -sun du, -uz wir, -sunuz ihr oder Sie, -lar sie im Plural. Bei er, sie und es steht keine Endung."}
   },
   {
     "id": "tr.order.verb-last", "unit": "tr.a1.03",
@@ -62,7 +62,7 @@
   {
     "id": "tr.neg.verb", "unit": "tr.a1.03",
     "ask": {"en": "What do you negate, a verb or another word?", "de": "Was verneinst du, ein Verb oder ein anderes Wort?"},
-    "say": {"en": "A verb is negated inside the verb: gelmiyorum. Değil goes with nouns and adjectives.", "de": "Ein Verb wird im Verb selbst verneint: gelmiyorum. Değil steht bei Nomen und Adjektiven."}
+    "say": {"en": "A verb is negated inside the verb: gelmiyorum. Değil goes with nouns and adjectives.", "de": "Ein Verb verneinst du im Verb selbst: gelmiyorum. Değil steht bei Nomen und Adjektiven."}
   },
   {
     "id": "tr.loc.consonant", "unit": "tr.a1.04",
@@ -81,7 +81,7 @@
   },
   {
     "id": "tr.var.known-thing", "unit": "tr.a1.04",
-    "ask": {"en": "Do you say that it exists, or where it is?", "de": "Sagst du, dass es das gibt, oder wo es ist?"},
+    "ask": {"en": "Do you say that it exists, or where it is?", "de": "Sagst du, dass es etwas gibt, oder wo es ist?"},
     "say": {"en": "For a thing that both of us know, the place ending is enough: Anahtar masada. Var is for something new: Masada bir anahtar var.", "de": "Bei einer Sache, die wir beide kennen, reicht die Endung für den Ort: Anahtar masada. Var steht bei etwas Neuem: Masada bir anahtar var."}
   },
   {
@@ -102,7 +102,7 @@
   {
     "id": "tr.buffer.y", "unit": "tr.a1.05",
     "ask": {"en": "Does the word end in a vowel?", "de": "Endet das Wort auf einen Vokal?"},
-    "say": {"en": "Before an ending that starts with a vowel, a y goes in after a vowel, and only there: araba, arabaya, but okul, okula.", "de": "Vor einer Endung mit Vokal steht nach einem Vokal ein y, und nur dort: araba, arabaya, aber okul, okula."}
+    "say": {"en": "Before an ending that starts with a vowel, a y goes in after a vowel, and only there: araba, arabaya, but okul, okula.", "de": "Endet das Wort auf einen Vokal und beginnt die Endung mit einem Vokal, steht ein y dazwischen: araba, arabaya. Nach einem Konsonanten steht kein y: okul, okula."}
   },
   {
     "id": "tr.case.loc-for-abl", "unit": "tr.a1.06",
@@ -122,7 +122,7 @@
   {
     "id": "tr.case.missing-abl", "unit": "tr.a1.06",
     "ask": {"en": "Which ending does this verb want?", "de": "Welche Endung verlangt dieses Verb?"},
-    "say": {"en": "Where something comes from carries -den, -dan, -ten or -tan. Korkmak and hoşlanmak want the same ending.", "de": "Das Woher trägt -den, -dan, -ten oder -tan. Korkmak und hoşlanmak verlangen dieselbe Endung."}
+    "say": {"en": "Where something comes from carries -den, -dan, -ten or -tan. Korkmak and hoşlanmak want the same ending.", "de": "Auf die Frage woher antwortet die Endung -den, -dan, -ten oder -tan. Korkmak und hoşlanmak verlangen dieselbe Endung."}
   },
   {
     "id": "tr.question.joined", "unit": "tr.a1.07",
@@ -132,7 +132,7 @@
   {
     "id": "tr.question.person-order", "unit": "tr.a1.07",
     "ask": {"en": "Where does the ending for the person go?", "de": "Wohin kommt die Endung für die Person?"},
-    "say": {"en": "In the present the ending for I, you and we stands on the question word mi: geliyor musun, yorgun musun.", "de": "Im Präsens steht die Endung für ich, du, wir und ihr am Fragewort mi: geliyor musun, yorgun musun."}
+    "say": {"en": "In the present the ending for I, you and we stands on the question word mi: geliyor musun, yorgun musun.", "de": "In der Gegenwart steht die Endung für ich, du, wir und ihr an mi: geliyor musun, yorgun musun."}
   },
   {
     "id": "tr.question.with-question-word", "unit": "tr.a1.07",
@@ -172,7 +172,7 @@
   {
     "id": "tr.poss.missing", "unit": "tr.a1.09",
     "ask": {"en": "Whose is it, and which ending says so?", "de": "Wem gehört es, und welche Endung sagt das?"},
-    "say": {"en": "The owner is an ending on the thing: arabam, my car, araban, your car. Benim or senin alone is not enough.", "de": "Der Besitzer ist eine Endung an der Sache: arabam, mein Auto, araban, dein Auto. Benim oder senin allein reicht nicht."}
+    "say": {"en": "The owner is an ending on the thing: arabam, my car, araban, your car. Benim or senin alone is not enough.", "de": "Den Besitzer zeigt eine Endung an der Sache: arabam, mein Auto, araban, dein Auto. Benim oder senin allein reicht nicht."}
   },
   {
     "id": "tr.poss.buffer", "unit": "tr.a1.09",
@@ -186,8 +186,8 @@
   },
   {
     "id": "tr.have.var", "unit": "tr.a1.09",
-    "ask": {"en": "How does Turkish say to have?", "de": "Wie sagt das Türkische haben?"},
-    "say": {"en": "There is no verb for to have. The thing carries the owner, and var closes the sentence: Arabam var.", "de": "Es gibt kein Verb für haben. Die Sache trägt den Besitzer, und var steht am Ende: Arabam var."}
+    "ask": {"en": "How does Turkish say to have?", "de": "Wie drückt das Türkische haben aus?"},
+    "say": {"en": "There is no verb for to have. The thing carries the owner, and var closes the sentence: Arabam var.", "de": "Es gibt kein Verb für haben. Die Sache bekommt die Endung für den Besitzer, und var steht am Ende: Arabam var."}
   },
   {
     "id": "tr.gen.missing", "unit": "tr.a1.10",
@@ -197,7 +197,7 @@
   {
     "id": "tr.gen.poss-missing", "unit": "tr.a1.10",
     "ask": {"en": "Which ending does the thing carry?", "de": "Welche Endung trägt die Sache?"},
-    "say": {"en": "Both words are marked. The thing takes -i, after a vowel -si: Ali'nin evi, Ali'nin arabası.", "de": "Beide Wörter sind markiert. Die Sache bekommt -i, nach einem Vokal -si: Ali'nin evi, Ali'nin arabası."}
+    "say": {"en": "Both words are marked. The thing takes -i, after a vowel -si: Ali'nin evi, Ali'nin arabası.", "de": "Beide Wörter bekommen eine Endung. Die Sache bekommt -i, nach einem Vokal -si: Ali'nin evi, Ali'nin arabası."}
   },
   {
     "id": "tr.gen.order", "unit": "tr.a1.10",
@@ -217,7 +217,7 @@
   {
     "id": "tr.past.person", "unit": "tr.a1.11",
     "ask": {"en": "Who did it?", "de": "Wer hat es getan?"},
-    "say": {"en": "The past has short endings: geldim, geldin, geldi, geldik, geldiniz, geldiler. We is -k.", "de": "Die Vergangenheit hat kurze Endungen: geldim, geldin, geldi, geldik, geldiniz, geldiler. Wir ist -k."}
+    "say": {"en": "The past has short endings: geldim, geldin, geldi, geldik, geldiniz, geldiler. We is -k.", "de": "Die Vergangenheit hat kurze Endungen: geldim, geldin, geldi, geldik, geldiniz, geldiler. Die Endung für wir ist -k."}
   },
   {
     "id": "tr.past.present-form", "unit": "tr.a1.11",
@@ -227,7 +227,7 @@
   {
     "id": "tr.want.infinitive", "unit": "tr.a1.12",
     "ask": {"en": "Which form stands before istemek?", "de": "Welche Form steht vor istemek?"},
-    "say": {"en": "What you want to do ends in -mek or -mak: gitmek istiyorum. Only istemek carries the person.", "de": "Was du tun willst, endet auf -mek oder -mak: gitmek istiyorum. Nur istemek trägt die Person."}
+    "say": {"en": "What you want to do ends in -mek or -mak: gitmek istiyorum. Only istemek carries the person.", "de": "Was du tun willst, endet auf -mek oder -mak: gitmek istiyorum. Nur istemek bekommt die Endung für die Person."}
   },
   {
     "id": "tr.want.order", "unit": "tr.a1.12",

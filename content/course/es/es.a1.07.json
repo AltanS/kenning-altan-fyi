@@ -11,7 +11,7 @@
     "short": {"en": "Tener is for age, hunger and cold: tengo 30 años, tengo hambre. Duty: tengo que trabajar.", "de": "Tener steht bei Alter, Hunger und Kälte: tengo 30 años, tengo hambre. Pflicht: tengo que trabajar."},
     "body": {
       "en": "{tener} means \"to have\": {Tengo dos hermanos.} Its forms are {tengo}, {tienes}, {tiene}, {tenemos}, {tenéis}, {tienen}.\n\nSpanish also \"has\" its age: {Tengo 30 años.} The word {años} stays. And it \"has\" hunger, thirst, cold, heat and fear: {Tengo hambre.} {Tengo frío.}\n\nThese words are nouns. So \"very\" is {mucho} or {mucha}: {Tengo mucha hambre}, {tengo mucho frío}.\n\nFor what you must do, put {que} after {tener}, and then the verb in its basic form: {Tengo que trabajar.} Only {tener} changes with the person: {Ana tiene que trabajar.}\n\nA thing can be cold with {estar}: {El café está frío.} A person who feels cold takes {tener}: {Ana tiene frío.}",
-      "de": "{tener} heißt \"haben\": {Tengo dos hermanos.} Die Formen sind {tengo}, {tienes}, {tiene}, {tenemos}, {tenéis}, {tienen}.\n\nAuch sein Alter \"hat\" man im Spanischen: {Tengo 30 años.} Das Wort {años} bleibt stehen. Ebenso \"hat\" man Hunger, Durst, Kälte, Hitze und Angst: {Tengo hambre.} {Tengo frío.}\n\nDas sind Nomen. \"Sehr\" heißt davor also {mucho} oder {mucha}: {Tengo mucha hambre}, {tengo mucho frío}.\n\nWas du tun musst, sagst du mit {tener}, dann {que}, dann der Grundform: {Tengo que trabajar.} Nur {tener} ändert sich mit der Person: {Ana tiene que trabajar.}\n\nEin Ding ist kalt mit {estar}: {El café está frío.} Ein Mensch, der friert, steht mit {tener}: {Ana tiene frío.}"
+      "de": "{tener} heißt \"haben\": {Tengo dos hermanos.} Die Formen sind {tengo}, {tienes}, {tiene}, {tenemos}, {tenéis}, {tienen}.\n\nAuch sein Alter \"hat\" man im Spanischen: {Tengo 30 años.} Das Wort {años} darf nicht fehlen. Ebenso \"hat\" man Hunger, Durst, Kälte, Hitze und Angst: {Tengo hambre.} {Tengo frío.}\n\nDas sind Nomen. \"Sehr\" heißt davor also {mucho} oder {mucha}: {Tengo mucha hambre}, {tengo mucho frío}.\n\nWas du tun musst, sagst du mit {tener}, dann {que}, dann der Grundform: {Tengo que trabajar.} Nur {tener} ändert sich mit der Person: {Ana tiene que trabajar.}\n\nWenn ein Ding kalt ist, nimmst du {estar}: {El café está frío.} Wenn ein Mensch friert, nimmst du {tener}: {Ana tiene frío.}"
     },
     "table": {
       "head": [{"en": "Person", "de": "Person"}, {"en": "have", "de": "haben"}, {"en": "must work", "de": "arbeiten müssen"}],
@@ -33,7 +33,7 @@
     "contrast": {
       "en": {
         "en": "English says \"I am 30, I am hungry, I am cold\". Spanish has all three: {tengo 30 años, tengo hambre, tengo frío}. \"I have to\" matches {tengo que}.",
-        "de": "Das Englische sagt \"I am 30, I am hungry, I am cold\". Im Spanischen hat man alle drei: {tengo 30 años, tengo hambre, tengo frío}. \"I have to\" passt zu {tengo que}."
+        "de": "Das Englische sagt \"I am 30, I am hungry, I am cold\". Im Spanischen steht dafür jedes Mal haben: {tengo 30 años, tengo hambre, tengo frío}. \"I have to\" passt zu {tengo que}."
       },
       "de": {
         "en": "\"Ich habe Hunger\" works as in Spanish. Age is not: \"Ich bin 30\" is {Tengo 30 años}. And \"Mir ist kalt\" is {Tengo frío}.",
@@ -218,7 +218,7 @@
       "wrong": [
         {"answer": "[tienes|tienen|tengo|tener]", "tag": "es.tener.person"}
       ],
-      "why": {"en": "Usted takes the same form as él and ella.", "de": "Usted hat dieselbe Form wie él und ella."}
+      "why": {"en": "Usted takes the same form as él and ella.", "de": "Bei usted hat das Verb dieselbe Form wie bei él und ella."}
     },
     {
       "id": "es.a1.07.17", "type": "gap",

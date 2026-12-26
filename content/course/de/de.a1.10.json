@@ -14,7 +14,7 @@
     },
     "body": {
       "en": "Some small words ask for the dative. That is a third form of the article. The words are {mit}, {bei}, {von}, {zu}, {aus}, {nach} and {seit}.\n\n{der} and {das} become {dem}, {die} becomes {der}: {mit dem Bus}, {mit dem Auto}, {bei der Arbeit}. For several, {die} becomes {den}: {mit den Kindern}. Two pairs grow together: {zum Arzt}, {zur Arbeit}.\n\nThe verbs {helfen}, {danken} and {gefallen} ask for the dative too. A person is then {mir}, {dir}, {ihm}, {ihr}, {uns}, {euch} or {ihnen}: {Ich helfe dir.} {Der Film gefällt mir.}\n\nFor \"to\", cities and most countries take {nach}, people and shops take {zu}.",
-      "de": "Manche kleinen Wörter verlangen den Dativ. Das ist eine dritte Form des Artikels. Die Wörter sind {mit}, {bei}, {von}, {zu}, {aus}, {nach} und {seit}.\n\nAus {der} und {das} wird {dem}, aus {die} wird {der}: {mit dem Bus}, {mit dem Auto}, {bei der Arbeit}. Bei mehreren wird aus {die} {den}: {mit den Kindern}. Zwei Paare wachsen zusammen: {zum Arzt}, {zur Arbeit}.\n\nAuch die Verben {helfen}, {danken} und {gefallen} verlangen den Dativ. Für Personen heißt es dann {mir}, {dir}, {ihm}, {ihr}, {uns}, {euch} oder {ihnen}: {Ich helfe dir.} {Der Film gefällt mir.}\n\nStädte und die meisten Länder stehen mit {nach}, Personen und Geschäfte mit {zu}."
+      "de": "Manche kleinen Wörter verlangen den Dativ. Das ist eine dritte Form des Artikels. Die Wörter sind {mit}, {bei}, {von}, {zu}, {aus}, {nach} und {seit}.\n\nAus {der} und {das} wird {dem}, aus {die} wird {der}: {mit dem Bus}, {mit dem Auto}, {bei der Arbeit}. Im Plural wird aus {die} {den}: {mit den Kindern}. Manche Paare wachsen zusammen. Aus zu dem wird zum, aus zu der wird zur: {zum Arzt}, {zur Arbeit}.\n\nAuch die Verben {helfen}, {danken} und {gefallen} verlangen den Dativ. Für Personen heißt es dann {mir}, {dir}, {ihm}, {ihr}, {uns}, {euch} oder {ihnen}: {Ich helfe dir.} {Der Film gefällt mir.}\n\nWohin? Städte und die meisten Länder stehen mit {nach}, Personen und Geschäfte mit {zu}."
     },
     "table": {
       "head": [{"en": "Group", "de": "Gruppe"}, {"en": "after mit", "de": "nach mit"}, {"en": "with zu", "de": "mit zu"}, {"en": "Person", "de": "Person"}, {"en": "Dative", "de": "Dativ"}],
@@ -34,11 +34,11 @@
     "contrast": {
       "en": {
         "en": "English has one word \"to\". German asks what comes next: a city takes nach, a person or a shop takes zu. And \"with me\" is mit mir, not the form after sehen.",
-        "de": "Das Englische hat ein Wort \"to\". Das Deutsche fragt, was folgt: Bei einer Stadt steht nach, bei einer Person oder einem Geschäft zu. Und \"with me\" heißt mit mir, nicht wie nach sehen."
+        "de": "Das Englische hat ein Wort \"to\", das Deutsche hat mehrere: Bei einer Stadt steht nach, bei einer Person oder einem Geschäft zu. Und \"with me\" heißt mit mir, nicht mit mich."
       },
       "es": {
         "en": "Spanish \"le\" and \"lo\" prepare you for dir and dich: helfen goes with the \"le\" kind. And gefallen is built like \"gustar\": Der Film gefällt mir, \"me gusta la película\".",
-        "de": "\"Le\" und \"lo\" bereiten dich auf dir und dich vor: helfen gehört zur Gruppe mit \"le\". Und gefallen ist gebaut wie \"gustar\": Der Film gefällt mir, \"me gusta la película\"."
+        "de": "\"Le\" und \"lo\" sind ein ähnliches Paar wie dir und dich: Bei helfen steht dir, die Form wie \"le\". Und gefallen ist gebaut wie \"gustar\": Der Film gefällt mir, \"me gusta la película\"."
       },
       "tr": {
         "en": "\"Yardım etmek\" takes -e in Turkish, and helfen takes the dative too: sana, dir. New is the word before the noun, where Turkish has an ending: \"otobüsle\", mit dem Bus.",

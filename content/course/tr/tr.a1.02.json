@@ -5,13 +5,13 @@
   "order": 2,
   "level": "A1",
   "title": {"en": "To be: öğretmenim, yorgun değilim", "de": "Sein: öğretmenim, yorgun değilim"},
-  "goal": {"en": "Say who you are and how you are, and what you are not.", "de": "Du sagst, wer du bist und wie es dir geht, und was du nicht bist."},
+  "goal": {"en": "Say who you are and how you are, and what you are not.", "de": "Du sagst, wer du bist, wie es dir geht und was du nicht bist."},
   "requires": ["tr.a1.01"],
   "rule": {
-    "short": {"en": "The ending says who: -im I, -sin you, -iz we, -siniz you all. With değil it stands on değil.", "de": "Die Endung sagt, wer: -im ich, -sin du, -iz wir, -siniz ihr oder Sie. Bei değil steht sie an değil."},
+    "short": {"en": "The ending says who: -im I, -sin you, -iz we, -siniz you all. With değil it stands on değil.", "de": "Die Endung zeigt die Person: -im ich, -sin du, -iz wir, -siniz ihr oder Sie. Mit değil steht sie an değil."},
     "body": {
       "en": "Turkish has no word for \"am\" or \"are\". An ending on the last word says who it is: {öğretmenim}, I am a teacher, {öğretmensin}, you are a teacher. For he, she and it there is no ending: {Ali öğretmen}.\n\nThe vowel follows the last vowel of the word. After e or i it is i, after a or ı it is ı, after o or u it is u, after ö or ü it is ü: {iyiyim}, {kızgınım}, {yorgunum}, {üzgünüm}.\n\nAfter a vowel a y goes in before {-im} and {-iz}: {öğrenci}, {öğrenciyim}.\n\nThe word for \"not\" is {değil}. It carries the ending, and the word before it stays plain: {yorgun değilim}. You can leave out {ben} and {sen}, because the ending says it.",
-      "de": "Das Türkische hat kein Wort für \"bin\" oder \"bist\". Eine Endung am letzten Wort sagt, wer es ist: {öğretmenim}, ich bin Lehrer, {öğretmensin}, du bist Lehrer. Bei er, sie und es steht keine Endung: {Ali öğretmen}.\n\nDer Vokal richtet sich nach dem letzten Vokal im Wort. Nach e oder i ist es i, nach a oder ı ist es ı, nach o oder u ist es u, nach ö oder ü ist es ü: {iyiyim}, {kızgınım}, {yorgunum}, {üzgünüm}.\n\nNach einem Vokal steht ein y vor {-im} und {-iz}: {öğrenci}, {öğrenciyim}.\n\n\"Nicht\" heißt {değil}. Es trägt die Endung, und das Wort davor bleibt ohne: {yorgun değilim}. {Ben} und {sen} kannst du weglassen, denn die Endung sagt es schon."
+      "de": "Das Türkische hat kein Wort für \"bin\" oder \"bist\". Eine Endung am letzten Wort sagt, wer es ist: {öğretmenim}, ich bin Lehrer, {öğretmensin}, du bist Lehrer. Bei er, sie und es steht keine Endung: {Ali öğretmen}.\n\nDer Vokal richtet sich nach dem letzten Vokal im Wort. Nach e oder i ist es i, nach a oder ı ist es ı, nach o oder u ist es u, nach ö oder ü ist es ü: {iyiyim}, {kızgınım}, {yorgunum}, {üzgünüm}.\n\nNach einem Vokal steht ein y vor {-im} und {-iz}: {öğrenci}, {öğrenciyim}.\n\n\"Nicht\" heißt {değil}. Es bekommt die Endung, und das Wort davor hat dann keine: {yorgun değilim}. {Ben} und {sen} kannst du weglassen, denn die Endung sagt es schon."
     },
     "table": {
       "head": [{"en": "Who", "de": "Wer"}, {"en": "tired", "de": "müde"}, {"en": "student", "de": "Student"}, {"en": "not", "de": "nicht"}],
@@ -31,13 +31,13 @@
       {"target": "Hasta değil|im|.", "gloss": {"en": "I am not ill.", "de": "Ich bin nicht krank.", "es": "No estoy enferma."}}
     ],
     "contrast": {
-      "en": {"en": "English needs the word \"am\", and it needs \"I\". In Turkish one ending does both jobs: {yorgunum}, I am tired.", "de": "Das Englische braucht das Wort \"am\" und dazu \"I\". Im Türkischen übernimmt eine Endung beides: {yorgunum}, ich bin müde."},
-      "de": {"en": "In German \"bin\" is a word of its own. In Turkish it is the end of the last word: {yorgunum}, ich bin müde.", "de": "Im Deutschen ist \"bin\" ein eigenes Wort. Im Türkischen ist es das Ende des letzten Wortes: {yorgunum}, ich bin müde."},
+      "en": {"en": "English needs the word \"am\", and it needs \"I\". In Turkish one ending does both jobs: {yorgunum}, I am tired.", "de": "Das Englische braucht \"am\" und \"I\". Im Türkischen übernimmt eine Endung beides: {yorgunum}, ich bin müde."},
+      "de": {"en": "In German \"bin\" is a word of its own. In Turkish it is the end of the last word: {yorgunum}, ich bin müde.", "de": "Im Deutschen ist \"bin\" ein eigenes Wort. Im Türkischen ist es die Endung des letzten Wortes: {yorgunum}, ich bin müde."},
       "es": {"en": "Spanish chooses between \"soy\" and \"estoy\". Turkish has one set of endings for both: {öğretmenim}, {yorgunum}. The pronoun can stay away, as in Spanish.", "de": "Im Spanischen wählst du zwischen \"soy\" und \"estoy\". Im Türkischen gibt es dafür dieselben Endungen: {öğretmenim}, {yorgunum}. Das Pronomen kann wie im Spanischen wegfallen."}
     },
     "mix": [
       {"target": "Yorgun|um|.", "gloss": {"en": "I am tired.", "de": "Ich bin müde.", "es": "Estoy cansado."}, "says": {"en": "The ending stands on the word itself.", "de": "Die Endung steht am Wort selbst."}},
-      {"target": "Yorgun değil|im|.", "gloss": {"en": "I am not tired.", "de": "Ich bin nicht müde.", "es": "No estoy cansado."}, "says": {"en": "The ending moves to değil.", "de": "Die Endung wandert zu değil."}}
+      {"target": "Yorgun değil|im|.", "gloss": {"en": "I am not tired.", "de": "Ich bin nicht müde.", "es": "No estoy cansado."}, "says": {"en": "The ending moves to değil.", "de": "Die Endung wandert an değil."}}
     ]
   },
   "tags": [
@@ -101,7 +101,7 @@
         {"answer": "doktorum", "tag": "tr.be.person"},
         {"answer": "doktorsun", "tag": "tr.be.person"}
       ],
-      "why": {"en": "Anna is a third person, so there is no ending.", "de": "Anna ist eine dritte Person, also steht keine Endung."}
+      "why": {"en": "Anna is a third person, so there is no ending.", "de": "Bei er, sie und es steht keine Endung, also auch nicht bei Anna."}
     },
     {
       "id": "tr.a1.02.06", "type": "choose",
@@ -234,7 +234,7 @@
         {"answer": "yorgunum", "tag": "tr.be.person"},
         {"answer": "yorgunsun", "tag": "tr.be.person"}
       ],
-      "why": {"en": "Ali is a third person, so there is no ending.", "de": "Ali ist eine dritte Person, also steht keine Endung."}
+      "why": {"en": "Ali is a third person, so there is no ending.", "de": "Bei er, sie und es steht keine Endung, also auch nicht bei Ali."}
     },
     {
       "id": "tr.a1.02.17", "type": "gap",

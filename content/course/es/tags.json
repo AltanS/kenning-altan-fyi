@@ -29,7 +29,7 @@
   {
     "id": "es.ser.de-origin",
     "unit": "es.a1.01",
-    "ask": {"en": "Which small word goes with the place somebody comes from?", "de": "Welches kleine Wort steht beim Ort, aus dem jemand kommt?"},
+    "ask": {"en": "Which small word goes with the place somebody comes from?", "de": "Welches kleine Wort steht vor dem Ort, aus dem jemand kommt?"},
     "say": {
       "en": "The place somebody comes from stands with de: soy de Berlín.",
       "de": "Der Ort, aus dem jemand kommt, steht mit de: soy de Berlín."
@@ -38,10 +38,10 @@
   {
     "id": "es.gender.article",
     "unit": "es.a1.02",
-    "ask": {"en": "Is the noun masculine or feminine, one thing or several?", "de": "Ist das Nomen maskulin oder feminin, eine Sache oder mehrere?"},
+    "ask": {"en": "Is the noun masculine or feminine, one thing or several?", "de": "Ist das Nomen maskulin oder feminin? Steht es im Plural?"},
     "say": {
       "en": "El and un go with a masculine noun, la and una with a feminine one. For several things it is los and las.",
-      "de": "El und un stehen bei einem maskulinen Nomen, la und una bei einem femininen. Bei mehreren Sachen heißt es los und las."
+      "de": "El und un stehen bei einem maskulinen Nomen, la und una bei einem femininen. Im Plural heißt es los und las."
     }
   },
   {
@@ -65,7 +65,7 @@
   {
     "id": "es.adj.agreement",
     "unit": "es.a1.03",
-    "ask": {"en": "Which noun does the word describe?", "de": "Welches Nomen beschreibt das Wort?"},
+    "ask": {"en": "Which noun does the word describe?", "de": "Zu welchem Nomen gehört das Wort?"},
     "say": {
       "en": "The adjective follows its noun, also after es and son: el coche rojo, la casa roja, las casas son rojas.",
       "de": "Das Adjektiv richtet sich nach seinem Nomen, auch nach es und son: el coche rojo, la casa roja, las casas son rojas."
@@ -86,7 +86,7 @@
     "ask": {"en": "Who does it? Look at the ending.", "de": "Wer tut es? Achte auf die Endung."},
     "say": {
       "en": "The ending names the person: hablo is I, hablas is you, habla is he or she, hablamos is we, habláis is you two, hablan is they.",
-      "de": "Die Endung nennt die Person: hablo ist ich, hablas ist du, habla ist er oder sie, hablamos ist wir, habláis ist ihr, hablan ist sie."
+      "de": "Die Endung nennt die Person: hablo (ich), hablas (du), habla (er oder sie), hablamos (wir), habláis (ihr), hablan (sie im Plural)."
     }
   },
   {
@@ -122,16 +122,16 @@
     "ask": {"en": "Is it what somebody is, or how and where?", "de": "Geht es darum, was jemand ist, oder wie es ihm geht und wo er ist?"},
     "say": {
       "en": "How somebody feels, what state a thing is in and where something is take estar: está cansada, está en Madrid.",
-      "de": "Wie es jemandem geht, in welchem Zustand etwas ist und wo etwas ist, sagt estar: está cansada, está en Madrid."
+      "de": "Wie es jemandem geht, in welchem Zustand etwas ist und wo etwas ist, sagst du mit estar: está cansada, está en Madrid."
     }
   },
   {
     "id": "es.estar-for-ser",
     "unit": "es.a1.05",
-    "ask": {"en": "Is it a state, or what somebody or something is?", "de": "Ist es ein Zustand, oder das, was jemand oder etwas ist?"},
+    "ask": {"en": "Is it a state, or what somebody or something is?", "de": "Ist es ein Zustand oder das, was jemand oder etwas ist?"},
     "say": {
       "en": "Who or what somebody is takes ser: the name, the job, where they come from, what they are like. Es profesora, es alta.",
-      "de": "Wer oder was jemand ist, sagt ser: Name, Beruf, Herkunft, Aussehen und Art. Es profesora, es alta."
+      "de": "Wer oder was jemand ist, sagst du mit ser: Name, Beruf, Herkunft, Aussehen und Art. Es profesora, es alta."
     }
   },
   {
@@ -254,7 +254,7 @@
   {
     "id": "es.prep.a-en",
     "unit": "es.a1.08",
-    "ask": {"en": "Is it where somebody goes, or where somebody is?", "de": "Geht es um das Ziel oder um den Ort?"},
+    "ask": {"en": "Is it where somebody goes, or where somebody is?", "de": "Geht es darum, wohin jemand geht, oder darum, wo jemand ist?"},
     "say": {
       "en": "Where to takes a, where takes en: voy al cine, estoy en el cine.",
       "de": "Wohin steht mit a, wo steht mit en: voy al cine, estoy en el cine."
@@ -272,10 +272,10 @@
   {
     "id": "es.gustar.subject",
     "unit": "es.a1.09",
-    "ask": {"en": "What is it that pleases?", "de": "Was ist es, das gefällt?"},
+    "ask": {"en": "What is it that pleases?", "de": "Was gefällt?"},
     "say": {
       "en": "The person is not the subject. The person is a small word before the verb: me gusta, te gusta, le gusta.",
-      "de": "Die Person ist nicht das Subjekt. Sie steht als kleines Wort vor dem Verb: me gusta, te gusta, le gusta."
+      "de": "Das Verb richtet sich nicht nach der Person. Sie steht als kleines Wort vor dem Verb: me gusta, te gusta, le gusta."
     }
   },
   {
@@ -284,7 +284,7 @@
     "ask": {"en": "What goes before the noun?", "de": "Was steht vor dem Nomen?"},
     "say": {
       "en": "For things in general Spanish keeps the article: el café, los gatos.",
-      "de": "Bei Dingen im Allgemeinen behält das Spanische den Artikel: el café, los gatos."
+      "de": "Auch wenn du etwas allgemein meinst, steht im Spanischen der Artikel: el café, los gatos."
     }
   },
   {
@@ -311,16 +311,16 @@
     "ask": {"en": "Who likes it?", "de": "Wem gefällt es?"},
     "say": {
       "en": "me is for me, te for you, le for one other person, nos for us, os for all of you, les for several people.",
-      "de": "me steht für mich, te für dich, le für eine andere Person, nos für uns, os für euch, les für mehrere."
+      "de": "me heißt mir, te heißt dir, le heißt ihm oder ihr, nos heißt uns, os heißt euch, les heißt ihnen."
     }
   },
   {
     "id": "es.gustar.action",
     "unit": "es.a1.09",
-    "ask": {"en": "What form does the action take?", "de": "Welche Form hat die Tätigkeit?"},
+    "ask": {"en": "What form does the action take?", "de": "In welcher Form steht das Verb für die Tätigkeit?"},
     "say": {
       "en": "An action stays in its basic form, directly after gusta: me gusta bailar.",
-      "de": "Eine Tätigkeit steht in der Grundform direkt nach gusta: me gusta bailar."
+      "de": "Das Verb für die Tätigkeit steht in der Grundform direkt nach gusta: me gusta bailar."
     }
   },
   {
@@ -335,7 +335,7 @@
   {
     "id": "es.reflexive.missing",
     "unit": "es.a1.10",
-    "ask": {"en": "Who is washed, dressed or got out of bed here?", "de": "Wer wird hier gewaschen, angezogen oder aus dem Bett geholt?"},
+    "ask": {"en": "Who is washed, dressed or got out of bed here?", "de": "Macht die Person das mit sich selbst oder mit jemand anderem?"},
     "say": {
       "en": "With levantarse, ducharse and similar verbs a small word for the same person stands before the verb: me levanto, se ducha.",
       "de": "Bei levantarse, ducharse und ähnlichen Verben steht ein kleines Wort für dieselbe Person vor dem Verb: me levanto, se ducha."
@@ -365,7 +365,7 @@
     "ask": {"en": "Where does the small word stand?", "de": "Wo steht das kleine Wort?"},
     "say": {
       "en": "Lo, la, los and las stand before the verb: lo compro. With a second verb in its basic form they can also hang on its end: quiero comprarlo.",
-      "de": "Lo, la, los und las stehen vor dem Verb: lo compro. Bei einem zweiten Verb in der Grundform können sie auch an dessen Ende hängen: quiero comprarlo."
+      "de": "Lo, la, los und las stehen vor dem Verb: lo compro. Gibt es ein zweites Verb in der Grundform, können sie auch hinten an diesem Verb hängen: quiero comprarlo."
     }
   },
   {
@@ -383,7 +383,7 @@
     "ask": {"en": "What does he or she buy, see or need?", "de": "Was wird gekauft, gesehen oder gebraucht?"},
     "say": {
       "en": "The thing cannot just stay away. When you do not repeat the noun, lo, la, los or las stands for it: sí, lo compro.",
-      "de": "Die Sache kann nicht einfach wegbleiben. Wiederholst du das Nomen nicht, steht lo, la, los oder las dafür: sí, lo compro."
+      "de": "Die Sache darf im Satz nicht fehlen. Wiederholst du das Nomen nicht, steht lo, la, los oder las dafür: sí, lo compro."
     }
   },
   {
@@ -410,7 +410,7 @@
     "ask": {"en": "Who did it?", "de": "Wer hat es getan?"},
     "say": {
       "en": "In the past too the ending names the person: hablé is I, hablaste is you, habló is he or she, hablamos is we, hablaron is they.",
-      "de": "Auch in der Vergangenheit nennt die Endung die Person: hablé ist ich, hablaste ist du, habló ist er oder sie, hablamos ist wir, hablaron ist sie."
+      "de": "Auch in der Vergangenheit nennt die Endung die Person: hablé (ich), hablaste (du), habló (er oder sie), hablamos (wir), hablaron (sie im Plural)."
     }
   },
   {
@@ -419,7 +419,7 @@
     "ask": {"en": "Is the time over?", "de": "Ist die Zeit vorbei?"},
     "say": {
       "en": "With a time that is over, such as ayer, Spanish uses one word and not he or ha: ayer comí, ayer habló.",
-      "de": "Bei einer Zeit, die vorbei ist, etwa ayer, nimmt das Spanische ein einziges Wort und nicht he oder ha: ayer comí, ayer habló."
+      "de": "Ist die Zeit vorbei, etwa bei ayer, reicht im Spanischen ein einziges Wort, ohne he oder ha: ayer comí, ayer habló."
     }
   },
   {
@@ -428,7 +428,7 @@
     "ask": {"en": "When does it happen?", "de": "Wann passiert es?"},
     "say": {
       "en": "Ayer and other past times need the past form: ayer comí, ayer fui.",
-      "de": "Ayer und andere Zeiten der Vergangenheit brauchen die Vergangenheitsform: ayer comí, ayer fui."
+      "de": "Bei ayer und anderen Zeitangaben für die Vergangenheit steht die Vergangenheitsform: ayer comí, ayer fui."
     }
   },
   {
@@ -437,7 +437,7 @@
     "ask": {"en": "Does this verb follow the rule?", "de": "Folgt dieses Verb der Regel?"},
     "say": {
       "en": "A few frequent verbs have a stem of their own: ser and ir fui, hacer hice, tener tuve, estar estuve.",
-      "de": "Einige häufige Verben haben einen eigenen Stamm: ser und ir fui, hacer hice, tener tuve, estar estuve."
+      "de": "Einige häufige Verben haben einen eigenen Stamm: fui von ser und ir, hice von hacer, tuve von tener, estuve von estar."
     }
   }
 ]

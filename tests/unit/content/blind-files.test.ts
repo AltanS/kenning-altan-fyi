@@ -106,6 +106,19 @@ describe('the record', () => {
     assert.equal(await solved(content), true);
   });
 
+  it('holds after a better wording of why, because no solver sees that sentence', async () => {
+    const { content, out } = exported();
+    solveBy(content, out, 'claude/one');
+    solveBy(content, out, 'google/gemma');
+    const file = join(content, `${unit.id}.json`);
+    const written: Unit = JSON.parse(readFileSync(file, 'utf8'));
+    const [first] = written.items;
+    assert.ok(first);
+    first.why = { en: 'Another sentence.', de: 'Ein anderer Satz.' };
+    writeFileSync(file, JSON.stringify(written));
+    assert.equal(await solved(content), true);
+  });
+
   it('is stale after an edit of an item, and an edit before the import is not recorded', async () => {
     const { content, out } = exported();
     solveBy(content, out, 'claude/one');
