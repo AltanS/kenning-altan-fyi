@@ -20,12 +20,14 @@ import { useLexicon } from '#app/components/page/use-lexicon';
 import { useReadyPhrases } from '#app/components/page/use-ready-phrases';
 import { useCalmState, useTranslateRun } from '#app/components/page/use-translate-run';
 import { useExplainLang } from '#app/components/page/use-unit-title';
+import type { EngineStatus } from '#app/lib/ai/contracts';
+import type { Lexicon } from '#app/lib/dictionary/lexicon';
 import type { Lang } from '#app/lib/lang';
 import { byDay, newestDays, otherDays } from '#app/lib/page/days';
 import { hashOf, readAddress } from '#app/lib/page/fragment';
 import { directionOf, firstPair, type Pair } from '#app/lib/page/pair';
-import { readPatiently } from '#app/lib/page/read-patiently';
-import { detectedLanguage, readRequest, startsDownload, type PageRequest } from '#app/lib/page/request';
+import { arrivingLexicon, readPatiently } from '#app/lib/page/read-patiently';
+import { detectedLanguage, readRequest, shownCost, type PageRequest } from '#app/lib/page/request';
 import { usePageServices } from '#app/lib/page/services';
 import { spokenAnswer } from '#app/lib/page/spoken-answer';
 import type { RunState } from '#app/lib/page/translate-run';
@@ -85,11 +87,18 @@ function WrittenPage({ kept, shownId, ui }: { kept: Kept; shownId: string | null
   );
 }
 
-function Page({ kept, ui }: { kept: Kept; ui: Lang }) {
+interface PageProps {
+  kept: Kept;
+  ui: Lang;
+  /** undefined while it is on its way. */
+  list: Lexicon | null | undefined;
+}
+
+function Page({ kept, ui, list }: PageProps) {
   const store = useStore();
   const attempt = useAttempt();
-  const { detect, lexicon: readLexicon } = usePageServices();
-  const list = useLexicon();
+  const services = usePageServices();
+  const { detect, translator } = services;
   const lexicon = list ?? null;
   useReadyPhrases(list);
   const { hash } = useLocation();
@@ -107,9 +116,17 @@ function Page({ kept, ui }: { kept: Kept; ui: Lang }) {
   const direction = directionOf(pair, detected ?? ui, ui);
   const request = text.trim() === '' ? null : readRequest({ text, pair, ui, lexicon, detect });
   const status = useEngineStatus(direction, state.step);
-  // Without a text the cost is that of a sentence, so it is known before the first letter.
-  const cost = startsDownload(status, request ?? { needsEngine: true }) ? status : null;
+  const isHeldUp = state.step === 'needs-tap' && state.request.text === request?.text;
+  const cost = shownCost({ status, request, isListComing: list === undefined, isHeldUp });
 
+  const readWithList = (asked: { text: string; pair: Pair }): Promise<PageRequest> =>
+    readPatiently({
+      ...asked,
+      ui,
+      detect,
+      readLexicon: () => arrivingLexicon(services),
+      isEngineReady: async ({ from, to }) => (await translator.status(from, to)).state === 'ready',
+    });
   const openAddress = useEffectEvent((address: string) => {
     const asked = readAddress(address, pair);
     if (asked === null) {
@@ -121,7 +138,7 @@ function Page({ kept, ui }: { kept: Kept; ui: Lang }) {
     setText(asked.text);
     setPair(asked.pair);
     attempt('open-address', async () => {
-      const wanted = await readPatiently({ ...asked, ui, detect, readLexicon });
+      const wanted = await readWithList(asked);
       if (shownHash.current === address) run.open(wanted);
     });
   });
@@ -145,29 +162,38 @@ function Page({ kept, ui }: { kept: Kept; ui: Lang }) {
       await Promise.all([store.kv.set('sourceLanguage', next.from), store.kv.set('targetLanguage', next.to)]);
     });
   };
-  const start = (asked: PageRequest): void => {
-    // The cost on the screen is that of one direction. For another one the run shows its cost first.
-    const isShown = asked.from === direction.from && asked.to === direction.to;
-    run.submit(asked, isShown ? status : null);
+  /** `seen` is the cost that the reader could see. Without it the run downloads nothing and shows it first. */
+  const start = (asked: PageRequest, seen: EngineStatus | null): void => {
+    run.submit(asked, seen);
     const next = hashOf({ text: asked.text, pair });
     if (next === hash) return;
     shownHash.current = next;
     void navigate({ hash: next }, { preventScrollReset: true });
   };
 
+  const again = (asked: PageRequest): void => {
+    // The status is that of one direction, and the reader can have changed the pair meanwhile.
+    start(asked, asked.from === direction.from && asked.to === direction.to ? status : null);
+  };
   const submit = (asked: PageRequest): void => {
-    if (list !== undefined) {
-      start(asked);
+    if (list !== undefined || cost !== null) {
+      start(asked, cost);
       return;
     }
     const address = shownHash.current;
     setIsReading(true);
     attempt('read-word-list', async () => {
-      const wanted = await readPatiently({ text: asked.text, pair, ui, detect, readLexicon });
-      setIsReading(false);
-      if (shownHash.current === address) start(wanted);
+      const wanted = await readWithList({ text: asked.text, pair }).finally(() => setIsReading(false));
+      if (shownHash.current === address) start(wanted, null);
     });
   };
+  const answerLate = useEffectEvent(() => {
+    if (isHeldUp && request !== null && !request.needsEngine) start(request, null);
+  });
+  useEffect(() => {
+    // The reader tapped, the list was too slow, and the cost was shown. Now it is here and may have the answer.
+    if (list) answerLate();
+  }, [list]);
 
   const busy = state.step === 'working' || state.step === 'getting' ? state.step : null;
   const spoken = spokenAnswer(drawn);
@@ -202,7 +228,7 @@ function Page({ kept, ui }: { kept: Kept; ui: Lang }) {
         state={drawn}
         ui={ui}
         active={kept.active}
-        onAgain={start}
+        onAgain={again}
         onCancel={run.cancel}
         onImprove={run.improve}
       />
@@ -217,7 +243,9 @@ function Page({ kept, ui }: { kept: Kept; ui: Lang }) {
 export function TranslateScreen() {
   const ui = useExplainLang();
   const kept = useKept(ui);
+  // Asked for before the store has answered, and before any other pack: most first questions need nothing else.
+  const list = useLexicon();
   // Nothing for the few milliseconds of the first read: a heading for new readers must not flash at the others.
   if (kept === null) return <div className="mx-auto w-full max-w-2xl" aria-busy="true" />;
-  return <Page kept={kept} ui={ui} />;
+  return <Page kept={kept} ui={ui} list={list} />;
 }

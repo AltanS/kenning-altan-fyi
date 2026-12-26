@@ -393,6 +393,7 @@ export function fakeServices({
     planToday: async () => NOTHING_TODAY,
     appLang: () => 'en',
     lexiconPack: async () => LEXICON,
+    isLexiconComing: () => false,
     deviceEntry: async ({ surface, lang, into }) =>
       ownFile[`${lang}-${into} ${surface.toLocaleLowerCase(lang)}`] ?? null,
     course: async (lang) =>

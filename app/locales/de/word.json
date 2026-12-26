@@ -98,5 +98,6 @@
   "waiting": "Wartet, bis es drankommt",
   "guessGet": "Maschinelle Vermutung holen",
   "guessFailed": "Das hat nicht geklappt. Versuche es später noch einmal.",
-  "guessOffline": "Gerade gibt es kein Netzwerk."
+  "guessOffline": "Gerade gibt es kein Netzwerk.",
+  "alsoListed": "Auch in der Wortliste"
 }

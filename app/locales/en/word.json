@@ -98,5 +98,6 @@
   "waiting": "Waiting for its turn",
   "guessGet": "Get a machine guess",
   "guessFailed": "That did not work. Try again later.",
-  "guessOffline": "There is no network now."
+  "guessOffline": "There is no network now.",
+  "alsoListed": "Also in the word list"
 }

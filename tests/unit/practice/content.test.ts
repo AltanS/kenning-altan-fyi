@@ -32,6 +32,7 @@ async function sourceWith(course: () => CoursePack | null, offer: CourseOffer = 
     buildTime: NOW,
     content: {
       lexiconPack: async () => null,
+      isLexiconComing: () => false,
       course: read,
       planner: { course: read, topicWords: async () => [], lemmaOf: async () => null, bankSentences: async () => [] },
     },

@@ -45,6 +45,7 @@ function make(store: Store): PageServices {
     planToday: planner.planToday,
     appLang,
     lexiconPack: content.lexiconPack,
+    isLexiconComing: content.isLexiconComing,
     deviceEntry: (query) => readDeviceEntry(openDeviceStorage(), query),
   });
 }

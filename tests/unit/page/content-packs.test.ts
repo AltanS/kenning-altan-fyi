@@ -63,6 +63,35 @@ describe('the word list of this device', () => {
     assert.equal(state.downloads, 1);
   });
 
+  it('is still on its way when a lookup stopped waiting for it', async () => {
+    const waits: (() => void)[] = [];
+    const arrivals: (() => void)[] = [];
+    const state = { here: false };
+    const packs = createContentPacks({
+      packs: {
+        installed: async (id) => (state.here && id === 'lexicon' ? entryOf(id) : null),
+        download: () => new Promise((resolve) => arrivals.push(resolve)),
+      },
+      isOnline: () => true,
+      now: () => 0,
+      wait: () => new Promise((resolve) => waits.push(resolve)),
+      readFile: async () => new TextEncoder().encode(JSON.stringify(FILE)).slice().buffer,
+    });
+    assert.equal(packs.isLexiconComing(), false);
+    const first = packs.lexiconPack();
+    await new Promise((resolve) => setImmediate(resolve));
+    waits[0]?.();
+    assert.equal(await first, null);
+    assert.equal(packs.isLexiconComing(), true);
+
+    const second = packs.lexiconPack();
+    await new Promise((resolve) => setImmediate(resolve));
+    state.here = true;
+    arrivals[0]?.();
+    assert.equal((await second)?.version, 'v1');
+    assert.equal(packs.isLexiconComing(), false);
+  });
+
   it('is not asked for without a network', async () => {
     const { state, packs } = device({ isOnline: false });
     assert.equal(await packs.lexiconPack(), null);

@@ -53,6 +53,8 @@ type Bank = z.infer<typeof bankSchema>;
 
 export interface ContentPacks {
   lexiconPack: () => Promise<LexiconPack | null>;
+  /** True while the word list downloads. `lexiconPack` can give up waiting before that ends. */
+  isLexiconComing: () => boolean;
   course: (lang: Lang) => Promise<CoursePack | null>;
   /** What the planner of the practice strip asks. */
   planner: Pick<PlannerDeps, 'course' | 'topicWords' | 'lemmaOf' | 'bankSentences'>;
@@ -173,6 +175,7 @@ export function createContentPacks({
 
   return {
     lexiconPack: words,
+    isLexiconComing: () => arriving !== null,
     course,
     planner: {
       course,

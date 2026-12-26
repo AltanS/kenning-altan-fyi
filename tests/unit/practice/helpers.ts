@@ -153,6 +153,7 @@ export function plannerFor(store: Store, from: LanguageContent = content()): Pla
     buildTime: NOW - DAY_MS,
     content: {
       lexiconPack: async () => null,
+      isLexiconComing: () => false,
       course,
       planner: {
         course,
