@@ -624,8 +624,6 @@
         "Do you have brothers and sisters?"
       ],
       "de": [
-        "Hast du noch Geschwister?",
-        "Haben Sie noch Geschwister?",
         "Hast du Brüder oder Schwestern?",
         "Haben Sie Brüder oder Schwestern?"
       ],
@@ -768,11 +766,11 @@
     "also": {
       "en": [
         "We are a married couple.",
-        "The two of us are married."
+        "We are married to each other."
       ],
       "de": [
         "Wir sind ein Ehepaar.",
-        "Wir beide sind verheiratet."
+        "Wir sind miteinander verheiratet."
       ],
       "es": [
         "Somos un matrimonio.",
@@ -780,9 +778,7 @@
         "Estamos casadas."
       ],
       "tr": [
-        "İkimiz evliyiz.",
-        "Bu eşim.",
-        "Bu benim eşim."
+        "Evliyiz."
       ]
     }
   },
