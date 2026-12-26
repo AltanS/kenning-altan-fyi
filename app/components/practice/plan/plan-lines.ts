@@ -6,8 +6,8 @@
 import type { TFunction } from 'i18next';
 
 import type { ExplainLang } from '#app/lib/lang';
-import { partOf, type PlanPart, type Step, type StepReason, type Today, type Unit } from '#app/lib/tutor/types';
-import { countText, type WordsAndRules } from '../text/count-text';
+import { partOf, type PlanPart, type StepReason, type Today, type Unit } from '#app/lib/tutor/types';
+import { countSteps, countText } from '../text/count-text';
 import { SLOT } from '../text/fill';
 
 export interface PlanLineText {
@@ -42,30 +42,11 @@ const TITLES = { 'bring-back': 'part.bringBack', new: 'part.new', make: 'part.ma
 const MAX_REASONS = 2;
 /** More names than this would be a list to read and not a line. */
 const MAX_NAMES = 5;
-/** The end of an item key that says in which direction a word is asked. */
-const DIRECTION = /:[rp]$/u;
-
-/** What the steps are about. A word that is met and then asked is one word, a rule with four exercises is one rule. */
-function countsOf(steps: readonly Step[]): WordsAndRules {
-  const keys = new Set(steps.map((step) => step.itemKey.replace(DIRECTION, '')));
-  const rules = [...keys].filter((key) => key.startsWith('s:')).length;
-  return { words: keys.size - rules, rules };
-}
-
-/** The headline of a plan with steps: "5 words and 1 rule". A learner counts these, and not the steps they take. */
-export function planTitle({
-  today,
-  language,
-  t,
-}: Pick<PlanLinesInput, 'language' | 't'> & { today: Pick<Today, 'full'> }): string {
-  const counts = countsOf(today.full.steps.filter((step) => partOf(step) !== 'make'));
-  return counts.words + counts.rules === 0 ? t('oneSentence', { language }) : countText(counts, t);
-}
 
 function detailsOf(part: PlanPart, input: PlanLinesInput): string[] {
   const { t, language, explainIn, today } = input;
   if (part === 'make') return [t('oneSentence', { language })];
-  const counts = countsOf(today.full.steps.filter((step) => partOf(step) === part));
+  const counts = countSteps(today.full.steps.filter((step) => partOf(step) === part));
   if (part === 'new') {
     const unit = newUnitOf(input);
     const isCounted = counts.words > 0 && namedOf(input) === null;
@@ -87,12 +68,13 @@ function newUnitOf({ today, units }: PlanLinesInput): Unit | null {
   return units.find((unit) => unit.id === unitId) ?? null;
 }
 
-function whyText(reason: StepReason, { steps, units, explainIn, t }: PlanLinesInput & { steps: number }): string {
+/** `things` counts words and rules, because one rule with three exercises is one thing that was hard. */
+function whyText(reason: StepReason, { things, units, explainIn, t }: PlanLinesInput & { things: number }): string {
   switch (reason.kind) {
     case 'due':
       return t('why.due');
     case 'missed':
-      return steps === 1 ? t('why.missedOne') : t('why.missed');
+      return things === 1 ? t('why.missedOne') : t('why.missed');
     case 'origin':
       return t(`why.${reason.origin.kind}`);
     case 'rule':
@@ -112,8 +94,8 @@ function whyText(reason: StepReason, { steps, units, explainIn, t }: PlanLinesIn
 export function planLineTexts(input: PlanLinesInput): PlanLineText[] {
   const { parts } = input.today.card;
   return PARTS.filter((part) => parts[part].steps > 0).map((part) => {
-    const { steps, reasons } = parts[part];
-    const why = reasons.map((reason) => whyText(reason, { ...input, steps }));
+    const { words, rules } = countSteps(input.today.full.steps.filter((step) => partOf(step) === part));
+    const why = parts[part].reasons.map((reason) => whyText(reason, { ...input, things: words + rules }));
     return {
       part,
       title: input.t(TITLES[part]),

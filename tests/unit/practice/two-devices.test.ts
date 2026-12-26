@@ -62,7 +62,7 @@ async function dayOn({ store }: Phone, options: { from?: LanguageContent; now?: 
   const { today } = await planPage(store, options);
   const items = (await store.rows.items.list()).map((item) => ({ addedAt: item.addedAt }));
   const strip = stripOf({ today, isOff: false, hiddenDay: null, items, now: options.now ?? NOW });
-  return { state: today.card.state, steps: keysOf(today), strip: strip?.steps ?? null };
+  return { state: today.card.state, steps: keysOf(today), strip: strip === null ? null : keysOf(strip) };
 }
 
 const keysOf = ({ full }: Today): string[] => full.steps.map((step) => JSON.stringify(step));
@@ -216,7 +216,7 @@ describe('a session that was stopped on device A', () => {
         await syncAll(pair);
         const onB = await dayOn(pair.b);
         assert.deepEqual(asked(onB.steps), asked(plain(left(stopped))), `${source}, stopped after ${count}`);
-        assert.deepEqual([onB.state, onB.strip], ['started', onB.steps.length]);
+        assert.deepEqual([onB.state, onB.strip], ['started', onB.steps]);
       }
     }
   });

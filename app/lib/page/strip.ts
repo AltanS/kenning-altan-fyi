@@ -31,21 +31,17 @@ export async function readStripFacts({ rows, cards, reviews, kv }: Store, day: n
   return { items, due, isOff: isOff ?? false, hiddenDay: hiddenDay ?? null, newest };
 }
 
-export interface Strip {
-  steps: number;
-  minutes: number;
-}
-
 /**
- * null keeps the strip away: there is nothing to do, the reader is done or said "Not today", or Settings has it off.
+ * The plan that the strip speaks about. null keeps the strip away: there is nothing to do, the reader is done or said
+ * "Not today", or Settings has it off.
  * A reader who looked up their first words a minute ago gets no strip either: the card of the word has just said that
  * it is in today's practice, with the way there.
  */
-export function stripOf({ today, isOff, hiddenDay, items, now }: StripInput): Strip | null {
+export function stripOf({ today, isOff, hiddenDay, items, now }: StripInput): Today | null {
   const { card, full } = today;
   if (isOff || hiddenDay === card.day || full.steps.length === 0) return null;
   if (card.state === 'done' || card.state === 'quiet') return null;
   const isBackFromBefore = items.some((item) => localDay(item.addedAt) !== localDay(now));
   if (card.state === 'first' && !isBackFromBefore) return null;
-  return { steps: full.steps.length, minutes: card.minutes };
+  return today;
 }

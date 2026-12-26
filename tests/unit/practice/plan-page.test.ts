@@ -3,9 +3,10 @@ import { describe, it } from 'node:test';
 
 import type { LanguageContent } from '#app/components/practice/content/language-content';
 import { startCourse } from '#app/components/practice/learner/profile-writes';
-import { planLineTexts, planTitle, type PlanLineText } from '#app/components/practice/plan/plan-lines';
+import { planLineTexts, type PlanLineText } from '#app/components/practice/plan/plan-lines';
 import { readPlan, type PlanPage } from '#app/components/practice/plan/read-plan';
 import { SLOT } from '#app/components/practice/text/fill';
+import { planHeadline } from '#app/components/practice/text/plan-headline';
 import type { Store } from '#app/lib/store/ports';
 import { skillKey, type StepReason } from '#app/lib/tutor/types';
 import { answer } from '../tutor/events';
@@ -29,11 +30,11 @@ async function read(
   });
   const units = page.units.map((state) => state.unit);
   const { today, newWords } = page;
-  const inEnglish = { language: 'Turkish', t: copy('practice') };
+  const t = copy('practice');
   return {
     page,
-    lines: planLineTexts({ today, newWords, units, explainIn: 'en', ...inEnglish }),
-    title: planTitle({ today, ...inEnglish }),
+    lines: planLineTexts({ today, newWords, units, explainIn: 'en', language: 'Turkish', t }),
+    title: planHeadline({ today, uiLanguage: 'en', t }).title,
   };
 }
 
@@ -184,6 +185,21 @@ describe('the lines of the plan', () => {
       }
     }
   });
+
+  it('say "it" of one rule with three exercises, and "some" of two things', async () => {
+    const { page } = await read(await withDueWords());
+    const { card, full } = page.today;
+    const whyOf = (itemKeys: readonly string[]): string | undefined => {
+      const steps = itemKeys.map((itemKey) => ({ kind: 'exercise', itemKey, exerciseId: 'x', why: 'due' }) as const);
+      const part = { ...card.parts['bring-back'], steps: steps.length, reasons: [{ kind: 'missed', day: TODAY - 1 } as const] };
+      const today = { full: { ...full, steps }, card: { ...card, parts: { ...card.parts, 'bring-back': part } } };
+      const [line] = planLineTexts({ today, newWords: [], units: [], explainIn: 'en', language: 'Turkish', t: copy('practice') });
+      return line?.why[0];
+    };
+    const [first, second] = [skillKey('tr', 'tr.a1.01'), skillKey('tr', 'tr.a1.02')];
+    assert.equal(whyOf([first, first, first]), 'It was hard last time.');
+    assert.equal(whyOf([first, second]), 'Some were hard last time.');
+  });
 });
 
 describe('the headline', () => {
@@ -204,14 +220,17 @@ describe('the headline', () => {
     const { page } = await read(await withDueWords());
     const steps = ['w:tr:durak:en:r', 'w:tr:durak:en:p'].map((itemKey) => ({ kind: 'review-word' as const, itemKey }));
     const today = { ...page.today, full: { ...page.today.full, steps } };
-    assert.equal(planTitle({ today, language: 'Turkish', t: copy('practice') }), '1 word');
+    assert.equal(planHeadline({ today, uiLanguage: 'en', t: copy('practice') }).title, '1 word');
   });
 
   it('names the sentence when that is all', async () => {
     const { page } = await read(await withDueWords());
     const step = { kind: 'exercise', itemKey: 's:tr:tr.a1.01', exerciseId: 'x', why: 'production' } as const;
     const today = { ...page.today, full: { ...page.today.full, steps: [step] } };
-    assert.equal(planTitle({ today, language: 'Turkish', t: copy('practice') }), 'One sentence into Turkish');
+    const titles = (['en', 'de'] as const).map(
+      (lng) => planHeadline({ today, uiLanguage: lng, t: copy('practice', lng) }).title,
+    );
+    assert.deepEqual(titles, ['One sentence into Turkish', 'Ein Satz auf Türkisch']);
   });
 });
 
