@@ -199,20 +199,15 @@ describe('route classification completeness', () => {
     assert.ok(!PUBLIC_ROUTE_FILES.includes('explanations.$id.tsx'));
   });
 
-  it('keeps translate.tsx gated, and keeps the front door beside it public', () => {
-    // `translate.tsx` was `landing-loader-split` until M199: half public, half
-    // gated, decided per request. The public half is `/welcome` now, so the
-    // file is gated for every signed-out caller and the honest category is
-    // `gated-inline`. It is NOT `gated-layout`: the `_app.gated` block reaches
-    // the `/translate` alias only, and `/` is gated by the rule inside the one
-    // loader they share. Calling it `gated-layout` here is how somebody comes
-    // to delete that rule and reopen `/?q=`.
-    assert.equal(ROUTE_CLASSIFICATION['translate.tsx'].access, 'gated-inline');
+  it('has translate.tsx public because it has no server half, and keeps the front door open', () => {
+    // The page translates on the device, so there is no loader left for a rule to
+    // stand in. What used to be the danger, an open `/?q=` that starts paid work,
+    // needs a server half: `page/routes.test.ts` fails when one comes back.
+    assert.equal(ROUTE_CLASSIFICATION['translate.tsx'].access, 'public');
     assert.equal(ROUTE_CLASSIFICATION['explain.tsx'].access, 'gated-layout');
 
-    // And the door it sends a stranger to has to stay open, or the redirect is
-    // a loop: `/welcome` refuses nobody, it only forwards a reader who is
-    // already signed in.
+    // The gate of the remaining screens sends a stranger to `/welcome`, so it has
+    // to stay open, or the redirect is a loop.
     assert.equal(ROUTE_CLASSIFICATION['welcome.tsx'].access, 'public');
     assert.ok(PUBLIC_ROUTE_FILES.includes('welcome.tsx'));
   });

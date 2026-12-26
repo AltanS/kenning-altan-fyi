@@ -181,7 +181,8 @@ export default [
   // same bytes, so no route here may export a `loader` or an `action`, and none
   // needs an account: what a screen shows is on the device.
   layout('routes/_app.tsx', { id: '_app' }, [
-    index('routes/_app.home.tsx'),
+    index('routes/translate.tsx'),
+    route('/history', 'routes/history.tsx'),
     route('/practice', 'routes/practice.tsx'),
     route('/practice/session', 'routes/practice.session.tsx'),
     route('/practice/course', 'routes/practice.course.tsx'),
@@ -212,6 +213,7 @@ export default [
 
     // Every other old app path (`APP_REDIRECTS` of the contract).
     route('/search', 'routes/redirects.tsx'),
+    route('/translate', 'routes/redirects.tsx', { id: 'redirects-translate' }),
   ]),
 
   // =============================================================================
@@ -243,7 +245,6 @@ export default [
       // request: an empty `q` without an account goes to `/welcome`, any other
       // `q` to `/sign-in?next=`. Behind the gate a stranger who opens the app
       // would land on a sign-in form instead of the front door.
-      route('/translate', 'routes/translate.tsx'),
       layout('routes/_app.gated.tsx', { id: '_app_gated' }, [
         route('/explain', 'routes/explain.tsx'),
         // What this reader has asked, and one page per question (M198). The rows
@@ -255,7 +256,6 @@ export default [
         route('/entry/:headwordId', 'routes/entry.$headwordId.tsx'),
         route('/rooms', 'routes/rooms.tsx'),
         route('/rooms/:id', 'routes/rooms.$id.tsx'),
-        route('/history', 'routes/history.tsx'),
       ]),
     ]),
 

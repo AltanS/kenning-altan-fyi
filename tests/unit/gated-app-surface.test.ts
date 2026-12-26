@@ -26,11 +26,11 @@ const SCREENS_LAYOUT = 'routes/_doc.screens.tsx';
 const GATED_LAYOUT = 'routes/_app.gated.tsx';
 const PUBLIC_LAYOUT = 'routes/_public.tsx';
 
-/** These two decide per request, and the cases below say how. */
-const GATED_BY_THEIR_LOADER = new Set(['/translate', WELCOME_PATH]);
+/** It has no gate, and the case below says why. */
+const NOT_GATED = new Set([WELCOME_PATH]);
 
 describe('the gated app surface', () => {
-  for (const path of SERVER_SCREENS.filter((screen) => !GATED_BY_THEIR_LOADER.has(screen))) {
+  for (const path of SERVER_SCREENS.filter((screen) => !NOT_GATED.has(screen))) {
     it(`keeps ${path} under the gated layout`, () => {
       assert.deepEqual(
         layoutsOf(path),
@@ -49,30 +49,6 @@ describe('the gated app surface', () => {
       layoutsOf(WELCOME_PATH),
       [DOCUMENT_LAYOUT, PUBLIC_LAYOUT],
       `${WELCOME_PATH} is where a visitor without an account is sent, so a gate in front of it is a redirect loop.`,
-    );
-  });
-
-  it('leaves /translate outside the gated layout, where its own loader gates it', () => {
-    assert.deepEqual(
-      layoutsOf('/translate'),
-      [DOCUMENT_LAYOUT, SCREENS_LAYOUT],
-      'Behind the gated layout a stranger who opens the app lands on a sign-in form instead of the front door.',
-    );
-  });
-
-  it('gates /translate at the top of its loader', () => {
-    // A SOURCE READ, because no other tier can make this claim without a database.
-    const source = readAppFile('routes/translate.tsx');
-    assert.match(
-      source,
-      /throw redirect\(WELCOME_PATH\)/,
-      'app/routes/translate.tsx no longer sends a visitor without an account to the front door. No layout does it instead.',
-    );
-    assert.match(
-      source,
-      /SIGN_IN_PATH\}\?next=/,
-      'The `?next=` sign-in redirect is gone. A shared result link then loses the result: the reader signs in and lands ' +
-        'on the home screen with nothing typed.',
     );
   });
 });

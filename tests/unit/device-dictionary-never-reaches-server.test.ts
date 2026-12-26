@@ -77,6 +77,8 @@ const ENGINE_IMPORTERS = new Set([
   'app/components/device-dictionary-hit.tsx',
   'app/components/search-panes.tsx',
   'app/lib/offline/plan-on-device.ts',
+  'app/lib/page/device-entry.ts',
+  'app/lib/page/device-services.ts',
 ]);
 
 /** The two components that carry what a reader searched for, and so must never be handed a hit. */
@@ -471,12 +473,6 @@ describe('the device dictionary never reaches the server', () => {
     it('the door reports a failure without the query', () => {
       const code = stripComments(read('app/lib/offline/plan-on-device.ts'));
       assert.match(code, /reportError\(cause, \{ stage: 'plan-offline-search' \}\);/);
-    });
-
-    it('the route holds no lookup: it reaches the device only through the door', () => {
-      const route = stripComments(read('app/routes/translate.tsx'));
-      assert.doesNotMatch(route, ENTRY_NAMES, `the search route names a dictionary entry.\n${RULE}`);
-      assert.match(route, /from '#app\/lib\/offline\/plan-on-device'/);
     });
 
     it('the offline result component receives a kind and facts, so it cannot draw an entry', () => {

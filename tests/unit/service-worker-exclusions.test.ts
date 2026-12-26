@@ -98,9 +98,9 @@ describe('a server page', () => {
   it('leads to the offline screen, with the way back, when the server does not answer', async () => {
     const { worker, goOffline } = await installed();
     goOffline();
-    const answer = await worker.ask('/history?page=2', navigate);
+    const answer = await worker.ask('/explanations?page=2', navigate);
     assert.equal(answer?.status, 302);
-    assert.equal(answer?.headers.get('location'), `${ORIGIN}/offline?next=%2Fhistory%3Fpage%3D2`);
+    assert.equal(answer?.headers.get('location'), `${ORIGIN}/offline?next=%2Fexplanations%3Fpage%3D2`);
   });
 
   it('leads there after four seconds of silence too', async () => {

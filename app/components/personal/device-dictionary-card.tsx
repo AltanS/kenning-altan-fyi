@@ -19,7 +19,6 @@ import { OfflineReadiness } from '#app/components/personal/offline-readiness';
 import { Label } from '#app/components/ui/label';
 import {
   deviceDictionaryPairKey,
-  writeDeviceDictionaryCookie,
 } from '#app/lib/dictionary/device-dictionary-cookie';
 import { LANGUAGE_NAMES } from '#app/lib/dictionary/language-pair';
 import {
@@ -132,25 +131,16 @@ function withEventLoopYield(storage: DictionaryStorage): DictionaryStorage {
 }
 
 /**
- * Read what this device holds, and make the cookie say the same.
- *
- * THE COOKIE IS REWRITTEN EVERY TIME, not only after a change. It outlives the
- * IndexedDB database it describes: a reader who cleared site data, or whose
- * browser did, still sends `device-dict=de-en`, and the server would hold back a
- * model call for a dictionary that is gone. Opening settings is the cheapest
- * moment to correct it. When the storage cannot be read at all the cookie is
- * emptied, because a dictionary nobody can read is not one to promise.
+ * Read what this device holds. It stays here: no cookie tells the server any more.
  *
  * @returns The listing. It never rejects: a failure is reported and returned as `unavailable`.
  */
 async function readListing(): Promise<Listing> {
   try {
     const dictionaries = await listImportedDictionaries(getDeviceStorage());
-    writeDeviceDictionaryCookie(dictionaries.map((meta) => meta.pair));
     return { status: 'ready', dictionaries };
   } catch (cause) {
     reportError(cause, { stage: 'list-device-dictionaries' });
-    writeDeviceDictionaryCookie([]);
     return { status: 'unavailable' };
   }
 }

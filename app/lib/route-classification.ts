@@ -112,10 +112,6 @@ export const ROUTE_CLASSIFICATION = {
     reason:
       'The layout of the static app. Every path under it is answered with the same bytes, which hold nobody\'s data, so there is nothing to gate. No route under it may export a `loader` or an `action`: tests/unit/shell/app-routes.test.ts.',
   },
-  '_app.home.tsx': {
-    access: 'public',
-    reason: 'The index of the static app. It reads nothing on the server.',
-  },
   'redirects.tsx': {
     access: 'public',
     reason: 'Sends an old app path to the screen that replaced it, in the browser. The target decides for itself.',
@@ -141,9 +137,9 @@ export const ROUTE_CLASSIFICATION = {
       'The pathless layout that carries the account middleware. Everything nested under it inherits the gate. It sits under `_doc.screens`, never under `_app`: a middleware needs a server request, and the static app has none.',
   },
   'translate.tsx': {
-    access: 'gated-inline',
+    access: 'public',
     reason:
-      'The request-keyed rule at the top of its loader: an empty `q` hops to `/welcome` and any other `q` to `/sign-in?next=`, so no signed-out caller is served. It sits OUTSIDE `_app.gated` on purpose, because that gate would show a stranger a sign-in form instead of the front door. The loader rule is therefore the only gate: deleting it reopens `/translate?q=`, which is the hole M184 closed.',
+      'The index of the static app. It translates on the device and has no loader and no action, so no text a visitor types can start work on the server. `tests/unit/page/routes.test.ts` holds that.',
   },
   'explain.tsx': {
     access: 'gated-layout',
@@ -231,12 +227,12 @@ export const ROUTE_CLASSIFICATION = {
       'Under `_app.gated`, and gated a second time by the query: `getExplanationAsk` matches the user AND the id, so another account\'s row reads as a 404. Its loader resolves the panel READ-ONLY and can never enqueue. Its two authorship switches are gated a THIRD time, against `explanation_authorship` rather than against the ask: `resolveOwnAuthorship` turns the ask id into the explanation it resolves to right now and answers null unless that row names this reader, so a reader served an answer somebody else authored sees no switch and its action writes nothing.',
   },
   'favourites.tsx': { access: 'public', reason: 'A screen of the static app. It reads the device only, so there is nothing to gate.' },
-  'history.tsx': { access: 'gated-layout', reason: 'Under `_app.gated`.' },
+  'history.tsx': { access: 'public', reason: 'A screen of the static app. It reads the device only, so there is nothing to gate.' },
   'quiz.tsx': {
     access: 'public',
     reason: 'A screen of the static app. It reads the device and `/api/quiz-deck`, which refuses a caller without an account.',
   },
-  'settings.tsx': { access: 'gated-layout', reason: 'Under `_app.gated`.' },
+  'settings.tsx': { access: 'public', reason: 'A screen of the static app. It reads the device only, so there is nothing to gate.' },
 
   // ── The new screens of the local-first app ─────────────────────────────
   // Under `_app`: no loader, no action, and everything they show is on the device.

@@ -55,14 +55,12 @@ export const APP_REDIRECTS = {
  * that can leave. The list is empty at the end of slice 4.
  */
 export const SERVER_SCREENS: readonly string[] = [
-  '/translate',
   '/explain',
   '/explanations',
   '/explanations/:id',
   '/rooms',
   '/rooms/:id',
   '/entry/:headwordId',
-  '/history',
   '/welcome',
 ];
 
