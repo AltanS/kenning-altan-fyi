@@ -48,7 +48,7 @@
     "tr.plural.on-adjective",
     "tr.plural.missing"
   ],
-  "vocab": ["house", "book", "child", "flower", "key.lock", "egg", "door", "letter.alphabet", "dress", "bag", "closed", "expensive"],
+  "vocab": ["here-you-are", "enjoy-your-meal", "house", "book", "child", "flower", "key.lock", "egg", "letter.alphabet", "bag", "closed", "expensive"],
   "items": [
     {
       "id": "tr.a1.01.01", "type": "choose",
@@ -81,13 +81,13 @@
       ]
     },
     {
-      "id": "tr.a1.01.04", "type": "choose",
-      "sentence": "Beş ___, lütfen.",
-      "gloss": {"en": "Five apples, please.", "de": "Fünf Äpfel, bitte.", "es": "Cinco manzanas, por favor."},
-      "accepted": ["elma"],
+      "id": "tr.a1.01.31", "type": "choose",
+      "sentence": "Buyurun, üç ___.",
+      "gloss": {"en": "Here you are, three coffees.", "de": "Bitte sehr, drei Kaffee.", "es": "Aquí tiene, tres cafés."},
+      "accepted": ["kahve"],
       "wrong": [
-        {"answer": "elmalar", "tag": "tr.plural.after-number"},
-        {"answer": "elmaler", "tag": "tr.plural.after-number"}
+        {"answer": "kahveler", "tag": "tr.plural.after-number"},
+        {"answer": "kahvelar", "tag": "tr.plural.after-number"}
       ]
     },
     {
@@ -124,14 +124,14 @@
       ]
     },
     {
-      "id": "tr.a1.01.08", "type": "gap",
-      "sentence": "___ çok güzel.",
-      "cue": "çiçek",
-      "gloss": {"en": "The flowers are very beautiful.", "de": "Die Blumen sind sehr schön.", "es": "Las flores son muy bonitas."},
-      "accepted": ["Çiçekler"],
+      "id": "tr.a1.01.32", "type": "gap",
+      "sentence": "___ burada, afiyet olsun!",
+      "cue": "çay",
+      "gloss": {"en": "The teas are here, enjoy!", "de": "Die Tees sind da, guten Appetit!", "es": "Los tés están aquí, ¡que aproveche!"},
+      "accepted": ["Çaylar", "Çaylarınız"],
       "wrong": [
-        {"answer": "Çiçeklar", "tag": "tr.harmony.two"},
-        {"answer": "Çiçek", "tag": "tr.plural.missing"}
+        {"answer": "Çayler", "tag": "tr.harmony.two"},
+        {"answer": "Çay", "tag": "tr.plural.missing"}
       ]
     },
     {

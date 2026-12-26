@@ -50,7 +50,7 @@
     "tr.var.yok",
     "tr.var.known-thing"
   ],
-  "vocab": ["garden", "park", "table", "street", "bank.money", "kitchen", "train", "cupboard", "class.group", "hotel", "lesson", "work.noun"],
+  "vocab": ["bill", "cash", "card.payment", "garden", "park", "table", "street", "bank.money", "kitchen", "train", "cupboard", "class.group"],
   "items": [
     {
       "id": "tr.a1.04.01", "type": "choose",
@@ -190,16 +190,17 @@
       ]
     },
     {
-      "id": "tr.a1.04.13", "type": "gap",
-      "sentence": "Bugün ders ___.",
+      "id": "tr.a1.04.32", "type": "gap",
+      "sentence": "Bende nakit ___.",
       "cue": "var, yok",
-      "gloss": {"en": "There is no class today.", "de": "Heute ist kein Unterricht.", "es": "Hoy no hay clase."},
+      "gloss": {"en": "I have no cash on me.", "de": "Ich habe kein Bargeld dabei.", "es": "No llevo efectivo."},
       "accepted": ["yok"],
       "wrong": [
         {"answer": "var değil", "tag": "tr.var.yok"},
         {"answer": "değil", "tag": "tr.var.yok"},
         {"answer": "yok değil", "tag": "tr.var.yok"}
-      ]
+      ],
+      "why": {"en": "Bende is ben, I, with the place ending: on me.", "de": "Bende ist ben, ich, mit der Ortsendung: bei mir."}
     },
     {
       "id": "tr.a1.04.14", "type": "gap",
@@ -292,10 +293,10 @@
       ]
     },
     {
-      "id": "tr.a1.04.22", "type": "order",
-      "tokens": ["bir", "bahçede", "var", "köpek"],
-      "gloss": {"en": "There is a dog in the garden.", "de": "Im Garten ist ein Hund.", "es": "Hay un perro en el jardín."},
-      "accepted": ["Bahçede bir köpek var."],
+      "id": "tr.a1.04.33", "type": "order",
+      "tokens": ["kart", "ama", "yok", "bende", "var", "nakit"],
+      "gloss": {"en": "I have no cash on me, but I have a card.", "de": "Ich habe kein Bargeld dabei, aber eine Karte.", "es": "No llevo efectivo, pero tengo tarjeta."},
+      "accepted": ["Bende nakit yok, ama kart var.", "Nakit yok bende, ama kart var.", "Bende kart var, ama nakit yok."],
       "wrong": []
     },
     {
@@ -343,13 +344,13 @@
       ]
     },
     {
-      "id": "tr.a1.04.28", "type": "translate",
-      "gloss": {"en": "The phone is on the table.", "de": "Das Telefon liegt auf dem Tisch.", "es": "El teléfono está en la mesa."},
-      "accepted": ["Telefon masa[da|nın üstünde|nın üzerinde]."],
+      "id": "tr.a1.04.34", "type": "translate",
+      "gloss": {"en": "The bill is on the table.", "de": "Die Rechnung liegt auf dem Tisch.", "es": "La cuenta está en la mesa."},
+      "accepted": ["Hesap masa[da|nın üstünde|nın üzerinde]."],
       "wrong": [
-        {"answer": "Telefon masa.", "tag": "tr.case.missing-loc"},
-        {"answer": "Telefon masade.", "tag": "tr.harmony.two"},
-        {"answer": "Telefon masada var.", "tag": "tr.var.known-thing"}
+        {"answer": "Hesap masa.", "tag": "tr.case.missing-loc"},
+        {"answer": "Hesap masade.", "tag": "tr.harmony.two"},
+        {"answer": "Hesap masada var.", "tag": "tr.var.known-thing"}
       ]
     },
     {

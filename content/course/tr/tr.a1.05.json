@@ -48,7 +48,7 @@
     "tr.harmony.two",
     "tr.loc.consonant"
   ],
-  "vocab": ["sea", "board.classroom", "get-on", "look-at", "give", "go-back", "go", "village", "supermarket"],
+  "vocab": ["work.noun", "sea", "board.classroom", "get-on", "look-at", "give", "go-back", "go", "village", "supermarket"],
   "items": [
     {
       "id": "tr.a1.05.01", "type": "choose",
@@ -366,5 +366,5 @@
     }
   ],
   "triggers": {"slots": ["dat.sg"], "words": []},
-  "checks": ["schema", "keys", "forms", "zemberek"]
+  "checks": ["schema", "keys", "forms", "vocabulary", "zemberek"]
 }

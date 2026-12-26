@@ -69,7 +69,7 @@
     },
     {
       "id": "4",
-      "partner": "Peki. Çaylar geldi, afiyet olsun!",
+      "partner": "Peki. Çaylar burada, afiyet olsun!",
       "gloss": {"en": "All right. Here are the teas, enjoy!", "de": "In Ordnung. Hier kommt der Tee, lassen Sie ihn sich schmecken!", "es": "De acuerdo. Aquí están los tés, ¡que aproveche!"},
       "goal": "sugar",
       "task": {
@@ -87,8 +87,8 @@
     },
     {
       "id": "5",
-      "partner": "Çok özür dilerim, hemen getiriyorum. Buyurun!",
-      "gloss": {"en": "I am very sorry, I will bring it right away. Here you are!", "de": "Das tut mir sehr leid, ich bringe ihn sofort. Bitte sehr!", "es": "Lo siento mucho, ahora mismo lo traigo. ¡Aquí tiene!"},
+      "partner": "Çok özür dilerim. Şeker burada, buyurun!",
+      "gloss": {"en": "I am very sorry. The sugar is here, please help yourself!", "de": "Das tut mir sehr leid. Hier ist der Zucker, bitte sehr!", "es": "Lo siento mucho. El azúcar está aquí, ¡sírvase!"},
       "goal": "bill",
       "task": {
         "id": "tr.scene.cafe.5", "type": "order",
@@ -123,18 +123,18 @@
       "Bir çay 60 lira.",
       "Bir su 30 lira.",
       "Bir kahve 120 lira.",
-      "Bir dilim pasta 180 lira.",
+      "Bir pasta 180 lira.",
       "Nakit ya da kartla ödeyebilirsiniz.",
-      "Kafe akşam saat 10'a kadar açık."
+      "Kafe akşam saat ona kadar açık."
     ],
     "lines": [
       "Tabii. Başka bir şey ister misiniz?",
-      "Pastamız çok taze. Bir dilim ister misiniz?",
-      "Hemen getiriyorum.",
+      "Pastamız çok güzel. Pasta ister misiniz?",
+      "Bir dakika, lütfen.",
       "Nakit mi, kart mı?"
     ],
     "total": "İki çay ve iki su, hepsi 180 lira.",
-    "unknown": "Maalesef onu bilmiyorum.",
+    "unknown": "Özür dilerim, onu bilmiyorum.",
     "opening": "Merhaba, hoş geldiniz! Kaç kişisiniz?",
     "close": "Teşekkür ederim, iyi günler!",
     "maxTurns": 8,
@@ -145,7 +145,7 @@
     "matters": [
       {"id":"people","asks":["kaç kişi*"],"answers":[{"id":"two","phrases":["iki kişi*"],"note":"Müşteriler iki kişi.","say":"Tamam, iki kişi. Buyurun."}]},
       {"id":"order","many":true,"asks":[],"answers":[{"id":"tea2","phrases":["iki çay*"],"note":"Müşteri iki çay istedi.","price":"Bir çay 60 lira."},{"id":"water2","phrases":["iki su"],"note":"Müşteri iki su istedi.","price":"Bir su 30 lira."}]},
-      {"id":"more","after":["order"],"asks":["başka bir şey*","bir dilim ister*"],"answers":[]},
+      {"id":"more","after":["order"],"asks":["başka bir şey*","pasta ister*"],"answers":[]},
       {"id":"pay","after":["order"],"asks":["nakit mi*","kart mı*"],"answers":[{"id":"card","phrases":["kart*"],"note":"Müşteri kartla ödüyor.","say":"Tabii, kartla ödeyebilirsiniz."},{"id":"cash","phrases":["nakit*"],"note":"Müşteri nakit ödüyor.","say":"Tabii, nakit de olur."}]}
     ]
   }
