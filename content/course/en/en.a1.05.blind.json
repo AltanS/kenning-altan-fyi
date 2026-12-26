@@ -87,7 +87,10 @@
   "en.a1.05.13": {
    "hash": "ccb7b9e241a0cd9c",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": [
+     "There aren't any shops in our village."
+    ]
    }
   },
   "en.a1.05.14": {

@@ -19,7 +19,8 @@
   "en.scene.way.3": {
    "hash": "6ca210bc52d3bfc8",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "en.scene.way.4": {

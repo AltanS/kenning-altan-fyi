@@ -325,5 +325,5 @@
       ]
     }
   ],
-  "checks": []
+  "checks": ["blind2"]
 }

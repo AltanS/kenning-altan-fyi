@@ -157,7 +157,8 @@
   "en.a1.11.23": {
    "hash": "1de141032bafb819",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "en.a1.11.24": {

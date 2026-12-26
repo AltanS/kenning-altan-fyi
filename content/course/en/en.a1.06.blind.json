@@ -153,7 +153,8 @@
   "en.a1.06.21": {
    "hash": "042612fc279a13a1",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "en.a1.06.22": {
