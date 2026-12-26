@@ -176,23 +176,24 @@ async function upsertRows(
   const batch = JSON.stringify(rows.map((row, index) => ({ ...row, ord: index + 1 })));
   const result = await tx.execute(sql`
     WITH incoming AS (
-      SELECT ord, c, id, l, d, u, del, CASE WHEN del THEN NULL ELSE p END AS p
+      SELECT ord, c, id, l, d, u, del, CASE WHEN del THEN NULL ELSE p END AS p, s
       FROM jsonb_to_recordset(${batch}::jsonb)
-        AS r(ord int, c text, id text, l bigint, d text, u bigint, del boolean, p jsonb)
+        AS r(ord int, c text, id text, l bigint, d text, u bigint, del boolean, p jsonb, s jsonb)
     ), old AS (
       SELECT s.collection, s.row_id, s.deleted, s.payload_bytes
       FROM sync_rows s
       JOIN incoming i ON s.user_id = ${account.userId} AND s.collection = i.c AND s.row_id = i.id
     ), applied AS (
       INSERT INTO sync_rows AS cur
-        (user_id, collection, row_id, seq, lamport, device_id, row_updated_at, deleted, payload, payload_bytes)
+        (user_id, collection, row_id, seq, lamport, device_id, row_updated_at, deleted, payload, payload_bytes, seen)
       SELECT ${account.userId}::int, c, id, ${account.lastSeq}::bigint + ord, l, d, u, del, p,
-        coalesce(octet_length(p::text), 0)
+        coalesce(octet_length(p::text), 0), s
       FROM incoming
       ON CONFLICT (user_id, collection, row_id) DO UPDATE SET
         seq = excluded.seq, lamport = excluded.lamport, device_id = excluded.device_id,
         row_updated_at = excluded.row_updated_at, deleted = excluded.deleted,
-        payload = excluded.payload, payload_bytes = excluded.payload_bytes, received_at = now()
+        payload = excluded.payload, payload_bytes = excluded.payload_bytes, seen = excluded.seen,
+        received_at = now()
       WHERE cur.collection <> 'reviews'
         AND (excluded.lamport > cur.lamport
           OR (excluded.lamport = cur.lamport AND excluded.device_id COLLATE "C" > cur.device_id COLLATE "C"))
@@ -300,6 +301,7 @@ const seqAndHead = {
   l: z.number(),
   d: z.string(),
   u: z.number(),
+  s: z.record(z.string(), z.array(z.number())).nullable(),
 };
 
 /** What the table holds, by its check constraint: a payload, or a tombstone without one. */
@@ -312,12 +314,12 @@ const storedRowSchema = z.discriminatedUnion('del', [
 async function readRows(
   tx: DictionaryDb,
   { userId, since, limit, maxBytes }: PullInput,
-): Promise<z.infer<typeof storedRowSchema>[]> {
+): Promise<PullAnswer['rows']> {
   const result = await tx.execute(sql`
     SELECT seq::float8 AS seq, collection AS c, row_id AS id, lamport::float8 AS l, device_id AS d,
-      row_updated_at::float8 AS u, deleted AS del, payload AS p
+      row_updated_at::float8 AS u, deleted AS del, payload AS p, seen AS s
     FROM (
-      SELECT page.*, sum(payload_bytes + ${ROW_OVERHEAD_BYTES}::int) OVER (ORDER BY seq) AS running,
+      SELECT page.*, sum(payload_bytes + coalesce(octet_length(seen::text), 0) + ${ROW_OVERHEAD_BYTES}::int) OVER (ORDER BY seq) AS running,
         row_number() OVER (ORDER BY seq) AS position
       FROM (
         SELECT * FROM sync_rows WHERE user_id = ${userId} AND seq > ${since} ORDER BY seq LIMIT ${limit}
@@ -326,7 +328,12 @@ async function readRows(
     WHERE running <= ${maxBytes} OR position = 1
     ORDER BY seq
   `);
-  return z.array(storedRowSchema).parse(result.rows);
+  return z.array(storedRowSchema).parse(result.rows).map((row) => onWire(row));
+}
+
+/** `s` is absent when the writer did not say. An empty one says that there was nothing to see. */
+function onWire({ s, ...row }: z.infer<typeof storedRowSchema>): PullAnswer['rows'][number] {
+  return s === null ? row : { ...row, s };
 }
 
 /**

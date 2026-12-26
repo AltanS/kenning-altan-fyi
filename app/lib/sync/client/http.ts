@@ -52,7 +52,8 @@ export interface SyncHttpOptions {
 /** A phone that lost its network can leave a request open for minutes. */
 const TIMEOUT_MS = 30_000;
 
-const wireHead = { c: z.enum(SYNC_COLLECTIONS), id: z.string(), l: z.number(), d: z.string(), u: z.number(), seq: z.number() };
+const seenSchema = z.record(z.string(), z.array(z.number()));
+const wireHead = { c: z.enum(SYNC_COLLECTIONS), id: z.string(), l: z.number(), d: z.string(), u: z.number(), s: seenSchema.optional(), seq: z.number() };
 const pullSchema = z.object({
   epoch: z.string().nullable(),
   rows: z.array(

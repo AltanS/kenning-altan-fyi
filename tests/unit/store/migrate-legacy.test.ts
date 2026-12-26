@@ -20,6 +20,7 @@ import {
   serializeBackup,
   setLanguagePair,
 } from '#app/lib/local-store/tinybase';
+import { accountDatabase, LEFT_OVER_DATABASE } from '#app/lib/store/databases';
 import { KenningDb } from '#app/lib/store/db';
 import { createDeviceStore, type DeviceStore } from '#app/lib/store/dexie-store';
 import { entryId } from '#app/lib/store/entry-id';
@@ -28,21 +29,22 @@ import type { OldBuild } from '#app/lib/store/migrate-legacy';
 import type { Stamp } from '#app/lib/store/ports';
 import { DAY_MS } from '#app/lib/tutor/types';
 import { action as endedSearchHistory } from '#app/routes/api.search-history';
-import { until } from '../until';
 import { countingFold, NOW, NOW_S } from './fixtures';
 import { dumpOldDatabase, forgetOldDatabase, inOldTab, opened } from './old-build';
 
 let devices = 0;
 let name = '';
 let account: ReturnType<OldBuild['account']> = null;
-let wasErased = false;
+/** When the reader erased this browser. */
+let erasedAt: number | null = null;
 
 beforeEach(async () => {
   devices += 1;
   name = `migrated-${devices}`;
   account = null;
-  wasErased = false;
+  erasedAt = null;
   await forgetOldDatabase();
+  for (const beside of [LEFT_OVER_DATABASE, accountDatabase(9)]) await opened(indexedDB.deleteDatabase(beside));
 });
 
 /** The new build starts on this device, once more. */
@@ -51,7 +53,7 @@ function start({ now = NOW } = {}): DeviceStore {
     fold: countingFold,
     now: () => now,
     name,
-    oldBuild: { account: () => account, wasErased: () => wasErased },
+    oldBuild: { account: () => account, erasedAt: () => erasedAt },
   });
 }
 
@@ -299,20 +301,48 @@ describe('a list of searches that an old tab hands to the server', () => {
   });
 });
 
+/** The lists that are in no account, in the database that the first one has no place for. */
+async function listsBeside(): Promise<string[]> {
+  const db = new KenningDb({ name: LEFT_OVER_DATABASE });
+  const rows = await db.rows('lists').toArray();
+  const mark = await db.kv.get('leftOver');
+  db.close();
+  assert.equal(mark === undefined, rows.length === 0, 'what is there is asked about');
+  return rows.flatMap((row) => (row.deleted ? [] : [row.name]));
+}
+
+async function inOldTabList(listName: string, at = NOW): Promise<void> {
+  await inOldTab(async ({ store }) => {
+    await putLocalList({ id: listName, name: listName, languagePair: '' }, { store, now: () => at });
+  });
+}
+
 describe('after an Erase', () => {
-  it('nothing comes over any more, and an old database that an old tab wrote back is deleted', async () => {
+  it('nothing of before comes back, and what an old tab wrote back goes from the old database too', async () => {
     await fillOldBuild();
-    wasErased = true;
-    await inOldTab(async ({ store }) => {
-      await putLocalList({ id: 'new', name: 'After the erase', languagePair: '' }, { store, now: () => NOW + DAY_MS });
-    });
+    erasedAt = NOW;
     const { store, unreadable } = start();
-    assert.deepEqual(await store.rows.lists.list(), []);
-    assert.deepEqual(await store.rows.history.list(), []);
-    assert.deepEqual(await unreadable(), []);
+    assert.deepEqual([await store.rows.lists.list(), await store.rows.history.list(), await unreadable()], [[], [], []]);
     assert.equal(await store.device.unsentCount(), 0);
-    // The reader does not wait for the delete.
-    await until('the delete of the old database', async () => !(await indexedDB.databases()).some((database) => database.name === OLD_DATABASE));
+    assert.doesNotMatch(await dumpOldDatabase(), /Kurs|Merken|Haus/);
+  });
+
+  it('what the old build writes later is copied, stays on the page, and the next account is asked', async () => {
+    await fillOldBuild();
+    erasedAt = NOW;
+    await inOldTabList('After a rollback', NOW + DAY_MS);
+    const { store } = start({ now: NOW + DAY_MS });
+    assert.deepEqual((await store.rows.lists.list()).map((row) => row.name), ['After a rollback']);
+    assert.equal(await store.device.isLeftOver(), true);
+    assert.match(await dumpOldDatabase(), /After a rollback/, 'nothing is deleted there that is new');
+  });
+
+  it('it is not given to the account that is signed in by then', async () => {
+    erasedAt = NOW;
+    await inOldTabList('Of whom', NOW + DAY_MS);
+    account = { userId: 4, pause: null };
+    const { store } = start({ now: NOW + DAY_MS });
+    assert.deepEqual([await store.rows.lists.list(), await listsBeside()], [[], ['Of whom']]);
   });
 });
 
@@ -342,18 +372,21 @@ describe('whose rows they are', () => {
     const { store } = start();
     assert.deepEqual(await store.rows.lists.list(), [], 'also when the hint names the owner again');
     assert.equal(await store.device.owner(), 4);
+    assert.deepEqual(await listsBeside(), ['Kurs B1'], 'and whoever signs in is asked');
   });
 
-  it('gives the words that are left over to nobody, whoever the hint names', async () => {
+  it('puts them beside words that are left over already, and asks also the account that left those', async () => {
     const first = start();
     await first.store.device.adopt(4);
     await first.store.rows.lists.put({ id: 'left', name: 'Left over', languagePair: '' });
     await first.store.device.detach();
+    await first.store.kv.set('leftOver', { leftBy: [9] });
     await fillOldBuild();
     account = { userId: 9, pause: null };
     const { store } = start();
-    assert.deepEqual((await store.rows.lists.list()).map((row) => row.id), ['left']);
+    assert.deepEqual((await store.rows.lists.list()).map((row) => row.id).toSorted(), ['l1', 'left']);
     assert.equal(await store.device.owner(), null);
+    assert.deepEqual(await store.kv.get('leftOver'), { leftBy: [] });
   });
 
   it('keeps out what a guest wrote in an old tab after the owner signed out there', async () => {
@@ -364,6 +397,47 @@ describe('whose rows they are', () => {
     const { store } = start();
     assert.deepEqual(await store.rows.lists.list(), []);
     assert.equal(await store.device.unsentCount(), 0);
+    assert.deepEqual(await listsBeside(), ['Kurs B1']);
+  });
+
+  it('gives them to an account that has had the browser for itself', async () => {
+    const first = start();
+    await first.store.device.adopt(4);
+    account = { userId: 4, pause: { reason: 'expired', at: 5 } };
+    await inOldTabList('Written today');
+    assert.deepEqual((await start().store.rows.lists.list()).map((row) => row.name), ['Written today']);
+    assert.deepEqual(await listsBeside(), []);
+  });
+
+  const doubts: { why: string; happens: (store: DeviceStore['store']) => Promise<void> }[] = [
+    { why: 'is signed out now', happens: async () => void (account = { userId: 4, pause: { reason: 'signed-out', at: 5 } }) },
+    { why: 'has once signed out here', happens: (store) => store.kv.set('wasLeft', true) },
+    { why: 'does not have the cookie', happens: async () => void (account = { userId: 4, pause: { reason: 'other-account', at: 5 } }) },
+    { why: 'shares the browser with another account', happens: async () => (await opened(indexedDB.open(accountDatabase(9)))).close() },
+    { why: 'signed in again after an Erase', happens: async () => void (erasedAt = NOW - DAY_MS) },
+  ];
+  for (const { why, happens } of doubts) {
+    it(`leaves them over when the account ${why}`, async () => {
+      const { store } = start();
+      await store.device.adopt(4);
+      account = { userId: 4, pause: null };
+      await happens(store);
+      await inOldTabList('Of whom');
+      assert.deepEqual(await start().store.rows.lists.list(), []);
+      assert.deepEqual(await listsBeside(), ['Of whom']);
+    });
+  }
+
+  it('copies them also while the page shows another account, and once', async () => {
+    const shared = { account: () => ({ userId: 9, pause: null }), erasedAt: () => null, first: name };
+    const page = () => createDeviceStore({ fold: countingFold, now: () => NOW, name: accountDatabase(9), oldBuild: shared });
+    await inOldTabList('Of whom');
+    assert.deepEqual(await page().store.rows.lists.list(), []);
+    assert.deepEqual(await listsBeside(), ['Of whom']);
+    const beside = createDeviceStore({ fold: countingFold, now: () => NOW, name: LEFT_OVER_DATABASE });
+    await beside.store.rows.lists.remove('Of whom');
+    await page().store.rows.lists.list();
+    assert.deepEqual(await listsBeside(), [], 'a row that was copied is not copied again');
   });
 });
 
@@ -379,7 +453,7 @@ describe('a migration that fails', () => {
         account: () => {
           throw new Error('localStorage is blocked');
         },
-        wasErased: () => false,
+        erasedAt: () => null,
       },
     });
     await broken.store.rows.notes.put({ id: 'mine', headwordId: null, text: 'still works' });
@@ -402,7 +476,7 @@ describe('a migration that fails', () => {
           if (isBlocked) throw new Error('localStorage is blocked');
           return null;
         },
-        wasErased: () => false,
+        erasedAt: () => null,
       },
     });
     const seen: boolean[] = [];

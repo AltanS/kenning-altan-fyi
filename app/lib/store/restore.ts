@@ -2,7 +2,11 @@
  * Brings the rows of an export file back in.
  *
  * One transaction, so a file is here as a whole or not at all, also when the browser dies in the middle.
- * Every row is read alone: one that nobody can read is counted and set aside, and the rest comes in.
+ * Every row is read alone: one that nobody can read is counted, and the rest comes in. Nothing of it stays
+ * behind to be tried later, because the file is still there and can say anything.
+ *
+ * A FILE IS NOT THE SERVER. Anybody can write one. Every row of it counts as unsent, no row of it deletes
+ * anything, and it does not say what its writer had seen. So a text that it replaces is kept beside it.
  *
  * A row keeps the stamp that it had in the file. So a file from January does not replace what was written in
  * June, not here and not on another device. A row that was deleted HERE comes back as a new edit, because
@@ -13,14 +17,16 @@ import { z } from 'zod';
 import { jsonValueSchema, type JsonValue } from '#app/lib/json';
 import type { FoldCard, ReviewEvent } from '#app/lib/tutor/types';
 import type { Clock } from './clock';
-import { ASIDE, type KenningDb, type QuarantinedRow, type Tally } from './db';
-import { pruneHistory } from './history-limit';
+import type { KenningDb, Tally } from './db';
+import { withPlace } from './history-limit';
 import { fillLanguages } from './item-languages';
+import { holdsText, keepTexts, keptText, type KeptNote } from './kept-text';
 import { parseKv } from './kv-values';
 import type { OldText } from './legacy-file';
 import { addEvents } from './merge-rows';
-import { tablesOf } from './migrate-legacy';
+import { tablesOf } from './old-rows';
 import { isNewer, type RowCollection } from './ports';
+import { isPossible, isPossibleEvent } from './possible-time';
 import { countForReader, wordOf, wordsOf, type ReaderCounts, type RowOf } from './reader-counts';
 import { eventSchema, isReadableRow } from './row-schemas';
 import { isSameValue } from './same-value';
@@ -28,7 +34,6 @@ import {
   editBy,
   editedRow,
   isLive,
-  LAST_SECOND,
   ROW_COLLECTIONS,
   secondsOf,
   UNSENT,
@@ -46,7 +51,8 @@ export interface FileRows {
   rows: ReadonlyMap<RowCollection, readonly LiveRow<AnyRow>[]>;
   reviews: readonly ReviewEvent[];
   tallies: readonly LiveRow<Tally>[];
-  unreadable: readonly QuarantinedRow[];
+  /** How many this build cannot read, or that name a time that lies ahead (possible-time.ts). */
+  unreadable: number;
 }
 
 export interface ImportResult {
@@ -56,9 +62,9 @@ export interface ImportResult {
   here: ReaderCounts;
   /** Rows that read differently here, and that somebody changed after the file was made. They stayed. */
   newerHere: number;
-  /** Lookups beyond the limit of the history (history-limit.ts). */
-  tooOld: number;
-  /** Rows that this build cannot read. They are set aside and in the next export. */
+  /** Lookups that had no place (history-limit.ts). */
+  noPlace: number;
+  /** Rows that this build cannot read. They are still in the file. */
   unreadable: number;
 }
 
@@ -87,14 +93,14 @@ const tallySchema = z.object({
 const rowSchema = z.object({ id: z.string().min(1), deleted: z.boolean().optional() }).catchall(jsonValueSchema);
 
 export function readFileRows({ tables, clock, deviceId }: ReadFileRows): FileRows {
-  const unreadable: QuarantinedRow[] = [];
+  let unreadable = 0;
   const read = <T>(table: string, readOne: (value: JsonValue) => T | null): T[] =>
     (tables.get(table) ?? []).flatMap((old) => {
       const row = readOne(parseJson(old.text));
-      if (row === null) unreadable.push({ source: `${ASIDE.file}:${table}`, ...old });
+      if (row === null) unreadable += 1;
       return row ?? [];
     });
-  const stampOf = (value: JsonValue) => sane({ stamp: stampSchema.safeParse(value).data ?? { lamport: 0, deviceId, updatedAt: clock.now() }, clock });
+  const stampOf = (value: JsonValue) => stampSchema.safeParse(value).data ?? { lamport: 0, deviceId, updatedAt: clock.now() };
 
   const rows = new Map(
     ROW_COLLECTIONS.map((collection) => [
@@ -103,27 +109,27 @@ export function readFileRows({ tables, clock, deviceId }: ReadFileRows): FileRow
         const parsed = rowSchema.safeParse(value);
         if (!parsed.success || parsed.data.deleted === true) return null;
         const row = wellFormedRow(asLive({ content: parsed.data, stamp: { id: parsed.data.id, ...stampOf(value) } }));
-        return isReadableRow({ collection, row }) ? row : null;
+        return isReadableRow({ collection, row }) && isPossible({ row, clock }) ? notAhead({ row, clock }) : null;
       }),
     ] as const),
   );
   const reviews = read('reviews', (value) => {
     const parsed = eventSchema.safeParse(value);
-    return parsed.success ? wellFormedRow(parsed.data) : null;
+    return parsed.success && isPossibleEvent({ event: parsed.data, clock }) ? wellFormedRow(parsed.data) : null;
   });
   const tallies = read('tallies', (value) => {
     const parsed = tallySchema.safeParse(value);
-    return parsed.success ? { ...parsed.data, ...stampOf(value), deleted: false as const } : null;
+    if (!parsed.success) return null;
+    const tally = { ...parsed.data, ...stampOf(value), deleted: false as const };
+    return isPossible({ row: tally, clock }) ? tally : null;
   });
   return { rows, reviews, tallies, unreadable };
 }
 
-type RowStamp = z.infer<typeof stampSchema>;
-
-/** A stamp far in the future would win over every edit that is still to come. */
-function sane({ stamp, clock }: { stamp: RowStamp; clock: Clock }): RowStamp {
-  const last = clock.isConfirmed() ? secondsOf(clock.now()) + SLACK_S : LAST_SECOND;
-  return { ...stamp, lamport: Math.min(stamp.lamport, last) };
+/** A stamp of tomorrow would win over every edit of today. */
+export function notAhead<T extends { lamport: number }>({ row, clock }: { row: T; clock: Clock }): T {
+  if (!clock.isConfirmed()) return row;
+  return { ...row, lamport: Math.min(row.lamport, secondsOf(clock.now()) + SLACK_S) };
 }
 
 /** Many edits in one second count ahead of the time. */
@@ -163,28 +169,47 @@ export async function writeFileRows({ db, clock, fold, file }: WriteFileRows): P
 
   const taken: RowOf[] = [];
   const stayed: RowOf[] = [];
+  const kept: KeptNote[] = [];
   let newerHere = 0;
+  let noPlace = 0;
   for (const [collection, incoming] of file.rows) {
     const table = db.synced(collection);
     const newest = newestOfEach(incoming);
     const mine = await table.bulkGet(newest.map((row) => row.id));
-    const verdicts = newest.map((row, index) => judge({ row, current: mine[index], edit }));
-    await table.bulkPut(verdicts.flatMap((verdict) => (verdict.kind === 'take' ? [verdict.row] : [])));
-    for (const [index, row] of newest.entries()) (verdicts[index]?.kind === 'take' ? taken : stayed).push({ collection, row });
-    newerHere += verdicts.filter(({ kind }) => kind === 'newer-here').length;
+    const known = new Map(mine.flatMap((row) => (row === undefined ? [] : [[row.id, row] as const])));
+    const fresh = newest.filter((row) => !isLive(known.get(row.id)));
+    const placed = collection === 'history' ? await withPlace({ table: db.rows('history'), clock, entries: fresh }) : null;
+
+    const written: LiveRow<AnyRow>[] = [];
+    for (const row of newest) {
+      const current = known.get(row.id);
+      if (placed !== null && !isLive(current) && !placed.has(row.id)) {
+        noPlace += 1;
+        continue;
+      }
+      const verdict = judge({ collection, row, current, edit });
+      if (verdict.kind === 'newer-here') newerHere += 1;
+      if (verdict.kind !== 'take') {
+        stayed.push({ collection, row });
+        continue;
+      }
+      taken.push({ collection, row });
+      written.push(verdict.row);
+      const text = current === undefined ? null : keptText({ collection, winner: verdict.row, loser: current });
+      if (text !== null) kept.push(text);
+    }
+    await table.bulkPut(written);
   }
-  await pruneHistory(db.rows('history'), clock);
-  const kept = await withoutPruned(db, taken);
+  await keepTexts(db, kept);
   // The log is insert-only, so an answer that is here already stays as it is.
   const fresh = await addEvents({ db, clock, fold, events: file.reviews });
   await addTallies({ db, tallies: file.tallies });
   await fillLanguages({ db, clock, fold });
-  await db.quarantine.bulkPut(file.unreadable);
 
-  const cameIn = wordsOf(kept);
+  const cameIn = wordsOf(taken);
   const freshIds = new Set(fresh.map((event) => event.id));
   return {
-    added: countForReader({ rows: kept, events: fresh }),
+    added: countForReader({ rows: taken, events: fresh }),
     here: countForReader({
       rows: stayed.filter(({ row }) => {
         const word = wordOf(row);
@@ -193,17 +218,9 @@ export async function writeFileRows({ db, clock, fold, file }: WriteFileRows): P
       events: file.reviews.filter((event) => !freshIds.has(event.id)),
     }),
     newerHere,
-    tooOld: taken.length - kept.length,
-    unreadable: file.unreadable.length,
+    noPlace,
+    unreadable: file.unreadable,
   };
-}
-
-/** What is still there after the limit of the history was applied. */
-async function withoutPruned(db: KenningDb, taken: readonly RowOf[]): Promise<RowOf[]> {
-  const ids = taken.filter(({ collection }) => collection === 'history').map(({ row }) => row.id);
-  const saved = await db.synced('history').bulkGet(ids);
-  const pruned = new Set(ids.filter((_id, index) => saved[index] === undefined));
-  return taken.filter(({ collection, row }) => collection !== 'history' || !pruned.has(row.id));
 }
 
 /** A file that somebody put together by hand can name a row twice. */
@@ -216,13 +233,21 @@ function newestOfEach(rows: readonly LiveRow<AnyRow>[]): LiveRow<AnyRow>[] {
   return [...newest.values()];
 }
 
-type Verdict = { kind: 'take'; row: SavedRow<AnyRow> } | { kind: 'same' } | { kind: 'newer-here' };
+type Verdict = { kind: 'take'; row: LiveRow<AnyRow> } | { kind: 'same' } | { kind: 'newer-here' };
 
-function judge({ row, current, edit }: { row: LiveRow<AnyRow>; current: SavedRow<AnyRow> | undefined; edit: Edit }): Verdict {
-  // Whoever made the file had seen the row as it is in there, so no other text has to be kept beside it.
-  const fromFile: LiveRow<AnyRow> = { ...row, dirty: UNSENT, writtenOver: { lamport: row.lamport, deviceId: row.deviceId } };
+interface Judge {
+  collection: RowCollection;
+  row: LiveRow<AnyRow>;
+  current: SavedRow<AnyRow> | undefined;
+  edit: Edit;
+}
+
+function judge({ collection, row, current, edit }: Judge): Verdict {
+  const seen = holdsText(collection) ? {} : undefined;
+  const fromFile: LiveRow<AnyRow> = { ...row, dirty: UNSENT };
+  if (seen !== undefined) fromFile.seen = seen;
   if (current === undefined) return { kind: 'take', row: fromFile };
-  if (!isLive(current)) return { kind: 'take', row: editedRow({ row: contentOf(row), current, edit }) };
+  if (!isLive(current)) return { kind: 'take', row: editedRow({ row: contentOf(row), current, edit, seen }) };
   if (isSameValue(new Map(Object.entries(contentOf(row)).toSorted()), new Map(Object.entries(contentOf(current)).toSorted()))) return { kind: 'same' };
   if (!isNewer(row, current)) return { kind: 'newer-here' };
   return { kind: 'take', row: current.local === undefined ? fromFile : { ...fromFile, local: current.local } };

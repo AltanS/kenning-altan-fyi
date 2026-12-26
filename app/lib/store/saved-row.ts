@@ -5,10 +5,11 @@
  * tombstone cannot come out one way in a test and another way on a device.
  */
 import type { JsonValue } from '#app/lib/json';
-import { SYNC_COLLECTIONS } from '#app/lib/sync/wire';
+import { SYNC_COLLECTIONS, type SeenVersions } from '#app/lib/sync/wire';
 import type { ReviewEvent } from '#app/lib/tutor/types';
 import type { Clock } from './clock';
-import { isNewer, STORE_TABLES_V1, type RowCollection, type Stamp, type Stored } from './ports';
+import { isNewer, STORE_TABLES_V1, type RowCollection, type Stamp, type StampRef, type Stored } from './ports';
+import { shortHash } from './short-hash';
 import { StoreError } from './store-error';
 import { wellFormedRow } from './well-formed';
 
@@ -16,9 +17,6 @@ import { wellFormedRow } from './well-formed';
 export const UNSENT = 1;
 /** The server does not take it. It stays on this device until the reader changes it. */
 export const REFUSED = 2;
-
-/** The stamp of a version of a row. A type and not an interface, because a row that holds one is JSON. */
-export type VersionRef = { lamport: number; deviceId: string };
 
 interface SendState {
   /** Absent when the server has the row, never 0. An absent field is not in the index, so the index holds only these rows. */
@@ -28,10 +26,15 @@ interface SendState {
   /** Written while nobody had confirmed the clock. The stamp only counts then, and gets its time later. */
   undated?: 1;
   /**
-   * The newest version from outside that the writer had seen. null: there was none. Absent: an older build
-   * wrote the row and cannot say. It tells two texts that did not know of each other (kept-text.ts).
+   * Only on a row of a collection that holds a text: the versions that its writer had in front of them
+   * (seen.ts). Absent: an older build wrote the row and cannot say.
    */
-  writtenOver?: VersionRef | null;
+  seen?: SeenVersions;
+  /**
+   * In seconds: when the reader took this row into the account ("Add them"). A deletion from before that time
+   * does not take it away again. Only this device knows it, and the next edit makes it superfluous.
+   */
+  takenIn?: number;
 }
 
 export type LiveRow<T> = T & Stamp & { deleted: false } & SendState;
@@ -73,47 +76,42 @@ export function secondsOf(time: number): number {
   return Math.floor(time / 1000);
 }
 
-/** The current version of a row, as an edit sees it. */
-type Version = VersionRef & SendState;
+interface Editing {
+  /** The version that is replaced. */
+  current: StampRef | undefined;
+  edit: Edit;
+  /** What the writer had in front of them, in a collection that holds a text (kept-text.ts). */
+  seen: SeenVersions | undefined;
+}
 
-function stampOf({ current, edit }: { current: Version | undefined; edit: Edit }) {
+function stampOf({ current, edit, seen }: Editing) {
   const next = (current?.lamport ?? 0) + 1;
-  const stamp = {
-    // Never less than what this device has seen, whatever the clocks say.
-    lamport: edit.isConfirmed ? Math.max(next, secondsOf(edit.at)) : next,
+  // Never less than what this device has seen, whatever the clocks say.
+  const lamport = edit.isConfirmed ? Math.max(next, secondsOf(edit.at)) : next;
+  const stamp: Omit<Stamp, 'deleted'> & Pick<SendState, 'dirty' | 'undated' | 'seen'> = {
+    lamport,
     deviceId: edit.deviceId,
     updatedAt: edit.at,
     dirty: UNSENT,
-    writtenOver: seenBy(current),
-  } as const;
-  return edit.isConfirmed ? stamp : { ...stamp, undated: 1 as const };
-}
-
-/** An unsent version is this device's own, so it does not count as seen from outside. */
-function seenBy(current: Version | undefined): VersionRef | null {
-  if (current === undefined) return null;
-  const isOwn = current.dirty !== undefined && current.writtenOver !== undefined;
-  return isOwn ? (current.writtenOver ?? null) : { lamport: current.lamport, deviceId: current.deviceId };
+  };
+  if (!edit.isConfirmed) stamp.undated = 1;
+  if (seen !== undefined) stamp.seen = seen;
+  return stamp;
 }
 
 /** The row as a local write saves it. A stamp the caller passes along, such as the one it just read, does not count. */
-export function editedRow<T extends { id: string }>({
-  row,
-  current,
-  edit,
-}: {
-  row: T;
-  current: Version | undefined;
-  edit: Edit;
-}): LiveRow<T> {
-  const next: LiveRow<T> = { ...wellFormedRow(row), deleted: false, ...stampOf({ current, edit }) };
+export function editedRow<T extends { id: string }>({ row, ...editing }: Editing & { row: T }): LiveRow<T> {
+  const stamp = stampOf(editing);
+  const next: LiveRow<T> = { ...wellFormedRow(row), ...stamp, deleted: false };
+  if (stamp.undated === undefined) delete next.undated;
+  if (stamp.seen === undefined) delete next.seen;
   delete next.refused;
-  if (edit.isConfirmed) delete next.undated;
+  delete next.takenIn;
   return next;
 }
 
-export function tombstoneOf(current: Version & { id: string }, edit: Edit): Tombstone {
-  return { id: current.id, deleted: true, ...stampOf({ current, edit }) };
+export function tombstoneOf({ id, ...editing }: Editing & { id: string }): Tombstone {
+  return { id, deleted: true, ...stampOf(editing) };
 }
 
 /** An edit from before the clock was confirmed gets the time at which it was made. */
@@ -140,7 +138,10 @@ export interface Merge {
 
 /** The row to save, or null when the device already holds the right one. The greater stamp wins, whole. */
 export function mergedRow({ incoming, current, from }: Merge): SavedRow<AnyRow> | null {
-  if (current === undefined || wins({ incoming, current, from })) return takenOver({ incoming, current, from });
+  if (current === undefined) return takenOver({ incoming, current, from });
+  const returning = broughtBack({ incoming, current, from });
+  if (returning !== null) return returning;
+  if (wins({ incoming, current, from })) return takenOver({ incoming, current, from });
   if (from !== 'server') return null;
 
   const isSettled = current.dirty === undefined && refusalOf(current) === undefined;
@@ -149,7 +150,21 @@ export function mergedRow({ incoming, current, from }: Merge): SavedRow<AnyRow> 
   return isSettled ? { ...current, dirty: UNSENT } : null;
 }
 
-export function wins({ incoming, current, from }: Merge & { current: VersionRef & { updatedAt: number } }): boolean {
+/**
+ * Who says "Add them" gets the word, also when the account deleted it once. The deletion may be here already,
+ * or the server may still have to say so. null when that is not what meets here.
+ */
+function broughtBack({ incoming, current, from }: Merge & { current: SavedRow<AnyRow> }): SavedRow<AnyRow> | null {
+  const [row, deletion] = isLive(incoming) ? [incoming, current] : [current, incoming];
+  if (!isLive(row) || isLive(deletion) || row.takenIn === undefined) return null;
+  const isAddedNow = from === 'left-over' && row === incoming;
+  const wasAddedLater = from === 'server' && row === current && deletion.lamport <= row.takenIn;
+  if (!isAddedNow && !wasAddedLater) return null;
+  // Above the deletion, so that it wins everywhere. Two devices that add the same row make the same version.
+  return { ...row, lamport: Math.max(row.lamport, deletion.lamport + 1), dirty: UNSENT };
+}
+
+export function wins({ incoming, current, from }: Merge & { current: StampRef & { updatedAt: number } }): boolean {
   if (from !== 'old-database') return isNewer(incoming, current);
   // Both were written in this browser, by the same clock. So the time decides also when the current row
   // only counts, or lost its lamport in `forNextAccount`.
@@ -165,22 +180,21 @@ export function datedLamport({ lamport, updatedAt }: { lamport: number; updatedA
 /** Of the year 2100. A time after it is no time, and a stamp that high would leave the server no room. */
 export const LAST_SECOND = 4_102_444_800;
 
-function takenOver({ incoming, current, from }: Merge): SavedRow<AnyRow> {
+export function takenOver({ incoming, current, from }: Merge): SavedRow<AnyRow> {
   const next = withoutSendState(incoming);
   if (from !== 'server') next.dirty = UNSENT;
+  if (from === 'left-over' && incoming.takenIn !== undefined) next.takenIn = incoming.takenIn;
   if (isLive(next) && isLive(current) && current.local !== undefined) next.local = current.local;
   return next;
 }
 
-function withoutSendState(row: SavedRow<AnyRow>): SavedRow<AnyRow> {
+/** What a row had seen stays. It says something about the text, not about the way to the server. */
+function withoutSendState<R extends SendState>(row: R): R {
   const next = { ...row };
   delete next.dirty;
   delete next.undated;
-  if (isLive(next)) {
-    delete next.refused;
-    return next;
-  }
-  delete next.writtenOver;
+  delete next.refused;
+  delete next.takenIn;
   return next;
 }
 
@@ -188,16 +202,27 @@ function refusalOf(row: SavedRow<AnyRow>): string | undefined {
   return isLive(row) ? row.refused : undefined;
 }
 
+/** Sorts before `LEGACY_DEVICE_ID`. */
+const GONE = 'gone:';
+
+/** The greater number is also the greater text. Room for the greatest lamport that the server takes. */
+function sortable(lamport: number): string {
+  return lamport.toString(36).padStart(8, '0');
+}
+
 /**
  * The row of an account that is gone, ready for the next one. Many ids are made from content, so the next
  * account can hold the same id. Lamport 0 loses against every row of that account, also against one that
- * the server copied from its old tables: 'legacy' sorts after every device id. A row that the next
- * account does not have goes in as it is.
+ * the server copied from its old tables. A row that the next account does not have goes in as it is.
+ *
+ * The old stamp stays in the device id. With lamport 0 alone, two versions of one text would have one name,
+ * and the one would count as the other (seen.ts). And of two such versions the newer one still wins.
  */
 export function forNextAccount<T>(row: LiveRow<T>): LiveRow<T> {
-  const next: LiveRow<T> = { ...row, lamport: 0, dirty: UNSENT };
-  delete next.refused;
-  delete next.undated;
+  const next: LiveRow<T> = { ...withoutSendState(row), lamport: 0, dirty: UNSENT };
+  if (!row.deviceId.startsWith(GONE)) next.deviceId = `${GONE}${sortable(row.lamport)}:${shortHash(row.deviceId)}`;
+  // The next reader has seen nothing of what the last one wrote.
+  if (next.seen !== undefined) next.seen = {};
   return next;
 }
 
@@ -210,7 +235,8 @@ export function visible<T>(saved: LiveRow<T>): Stored<T> {
   const row = { ...saved };
   delete row.dirty;
   delete row.undated;
-  delete row.writtenOver;
+  delete row.seen;
+  delete row.takenIn;
   return row;
 }
 

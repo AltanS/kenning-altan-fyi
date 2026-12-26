@@ -685,6 +685,15 @@
     "remove_other": "Delete them",
     "removeTitle": "Delete what is in no account?",
     "removeBody": "Words, notes and practice that are in no account are removed from this browser. There is no copy on our server. You cannot undo it.",
-    "failed": "That did not work. Everything is still here."
+    "failed": "That did not work. Everything is still here.",
+    "noPlace_one": "{{count}} lookup did not fit into this account. It is still on this device.",
+    "noPlace_other": "{{count}} lookups did not fit into this account. They are still on this device."
+  },
+  "closedWords": {
+    "here": "This browser still keeps words of an account that is signed out. Sign in with it to see them.",
+    "remove": "Delete them from this browser",
+    "removeTitle": "Delete the words of signed-out accounts?",
+    "removeBody": "The words of every account that is signed out here are removed from this browser. What such an account already has stays there. What it does not have yet is lost. You cannot undo it.",
+    "failed": "That did not work. The words may still be here."
   }
 }

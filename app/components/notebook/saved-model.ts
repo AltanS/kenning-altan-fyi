@@ -13,6 +13,8 @@ export interface SavedWord {
   items: Stored<ListItemRow>[];
   /** The note on the word itself, for a word that is on no list. */
   note: string;
+  /** The row that holds it. null when there is none. */
+  noteRow: Stored<NoteRow> | null;
   /** When it was first saved, for "newest first". */
   at: number;
 }
@@ -64,11 +66,14 @@ export function buildSavedWords({
 }: {
   favorites: readonly Stored<FavoriteRow>[];
   listItems: readonly Stored<ListItemRow>[];
-  notes?: readonly Pick<NoteRow, 'id' | 'text'>[];
+  notes?: readonly Stored<NoteRow>[];
 }): SavedWord[] {
   const words = new Map<string, SavedWord>();
-  const texts = new Map(notes.map(({ id, text }) => [id, text]));
-  const noteOn = (row: WordOfRow): string => texts.get(wordNoteId(row) ?? '') ?? '';
+  const byId = new Map(notes.map((note) => [note.id, note]));
+  const noteOn = (row: WordOfRow): Pick<SavedWord, 'note' | 'noteRow'> => {
+    const noteRow = byId.get(wordNoteId(row) ?? '') ?? null;
+    return { note: noteRow?.text ?? '', noteRow };
+  };
   for (const favorite of favorites) {
     const key = wordIdentity(favorite);
     words.set(key, {
@@ -79,7 +84,7 @@ export function buildSavedWords({
       meaning: meaningOf(favorite),
       favorite,
       items: [],
-      note: noteOn(favorite),
+      ...noteOn(favorite),
       at: savedAt(favorite),
     });
   }
@@ -93,7 +98,7 @@ export function buildSavedWords({
       meaning: meaningOf(item),
       favorite: null,
       items: [],
-      note: noteOn(item),
+      ...noteOn(item),
       at: savedAt(item),
     };
     words.set(key, { ...word, meaning: word.meaning || meaningOf(item), items: [...word.items, item], at: Math.min(word.at, savedAt(item)) });
@@ -117,8 +122,11 @@ export function notesOf(word: SavedWord, listId: string | null): string[] {
   return [...new Set(texts.filter((note) => note !== ''))];
 }
 
-/** Where a note is written: into the row of a list, or as a note on the word itself. */
-export type NotePlace = { text: string } & ({ item: Stored<ListItemRow> } | { item: null; noteId: string });
+/**
+ * Where a note is written: into the row of a list, or as a note on the word itself. With what stood there when
+ * the reader opened the field, because a sync or another tab can change it before they save.
+ */
+export type NotePlace = { text: string } & ({ item: Stored<ListItemRow> } | { item: null; noteId: string; noteRow: Stored<NoteRow> | null });
 
 /**
  * The one place an edit writes to: the note that reads first, so no other note is overwritten. A word on no list
@@ -132,7 +140,7 @@ export function notePlace(word: SavedWord, listId: string | null): NotePlace | n
   if (written !== undefined) return { item: written, text: written.note };
   const [first] = rows;
   if (first !== undefined && word.note === '') return { item: first, text: '' };
-  return noteId === null ? null : { item: null, noteId, text: word.note };
+  return noteId === null ? null : { item: null, noteId, noteRow: word.noteRow, text: word.note };
 }
 
 export function matchesQuery(word: SavedWord, query: string): boolean {

@@ -17,6 +17,9 @@ import { STORE_NAME } from './ports';
 
 const ACCOUNT_PREFIX = `${STORE_NAME}-account-`;
 
+/** Rows of the old build that can be anybody's (migrate-legacy.ts). It never gets an owner. */
+export const LEFT_OVER_DATABASE = `${STORE_NAME}-left-over`;
+
 const registerSchema = z.object({
   open: z.string().refine((name) => isStoreDatabase(name)),
   /** The user id by the name of the database. null: nobody's. Its name stays, because old browsers cannot list databases. */
@@ -25,7 +28,12 @@ const registerSchema = z.object({
 export type DatabaseRegister = z.infer<typeof registerSchema>;
 
 export function isStoreDatabase(name: string): boolean {
-  return name === STORE_NAME || name.startsWith(ACCOUNT_PREFIX);
+  return name === STORE_NAME || name === LEFT_OVER_DATABASE || isAccountDatabase(name);
+}
+
+/** Made for an account that found another one here. */
+export function isAccountDatabase(name: string): boolean {
+  return name.startsWith(ACCOUNT_PREFIX);
 }
 
 export function accountDatabase(userId: number): string {

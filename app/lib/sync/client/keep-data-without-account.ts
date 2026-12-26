@@ -7,11 +7,11 @@
  * account is emptied. Other accounts on this device keep theirs.
  */
 import { clearSignedInHint, readDeviceAccount } from '#app/lib/auth/signed-in-hint';
-import { STORAGE_KEYS } from '#app/lib/shell/contract';
+import { reportError } from '#app/lib/report-error';
 import { emptyDatabaseOf, findDatabaseOf, letGoOf } from '#app/lib/store/account-databases';
 import { appDevice, OPEN_DATABASE } from '#app/lib/store/app-device';
-import { noteOwner, readDatabases, writeDatabases } from '#app/lib/store/databases';
-import { deleteOldDatabases } from '#app/lib/store/migrate-legacy';
+import { LEFT_OVER_DATABASE, noteOwner, readDatabases, writeDatabases } from '#app/lib/store/databases';
+import { eraseCopiedRows } from '#app/lib/store/migrate-legacy';
 import { STORE_NAME, type Device } from '#app/lib/store/ports';
 import { clearSyncSession } from '#app/lib/sync/sync-session';
 import { withSyncLock } from './lock';
@@ -52,15 +52,20 @@ async function isOf({ userId, device }: Required<Pick<GoneAccount, 'userId' | 'd
 }
 
 /**
- * Empties a database. The words of the old build belong to the first one, so they go with it, and the time
- * keeps an old tab from bringing them back, as after an Erase (erase-device.ts).
+ * Empties a database. Two of them hold words of the old build, so what was copied goes from the old database
+ * too. What an old tab wrote since the last copy is left over then, and the reader is asked about it.
  */
-export async function emptyForGood(name: string): Promise<void> {
-  const isFirst = name === STORE_NAME;
-  if (isFirst) localStorage.setItem(STORAGE_KEYS.erasedAt, String(Date.now()));
+export async function emptyForGood(name: string, copyOldWords = () => appDevice.oldWords.copyAgain()): Promise<void> {
+  const holdsOldWords = name === STORE_NAME || name === LEFT_OVER_DATABASE;
+  if (holdsOldWords) await eraseCopiedRows(STORE_NAME);
   await emptyDatabaseOf(name);
-  // Not awaited. An old tab can hold them for days, and the next page tries again.
-  if (isFirst) void deleteOldDatabases();
+  if (!holdsOldWords) return;
+  try {
+    await copyOldWords();
+  } catch (cause) {
+    // The words that the reader sees are gone. The next start takes the old ones out.
+    reportError(cause, { scope: 'store-old-database' });
+  }
 }
 
 /**

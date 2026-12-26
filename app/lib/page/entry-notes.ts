@@ -45,7 +45,7 @@ export async function noteOnLookup(store: Store, entryId: string): Promise<Store
 
 export interface NoteEdit {
   entryId: string;
-  /** The note that the reader changed, null for a new one. */
+  /** The note that stood in the field when the reader opened it, null for a new one. Another tab can have changed it since. */
   found: Stored<NoteRow> | null;
   text: string;
 }
@@ -54,8 +54,8 @@ export interface NoteEdit {
 export async function writeEntryNote(store: Store, { entryId, found, text }: NoteEdit): Promise<void> {
   if (text !== '') {
     const { id, headwordId, entryId: on } = found ?? entryNote(entryId, text);
-    await store.rows.notes.put({ id, headwordId, text, entryId: on ?? entryId });
+    await store.rows.notes.put({ id, headwordId, text, entryId: on ?? entryId }, { over: found });
     return;
   }
-  if (found !== null) await store.rows.notes.remove(found.id);
+  if (found !== null) await store.rows.notes.remove(found.id, { over: found });
 }

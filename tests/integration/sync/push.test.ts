@@ -8,14 +8,16 @@ import { describe, it } from 'node:test';
 
 import { and, eq, sql, sum } from 'drizzle-orm';
 
+import type { JsonValue } from '../../../app/lib/json';
 import { HISTORY_KEEP } from '../../../app/lib/store/ports';
 import { ROW_BYTES, SYNC_LIMITS, type SyncCollection, type WirePayload, type WireRow } from '../../../app/lib/sync/wire';
 import { pushRows } from '../../../app/models/sync-rows.server';
+import * as pullRoute from '../../../app/routes/api.v2.sync.pull';
 import * as pushRoute from '../../../app/routes/api.v2.sync.push';
 import { getRawDb } from '../../../drizzle/db';
 import { searchHistory, syncRows, syncUsers, type SelectSyncUser } from '../../../drizzle/schema';
 import type { TestUserSession } from '../../fixtures/user-session';
-import { pushAnswer, refusal } from './schemas';
+import { pullAnswer, pushAnswer, refusal } from './schemas';
 
 
 function push(reader: TestUserSession, rows: readonly object[]): Promise<Response> {
@@ -26,6 +28,11 @@ async function accepted(reader: TestUserSession, rows: readonly object[]) {
   const { status, body } = await read(await push(reader, rows), pushAnswer);
   assert.equal(status, 200);
   return body;
+}
+
+async function pulled(reader: TestUserSession) {
+  const answer = await send(pullRoute, { path: '/api/v2/sync/pull?since=0', method: 'GET', reader });
+  return (await read(answer, pullAnswer)).body;
 }
 
 function stored(reader: TestUserSession, collection: SyncCollection = 'lists') {
@@ -57,6 +64,15 @@ async function assertCountersMatch(reader: TestUserSession): Promise<void> {
 /** Puts the counters of an account at their limits, without a hundred thousand rows. */
 async function fill(reader: TestUserSession, counters: Partial<SelectSyncUser>): Promise<void> {
   await getRawDb().update(syncUsers).set(counters).where(eq(syncUsers.userId, reader.userId));
+}
+
+/** `s` is what the writer had seen, or anything that a broken client may send for it. */
+function listWith({ id, s }: { id: string; s: JsonValue }) {
+  return { ...listRow(id), s };
+}
+
+function upTo(count: number): number[] {
+  return Array.from({ length: count }, (_, index) => index);
 }
 
 function deletedList(id: string, l: number): WireRow {
@@ -203,6 +219,44 @@ describe('POST /api/v2/sync/push', () => {
     const body = await accepted(reader, [...cases.map(([, row]) => row), listRow('still fine')]);
     assert.deepEqual(body.rejected.map(({ reason }) => reason), cases.map(([reason]) => reason));
     assert.deepEqual((await stored(reader)).slice(499).map(({ rowId }) => rowId), ['still fine']);
+  });
+
+  it('stores what the writer had seen, and hands it out as it came, also on a deleted row', async () => {
+    const reader = await newReader();
+    const seen = { 'device-a': [3, 2], legacy: [1] };
+    const note = { c: 'notes', d: 'device-b', u: at, del: false, p: samples.notes } as const;
+    const gone = { ...note, id: 'gone', l: 5, del: true as const, p: null };
+    const sent = [{ ...note, id: 'with', l: 4, s: seen }, { ...gone, s: seen }, { ...note, id: 'first', l: 1, s: {} }, { ...note, id: 'old build', l: 1 }];
+    assert.deepEqual((await accepted(reader, sent)).rejected, []);
+    const { rows } = await pulled(reader);
+    assert.deepEqual(rows.map((row) => [row.id, row.s]), [['with', seen], ['gone', seen], ['first', {}], ['old build', undefined]]);
+    assert.equal(Object.hasOwn(rows[3] ?? {}, 's'), false, 'absent and not null, or an older client would refuse the page');
+    await assertCountersMatch(reader);
+
+    await accepted(reader, [{ ...note, id: 'with', l: 6 }]);
+    const last = (await pulled(reader)).rows.find(({ id }) => id === 'with');
+    assert.equal(last?.s, undefined, 'an edit of an older build says nothing, so nothing of before may stand there');
+  });
+
+  it('refuses a list of seen versions that is too long or not one, and stores the rest', async () => {
+    const reader = await newReader();
+    const devices = (count: number) => Object.fromEntries(upTo(count).map((index) => [`device-${index}`, [1]]));
+    const bad: [reason: string, seen: JsonValue][] = [
+      ['invalid', { a: upTo(SYNC_LIMITS.seenVersions + 1) }],
+      ['invalid', devices(SYNC_LIMITS.seenDevices + 1)],
+      ['invalid', { ['d'.repeat(SYNC_LIMITS.deviceIdChars + 1)]: [1] }],
+      ['invalid', { a: [-1] }],
+      ['invalid', { a: [1.5] }],
+      ['invalid', { a: [SYNC_LIMITS.lamportMax + 1] }],
+      ['invalid', { a: 1 }],
+      ['invalid', null],
+      ['bad-text', { 'a\u0000': [1] }],
+    ];
+    const good = [{ a: upTo(SYNC_LIMITS.seenVersions) }, devices(SYNC_LIMITS.seenDevices)];
+    const rows = [...bad.map(([, s], index) => listWith({ id: `bad ${index}`, s })), ...good.map((s, index) => listWith({ id: `good ${index}`, s }))];
+    const body = await accepted(reader, rows);
+    assert.deepEqual(body.rejected.map(({ reason }) => reason), bad.map(([reason]) => reason));
+    assert.deepEqual((await stored(reader)).map(({ rowId }) => rowId), ['good 0', 'good 1']);
   });
 
   it('refuses a row that nests too deep for Postgres, and stores the rest', async () => {

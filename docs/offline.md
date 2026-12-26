@@ -46,7 +46,10 @@ shows comes from the device. All other pages are written by the server.
   browser that blocks it gets the sentence at once (`start-rescue.ts`).
 - A part that comes after the first text and does not arrive changes nothing on the
   page. The update ribbon asks for the reload (`late-part.ts`).
-- The new store copies the old database `translate-primary` and never changes it.
+- The new store copies the old database `translate-primary` at each start, because a
+  tab of the old build can still write to it. It takes out only what the reader has
+  deleted here: rows that were copied before, and after an Erase what is older than
+  that Erase (`app/lib/store/migrate-legacy.ts`).
 - An old address goes to the screen that took over: `APP_REDIRECTS`.
 
 ## The policy
@@ -82,6 +85,23 @@ of every later request.
   `goneUserId`, and the words are left over here too.
 - What a guest writes who never had an account goes to the first account that
   signs in, without a question.
+- Rows of the old build go to an account only when nobody else can have written
+  them: it is the only account that this browser has seen, and nobody has signed out
+  since. All others wait in the database `kenning-left-over`, and each account is
+  asked once.
+- "Add them" also brings back a word that the account has deleted. Lookups that find
+  no place in a full history stay where they are, and the message says how many.
+- While words of a signed-out account are on the device, Settings says so in one
+  line, without a name or a number, and can delete them.
+
+## Two texts that did not know of each other
+
+- A note and a list item carry `seen`: the versions that their writer had on the
+  screen (`app/lib/store/seen.ts`, `s` on the wire). A text that loses its place and
+  is not among them is kept as a note of its own (`app/lib/store/kept-text.ts`).
+- A field that stays open passes the row it was opened with, as `over`.
+- A row without `seen` says nothing, so the other text is kept. Time decides only
+  which of the two stands in the place.
 
 ## Roll back
 

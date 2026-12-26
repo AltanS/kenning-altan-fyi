@@ -11,8 +11,9 @@ import { Dexie, type Table } from 'dexie';
 import type { Clock } from './clock';
 import type { KenningDb } from './db';
 import { pruneHistory } from './history-limit';
+import { holdsText, keepTexts, keptText, seenBefore } from './kept-text';
 import { parseKv } from './kv-values';
-import type { Collection, RowCollection, Rows, Store } from './ports';
+import type { Collection, RowCollection, Rows, Store, WriteOptions } from './ports';
 import {
   editBy,
   editedRow,
@@ -61,16 +62,21 @@ function collection<C extends RowCollection>(context: DexieContext, name: C): Co
       const [from, to] = isCompound ? [[value, Dexie.minKey], [value, Dexie.maxKey]] : [value, value];
       return toStoredList(await table.where(index).between(from, to, true, true).toArray());
     },
-    put: async (row) => {
+    put: async (row, { over } = {}) => {
       const edit = await nextEdit(context);
-      const saved = await db.transaction('rw', table, async () => writeRow({ table, row, edit }));
+      const saved = await db.transaction('rw', tablesOf({ db, name }), async () => writeRow({ db, name, row, edit, over }));
       return visible(saved);
     },
-    remove: async (id) => {
+    remove: async (id, { over } = {}) => {
       const edit = await nextEdit(context);
-      await db.transaction('rw', table, async () => entomb({ table, id: wellFormedText(id), edit }));
+      await db.transaction('rw', tablesOf({ db, name }), async () => entomb({ db, name, id: wellFormedText(id), edit, over }));
     },
   };
+}
+
+/** A text that loses its place goes to the notes, in the same transaction. */
+function tablesOf({ db, name }: { db: KenningDb; name: RowCollection }): Table[] {
+  return holdsText(name) ? [db.synced(name), db.synced('notes')] : [db.synced(name)];
 }
 
 /** Removing a list removes its items in the same transaction, so no half-deleted list can sync. */
@@ -81,12 +87,11 @@ function listCollection(context: DexieContext): Collection<Rows['lists']> {
     remove: async (asked) => {
       const id = wellFormedText(asked);
       const edit = await nextEdit(context);
-      const lists = db.rows('lists');
       const items = db.rows('listItems');
-      await db.transaction('rw', lists, items, async () => {
+      await db.transaction('rw', db.rows('lists'), items, async () => {
         const itemIds = await items.where('listId').equals(id).primaryKeys();
-        await entomb({ table: lists, id, edit });
-        for (const itemId of itemIds) await entomb({ table: items, id: itemId, edit });
+        await entomb({ db, name: 'lists', id, edit });
+        for (const itemId of itemIds) await entomb({ db, name: 'listItems', id: itemId, edit });
       });
     },
   };
@@ -101,7 +106,7 @@ function historyCollection(context: DexieContext): Collection<Rows['history']> {
     put: async (row) => {
       const edit = await nextEdit(context);
       const saved = await db.transaction('rw', table, async () => {
-        const written = await writeRow({ table, row, edit });
+        const written = await writeRow({ db, name: 'history', row, edit });
         await pruneHistory(table, context.clock);
         return written;
       });
@@ -110,26 +115,43 @@ function historyCollection(context: DexieContext): Collection<Rows['history']> {
   };
 }
 
-/** Call it inside a read-write transaction on `table`. */
-async function writeRow<T extends { id: string }>({
-  table,
-  row,
-  edit,
-}: {
-  table: Table<SavedRow<T>, string>;
-  row: T;
+interface WriteIn<C extends RowCollection> extends WriteOptions<Rows[C]> {
+  db: KenningDb;
+  name: C;
   edit: Edit;
-}): Promise<LiveRow<T>> {
-  const next = editedRow({ row, current: await table.get(wellFormedText(row.id)), edit });
+}
+
+/** Call it inside a read-write transaction on {@link tablesOf}. */
+async function writeRow<C extends RowCollection>({ db, name, row, edit, over }: WriteIn<C> & { row: Rows[C] }): Promise<LiveRow<Rows[C]>> {
+  const table = db.rows(name);
+  const current = await table.get(wellFormedText(row.id));
+  const next = editedRow({ row, current, edit, seen: seenBefore({ collection: name, current, over }) });
   await table.put(next);
+  await keepLoser({ db, name, winner: next, loser: current });
   return next;
 }
 
-/** Call it inside a read-write transaction on `table`. A row that is missing or already deleted stays as it is. */
-async function entomb<T>({ table, id, edit }: { table: Table<SavedRow<T>, string>; id: string; edit: Edit }): Promise<void> {
+/** Call it like {@link writeRow}. A row that is missing or already deleted stays as it is. */
+async function entomb<C extends RowCollection>({ db, name, id, edit, over }: WriteIn<C> & { id: string }): Promise<void> {
+  const table = db.rows(name);
   const current = await table.get(id);
   if (!isLive(current)) return;
-  await table.put(tombstoneOf({ ...current, id }, edit));
+  const next = tombstoneOf({ id, current, edit, seen: seenBefore({ collection: name, current, over }) });
+  await table.put(next);
+  await keepLoser({ db, name, winner: next, loser: current });
+}
+
+interface Replaced<C extends RowCollection> {
+  db: KenningDb;
+  name: C;
+  winner: SavedRow<Rows[C]>;
+  loser: SavedRow<Rows[C]> | undefined;
+}
+
+async function keepLoser<C extends RowCollection>({ db, name, winner, loser }: Replaced<C>): Promise<void> {
+  if (loser === undefined) return;
+  const kept = keptText({ collection: name, winner, loser });
+  if (kept !== null) await keepTexts(db, [kept]);
 }
 
 /** The device id never changes, so reading it before the transaction is safe and keeps `kv` out of the lock. */

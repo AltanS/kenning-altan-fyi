@@ -13,17 +13,16 @@ import type { FoldCard } from '#app/lib/tutor/types';
 import type { Clock } from './clock';
 import type { KenningDb } from './db';
 import { fillLanguages, headwordsWithoutLanguage } from './item-languages';
-import { holdsText } from './kept-text';
 import { parseKv } from './kv-values';
 import type { OldTables } from './legacy-file';
 import { readOldRows } from './legacy-rows';
 import { mergeRows, mergeServerEvents } from './merge-rows';
-import { addOldRows, tablesOf } from './migrate-legacy';
+import { addOldRows, tablesOf } from './old-rows';
 import { readOwner } from './owner';
 import type { KvValues, RowCollection } from './ports';
 import { isReadableRow } from './row-schemas';
 import { dateEvents } from './review-log';
-import { datedRow, isLive, REFUSED, ROW_COLLECTIONS, toStoredList, UNSENT, type AnyRow, type SavedRow } from './saved-row';
+import { datedRow, isLive, REFUSED, ROW_COLLECTIONS, secondsOf, toStoredList, UNSENT, type AnyRow, type SavedRow } from './saved-row';
 import { StoreError } from './store-error';
 import { eventFromWire, eventToWire, rowFromWire, rowToWire, wireKey } from './wire-rows';
 
@@ -106,7 +105,7 @@ export function dexieReplica({ db, clock, fold, userId }: ReplicaDeps): Replica 
       db.transaction('rw', [...synced, db.kv], async () => {
         await assertOwner();
         const reasons = new Map(rejected.map((row) => [wireKey(row), row.reason]));
-        for (const row of sent) await settleRow({ db, row, reason: reasons.get(wireKey(row)) });
+        for (const row of sent) await settleRow({ db, clock, row, reason: reasons.get(wireKey(row)) });
       }),
     advance: ({ epoch, before, after }) =>
       db.transaction('rw', db.kv, async () => {
@@ -224,7 +223,14 @@ export function bytesOf(row: WireRow): number {
   return new TextEncoder().encode(JSON.stringify(row)).length;
 }
 
-async function settleRow({ db, row, reason }: { db: KenningDb; row: WireRow; reason: string | undefined }): Promise<void> {
+interface SettleRow {
+  db: KenningDb;
+  clock: Clock;
+  row: WireRow;
+  reason: string | undefined;
+}
+
+async function settleRow({ db, clock, row, reason }: SettleRow): Promise<void> {
   // `undefined` takes a field away, and with it the row out of the index of what the server does not have.
   if (row.c === 'reviews') {
     await db.reviews.update(row.id, reason === undefined ? { dirty: undefined } : { dirty: REFUSED, refused: reason });
@@ -238,8 +244,8 @@ async function settleRow({ db, row, reason }: { db: KenningDb; row: WireRow; rea
     delete saved.dirty;
     // Its stamp is known elsewhere now, so it can no longer change.
     delete saved.undated;
-    // Only a text is ever compared with what its writer had seen.
-    if (!holdsText(collection) || !isLive(saved)) delete saved.writtenOver;
+    // Taken in while the clock was not confirmed. From here on a deletion on another device is a later one.
+    if (saved.takenIn !== undefined) saved.takenIn = Math.min(saved.takenIn, secondsOf(clock.now()));
     if (reason === undefined || !isLive(saved)) return;
     saved.dirty = REFUSED;
     saved.refused = reason;

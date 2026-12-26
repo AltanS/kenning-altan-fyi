@@ -14,10 +14,11 @@ import type { Clock } from './clock';
 import { ASIDE, type QuarantinedRow, type Tally } from './db';
 import type { DeviceStore } from './dexie-store';
 import type { OldText } from './legacy-file';
-import { readOldRows } from './legacy-rows';
+import { OLD_TABLES, readOldRows } from './legacy-rows';
 import type { LocalOnly, RowCollection, Rows, Store, Stored } from './ports';
-import { readFileRows, type FileRows, type FileTables } from './restore';
-import { isLive } from './saved-row';
+import { isPossible } from './possible-time';
+import { notAhead, readFileRows, type FileRows, type FileTables } from './restore';
+import { isLive, ROW_COLLECTIONS, type LiveRow, type SavedRow } from './saved-row';
 
 /** Versions 1 to 3 are files of the old build. */
 export const BACKUP_VERSION = 4;
@@ -143,16 +144,67 @@ function textOf(value: JsonValue, index: number): OldText {
 /** Reads the rows of a file, of this build or of the old one. */
 export async function rowsOfBackup({ backup, clock, deviceId }: { backup: ParsedBackup; clock: Clock; deviceId: string }): Promise<FileRows> {
   const { schemaVersion, tables, unreadable } = backup;
-  if (schemaVersion === BACKUP_VERSION) {
-    const file = readFileRows({ tables, clock, deviceId });
-    return { ...file, unreadable: [...file.unreadable, ...unreadable] };
-  }
+  const again = onceMore(unreadable);
+  const isOfOldBuild = schemaVersion !== BACKUP_VERSION;
+  const file = readFileRows({ tables: isOfOldBuild ? again.file : joined(tables, again.file), clock, deviceId });
+  const old = await readOldRows({ tables: isOfOldBuild ? joined(tables, again.old) : again.old, source: ASIDE.oldFile, deviceId });
+
+  let tooLate = 0;
   // The old build also exported what was deleted. Nothing brings that back.
-  const old = await readOldRows({ tables, source: ASIDE.oldFile, deviceId });
-  return {
-    rows: new Map([...old.rows].map(([collection, rows]) => [collection, rows.filter((row) => isLive(row))] as const)),
-    reviews: [],
-    tallies: old.tallies.filter((tally) => isLive(tally)),
-    unreadable: [...old.unreadable, ...unreadable],
-  };
+  const usable = <T>(saved: readonly SavedRow<T>[]): LiveRow<T>[] =>
+    saved.flatMap((row) => {
+      if (!isLive(row)) return [];
+      if (isPossible({ row, clock })) return [notAhead({ row, clock })];
+      tooLate += 1;
+      return [];
+    });
+  const rows = new Map(
+    [...file.rows].map(([collection, own]) => [collection, [...own, ...usable(old.rows.get(collection) ?? [])]] as const),
+  );
+  const tallies = [...file.tallies, ...usable(old.tallies)];
+  return { rows, reviews: file.reviews, tallies, unreadable: file.unreadable + old.unreadable.length + tooLate + again.unknown };
+}
+
+const FILE_TABLES: ReadonlySet<string> = new Set([...ROW_COLLECTIONS, 'reviews', 'tallies']);
+/** A row as the server sent it. What was deleted there has no `p`. */
+const sentSchema = z.object({ id: z.string(), l: z.number(), d: z.string(), u: z.number(), p: z.record(z.string(), jsonValueSchema) });
+
+interface OnceMore {
+  file: FileTables;
+  old: FileTables;
+  /** Of a table that this build does not know. */
+  unknown: number;
+}
+
+/**
+ * What the device that made the file could not read. This build may be a newer one, so it tries once, now. Such
+ * a row says where it came from, and nobody believes that: it comes in like every other row of the file.
+ */
+function onceMore(unreadable: readonly QuarantinedRow[]): OnceMore {
+  const file = new Map<string, OldText[]>();
+  const old = new Map<string, OldText[]>();
+  let unknown = 0;
+  for (const { source, id, text } of unreadable) {
+    const [place = '', table = ''] = source.split(':');
+    const isAsSent = place === ASIDE.server || place === ASIDE.leftOver;
+    const isOurs = isAsSent || place === ASIDE.file;
+    if (!(isOurs ? FILE_TABLES.has(table) : OLD_TABLES.includes(table))) {
+      unknown += 1;
+      continue;
+    }
+    const tables = isOurs ? file : old;
+    tables.set(table, [...(tables.get(table) ?? []), { id, text: isAsSent ? asFileRow({ table, text }) : text }]);
+  }
+  return { file, old, unknown };
+}
+
+function asFileRow({ table, text }: { table: string; text: string }): string {
+  const sent = sentSchema.safeParse(parsedJson(text)).data;
+  if (sent === undefined) return text;
+  const { id, l: lamport, d: deviceId, u: updatedAt, p } = sent;
+  return JSON.stringify(table === 'reviews' ? { ...p, id } : { ...p, id, lamport, deviceId, updatedAt });
+}
+
+function joined(tables: FileTables, more: FileTables): FileTables {
+  return new Map([...new Set([...tables.keys(), ...more.keys()])].map((name) => [name, [...(tables.get(name) ?? []), ...(more.get(name) ?? [])]]));
 }

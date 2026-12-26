@@ -6,11 +6,11 @@ import type { FoldCard, ReviewEvent } from '#app/lib/tutor/types';
 import type { Clock } from './clock';
 import type { KenningDb } from './db';
 import { pruneHistory } from './history-limit';
-import { holdsText, keepTexts, keptText } from './kept-text';
+import { keepTexts, keptText, textOf, type KeptNote } from './kept-text';
 import type { RowCollection } from './ports';
 import { refoldCard } from './review-log';
 import { isSameValue } from './same-value';
-import { mergedRow, toEvent, UNSENT, type AnyRow, type RowSource, type SavedRow } from './saved-row';
+import { mergedRow, takenOver, toEvent, UNSENT, type AnyRow, type Merge, type RowSource, type SavedRow } from './saved-row';
 
 export interface MergeRows {
   db: KenningDb;
@@ -28,25 +28,32 @@ export async function mergeRows({ db, clock, collection, rows, from }: MergeRows
   const byId = new Map(saved.flatMap((row) => (row === undefined ? [] : [[row.id, row] as const])));
 
   const changed = new Map<string, SavedRow<AnyRow>>();
-  const kept: NonNullable<ReturnType<typeof keptText>>[] = [];
+  const kept: KeptNote[] = [];
   for (const incoming of rows) {
     const current = byId.get(incoming.id);
-    const next = mergedRow({ incoming, current, from });
-    if (current !== undefined) {
-      const isTaken = next !== null && next.lamport === incoming.lamport && next.deviceId === incoming.deviceId;
-      const text = keptText(isTaken ? { collection, winner: incoming, loser: current } : { collection, winner: current, loser: incoming });
-      if (text !== null) kept.push(text);
-    }
+    const meeting = { incoming, current, from };
+    const next = isOtherText({ ...meeting, collection }) ? takenOver(meeting) : mergedRow(meeting);
+    const winner = next ?? current ?? incoming;
+    kept.push(...[current, incoming].flatMap((loser) => (loser === undefined ? [] : (keptText({ collection, winner, loser }) ?? []))));
     if (next === null) continue;
-    // Only a text is ever compared with what its writer had seen.
-    if (!holdsText(collection)) delete next.writtenOver;
     byId.set(next.id, next);
     changed.set(next.id, next);
   }
   await table.bulkPut([...changed.values()]);
   await keepTexts(db, kept);
-  // In this transaction, so that an entry beyond the limit never shows and is not asked for again.
-  if (collection === 'history') await pruneHistory(db.rows('history'), clock);
+  // In this transaction, so that an entry beyond the limit never shows and is not asked for again. What the
+  // reader takes in asks for its place before it gets here (history-limit.ts).
+  if (collection === 'history' && from !== 'left-over') await pruneHistory(db.rows('history'), clock);
+}
+
+/**
+ * One stamp names one version. When the server holds another text under the same one, this device is wrong,
+ * and its own text is kept beside it.
+ */
+function isOtherText({ incoming, current, from, collection }: Merge & { collection: RowCollection }): boolean {
+  if (from !== 'server' || current === undefined) return false;
+  if (current.lamport !== incoming.lamport || current.deviceId !== incoming.deviceId) return false;
+  return textOf({ collection, row: incoming }) !== textOf({ collection, row: current });
 }
 
 export interface MergeEvents {

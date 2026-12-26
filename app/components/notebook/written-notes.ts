@@ -74,14 +74,17 @@ function wordOf({ headwordId }: NoteRow, words: readonly SavedWord[]): string | 
   return named?.lemma ?? null;
 }
 
-/** A note is a row of its own, except on a list: there the text in the row of the word is emptied. */
+/**
+ * A note is a row of its own, except on a list: there the text in the row of the word is emptied. A row that
+ * holds another text by now stays. The reader deleted the one that they saw.
+ */
 export async function deleteNote({ store, note }: { store: Store; note: WrittenNote }): Promise<Undo> {
-  const rows = (await Promise.all(note.rows.notes.map((id) => store.rows.notes.get(id)))).filter((row) => row !== null);
-  const items = (await Promise.all(note.rows.listItems.map((id) => store.rows.listItems.get(id)))).filter((item) => item !== null);
-  for (const row of rows) await store.rows.notes.remove(row.id);
-  for (const item of items) await store.rows.listItems.put({ ...stripStamp(item), addedAt: savedAt(item), note: '' });
+  const rows = (await Promise.all(note.rows.notes.map((id) => store.rows.notes.get(id)))).flatMap((row) => (row?.text === note.text ? [row] : []));
+  const items = (await Promise.all(note.rows.listItems.map((id) => store.rows.listItems.get(id)))).flatMap((item) => (item?.note === note.text ? [item] : []));
+  for (const row of rows) await store.rows.notes.remove(row.id, { over: row });
+  for (const item of items) await store.rows.listItems.put({ ...stripStamp(item), addedAt: savedAt(item), note: '' }, { over: item });
   return async () => {
-    for (const row of rows) await store.rows.notes.put(stripStamp(row));
-    for (const item of items) await store.rows.listItems.put({ ...stripStamp(item), addedAt: savedAt(item) });
+    for (const row of rows) await store.rows.notes.put(stripStamp(row), { over: row });
+    for (const item of items) await store.rows.listItems.put({ ...stripStamp(item), addedAt: savedAt(item) }, { over: item });
   };
 }

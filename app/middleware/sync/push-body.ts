@@ -174,12 +174,22 @@ type SentRow = PushEnvelope['rows'][number];
 /** A JSON object: not null, not a list, not a bare value. */
 const jsonObject = z.custom<JsonObject>((value) => value instanceof Object && !Array.isArray(value));
 
+const deviceId = z.string().min(1).max(SYNC_LIMITS.deviceIdChars);
+const lamport = z.int().min(0).max(SYNC_LIMITS.lamportMax);
+
+/** It is stored beside the payload, whose limit does not cover it, so it has limits of its own. */
+const seenVersions = z.record(deviceId, z.array(lamport)).refine((seen) => {
+  const devices = Object.values(seen);
+  return devices.length <= SYNC_LIMITS.seenDevices && devices.flat().length <= SYNC_LIMITS.seenVersions;
+});
+
 const head = {
   c: z.enum(SYNC_COLLECTIONS),
   id: z.string().min(1).max(SYNC_LIMITS.idChars),
-  l: z.int().min(0).max(SYNC_LIMITS.lamportMax),
-  d: z.string().min(1).max(SYNC_LIMITS.deviceIdChars),
+  l: lamport,
+  d: deviceId,
   u: z.int().min(0),
+  s: seenVersions.optional(),
 };
 
 const wireRowSchema = z.discriminatedUnion('del', [
@@ -220,7 +230,7 @@ function checkRow(sent: SentRow): CheckedRow {
   if (!parsed.success) return { reason: 'invalid' };
 
   const row = parsed.data;
-  if (UNSTORABLE_TEXT.test(JSON.stringify([row.id, row.d]))) return { reason: 'bad-text' };
+  if (UNSTORABLE_TEXT.test(JSON.stringify([row.id, row.d, row.s]))) return { reason: 'bad-text' };
   // The review log is append-only: a mark undoes an answer, nothing deletes one.
   if (row.del) return row.c === 'reviews' ? { reason: 'insert-only' } : { reason: null, row };
 

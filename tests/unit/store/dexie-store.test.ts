@@ -51,14 +51,14 @@ async function markSent(db: KenningDb): Promise<void> {
 describeStoreContract('the store on IndexedDB', (deps) => createStore({ ...deps, name: newName() }));
 
 describe('what lies in the database', () => {
-  it('a tombstone keeps the stamp and no content', async () => {
+  it('a tombstone keeps the stamp and what its writer had seen, and no content', async () => {
     const name = newName();
     const store = tab({ name });
     await store.rows.notes.put({ id: 'n', headwordId: 'h', text: 'my secret' });
     await store.rows.notes.remove('n');
     const deviceId = await store.kv.get('deviceId');
     const saved = await new KenningDb({ name }).rows('notes').toArray();
-    assert.deepEqual(saved, [{ id: 'n', lamport: 2, deviceId, updatedAt: NOW, deleted: true, dirty: 1, undated: 1, writtenOver: null }]);
+    assert.deepEqual(saved, [{ id: 'n', lamport: 2, deviceId, updatedAt: NOW, deleted: true, dirty: 1, undated: 1, seen: { [String(deviceId)]: [1] } }]);
   });
 
   it('detach marks rows and events unsent again and forgets the refusal', async () => {

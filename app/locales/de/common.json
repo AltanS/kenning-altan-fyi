@@ -685,6 +685,15 @@
     "remove_other": "Löschen",
     "removeTitle": "Alles löschen, was zu keinem Konto gehört?",
     "removeBody": "Wörter, Notizen und Übungsstand ohne Konto werden aus diesem Browser entfernt. Auf unserem Server gibt es keine Kopie. Du kannst das nicht rückgängig machen.",
-    "failed": "Das hat nicht geklappt. Es ist noch alles da."
+    "failed": "Das hat nicht geklappt. Es ist noch alles da.",
+    "noPlace_one": "{{count}} nachgeschlagener Eintrag hatte in diesem Konto keinen Platz mehr. Er ist noch auf diesem Gerät.",
+    "noPlace_other": "{{count}} nachgeschlagene Einträge hatten in diesem Konto keinen Platz mehr. Sie sind noch auf diesem Gerät."
+  },
+  "closedWords": {
+    "here": "In diesem Browser liegen noch Wörter von einem Konto, das abgemeldet ist. Melde dich damit an, um sie zu sehen.",
+    "remove": "Aus diesem Browser löschen",
+    "removeTitle": "Wörter abgemeldeter Konten löschen?",
+    "removeBody": "Die Wörter aller Konten, die hier abgemeldet sind, werden aus diesem Browser entfernt. Was schon in einem Konto ist, bleibt dort. Was noch nicht dort ist, geht verloren. Du kannst das nicht rückgängig machen.",
+    "failed": "Das hat nicht geklappt. Die Wörter sind vielleicht noch hier."
   }
 }

@@ -8,7 +8,7 @@ import { readDeviceAccount } from '#app/lib/auth/signed-in-hint';
 import { STORAGE_KEYS } from '#app/lib/shell/contract';
 import { foldCard } from '#app/lib/tutor/schedule/fold';
 import { deviceClock } from './clock';
-import { readDatabases, watchOpenDatabase } from './databases';
+import { LEFT_OVER_DATABASE, readDatabases, watchOpenDatabase } from './databases';
 import { createDeviceStore, type DeviceStore } from './dexie-store';
 import type { OldBuild } from './migrate-legacy';
 import { STORE_NAME } from './ports';
@@ -22,7 +22,11 @@ const oldBuild: OldBuild = {
     if (account === null) return null;
     return { userId: account.userId, pause: account.pause ?? null };
   },
-  wasErased: () => (globalThis.localStorage?.getItem(STORAGE_KEYS.erasedAt) ?? null) !== null,
+  erasedAt: () => {
+    const time = globalThis.localStorage?.getItem(STORAGE_KEYS.erasedAt) ?? null;
+    return time === null ? null : Number(time);
+  },
+  first: STORE_NAME,
 };
 
 /**
@@ -33,7 +37,7 @@ async function databasesOfThisApp(): Promise<readonly string[]> {
   // Missing in old browsers. Then only the databases go that the register and device.ts name.
   const databases = (await globalThis.indexedDB?.databases?.()) ?? [];
   const { open, owners } = readDatabases();
-  return [STORE_NAME, open, ...Object.keys(owners), ...databases.flatMap(({ name }) => (name?.startsWith(STORE_NAME) ? [name] : []))];
+  return [STORE_NAME, LEFT_OVER_DATABASE, open, ...Object.keys(owners), ...databases.flatMap(({ name }) => (name?.startsWith(STORE_NAME) ? [name] : []))];
 }
 
 /** This page shows rows that it can no longer read or change. */
@@ -55,8 +59,8 @@ export const appDevice: DeviceStore = createDeviceStore({
   clock: deviceClock,
   name: OPEN_DATABASE,
   alsoErase: databasesOfThisApp,
-  // The words of the old build belong to the first account of this browser, and to no other.
-  oldBuild: OPEN_DATABASE === STORE_NAME ? oldBuild : undefined,
+  // On every page, whoever is signed in. Whose the words are is decided in migrate-legacy.ts.
+  oldBuild,
   onClosed: () => onClosed(),
 });
 

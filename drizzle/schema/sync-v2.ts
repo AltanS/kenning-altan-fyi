@@ -39,7 +39,7 @@ import {
 } from 'drizzle-orm/pg-core';
 
 import type { JsonObject } from '#app/lib/json';
-import type { SyncCollection } from '#app/lib/sync/wire';
+import type { SeenVersions, SyncCollection } from '#app/lib/sync/wire';
 
 import { users } from './users';
 
@@ -81,6 +81,8 @@ export const syncRows = pgTable(
     deleted: boolean('deleted').notNull(),
     payload: jsonb('payload').$type<JsonObject>(),
     payloadBytes: integer('payload_bytes').notNull(),
+    /** `s` of the wire format, also on a deleted row. NULL: the device that wrote the row did not say. */
+    seen: jsonb('seen').$type<SeenVersions>(),
     receivedAt: timestamp('received_at', { withTimezone: true }).defaultNow().notNull(),
   },
   (table) => [

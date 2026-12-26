@@ -45,7 +45,7 @@ function backupOf(source: DeviceStore): Promise<BackupFile> {
 }
 
 const NONE = { words: 0, lists: 0, notes: 0, answers: 0 };
-const NOTHING: ImportResult = { added: NONE, here: NONE, newerHere: 0, tooOld: 0, unreadable: 0 };
+const NOTHING: ImportResult = { added: NONE, here: NONE, newerHere: 0, noPlace: 0, unreadable: 0 };
 
 async function restore({ text, target }: { text: string; target: DeviceStore }): Promise<ImportResult> {
   return target.importBackup(parseBackup(text));
@@ -168,7 +168,7 @@ describe('an import', () => {
     assert.equal((await device.store.cards.get('c:house:de:r'))?.reps, 2);
   });
 
-  it('leaves out rows that nobody can read, counts them, and keeps them for the next export', async () => {
+  it('leaves out rows that nobody can read, counts them, and keeps nothing of them for later', async () => {
     const other = newDevice();
     await fill(other);
     const file = await editableFile(other);
@@ -179,7 +179,7 @@ describe('an import', () => {
     assert.equal(result.unreadable, 3);
     assert.equal((await device.store.rows.lists.list()).length, 1);
     assert.equal((await device.store.rows.notes.list()).length, 1);
-    assert.equal((await backupOf(device)).data.unreadable?.length, 3);
+    assert.deepEqual((await backupOf(device)).data.unreadable, []);
   });
 
   it('writes nothing at all when it breaks in the middle', async () => {
@@ -212,7 +212,7 @@ describe('an import', () => {
     const file = await editableFile(device);
     file.data.history.push(entry('new', NOW), entry('old', NOW - (HISTORY_MAX_AGE_DAYS + 1) * DAY_MS));
     const text = JSON.stringify(file);
-    assert.deepEqual(await restore({ text, target: device }), { ...NOTHING, added: { ...NONE, words: 1 }, tooOld: 1 });
+    assert.deepEqual(await restore({ text, target: device }), { ...NOTHING, added: { ...NONE, words: 1 }, noPlace: 1 });
     assert.deepEqual((await device.store.rows.history.list()).map((row) => row.id), ['new']);
   });
 

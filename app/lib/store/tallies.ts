@@ -19,7 +19,8 @@ export function dexieTallies({ db, clock }: { db: KenningDb; clock: Clock }): Ta
     const record = await db.kv.get('deviceId');
     const deviceId = parseKv('deviceId', record?.value);
     if (deviceId === undefined) throw new Error('The store has no device id.');
-    const row = editedRow({ row: tally, current: await db.tallies().get(tally.id), edit: editBy({ deviceId, clock }) });
+    const current = await db.tallies().get(tally.id);
+    const row = editedRow({ row: tally, current, edit: editBy({ deviceId, clock }), seen: undefined });
     // Nothing sends a tally, so none is ever unsent.
     delete row.dirty;
     await db.tallies().put(row);

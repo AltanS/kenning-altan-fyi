@@ -13,6 +13,7 @@ import { createInstance } from 'i18next';
 import { NoteForm } from '#app/components/notebook/note-form';
 import { LeftOverNotice, LeftOverNoticeView } from '#app/components/left-over-notice';
 import { OldWordsNotice, OldWordsNoticeView } from '#app/components/old-words-notice';
+import { ClosedWordsRow, ClosedWordsView } from '#app/components/settings/closed-words';
 import { failureOf, ImportFailed, ImportOutcome } from '#app/components/settings/data-files';
 import { LeftOverRow } from '#app/components/settings/left-over-words';
 import { DeviceCounts } from '#app/components/settings/data-section';
@@ -43,7 +44,7 @@ function sentences(element: ReactElement, lng: 'en' | 'de' = 'en'): string[] {
 
 describe('after an import', () => {
   const none = { words: 0, lists: 0, notes: 0, answers: 0 };
-  const nothing = { added: none, here: none, newerHere: 0, tooOld: 0, unreadable: 0 };
+  const nothing = { added: none, here: none, newerHere: 0, noPlace: 0, unreadable: 0 };
   const said = (result: Partial<typeof nothing>, lng?: 'en' | 'de') => sentences(createElement(ImportOutcome, { result: { ...nothing, ...result } }), lng);
 
   it('says what came in and what was here already, each number with the right word, and nothing about zeros', () => {
@@ -53,10 +54,10 @@ describe('after an import', () => {
   });
 
   it('says what did not come in, and why', () => {
-    assert.deepEqual(said({ added: { ...none, words: 1 }, newerHere: 12, tooOld: 1, unreadable: 2 }), [
+    assert.deepEqual(said({ added: { ...none, words: 1 }, newerHere: 12, noPlace: 1, unreadable: 2 }), [
       'Added: 1 word.',
       '12 entries were newer here and stayed as they are.',
-      '1 old lookup was left out. Kenning keeps only the newest ones.',
+      '1 lookup did not fit and was left out. Your own lookups are all still here.',
       '2 entries could not be read and were left out.',
     ]);
   });
@@ -156,7 +157,7 @@ describe('words that are in no account', () => {
     assert.equal(markup(createElement(LeftOverNotice)), '');
   });
 
-  const words = { add: async () => undefined, remove: async () => undefined, show: nothing };
+  const words = { add: async () => ({ noPlace: 0 }), remove: async () => undefined, show: nothing };
   const closed = { name: 'kenning', words: 2, isEmpty: false, leftBy: [9], isOpen: false };
   const row = (props: { userId: number | null; isOpen?: boolean }) =>
     sentences(createElement(LeftOverRow, { found: [{ ...closed, isOpen: props.isOpen ?? false }], words, userId: props.userId }));
@@ -166,6 +167,26 @@ describe('words that are in no account', () => {
     assert.deepEqual(row({ userId: 9 }), [here, 'Add them to this account', 'Delete them']);
     assert.deepEqual(row({ userId: null }), [here, 'Show them', 'Delete them']);
     assert.deepEqual(row({ userId: null, isOpen: true }), [here, 'Delete them'], 'the page shows them already');
+  });
+});
+
+describe('words of an account that is signed out', () => {
+  const view = createElement(ClosedWordsView, { hasFailed: false, isBusy: false, onRemove: nothing });
+
+  it('are one line and one button, with no name, no number and nothing of what they are', () => {
+    assert.deepEqual(sentences(view), [
+      'This browser still keeps words of an account that is signed out. Sign in with it to see them.',
+      'Delete them from this browser',
+    ]);
+    assert.deepEqual(sentences(view, 'de'), [
+      'In diesem Browser liegen noch Wörter von einem Konto, das abgemeldet ist. Melde dich damit an, um sie zu sehen.',
+      'Aus diesem Browser löschen',
+    ]);
+  });
+
+  it('are not mentioned before somebody has looked', () => {
+    const words = { areHere: async () => true, remove: async () => undefined };
+    assert.equal(markup(createElement(ClosedWordsRow, { words })), '');
   });
 });
 

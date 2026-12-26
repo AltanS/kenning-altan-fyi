@@ -18,6 +18,8 @@ export interface Tally {
 /** Where a row came from that this build cannot read. The full `source` is one of these, a colon and the table. */
 export const ASIDE = {
   server: 'server',
+  /** Of the server of an account that is gone. Taken in with the other words that are left over. */
+  leftOver: 'left-over',
   oldDatabase: 'legacy',
   oldDocument: 'old-document',
   file: 'backup',

@@ -1,5 +1,5 @@
 /**
- * The page opens the database that the register names, and the words of the old build go only into the first one.
+ * The page opens the database that the register names, and the words of the old build do not get into it.
  *
  * The register is read once per page, before the store exists. So it is written here before the import.
  */
@@ -24,6 +24,7 @@ page.install();
 let loads = 0;
 Object.defineProperty(globalThis, 'location', { configurable: true, value: { reload: () => void (loads += 1) } });
 const { appDevice, OPEN_DATABASE } = await import('#app/lib/store/app-device');
+const { findLeftOver } = await import('#app/lib/store/account-databases');
 
 /** What the browser says in this tab when another one has written to localStorage. */
 function changedElsewhere(key: string | null): void {
@@ -35,7 +36,9 @@ describe('the store of the page', () => {
     assert.equal(OPEN_DATABASE, 'kenning-account-9');
     assert.deepEqual(await appDevice.store.rows.lists.list(), []);
     const names = new Set((await indexedDB.databases()).map(({ name }) => name));
-    assert.deepEqual([names.has('kenning-account-9'), names.has('kenning')], [true, false]);
+    assert.deepEqual([names.has('kenning-account-9'), names.has('kenning-left-over')], [true, true]);
+    const [found] = await findLeftOver(OPEN_DATABASE);
+    assert.deepEqual([found?.name, found?.isEmpty, found?.leftBy], ['kenning-left-over', false, []], 'Ben is asked about the list of Anna');
   });
 
   it('loads the page again when somebody else signs in in another tab, and for nothing else', () => {

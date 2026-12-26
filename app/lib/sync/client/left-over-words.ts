@@ -4,7 +4,7 @@
  * Every step looks again which databases are left over. Another tab may have settled it since the screen
  * showed the number.
  */
-import { emptyDatabaseOf, findLeftOver, leaveDatabase, type LeftOver } from '#app/lib/store/account-databases';
+import { findLeftOver, leaveDatabase, type LeftOver } from '#app/lib/store/account-databases';
 import { appDevice, OPEN_DATABASE } from '#app/lib/store/app-device';
 import type { DeviceStore } from '#app/lib/store/dexie-store';
 import { emptyForGood, openLeftOver } from './keep-data-without-account';
@@ -17,8 +17,11 @@ export interface Answer {
 
 export interface LeftOverWords {
   find(): Promise<LeftOver[]>;
-  /** Moves the words into the account whose words this page shows. */
-  add(answer: Answer): Promise<void>;
+  /**
+   * Moves the words into the account whose words this page shows. `noPlace`: how many lookups found the history of
+   * the account full. They stay where they are.
+   */
+  add(answer: Answer): Promise<{ noPlace: number }>;
   /** They stay where they are, and this account is not asked again. */
   leave(answer: Answer): Promise<void>;
   remove(names: readonly string[]): Promise<void>;
@@ -51,14 +54,15 @@ export function createLeftOverWords({ device, open, loadAgain }: LeftOverWordsDe
 
   return {
     find: () => findLeftOver(open),
-    add: ({ names, userId }) =>
-      settle(names, async (name) => {
-        await device.takeIn({ name, userId });
-        // When this fails they are in both, and adding them again changes nothing.
-        await emptyDatabaseOf(name);
-      }),
+    add: async ({ names, userId }) => {
+      let noPlace = 0;
+      await settle(names, async (name) => {
+        noPlace += (await device.takeIn({ name, userId })).noPlace;
+      });
+      return { noPlace };
+    },
     leave: ({ names, userId }) => settle(names, (name) => leaveDatabase({ name, userId })),
-    remove: (names) => settle(names, emptyForGood),
+    remove: (names) => settle(names, (name) => emptyForGood(name)),
     show: (name) => {
       if (!openLeftOver(name)) throw new Error('The browser did not keep the name of the database.');
       loadAgain();

@@ -7,7 +7,7 @@
 import { beforeEach, describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { HISTORY_KEEP, HISTORY_MAX_AGE_DAYS, type Store } from '#app/lib/store/ports';
+import { HISTORY_KEEP, HISTORY_MAX_AGE_DAYS, type NoteRow, type Store } from '#app/lib/store/ports';
 import { DAY_MS, NEVER, type FoldCard } from '#app/lib/tutor/types';
 import type { Clock } from '#app/lib/store/clock';
 import { until } from '../until';
@@ -23,6 +23,11 @@ export interface ContractDeps {
 
 /** Opens an empty store. Each call is another device. */
 export type OpenEmpty = (deps: ContractDeps) => Store;
+
+/** A note of the reader, the same one each time. */
+function note(text: string): NoteRow {
+  return { id: 'n', headwordId: null, text };
+}
 
 export function describeStoreContract(name: string, openEmpty: OpenEmpty): void {
   describe(name, () => {
@@ -147,6 +152,47 @@ export function describeStoreContract(name: string, openEmpty: OpenEmpty): void 
         assert.equal((await store.rows.lists.get('f:\ud83d'))?.id, 'f:\ufffd');
         await store.rows.lists.remove('f:\ud83d');
         assert.deepEqual(await store.rows.lists.list(), []);
+      });
+    });
+
+    describe('a text in a field that was open while something else wrote it', () => {
+      const texts = async () => (await store.rows.notes.list()).map((row) => row.text).toSorted();
+      const kept = async () => (await store.rows.notes.list()).filter((row) => row.keptFrom !== undefined).map((row) => row.text);
+
+      it('takes the place, and the one that was not on the screen is kept beside it', async () => {
+        const over = await store.rows.notes.put(note('On the screen'));
+        await store.rows.notes.put(note('From another tab'));
+        const saved = await store.rows.notes.put(note('Typed'), { over });
+        assert.equal((await store.rows.notes.get('n'))?.text, 'Typed');
+        assert.deepEqual([await texts(), await kept()], [['From another tab', 'Typed'], ['From another tab']]);
+        await store.rows.notes.put(note('Typed again'), { over: saved });
+        assert.deepEqual(await kept(), ['From another tab'], 'once');
+      });
+
+      it('also when the field was empty, and when the reader deletes', async () => {
+        await store.rows.notes.put(note('From another tab'));
+        await store.rows.notes.put(note('Typed into an empty field'), { over: null });
+        const over = await store.rows.notes.get('n');
+        await store.rows.notes.put(note('Written meanwhile'));
+        await store.rows.notes.remove('n', { over });
+        assert.deepEqual(await texts(), ['From another tab', 'Written meanwhile']);
+      });
+
+      it('leaves no copy when the reader had it in front of them, and none of an empty one', async () => {
+        const over = await store.rows.notes.put(note('One'));
+        await store.rows.notes.put(note('Two'), { over });
+        await store.rows.notes.put(note('Three'));
+        await store.rows.notes.remove('n');
+        const item = await store.rows.listItems.put(listItem('i'));
+        await store.rows.listItems.put(listItem('i', { note: 'First' }), { over: item });
+        assert.deepEqual(await texts(), []);
+      });
+
+      it('counts as seen when it is the same text, whoever wrote it again', async () => {
+        const over = await store.rows.listItems.put(listItem('i', { note: 'As it was' }));
+        await store.rows.listItems.put(listItem('i', { note: 'As it was', listId: 'l2' }));
+        await store.rows.listItems.put(listItem('i', { note: 'Changed' }), { over });
+        assert.deepEqual(await texts(), []);
       });
     });
 

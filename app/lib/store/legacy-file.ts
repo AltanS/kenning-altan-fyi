@@ -1,5 +1,5 @@
 /**
- * Reads the TinyBase database of the old build. It never writes to it.
+ * Reads the TinyBase database of the old build. The one thing that it ever takes out is what the reader has erased.
  *
  * Every table is read alone. One that is no table of rows is set aside as it is, and the others come over.
  */
@@ -7,6 +7,7 @@ import { z } from 'zod';
 
 import { jsonValueSchema, type JsonValue } from '#app/lib/json';
 import { ASIDE, type QuarantinedRow } from './db';
+import { shortHash } from './short-hash';
 import { withinTime } from './within-time';
 
 export const OLD_DATABASE = 'translate-primary';
@@ -109,19 +110,74 @@ function recordsOf(name: string): Promise<Map<string, unknown[]> | null> {
   });
 }
 
-/**
- * Changes when any cell changes. A count of rows or the highest lamport would miss an edit: lamport is per
- * row, so an old tab can move one row from 2 to 3 while another one stands at 9. FNV-1a over the sorted cells.
- */
-export function fingerprintOf({ tables }: Pick<OldContent, 'tables'>): string {
-  const cells = [...tables].flatMap(([table, rows]) => rows.map(({ id, text }) => `${table}\u0000${id}\u0000${text}\u0001`));
-  let hash = 0x811c9dc5;
-  let length = 0;
-  for (const cell of cells.toSorted()) {
-    for (let index = 0; index < cell.length; index += 1) {
-      hash = Math.imul(hash ^ cell.charCodeAt(index), 0x01000193) >>> 0;
-    }
-    length += cell.length;
+/** One row of the old database, or one table that is none. */
+export interface OldCell extends OldText {
+  table: string;
+  isBroken: boolean;
+  /** Changes when the row changes. A count of rows, or the highest lamport, would miss an edit. */
+  hash: string;
+}
+
+export function cellsOf({ tables, broken }: Pick<OldContent, 'tables' | 'broken'>): OldCell[] {
+  return [
+    ...[...tables].flatMap(([table, rows]) => rows.map((row) => cellOf({ ...row, table, isBroken: false }))),
+    ...broken.map(({ source, id, text }) => cellOf({ table: source.slice(source.indexOf(':') + 1), id, text, isBroken: true })),
+  ];
+}
+
+function cellOf({ table, id, text, isBroken }: Omit<OldCell, 'hash'>): OldCell {
+  return { table, id, text, isBroken, hash: shortHash(`${table}\u0000${id}\u0000${text}`) };
+}
+
+const timeSchema = z.object({ updatedAt: z.number().optional(), at: z.number().optional() });
+
+/** Epoch ms. null for a row that does not say it. */
+export function lastChange({ text }: Pick<OldCell, 'text'>): number | null {
+  try {
+    const { updatedAt, at } = timeSchema.parse(JSON.parse(text));
+    return updatedAt ?? at ?? null;
+  } catch {
+    return null;
   }
-  return `${hash.toString(16)}:${length}`;
+}
+
+export interface TakeOut {
+  isErased: (cell: OldCell) => boolean;
+  name?: string;
+}
+
+/** Takes rows out. It is one transaction, so a row that an old tab writes at the same moment stays. */
+export function takeOutOldRows({ isErased, name = OLD_DATABASE }: TakeOut): Promise<void> {
+  return withinTime({ ms: TIMEOUT_MS, work: rewriteTables({ name, isErased }), late });
+}
+
+function rewriteTables({ name, isErased }: Required<TakeOut>): Promise<void> {
+  return new Promise((resolve, reject) => {
+    const request = indexedDB.open(name);
+    request.addEventListener('error', () => reject(new Error('The old database did not open.', { cause: request.error })));
+    request.addEventListener('success', () => {
+      const database = request.result;
+      database.addEventListener('versionchange', () => database.close());
+      const transaction = database.transaction('t', 'readwrite');
+      const store = transaction.objectStore('t');
+      const records = store.getAll();
+      records.addEventListener('success', () => {
+        for (const record of records.result) {
+          const { data } = tableRecord.safeParse(record);
+          if (data === undefined) continue;
+          const all = Object.entries(data.v);
+          const kept = all.filter(([id, { entity }]) => !isErased(cellOf({ table: data.k, id, text: String(entity), isBroken: false })));
+          if (kept.length < all.length) store.put({ k: data.k, v: Object.fromEntries(kept) });
+        }
+      });
+      transaction.addEventListener('complete', () => {
+        database.close();
+        resolve();
+      });
+      transaction.addEventListener('abort', () => {
+        database.close();
+        reject(new Error('The old database could not be changed.', { cause: transaction.error }));
+      });
+    });
+  });
 }

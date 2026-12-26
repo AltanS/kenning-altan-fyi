@@ -8,7 +8,7 @@ import { replaceSignedInHint } from '#app/lib/auth/signed-in-hint';
 import { putLocalList } from '#app/lib/local-store/tinybase';
 import { STORAGE_KEYS } from '#app/lib/shell/contract';
 import { appStore } from '#app/lib/store/app-store';
-import { noteOwner, readDatabases } from '#app/lib/store/databases';
+import { LEFT_OVER_DATABASE, noteOwner, readDatabases } from '#app/lib/store/databases';
 import { createDeviceStore } from '#app/lib/store/dexie-store';
 import { StoreError } from '#app/lib/store/store-error';
 import { eraseDevice } from '#app/lib/sync/client/erase-device';
@@ -51,7 +51,8 @@ describe('Erase of the page', () => {
     }
     (await opened(indexedDB.open('of-another-app'))).close();
     await appStore.rows.lists.put(list('a'));
-    assert.equal((await appStore.rows.lists.list()).length, 2, 'the old list came over');
+    assert.equal((await appStore.rows.lists.list()).length, 1);
+    assert.ok((await databases()).includes(LEFT_OVER_DATABASE), 'the old list can be of either account');
     assert.deepEqual(await appStore.device.otherAccounts(), { count: 1, unsent: 1 }, 'and the text of Erase can name the other account');
 
     await appStore.device.erase();

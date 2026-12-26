@@ -99,6 +99,102 @@ describe('two texts for one note', () => {
   });
 });
 
+describe('a text written without a network', () => {
+  /** The phone writes on the train. The laptop then does its own work on the same note, and sends each step. */
+  async function onTheTrain(onLaptop: (() => Promise<void>)[]): Promise<void> {
+    await phone.store.rows.notes.put(note('Both know this'));
+    await settle();
+    await pass(3600);
+    await phone.store.rows.notes.put(note('An hour of work on the train'));
+    for (const step of onLaptop) {
+      await pass(3600);
+      await step();
+      await laptop.sync();
+    }
+    await settle();
+  }
+
+  async function save(text: string): Promise<void> {
+    await laptop.store.rows.notes.put(note(text));
+  }
+
+  it('is kept however often the other device has saved the same note since', async () => {
+    await onTheTrain(['One', 'Two', 'Three'].map((text) => () => save(text)));
+    await assertBoth(['An hour of work on the train', 'Three']);
+  });
+
+  it('also when the other device has deleted the note after a save', async () => {
+    await onTheTrain([() => save('One'), () => laptop.store.rows.notes.remove('n1')]);
+    await assertBoth(['An hour of work on the train']);
+  });
+
+  it('also when the edit from elsewhere came from an older build, which does not say what it had seen', async () => {
+    await onTheTrain([]);
+    server.write(ME, [{ c: 'notes', id: 'n1', l: Math.floor(phone.time.now / 1000) + 60, d: 'old-build', u: NOW, del: false, p: { headwordId: null, text: 'From an older build' } }]);
+    await settle();
+    await assertBoth(['An hour of work on the train', 'From an older build']);
+  });
+
+  it('is kept too when the clock of the device was years behind, whichever of the two wins', async () => {
+    await phone.store.rows.notes.put(note('Both know this'));
+    await settle();
+    await pass(2 * 86_400);
+    await phone.store.rows.notes.put(note('Phone, first'));
+    await phone.sync();
+    await phone.store.rows.notes.put(note('Phone, second'));
+    await phone.sync();
+    const now = laptop.time.now + 60_000;
+    laptop.time.now = Date.UTC(2020, 0, 1);
+    await laptop.store.rows.notes.put(note('With a flat battery'));
+    laptop.time.now = now;
+    phone.time.now = now;
+    server.now = () => now;
+    await settle();
+    await assertBoth(['Phone, second', 'With a flat battery']);
+  });
+});
+
+describe('a field that stands open while a sync brings another text', () => {
+  /** The phone opens the field, and then the laptop writes and the phone hears of it. */
+  async function openField() {
+    await phone.store.rows.notes.put(note('Both know this'));
+    await settle();
+    const over = await phone.store.rows.notes.get('n1');
+    await pass(60);
+    await laptop.store.rows.notes.put(note('Written on the laptop'));
+    await laptop.sync();
+    await phone.sync();
+    await pass(60);
+    return over;
+  }
+
+  it('saves its own text, and the other one is kept on both devices', async () => {
+    const over = await openField();
+    await phone.store.rows.notes.put(note('Typed on the phone'), { over });
+    await settle();
+    await assertBoth(['Typed on the phone', 'Written on the laptop']);
+  });
+
+  it('without the text of before, which stood in the field', async () => {
+    const over = await openField();
+    await phone.store.rows.notes.remove('n1', { over });
+    await settle();
+    await assertBoth(['Written on the laptop']);
+  });
+});
+
+describe('two devices that take turns', () => {
+  it('make no copy, however long the chain of edits gets', async () => {
+    for (let turn = 0; turn < 40; turn += 1) {
+      const device = turn % 2 === 0 ? phone : laptop;
+      await device.store.rows.notes.put(note(`Turn ${turn}`));
+      await pass(60);
+      for (const each of [device, phone, laptop]) await each.sync();
+    }
+    await assertBoth(['Turn 39']);
+  });
+});
+
 describe('the note of a saved word', () => {
   it('is kept the same way, with the word it was about', async () => {
     await phone.store.rows.listItems.put(listItem('i1', { note: 'As in the house of my aunt' }));

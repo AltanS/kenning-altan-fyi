@@ -9,6 +9,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Info } from 'lucide-react';
 
+import { sayNoPlace } from '#app/components/say-no-place';
 import { RIBBON_CLASSES } from '#app/components/sync-paused-ribbon';
 import { Button } from '#app/components/ui/button';
 import { countWords, useLeftOver } from '#app/hooks/use-left-over';
@@ -45,6 +46,7 @@ export function LeftOverNoticeView({ words, hasFailed, isBusy, onAdd, onLeave }:
 }
 
 export function LeftOverNotice() {
+  const { t } = useTranslation();
   const hint = useSignedInHint();
   const userId = hint?.pause === undefined ? (hint?.userId ?? null) : null;
   const found = useLeftOver(userId === null ? null : leftOverWords);
@@ -56,11 +58,11 @@ export function LeftOverNotice() {
   if (asked.length === 0) return null;
   const answer = { names: asked.map(({ name }) => name), userId };
 
-  async function run(work: Promise<void>): Promise<void> {
+  async function run(work: () => Promise<void>): Promise<void> {
     setIsBusy(true);
     setHasFailed(false);
     try {
-      await work;
+      await work();
     } catch (cause) {
       reportError(cause, { operation: 'left-over' });
       setHasFailed(true);
@@ -73,8 +75,8 @@ export function LeftOverNotice() {
       words={countWords(asked)}
       hasFailed={hasFailed}
       isBusy={isBusy}
-      onAdd={() => void run(leftOverWords.add(answer))}
-      onLeave={() => void run(leftOverWords.leave(answer))}
+      onAdd={() => void run(async () => sayNoPlace(await leftOverWords.add(answer), t))}
+      onLeave={() => void run(() => leftOverWords.leave(answer))}
     />
   );
 }
