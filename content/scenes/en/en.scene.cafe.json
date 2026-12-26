@@ -1,0 +1,158 @@
+{
+  "schema": 1,
+  "id": "en.scene.cafe",
+  "lang": "en",
+  "level": "A1",
+  "after": "en.a1.09",
+  "title": {"en": "At the café", "de": "Im Café"},
+  "setting": {"en": "You are at a café in Dublin. Order something to drink and to eat, then pay.", "de": "Du bist in einem Café in Dublin. Bestelle etwas zu trinken und zu essen und bezahle dann."},
+  "partner": {"name": "Lucy", "who": {"en": "the waitress", "de": "die Kellnerin"}, "address": "you"},
+  "goals": [
+    {"id": "drink", "say": {"en": "Order a drink.", "de": "Bestelle ein Getränk."}, "phrases": ["i would like * tea", "i'd like * tea", "i would like * juice", "i'd like * juice", "i would like * coffee", "i'd like * coffee"], "model": "I'd like a tea with milk, please.", "gloss": {"de": "Ich möchte einen Tee mit Milch, bitte.", "es": "Quisiera un té con leche, por favor.", "tr": "Sütlü bir çay istiyorum, lütfen."}},
+    {"id": "food", "say": {"en": "Order something to eat.", "de": "Bestelle etwas zu essen."}, "phrases": ["i would like * cake", "i'd like * cake", "i would like * sandwich", "i'd like * sandwich"], "model": "I'd like a piece of chocolate cake, please.", "gloss": {"de": "Ich möchte ein Stück Schokoladenkuchen, bitte.", "es": "Quisiera un trozo de tarta de chocolate, por favor.", "tr": "Bir dilim çikolatalı pasta istiyorum, lütfen."}},
+    {"id": "bill", "say": {"en": "Say that you want to pay.", "de": "Sag, dass du bezahlen möchtest."}, "phrases": ["i would like to pay", "i'd like to pay", "the bill please", "can i pay *"], "model": "I'd like to pay, please.", "gloss": {"de": "Ich möchte bezahlen, bitte.", "es": "Quisiera pagar, por favor.", "tr": "Hesabı ödemek istiyorum, lütfen."}},
+    {"id": "pay", "say": {"en": "Say how you pay.", "de": "Sag, wie du bezahlst."}, "phrases": ["by card", "with card", "card please", "cash please"], "model": "By card, please.", "gloss": {"de": "Mit Karte, bitte.", "es": "Con tarjeta, por favor.", "tr": "Kartla, lütfen."}}
+  ],
+  "turns": [
+    {
+      "id": "1",
+      "partner": "Good afternoon! What would you like to drink?",
+      "gloss": {"de": "Guten Tag! Was möchten Sie trinken?", "es": "¡Buenas tardes! ¿Qué desea beber?", "tr": "İyi günler! Ne içmek istersiniz?"},
+      "goal": "drink",
+      "task": {
+        "id": "en.scene.cafe.1", "type": "gap",
+        "sentence": "___ a tea with milk, please.",
+        "cue": "I, would like",
+        "gloss": {"de": "Ich möchte einen Tee mit Milch, bitte.", "es": "Quisiera un té con leche, por favor.", "tr": "Sütlü bir çay istiyorum, lütfen."},
+        "accepted": ["I would like", "I'd like"],
+        "wrong": [
+          {"answer": "I would to like", "tag": "en.modal.to"},
+          {"answer": "I would likes", "tag": "en.modal.s"},
+          {"answer": "would I like", "tag": "en.order.statement"}
+        ]
+      }
+    },
+    {
+      "id": "2",
+      "partner": "Of course. And would you like something to eat?",
+      "gloss": {"de": "Gern. Und möchten Sie etwas essen?", "es": "Claro. ¿Y desea algo de comer?", "tr": "Tabii. Bir şey yemek ister misiniz?"},
+      "task": {
+        "id": "en.scene.cafe.2", "type": "order",
+        "tokens": ["you", "what cakes", "have", "do"],
+        "gloss": {"de": "Welche Kuchen haben Sie?", "es": "¿Qué tartas tienen?", "tr": "Hangi pastalar var?"},
+        "accepted": ["What cakes do you have?"],
+        "wrong": [
+          {"answer": "What cakes you do have?", "tag": "en.order.question"}
+        ]
+      }
+    },
+    {
+      "id": "3",
+      "partner": "Today we have chocolate cake and apple cake. A piece is 4 euros.",
+      "gloss": {"de": "Heute haben wir Schokoladenkuchen und Apfelkuchen. Ein Stück kostet 4 Euro.", "es": "Hoy tenemos tarta de chocolate y tarta de manzana. Un trozo cuesta 4 euros.", "tr": "Bugün çikolatalı ve elmalı pastamız var. Bir dilim 4 avro."},
+      "goal": "food",
+      "task": {
+        "id": "en.scene.cafe.3", "type": "translate",
+        "gloss": {"de": "Ich möchte ein Stück Schokoladenkuchen, bitte.", "es": "Quisiera un trozo de tarta de chocolate, por favor.", "tr": "Bir dilim çikolatalı pasta istiyorum, lütfen."},
+        "accepted": ["[I'd like|I would like|I'll have|I'll take|I want] [a piece of|some|the] chocolate cake, please.", "[Can|Could] I have [a piece of|some|the] chocolate cake, please?"],
+        "wrong": [
+          {"answer": "[I'd like|I would like|I'll have] piece of chocolate cake, please.", "tag": "en.article.missing"},
+          {"answer": "[I'd like|I would like] to a piece of chocolate cake, please.", "tag": "en.modal.to"}
+        ]
+      }
+    },
+    {
+      "id": "4",
+      "partner": "Very good. Where would you like to sit?",
+      "gloss": {"de": "Sehr gern. Wo möchten Sie sitzen?", "es": "Muy bien. ¿Dónde desea sentarse?", "tr": "Tamam. Nereye oturmak istersiniz?"},
+      "task": {
+        "id": "en.scene.cafe.4", "type": "choose",
+        "sentence": "___",
+        "gloss": {"de": "Kann ich im Garten sitzen?", "es": "¿Puedo sentarme en el jardín?", "tr": "Bahçede oturabilir miyim?"},
+        "accepted": ["Can I sit in the garden?"],
+        "wrong": [
+          {"answer": "Can I to sit in the garden?", "tag": "en.modal.to"},
+          {"answer": "Do I can sit in the garden?", "tag": "en.modal.do"}
+        ]
+      }
+    },
+    {
+      "id": "5",
+      "partner": "Yes, of course! Here is your tea, and here is your cake.",
+      "gloss": {"de": "Ja, natürlich! Hier ist Ihr Tee, und hier ist Ihr Kuchen.", "es": "¡Sí, claro! Aquí tiene su té y su tarta.", "tr": "Evet, tabii! Buyurun, çayınız ve pastanız."},
+      "goal": "bill",
+      "task": {
+        "id": "en.scene.cafe.5", "type": "gap",
+        "sentence": "Thank you! I'd like ___ now, please.",
+        "cue": "pay",
+        "gloss": {"de": "Danke! Ich möchte jetzt bitte bezahlen.", "es": "¡Gracias! Quisiera pagar ahora, por favor.", "tr": "Teşekkürler! Şimdi ödemek istiyorum, lütfen."},
+        "accepted": ["to pay"],
+        "wrong": [
+          {"answer": "[pay|paying]", "tag": "en.to.missing"}
+        ]
+      }
+    },
+    {
+      "id": "6",
+      "partner": "A tea and a piece of cake, that is 7 euros. Cash or card?",
+      "gloss": {"de": "Ein Tee und ein Stück Kuchen, das macht 7 Euro. Bar oder mit Karte?", "es": "Un té y un trozo de tarta, son 7 euros. ¿En efectivo o con tarjeta?", "tr": "Bir çay ve bir dilim pasta, toplam 7 avro. Nakit mi, kart mı?"},
+      "goal": "pay",
+      "task": {
+        "id": "en.scene.cafe.6", "type": "translate",
+        "gloss": {"de": "Mit Karte, bitte.", "es": "Con tarjeta, por favor.", "tr": "Kartla, lütfen."},
+        "accepted": ["[By card|With card|Card|With my card], please.", "I'd like to pay by card, please.", "Can I pay by card, please?"],
+        "wrong": []
+      }
+    }
+  ],
+  "talk": {
+    "role": "Lucy, a waitress in a café",
+    "facts": [
+      "A tea is 3 euros.",
+      "A coffee is 3 euros 50.",
+      "An orange juice is 4 euros.",
+      "A piece of cake is 4 euros.",
+      "Today we have chocolate cake and apple cake.",
+      "A cheese sandwich is 6 euros.",
+      "You can pay in cash or by card.",
+      "The café is open until six."
+    ],
+    "lines": [
+      "Would you like something to eat?",
+      "Today we have chocolate cake and apple cake.",
+      "Would you like to sit in the garden?",
+      "Cash or card?"
+    ],
+    "total": "A tea and a piece of cake, that is 7 euros.",
+    "unknown": "Sorry, I don't know that.",
+    "matters": [
+      {
+        "id": "order",
+        "many": true,
+        "asks": [],
+        "answers": [
+          {"id": "tea", "phrases": ["* a tea with milk", "i'd like a tea *"], "note": "The other person wants a tea.", "say": "A tea, of course.", "price": "A tea is 3 euros."},
+          {"id": "cake", "phrases": ["* a piece of chocolate cake", "* some chocolate cake"], "note": "The other person wants a piece of cake.", "say": "A piece of cake, very good.", "price": "A piece of cake is 4 euros."}
+        ]
+      },
+      {
+        "id": "more",
+        "after": ["order"],
+        "asks": ["would you like something to eat", "anything else"],
+        "answers": []
+      },
+      {
+        "id": "pay",
+        "after": ["order"],
+        "asks": ["cash or card"],
+        "answers": [
+          {"id": "card", "phrases": ["by card please", "with card please", "card please"], "note": "The other person pays by card.", "say": "Of course, you can pay by card."}
+        ]
+      }
+    ],
+    "totalOf": ["tea", "cake"],
+    "opening": "Good afternoon! What would you like to drink?",
+    "close": "Thank you! Have a nice day!",
+    "maxTurns": 8
+  }
+}

@@ -108,7 +108,8 @@
     "en.order.question",
     "en.do.short-answer"
   ],
-  "vocab": ["meat", "language", "airport", "film", "lesson", "smoke", "understand", "children"],
+  "vocab": ["meat", "language", "airport", "film", "lesson", "smoke.verb", "understand", "child"],
+  "triggers": {"slots": [], "words": ["do", "does", "don't", "doesn't"]},
   "items": [
     {
       "id": "en.a1.04.01", "type": "choose",
@@ -254,7 +255,7 @@
       "sentence": "Does he smoke? No, he ___.",
       "cue": "do, not",
       "gloss": {"de": "Raucht er? Nein.", "es": "¿Él fuma? No.", "tr": "Sigara içiyor mu? Hayır."},
-      "accepted": ["doesn't"],
+      "accepted": ["doesn't", "doesn't smoke"],
       "wrong": [
         {"answer": "don't", "tag": "en.do.agree"},
         {"answer": "[not|smokes not]", "tag": "en.neg.helper"},
@@ -277,7 +278,7 @@
       "lemma": "work",
       "slot": "neg.she",
       "gloss": {"de": "arbeiten", "es": "trabajar", "tr": "çalışmak"},
-      "accepted": ["(she) doesn't work"],
+      "accepted": ["[doesn't work|she doesn't work|he doesn't work|it doesn't work]"],
       "wrong": [
         {"answer": "(she) don't work", "tag": "en.do.agree"},
         {"answer": "(she) doesn't works", "tag": "en.do.plain-verb"},
@@ -355,7 +356,6 @@
       "gloss": {"de": "Hast du Kinder?", "es": "¿Tienes hijos?", "tr": "Çocuğun var mı?"},
       "accepted": ["Do you have (any) [children|kids]?", "Have you got (any) [children|kids]?", "Have you any children?", "[Do you have|Have you got] a [child|kid]?"],
       "wrong": [
-        {"answer": "[Have you|You have] [children|kids]?", "tag": "en.do.missing"},
         {"answer": "Are you have (any) [children|kids]?", "tag": "en.do.with-be"},
         {"answer": "Does you have (any) [children|kids]?", "tag": "en.do.agree"}
       ]
@@ -375,7 +375,7 @@
     {
       "id": "en.a1.04.25", "type": "translate",
       "gloss": {"de": "Was macht dein Vater beruflich?", "es": "¿A qué se dedica tu padre?", "tr": "Baban ne iş yapıyor?"},
-      "accepted": ["What does your [father|dad] do[| for a living| for work]?", "[What is|What's] your [father's|dad's] [job|occupation|profession]?"],
+      "accepted": ["What does your [father|dad] do[| for a living| for work]?", "What work does your [father|dad] do?", "[What is|What's] your [father's|dad's] [job|occupation|profession]?"],
       "wrong": [
         {"answer": "What your [father|dad] do?", "tag": "en.do.missing"},
         {"answer": "What do your [father|dad] do?", "tag": "en.do.agree"},
@@ -392,6 +392,16 @@
         {"answer": "Does this train goes to Berlin?", "tag": "en.do.plain-verb"},
         {"answer": "Do this train go to Berlin?", "tag": "en.do.agree"},
         {"answer": "Is this train go to Berlin?", "tag": "en.do.with-be"}
+      ]
+    },
+    {
+      "id": "en.a1.04.27", "type": "translate",
+      "gloss": {"de": "Arbeitest du samstags?", "es": "¿Trabajas los sábados?", "tr": "Cumartesi günleri çalışıyor musun?"},
+      "accepted": ["Do you work on Saturdays?", "Do you work Saturdays?"],
+      "wrong": [
+        {"answer": "Work you on [Saturdays|Saturday]?", "tag": "en.do.missing"},
+        {"answer": "Are you work on [Saturdays|Saturday]?", "tag": "en.do.with-be"},
+        {"answer": "Does you work on [Saturdays|Saturday]?", "tag": "en.do.agree"}
       ]
     }
   ],

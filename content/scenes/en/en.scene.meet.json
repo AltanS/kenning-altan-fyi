@@ -1,0 +1,174 @@
+{
+  "schema": 1,
+  "id": "en.scene.meet",
+  "lang": "en",
+  "level": "A1",
+  "after": "en.a1.04",
+  "title": {"en": "Meeting someone", "de": "Jemanden kennenlernen"},
+  "setting": {"en": "You have a new flat. At the front door you meet a neighbour. Say who you are.", "de": "Du hast eine neue Wohnung. An der Haustür triffst du einen Nachbarn. Stell dich vor."},
+  "partner": {"name": "Jack", "who": {"en": "a neighbour", "de": "ein Nachbar"}, "address": "you"},
+  "goals": [
+    {"id": "name", "say": {"en": "Say your name.", "de": "Sag, wie du heißt."}, "phrases": ["my name is *", "my name's *"], "model": "My name is Deniz.", "gloss": {"de": "Ich heiße Deniz.", "es": "Me llamo Deniz.", "tr": "Benim adım Deniz."}},
+    {"id": "origin", "say": {"en": "Say where you come from.", "de": "Sag, woher du kommst."}, "phrases": ["i come from *", "i am from *"], "model": "I am from Izmir.", "gloss": {"de": "Ich komme aus Izmir.", "es": "Soy de Esmirna.", "tr": "İzmirliyim."}},
+    {"id": "job", "say": {"en": "Say what you do.", "de": "Sag, was du beruflich machst."}, "phrases": ["i am a *", "i work *"], "model": "I am a teacher.", "gloss": {"de": "Ich bin Lehrer.", "es": "Soy profesor.", "tr": "Öğretmenim."}},
+    {"id": "ask", "say": {"en": "Ask a question.", "de": "Stell eine Frage."}, "phrases": ["do you *"], "model": "Do you live alone?", "gloss": {"de": "Wohnst du allein?", "es": "¿Vives solo?", "tr": "Yalnız mı yaşıyorsun?"}},
+    {"id": "bye", "say": {"en": "Say goodbye.", "de": "Verabschiede dich."}, "phrases": ["see you", "bye", "goodbye"], "model": "See you later!", "gloss": {"de": "Bis später!", "es": "¡Hasta luego!", "tr": "Görüşürüz!"}}
+  ],
+  "turns": [
+    {
+      "id": "1",
+      "partner": "Hello! Are you new here?",
+      "gloss": {"de": "Hallo! Bist du neu hier?", "es": "¡Hola! ¿Eres nuevo aquí?", "tr": "Merhaba! Burada yeni misin?"},
+      "task": {
+        "id": "en.scene.meet.1", "type": "gap",
+        "sentence": "Yes, ___ your new neighbour.",
+        "cue": "be",
+        "gloss": {"de": "Ja, ich bin dein neuer Nachbar.", "es": "Sí, soy tu nuevo vecino.", "tr": "Evet, yeni komşunum."},
+        "accepted": ["I am"],
+        "wrong": [
+          {"answer": "am", "tag": "en.pron.missing"},
+          {"answer": "I", "tag": "en.be.missing"},
+          {"answer": "[I is|I are|I be]", "tag": "en.be.person"}
+        ]
+      }
+    },
+    {
+      "id": "2",
+      "partner": "Nice to meet you! I'm Jack. What's your name?",
+      "gloss": {"de": "Freut mich! Ich bin Jack. Wie heißt du?", "es": "¡Mucho gusto! Soy Jack. ¿Cómo te llamas?", "tr": "Memnun oldum! Ben Jack. Senin adın ne?"},
+      "goal": "name",
+      "task": {
+        "id": "en.scene.meet.2", "type": "translate",
+        "gloss": {"de": "Ich heiße Deniz. Freut mich!", "es": "Me llamo Deniz. ¡Mucho gusto!", "tr": "Benim adım Deniz. Memnun oldum!"},
+        "accepted": ["[My name is|My name's|I am] Deniz. [Nice|Pleased] to meet you[| too]!"],
+        "wrong": [
+          {"answer": "My name Deniz. Nice to meet you!", "tag": "en.be.missing"},
+          {"answer": "My name are Deniz. Nice to meet you!", "tag": "en.be.person"}
+        ]
+      }
+    },
+    {
+      "id": "3",
+      "partner": "Where are you from, Deniz?",
+      "gloss": {"de": "Woher kommst du, Deniz?", "es": "¿De dónde eres, Deniz?", "tr": "Nerelisin, Deniz?"},
+      "goal": "origin",
+      "task": {
+        "id": "en.scene.meet.3", "type": "gap",
+        "sentence": "I ___ from Izmir, in Turkey.",
+        "cue": "come",
+        "gloss": {"de": "Ich komme aus Izmir in der Türkei.", "es": "Vengo de Esmirna, en Turquía.", "tr": "Türkiye'den, İzmir'den geliyorum."},
+        "accepted": ["come"],
+        "wrong": [
+          {"answer": "comes", "tag": "en.verb.s-extra"},
+          {"answer": "am come", "tag": "en.verb.extra-be"}
+        ]
+      }
+    },
+    {
+      "id": "4",
+      "partner": "Izmir is a beautiful city! And what do you do?",
+      "gloss": {"de": "Izmir ist eine schöne Stadt! Und was machst du beruflich?", "es": "¡Esmirna es una ciudad preciosa! ¿Y a qué te dedicas?", "tr": "İzmir güzel bir şehir! Peki ne iş yapıyorsun?"},
+      "goal": "job",
+      "task": {
+        "id": "en.scene.meet.4", "type": "choose",
+        "sentence": "___",
+        "gloss": {"de": "Ich bin Lehrer. Ich arbeite an einer Schule.", "es": "Soy profesor. Trabajo en un colegio.", "tr": "Öğretmenim. Bir okulda çalışıyorum."},
+        "accepted": ["I am a teacher. I work at a school."],
+        "wrong": [
+          {"answer": "I am teacher. I work at a school.", "tag": "en.article.missing"},
+          {"answer": "I am a teacher. I works at a school.", "tag": "en.verb.s-extra"},
+          {"answer": "I a teacher. I work at a school.", "tag": "en.be.missing"}
+        ]
+      }
+    },
+    {
+      "id": "5",
+      "partner": "Interesting! I work at home. I write books.",
+      "gloss": {"de": "Interessant! Ich arbeite zu Hause. Ich schreibe Bücher.", "es": "¡Qué interesante! Yo trabajo en casa. Escribo libros.", "tr": "İlginç! Ben evde çalışıyorum. Kitap yazıyorum."},
+      "goal": "ask",
+      "task": {
+        "id": "en.scene.meet.5", "type": "order",
+        "tokens": ["alone", "live", "do", "you"],
+        "gloss": {"de": "Wohnst du allein?", "es": "¿Vives solo?", "tr": "Yalnız mı yaşıyorsun?"},
+        "accepted": ["Do you live alone?"],
+        "wrong": [
+          {"answer": "You do live alone?", "tag": "en.order.question"},
+          {"answer": "Do live you alone?", "tag": "en.order.question"}
+        ]
+      }
+    },
+    {
+      "id": "6",
+      "partner": "No, I live with my sister Emma. Do you like your flat?",
+      "gloss": {"de": "Nein, ich wohne mit meiner Schwester Emma zusammen. Gefällt dir deine Wohnung?", "es": "No, vivo con mi hermana Emma. ¿Te gusta tu piso?", "tr": "Hayır, kız kardeşim Emma'yla yaşıyorum. Daireni seviyor musun?"},
+      "task": {
+        "id": "en.scene.meet.6", "type": "gap",
+        "sentence": "Yes, I ___. It is very big.",
+        "cue": "do",
+        "gloss": {"de": "Ja. Sie ist sehr groß.", "es": "Sí. Es muy grande.", "tr": "Evet. Çok büyük."},
+        "accepted": ["do", "like it", "love it"],
+        "wrong": [
+          {"answer": "like", "tag": "en.do.short-answer"},
+          {"answer": "am", "tag": "en.do.with-be"},
+          {"answer": "does", "tag": "en.do.agree"}
+        ]
+      }
+    },
+    {
+      "id": "7",
+      "partner": "Welcome to our house, Deniz! Sorry, that is my phone. See you later!",
+      "gloss": {"de": "Willkommen in unserem Haus, Deniz! Entschuldigung, das ist mein Telefon. Bis später!", "es": "¡Bienvenido a nuestra casa, Deniz! Perdona, es mi teléfono. ¡Hasta luego!", "tr": "Evimize hoş geldin Deniz! Pardon, telefonum çalıyor. Görüşürüz!"},
+      "goal": "bye",
+      "task": {
+        "id": "en.scene.meet.7", "type": "translate",
+        "gloss": {"de": "Danke, Jack! Bis später!", "es": "¡Gracias, Jack! ¡Hasta luego!", "tr": "Teşekkürler Jack! Görüşürüz!"},
+        "accepted": ["[Thank you|Thanks], Jack! [See you later|See you soon|See you|Bye|Goodbye]!"],
+        "wrong": []
+      }
+    }
+  ],
+  "talk": {
+    "role": "Jack, a friendly neighbour in the same house",
+    "facts": [
+      "My name is Jack and I am 35.",
+      "I come from London.",
+      "I write books and I work at home.",
+      "I live with my sister Emma and a cat.",
+      "Emma works in a hospital.",
+      "The supermarket is near the station. It opens at eight."
+    ],
+    "lines": [
+      "That is interesting!",
+      "And what do you do?",
+      "Do you like your flat?",
+      "Do you live alone?"
+    ],
+    "unknown": "Sorry, I don't know that.",
+    "matters": [
+      {
+        "id": "name",
+        "asks": ["what is your name", "what's your name"],
+        "answers": [
+          {"id": "told-name", "phrases": ["my name is *", "my name's *"], "note": "The other person said their name.", "say": "Nice to meet you!"}
+        ]
+      },
+      {
+        "id": "origin",
+        "asks": ["where are you from", "where do you come from"],
+        "answers": [
+          {"id": "told-origin", "phrases": ["i come from *", "i am from *"], "note": "The other person said where they come from.", "say": "That is a beautiful place!"}
+        ]
+      },
+      {
+        "id": "job",
+        "asks": ["what do you do", "what is your job", "what's your job"],
+        "answers": [
+          {"id": "told-job", "phrases": ["i am a *", "i work *"], "note": "The other person said what work they do.", "say": "That is interesting!"}
+        ]
+      }
+    ],
+    "opening": "Hello! Are you new here?",
+    "close": "Sorry, that is my phone. See you later!",
+    "maxTurns": 8
+  }
+}

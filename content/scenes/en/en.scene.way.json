@@ -1,0 +1,159 @@
+{
+  "schema": 1,
+  "id": "en.scene.way",
+  "lang": "en",
+  "level": "A1",
+  "after": "en.a1.08",
+  "title": {"en": "Finding the way", "de": "Nach dem Weg fragen"},
+  "setting": {"en": "You are in a small town in England and you need a post office. Ask a woman in the street.", "de": "Du bist in einer kleinen Stadt in England und brauchst eine Post. Frag eine Frau auf der Straße."},
+  "partner": {"name": "Clara", "who": {"en": "a woman in the street", "de": "eine Frau auf der Straße"}, "address": "you"},
+  "goals": [
+    {"id": "place", "say": {"en": "Ask for a post office.", "de": "Frag nach einer Post."}, "phrases": ["is there a post office *", "is there a post office", "where is the post office"], "model": "Is there a post office near here?", "gloss": {"de": "Gibt es hier in der Nähe eine Post?", "es": "¿Hay una oficina de correos cerca de aquí?", "tr": "Buraya yakın bir postane var mı?"}},
+    {"id": "far", "say": {"en": "Ask if it is far.", "de": "Frag, ob es weit ist."}, "phrases": ["is it far *", "is it far"], "model": "Is it far from here?", "gloss": {"de": "Ist es weit von hier?", "es": "¿Está lejos de aquí?", "tr": "Buradan uzak mı?"}},
+    {"id": "hours", "say": {"en": "Ask when it is open.", "de": "Frag, wann sie offen ist."}, "phrases": ["is it open *", "when does it *"], "model": "Is it open on Saturday?", "gloss": {"de": "Ist sie am Samstag offen?", "es": "¿Está abierta el sábado?", "tr": "Cumartesi günü açık mı?"}},
+    {"id": "thanks", "say": {"en": "Say thank you and goodbye.", "de": "Bedank dich und verabschiede dich."}, "phrases": ["thank you", "thanks", "goodbye"], "model": "Thank you! Goodbye!", "gloss": {"de": "Danke! Auf Wiedersehen!", "es": "¡Gracias! ¡Adiós!", "tr": "Teşekkürler! Hoşça kalın!"}}
+  ],
+  "turns": [
+    {
+      "id": "1",
+      "partner": "Hello! Do you need help?",
+      "gloss": {"de": "Hallo! Brauchen Sie Hilfe?", "es": "¡Hola! ¿Necesita ayuda?", "tr": "Merhaba! Yardıma ihtiyacınız var mı?"},
+      "goal": "place",
+      "task": {
+        "id": "en.scene.way.1", "type": "choose",
+        "sentence": "___",
+        "gloss": {"de": "Ja, bitte. Gibt es hier in der Nähe eine Post?", "es": "Sí, por favor. ¿Hay una oficina de correos cerca de aquí?", "tr": "Evet, lütfen. Buraya yakın bir postane var mı?"},
+        "accepted": ["Yes, please. Is there a post office near here?"],
+        "wrong": [
+          {"answer": "Yes, please. Is a post office near here?", "tag": "en.there.missing"},
+          {"answer": "Yes, please. Are there a post office near here?", "tag": "en.there.agree"},
+          {"answer": "Yes, please. Has it a post office near here?", "tag": "en.there.have"}
+        ]
+      }
+    },
+    {
+      "id": "2",
+      "partner": "Yes, there is one in Park Street, next to the church.",
+      "gloss": {"de": "Ja, es gibt eine in der Park Street, neben der Kirche.", "es": "Sí, hay una en Park Street, al lado de la iglesia.", "tr": "Evet, Park Street'te bir tane var, kilisenin yanında."},
+      "goal": "far",
+      "task": {
+        "id": "en.scene.way.2", "type": "translate",
+        "gloss": {"de": "Ist es weit von hier?", "es": "¿Está lejos de aquí?", "tr": "Buradan uzak mı?"},
+        "accepted": ["Is it far from here?", "Is it far (away)?"],
+        "wrong": [
+          {"answer": "Is far (from here)?", "tag": "en.pron.missing"},
+          {"answer": "It is far from here?", "tag": "en.be.question"}
+        ]
+      }
+    },
+    {
+      "id": "3",
+      "partner": "No, it is only five minutes. Go to the bridge and turn left.",
+      "gloss": {"de": "Nein, es sind nur fünf Minuten. Gehen Sie bis zur Brücke und dann nach links.", "es": "No, son solo cinco minutos. Vaya hasta el puente y gire a la izquierda.", "tr": "Hayır, sadece beş dakika. Köprüye kadar gidin ve sola dönün."},
+      "task": {
+        "id": "en.scene.way.3", "type": "gap",
+        "sentence": "Good. And ___ a bank there too?",
+        "cue": "there, be",
+        "gloss": {"de": "Gut. Und gibt es dort auch eine Bank?", "es": "Bien. ¿Y también hay un banco allí?", "tr": "İyi. Peki orada bir banka da var mı?"},
+        "accepted": ["is there"],
+        "wrong": [
+          {"answer": "[there is|there's]", "tag": "en.be.question"},
+          {"answer": "are there", "tag": "en.there.agree"},
+          {"answer": "is", "tag": "en.there.missing"},
+          {"answer": "[has it|it has]", "tag": "en.there.have"}
+        ]
+      }
+    },
+    {
+      "id": "4",
+      "partner": "Yes, the bank is on the corner. It has a big blue door.",
+      "gloss": {"de": "Ja, die Bank ist an der Ecke. Sie hat eine große blaue Tür.", "es": "Sí, el banco está en la esquina. Tiene una gran puerta azul.", "tr": "Evet, banka köşede. Büyük mavi bir kapısı var."},
+      "goal": "hours",
+      "task": {
+        "id": "en.scene.way.4", "type": "gap",
+        "sentence": "And the post office? Is it open ___ Saturday?",
+        "cue": "in, on, at",
+        "gloss": {"de": "Und die Post? Ist sie am Samstag offen?", "es": "¿Y la oficina de correos? ¿Está abierta el sábado?", "tr": "Peki postane? Cumartesi günü açık mı?"},
+        "accepted": ["on"],
+        "wrong": [
+          {"answer": "[in|at]", "tag": "en.prep.time"}
+        ]
+      }
+    },
+    {
+      "id": "5",
+      "partner": "Yes, but on Saturday it closes at one.",
+      "gloss": {"de": "Ja, aber am Samstag schließt sie um eins.", "es": "Sí, pero el sábado cierra a la una.", "tr": "Evet ama cumartesi günü saat birde kapanıyor."},
+      "task": {
+        "id": "en.scene.way.5", "type": "translate",
+        "gloss": {"de": "Wie spät ist es jetzt?", "es": "¿Qué hora es ahora?", "tr": "Şimdi saat kaç?"},
+        "accepted": ["What time is it now?", "What time is it?", "[What is|What's] the time now?", "[What is|What's] the time?"],
+        "wrong": [
+          {"answer": "What time it is now?", "tag": "en.be.question"},
+          {"answer": "What time is now?", "tag": "en.pron.missing"}
+        ]
+      }
+    },
+    {
+      "id": "6",
+      "partner": "It is half past twelve. You have time.",
+      "gloss": {"de": "Es ist halb eins. Sie haben Zeit.", "es": "Son las doce y media. Tiene tiempo.", "tr": "Saat on iki buçuk. Vaktiniz var."},
+      "goal": "thanks",
+      "task": {
+        "id": "en.scene.way.6", "type": "translate",
+        "gloss": {"de": "Danke für Ihre Hilfe! Auf Wiedersehen!", "es": "¡Gracias por su ayuda! ¡Adiós!", "tr": "Yardımınız için teşekkürler! Hoşça kalın!"},
+        "accepted": ["[Thank you|Thanks|Thank you very much|Many thanks] for [your|the] help! [Goodbye|Bye]!"],
+        "wrong": [
+          {"answer": "[Thank you|Thanks] for you help! [Goodbye|Bye]!", "tag": "en.poss.pronoun-form"}
+        ]
+      }
+    }
+  ],
+  "talk": {
+    "role": "Clara, a friendly woman in the street who knows the town well",
+    "facts": [
+      "The post office is in Park Street, next to the church.",
+      "Go to the bridge and turn left.",
+      "It is five minutes on foot.",
+      "On Saturday the post office closes at one.",
+      "From Monday to Friday it is open from nine to five.",
+      "The bank is on the corner of Park Street.",
+      "It is half past twelve now."
+    ],
+    "lines": [
+      "Go to the bridge and turn left.",
+      "It is not far, only five minutes.",
+      "The post office is next to the church.",
+      "Do you need a bank too?"
+    ],
+    "unknown": "Sorry, I don't know that.",
+    "matters": [
+      {
+        "id": "place",
+        "asks": ["do you need help", "what do you need"],
+        "answers": [
+          {"id": "post", "phrases": ["is there a post office *"], "note": "The other person is looking for a post office.", "say": "Yes, there is one in Park Street, next to the church."}
+        ]
+      },
+      {
+        "id": "distance",
+        "after": ["place"],
+        "asks": [],
+        "answers": [
+          {"id": "asked-far", "phrases": ["is it far *"], "note": "The other person wants to know if it is far.", "say": "No, it is only five minutes on foot."}
+        ]
+      },
+      {
+        "id": "hours",
+        "after": ["place"],
+        "asks": [],
+        "answers": [
+          {"id": "asked-saturday", "phrases": ["is it open on saturday"], "note": "The other person wants to go to the post office on Saturday.", "say": "Yes, but on Saturday it closes at one."}
+        ]
+      }
+    ],
+    "opening": "Hello! Do you need help?",
+    "close": "You're welcome! Goodbye!",
+    "maxTurns": 8
+  }
+}

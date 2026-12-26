@@ -1,0 +1,359 @@
+{
+  "schema": 1,
+  "id": "en.a1.03",
+  "lang": "en",
+  "order": 3,
+  "level": "A1",
+  "title": {"en": "He works, she goes", "de": "He works, she goes"},
+  "goal": {"en": "Tell what people do every day, and how often.", "de": "Du erzählst, was jemand jeden Tag macht und wie oft."},
+  "requires": ["en.a1.01"],
+  "rule": {
+    "short": {
+      "en": "He, she and it take -s: she works. Always, often and never stand before the verb.",
+      "de": "He, she und it bekommen -s: she works. Always, often und never stehen vor dem Verb."
+    },
+    "body": {
+      "en": "For habits and facts English uses the plain verb: {I work}, {you work}, {they work}. With {he}, {she}, {it} or one name it ends in -s: {Lena works here.}\n\nAfter -s, -sh, -ch and -o the ending is -es: {she watches}, {he goes}. A consonant and -y become -ies: {she studies}. And {have} becomes {has}.\n\nWords such as {always}, {often}, {sometimes} and {never} stand before the verb: {I always drink tea.} After {be} they come second: {She is always late.}\n\nThe order is person, verb, thing. A time word in front does not change it: {On Sundays Paul reads the newspaper.}",
+      "de": "Für Gewohnheiten und Tatsachen steht im Englischen die Grundform: {I work}, {you work}, {they work}. Bei {he}, {she}, {it} oder einem Namen endet das Verb auf -s: {Lena works here.}\n\nNach -s, -sh, -ch und -o heißt die Endung -es: {she watches}, {he goes}. Aus Konsonant und -y wird -ies: {she studies}. Und {have} wird zu {has}.\n\nWörter wie {always}, {often}, {sometimes} und {never} stehen vor dem Verb: {I always drink tea.} Bei {be} stehen sie danach: {She is always late.}\n\nDie Reihenfolge ist Person, Verb, Sache. Eine Zeitangabe am Anfang ändert daran nichts: {On Sundays Paul reads the newspaper.}"
+    },
+    "table": {
+      "head": [{"en": "Person", "de": "Person"}, {"en": "work", "de": "work"}, {"en": "go", "de": "go"}, {"en": "study", "de": "study"}, {"en": "have", "de": "have"}],
+      "rows": [
+        ["I, you, we, they", "work", "go", "study", "have"],
+        ["he, she, it", "work|s|", "go|es|", "stud|ies|", "ha|s|"]
+      ]
+    },
+    "examples": [
+      {"target": "My brother work|s| in a school.", "gloss": {"de": "Mein Bruder arbeitet in einer Schule.", "es": "Mi hermano trabaja en una escuela.", "tr": "Erkek kardeşim bir okulda çalışıyor."}},
+      {"target": "We |often| cook on Sundays.", "gloss": {"de": "Wir kochen oft am Sonntag.", "es": "A menudo cocinamos los domingos.", "tr": "Pazar günleri sık sık yemek yaparız."}},
+      {"target": "Emma go|es| to bed early.", "gloss": {"de": "Emma geht früh ins Bett.", "es": "Emma se acuesta temprano.", "tr": "Emma erken yatıyor."}},
+      {"target": "Jack |is always| hungry.", "gloss": {"de": "Jack hat immer Hunger.", "es": "Jack siempre tiene hambre.", "tr": "Jack hep aç."}}
+    ],
+    "mix": [
+      {"target": "My friend live|s| in Berlin.", "gloss": {"de": "Mein Freund wohnt in Berlin.", "es": "Mi amigo vive en Berlín.", "tr": "Arkadaşım Berlin'de yaşıyor."}, "says": {"en": "One friend: the verb takes -s.", "de": "Ein Freund: Das Verb bekommt -s."}},
+      {"target": "My friend|s| live in Berlin.", "gloss": {"de": "Meine Freunde wohnen in Berlin.", "es": "Mis amigos viven en Berlín.", "tr": "Arkadaşlarım Berlin'de yaşıyor."}, "says": {"en": "Several friends: the noun takes -s, the verb does not.", "de": "Mehrere Freunde: Das Nomen bekommt -s, das Verb nicht."}}
+    ],
+    "contrast": {
+      "de": {
+        "en": "In German the verb waits for second place: \"Sonntags liest Paul.\" English keeps the person before the verb: On Sundays Paul reads. And often stands before the verb, not after it.",
+        "de": "Im Deutschen steht das Verb an zweiter Stelle: \"Sonntags liest Paul.\" Im Englischen bleibt die Person vor dem Verb: On Sundays Paul reads. Und often steht vor dem Verb, nicht danach."
+      },
+      "es": {
+        "en": "In Spanish the -s belongs to \"tú\": \"trabajas\". In English it belongs to he, she and it, and nothing else changes. You always say the person too: He works.",
+        "de": "Im Spanischen gehört das -s zu \"tú\": \"trabajas\". Im Englischen gehört es zu he, she und it, sonst ändert sich nichts. Und die Person steht immer dabei: He works."
+      },
+      "tr": {
+        "en": "In Turkish the form for \"o\" is the one without a person ending: \"çalışıyor\". In English it is the only one with an ending: she works. And the verb does not go last: Ali drinks tea.",
+        "de": "Im Türkischen ist die Form für \"o\" die ohne Personalendung: \"çalışıyor\". Im Englischen ist sie die einzige mit Endung: she works. Und das Verb steht nicht am Schluss: Ali drinks tea."
+      }
+    }
+  },
+  "tags": ["en.verb.third-s", "en.verb.s-extra", "en.verb.s-spelling", "en.verb.extra-be", "en.adv.position", "en.order.statement", "en.plural.form"],
+  "vocab": ["always", "often", "never", "live.reside", "hospital", "watch-tv", "study", "language", "get-up", "close", "together", "beach"],
+  "triggers": {"slots": ["pres.she"], "words": ["always", "often", "never", "sometimes"]},
+  "items": [
+    {
+      "id": "en.a1.03.01", "type": "choose",
+      "sentence": "My neighbour ___ in a hospital.",
+      "gloss": {"de": "Meine Nachbarin arbeitet in einem Krankenhaus.", "es": "Mi vecina trabaja en un hospital.", "tr": "Komşum bir hastanede çalışıyor."},
+      "accepted": ["works"],
+      "wrong": [
+        {"answer": "work", "tag": "en.verb.third-s"},
+        {"answer": "is work", "tag": "en.verb.extra-be"}
+      ]
+    },
+    {
+      "id": "en.a1.03.02", "type": "choose",
+      "sentence": "My friends ___ in Madrid.",
+      "gloss": {"de": "Meine Freunde leben in Madrid.", "es": "Mis amigos viven en Madrid.", "tr": "Arkadaşlarım Madrid'de yaşıyor."},
+      "accepted": ["live"],
+      "wrong": [
+        {"answer": "lives", "tag": "en.verb.s-extra"},
+        {"answer": "are live", "tag": "en.verb.extra-be"}
+      ]
+    },
+    {
+      "id": "en.a1.03.03", "type": "choose",
+      "sentence": "___",
+      "gloss": {"de": "Ich trinke morgens immer Tee.", "es": "Siempre bebo té por la mañana.", "tr": "Sabahları hep çay içerim."},
+      "accepted": ["I always drink tea in the morning."],
+      "wrong": [
+        {"answer": "I drink always tea in the morning.", "tag": "en.adv.position"},
+        {"answer": "Always I drink tea in the morning.", "tag": "en.adv.position"}
+      ]
+    },
+    {
+      "id": "en.a1.03.04", "type": "choose",
+      "sentence": "My train ___ at nine.",
+      "gloss": {"de": "Mein Zug fährt um neun.", "es": "Mi tren sale a las nueve.", "tr": "Trenim saat dokuzda kalkıyor."},
+      "accepted": ["leaves"],
+      "wrong": [
+        {"answer": "leave", "tag": "en.verb.third-s"},
+        {"answer": "is leave", "tag": "en.verb.extra-be"}
+      ]
+    },
+    {
+      "id": "en.a1.03.05", "type": "choose",
+      "sentence": "___",
+      "gloss": {"de": "Paul ruft oft seine Mutter an.", "es": "Paul llama a menudo a su madre.", "tr": "Paul sık sık annesini arıyor."},
+      "accepted": ["Paul often calls his mother."],
+      "wrong": [
+        {"answer": "Paul calls often his mother.", "tag": "en.adv.position"},
+        {"answer": "Paul often call his mother.", "tag": "en.verb.third-s"}
+      ]
+    },
+    {
+      "id": "en.a1.03.06", "type": "gap",
+      "sentence": "Marta ___ three languages.",
+      "cue": "speak",
+      "gloss": {"de": "Marta spricht drei Sprachen.", "es": "Marta habla tres idiomas.", "tr": "Marta üç dil konuşuyor."},
+      "accepted": ["speaks"],
+      "wrong": [
+        {"answer": "speak", "tag": "en.verb.third-s"},
+        {"answer": "is speak", "tag": "en.verb.extra-be"}
+      ]
+    },
+    {
+      "id": "en.a1.03.07", "type": "gap",
+      "sentence": "We ___ in a small flat.",
+      "cue": "live",
+      "gloss": {"de": "Wir wohnen in einer kleinen Wohnung.", "es": "Vivimos en un piso pequeño.", "tr": "Küçük bir dairede oturuyoruz."},
+      "accepted": ["live", "are living"],
+      "wrong": [
+        {"answer": "lives", "tag": "en.verb.s-extra"},
+        {"answer": "are live", "tag": "en.verb.extra-be"}
+      ]
+    },
+    {
+      "id": "en.a1.03.08", "type": "gap",
+      "sentence": "My father ___ television in the evening.",
+      "cue": "watch",
+      "gloss": {"de": "Mein Vater sieht abends fern.", "es": "Mi padre ve la televisión por la noche.", "tr": "Babam akşamları televizyon izliyor."},
+      "accepted": ["watches"],
+      "wrong": [
+        {"answer": "watch", "tag": "en.verb.third-s"},
+        {"answer": "watchs", "tag": "en.verb.s-spelling"}
+      ]
+    },
+    {
+      "id": "en.a1.03.09", "type": "gap",
+      "sentence": "Emre ___ English at university.",
+      "cue": "study",
+      "gloss": {"de": "Emre studiert Englisch an der Universität.", "es": "Emre estudia inglés en la universidad.", "tr": "Emre üniversitede İngilizce okuyor."},
+      "accepted": ["studies", "is studying"],
+      "wrong": [
+        {"answer": "studys", "tag": "en.verb.s-spelling"},
+        {"answer": "study", "tag": "en.verb.third-s"}
+      ]
+    },
+    {
+      "id": "en.a1.03.10", "type": "gap",
+      "sentence": "Elif ___ the answer.",
+      "cue": "know",
+      "gloss": {"de": "Elif weiß die Antwort.", "es": "Elif sabe la respuesta.", "tr": "Elif cevabı biliyor."},
+      "accepted": ["knows"],
+      "wrong": [
+        {"answer": "know", "tag": "en.verb.third-s"},
+        {"answer": "is know", "tag": "en.verb.extra-be"}
+      ]
+    },
+    {
+      "id": "en.a1.03.11", "type": "gap",
+      "sentence": "Tom and Clara ___ football on Saturdays.",
+      "cue": "play",
+      "gloss": {"de": "Tom und Clara spielen samstags Fußball.", "es": "Tom y Clara juegan al fútbol los sábados.", "tr": "Tom ve Clara cumartesi günleri futbol oynuyor."},
+      "accepted": ["play"],
+      "wrong": [
+        {"answer": "plays", "tag": "en.verb.s-extra"},
+        {"answer": "are play", "tag": "en.verb.extra-be"}
+      ]
+    },
+    {
+      "id": "en.a1.03.12", "type": "gap",
+      "sentence": "The children ___ to school by bus every day.",
+      "cue": "go",
+      "gloss": {"de": "Die Kinder fahren jeden Tag mit dem Bus zur Schule.", "es": "Los niños van al colegio en autobús todos los días.", "tr": "Çocuklar her gün okula otobüsle gidiyor."},
+      "accepted": ["go"],
+      "wrong": [
+        {"answer": "goes", "tag": "en.verb.s-extra"},
+        {"answer": "are go", "tag": "en.verb.extra-be"}
+      ]
+    },
+    {
+      "id": "en.a1.03.13", "type": "gap",
+      "sentence": "Sofía always ___ to work by train.",
+      "cue": "go",
+      "gloss": {"de": "Sofía fährt immer mit dem Zug zur Arbeit.", "es": "Sofía siempre va al trabajo en tren.", "tr": "Sofía işe hep trenle gidiyor."},
+      "accepted": ["goes"],
+      "wrong": [
+        {"answer": "go", "tag": "en.verb.third-s"},
+        {"answer": "gos", "tag": "en.verb.s-spelling"}
+      ]
+    },
+    {
+      "id": "en.a1.03.14", "type": "gap",
+      "sentence": "I ___ my keys.",
+      "cue": "often, forget",
+      "gloss": {"de": "Ich vergesse oft meine Schlüssel.", "es": "A menudo olvido mis llaves.", "tr": "Anahtarlarımı sık sık unutuyorum."},
+      "accepted": ["often forget"],
+      "wrong": [
+        {"answer": "forget often", "tag": "en.adv.position"},
+        {"answer": "often forgets", "tag": "en.verb.s-extra"}
+      ]
+    },
+    {
+      "id": "en.a1.03.15", "type": "gap",
+      "sentence": "My mother never ___ coffee.",
+      "cue": "drink",
+      "gloss": {"de": "Meine Mutter trinkt nie Kaffee.", "es": "Mi madre nunca bebe café.", "tr": "Annem hiç kahve içmez."},
+      "accepted": ["drinks"],
+      "wrong": [
+        {"answer": "drink", "tag": "en.verb.third-s"}
+      ]
+    },
+    {
+      "id": "en.a1.03.16", "type": "gap",
+      "sentence": "Tom ___ a dog and two cats.",
+      "cue": "have",
+      "gloss": {"de": "Tom hat einen Hund und zwei Katzen.", "es": "Tom tiene un perro y dos gatos.", "tr": "Tom'un bir köpeği ve iki kedisi var."},
+      "accepted": ["has", "has got"],
+      "wrong": [
+        {"answer": "have", "tag": "en.verb.third-s"},
+        {"answer": "haves", "tag": "en.verb.s-spelling"}
+      ]
+    },
+    {
+      "id": "en.a1.03.17", "type": "order",
+      "tokens": ["my sister", "never", "eats", "fish"],
+      "gloss": {"de": "Meine Schwester isst nie Fisch.", "es": "Mi hermana nunca come pescado.", "tr": "Kız kardeşim hiç balık yemez."},
+      "accepted": ["My sister never eats fish."],
+      "wrong": [
+        {"answer": "My sister eats never fish.", "tag": "en.adv.position"},
+        {"answer": "Never my sister eats fish.", "tag": "en.adv.position"},
+        {"answer": "My sister never fish eats.", "tag": "en.order.statement"}
+      ]
+    },
+    {
+      "id": "en.a1.03.18", "type": "order",
+      "tokens": ["we", "cook", "together", "often"],
+      "gloss": {"de": "Wir kochen oft zusammen.", "es": "A menudo cocinamos juntos.", "tr": "Sık sık birlikte yemek yapıyoruz."},
+      "accepted": ["We often cook together.", "We cook together often.", "Often we cook together."],
+      "wrong": [
+        {"answer": "We often together cook.", "tag": "en.order.statement"},
+        {"answer": "Often cook we together.", "tag": "en.order.statement"}
+      ]
+    },
+    {
+      "id": "en.a1.03.19", "type": "order",
+      "tokens": ["on Sundays", "gets up", "Paul", "late"],
+      "gloss": {"de": "Sonntags steht Paul spät auf.", "es": "Los domingos Paul se levanta tarde.", "tr": "Paul pazar günleri geç kalkıyor."},
+      "accepted": ["On Sundays Paul gets up late.", "Paul gets up late on Sundays."],
+      "wrong": [
+        {"answer": "On Sundays gets up Paul late.", "tag": "en.order.statement"},
+        {"answer": "Paul on Sundays late gets up.", "tag": "en.order.statement"}
+      ]
+    },
+    {
+      "id": "en.a1.03.20", "type": "form",
+      "lemma": "go",
+      "slot": "pres.she",
+      "gloss": {"de": "gehen, fahren", "es": "ir", "tr": "gitmek"},
+      "accepted": ["[goes|she goes|he goes|it goes]"],
+      "wrong": [
+        {"answer": "(she) go", "tag": "en.verb.third-s"},
+        {"answer": "(she) gos", "tag": "en.verb.s-spelling"}
+      ]
+    },
+    {
+      "id": "en.a1.03.21", "type": "form",
+      "lemma": "wash",
+      "slot": "pres.she",
+      "gloss": {"de": "waschen", "es": "lavar", "tr": "yıkamak"},
+      "accepted": ["[washes|she washes|he washes|it washes]"],
+      "wrong": [
+        {"answer": "(she) wash", "tag": "en.verb.third-s"},
+        {"answer": "(she) washs", "tag": "en.verb.s-spelling"}
+      ]
+    },
+    {
+      "id": "en.a1.03.22", "type": "form",
+      "lemma": "cry",
+      "slot": "pres.she",
+      "gloss": {"de": "weinen", "es": "llorar", "tr": "ağlamak"},
+      "accepted": ["[cries|she cries|he cries|it cries]"],
+      "wrong": [
+        {"answer": "(she) cry", "tag": "en.verb.third-s"},
+        {"answer": "(she) crys", "tag": "en.verb.s-spelling"}
+      ]
+    },
+    {
+      "id": "en.a1.03.23", "type": "form",
+      "lemma": "play",
+      "slot": "pres.she",
+      "gloss": {"de": "spielen", "es": "jugar", "tr": "oynamak"},
+      "accepted": ["[plays|she plays|he plays|it plays]"],
+      "wrong": [
+        {"answer": "(she) play", "tag": "en.verb.third-s"},
+        {"answer": "(she) [plaies|playes]", "tag": "en.verb.s-spelling"}
+      ]
+    },
+    {
+      "id": "en.a1.03.24", "type": "translate",
+      "gloss": {"de": "Mein Mann arbeitet zu Hause.", "es": "Mi marido trabaja en casa.", "tr": "Kocam evde çalışıyor."},
+      "accepted": ["My husband [works|is working] [at|from] home."],
+      "wrong": [
+        {"answer": "My husband work [at|from] home.", "tag": "en.verb.third-s"},
+        {"answer": "My husband is work [at|from] home.", "tag": "en.verb.extra-be"}
+      ]
+    },
+    {
+      "id": "en.a1.03.25", "type": "translate",
+      "gloss": {"de": "Meine Freunde sprechen Englisch.", "es": "Mis amigos hablan inglés.", "tr": "Arkadaşlarım İngilizce konuşuyor."},
+      "accepted": ["My friends [speak|are speaking|can speak] English."],
+      "wrong": [
+        {"answer": "My friends speaks English.", "tag": "en.verb.s-extra"},
+        {"answer": "My friends are speak English.", "tag": "en.verb.extra-be"},
+        {"answer": "My friend speaks English.", "tag": "en.plural.form"}
+      ]
+    },
+    {
+      "id": "en.a1.03.26", "type": "translate",
+      "gloss": {"de": "Im Sommer gehen wir an den Strand.", "es": "En verano vamos a la playa.", "tr": "Yazın plaja gidiyoruz."},
+      "accepted": ["In (the) summer, we [go|are going] to the beach.", "We [go|are going] to the beach in (the) summer."],
+      "wrong": [
+        {"answer": "In (the) summer go we to the beach.", "tag": "en.order.statement"},
+        {"answer": "In (the) summer, we goes to the beach.", "tag": "en.verb.s-extra"},
+        {"answer": "In (the) summer, we are go to the beach.", "tag": "en.verb.extra-be"}
+      ]
+    },
+    {
+      "id": "en.a1.03.27", "type": "translate",
+      "gloss": {"de": "Mia liest immer im Bett.", "es": "Mia siempre lee en la cama.", "tr": "Mia her zaman yatakta okuyor."},
+      "accepted": ["Mia always reads in bed."],
+      "wrong": [
+        {"answer": "Mia reads always in bed.", "tag": "en.adv.position"},
+        {"answer": "Mia always read in bed.", "tag": "en.verb.third-s"},
+        {"answer": "Always reads Mia in bed.", "tag": "en.order.statement"}
+      ]
+    },
+    {
+      "id": "en.a1.03.28", "type": "translate",
+      "gloss": {"de": "Jonas hat nie Zeit.", "es": "Jonas nunca tiene tiempo.", "tr": "Jonas'ın hiç vakti yok."},
+      "accepted": ["Jonas never has (any) time."],
+      "wrong": [
+        {"answer": "Jonas has never time.", "tag": "en.adv.position"},
+        {"answer": "Jonas never have time.", "tag": "en.verb.third-s"}
+      ]
+    },
+    {
+      "id": "en.a1.03.29", "type": "translate",
+      "gloss": {"de": "Der Laden schließt um acht.", "es": "La tienda cierra a las ocho.", "tr": "Dükkân saat sekizde kapanıyor."},
+      "accepted": ["The [shop|store] closes at [eight|8|eight o'clock|8 o'clock]."],
+      "wrong": [
+        {"answer": "The [shop|store] close at [eight|8|eight o'clock].", "tag": "en.verb.third-s"},
+        {"answer": "The [shop|store] is close at [eight|8].", "tag": "en.verb.extra-be"}
+      ]
+    }
+  ],
+  "checks": []
+}

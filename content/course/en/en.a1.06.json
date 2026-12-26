@@ -1,0 +1,301 @@
+{
+  "schema": 1,
+  "id": "en.a1.06",
+  "lang": "en",
+  "order": 6,
+  "level": "A1",
+  "title": {"en": "His car, Anna's car, I have got", "de": "His car, Anna's car, I have got"},
+  "goal": {"en": "Say whose something is, and what somebody has.", "de": "Du sagst, wem etwas gehört und was jemand hat."},
+  "requires": ["en.a1.02", "en.a1.03"],
+  "rule": {
+    "short": {
+      "en": "The word follows the owner: his for him, her for her. A name takes 's: Anna's car.",
+      "de": "Das Wort folgt dem Besitzer: his bei he, her bei she. Ein Name bekommt 's: Anna's car."
+    },
+    "body": {
+      "en": "Look at the owner, not at the thing. {he} has {his}, {she} has {her}, {they} have {their}: {Tom and his sister}, {Emma and her brother}. The word stays the same before several things: {my book}, {my books}.\n\nWhen you name the owner, the owner comes first and takes 's: {Anna's car}, {my father's house}. After an -s for several people the apostrophe is enough: {my parents' house}.\n\nTo say what somebody has, there are two ways: {I have a car} and {I've got a car}. They mean the same. Only the question and the negative differ: {Do you have a car?} {Have you got a car?} {I don't have a car.} {I haven't got a car.}",
+      "de": "Schau auf den Besitzer, nicht auf die Sache. Zu {he} gehört {his}, zu {she} {her}, zu {they} {their}: {Tom and his sister}, {Emma and her brother}. Vor mehreren Dingen bleibt das Wort gleich: {my book}, {my books}.\n\nWenn du den Besitzer nennst, steht er vorn und bekommt 's: {Anna's car}, {my father's house}. Nach einem -s für mehrere Personen reicht der Apostroph: {my parents' house}.\n\nWas jemand hat, sagst du auf zwei Arten: {I have a car} und {I've got a car}. Beides heißt dasselbe. Nur Frage und Verneinung sind verschieden: {Do you have a car?} {Have you got a car?} {I don't have a car.} {I haven't got a car.}"
+    },
+    "table": {
+      "head": [{"en": "Person", "de": "Person"}, {"en": "Before a thing", "de": "Vor einer Sache"}],
+      "rows": [
+        ["I", "|my| car"],
+        ["you", "|your| car"],
+        ["he", "|his| car"],
+        ["she", "|her| car"],
+        ["it", "|its| name"],
+        ["we", "|our| car"],
+        ["they", "|their| car"]
+      ]
+    },
+    "examples": [
+      {"target": "This is Jack, and this is |his| wife.", "gloss": {"de": "Das ist Jack, und das ist seine Frau.", "es": "Este es Jack y esta es su mujer.", "tr": "Bu Jack, bu da karısı."}},
+      {"target": "My sister|'s| flat is very small.", "gloss": {"de": "Die Wohnung von meiner Schwester ist sehr klein.", "es": "El piso de mi hermana es muy pequeño.", "tr": "Kız kardeşimin dairesi çok küçük."}},
+      {"target": "|Have| you |got| a ticket?", "gloss": {"de": "Hast du ein Ticket?", "es": "¿Tienes billete?", "tr": "Biletin var mı?"}},
+      {"target": "We don't |have| a garden.", "gloss": {"de": "Wir haben keinen Garten.", "es": "No tenemos jardín.", "tr": "Bahçemiz yok."}}
+    ],
+    "mix": [
+      {"target": "Paul loves |his| dog.", "gloss": {"de": "Paul liebt seinen Hund.", "es": "Paul quiere mucho a su perro.", "tr": "Paul köpeğini çok seviyor."}, "says": {"en": "The owner is Paul, so the word is his.", "de": "Der Besitzer ist Paul, also heißt es his."}},
+      {"target": "Lisa loves |her| dog.", "gloss": {"de": "Lisa liebt ihren Hund.", "es": "Lisa quiere mucho a su perro.", "tr": "Lisa köpeğini çok seviyor."}, "says": {"en": "The owner is Lisa, so the word is her.", "de": "Die Besitzerin ist Lisa, also heißt es her."}}
+    ],
+    "contrast": {
+      "de": {
+        "en": "His and her work like sein and ihr, but they never take an ending. \"Das Auto von Anna\" becomes Anna's car: the owner comes first, and the apostrophe is always written.",
+        "de": "His und her funktionieren wie sein und ihr, aber sie bekommen nie eine Endung. Aus \"das Auto von Anna\" wird Anna's car: Der Besitzer steht vorn, und der Apostroph wird immer geschrieben."
+      },
+      "es": {
+        "en": "Spanish \"su\" does not say who the owner is. English has to choose: his, her, their or your. And \"el coche de Ana\" turns around: Ana's car.",
+        "de": "Das spanische \"su\" verrät den Besitzer nicht. Das Englische muss wählen: his, her, their oder your. Und \"el coche de Ana\" dreht sich um: Ana's car."
+      },
+      "tr": {
+        "en": "Turkish marks the owner and the thing: \"Ali'nin arabası\". English marks only the owner: Ali's car. And \"onun\" is two words for people: his and her.",
+        "de": "Das Türkische markiert den Besitzer und die Sache: \"Ali'nin arabası\". Das Englische markiert nur den Besitzer: Ali's car. Und \"onun\" sind bei Personen zwei Wörter: his und her."
+      }
+    }
+  },
+  "tags": ["en.poss.his-her", "en.poss.s", "en.poss.pronoun-form", "en.have.got-do", "en.article.missing", "en.verb.third-s", "en.verb.s-extra", "en.verb.s-spelling"],
+  "vocab": ["husband", "wife", "daughter", "umbrella", "bicycle", "pet", "glasses", "money", "headache", "eye", "pen", "flat"],
+  "triggers": {"slots": [], "words": ["my", "your", "his", "her", "its", "our", "their"]},
+  "items": [
+    {
+      "id": "en.a1.06.01", "type": "choose",
+      "sentence": "Lucy is on holiday with ___ husband.",
+      "gloss": {"de": "Lucy ist mit ihrem Mann im Urlaub.", "es": "Lucy está de vacaciones con su marido.", "tr": "Lucy kocasıyla tatilde."},
+      "accepted": ["her"],
+      "wrong": [
+        {"answer": "his", "tag": "en.poss.his-her"},
+        {"answer": "hers", "tag": "en.poss.pronoun-form"},
+        {"answer": "she", "tag": "en.poss.pronoun-form"}
+      ]
+    },
+    {
+      "id": "en.a1.06.02", "type": "choose",
+      "sentence": "___ is very old.",
+      "gloss": {"de": "Das Auto von meinem Vater ist sehr alt.", "es": "El coche de mi padre es muy viejo.", "tr": "Babamın arabası çok eski."},
+      "accepted": ["My father's car"],
+      "wrong": [
+        {"answer": "My father car", "tag": "en.poss.s"},
+        {"answer": "My father his car", "tag": "en.poss.s"}
+      ]
+    },
+    {
+      "id": "en.a1.06.03", "type": "choose",
+      "sentence": "Is this ___ umbrella?",
+      "gloss": {"de": "Ist das dein Regenschirm?", "es": "¿Es este tu paraguas?", "tr": "Bu senin şemsiyen mi?"},
+      "accepted": ["your"],
+      "wrong": [
+        {"answer": "yours", "tag": "en.poss.pronoun-form"},
+        {"answer": "you", "tag": "en.poss.pronoun-form"}
+      ]
+    },
+    {
+      "id": "en.a1.06.04", "type": "choose",
+      "sentence": "Diego loves ___ job.",
+      "gloss": {"de": "Diego liebt seine Arbeit.", "es": "A Diego le encanta su trabajo.", "tr": "Diego işini çok seviyor."},
+      "accepted": ["his"],
+      "wrong": [
+        {"answer": "her", "tag": "en.poss.his-her"},
+        {"answer": "he", "tag": "en.poss.pronoun-form"}
+      ]
+    },
+    {
+      "id": "en.a1.06.05", "type": "choose",
+      "sentence": "My sister ___ two daughters.",
+      "gloss": {"de": "Meine Schwester hat zwei Töchter.", "es": "Mi hermana tiene dos hijas.", "tr": "Kız kardeşimin iki kızı var."},
+      "accepted": ["has"],
+      "wrong": [
+        {"answer": "have", "tag": "en.verb.third-s"},
+        {"answer": "haves", "tag": "en.verb.s-spelling"}
+      ]
+    },
+    {
+      "id": "en.a1.06.06", "type": "choose",
+      "sentence": "___ you got a pen?",
+      "gloss": {"de": "Hast du einen Stift?", "es": "¿Tienes un boli?", "tr": "Kalemin var mı?"},
+      "accepted": ["Have"],
+      "wrong": [
+        {"answer": "Do", "tag": "en.have.got-do"},
+        {"answer": "Has", "tag": "en.verb.s-extra"}
+      ]
+    },
+    {
+      "id": "en.a1.06.07", "type": "gap",
+      "sentence": "Paul lives with ___ sister.",
+      "gloss": {"de": "Paul wohnt bei seiner Schwester.", "es": "Paul vive con su hermana.", "tr": "Paul kız kardeşiyle oturuyor."},
+      "accepted": ["his"],
+      "wrong": [
+        {"answer": "[her|hers]", "tag": "en.poss.his-her"},
+        {"answer": "[he|him]", "tag": "en.poss.pronoun-form"}
+      ]
+    },
+    {
+      "id": "en.a1.06.08", "type": "gap",
+      "sentence": "My parents love ___ garden.",
+      "gloss": {"de": "Meine Eltern lieben ihren Garten.", "es": "A mis padres les encanta su jardín.", "tr": "Annemle babam bahçelerini çok seviyor."},
+      "accepted": ["their"],
+      "wrong": [
+        {"answer": "[his|her]", "tag": "en.poss.his-her"},
+        {"answer": "[they|them|theirs]", "tag": "en.poss.pronoun-form"}
+      ]
+    },
+    {
+      "id": "en.a1.06.09", "type": "gap",
+      "sentence": "What is your ___ name?",
+      "cue": "husband",
+      "gloss": {"de": "Wie heißt dein Mann?", "es": "¿Cómo se llama tu marido?", "tr": "Kocanın adı ne?"},
+      "accepted": ["husband's"],
+      "wrong": [
+        {"answer": "husband", "tag": "en.poss.s"}
+      ]
+    },
+    {
+      "id": "en.a1.06.10", "type": "gap",
+      "sentence": "___ cat is very big.",
+      "cue": "Lisa",
+      "gloss": {"de": "Die Katze von Lisa ist sehr groß.", "es": "El gato de Lisa es muy grande.", "tr": "Lisa'nın kedisi çok büyük."},
+      "accepted": ["Lisa's"],
+      "wrong": [
+        {"answer": "[Lisa|Lisa her|The Lisa]", "tag": "en.poss.s"}
+      ]
+    },
+    {
+      "id": "en.a1.06.11", "type": "gap",
+      "sentence": "We love ___ new flat.",
+      "gloss": {"de": "Wir lieben unsere neue Wohnung.", "es": "Nos encanta nuestro piso nuevo.", "tr": "Yeni dairemizi çok seviyoruz."},
+      "accepted": ["our"],
+      "wrong": [
+        {"answer": "[we|us|ours]", "tag": "en.poss.pronoun-form"},
+        {"answer": "[his|her|their]", "tag": "en.poss.his-her"}
+      ]
+    },
+    {
+      "id": "en.a1.06.12", "type": "gap",
+      "sentence": "Clara often forgets ___ glasses.",
+      "gloss": {"de": "Clara vergisst oft ihre Brille.", "es": "Clara olvida a menudo sus gafas.", "tr": "Clara sık sık gözlüğünü unutuyor."},
+      "accepted": ["her"],
+      "wrong": [
+        {"answer": "his", "tag": "en.poss.his-her"},
+        {"answer": "[she|hers]", "tag": "en.poss.pronoun-form"}
+      ]
+    },
+    {
+      "id": "en.a1.06.13", "type": "gap",
+      "sentence": "Our village ___ a small school.",
+      "cue": "have",
+      "gloss": {"de": "Unser Dorf hat eine kleine Schule.", "es": "Nuestro pueblo tiene una escuela pequeña.", "tr": "Köyümüzün küçük bir okulu var."},
+      "accepted": ["has", "has got"],
+      "wrong": [
+        {"answer": "[have|have got]", "tag": "en.verb.third-s"},
+        {"answer": "haves", "tag": "en.verb.s-spelling"}
+      ]
+    },
+    {
+      "id": "en.a1.06.14", "type": "gap",
+      "sentence": "I ___ got any money.",
+      "cue": "have, not",
+      "gloss": {"de": "Ich habe kein Geld.", "es": "No tengo dinero.", "tr": "Hiç param yok."},
+      "accepted": ["haven't"],
+      "wrong": [
+        {"answer": "[don't have|don't]", "tag": "en.have.got-do"},
+        {"answer": "hasn't", "tag": "en.verb.s-extra"}
+      ]
+    },
+    {
+      "id": "en.a1.06.15", "type": "gap",
+      "sentence": "___ Mehmet got a car?",
+      "cue": "have",
+      "gloss": {"de": "Hat Mehmet ein Auto?", "es": "¿Mehmet tiene coche?", "tr": "Mehmet'in arabası var mı?"},
+      "accepted": ["Has"],
+      "wrong": [
+        {"answer": "Have", "tag": "en.verb.third-s"},
+        {"answer": "[Does|Do]", "tag": "en.have.got-do"}
+      ]
+    },
+    {
+      "id": "en.a1.06.16", "type": "gap",
+      "sentence": "___ names are Mia and Max.",
+      "cue": "they",
+      "gloss": {"de": "Sie heißen Mia und Max.", "es": "Se llaman Mia y Max.", "tr": "Onların adları Mia ve Max."},
+      "accepted": ["Their"],
+      "wrong": [
+        {"answer": "[They|Them|Theirs]", "tag": "en.poss.pronoun-form"},
+        {"answer": "[His|Her]", "tag": "en.poss.his-her"}
+      ]
+    },
+    {
+      "id": "en.a1.06.17", "type": "translate",
+      "gloss": {"de": "Der Mann von meiner Schwester ist Arzt.", "es": "El marido de mi hermana es médico.", "tr": "Kız kardeşimin kocası doktor."},
+      "accepted": ["My sister's husband is a doctor.", "My sister's husband's a doctor."],
+      "wrong": [
+        {"answer": "[My sister husband|My sister her husband] is a doctor.", "tag": "en.poss.s"},
+        {"answer": "My sister's husband is doctor.", "tag": "en.article.missing"}
+      ]
+    },
+    {
+      "id": "en.a1.06.18", "type": "translate",
+      "gloss": {"de": "Das ist das Fahrrad von Marta.", "es": "Esta es la bici de Marta.", "tr": "Bu Marta'nın bisikleti."},
+      "accepted": ["[This is|That is|That's|It is|It's] Marta's [bike|bicycle]."],
+      "wrong": [
+        {"answer": "[This is|That is|That's|It is|It's] the [bike|bicycle] of Marta.", "tag": "en.poss.s"},
+        {"answer": "[This is|That is|That's|It is|It's] Marta [bike|bicycle].", "tag": "en.poss.s"},
+        {"answer": "[This is|That is] Marta her [bike|bicycle].", "tag": "en.poss.s"}
+      ]
+    },
+    {
+      "id": "en.a1.06.19", "type": "translate",
+      "gloss": {"de": "Hast du ein Haustier?", "es": "¿Tienes mascota?", "tr": "Evcil hayvanın var mı?"},
+      "accepted": ["[Do you have|Have you got] a pet?", "[Do you have|Have you got] (any) pets?"],
+      "wrong": [
+        {"answer": "Do you have got [a pet|pets|any pets]?", "tag": "en.have.got-do"},
+        {"answer": "[Do you have|Have you got] pet?", "tag": "en.article.missing"}
+      ]
+    },
+    {
+      "id": "en.a1.06.20", "type": "translate",
+      "gloss": {"de": "Das ist meine Lehrerin. Sie heißt Sarah.", "es": "Esta es mi profesora. Se llama Sarah.", "tr": "Bu benim öğretmenim. Adı Sarah."},
+      "accepted": ["[This is|That is|That's|She is|She's] my teacher. [Her name is|Her name's|She is called|She's called] Sarah."],
+      "wrong": [
+        {"answer": "This is my teacher. His name is Sarah.", "tag": "en.poss.his-her"},
+        {"answer": "This is my teacher. She name is Sarah.", "tag": "en.poss.pronoun-form"},
+        {"answer": "[This is|She is] mine teacher. Her name is Sarah.", "tag": "en.poss.pronoun-form"}
+      ]
+    },
+    {
+      "id": "en.a1.06.21", "type": "translate",
+      "gloss": {"de": "Meine Eltern haben einen kleinen Laden.", "es": "Mis padres tienen una tienda pequeña.", "tr": "Annemle babamın küçük bir dükkânı var."},
+      "accepted": ["My parents [have|have got] a [small|little] [shop|store]."],
+      "wrong": [
+        {"answer": "My parents [has|has got] a [small|little] [shop|store].", "tag": "en.verb.s-extra"},
+        {"answer": "My parents [have|have got] [small|little] [shop|store].", "tag": "en.article.missing"}
+      ]
+    },
+    {
+      "id": "en.a1.06.22", "type": "translate",
+      "gloss": {"de": "Jack und seine Frau haben ein Baby.", "es": "Jack y su mujer tienen un bebé.", "tr": "Jack'le karısının bir bebeği var."},
+      "accepted": ["Jack and his wife have (got) a baby."],
+      "wrong": [
+        {"answer": "Jack and her wife have (got) a baby.", "tag": "en.poss.his-her"},
+        {"answer": "Jack and his wife has (got) a baby.", "tag": "en.verb.s-extra"},
+        {"answer": "Jack and he wife have (got) a baby.", "tag": "en.poss.pronoun-form"}
+      ]
+    },
+    {
+      "id": "en.a1.06.23", "type": "translate",
+      "gloss": {"de": "Meine Tochter hat blaue Augen.", "es": "Mi hija tiene los ojos azules.", "tr": "Kızımın gözleri mavi."},
+      "accepted": ["My daughter has (got) blue eyes.", "My daughter's eyes are blue.", "My daughter's got blue eyes."],
+      "wrong": [
+        {"answer": "My daughter have (got) blue eyes.", "tag": "en.verb.third-s"},
+        {"answer": "[My daughter eyes|My daughter her eyes] are blue.", "tag": "en.poss.s"}
+      ]
+    },
+    {
+      "id": "en.a1.06.24", "type": "translate",
+      "gloss": {"de": "Dein Englisch ist sehr gut!", "es": "¡Tu inglés es muy bueno!", "tr": "İngilizcen çok iyi!"},
+      "accepted": ["Your English is [very|really] good!", "You speak [very|really] good English!", "You speak English [very|really] well!"],
+      "wrong": [
+        {"answer": "[You|Yours] English is [very|really] good!", "tag": "en.poss.pronoun-form"}
+      ]
+    }
+  ],
+  "checks": []
+}

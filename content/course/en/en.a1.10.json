@@ -1,0 +1,361 @@
+{
+  "schema": 1,
+  "id": "en.a1.10",
+  "lang": "en",
+  "order": 10,
+  "level": "A1",
+  "title": {"en": "Yesterday I went home", "de": "Yesterday I went home"},
+  "goal": {"en": "Tell what you did yesterday, last week or last year.", "de": "Du erzählst, was du gestern, letzte Woche oder letztes Jahr gemacht hast."},
+  "requires": ["en.a1.03"],
+  "rule": {
+    "short": {
+      "en": "Regular verbs take -ed: worked. Many common verbs have their own form: went, saw, bought.",
+      "de": "Regelmäßige Verben bekommen -ed: worked. Viele häufige haben eine eigene Form: went, saw, bought."
+    },
+    "body": {
+      "en": "When something is over, the verb takes the past form. It is the same for every person: {I worked}, {she worked}, {they worked}.\n\nRegular verbs end in -ed: {live, lived}. A consonant and -y become -ied: {study, studied}. After one short vowel the last letter doubles: {stop, stopped}.\n\nMany common verbs have a form of their own: {go, went}, {see, saw}, {buy, bought}. Learn it together with the verb.\n\n{be} has two forms: {was} for I, he, she and it, {were} for you, we and they.\n\nWith a finished time such as {yesterday}, {last week} or {two days ago}, one word is enough: {I saw him yesterday.}",
+      "de": "Wenn etwas vorbei ist, steht das Verb in der Vergangenheitsform. Sie ist für jede Person gleich: {I worked}, {she worked}, {they worked}.\n\nRegelmäßige Verben enden auf -ed: {live, lived}. Aus Konsonant und -y wird -ied: {study, studied}. Nach einem kurzen Vokal verdoppelt sich der letzte Buchstabe: {stop, stopped}.\n\nViele häufige Verben haben eine eigene Form: {go, went}, {see, saw}, {buy, bought}. Lern sie zusammen mit dem Verb.\n\n{be} hat zwei Formen: {was} bei I, he, she und it, {were} bei you, we und they.\n\nBei einer abgeschlossenen Zeit wie {yesterday}, {last week} oder {two days ago} reicht ein Wort: {I saw him yesterday.}"
+    },
+    "table": {
+      "head": [{"en": "Verb", "de": "Verb"}, {"en": "Past", "de": "Vergangenheit"}, {"en": "Verb", "de": "Verb"}, {"en": "Past", "de": "Vergangenheit"}],
+      "rows": [
+        ["go", "|went|", "have", "|had|"],
+        ["come", "c|a|me", "see", "s|aw|"],
+        ["eat", "|ate|", "drink", "dr|a|nk"],
+        ["buy", "b|ought|", "think", "th|ought|"],
+        ["take", "t|oo|k", "know", "kn|ew|"],
+        ["give", "g|a|ve", "write", "wr|o|te"],
+        ["find", "f|ou|nd", "say", "s|aid|"]
+      ]
+    },
+    "examples": [
+      {"target": "Yesterday I play|ed| tennis with Ali.", "gloss": {"de": "Gestern habe ich mit Ali Tennis gespielt.", "es": "Ayer jugué al tenis con Ali.", "tr": "Dün Ali'yle tenis oynadım."}},
+      {"target": "We |went| home at ten.", "gloss": {"de": "Wir sind um zehn nach Hause gegangen.", "es": "Nos fuimos a casa a las diez.", "tr": "Saat onda eve gittik."}},
+      {"target": "My parents |were| in Berlin last week.", "gloss": {"de": "Meine Eltern waren letzte Woche in Berlin.", "es": "Mis padres estuvieron en Berlín la semana pasada.", "tr": "Annemle babam geçen hafta Berlin'deydi."}},
+      {"target": "Lena |found| a cat two days ago.", "gloss": {"de": "Lena hat vor zwei Tagen eine Katze gefunden.", "es": "Lena encontró un gato hace dos días.", "tr": "Lena iki gün önce bir kedi buldu."}}
+    ],
+    "mix": [
+      {"target": "I |see| him every day.", "gloss": {"de": "Ich sehe ihn jeden Tag.", "es": "Lo veo todos los días.", "tr": "Onu her gün görüyorum."}, "says": {"en": "Every day: the present.", "de": "Jeden Tag: die Gegenwart."}},
+      {"target": "I |saw| him yesterday.", "gloss": {"de": "Ich habe ihn gestern gesehen.", "es": "Lo vi ayer.", "tr": "Onu dün gördüm."}, "says": {"en": "Yesterday, and it is over: the past form.", "de": "Gestern, und es ist vorbei: die Vergangenheitsform."}}
+    ],
+    "contrast": {
+      "de": {
+        "en": "Spoken German says \"ich habe ihn gestern gesehen\". With yesterday English takes one word: I saw him yesterday. The form with have does not go together with a finished time.",
+        "de": "Im gesprochenen Deutsch heißt es \"ich habe ihn gestern gesehen\". Bei yesterday steht im Englischen ein Wort: I saw him yesterday. Die Form mit have passt nicht zu einer abgeschlossenen Zeit."
+      },
+      "es": {
+        "en": "\"Ayer lo vi\" and I saw him yesterday match. English has it easier: one form for all persons. Only be has two, was and were.",
+        "de": "\"Ayer lo vi\" und I saw him yesterday passen zusammen. Das Englische hat eine Form für alle Personen. Nur be hat zwei, was und were."
+      },
+      "tr": {
+        "en": "The Turkish ending -di matches the past form well. New are the verbs with a form of their own: go, went. The person is not in the verb, so you always say it: I went.",
+        "de": "Die türkische Endung -di passt gut zur Vergangenheitsform. Neu sind die Verben mit eigener Form: go, went. Die Person steckt nicht im Verb, du sagst sie immer dazu: I went."
+      }
+    }
+  },
+  "tags": ["en.past.regularised", "en.past.present-form", "en.past.perfect-for-past", "en.past.was-were", "en.past.spelling", "en.verb.extra-be", "en.order.statement", "en.poss.his-her"],
+  "vocab": ["yesterday", "last.previous", "fly.verb", "depart", "photo", "joke", "story", "sleep.verb", "find", "passport", "trip", "stop.halt"],
+  "triggers": {"slots": ["past"], "words": ["was", "were", "yesterday", "ago"]},
+  "items": [
+    {
+      "id": "en.a1.10.01", "type": "choose",
+      "sentence": "Yesterday we ___ to the cinema.",
+      "gloss": {"de": "Gestern sind wir ins Kino gegangen.", "es": "Ayer fuimos al cine.", "tr": "Dün sinemaya gittik."},
+      "accepted": ["went"],
+      "wrong": [
+        {"answer": "goed", "tag": "en.past.regularised"},
+        {"answer": "go", "tag": "en.past.present-form"},
+        {"answer": "have gone", "tag": "en.past.perfect-for-past"}
+      ]
+    },
+    {
+      "id": "en.a1.10.02", "type": "choose",
+      "sentence": "Lucy ___ at home last night.",
+      "gloss": {"de": "Lucy war gestern Abend zu Hause.", "es": "Anoche Lucy estuvo en casa.", "tr": "Lucy dün akşam evdeydi."},
+      "accepted": ["was"],
+      "wrong": [
+        {"answer": "were", "tag": "en.past.was-were"},
+        {"answer": "is", "tag": "en.past.present-form"}
+      ]
+    },
+    {
+      "id": "en.a1.10.03", "type": "choose",
+      "sentence": "___",
+      "gloss": {"de": "Ich habe ihn letzte Woche gesehen.", "es": "Lo vi la semana pasada.", "tr": "Onu geçen hafta gördüm."},
+      "accepted": ["I saw him last week."],
+      "wrong": [
+        {"answer": "I have seen him last week.", "tag": "en.past.perfect-for-past"},
+        {"answer": "I seed him last week.", "tag": "en.past.regularised"},
+        {"answer": "I see him last week.", "tag": "en.past.present-form"}
+      ]
+    },
+    {
+      "id": "en.a1.10.04", "type": "choose",
+      "sentence": "We ___ very tired after the trip.",
+      "gloss": {"de": "Wir waren nach der Reise sehr müde.", "es": "Estábamos muy cansados después del viaje.", "tr": "Yolculuktan sonra çok yorgunduk."},
+      "accepted": ["were"],
+      "wrong": [
+        {"answer": "was", "tag": "en.past.was-were"},
+        {"answer": "are", "tag": "en.past.present-form"}
+      ]
+    },
+    {
+      "id": "en.a1.10.05", "type": "choose",
+      "sentence": "Ali ___ in Hamburg ten years ago.",
+      "gloss": {"de": "Ali hat vor zehn Jahren in Hamburg gewohnt.", "es": "Hace diez años Ali vivía en Hamburgo.", "tr": "Ali on yıl önce Hamburg'da yaşıyordu."},
+      "accepted": ["lived"],
+      "wrong": [
+        {"answer": "has lived", "tag": "en.past.perfect-for-past"},
+        {"answer": "lives", "tag": "en.past.present-form"}
+      ]
+    },
+    {
+      "id": "en.a1.10.06", "type": "gap",
+      "sentence": "Last summer we ___ to Turkey.",
+      "cue": "fly",
+      "gloss": {"de": "Letzten Sommer sind wir in die Türkei geflogen.", "es": "El verano pasado volamos a Turquía.", "tr": "Geçen yaz Türkiye'ye uçtuk."},
+      "accepted": ["flew"],
+      "wrong": [
+        {"answer": "[flyed|flied]", "tag": "en.past.regularised"},
+        {"answer": "fly", "tag": "en.past.present-form"},
+        {"answer": "have flown", "tag": "en.past.perfect-for-past"}
+      ]
+    },
+    {
+      "id": "en.a1.10.07", "type": "gap",
+      "sentence": "I ___ two emails yesterday.",
+      "cue": "write",
+      "gloss": {"de": "Ich habe gestern zwei E-Mails geschrieben.", "es": "Ayer escribí dos correos.", "tr": "Dün iki e-posta yazdım."},
+      "accepted": ["wrote"],
+      "wrong": [
+        {"answer": "writed", "tag": "en.past.regularised"},
+        {"answer": "write", "tag": "en.past.present-form"},
+        {"answer": "have written", "tag": "en.past.perfect-for-past"}
+      ]
+    },
+    {
+      "id": "en.a1.10.08", "type": "gap",
+      "sentence": "Tom ___ a new phone last week.",
+      "cue": "buy",
+      "gloss": {"de": "Tom hat letzte Woche ein neues Handy gekauft.", "es": "Tom compró un móvil nuevo la semana pasada.", "tr": "Tom geçen hafta yeni bir telefon aldı."},
+      "accepted": ["bought"],
+      "wrong": [
+        {"answer": "buyed", "tag": "en.past.regularised"},
+        {"answer": "[buy|buys]", "tag": "en.past.present-form"},
+        {"answer": "has bought", "tag": "en.past.perfect-for-past"}
+      ]
+    },
+    {
+      "id": "en.a1.10.09", "type": "gap",
+      "sentence": "We ___ a lot of photos yesterday.",
+      "cue": "take",
+      "gloss": {"de": "Wir haben gestern viele Fotos gemacht.", "es": "Ayer hicimos muchas fotos.", "tr": "Dün çok fotoğraf çektik."},
+      "accepted": ["took"],
+      "wrong": [
+        {"answer": "[taked|tooked]", "tag": "en.past.regularised"},
+        {"answer": "take", "tag": "en.past.present-form"},
+        {"answer": "have taken", "tag": "en.past.perfect-for-past"}
+      ]
+    },
+    {
+      "id": "en.a1.10.10", "type": "gap",
+      "sentence": "My grandfather ___ here until 1995.",
+      "cue": "work",
+      "gloss": {"de": "Mein Großvater hat bis 1995 hier gearbeitet.", "es": "Mi abuelo trabajó aquí hasta 1995.", "tr": "Büyükbabam 1995'e kadar burada çalıştı."},
+      "accepted": ["worked", "was working"],
+      "wrong": [
+        {"answer": "[work|works]", "tag": "en.past.present-form"},
+        {"answer": "has worked", "tag": "en.past.perfect-for-past"},
+        {"answer": "was work", "tag": "en.verb.extra-be"}
+      ]
+    },
+    {
+      "id": "en.a1.10.11", "type": "gap",
+      "sentence": "The bus ___ ten minutes ago.",
+      "cue": "leave",
+      "gloss": {"de": "Der Bus ist vor zehn Minuten abgefahren.", "es": "El autobús salió hace diez minutos.", "tr": "Otobüs on dakika önce kalktı."},
+      "accepted": ["left"],
+      "wrong": [
+        {"answer": "leaved", "tag": "en.past.regularised"},
+        {"answer": "[leave|leaves]", "tag": "en.past.present-form"},
+        {"answer": "has left", "tag": "en.past.perfect-for-past"}
+      ]
+    },
+    {
+      "id": "en.a1.10.12", "type": "gap",
+      "sentence": "The weather ___ bad on Sunday.",
+      "cue": "be",
+      "gloss": {"de": "Das Wetter war am Sonntag schlecht.", "es": "El domingo hizo mal tiempo.", "tr": "Pazar günü hava kötüydü."},
+      "accepted": ["was"],
+      "wrong": [
+        {"answer": "were", "tag": "en.past.was-were"},
+        {"answer": "is", "tag": "en.past.present-form"},
+        {"answer": "has been", "tag": "en.past.perfect-for-past"}
+      ]
+    },
+    {
+      "id": "en.a1.10.13", "type": "gap",
+      "sentence": "My shoes ___ very cheap.",
+      "cue": "be",
+      "gloss": {"de": "Meine Schuhe waren sehr billig.", "es": "Mis zapatos fueron muy baratos.", "tr": "Ayakkabılarım çok ucuzdu."},
+      "accepted": ["were"],
+      "wrong": [
+        {"answer": "was", "tag": "en.past.was-were"},
+        {"answer": "are", "tag": "en.past.present-form"}
+      ]
+    },
+    {
+      "id": "en.a1.10.14", "type": "gap",
+      "sentence": "Marta ___ me last night.",
+      "cue": "call",
+      "gloss": {"de": "Marta hat mich gestern Abend angerufen.", "es": "Marta me llamó anoche.", "tr": "Marta dün akşam beni aradı."},
+      "accepted": ["called"],
+      "wrong": [
+        {"answer": "[call|calls]", "tag": "en.past.present-form"},
+        {"answer": "has called", "tag": "en.past.perfect-for-past"},
+        {"answer": "was call", "tag": "en.verb.extra-be"}
+      ]
+    },
+    {
+      "id": "en.a1.10.15", "type": "gap",
+      "sentence": "I ___ only four hours last night.",
+      "cue": "sleep",
+      "gloss": {"de": "Ich habe letzte Nacht nur vier Stunden geschlafen.", "es": "Anoche dormí solo cuatro horas.", "tr": "Dün gece sadece dört saat uyudum."},
+      "accepted": ["slept"],
+      "wrong": [
+        {"answer": "[sleeped|slepted]", "tag": "en.past.regularised"},
+        {"answer": "sleep", "tag": "en.past.present-form"},
+        {"answer": "have slept", "tag": "en.past.perfect-for-past"}
+      ]
+    },
+    {
+      "id": "en.a1.10.16", "type": "gap",
+      "sentence": "Yesterday Max ___ us a joke.",
+      "cue": "tell",
+      "gloss": {"de": "Max hat uns gestern einen Witz erzählt.", "es": "Ayer Max nos contó un chiste.", "tr": "Max dün bize bir fıkra anlattı."},
+      "accepted": ["told"],
+      "wrong": [
+        {"answer": "telled", "tag": "en.past.regularised"},
+        {"answer": "[tell|tells]", "tag": "en.past.present-form"},
+        {"answer": "has told", "tag": "en.past.perfect-for-past"}
+      ]
+    },
+    {
+      "id": "en.a1.10.17", "type": "form",
+      "lemma": "eat",
+      "slot": "past",
+      "gloss": {"de": "essen", "es": "comer", "tr": "yemek"},
+      "accepted": ["ate"],
+      "wrong": [
+        {"answer": "eated", "tag": "en.past.regularised"},
+        {"answer": "eat", "tag": "en.past.present-form"}
+      ]
+    },
+    {
+      "id": "en.a1.10.18", "type": "form",
+      "lemma": "come",
+      "slot": "past",
+      "gloss": {"de": "kommen", "es": "venir", "tr": "gelmek"},
+      "accepted": ["came"],
+      "wrong": [
+        {"answer": "comed", "tag": "en.past.regularised"},
+        {"answer": "come", "tag": "en.past.present-form"}
+      ]
+    },
+    {
+      "id": "en.a1.10.19", "type": "form",
+      "lemma": "study",
+      "slot": "past",
+      "gloss": {"de": "lernen, studieren", "es": "estudiar", "tr": "ders çalışmak"},
+      "accepted": ["studied"],
+      "wrong": [
+        {"answer": "studyed", "tag": "en.past.spelling"},
+        {"answer": "study", "tag": "en.past.present-form"}
+      ]
+    },
+    {
+      "id": "en.a1.10.20", "type": "form",
+      "lemma": "stop",
+      "slot": "past",
+      "gloss": {"de": "anhalten, aufhören", "es": "parar", "tr": "durmak"},
+      "accepted": ["stopped"],
+      "wrong": [
+        {"answer": "stoped", "tag": "en.past.spelling"},
+        {"answer": "stop", "tag": "en.past.present-form"}
+      ]
+    },
+    {
+      "id": "en.a1.10.21", "type": "translate",
+      "gloss": {"de": "Ich habe gestern Paul gesehen.", "es": "Ayer vi a Paul.", "tr": "Dün Paul'ü gördüm."},
+      "accepted": ["I saw Paul yesterday.", "Yesterday I saw Paul."],
+      "wrong": [
+        {"answer": "I have seen Paul yesterday.", "tag": "en.past.perfect-for-past"},
+        {"answer": "Yesterday I have seen Paul.", "tag": "en.past.perfect-for-past"},
+        {"answer": "I see Paul yesterday.", "tag": "en.past.present-form"},
+        {"answer": "I seed Paul yesterday.", "tag": "en.past.regularised"},
+        {"answer": "Yesterday saw I Paul.", "tag": "en.order.statement"}
+      ]
+    },
+    {
+      "id": "en.a1.10.22", "type": "translate",
+      "gloss": {"de": "Das Essen war sehr gut.", "es": "La comida estaba muy buena.", "tr": "Yemek çok güzeldi."},
+      "accepted": ["The [food|meal] was [very|really] [good|nice|tasty]."],
+      "wrong": [
+        {"answer": "The [food|meal] were [very|really] [good|nice|tasty].", "tag": "en.past.was-were"},
+        {"answer": "The [food|meal] is [very|really] good.", "tag": "en.past.present-form"}
+      ]
+    },
+    {
+      "id": "en.a1.10.23", "type": "translate",
+      "gloss": {"de": "Letztes Jahr habe ich in London gearbeitet.", "es": "El año pasado trabajé en Londres.", "tr": "Geçen yıl Londra'da çalıştım."},
+      "accepted": ["Last year I [worked|was working] in London.", "I [worked|was working] in London last year."],
+      "wrong": [
+        {"answer": "Last year I have worked in London.", "tag": "en.past.perfect-for-past"},
+        {"answer": "I have worked in London last year.", "tag": "en.past.perfect-for-past"},
+        {"answer": "Last year I work in London.", "tag": "en.past.present-form"},
+        {"answer": "Last year worked I in London.", "tag": "en.order.statement"},
+        {"answer": "Last year I was work in London.", "tag": "en.verb.extra-be"}
+      ]
+    },
+    {
+      "id": "en.a1.10.24", "type": "translate",
+      "gloss": {"de": "Wir haben gestern Abend Fisch gegessen.", "es": "Anoche comimos pescado.", "tr": "Dün akşam balık yedik."},
+      "accepted": ["We [ate|had] fish [last night|yesterday evening].", "[Last night|Yesterday evening] we [ate|had] fish.", "We had fish for dinner [last night|yesterday]."],
+      "wrong": [
+        {"answer": "We eated fish last night.", "tag": "en.past.regularised"},
+        {"answer": "We have eaten fish [last night|yesterday evening].", "tag": "en.past.perfect-for-past"},
+        {"answer": "We eat fish last night.", "tag": "en.past.present-form"}
+      ]
+    },
+    {
+      "id": "en.a1.10.25", "type": "translate",
+      "gloss": {"de": "Ich war gestern krank.", "es": "Ayer estuve enfermo.", "tr": "Dün hastaydım."},
+      "accepted": ["I was [ill|sick] yesterday.", "Yesterday I was [ill|sick]."],
+      "wrong": [
+        {"answer": "I were [ill|sick] yesterday.", "tag": "en.past.was-were"},
+        {"answer": "I am [ill|sick] yesterday.", "tag": "en.past.present-form"},
+        {"answer": "I have been [ill|sick] yesterday.", "tag": "en.past.perfect-for-past"}
+      ]
+    },
+    {
+      "id": "en.a1.10.26", "type": "translate",
+      "gloss": {"de": "Zeynep hat gestern ihren Pass gefunden.", "es": "Zeynep encontró su pasaporte ayer.", "tr": "Zeynep dün pasaportunu buldu."},
+      "accepted": ["Zeynep found her passport yesterday.", "Yesterday Zeynep found her passport."],
+      "wrong": [
+        {"answer": "Zeynep finded her passport yesterday.", "tag": "en.past.regularised"},
+        {"answer": "Zeynep has found her passport yesterday.", "tag": "en.past.perfect-for-past"},
+        {"answer": "Zeynep found his passport yesterday.", "tag": "en.poss.his-her"}
+      ]
+    },
+    {
+      "id": "en.a1.10.27", "type": "translate",
+      "gloss": {"de": "Die Geschäfte waren gestern geschlossen.", "es": "Las tiendas estaban cerradas ayer.", "tr": "Dükkânlar dün kapalıydı."},
+      "accepted": ["The [shops|stores] were [closed|shut] yesterday.", "Yesterday the [shops|stores] were [closed|shut]."],
+      "wrong": [
+        {"answer": "The [shops|stores] was closed yesterday.", "tag": "en.past.was-were"},
+        {"answer": "The [shops|stores] are closed yesterday.", "tag": "en.past.present-form"}
+      ]
+    }
+  ],
+  "checks": []
+}

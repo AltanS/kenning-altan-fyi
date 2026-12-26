@@ -1,0 +1,309 @@
+{
+  "schema": 1,
+  "id": "en.a1.09",
+  "lang": "en",
+  "order": 9,
+  "level": "A1",
+  "title": {"en": "I can swim, I want to go", "de": "I can swim, I want to go"},
+  "goal": {"en": "Say what you can, must and want to do.", "de": "Du sagst, was du kannst, musst und willst."},
+  "requires": ["en.a1.04"],
+  "rule": {
+    "short": {
+      "en": "After can and must comes the plain verb. After want and would like comes to: I want to go.",
+      "de": "Nach can und must steht die Grundform. Nach want und would like steht to: I want to go."
+    },
+    "body": {
+      "en": "{can} says that somebody is able to do something or may do it: {I can swim.} {You can pay here.} {must} says that it is necessary: {I must work today.} After both the next verb follows directly.\n\nThese two never change: {she can}, {he must}. They make questions and negatives alone: {Can you help me?} {I can't come.}\n\n{want} is a normal verb, and the next verb takes {to}: {I want to go home.} {She wants to sleep.} Its question needs a helper: {Do you want to come?}\n\n{would like} means the same as want, but it is more polite. In speech it gets short: {I'd like to pay.} {Would you like to sit down?}",
+      "de": "{can} heißt, dass jemand etwas kann oder darf: {I can swim.} {You can pay here.} {must} heißt, dass etwas nötig ist: {I must work today.} Nach beiden folgt das nächste Verb direkt.\n\nDie zwei ändern sich nie: {she can}, {he must}. Frage und Verneinung bilden sie selbst: {Can you help me?} {I can't come.}\n\n{want} ist ein normales Verb, und das nächste Verb bekommt {to}: {I want to go home.} {She wants to sleep.} Die Frage braucht ein Hilfsverb: {Do you want to come?}\n\n{would like} heißt dasselbe wie want, ist aber höflicher. Beim Sprechen wird es kurz: {I'd like to pay.} {Would you like to sit down?}"
+    },
+    "table": {
+      "head": [{"en": "Statement", "de": "Aussage"}, {"en": "Question", "de": "Frage"}, {"en": "No", "de": "Verneinung"}],
+      "rows": [
+        ["She can swim.", "|Can| she swim?", "She |can't| swim."],
+        ["He wants |to| go.", "|Does| he want |to| go?", "He |doesn't| want |to| go."],
+        ["You would like |to| eat.", "|Would| you like |to| eat?", "I |wouldn't| like |to| eat."]
+      ]
+    },
+    "examples": [
+      {"target": "My son can read.", "gloss": {"de": "Mein Sohn kann lesen.", "es": "Mi hijo sabe leer.", "tr": "Oğlum okuyabiliyor."}},
+      {"target": "I must buy bread today.", "gloss": {"de": "Ich muss heute Brot kaufen.", "es": "Hoy tengo que comprar pan.", "tr": "Bugün ekmek almam lazım."}},
+      {"target": "Lena wants |to| sleep.", "gloss": {"de": "Lena will schlafen.", "es": "Lena quiere dormir.", "tr": "Lena uyumak istiyor."}},
+      {"target": "I'd like |to| pay, please.", "gloss": {"de": "Ich möchte bitte zahlen.", "es": "Quisiera pagar, por favor.", "tr": "Ödemek istiyorum, lütfen."}}
+    ],
+    "mix": [
+      {"target": "I |can| swim.", "gloss": {"de": "Ich kann schwimmen.", "es": "Sé nadar.", "tr": "Yüzebilirim."}, "says": {"en": "You are able to do it. No to.", "de": "Du bist dazu fähig. Kein to."}},
+      {"target": "I |want to| swim.", "gloss": {"de": "Ich will schwimmen.", "es": "Quiero nadar.", "tr": "Yüzmek istiyorum."}, "says": {"en": "It is your wish. With to.", "de": "Es ist dein Wunsch. Mit to."}}
+    ],
+    "contrast": {
+      "de": {
+        "en": "\"Ich will\" is I want, never I will. In German the second verb goes to the end: \"Ich kann gut kochen.\" In English the two verbs stay together: I can cook well.",
+        "de": "\"Ich will\" heißt I want, nie I will. Im Deutschen steht das zweite Verb am Ende: \"Ich kann gut kochen.\" Im Englischen bleiben die zwei Verben zusammen: I can cook well."
+      },
+      "es": {
+        "en": "\"Quiero ir\" has nothing between the two verbs. English puts to there: I want to go. \"Puedo nadar\" and \"sé nadar\" are both I can swim, without to.",
+        "de": "Bei \"quiero ir\" steht nichts zwischen den zwei Verben. Im Englischen steht dort to: I want to go. \"Puedo nadar\" und \"sé nadar\" heißen beide I can swim, ohne to."
+      },
+      "tr": {
+        "en": "Turkish puts \"can\" into the verb: \"yüzebilirim\". In English it is a word of its own before the verb: I can swim. The ending -mek in \"gitmek istiyorum\" matches to: I want to go.",
+        "de": "Das Türkische baut \"können\" in das Verb ein: \"yüzebilirim\". Im Englischen ist es ein eigenes Wort vor dem Verb: I can swim. Die Endung -mek in \"gitmek istiyorum\" passt zu to: I want to go."
+      }
+    }
+  },
+  "tags": ["en.modal.to", "en.modal.s", "en.modal.do", "en.modal.question", "en.to.missing", "en.verb.third-s", "en.order.statement", "en.do.missing", "en.tense.state-verb"],
+  "vocab": ["guitar", "drive", "help.verb", "pay", "card.payment", "ticket.travel", "homework", "table", "film", "tomorrow", "dance", "learn"],
+  "triggers": {"slots": [], "words": ["can", "can't", "must", "would"]},
+  "items": [
+    {
+      "id": "en.a1.09.01", "type": "choose",
+      "sentence": "My daughter can ___ very well.",
+      "gloss": {"de": "Meine Tochter kann sehr gut schwimmen.", "es": "Mi hija sabe nadar muy bien.", "tr": "Kızım çok iyi yüzebiliyor."},
+      "accepted": ["swim"],
+      "wrong": [
+        {"answer": "to swim", "tag": "en.modal.to"},
+        {"answer": "swims", "tag": "en.modal.s"}
+      ]
+    },
+    {
+      "id": "en.a1.09.02", "type": "choose",
+      "sentence": "I want ___ a book.",
+      "gloss": {"de": "Ich will ein Buch schreiben.", "es": "Quiero escribir un libro.", "tr": "Bir kitap yazmak istiyorum."},
+      "accepted": ["to write"],
+      "wrong": [
+        {"answer": "write", "tag": "en.to.missing"},
+        {"answer": "writing", "tag": "en.to.missing"}
+      ]
+    },
+    {
+      "id": "en.a1.09.03", "type": "choose",
+      "sentence": "Lena ___ play the guitar.",
+      "gloss": {"de": "Lena kann Gitarre spielen.", "es": "Lena sabe tocar la guitarra.", "tr": "Lena gitar çalabiliyor."},
+      "accepted": ["can"],
+      "wrong": [
+        {"answer": "cans", "tag": "en.modal.s"},
+        {"answer": "can to", "tag": "en.modal.to"}
+      ]
+    },
+    {
+      "id": "en.a1.09.04", "type": "choose",
+      "sentence": "___",
+      "gloss": {"de": "Kannst du die Tür zumachen?", "es": "¿Puedes cerrar la puerta?", "tr": "Kapıyı kapatabilir misin?"},
+      "accepted": ["Can you close the door?"],
+      "wrong": [
+        {"answer": "Do you can close the door?", "tag": "en.modal.do"},
+        {"answer": "Can you to close the door?", "tag": "en.modal.to"}
+      ]
+    },
+    {
+      "id": "en.a1.09.05", "type": "choose",
+      "sentence": "I ___ find my phone.",
+      "gloss": {"de": "Ich kann mein Handy nicht finden.", "es": "No puedo encontrar mi móvil.", "tr": "Telefonumu bulamıyorum."},
+      "accepted": ["can't"],
+      "wrong": [
+        {"answer": "don't can", "tag": "en.modal.do"},
+        {"answer": "can't to", "tag": "en.modal.to"},
+        {"answer": "not can", "tag": "en.modal.do"}
+      ]
+    },
+    {
+      "id": "en.a1.09.06", "type": "choose",
+      "sentence": "We would like ___ a table.",
+      "gloss": {"de": "Wir möchten einen Tisch reservieren.", "es": "Nos gustaría reservar una mesa.", "tr": "Bir masa ayırtmak istiyoruz."},
+      "accepted": ["to book"],
+      "wrong": [
+        {"answer": "book", "tag": "en.to.missing"},
+        {"answer": "booking", "tag": "en.to.missing"}
+      ]
+    },
+    {
+      "id": "en.a1.09.07", "type": "gap",
+      "sentence": "You must ___ this film!",
+      "cue": "see",
+      "gloss": {"de": "Du musst diesen Film sehen!", "es": "¡Tienes que ver esta película!", "tr": "Bu filmi mutlaka görmelisin!"},
+      "accepted": ["see"],
+      "wrong": [
+        {"answer": "to see", "tag": "en.modal.to"},
+        {"answer": "sees", "tag": "en.modal.s"}
+      ]
+    },
+    {
+      "id": "en.a1.09.08", "type": "gap",
+      "sentence": "Can Pablo ___?",
+      "cue": "drive",
+      "gloss": {"de": "Kann Pablo Auto fahren?", "es": "¿Pablo sabe conducir?", "tr": "Pablo araba kullanabiliyor mu?"},
+      "accepted": ["drive"],
+      "wrong": [
+        {"answer": "to drive", "tag": "en.modal.to"},
+        {"answer": "drives", "tag": "en.modal.s"}
+      ]
+    },
+    {
+      "id": "en.a1.09.09", "type": "gap",
+      "sentence": "I ___ sleep at night.",
+      "cue": "can, not",
+      "gloss": {"de": "Ich kann nachts nicht schlafen.", "es": "No puedo dormir por la noche.", "tr": "Geceleri uyuyamıyorum."},
+      "accepted": ["can't"],
+      "wrong": [
+        {"answer": "[don't can|not can|no can]", "tag": "en.modal.do"},
+        {"answer": "can't to", "tag": "en.modal.to"}
+      ]
+    },
+    {
+      "id": "en.a1.09.10", "type": "gap",
+      "sentence": "Do you want ___ with us?",
+      "cue": "come",
+      "gloss": {"de": "Willst du mit uns mitkommen?", "es": "¿Quieres venir con nosotros?", "tr": "Bizimle gelmek ister misin?"},
+      "accepted": ["to come"],
+      "wrong": [
+        {"answer": "[come|coming]", "tag": "en.to.missing"}
+      ]
+    },
+    {
+      "id": "en.a1.09.11", "type": "gap",
+      "sentence": "Elif would like ___ Spanish.",
+      "cue": "learn",
+      "gloss": {"de": "Elif möchte Spanisch lernen.", "es": "A Elif le gustaría aprender español.", "tr": "Elif İspanyolca öğrenmek istiyor."},
+      "accepted": ["to learn"],
+      "wrong": [
+        {"answer": "[learn|learning|learns]", "tag": "en.to.missing"}
+      ]
+    },
+    {
+      "id": "en.a1.09.12", "type": "gap",
+      "sentence": "My sister ___ to live by the sea.",
+      "cue": "want",
+      "gloss": {"de": "Meine Schwester will am Meer leben.", "es": "Mi hermana quiere vivir junto al mar.", "tr": "Kız kardeşim deniz kenarında yaşamak istiyor."},
+      "accepted": ["wants"],
+      "wrong": [
+        {"answer": "want", "tag": "en.verb.third-s"},
+        {"answer": "is wanting", "tag": "en.tense.state-verb"}
+      ]
+    },
+    {
+      "id": "en.a1.09.13", "type": "gap",
+      "sentence": "Where ___ buy tickets?",
+      "cue": "I, can",
+      "gloss": {"de": "Wo kann ich Tickets kaufen?", "es": "¿Dónde puedo comprar billetes?", "tr": "Nereden bilet alabilirim?"},
+      "accepted": ["can I"],
+      "wrong": [
+        {"answer": "I can", "tag": "en.modal.question"},
+        {"answer": "do I can", "tag": "en.modal.do"},
+        {"answer": "can I to", "tag": "en.modal.to"}
+      ]
+    },
+    {
+      "id": "en.a1.09.14", "type": "gap",
+      "sentence": "My father ___ work on Saturday.",
+      "cue": "must",
+      "gloss": {"de": "Mein Vater muss am Samstag arbeiten.", "es": "Mi padre tiene que trabajar el sábado.", "tr": "Babam cumartesi günü çalışmak zorunda."},
+      "accepted": ["must", "[has|needs] to", "has got to"],
+      "wrong": [
+        {"answer": "musts", "tag": "en.modal.s"},
+        {"answer": "must to", "tag": "en.modal.to"}
+      ]
+    },
+    {
+      "id": "en.a1.09.15", "type": "gap",
+      "sentence": "Tom doesn't want ___ today.",
+      "cue": "cook",
+      "gloss": {"de": "Tom will heute nicht kochen.", "es": "Tom no quiere cocinar hoy.", "tr": "Tom bugün yemek yapmak istemiyor."},
+      "accepted": ["to cook"],
+      "wrong": [
+        {"answer": "[cook|cooking|cooks]", "tag": "en.to.missing"}
+      ]
+    },
+    {
+      "id": "en.a1.09.16", "type": "gap",
+      "sentence": "You can ___ here.",
+      "cue": "pay",
+      "gloss": {"de": "Hier können Sie bezahlen.", "es": "Puede pagar aquí.", "tr": "Burada ödeyebilirsiniz."},
+      "accepted": ["pay"],
+      "wrong": [
+        {"answer": "to pay", "tag": "en.modal.to"},
+        {"answer": "pays", "tag": "en.modal.s"}
+      ]
+    },
+    {
+      "id": "en.a1.09.17", "type": "order",
+      "tokens": ["can", "you", "what", "cook"],
+      "gloss": {"de": "Was kannst du kochen?", "es": "¿Qué sabes cocinar?", "tr": "Hangi yemekleri yapabiliyorsun?"},
+      "accepted": ["What can you cook?"],
+      "wrong": [
+        {"answer": "What you can cook?", "tag": "en.modal.question"}
+      ]
+    },
+    {
+      "id": "en.a1.09.18", "type": "order",
+      "tokens": ["finish", "must", "our homework", "we"],
+      "gloss": {"de": "Wir müssen unsere Hausaufgaben fertig machen.", "es": "Tenemos que terminar los deberes.", "tr": "Ödevimizi bitirmeliyiz."},
+      "accepted": ["We must finish our homework."],
+      "wrong": [
+        {"answer": "We must our homework finish.", "tag": "en.order.statement"}
+      ]
+    },
+    {
+      "id": "en.a1.09.19", "type": "order",
+      "tokens": ["to", "would", "see", "like", "you", "what"],
+      "gloss": {"de": "Was möchtest du sehen?", "es": "¿Qué te gustaría ver?", "tr": "Ne görmek istersin?"},
+      "accepted": ["What would you like to see?"],
+      "wrong": [
+        {"answer": "What you would like to see?", "tag": "en.modal.question"}
+      ]
+    },
+    {
+      "id": "en.a1.09.20", "type": "translate",
+      "gloss": {"de": "Ich kann morgen nicht kommen.", "es": "Mañana no puedo ir.", "tr": "Yarın gelemem."},
+      "accepted": ["I can't come tomorrow.", "Tomorrow I can't come.", "I can't go tomorrow.", "I can't make it tomorrow."],
+      "wrong": [
+        {"answer": "I [don't can|not can|no can] come tomorrow.", "tag": "en.modal.do"},
+        {"answer": "I can't to come tomorrow.", "tag": "en.modal.to"}
+      ]
+    },
+    {
+      "id": "en.a1.09.21", "type": "translate",
+      "gloss": {"de": "Kann ich mit Karte bezahlen?", "es": "¿Puedo pagar con tarjeta?", "tr": "Kartla ödeyebilir miyim?"},
+      "accepted": ["[Can|Could|May] I pay [by|with|with a|with my] card?"],
+      "wrong": [
+        {"answer": "Do I can pay [by|with] card?", "tag": "en.modal.do"},
+        {"answer": "Can I to pay [by|with] card?", "tag": "en.modal.to"}
+      ]
+    },
+    {
+      "id": "en.a1.09.22", "type": "translate",
+      "gloss": {"de": "Willst du tanzen?", "es": "¿Quieres bailar?", "tr": "Dans etmek ister misin?"},
+      "accepted": ["[Do you want|Would you like] to dance?"],
+      "wrong": [
+        {"answer": "[Do you want|Would you like] dance?", "tag": "en.to.missing"},
+        {"answer": "Want you to dance?", "tag": "en.do.missing"}
+      ]
+    },
+    {
+      "id": "en.a1.09.23", "type": "translate",
+      "gloss": {"de": "Mehmet kann sehr gut kochen.", "es": "Mehmet sabe cocinar muy bien.", "tr": "Mehmet çok iyi yemek yapabiliyor."},
+      "accepted": ["Mehmet can cook [very|really] well."],
+      "wrong": [
+        {"answer": "Mehmet [cans cook|can cooks] [very|really] well.", "tag": "en.modal.s"},
+        {"answer": "Mehmet can to cook [very|really] well.", "tag": "en.modal.to"},
+        {"answer": "Mehmet can [very|really] well cook.", "tag": "en.order.statement"}
+      ]
+    },
+    {
+      "id": "en.a1.09.24", "type": "translate",
+      "gloss": {"de": "Ich möchte ein neues Auto kaufen.", "es": "Quiero comprar un coche nuevo.", "tr": "Yeni bir araba almak istiyorum."},
+      "accepted": ["[I want|I would like|I'd like] to [buy|get] a new car."],
+      "wrong": [
+        {"answer": "[I want|I would like|I'd like] [buy|get] a new car.", "tag": "en.to.missing"},
+        {"answer": "[I want|I would like|I'd like] a new car buy.", "tag": "en.order.statement"}
+      ]
+    },
+    {
+      "id": "en.a1.09.25", "type": "translate",
+      "gloss": {"de": "Du musst heute zum Arzt gehen.", "es": "Hoy tienes que ir al médico.", "tr": "Bugün doktora gitmen gerekiyor."},
+      "accepted": ["You [must|have to|need to] [go to|see] [the|a] doctor today.", "Today you [must|have to|need to] [go to|see] [the|a] doctor."],
+      "wrong": [
+        {"answer": "You must to [go to|see] the doctor today.", "tag": "en.modal.to"},
+        {"answer": "You must today to the doctor go.", "tag": "en.order.statement"}
+      ]
+    }
+  ],
+  "checks": []
+}

@@ -1,0 +1,168 @@
+{
+  "schema": 1,
+  "id": "en.scene.plan",
+  "lang": "en",
+  "level": "A1",
+  "after": "en.a1.12",
+  "title": {"en": "Making a plan", "de": "Sich verabreden"},
+  "setting": {"en": "You want to go to the sea on Sunday. Ask your friend Sarah to come with you, and agree on a time and a place.", "de": "Du willst am Sonntag ans Meer fahren. Frag deine Freundin Sarah, ob sie mitkommt, und mach mit ihr Zeit und Ort aus."},
+  "partner": {"name": "Sarah", "who": {"en": "a friend", "de": "eine Freundin"}, "address": "you"},
+  "goals": [
+    {"id": "invite", "say": {"en": "Ask her to come with you.", "de": "Frag sie, ob sie mitkommt."}, "phrases": ["do you want to come *", "would you like to come *"], "model": "Do you want to come with me?", "gloss": {"de": "Willst du mitkommen?", "es": "¿Quieres venir conmigo?", "tr": "Benimle gelmek ister misin?"}},
+    {"id": "time", "say": {"en": "Say when the train leaves.", "de": "Sag, wann der Zug fährt."}, "phrases": ["at nine", "it leaves at *"], "model": "It leaves at nine.", "gloss": {"de": "Er fährt um neun ab.", "es": "Sale a las nueve.", "tr": "Dokuzda kalkıyor."}},
+    {"id": "place", "say": {"en": "Agree on a place.", "de": "Mach einen Ort aus."}, "phrases": ["we can meet *", "at the station"], "model": "We can meet at the station.", "gloss": {"de": "Wir können uns am Bahnhof treffen.", "es": "Podemos quedar en la estación.", "tr": "İstasyonda buluşabiliriz."}},
+    {"id": "offer", "say": {"en": "Offer to bring something.", "de": "Biete an, etwas mitzubringen."}, "phrases": ["i will bring *", "i'll bring *"], "model": "I'll bring some fruit.", "gloss": {"de": "Ich bringe Obst mit.", "es": "Yo llevo fruta.", "tr": "Ben meyve getiririm."}},
+    {"id": "bye", "say": {"en": "Say goodbye.", "de": "Verabschiede dich."}, "phrases": ["see you *", "bye"], "model": "See you on Sunday!", "gloss": {"de": "Bis Sonntag!", "es": "¡Hasta el domingo!", "tr": "Pazar günü görüşürüz!"}}
+  ],
+  "turns": [
+    {
+      "id": "1",
+      "partner": "Hi! What are you going to do on Sunday?",
+      "gloss": {"de": "Hi! Was hast du am Sonntag vor?", "es": "¡Hola! ¿Qué vas a hacer el domingo?", "tr": "Selam! Pazar günü ne yapacaksın?"},
+      "task": {
+        "id": "en.scene.plan.1", "type": "gap",
+        "sentence": "___ the train to the sea.",
+        "cue": "I, go, take",
+        "gloss": {"de": "Ich fahre mit dem Zug ans Meer.", "es": "Voy a ir a la playa en tren.", "tr": "Trenle deniz kenarına gideceğim."},
+        "accepted": ["I am going to take", "I am taking"],
+        "wrong": [
+          {"answer": "I going to take", "tag": "en.future.missing-be"},
+          {"answer": "[I am going take|I go to take]", "tag": "en.future.going-to"},
+          {"answer": "am I going to take", "tag": "en.order.statement"}
+        ]
+      }
+    },
+    {
+      "id": "2",
+      "partner": "How nice! I love the sea.",
+      "gloss": {"de": "Wie schön! Ich liebe das Meer.", "es": "¡Qué bien! Me encanta el mar.", "tr": "Ne güzel! Denizi çok severim."},
+      "goal": "invite",
+      "task": {
+        "id": "en.scene.plan.2", "type": "order",
+        "tokens": ["come", "to", "do", "want", "with me", "you"],
+        "gloss": {"de": "Willst du mitkommen?", "es": "¿Quieres venir conmigo?", "tr": "Benimle gelmek ister misin?"},
+        "accepted": ["Do you want to come with me?"],
+        "wrong": [
+          {"answer": "You do want to come with me?", "tag": "en.order.question"},
+          {"answer": "Do want you to come with me?", "tag": "en.order.question"}
+        ]
+      }
+    },
+    {
+      "id": "3",
+      "partner": "Yes, great idea! When does the train leave?",
+      "gloss": {"de": "Ja, tolle Idee! Wann fährt der Zug ab?", "es": "¡Sí, qué buena idea! ¿A qué hora sale el tren?", "tr": "Evet, harika fikir! Tren ne zaman kalkıyor?"},
+      "goal": "time",
+      "task": {
+        "id": "en.scene.plan.3", "type": "translate",
+        "gloss": {"de": "Er fährt um neun ab.", "es": "Sale a las nueve.", "tr": "Dokuzda kalkıyor."},
+        "accepted": ["[It|The train] [leaves|goes|departs] at [nine|9] (o'clock).", "At [nine|9] (o'clock)."],
+        "wrong": [
+          {"answer": "[It|The train] leave at [nine|9].", "tag": "en.verb.third-s"},
+          {"answer": "[It|The train] leaves [on|in] [nine|9].", "tag": "en.prep.time"}
+        ]
+      }
+    },
+    {
+      "id": "4",
+      "partner": "That is early! Where can we meet?",
+      "gloss": {"de": "Das ist früh! Wo können wir uns treffen?", "es": "¡Qué temprano! ¿Dónde podemos quedar?", "tr": "Çok erken! Nerede buluşabiliriz?"},
+      "goal": "place",
+      "task": {
+        "id": "en.scene.plan.4", "type": "choose",
+        "sentence": "___",
+        "gloss": {"de": "Wir können uns um halb neun am Bahnhof treffen.", "es": "Podemos quedar en la estación a las ocho y media.", "tr": "Sekiz buçukta istasyonda buluşabiliriz."},
+        "accepted": ["We can meet at the station at half past eight."],
+        "wrong": [
+          {"answer": "We can to meet at the station at half past eight.", "tag": "en.modal.to"},
+          {"answer": "We can meet at the station on half past eight.", "tag": "en.prep.time"},
+          {"answer": "We can meet to the station at half past eight.", "tag": "en.prep.place"}
+        ]
+      }
+    },
+    {
+      "id": "5",
+      "partner": "Good. I am going to make sandwiches for us.",
+      "gloss": {"de": "Gut. Ich mache Sandwiches für uns.", "es": "Bien. Voy a hacer sándwiches para las dos.", "tr": "Tamam. İkimiz için sandviç yapacağım."},
+      "goal": "offer",
+      "task": {
+        "id": "en.scene.plan.5", "type": "translate",
+        "gloss": {"de": "Dann bringe ich Obst mit.", "es": "Entonces yo llevo fruta.", "tr": "O zaman ben meyve getireyim."},
+        "accepted": ["Then I'll bring (some) fruit.", "(Then) I can bring (some) fruit.", "I'll bring (some) fruit(, then)."],
+        "wrong": [
+          {"answer": "Then I bring (some) fruit.", "tag": "en.future.missing-will"},
+          {"answer": "Then I will to bring (some) fruit.", "tag": "en.future.to-extra"},
+          {"answer": "Then bring I (some) fruit.", "tag": "en.order.statement"}
+        ]
+      }
+    },
+    {
+      "id": "6",
+      "partner": "Perfect! It is going to be hot, so bring your swimsuit too.",
+      "gloss": {"de": "Perfekt! Es wird heiß, also bring auch deinen Badeanzug mit.", "es": "¡Perfecto! Va a hacer calor, así que trae también el bañador.", "tr": "Harika! Hava sıcak olacak, mayonu da getir."},
+      "goal": "bye",
+      "task": {
+        "id": "en.scene.plan.6", "type": "translate",
+        "gloss": {"de": "Gut, bis Sonntag!", "es": "¡Vale, hasta el domingo!", "tr": "Tamam, pazar günü görüşürüz!"},
+        "accepted": ["[Okay|OK|Good|Great|All right|Fine], see you on Sunday!", "[Okay|OK|Good|Great|All right|Fine], see you Sunday!"],
+        "wrong": [
+          {"answer": "[Okay|OK|Good], see you [in|at] Sunday!", "tag": "en.prep.time"}
+        ]
+      }
+    }
+  ],
+  "talk": {
+    "role": "Sarah, a good friend of the other person",
+    "facts": [
+      "On Sunday I have time.",
+      "I love the sea.",
+      "I am going to make sandwiches for us.",
+      "It is going to be hot on Sunday.",
+      "My flat is near the station.",
+      "I can't come before eight."
+    ],
+    "lines": [
+      "What are you going to do on Sunday?",
+      "When does the train leave?",
+      "Where can we meet?",
+      "I am going to make sandwiches."
+    ],
+    "unknown": "Sorry, I don't know that.",
+    "matters": [
+      {
+        "id": "join",
+        "asks": ["what are you going to do on sunday"],
+        "answers": [
+          {"id": "invited", "phrases": ["do you want to come *"], "note": "The other person asks you to come to the sea on Sunday.", "say": "Yes, great idea! I love the sea."}
+        ]
+      },
+      {
+        "id": "time",
+        "after": ["join"],
+        "asks": ["when does the train leave", "what time does the train leave"],
+        "answers": [
+          {"id": "nine", "phrases": ["it leaves at nine", "at nine"], "note": "The train leaves at nine.", "say": "At nine? That is early, but okay."}
+        ]
+      },
+      {
+        "id": "place",
+        "after": ["join"],
+        "asks": ["where can we meet", "where are we going to meet"],
+        "answers": [
+          {"id": "station", "phrases": ["we can meet at the station *", "at the station"], "note": "You meet at the station.", "say": "Good, the station is near my flat."}
+        ]
+      },
+      {
+        "id": "bring",
+        "after": ["join"],
+        "asks": ["what are you going to bring"],
+        "answers": [
+          {"id": "fruit", "phrases": ["i'll bring * fruit", "i'll bring fruit"], "note": "The other person brings fruit.", "say": "Great, thank you!"}
+        ]
+      }
+    ],
+    "opening": "Hi! What are you going to do on Sunday?",
+    "close": "Great, see you on Sunday!",
+    "maxTurns": 8
+  }
+}
