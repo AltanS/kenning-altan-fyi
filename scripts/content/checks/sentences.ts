@@ -6,6 +6,7 @@ import { wordsOf } from '../items';
 import type { Corpus } from '../load';
 import { collector, type Finding } from '../report';
 import { LICENCES, sentenceProblem } from '../sentences/filters';
+import { topicProblem } from '../sentences/topics';
 import { formsOf, wordSet } from '../words';
 import type { Shown } from './vocabulary';
 
@@ -17,7 +18,7 @@ export function checkSentenceRows(corpus: Corpus, into: Finding[]): void {
   const seen = new Set<string>();
   for (const { file, row } of targetRows(corpus)) {
     const say = collector('schema', file, into);
-    const problem = sentenceProblem(row.text);
+    const problem = sentenceProblem(row.text) ?? topicProblem(row.text, row.lang);
     if (problem !== null) say(row.id, `${problem}, drop this row: ${row.text}`);
     for (const origin of [row, ...row.pairs]) {
       if (!LICENCES.some((licence) => licence === origin.licence)) say(row.id, `licence "${origin.licence}" of sentence ${origin.id} is not ${LICENCES.join(' or ')}`);

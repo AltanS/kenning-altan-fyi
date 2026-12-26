@@ -5,6 +5,7 @@ import { describe, it } from 'node:test';
 import type { Concept } from '../../../app/lib/dictionary/contracts.ts';
 import { buildBank, type Exports } from '../../../scripts/content/sentences/bank.ts';
 import { sentenceProblem } from '../../../scripts/content/sentences/filters.ts';
+import { topicProblem } from '../../../scripts/content/sentences/topics.ts';
 import { concept } from './harness.ts';
 
 async function* lines(rows: readonly string[]): AsyncGenerator<string> {
@@ -46,6 +47,15 @@ describe('the sentence bank', () => {
 
   it('keeps a bounded number of sentences per concept', async () => {
     assert.deepEqual(await buildBank({ ...INPUT, perConcept: 0 }), []);
+  });
+
+  it('leaves out what a teacher would not show a beginner, as whole words only', () => {
+    for (const [text, lang] of [['I am drunk.', 'en'], ['Ich danke ab.', 'de'], ['Tú eres feo.', 'es'], ['Bilgisayarı yok et.', 'tr'], ['Bir sigara içti.', 'tr']] as const) {
+      assert.notEqual(topicProblem(text, lang), null, text);
+    }
+    for (const [text, lang] of [['I have a skill.', 'en'], ['Der Krimi ist gut.', 'de'], ['Es la fecha.', 'es'], ['Zamanım yok.', 'tr'], ['Kanepe çok rahat.', 'tr']] as const) {
+      assert.equal(topicProblem(text, lang), null, text);
+    }
   });
 
   it('says why a sentence is out', () => {

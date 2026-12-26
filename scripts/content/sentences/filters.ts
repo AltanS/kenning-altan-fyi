@@ -13,6 +13,8 @@ export function sentenceProblem(text: string): string | null {
   if (count < MIN_WORDS || count > MAX_WORDS) return `${count} words, ${MIN_WORDS} to ${MAX_WORDS} are allowed`;
   if (!/^[¿¡"'„“«(]*\p{Lu}/u.test(text)) return 'it does not start with a capital';
   if (!/[.!?]["'“”»)]*$/u.test(text)) return 'it has no final mark';
+  // In Tatoeba these are mostly shouts and idioms ("Run for it!"), few of them for a first lesson.
+  if (text.includes('!')) return 'it is an exclamation';
   return null;
 }
 
