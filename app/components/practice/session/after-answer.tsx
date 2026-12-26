@@ -1,4 +1,4 @@
-/** What the learner can do under a verdict: write it once, go on, take a slip back, take the exercise out. */
+/** What the learner can do under a verdict: go on, take a slip back, write it once, take the exercise out. */
 import { useEffect, useRef } from 'react';
 import { Undo2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -8,11 +8,8 @@ import type { Lang } from '#app/lib/lang';
 import { TextButton } from '../ui/text-link';
 import { ActionRow, MAIN_ACTION } from './exercise/actions';
 import type { Shown } from './session-state';
-import type { Task } from './task';
+import { isTyped, type Task } from './task';
 import { WriteOnce } from './write-once';
-
-const canWriteOnce = (task: Task): boolean =>
-  task.kind === 'recall' || (task.kind === 'exercise' && task.item.type !== 'choose' && task.item.type !== 'order');
 
 export interface AfterAnswerProps {
   shown: Shown;
@@ -37,9 +34,6 @@ export function AfterAnswer({ shown, task, lang, onNext, onJudge, onRedo, onRemo
 
   return (
     <div>
-      {isMiss && canWriteOnce(task) && (
-        <WriteOnce answer={feedback.right} lang={lang} onDone={() => mainRef.current?.focus()} />
-      )}
       {kind === 'not-checked' && <p className="mt-5 font-semibold">{t('judge')}</p>}
       <ActionRow>
         {kind === 'not-checked' ?
@@ -62,6 +56,10 @@ export function AfterAnswer({ shown, task, lang, onNext, onJudge, onRedo, onRemo
           </Button>
         )}
       </ActionRow>
+      {/* Under "Go on", which is in sight at once then, and nobody takes the empty field for the next task. */}
+      {isMiss && isTyped(task) && (
+        <WriteOnce answer={feedback.right} lang={lang} onDone={() => mainRef.current?.focus()} />
+      )}
       {kind !== 'right' && onRemove !== undefined && (
         <TextButton onClick={onRemove}>{t(task.kind === 'exercise' ? 'hide' : 'leaveOut')}</TextButton>
       )}

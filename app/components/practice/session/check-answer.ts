@@ -6,7 +6,8 @@ import { buildFeedback } from '#app/lib/tutor/feedback/build-feedback';
 import type { CheckContext, CheckResult, Feedback, NudgeReason, Verdict } from '#app/lib/tutor/types';
 import type { LanguageContent } from '../content/language-content';
 import type { LearnerSetup } from '../learner/learner-setup';
-import { unitOf, type ExerciseTask, type WordTask } from './task';
+import { letterSlip, type LetterSlip } from './letter-slip';
+import { isTyped, unitOf, type ExerciseTask, type WordTask } from './task';
 import { rightAnswerOf } from './written-line';
 
 /** A line that takes a written or a chosen answer. */
@@ -25,6 +26,8 @@ export type Checked =
       feedback: Feedback;
       /** The word was right and nobody checked its article. The page must not make it look checked. */
       isArticleUnchecked: boolean;
+      /** The letters that are different, when that is all there is to say. The feedback then holds no rule. */
+      letters: LetterSlip | null;
     };
 
 const wordCount = (text: string): number => text.trim().split(/\s+/u).length;
@@ -61,6 +64,33 @@ function feedbackFor(
   });
 }
 
+/** The dictionary form that the exercise prints or asks for. null where it does not say. */
+function baseOf(task: AnswerTask): string | null {
+  if (task.kind === 'recall') return task.word.lemma;
+  const { item, word } = task;
+  if (item.type === 'form') return item.lemma;
+  if (item.type !== 'gap' || item.open === true) return null;
+  return item.cue ?? word?.lemma ?? null;
+}
+
+/** Only for a miss that has no name of its own, and never where the marks are what is asked. */
+function lettersOf(
+  task: AnswerTask,
+  { verdict, feedback, content }: { verdict: Verdict; feedback: Feedback; content: LanguageContent },
+): LetterSlip | null {
+  const isStrict = task.kind === 'exercise' && task.item.strict === true;
+  if (verdict.kind !== 'miss' || verdict.errorTag !== null || isStrict || !isTyped(task)) return null;
+  const { lang, knownForms, wordOf } = content;
+  return letterSlip({
+    typed: feedback.given,
+    right: feedback.right,
+    lang,
+    base: baseOf(task),
+    isBaseForm: (word) => wordOf(word) !== null,
+    knownForms,
+  });
+}
+
 export function checkAnswer(
   task: AnswerTask,
   { typed, isNudged }: { typed: string; isNudged: boolean },
@@ -75,7 +105,10 @@ export function checkAnswer(
   if (result.kind === 'nudge') return result;
   const feedback = feedbackFor(task, { ...result, written }, sources);
   const isArticleUnchecked = hasUncheckedArticle(task, { result, feedback, lang: content.lang });
-  return { kind: 'verdict', verdict: result.verdict, feedback, isArticleUnchecked };
+  const letters = lettersOf(task, { verdict: result.verdict, feedback, content });
+  // The learner knew the word, so the rule of the unit would explain a mistake that nobody made.
+  const said = letters === null ? feedback : { ...feedback, say: null, note: null, linkToRule: false };
+  return { kind: 'verdict', verdict: result.verdict, feedback: said, isArticleUnchecked, letters };
 }
 
 /** "Show me": the answer without an answer. It counts as a miss, and nothing is said about what was typed. */

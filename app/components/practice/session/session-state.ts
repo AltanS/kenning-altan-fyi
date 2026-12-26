@@ -4,6 +4,7 @@
  */
 import { REPLAY_MAX } from '#app/lib/tutor/plan/budget';
 import type { Card, ExerciseItem, Feedback, NudgeReason } from '#app/lib/tutor/types';
+import type { LetterSlip } from './letter-slip';
 import { recordKeyOf, type Entry, type ExerciseTask, type Task } from './task';
 import type { WrittenLine } from './written-line';
 
@@ -14,9 +15,14 @@ export interface Shown {
   feedback: Feedback;
   /** The word was right and its article could not be checked. */
   isArticleUnchecked: boolean;
+  /** A slip in the spelling, said letter by letter in the place of the rule. */
+  letters: LetterSlip | null;
   /** null while an unchecked answer waits for the learner's own judgement. */
   eventId: string | null;
 }
+
+/** After "Show me" nothing is said about what the learner wrote. */
+export const REVEALED = { kind: 'revealed', isArticleUnchecked: false, letters: null } as const;
 
 export interface SessionState {
   queue: Entry[];

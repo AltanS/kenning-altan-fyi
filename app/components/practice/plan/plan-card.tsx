@@ -3,12 +3,15 @@ import { useTranslation } from 'react-i18next';
 
 import { Link } from '#app/components/link';
 import { Button } from '#app/components/ui/button';
+import type { Lang } from '#app/lib/lang';
+import { Fill } from '../text/fill';
+import { Target } from '../text/target-text';
 import type { PlanLineText } from './plan-lines';
 
 const TEXT_LINK = 'inline-flex min-h-11 items-center text-sm underline underline-offset-4 hover:no-underline';
 
 export interface PlanHeadProps {
-  /** The one large line: "10 steps", or "Done for today." */
+  /** The one large line: "5 words and 1 rule", or "Done for today." */
   title: string;
   /** Under it: how long it takes, or what comes next. */
   children: ReactNode;
@@ -46,7 +49,7 @@ function OfferButton({ title, onStart }: { title: string; onStart: () => void })
   );
 }
 
-function LineText({ line, n, children }: { line: PlanLineText; n: number; children?: ReactNode }) {
+function LineText({ line, n, lang, children }: { line: PlanLineText; n: number; lang: Lang; children?: ReactNode }) {
   const { t } = useTranslation('practice');
   return (
     <li className="grid grid-cols-[1.5rem_1fr] border-b py-3.5">
@@ -58,6 +61,13 @@ function LineText({ line, n, children }: { line: PlanLineText; n: number; childr
         {line.details.map((detail) => (
           <p key={detail}>{detail}</p>
         ))}
+        {line.named !== null && (
+          <p>
+            <Fill text={line.named.text}>
+              <Target lang={lang}>{line.named.names}</Target>
+            </Fill>
+          </p>
+        )}
         {line.why.length > 0 && <p className="mt-0.5 text-sm text-muted-foreground">{line.why.join(' ')}</p>}
         {line.newUnit !== null && (
           <Link to={`/practice/course/${line.newUnit.id}`} className={TEXT_LINK}>
@@ -72,12 +82,14 @@ function LineText({ line, n, children }: { line: PlanLineText; n: number; childr
 
 export interface PlanCardProps {
   lines: readonly PlanLineText[];
+  /** The learned language. */
+  lang: Lang;
   /** The unit the course would start with. null when the learner is in the course, or there is none. */
   offer: { title: string; onStart: () => Promise<void> } | null;
 }
 
 /** What today holds, in three numbered lines at most. The course offer stands in the part "new". */
-export function PlanCard({ lines, offer }: PlanCardProps) {
+export function PlanCard({ lines, lang, offer }: PlanCardProps) {
   const { t } = useTranslation('practice');
   const headRef = useRef<HTMLHeadingElement>(null);
   const hasNew = lines.some((line) => line.part === 'new');
@@ -95,6 +107,7 @@ export function PlanCard({ lines, offer }: PlanCardProps) {
         part: 'new',
         title: t('part.new'),
         details: [],
+        named: null,
         why: [],
         newUnit: null,
       });
@@ -115,7 +128,7 @@ export function PlanCard({ lines, offer }: PlanCardProps) {
       </h2>
       <ol className="border-t">
         {shown.map((line, index) => (
-          <LineText key={line.part} line={line} n={index + 1}>
+          <LineText key={line.part} line={line} lang={lang} n={index + 1}>
             {line.part === 'new' && offerButton}
           </LineText>
         ))}

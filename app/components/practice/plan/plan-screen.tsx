@@ -27,7 +27,7 @@ import { LanguageSelect } from './language-select';
 import { LookUpButton } from './look-up-button';
 import { PickLanguage } from './pick-language';
 import { PlanCard, PlanHead, TEXT_LINK } from './plan-card';
-import { planLineTexts } from './plan-lines';
+import { planLineTexts, planTitle } from './plan-lines';
 import type { PlanPage } from './read-plan';
 import { storedNote } from './stored-note';
 import { usePlanPage } from './use-plan-page';
@@ -66,7 +66,7 @@ interface Head {
 }
 
 /** What stands over the plan in each state of the day. */
-function useHead({ page }: PageProps): Head {
+function useHead({ page, content }: PageProps): Head {
   const { t, i18n } = useTranslation('practice');
   const { today, dueTomorrow, next } = page;
   const { state, minutes, day } = today.card;
@@ -95,22 +95,33 @@ function useHead({ page }: PageProps): Head {
     return { title: t('nothingDueTitle'), note, action: <LookUpButton isMain={false} /> };
   }
   return {
-    title: t('steps', { count: steps }),
+    title: planTitle({ today, language: languageName(content.lang, i18n.language), t }),
     note: t('minutes', { count: minutes }),
     action: <StartButton page={page} />,
   };
 }
 
-function CourseSection({ page, content, setup, onReload }: PageProps & { onReload: () => void }) {
+interface CourseSectionProps extends PageProps {
+  onReload: () => void;
+  /** The plan offers to start with the first unit, so its name stands there and not here a second time. */
+  isOffered: boolean;
+}
+
+function CourseSection({ page, content, setup, onReload, isOffered }: CourseSectionProps) {
   const { t } = useTranslation('practice');
   const { units } = page;
   const current = currentUnit(units);
+  const title = isOffered ? undefined : current?.unit.title[setup.explainIn];
   return (
     <Section title={t('courseHeading')}>
       {content.course.state !== 'ready' && <CourseNotice content={content} onReload={onReload} />}
       {content.course.state === 'ready' && (
-        <RowLink to="/practice/course" title={current?.unit.title[setup.explainIn] ?? t('courseDone')}>
-          <span className="tabular-nums">{t('courseAt', { n: current?.n ?? units.length, total: units.length })}</span>
+        <RowLink to="/practice/course" title={title ?? t('courseDone')}>
+          <span className="tabular-nums">
+            {isOffered ?
+              t('unitCount', { count: units.length })
+            : t('courseAt', { n: current?.n ?? units.length, total: units.length })}
+          </span>
         </RowLink>
       )}
     </Section>
@@ -167,6 +178,7 @@ function Day(props: PageProps & { onReload: () => void }) {
       []
     : planLineTexts({
         today,
+        newWords: page.newWords,
         units: units.map(({ unit }) => unit),
         explainIn: setup.explainIn,
         language: languageName(lang, i18n.language),
@@ -174,6 +186,7 @@ function Day(props: PageProps & { onReload: () => void }) {
       });
   const offer =
     offered === null || card.state === 'done' ? null : { title: offered.title[setup.explainIn], onStart: start };
+  const hasPlan = !isEmptyFirst && (lines.length > 0 || offer !== null);
   const aside = {
     first: full.steps.length > 0 ? t('firstLine') : '',
     started: t('startedLine'),
@@ -193,12 +206,12 @@ function Day(props: PageProps & { onReload: () => void }) {
           {aside !== '' && <p className="mt-3 text-sm">{aside}</p>}
         </section>
       }
-      {!isEmptyFirst && (lines.length > 0 || offer !== null) && (
+      {hasPlan && (
         <div className="mt-6">
-          <PlanCard lines={lines} offer={offer} />
+          <PlanCard lines={lines} lang={lang} offer={offer} />
         </div>
       )}
-      {hasCourseSection && <CourseSection {...props} onReload={onReload} />}
+      {hasCourseSection && <CourseSection {...props} isOffered={hasPlan && offer !== null} />}
       <TalkSection page={page} setup={setup} />
       <p className="mt-8 text-xs text-muted-foreground">{t(storedNote(hint))}</p>
     </>

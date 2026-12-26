@@ -19,6 +19,8 @@
   "storedInAccount": "Your answers are kept on this device and copied to your account.",
   "newWords_one": "{{count}} new word",
   "newWords_other": "{{count}} new words",
+  "newWordsNamed_one": "{{count}} new word: {{words}}",
+  "newWordsNamed_other": "{{count}} new words: {{words}}",
   "noPackBody": "Practice with your own words works without it.",
   "day": {
     "today": "today",
@@ -55,8 +57,6 @@
     "town": "town",
     "work": "work"
   },
-  "steps_one": "{{count}} step",
-  "steps_other": "{{count}} steps",
   "goOn": "Go on",
   "short_one": "Only {{count}} minute today",
   "short_other": "Only {{count}} minutes today",
@@ -109,6 +109,8 @@
   "courseNone": "There is no course for {{language}} yet. Practice runs on your own words.",
   "tryAgain": "Try again",
   "courseDone": "All units",
+  "unitCount_one": "{{count}} unit, with one rule",
+  "unitCount_other": "{{count}} units, one rule each",
   "loading": "Loading. The first time takes a little longer.",
   "minutes_one": "about {{count}} minute",
   "minutes_other": "about {{count}} minutes",

@@ -24,7 +24,10 @@
   "almost": "Almost. It is written {{answer}}.",
   "wrote": "You wrote {{given}}.",
   "here": "Here it is {{answer}}.",
-  "writeOnce": "Write it once, then it stays on the page.",
+  "letterOther": "It is written with {{right}}, not {{given}}.",
+  "letterMissing": "One letter is missing: {{right}}.",
+  "letterExtra": "One letter is too many: {{given}}.",
+  "writeOnce": "If you like, write it once before you go on.",
   "writtenRight": "Right. That is how it is written.",
   "ruleLink": "The rule: {{title}}",
   "slip": "That was a slip, let me redo it",
@@ -166,5 +169,7 @@
   },
   "metaTitle": "Exercises",
   "metaDescription": "Short exercises, one after the other. Each answer is saved at once.",
-  "chooseSentence": "Choose the sentence that fits"
+  "chooseSentence": "Choose the sentence that fits",
+  "optionRight": "This is the right answer.",
+  "optionWrong": "You chose this. It is not right."
 }

@@ -4,7 +4,7 @@ import type { Scene, SceneGoal } from '#app/lib/tutor/types';
 import type { LanguageContent } from '../content/language-content';
 import type { LearnerSetup } from '../learner/learner-setup';
 import { checkAnswer, revealAnswer, type AnswerTask } from '../session/check-answer';
-import { currentEntry, openSession, sessionReducer, type SessionState } from '../session/session-state';
+import { currentEntry, openSession, REVEALED, sessionReducer, type SessionState } from '../session/session-state';
 import { writtenLine } from '../session/written-line';
 import { saidGoals, sceneEntries, spokenText } from './scene-script';
 
@@ -59,6 +59,7 @@ export function useScene({
           kind: kinds[checked.verdict.kind],
           feedback: checked.feedback,
           isArticleUnchecked: checked.isArticleUnchecked,
+          letters: checked.letters,
           eventId: null,
         },
       });
@@ -68,7 +69,7 @@ export function useScene({
       if (task !== null && shown === null)
         dispatch({
           type: 'verdict',
-          shown: { kind: 'revealed', feedback: revealAnswer(task, sources), isArticleUnchecked: false, eventId: null },
+          shown: { ...REVEALED, feedback: revealAnswer(task, sources), eventId: null },
         });
     },
     redo: () => dispatch({ type: 'redo' }),

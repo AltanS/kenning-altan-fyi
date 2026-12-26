@@ -1,5 +1,6 @@
 /** What stands under a line after the answer: both forms and the one rule behind them. No verdict on the learner. */
 import { useState } from 'react';
+import type { TFunction } from 'i18next';
 import { Check, Pencil, ScrollText } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
@@ -12,10 +13,11 @@ import { RuleBody } from '../course/rule-body';
 import type { LearnerSetup } from '../learner/learner-setup';
 import { ExplainText } from '../text/explain-text';
 import { Fill, quote, SLOT } from '../text/fill';
-import { DiffText, Target } from '../text/target-text';
+import { DiffText, InkedText, Target } from '../text/target-text';
 import { TextButton } from '../ui/text-link';
 import { FormRows } from './form-rows';
 import { formTable, type FormRow } from './form-table';
+import type { LetterSlip } from './letter-slip';
 import type { Shown } from './session-state';
 import { unitOf, type Task } from './task';
 
@@ -50,11 +52,26 @@ function RightHead({
   );
 }
 
+/** ExplainText draws what stands in braces as a word of the learned language. */
+const cited = (text: string): string => `{${text}}`;
+
+/** "It is written with ü, not u." One short sentence for each letter. */
+function letterTexts({ letters }: LetterSlip, t: TFunction<'session'>): string[] {
+  const texts = letters.map(({ right, given }) => {
+    if (given === '') return t('letterMissing', { right: cited(right) });
+    if (right === '') return t('letterExtra', { given: cited(given) });
+    return t('letterOther', { right: cited(right), given: cited(given) });
+  });
+  return [...new Set(texts)];
+}
+
 /** "You wrote okulda. Here it is okula." After "Show me" only the second half. */
-function MissHead({ feedback, isChosen, lang }: { feedback: Feedback; isChosen: boolean; lang: Lang }) {
+function MissHead({ shown, isChosen, lang }: { shown: Shown; isChosen: boolean; lang: Lang }) {
   const { t } = useTranslation('session');
+  const { feedback, letters } = shown;
   const given = quote(t(isChosen ? 'chose' : 'wrote', { given: SLOT }), feedback.given);
-  const right = quote(t('here', { answer: SLOT }), feedback.right);
+  const right = quote(t('here', { answer: SLOT }), letters?.right ?? feedback.right);
+  const isWholeWord = feedback.diff.length <= 1 || feedback.given === '';
   return (
     <p className={HEAD}>
       <Pencil aria-hidden="true" className="mt-0.5 size-5 shrink-0" />
@@ -70,9 +87,9 @@ function MissHead({ feedback, isChosen, lang }: { feedback: Feedback; isChosen: 
         )}
         <Fill text={right.text}>
           <Target lang={lang}>
-            {feedback.diff.length > 1 && feedback.given !== '' ?
+            {letters === null && !isWholeWord ?
               <DiffText parts={feedback.diff} />
-            : feedback.right}
+            : <InkedText text={right.answer} />}
           </Target>
         </Fill>
       </span>
@@ -185,9 +202,11 @@ export function VerdictNote({ shown, task, content, setup, readBack }: VerdictPr
     return <RightHead feedback={feedback} lang={lang} isArticleUnchecked={shown.isArticleUnchecked} />;
 
   // The note of an item explains its key. Beside an unchecked answer it would read as a verdict.
-  const why = kind === 'not-checked' ? [] : [feedback.say, feedback.note].filter((text) => text !== null);
+  const reasons = kind === 'not-checked' ? [] : [feedback.say, feedback.note].filter((text) => text !== null);
+  const why = shown.letters === null ? reasons : letterTexts(shown.letters, t);
   const isSentence = task.kind === 'exercise' && (task.item.type === 'translate' || task.item.type === 'order');
-  const forms = kind === 'not-checked' ? null : rowsOf(task, feedback.right, content);
+  const hasForms = kind !== 'not-checked' && shown.letters === null;
+  const forms = hasForms ? rowsOf(task, feedback.right, content) : null;
   const article = articleOf(task, feedback);
   return (
     <>
@@ -196,7 +215,7 @@ export function VerdictNote({ shown, task, content, setup, readBack }: VerdictPr
           <Pencil aria-hidden="true" className="mt-0.5 size-5 shrink-0" />
           {t('notChecked')}
         </p>
-      : <MissHead feedback={feedback} isChosen={task.kind === 'exercise' && task.item.type === 'choose'} lang={lang} />}
+      : <MissHead shown={shown} isChosen={task.kind === 'exercise' && task.item.type === 'choose'} lang={lang} />}
       {kind === 'not-checked' && (
         <p className="mt-2 max-w-[60ch]">{t(isSentence ? 'notCheckedBody' : 'notCheckedWord')}</p>
       )}

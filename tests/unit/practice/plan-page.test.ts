@@ -3,8 +3,9 @@ import { describe, it } from 'node:test';
 
 import type { LanguageContent } from '#app/components/practice/content/language-content';
 import { startCourse } from '#app/components/practice/learner/profile-writes';
-import { planLineTexts, type PlanLineText } from '#app/components/practice/plan/plan-lines';
+import { planLineTexts, planTitle, type PlanLineText } from '#app/components/practice/plan/plan-lines';
 import { readPlan, type PlanPage } from '#app/components/practice/plan/read-plan';
+import { SLOT } from '#app/components/practice/text/fill';
 import type { Store } from '#app/lib/store/ports';
 import { skillKey, type StepReason } from '#app/lib/tutor/types';
 import { answer } from '../tutor/events';
@@ -16,7 +17,7 @@ const words = LEMMAS.map((lemma) => word(lemma));
 async function read(
   store: Store,
   from: LanguageContent = content(),
-): Promise<{ page: PlanPage; lines: PlanLineText[] }> {
+): Promise<{ page: PlanPage; lines: PlanLineText[]; title: string }> {
   const row = await store.rows.profile.get('tr');
   const profile = row?.kind === 'language' ? row : null;
   const page = await readPlan(store, {
@@ -27,9 +28,12 @@ async function read(
     now: NOW,
   });
   const units = page.units.map((state) => state.unit);
+  const { today, newWords } = page;
+  const inEnglish = { language: 'Turkish', t: copy('practice') };
   return {
     page,
-    lines: planLineTexts({ today: page.today, units, explainIn: 'en', language: 'Turkish', t: copy('practice') }),
+    lines: planLineTexts({ today, newWords, units, explainIn: 'en', ...inEnglish }),
+    title: planTitle({ today, ...inEnglish }),
   };
 }
 
@@ -88,7 +92,7 @@ describe('the five states of the day', () => {
 describe('the lines of the plan', () => {
   it('never name a due word or its meaning', async () => {
     const { lines } = await read(await withDueWords('course'));
-    const said = JSON.stringify(lines.map(({ title, details, why }) => ({ title, details, why })));
+    const said = JSON.stringify(lines.map(({ title, details, named, why }) => ({ title, details, named, why })));
     assert.ok(lines.some((line) => line.part === 'bring-back'));
     for (const { lemma, gloss } of words) {
       assert.ok(!said.includes(lemma), `${lemma} is on the card`);
@@ -109,6 +113,37 @@ describe('the lines of the plan', () => {
     );
     const { lines } = await read(store);
     assert.deepEqual(lines[0]?.details, ['3 words and 1 rule']);
+  });
+
+  it('name the new words, so that the learner knows what waits', async () => {
+    const { lines } = await read(await storeWith({ words: [word('istasyon'), word('hesap')] }));
+    const line = lines.find(({ part }) => part === 'new');
+    assert.equal(line?.named?.text, `2 new words: ${SLOT}`);
+    assert.deepEqual(line?.named?.names.split(', ').toSorted(), ['hesap', 'istasyon']);
+    assert.deepEqual(line?.details, []);
+  });
+
+  it('count the new words as soon as one was met, because then its name is the answer', async () => {
+    const store = await storeWith({ words: [word('istasyon'), word('hesap')] });
+    const { page, lines } = await read(store);
+    const met = page.today.full.steps.filter((step) => step.kind === 'first-recall');
+    assert.equal(met.length, 2);
+    const [first] = met;
+    const steps = page.today.full.steps.filter((step) => step.kind !== 'meet-word' || step.itemKey !== first?.itemKey);
+    const rest = { ...page.today, full: { ...page.today.full, steps } };
+    const planner = { planToday: async () => rest };
+    const next = await readPlan(store, { planner, content: content(), profile: null, glossLang: 'en', now: NOW });
+    assert.deepEqual(next.newWords, []);
+    const [line] = planLineTexts({
+      today: rest,
+      newWords: next.newWords,
+      units: [],
+      explainIn: 'en',
+      language: 'Turkish',
+      t: copy('practice'),
+    });
+    assert.deepEqual([line?.named, line?.details], [null, ['2 new words']]);
+    assert.notEqual(lines[0]?.named, null);
   });
 
   it('say every reason of the engine in both languages', async () => {
@@ -136,6 +171,7 @@ describe('the lines of the plan', () => {
         };
         const [line] = planLineTexts({
           today,
+          newWords: [],
           units: [unit(1)],
           explainIn: lng,
           language: 'Turkish',
@@ -145,6 +181,35 @@ describe('the lines of the plan', () => {
         assert.match(why, /^\p{Lu}.*\.$/u, `${lng} ${JSON.stringify(reason)}`);
       }
     }
+  });
+});
+
+describe('the headline', () => {
+  it('counts words and not the steps they take', async () => {
+    const { page, title } = await read(await storeWith({ words: [word('istasyon'), word('hesap')] }));
+    assert.equal(page.today.full.steps.length, 4);
+    assert.equal(title, '2 words');
+  });
+
+  it('counts a rule once, with all its exercises, and leaves out the sentence at the end', async () => {
+    const store = await storeWith({ source: 'course', words });
+    const { page, title } = await read(store);
+    assert.ok(page.today.full.steps.length > 6);
+    assert.equal(title, '3 words and 1 rule');
+  });
+
+  it('counts a word once that is asked in both directions', async () => {
+    const { page } = await read(await withDueWords());
+    const steps = ['w:tr:durak:en:r', 'w:tr:durak:en:p'].map((itemKey) => ({ kind: 'review-word' as const, itemKey }));
+    const today = { ...page.today, full: { ...page.today.full, steps } };
+    assert.equal(planTitle({ today, language: 'Turkish', t: copy('practice') }), '1 word');
+  });
+
+  it('names the sentence when that is all', async () => {
+    const { page } = await read(await withDueWords());
+    const step = { kind: 'exercise', itemKey: 's:tr:tr.a1.01', exerciseId: 'x', why: 'production' } as const;
+    const today = { ...page.today, full: { ...page.today.full, steps: [step] } };
+    assert.equal(planTitle({ today, language: 'Turkish', t: copy('practice') }), 'One sentence into Turkish');
   });
 });
 
