@@ -12,17 +12,19 @@ import { formatDay } from '#app/lib/shared-courses/format-day';
 
 export interface CourseClaimsProps {
   course: OwnCourse;
+  /** This device made it. What any other course says about its writer is only its own word. */
+  isMadeHere: boolean;
   /** The fluent person who read this version, or null. For a shared course it is the server's word, not the file's. */
   readBy: string | null;
 }
 
-export function CourseClaims({ course, readBy }: CourseClaimsProps) {
+export function CourseClaims({ course, isMadeHere, readBy }: CourseClaimsProps) {
   const { t, i18n } = useTranslation('own');
   const { madeBy, checked, lang, rough } = course;
   const day = formatDay(madeBy.day, { uiLanguage: i18n.language, withYear: true });
-  /** What a pasted course or a file says about its writer is only a claim, and is called one. */
+  /** A pasted answer, a file and a course by others can claim any model, so that is called a claim. */
   function writtenSentence(): string {
-    const isClaim = madeBy.how !== 'run';
+    const isClaim = !isMadeHere || madeBy.how !== 'run';
     if (madeBy.advanced === PASTED_MODEL) return t(isClaim ? 'writtenByChatFile' : 'writtenByChat', { day });
     return t(isClaim ? 'writtenByFile' : 'writtenBy', { model: modelName(madeBy.advanced), day });
   }
