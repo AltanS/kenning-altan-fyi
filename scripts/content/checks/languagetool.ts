@@ -13,6 +13,7 @@ import { rightSentences, type PlacedItem } from '../items';
 import type { Corpus } from '../load';
 import { collector, type Finding } from '../report';
 import { ToolMissing } from '../zemberek/runner';
+import { phraseTexts } from './phrases';
 
 export interface Match {
   offset: number;
@@ -99,7 +100,10 @@ function sentences(corpus: Corpus, items: readonly PlacedItem[], lang: LtLang): 
   const fromBank = corpus.sentences
     .filter((list) => list.isTarget)
     .flatMap(({ file, value }) => value.filter((row) => row.lang === lang).map((row) => ({ file, id: row.id, text: row.text })));
-  return [...fromItems, ...fromRules, ...fromWords, ...fromBank];
+  const fromPhrases = corpus.phrases
+    .filter((list) => list.isTarget)
+    .flatMap(({ file, value }) => value.flatMap((phrase) => phraseTexts(phrase, lang).map((text) => ({ file, id: phrase.id, text }))));
+  return [...fromItems, ...fromRules, ...fromWords, ...fromBank, ...fromPhrases];
 }
 
 export function languageToolSentences(corpus: Corpus, items: readonly PlacedItem[]): number {

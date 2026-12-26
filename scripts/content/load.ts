@@ -10,9 +10,9 @@ import { z } from 'zod';
 import { LANGS, type Lang } from '#app/lib/lang';
 import type { JsonValue } from '#app/lib/json';
 import type { ErrorTag, Scene, Unit } from '#app/lib/tutor/types';
-import type { Concept, SentenceRow } from '#app/lib/dictionary/contracts';
+import type { Concept, Phrase, SentenceRow } from '#app/lib/dictionary/contracts';
 import {
-  conceptSchema, functionWordsSchema, namesSchema, sceneSchema, sentenceSchema, tagFileSchema, unitSchema,
+  conceptSchema, functionWordsSchema, namesSchema, phraseSchema, sceneSchema, sentenceSchema, tagFileSchema, unitSchema,
   type FunctionWords,
 } from '../../content/schema';
 import { decisionsSchema, recordSchema, type BlindRecord, type Decision } from './blind/record';
@@ -32,6 +32,8 @@ export interface Corpus {
   scenes: Loaded<Scene>[];
   concepts: Loaded<Concept[]>[];
   sentences: Loaded<SentenceRow[]>[];
+  /** The phrasebook, content/phrases/<topic>.json. */
+  phrases: Loaded<Phrase[]>[];
   tags: Map<Lang, ErrorTag[]>;
   functionWords: FunctionWords;
   names: string[];
@@ -45,7 +47,7 @@ export function loadCorpus(path: string): Corpus {
   const target = resolve(path);
   if (!existsSync(target)) throw new Error(`No such file or directory: ${path}`);
   const corpus: Corpus = {
-    units: [], scenes: [], concepts: [], sentences: [], tags: new Map(), functionWords: {}, names: [], findings: [],
+    units: [], scenes: [], concepts: [], sentences: [], phrases: [], tags: new Map(), functionWords: {}, names: [], findings: [],
     records: new Map(), decisions: new Map(),
   };
   const isFile = statSync(target).isFile();
@@ -96,6 +98,10 @@ function readOne(corpus: Corpus, file: string, isTarget: boolean): void {
     return readInto(corpus, file, decisionsSchema, json, (value) => corpus.decisions.set(name.slice(0, -'.decisions.json'.length), value));
   }
   const loaded = { file, json, isTarget };
+  // By folder, not by shape: a broken phrase must not be read as a broken concept.
+  if (basename(dirname(file)) === 'phrases') {
+    return readInto(corpus, file, z.array(phraseSchema), json, (value) => corpus.phrases.push({ ...loaded, value }));
+  }
   if (Array.isArray(json)) return readInto(corpus, file, z.array(conceptSchema), json, (value) => corpus.concepts.push({ ...loaded, value }));
   if (z.looseObject({ turns: z.array(z.json()) }).safeParse(json).success) {
     return readInto(corpus, file, sceneSchema, json, (value) => corpus.scenes.push({ ...loaded, value }));

@@ -1,6 +1,6 @@
 /** What is in a content tree per language, against the floors. Counts before checks: the build checks first. */
 import { LANGS, type Lang } from '#app/lib/lang';
-import { FLOOR, TARGET, lexiconShortfalls, sentenceShortfall, unitShortfall, type Shortfall } from './floors';
+import { FLOOR, TARGET, lexiconShortfalls, phraseShortfall, sentenceShortfall, unitShortfall, type Shortfall } from './floors';
 import type { Corpus } from './load';
 
 function verdict(name: string, shortfalls: readonly Shortfall[]): string {
@@ -25,5 +25,9 @@ function languageLines(corpus: Corpus, lang: Lang): string[] {
 
 export function formatList(corpus: Corpus): string[] {
   const concepts = corpus.concepts.flatMap((list) => list.value);
-  return LANGS.flatMap((lang) => languageLines(corpus, lang)).concat(['word list', verdict('lexicon', lexiconShortfalls(concepts))]);
+  return LANGS.flatMap((lang) => languageLines(corpus, lang)).concat([
+    'word list',
+    verdict('lexicon', lexiconShortfalls(concepts)),
+    verdict('phrases', [phraseShortfall(corpus.phrases.flatMap((list) => list.value))]),
+  ]);
 }

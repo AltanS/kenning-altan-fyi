@@ -8,6 +8,7 @@ import type { ExerciseItem, FormItem, Unit } from '#app/lib/tutor/types';
 import { keysOf, rightSentences, wordsOf, type PlacedItem } from '../items';
 import type { Corpus } from '../load';
 import { collector, type Finding, type Say } from '../report';
+import { phraseTexts } from './phrases';
 import { formWord, headOfLemma, holds, type Claim } from '../zemberek/claim';
 import { holdsQuestion, questionWords } from '../zemberek/question';
 import { slotMorphemes, isVerbSlot, questionMorphemes } from '../zemberek/slots';
@@ -34,6 +35,9 @@ function checkWords(corpus: Corpus, items: readonly PlacedItem[], morphology: Mo
     ...corpus.sentences
       .filter((list) => list.isTarget)
       .flatMap(({ file, value }) => value.filter((row) => row.lang === TR).map((row) => ({ file, id: row.id, text: row.text }))),
+    ...corpus.phrases
+      .filter((list) => list.isTarget)
+      .flatMap(({ file, value }) => value.flatMap((phrase) => phraseTexts(phrase, TR).map((text) => ({ file, id: phrase.id, text })))),
     ...corpus.concepts.filter((list) => list.isTarget).flatMap(({ file, value }) =>
       value.flatMap((concept) => [
         { file, id: concept.id, text: concept.example.tr },

@@ -15,7 +15,7 @@ import { importAnswers, writeRecords } from '../../scripts/content/blind/import'
 import { targetOwners, unsolvedReason } from '../../scripts/content/blind/owners';
 import { blindConfig } from '../../scripts/content/checks/blind';
 import { formatList } from '../../scripts/content/list';
-import { reviewPage } from '../../scripts/content/review/page';
+import { phraseReviewPage, reviewPage } from '../../scripts/content/review/page';
 import { loadCorpus } from '../../scripts/content/load';
 import { buildContentPacks, writeContentPacks } from '../../scripts/content/pack/build';
 import { eligible } from '../../scripts/content/pack/eligible';
@@ -97,7 +97,7 @@ export function registerContentCommands(program: Command): void {
 
   content
     .command('review <lang>')
-    .description('Write one HTML page of a language for a person to read and mark on a phone')
+    .description('Write one HTML page for a person to read and mark on a phone: a language, or "phrases"')
     .requiredOption('--out <folder>', 'where the page goes, outside the content tree')
     .option('--content <path>', 'the content to show', 'content')
     .option('--questions <file>', "the author's open questions, FOR-THE-READER.md")
@@ -174,13 +174,21 @@ function importBlind(folder: string, flags: ImportFlags): void {
   console.log(states.map((state) => `${state.id}: ${state.reason ?? 'blind2 recorded'}`).join('\n'));
 }
 
-function review(lang: string, flags: ReviewFlags): void {
-  if (!isLang(lang)) throw new Error(`lang must be one of: ${LANGS.join(', ')}`);
-  const questions = flags.questions === undefined ? null : readFileSync(flags.questions, 'utf8');
-  const page = reviewPage(loadCorpus(flags.content), { lang, questions });
-  mkdirSync(flags.out, { recursive: true });
-  const file = join(flags.out, `review-${lang}.html`);
+function writePage(out: string, name: string, page: string): string {
+  mkdirSync(out, { recursive: true });
+  const file = join(out, `review-${name}.html`);
   writeFileSync(file, page);
+  return file;
+}
+
+function review(lang: string, flags: ReviewFlags): void {
+  if (lang === 'phrases') {
+    console.log(writePage(flags.out, lang, phraseReviewPage(loadCorpus(flags.content))));
+    return;
+  }
+  if (!isLang(lang)) throw new Error(`lang must be one of: ${LANGS.join(', ')}, phrases`);
+  const questions = flags.questions === undefined ? null : readFileSync(flags.questions, 'utf8');
+  const file = writePage(flags.out, lang, reviewPage(loadCorpus(flags.content), { lang, questions }));
   console.log(`${file}${questions === null ? ', without open questions: pass --questions to add them' : ''}`);
 }
 

@@ -8,7 +8,7 @@ import type { Tools } from '../run';
 
 export function proofread(rows: readonly SentenceRow[], names: string[], tools: Pick<Tools, 'languageTool' | 'morphology'>): SentenceRow[] {
   const corpus: Corpus = {
-    units: [], scenes: [], concepts: [], tags: new Map(), functionWords: {}, names, findings: [],
+    units: [], scenes: [], concepts: [], phrases: [], tags: new Map(), functionWords: {}, names, findings: [],
     records: new Map(), decisions: new Map(),
     sentences: [{ file: 'bank', value: [...rows], json: null, isTarget: true }],
   };
