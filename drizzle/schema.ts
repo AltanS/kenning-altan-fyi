@@ -91,6 +91,11 @@ export * from './schema/user-profiles';
 // JSON under a compare-and-swap version. Reached through `getRawDb()`.
 export * from './schema/sync';
 
+// Sync version 2: one counter row per account and one row per synced row, with
+// the device's own stamp. It runs beside the document above, which only old app
+// builds still write. Reached through `getRawDb()`.
+export * from './schema/sync-v2';
+
 // The reader's own search log: what they looked up, when, and what it
 // answered. One row per distinct search per user, capped on every write. It is
 // its own table rather than a member of the sync document, for the reasons in

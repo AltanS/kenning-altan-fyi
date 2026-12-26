@@ -1,0 +1,110 @@
+[
+  {
+    "id": "es.gustar.agree",
+    "unit": "es.a1.09",
+    "ask": {
+      "en": "Is it one thing or several?",
+      "de": "Ist es eine Sache oder sind es mehrere?"
+    },
+    "say": {
+      "en": "The verb follows the thing. One thing or an action takes gusta, several things take gustan.",
+      "de": "Das Verb richtet sich nach der Sache. Eine Sache oder Tätigkeit: gusta. Mehrere Sachen: gustan."
+    }
+  },
+  {
+    "id": "es.gustar.subject",
+    "unit": "es.a1.09",
+    "ask": {
+      "en": "What is it that pleases?",
+      "de": "Was ist es, das gefällt?"
+    },
+    "say": {
+      "en": "The person is not the subject. The person is a small word before the verb: me gusta, te gusta, le gusta.",
+      "de": "Die Person ist nicht das Subjekt. Sie steht als kleines Wort vor dem Verb: me gusta, te gusta, le gusta."
+    }
+  },
+  {
+    "id": "es.gustar.article",
+    "unit": "es.a1.09",
+    "ask": {
+      "en": "What goes before the noun?",
+      "de": "Was steht vor dem Nomen?"
+    },
+    "say": {
+      "en": "For things in general Spanish keeps the article: el café, los gatos.",
+      "de": "Bei Dingen im Allgemeinen behält das Spanische den Artikel: el café, los gatos."
+    }
+  },
+  {
+    "id": "es.gustar.small-word",
+    "unit": "es.a1.09",
+    "ask": {
+      "en": "Which small word stands before the verb?",
+      "de": "Welches kleine Wort steht vor dem Verb?"
+    },
+    "say": {
+      "en": "The small word stays when you name the person: a Ana le gusta.",
+      "de": "Das kleine Wort bleibt, auch wenn du die Person nennst: a Ana le gusta."
+    }
+  },
+  {
+    "id": "es.gustar.a-missing",
+    "unit": "es.a1.09",
+    "ask": {
+      "en": "What goes before the person?",
+      "de": "Was steht vor der Person?"
+    },
+    "say": {
+      "en": "The person who likes something comes with a: a Ana le gusta, a mi hermano le gusta.",
+      "de": "Vor der Person, der etwas gefällt, steht a: a Ana le gusta, a mi hermano le gusta."
+    }
+  },
+  {
+    "id": "es.gustar.which-person",
+    "unit": "es.a1.09",
+    "ask": {
+      "en": "Who likes it?",
+      "de": "Wem gefällt es?"
+    },
+    "say": {
+      "en": "me is for me, te for you, le for one other person, nos for us, os for all of you, les for several people.",
+      "de": "me steht für mich, te für dich, le für eine andere Person, nos für uns, os für euch, les für mehrere."
+    }
+  },
+  {
+    "id": "es.gustar.action",
+    "unit": "es.a1.09",
+    "ask": {
+      "en": "What form does the action take?",
+      "de": "Welche Form hat die Tätigkeit?"
+    },
+    "say": {
+      "en": "An action stays in its basic form, directly after gusta: me gusta bailar.",
+      "de": "Eine Tätigkeit steht in der Grundform direkt nach gusta: me gusta bailar."
+    }
+  },
+  {
+    "id": "es.neg.before-small-word",
+    "unit": "es.a1.09",
+    "ask": {
+      "en": "Where does no go?",
+      "de": "Wo steht no?"
+    },
+    "say": {
+      "en": "No comes first, before the small word: no me gusta.",
+      "de": "No steht vorn, noch vor dem kleinen Wort: no me gusta."
+    }
+  },
+  {
+    "id": "es.gender.article",
+    "unit": "es.a1.02",
+    "ask": {
+      "en": "Is the noun masculine or feminine?",
+      "de": "Ist das Nomen maskulin oder feminin?"
+    },
+    "say": {
+      "en": "The article follows the noun: el or los, la or las.",
+      "de": "Der Artikel richtet sich nach dem Nomen: el oder los, la oder las."
+    }
+  }
+]

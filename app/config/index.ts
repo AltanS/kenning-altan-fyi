@@ -137,6 +137,17 @@ export const CONFIG = {
   },
 
   /**
+   * Downloadable packs
+   *
+   * The folder that is served as `/packs/`: engines, word lists and courses,
+   * with `manifest.json` beside them. In production it is a volume, never a part
+   * of the image. `/api/ready` compares the two.
+   */
+  packs: {
+    dir: optionalEnv('PACKS_DIR', 'packs'),
+  },
+
+  /**
    * Logging Configuration
    */
   logging: {
@@ -152,3 +163,17 @@ export const CONFIG = {
 } as const;
 
 export type Config = typeof CONFIG;
+
+/**
+ * Throws when a value that the running server needs is missing.
+ *
+ * WHY IT EXISTS. `CONFIG` reads the session secret only when it is used, so that
+ * `pnpm build` can load the server bundle with an empty environment. The price
+ * would be a server that starts without its secret and fails later, one reader
+ * at a time. This is the check that keeps that failure at the start, where the
+ * deploy sees it. `drizzle/db.ts` calls it before the first connection.
+ */
+export function assertStartConfig(): void {
+  // The getter throws in production when `SESSION_SECRET` is not set.
+  if (CONFIG.session.secret === '') throw new Error('SESSION_SECRET is empty');
+}

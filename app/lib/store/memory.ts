@@ -1,0 +1,278 @@
+/**
+ * The in-memory store, for tests and for a page that shows a component on its own.
+ *
+ * It keeps the promises of the ports exactly as the Dexie store does. One contract suite runs against
+ * both (tests/unit/store/store-contract.ts), so a screen that works here works on a device. It has no
+ * second tab, and a reload empties it.
+ */
+import type { JsonValue } from '#app/lib/json';
+import { reportError } from '#app/lib/report-error';
+import { DAY_MS, type Card, type FoldCard, type ReviewEvent } from '#app/lib/tutor/types';
+import { parseKv, parseOwner, type KvKey } from './kv-values';
+import {
+  HISTORY_KEEP,
+  HISTORY_MAX_AGE_DAYS,
+  type Cards,
+  type Collection,
+  type Device,
+  type Live,
+  type ReviewLog,
+  type RowCollection,
+  type Rows,
+  type Store,
+  type Stored,
+} from './ports';
+import { isSameValue } from './same-value';
+import {
+  adoptedOwner,
+  compareIds,
+  duplicateEvent,
+  editedRow,
+  indexFor,
+  isLive,
+  tombstoneOf,
+  toEvent,
+  toStored,
+  toStoredList,
+  visible,
+  type SavedEvent,
+  type SavedRow,
+} from './saved-row';
+import { StoreError } from './store-error';
+
+export interface MemoryStoreOptions {
+  /** Without a fold the log is kept and no card is written. A test that reads cards passes one. */
+  fold?: FoldCard;
+  now?: () => number;
+}
+
+type Tables = { [C in RowCollection]: Map<string, SavedRow<Rows[C]>> };
+
+interface Memory {
+  deviceId: string;
+  now: () => number;
+  tables: Tables;
+  events: Map<string, SavedEvent>;
+  cards: Map<string, Card>;
+  kv: Map<KvKey, JsonValue>;
+  watchers: Set<() => void>;
+  isErased: boolean;
+}
+
+export function createMemoryStore({ fold = () => null, now = Date.now }: MemoryStoreOptions = {}): Store {
+  const deviceId = crypto.randomUUID();
+  const memory: Memory = {
+    deviceId,
+    now,
+    tables: {
+      lists: new Map(),
+      listItems: new Map(),
+      notes: new Map(),
+      favorites: new Map(),
+      history: new Map(),
+      documents: new Map(),
+      profile: new Map(),
+      items: new Map(),
+    },
+    events: new Map(),
+    cards: new Map(),
+    kv: new Map([['deviceId', deviceId]]),
+    watchers: new Set(),
+    isErased: false,
+  };
+  return {
+    rows: memoryRows(memory),
+    reviews: memoryReviews(memory, fold),
+    cards: memoryCards(memory),
+    kv: {
+      get: (key) => read(memory, () => parseKv(key, memory.kv.get(key))),
+      set: (key, value) => write(memory, () => void memory.kv.set(key, structuredClone(value))),
+    },
+    device: memoryDevice(memory),
+    live: { watch: (query, onValue, onError) => watch({ memory, query, onValue, onError }) },
+  };
+}
+
+/** Answers are copies, as from IndexedDB, so a caller that changes one changes nothing in the store. */
+async function read<T>(memory: Memory, work: () => T): Promise<T> {
+  if (memory.isErased) throw new StoreError({ kind: 'closed', message: 'The store was erased.' });
+  return structuredClone(work());
+}
+
+/** `work` has no await in it, so no other write can land in the middle. That is its transaction. */
+async function write<T>(memory: Memory, work: () => T): Promise<T> {
+  const answer = await read(memory, work);
+  for (const refresh of memory.watchers) refresh();
+  return answer;
+}
+
+function memoryRows(memory: Memory): Store['rows'] {
+  const { lists, listItems, history } = memory.tables;
+  return {
+    lists: {
+      ...collection(memory, 'lists'),
+      remove: (id) =>
+        write(memory, () => {
+          entomb({ memory, table: lists, id });
+          const items = toStoredList([...listItems.values()]).filter((item) => item.listId === id);
+          for (const item of items) entomb({ memory, table: listItems, id: item.id });
+        }),
+    },
+    listItems: collection(memory, 'listItems'),
+    notes: collection(memory, 'notes'),
+    favorites: collection(memory, 'favorites'),
+    history: {
+      ...collection(memory, 'history'),
+      put: (row) =>
+        write(memory, () => {
+          const saved = save({ memory, table: history, row });
+          pruneHistory(memory);
+          return saved;
+        }),
+    },
+    documents: collection(memory, 'documents'),
+    profile: collection(memory, 'profile'),
+    items: collection(memory, 'items'),
+  };
+}
+
+function collection<C extends RowCollection>(memory: Memory, name: C): Collection<Rows[C]> {
+  const table: Tables[C] = memory.tables[name];
+  return {
+    get: (id) => read(memory, () => toStored(table.get(id))),
+    list: () => read(memory, () => toStoredList([...table.values()])),
+    where: (field, value) =>
+      read(memory, () => {
+        indexFor({ collection: name, field });
+        return toStoredList([...table.values()].filter((row) => isLive(row) && row[field] === value));
+      }),
+    put: (row) => write(memory, () => save({ memory, table, row })),
+    remove: (id) => write(memory, () => entomb({ memory, table, id })),
+  };
+}
+
+interface TableOf<T> {
+  memory: Memory;
+  table: Map<string, SavedRow<T>>;
+}
+
+function save<T extends { id: string }>({ memory, table, row }: TableOf<T> & { row: T }): Stored<T> {
+  const edit = { deviceId: memory.deviceId, at: memory.now() };
+  const next = editedRow({ row: structuredClone(row), current: table.get(row.id), edit });
+  table.set(row.id, next);
+  return visible(next);
+}
+
+function entomb<T>({ memory, table, id }: TableOf<T> & { id: string }): void {
+  const current = table.get(id);
+  if (!isLive(current)) return;
+  table.set(id, tombstoneOf({ id, lamport: current.lamport }, { deviceId: memory.deviceId, at: memory.now() }));
+}
+
+/** Pruned entries leave no tombstone: they are old, the reader did not delete them. */
+function pruneHistory({ tables, now }: Memory): void {
+  const oldestFirst = toStoredList([...tables.history.values()]).toSorted((a, b) => a.at - b.at);
+  const cutoff = now() - HISTORY_MAX_AGE_DAYS * DAY_MS;
+  const surplus = oldestFirst.length - HISTORY_KEEP;
+  for (const [index, entry] of oldestFirst.entries()) {
+    if (entry.at < cutoff || index < surplus) tables.history.delete(entry.id);
+  }
+}
+
+function memoryReviews(memory: Memory, fold: FoldCard): ReviewLog {
+  const { events, cards } = memory;
+  const log = () => inLogOrder([...events.values()].map((event) => toEvent(event)));
+  return {
+    append: (event) =>
+      write(memory, () => {
+        if (events.has(event.id)) throw duplicateEvent(event.id);
+        const ofItem = inLogOrder([...log().filter((known) => known.itemKey === event.itemKey), event]);
+        // Folded before anything is written: a fold that throws must leave no event behind.
+        const card = fold(event.itemKey, structuredClone(ofItem));
+        events.set(event.id, { ...structuredClone(event), dirty: 1 });
+        if (card === null) cards.delete(event.itemKey);
+        if (card !== null) cards.set(event.itemKey, structuredClone(card));
+        return card;
+      }),
+    recent: (limit) => read(memory, () => log().toReversed().slice(0, limit)),
+    since: (time) => read(memory, () => log().filter((event) => event.at >= time)),
+    forItem: (itemKey) => read(memory, () => log().filter((event) => event.itemKey === itemKey)),
+  };
+}
+
+/** By time, then id. */
+function inLogOrder(events: readonly ReviewEvent[]): ReviewEvent[] {
+  return events.toSorted((a, b) => a.at - b.at || compareIds(a.id, b.id));
+}
+
+function memoryCards(memory: Memory): Cards {
+  const { cards } = memory;
+  const between = (fromDay: number, toDay: number) =>
+    [...cards.values()]
+      .filter((card) => card.dueDay >= fromDay && card.dueDay <= toDay)
+      .toSorted((a, b) => a.dueDay - b.dueDay || compareIds(a.itemKey, b.itemKey));
+  return {
+    due: (day, limit) => read(memory, () => between(-Infinity, day).slice(0, limit)),
+    countDue: (day) => read(memory, () => between(-Infinity, day).length),
+    upcoming: (fromDay, toDay) => read(memory, () => between(fromDay, toDay)),
+    get: (itemKey) => read(memory, () => cards.get(itemKey) ?? null),
+    getMany: (itemKeys) => read(memory, () => itemKeys.map((itemKey) => cards.get(itemKey) ?? null)),
+  };
+}
+
+function memoryDevice(memory: Memory): Device {
+  const { kv, tables, events, watchers } = memory;
+  const owner = () => parseOwner(kv.get('ownerUserId'));
+  return {
+    owner: () => read(memory, owner),
+    adopt: (userId) => write(memory, () => void kv.set('ownerUserId', adoptedOwner({ current: owner(), userId }))),
+    // Nothing here ever sends a row, so every row is unsent already.
+    detach: () =>
+      write(memory, () => {
+        for (const key of ['ownerUserId', 'syncCursor', 'syncPause'] as const) kv.delete(key);
+      }),
+    unsentCount: () => read(memory, () => Object.values(tables).reduce((sum, table) => sum + table.size, events.size)),
+    erase: async () => {
+      memory.isErased = true;
+      watchers.clear();
+    },
+  };
+}
+
+interface WatchOptions<T> {
+  memory: Memory;
+  query: () => Promise<T>;
+  onValue: (value: T) => void;
+  onError: Parameters<Live['watch']>[2];
+}
+
+/** Every write runs every query again. A caller hears only of an answer that reads differently. */
+function watch<T>({ memory, query, onValue, onError = reportError }: WatchOptions<T>): () => void {
+  let last: { value: T } | null = null;
+  let newestRun = 0;
+
+  async function run(): Promise<void> {
+    newestRun += 1;
+    const thisRun = newestRun;
+    let value: T;
+    try {
+      value = await query();
+    } catch (cause) {
+      if (thisRun === newestRun) onError(cause);
+      return;
+    }
+    // A newer run has started, or the caller stopped watching.
+    if (thisRun !== newestRun) return;
+    if (last !== null && isSameValue(last.value, value)) return;
+    last = { value };
+    onValue(value);
+  }
+
+  const refresh = () => void run();
+  memory.watchers.add(refresh);
+  refresh();
+  return () => {
+    newestRun += 1;
+    memory.watchers.delete(refresh);
+  };
+}

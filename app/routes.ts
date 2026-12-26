@@ -68,6 +68,24 @@ export default [
   // surface an API client talks to.
   route('/api/build', 'routes/api.build.ts'),
 
+  // Who is signed in. PUBLIC, because "nobody" is one of its answers: the app is
+  // one static document and asks this after its first paint.
+  route('/api/me', 'routes/api.me.ts'),
+  // Whether the files of the pack manifest are on the volume. It is not the
+  // health check: a restart cannot bring a missing file back.
+  route('/api/ready', 'routes/api.ready.ts'),
+
+  // =============================================================================
+  // Sync version 2: single rows instead of one document
+  // =============================================================================
+  // Every one of them runs the same checks first, in `app/middleware/sync/serve.ts`:
+  // method, protocol version, session, expected account, request limit.
+  // `/api/v1/sync/blob` above stays for the app builds that still use it.
+  route('/api/v2/sync/push', 'routes/api.v2.sync.push.ts'),
+  route('/api/v2/sync/pull', 'routes/api.v2.sync.pull.ts'),
+  route('/api/v2/sync/carry-over', 'routes/api.v2.sync.carry-over.ts'),
+  route('/api/v2/headwords/languages', 'routes/api.v2.headwords.languages.ts'),
+
   // Public and read only, unlike the bearer-token `/api/v1/*` routes above.
   route('/api/enrichment/:headwordId', 'routes/api.enrichment.$headwordId.ts'),
 

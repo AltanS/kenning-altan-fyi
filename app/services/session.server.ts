@@ -22,7 +22,7 @@
  * restart would sign the reader out. Renewal moves `renewedAt` and never
  * `issuedAt`, which the password epoch measures against.
  */
-import { createCookieSessionStorage } from 'react-router';
+import { createCookieSessionStorage, type SessionStorage } from 'react-router';
 
 import { CONFIG } from '#app/config';
 import { SESSION_MAX_AGE_SECONDS } from '#app/lib/auth/session-renewal';
@@ -31,18 +31,36 @@ import type { SessionData, SessionUser } from '#app/types/session';
 /** The cookie's name, exported so a caller can tell whether a response already sets it. */
 export const SESSION_COOKIE_NAME = '_session';
 
+let openedStorage: SessionStorage<SessionData> | undefined;
+
+/**
+ * The storage, created at first use.
+ *
+ * NOT AT IMPORT, because creating it reads `SESSION_SECRET`, and `pnpm build`
+ * loads this module with an empty environment when it prerenders. A server
+ * without the secret still stops at its start: see `assertStartConfig`.
+ */
+function openStorage(): SessionStorage<SessionData> {
+  openedStorage ??= createCookieSessionStorage<SessionData>({
+    cookie: {
+      name: SESSION_COOKIE_NAME,
+      sameSite: 'lax',
+      path: '/',
+      httpOnly: true,
+      maxAge: SESSION_MAX_AGE_SECONDS,
+      secrets: [CONFIG.session.secret],
+      secure: CONFIG.app.isProduction,
+    },
+  });
+  return openedStorage;
+}
+
 /** Typed with `SessionData`, so `session.get('user')` returns a `SessionUser` rather than a value every caller asserts. */
-export const sessionStorage = createCookieSessionStorage<SessionData>({
-  cookie: {
-    name: SESSION_COOKIE_NAME,
-    sameSite: 'lax',
-    path: '/',
-    httpOnly: true,
-    maxAge: SESSION_MAX_AGE_SECONDS,
-    secrets: [CONFIG.session.secret],
-    secure: CONFIG.app.isProduction,
-  },
-});
+export const sessionStorage: SessionStorage<SessionData> = {
+  getSession: (cookieHeader, options) => openStorage().getSession(cookieHeader, options),
+  commitSession: (session, options) => openStorage().commitSession(session, options),
+  destroySession: (session, options) => openStorage().destroySession(session, options),
+};
 
 export const { getSession, commitSession, destroySession } = sessionStorage;
 
@@ -109,17 +127,24 @@ export async function destroyUserSession(request: Request): Promise<string> {
 /**
  * The `user` key, or `null` for anything unusable.
  *
- * IT NEVER THROWS. `getSession` REJECTS on a cookie it cannot unseal, and every
+ * IT NEVER THROWS OVER A COOKIE. `getSession` REJECTS on a cookie it cannot unseal, and every
  * caller treats that as signed out: the usual causes are a rotated
  * `SESSION_SECRET` and a truncated cookie, and both should render a signed-out
- * page rather than a 500.
+ * page rather than a 500. A MISSING secret is not such a cookie: it is a broken
+ * server, so the storage is opened outside the `try` and that error gets out.
  *
  * @param request the incoming request, read only for its cookie header.
  * @returns the stored user, or `null`.
  */
 export async function readUserSession(request: Request): Promise<SessionUser | null> {
+  const cookie = request.headers.get('cookie');
+  // A request without any cookie is signed out, and no secret is needed to know
+  // it. A prerender sends such a request, during a build that has no secret.
+  if (cookie === null) return null;
+
+  const storage = openStorage();
   try {
-    const session = await sessionStorage.getSession(request.headers.get('cookie'));
+    const session = await storage.getSession(cookie);
     return session.get('user') ?? null;
   } catch {
     return null;

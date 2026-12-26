@@ -24,6 +24,7 @@
     ".tracker/**",
     ".adr/**",
     ".react-router/**",
+    "app/vendor/bergamot/**",
     "build/**",
     "drizzle/migrations/**",
     "scripts/offline-check/**",

@@ -232,6 +232,13 @@
       "when": 1795802369750,
       "tag": "0032_stale_madame_masque",
       "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "7",
+      "when": 1798287772144,
+      "tag": "0033_overconfident_gravity",
+      "breakpoints": true
     }
   ]
 }

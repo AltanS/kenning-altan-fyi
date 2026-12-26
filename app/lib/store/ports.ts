@@ -207,6 +207,8 @@ export interface LearnerItem {
   /** The sentence the word was opened in. It becomes the gap exercise of the card. It syncs only with the learner's own rows. */
   context: string | null;
   contextGloss: string | null;
+  /** The word exactly as it stands in `context` ("durağa" for durak). Without it the gap exercise needs the dictionary form in the sentence. null when there is no context. */
+  contextForm: string | null;
   addedAt: number;
   /** On how many different days it was looked up, and when last. "Looked up twice" ranks before "looked up once". */
   lookups: number;

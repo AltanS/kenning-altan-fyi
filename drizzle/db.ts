@@ -1,8 +1,9 @@
 import 'dotenv/config';
+import { QueryPromise } from 'drizzle-orm';
 import { drizzle } from 'drizzle-orm/node-postgres';
 import pg from 'pg';
 import * as schema from './schema';
-import { CONFIG } from '#config';
+import { assertStartConfig, CONFIG } from '#config';
 import { createServerLogger } from '@sprqvntrs/logger/server';
 import { connectWithRetry } from './pool-retry';
 
@@ -16,6 +17,13 @@ const { logger } = createServerLogger({
  *
  * Uses pg.Pool for connection pooling instead of a single client connection.
  * Pool settings are configured via environment variables (see CONFIG.database.pool).
+ *
+ * IMPORTING THIS MODULE OPENS NOTHING. A prerender runs the whole server bundle
+ * inside `pnpm build`, where there is no database and no secret, and a CLI
+ * command that never queries should not wait for one either. The object below is
+ * inert until the first query: no socket, no timer. What used to run at import,
+ * the first connection with its retries and the stats timer, now starts with
+ * the first `await poolInitialized` and the first connection.
  */
 export const pool = new pg.Pool({
   connectionString: CONFIG.database.url,
@@ -79,7 +87,10 @@ export const client = pool;
 
 // Periodic pool stats logging (every 60 seconds) - only in production
 let statsIntervalId: NodeJS.Timeout | undefined;
-if (CONFIG.app.isProduction) {
+let poolClosed = false;
+
+function startPoolStats(): void {
+  if (!CONFIG.app.isProduction || poolClosed) return;
   statsIntervalId = setInterval(() => {
     const stats = {
       total: pool.totalCount,
@@ -95,7 +106,9 @@ if (CONFIG.app.isProduction) {
   }, 60000);
 }
 
-let poolClosed = false;
+// From the first connection on, not from import: a running interval keeps a
+// process alive, and a build that prerenders has to end by itself.
+pool.once('connect', startPoolStats);
 
 /**
  * Cleanly close the database pool.
@@ -118,13 +131,19 @@ export async function closePool(): Promise<void> {
 /**
  * Initialize and verify database pool connection.
  *
+ * It checks the required configuration first, because this is the one step
+ * `server.ts` waits for before it listens. The session secret is read at first
+ * use since the storage became lazy, so without this check a server with no
+ * secret would start and then answer every reader as signed out.
+ *
  * Also ensures host-managed indexes on external-package tables (workflows
  * JSONB-tenancy index). Idempotent — safe on every boot.
  *
  * @param maxAttempts - retry budget for the initial connect. Pass `1` for
  *   fail-fast behaviour (CLI commands, tests). Default 6 ≈ ~61s worst case.
  */
-async function initializePool(maxAttempts = 6) {
+async function initializePool(maxAttempts = 6): Promise<void> {
+  assertStartConfig();
   try {
     const testClient = await connectWithRetry<pg.PoolClient>(pool, maxAttempts, { logger });
     if (!process.env.CLI_MODE) {
@@ -152,9 +171,25 @@ async function initializePool(maxAttempts = 6) {
 }
 
 /**
- * Promise that resolves when the initial pool connection succeeds and
- * `ensureHostIndexes` has run. Rejects if all retries in `connectWithRetry`
- * are exhausted. Importers that need a live DB before doing further work
- * (e.g. `server.ts` before starting pg-boss) must `await` this.
+ * The boot of the pool, as a promise that starts when somebody awaits it.
+ *
+ * `QueryPromise` is how every Drizzle query behaves: building one does nothing,
+ * awaiting it runs it. The boot runs once, however many callers await it.
  */
-export const poolInitialized: Promise<void> = initializePool();
+class PoolBoot extends QueryPromise<void> {
+  private boot: Promise<void> | undefined;
+
+  execute(): Promise<void> {
+    this.boot ??= initializePool();
+    return this.boot;
+  }
+}
+
+/**
+ * Resolves when the first pool connection succeeds and `ensureHostIndexes` has
+ * run. Rejects when the configuration is incomplete or all retries in
+ * `connectWithRetry` are used up. Importers that need a live DB before doing
+ * further work (e.g. `server.ts` before starting pg-boss) must `await` this.
+ * Nothing happens until one of them does.
+ */
+export const poolInitialized: Promise<void> = new PoolBoot();

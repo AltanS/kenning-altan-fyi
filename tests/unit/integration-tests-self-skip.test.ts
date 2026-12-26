@@ -27,6 +27,13 @@
  *   20 MB WikDict file that the repository does not carry, so its precondition is
  *   a path to that file, not a server or a database. The same reasoning applies:
  *   a case must still name the thing it needs, inline, where a reader can see it.
+ *
+ * THE FOLDERS THAT REFUSE INSTEAD OF SKIPPING
+ *   `sync/` and `signup/` prove that no row is lost and that no account sees
+ *   another one. A run that skips them must not look like a run that passed, so
+ *   without `PG_URL` they FAIL. Their harness throws when it is imported. For
+ *   them this guard therefore demands the opposite: the harness is the first
+ *   import, and no case can skip.
  */
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
@@ -41,6 +48,13 @@ const TEST_CASE_PATTERN = /(^|[^.\w])(it|test)\s*\(/g;
 
 /** A `skip:` option whose value mentions an environment precondition. */
 const SKIP_GUARD_PATTERN = /skip:\s*[^,\n]*(TEST_API_KEY|DB_HOST|WIKDICT_PROBE)/g;
+
+/** The folders whose harness throws without `PG_URL`. */
+const REFUSING_FOLDERS = ['sync/', 'signup/'];
+
+/** The first import of a file, which decides the database before the app loads. */
+const FIRST_IMPORT_PATTERN = /^import [^;]*;/m;
+const HARNESS_IMPORT_PATTERN = /from '(\.|\.\.\/sync)\/harness';$/;
 
 function listIntegrationTestFiles(): string[] {
   return readdirSync(INTEGRATION_DIR, { recursive: true, encoding: 'utf8' })
@@ -63,7 +77,22 @@ describe('tests/integration self-skip guard', () => {
     );
   });
 
-  for (const relativePath of testFiles) {
+  const isRefusing = (file: string): boolean => REFUSING_FOLDERS.some((folder) => file.startsWith(folder));
+
+  for (const relativePath of testFiles.filter(isRefusing)) {
+    it(`${relativePath}: refuses to run without PG_URL, and skips nothing`, () => {
+      const source = readFileSync(join(INTEGRATION_DIR, relativePath), 'utf8');
+      const remedy =
+        `${relativePath}: import './harness' first, because it throws without PG_URL and names the database ` +
+        'before the app loads, and give no case a skip option.';
+
+      assert.ok(countMatches(source, TEST_CASE_PATTERN) > 0, remedy);
+      assert.match(source.match(FIRST_IMPORT_PATTERN)?.[0] ?? '', HARNESS_IMPORT_PATTERN, remedy);
+      assert.equal(countMatches(source, /\bskip\b\s*[:(]/g), 0, remedy);
+    });
+  }
+
+  for (const relativePath of testFiles.filter((file) => !isRefusing(file))) {
     it(`${relativePath}: every test case declares an environment precondition`, () => {
       const source = readFileSync(join(INTEGRATION_DIR, relativePath), 'utf8');
       const caseCount = countMatches(source, TEST_CASE_PATTERN);

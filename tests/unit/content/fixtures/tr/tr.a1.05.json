@@ -1,0 +1,458 @@
+{
+  "schema": 1,
+  "id": "tr.a1.05",
+  "lang": "tr",
+  "order": 5,
+  "level": "A1",
+  "title": {"en": "Where to: okula, eve, Ankara'ya", "de": "Wohin: okula, eve, Ankara'ya"},
+  "goal": {"en": "Say where you are going and who gets something.", "de": "Du sagst, wohin du gehst und wer etwas bekommt."},
+  "requires": ["tr.a1.03", "tr.a1.04"],
+  "rule": {
+    "short": {
+      "en": "The goal takes -e or -a. After a vowel it is -ye or -ya.",
+      "de": "Das Ziel bekommt -e oder -a. Nach einem Vokal heißt es -ye oder -ya."
+    },
+    "body": {
+      "en": "Turkish has no word for \"to\". It puts an ending on the noun.\n\nThe last vowel of the word decides. After e, i, ö or ü the ending is {-e}: {ev}, {eve}. After a, ı, o or u it is {-a}: {okul}, {okula}. If the word ends in a vowel, a y goes in between: {araba}, {arabaya}. After a name comes an apostrophe: {Ankara'ya}.\n\nThe same ending marks the person who gets something: {Ali'ye bir kitap veriyorum.} Some verbs always want it, for example {binmek}, to get on, and {bakmak}, to look at.\n\nKeep the two endings apart. {Okuldayım} says where I am. {Okula gidiyorum} says where I am going.",
+      "de": "Das Türkische hat kein Wort für \"nach\" oder \"zu\". Es hängt eine Endung an das Nomen.\n\nDer letzte Vokal im Wort entscheidet. Nach e, i, ö oder ü heißt die Endung {-e}: {ev}, {eve}. Nach a, ı, o oder u heißt sie {-a}: {okul}, {okula}. Endet das Wort auf einen Vokal, steht ein y dazwischen: {araba}, {arabaya}. Nach einem Namen kommt ein Apostroph: {Ankara'ya}.\n\nDieselbe Endung zeigt die Person, die etwas bekommt: {Ali'ye bir kitap veriyorum.} Manche Verben verlangen sie immer, zum Beispiel {binmek}, einsteigen, und {bakmak}, ansehen.\n\nHalte die zwei Endungen auseinander. {Okuldayım} sagt, wo ich bin. {Okula gidiyorum} sagt, wohin ich gehe."
+    },
+    "table": {
+      "head": [
+        {
+          "en": "Word",
+          "de": "Wort"
+        },
+        {
+          "en": "Where?",
+          "de": "Wo?"
+        },
+        {
+          "en": "Where to?",
+          "de": "Wohin?"
+        }
+      ],
+      "rows": [
+        [
+          "ev",
+          "evde",
+          "eve"
+        ],
+        [
+          "okul",
+          "okulda",
+          "okula"
+        ],
+        [
+          "market",
+          "markette",
+          "markete"
+        ],
+        [
+          "araba",
+          "arabada",
+          "arabaya"
+        ],
+        [
+          "bahçe",
+          "bahçede",
+          "bahçeye"
+        ],
+        [
+          "İzmir",
+          "İzmir'de",
+          "İzmir'e"
+        ]
+      ]
+    },
+    "examples": [
+      {
+        "target": "Okula gidiyorum.",
+        "gloss": {
+          "en": "I am going to school.",
+          "de": "Ich gehe zur Schule.",
+          "es": "Voy a la escuela."
+        }
+      },
+      {
+        "target": "Akşam eve dönüyoruz.",
+        "gloss": {
+          "en": "We go back home in the evening.",
+          "de": "Am Abend gehen wir nach Hause zurück.",
+          "es": "Por la noche volvemos a casa."
+        }
+      },
+      {
+        "target": "Ayşe yarın Ankara'ya gidiyor.",
+        "gloss": {
+          "en": "Ayşe is going to Ankara tomorrow.",
+          "de": "Ayşe fährt morgen nach Ankara.",
+          "es": "Ayşe va a Ankara mañana."
+        }
+      },
+      {
+        "target": "Ali'ye bir kitap veriyorum.",
+        "gloss": {
+          "en": "I am giving Ali a book.",
+          "de": "Ich gebe Ali ein Buch.",
+          "es": "Le doy un libro a Ali."
+        }
+      }
+    ],
+    "contrast": {
+      "en": {
+        "en": "English says \"to school\" but only \"home\". Turkish always uses the ending, also for home: {eve}.",
+        "de": "Im Englischen heißt es \"to school\", aber nur \"home\". Das Türkische nutzt immer die Endung, auch bei nach Hause: {eve}."
+      },
+      "de": {
+        "en": "German chooses between \"nach\", \"zu\", \"in\" and \"auf\". Turkish has one ending for all of them.",
+        "de": "Im Deutschen wählst du zwischen nach, zu, in und auf. Im Türkischen gibt es dafür eine einzige Endung."
+      },
+      "es": {
+        "en": "Spanish puts \"a\" before the noun and keeps the article: \"a la escuela\". Turkish has no article, and the ending comes after the noun.",
+        "de": "Im Spanischen steht \"a\" vor dem Nomen, mit Artikel: \"a la escuela\". Das Türkische hat keinen Artikel, und die Endung steht hinter dem Nomen."
+      }
+    }
+  },
+  "tags": [
+    "tr.case.loc-for-dat",
+    "tr.case.dat-for-loc",
+    "tr.case.missing-dat",
+    "tr.buffer.y",
+    "tr.harmony.two",
+    "tr.loc.consonant",
+    "tr.order.verb-last"
+  ],
+  "vocab": ["doctor", "bank.money", "sea", "board.classroom", "get-on", "look-at", "give", "go-back"],
+  "items": [
+    {
+      "id": "tr.a1.05.01", "type": "choose",
+      "sentence": "Her sabah ___ gidiyorum.",
+      "gloss": {"en": "I go to school every morning.", "de": "Ich gehe jeden Morgen zur Schule.", "es": "Voy a la escuela todas las mañanas."},
+      "accepted": ["okula"],
+      "wrong": [
+        {"answer": "okulda", "tag": "tr.case.loc-for-dat"},
+        {"answer": "okule", "tag": "tr.harmony.two"},
+        {"answer": "okul", "tag": "tr.case.missing-dat"}
+      ]
+    },
+    {
+      "id": "tr.a1.05.02", "type": "choose",
+      "sentence": "Akşam ___ dönüyoruz.",
+      "gloss": {"en": "We go back home in the evening.", "de": "Am Abend gehen wir nach Hause zurück.", "es": "Por la noche volvemos a casa."},
+      "accepted": ["eve"],
+      "wrong": [
+        {"answer": "evde", "tag": "tr.case.loc-for-dat"},
+        {"answer": "eva", "tag": "tr.harmony.two"},
+        {"answer": "evye", "tag": "tr.buffer.y"}
+      ]
+    },
+    {
+      "id": "tr.a1.05.03", "type": "choose",
+      "sentence": "Ayşe yarın ___ gidiyor.",
+      "gloss": {"en": "Ayşe is going to Ankara tomorrow.", "de": "Ayşe fährt morgen nach Ankara.", "es": "Ayşe va a Ankara mañana."},
+      "accepted": ["Ankara'ya"],
+      "wrong": [
+        {"answer": "Ankara'da", "tag": "tr.case.loc-for-dat"},
+        {"answer": "Ankara'a", "tag": "tr.buffer.y"},
+        {"answer": "Ankara'ye", "tag": "tr.harmony.two"}
+      ]
+    },
+    {
+      "id": "tr.a1.05.04", "type": "choose",
+      "sentence": "Şimdi ___ biniyoruz.",
+      "gloss": {"en": "We are getting on the bus now.", "de": "Wir steigen jetzt in den Bus ein.", "es": "Ahora subimos al autobús."},
+      "accepted": ["otobüse"],
+      "wrong": [
+        {"answer": "otobüste", "tag": "tr.case.loc-for-dat"},
+        {"answer": "otobüsa", "tag": "tr.harmony.two"},
+        {"answer": "otobüs", "tag": "tr.case.missing-dat"}
+      ],
+      "why": {"en": "Binmek, to get on, always takes the ending -e or -a.", "de": "Binmek, einsteigen, verlangt immer die Endung -e oder -a."}
+    },
+    {
+      "id": "tr.a1.05.05", "type": "choose",
+      "sentence": "Çocuklar ___ oynuyor.",
+      "gloss": {"en": "The children are playing in the park.", "de": "Die Kinder spielen im Park.", "es": "Los niños juegan en el parque."},
+      "accepted": ["parkta"],
+      "wrong": [
+        {"answer": "parka", "tag": "tr.case.dat-for-loc"},
+        {"answer": "parkda", "tag": "tr.loc.consonant"}
+      ]
+    },
+    {
+      "id": "tr.a1.05.06", "type": "choose",
+      "sentence": "Kedi ___ uyuyor.",
+      "gloss": {"en": "The cat is sleeping in the garden.", "de": "Die Katze schläft im Garten.", "es": "El gato duerme en el jardín."},
+      "accepted": ["bahçede"],
+      "wrong": [
+        {"answer": "bahçeye", "tag": "tr.case.dat-for-loc"},
+        {"answer": "bahçeda", "tag": "tr.harmony.two"}
+      ]
+    },
+    {
+      "id": "tr.a1.05.07", "type": "gap",
+      "sentence": "Her gün ___ gidiyorum.",
+      "cue": "iş",
+      "gloss": {"en": "I go to work every day.", "de": "Ich gehe jeden Tag zur Arbeit.", "es": "Voy al trabajo todos los días."},
+      "accepted": ["işe", "işime"],
+      "wrong": [
+        {"answer": "işte", "tag": "tr.case.loc-for-dat"},
+        {"answer": "işa", "tag": "tr.harmony.two"},
+        {"answer": "iş", "tag": "tr.case.missing-dat"}
+      ]
+    },
+    {
+      "id": "tr.a1.05.08", "type": "gap",
+      "sentence": "Yarın ___ gidiyoruz.",
+      "cue": "deniz",
+      "gloss": {"en": "We are going to the sea tomorrow.", "de": "Wir fahren morgen ans Meer.", "es": "Mañana vamos al mar."},
+      "accepted": ["denize"],
+      "wrong": [
+        {"answer": "denizde", "tag": "tr.case.loc-for-dat"},
+        {"answer": "deniza", "tag": "tr.harmony.two"},
+        {"answer": "deniz", "tag": "tr.case.missing-dat"}
+      ]
+    },
+    {
+      "id": "tr.a1.05.09", "type": "gap",
+      "sentence": "Zeynep ___ gidiyor.",
+      "cue": "banka",
+      "gloss": {"en": "Zeynep is going to the bank.", "de": "Zeynep geht zur Bank.", "es": "Zeynep va al banco."},
+      "accepted": ["bankaya"],
+      "wrong": [
+        {"answer": "bankada", "tag": "tr.case.loc-for-dat"},
+        {"answer": "bankaye", "tag": "tr.harmony.two"},
+        {"answer": "bankaa", "tag": "tr.buffer.y"},
+        {"answer": "banka", "tag": "tr.case.missing-dat"}
+      ]
+    },
+    {
+      "id": "tr.a1.05.10", "type": "gap",
+      "sentence": "Çocuk ___ bakıyor.",
+      "cue": "araba",
+      "gloss": {"en": "The child is looking at the car.", "de": "Das Kind schaut das Auto an.", "es": "El niño mira el coche."},
+      "accepted": ["arabaya"],
+      "wrong": [
+        {"answer": "arabada", "tag": "tr.case.loc-for-dat"},
+        {"answer": "arabaye", "tag": "tr.harmony.two"},
+        {"answer": "arabaa", "tag": "tr.buffer.y"},
+        {"answer": "araba", "tag": "tr.case.missing-dat"}
+      ],
+      "why": {"en": "Bakmak, to look at, always takes the ending -e or -a.", "de": "Bakmak, ansehen, verlangt immer die Endung -e oder -a."}
+    },
+    {
+      "id": "tr.a1.05.11", "type": "gap",
+      "sentence": "Bugün ___ gidiyorum.",
+      "cue": "market",
+      "gloss": {"en": "I am going to the supermarket today.", "de": "Ich gehe heute in den Supermarkt.", "es": "Hoy voy al supermercado."},
+      "accepted": ["markete"],
+      "wrong": [
+        {"answer": "markette", "tag": "tr.case.loc-for-dat"},
+        {"answer": "marketa", "tag": "tr.harmony.two"},
+        {"answer": "market", "tag": "tr.case.missing-dat"}
+      ]
+    },
+    {
+      "id": "tr.a1.05.12", "type": "gap",
+      "sentence": "Yazın ___ dönüyorlar.",
+      "cue": "Almanya",
+      "gloss": {"en": "They are going back to Germany in the summer.", "de": "Sie fahren im Sommer nach Deutschland zurück.", "es": "En verano vuelven a Alemania."},
+      "accepted": ["Almanya'ya"],
+      "wrong": [
+        {"answer": "Almanya'da", "tag": "tr.case.loc-for-dat"},
+        {"answer": "Almanya'a", "tag": "tr.buffer.y"},
+        {"answer": "Almanya'ye", "tag": "tr.harmony.two"},
+        {"answer": "Almanya", "tag": "tr.case.missing-dat"}
+      ]
+    },
+    {
+      "id": "tr.a1.05.13", "type": "gap",
+      "sentence": "Kemal yarın ___ geliyor.",
+      "cue": "İstanbul",
+      "gloss": {"en": "Kemal is coming to Istanbul tomorrow.", "de": "Kemal kommt morgen nach Istanbul.", "es": "Kemal viene mañana a Estambul."},
+      "accepted": ["İstanbul'a"],
+      "wrong": [
+        {"answer": "İstanbul'da", "tag": "tr.case.loc-for-dat"},
+        {"answer": "İstanbul'e", "tag": "tr.harmony.two"},
+        {"answer": "İstanbul'ya", "tag": "tr.buffer.y"},
+        {"answer": "İstanbul", "tag": "tr.case.missing-dat"}
+      ]
+    },
+    {
+      "id": "tr.a1.05.14", "type": "gap",
+      "sentence": "___ bir kitap veriyorum.",
+      "cue": "Ali",
+      "gloss": {"en": "I am giving Ali a book.", "de": "Ich gebe Ali ein Buch.", "es": "Le doy un libro a Ali."},
+      "accepted": ["Ali'ye"],
+      "wrong": [
+        {"answer": "Ali'de", "tag": "tr.case.loc-for-dat"},
+        {"answer": "Ali'ya", "tag": "tr.harmony.two"},
+        {"answer": "Ali'e", "tag": "tr.buffer.y"},
+        {"answer": "Ali", "tag": "tr.case.missing-dat"}
+      ]
+    },
+    {
+      "id": "tr.a1.05.15", "type": "gap",
+      "sentence": "Hasta çocuk ___ gidiyor.",
+      "cue": "doktor",
+      "gloss": {"en": "The sick child is going to the doctor.", "de": "Das kranke Kind geht zum Arzt.", "es": "El niño enfermo va al médico."},
+      "accepted": ["doktora"],
+      "wrong": [
+        {"answer": "doktorda", "tag": "tr.case.loc-for-dat"},
+        {"answer": "doktore", "tag": "tr.harmony.two"},
+        {"answer": "doktorya", "tag": "tr.buffer.y"},
+        {"answer": "doktor", "tag": "tr.case.missing-dat"}
+      ]
+    },
+    {
+      "id": "tr.a1.05.16", "type": "gap",
+      "sentence": "Annem şimdi ___.",
+      "cue": "iş",
+      "gloss": {"en": "My mother is at work now.", "de": "Meine Mutter ist jetzt bei der Arbeit.", "es": "Mi madre está ahora en el trabajo."},
+      "accepted": ["işte", "işinde"],
+      "wrong": [
+        {"answer": "işe", "tag": "tr.case.dat-for-loc"},
+        {"answer": "işde", "tag": "tr.loc.consonant"},
+        {"answer": "işta", "tag": "tr.harmony.two"}
+      ]
+    },
+    {
+      "id": "tr.a1.05.17", "type": "gap",
+      "sentence": "Öğretmen ___ bakıyor.",
+      "cue": "tahta",
+      "gloss": {"en": "The teacher is looking at the board.", "de": "Die Lehrerin schaut zur Tafel.", "es": "La profesora mira la pizarra."},
+      "accepted": ["tahtaya"],
+      "wrong": [
+        {"answer": "tahtada", "tag": "tr.case.loc-for-dat"},
+        {"answer": "tahtaye", "tag": "tr.harmony.two"},
+        {"answer": "tahtaa", "tag": "tr.buffer.y"},
+        {"answer": "tahta", "tag": "tr.case.missing-dat"}
+      ]
+    },
+    {
+      "id": "tr.a1.05.18", "type": "form",
+      "lemma": "köy",
+      "slot": "dat.sg",
+      "gloss": {"en": "village", "de": "Dorf", "es": "pueblo"},
+      "accepted": ["köye"],
+      "wrong": [
+        {"answer": "köya", "tag": "tr.harmony.two"},
+        {"answer": "köyde", "tag": "tr.case.loc-for-dat"}
+      ]
+    },
+    {
+      "id": "tr.a1.05.19", "type": "form",
+      "lemma": "oda",
+      "slot": "dat.sg",
+      "gloss": {"en": "room", "de": "Zimmer", "es": "habitación"},
+      "accepted": ["odaya"],
+      "wrong": [
+        {"answer": "odaye", "tag": "tr.harmony.two"},
+        {"answer": "odaa", "tag": "tr.buffer.y"},
+        {"answer": "odada", "tag": "tr.case.loc-for-dat"}
+      ]
+    },
+    {
+      "id": "tr.a1.05.20", "type": "form",
+      "lemma": "Türkiye",
+      "slot": "dat.sg",
+      "gloss": {"en": "Turkey", "de": "Türkei", "es": "Turquía"},
+      "accepted": ["Türkiye'ye"],
+      "wrong": [
+        {"answer": "Türkiye'ya", "tag": "tr.harmony.two"},
+        {"answer": "Türkiye'e", "tag": "tr.buffer.y"},
+        {"answer": "Türkiye'de", "tag": "tr.case.loc-for-dat"}
+      ]
+    },
+    {
+      "id": "tr.a1.05.21", "type": "form",
+      "lemma": "otel",
+      "slot": "dat.sg",
+      "gloss": {"en": "hotel", "de": "Hotel", "es": "hotel"},
+      "accepted": ["otele"],
+      "wrong": [
+        {"answer": "otela", "tag": "tr.harmony.two"},
+        {"answer": "otelye", "tag": "tr.buffer.y"},
+        {"answer": "otelde", "tag": "tr.case.loc-for-dat"}
+      ]
+    },
+    {
+      "id": "tr.a1.05.22", "type": "order",
+      "tokens": ["gidiyoruz", "denize", "yaz", "her"],
+      "gloss": {"en": "We go to the sea every summer.", "de": "Wir fahren jeden Sommer ans Meer.", "es": "Vamos al mar todos los veranos."},
+      "accepted": ["Her yaz denize gidiyoruz.", "Denize her yaz gidiyoruz."],
+      "wrong": [
+        {"answer": "Her yaz gidiyoruz denize.", "tag": "tr.order.verb-last"},
+        {"answer": "Gidiyoruz denize her yaz.", "tag": "tr.order.verb-last"},
+        {"answer": "Gidiyoruz her yaz denize.", "tag": "tr.order.verb-last"},
+        {"answer": "Denize gidiyoruz her yaz.", "tag": "tr.order.verb-last"}
+      ]
+    },
+    {
+      "id": "tr.a1.05.23", "type": "order",
+      "tokens": ["doktora", "gidiyor", "bugün", "Ayşe"],
+      "gloss": {"en": "Ayşe is going to the doctor today.", "de": "Ayşe geht heute zum Arzt.", "es": "Ayşe va hoy al médico."},
+      "accepted": ["Ayşe bugün doktora gidiyor.", "Bugün Ayşe doktora gidiyor.", "Ayşe doktora bugün gidiyor.", "Bugün doktora Ayşe gidiyor.", "Doktora bugün Ayşe gidiyor.", "Doktora Ayşe bugün gidiyor."],
+      "wrong": [
+        {"answer": "Ayşe gidiyor doktora bugün.", "tag": "tr.order.verb-last"},
+        {"answer": "Ayşe gidiyor bugün doktora.", "tag": "tr.order.verb-last"},
+        {"answer": "Ayşe bugün gidiyor doktora.", "tag": "tr.order.verb-last"},
+        {"answer": "Bugün Ayşe gidiyor doktora.", "tag": "tr.order.verb-last"}
+      ]
+    },
+    {
+      "id": "tr.a1.05.24", "type": "translate",
+      "gloss": {"en": "I am going to the park.", "de": "Ich gehe in den Park.", "es": "Voy al parque."},
+      "accepted": ["(Ben) parka gidiyorum."],
+      "wrong": [
+        {"answer": "(Ben) parkta gidiyorum.", "tag": "tr.case.loc-for-dat"},
+        {"answer": "(Ben) parke gidiyorum.", "tag": "tr.harmony.two"},
+        {"answer": "(Ben) park gidiyorum.", "tag": "tr.case.missing-dat"},
+        {"answer": "(Ben) gidiyorum parka.", "tag": "tr.order.verb-last"}
+      ]
+    },
+    {
+      "id": "tr.a1.05.25", "type": "translate",
+      "gloss": {"en": "We are going home.", "de": "Wir gehen nach Hause.", "es": "Vamos a casa."},
+      "accepted": ["(Biz) [eve|evimize] gidiyoruz."],
+      "wrong": [
+        {"answer": "(Biz) evde gidiyoruz.", "tag": "tr.case.loc-for-dat"},
+        {"answer": "(Biz) ev gidiyoruz.", "tag": "tr.case.missing-dat"},
+        {"answer": "(Biz) eva gidiyoruz.", "tag": "tr.harmony.two"}
+      ]
+    },
+    {
+      "id": "tr.a1.05.26", "type": "translate",
+      "gloss": {"en": "My mother is going to work.", "de": "Meine Mutter geht zur Arbeit.", "es": "Mi madre va al trabajo."},
+      "accepted": ["(Benim) annem [işe|işine] gidiyor."],
+      "wrong": [
+        {"answer": "Annem işte gidiyor.", "tag": "tr.case.loc-for-dat"},
+        {"answer": "Annem iş gidiyor.", "tag": "tr.case.missing-dat"},
+        {"answer": "Annem işa gidiyor.", "tag": "tr.harmony.two"},
+        {"answer": "Annem gidiyor işe.", "tag": "tr.order.verb-last"}
+      ]
+    },
+    {
+      "id": "tr.a1.05.27", "type": "translate",
+      "gloss": {"en": "We are getting on the bus.", "de": "Wir steigen in den Bus ein.", "es": "Subimos al autobús."},
+      "accepted": ["(Biz) otobüse biniyoruz."],
+      "wrong": [
+        {"answer": "(Biz) otobüste biniyoruz.", "tag": "tr.case.loc-for-dat"},
+        {"answer": "(Biz) otobüs biniyoruz.", "tag": "tr.case.missing-dat"},
+        {"answer": "(Biz) otobüsa biniyoruz.", "tag": "tr.harmony.two"}
+      ]
+    },
+    {
+      "id": "tr.a1.05.28", "type": "translate",
+      "gloss": {"en": "I am giving Ayşe a book.", "de": "Ich gebe Ayşe ein Buch.", "es": "Le doy un libro a Ayşe."},
+      "accepted": ["(Ben) Ayşe'ye (bir) kitap veriyorum."],
+      "wrong": [
+        {"answer": "(Ben) Ayşe'de (bir) kitap veriyorum.", "tag": "tr.case.loc-for-dat"},
+        {"answer": "(Ben) Ayşe (bir) kitap veriyorum.", "tag": "tr.case.missing-dat"},
+        {"answer": "(Ben) Ayşe'ya (bir) kitap veriyorum.", "tag": "tr.harmony.two"},
+        {"answer": "(Ben) Ayşe'e (bir) kitap veriyorum.", "tag": "tr.buffer.y"}
+      ]
+    }
+  ],
+  "checks": ["schema", "keys"]
+}
