@@ -7,6 +7,7 @@ import { isFallbackTurn, outputsOf } from '../../../scripts/ai-gates/outputs';
 import type { RunLine, RunTurn } from '../../../scripts/ai-gates/lines';
 import { scoreFileSchema, type ScoreFile } from '../../../scripts/ai-gates/judge';
 import {
+  canOpen,
   cannotPassOf,
   joinKeys,
   meetsRules,
@@ -83,7 +84,15 @@ function reader(over: Partial<ReaderFile> = {}, wrong = 0): ReaderFile {
     verdict: index < wrong ? ('wrong' as const) : ('fine' as const),
     note: '',
   }));
-  return { reader: 'Ada', readAt: '2026-12-26', lang: 'de', answers, ...over };
+  return {
+    reader: 'Ada',
+    readAt: '2026-12-26',
+    feature: 'explain-sentence',
+    lang: 'de',
+    source: 'en',
+    answers,
+    ...over,
+  };
 }
 
 type Verdict = ScoreFile['rows'][number]['verdict'];
@@ -124,6 +133,17 @@ describe('score', () => {
     for (const readers of [[], [reader({ lang: 'en' })], [partial]]) {
       const entry = entryFor({ readers });
       assert.deepEqual([entry.readBy, entry.readAt, entry.pass, entry.wrong], ['', '', false, 0]);
+    }
+  });
+
+  it('gives no reader to another feature, target or source', () => {
+    for (const other of [{ feature: 'translate' }, { lang: 'es' }, { source: 'tr' }, { source: null }] as const) {
+      const entry = entryFor({ readers: [reader(other, 2)] });
+      assert.deepEqual(
+        [entry.readBy, entry.readAt, entry.pass, entry.wrong],
+        ['', '', false, 0],
+        JSON.stringify(other),
+      );
     }
   });
 
@@ -245,9 +265,13 @@ describe('a talk', () => {
     assert.throws(() => scored({ lines: [talk], key: talkKey, judges: silent }), /no output on line 1/);
     const answers = [
       { n: 1, letter: 'A' as const, line: 0, verdict: 'fine' as const, note: '' },
-      { n: 1, letter: 'A' as const, line: 2, verdict: 'misfit' as const, note: '' },
+      { n: 1, letter: 'A' as const, line: 2, verdict: 'odd' as const, note: '' },
     ];
-    const read = entryFor({ lines: [talk], key: talkKey, readers: [reader({ answers })] });
+    const read = entryFor({
+      lines: [talk],
+      key: talkKey,
+      readers: [reader({ answers, feature: 'talk', source: null })],
+    });
     assert.deepEqual([read.readBy, read.misfit, read.clean], ['Ada', 1, 1]);
   });
 
@@ -273,6 +297,22 @@ describe('two keys', () => {
 
   it('may not give one number twice', () => {
     assert.throws(() => joinKeys([part(0, 30), part(29, 60)]), /item 30/);
+  });
+});
+
+describe('what can still open', () => {
+  const open = (input: Partial<Parameters<typeof score>[0]>) => canOpen(scored(input).rows[0]);
+  const both = (over: Record<number, Verdict>) => ({ judges: [judged('a', over), judged('b', over)] });
+
+  it('is a run that nobody has judged, or that the judges found good enough', () => {
+    assert.equal(open({}), true);
+    assert.equal(open(both({ 1: 'wrong' })), true);
+  });
+
+  it('is not a run with too many faults or one that cannot pass', () => {
+    assert.equal(open(both({ 1: 'wrong', 2: 'wrong' })), false);
+    assert.equal(open(both({ 1: 'odd', 2: 'odd', 3: 'odd', 4: 'odd', 5: 'odd', 6: 'odd', 7: 'odd' })), false);
+    assert.equal(open({ isFresh: () => false }), false);
   });
 });
 

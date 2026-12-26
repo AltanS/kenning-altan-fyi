@@ -56,14 +56,17 @@ export interface JudgeFile {
   rows: Row[];
 }
 
-const JOBS = {
+export const JOBS = {
   'explain-sentence': 'parts',
   'more-examples': 'examples',
   talk: 'talk',
   translate: 'translate',
 } as const satisfies Record<ModelFeature, string>;
 
-const NAMES = { de: 'German', en: 'English', es: 'Spanish', tr: 'Turkish' } as const satisfies Record<Lang, string>;
+export const NAMES = { de: 'German', en: 'English', es: 'Spanish', tr: 'Turkish' } as const satisfies Record<
+  Lang,
+  string
+>;
 
 export const rowName = ({ n, line }: Row): string => (line === undefined ? String(n) : `${n}.${line}`);
 

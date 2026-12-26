@@ -121,6 +121,20 @@ export const REPO_HASHES: Hashes = {
   items: (feature, target) => itemsHash(feature, target),
 };
 
+/** Each hash once. For one pass over many lines, not for a server that lives while the files change. */
+export function computedOnce(hashes: Hashes): Hashes {
+  const known = new Map<string, string>();
+  const once = (name: string, compute: () => string): string => {
+    const hash = known.get(name) ?? compute();
+    known.set(name, hash);
+    return hash;
+  };
+  return {
+    prompt: (feature) => once(feature, () => hashes.prompt(feature)),
+    items: (feature, target) => once(`${feature} ${target}`, () => hashes.items(feature, target)),
+  };
+}
+
 /** A gate entry, or a line of a run: both say what they were made with. */
 export type Made = Pick<GateEntry, 'feature' | 'target' | 'promptHash' | 'itemsHash'>;
 

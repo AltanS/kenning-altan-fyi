@@ -2,12 +2,16 @@
  * Computes the entries of the gate file (DESIGN.md 11.1). The file is written whole, so give it every run that
  * should have an entry.
  *
- *   score.ts --runs run-c.jsonl ... [--key key.json ... --reader reader-de.json ...]
- *            [--judges score-*.json ... --settled third/score-*.json ...] [--without talk] --out app/lib/ai/gates.json
+ *   score.ts --runs run-c.jsonl ... [--key key.json ... --reader verdicts-*.json ...]
+ *            [--judges score-*.json ... --settled third/score-*.json ...] [--without talk ...] [--openable yes]
+ *            --out app/lib/ai/gates.json
  *
  * --key takes the key of every blind export that was answered. Their numbers must differ (blind.ts --first).
  * --judges takes the score files of judge.ts, --settled those of the judge who decided where the others differ.
+ * --reader takes the files that the reading page of read.ts saves. One counts only for the entry of its own feature,
+ * target and source. A reader or a judge who says odd counts as misfit.
  * Judges count wrong and misfit outputs, they never set readBy or pass.
+ * --openable yes leaves out what no reader can open any more. Without an entry a feature is closed everywhere.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -17,7 +21,7 @@ import { gateFileSchema, type GateRecord, type GateRecords } from '#app/lib/ai/g
 import { LANGS } from '#app/lib/lang';
 import { must, one, parseFlags } from './args';
 import { keySchema, type Key } from './blind';
-import { REPO_HASHES, isCurrent, type Hashes } from './hash';
+import { REPO_HASHES, computedOnce, isCurrent, type Hashes } from './hash';
 import { FEATURES, loadItems } from './items';
 import { VERDICTS, rowName, scoreFileSchema, type ScoreFile } from './judge';
 import { readRunLines, type RunLine } from './lines';
@@ -26,13 +30,17 @@ import { outputsOf, runKey, type Output } from './outputs';
 export const readerSchema = z.strictObject({
   reader: z.string().min(1),
   readAt: z.iso.date(),
+  feature: z.enum(FEATURES),
+  /** The target language. */
   lang: z.enum(LANGS),
+  /** The source or explanation language, null where the feature has none. */
+  source: z.enum(LANGS).nullable(),
   answers: z.array(
     z.strictObject({
       n: z.number().int(),
       letter: z.enum(['A', 'B']),
       line: z.number().int().optional(),
-      verdict: z.enum(['fine', 'misfit', 'wrong']),
+      verdict: z.enum(VERDICTS),
       note: z.string(),
     }),
   ),
@@ -72,8 +80,10 @@ export function cannotPassOf({ samples, asked, notShown, fresh }: Counts): strin
 
 /** The rules of DESIGN.md 11.1 without the reader, who is asked about in `entryOf`. Whole numbers, no rounding. */
 export function meetsRules(counts: Counts): boolean {
-  if (cannotPassOf(counts) !== undefined) return false;
-  const { samples, wrong, misfit } = counts;
+  return cannotPassOf(counts) === undefined && hasFewFaults(counts);
+}
+
+function hasFewFaults({ samples, wrong, misfit }: Pick<Counts, 'samples' | 'wrong' | 'misfit'>): boolean {
   const allowedWrong = samples < SHARE_FROM ? 1 : Math.floor((samples * WRONG_PERCENT) / 100);
   return wrong <= allowedWrong && misfit * 100 <= samples * MISFIT_PERCENT;
 }
@@ -108,14 +118,13 @@ type Verdict = ReaderFile['answers'][number]['verdict'];
 /** Per output of a run: the verdict on each of its lines. Two readers of one line: the worse one counts. */
 function readVerdicts(key: Pick<Key, 'items'>, readers: readonly ReaderFile[]) {
   const found = new Map<string, Map<number, Verdict>>();
-  const rank = { fine: 0, misfit: 1, wrong: 2 } satisfies Record<Verdict, number>;
   for (const { answers } of readers) {
     for (const { n, letter, line = 0, verdict } of answers) {
       const place = placeOf(key, n, letter);
       const lines = found.get(place) ?? new Map<number, Verdict>();
       found.set(place, lines);
       const before = lines.get(line);
-      if (before === undefined || rank[verdict] > rank[before]) lines.set(line, verdict);
+      if (before === undefined || VERDICTS.indexOf(verdict) > VERDICTS.indexOf(before)) lines.set(line, verdict);
     }
   }
   return found;
@@ -208,6 +217,12 @@ export interface Row {
   medianMs: number;
 }
 
+/** false: the run or its judges have already ruled it out, so a fluent person need not read it. */
+export function canOpen({ entry, isJudged }: Pick<Row, 'entry' | 'isJudged'>): boolean {
+  if (entry.cannotPass !== undefined) return false;
+  return !isJudged || hasFewFaults(entry);
+}
+
 export interface ScoreInput {
   lines: readonly RunLine[];
   hashes: Hashes;
@@ -251,7 +266,7 @@ function countsOfVerdicts(
     const lines = [...(verdicts.get(unitKey(output.id, output.run))?.values() ?? [])];
     judged += Math.min(lines.length, output.samples);
     wrong += lines.filter((verdict) => verdict === 'wrong').length;
-    misfit += lines.filter((verdict) => verdict === 'misfit').length;
+    misfit += lines.filter((verdict) => verdict === 'odd').length;
   }
   return { wrong, misfit, isComplete: judged === sum(outputs, (output) => output.samples) };
 }
@@ -261,8 +276,10 @@ function entryOf(outputs: readonly Output[], input: ScoreInput): Row {
   const { key = { items: {} }, readers = [], judges = [], settled = [], hashes } = input;
   const samples = sum(outputs, (output) => output.samples);
   const asked = sum(outputs, (output) => output.asked);
-  // Only a person fluent in the target counts, and only one who has judged every output.
-  const own = readers.filter((reader) => reader.lang === target);
+  // Only a person who read this feature in this pair counts, and only one who has judged every output.
+  const own = readers.filter(
+    (reader) => reader.feature === feature && reader.lang === target && reader.source === source,
+  );
   const read = countsOfVerdicts(outputs, readVerdicts(key, own));
   const isRead = own.length > 0 && samples > 0 && read.isComplete;
   const judged = countsOfJudges(outputs, judgements(key, judges), judgements(key, settled));
@@ -385,8 +402,9 @@ function freshness(output: Output): boolean {
 const readJson = (path: string) => JSON.parse(readFileSync(path, 'utf8'));
 
 function write(argv: readonly string[]): void {
-  const flags = parseFlags(argv, ['runs', 'key', 'reader', 'judges', 'settled', 'without', 'out']);
-  const without = z.enum(FEATURES).optional().parse(one(flags, 'without'));
+  const flags = parseFlags(argv, ['runs', 'key', 'reader', 'judges', 'settled', 'without', 'openable', 'out']);
+  const without = z.array(z.enum(FEATURES)).parse(flags.get('without') ?? []);
+  const onlyOpenable = z.literal('yes').optional().parse(one(flags, 'openable')) === 'yes';
   const out = must(flags, 'out');
   const keys = (flags.get('key') ?? []).map((path) => keySchema.parse(readJson(path)));
   const readers = (flags.get('reader') ?? []).map((path) => readerSchema.parse(readJson(path)));
@@ -394,20 +412,22 @@ function write(argv: readonly string[]): void {
   const judges = scoresOf('judges');
   const settled = scoresOf('settled');
   if (keys.length === 0 && readers.length + judges.length + settled.length > 0) throw new Error('Answers need --key.');
-  const lines = (flags.get('runs') ?? []).flatMap(readRunLines).filter((line) => line.feature !== without);
+  const lines = (flags.get('runs') ?? []).flatMap(readRunLines).filter((line) => !without.includes(line.feature));
   if (lines.length === 0) throw new Error('No run lines. Give --runs.');
   const { rows, stale } = score({
     lines,
-    hashes: REPO_HASHES,
+    hashes: computedOnce(REPO_HASHES),
     isFresh: freshness,
     key: joinKeys(keys),
     readers,
     judges,
     settled,
   });
-  const file: GateRecords = { generatedAt: new Date().toISOString(), entries: rows.map((row) => row.entry) };
+  const kept = onlyOpenable ? rows.filter(canOpen) : rows;
+  const file: GateRecords = { generatedAt: new Date().toISOString(), entries: kept.map((row) => row.entry) };
   writeFileSync(out, `${JSON.stringify(gateFileSchema.parse(file), null, 2)}\n`);
   console.log(table(rows));
+  if (onlyOpenable) console.log(`${kept.length} of ${rows.length} rows can still open and have an entry.`);
   if (stale > 0) console.log(`${stale} lines are of an older prompt or older items and were left out.`);
 }
 
