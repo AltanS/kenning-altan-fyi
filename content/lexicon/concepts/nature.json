@@ -282,18 +282,6 @@
     "exampleForm": {"en":"cold","de":"kalt","es":"fría","tr":"soğuk"}
   },
   {
-    "id": "world", "topic": "nature", "band": 1, "pos": "noun",
-    "hint": {"en":"all countries and people","de":"alle Länder und Menschen","es":"todos los países y su gente","tr":"bütün ülkeler ve insanlar"},
-    "words": {
-      "en": {"lemma":"world","forms":{"pl":"world|s|"},"near":["earth"]},
-      "de": {"lemma":"Welt","forms":{"pl":"Welt|en|","dat.pl":"Welt|en|"},"article":"die","gender":"f","near":["Erde"]},
-      "tr": {"lemma":"dünya","forms":{"pl":"dünya|lar|","loc.sg":"dünya|da|","abl.sg":"dünya|dan|","acc.sg":"dünya|yı|","dat.sg":"dünya|ya|","gen.sg":"dünya|nın|","poss.1sg":"dünya|m|","poss.2sg":"dünya|n|","poss.3sg":"dünya|sı|"}},
-      "es": {"lemma":"mundo","forms":{"pl":"mundo|s|"},"article":"el","gender":"m","near":["tierra"]}
-    },
-    "example": {"en":"The world is big and beautiful.","de":"Die Welt ist groß und schön.","es":"El mundo es grande y bonito.","tr":"Dünya büyük ve güzel."},
-    "exampleForm": {"en":"world","de":"Welt","es":"mundo","tr":"Dünya"}
-  },
-  {
     "id": "umbrella", "topic": "nature", "band": 1, "pos": "noun",
     "hint": {"en":"for the rain","de":"für den Regen","es":"para la lluvia","tr":"yağmur için"},
     "words": {
@@ -304,6 +292,18 @@
     },
     "example": {"en":"I don't have an umbrella today.","de":"Heute habe ich keinen Regenschirm.","es":"Hoy no tengo paraguas.","tr":"Bugün şemsiyem yok."},
     "exampleForm": {"en":"umbrella","de":"Regenschirm","es":"paraguas","tr":"şemsiyem"}
+  },
+  {
+    "id": "world", "topic": "nature", "band": 2, "pos": "noun",
+    "hint": {"en":"all countries and people","de":"alle Länder und Menschen","es":"todos los países y su gente","tr":"bütün ülkeler ve insanlar"},
+    "words": {
+      "en": {"lemma":"world","forms":{"pl":"world|s|"},"near":["earth"]},
+      "de": {"lemma":"Welt","forms":{"pl":"Welt|en|","dat.pl":"Welt|en|"},"article":"die","gender":"f","near":["Erde"]},
+      "tr": {"lemma":"dünya","forms":{"pl":"dünya|lar|","loc.sg":"dünya|da|","abl.sg":"dünya|dan|","acc.sg":"dünya|yı|","dat.sg":"dünya|ya|","gen.sg":"dünya|nın|","poss.1sg":"dünya|m|","poss.2sg":"dünya|n|","poss.3sg":"dünya|sı|"}},
+      "es": {"lemma":"mundo","forms":{"pl":"mundo|s|"},"article":"el","gender":"m","near":["tierra"]}
+    },
+    "example": {"en":"The world is big and beautiful.","de":"Die Welt ist groß und schön.","es":"El mundo es grande y bonito.","tr":"Dünya büyük ve güzel."},
+    "exampleForm": {"en":"world","de":"Welt","es":"mundo","tr":"Dünya"}
   },
   {
     "id": "cloud", "topic": "nature", "band": 2, "pos": "noun",

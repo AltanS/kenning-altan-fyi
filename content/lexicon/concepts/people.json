@@ -1,6 +1,19 @@
 [
   {
+    "id": "welcome", "topic": "people", "band": 1, "pos": "phrase",
+    "hint": {"en":"to a person who arrives","de":"zu jemandem, der ankommt","es":"a alguien que llega","tr":"gelen birine"},
+    "words": {
+      "en": {"lemma":"welcome","forms":{}},
+      "de": {"lemma":"willkommen","forms":{},"also":["herzlich willkommen"]},
+      "tr": {"lemma":"hoş geldin","forms":{},"also":["hoş geldiniz"]},
+      "es": {"lemma":"bienvenido","forms":{},"also":["bienvenida","bienvenidos","bienvenidas"]}
+    },
+    "example": {"en":"Welcome to Berlin, Carlos.","de":"Willkommen in Berlin, Carlos.","es":"Bienvenido a Berlín, Carlos.","tr":"Berlin'e hoş geldin, Carlos."},
+    "exampleForm": {"en":"Welcome","de":"Willkommen","es":"Bienvenido","tr":"hoş geldin"}
+  },
+  {
     "id": "nice-to-meet-you", "topic": "people", "band": 1, "pos": "phrase",
+    "hint": {"en":"when you meet for the first time","de":"beim ersten Treffen","es":"al conocer a alguien","tr":"ilk kez tanışınca"},
     "words": {
       "en": {"lemma":"nice to meet you","forms":{},"also":["pleased to meet you"]},
       "de": {"lemma":"freut mich","forms":{},"also":["es freut mich","sehr erfreut","schön dich kennenzulernen","schön Sie kennenzulernen"]},
@@ -877,6 +890,7 @@
   },
   {
     "id": "congratulations", "topic": "people", "band": 2, "pos": "phrase",
+    "hint": {"en":"for a baby or a new job, for example","de":"zum Beispiel zu einem Baby oder einer neuen Arbeit","es":"por ejemplo, por un bebé o un trabajo nuevo","tr":"örneğin bebek ya da yeni iş için"},
     "words": {
       "en": {"lemma":"congratulations","forms":{},"also":["congrats"]},
       "de": {"lemma":"herzlichen Glückwunsch","forms":{},"also":["Glückwunsch","ich gratuliere","gratuliere"]},
@@ -885,6 +899,30 @@
     },
     "example": {"en":"Congratulations, your baby is very beautiful.","de":"Herzlichen Glückwunsch, dein Baby ist sehr schön.","es":"Felicidades, tu bebé es muy bonito.","tr":"Tebrikler, bebeğin çok güzel."},
     "exampleForm": {"en":"Congratulations","de":"Herzlichen Glückwunsch","es":"Felicidades","tr":"Tebrikler"}
+  },
+  {
+    "id": "goodbye.staying", "topic": "people", "band": 2, "pos": "phrase",
+    "hint": {"en":"when the other person leaves","de":"wenn die andere Person geht","es":"cuando se va la otra persona","tr":"karşındaki giderken"},
+    "words": {
+      "en": {"lemma":"goodbye","forms":{},"also":["bye"],"near":["see you later"]},
+      "de": {"lemma":"auf Wiedersehen","forms":{},"also":["tschüss","ciao"],"near":["bis dann"],"variants":["tschüs"]},
+      "tr": {"lemma":"güle güle","forms":{},"near":["hoşça kal","görüşürüz"]},
+      "es": {"lemma":"adiós","forms":{},"also":["chao","chau"],"near":["hasta luego"]}
+    },
+    "example": {"en":"Goodbye, have a good trip.","de":"Auf Wiedersehen, gute Reise.","es":"Adiós, buen viaje.","tr":"Güle güle, iyi yolculuklar."},
+    "exampleForm": {"en":"Goodbye","de":"Auf Wiedersehen","es":"Adiós","tr":"Güle güle"}
+  },
+  {
+    "id": "have-a-nice-evening", "topic": "people", "band": 2, "pos": "phrase",
+    "hint": {"en":"when you say goodbye in the evening","de":"zum Abschied am Abend","es":"al despedirte por la noche","tr":"akşam ayrılırken"},
+    "words": {
+      "en": {"lemma":"have a nice evening","forms":{},"also":["have a good evening"],"near":["good evening"]},
+      "de": {"lemma":"schönen Abend noch","forms":{},"also":["einen schönen Abend noch","schönen Abend"],"near":["guten Abend"]},
+      "tr": {"lemma":"iyi akşamlar","forms":{},"also":["iyi akşamlar dilerim"],"near":["iyi geceler"]},
+      "es": {"lemma":"que tengas una buena noche","forms":{},"also":["que tenga una buena noche","que pases una buena noche","buenas noches"]}
+    },
+    "example": {"en":"I'm going, have a nice evening.","de":"Ich gehe, schönen Abend noch.","es":"Me voy, que tengas una buena noche.","tr":"Gidiyorum, iyi akşamlar."},
+    "exampleForm": {"en":"have a nice evening","de":"schönen Abend noch","es":"que tengas una buena noche","tr":"iyi akşamlar"}
   },
   {
     "id": "opinion", "topic": "people", "band": 2, "pos": "noun",
@@ -1002,7 +1040,7 @@
   },
   {
     "id": "mr", "topic": "people", "band": 2, "pos": "function",
-    "hint": {"en":"with a man's name","de":"mit dem Namen eines Mannes","es":"con el nombre de un hombre","tr":"erkek adıyla"},
+    "hint": {"en":"with the surname, in Turkish with the first name","de":"mit dem Nachnamen, im Türkischen mit dem Vornamen","es":"con el apellido, en turco con el nombre","tr":"soyadıyla, Türkçede ise adla"},
     "words": {
       "en": {"lemma":"Mr","forms":{},"near":["sir"]},
       "de": {"lemma":"Herr","forms":{}},
@@ -1014,7 +1052,7 @@
   },
   {
     "id": "mrs", "topic": "people", "band": 2, "pos": "function",
-    "hint": {"en":"with a woman's name","de":"mit dem Namen einer Frau","es":"con el nombre de una mujer","tr":"kadın adıyla"},
+    "hint": {"en":"with the surname, in Turkish with the first name","de":"mit dem Nachnamen, im Türkischen mit dem Vornamen","es":"con el apellido, en turco con el nombre","tr":"soyadıyla, Türkçede ise adla"},
     "words": {
       "en": {"lemma":"Mrs","forms":{},"also":["Ms","Miss"]},
       "de": {"lemma":"Frau","forms":{}},

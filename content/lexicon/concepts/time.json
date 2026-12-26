@@ -915,9 +915,9 @@
     "id": "happy-birthday", "topic": "time", "band": 2, "pos": "phrase",
     "words": {
       "en": {"lemma":"happy birthday","forms":{}},
-      "de": {"lemma":"alles Gute zum Geburtstag","forms":{},"also":["herzlichen Glückwunsch zum Geburtstag"]},
-      "tr": {"lemma":"doğum günün kutlu olsun","forms":{},"also":["iyi ki doğdun","doğum gününüz kutlu olsun"]},
-      "es": {"lemma":"feliz cumpleaños","forms":{},"also":["feliz cumple"]}
+      "de": {"lemma":"alles Gute zum Geburtstag","forms":{},"also":["herzlichen Glückwunsch zum Geburtstag","herzlichen Glückwunsch"]},
+      "tr": {"lemma":"doğum günün kutlu olsun","forms":{},"also":["iyi ki doğdun","mutlu yıllar","doğum gününüz kutlu olsun"]},
+      "es": {"lemma":"feliz cumpleaños","forms":{},"also":["feliz cumple","felicidades"]}
     },
     "example": {"en":"Happy birthday, Ana.","de":"Alles Gute zum Geburtstag, Ana.","es":"Feliz cumpleaños, Ana.","tr":"Doğum günün kutlu olsun, Ana."},
     "exampleForm": {"en":"Happy birthday","de":"Alles Gute zum Geburtstag","es":"Feliz cumpleaños","tr":"Doğum günün kutlu olsun"}

@@ -1,3 +1,17 @@
+[stadium]
+ex: The *stadium* is full today. | Das *Stadion* ist heute voll. | Hoy el *estadio* está lleno. | *Stadyum* bugün dolu.
+de: pl Stadien
+tr: also stat
+
+[novel]
+ex: This *novel* is very exciting. | Dieser *Roman* ist sehr spannend. | Esta *novela* es muy emocionante. | Bu *roman* çok heyecanlı.
+de: pl Romane
+
+[headphones]
+ex: These *headphones* are very good. | Diese *Kopfhörer* sind sehr gut. | Estos *auriculares* son muy buenos. | Bu *kulaklık* çok iyi.
+en: also earphones
+es: also cascos, audífonos
+
 [barbecue]
 ex: We're *having a barbecue* in the garden. | Wir *grillen* im Garten. | *Hacemos una barbacoa* en el jardín. | Bahçede *mangal yapıyoruz*.
 en: also barbecue, grill

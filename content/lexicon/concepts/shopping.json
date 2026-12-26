@@ -1,5 +1,16 @@
 [
   {
+    "id": "how-many", "topic": "shopping", "band": 1, "pos": "function",
+    "words": {
+      "en": {"lemma":"how many","forms":{},"near":["how much"]},
+      "de": {"lemma":"wie viele","forms":{},"near":["wie viel"]},
+      "tr": {"lemma":"kaç","forms":{},"also":["kaç tane"],"near":["ne kadar"]},
+      "es": {"lemma":"cuántos","forms":{},"also":["cuántas"],"near":["cuánto"]}
+    },
+    "example": {"en":"How many children do you have?","de":"Wie viele Kinder hast du?","es":"¿Cuántos hijos tienes?","tr":"Kaç çocuğun var?"},
+    "exampleForm": {"en":"How many","de":"Wie viele","es":"Cuántos","tr":"Kaç"}
+  },
+  {
     "id": "zero", "topic": "shopping", "band": 1, "pos": "function",
     "words": {
       "en": {"lemma":"zero","forms":{}},

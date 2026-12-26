@@ -121,12 +121,6 @@ tr: near sıcak
 [cold.adj]
 ex: The soup is *cold*. | Die Suppe ist *kalt*. | La sopa está *fría*. | Çorba *soğuk*.
 
-[world]
-ex: The *world* is big and beautiful. | Die *Welt* ist groß und schön. | El *mundo* es grande y bonito. | *Dünya* büyük ve güzel.
-en: near earth
-de: near Erde; pl Welten
-es: near tierra
-
 [umbrella]
 ex: I don't have an *umbrella* today. | Heute habe ich keinen *Regenschirm*. | Hoy no tengo *paraguas*. | Bugün *şemsiyem* yok.
 de: also Schirm; pl Regenschirme

@@ -925,6 +925,7 @@
   },
   {
     "id": "enjoy-your-meal", "topic": "food", "band": 2, "pos": "phrase",
+    "hint": {"en":"to the people at the table","de":"zu den Leuten am Tisch","es":"a la gente de la mesa","tr":"sofradakilere"},
     "words": {
       "en": {"lemma":"enjoy your meal","forms":{},"also":["bon appetit"]},
       "de": {"lemma":"guten Appetit","forms":{},"near":["Mahlzeit"]},

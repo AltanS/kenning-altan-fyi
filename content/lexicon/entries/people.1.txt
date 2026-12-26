@@ -1,3 +1,9 @@
+[welcome]
+ex: *Welcome* to Berlin, Carlos. | *Willkommen* in Berlin, Carlos. | *Bienvenido* a Berlín, Carlos. | Berlin'e *hoş geldin*, Carlos.
+de: also herzlich willkommen
+es: also bienvenida, bienvenidos, bienvenidas
+tr: also hoş geldiniz
+
 [nice-to-meet-you]
 ex: I'm Tom, *nice to meet you*. | Ich bin Tom, *freut mich*. | Soy Tom, *encantado*. | Ben Tom, *memnun oldum*.
 en: also pleased to meet you

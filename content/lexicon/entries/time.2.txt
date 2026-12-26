@@ -231,9 +231,9 @@ tr: also yeni yıl
 
 [happy-birthday]
 ex: *Happy birthday*, Ana. | *Alles Gute zum Geburtstag*, Ana. | *Feliz cumpleaños*, Ana. | *Doğum günün kutlu olsun*, Ana.
-de: also herzlichen Glückwunsch zum Geburtstag
-es: also feliz cumple
-tr: also iyi ki doğdun, doğum gününüz kutlu olsun
+de: also herzlichen Glückwunsch zum Geburtstag, herzlichen Glückwunsch
+es: also feliz cumple, felicidades
+tr: also iyi ki doğdun, mutlu yıllar, doğum gününüz kutlu olsun
 
 [be-late]
 ex: Ana *is late* again. | Ana *verspätet sich* wieder. | Ana *llega tarde* otra vez. | Ana yine *geç kalıyor*.

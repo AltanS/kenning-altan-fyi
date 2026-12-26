@@ -1,3 +1,10 @@
+[how-many]
+ex: *How many* children do you have? | *Wie viele* Kinder hast du? | ¿*Cuántos* hijos tienes? | *Kaç* çocuğun var?
+en: near how much
+de: near wie viel
+es: also cuántas; near cuánto
+tr: also kaç tane; near ne kadar
+
 [zero]
 ex: *Zero* is a number too. | *Null* ist auch eine Zahl. | El *cero* también es un número. | *Sıfır* da bir sayı.
 

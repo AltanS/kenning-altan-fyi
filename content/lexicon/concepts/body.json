@@ -389,6 +389,7 @@
   },
   {
     "id": "get-well", "topic": "body", "band": 1, "pos": "phrase",
+    "hint": {"en":"to somebody who is ill","de":"zu jemandem, der krank ist","es":"a alguien que está enfermo","tr":"hasta birine"},
     "words": {
       "en": {"lemma":"get well soon","forms":{}},
       "de": {"lemma":"gute Besserung","forms":{}},
@@ -546,17 +547,6 @@
     },
     "example": {"en":"My chest hurts when I cough.","de":"Meine Brust tut weh, wenn ich huste.","es":"Me duele el pecho cuando toso.","tr":"Öksürünce göğsüm ağrıyor."},
     "exampleForm": {"en":"chest","de":"Brust","es":"pecho","tr":"göğsüm"}
-  },
-  {
-    "id": "beard", "topic": "body", "band": 2, "pos": "noun",
-    "words": {
-      "en": {"lemma":"beard","forms":{"pl":"beard|s|"}},
-      "de": {"lemma":"Bart","forms":{"pl":"B|ä|rt|e|","dat.pl":"B|ä|rt|en|"},"article":"der","gender":"m"},
-      "tr": {"lemma":"sakal","forms":{"pl":"sakal|lar|","loc.sg":"sakal|da|","abl.sg":"sakal|dan|","acc.sg":"sakal|ı|","dat.sg":"sakal|a|","gen.sg":"sakal|ın|","poss.1sg":"sakal|ım|","poss.2sg":"sakal|ın|","poss.3sg":"sakal|ı|"}},
-      "es": {"lemma":"barba","forms":{"pl":"barba|s|"},"article":"la","gender":"f"}
-    },
-    "example": {"en":"My uncle has a long beard.","de":"Mein Onkel hat einen langen Bart.","es":"Mi tío tiene una barba larga.","tr":"Amcamın uzun bir sakalı var."},
-    "exampleForm": {"en":"beard","de":"Bart","es":"barba","tr":"sakalı"}
   },
   {
     "id": "cold.illness", "topic": "body", "band": 2, "pos": "noun",
@@ -944,5 +934,16 @@
     },
     "example": {"en":"Do you have a plaster?","de":"Hast du ein Pflaster?","es":"¿Tienes una tirita?","tr":"Yara bandın var mı?"},
     "exampleForm": {"en":"plaster","de":"Pflaster","es":"tirita","tr":"Yara bandın"}
+  },
+  {
+    "id": "beard", "topic": "body", "band": 3, "pos": "noun",
+    "words": {
+      "en": {"lemma":"beard","forms":{"pl":"beard|s|"}},
+      "de": {"lemma":"Bart","forms":{"pl":"B|ä|rt|e|","dat.pl":"B|ä|rt|en|"},"article":"der","gender":"m"},
+      "tr": {"lemma":"sakal","forms":{"pl":"sakal|lar|","loc.sg":"sakal|da|","abl.sg":"sakal|dan|","acc.sg":"sakal|ı|","dat.sg":"sakal|a|","gen.sg":"sakal|ın|","poss.1sg":"sakal|ım|","poss.2sg":"sakal|ın|","poss.3sg":"sakal|ı|"}},
+      "es": {"lemma":"barba","forms":{"pl":"barba|s|"},"article":"la","gender":"f"}
+    },
+    "example": {"en":"My uncle has a long beard.","de":"Mein Onkel hat einen langen Bart.","es":"Mi tío tiene una barba larga.","tr":"Amcamın uzun bir sakalı var."},
+    "exampleForm": {"en":"beard","de":"Bart","es":"barba","tr":"sakalı"}
   }
 ]

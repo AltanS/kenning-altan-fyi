@@ -130,11 +130,6 @@ de: also treffen; near kennenlernen
 es: also encontrarse, verse; near conocer
 tr: near tanışmak
 
-[hobby]
-ex: Music is my *hobby*. | Musik ist mein *Hobby*. | La música es mi *afición*. | Müzik benim *hobim*.
-de: pl Hobbys
-es: also hobby, pasatiempo
-
 [go-for-a-walk]
 ex: Today we want to *go for a walk*. | Heute wollen wir *spazieren gehen*. | Hoy queremos *pasear*. | Bugün *yürüyüş yapmak* istiyoruz.
 en: near walk
