@@ -4,13 +4,14 @@
  */
 import type { FoldCard, ReviewEvent } from '#app/lib/tutor/types';
 import type { Clock } from './clock';
+import { mergedCourse } from './course-versions';
 import type { KenningDb } from './db';
 import { pruneHistory } from './history-limit';
 import { keepTexts, keptText, textOf, type KeptNote } from './kept-text';
 import type { RowCollection } from './ports';
 import { refoldCard } from './review-log';
 import { isSameValue } from './same-value';
-import { mergedRow, takenOver, toEvent, UNSENT, type AnyRow, type Merge, type RowSource, type SavedRow } from './saved-row';
+import { takenOver, toEvent, UNSENT, type AnyRow, type Merge, type RowSource, type SavedRow } from './saved-row';
 
 export interface MergeRows {
   db: KenningDb;
@@ -32,7 +33,7 @@ export async function mergeRows({ db, clock, collection, rows, from }: MergeRows
   for (const incoming of rows) {
     const current = byId.get(incoming.id);
     const meeting = { incoming, current, from };
-    const next = isOtherText({ ...meeting, collection }) ? takenOver(meeting) : mergedRow(meeting);
+    const next = isOtherText({ ...meeting, collection }) ? takenOver(meeting) : mergedCourse(meeting);
     const winner = next ?? current ?? incoming;
     kept.push(...[current, incoming].flatMap((loser) => (loser === undefined ? [] : (keptText({ collection, winner, loser }) ?? []))));
     if (next === null) continue;

@@ -9,6 +9,7 @@
 import { Dexie, type Table } from 'dexie';
 
 import type { Clock } from './clock';
+import { assertCourseFits } from './course-versions';
 import type { KenningDb } from './db';
 import { pruneHistory } from './history-limit';
 import { holdsText, keepTexts, keptText, seenBefore } from './kept-text';
@@ -126,6 +127,7 @@ async function writeRow<C extends RowCollection>({ db, name, row, edit, over }: 
   const table = db.rows(name);
   const current = await table.get(wellFormedText(row.id));
   const next = editedRow({ row, current, edit, seen: seenBefore({ collection: name, current, over }) });
+  assertCourseFits({ row: next, current });
   await table.put(next);
   await keepLoser({ db, name, winner: next, loser: current });
   return next;

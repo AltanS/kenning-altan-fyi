@@ -17,6 +17,7 @@ import { z } from 'zod';
 
 import type { JsonObject, JsonValue } from '#app/lib/json';
 import { EXPLAIN_LANGS, LANGS } from '#app/lib/lang';
+import { courseOriginSchema, courseRowRefusal } from '#app/lib/own-course/course-row';
 import {
   ROW_BYTES,
   SYNC_COLLECTIONS,
@@ -113,7 +114,7 @@ const payloadSchemas = {
     pivot: z.string().nullable().optional(),
   }),
   documents: z.object({
-    kind: z.enum(['explanation', 'room', 'sentence-notes']),
+    kind: z.enum(['explanation', 'room', 'sentence-notes', 'own-course']),
     at: z.number(),
     title: z.string(),
     from: lang.nullable(),
@@ -121,6 +122,7 @@ const payloadSchemas = {
     body: anyJson.nullable(),
     entryId: z.string().optional(),
     model: z.string().optional(),
+    origin: courseOriginSchema.optional(),
   }),
   profile: z.discriminatedUnion('kind', [languageProfile, personProfile]),
   items: z.object({
@@ -234,11 +236,17 @@ function checkRow(sent: SentRow): CheckedRow {
   // The review log is append-only: a mark undoes an answer, nothing deletes one.
   if (row.del) return row.c === 'reviews' ? { reason: 'insert-only' } : { reason: null, row };
 
-  const reason = judgePayload({ collection: row.c, payload: row.p });
+  const reason = judgePayload({ collection: row.c, id: row.id, payload: row.p });
   return reason === null ? { reason, row } : { reason };
 }
 
-function judgePayload({ collection, payload }: { collection: SyncCollection; payload: JsonObject }): RejectReason | null {
+interface SentPayload {
+  collection: SyncCollection;
+  id: string;
+  payload: JsonObject;
+}
+
+function judgePayload({ collection, id, payload }: SentPayload): RejectReason | null {
   // First, because `JSON.stringify` and Postgres both recurse.
   if (isDeeperThan(payload, MAX_NESTING)) return 'invalid';
 
@@ -250,7 +258,9 @@ function judgePayload({ collection, payload }: { collection: SyncCollection; pay
   // the device (ADR-0013), so a client that sends it has a bug, and storing it
   // would hide that bug on our side.
   if (Object.hasOwn(payload, 'local')) return 'invalid';
-  return payloadSchemas[collection].safeParse(payload).success ? null : 'invalid';
+  if (!payloadSchemas[collection].safeParse(payload).success) return 'invalid';
+  // A course is judged as on the device, so what the server takes is what every other device can read.
+  return courseRowRefusal({ ...payload, id });
 }
 
 function isDeeperThan(value: JsonValue, levels: number): boolean {

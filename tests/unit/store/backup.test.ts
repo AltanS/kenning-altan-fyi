@@ -44,7 +44,7 @@ function backupOf(source: DeviceStore): Promise<BackupFile> {
   return readBackup({ source, now: () => NOW });
 }
 
-const NONE = { words: 0, lists: 0, notes: 0, answers: 0 };
+const NONE = { words: 0, lists: 0, notes: 0, courses: 0, answers: 0 };
 const NOTHING: ImportResult = { added: NONE, here: NONE, newerHere: 0, noPlace: 0, unreadable: 0 };
 
 async function restore({ text, target }: { text: string; target: DeviceStore }): Promise<ImportResult> {
@@ -199,7 +199,7 @@ describe('an import', () => {
     await fill(other);
     await other.store.rows.history.put({ ...entry('again', NOW), query: 'Haus' });
     const text = JSON.stringify(await backupOf(other));
-    const all = { words: 3, lists: 1, notes: 2, answers: 1 };
+    const all = { words: 3, lists: 1, notes: 2, courses: 0, answers: 1 };
     assert.deepEqual(await restore({ text, target: device }), { ...NOTHING, added: all });
     assert.deepEqual(await restore({ text, target: device }), { ...NOTHING, here: all });
 

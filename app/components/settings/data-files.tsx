@@ -16,11 +16,12 @@ export interface DeviceFiles {
 }
 
 /** "2 words, 1 list". Empty when there is nothing to count. */
-function countsText({ words, lists, notes, answers }: ReaderCounts, t: TFunction<'settings'>): string {
+function countsText({ words, lists, notes, courses, answers }: ReaderCounts, t: TFunction<'settings'>): string {
   const parts = [
     { count: words, text: t('countWords', { count: words }) },
     { count: lists, text: t('countLists', { count: lists }) },
     { count: notes, text: t('countNotes', { count: notes }) },
+    { count: courses, text: t('countCourses', { count: courses }) },
     { count: answers, text: t('countAnswers', { count: answers }) },
   ];
   return parts.flatMap(({ count, text }) => (count > 0 ? [text] : [])).join(', ');

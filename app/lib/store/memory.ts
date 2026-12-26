@@ -9,6 +9,7 @@ import type { JsonValue } from '#app/lib/json';
 import { reportError } from '#app/lib/report-error';
 import { DAY_MS, type Card, type FoldCard, type ReviewEvent } from '#app/lib/tutor/types';
 import { unconfirmedClock, type Clock } from './clock';
+import { assertCourseFits } from './course-versions';
 import { keptText, seenBefore } from './kept-text';
 import { parseKv, parseOwner, type KvKey } from './kv-values';
 import {
@@ -172,6 +173,7 @@ function save<C extends RowCollection>({ memory, name, row, over }: WriteIn<C> &
   const current = table.get(wellFormedText(row.id));
   const seen = seenBefore({ collection: name, current, over });
   const next = editedRow({ row: structuredClone(row), current, edit: editBy(memory), seen });
+  assertCourseFits({ row: next, current });
   table.set(next.id, next);
   keepLoser({ memory, name, winner: next, loser: current });
   return visible(next);

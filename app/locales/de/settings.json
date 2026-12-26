@@ -35,6 +35,8 @@
   "countLists_other": "{{count}} Listen",
   "countNotes_one": "{{count}} Notiz",
   "countNotes_other": "{{count}} Notizen",
+  "countCourses_one": "{{count}} Kurs",
+  "countCourses_other": "{{count}} Kurse",
   "countAnswers_one": "{{count}} Antwort beim Üben",
   "countAnswers_other": "{{count}} Antworten beim Üben",
   "export": "Datei exportieren",

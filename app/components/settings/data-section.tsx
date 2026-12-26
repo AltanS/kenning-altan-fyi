@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 
 import { countWords, useLeftOver } from '#app/hooks/use-left-over';
 import { useSignedInHint } from '#app/hooks/use-signed-in-hint';
+import { isCourse } from '#app/lib/store/reader-counts';
 import { useLive, useStore } from '#app/lib/store/use-live';
 import type { ClosedWords } from '#app/lib/sync/client/closed-words';
 import type { LeftOverWords } from '#app/lib/sync/client/left-over-words';
@@ -21,13 +22,22 @@ export interface DeviceCountsProps {
   lookups: number;
   saved: number;
   notes: number;
+  /** Own courses. Not counted when there is none, because most readers never make one. */
+  courses: number;
   answers: number;
 }
 
 /** Each number is a part of its own, because each one decides between "word" and "words". */
-export function DeviceCounts({ lookups, saved, notes, answers }: DeviceCountsProps) {
+export function DeviceCounts({ lookups, saved, notes, courses, answers }: DeviceCountsProps) {
   const { t } = useTranslation('settings');
-  return [t('countLookups', { count: lookups }), t('countSaved', { count: saved }), t('countNotes', { count: notes }), t('countAnswers', { count: answers })].join(', ');
+  const ofCourses = courses === 0 ? [] : [t('countCourses', { count: courses })];
+  return [
+    t('countLookups', { count: lookups }),
+    t('countSaved', { count: saved }),
+    t('countNotes', { count: notes }),
+    ...ofCourses,
+    t('countAnswers', { count: answers }),
+  ].join(', ');
 }
 
 export interface DataSectionProps {
@@ -53,10 +63,12 @@ export function DataSection({ files, leftOver = null, closed = null, onErased = 
         store.reviews.since(0),
       ]);
       const saved = new Set([...favorites, ...listItems].map((row) => [row.from, row.to, row.lemma].join('\u0000')));
+      const courses = documents.filter((row) => isCourse(row)).length;
       return {
         lookups: history.length,
         saved: saved.size,
-        notes: documents.length + notes.length,
+        notes: documents.length - courses + notes.length,
+        courses,
         answers: events.filter((event) => event.kind === 'answer').length,
       };
     }, [store]),

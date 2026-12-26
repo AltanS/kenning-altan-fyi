@@ -17,6 +17,7 @@ import { z } from 'zod';
 import { jsonValueSchema, type JsonValue } from '#app/lib/json';
 import type { FoldCard, ReviewEvent } from '#app/lib/tutor/types';
 import type { Clock } from './clock';
+import { isNewerRow, versionLead } from './course-versions';
 import type { KenningDb, Tally } from './db';
 import { withPlace } from './history-limit';
 import { fillLanguages } from './item-languages';
@@ -25,7 +26,7 @@ import { parseKv } from './kv-values';
 import type { OldText } from './legacy-file';
 import { addEvents } from './merge-rows';
 import { tablesOf } from './old-rows';
-import { isNewer, type RowCollection } from './ports';
+import type { RowCollection } from './ports';
 import { isPossible, isPossibleEvent } from './possible-time';
 import { countForReader, wordOf, wordsOf, type ReaderCounts, type RowOf } from './reader-counts';
 import { eventSchema, isReadableRow } from './row-schemas';
@@ -228,7 +229,7 @@ function newestOfEach(rows: readonly LiveRow<AnyRow>[]): LiveRow<AnyRow>[] {
   const newest = new Map<string, LiveRow<AnyRow>>();
   for (const row of rows) {
     const seen = newest.get(row.id);
-    if (seen === undefined || isNewer(row, seen)) newest.set(row.id, row);
+    if (seen === undefined || isNewerRow(row, seen)) newest.set(row.id, row);
   }
   return [...newest.values()];
 }
@@ -249,7 +250,9 @@ function judge({ collection, row, current, edit }: Judge): Verdict {
   if (current === undefined) return { kind: 'take', row: fromFile };
   if (!isLive(current)) return { kind: 'take', row: editedRow({ row: contentOf(row), current, edit, seen }) };
   if (isSameValue(new Map(Object.entries(contentOf(row)).toSorted()), new Map(Object.entries(contentOf(current)).toSorted()))) return { kind: 'same' };
-  if (!isNewer(row, current)) return { kind: 'newer-here' };
+  if (!isNewerRow(row, current)) return { kind: 'newer-here' };
+  // A newer version of a course can stand in the file under an older stamp. It has to win on the server too.
+  if (versionLead(row, current) > 0) return { kind: 'take', row: editedRow({ row: contentOf(row), current, edit, seen }) };
   return { kind: 'take', row: current.local === undefined ? fromFile : { ...fromFile, local: current.local } };
 }
 
