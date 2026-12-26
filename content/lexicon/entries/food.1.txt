@@ -1,0 +1,193 @@
+[water]
+ex: I drink a lot of *water*. | Ich trinke viel *Wasser*. | Bebo mucha *agua*. | Çok *su* içiyorum.
+en: pl -
+de: pl -
+
+[bread]
+ex: We buy *bread* every morning. | Wir kaufen jeden Morgen *Brot*. | Compramos *pan* todas las mañanas. | Her sabah *ekmek* alıyoruz.
+en: pl -
+de: pl Brote
+
+[milk]
+ex: Is there any *milk* in the fridge? | Ist *Milch* im Kühlschrank? | ¿Hay *leche* en la nevera? | Buzdolabında *süt* var mı?
+en: pl -
+de: pl -
+
+[coffee]
+ex: This *coffee* is very hot. | Dieser *Kaffee* ist sehr heiß. | Este *café* está muy caliente. | Bu *kahve* çok sıcak.
+de: pl Kaffees
+
+[tea]
+ex: Would you like some *tea*? | Möchtest du *Tee*? | ¿Quieres *té*? | *Çay* ister misin?
+de: pl Tees
+
+[juice]
+ex: The *juice* is in the fridge. | Der *Saft* ist im Kühlschrank. | El *zumo* está en la nevera. | *Meyve suyu* buzdolabında.
+de: also Fruchtsaft; pl Säfte
+es: also jugo
+
+[egg]
+ex: There are three *eggs* in the fridge. | Im Kühlschrank sind drei *Eier*. | Hay tres *huevos* en la nevera. | Buzdolabında üç *yumurta* var.
+de: pl Eier
+
+[cheese]
+ex: I'd like some bread and *cheese*. | Ich möchte Brot und *Käse*. | Quiero pan y *queso*. | Ekmek ve *peynir* istiyorum.
+de: pl -
+
+[butter]
+ex: The *butter* is on the table. | Die *Butter* ist auf dem Tisch. | La *mantequilla* está en la mesa. | *Tereyağı* masada.
+en: pl -
+de: pl -
+
+[meat]
+ex: My sister doesn't eat *meat*. | Meine Schwester isst kein *Fleisch*. | Mi hermana no come *carne*. | Kız kardeşim *et* yemiyor.
+en: pl -
+de: pl -
+
+[chicken.food]
+ex: Today there is *chicken* with rice. | Heute gibt es *Hähnchen* mit Reis. | Hoy hay *pollo* con arroz. | Bugün *tavuk* ve pilav var.
+de: also Huhn, Hühnchen; pl Hähnchen
+tr: also piliç
+
+[fish.food]
+ex: The *fish* is very good here. | Der *Fisch* ist hier sehr gut. | Aquí el *pescado* está muy bueno. | Burada *balık* çok güzel.
+de: pl Fische
+es: near pez
+
+[rice]
+ex: There is no *rice* at home. | Zu Hause ist kein *Reis*. | No hay *arroz* en casa. | Evde *pirinç* yok.
+en: pl -
+de: pl -
+tr: also pilav
+
+[pasta]
+ex: The children love *pasta*. | Die Kinder lieben *Nudeln*. | A los niños les encanta la *pasta*. | Çocuklar *makarnayı* çok seviyor.
+en: also noodles; pl -
+de: also Pasta
+es: also macarrones
+
+[potato]
+ex: I'd like fish and *potatoes*. | Ich möchte Fisch und *Kartoffeln*. | Quiero pescado y *patatas*. | Balık ve *patates* istiyorum.
+de: pl Kartoffeln
+es: also papa
+
+[tomato]
+ex: The *tomatoes* are very cheap today. | Die *Tomaten* sind heute sehr billig. | Los *tomates* están muy baratos hoy. | *Domatesler* bugün çok ucuz.
+de: pl Tomaten
+
+[onion]
+ex: There is no *onion* in the salad. | Im Salat ist keine *Zwiebel*. | No hay *cebolla* en la ensalada. | Salatada *soğan* yok.
+de: pl Zwiebeln
+
+[salad]
+ex: I'd like soup and a *salad*. | Ich möchte eine Suppe und einen *Salat*. | Quiero una sopa y una *ensalada*. | Bir çorba ve bir *salata* istiyorum.
+de: pl Salate
+
+[soup]
+ex: The *soup* is still hot. | Die *Suppe* ist noch heiß. | La *sopa* todavía está caliente. | *Çorba* hâlâ sıcak.
+de: pl Suppen
+
+[vegetable]
+ex: We eat a lot of *vegetables*. | Wir essen viel *Gemüse*. | Comemos mucha *verdura*. | Çok *sebze* yiyoruz.
+de: pl Gemüse
+es: also hortaliza; near legumbre
+
+[fruit]
+ex: *Fruit* is very healthy. | *Obst* ist sehr gesund. | La *fruta* es muy sana. | *Meyve* çok sağlıklıdır.
+de: also Früchte; pl -; near Frucht
+
+[apple]
+ex: He eats an *apple* every day. | Er isst jeden Tag einen *Apfel*. | Come una *manzana* todos los días. | Her gün bir *elma* yiyor.
+de: pl Äpfel
+
+[banana]
+ex: The *banana* is yellow. | Die *Banane* ist gelb. | El *plátano* es amarillo. | *Muz* sarı.
+de: pl Bananen
+es: also banana
+
+[orange.fruit]
+ex: These *oranges* are very good. | Diese *Orangen* sind sehr gut. | Estas *naranjas* están muy buenas. | Bu *portakallar* çok güzel.
+de: also Apfelsine; pl Orangen
+
+[sugar]
+ex: There is no *sugar* in my tea. | In meinem Tee ist kein *Zucker*. | Mi té no tiene *azúcar*. | Çayımda *şeker* yok.
+en: pl -
+de: pl -
+
+[salt]
+ex: The soup has a lot of *salt*. | Die Suppe hat viel *Salz*. | La sopa tiene mucha *sal*. | Çorbada çok *tuz* var.
+en: pl -
+de: pl -
+
+[cake]
+ex: This *cake* is for your birthday. | Dieser *Kuchen* ist für deinen Geburtstag. | Esta *tarta* es para tu cumpleaños. | Bu *pasta* doğum günün için.
+de: also Torte; pl Kuchen
+es: also pastel, torta; near bizcocho
+tr: also kek; near tatlı
+
+[chocolate]
+ex: Do you like *chocolate*? | Magst du *Schokolade*? | ¿Te gusta el *chocolate*? | *Çikolata* sever misin?
+de: pl Schokoladen
+
+[breakfast]
+ex: *Breakfast* is at eight o'clock. | Das *Frühstück* ist um acht Uhr. | El *desayuno* es a las ocho. | *Kahvaltı* saat sekizde.
+de: pl Frühstücke
+
+[lunch]
+ex: *Lunch* is at one o'clock. | Das *Mittagessen* ist um eins. | La *comida* es a la una. | *Öğle yemeği* saat birde.
+de: pl Mittagessen
+es: also almuerzo; near cena
+
+[dinner]
+ex: What's for *dinner*? | Was gibt es zum *Abendessen*? | ¿Qué hay de *cena*? | *Akşam yemeğinde* ne var?
+en: also supper, evening meal
+de: also Abendbrot; pl Abendessen
+es: near comida
+
+[food]
+ex: The *food* here is very good. | Das *Essen* ist hier sehr gut. | Aquí la *comida* es muy buena. | Burada *yemek* çok güzel.
+en: near meal
+de: pl -; near Lebensmittel
+es: also alimento
+tr: also yiyecek
+
+[drink.verb]
+ex: What would you like to *drink*? | Was möchtest du *trinken*? | ¿Qué quieres *beber*? | Ne *içmek* istersin?
+es: also tomar
+
+[eat]
+ex: We *eat* at seven. | Wir *essen* um sieben. | *Comemos* a las siete. | Saat yedide *yiyoruz*.
+es: near cenar, tomar
+tr: also yemek yemek
+
+[cook.verb]
+ex: My father *cooks* every Sunday. | Mein Vater *kocht* jeden Sonntag. | Mi padre *cocina* todos los domingos. | Babam her pazar *yemek yapıyor*.
+en: near make
+tr: also pişirmek, yemek pişirmek
+
+[i-am-hungry]
+ex: *I'm hungry*, is there any bread? | *Ich habe Hunger*, gibt es Brot? | *Tengo hambre*, ¿hay pan? | *Acıktım*, ekmek var mı?
+en: var I am hungry
+de: also ich bin hungrig
+tr: also karnım aç, açım
+
+[i-am-thirsty]
+ex: *I'm thirsty*, a glass of water, please. | *Ich habe Durst*, ein Glas Wasser, bitte. | *Tengo sed*, un vaso de agua, por favor. | *Susadım*, bir bardak su lütfen.
+en: var I am thirsty
+de: also ich bin durstig
+
+[tasty]
+ex: The soup is very *tasty*. | Die Suppe ist sehr *lecker*. | La sopa está muy *rica*. | Çorba çok *lezzetli*.
+en: also delicious; near good
+de: also köstlich; near gut
+es: also delicioso, sabroso, buenísimo; near bueno
+tr: also nefis; near güzel
+
+[bottle]
+ex: A *bottle* of water, please. | Eine *Flasche* Wasser, bitte. | Una *botella* de agua, por favor. | Bir *şişe* su, lütfen.
+de: pl Flaschen
+
+[order.food]
+ex: We would like to *order*, please. | Wir möchten bitte *bestellen*. | Queremos *pedir*, por favor. | *Sipariş vermek* istiyoruz, lütfen.
+es: near ordenar
+tr: also sipariş etmek, ısmarlamak

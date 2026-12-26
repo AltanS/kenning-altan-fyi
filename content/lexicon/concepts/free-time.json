@@ -1,0 +1,457 @@
+[
+  {
+    "id": "music", "topic": "free-time", "band": 1, "pos": "noun",
+    "words": {
+      "en": {"lemma":"music","forms":{},"uncountable":true},
+      "de": {"lemma":"Musik","forms":{},"article":"die","gender":"f","uncountable":true},
+      "tr": {"lemma":"müzik","forms":{"pl":"müzik|ler|","loc.sg":"müzik|te|","abl.sg":"müzik|ten|","acc.sg":"müziğ|i|","dat.sg":"müziğ|e|","gen.sg":"müziğ|in|","poss.1sg":"müziğ|im|","poss.2sg":"müziğ|in|","poss.3sg":"müziğ|i|"}},
+      "es": {"lemma":"música","forms":{"pl":"música|s|"},"article":"la","gender":"f"}
+    },
+    "example": {"en":"This music is very beautiful.","de":"Diese Musik ist sehr schön.","es":"Esta música es muy bonita.","tr":"Bu müzik çok güzel."},
+    "exampleForm": {"en":"music","de":"Musik","es":"música","tr":"müzik"}
+  },
+  {
+    "id": "song", "topic": "free-time", "band": 1, "pos": "noun",
+    "words": {
+      "en": {"lemma":"song","forms":{"pl":"song|s|"}},
+      "de": {"lemma":"Lied","forms":{"pl":"Lied|er|","dat.pl":"Lied|ern|"},"article":"das","gender":"n","also":["Song"]},
+      "tr": {"lemma":"şarkı","forms":{"pl":"şarkı|lar|","loc.sg":"şarkı|da|","abl.sg":"şarkı|dan|","acc.sg":"şarkı|yı|","dat.sg":"şarkı|ya|","gen.sg":"şarkı|nın|","poss.1sg":"şarkı|m|","poss.2sg":"şarkı|n|","poss.3sg":"şarkı|sı|"}},
+      "es": {"lemma":"canción","forms":{"pl":"canci|o|n|es|"},"article":"la","gender":"f"}
+    },
+    "example": {"en":"She is singing an old song.","de":"Sie singt ein altes Lied.","es":"Canta una canción vieja.","tr":"Eski bir şarkı söylüyor."},
+    "exampleForm": {"en":"song","de":"Lied","es":"canción","tr":"şarkı"}
+  },
+  {
+    "id": "film", "topic": "free-time", "band": 1, "pos": "noun",
+    "words": {
+      "en": {"lemma":"film","forms":{"pl":"film|s|"},"also":["movie"]},
+      "de": {"lemma":"Film","forms":{"pl":"Film|e|","dat.pl":"Film|en|"},"article":"der","gender":"m"},
+      "tr": {"lemma":"film","forms":{"pl":"film|ler|","loc.sg":"film|de|","abl.sg":"film|den|","acc.sg":"film|i|","dat.sg":"film|e|","gen.sg":"film|in|","poss.1sg":"film|im|","poss.2sg":"film|in|","poss.3sg":"film|i|"}},
+      "es": {"lemma":"película","forms":{"pl":"película|s|"},"article":"la","gender":"f","also":["peli","film"]}
+    },
+    "example": {"en":"The film is very long.","de":"Der Film ist sehr lang.","es":"La película es muy larga.","tr":"Film çok uzun."},
+    "exampleForm": {"en":"film","de":"Film","es":"película","tr":"Film"}
+  },
+  {
+    "id": "cinema", "topic": "free-time", "band": 1, "pos": "noun",
+    "words": {
+      "en": {"lemma":"cinema","forms":{"pl":"cinema|s|"},"also":["movie theater","movies"]},
+      "de": {"lemma":"Kino","forms":{"pl":"Kino|s|","dat.pl":"Kino|s|"},"article":"das","gender":"n"},
+      "tr": {"lemma":"sinema","forms":{"pl":"sinema|lar|","loc.sg":"sinema|da|","abl.sg":"sinema|dan|","acc.sg":"sinema|yı|","dat.sg":"sinema|ya|","gen.sg":"sinema|nın|","poss.1sg":"sinema|m|","poss.2sg":"sinema|n|","poss.3sg":"sinema|sı|"}},
+      "es": {"lemma":"cine","forms":{"pl":"cine|s|"},"article":"el","gender":"m"}
+    },
+    "example": {"en":"The cinema is next to the bank.","de":"Das Kino ist neben der Bank.","es":"El cine está al lado del banco.","tr":"Sinema bankanın yanında."},
+    "exampleForm": {"en":"cinema","de":"Kino","es":"cine","tr":"Sinema"}
+  },
+  {
+    "id": "newspaper", "topic": "free-time", "band": 1, "pos": "noun",
+    "words": {
+      "en": {"lemma":"newspaper","forms":{"pl":"newspaper|s|"},"also":["paper"]},
+      "de": {"lemma":"Zeitung","forms":{"pl":"Zeitung|en|","dat.pl":"Zeitung|en|"},"article":"die","gender":"f"},
+      "tr": {"lemma":"gazete","forms":{"pl":"gazete|ler|","loc.sg":"gazete|de|","abl.sg":"gazete|den|","acc.sg":"gazete|yi|","dat.sg":"gazete|ye|","gen.sg":"gazete|nin|","poss.1sg":"gazete|m|","poss.2sg":"gazete|n|","poss.3sg":"gazete|si|"}},
+      "es": {"lemma":"periódico","forms":{"pl":"periódico|s|"},"article":"el","gender":"m","also":["diario"]}
+    },
+    "example": {"en":"The newspaper is on the table.","de":"Die Zeitung liegt auf dem Tisch.","es":"El periódico está en la mesa.","tr":"Gazete masada."},
+    "exampleForm": {"en":"newspaper","de":"Zeitung","es":"periódico","tr":"Gazete"}
+  },
+  {
+    "id": "photo", "topic": "free-time", "band": 1, "pos": "noun",
+    "words": {
+      "en": {"lemma":"photo","forms":{"pl":"photo|s|"},"also":["photograph","picture"]},
+      "de": {"lemma":"Foto","forms":{"pl":"Foto|s|","dat.pl":"Foto|s|"},"article":"das","gender":"n","near":["Bild"]},
+      "tr": {"lemma":"fotoğraf","forms":{"pl":"fotoğraf|lar|","loc.sg":"fotoğraf|ta|","abl.sg":"fotoğraf|tan|","acc.sg":"fotoğraf|ı|","dat.sg":"fotoğraf|a|","gen.sg":"fotoğraf|ın|","poss.1sg":"fotoğraf|ım|","poss.2sg":"fotoğraf|ın|","poss.3sg":"fotoğraf|ı|"},"also":["foto"],"near":["resim"]},
+      "es": {"lemma":"foto","forms":{"pl":"foto|s|"},"article":"la","gender":"f","also":["fotografía"],"near":["imagen"]}
+    },
+    "example": {"en":"This is a photo of my family.","de":"Das ist ein Foto von meiner Familie.","es":"Es una foto de mi familia.","tr":"Bu, ailemin bir fotoğrafı."},
+    "exampleForm": {"en":"photo","de":"Foto","es":"foto","tr":"fotoğrafı"}
+  },
+  {
+    "id": "sport", "topic": "free-time", "band": 1, "pos": "noun",
+    "words": {
+      "en": {"lemma":"sport","forms":{"pl":"sport|s|"}},
+      "de": {"lemma":"Sport","forms":{},"article":"der","gender":"m","uncountable":true},
+      "tr": {"lemma":"spor","forms":{"pl":"spor|lar|","loc.sg":"spor|da|","abl.sg":"spor|dan|","acc.sg":"spor|u|","dat.sg":"spor|a|","gen.sg":"spor|un|","poss.1sg":"spor|um|","poss.2sg":"spor|un|","poss.3sg":"spor|u|"}},
+      "es": {"lemma":"deporte","forms":{"pl":"deporte|s|"},"article":"el","gender":"m"}
+    },
+    "example": {"en":"Sport is good for the body.","de":"Sport ist gut für den Körper.","es":"El deporte es bueno para el cuerpo.","tr":"Spor vücut için iyidir."},
+    "exampleForm": {"en":"Sport","de":"Sport","es":"deporte","tr":"Spor"}
+  },
+  {
+    "id": "football", "topic": "free-time", "band": 1, "pos": "noun",
+    "hint": {"en":"the game","de":"das Spiel","es":"el deporte","tr":"oyun"},
+    "words": {
+      "en": {"lemma":"football","forms":{},"also":["soccer"],"uncountable":true},
+      "de": {"lemma":"Fußball","forms":{},"article":"der","gender":"m","uncountable":true},
+      "tr": {"lemma":"futbol","forms":{"pl":"futbol|lar|","loc.sg":"futbol|da|","abl.sg":"futbol|dan|","acc.sg":"futbol|u|","dat.sg":"futbol|a|","gen.sg":"futbol|un|","poss.1sg":"futbol|um|","poss.2sg":"futbol|un|","poss.3sg":"futbol|u|"}},
+      "es": {"lemma":"fútbol","forms":{},"article":"el","gender":"m","uncountable":true}
+    },
+    "example": {"en":"The boys play football in the park.","de":"Die Jungen spielen im Park Fußball.","es":"Los chicos juegan al fútbol en el parque.","tr":"Erkek çocuklar parkta futbol oynuyor."},
+    "exampleForm": {"en":"football","de":"Fußball","es":"fútbol","tr":"futbol"}
+  },
+  {
+    "id": "ball", "topic": "free-time", "band": 1, "pos": "noun",
+    "hint": {"en":"you play with it","de":"man spielt damit","es":"se juega con ella","tr":"onunla oynanır"},
+    "words": {
+      "en": {"lemma":"ball","forms":{"pl":"ball|s|"}},
+      "de": {"lemma":"Ball","forms":{"pl":"B|ä|ll|e|","dat.pl":"B|ä|ll|en|"},"article":"der","gender":"m"},
+      "tr": {"lemma":"top","forms":{"pl":"top|lar|","loc.sg":"top|ta|","abl.sg":"top|tan|","acc.sg":"top|u|","dat.sg":"top|a|","gen.sg":"top|un|","poss.1sg":"top|um|","poss.2sg":"top|un|","poss.3sg":"top|u|"}},
+      "es": {"lemma":"pelota","forms":{"pl":"pelota|s|"},"article":"la","gender":"f","also":["balón"]}
+    },
+    "example": {"en":"The dog wants the ball.","de":"Der Hund will den Ball.","es":"El perro quiere la pelota.","tr":"Köpek topu istiyor."},
+    "exampleForm": {"en":"ball","de":"Ball","es":"pelota","tr":"topu"}
+  },
+  {
+    "id": "game", "topic": "free-time", "band": 1, "pos": "noun",
+    "words": {
+      "en": {"lemma":"game","forms":{"pl":"game|s|"},"near":["match"]},
+      "de": {"lemma":"Spiel","forms":{"pl":"Spiel|e|","dat.pl":"Spiel|en|"},"article":"das","gender":"n"},
+      "tr": {"lemma":"oyun","forms":{"pl":"oyun|lar|","loc.sg":"oyun|da|","abl.sg":"oyun|dan|","acc.sg":"oyun|u|","dat.sg":"oyun|a|","gen.sg":"oyun|un|","poss.1sg":"oyun|um|","poss.2sg":"oyun|un|","poss.3sg":"oyun|u|"},"near":["maç"]},
+      "es": {"lemma":"juego","forms":{"pl":"juego|s|"},"article":"el","gender":"m","near":["partido"]}
+    },
+    "example": {"en":"This game is very easy.","de":"Dieses Spiel ist sehr einfach.","es":"Este juego es muy fácil.","tr":"Bu oyun çok kolay."},
+    "exampleForm": {"en":"game","de":"Spiel","es":"juego","tr":"oyun"}
+  },
+  {
+    "id": "play.game", "topic": "free-time", "band": 1, "pos": "verb",
+    "hint": {"en":"a game","de":"ein Spiel","es":"a un juego","tr":"bir oyun"},
+    "words": {
+      "en": {"lemma":"play","forms":{"pres.she":"play|s|","ing":"play|ing|","past":"play|ed|","part":"play|ed|"}},
+      "de": {"lemma":"spielen","forms":{"pres.ich":"spiel|e|","pres.du":"spiel|st|","pres.er":"spiel|t|","pres.wir":"spiel|en|","pres.ihr":"spiel|t|","pres.sie":"spiel|en|","part":"|ge|spiel|t|"},"aux":"haben"},
+      "tr": {"lemma":"oynamak","forms":{"yor.1sg":"oyn|uyorum|","yor.2sg":"oyn|uyorsun|","yor.3sg":"oyn|uyor|","yor.1pl":"oyn|uyoruz|","yor.2pl":"oyn|uyorsunuz|","yor.3pl":"oyn|uyorlar|","neg.yor.3sg":"oyna|mıyor|","past.1sg":"oyna|dım|","past.2sg":"oyna|dın|","past.3sg":"oyna|dı|","past.1pl":"oyna|dık|","past.2pl":"oyna|dınız|","past.3pl":"oyna|dılar|","inf":"oyna|mak|"},"near":["çalmak"]},
+      "es": {"lemma":"jugar","forms":{"pres.yo":"ju|ego|","pres.tu":"ju|egas|","pres.el":"ju|ega|","pres.nosotros":"jug|amos|","pres.vosotros":"jug|áis|","pres.ellos":"ju|egan|","indef.yo":"jug|ué|","indef.tu":"jug|aste|","indef.el":"jug|ó|","indef.nosotros":"jug|amos|","indef.vosotros":"jug|asteis|","indef.ellos":"jug|aron|","part":"jug|ado|","ger":"jug|ando|"},"near":["tocar"]}
+    },
+    "example": {"en":"The children play in the garden.","de":"Die Kinder spielen im Garten.","es":"Los niños juegan en el jardín.","tr":"Çocuklar bahçede oynuyor."},
+    "exampleForm": {"en":"play","de":"spielen","es":"juegan","tr":"oynuyor"}
+  },
+  {
+    "id": "play.instrument", "topic": "free-time", "band": 1, "pos": "verb",
+    "hint": {"en":"an instrument","de":"ein Instrument","es":"un instrumento","tr":"bir müzik aleti"},
+    "words": {
+      "en": {"lemma":"play","forms":{"pres.she":"play|s|","ing":"play|ing|","past":"play|ed|","part":"play|ed|"}},
+      "de": {"lemma":"spielen","forms":{"pres.ich":"spiel|e|","pres.du":"spiel|st|","pres.er":"spiel|t|","pres.wir":"spiel|en|","pres.ihr":"spiel|t|","pres.sie":"spiel|en|","part":"|ge|spiel|t|"},"aux":"haben"},
+      "tr": {"lemma":"çalmak","forms":{"yor.1sg":"çal|ıyorum|","yor.2sg":"çal|ıyorsun|","yor.3sg":"çal|ıyor|","yor.1pl":"çal|ıyoruz|","yor.2pl":"çal|ıyorsunuz|","yor.3pl":"çal|ıyorlar|","neg.yor.3sg":"çal|mıyor|","past.1sg":"çal|dım|","past.2sg":"çal|dın|","past.3sg":"çal|dı|","past.1pl":"çal|dık|","past.2pl":"çal|dınız|","past.3pl":"çal|dılar|","inf":"çal|mak|"},"near":["oynamak"]},
+      "es": {"lemma":"tocar","forms":{"pres.yo":"toc|o|","pres.tu":"toc|as|","pres.el":"toc|a|","pres.nosotros":"toc|amos|","pres.vosotros":"toc|áis|","pres.ellos":"toc|an|","indef.yo":"to|qué|","indef.tu":"toc|aste|","indef.el":"toc|ó|","indef.nosotros":"toc|amos|","indef.vosotros":"toc|asteis|","indef.ellos":"toc|aron|","part":"toc|ado|","ger":"toc|ando|"},"near":["jugar"]}
+    },
+    "example": {"en":"My daughter plays the guitar.","de":"Meine Tochter spielt Gitarre.","es":"Mi hija toca la guitarra.","tr":"Kızım gitar çalıyor."},
+    "exampleForm": {"en":"plays","de":"spielt","es":"toca","tr":"çalıyor"}
+  },
+  {
+    "id": "swim", "topic": "free-time", "band": 1, "pos": "verb",
+    "words": {
+      "en": {"lemma":"swim","forms":{"pres.she":"swim|s|","ing":"swim|ming|","past":"sw|a|m","part":"sw|u|m"}},
+      "de": {"lemma":"schwimmen","forms":{"pres.ich":"schwimm|e|","pres.du":"schwimm|st|","pres.er":"schwimm|t|","pres.wir":"schwimm|en|","pres.ihr":"schwimm|t|","pres.sie":"schwimm|en|","part":"|ge|schw|o|mm|en|"},"aux":"sein"},
+      "tr": {"lemma":"yüzmek","forms":{"yor.1sg":"yüz|üyorum|","yor.2sg":"yüz|üyorsun|","yor.3sg":"yüz|üyor|","yor.1pl":"yüz|üyoruz|","yor.2pl":"yüz|üyorsunuz|","yor.3pl":"yüz|üyorlar|","neg.yor.3sg":"yüz|müyor|","past.1sg":"yüz|düm|","past.2sg":"yüz|dün|","past.3sg":"yüz|dü|","past.1pl":"yüz|dük|","past.2pl":"yüz|dünüz|","past.3pl":"yüz|düler|","inf":"yüz|mek|"}},
+      "es": {"lemma":"nadar","forms":{"pres.yo":"nad|o|","pres.tu":"nad|as|","pres.el":"nad|a|","pres.nosotros":"nad|amos|","pres.vosotros":"nad|áis|","pres.ellos":"nad|an|","indef.yo":"nad|é|","indef.tu":"nad|aste|","indef.el":"nad|ó|","indef.nosotros":"nad|amos|","indef.vosotros":"nad|asteis|","indef.ellos":"nad|aron|","part":"nad|ado|","ger":"nad|ando|"}}
+    },
+    "example": {"en":"In summer we swim in the sea.","de":"Im Sommer schwimmen wir im Meer.","es":"En verano nadamos en el mar.","tr":"Yazın denizde yüzüyoruz."},
+    "exampleForm": {"en":"swim","de":"schwimmen","es":"nadamos","tr":"yüzüyoruz"}
+  },
+  {
+    "id": "dance", "topic": "free-time", "band": 1, "pos": "verb",
+    "words": {
+      "en": {"lemma":"dance","forms":{"pres.she":"dance|s|","ing":"danc|ing|","past":"dance|d|","part":"dance|d|"}},
+      "de": {"lemma":"tanzen","forms":{"pres.ich":"tanz|e|","pres.du":"tanz|t|","pres.er":"tanz|t|","pres.wir":"tanz|en|","pres.ihr":"tanz|t|","pres.sie":"tanz|en|","part":"|ge|tanz|t|"},"aux":"haben"},
+      "tr": {"lemma":"dans etmek","forms":{"yor.1sg":"dans ed|iyorum|","yor.2sg":"dans ed|iyorsun|","yor.3sg":"dans ed|iyor|","yor.1pl":"dans ed|iyoruz|","yor.2pl":"dans ed|iyorsunuz|","yor.3pl":"dans ed|iyorlar|","neg.yor.3sg":"dans et|miyor|","past.1sg":"dans et|tim|","past.2sg":"dans et|tin|","past.3sg":"dans et|ti|","past.1pl":"dans et|tik|","past.2pl":"dans et|tiniz|","past.3pl":"dans et|tiler|","inf":"dans et|mek|"}},
+      "es": {"lemma":"bailar","forms":{"pres.yo":"bail|o|","pres.tu":"bail|as|","pres.el":"bail|a|","pres.nosotros":"bail|amos|","pres.vosotros":"bail|áis|","pres.ellos":"bail|an|","indef.yo":"bail|é|","indef.tu":"bail|aste|","indef.el":"bail|ó|","indef.nosotros":"bail|amos|","indef.vosotros":"bail|asteis|","indef.ellos":"bail|aron|","part":"bail|ado|","ger":"bail|ando|"}}
+    },
+    "example": {"en":"They are dancing in the kitchen.","de":"Sie tanzen in der Küche.","es":"Bailan en la cocina.","tr":"Mutfakta dans ediyorlar."},
+    "exampleForm": {"en":"dancing","de":"tanzen","es":"Bailan","tr":"dans ediyorlar"}
+  },
+  {
+    "id": "sing", "topic": "free-time", "band": 1, "pos": "verb",
+    "words": {
+      "en": {"lemma":"sing","forms":{"pres.she":"sing|s|","ing":"sing|ing|","past":"s|a|ng","part":"s|u|ng"}},
+      "de": {"lemma":"singen","forms":{"pres.ich":"sing|e|","pres.du":"sing|st|","pres.er":"sing|t|","pres.wir":"sing|en|","pres.ihr":"sing|t|","pres.sie":"sing|en|","part":"|ge|s|u|ng|en|"},"aux":"haben"},
+      "tr": {"lemma":"şarkı söylemek","forms":{"yor.1sg":"şarkı söyl|üyorum|","yor.2sg":"şarkı söyl|üyorsun|","yor.3sg":"şarkı söyl|üyor|","yor.1pl":"şarkı söyl|üyoruz|","yor.2pl":"şarkı söyl|üyorsunuz|","yor.3pl":"şarkı söyl|üyorlar|","neg.yor.3sg":"şarkı söyle|miyor|","past.1sg":"şarkı söyle|dim|","past.2sg":"şarkı söyle|din|","past.3sg":"şarkı söyle|di|","past.1pl":"şarkı söyle|dik|","past.2pl":"şarkı söyle|diniz|","past.3pl":"şarkı söyle|diler|","inf":"şarkı söyle|mek|"}},
+      "es": {"lemma":"cantar","forms":{"pres.yo":"cant|o|","pres.tu":"cant|as|","pres.el":"cant|a|","pres.nosotros":"cant|amos|","pres.vosotros":"cant|áis|","pres.ellos":"cant|an|","indef.yo":"cant|é|","indef.tu":"cant|aste|","indef.el":"cant|ó|","indef.nosotros":"cant|amos|","indef.vosotros":"cant|asteis|","indef.ellos":"cant|aron|","part":"cant|ado|","ger":"cant|ando|"}}
+    },
+    "example": {"en":"My grandfather sings very well.","de":"Mein Großvater singt sehr gut.","es":"Mi abuelo canta muy bien.","tr":"Büyükbabam çok güzel şarkı söylüyor."},
+    "exampleForm": {"en":"sings","de":"singt","es":"canta","tr":"şarkı söylüyor"}
+  },
+  {
+    "id": "listen", "topic": "free-time", "band": 1, "pos": "verb",
+    "hint": {"en":"with attention","de":"aufmerksam","es":"con atención","tr":"dikkatle"},
+    "words": {
+      "en": {"lemma":"listen","forms":{"pres.she":"listen|s|","ing":"listen|ing|","past":"listen|ed|","part":"listen|ed|"},"near":["hear"]},
+      "de": {"lemma":"zuhören","forms":{"pres.ich":"hör|e| |zu|","pres.du":"hör|st| |zu|","pres.er":"hör|t| |zu|","pres.wir":"hör|en| |zu|","pres.ihr":"hör|t| |zu|","pres.sie":"hör|en| |zu|","part":"zu|ge|hör|t|"},"near":["hören"],"aux":"haben","sep":"zu"},
+      "tr": {"lemma":"dinlemek","forms":{"yor.1sg":"dinl|iyorum|","yor.2sg":"dinl|iyorsun|","yor.3sg":"dinl|iyor|","yor.1pl":"dinl|iyoruz|","yor.2pl":"dinl|iyorsunuz|","yor.3pl":"dinl|iyorlar|","neg.yor.3sg":"dinle|miyor|","past.1sg":"dinle|dim|","past.2sg":"dinle|din|","past.3sg":"dinle|di|","past.1pl":"dinle|dik|","past.2pl":"dinle|diniz|","past.3pl":"dinle|diler|","inf":"dinle|mek|"},"near":["duymak"]},
+      "es": {"lemma":"escuchar","forms":{"pres.yo":"escuch|o|","pres.tu":"escuch|as|","pres.el":"escuch|a|","pres.nosotros":"escuch|amos|","pres.vosotros":"escuch|áis|","pres.ellos":"escuch|an|","indef.yo":"escuch|é|","indef.tu":"escuch|aste|","indef.el":"escuch|ó|","indef.nosotros":"escuch|amos|","indef.vosotros":"escuch|asteis|","indef.ellos":"escuch|aron|","part":"escuch|ado|","ger":"escuch|ando|"},"near":["oír"]}
+    },
+    "example": {"en":"The teacher speaks and we listen.","de":"Der Lehrer spricht und wir hören zu.","es":"El profesor habla y nosotros escuchamos.","tr":"Öğretmen konuşuyor, biz dinliyoruz."},
+    "exampleForm": {"en":"listen","de":"hören zu","es":"escuchamos","tr":"dinliyoruz"}
+  },
+  {
+    "id": "hear", "topic": "free-time", "band": 1, "pos": "verb",
+    "hint": {"en":"a noise","de":"ein Geräusch","es":"un ruido","tr":"bir ses"},
+    "words": {
+      "en": {"lemma":"hear","forms":{"pres.she":"hear|s|","ing":"hear|ing|","past":"hear|d|","part":"hear|d|"},"near":["listen"]},
+      "de": {"lemma":"hören","forms":{"pres.ich":"hör|e|","pres.du":"hör|st|","pres.er":"hör|t|","pres.wir":"hör|en|","pres.ihr":"hör|t|","pres.sie":"hör|en|","part":"|ge|hör|t|"},"near":["zuhören"],"aux":"haben"},
+      "tr": {"lemma":"duymak","forms":{"yor.1sg":"duy|uyorum|","yor.2sg":"duy|uyorsun|","yor.3sg":"duy|uyor|","yor.1pl":"duy|uyoruz|","yor.2pl":"duy|uyorsunuz|","yor.3pl":"duy|uyorlar|","neg.yor.3sg":"duy|muyor|","past.1sg":"duy|dum|","past.2sg":"duy|dun|","past.3sg":"duy|du|","past.1pl":"duy|duk|","past.2pl":"duy|dunuz|","past.3pl":"duy|dular|","inf":"duy|mak|"},"also":["işitmek"],"near":["dinlemek"]},
+      "es": {"lemma":"oír","forms":{"pres.yo":"o|igo|","pres.tu":"o|yes|","pres.el":"o|ye|","pres.nosotros":"o|ímos|","pres.vosotros":"o|ís|","pres.ellos":"o|yen|","indef.yo":"o|í|","indef.tu":"o|íste|","indef.el":"o|yó|","indef.nosotros":"o|ímos|","indef.vosotros":"o|ísteis|","indef.ellos":"o|yeron|","part":"o|ído|","ger":"o|yendo|"},"near":["escuchar"]}
+    },
+    "example": {"en":"I hear a car.","de":"Ich höre ein Auto.","es":"Oigo un coche.","tr":"Bir araba sesi duyuyorum."},
+    "exampleForm": {"en":"hear","de":"höre","es":"Oigo","tr":"duyuyorum"}
+  },
+  {
+    "id": "see", "topic": "free-time", "band": 1, "pos": "verb",
+    "hint": {"en":"with your eyes","de":"mit den Augen","es":"con los ojos","tr":"gözle"},
+    "words": {
+      "en": {"lemma":"see","forms":{"pres.she":"see|s|","ing":"see|ing|","past":"saw","part":"see|n|"},"near":["look at"]},
+      "de": {"lemma":"sehen","forms":{"pres.ich":"seh|e|","pres.du":"s|ie|h|st|","pres.er":"s|ie|h|t|","pres.wir":"seh|en|","pres.ihr":"seh|t|","pres.sie":"seh|en|","part":"|ge|seh|en|"},"near":["ansehen"],"aux":"haben"},
+      "tr": {"lemma":"görmek","forms":{"yor.1sg":"gör|üyorum|","yor.2sg":"gör|üyorsun|","yor.3sg":"gör|üyor|","yor.1pl":"gör|üyoruz|","yor.2pl":"gör|üyorsunuz|","yor.3pl":"gör|üyorlar|","neg.yor.3sg":"gör|müyor|","past.1sg":"gör|düm|","past.2sg":"gör|dün|","past.3sg":"gör|dü|","past.1pl":"gör|dük|","past.2pl":"gör|dünüz|","past.3pl":"gör|düler|","inf":"gör|mek|"},"near":["bakmak"]},
+      "es": {"lemma":"ver","forms":{"pres.yo":"v|eo|","pres.tu":"v|es|","pres.el":"v|e|","pres.nosotros":"v|emos|","pres.vosotros":"v|eis|","pres.ellos":"v|en|","indef.yo":"v|i|","indef.tu":"v|iste|","indef.el":"v|io|","indef.nosotros":"v|imos|","indef.vosotros":"v|isteis|","indef.ellos":"v|ieron|","part":"v|isto|","ger":"v|iendo|"},"near":["mirar"]}
+    },
+    "example": {"en":"I see a cat in the garden.","de":"Ich sehe eine Katze im Garten.","es":"Veo un gato en el jardín.","tr":"Bahçede bir kedi görüyorum."},
+    "exampleForm": {"en":"see","de":"sehe","es":"Veo","tr":"görüyorum"}
+  },
+  {
+    "id": "look-at", "topic": "free-time", "band": 1, "pos": "verb",
+    "words": {
+      "en": {"lemma":"look at","forms":{"pres.she":"look|s| at","ing":"look|ing| at","past":"look|ed| at","part":"look|ed| at"},"near":["see"]},
+      "de": {"lemma":"ansehen","forms":{"pres.ich":"seh|e| |an|","pres.du":"s|ie|h|st| |an|","pres.er":"s|ie|h|t| |an|","pres.wir":"seh|en| |an|","pres.ihr":"seh|t| |an|","pres.sie":"seh|en| |an|","part":"an|ge|seh|en|"},"also":["anschauen"],"near":["sehen"],"aux":"haben","sep":"an"},
+      "tr": {"lemma":"bakmak","forms":{"yor.1sg":"bak|ıyorum|","yor.2sg":"bak|ıyorsun|","yor.3sg":"bak|ıyor|","yor.1pl":"bak|ıyoruz|","yor.2pl":"bak|ıyorsunuz|","yor.3pl":"bak|ıyorlar|","neg.yor.3sg":"bak|mıyor|","past.1sg":"bak|tım|","past.2sg":"bak|tın|","past.3sg":"bak|tı|","past.1pl":"bak|tık|","past.2pl":"bak|tınız|","past.3pl":"bak|tılar|","inf":"bak|mak|"},"near":["görmek"]},
+      "es": {"lemma":"mirar","forms":{"pres.yo":"mir|o|","pres.tu":"mir|as|","pres.el":"mir|a|","pres.nosotros":"mir|amos|","pres.vosotros":"mir|áis|","pres.ellos":"mir|an|","indef.yo":"mir|é|","indef.tu":"mir|aste|","indef.el":"mir|ó|","indef.nosotros":"mir|amos|","indef.vosotros":"mir|asteis|","indef.ellos":"mir|aron|","part":"mir|ado|","ger":"mir|ando|"},"near":["ver"]}
+    },
+    "example": {"en":"We want to look at the photos.","de":"Wir wollen die Fotos ansehen.","es":"Queremos mirar las fotos.","tr":"Fotoğraflara bakmak istiyoruz."},
+    "exampleForm": {"en":"look at","de":"ansehen","es":"mirar","tr":"bakmak"}
+  },
+  {
+    "id": "watch-tv", "topic": "free-time", "band": 1, "pos": "verb",
+    "words": {
+      "en": {"lemma":"watch television","forms":{"pres.she":"watch|es| television","ing":"watch|ing| television","past":"watch|ed| television","part":"watch|ed| television"},"also":["watch TV"]},
+      "de": {"lemma":"fernsehen","forms":{"pres.ich":"seh|e| |fern|","pres.du":"s|ie|h|st| |fern|","pres.er":"s|ie|h|t| |fern|","pres.wir":"seh|en| |fern|","pres.ihr":"seh|t| |fern|","pres.sie":"seh|en| |fern|","part":"fern|ge|seh|en|"},"aux":"haben","sep":"fern"},
+      "tr": {"lemma":"televizyon izlemek","forms":{"yor.1sg":"televizyon izl|iyorum|","yor.2sg":"televizyon izl|iyorsun|","yor.3sg":"televizyon izl|iyor|","yor.1pl":"televizyon izl|iyoruz|","yor.2pl":"televizyon izl|iyorsunuz|","yor.3pl":"televizyon izl|iyorlar|","neg.yor.3sg":"televizyon izle|miyor|","past.1sg":"televizyon izle|dim|","past.2sg":"televizyon izle|din|","past.3sg":"televizyon izle|di|","past.1pl":"televizyon izle|dik|","past.2pl":"televizyon izle|diniz|","past.3pl":"televizyon izle|diler|","inf":"televizyon izle|mek|"},"also":["televizyon seyretmek"]},
+      "es": {"lemma":"ver la televisión","forms":{"pres.yo":"v|eo| la televisión","pres.tu":"v|es| la televisión","pres.el":"v|e| la televisión","pres.nosotros":"v|emos| la televisión","pres.vosotros":"v|eis| la televisión","pres.ellos":"v|en| la televisión","indef.yo":"v|i| la televisión","indef.tu":"v|iste| la televisión","indef.el":"v|io| la televisión","indef.nosotros":"v|imos| la televisión","indef.vosotros":"v|isteis| la televisión","indef.ellos":"v|ieron| la televisión","part":"v|isto| la televisión","ger":"v|iendo| la televisión"},"also":["ver la tele"]}
+    },
+    "example": {"en":"Today I want to watch television.","de":"Heute will ich fernsehen.","es":"Hoy quiero ver la televisión.","tr":"Bugün televizyon izlemek istiyorum."},
+    "exampleForm": {"en":"watch television","de":"fernsehen","es":"ver la televisión","tr":"televizyon izlemek"}
+  },
+  {
+    "id": "holiday.break", "topic": "free-time", "band": 1, "pos": "noun",
+    "hint": {"en":"free weeks, to travel","de":"freie Wochen, zum Reisen","es":"semanas libres, para viajar","tr":"boş haftalar, gezmek için"},
+    "words": {
+      "en": {"lemma":"holiday","forms":{"pl":"holiday|s|"},"also":["holidays","vacation"]},
+      "de": {"lemma":"Urlaub","forms":{"pl":"Urlaub|e|","dat.pl":"Urlaub|en|"},"article":"der","gender":"m","also":["Ferien"]},
+      "tr": {"lemma":"tatil","forms":{"pl":"tatil|ler|","loc.sg":"tatil|de|","abl.sg":"tatil|den|","acc.sg":"tatil|i|","dat.sg":"tatil|e|","gen.sg":"tatil|in|","poss.1sg":"tatil|im|","poss.2sg":"tatil|in|","poss.3sg":"tatil|i|"}},
+      "es": {"lemma":"vacaciones","forms":{"pl":"vacaciones"},"article":"las","gender":"f"}
+    },
+    "example": {"en":"My holiday starts tomorrow.","de":"Mein Urlaub beginnt morgen.","es":"Mis vacaciones empiezan mañana.","tr":"Tatilim yarın başlıyor."},
+    "exampleForm": {"en":"holiday","de":"Urlaub","es":"vacaciones","tr":"Tatilim"}
+  },
+  {
+    "id": "party", "topic": "free-time", "band": 1, "pos": "noun",
+    "hint": {"en":"with music and friends","de":"mit Musik und Freunden","es":"con música y amigos","tr":"müzikli, arkadaşlarla"},
+    "words": {
+      "en": {"lemma":"party","forms":{"pl":"part|ies|"}},
+      "de": {"lemma":"Party","forms":{"pl":"Party|s|","dat.pl":"Party|s|"},"article":"die","gender":"f","also":["Feier","Fest"]},
+      "tr": {"lemma":"parti","forms":{"pl":"parti|ler|","loc.sg":"parti|de|","abl.sg":"parti|den|","acc.sg":"parti|yi|","dat.sg":"parti|ye|","gen.sg":"parti|nin|","poss.1sg":"parti|m|","poss.2sg":"parti|n|","poss.3sg":"parti|si|"}},
+      "es": {"lemma":"fiesta","forms":{"pl":"fiesta|s|"},"article":"la","gender":"f"}
+    },
+    "example": {"en":"The party was very good.","de":"Die Party war sehr gut.","es":"La fiesta fue muy buena.","tr":"Parti çok güzeldi."},
+    "exampleForm": {"en":"party","de":"Party","es":"fiesta","tr":"Parti"}
+  },
+  {
+    "id": "go-out", "topic": "free-time", "band": 1, "pos": "verb",
+    "hint": {"en":"in the evening, for fun","de":"am Abend, zum Spaß","es":"por la noche, para divertirse","tr":"akşam, eğlenmek için"},
+    "words": {
+      "en": {"lemma":"go out","forms":{"pres.she":"go|es| out","ing":"go|ing| out","past":"went out","part":"go|ne| out"}},
+      "de": {"lemma":"ausgehen","forms":{"pres.ich":"geh|e| |aus|","pres.du":"geh|st| |aus|","pres.er":"geh|t| |aus|","pres.wir":"geh|en| |aus|","pres.ihr":"geh|t| |aus|","pres.sie":"geh|en| |aus|","part":"aus|ge|gangen"},"aux":"sein","sep":"aus"},
+      "tr": {"lemma":"dışarı çıkmak","forms":{"yor.1sg":"dışarı çık|ıyorum|","yor.2sg":"dışarı çık|ıyorsun|","yor.3sg":"dışarı çık|ıyor|","yor.1pl":"dışarı çık|ıyoruz|","yor.2pl":"dışarı çık|ıyorsunuz|","yor.3pl":"dışarı çık|ıyorlar|","neg.yor.3sg":"dışarı çık|mıyor|","past.1sg":"dışarı çık|tım|","past.2sg":"dışarı çık|tın|","past.3sg":"dışarı çık|tı|","past.1pl":"dışarı çık|tık|","past.2pl":"dışarı çık|tınız|","past.3pl":"dışarı çık|tılar|","inf":"dışarı çık|mak|"},"also":["çıkmak"]},
+      "es": {"lemma":"salir","forms":{"pres.yo":"sal|go|","pres.tu":"sal|es|","pres.el":"sal|e|","pres.nosotros":"sal|imos|","pres.vosotros":"sal|ís|","pres.ellos":"sal|en|","indef.yo":"sal|í|","indef.tu":"sal|iste|","indef.el":"sal|ió|","indef.nosotros":"sal|imos|","indef.vosotros":"sal|isteis|","indef.ellos":"sal|ieron|","part":"sal|ido|","ger":"sal|iendo|"}}
+    },
+    "example": {"en":"On Friday I want to go out.","de":"Am Freitag will ich ausgehen.","es":"El viernes quiero salir.","tr":"Cuma günü dışarı çıkmak istiyorum."},
+    "exampleForm": {"en":"go out","de":"ausgehen","es":"salir","tr":"dışarı çıkmak"}
+  },
+  {
+    "id": "meet.friends", "topic": "free-time", "band": 1, "pos": "verb",
+    "hint": {"en":"friends, at a time and place","de":"Freunde, zu einer Zeit an einem Ort","es":"con amigos, a una hora y en un lugar","tr":"arkadaşlarla, belli bir yer ve saatte"},
+    "words": {
+      "en": {"lemma":"meet","forms":{"pres.she":"meet|s|","ing":"meet|ing|","past":"me|t|","part":"me|t|"},"also":["meet up"]},
+      "de": {"lemma":"sich treffen","forms":{"pres.ich":"treff|e| |mich|","pres.du":"tr|i|ff|st| |dich|","pres.er":"tr|i|ff|t| |sich|","pres.wir":"treff|en| |uns|","pres.ihr":"treff|t| |euch|","pres.sie":"treff|en| |sich|","part":"|ge|tr|o|ff|en|"},"also":["treffen"],"near":["kennenlernen"],"aux":"haben"},
+      "tr": {"lemma":"buluşmak","forms":{"yor.1sg":"buluş|uyorum|","yor.2sg":"buluş|uyorsun|","yor.3sg":"buluş|uyor|","yor.1pl":"buluş|uyoruz|","yor.2pl":"buluş|uyorsunuz|","yor.3pl":"buluş|uyorlar|","neg.yor.3sg":"buluş|muyor|","past.1sg":"buluş|tum|","past.2sg":"buluş|tun|","past.3sg":"buluş|tu|","past.1pl":"buluş|tuk|","past.2pl":"buluş|tunuz|","past.3pl":"buluş|tular|","inf":"buluş|mak|"},"near":["tanışmak"]},
+      "es": {"lemma":"quedar","forms":{"pres.yo":"qued|o|","pres.tu":"qued|as|","pres.el":"qued|a|","pres.nosotros":"qued|amos|","pres.vosotros":"qued|áis|","pres.ellos":"qued|an|","indef.yo":"qued|é|","indef.tu":"qued|aste|","indef.el":"qued|ó|","indef.nosotros":"qued|amos|","indef.vosotros":"qued|asteis|","indef.ellos":"qued|aron|","part":"qued|ado|","ger":"qued|ando|"},"also":["encontrarse","verse"],"near":["conocer"]}
+    },
+    "example": {"en":"We are meeting at eight.","de":"Wir treffen uns um acht.","es":"Quedamos a las ocho.","tr":"Saat sekizde buluşuyoruz."},
+    "exampleForm": {"en":"meeting","de":"treffen uns","es":"Quedamos","tr":"buluşuyoruz"}
+  },
+  {
+    "id": "hobby", "topic": "free-time", "band": 1, "pos": "noun",
+    "words": {
+      "en": {"lemma":"hobby","forms":{"pl":"hobb|ies|"}},
+      "de": {"lemma":"Hobby","forms":{"pl":"Hobby|s|","dat.pl":"Hobby|s|"},"article":"das","gender":"n"},
+      "tr": {"lemma":"hobi","forms":{"pl":"hobi|ler|","loc.sg":"hobi|de|","abl.sg":"hobi|den|","acc.sg":"hobi|yi|","dat.sg":"hobi|ye|","gen.sg":"hobi|nin|","poss.1sg":"hobi|m|","poss.2sg":"hobi|n|","poss.3sg":"hobi|si|"}},
+      "es": {"lemma":"afición","forms":{"pl":"afici|o|n|es|"},"article":"la","gender":"f","also":["hobby","pasatiempo"]}
+    },
+    "example": {"en":"Music is my hobby.","de":"Musik ist mein Hobby.","es":"La música es mi afición.","tr":"Müzik benim hobim."},
+    "exampleForm": {"en":"hobby","de":"Hobby","es":"afición","tr":"hobim"}
+  },
+  {
+    "id": "go-for-a-walk", "topic": "free-time", "band": 1, "pos": "verb",
+    "words": {
+      "en": {"lemma":"go for a walk","forms":{"pres.she":"go|es| for a walk","ing":"go|ing| for a walk","past":"went for a walk","part":"go|ne| for a walk"},"near":["walk"]},
+      "de": {"lemma":"spazieren gehen","forms":{"pres.ich":"geh|e| |spazieren|","pres.du":"geh|st| |spazieren|","pres.er":"geh|t| |spazieren|","pres.wir":"geh|en| |spazieren|","pres.ihr":"geh|t| |spazieren|","pres.sie":"geh|en| |spazieren|","part":"spazieren |ge|gangen"},"also":["einen Spaziergang machen"],"aux":"sein","sep":"spazieren"},
+      "tr": {"lemma":"yürüyüş yapmak","forms":{"yor.1sg":"yürüyüş yap|ıyorum|","yor.2sg":"yürüyüş yap|ıyorsun|","yor.3sg":"yürüyüş yap|ıyor|","yor.1pl":"yürüyüş yap|ıyoruz|","yor.2pl":"yürüyüş yap|ıyorsunuz|","yor.3pl":"yürüyüş yap|ıyorlar|","neg.yor.3sg":"yürüyüş yap|mıyor|","past.1sg":"yürüyüş yap|tım|","past.2sg":"yürüyüş yap|tın|","past.3sg":"yürüyüş yap|tı|","past.1pl":"yürüyüş yap|tık|","past.2pl":"yürüyüş yap|tınız|","past.3pl":"yürüyüş yap|tılar|","inf":"yürüyüş yap|mak|"},"also":["yürüyüşe çıkmak"],"near":["yürümek"]},
+      "es": {"lemma":"pasear","forms":{"pres.yo":"pase|o|","pres.tu":"pase|as|","pres.el":"pase|a|","pres.nosotros":"pase|amos|","pres.vosotros":"pase|áis|","pres.ellos":"pase|an|","indef.yo":"pase|é|","indef.tu":"pase|aste|","indef.el":"pase|ó|","indef.nosotros":"pase|amos|","indef.vosotros":"pase|asteis|","indef.ellos":"pase|aron|","part":"pase|ado|","ger":"pase|ando|"},"also":["dar un paseo"],"near":["caminar"]}
+    },
+    "example": {"en":"Today we want to go for a walk.","de":"Heute wollen wir spazieren gehen.","es":"Hoy queremos pasear.","tr":"Bugün yürüyüş yapmak istiyoruz."},
+    "exampleForm": {"en":"go for a walk","de":"spazieren gehen","es":"pasear","tr":"yürüyüş yapmak"}
+  },
+  {
+    "id": "swimming-pool", "topic": "free-time", "band": 1, "pos": "noun",
+    "words": {
+      "en": {"lemma":"swimming pool","forms":{"pl":"swimming pool|s|"},"also":["pool"]},
+      "de": {"lemma":"Schwimmbad","forms":{"pl":"Schwimmb|ä|d|er|","dat.pl":"Schwimmb|ä|d|ern|"},"article":"das","gender":"n","also":["Pool"]},
+      "tr": {"lemma":"yüzme havuzu","forms":{"pl":"yüzme havuz|ları|","acc.sg":"yüzme havuzu|nu|","dat.sg":"yüzme havuzu|na|","loc.sg":"yüzme havuzu|nda|","abl.sg":"yüzme havuzu|ndan|","gen.sg":"yüzme havuzu|nun|","poss.1sg":"yüzme havuz|um|","poss.2sg":"yüzme havuz|un|","poss.3sg":"yüzme havuzu"},"also":["havuz"]},
+      "es": {"lemma":"piscina","forms":{"pl":"piscina|s|"},"article":"la","gender":"f","also":["alberca","pileta"]}
+    },
+    "example": {"en":"The hotel has a swimming pool.","de":"Das Hotel hat ein Schwimmbad.","es":"El hotel tiene piscina.","tr":"Otelin yüzme havuzu var."},
+    "exampleForm": {"en":"swimming pool","de":"Schwimmbad","es":"piscina","tr":"yüzme havuzu"}
+  },
+  {
+    "id": "concert", "topic": "free-time", "band": 1, "pos": "noun",
+    "words": {
+      "en": {"lemma":"concert","forms":{"pl":"concert|s|"}},
+      "de": {"lemma":"Konzert","forms":{"pl":"Konzert|e|","dat.pl":"Konzert|en|"},"article":"das","gender":"n"},
+      "tr": {"lemma":"konser","forms":{"pl":"konser|ler|","loc.sg":"konser|de|","abl.sg":"konser|den|","acc.sg":"konser|i|","dat.sg":"konser|e|","gen.sg":"konser|in|","poss.1sg":"konser|im|","poss.2sg":"konser|in|","poss.3sg":"konser|i|"}},
+      "es": {"lemma":"concierto","forms":{"pl":"concierto|s|"},"article":"el","gender":"m"}
+    },
+    "example": {"en":"The concert starts at nine.","de":"Das Konzert beginnt um neun.","es":"El concierto empieza a las nueve.","tr":"Konser saat dokuzda başlıyor."},
+    "exampleForm": {"en":"concert","de":"Konzert","es":"concierto","tr":"Konser"}
+  },
+  {
+    "id": "guitar", "topic": "free-time", "band": 1, "pos": "noun",
+    "words": {
+      "en": {"lemma":"guitar","forms":{"pl":"guitar|s|"}},
+      "de": {"lemma":"Gitarre","forms":{"pl":"Gitarre|n|","dat.pl":"Gitarre|n|"},"article":"die","gender":"f"},
+      "tr": {"lemma":"gitar","forms":{"pl":"gitar|lar|","loc.sg":"gitar|da|","abl.sg":"gitar|dan|","acc.sg":"gitar|ı|","dat.sg":"gitar|a|","gen.sg":"gitar|ın|","poss.1sg":"gitar|ım|","poss.2sg":"gitar|ın|","poss.3sg":"gitar|ı|"}},
+      "es": {"lemma":"guitarra","forms":{"pl":"guitarra|s|"},"article":"la","gender":"f"}
+    },
+    "example": {"en":"This guitar is very old.","de":"Diese Gitarre ist sehr alt.","es":"Esta guitarra es muy vieja.","tr":"Bu gitar çok eski."},
+    "exampleForm": {"en":"guitar","de":"Gitarre","es":"guitarra","tr":"gitar"}
+  },
+  {
+    "id": "radio", "topic": "free-time", "band": 1, "pos": "noun",
+    "words": {
+      "en": {"lemma":"radio","forms":{"pl":"radio|s|"}},
+      "de": {"lemma":"Radio","forms":{"pl":"Radio|s|","dat.pl":"Radio|s|"},"article":"das","gender":"n"},
+      "tr": {"lemma":"radyo","forms":{"pl":"radyo|lar|","loc.sg":"radyo|da|","abl.sg":"radyo|dan|","acc.sg":"radyo|yu|","dat.sg":"radyo|ya|","gen.sg":"radyo|nun|","poss.1sg":"radyo|m|","poss.2sg":"radyo|n|","poss.3sg":"radyo|su|"}},
+      "es": {"lemma":"radio","forms":{"pl":"radio|s|"},"article":"la","gender":"f"}
+    },
+    "example": {"en":"There is a radio in the kitchen.","de":"In der Küche ist ein Radio.","es":"Hay una radio en la cocina.","tr":"Mutfakta bir radyo var."},
+    "exampleForm": {"en":"radio","de":"Radio","es":"radio","tr":"radyo"}
+  },
+  {
+    "id": "internet", "topic": "free-time", "band": 1, "pos": "noun",
+    "words": {
+      "en": {"lemma":"internet","forms":{},"uncountable":true},
+      "de": {"lemma":"Internet","forms":{},"article":"das","gender":"n","uncountable":true},
+      "tr": {"lemma":"internet","forms":{"pl":"internet|ler|","loc.sg":"internet|te|","abl.sg":"internet|ten|","acc.sg":"internet|i|","dat.sg":"internet|e|","gen.sg":"internet|in|","poss.1sg":"internet|im|","poss.2sg":"internet|in|","poss.3sg":"internet|i|"}},
+      "es": {"lemma":"internet","forms":{},"uncountable":true}
+    },
+    "example": {"en":"The internet is very slow today.","de":"Das Internet ist heute sehr langsam.","es":"Hoy internet va muy lento.","tr":"İnternet bugün çok yavaş."},
+    "exampleForm": {"en":"internet","de":"Internet","es":"internet","tr":"İnternet"}
+  },
+  {
+    "id": "gift", "topic": "free-time", "band": 1, "pos": "noun",
+    "hint": {"en":"for a birthday","de":"zum Geburtstag","es":"de cumpleaños","tr":"doğum günü için"},
+    "words": {
+      "en": {"lemma":"present","forms":{"pl":"present|s|"},"also":["gift"]},
+      "de": {"lemma":"Geschenk","forms":{"pl":"Geschenk|e|","dat.pl":"Geschenk|en|"},"article":"das","gender":"n"},
+      "tr": {"lemma":"hediye","forms":{"pl":"hediye|ler|","loc.sg":"hediye|de|","abl.sg":"hediye|den|","acc.sg":"hediye|yi|","dat.sg":"hediye|ye|","gen.sg":"hediye|nin|","poss.1sg":"hediye|m|","poss.2sg":"hediye|n|","poss.3sg":"hediye|si|"},"also":["armağan"]},
+      "es": {"lemma":"regalo","forms":{"pl":"regalo|s|"},"article":"el","gender":"m"}
+    },
+    "example": {"en":"This present is from my brother.","de":"Dieses Geschenk ist von meinem Bruder.","es":"Este regalo es de mi hermano.","tr":"Bu hediye erkek kardeşimden."},
+    "exampleForm": {"en":"present","de":"Geschenk","es":"regalo","tr":"hediye"}
+  },
+  {
+    "id": "laugh", "topic": "free-time", "band": 1, "pos": "verb",
+    "words": {
+      "en": {"lemma":"laugh","forms":{"pres.she":"laugh|s|","ing":"laugh|ing|","past":"laugh|ed|","part":"laugh|ed|"},"near":["smile"]},
+      "de": {"lemma":"lachen","forms":{"pres.ich":"lach|e|","pres.du":"lach|st|","pres.er":"lach|t|","pres.wir":"lach|en|","pres.ihr":"lach|t|","pres.sie":"lach|en|","part":"|ge|lach|t|"},"near":["lächeln"],"aux":"haben"},
+      "tr": {"lemma":"gülmek","forms":{"yor.1sg":"gül|üyorum|","yor.2sg":"gül|üyorsun|","yor.3sg":"gül|üyor|","yor.1pl":"gül|üyoruz|","yor.2pl":"gül|üyorsunuz|","yor.3pl":"gül|üyorlar|","neg.yor.3sg":"gül|müyor|","past.1sg":"gül|düm|","past.2sg":"gül|dün|","past.3sg":"gül|dü|","past.1pl":"gül|dük|","past.2pl":"gül|dünüz|","past.3pl":"gül|düler|","inf":"gül|mek|"},"near":["gülümsemek"]},
+      "es": {"lemma":"reírse","forms":{"pres.yo":"|me| r|ío|","pres.tu":"|te| r|íes|","pres.el":"|se| r|íe|","pres.nosotros":"|nos| re|ímos|","pres.vosotros":"|os| re|ís|","pres.ellos":"|se| r|íen|","indef.yo":"|me| re|í|","indef.tu":"|te| re|íste|","indef.el":"|se| r|io|","indef.nosotros":"|nos| re|ímos|","indef.vosotros":"|os| re|ísteis|","indef.ellos":"|se| r|ieron|","part":"re|ído|","ger":"r|iéndose|"},"also":["reír"],"near":["sonreír"]}
+    },
+    "example": {"en":"The baby laughs a lot.","de":"Das Baby lacht viel.","es":"El bebé se ríe mucho.","tr":"Bebek çok gülüyor."},
+    "exampleForm": {"en":"laughs","de":"lacht","es":"se ríe","tr":"gülüyor"}
+  },
+  {
+    "id": "free-time", "topic": "free-time", "band": 1, "pos": "noun",
+    "words": {
+      "en": {"lemma":"free time","forms":{},"also":["spare time"],"uncountable":true},
+      "de": {"lemma":"Freizeit","forms":{},"article":"die","gender":"f","uncountable":true},
+      "tr": {"lemma":"boş zaman","forms":{"pl":"boş zaman|lar|","loc.sg":"boş zaman|da|","abl.sg":"boş zaman|dan|","acc.sg":"boş zaman|ı|","dat.sg":"boş zaman|a|","gen.sg":"boş zaman|ın|","poss.1sg":"boş zaman|ım|","poss.2sg":"boş zaman|ın|","poss.3sg":"boş zaman|ı|"},"also":["boş vakit"]},
+      "es": {"lemma":"tiempo libre","forms":{},"article":"el","gender":"m","uncountable":true}
+    },
+    "example": {"en":"I don't have much free time.","de":"Ich habe nicht viel Freizeit.","es":"No tengo mucho tiempo libre.","tr":"Fazla boş zamanım yok."},
+    "exampleForm": {"en":"free time","de":"Freizeit","es":"tiempo libre","tr":"boş zamanım"}
+  },
+  {
+    "id": "win", "topic": "free-time", "band": 1, "pos": "verb",
+    "hint": {"en":"a game","de":"ein Spiel","es":"un partido","tr":"bir oyunu"},
+    "words": {
+      "en": {"lemma":"win","forms":{"pres.she":"win|s|","ing":"win|ning|","past":"w|o|n","part":"w|o|n"}},
+      "de": {"lemma":"gewinnen","forms":{"pres.ich":"gewinn|e|","pres.du":"gewinn|st|","pres.er":"gewinn|t|","pres.wir":"gewinn|en|","pres.ihr":"gewinn|t|","pres.sie":"gewinn|en|","part":"gew|o|nn|en|"},"aux":"haben"},
+      "tr": {"lemma":"kazanmak","forms":{"yor.1sg":"kazan|ıyorum|","yor.2sg":"kazan|ıyorsun|","yor.3sg":"kazan|ıyor|","yor.1pl":"kazan|ıyoruz|","yor.2pl":"kazan|ıyorsunuz|","yor.3pl":"kazan|ıyorlar|","neg.yor.3sg":"kazan|mıyor|","past.1sg":"kazan|dım|","past.2sg":"kazan|dın|","past.3sg":"kazan|dı|","past.1pl":"kazan|dık|","past.2pl":"kazan|dınız|","past.3pl":"kazan|dılar|","inf":"kazan|mak|"}},
+      "es": {"lemma":"ganar","forms":{"pres.yo":"gan|o|","pres.tu":"gan|as|","pres.el":"gan|a|","pres.nosotros":"gan|amos|","pres.vosotros":"gan|áis|","pres.ellos":"gan|an|","indef.yo":"gan|é|","indef.tu":"gan|aste|","indef.el":"gan|ó|","indef.nosotros":"gan|amos|","indef.vosotros":"gan|asteis|","indef.ellos":"gan|aron|","part":"gan|ado|","ger":"gan|ando|"}}
+    },
+    "example": {"en":"My friend often wins.","de":"Mein Freund gewinnt oft.","es":"Mi amigo gana a menudo.","tr":"Arkadaşım sık sık kazanıyor."},
+    "exampleForm": {"en":"wins","de":"gewinnt","es":"gana","tr":"kazanıyor"}
+  },
+  {
+    "id": "interesting", "topic": "free-time", "band": 1, "pos": "adj",
+    "words": {
+      "en": {"lemma":"interesting","forms":{}},
+      "de": {"lemma":"interessant","forms":{}},
+      "tr": {"lemma":"ilginç","forms":{},"also":["enteresan","ilgi çekici"]},
+      "es": {"lemma":"interesante","forms":{"f":"interesante","pl":"interesante|s|","f.pl":"interesante|s|"}}
+    },
+    "example": {"en":"The story is very interesting.","de":"Die Geschichte ist sehr interessant.","es":"La historia es muy interesante.","tr":"Hikâye çok ilginç."},
+    "exampleForm": {"en":"interesting","de":"interessant","es":"interesante","tr":"ilginç"}
+  },
+  {
+    "id": "boring", "topic": "free-time", "band": 1, "pos": "adj",
+    "words": {
+      "en": {"lemma":"boring","forms":{}},
+      "de": {"lemma":"langweilig","forms":{}},
+      "tr": {"lemma":"sıkıcı","forms":{}},
+      "es": {"lemma":"aburrido","forms":{"f":"aburrid|a|","pl":"aburrid|os|","f.pl":"aburrid|as|"}}
+    },
+    "example": {"en":"This film is very boring.","de":"Dieser Film ist sehr langweilig.","es":"Esta película es muy aburrida.","tr":"Bu film çok sıkıcı."},
+    "exampleForm": {"en":"boring","de":"langweilig","es":"aburrida","tr":"sıkıcı"}
+  },
+  {
+    "id": "story", "topic": "free-time", "band": 1, "pos": "noun",
+    "hint": {"en":"you tell it or read it","de":"man erzählt oder liest sie","es":"se cuenta o se lee","tr":"anlatılır ya da okunur"},
+    "words": {
+      "en": {"lemma":"story","forms":{"pl":"stor|ies|"}},
+      "de": {"lemma":"Geschichte","forms":{"pl":"Geschichte|n|","dat.pl":"Geschichte|n|"},"article":"die","gender":"f","near":["Märchen"]},
+      "tr": {"lemma":"hikâye","forms":{"pl":"hikâye|ler|","loc.sg":"hikâye|de|","abl.sg":"hikâye|den|","acc.sg":"hikâye|yi|","dat.sg":"hikâye|ye|","gen.sg":"hikâye|nin|","poss.1sg":"hikâye|m|","poss.2sg":"hikâye|n|","poss.3sg":"hikâye|si|"},"also":["öykü"],"near":["masal"],"variants":["hikaye"]},
+      "es": {"lemma":"historia","forms":{"pl":"historia|s|"},"article":"la","gender":"f","also":["cuento"]}
+    },
+    "example": {"en":"The children love this story.","de":"Die Kinder lieben diese Geschichte.","es":"A los niños les encanta esta historia.","tr":"Çocuklar bu hikâyeyi çok seviyor."},
+    "exampleForm": {"en":"story","de":"Geschichte","es":"historia","tr":"hikâyeyi"}
+  },
+  {
+    "id": "send", "topic": "free-time", "band": 1, "pos": "verb",
+    "words": {
+      "en": {"lemma":"send","forms":{"pres.she":"send|s|","ing":"send|ing|","past":"sen|t|","part":"sen|t|"}},
+      "de": {"lemma":"schicken","forms":{"pres.ich":"schick|e|","pres.du":"schick|st|","pres.er":"schick|t|","pres.wir":"schick|en|","pres.ihr":"schick|t|","pres.sie":"schick|en|","part":"|ge|schick|t|"},"also":["senden"],"aux":"haben"},
+      "tr": {"lemma":"göndermek","forms":{"yor.1sg":"gönder|iyorum|","yor.2sg":"gönder|iyorsun|","yor.3sg":"gönder|iyor|","yor.1pl":"gönder|iyoruz|","yor.2pl":"gönder|iyorsunuz|","yor.3pl":"gönder|iyorlar|","neg.yor.3sg":"gönder|miyor|","past.1sg":"gönder|dim|","past.2sg":"gönder|din|","past.3sg":"gönder|di|","past.1pl":"gönder|dik|","past.2pl":"gönder|diniz|","past.3pl":"gönder|diler|","inf":"gönder|mek|"},"also":["yollamak"]},
+      "es": {"lemma":"enviar","forms":{"pres.yo":"env|ío|","pres.tu":"env|ías|","pres.el":"env|ía|","pres.nosotros":"envi|amos|","pres.vosotros":"envi|áis|","pres.ellos":"env|ían|","indef.yo":"envi|é|","indef.tu":"envi|aste|","indef.el":"envi|ó|","indef.nosotros":"envi|amos|","indef.vosotros":"envi|asteis|","indef.ellos":"envi|aron|","part":"envi|ado|","ger":"envi|ando|"},"also":["mandar"]}
+    },
+    "example": {"en":"I'm sending you a photo.","de":"Ich schicke dir ein Foto.","es":"Te envío una foto.","tr":"Sana bir fotoğraf gönderiyorum."},
+    "exampleForm": {"en":"sending","de":"schicke","es":"envío","tr":"gönderiyorum"}
+  },
+  {
+    "id": "message", "topic": "free-time", "band": 1, "pos": "noun",
+    "hint": {"en":"on the phone","de":"auf dem Handy","es":"en el móvil","tr":"telefonda"},
+    "words": {
+      "en": {"lemma":"message","forms":{"pl":"message|s|"},"also":["text","text message"]},
+      "de": {"lemma":"Nachricht","forms":{"pl":"Nachricht|en|","dat.pl":"Nachricht|en|"},"article":"die","gender":"f","also":["SMS"]},
+      "tr": {"lemma":"mesaj","forms":{"pl":"mesaj|lar|","loc.sg":"mesaj|da|","abl.sg":"mesaj|dan|","acc.sg":"mesaj|ı|","dat.sg":"mesaj|a|","gen.sg":"mesaj|ın|","poss.1sg":"mesaj|ım|","poss.2sg":"mesaj|ın|","poss.3sg":"mesaj|ı|"}},
+      "es": {"lemma":"mensaje","forms":{"pl":"mensaje|s|"},"article":"el","gender":"m"}
+    },
+    "example": {"en":"I have a message from Ana.","de":"Ich habe eine Nachricht von Ana.","es":"Tengo un mensaje de Ana.","tr":"Ana'dan bir mesajım var."},
+    "exampleForm": {"en":"message","de":"Nachricht","es":"mensaje","tr":"mesajım"}
+  }
+]

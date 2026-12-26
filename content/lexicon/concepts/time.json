@@ -1,0 +1,459 @@
+[
+  {
+    "id": "hour", "topic": "time", "band": 1, "pos": "noun",
+    "hint": {"en":"60 minutes","de":"60 Minuten","es":"60 minutos","tr":"60 dakika"},
+    "words": {
+      "en": {"lemma":"hour","forms":{"pl":"hour|s|"},"near":["clock"]},
+      "de": {"lemma":"Stunde","forms":{"pl":"Stunde|n|","dat.pl":"Stunde|n|"},"article":"die","gender":"f","near":["Uhr"]},
+      "tr": {"lemma":"saat","forms":{"pl":"saat|ler|","loc.sg":"saat|te|","abl.sg":"saat|ten|","acc.sg":"saat|i|","dat.sg":"saat|e|","gen.sg":"saat|in|","poss.1sg":"saat|im|","poss.2sg":"saat|in|","poss.3sg":"saat|i|"}},
+      "es": {"lemma":"hora","forms":{"pl":"hora|s|"},"article":"la","gender":"f","near":["reloj"]}
+    },
+    "example": {"en":"I work eight hours a day.","de":"Ich arbeite acht Stunden am Tag.","es":"Trabajo ocho horas al día.","tr":"Günde sekiz saat çalışıyorum."},
+    "exampleForm": {"en":"hours","de":"Stunden","es":"horas","tr":"saat"}
+  },
+  {
+    "id": "minute", "topic": "time", "band": 1, "pos": "noun",
+    "words": {
+      "en": {"lemma":"minute","forms":{"pl":"minute|s|"}},
+      "de": {"lemma":"Minute","forms":{"pl":"Minute|n|","dat.pl":"Minute|n|"},"article":"die","gender":"f"},
+      "tr": {"lemma":"dakika","forms":{"pl":"dakika|lar|","loc.sg":"dakika|da|","abl.sg":"dakika|dan|","acc.sg":"dakika|yı|","dat.sg":"dakika|ya|","gen.sg":"dakika|nın|","poss.1sg":"dakika|m|","poss.2sg":"dakika|n|","poss.3sg":"dakika|sı|"}},
+      "es": {"lemma":"minuto","forms":{"pl":"minuto|s|"},"article":"el","gender":"m"}
+    },
+    "example": {"en":"I need five minutes.","de":"Ich brauche fünf Minuten.","es":"Necesito cinco minutos.","tr":"Beş dakikaya ihtiyacım var."},
+    "exampleForm": {"en":"minutes","de":"Minuten","es":"minutos","tr":"dakikaya"}
+  },
+  {
+    "id": "clock", "topic": "time", "band": 1, "pos": "noun",
+    "hint": {"en":"the thing on the wall","de":"das Ding an der Wand","es":"el objeto en la pared","tr":"duvardaki eşya"},
+    "words": {
+      "en": {"lemma":"clock","forms":{"pl":"clock|s|"},"near":["watch","hour"]},
+      "de": {"lemma":"Uhr","forms":{"pl":"Uhr|en|","dat.pl":"Uhr|en|"},"article":"die","gender":"f","also":["Wanduhr"],"near":["Stunde"]},
+      "tr": {"lemma":"saat","forms":{"pl":"saat|ler|","loc.sg":"saat|te|","abl.sg":"saat|ten|","acc.sg":"saat|i|","dat.sg":"saat|e|","gen.sg":"saat|in|","poss.1sg":"saat|im|","poss.2sg":"saat|in|","poss.3sg":"saat|i|"},"also":["duvar saati"]},
+      "es": {"lemma":"reloj","forms":{"pl":"reloj|es|"},"article":"el","gender":"m","near":["hora"]}
+    },
+    "example": {"en":"The clock is on the wall.","de":"Die Uhr ist an der Wand.","es":"El reloj está en la pared.","tr":"Saat duvarda."},
+    "exampleForm": {"en":"clock","de":"Uhr","es":"reloj","tr":"Saat"}
+  },
+  {
+    "id": "day", "topic": "time", "band": 1, "pos": "noun",
+    "words": {
+      "en": {"lemma":"day","forms":{"pl":"day|s|"}},
+      "de": {"lemma":"Tag","forms":{"pl":"Tag|e|","dat.pl":"Tag|en|"},"article":"der","gender":"m"},
+      "tr": {"lemma":"gün","forms":{"pl":"gün|ler|","loc.sg":"gün|de|","abl.sg":"gün|den|","acc.sg":"gün|ü|","dat.sg":"gün|e|","gen.sg":"gün|ün|","poss.1sg":"gün|üm|","poss.2sg":"gün|ün|","poss.3sg":"gün|ü|"}},
+      "es": {"lemma":"día","forms":{"pl":"día|s|"},"article":"el","gender":"m"}
+    },
+    "example": {"en":"It's a beautiful day.","de":"Es ist ein schöner Tag.","es":"Hace un día bonito.","tr":"Güzel bir gün."},
+    "exampleForm": {"en":"day","de":"Tag","es":"día","tr":"gün"}
+  },
+  {
+    "id": "week", "topic": "time", "band": 1, "pos": "noun",
+    "words": {
+      "en": {"lemma":"week","forms":{"pl":"week|s|"}},
+      "de": {"lemma":"Woche","forms":{"pl":"Woche|n|","dat.pl":"Woche|n|"},"article":"die","gender":"f"},
+      "tr": {"lemma":"hafta","forms":{"pl":"hafta|lar|","loc.sg":"hafta|da|","abl.sg":"hafta|dan|","acc.sg":"hafta|yı|","dat.sg":"hafta|ya|","gen.sg":"hafta|nın|","poss.1sg":"hafta|m|","poss.2sg":"hafta|n|","poss.3sg":"hafta|sı|"}},
+      "es": {"lemma":"semana","forms":{"pl":"semana|s|"},"article":"la","gender":"f"}
+    },
+    "example": {"en":"I have a lot of work this week.","de":"Diese Woche habe ich viel Arbeit.","es":"Esta semana tengo mucho trabajo.","tr":"Bu hafta çok işim var."},
+    "exampleForm": {"en":"week","de":"Woche","es":"semana","tr":"hafta"}
+  },
+  {
+    "id": "month", "topic": "time", "band": 1, "pos": "noun",
+    "hint": {"en":"about 30 days","de":"etwa 30 Tage","es":"unos 30 días","tr":"yaklaşık 30 gün"},
+    "words": {
+      "en": {"lemma":"month","forms":{"pl":"month|s|"}},
+      "de": {"lemma":"Monat","forms":{"pl":"Monat|e|","dat.pl":"Monat|en|"},"article":"der","gender":"m"},
+      "tr": {"lemma":"ay","forms":{"pl":"ay|lar|","loc.sg":"ay|da|","abl.sg":"ay|dan|","acc.sg":"ay|ı|","dat.sg":"ay|a|","gen.sg":"ay|ın|","poss.1sg":"ay|ım|","poss.2sg":"ay|ın|","poss.3sg":"ay|ı|"}},
+      "es": {"lemma":"mes","forms":{"pl":"mes|es|"},"article":"el","gender":"m"}
+    },
+    "example": {"en":"My birthday is this month.","de":"Mein Geburtstag ist diesen Monat.","es":"Mi cumpleaños es este mes.","tr":"Doğum günüm bu ay."},
+    "exampleForm": {"en":"month","de":"Monat","es":"mes","tr":"ay"}
+  },
+  {
+    "id": "year", "topic": "time", "band": 1, "pos": "noun",
+    "words": {
+      "en": {"lemma":"year","forms":{"pl":"year|s|"}},
+      "de": {"lemma":"Jahr","forms":{"pl":"Jahr|e|","dat.pl":"Jahr|en|"},"article":"das","gender":"n"},
+      "tr": {"lemma":"yıl","forms":{"pl":"yıl|lar|","loc.sg":"yıl|da|","abl.sg":"yıl|dan|","acc.sg":"yıl|ı|","dat.sg":"yıl|a|","gen.sg":"yıl|ın|","poss.1sg":"yıl|ım|","poss.2sg":"yıl|ın|","poss.3sg":"yıl|ı|"},"also":["sene"]},
+      "es": {"lemma":"año","forms":{"pl":"año|s|"},"article":"el","gender":"m"}
+    },
+    "example": {"en":"I'm going to Spain this year.","de":"Dieses Jahr fahre ich nach Spanien.","es":"Este año voy a España.","tr":"Bu yıl İspanya'ya gidiyorum."},
+    "exampleForm": {"en":"year","de":"Jahr","es":"año","tr":"yıl"}
+  },
+  {
+    "id": "today", "topic": "time", "band": 1, "pos": "adv",
+    "words": {
+      "en": {"lemma":"today","forms":{}},
+      "de": {"lemma":"heute","forms":{}},
+      "tr": {"lemma":"bugün","forms":{}},
+      "es": {"lemma":"hoy","forms":{}}
+    },
+    "example": {"en":"I'm not working today.","de":"Ich arbeite heute nicht.","es":"Hoy no trabajo.","tr":"Bugün çalışmıyorum."},
+    "exampleForm": {"en":"today","de":"heute","es":"Hoy","tr":"Bugün"}
+  },
+  {
+    "id": "tomorrow", "topic": "time", "band": 1, "pos": "adv",
+    "hint": {"en":"the next day","de":"der nächste Tag","es":"el día siguiente","tr":"bir sonraki gün"},
+    "words": {
+      "en": {"lemma":"tomorrow","forms":{}},
+      "de": {"lemma":"morgen","forms":{}},
+      "tr": {"lemma":"yarın","forms":{}},
+      "es": {"lemma":"mañana","forms":{}}
+    },
+    "example": {"en":"Tomorrow we are going to the beach.","de":"Morgen gehen wir zum Strand.","es":"Mañana vamos a la playa.","tr":"Yarın plaja gidiyoruz."},
+    "exampleForm": {"en":"Tomorrow","de":"Morgen","es":"Mañana","tr":"Yarın"}
+  },
+  {
+    "id": "yesterday", "topic": "time", "band": 1, "pos": "adv",
+    "words": {
+      "en": {"lemma":"yesterday","forms":{}},
+      "de": {"lemma":"gestern","forms":{}},
+      "tr": {"lemma":"dün","forms":{}},
+      "es": {"lemma":"ayer","forms":{}}
+    },
+    "example": {"en":"Yesterday I was at home.","de":"Gestern war ich zu Hause.","es":"Ayer estuve en casa.","tr":"Dün evdeydim."},
+    "exampleForm": {"en":"Yesterday","de":"Gestern","es":"Ayer","tr":"Dün"}
+  },
+  {
+    "id": "now", "topic": "time", "band": 1, "pos": "adv",
+    "words": {
+      "en": {"lemma":"now","forms":{}},
+      "de": {"lemma":"jetzt","forms":{},"also":["nun"]},
+      "tr": {"lemma":"şimdi","forms":{},"also":["şu an","şu anda"]},
+      "es": {"lemma":"ahora","forms":{},"also":["ahora mismo"]}
+    },
+    "example": {"en":"What are you doing now?","de":"Was machst du jetzt?","es":"¿Qué haces ahora?","tr":"Şimdi ne yapıyorsun?"},
+    "exampleForm": {"en":"now","de":"jetzt","es":"ahora","tr":"Şimdi"}
+  },
+  {
+    "id": "morning", "topic": "time", "band": 1, "pos": "noun",
+    "hint": {"en":"part of the day","de":"Teil des Tages","es":"parte del día","tr":"günün bölümü"},
+    "words": {
+      "en": {"lemma":"morning","forms":{"pl":"morning|s|"}},
+      "de": {"lemma":"Morgen","forms":{"pl":"Morgen","dat.pl":"Morgen"},"article":"der","gender":"m","near":["Vormittag"]},
+      "tr": {"lemma":"sabah","forms":{"pl":"sabah|lar|","loc.sg":"sabah|ta|","abl.sg":"sabah|tan|","acc.sg":"sabah|ı|","dat.sg":"sabah|a|","gen.sg":"sabah|ın|","poss.1sg":"sabah|ım|","poss.2sg":"sabah|ın|","poss.3sg":"sabah|ı|"}},
+      "es": {"lemma":"mañana","forms":{"pl":"mañana|s|"},"article":"la","gender":"f"}
+    },
+    "example": {"en":"I drink coffee in the morning.","de":"Am Morgen trinke ich Kaffee.","es":"Por la mañana bebo café.","tr":"Sabah kahve içiyorum."},
+    "exampleForm": {"en":"morning","de":"Morgen","es":"mañana","tr":"Sabah"}
+  },
+  {
+    "id": "afternoon", "topic": "time", "band": 1, "pos": "noun",
+    "hint": {"en":"about 2 to 6 o'clock","de":"etwa 14 bis 18 Uhr","es":"de 2 a 6, más o menos","tr":"yaklaşık 2 ile 6 arası"},
+    "words": {
+      "en": {"lemma":"afternoon","forms":{"pl":"afternoon|s|"}},
+      "de": {"lemma":"Nachmittag","forms":{"pl":"Nachmittag|e|","dat.pl":"Nachmittag|en|"},"article":"der","gender":"m"},
+      "tr": {"lemma":"öğleden sonra","forms":{"pl":"öğleden sonra|lar|","loc.sg":"öğleden sonra|da|","abl.sg":"öğleden sonra|dan|","acc.sg":"öğleden sonra|yı|","dat.sg":"öğleden sonra|ya|","gen.sg":"öğleden sonra|nın|","poss.1sg":"öğleden sonra|m|","poss.2sg":"öğleden sonra|n|","poss.3sg":"öğleden sonra|sı|"},"near":["ikindi"]},
+      "es": {"lemma":"tarde","forms":{"pl":"tarde|s|"},"article":"la","gender":"f"}
+    },
+    "example": {"en":"In the afternoon I go to the park.","de":"Am Nachmittag gehe ich in den Park.","es":"Por la tarde voy al parque.","tr":"Öğleden sonra parka gidiyorum."},
+    "exampleForm": {"en":"afternoon","de":"Nachmittag","es":"tarde","tr":"Öğleden sonra"}
+  },
+  {
+    "id": "evening", "topic": "time", "band": 1, "pos": "noun",
+    "hint": {"en":"when you have dinner","de":"wenn man zu Abend isst","es":"la hora de cenar","tr":"yemek vakti"},
+    "words": {
+      "en": {"lemma":"evening","forms":{"pl":"evening|s|"},"near":["night"]},
+      "de": {"lemma":"Abend","forms":{"pl":"Abend|e|","dat.pl":"Abend|en|"},"article":"der","gender":"m","near":["Nacht"]},
+      "tr": {"lemma":"akşam","forms":{"pl":"akşam|lar|","loc.sg":"akşam|da|","abl.sg":"akşam|dan|","acc.sg":"akşam|ı|","dat.sg":"akşam|a|","gen.sg":"akşam|ın|","poss.1sg":"akşam|ım|","poss.2sg":"akşam|ın|","poss.3sg":"akşam|ı|"},"near":["gece"]},
+      "es": {"lemma":"noche","forms":{"pl":"noche|s|"},"article":"la","gender":"f","near":["tarde"]}
+    },
+    "example": {"en":"In the evening we are at home.","de":"Am Abend sind wir zu Hause.","es":"Por la noche estamos en casa.","tr":"Akşam evdeyiz."},
+    "exampleForm": {"en":"evening","de":"Abend","es":"noche","tr":"Akşam"}
+  },
+  {
+    "id": "night", "topic": "time", "band": 1, "pos": "noun",
+    "hint": {"en":"when people sleep","de":"wenn man schläft","es":"cuando se duerme","tr":"uyku vakti"},
+    "words": {
+      "en": {"lemma":"night","forms":{"pl":"night|s|"},"near":["evening"]},
+      "de": {"lemma":"Nacht","forms":{"pl":"N|ä|cht|e|","dat.pl":"N|ä|cht|en|"},"article":"die","gender":"f","near":["Abend"]},
+      "tr": {"lemma":"gece","forms":{"pl":"gece|ler|","loc.sg":"gece|de|","abl.sg":"gece|den|","acc.sg":"gece|yi|","dat.sg":"gece|ye|","gen.sg":"gece|nin|","poss.1sg":"gece|m|","poss.2sg":"gece|n|","poss.3sg":"gece|si|"},"near":["akşam"]},
+      "es": {"lemma":"noche","forms":{"pl":"noche|s|"},"article":"la","gender":"f"}
+    },
+    "example": {"en":"The night is very long.","de":"Die Nacht ist sehr lang.","es":"La noche es muy larga.","tr":"Gece çok uzun."},
+    "exampleForm": {"en":"night","de":"Nacht","es":"noche","tr":"Gece"}
+  },
+  {
+    "id": "monday", "topic": "time", "band": 1, "pos": "noun",
+    "words": {
+      "en": {"lemma":"Monday","forms":{"pl":"Monday|s|"}},
+      "de": {"lemma":"Montag","forms":{"pl":"Montag|e|","dat.pl":"Montag|en|"},"article":"der","gender":"m"},
+      "tr": {"lemma":"pazartesi","forms":{"pl":"pazartesi|ler|","loc.sg":"pazartesi|de|","abl.sg":"pazartesi|den|","acc.sg":"pazartesi|yi|","dat.sg":"pazartesi|ye|","gen.sg":"pazartesi|nin|","poss.1sg":"pazartesi|m|","poss.2sg":"pazartesi|n|","poss.3sg":"pazartesi|si|"}},
+      "es": {"lemma":"lunes","forms":{"pl":"lunes"},"article":"el","gender":"m"}
+    },
+    "example": {"en":"On Monday I go to the doctor.","de":"Am Montag gehe ich zum Arzt.","es":"El lunes voy al médico.","tr":"Pazartesi günü doktora gidiyorum."},
+    "exampleForm": {"en":"Monday","de":"Montag","es":"lunes","tr":"Pazartesi"}
+  },
+  {
+    "id": "tuesday", "topic": "time", "band": 1, "pos": "noun",
+    "words": {
+      "en": {"lemma":"Tuesday","forms":{"pl":"Tuesday|s|"}},
+      "de": {"lemma":"Dienstag","forms":{"pl":"Dienstag|e|","dat.pl":"Dienstag|en|"},"article":"der","gender":"m"},
+      "tr": {"lemma":"salı","forms":{"pl":"salı|lar|","loc.sg":"salı|da|","abl.sg":"salı|dan|","acc.sg":"salı|yı|","dat.sg":"salı|ya|","gen.sg":"salı|nın|","poss.1sg":"salı|m|","poss.2sg":"salı|n|","poss.3sg":"salı|sı|"}},
+      "es": {"lemma":"martes","forms":{"pl":"martes"},"article":"el","gender":"m"}
+    },
+    "example": {"en":"The exam is on Tuesday.","de":"Die Prüfung ist am Dienstag.","es":"El examen es el martes.","tr":"Sınav salı günü."},
+    "exampleForm": {"en":"Tuesday","de":"Dienstag","es":"martes","tr":"salı"}
+  },
+  {
+    "id": "wednesday", "topic": "time", "band": 1, "pos": "noun",
+    "words": {
+      "en": {"lemma":"Wednesday","forms":{"pl":"Wednesday|s|"}},
+      "de": {"lemma":"Mittwoch","forms":{"pl":"Mittwoch|e|","dat.pl":"Mittwoch|en|"},"article":"der","gender":"m"},
+      "tr": {"lemma":"çarşamba","forms":{"pl":"çarşamba|lar|","loc.sg":"çarşamba|da|","abl.sg":"çarşamba|dan|","acc.sg":"çarşamba|yı|","dat.sg":"çarşamba|ya|","gen.sg":"çarşamba|nın|","poss.1sg":"çarşamba|m|","poss.2sg":"çarşamba|n|","poss.3sg":"çarşamba|sı|"}},
+      "es": {"lemma":"miércoles","forms":{"pl":"miércoles"},"article":"el","gender":"m"}
+    },
+    "example": {"en":"On Wednesday the shop is closed.","de":"Am Mittwoch ist das Geschäft geschlossen.","es":"El miércoles la tienda está cerrada.","tr":"Dükkân çarşamba günü kapalı."},
+    "exampleForm": {"en":"Wednesday","de":"Mittwoch","es":"miércoles","tr":"çarşamba"}
+  },
+  {
+    "id": "thursday", "topic": "time", "band": 1, "pos": "noun",
+    "words": {
+      "en": {"lemma":"Thursday","forms":{"pl":"Thursday|s|"}},
+      "de": {"lemma":"Donnerstag","forms":{"pl":"Donnerstag|e|","dat.pl":"Donnerstag|en|"},"article":"der","gender":"m"},
+      "tr": {"lemma":"perşembe","forms":{"pl":"perşembe|ler|","loc.sg":"perşembe|de|","abl.sg":"perşembe|den|","acc.sg":"perşembe|yi|","dat.sg":"perşembe|ye|","gen.sg":"perşembe|nin|","poss.1sg":"perşembe|m|","poss.2sg":"perşembe|n|","poss.3sg":"perşembe|si|"}},
+      "es": {"lemma":"jueves","forms":{"pl":"jueves"},"article":"el","gender":"m"}
+    },
+    "example": {"en":"On Thursday I have an exam.","de":"Am Donnerstag habe ich eine Prüfung.","es":"El jueves tengo un examen.","tr":"Perşembe günü sınavım var."},
+    "exampleForm": {"en":"Thursday","de":"Donnerstag","es":"jueves","tr":"Perşembe"}
+  },
+  {
+    "id": "friday", "topic": "time", "band": 1, "pos": "noun",
+    "words": {
+      "en": {"lemma":"Friday","forms":{"pl":"Friday|s|"}},
+      "de": {"lemma":"Freitag","forms":{"pl":"Freitag|e|","dat.pl":"Freitag|en|"},"article":"der","gender":"m"},
+      "tr": {"lemma":"cuma","forms":{"pl":"cuma|lar|","loc.sg":"cuma|da|","abl.sg":"cuma|dan|","acc.sg":"cuma|yı|","dat.sg":"cuma|ya|","gen.sg":"cuma|nın|","poss.1sg":"cuma|m|","poss.2sg":"cuma|n|","poss.3sg":"cuma|sı|"}},
+      "es": {"lemma":"viernes","forms":{"pl":"viernes"},"article":"el","gender":"m"}
+    },
+    "example": {"en":"On Friday we are going to the cinema.","de":"Am Freitag gehen wir ins Kino.","es":"El viernes vamos al cine.","tr":"Cuma günü sinemaya gidiyoruz."},
+    "exampleForm": {"en":"Friday","de":"Freitag","es":"viernes","tr":"Cuma"}
+  },
+  {
+    "id": "saturday", "topic": "time", "band": 1, "pos": "noun",
+    "words": {
+      "en": {"lemma":"Saturday","forms":{"pl":"Saturday|s|"}},
+      "de": {"lemma":"Samstag","forms":{"pl":"Samstag|e|","dat.pl":"Samstag|en|"},"article":"der","gender":"m","also":["Sonnabend"]},
+      "tr": {"lemma":"cumartesi","forms":{"pl":"cumartesi|ler|","loc.sg":"cumartesi|de|","abl.sg":"cumartesi|den|","acc.sg":"cumartesi|yi|","dat.sg":"cumartesi|ye|","gen.sg":"cumartesi|nin|","poss.1sg":"cumartesi|m|","poss.2sg":"cumartesi|n|","poss.3sg":"cumartesi|si|"}},
+      "es": {"lemma":"sábado","forms":{"pl":"sábado|s|"},"article":"el","gender":"m"}
+    },
+    "example": {"en":"The party is on Saturday.","de":"Die Party ist am Samstag.","es":"La fiesta es el sábado.","tr":"Parti cumartesi günü."},
+    "exampleForm": {"en":"Saturday","de":"Samstag","es":"sábado","tr":"cumartesi"}
+  },
+  {
+    "id": "sunday", "topic": "time", "band": 1, "pos": "noun",
+    "hint": {"en":"day of the week","de":"Wochentag","es":"día de la semana","tr":"haftanın günü"},
+    "words": {
+      "en": {"lemma":"Sunday","forms":{"pl":"Sunday|s|"}},
+      "de": {"lemma":"Sonntag","forms":{"pl":"Sonntag|e|","dat.pl":"Sonntag|en|"},"article":"der","gender":"m"},
+      "tr": {"lemma":"pazar","forms":{"pl":"pazar|lar|","loc.sg":"pazar|da|","abl.sg":"pazar|dan|","acc.sg":"pazar|ı|","dat.sg":"pazar|a|","gen.sg":"pazar|ın|","poss.1sg":"pazar|ım|","poss.2sg":"pazar|ın|","poss.3sg":"pazar|ı|"}},
+      "es": {"lemma":"domingo","forms":{"pl":"domingo|s|"},"article":"el","gender":"m"}
+    },
+    "example": {"en":"On Sunday we go to the beach.","de":"Am Sonntag gehen wir zum Strand.","es":"El domingo vamos a la playa.","tr":"Pazar günü plaja gidiyoruz."},
+    "exampleForm": {"en":"Sunday","de":"Sonntag","es":"domingo","tr":"Pazar"}
+  },
+  {
+    "id": "always", "topic": "time", "band": 1, "pos": "adv",
+    "words": {
+      "en": {"lemma":"always","forms":{}},
+      "de": {"lemma":"immer","forms":{}},
+      "tr": {"lemma":"her zaman","forms":{},"also":["hep","daima"]},
+      "es": {"lemma":"siempre","forms":{}}
+    },
+    "example": {"en":"The bus is always full.","de":"Der Bus ist immer voll.","es":"El autobús siempre está lleno.","tr":"Otobüs her zaman dolu."},
+    "exampleForm": {"en":"always","de":"immer","es":"siempre","tr":"her zaman"}
+  },
+  {
+    "id": "often", "topic": "time", "band": 1, "pos": "adv",
+    "words": {
+      "en": {"lemma":"often","forms":{}},
+      "de": {"lemma":"oft","forms":{},"also":["häufig"]},
+      "tr": {"lemma":"sık sık","forms":{},"near":["çoğu zaman"]},
+      "es": {"lemma":"a menudo","forms":{},"also":["muchas veces","con frecuencia","frecuentemente"]}
+    },
+    "example": {"en":"We often eat fish.","de":"Wir essen oft Fisch.","es":"Comemos pescado a menudo.","tr":"Sık sık balık yiyoruz."},
+    "exampleForm": {"en":"often","de":"oft","es":"a menudo","tr":"Sık sık"}
+  },
+  {
+    "id": "sometimes", "topic": "time", "band": 1, "pos": "adv",
+    "words": {
+      "en": {"lemma":"sometimes","forms":{}},
+      "de": {"lemma":"manchmal","forms":{}},
+      "tr": {"lemma":"bazen","forms":{},"also":["ara sıra","bazı zamanlar"]},
+      "es": {"lemma":"a veces","forms":{},"also":["algunas veces"]}
+    },
+    "example": {"en":"Sometimes I work at home.","de":"Manchmal arbeite ich zu Hause.","es":"A veces trabajo en casa.","tr":"Bazen evde çalışıyorum."},
+    "exampleForm": {"en":"Sometimes","de":"Manchmal","es":"A veces","tr":"Bazen"}
+  },
+  {
+    "id": "never", "topic": "time", "band": 1, "pos": "adv",
+    "hint": {"en":"not one time","de":"kein einziges Mal","es":"ninguna vez","tr":"tek bir kez bile"},
+    "words": {
+      "en": {"lemma":"never","forms":{}},
+      "de": {"lemma":"nie","forms":{},"also":["niemals"]},
+      "tr": {"lemma":"hiç","forms":{},"also":["asla","hiçbir zaman"]},
+      "es": {"lemma":"nunca","forms":{},"also":["jamás"]}
+    },
+    "example": {"en":"He never drinks coffee.","de":"Er trinkt nie Kaffee.","es":"Nunca bebe café.","tr":"Hiç kahve içmiyor."},
+    "exampleForm": {"en":"never","de":"nie","es":"Nunca","tr":"Hiç"}
+  },
+  {
+    "id": "early", "topic": "time", "band": 1, "pos": "adv",
+    "words": {
+      "en": {"lemma":"early","forms":{}},
+      "de": {"lemma":"früh","forms":{}},
+      "tr": {"lemma":"erken","forms":{}},
+      "es": {"lemma":"temprano","forms":{},"also":["pronto"]}
+    },
+    "example": {"en":"It's still very early.","de":"Es ist noch sehr früh.","es":"Todavía es muy temprano.","tr":"Saat hâlâ çok erken."},
+    "exampleForm": {"en":"early","de":"früh","es":"temprano","tr":"erken"}
+  },
+  {
+    "id": "late", "topic": "time", "band": 1, "pos": "adv",
+    "hint": {"en":"the time","de":"die Zeit","es":"la hora","tr":"zaman"},
+    "words": {
+      "en": {"lemma":"late","forms":{}},
+      "de": {"lemma":"spät","forms":{}},
+      "tr": {"lemma":"geç","forms":{}},
+      "es": {"lemma":"tarde","forms":{}}
+    },
+    "example": {"en":"It's late, I'm going home.","de":"Es ist spät, ich gehe nach Hause.","es":"Es tarde, me voy a casa.","tr":"Geç oldu, eve gidiyorum."},
+    "exampleForm": {"en":"late","de":"spät","es":"tarde","tr":"Geç"}
+  },
+  {
+    "id": "then", "topic": "time", "band": 1, "pos": "adv",
+    "hint": {"en":"what comes next","de":"was als Nächstes kommt","es":"lo que sigue","tr":"ardından gelen"},
+    "words": {
+      "en": {"lemma":"then","forms":{},"also":["after that","afterwards"]},
+      "de": {"lemma":"dann","forms":{},"also":["danach"]},
+      "tr": {"lemma":"sonra","forms":{},"also":["ondan sonra","daha sonra"]},
+      "es": {"lemma":"luego","forms":{},"also":["después"],"near":["entonces"]}
+    },
+    "example": {"en":"We eat, then we go out.","de":"Wir essen, dann gehen wir aus.","es":"Comemos y luego salimos.","tr":"Yemek yiyoruz, sonra dışarı çıkıyoruz."},
+    "exampleForm": {"en":"then","de":"dann","es":"luego","tr":"sonra"}
+  },
+  {
+    "id": "weekend", "topic": "time", "band": 1, "pos": "noun",
+    "words": {
+      "en": {"lemma":"weekend","forms":{"pl":"weekend|s|"}},
+      "de": {"lemma":"Wochenende","forms":{"pl":"Wochenende|n|","dat.pl":"Wochenende|n|"},"article":"das","gender":"n"},
+      "tr": {"lemma":"hafta sonu","forms":{"pl":"hafta son|ları|","acc.sg":"hafta sonu|nu|","dat.sg":"hafta sonu|na|","loc.sg":"hafta sonu|nda|","abl.sg":"hafta sonu|ndan|","gen.sg":"hafta sonu|nun|","poss.1sg":"hafta son|um|","poss.2sg":"hafta son|un|","poss.3sg":"hafta sonu"}},
+      "es": {"lemma":"fin de semana","forms":{"pl":"fin|es| de semana"},"article":"el","gender":"m"}
+    },
+    "example": {"en":"What are you doing at the weekend?","de":"Was machst du am Wochenende?","es":"¿Qué haces el fin de semana?","tr":"Hafta sonu ne yapıyorsun?"},
+    "exampleForm": {"en":"weekend","de":"Wochenende","es":"fin de semana","tr":"Hafta sonu"}
+  },
+  {
+    "id": "birthday", "topic": "time", "band": 1, "pos": "noun",
+    "words": {
+      "en": {"lemma":"birthday","forms":{"pl":"birthday|s|"}},
+      "de": {"lemma":"Geburtstag","forms":{"pl":"Geburtstag|e|","dat.pl":"Geburtstag|en|"},"article":"der","gender":"m"},
+      "tr": {"lemma":"doğum günü","forms":{"pl":"doğum gün|leri|","acc.sg":"doğum günü|nü|","dat.sg":"doğum günü|ne|","loc.sg":"doğum günü|nde|","abl.sg":"doğum günü|nden|","gen.sg":"doğum günü|nün|","poss.1sg":"doğum gün|üm|","poss.2sg":"doğum gün|ün|","poss.3sg":"doğum günü"}},
+      "es": {"lemma":"cumpleaños","forms":{"pl":"cumpleaños"},"article":"el","gender":"m","also":["cumple"]}
+    },
+    "example": {"en":"My birthday is in summer.","de":"Mein Geburtstag ist im Sommer.","es":"Mi cumpleaños es en verano.","tr":"Doğum günüm yazın."},
+    "exampleForm": {"en":"birthday","de":"Geburtstag","es":"cumpleaños","tr":"Doğum günüm"}
+  },
+  {
+    "id": "get-up", "topic": "time", "band": 1, "pos": "verb",
+    "hint": {"en":"in the morning","de":"am Morgen","es":"por la mañana","tr":"sabahleyin"},
+    "words": {
+      "en": {"lemma":"get up","forms":{"pres.she":"get|s| up","ing":"get|ting| up","past":"g|o|t up","part":"g|o|t up"},"near":["wake up"]},
+      "de": {"lemma":"aufstehen","forms":{"pres.ich":"steh|e| |auf|","pres.du":"steh|st| |auf|","pres.er":"steh|t| |auf|","pres.wir":"steh|en| |auf|","pres.ihr":"steh|t| |auf|","pres.sie":"steh|en| |auf|","part":"auf|ge|st|anden|"},"near":["aufwachen"],"aux":"sein","sep":"auf"},
+      "tr": {"lemma":"kalkmak","forms":{"yor.1sg":"kalk|ıyorum|","yor.2sg":"kalk|ıyorsun|","yor.3sg":"kalk|ıyor|","yor.1pl":"kalk|ıyoruz|","yor.2pl":"kalk|ıyorsunuz|","yor.3pl":"kalk|ıyorlar|","neg.yor.3sg":"kalk|mıyor|","past.1sg":"kalk|tım|","past.2sg":"kalk|tın|","past.3sg":"kalk|tı|","past.1pl":"kalk|tık|","past.2pl":"kalk|tınız|","past.3pl":"kalk|tılar|","inf":"kalk|mak|"},"near":["uyanmak"]},
+      "es": {"lemma":"levantarse","forms":{"pres.yo":"|me| levant|o|","pres.tu":"|te| levant|as|","pres.el":"|se| levant|a|","pres.nosotros":"|nos| levant|amos|","pres.vosotros":"|os| levant|áis|","pres.ellos":"|se| levant|an|","indef.yo":"|me| levant|é|","indef.tu":"|te| levant|aste|","indef.el":"|se| levant|ó|","indef.nosotros":"|nos| levant|amos|","indef.vosotros":"|os| levant|asteis|","indef.ellos":"|se| levant|aron|","part":"levant|ado|","ger":"levant|ándose|"},"near":["despertarse"]}
+    },
+    "example": {"en":"Yesterday I got up late.","de":"Gestern bin ich spät aufgestanden.","es":"Ayer me levanté tarde.","tr":"Dün geç kalktım."},
+    "exampleForm": {"en":"got up","de":"aufgestanden","es":"me levanté","tr":"kalktım"}
+  },
+  {
+    "id": "start", "topic": "time", "band": 1, "pos": "verb",
+    "words": {
+      "en": {"lemma":"start","forms":{"pres.she":"start|s|","ing":"start|ing|","past":"start|ed|","part":"start|ed|"},"also":["begin"]},
+      "de": {"lemma":"anfangen","forms":{"pres.ich":"fang|e| |an|","pres.du":"f|ä|ng|st| |an|","pres.er":"f|ä|ng|t| |an|","pres.wir":"fang|en| |an|","pres.ihr":"fang|t| |an|","pres.sie":"fang|en| |an|","part":"an|ge|fang|en|"},"also":["beginnen"],"aux":"haben","sep":"an"},
+      "tr": {"lemma":"başlamak","forms":{"yor.1sg":"başl|ıyorum|","yor.2sg":"başl|ıyorsun|","yor.3sg":"başl|ıyor|","yor.1pl":"başl|ıyoruz|","yor.2pl":"başl|ıyorsunuz|","yor.3pl":"başl|ıyorlar|","neg.yor.3sg":"başla|mıyor|","past.1sg":"başla|dım|","past.2sg":"başla|dın|","past.3sg":"başla|dı|","past.1pl":"başla|dık|","past.2pl":"başla|dınız|","past.3pl":"başla|dılar|","inf":"başla|mak|"}},
+      "es": {"lemma":"empezar","forms":{"pres.yo":"emp|ie|z|o|","pres.tu":"emp|ie|z|as|","pres.el":"emp|ie|z|a|","pres.nosotros":"empez|amos|","pres.vosotros":"empez|áis|","pres.ellos":"emp|ie|z|an|","indef.yo":"empe|cé|","indef.tu":"empez|aste|","indef.el":"empez|ó|","indef.nosotros":"empez|amos|","indef.vosotros":"empez|asteis|","indef.ellos":"empez|aron|","part":"empez|ado|","ger":"empez|ando|"},"also":["comenzar"]}
+    },
+    "example": {"en":"The film started at eight.","de":"Der Film hat um acht angefangen.","es":"La película empezó a las ocho.","tr":"Film saat sekizde başladı."},
+    "exampleForm": {"en":"started","de":"angefangen","es":"empezó","tr":"başladı"}
+  },
+  {
+    "id": "finish", "topic": "time", "band": 1, "pos": "verb",
+    "hint": {"en":"a lesson or a film, it is over","de":"eine Stunde oder ein Film ist zu Ende","es":"una clase o una película llega al final","tr":"ders ya da film sona erer"},
+    "words": {
+      "en": {"lemma":"finish","forms":{"pres.she":"finish|es|","ing":"finish|ing|","past":"finish|ed|","part":"finish|ed|"},"also":["end"],"near":["stop"]},
+      "de": {"lemma":"aufhören","forms":{"pres.ich":"hör|e| |auf|","pres.du":"hör|st| |auf|","pres.er":"hör|t| |auf|","pres.wir":"hör|en| |auf|","pres.ihr":"hör|t| |auf|","pres.sie":"hör|en| |auf|","part":"auf|ge|hör|t|"},"also":["enden","zu Ende sein"],"aux":"haben","sep":"auf"},
+      "tr": {"lemma":"bitmek","forms":{"yor.1sg":"bit|iyorum|","yor.2sg":"bit|iyorsun|","yor.3sg":"bit|iyor|","yor.1pl":"bit|iyoruz|","yor.2pl":"bit|iyorsunuz|","yor.3pl":"bit|iyorlar|","neg.yor.3sg":"bit|miyor|","past.1sg":"bit|tim|","past.2sg":"bit|tin|","past.3sg":"bit|ti|","past.1pl":"bit|tik|","past.2pl":"bit|tiniz|","past.3pl":"bit|tiler|","inf":"bit|mek|"},"also":["sona ermek"]},
+      "es": {"lemma":"terminar","forms":{"pres.yo":"termin|o|","pres.tu":"termin|as|","pres.el":"termin|a|","pres.nosotros":"termin|amos|","pres.vosotros":"termin|áis|","pres.ellos":"termin|an|","indef.yo":"termin|é|","indef.tu":"termin|aste|","indef.el":"termin|ó|","indef.nosotros":"termin|amos|","indef.vosotros":"termin|asteis|","indef.ellos":"termin|aron|","part":"termin|ado|","ger":"termin|ando|"},"also":["acabar"]}
+    },
+    "example": {"en":"The lesson finished at twelve.","de":"Der Unterricht hat um zwölf aufgehört.","es":"La clase terminó a las doce.","tr":"Ders saat on ikide bitti."},
+    "exampleForm": {"en":"finished","de":"aufgehört","es":"terminó","tr":"bitti"}
+  },
+  {
+    "id": "every-day", "topic": "time", "band": 1, "pos": "phrase",
+    "words": {
+      "en": {"lemma":"every day","forms":{}},
+      "de": {"lemma":"jeden Tag","forms":{},"also":["täglich"]},
+      "tr": {"lemma":"her gün","forms":{}},
+      "es": {"lemma":"todos los días","forms":{},"also":["cada día"]}
+    },
+    "example": {"en":"I drink tea every day.","de":"Ich trinke jeden Tag Tee.","es":"Bebo té todos los días.","tr":"Her gün çay içiyorum."},
+    "exampleForm": {"en":"every day","de":"jeden Tag","es":"todos los días","tr":"Her gün"}
+  },
+  {
+    "id": "time.general", "topic": "time", "band": 1, "pos": "noun",
+    "hint": {"en":"hours and days","de":"Stunden und Tage","es":"horas y días","tr":"saatler ve günler"},
+    "words": {
+      "en": {"lemma":"time","forms":{},"uncountable":true},
+      "de": {"lemma":"Zeit","forms":{"pl":"Zeit|en|","dat.pl":"Zeit|en|"},"article":"die","gender":"f","near":["Uhr","Stunde"]},
+      "tr": {"lemma":"zaman","forms":{"pl":"zaman|lar|","loc.sg":"zaman|da|","abl.sg":"zaman|dan|","acc.sg":"zaman|ı|","dat.sg":"zaman|a|","gen.sg":"zaman|ın|","poss.1sg":"zaman|ım|","poss.2sg":"zaman|ın|","poss.3sg":"zaman|ı|"},"also":["vakit"],"near":["saat"]},
+      "es": {"lemma":"tiempo","forms":{"pl":"tiempo|s|"},"article":"el","gender":"m","near":["hora"]}
+    },
+    "example": {"en":"I don't have time today.","de":"Ich habe heute keine Zeit.","es":"Hoy no tengo tiempo.","tr":"Bugün zamanım yok."},
+    "exampleForm": {"en":"time","de":"Zeit","es":"tiempo","tr":"zamanım"}
+  },
+  {
+    "id": "soon", "topic": "time", "band": 1, "pos": "adv",
+    "words": {
+      "en": {"lemma":"soon","forms":{}},
+      "de": {"lemma":"bald","forms":{}},
+      "tr": {"lemma":"yakında","forms":{},"also":["birazdan"]},
+      "es": {"lemma":"pronto","forms":{},"also":["dentro de poco"]}
+    },
+    "example": {"en":"Summer is coming soon.","de":"Der Sommer kommt bald.","es":"El verano llega pronto.","tr":"Yaz yakında geliyor."},
+    "exampleForm": {"en":"soon","de":"bald","es":"pronto","tr":"yakında"}
+  },
+  {
+    "id": "still", "topic": "time", "band": 1, "pos": "adv",
+    "hint": {"en":"it has not ended","de":"es ist nicht zu Ende","es":"no ha terminado","tr":"bitmedi"},
+    "words": {
+      "en": {"lemma":"still","forms":{}},
+      "de": {"lemma":"noch","forms":{},"also":["immer noch"]},
+      "tr": {"lemma":"hâlâ","forms":{},"also":["daha"],"variants":["hala"]},
+      "es": {"lemma":"todavía","forms":{},"also":["aún"]}
+    },
+    "example": {"en":"She is still sleeping.","de":"Sie schläft noch.","es":"Todavía está durmiendo.","tr":"Hâlâ uyuyor."},
+    "exampleForm": {"en":"still","de":"noch","es":"Todavía","tr":"Hâlâ"}
+  },
+  {
+    "id": "what-time-is-it", "topic": "time", "band": 1, "pos": "phrase",
+    "words": {
+      "en": {"lemma":"what time is it?","forms":{},"also":["what's the time?"]},
+      "de": {"lemma":"wie spät ist es?","forms":{},"also":["wie viel Uhr ist es?"]},
+      "tr": {"lemma":"saat kaç?","forms":{}},
+      "es": {"lemma":"¿qué hora es?","forms":{}}
+    },
+    "example": {"en":"Excuse me, what time is it?","de":"Entschuldigung, wie spät ist es?","es":"Perdón, ¿qué hora es?","tr":"Affedersiniz, saat kaç?"},
+    "exampleForm": {"en":"what time is it?","de":"wie spät ist es?","es":"¿qué hora es?","tr":"saat kaç?"}
+  },
+  {
+    "id": "date", "topic": "time", "band": 1, "pos": "noun",
+    "hint": {"en":"day, month and year","de":"Tag, Monat und Jahr","es":"día, mes y año","tr":"gün, ay ve yıl"},
+    "words": {
+      "en": {"lemma":"date","forms":{"pl":"date|s|"}},
+      "de": {"lemma":"Datum","forms":{"pl":"Dat|en|","dat.pl":"Dat|en|"},"article":"das","gender":"n"},
+      "tr": {"lemma":"tarih","forms":{"pl":"tarih|ler|","loc.sg":"tarih|te|","abl.sg":"tarih|ten|","acc.sg":"tarih|i|","dat.sg":"tarih|e|","gen.sg":"tarih|in|","poss.1sg":"tarih|im|","poss.2sg":"tarih|in|","poss.3sg":"tarih|i|"}},
+      "es": {"lemma":"fecha","forms":{"pl":"fecha|s|"},"article":"la","gender":"f"}
+    },
+    "example": {"en":"What is the date today?","de":"Welches Datum ist heute?","es":"¿Qué fecha es hoy?","tr":"Bugünün tarihi ne?"},
+    "exampleForm": {"en":"date","de":"Datum","es":"fecha","tr":"tarihi"}
+  }
+]

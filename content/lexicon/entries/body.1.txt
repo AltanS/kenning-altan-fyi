@@ -1,0 +1,185 @@
+[body]
+ex: Water is good for the *body*. | Wasser ist gut für den *Körper*. | El agua es buena para el *cuerpo*. | Su *vücut* için iyidir.
+de: pl Körper
+tr: also beden
+
+[head]
+ex: My *head* hurts. | Mein *Kopf* tut weh. | Me duele la *cabeza*. | *Başım* ağrıyor.
+de: pl Köpfe
+tr: also kafa
+
+[face]
+ex: The baby has a small *face*. | Das Baby hat ein kleines *Gesicht*. | El bebé tiene la *cara* pequeña. | Bebeğin küçük bir *yüzü* var.
+de: pl Gesichter
+es: also rostro
+tr: also surat
+
+[eye]
+ex: The cat has a green *eye*. | Die Katze hat ein grünes *Auge*. | El gato tiene un *ojo* verde. | Kedinin yeşil bir *gözü* var.
+de: pl Augen
+
+[ear]
+ex: The dog has a white *ear*. | Der Hund hat ein weißes *Ohr*. | El perro tiene una *oreja* blanca. | Köpeğin beyaz bir *kulağı* var.
+de: pl Ohren
+es: near oído
+
+[nose]
+ex: My *nose* is cold. | Meine *Nase* ist kalt. | Tengo la *nariz* fría. | *Burnum* soğuk.
+de: pl Nasen
+
+[mouth]
+ex: The *mouth* is under the nose. | Der *Mund* ist unter der Nase. | La *boca* está debajo de la nariz. | *Ağız* burnun altında.
+de: pl Münder
+
+[tooth]
+ex: This *tooth* hurts. | Dieser *Zahn* tut weh. | Me duele este *diente*. | Bu *diş* ağrıyor.
+de: pl Zähne
+es: also muela
+
+[hair]
+ex: Her *hair* is very long. | Ihr *Haar* ist sehr lang. | Tiene el *pelo* muy largo. | *Saçı* çok uzun.
+en: pl -
+de: also Haare; pl Haare
+es: also cabello
+
+[arm]
+ex: My *arm* hurts. | Mein *Arm* tut weh. | Me duele el *brazo*. | *Kolum* ağrıyor.
+de: pl Arme
+
+[hand]
+ex: My *hand* is cold. | Meine *Hand* ist kalt. | Tengo la *mano* fría. | *Elim* soğuk.
+de: pl Hände
+
+[finger]
+ex: A hand has five *fingers*. | Eine Hand hat fünf *Finger*. | Una mano tiene cinco *dedos*. | Bir elde beş *parmak* var.
+de: pl Finger
+
+[leg]
+ex: My left *leg* hurts. | Mein linkes *Bein* tut weh. | Me duele la *pierna* izquierda. | Sol *bacağım* ağrıyor.
+de: pl Beine
+
+[foot]
+ex: These shoes are for small *feet*. | Diese Schuhe sind für kleine *Füße*. | Estos zapatos son para *pies* pequeños. | Bu ayakkabılar küçük *ayaklar* için.
+de: pl Füße
+
+[back]
+ex: His *back* hurts today. | Heute tut ihm der *Rücken* weh. | Hoy le duele la *espalda*. | Bugün *sırtı* ağrıyor.
+de: pl Rücken
+
+[stomach]
+ex: My *stomach* is full. | Mein *Bauch* ist voll. | Tengo el *estómago* lleno. | *Karnım* tok.
+en: also belly, tummy
+de: near Magen; pl Bäuche
+es: also barriga, tripa, vientre
+tr: also mide
+
+[heart]
+ex: He has a good *heart*. | Er hat ein gutes *Herz*. | Tiene buen *corazón*. | İyi bir *kalbi* var.
+de: pl Herzen
+tr: also yürek
+
+[doctor]
+ex: The *doctor* works in the hospital. | Der *Arzt* arbeitet im Krankenhaus. | El *médico* trabaja en el hospital. | *Doktor* hastanede çalışıyor.
+de: also Ärztin, Doktor, Doktorin; pl Ärzte
+es: also médica, doctor, doctora
+tr: also hekim
+
+[hospital]
+ex: My grandmother is in *hospital*. | Meine Großmutter ist im *Krankenhaus*. | Mi abuela está en el *hospital*. | Büyükannem *hastanede*.
+de: also Klinik; pl Krankenhäuser
+
+[pharmacy]
+ex: The *pharmacy* is open today. | Die *Apotheke* ist heute offen. | La *farmacia* está abierta hoy. | *Eczane* bugün açık.
+en: also chemist's, chemist, drugstore
+de: near Drogerie; pl Apotheken
+
+[medicine]
+ex: I take this *medicine* every day. | Ich nehme dieses *Medikament* jeden Tag. | Tomo este *medicamento* todos los días. | Bu *ilacı* her gün içiyorum.
+en: also medication
+de: also Medizin, Arznei; pl Medikamente
+es: also medicina
+
+[pain]
+ex: I have no *pain* today. | Heute habe ich keine *Schmerzen*. | Hoy no tengo *dolor*. | Bugün *ağrım* yok.
+de: pl Schmerzen
+tr: also acı
+
+[hurt.verb]
+ex: My eyes *hurt*. | Meine Augen *tun weh*. | Me *duelen* los ojos. | Gözlerim *ağrıyor*.
+de: also schmerzen
+tr: also acımak
+
+[ill]
+ex: The child is *ill* today. | Das Kind ist heute *krank*. | El niño está *enfermo* hoy. | Çocuk bugün *hasta*.
+en: also sick
+
+[healthy]
+ex: Fish is very *healthy*. | Fisch ist sehr *gesund*. | El pescado es muy *sano*. | Balık çok *sağlıklı*.
+es: also saludable
+
+[tired]
+ex: My mother is *tired*. | Meine Mutter ist *müde*. | Mi madre está *cansada*. | Annem *yorgun*.
+
+[fever]
+ex: The baby has a *fever*. | Das Baby hat *Fieber*. | El bebé tiene *fiebre*. | Bebeğin *ateşi* var.
+en: also temperature
+de: pl -
+
+[headache]
+ex: I have a *headache*. | Ich habe *Kopfschmerzen*. | Tengo *dolor de cabeza*. | *Baş ağrım* var.
+
+[shower.verb]
+ex: I *have a shower* every morning. | Ich *dusche* jeden Morgen. | *Me ducho* todas las mañanas. | Her sabah *duş alıyorum*.
+en: also take a shower, shower
+de: also sich duschen
+es: near bañarse
+tr: also duş yapmak; near banyo yapmak
+
+[smoke.verb]
+ex: My neighbour *smokes* a lot. | Mein Nachbar *raucht* viel. | Mi vecino *fuma* mucho. | Komşum çok *sigara içiyor*.
+
+[feel]
+ex: I *feel* good today. | Ich *fühle mich* heute gut. | Hoy *me siento* bien. | Bugün kendimi iyi *hissediyorum*.
+
+[appointment]
+ex: I have an *appointment* at ten. | Ich habe um zehn einen *Termin*. | Tengo una *cita* a las diez. | Saat onda *randevum* var.
+de: pl Termine
+
+[glasses]
+ex: Where are my *glasses*? | Wo ist meine *Brille*? | ¿Dónde están mis *gafas*? | *Gözlüğüm* nerede?
+de: pl Brillen
+es: also lentes, anteojos
+
+[knee]
+ex: My right *knee* hurts. | Mein rechtes *Knie* tut weh. | Me duele la *rodilla* derecha. | Sağ *dizim* ağrıyor.
+de: pl Knie
+
+[rest.verb]
+ex: I'm tired and I'm *resting*. | Ich bin müde und *ruhe mich aus*. | Estoy cansado y *descanso*. | Yorgunum ve *dinleniyorum*.
+en: also relax
+de: near sich erholen
+
+[wake-up]
+ex: Today I *woke up* early. | Heute bin ich früh *aufgewacht*. | Hoy *me desperté* temprano. | Bugün erken *uyandım*.
+en: near get up
+de: near aufstehen
+es: near levantarse
+tr: near kalkmak
+
+[get-well]
+ex: Are you ill? *Get well soon*, Ana. | Bist du krank? *Gute Besserung*, Ana. | ¿Estás enferma? *Que te mejores*, Ana. | Hasta mısın? *Geçmiş olsun*, Ana.
+es: also que se mejore
+
+[health]
+ex: Sport is good for your *health*. | Sport ist gut für die *Gesundheit*. | El deporte es bueno para la *salud*. | Spor *sağlık* için iyidir.
+en: pl -
+de: pl -
+
+[sit-down]
+ex: She *sits down* on the chair. | Sie *setzt sich* auf den Stuhl. | *Se sienta* en la silla. | Sandalyeye *oturuyor*.
+en: also take a seat
+de: also sich hinsetzen; near sitzen
+
+[run]
+ex: The dog is *running* in the park. | Der Hund *läuft* im Park. | El perro *corre* en el parque. | Köpek parkta *koşuyor*.
+de: also rennen; near joggen

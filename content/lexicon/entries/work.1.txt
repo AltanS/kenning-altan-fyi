@@ -1,0 +1,214 @@
+[work.noun]
+ex: My *work* is interesting. | Meine *Arbeit* ist interessant. | Mi *trabajo* es interesante. | *İşim* ilginç.
+en: also job; pl -
+de: also Job; pl Arbeiten
+es: also empleo
+
+[work.verb]
+ex: My sister *works* in a bank. | Meine Schwester *arbeitet* in einer Bank. | Mi hermana *trabaja* en un banco. | Kız kardeşim bir bankada *çalışıyor*.
+
+[school]
+ex: The *school* is next to the park. | Die *Schule* ist neben dem Park. | La *escuela* está al lado del parque. | *Okul* parkın yanında.
+de: pl Schulen
+es: also colegio
+
+[teacher]
+ex: The *teacher* has many books. | Der *Lehrer* hat viele Bücher. | El *profesor* tiene muchos libros. | *Öğretmenin* çok kitabı var.
+de: also Lehrerin; pl Lehrer
+es: also profesora, maestro, maestra
+tr: also hoca
+
+[pupil]
+ex: The *pupil* is writing in the notebook. | Der *Schüler* schreibt ins Heft. | El *alumno* escribe en el cuaderno. | *Öğrenci* deftere yazıyor.
+en: also student
+de: also Schülerin; near Student; pl Schüler
+es: also alumna; near estudiante
+
+[student]
+ex: My brother is a *student* in Madrid. | Mein Bruder ist *Student* in Madrid. | Mi hermano es *estudiante* en Madrid. | Erkek kardeşim Madrid'de *öğrenci*.
+en: near pupil
+de: also Studentin; near Schüler; pl Studenten; acc.sg Studenten
+es: near alumno
+
+[class.group]
+ex: The *class* is very big. | Die *Klasse* ist sehr groß. | La *clase* es muy grande. | *Sınıf* çok büyük.
+en: near lesson
+de: near Unterricht; pl Klassen
+tr: near ders
+
+[lesson]
+ex: The *lesson* starts at nine. | Der *Unterricht* beginnt um neun. | La *clase* empieza a las nueve. | *Ders* saat dokuzda başlıyor.
+en: also class
+de: also Stunde, Unterrichtsstunde; near Klasse; pl -
+es: also lección
+tr: near sınıf
+
+[book]
+ex: This *book* is very interesting. | Dieses *Buch* ist sehr interessant. | Este *libro* es muy interesante. | Bu *kitap* çok ilginç.
+de: pl Bücher
+
+[notebook]
+ex: My *notebook* is in the bag. | Mein *Heft* ist in der Tasche. | Mi *cuaderno* está en el bolso. | *Defterim* çantada.
+en: also exercise book
+de: also Notizbuch; pl Hefte
+es: also libreta
+
+[pen]
+ex: Do you have a *pen*? | Hast du einen *Kugelschreiber*? | ¿Tienes un *bolígrafo*? | *Kalemin* var mı?
+en: near pencil
+de: also Stift, Kuli; near Bleistift; pl Kugelschreiber
+es: also boli; near lápiz
+tr: also tükenmez kalem
+
+[paper]
+ex: I need *paper* and a pen. | Ich brauche *Papier* und einen Kugelschreiber. | Necesito *papel* y un bolígrafo. | Bana *kâğıt* ve kalem lazım.
+en: pl -
+de: pl Papiere
+tr: var kağıt
+
+[word]
+ex: I don't know this *word*. | Ich kenne dieses *Wort* nicht. | No conozco esta *palabra*. | Bu *kelimeyi* bilmiyorum.
+de: pl Wörter
+tr: also sözcük
+
+[language]
+ex: Spanish is a beautiful *language*. | Spanisch ist eine schöne *Sprache*. | El español es un *idioma* bonito. | İspanyolca güzel bir *dil*.
+de: pl Sprachen
+es: also lengua
+tr: also lisan
+
+[sentence]
+ex: Read the *sentence* again, please. | Lies den *Satz* bitte noch einmal. | Lee la *frase* otra vez, por favor. | Lütfen *cümleyi* tekrar oku.
+de: pl Sätze
+es: also oración
+
+[question]
+ex: That is a good *question*. | Das ist eine gute *Frage*. | Esa es una buena *pregunta*. | Bu iyi bir *soru*.
+de: pl Fragen
+
+[answer.noun]
+ex: The *answer* is wrong. | Die *Antwort* ist falsch. | La *respuesta* es incorrecta. | *Cevap* yanlış.
+de: pl Antworten
+tr: also yanıt
+
+[homework]
+ex: The *homework* is very easy. | Die *Hausaufgabe* ist sehr einfach. | Los *deberes* son muy fáciles. | *Ödev* çok kolay.
+en: pl -
+de: also Hausaufgaben; pl Hausaufgaben
+es: also tarea, tareas
+
+[exam]
+ex: The *exam* was very difficult. | Die *Prüfung* war sehr schwierig. | El *examen* fue muy difícil. | *Sınav* çok zordu.
+en: also test
+de: also Test, Klausur, Examen; pl Prüfungen
+es: also prueba
+tr: also imtihan
+
+[university]
+ex: My son goes to *university*. | Mein Sohn geht zur *Universität*. | Mi hijo va a la *universidad*. | Oğlum *üniversiteye* gidiyor.
+de: also Uni; pl Universitäten
+
+[learn]
+ex: We are *learning* Turkish. | Wir *lernen* Türkisch. | *Aprendemos* turco. | Türkçe *öğreniyoruz*.
+en: near study
+es: near estudiar
+tr: near ders çalışmak
+
+[study]
+ex: I *study* every evening. | Ich *lerne* jeden Abend. | *Estudio* todas las noches. | Her akşam *ders çalışıyorum*.
+en: near learn
+de: near studieren
+es: near aprender
+tr: near öğrenmek
+
+[read]
+ex: My father *reads* the newspaper. | Mein Vater *liest* die Zeitung. | Mi padre *lee* el periódico. | Babam gazete *okuyor*.
+
+[write]
+ex: I'm *writing* a message. | Ich *schreibe* eine Nachricht. | *Escribo* un mensaje. | Bir mesaj *yazıyorum*.
+
+[computer]
+ex: My *computer* is very slow. | Mein *Computer* ist sehr langsam. | Mi *ordenador* es muy lento. | *Bilgisayarım* çok yavaş.
+de: also Rechner; pl Computer
+es: also computadora, computador
+
+[office]
+ex: The *office* is open until five. | Das *Büro* ist bis fünf offen. | La *oficina* está abierta hasta las cinco. | *Ofis* saat beşe kadar açık.
+de: pl Büros
+tr: also büro
+
+[job.occupation]
+ex: What is your *profession*? | Was ist dein *Beruf*? | ¿Cuál es tu *profesión*? | *Mesleğin* ne?
+en: also occupation, job
+de: near Arbeit; pl Berufe
+es: near trabajo
+tr: near iş
+
+[know.fact]
+ex: He doesn't *know* the answer. | Er *weiß* die Antwort nicht. | No *sabe* la respuesta. | Cevabı *bilmiyor*.
+de: near kennen
+es: near conocer
+tr: near tanımak
+
+[explain]
+ex: The teacher *explains* the sentence. | Der Lehrer *erklärt* den Satz. | El profesor *explica* la frase. | Öğretmen cümleyi *açıklıyor*.
+tr: also anlatmak
+
+[repeat]
+ex: We *repeat* the word. | Wir *wiederholen* das Wort. | *Repetimos* la palabra. | Kelimeyi *tekrar ediyoruz*.
+tr: also tekrarlamak
+
+[think]
+ex: I often *think* about my family. | Ich *denke* oft an meine Familie. | *Pienso* a menudo en mi familia. | Sık sık ailemi *düşünüyorum*.
+en: near believe
+de: near glauben
+es: near creer
+tr: near sanmak
+
+[forget]
+ex: He often *forgets* my name. | Er *vergisst* oft meinen Namen. | *Olvida* mi nombre a menudo. | İsmimi sık sık *unutuyor*.
+es: also olvidarse
+
+[remember]
+ex: I *remember* the song. | Ich *erinnere mich* an das Lied. | *Recuerdo* la canción. | Şarkıyı *hatırlıyorum*.
+es: also acordarse
+tr: also anımsamak
+
+[easy]
+ex: This question is *easy*. | Diese Frage ist *einfach*. | Esta pregunta es *fácil*. | Bu soru *kolay*.
+en: also simple
+de: also leicht
+es: also sencillo
+tr: near basit
+
+[difficult]
+ex: German is not *difficult*. | Deutsch ist nicht *schwierig*. | El alemán no es *difícil*. | Almanca *zor* değil.
+en: also hard
+de: also schwer
+
+[right.correct]
+ex: Your answer is *right*. | Deine Antwort ist *richtig*. | Tu respuesta es *correcta*. | Cevabın *doğru*.
+en: also correct
+de: also korrekt
+
+[wrong]
+ex: The number is *wrong*. | Die Zahl ist *falsch*. | El número es *incorrecto*. | Sayı *yanlış*.
+en: also incorrect
+es: also equivocado; near falso
+
+[number]
+ex: Seven is a small *number*. | Sieben ist eine kleine *Zahl*. | El siete es un *número* pequeño. | Yedi küçük bir *sayı*.
+de: near Nummer; pl Zahlen
+tr: near numara
+
+[email]
+ex: I'm writing an *email*. | Ich schreibe eine *E-Mail*. | Escribo un *correo electrónico*. | Bir *e-posta* yazıyorum.
+de: also Mail; pl E-Mails
+es: also correo, email
+tr: also mail
+
+[break.rest]
+ex: The *break* is at ten o'clock. | Die *Pause* ist um zehn Uhr. | El *descanso* es a las diez. | *Mola* saat onda.
+de: pl Pausen
+es: also pausa; near recreo
+tr: also ara; near teneffüs
