@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { H1, H2, P } from '#app/components/typography';
 import PublicWrapper from '#app/components/public-wrapper';
 import { documentTitle, metaLanguage } from '#app/i18n/meta-title';
+import { COURSE_LICENCE, COURSE_LIMITS } from '#app/lib/shared-courses/contract';
 import { LEGAL_LAST_UPDATED, formatLegalDate } from './last-updated';
 import { LegalPageLinks } from './page-links';
 import { OPERATOR } from './operator';
@@ -12,8 +13,9 @@ import { OPERATOR } from './operator';
  * The privacy policy, and the one page where a vague sentence is a liability.
  *
  * THE DEVICE COMES FIRST. A reader without an account sends no text that they
- * type, so the page starts with what stays on the device, then says what every
- * visit sends, then what an account copies to the server. That copy is readable,
+ * type, except a wish for a course to OpenRouter and a report about a shared
+ * course to us. So the page starts with what stays on the device, then says what
+ * every visit sends, then what an account copies to the server. That copy is readable,
  * and section 7 says so, including the sentence about not writing into a note
  * what you would not want the operator to see.
  *
@@ -53,7 +55,20 @@ import { OPERATOR } from './operator';
  *     `app/routes.ts`, and `app/routes/api.v1.translate.ts`, which only the owner's
  *     key gets past. `tests/unit/no-reader-reaches-a-provider.test.ts` holds it. The
  *     label is `olderAnswer` in `app/components/notebook/note-screen.tsx`.
- *   - section 11: `app/lib/shell/head-script.ts`, `app/lib/auth/session-renewal.ts`,
+ *   - section 11, OpenRouter: what is sent, `app/lib/own-course/prompts.ts` and
+ *     `worker/openrouter.ts` beside it. The price list goes out as soon as
+ *     `usePrice` in `app/components/own-course/use-maker.ts` is on a page. The
+ *     sign-in: `connect.ts`. The key and the wish: `worker/maker.ts`,
+ *     `app/lib/store/maker-store.ts`, `letGo` in `app/lib/store/left-over.ts` and
+ *     `forgetMaker` in `client.ts`. Only the worker may reach OpenRouter, and it
+ *     cannot reach us: `app/lib/shell/policy.ts`. The company, the age and what it
+ *     passes on are from openrouter.ai/terms and /privacy, read on 2026-12-26.
+ *   - section 12, reading and reports: `app/lib/shared-courses/transport.ts`,
+ *     `app/routes/api.v2.courses.$id.report.ts` and
+ *     `app/models/course-reports.server.ts`. Sharing:
+ *     `drizzle/schema/shared-courses.ts`, `app/models/shared-courses.server.ts` and
+ *     `app/models/course-review.server.ts`.
+ *   - section 13: `app/lib/shell/head-script.ts`, `app/lib/auth/session-renewal.ts`,
  *     `app/components/ui/sidebar.tsx`, `app/utils/toast.server.ts` and
  *     `STORAGE_KEYS` in `app/lib/shell/contract.ts`.
  *
@@ -87,7 +102,12 @@ export const meta: MetaFunction = ({ matches }) => [
  */
 const ANALYTICS_ENABLED = true;
 
-export function PrivacyContent() {
+/**
+ * SHARING HAS ONE SWITCH, and it is the one of the server: `COURSE_LICENCE`. While
+ * it is null nobody can share, so the page says that and nothing else about it.
+ * Reading and reporting work without it, so their paragraphs always stand here.
+ */
+export function PrivacyContent({ isSharingOpen = COURSE_LICENCE !== null }: { isSharingOpen?: boolean }) {
   const { t, i18n } = useTranslation('legal');
 
   return (
@@ -112,6 +132,7 @@ export function PrivacyContent() {
           <li>{t('privacy.s1Item5')}</li>
           <li>{t('privacy.s1Item6')}</li>
           <li>{t('privacy.s1Item7')}</li>
+          <li>{t('privacy.s1Item8')}</li>
         </ul>
       </section>
 
@@ -136,6 +157,7 @@ export function PrivacyContent() {
         <P className="mt-4">{t('privacy.s4Body3')}</P>
         <P className="mt-4">{t('privacy.s4Body4')}</P>
         <P className="mt-4">{t('privacy.s4Body5')}</P>
+        <P className="mt-4">{t('privacy.s4Body6')}</P>
       </section>
 
       <section className="mb-8">
@@ -194,43 +216,89 @@ export function PrivacyContent() {
       <section className="mb-8">
         <H2 variant="sectionHeader">{t('privacy.s11Heading')}</H2>
         <P className="mt-4">{t('privacy.s11Body1')}</P>
+        <P className="mt-4">{t('privacy.s11Body2')}</P>
         <ul className="mt-4">
           <li>{t('privacy.s11Item1')}</li>
           <li>{t('privacy.s11Item2')}</li>
           <li>{t('privacy.s11Item3')}</li>
           <li>{t('privacy.s11Item4')}</li>
         </ul>
-        <P className="mt-4">{t('privacy.s11Body2')}</P>
+        <P className="mt-4">{t('privacy.s11Body3')}</P>
+        <P className="mt-4">{t('privacy.s11Body4')}</P>
+        <P className="mt-4">{t('privacy.s11Body5')}</P>
+        <P className="mt-4">{t('privacy.s11Body6')}</P>
+        <P className="mt-4">{t('privacy.s11Body7')}</P>
+        <P className="mt-4">{t('privacy.s11Body8')}</P>
+        <P className="mt-4">{t('privacy.s11Body9')}</P>
       </section>
 
       <section className="mb-8">
         <H2 variant="sectionHeader">{t('privacy.s12Heading')}</H2>
         <P className="mt-4">{t('privacy.s12Body1')}</P>
-        <ul className="mt-4">
-          <li>{t('privacy.s12Item1')}</li>
-          <li>{t('privacy.s12Item2')}</li>
-          <li>{t('privacy.s12Item3')}</li>
-          <li>{t('privacy.s12Item4')}</li>
-          <li>{t('privacy.s12Item5')}</li>
-          {ANALYTICS_ENABLED && <li>{t('privacy.s12Item6')}</li>}
-        </ul>
         <P className="mt-4">{t('privacy.s12Body2')}</P>
+        <P className="mt-4">{t('privacy.s12Body3', { limit: COURSE_LIMITS.reportsPerHour })}</P>
+        {isSharingOpen ? (
+          <>
+            <P className="mt-4">{t('privacy.s12Share1')}</P>
+            <ul className="mt-4">
+              <li>{t('privacy.s12ShareItem1')}</li>
+              <li>{t('privacy.s12ShareItem2')}</li>
+              <li>{t('privacy.s12ShareItem3')}</li>
+              <li>{t('privacy.s12ShareItem4')}</li>
+              <li>{t('privacy.s12ShareItem5')}</li>
+            </ul>
+            <P className="mt-4">{t('privacy.s12Share2')}</P>
+            <P className="mt-4">{t('privacy.s12Share3')}</P>
+            <P className="mt-4">{t('privacy.s12Share4')}</P>
+            <P className="mt-4">{t('privacy.s12Share5')}</P>
+          </>
+        ) : (
+          <P className="mt-4">{t('privacy.s12Closed')}</P>
+        )}
       </section>
 
       <section className="mb-8">
         <H2 variant="sectionHeader">{t('privacy.s13Heading')}</H2>
         <P className="mt-4">{t('privacy.s13Body1')}</P>
+        <ul className="mt-4">
+          <li>{t('privacy.s13Item1')}</li>
+          <li>{t('privacy.s13Item2')}</li>
+          <li>{t('privacy.s13Item3')}</li>
+          <li>{t('privacy.s13Item4')}</li>
+        </ul>
         <P className="mt-4">{t('privacy.s13Body2')}</P>
       </section>
 
       <section className="mb-8">
         <H2 variant="sectionHeader">{t('privacy.s14Heading')}</H2>
-        <P className="mt-4">{t('privacy.s14Body')}</P>
+        <P className="mt-4">{t('privacy.s14Body1')}</P>
+        <ul className="mt-4">
+          <li>{t('privacy.s14Item1')}</li>
+          <li>{t('privacy.s14Item2')}</li>
+          <li>{t('privacy.s14Item3')}</li>
+          <li>{t('privacy.s14Item4')}</li>
+          <li>{t('privacy.s14Item5')}</li>
+          <li>{t('privacy.s14Item6')}</li>
+          {isSharingOpen && <li>{t('privacy.s14ItemShared')}</li>}
+          {ANALYTICS_ENABLED && <li>{t('privacy.s14Item7')}</li>}
+        </ul>
+        <P className="mt-4">{t('privacy.s14Body2')}</P>
       </section>
 
       <section className="mb-8">
         <H2 variant="sectionHeader">{t('privacy.s15Heading')}</H2>
-        <P className="mt-4">{t('privacy.s15Body')}</P>
+        <P className="mt-4">{t('privacy.s15Body1')}</P>
+        <P className="mt-4">{t('privacy.s15Body2')}</P>
+      </section>
+
+      <section className="mb-8">
+        <H2 variant="sectionHeader">{t('privacy.s16Heading')}</H2>
+        <P className="mt-4">{t('privacy.s16Body')}</P>
+      </section>
+
+      <section className="mb-8">
+        <H2 variant="sectionHeader">{t('privacy.s17Heading')}</H2>
+        <P className="mt-4">{t('privacy.s17Body')}</P>
         <P className="mt-4">
           <a href={`mailto:${OPERATOR.privacyEmail}`}>{OPERATOR.privacyEmail}</a>
         </P>
