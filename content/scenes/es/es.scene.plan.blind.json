@@ -1,11 +1,9 @@
 {
  "items": {
   "es.scene.plan.1": {
-   "hash": "d55ce4975ad102c2",
+   "hash": "1c817fcf9ccbcc05",
    "solvers": {
-    "claude/sonnet-5-6": [
-     "encanta"
-    ]
+    "claude/sonnet-5-6": []
    }
   },
   "es.scene.plan.2": {

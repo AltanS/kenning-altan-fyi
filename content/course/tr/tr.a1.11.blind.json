@@ -152,9 +152,11 @@
    }
   },
   "tr.a1.11.22": {
-   "hash": "e4e2de82876bcd38",
+   "hash": "e11842bf14a43da8",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/sonnet-5-6": [
+     "Dün eve biz geç geldik."
+    ]
    }
   },
   "tr.a1.11.23": {

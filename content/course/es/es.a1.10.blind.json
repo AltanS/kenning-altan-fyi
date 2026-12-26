@@ -29,7 +29,7 @@
    }
   },
   "es.a1.10.05": {
-   "hash": "c51662fd63053828",
+   "hash": "557dd42d9aab1ed5",
    "solvers": {
     "claude/sonnet-5-6": []
    }

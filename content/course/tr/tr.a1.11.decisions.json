@@ -1,4 +1,5 @@
 [
   {"item":"tr.a1.11.01","answer":"okula gittim","reason":"The solver repeated okula, which stands before the gap. Its answer holds the right option, gittim."},
-  {"item":"tr.a1.11.02","answer":"çok çalıştık","reason":"The solver repeated çok, which stands before the gap. Its answer holds the right option, çalıştık."}
+  {"item":"tr.a1.11.02","answer":"çok çalıştık","reason":"The solver repeated çok, which stands before the gap. Its answer holds the right option, çalıştık."},
+  {"item":"tr.a1.11.22","answer":"Dün eve biz geç geldik.","reason":"Right words in an order that stresses we: it was us who came home late. The meaning asks for a plain sentence."}
 ]

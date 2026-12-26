@@ -81,21 +81,21 @@
    }
   },
   "tr.a1.07.11": {
-   "hash": "86328f244f749d10",
+   "hash": "c86d9bbe9c33c514",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/sonnet-5-6": []
    }
   },
   "tr.a1.07.12": {
-   "hash": "99e1c17c609bfcf1",
+   "hash": "64cf46862b1d09f1",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/sonnet-5-6": []
    }
   },
   "tr.a1.07.13": {
-   "hash": "5a89014be29d2e2e",
+   "hash": "b5d2ccc6c3caf8a3",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/sonnet-5-6": []
    }
   },
   "tr.a1.07.14": {
@@ -113,9 +113,9 @@
    }
   },
   "tr.a1.07.16": {
-   "hash": "dc52b2aa40562a00",
+   "hash": "ceb12ccad6148ec2",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/sonnet-5-6": []
    }
   },
   "tr.a1.07.17": {
@@ -126,15 +126,13 @@
    }
   },
   "tr.a1.07.28": {
-   "hash": "cf2e003a06a6afbb",
+   "hash": "6692e66604827063",
    "solvers": {
-    "claude/sonnet-5-6": [
-     "Gelir misin?"
-    ]
+    "claude/sonnet-5-6": []
    }
   },
   "tr.a1.07.29": {
-   "hash": "b0142da17bc004a2",
+   "hash": "8bdf580237ec0987",
    "solvers": {
     "claude/sonnet-5-6": []
    }
@@ -149,7 +147,7 @@
    }
   },
   "tr.a1.07.31": {
-   "hash": "0f87d9c5facd8b07",
+   "hash": "87cc510dcec61114",
    "solvers": {
     "claude/sonnet-5-6": []
    }

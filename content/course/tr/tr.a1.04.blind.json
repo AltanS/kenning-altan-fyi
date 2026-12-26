@@ -43,15 +43,15 @@
    }
   },
   "tr.a1.04.07": {
-   "hash": "b845279f3d4656f2",
+   "hash": "9990ae051b65f3f4",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/sonnet-5-6": []
    }
   },
   "tr.a1.04.08": {
-   "hash": "f790cc9b5048d21e",
+   "hash": "9da3a5e8e2260f71",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/sonnet-5-6": []
    }
   },
   "tr.a1.04.09": {
@@ -62,9 +62,9 @@
    }
   },
   "tr.a1.04.10": {
-   "hash": "d99977aadaadb019",
+   "hash": "84f73407927dfc46",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/sonnet-5-6": []
    }
   },
   "tr.a1.04.11": {
@@ -89,9 +89,9 @@
    }
   },
   "tr.a1.04.14": {
-   "hash": "5e63714a32648dcc",
+   "hash": "f6557b70ae23728c",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/sonnet-5-6": []
    }
   },
   "tr.a1.04.15": {
@@ -102,15 +102,17 @@
    }
   },
   "tr.a1.04.16": {
-   "hash": "e807f72d7d083eb8",
+   "hash": "78ee2bce8402a5a8",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/sonnet-5-6": []
    }
   },
   "tr.a1.04.17": {
-   "hash": "94bd22ebd4834a5d",
+   "hash": "c771a16a70632fd6",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/sonnet-5-6": [
+     "dolaptalar"
+    ]
    }
   },
   "tr.a1.04.18": {
@@ -186,11 +188,9 @@
    }
   },
   "tr.a1.04.34": {
-   "hash": "35f64abce0fa2e20",
+   "hash": "eca5a000a729389e",
    "solvers": {
-    "claude/sonnet-5-6": [
-     "Fatura masanın üstünde."
-    ]
+    "claude/sonnet-5-6": []
    }
   },
   "tr.a1.04.29": {

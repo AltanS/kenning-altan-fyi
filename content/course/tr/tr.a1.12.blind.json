@@ -1,9 +1,9 @@
 {
  "items": {
   "tr.a1.12.01": {
-   "hash": "aa119edcf33779cd",
+   "hash": "23c6326c810d3817",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/sonnet-5-6": []
    }
   },
   "tr.a1.12.02": {
@@ -158,9 +158,9 @@
    }
   },
   "tr.a1.12.23": {
-   "hash": "4bc352d94330c641",
+   "hash": "e697bbe691763b61",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/sonnet-5-6": []
    }
   },
   "tr.a1.12.24": {
