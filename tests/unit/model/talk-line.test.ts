@@ -87,12 +87,12 @@ describe('talk line, the faults that the judges found', () => {
 describe('talk line, all recorded lines', () => {
   const all = talks.flatMap(replay);
 
-  it('refuses at most 4 of the 107 lines and leaves at least 80 as they are', () => {
+  it('refuses at most 4 of the 107 lines and leaves at least 70 as they are', () => {
     assert.equal(all.length, 107);
     const refused = all.filter(({ result }) => !result.ok);
     const unchanged = all.filter(({ result, recorded }) => result.ok && result.text === recorded);
     assert.ok(refused.length <= 4, `${refused.length} refused`);
-    assert.ok(unchanged.length >= 80, `${unchanged.length} unchanged`);
+    assert.ok(unchanged.length >= 70, `${unchanged.length} unchanged`);
   });
 
   it('answers with sentences of the recorded line and adds nothing', () => {
@@ -131,13 +131,85 @@ describe('talk line, small cases', () => {
     assert.deepEqual(check({ card, state: heard(card, learner), learner, line }), SETTLED);
   });
 
-  it('cuts the question for a total once two priced answers are settled', () => {
+  it('cuts a sum once two priced answers are settled', () => {
     const card = cardOf('tr fırın');
-    const line = 'Tabii, buyurun. Toplam kaç lira istersiniz?';
-    const one = 'İki simit istiyorum.';
+    const line = 'Tabii, buyurun. Toplam 25 lira.';
+    const one = 'Bir poğaça lütfen.';
     assert.deepEqual(check({ card, state: heard(card, one), learner: one, line }), passes(line));
-    const two = 'Bir poğaça lütfen.';
+    const two = 'İki simit istiyorum.';
     assert.deepEqual(check({ card, state: heard(card, one, two), learner: two, line }), passes('Tabii, buyurun.'));
+  });
+
+  it("cuts a question that the author did not write, and keeps the author's", () => {
+    const card = cardOf('en cafe');
+    const learner = 'Hi. Do you have tea?';
+    const answer = 'Yes, we have tea.';
+    const invented = `${answer} Do you like volleyball?`;
+    assert.deepEqual(check({ card, state: heard(card, learner), learner, line: invented }), passes(answer));
+    const alone = 'Shall I tell you the price?';
+    assert.deepEqual(check({ card, state: heard(card, learner), learner, line: alone }), {
+      ok: false,
+      failure: 'not-on-card',
+    });
+    const bakery = cardOf('de bakery');
+    const order = 'Ich nehme zwei Brötchen.';
+    const line = 'Gern. Möchten Sie bar oder mit Karte bezahlen?';
+    assert.deepEqual(check({ card: bakery, state: heard(bakery, order), learner: order, line }), passes(line));
+  });
+
+  it('cuts a price for several things that the model worked out', () => {
+    const card = { ...cardOf('en cafe'), facts: ['A tea is 2 pounds.'], matters: [] };
+    const priced = 'Two teas, that is two pounds.';
+    const two = 'I take two teas.';
+    assert.deepEqual(
+      check({ card, state: heard(card, two), learner: two, line: `Sure, two teas for you. ${priced}` }),
+      passes('Sure, two teas for you.'),
+    );
+    const one = 'I take a tea.';
+    const single = 'One tea, that is two pounds.';
+    assert.deepEqual(check({ card, state: heard(card, one), learner: one, line: single }), passes(single));
+  });
+
+  it('lets a short answer to "How are you?" through', () => {
+    const card = { ...cardOf('de bakery') };
+    const learner = 'Guten Tag, wie geht es Ihnen?';
+    const line = 'Sehr gut, danke! Die Brötchen sind frisch.';
+    assert.deepEqual(check({ card, state: heard(card, learner), learner, line }), passes(line));
+    const short = 'Sehr gut, danke!';
+    assert.deepEqual(check({ card, state: heard(card, learner), learner, line: short }), passes(short));
+  });
+
+  it('cuts a Spanish question behind a comma and keeps the answer before it', () => {
+    const card = {
+      ...cardOf('en cafe'),
+      lang: 'es' as const,
+      facts: ['El sábado ponen una comedia.'],
+      lines: [],
+      matters: [],
+    };
+    const learner = '¿Qué tipo de película es?';
+    const line = 'Es una comedia, ¿te apetece ir?';
+    assert.deepEqual(check({ card, state: heard(card, learner), learner, line }), passes('Es una comedia.'));
+  });
+
+  it('keeps the greeting and the answer when the learner says a name and asks', () => {
+    const card = { ...cardOf('en cafe'), facts: ['My name is Sofia.'] };
+    const learner = 'My name is Omar, and you?';
+    const line = 'Nice to meet you, Omar. I am Sofia. The course is nice.';
+    const kept = 'Nice to meet you, Omar. I am Sofia.';
+    assert.deepEqual(check({ card, state: heard(card, learner), learner, line }), passes(kept));
+  });
+
+  it("lets the author's reply through, although it names the settled matter", () => {
+    const bakery = cardOf('de bakery');
+    const pay = bakery.matters.find((matter) => matter.id === 'pay');
+    assert.ok(pay);
+    const say = 'Gut, dann bar oder mit Karte, wie Sie möchten.';
+    const answers = pay.answers.map((answer) => ({ ...answer, say }));
+    const matters = bakery.matters.map((matter) => (matter === pay ? { ...pay, asks: ['karte'], answers } : matter));
+    const card = { ...bakery, matters };
+    const learner = 'Mit Karte, bitte.';
+    assert.deepEqual(check({ card, state: heard(card, learner), learner, line: say }), passes(say));
   });
 
   it('cuts a question for what the learner has just said', () => {

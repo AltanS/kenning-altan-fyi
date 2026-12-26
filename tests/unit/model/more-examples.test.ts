@@ -102,6 +102,7 @@ describe('more examples, sentences', () => {
       request.system,
       'Write two short German sentences that use the given phrase, for a learner at level A2.\n' +
         'Write what people really say in daily life. Every sentence must be complete, correct and make sense. Do not add words like "now" or "today" only to make a sentence longer.\n' +
+        '"Mein", "dein" and "unser" must fit the person: "ich ... mein", "wir ... unser". Food "schmeckt", it does not "gefällt".\n' +
         'One sentence per line. No numbers, no translation, no other text.',
     );
     assert.deepEqual(request.messages, [

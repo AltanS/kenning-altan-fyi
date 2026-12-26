@@ -78,6 +78,9 @@ const AFTER_CLAUSE = /^(için|sonra|önce|beri)$/u;
 const QUESTION_PARTICLE = /^(m[ıiuü](y[ıiuü][mz]|s[ıiuü]n([ıiuü]z)?|yd[ıiuü]\p{L}*)?)$/u;
 const EXISTENCE = /^(var|yok)$/u;
 const DATIVE_PRONOUN = /^(bana|sana|ona|bize|size|onlara)$/u;
+/** With their endings, and "bence" for "I think". */
+const TURKISH_PRONOUN =
+  /^(ben|sen|biz|siz|onlar|o|on|ban|san)(a|u|i|ı|im|in|un|un|da|dan|ce|ca|de|den|e|la|ları|ların|lara)?$/u;
 const SUBJECT_PRONOUN = /^(i|he|she|we|they|ich|du|er|wir)$/u;
 const LOCATIVE = /\p{L}{2,}[dt][ae]$/u;
 /** Words that end like a locative and are none: "oda" is a room. */
@@ -107,6 +110,39 @@ function hasLostNegation({ sentence, translation, parts }: Match): boolean {
   const isInBoth = [sentence, translation].every((side) => isNegative(side, [...side.words.keys()]));
   if (!isInBoth) return false;
   return parts.some((part) => isNegative(sentence, part.sentence) !== isNegative(translation, part.translation));
+}
+
+/**
+ * Small words that carry a part of the meaning and get lost between two lines: "at home = Zu Hause ist" and "Which
+ * country = Aus welchem Land". Turkish has endings for them.
+ */
+const LINKS = [
+  {
+    de: /^(bin|bist|ist|sind|seid|war|waren)$/u,
+    en: /^(am|is|are|was|were|i'm|you're|he's|she's|it's|we're|they're)$/u,
+    es: /^(soy|eres|es|somos|son|estoy|estás|está|estamos|están|era|estaba|hay)$/u,
+  },
+  { de: /^(aus|von|vom)$/u, en: /^from$/u },
+  { de: /^ohne$/u, en: /^without$/u, es: /^sin$/u },
+] satisfies Partial<Record<Lang, RegExp>>[];
+
+function countIn(side: Side, pattern: RegExp): number {
+  return side.words.filter((word) => pattern.test(word)).length;
+}
+
+/** Each sentence has the word once, and no line holds both. With two of them nobody can say which belongs to which. */
+function hasTornLink({ sentence, translation, parts }: Match): boolean {
+  return LINKS.some((link: Partial<Record<Lang, RegExp>>) => {
+    const here = link[sentence.lang];
+    const there = link[translation.lang];
+    if (here === undefined || there === undefined) return false;
+    if (countIn(sentence, here) !== 1 || countIn(translation, there) !== 1) return false;
+    return parts.some(
+      (part) =>
+        part.sentence.some((place) => here.test(sentence.words[place])) !==
+        part.translation.some((place) => there.test(translation.words[place])),
+    );
+  });
 }
 
 function hasUnusedContent(side: Side, used: number[]): boolean {
@@ -162,6 +198,18 @@ function hasStrayAuxiliary({ turkish, otherLang, parts }: TurkishMatch): boolean
   return parts.some(
     (part) =>
       part.other.some((word) => AUXILIARY[otherLang].test(word)) && !part.places.some((place) => ends.has(place)),
+  );
+}
+
+/** "He often = sık sık": the "he" stands in the ending of the verb, or it is a word of its own. */
+function hasStraySubject({ turkish, parts }: TurkishMatch): boolean {
+  const ends = clauseEnds(turkish.text);
+  return parts.some(
+    (part) =>
+      part.other.length > 1 &&
+      part.other.some((word) => SUBJECT_PRONOUN.test(word)) &&
+      !part.turkish.some((word) => TURKISH_PRONOUN.test(word)) &&
+      !part.places.some((place) => ends.has(place)),
   );
 }
 
@@ -221,7 +269,7 @@ function turkishMatchOf({ sentence, translation, parts }: Match): TurkishMatch |
 }
 
 function hasTurkishFault(match: TurkishMatch): boolean {
-  if (hasStrayAuxiliary(match) || hasDativeAsSubject(match)) return true;
+  if (hasStrayAuxiliary(match) || hasStraySubject(match) || hasDativeAsSubject(match)) return true;
   if (!match.turkish.words.some((word) => EXISTENCE.test(word))) return false;
   return hasLocativeAsSubject(match) || hasGenitiveAsSubject(match);
 }
@@ -256,7 +304,7 @@ export function hasMisleadingPart(opts: {
   const parts = partsOf(opts.lines, sentence, translation);
   if (parts === null) return true;
   const match = { sentence, translation, parts };
-  if (hasLostNegation(match) || hasLeftover(match)) return true;
+  if (hasLostNegation(match) || hasTornLink(match) || hasLeftover(match)) return true;
   const turkish = turkishMatchOf(match);
   return turkish !== null && hasTurkishFault(turkish);
 }

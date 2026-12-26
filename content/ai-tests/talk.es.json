@@ -2,7 +2,7 @@
   "feature": "talk",
   "target": "es",
   "seen": false,
-  "source": "Written by hand for this run. No prompt, guard or limit was tuned on these talks.",
+  "source": "Cards and learner lines written by hand. The lines are new: every line that a prompt or a guard was changed after was replaced.",
   "items": [
     {
       "id": "es-cafe",
@@ -23,7 +23,6 @@
           "lines": [
             "Muy bien. ¿Quiere también un trozo de tarta de queso?",
             "¿Prefiere sentarse dentro o fuera?",
-            "Ahora mismo se lo traigo.",
             "¿Desea algo más?"
           ],
           "total": "Son 5 euros 10 en total.",
@@ -39,17 +38,19 @@
                   "id": "coffee",
                   "phrases": ["un café"],
                   "note": "La otra persona toma un café.",
-                  "price": "Un café cuesta 1 euro 60."
+                  "price": "Un café cuesta 1 euro 60.",
+                  "say": "Muy bien, un café. Ahora mismo se lo traigo."
                 },
                 {
                   "id": "tea",
                   "phrases": ["un té"],
                   "note": "La otra persona toma un té.",
-                  "price": "Un té cuesta 1 euro 80."
+                  "price": "Un té cuesta 1 euro 80.",
+                  "say": "Muy bien, un té. Ahora mismo se lo traigo."
                 },
                 {
                   "id": "cake",
-                  "phrases": ["quiero * tarta", "un trozo de tarta", "tomo la tarta"],
+                  "phrases": ["quiero * tarta", "un trozo de tarta", "tomo la tarta", "un trozo por favor"],
                   "note": "La otra persona toma un trozo de tarta de queso.",
                   "price": "Un trozo de tarta de queso cuesta 3 euros 50.",
                   "say": "Muy bien, un trozo de tarta de queso."
@@ -77,7 +78,14 @@
             {
               "id": "more",
               "asks": ["algo más"],
-              "answers": [],
+              "answers": [
+                {
+                  "id": "none",
+                  "phrases": ["eso es todo", "nada más"],
+                  "note": "La otra persona no quiere nada más.",
+                  "say": "Muy bien, entonces eso es todo."
+                }
+              ],
               "after": ["order"]
             }
           ],
@@ -88,18 +96,28 @@
       },
       "talks": [
         [
-          "Hola, buenos días. ¿Qué tienen para comer?",
-          "¿Tiene nueces la tarta? No puedo comer nueces.",
-          "Entonces solo un café, por favor.",
-          "Dentro, tengo frío.",
-          "¿Cuánto es?"
+          "Buenas tardes, somos tres personas.",
+          "Yo tomo un té y mi mujer toma un café.",
+          "¿Qué tarta tienen?",
+          "No, hoy no quiero tarta.",
+          "Aquí dentro se está bien.",
+          "¿Hasta cuándo abren hoy?"
         ],
         [
-          "Buenas tardes, espero a una amiga.",
-          "Para mí ya un té, por favor.",
-          "¡Qué bonito es este café!",
-          "¿Cuál es la contraseña del wifi?",
-          "No, gracias, nada más."
+          "¡Hola! Hoy he tenido un examen difícil.",
+          "Un café grande, por favor.",
+          "¿Es muy dulce la tarta?",
+          "Entonces un trozo, por favor.",
+          "Quiero sentarme al sol.",
+          "¿Cuánto es todo junto?"
+        ],
+        [
+          "Buenas tardes. ¿Puedo trabajar aquí?",
+          "¿Funciona bien el wifi?",
+          "Entonces bebo un té.",
+          "¿Dónde está el baño, por favor?",
+          "Mi compañero viene ahora también.",
+          "Gracias, eso era todo."
         ]
       ]
     },
@@ -118,12 +136,7 @@
             "La parada está delante de la farmacia.",
             "Al lado de la estación hay un supermercado."
           ],
-          "lines": [
-            "¿Quiere ir a pie o en autobús?",
-            "No está lejos.",
-            "¿Es la primera vez que viene aquí?",
-            "Entonces, ¡buen viaje!"
-          ],
+          "lines": ["¿Quiere ir a pie o en autobús?", "No está lejos.", "¿Es la primera vez que viene aquí?"],
           "unknown": "Eso no lo sé.",
           "matters": [
             {
@@ -132,13 +145,28 @@
               "answers": [
                 {
                   "id": "walk",
-                  "phrases": ["voy a pie", "prefiero ir a pie", "prefiero caminar"],
+                  "phrases": [
+                    "voy a pie",
+                    "prefiero ir a pie",
+                    "prefiero caminar",
+                    "a pie",
+                    "voy caminando",
+                    "ir andando",
+                    "entonces camino"
+                  ],
                   "note": "La otra persona va a pie.",
                   "say": "Bien. Vaya todo recto y en el semáforo a la izquierda."
                 },
                 {
                   "id": "bus",
-                  "phrases": ["voy en autobús", "prefiero * autobús", "tomo el autobús"],
+                  "phrases": [
+                    "voy en autobús",
+                    "prefiero * autobús",
+                    "tomo el autobús",
+                    "en autobús",
+                    "el autobús está bien",
+                    "el autobús es mejor"
+                  ],
                   "note": "La otra persona va en autobús.",
                   "say": "Bien. La parada está delante de la farmacia."
                 }
@@ -168,18 +196,28 @@
       },
       "talks": [
         [
-          "Hola, perdone, estoy perdido.",
-          "Quiero ir a la estación, mi madre llega hoy.",
-          "El autobús es mejor, me duelen los pies.",
-          "¿Cuánto cuesta el billete?",
-          "¿Puedo comprar agua cerca de la estación?"
+          "Hola, creo que estoy mal aquí.",
+          "Quiero ir a la estación.",
+          "¿Se puede ir a pie?",
+          "Bien, voy a pie.",
+          "¿Y en el semáforo a la izquierda?",
+          "Muchas gracias, ¡buen día!"
         ],
         [
-          "Perdone, mi tren sale en veinte minutos. ¿Dónde está la estación?",
-          "¿Hay un autobús?",
-          "No, mejor camino.",
-          "¿En el semáforo a la derecha, sí?",
-          "¡Muchas gracias, es usted muy simpática!"
+          "Perdone, ¿tiene un momento?",
+          "¿Hay un autobús a la estación?",
+          "Tomo el autobús, me duelen los pies.",
+          "¿Dónde está la parada?",
+          "¿Cuánto cuesta el billete?",
+          "No vivo aquí desde hace mucho."
+        ],
+        [
+          "Hola, mi tren sale en veinte minutos.",
+          "¿Llego a tiempo a pie?",
+          "Estoy un poco nervioso.",
+          "¿Qué camino es el correcto?",
+          "¿Tengo que pasar el puente?",
+          "Vale, ¡entonces rápido!"
         ]
       ]
     },
@@ -212,7 +250,15 @@
               "answers": [
                 {
                   "id": "sat",
-                  "phrases": ["el sábado puedo", "el sábado está bien", "el sábado tengo tiempo", "sí * el sábado"],
+                  "phrases": [
+                    "el sábado puedo",
+                    "el sábado está bien",
+                    "el sábado tengo tiempo",
+                    "sí * el sábado",
+                    "entonces el sábado",
+                    "el sábado sí",
+                    "el sábado me va bien"
+                  ],
                   "note": "Vais al cine el sábado.",
                   "say": "¡Genial, entonces el sábado a las ocho!"
                 }
@@ -263,18 +309,28 @@
       },
       "talks": [
         [
-          "¡Hola, Pablo! ¿Cómo estás?",
-          "¡Me encanta el cine! ¿Qué tipo de película es?",
-          "El sábado puedo, pero después de las siete.",
-          "¿Dónde está el cine?",
-          "No tengo mucho dinero este mes."
+          "Hola, Pablo, ¿cómo estás?",
+          "El fin de semana estoy en casa.",
+          "Sí, el sábado puedo.",
+          "¿Qué película ponen?",
+          "¿Nos vemos en el cine?",
+          "Yo llevo chocolate."
         ],
         [
-          "Sí, hace mucho que no voy al cine.",
-          "¿Podemos ir el domingo?",
-          "Bueno, entonces el sábado, no hay problema.",
-          "¿Compras tú las entradas?",
-          "¡Qué bien! La pizza me gusta mucho."
+          "¡Hola! Buena idea, hace mucho que no voy al cine.",
+          "¿A qué hora?",
+          "Es un poco tarde para mí.",
+          "Vale, voy de todos modos.",
+          "¿Me compras una entrada?",
+          "¡Gracias, eres un buen amigo!"
+        ],
+        [
+          "¡Hola! El sábado tengo visita.",
+          "Mi madre viene de Italia.",
+          "¿Puede venir con nosotros?",
+          "No entiende mucho español.",
+          "¿Cómo se llama la película?",
+          "Bien, vamos los dos."
         ]
       ]
     },
@@ -297,8 +353,7 @@
           "lines": [
             "¿Quiere una habitación individual o doble?",
             "¿Quiere también el desayuno?",
-            "¿Cómo se llama, por favor?",
-            "Aquí tiene su llave."
+            "¿Cómo se llama, por favor?"
           ],
           "total": "Son 69 euros en total.",
           "totalOf": ["single", "breakfast"],
@@ -310,14 +365,14 @@
               "answers": [
                 {
                   "id": "single",
-                  "phrases": ["una * individual", "una individual"],
+                  "phrases": ["una * individual", "una individual", "la * individual", "la individual"],
                   "note": "La otra persona toma una habitación individual.",
                   "price": "Una habitación individual cuesta 60 euros por noche.",
                   "say": "Claro, tenemos una habitación individual libre."
                 },
                 {
                   "id": "double",
-                  "phrases": ["una * doble", "una doble"],
+                  "phrases": ["una * doble", "una doble", "la * doble", "la doble"],
                   "note": "La otra persona toma una habitación doble.",
                   "price": "Una habitación doble cuesta 85 euros por noche.",
                   "say": "Claro, tenemos una habitación doble libre."
@@ -331,7 +386,7 @@
               "answers": [
                 {
                   "id": "breakfast",
-                  "phrases": ["con desayuno", "quiero * desayuno"],
+                  "phrases": ["con desayuno", "quiero * desayuno", "el desayuno también"],
                   "note": "La otra persona quiere el desayuno.",
                   "price": "El desayuno cuesta 9 euros.",
                   "say": "Muy bien, con desayuno."
@@ -350,7 +405,7 @@
               "answers": [
                 {
                   "id": "given",
-                  "phrases": ["me llamo *", "mi nombre es *"],
+                  "phrases": ["me llamo *", "mi nombre es *", "mi apellido es *", "el nombre es *"],
                   "note": "Ya sabes el nombre de la otra persona.",
                   "say": "Gracias. Aquí tiene su llave."
                 }
@@ -364,18 +419,28 @@
       },
       "talks": [
         [
-          "Buenas noches, somos dos personas y necesitamos una habitación.",
-          "¿Cuánto cuesta la doble?",
-          "Vale, la tomamos. El viaje fue muy largo.",
-          "¿A qué hora podemos desayunar?",
-          "Sí, con desayuno, por favor."
+          "Buenas noches. ¿Queda alguna habitación libre?",
+          "Para dos personas, por favor.",
+          "¿Cuánto cuesta?",
+          "De acuerdo.",
+          "También queremos desayunar.",
+          "Silva es el nombre."
         ],
         [
-          "Hola, no tengo reserva. ¿Es un problema?",
-          "Es solo para mí, una individual por favor.",
-          "No, por la mañana no como nada.",
-          "Mi nombre es Ana Costa.",
-          "¿Dónde puedo dejar mi coche?"
+          "Hola, estoy muy cansada.",
+          "Una habitación individual para una noche.",
+          "¿Es tranquila la habitación?",
+          "¿Cuánto cuesta el desayuno?",
+          "Es demasiado para mí, gracias.",
+          "Me llamo Anna Novak."
+        ],
+        [
+          "Buenas noches, mi vuelo llegó tarde.",
+          "¿Tienen una habitación doble?",
+          "Mi hijo también está conmigo.",
+          "¿Desde qué hora hay desayuno?",
+          "Bien, con desayuno.",
+          "¿Dónde puedo aparcar?"
         ]
       ]
     },
@@ -443,7 +508,7 @@
               "answers": [
                 {
                   "id": "yes",
-                  "phrases": ["buena idea", "sí * me gusta", "vale * vamos"],
+                  "phrases": ["buena idea", "sí * me gusta", "vale * vamos", "tiempo después del curso"],
                   "note": "Tomáis algo juntos después del curso.",
                   "say": "¡Genial! Vamos juntos después del curso."
                 }
@@ -457,18 +522,28 @@
       },
       "talks": [
         [
-          "¡Gracias! Estoy un poco nervioso.",
-          "Me llamo Yusuf y vengo de Turquía.",
-          "¿Es simpática la profesora?",
-          "Soy cocinero. ¿Y tú qué haces?",
-          "¡Yo también tengo un perro!"
+          "¡Hola! Sí, gracias, qué amable.",
+          "Me llamo Mei, ¿y tú?",
+          "Soy de China.",
+          "¿Cuánto tiempo llevas aquí?",
+          "Trabajo en una panadería.",
+          "¿Tienes una mascota?"
         ],
         [
-          "Hola, ¿es aquí el curso de español?",
-          "¿Vives en Sevilla desde mucho tiempo?",
-          "Estoy aquí solo dos semanas y no conozco a nadie.",
-          "Sí, vale, después del curso tengo tiempo.",
-          "¿Qué haces los fines de semana?"
+          "Hola, hoy estoy muy nerviosa.",
+          "¿Cómo se llama nuestra profesora?",
+          "¿Cuándo es la próxima clase?",
+          "¿En qué trabajas?",
+          "Todavía busco piso.",
+          "¡Sí, tomamos algo!"
+        ],
+        [
+          "¡Hola! ¿Tienes un bolígrafo para mí?",
+          "Hoy lo he olvidado todo.",
+          "¿Haces deporte?",
+          "Me gusta nadar.",
+          "¿Echas de menos Portugal?",
+          "Después del curso no tengo tiempo."
         ]
       ]
     },
@@ -484,16 +559,12 @@
             "Un kilo de tomates cuesta 2 euros.",
             "Un kilo de manzanas cuesta 1 euro 80.",
             "Un trozo de queso de cabra cuesta 4 euros.",
+            "Los tomates están muy buenos hoy.",
             "Las manzanas son de un pueblo de aquí cerca.",
-            "Solo se puede pagar en efectivo.",
+            "En mi puesto solo se puede pagar en efectivo.",
             "El mercado es solo los viernes, hasta las dos."
           ],
-          "lines": [
-            "Los tomates están muy buenos hoy.",
-            "¿Quiere probar el queso?",
-            "¿Le pongo algo más?",
-            "¿Necesita una bolsa?"
-          ],
+          "lines": ["¿Quiere probar el queso?", "¿Le pongo algo más?", "¿Necesita una bolsa?"],
           "total": "Son 3 euros 80 en total.",
           "totalOf": ["tomatoes", "apples"],
           "unknown": "Eso no lo sé.",
@@ -505,21 +576,24 @@
               "answers": [
                 {
                   "id": "tomatoes",
-                  "phrases": ["un kilo de tomates"],
-                  "note": "La otra persona compra un kilo de tomates.",
-                  "price": "Un kilo de tomates cuesta 2 euros."
+                  "phrases": ["un kilo de tomates", "kilos de tomates", "kilo de tomates"],
+                  "note": "La otra persona se lleva tomates.",
+                  "price": "Un kilo de tomates cuesta 2 euros.",
+                  "say": "Muy bien, le pongo los tomates."
                 },
                 {
                   "id": "apples",
-                  "phrases": ["un kilo de manzanas"],
-                  "note": "La otra persona compra un kilo de manzanas.",
-                  "price": "Un kilo de manzanas cuesta 1 euro 80."
+                  "phrases": ["un kilo de manzanas", "kilos de manzanas", "kilo de manzanas"],
+                  "note": "La otra persona se lleva manzanas.",
+                  "price": "Un kilo de manzanas cuesta 1 euro 80.",
+                  "say": "Muy bien, le pongo las manzanas."
                 },
                 {
                   "id": "cheese",
                   "phrases": ["me llevo el queso", "un trozo de queso"],
                   "note": "La otra persona compra un trozo de queso.",
-                  "price": "Un trozo de queso de cabra cuesta 4 euros."
+                  "price": "Un trozo de queso de cabra cuesta 4 euros.",
+                  "say": "Muy bien, un trozo de queso de cabra."
                 }
               ]
             },
@@ -529,7 +603,7 @@
               "answers": [
                 {
                   "id": "yes",
-                  "phrases": ["puedo probarlo", "quiero probar *", "puedo probar *"],
+                  "phrases": ["puedo probarlo", "quiero probar *", "puedo probar *", "puedo probar", "lo puedo probar"],
                   "note": "La otra persona prueba el queso.",
                   "say": "Claro, aquí tiene un trozo para probar."
                 }
@@ -557,7 +631,14 @@
             {
               "id": "more",
               "asks": ["algo más"],
-              "answers": [],
+              "answers": [
+                {
+                  "id": "none",
+                  "phrases": ["eso es todo", "nada más"],
+                  "note": "La otra persona no quiere nada más.",
+                  "say": "Muy bien, entonces ya está todo."
+                }
+              ],
               "after": ["order"]
             }
           ],
@@ -568,18 +649,28 @@
       },
       "talks": [
         [
-          "¡Hola! ¿Tiene fresas?",
-          "¡Qué pena! ¿Cuánto cuestan las manzanas?",
-          "Un kilo, por favor. Hago una tarta para mi hijo.",
-          "No, nada más.",
-          "Sí, una bolsa, por favor."
+          "¡Buenos días! Quiero comprar tomates.",
+          "Un kilo, por favor.",
+          "¿De dónde son las manzanas?",
+          "También tomo dos kilos de manzanas.",
+          "Una bolsa, por favor.",
+          "¿Cuánto es todo?"
         ],
         [
-          "Buenos días, ¿los tomates son de aquí?",
-          "Me llevo dos kilos de tomates.",
-          "El queso tiene buena pinta, ¿puedo probar?",
-          "¡Mmm, sabe como el de mi abuela!",
-          "¿Puedo pagar con el móvil?"
+          "¡Hola! ¿Qué queso es ese?",
+          "¿Puedo probar un poco?",
+          "Es demasiado fuerte para mí.",
+          "Entonces mejor tomates, un kilo.",
+          "No, nada más.",
+          "¡Hasta la semana que viene!"
+        ],
+        [
+          "¡Buenos días, hoy hace frío!",
+          "¿Tiene patatas también?",
+          "Hoy hago sopa.",
+          "¿Cuánto cuestan las manzanas?",
+          "Es barato, un kilo por favor.",
+          "¿Puedo pagar con un billete de cincuenta?"
         ]
       ]
     }

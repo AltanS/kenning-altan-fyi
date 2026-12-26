@@ -1,116 +1,116 @@
 {
- "feature": "translate",
- "target": "de",
- "seen": true,
- "source": "The tr>de sentences of the blind translation test of 2026-12-26, known and used to compare engines.",
- "items": [
-  {
-   "id": "mt-026",
-   "text": "Sabah alarmı duymamışım, işe geç kaldım."
-  },
-  {
-   "id": "mt-027",
-   "text": "Markete uğrayacağım, bir şey lazım mı?"
-  },
-  {
-   "id": "mt-028",
-   "text": "Kedimiz iki gündür hiçbir şey yemiyor, veterinere götüreceğiz."
-  },
-  {
-   "id": "mt-029",
-   "text": "Kiracı olduğumuz için duvarı boyamadan önce ev sahibine sormamız lazım."
-  },
-  {
-   "id": "mt-030",
-   "text": "Otobüsü kaçırırsam seni ararım."
-  },
-  {
-   "id": "mt-031",
-   "text": "Annemler hafta sonu bize gelecekmiş."
-  },
-  {
-   "id": "mt-032",
-   "text": "Bu akşam dışarıda yemek yerine evde bir şeyler pişirelim."
-  },
-  {
-   "id": "mt-033",
-   "text": "Dişim ağrıdığı için gece boyunca uyuyamadım."
-  },
-  {
-   "id": "mt-034",
-   "text": "Faturayı geçen hafta ödedim ama hâlâ hatırlatma mesajı geliyor."
-  },
-  {
-   "id": "mt-035",
-   "text": "Kızım yüzmeyi yeni öğreniyor, o yüzden derin yere girmiyor."
-  },
-  {
-   "id": "mt-036",
-   "text": "Toplantı bir saat ileri alındı, haberin var mı?"
-  },
-  {
-   "id": "mt-037",
-   "text": "Yağmur yağmasaydı pikniğe gidecektik."
-  },
-  {
-   "id": "mt-038",
-   "text": "Komşumuz gece geç saatlere kadar müzik dinliyor."
-  },
-  {
-   "id": "mt-039",
-   "text": "Bana yol tarif edebilir misiniz? Müzeyi arıyorum."
-  },
-  {
-   "id": "mt-040",
-   "text": "Cüzdanımı bulan biri karakola teslim etmiş."
-  },
-  {
-   "id": "mt-050",
-   "text": "Bir bakar mısınız, hesabı alabilir miyiz?"
-  },
-  {
-   "id": "mt-051",
-   "text": "Gelirken ekmek alır mısın?"
-  },
-  {
-   "id": "mt-052",
-   "text": "Lütfen formu doldurup imzalayınız."
-  },
-  {
-   "id": "mt-053",
-   "text": "Arkadaşlar, yarın sakın geç kalmayın!"
-  },
-  {
-   "id": "mt-054",
-   "text": "Sizi burada görmek ne güzel, nasılsınız hocam?"
-  },
-  {
-   "id": "mt-055",
-   "text": "Hadi, acele et, seni bekliyoruz."
-  },
-  {
-   "id": "mt-062",
-   "text": "Kolay gelsin, akşama kadar buradasınız galiba."
-  },
-  {
-   "id": "mt-063",
-   "text": "Eline sağlık, yemek harika olmuş."
-  },
-  {
-   "id": "mt-064",
-   "text": "Geçmiş olsun, bir an önce iyileşirsin inşallah."
-  },
-  {
-   "id": "mt-065",
-   "text": "Bu haberi duyunca etekleri zil çaldı."
-  },
-  {
-   "id": "mt-069",
-   "text": "Dün arabamız yolda bozuldu. Telefonumun şarjı da bitmişti, kimseyi arayamadım. Neyse ki bir kamyon şoförü durup bize yardım etti. Eve gece yarısından sonra vardık."
-  },
-  {
-   "id": "mt-070",
-   "text": "Canım teyzeciğim, gönderdiğin paket bugün geldi. Ördüğün atkı çok güzel olmuş, hemen taktım. Bayramda sizi ziyaret etmek istiyoruz. Sana uygun olur mu?"
-  }
- ]
+  "feature": "translate",
+  "target": "de",
+  "seen": true,
+  "source": "The tr>de sentences of the blind translation test of 2026-12-26, known and used to compare engines.",
+  "items": [
+    {
+      "id": "mt-026",
+      "text": "Sabah alarmı duymamışım, işe geç kaldım."
+    },
+    {
+      "id": "mt-027",
+      "text": "Markete uğrayacağım, bir şey lazım mı?"
+    },
+    {
+      "id": "mt-028",
+      "text": "Kedimiz iki gündür hiçbir şey yemiyor, veterinere götüreceğiz."
+    },
+    {
+      "id": "mt-029",
+      "text": "Kiracı olduğumuz için duvarı boyamadan önce ev sahibine sormamız lazım."
+    },
+    {
+      "id": "mt-030",
+      "text": "Otobüsü kaçırırsam seni ararım."
+    },
+    {
+      "id": "mt-031",
+      "text": "Annemler hafta sonu bize gelecekmiş."
+    },
+    {
+      "id": "mt-032",
+      "text": "Bu akşam dışarıda yemek yerine evde bir şeyler pişirelim."
+    },
+    {
+      "id": "mt-033",
+      "text": "Dişim ağrıdığı için gece boyunca uyuyamadım."
+    },
+    {
+      "id": "mt-034",
+      "text": "Faturayı geçen hafta ödedim ama hâlâ hatırlatma mesajı geliyor."
+    },
+    {
+      "id": "mt-035",
+      "text": "Kızım yüzmeyi yeni öğreniyor, o yüzden derin yere girmiyor."
+    },
+    {
+      "id": "mt-036",
+      "text": "Toplantı bir saat ileri alındı, haberin var mı?"
+    },
+    {
+      "id": "mt-037",
+      "text": "Yağmur yağmasaydı pikniğe gidecektik."
+    },
+    {
+      "id": "mt-038",
+      "text": "Komşumuz gece geç saatlere kadar müzik dinliyor."
+    },
+    {
+      "id": "mt-039",
+      "text": "Bana yol tarif edebilir misiniz? Müzeyi arıyorum."
+    },
+    {
+      "id": "mt-040",
+      "text": "Cüzdanımı bulan biri karakola teslim etmiş."
+    },
+    {
+      "id": "mt-050",
+      "text": "Bir bakar mısınız, hesabı alabilir miyiz?"
+    },
+    {
+      "id": "mt-051",
+      "text": "Gelirken ekmek alır mısın?"
+    },
+    {
+      "id": "mt-052",
+      "text": "Lütfen formu doldurup imzalayınız."
+    },
+    {
+      "id": "mt-053",
+      "text": "Arkadaşlar, yarın sakın geç kalmayın!"
+    },
+    {
+      "id": "mt-054",
+      "text": "Sizi burada görmek ne güzel, nasılsınız hocam?"
+    },
+    {
+      "id": "mt-055",
+      "text": "Hadi, acele et, seni bekliyoruz."
+    },
+    {
+      "id": "mt-062",
+      "text": "Kolay gelsin, akşama kadar buradasınız galiba."
+    },
+    {
+      "id": "mt-063",
+      "text": "Eline sağlık, yemek harika olmuş."
+    },
+    {
+      "id": "mt-064",
+      "text": "Geçmiş olsun, bir an önce iyileşirsin inşallah."
+    },
+    {
+      "id": "mt-065",
+      "text": "Bu haberi duyunca etekleri zil çaldı."
+    },
+    {
+      "id": "mt-069",
+      "text": "Dün arabamız yolda bozuldu. Telefonumun şarjı da bitmişti, kimseyi arayamadım. Neyse ki bir kamyon şoförü durup bize yardım etti. Eve gece yarısından sonra vardık."
+    },
+    {
+      "id": "mt-070",
+      "text": "Canım teyzeciğim, gönderdiğin paket bugün geldi. Ördüğün atkı çok güzel olmuş, hemen taktım. Bayramda sizi ziyaret etmek istiyoruz. Sana uygun olur mu?"
+    }
+  ]
 }

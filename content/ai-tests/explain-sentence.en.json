@@ -1,548 +1,656 @@
 {
- "feature": "explain-sentence",
- "target": "en",
- "seen": false,
- "source": "Sentences chosen by hand from the example lines (ex:) of the word list drafts, content/lexicon/entries/*.txt, stars removed.",
- "items": [
-  {
-   "id": "s-en-001",
-   "texts": {
-    "de": "Heute bin ich früh aufgewacht.",
-    "en": "Today I woke up early.",
-    "es": "Hoy me desperté temprano.",
-    "tr": "Bugün erken uyandım."
-   }
-  },
-  {
-   "id": "s-en-002",
-   "texts": {
-    "de": "Sie setzt sich auf den Stuhl.",
-    "en": "She sits down on the chair.",
-    "es": "Se sienta en la silla.",
-    "tr": "Sandalyeye oturuyor."
-   }
-  },
-  {
-   "id": "s-en-003",
-   "texts": {
-    "de": "Guten Morgen, hast du gut geschlafen?",
-    "en": "Good morning, did you sleep well?",
-    "es": "Buenos días, ¿has dormido bien?",
-    "tr": "Günaydın, iyi uyudun mu?"
-   }
-  },
-  {
-   "id": "s-en-004",
-   "texts": {
-    "de": "Auf Wiedersehen, Ana, und danke.",
-    "en": "Goodbye, Ana, and thank you.",
-    "es": "Adiós, Ana, y gracias.",
-    "tr": "Hoşça kal Ana, teşekkürler."
-   }
-  },
-  {
-   "id": "s-en-005",
-   "texts": {
-    "de": "Entschuldigung, wo ist der Bahnhof?",
-    "en": "Excuse me, where is the station?",
-    "es": "Perdón, ¿dónde está la estación?",
-    "tr": "Affedersiniz, istasyon nerede?"
-   }
-  },
-  {
-   "id": "s-en-006",
-   "texts": {
-    "de": "Sie möchte Tee oder Kaffee.",
-    "en": "She wants tea or coffee.",
-    "es": "Quiere té o café.",
-    "tr": "Çay veya kahve istiyor."
-   }
-  },
-  {
-   "id": "s-en-007",
-   "texts": {
-    "de": "Wie viel kostet die Tasche?",
-    "en": "How much does the bag cost?",
-    "es": "¿Cuánto cuesta el bolso?",
-    "tr": "Çanta ne kadar?"
-   }
-  },
-  {
-   "id": "s-en-008",
-   "texts": {
-    "de": "Wir gehen ins Kino.",
-    "en": "We are going to the cinema.",
-    "es": "Nosotros vamos al cine.",
-    "tr": "Biz sinemaya gidiyoruz."
-   }
-  },
-  {
-   "id": "s-en-009",
-   "texts": {
-    "de": "Ich bin Tom, freut mich.",
-    "en": "I'm Tom, nice to meet you.",
-    "es": "Soy Tom, mucho gusto.",
-    "tr": "Ben Tom, memnun oldum."
-   }
-  },
-  {
-   "id": "s-en-010",
-   "texts": {
-    "de": "Kommst du zur Party?",
-    "en": "Are you coming to the party?",
-    "es": "¿Vienes a la fiesta?",
-    "tr": "Partiye geliyor musun?"
-   }
-  },
-  {
-   "id": "s-en-011",
-   "texts": {
-    "de": "Ich gehe mit Ana ins Kino.",
-    "en": "I'm going to the cinema with Ana.",
-    "es": "Voy al cine con Ana.",
-    "tr": "Ana ile sinemaya gidiyorum."
-   }
-  },
-  {
-   "id": "s-en-012",
-   "texts": {
-    "de": "Dieses Geschenk ist für dich.",
-    "en": "This present is for you.",
-    "es": "Este regalo es para ti.",
-    "tr": "Bu hediye senin için."
-   }
-  },
-  {
-   "id": "s-en-013",
-   "texts": {
-    "de": "Ich trinke viel Wasser.",
-    "en": "I drink a lot of water.",
-    "es": "Bebo mucha agua.",
-    "tr": "Çok su içiyorum."
-   }
-  },
-  {
-   "id": "s-en-014",
-   "texts": {
-    "de": "Wir kaufen jeden Morgen Brot.",
-    "en": "We buy bread every morning.",
-    "es": "Compramos pan todas las mañanas.",
-    "tr": "Her sabah ekmek alıyoruz."
-   }
-  },
-  {
-   "id": "s-en-015",
-   "texts": {
-    "de": "Ist Milch im Kühlschrank?",
-    "en": "Is there any milk in the fridge?",
-    "es": "¿Hay leche en la nevera?",
-    "tr": "Buzdolabında süt var mı?"
-   }
-  },
-  {
-   "id": "s-en-016",
-   "texts": {
-    "de": "Ich möchte Brot und Käse.",
-    "en": "I'd like some bread and cheese.",
-    "es": "Quiero pan y queso.",
-    "tr": "Ekmek ve peynir istiyorum."
-   }
-  },
-  {
-   "id": "s-en-017",
-   "texts": {
-    "de": "Meine Schwester isst kein Fleisch.",
-    "en": "My sister doesn't eat meat.",
-    "es": "Mi hermana no come carne.",
-    "tr": "Kız kardeşim et yemiyor."
-   }
-  },
-  {
-   "id": "s-en-018",
-   "texts": {
-    "de": "Zu Hause ist kein Reis.",
-    "en": "There is no rice at home.",
-    "es": "No hay arroz en casa.",
-    "tr": "Evde pirinç yok."
-   }
-  },
-  {
-   "id": "s-en-019",
-   "texts": {
-    "de": "Wir essen viel Gemüse.",
-    "en": "We eat a lot of vegetables.",
-    "es": "Comemos mucha verdura.",
-    "tr": "Çok sebze yiyoruz."
-   }
-  },
-  {
-   "id": "s-en-020",
-   "texts": {
-    "de": "In meinem Tee ist kein Zucker.",
-    "en": "There is no sugar in my tea.",
-    "es": "Mi té no tiene azúcar.",
-    "tr": "Çayımda şeker yok."
-   }
-  },
-  {
-   "id": "s-en-021",
-   "texts": {
-    "de": "Die Suppe hat viel Salz.",
-    "en": "The soup has a lot of salt.",
-    "es": "La sopa tiene mucha sal.",
-    "tr": "Çorbada çok tuz var."
-   }
-  },
-  {
-   "id": "s-en-022",
-   "texts": {
-    "de": "Das Essen ist hier sehr gut.",
-    "en": "The food here is very good.",
-    "es": "Aquí la comida es muy buena.",
-    "tr": "Burada yemek çok güzel."
-   }
-  },
-  {
-   "id": "s-en-023",
-   "texts": {
-    "de": "Was möchtest du trinken?",
-    "en": "What would you like to drink?",
-    "es": "¿Qué quieres beber?",
-    "tr": "Ne içmek istersin?"
-   }
-  },
-  {
-   "id": "s-en-024",
-   "texts": {
-    "de": "Ich habe Hunger, gibt es Brot?",
-    "en": "I'm hungry, is there any bread?",
-    "es": "Tengo hambre, ¿hay pan?",
-    "tr": "Acıktım, ekmek var mı?"
-   }
-  },
-  {
-   "id": "s-en-025",
-   "texts": {
-    "de": "Wir möchten bitte bestellen.",
-    "en": "We would like to order, please.",
-    "es": "Queremos pedir, por favor.",
-    "tr": "Sipariş vermek istiyoruz, lütfen."
-   }
-  },
-  {
-   "id": "s-en-026",
-   "texts": {
-    "de": "Sie singt ein altes Lied.",
-    "en": "She is singing an old song.",
-    "es": "Canta una canción vieja.",
-    "tr": "Eski bir şarkı söylüyor."
-   }
-  },
-  {
-   "id": "s-en-027",
-   "texts": {
-    "de": "Im Sommer schwimmen wir im Meer.",
-    "en": "In summer we swim in the sea.",
-    "es": "En verano nadamos en el mar.",
-    "tr": "Yazın denizde yüzüyoruz."
-   }
-  },
-  {
-   "id": "s-en-028",
-   "texts": {
-    "de": "Sie tanzen in der Küche.",
-    "en": "They are dancing in the kitchen.",
-    "es": "Bailan en la cocina.",
-    "tr": "Mutfakta dans ediyorlar."
-   }
-  },
-  {
-   "id": "s-en-029",
-   "texts": {
-    "de": "Die Party war sehr gut.",
-    "en": "The party was very good.",
-    "es": "La fiesta fue muy buena.",
-    "tr": "Parti çok güzeldi."
-   }
-  },
-  {
-   "id": "s-en-030",
-   "texts": {
-    "de": "Dieses Geschenk ist von meinem Bruder.",
-    "en": "This present is from my brother.",
-    "es": "Este regalo es de mi hermano.",
-    "tr": "Bu hediye erkek kardeşimden."
-   }
-  },
-  {
-   "id": "s-en-031",
-   "texts": {
-    "de": "Ich habe eine Nachricht von Ana.",
-    "en": "I have a message from Ana.",
-    "es": "Tengo un mensaje de Ana.",
-    "tr": "Ana'dan bir mesajım var."
-   }
-  },
-  {
-   "id": "s-en-032",
-   "texts": {
-    "de": "Die Kinder spielen im Wohnzimmer.",
-    "en": "The children play in the living room.",
-    "es": "Los niños juegan en el salón.",
-    "tr": "Çocuklar oturma odasında oynuyor."
-   }
-  },
-  {
-   "id": "s-en-033",
-   "texts": {
-    "de": "Ich bin heute nicht zu Hause.",
-    "en": "I'm not at home today.",
-    "es": "Hoy no estoy en casa.",
-    "tr": "Bugün evde değilim."
-   }
-  },
-  {
-   "id": "s-en-034",
-   "texts": {
-    "de": "Ein Vogel singt im Baum.",
-    "en": "A bird is singing in the tree.",
-    "es": "Un pájaro canta en el árbol.",
-    "tr": "Ağaçta bir kuş ötüyor."
-   }
-  },
-  {
-   "id": "s-en-035",
-   "texts": {
-    "de": "Wer ist der Mann im Auto?",
-    "en": "Who is the man in the car?",
-    "es": "¿Quién es el hombre del coche?",
-    "tr": "Arabadaki adam kim?"
-   }
-  },
-  {
-   "id": "s-en-036",
-   "texts": {
-    "de": "Ihr Vater kommt aus Spanien.",
-    "en": "Her father is from Spain.",
-    "es": "Su padre es de España.",
-    "tr": "Babası İspanyol."
-   }
-  },
-  {
-   "id": "s-en-037",
-   "texts": {
-    "de": "Was kostet das pro Person?",
-    "en": "How much does it cost per person?",
-    "es": "¿Cuánto cuesta por persona?",
-    "tr": "Kişi başı ne kadar?"
-   }
-  },
-  {
-   "id": "s-en-038",
-   "texts": {
-    "de": "Ich liebe meine Kinder sehr.",
-    "en": "I love my children very much.",
-    "es": "Quiero mucho a mis hijos.",
-    "tr": "Çocuklarımı çok seviyorum."
-   }
-  },
-  {
-   "id": "s-en-039",
-   "texts": {
-    "de": "Am Abend essen wir zusammen.",
-    "en": "We eat together in the evening.",
-    "es": "Por la noche comemos juntos.",
-    "tr": "Akşamları birlikte yemek yiyoruz."
-   }
-  },
-  {
-   "id": "s-en-040",
-   "texts": {
-    "de": "Das Hotel ist klein, aber gut.",
-    "en": "The hotel is small but good.",
-    "es": "El hotel es pequeño, pero bueno.",
-    "tr": "Otel küçük ama iyi."
-   }
-  },
-  {
-   "id": "s-en-041",
-   "texts": {
-    "de": "Meine Mutter ist heute sehr glücklich.",
-    "en": "My mother is very happy today.",
-    "es": "Mi madre está muy feliz hoy.",
-    "tr": "Annem bugün çok mutlu."
-   }
-  },
-  {
-   "id": "s-en-042",
-   "texts": {
-    "de": "Du sprichst sehr gut Deutsch.",
-    "en": "You speak German very well.",
-    "es": "Hablas alemán muy bien.",
-    "tr": "Çok iyi Almanca konuşuyorsun."
-   }
-  },
-  {
-   "id": "s-en-043",
-   "texts": {
-    "de": "Er arbeitet fünf Tage in der Woche.",
-    "en": "He works five days a week.",
-    "es": "Trabaja cinco días a la semana.",
-    "tr": "Haftada beş gün çalışıyor."
-   }
-  },
-  {
-   "id": "s-en-044",
-   "texts": {
-    "de": "Ich habe kein Geld.",
-    "en": "I don't have any money.",
-    "es": "No tengo dinero.",
-    "tr": "Param yok."
-   }
-  },
-  {
-   "id": "s-en-045",
-   "texts": {
-    "de": "Der Preis ist zu hoch.",
-    "en": "The price is too high.",
-    "es": "El precio es demasiado alto.",
-    "tr": "Fiyat çok yüksek."
-   }
-  },
-  {
-   "id": "s-en-046",
-   "texts": {
-    "de": "Ich nehme die rote Tasche.",
-    "en": "I'm taking the red bag.",
-    "es": "Cojo el bolso rojo.",
-    "tr": "Kırmızı çantayı alıyorum."
-   }
-  },
-  {
-   "id": "s-en-047",
-   "texts": {
-    "de": "Am Samstag gehen wir einkaufen.",
-    "en": "We go shopping on Saturday.",
-    "es": "El sábado hacemos la compra.",
-    "tr": "Cumartesi günü alışveriş yapıyoruz."
-   }
-  },
-  {
-   "id": "s-en-048",
-   "texts": {
-    "de": "Morgen gehen wir zum Strand.",
-    "en": "Tomorrow we are going to the beach.",
-    "es": "Mañana vamos a la playa.",
-    "tr": "Yarın plaja gidiyoruz."
-   }
-  },
-  {
-   "id": "s-en-049",
-   "texts": {
-    "de": "Am Nachmittag gehe ich in den Park.",
-    "en": "In the afternoon I go to the park.",
-    "es": "Por la tarde voy al parque.",
-    "tr": "Öğleden sonra parka gidiyorum."
-   }
-  },
-  {
-   "id": "s-en-050",
-   "texts": {
-    "de": "Am Freitag gehen wir ins Kino.",
-    "en": "On Friday we are going to the cinema.",
-    "es": "El viernes vamos al cine.",
-    "tr": "Cuma günü sinemaya gidiyoruz."
-   }
-  },
-  {
-   "id": "s-en-051",
-   "texts": {
-    "de": "Was machst du am Wochenende?",
-    "en": "What are you doing at the weekend?",
-    "es": "¿Qué haces el fin de semana?",
-    "tr": "Hafta sonu ne yapıyorsun?"
-   }
-  },
-  {
-   "id": "s-en-052",
-   "texts": {
-    "de": "Ich trinke jeden Tag Tee.",
-    "en": "I drink tea every day.",
-    "es": "Bebo té todos los días.",
-    "tr": "Her gün çay içiyorum."
-   }
-  },
-  {
-   "id": "s-en-053",
-   "texts": {
-    "de": "Ich habe heute keine Zeit.",
-    "en": "I don't have time today.",
-    "es": "Hoy no tengo tiempo.",
-    "tr": "Bugün zamanım yok."
-   }
-  },
-  {
-   "id": "s-en-054",
-   "texts": {
-    "de": "Entschuldigung, wie spät ist es?",
-    "en": "Excuse me, what time is it?",
-    "es": "Perdón, ¿qué hora es?",
-    "tr": "Affedersiniz, saat kaç?"
-   }
-  },
-  {
-   "id": "s-en-055",
-   "texts": {
-    "de": "Aus welchem Land kommst du?",
-    "en": "Which country are you from?",
-    "es": "¿De qué país eres?",
-    "tr": "Hangi ülkeden geliyorsun?"
-   }
-  },
-  {
-   "id": "s-en-056",
-   "texts": {
-    "de": "Hast du eine Karte von Spanien?",
-    "en": "Do you have a map of Spain?",
-    "es": "¿Tienes un mapa de España?",
-    "tr": "İspanya haritan var mı?"
-   }
-  },
-  {
-   "id": "s-en-057",
-   "texts": {
-    "de": "Der Schüler schreibt ins Heft.",
-    "en": "The pupil is writing in the notebook.",
-    "es": "El alumno escribe en el cuaderno.",
-    "tr": "Öğrenci deftere yazıyor."
-   }
-  },
-  {
-   "id": "s-en-058",
-   "texts": {
-    "de": "Ich kenne dieses Wort nicht.",
-    "en": "I don't know this word.",
-    "es": "No conozco esta palabra.",
-    "tr": "Bu kelimeyi bilmiyorum."
-   }
-  },
-  {
-   "id": "s-en-059",
-   "texts": {
-    "de": "Mein Sohn geht zur Universität.",
-    "en": "My son goes to university.",
-    "es": "Mi hijo va a la universidad.",
-    "tr": "Oğlum üniversiteye gidiyor."
-   }
-  },
-  {
-   "id": "s-en-060",
-   "texts": {
-    "de": "Er vergisst oft meinen Namen.",
-    "en": "He often forgets my name.",
-    "es": "Olvida mi nombre a menudo.",
-    "tr": "İsmimi sık sık unutuyor."
-   }
-  }
- ]
+  "feature": "explain-sentence",
+  "target": "en",
+  "seen": false,
+  "source": "Drawn at random from the example lines (ex:) of the word list, content/lexicon/entries/*.txt, stars removed, without the sentences of the first run and without lines under four words.",
+  "items": [
+    {
+      "id": "f-en-001",
+      "texts": {
+        "de": "Mein Bruder ist noch ledig.",
+        "en": "My brother is still single.",
+        "es": "Mi hermano todavía está soltero.",
+        "tr": "Erkek kardeşim hâlâ bekâr."
+      }
+    },
+    {
+      "id": "f-en-002",
+      "texts": {
+        "de": "Der Film ist nicht schlecht.",
+        "en": "The film is not bad.",
+        "es": "La película no es mala.",
+        "tr": "Film kötü değil."
+      }
+    },
+    {
+      "id": "f-en-003",
+      "texts": {
+        "de": "Ich esse einen Keks zum Tee.",
+        "en": "I'm eating a biscuit with my tea.",
+        "es": "Como una galleta con el té.",
+        "tr": "Çayla bir bisküvi yiyorum."
+      }
+    },
+    {
+      "id": "f-en-004",
+      "texts": {
+        "de": "Dieser Film ist sehr lustig.",
+        "en": "This film is very funny.",
+        "es": "Esta película es muy divertida.",
+        "tr": "Bu film çok komik."
+      }
+    },
+    {
+      "id": "f-en-005",
+      "texts": {
+        "de": "Der Kuchen ist zu süß.",
+        "en": "The cake is too sweet.",
+        "es": "La tarta es demasiado dulce.",
+        "tr": "Pasta çok tatlı."
+      }
+    },
+    {
+      "id": "f-en-006",
+      "texts": {
+        "de": "Das Kaninchen frisst eine Karotte.",
+        "en": "The rabbit is eating a carrot.",
+        "es": "El conejo come una zanahoria.",
+        "tr": "Tavşan bir havuç yiyor."
+      }
+    },
+    {
+      "id": "f-en-007",
+      "texts": {
+        "de": "Der Hund hat eine lange Zunge.",
+        "en": "The dog has a long tongue.",
+        "es": "El perro tiene la lengua larga.",
+        "tr": "Köpeğin uzun bir dili var."
+      }
+    },
+    {
+      "id": "f-en-008",
+      "texts": {
+        "de": "Obst ist sehr gesund.",
+        "en": "Fruit is very healthy.",
+        "es": "La fruta es muy sana.",
+        "tr": "Meyve çok sağlıklıdır."
+      }
+    },
+    {
+      "id": "f-en-009",
+      "texts": {
+        "de": "Ihr Freund spielt Gitarre.",
+        "en": "Her boyfriend plays the guitar.",
+        "es": "Su novio toca la guitarra.",
+        "tr": "Erkek arkadaşı gitar çalıyor."
+      }
+    },
+    {
+      "id": "f-en-010",
+      "texts": {
+        "de": "Ich schicke dir ein Foto.",
+        "en": "I'm sending you a photo.",
+        "es": "Te envío una foto.",
+        "tr": "Sana bir fotoğraf gönderiyorum."
+      }
+    },
+    {
+      "id": "f-en-011",
+      "texts": {
+        "de": "Heute ist der Mond sehr groß.",
+        "en": "Today the moon is very big.",
+        "es": "Hoy la luna está muy grande.",
+        "tr": "Ay bugün çok büyük."
+      }
+    },
+    {
+      "id": "f-en-012",
+      "texts": {
+        "de": "Die Bank ist neben meinem Haus.",
+        "en": "The bank is next to my house.",
+        "es": "El banco está al lado de mi casa.",
+        "tr": "Banka evimin yanında."
+      }
+    },
+    {
+      "id": "f-en-013",
+      "texts": {
+        "de": "Dieses Zimmer ist sehr dunkel.",
+        "en": "This room is very dark.",
+        "es": "Esta habitación es muy oscura.",
+        "tr": "Bu oda çok karanlık."
+      }
+    },
+    {
+      "id": "f-en-014",
+      "texts": {
+        "de": "In Madrid müssen wir umsteigen.",
+        "en": "We must change trains in Madrid.",
+        "es": "Tenemos que hacer transbordo en Madrid.",
+        "tr": "Madrid'de aktarma yapmak zorundayız."
+      }
+    },
+    {
+      "id": "f-en-015",
+      "texts": {
+        "de": "Die Bank schließt um vier.",
+        "en": "The bank closes at four.",
+        "es": "El banco cierra a las cuatro.",
+        "tr": "Banka saat dörtte kapanıyor."
+      }
+    },
+    {
+      "id": "f-en-016",
+      "texts": {
+        "de": "Hier sind viele Leute.",
+        "en": "There are many people here.",
+        "es": "Aquí hay mucha gente.",
+        "tr": "Burada çok insan var."
+      }
+    },
+    {
+      "id": "f-en-017",
+      "texts": {
+        "de": "Mein Vater arbeitet in einer Fabrik.",
+        "en": "My father works in a factory.",
+        "es": "Mi padre trabaja en una fábrica.",
+        "tr": "Babam bir fabrikada çalışıyor."
+      }
+    },
+    {
+      "id": "f-en-018",
+      "texts": {
+        "de": "Morgen fliegen wir nach Spanien.",
+        "en": "We're flying to Spain tomorrow.",
+        "es": "Mañana volamos a España.",
+        "tr": "Yarın İspanya'ya uçuyoruz."
+      }
+    },
+    {
+      "id": "f-en-019",
+      "texts": {
+        "de": "Das kleine Mädchen ist schüchtern.",
+        "en": "The little girl is shy.",
+        "es": "La niña pequeña es tímida.",
+        "tr": "Küçük kız utangaç."
+      }
+    },
+    {
+      "id": "f-en-020",
+      "texts": {
+        "de": "In der Kiste sind alte Fotos.",
+        "en": "There are old photos in the box.",
+        "es": "En la caja hay fotos viejas.",
+        "tr": "Kutuda eski fotoğraflar var."
+      }
+    },
+    {
+      "id": "f-en-021",
+      "texts": {
+        "de": "Das Pferd läuft sehr schnell.",
+        "en": "The horse is running very fast.",
+        "es": "El caballo corre muy rápido.",
+        "tr": "At çok hızlı koşuyor."
+      }
+    },
+    {
+      "id": "f-en-022",
+      "texts": {
+        "de": "Eine Flasche Wasser, bitte.",
+        "en": "A bottle of water, please.",
+        "es": "Una botella de agua, por favor.",
+        "tr": "Bir şişe su, lütfen."
+      }
+    },
+    {
+      "id": "f-en-023",
+      "texts": {
+        "de": "Die Bäckerei öffnet um sechs.",
+        "en": "The bakery opens at six.",
+        "es": "La panadería abre a las seis.",
+        "tr": "Fırın saat altıda açılıyor."
+      }
+    },
+    {
+      "id": "f-en-024",
+      "texts": {
+        "de": "In der Küche ist eine Maus.",
+        "en": "There's a mouse in the kitchen.",
+        "es": "Hay un ratón en la cocina.",
+        "tr": "Mutfakta bir fare var."
+      }
+    },
+    {
+      "id": "f-en-025",
+      "texts": {
+        "de": "Unser Nachbar ist sehr höflich.",
+        "en": "Our neighbour is very polite.",
+        "es": "Nuestro vecino es muy educado.",
+        "tr": "Komşumuz çok kibar."
+      }
+    },
+    {
+      "id": "f-en-026",
+      "texts": {
+        "de": "Ich will meine Schwester abholen.",
+        "en": "I want to pick up my sister.",
+        "es": "Quiero recoger a mi hermana.",
+        "tr": "Kız kardeşimi almak istiyorum."
+      }
+    },
+    {
+      "id": "f-en-027",
+      "texts": {
+        "de": "Sein Bruder ist arbeitslos.",
+        "en": "His brother is unemployed.",
+        "es": "Su hermano está desempleado.",
+        "tr": "Erkek kardeşi işsiz."
+      }
+    },
+    {
+      "id": "f-en-028",
+      "texts": {
+        "de": "Mein Bruder ist sehr dünn.",
+        "en": "My brother is very thin.",
+        "es": "Mi hermano está muy delgado.",
+        "tr": "Erkek kardeşim çok zayıf."
+      }
+    },
+    {
+      "id": "f-en-029",
+      "texts": {
+        "de": "Auf der Straße liegt Müll.",
+        "en": "There is rubbish in the street.",
+        "es": "Hay basura en la calle.",
+        "tr": "Sokakta çöp var."
+      }
+    },
+    {
+      "id": "f-en-030",
+      "texts": {
+        "de": "Meine Kamera macht gute Fotos.",
+        "en": "My camera takes good photos.",
+        "es": "Mi cámara hace buenas fotos.",
+        "tr": "Kameram iyi fotoğraf çekiyor."
+      }
+    },
+    {
+      "id": "f-en-031",
+      "texts": {
+        "de": "Ihr Haar ist sehr lang.",
+        "en": "Her hair is very long.",
+        "es": "Tiene el pelo muy largo.",
+        "tr": "Saçı çok uzun."
+      }
+    },
+    {
+      "id": "f-en-032",
+      "texts": {
+        "de": "Eine Stunde hat sechzig Minuten.",
+        "en": "An hour has sixty minutes.",
+        "es": "Una hora tiene sesenta minutos.",
+        "tr": "Bir saatte altmış dakika var."
+      }
+    },
+    {
+      "id": "f-en-033",
+      "texts": {
+        "de": "Der Fernseher steht im Wohnzimmer.",
+        "en": "The television is in the living room.",
+        "es": "La televisión está en el salón.",
+        "tr": "Televizyon oturma odasında."
+      }
+    },
+    {
+      "id": "f-en-034",
+      "texts": {
+        "de": "Die Hochzeit meiner Schwester ist im Oktober.",
+        "en": "My sister's wedding is in October.",
+        "es": "La boda de mi hermana es en octubre.",
+        "tr": "Kız kardeşimin düğünü ekimde."
+      }
+    },
+    {
+      "id": "f-en-035",
+      "texts": {
+        "de": "Dieser Baum ist hundert Jahre alt.",
+        "en": "This tree is a hundred years old.",
+        "es": "Este árbol tiene cien años.",
+        "tr": "Bu ağaç yüz yaşında."
+      }
+    },
+    {
+      "id": "f-en-036",
+      "texts": {
+        "de": "Diese Sendung ist für Kinder.",
+        "en": "This programme is for children.",
+        "es": "Este programa es para niños.",
+        "tr": "Bu program çocuklar için."
+      }
+    },
+    {
+      "id": "f-en-037",
+      "texts": {
+        "de": "Gemüse ist hier billig.",
+        "en": "Vegetables are cheap here.",
+        "es": "Aquí la verdura es barata.",
+        "tr": "Burada sebze ucuz."
+      }
+    },
+    {
+      "id": "f-en-038",
+      "texts": {
+        "de": "Das Auto steht vor dem Haus.",
+        "en": "The car is in front of the house.",
+        "es": "El coche está delante de la casa.",
+        "tr": "Araba evin önünde."
+      }
+    },
+    {
+      "id": "f-en-039",
+      "texts": {
+        "de": "Die Website ist auf Englisch.",
+        "en": "The website is in English.",
+        "es": "La página web está en inglés.",
+        "tr": "Web sitesi İngilizce."
+      }
+    },
+    {
+      "id": "f-en-040",
+      "texts": {
+        "de": "Die Abfahrt ist um neun.",
+        "en": "The departure is at nine.",
+        "es": "La salida es a las nueve.",
+        "tr": "Kalkış saat dokuzda."
+      }
+    },
+    {
+      "id": "f-en-041",
+      "texts": {
+        "de": "Im Juli fahren wir nach Spanien.",
+        "en": "We are going to Spain in July.",
+        "es": "En julio vamos a España.",
+        "tr": "Temmuzda İspanya'ya gidiyoruz."
+      }
+    },
+    {
+      "id": "f-en-042",
+      "texts": {
+        "de": "Diese Orange ist sehr sauer.",
+        "en": "This orange is very sour.",
+        "es": "Esta naranja es muy ácida.",
+        "tr": "Bu portakal çok ekşi."
+      }
+    },
+    {
+      "id": "f-en-043",
+      "texts": {
+        "de": "Heute scheint die Sonne.",
+        "en": "The sun is shining today.",
+        "es": "Hoy brilla el sol.",
+        "tr": "Bugün güneş parlıyor."
+      }
+    },
+    {
+      "id": "f-en-044",
+      "texts": {
+        "de": "Das Zimmer kostet achtzig Euro.",
+        "en": "The room costs eighty euros.",
+        "es": "La habitación cuesta ochenta euros.",
+        "tr": "Oda seksen avro."
+      }
+    },
+    {
+      "id": "f-en-045",
+      "texts": {
+        "de": "Das Spiel ist sehr spannend.",
+        "en": "The game is very exciting.",
+        "es": "El partido es muy emocionante.",
+        "tr": "Maç çok heyecanlı."
+      }
+    },
+    {
+      "id": "f-en-046",
+      "texts": {
+        "de": "Das Klavier steht im Wohnzimmer.",
+        "en": "The piano is in the living room.",
+        "es": "El piano está en el salón.",
+        "tr": "Piyano oturma odasında."
+      }
+    },
+    {
+      "id": "f-en-047",
+      "texts": {
+        "de": "Er will eine Jacke anziehen.",
+        "en": "He wants to put on a jacket.",
+        "es": "Quiere ponerse una chaqueta.",
+        "tr": "Bir ceket giymek istiyor."
+      }
+    },
+    {
+      "id": "f-en-048",
+      "texts": {
+        "de": "Seine Freundin spricht Türkisch.",
+        "en": "His girlfriend speaks Turkish.",
+        "es": "Su novia habla turco.",
+        "tr": "Kız arkadaşı Türkçe konuşuyor."
+      }
+    },
+    {
+      "id": "f-en-049",
+      "texts": {
+        "de": "Dieser Wein kommt aus Spanien.",
+        "en": "This wine is from Spain.",
+        "es": "Este vino es de España.",
+        "tr": "Bu şarap İspanya'dan."
+      }
+    },
+    {
+      "id": "f-en-050",
+      "texts": {
+        "de": "Meine Tochter ist vier Jahre alt.",
+        "en": "My daughter is four years old.",
+        "es": "Mi hija tiene cuatro años.",
+        "tr": "Kızım dört yaşında."
+      }
+    },
+    {
+      "id": "f-en-051",
+      "texts": {
+        "de": "Elefanten leben sehr lange.",
+        "en": "Elephants live for a very long time.",
+        "es": "Los elefantes viven muchos años.",
+        "tr": "Filler uzun yıllar yaşıyor."
+      }
+    },
+    {
+      "id": "f-en-052",
+      "texts": {
+        "de": "Entschuldigung, wo ist der Flughafen?",
+        "en": "Excuse me, where is the airport?",
+        "es": "Perdón, ¿dónde está el aeropuerto?",
+        "tr": "Affedersiniz, havaalanı nerede?"
+      }
+    },
+    {
+      "id": "f-en-053",
+      "texts": {
+        "de": "Kennst du meinen Bruder?",
+        "en": "Do you know my brother?",
+        "es": "¿Conoces a mi hermano?",
+        "tr": "Erkek kardeşimi tanıyor musun?"
+      }
+    },
+    {
+      "id": "f-en-054",
+      "texts": {
+        "de": "Auf den Bergen liegt Schnee.",
+        "en": "There is snow on the mountains.",
+        "es": "Hay nieve en las montañas.",
+        "tr": "Dağlarda kar var."
+      }
+    },
+    {
+      "id": "f-en-055",
+      "texts": {
+        "de": "Diese Firma verkauft Computer.",
+        "en": "This company sells computers.",
+        "es": "Esta empresa vende ordenadores.",
+        "tr": "Bu şirket bilgisayar satıyor."
+      }
+    },
+    {
+      "id": "f-en-056",
+      "texts": {
+        "de": "Diese Frau ist meine Lehrerin.",
+        "en": "That woman is my teacher.",
+        "es": "Esa mujer es mi profesora.",
+        "tr": "O kadın benim öğretmenim."
+      }
+    },
+    {
+      "id": "f-en-057",
+      "texts": {
+        "de": "Das ist eine gute Idee.",
+        "en": "That's a good idea.",
+        "es": "Es una buena idea.",
+        "tr": "Bu iyi bir fikir."
+      }
+    },
+    {
+      "id": "f-en-058",
+      "texts": {
+        "de": "Ich kaufe Gemüse auf dem Markt.",
+        "en": "I buy vegetables at the market.",
+        "es": "Compro la verdura en el mercado.",
+        "tr": "Sebzeyi pazardan alıyorum."
+      }
+    },
+    {
+      "id": "f-en-059",
+      "texts": {
+        "de": "Das Buch kostet siebzehn Euro.",
+        "en": "The book costs seventeen euros.",
+        "es": "El libro cuesta diecisiete euros.",
+        "tr": "Kitap on yedi avro."
+      }
+    },
+    {
+      "id": "f-en-060",
+      "texts": {
+        "de": "Die Erde ist hier sehr trocken.",
+        "en": "The earth here is very dry.",
+        "es": "Aquí la tierra está muy seca.",
+        "tr": "Buradaki toprak çok kuru."
+      }
+    },
+    {
+      "id": "f-en-061",
+      "texts": {
+        "de": "Diese Pflanze braucht viel Wasser.",
+        "en": "This plant needs a lot of water.",
+        "es": "Esta planta necesita mucha agua.",
+        "tr": "Bu bitkinin çok suya ihtiyacı var."
+      }
+    },
+    {
+      "id": "f-en-062",
+      "texts": {
+        "de": "Heute Morgen ist viel Nebel.",
+        "en": "There's a lot of fog this morning.",
+        "es": "Esta mañana hay mucha niebla.",
+        "tr": "Bu sabah çok sis var."
+      }
+    },
+    {
+      "id": "f-en-063",
+      "texts": {
+        "de": "Danke für deine Hilfe.",
+        "en": "Thank you for your help.",
+        "es": "Gracias por tu ayuda.",
+        "tr": "Yardımın için teşekkürler."
+      }
+    },
+    {
+      "id": "f-en-064",
+      "texts": {
+        "de": "Ich schwimme einmal in der Woche.",
+        "en": "I swim once a week.",
+        "es": "Nado una vez a la semana.",
+        "tr": "Haftada bir kez yüzüyorum."
+      }
+    },
+    {
+      "id": "f-en-065",
+      "texts": {
+        "de": "Ich möchte ein Zimmer buchen.",
+        "en": "I'd like to book a room.",
+        "es": "Quiero reservar una habitación.",
+        "tr": "Bir oda ayırtmak istiyorum."
+      }
+    },
+    {
+      "id": "f-en-066",
+      "texts": {
+        "de": "Mein Vater ist vierzig Jahre alt.",
+        "en": "My father is forty years old.",
+        "es": "Mi padre tiene cuarenta años.",
+        "tr": "Babam kırk yaşında."
+      }
+    },
+    {
+      "id": "f-en-067",
+      "texts": {
+        "de": "Lesen Sie bitte den Text.",
+        "en": "Read the text, please.",
+        "es": "Lea el texto, por favor.",
+        "tr": "Metni okuyun, lütfen."
+      }
+    },
+    {
+      "id": "f-en-068",
+      "texts": {
+        "de": "Niemand ist zu Hause.",
+        "en": "Nobody is at home.",
+        "es": "No hay nadie en casa.",
+        "tr": "Evde hiç kimse yok."
+      }
+    },
+    {
+      "id": "f-en-069",
+      "texts": {
+        "de": "Die Antwort steht auf Seite zehn.",
+        "en": "The answer is on page ten.",
+        "es": "La respuesta está en la página diez.",
+        "tr": "Cevap onuncu sayfada."
+      }
+    },
+    {
+      "id": "f-en-070",
+      "texts": {
+        "de": "Meine Schwester ist in der Schule.",
+        "en": "My sister is at school.",
+        "es": "Mi hermana está en la escuela.",
+        "tr": "Kız kardeşim okulda."
+      }
+    },
+    {
+      "id": "f-en-071",
+      "texts": {
+        "de": "Ich wache auf, und es ist noch Nacht.",
+        "en": "I wake up and it's still night.",
+        "es": "Me despierto y todavía es de noche.",
+        "tr": "Uyanıyorum ve hâlâ gece."
+      }
+    },
+    {
+      "id": "f-en-072",
+      "texts": {
+        "de": "Ist dieses Essen scharf?",
+        "en": "Is this food spicy?",
+        "es": "¿Esta comida es picante?",
+        "tr": "Bu yemek acı mı?"
+      }
+    }
+  ]
 }

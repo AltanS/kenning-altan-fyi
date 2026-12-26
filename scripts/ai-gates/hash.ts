@@ -6,6 +6,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseSync } from 'vite';
+import { z } from 'zod';
 
 import type { GateEntry, GateFile, ModelFeature } from '#app/lib/ai/contracts';
 import type { Lang } from '#app/lib/lang';
@@ -14,8 +15,29 @@ import { ITEMS_DIR, itemFilePath } from './items';
 export const REPO_DIR = join(import.meta.dirname, '../..');
 const FEATURES_DIR = 'app/lib/ai/features';
 const GUARDS_FILE = 'app/lib/ai/lm/guards.ts';
-/** A talk also reads the learner's lines with the phrase matcher of the exercises. */
-const PHRASE_FILE = 'app/lib/tutor/check/phrase.ts';
+/** The same model gives other texts with another context size, another cache or another version of its library. */
+const SETUP_FILES = ['app/lib/ai/lm/litert.worker.ts', 'app/lib/ai/lm/wllama.worker.ts', 'app/lib/ai/lm/protocol.ts'];
+const PACKAGE_FILE = 'package.json';
+/** A talk also cuts lines into sentences and reads them with the phrase matcher of the exercises. */
+const TALK_FILES = [
+  'app/lib/ai/translate/segment.ts',
+  'app/lib/tutor/check/normalise.ts',
+  'app/lib/tutor/check/phrase.ts',
+];
+
+const LIBRARIES = ['@litert-lm/core', '@wllama/wllama'];
+const versions = z.record(z.string(), z.string()).default({});
+const packageFile = z.object({ dependencies: versions, devDependencies: versions });
+
+function libraryVersions(sources: Sources): string[] {
+  const { dependencies, devDependencies } = packageFile.parse(JSON.parse(sources.read(PACKAGE_FILE)));
+  const all = new Map(Object.entries({ ...devDependencies, ...dependencies }));
+  return LIBRARIES.map((name) => {
+    const version = all.get(name);
+    if (version === undefined) throw new Error(`${PACKAGE_FILE} has no ${name}.`);
+    return `${name}@${version}`;
+  });
+}
 
 /** Paths are relative to the repository, so a test can hand in changed sources. */
 export interface Sources {
@@ -34,18 +56,26 @@ export function repoSources(root = REPO_DIR): Sources {
 function promptFiles(feature: ModelFeature, sources: Sources): string[] {
   const folder = `${FEATURES_DIR}/${feature}`;
   const parts = sources.list(folder).map((name) => `${folder}/${name}`);
-  const shared = feature === 'talk' ? [GUARDS_FILE, PHRASE_FILE] : [GUARDS_FILE];
+  const shared = [GUARDS_FILE, ...SETUP_FILES, ...(feature === 'talk' ? TALK_FILES : [])];
   return [`${folder}.ts`, ...parts.filter((path) => path.endsWith('.ts')).toSorted(), ...shared];
 }
 
 /** Where a node stands and how a value was typed say nothing about what the code does. */
 const LAYOUT_KEYS = new Set(['start', 'end', 'loc', 'range', 'raw', 'comments']);
 
+/** Types are gone before the code runs. */
+const typeOnly = z.union([
+  z.looseObject({ type: z.enum(['TSInterfaceDeclaration', 'TSTypeAliasDeclaration']) }),
+  z.looseObject({ importKind: z.literal('type') }),
+  z.looseObject({ exportKind: z.literal('type') }),
+]);
+
 function syntaxOf(path: string, code: string): string {
   const { program, errors } = parseSync(path, code, { preserveParens: false });
   if (errors.length > 0) throw new Error(`${path} does not parse: ${errors[0]?.message}`);
   return JSON.stringify(program, (key, value) => {
     if (LAYOUT_KEYS.has(key)) return undefined;
+    if (Array.isArray(value)) return value.filter((node) => !typeOnly.safeParse(node).success);
     // JSON has no bigint.
     return Object(value) instanceof BigInt ? `${value}n` : value;
   });
@@ -70,7 +100,7 @@ export function promptHash(feature: ModelFeature, sources: Sources = repoSources
   const parts = promptFiles(feature, sources).map(
     (path) => `${path}\n${stableText(syntaxOf(path, sources.read(path)))}`,
   );
-  return sha256(parts.join('\n'));
+  return sha256([...parts, ...libraryVersions(sources)].join('\n'));
 }
 
 export function itemsHashOf(json: string): string {

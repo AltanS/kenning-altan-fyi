@@ -94,8 +94,10 @@ interface NoteWords {
   settled: string;
   noMore: string;
   avoid: string;
+  say: string;
   fits: string;
   remark: string;
+  told: string;
 }
 
 const NOTE = {
@@ -104,7 +106,9 @@ const NOTE = {
     settled: 'Schon klar:',
     noMore: 'Frag nicht noch einmal danach.',
     avoid: 'Sag das nicht:',
+    say: 'Geh zuerst darauf ein, zum Beispiel so:',
     fits: 'Das kannst du jetzt sagen, wenn es passt:',
+    told: 'Reagiere zuerst kurz und freundlich auf diesen Satz.',
     remark: 'Reagiere nur auf diesen Satz, kurz und freundlich. Stell keine Frage und sag nichts aus der Liste oben.',
   },
   en: {
@@ -112,7 +116,9 @@ const NOTE = {
     settled: 'Already clear:',
     noMore: 'Do not ask about it again.',
     avoid: 'Do not say:',
+    say: 'First reply to that, for example:',
     fits: 'You can say this now, if it fits:',
+    told: 'First react to this sentence, short and friendly.',
     remark: 'React only to this sentence, short and friendly. Ask nothing and say nothing from the list above.',
   },
   es: {
@@ -120,7 +126,9 @@ const NOTE = {
     settled: 'Ya está claro:',
     noMore: 'No vuelvas a preguntar por eso.',
     avoid: 'No digas:',
+    say: 'Primero responde a eso, por ejemplo así:',
     fits: 'Puedes decir esto ahora, si va bien:',
+    told: 'Primero reacciona a esta frase, de forma corta y amable.',
     remark:
       'Reacciona solo a esta frase, de forma corta y amable. No preguntes nada y no digas nada de la lista de arriba.',
   },
@@ -129,7 +137,9 @@ const NOTE = {
     settled: 'Artık belli:',
     noMore: 'Bunu bir daha sorma.',
     avoid: 'Şunu söyleme:',
+    say: 'Önce buna karşılık ver, örneğin:',
     fits: 'Uygunsa şimdi bunu söyleyebilirsin:',
+    told: 'Önce bu cümleye kısa ve sıcak bir tepki ver.',
     remark: 'Yalnızca bu cümleye tepki ver, kısa ve sıcak. Soru sorma ve yukarıdaki listeden bir şey söyleme.',
   },
 } satisfies Record<Lang, NoteWords>;
@@ -149,21 +159,29 @@ export function systemText(card: TalkCard, address: Address): string {
 export interface Hints {
   /** One sentence for each settled answer. */
   settled: string[];
+  /** The author's replies to what the learner has just settled. */
+  sayings: string[];
   /** Lines of the card that fit now. A line that was used is not among them. */
   lines: string[];
-  /** The learner's line has nothing to do with the scene, so no line of the card fits. */
-  isRemark: boolean;
+  /**
+   * 'remark': the learner's line has nothing to do with the scene, so no line of the card fits. 'told': it settles
+   * something that the author wrote no reply for.
+   */
+  react: 'remark' | 'told' | null;
   /** What the guards refused a moment ago. */
   refused: string | null;
 }
 
-function noteText(lang: Lang, { settled, lines, isRemark, refused }: Hints): string {
+const quoted = (texts: string[]) => texts.map((text) => `"${text}"`).join(' / ');
+
+function noteText(lang: Lang, { settled, sayings, lines, react, refused }: Hints): string {
   const words = NOTE[lang];
   const parts = [
     settled.length > 0 && `${words.settled} ${settled.join(' ')} ${words.noMore}`,
-    isRemark && words.remark,
+    react !== null && words[react],
+    sayings.length > 0 && `${words.say} ${quoted(sayings)}`,
     refused !== null && `${words.avoid} "${refused}"`,
-    lines.length > 0 && `${words.fits} ${lines.map((line) => `"${line}"`).join(' / ')}`,
+    lines.length > 0 && `${words.fits} ${quoted(lines)}`,
   ].filter(Boolean);
   return parts.length === 0 ? '' : `\n\n(${words.note}: ${parts.join(' ')})`;
 }

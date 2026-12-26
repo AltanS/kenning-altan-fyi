@@ -27,6 +27,8 @@ interface Prompt {
   language: string;
   phrase: string;
   answer: string;
+  /** One rule for the fault that judges found in this language. */
+  rule?: string;
 }
 
 /**
@@ -38,6 +40,7 @@ const PROMPTS = new Map<Lang, Prompt>([
     'de',
     {
       language: 'German',
+      rule: '"Mein", "dein" and "unser" must fit the person: "ich ... mein", "wir ... unser". Food "schmeckt", it does not "gefällt".',
       phrase: 'Phrase: Angst haben vor (to be afraid of)',
       answer: 'Mein Sohn hat Angst vor Hunden.\nHast du Angst vor der Prüfung?',
     },
@@ -46,6 +49,7 @@ const PROMPTS = new Map<Lang, Prompt>([
     'en',
     {
       language: 'English',
+      rule: 'For something that goes on at the moment use "I am doing", not "I do". Use the phrase only with the given meaning.',
       phrase: 'Phrase: be good at (gut sein in)',
       answer: 'My sister is good at maths.\nI am not very good at football.',
     },
@@ -60,10 +64,11 @@ const PROMPTS = new Map<Lang, Prompt>([
   ],
 ]);
 
-function systemPrompt(language: string): string {
+function systemPrompt({ language, rule }: Prompt): string {
   return (
     `Write two short ${language} sentences that use the given phrase, for a learner at level A2.\n` +
     'Write what people really say in daily life. Every sentence must be complete, correct and make sense. Do not add words like "now" or "today" only to make a sentence longer.\n' +
+    (rule === undefined ? '' : `${rule}\n`) +
     'One sentence per line. No numbers, no translation, no other text.'
   );
 }
@@ -87,7 +92,7 @@ export function createMoreExamples(deps: FeatureDeps): MoreExamples {
       if (opened === null) return { state: 'absent' };
       signal?.throwIfAborted();
       const generated = await generateText(opened.model, {
-        system: systemPrompt(prompt.language),
+        system: systemPrompt(prompt),
         messages: [
           { role: 'user', content: prompt.phrase },
           { role: 'assistant', content: prompt.answer },
