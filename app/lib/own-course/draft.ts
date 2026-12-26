@@ -1,0 +1,104 @@
+/**
+ * What a model writes for an own course, step by step. The app turns it into the stored file of `format.ts`.
+ *
+ * These shapes go to the provider as strict JSON schemas. So every field is required, "nothing" is null, and
+ * no rule stands in the schema that some provider refuses, such as a minimum length: `check.ts` holds those.
+ * A plain union and not a discriminated one: zod writes that as `oneOf`, and Anthropic refuses `oneOf`.
+ * The descriptions are part of the prompt. A model reads them next to the field.
+ */
+import { z } from 'zod';
+
+const said = (text: string) => z.string().describe(text);
+
+export const wrongDraft = z.strictObject({
+  answer: said('A wrong answer that a learner would really give.'),
+  mistake: said('The id of the mistake from "mistakes".'),
+});
+
+const shared = {
+  situation: z.string().nullable().describe('One short sentence in the explanation language that is shown above the exercise. Needed when the meaning alone does not decide the answer, for example who saw it and who only heard it. Else null.'),
+  meaning: said('The meaning of the whole sentence in the explanation language, natural and complete.'),
+  wrong: z.array(wrongDraft),
+  why: z.string().nullable().describe('One extra sentence in the explanation language, only when the text of the mistake does not explain this answer. Else null.'),
+};
+const hint = z.string().nullable().describe('The base word that belongs into the gap, or a clue. null when the sentence is enough.');
+const answers = z.array(z.string()).describe('Every right answer, the most natural one first.');
+
+export const itemDraft = z.union([
+  z.strictObject({ type: z.literal('choose'), sentence: said('The sentence in the course language with exactly one ___ in it.'), hint, answer: said('The one right option.'), ...shared }),
+  z.strictObject({ type: z.literal('gap'), sentence: said('The sentence in the course language with exactly one ___ in it.'), hint, answers, ...shared }),
+  z.strictObject({ type: z.literal('order'), chips: z.array(z.string()).describe('The words of the sentence, 3 to 7 chips. Every answer uses each chip exactly once.'), answers, ...shared }),
+  z.strictObject({ type: z.literal('translate'), answers, ...shared }),
+]);
+
+export const planDraft = z.strictObject({
+  answer: z.enum(['course', 'ask', 'refuse']).describe('"course": you can teach this. "ask": the wish can mean two different things. "refuse": it is not about learning this language.'),
+  reply: z.string().nullable().describe('For "ask" one question to the learner, for "refuse" one sentence that says why. In the explanation language. null for "course".'),
+  title: said('The title in the explanation language, 50 characters or fewer.'),
+  goal: said('What the learner can do after the course, one sentence, starting with a verb.'),
+  name: said('What grammars call this topic, in the course language and in the explanation language.'),
+  level: z.enum(['A1', 'A2', 'B1', 'B2', 'C1']),
+  assumes: z.array(z.string()).describe('What the learner must know before, 0 to 4 short lines.'),
+  parts: z.array(
+    z.strictObject({
+      title: said('50 characters or fewer.'),
+      goal: said('One sentence, starting with a verb.'),
+      teaches: said('The one rule of this part, stated exactly, with the forms. This is a note for the writer of the part.'),
+      leavesOut: said('What belongs to a later part or to no part, so that no exercise needs it.'),
+    }),
+  ).describe('1 to 4 parts. Each one teaches one thing and builds on the ones before.'),
+});
+
+export const partDraft = z.strictObject({
+  rule: z.strictObject({
+    short: said('The rule in one sentence, 110 characters or fewer.'),
+    body: said('60 to 160 words in short paragraphs. Forms of the course language stand in {braces}.'),
+    table: z.strictObject({ head: z.array(z.string()), rows: z.array(z.array(z.string())) }).nullable().describe('Up to 8 rows that show the forms, bars around the changed part. null when a table does not help.'),
+    examples: z.array(z.strictObject({ target: said('A sentence in the course language, bars around the part the rule is about.'), meaning: said('Its meaning.') })).describe('4 examples.'),
+    mixUp: z
+      .strictObject({
+        one: z.strictObject({ target: z.string(), meaning: z.string(), says: said('What this one says, one short sentence.') }),
+        other: z.strictObject({ target: z.string(), meaning: z.string(), says: said('What the other one says, one short sentence.') }),
+      })
+      .nullable()
+      .describe('The pair that learners mix up, side by side. null when there is none.'),
+  }),
+  mistakes: z.array(z.strictObject({ id: said('Short, lower case, with hyphens.'), say: said('The rule behind the mistake in one or two sentences. It is shown after this wrong answer.') })).describe('3 to 6 mistakes that learners really make here.'),
+  words: z.array(z.strictObject({ word: said('Dictionary form, nouns with their article if the language has one.'), meaning: z.string() })).describe('Words in the exercises that a learner of this level may not know, up to 12.'),
+  items: z.array(itemDraft).describe('14 exercises.'),
+  dialogue: z
+    .strictObject({
+      title: z.string(),
+      setting: said('Who talks and where, one sentence in the explanation language.'),
+      lines: z.array(z.strictObject({ who: z.string(), text: said('One line in the course language, bars around the forms of the course.'), meaning: z.string() })),
+    })
+    .nullable()
+    .describe('A short talk that uses the rule as people do. Only when the task asks for it, else null.'),
+});
+
+export const solverDraft = z.strictObject({
+  solved: z.array(
+    z.strictObject({
+      id: z.string(),
+      answers: z.array(z.string()).describe('Up to 3 answers, the most natural one first.'),
+      remark: z.string().nullable().describe('Only when the exercise is unclear, unnatural or wrong: say what, in one sentence. Else null.'),
+    }),
+  ),
+});
+
+export const rulingDraft = z.strictObject({
+  rulings: z.array(
+    z.strictObject({
+      id: z.string(),
+      ruling: z.enum(['keep', 'replace', 'drop']).describe('"keep": the exercise is right and the solver is wrong. "replace": write it anew in "item". "drop": it cannot be saved.'),
+      because: said('One sentence.'),
+      item: itemDraft.nullable().describe('The whole new exercise for "replace", else null.'),
+    }),
+  ),
+});
+
+export type PlanDraft = z.infer<typeof planDraft>;
+export type PartDraft = z.infer<typeof partDraft>;
+export type ItemDraft = z.infer<typeof itemDraft>;
+export type SolverDraft = z.infer<typeof solverDraft>;
+export type RulingDraft = z.infer<typeof rulingDraft>;
