@@ -185,14 +185,14 @@
     },
     {
       "id": "en.a1.05.13", "type": "gap",
-      "sentence": "There ___ any shops in our village.",
-      "cue": "be, not",
+      "sentence": "___ any shops in our village.",
+      "cue": "there, be, not",
       "gloss": {"de": "In unserem Dorf gibt es keine Geschäfte.", "es": "En nuestro pueblo no hay tiendas.", "tr": "Köyümüzde hiç dükkân yok."},
-      "accepted": ["aren't"],
+      "accepted": ["There aren't"],
       "wrong": [
-        {"answer": "isn't", "tag": "en.there.agree"},
-        {"answer": "[haven't|hasn't]", "tag": "en.there.have"},
-        {"answer": "[not|no]", "tag": "en.be.missing"}
+        {"answer": "[There isn't|There's not]", "tag": "en.there.agree"},
+        {"answer": "[There haven't|There hasn't|It hasn't]", "tag": "en.there.have"},
+        {"answer": "[There not|There no]", "tag": "en.be.missing"}
       ]
     },
     {

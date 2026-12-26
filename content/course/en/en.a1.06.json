@@ -263,7 +263,7 @@
     {
       "id": "en.a1.06.21", "type": "translate",
       "gloss": {"de": "Meine Eltern haben einen kleinen Laden.", "es": "Mis padres tienen una tienda pequeña.", "tr": "Annemle babamın küçük bir dükkânı var."},
-      "accepted": ["My parents [have|have got] a [small|little] [shop|store]."],
+      "accepted": ["My parents [have|have got] a [small|little] [shop|store].", "My mother and father [have|have got] a [small|little] [shop|store]."],
       "wrong": [
         {"answer": "My parents [has|has got] a [small|little] [shop|store].", "tag": "en.verb.s-extra"},
         {"answer": "My parents [have|have got] [small|little] [shop|store].", "tag": "en.article.missing"}

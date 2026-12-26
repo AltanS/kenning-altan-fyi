@@ -1,0 +1,5 @@
+[
+  {"item":"en.a1.12.01","answer":"Shall I help you?","reason":"Right English, but it is a question, the gloss says I help you, and this is a choose item and it is not one of the options."},
+  {"item":"en.a1.12.03","answer":"I would like","reason":"The same meaning as the key, but this is a choose item and only the short form, I'd like, is an option."},
+  {"item":"en.a1.12.09","answer":"will want","reason":"Another meaning: will want is about the future, and the gloss says that she wants the dog now. The item names this error."}
+]

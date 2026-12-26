@@ -1,0 +1,7 @@
+[
+  {"item":"en.a1.06.02","answer":"My father's","reason":"Right English, but it leaves out the car, and this is a choose item and it is not one of the options."},
+  {"item":"en.a1.06.04","answer":"her","reason":"Wrong: the owner is Diego, a man, so the word is his. The item names this error."},
+  {"item":"en.a1.06.06","answer":"Do","reason":"Wrong: got stands in the sentence already, so the question starts with Have. The item names this error."},
+  {"item":"en.a1.06.07","answer":"her","reason":"Wrong: the owner is Paul, a man, so the word is his, also before sister. The item names this error."},
+  {"item":"en.a1.06.15","answer":"Does","reason":"Wrong: got stands in the sentence already, so the question starts with Has. The item names this error."}
+]

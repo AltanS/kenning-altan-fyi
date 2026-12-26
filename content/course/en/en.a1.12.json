@@ -118,7 +118,7 @@
     {
       "id": "en.a1.12.07", "type": "gap",
       "sentence": "My parents ___ their house soon.",
-      "cue": "go, sell",
+      "cue": "going to, sell",
       "gloss": {"de": "Meine Eltern verkaufen bald ihr Haus.", "es": "Mis padres van a vender su casa pronto.", "tr": "Annemle babam yakında evlerini satacak."},
       "accepted": ["are going to sell", "are selling"],
       "wrong": [
@@ -153,7 +153,7 @@
     {
       "id": "en.a1.12.10", "type": "gap",
       "sentence": "Tonight ___ at home.",
-      "cue": "I, go, stay",
+      "cue": "I, going to, stay",
       "gloss": {"de": "Heute Abend bleibe ich zu Hause, das habe ich so geplant.", "es": "Esta noche me voy a quedar en casa.", "tr": "Bu akşam evde kalacağım, planım bu."},
       "accepted": ["I am going to stay", "I am staying"],
       "wrong": [
@@ -225,7 +225,7 @@
     {
       "id": "en.a1.12.16", "type": "gap",
       "sentence": "We ___ a baby in May.",
-      "cue": "go, have",
+      "cue": "going to, have",
       "gloss": {"de": "Wir bekommen im Mai ein Baby.", "es": "Vamos a tener un bebé en mayo.", "tr": "Mayısta bebeğimiz olacak."},
       "accepted": ["are going to have", "are having"],
       "wrong": [
