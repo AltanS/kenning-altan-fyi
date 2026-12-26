@@ -194,10 +194,16 @@ describe('score', () => {
     assert.throws(() => scored({ judges: [judged('a'), judged('a')] }), /a judged row 1 twice/);
   });
 
-  it('lets a reader decide over judges', () => {
-    const judges = [judged('a', { 1: 'wrong', 2: 'wrong' }), judged('b', { 1: 'wrong', 2: 'wrong' })];
-    const entry = entryFor({ judges, readers: [reader()] });
-    assert.deepEqual([entry.wrong, entry.pass, entry.readBy], [0, true, 'Ada']);
+  it('lets a reader close what the judges passed, and not open what they failed', () => {
+    const twoWrong = [judged('a', { 1: 'wrong', 2: 'wrong' }), judged('b', { 1: 'wrong', 2: 'wrong' })];
+    const kept = entryFor({ judges: twoWrong, readers: [reader()] });
+    assert.deepEqual([kept.pass, kept.readBy], [false, 'Ada']);
+    assert.equal(kept.cannotPass, 'the judges found 2 wrong and 0 misfit of 60');
+    const fine = [judged('a'), judged('b')];
+    const passed = entryFor({ judges: fine, readers: [reader()] });
+    assert.deepEqual([passed.pass, passed.cannotPass], [true, undefined]);
+    const closed = entryFor({ judges: fine, readers: [reader({}, 2)] });
+    assert.deepEqual([closed.pass, closed.wrong], [false, 2]);
   });
 
   it('calls nothing clean that nobody has judged', () => {
