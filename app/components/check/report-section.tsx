@@ -10,7 +10,8 @@ import type { TestRun } from './use-test-run';
 function testFacts(run: TestRun | null): ReportFacts['test'] {
   if (run === null) return null;
   const { from, to, readyMs, sentences, failure, browserRefused } = run;
-  return { from, to, readyMs, failure, browserRefused, times: sentences.map(({ ms }) => ms), engines: sentences.map(({ engine }) => engine) };
+  const offer = sentences.find((sentence) => sentence.offer !== null)?.offer ?? null;
+  return { from, to, readyMs, failure, browserRefused, offer, times: sentences.map(({ ms }) => ms), engines: sentences.map(({ engine }) => engine) };
 }
 
 export function ReportSection({ facts, run }: { facts: DeviceFacts; run: TestRun | null }) {

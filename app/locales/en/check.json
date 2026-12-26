@@ -37,7 +37,7 @@
     "preparing": "Getting ready…",
     "preparingPercent": "Getting ready, {{percent}} %…",
     "running": "Translating, {{done}} of {{total}} done.",
-    "done": "Ready after {{ready}} s. A typical sentence took {{typical}} ms. Translator: {{translator}}.",
+    "done": "First answer after {{ready}} s. A typical sentence took {{typical}} ms. Translator: {{translator}}.",
     "ms": "{{ms}} ms",
     "failed": {
       "not-ready": "No translator is ready on this device.",
@@ -53,7 +53,9 @@
       "metered": "The download waits because the connection is metered.",
       "unknown": "The test failed. Copy the result and send it with a bug report."
     },
-    "browserRefused": "Your browser’s own translator would not start, so Kenning’s is tested."
+    "browserRefused": "Your browser’s own translator would not start, so Kenning’s is tested.",
+    "offer": "A better translator for this pair can be used.",
+    "getBetter": "Get the better translation"
   },
   "model": {
     "title": "Language model",

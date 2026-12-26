@@ -102,6 +102,50 @@ describe('translate', () => {
   });
 });
 
+const tap = () => Promise.reject(new EngineError('needs-tap'));
+
+describe('an installed engine answers at once, the better one is an offer', () => {
+  const request = { text: 'a', from: 'de', to: 'en' } as const;
+
+  it('answers with Bergamot when Chrome needs a tap, and offers Chrome', async () => {
+    const { translator, log } = setup({ translate: tap, prepare: tap });
+
+    const result = await translator.translate(request);
+    await translator.prepare('de', 'en');
+
+    assert.deepEqual([result.engine, result.offer], ['bergamot', { engine: 'browser', needs: 'tap' }]);
+    assert.deepEqual(log, ['browser translate', 'bergamot translate', 'browser prepare']);
+  });
+
+  it('offers Chrome while its pack is not downloaded', async () => {
+    const { translator } = setup({ status: { state: 'needs-download' } });
+
+    assert.deepEqual((await translator.translate(request)).offer, { engine: 'browser', needs: 'download' });
+  });
+
+  it('offers nothing when Chrome is ready', async () => {
+    const result = await setup().translator.translate(request);
+
+    assert.equal(result.engine, 'browser');
+    assert.equal('offer' in result, false);
+  });
+
+  it('asks for the tap only when nothing is ready', async () => {
+    const missing = { status: { state: 'needs-download' } } as const;
+    const { translator } = setup({ ...missing, prepare: tap }, missing);
+
+    await assert.rejects(translator.translate(request), TranslatorNotReady);
+    await assert.rejects(translator.prepare('de', 'en'), new EngineError('needs-tap'));
+  });
+
+  it('answers in the same request when Chrome fails while running, with no offer', async () => {
+    const result = await setup({ translate: fail('broken') }).translator.translate(request);
+
+    assert.equal(result.engine, 'bergamot');
+    assert.equal('offer' in result, false);
+  });
+});
+
 describe('prepare', () => {
   it('reaches the browser engine before it returns', async () => {
     const { translator, log } = setup();
@@ -129,13 +173,13 @@ describe('prepare', () => {
     await done;
   });
 
-  it('goes on with Bergamot when the browser engine fails, but not when it needs a tap', async () => {
+  it('goes on with Bergamot when the browser engine fails, but does not download it for a missing tap', async () => {
     const broken = setup({ prepare: fail('broken') });
     await broken.translator.prepare('de', 'en');
     assert.deepEqual(broken.log, ['browser prepare', 'bergamot prepare']);
-    const tap = setup({ prepare: () => Promise.reject(new EngineError('needs-tap')) });
-    await assert.rejects(tap.translator.prepare('de', 'en'), new EngineError('needs-tap'));
-    assert.deepEqual(tap.log, ['browser prepare']);
+    const waiting = setup({ prepare: () => Promise.reject(new EngineError('needs-tap')) }, { status: { state: 'needs-download' } });
+    await assert.rejects(waiting.translator.prepare('de', 'en'), new EngineError('needs-tap'));
+    assert.deepEqual(waiting.log, ['browser prepare']);
   });
 
   it('goes straight to Bergamot when the last status said there is no browser engine', async () => {

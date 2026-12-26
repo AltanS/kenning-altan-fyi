@@ -27,8 +27,9 @@ function input(changes: Partial<TestInput> = {}): Faked {
     sentences: ['eins', 'zwei'],
     signal: new AbortController().signal,
     now: () => 0,
+    getReady: true,
     onProgress: () => undefined,
-    onReady: () => undefined,
+    onFirstAnswer: () => undefined,
     onSentence: () => undefined,
     ...changes,
   };
@@ -42,6 +43,31 @@ describe('runTest', () => {
     void runTest(value);
 
     assert.deepEqual(calls, ['prepare']);
+  });
+
+  it('asks what is installed at once, and passes its offer on', async () => {
+    const offers: (string | null)[] = [];
+    const { calls, value } = input({
+      getReady: false,
+      translator: {
+        prepare: async () => assert.fail('nothing has to be got ready'),
+        translate: async ({ text }) => ({
+          text,
+          engine: 'bergamot',
+          role: 'first',
+          weak: false,
+          pivot: null,
+          registerUnknown: false,
+          ms: 1,
+          offer: { engine: 'browser', needs: 'tap' },
+        }),
+      },
+      onSentence: ({ offer }) => offers.push(offer?.needs ?? null),
+    });
+
+    await runTest(value);
+
+    assert.deepEqual([calls, offers], [[], ['tap', 'tap']]);
   });
 
   it('reports each sentence with its time, one after the other', async () => {

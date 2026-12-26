@@ -110,7 +110,21 @@ export interface TranslationRequest {
   onPart?: (textSoFar: string) => void;
 }
 
+/**
+ * A better engine than the one that answered, per the order of EngineChoice.first. The answer stands: a screen
+ * offers this beside it, and calls prepare() inside the tap.
+ */
+export interface EngineOffer {
+  engine: TranslationEngineId;
+  /** 'download': it has to be fetched first. 'tap': it is on the device, and the browser starts it only on a tap. */
+  needs: 'tap' | 'download';
+  /** Size of the download. The browser engine reports none. */
+  bytes?: number;
+}
+
 export interface TranslationResult {
+  /** Only from Translator.translate, never from one engine. Absent when the best engine answered. */
+  offer?: EngineOffer;
   text: string;
   engine: TranslationEngineId;
   /** 'second' carries the mark "On-device AI". A screen never guesses this from the engine id. */

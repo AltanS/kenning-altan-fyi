@@ -31,7 +31,7 @@ const FACTS: ReportFacts = {
   persisted: false,
   voiceCounts: [{ lang: 'de', count: 2 }],
   pairs: [{ from: 'de', to: 'en', translator: 'bergamot', reason: 'browser-not-loaded', pack: 'here', packBytes: null }],
-  test: { from: 'de', to: 'en', readyMs: 1234.4, times: [20.6, 13.2], engines: ['bergamot', 'bergamot'], failure: null, browserRefused: false },
+  test: { from: 'de', to: 'en', readyMs: 1234.4, times: [20.6, 13.2], engines: ['bergamot', 'bergamot'], failure: null, browserRefused: false, offer: null },
 };
 
 describe('reportText', () => {
@@ -49,9 +49,9 @@ describe('reportText', () => {
   });
 
   it('says so when the test failed', () => {
-    const failed = { ...FACTS, test: { from: 'de', to: 'en', readyMs: null, times: [], engines: [], failure: 'network', browserRefused: false } } satisfies ReportFacts;
+    const failed = { ...FACTS, test: { from: 'de', to: 'en', readyMs: null, times: [], engines: [], failure: 'network', browserRefused: false, offer: null } } satisfies ReportFacts;
 
-    assert.match(reportText(failed), /ready after never[\s\S]*test failed: network/);
+    assert.match(reportText(failed), /first answer after never[\s\S]*test failed: network/);
   });
 
   it('names a browser without brands from its user agent', () => {
