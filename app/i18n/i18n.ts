@@ -6,16 +6,8 @@
  * here, the PWA keeps working fully offline in either language without a
  * separate cache entry for the translations.
  *
- * THREE namespaces. `common` is the whole UI and is loaded on every page.
- * `legal` is the second, and it earned its place the way the rule above says
- * one has to: the imprint, privacy and terms pages carry more prose than the
- * rest of the app put together, none of it is read on any other screen, and a
- * translation run over the legal documents must not be able to disturb a nav
- * label. `welcome` is the third, on the same argument: it is the copy of the
- * one screen a visitor with no account sees, it is read nowhere else, and a
- * rewrite of the front door must not be able to reach a nav label either.
- * Route components ask for either one explicitly, as `useTranslation('legal')`
- * or `useTranslation('welcome')`.
+ * The namespaces and their catalogs are listed in `catalogs.ts`. A component asks
+ * for one by name, as `useTranslation('legal')`, and gets `common` otherwise.
  *
  * Detection is pinned to the COOKIE ONLY. The server renders from that same
  * cookie and nothing else (see `app/i18n/language-prefs.ts`), so any additional
@@ -28,26 +20,18 @@ import i18next from 'i18next';
 import LanguageDetector from 'i18next-browser-languagedetector';
 import { initReactI18next } from 'react-i18next';
 
+import { CATALOGS, DEFAULT_NAMESPACE, NAMESPACES } from './catalogs';
 import { DEFAULT_LANGUAGE, LANGUAGE_COOKIE, SUPPORTED_LANGUAGES } from './language-prefs';
-import enCommon from '../locales/en/common.json';
-import deCommon from '../locales/de/common.json';
-import enLegal from '../locales/en/legal.json';
-import deLegal from '../locales/de/legal.json';
-import enWelcome from '../locales/en/welcome.json';
-import deWelcome from '../locales/de/welcome.json';
 
 void i18next
   .use(LanguageDetector)
   .use(initReactI18next)
   .init({
-    resources: {
-      en: { common: enCommon, legal: enLegal, welcome: enWelcome },
-      de: { common: deCommon, legal: deLegal, welcome: deWelcome },
-    },
+    resources: CATALOGS,
     fallbackLng: DEFAULT_LANGUAGE,
     supportedLngs: [...SUPPORTED_LANGUAGES],
-    defaultNS: 'common',
-    ns: ['common', 'legal', 'welcome'],
+    defaultNS: DEFAULT_NAMESPACE,
+    ns: [...NAMESPACES],
     detection: {
       order: ['cookie'],
       lookupCookie: LANGUAGE_COOKIE,

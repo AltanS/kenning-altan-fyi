@@ -1,0 +1,14 @@
+{
+  "action": "Explain this sentence",
+  "writing": "Reading the sentence...",
+  "heading": "Notes on this sentence",
+  "foot": "Written by a model on this device. It can be wrong.",
+  "keep": "Keep on the page",
+  "kept": "Kept with this entry.",
+  "hide": "Something is off, hide it",
+  "hiddenToast": "Hidden.",
+  "noNotes": "The model gave no notes we can show for this sentence. The word list still answers each word.",
+  "offer": "This laptop can also explain sentences and talk with you. That needs one download of 2.39 GB.",
+  "offerAction": "See what it does",
+  "offerNo": "No, thank you"
+}

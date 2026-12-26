@@ -34,35 +34,8 @@
  */
 import { z } from 'zod';
 import { APP_NAME } from '../lib/app-name';
+import { CATALOGS, DEFAULT_NAMESPACE, NAMESPACES, type Catalog, type Namespace } from './catalogs';
 import { DEFAULT_LANGUAGE, isLanguageCode, type LanguageCode } from './language-prefs';
-import enCommon from '../locales/en/common.json';
-import deCommon from '../locales/de/common.json';
-import enLegal from '../locales/en/legal.json';
-import deLegal from '../locales/de/legal.json';
-import enWelcome from '../locales/en/welcome.json';
-import deWelcome from '../locales/de/welcome.json';
-
-/** A translation catalog: nested objects bottoming out in strings. */
-type Catalog = { readonly [key: string]: string | Catalog };
-
-/**
- * Every shipped catalog, keyed by language and then by NAMESPACE. Static
- * imports, the same bundles `i18n.ts` feeds i18next, so a title can never drift
- * from the rest of the UI.
- */
-const CATALOGS = {
-  en: { common: enCommon, legal: enLegal, welcome: enWelcome },
-  de: { common: deCommon, legal: deLegal, welcome: deWelcome },
-} satisfies Record<LanguageCode, Record<Namespace, Catalog>>;
-
-/** The namespaces `i18n.ts` registers, and the only ones a key may name. */
-const NAMESPACES = ['common', 'legal', 'welcome'] as const;
-
-/** One of the registered namespaces. */
-type Namespace = (typeof NAMESPACES)[number];
-
-/** The namespace a bare key without a `ns:` prefix is looked up in, as in `i18n.ts`. */
-const DEFAULT_NAMESPACE: Namespace = 'common';
 
 /** Narrows an arbitrary prefix to a registered namespace. */
 function isNamespace(value: string): value is Namespace {

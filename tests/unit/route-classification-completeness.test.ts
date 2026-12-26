@@ -14,8 +14,7 @@
  *
  *   So the test is a forcing function with a loud remedy, not a proof. A new
  *   file fails it, and the only way to make it pass is to write down which of
- *   the seven mechanisms guards the file, which is a sentence somebody has to
- *   mean.
+ *   the mechanisms guards the file, which is a sentence somebody has to mean.
  *
  * BOTH DIRECTIONS ARE CHECKED. A missing entry is the important one, and a
  * STALE entry matters too: a classification for a deleted file is a line of the
@@ -24,7 +23,9 @@
  *
  * THE ENUMERATION IS FROM THE FILE SYSTEM, not from `app/routes.ts`. A file
  * that exists but is not registered is precisely the kind of thing that should
- * be noticed rather than skipped, and `_admin.tsx` is one today.
+ * be noticed rather than skipped. The last cases then compare the two: an
+ * `unlinked` file that `app/routes.ts` still serves is a live screen the
+ * manifest calls dead, and that is worse than no entry at all.
  *
  * NO ENVIRONMENT PRECONDITION. This is a unit test: it reads the repository and
  * imports one module with no server imports in it.
@@ -33,8 +34,15 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
+import type { RouteConfigEntry } from '@react-router/dev/routes';
 
-import { CLASSIFIED_ROUTE_FILES, PUBLIC_ROUTE_FILES, ROUTE_CLASSIFICATION } from '../../app/lib/route-classification';
+import {
+  CLASSIFIED_ROUTE_FILES,
+  PUBLIC_ROUTE_FILES,
+  ROUTE_CLASSIFICATION,
+  type RouteAccess,
+} from '../../app/lib/route-classification';
+import routes from '../../app/routes';
 
 /** Resolved from this module's own location, so the working directory is irrelevant. */
 const ROUTES_DIR = resolve(import.meta.dirname, '../../app/routes');
@@ -59,10 +67,41 @@ function listRouteFiles(): string[] {
 
 const REMEDY =
   'Add it to ROUTE_CLASSIFICATION in app/lib/route-classification.ts with the mechanism that guards it: ' +
-  "'public', 'landing-loader-split', 'gated-layout', 'gated-inline', 'bearer-token', 'module', 'unrouted' or " +
-  "'dev-only'. " +
+  "'public', 'landing-loader-split', 'gated-layout', 'gated-inline', 'bearer-token', 'module', 'unrouted', " +
+  "'unlinked' or 'dev-only'. " +
   'A route nobody classified is a route nobody decided about, and the last one of those cost this product ' +
   'an open enrichment queue at /?q=.';
+
+/**
+ * Whether `app/routes.ts` registers a file of each class. `null` means it
+ * depends on the environment. A record rather than a list, so a new class does
+ * not compile until somebody answers the question for it.
+ */
+const IS_REGISTERED = {
+  public: true,
+  'landing-loader-split': true,
+  'gated-layout': true,
+  'gated-inline': true,
+  'bearer-token': true,
+  module: false,
+  unrouted: false,
+  unlinked: false,
+  'dev-only': null,
+} satisfies Record<RouteAccess, boolean | null>;
+
+/** Every route module the config registers, layouts included, relative to `app/routes/`. */
+function registeredFiles(entries: readonly RouteConfigEntry[]): string[] {
+  return entries.flatMap((entry) => [entry.file.replace(/^routes\//, ''), ...registeredFiles(entry.children ?? [])]);
+}
+
+type ClassifiedFile = { file: string; access: RouteAccess };
+
+/** The files whose class and whose place in the routing tree contradict each other. */
+function contradictions(classified: readonly ClassifiedFile[], registered: ReadonlySet<string>): string[] {
+  return classified
+    .filter(({ file, access }) => IS_REGISTERED[access] !== null && IS_REGISTERED[access] !== registered.has(file))
+    .map(({ file, access }) => `${file} is '${access}' and ${registered.has(file) ? 'is' : 'is not'} registered`);
+}
 
 describe('route classification completeness', () => {
   it('finds route files to check, so the guard cannot pass on an empty list', () => {
@@ -90,6 +129,33 @@ describe('route classification completeness', () => {
       `Classified but absent from app/routes/: ${stale.join(', ')}. Remove the entry: a classification for ` +
         'a file that does not exist is a line of the public-surface audit that describes nothing.',
     );
+  });
+
+  it('agrees with app/routes.ts about which files are routed at all', () => {
+    const classified = Object.entries(ROUTE_CLASSIFICATION).map(([file, { access }]) => ({ file, access }));
+
+    assert.deepEqual(
+      contradictions(classified, new Set(registeredFiles(routes))),
+      [],
+      'A file that leaves app/routes.ts and stays in the tree becomes \'unlinked\'. A file that comes back needs ' +
+        'the class of the mechanism that guards it now.',
+    );
+  });
+
+  it('catches an unlinked file that is still served, and a live one that is not (guards the comparison)', () => {
+    // No file is unlinked yet, so the case above cannot show that it would
+    // notice one. These four can.
+    const classified = [
+      { file: 'old-and-gone.tsx', access: 'unlinked' },
+      { file: 'old-and-served.tsx', access: 'unlinked' },
+      { file: 'live.tsx', access: 'public' },
+      { file: 'forgotten.tsx', access: 'gated-layout' },
+    ] satisfies ClassifiedFile[];
+
+    assert.deepEqual(contradictions(classified, new Set(['old-and-served.tsx', 'live.tsx'])), [
+      "old-and-served.tsx is 'unlinked' and is registered",
+      "forgotten.tsx is 'gated-layout' and is not registered",
+    ]);
   });
 
   it('gives every entry a reason a reader can act on', () => {

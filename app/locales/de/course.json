@@ -1,0 +1,16 @@
+{
+  "heading": "{{language}}-Kurs",
+  "intro": "Zwölf Einheiten. Jede ist eine Regel auf einer Karte und Übungen mit geprüften Antworten.",
+  "stateDone": "In deinen Übungen",
+  "stateNow": "Du bist hier",
+  "stateLater": "Nach Einheit {{n}}",
+  "machineChecked": "Von zwei Modellen und einem Grammatikwerkzeug geprüft. Noch hat niemand, der die Sprache fließend liest, diesen Kurs gelesen.",
+  "openRule": "Regel öffnen",
+  "yourWords": "Die Regel an deinen eigenen Wörtern",
+  "yourWordsBody": "Erstellt aus deiner Seite mit der Formentabelle.",
+  "examples": "Beispiele",
+  "confused": "Leicht zu verwechseln",
+  "practiseThis": "Diese Regel üben",
+  "allUnits": "Alle Einheiten",
+  "unit": "Einheit {{n}}"
+}

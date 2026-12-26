@@ -1,0 +1,20 @@
+{
+  "goal": "Your goal",
+  "phrases": "Phrases to use",
+  "phraseUsed": "used",
+  "useLine": "Use this line",
+  "mark": "On-device AI plays the other person. It can say odd things. It does not check your language.",
+  "turn": "Turn {{n}} of {{total}}",
+  "you": "You",
+  "inputLabel": "Your line in {{language}}",
+  "send": "Say it",
+  "writing": "Writing...",
+  "finish": "Finish",
+  "endTitle": "You said {{used}} of {{total}} phrases.",
+  "endTry": "Still to try",
+  "endUsed": "You used",
+  "lineFor": "A written line for it",
+  "backToPractice": "Back to practice",
+  "again": "Talk again",
+  "stopped": "The model stopped in the middle. Your lines are kept."
+}

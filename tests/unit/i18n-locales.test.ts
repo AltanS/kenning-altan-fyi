@@ -31,6 +31,8 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { z } from 'zod';
 
+import { CATALOGS, NAMESPACES } from '../../app/i18n/catalogs';
+import { SUPPORTED_LANGUAGES } from '../../app/i18n/language-prefs';
 import type { JsonObject, JsonValue } from '../../app/lib/json';
 
 const REPO_ROOT = fileURLToPath(new URL('../../', import.meta.url));
@@ -153,9 +155,6 @@ const namespaces = readdirSync(join(REPO_ROOT, LOCALES_DIRECTORY, REFERENCE_LOCA
   .map((entry) => entry.name.replace(/\.json$/, ''))
   .toSorted();
 
-/** Namespaces the app ships today. A missing one is a packaging bug. */
-const REQUIRED_NAMESPACES = ['common', 'legal', 'welcome'];
-
 /**
  * The size the reference catalog of a LARGE namespace has to clear, so that a
  * discovery which read nothing cannot pass every assertion below.
@@ -185,9 +184,12 @@ describe('i18n locale catalogs', () => {
     for (const required of REQUIRED_LOCALES) {
       assert.ok(locales.includes(required), `expected a "${required}" locale directory, found: ${locales.join(', ')}`);
     }
-    for (const required of REQUIRED_NAMESPACES) {
-      assert.ok(namespaces.includes(required), `expected a "${required}" namespace, found: ${namespaces.join(', ')}`);
-    }
+    assert.deepEqual(
+      namespaces,
+      NAMESPACES.toSorted(),
+      'The files in app/locales/en and the names in app/i18n/catalogs.ts differ. A file nobody registered renders ' +
+        'its raw keys on screen.',
+    );
     // A discovery that reads nothing would pass every assertion below.
     for (const namespace of namespaces) {
       const reference = catalogFor(REFERENCE_LOCALE, namespace);
@@ -196,6 +198,22 @@ describe('i18n locale catalogs', () => {
         reference.values.size >= floor,
         `expected at least ${floor} key(s) in ${reference.file}, flattened ${reference.values.size}`,
       );
+    }
+  });
+
+  it('registers every file under its own namespace and its own language', () => {
+    // The registry is a long block of imports that differ in two letters, so a
+    // swapped pair typechecks and ships German copy to an English reader.
+    for (const locale of SUPPORTED_LANGUAGES) {
+      for (const namespace of NAMESPACES) {
+        const file = `${LOCALES_DIRECTORY}/${locale}/${namespace}.json`;
+        const onDisk = LocaleTreeSchema.parse(JSON.parse(readFileSync(join(REPO_ROOT, file), 'utf8')));
+        assert.deepEqual(
+          CATALOGS[locale][namespace],
+          onDisk,
+          `${file} is not what the app loads as ${locale}/${namespace}.`,
+        );
+      }
     }
   });
 
