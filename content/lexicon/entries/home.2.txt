@@ -1,0 +1,270 @@
+[floor.ground]
+ex: Your book is on the *floor*. | Dein Buch liegt auf dem *Boden*. | Tu libro está en el *suelo*. | Kitabın *yerde*.
+en: near ground
+de: also Fußboden; pl Böden; near Stock
+es: also piso; near planta
+tr: also zemin; near kat
+
+[sofa]
+ex: The cat sleeps on the *sofa*. | Die Katze schläft auf dem *Sofa*. | El gato duerme en el *sofá*. | Kedi *kanepede* uyuyor.
+en: also couch
+de: also Couch; pl Sofas
+tr: also divan; near koltuk
+
+[mirror]
+ex: The *mirror* is in the bathroom. | Der *Spiegel* ist im Badezimmer. | El *espejo* está en el baño. | *Ayna* banyoda.
+de: pl Spiegel
+
+[stay.remain]
+ex: I often *stay* at home. | Ich *bleibe* oft zu Hause. | *Me quedo* a menudo en casa. | Sık sık evde *kalıyorum*.
+en: near remain
+es: near permanecer
+
+[sit]
+ex: The cat is *sitting* on the table. | Die Katze *sitzt* auf dem Tisch. | El gato *está sentado* en la mesa. | Kedi masanın üstünde *oturuyor*.
+en: near sit down
+de: near sich setzen
+es: near sentarse
+
+[lie.position]
+ex: The dog is *lying* on the sofa. | Der Hund *liegt* auf dem Sofa. | El perro *está tumbado* en el sofá. | Köpek kanepede *yatıyor*.
+en: near lie down; past lay; part lain
+de: near sich hinlegen
+es: also estar acostado; near tumbarse
+tr: near uzanmak
+
+[hang]
+ex: The picture *hangs* on the wall. | Das Bild *hängt* an der Wand. | El cuadro *está colgado* en la pared. | Resim duvarda *asılı duruyor*.
+es: also colgar
+tr: also asılı olmak
+
+[stairs]
+ex: The *stairs* are very old. | Die *Treppe* ist sehr alt. | La *escalera* es muy vieja. | *Merdiven* çok eski.
+en: also staircase
+de: pl Treppen
+es: also escaleras
+
+[lift]
+ex: We're taking the *lift*. | Wir nehmen den *Aufzug*. | Tomamos el *ascensor*. | *Asansöre* biniyoruz.
+en: also elevator
+de: also Fahrstuhl, Lift; pl Aufzüge
+es: also elevador
+
+[roof]
+ex: The cat is on the *roof*. | Die Katze ist auf dem *Dach*. | El gato está en el *tejado*. | Kedi *çatıda*.
+de: pl Dächer
+es: also techo
+tr: also dam
+
+[balcony]
+ex: We eat on the *balcony* in summer. | Im Sommer essen wir auf dem *Balkon*. | En verano comemos en el *balcón*. | Yazın *balkonda* yemek yiyoruz.
+de: pl Balkone
+
+[floor.storey]
+ex: Our flat is on the second *floor*. | Unsere Wohnung ist im zweiten *Stock*. | Nuestro piso está en la segunda *planta*. | Dairemiz ikinci *katta*.
+en: also storey
+de: also Stockwerk, Etage; pl Stockwerke
+es: also piso
+
+[dining-room]
+ex: The *dining room* is next to the kitchen. | Das *Esszimmer* ist neben der Küche. | El *comedor* está al lado de la cocina. | *Yemek odası* mutfağın yanında.
+de: pl Esszimmer
+
+[garage]
+ex: The car is in the *garage*. | Das Auto steht in der *Garage*. | El coche está en el *garaje*. | Araba *garajda*.
+de: pl Garagen
+es: also cochera
+
+[shelf]
+ex: My books are on the *shelf*. | Meine Bücher sind im *Regal*. | Mis libros están en la *estantería*. | Kitaplarım *rafta*.
+en: also bookshelf, bookcase
+de: also Bücherregal; pl Regale
+es: also estante
+tr: also kitaplık
+
+[desk]
+ex: My computer is on the *desk*. | Mein Computer steht auf dem *Schreibtisch*. | Mi ordenador está en el *escritorio*. | Bilgisayarım *çalışma masasında*.
+de: near Tisch; pl Schreibtische
+es: near mesa
+tr: also yazı masası; near masa
+
+[armchair]
+ex: My grandfather is sleeping in the *armchair*. | Mein Großvater schläft im *Sessel*. | Mi abuelo duerme en el *sillón*. | Büyükbabam *koltukta* uyuyor.
+en: near chair
+de: near Stuhl; pl Sessel
+es: near sofá, silla
+tr: near kanepe
+
+[curtain]
+ex: The *curtains* are yellow. | Die *Vorhänge* sind gelb. | Las *cortinas* son amarillas. | *Perdeler* sarı.
+de: also Gardine; pl Vorhänge
+
+[carpet]
+ex: There is a red *carpet* in the bedroom. | Im Schlafzimmer liegt ein roter *Teppich*. | En el dormitorio hay una *alfombra* roja. | Yatak odasında kırmızı bir *halı* var.
+en: also rug
+de: pl Teppiche
+tr: near kilim
+
+[pillow]
+ex: This *pillow* is too soft. | Dieses *Kissen* ist zu weich. | Esta *almohada* es demasiado blanda. | Bu *yastık* çok yumuşak.
+en: near cushion
+de: also Kopfkissen; pl Kissen
+es: near cojín
+
+[blanket]
+ex: I'm cold, is there a *blanket*? | Mir ist kalt, gibt es eine *Decke*? | Tengo frío, ¿hay una *manta*? | Üşüyorum, bir *battaniye* var mı?
+de: also Wolldecke, Bettdecke; pl Decken
+es: also cobija, frazada
+tr: near yorgan
+
+[towel]
+ex: Where is my *towel*? | Wo ist mein *Handtuch*? | ¿Dónde está mi *toalla*? | *Havlum* nerede?
+de: pl Handtücher
+
+[soap]
+ex: There is no *soap* in the bathroom. | Im Badezimmer ist keine *Seife*. | No hay *jabón* en el baño. | Banyoda *sabun* yok.
+de: pl Seifen
+
+[washing-machine]
+ex: The *washing machine* is full. | Die *Waschmaschine* ist voll. | La *lavadora* está llena. | *Çamaşır makinesi* dolu.
+en: also washer
+de: pl Waschmaschinen
+
+[dishwasher]
+ex: The plates are in the *dishwasher*. | Die Teller sind in der *Spülmaschine*. | Los platos están en el *lavavajillas*. | Tabaklar *bulaşık makinesinde*.
+de: also Geschirrspüler, Geschirrspülmaschine; pl Spülmaschinen
+es: also lavaplatos
+
+[oven]
+ex: The chicken is in the *oven*. | Das Hähnchen ist im *Backofen*. | El pollo está en el *horno*. | Tavuk *fırında*.
+de: also Ofen; pl Backöfen
+
+[cooker]
+ex: The new *cooker* was very expensive. | Der neue *Herd* war sehr teuer. | La nueva *cocina* fue muy cara. | Yeni *ocak* çok pahalıydı.
+en: also stove, hob
+de: near Ofen; pl Herde
+es: also estufa, fogón
+tr: near fırın
+
+[bin]
+ex: This *bin* is full. | Dieser *Mülleimer* ist voll. | Este *cubo de basura* está lleno. | Bu *çöp kutusu* dolu.
+en: also rubbish bin, dustbin, trash can, garbage can
+de: also Abfalleimer, Mülltonne; near Papierkorb; pl Mülleimer
+es: also cubo de la basura, basurero, bote de basura; near papelera
+tr: also çöp kovası
+
+[rubbish]
+ex: There is *rubbish* in the street. | Auf der Straße liegt *Müll*. | Hay *basura* en la calle. | Sokakta *çöp* var.
+en: also trash, garbage, litter; pl -
+de: also Abfall; pl -
+
+[pot]
+ex: The soup is still in the *pot*. | Die Suppe ist noch im *Topf*. | La sopa todavía está en la *olla*. | Çorba hâlâ *tencerede*.
+en: also saucepan
+de: also Kochtopf; pl Töpfe
+es: also cazuela, cacerola
+
+[pan]
+ex: The fish is in the *pan*. | Der Fisch ist in der *Pfanne*. | El pescado está en la *sartén*. | Balık *tavada*.
+en: also frying pan
+de: also Bratpfanne; pl Pfannen
+
+[tidy-up]
+ex: I want to *tidy up* my room. | Ich will mein Zimmer *aufräumen*. | Quiero *ordenar* mi habitación. | Odamı *toplamak* istiyorum.
+en: also clean up, tidy
+es: also recoger, arreglar
+tr: also toparlamak, düzenlemek
+
+[turn-on]
+ex: I want to *turn on* the light. | Ich will das Licht *einschalten*. | Quiero *encender* la luz. | Işığı *açmak* istiyorum.
+en: also switch on, put on
+de: also anmachen, anschalten
+es: also prender, poner
+tr: also yakmak
+
+[turn-off]
+ex: I want to *turn off* the television. | Ich will den Fernseher *ausschalten*. | Quiero *apagar* la televisión. | Televizyonu *kapatmak* istiyorum.
+en: also switch off
+de: also ausmachen, abschalten
+tr: also söndürmek
+
+[move-house]
+ex: They *moved* yesterday. | Sie sind gestern *umgezogen*. | *Se mudaron* ayer. | Dün *taşındılar*.
+en: also move house
+
+[rent.verb]
+ex: We want to *rent* a flat. | Wir wollen eine Wohnung *mieten*. | Queremos *alquilar* un piso. | Bir daire *kiralamak* istiyoruz.
+de: near vermieten
+es: also rentar, arrendar
+
+[rent.noun]
+ex: The *rent* is too high. | Die *Miete* ist zu hoch. | El *alquiler* es demasiado alto. | *Kira* çok yüksek.
+de: pl Mieten
+es: also renta
+
+[furniture]
+ex: The *furniture* is new. | Die *Möbel* sind neu. | Los *muebles* son nuevos. | *Mobilyalar* yeni.
+en: pl -
+tr: near eşya
+
+[tap]
+ex: The *tap* in the kitchen is broken. | Der *Wasserhahn* in der Küche ist kaputt. | El *grifo* de la cocina está roto. | Mutfaktaki *musluk* bozuk.
+en: also faucet
+de: also Hahn; pl Wasserhähne
+tr: near çeşme
+
+[heating]
+ex: There is no *heating* in this room. | In diesem Zimmer gibt es keine *Heizung*. | No hay *calefacción* en esta habitación. | Bu odada *kalorifer* yok.
+en: pl -
+de: pl Heizungen
+tr: also ısıtma
+
+[alarm-clock]
+ex: My *alarm clock* is too loud. | Mein *Wecker* ist zu laut. | Mi *despertador* es demasiado ruidoso. | *Çalar saatim* çok gürültülü.
+en: also alarm
+de: pl Wecker
+tr: also alarm
+
+[repair]
+ex: He is *repairing* his bicycle. | Er *repariert* sein Fahrrad. | *Repara* su bicicleta. | Bisikletini *tamir ediyor*.
+en: also fix, mend
+es: also arreglar
+tr: also onarmak
+
+[break.verb]
+ex: The child *broke* a glass. | Das Kind hat ein Glas *zerbrochen*. | El niño *rompió* un vaso. | Çocuk bir bardak *kırdı*.
+de: also kaputt machen
+
+[broken]
+ex: My phone is *broken*. | Mein Telefon ist *kaputt*. | Mi teléfono está *roto*. | Telefonum *bozuk*.
+en: also out of order
+de: also defekt
+es: also estropeado, averiado, descompuesto
+tr: also arızalı; near kırık
+
+[put.upright]
+ex: He *puts* the bottle on the table. | Er *stellt* die Flasche auf den Tisch. | *Pone* la botella en la mesa. | Şişeyi masaya *koyuyor*.
+de: also hinstellen; near legen, setzen
+es: near dejar
+tr: near bırakmak
+
+[scissors]
+ex: The *scissors* are in the kitchen. | Die *Schere* ist in der Küche. | Las *tijeras* están en la cocina. | *Makas* mutfakta.
+de: pl Scheren
+es: also tijera
+
+[comfortable]
+ex: This bed is very *comfortable*. | Dieses Bett ist sehr *bequem*. | Esta cama es muy *cómoda*. | Bu yatak çok *rahat*.
+en: also comfy
+de: also gemütlich
+tr: also konforlu
+
+[noise]
+ex: I don't like this *noise*. | Ich mag diesen *Lärm* nicht. | No me gusta este *ruido*. | Bu *gürültüyü* sevmiyorum.
+de: also Krach; near Geräusch; pl -
+tr: near ses
+
+[box]
+ex: There are old photos in the *box*. | In der *Kiste* sind alte Fotos. | En la *caja* hay fotos viejas. | *Kutuda* eski fotoğraflar var.
+de: also Schachtel, Karton, Box; pl Kisten
+tr: near sandık

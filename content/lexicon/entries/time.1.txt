@@ -48,13 +48,13 @@ es: also ahora mismo
 tr: also şu an, şu anda
 
 [morning]
-ex: I drink coffee in the *morning*. | Am *Morgen* trinke ich Kaffee. | Por la *mañana* bebo café. | *Sabah* kahve içiyorum.
+ex: I have an appointment in the *morning*. | Ich habe am *Morgen* einen Termin. | Tengo una cita por la *mañana*. | *Sabah* randevum var.
 de: near Vormittag; pl Morgen
 
 [afternoon]
 ex: In the *afternoon* I go to the park. | Am *Nachmittag* gehe ich in den Park. | Por la *tarde* voy al parque. | *Öğleden sonra* parka gidiyorum.
 de: pl Nachmittage
-tr: near ikindi
+tr: near ikindi; pl -
 
 [evening]
 ex: In the *evening* we are at home. | Am *Abend* sind wir zu Hause. | Por la *noche* estamos en casa. | *Akşam* evdeyiz.
@@ -113,10 +113,10 @@ es: also algunas veces
 tr: also ara sıra, bazı zamanlar
 
 [never]
-ex: He *never* drinks coffee. | Er trinkt *nie* Kaffee. | *Nunca* bebe café. | *Hiç* kahve içmiyor.
+ex: He *never* drinks coffee. | Er trinkt *nie* Kaffee. | *Nunca* toma café. | *Hiçbir zaman* kahve içmiyor.
 de: also niemals
 es: also jamás
-tr: also asla, hiçbir zaman
+tr: also hiç, asla
 
 [early]
 ex: It's still very *early*. | Es ist noch sehr *früh*. | Todavía es muy *temprano*. | Saat hâlâ çok *erken*.
@@ -155,9 +155,9 @@ de: also beginnen
 es: also comenzar
 
 [finish]
-ex: The lesson *finished* at twelve. | Der Unterricht hat um zwölf *aufgehört*. | La clase *terminó* a las doce. | Ders saat on ikide *bitti*.
+ex: The lesson *finishes* at twelve. | Der Unterricht *endet* um zwölf. | La clase *termina* a las doce. | Ders saat on ikide *bitiyor*.
 en: also end; near stop
-de: also enden, zu Ende sein
+de: also zu Ende sein, aufhören
 es: also acabar
 tr: also sona ermek
 
@@ -176,7 +176,7 @@ tr: also vakit; near saat
 [soon]
 ex: Summer is coming *soon*. | Der Sommer kommt *bald*. | El verano llega *pronto*. | Yaz *yakında* geliyor.
 es: also dentro de poco
-tr: also birazdan
+tr: near birazdan, az sonra
 
 [still]
 ex: She is *still* sleeping. | Sie schläft *noch*. | *Todavía* está durmiendo. | *Hâlâ* uyuyor.
@@ -192,3 +192,21 @@ de: also wie viel Uhr ist es?
 [date]
 ex: What is the *date* today? | Welches *Datum* ist heute? | ¿Qué *fecha* es hoy? | Bugünün *tarihi* ne?
 de: pl Daten
+
+[before]
+ex: I wash my hands *before* the meal. | *Vor* dem Essen wasche ich mir die Hände. | Me lavo las manos *antes de* comer. | Yemekten *önce* ellerimi yıkıyorum.
+de: also bevor; near vorher
+es: also antes
+tr: near evvel
+
+[after]
+ex: I'm tired *after* work. | *Nach* der Arbeit bin ich müde. | *Después de* trabajar estoy cansado. | İşten *sonra* yorgunum.
+de: also nachdem; near danach, nachher
+es: also después, tras
+
+[again]
+ex: When are you coming *again*? | Wann kommst du *wieder*? | ¿Cuándo vienes *otra vez*? | Ne zaman *tekrar* geliyorsun?
+en: also once more
+de: also noch einmal, nochmal, noch mal
+es: also de nuevo, nuevamente
+tr: also yine, bir daha, yeniden

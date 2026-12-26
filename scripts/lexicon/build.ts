@@ -14,7 +14,7 @@ import { LEXICON_DIR, readEntries, readInventory, readKnownWords, TOPICS } from 
 import { unknownWords } from './vocabulary.ts';
 
 /** The bands whose entries must be complete. Add a band here when its author is done. */
-const COMPLETE_BANDS = [1];
+const COMPLETE_BANDS = [1, 2];
 
 const isCheck = process.argv.includes('--check');
 const rows = readInventory();

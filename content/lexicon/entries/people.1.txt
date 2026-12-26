@@ -1,3 +1,10 @@
+[nice-to-meet-you]
+ex: I'm Tom, *nice to meet you*. | Ich bin Tom, *freut mich*. | Soy Tom, *encantado*. | Ben Tom, *memnun oldum*.
+en: also pleased to meet you
+de: also es freut mich, sehr erfreut, schön dich kennenzulernen, schön Sie kennenzulernen
+es: also encantada, mucho gusto, un placer
+tr: also tanıştığımıza memnun oldum
+
 [man]
 ex: Who is the *man* in the car? | Wer ist der *Mann* im Auto? | ¿Quién es el *hombre* del coche? | Arabadaki *adam* kim?
 de: pl Männer
@@ -39,7 +46,7 @@ de: also Mama; pl Mütter
 es: also mamá
 
 [father]
-ex: Her *father* is from Spain. | Ihr *Vater* kommt aus Spanien. | Su *padre* es de España. | *Babası* İspanyol.
+ex: Her *father* is from Spain. | Ihr *Vater* kommt aus Spanien. | Su *padre* es de España. | *Babası* İspanya'dan.
 en: also dad
 de: also Papa; pl Väter
 es: also papá
@@ -76,10 +83,10 @@ es: also esposo
 tr: also eş
 
 [wife]
-ex: His *wife* is a doctor. | Seine *Ehefrau* ist Ärztin. | Su *esposa* es médica. | *Karısı* doktor.
+ex: His *wife* is a doctor. | Seine *Ehefrau* ist Ärztin. | Su *esposa* es médica. | *Eşi* doktor.
 de: also Frau; pl Ehefrauen
 es: also mujer
-tr: also eş; near hanım
+tr: also karı, hanım
 
 [family]
 ex: My *family* is very big. | Meine *Familie* ist sehr groß. | Mi *familia* es muy grande. | *Ailem* çok büyük.
@@ -185,7 +192,7 @@ es: also responder
 tr: also yanıt vermek, cevaplamak
 
 [say]
-ex: What are you *saying*? | Was *sagst* du? | ¿Qué *dices*? | Ne *söylüyorsun*?
+ex: She *says* nothing. | Sie *sagt* nichts. | No *dice* nada. | Hiçbir şey *söylemiyor*.
 en: near tell, speak
 de: near sprechen, erzählen
 es: near hablar, contar
@@ -195,7 +202,7 @@ tr: also demek; near konuşmak
 ex: We are *waiting* for the bus. | Wir *warten* auf den Bus. | Estamos *esperando* el autobús. | Otobüsü *bekliyoruz*.
 
 [together]
-ex: We eat *together* in the evening. | Am Abend essen wir *zusammen*. | Por la noche comemos *juntos*. | Akşamları *birlikte* yemek yiyoruz.
+ex: We eat *together* in the evening. | Am Abend essen wir *zusammen*. | Por la noche cenamos *juntos*. | Akşamları *birlikte* yemek yiyoruz.
 de: also gemeinsam; near miteinander
 es: f.pl juntas
 tr: also beraber
@@ -209,6 +216,6 @@ tr: also tek başına, yalnız başına
 ex: The new teacher is very *young*. | Der neue Lehrer ist sehr *jung*. | El nuevo profesor es muy *joven*. | Yeni öğretmen çok *genç*.
 
 [old.person]
-ex: My grandfather is very *old*. | Mein Großvater ist sehr *alt*. | Mi abuelo es muy *viejo*. | Büyükbabam çok *yaşlı*.
-es: also mayor, anciano
+ex: My grandfather is very *old*. | Mein Großvater ist sehr *alt*. | Mi abuelo es muy *mayor*. | Büyükbabam çok *yaşlı*.
+es: also viejo, anciano
 tr: also ihtiyar; near eski

@@ -30,8 +30,8 @@
       "tr": {"lemma":"ülke","forms":{"pl":"ülke|ler|","loc.sg":"ülke|de|","abl.sg":"ülke|den|","acc.sg":"ülke|yi|","dat.sg":"ülke|ye|","gen.sg":"ülke|nin|","poss.1sg":"ülke|m|","poss.2sg":"ülke|n|","poss.3sg":"ülke|si|"}},
       "es": {"lemma":"país","forms":{"pl":"país|es|"},"article":"el","gender":"m"}
     },
-    "example": {"en":"Which country are you from?","de":"Aus welchem Land kommst du?","es":"¿De qué país eres?","tr":"Hangi ülkeden geliyorsun?"},
-    "exampleForm": {"en":"country","de":"Land","es":"país","tr":"ülkeden"}
+    "example": {"en":"Spain is a beautiful country.","de":"Spanien ist ein schönes Land.","es":"España es un país muy bonito.","tr":"İspanya güzel bir ülke."},
+    "exampleForm": {"en":"country","de":"Land","es":"país","tr":"ülke"}
   },
   {
     "id": "street", "topic": "town", "band": 1, "pos": "noun",
@@ -87,7 +87,7 @@
       "tr": {"lemma":"tren","forms":{"pl":"tren|ler|","loc.sg":"tren|de|","abl.sg":"tren|den|","acc.sg":"tren|i|","dat.sg":"tren|e|","gen.sg":"tren|in|","poss.1sg":"tren|im|","poss.2sg":"tren|in|","poss.3sg":"tren|i|"}},
       "es": {"lemma":"tren","forms":{"pl":"tren|es|"},"article":"el","gender":"m"}
     },
-    "example": {"en":"The train to Berlin is late.","de":"Der Zug nach Berlin ist zu spät.","es":"El tren a Berlín llega tarde.","tr":"Berlin treni geç kalıyor."},
+    "example": {"en":"The train to Berlin is late.","de":"Der Zug nach Berlin hat Verspätung.","es":"El tren a Berlín llega tarde.","tr":"Berlin treni gecikiyor."},
     "exampleForm": {"en":"train","de":"Zug","es":"tren","tr":"treni"}
   },
   {
@@ -105,11 +105,11 @@
     "id": "aeroplane", "topic": "town", "band": 1, "pos": "noun",
     "words": {
       "en": {"lemma":"plane","forms":{"pl":"plane|s|"},"also":["aeroplane","airplane"]},
-      "de": {"lemma":"Flugzeug","forms":{"pl":"Flugzeug|e|","dat.pl":"Flugzeug|en|"},"article":"das","gender":"n"},
-      "tr": {"lemma":"uçak","forms":{"pl":"uçak|lar|","loc.sg":"uçak|ta|","abl.sg":"uçak|tan|","acc.sg":"uçağ|ı|","dat.sg":"uçağ|a|","gen.sg":"uçağ|ın|","poss.1sg":"uçağ|ım|","poss.2sg":"uçağ|ın|","poss.3sg":"uçağ|ı|"},"also":["tayyare"]},
+      "de": {"lemma":"Flugzeug","forms":{"pl":"Flugzeug|e|","dat.pl":"Flugzeug|en|"},"article":"das","gender":"n","also":["Flieger"]},
+      "tr": {"lemma":"uçak","forms":{"pl":"uçak|lar|","loc.sg":"uçak|ta|","abl.sg":"uçak|tan|","acc.sg":"uçağ|ı|","dat.sg":"uçağ|a|","gen.sg":"uçağ|ın|","poss.1sg":"uçağ|ım|","poss.2sg":"uçağ|ın|","poss.3sg":"uçağ|ı|"}},
       "es": {"lemma":"avión","forms":{"pl":"avi|o|n|es|"},"article":"el","gender":"m"}
     },
-    "example": {"en":"The plane leaves in an hour.","de":"Das Flugzeug fliegt in einer Stunde.","es":"El avión sale en una hora.","tr":"Uçak bir saat sonra kalkıyor."},
+    "example": {"en":"The plane leaves in an hour.","de":"Das Flugzeug startet in einer Stunde.","es":"El avión sale en una hora.","tr":"Uçak bir saat sonra kalkıyor."},
     "exampleForm": {"en":"plane","de":"Flugzeug","es":"avión","tr":"Uçak"}
   },
   {
@@ -119,7 +119,7 @@
       "en": {"lemma":"underground","forms":{"pl":"underground|s|"},"also":["subway","metro","tube"]},
       "de": {"lemma":"U-Bahn","forms":{"pl":"U-Bahn|en|","dat.pl":"U-Bahn|en|"},"article":"die","gender":"f","also":["Metro"]},
       "tr": {"lemma":"metro","forms":{"pl":"metro|lar|","loc.sg":"metro|da|","abl.sg":"metro|dan|","acc.sg":"metro|yu|","dat.sg":"metro|ya|","gen.sg":"metro|nun|","poss.1sg":"metro|m|","poss.2sg":"metro|n|","poss.3sg":"metro|su|"}},
-      "es": {"lemma":"metro","forms":{"pl":"metro|s|"},"article":"el","gender":"m"}
+      "es": {"lemma":"metro","forms":{"pl":"metro|s|"},"article":"el","gender":"m","also":["subte"]}
     },
     "example": {"en":"The underground is very fast.","de":"Die U-Bahn ist sehr schnell.","es":"El metro es muy rápido.","tr":"Metro çok hızlı."},
     "exampleForm": {"en":"underground","de":"U-Bahn","es":"metro","tr":"Metro"}
@@ -198,7 +198,7 @@
     "words": {
       "en": {"lemma":"café","forms":{"pl":"café|s|"},"also":["coffee shop"],"variants":["cafe"]},
       "de": {"lemma":"Café","forms":{"pl":"Café|s|","dat.pl":"Café|s|"},"article":"das","gender":"n"},
-      "tr": {"lemma":"kafe","forms":{"pl":"kafe|ler|","loc.sg":"kafe|de|","abl.sg":"kafe|den|","acc.sg":"kafe|yi|","dat.sg":"kafe|ye|","gen.sg":"kafe|nin|","poss.1sg":"kafe|m|","poss.2sg":"kafe|n|","poss.3sg":"kafe|si|"}},
+      "tr": {"lemma":"kafe","forms":{"pl":"kafe|ler|","loc.sg":"kafe|de|","abl.sg":"kafe|den|","acc.sg":"kafe|yi|","dat.sg":"kafe|ye|","gen.sg":"kafe|nin|","poss.1sg":"kafe|m|","poss.2sg":"kafe|n|","poss.3sg":"kafe|si|"},"also":["kafeterya"],"variants":["cafe"]},
       "es": {"lemma":"cafetería","forms":{"pl":"cafetería|s|"},"article":"la","gender":"f","also":["café"]}
     },
     "example": {"en":"We are meeting in a café.","de":"Wir treffen uns in einem Café.","es":"Quedamos en una cafetería.","tr":"Bir kafede buluşuyoruz."},
@@ -233,7 +233,7 @@
     "hint": {"en":"it shows streets and places","de":"sie zeigt Straßen und Orte","es":"muestra calles y lugares","tr":"sokakları ve yerleri gösterir"},
     "words": {
       "en": {"lemma":"map","forms":{"pl":"map|s|"}},
-      "de": {"lemma":"Karte","forms":{"pl":"Karte|n|","dat.pl":"Karte|n|"},"article":"die","gender":"f","also":["Landkarte","Stadtplan"]},
+      "de": {"lemma":"Karte","forms":{"pl":"Karte|n|","dat.pl":"Karte|n|"},"article":"die","gender":"f","also":["Landkarte"],"near":["Stadtplan"]},
       "tr": {"lemma":"harita","forms":{"pl":"harita|lar|","loc.sg":"harita|da|","abl.sg":"harita|dan|","acc.sg":"harita|yı|","dat.sg":"harita|ya|","gen.sg":"harita|nın|","poss.1sg":"harita|m|","poss.2sg":"harita|n|","poss.3sg":"harita|sı|"}},
       "es": {"lemma":"mapa","forms":{"pl":"mapa|s|"},"article":"el","gender":"m","near":["plano"]}
     },
@@ -252,17 +252,6 @@
     "exampleForm": {"en":"trip","de":"Reise","es":"viaje","tr":"Yolculuk"}
   },
   {
-    "id": "suitcase", "topic": "town", "band": 1, "pos": "noun",
-    "words": {
-      "en": {"lemma":"suitcase","forms":{"pl":"suitcase|s|"}},
-      "de": {"lemma":"Koffer","forms":{"pl":"Koffer","dat.pl":"Koffer|n|"},"article":"der","gender":"m"},
-      "tr": {"lemma":"bavul","forms":{"pl":"bavul|lar|","loc.sg":"bavul|da|","abl.sg":"bavul|dan|","acc.sg":"bavul|u|","dat.sg":"bavul|a|","gen.sg":"bavul|un|","poss.1sg":"bavul|um|","poss.2sg":"bavul|un|","poss.3sg":"bavul|u|"},"also":["valiz"]},
-      "es": {"lemma":"maleta","forms":{"pl":"maleta|s|"},"article":"la","gender":"f"}
-    },
-    "example": {"en":"This suitcase is too heavy.","de":"Dieser Koffer ist zu schwer.","es":"Esta maleta es demasiado pesada.","tr":"Bu bavul çok ağır."},
-    "exampleForm": {"en":"suitcase","de":"Koffer","es":"maleta","tr":"bavul"}
-  },
-  {
     "id": "passport", "topic": "town", "band": 1, "pos": "noun",
     "words": {
       "en": {"lemma":"passport","forms":{"pl":"passport|s|"}},
@@ -270,7 +259,7 @@
       "tr": {"lemma":"pasaport","forms":{"pl":"pasaport|lar|","loc.sg":"pasaport|ta|","abl.sg":"pasaport|tan|","acc.sg":"pasaport|u|","dat.sg":"pasaport|a|","gen.sg":"pasaport|un|","poss.1sg":"pasaport|um|","poss.2sg":"pasaport|un|","poss.3sg":"pasaport|u|"}},
       "es": {"lemma":"pasaporte","forms":{"pl":"pasaporte|s|"},"article":"el","gender":"m"}
     },
-    "example": {"en":"My passport is in the suitcase.","de":"Mein Reisepass ist im Koffer.","es":"Mi pasaporte está en la maleta.","tr":"Pasaportum bavulda."},
+    "example": {"en":"My passport is in the bag.","de":"Mein Reisepass ist in der Tasche.","es":"Mi pasaporte está en el bolso.","tr":"Pasaportum çantada."},
     "exampleForm": {"en":"passport","de":"Reisepass","es":"pasaporte","tr":"Pasaportum"}
   },
   {
@@ -318,7 +307,7 @@
       "tr": {"lemma":"yakın","forms":{},"also":["yakında"]},
       "es": {"lemma":"cerca","forms":{}}
     },
-    "example": {"en":"Our hotel is very near.","de":"Unser Hotel ist sehr nah.","es":"Nuestro hotel está muy cerca.","tr":"Otelimiz çok yakın."},
+    "example": {"en":"Is the beach near?","de":"Ist der Strand nah?","es":"¿Está cerca la playa?","tr":"Plaj yakın mı?"},
     "exampleForm": {"en":"near","de":"nah","es":"cerca","tr":"yakın"}
   },
   {
@@ -385,7 +374,7 @@
       "en": {"lemma":"get on","forms":{"pres.she":"get|s| on","ing":"get|ting| on","past":"g|o|t on","part":"g|o|t on"}},
       "de": {"lemma":"einsteigen","forms":{"pres.ich":"steig|e| |ein|","pres.du":"steig|st| |ein|","pres.er":"steig|t| |ein|","pres.wir":"steig|en| |ein|","pres.ihr":"steig|t| |ein|","pres.sie":"steig|en| |ein|","part":"ein|ge|st|ie|g|en|"},"aux":"sein","sep":"ein"},
       "tr": {"lemma":"binmek","forms":{"yor.1sg":"bin|iyorum|","yor.2sg":"bin|iyorsun|","yor.3sg":"bin|iyor|","yor.1pl":"bin|iyoruz|","yor.2pl":"bin|iyorsunuz|","yor.3pl":"bin|iyorlar|","neg.yor.3sg":"bin|miyor|","past.1sg":"bin|dim|","past.2sg":"bin|din|","past.3sg":"bin|di|","past.1pl":"bin|dik|","past.2pl":"bin|diniz|","past.3pl":"bin|diler|","inf":"bin|mek|"}},
-      "es": {"lemma":"subir","forms":{"pres.yo":"sub|o|","pres.tu":"sub|es|","pres.el":"sub|e|","pres.nosotros":"sub|imos|","pres.vosotros":"sub|ís|","pres.ellos":"sub|en|","indef.yo":"sub|í|","indef.tu":"sub|iste|","indef.el":"sub|ió|","indef.nosotros":"sub|imos|","indef.vosotros":"sub|isteis|","indef.ellos":"sub|ieron|","part":"sub|ido|","ger":"sub|iendo|"},"also":["montar"]}
+      "es": {"lemma":"subir","forms":{"pres.yo":"sub|o|","pres.tu":"sub|es|","pres.el":"sub|e|","pres.nosotros":"sub|imos|","pres.vosotros":"sub|ís|","pres.ellos":"sub|en|","indef.yo":"sub|í|","indef.tu":"sub|iste|","indef.el":"sub|ió|","indef.nosotros":"sub|imos|","indef.vosotros":"sub|isteis|","indef.ellos":"sub|ieron|","part":"sub|ido|","ger":"sub|iendo|"},"also":["montar","subirse"]}
     },
     "example": {"en":"We want to get on here.","de":"Wir wollen hier einsteigen.","es":"Queremos subir aquí.","tr":"Burada binmek istiyoruz."},
     "exampleForm": {"en":"get on","de":"einsteigen","es":"subir","tr":"binmek"}
@@ -407,7 +396,7 @@
     "hint": {"en":"to a place","de":"an einen Ort","es":"a un lugar","tr":"bir yere"},
     "words": {
       "en": {"lemma":"go back","forms":{"pres.she":"go|es| back","ing":"go|ing| back","past":"went back","part":"go|ne| back"},"also":["return"]},
-      "de": {"lemma":"zurückgehen","forms":{"pres.ich":"geh|e| |zurück|","pres.du":"geh|st| |zurück|","pres.er":"geh|t| |zurück|","pres.wir":"geh|en| |zurück|","pres.ihr":"geh|t| |zurück|","pres.sie":"geh|en| |zurück|","part":"zurück|ge|gangen"},"also":["zurückkommen","zurückkehren"],"aux":"sein","sep":"zurück"},
+      "de": {"lemma":"zurückgehen","forms":{"pres.ich":"geh|e| |zurück|","pres.du":"geh|st| |zurück|","pres.er":"geh|t| |zurück|","pres.wir":"geh|en| |zurück|","pres.ihr":"geh|t| |zurück|","pres.sie":"geh|en| |zurück|","part":"zurück|ge|gangen"},"also":["zurückkehren"],"near":["zurückkommen"],"aux":"sein","sep":"zurück"},
       "tr": {"lemma":"dönmek","forms":{"yor.1sg":"dön|üyorum|","yor.2sg":"dön|üyorsun|","yor.3sg":"dön|üyor|","yor.1pl":"dön|üyoruz|","yor.2pl":"dön|üyorsunuz|","yor.3pl":"dön|üyorlar|","neg.yor.3sg":"dön|müyor|","past.1sg":"dön|düm|","past.2sg":"dön|dün|","past.3sg":"dön|dü|","past.1pl":"dön|dük|","past.2pl":"dön|dünüz|","past.3pl":"dön|düler|","inf":"dön|mek|"},"also":["geri dönmek"]},
       "es": {"lemma":"volver","forms":{"pres.yo":"v|ue|lv|o|","pres.tu":"v|ue|lv|es|","pres.el":"v|ue|lv|e|","pres.nosotros":"volv|emos|","pres.vosotros":"volv|éis|","pres.ellos":"v|ue|lv|en|","indef.yo":"volv|í|","indef.tu":"volv|iste|","indef.el":"volv|ió|","indef.nosotros":"volv|imos|","indef.vosotros":"volv|isteis|","indef.ellos":"volv|ieron|","part":"vuelto","ger":"volv|iendo|"},"also":["regresar"]}
     },
@@ -460,5 +449,544 @@
     },
     "example": {"en":"What is your address?","de":"Wie ist deine Adresse?","es":"¿Cuál es tu dirección?","tr":"Adresin ne?"},
     "exampleForm": {"en":"address","de":"Adresse","es":"dirección","tr":"Adresin"}
+  },
+  {
+    "id": "suitcase", "topic": "town", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"suitcase","forms":{"pl":"suitcase|s|"}},
+      "de": {"lemma":"Koffer","forms":{"pl":"Koffer","dat.pl":"Koffer|n|"},"article":"der","gender":"m"},
+      "tr": {"lemma":"bavul","forms":{"pl":"bavul|lar|","loc.sg":"bavul|da|","abl.sg":"bavul|dan|","acc.sg":"bavul|u|","dat.sg":"bavul|a|","gen.sg":"bavul|un|","poss.1sg":"bavul|um|","poss.2sg":"bavul|un|","poss.3sg":"bavul|u|"},"also":["valiz"]},
+      "es": {"lemma":"maleta","forms":{"pl":"maleta|s|"},"article":"la","gender":"f"}
+    },
+    "example": {"en":"This suitcase is too heavy.","de":"Dieser Koffer ist zu schwer.","es":"Esta maleta es demasiado pesada.","tr":"Bu bavul çok ağır."},
+    "exampleForm": {"en":"suitcase","de":"Koffer","es":"maleta","tr":"bavul"}
+  },
+  {
+    "id": "taxi", "topic": "town", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"taxi","forms":{"pl":"taxi|s|"},"also":["cab"]},
+      "de": {"lemma":"Taxi","forms":{"pl":"Taxi|s|","dat.pl":"Taxi|s|"},"article":"das","gender":"n"},
+      "tr": {"lemma":"taksi","forms":{"pl":"taksi|ler|","loc.sg":"taksi|de|","abl.sg":"taksi|den|","acc.sg":"taksi|yi|","dat.sg":"taksi|ye|","gen.sg":"taksi|nin|","poss.1sg":"taksi|m|","poss.2sg":"taksi|n|","poss.3sg":"taksi|si|"}},
+      "es": {"lemma":"taxi","forms":{"pl":"taxi|s|"},"article":"el","gender":"m"}
+    },
+    "example": {"en":"The taxi is already here.","de":"Das Taxi ist schon da.","es":"El taxi ya está aquí.","tr":"Taksi burada."},
+    "exampleForm": {"en":"taxi","de":"Taxi","es":"taxi","tr":"Taksi"}
+  },
+  {
+    "id": "number.bus", "topic": "town", "band": 2, "pos": "noun",
+    "hint": {"en":"of a bus, a house or a phone","de":"vom Bus, vom Haus oder vom Telefon","es":"del autobús, de la casa o del teléfono","tr":"otobüs, ev ya da telefon"},
+    "words": {
+      "en": {"lemma":"number","forms":{"pl":"number|s|"}},
+      "de": {"lemma":"Nummer","forms":{"pl":"Nummer|n|","dat.pl":"Nummer|n|"},"article":"die","gender":"f"},
+      "tr": {"lemma":"numara","forms":{"pl":"numara|lar|","loc.sg":"numara|da|","abl.sg":"numara|dan|","acc.sg":"numara|yı|","dat.sg":"numara|ya|","gen.sg":"numara|nın|","poss.1sg":"numara|m|","poss.2sg":"numara|n|","poss.3sg":"numara|sı|"},"near":["sayı"]},
+      "es": {"lemma":"número","forms":{"pl":"número|s|"},"article":"el","gender":"m"}
+    },
+    "example": {"en":"What is the bus number?","de":"Welche Nummer hat der Bus?","es":"¿Qué número tiene el autobús?","tr":"Otobüsün numarası ne?"},
+    "exampleForm": {"en":"number","de":"Nummer","es":"número","tr":"numarası"}
+  },
+  {
+    "id": "pick-up", "topic": "town", "band": 2, "pos": "verb",
+    "hint": {"en":"a person at the station","de":"eine Person am Bahnhof","es":"a una persona en la estación","tr":"birini istasyondan"},
+    "words": {
+      "en": {"lemma":"pick up","forms":{"pres.she":"pick|s| up","ing":"pick|ing| up","past":"pick|ed| up","part":"pick|ed| up"},"also":["collect"]},
+      "de": {"lemma":"abholen","forms":{"pres.ich":"hol|e| |ab|","pres.du":"hol|st| |ab|","pres.er":"hol|t| |ab|","pres.wir":"hol|en| |ab|","pres.ihr":"hol|t| |ab|","pres.sie":"hol|en| |ab|","part":"ab|ge|hol|t|"},"aux":"haben","sep":"ab"},
+      "tr": {"lemma":"almak","forms":{"yor.1sg":"al|ıyorum|","yor.2sg":"al|ıyorsun|","yor.3sg":"al|ıyor|","yor.1pl":"al|ıyoruz|","yor.2pl":"al|ıyorsunuz|","yor.3pl":"al|ıyorlar|","neg.yor.3sg":"al|mıyor|","past.1sg":"al|dım|","past.2sg":"al|dın|","past.3sg":"al|dı|","past.1pl":"al|dık|","past.2pl":"al|dınız|","past.3pl":"al|dılar|","inf":"al|mak|"},"near":["karşılamak"]},
+      "es": {"lemma":"recoger","forms":{"pres.yo":"reco|jo|","pres.tu":"recog|es|","pres.el":"recog|e|","pres.nosotros":"recog|emos|","pres.vosotros":"recog|éis|","pres.ellos":"recog|en|","indef.yo":"recog|í|","indef.tu":"recog|iste|","indef.el":"recog|ió|","indef.nosotros":"recog|imos|","indef.vosotros":"recog|isteis|","indef.ellos":"recog|ieron|","part":"recog|ido|","ger":"recog|iendo|"},"also":["ir a buscar","buscar"]}
+    },
+    "example": {"en":"I want to pick up my sister.","de":"Ich will meine Schwester abholen.","es":"Quiero recoger a mi hermana.","tr":"Kız kardeşimi almak istiyorum."},
+    "exampleForm": {"en":"pick up","de":"abholen","es":"recoger","tr":"almak"}
+  },
+  {
+    "id": "ship", "topic": "town", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"ship","forms":{"pl":"ship|s|"},"near":["boat"]},
+      "de": {"lemma":"Schiff","forms":{"pl":"Schiff|e|","dat.pl":"Schiff|en|"},"article":"das","gender":"n","near":["Boot"]},
+      "tr": {"lemma":"gemi","forms":{"pl":"gemi|ler|","loc.sg":"gemi|de|","abl.sg":"gemi|den|","acc.sg":"gemi|yi|","dat.sg":"gemi|ye|","gen.sg":"gemi|nin|","poss.1sg":"gemi|m|","poss.2sg":"gemi|n|","poss.3sg":"gemi|si|"},"near":["vapur","tekne"]},
+      "es": {"lemma":"barco","forms":{"pl":"barco|s|"},"article":"el","gender":"m","also":["buque"]}
+    },
+    "example": {"en":"The ship leaves tomorrow.","de":"Das Schiff fährt morgen ab.","es":"El barco sale mañana.","tr":"Gemi yarın kalkıyor."},
+    "exampleForm": {"en":"ship","de":"Schiff","es":"barco","tr":"Gemi"}
+  },
+  {
+    "id": "motorbike", "topic": "town", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"motorbike","forms":{"pl":"motorbike|s|"},"also":["motorcycle"]},
+      "de": {"lemma":"Motorrad","forms":{"pl":"Motorr|ä|d|er|","dat.pl":"Motorr|ä|d|ern|"},"article":"das","gender":"n"},
+      "tr": {"lemma":"motosiklet","forms":{"pl":"motosiklet|ler|","loc.sg":"motosiklet|te|","abl.sg":"motosiklet|ten|","acc.sg":"motosiklet|i|","dat.sg":"motosiklet|e|","gen.sg":"motosiklet|in|","poss.1sg":"motosiklet|im|","poss.2sg":"motosiklet|in|","poss.3sg":"motosiklet|i|"},"also":["motor"]},
+      "es": {"lemma":"moto","forms":{"pl":"moto|s|"},"article":"la","gender":"f","also":["motocicleta"]}
+    },
+    "example": {"en":"My uncle has an old motorbike.","de":"Mein Onkel hat ein altes Motorrad.","es":"Mi tío tiene una moto vieja.","tr":"Amcamın eski bir motosikleti var."},
+    "exampleForm": {"en":"motorbike","de":"Motorrad","es":"moto","tr":"motosikleti"}
+  },
+  {
+    "id": "tram", "topic": "town", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"tram","forms":{"pl":"tram|s|"},"also":["streetcar"]},
+      "de": {"lemma":"Straßenbahn","forms":{"pl":"Straßenbahn|en|","dat.pl":"Straßenbahn|en|"},"article":"die","gender":"f","also":["Tram"]},
+      "tr": {"lemma":"tramvay","forms":{"pl":"tramvay|lar|","loc.sg":"tramvay|da|","abl.sg":"tramvay|dan|","acc.sg":"tramvay|ı|","dat.sg":"tramvay|a|","gen.sg":"tramvay|ın|","poss.1sg":"tramvay|ım|","poss.2sg":"tramvay|ın|","poss.3sg":"tramvay|ı|"}},
+      "es": {"lemma":"tranvía","forms":{"pl":"tranvía|s|"},"article":"el","gender":"m"}
+    },
+    "example": {"en":"The tram stops here.","de":"Die Straßenbahn hält hier.","es":"El tranvía para aquí.","tr":"Tramvay burada duruyor."},
+    "exampleForm": {"en":"tram","de":"Straßenbahn","es":"tranvía","tr":"Tramvay"}
+  },
+  {
+    "id": "platform", "topic": "town", "band": 2, "pos": "noun",
+    "hint": {"en":"where the train stops","de":"wo der Zug hält","es":"donde para el tren","tr":"trenin durduğu yer"},
+    "words": {
+      "en": {"lemma":"platform","forms":{"pl":"platform|s|"},"near":["track"]},
+      "de": {"lemma":"Gleis","forms":{"pl":"Gleis|e|","dat.pl":"Gleis|en|"},"article":"das","gender":"n","also":["Bahnsteig"]},
+      "tr": {"lemma":"peron","forms":{"pl":"peron|lar|","loc.sg":"peron|da|","abl.sg":"peron|dan|","acc.sg":"peron|u|","dat.sg":"peron|a|","gen.sg":"peron|un|","poss.1sg":"peron|um|","poss.2sg":"peron|un|","poss.3sg":"peron|u|"}},
+      "es": {"lemma":"andén","forms":{"pl":"and|e|n|es|"},"article":"el","gender":"m","also":["vía"]}
+    },
+    "example": {"en":"The train leaves from platform three.","de":"Der Zug fährt von Gleis drei ab.","es":"El tren sale del andén tres.","tr":"Tren üçüncü perondan kalkıyor."},
+    "exampleForm": {"en":"platform","de":"Gleis","es":"andén","tr":"perondan"}
+  },
+  {
+    "id": "driver", "topic": "town", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"driver","forms":{"pl":"driver|s|"}},
+      "de": {"lemma":"Fahrer","forms":{"pl":"Fahrer","dat.pl":"Fahrer|n|"},"article":"der","gender":"m","also":["Fahrerin"]},
+      "tr": {"lemma":"şoför","forms":{"pl":"şoför|ler|","loc.sg":"şoför|de|","abl.sg":"şoför|den|","acc.sg":"şoför|ü|","dat.sg":"şoför|e|","gen.sg":"şoför|ün|","poss.1sg":"şoför|üm|","poss.2sg":"şoför|ün|","poss.3sg":"şoför|ü|"},"also":["sürücü"]},
+      "es": {"lemma":"conductor","forms":{"pl":"conductor|es|"},"article":"el","gender":"m","also":["conductora","chófer"]}
+    },
+    "example": {"en":"The driver speaks Spanish.","de":"Der Fahrer spricht Spanisch.","es":"El conductor habla español.","tr":"Şoför İspanyolca konuşuyor."},
+    "exampleForm": {"en":"driver","de":"Fahrer","es":"conductor","tr":"Şoför"}
+  },
+  {
+    "id": "traffic", "topic": "town", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"traffic","forms":{},"uncountable":true},
+      "de": {"lemma":"Verkehr","forms":{},"article":"der","gender":"m","uncountable":true},
+      "tr": {"lemma":"trafik","forms":{"loc.sg":"trafik|te|","abl.sg":"trafik|ten|","acc.sg":"trafiğ|i|","dat.sg":"trafiğ|e|","gen.sg":"trafiğ|in|","poss.1sg":"trafiğ|im|","poss.2sg":"trafiğ|in|","poss.3sg":"trafiğ|i|"},"uncountable":true},
+      "es": {"lemma":"tráfico","forms":{},"article":"el","gender":"m","also":["tránsito"],"uncountable":true}
+    },
+    "example": {"en":"There is a lot of traffic today.","de":"Heute ist viel Verkehr.","es":"Hoy hay mucho tráfico.","tr":"Bugün çok trafik var."},
+    "exampleForm": {"en":"traffic","de":"Verkehr","es":"tráfico","tr":"trafik"}
+  },
+  {
+    "id": "traffic-light", "topic": "town", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"traffic light","forms":{"pl":"traffic light|s|"},"also":["traffic lights"]},
+      "de": {"lemma":"Ampel","forms":{"pl":"Ampel|n|","dat.pl":"Ampel|n|"},"article":"die","gender":"f"},
+      "tr": {"lemma":"trafik ışığı","forms":{"pl":"trafik ışık|ları|","acc.sg":"trafik ışığı|nı|","dat.sg":"trafik ışığı|na|","loc.sg":"trafik ışığı|nda|","abl.sg":"trafik ışığı|ndan|","gen.sg":"trafik ışığı|nın|","poss.1sg":"trafik ışığ|ım|","poss.2sg":"trafik ışığ|ın|","poss.3sg":"trafik ışığı"},"also":["trafik lambası"]},
+      "es": {"lemma":"semáforo","forms":{"pl":"semáforo|s|"},"article":"el","gender":"m"}
+    },
+    "example": {"en":"The traffic light is red.","de":"Die Ampel ist rot.","es":"El semáforo está en rojo.","tr":"Trafik ışığı kırmızı."},
+    "exampleForm": {"en":"traffic light","de":"Ampel","es":"semáforo","tr":"Trafik ışığı"}
+  },
+  {
+    "id": "bridge", "topic": "town", "band": 2, "pos": "noun",
+    "hint": {"en":"over a river","de":"über einen Fluss","es":"sobre un río","tr":"nehrin üzerinde"},
+    "words": {
+      "en": {"lemma":"bridge","forms":{"pl":"bridge|s|"}},
+      "de": {"lemma":"Brücke","forms":{"pl":"Brücke|n|","dat.pl":"Brücke|n|"},"article":"die","gender":"f"},
+      "tr": {"lemma":"köprü","forms":{"pl":"köprü|ler|","loc.sg":"köprü|de|","abl.sg":"köprü|den|","acc.sg":"köprü|yü|","dat.sg":"köprü|ye|","gen.sg":"köprü|nün|","poss.1sg":"köprü|m|","poss.2sg":"köprü|n|","poss.3sg":"köprü|sü|"}},
+      "es": {"lemma":"puente","forms":{"pl":"puente|s|"},"article":"el","gender":"m"}
+    },
+    "example": {"en":"The bridge is very long.","de":"Die Brücke ist sehr lang.","es":"El puente es muy largo.","tr":"Köprü çok uzun."},
+    "exampleForm": {"en":"bridge","de":"Brücke","es":"puente","tr":"Köprü"}
+  },
+  {
+    "id": "corner", "topic": "town", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"corner","forms":{"pl":"corner|s|"}},
+      "de": {"lemma":"Ecke","forms":{"pl":"Ecke|n|","dat.pl":"Ecke|n|"},"article":"die","gender":"f"},
+      "tr": {"lemma":"köşe","forms":{"pl":"köşe|ler|","loc.sg":"köşe|de|","abl.sg":"köşe|den|","acc.sg":"köşe|yi|","dat.sg":"köşe|ye|","gen.sg":"köşe|nin|","poss.1sg":"köşe|m|","poss.2sg":"köşe|n|","poss.3sg":"köşe|si|"}},
+      "es": {"lemma":"esquina","forms":{"pl":"esquina|s|"},"article":"la","gender":"f","near":["rincón"]}
+    },
+    "example": {"en":"The shop is on the corner.","de":"Das Geschäft ist an der Ecke.","es":"La tienda está en la esquina.","tr":"Dükkân köşede."},
+    "exampleForm": {"en":"corner","de":"Ecke","es":"esquina","tr":"köşede"}
+  },
+  {
+    "id": "petrol-station", "topic": "town", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"petrol station","forms":{"pl":"petrol station|s|"},"also":["gas station"]},
+      "de": {"lemma":"Tankstelle","forms":{"pl":"Tankstelle|n|","dat.pl":"Tankstelle|n|"},"article":"die","gender":"f"},
+      "tr": {"lemma":"benzin istasyonu","forms":{"pl":"benzin istasyon|ları|","acc.sg":"benzin istasyonu|nu|","dat.sg":"benzin istasyonu|na|","loc.sg":"benzin istasyonu|nda|","abl.sg":"benzin istasyonu|ndan|","gen.sg":"benzin istasyonu|nun|","poss.1sg":"benzin istasyon|um|","poss.2sg":"benzin istasyon|un|","poss.3sg":"benzin istasyonu"},"also":["benzinlik","benzinci"]},
+      "es": {"lemma":"gasolinera","forms":{"pl":"gasolinera|s|"},"article":"la","gender":"f","also":["estación de servicio"]}
+    },
+    "example": {"en":"Is there a petrol station here?","de":"Gibt es hier eine Tankstelle?","es":"¿Hay una gasolinera aquí?","tr":"Burada benzin istasyonu var mı?"},
+    "exampleForm": {"en":"petrol station","de":"Tankstelle","es":"gasolinera","tr":"benzin istasyonu"}
+  },
+  {
+    "id": "car-park", "topic": "town", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"car park","forms":{"pl":"car park|s|"},"also":["parking lot"]},
+      "de": {"lemma":"Parkplatz","forms":{"pl":"Parkpl|ä|tz|e|","dat.pl":"Parkpl|ä|tz|en|"},"article":"der","gender":"m","also":["Parkhaus"]},
+      "tr": {"lemma":"otopark","forms":{"pl":"otopark|lar|","loc.sg":"otopark|ta|","abl.sg":"otopark|tan|","acc.sg":"otopark|ı|","dat.sg":"otopark|a|","gen.sg":"otopark|ın|","poss.1sg":"otopark|ım|","poss.2sg":"otopark|ın|","poss.3sg":"otopark|ı|"},"also":["park yeri"]},
+      "es": {"lemma":"aparcamiento","forms":{"pl":"aparcamiento|s|"},"article":"el","gender":"m","also":["parking","estacionamiento"]}
+    },
+    "example": {"en":"The car park is behind the hotel.","de":"Der Parkplatz ist hinter dem Hotel.","es":"El aparcamiento está detrás del hotel.","tr":"Otopark otelin arkasında."},
+    "exampleForm": {"en":"car park","de":"Parkplatz","es":"aparcamiento","tr":"Otopark"}
+  },
+  {
+    "id": "park.verb", "topic": "town", "band": 2, "pos": "verb",
+    "hint": {"en":"a car","de":"ein Auto","es":"un coche","tr":"araba"},
+    "words": {
+      "en": {"lemma":"park","forms":{"pres.she":"park|s|","ing":"park|ing|","past":"park|ed|","part":"park|ed|"}},
+      "de": {"lemma":"parken","forms":{"pres.ich":"park|e|","pres.du":"park|st|","pres.er":"park|t|","pres.wir":"park|en|","pres.ihr":"park|t|","pres.sie":"park|en|","part":"|ge|park|t|"},"aux":"haben"},
+      "tr": {"lemma":"park etmek","forms":{"yor.1sg":"park ed|iyorum|","yor.2sg":"park ed|iyorsun|","yor.3sg":"park ed|iyor|","yor.1pl":"park ed|iyoruz|","yor.2pl":"park ed|iyorsunuz|","yor.3pl":"park ed|iyorlar|","neg.yor.3sg":"park et|miyor|","past.1sg":"park et|tim|","past.2sg":"park et|tin|","past.3sg":"park et|ti|","past.1pl":"park et|tik|","past.2pl":"park et|tiniz|","past.3pl":"park et|tiler|","inf":"park et|mek|"}},
+      "es": {"lemma":"aparcar","forms":{"pres.yo":"aparc|o|","pres.tu":"aparc|as|","pres.el":"aparc|a|","pres.nosotros":"aparc|amos|","pres.vosotros":"aparc|áis|","pres.ellos":"aparc|an|","indef.yo":"apar|qué|","indef.tu":"aparc|aste|","indef.el":"aparc|ó|","indef.nosotros":"aparc|amos|","indef.vosotros":"aparc|asteis|","indef.ellos":"aparc|aron|","part":"aparc|ado|","ger":"aparc|ando|"},"also":["estacionar","parquear"]}
+    },
+    "example": {"en":"I want to park here.","de":"Ich will hier parken.","es":"Quiero aparcar aquí.","tr":"Buraya park etmek istiyorum."},
+    "exampleForm": {"en":"park","de":"parken","es":"aparcar","tr":"park etmek"}
+  },
+  {
+    "id": "police", "topic": "town", "band": 2, "pos": "noun",
+    "hint": {"en":"the organisation","de":"die Organisation","es":"la organización","tr":"kurum"},
+    "words": {
+      "en": {"lemma":"police","forms":{},"uncountable":true},
+      "de": {"lemma":"Polizei","forms":{},"article":"die","gender":"f","uncountable":true},
+      "tr": {"lemma":"polis","forms":{"pl":"polis|ler|","loc.sg":"polis|te|","abl.sg":"polis|ten|","acc.sg":"polis|i|","dat.sg":"polis|e|","gen.sg":"polis|in|","poss.1sg":"polis|im|","poss.2sg":"polis|in|","poss.3sg":"polis|i|"}},
+      "es": {"lemma":"policía","forms":{},"article":"la","gender":"f","uncountable":true}
+    },
+    "example": {"en":"The police are coming.","de":"Die Polizei kommt.","es":"Viene la policía.","tr":"Polis geliyor."},
+    "exampleForm": {"en":"police","de":"Polizei","es":"policía","tr":"Polis"}
+  },
+  {
+    "id": "post-office", "topic": "town", "band": 2, "pos": "noun",
+    "hint": {"en":"the place","de":"der Ort","es":"el lugar","tr":"yer"},
+    "words": {
+      "en": {"lemma":"post office","forms":{"pl":"post office|s|"}},
+      "de": {"lemma":"Post","forms":{},"article":"die","gender":"f","also":["Postamt"],"uncountable":true},
+      "tr": {"lemma":"postane","forms":{"pl":"postane|ler|","loc.sg":"postane|de|","abl.sg":"postane|den|","acc.sg":"postane|yi|","dat.sg":"postane|ye|","gen.sg":"postane|nin|","poss.1sg":"postane|m|","poss.2sg":"postane|n|","poss.3sg":"postane|si|"}},
+      "es": {"lemma":"oficina de correos","forms":{"pl":"oficina|s| de correos"},"article":"la","gender":"f","also":["correos"]}
+    },
+    "example": {"en":"Where is the post office?","de":"Wo ist die Post?","es":"¿Dónde está la oficina de correos?","tr":"Postane nerede?"},
+    "exampleForm": {"en":"post office","de":"Post","es":"oficina de correos","tr":"Postane"}
+  },
+  {
+    "id": "library", "topic": "town", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"library","forms":{"pl":"librar|ies|"}},
+      "de": {"lemma":"Bibliothek","forms":{"pl":"Bibliothek|en|","dat.pl":"Bibliothek|en|"},"article":"die","gender":"f","also":["Bücherei"],"near":["Buchhandlung"]},
+      "tr": {"lemma":"kütüphane","forms":{"pl":"kütüphane|ler|","loc.sg":"kütüphane|de|","abl.sg":"kütüphane|den|","acc.sg":"kütüphane|yi|","dat.sg":"kütüphane|ye|","gen.sg":"kütüphane|nin|","poss.1sg":"kütüphane|m|","poss.2sg":"kütüphane|n|","poss.3sg":"kütüphane|si|"},"near":["kitaplık"]},
+      "es": {"lemma":"biblioteca","forms":{"pl":"biblioteca|s|"},"article":"la","gender":"f","near":["librería"]}
+    },
+    "example": {"en":"She reads in the library.","de":"Sie liest in der Bibliothek.","es":"Lee en la biblioteca.","tr":"Kütüphanede okuyor."},
+    "exampleForm": {"en":"library","de":"Bibliothek","es":"biblioteca","tr":"Kütüphanede"}
+  },
+  {
+    "id": "museum", "topic": "town", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"museum","forms":{"pl":"museum|s|"}},
+      "de": {"lemma":"Museum","forms":{"pl":"Muse|en|","dat.pl":"Muse|en|"},"article":"das","gender":"n"},
+      "tr": {"lemma":"müze","forms":{"pl":"müze|ler|","loc.sg":"müze|de|","abl.sg":"müze|den|","acc.sg":"müze|yi|","dat.sg":"müze|ye|","gen.sg":"müze|nin|","poss.1sg":"müze|m|","poss.2sg":"müze|n|","poss.3sg":"müze|si|"}},
+      "es": {"lemma":"museo","forms":{"pl":"museo|s|"},"article":"el","gender":"m"}
+    },
+    "example": {"en":"The museum is closed on Monday.","de":"Das Museum ist am Montag geschlossen.","es":"El museo está cerrado el lunes.","tr":"Müze pazartesi günü kapalı."},
+    "exampleForm": {"en":"museum","de":"Museum","es":"museo","tr":"Müze"}
+  },
+  {
+    "id": "church", "topic": "town", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"church","forms":{"pl":"church|es|"}},
+      "de": {"lemma":"Kirche","forms":{"pl":"Kirche|n|","dat.pl":"Kirche|n|"},"article":"die","gender":"f"},
+      "tr": {"lemma":"kilise","forms":{"pl":"kilise|ler|","loc.sg":"kilise|de|","abl.sg":"kilise|den|","acc.sg":"kilise|yi|","dat.sg":"kilise|ye|","gen.sg":"kilise|nin|","poss.1sg":"kilise|m|","poss.2sg":"kilise|n|","poss.3sg":"kilise|si|"}},
+      "es": {"lemma":"iglesia","forms":{"pl":"iglesia|s|"},"article":"la","gender":"f"}
+    },
+    "example": {"en":"The church is very old.","de":"Die Kirche ist sehr alt.","es":"La iglesia es muy antigua.","tr":"Kilise çok eski."},
+    "exampleForm": {"en":"church","de":"Kirche","es":"iglesia","tr":"Kilise"}
+  },
+  {
+    "id": "castle", "topic": "town", "band": 2, "pos": "noun",
+    "hint": {"en":"a king lives there","de":"dort wohnt ein König","es":"allí vive un rey","tr":"kral orada oturur"},
+    "words": {
+      "en": {"lemma":"castle","forms":{"pl":"castle|s|"},"near":["palace"]},
+      "de": {"lemma":"Schloss","forms":{"pl":"Schl|ö|ss|er|","dat.pl":"Schl|ö|ss|ern|"},"article":"das","gender":"n","also":["Burg"]},
+      "tr": {"lemma":"şato","forms":{"pl":"şato|lar|","loc.sg":"şato|da|","abl.sg":"şato|dan|","acc.sg":"şato|yu|","dat.sg":"şato|ya|","gen.sg":"şato|nun|","poss.1sg":"şato|m|","poss.2sg":"şato|n|","poss.3sg":"şato|su|"},"also":["kale"],"near":["saray"]},
+      "es": {"lemma":"castillo","forms":{"pl":"castillo|s|"},"article":"el","gender":"m","near":["palacio"]}
+    },
+    "example": {"en":"We want to visit the castle.","de":"Wir wollen das Schloss besuchen.","es":"Queremos visitar el castillo.","tr":"Şatoyu ziyaret etmek istiyoruz."},
+    "exampleForm": {"en":"castle","de":"Schloss","es":"castillo","tr":"Şatoyu"}
+  },
+  {
+    "id": "building", "topic": "town", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"building","forms":{"pl":"building|s|"}},
+      "de": {"lemma":"Gebäude","forms":{"pl":"Gebäude","dat.pl":"Gebäude|n|"},"article":"das","gender":"n","near":["Haus"]},
+      "tr": {"lemma":"bina","forms":{"pl":"bina|lar|","loc.sg":"bina|da|","abl.sg":"bina|dan|","acc.sg":"bina|yı|","dat.sg":"bina|ya|","gen.sg":"bina|nın|","poss.1sg":"bina|m|","poss.2sg":"bina|n|","poss.3sg":"bina|sı|"},"near":["apartman"]},
+      "es": {"lemma":"edificio","forms":{"pl":"edificio|s|"},"article":"el","gender":"m"}
+    },
+    "example": {"en":"This building has ten floors.","de":"Dieses Gebäude hat zehn Stockwerke.","es":"Este edificio tiene diez plantas.","tr":"Bu binada on kat var."},
+    "exampleForm": {"en":"building","de":"Gebäude","es":"edificio","tr":"binada"}
+  },
+  {
+    "id": "centre", "topic": "town", "band": 2, "pos": "noun",
+    "hint": {"en":"of a town","de":"einer Stadt","es":"de una ciudad","tr":"şehrin"},
+    "words": {
+      "en": {"lemma":"centre","forms":{"pl":"centre|s|"},"also":["city centre","town centre","center","downtown"]},
+      "de": {"lemma":"Zentrum","forms":{"pl":"Zentr|en|","dat.pl":"Zentr|en|"},"article":"das","gender":"n","also":["Innenstadt","Stadtzentrum"]},
+      "tr": {"lemma":"merkez","forms":{"pl":"merkez|ler|","loc.sg":"merkez|de|","abl.sg":"merkez|den|","acc.sg":"merkez|i|","dat.sg":"merkez|e|","gen.sg":"merkez|in|","poss.1sg":"merkez|im|","poss.2sg":"merkez|in|","poss.3sg":"merkez|i|"},"also":["şehir merkezi"]},
+      "es": {"lemma":"centro","forms":{"pl":"centro|s|"},"article":"el","gender":"m"}
+    },
+    "example": {"en":"We live in the centre.","de":"Wir wohnen im Zentrum.","es":"Vivimos en el centro.","tr":"Merkezde oturuyoruz."},
+    "exampleForm": {"en":"centre","de":"Zentrum","es":"centro","tr":"Merkezde"}
+  },
+  {
+    "id": "neighbourhood", "topic": "town", "band": 2, "pos": "noun",
+    "hint": {"en":"a part of the town","de":"ein Teil der Stadt","es":"una parte de la ciudad","tr":"şehrin bir bölümü"},
+    "words": {
+      "en": {"lemma":"neighbourhood","forms":{"pl":"neighbourhood|s|"},"also":["neighborhood","area"]},
+      "de": {"lemma":"Viertel","forms":{"pl":"Viertel","dat.pl":"Viertel|n|"},"article":"das","gender":"n","also":["Stadtviertel","Stadtteil"],"near":["Nachbarschaft"]},
+      "tr": {"lemma":"mahalle","forms":{"pl":"mahalle|ler|","loc.sg":"mahalle|de|","abl.sg":"mahalle|den|","acc.sg":"mahalle|yi|","dat.sg":"mahalle|ye|","gen.sg":"mahalle|nin|","poss.1sg":"mahalle|m|","poss.2sg":"mahalle|n|","poss.3sg":"mahalle|si|"},"also":["semt"]},
+      "es": {"lemma":"barrio","forms":{"pl":"barrio|s|"},"article":"el","gender":"m"}
+    },
+    "example": {"en":"This neighbourhood is very quiet.","de":"Dieses Viertel ist sehr ruhig.","es":"Este barrio es muy tranquilo.","tr":"Bu mahalle çok sakin."},
+    "exampleForm": {"en":"neighbourhood","de":"Viertel","es":"barrio","tr":"mahalle"}
+  },
+  {
+    "id": "tourist", "topic": "town", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"tourist","forms":{"pl":"tourist|s|"}},
+      "de": {"lemma":"Tourist","forms":{"pl":"Tourist|en|","dat.pl":"Tourist|en|","acc.sg":"Tourist|en|"},"article":"der","gender":"m","also":["Touristin"]},
+      "tr": {"lemma":"turist","forms":{"pl":"turist|ler|","loc.sg":"turist|te|","abl.sg":"turist|ten|","acc.sg":"turist|i|","dat.sg":"turist|e|","gen.sg":"turist|in|","poss.1sg":"turist|im|","poss.2sg":"turist|in|","poss.3sg":"turist|i|"}},
+      "es": {"lemma":"turista","forms":{"pl":"turista|s|"},"article":"el"}
+    },
+    "example": {"en":"Many tourists come in summer.","de":"Im Sommer kommen viele Touristen.","es":"En verano vienen muchos turistas.","tr":"Yazın çok turist geliyor."},
+    "exampleForm": {"en":"tourists","de":"Touristen","es":"turistas","tr":"turist"}
+  },
+  {
+    "id": "departure", "topic": "town", "band": 2, "pos": "noun",
+    "hint": {"en":"of a train or a bus","de":"eines Zugs oder Busses","es":"de un tren o un autobús","tr":"trenin ya da otobüsün"},
+    "words": {
+      "en": {"lemma":"departure","forms":{"pl":"departure|s|"}},
+      "de": {"lemma":"Abfahrt","forms":{"pl":"Abfahrt|en|","dat.pl":"Abfahrt|en|"},"article":"die","gender":"f","also":["Abflug"],"near":["Abreise"]},
+      "tr": {"lemma":"kalkış","forms":{"pl":"kalkış|lar|","loc.sg":"kalkış|ta|","abl.sg":"kalkış|tan|","acc.sg":"kalkış|ı|","dat.sg":"kalkış|a|","gen.sg":"kalkış|ın|","poss.1sg":"kalkış|ım|","poss.2sg":"kalkış|ın|","poss.3sg":"kalkış|ı|"},"also":["hareket"]},
+      "es": {"lemma":"salida","forms":{"pl":"salida|s|"},"article":"la","gender":"f","near":["partida"]}
+    },
+    "example": {"en":"The departure is at nine.","de":"Die Abfahrt ist um neun.","es":"La salida es a las nueve.","tr":"Kalkış saat dokuzda."},
+    "exampleForm": {"en":"departure","de":"Abfahrt","es":"salida","tr":"Kalkış"}
+  },
+  {
+    "id": "delay", "topic": "town", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"delay","forms":{"pl":"delay|s|"}},
+      "de": {"lemma":"Verspätung","forms":{"pl":"Verspätung|en|","dat.pl":"Verspätung|en|"},"article":"die","gender":"f"},
+      "tr": {"lemma":"gecikme","forms":{"pl":"gecikme|ler|","loc.sg":"gecikme|de|","abl.sg":"gecikme|den|","acc.sg":"gecikme|yi|","dat.sg":"gecikme|ye|","gen.sg":"gecikme|nin|","poss.1sg":"gecikme|m|","poss.2sg":"gecikme|n|","poss.3sg":"gecikme|si|"},"also":["rötar"]},
+      "es": {"lemma":"retraso","forms":{"pl":"retraso|s|"},"article":"el","gender":"m","also":["demora"]}
+    },
+    "example": {"en":"There is a delay of one hour.","de":"Es gibt eine Verspätung von einer Stunde.","es":"Hay un retraso de una hora.","tr":"Bir saat gecikme var."},
+    "exampleForm": {"en":"delay","de":"Verspätung","es":"retraso","tr":"gecikme"}
+  },
+  {
+    "id": "miss.bus", "topic": "town", "band": 2, "pos": "verb",
+    "hint": {"en":"a bus or a train","de":"einen Bus oder Zug","es":"el autobús o el tren","tr":"otobüsü ya da treni"},
+    "words": {
+      "en": {"lemma":"miss","forms":{"pres.she":"miss|es|","ing":"miss|ing|","past":"miss|ed|","part":"miss|ed|"}},
+      "de": {"lemma":"verpassen","forms":{"pres.ich":"verpass|e|","pres.du":"verpass|t|","pres.er":"verpass|t|","pres.wir":"verpass|en|","pres.ihr":"verpass|t|","pres.sie":"verpass|en|","part":"verpass|t|"},"aux":"haben"},
+      "tr": {"lemma":"kaçırmak","forms":{"yor.1sg":"kaçır|ıyorum|","yor.2sg":"kaçır|ıyorsun|","yor.3sg":"kaçır|ıyor|","yor.1pl":"kaçır|ıyoruz|","yor.2pl":"kaçır|ıyorsunuz|","yor.3pl":"kaçır|ıyorlar|","neg.yor.3sg":"kaçır|mıyor|","past.1sg":"kaçır|dım|","past.2sg":"kaçır|dın|","past.3sg":"kaçır|dı|","past.1pl":"kaçır|dık|","past.2pl":"kaçır|dınız|","past.3pl":"kaçır|dılar|","inf":"kaçır|mak|"}},
+      "es": {"lemma":"perder","forms":{"pres.yo":"p|ie|rd|o|","pres.tu":"p|ie|rd|es|","pres.el":"p|ie|rd|e|","pres.nosotros":"perd|emos|","pres.vosotros":"perd|éis|","pres.ellos":"p|ie|rd|en|","indef.yo":"perd|í|","indef.tu":"perd|iste|","indef.el":"perd|ió|","indef.nosotros":"perd|imos|","indef.vosotros":"perd|isteis|","indef.ellos":"perd|ieron|","part":"perd|ido|","ger":"perd|iendo|"}}
+    },
+    "example": {"en":"We often miss the bus.","de":"Wir verpassen oft den Bus.","es":"Perdemos el autobús a menudo.","tr":"Sık sık otobüsü kaçırıyoruz."},
+    "exampleForm": {"en":"miss","de":"verpassen","es":"Perdemos","tr":"kaçırıyoruz"}
+  },
+  {
+    "id": "change.trains", "topic": "town", "band": 2, "pos": "verb",
+    "words": {
+      "en": {"lemma":"change trains","forms":{"pres.she":"change|s| trains","ing":"chang|ing| trains","past":"change|d| trains","part":"change|d| trains"},"also":["change"]},
+      "de": {"lemma":"umsteigen","forms":{"pres.ich":"steig|e| |um|","pres.du":"steig|st| |um|","pres.er":"steig|t| |um|","pres.wir":"steig|en| |um|","pres.ihr":"steig|t| |um|","pres.sie":"steig|en| |um|","part":"um|ge|st|ie|g|en|"},"aux":"sein","sep":"um"},
+      "tr": {"lemma":"aktarma yapmak","forms":{"yor.1sg":"aktarma yap|ıyorum|","yor.2sg":"aktarma yap|ıyorsun|","yor.3sg":"aktarma yap|ıyor|","yor.1pl":"aktarma yap|ıyoruz|","yor.2pl":"aktarma yap|ıyorsunuz|","yor.3pl":"aktarma yap|ıyorlar|","neg.yor.3sg":"aktarma yap|mıyor|","past.1sg":"aktarma yap|tım|","past.2sg":"aktarma yap|tın|","past.3sg":"aktarma yap|tı|","past.1pl":"aktarma yap|tık|","past.2pl":"aktarma yap|tınız|","past.3pl":"aktarma yap|tılar|","inf":"aktarma yap|mak|"},"also":["tren değiştirmek"]},
+      "es": {"lemma":"hacer transbordo","forms":{"pres.yo":"ha|go| transbordo","pres.tu":"hac|es| transbordo","pres.el":"hac|e| transbordo","pres.nosotros":"hac|emos| transbordo","pres.vosotros":"hac|éis| transbordo","pres.ellos":"hac|en| transbordo","indef.yo":"h|i|c|e| transbordo","indef.tu":"h|i|c|iste| transbordo","indef.el":"hizo transbordo","indef.nosotros":"h|i|c|imos| transbordo","indef.vosotros":"h|i|c|isteis| transbordo","indef.ellos":"h|i|c|ieron| transbordo","part":"h|e|c|ho| transbordo","ger":"hac|iendo| transbordo"},"also":["cambiar de tren"]}
+    },
+    "example": {"en":"We must change trains in Madrid.","de":"In Madrid müssen wir umsteigen.","es":"Tenemos que hacer transbordo en Madrid.","tr":"Madrid'de aktarma yapmak zorundayız."},
+    "exampleForm": {"en":"change trains","de":"umsteigen","es":"hacer transbordo","tr":"aktarma yapmak"}
+  },
+  {
+    "id": "fly.verb", "topic": "town", "band": 2, "pos": "verb",
+    "hint": {"en":"with a plane or like a bird","de":"mit dem Flugzeug oder wie ein Vogel","es":"en avión o como un pájaro","tr":"uçakla ya da kuş gibi"},
+    "words": {
+      "en": {"lemma":"fly","forms":{"pres.she":"fl|ies|","ing":"fly|ing|","past":"fl|ew|","part":"fl|own|"}},
+      "de": {"lemma":"fliegen","forms":{"pres.ich":"flieg|e|","pres.du":"flieg|st|","pres.er":"flieg|t|","pres.wir":"flieg|en|","pres.ihr":"flieg|t|","pres.sie":"flieg|en|","part":"|ge|fl|o|g|en|"},"aux":"sein"},
+      "tr": {"lemma":"uçmak","forms":{"yor.1sg":"uç|uyorum|","yor.2sg":"uç|uyorsun|","yor.3sg":"uç|uyor|","yor.1pl":"uç|uyoruz|","yor.2pl":"uç|uyorsunuz|","yor.3pl":"uç|uyorlar|","neg.yor.3sg":"uç|muyor|","past.1sg":"uç|tum|","past.2sg":"uç|tun|","past.3sg":"uç|tu|","past.1pl":"uç|tuk|","past.2pl":"uç|tunuz|","past.3pl":"uç|tular|","inf":"uç|mak|"}},
+      "es": {"lemma":"volar","forms":{"pres.yo":"v|ue|l|o|","pres.tu":"v|ue|l|as|","pres.el":"v|ue|l|a|","pres.nosotros":"vol|amos|","pres.vosotros":"vol|áis|","pres.ellos":"v|ue|l|an|","indef.yo":"vol|é|","indef.tu":"vol|aste|","indef.el":"vol|ó|","indef.nosotros":"vol|amos|","indef.vosotros":"vol|asteis|","indef.ellos":"vol|aron|","part":"vol|ado|","ger":"vol|ando|"},"near":["ir en avión"]}
+    },
+    "example": {"en":"We're flying to Spain tomorrow.","de":"Morgen fliegen wir nach Spanien.","es":"Mañana volamos a España.","tr":"Yarın İspanya'ya uçuyoruz."},
+    "exampleForm": {"en":"flying","de":"fliegen","es":"volamos","tr":"uçuyoruz"}
+  },
+  {
+    "id": "book.verb", "topic": "town", "band": 2, "pos": "verb",
+    "hint": {"en":"a room or a table","de":"ein Zimmer oder einen Tisch","es":"una habitación o una mesa","tr":"oda ya da masa"},
+    "words": {
+      "en": {"lemma":"book","forms":{"pres.she":"book|s|","ing":"book|ing|","past":"book|ed|","part":"book|ed|"},"also":["reserve"]},
+      "de": {"lemma":"buchen","forms":{"pres.ich":"buch|e|","pres.du":"buch|st|","pres.er":"buch|t|","pres.wir":"buch|en|","pres.ihr":"buch|t|","pres.sie":"buch|en|","part":"|ge|buch|t|"},"also":["reservieren"],"aux":"haben"},
+      "tr": {"lemma":"ayırtmak","forms":{"yor.1sg":"ayırt|ıyorum|","yor.2sg":"ayırt|ıyorsun|","yor.3sg":"ayırt|ıyor|","yor.1pl":"ayırt|ıyoruz|","yor.2pl":"ayırt|ıyorsunuz|","yor.3pl":"ayırt|ıyorlar|","neg.yor.3sg":"ayırt|mıyor|","past.1sg":"ayırt|tım|","past.2sg":"ayırt|tın|","past.3sg":"ayırt|tı|","past.1pl":"ayırt|tık|","past.2pl":"ayırt|tınız|","past.3pl":"ayırt|tılar|","inf":"ayırt|mak|"},"also":["rezervasyon yapmak","rezerve etmek"]},
+      "es": {"lemma":"reservar","forms":{"pres.yo":"reserv|o|","pres.tu":"reserv|as|","pres.el":"reserv|a|","pres.nosotros":"reserv|amos|","pres.vosotros":"reserv|áis|","pres.ellos":"reserv|an|","indef.yo":"reserv|é|","indef.tu":"reserv|aste|","indef.el":"reserv|ó|","indef.nosotros":"reserv|amos|","indef.vosotros":"reserv|asteis|","indef.ellos":"reserv|aron|","part":"reserv|ado|","ger":"reserv|ando|"}}
+    },
+    "example": {"en":"I'd like to book a room.","de":"Ich möchte ein Zimmer buchen.","es":"Quiero reservar una habitación.","tr":"Bir oda ayırtmak istiyorum."},
+    "exampleForm": {"en":"book","de":"buchen","es":"reservar","tr":"ayırtmak"}
+  },
+  {
+    "id": "luggage", "topic": "town", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"luggage","forms":{},"also":["baggage"],"uncountable":true},
+      "de": {"lemma":"Gepäck","forms":{},"article":"das","gender":"n","uncountable":true},
+      "tr": {"lemma":"bagaj","forms":{"pl":"bagaj|lar|","loc.sg":"bagaj|da|","abl.sg":"bagaj|dan|","acc.sg":"bagaj|ı|","dat.sg":"bagaj|a|","gen.sg":"bagaj|ın|","poss.1sg":"bagaj|ım|","poss.2sg":"bagaj|ın|","poss.3sg":"bagaj|ı|"},"near":["bavul","valiz"]},
+      "es": {"lemma":"equipaje","forms":{"pl":"equipaje|s|"},"article":"el","gender":"m","near":["maleta"]}
+    },
+    "example": {"en":"The luggage is still in the car.","de":"Das Gepäck ist noch im Auto.","es":"El equipaje todavía está en el coche.","tr":"Bagaj hâlâ arabada."},
+    "exampleForm": {"en":"luggage","de":"Gepäck","es":"equipaje","tr":"Bagaj"}
+  },
+  {
+    "id": "border", "topic": "town", "band": 2, "pos": "noun",
+    "hint": {"en":"between two countries","de":"zwischen zwei Ländern","es":"entre dos países","tr":"iki ülke arasında"},
+    "words": {
+      "en": {"lemma":"border","forms":{"pl":"border|s|"}},
+      "de": {"lemma":"Grenze","forms":{"pl":"Grenze|n|","dat.pl":"Grenze|n|"},"article":"die","gender":"f"},
+      "tr": {"lemma":"sınır","forms":{"pl":"sınır|lar|","loc.sg":"sınır|da|","abl.sg":"sınır|dan|","acc.sg":"sınır|ı|","dat.sg":"sınır|a|","gen.sg":"sınır|ın|","poss.1sg":"sınır|ım|","poss.2sg":"sınır|ın|","poss.3sg":"sınır|ı|"}},
+      "es": {"lemma":"frontera","forms":{"pl":"frontera|s|"},"article":"la","gender":"f"}
+    },
+    "example": {"en":"The border is not far.","de":"Die Grenze ist nicht weit.","es":"La frontera no está lejos.","tr":"Sınır uzak değil."},
+    "exampleForm": {"en":"border","de":"Grenze","es":"frontera","tr":"Sınır"}
+  },
+  {
+    "id": "entrance", "topic": "town", "band": 2, "pos": "noun",
+    "hint": {"en":"the door into a building","de":"die Tür ins Gebäude","es":"la puerta de un edificio","tr":"binaya girilen yer"},
+    "words": {
+      "en": {"lemma":"entrance","forms":{"pl":"entrance|s|"},"also":["way in"]},
+      "de": {"lemma":"Eingang","forms":{"pl":"Eing|ä|ng|e|","dat.pl":"Eing|ä|ng|en|"},"article":"der","gender":"m"},
+      "tr": {"lemma":"giriş","forms":{"pl":"giriş|ler|","loc.sg":"giriş|te|","abl.sg":"giriş|ten|","acc.sg":"giriş|i|","dat.sg":"giriş|e|","gen.sg":"giriş|in|","poss.1sg":"giriş|im|","poss.2sg":"giriş|in|","poss.3sg":"giriş|i|"}},
+      "es": {"lemma":"entrada","forms":{"pl":"entrada|s|"},"article":"la","gender":"f"}
+    },
+    "example": {"en":"Where is the entrance?","de":"Wo ist der Eingang?","es":"¿Dónde está la entrada?","tr":"Giriş nerede?"},
+    "exampleForm": {"en":"entrance","de":"Eingang","es":"entrada","tr":"Giriş"}
+  },
+  {
+    "id": "exit", "topic": "town", "band": 2, "pos": "noun",
+    "hint": {"en":"the way out of a building","de":"der Weg aus dem Gebäude","es":"por donde se sale de un edificio","tr":"binadan çıkılan yer"},
+    "words": {
+      "en": {"lemma":"exit","forms":{"pl":"exit|s|"},"also":["way out"]},
+      "de": {"lemma":"Ausgang","forms":{"pl":"Ausg|ä|ng|e|","dat.pl":"Ausg|ä|ng|en|"},"article":"der","gender":"m"},
+      "tr": {"lemma":"çıkış","forms":{"pl":"çıkış|lar|","loc.sg":"çıkış|ta|","abl.sg":"çıkış|tan|","acc.sg":"çıkış|ı|","dat.sg":"çıkış|a|","gen.sg":"çıkış|ın|","poss.1sg":"çıkış|ım|","poss.2sg":"çıkış|ın|","poss.3sg":"çıkış|ı|"}},
+      "es": {"lemma":"salida","forms":{"pl":"salida|s|"},"article":"la","gender":"f"}
+    },
+    "example": {"en":"The exit is on the left.","de":"Der Ausgang ist links.","es":"La salida está a la izquierda.","tr":"Çıkış solda."},
+    "exampleForm": {"en":"exit","de":"Ausgang","es":"salida","tr":"Çıkış"}
+  },
+  {
+    "id": "sign", "topic": "town", "band": 2, "pos": "noun",
+    "hint": {"en":"at the side of the road","de":"am Straßenrand","es":"al lado de la carretera","tr":"yol kenarında"},
+    "words": {
+      "en": {"lemma":"sign","forms":{"pl":"sign|s|"}},
+      "de": {"lemma":"Schild","forms":{"pl":"Schild|er|","dat.pl":"Schild|ern|"},"article":"das","gender":"n","also":["Verkehrsschild"],"near":["Zeichen"]},
+      "tr": {"lemma":"tabela","forms":{"pl":"tabela|lar|","loc.sg":"tabela|da|","abl.sg":"tabela|dan|","acc.sg":"tabela|yı|","dat.sg":"tabela|ya|","gen.sg":"tabela|nın|","poss.1sg":"tabela|m|","poss.2sg":"tabela|n|","poss.3sg":"tabela|sı|"},"also":["levha"],"near":["işaret"]},
+      "es": {"lemma":"señal","forms":{"pl":"señal|es|"},"article":"la","gender":"f","also":["cartel","letrero"]}
+    },
+    "example": {"en":"I can't see the sign.","de":"Ich kann das Schild nicht sehen.","es":"No puedo ver la señal.","tr":"Tabelayı göremiyorum."},
+    "exampleForm": {"en":"sign","de":"Schild","es":"señal","tr":"Tabelayı"}
+  },
+  {
+    "id": "get-lost", "topic": "town", "band": 2, "pos": "verb",
+    "words": {
+      "en": {"lemma":"get lost","forms":{"pres.she":"get|s| lost","ing":"get|ting| lost","past":"g|o|t lost","part":"g|o|t lost"}},
+      "de": {"lemma":"sich verlaufen","forms":{"pres.ich":"verlauf|e| |mich|","pres.du":"verl|ä|uf|st| |dich|","pres.er":"verl|ä|uf|t| |sich|","pres.wir":"verlauf|en| |uns|","pres.ihr":"verlauf|t| |euch|","pres.sie":"verlauf|en| |sich|","part":"verlauf|en|"},"also":["sich verirren"],"aux":"haben"},
+      "tr": {"lemma":"kaybolmak","forms":{"yor.1sg":"kaybol|uyorum|","yor.2sg":"kaybol|uyorsun|","yor.3sg":"kaybol|uyor|","yor.1pl":"kaybol|uyoruz|","yor.2pl":"kaybol|uyorsunuz|","yor.3pl":"kaybol|uyorlar|","neg.yor.3sg":"kaybol|muyor|","past.1sg":"kaybol|dum|","past.2sg":"kaybol|dun|","past.3sg":"kaybol|du|","past.1pl":"kaybol|duk|","past.2pl":"kaybol|dunuz|","past.3pl":"kaybol|dular|","inf":"kaybol|mak|"},"also":["yolunu kaybetmek"]},
+      "es": {"lemma":"perderse","forms":{"pres.yo":"|me| p|ie|rd|o|","pres.tu":"|te| p|ie|rd|es|","pres.el":"|se| p|ie|rd|e|","pres.nosotros":"|nos| perd|emos|","pres.vosotros":"|os| perd|éis|","pres.ellos":"|se| p|ie|rd|en|","indef.yo":"|me| perd|í|","indef.tu":"|te| perd|iste|","indef.el":"|se| perd|ió|","indef.nosotros":"|nos| perd|imos|","indef.vosotros":"|os| perd|isteis|","indef.ellos":"|se| perd|ieron|","part":"perd|ido|","ger":"perd|iéndose|"}}
+    },
+    "example": {"en":"We often get lost here.","de":"Wir verlaufen uns hier oft.","es":"Nos perdemos aquí a menudo.","tr":"Burada sık sık kayboluyoruz."},
+    "exampleForm": {"en":"get lost","de":"verlaufen uns","es":"Nos perdemos","tr":"kayboluyoruz"}
+  },
+  {
+    "id": "turn", "topic": "town", "band": 2, "pos": "verb",
+    "hint": {"en":"left or right","de":"nach links oder rechts","es":"a la izquierda o a la derecha","tr":"sağa ya da sola"},
+    "words": {
+      "en": {"lemma":"turn","forms":{"pres.she":"turn|s|","ing":"turn|ing|","past":"turn|ed|","part":"turn|ed|"}},
+      "de": {"lemma":"abbiegen","forms":{"pres.ich":"bieg|e| |ab|","pres.du":"bieg|st| |ab|","pres.er":"bieg|t| |ab|","pres.wir":"bieg|en| |ab|","pres.ihr":"bieg|t| |ab|","pres.sie":"bieg|en| |ab|","part":"ab|ge|b|o|g|en|"},"aux":"sein","sep":"ab"},
+      "tr": {"lemma":"dönmek","forms":{"yor.1sg":"dön|üyorum|","yor.2sg":"dön|üyorsun|","yor.3sg":"dön|üyor|","yor.1pl":"dön|üyoruz|","yor.2pl":"dön|üyorsunuz|","yor.3pl":"dön|üyorlar|","neg.yor.3sg":"dön|müyor|","past.1sg":"dön|düm|","past.2sg":"dön|dün|","past.3sg":"dön|dü|","past.1pl":"dön|dük|","past.2pl":"dön|dünüz|","past.3pl":"dön|düler|","inf":"dön|mek|"},"also":["sapmak"]},
+      "es": {"lemma":"girar","forms":{"pres.yo":"gir|o|","pres.tu":"gir|as|","pres.el":"gir|a|","pres.nosotros":"gir|amos|","pres.vosotros":"gir|áis|","pres.ellos":"gir|an|","indef.yo":"gir|é|","indef.tu":"gir|aste|","indef.el":"gir|ó|","indef.nosotros":"gir|amos|","indef.vosotros":"gir|asteis|","indef.ellos":"gir|aron|","part":"gir|ado|","ger":"gir|ando|"},"also":["doblar","torcer"]}
+    },
+    "example": {"en":"You have to turn left here.","de":"Hier musst du links abbiegen.","es":"Aquí tienes que girar a la izquierda.","tr":"Burada sola dönmek lazım."},
+    "exampleForm": {"en":"turn","de":"abbiegen","es":"girar","tr":"dönmek"}
+  },
+  {
+    "id": "next-to", "topic": "town", "band": 2, "pos": "function",
+    "words": {
+      "en": {"lemma":"next to","forms":{},"also":["beside"]},
+      "de": {"lemma":"neben","forms":{}},
+      "tr": {"lemma":"yanında","forms":{},"also":["yanı başında"]},
+      "es": {"lemma":"al lado de","forms":{},"also":["junto a","al lado"]}
+    },
+    "example": {"en":"The bank is next to my house.","de":"Die Bank ist neben meinem Haus.","es":"El banco está al lado de mi casa.","tr":"Banka evimin yanında."},
+    "exampleForm": {"en":"next to","de":"neben","es":"al lado de","tr":"yanında"}
+  },
+  {
+    "id": "opposite", "topic": "town", "band": 2, "pos": "function",
+    "hint": {"en":"on the other side of the street","de":"auf der anderen Seite der Straße","es":"al otro lado de la calle","tr":"sokağın öbür tarafında"},
+    "words": {
+      "en": {"lemma":"opposite","forms":{},"also":["across from"]},
+      "de": {"lemma":"gegenüber","forms":{}},
+      "tr": {"lemma":"karşısında","forms":{}},
+      "es": {"lemma":"enfrente de","forms":{},"also":["frente a","enfrente"]}
+    },
+    "example": {"en":"The school is opposite the church.","de":"Die Schule ist gegenüber der Kirche.","es":"La escuela está enfrente de la iglesia.","tr":"Okul kilisenin karşısında."},
+    "exampleForm": {"en":"opposite","de":"gegenüber","es":"enfrente de","tr":"karşısında"}
+  },
+  {
+    "id": "between", "topic": "town", "band": 2, "pos": "function",
+    "words": {
+      "en": {"lemma":"between","forms":{}},
+      "de": {"lemma":"zwischen","forms":{}},
+      "tr": {"lemma":"arasında","forms":{}},
+      "es": {"lemma":"entre","forms":{}}
+    },
+    "example": {"en":"The café is between the two shops.","de":"Das Café ist zwischen den zwei Geschäften.","es":"La cafetería está entre las dos tiendas.","tr":"Kafe iki dükkânın arasında."},
+    "exampleForm": {"en":"between","de":"zwischen","es":"entre","tr":"arasında"}
+  },
+  {
+    "id": "in-front-of", "topic": "town", "band": 2, "pos": "function",
+    "hint": {"en":"the place","de":"der Ort","es":"el lugar","tr":"yer"},
+    "words": {
+      "en": {"lemma":"in front of","forms":{}},
+      "de": {"lemma":"vor","forms":{}},
+      "tr": {"lemma":"önünde","forms":{}},
+      "es": {"lemma":"delante de","forms":{},"also":["delante","enfrente de"]}
+    },
+    "example": {"en":"The car is in front of the house.","de":"Das Auto steht vor dem Haus.","es":"El coche está delante de la casa.","tr":"Araba evin önünde."},
+    "exampleForm": {"en":"in front of","de":"vor","es":"delante de","tr":"önünde"}
+  },
+  {
+    "id": "behind", "topic": "town", "band": 2, "pos": "function",
+    "words": {
+      "en": {"lemma":"behind","forms":{}},
+      "de": {"lemma":"hinter","forms":{}},
+      "tr": {"lemma":"arkasında","forms":{}},
+      "es": {"lemma":"detrás de","forms":{},"also":["detrás"]}
+    },
+    "example": {"en":"The garden is behind the house.","de":"Der Garten ist hinter dem Haus.","es":"El jardín está detrás de la casa.","tr":"Bahçe evin arkasında."},
+    "exampleForm": {"en":"behind","de":"hinter","es":"detrás de","tr":"arkasında"}
+  },
+  {
+    "id": "under", "topic": "town", "band": 2, "pos": "function",
+    "words": {
+      "en": {"lemma":"under","forms":{},"also":["below","underneath"]},
+      "de": {"lemma":"unter","forms":{}},
+      "tr": {"lemma":"altında","forms":{}},
+      "es": {"lemma":"debajo de","forms":{},"also":["debajo","bajo"]}
+    },
+    "example": {"en":"The shoes are under the bed.","de":"Die Schuhe sind unter dem Bett.","es":"Los zapatos están debajo de la cama.","tr":"Ayakkabılar yatağın altında."},
+    "exampleForm": {"en":"under","de":"unter","es":"debajo de","tr":"altında"}
+  },
+  {
+    "id": "stay.hotel", "topic": "town", "band": 2, "pos": "verb",
+    "hint": {"en":"in a hotel, for a night","de":"im Hotel, für eine Nacht","es":"en un hotel, una noche","tr":"otelde, bir gece"},
+    "words": {
+      "en": {"lemma":"stay","forms":{"pres.she":"stay|s|","ing":"stay|ing|","past":"stay|ed|","part":"stay|ed|"}},
+      "de": {"lemma":"übernachten","forms":{"pres.ich":"übernacht|e|","pres.du":"übernacht|est|","pres.er":"übernacht|et|","pres.wir":"übernacht|en|","pres.ihr":"übernacht|et|","pres.sie":"übernacht|en|","part":"übernacht|et|"},"near":["bleiben"],"aux":"haben"},
+      "tr": {"lemma":"kalmak","forms":{"yor.1sg":"kal|ıyorum|","yor.2sg":"kal|ıyorsun|","yor.3sg":"kal|ıyor|","yor.1pl":"kal|ıyoruz|","yor.2pl":"kal|ıyorsunuz|","yor.3pl":"kal|ıyorlar|","neg.yor.3sg":"kal|mıyor|","past.1sg":"kal|dım|","past.2sg":"kal|dın|","past.3sg":"kal|dı|","past.1pl":"kal|dık|","past.2pl":"kal|dınız|","past.3pl":"kal|dılar|","inf":"kal|mak|"},"also":["konaklamak"]},
+      "es": {"lemma":"alojarse","forms":{"pres.yo":"|me| aloj|o|","pres.tu":"|te| aloj|as|","pres.el":"|se| aloj|a|","pres.nosotros":"|nos| aloj|amos|","pres.vosotros":"|os| aloj|áis|","pres.ellos":"|se| aloj|an|","indef.yo":"|me| aloj|é|","indef.tu":"|te| aloj|aste|","indef.el":"|se| aloj|ó|","indef.nosotros":"|nos| aloj|amos|","indef.vosotros":"|os| aloj|asteis|","indef.ellos":"|se| aloj|aron|","part":"aloj|ado|","ger":"aloj|ándose|"},"also":["quedarse","hospedarse"]}
+    },
+    "example": {"en":"We're staying at a small hotel.","de":"Wir übernachten in einem kleinen Hotel.","es":"Nos alojamos en un hotel pequeño.","tr":"Küçük bir otelde kalıyoruz."},
+    "exampleForm": {"en":"staying","de":"übernachten","es":"Nos alojamos","tr":"kalıyoruz"}
+  },
+  {
+    "id": "kilometre", "topic": "town", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"kilometre","forms":{"pl":"kilometre|s|"},"also":["kilometer"]},
+      "de": {"lemma":"Kilometer","forms":{"pl":"Kilometer","dat.pl":"Kilometer|n|"},"article":"der","gender":"m"},
+      "tr": {"lemma":"kilometre","forms":{"pl":"kilometre|ler|","loc.sg":"kilometre|de|","abl.sg":"kilometre|den|","acc.sg":"kilometre|yi|","dat.sg":"kilometre|ye|","gen.sg":"kilometre|nin|","poss.1sg":"kilometre|m|","poss.2sg":"kilometre|n|","poss.3sg":"kilometre|si|"}},
+      "es": {"lemma":"kilómetro","forms":{"pl":"kilómetro|s|"},"article":"el","gender":"m"}
+    },
+    "example": {"en":"The beach is five kilometres away.","de":"Der Strand ist fünf Kilometer entfernt.","es":"La playa está a cinco kilómetros.","tr":"Plaj beş kilometre uzakta."},
+    "exampleForm": {"en":"kilometres","de":"Kilometer","es":"kilómetros","tr":"kilometre"}
   }
 ]

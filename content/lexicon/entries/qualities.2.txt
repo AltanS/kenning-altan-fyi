@@ -1,0 +1,215 @@
+[ugly]
+ex: This picture is *ugly*. | Dieses Bild ist *hässlich*. | Este cuadro es *feo*. | Bu resim *çirkin*.
+
+[light.weight]
+ex: My new computer is very *light*. | Mein neuer Computer ist sehr *leicht*. | Mi ordenador nuevo es muy *ligero*. | Yeni bilgisayarım çok *hafif*.
+es: also liviano
+
+[tall]
+ex: My brother is very *tall*. | Mein Bruder ist sehr *groß*. | Mi hermano es muy *alto*. | Erkek kardeşim çok *uzun boylu*.
+en: near big
+tr: also uzun
+
+[please.like]
+ex: I *like* your new flat. | Deine neue Wohnung *gefällt* mir. | Me *gusta* tu nuevo piso. | Yeni daireni *beğeniyorum*.
+de: near mögen
+tr: also hoşuna gitmek; near sevmek
+
+[low]
+ex: The table is too *low*. | Der Tisch ist zu *niedrig*. | La mesa es demasiado *baja*. | Masa çok *alçak*.
+de: also tief
+tr: near düşük
+
+[wide]
+ex: The river is very *wide*. | Der Fluss ist sehr *breit*. | El río es muy *ancho*. | Nehir çok *geniş*.
+en: also broad
+
+[narrow]
+ex: The stairs are too *narrow*. | Die Treppe ist zu *schmal*. | La escalera es demasiado *estrecha*. | Merdiven çok *dar*.
+de: also eng
+es: also angosto
+
+[deep]
+ex: The lake is very *deep*. | Der See ist sehr *tief*. | El lago es muy *profundo*. | Göl çok *derin*.
+es: also hondo
+
+[thick]
+ex: This book is very *thick*. | Dieses Buch ist sehr *dick*. | Este libro es muy *grueso*. | Bu kitap çok *kalın*.
+es: also gordo
+
+[weak]
+ex: I still feel *weak*. | Ich fühle mich noch *schwach*. | Todavía me siento *débil*. | Kendimi hâlâ *güçsüz* hissediyorum.
+tr: also zayıf, halsiz
+
+[hard.material]
+ex: This bed is too *hard*. | Dieses Bett ist zu *hart*. | Esta cama es demasiado *dura*. | Bu yatak çok *sert*.
+
+[soft]
+ex: The new sofa is very *soft*. | Das neue Sofa ist sehr *weich*. | El sofá nuevo es muy *blando*. | Yeni kanepe çok *yumuşak*.
+es: also suave
+
+[grey]
+ex: The sky is *grey* today. | Der Himmel ist heute *grau*. | Hoy el cielo está *gris*. | Gökyüzü bugün *gri*.
+en: also gray
+
+[orange.colour]
+ex: Her skirt is *orange*. | Ihr Rock ist *orange*. | Su falda es *naranja*. | Eteği *turuncu*.
+es: also anaranjado
+
+[pink]
+ex: The bicycle is *pink*. | Das Fahrrad ist *rosa*. | La bicicleta es *rosa*. | Bisiklet *pembe*.
+de: also pink
+es: also rosado
+
+[purple]
+ex: The door is *purple*. | Die Tür ist *lila*. | La puerta es *morada*. | Kapı *mor*.
+en: also violet
+de: also violett
+es: also violeta, púrpura
+
+[light.colour]
+ex: This blue is too *light*. | Dieses Blau ist zu *hell*. | Este azul es demasiado *claro*. | Bu mavi çok *açık*.
+
+[dark]
+ex: This room is very *dark*. | Dieses Zimmer ist sehr *dunkel*. | Esta habitación es muy *oscura*. | Bu oda çok *karanlık*.
+tr: also koyu
+
+[loud]
+ex: The street is very *loud*. | Die Straße ist sehr *laut*. | La calle es muy *ruidosa*. | Sokak çok *gürültülü*.
+en: also noisy
+es: also alto
+tr: also yüksek sesli
+
+[polite]
+ex: Our neighbour is very *polite*. | Unser Nachbar ist sehr *höflich*. | Nuestro vecino es muy *educado*. | Komşumuz çok *kibar*.
+es: also cortés
+tr: also nazik
+
+[serious]
+ex: The boss is always *serious*. | Der Chef ist immer *ernst*. | El jefe siempre está *serio*. | Patron her zaman *ciddi*.
+de: also ernsthaft
+
+[clever]
+ex: Your dog is very *clever*. | Dein Hund ist sehr *klug*. | Tu perro es muy *inteligente*. | Köpeğin çok *akıllı*.
+en: also smart, intelligent
+de: also schlau, intelligent
+es: also listo
+tr: also zeki
+
+[lazy]
+ex: Our cat is very *lazy*. | Unsere Katze ist sehr *faul*. | Nuestro gato es muy *perezoso*. | Kedimiz çok *tembel*.
+es: also vago, flojo
+
+[hard-working]
+ex: The pupils are *hard-working*. | Die Schüler sind *fleißig*. | Los alumnos son *trabajadores*. | Öğrenciler *çalışkan*.
+en: also diligent
+es: also aplicado
+
+[shy]
+ex: The little girl is *shy*. | Das kleine Mädchen ist *schüchtern*. | La niña pequeña es *tímida*. | Küçük kız *utangaç*.
+tr: also çekingen
+
+[nervous]
+ex: She is *nervous* before the exam. | Vor der Prüfung ist sie *nervös*. | Está *nerviosa* antes del examen. | Sınavdan önce *gergin*.
+de: also aufgeregt
+tr: also heyecanlı
+
+[worried]
+ex: My parents are *worried*. | Meine Eltern sind *besorgt*. | Mis padres están *preocupados*. | Anne babam *endişeli*.
+tr: also kaygılı
+
+[be-afraid]
+ex: The child *is afraid* of dogs. | Das Kind *hat Angst* vor Hunden. | El niño *tiene miedo* a los perros. | Çocuk köpeklerden *korkuyor*.
+en: also be scared
+de: also sich fürchten
+
+[hope.verb]
+ex: I *hope* that he comes. | Ich *hoffe*, dass er kommt. | *Espero* que venga. | Geleceğini *umuyorum*.
+tr: also ümit etmek, umut etmek
+
+[believe]
+ex: Nobody *believes* me. | Niemand *glaubt* mir. | Nadie me *cree*. | Bana kimse *inanmıyor*.
+de: near denken
+es: near pensar
+
+[hate]
+ex: I *hate* this song. | Ich *hasse* dieses Lied. | *Odio* esta canción. | Bu şarkıdan *nefret ediyorum*.
+es: also detestar
+
+[be-glad]
+ex: She *is glad* about the present. | Sie *freut sich* über das Geschenk. | *Se alegra* del regalo. | Hediyeye *seviniyor*.
+en: also be happy, be pleased
+tr: also mutlu olmak
+
+[enough]
+ex: We have *enough* time. | Wir haben *genug* Zeit. | Tenemos *suficiente* tiempo. | *Yeterince* zamanımız var.
+de: also genügend
+es: also bastante
+tr: also yeterli
+
+[almost]
+ex: The bottle is *almost* empty. | Die Flasche ist *fast* leer. | La botella está *casi* vacía. | Şişe *neredeyse* boş.
+en: also nearly
+de: also beinahe
+tr: also hemen hemen
+
+[different]
+ex: The two brothers are very *different*. | Die zwei Brüder sind sehr *verschieden*. | Los dos hermanos son muy *diferentes*. | İki kardeş çok *farklı*.
+de: also unterschiedlich, anders
+es: also distinto
+tr: also değişik
+
+[possible]
+ex: Is that *possible*? | Ist das *möglich*? | ¿Es *posible*? | Bu *mümkün* mü?
+tr: also olası
+
+[famous]
+ex: This castle is very *famous*. | Dieses Schloss ist sehr *berühmt*. | Este castillo es muy *famoso*. | Bu şato çok *ünlü*.
+en: also well-known
+de: also bekannt
+es: also conocido
+tr: also meşhur
+
+[better]
+ex: My new flat is *better*. | Meine neue Wohnung ist *besser*. | Mi nuevo piso es *mejor*. | Yeni dairem *daha iyi*.
+
+[worse]
+ex: The weather is *worse* today. | Das Wetter ist heute *schlechter*. | Hoy el tiempo está *peor*. | Hava bugün *daha kötü*.
+de: also schlimmer
+
+[dangerous]
+ex: This street is *dangerous*. | Diese Straße ist *gefährlich*. | Esta calle es *peligrosa*. | Bu sokak *tehlikeli*.
+
+[safe]
+ex: This place is *safe*. | Dieser Ort ist *sicher*. | Este lugar es *seguro*. | Burası *güvenli*.
+en: also secure
+tr: also emniyetli
+
+[ready]
+ex: Dinner is *ready*. | Das Abendessen ist *fertig*. | La cena está *lista*. | Akşam yemeği *hazır*.
+de: also bereit
+es: also preparado
+
+[strange]
+ex: The cat is *strange* today. | Die Katze ist heute *seltsam*. | Hoy el gato está *raro*. | Kedi bugün *garip*.
+en: also weird, odd
+de: also komisch, merkwürdig
+es: also extraño
+tr: also tuhaf
+
+[great]
+ex: The party is *great*. | Die Party ist *toll*. | La fiesta es *genial*. | Parti *harika*.
+en: also fantastic, wonderful
+de: also super, großartig, klasse
+es: also estupendo, fantástico, fenomenal
+tr: also müthiş, süper
+
+[useful]
+ex: This map is very *useful*. | Diese Karte ist sehr *nützlich*. | Este mapa es muy *útil*. | Bu harita çok *faydalı*.
+de: also hilfreich, praktisch
+tr: also yararlı, kullanışlı
+
+[unfortunately]
+ex: *Unfortunately*, I have no time. | *Leider* habe ich keine Zeit. | *Por desgracia*, no tengo tiempo. | *Maalesef* zamanım yok.
+es: also desafortunadamente, lamentablemente
+tr: also ne yazık ki

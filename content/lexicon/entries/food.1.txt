@@ -34,11 +34,6 @@ de: pl Eier
 ex: I'd like some bread and *cheese*. | Ich möchte Brot und *Käse*. | Quiero pan y *queso*. | Ekmek ve *peynir* istiyorum.
 de: pl -
 
-[butter]
-ex: The *butter* is on the table. | Die *Butter* ist auf dem Tisch. | La *mantequilla* está en la mesa. | *Tereyağı* masada.
-en: pl -
-de: pl -
-
 [meat]
 ex: My sister doesn't eat *meat*. | Meine Schwester isst kein *Fleisch*. | Mi hermana no come *carne*. | Kız kardeşim *et* yemiyor.
 en: pl -
@@ -62,9 +57,9 @@ tr: also pilav
 
 [pasta]
 ex: The children love *pasta*. | Die Kinder lieben *Nudeln*. | A los niños les encanta la *pasta*. | Çocuklar *makarnayı* çok seviyor.
-en: also noodles; pl -
+en: near noodles; pl -
 de: also Pasta
-es: also macarrones
+es: near macarrones, fideos
 
 [potato]
 ex: I'd like fish and *potatoes*. | Ich möchte Fisch und *Kartoffeln*. | Quiero pescado y *patatas*. | Balık ve *patates* istiyorum.
@@ -74,10 +69,7 @@ es: also papa
 [tomato]
 ex: The *tomatoes* are very cheap today. | Die *Tomaten* sind heute sehr billig. | Los *tomates* están muy baratos hoy. | *Domatesler* bugün çok ucuz.
 de: pl Tomaten
-
-[onion]
-ex: There is no *onion* in the salad. | Im Salat ist keine *Zwiebel*. | No hay *cebolla* en la ensalada. | Salatada *soğan* yok.
-de: pl Zwiebeln
+es: also jitomate
 
 [salad]
 ex: I'd like soup and a *salad*. | Ich möchte eine Suppe und einen *Salat*. | Quiero una sopa y una *ensalada*. | Bir çorba ve bir *salata* istiyorum.
@@ -90,7 +82,7 @@ de: pl Suppen
 [vegetable]
 ex: We eat a lot of *vegetables*. | Wir essen viel *Gemüse*. | Comemos mucha *verdura*. | Çok *sebze* yiyoruz.
 de: pl Gemüse
-es: also hortaliza; near legumbre
+es: also hortaliza, verduras; near legumbre
 
 [fruit]
 ex: *Fruit* is very healthy. | *Obst* ist sehr gesund. | La *fruta* es muy sana. | *Meyve* çok sağlıklıdır.
@@ -103,7 +95,7 @@ de: pl Äpfel
 [banana]
 ex: The *banana* is yellow. | Die *Banane* ist gelb. | El *plátano* es amarillo. | *Muz* sarı.
 de: pl Bananen
-es: also banana
+es: also banana, banano
 
 [orange.fruit]
 ex: These *oranges* are very good. | Diese *Orangen* sind sehr gut. | Estas *naranjas* están muy buenas. | Bu *portakallar* çok güzel.
@@ -123,7 +115,7 @@ de: pl -
 ex: This *cake* is for your birthday. | Dieser *Kuchen* ist für deinen Geburtstag. | Esta *tarta* es para tu cumpleaños. | Bu *pasta* doğum günün için.
 de: also Torte; pl Kuchen
 es: also pastel, torta; near bizcocho
-tr: also kek; near tatlı
+tr: near kek, tatlı
 
 [chocolate]
 ex: Do you like *chocolate*? | Magst du *Schokolade*? | ¿Te gusta el *chocolate*? | *Çikolata* sever misin?
@@ -148,7 +140,7 @@ es: near comida
 ex: The *food* here is very good. | Das *Essen* ist hier sehr gut. | Aquí la *comida* es muy buena. | Burada *yemek* çok güzel.
 en: near meal
 de: pl -; near Lebensmittel
-es: also alimento
+es: near alimento
 tr: also yiyecek
 
 [drink.verb]
@@ -156,7 +148,7 @@ ex: What would you like to *drink*? | Was möchtest du *trinken*? | ¿Qué quier
 es: also tomar
 
 [eat]
-ex: We *eat* at seven. | Wir *essen* um sieben. | *Comemos* a las siete. | Saat yedide *yiyoruz*.
+ex: We *eat* a lot of fruit. | Wir *essen* viel Obst. | *Comemos* mucha fruta. | Çok meyve *yiyoruz*.
 es: near cenar, tomar
 tr: also yemek yemek
 
@@ -178,7 +170,7 @@ de: also ich bin durstig
 
 [tasty]
 ex: The soup is very *tasty*. | Die Suppe ist sehr *lecker*. | La sopa está muy *rica*. | Çorba çok *lezzetli*.
-en: also delicious; near good
+en: also delicious, yummy; near good
 de: also köstlich; near gut
 es: also delicioso, sabroso, buenísimo; near bueno
 tr: also nefis; near güzel

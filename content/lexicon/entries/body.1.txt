@@ -15,7 +15,7 @@ es: also rostro
 tr: also surat
 
 [eye]
-ex: The cat has a green *eye*. | Die Katze hat ein grünes *Auge*. | El gato tiene un *ojo* verde. | Kedinin yeşil bir *gözü* var.
+ex: My *eye* hurts. | Mein *Auge* tut weh. | Me duele el *ojo*. | *Gözüm* ağrıyor.
 de: pl Augen
 
 [ear]
@@ -73,11 +73,6 @@ de: near Magen; pl Bäuche
 es: also barriga, tripa, vientre
 tr: also mide
 
-[heart]
-ex: He has a good *heart*. | Er hat ein gutes *Herz*. | Tiene buen *corazón*. | İyi bir *kalbi* var.
-de: pl Herzen
-tr: also yürek
-
 [doctor]
 ex: The *doctor* works in the hospital. | Der *Arzt* arbeitet im Krankenhaus. | El *médico* trabaja en el hospital. | *Doktor* hastanede çalışıyor.
 de: also Ärztin, Doktor, Doktorin; pl Ärzte
@@ -86,7 +81,7 @@ tr: also hekim
 
 [hospital]
 ex: My grandmother is in *hospital*. | Meine Großmutter ist im *Krankenhaus*. | Mi abuela está en el *hospital*. | Büyükannem *hastanede*.
-de: also Klinik; pl Krankenhäuser
+de: also Klinik, Spital; pl Krankenhäuser
 
 [pharmacy]
 ex: The *pharmacy* is open today. | Die *Apotheke* ist heute offen. | La *farmacia* está abierta hoy. | *Eczane* bugün açık.
@@ -140,6 +135,7 @@ ex: My neighbour *smokes* a lot. | Mein Nachbar *raucht* viel. | Mi vecino *fuma
 
 [feel]
 ex: I *feel* good today. | Ich *fühle mich* heute gut. | Hoy *me siento* bien. | Bugün kendimi iyi *hissediyorum*.
+tr: also kendini hissetmek
 
 [appointment]
 ex: I have an *appointment* at ten. | Ich habe um zehn einen *Termin*. | Tengo una *cita* a las diez. | Saat onda *randevum* var.
@@ -150,19 +146,15 @@ ex: Where are my *glasses*? | Wo ist meine *Brille*? | ¿Dónde están mis *gafa
 de: pl Brillen
 es: also lentes, anteojos
 
-[knee]
-ex: My right *knee* hurts. | Mein rechtes *Knie* tut weh. | Me duele la *rodilla* derecha. | Sağ *dizim* ağrıyor.
-de: pl Knie
-
 [rest.verb]
-ex: I'm tired and I'm *resting*. | Ich bin müde und *ruhe mich aus*. | Estoy cansado y *descanso*. | Yorgunum ve *dinleniyorum*.
-en: also relax
+ex: I'm tired and I'm *resting*. | Ich bin müde und *ruhe mich aus*. | Estoy cansado y estoy *descansando*. | Yorgunum ve *dinleniyorum*.
+en: near relax
 de: near sich erholen
 
 [wake-up]
-ex: Today I *woke up* early. | Heute bin ich früh *aufgewacht*. | Hoy *me desperté* temprano. | Bugün erken *uyandım*.
+ex: I *wake up* and it's still night. | Ich *wache auf*, und es ist noch Nacht. | *Me despierto* y todavía es de noche. | *Uyanıyorum* ve hâlâ gece.
 en: near get up
-de: near aufstehen
+de: also wach werden; near aufstehen
 es: near levantarse
 tr: near kalkmak
 
@@ -174,6 +166,8 @@ es: also que se mejore
 ex: Sport is good for your *health*. | Sport ist gut für die *Gesundheit*. | El deporte es bueno para la *salud*. | Spor *sağlık* için iyidir.
 en: pl -
 de: pl -
+es: pl -
+tr: pl -
 
 [sit-down]
 ex: She *sits down* on the chair. | Sie *setzt sich* auf den Stuhl. | *Se sienta* en la silla. | Sandalyeye *oturuyor*.

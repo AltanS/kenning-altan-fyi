@@ -9,7 +9,7 @@ ex: The *village* is in the mountains. | Das *Dorf* liegt in den Bergen. | El *p
 de: pl Dörfer
 
 [country]
-ex: Which *country* are you from? | Aus welchem *Land* kommst du? | ¿De qué *país* eres? | Hangi *ülkeden* geliyorsun?
+ex: Spain is a beautiful *country*. | Spanien ist ein schönes *Land*. | España es un *país* muy bonito. | İspanya güzel bir *ülke*.
 de: pl Länder
 
 [street]
@@ -37,7 +37,7 @@ de: pl Busse
 es: also bus
 
 [train]
-ex: The *train* to Berlin is late. | Der *Zug* nach Berlin ist zu spät. | El *tren* a Berlín llega tarde. | Berlin *treni* geç kalıyor.
+ex: The *train* to Berlin is late. | Der *Zug* nach Berlin hat Verspätung. | El *tren* a Berlín llega tarde. | Berlin *treni* gecikiyor.
 de: also Bahn; pl Züge
 
 [bicycle]
@@ -47,15 +47,15 @@ de: also Rad; pl Fahrräder
 es: also bici
 
 [aeroplane]
-ex: The *plane* leaves in an hour. | Das *Flugzeug* fliegt in einer Stunde. | El *avión* sale en una hora. | *Uçak* bir saat sonra kalkıyor.
+ex: The *plane* leaves in an hour. | Das *Flugzeug* startet in einer Stunde. | El *avión* sale en una hora. | *Uçak* bir saat sonra kalkıyor.
 en: also aeroplane, airplane
-de: pl Flugzeuge
-tr: also tayyare
+de: also Flieger; pl Flugzeuge
 
 [underground]
 ex: The *underground* is very fast. | Die *U-Bahn* ist sehr schnell. | El *metro* es muy rápido. | *Metro* çok hızlı.
 en: also subway, metro, tube
 de: also Metro; pl U-Bahnen
+es: also subte
 
 [station]
 ex: The *station* is not far from here. | Der *Bahnhof* ist nicht weit von hier. | La *estación* no está lejos de aquí. | *İstasyon* buradan uzak değil.
@@ -95,6 +95,7 @@ ex: We are meeting in a *café*. | Wir treffen uns in einem *Café*. | Quedamos 
 en: also coffee shop; var cafe
 de: pl Cafés
 es: also café
+tr: also kafeterya; var cafe
 
 [bank.money]
 ex: The *bank* closes at four. | Die *Bank* schließt um vier. | El *banco* cierra a las cuatro. | *Banka* saat dörtte kapanıyor.
@@ -106,7 +107,7 @@ de: pl Parks
 
 [map]
 ex: Do you have a *map* of Spain? | Hast du eine *Karte* von Spanien? | ¿Tienes un *mapa* de España? | İspanya *haritan* var mı?
-de: also Landkarte, Stadtplan; pl Karten
+de: also Landkarte; near Stadtplan; pl Karten
 es: near plano
 
 [trip]
@@ -115,13 +116,8 @@ en: also journey
 de: also Fahrt; pl Reisen
 tr: also seyahat, gezi
 
-[suitcase]
-ex: This *suitcase* is too heavy. | Dieser *Koffer* ist zu schwer. | Esta *maleta* es demasiado pesada. | Bu *bavul* çok ağır.
-de: pl Koffer
-tr: also valiz
-
 [passport]
-ex: My *passport* is in the suitcase. | Mein *Reisepass* ist im Koffer. | Mi *pasaporte* está en la maleta. | *Pasaportum* bavulda.
+ex: My *passport* is in the bag. | Mein *Reisepass* ist in der Tasche. | Mi *pasaporte* está en el bolso. | *Pasaportum* çantada.
 de: also Pass; pl Reisepässe
 
 [left]
@@ -145,7 +141,7 @@ es: also recto, derecho
 tr: also dümdüz, dosdoğru
 
 [near.place]
-ex: Our hotel is very *near*. | Unser Hotel ist sehr *nah*. | Nuestro hotel está muy *cerca*. | Otelimiz çok *yakın*.
+ex: Is the beach *near*? | Ist der Strand *nah*? | ¿Está *cerca* la playa? | Plaj *yakın* mı?
 en: also close, nearby
 de: also nahe, in der Nähe
 tr: also yakında
@@ -180,7 +176,7 @@ tr: also hareket etmek
 
 [get-on]
 ex: We want to *get on* here. | Wir wollen hier *einsteigen*. | Queremos *subir* aquí. | Burada *binmek* istiyoruz.
-es: also montar
+es: also montar, subirse
 
 [get-off]
 ex: You have to *get off* here. | Hier musst du *aussteigen*. | Tienes que *bajar* aquí. | Burada *inmek* zorundasın.
@@ -189,7 +185,7 @@ es: also bajarse
 [go-back]
 ex: I want to *go back* to the hotel. | Ich möchte ins Hotel *zurückgehen*. | Quiero *volver* al hotel. | Otele *dönmek* istiyorum.
 en: also return
-de: also zurückkommen, zurückkehren
+de: also zurückkehren; near zurückkommen
 es: also regresar
 tr: also geri dönmek
 

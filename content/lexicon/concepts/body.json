@@ -41,8 +41,8 @@
       "tr": {"lemma":"göz","forms":{"pl":"göz|ler|","loc.sg":"göz|de|","abl.sg":"göz|den|","acc.sg":"göz|ü|","dat.sg":"göz|e|","gen.sg":"göz|ün|","poss.1sg":"göz|üm|","poss.2sg":"göz|ün|","poss.3sg":"göz|ü|"}},
       "es": {"lemma":"ojo","forms":{"pl":"ojo|s|"},"article":"el","gender":"m"}
     },
-    "example": {"en":"The cat has a green eye.","de":"Die Katze hat ein grünes Auge.","es":"El gato tiene un ojo verde.","tr":"Kedinin yeşil bir gözü var."},
-    "exampleForm": {"en":"eye","de":"Auge","es":"ojo","tr":"gözü"}
+    "example": {"en":"My eye hurts.","de":"Mein Auge tut weh.","es":"Me duele el ojo.","tr":"Gözüm ağrıyor."},
+    "exampleForm": {"en":"eye","de":"Auge","es":"ojo","tr":"Gözüm"}
   },
   {
     "id": "ear", "topic": "body", "band": 1, "pos": "noun",
@@ -125,6 +125,7 @@
   },
   {
     "id": "finger", "topic": "body", "band": 1, "pos": "noun",
+    "hint": {"en":"on the hand","de":"an der Hand","es":"de la mano","tr":"elde"},
     "words": {
       "en": {"lemma":"finger","forms":{"pl":"finger|s|"}},
       "de": {"lemma":"Finger","forms":{"pl":"Finger","dat.pl":"Finger|n|"},"article":"der","gender":"m"},
@@ -180,17 +181,6 @@
     "exampleForm": {"en":"stomach","de":"Bauch","es":"estómago","tr":"Karnım"}
   },
   {
-    "id": "heart", "topic": "body", "band": 1, "pos": "noun",
-    "words": {
-      "en": {"lemma":"heart","forms":{"pl":"heart|s|"}},
-      "de": {"lemma":"Herz","forms":{"pl":"Herz|en|","dat.pl":"Herz|en|"},"article":"das","gender":"n"},
-      "tr": {"lemma":"kalp","forms":{"pl":"kalp|ler|","loc.sg":"kalp|te|","abl.sg":"kalp|ten|","acc.sg":"kalb|i|","dat.sg":"kalb|e|","gen.sg":"kalb|in|","poss.1sg":"kalb|im|","poss.2sg":"kalb|in|","poss.3sg":"kalb|i|"},"also":["yürek"]},
-      "es": {"lemma":"corazón","forms":{"pl":"coraz|o|n|es|"},"article":"el","gender":"m"}
-    },
-    "example": {"en":"He has a good heart.","de":"Er hat ein gutes Herz.","es":"Tiene buen corazón.","tr":"İyi bir kalbi var."},
-    "exampleForm": {"en":"heart","de":"Herz","es":"corazón","tr":"kalbi"}
-  },
-  {
     "id": "doctor", "topic": "body", "band": 1, "pos": "noun",
     "words": {
       "en": {"lemma":"doctor","forms":{"pl":"doctor|s|"}},
@@ -205,7 +195,7 @@
     "id": "hospital", "topic": "body", "band": 1, "pos": "noun",
     "words": {
       "en": {"lemma":"hospital","forms":{"pl":"hospital|s|"}},
-      "de": {"lemma":"Krankenhaus","forms":{"pl":"Krankenh|ä|us|er|","dat.pl":"Krankenh|ä|us|ern|"},"article":"das","gender":"n","also":["Klinik"]},
+      "de": {"lemma":"Krankenhaus","forms":{"pl":"Krankenh|ä|us|er|","dat.pl":"Krankenh|ä|us|ern|"},"article":"das","gender":"n","also":["Klinik","Spital"]},
       "tr": {"lemma":"hastane","forms":{"pl":"hastane|ler|","loc.sg":"hastane|de|","abl.sg":"hastane|den|","acc.sg":"hastane|yi|","dat.sg":"hastane|ye|","gen.sg":"hastane|nin|","poss.1sg":"hastane|m|","poss.2sg":"hastane|n|","poss.3sg":"hastane|si|"}},
       "es": {"lemma":"hospital","forms":{"pl":"hospital|es|"},"article":"el","gender":"m"}
     },
@@ -344,7 +334,7 @@
     "words": {
       "en": {"lemma":"feel","forms":{"pres.she":"feel|s|","ing":"feel|ing|","past":"fe|lt|","part":"fe|lt|"}},
       "de": {"lemma":"sich fühlen","forms":{"pres.ich":"fühl|e| |mich|","pres.du":"fühl|st| |dich|","pres.er":"fühl|t| |sich|","pres.wir":"fühl|en| |uns|","pres.ihr":"fühl|t| |euch|","pres.sie":"fühl|en| |sich|","part":"|ge|fühl|t|"},"aux":"haben"},
-      "tr": {"lemma":"hissetmek","forms":{"yor.1sg":"hissed|iyorum|","yor.2sg":"hissed|iyorsun|","yor.3sg":"hissed|iyor|","yor.1pl":"hissed|iyoruz|","yor.2pl":"hissed|iyorsunuz|","yor.3pl":"hissed|iyorlar|","neg.yor.3sg":"hisset|miyor|","past.1sg":"hisset|tim|","past.2sg":"hisset|tin|","past.3sg":"hisset|ti|","past.1pl":"hisset|tik|","past.2pl":"hisset|tiniz|","past.3pl":"hisset|tiler|","inf":"hisset|mek|"}},
+      "tr": {"lemma":"hissetmek","forms":{"yor.1sg":"hissed|iyorum|","yor.2sg":"hissed|iyorsun|","yor.3sg":"hissed|iyor|","yor.1pl":"hissed|iyoruz|","yor.2pl":"hissed|iyorsunuz|","yor.3pl":"hissed|iyorlar|","neg.yor.3sg":"hisset|miyor|","past.1sg":"hisset|tim|","past.2sg":"hisset|tin|","past.3sg":"hisset|ti|","past.1pl":"hisset|tik|","past.2pl":"hisset|tiniz|","past.3pl":"hisset|tiler|","inf":"hisset|mek|"},"also":["kendini hissetmek"]},
       "es": {"lemma":"sentirse","forms":{"pres.yo":"|me| s|ie|nt|o|","pres.tu":"|te| s|ie|nt|es|","pres.el":"|se| s|ie|nt|e|","pres.nosotros":"|nos| sent|imos|","pres.vosotros":"|os| sent|ís|","pres.ellos":"|se| s|ie|nt|en|","indef.yo":"|me| sent|í|","indef.tu":"|te| sent|iste|","indef.el":"|se| s|i|nt|ió|","indef.nosotros":"|nos| sent|imos|","indef.vosotros":"|os| sent|isteis|","indef.ellos":"|se| s|i|nt|ieron|","part":"sent|ido|","ger":"s|i|nt|iéndose|"}}
     },
     "example": {"en":"I feel good today.","de":"Ich fühle mich heute gut.","es":"Hoy me siento bien.","tr":"Bugün kendimi iyi hissediyorum."},
@@ -375,38 +365,27 @@
     "exampleForm": {"en":"glasses","de":"Brille","es":"gafas","tr":"Gözlüğüm"}
   },
   {
-    "id": "knee", "topic": "body", "band": 1, "pos": "noun",
-    "words": {
-      "en": {"lemma":"knee","forms":{"pl":"knee|s|"}},
-      "de": {"lemma":"Knie","forms":{"pl":"Knie","dat.pl":"Knie|n|"},"article":"das","gender":"n"},
-      "tr": {"lemma":"diz","forms":{"pl":"diz|ler|","loc.sg":"diz|de|","abl.sg":"diz|den|","acc.sg":"diz|i|","dat.sg":"diz|e|","gen.sg":"diz|in|","poss.1sg":"diz|im|","poss.2sg":"diz|in|","poss.3sg":"diz|i|"}},
-      "es": {"lemma":"rodilla","forms":{"pl":"rodilla|s|"},"article":"la","gender":"f"}
-    },
-    "example": {"en":"My right knee hurts.","de":"Mein rechtes Knie tut weh.","es":"Me duele la rodilla derecha.","tr":"Sağ dizim ağrıyor."},
-    "exampleForm": {"en":"knee","de":"Knie","es":"rodilla","tr":"dizim"}
-  },
-  {
     "id": "rest.verb", "topic": "body", "band": 1, "pos": "verb",
     "hint": {"en":"when you are tired","de":"wenn man müde ist","es":"cuando estás cansado","tr":"yorgunken"},
     "words": {
-      "en": {"lemma":"rest","forms":{"pres.she":"rest|s|","ing":"rest|ing|","past":"rest|ed|","part":"rest|ed|"},"also":["relax"]},
+      "en": {"lemma":"rest","forms":{"pres.she":"rest|s|","ing":"rest|ing|","past":"rest|ed|","part":"rest|ed|"},"near":["relax"]},
       "de": {"lemma":"sich ausruhen","forms":{"pres.ich":"ruh|e| |mich| |aus|","pres.du":"ruh|st| |dich| |aus|","pres.er":"ruh|t| |sich| |aus|","pres.wir":"ruh|en| |uns| |aus|","pres.ihr":"ruh|t| |euch| |aus|","pres.sie":"ruh|en| |sich| |aus|","part":"aus|ge|ruh|t|"},"near":["sich erholen"],"aux":"haben","sep":"aus"},
       "tr": {"lemma":"dinlenmek","forms":{"yor.1sg":"dinlen|iyorum|","yor.2sg":"dinlen|iyorsun|","yor.3sg":"dinlen|iyor|","yor.1pl":"dinlen|iyoruz|","yor.2pl":"dinlen|iyorsunuz|","yor.3pl":"dinlen|iyorlar|","neg.yor.3sg":"dinlen|miyor|","past.1sg":"dinlen|dim|","past.2sg":"dinlen|din|","past.3sg":"dinlen|di|","past.1pl":"dinlen|dik|","past.2pl":"dinlen|diniz|","past.3pl":"dinlen|diler|","inf":"dinlen|mek|"}},
       "es": {"lemma":"descansar","forms":{"pres.yo":"descans|o|","pres.tu":"descans|as|","pres.el":"descans|a|","pres.nosotros":"descans|amos|","pres.vosotros":"descans|áis|","pres.ellos":"descans|an|","indef.yo":"descans|é|","indef.tu":"descans|aste|","indef.el":"descans|ó|","indef.nosotros":"descans|amos|","indef.vosotros":"descans|asteis|","indef.ellos":"descans|aron|","part":"descans|ado|","ger":"descans|ando|"}}
     },
-    "example": {"en":"I'm tired and I'm resting.","de":"Ich bin müde und ruhe mich aus.","es":"Estoy cansado y descanso.","tr":"Yorgunum ve dinleniyorum."},
-    "exampleForm": {"en":"resting","de":"ruhe mich aus","es":"descanso","tr":"dinleniyorum"}
+    "example": {"en":"I'm tired and I'm resting.","de":"Ich bin müde und ruhe mich aus.","es":"Estoy cansado y estoy descansando.","tr":"Yorgunum ve dinleniyorum."},
+    "exampleForm": {"en":"resting","de":"ruhe mich aus","es":"descansando","tr":"dinleniyorum"}
   },
   {
     "id": "wake-up", "topic": "body", "band": 1, "pos": "verb",
     "words": {
       "en": {"lemma":"wake up","forms":{"pres.she":"wake|s| up","ing":"wak|ing| up","past":"w|o|ke up","part":"w|o|ke|n| up"},"near":["get up"]},
-      "de": {"lemma":"aufwachen","forms":{"pres.ich":"wach|e| |auf|","pres.du":"wach|st| |auf|","pres.er":"wach|t| |auf|","pres.wir":"wach|en| |auf|","pres.ihr":"wach|t| |auf|","pres.sie":"wach|en| |auf|","part":"auf|ge|wach|t|"},"near":["aufstehen"],"aux":"sein","sep":"auf"},
+      "de": {"lemma":"aufwachen","forms":{"pres.ich":"wach|e| |auf|","pres.du":"wach|st| |auf|","pres.er":"wach|t| |auf|","pres.wir":"wach|en| |auf|","pres.ihr":"wach|t| |auf|","pres.sie":"wach|en| |auf|","part":"auf|ge|wach|t|"},"also":["wach werden"],"near":["aufstehen"],"aux":"sein","sep":"auf"},
       "tr": {"lemma":"uyanmak","forms":{"yor.1sg":"uyan|ıyorum|","yor.2sg":"uyan|ıyorsun|","yor.3sg":"uyan|ıyor|","yor.1pl":"uyan|ıyoruz|","yor.2pl":"uyan|ıyorsunuz|","yor.3pl":"uyan|ıyorlar|","neg.yor.3sg":"uyan|mıyor|","past.1sg":"uyan|dım|","past.2sg":"uyan|dın|","past.3sg":"uyan|dı|","past.1pl":"uyan|dık|","past.2pl":"uyan|dınız|","past.3pl":"uyan|dılar|","inf":"uyan|mak|"},"near":["kalkmak"]},
       "es": {"lemma":"despertarse","forms":{"pres.yo":"|me| desp|ie|rt|o|","pres.tu":"|te| desp|ie|rt|as|","pres.el":"|se| desp|ie|rt|a|","pres.nosotros":"|nos| despert|amos|","pres.vosotros":"|os| despert|áis|","pres.ellos":"|se| desp|ie|rt|an|","indef.yo":"|me| despert|é|","indef.tu":"|te| despert|aste|","indef.el":"|se| despert|ó|","indef.nosotros":"|nos| despert|amos|","indef.vosotros":"|os| despert|asteis|","indef.ellos":"|se| despert|aron|","part":"despert|ado|","ger":"despert|ándose|"},"near":["levantarse"]}
     },
-    "example": {"en":"Today I woke up early.","de":"Heute bin ich früh aufgewacht.","es":"Hoy me desperté temprano.","tr":"Bugün erken uyandım."},
-    "exampleForm": {"en":"woke up","de":"aufgewacht","es":"me desperté","tr":"uyandım"}
+    "example": {"en":"I wake up and it's still night.","de":"Ich wache auf, und es ist noch Nacht.","es":"Me despierto y todavía es de noche.","tr":"Uyanıyorum ve hâlâ gece."},
+    "exampleForm": {"en":"wake up","de":"wache auf","es":"Me despierto","tr":"Uyanıyorum"}
   },
   {
     "id": "get-well", "topic": "body", "band": 1, "pos": "phrase",
@@ -425,8 +404,8 @@
     "words": {
       "en": {"lemma":"health","forms":{},"uncountable":true},
       "de": {"lemma":"Gesundheit","forms":{},"article":"die","gender":"f","uncountable":true},
-      "tr": {"lemma":"sağlık","forms":{"pl":"sağlık|lar|","loc.sg":"sağlık|ta|","abl.sg":"sağlık|tan|","acc.sg":"sağlığ|ı|","dat.sg":"sağlığ|a|","gen.sg":"sağlığ|ın|","poss.1sg":"sağlığ|ım|","poss.2sg":"sağlığ|ın|","poss.3sg":"sağlığ|ı|"}},
-      "es": {"lemma":"salud","forms":{"pl":"salud|es|"},"article":"la","gender":"f"}
+      "tr": {"lemma":"sağlık","forms":{"loc.sg":"sağlık|ta|","abl.sg":"sağlık|tan|","acc.sg":"sağlığ|ı|","dat.sg":"sağlığ|a|","gen.sg":"sağlığ|ın|","poss.1sg":"sağlığ|ım|","poss.2sg":"sağlığ|ın|","poss.3sg":"sağlığ|ı|"},"uncountable":true},
+      "es": {"lemma":"salud","forms":{},"article":"la","gender":"f","uncountable":true}
     },
     "example": {"en":"Sport is good for your health.","de":"Sport ist gut für die Gesundheit.","es":"El deporte es bueno para la salud.","tr":"Spor sağlık için iyidir."},
     "exampleForm": {"en":"health","de":"Gesundheit","es":"salud","tr":"sağlık"}
@@ -454,5 +433,516 @@
     },
     "example": {"en":"The dog is running in the park.","de":"Der Hund läuft im Park.","es":"El perro corre en el parque.","tr":"Köpek parkta koşuyor."},
     "exampleForm": {"en":"running","de":"läuft","es":"corre","tr":"koşuyor"}
+  },
+  {
+    "id": "heart", "topic": "body", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"heart","forms":{"pl":"heart|s|"}},
+      "de": {"lemma":"Herz","forms":{"pl":"Herz|en|","dat.pl":"Herz|en|"},"article":"das","gender":"n"},
+      "tr": {"lemma":"kalp","forms":{"pl":"kalp|ler|","loc.sg":"kalp|te|","abl.sg":"kalp|ten|","acc.sg":"kalb|i|","dat.sg":"kalb|e|","gen.sg":"kalb|in|","poss.1sg":"kalb|im|","poss.2sg":"kalb|in|","poss.3sg":"kalb|i|"},"also":["yürek"]},
+      "es": {"lemma":"corazón","forms":{"pl":"coraz|o|n|es|"},"article":"el","gender":"m"}
+    },
+    "example": {"en":"He has a good heart.","de":"Er hat ein gutes Herz.","es":"Tiene buen corazón.","tr":"İyi bir kalbi var."},
+    "exampleForm": {"en":"heart","de":"Herz","es":"corazón","tr":"kalbi"}
+  },
+  {
+    "id": "knee", "topic": "body", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"knee","forms":{"pl":"knee|s|"}},
+      "de": {"lemma":"Knie","forms":{"pl":"Knie","dat.pl":"Knie|n|"},"article":"das","gender":"n"},
+      "tr": {"lemma":"diz","forms":{"pl":"diz|ler|","loc.sg":"diz|de|","abl.sg":"diz|den|","acc.sg":"diz|i|","dat.sg":"diz|e|","gen.sg":"diz|in|","poss.1sg":"diz|im|","poss.2sg":"diz|in|","poss.3sg":"diz|i|"}},
+      "es": {"lemma":"rodilla","forms":{"pl":"rodilla|s|"},"article":"la","gender":"f"}
+    },
+    "example": {"en":"My right knee hurts.","de":"Mein rechtes Knie tut weh.","es":"Me duele la rodilla derecha.","tr":"Sağ dizim ağrıyor."},
+    "exampleForm": {"en":"knee","de":"Knie","es":"rodilla","tr":"dizim"}
+  },
+  {
+    "id": "neck", "topic": "body", "band": 2, "pos": "noun",
+    "hint": {"en":"between the head and the body","de":"zwischen Kopf und Körper","es":"entre la cabeza y el cuerpo","tr":"baş ile gövde arasında"},
+    "words": {
+      "en": {"lemma":"neck","forms":{"pl":"neck|s|"}},
+      "de": {"lemma":"Hals","forms":{"pl":"H|ä|ls|e|","dat.pl":"H|ä|ls|en|"},"article":"der","gender":"m","also":["Nacken"]},
+      "tr": {"lemma":"boyun","forms":{"pl":"boyun|lar|","loc.sg":"boyun|da|","abl.sg":"boyun|dan|","acc.sg":"boyn|u|","dat.sg":"boyn|a|","gen.sg":"boyn|un|","poss.1sg":"boyn|um|","poss.2sg":"boyn|un|","poss.3sg":"boyn|u|"}},
+      "es": {"lemma":"cuello","forms":{"pl":"cuello|s|"},"article":"el","gender":"m"}
+    },
+    "example": {"en":"The horse has a long neck.","de":"Das Pferd hat einen langen Hals.","es":"El caballo tiene el cuello largo.","tr":"Atın uzun bir boynu var."},
+    "exampleForm": {"en":"neck","de":"Hals","es":"cuello","tr":"boynu"}
+  },
+  {
+    "id": "throat", "topic": "body", "band": 2, "pos": "noun",
+    "hint": {"en":"it hurts when you have a cold","de":"er tut bei einer Erkältung weh","es":"duele con un resfriado","tr":"nezlede ağrır"},
+    "words": {
+      "en": {"lemma":"throat","forms":{"pl":"throat|s|"}},
+      "de": {"lemma":"Hals","forms":{"pl":"H|ä|ls|e|","dat.pl":"H|ä|ls|en|"},"article":"der","gender":"m","also":["Rachen"]},
+      "tr": {"lemma":"boğaz","forms":{"pl":"boğaz|lar|","loc.sg":"boğaz|da|","abl.sg":"boğaz|dan|","acc.sg":"boğaz|ı|","dat.sg":"boğaz|a|","gen.sg":"boğaz|ın|","poss.1sg":"boğaz|ım|","poss.2sg":"boğaz|ın|","poss.3sg":"boğaz|ı|"}},
+      "es": {"lemma":"garganta","forms":{"pl":"garganta|s|"},"article":"la","gender":"f"}
+    },
+    "example": {"en":"My throat is dry.","de":"Mein Hals ist trocken.","es":"Tengo la garganta seca.","tr":"Boğazım kuru."},
+    "exampleForm": {"en":"throat","de":"Hals","es":"garganta","tr":"Boğazım"}
+  },
+  {
+    "id": "shoulder", "topic": "body", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"shoulder","forms":{"pl":"shoulder|s|"}},
+      "de": {"lemma":"Schulter","forms":{"pl":"Schulter|n|","dat.pl":"Schulter|n|"},"article":"die","gender":"f"},
+      "tr": {"lemma":"omuz","forms":{"pl":"omuz|lar|","loc.sg":"omuz|da|","abl.sg":"omuz|dan|","acc.sg":"omz|u|","dat.sg":"omz|a|","gen.sg":"omz|un|","poss.1sg":"omz|um|","poss.2sg":"omz|un|","poss.3sg":"omz|u|"}},
+      "es": {"lemma":"hombro","forms":{"pl":"hombro|s|"},"article":"el","gender":"m"}
+    },
+    "example": {"en":"My left shoulder hurts.","de":"Meine linke Schulter tut weh.","es":"Me duele el hombro izquierdo.","tr":"Sol omzum ağrıyor."},
+    "exampleForm": {"en":"shoulder","de":"Schulter","es":"hombro","tr":"omzum"}
+  },
+  {
+    "id": "tongue", "topic": "body", "band": 2, "pos": "noun",
+    "hint": {"en":"in the mouth","de":"im Mund","es":"en la boca","tr":"ağızda"},
+    "words": {
+      "en": {"lemma":"tongue","forms":{"pl":"tongue|s|"}},
+      "de": {"lemma":"Zunge","forms":{"pl":"Zunge|n|","dat.pl":"Zunge|n|"},"article":"die","gender":"f"},
+      "tr": {"lemma":"dil","forms":{"pl":"dil|ler|","loc.sg":"dil|de|","abl.sg":"dil|den|","acc.sg":"dil|i|","dat.sg":"dil|e|","gen.sg":"dil|in|","poss.1sg":"dil|im|","poss.2sg":"dil|in|","poss.3sg":"dil|i|"}},
+      "es": {"lemma":"lengua","forms":{"pl":"lengua|s|"},"article":"la","gender":"f"}
+    },
+    "example": {"en":"The dog has a long tongue.","de":"Der Hund hat eine lange Zunge.","es":"El perro tiene la lengua larga.","tr":"Köpeğin uzun bir dili var."},
+    "exampleForm": {"en":"tongue","de":"Zunge","es":"lengua","tr":"dili"}
+  },
+  {
+    "id": "skin", "topic": "body", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"skin","forms":{"pl":"skin|s|"}},
+      "de": {"lemma":"Haut","forms":{"pl":"H|ä|ut|e|","dat.pl":"H|ä|ut|en|"},"article":"die","gender":"f"},
+      "tr": {"lemma":"cilt","forms":{"pl":"cilt|ler|","loc.sg":"cilt|te|","abl.sg":"cilt|ten|","acc.sg":"cild|i|","dat.sg":"cild|e|","gen.sg":"cild|in|","poss.1sg":"cild|im|","poss.2sg":"cild|in|","poss.3sg":"cild|i|"},"also":["deri","ten"]},
+      "es": {"lemma":"piel","forms":{"pl":"piel|es|"},"article":"la","gender":"f"}
+    },
+    "example": {"en":"Her skin is very soft.","de":"Ihre Haut ist sehr weich.","es":"Su piel es muy suave.","tr":"Cildi çok yumuşak."},
+    "exampleForm": {"en":"skin","de":"Haut","es":"piel","tr":"Cildi"}
+  },
+  {
+    "id": "blood", "topic": "body", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"blood","forms":{},"uncountable":true},
+      "de": {"lemma":"Blut","forms":{},"article":"das","gender":"n","uncountable":true},
+      "tr": {"lemma":"kan","forms":{"pl":"kan|lar|","loc.sg":"kan|da|","abl.sg":"kan|dan|","acc.sg":"kan|ı|","dat.sg":"kan|a|","gen.sg":"kan|ın|","poss.1sg":"kan|ım|","poss.2sg":"kan|ın|","poss.3sg":"kan|ı|"}},
+      "es": {"lemma":"sangre","forms":{"pl":"sangre|s|"},"article":"la","gender":"f"}
+    },
+    "example": {"en":"There is blood on the floor.","de":"Auf dem Boden ist Blut.","es":"Hay sangre en el suelo.","tr":"Yerde kan var."},
+    "exampleForm": {"en":"blood","de":"Blut","es":"sangre","tr":"kan"}
+  },
+  {
+    "id": "bone", "topic": "body", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"bone","forms":{"pl":"bone|s|"}},
+      "de": {"lemma":"Knochen","forms":{"pl":"Knochen","dat.pl":"Knochen"},"article":"der","gender":"m"},
+      "tr": {"lemma":"kemik","forms":{"pl":"kemik|ler|","loc.sg":"kemik|te|","abl.sg":"kemik|ten|","acc.sg":"kemiğ|i|","dat.sg":"kemiğ|e|","gen.sg":"kemiğ|in|","poss.1sg":"kemiğ|im|","poss.2sg":"kemiğ|in|","poss.3sg":"kemiğ|i|"}},
+      "es": {"lemma":"hueso","forms":{"pl":"hueso|s|"},"article":"el","gender":"m"}
+    },
+    "example": {"en":"The dog is eating a bone.","de":"Der Hund frisst einen Knochen.","es":"El perro come un hueso.","tr":"Köpek bir kemik yiyor."},
+    "exampleForm": {"en":"bone","de":"Knochen","es":"hueso","tr":"kemik"}
+  },
+  {
+    "id": "chest", "topic": "body", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"chest","forms":{"pl":"chest|s|"}},
+      "de": {"lemma":"Brust","forms":{"pl":"Br|ü|st|e|","dat.pl":"Br|ü|st|en|"},"article":"die","gender":"f","near":["Busen"]},
+      "tr": {"lemma":"göğüs","forms":{"pl":"göğüs|ler|","loc.sg":"göğüs|te|","abl.sg":"göğüs|ten|","acc.sg":"göğs|ü|","dat.sg":"göğs|e|","gen.sg":"göğs|ün|","poss.1sg":"göğs|üm|","poss.2sg":"göğs|ün|","poss.3sg":"göğs|ü|"}},
+      "es": {"lemma":"pecho","forms":{"pl":"pecho|s|"},"article":"el","gender":"m"}
+    },
+    "example": {"en":"My chest hurts when I cough.","de":"Meine Brust tut weh, wenn ich huste.","es":"Me duele el pecho cuando toso.","tr":"Öksürünce göğsüm ağrıyor."},
+    "exampleForm": {"en":"chest","de":"Brust","es":"pecho","tr":"göğsüm"}
+  },
+  {
+    "id": "beard", "topic": "body", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"beard","forms":{"pl":"beard|s|"}},
+      "de": {"lemma":"Bart","forms":{"pl":"B|ä|rt|e|","dat.pl":"B|ä|rt|en|"},"article":"der","gender":"m"},
+      "tr": {"lemma":"sakal","forms":{"pl":"sakal|lar|","loc.sg":"sakal|da|","abl.sg":"sakal|dan|","acc.sg":"sakal|ı|","dat.sg":"sakal|a|","gen.sg":"sakal|ın|","poss.1sg":"sakal|ım|","poss.2sg":"sakal|ın|","poss.3sg":"sakal|ı|"}},
+      "es": {"lemma":"barba","forms":{"pl":"barba|s|"},"article":"la","gender":"f"}
+    },
+    "example": {"en":"My uncle has a long beard.","de":"Mein Onkel hat einen langen Bart.","es":"Mi tío tiene una barba larga.","tr":"Amcamın uzun bir sakalı var."},
+    "exampleForm": {"en":"beard","de":"Bart","es":"barba","tr":"sakalı"}
+  },
+  {
+    "id": "cold.illness", "topic": "body", "band": 2, "pos": "noun",
+    "hint": {"en":"you sneeze and cough","de":"man niest und hustet","es":"estornudas y toses","tr":"hapşırır ve öksürürsün"},
+    "words": {
+      "en": {"lemma":"cold","forms":{"pl":"cold|s|"}},
+      "de": {"lemma":"Erkältung","forms":{"pl":"Erkältung|en|","dat.pl":"Erkältung|en|"},"article":"die","gender":"f","also":["Schnupfen"]},
+      "tr": {"lemma":"nezle","forms":{"pl":"nezle|ler|","loc.sg":"nezle|de|","abl.sg":"nezle|den|","acc.sg":"nezle|yi|","dat.sg":"nezle|ye|","gen.sg":"nezle|nin|","poss.1sg":"nezle|m|","poss.2sg":"nezle|n|","poss.3sg":"nezle|si|"},"also":["soğuk algınlığı"]},
+      "es": {"lemma":"resfriado","forms":{"pl":"resfriado|s|"},"article":"el","gender":"m","also":["catarro","constipado","resfrío"]}
+    },
+    "example": {"en":"The cold lasts a week.","de":"Die Erkältung dauert eine Woche.","es":"El resfriado dura una semana.","tr":"Nezle bir hafta sürüyor."},
+    "exampleForm": {"en":"cold","de":"Erkältung","es":"resfriado","tr":"Nezle"}
+  },
+  {
+    "id": "cough.verb", "topic": "body", "band": 2, "pos": "verb",
+    "words": {
+      "en": {"lemma":"cough","forms":{"pres.she":"cough|s|","ing":"cough|ing|","past":"cough|ed|","part":"cough|ed|"}},
+      "de": {"lemma":"husten","forms":{"pres.ich":"hust|e|","pres.du":"hust|est|","pres.er":"hust|et|","pres.wir":"hust|en|","pres.ihr":"hust|et|","pres.sie":"hust|en|","part":"|ge|hust|et|"},"aux":"haben"},
+      "tr": {"lemma":"öksürmek","forms":{"yor.1sg":"öksür|üyorum|","yor.2sg":"öksür|üyorsun|","yor.3sg":"öksür|üyor|","yor.1pl":"öksür|üyoruz|","yor.2pl":"öksür|üyorsunuz|","yor.3pl":"öksür|üyorlar|","neg.yor.3sg":"öksür|müyor|","past.1sg":"öksür|düm|","past.2sg":"öksür|dün|","past.3sg":"öksür|dü|","past.1pl":"öksür|dük|","past.2pl":"öksür|dünüz|","past.3pl":"öksür|düler|","inf":"öksür|mek|"}},
+      "es": {"lemma":"toser","forms":{"pres.yo":"tos|o|","pres.tu":"tos|es|","pres.el":"tos|e|","pres.nosotros":"tos|emos|","pres.vosotros":"tos|éis|","pres.ellos":"tos|en|","indef.yo":"tos|í|","indef.tu":"tos|iste|","indef.el":"tos|ió|","indef.nosotros":"tos|imos|","indef.vosotros":"tos|isteis|","indef.ellos":"tos|ieron|","part":"tos|ido|","ger":"tos|iendo|"}}
+    },
+    "example": {"en":"The child is coughing a lot.","de":"Das Kind hustet viel.","es":"El niño tose mucho.","tr":"Çocuk çok öksürüyor."},
+    "exampleForm": {"en":"coughing","de":"hustet","es":"tose","tr":"öksürüyor"}
+  },
+  {
+    "id": "flu", "topic": "body", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"flu","forms":{},"also":["influenza"],"uncountable":true},
+      "de": {"lemma":"Grippe","forms":{},"article":"die","gender":"f","uncountable":true},
+      "tr": {"lemma":"grip","forms":{"pl":"grip|ler|","loc.sg":"grip|te|","abl.sg":"grip|ten|","acc.sg":"grib|i|","dat.sg":"grib|e|","gen.sg":"grib|in|","poss.1sg":"grib|im|","poss.2sg":"grib|in|","poss.3sg":"grib|i|"}},
+      "es": {"lemma":"gripe","forms":{"pl":"gripe|s|"},"article":"la","gender":"f","also":["gripa"]}
+    },
+    "example": {"en":"The whole family has the flu.","de":"Die ganze Familie hat Grippe.","es":"Toda la familia tiene gripe.","tr":"Bütün aile grip oldu."},
+    "exampleForm": {"en":"flu","de":"Grippe","es":"gripe","tr":"grip"}
+  },
+  {
+    "id": "tablet.pill", "topic": "body", "band": 2, "pos": "noun",
+    "hint": {"en":"medicine","de":"Medizin","es":"medicina","tr":"ilaç"},
+    "words": {
+      "en": {"lemma":"tablet","forms":{"pl":"tablet|s|"},"also":["pill"]},
+      "de": {"lemma":"Tablette","forms":{"pl":"Tablette|n|","dat.pl":"Tablette|n|"},"article":"die","gender":"f","also":["Pille"]},
+      "tr": {"lemma":"hap","forms":{"pl":"hap|lar|","loc.sg":"hap|ta|","abl.sg":"hap|tan|","acc.sg":"hap|ı|","dat.sg":"hap|a|","gen.sg":"hap|ın|","poss.1sg":"hap|ım|","poss.2sg":"hap|ın|","poss.3sg":"hap|ı|"},"also":["tablet"]},
+      "es": {"lemma":"pastilla","forms":{"pl":"pastilla|s|"},"article":"la","gender":"f","also":["píldora","comprimido"]}
+    },
+    "example": {"en":"Take one tablet in the evening.","de":"Nehmen Sie am Abend eine Tablette.","es":"Tome una pastilla por la noche.","tr":"Akşam bir hap alın."},
+    "exampleForm": {"en":"tablet","de":"Tablette","es":"pastilla","tr":"hap"}
+  },
+  {
+    "id": "injured", "topic": "body", "band": 2, "pos": "adj",
+    "words": {
+      "en": {"lemma":"injured","forms":{},"also":["hurt","wounded"]},
+      "de": {"lemma":"verletzt","forms":{}},
+      "tr": {"lemma":"yaralı","forms":{}},
+      "es": {"lemma":"herido","forms":{"f":"herid|a|","pl":"herid|os|","f.pl":"herid|as|"},"also":["lesionado"]}
+    },
+    "example": {"en":"The driver is injured.","de":"Der Fahrer ist verletzt.","es":"El conductor está herido.","tr":"Şoför yaralı."},
+    "exampleForm": {"en":"injured","de":"verletzt","es":"herido","tr":"yaralı"}
+  },
+  {
+    "id": "accident", "topic": "body", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"accident","forms":{"pl":"accident|s|"}},
+      "de": {"lemma":"Unfall","forms":{"pl":"Unf|ä|ll|e|","dat.pl":"Unf|ä|ll|en|"},"article":"der","gender":"m"},
+      "tr": {"lemma":"kaza","forms":{"pl":"kaza|lar|","loc.sg":"kaza|da|","abl.sg":"kaza|dan|","acc.sg":"kaza|yı|","dat.sg":"kaza|ya|","gen.sg":"kaza|nın|","poss.1sg":"kaza|m|","poss.2sg":"kaza|n|","poss.3sg":"kaza|sı|"}},
+      "es": {"lemma":"accidente","forms":{"pl":"accidente|s|"},"article":"el","gender":"m"}
+    },
+    "example": {"en":"There is an accident in our street.","de":"In unserer Straße ist ein Unfall.","es":"Hay un accidente en nuestra calle.","tr":"Sokağımızda bir kaza var."},
+    "exampleForm": {"en":"accident","de":"Unfall","es":"accidente","tr":"kaza"}
+  },
+  {
+    "id": "ambulance", "topic": "body", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"ambulance","forms":{"pl":"ambulance|s|"}},
+      "de": {"lemma":"Krankenwagen","forms":{"pl":"Krankenwagen","dat.pl":"Krankenwagen"},"article":"der","gender":"m","also":["Rettungswagen"]},
+      "tr": {"lemma":"ambulans","forms":{"pl":"ambulans|lar|","loc.sg":"ambulans|ta|","abl.sg":"ambulans|tan|","acc.sg":"ambulans|ı|","dat.sg":"ambulans|a|","gen.sg":"ambulans|ın|","poss.1sg":"ambulans|ım|","poss.2sg":"ambulans|ın|","poss.3sg":"ambulans|ı|"},"also":["cankurtaran"]},
+      "es": {"lemma":"ambulancia","forms":{"pl":"ambulancia|s|"},"article":"la","gender":"f"}
+    },
+    "example": {"en":"We need an ambulance.","de":"Wir brauchen einen Krankenwagen.","es":"Necesitamos una ambulancia.","tr":"Ambulansa ihtiyacımız var."},
+    "exampleForm": {"en":"ambulance","de":"Krankenwagen","es":"ambulancia","tr":"Ambulansa"}
+  },
+  {
+    "id": "dentist", "topic": "body", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"dentist","forms":{"pl":"dentist|s|"}},
+      "de": {"lemma":"Zahnarzt","forms":{"pl":"Zahn|ä|rzt|e|","dat.pl":"Zahn|ä|rzt|en|"},"article":"der","gender":"m","also":["Zahnärztin"]},
+      "tr": {"lemma":"diş hekimi","forms":{"pl":"diş hekim|leri|","acc.sg":"diş hekimi|ni|","dat.sg":"diş hekimi|ne|","loc.sg":"diş hekimi|nde|","abl.sg":"diş hekimi|nden|","gen.sg":"diş hekimi|nin|","poss.1sg":"diş hekim|im|","poss.2sg":"diş hekim|in|","poss.3sg":"diş hekimi"},"also":["dişçi","diş doktoru"]},
+      "es": {"lemma":"dentista","forms":{"pl":"dentista|s|"},"article":"el"}
+    },
+    "example": {"en":"I'm afraid of the dentist.","de":"Ich habe Angst vor dem Zahnarzt.","es":"Tengo miedo al dentista.","tr":"Diş hekiminden korkuyorum."},
+    "exampleForm": {"en":"dentist","de":"Zahnarzt","es":"dentista","tr":"Diş hekiminden"}
+  },
+  {
+    "id": "nurse", "topic": "body", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"nurse","forms":{"pl":"nurse|s|"}},
+      "de": {"lemma":"Krankenpfleger","forms":{"pl":"Krankenpfleger","dat.pl":"Krankenpfleger|n|"},"article":"der","gender":"m","also":["Krankenschwester","Krankenpflegerin","Pfleger","Pflegerin"]},
+      "tr": {"lemma":"hemşire","forms":{"pl":"hemşire|ler|","loc.sg":"hemşire|de|","abl.sg":"hemşire|den|","acc.sg":"hemşire|yi|","dat.sg":"hemşire|ye|","gen.sg":"hemşire|nin|","poss.1sg":"hemşire|m|","poss.2sg":"hemşire|n|","poss.3sg":"hemşire|si|"},"also":["hasta bakıcı"]},
+      "es": {"lemma":"enfermero","forms":{"pl":"enfermero|s|"},"article":"el","gender":"m","also":["enfermera"]}
+    },
+    "example": {"en":"The nurse is coming immediately.","de":"Der Krankenpfleger kommt sofort.","es":"El enfermero viene enseguida.","tr":"Hemşire hemen geliyor."},
+    "exampleForm": {"en":"nurse","de":"Krankenpfleger","es":"enfermero","tr":"Hemşire"}
+  },
+  {
+    "id": "patient.person", "topic": "body", "band": 2, "pos": "noun",
+    "hint": {"en":"a person in hospital","de":"eine Person im Krankenhaus","es":"una persona en el hospital","tr":"hastanedeki kişi"},
+    "words": {
+      "en": {"lemma":"patient","forms":{"pl":"patient|s|"}},
+      "de": {"lemma":"Patient","forms":{"pl":"Patient|en|","dat.pl":"Patient|en|","acc.sg":"Patient|en|"},"article":"der","gender":"m","also":["Patientin"]},
+      "tr": {"lemma":"hasta","forms":{"pl":"hasta|lar|","loc.sg":"hasta|da|","abl.sg":"hasta|dan|","acc.sg":"hasta|yı|","dat.sg":"hasta|ya|","gen.sg":"hasta|nın|","poss.1sg":"hasta|m|","poss.2sg":"hasta|n|","poss.3sg":"hasta|sı|"}},
+      "es": {"lemma":"paciente","forms":{"pl":"paciente|s|"},"article":"el","also":["enfermo"]}
+    },
+    "example": {"en":"The patient is sleeping now.","de":"Der Patient schläft jetzt.","es":"El paciente duerme ahora.","tr":"Hasta şimdi uyuyor."},
+    "exampleForm": {"en":"patient","de":"Patient","es":"paciente","tr":"Hasta"}
+  },
+  {
+    "id": "stomach-ache", "topic": "body", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"stomach ache","forms":{"pl":"stomach ache|s|"},"also":["tummy ache"]},
+      "de": {"lemma":"Bauchschmerzen","forms":{"pl":"Bauchschmerzen","dat.pl":"Bauchschmerzen"},"article":"die","also":["Bauchweh","Magenschmerzen"]},
+      "tr": {"lemma":"karın ağrısı","forms":{"pl":"karın ağrı|ları|","acc.sg":"karın ağrısı|nı|","dat.sg":"karın ağrısı|na|","loc.sg":"karın ağrısı|nda|","abl.sg":"karın ağrısı|ndan|","gen.sg":"karın ağrısı|nın|","poss.1sg":"karın ağrı|m|","poss.2sg":"karın ağrı|n|","poss.3sg":"karın ağrısı"},"also":["mide ağrısı"]},
+      "es": {"lemma":"dolor de estómago","forms":{"pl":"dolor|es| de estómago"},"article":"el","gender":"m","also":["dolor de barriga","dolor de tripa"]}
+    },
+    "example": {"en":"Our daughter has a stomach ache.","de":"Unsere Tochter hat Bauchschmerzen.","es":"Nuestra hija tiene dolor de estómago.","tr":"Kızımızın karın ağrısı var."},
+    "exampleForm": {"en":"stomach ache","de":"Bauchschmerzen","es":"dolor de estómago","tr":"karın ağrısı"}
+  },
+  {
+    "id": "toothbrush", "topic": "body", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"toothbrush","forms":{"pl":"toothbrush|es|"}},
+      "de": {"lemma":"Zahnbürste","forms":{"pl":"Zahnbürste|n|","dat.pl":"Zahnbürste|n|"},"article":"die","gender":"f"},
+      "tr": {"lemma":"diş fırçası","forms":{"pl":"diş fırça|ları|","acc.sg":"diş fırçası|nı|","dat.sg":"diş fırçası|na|","loc.sg":"diş fırçası|nda|","abl.sg":"diş fırçası|ndan|","gen.sg":"diş fırçası|nın|","poss.1sg":"diş fırça|m|","poss.2sg":"diş fırça|n|","poss.3sg":"diş fırçası"}},
+      "es": {"lemma":"cepillo de dientes","forms":{"pl":"cepillo|s| de dientes"},"article":"el","gender":"m"}
+    },
+    "example": {"en":"My toothbrush is green.","de":"Meine Zahnbürste ist grün.","es":"Mi cepillo de dientes es verde.","tr":"Diş fırçam yeşil."},
+    "exampleForm": {"en":"toothbrush","de":"Zahnbürste","es":"cepillo de dientes","tr":"Diş fırçam"}
+  },
+  {
+    "id": "toothpaste", "topic": "body", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"toothpaste","forms":{},"uncountable":true},
+      "de": {"lemma":"Zahnpasta","forms":{"pl":"Zahnpast|en|","dat.pl":"Zahnpast|en|"},"article":"die","gender":"f","also":["Zahncreme"]},
+      "tr": {"lemma":"diş macunu","forms":{"pl":"diş macun|ları|","acc.sg":"diş macunu|nu|","dat.sg":"diş macunu|na|","loc.sg":"diş macunu|nda|","abl.sg":"diş macunu|ndan|","gen.sg":"diş macunu|nun|","poss.1sg":"diş macun|um|","poss.2sg":"diş macun|un|","poss.3sg":"diş macunu"}},
+      "es": {"lemma":"pasta de dientes","forms":{"pl":"pasta|s| de dientes"},"article":"la","gender":"f","also":["dentífrico","crema dental"]}
+    },
+    "example": {"en":"We need toothpaste.","de":"Wir brauchen Zahnpasta.","es":"Necesitamos pasta de dientes.","tr":"Diş macununa ihtiyacımız var."},
+    "exampleForm": {"en":"toothpaste","de":"Zahnpasta","es":"pasta de dientes","tr":"Diş macununa"}
+  },
+  {
+    "id": "brush-teeth", "topic": "body", "band": 2, "pos": "verb",
+    "words": {
+      "en": {"lemma":"brush your teeth","forms":{"pres.she":"brush|es| your teeth","ing":"brush|ing| your teeth","past":"brush|ed| your teeth","part":"brush|ed| your teeth"},"also":["clean your teeth"]},
+      "de": {"lemma":"sich die Zähne putzen","forms":{"pres.ich":"putz|e| |mir| |die Zähne|","pres.du":"putz|t| |dir| |die Zähne|","pres.er":"putz|t| |sich| |die Zähne|","pres.wir":"putz|en| |uns| |die Zähne|","pres.ihr":"putz|t| |euch| |die Zähne|","pres.sie":"putz|en| |sich| |die Zähne|","part":"die Zähne |ge|putz|t|"},"also":["Zähne putzen"],"aux":"haben","sep":"die Zähne"},
+      "tr": {"lemma":"dişlerini fırçalamak","forms":{"yor.1sg":"dişlerini fırçal|ıyorum|","yor.2sg":"dişlerini fırçal|ıyorsun|","yor.3sg":"dişlerini fırçal|ıyor|","yor.1pl":"dişlerini fırçal|ıyoruz|","yor.2pl":"dişlerini fırçal|ıyorsunuz|","yor.3pl":"dişlerini fırçal|ıyorlar|","neg.yor.3sg":"dişlerini fırçala|mıyor|","past.1sg":"dişlerini fırçala|dım|","past.2sg":"dişlerini fırçala|dın|","past.3sg":"dişlerini fırçala|dı|","past.1pl":"dişlerini fırçala|dık|","past.2pl":"dişlerini fırçala|dınız|","past.3pl":"dişlerini fırçala|dılar|","inf":"dişlerini fırçala|mak|"},"also":["diş fırçalamak"]},
+      "es": {"lemma":"lavarse los dientes","forms":{"pres.yo":"|me| lav|o| los dientes","pres.tu":"|te| lav|as| los dientes","pres.el":"|se| lav|a| los dientes","pres.nosotros":"|nos| lav|amos| los dientes","pres.vosotros":"|os| lav|áis| los dientes","pres.ellos":"|se| lav|an| los dientes","indef.yo":"|me| lav|é| los dientes","indef.tu":"|te| lav|aste| los dientes","indef.el":"|se| lav|ó| los dientes","indef.nosotros":"|nos| lav|amos| los dientes","indef.vosotros":"|os| lav|asteis| los dientes","indef.ellos":"|se| lav|aron| los dientes","part":"lav|ado| los dientes","ger":"lav|ándose| los dientes"},"also":["cepillarse los dientes"]}
+    },
+    "example": {"en":"You're brushing your teeth, very good.","de":"Du putzt dir die Zähne, sehr gut.","es":"Te lavas los dientes, muy bien.","tr":"Dişlerini fırçalıyorsun, çok iyi."},
+    "exampleForm": {"en":"brushing your teeth","de":"putzt dir die Zähne","es":"Te lavas los dientes","tr":"Dişlerini fırçalıyorsun"}
+  },
+  {
+    "id": "shampoo", "topic": "body", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"shampoo","forms":{"pl":"shampoo|s|"}},
+      "de": {"lemma":"Shampoo","forms":{"pl":"Shampoo|s|","dat.pl":"Shampoo|s|"},"article":"das","gender":"n","also":["Haarwaschmittel"]},
+      "tr": {"lemma":"şampuan","forms":{"pl":"şampuan|lar|","loc.sg":"şampuan|da|","abl.sg":"şampuan|dan|","acc.sg":"şampuan|ı|","dat.sg":"şampuan|a|","gen.sg":"şampuan|ın|","poss.1sg":"şampuan|ım|","poss.2sg":"şampuan|ın|","poss.3sg":"şampuan|ı|"}},
+      "es": {"lemma":"champú","forms":{"pl":"champú|s|"},"article":"el","gender":"m","also":["shampoo"]}
+    },
+    "example": {"en":"This shampoo smells good.","de":"Dieses Shampoo riecht gut.","es":"Este champú huele bien.","tr":"Bu şampuan güzel kokuyor."},
+    "exampleForm": {"en":"shampoo","de":"Shampoo","es":"champú","tr":"şampuan"}
+  },
+  {
+    "id": "breathe", "topic": "body", "band": 2, "pos": "verb",
+    "words": {
+      "en": {"lemma":"breathe","forms":{"pres.she":"breathe|s|","ing":"breath|ing|","past":"breathe|d|","part":"breathe|d|"}},
+      "de": {"lemma":"atmen","forms":{"pres.ich":"atm|e|","pres.du":"atm|est|","pres.er":"atm|et|","pres.wir":"atm|en|","pres.ihr":"atm|et|","pres.sie":"atm|en|","part":"|ge|atm|et|"},"aux":"haben"},
+      "tr": {"lemma":"nefes almak","forms":{"yor.1sg":"nefes al|ıyorum|","yor.2sg":"nefes al|ıyorsun|","yor.3sg":"nefes al|ıyor|","yor.1pl":"nefes al|ıyoruz|","yor.2pl":"nefes al|ıyorsunuz|","yor.3pl":"nefes al|ıyorlar|","neg.yor.3sg":"nefes al|mıyor|","past.1sg":"nefes al|dım|","past.2sg":"nefes al|dın|","past.3sg":"nefes al|dı|","past.1pl":"nefes al|dık|","past.2pl":"nefes al|dınız|","past.3pl":"nefes al|dılar|","inf":"nefes al|mak|"},"also":["soluk almak"]},
+      "es": {"lemma":"respirar","forms":{"pres.yo":"respir|o|","pres.tu":"respir|as|","pres.el":"respir|a|","pres.nosotros":"respir|amos|","pres.vosotros":"respir|áis|","pres.ellos":"respir|an|","indef.yo":"respir|é|","indef.tu":"respir|aste|","indef.el":"respir|ó|","indef.nosotros":"respir|amos|","indef.vosotros":"respir|asteis|","indef.ellos":"respir|aron|","part":"respir|ado|","ger":"respir|ando|"}}
+    },
+    "example": {"en":"The baby is breathing quietly.","de":"Das Baby atmet ruhig.","es":"El bebé respira tranquilo.","tr":"Bebek sakin sakin nefes alıyor."},
+    "exampleForm": {"en":"breathing","de":"atmet","es":"respira","tr":"nefes alıyor"}
+  },
+  {
+    "id": "fall.verb", "topic": "body", "band": 2, "pos": "verb",
+    "words": {
+      "en": {"lemma":"fall","forms":{"pres.she":"fall|s|","ing":"fall|ing|","past":"f|e|ll","part":"fall|en|"},"also":["fall over","fall down"]},
+      "de": {"lemma":"hinfallen","forms":{"pres.ich":"fall|e| |hin|","pres.du":"f|ä|ll|st| |hin|","pres.er":"f|ä|ll|t| |hin|","pres.wir":"fall|en| |hin|","pres.ihr":"fall|t| |hin|","pres.sie":"fall|en| |hin|","part":"hin|ge|fall|en|"},"also":["fallen","stürzen"],"aux":"sein","sep":"hin"},
+      "tr": {"lemma":"düşmek","forms":{"yor.1sg":"düş|üyorum|","yor.2sg":"düş|üyorsun|","yor.3sg":"düş|üyor|","yor.1pl":"düş|üyoruz|","yor.2pl":"düş|üyorsunuz|","yor.3pl":"düş|üyorlar|","neg.yor.3sg":"düş|müyor|","past.1sg":"düş|tüm|","past.2sg":"düş|tün|","past.3sg":"düş|tü|","past.1pl":"düş|tük|","past.2pl":"düş|tünüz|","past.3pl":"düş|tüler|","inf":"düş|mek|"}},
+      "es": {"lemma":"caerse","forms":{"pres.yo":"|me| ca|igo|","pres.tu":"|te| ca|es|","pres.el":"|se| ca|e|","pres.nosotros":"|nos| ca|emos|","pres.vosotros":"|os| ca|éis|","pres.ellos":"|se| ca|en|","indef.yo":"|me| ca|í|","indef.tu":"|te| ca|íste|","indef.el":"|se| ca|yó|","indef.nosotros":"|nos| ca|ímos|","indef.vosotros":"|os| ca|ísteis|","indef.ellos":"|se| ca|yeron|","part":"ca|ído|","ger":"ca|yéndose|"}}
+    },
+    "example": {"en":"The child fell yesterday.","de":"Das Kind ist gestern hingefallen.","es":"El niño se cayó ayer.","tr":"Çocuk dün düştü."},
+    "exampleForm": {"en":"fell","de":"hingefallen","es":"se cayó","tr":"düştü"}
+  },
+  {
+    "id": "lie-down", "topic": "body", "band": 2, "pos": "verb",
+    "hint": {"en":"on a bed or a sofa","de":"auf ein Bett oder Sofa","es":"en una cama o un sofá","tr":"yatağa ya da kanepeye"},
+    "words": {
+      "en": {"lemma":"lie down","forms":{"pres.she":"lie|s| down","ing":"lying down","past":"lay down","part":"lain down"},"near":["lie"]},
+      "de": {"lemma":"sich hinlegen","forms":{"pres.ich":"leg|e| |mich| |hin|","pres.du":"leg|st| |dich| |hin|","pres.er":"leg|t| |sich| |hin|","pres.wir":"leg|en| |uns| |hin|","pres.ihr":"leg|t| |euch| |hin|","pres.sie":"leg|en| |sich| |hin|","part":"hin|ge|leg|t|"},"near":["liegen"],"aux":"haben","sep":"hin"},
+      "tr": {"lemma":"uzanmak","forms":{"yor.1sg":"uzan|ıyorum|","yor.2sg":"uzan|ıyorsun|","yor.3sg":"uzan|ıyor|","yor.1pl":"uzan|ıyoruz|","yor.2pl":"uzan|ıyorsunuz|","yor.3pl":"uzan|ıyorlar|","neg.yor.3sg":"uzan|mıyor|","past.1sg":"uzan|dım|","past.2sg":"uzan|dın|","past.3sg":"uzan|dı|","past.1pl":"uzan|dık|","past.2pl":"uzan|dınız|","past.3pl":"uzan|dılar|","inf":"uzan|mak|"},"also":["yatmak"]},
+      "es": {"lemma":"tumbarse","forms":{"pres.yo":"|me| tumb|o|","pres.tu":"|te| tumb|as|","pres.el":"|se| tumb|a|","pres.nosotros":"|nos| tumb|amos|","pres.vosotros":"|os| tumb|áis|","pres.ellos":"|se| tumb|an|","indef.yo":"|me| tumb|é|","indef.tu":"|te| tumb|aste|","indef.el":"|se| tumb|ó|","indef.nosotros":"|nos| tumb|amos|","indef.vosotros":"|os| tumb|asteis|","indef.ellos":"|se| tumb|aron|","part":"tumb|ado|","ger":"tumb|ándose|"},"also":["echarse","acostarse","recostarse"]}
+    },
+    "example": {"en":"I'm lying down, I'm tired.","de":"Ich lege mich hin, ich bin müde.","es":"Me tumbo, estoy cansado.","tr":"Uzanıyorum, yorgunum."},
+    "exampleForm": {"en":"lying down","de":"lege mich hin","es":"Me tumbo","tr":"Uzanıyorum"}
+  },
+  {
+    "id": "stand", "topic": "body", "band": 2, "pos": "verb",
+    "words": {
+      "en": {"lemma":"stand","forms":{"pres.she":"stand|s|","ing":"stand|ing|","past":"st|oo|d","part":"st|oo|d"},"near":["stand up"]},
+      "de": {"lemma":"stehen","forms":{"pres.ich":"steh|e|","pres.du":"steh|st|","pres.er":"steh|t|","pres.wir":"steh|en|","pres.ihr":"steh|t|","pres.sie":"steh|en|","part":"|ge|st|anden|"},"near":["aufstehen"],"aux":"haben"},
+      "tr": {"lemma":"ayakta durmak","forms":{"yor.1sg":"ayakta dur|uyorum|","yor.2sg":"ayakta dur|uyorsun|","yor.3sg":"ayakta dur|uyor|","yor.1pl":"ayakta dur|uyoruz|","yor.2pl":"ayakta dur|uyorsunuz|","yor.3pl":"ayakta dur|uyorlar|","neg.yor.3sg":"ayakta dur|muyor|","past.1sg":"ayakta dur|dum|","past.2sg":"ayakta dur|dun|","past.3sg":"ayakta dur|du|","past.1pl":"ayakta dur|duk|","past.2pl":"ayakta dur|dunuz|","past.3pl":"ayakta dur|dular|","inf":"ayakta dur|mak|"},"near":["ayağa kalkmak"]},
+      "es": {"lemma":"estar de pie","forms":{"pres.yo":"est|oy| de pie","pres.tu":"est|ás| de pie","pres.el":"est|á| de pie","pres.nosotros":"est|amos| de pie","pres.vosotros":"est|áis| de pie","pres.ellos":"est|án| de pie","indef.yo":"est|uve| de pie","indef.tu":"est|uviste| de pie","indef.el":"est|uvo| de pie","indef.nosotros":"est|uvimos| de pie","indef.vosotros":"est|uvisteis| de pie","indef.ellos":"est|uvieron| de pie","part":"est|ado| de pie","ger":"est|ando| de pie"},"also":["estar parado"]}
+    },
+    "example": {"en":"The teacher is standing at the door.","de":"Der Lehrer steht an der Tür.","es":"El profesor está de pie en la puerta.","tr":"Öğretmen kapıda ayakta duruyor."},
+    "exampleForm": {"en":"standing","de":"steht","es":"está de pie","tr":"ayakta duruyor"}
+  },
+  {
+    "id": "jump", "topic": "body", "band": 2, "pos": "verb",
+    "words": {
+      "en": {"lemma":"jump","forms":{"pres.she":"jump|s|","ing":"jump|ing|","past":"jump|ed|","part":"jump|ed|"}},
+      "de": {"lemma":"springen","forms":{"pres.ich":"spring|e|","pres.du":"spring|st|","pres.er":"spring|t|","pres.wir":"spring|en|","pres.ihr":"spring|t|","pres.sie":"spring|en|","part":"|ge|spr|u|ng|en|"},"also":["hüpfen"],"aux":"sein"},
+      "tr": {"lemma":"atlamak","forms":{"yor.1sg":"atl|ıyorum|","yor.2sg":"atl|ıyorsun|","yor.3sg":"atl|ıyor|","yor.1pl":"atl|ıyoruz|","yor.2pl":"atl|ıyorsunuz|","yor.3pl":"atl|ıyorlar|","neg.yor.3sg":"atla|mıyor|","past.1sg":"atla|dım|","past.2sg":"atla|dın|","past.3sg":"atla|dı|","past.1pl":"atla|dık|","past.2pl":"atla|dınız|","past.3pl":"atla|dılar|","inf":"atla|mak|"},"also":["zıplamak","sıçramak"]},
+      "es": {"lemma":"saltar","forms":{"pres.yo":"salt|o|","pres.tu":"salt|as|","pres.el":"salt|a|","pres.nosotros":"salt|amos|","pres.vosotros":"salt|áis|","pres.ellos":"salt|an|","indef.yo":"salt|é|","indef.tu":"salt|aste|","indef.el":"salt|ó|","indef.nosotros":"salt|amos|","indef.vosotros":"salt|asteis|","indef.ellos":"salt|aron|","part":"salt|ado|","ger":"salt|ando|"}}
+    },
+    "example": {"en":"The cat jumps on the table.","de":"Die Katze springt auf den Tisch.","es":"El gato salta a la mesa.","tr":"Kedi masaya atlıyor."},
+    "exampleForm": {"en":"jumps","de":"springt","es":"salta","tr":"atlıyor"}
+  },
+  {
+    "id": "lift.raise", "topic": "body", "band": 2, "pos": "verb",
+    "hint": {"en":"something heavy","de":"etwas Schweres","es":"algo pesado","tr":"ağır bir şey"},
+    "words": {
+      "en": {"lemma":"lift","forms":{"pres.she":"lift|s|","ing":"lift|ing|","past":"lift|ed|","part":"lift|ed|"},"also":["raise"]},
+      "de": {"lemma":"heben","forms":{"pres.ich":"heb|e|","pres.du":"heb|st|","pres.er":"heb|t|","pres.wir":"heb|en|","pres.ihr":"heb|t|","pres.sie":"heb|en|","part":"|ge|h|o|b|en|"},"also":["hochheben"],"aux":"haben"},
+      "tr": {"lemma":"kaldırmak","forms":{"yor.1sg":"kaldır|ıyorum|","yor.2sg":"kaldır|ıyorsun|","yor.3sg":"kaldır|ıyor|","yor.1pl":"kaldır|ıyoruz|","yor.2pl":"kaldır|ıyorsunuz|","yor.3pl":"kaldır|ıyorlar|","neg.yor.3sg":"kaldır|mıyor|","past.1sg":"kaldır|dım|","past.2sg":"kaldır|dın|","past.3sg":"kaldır|dı|","past.1pl":"kaldır|dık|","past.2pl":"kaldır|dınız|","past.3pl":"kaldır|dılar|","inf":"kaldır|mak|"}},
+      "es": {"lemma":"levantar","forms":{"pres.yo":"levant|o|","pres.tu":"levant|as|","pres.el":"levant|a|","pres.nosotros":"levant|amos|","pres.vosotros":"levant|áis|","pres.ellos":"levant|an|","indef.yo":"levant|é|","indef.tu":"levant|aste|","indef.el":"levant|ó|","indef.nosotros":"levant|amos|","indef.vosotros":"levant|asteis|","indef.ellos":"levant|aron|","part":"levant|ado|","ger":"levant|ando|"},"also":["alzar"]}
+    },
+    "example": {"en":"She is lifting the heavy box.","de":"Sie hebt die schwere Kiste.","es":"Levanta la caja pesada.","tr":"Ağır kutuyu kaldırıyor."},
+    "exampleForm": {"en":"lifting","de":"hebt","es":"Levanta","tr":"kaldırıyor"}
+  },
+  {
+    "id": "push", "topic": "body", "band": 2, "pos": "verb",
+    "words": {
+      "en": {"lemma":"push","forms":{"pres.she":"push|es|","ing":"push|ing|","past":"push|ed|","part":"push|ed|"}},
+      "de": {"lemma":"schieben","forms":{"pres.ich":"schieb|e|","pres.du":"schieb|st|","pres.er":"schieb|t|","pres.wir":"schieb|en|","pres.ihr":"schieb|t|","pres.sie":"schieb|en|","part":"|ge|sch|o|b|en|"},"also":["drücken"],"aux":"haben"},
+      "tr": {"lemma":"itmek","forms":{"yor.1sg":"it|iyorum|","yor.2sg":"it|iyorsun|","yor.3sg":"it|iyor|","yor.1pl":"it|iyoruz|","yor.2pl":"it|iyorsunuz|","yor.3pl":"it|iyorlar|","neg.yor.3sg":"it|miyor|","past.1sg":"it|tim|","past.2sg":"it|tin|","past.3sg":"it|ti|","past.1pl":"it|tik|","past.2pl":"it|tiniz|","past.3pl":"it|tiler|","inf":"it|mek|"}},
+      "es": {"lemma":"empujar","forms":{"pres.yo":"empuj|o|","pres.tu":"empuj|as|","pres.el":"empuj|a|","pres.nosotros":"empuj|amos|","pres.vosotros":"empuj|áis|","pres.ellos":"empuj|an|","indef.yo":"empuj|é|","indef.tu":"empuj|aste|","indef.el":"empuj|ó|","indef.nosotros":"empuj|amos|","indef.vosotros":"empuj|asteis|","indef.ellos":"empuj|aron|","part":"empuj|ado|","ger":"empuj|ando|"}}
+    },
+    "example": {"en":"We have to push the car.","de":"Wir müssen das Auto schieben.","es":"Tenemos que empujar el coche.","tr":"Arabayı itmek zorundayız."},
+    "exampleForm": {"en":"push","de":"schieben","es":"empujar","tr":"itmek"}
+  },
+  {
+    "id": "pull", "topic": "body", "band": 2, "pos": "verb",
+    "words": {
+      "en": {"lemma":"pull","forms":{"pres.she":"pull|s|","ing":"pull|ing|","past":"pull|ed|","part":"pull|ed|"}},
+      "de": {"lemma":"ziehen","forms":{"pres.ich":"zieh|e|","pres.du":"zieh|st|","pres.er":"zieh|t|","pres.wir":"zieh|en|","pres.ihr":"zieh|t|","pres.sie":"zieh|en|","part":"|ge|zogen"},"aux":"haben"},
+      "tr": {"lemma":"çekmek","forms":{"yor.1sg":"çek|iyorum|","yor.2sg":"çek|iyorsun|","yor.3sg":"çek|iyor|","yor.1pl":"çek|iyoruz|","yor.2pl":"çek|iyorsunuz|","yor.3pl":"çek|iyorlar|","neg.yor.3sg":"çek|miyor|","past.1sg":"çek|tim|","past.2sg":"çek|tin|","past.3sg":"çek|ti|","past.1pl":"çek|tik|","past.2pl":"çek|tiniz|","past.3pl":"çek|tiler|","inf":"çek|mek|"}},
+      "es": {"lemma":"tirar","forms":{"pres.yo":"tir|o|","pres.tu":"tir|as|","pres.el":"tir|a|","pres.nosotros":"tir|amos|","pres.vosotros":"tir|áis|","pres.ellos":"tir|an|","indef.yo":"tir|é|","indef.tu":"tir|aste|","indef.el":"tir|ó|","indef.nosotros":"tir|amos|","indef.vosotros":"tir|asteis|","indef.ellos":"tir|aron|","part":"tir|ado|","ger":"tir|ando|"},"also":["jalar","halar"]}
+    },
+    "example": {"en":"The child is pulling the suitcase.","de":"Das Kind zieht den Koffer.","es":"El niño tira de la maleta.","tr":"Çocuk bavulu çekiyor."},
+    "exampleForm": {"en":"pulling","de":"zieht","es":"tira","tr":"çekiyor"}
+  },
+  {
+    "id": "touch", "topic": "body", "band": 2, "pos": "verb",
+    "hint": {"en":"with your hand","de":"mit der Hand","es":"con la mano","tr":"elle"},
+    "words": {
+      "en": {"lemma":"touch","forms":{"pres.she":"touch|es|","ing":"touch|ing|","past":"touch|ed|","part":"touch|ed|"}},
+      "de": {"lemma":"berühren","forms":{"pres.ich":"berühr|e|","pres.du":"berühr|st|","pres.er":"berühr|t|","pres.wir":"berühr|en|","pres.ihr":"berühr|t|","pres.sie":"berühr|en|","part":"berühr|t|"},"also":["anfassen"],"aux":"haben"},
+      "tr": {"lemma":"dokunmak","forms":{"yor.1sg":"dokun|uyorum|","yor.2sg":"dokun|uyorsun|","yor.3sg":"dokun|uyor|","yor.1pl":"dokun|uyoruz|","yor.2pl":"dokun|uyorsunuz|","yor.3pl":"dokun|uyorlar|","neg.yor.3sg":"dokun|muyor|","past.1sg":"dokun|dum|","past.2sg":"dokun|dun|","past.3sg":"dokun|du|","past.1pl":"dokun|duk|","past.2pl":"dokun|dunuz|","past.3pl":"dokun|dular|","inf":"dokun|mak|"},"also":["ellemek"]},
+      "es": {"lemma":"tocar","forms":{"pres.yo":"toc|o|","pres.tu":"toc|as|","pres.el":"toc|a|","pres.nosotros":"toc|amos|","pres.vosotros":"toc|áis|","pres.ellos":"toc|an|","indef.yo":"to|qué|","indef.tu":"toc|aste|","indef.el":"toc|ó|","indef.nosotros":"toc|amos|","indef.vosotros":"toc|asteis|","indef.ellos":"toc|aron|","part":"toc|ado|","ger":"toc|ando|"}}
+    },
+    "example": {"en":"The child touches everything.","de":"Das Kind berührt alles.","es":"El niño lo toca todo.","tr":"Çocuk her şeye dokunuyor."},
+    "exampleForm": {"en":"touches","de":"berührt","es":"toca","tr":"dokunuyor"}
+  },
+  {
+    "id": "smell.verb", "topic": "body", "band": 2, "pos": "verb",
+    "words": {
+      "en": {"lemma":"smell","forms":{"pres.she":"smell|s|","ing":"smell|ing|","past":"smell|ed|","part":"smell|ed|"}},
+      "de": {"lemma":"riechen","forms":{"pres.ich":"riech|e|","pres.du":"riech|st|","pres.er":"riech|t|","pres.wir":"riech|en|","pres.ihr":"riech|t|","pres.sie":"riech|en|","part":"|ge|r|o|ch|en|"},"aux":"haben"},
+      "tr": {"lemma":"koklamak","forms":{"yor.1sg":"kokl|uyorum|","yor.2sg":"kokl|uyorsun|","yor.3sg":"kokl|uyor|","yor.1pl":"kokl|uyoruz|","yor.2pl":"kokl|uyorsunuz|","yor.3pl":"kokl|uyorlar|","neg.yor.3sg":"kokla|mıyor|","past.1sg":"kokla|dım|","past.2sg":"kokla|dın|","past.3sg":"kokla|dı|","past.1pl":"kokla|dık|","past.2pl":"kokla|dınız|","past.3pl":"kokla|dılar|","inf":"kokla|mak|"},"also":["koku almak"],"near":["kokmak"]},
+      "es": {"lemma":"oler","forms":{"pres.yo":"|hue|l|o|","pres.tu":"|hue|l|es|","pres.el":"|hue|l|e|","pres.nosotros":"ol|emos|","pres.vosotros":"ol|éis|","pres.ellos":"|hue|l|en|","indef.yo":"ol|í|","indef.tu":"ol|iste|","indef.el":"ol|ió|","indef.nosotros":"ol|imos|","indef.vosotros":"ol|isteis|","indef.ellos":"ol|ieron|","part":"ol|ido|","ger":"ol|iendo|"}}
+    },
+    "example": {"en":"She smells the flower.","de":"Sie riecht an der Blume.","es":"Huele la flor.","tr":"Çiçeği kokluyor."},
+    "exampleForm": {"en":"smells","de":"riecht","es":"Huele","tr":"kokluyor"}
+  },
+  {
+    "id": "fat", "topic": "body", "band": 2, "pos": "adj",
+    "hint": {"en":"a person or an animal","de":"eine Person oder ein Tier","es":"una persona o un animal","tr":"insan ya da hayvan"},
+    "words": {
+      "en": {"lemma":"fat","forms":{},"also":["overweight"]},
+      "de": {"lemma":"dick","forms":{},"also":["fett","übergewichtig"]},
+      "tr": {"lemma":"şişman","forms":{},"also":["kilolu"]},
+      "es": {"lemma":"gordo","forms":{"f":"gord|a|","pl":"gord|os|","f.pl":"gord|as|"}}
+    },
+    "example": {"en":"Our cat is too fat.","de":"Unsere Katze ist zu dick.","es":"Nuestro gato está demasiado gordo.","tr":"Kedimiz çok şişman."},
+    "exampleForm": {"en":"fat","de":"dick","es":"gordo","tr":"şişman"}
+  },
+  {
+    "id": "thin", "topic": "body", "band": 2, "pos": "adj",
+    "hint": {"en":"a person or an animal","de":"eine Person oder ein Tier","es":"una persona o un animal","tr":"insan ya da hayvan"},
+    "words": {
+      "en": {"lemma":"thin","forms":{},"also":["slim","skinny"]},
+      "de": {"lemma":"dünn","forms":{},"also":["schlank"]},
+      "tr": {"lemma":"zayıf","forms":{},"also":["ince"]},
+      "es": {"lemma":"delgado","forms":{"f":"delgad|a|","pl":"delgad|os|","f.pl":"delgad|as|"},"also":["flaco"]}
+    },
+    "example": {"en":"My brother is very thin.","de":"Mein Bruder ist sehr dünn.","es":"Mi hermano está muy delgado.","tr":"Erkek kardeşim çok zayıf."},
+    "exampleForm": {"en":"thin","de":"dünn","es":"delgado","tr":"zayıf"}
+  },
+  {
+    "id": "dream.verb", "topic": "body", "band": 2, "pos": "verb",
+    "hint": {"en":"the action","de":"die Handlung","es":"la acción","tr":"eylem"},
+    "words": {
+      "en": {"lemma":"dream","forms":{"pres.she":"dream|s|","ing":"dream|ing|","past":"dream|ed|","part":"dream|ed|"}},
+      "de": {"lemma":"träumen","forms":{"pres.ich":"träum|e|","pres.du":"träum|st|","pres.er":"träum|t|","pres.wir":"träum|en|","pres.ihr":"träum|t|","pres.sie":"träum|en|","part":"|ge|träum|t|"},"aux":"haben"},
+      "tr": {"lemma":"rüya görmek","forms":{"yor.1sg":"rüya gör|üyorum|","yor.2sg":"rüya gör|üyorsun|","yor.3sg":"rüya gör|üyor|","yor.1pl":"rüya gör|üyoruz|","yor.2pl":"rüya gör|üyorsunuz|","yor.3pl":"rüya gör|üyorlar|","neg.yor.3sg":"rüya gör|müyor|","past.1sg":"rüya gör|düm|","past.2sg":"rüya gör|dün|","past.3sg":"rüya gör|dü|","past.1pl":"rüya gör|dük|","past.2pl":"rüya gör|dünüz|","past.3pl":"rüya gör|düler|","inf":"rüya gör|mek|"},"also":["düş görmek"]},
+      "es": {"lemma":"soñar","forms":{"pres.yo":"s|ue|ñ|o|","pres.tu":"s|ue|ñ|as|","pres.el":"s|ue|ñ|a|","pres.nosotros":"soñ|amos|","pres.vosotros":"soñ|áis|","pres.ellos":"s|ue|ñ|an|","indef.yo":"soñ|é|","indef.tu":"soñ|aste|","indef.el":"soñ|ó|","indef.nosotros":"soñ|amos|","indef.vosotros":"soñ|asteis|","indef.ellos":"soñ|aron|","part":"soñ|ado|","ger":"soñ|ando|"}}
+    },
+    "example": {"en":"The dog is sleeping and dreaming.","de":"Der Hund schläft und träumt.","es":"El perro duerme y sueña.","tr":"Köpek uyuyor ve rüya görüyor."},
+    "exampleForm": {"en":"dreaming","de":"träumt","es":"sueña","tr":"rüya görüyor"}
+  },
+  {
+    "id": "dream.noun", "topic": "body", "band": 2, "pos": "noun",
+    "hint": {"en":"when you sleep","de":"wenn man schläft","es":"al dormir","tr":"uykuda"},
+    "words": {
+      "en": {"lemma":"dream","forms":{"pl":"dream|s|"}},
+      "de": {"lemma":"Traum","forms":{"pl":"Tr|ä|um|e|","dat.pl":"Tr|ä|um|en|"},"article":"der","gender":"m"},
+      "tr": {"lemma":"rüya","forms":{"pl":"rüya|lar|","loc.sg":"rüya|da|","abl.sg":"rüya|dan|","acc.sg":"rüya|yı|","dat.sg":"rüya|ya|","gen.sg":"rüya|nın|","poss.1sg":"rüya|m|","poss.2sg":"rüya|n|","poss.3sg":"rüya|sı|"},"also":["düş"]},
+      "es": {"lemma":"sueño","forms":{"pl":"sueño|s|"},"article":"el","gender":"m"}
+    },
+    "example": {"en":"I had a beautiful dream.","de":"Ich hatte einen schönen Traum.","es":"Tuve un sueño bonito.","tr":"Güzel bir rüya gördüm."},
+    "exampleForm": {"en":"dream","de":"Traum","es":"sueño","tr":"rüya"}
+  },
+  {
+    "id": "sleep.noun", "topic": "body", "band": 2, "pos": "noun",
+    "hint": {"en":"the rest at night","de":"die Ruhe in der Nacht","es":"el descanso de la noche","tr":"gece dinlenmesi"},
+    "words": {
+      "en": {"lemma":"sleep","forms":{},"uncountable":true},
+      "de": {"lemma":"Schlaf","forms":{},"article":"der","gender":"m","uncountable":true},
+      "tr": {"lemma":"uyku","forms":{"pl":"uyku|lar|","loc.sg":"uyku|da|","abl.sg":"uyku|dan|","acc.sg":"uyku|yu|","dat.sg":"uyku|ya|","gen.sg":"uyku|nun|","poss.1sg":"uyku|m|","poss.2sg":"uyku|n|","poss.3sg":"uyku|su|"}},
+      "es": {"lemma":"sueño","forms":{},"article":"el","gender":"m","uncountable":true}
+    },
+    "example": {"en":"Sleep is good for children.","de":"Schlaf ist gut für Kinder.","es":"El sueño es bueno para los niños.","tr":"Uyku çocuklar için iyidir."},
+    "exampleForm": {"en":"Sleep","de":"Schlaf","es":"sueño","tr":"Uyku"}
+  },
+  {
+    "id": "i-am-cold", "topic": "body", "band": 2, "pos": "phrase",
+    "words": {
+      "en": {"lemma":"I'm cold","forms":{},"also":["I am cold"]},
+      "de": {"lemma":"mir ist kalt","forms":{},"also":["ich friere"]},
+      "tr": {"lemma":"üşüyorum","forms":{}},
+      "es": {"lemma":"tengo frío","forms":{}}
+    },
+    "example": {"en":"I'm cold, the window is open.","de":"Mir ist kalt, das Fenster ist offen.","es":"Tengo frío, la ventana está abierta.","tr":"Üşüyorum, pencere açık."},
+    "exampleForm": {"en":"I'm cold","de":"Mir ist kalt","es":"Tengo frío","tr":"Üşüyorum"}
+  },
+  {
+    "id": "allergy", "topic": "body", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"allergy","forms":{"pl":"allerg|ies|"}},
+      "de": {"lemma":"Allergie","forms":{"pl":"Allergie|n|","dat.pl":"Allergie|n|"},"article":"die","gender":"f"},
+      "tr": {"lemma":"alerji","forms":{"pl":"alerji|ler|","loc.sg":"alerji|de|","abl.sg":"alerji|den|","acc.sg":"alerji|yi|","dat.sg":"alerji|ye|","gen.sg":"alerji|nin|","poss.1sg":"alerji|m|","poss.2sg":"alerji|n|","poss.3sg":"alerji|si|"}},
+      "es": {"lemma":"alergia","forms":{"pl":"alergia|s|"},"article":"la","gender":"f"}
+    },
+    "example": {"en":"She has an allergy to milk.","de":"Sie hat eine Allergie gegen Milch.","es":"Tiene alergia a la leche.","tr":"Süte alerjisi var."},
+    "exampleForm": {"en":"allergy","de":"Allergie","es":"alergia","tr":"alerjisi"}
+  },
+  {
+    "id": "careful", "topic": "body", "band": 2, "pos": "phrase",
+    "hint": {"en":"you warn somebody","de":"du warnst jemanden","es":"avisas a alguien","tr":"birini uyarırken"},
+    "words": {
+      "en": {"lemma":"be careful","forms":{},"also":["careful","watch out"]},
+      "de": {"lemma":"Vorsicht","forms":{},"also":["pass auf","Achtung","sei vorsichtig"]},
+      "tr": {"lemma":"dikkat","forms":{},"also":["dikkat et","dikkatli ol"]},
+      "es": {"lemma":"cuidado","forms":{},"also":["ten cuidado"]}
+    },
+    "example": {"en":"Be careful, the plate is hot.","de":"Vorsicht, der Teller ist heiß.","es":"Cuidado, el plato está caliente.","tr":"Dikkat, tabak sıcak."},
+    "exampleForm": {"en":"Be careful","de":"Vorsicht","es":"Cuidado","tr":"Dikkat"}
+  },
+  {
+    "id": "plaster", "topic": "body", "band": 2, "pos": "noun",
+    "hint": {"en":"for a small cut","de":"für einen kleinen Schnitt","es":"para un corte pequeño","tr":"küçük bir kesik için"},
+    "words": {
+      "en": {"lemma":"plaster","forms":{"pl":"plaster|s|"},"also":["Band-Aid"]},
+      "de": {"lemma":"Pflaster","forms":{"pl":"Pflaster","dat.pl":"Pflaster|n|"},"article":"das","gender":"n"},
+      "tr": {"lemma":"yara bandı","forms":{"pl":"yara bant|ları|","acc.sg":"yara bandı|nı|","dat.sg":"yara bandı|na|","loc.sg":"yara bandı|nda|","abl.sg":"yara bandı|ndan|","gen.sg":"yara bandı|nın|","poss.1sg":"yara band|ım|","poss.2sg":"yara band|ın|","poss.3sg":"yara bandı"}},
+      "es": {"lemma":"tirita","forms":{"pl":"tirita|s|"},"article":"la","gender":"f","also":["curita"]}
+    },
+    "example": {"en":"Do you have a plaster?","de":"Hast du ein Pflaster?","es":"¿Tienes una tirita?","tr":"Yara bandın var mı?"},
+    "exampleForm": {"en":"plaster","de":"Pflaster","es":"tirita","tr":"Yara bandın"}
   }
 ]

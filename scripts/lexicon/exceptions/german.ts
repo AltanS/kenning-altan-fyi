@@ -4,7 +4,9 @@ export interface GermanVerb {
   ich?: string;
   du?: string;
   er?: string;
+  wir?: string;
   ihr?: string;
+  sie?: string;
   part?: string;
 }
 
@@ -18,6 +20,7 @@ export const DE_VERBS = new Map(
     braten: { du: 'brätst', er: 'brät', part: 'gebraten' },
     brechen: { du: 'brichst', er: 'bricht', part: 'gebrochen' },
     brennen: { part: 'gebrannt' },
+    bleiben: { part: 'geblieben' },
     bringen: { part: 'gebracht' },
     denken: { part: 'gedacht' },
     empfehlen: { du: 'empfiehlst', er: 'empfiehlt', part: 'empfohlen' },
@@ -37,16 +40,22 @@ export const DE_VERBS = new Map(
     gleichen: { part: 'geglichen' },
     haben: { du: 'hast', er: 'hat', part: 'gehabt' },
     halten: { du: 'hältst', er: 'hält', part: 'gehalten' },
+    // The picture hangs, hat gehangen. To hang something up is regular and is aufhängen in the list.
+    hängen: { part: 'gehangen' },
     heben: { part: 'gehoben' },
+    heißen: { part: 'geheißen' },
     helfen: { du: 'hilfst', er: 'hilft', part: 'geholfen' },
     kennen: { part: 'gekannt' },
     kommen: { part: 'gekommen' },
+    können: { ich: 'kann', du: 'kannst', er: 'kann', part: 'gekonnt' },
     laden: { du: 'lädst', er: 'lädt', part: 'geladen' },
     laufen: { du: 'läufst', er: 'läuft', part: 'gelaufen' },
     leihen: { part: 'geliehen' },
     lesen: { du: 'liest', er: 'liest', part: 'gelesen' },
+    liegen: { part: 'gelegen' },
     lügen: { part: 'gelogen' },
     mögen: { ich: 'mag', du: 'magst', er: 'mag', part: 'gemocht' },
+    müssen: { ich: 'muss', du: 'musst', er: 'muss', part: 'gemusst' },
     nehmen: { du: 'nimmst', er: 'nimmt', part: 'genommen' },
     recyceln: { part: 'recycelt' },
     reiten: { part: 'geritten' },
@@ -61,7 +70,9 @@ export const DE_VERBS = new Map(
     schreien: { part: 'geschrien' },
     schwimmen: { part: 'geschwommen' },
     sehen: { du: 'siehst', er: 'sieht', part: 'gesehen' },
+    sein: { ich: 'bin', du: 'bist', er: 'ist', wir: 'sind', ihr: 'seid', sie: 'sind', part: 'gewesen' },
     singen: { part: 'gesungen' },
+    sitzen: { part: 'gesessen' },
     sprechen: { du: 'sprichst', er: 'spricht', part: 'gesprochen' },
     springen: { part: 'gesprungen' },
     stehen: { part: 'gestanden' },
@@ -93,6 +104,7 @@ export const DE_SEPARABLE = new Map(
   Object.entries<string>({
     abbiegen: 'ab',
     abfahren: 'ab',
+    abholen: 'ab',
     ablehnen: 'ab',
     absagen: 'ab',
     abschließen: 'ab',
@@ -153,6 +165,7 @@ export const DE_SEIN: ReadonlySet<string> = new Set([
   'aufwachsen',
   'ausgehen',
   'aussteigen',
+  'bleiben',
   'einsteigen',
   'fahren',
   'fliegen',
@@ -165,6 +178,7 @@ export const DE_SEIN: ReadonlySet<string> = new Set([
   'reisen',
   'reiten',
   'schwimmen',
+  'sein',
   'springen',
   'sterben',
   'umsteigen',

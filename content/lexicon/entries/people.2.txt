@@ -1,0 +1,276 @@
+[uncle]
+ex: My *uncle* works in a hotel. | Mein *Onkel* arbeitet in einem Hotel. | Mi *tío* trabaja en un hotel. | *Amcam* bir otelde çalışıyor.
+de: pl Onkel
+tr: also dayı; near enişte
+
+[be-called]
+# Turkish has no such verb: it says "adı Max", "his name is Max".
+ex: The dog *is called* Max. | Der Hund *heißt* Max. | El perro *se llama* Max. | Köpeğin *adı* Max.
+en: as verb; pres.i am called; pres.you are called; pres.we are called; pres.they are called
+de: as verb
+es: as verb
+tr: also ismi olmak, adı, denmek
+
+[live.alive]
+ex: Elephants *live* for a very long time. | Elefanten *leben* sehr lange. | Los elefantes *viven* muchos años. | Filler uzun yıllar *yaşıyor*.
+en: also be alive
+de: also am Leben sein; near wohnen
+es: also estar vivo
+tr: also hayatta olmak; near oturmak
+
+[aunt]
+ex: My *aunt* lives in Berlin. | Meine *Tante* wohnt in Berlin. | Mi *tía* vive en Berlín. | *Teyzem* Berlin'de oturuyor.
+en: also auntie
+de: pl Tanten
+tr: also hala; near yenge
+
+[cousin]
+ex: My *cousin* is very funny. | Mein *Cousin* ist sehr lustig. | Mi *primo* es muy divertido. | *Kuzenim* çok komik.
+de: also Cousine, Vetter, Kusine; pl Cousins
+es: also prima
+
+[grandchild]
+ex: She has one *grandchild*. | Sie hat ein *Enkelkind*. | Tiene un *nieto*. | Bir *torunu* var.
+en: also grandson, granddaughter
+de: also Enkel, Enkelin; pl Enkelkinder
+es: also nieta
+
+[siblings]
+ex: Do you have any *siblings*? | Hast du *Geschwister*? | ¿Tienes *hermanos*? | *Kardeşlerin* var mı?
+en: also brothers and sisters
+de: also Brüder und Schwestern
+es: also hermanos y hermanas
+tr: also kardeş
+
+[guest]
+ex: The *guests* are coming today. | Die *Gäste* kommen heute. | Los *invitados* vienen hoy. | *Misafirler* bugün geliyor.
+en: also visitor
+de: near Besucher; pl Gäste
+es: also invitada; near huésped, visita
+tr: also konuk
+
+[couple]
+ex: They are a happy *couple*. | Sie sind ein glückliches *Paar*. | Son una *pareja* feliz. | Onlar mutlu bir *çift*.
+de: also Pärchen, Ehepaar; pl Paare
+
+[boyfriend]
+ex: Her *boyfriend* plays the guitar. | Ihr *Freund* spielt Gitarre. | Su *novio* toca la guitarra. | *Erkek arkadaşı* gitar çalıyor.
+de: also fester Freund; pl Freunde
+tr: also sevgili
+
+[girlfriend]
+ex: His *girlfriend* speaks Turkish. | Seine *Freundin* spricht Türkisch. | Su *novia* habla turco. | *Kız arkadaşı* Türkçe konuşuyor.
+de: also feste Freundin; pl Freundinnen
+tr: also sevgili
+
+[adult]
+ex: This film is only for *adults*. | Dieser Film ist nur für *Erwachsene*. | Esta película es solo para *adultos*. | Bu film sadece *yetişkinler* için.
+en: also grown-up
+de: also Erwachsener; pl Erwachsene
+es: also adulta
+
+[teenager]
+ex: *Teenagers* sleep a lot. | *Teenager* schlafen viel. | Los *adolescentes* duermen mucho. | *Ergenler* çok uyuyor.
+en: also teen
+de: also Jugendliche, Jugendlicher; pl Teenager
+tr: also genç
+
+[group]
+ex: The *group* is very small. | Die *Gruppe* ist sehr klein. | El *grupo* es muy pequeño. | *Grup* çok küçük.
+de: pl Gruppen
+
+[single]
+ex: My brother is still *single*. | Mein Bruder ist noch *ledig*. | Mi hermano todavía está *soltero*. | Erkek kardeşim hâlâ *bekâr*.
+en: also unmarried
+de: also Single, unverheiratet, alleinstehend
+tr: var bekar
+
+[marry]
+ex: He wants to *marry* her. | Er will sie *heiraten*. | Quiere *casarse* con ella. | Onunla *evlenmek* istiyor.
+en: also get married
+
+[wedding]
+ex: The *wedding* is on Saturday. | Die *Hochzeit* ist am Samstag. | La *boda* es el sábado. | *Düğün* cumartesi günü.
+de: pl Hochzeiten
+es: also casamiento
+tr: also nikâh
+
+[be-born]
+ex: I *was born* in Berlin. | Ich bin in Berlin *geboren*. | *Nací* en Berlín. | Berlin'de *doğdum*.
+de: also geboren, geboren sein, auf die Welt kommen
+
+[grow-up]
+ex: I *grew up* in a village. | Ich bin in einem Dorf *aufgewachsen*. | *Crecí* en un pueblo. | Bir köyde *büyüdüm*.
+de: also groß werden; near wachsen
+es: also criarse
+
+[die]
+ex: Our old cat *died* yesterday. | Unsere alte Katze ist gestern *gestorben*. | Nuestra gata vieja *murió* ayer. | Yaşlı kedimiz dün *öldü*.
+en: also pass away
+es: also fallecer
+tr: also vefat etmek
+
+[surname]
+ex: What is your *surname*? | Wie ist dein *Nachname*? | ¿Cuál es tu *apellido*? | *Soyadın* ne?
+en: also last name, family name
+de: also Familienname; pl Nachnamen; acc.sg Nachnamen
+tr: also soyisim
+
+[conversation]
+ex: The *conversation* is very interesting. | Das *Gespräch* ist sehr interessant. | La *conversación* es muy interesante. | *Konuşma* çok ilginç.
+en: also talk, chat
+de: also Unterhaltung; pl Gespräche
+es: also charla
+tr: also sohbet
+
+[chat.verb]
+ex: We often *chat* in the kitchen. | Wir *plaudern* oft in der Küche. | *Charlamos* a menudo en la cocina. | Sık sık mutfakta *sohbet ediyoruz*.
+en: also talk
+de: also sich unterhalten, quatschen, chatten
+es: also platicar, chatear
+tr: also çene çalmak; near konuşmak
+
+[tell]
+ex: She *tells* the children a story. | Sie *erzählt* den Kindern eine Geschichte. | Les *cuenta* una historia a los niños. | Çocuklara bir hikâye *anlatıyor*.
+en: near say
+de: near sagen, berichten
+es: near decir
+tr: near söylemek
+
+[greet]
+ex: He *greets* all the neighbours. | Er *grüßt* alle Nachbarn. | *Saluda* a todos los vecinos. | Bütün komşuları *selamlıyor*.
+en: also say hello
+de: also begrüßen
+tr: also selam vermek
+
+[introduce]
+ex: I'd like to *introduce* my wife to you. | Ich möchte Ihnen meine Frau *vorstellen*. | Le quiero *presentar* a mi mujer. | Sizi eşimle *tanıştırmak* istiyorum.
+tr: also tanıtmak
+
+[thank.verb]
+ex: I *thank* you for the help. | Ich *danke* dir für die Hilfe. | Te *agradezco* la ayuda. | Yardımın için *teşekkür ediyorum*.
+de: also sich bedanken
+es: also dar las gracias
+
+[kiss.verb]
+ex: The mother *kisses* her baby. | Die Mutter *küsst* ihr Baby. | La madre *besa* a su bebé. | Anne bebeğini *öpüyor*.
+de: also einen Kuss geben
+es: also dar un beso
+
+[hug.verb]
+ex: The child *hugs* the dog. | Das Kind *umarmt* den Hund. | El niño *abraza* al perro. | Çocuk köpeğe *sarılıyor*.
+en: also embrace, give a hug
+es: also dar un abrazo
+tr: also kucaklamak
+
+[foreigner]
+ex: Many *foreigners* live in this town. | In dieser Stadt wohnen viele *Ausländer*. | En esta ciudad viven muchos *extranjeros*. | Bu şehirde çok *yabancı* yaşıyor.
+de: also Ausländerin; pl Ausländer
+es: also extranjera
+
+[relative]
+ex: I have many *relatives* in Spain. | Ich habe viele *Verwandte* in Spanien. | Tengo muchos *parientes* en España. | İspanya'da çok *akrabam* var.
+de: also Verwandter; pl Verwandte
+es: also familiar
+
+[relationship]
+ex: He has a good *relationship* with his father. | Er hat eine gute *Beziehung* zu seinem Vater. | Tiene una buena *relación* con su padre. | Babasıyla iyi bir *ilişkisi* var.
+en: near relation
+de: also Verhältnis; pl Beziehungen
+
+[trust]
+ex: I *trust* my doctor. | Ich *vertraue* meinem Arzt. | *Confío* en mi médico. | Doktoruma *güveniyorum*.
+de: near glauben
+es: also fiarse
+tr: near inanmak
+
+[argue]
+ex: The children *argue* every day. | Die Kinder *streiten* jeden Tag. | Los niños *discuten* todos los días. | Çocuklar her gün *tartışıyor*.
+en: also quarrel, fight
+de: also sich streiten
+es: also pelearse, pelear
+tr: also kavga etmek
+
+[promise.verb]
+ex: He never *promises* anything. | Er *verspricht* nie etwas. | Nunca *promete* nada. | Hiç *söz vermiyor*.
+
+[miss.person]
+ex: I *miss* my family. | Ich *vermisse* meine Familie. | *Echo de menos* a mi familia. | Ailemi *özlüyorum*.
+de: near fehlen
+es: also extrañar
+
+[congratulations]
+ex: *Congratulations*, your baby is very beautiful. | *Herzlichen Glückwunsch*, dein Baby ist sehr schön. | *Felicidades*, tu bebé es muy bonito. | *Tebrikler*, bebeğin çok güzel.
+en: also congrats
+de: also Glückwunsch, ich gratuliere, gratuliere
+es: also enhorabuena, felicitaciones
+tr: also tebrik ederim, kutlarım
+
+[opinion]
+ex: What is your *opinion*? | Was ist deine *Meinung*? | ¿Cuál es tu *opinión*? | Senin *görüşün* ne?
+en: near view, idea
+de: near Ansicht; pl Meinungen
+tr: also fikir, düşünce
+
+[life]
+ex: *Life* is beautiful. | Das *Leben* ist schön. | La *vida* es bonita. | *Hayat* güzel.
+de: pl Leben
+tr: also yaşam
+
+[everyone]
+ex: *Everyone* likes this song. | *Alle* mögen dieses Lied. | A *todos* les gusta esta canción. | Bu şarkıyı *herkes* seviyor.
+en: also everybody; near all
+de: also jeder
+es: also todo el mundo
+tr: near hepsi
+
+[nobody]
+ex: *Nobody* is at home. | *Niemand* ist zu Hause. | No hay *nadie* en casa. | Evde *hiç kimse* yok.
+en: also no one
+de: also keiner
+tr: also kimse
+
+[somebody]
+ex: *Somebody* is at the door. | *Jemand* ist an der Tür. | Hay *alguien* en la puerta. | Kapıda *biri* var.
+en: also someone; near anybody
+de: also irgendjemand
+tr: also birisi
+
+[good-luck]
+ex: You have an exam today, *good luck*. | Du hast heute eine Prüfung, *viel Glück*. | Hoy tienes un examen, *buena suerte*. | Bugün sınavın var, *bol şans*.
+de: also viel Erfolg
+es: also suerte, mucha suerte
+tr: also iyi şanslar, başarılar
+
+[problem]
+ex: I have a small *problem*. | Ich habe ein kleines *Problem*. | Tengo un *problema* pequeño. | Küçük bir *sorunum* var.
+de: pl Probleme
+tr: also problem
+
+[help.noun]
+ex: Thank you for your *help*. | Danke für deine *Hilfe*. | Gracias por tu *ayuda*. | *Yardımın* için teşekkürler.
+en: pl -
+de: near Unterstützung; pl -
+
+[lie.untruth]
+ex: He often *lies*. | Er *lügt* oft. | *Miente* a menudo. | Sık sık *yalan söylüyor*.
+en: also tell a lie
+es: also decir mentiras
+
+[joke]
+ex: That is a good *joke*. | Das ist ein guter *Witz*. | Es un buen *chiste*. | Bu iyi bir *şaka*.
+de: near Scherz; pl Witze
+es: also broma
+tr: also fıkra, espri
+
+[mr]
+ex: *Mr* Deniz works in a bank. | *Herr* Deniz arbeitet in einer Bank. | El *señor* Deniz trabaja en un banco. | Deniz *Bey* bir bankada çalışıyor.
+en: near sir
+es: near don
+tr: also bay
+
+[mrs]
+ex: *Mrs* Deniz is our teacher. | *Frau* Deniz ist unsere Lehrerin. | La *señora* Deniz es nuestra profesora. | Deniz *Hanım* bizim öğretmenimiz.
+en: also Ms, Miss
+es: near doña
+tr: also bayan

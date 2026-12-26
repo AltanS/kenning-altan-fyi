@@ -1,0 +1,227 @@
+[cloud]
+ex: There are no *clouds* in the sky. | Am Himmel sind keine *Wolken*. | No hay *nubes* en el cielo. | Gökyüzünde *bulut* yok.
+de: pl Wolken
+
+[sky]
+ex: The *sky* is blue today. | Der *Himmel* ist heute blau. | Hoy el *cielo* está azul. | *Gökyüzü* bugün mavi.
+de: pl Himmel
+tr: also gök
+
+[river]
+ex: The *river* is very long. | Der *Fluss* ist sehr lang. | El *río* es muy largo. | *Nehir* çok uzun.
+de: pl Flüsse
+tr: also ırmak
+
+[forest]
+ex: The *forest* is very quiet. | Der *Wald* ist sehr ruhig. | El *bosque* es muy tranquilo. | *Orman* çok sessiz.
+en: also wood, woods
+de: pl Wälder
+
+[grass]
+ex: The *grass* is very green. | Das *Gras* ist sehr grün. | La *hierba* está muy verde. | *Çimen* çok yeşil.
+en: pl -
+de: also Rasen; pl Gräser
+es: also césped, pasto
+tr: also çim; near ot
+
+[cow]
+ex: The *cow* is white and brown. | Die *Kuh* ist weiß und braun. | La *vaca* es blanca y marrón. | *İnek* beyaz ve kahverengi.
+de: pl Kühe
+
+[star]
+ex: I see a *star* in the sky. | Ich sehe einen *Stern* am Himmel. | Veo una *estrella* en el cielo. | Gökyüzünde bir *yıldız* görüyorum.
+de: pl Sterne
+
+[moon]
+ex: Today the *moon* is very big. | Heute ist der *Mond* sehr groß. | Hoy la *luna* está muy grande. | *Ay* bugün çok büyük.
+de: pl Monde
+
+[fire]
+ex: The *fire* is very hot. | Das *Feuer* ist sehr heiß. | El *fuego* está muy caliente. | *Ateş* çok sıcak.
+de: pl Feuer
+tr: near yangın
+
+[air]
+ex: The *air* in the mountains is good. | Die *Luft* in den Bergen ist gut. | El *aire* de la montaña es bueno. | Dağ *havası* çok iyi.
+en: pl -
+de: pl -
+
+[island]
+ex: We live on a small *island*. | Wir wohnen auf einer kleinen *Insel*. | Vivimos en una *isla* pequeña. | Küçük bir *adada* yaşıyoruz.
+de: pl Inseln
+
+[nature]
+ex: The children love *nature*. | Die Kinder lieben die *Natur*. | A los niños les encanta la *naturaleza*. | Çocuklar *doğayı* çok seviyor.
+en: pl -
+de: pl -
+tr: also tabiat
+
+[stone]
+ex: This *stone* is very heavy. | Dieser *Stein* ist sehr schwer. | Esta *piedra* es muy pesada. | Bu *taş* çok ağır.
+en: near rock
+de: pl Steine
+es: near roca
+tr: near kaya
+
+[season]
+ex: A year has four *seasons*. | Ein Jahr hat vier *Jahreszeiten*. | Un año tiene cuatro *estaciones*. | Bir yılda dört *mevsim* var.
+de: pl Jahreszeiten
+es: near temporada
+
+[sunny]
+ex: It's *sunny* today. | Heute ist es *sonnig*. | Hoy está *soleado*. | Bugün hava *güneşli*.
+
+[cloudy]
+ex: The sky is *cloudy*. | Der Himmel ist *bewölkt*. | El cielo está *nublado*. | Gökyüzü *bulutlu*.
+de: also wolkig
+
+[windy]
+ex: The coast is very *windy*. | Die Küste ist sehr *windig*. | La costa es muy *ventosa*. | Kıyı çok *rüzgârlı*.
+tr: var rüzgarlı
+
+[it-is-snowing]
+ex: *It's snowing* in the mountains. | *Es schneit* in den Bergen. | *Está nevando* en la montaña. | Dağlarda *kar yağıyor*.
+en: also it is snowing
+es: also nieva
+
+[storm]
+ex: The *storm* is very strong. | Der *Sturm* ist sehr stark. | La *tormenta* es muy fuerte. | *Fırtına* çok güçlü.
+de: also Unwetter; near Gewitter; pl Stürme
+es: also tempestad
+
+[ice]
+ex: There is *ice* on the lake. | Auf dem See ist *Eis*. | Hay *hielo* en el lago. | Gölde *buz* var.
+en: pl -
+de: pl -
+
+[fog]
+ex: There's a lot of *fog* this morning. | Heute Morgen ist viel *Nebel*. | Esta mañana hay mucha *niebla*. | Bu sabah çok *sis* var.
+en: near mist; pl -
+de: pl -
+
+[degree]
+ex: It's only ten *degrees* today. | Heute sind es nur zehn *Grad*. | Hoy hace solo diez *grados*. | Bugün hava sadece on *derece*.
+de: pl Grade
+
+[temperature]
+ex: The *temperature* is very high today. | Die *Temperatur* ist heute sehr hoch. | Hoy la *temperatura* es muy alta. | *Sıcaklık* bugün çok yüksek.
+de: pl Temperaturen
+tr: also ısı
+
+[wet]
+ex: My shoes are *wet*. | Meine Schuhe sind *nass*. | Mis zapatos están *mojados*. | Ayakkabılarım *ıslak*.
+
+[dry]
+ex: The towel is *dry*. | Das Handtuch ist *trocken*. | La toalla está *seca*. | Havlu *kuru*.
+
+[earth.soil]
+ex: The *earth* here is very dry. | Die *Erde* ist hier sehr trocken. | Aquí la *tierra* está muy seca. | Buradaki *toprak* çok kuru.
+en: also soil, ground; pl -
+de: also Boden; pl -
+
+[farm]
+ex: There are many animals on the *farm*. | Auf dem *Bauernhof* gibt es viele Tiere. | En la *granja* hay muchos animales. | *Çiftlikte* çok hayvan var.
+de: also Hof; pl Bauernhöfe
+es: also finca
+
+[coast]
+ex: We live on the *coast*. | Wir wohnen an der *Küste*. | Vivimos en la *costa*. | *Kıyıda* oturuyoruz.
+de: pl Küsten
+tr: also sahil
+
+[sand]
+ex: The *sand* is very hot. | Der *Sand* ist sehr heiß. | La *arena* está muy caliente. | *Kum* çok sıcak.
+en: pl -
+de: pl -
+
+[leaf]
+ex: The *leaves* are yellow in autumn. | Im Herbst sind die *Blätter* gelb. | En otoño las *hojas* son amarillas. | Sonbaharda *yapraklar* sarı.
+de: pl Blätter
+
+[plant]
+ex: This *plant* needs a lot of water. | Diese *Pflanze* braucht viel Wasser. | Esta *planta* necesita mucha agua. | Bu *bitkinin* çok suya ihtiyacı var.
+de: pl Pflanzen
+
+[rose]
+ex: He brings her a red *rose*. | Er bringt ihr eine rote *Rose*. | Le trae una *rosa* roja. | Ona kırmızı bir *gül* getiriyor.
+de: pl Rosen
+
+[mouse]
+ex: There's a *mouse* in the kitchen. | In der Küche ist eine *Maus*. | Hay un *ratón* en la cocina. | Mutfakta bir *fare* var.
+de: pl Mäuse
+
+[rabbit]
+ex: The *rabbit* is eating a carrot. | Das *Kaninchen* frisst eine Karotte. | El *conejo* come una zanahoria. | *Tavşan* bir havuç yiyor.
+de: also Hase; pl Kaninchen
+es: near liebre
+
+[sheep]
+ex: The farmer has thirty *sheep*. | Der Bauer hat dreißig *Schafe*. | El granjero tiene treinta *ovejas*. | Çiftçinin otuz *koyunu* var.
+de: pl Schafe
+
+[pig]
+ex: The *pig* is pink. | Das *Schwein* ist rosa. | El *cerdo* es rosa. | *Domuz* pembe.
+de: pl Schweine
+es: also puerco, chancho
+
+[duck]
+ex: There are three *ducks* on the lake. | Auf dem See sind drei *Enten*. | Hay tres *patos* en el lago. | Gölde üç *ördek* var.
+de: pl Enten
+
+[lion]
+ex: The *lion* is sleeping under a tree. | Der *Löwe* schläft unter einem Baum. | El *león* duerme debajo de un árbol. | *Aslan* bir ağacın altında uyuyor.
+de: pl Löwen; acc.sg Löwen
+
+[elephant]
+ex: The *elephant* is drinking water. | Der *Elefant* trinkt Wasser. | El *elefante* bebe agua. | *Fil* su içiyor.
+de: pl Elefanten; acc.sg Elefanten
+
+[monkey]
+ex: The *monkeys* are eating bananas. | Die *Affen* fressen Bananen. | Los *monos* comen plátanos. | *Maymunlar* muz yiyor.
+de: pl Affen; acc.sg Affen
+
+[bear]
+ex: The *bear* sleeps all winter. | Der *Bär* schläft den ganzen Winter. | El *oso* duerme todo el invierno. | *Ayı* bütün kış uyuyor.
+de: pl Bären; acc.sg Bären
+
+[snake]
+ex: There is a *snake* in the grass. | Im Gras ist eine *Schlange*. | Hay una *serpiente* en la hierba. | Çimende bir *yılan* var.
+de: pl Schlangen
+es: also culebra
+
+[insect]
+ex: This *insect* has six legs. | Dieses *Insekt* hat sechs Beine. | Este *insecto* tiene seis patas. | Bu *böceğin* altı bacağı var.
+en: also bug
+de: pl Insekten
+es: also bicho
+
+[bee]
+ex: The *bee* is on the flower. | Die *Biene* ist auf der Blume. | La *abeja* está en la flor. | *Arı* çiçeğin üstünde.
+de: pl Bienen
+tr: also bal arısı
+
+[fly.insect]
+ex: There is a *fly* in my soup. | In meiner Suppe ist eine *Fliege*. | Hay una *mosca* en mi sopa. | Çorbamda bir *sinek* var.
+de: pl Fliegen
+tr: also karasinek
+
+[water.verb]
+ex: I have to *water* the flowers. | Ich muss die Blumen *gießen*. | Tengo que *regar* las flores. | Çiçekleri *sulamak* zorundayım.
+
+[shine]
+ex: The sun is *shining* today. | Heute *scheint* die Sonne. | Hoy *brilla* el sol. | Bugün güneş *parlıyor*.
+de: also leuchten
+
+[environment]
+ex: We want to protect the *environment*. | Wir wollen die *Umwelt* schützen. | Queremos proteger el *medio ambiente*. | *Çevreyi* korumak istiyoruz.
+en: pl -
+de: pl -
+es: var medioambiente; pl -
+
+[pet]
+ex: Do you have a *pet*? | Hast du ein *Haustier*? | ¿Tienes una *mascota*? | *Evcil hayvanın* var mı?
+de: pl Haustiere
+tr: also ev hayvanı
+
+[cool]
+ex: The evenings are *cool* here. | Die Abende sind hier *kühl*. | Aquí las noches son *frescas*. | Burada akşamlar *serin*.

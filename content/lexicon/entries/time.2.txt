@@ -1,0 +1,261 @@
+[january]
+ex: *January* is very cold here. | Der *Januar* ist hier sehr kalt. | *Enero* es muy frío aquí. | Burada *ocak* ayı çok soğuk.
+en: pl -
+de: also Jänner; pl -
+es: pl -
+tr: pl -
+
+[february]
+ex: *February* is a short month. | Der *Februar* ist ein kurzer Monat. | *Febrero* es un mes corto. | *Şubat* kısa bir ay.
+en: pl -
+de: pl -
+es: pl -
+tr: pl -
+
+[march]
+ex: My birthday is in *March*. | Mein Geburtstag ist im *März*. | Mi cumpleaños es en *marzo*. | Doğum günüm *martta*.
+en: pl -
+de: pl -
+es: pl -
+tr: pl -
+
+[april]
+ex: The evenings are still cool in *April*. | Im *April* sind die Abende noch kühl. | En *abril* las noches todavía son frescas. | *Nisanda* akşamlar hâlâ serin.
+en: pl -
+de: pl -
+es: pl -
+tr: pl -
+
+[may]
+ex: The garden is very beautiful in *May*. | Im *Mai* ist der Garten sehr schön. | En *mayo* el jardín está muy bonito. | Bahçe *mayısta* çok güzel.
+en: pl -
+de: pl -
+es: pl -
+tr: pl -
+
+[june]
+ex: School finishes in *June*. | Die Schule endet im *Juni*. | La escuela termina en *junio*. | Okul *haziranda* bitiyor.
+en: pl -
+de: pl -
+es: pl -
+tr: pl -
+
+[july]
+ex: We are going to Spain in *July*. | Im *Juli* fahren wir nach Spanien. | En *julio* vamos a España. | *Temmuzda* İspanya'ya gidiyoruz.
+en: pl -
+de: pl -
+es: pl -
+tr: pl -
+
+[august]
+ex: It's very hot in *August*. | Im *August* ist es sehr heiß. | En *agosto* hace mucho calor. | *Ağustosta* hava çok sıcak.
+en: pl -
+de: pl -
+es: pl -
+tr: pl -
+
+[september]
+ex: The course starts in *September*. | Der Kurs beginnt im *September*. | El curso empieza en *septiembre*. | Kurs *eylülde* başlıyor.
+en: pl -
+de: pl -
+es: var setiembre; pl -
+tr: pl -
+
+[october]
+ex: My sister's wedding is in *October*. | Die Hochzeit meiner Schwester ist im *Oktober*. | La boda de mi hermana es en *octubre*. | Kız kardeşimin düğünü *ekimde*.
+en: pl -
+de: pl -
+es: pl -
+tr: pl -
+
+[november]
+ex: *November* is grey and cold. | Der *November* ist grau und kalt. | *Noviembre* es gris y frío. | *Kasım* gri ve soğuk.
+en: pl -
+de: pl -
+es: pl -
+tr: pl -
+
+[december]
+ex: There is a lot of snow in *December*. | Im *Dezember* gibt es viel Schnee. | En *diciembre* hay mucha nieve. | *Aralıkta* çok kar var.
+en: pl -
+de: pl -
+es: pl -
+tr: pl -
+
+[second.time]
+ex: Please wait ten *seconds*. | Warte bitte zehn *Sekunden*. | Espera diez *segundos*, por favor. | Lütfen on *saniye* bekle.
+de: pl Sekunden
+
+[noon]
+ex: The shop closes at *noon*. | Das Geschäft schließt am *Mittag*. | La tienda cierra al *mediodía*. | Dükkân *öğlen* kapanıyor.
+en: also midday; pl -
+de: pl Mittage
+tr: var öğlen
+
+[quarter]
+ex: It's a *quarter* past three. | Es ist *Viertel* nach drei. | Son las tres y *cuarto*. | Saat üçü *çeyrek* geçiyor.
+de: also Viertelstunde; pl Viertel
+
+[half-past]
+# German counts to the next hour: half past seven is halb acht.
+ex: It's *half past* seven. | Es ist *halb* acht. | Son las siete *y media*. | Saat yedi *buçuk*.
+en: near half
+de: near Hälfte
+es: near medio
+tr: near yarım
+
+[last.previous]
+ex: *Last* week I was in Berlin. | *Letzte* Woche war ich in Berlin. | La semana *pasada* estuve en Berlín. | *Geçen* hafta Berlin'deydim.
+de: also letzte, letztes, letzten, vorige, vergangen
+es: also último
+tr: near son
+
+[next]
+ex: I'm on holiday *next* week. | *Nächste* Woche habe ich Urlaub. | La *próxima* semana estoy de vacaciones. | *Gelecek* hafta tatildeyim.
+de: also nächste, nächstes, nächsten, kommende
+es: also siguiente, que viene
+tr: also önümüzdeki
+
+[day-after-tomorrow]
+ex: The exam is *the day after tomorrow*. | Die Prüfung ist *übermorgen*. | El examen es *pasado mañana*. | Sınav *öbür gün*.
+en: also day after tomorrow, in two days
+
+[day-before-yesterday]
+ex: She was here *the day before yesterday*. | Sie war *vorgestern* hier. | Estuvo aquí *anteayer*. | *Evvelsi gün* buradaydı.
+en: also day before yesterday, two days ago
+es: also antes de ayer, antier
+tr: also önceki gün; var evvelki gün
+
+[tonight]
+ex: What are you doing *tonight*? | Was machst du *heute Abend*? | ¿Qué haces *esta noche*? | *Bu akşam* ne yapıyorsun?
+en: also this evening
+de: near heute Nacht
+tr: also bu gece
+
+[already]
+ex: The shop is *already* closed. | Das Geschäft ist *schon* geschlossen. | La tienda *ya* está cerrada. | Dükkân *çoktan* kapandı.
+de: also bereits
+tr: also şimdiden, zaten
+
+[once]
+ex: I swim *once* a week. | Ich schwimme *einmal* in der Woche. | Nado *una vez* a la semana. | Haftada *bir kez* yüzüyorum.
+en: also one time
+de: also ein Mal
+tr: also bir kere, bir defa
+
+[twice]
+ex: The bus comes *twice* a day. | Der Bus kommt *zweimal* am Tag. | El autobús pasa *dos veces* al día. | Otobüs günde *iki kez* geliyor.
+en: also two times
+de: also zwei Mal
+tr: also iki kere, iki defa
+
+[usually]
+ex: I *usually* get up at seven. | *Normalerweise* stehe ich um sieben auf. | Me levanto *normalmente* a las siete. | *Genellikle* saat yedide kalkıyorum.
+en: also normally
+de: also meistens, gewöhnlich
+es: also generalmente, por lo general
+tr: also genelde, normalde, çoğunlukla
+
+[rarely]
+ex: He *rarely* calls me. | Er ruft mich *selten* an. | *Rara vez* me llama. | Beni *nadiren* arıyor.
+en: also seldom
+es: also pocas veces, raramente
+tr: also seyrek
+
+[suddenly]
+ex: *Suddenly* the door opens. | *Plötzlich* geht die Tür auf. | *De repente* se abre la puerta. | *Aniden* kapı açılıyor.
+en: also all of a sudden
+de: also auf einmal
+es: also de pronto
+tr: also birden, birdenbire
+
+[immediately]
+ex: Come here *immediately*. | Komm *sofort* her. | Ven aquí *enseguida*. | *Hemen* buraya gel.
+en: also right away, at once
+de: near gleich
+es: also inmediatamente, ahora mismo
+tr: also derhal
+
+[finally]
+ex: The bus is *finally* coming. | *Endlich* kommt der Bus. | *Por fin* viene el autobús. | Otobüs *sonunda* geliyor.
+en: also at last
+de: near schließlich
+es: also finalmente, al fin
+tr: also nihayet
+
+[first.adv]
+ex: *First* I drink a coffee. | *Zuerst* trinke ich einen Kaffee. | *Primero* tomo un café. | *İlk önce* bir kahve içiyorum.
+en: also first of all
+de: also erst, zunächst, als Erstes
+es: also primeramente
+tr: also önce, ilk olarak
+
+[later]
+ex: The others are coming *later*. | Die anderen kommen *später*. | Los otros vienen *más tarde*. | Diğerleri *daha sonra* geliyor.
+de: near danach, nachher
+es: also luego, después
+tr: also sonra
+
+[until]
+ex: I work *until* five. | Ich arbeite *bis* fünf. | Trabajo *hasta* las cinco. | Saat beşe *kadar* çalışıyorum.
+en: also till
+
+[last.verb]
+ex: The film *lasts* two hours. | Der Film *dauert* zwei Stunden. | La película *dura* dos horas. | Film iki saat *sürüyor*.
+en: also take
+
+[calendar]
+ex: The *calendar* is on the wall. | Der *Kalender* hängt an der Wand. | El *calendario* está en la pared. | *Takvim* duvarda.
+de: pl Kalender
+
+[public-holiday]
+ex: Tomorrow is a *public holiday*. | Morgen ist ein *Feiertag*. | Mañana es *día festivo*. | Yarın *resmî tatil*.
+en: also bank holiday, holiday
+de: pl Feiertage
+es: also festivo, feriado; near fiesta
+tr: also bayram; near tatil; var resmi tatil
+
+[christmas]
+ex: The children love *Christmas*. | Die Kinder lieben *Weihnachten*. | A los niños les encanta la *Navidad*. | Çocuklar *Noel*'i çok seviyor.
+en: also Xmas; pl -
+de: near Heiligabend; pl -
+es: also Navidades; near Nochebuena
+tr: near yılbaşı; pl -; acc.sg Noel'i; dat.sg Noel'e; loc.sg Noel'de; abl.sg Noel'den; gen.sg Noel'in; poss.1sg Noel'im; poss.2sg Noel'in; poss.3sg Noel'i
+
+[new-year]
+ex: We celebrate *New Year* with friends. | Wir feiern *Neujahr* mit Freunden. | Celebramos el *Año Nuevo* con amigos. | *Yılbaşını* arkadaşlarla kutluyoruz.
+en: also New Year's Day; near New Year's Eve; pl -
+de: near Silvester; pl -
+es: near Nochevieja; pl -
+tr: also yeni yıl
+
+[happy-birthday]
+ex: *Happy birthday*, Ana. | *Alles Gute zum Geburtstag*, Ana. | *Feliz cumpleaños*, Ana. | *Doğum günün kutlu olsun*, Ana.
+de: also herzlichen Glückwunsch zum Geburtstag
+es: also feliz cumple
+tr: also iyi ki doğdun, doğum gününüz kutlu olsun
+
+[be-late]
+ex: Ana *is late* again. | Ana *verspätet sich* wieder. | Ana *llega tarde* otra vez. | Ana yine *geç kalıyor*.
+de: also zu spät kommen, zu spät sein
+es: also retrasarse
+tr: also gecikmek
+
+[hurry]
+ex: She always *hurries*. | Sie *beeilt sich* immer. | Siempre *se da prisa*. | Her zaman *acele ediyor*.
+en: also hurry up
+es: also apurarse, apresurarse
+tr: also çabuk olmak
+
+[go-to-bed]
+ex: The children are *going to bed*. | Die Kinder *gehen ins Bett*. | Los niños *se acuestan*. | Çocuklar *yatıyor*.
+de: also schlafen gehen
+es: also irse a la cama, ir a la cama
+tr: also yatağa gitmek
+
+[future]
+ex: Nobody knows the *future*. | Niemand kennt die *Zukunft*. | Nadie conoce el *futuro*. | *Geleceği* kimse bilmiyor.
+en: pl -
+de: pl -
+es: pl -
+tr: pl -

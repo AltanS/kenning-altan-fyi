@@ -1,5 +1,61 @@
 [
   {
+    "id": "very", "topic": "qualities", "band": 1, "pos": "adv",
+    "hint": {"en":"before an adjective","de":"vor einem Adjektiv","es":"delante de un adjetivo","tr":"sıfattan önce"},
+    "words": {
+      "en": {"lemma":"very","forms":{}},
+      "de": {"lemma":"sehr","forms":{},"near":["viel"]},
+      "tr": {"lemma":"çok","forms":{}},
+      "es": {"lemma":"muy","forms":{},"near":["mucho"]}
+    },
+    "example": {"en":"Your sister is very kind.","de":"Deine Schwester ist sehr nett.","es":"Tu hermana es muy amable.","tr":"Kız kardeşin çok nazik."},
+    "exampleForm": {"en":"very","de":"sehr","es":"muy","tr":"çok"}
+  },
+  {
+    "id": "nothing", "topic": "qualities", "band": 1, "pos": "function",
+    "words": {
+      "en": {"lemma":"nothing","forms":{},"near":["anything"]},
+      "de": {"lemma":"nichts","forms":{},"near":["nicht"]},
+      "tr": {"lemma":"hiçbir şey","forms":{},"near":["hiç"]},
+      "es": {"lemma":"nada","forms":{}}
+    },
+    "example": {"en":"There is nothing in the bag.","de":"In der Tasche ist nichts.","es":"No hay nada en el bolso.","tr":"Çantada hiçbir şey yok."},
+    "exampleForm": {"en":"nothing","de":"nichts","es":"nada","tr":"hiçbir şey"}
+  },
+  {
+    "id": "something", "topic": "qualities", "band": 1, "pos": "function",
+    "words": {
+      "en": {"lemma":"something","forms":{},"near":["anything"]},
+      "de": {"lemma":"etwas","forms":{},"also":["irgendetwas"]},
+      "tr": {"lemma":"bir şey","forms":{}},
+      "es": {"lemma":"algo","forms":{}}
+    },
+    "example": {"en":"I want to ask you something.","de":"Ich will dich etwas fragen.","es":"Quiero preguntarte algo.","tr":"Sana bir şey sormak istiyorum."},
+    "exampleForm": {"en":"something","de":"etwas","es":"algo","tr":"bir şey"}
+  },
+  {
+    "id": "maybe", "topic": "qualities", "band": 1, "pos": "adv",
+    "words": {
+      "en": {"lemma":"maybe","forms":{},"also":["perhaps"]},
+      "de": {"lemma":"vielleicht","forms":{}},
+      "tr": {"lemma":"belki","forms":{}},
+      "es": {"lemma":"quizás","forms":{},"also":["quizá","tal vez","a lo mejor"]}
+    },
+    "example": {"en":"Maybe the shop is open.","de":"Vielleicht ist das Geschäft offen.","es":"Quizás la tienda está abierta.","tr":"Belki dükkân açıktır."},
+    "exampleForm": {"en":"Maybe","de":"Vielleicht","es":"Quizás","tr":"Belki"}
+  },
+  {
+    "id": "there-is", "topic": "qualities", "band": 1, "pos": "phrase",
+    "words": {
+      "en": {"lemma":"there is","forms":{"pl":"there |are|"},"also":["there are"]},
+      "de": {"lemma":"es gibt","forms":{},"near":["da ist"],"variants":["gibt es"]},
+      "tr": {"lemma":"var","forms":{}},
+      "es": {"lemma":"hay","forms":{}}
+    },
+    "example": {"en":"There is a hotel in this street.","de":"Es gibt ein Hotel in dieser Straße.","es":"Hay un hotel en esta calle.","tr":"Bu sokakta bir otel var."},
+    "exampleForm": {"en":"There is","de":"Es gibt","es":"Hay","tr":"var"}
+  },
+  {
     "id": "big", "topic": "qualities", "band": 1, "pos": "adj",
     "hint": {"en":"a house or a city","de":"ein Haus oder eine Stadt","es":"una casa o una ciudad","tr":"ev ya da şehir"},
     "words": {
@@ -57,17 +113,6 @@
     "exampleForm": {"en":"beautiful","de":"schön","es":"bonita","tr":"güzel"}
   },
   {
-    "id": "ugly", "topic": "qualities", "band": 1, "pos": "adj",
-    "words": {
-      "en": {"lemma":"ugly","forms":{}},
-      "de": {"lemma":"hässlich","forms":{}},
-      "tr": {"lemma":"çirkin","forms":{}},
-      "es": {"lemma":"feo","forms":{"f":"fe|a|","pl":"fe|os|","f.pl":"fe|as|"}}
-    },
-    "example": {"en":"This picture is ugly.","de":"Dieses Bild ist hässlich.","es":"Este cuadro es feo.","tr":"Bu resim çirkin."},
-    "exampleForm": {"en":"ugly","de":"hässlich","es":"feo","tr":"çirkin"}
-  },
-  {
     "id": "long", "topic": "qualities", "band": 1, "pos": "adj",
     "words": {
       "en": {"lemma":"long","forms":{}},
@@ -107,7 +152,7 @@
     "words": {
       "en": {"lemma":"fast","forms":{},"also":["quick"]},
       "de": {"lemma":"schnell","forms":{}},
-      "tr": {"lemma":"hızlı","forms":{},"also":["çabuk"]},
+      "tr": {"lemma":"hızlı","forms":{},"near":["çabuk"]},
       "es": {"lemma":"rápido","forms":{"f":"rápid|a|","pl":"rápid|os|","f.pl":"rápid|as|"},"also":["veloz"]}
     },
     "example": {"en":"His new car is very fast.","de":"Sein neues Auto ist sehr schnell.","es":"Su coche nuevo es muy rápido.","tr":"Yeni arabası çok hızlı."},
@@ -130,7 +175,7 @@
       "en": {"lemma":"happy","forms":{}},
       "de": {"lemma":"glücklich","forms":{},"also":["froh"],"near":["fröhlich"]},
       "tr": {"lemma":"mutlu","forms":{}},
-      "es": {"lemma":"feliz","forms":{"f":"feliz","pl":"feli|ces|","f.pl":"feli|ces|"},"also":["contento"]}
+      "es": {"lemma":"feliz","forms":{"f":"feliz","pl":"feli|ces|","f.pl":"feli|ces|"},"also":["contento"],"near":["alegre"]}
     },
     "example": {"en":"My mother is very happy today.","de":"Meine Mutter ist heute sehr glücklich.","es":"Mi madre está muy feliz hoy.","tr":"Annem bugün çok mutlu."},
     "exampleForm": {"en":"happy","de":"glücklich","es":"feliz","tr":"mutlu"}
@@ -376,28 +421,16 @@
     "exampleForm": {"en":"heavy","de":"schwer","es":"pesada","tr":"ağır"}
   },
   {
-    "id": "light.weight", "topic": "qualities", "band": 1, "pos": "adj",
-    "hint": {"en":"few kilos","de":"wenige Kilo","es":"de pocos kilos","tr":"az kilolu"},
-    "words": {
-      "en": {"lemma":"light","forms":{}},
-      "de": {"lemma":"leicht","forms":{}},
-      "tr": {"lemma":"hafif","forms":{}},
-      "es": {"lemma":"ligero","forms":{"f":"liger|a|","pl":"liger|os|","f.pl":"liger|as|"},"also":["liviano"]}
-    },
-    "example": {"en":"My new computer is very light.","de":"Mein neuer Computer ist sehr leicht.","es":"Mi ordenador nuevo es muy ligero.","tr":"Yeni bilgisayarım çok hafif."},
-    "exampleForm": {"en":"light","de":"leicht","es":"ligero","tr":"hafif"}
-  },
-  {
     "id": "quiet", "topic": "qualities", "band": 1, "pos": "adj",
     "hint": {"en":"without noise","de":"ohne Lärm","es":"sin ruido","tr":"gürültü yok"},
     "words": {
       "en": {"lemma":"quiet","forms":{}},
       "de": {"lemma":"ruhig","forms":{},"also":["leise","still"]},
       "tr": {"lemma":"sessiz","forms":{},"also":["sakin"]},
-      "es": {"lemma":"tranquilo","forms":{"f":"tranquil|a|","pl":"tranquil|os|","f.pl":"tranquil|as|"},"also":["silencioso"]}
+      "es": {"lemma":"silencioso","forms":{"f":"silencios|a|","pl":"silencios|os|","f.pl":"silencios|as|"},"also":["tranquilo","callado"]}
     },
-    "example": {"en":"At night the street is quiet.","de":"In der Nacht ist die Straße ruhig.","es":"Por la noche la calle está tranquila.","tr":"Sokak gece sessiz."},
-    "exampleForm": {"en":"quiet","de":"ruhig","es":"tranquila","tr":"sessiz"}
+    "example": {"en":"At night the street is quiet.","de":"In der Nacht ist die Straße ruhig.","es":"Por la noche la calle está silenciosa.","tr":"Sokak gece sessiz."},
+    "exampleForm": {"en":"quiet","de":"ruhig","es":"silenciosa","tr":"sessiz"}
   },
   {
     "id": "really", "topic": "qualities", "band": 1, "pos": "adv",
@@ -407,8 +440,8 @@
       "tr": {"lemma":"gerçekten","forms":{},"also":["cidden","sahiden"]},
       "es": {"lemma":"de verdad","forms":{},"also":["realmente","en serio"]}
     },
-    "example": {"en":"Is that really your dog?","de":"Ist das wirklich dein Hund?","es":"¿Es de verdad tu perro?","tr":"Bu gerçekten senin köpeğin mi?"},
-    "exampleForm": {"en":"really","de":"wirklich","es":"de verdad","tr":"gerçekten"}
+    "example": {"en":"Is that really your dog?","de":"Ist das wirklich dein Hund?","es":"¿De verdad es tu perro?","tr":"Bu gerçekten senin köpeğin mi?"},
+    "exampleForm": {"en":"really","de":"wirklich","es":"De verdad","tr":"gerçekten"}
   },
   {
     "id": "only", "topic": "qualities", "band": 1, "pos": "adv",
@@ -454,7 +487,549 @@
       "tr": {"lemma":"ağlamak","forms":{"yor.1sg":"ağl|ıyorum|","yor.2sg":"ağl|ıyorsun|","yor.3sg":"ağl|ıyor|","yor.1pl":"ağl|ıyoruz|","yor.2pl":"ağl|ıyorsunuz|","yor.3pl":"ağl|ıyorlar|","neg.yor.3sg":"ağla|mıyor|","past.1sg":"ağla|dım|","past.2sg":"ağla|dın|","past.3sg":"ağla|dı|","past.1pl":"ağla|dık|","past.2pl":"ağla|dınız|","past.3pl":"ağla|dılar|","inf":"ağla|mak|"}},
       "es": {"lemma":"llorar","forms":{"pres.yo":"llor|o|","pres.tu":"llor|as|","pres.el":"llor|a|","pres.nosotros":"llor|amos|","pres.vosotros":"llor|áis|","pres.ellos":"llor|an|","indef.yo":"llor|é|","indef.tu":"llor|aste|","indef.el":"llor|ó|","indef.nosotros":"llor|amos|","indef.vosotros":"llor|asteis|","indef.ellos":"llor|aron|","part":"llor|ado|","ger":"llor|ando|"}}
     },
-    "example": {"en":"The baby cries at night.","de":"Das Baby weint in der Nacht.","es":"El bebé llora por la noche.","tr":"Bebek gece ağlıyor."},
-    "exampleForm": {"en":"cries","de":"weint","es":"llora","tr":"ağlıyor"}
+    "example": {"en":"Why are you crying?","de":"Warum weinst du?","es":"¿Por qué lloras?","tr":"Neden ağlıyorsun?"},
+    "exampleForm": {"en":"crying","de":"weinst","es":"lloras","tr":"ağlıyorsun"}
+  },
+  {
+    "id": "other", "topic": "qualities", "band": 1, "pos": "adj",
+    "words": {
+      "en": {"lemma":"other","forms":{},"near":["another","different"]},
+      "de": {"lemma":"anderer","forms":{},"also":["andere","anderes","anderen"],"near":["verschieden"]},
+      "tr": {"lemma":"diğer","forms":{},"also":["öbür","öteki","başka"]},
+      "es": {"lemma":"otro","forms":{"f":"otr|a|","pl":"otr|os|","f.pl":"otr|as|"}}
+    },
+    "example": {"en":"I'd like the other bag.","de":"Ich möchte die andere Tasche.","es":"Quiero el otro bolso.","tr":"Diğer çantayı istiyorum."},
+    "exampleForm": {"en":"other","de":"andere","es":"otro","tr":"Diğer"}
+  },
+  {
+    "id": "ugly", "topic": "qualities", "band": 2, "pos": "adj",
+    "words": {
+      "en": {"lemma":"ugly","forms":{}},
+      "de": {"lemma":"hässlich","forms":{}},
+      "tr": {"lemma":"çirkin","forms":{}},
+      "es": {"lemma":"feo","forms":{"f":"fe|a|","pl":"fe|os|","f.pl":"fe|as|"}}
+    },
+    "example": {"en":"This picture is ugly.","de":"Dieses Bild ist hässlich.","es":"Este cuadro es feo.","tr":"Bu resim çirkin."},
+    "exampleForm": {"en":"ugly","de":"hässlich","es":"feo","tr":"çirkin"}
+  },
+  {
+    "id": "light.weight", "topic": "qualities", "band": 2, "pos": "adj",
+    "hint": {"en":"few kilos","de":"wenige Kilo","es":"de pocos kilos","tr":"az kilolu"},
+    "words": {
+      "en": {"lemma":"light","forms":{}},
+      "de": {"lemma":"leicht","forms":{}},
+      "tr": {"lemma":"hafif","forms":{}},
+      "es": {"lemma":"ligero","forms":{"f":"liger|a|","pl":"liger|os|","f.pl":"liger|as|"},"also":["liviano"]}
+    },
+    "example": {"en":"My new computer is very light.","de":"Mein neuer Computer ist sehr leicht.","es":"Mi ordenador nuevo es muy ligero.","tr":"Yeni bilgisayarım çok hafif."},
+    "exampleForm": {"en":"light","de":"leicht","es":"ligero","tr":"hafif"}
+  },
+  {
+    "id": "tall", "topic": "qualities", "band": 2, "pos": "adj",
+    "hint": {"en":"a person","de":"eine Person","es":"una persona","tr":"kişi"},
+    "words": {
+      "en": {"lemma":"tall","forms":{},"near":["big"]},
+      "de": {"lemma":"groß","forms":{}},
+      "tr": {"lemma":"uzun boylu","forms":{},"also":["uzun"]},
+      "es": {"lemma":"alto","forms":{"f":"alt|a|","pl":"alt|os|","f.pl":"alt|as|"}}
+    },
+    "example": {"en":"My brother is very tall.","de":"Mein Bruder ist sehr groß.","es":"Mi hermano es muy alto.","tr":"Erkek kardeşim çok uzun boylu."},
+    "exampleForm": {"en":"tall","de":"groß","es":"alto","tr":"uzun boylu"}
+  },
+  {
+    "id": "please.like", "topic": "qualities", "band": 2, "pos": "verb",
+    "hint": {"en":"you find it beautiful","de":"du findest es schön","es":"te parece bonito","tr":"güzel bulmak"},
+    "words": {
+      "en": {"lemma":"like","forms":{"pres.she":"like|s|","ing":"lik|ing|","past":"like|d|","part":"like|d|"}},
+      "de": {"lemma":"gefallen","forms":{"pres.ich":"gefall|e|","pres.du":"gef|ä|ll|st|","pres.er":"gef|ä|ll|t|","pres.wir":"gefall|en|","pres.ihr":"gefall|t|","pres.sie":"gefall|en|","part":"gefall|en|"},"near":["mögen"],"aux":"haben"},
+      "tr": {"lemma":"beğenmek","forms":{"yor.1sg":"beğen|iyorum|","yor.2sg":"beğen|iyorsun|","yor.3sg":"beğen|iyor|","yor.1pl":"beğen|iyoruz|","yor.2pl":"beğen|iyorsunuz|","yor.3pl":"beğen|iyorlar|","neg.yor.3sg":"beğen|miyor|","past.1sg":"beğen|dim|","past.2sg":"beğen|din|","past.3sg":"beğen|di|","past.1pl":"beğen|dik|","past.2pl":"beğen|diniz|","past.3pl":"beğen|diler|","inf":"beğen|mek|"},"also":["hoşuna gitmek"],"near":["sevmek"]},
+      "es": {"lemma":"gustar","forms":{"pres.yo":"gust|o|","pres.tu":"gust|as|","pres.el":"gust|a|","pres.nosotros":"gust|amos|","pres.vosotros":"gust|áis|","pres.ellos":"gust|an|","indef.yo":"gust|é|","indef.tu":"gust|aste|","indef.el":"gust|ó|","indef.nosotros":"gust|amos|","indef.vosotros":"gust|asteis|","indef.ellos":"gust|aron|","part":"gust|ado|","ger":"gust|ando|"}}
+    },
+    "example": {"en":"I like your new flat.","de":"Deine neue Wohnung gefällt mir.","es":"Me gusta tu nuevo piso.","tr":"Yeni daireni beğeniyorum."},
+    "exampleForm": {"en":"like","de":"gefällt","es":"gusta","tr":"beğeniyorum"}
+  },
+  {
+    "id": "low", "topic": "qualities", "band": 2, "pos": "adj",
+    "hint": {"en":"a table or a wall","de":"ein Tisch oder eine Mauer","es":"una mesa o un muro","tr":"masa ya da duvar"},
+    "words": {
+      "en": {"lemma":"low","forms":{}},
+      "de": {"lemma":"niedrig","forms":{},"also":["tief"]},
+      "tr": {"lemma":"alçak","forms":{},"near":["düşük"]},
+      "es": {"lemma":"bajo","forms":{"f":"baj|a|","pl":"baj|os|","f.pl":"baj|as|"}}
+    },
+    "example": {"en":"The table is too low.","de":"Der Tisch ist zu niedrig.","es":"La mesa es demasiado baja.","tr":"Masa çok alçak."},
+    "exampleForm": {"en":"low","de":"niedrig","es":"baja","tr":"alçak"}
+  },
+  {
+    "id": "wide", "topic": "qualities", "band": 2, "pos": "adj",
+    "words": {
+      "en": {"lemma":"wide","forms":{},"also":["broad"]},
+      "de": {"lemma":"breit","forms":{}},
+      "tr": {"lemma":"geniş","forms":{}},
+      "es": {"lemma":"ancho","forms":{"f":"anch|a|","pl":"anch|os|","f.pl":"anch|as|"}}
+    },
+    "example": {"en":"The river is very wide.","de":"Der Fluss ist sehr breit.","es":"El río es muy ancho.","tr":"Nehir çok geniş."},
+    "exampleForm": {"en":"wide","de":"breit","es":"ancho","tr":"geniş"}
+  },
+  {
+    "id": "narrow", "topic": "qualities", "band": 2, "pos": "adj",
+    "words": {
+      "en": {"lemma":"narrow","forms":{}},
+      "de": {"lemma":"schmal","forms":{},"also":["eng"]},
+      "tr": {"lemma":"dar","forms":{}},
+      "es": {"lemma":"estrecho","forms":{"f":"estrech|a|","pl":"estrech|os|","f.pl":"estrech|as|"},"also":["angosto"]}
+    },
+    "example": {"en":"The stairs are too narrow.","de":"Die Treppe ist zu schmal.","es":"La escalera es demasiado estrecha.","tr":"Merdiven çok dar."},
+    "exampleForm": {"en":"narrow","de":"schmal","es":"estrecha","tr":"dar"}
+  },
+  {
+    "id": "deep", "topic": "qualities", "band": 2, "pos": "adj",
+    "words": {
+      "en": {"lemma":"deep","forms":{}},
+      "de": {"lemma":"tief","forms":{}},
+      "tr": {"lemma":"derin","forms":{}},
+      "es": {"lemma":"profundo","forms":{"f":"profund|a|","pl":"profund|os|","f.pl":"profund|as|"},"also":["hondo"]}
+    },
+    "example": {"en":"The lake is very deep.","de":"Der See ist sehr tief.","es":"El lago es muy profundo.","tr":"Göl çok derin."},
+    "exampleForm": {"en":"deep","de":"tief","es":"profundo","tr":"derin"}
+  },
+  {
+    "id": "thick", "topic": "qualities", "band": 2, "pos": "adj",
+    "hint": {"en":"a book or a wall","de":"ein Buch oder eine Wand","es":"un libro o un muro","tr":"kitap ya da duvar"},
+    "words": {
+      "en": {"lemma":"thick","forms":{}},
+      "de": {"lemma":"dick","forms":{}},
+      "tr": {"lemma":"kalın","forms":{}},
+      "es": {"lemma":"grueso","forms":{"f":"grues|a|","pl":"grues|os|","f.pl":"grues|as|"},"also":["gordo"]}
+    },
+    "example": {"en":"This book is very thick.","de":"Dieses Buch ist sehr dick.","es":"Este libro es muy grueso.","tr":"Bu kitap çok kalın."},
+    "exampleForm": {"en":"thick","de":"dick","es":"grueso","tr":"kalın"}
+  },
+  {
+    "id": "weak", "topic": "qualities", "band": 2, "pos": "adj",
+    "words": {
+      "en": {"lemma":"weak","forms":{}},
+      "de": {"lemma":"schwach","forms":{}},
+      "tr": {"lemma":"güçsüz","forms":{},"also":["zayıf","halsiz"]},
+      "es": {"lemma":"débil","forms":{"f":"débil","pl":"débil|es|","f.pl":"débil|es|"}}
+    },
+    "example": {"en":"I still feel weak.","de":"Ich fühle mich noch schwach.","es":"Todavía me siento débil.","tr":"Kendimi hâlâ güçsüz hissediyorum."},
+    "exampleForm": {"en":"weak","de":"schwach","es":"débil","tr":"güçsüz"}
+  },
+  {
+    "id": "hard.material", "topic": "qualities", "band": 2, "pos": "adj",
+    "hint": {"en":"like a stone","de":"wie ein Stein","es":"como una piedra","tr":"taş gibi"},
+    "words": {
+      "en": {"lemma":"hard","forms":{}},
+      "de": {"lemma":"hart","forms":{}},
+      "tr": {"lemma":"sert","forms":{}},
+      "es": {"lemma":"duro","forms":{"f":"dur|a|","pl":"dur|os|","f.pl":"dur|as|"}}
+    },
+    "example": {"en":"This bed is too hard.","de":"Dieses Bett ist zu hart.","es":"Esta cama es demasiado dura.","tr":"Bu yatak çok sert."},
+    "exampleForm": {"en":"hard","de":"hart","es":"dura","tr":"sert"}
+  },
+  {
+    "id": "soft", "topic": "qualities", "band": 2, "pos": "adj",
+    "words": {
+      "en": {"lemma":"soft","forms":{}},
+      "de": {"lemma":"weich","forms":{}},
+      "tr": {"lemma":"yumuşak","forms":{}},
+      "es": {"lemma":"blando","forms":{"f":"bland|a|","pl":"bland|os|","f.pl":"bland|as|"},"also":["suave"]}
+    },
+    "example": {"en":"The new sofa is very soft.","de":"Das neue Sofa ist sehr weich.","es":"El sofá nuevo es muy blando.","tr":"Yeni kanepe çok yumuşak."},
+    "exampleForm": {"en":"soft","de":"weich","es":"blando","tr":"yumuşak"}
+  },
+  {
+    "id": "grey", "topic": "qualities", "band": 2, "pos": "adj",
+    "words": {
+      "en": {"lemma":"grey","forms":{},"also":["gray"]},
+      "de": {"lemma":"grau","forms":{}},
+      "tr": {"lemma":"gri","forms":{}},
+      "es": {"lemma":"gris","forms":{"f":"gris","pl":"gris|es|","f.pl":"gris|es|"}}
+    },
+    "example": {"en":"The sky is grey today.","de":"Der Himmel ist heute grau.","es":"Hoy el cielo está gris.","tr":"Gökyüzü bugün gri."},
+    "exampleForm": {"en":"grey","de":"grau","es":"gris","tr":"gri"}
+  },
+  {
+    "id": "orange.colour", "topic": "qualities", "band": 2, "pos": "adj",
+    "hint": {"en":"the colour","de":"die Farbe","es":"el color","tr":"renk"},
+    "words": {
+      "en": {"lemma":"orange","forms":{}},
+      "de": {"lemma":"orange","forms":{}},
+      "tr": {"lemma":"turuncu","forms":{}},
+      "es": {"lemma":"naranja","forms":{"f":"naranja","pl":"naranjas","f.pl":"naranjas"},"also":["anaranjado"]}
+    },
+    "example": {"en":"Her skirt is orange.","de":"Ihr Rock ist orange.","es":"Su falda es naranja.","tr":"Eteği turuncu."},
+    "exampleForm": {"en":"orange","de":"orange","es":"naranja","tr":"turuncu"}
+  },
+  {
+    "id": "pink", "topic": "qualities", "band": 2, "pos": "adj",
+    "hint": {"en":"the colour","de":"die Farbe","es":"el color","tr":"renk"},
+    "words": {
+      "en": {"lemma":"pink","forms":{}},
+      "de": {"lemma":"rosa","forms":{},"also":["pink"]},
+      "tr": {"lemma":"pembe","forms":{}},
+      "es": {"lemma":"rosa","forms":{"f":"rosa","pl":"rosas","f.pl":"rosas"},"also":["rosado"]}
+    },
+    "example": {"en":"The bicycle is pink.","de":"Das Fahrrad ist rosa.","es":"La bicicleta es rosa.","tr":"Bisiklet pembe."},
+    "exampleForm": {"en":"pink","de":"rosa","es":"rosa","tr":"pembe"}
+  },
+  {
+    "id": "purple", "topic": "qualities", "band": 2, "pos": "adj",
+    "words": {
+      "en": {"lemma":"purple","forms":{},"also":["violet"]},
+      "de": {"lemma":"lila","forms":{},"also":["violett"]},
+      "tr": {"lemma":"mor","forms":{}},
+      "es": {"lemma":"morado","forms":{"f":"morad|a|","pl":"morad|os|","f.pl":"morad|as|"},"also":["violeta","púrpura"]}
+    },
+    "example": {"en":"The door is purple.","de":"Die Tür ist lila.","es":"La puerta es morada.","tr":"Kapı mor."},
+    "exampleForm": {"en":"purple","de":"lila","es":"morada","tr":"mor"}
+  },
+  {
+    "id": "light.colour", "topic": "qualities", "band": 2, "pos": "adj",
+    "hint": {"en":"a colour, not dark","de":"eine Farbe, nicht dunkel","es":"un color, no oscuro","tr":"renk, koyu değil"},
+    "words": {
+      "en": {"lemma":"light","forms":{}},
+      "de": {"lemma":"hell","forms":{}},
+      "tr": {"lemma":"açık","forms":{}},
+      "es": {"lemma":"claro","forms":{"f":"clar|a|","pl":"clar|os|","f.pl":"clar|as|"}}
+    },
+    "example": {"en":"This blue is too light.","de":"Dieses Blau ist zu hell.","es":"Este azul es demasiado claro.","tr":"Bu mavi çok açık."},
+    "exampleForm": {"en":"light","de":"hell","es":"claro","tr":"açık"}
+  },
+  {
+    "id": "dark", "topic": "qualities", "band": 2, "pos": "adj",
+    "words": {
+      "en": {"lemma":"dark","forms":{}},
+      "de": {"lemma":"dunkel","forms":{}},
+      "tr": {"lemma":"karanlık","forms":{},"also":["koyu"]},
+      "es": {"lemma":"oscuro","forms":{"f":"oscur|a|","pl":"oscur|os|","f.pl":"oscur|as|"}}
+    },
+    "example": {"en":"This room is very dark.","de":"Dieses Zimmer ist sehr dunkel.","es":"Esta habitación es muy oscura.","tr":"Bu oda çok karanlık."},
+    "exampleForm": {"en":"dark","de":"dunkel","es":"oscura","tr":"karanlık"}
+  },
+  {
+    "id": "loud", "topic": "qualities", "band": 2, "pos": "adj",
+    "words": {
+      "en": {"lemma":"loud","forms":{},"also":["noisy"]},
+      "de": {"lemma":"laut","forms":{}},
+      "tr": {"lemma":"gürültülü","forms":{},"also":["yüksek sesli"]},
+      "es": {"lemma":"ruidoso","forms":{"f":"ruidos|a|","pl":"ruidos|os|","f.pl":"ruidos|as|"},"also":["alto"]}
+    },
+    "example": {"en":"The street is very loud.","de":"Die Straße ist sehr laut.","es":"La calle es muy ruidosa.","tr":"Sokak çok gürültülü."},
+    "exampleForm": {"en":"loud","de":"laut","es":"ruidosa","tr":"gürültülü"}
+  },
+  {
+    "id": "polite", "topic": "qualities", "band": 2, "pos": "adj",
+    "words": {
+      "en": {"lemma":"polite","forms":{}},
+      "de": {"lemma":"höflich","forms":{}},
+      "tr": {"lemma":"kibar","forms":{},"also":["nazik"]},
+      "es": {"lemma":"educado","forms":{"f":"educad|a|","pl":"educad|os|","f.pl":"educad|as|"},"also":["cortés"]}
+    },
+    "example": {"en":"Our neighbour is very polite.","de":"Unser Nachbar ist sehr höflich.","es":"Nuestro vecino es muy educado.","tr":"Komşumuz çok kibar."},
+    "exampleForm": {"en":"polite","de":"höflich","es":"educado","tr":"kibar"}
+  },
+  {
+    "id": "serious", "topic": "qualities", "band": 2, "pos": "adj",
+    "words": {
+      "en": {"lemma":"serious","forms":{}},
+      "de": {"lemma":"ernst","forms":{},"also":["ernsthaft"]},
+      "tr": {"lemma":"ciddi","forms":{}},
+      "es": {"lemma":"serio","forms":{"f":"seri|a|","pl":"seri|os|","f.pl":"seri|as|"}}
+    },
+    "example": {"en":"The boss is always serious.","de":"Der Chef ist immer ernst.","es":"El jefe siempre está serio.","tr":"Patron her zaman ciddi."},
+    "exampleForm": {"en":"serious","de":"ernst","es":"serio","tr":"ciddi"}
+  },
+  {
+    "id": "clever", "topic": "qualities", "band": 2, "pos": "adj",
+    "words": {
+      "en": {"lemma":"clever","forms":{},"also":["smart","intelligent"]},
+      "de": {"lemma":"klug","forms":{},"also":["schlau","intelligent"]},
+      "tr": {"lemma":"akıllı","forms":{},"also":["zeki"]},
+      "es": {"lemma":"inteligente","forms":{"f":"inteligente","pl":"inteligente|s|","f.pl":"inteligente|s|"},"also":["listo"]}
+    },
+    "example": {"en":"Your dog is very clever.","de":"Dein Hund ist sehr klug.","es":"Tu perro es muy inteligente.","tr":"Köpeğin çok akıllı."},
+    "exampleForm": {"en":"clever","de":"klug","es":"inteligente","tr":"akıllı"}
+  },
+  {
+    "id": "lazy", "topic": "qualities", "band": 2, "pos": "adj",
+    "words": {
+      "en": {"lemma":"lazy","forms":{}},
+      "de": {"lemma":"faul","forms":{}},
+      "tr": {"lemma":"tembel","forms":{}},
+      "es": {"lemma":"perezoso","forms":{"f":"perezos|a|","pl":"perezos|os|","f.pl":"perezos|as|"},"also":["vago","flojo"]}
+    },
+    "example": {"en":"Our cat is very lazy.","de":"Unsere Katze ist sehr faul.","es":"Nuestro gato es muy perezoso.","tr":"Kedimiz çok tembel."},
+    "exampleForm": {"en":"lazy","de":"faul","es":"perezoso","tr":"tembel"}
+  },
+  {
+    "id": "hard-working", "topic": "qualities", "band": 2, "pos": "adj",
+    "hint": {"en":"not lazy","de":"nicht faul","es":"no perezoso","tr":"tembel değil"},
+    "words": {
+      "en": {"lemma":"hard-working","forms":{},"also":["diligent"]},
+      "de": {"lemma":"fleißig","forms":{}},
+      "tr": {"lemma":"çalışkan","forms":{}},
+      "es": {"lemma":"trabajador","forms":{"f":"trabajador|a|","pl":"trabajador|es|","f.pl":"trabajador|as|"},"also":["aplicado"]}
+    },
+    "example": {"en":"The pupils are hard-working.","de":"Die Schüler sind fleißig.","es":"Los alumnos son trabajadores.","tr":"Öğrenciler çalışkan."},
+    "exampleForm": {"en":"hard-working","de":"fleißig","es":"trabajadores","tr":"çalışkan"}
+  },
+  {
+    "id": "shy", "topic": "qualities", "band": 2, "pos": "adj",
+    "words": {
+      "en": {"lemma":"shy","forms":{}},
+      "de": {"lemma":"schüchtern","forms":{}},
+      "tr": {"lemma":"utangaç","forms":{},"also":["çekingen"]},
+      "es": {"lemma":"tímido","forms":{"f":"tímid|a|","pl":"tímid|os|","f.pl":"tímid|as|"}}
+    },
+    "example": {"en":"The little girl is shy.","de":"Das kleine Mädchen ist schüchtern.","es":"La niña pequeña es tímida.","tr":"Küçük kız utangaç."},
+    "exampleForm": {"en":"shy","de":"schüchtern","es":"tímida","tr":"utangaç"}
+  },
+  {
+    "id": "nervous", "topic": "qualities", "band": 2, "pos": "adj",
+    "words": {
+      "en": {"lemma":"nervous","forms":{}},
+      "de": {"lemma":"nervös","forms":{},"also":["aufgeregt"]},
+      "tr": {"lemma":"gergin","forms":{},"also":["heyecanlı"]},
+      "es": {"lemma":"nervioso","forms":{"f":"nervios|a|","pl":"nervios|os|","f.pl":"nervios|as|"}}
+    },
+    "example": {"en":"She is nervous before the exam.","de":"Vor der Prüfung ist sie nervös.","es":"Está nerviosa antes del examen.","tr":"Sınavdan önce gergin."},
+    "exampleForm": {"en":"nervous","de":"nervös","es":"nerviosa","tr":"gergin"}
+  },
+  {
+    "id": "worried", "topic": "qualities", "band": 2, "pos": "adj",
+    "words": {
+      "en": {"lemma":"worried","forms":{}},
+      "de": {"lemma":"besorgt","forms":{}},
+      "tr": {"lemma":"endişeli","forms":{},"also":["kaygılı"]},
+      "es": {"lemma":"preocupado","forms":{"f":"preocupad|a|","pl":"preocupad|os|","f.pl":"preocupad|as|"}}
+    },
+    "example": {"en":"My parents are worried.","de":"Meine Eltern sind besorgt.","es":"Mis padres están preocupados.","tr":"Anne babam endişeli."},
+    "exampleForm": {"en":"worried","de":"besorgt","es":"preocupados","tr":"endişeli"}
+  },
+  {
+    "id": "be-afraid", "topic": "qualities", "band": 2, "pos": "verb",
+    "words": {
+      "en": {"lemma":"be afraid","forms":{"pres.she":"is afraid","ing":"be|ing| afraid","past":"was afraid","part":"be|en| afraid"},"also":["be scared"]},
+      "de": {"lemma":"Angst haben","forms":{"pres.ich":"hab|e| |Angst|","pres.du":"ha|st| |Angst|","pres.er":"ha|t| |Angst|","pres.wir":"hab|en| |Angst|","pres.ihr":"hab|t| |Angst|","pres.sie":"hab|en| |Angst|","part":"Angst |ge|hab|t|"},"also":["sich fürchten"],"aux":"haben","sep":"Angst"},
+      "tr": {"lemma":"korkmak","forms":{"yor.1sg":"kork|uyorum|","yor.2sg":"kork|uyorsun|","yor.3sg":"kork|uyor|","yor.1pl":"kork|uyoruz|","yor.2pl":"kork|uyorsunuz|","yor.3pl":"kork|uyorlar|","neg.yor.3sg":"kork|muyor|","past.1sg":"kork|tum|","past.2sg":"kork|tun|","past.3sg":"kork|tu|","past.1pl":"kork|tuk|","past.2pl":"kork|tunuz|","past.3pl":"kork|tular|","inf":"kork|mak|"}},
+      "es": {"lemma":"tener miedo","forms":{"pres.yo":"ten|go| miedo","pres.tu":"t|ie|n|es| miedo","pres.el":"t|ie|n|e| miedo","pres.nosotros":"ten|emos| miedo","pres.vosotros":"ten|éis| miedo","pres.ellos":"t|ie|n|en| miedo","indef.yo":"tuve miedo","indef.tu":"tuviste miedo","indef.el":"tuvo miedo","indef.nosotros":"tuvimos miedo","indef.vosotros":"tuvisteis miedo","indef.ellos":"tuvieron miedo","part":"ten|ido| miedo","ger":"ten|iendo| miedo"}}
+    },
+    "example": {"en":"The child is afraid of dogs.","de":"Das Kind hat Angst vor Hunden.","es":"El niño tiene miedo a los perros.","tr":"Çocuk köpeklerden korkuyor."},
+    "exampleForm": {"en":"is afraid","de":"hat Angst","es":"tiene miedo","tr":"korkuyor"}
+  },
+  {
+    "id": "hope.verb", "topic": "qualities", "band": 2, "pos": "verb",
+    "hint": {"en":"for something good","de":"etwas Gutes","es":"algo bueno","tr":"iyi bir şey"},
+    "words": {
+      "en": {"lemma":"hope","forms":{"pres.she":"hope|s|","ing":"hop|ing|","past":"hope|d|","part":"hope|d|"}},
+      "de": {"lemma":"hoffen","forms":{"pres.ich":"hoff|e|","pres.du":"hoff|st|","pres.er":"hoff|t|","pres.wir":"hoff|en|","pres.ihr":"hoff|t|","pres.sie":"hoff|en|","part":"|ge|hoff|t|"},"aux":"haben"},
+      "tr": {"lemma":"ummak","forms":{"yor.1sg":"um|uyorum|","yor.2sg":"um|uyorsun|","yor.3sg":"um|uyor|","yor.1pl":"um|uyoruz|","yor.2pl":"um|uyorsunuz|","yor.3pl":"um|uyorlar|","neg.yor.3sg":"um|muyor|","past.1sg":"um|dum|","past.2sg":"um|dun|","past.3sg":"um|du|","past.1pl":"um|duk|","past.2pl":"um|dunuz|","past.3pl":"um|dular|","inf":"um|mak|"},"also":["ümit etmek","umut etmek"]},
+      "es": {"lemma":"esperar","forms":{"pres.yo":"esper|o|","pres.tu":"esper|as|","pres.el":"esper|a|","pres.nosotros":"esper|amos|","pres.vosotros":"esper|áis|","pres.ellos":"esper|an|","indef.yo":"esper|é|","indef.tu":"esper|aste|","indef.el":"esper|ó|","indef.nosotros":"esper|amos|","indef.vosotros":"esper|asteis|","indef.ellos":"esper|aron|","part":"esper|ado|","ger":"esper|ando|"}}
+    },
+    "example": {"en":"I hope that he comes.","de":"Ich hoffe, dass er kommt.","es":"Espero que venga.","tr":"Geleceğini umuyorum."},
+    "exampleForm": {"en":"hope","de":"hoffe","es":"Espero","tr":"umuyorum"}
+  },
+  {
+    "id": "believe", "topic": "qualities", "band": 2, "pos": "verb",
+    "words": {
+      "en": {"lemma":"believe","forms":{"pres.she":"believe|s|","ing":"believ|ing|","past":"believe|d|","part":"believe|d|"}},
+      "de": {"lemma":"glauben","forms":{"pres.ich":"glaub|e|","pres.du":"glaub|st|","pres.er":"glaub|t|","pres.wir":"glaub|en|","pres.ihr":"glaub|t|","pres.sie":"glaub|en|","part":"|ge|glaub|t|"},"near":["denken"],"aux":"haben"},
+      "tr": {"lemma":"inanmak","forms":{"yor.1sg":"inan|ıyorum|","yor.2sg":"inan|ıyorsun|","yor.3sg":"inan|ıyor|","yor.1pl":"inan|ıyoruz|","yor.2pl":"inan|ıyorsunuz|","yor.3pl":"inan|ıyorlar|","neg.yor.3sg":"inan|mıyor|","past.1sg":"inan|dım|","past.2sg":"inan|dın|","past.3sg":"inan|dı|","past.1pl":"inan|dık|","past.2pl":"inan|dınız|","past.3pl":"inan|dılar|","inf":"inan|mak|"}},
+      "es": {"lemma":"creer","forms":{"pres.yo":"cre|o|","pres.tu":"cre|es|","pres.el":"cre|e|","pres.nosotros":"cre|emos|","pres.vosotros":"cre|éis|","pres.ellos":"cre|en|","indef.yo":"cre|í|","indef.tu":"cre|íste|","indef.el":"cre|yó|","indef.nosotros":"cre|ímos|","indef.vosotros":"cre|ísteis|","indef.ellos":"cre|yeron|","part":"cre|ído|","ger":"cre|yendo|"},"near":["pensar"]}
+    },
+    "example": {"en":"Nobody believes me.","de":"Niemand glaubt mir.","es":"Nadie me cree.","tr":"Bana kimse inanmıyor."},
+    "exampleForm": {"en":"believes","de":"glaubt","es":"cree","tr":"inanmıyor"}
+  },
+  {
+    "id": "hate", "topic": "qualities", "band": 2, "pos": "verb",
+    "words": {
+      "en": {"lemma":"hate","forms":{"pres.she":"hate|s|","ing":"hat|ing|","past":"hate|d|","part":"hate|d|"}},
+      "de": {"lemma":"hassen","forms":{"pres.ich":"hass|e|","pres.du":"hass|t|","pres.er":"hass|t|","pres.wir":"hass|en|","pres.ihr":"hass|t|","pres.sie":"hass|en|","part":"|ge|hass|t|"},"aux":"haben"},
+      "tr": {"lemma":"nefret etmek","forms":{"yor.1sg":"nefret ed|iyorum|","yor.2sg":"nefret ed|iyorsun|","yor.3sg":"nefret ed|iyor|","yor.1pl":"nefret ed|iyoruz|","yor.2pl":"nefret ed|iyorsunuz|","yor.3pl":"nefret ed|iyorlar|","neg.yor.3sg":"nefret et|miyor|","past.1sg":"nefret et|tim|","past.2sg":"nefret et|tin|","past.3sg":"nefret et|ti|","past.1pl":"nefret et|tik|","past.2pl":"nefret et|tiniz|","past.3pl":"nefret et|tiler|","inf":"nefret et|mek|"}},
+      "es": {"lemma":"odiar","forms":{"pres.yo":"odi|o|","pres.tu":"odi|as|","pres.el":"odi|a|","pres.nosotros":"odi|amos|","pres.vosotros":"odi|áis|","pres.ellos":"odi|an|","indef.yo":"odi|é|","indef.tu":"odi|aste|","indef.el":"odi|ó|","indef.nosotros":"odi|amos|","indef.vosotros":"odi|asteis|","indef.ellos":"odi|aron|","part":"odi|ado|","ger":"odi|ando|"},"also":["detestar"]}
+    },
+    "example": {"en":"I hate this song.","de":"Ich hasse dieses Lied.","es":"Odio esta canción.","tr":"Bu şarkıdan nefret ediyorum."},
+    "exampleForm": {"en":"hate","de":"hasse","es":"Odio","tr":"nefret ediyorum"}
+  },
+  {
+    "id": "be-glad", "topic": "qualities", "band": 2, "pos": "verb",
+    "words": {
+      "en": {"lemma":"be glad","forms":{"pres.she":"is glad","ing":"be|ing| glad","past":"was glad","part":"be|en| glad"},"also":["be happy","be pleased"]},
+      "de": {"lemma":"sich freuen","forms":{"pres.ich":"freu|e| |mich|","pres.du":"freu|st| |dich|","pres.er":"freu|t| |sich|","pres.wir":"freu|en| |uns|","pres.ihr":"freu|t| |euch|","pres.sie":"freu|en| |sich|","part":"|ge|freu|t|"},"aux":"haben"},
+      "tr": {"lemma":"sevinmek","forms":{"yor.1sg":"sevin|iyorum|","yor.2sg":"sevin|iyorsun|","yor.3sg":"sevin|iyor|","yor.1pl":"sevin|iyoruz|","yor.2pl":"sevin|iyorsunuz|","yor.3pl":"sevin|iyorlar|","neg.yor.3sg":"sevin|miyor|","past.1sg":"sevin|dim|","past.2sg":"sevin|din|","past.3sg":"sevin|di|","past.1pl":"sevin|dik|","past.2pl":"sevin|diniz|","past.3pl":"sevin|diler|","inf":"sevin|mek|"},"also":["mutlu olmak"]},
+      "es": {"lemma":"alegrarse","forms":{"pres.yo":"|me| alegr|o|","pres.tu":"|te| alegr|as|","pres.el":"|se| alegr|a|","pres.nosotros":"|nos| alegr|amos|","pres.vosotros":"|os| alegr|áis|","pres.ellos":"|se| alegr|an|","indef.yo":"|me| alegr|é|","indef.tu":"|te| alegr|aste|","indef.el":"|se| alegr|ó|","indef.nosotros":"|nos| alegr|amos|","indef.vosotros":"|os| alegr|asteis|","indef.ellos":"|se| alegr|aron|","part":"alegr|ado|","ger":"alegr|ándose|"}}
+    },
+    "example": {"en":"She is glad about the present.","de":"Sie freut sich über das Geschenk.","es":"Se alegra del regalo.","tr":"Hediyeye seviniyor."},
+    "exampleForm": {"en":"is glad","de":"freut sich","es":"Se alegra","tr":"seviniyor"}
+  },
+  {
+    "id": "enough", "topic": "qualities", "band": 2, "pos": "adv",
+    "words": {
+      "en": {"lemma":"enough","forms":{}},
+      "de": {"lemma":"genug","forms":{},"also":["genügend"]},
+      "tr": {"lemma":"yeterince","forms":{},"also":["yeterli"]},
+      "es": {"lemma":"suficiente","forms":{},"also":["bastante"]}
+    },
+    "example": {"en":"We have enough time.","de":"Wir haben genug Zeit.","es":"Tenemos suficiente tiempo.","tr":"Yeterince zamanımız var."},
+    "exampleForm": {"en":"enough","de":"genug","es":"suficiente","tr":"Yeterince"}
+  },
+  {
+    "id": "almost", "topic": "qualities", "band": 2, "pos": "adv",
+    "words": {
+      "en": {"lemma":"almost","forms":{},"also":["nearly"]},
+      "de": {"lemma":"fast","forms":{},"also":["beinahe"]},
+      "tr": {"lemma":"neredeyse","forms":{},"also":["hemen hemen"]},
+      "es": {"lemma":"casi","forms":{}}
+    },
+    "example": {"en":"The bottle is almost empty.","de":"Die Flasche ist fast leer.","es":"La botella está casi vacía.","tr":"Şişe neredeyse boş."},
+    "exampleForm": {"en":"almost","de":"fast","es":"casi","tr":"neredeyse"}
+  },
+  {
+    "id": "different", "topic": "qualities", "band": 2, "pos": "adj",
+    "words": {
+      "en": {"lemma":"different","forms":{}},
+      "de": {"lemma":"verschieden","forms":{},"also":["unterschiedlich","anders"]},
+      "tr": {"lemma":"farklı","forms":{},"also":["değişik"]},
+      "es": {"lemma":"diferente","forms":{"f":"diferente","pl":"diferente|s|","f.pl":"diferente|s|"},"also":["distinto"]}
+    },
+    "example": {"en":"The two brothers are very different.","de":"Die zwei Brüder sind sehr verschieden.","es":"Los dos hermanos son muy diferentes.","tr":"İki kardeş çok farklı."},
+    "exampleForm": {"en":"different","de":"verschieden","es":"diferentes","tr":"farklı"}
+  },
+  {
+    "id": "possible", "topic": "qualities", "band": 2, "pos": "adj",
+    "words": {
+      "en": {"lemma":"possible","forms":{}},
+      "de": {"lemma":"möglich","forms":{}},
+      "tr": {"lemma":"mümkün","forms":{},"also":["olası"]},
+      "es": {"lemma":"posible","forms":{"f":"posible","pl":"posible|s|","f.pl":"posible|s|"}}
+    },
+    "example": {"en":"Is that possible?","de":"Ist das möglich?","es":"¿Es posible?","tr":"Bu mümkün mü?"},
+    "exampleForm": {"en":"possible","de":"möglich","es":"posible","tr":"mümkün"}
+  },
+  {
+    "id": "famous", "topic": "qualities", "band": 2, "pos": "adj",
+    "words": {
+      "en": {"lemma":"famous","forms":{},"also":["well-known"]},
+      "de": {"lemma":"berühmt","forms":{},"also":["bekannt"]},
+      "tr": {"lemma":"ünlü","forms":{},"also":["meşhur"]},
+      "es": {"lemma":"famoso","forms":{"f":"famos|a|","pl":"famos|os|","f.pl":"famos|as|"},"also":["conocido"]}
+    },
+    "example": {"en":"This castle is very famous.","de":"Dieses Schloss ist sehr berühmt.","es":"Este castillo es muy famoso.","tr":"Bu şato çok ünlü."},
+    "exampleForm": {"en":"famous","de":"berühmt","es":"famoso","tr":"ünlü"}
+  },
+  {
+    "id": "better", "topic": "qualities", "band": 2, "pos": "adj",
+    "words": {
+      "en": {"lemma":"better","forms":{}},
+      "de": {"lemma":"besser","forms":{}},
+      "tr": {"lemma":"daha iyi","forms":{}},
+      "es": {"lemma":"mejor","forms":{"f":"mejor","pl":"mejor|es|","f.pl":"mejor|es|"}}
+    },
+    "example": {"en":"My new flat is better.","de":"Meine neue Wohnung ist besser.","es":"Mi nuevo piso es mejor.","tr":"Yeni dairem daha iyi."},
+    "exampleForm": {"en":"better","de":"besser","es":"mejor","tr":"daha iyi"}
+  },
+  {
+    "id": "worse", "topic": "qualities", "band": 2, "pos": "adj",
+    "words": {
+      "en": {"lemma":"worse","forms":{}},
+      "de": {"lemma":"schlechter","forms":{},"also":["schlimmer"]},
+      "tr": {"lemma":"daha kötü","forms":{}},
+      "es": {"lemma":"peor","forms":{"f":"peor","pl":"peor|es|","f.pl":"peor|es|"}}
+    },
+    "example": {"en":"The weather is worse today.","de":"Das Wetter ist heute schlechter.","es":"Hoy el tiempo está peor.","tr":"Hava bugün daha kötü."},
+    "exampleForm": {"en":"worse","de":"schlechter","es":"peor","tr":"daha kötü"}
+  },
+  {
+    "id": "dangerous", "topic": "qualities", "band": 2, "pos": "adj",
+    "words": {
+      "en": {"lemma":"dangerous","forms":{}},
+      "de": {"lemma":"gefährlich","forms":{}},
+      "tr": {"lemma":"tehlikeli","forms":{}},
+      "es": {"lemma":"peligroso","forms":{"f":"peligros|a|","pl":"peligros|os|","f.pl":"peligros|as|"}}
+    },
+    "example": {"en":"This street is dangerous.","de":"Diese Straße ist gefährlich.","es":"Esta calle es peligrosa.","tr":"Bu sokak tehlikeli."},
+    "exampleForm": {"en":"dangerous","de":"gefährlich","es":"peligrosa","tr":"tehlikeli"}
+  },
+  {
+    "id": "safe", "topic": "qualities", "band": 2, "pos": "adj",
+    "hint": {"en":"without danger","de":"ohne Gefahr","es":"sin peligro","tr":"tehlikesiz"},
+    "words": {
+      "en": {"lemma":"safe","forms":{},"also":["secure"]},
+      "de": {"lemma":"sicher","forms":{}},
+      "tr": {"lemma":"güvenli","forms":{},"also":["emniyetli"]},
+      "es": {"lemma":"seguro","forms":{"f":"segur|a|","pl":"segur|os|","f.pl":"segur|as|"}}
+    },
+    "example": {"en":"This place is safe.","de":"Dieser Ort ist sicher.","es":"Este lugar es seguro.","tr":"Burası güvenli."},
+    "exampleForm": {"en":"safe","de":"sicher","es":"seguro","tr":"güvenli"}
+  },
+  {
+    "id": "ready", "topic": "qualities", "band": 2, "pos": "adj",
+    "hint": {"en":"you can start or go","de":"du kannst anfangen oder gehen","es":"puedes empezar o salir","tr":"başlayabilir ya da gidebilirsin"},
+    "words": {
+      "en": {"lemma":"ready","forms":{}},
+      "de": {"lemma":"fertig","forms":{},"also":["bereit"]},
+      "tr": {"lemma":"hazır","forms":{}},
+      "es": {"lemma":"listo","forms":{"f":"list|a|","pl":"list|os|","f.pl":"list|as|"},"also":["preparado"]}
+    },
+    "example": {"en":"Dinner is ready.","de":"Das Abendessen ist fertig.","es":"La cena está lista.","tr":"Akşam yemeği hazır."},
+    "exampleForm": {"en":"ready","de":"fertig","es":"lista","tr":"hazır"}
+  },
+  {
+    "id": "strange", "topic": "qualities", "band": 2, "pos": "adj",
+    "words": {
+      "en": {"lemma":"strange","forms":{},"also":["weird","odd"]},
+      "de": {"lemma":"seltsam","forms":{},"also":["komisch","merkwürdig"]},
+      "tr": {"lemma":"garip","forms":{},"also":["tuhaf"]},
+      "es": {"lemma":"raro","forms":{"f":"rar|a|","pl":"rar|os|","f.pl":"rar|as|"},"also":["extraño"]}
+    },
+    "example": {"en":"The cat is strange today.","de":"Die Katze ist heute seltsam.","es":"Hoy el gato está raro.","tr":"Kedi bugün garip."},
+    "exampleForm": {"en":"strange","de":"seltsam","es":"raro","tr":"garip"}
+  },
+  {
+    "id": "great", "topic": "qualities", "band": 2, "pos": "adj",
+    "hint": {"en":"very good","de":"sehr gut","es":"muy bueno","tr":"çok iyi"},
+    "words": {
+      "en": {"lemma":"great","forms":{},"also":["fantastic","wonderful"]},
+      "de": {"lemma":"toll","forms":{},"also":["super","großartig","klasse"]},
+      "tr": {"lemma":"harika","forms":{},"also":["müthiş","süper"]},
+      "es": {"lemma":"genial","forms":{"f":"genial","pl":"genial|es|","f.pl":"genial|es|"},"also":["estupendo","fantástico","fenomenal"]}
+    },
+    "example": {"en":"The party is great.","de":"Die Party ist toll.","es":"La fiesta es genial.","tr":"Parti harika."},
+    "exampleForm": {"en":"great","de":"toll","es":"genial","tr":"harika"}
+  },
+  {
+    "id": "useful", "topic": "qualities", "band": 2, "pos": "adj",
+    "words": {
+      "en": {"lemma":"useful","forms":{}},
+      "de": {"lemma":"nützlich","forms":{},"also":["hilfreich","praktisch"]},
+      "tr": {"lemma":"faydalı","forms":{},"also":["yararlı","kullanışlı"]},
+      "es": {"lemma":"útil","forms":{"f":"útil","pl":"útil|es|","f.pl":"útil|es|"}}
+    },
+    "example": {"en":"This map is very useful.","de":"Diese Karte ist sehr nützlich.","es":"Este mapa es muy útil.","tr":"Bu harita çok faydalı."},
+    "exampleForm": {"en":"useful","de":"nützlich","es":"útil","tr":"faydalı"}
+  },
+  {
+    "id": "unfortunately", "topic": "qualities", "band": 2, "pos": "adv",
+    "words": {
+      "en": {"lemma":"unfortunately","forms":{}},
+      "de": {"lemma":"leider","forms":{}},
+      "tr": {"lemma":"maalesef","forms":{},"also":["ne yazık ki"]},
+      "es": {"lemma":"por desgracia","forms":{},"also":["desafortunadamente","lamentablemente"]}
+    },
+    "example": {"en":"Unfortunately, I have no time.","de":"Leider habe ich keine Zeit.","es":"Por desgracia, no tengo tiempo.","tr":"Maalesef zamanım yok."},
+    "exampleForm": {"en":"Unfortunately","de":"Leider","es":"Por desgracia","tr":"Maalesef"}
+  },
+  {
+    "id": "perfect", "topic": "qualities", "band": 3, "pos": "adj",
+    "words": {
+      "en": {"lemma":"perfect","forms":{}},
+      "de": {"lemma":"perfekt","forms":{}},
+      "tr": {"lemma":"mükemmel","forms":{},"also":["kusursuz"],"near":["harika"]},
+      "es": {"lemma":"perfecto","forms":{"f":"perfect|a|","pl":"perfect|os|","f.pl":"perfect|as|"}}
+    },
+    "example": {"en":"The weather is perfect today.","de":"Das Wetter ist heute perfekt.","es":"Hoy el tiempo es perfecto.","tr":"Hava bugün mükemmel."},
+    "exampleForm": {"en":"perfect","de":"perfekt","es":"perfecto","tr":"mükemmel"}
   }
 ]

@@ -3,8 +3,8 @@ ex: *Zero* is a number too. | *Null* ist auch eine Zahl. | El *cero* también es
 
 [one]
 ex: *One* and two are three. | *Eins* und zwei sind drei. | *Uno* y dos son tres. | *Bir* iki daha üç eder.
-de: also ein, eine
-es: also un, una
+de: near ein, eine
+es: near un, una
 
 [two]
 ex: I have *two* sisters. | Ich habe *zwei* Schwestern. | Tengo *dos* hermanas. | *İki* kız kardeşim var.
@@ -46,13 +46,13 @@ ex: The ticket costs *twenty* euros. | Die Fahrkarte kostet *zwanzig* Euro. | El
 
 [hundred]
 ex: This tree is a *hundred* years old. | Dieser Baum ist *hundert* Jahre alt. | Este árbol tiene *cien* años. | Bu ağaç *yüz* yaşında.
-en: also one hundred
+en: also one hundred, a hundred
 de: also einhundert
-es: also ciento
+es: near ciento
 
 [thousand]
 ex: The phone costs a *thousand* euros. | Das Telefon kostet *tausend* Euro. | El teléfono cuesta *mil* euros. | Telefon *bin* avro.
-en: also one thousand
+en: also one thousand, a thousand
 de: also eintausend
 
 [money]
@@ -64,7 +64,7 @@ es: also plata
 [price]
 ex: The *price* is too high. | Der *Preis* ist zu hoch. | El *precio* es demasiado alto. | *Fiyat* çok yüksek.
 de: pl Preise
-tr: also ücret
+tr: near ücret
 
 [shop.place]
 ex: This *shop* is closed on Sunday. | Dieses *Geschäft* ist am Sonntag geschlossen. | Esta *tienda* está cerrada los domingos. | Bu *dükkân* pazar günü kapalı.
@@ -86,14 +86,14 @@ tr: also almak
 ex: They are *selling* their house. | Sie *verkaufen* ihr Haus. | *Venden* su casa. | Evlerini *satıyorlar*.
 
 [pay]
-ex: I want to *pay*, please. | Ich möchte bitte *bezahlen*. | Quiero *pagar*, por favor. | *Ödemek* istiyorum, lütfen.
+ex: I want to *pay*, please. | Ich möchte bitte *bezahlen*. | Quiero *pagar*, por favor. | Hesabı *ödemek* istiyorum, lütfen.
 de: also zahlen
 
 [how-much-is-it]
-ex: This bag is beautiful, *how much is it?* | Diese Tasche ist schön, *was kostet das?* | Este bolso es bonito, *¿cuánto cuesta?* | Bu çanta güzel, *bu ne kadar?*
-en: also how much does it cost?
-de: also wie viel kostet das?
-es: also ¿cuánto es?, ¿cuánto vale?
+ex: The bag is beautiful, *how much is it?* | Die Tasche ist schön, *was kostet das?* | El bolso es bonito, *¿cuánto cuesta?* | Çanta güzel, *bu ne kadar?*
+en: also how much does it cost?, how much is this?, how much is that?
+de: also wie viel kostet das?, wie teuer ist das?
+es: also ¿cuánto es?, ¿cuánto vale?, ¿cuánto cuesta esto?
 tr: also ne kadar?, kaç para?
 
 [expensive]
@@ -106,15 +106,15 @@ de: also günstig, preiswert
 [bag]
 ex: My *bag* is very heavy. | Meine *Tasche* ist sehr schwer. | Mi *bolso* es muy pesado. | *Çantam* çok ağır.
 en: also handbag
-de: pl Taschen
+de: also Handtasche; near Tüte, Rucksack; pl Taschen
 es: also bolsa; near mochila
 
 [clothes]
-ex: These *clothes* are very expensive. | Diese *Kleidung* ist sehr teuer. | Esta *ropa* es muy cara. | Bu *giysiler* çok pahalı.
+ex: These *clothes* are very expensive. | Diese *Kleidung* ist sehr teuer. | Esta *ropa* es muy cara. | Bu *kıyafetler* çok pahalı.
 en: also clothing
 de: also Kleider, Klamotten; pl -
 es: pl -
-tr: also kıyafet, elbise
+tr: also giysi, elbise
 
 [shoe]
 ex: These *shoes* are too small. | Diese *Schuhe* sind zu klein. | Estos *zapatos* son demasiado pequeños. | Bu *ayakkabılar* çok küçük.
@@ -175,7 +175,49 @@ es: also hallar; near buscar
 tr: near aramak
 
 [shop.groceries]
-ex: We *go shopping* on Saturday. | Am Samstag gehen wir *einkaufen*. | El sábado *hacemos la compra*. | Cumartesi günü *alışveriş yapıyoruz*.
-en: also do the shopping
-es: also ir de compras; near comprar
+ex: We *do the shopping* on Saturday. | Am Samstag gehen wir *einkaufen*. | El sábado *hacemos la compra*. | Cumartesi günü *alışveriş yapıyoruz*.
+en: also go shopping, go grocery shopping
+es: also hacer las compras; near ir de compras, comprar
 tr: also alışverişe çıkmak
+
+[thirteen]
+ex: She is *thirteen* years old. | Sie ist *dreizehn* Jahre alt. | Tiene *trece* años. | *On üç* yaşında.
+
+[fourteen]
+ex: The hotel has *fourteen* rooms. | Das Hotel hat *vierzehn* Zimmer. | El hotel tiene *catorce* habitaciones. | Otelin *on dört* odası var.
+
+[fifteen]
+ex: The bus comes in *fifteen* minutes. | Der Bus kommt in *fünfzehn* Minuten. | El autobús llega en *quince* minutos. | Otobüs *on beş* dakika sonra geliyor.
+
+[sixteen]
+ex: My sister is *sixteen* years old. | Meine Schwester ist *sechzehn* Jahre alt. | Mi hermana tiene *dieciséis* años. | Kız kardeşim *on altı* yaşında.
+
+[seventeen]
+ex: The book costs *seventeen* euros. | Das Buch kostet *siebzehn* Euro. | El libro cuesta *diecisiete* euros. | Kitap *on yedi* avro.
+
+[eighteen]
+ex: My son is *eighteen* today. | Mein Sohn wird heute *achtzehn*. | Hoy mi hijo cumple *dieciocho* años. | Oğlum bugün *on sekiz* yaşında.
+
+[nineteen]
+ex: There are *nineteen* pupils here. | Hier sind *neunzehn* Schüler. | Aquí hay *diecinueve* alumnos. | Burada *on dokuz* öğrenci var.
+
+[thirty]
+ex: This month has *thirty* days. | Dieser Monat hat *dreißig* Tage. | Este mes tiene *treinta* días. | Bu ayda *otuz* gün var.
+
+[forty]
+ex: My father is *forty* years old. | Mein Vater ist *vierzig* Jahre alt. | Mi padre tiene *cuarenta* años. | Babam *kırk* yaşında.
+
+[fifty]
+ex: I only have *fifty* euros. | Ich habe nur *fünfzig* Euro. | Solo tengo *cincuenta* euros. | Sadece *elli* avrom var.
+
+[sixty]
+ex: An hour has *sixty* minutes. | Eine Stunde hat *sechzig* Minuten. | Una hora tiene *sesenta* minutos. | Bir saatte *altmış* dakika var.
+
+[seventy]
+ex: My grandmother is *seventy* years old. | Meine Großmutter ist *siebzig* Jahre alt. | Mi abuela tiene *setenta* años. | Büyükannem *yetmiş* yaşında.
+
+[eighty]
+ex: The room costs *eighty* euros. | Das Zimmer kostet *achtzig* Euro. | La habitación cuesta *ochenta* euros. | Oda *seksen* avro.
+
+[ninety]
+ex: The film is *ninety* minutes long. | Der Film dauert *neunzig* Minuten. | La película dura *noventa* minutos. | Film *doksan* dakika sürüyor.

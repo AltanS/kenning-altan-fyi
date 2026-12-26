@@ -44,6 +44,14 @@ describe('entries', () => {
   it('needs one marked word per sentence', () => assert.throws(() => build(ENTRY.replace('*key*', 'key')), /one word between two stars/u));
   it('needs four sentences', () => assert.throws(() => build(ENTRY.replace(' | *Anahtarım* nerede?', '')), /four sentences/u));
   it('refuses a hint in one language only', () => assert.throws(() => build(ENTRY, ROW.replace('für eine Tür', '')), /all four languages/u));
+  it('gives verb forms to one language of a phrase', () => {
+    const row = ['be-called', 'people', '2', 'phrase', 'be called', 'heißen', 'llamarse', 'adı olmak', '', '', '', ''].join('\t');
+    const example = 'ex: The dog *is called* Max. | Der Hund *heißt* Max. | El perro *se llama* Max. | Köpeğin *adı* Max.\n';
+    const { de, tr } = build('[be-called]\n' + example + 'de: as verb\n', row).words;
+    assert.equal(de.forms['pres.er'], 'heiß|t|');
+    assert.equal(de.aux, 'haben');
+    assert.deepEqual(tr.forms, {});
+  });
   it('marks a noun that nobody counts', () => {
     const { forms, uncountable } = build(ENTRY.replace('pl Schlüssel', 'pl -')).words.de;
     assert.deepEqual({ forms, uncountable }, { forms: {}, uncountable: true });

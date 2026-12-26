@@ -1,0 +1,255 @@
+[notebook]
+ex: My *notebook* is in the bag. | Mein *Heft* ist in der Tasche. | Mi *cuaderno* está en el bolso. | *Defterim* çantada.
+en: also exercise book
+de: also Notizbuch; pl Hefte
+es: also libreta
+
+[class.group]
+ex: The *class* is very big. | Die *Klasse* ist sehr groß. | La *clase* es muy grande. | *Sınıf* çok büyük.
+en: near lesson
+de: near Unterricht; pl Klassen
+tr: near ders
+
+[colleague]
+ex: My *colleague* is ill. | Mein *Kollege* ist krank. | Mi *compañero de trabajo* está enfermo. | *İş arkadaşım* hasta.
+en: also coworker, workmate
+de: also Kollegin, Arbeitskollege; pl Kollegen; acc.sg Kollegen
+es: also compañera de trabajo, colega
+tr: also meslektaş
+
+[boss]
+ex: My *boss* is on holiday. | Mein *Chef* ist im Urlaub. | Mi *jefe* está de vacaciones. | *Patronum* tatilde.
+de: also Chefin; pl Chefs
+es: also jefa
+tr: also şef, müdür
+
+[company]
+ex: This *company* sells computers. | Diese *Firma* verkauft Computer. | Esta *empresa* vende ordenadores. | Bu *şirket* bilgisayar satıyor.
+en: also firm, business
+de: also Unternehmen, Betrieb; pl Firmen
+es: also compañía
+tr: also firma
+
+[meeting]
+ex: The *meeting* starts at ten. | Die *Besprechung* beginnt um zehn. | La *reunión* empieza a las diez. | *Toplantı* saat onda başlıyor.
+de: also Meeting, Sitzung; near Treffen; pl Besprechungen
+
+[factory]
+ex: My father works in a *factory*. | Mein Vater arbeitet in einer *Fabrik*. | Mi padre trabaja en una *fábrica*. | Babam bir *fabrikada* çalışıyor.
+de: pl Fabriken
+
+[worker]
+ex: The *workers* are tired. | Die *Arbeiter* sind müde. | Los *trabajadores* están cansados. | *İşçiler* yorgun.
+de: also Arbeiterin; pl Arbeiter
+es: also trabajadora, obrero, obrera
+
+[police-officer]
+ex: There is a *police officer* at the door. | An der Tür ist ein *Polizist*. | Hay un *policía* en la puerta. | Kapıda bir *polis* var.
+en: also policeman, policewoman
+de: also Polizistin; pl Polizisten; acc.sg Polizisten
+tr: also polis memuru
+
+[engineer]
+ex: My brother is an *engineer*. | Mein Bruder ist *Ingenieur*. | Mi hermano es *ingeniero*. | Erkek kardeşim *mühendis*.
+de: also Ingenieurin; pl Ingenieure
+es: also ingeniera
+
+[lawyer]
+ex: We need a good *lawyer*. | Wir brauchen einen guten *Anwalt*. | Necesitamos un buen *abogado*. | İyi bir *avukata* ihtiyacımız var.
+en: also solicitor, attorney
+de: also Rechtsanwalt, Anwältin; pl Anwälte
+es: also abogada
+
+[farmer]
+ex: The *farmer* sells his apples here. | Der *Bauer* verkauft hier seine Äpfel. | El *agricultor* vende aquí sus manzanas. | *Çiftçi* elmalarını burada satıyor.
+de: also Landwirt, Bäuerin; pl Bauern; acc.sg Bauern
+es: also granjero, campesino, agricultora
+
+[salary]
+ex: Her *salary* is very good. | Ihr *Gehalt* ist sehr gut. | Su *sueldo* es muy bueno. | *Maaşı* çok iyi.
+en: also pay; near wage
+de: also Lohn; pl Gehälter
+es: also salario
+tr: near ücret
+
+[board.classroom]
+ex: The teacher writes on the *board*. | Der Lehrer schreibt an die *Tafel*. | El profesor escribe en la *pizarra*. | Öğretmen *tahtaya* yazıyor.
+en: also blackboard, whiteboard
+de: near Whiteboard; pl Tafeln
+es: also pizarrón, tablero
+
+[pencil]
+ex: There is a *pencil* on the table. | Auf dem Tisch liegt ein *Bleistift*. | Hay un *lápiz* en la mesa. | Masada bir *kurşun kalem* var.
+en: near pen
+de: near Stift; pl Bleistifte
+es: near bolígrafo
+tr: near kalem
+
+[dictionary]
+ex: The word is not in the *dictionary*. | Das Wort steht nicht im *Wörterbuch*. | La palabra no está en el *diccionario*. | Kelime *sözlükte* yok.
+de: pl Wörterbücher
+
+[page]
+ex: The answer is on *page* ten. | Die Antwort steht auf *Seite* zehn. | La respuesta está en la *página* diez. | Cevap onuncu *sayfada*.
+de: pl Seiten
+
+[text]
+ex: Read the *text*, please. | Lesen Sie bitte den *Text*. | Lea el *texto*, por favor. | *Metni* okuyun, lütfen.
+de: pl Texte
+
+[letter.post]
+ex: She writes long *letters*. | Sie schreibt lange *Briefe*. | Escribe *cartas* largas. | Uzun *mektuplar* yazıyor.
+de: pl Briefe
+
+[letter.alphabet]
+ex: My name has four *letters*. | Mein Name hat vier *Buchstaben*. | Mi nombre tiene cuatro *letras*. | Adımda dört *harf* var.
+de: pl Buchstaben; acc.sg Buchstaben
+
+[exercise]
+ex: This *exercise* is easy. | Diese *Übung* ist einfach. | Este *ejercicio* es fácil. | Bu *alıştırma* kolay.
+de: also Aufgabe; pl Übungen
+tr: also egzersiz
+
+[mistake]
+ex: There is a *mistake* in the text. | Im Text ist ein *Fehler*. | Hay un *error* en el texto. | Metinde bir *hata* var.
+en: also error
+de: pl Fehler
+es: also falta, equivocación
+tr: also yanlış
+
+[example]
+ex: Can you give me an *example*? | Kannst du mir ein *Beispiel* geben? | ¿Puedes darme un *ejemplo*? | Bana bir *örnek* verebilir misin?
+de: pl Beispiele
+
+[course]
+ex: The *course* costs a hundred euros. | Der *Kurs* kostet hundert Euro. | El *curso* cuesta cien euros. | *Kurs* yüz avro.
+en: near class
+de: pl Kurse
+es: near clase
+
+[classroom]
+ex: The *classroom* is empty. | Das *Klassenzimmer* ist leer. | El *aula* está vacía. | *Sınıf* boş.
+de: also Klassenraum; pl Klassenzimmer
+es: also clase, salón de clases
+tr: also derslik
+
+[mathematics]
+ex: *Mathematics* is not easy. | *Mathematik* ist nicht einfach. | Las *matemáticas* no son fáciles. | *Matematik* kolay değil.
+en: also maths, math; pl -
+de: also Mathe; pl -
+tr: pl -
+
+[translate]
+ex: I'm *translating* a text. | Ich *übersetze* einen Text. | *Traduzco* un texto. | Bir metin *çeviriyorum*.
+tr: also tercüme etmek
+
+[practise]
+ex: We *practise* every day. | Wir *üben* jeden Tag. | *Practicamos* todos los días. | Her gün *pratik yapıyoruz*.
+en: also practice
+tr: also alıştırma yapmak
+
+[teach]
+ex: She *teaches* English. | Sie *unterrichtet* Englisch. | *Enseña* inglés. | İngilizce *öğretiyor*.
+de: also lehren, beibringen
+es: also dar clases
+tr: also ders vermek
+
+[pass.exam]
+ex: I want to *pass* the exam. | Ich will die Prüfung *bestehen*. | Quiero *aprobar* el examen. | Sınavı *geçmek* istiyorum.
+de: also schaffen
+es: also pasar
+
+[mean.verb]
+ex: What does this word *mean*? | Was *bedeutet* dieses Wort? | ¿Qué *significa* esta palabra? | Bu kelime ne *anlama geliyor*?
+de: also heißen
+es: also querer decir
+tr: also demek, ifade etmek
+
+[print]
+ex: I want to *print* the ticket. | Ich will die Fahrkarte *drucken*. | Quiero *imprimir* el billete. | Bileti *yazdırmak* istiyorum.
+en: also print out
+de: also ausdrucken
+tr: also basmak, çıktı almak
+
+[correct.verb]
+ex: The teacher *corrects* the homework. | Der Lehrer *korrigiert* die Hausaufgaben. | El profesor *corrige* los deberes. | Öğretmen ödevi *düzeltiyor*.
+de: also verbessern
+
+[pay-attention]
+ex: You must *pay attention* now. | Du musst jetzt *aufpassen*. | Ahora tienes que *prestar atención*. | Şimdi *dikkat etmek* lazım.
+de: also achtgeben
+es: also poner atención, atender
+
+[mobile-phone]
+ex: My *mobile phone* is new. | Mein *Handy* ist neu. | Mi *móvil* es nuevo. | *Cep telefonum* yeni.
+en: also mobile, cell phone, smartphone
+de: also Mobiltelefon, Smartphone; pl Handys
+es: also celular, teléfono móvil, smartphone
+tr: also akıllı telefon, cep
+
+[website]
+ex: The *website* is in English. | Die *Website* ist auf Englisch. | La *página web* está en inglés. | *Web sitesi* İngilizce.
+de: also Webseite, Internetseite; pl Websites
+es: also sitio web, web; pl páginas web
+tr: also internet sitesi, site
+
+[password]
+ex: This *password* is not safe. | Dieses *Passwort* ist nicht sicher. | Esta *contraseña* no es segura. | Bu *şifre* güvenli değil.
+de: also Kennwort; pl Passwörter
+es: also clave
+tr: also parola
+
+[screen]
+ex: The *screen* is too small. | Der *Bildschirm* ist zu klein. | La *pantalla* es demasiado pequeña. | *Ekran* çok küçük.
+en: near monitor
+de: also Display; near Monitor; pl Bildschirme
+es: near monitor
+
+[busy]
+ex: My mother is very *busy*. | Meine Mutter ist sehr *beschäftigt*. | Mi madre está muy *ocupada*. | Annem çok *meşgul*.
+tr: also yoğun
+
+[unemployed]
+ex: His brother is *unemployed*. | Sein Bruder ist *arbeitslos*. | Su hermano está *desempleado*. | Erkek kardeşi *işsiz*.
+en: also out of work, jobless
+es: also en paro, parado, sin trabajo
+
+[experience]
+ex: She has a lot of *experience*. | Sie hat viel *Erfahrung*. | Tiene mucha *experiencia*. | Çok *deneyimi* var.
+de: pl Erfahrungen
+tr: also tecrübe
+
+[idea]
+ex: That's a good *idea*. | Das ist eine gute *Idee*. | Es una buena *idea*. | Bu iyi bir *fikir*.
+de: pl Ideen
+
+[information]
+ex: I need more *information*. | Ich brauche mehr *Informationen*. | Necesito más *información*. | Daha fazla *bilgiye* ihtiyacım var.
+en: pl -
+de: also Auskunft; pl Informationen
+
+[mark.school]
+ex: That's a good *mark*. | Das ist eine gute *Note*. | Es una buena *nota*. | Bu iyi bir *not*.
+en: also grade
+de: also Zensur; pl Noten
+es: also calificación
+
+[use]
+ex: Many people *use* this website. | Viele Leute *benutzen* diese Website. | Mucha gente *usa* esta página web. | Bu siteyi çok kişi *kullanıyor*.
+de: also verwenden, gebrauchen, nutzen; var benützen
+es: also utilizar
+
+[try]
+ex: She *tries* everything. | Sie *versucht* alles. | Lo *intenta* todo. | Her şeyi *deniyor*.
+de: also probieren
+es: also probar, tratar
+tr: also çalışmak
+
+[plan.noun]
+ex: The *plan* is very simple. | Der *Plan* ist sehr einfach. | El *plan* es muy sencillo. | *Plan* çok basit.
+de: pl Pläne
+
+[make]
+ex: We're *making* a cake. | Wir *machen* einen Kuchen. | *Hacemos* una tarta. | Bir pasta *yapıyoruz*.
+en: near do
+tr: near etmek

@@ -1,0 +1,6 @@
+[swimsuit]
+ex: My *swimsuit* is still wet. | Mein *Badeanzug* ist noch nass. | Mi *bañador* todavía está mojado. | *Mayom* hâlâ ıslak.
+en: also bathing suit, swimming costume
+de: near Badehose, Bikini; pl Badeanzüge
+es: also traje de baño, malla; near bikini
+tr: near bikini
