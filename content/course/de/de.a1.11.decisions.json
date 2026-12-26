@@ -1,0 +1,5 @@
+[
+  {"item":"de.a1.11.10","answer":"den","reason":"Wrong: the milk is there already and does not move, so in takes the dative, dem."},
+  {"item":"de.a1.11.12","answer":"an","reason":"Wrong: Tisch needs its article here. It is am Tisch or an dem Tisch."},
+  {"item":"de.a1.11.15","answer":"an","reason":"Wrong: Meer needs its article here. It is ans Meer or an das Meer, and an is only the cue."}
+]

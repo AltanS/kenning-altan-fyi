@@ -1,0 +1,4 @@
+[
+  {"item":"de.a1.07.05","answer":"Deniz will einen Kaffee trinken.","reason":"Right German, but this is a choose item and the sentence is not one of the options, so no learner can give it."},
+  {"item":"de.a1.07.23","answer":"Willst du Eve besuchen?","reason":"Wrong: the solver read the Turkish word eve, which means home, as a name."}
+]

@@ -1,3 +1,5 @@
 [
-  {"item":"de.a1.04.05","answer":"Morgens trinke ich Kaffee.","reason":"Right German, but this is a choose item and the sentence is not one of the options, so no learner can give it."}
+  {"item":"de.a1.04.05","answer":"Morgens trinke ich Kaffee.","reason":"Right German, but this is a choose item and the sentence is not one of the options, so no learner can give it."},
+  {"item":"de.a1.04.05","answer":"Ich trinke morgens Kaffee.","reason":"Right German, but this is a choose item and the sentence is not one of the options, so no learner can give it."},
+  {"item":"de.a1.04.24","answer":"Hoy Felix está en casa.","reason":"Not German: the solver copied the Spanish gloss."}
 ]

@@ -1,0 +1,7 @@
+[
+  {"item":"de.a1.03.01","answer":"Der Tisch ist alt.","reason":"The solver wrote more than the gap takes. Its answer holds the right option, Der."},
+  {"item":"de.a1.03.03","answer":"Sie ist sehr schön.","reason":"Wrong: it is der Stuhl, so the word is er. Sie would point to a die word."},
+  {"item":"de.a1.03.04","answer":"aber sie ist schön.","reason":"The solver wrote more than the gap takes. Its answer holds the right option, sie."},
+  {"item":"de.a1.03.05","answer":"das Buch","reason":"The solver wrote more than the gap takes. Its answer holds the right option, das."},
+  {"item":"de.a1.03.17","answer":"es","reason":"Wrong: it is der Kaffee, so the word is er. Es would point to a das word."}
+]

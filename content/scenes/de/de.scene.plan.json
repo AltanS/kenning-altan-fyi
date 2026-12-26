@@ -11,9 +11,9 @@
     {
       "id": "yes",
       "say": {"en": "Say that you have time or that you will come.", "de": "Sag, dass du Zeit hast oder mitkommst."},
-      "phrases": ["habe ich zeit", "ich habe zeit", "ich habe * zeit", "ich komme * mit"],
-      "model": "Ich habe am Samstag Zeit.",
-      "gloss": {"en": "I have time on Saturday.", "es": "Tengo tiempo el sábado.", "tr": "Cumartesi günü vaktim var."}
+      "phrases": ["habe zeit", "habe * zeit", "komme mit", "komme * mit", "komme auch", "ja gern", "ja sehr gern"],
+      "model": "Ja, ich habe Zeit.",
+      "gloss": {"en": "Yes, I have time.", "es": "Sí, tengo tiempo.", "tr": "Evet, vaktim var."}
     },
     {
       "id": "start",
@@ -25,14 +25,14 @@
     {
       "id": "pickup",
       "say": {"en": "Offer to pick Tom up.", "de": "Biete an, Tom abzuholen."},
-      "phrases": ["ich kann dich * abholen", "ich kann dich abholen", "ich hole dich * ab", "ich hole dich ab"],
-      "model": "Ich kann dich abholen.",
-      "gloss": {"en": "I can pick you up.", "es": "Puedo pasar a recogerte.", "tr": "Seni alabilirim."}
+      "phrases": ["dich abholen", "kann * abholen", "hole * ab"],
+      "model": "Ich hole dich ab.",
+      "gloss": {"en": "I will pick you up.", "es": "Paso a recogerte.", "tr": "Seni alırım."}
     },
     {
       "id": "time",
       "say": {"en": "Say when you are coming.", "de": "Sag, wann du kommst."},
-      "phrases": ["um halb *", "um * uhr", "ich komme um *"],
+      "phrases": ["um sieben", "um halb *", "komme um *", "komme * um *", "um * komme ich"],
       "model": "Ich komme um sieben Uhr.",
       "gloss": {"en": "I am coming at seven o'clock.", "es": "Voy a las siete.", "tr": "Saat yedide geliyorum."}
     }
@@ -167,10 +167,13 @@
           {
             "id": "yes",
             "phrases": [
-              "ich komme mit",
-              "ich komme * mit",
-              "habe ich zeit",
-              "ich habe * zeit"
+              "komme mit",
+              "komme * mit",
+              "komme auch",
+              "habe zeit",
+              "habe * zeit",
+              "ja gern",
+              "ja sehr gern"
             ],
             "note": "Die andere Person hat am Samstag Zeit und kommt mit.",
             "say": "Schön, das freut mich!"
@@ -190,7 +193,9 @@
           {
             "id": "collect",
             "phrases": [
-              "dich abholen"
+              "dich abholen",
+              "kann * abholen",
+              "hole * ab"
             ],
             "note": "Die andere Person holt dich ab.",
             "say": "Das ist nett, danke!"

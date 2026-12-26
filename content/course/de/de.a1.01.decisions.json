@@ -1,3 +1,5 @@
 [
-  {"item":"de.a1.01.02","answer":"Sie ist Spanierin.","reason":"Right German, but this is a choose item and the sentence is not one of the options, so no learner can give it."}
+  {"item":"de.a1.01.02","answer":"Sie ist Spanierin.","reason":"Right German, but this is a choose item and the sentence is not one of the options, so no learner can give it."},
+  {"item":"de.a1.01.03","answer":"Ich bin dreißig Jahre alt.","reason":"The same sentence as the key, with the number as a word. This is a choose item and the key is the only such option."},
+  {"item":"de.a1.01.23","answer":"Wie heißen Sie?","reason":"Another question: it asks for the name. The gloss asks where the person comes from."}
 ]

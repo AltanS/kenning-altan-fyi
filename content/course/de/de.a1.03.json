@@ -211,9 +211,9 @@
     },
     {
       "id": "de.a1.03.17", "type": "gap",
-      "sentence": "Der Kaffee ist gut, aber ___ ist kalt.",
+      "sentence": "Der Kaffee ist gut, aber ___ ist teuer.",
       "cue": "er, sie, es",
-      "gloss": {"en": "The coffee is good, but it is cold.", "es": "El café está bueno, pero está frío.", "tr": "Kahve güzel ama soğuk."},
+      "gloss": {"en": "The coffee is good, but it is expensive.", "es": "El café está bueno, pero es caro.", "tr": "Kahve güzel ama pahalı."},
       "accepted": ["er"],
       "wrong": [
         {"answer": "[es|sie]", "tag": "de.gender.thing-pronoun"}
