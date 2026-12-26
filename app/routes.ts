@@ -156,244 +156,170 @@ export default [
   route('/api/rooms/:id/retry', 'routes/api.rooms.$id.retry.ts'),
 
   // =============================================================================
-  // App Shell (sidebar, mobile drawer, bottom tab bar)
+  // The app: one static document, everything runs in the browser
   // =============================================================================
+  // THE PATHS IN THIS BLOCK ARE `APP_PATHS` of `app/lib/shell/contract.ts`, and
+  // a test holds the two together. Express answers every one of them with the
+  // same bytes, so no route here may export a `loader` or an `action`, and none
+  // needs an account: what a screen shows is on the device.
   layout('routes/_app.tsx', { id: '_app' }, [
-    // ── The public half of the shell ────────────────────────────────────
-    // Everything directly under `_app` renders for a signed-out visitor. The
-    // gated half is the `_app.gated.tsx` block below, and the nesting is what
-    // classifies a route: `app/lib/route-classification.ts` records the same
-    // fact in one readable place, and a unit test fails when a route file
-    // exists in neither.
-    //
-    // IT IS A SHORT LIST SINCE M199. The front door a stranger meets is
-    // `/welcome`, in the `_public` layout at the foot of this file, and it is
-    // a small card with no sidebar, no language bar and no mode switch. Until
-    // then a signed-out visitor was handed the whole app shell around a
-    // screen on which every control refused them.
-    //
-    // THE INDEX IS STILL HERE, AND IT IS NO LONGER OPEN. A route can only sit
-    // in ONE layout, and `/` has to keep the app shell for the reader who is
-    // signed in, so it cannot move into the gated block the way the alias
-    // below did. Its rule is therefore the request-keyed one at the top of
-    // `routes/translate.tsx`'s loader, and it now refuses a signed-out caller
-    // twice over: an empty `q` goes to `/welcome`, any other `q` goes to
-    // `/sign-in?next=` so a shared result link still lands on its result.
-    index('routes/translate.tsx'),
-    // `/search` is the route id `/translate` carried until earlier today. A
-    // rename is invisible to a tab already open, a bookmark, or a `?next=`
-    // already in flight from the account gate, so all three landed on a 404
-    // the moment the rename shipped. This one hop, `301`, keeps the query
-    // string: see `routes/search-redirect.ts`.
-    route('/search', 'routes/search-redirect.ts'),
-    // The two doors, inside the app shell rather than in `_public`, because a
-    // visitor arriving at one is already looking at the product. Both stay
-    // PUBLIC: they are the front door a stranger walks through, and a
-    // gate in front of the sign-in page is a gate nobody can ever pass.
-    //
-    // THE PATHS NAME THE ACCOUNT, NOT THE SYNC. They were `/sync/setup` and
-    // `/sync/login` until M189, which asked a newcomer to configure a feature
-    // before they had an account for it to apply to. Sync is a consequence of
-    // holding an account, never a thing a reader sets up. The two redirect hops
-    // that kept the old paths alive went with the invite links they preserved
-    // (M191): an invite token was the only reason a query string had to survive
-    // a hop, and there are no invites now.
-    // The five doors live OUTSIDE this shell, under `_auth-shell` below. The
-    // sidebar this layout opens is 256px wide for everybody, and a card
-    // centred inside the remaining column sits 128px right of the viewport
-    // centre, which a browser walk measured on 2026-09-04.
-    //
+    index('routes/_app.home.tsx'),
+    route('/practice', 'routes/practice.tsx'),
+    route('/practice/session', 'routes/practice.session.tsx'),
+    route('/practice/course', 'routes/practice.course.tsx'),
+    route('/practice/course/:unitId', 'routes/practice.course.$unitId.tsx'),
+    route('/practice/talk/:sceneId', 'routes/practice.talk.$sceneId.tsx'),
+    route('/saved', 'routes/saved.tsx'),
+    route('/notes', 'routes/notes.tsx'),
+    route('/notes/:id', 'routes/notes.$id.tsx'),
+    route('/check', 'routes/check.tsx'),
+    // Where the service worker sends a server page that it could not reach.
+    route('/offline', 'routes/offline.tsx'),
+
+    // The earlier screens that never had a server loader. They read the device's
+    // own store, and they stay until Practice and Notebook have taken over what
+    // they do. Then `redirects.tsx` answers their paths.
+    route('/lists', 'routes/lists.tsx'),
+    route('/lists/:listId', 'routes/lists.$listId.tsx'),
+    route('/lists/:listId/review', 'routes/lists.$listId.review.tsx'),
+    // The daily nudge's session. The three words it picks come from ANY list,
+    // so there is no list id to hang them off: the entry ids travel in
+    // `?entries=`, and the screen resolves them against the device's own store.
+    route('/review', 'routes/review.tsx'),
+    route('/favourites', 'routes/favourites.tsx'),
+    // Favourites come from the device and the rest of the deck from
+    // `/api/quiz-deck`, so offline it is a shorter deck, not an error.
+    route('/quiz', 'routes/quiz.tsx'),
+
+    // Every other old app path (`APP_REDIRECTS` of the contract).
+    route('/search', 'routes/redirects.tsx'),
+  ]),
+
+  // =============================================================================
+  // Pages that the server writes for each request
+  // =============================================================================
+  layout('routes/_doc.tsx', { id: '_doc' }, [
     // POST only, and it has no component, so it needs no chrome. Its loader
     // answers a GET with a redirect and changes nothing, because a URL that
     // signs you out is a URL an image tag can visit. Its `clientAction` is what
     // empties the device, which is why signing out is a route of its own rather
     // than an intent on `/account`.
     route('/sign-out', 'routes/sign-out.tsx'),
-    // Public, and it reports the signed-out state rather than ending it. Its
-    // loader already answers `null` for an anonymous visitor and never
-    // redirects, which is the contract a public account screen needs.
-    route('/account', 'routes/account.tsx'),
-    // Inside `_app` so the offline fallback carries the same chrome as the
-    // other shell routes the service worker precaches. It has no loader and no
-    // action, so it renders with no network at all, which is also why it can
-    // never be gated: a session cannot be resolved with the network off.
-    route('/offline', 'routes/offline.tsx'),
 
-    // ── The gated half (M184, ADR-0009) ─────────────────────────────────
-    // A pathless layout carrying `authMiddleware`. Every route in here has
-    // NO public surface to preserve, so a layout-level redirect is the right
-    // shape for it. See `routes/_app.gated.tsx` for why the middleware cannot
-    // sit on `_app.tsx` itself.
-    layout('routes/_app.gated.tsx', { id: '_app_gated' }, [
-      // `/translate` renders the SAME module as the index route above, under a
-      // second id. React Router's typegen emits ONE `+types/translate` whose
-      // `Matches` is a union of both ids. `/search` WAS this route's id until
-      // M187, and an open tab, a bookmark and a `?next=` in flight all still
-      // pointed at it, so it redirects rather than 404ing (see the public half
-      // above).
-      //
-      // THE ALIAS IS GATED FROM HERE SINCE M199, AND THE INDEX IS NOT. That
-      // asymmetry is deliberate and it is not a hole. `/translate` has no
-      // public half left to preserve: the screen a signed-out visitor is owed
-      // is `/welcome`, and nobody reaches the alias without already knowing
-      // the product. The index cannot follow it in, because a route sits in
-      // one layout and `/` must stay inside the app shell for the reader who
-      // is signed in. The rule that refuses a stranger at `/` therefore stays
-      // in the shared loader, where it is keyed on the REQUEST: this layout is
-      // a SECOND gate over one of the two ids, never the only one. Deleting
-      // the loader rule and trusting this line would reopen `/?q=`, which is
-      // the exact hole M184 exists to close.
-      route('/translate', 'routes/translate.tsx', { id: 'translate-alias' }),
-      // The translator's sibling (M198): a free-text question about words, in,
-      // and a structured explanation out. GATED BY THIS LAYOUT since M199. It
-      // sat in the public half until then, on the argument that its empty-`q`
-      // state was a landing screen a stranger could read for free; `/welcome`
-      // is that screen now, and it says the same thing in one card instead of
-      // in the whole app shell. The request-keyed rule inside `explain.tsx`'s
-      // own loader is left exactly as it was: it is redundant under this
-      // layout and it is harmless, and it is the thing that still holds if the
-      // route is ever moved back out.
-      route('/explain', 'routes/explain.tsx'),
-      // What this reader has asked, and one page per question (M198). The rows
-      // live in `explanation_asks`, which carries the reader; the ANSWERS live
-      // in the readerless `explanations` ledger and are joined on the cache key
-      // the two already share. Gated like every other personal screen, and here
-      // the gate is doing real work: these rows are free text a person typed.
-      route('/explanations', 'routes/explanations.tsx'),
-      route('/explanations/:id', 'routes/explanations.$id.tsx'),
-      route('/entry/:headwordId', 'routes/entry.$headwordId.tsx'),
+    // ── In the app's own chrome ──────────────────────────────────────────
+    layout('routes/_doc.screens.tsx', { id: '_doc_screens' }, [
+      // Public, and it reports the signed-out state rather than ending it. Its
+      // loader already answers `null` for an anonymous visitor and never
+      // redirects, which is the contract a public account screen needs.
+      route('/account', 'routes/account.tsx'),
+      // Attribution is a licence obligation, so it has to be readable by anybody
+      // who can see the data, and that is everybody now.
       route('/attribution', 'routes/attribution.tsx'),
-      route('/lists', 'routes/lists.tsx'),
-      // Client only, like `/lists` itself: it reads the device's own store and
-      // has no server loader, so it works with the network off. The service
-      // worker does not precache it, so a HARD reload here while offline lands
-      // on `/offline`; an in-app navigation from `/lists` does not.
-      route('/lists/:listId', 'routes/lists.$listId.tsx'),
-      // The flashcard loop over one list. Client only for the same reasons, and
-      // for one more: a review session must not stall on a fetch between cards.
-      route('/lists/:listId/review', 'routes/lists.$listId.review.tsx'),
-      // Topic rooms: a model writes the vocabulary, sentences and usage rules
-      // for a topic, two more model calls review it, and the reader keeps what
-      // survived. The rows are per reader and live on the server.
-      route('/rooms', 'routes/rooms.tsx'),
-      route('/rooms/:id', 'routes/rooms.$id.tsx'),
-      // The daily nudge's session. The three words it picks come from ANY list,
-      // so there is no list id to hang them off: the entry ids travel in
-      // `?entries=`, and the screen resolves them against the device's own store.
-      route('/review', 'routes/review.tsx'),
-      // Client only for the same reason `/lists` is: the rows are in this
-      // device's own store. They SYNC, unlike history, but the server holds
-      // them as one opaque document and never as rows, so there is still
-      // nothing here for a server loader to read.
-      route('/favourites', 'routes/favourites.tsx'),
-      route('/history', 'routes/history.tsx'),
-      // The dynamic quiz: favourites, history and answered explanations
-      // merged into one flip-card session, topped up from the shared scaffold
-      // pool when a pair is thin (M203). Client only, like `/favourites`
-      // beside it: favourites live in this device's own store and the server
-      // has no query for them, so the loader reads local rows AND calls
-      // `/api/quiz-deck` for the server half.
-      route('/quiz', 'routes/quiz.tsx'),
-      route('/settings', 'routes/settings.tsx'),
 
-      // The new screens of the local-first app, at the addresses that
-      // `app/lib/shell/contract.ts` names. Each file is a placeholder that its
-      // builder replaces, and nothing links here yet. They have no server loader
-      // and no server action, and none may be added: they move under a static
-      // shell that a server never renders per reader.
-      route('/practice', 'routes/practice.tsx'),
-      route('/practice/session', 'routes/practice.session.tsx'),
-      route('/practice/course', 'routes/practice.course.tsx'),
-      route('/practice/course/:unitId', 'routes/practice.course.$unitId.tsx'),
-      route('/practice/talk/:sceneId', 'routes/practice.talk.$sceneId.tsx'),
-      route('/saved', 'routes/saved.tsx'),
-      route('/notes', 'routes/notes.tsx'),
-      route('/notes/:id', 'routes/notes.$id.tsx'),
-      route('/check', 'routes/check.tsx'),
+      // TRANSITION, from here to the end of this layout: the old screens that
+      // still read a loader (`SERVER_SCREENS` of the contract). Whoever removes
+      // the loader moves the route up under `_app`.
+      //
+      // `/translate` STAYS OUTSIDE THE GATED BLOCK. Its own loader decides per
+      // request: an empty `q` without an account goes to `/welcome`, any other
+      // `q` to `/sign-in?next=`. Behind the gate a stranger who opens the app
+      // would land on a sign-in form instead of the front door.
+      route('/translate', 'routes/translate.tsx'),
+      layout('routes/_app.gated.tsx', { id: '_app_gated' }, [
+        route('/explain', 'routes/explain.tsx'),
+        // What this reader has asked, and one page per question (M198). The rows
+        // live in `explanation_asks`, which carries the reader; the ANSWERS live
+        // in the readerless `explanations` ledger. The gate is doing real work
+        // here: these rows are free text a person typed.
+        route('/explanations', 'routes/explanations.tsx'),
+        route('/explanations/:id', 'routes/explanations.$id.tsx'),
+        route('/entry/:headwordId', 'routes/entry.$headwordId.tsx'),
+        route('/rooms', 'routes/rooms.tsx'),
+        route('/rooms/:id', 'routes/rooms.$id.tsx'),
+        route('/history', 'routes/history.tsx'),
+        route('/settings', 'routes/settings.tsx'),
+      ]),
     ]),
-  ]),
 
-  // =============================================================================
-  // The account doors (M191/03)
-  // =============================================================================
-  // The same viewport-centred chrome `/legal/*` uses, and no navigation
-  // sidebar. See `routes/_auth-shell.tsx` for why these five are not in the app
-  // shell, and why `/account` still is.
-  //
-  // ALL FIVE ARE PUBLIC AND ALL FIVE MUST BE. A reader creating an account has
-  // no session, a reader clicking a confirmation link has none by definition,
-  // and a reader clicking a reset link has one they cannot use. A gate in front
-  // of any of them is a gate nobody can ever pass.
-  layout('routes/_auth-shell.tsx', { id: '_auth_shell' }, [
-    route('/sign-up', 'routes/sign-up.tsx'),
-    route('/sign-in', 'routes/sign-in.tsx'),
-    route('/verify-email', 'routes/verify-email.tsx'),
-    route('/forgot-password', 'routes/forgot-password.tsx'),
-    route('/reset-password', 'routes/reset-password.tsx'),
-  ]),
-
-  layout('routes/_public.tsx', { id: '_public' }, [
-    // The front door (M199). One card: what this product does, then the two
-    // doors. It is in `_public` and not in the app shell on purpose, and that
-    // is the whole change: a stranger used to be handed the sidebar, the
-    // language bar, the mode switch and the input card, and could operate none
-    // of them. This layout has no navigation at all, so there is nothing on
-    // screen here that refuses the reader looking at it.
+    // ── The account doors (M191/03) ──────────────────────────────────────
+    // The same viewport-centred chrome `/legal/*` uses, and no navigation
+    // sidebar. See `routes/_auth-shell.tsx` for why.
     //
-    // ITS LOADER SENDS A SIGNED-IN READER TO `/`. It refuses nobody: it
-    // answers a question the reader has already finished, exactly as
-    // `/sign-in` and `/sign-up` do.
-    route('/welcome', 'routes/welcome.tsx'),
+    // ALL FIVE ARE PUBLIC AND ALL FIVE MUST BE. A reader creating an account has
+    // no session, a reader clicking a confirmation link has none by definition,
+    // and a reader clicking a reset link has one they cannot use. A gate in front
+    // of any of them is a gate nobody can ever pass.
+    layout('routes/_auth-shell.tsx', { id: '_auth_shell' }, [
+      route('/sign-up', 'routes/sign-up.tsx'),
+      route('/sign-in', 'routes/sign-in.tsx'),
+      route('/verify-email', 'routes/verify-email.tsx'),
+      route('/forgot-password', 'routes/forgot-password.tsx'),
+      route('/reset-password', 'routes/reset-password.tsx'),
+    ]),
 
-    // The three legal documents, all under `/legal/` rather than at the root.
-    // One prefix keeps them together in a sitemap, in a footer and in a link
-    // somebody pastes into a support thread, and it leaves the root namespace
-    // to the product. `/terms` and `/privacy` used to sit at the root carrying
-    // the ts-factory-stack boilerplate, which described accounts, payment
-    // processors and profile data this product does not have; nothing links to
-    // the old paths, so they are gone rather than redirected.
-    route('/legal/imprint', 'routes/legal/imprint.tsx'),
-    route('/legal/privacy', 'routes/legal/privacy.tsx'),
-    route('/legal/terms', 'routes/legal/terms.tsx'),
+    layout('routes/_public.tsx', { id: '_public' }, [
+      // The front door (M199). One card: what this product does, then the two
+      // doors. It is in `_public` and not in the app shell on purpose, and that
+      // is the whole change: a stranger used to be handed the sidebar, the
+      // language bar, the mode switch and the input card, and could operate none
+      // of them. This layout has no navigation at all, so there is nothing on
+      // screen here that refuses the reader looking at it.
+      //
+      // ITS LOADER SENDS A SIGNED-IN READER TO `/`. It refuses nobody: it
+      // answers a question the reader has already finished, exactly as
+      // `/sign-in` and `/sign-up` do.
+      route('/welcome', 'routes/welcome.tsx'),
 
-    // The public browse section (M200): answered questions anyone may read,
-    // signed in or not. It is in `_public` rather than in the app shell for the
-    // reason `/welcome` is: the shell's sidebar offers lists, favourites and
-    // history, every one of them a dead end for a stranger. The two doors sit
-    // in the page's own body instead.
-    //
-    // ABOVE THE CATCH-ALL, because `route('*')` below matches everything and a
-    // route registered after it never runs.
-    //
-    // `:id` HERE IS `explanations.id`, a different id space from the private
-    // `/explanations/:id`, which addresses the reader's own ask log. The file
-    // names differ by the `browse.` prefix on purpose.
-    route('/browse/explanations', 'routes/browse.explanations.tsx'),
-    route('/browse/explanations/:id', 'routes/browse.explanations.$id.tsx'),
+      // The three legal documents, all under `/legal/` rather than at the root.
+      // One prefix keeps them together in a sitemap, in a footer and in a link
+      // somebody pastes into a support thread, and it leaves the root namespace
+      // to the product. `/terms` and `/privacy` used to sit at the root carrying
+      // the ts-factory-stack boilerplate, which described accounts, payment
+      // processors and profile data this product does not have; nothing links to
+      // the old paths, so they are gone rather than redirected.
+      route('/legal/imprint', 'routes/legal/imprint.tsx'),
+      route('/legal/privacy', 'routes/legal/privacy.tsx'),
+      route('/legal/terms', 'routes/legal/terms.tsx'),
 
-    // Catch-all: unmatched URLs get 404 inside the layout
-    route('*', 'routes/$.tsx'),
-  ]),
+      // The public browse section (M200): answered questions anyone may read,
+      // signed in or not. It is in `_public` rather than in the app shell for the
+      // reason `/welcome` is: the shell's sidebar offers lists, favourites and
+      // history, every one of them a dead end for a stranger. The two doors sit
+      // in the page's own body instead.
+      //
+      // ABOVE THE CATCH-ALL, because `route('*')` below matches everything and a
+      // route registered after it never runs.
+      //
+      // `:id` HERE IS `explanations.id`, a different id space from the private
+      // `/explanations/:id`, which addresses the reader's own ask log. The file
+      // names differ by the `browse.` prefix on purpose.
+      route('/browse/explanations', 'routes/browse.explanations.tsx'),
+      route('/browse/explanations/:id', 'routes/browse.explanations.$id.tsx'),
 
-  // =============================================================================
-  // Superadmin Routes (operator screens, no organization anywhere)
-  // =============================================================================
-  // A TOP-LEVEL LAYOUT SINCE M189. It used to nest under `_auth.tsx`, which
-  // demanded a linked `users` row on top of the account session; that file and
-  // the whole org surface below it are gone, so `_super.tsx` now carries the
-  // account resolution and the superadmin check itself.
-  layout('routes/_super.tsx', { id: '_super' }, [
-    // `/super` is a hop, not a screen. Three screens live here now, and a bare
-    // `/super` redirects to `/super/llm` rather than answering a 404.
-    route('/super', 'routes/super/index-redirect.ts'),
-    // The model configuration enrichment reads out of `app_settings`.
-    route('/super/llm', 'routes/super/llm.tsx'),
-    // The moderation queue for the public browse pages (M200): what readers
-    // have reported, and what has been taken down. A hide is written against
-    // the question's own cache key, so the ledger row itself is never touched.
-    route('/super/explanations', 'routes/super/explanations.tsx'),
-    // What the server believes the caller's IP is, for checking the
-    // `TRUST_PROXY` hop count against a live reverse proxy.
-    route('/super/whoami-ip', 'routes/super/whoami-ip.tsx'),
+      // Catch-all: unmatched URLs get 404 inside the layout
+      route('*', 'routes/$.tsx'),
+    ]),
+
+    // =============================================================================
+    // Superadmin Routes (operator screens, no organization anywhere)
+    // =============================================================================
+    // A TOP-LEVEL LAYOUT SINCE M189. It used to nest under `_auth.tsx`, which
+    // demanded a linked `users` row on top of the account session; that file and
+    // the whole org surface below it are gone, so `_super.tsx` now carries the
+    // account resolution and the superadmin check itself.
+    layout('routes/_super.tsx', { id: '_super' }, [
+      // `/super` is a hop, not a screen. Three screens live here now, and a bare
+      // `/super` redirects to `/super/llm` rather than answering a 404.
+      route('/super', 'routes/super/index-redirect.ts'),
+      // The model configuration enrichment reads out of `app_settings`.
+      route('/super/llm', 'routes/super/llm.tsx'),
+      // The moderation queue for the public browse pages (M200): what readers
+      // have reported, and what has been taken down. A hide is written against
+      // the question's own cache key, so the ledger row itself is never touched.
+      route('/super/explanations', 'routes/super/explanations.tsx'),
+      // What the server believes the caller's IP is, for checking the
+      // `TRUST_PROXY` hop count against a live reverse proxy.
+      route('/super/whoami-ip', 'routes/super/whoami-ip.tsx'),
+    ]),
   ]),
 ] satisfies RouteConfig;

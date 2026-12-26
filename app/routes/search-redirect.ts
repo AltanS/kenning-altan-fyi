@@ -1,5 +1,4 @@
-import { redirect } from 'react-router';
-import type { Route } from './+types/search-redirect';
+import { redirect, type LoaderFunctionArgs } from 'react-router';
 
 /**
  * `/search` was the route id `/translate` carried until earlier today. The
@@ -22,7 +21,7 @@ import type { Route } from './+types/search-redirect';
  * own loader (see `app/lib/route-classification.ts`), so this file adds no
  * check of its own.
  */
-export function loader({ request }: Route.LoaderArgs): Response {
+export function loader({ request }: LoaderFunctionArgs): Response {
   const { search } = new URL(request.url);
   return redirect(`/translate${search}`, 301);
 }

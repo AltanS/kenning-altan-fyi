@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { useLocation, useMatches, useNavigation, useRouteLoaderData } from 'react-router';
+import { useLocation, useMatches, useNavigation } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { ArrowLeft, Menu } from 'lucide-react';
 import { Link } from '#app/components/link';
@@ -7,6 +7,7 @@ import { AvatarMenu } from '#app/components/avatar-menu';
 import { APP_NAME } from '#app/lib/app-name';
 import { KenningMark } from '#app/components/kenning-mark';
 import { routeTitle } from '#app/lib/route-title';
+import { hasTabBar } from '#app/lib/shell/contract';
 import { cn } from '#app/lib/utils';
 import { useEffectiveUserId } from '#app/hooks/use-effective-user-id';
 import { useInstallPrompt } from '#app/hooks/use-install-prompt';
@@ -15,8 +16,10 @@ import {
   AppSidebar,
   installNavigationAction,
   navigationItems,
+  primaryNavigationItems,
+  useIsSuperadmin,
+  visibleEarlierNavigationItems,
   visibleFooterNavigationItems,
-  visiblePrimaryNavigationItems,
   type NavigationItem,
 } from './app-sidebar';
 import { BottomNav } from './bottom-nav';
@@ -130,12 +133,10 @@ function NavDrawer() {
   const close = (): void => setIsOpen(false);
   const activeHref = activeNavigationHref(location.pathname);
   // Same source and same convenience-not-a-gate reasoning as `AppSidebar`.
-  const rootData = useRouteLoaderData<{ isSuperadmin: boolean }>('root');
-  const footerItems = visibleFooterNavigationItems(rootData?.isSuperadmin ?? false);
+  const footerItems = visibleFooterNavigationItems(useIsSuperadmin());
   // The effective id, so a reader who is still signed in keeps the drawer rows
   // while offline. See `useEffectiveUserId`.
-  const userId = useEffectiveUserId();
-  const primaryItems = visiblePrimaryNavigationItems(userId !== null);
+  const earlierItems = visibleEarlierNavigationItems(useEffectiveUserId() !== null);
 
   return (
     <Sheet open={isOpen} onOpenChange={setIsOpen}>
@@ -163,14 +164,16 @@ function NavDrawer() {
           <SheetDescription className="sr-only">{t('nav.drawerDescription')}</SheetDescription>
         </SheetHeader>
         <nav className="flex flex-col gap-1 p-2">
-          {primaryItems.map((item) => (
+          {primaryNavigationItems.map((item) => (
             <DrawerRow key={item.to} item={item} isActive={activeHref === item.to} onNavigate={close} />
           ))}
-          {/* The same footer separation the sidebar draws: the things you set
-              once sit below a rule, not among the places you go every day. It
-              separates nothing for a signed-out reader, who has no primary
-              rows, so it is drawn only when there is something above it. */}
-          {primaryItems.length > 0 && <Separator className="my-2" />}
+          {/* The same two rules the sidebar draws: the earlier screens under
+              the three places, and the things you set once under both. */}
+          <Separator className="my-2" />
+          {earlierItems.map((item) => (
+            <DrawerRow key={item.to} item={item} isActive={activeHref === item.to} onNavigate={close} />
+          ))}
+          <Separator className="my-2" />
           {footerItems.map((item) => (
             <DrawerRow key={item.to} item={item} isActive={activeHref === item.to} onNavigate={close} />
           ))}
@@ -178,6 +181,29 @@ function NavDrawer() {
         </nav>
       </SheetContent>
     </Sheet>
+  );
+}
+
+/**
+ * The chrome with nothing in it, which is what the static app document shows
+ * until the screen is there.
+ *
+ * NO WORD AND NO CONTROL. The same bytes go out for every address, language and
+ * reader, so anything readable here would be wrong for somebody. The boxes have
+ * the sizes of the real ones, so nothing moves when they arrive.
+ */
+export function AppFrame() {
+  return (
+    <div className="flex min-h-svh w-full" aria-hidden="true">
+      <div className="hidden w-64 shrink-0 border-r bg-sidebar md:block">
+        <div className="min-h-16 border-b border-brand-ink/20" />
+      </div>
+      <div className="flex min-w-0 flex-1 flex-col bg-background">
+        <div className="flex min-h-14 shrink-0 items-center border-b border-brand-ink/20 bg-card px-6 md:min-h-16">
+          <KenningMark className="size-7 md:hidden" />
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -209,10 +235,9 @@ function InnerContent({ title, backTo, children }: { title?: string; backTo?: st
   const location = useLocation();
   const matches = useMatches();
   // THE BOTTOM PADDING IS A CONTRACT WITH `BottomNav`, so it has to follow the
-  // same condition the bar does. The bar renders nothing for a signed-out
-  // reader, and 5rem of reserved space under a screen with no bar on it would
-  // be a visible empty gap at the foot of the screen.
-  const isSignedIn = useEffectiveUserId() !== null;
+  // same condition the bar does. 5rem of reserved space under a screen with no
+  // bar on it would be a visible empty gap at the foot of the screen.
+  const isAboveTabBar = hasTabBar(location.pathname);
   // When a route passes no title, two fallbacks answer for it, in order. A
   // route can name itself through a `handle` (see `#app/lib/route-title`),
   // which is the only way a screen inside this layout can reach the header at
@@ -313,7 +338,7 @@ function InnerContent({ title, backTo, children }: { title?: string; backTo?: st
           // is the gutter every card in the well lines up against, and md and up
           // keeps the roomier 24px on both axes.
           'flex-1 px-4 py-3 md:p-6 md:pb-6',
-          isSignedIn ? 'pb-[calc(env(safe-area-inset-bottom)+5rem)]' : 'pb-6',
+          isAboveTabBar ? 'pb-[calc(env(safe-area-inset-bottom)+5rem)]' : 'pb-6',
         )}
       >
         {children}

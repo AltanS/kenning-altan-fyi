@@ -5,15 +5,17 @@
  * per-device preference, like the theme, so there is no server persistence.
  * No `users.settings.language` column, no `/api/language` resource route.
  *
- * That leaves the cookie doing exactly ONE job: it is the only signal the
- * server can read synchronously while producing the very first byte of HTML,
- * so `app/root.tsx`'s loader parses it to stamp `<html lang>` correctly on
- * first paint. It is written by the client (the language picker), never by a
- * server action. `localStorage` is the durable mirror, it survives cookie
- * eviction, and `selectLanguage` writes both so the two cannot drift.
+ * THE APP DECIDES IN THE BROWSER. Its document is one static file, so the head
+ * script (`app/lib/shell/head-script.ts`) picks the language before the first
+ * paint, from the cookie, then `localStorage`, then what the browser asks for.
  *
- * NOT httpOnly: the picker, the i18next detector and the first-visit boot
- * script in `root.tsx` all read and write it from the client.
+ * THE COOKIE IS FOR THE SERVER. Server pages and mails need the language while
+ * the first byte is written, and the cookie is the only copy a server can read.
+ * It is written by the client, never by a server action. `localStorage` is the
+ * durable mirror, it survives cookie eviction, and `selectLanguage` writes both
+ * so the two cannot drift.
+ *
+ * NOT httpOnly: the picker and the head script read and write it.
  *
  * Client- and server-safe: plain TS, no server-only imports, no `document`
  * access at module scope. The client helpers guard `document`/`localStorage`
@@ -22,7 +24,7 @@
 
 export const LANGUAGE_COOKIE = 'translate-language';
 
-/** Same key as the cookie so i18next's detector can use one lookup name for both. */
+/** The same name as the cookie: one preference, two copies. */
 export const LANGUAGE_STORAGE_KEY = 'translate-language';
 
 /** The languages the app ships translations for. `en` is the fallback for every missing key. */
@@ -58,6 +60,11 @@ export function isLanguageCode(value: UnvalidatedLanguage): value is LanguageCod
   return SUPPORTED_LANGUAGE_SET.has(value);
 }
 
+/** The value when it names a shipped language, otherwise the default. */
+export function toLanguageCode(value: UnvalidatedLanguage): LanguageCode {
+  return isLanguageCode(value) ? value : DEFAULT_LANGUAGE;
+}
+
 /** 1 year, a durable per-device preference, like the theme. */
 const MAX_AGE_SECONDS = 60 * 60 * 24 * 365;
 
@@ -66,7 +73,7 @@ function readCookieFromHeader(cookieHeader: string | null, name: string): string
   for (const part of cookieHeader.split(';')) {
     const eq = part.indexOf('=');
     if (eq === -1) continue;
-    if (part.slice(0, eq).trim() === name) return decodeURIComponent(part.slice(eq + 1).trim());
+    if (part.slice(0, eq).trim() === name) return part.slice(eq + 1).trim();
   }
   return undefined;
 }
@@ -82,12 +89,8 @@ export function parseLanguageCookie(cookieHeader: string | null): LanguageCode |
 }
 
 /**
- * SERVER: the language to render this request in.
- *
- * The cookie is the only server-readable signal, so this is a one-line rule:
- * the visitor's own choice, or English. A first-time visitor has no cookie and
- * therefore gets English markup; the boot script in `root.tsx` is what turns
- * that into their browser's language on the very next paint.
+ * SERVER: the visitor's own choice, or English. For the old screens that read
+ * the cookie only. A whole document uses {@link resolveDocumentLanguage}.
  *
  * @param cookieHeader - the request's raw `Cookie` header, or `null`.
  */
@@ -95,22 +98,53 @@ export function resolveRequestLanguage(cookieHeader: string | null): LanguageCod
   return parseLanguageCookie(cookieHeader) ?? DEFAULT_LANGUAGE;
 }
 
+/** One entry of an `Accept-Language` header: `de-AT;q=0.8`. */
+interface LanguageRange {
+  primary: string;
+  weight: number;
+}
+
+/** No weight means 1, an unreadable one means 0. */
+function parseLanguageRange(entry: string): LanguageRange {
+  const [tag = '', ...parameters] = entry.trim().toLowerCase().split(';');
+  const quality = parameters.map((parameter) => parameter.trim()).find((parameter) => parameter.startsWith('q='));
+  const weight = quality === undefined ? 1 : Number(quality.slice(2));
+  return { primary: tag.split('-')[0] ?? '', weight: Number.isNaN(weight) ? 0 : weight };
+}
+
 /**
- * The first supported language matching one of the browser's preferred
- * languages, by PRIMARY SUBTAG, so `de-AT` and `de-CH` both resolve to `de`.
- * Returns `null` when the browser asks for nothing we ship.
+ * The shipped language a browser likes best, by PRIMARY SUBTAG, so `de-AT` and
+ * `de-CH` both resolve to `de`. `null` when it asks for nothing we ship.
  *
- * Pure and parameterised rather than reading `navigator` itself, so the whole
- * first-visit detection rule is unit-testable without a DOM.
- *
- * @param navigatorLanguages - `navigator.languages`, most-preferred first.
+ * @param acceptLanguage - the request's raw `Accept-Language` header, or `null`.
  */
-export function languageFromNavigator(navigatorLanguages: readonly string[] | undefined): LanguageCode | null {
-  for (const tag of navigatorLanguages ?? []) {
-    const primary = tag.toLowerCase().split('-')[0];
+export function languageFromAcceptHeader(acceptLanguage: string | null): LanguageCode | null {
+  const ranges = (acceptLanguage ?? '')
+    .split(',')
+    .map(parseLanguageRange)
+    .filter(({ weight }) => weight > 0)
+    .toSorted((a, b) => b.weight - a.weight);
+  for (const { primary } of ranges) {
     if (isLanguageCode(primary)) return primary;
   }
   return null;
+}
+
+/**
+ * SERVER: the language to write a whole page or a mail in.
+ *
+ * The visitor's own choice, then what the browser asks for, then English. A
+ * first visit to a server page is therefore right at once, and the head script
+ * writes the same answer into the cookie.
+ *
+ * @param headers - the headers of the request.
+ */
+export function resolveDocumentLanguage(headers: Headers): LanguageCode {
+  return (
+    parseLanguageCookie(headers.get('cookie')) ??
+    languageFromAcceptHeader(headers.get('accept-language')) ??
+    DEFAULT_LANGUAGE
+  );
 }
 
 /** CLIENT: read the locale cookie from `document.cookie`. SSR-safe (returns `null`). */
@@ -152,10 +186,9 @@ export function writeStoredLanguage(code: LanguageCode): void {
  * watching a page blink.
  *
  * A change forces a FULL DOCUMENT RELOAD rather than a live
- * `i18n.changeLanguage()`: the server then re-renders from the new cookie, so
- * the document is never half-translated and SSR and client can never be live
- * in two different languages at once. The reload is cheap, everything the app
- * needs is already on the device.
+ * `i18n.changeLanguage()`: a page holds the copy of one language only, and a
+ * server page has to be written again. So no page is ever half translated. The
+ * reload is cheap, everything the app needs is already on the device.
  */
 export function applyLanguageChange(
   code: LanguageCode,

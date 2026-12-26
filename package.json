@@ -90,7 +90,7 @@
     "vite": "^8.2.6"
   },
   "scripts": {
-    "build": "cross-env NODE_ENV=production react-router build && tsx ./scripts/build-precache.ts",
+    "build": "cross-env NODE_ENV=production NODE_OPTIONS=\"--import tsx\" react-router build && tsx ./scripts/after-build.ts",
     "cli": "tsx ./cli/index.ts",
     "dev": "concurrently --kill-others --names \"web,worker\" -c \"cyan,magenta\" \"pnpm run dev:server\" \"pnpm run dev:worker\"",
     "dev:server": "tsx ./server.ts",

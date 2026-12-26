@@ -12,6 +12,10 @@ import { apiJsonMiddleware } from '#app/lib/api-middleware.server';
 import { CONFIG } from '#app/config';
 import { CLIENT_IP_HEADER } from '#app/middleware/rate-limit';
 import { canonicalHostRedirect } from '#app/lib/canonical-host';
+import { PACKS_PATH } from '#app/lib/packs/manifest';
+import { dropTrailingSlash, guideOldTabs, isolate, logWithoutQuery } from '#app/lib/shell/request-rules.server';
+import { servePacks } from '#app/lib/shell/serve-packs.server';
+import { readBuiltShell, serveShell } from '#app/lib/shell/serve-shell.server';
 
 const { logger, logServerStart, logShutdown, logServerClosed } = createServerLogger({
   serviceName: 'translate-altan-fyi',
@@ -50,8 +54,10 @@ const app = express();
 // host, so behind a proxy this must be enabled or same-origin actions get aborted.
 // Configurable via TRUST_PROXY (default: 1 in production, off in dev). See app/config.
 app.set('trust proxy', CONFIG.server.trustProxy);
-app.use(compression());
 app.disable('x-powered-by');
+
+// First, because it has to be on every answer, a redirect and a 404 included.
+app.use(isolate);
 
 /**
  * THE CLIENT ADDRESS, RESOLVED ONCE AND HANDED ON AS A HEADER.
@@ -94,10 +100,18 @@ app.use((req, res, next) => {
   res.redirect(301, target);
 });
 
-// handle asset requests
+// Before compression, the log and the session. See the module for why.
+app.use(PACKS_PATH, servePacks({ directory: process.env.PACKS_DIR }));
+
+app.use(compression());
+app.use(dropTrailingSlash);
+
 if (viteDevServer) {
   app.use(viteDevServer.middlewares);
 } else {
+  // THE APP. Every app path gets the same bytes, and nothing about the reader is
+  // read or written. While developing React Router renders that document.
+  app.use(serveShell(readBuiltShell('build')));
   app.use(
     '/assets',
     express.static('build/client/assets', {
@@ -106,6 +120,7 @@ if (viteDevServer) {
     }),
   );
 }
+app.use(guideOldTabs);
 
 const httpLogger = createHttpLogger({
   logger,
@@ -113,7 +128,7 @@ const httpLogger = createHttpLogger({
   excludeExtensions: ['.ts', '.tsx', '.css', '.js', '.json', '.data', '.ico', '.png', '.svg'],
 });
 
-app.use(httpLogger);
+app.use(logWithoutQuery(httpLogger));
 
 // API JSON gate: ensure /api/v1/* responses are always JSON, never HTML
 // redirects from session-based auth. Must run before remixHandler.
@@ -129,6 +144,9 @@ const REVALIDATED_FILES = new Set([resolvePath('build/client/sw.js'), resolvePat
 app.use(
   express.static('build/client', {
     maxAge: '1h',
+    // A folder is not a page. React Router answers for every address that is not a file.
+    index: false,
+    redirect: false,
     setHeaders: (res, filePath) => {
       if (REVALIDATED_FILES.has(resolvePath(filePath))) res.setHeader('Cache-Control', 'no-cache');
     },

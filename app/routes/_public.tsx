@@ -1,4 +1,5 @@
-import { Outlet, isRouteErrorResponse, useRouteError, Link } from 'react-router';
+import { Outlet, isRouteErrorResponse, useRouteError } from 'react-router';
+import { Link } from '#app/components/link';
 import PublicWrapper from '#app/components/public-wrapper';
 
 export default function PublicLayout() {

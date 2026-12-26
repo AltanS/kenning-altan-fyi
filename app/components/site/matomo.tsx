@@ -54,9 +54,17 @@ const MATOMO_SNIPPET = `
   })();
 `;
 
-/** The tracker snippet, for the document head. The caller decides which host may render it. */
-export function Matomo() {
-  return <script defer dangerouslySetInnerHTML={{ __html: MATOMO_SNIPPET }} />;
+/**
+ * The tracker snippet, for the document head. The caller decides which host may
+ * render it, and only a server page may: the app's screens hold typed text.
+ *
+ * @param nonce - of this response. The page's policy lets the snippet run by it, and a browser hides it from scripts,
+ *   so the render that hydrates cannot repeat it.
+ */
+export function Matomo({ nonce }: { nonce?: string }) {
+  return (
+    <script defer nonce={nonce} suppressHydrationWarning dangerouslySetInnerHTML={{ __html: MATOMO_SNIPPET }} />
+  );
 }
 
 /** The queue the snippet above installs on `window`. */

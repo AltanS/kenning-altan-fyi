@@ -13,15 +13,15 @@
  * they take a `t` and must render in the language the reader was using.
  */
 import i18next from './i18n';
-import { resolveRequestLanguage } from './language-prefs';
+import { resolveDocumentLanguage } from './language-prefs';
 import type { TFunction } from 'i18next';
 
 /**
  * The translator for this request.
  *
- * @param request the incoming request, read only for its language cookie.
+ * @param request the incoming request, read only for its language.
  * @returns a `t` bound to the request's language and the `common` namespace.
  */
 export function requestT(request: Request): TFunction {
-  return i18next.getFixedT(resolveRequestLanguage(request.headers.get('cookie')), 'common');
+  return i18next.getFixedT(resolveDocumentLanguage(request.headers), 'common');
 }

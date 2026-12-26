@@ -10,15 +10,15 @@
  * inside another visitor's document.
  *
  * So this module is the seam: a PURE `(language, key) -> string` lookup over
- * the two statically-imported catalogs. No singleton, no `init`, no mutable
- * state, nothing to leak between requests, so two callers on two requests with
- * two languages get two answers, always. It is also trivially unit-testable,
- * which the singleton path was not.
+ * the table in `catalogs.ts`. No singleton, no `init`, nothing to leak between
+ * requests, so two callers on two requests with two languages get two answers,
+ * always. It is also trivially unit-testable, which the singleton path was not.
  *
- * The language itself comes from the ROOT loader, which already resolves it
- * from the request cookie (see `app/root.tsx`). `meta()` receives `matches`, so
- * `metaLanguage(matches)` reads it back out of the root match: request-scoped
- * data travelling through request-scoped plumbing, never module state.
+ * The language itself comes from two places. IN THE BROWSER it is the `lang` of
+ * the document, which is settled before anything renders. ON THE SERVER it is
+ * the loader of `_doc`, the layout around every server page: `meta()` receives
+ * `matches`, so `metaLanguage(matches)` reads it back out of that match,
+ * request-scoped data travelling through request-scoped plumbing.
  *
  * Usage in a route:
  *
@@ -35,7 +35,7 @@
 import { z } from 'zod';
 import { APP_NAME } from '../lib/app-name';
 import { CATALOGS, DEFAULT_NAMESPACE, NAMESPACES, type Catalog, type Namespace } from './catalogs';
-import { DEFAULT_LANGUAGE, isLanguageCode, type LanguageCode } from './language-prefs';
+import { DEFAULT_LANGUAGE, toLanguageCode, type LanguageCode } from './language-prefs';
 
 /** Narrows an arbitrary prefix to a registered namespace. */
 function isNamespace(value: string): value is Namespace {
@@ -64,21 +64,16 @@ function splitNamespace(key: string) {
   return { namespace: prefix, path: key.slice(colon + 1) };
 }
 
-/** The root route's id, as registered by React Router for `app/root.tsx`. */
-const ROOT_ROUTE_ID = 'root';
+/** The id of the layout around every server page, as `app/routes.ts` registers `_doc.tsx`. */
+export const DOCUMENT_ROUTE_ID = '_doc';
 
 /**
- * The one field `metaLanguage` reads off the root loader's data. Parsed rather
+ * The one field `metaLanguage` reads off that layout's data. Parsed rather
  * than asserted because `loaderData` genuinely arrives unvalidated: an error
  * boundary can run `meta()` with no loader data at all, so anything that is not
  * an object carrying a language string must degrade to the default.
  */
-const RootLanguageLoaderDataSchema = z.object({ language: z.string().nullish() });
-
-/** Narrows any language-ish value to a supported code. */
-function toLanguageCode(language: string | null | undefined): LanguageCode {
-  return isLanguageCode(language) ? language : DEFAULT_LANGUAGE;
-}
+const DocumentLoaderDataSchema = z.object({ language: z.string().nullish() });
 
 /** A catalog node is a nested catalog rather than a leaf translation string. */
 function isNestedCatalog(node: string | Catalog): node is Catalog {
@@ -110,20 +105,20 @@ export type MetaLanguageMatch = {
 };
 
 /**
- * The UI language for this request, read off the ROOT loader's `language`.
+ * The UI language of this document. See the top of the file for the two sources.
  *
- * Falls back to the default whenever the root match is absent or its data is
- * not what we expect. An error boundary can render `meta()` with no loader data
- * at all, and the language ultimately originates in a non-httpOnly cookie, so a
- * bad value must degrade to an English title rather than throw and blank the
- * document head.
+ * On the server it falls back to the default whenever the `_doc` match is absent
+ * or its data is not what we expect. An error boundary can render `meta()` with
+ * no loader data at all, so that must degrade to an English title rather than
+ * throw and blank the document head.
  *
  * @param matches - the `matches` array `meta()` is called with.
  * @returns the active language code.
  */
 export function metaLanguage(matches: readonly (MetaLanguageMatch | undefined)[] | undefined): LanguageCode {
-  const root = matches?.find((match) => match?.id === ROOT_ROUTE_ID);
-  const parsed = RootLanguageLoaderDataSchema.safeParse(root?.loaderData);
+  if (globalThis.document !== undefined) return toLanguageCode(document.documentElement.lang);
+  const layout = matches?.find((match) => match?.id === DOCUMENT_ROUTE_ID);
+  const parsed = DocumentLoaderDataSchema.safeParse(layout?.loaderData);
   return parsed.success ? toLanguageCode(parsed.data.language) : DEFAULT_LANGUAGE;
 }
 

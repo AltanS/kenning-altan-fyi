@@ -6,6 +6,7 @@ import { Button } from '#app/components/ui/button';
 import { documentTitle, metaLanguage, metaTitle } from '#app/i18n/meta-title';
 import { parseOfflineNext } from '#app/lib/auth/safe-next';
 import { chooseReturnPath, probeServer } from '#app/lib/offline/return-path';
+import { isAppPath } from '#app/lib/shell/contract';
 
 export const meta: MetaFunction = ({ matches }) => {
   const language = metaLanguage(matches);
@@ -48,11 +49,9 @@ function rememberBounce(): void {
 }
 
 /**
- * The fallback the service worker serves when a document navigation fails with
- * no connection, or does not answer in four seconds. It has NO loader and NO
- * action on purpose: the worker replays a precached copy of this HTML, so
- * anything that needed the network would turn the offline page itself into an
- * offline failure.
+ * Where the service worker sends the reader when a SERVER page cannot be reached,
+ * or does not answer in four seconds. The app's own screens never end here: they
+ * start from the device.
  *
  * ── WHERE IT SENDS THE READER ──────────────────────────────────────────────
  *
@@ -60,12 +59,12 @@ function rememberBounce(): void {
  * page has hydrated it takes the reader back to that path, exactly once:
  *
  *   - the server answers a small probe (`/api/build`, two and a half seconds at
- *     most): a full page load, which also replaces the possibly stale root data
- *     embedded in this cached document. It is skipped when the last automatic
- *     return was under a minute ago, which is the hung-network loop described at
+ *     most): a full page load. It is skipped when the last automatic return was
+ *     under a minute ago, which is the hung-network loop described at
  *     `BOUNCE_WINDOW_MS`.
- *   - the probe fails or times out: a client-side navigation, so the screens' own
- *     client loaders decide what to show without a server.
+ *   - the probe fails or times out: a client-side navigation, but only to a
+ *     screen of the app. A server page would load a new document, fail, and come
+ *     straight back here, so the reader stays and reads why.
  *
  * `navigator.onLine` is not the test. Wi-Fi with no internet, a VPN interface
  * and a captive portal all report `true` with a dead network, and trusting it
@@ -74,18 +73,14 @@ function rememberBounce(): void {
  * `chooseReturnPath`, a pure function with its own test.
  *
  * `next` is read from a query string anybody can type, so `parseOfflineNext`
- * accepts only a same-origin path. The first render never depends on it: this
- * document is server-rendered once, without a query string, and the client has
- * to hydrate it into the same markup.
+ * accepts only a same-origin path.
  *
  * It sits inside the `_app` layout so it carries the same chrome as the other
  * screens. Landing on a bare page with no nav would read as the app having
  * crashed.
  *
- * Translations are bundled inline (see `app/i18n/i18n.ts`), so this renders in
- * the visitor's language while genuinely offline, with no catalog fetch to
- * fail. `meta()` goes through the pure `meta-title` seam, which degrades to the
- * default language when the root match is absent.
+ * The copy of the visitor's language is one of the files that the service worker
+ * keeps, so this renders in their language while genuinely offline.
  */
 export default function OfflineRoute() {
   const { t } = useTranslation();
@@ -108,14 +103,14 @@ export default function OfflineRoute() {
       const isProbeOk = isOnLine && (await probeServer());
       const choice = chooseReturnPath({ isOnLine, isProbeOk, hasBouncedRecently: hasBouncedRecently() });
 
-      if (choice === 'client-navigate') {
+      if (choice === 'client-navigate' && isAppPath(new URL(target, window.location.origin).pathname)) {
         await navigate(target, { replace: true });
         // Reached only when the navigation ended on this page again. When it
         // ended anywhere else this component is gone and the call is a no-op.
         setIsStillOffline(true);
         return;
       }
-      if (choice === 'stay') {
+      if (choice !== 'full-load') {
         setIsStillOffline(true);
         return;
       }

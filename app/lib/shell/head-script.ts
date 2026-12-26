@@ -1,0 +1,88 @@
+/**
+ * The one script that runs before anything is painted.
+ *
+ * It is the same text in both kinds of document, and it knows which one it is in
+ * by the attribute `data-server-lang` on `<html>`.
+ *
+ * WHAT IT DOES
+ *
+ *   THEME. Sets the class `dark` and the tag `theme-color` from the stored choice.
+ *   The tag is entirely SCRIPT-OWNED and never rendered in JSX. React re-creates
+ *   a rendered `<meta>` during hydration, after this script has run, and leaves a
+ *   white band above a dark installed app. So the script finds or creates the one
+ *   tag itself, and never sets `media` on it: the theme of the app decides, not
+ *   the one of the system. The two colours are `--background` of `app.css`.
+ *
+ *   LANGUAGE. The app document is one file for everybody, so it has no language
+ *   until this script picks one: the cookie, then the copy in `localStorage` (a
+ *   browser may drop the cookie after a week), then what the browser asks for. A
+ *   server document is already in a language, so there the script changes nothing
+ *   on the page. In both, a first visit writes the choice down, so the next page
+ *   from the server and the mails agree with the app. No page is ever reloaded.
+ *
+ *   INSTALL. Chromium fires `beforeinstallprompt` about 760 ms after the page has
+ *   loaded, which on a slow phone is before React listens. The script keeps the
+ *   event on `window` for `use-install-prompt.ts`. `preventDefault` keeps the
+ *   browser's own bar away, and `appinstalled` drops an event that is used up.
+ *
+ * EVERY PART SURVIVES A BROWSER THAT BLOCKS STORAGE. Reading `localStorage` can
+ * throw there, and a thrown error in the first part would lose the other two.
+ *
+ * The page's policy allows it by its hash in the shell and by the nonce in a
+ * server page. A change here changes the shell, and with it the service worker.
+ */
+import { LANGUAGE_COOKIE, SUPPORTED_LANGUAGES, DEFAULT_LANGUAGE } from '#app/i18n/language-prefs';
+import { STORAGE_KEYS } from './contract';
+
+export const HEAD_SCRIPT = `(function () {
+  var root = document.documentElement;
+  function stored(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+  }
+
+  function getStoredTheme() {
+    return stored(${JSON.stringify(STORAGE_KEYS.theme)}) || 'system';
+  }
+  function applyTheme() {
+    var theme = getStoredTheme();
+    var isDark = theme === 'dark' || (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    root.classList.toggle('dark', isDark);
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (!meta) {
+      meta = document.createElement('meta');
+      meta.setAttribute('name', 'theme-color');
+      document.head.appendChild(meta);
+    }
+    meta.setAttribute('content', isDark ? '#0a0a0a' : '#ffffff');
+  }
+  applyTheme();
+  window.__applyTheme = applyTheme;
+  window.__getStoredTheme = getStoredTheme;
+
+  var languages = ${JSON.stringify(SUPPORTED_LANGUAGES)};
+  function known(value) { return languages.indexOf(value) === -1 ? null : value; }
+  function fromBrowser() {
+    var tags = navigator.languages || [navigator.language || ''];
+    for (var i = 0; i < tags.length; i++) {
+      var primary = known(String(tags[i]).toLowerCase().split('-')[0]);
+      if (primary) return primary;
+    }
+    return ${JSON.stringify(DEFAULT_LANGUAGE)};
+  }
+  var served = root.getAttribute('data-server-lang');
+  var cookie = /(?:^|;\\s*)${LANGUAGE_COOKIE}=([^;]*)/.exec(document.cookie);
+  var chosen = known(cookie && cookie[1]);
+  if (!chosen) {
+    chosen = known(stored(${JSON.stringify(STORAGE_KEYS.uiLanguage)})) || served || fromBrowser();
+    document.cookie = '${LANGUAGE_COOKIE}=' + chosen + '; path=/; max-age=31536000; SameSite=Lax';
+    try { localStorage.setItem(${JSON.stringify(STORAGE_KEYS.uiLanguage)}, chosen); } catch (e) {}
+  }
+  if (!served) root.lang = chosen;
+
+  window.__installPromptEvent = null;
+  window.addEventListener('beforeinstallprompt', function (event) {
+    event.preventDefault();
+    window.__installPromptEvent = event;
+  });
+  window.addEventListener('appinstalled', function () { window.__installPromptEvent = null; });
+})();`;
