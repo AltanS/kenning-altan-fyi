@@ -327,5 +327,5 @@
     }
   ],
   "triggers": {"slots": [], "words": ["estoy", "estás", "está", "estamos", "estáis", "están", "estar"]},
-  "checks": []
+  "checks": ["blind2"]
 }

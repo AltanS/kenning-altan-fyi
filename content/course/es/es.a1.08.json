@@ -324,5 +324,5 @@
     }
   ],
   "triggers": {"slots": [], "words": ["voy", "vas", "va", "vamos", "vais", "van", "al", "del"]},
-  "checks": []
+  "checks": ["blind2"]
 }

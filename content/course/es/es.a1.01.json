@@ -307,5 +307,5 @@
     }
   ],
   "triggers": {"slots": [], "words": ["soy", "eres", "es", "somos", "sois", "son", "ser"]},
-  "checks": []
+  "checks": ["blind2"]
 }

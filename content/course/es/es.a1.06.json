@@ -311,5 +311,5 @@
     }
   ],
   "triggers": {"slots": [], "words": ["hay"]},
-  "checks": []
+  "checks": ["blind2"]
 }

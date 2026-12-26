@@ -3,49 +3,59 @@
   "es.a1.09.01": {
    "hash": "2d9dbb20c4e389be",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "es.a1.09.02": {
    "hash": "68e6e5d8caedc154",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "es.a1.09.03": {
    "hash": "06a55553f1272fa6",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "es.a1.09.04": {
    "hash": "1b1455528b576e94",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "es.a1.09.05": {
    "hash": "90c8e85c3010972c",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "es.a1.09.06": {
    "hash": "e27f216e4a37d611",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": [
+     "nos gusta"
+    ]
    }
   },
   "es.a1.09.07": {
    "hash": "2d981ac132808d62",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "es.a1.09.08": {
    "hash": "df28199229949b4d",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "es.a1.09.09": {
@@ -53,85 +63,101 @@
    "solvers": {
     "claude/sonnet-5-6": [
      "encanta"
+    ],
+    "google/gemma-4-e4b": [
+     "gustamos"
     ]
    }
   },
   "es.a1.09.10": {
    "hash": "a191b86b25bddea0",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "es.a1.09.11": {
    "hash": "dec95905edea5815",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "es.a1.09.12": {
    "hash": "5067ac5351eeff10",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "es.a1.09.13": {
    "hash": "6602c3f0176470ad",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "es.a1.09.14": {
    "hash": "bd82a540cee59963",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "es.a1.09.15": {
    "hash": "55c8c168d3627a14",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "es.a1.09.16": {
    "hash": "923c6c34cddf265f",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "es.a1.09.17": {
    "hash": "c372dc71fe85cc12",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "es.a1.09.18": {
    "hash": "8984a504371148c7",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "es.a1.09.19": {
    "hash": "f3b915f7ad73ddf8",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "es.a1.09.20": {
    "hash": "466969961e23bbbb",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "es.a1.09.21": {
    "hash": "a42f74f18c31e8ce",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "es.a1.09.22": {
    "hash": "b77fa904e8e47a0c",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "es.a1.09.23": {
@@ -139,7 +165,8 @@
    "solvers": {
     "claude/sonnet-5-6": [
      "Me gusta mucho cocinar."
-    ]
+    ],
+    "google/gemma-4-e4b": []
    }
   },
   "es.a1.09.24": {
@@ -147,13 +174,15 @@
    "solvers": {
     "claude/sonnet-5-6": [
      "A Ana le encantan los libros."
-    ]
+    ],
+    "google/gemma-4-e4b": []
    }
   },
   "es.a1.09.25": {
    "hash": "5ed80f0f5fd16455",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   }
  }

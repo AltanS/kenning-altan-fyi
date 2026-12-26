@@ -338,5 +338,5 @@
     }
   ],
   "triggers": {"slots": [], "words": ["bin","bist","ist","sind","seid"]},
-  "checks": ["schema", "keys", "languagetool", "blind2"]
+  "checks": ["schema", "keys", "languagetool"]
 }

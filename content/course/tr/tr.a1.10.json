@@ -378,5 +378,5 @@
     }
   ],
   "triggers": {"slots": ["gen.sg"], "words": ["kimin"]},
-  "checks": ["schema", "keys", "forms", "vocabulary", "zemberek"]
+  "checks": ["schema", "keys", "forms", "vocabulary", "zemberek", "blind2"]
 }

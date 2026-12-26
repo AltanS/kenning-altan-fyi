@@ -316,5 +316,5 @@
     }
   ],
   "triggers": {"slots": [], "words": ["lo", "la", "los", "las"]},
-  "checks": []
+  "checks": ["blind2"]
 }

@@ -406,5 +406,5 @@
     }
   ],
   "triggers": {"slots": ["indef.yo", "indef.tu", "indef.el", "indef.nosotros", "indef.vosotros", "indef.ellos"], "words": ["fui", "fue", "fueron", "estuve", "estuvo", "hubo"]},
-  "checks": []
+  "checks": ["blind2"]
 }

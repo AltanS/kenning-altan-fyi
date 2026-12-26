@@ -3,103 +3,128 @@
   "tr.a1.02.01": {
    "hash": "8076569b7dc17a9e",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/opus-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "tr.a1.02.02": {
    "hash": "2f5a76dbf7ec8730",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/opus-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "tr.a1.02.03": {
    "hash": "0293f88778b65a72",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/opus-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "tr.a1.02.04": {
    "hash": "a95ba1c75f3a8168",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/opus-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "tr.a1.02.05": {
    "hash": "0b72af88b63edf9a",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/opus-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "tr.a1.02.06": {
    "hash": "60d6a33f991669ad",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/opus-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "tr.a1.02.07": {
    "hash": "aaba0d50f0a0a554",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/opus-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "tr.a1.02.08": {
    "hash": "a9b1d755cf2a8f9b",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/opus-5-6": [],
+    "google/gemma-4-e4b": [
+     "biraz hastayım"
+    ]
    }
   },
   "tr.a1.02.09": {
    "hash": "fcef25e5f359270b",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/opus-5-6": [],
+    "google/gemma-4-e4b": [
+     "çok mutluyuz"
+    ]
    }
   },
   "tr.a1.02.10": {
    "hash": "4693ff980c32bc7e",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/opus-5-6": [],
+    "google/gemma-4-e4b": [
+     "Çok kızgınım"
+    ]
    }
   },
   "tr.a1.02.11": {
    "hash": "c5912948e548a2c8",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/opus-5-6": [],
+    "google/gemma-4-e4b": [
+     "genç"
+    ]
    }
   },
   "tr.a1.02.12": {
    "hash": "350ab6732db90c66",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/opus-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "tr.a1.02.13": {
    "hash": "2346721a63bc6f4e",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/opus-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "tr.a1.02.14": {
    "hash": "75ca1c136bb56c3a",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/opus-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "tr.a1.02.15": {
    "hash": "4364523df960fdda",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/opus-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "tr.a1.02.16": {
    "hash": "d809ff4842dd5b01",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/opus-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "tr.a1.02.17": {
    "hash": "99483bc8574f7ba4",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/opus-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "tr.a1.02.18": {
@@ -111,7 +136,10 @@
   "tr.a1.02.19": {
    "hash": "77c482bdb6d0b7b2",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/opus-5-6": [],
+    "google/gemma-4-e4b": [
+     "doktor"
+    ]
    }
   },
   "tr.a1.02.20": {
@@ -129,55 +157,64 @@
   "tr.a1.02.22": {
    "hash": "24c62326b840c9f8",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/opus-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "tr.a1.02.23": {
    "hash": "3e657fc4c18b2122",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/opus-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "tr.a1.02.24": {
    "hash": "30c840583383fb23",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/opus-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "tr.a1.02.25": {
    "hash": "84b5c47e84fee4ba",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/opus-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "tr.a1.02.26": {
    "hash": "11dbb3b8e3c29982",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/opus-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "tr.a1.02.27": {
    "hash": "f5e611f352b9db4b",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/opus-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "tr.a1.02.28": {
    "hash": "6774dd79acf47408",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/opus-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "tr.a1.02.29": {
    "hash": "25e67ad757a74134",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/opus-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "tr.a1.02.30": {
    "hash": "10d94b78cf5f366a",
    "solvers": {
-    "claude/opus-5-6": []
+    "claude/opus-5-6": [],
+    "google/gemma-4-e4b": []
    }
   }
  }

@@ -387,5 +387,5 @@
     }
   ],
   "triggers": {"slots": ["poss.1sg", "poss.2sg", "poss.3sg"], "words": ["benim", "senin", "onun", "bizim", "sizin"]},
-  "checks": ["schema", "keys", "forms", "vocabulary", "zemberek"]
+  "checks": ["schema", "keys", "forms", "vocabulary", "zemberek", "blind2"]
 }

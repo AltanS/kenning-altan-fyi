@@ -356,5 +356,5 @@
     }
   ],
   "triggers": {"slots": ["pl"], "words": []},
-  "checks": ["schema", "keys", "forms", "vocabulary", "zemberek"]
+  "checks": ["schema", "keys", "forms", "vocabulary", "zemberek", "blind2"]
 }

@@ -296,5 +296,5 @@
     }
   ],
   "triggers": {"slots": ["f", "f.pl"], "words": []},
-  "checks": []
+  "checks": ["blind2"]
 }

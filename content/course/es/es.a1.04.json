@@ -368,5 +368,5 @@
     }
   ],
   "triggers": {"slots": ["pres.yo", "pres.tu", "pres.el", "pres.nosotros", "pres.vosotros", "pres.ellos"], "words": ["no"]},
-  "checks": []
+  "checks": ["blind2"]
 }
