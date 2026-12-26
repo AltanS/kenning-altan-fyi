@@ -1,0 +1,146 @@
+[
+  {
+    "id": "de.sep.not-split",
+    "unit": "de.a1.08",
+    "ask": {
+      "en": "Which part of the verb goes to the end?",
+      "de": "Welcher Teil des Verbs geht ans Ende?"
+    },
+    "say": {
+      "en": "In a main clause the first part leaves the verb and stands at the end.",
+      "de": "Im Hauptsatz löst sich der erste Teil vom Verb und steht am Ende."
+    }
+  },
+  {
+    "id": "de.sep.part-missing",
+    "unit": "de.a1.08",
+    "ask": {
+      "en": "Is the verb complete?",
+      "de": "Ist das Verb vollständig?"
+    },
+    "say": {
+      "en": "The verb has two parts, and both are needed. The first part closes the sentence.",
+      "de": "Das Verb hat zwei Teile, und beide sind nötig. Der erste Teil schließt den Satz ab."
+    }
+  },
+  {
+    "id": "de.sep.part-early",
+    "unit": "de.a1.08",
+    "ask": {
+      "en": "What is the very last word?",
+      "de": "Was ist das allerletzte Wort?"
+    },
+    "say": {
+      "en": "Time, place and person stand between the two parts. The first part comes last.",
+      "de": "Zeit, Ort und Person stehen zwischen den zwei Teilen. Der erste Teil kommt zuletzt."
+    }
+  },
+  {
+    "id": "de.sep.modal-split",
+    "unit": "de.a1.08",
+    "ask": {
+      "en": "What form does the second verb have after a modal verb?",
+      "de": "Welche Form hat das zweite Verb nach einem Modalverb?"
+    },
+    "say": {
+      "en": "After a modal verb the verb stays in one piece at the end: aufstehen, anrufen.",
+      "de": "Nach einem Modalverb bleibt das Verb ganz und steht am Ende: aufstehen, anrufen."
+    }
+  },
+  {
+    "id": "de.sep.false-split",
+    "unit": "de.a1.08",
+    "ask": {
+      "en": "Does this verb split at all?",
+      "de": "Ist dieses Verb überhaupt trennbar?"
+    },
+    "say": {
+      "en": "Verbs with be-, ge-, er-, ver- or zer- never split.",
+      "de": "Verben mit be-, ge-, er-, ver- oder zer- sind nie trennbar."
+    }
+  },
+  {
+    "id": "de.sep.wrong-part",
+    "unit": "de.a1.08",
+    "ask": {
+      "en": "Which verb is this?",
+      "de": "Welches Verb ist das?"
+    },
+    "say": {
+      "en": "The first part carries the meaning: aufstehen is to get up, ankommen is to arrive, einkaufen is to shop.",
+      "de": "Der erste Teil trägt die Bedeutung: aufstehen, ankommen und einkaufen sind verschiedene Verben."
+    }
+  },
+  {
+    "id": "de.verb.ending",
+    "unit": "de.a1.02",
+    "ask": {
+      "en": "Who does it? Look at the ending.",
+      "de": "Wer tut es? Achte auf die Endung."
+    },
+    "say": {
+      "en": "The ending follows the person: ich -e, du -st, er and sie -t, wir -en, ihr -t, sie -en.",
+      "de": "Die Endung richtet sich nach der Person: ich -e, du -st, er und sie -t, wir -en, ihr -t, sie -en."
+    }
+  },
+  {
+    "id": "de.verb.stem-vowel",
+    "unit": "de.a1.02",
+    "ask": {
+      "en": "What happens to the vowel with er and sie?",
+      "de": "Was passiert mit dem Vokal bei er und sie?"
+    },
+    "say": {
+      "en": "Some verbs change their vowel with du, er, sie and es: fahren, er fährt.",
+      "de": "Manche Verben ändern den Vokal bei du, er, sie und es: fahren, er fährt."
+    }
+  },
+  {
+    "id": "de.order.v2",
+    "unit": "de.a1.04",
+    "ask": {
+      "en": "What is in second place?",
+      "de": "Was steht an zweiter Stelle?"
+    },
+    "say": {
+      "en": "In a statement the verb stands in second place, also after a time word.",
+      "de": "Im Aussagesatz steht das Verb an zweiter Stelle, auch nach einer Zeitangabe."
+    }
+  },
+  {
+    "id": "de.order.question",
+    "unit": "de.a1.04",
+    "ask": {
+      "en": "Where does the verb go in a question?",
+      "de": "Wo steht das Verb in der Frage?"
+    },
+    "say": {
+      "en": "A yes or no question starts with the verb. After a question word the verb comes second.",
+      "de": "Eine Ja-Nein-Frage beginnt mit dem Verb. Nach einem Fragewort steht das Verb an zweiter Stelle."
+    }
+  },
+  {
+    "id": "de.case.acc-article",
+    "unit": "de.a1.05",
+    "ask": {
+      "en": "Who or what is affected?",
+      "de": "Wen oder was betrifft es?"
+    },
+    "say": {
+      "en": "The direct object takes the accusative. Only the masculine changes: der becomes den, ein becomes einen, ihr becomes ihren.",
+      "de": "Das direkte Objekt steht im Akkusativ. Nur das Maskulinum ändert sich: der wird den, ein wird einen, ihr wird ihren."
+    }
+  },
+  {
+    "id": "de.modal.infinitive-end",
+    "unit": "de.a1.07",
+    "ask": {
+      "en": "Where does the second verb go?",
+      "de": "Wo steht das zweite Verb?"
+    },
+    "say": {
+      "en": "After a modal verb the second verb stands at the very end.",
+      "de": "Nach einem Modalverb steht das zweite Verb ganz am Ende."
+    }
+  }
+]

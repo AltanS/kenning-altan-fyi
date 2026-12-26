@@ -1,5 +1,16 @@
 # CONTENT-SPEC: what the authors write and what the machine proves
 
+**Run all checks on one unit** (once per machine first: `scripts/content/zemberek/fetch.sh`):
+
+```bash
+nix shell nixpkgs#jdk21_headless nixpkgs#languagetool -c pnpm cli content check content/course/tr/tr.a1.05.json
+```
+
+A folder works too. Add `--write` to record the passed checks in the file, `--release` to fail on any check that did not run.
+The blind solve costs money, so it runs only with `--blind` and `BLIND_BASE_URL`, `BLIND_MODELS="family-a/model,family-b/model"`, `BLIND_API_KEY`.
+"NOT RUN" is never a pass. Without a word list under `content/lexicon/`, vocabulary and de, en, es form items are not proved.
+Function words and names the lexicon needs: `content/lexicon/function-words.json` `{ "de": ["der"] }` and `names.json` `["Ali"]`.
+
 The bar is `sample/`: four complete units, `tr.a1.05`, `de.a1.08`, `en.a1.04`, `es.a1.09`, with 106 items, 239 accepted answers and 459 named wrong answers. `sample/tags.json` holds their tags. All pass `pnpm cli content check`.
 
 ## 1. Files

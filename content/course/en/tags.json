@@ -1,0 +1,86 @@
+[
+  {
+    "id": "en.do.missing",
+    "unit": "en.a1.04",
+    "ask": {
+      "en": "Which small word starts the question?",
+      "de": "Welches kleine Wort beginnt die Frage?"
+    },
+    "say": {
+      "en": "The question needs do or does before the person.",
+      "de": "Die Frage braucht do oder does vor der Person."
+    }
+  },
+  {
+    "id": "en.do.agree",
+    "unit": "en.a1.04",
+    "ask": {
+      "en": "Who is it about?",
+      "de": "Um wen geht es?"
+    },
+    "say": {
+      "en": "He, she and it take does or doesn't. I, you, we and they take do or don't.",
+      "de": "Bei he, she und it steht does oder doesn't. Bei I, you, we und they steht do oder don't."
+    }
+  },
+  {
+    "id": "en.do.plain-verb",
+    "unit": "en.a1.04",
+    "ask": {
+      "en": "What form does the verb take after do or does?",
+      "de": "Welche Form hat das Verb nach do oder does?"
+    },
+    "say": {
+      "en": "Do and does carry the grammar. The verb after them stays plain, with no ending.",
+      "de": "Do und does tragen die Grammatik. Das Verb danach bleibt in der Grundform, ohne Endung."
+    }
+  },
+  {
+    "id": "en.neg.helper",
+    "unit": "en.a1.04",
+    "ask": {
+      "en": "What goes before the verb to say no?",
+      "de": "Was steht bei der Verneinung vor dem Verb?"
+    },
+    "say": {
+      "en": "No and not cannot do it alone. Put don't or doesn't before the verb.",
+      "de": "No oder not allein reicht nicht. Vor dem Verb steht don't oder doesn't."
+    }
+  },
+  {
+    "id": "en.do.with-be",
+    "unit": "en.a1.04",
+    "ask": {
+      "en": "Is there a form of be in this sentence, or another verb?",
+      "de": "Steht hier eine Form von be oder ein anderes Verb?"
+    },
+    "say": {
+      "en": "Be makes its own questions: Are you tired? Every other verb uses do or does.",
+      "de": "Be bildet eigene Fragen: Are you tired? Jedes andere Verb braucht do oder does."
+    }
+  },
+  {
+    "id": "en.order.question",
+    "unit": "en.a1.04",
+    "ask": {
+      "en": "Which comes first, the helper or the person?",
+      "de": "Was kommt zuerst, das Hilfsverb oder die Person?"
+    },
+    "say": {
+      "en": "The order is question word, do or does, person, verb.",
+      "de": "Die Reihenfolge ist Fragewort, do oder does, Person, Verb."
+    }
+  },
+  {
+    "id": "en.do.short-answer",
+    "unit": "en.a1.04",
+    "ask": {
+      "en": "Which word started the question?",
+      "de": "Welches Wort stand am Anfang der Frage?"
+    },
+    "say": {
+      "en": "A short answer repeats the helper, not the verb: Yes, I do.",
+      "de": "Die kurze Antwort wiederholt das Hilfsverb, nicht das Verb: Yes, I do."
+    }
+  }
+]

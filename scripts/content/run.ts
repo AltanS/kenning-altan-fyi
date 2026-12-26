@@ -1,0 +1,110 @@
+/** Runs every check over a corpus. Tools come in as ports, so the tests can run without Java. */
+import { LANGS } from '#app/lib/lang';
+import { checkBlind, type BlindConfig } from './checks/blind';
+import { checkFormTables, formItemsNeedingTable } from './checks/forms';
+import { checkLanguageTool, languageTool, languageToolSentences, type LanguageTool } from './checks/languagetool';
+import { checkMarks } from './checks/marks';
+import { checkTurkishDrill } from './checks/tr-drill';
+import { checkTurkish } from './checks/turkish';
+import { checkScene, checkUnit, courseForms } from './checks/unit-rules';
+import { checkVocabulary } from './checks/vocabulary';
+import { placedItems, type PlacedItem } from './items';
+import type { Corpus } from './load';
+import { CHECK_NAMES, type CheckName, type CheckOutcome, type Finding, type SkipCause } from './report';
+import { ToolMissing, zemberek, type Morphology } from './zemberek/runner';
+
+export interface Tools {
+  morphology: Morphology;
+  languageTool: LanguageTool;
+  /** null: the blind solve was not asked for. A reason: asked for, but not configured. */
+  blind: BlindConfig | { reason: string } | null;
+}
+
+export const REAL_TOOLS: Tools = { morphology: zemberek, languageTool, blind: null };
+
+interface Skip {
+  cause: SkipCause;
+  reason: string;
+}
+
+export interface RunResult {
+  outcomes: CheckOutcome[];
+}
+
+export async function runChecks(corpus: Corpus, tools: Tools): Promise<RunResult> {
+  const findings: Finding[] = [...corpus.findings];
+  const skips = new Map<CheckName, Skip>();
+  const items = placedItems(corpus);
+  checkMarks([...corpus.units, ...corpus.scenes, ...corpus.concepts], findings);
+  checkCourse(corpus, findings);
+  checkForms(corpus, items, tools.morphology, findings, skips);
+  checkWordList(corpus, findings, skips);
+  checkProse(corpus, items, tools.languageTool, findings, skips);
+  await checkSolvers(corpus, items, tools.blind, findings, skips);
+  const outcomes = CHECK_NAMES.map((check): CheckOutcome => {
+    const own = findings.filter((finding) => finding.check === check);
+    const skip = skips.get(check);
+    if (skip === undefined) return { check, status: 'ran', findings: own };
+    return { check, status: 'not-run', cause: skip.cause, reason: skip.reason, findings: own };
+  });
+  return { outcomes };
+}
+
+function checkCourse(corpus: Corpus, findings: Finding[]): void {
+  const units = corpus.units.map((loaded) => loaded.value);
+  const contextFor = (file: string, lang: (typeof LANGS)[number]) => ({ file, tags: corpus.tags.get(lang) ?? [], knownForms: courseForms(units, lang) });
+  for (const { file, value, isTarget } of corpus.units) {
+    if (isTarget) checkUnit(value, contextFor(file, value.lang), findings);
+  }
+  for (const { file, value, isTarget } of corpus.scenes) {
+    if (isTarget) checkScene(value, contextFor(file, value.lang), findings);
+  }
+}
+
+/** Runs a check that needs a tool, and records a missing tool instead of passing. */
+function withTool(names: readonly CheckName[], skips: Map<CheckName, Skip>, work: () => void): void {
+  try {
+    work();
+  } catch (error) {
+    if (!(error instanceof ToolMissing)) throw error;
+    for (const name of names) skips.set(name, { cause: 'missing-tool', reason: error.message });
+  }
+}
+
+function checkForms(corpus: Corpus, items: PlacedItem[], morphology: Morphology, findings: Finding[], skips: Map<CheckName, Skip>): void {
+  checkTurkishDrill(items, findings);
+  const hasTurkish = items.some((placed) => placed.lang === 'tr' && placed.isTarget) || corpus.concepts.some((list) => list.isTarget);
+  if (hasTurkish) withTool(['zemberek', 'forms'], skips, () => checkTurkish(corpus, items, morphology, findings));
+  if (formItemsNeedingTable(items).length === 0) return;
+  if (corpus.concepts.length === 0) {
+    if (!skips.has('forms')) skips.set('forms', { cause: 'missing-input', reason: 'no word list, so de, en and es form items are not proved' });
+    return;
+  }
+  checkFormTables(corpus, items, findings);
+}
+
+function checkWordList(corpus: Corpus, findings: Finding[], skips: Map<CheckName, Skip>): void {
+  if (corpus.concepts.length === 0) {
+    skips.set('vocabulary', { cause: 'missing-input', reason: 'no word list under content/lexicon' });
+    return;
+  }
+  checkVocabulary(corpus, findings);
+}
+
+function checkProse(corpus: Corpus, items: PlacedItem[], tool: LanguageTool, findings: Finding[], skips: Map<CheckName, Skip>): void {
+  if (languageToolSentences(corpus, items) === 0) return;
+  withTool(['languagetool'], skips, () => checkLanguageTool(corpus, items, tool, findings));
+}
+
+async function checkSolvers(corpus: Corpus, items: PlacedItem[], blind: Tools['blind'], findings: Finding[], skips: Map<CheckName, Skip>): Promise<void> {
+  if (blind === null) {
+    skips.set('blind2', { cause: 'missing-input', reason: 'not asked for. It costs money, run it with --blind' });
+    return;
+  }
+  if ('reason' in blind) {
+    skips.set('blind2', { cause: 'missing-tool', reason: blind.reason });
+    return;
+  }
+  const units = corpus.units.map((loaded) => loaded.value);
+  await checkBlind(items, blind, (lang) => courseForms(units, lang), findings);
+}

@@ -1,0 +1,129 @@
+/**
+ * The shape of every content file, as zod. The exercise, unit, tag and scene types are those of the
+ * contract in app/lib/tutor/types.ts, and the lines at the bottom fail the typecheck when they drift.
+ * Strict objects, so a misspelled field is an error and not silently dropped.
+ */
+import { z } from 'zod';
+
+import { LANGS, type Lang } from '#app/lib/lang';
+import type { ErrorTag, ExerciseItem, Scene, Unit } from '#app/lib/tutor/types';
+
+const langSchema = z.enum(LANGS);
+const levelSchema = z.enum(['A1', 'A2']);
+const text = z.string().min(1);
+
+export const bothSchema = z.strictObject({ en: text, de: text });
+export const glossSchema = z.partialRecord(langSchema, text);
+
+const wrongSchema = z.strictObject({ answer: text, tag: text });
+const itemBase = { id: text, gloss: glossSchema, strict: z.literal(true).optional(), why: bothSchema.optional() };
+const answers = { accepted: z.array(text).min(1), wrong: z.array(wrongSchema) };
+
+export const itemSchema = z.discriminatedUnion('type', [
+  z.strictObject({ ...itemBase, ...answers, type: z.literal('gap'), sentence: text, cue: text.optional(), open: z.literal(true).optional() }),
+  z.strictObject({ ...itemBase, type: z.literal('choose'), sentence: text, cue: text.optional(), accepted: z.tuple([text]), wrong: z.array(wrongSchema) }),
+  z.strictObject({ ...itemBase, ...answers, type: z.literal('order'), tokens: z.array(text).min(2) }),
+  z.strictObject({ ...itemBase, ...answers, type: z.literal('form'), lemma: text, slot: text }),
+  z.strictObject({ ...itemBase, ...answers, type: z.literal('translate') }),
+]);
+
+export const tagSchema = z.strictObject({ id: text, unit: text, ask: bothSchema.optional(), say: bothSchema });
+
+/** content/course/<lang>/tags.json is one list. The design samples keep all languages in one record. */
+export const tagFileSchema = z.union([z.array(tagSchema), z.partialRecord(langSchema, z.array(tagSchema))]);
+
+const exampleSchema = z.strictObject({ target: text, gloss: glossSchema });
+const ruleSchema = z.strictObject({
+  short: bothSchema,
+  body: bothSchema,
+  table: z.strictObject({ head: z.array(bothSchema), rows: z.array(z.array(z.string())).max(7) }).optional(),
+  examples: z.array(exampleSchema),
+  contrast: z.partialRecord(langSchema, bothSchema),
+  mix: z.tuple([
+    z.strictObject({ target: text, gloss: glossSchema, says: bothSchema }),
+    z.strictObject({ target: text, gloss: glossSchema, says: bothSchema }),
+  ]).optional(),
+});
+
+export const unitSchema = z.strictObject({
+  schema: z.literal(1),
+  id: text,
+  lang: langSchema,
+  order: z.number().int().min(1),
+  level: levelSchema,
+  title: bothSchema,
+  goal: bothSchema,
+  requires: z.array(text),
+  rule: ruleSchema,
+  tags: z.array(text),
+  vocab: z.array(text).max(12),
+  items: z.array(itemSchema),
+  triggers: z.strictObject({ slots: z.array(text), words: z.array(text) }).optional(),
+  checks: z.array(z.enum(['schema', 'keys', 'forms', 'vocabulary', 'languagetool', 'zemberek', 'blind2', 'human'])),
+  readBy: text.optional(),
+}).refine((unit) => !unit.checks.includes('human') || unit.readBy !== undefined, "'human' in checks needs readBy");
+
+export const sceneSchema = z.strictObject({
+  schema: z.literal(1),
+  id: text,
+  lang: langSchema,
+  level: levelSchema,
+  after: text,
+  title: bothSchema,
+  setting: bothSchema,
+  partner: z.strictObject({ name: text, who: bothSchema, address: z.enum(['du', 'Sie', 'tú', 'usted', 'sen', 'siz', 'you']) }),
+  goals: z.array(z.strictObject({ id: text, say: bothSchema, phrases: z.array(text).min(1), model: text, gloss: glossSchema })).min(3).max(5),
+  turns: z.array(z.strictObject({ id: text, partner: text, gloss: glossSchema, goal: text.optional(), task: itemSchema })).min(5).max(8),
+  talk: z.strictObject({ facts: z.array(text), opening: text, close: text, maxTurns: z.number().int().min(1) }).optional(),
+});
+
+const formsSchema = z.partialRecord(z.string(), text);
+const wordSchema = z.strictObject({
+  lemma: text,
+  article: text.optional(),
+  gender: z.enum(['m', 'f', 'n']).optional(),
+  also: z.array(text).optional(),
+  near: z.array(text).optional(),
+  variants: z.array(text).optional(),
+  aux: z.enum(['haben', 'sein']).optional(),
+  sep: text.optional(),
+  forms: formsSchema,
+});
+const perLang = <Schema extends z.ZodType>(schema: Schema) => z.strictObject({ en: schema, de: schema, es: schema, tr: schema });
+
+export const conceptSchema = z.strictObject({
+  id: text,
+  topic: text,
+  band: z.union([z.literal(1), z.literal(2), z.literal(3)]),
+  pos: z.enum(['noun', 'verb', 'adj', 'adv', 'phrase', 'function']),
+  hint: perLang(text).optional(),
+  words: perLang(wordSchema),
+  example: perLang(text),
+  exampleForm: perLang(text),
+});
+
+const sentenceOrigin = { lang: langSchema, id: z.number().int(), text, author: text, licence: text };
+export const sentenceSchema = z.strictObject({
+  ...sentenceOrigin,
+  concepts: z.array(text),
+  pairs: z.array(z.strictObject(sentenceOrigin)),
+});
+
+/** Function words and names that are known without a concept, see SPEC 5. */
+export const functionWordsSchema = z.partialRecord(langSchema, z.array(text));
+export const namesSchema = z.array(text);
+
+export type Concept = z.infer<typeof conceptSchema>;
+export type SentenceRow = z.infer<typeof sentenceSchema>;
+export type FunctionWords = Partial<Record<Lang, string[]>>;
+
+type Mutual<A, B> = [A] extends [B] ? ([B] extends [A] ? true : false) : false;
+/** With every field required, a field that only one side has shows up, also an optional one. */
+type Full<T> = T extends object ? { [Key in keyof T]-?: Full<T[Key]> } : T;
+type Same<A, B> = Mutual<A, B> extends true ? Mutual<Full<A>, Full<B>> : false;
+export const matchesContract: [
+  Same<z.infer<typeof itemSchema>, ExerciseItem>,
+  Same<z.infer<typeof unitSchema>, Unit>,
+  Same<z.infer<typeof tagSchema>, ErrorTag>,
+  Same<z.infer<typeof sceneSchema>, Scene>,
+] = [true, true, true, true];
