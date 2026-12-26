@@ -8,6 +8,7 @@ import type { FunctionWords } from '../../../content/schema';
 import { normalise } from '../engine';
 import { formsOf, wordSet } from '../words';
 import { mentionFinder, supportedConcepts, translatedFinder, type Mention } from './concepts';
+import { EXCLUDED_SENTENCES } from './excluded';
 import { sentenceProblem, unknownWords } from './filters';
 import { topicProblem } from './topics';
 
@@ -71,7 +72,7 @@ async function candidates({ lang, concepts, functionWords, names, exports }: Ban
   const byText = new Map<string, Candidate>();
   for await (const line of exports.sentences(lang)) {
     const sentence = parseSentence(line);
-    if (sentence === null || !isFit(sentence.text, lang) || unknownWords(sentence.text, lang, known).length > 0) continue;
+    if (sentence === null || EXCLUDED_SENTENCES.has(sentence.id) || !isFit(sentence.text, lang) || unknownWords(sentence.text, lang, known).length > 0) continue;
     const mentions = mentionsIn(sentence.text);
     if (mentions.length === 0) continue;
     const key = normalise(sentence.text, lang);

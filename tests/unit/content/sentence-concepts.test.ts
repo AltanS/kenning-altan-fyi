@@ -19,6 +19,8 @@ const CONCEPTS: Concept[] = [
   concept('you.formal', { en: word('you'), de: word('Sie') }),
   concept('i', { en: word('I'), tr: word('ben') }),
   concept('one', { en: word('one'), tr: word('bir') }),
+  concept('you-are-welcome', { es: word('de nada', ['por nada']) }),
+  concept('nothing', { en: word('nothing'), es: word('nada') }),
   concept('be', { en: word('be', ['is']), de: word('ist') }),
   concept('be.state', { en: word('be', ['is']), de: word('ist') }),
   concept('have', { en: word('have', ['has']) }),
@@ -64,6 +66,12 @@ describe('the concepts of a bank sentence', () => {
     const shown = translatedFinder(CONCEPTS, FUNCTION_WORDS);
     assert.ok(shown([{ lang: 'de', text: 'Er war langsam.' }]).has('be'));
     assert.ok(!shown([{ lang: 'de', text: 'Er kommt.' }]).has('be'));
+  });
+
+  it('takes a polite formula only when it stands as its own part', () => {
+    assert.deepEqual(conceptsOf('es', 'Gracias, de nada.', "You're welcome."), ['you-are-welcome']);
+    assert.ok(!conceptsOf('es', 'Gracias por nada.', 'Thanks for nothing.').includes('you-are-welcome'));
+    assert.deepEqual(conceptsOf('es', 'Gracias por nada.', 'Thanks for nothing.'), ['nothing']);
   });
 
   it('reads "Sie" by the translation', () => {
