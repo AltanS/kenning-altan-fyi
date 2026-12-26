@@ -66,7 +66,10 @@ function sentences(corpus: Corpus, items: readonly PlacedItem[], lang: LtLang): 
   const fromWords = corpus.concepts
     .filter((list) => list.isTarget)
     .flatMap(({ file, value }) => value.map((concept) => ({ file, id: concept.id, text: concept.example[lang] })));
-  return [...fromItems, ...fromRules, ...fromWords];
+  const fromBank = corpus.sentences
+    .filter((list) => list.isTarget)
+    .flatMap(({ file, value }) => value.filter((row) => row.lang === lang).map((row) => ({ file, id: row.id, text: row.text })));
+  return [...fromItems, ...fromRules, ...fromWords, ...fromBank];
 }
 
 export function languageToolSentences(corpus: Corpus, items: readonly PlacedItem[]): number {

@@ -2,21 +2,15 @@
  * Every word of a right sentence is known for its unit (SPEC 5): the word list up to the unit's band,
  * the function words, the unit's and earlier units' new concepts, and the names.
  */
-import { plain, type Lang } from '#app/lib/lang';
 import type { Unit } from '#app/lib/tutor/types';
-import type { Concept } from '../../../content/schema';
 import { normalise } from '../engine';
 import { rightSentences, wordsOf } from '../items';
 import type { Corpus, Loaded } from '../load';
 import { collector, type Finding } from '../report';
+import { formsOf, wordSet } from '../words';
 
 function bandFor(order: number): number {
   return order <= 4 ? 1 : order <= 8 ? 2 : 3;
-}
-
-function formsOf(concept: Concept, lang: Lang): string[] {
-  const word = concept.words[lang];
-  return [word.lemma, word.article ?? '', ...Object.values(word.forms).map((form) => plain(form ?? '')), ...(word.also ?? []), ...(word.variants ?? [])];
 }
 
 function knownFor(corpus: Corpus, unit: Unit): Set<string> {
@@ -24,7 +18,7 @@ function knownFor(corpus: Corpus, unit: Unit): Set<string> {
   const taught = new Set(earlier.flatMap((other) => other.vocab));
   const concepts = corpus.concepts.flatMap((list) => list.value).filter((concept) => concept.band <= bandFor(unit.order) || taught.has(concept.id));
   const texts = [...concepts.flatMap((concept) => formsOf(concept, unit.lang)), ...(corpus.functionWords[unit.lang] ?? []), ...corpus.names];
-  return new Set(texts.flatMap((text) => normalise(text, unit.lang).split(' ')));
+  return wordSet(texts, unit.lang);
 }
 
 function checkOne(corpus: Corpus, { file, value: unit }: Loaded<Unit>, into: Finding[]): void {

@@ -10,9 +10,10 @@ import { z } from 'zod';
 import { LANGS, type Lang } from '#app/lib/lang';
 import type { JsonValue } from '#app/lib/json';
 import type { ErrorTag, Scene, Unit } from '#app/lib/tutor/types';
+import type { Concept, SentenceRow } from '#app/lib/dictionary/contracts';
 import {
   conceptSchema, functionWordsSchema, namesSchema, sceneSchema, sentenceSchema, tagFileSchema, unitSchema,
-  type Concept, type FunctionWords, type SentenceRow,
+  type FunctionWords,
 } from '../../content/schema';
 import type { Finding } from './report';
 

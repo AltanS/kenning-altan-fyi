@@ -6,11 +6,17 @@
 import { z } from 'zod';
 
 import { LANGS, type Lang } from '#app/lib/lang';
+import type { Concept, SentenceRow, TopicId } from '#app/lib/dictionary/contracts';
 import type { ErrorTag, ExerciseItem, Scene, Unit } from '#app/lib/tutor/types';
 
 const langSchema = z.enum(LANGS);
 const levelSchema = z.enum(['A1', 'A2']);
 const text = z.string().min(1);
+
+/** The twelve topics of SPEC 6, by their ids in the dictionary contract. */
+export const TOPICS = [
+  'first-words', 'people', 'home', 'food', 'shopping', 'town', 'time', 'work', 'body', 'free-time', 'nature', 'qualities',
+] as const satisfies readonly TopicId[];
 
 export const bothSchema = z.strictObject({ en: text, de: text });
 export const glossSchema = z.partialRecord(langSchema, text);
@@ -88,7 +94,7 @@ export const sceneSchema = z.strictObject({
     .optional(),
 });
 
-const formsSchema = z.partialRecord(z.string(), text);
+const formsSchema = z.record(z.string(), text);
 const wordSchema = z.strictObject({
   lemma: text,
   article: text.optional(),
@@ -104,7 +110,7 @@ const perLang = <Schema extends z.ZodType>(schema: Schema) => z.strictObject({ e
 
 export const conceptSchema = z.strictObject({
   id: text,
-  topic: text,
+  topic: z.enum(TOPICS),
   band: z.union([z.literal(1), z.literal(2), z.literal(3)]),
   pos: z.enum(['noun', 'verb', 'adj', 'adv', 'phrase', 'function']),
   hint: perLang(text).optional(),
@@ -113,7 +119,7 @@ export const conceptSchema = z.strictObject({
   exampleForm: perLang(text),
 });
 
-const sentenceOrigin = { lang: langSchema, id: z.number().int(), text, author: text, licence: text };
+const sentenceOrigin = { lang: langSchema, id: text, text, author: text, licence: text };
 export const sentenceSchema = z.strictObject({
   ...sentenceOrigin,
   concepts: z.array(text),
@@ -124,9 +130,10 @@ export const sentenceSchema = z.strictObject({
 export const functionWordsSchema = z.partialRecord(langSchema, z.array(text));
 export const namesSchema = z.array(text);
 
-export type Concept = z.infer<typeof conceptSchema>;
-export type SentenceRow = z.infer<typeof sentenceSchema>;
 export type FunctionWords = Partial<Record<Lang, string[]>>;
+
+/** SPEC 6 gives a German verb its auxiliary and split part. The dictionary contract does not name them yet. */
+type ConceptWithVerbFields = Omit<Concept, 'words'> & { words: Record<Lang, Concept['words'][Lang] & { aux?: 'haben' | 'sein'; sep?: string }> };
 
 type Mutual<A, B> = [A] extends [B] ? ([B] extends [A] ? true : false) : false;
 /** With every field required, a field that only one side has shows up, also an optional one. */
@@ -137,4 +144,6 @@ export const matchesContract: [
   Same<z.infer<typeof unitSchema>, Unit>,
   Same<z.infer<typeof tagSchema>, ErrorTag>,
   Same<z.infer<typeof sceneSchema>, Scene>,
-] = [true, true, true, true];
+  Same<z.infer<typeof conceptSchema>, ConceptWithVerbFields>,
+  Same<z.infer<typeof sentenceSchema>, SentenceRow>,
+] = [true, true, true, true, true, true];

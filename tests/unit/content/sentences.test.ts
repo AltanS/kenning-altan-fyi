@@ -1,0 +1,57 @@
+/** The sentence bank script on a small sample in the shape of Tatoeba's exports. */
+import assert from 'node:assert/strict';
+import { describe, it } from 'node:test';
+
+import type { Concept } from '../../../app/lib/dictionary/contracts.ts';
+import { buildBank, type Exports } from '../../../scripts/content/sentences/bank.ts';
+import { sentenceProblem } from '../../../scripts/content/sentences/filters.ts';
+import { concept } from './harness.ts';
+
+async function* lines(rows: readonly string[]): AsyncGenerator<string> {
+  yield* rows;
+}
+
+const row = (id: number, iso: string, text: string, author = 'anna'): string => [id, iso, text, author, '\\N', '\\N'].join('\t');
+
+const SENTENCES = new Map([
+  ['de', [
+    row(1, 'deu', 'Der Hund ist klein.'),
+    row(2, 'deu', 'Der Hund ist klein!'),
+    row(3, 'deu', 'Der Hund ist klein und alt.', '\\N'),
+    row(4, 'deu', 'Hund klein.'),
+    row(5, 'deu', 'Der Hund ist klein'),
+    row(6, 'deu', 'Der Elefant ist klein.'),
+    row(7, 'deu', 'Der Hund ist alt.'),
+  ]],
+  ['en', [row(11, 'eng', 'The dog is small.', 'bob'), row(12, 'eng', 'The dog is old.', '\\N')]],
+]);
+
+const EXPORTS: Exports = {
+  sentences: (lang) => lines(SENTENCES.get(lang) ?? []),
+  links: (from, to) => lines(from === 'de' && to === 'en' ? ['1\t11', '3\t11', '6\t11', '7\t12'] : []),
+  cc0: (lang) => lines(lang === 'en' ? ['11\teng\tThe dog is small.\t2020'] : []),
+};
+
+const dog: Concept = concept('dog', { de: { lemma: 'Hund', article: 'der', forms: {} } });
+const INPUT = { lang: 'de' as const, concepts: [dog], functionWords: { de: ['der', 'ist', 'klein', 'und', 'alt'] }, names: [], exports: EXPORTS };
+
+describe('the sentence bank', () => {
+  it('keeps only owned, well formed, known sentences with a direct pair that has an author', async () => {
+    const bank = await buildBank(INPUT);
+    assert.deepEqual(bank, [{
+      id: '1', lang: 'de', text: 'Der Hund ist klein.', author: 'anna', licence: 'CC BY 2.0 FR', concepts: ['dog'],
+      pairs: [{ lang: 'en', id: '11', text: 'The dog is small.', author: 'bob', licence: 'CC0 1.0' }],
+    }]);
+  });
+
+  it('keeps a bounded number of sentences per concept', async () => {
+    assert.deepEqual(await buildBank({ ...INPUT, perConcept: 0 }), []);
+  });
+
+  it('says why a sentence is out', () => {
+    assert.match(sentenceProblem('Zu kurz.') ?? '', /2 words/u);
+    assert.match(sentenceProblem('der Hund ist klein.') ?? '', /capital/u);
+    assert.match(sentenceProblem('Der Hund ist klein') ?? '', /final mark/u);
+    assert.equal(sentenceProblem('¿El perro es pequeño?'), null);
+  });
+});

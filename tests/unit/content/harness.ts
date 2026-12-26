@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import { unitSchema, tagFileSchema } from '../../../content/schema.ts';
+import type { Concept } from '../../../app/lib/dictionary/contracts.ts';
 import type { Unit } from '../../../app/lib/tutor/types.ts';
 import { loadCorpus } from '../../../scripts/content/load.ts';
 import { runChecks, type Tools } from '../../../scripts/content/run.ts';
@@ -45,4 +46,11 @@ export async function outcomesOf(directory: string, tools: Tools = NO_TOOLS): Pr
 
 export function messages(outcomes: readonly CheckOutcome[], check: CheckName): string[] {
   return outcomes.filter((outcome) => outcome.check === check).flatMap((outcome) => outcome.findings.map((finding) => `${finding.id}: ${finding.message}`));
+}
+
+/** A concept of the word list with an empty word in every language that the test does not care about. */
+export function concept(id: string, words: Partial<Concept['words']>, more: Partial<Concept> = {}): Concept {
+  const word = { lemma: id, forms: {} };
+  const same = { en: id, de: id, es: id, tr: id };
+  return { id, topic: 'home', band: 1, pos: 'phrase', words: { en: word, de: word, es: word, tr: word, ...words }, example: same, exampleForm: same, ...more };
 }
