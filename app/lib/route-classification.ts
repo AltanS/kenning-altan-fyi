@@ -333,6 +333,31 @@ export const ROUTE_CLASSIFICATION = {
     access: 'gated-inline',
     reason: '`serveSync` answers 401 in JSON. It reads the shared dictionary, no personal row.',
   },
+  'api.v2.courses.ts': {
+    access: 'public',
+    reason: 'The list of shared courses that the owner made public. No session is read, and the bytes are the same for everybody.',
+  },
+  'api.v2.courses.$id.ts': {
+    access: 'public',
+    reason: 'One public course. Every other state answers 404, also for its own author.',
+  },
+  'api.v2.courses.$id.report.ts': {
+    access: 'public',
+    reason:
+      'Anybody may report, a few times an hour from one network address. The session is read only when the person wants an answer.',
+  },
+  'api.v2.courses.mine.ts': {
+    access: 'gated-inline',
+    reason: '`serveSync` answers 401 in JSON. It reads the courses of the signed-in account only.',
+  },
+  'api.v2.courses.share.ts': {
+    access: 'gated-inline',
+    reason: '`serveSync` answers 401 in JSON before the body is read. The course waits until the owner says yes.',
+  },
+  'api.v2.courses.$id.take-back.ts': {
+    access: 'gated-inline',
+    reason: '`serveSync` answers 401 in JSON. A course of another account answers 404.',
+  },
 
   // ── The bearer-token REST surface, inherited from ts-factory-stack ─────
   'api.v1.api-keys.ts': { access: 'bearer-token', reason: 'requireSuperadminApiKey.' },
@@ -372,6 +397,14 @@ export const ROUTE_CLASSIFICATION = {
     access: 'gated-layout',
     reason:
       'Under `_super`. What readers reported on the public questions while there were some, and what was taken down. Its action reads the operator out of the context `authMiddleware` filled, so it cannot run for a caller the layout did not admit.',
+  },
+  'super/courses.tsx': {
+    access: 'gated-layout',
+    reason: 'Under `_super`. Its loader calls `requireSuperadmin` as well.',
+  },
+  'super/courses.$id.tsx': {
+    access: 'gated-layout',
+    reason: 'Under `_super`. Its loader and its action call `requireSuperadmin` as well, because it decides what the public sees.',
   },
   'super/whoami-ip.tsx': { access: 'gated-layout', reason: 'Under `_super`.' },
 } as const satisfies Record<string, RouteClassification>;

@@ -29,8 +29,8 @@
  *   a case must still name the thing it needs, inline, where a reader can see it.
  *
  * THE FOLDERS THAT REFUSE INSTEAD OF SKIPPING
- *   `sync/` and `signup/` prove that no row is lost and that no account sees
- *   another one. A run that skips them must not look like a run that passed, so
+ *   `sync/`, `signup/` and `shared-courses/` prove that no row is lost, that no
+ *   account sees another one, and that nobody sees a course that waits. A run that skips them must not look like a run that passed, so
  *   without `PG_URL` they FAIL. Their harness throws when it is imported. For
  *   them this guard therefore demands the opposite: the harness is the first
  *   import, and no case can skip.
@@ -50,7 +50,7 @@ const TEST_CASE_PATTERN = /(^|[^.\w])(it|test)\s*\(/g;
 const SKIP_GUARD_PATTERN = /skip:\s*[^,\n]*(TEST_API_KEY|DB_HOST|WIKDICT_PROBE)/g;
 
 /** The folders whose harness throws without `PG_URL`. */
-const REFUSING_FOLDERS = ['sync/', 'signup/'];
+const REFUSING_FOLDERS = ['sync/', 'signup/', 'shared-courses/'];
 
 /** The first import of a file, which decides the database before the app loads. */
 const FIRST_IMPORT_PATTERN = /^import [^;]*;/m;

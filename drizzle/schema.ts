@@ -100,6 +100,11 @@ export * from './schema/signup-requests';
 // builds still write. Reached through `getRawDb()`.
 export * from './schema/sync-v2';
 
+// The community: courses that learners shared, one row per version, and what
+// others reported about them. Public only after the owner said yes. Reached
+// through `getRawDb()`.
+export * from './schema/shared-courses';
+
 // The reader's own search log: what they looked up, when, and what it
 // answered. One row per distinct search per user, capped on every write. It is
 // its own table rather than a member of the sync document, for the reasons in

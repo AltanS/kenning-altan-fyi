@@ -177,6 +177,16 @@ describe('sessionRenewalMiddleware', () => {
     assert.deepEqual(response.headers.getSetCookie(), [`${SESSION_COOKIE_NAME}=; Max-Age=0; Path=/`]);
   });
 
+  it('leaves an answer alone that a cache may give to somebody else', async () => {
+    const cookie = await cookieHeaderFor({ id: 7, issuedAt: ISSUED_AT });
+
+    const shared = await run(cookie, new Response('ok', { headers: { 'Cache-Control': 'public, max-age=300' } }));
+    const own = await run(cookie, new Response('ok', { headers: { 'Cache-Control': 'private, max-age=300' } }));
+
+    assert.deepEqual(shared.headers.getSetCookie(), []);
+    assert.equal(own.headers.getSetCookie().length, 1);
+  });
+
   it('still renews when the response sets some other cookie', async () => {
     const cookie = await cookieHeaderFor({ id: 7, issuedAt: ISSUED_AT });
     const answer = new Response('ok', { headers: { 'Set-Cookie': 'theme=dark; Path=/' } });
