@@ -66,5 +66,40 @@
   "aiSpeed": "Sie schreibt hier etwa {{speed}} Wörter pro Sekunde.",
   "meaningsHint": "Wortbedeutungen und die Sätze im Kurs stehen in dieser Sprache.",
   "light": "Hell",
-  "dark": "Dunkel"
+  "dark": "Dunkel",
+  "choose": "Auswählen",
+  "sizeLabel": "Üben pro Tag",
+  "sizeHint": "Kürzer ist in Ordnung.",
+  "size": {
+    "short": "Kurz",
+    "normal": "Normal",
+    "long": "Lang"
+  },
+  "writeFailed": "Das hat nicht geklappt. Versuch es bitte noch einmal.",
+  "packEngine": "Übersetzungsprogramm",
+  "packSentences": "Sätze auf {{language}}",
+  "removeLabel": "{{name}} entfernen",
+  "removeTitle": "{{name}} entfernen?",
+  "removeBody": "Das gibt {{size}} frei. Du kannst es wieder laden.",
+  "pause": "Pause",
+  "goOn": "Weiter",
+  "paused": "Angehalten bei {{done}} von {{total}}",
+  "downloading": "{{done}} von {{total}}",
+  "otherTab": "Ein anderer Tab lädt es gerade.",
+  "failed": {
+    "network": "Das Netzwerk hat den Download abgebrochen.",
+    "hash": "Die Datei kam beschädigt an.",
+    "no-room": "Auf diesem Gerät ist nicht genug Platz.",
+    "evicted": "Der Browser hat diese Datei entfernt.",
+    "cancelled": "Der Download wurde angehalten."
+  },
+  "packsFailed": "Die Liste der Downloads wurde nicht geladen.",
+  "packsUnavailable": "Downloads gibt es in dieser Version noch nicht.",
+  "storageUnknown": "Dein Browser sagt nicht, wie lange er diese Daten behält.",
+  "eraseUnsent_one": "{{count}} Änderung ist noch nicht in deinem Konto. Sie geht verloren.",
+  "eraseUnsent_other": "{{count}} Änderungen sind noch nicht in deinem Konto. Sie gehen verloren.",
+  "eraseFailed": "Die Daten wurden nicht gelöscht. Schließe andere Tabs von Kenning und versuch es noch einmal.",
+  "signedInBody": "Du bist angemeldet. Deine Seiten, gespeicherten Wörter, Notizen und dein Übungsstand werden in dein Konto kopiert.",
+  "manageAccount": "Konto verwalten",
+  "signOut": "Abmelden"
 }
