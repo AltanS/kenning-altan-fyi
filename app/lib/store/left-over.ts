@@ -10,13 +10,30 @@
 import { SYNC_COLLECTIONS } from '#app/lib/sync/wire';
 import type { FoldCard } from '#app/lib/tutor/types';
 import type { Clock } from './clock';
-import type { KenningDb } from './db';
+import { LEFT_OVER_DATABASE } from './databases';
+import { ASIDE, type KenningDb, type QuarantinedRow, type Tally } from './db';
+import { withPlace } from './history-limit';
 import { parseKv, type KvKey } from './kv-values';
 import { addEvents, mergeRows } from './merge-rows';
 import { readOwner } from './owner';
+import type { RowCollection, StampRef } from './ports';
 import { wordOf } from './reader-counts';
 import { fileTablesOf } from './restore';
-import { forNextAccount, isLive, ROW_COLLECTIONS, toEvent, toStoredList, UNSENT } from './saved-row';
+import { refoldCard } from './review-log';
+import {
+  forNextAccount,
+  isLive,
+  LAST_SECOND,
+  ROW_COLLECTIONS,
+  secondsOf,
+  toEvent,
+  toStoredList,
+  UNSENT,
+  type AnyRow,
+  type LiveRow,
+  type SavedEvent,
+  type SavedRow,
+} from './saved-row';
 import { StoreError } from './store-error';
 
 /** The account is gone. The rows stay, and from now on they are left over. */
@@ -38,6 +55,7 @@ export async function letGo(db: KenningDb): Promise<void> {
     // The cursor and the pause belong to the account that is gone. The other sync values name their user.
     await db.kv.bulkDelete(['ownerUserId', 'syncCursor', 'syncPause']);
     await db.kv.put({ key: 'leftOver', value: { leftBy: [] } });
+    await db.kv.put({ key: 'wasLeft', value: true });
   });
 }
 
@@ -88,39 +106,113 @@ export interface TakeIn {
   from: KenningDb;
 }
 
+/** What was read from a database that is left over, and which lookups of it had no place. */
+export interface Arrived {
+  rows: readonly { collection: RowCollection; live: readonly LiveRow<AnyRow>[] }[];
+  events: readonly SavedEvent[];
+  tallies: readonly SavedRow<Tally>[];
+  aside: readonly QuarantinedRow[];
+  noPlace: ReadonlySet<string>;
+}
+
 /**
  * Copies what is left over into the database of an account, as a whole or not at all. A second time changes
- * nothing. Where both have a row, the one of the account stays, and a note that loses its place is kept.
+ * nothing. Where both have a row, the one of the account stays, and a note that loses its place is kept. A word
+ * that the account once deleted comes back, because the reader asks for it now.
  */
-export async function takeIn({ db, clock, fold, userId, from }: TakeIn): Promise<void> {
-  const { rows, events, tallies, aside } = await readAll(from);
-  await db.transaction('rw', fileTablesOf(db), async () => {
+export async function takeIn({ db, clock, fold, userId, from }: TakeIn): Promise<Arrived> {
+  const content = await readAll(from);
+  const takenIn = clock.isConfirmed() ? secondsOf(clock.now()) : LAST_SECOND;
+  return db.transaction('rw', fileTablesOf(db), async () => {
     if ((await readOwner(db)) !== userId) {
       throw new StoreError({ kind: 'other-owner', message: 'The words of this page belong to another account than the one that takes more in.' });
     }
-    for (const { collection, live } of rows) await mergeRows({ db, clock, collection, rows: live, from: 'left-over' });
-    await addEvents({ db, clock, fold, events });
-    const known = await db.tallies().bulkGet(tallies.map((tally) => tally.id));
-    await db.tallies().bulkPut(tallies.filter((_tally, index) => known[index] === undefined));
-    await db.quarantine.bulkPut(aside);
+    const noPlace = await withoutPlace({ db, clock, rows: content.rows.find(({ collection }) => collection === 'history')?.live ?? [] });
+    for (const { collection, live } of content.rows) {
+      const placed = collection === 'history' ? live.filter((row) => !noPlace.has(row.id)) : live;
+      await mergeRows({ db, clock, collection, rows: placed.map((row) => arriving({ row, takenIn })), from: 'left-over' });
+    }
+    await addEvents({ db, clock, fold, events: content.events.map((event) => toEvent(event)) });
+    const known = await db.tallies().bulkGet(content.tallies.map((tally) => tally.id));
+    await db.tallies().bulkPut(content.tallies.filter((_tally, index) => known[index] === undefined));
+    await db.quarantine.bulkPut(content.aside.map((row) => ofNobody(row)));
+    return { ...content, noPlace };
   });
 }
 
-async function readAll(from: KenningDb) {
+/** `forNextAccount` once more, because a guest can have written here since the account was gone. */
+function arriving({ row, takenIn }: { row: LiveRow<AnyRow>; takenIn: number }): LiveRow<AnyRow> {
+  return { ...forNextAccount(row), takenIn };
+}
+
+/** The lookups that find the history of the account full. Those that it has already need no place. */
+async function withoutPlace({ db, clock, rows }: { db: KenningDb; clock: Clock; rows: readonly LiveRow<AnyRow>[] }): Promise<ReadonlySet<string>> {
+  const known = await db.rows('history').bulkGet(rows.map((row) => row.id));
+  const entries = rows.filter((_row, index) => !isLive(known[index]));
+  const placed = await withPlace({ table: db.rows('history'), clock, entries });
+  return new Set(entries.flatMap(({ id }) => (placed.has(id) ? [] : [id])));
+}
+
+/** What the server of the old account sent is not from the server of this one. */
+function ofNobody(row: QuarantinedRow): QuarantinedRow {
+  const prefix = `${ASIDE.server}:`;
+  return row.source.startsWith(prefix) ? { ...row, source: `${ASIDE.leftOver}:${row.source.slice(prefix.length)}` } : row;
+}
+
+async function readAll(from: KenningDb): Promise<Omit<Arrived, 'noPlace'>> {
   return from.transaction('r', from.tables, async () => {
     const rows = [];
     for (const collection of ROW_COLLECTIONS) {
       const saved = await from.synced(collection).toArray();
-      // Again, because a guest can have written here since the account was gone.
-      rows.push({ collection, live: saved.filter((row) => isLive(row)).map((row) => forNextAccount(row)) });
+      rows.push({ collection, live: saved.filter((row) => isLive(row)) });
     }
-    const events = (await from.reviews.toArray()).map((event) => toEvent(event));
-    return { rows, events, tallies: await from.tallies().toArray(), aside: await from.quarantine.toArray() };
+    return { rows, events: await from.reviews.toArray(), tallies: await from.tallies().toArray(), aside: await from.quarantine.toArray() };
   });
 }
 
-/** They say nothing about the reader. Without the fingerprint, the words of the old build would come back. */
-const KEPT: readonly KvKey[] = ['deviceId', 'legacyFingerprint'];
+export interface RemoveArrived {
+  /** The database that is left over. */
+  from: KenningDb;
+  clock: Clock;
+  fold: FoldCard;
+  /** The account that has the words now. */
+  userId: number;
+  arrived: Arrived;
+}
+
+/**
+ * Deletes what is in the account now, and nothing else. What another tab wrote in the meantime stays, and so do
+ * the lookups that had no place. The database goes on being left over, so the reader is asked about what is
+ * written into it later. About the lookups without a place this account is not asked again.
+ */
+export async function removeArrived({ from, clock, fold, userId, arrived }: RemoveArrived): Promise<void> {
+  await from.transaction('rw', from.tables, async () => {
+    for (const { collection, live } of arrived.rows) {
+      const table = from.synced(collection);
+      const placed = collection === 'history' ? live.filter((row) => !arrived.noPlace.has(row.id)) : live;
+      const here = await table.bulkGet(placed.map((row) => row.id));
+      await table.bulkDelete(placed.filter((row, index) => isSameVersion(row, here[index])).map((row) => row.id));
+    }
+    const tallies = await from.tallies().bulkGet(arrived.tallies.map((tally) => tally.id));
+    await from.tallies().bulkDelete(arrived.tallies.filter((tally, index) => isSameVersion(tally, tallies[index])).map(({ id }) => id));
+    // An answer never changes.
+    await from.reviews.bulkDelete(arrived.events.map((event) => event.id));
+    for (const itemKey of new Set(arrived.events.map((event) => event.itemKey))) await refoldCard({ db: from, clock, fold, itemKey });
+    await from.quarantine.bulkDelete(arrived.aside.map(({ source, id }) => [source, id]));
+
+    const left = await Promise.all(ROW_COLLECTIONS.map((name) => from.synced(name).filter((row) => isLive(row)).primaryKeys()));
+    const ids = left.flat();
+    const isOnlyWithoutPlace = ids.every((id) => arrived.noPlace.has(id)) && (await from.reviews.count()) === 0;
+    if (ids.length > 0 && isOnlyWithoutPlace) await markLeft(from, userId);
+  });
+}
+
+function isSameVersion(row: StampRef, other: StampRef | undefined): boolean {
+  return other !== undefined && other.lamport === row.lamport && other.deviceId === row.deviceId;
+}
+
+/** They say nothing about the reader. Without the hashes, the words of the old build would come back. */
+const KEPT: readonly KvKey[] = ['deviceId', 'legacyCopied', 'legacyErased'];
 
 /**
  * Deletes everything in a database, and leaves it as new. Not the database itself: while another tab is
@@ -130,5 +222,8 @@ export async function emptyDatabase(db: KenningDb): Promise<void> {
   await db.transaction('rw', db.tables, async () => {
     for (const table of db.tables.filter(({ name }) => name !== db.kv.name)) await table.clear();
     await db.kv.where('key').noneOf(KEPT).delete();
+    await db.kv.put({ key: 'wasLeft', value: true });
+    // This one is never an account's. What a guest writes on its page is asked about too.
+    if (db.name === LEFT_OVER_DATABASE) await db.kv.put({ key: 'leftOver', value: { leftBy: [] } });
   });
 }

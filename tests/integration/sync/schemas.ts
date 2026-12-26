@@ -23,6 +23,7 @@ export const pullAnswer = z.strictObject({
       l: z.number(),
       d: z.string(),
       u: z.number(),
+      s: z.record(z.string(), z.array(z.number())).optional(),
       del: z.boolean(),
       p: z.record(z.string(), z.json()).nullable(),
     }),

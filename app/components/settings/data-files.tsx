@@ -29,7 +29,7 @@ function countsText({ words, lists, notes, answers }: ReaderCounts, t: TFunction
 /** Stays on the page and is no toast, because the reader may want to read the numbers twice. */
 export function ImportOutcome({ result }: { result: ImportResult }) {
   const { t } = useTranslation('settings');
-  const { newerHere, tooOld, unreadable } = result;
+  const { newerHere, noPlace, unreadable } = result;
   const added = countsText(result.added, t);
   const here = countsText(result.here, t);
   return (
@@ -37,7 +37,7 @@ export function ImportOutcome({ result }: { result: ImportResult }) {
       <span>{added === '' ? t('importNothingNew') : t('importAdded', { what: added })}</span>
       {here !== '' && <span>{t('importHere', { what: here })}</span>}
       {newerHere > 0 && <span>{t('importNewerHere', { count: newerHere })}</span>}
-      {tooOld > 0 && <span>{t('importTooOld', { count: tooOld })}</span>}
+      {noPlace > 0 && <span>{t('importNoPlace', { count: noPlace })}</span>}
       {unreadable > 0 && <span>{t('importUnreadable', { count: unreadable })}</span>}
     </output>
   );

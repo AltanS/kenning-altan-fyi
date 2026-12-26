@@ -1,6 +1,6 @@
 /** Finds, makes and counts the databases of this browser beside the one of the page (databases.ts). */
 import { SYNC_COLLECTIONS } from '#app/lib/sync/wire';
-import { accountDatabase, isStoreDatabase, readDatabases } from './databases';
+import { accountDatabase, isAccountDatabase, isStoreDatabase, LEFT_OVER_DATABASE, readDatabases } from './databases';
 import { KenningDb } from './db';
 import { databaseExists } from './delete-database';
 import { emptyDatabase, letGo, markLeft, readRemains, type Remains } from './left-over';
@@ -13,12 +13,17 @@ export async function storeDatabases(): Promise<string[]> {
   // Missing in old browsers. The register then names those that it knows.
   const listed = (await globalThis.indexedDB?.databases?.()) ?? [];
   const { open, owners } = readDatabases();
-  const names = new Set([...listed.map(({ name }) => name ?? ''), STORE_NAME, open, ...Object.keys(owners)]);
+  const names = new Set([...listed.map(({ name }) => name ?? ''), STORE_NAME, LEFT_OVER_DATABASE, open, ...Object.keys(owners)]);
   const found: string[] = [];
   for (const name of names) {
     if (isStoreDatabase(name) && (await databaseExists(name))) found.push(name);
   }
   return found;
+}
+
+/** Whether a second account has ever been here. */
+export async function hasAccountDatabase(): Promise<boolean> {
+  return (await storeDatabases()).some((name) => isAccountDatabase(name));
 }
 
 /** The database that this account has here already. null when it has none. */
@@ -85,6 +90,15 @@ export async function findLeftOver(open: string): Promise<LeftOver[]> {
   for (const name of (await storeDatabases()).toSorted(compareIds)) {
     const remains = await inside(name, async (db) => ((await isLeftOver(db)) ? readRemains(db) : null));
     if (remains !== null && !remains.isEmpty) found.push({ ...remains, name, isOpen: name === open });
+  }
+  return found;
+}
+
+/** With words of an account, and not the one of this page. */
+export async function closedDatabases(open: string): Promise<string[]> {
+  const found: string[] = [];
+  for (const name of (await storeDatabases()).filter((each) => each !== open)) {
+    if (await inside(name, async (db) => !(await isLeftOver(db)) && !(await readRemains(db)).isEmpty)) found.push(name);
   }
   return found;
 }

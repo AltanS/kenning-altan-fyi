@@ -21,6 +21,8 @@ export async function pauseSync(reason: PauseReason, kv: Kv = appDevice.store.kv
   writeHint(reason);
   try {
     await kv.set('syncPause', { reason, at: Date.now() });
+    // The next sync takes the pause away. That somebody else could have been here stays true.
+    if (reason === 'signed-out') await kv.set('wasLeft', true);
   } catch (cause) {
     // The hint and the ended session already hold sync back. A store that does not open must not keep
     // somebody signed in.

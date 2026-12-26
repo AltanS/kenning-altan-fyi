@@ -1,9 +1,12 @@
 /**
  * The writes of /saved. Each destructive one returns how to take it back. None of them touches the review
  * log: saving, sorting and covering are not answers.
+ *
+ * A row of a list holds a text of the reader. So each write says which version of the row the reader saw
+ * (`over`). When another one stands there by now, the store keeps its text.
  */
-import { favoriteId, type FavoriteRow, type ListItemRow, type ListRow, type Store } from '#app/lib/store/ports';
-import { savedAt, wordNoteId, type NotePlace, type SavedWord } from './saved-model';
+import { favoriteId, type FavoriteRow, type ListItemRow, type ListRow, type Store, type Stored } from '#app/lib/store/ports';
+import { savedAt, type NotePlace, type SavedWord } from './saved-model';
 import { stripStamp } from './strip-stamp';
 
 export type Undo = () => Promise<void>;
@@ -14,20 +17,24 @@ export type Undo = () => Promise<void>;
  */
 async function keepPlace({ store, word, favorite, items }: { store: Store; word: SavedWord; favorite: SavedWord['favorite']; items: SavedWord['items'] }): Promise<void> {
   if (favorite !== null && favorite.addedAt !== word.at) await store.rows.favorites.put({ ...stripStamp(favorite), addedAt: word.at });
-  for (const item of items.filter((row) => row.addedAt !== word.at)) await store.rows.listItems.put({ ...stripStamp(item), addedAt: word.at });
+  for (const item of items.filter((row) => row.addedAt !== word.at)) await store.rows.listItems.put({ ...stripStamp(item), addedAt: word.at }, { over: item });
+}
+
+/** The way back. The rows come back as they were. */
+async function putBack({ store, items }: { store: Store; items: readonly Stored<ListItemRow>[] }): Promise<void> {
+  for (const item of items) await store.rows.listItems.put(stripStamp(item), { over: item });
 }
 
 /** Takes the word off the star and every list, with its notes. */
 export async function deleteWord({ store, word }: { store: Store; word: SavedWord }): Promise<Undo> {
-  const noteId = wordNoteId(word);
-  const note = noteId === null ? null : await store.rows.notes.get(noteId);
+  const note = word.noteRow;
   if (word.favorite !== null) await store.rows.favorites.remove(word.favorite.id);
-  for (const item of word.items) await store.rows.listItems.remove(item.id);
-  if (note !== null) await store.rows.notes.remove(note.id);
+  for (const item of word.items) await store.rows.listItems.remove(item.id, { over: item });
+  if (note !== null) await store.rows.notes.remove(note.id, { over: note });
   return async () => {
-    if (note !== null) await store.rows.notes.put(stripStamp(note));
+    if (note !== null) await store.rows.notes.put(stripStamp(note), { over: note });
     if (word.favorite !== null) await store.rows.favorites.put(stripStamp(word.favorite));
-    for (const item of word.items) await store.rows.listItems.put(stripStamp(item));
+    await putBack({ store, items: word.items });
   };
 }
 
@@ -53,13 +60,15 @@ export async function toggleStar({ store, word }: { store: Store; word: SavedWor
   await store.rows.favorites.put(favorite);
 }
 
-/** The word ends up in exactly this list. */
+/** The word ends up in exactly this list. When it had another note on each list, one goes along and the others are kept under Notes. */
 export async function moveToList({ store, word, listId }: { store: Store; word: SavedWord; listId: string }): Promise<Undo> {
   const [first] = word.items;
   const before = word.items;
   const source = first ?? word.favorite;
   if (source === null || source === undefined) throw new Error(`Saved word ${word.lemma} has no row to move`);
-  const added = word.items.some((item) => item.listId === listId) ? null : crypto.randomUUID();
+  const there = word.items.find((item) => item.listId === listId);
+  const added = there === undefined ? crypto.randomUUID() : null;
+  const note = (there ?? first)?.note ?? '';
   if (added !== null) {
     const row: ListItemRow = {
       id: added,
@@ -68,7 +77,7 @@ export async function moveToList({ store, word, listId }: { store: Store; word: 
       senseId: source.senseId,
       lemma: word.lemma,
       translationSnapshot: source.translationSnapshot,
-      note: first?.note ?? '',
+      note,
       from: word.from,
       to: word.to,
       addedAt: word.at,
@@ -78,31 +87,34 @@ export async function moveToList({ store, word, listId }: { store: Store; word: 
   }
   const leaving = before.filter((item) => item.listId !== listId);
   await keepPlace({ store, word, favorite: word.favorite, items: word.items.filter((item) => item.listId === listId) });
-  for (const item of leaving) await store.rows.listItems.remove(item.id);
+  // With `over` null the store keeps the text that goes.
+  for (const item of leaving) await store.rows.listItems.remove(item.id, { over: item.note === note ? item : null });
   return async () => {
     if (added !== null) await store.rows.listItems.remove(added);
-    for (const item of leaving) await store.rows.listItems.put(stripStamp(item));
+    await putBack({ store, items: leaving });
   };
 }
 
 export async function removeFromList({ store, word, listId }: { store: Store; word: SavedWord; listId: string }): Promise<Undo> {
   const leaving = word.items.filter((item) => item.listId === listId);
   await keepPlace({ store, word, favorite: word.favorite, items: word.items.filter((item) => item.listId !== listId) });
-  for (const item of leaving) await store.rows.listItems.remove(item.id);
-  return async () => {
-    for (const item of leaving) await store.rows.listItems.put(stripStamp(item));
-  };
+  for (const item of leaving) await store.rows.listItems.remove(item.id, { over: item });
+  return () => putBack({ store, items: leaving });
 }
 
-/** An empty note on a word goes away. In the row of a list the text is only emptied. */
+/** An empty note on a word goes away. In the row of a list the text is only emptied. A note that is as it was changes nothing. */
 export async function writeNote({ store, place, note }: { store: Store; place: NotePlace; note: string }): Promise<void> {
   const text = note.trim();
+  if (text === place.text) return;
   if (place.item !== null) {
-    await store.rows.listItems.put({ ...stripStamp(place.item), addedAt: savedAt(place.item), note: text });
+    // Only the note is of the reader. The rest of the row can have changed while the field was open.
+    const row = (await store.rows.listItems.get(place.item.id)) ?? place.item;
+    await store.rows.listItems.put({ ...stripStamp(row), addedAt: savedAt(row), note: text }, { over: place.item });
     return;
   }
-  if (text === '') return store.rows.notes.remove(place.noteId);
-  await store.rows.notes.put({ id: place.noteId, headwordId: null, text });
+  const { noteId: id, noteRow: over } = place;
+  if (text === '') return store.rows.notes.remove(id, { over });
+  await store.rows.notes.put({ id, headwordId: null, text }, { over });
 }
 
 export async function createList({ store, name }: { store: Store; name: string }): Promise<string> {
@@ -123,6 +135,6 @@ export async function deleteList({ store, listId }: { store: Store; listId: stri
   await store.rows.lists.remove(listId);
   return async () => {
     await store.rows.lists.put(stripStamp(list));
-    for (const item of items) await store.rows.listItems.put(stripStamp(item));
+    await putBack({ store, items });
   };
 }

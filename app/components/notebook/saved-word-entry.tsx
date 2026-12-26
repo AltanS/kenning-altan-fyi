@@ -43,7 +43,8 @@ export function SavedWordEntry(props: SavedWordEntryProps) {
   const { word, status, lists, listId, isCovered, onReveal, onStar, onMove, onRemoveFromList, onDelete, onNote } = props;
   const { t } = useTranslation('notebook');
   const canStar = word.favorite !== null || (word.from !== null && word.to !== null);
-  const [isEditing, setIsEditing] = useState(false);
+  /** The note as it was when its field was opened. The row can change while the reader writes. */
+  const [editing, setEditing] = useState<NotePlace | null>(null);
   const notes = notesOf(word, listId);
   const editable = notePlace(word, listId);
   // The text goes into the fragment, which a browser never sends.
@@ -83,7 +84,7 @@ export function SavedWordEntry(props: SavedWordEntryProps) {
           )}
         </div>
         {/* A note often holds the meaning, so it is covered with it. */}
-        {!isCovered && !isEditing && notes.map((note) => (
+        {!isCovered && editing === null && notes.map((note) => (
           <p key={note} className="text-sm wrap-anywhere">
             <span className="text-muted-foreground">{t('note')}: </span>
             {note}
@@ -129,19 +130,19 @@ export function SavedWordEntry(props: SavedWordEntryProps) {
                 key: 'note',
                 label: t(editable.text === '' ? 'addNote' : 'editNote'),
                 icon: NotebookPen,
-                onSelect: () => setIsEditing(true),
+                onSelect: () => setEditing(editable),
               },
           { kind: 'button', key: 'delete', label: t('delete'), icon: Trash2, destructive: true, onSelect: onDelete },
         ]}
       />
-      {isEditing && editable !== null && (
+      {editing !== null && (
         <NoteForm
           word={word.lemma}
-          initial={editable.text}
-          onCancel={() => setIsEditing(false)}
+          initial={editing.text}
+          onCancel={() => setEditing(null)}
           onSubmit={(note) => {
-            setIsEditing(false);
-            onNote(editable, note);
+            setEditing(null);
+            onNote(editing, note);
           }}
         />
       )}

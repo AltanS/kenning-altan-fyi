@@ -77,6 +77,52 @@ describe('a note on a starred word that is on no list', () => {
     assert.deepEqual(notesOf(await onlyWord(), null), ['newer']);
   });
 
+  const texts = async () => (await writtenNotes(store)).map(({ text }) => text).toSorted();
+
+  it('keeps a text that came while the field was open', async () => {
+    const open = notePlace(await onlyWord(), null)!;
+    await note('from another tab');
+    await writeNote({ store, place: open, note: 'typed here' });
+    assert.deepEqual(await texts(), ['from another tab', 'typed here']);
+  });
+
+  it('keeps it also in the row of a list, and leaves the rest of that row alone', async () => {
+    const listId = await createList({ store, name: 'Market' });
+    await moveToList({ store, word: await onlyWord(), listId });
+    const onList = notePlace(await onlyWord(), listId)!;
+    const [item] = (await onlyWord()).items;
+    await store.rows.listItems.put({ ...item!, translationSnapshot: 'home', note: 'from another tab' });
+    await writeNote({ store, place: onList, note: 'typed here' });
+    assert.deepEqual(await texts(), ['from another tab', 'typed here']);
+    const [saved] = (await onlyWord()).items;
+    assert.deepEqual([saved?.note, saved?.translationSnapshot], ['typed here', 'home']);
+  });
+
+  it('writes nothing when the text is as it was, whatever stands there by now', async () => {
+    await note('with a garden');
+    const open = notePlace(await onlyWord(), null)!;
+    await note('from another tab');
+    await writeNote({ store, place: open, note: ' with a garden ' });
+    assert.deepEqual(notesOf(await onlyWord(), null), ['from another tab']);
+  });
+
+  it('is not lost when a word with another note on each list moves to one', async () => {
+    const [a, b, c] = [await createList({ store, name: 'A' }), await createList({ store, name: 'B' }), await createList({ store, name: 'C' })];
+    for (const [listId, text] of [[a, 'on A'], [b, 'on B']] as const) {
+      await store.rows.listItems.put({ id: `item-${listId}`, listId, note: text, ...HAUS });
+    }
+    await moveToList({ store, word: await onlyWord(), listId: c });
+    assert.deepEqual(await texts(), ['on A', 'on B']);
+  });
+
+  it('is deleted only as the reader saw it', async () => {
+    await note('seen');
+    const [seen] = await writtenNotes(store);
+    await note('from another tab');
+    await deleteNote({ store, note: seen! });
+    assert.deepEqual(notesOf(await onlyWord(), null), ['from another tab']);
+  });
+
   it('is offered only where its id can name the word', async () => {
     const lemma = 'a: b\nc';
     assert.equal(wordOfNoteId(wordNoteId({ lemma, from: 'tr', to: 'de' })!), lemma);

@@ -12,6 +12,7 @@ const word = (lemma: string, at: number, from: SavedWord['from'] = 'tr'): SavedW
   to: 'en',
   meaning: 'm',
   favorite: null,
+  noteRow: null,
   items: [],
   note: '',
   at,

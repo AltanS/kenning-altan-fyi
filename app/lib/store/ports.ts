@@ -254,16 +254,27 @@ export type RowCollection = keyof Rows;
 // ───────────────────────── ports ─────────────────────────
 
 /**
+ * What stood on the screen when the reader began to write: the row as the store returned it, or null when there
+ * was none. A field that stays open longer than a moment passes it. Another tab or a sync can have written
+ * the same text since, and that text is then kept as a note of its own (app/lib/store/kept-text.ts). Absent:
+ * the row as it stands at the moment of the write.
+ * Only a collection that holds a text looks at it: notes and listItems.
+ */
+export interface WriteOptions<T> {
+  over?: Stored<T> | null;
+}
+
+/**
  * Every write reads, stamps and writes in ONE transaction and marks the row dirty.
- * Deleted rows are not returned. A tombstone keeps only id and stamp: deleted text leaves the device.
+ * Deleted rows are not returned. A tombstone keeps no content: deleted text leaves the device.
  */
 export interface Collection<T extends { id: string }> {
   get(id: string): Promise<Stored<T> | null>;
   list(): Promise<Stored<T>[]>;
   /** `field` must be an index of STORE_TABLES_V1. */
   where<K extends keyof T & string>(field: K, value: T[K]): Promise<Stored<T>[]>;
-  put(row: T): Promise<Stored<T>>;
-  remove(id: string): Promise<void>;
+  put(row: T, options?: WriteOptions<T>): Promise<Stored<T>>;
+  remove(id: string, options?: WriteOptions<T>): Promise<void>;
 }
 
 /** Insert-only. `append` writes the event and the folded card in one transaction and returns the card. */
@@ -306,7 +317,12 @@ export interface KvValues {
   leftOver: { leftBy: number[] };
   syncPause: { reason: PauseReason; at: number } | null;
   syncCursor: { epoch: string | null; seq: number };
-  legacyFingerprint: string;
+  /** In the first database of this browser: a short hash of every row of the old build that was copied (app/lib/store/migrate-legacy.ts). */
+  legacyCopied: string[];
+  /** Beside it: the ones that the reader has deleted since. An old tab can write them back. */
+  legacyErased: string[];
+  /** In the first database: an account was left here once, by a sign-out or because it ended. From then on nobody can say who writes in a tab of the old build. */
+  wasLeft: boolean;
   blobMergedFor: { userId: number; version: number };
   carriedOverFor: number;
   sourceLanguage: Lang | 'detect';

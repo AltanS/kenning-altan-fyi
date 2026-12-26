@@ -4,7 +4,9 @@ import { useTranslation } from 'react-i18next';
 import { countWords, useLeftOver } from '#app/hooks/use-left-over';
 import { useSignedInHint } from '#app/hooks/use-signed-in-hint';
 import { useLive, useStore } from '#app/lib/store/use-live';
+import type { ClosedWords } from '#app/lib/sync/client/closed-words';
 import type { LeftOverWords } from '#app/lib/sync/client/left-over-words';
+import { ClosedWordsRow } from './closed-words';
 import { DataFileButtons, type DeviceFiles } from './data-files';
 import { EraseButton } from './erase-button';
 import { LeftOverRow } from './left-over-words';
@@ -31,10 +33,11 @@ export function DeviceCounts({ lookups, saved, notes, answers }: DeviceCountsPro
 export interface DataSectionProps {
   files: DeviceFiles | null;
   leftOver?: LeftOverWords | null;
+  closed?: ClosedWords | null;
   onErased?: () => void;
 }
 
-export function DataSection({ files, leftOver = null, onErased = leaveErasedPage }: DataSectionProps) {
+export function DataSection({ files, leftOver = null, closed = null, onErased = leaveErasedPage }: DataSectionProps) {
   const { t } = useTranslation('settings');
   const store = useStore();
   const userId = useSignedInHint()?.userId ?? null;
@@ -70,6 +73,7 @@ export function DataSection({ files, leftOver = null, onErased = leaveErasedPage
       {refused !== null && <RefusedRows refused={refused} />}
       <p className="mt-1 text-sm text-muted-foreground">{t('privacy')}</p>
       {leftOver !== null && found.length > 0 && <LeftOverRow found={found} words={leftOver} userId={userId} />}
+      {closed !== null && <ClosedWordsRow words={closed} />}
       <div className="mt-4 flex flex-wrap gap-2">
         <DataFileButtons files={files} />
         <EraseButton onErased={onErased} leftOver={countWords(found.filter(({ isOpen }) => !isOpen))} />

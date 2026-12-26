@@ -315,7 +315,7 @@ describe('an account that takes in what is left over from another one', () => {
       const names = (await store.rows.lists.list()).map((row) => row.name);
       assert.deepEqual(names.toSorted(), ['List only-old', 'New account', 'Still wanted']);
       assert.deepEqual((await replica.unsent(ALL)).map((row) => row.id), ['only-old']);
-      assert.equal((await gone.store.rows.lists.list()).length, 2, 'and it only reads the other database');
+      assert.deepEqual(await gone.store.rows.lists.list(), [], 'and the words are in one place');
     });
   }
 

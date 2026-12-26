@@ -35,9 +35,13 @@ export function newPage(): Page {
       const account = readDeviceAccount();
       return account === null ? null : { userId: account.userId, pause: account.pause ?? null };
     },
-    wasErased: () => localStorage.getItem(STORAGE_KEYS.erasedAt) !== null,
+    erasedAt: () => {
+      const time = localStorage.getItem(STORAGE_KEYS.erasedAt);
+      return time === null ? null : Number(time);
+    },
+    first: STORE_NAME,
   };
-  const device = createDeviceStore({ fold: countingFold, clock: confirmedClock(), name, oldBuild: name === STORE_NAME ? oldBuild : undefined });
+  const device = createDeviceStore({ fold: countingFold, clock: confirmedClock(), name, oldBuild });
   return { device, name };
 }
 

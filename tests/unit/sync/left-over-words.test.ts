@@ -11,14 +11,14 @@ import assert from 'node:assert/strict';
 import { readDeviceAccount, readSignedInHint } from '#app/lib/auth/signed-in-hint';
 import { putLocalList } from '#app/lib/local-store/tinybase';
 import { STORAGE_KEYS } from '#app/lib/shell/contract';
-import { accountDatabase, readDatabases } from '#app/lib/store/databases';
+import { accountDatabase, LEFT_OVER_DATABASE, readDatabases } from '#app/lib/store/databases';
 import type { DeviceStore } from '#app/lib/store/dexie-store';
 import { STORE_NAME } from '#app/lib/store/ports';
 import { deleteDataOfAccount, keepDataWithoutAccount } from '#app/lib/sync/client/keep-data-without-account';
 import { createLeftOverWords, type LeftOverWords } from '#app/lib/sync/client/left-over-words';
 import { syncOnce } from '#app/lib/sync/client/sync-once';
 import { getSyncSession, setSyncSession } from '#app/lib/sync/sync-session';
-import { answer, entry, list, NOW } from '../store/fixtures';
+import { answer, entry, list, NOW, NOW_S } from '../store/fixtures';
 import { inOldTab } from '../store/old-build';
 import type { FakeServer } from './fake-server';
 import { names, newPage, newSharedDevice, openOn, type SharedDevice } from './shared-device';
@@ -44,6 +44,10 @@ async function signInAs(userId: number): Promise<DeviceStore> {
 /** What the screens use on the page of `device`. */
 function wordsOn(device: DeviceStore, loadAgain = (): void => undefined): LeftOverWords {
   return createLeftOverWords({ device, open: readDatabases().open, loadAgain });
+}
+
+async function writeInOldTab(name: string): Promise<void> {
+  await inOldTab(async ({ store }) => void (await putLocalList({ id: name, name, languagePair: '' }, { store })));
 }
 
 /** The names of the databases that this account would be asked about. */
@@ -210,6 +214,77 @@ describe('"Leave them"', () => {
   });
 });
 
+describe('"Add them"', () => {
+  const HAUS = { id: 'f:haus', headwordId: null, senseId: null, lemma: 'Haus', translationSnapshot: 'ev', from: 'de', to: 'tr' } as const;
+
+  async function annaSavesAWordAndGoes(): Promise<void> {
+    const anna = await signInAs(ANNA);
+    await anna.store.rows.favorites.put(HAUS);
+    await keepDataWithoutAccount({ userId: ANNA, ...ofPage(anna) });
+    server.cookieUser = null;
+  }
+
+  it('brings a word also when the account once took it off', async () => {
+    await annaSavesAWordAndGoes();
+    const ben = await signInAs(BEN);
+    await ben.store.rows.favorites.put(HAUS);
+    await ben.store.rows.favorites.remove(HAUS.id);
+    await wordsOn(ben).add({ names: [STORE_NAME], userId: BEN });
+    assert.equal((await ben.store.rows.favorites.list()).length, 1);
+    await syncOnce({ device: ben, fetch: server.fetch });
+    assert.deepEqual(server.live(BEN), [`favorites/${HAUS.id}`], 'and it is in the account');
+  });
+
+  it('also when the account took it off on another device, and this one hears of it later', async () => {
+    await annaSavesAWordAndGoes();
+    const ben = await signInAs(BEN);
+    server.write(BEN, [{ c: 'favorites', id: HAUS.id, l: NOW_S - 60, d: 'laptop', u: NOW, del: true, p: null }]);
+    await wordsOn(ben).add({ names: [STORE_NAME], userId: BEN });
+    await syncOnce({ device: ben, fetch: server.fetch });
+    assert.equal((await ben.store.rows.favorites.list()).length, 1);
+    assert.deepEqual(server.live(BEN), [`favorites/${HAUS.id}`]);
+  });
+
+  it('but a word that the account takes off after that stays off', async () => {
+    await annaSavesAWordAndGoes();
+    const ben = await signInAs(BEN);
+    await wordsOn(ben).add({ names: [STORE_NAME], userId: BEN });
+    await syncOnce({ device: ben, fetch: server.fetch });
+    server.write(BEN, [{ c: 'favorites', id: HAUS.id, l: NOW_S + 60, d: 'laptop', u: NOW, del: true, p: null }]);
+    await syncOnce({ device: ben, fetch: server.fetch });
+    assert.deepEqual(await ben.store.rows.favorites.list(), []);
+  });
+});
+
+describe('a tab of the old build that stays open on a shared device', () => {
+  it('gives the words of the second reader to nobody, and each of the two is asked', async () => {
+    const anna = await signInAs(ANNA);
+    await anna.store.rows.lists.put(list('a', 'Of Anna'));
+    await signOut(anna);
+    const ben = await signInAs(BEN);
+    await writeInOldTab('Secret list of Ben');
+    const again = await visit();
+    assert.deepEqual([await names(again), await askedOf(BEN, again)], [[], [LEFT_OVER_DATABASE]]);
+    await signOut(ben);
+    const back = await signInAs(ANNA);
+    assert.deepEqual([await names(back), server.live(ANNA)], [['Of Anna'], ['lists/a']]);
+    assert.deepEqual(await askedOf(ANNA, back), [LEFT_OVER_DATABASE]);
+  });
+
+  it('nor what somebody wrote in it while the only account was signed out', async () => {
+    await signOut(await signInAs(ANNA));
+    await writeInOldTab('Of a guest');
+    const back = await signInAs(ANNA);
+    assert.deepEqual([await names(back), server.live(ANNA)], [[], []]);
+    assert.deepEqual(await askedOf(ANNA, back), [LEFT_OVER_DATABASE]);
+    await signOut(back);
+    await signInAs(ANNA);
+    await writeInOldTab('Later');
+    const later = await visit();
+    assert.deepEqual(await names(later), [], 'also after the next syncs, nobody can say who is at that tab');
+  });
+});
+
 describe('deleting what is left over', () => {
   it('leaves the words of the account alone, and an old tab brings nothing back', async () => {
     await inOldTab(async ({ store }) => void (await putLocalList({ id: 'old', name: 'Old list', languagePair: '' }, { store })));
@@ -261,8 +336,19 @@ describe('"Also delete my words on this device"', () => {
     await deleteDataOfAccount({ userId: ANNA, ...ofPage(anna) });
     server.cookieUser = null;
     assert.deepEqual(await names(await visit()), []);
-    await inOldTab(async ({ store }) => void (await putLocalList({ id: 'old2', name: 'From an old tab', languagePair: '' }, { store })));
-    assert.deepEqual(await names(await visit()), []);
+  });
+
+  it('leaves what an old tab wrote after the last start, and the next account is asked about it', async () => {
+    const anna = await signInAs(ANNA);
+    await writeInOldTab('Never copied');
+    await deleteDataOfAccount({ userId: ANNA, ...ofPage(anna) });
+    server.cookieUser = null;
+    await writeInOldTab('Written later');
+    assert.ok((await names(await visit())).includes('Written later'), 'a reader without an account sees it');
+    const ben = await signInAs(BEN);
+    assert.deepEqual(await names(ben), []);
+    await wordsOn(ben).add({ names: await askedOf(BEN, ben), userId: BEN });
+    assert.deepEqual((await names(ben)).toSorted(), ['Never copied', 'Written later']);
   });
 });
 

@@ -67,6 +67,23 @@ describe('the note on a lookup', () => {
   });
 });
 
+describe('a field that stands open while the note changes', () => {
+  it('writes over the note that it was opened with, and the newer one is kept', async () => {
+    const found = await noteOnLookup(store, 'monday');
+    await writeEntryNote(store, { entryId: 'monday', found, text: 'From another tab' });
+    await writeEntryNote(store, { entryId: 'monday', found, text: 'Typed here' });
+    assert.equal(await textOn('monday'), 'Typed here');
+    assert.deepEqual((await store.rows.notes.list()).map((row) => row.text).toSorted(), ['From another tab', 'Typed here']);
+  });
+
+  it('takes away only the text that stood in it', async () => {
+    const found = await noteOnLookup(store, 'monday');
+    await writeEntryNote(store, { entryId: 'monday', found, text: 'From another tab' });
+    await writeEntryNote(store, { entryId: 'monday', found, text: '' });
+    assert.deepEqual((await store.rows.notes.list()).map((row) => row.text), ['From another tab']);
+  });
+});
+
 describe('a search in the notebook', () => {
   it('finds an entry by its note, by the letters of either language', () => {
     const entry = lookup('monday', MONDAY, { to: 'tr', translation: 'anahtar' });

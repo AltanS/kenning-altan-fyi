@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { sayNoPlace } from '#app/components/say-no-place';
 import {
   AlertDialog,
   AlertDialogCancel,
@@ -61,7 +62,7 @@ export function LeftOverRow({ found, words, userId }: LeftOverRowProps) {
             variant="outline"
             className="min-h-11"
             pending={isBusy}
-            onClick={() => void run(() => words.add({ names: closed.map(({ name }) => name), userId }))}
+            onClick={() => void run(async () => sayNoPlace(await words.add({ names: closed.map(({ name }) => name), userId }), t))}
           >
             {t('leftOver.addHere', { count })}
           </Button>

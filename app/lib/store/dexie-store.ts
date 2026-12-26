@@ -17,7 +17,7 @@ import { dexieRows } from './collections';
 import { KenningDb, type QuarantinedRow } from './db';
 import { dexieDevice } from './device';
 import { parseKv } from './kv-values';
-import { takeIn } from './left-over';
+import { removeArrived, takeIn } from './left-over';
 import { migrateOldDatabase, type OldBuild } from './migrate-legacy';
 import { createOldWords, type OldWords } from './old-words';
 import type { Kv, Live, OpenStore, Store } from './ports';
@@ -53,8 +53,12 @@ export interface DeviceStore {
   unreadable: () => Promise<QuarantinedRow[]>;
   /** Brings an export file in, as a whole or not at all. */
   importBackup: (backup: ParsedBackup) => Promise<ImportResult>;
-  /** Copies the words of a database that is left over into this one, as a whole or not at all. Throws when this one is not of `userId`. */
-  takeIn: (input: { name: string; userId: number }) => Promise<void>;
+  /**
+   * Moves the words of a database that is left over into this one: first the copy, as a whole or not at all, then
+   * the deletion of what has arrived. When the second one fails they are in both, and doing it again changes
+   * nothing. `noPlace`: how many lookups found the history full, and stayed. Throws when this one is not of `userId`.
+   */
+  takeIn: (input: { name: string; userId: number }) => Promise<{ noPlace: number }>;
   /** Whether the words of the old build came over. */
   oldWords: OldWords;
   replicaOf: (userId: number) => Replica;
@@ -97,7 +101,12 @@ export function createDeviceStore(deps: StoreDeps): DeviceStore {
       if (deviceId === undefined) throw new Error('The store has no device id.');
       return importRows({ db, clock, fold, file: await rowsOfBackup({ backup, clock, deviceId }) });
     },
-    takeIn: ({ name: leftOver, userId }) => inside(leftOver, (from) => takeIn({ db, clock, fold, userId, from })),
+    takeIn: ({ name: leftOver, userId }) =>
+      inside(leftOver, async (from) => {
+        const arrived = await takeIn({ db, clock, fold, userId, from });
+        await removeArrived({ from, clock, fold, userId, arrived });
+        return { noPlace: arrived.noPlace.size };
+      }),
     oldWords: oldWords.forReader(() => db),
     replicaOf: (userId) => dexieReplica({ db, clock, fold, userId }),
   };

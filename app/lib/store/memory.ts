@@ -9,6 +9,7 @@ import type { JsonValue } from '#app/lib/json';
 import { reportError } from '#app/lib/report-error';
 import { DAY_MS, type Card, type FoldCard, type ReviewEvent } from '#app/lib/tutor/types';
 import { unconfirmedClock, type Clock } from './clock';
+import { keptText, seenBefore } from './kept-text';
 import { parseKv, parseOwner, type KvKey } from './kv-values';
 import {
   HISTORY_KEEP,
@@ -22,6 +23,7 @@ import {
   type Rows,
   type Store,
   type Stored,
+  type WriteOptions,
 } from './ports';
 import { isSameValue } from './same-value';
 import {
@@ -115,16 +117,16 @@ async function write<T>(memory: Memory, work: () => T): Promise<T> {
 }
 
 function memoryRows(memory: Memory): Store['rows'] {
-  const { lists, listItems, history } = memory.tables;
+  const { listItems } = memory.tables;
   return {
     lists: {
       ...collection(memory, 'lists'),
       remove: (asked) =>
         write(memory, () => {
           const id = wellFormedText(asked);
-          entomb({ memory, table: lists, id });
+          entomb({ memory, name: 'lists', id });
           const items = toStoredList([...listItems.values()]).filter((item) => item.listId === id);
-          for (const item of items) entomb({ memory, table: listItems, id: item.id });
+          for (const item of items) entomb({ memory, name: 'listItems', id: item.id });
         }),
     },
     listItems: collection(memory, 'listItems'),
@@ -134,7 +136,7 @@ function memoryRows(memory: Memory): Store['rows'] {
       ...collection(memory, 'history'),
       put: (row) =>
         write(memory, () => {
-          const saved = save({ memory, table: history, row });
+          const saved = save({ memory, name: 'history', row });
           pruneHistory(memory);
           return saved;
         }),
@@ -155,26 +157,45 @@ function collection<C extends RowCollection>(memory: Memory, name: C): Collectio
         indexFor({ collection: name, field });
         return toStoredList([...table.values()].filter((row) => isLive(row) && row[field] === value));
       }),
-    put: (row) => write(memory, () => save({ memory, table, row })),
-    remove: (id) => write(memory, () => entomb({ memory, table, id: wellFormedText(id) })),
+    put: (row, { over } = {}) => write(memory, () => save({ memory, name, row, over })),
+    remove: (id, { over } = {}) => write(memory, () => entomb({ memory, name, id: wellFormedText(id), over })),
   };
 }
 
-interface TableOf<T> {
+interface WriteIn<C extends RowCollection> extends WriteOptions<Rows[C]> {
   memory: Memory;
-  table: Map<string, SavedRow<T>>;
+  name: C;
 }
 
-function save<T extends { id: string }>({ memory, table, row }: TableOf<T> & { row: T }): Stored<T> {
-  const next = editedRow({ row: structuredClone(row), current: table.get(wellFormedText(row.id)), edit: editBy(memory) });
+function save<C extends RowCollection>({ memory, name, row, over }: WriteIn<C> & { row: Rows[C] }): Stored<Rows[C]> {
+  const table: Tables[C] = memory.tables[name];
+  const current = table.get(wellFormedText(row.id));
+  const seen = seenBefore({ collection: name, current, over });
+  const next = editedRow({ row: structuredClone(row), current, edit: editBy(memory), seen });
   table.set(next.id, next);
+  keepLoser({ memory, name, winner: next, loser: current });
   return visible(next);
 }
 
-function entomb<T>({ memory, table, id }: TableOf<T> & { id: string }): void {
+function entomb<C extends RowCollection>({ memory, name, id, over }: WriteIn<C> & { id: string }): void {
+  const table: Tables[C] = memory.tables[name];
   const current = table.get(id);
   if (!isLive(current)) return;
-  table.set(id, tombstoneOf({ ...current, id }, editBy(memory)));
+  const next = tombstoneOf({ id, current, edit: editBy(memory), seen: seenBefore({ collection: name, current, over }) });
+  table.set(id, next);
+  keepLoser({ memory, name, winner: next, loser: current });
+}
+
+interface Replaced<C extends RowCollection> {
+  memory: Memory;
+  name: C;
+  winner: SavedRow<Rows[C]>;
+  loser: SavedRow<Rows[C]> | undefined;
+}
+
+function keepLoser<C extends RowCollection>({ memory, name, winner, loser }: Replaced<C>): void {
+  const kept = loser === undefined ? null : keptText({ collection: name, winner, loser });
+  if (kept !== null && !memory.tables.notes.has(kept.id)) memory.tables.notes.set(kept.id, kept);
 }
 
 /** Pruned entries leave no tombstone: they are old, the reader did not delete them. */

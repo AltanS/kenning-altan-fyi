@@ -2,7 +2,8 @@
  * CONTRACT 4 of 8. Target path in the app: app/lib/sync/wire.ts
  * Owner after the fan-out: lead. Shared by the sync client and the sync server.
  *
- * Base: design/O4/DESIGN.md sections 4.3 to 4.8 and 5, as they ran in the spike. One change: the collection `items` (O1).
+ * Base: design/O4/DESIGN.md sections 4.3 to 4.8 and 5, as they ran in the spike. Two changes: the collection `items` (O1),
+ * and `s` in the head of a row, which says what its writer had seen.
  * The server validates each row alone with a zod schema per collection that infers WirePayload<C>.
  * Unknown fields of a payload are KEPT, so an older server does not strip the fields of a newer client.
  */
@@ -28,6 +29,12 @@ type OmitEach<T, K extends PropertyKey> = T extends T ? Omit<T, K> : never;
  */
 export type WirePayload<C extends SyncCollection> = C extends RowCollection ? OmitEach<Rows[C], 'id' | 'local'> : OmitEach<ReviewEvent, 'id'>;
 
+/**
+ * Versions of a row: their lamports, by the device that wrote them. A type and not an interface, because a
+ * row that holds one is JSON.
+ */
+export type SeenVersions = { [deviceId: string]: number[] };
+
 export interface WireHead {
   c: SyncCollection;
   id: string;
@@ -37,6 +44,12 @@ export interface WireHead {
   d: string;
   /** updatedAt */
   u: number;
+  /**
+   * Only on a note and on a list item, also on a deleted one: the earlier versions that the writer had in
+   * front of them. A text that is not among them is kept beside this row (app/lib/store/kept-text.ts).
+   * Empty: there was none. Absent: an older build wrote the row, so nobody knows. The server only stores it.
+   */
+  s?: SeenVersions;
 }
 
 /** `p` is null if and only if `del` is true. A tombstone carries no content. */
@@ -149,6 +162,9 @@ export const SYNC_LIMITS = {
   idChars: 200,
   deviceIdChars: 64,
   lamportMax: 2 ** 40,
+  /** In `s` of one row. The writer drops the oldest ones. */
+  seenVersions: 32,
+  seenDevices: 6,
   accountRows: 200_000,
   accountBytes: 64 * 1_048_576,
   requestsPerMinute: 120,
