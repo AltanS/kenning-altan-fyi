@@ -12,7 +12,7 @@
     {"id": "square", "say": {"en": "Ask where the square is.", "de": "Frag, wo der Platz ist."}, "phrases": ["meydan nerede*"], "model": "Meydan nerede?", "gloss": {"en": "Where is the square?", "de": "Wo ist der Platz?", "es": "¿Dónde está la plaza?"}},
     {"id": "how", "say": {"en": "Say if you walk or take the bus.", "de": "Sag, ob du zu Fuß gehst oder den Bus nimmst."}, "phrases": ["otobüse*", "yürüyorum*"], "model": "Evet, yürüyorum.", "gloss": {"en": "Yes, I am walking.", "de": "Ja, ich gehe zu Fuß.", "es": "Sí, voy a pie."}},
     {"id": "when", "say": {"en": "Ask when the bus comes.", "de": "Frag, wann der Bus kommt."}, "phrases": ["ne zaman *"], "model": "Otobüs ne zaman geliyor?", "gloss": {"en": "When does the bus come?", "de": "Wann kommt der Bus?", "es": "¿Cuándo viene el autobús?"}},
-    {"id": "from", "say": {"en": "Say where you come from.", "de": "Sag, woher du kommst."}, "phrases": ["* geliyorum"], "model": "Almanya'dan geliyorum.", "gloss": {"en": "I come from Germany.", "de": "Ich komme aus Deutschland.", "es": "Vengo de Alemania."}}
+    {"id": "from", "say": {"en": "Say where you come from.", "de": "Sag, woher du kommst."}, "phrases": ["hamburgluyum", "berlinliyim", "almanyalıyım", "almanım", "* geliyorum"], "model": "Hamburgluyum.", "gloss": {"en": "I am from Hamburg.", "de": "Ich komme aus Hamburg.", "es": "Soy de Hamburgo."}}
   ],
   "turns": [
     {
@@ -88,21 +88,19 @@
     },
     {
       "id": "5",
-      "partner": "Beş dakika sonra. Nereden geliyorsunuz?",
-      "gloss": {"en": "In five minutes. Where do you come from?", "de": "In fünf Minuten. Woher kommen Sie?", "es": "En cinco minutos. ¿De dónde viene?"},
+      "partner": "Beş dakika sonra. Nerelisiniz?",
+      "gloss": {"en": "In five minutes. Where are you from?", "de": "In fünf Minuten. Woher kommen Sie?", "es": "En cinco minutos. ¿De dónde es?"},
       "goal": "from",
       "task": {
-        "id": "tr.scene.yol.5", "type": "gap",
-        "sentence": "___ geliyorum.",
-        "cue": "Almanya",
-        "gloss": {"en": "I come from Germany.", "de": "Ich komme aus Deutschland.", "es": "Vengo de Alemania."},
-        "accepted": ["Almanya'dan"],
+        "id": "tr.scene.yol.5", "type": "translate",
+        "gloss": {"en": "I am from Hamburg.", "de": "Ich komme aus Hamburg.", "es": "Soy de Hamburgo."},
+        "accepted": ["(Ben) Hamburgluyum.", "(Ben) Hamburg'danım.", "(Ben) Hamburg'dan geliyorum."],
         "wrong": [
-          {"answer": "Almanya'da", "tag": "tr.case.loc-for-abl"},
-          {"answer": "Almanya'ya", "tag": "tr.case.dat-abl-mix"},
-          {"answer": "Almanya'den", "tag": "tr.harmony.two"},
-          {"answer": "Almanya", "tag": "tr.case.missing-abl"}
-        ]
+          {"answer": "(Ben) Hamburglu.", "tag": "tr.be.person"},
+          {"answer": "(Ben) Hamburgluum.", "tag": "tr.be.buffer"},
+          {"answer": "(Ben) Hamburg'da geliyorum.", "tag": "tr.case.loc-for-abl"}
+        ],
+        "why": {"en": "Nerelisiniz asks where someone is from. The answer is the place with -li, -lı, -lu or -lü, then the ending for I: Hamburglu, Hamburgluyum.", "de": "Nerelisiniz fragt, woher jemand stammt. Die Antwort ist der Ort mit -li, -lı, -lu oder -lü, dann die Endung für ich: Hamburglu, Hamburgluyum."}
       }
     },
     {
@@ -138,7 +136,7 @@
     "matters": [
       {"id":"place","asks":["ne arıyorsunuz","nereye gidiyorsunuz"],"answers":[{"id":"pharmacy","phrases":["eczane var mı","eczane nerede*"],"note":"Karşındaki kişi eczane arıyor.","say":"Eczane meydanda, bankanın yanında."}]},
       {"id":"way","asks":["yürüyor musunuz","yürüyerek mi*","otobüse mi*"],"answers":[{"id":"bus","phrases":["otobüse*"],"note":"Karşındaki kişi otobüse biniyor.","say":"Tamam. Otobüs durağı kafenin önünde."},{"id":"walk","phrases":["yürüyorum*"],"note":"Karşındaki kişi yürüyor.","say":"Tamam. Meydan yürüyerek on dakika."}]},
-      {"id":"origin","asks":["nereden geliyorsunuz","nerelisiniz"],"answers":[{"id":"abroad","phrases":["* geliyorum"],"note":"Karşındaki kişi nereden geldiğini söyledi.","say":"Hoş geldiniz! Türkçeniz çok güzel."}]}
+      {"id":"origin","asks":["nerelisiniz","nereden geliyorsunuz"],"answers":[{"id":"abroad","phrases":["hamburgluyum","* geliyorum"],"note":"Karşındaki kişi nereli olduğunu söyledi.","say":"Hoş geldiniz! Türkçeniz çok güzel."}]}
     ],
     "opening": "Merhaba, yardım ister misiniz?",
     "close": "Rica ederim, iyi günler!",

@@ -377,7 +377,7 @@
     {
       "id": "tr.a1.11.29", "type": "translate",
       "gloss": {"en": "Did you eat?", "de": "Hast du gegessen?", "es": "¿Has comido?"},
-      "accepted": ["(Sen) (yemek) yedin mi?", "(Siz) (yemek) yediniz mi?"],
+      "accepted": ["(Sen) (yemek) yedin mi?", "(Siz) (yemek) yediniz mi?", "(Sen) [bir şey|bir şeyler] yedin mi?", "(Siz) [bir şey|bir şeyler] yediniz mi?"],
       "wrong": [
         {"answer": "(Sen) (yemek) yedinmi?", "tag": "tr.question.joined"},
         {"answer": "(Sen) (yemek) yedi misin?", "tag": "tr.past.person"},
@@ -387,5 +387,5 @@
     }
   ],
   "triggers": {"slots": ["past.1sg", "past.2sg", "past.3sg", "past.1pl", "past.2pl", "past.3pl", "neg.past.1sg", "neg.past.2sg", "neg.past.3sg", "neg.past.1pl", "neg.past.2pl", "neg.past.3pl"], "words": ["dün"]},
-  "checks": ["schema", "keys", "forms", "zemberek"]
+  "checks": ["schema", "keys", "forms", "vocabulary", "zemberek"]
 }

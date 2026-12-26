@@ -161,7 +161,7 @@
       "sentence": "___ çok eski.",
       "cue": "araba",
       "gloss": {"en": "Our car is very old.", "de": "Unser Auto ist sehr alt.", "es": "Nuestro coche es muy viejo."},
-      "accepted": ["Arabamız"],
+      "accepted": ["Arabamız", "Bizim arabamız", "Bizim araba"],
       "wrong": [
         {"answer": "Arabaımız", "tag": "tr.poss.buffer"},
         {"answer": "Araba", "tag": "tr.poss.missing"},
@@ -186,7 +186,7 @@
       "sentence": "___ yok.",
       "cue": "bisiklet",
       "gloss": {"en": "I do not have a bicycle.", "de": "Ich habe kein Fahrrad.", "es": "No tengo bicicleta."},
-      "accepted": ["Bisikletim"],
+      "accepted": ["Bisikletim", "Benim bisikletim"],
       "wrong": [
         {"answer": "Bisiklet", "tag": "tr.poss.missing"},
         {"answer": "Ben bisiklet", "tag": "tr.have.var"},
@@ -199,8 +199,9 @@
       "sentence": "Tom geliyor, ama ___ gelmiyor.",
       "cue": "arkadaş",
       "gloss": {"en": "Tom is coming, but his friend is not coming.", "de": "Tom kommt, aber sein Freund kommt nicht.", "es": "Tom viene, pero su amigo no viene."},
-      "accepted": ["arkadaşı"],
+      "accepted": ["arkadaşı", "onun arkadaşı"],
       "wrong": [
+        {"answer": "onun arkadaş", "tag": "tr.poss.missing"},
         {"answer": "arkadaş", "tag": "tr.poss.missing"},
         {"answer": "arkadaşsı", "tag": "tr.poss.buffer"},
         {"answer": "arkadaşım", "tag": "tr.poss.person"},
@@ -212,8 +213,9 @@
       "sentence": "Ayşe burada, ama ___ nerede?",
       "cue": "anne",
       "gloss": {"en": "Ayşe is here, but where is her mother?", "de": "Ayşe ist hier, aber wo ist ihre Mutter?", "es": "Ayşe está aquí, pero ¿dónde está su madre?"},
-      "accepted": ["annesi"],
+      "accepted": ["annesi", "onun annesi"],
       "wrong": [
+        {"answer": "onun anne", "tag": "tr.poss.missing"},
         {"answer": "annei", "tag": "tr.poss.buffer"},
         {"answer": "anne", "tag": "tr.poss.missing"},
         {"answer": "annem", "tag": "tr.poss.person"},
@@ -225,8 +227,9 @@
       "sentence": "___ ne?",
       "cue": "ad",
       "gloss": {"en": "What is your name?", "de": "Wie heißt du?", "es": "¿Cómo te llamas?"},
-      "accepted": ["Adın", "Adınız"],
+      "accepted": ["Adın", "Adınız", "Senin adın", "Sizin adınız"],
       "wrong": [
+        {"answer": "Senin ad", "tag": "tr.poss.missing"},
         {"answer": "Ad", "tag": "tr.poss.missing"},
         {"answer": "Adım", "tag": "tr.poss.person"},
         {"answer": "Adun", "tag": "tr.harmony.four"}
@@ -249,8 +252,9 @@
       "sentence": "Kemal doktor, ___ öğrenci.",
       "cue": "kız",
       "gloss": {"en": "Kemal is a doctor, his daughter is a student.", "de": "Kemal ist Arzt, seine Tochter ist Studentin.", "es": "Kemal es médico, su hija es estudiante."},
-      "accepted": ["kızı"],
+      "accepted": ["kızı", "onun kızı"],
       "wrong": [
+        {"answer": "onun kız", "tag": "tr.poss.missing"},
         {"answer": "kız", "tag": "tr.poss.missing"},
         {"answer": "kızsı", "tag": "tr.poss.buffer"},
         {"answer": "kızım", "tag": "tr.poss.person"}
@@ -300,9 +304,9 @@
     },
     {
       "id": "tr.a1.09.22", "type": "order",
-      "tokens": ["var", "bir", "kardeşim", "küçük"],
+      "tokens": ["var", "bir", "erkek kardeşim", "küçük"],
       "gloss": {"en": "I have a little brother.", "de": "Ich habe einen kleinen Bruder.", "es": "Tengo un hermano pequeño."},
-      "accepted": ["Küçük bir kardeşim var.", "Bir küçük kardeşim var."],
+      "accepted": ["Küçük bir erkek kardeşim var.", "Bir küçük erkek kardeşim var."],
       "wrong": []
     },
     {
@@ -383,5 +387,5 @@
     }
   ],
   "triggers": {"slots": ["poss.1sg", "poss.2sg", "poss.3sg"], "words": ["benim", "senin", "onun", "bizim", "sizin"]},
-  "checks": ["schema", "keys", "forms", "zemberek"]
+  "checks": ["schema", "keys", "forms", "vocabulary", "zemberek"]
 }

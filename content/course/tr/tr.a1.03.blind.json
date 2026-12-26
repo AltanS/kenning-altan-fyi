@@ -1,0 +1,190 @@
+{
+ "items": {
+  "tr.a1.03.01": {
+   "hash": "0c35edb9e0231a50",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.03.02": {
+   "hash": "c0df99320e70ef1d",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.03.03": {
+   "hash": "78ad5c112e59a9c4",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.03.04": {
+   "hash": "e012fb4c2b29f1fe",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.03.05": {
+   "hash": "021d4469cb5fe4f7",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.03.06": {
+   "hash": "813e55354f530b29",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.03.07": {
+   "hash": "f8b7d12290e6a53f",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.03.08": {
+   "hash": "602a2b8545d89ef4",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.03.09": {
+   "hash": "64224ffe9239c5d5",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.03.10": {
+   "hash": "8040c68a4ef0f2f1",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.03.11": {
+   "hash": "75ff42ac281bb90a",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.03.12": {
+   "hash": "0648349ae48b9382",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.03.13": {
+   "hash": "8e857031313ae255",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.03.14": {
+   "hash": "3d3422599dac116c",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.03.15": {
+   "hash": "f4ad5f8ad98285ba",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.03.16": {
+   "hash": "35423d1e13568d0d",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.03.17": {
+   "hash": "34d6934a5af8b300",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.03.18": {
+   "hash": "ea6c736ecd80bae1",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.03.19": {
+   "hash": "03aecb2c0fe14ce3",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.03.20": {
+   "hash": "d1e01bfe6cabbed5",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.03.21": {
+   "hash": "59d36d9d2743c27a",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.03.22": {
+   "hash": "5cdcc528c3285dae",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.03.23": {
+   "hash": "85b78adb8b58ee83",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.03.24": {
+   "hash": "694f005c08fd3f21",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.03.25": {
+   "hash": "164fb98ecaa4c3bc",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.03.26": {
+   "hash": "38bd1cc92c91ab9a",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.03.27": {
+   "hash": "43db3700a473d3e3",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.03.28": {
+   "hash": "cd0db54905b9b2ca",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.03.29": {
+   "hash": "73e09808a011b9ef",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.03.30": {
+   "hash": "7d619a3efbfdd557",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.03.31": {
+   "hash": "dc907e1609aca7d9",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  }
+ }
+}

@@ -356,7 +356,7 @@
     {
       "id": "tr.a1.03.28", "type": "translate",
       "gloss": {"en": "Elif is drinking water.", "de": "Elif trinkt gerade Wasser.", "es": "Elif está bebiendo agua."},
-      "accepted": ["Elif su içiyor."],
+      "accepted": ["Elif su içiyor.", "Elif [şimdi|şu an|şu anda] su içiyor.", "[Şimdi|Şu an|Şu anda] Elif su içiyor."],
       "wrong": [
         {"answer": "Elif içiyor su.", "tag": "tr.order.verb-last"},
         {"answer": "Elif su içyor.", "tag": "tr.yor.vowel"},
@@ -376,7 +376,7 @@
     {
       "id": "tr.a1.03.30", "type": "translate",
       "gloss": {"en": "Paul and Tom are playing football.", "de": "Paul und Tom spielen gerade Fußball.", "es": "Paul y Tom están jugando al fútbol."},
-      "accepted": ["Paul [ve|ile] Tom futbol oynuyor(lar)."],
+      "accepted": ["Paul [ve|ile] Tom futbol oynuyor(lar).", "Paul [ve|ile] Tom [şimdi|şu an|şu anda] futbol oynuyor(lar).", "[Şimdi|Şu an|Şu anda] Paul [ve|ile] Tom futbol oynuyor(lar)."],
       "wrong": [
         {"answer": "Paul ve Tom oynuyor(lar) futbol.", "tag": "tr.order.verb-last"},
         {"answer": "Paul ve Tom futbol oynayor(lar).", "tag": "tr.yor.vowel"},
@@ -394,5 +394,5 @@
     }
   ],
   "triggers": {"slots": ["yor.1sg", "yor.2sg", "yor.3sg", "yor.1pl", "yor.2pl", "yor.3pl", "neg.yor.3sg"], "words": []},
-  "checks": ["schema", "keys", "forms", "zemberek"]
+  "checks": ["schema", "keys", "forms", "vocabulary", "zemberek"]
 }

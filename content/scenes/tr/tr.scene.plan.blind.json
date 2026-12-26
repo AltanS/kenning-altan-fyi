@@ -1,0 +1,40 @@
+{
+ "items": {
+  "tr.scene.plan.1": {
+   "hash": "cc82f52333c12d84",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.scene.plan.2": {
+   "hash": "18f56e1c737ad40c",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.scene.plan.3": {
+   "hash": "097119a8f37e3ff2",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.scene.plan.4": {
+   "hash": "96c8785fe8d86808",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.scene.plan.5": {
+   "hash": "4a22f5cee05ecbb9",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.scene.plan.6": {
+   "hash": "3f379377f536af0c",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  }
+ }
+}
