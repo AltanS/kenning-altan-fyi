@@ -4,6 +4,7 @@
  *
  * Base: design/O4/DESIGN.md section 7 (the shell that was run in Chrome), the places and routes of
  * design/O1 section 2 (owner decision A), typed text in the address fragment only (O4 7.7, O6 objection 5).
+ * Change after the engine round: ISOLATION_HEADER.
  */
 import type { Lang } from '#app/lib/lang';
 
@@ -141,6 +142,16 @@ export interface MeAnswer {
   user: { id: number; email: string; name: string | null; isAdmin: boolean } | null;
   build: string;
 }
+
+/**
+ * On EVERY response of the app: documents, scripts, worker files, and what the service worker answers from its cache.
+ * It gives the pages the threads that the model needs on a laptop without WebGPU (L3-9, design/O5/DESIGN.md section 13).
+ * The analytics script and popups keep working with it. Firefox and Safari ignore it. Do not add COOP or COEP.
+ */
+export const ISOLATION_HEADER = {
+  name: 'Document-Isolation-Policy',
+  value: 'isolate-and-credentialless',
+} as const;
 
 export const API_PATHS = {
   me: '/api/me',

@@ -15,6 +15,8 @@
  *   7. The plan for today of design/O2 is back (owner, L3-6) as a SUMMARY of the planner's steps:
  *      PlanPart, StepReason, PlanCard, DayState. The planner gains one optional input, `short`.
  *      SessionPlan and Step do not change.
+ *   8. SceneTalk gains what the tested talk prompt needs: role, lines, unknown and total (design/O5/DESIGN.md 10.2).
+ *   9. `why` of an item is written when the course is built and read by a person (L3-9). No model writes it at run time.
  * The content zod schema (content/schema.ts) must infer exactly these types.
  */
 import type { Both, Gloss, Lang, Marked } from '#app/lib/lang';
@@ -62,7 +64,7 @@ interface ItemBase {
   gloss: Gloss;
   /** Only when the marks themselves are the lesson and no named wrong answer can say so. */
   strict?: true;
-  /** One extra sentence for this item, when the tag text does not explain it. */
+  /** One extra sentence for this item, when the tag text does not explain it. The app has no model call for it. */
   why?: Both;
 }
 
@@ -223,10 +225,21 @@ export interface SceneTurn {
   task: ExerciseItem;
 }
 
-/** Only for a language and device whose 'talk' gate passed. */
+/**
+ * The scene card of a talk with the model. Every text is in the language of the scene.
+ * Any language may have one. The 'talk' gate decides if it is used, the content does not.
+ */
 export interface SceneTalk {
-  /** The only things the model may state about the scene. */
+  /** Who the model plays, as the prompt needs it: "Verkäuferin in einer Bäckerei". */
+  role: string;
+  /** Whole sentences, with final prices and times. The only things the model may state about the scene. */
   facts: string[];
+  /** 3 to 5 sentences that fit the partner. One of them is used when the guards stop the model twice. */
+  lines: string[];
+  /** The sentence with the sum. Code says it when the learner asks, because the model must not add up. */
+  total?: string;
+  /** What the partner says about a thing that is not in `facts`: "Das weiß ich leider nicht." */
+  unknown: string;
   opening: string;
   close: string;
   maxTurns: number;
