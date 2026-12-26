@@ -1,0 +1,297 @@
+{
+  "schema": 1,
+  "id": "de.a1.11",
+  "lang": "de",
+  "order": 11,
+  "level": "A1",
+  "title": {"en": "Ich bin im Park, ich gehe in den Park", "de": "Ich bin im Park, ich gehe in den Park"},
+  "goal": {"en": "Say where something is and where somebody is going.", "de": "Du sagst, wo etwas ist und wohin jemand geht."},
+  "requires": ["de.a1.05", "de.a1.10"],
+  "rule": {
+    "short": {
+      "en": "Where something is: im Park, in der Küche. Where it goes: in den Park, in die Küche.",
+      "de": "Wo etwas ist: im Park, in der Küche. Wohin es geht: in den Park, in die Küche."
+    },
+    "body": {
+      "en": "{in}, {auf} and {an} have two forms after them. The question decides.\n\n{Wo?} Something is there and stays there. Then comes the dative: {Ich bin in der Küche.} {Das Buch liegt auf dem Tisch.}\n\n{Wohin?} Something moves to that place. Then comes the accusative: {Ich gehe in die Küche.} {Ich lege das Buch auf den Tisch.}\n\nSome pairs grow together: {im} is in dem, {ins} is in das, {am} is an dem, {ans} is an das.\n\nWhich word do you need? {in} is inside, {auf} is on top, {an} is at the side or the edge: {im Schrank}, {auf dem Schrank}, {an der Wand}.",
+      "de": "Nach {in}, {auf} und {an} gibt es zwei Formen. Die Frage entscheidet.\n\n{Wo?} Etwas ist dort und bleibt dort. Dann folgt der Dativ: {Ich bin in der Küche.} {Das Buch liegt auf dem Tisch.}\n\n{Wohin?} Etwas bewegt sich an diesen Ort. Dann folgt der Akkusativ: {Ich gehe in die Küche.} {Ich lege das Buch auf den Tisch.}\n\nManche Paare wachsen zusammen: {im} ist in dem, {ins} ist in das, {am} ist an dem, {ans} ist an das.\n\nWelches Wort brauchst du? {in} heißt drinnen, {auf} heißt oben drauf, {an} heißt an der Seite oder am Rand: {im Schrank}, {auf dem Schrank}, {an der Wand}."
+    },
+    "table": {
+      "head": [{"en": "Group", "de": "Gruppe"}, {"en": "Where is it?", "de": "Wo?"}, {"en": "Where to?", "de": "Wohin?"}],
+      "rows": [
+        ["der", "|im| Park, auf |dem| Tisch", "in |den| Park, auf |den| Tisch"],
+        ["die", "in |der| Küche, an |der| Wand", "in |die| Küche, an |die| Wand"],
+        ["das", "|im| Kino, |am| Meer", "|ins| Kino, |ans| Meer"]
+      ]
+    },
+    "examples": [
+      {"target": "Ich bin |im| Park.", "gloss": {"en": "I am in the park.", "es": "Estoy en el parque.", "tr": "Parktayım."}},
+      {"target": "Ich gehe in |den| Park.", "gloss": {"en": "I am going to the park.", "es": "Voy al parque.", "tr": "Parka gidiyorum."}},
+      {"target": "Das Buch liegt auf |dem| Tisch.", "gloss": {"en": "The book is on the table.", "es": "El libro está encima de la mesa.", "tr": "Kitap masanın üstünde."}},
+      {"target": "Lena legt das Buch auf |den| Tisch.", "gloss": {"en": "Lena is putting the book on the table.", "es": "Lena pone el libro encima de la mesa.", "tr": "Lena kitabı masanın üstüne koyuyor."}}
+    ],
+    "contrast": {
+      "en": {
+        "en": "\"In\" and \"into\" show the same idea, but English often leaves it out. German always shows it. And \"on the wall\" is an der Wand, because the wall is a side and not a top.",
+        "de": "\"In\" und \"into\" zeigen dieselbe Idee, aber das Englische lässt sie oft weg. Das Deutsche zeigt sie immer. Und \"on the wall\" heißt an der Wand, denn die Wand ist eine Seite."
+      },
+      "es": {
+        "en": "Spanish uses \"en\" for where and \"a\" for where to. German keeps the same small word and changes the article. For \"en\" you choose between in, auf and an.",
+        "de": "Das Spanische hat \"en\" für wo und \"a\" für wohin. Das Deutsche behält das kleine Wort und ändert den Artikel. Für \"en\" wählst du zwischen in, auf und an."
+      },
+      "tr": {
+        "en": "You know this difference: \"parkta\" and \"parka\". German shows it in the article: im Park, in den Park. New is the choice between in, auf and an.",
+        "de": "Diesen Unterschied kennst du: \"parkta\" und \"parka\". Im Deutschen zeigt ihn der Artikel: im Park, in den Park. Neu ist die Wahl zwischen in, auf und an."
+      }
+    },
+    "mix": [
+      {"target": "Die Katze ist |in der| Küche.", "gloss": {"en": "The cat is in the kitchen.", "es": "El gato está en la cocina.", "tr": "Kedi mutfakta."}, "says": {"en": "Where is it? It is there already.", "de": "Wo ist sie? Sie ist schon dort."}},
+      {"target": "Die Katze geht |in die| Küche.", "gloss": {"en": "The cat is going into the kitchen.", "es": "El gato va a la cocina.", "tr": "Kedi mutfağa gidiyor."}, "says": {"en": "Where is it going? The kitchen is the goal.", "de": "Wohin geht sie? Die Küche ist das Ziel."}}
+    ]
+  },
+  "tags": ["de.case.wo-wohin", "de.prep.in-auf-an", "de.case.dat-article", "de.case.acc-article", "de.prep.nach-zu"],
+  "vocab": ["park", "kitchen", "wall", "picture", "garden", "fridge", "hospital", "sea", "newspaper", "photo", "cat", "put"],
+  "items": [
+    {
+      "id": "de.a1.11.01", "type": "choose",
+      "sentence": "Ich bin ___ Küche.",
+      "gloss": {"en": "I am in the kitchen.", "es": "Estoy en la cocina.", "tr": "Mutfaktayım."},
+      "accepted": ["in der"],
+      "wrong": [
+        {"answer": "in die", "tag": "de.case.wo-wohin"},
+        {"answer": "an der", "tag": "de.prep.in-auf-an"}
+      ]
+    },
+    {
+      "id": "de.a1.11.02", "type": "choose",
+      "sentence": "Ich gehe ___ Küche.",
+      "gloss": {"en": "I am going into the kitchen.", "es": "Voy a la cocina.", "tr": "Mutfağa gidiyorum."},
+      "accepted": ["in die"],
+      "wrong": [
+        {"answer": "in der", "tag": "de.case.wo-wohin"},
+        {"answer": "auf die", "tag": "de.prep.in-auf-an"}
+      ]
+    },
+    {
+      "id": "de.a1.11.03", "type": "choose",
+      "sentence": "Das Buch liegt ___ Tisch.",
+      "gloss": {"en": "The book is on the table.", "es": "El libro está encima de la mesa.", "tr": "Kitap masanın üstünde."},
+      "accepted": ["auf dem"],
+      "wrong": [
+        {"answer": "auf den", "tag": "de.case.wo-wohin"},
+        {"answer": "an dem", "tag": "de.prep.in-auf-an"}
+      ]
+    },
+    {
+      "id": "de.a1.11.04", "type": "choose",
+      "sentence": "Paul legt das Buch ___ Tisch.",
+      "gloss": {"en": "Paul is putting the book on the table.", "es": "Paul pone el libro encima de la mesa.", "tr": "Paul kitabı masanın üstüne koyuyor."},
+      "accepted": ["auf den"],
+      "wrong": [
+        {"answer": "auf dem", "tag": "de.case.wo-wohin"},
+        {"answer": "an den", "tag": "de.prep.in-auf-an"}
+      ]
+    },
+    {
+      "id": "de.a1.11.05", "type": "choose",
+      "sentence": "Das Bild hängt ___ Wand.",
+      "gloss": {"en": "The picture is on the wall.", "es": "El cuadro está en la pared.", "tr": "Resim duvarda asılı."},
+      "accepted": ["an der"],
+      "wrong": [
+        {"answer": "auf der", "tag": "de.prep.in-auf-an"},
+        {"answer": "an die", "tag": "de.case.wo-wohin"}
+      ]
+    },
+    {
+      "id": "de.a1.11.06", "type": "choose",
+      "sentence": "Wir gehen heute ___ Park.",
+      "gloss": {"en": "We are going to the park today.", "es": "Hoy vamos al parque.", "tr": "Bugün parka gidiyoruz."},
+      "accepted": ["in den"],
+      "wrong": [
+        {"answer": "im", "tag": "de.case.wo-wohin"},
+        {"answer": "auf den", "tag": "de.prep.in-auf-an"}
+      ]
+    },
+    {
+      "id": "de.a1.11.07", "type": "gap",
+      "sentence": "Marta ist ___ Park.",
+      "cue": "in",
+      "gloss": {"en": "Marta is in the park.", "es": "Marta está en el parque.", "tr": "Marta parkta."},
+      "accepted": ["[im|in dem]"],
+      "wrong": [
+        {"answer": "[in den|ins]", "tag": "de.case.wo-wohin"},
+        {"answer": "in der", "tag": "de.case.dat-article"}
+      ]
+    },
+    {
+      "id": "de.a1.11.08", "type": "gap",
+      "sentence": "Die Kinder spielen in ___ Garten.",
+      "cue": "der",
+      "gloss": {"en": "The children are playing in the garden.", "es": "Los niños juegan en el jardín.", "tr": "Çocuklar bahçede oynuyor."},
+      "accepted": ["dem"],
+      "wrong": [
+        {"answer": "den", "tag": "de.case.wo-wohin"},
+        {"answer": "der", "tag": "de.case.dat-article"}
+      ]
+    },
+    {
+      "id": "de.a1.11.09", "type": "gap",
+      "sentence": "Ich stelle die Milch in ___ Kühlschrank.",
+      "cue": "der",
+      "gloss": {"en": "I am putting the milk in the fridge.", "es": "Pongo la leche en la nevera.", "tr": "Sütü buzdolabına koyuyorum."},
+      "accepted": ["den"],
+      "wrong": [
+        {"answer": "dem", "tag": "de.case.wo-wohin"},
+        {"answer": "der", "tag": "de.case.acc-article"}
+      ]
+    },
+    {
+      "id": "de.a1.11.10", "type": "gap",
+      "sentence": "Die Milch ist in ___ Kühlschrank.",
+      "cue": "der",
+      "gloss": {"en": "The milk is in the fridge.", "es": "La leche está en la nevera.", "tr": "Süt buzdolabında."},
+      "accepted": ["dem"],
+      "wrong": [
+        {"answer": "den", "tag": "de.case.wo-wohin"},
+        {"answer": "der", "tag": "de.case.dat-article"}
+      ]
+    },
+    {
+      "id": "de.a1.11.11", "type": "gap",
+      "sentence": "Der Schlüssel liegt ___ dem Tisch.",
+      "gloss": {"en": "The key is on the table.", "es": "La llave está encima de la mesa.", "tr": "Anahtar masanın üstünde."},
+      "accepted": ["auf"],
+      "wrong": [
+        {"answer": "[an|in]", "tag": "de.prep.in-auf-an"}
+      ]
+    },
+    {
+      "id": "de.a1.11.12", "type": "gap",
+      "sentence": "Wir sitzen ___ Tisch.",
+      "gloss": {"en": "We are sitting at the table.", "es": "Estamos sentados a la mesa.", "tr": "Masanın başında oturuyoruz."},
+      "accepted": ["[am|an dem|bei]"],
+      "wrong": [
+        {"answer": "[auf dem|im|in dem]", "tag": "de.prep.in-auf-an"},
+        {"answer": "an den", "tag": "de.case.wo-wohin"}
+      ],
+      "why": {"en": "You sit at the side of the table. Auf dem Tisch is on top of it.", "de": "Du sitzt an der Seite des Tisches. Auf dem Tisch heißt oben drauf."}
+    },
+    {
+      "id": "de.a1.11.13", "type": "gap",
+      "sentence": "Mehmet geht heute in ___ Schule.",
+      "cue": "die",
+      "gloss": {"en": "Mehmet is going to school today.", "es": "Mehmet va hoy a la escuela.", "tr": "Mehmet bugün okula gidiyor."},
+      "accepted": ["die"],
+      "wrong": [
+        {"answer": "der", "tag": "de.case.wo-wohin"}
+      ]
+    },
+    {
+      "id": "de.a1.11.14", "type": "gap",
+      "sentence": "Der Hund liegt ___ dem Sofa.",
+      "gloss": {"en": "The dog is lying on the sofa.", "es": "El perro está tumbado encima del sofá.", "tr": "Köpek kanepenin üstünde yatıyor."},
+      "accepted": ["auf"],
+      "wrong": [
+        {"answer": "[an|in]", "tag": "de.prep.in-auf-an"}
+      ]
+    },
+    {
+      "id": "de.a1.11.15", "type": "gap",
+      "sentence": "Im Sommer fahren wir ___ Meer.",
+      "cue": "an",
+      "gloss": {"en": "In summer we go to the seaside.", "es": "En verano vamos al mar.", "tr": "Yazın denize gidiyoruz."},
+      "accepted": ["[ans|an das]"],
+      "wrong": [
+        {"answer": "[am|an dem]", "tag": "de.case.wo-wohin"}
+      ]
+    },
+    {
+      "id": "de.a1.11.16", "type": "gap",
+      "sentence": "Deniz arbeitet ___ Krankenhaus.",
+      "cue": "in",
+      "gloss": {"en": "Deniz works at the hospital.", "es": "Deniz trabaja en el hospital.", "tr": "Deniz hastanede çalışıyor."},
+      "accepted": ["[im|in dem]"],
+      "wrong": [
+        {"answer": "[ins|in das|in den]", "tag": "de.case.wo-wohin"},
+        {"answer": "in der", "tag": "de.case.dat-article"}
+      ]
+    },
+    {
+      "id": "de.a1.11.17", "type": "gap",
+      "sentence": "Ich lege die Zeitung ___ den Tisch.",
+      "gloss": {"en": "I am putting the newspaper on the table.", "es": "Pongo el periódico encima de la mesa.", "tr": "Gazeteyi masanın üstüne koyuyorum."},
+      "accepted": ["auf"],
+      "wrong": [
+        {"answer": "[an|in]", "tag": "de.prep.in-auf-an"}
+      ]
+    },
+    {
+      "id": "de.a1.11.18", "type": "translate",
+      "gloss": {"en": "The children are in the garden.", "es": "Los niños están en el jardín.", "tr": "Çocuklar bahçede."},
+      "accepted": ["Die Kinder sind [im|in dem] Garten."],
+      "wrong": [
+        {"answer": "Die Kinder sind in den Garten.", "tag": "de.case.wo-wohin"},
+        {"answer": "Die Kinder sind [am|auf dem] Garten.", "tag": "de.prep.in-auf-an"}
+      ]
+    },
+    {
+      "id": "de.a1.11.19", "type": "translate",
+      "gloss": {"en": "We are going to the cinema today.", "es": "Hoy vamos al cine.", "tr": "Bugün sinemaya gidiyoruz."},
+      "accepted": ["Wir [gehen|fahren] heute [ins|in das] Kino.", "Heute [gehen|fahren] wir [ins|in das] Kino."],
+      "wrong": [
+        {"answer": "Wir gehen heute [im|in dem] Kino.", "tag": "de.case.wo-wohin"},
+        {"answer": "Heute gehen wir [im|in dem] Kino.", "tag": "de.case.wo-wohin"},
+        {"answer": "Wir gehen heute nach Kino.", "tag": "de.prep.nach-zu"}
+      ]
+    },
+    {
+      "id": "de.a1.11.20", "type": "translate",
+      "gloss": {"en": "The lamp is on the table.", "es": "La lámpara está encima de la mesa.", "tr": "Lamba masanın üstünde."},
+      "accepted": ["Die Lampe [steht|ist] auf dem Tisch."],
+      "wrong": [
+        {"answer": "Die Lampe [steht|ist] auf den Tisch.", "tag": "de.case.wo-wohin"},
+        {"answer": "Die Lampe [steht|ist] [am|an dem] Tisch.", "tag": "de.prep.in-auf-an"}
+      ]
+    },
+    {
+      "id": "de.a1.11.21", "type": "translate",
+      "gloss": {"en": "The picture is on the wall.", "es": "El cuadro está en la pared.", "tr": "Resim duvarda."},
+      "accepted": ["Das Bild [hängt|ist] an der Wand."],
+      "wrong": [
+        {"answer": "Das Bild [hängt|ist] [auf|in] der Wand.", "tag": "de.prep.in-auf-an"},
+        {"answer": "Das Bild [hängt|ist] an die Wand.", "tag": "de.case.wo-wohin"}
+      ]
+    },
+    {
+      "id": "de.a1.11.22", "type": "translate",
+      "gloss": {"en": "Lena is going into the garden.", "es": "Lena sale al jardín.", "tr": "Lena bahçeye çıkıyor."},
+      "accepted": ["Lena geht in den Garten.", "Lena geht [raus|hinaus] in den Garten."],
+      "wrong": [
+        {"answer": "Lena geht [im|in dem] Garten.", "tag": "de.case.wo-wohin"},
+        {"answer": "Lena geht in der Garten.", "tag": "de.case.acc-article"},
+        {"answer": "Lena geht auf den Garten.", "tag": "de.prep.in-auf-an"}
+      ]
+    },
+    {
+      "id": "de.a1.11.23", "type": "translate",
+      "gloss": {"en": "The cat is in the kitchen.", "es": "El gato está en la cocina.", "tr": "Kedi mutfakta."},
+      "accepted": ["Die Katze ist in der Küche."],
+      "wrong": [
+        {"answer": "Die Katze ist in die Küche.", "tag": "de.case.wo-wohin"},
+        {"answer": "Die Katze ist in dem Küche.", "tag": "de.case.dat-article"}
+      ]
+    },
+    {
+      "id": "de.a1.11.24", "type": "translate",
+      "gloss": {"en": "I am putting the key on the table.", "es": "Pongo la llave encima de la mesa.", "tr": "Anahtarı masanın üstüne koyuyorum."},
+      "accepted": ["Ich lege den Schlüssel auf den Tisch.", "Ich tue den Schlüssel auf den Tisch."],
+      "wrong": [
+        {"answer": "Ich lege den Schlüssel auf dem Tisch.", "tag": "de.case.wo-wohin"},
+        {"answer": "Ich lege den Schlüssel an den Tisch.", "tag": "de.prep.in-auf-an"},
+        {"answer": "Ich lege der Schlüssel auf den Tisch.", "tag": "de.case.acc-article"}
+      ]
+    }
+  ],
+  "triggers": {"slots": [], "words": ["in","auf","an","im","ins","am","ans"]},
+  "checks": ["schema", "keys", "forms", "languagetool"]
+}

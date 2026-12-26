@@ -1,0 +1,247 @@
+{
+  "schema": 1,
+  "id": "de.scene.meet",
+  "lang": "de",
+  "level": "A1",
+  "after": "de.a1.04",
+  "title": {"en": "Meeting someone", "de": "Jemanden kennenlernen"},
+  "setting": {"en": "You are at Ali's birthday party. You do not know Lena yet. Find out who she is, and say who you are.", "de": "Du bist auf der Geburtstagsfeier von Ali. Lena kennst du noch nicht. Finde heraus, wer sie ist, und sag, wer du bist."},
+  "partner": {"name": "Lena", "who": {"en": "a guest at the party", "de": "ein Gast auf der Feier"}, "address": "du"},
+  "goals": [
+    {
+      "id": "name",
+      "say": {"en": "Say your name.", "de": "Sag, wie du heißt."},
+      "phrases": ["ich heiße *", "ich bin *", "mein name ist *"],
+      "model": "Ich heiße Lisa.",
+      "gloss": {"en": "My name is Lisa.", "es": "Me llamo Lisa.", "tr": "Benim adım Lisa."}
+    },
+    {
+      "id": "origin",
+      "say": {"en": "Say where you come from or where you live.", "de": "Sag, woher du kommst oder wo du wohnst."},
+      "phrases": ["ich komme aus *", "ich bin aus *", "ich wohne in *", "ich lebe in *"],
+      "model": "Ich komme aus Spanien.",
+      "gloss": {"en": "I come from Spain.", "es": "Soy de España.", "tr": "İspanyalıyım."}
+    },
+    {
+      "id": "languages",
+      "say": {"en": "Say which languages you speak.", "de": "Sag, welche Sprachen du sprichst."},
+      "phrases": ["ich spreche *"],
+      "model": "Ich spreche Spanisch und ein bisschen Deutsch.",
+      "gloss": {"en": "I speak Spanish and a little German.", "es": "Hablo español y un poco de alemán.", "tr": "İspanyolca ve biraz Almanca konuşuyorum."}
+    },
+    {
+      "id": "ask",
+      "say": {"en": "Ask Lena a question about herself.", "de": "Stell Lena eine Frage über sie."},
+      "phrases": ["wo arbeitest du", "was machst du", "wo wohnst du", "woher kommst du", "und du"],
+      "model": "Wo arbeitest du?",
+      "gloss": {"en": "Where do you work?", "es": "¿Dónde trabajas?", "tr": "Nerede çalışıyorsun?"}
+    },
+    {
+      "id": "bye",
+      "say": {"en": "Say goodbye.", "de": "Verabschiede dich."},
+      "phrases": ["tschüs", "tschüss", "bis bald", "bis dann", "auf wiedersehen"],
+      "model": "Tschüs, Lena! Bis bald!",
+      "gloss": {"en": "Bye, Lena! See you soon!", "es": "¡Adiós, Lena! ¡Hasta pronto!", "tr": "Hoşça kal Lena! Görüşürüz!"}
+    }
+  ],
+  "turns": [
+    {
+      "id": "1",
+      "partner": "Hallo! Ich heiße Lena. Und du?",
+      "gloss": {"en": "Hi! My name is Lena. And you?", "es": "¡Hola! Me llamo Lena. ¿Y tú?", "tr": "Merhaba! Benim adım Lena. Senin?"},
+      "goal": "name",
+      "task": {
+        "id": "de.scene.meet.1", "type": "gap",
+        "sentence": "Hallo, Lena! Ich ___ Lisa.",
+        "cue": "heißen",
+        "gloss": {"en": "Hi, Lena! My name is Lisa.", "es": "¡Hola, Lena! Me llamo Lisa.", "tr": "Merhaba Lena! Benim adım Lisa."},
+        "accepted": ["heiße"],
+        "wrong": [
+          {"answer": "[heißt|heißen|heiß]", "tag": "de.verb.person"}
+        ]
+      }
+    },
+    {
+      "id": "2",
+      "partner": "Freut mich, Lisa! Woher kommst du?",
+      "gloss": {"en": "Nice to meet you, Lisa! Where do you come from?", "es": "¡Encantada, Lisa! ¿De dónde eres?", "tr": "Memnun oldum Lisa! Nerelisin?"},
+      "goal": "origin",
+      "task": {
+        "id": "de.scene.meet.2", "type": "translate",
+        "gloss": {"en": "I come from Spain.", "es": "Soy de España.", "tr": "İspanyalıyım."},
+        "accepted": ["Ich [komme|bin] aus Spanien.", "Aus Spanien.", "Ich bin [Spanierin|Spanier]."],
+        "wrong": [
+          {"answer": "Ich [kommt|kommen|kommst] aus Spanien.", "tag": "de.verb.person"},
+          {"answer": "Ich aus Spanien.", "tag": "de.verb.sein-person"}
+        ]
+      }
+    },
+    {
+      "id": "3",
+      "partner": "Schön! Ich komme aus Hamburg. Wo wohnst du jetzt?",
+      "gloss": {"en": "Nice! I come from Hamburg. Where do you live now?", "es": "¡Qué bien! Yo soy de Hamburgo. ¿Dónde vives ahora?", "tr": "Güzel! Ben Hamburgluyum. Şimdi nerede yaşıyorsun?"},
+      "goal": "origin",
+      "task": {
+        "id": "de.scene.meet.3", "type": "gap",
+        "sentence": "Ich ___ jetzt in Berlin.",
+        "cue": "wohnen",
+        "gloss": {"en": "I live in Berlin now.", "es": "Ahora vivo en Berlín.", "tr": "Şimdi Berlin'de yaşıyorum."},
+        "accepted": ["wohne"],
+        "wrong": [
+          {"answer": "[wohnt|wohnst|wohnen]", "tag": "de.verb.ending"},
+          {"answer": "bin [wohne|wohnen]", "tag": "de.verb.extra-sein"}
+        ]
+      }
+    },
+    {
+      "id": "4",
+      "partner": "Ich auch! Und welche Sprachen sprichst du?",
+      "gloss": {"en": "Me too! And which languages do you speak?", "es": "¡Yo también! ¿Y qué idiomas hablas?", "tr": "Ben de! Peki hangi dilleri konuşuyorsun?"},
+      "goal": "languages",
+      "task": {
+        "id": "de.scene.meet.4", "type": "choose",
+        "sentence": "___",
+        "gloss": {"en": "I speak Spanish and a little German.", "es": "Hablo español y un poco de alemán.", "tr": "İspanyolca ve biraz Almanca konuşuyorum."},
+        "accepted": ["Ich spreche Spanisch und ein bisschen Deutsch."],
+        "wrong": [
+          {"answer": "Ich Spanisch und ein bisschen Deutsch spreche.", "tag": "de.order.verb-last"},
+          {"answer": "Ich bin spreche Spanisch und ein bisschen Deutsch.", "tag": "de.verb.extra-sein"},
+          {"answer": "Ich sprechen Spanisch und ein bisschen Deutsch.", "tag": "de.verb.ending"}
+        ]
+      }
+    },
+    {
+      "id": "5",
+      "partner": "Dein Deutsch ist schon gut! Was machst du in Berlin?",
+      "gloss": {"en": "Your German is good already! What do you do in Berlin?", "es": "¡Tu alemán ya es bueno! ¿Qué haces en Berlín?", "tr": "Almancan şimdiden iyi! Berlin'de ne yapıyorsun?"},
+      "task": {
+        "id": "de.scene.meet.5", "type": "gap",
+        "sentence": "Ich ___ hier als Lehrerin.",
+        "cue": "arbeiten",
+        "gloss": {"en": "I work here as a teacher.", "es": "Trabajo aquí como profesora.", "tr": "Burada öğretmen olarak çalışıyorum."},
+        "accepted": ["arbeite"],
+        "wrong": [
+          {"answer": "[arbeitet|arbeiten|arbeitest]", "tag": "de.verb.ending"},
+          {"answer": "bin [arbeite|arbeiten]", "tag": "de.verb.extra-sein"}
+        ]
+      }
+    },
+    {
+      "id": "6",
+      "partner": "Interessant! Ich bin Ärztin.",
+      "gloss": {"en": "Interesting! I am a doctor.", "es": "¡Qué interesante! Yo soy médica.", "tr": "İlginç! Ben doktorum."},
+      "goal": "ask",
+      "task": {
+        "id": "de.scene.meet.6", "type": "order",
+        "tokens": ["du", "arbeitest", "wo"],
+        "gloss": {"en": "Where do you work?", "es": "¿Dónde trabajas?", "tr": "Nerede çalışıyorsun?"},
+        "accepted": ["Wo arbeitest du?"],
+        "wrong": [
+          {"answer": "Wo du arbeitest?", "tag": "de.order.question"},
+          {"answer": "Du wo arbeitest?", "tag": "de.order.question"}
+        ]
+      }
+    },
+    {
+      "id": "7",
+      "partner": "Hier in Berlin, im Krankenhaus. Es ist spät! Ich gehe jetzt nach Hause.",
+      "gloss": {"en": "Here in Berlin, at the hospital. It is late! I am going home now.", "es": "Aquí en Berlín, en el hospital. ¡Es tarde! Me voy a casa.", "tr": "Burada, Berlin'de, hastanede. Geç olmuş! Ben artık eve gidiyorum."},
+      "goal": "bye",
+      "task": {
+        "id": "de.scene.meet.7", "type": "translate",
+        "gloss": {"en": "Bye, Lena! See you soon!", "es": "¡Adiós, Lena! ¡Hasta pronto!", "tr": "Hoşça kal Lena! Görüşürüz!"},
+        "accepted": ["[Tschüs|Tschüss|Ciao|Auf Wiedersehen], Lena! Bis [bald|dann]!"],
+        "wrong": []
+      }
+    }
+  ],
+  "talk": {
+    "role": "Lena, Gast auf der Geburtstagsfeier von Ali",
+    "facts": [
+      "Ich heiße Lena und bin 28 Jahre alt.",
+      "Ich komme aus Hamburg und wohne jetzt in Berlin.",
+      "Ich bin Ärztin und arbeite im Krankenhaus.",
+      "Ich spreche Deutsch und Englisch.",
+      "Ali und ich spielen zusammen Tennis.",
+      "Ali ist heute 30 Jahre alt."
+    ],
+    "lines": [
+      "Schön! Und wo wohnst du jetzt?",
+      "Interessant! Was machst du in Berlin?",
+      "Woher kennst du Ali?",
+      "Spielst du auch Tennis?"
+    ],
+    "unknown": "Das weiß ich leider nicht.",
+    "matters": [
+      {
+        "id": "origin",
+        "asks": [
+          "woher kommst du"
+        ],
+        "answers": [
+          {
+            "id": "from",
+            "phrases": [
+              "ich komme aus *",
+              "ich bin aus *"
+            ],
+            "note": "Die andere Person hat gesagt, woher sie kommt.",
+            "say": "Schön! Ich komme aus Hamburg."
+          }
+        ]
+      },
+      {
+        "id": "home",
+        "asks": [
+          "wo wohnst du"
+        ],
+        "answers": [
+          {
+            "id": "lives",
+            "phrases": [
+              "ich wohne *"
+            ],
+            "note": "Die andere Person hat gesagt, wo sie wohnt.",
+            "say": "Schön! Ich wohne in Berlin."
+          }
+        ]
+      },
+      {
+        "id": "languages",
+        "asks": [
+          "welche sprachen sprichst du"
+        ],
+        "answers": [
+          {
+            "id": "speaks",
+            "phrases": [
+              "ich spreche *"
+            ],
+            "note": "Die andere Person hat gesagt, welche Sprachen sie spricht.",
+            "say": "Dein Deutsch ist schon gut!"
+          }
+        ]
+      },
+      {
+        "id": "work",
+        "asks": [
+          "was machst du",
+          "wo arbeitest du"
+        ],
+        "answers": [
+          {
+            "id": "works",
+            "phrases": [
+              "ich arbeite *"
+            ],
+            "note": "Die andere Person hat gesagt, was sie arbeitet.",
+            "say": "Das ist interessant!"
+          }
+        ]
+      }
+    ],
+    "opening": "Hallo! Ich heiße Lena. Und du?",
+    "close": "Es ist spät! Ich gehe jetzt nach Hause. Tschüs, bis bald!",
+    "maxTurns": 8
+  }
+}

@@ -1,0 +1,333 @@
+{
+  "schema": 1,
+  "id": "de.a1.07",
+  "lang": "de",
+  "order": 7,
+  "level": "A1",
+  "title": {"en": "Ich muss heute arbeiten", "de": "Ich muss heute arbeiten"},
+  "goal": {"en": "Say what you can, must and want to do.", "de": "Du sagst, was du kannst, musst und willst."},
+  "requires": ["de.a1.04"],
+  "rule": {
+    "short": {
+      "en": "The modal verb stands second and the other verb comes last: Ich muss heute arbeiten.",
+      "de": "Das Modalverb steht an zweiter Stelle, das andere Verb ganz am Ende: Ich muss heute arbeiten."
+    },
+    "body": {
+      "en": "{können}, {müssen}, {wollen} and {möchten} say that you can, must, want to or would like to do something. They are called modal verbs.\n\nThe modal verb takes the second place. The other verb keeps its basic form with -en and closes the sentence: {Ich muss heute arbeiten.} Everything else stands in between. No {zu} comes before it: {Ali kann schwimmen.}\n\nIn a yes or no question the modal verb comes first: {Kannst du morgen kommen?}\n\nWith {ich} and {er} these verbs have the same form, without -t: {ich kann}, {er kann}. The vowel changes too: {können}, {ich kann}, but {wir können}. {möchten} keeps its vowel: {ich möchte}, {er möchte}.",
+      "de": "Mit {können}, {müssen}, {wollen} und {möchten} sagst du, was jemand kann, muss, will oder gern tun würde. Sie heißen Modalverben.\n\nDas Modalverb steht an zweiter Stelle. Das andere Verb behält seine Grundform mit -en und schließt den Satz ab: {Ich muss heute arbeiten.} Alles andere steht dazwischen. Ein {zu} steht nicht davor: {Ali kann schwimmen.}\n\nIn einer Ja-Nein-Frage steht das Modalverb vorn: {Kannst du morgen kommen?}\n\nBei {ich} und {er} haben diese Verben die gleiche Form, ohne -t: {ich kann}, {er kann}. Auch der Vokal ändert sich: {können}, {ich kann}, aber {wir können}. {möchten} behält seinen Vokal: {ich möchte}, {er möchte}."
+    },
+    "table": {
+      "head": [{"en": "Person", "de": "Person"}, {"en": "can", "de": "können"}, {"en": "must", "de": "müssen"}, {"en": "want to", "de": "wollen"}, {"en": "would like to", "de": "möchten"}],
+      "rows": [
+        ["ich", "k|a|nn", "m|u|ss", "w|i|ll", "möcht|e|"],
+        ["du", "k|a|nn|st|", "m|u|ss|t|", "w|i|ll|st|", "möcht|est|"],
+        ["er, sie, es", "k|a|nn", "m|u|ss", "w|i|ll", "möcht|e|"],
+        ["wir", "könn|en|", "müss|en|", "woll|en|", "möcht|en|"],
+        ["ihr", "könn|t|", "müss|t|", "woll|t|", "möcht|et|"],
+        ["sie, Sie", "könn|en|", "müss|en|", "woll|en|", "möcht|en|"]
+      ]
+    },
+    "examples": [
+      {"target": "Ich |muss| heute |arbeiten|.", "gloss": {"en": "I have to work today.", "es": "Hoy tengo que trabajar.", "tr": "Bugün çalışmam gerekiyor."}},
+      {"target": "Ali |kann| gut |schwimmen|.", "gloss": {"en": "Ali can swim well.", "es": "Ali sabe nadar bien.", "tr": "Ali iyi yüzebiliyor."}},
+      {"target": "|Willst| du nach Hause |gehen|?", "gloss": {"en": "Do you want to go home?", "es": "¿Quieres irte a casa?", "tr": "Eve gitmek istiyor musun?"}},
+      {"target": "Lena |möchte| Spanisch |lernen|.", "gloss": {"en": "Lena would like to learn Spanish.", "es": "A Lena le gustaría aprender español.", "tr": "Lena İspanyolca öğrenmek istiyor."}}
+    ],
+    "contrast": {
+      "en": {
+        "en": "English keeps the two verbs together: \"I must work today\". German puts everything else between them. And ich will means \"I want to\", it does not speak about the future.",
+        "de": "Im Englischen bleiben die zwei Verben zusammen: \"I must work today\". Im Deutschen steht alles andere dazwischen. Und ich will heißt \"I want to\", es spricht nicht von der Zukunft."
+      },
+      "es": {
+        "en": "In Spanish the two verbs stay close: \"tengo que trabajar hoy\". In German the second one waits for the end. The \"que\" of \"tener que\" has no partner in German.",
+        "de": "Im Spanischen bleiben die zwei Verben nah beieinander: \"tengo que trabajar hoy\". Im Deutschen wartet das zweite bis zum Schluss. Für das \"que\" in \"tener que\" gibt es kein deutsches Wort."
+      },
+      "tr": {
+        "en": "In Turkish \"can\" and \"must\" are endings of one verb, as in \"yüzebilirim\". German uses two verbs. That the main verb comes last is what you know already.",
+        "de": "Im Türkischen sind können und müssen Endungen an einem Verb, wie in \"yüzebilirim\". Das Deutsche nimmt zwei Verben. Dass das Hauptverb am Ende steht, kennst du schon."
+      }
+    },
+    "mix": [
+      {"target": "Ich |arbeite| heute.", "gloss": {"en": "I am working today.", "es": "Hoy trabajo.", "tr": "Bugün çalışıyorum."}, "says": {"en": "One verb: it stands second and has its ending.", "de": "Ein Verb: Es steht an zweiter Stelle und hat seine Endung."}},
+      {"target": "Ich |muss| heute |arbeiten|.", "gloss": {"en": "I have to work today.", "es": "Hoy tengo que trabajar.", "tr": "Bugün çalışmam gerekiyor."}, "says": {"en": "Two verbs: one is second, one closes the sentence.", "de": "Zwei Verben: Eins steht an zweiter Stelle, eins am Ende."}}
+    ]
+  },
+  "tags": ["de.modal.ending", "de.modal.infinitive-end", "de.modal.zu", "de.order.v2", "de.order.question"],
+  "vocab": ["want", "swim", "dance", "come", "go", "saturday"],
+  "items": [
+    {
+      "id": "de.a1.07.01", "type": "choose",
+      "sentence": "Ich ___ gut schwimmen.",
+      "gloss": {"en": "I can swim well.", "es": "Sé nadar bien.", "tr": "İyi yüzebiliyorum."},
+      "accepted": ["kann"],
+      "wrong": [
+        {"answer": "können", "tag": "de.modal.ending"},
+        {"answer": "kannst", "tag": "de.modal.ending"}
+      ]
+    },
+    {
+      "id": "de.a1.07.02", "type": "choose",
+      "sentence": "___",
+      "gloss": {"en": "I have to work today.", "es": "Hoy tengo que trabajar.", "tr": "Bugün çalışmam gerekiyor."},
+      "accepted": ["Ich muss heute arbeiten."],
+      "wrong": [
+        {"answer": "Ich muss arbeiten heute.", "tag": "de.modal.infinitive-end"},
+        {"answer": "Ich muss heute zu arbeiten.", "tag": "de.modal.zu"}
+      ]
+    },
+    {
+      "id": "de.a1.07.03", "type": "choose",
+      "sentence": "Ali ___ Deutsch lernen.",
+      "gloss": {"en": "Ali wants to learn German.", "es": "Ali quiere aprender alemán.", "tr": "Ali Almanca öğrenmek istiyor."},
+      "accepted": ["will"],
+      "wrong": [
+        {"answer": "willt", "tag": "de.modal.ending"},
+        {"answer": "wollt", "tag": "de.modal.ending"}
+      ]
+    },
+    {
+      "id": "de.a1.07.04", "type": "choose",
+      "sentence": "___",
+      "gloss": {"en": "Can you swim?", "es": "¿Sabes nadar?", "tr": "Yüzebiliyor musun?"},
+      "accepted": ["Kannst du schwimmen?"],
+      "wrong": [
+        {"answer": "Kannst du zu schwimmen?", "tag": "de.modal.zu"},
+        {"answer": "Kannst schwimmen du?", "tag": "de.modal.infinitive-end"}
+      ]
+    },
+    {
+      "id": "de.a1.07.05", "type": "choose",
+      "sentence": "___",
+      "gloss": {"en": "Deniz would like to drink a coffee.", "es": "A Deniz le gustaría tomar un café.", "tr": "Deniz bir kahve içmek istiyor."},
+      "accepted": ["Deniz möchte einen Kaffee trinken."],
+      "wrong": [
+        {"answer": "Deniz möchte trinken einen Kaffee.", "tag": "de.modal.infinitive-end"},
+        {"answer": "Deniz möchtet einen Kaffee trinken.", "tag": "de.modal.ending"}
+      ]
+    },
+    {
+      "id": "de.a1.07.06", "type": "gap",
+      "sentence": "Tom ___ gut kochen.",
+      "cue": "können",
+      "gloss": {"en": "Tom can cook well.", "es": "Tom sabe cocinar bien.", "tr": "Tom iyi yemek yapabiliyor."},
+      "accepted": ["kann"],
+      "wrong": [
+        {"answer": "[kannt|können|könnt|kannst|kennt]", "tag": "de.modal.ending"}
+      ]
+    },
+    {
+      "id": "de.a1.07.07", "type": "gap",
+      "sentence": "Du ___ heute nicht arbeiten.",
+      "cue": "müssen",
+      "gloss": {"en": "You do not have to work today.", "es": "Hoy no tienes que trabajar.", "tr": "Bugün çalışmak zorunda değilsin."},
+      "accepted": ["musst"],
+      "wrong": [
+        {"answer": "[muss|müsst|müssen]", "tag": "de.modal.ending"}
+      ]
+    },
+    {
+      "id": "de.a1.07.08", "type": "gap",
+      "sentence": "Lena ___ heute zu Hause bleiben.",
+      "cue": "wollen",
+      "gloss": {"en": "Lena wants to stay at home today.", "es": "Lena quiere quedarse hoy en casa.", "tr": "Lena bugün evde kalmak istiyor."},
+      "accepted": ["will"],
+      "wrong": [
+        {"answer": "[willt|wollt|wollen|wolle|willst]", "tag": "de.modal.ending"}
+      ]
+    },
+    {
+      "id": "de.a1.07.09", "type": "gap",
+      "sentence": "Ich ___ ins Kino gehen.",
+      "cue": "möchten",
+      "gloss": {"en": "I would like to go to the cinema.", "es": "Me gustaría ir al cine.", "tr": "Sinemaya gitmek istiyorum."},
+      "accepted": ["möchte"],
+      "wrong": [
+        {"answer": "[möchten|möchtet|möchtest]", "tag": "de.modal.ending"}
+      ]
+    },
+    {
+      "id": "de.a1.07.10", "type": "gap",
+      "sentence": "___ ihr heute kommen?",
+      "cue": "können",
+      "gloss": {"en": "Can you two come today?", "es": "¿Podéis venir hoy vosotros dos?", "tr": "Siz ikiniz bugün gelebilir misiniz?"},
+      "accepted": ["Könnt"],
+      "wrong": [
+        {"answer": "[Kannt|Können|Kannst|Kann]", "tag": "de.modal.ending"}
+      ]
+    },
+    {
+      "id": "de.a1.07.11", "type": "gap",
+      "sentence": "Felix ___ am Samstag arbeiten.",
+      "cue": "müssen",
+      "gloss": {"en": "Felix has to work on Saturday.", "es": "Felix tiene que trabajar el sábado.", "tr": "Felix'in cumartesi günü çalışması gerekiyor."},
+      "accepted": ["muss"],
+      "wrong": [
+        {"answer": "[musst|müsst|müssen]", "tag": "de.modal.ending"}
+      ]
+    },
+    {
+      "id": "de.a1.07.12", "type": "gap",
+      "sentence": "Ich muss heute Brot ___.",
+      "cue": "ich kaufe",
+      "gloss": {"en": "I have to buy bread today.", "es": "Hoy tengo que comprar pan.", "tr": "Bugün ekmek almam gerekiyor."},
+      "accepted": ["kaufen"],
+      "wrong": [
+        {"answer": "zu kaufen", "tag": "de.modal.zu"}
+      ]
+    },
+    {
+      "id": "de.a1.07.13", "type": "gap",
+      "sentence": "Kannst du gut ___?",
+      "cue": "du tanzt",
+      "gloss": {"en": "Can you dance well?", "es": "¿Sabes bailar bien?", "tr": "İyi dans edebiliyor musun?"},
+      "accepted": ["tanzen"],
+      "wrong": [
+        {"answer": "zu tanzen", "tag": "de.modal.zu"}
+      ]
+    },
+    {
+      "id": "de.a1.07.14", "type": "gap",
+      "sentence": "Mehmet will in Berlin ___.",
+      "cue": "er arbeitet",
+      "gloss": {"en": "Mehmet wants to work in Berlin.", "es": "Mehmet quiere trabajar en Berlín.", "tr": "Mehmet Berlin'de çalışmak istiyor."},
+      "accepted": ["arbeiten"],
+      "wrong": [
+        {"answer": "zu arbeiten", "tag": "de.modal.zu"}
+      ]
+    },
+    {
+      "id": "de.a1.07.15", "type": "form",
+      "lemma": "können",
+      "slot": "pres.ich",
+      "gloss": {"en": "to be able to, can", "es": "poder, saber", "tr": "yapabilmek"},
+      "accepted": ["(ich) kann"],
+      "wrong": [
+        {"answer": "(ich) [kanne|könne|können|kannst]", "tag": "de.modal.ending"}
+      ]
+    },
+    {
+      "id": "de.a1.07.16", "type": "form",
+      "lemma": "müssen",
+      "slot": "pres.er",
+      "gloss": {"en": "to have to, must", "es": "tener que", "tr": "zorunda olmak"},
+      "accepted": ["[muss|er muss|sie muss|es muss]"],
+      "wrong": [
+        {"answer": "(er) [musst|müsst|müsse|müssen]", "tag": "de.modal.ending"}
+      ]
+    },
+    {
+      "id": "de.a1.07.17", "type": "form",
+      "lemma": "wollen",
+      "slot": "pres.du",
+      "gloss": {"en": "to want", "es": "querer", "tr": "istemek"},
+      "accepted": ["(du) willst"],
+      "wrong": [
+        {"answer": "(du) [wollst|wollt|will|willt]", "tag": "de.modal.ending"}
+      ]
+    },
+    {
+      "id": "de.a1.07.18", "type": "form",
+      "lemma": "müssen",
+      "slot": "pres.ihr",
+      "gloss": {"en": "to have to, must", "es": "tener que", "tr": "zorunda olmak"},
+      "accepted": ["(ihr) müsst"],
+      "wrong": [
+        {"answer": "(ihr) [musst|muss|müssen]", "tag": "de.modal.ending"}
+      ]
+    },
+    {
+      "id": "de.a1.07.19", "type": "order",
+      "tokens": ["kaufen", "noch", "ich", "muss", "Brot"],
+      "gloss": {"en": "I still have to buy bread.", "es": "Todavía tengo que comprar pan.", "tr": "Bir de ekmek almam gerekiyor."},
+      "accepted": ["Ich muss noch Brot kaufen.", "Brot muss ich noch kaufen."],
+      "wrong": [
+        {"answer": "Ich muss kaufen noch Brot.", "tag": "de.modal.infinitive-end"},
+        {"answer": "Ich muss noch kaufen Brot.", "tag": "de.modal.infinitive-end"},
+        {"answer": "Brot ich muss noch kaufen.", "tag": "de.order.v2"}
+      ]
+    },
+    {
+      "id": "de.a1.07.20", "type": "order",
+      "tokens": ["kommen", "du", "morgen", "kannst"],
+      "gloss": {"en": "Can you come tomorrow?", "es": "¿Puedes venir mañana?", "tr": "Yarın gelebilir misin?"},
+      "accepted": ["Kannst du morgen kommen?"],
+      "wrong": [
+        {"answer": "Kannst du kommen morgen?", "tag": "de.modal.infinitive-end"},
+        {"answer": "Kannst kommen du morgen?", "tag": "de.modal.infinitive-end"},
+        {"answer": "Du morgen kannst kommen?", "tag": "de.order.question"}
+      ]
+    },
+    {
+      "id": "de.a1.07.21", "type": "order",
+      "tokens": ["lernen", "Emma", "Spanisch", "möchte", "im Sommer"],
+      "gloss": {"en": "Emma would like to learn Spanish in summer.", "es": "A Emma le gustaría aprender español en verano.", "tr": "Emma yazın İspanyolca öğrenmek istiyor."},
+      "accepted": ["Emma möchte im Sommer Spanisch lernen.", "Im Sommer möchte Emma Spanisch lernen.", "Spanisch möchte Emma im Sommer lernen."],
+      "wrong": [
+        {"answer": "Emma möchte lernen Spanisch im Sommer.", "tag": "de.modal.infinitive-end"},
+        {"answer": "Emma möchte im Sommer lernen Spanisch.", "tag": "de.modal.infinitive-end"},
+        {"answer": "Im Sommer Emma möchte Spanisch lernen.", "tag": "de.order.v2"}
+      ]
+    },
+    {
+      "id": "de.a1.07.22", "type": "translate",
+      "gloss": {"en": "I cannot come today.", "es": "Hoy no puedo venir.", "tr": "Bugün gelemem."},
+      "accepted": ["Ich kann heute nicht kommen.", "Heute kann ich nicht kommen."],
+      "wrong": [
+        {"answer": "Ich kann nicht kommen heute.", "tag": "de.modal.infinitive-end"},
+        {"answer": "Ich kann heute nicht zu kommen.", "tag": "de.modal.zu"},
+        {"answer": "Heute ich kann nicht kommen.", "tag": "de.order.v2"}
+      ]
+    },
+    {
+      "id": "de.a1.07.23", "type": "translate",
+      "gloss": {"en": "Do you want to go home?", "es": "¿Quieres irte a casa?", "tr": "Eve gitmek istiyor musun?"},
+      "accepted": ["[Willst|Möchtest] du [nach Hause gehen|nach Hause fahren|heimgehen|heimfahren]?", "[Wollt|Möchtet] ihr [nach Hause gehen|nach Hause fahren|heimgehen|heimfahren]?", "[Wollen|Möchten] Sie [nach Hause gehen|nach Hause fahren|heimgehen|heimfahren]?", "[Willst|Möchtest] du [nach Hause|heim]?"],
+      "wrong": [
+        {"answer": "[Willst|Möchtest] du [gehen|fahren] nach Hause?", "tag": "de.modal.infinitive-end"},
+        {"answer": "[Willst|Möchtest] du nach Hause zu [gehen|fahren]?", "tag": "de.modal.zu"}
+      ]
+    },
+    {
+      "id": "de.a1.07.24", "type": "translate",
+      "gloss": {"en": "Paul can cook.", "es": "Paul sabe cocinar.", "tr": "Paul yemek yapabiliyor."},
+      "accepted": ["Paul kann kochen."],
+      "wrong": [
+        {"answer": "Paul [kannt|könnt|können] kochen.", "tag": "de.modal.ending"},
+        {"answer": "Paul kann zu kochen.", "tag": "de.modal.zu"}
+      ]
+    },
+    {
+      "id": "de.a1.07.25", "type": "translate",
+      "gloss": {"en": "We have to go now.", "es": "Ahora tenemos que irnos.", "tr": "Şimdi gitmemiz gerekiyor."},
+      "accepted": ["Wir müssen jetzt [gehen|fahren|los|weg].", "Jetzt müssen wir [gehen|fahren|los|weg]."],
+      "wrong": [
+        {"answer": "Wir müssen gehen jetzt.", "tag": "de.modal.infinitive-end"},
+        {"answer": "Wir müssen jetzt zu gehen.", "tag": "de.modal.zu"},
+        {"answer": "Jetzt wir müssen gehen.", "tag": "de.order.v2"}
+      ]
+    },
+    {
+      "id": "de.a1.07.26", "type": "translate",
+      "gloss": {"en": "I would like to buy a car.", "es": "Me gustaría comprar un coche.", "tr": "Bir araba satın almak istiyorum."},
+      "accepted": ["Ich möchte (mir) (gern) [ein Auto|einen Wagen] kaufen.", "Ich [will|würde gern] [ein Auto|einen Wagen] kaufen."],
+      "wrong": [
+        {"answer": "Ich möchte kaufen ein Auto.", "tag": "de.modal.infinitive-end"},
+        {"answer": "Ich möchte ein Auto zu kaufen.", "tag": "de.modal.zu"},
+        {"answer": "Ich möchten ein Auto kaufen.", "tag": "de.modal.ending"}
+      ]
+    },
+    {
+      "id": "de.a1.07.27", "type": "translate",
+      "gloss": {"en": "Lisa has to work tomorrow.", "es": "Lisa tiene que trabajar mañana.", "tr": "Lisa'nın yarın çalışması gerekiyor."},
+      "accepted": ["Lisa muss morgen arbeiten.", "Morgen muss Lisa arbeiten."],
+      "wrong": [
+        {"answer": "Lisa muss arbeiten morgen.", "tag": "de.modal.infinitive-end"},
+        {"answer": "Lisa [musst|müsst|müssen] morgen arbeiten.", "tag": "de.modal.ending"},
+        {"answer": "Lisa muss morgen zu arbeiten.", "tag": "de.modal.zu"},
+        {"answer": "Morgen Lisa muss arbeiten.", "tag": "de.order.v2"}
+      ]
+    }
+  ],
+  "triggers": {"slots": [], "words": ["kann","kannst","können","könnt","muss","musst","müssen","müsst","will","willst","wollen","wollt","möchte","möchtest","möchten","möchtet"]},
+  "checks": ["schema", "keys", "languagetool"]
+}

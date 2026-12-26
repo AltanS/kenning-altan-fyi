@@ -1,0 +1,336 @@
+{
+  "schema": 1,
+  "id": "de.a1.02",
+  "lang": "de",
+  "order": 2,
+  "level": "A1",
+  "title": {"en": "Ich wohne, du arbeitest, er spricht", "de": "Ich wohne, du arbeitest, er spricht"},
+  "goal": {"en": "Say where you live, what you do and which languages you speak.", "de": "Du sagst, wo du wohnst, was du machst und welche Sprachen du sprichst."},
+  "requires": ["de.a1.01"],
+  "rule": {
+    "short": {
+      "en": "Each person has an ending: ich wohne, du wohnst, er wohnt. Some verbs change the vowel too.",
+      "de": "Jede Person hat eine Endung: ich wohne, du wohnst, er wohnt. Manche Verben ändern auch den Vokal."
+    },
+    "body": {
+      "en": "Take away {-en} from the verb and add the ending of the person: {ich wohne}, {du wohnst}, {er wohnt}. With {wir} and {sie} the verb keeps its full form: {wir wohnen}.\n\nAfter t or d an e comes in between: {du arbeitest}, {sie arbeitet}.\n\nSome verbs also change their vowel, but only with {du}, {er}, {sie} and {es}: {sprechen} gives {er spricht}, {fahren} gives {sie fährt}. With {ich}, {wir} and {ihr} the vowel stays: {ihr sprecht}. Learn the form with {er} together with the verb.\n\nGerman has one form for \"I work\" and \"I am working\": {ich arbeite}.",
+      "de": "Nimm {-en} vom Verb weg und setze die Endung der Person dazu: {ich wohne}, {du wohnst}, {er wohnt}. Bei {wir} und {sie} behält das Verb die ganze Form: {wir wohnen}.\n\nNach t oder d steht ein e dazwischen: {du arbeitest}, {sie arbeitet}.\n\nManche Verben ändern auch den Vokal, aber nur bei {du}, {er}, {sie} und {es}: Aus {sprechen} wird {er spricht}, aus {fahren} wird {sie fährt}. Bei {ich}, {wir} und {ihr} bleibt der Vokal: {ihr sprecht}. Lerne die Form mit {er} gleich zusammen mit dem Verb.\n\nDas Deutsche hat eine Form für das, was man oft tut, und für das, was man gerade tut: {ich arbeite}."
+    },
+    "table": {
+      "head": [{"en": "Person", "de": "Person"}, {"en": "to live", "de": "wohnen"}, {"en": "to work", "de": "arbeiten"}, {"en": "to speak", "de": "sprechen"}, {"en": "to go, to drive", "de": "fahren"}],
+      "rows": [
+        ["ich", "wohn|e|", "arbeit|e|", "sprech|e|", "fahr|e|"],
+        ["du", "wohn|st|", "arbeit|est|", "spr|i|ch|st|", "f|ä|hr|st|"],
+        ["er, sie, es", "wohn|t|", "arbeit|et|", "spr|i|ch|t|", "f|ä|hr|t|"],
+        ["wir", "wohn|en|", "arbeit|en|", "sprech|en|", "fahr|en|"],
+        ["ihr", "wohn|t|", "arbeit|et|", "sprech|t|", "fahr|t|"],
+        ["sie, Sie", "wohn|en|", "arbeit|en|", "sprech|en|", "fahr|en|"]
+      ]
+    },
+    "examples": [
+      {"target": "Ich wohn|e| in Berlin.", "gloss": {"en": "I live in Berlin.", "es": "Vivo en Berlín.", "tr": "Berlin'de yaşıyorum."}},
+      {"target": "Marta arbeit|et| heute.", "gloss": {"en": "Marta is working today.", "es": "Marta trabaja hoy.", "tr": "Marta bugün çalışıyor."}},
+      {"target": "Ali spr|i|ch|t| gut Deutsch.", "gloss": {"en": "Ali speaks German well.", "es": "Ali habla bien alemán.", "tr": "Ali iyi Almanca konuşuyor."}},
+      {"target": "Was mach|st| du?", "gloss": {"en": "What are you doing?", "es": "¿Qué haces?", "tr": "Ne yapıyorsun?"}}
+    ],
+    "contrast": {
+      "en": {
+        "en": "English has one ending, -s. German has one for almost every person. And there is no second form with \"am\" or \"is\": \"I am working\" is ich arbeite.",
+        "de": "Das Englische hat nur die Endung -s. Das Deutsche hat für fast jede Person eine. Und eine zweite Form wie \"I am working\" gibt es nicht: Das heißt einfach ich arbeite."
+      },
+      "es": {
+        "en": "You know endings from Spanish. You also know vowels that change, as in \"dormir, duermo\". In German the change comes with du and er, not with ich.",
+        "de": "Endungen kennst du aus dem Spanischen. Auch Vokale, die sich ändern, kennst du: \"dormir, duermo\". Im Deutschen passiert das bei du und er, nicht bei ich."
+      },
+      "tr": {
+        "en": "You know endings for persons from Turkish. New is that the inside of the verb can change: sprechen, er spricht. The person word stays too: ich arbeite.",
+        "de": "Personalendungen kennst du aus dem Türkischen. Neu ist, dass sich das Verb auch innen ändern kann: sprechen, er spricht. Und das Wort für die Person bleibt stehen: ich arbeite."
+      }
+    }
+  },
+  "tags": ["de.verb.ending", "de.verb.stem-vowel", "de.verb.extra-sein"],
+  "vocab": ["live.reside", "work.verb", "speak", "learn", "drink.verb", "eat", "play.game", "read", "sleep.verb", "drive", "cook.verb", "listen"],
+  "items": [
+    {
+      "id": "de.a1.02.01", "type": "choose",
+      "sentence": "Ich ___ in Berlin.",
+      "gloss": {"en": "I live in Berlin.", "es": "Vivo en Berlín.", "tr": "Berlin'de yaşıyorum."},
+      "accepted": ["wohne"],
+      "wrong": [
+        {"answer": "wohnt", "tag": "de.verb.ending"},
+        {"answer": "wohnen", "tag": "de.verb.ending"}
+      ]
+    },
+    {
+      "id": "de.a1.02.02", "type": "choose",
+      "sentence": "Ali ___ gut Deutsch.",
+      "gloss": {"en": "Ali speaks German well.", "es": "Ali habla bien alemán.", "tr": "Ali iyi Almanca konuşuyor."},
+      "accepted": ["spricht"],
+      "wrong": [
+        {"answer": "sprecht", "tag": "de.verb.stem-vowel"},
+        {"answer": "sprechen", "tag": "de.verb.ending"}
+      ]
+    },
+    {
+      "id": "de.a1.02.03", "type": "choose",
+      "sentence": "___",
+      "gloss": {"en": "I am working today.", "es": "Hoy trabajo.", "tr": "Bugün çalışıyorum."},
+      "accepted": ["Ich arbeite heute."],
+      "wrong": [
+        {"answer": "Ich bin arbeite heute.", "tag": "de.verb.extra-sein"},
+        {"answer": "Ich arbeiten heute.", "tag": "de.verb.ending"}
+      ]
+    },
+    {
+      "id": "de.a1.02.04", "type": "choose",
+      "sentence": "___",
+      "gloss": {"en": "We are learning German.", "es": "Aprendemos alemán.", "tr": "Almanca öğreniyoruz."},
+      "accepted": ["Wir lernen Deutsch."],
+      "wrong": [
+        {"answer": "Wir sind lernen Deutsch.", "tag": "de.verb.extra-sein"},
+        {"answer": "Wir lernt Deutsch.", "tag": "de.verb.ending"}
+      ]
+    },
+    {
+      "id": "de.a1.02.05", "type": "choose",
+      "sentence": "Lisa ___ morgen nach Madrid.",
+      "gloss": {"en": "Lisa is travelling to Madrid tomorrow.", "es": "Lisa viaja mañana a Madrid.", "tr": "Lisa yarın Madrid'e gidiyor."},
+      "accepted": ["fährt"],
+      "wrong": [
+        {"answer": "fahrt", "tag": "de.verb.stem-vowel"},
+        {"answer": "fahren", "tag": "de.verb.ending"}
+      ]
+    },
+    {
+      "id": "de.a1.02.06", "type": "choose",
+      "sentence": "Was ___ du?",
+      "gloss": {"en": "What are you eating?", "es": "¿Qué estás comiendo?", "tr": "Ne yiyorsun?"},
+      "accepted": ["isst"],
+      "wrong": [
+        {"answer": "esst", "tag": "de.verb.stem-vowel"},
+        {"answer": "essen", "tag": "de.verb.ending"}
+      ]
+    },
+    {
+      "id": "de.a1.02.07", "type": "gap",
+      "sentence": "Wo ___ du?",
+      "cue": "wohnen",
+      "gloss": {"en": "Where do you live?", "es": "¿Dónde vives?", "tr": "Nerede yaşıyorsun?"},
+      "accepted": ["wohnst"],
+      "wrong": [
+        {"answer": "[wohne|wohnt|wohnen]", "tag": "de.verb.ending"}
+      ]
+    },
+    {
+      "id": "de.a1.02.08", "type": "gap",
+      "sentence": "Felix ___ Kaffee.",
+      "cue": "trinken",
+      "gloss": {"en": "Felix is drinking coffee.", "es": "Felix está tomando café.", "tr": "Felix kahve içiyor."},
+      "accepted": ["trinkt"],
+      "wrong": [
+        {"answer": "[trinke|trinken|trinkst]", "tag": "de.verb.ending"},
+        {"answer": "ist [trinken|trinkt]", "tag": "de.verb.extra-sein"}
+      ]
+    },
+    {
+      "id": "de.a1.02.09", "type": "gap",
+      "sentence": "Ihr ___ gut Fußball.",
+      "cue": "spielen",
+      "gloss": {"en": "You two play football well.", "es": "Vosotros dos jugáis bien al fútbol.", "tr": "Siz ikiniz iyi futbol oynuyorsunuz."},
+      "accepted": ["spielt"],
+      "wrong": [
+        {"answer": "[spielen|spielst|spiele]", "tag": "de.verb.ending"}
+      ]
+    },
+    {
+      "id": "de.a1.02.10", "type": "gap",
+      "sentence": "Deniz ___ in London.",
+      "cue": "arbeiten",
+      "gloss": {"en": "Deniz works in London.", "es": "Deniz trabaja en Londres.", "tr": "Deniz Londra'da çalışıyor."},
+      "accepted": ["arbeitet"],
+      "wrong": [
+        {"answer": "[arbeite|arbeiten|arbeitt|arbeit]", "tag": "de.verb.ending"}
+      ],
+      "why": {"en": "After the t of arbeit- an e comes before the ending.", "de": "Nach dem t von arbeit- steht ein e vor der Endung."}
+    },
+    {
+      "id": "de.a1.02.11", "type": "gap",
+      "sentence": "Du ___ sehr gut Englisch.",
+      "cue": "sprechen",
+      "gloss": {"en": "You speak English very well.", "es": "Hablas muy bien inglés.", "tr": "Çok iyi İngilizce konuşuyorsun."},
+      "accepted": ["sprichst"],
+      "wrong": [
+        {"answer": "sprechst", "tag": "de.verb.stem-vowel"},
+        {"answer": "[spricht|spreche|sprechen]", "tag": "de.verb.ending"}
+      ]
+    },
+    {
+      "id": "de.a1.02.12", "type": "gap",
+      "sentence": "Tom ___ Brot.",
+      "cue": "essen",
+      "gloss": {"en": "Tom is eating bread.", "es": "Tom está comiendo pan.", "tr": "Tom ekmek yiyor."},
+      "accepted": ["isst"],
+      "wrong": [
+        {"answer": "esst", "tag": "de.verb.stem-vowel"},
+        {"answer": "[esse|essen]", "tag": "de.verb.ending"}
+      ],
+      "why": {"en": "Isst with two s comes from essen. Ist with one s comes from sein.", "de": "Isst mit zwei s kommt von essen. Ist mit einem s kommt von sein."}
+    },
+    {
+      "id": "de.a1.02.13", "type": "gap",
+      "sentence": "Marta ___ sehr viel.",
+      "cue": "lesen",
+      "gloss": {"en": "Marta reads a lot.", "es": "Marta lee mucho.", "tr": "Marta çok okuyor."},
+      "accepted": ["liest"],
+      "wrong": [
+        {"answer": "lest", "tag": "de.verb.stem-vowel"},
+        {"answer": "[lese|lesen]", "tag": "de.verb.ending"}
+      ]
+    },
+    {
+      "id": "de.a1.02.14", "type": "gap",
+      "sentence": "Ich ___ Musik.",
+      "cue": "hören",
+      "gloss": {"en": "I am listening to music.", "es": "Estoy escuchando música.", "tr": "Müzik dinliyorum."},
+      "accepted": ["höre"],
+      "wrong": [
+        {"answer": "[hört|hören|hörst]", "tag": "de.verb.ending"},
+        {"answer": "bin [höre|hören]", "tag": "de.verb.extra-sein"}
+      ]
+    },
+    {
+      "id": "de.a1.02.15", "type": "gap",
+      "sentence": "Paul ___ noch.",
+      "cue": "schlafen",
+      "gloss": {"en": "Paul is still sleeping.", "es": "Paul todavía está durmiendo.", "tr": "Paul hâlâ uyuyor."},
+      "accepted": ["schläft"],
+      "wrong": [
+        {"answer": "schlaft", "tag": "de.verb.stem-vowel"},
+        {"answer": "[schlafe|schlafen]", "tag": "de.verb.ending"}
+      ]
+    },
+    {
+      "id": "de.a1.02.16", "type": "gap",
+      "sentence": "Du ___ sehr schnell.",
+      "cue": "fahren",
+      "gloss": {"en": "You are driving very fast.", "es": "Conduces muy rápido.", "tr": "Çok hızlı sürüyorsun."},
+      "accepted": ["fährst"],
+      "wrong": [
+        {"answer": "fahrst", "tag": "de.verb.stem-vowel"},
+        {"answer": "[fährt|fahre|fahren]", "tag": "de.verb.ending"}
+      ]
+    },
+    {
+      "id": "de.a1.02.17", "type": "gap",
+      "sentence": "Ich ___ gern.",
+      "cue": "kochen",
+      "gloss": {"en": "I like cooking.", "es": "Me gusta cocinar.", "tr": "Yemek yapmayı severim."},
+      "accepted": ["koche"],
+      "wrong": [
+        {"answer": "[kocht|kochen|kochst]", "tag": "de.verb.ending"}
+      ],
+      "why": {"en": "Gern after the verb says that you like doing something.", "de": "Gern nach dem Verb sagt, dass du etwas magst."}
+    },
+    {
+      "id": "de.a1.02.18", "type": "form",
+      "lemma": "trinken",
+      "slot": "pres.ihr",
+      "gloss": {"en": "to drink", "es": "beber", "tr": "içmek"},
+      "accepted": ["(ihr) trinkt"],
+      "wrong": [
+        {"answer": "(ihr) [trinken|trinkst|trinke]", "tag": "de.verb.ending"}
+      ]
+    },
+    {
+      "id": "de.a1.02.19", "type": "form",
+      "lemma": "arbeiten",
+      "slot": "pres.du",
+      "gloss": {"en": "to work", "es": "trabajar", "tr": "çalışmak"},
+      "accepted": ["(du) arbeitest"],
+      "wrong": [
+        {"answer": "(du) [arbeitst|arbeitet|arbeite|arbeiten]", "tag": "de.verb.ending"}
+      ],
+      "why": {"en": "After the t of arbeit- an e comes before the ending.", "de": "Nach dem t von arbeit- steht ein e vor der Endung."}
+    },
+    {
+      "id": "de.a1.02.20", "type": "form",
+      "lemma": "nehmen",
+      "slot": "pres.er",
+      "gloss": {"en": "to take", "es": "tomar", "tr": "almak"},
+      "accepted": ["[nimmt|er nimmt|sie nimmt|es nimmt]"],
+      "wrong": [
+        {"answer": "(er) nehmt", "tag": "de.verb.stem-vowel"},
+        {"answer": "(er) [nehme|nehmen]", "tag": "de.verb.ending"}
+      ]
+    },
+    {
+      "id": "de.a1.02.21", "type": "form",
+      "lemma": "schlafen",
+      "slot": "pres.du",
+      "gloss": {"en": "to sleep", "es": "dormir", "tr": "uyumak"},
+      "accepted": ["(du) schläfst"],
+      "wrong": [
+        {"answer": "(du) schlafst", "tag": "de.verb.stem-vowel"},
+        {"answer": "(du) [schläft|schlafe|schlafen]", "tag": "de.verb.ending"}
+      ]
+    },
+    {
+      "id": "de.a1.02.22", "type": "translate",
+      "gloss": {"en": "I live in Hamburg.", "es": "Vivo en Hamburgo.", "tr": "Hamburg'da yaşıyorum."},
+      "accepted": ["Ich [wohne|lebe] in Hamburg."],
+      "wrong": [
+        {"answer": "Ich [wohnen|wohnt|leben|lebt] in Hamburg.", "tag": "de.verb.ending"},
+        {"answer": "Ich bin [wohnen|wohne|leben|lebe] in Hamburg.", "tag": "de.verb.extra-sein"}
+      ]
+    },
+    {
+      "id": "de.a1.02.23", "type": "translate",
+      "gloss": {"en": "What are you doing?", "es": "¿Qué haces?", "tr": "Ne yapıyorsun?"},
+      "accepted": ["Was [machst du|macht ihr|machen Sie] (gerade)?", "Was [tust du|tut ihr|tun Sie] (gerade)?"],
+      "wrong": [
+        {"answer": "Was bist du [machen|machst]?", "tag": "de.verb.extra-sein"},
+        {"answer": "Was [machen|mache] du?", "tag": "de.verb.ending"}
+      ]
+    },
+    {
+      "id": "de.a1.02.24", "type": "translate",
+      "gloss": {"en": "Marta speaks Spanish.", "es": "Marta habla español.", "tr": "Marta İspanyolca konuşuyor."},
+      "accepted": ["Marta spricht Spanisch."],
+      "wrong": [
+        {"answer": "Marta sprecht Spanisch.", "tag": "de.verb.stem-vowel"},
+        {"answer": "Marta [spreche|sprechen] Spanisch.", "tag": "de.verb.ending"},
+        {"answer": "Marta ist [sprechen|spricht] Spanisch.", "tag": "de.verb.extra-sein"}
+      ]
+    },
+    {
+      "id": "de.a1.02.25", "type": "translate",
+      "gloss": {"en": "We are drinking tea.", "es": "Estamos tomando té.", "tr": "Çay içiyoruz."},
+      "accepted": ["Wir trinken (gerade) (einen) Tee."],
+      "wrong": [
+        {"answer": "Wir sind trinken Tee.", "tag": "de.verb.extra-sein"},
+        {"answer": "Wir [trinkt|trinke] Tee.", "tag": "de.verb.ending"}
+      ]
+    },
+    {
+      "id": "de.a1.02.26", "type": "translate",
+      "gloss": {"en": "Lisa sleeps a lot.", "es": "Lisa duerme mucho.", "tr": "Lisa çok uyuyor."},
+      "accepted": ["Lisa schläft (sehr) viel."],
+      "wrong": [
+        {"answer": "Lisa schlaft viel.", "tag": "de.verb.stem-vowel"},
+        {"answer": "Lisa [schlafe|schlafen] viel.", "tag": "de.verb.ending"},
+        {"answer": "Lisa ist schläft viel.", "tag": "de.verb.extra-sein"}
+      ]
+    },
+    {
+      "id": "de.a1.02.27", "type": "translate",
+      "gloss": {"en": "You work a lot.", "es": "Trabajas mucho.", "tr": "Çok çalışıyorsun."},
+      "accepted": ["[Du arbeitest|Ihr arbeitet|Sie arbeiten] [viel|hart|sehr viel]."],
+      "wrong": [
+        {"answer": "Du [arbeitst|arbeite|arbeiten|arbeitet] viel.", "tag": "de.verb.ending"},
+        {"answer": "Du bist [arbeiten|arbeitest] viel.", "tag": "de.verb.extra-sein"}
+      ]
+    }
+  ],
+  "triggers": {"slots": ["pres.ich","pres.du","pres.er","pres.wir","pres.ihr","pres.sie"], "words": []},
+  "checks": ["schema", "keys", "forms", "languagetool"]
+}

@@ -17,84 +17,19 @@
       "de": "Manche deutschen Verben haben zwei Teile: {aufstehen}, {anrufen}, {einkaufen}. Im Hauptsatz trennen sie sich.\n\nDas Verb bekommt seine Endung und steht an zweiter Stelle. Der erste Teil geht ganz ans Ende: {Ich stehe um sieben Uhr auf.} Alles andere steht dazwischen. In einer Ja-Nein-Frage steht das Verb vorn, der erste Teil steht trotzdem am Ende: {Rufst du mich heute an?}\n\nNach einem Modalverb wie {können} oder {müssen} bleibt das Verb ganz: {Ich muss früh aufstehen.}\n\nMan hört, welche Verben trennbar sind: Der erste Teil ist betont. Verben mit be-, ge-, er-, ver- oder zer- sind nie trennbar: {Ich besuche dich am Sonntag.}"
     },
     "table": {
-      "head": [
-        {
-          "en": "Verb",
-          "de": "Verb"
-        },
-        {
-          "en": "ich",
-          "de": "ich"
-        },
-        {
-          "en": "er, sie",
-          "de": "er, sie"
-        },
-        {
-          "en": "after a modal verb",
-          "de": "nach einem Modalverb"
-        }
-      ],
+      "head": [{"en": "Verb", "de": "Verb"}, {"en": "ich", "de": "ich"}, {"en": "er, sie", "de": "er, sie"}, {"en": "after a modal verb", "de": "nach einem Modalverb"}],
       "rows": [
-        [
-          "aufstehen",
-          "ich stehe auf",
-          "sie steht auf",
-          "ich muss aufstehen"
-        ],
-        [
-          "anrufen",
-          "ich rufe an",
-          "er ruft an",
-          "ich kann anrufen"
-        ],
-        [
-          "einkaufen",
-          "ich kaufe ein",
-          "sie kauft ein",
-          "ich will einkaufen"
-        ],
-        [
-          "abfahren",
-          "ich fahre ab",
-          "er fährt ab",
-          "ich möchte abfahren"
-        ]
+        ["aufstehen", "ich stehe |auf|", "sie steht |auf|", "ich muss |aufstehen|"],
+        ["anrufen", "ich rufe |an|", "er ruft |an|", "ich kann |anrufen|"],
+        ["einkaufen", "ich kaufe |ein|", "sie kauft |ein|", "ich will |einkaufen|"],
+        ["abfahren", "ich fahre |ab|", "er fährt |ab|", "ich möchte |abfahren|"]
       ]
     },
     "examples": [
-      {
-        "target": "Ich stehe jeden Tag um sieben Uhr auf.",
-        "gloss": {
-          "en": "I get up at seven every day.",
-          "es": "Me levanto todos los días a las siete.",
-          "tr": "Her gün saat yedide kalkıyorum."
-        }
-      },
-      {
-        "target": "Am Abend sehen wir fern.",
-        "gloss": {
-          "en": "We watch TV in the evening.",
-          "es": "Por la noche vemos la tele.",
-          "tr": "Akşamları televizyon izliyoruz."
-        }
-      },
-      {
-        "target": "Wann fängt der Film an?",
-        "gloss": {
-          "en": "When does the film start?",
-          "es": "¿Cuándo empieza la película?",
-          "tr": "Film ne zaman başlıyor?"
-        }
-      },
-      {
-        "target": "Kannst du mich morgen anrufen?",
-        "gloss": {
-          "en": "Can you call me tomorrow?",
-          "es": "¿Puedes llamarme mañana?",
-          "tr": "Yarın beni arayabilir misin?"
-        }
-      }
+      {"target": "Ich stehe jeden Tag um sieben Uhr |auf|.", "gloss": {"en": "I get up at seven every day.", "es": "Me levanto todos los días a las siete.", "tr": "Her gün saat yedide kalkıyorum."}},
+      {"target": "Am Abend sehen wir |fern|.", "gloss": {"en": "We watch TV in the evening.", "es": "Por la noche vemos la tele.", "tr": "Akşamları televizyon izliyoruz."}},
+      {"target": "Wann fängt der Film |an|?", "gloss": {"en": "When does the film start?", "es": "¿Cuándo empieza la película?", "tr": "Film ne zaman başlıyor?"}},
+      {"target": "Kannst du mich morgen |anrufen|?", "gloss": {"en": "Can you call me tomorrow?", "es": "¿Puedes llamarme mañana?", "tr": "Yarın beni arayabilir misin?"}}
     ],
     "contrast": {
       "en": {
@@ -111,20 +46,7 @@
       }
     }
   },
-  "tags": [
-    "de.sep.not-split",
-    "de.sep.part-missing",
-    "de.sep.part-early",
-    "de.sep.modal-split",
-    "de.sep.false-split",
-    "de.sep.wrong-part",
-    "de.verb.ending",
-    "de.verb.stem-vowel",
-    "de.order.v2",
-    "de.order.question",
-    "de.case.acc-article",
-    "de.modal.infinitive-end"
-  ],
+  "tags": ["de.sep.not-split", "de.sep.part-missing", "de.sep.part-early", "de.sep.modal-split", "de.sep.false-split", "de.sep.wrong-part", "de.verb.ending", "de.verb.stem-vowel", "de.order.v2", "de.order.question", "de.case.acc-article", "de.modal.infinitive-end"],
   "vocab": ["get-up", "call.phone", "shop.groceries", "start", "arrive", "depart", "close", "watch-tv", "invite", "come-along", "go-out"],
   "items": [
     {
@@ -191,9 +113,9 @@
     },
     {
       "id": "de.a1.08.07", "type": "gap",
-      "sentence": "Maria ___ ihre Mutter jeden Abend an.",
+      "sentence": "Lisa ___ ihre Mutter jeden Abend an.",
       "cue": "anrufen",
-      "gloss": {"en": "Maria calls her mother every evening.", "es": "María llama a su madre todas las noches.", "tr": "Maria her akşam annesini arıyor."},
+      "gloss": {"en": "Lisa calls her mother every evening.", "es": "Lisa llama a su madre todas las noches.", "tr": "Lisa her akşam annesini arıyor."},
       "accepted": ["ruft"],
       "wrong": [
         {"answer": "[anruft|anrufen]", "tag": "de.sep.not-split"},
@@ -225,9 +147,9 @@
     },
     {
       "id": "de.a1.08.10", "type": "gap",
-      "sentence": "Peter macht das Fenster ___.",
+      "sentence": "Felix macht das Fenster ___.",
       "cue": "zumachen",
-      "gloss": {"en": "Peter is closing the window.", "es": "Peter cierra la ventana.", "tr": "Peter pencereyi kapatıyor."},
+      "gloss": {"en": "Felix is closing the window.", "es": "Felix cierra la ventana.", "tr": "Felix pencereyi kapatıyor."},
       "accepted": ["zu"],
       "wrong": [
         {"answer": "[auf|an]", "tag": "de.sep.wrong-part"},
@@ -239,7 +161,7 @@
       "sentence": "Am Abend ___ wir fern.",
       "cue": "fernsehen",
       "gloss": {"en": "We watch TV in the evening.", "es": "Por la noche vemos la tele.", "tr": "Akşamları televizyon izliyoruz."},
-      "accepted": ["sehen"],
+      "accepted": ["[sehen|schauen]"],
       "wrong": [
         {"answer": "fernsehen", "tag": "de.sep.not-split"},
         {"answer": "[sehe|seht|sieht]", "tag": "de.verb.ending"}
@@ -349,7 +271,7 @@
       "id": "de.a1.08.21", "type": "order",
       "tokens": ["noch", "einkaufen", "ich", "heute", "muss"],
       "gloss": {"en": "I still have to go shopping today.", "es": "Hoy todavía tengo que hacer la compra.", "tr": "Bugün daha alışverişe gitmem gerekiyor."},
-      "accepted": ["Ich muss heute noch einkaufen.", "Heute muss ich noch einkaufen."],
+      "accepted": ["Ich muss heute noch einkaufen.", "Heute muss ich noch einkaufen.", "Ich muss noch heute einkaufen.", "Einkaufen muss ich heute noch."],
       "wrong": [
         {"answer": "Ich muss einkaufen heute noch.", "tag": "de.modal.infinitive-end"},
         {"answer": "Ich muss noch einkaufen heute.", "tag": "de.modal.infinitive-end"},
@@ -369,14 +291,14 @@
     },
     {
       "id": "de.a1.08.23", "type": "translate",
-      "gloss": {"en": "Maria is calling her brother.", "es": "María llama a su hermano.", "tr": "Maria erkek kardeşini arıyor."},
-      "accepted": ["Maria ruft (gerade) ihren Bruder an.", "Maria telefoniert (gerade) mit ihrem Bruder."],
+      "gloss": {"en": "Lisa is phoning her brother.", "es": "Lisa llama por teléfono a su hermano.", "tr": "Lisa erkek kardeşine telefon ediyor."},
+      "accepted": ["Lisa ruft (gerade) ihren Bruder an.", "Lisa telefoniert (gerade) mit ihrem Bruder."],
       "wrong": [
-        {"answer": "Maria anruft ihren Bruder.", "tag": "de.sep.not-split"},
-        {"answer": "Maria ruft an ihren Bruder.", "tag": "de.sep.part-early"},
-        {"answer": "Maria ruft ihren Bruder.", "tag": "de.sep.part-missing"},
-        {"answer": "Maria ruft ihr Bruder an.", "tag": "de.case.acc-article"},
-        {"answer": "Maria ruft ihrem Bruder an.", "tag": "de.case.acc-article"}
+        {"answer": "Lisa anruft ihren Bruder.", "tag": "de.sep.not-split"},
+        {"answer": "Lisa ruft an ihren Bruder.", "tag": "de.sep.part-early"},
+        {"answer": "Lisa ruft ihren Bruder.", "tag": "de.sep.part-missing"},
+        {"answer": "Lisa ruft ihr Bruder an.", "tag": "de.case.acc-article"},
+        {"answer": "Lisa ruft ihrem Bruder an.", "tag": "de.case.acc-article"}
       ]
     },
     {

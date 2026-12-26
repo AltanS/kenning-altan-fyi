@@ -1,0 +1,342 @@
+{
+  "schema": 1,
+  "id": "de.a1.01",
+  "lang": "de",
+  "order": 1,
+  "level": "A1",
+  "title": {"en": "Ich bin, du bist, ich heiße", "de": "Ich bin, du bist, ich heiße"},
+  "goal": {"en": "Say who you are, how old you are and where you come from.", "de": "Du sagst, wer du bist, wie alt du bist und woher du kommst."},
+  "requires": [],
+  "rule": {
+    "short": {
+      "en": "The verb follows the person: ich bin, du bist, Sie sind. The word for the person always stays.",
+      "de": "Das Verb richtet sich nach der Person: ich bin, du bist, Sie sind. Das Wort für die Person bleibt immer."
+    },
+    "body": {
+      "en": "To say who or how somebody is, German uses {sein}. It has a form for each person: {ich bin}, {du bist}, {er ist}.\n\nThe word for the person stays, also when it is clear who is meant: {Das ist Marta. Sie kommt aus Spanien.}\n\nEnglish \"you\" is three words in German. {du} is one friend, relative or child. {ihr} is several of them. {Sie}, with a capital letter, is for adults you do not know well. It takes the same verb form as {wir}: {Woher kommen Sie?}\n\nAge goes with {sein} too: {Ich bin 30 Jahre alt.} For your name you use {heißen}: {Ich heiße Lisa.}",
+      "de": "Wer oder wie jemand ist, sagst du mit {sein}. Es hat für jede Person eine eigene Form: {ich bin}, {du bist}, {er ist}.\n\nDas Wort für die Person bleibt stehen, auch wenn klar ist, wer gemeint ist: {Das ist Marta. Sie kommt aus Spanien.}\n\n{du} sagst du zu einem Freund, einem Verwandten oder einem Kind, {ihr} zu mehreren von ihnen. {Sie}, mit großem S, sagst du zu Erwachsenen, die du nicht gut kennst. Das Verb steht dann wie bei {wir}: {Woher kommen Sie?}\n\nAuch das Alter steht mit {sein}: {Ich bin 30 Jahre alt.} Deinen Namen nennst du mit {heißen}: {Ich heiße Lisa.}"
+    },
+    "table": {
+      "head": [{"en": "Person", "de": "Person"}, {"en": "sein", "de": "sein"}, {"en": "heißen", "de": "heißen"}, {"en": "kommen", "de": "kommen"}],
+      "rows": [
+        ["ich", "bin", "heiß|e|", "komm|e|"],
+        ["du", "bist", "heiß|t|", "komm|st|"],
+        ["er, sie, es", "ist", "heiß|t|", "komm|t|"],
+        ["wir", "sind", "heiß|en|", "komm|en|"],
+        ["ihr", "seid", "heiß|t|", "komm|t|"],
+        ["sie, Sie", "sind", "heiß|en|", "komm|en|"]
+      ]
+    },
+    "examples": [
+      {"target": "Ich |bin| müde.", "gloss": {"en": "I am tired.", "es": "Estoy cansado.", "tr": "Yorgunum."}},
+      {"target": "Ich heiß|e| Ali. Und du?", "gloss": {"en": "My name is Ali. And you?", "es": "Me llamo Ali. ¿Y tú?", "tr": "Benim adım Ali. Senin?"}},
+      {"target": "Woher komm|en| Sie?", "gloss": {"en": "Where are you from?", "es": "¿De dónde es usted?", "tr": "Nerelisiniz?"}},
+      {"target": "Tom |ist| zehn Jahre alt.", "gloss": {"en": "Tom is ten years old.", "es": "Tom tiene diez años.", "tr": "Tom on yaşında."}}
+    ],
+    "contrast": {
+      "en": {
+        "en": "English has one word \"you\". Before you speak German to somebody, decide: du, ihr or Sie. The verb form depends on it.",
+        "de": "Das Englische hat nur ein Wort \"you\". Entscheide vor dem Sprechen: du, ihr oder Sie. Davon hängt die Verbform ab."
+      },
+      "es": {
+        "en": "Spanish can leave out the person: \"soy\", \"viene\". German keeps ich, er and sie. Age goes with sein, where Spanish has \"tener\". And ser and estar are one verb here.",
+        "de": "Im Spanischen kann die Person wegfallen: \"soy\", \"viene\". Im Deutschen bleiben ich, er und sie stehen. Das Alter steht mit sein, wo das Spanische \"tener\" hat. Und ser und estar sind hier ein Verb."
+      },
+      "tr": {
+        "en": "In Turkish \"to be\" is an ending, and with \"o\" there is often nothing at all. German always needs the verb: Er ist müde. For \"o\" there are two words for people, er and sie.",
+        "de": "Im Türkischen ist \"sein\" eine Endung, und bei \"o\" steht oft gar nichts. Das Deutsche braucht immer das Verb: Er ist müde. Für \"o\" gibt es bei Personen zwei Wörter, er und sie."
+      }
+    },
+    "mix": [
+      {"target": "Woher komm|st| du?", "gloss": {"en": "Where are you from?", "es": "¿De dónde eres?", "tr": "Nerelisin?"}, "says": {"en": "To a friend, a relative or a child.", "de": "Zu einem Freund, einem Verwandten oder einem Kind."}},
+      {"target": "Woher komm|en| Sie?", "gloss": {"en": "Where are you from?", "es": "¿De dónde es usted?", "tr": "Nerelisiniz?"}, "says": {"en": "To an adult you do not know well.", "de": "Zu einem Erwachsenen, den du nicht gut kennst."}}
+    ]
+  },
+  "tags": ["de.verb.sein-person", "de.pron.missing", "de.pron.er-sie", "de.be.have-age", "de.pron.du-sie", "de.verb.person"],
+  "vocab": ["tired", "my-name-is", "come", "name", "year", "doctor", "teacher", "young", "kind", "old.person", "how"],
+  "items": [
+    {
+      "id": "de.a1.01.01", "type": "choose",
+      "sentence": "Ich ___ müde.",
+      "gloss": {"en": "I am tired.", "es": "Estoy cansado.", "tr": "Yorgunum."},
+      "accepted": ["bin"],
+      "wrong": [
+        {"answer": "ist", "tag": "de.verb.sein-person"},
+        {"answer": "bist", "tag": "de.verb.sein-person"}
+      ]
+    },
+    {
+      "id": "de.a1.01.02", "type": "choose",
+      "sentence": "Das ist Marta. ___",
+      "gloss": {"en": "This is Marta. She is from Spain.", "es": "Esta es Marta. Es de España.", "tr": "Bu Marta. İspanyalı."},
+      "accepted": ["Sie ist aus Spanien."],
+      "wrong": [
+        {"answer": "Ist aus Spanien.", "tag": "de.pron.missing"},
+        {"answer": "Sie aus Spanien.", "tag": "de.verb.sein-person"},
+        {"answer": "Er ist aus Spanien.", "tag": "de.pron.er-sie"}
+      ]
+    },
+    {
+      "id": "de.a1.01.03", "type": "choose",
+      "sentence": "___",
+      "gloss": {"en": "I am 30 years old.", "es": "Tengo 30 años.", "tr": "30 yaşındayım."},
+      "accepted": ["Ich bin 30 Jahre alt."],
+      "wrong": [
+        {"answer": "Ich habe 30 Jahre.", "tag": "de.be.have-age"},
+        {"answer": "Ich ist 30 Jahre alt.", "tag": "de.verb.sein-person"}
+      ]
+    },
+    {
+      "id": "de.a1.01.04", "type": "choose",
+      "sentence": "Woher kommen ___, Frau Keller?",
+      "gloss": {"en": "Where are you from, Mrs Keller?", "es": "¿De dónde es usted, señora Keller?", "tr": "Nerelisiniz, Bayan Keller?"},
+      "accepted": ["Sie"],
+      "wrong": [
+        {"answer": "du", "tag": "de.pron.du-sie"},
+        {"answer": "ihr", "tag": "de.pron.du-sie"}
+      ]
+    },
+    {
+      "id": "de.a1.01.05", "type": "choose",
+      "sentence": "Das ist Ali. ___ kommt aus Ankara.",
+      "gloss": {"en": "This is Ali. He is from Ankara.", "es": "Este es Ali. Es de Ankara.", "tr": "Bu Ali. Ankaralı."},
+      "accepted": ["Er"],
+      "wrong": [
+        {"answer": "Sie", "tag": "de.pron.er-sie"},
+        {"answer": "Du", "tag": "de.verb.person"}
+      ]
+    },
+    {
+      "id": "de.a1.01.06", "type": "choose",
+      "sentence": "Das ist Frau Keller. ___",
+      "gloss": {"en": "This is Mrs Keller. She is a teacher.", "es": "Esta es la señora Keller. Es profesora.", "tr": "Bu Bayan Keller. Kendisi öğretmen."},
+      "accepted": ["Sie ist Lehrerin."],
+      "wrong": [
+        {"answer": "Sie Lehrerin.", "tag": "de.verb.sein-person"},
+        {"answer": "Ist Lehrerin.", "tag": "de.pron.missing"}
+      ],
+      "why": {"en": "Jobs stand without ein or eine in German.", "de": "Berufe stehen im Deutschen ohne ein oder eine."}
+    },
+    {
+      "id": "de.a1.01.07", "type": "gap",
+      "sentence": "Marta und Ali ___ müde.",
+      "cue": "sein",
+      "gloss": {"en": "Marta and Ali are tired.", "es": "Marta y Ali están cansados.", "tr": "Marta ve Ali yorgun."},
+      "accepted": ["sind"],
+      "wrong": [
+        {"answer": "[ist|seid|sein]", "tag": "de.verb.sein-person"}
+      ]
+    },
+    {
+      "id": "de.a1.01.08", "type": "gap",
+      "sentence": "Felix ___ Arzt.",
+      "cue": "sein",
+      "gloss": {"en": "Felix is a doctor.", "es": "Felix es médico.", "tr": "Felix doktor."},
+      "accepted": ["ist"],
+      "wrong": [
+        {"answer": "[bin|sind|sein]", "tag": "de.verb.sein-person"}
+      ],
+      "why": {"en": "Jobs stand without ein or eine in German.", "de": "Berufe stehen im Deutschen ohne ein oder eine."}
+    },
+    {
+      "id": "de.a1.01.09", "type": "gap",
+      "sentence": "Ihr ___ noch jung.",
+      "cue": "sein",
+      "gloss": {"en": "You two are still young.", "es": "Vosotros dos todavía sois jóvenes.", "tr": "Siz ikiniz hâlâ gençsiniz."},
+      "accepted": ["seid"],
+      "wrong": [
+        {"answer": "[sind|bist|sein|seit]", "tag": "de.verb.sein-person"}
+      ],
+      "why": {"en": "Seid with d is a form of sein. Seit with t means since.", "de": "Seid mit d gehört zu sein. Seit mit t ist ein anderes Wort und steht bei der Zeit."}
+    },
+    {
+      "id": "de.a1.01.10", "type": "gap",
+      "sentence": "Ich ___ Lisa.",
+      "cue": "heißen",
+      "gloss": {"en": "My name is Lisa.", "es": "Me llamo Lisa.", "tr": "Benim adım Lisa."},
+      "accepted": ["heiße"],
+      "wrong": [
+        {"answer": "[heißt|heißen|heiß]", "tag": "de.verb.person"}
+      ]
+    },
+    {
+      "id": "de.a1.01.11", "type": "gap",
+      "sentence": "Hallo! Wie ___ du?",
+      "cue": "heißen",
+      "gloss": {"en": "Hi! What is your name?", "es": "¡Hola! ¿Cómo te llamas?", "tr": "Merhaba! Adın ne?"},
+      "accepted": ["heißt"],
+      "wrong": [
+        {"answer": "[heiße|heißen|heißst]", "tag": "de.verb.person"}
+      ]
+    },
+    {
+      "id": "de.a1.01.12", "type": "gap",
+      "sentence": "Guten Tag! Wie ___ Sie?",
+      "cue": "heißen",
+      "gloss": {"en": "Good afternoon! What is your name?", "es": "¡Buenas tardes! ¿Cómo se llama usted?", "tr": "İyi günler! Adınız ne?"},
+      "accepted": ["heißen"],
+      "wrong": [
+        {"answer": "[heißt|heiße|heißst]", "tag": "de.verb.person"}
+      ]
+    },
+    {
+      "id": "de.a1.01.13", "type": "gap",
+      "sentence": "Carlos ___ aus Madrid.",
+      "cue": "kommen",
+      "gloss": {"en": "Carlos comes from Madrid.", "es": "Carlos es de Madrid.", "tr": "Carlos Madrid'den geliyor."},
+      "accepted": ["kommt"],
+      "wrong": [
+        {"answer": "[komme|kommen|kommst]", "tag": "de.verb.person"}
+      ]
+    },
+    {
+      "id": "de.a1.01.14", "type": "gap",
+      "sentence": "Hallo Ali, woher ___ du?",
+      "cue": "kommen",
+      "gloss": {"en": "Hi Ali, where do you come from?", "es": "Hola, Ali, ¿de dónde eres?", "tr": "Merhaba Ali, sen nerelisin?"},
+      "accepted": ["kommst"],
+      "wrong": [
+        {"answer": "[kommt|kommen|komme]", "tag": "de.verb.person"}
+      ]
+    },
+    {
+      "id": "de.a1.01.15", "type": "gap",
+      "sentence": "Frau Keller, sind ___ müde?",
+      "gloss": {"en": "Mrs Keller, are you tired?", "es": "Señora Keller, ¿está usted cansada?", "tr": "Bayan Keller, yorgun musunuz?"},
+      "accepted": ["Sie"],
+      "wrong": [
+        {"answer": "[du|ihr]", "tag": "de.pron.du-sie"}
+      ]
+    },
+    {
+      "id": "de.a1.01.16", "type": "gap",
+      "sentence": "Tom ___ zehn Jahre alt.",
+      "gloss": {"en": "Tom is ten years old.", "es": "Tom tiene diez años.", "tr": "Tom on yaşında."},
+      "accepted": ["ist"],
+      "wrong": [
+        {"answer": "hat", "tag": "de.be.have-age"},
+        {"answer": "[bin|bist|sind]", "tag": "de.verb.sein-person"}
+      ]
+    },
+    {
+      "id": "de.a1.01.17", "type": "gap",
+      "sentence": "Lisa und Paul ___ 20 Jahre alt.",
+      "gloss": {"en": "Lisa and Paul are 20 years old.", "es": "Lisa y Paul tienen 20 años.", "tr": "Lisa ve Paul 20 yaşında."},
+      "accepted": ["sind"],
+      "wrong": [
+        {"answer": "haben", "tag": "de.be.have-age"},
+        {"answer": "[ist|seid|sein]", "tag": "de.verb.sein-person"}
+      ]
+    },
+    {
+      "id": "de.a1.01.18", "type": "form",
+      "lemma": "sein",
+      "slot": "pres.du",
+      "gloss": {"en": "to be", "es": "ser, estar", "tr": "olmak"},
+      "accepted": ["(du) bist"],
+      "wrong": [
+        {"answer": "(du) [ist|bin|seid]", "tag": "de.verb.sein-person"}
+      ]
+    },
+    {
+      "id": "de.a1.01.19", "type": "form",
+      "lemma": "sein",
+      "slot": "pres.wir",
+      "gloss": {"en": "to be", "es": "ser, estar", "tr": "olmak"},
+      "accepted": ["(wir) sind"],
+      "wrong": [
+        {"answer": "(wir) [seid|sein|ist]", "tag": "de.verb.sein-person"}
+      ]
+    },
+    {
+      "id": "de.a1.01.20", "type": "form",
+      "lemma": "heißen",
+      "slot": "pres.er",
+      "gloss": {"en": "to be called", "es": "llamarse", "tr": "adı olmak"},
+      "accepted": ["[heißt|er heißt|sie heißt|es heißt]"],
+      "wrong": [
+        {"answer": "(er) [heiße|heißen|heißst]", "tag": "de.verb.person"}
+      ]
+    },
+    {
+      "id": "de.a1.01.21", "type": "form",
+      "lemma": "kommen",
+      "slot": "pres.ihr",
+      "gloss": {"en": "to come", "es": "venir", "tr": "gelmek"},
+      "accepted": ["(ihr) kommt"],
+      "wrong": [
+        {"answer": "(ihr) [kommen|kommst|komme]", "tag": "de.verb.person"}
+      ]
+    },
+    {
+      "id": "de.a1.01.22", "type": "translate",
+      "gloss": {"en": "My name is Marta.", "es": "Me llamo Marta.", "tr": "Benim adım Marta."},
+      "accepted": ["Ich heiße Marta.", "Mein Name ist Marta."],
+      "wrong": [
+        {"answer": "Ich [heißen|heißt] Marta.", "tag": "de.verb.person"},
+        {"answer": "Heiße Marta.", "tag": "de.pron.missing"},
+        {"answer": "Mein Name Marta.", "tag": "de.verb.sein-person"}
+      ]
+    },
+    {
+      "id": "de.a1.01.23", "type": "translate",
+      "gloss": {"en": "Where do you come from?", "es": "¿De dónde eres?", "tr": "Nerelisin?"},
+      "accepted": ["Woher [kommst du|kommt ihr|kommen Sie]?", "Wo [kommst du|kommt ihr|kommen Sie] her?", "Woher [bist du|seid ihr|sind Sie]?"],
+      "wrong": [
+        {"answer": "Woher [kommen|komme|kommt] du?", "tag": "de.verb.person"},
+        {"answer": "Woher [kommst|kommt] Sie?", "tag": "de.verb.person"}
+      ]
+    },
+    {
+      "id": "de.a1.01.24", "type": "translate",
+      "gloss": {"en": "Anna is a doctor.", "es": "Anna es médica.", "tr": "Anna doktor."},
+      "accepted": ["Anna ist (eine) Ärztin."],
+      "wrong": [
+        {"answer": "Anna Ärztin.", "tag": "de.verb.sein-person"},
+        {"answer": "Anna [bin|sind|bist] Ärztin.", "tag": "de.verb.sein-person"}
+      ],
+      "why": {"en": "Jobs stand without ein or eine in German. For a woman the word usually ends in -in.", "de": "Berufe stehen im Deutschen ohne ein oder eine. Bei einer Frau endet das Wort meist auf -in."}
+    },
+    {
+      "id": "de.a1.01.25", "type": "translate",
+      "gloss": {"en": "I am 30 years old.", "es": "Tengo 30 años.", "tr": "30 yaşındayım."},
+      "accepted": ["Ich bin [30|dreißig] Jahre alt.", "Ich bin [30|dreißig] (Jahre)."],
+      "wrong": [
+        {"answer": "Ich habe [30|dreißig] Jahre (alt).", "tag": "de.be.have-age"},
+        {"answer": "Ich ist [30|dreißig] Jahre alt.", "tag": "de.verb.sein-person"},
+        {"answer": "Bin [30|dreißig] Jahre alt.", "tag": "de.pron.missing"}
+      ]
+    },
+    {
+      "id": "de.a1.01.26", "type": "translate",
+      "gloss": {"en": "We are from Mexico.", "es": "Somos de México.", "tr": "Biz Meksikalıyız."},
+      "accepted": ["Wir [kommen|sind] aus Mexiko.", "Wir sind Mexikaner."],
+      "wrong": [
+        {"answer": "Wir [kommt|komme] aus Mexiko.", "tag": "de.verb.person"},
+        {"answer": "Wir [sein|seid|ist] aus Mexiko.", "tag": "de.verb.sein-person"},
+        {"answer": "[Kommen|Sind] aus Mexiko.", "tag": "de.pron.missing"}
+      ]
+    },
+    {
+      "id": "de.a1.01.27", "type": "translate",
+      "gloss": {"en": "Felix is from Berlin. He is very nice.", "es": "Felix es de Berlín. Es muy simpático.", "tr": "Felix Berlinli. Çok sempatik biri."},
+      "accepted": ["Felix [kommt|ist] aus Berlin. Er ist sehr [nett|sympathisch|freundlich].", "Felix ist Berliner. Er ist sehr [nett|sympathisch|freundlich]."],
+      "wrong": [
+        {"answer": "Felix [kommt|ist] aus Berlin. Ist sehr [nett|sympathisch|freundlich].", "tag": "de.pron.missing"},
+        {"answer": "Felix [kommt|ist] aus Berlin. Er sehr [nett|sympathisch|freundlich].", "tag": "de.verb.sein-person"},
+        {"answer": "Felix [kommt|ist] aus Berlin. Sie ist sehr [nett|sympathisch|freundlich].", "tag": "de.pron.er-sie"}
+      ]
+    },
+    {
+      "id": "de.a1.01.28", "type": "translate",
+      "gloss": {"en": "How old are you?", "es": "¿Cuántos años tienes?", "tr": "Kaç yaşındasın?"},
+      "accepted": ["Wie alt [bist du|seid ihr|sind Sie]?"],
+      "wrong": [
+        {"answer": "Wie viele Jahre [hast du|habt ihr|haben Sie]?", "tag": "de.be.have-age"},
+        {"answer": "Wie alt [bin|ist|seid] du?", "tag": "de.verb.sein-person"}
+      ]
+    }
+  ],
+  "triggers": {"slots": [], "words": ["bin","bist","ist","sind","seid"]},
+  "checks": ["schema", "keys", "languagetool"]
+}

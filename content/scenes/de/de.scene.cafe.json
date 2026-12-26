@@ -1,0 +1,280 @@
+{
+  "schema": 1,
+  "id": "de.scene.cafe",
+  "lang": "de",
+  "level": "A1",
+  "after": "de.a1.05",
+  "title": {"en": "At the café", "de": "Im Café"},
+  "setting": {"en": "You are at a café. Order something to drink and to eat, then pay.", "de": "Du bist im Café. Bestelle etwas zu trinken und zu essen und bezahle dann."},
+  "partner": {"name": "Jonas", "who": {"en": "the waiter", "de": "der Kellner"}, "address": "Sie"},
+  "goals": [
+    {
+      "id": "drink",
+      "say": {"en": "Order a drink.", "de": "Bestelle ein Getränk."},
+      "phrases": ["ich nehme * kaffee", "ich möchte * kaffee", "einen kaffee", "ich nehme * tee", "ich möchte * tee", "einen tee", "ein wasser"],
+      "model": "Ich nehme einen Tee, bitte.",
+      "gloss": {"en": "I will have a tea, please.", "es": "Un té, por favor.", "tr": "Ben bir çay alayım, lütfen."}
+    },
+    {
+      "id": "food",
+      "say": {"en": "Order something to eat.", "de": "Bestelle etwas zu essen."},
+      "phrases": ["ich nehme * suppe", "ich möchte * suppe", "ich nehme * kuchen", "ich möchte * kuchen", "ein stück kuchen", "haben sie * suppe", "haben sie * kuchen"],
+      "model": "Ich nehme ein Stück Kuchen, bitte.",
+      "gloss": {"en": "I will have a piece of cake, please.", "es": "Un trozo de tarta, por favor.", "tr": "Ben bir dilim kek alayım, lütfen."}
+    },
+    {
+      "id": "bill",
+      "say": {"en": "Ask for the bill.", "de": "Bitte um die Rechnung."},
+      "phrases": ["die rechnung", "ich möchte zahlen", "ich möchte bezahlen", "zahlen bitte"],
+      "model": "Die Rechnung, bitte.",
+      "gloss": {"en": "The bill, please.", "es": "La cuenta, por favor.", "tr": "Hesap lütfen."}
+    },
+    {
+      "id": "pay",
+      "say": {"en": "Say how you pay.", "de": "Sag, wie du bezahlst."},
+      "phrases": ["mit karte", "bar"],
+      "model": "Ich bezahle bar.",
+      "gloss": {"en": "I am paying in cash.", "es": "Pago en efectivo.", "tr": "Nakit ödüyorum."}
+    }
+  ],
+  "turns": [
+    {
+      "id": "1",
+      "partner": "Guten Tag! Was möchten Sie trinken?",
+      "gloss": {"en": "Good afternoon! What would you like to drink?", "es": "¡Buenas tardes! ¿Qué desea beber?", "tr": "İyi günler! Ne içmek istersiniz?"},
+      "goal": "drink",
+      "task": {
+        "id": "de.scene.cafe.1", "type": "gap",
+        "sentence": "Ich nehme ___ Kaffee, bitte.",
+        "cue": "ein",
+        "gloss": {"en": "I will have a coffee, please.", "es": "Tomo un café, por favor.", "tr": "Ben bir kahve alayım, lütfen."},
+        "accepted": ["einen"],
+        "wrong": [
+          {"answer": "[ein|einem]", "tag": "de.case.acc-article"},
+          {"answer": "eine", "tag": "de.gender.article"}
+        ]
+      }
+    },
+    {
+      "id": "2",
+      "partner": "Gern. Möchten Sie auch etwas essen?",
+      "gloss": {"en": "Of course. Would you like something to eat too?", "es": "Muy bien. ¿Quiere también algo de comer?", "tr": "Tabii. Bir şey yemek de ister misiniz?"},
+      "goal": "food",
+      "task": {
+        "id": "de.scene.cafe.2", "type": "order",
+        "tokens": ["heute", "Sie", "Suppe", "haben"],
+        "gloss": {"en": "Do you have soup today?", "es": "¿Tienen sopa hoy?", "tr": "Bugün çorba var mı?"},
+        "accepted": ["Haben Sie heute Suppe?"],
+        "wrong": [
+          {"answer": "Sie heute haben Suppe?", "tag": "de.order.question"},
+          {"answer": "Sie heute Suppe haben?", "tag": "de.order.question"},
+          {"answer": "Heute Sie haben Suppe?", "tag": "de.order.question"}
+        ]
+      }
+    },
+    {
+      "id": "3",
+      "partner": "Ja, heute haben wir eine Suppe mit Tomaten. Sie kostet 5 Euro.",
+      "gloss": {"en": "Yes, today we have a soup with tomatoes. It is 5 euros.", "es": "Sí, hoy tenemos una sopa con tomate. Cuesta 5 euros.", "tr": "Evet, bugün domatesli bir çorbamız var. Fiyatı 5 avro."},
+      "goal": "food",
+      "task": {
+        "id": "de.scene.cafe.3", "type": "gap",
+        "sentence": "Gut, ich nehme ___ Suppe.",
+        "cue": "die",
+        "gloss": {"en": "Good, I will have the soup.", "es": "Bien, tomo la sopa.", "tr": "Tamam, çorbayı alayım."},
+        "accepted": ["die"],
+        "wrong": [
+          {"answer": "[den|der]", "tag": "de.case.acc-article"},
+          {"answer": "das", "tag": "de.gender.article"}
+        ]
+      }
+    },
+    {
+      "id": "4",
+      "partner": "Sehr gern. Möchten Sie auch ein Wasser?",
+      "gloss": {"en": "Certainly. Would you like a water too?", "es": "Con mucho gusto. ¿Quiere también un agua?", "tr": "Hemen. Bir su da ister misiniz?"},
+      "goal": "drink",
+      "task": {
+        "id": "de.scene.cafe.4", "type": "translate",
+        "gloss": {"en": "Yes, a water, please.", "es": "Sí, un agua, por favor.", "tr": "Evet, bir su lütfen."},
+        "accepted": ["Ja, ein [Wasser|Mineralwasser|Glas Wasser], bitte.", "Ja, ich [nehme|möchte] (auch) ein Wasser(, bitte).", "Ja, bitte (ein Wasser).", "Ja, gern (ein Wasser)."],
+        "wrong": [
+          {"answer": "Ja, einen Wasser, bitte.", "tag": "de.case.acc-article"},
+          {"answer": "Ja, eine Wasser, bitte.", "tag": "de.gender.article"}
+        ]
+      }
+    },
+    {
+      "id": "5",
+      "partner": "Und, wie ist die Suppe?",
+      "gloss": {"en": "And how is the soup?", "es": "¿Y qué tal la sopa?", "tr": "Çorba nasıl?"},
+      "task": {
+        "id": "de.scene.cafe.5", "type": "gap",
+        "sentence": "Ja, ___ ist sehr gut.",
+        "cue": "er, sie, es",
+        "gloss": {"en": "Yes, it is very good.", "es": "Sí, está muy buena.", "tr": "Evet, çok güzel."},
+        "accepted": ["sie"],
+        "wrong": [
+          {"answer": "[es|er]", "tag": "de.gender.thing-pronoun"}
+        ]
+      }
+    },
+    {
+      "id": "6",
+      "partner": "Das freut mich. Möchten Sie noch etwas?",
+      "gloss": {"en": "I am glad. Would you like anything else?", "es": "Me alegro. ¿Desea algo más?", "tr": "Sevindim. Başka bir şey ister misiniz?"},
+      "goal": "bill",
+      "task": {
+        "id": "de.scene.cafe.6", "type": "gap",
+        "sentence": "Nein, danke. ___ Rechnung, bitte.",
+        "cue": "der, die, das",
+        "gloss": {"en": "No, thank you. The bill, please.", "es": "No, gracias. La cuenta, por favor.", "tr": "Hayır, teşekkürler. Hesap lütfen."},
+        "accepted": ["Die"],
+        "wrong": [
+          {"answer": "[Der|Das]", "tag": "de.gender.article"},
+          {"answer": "Den", "tag": "de.case.acc-article"}
+        ]
+      }
+    },
+    {
+      "id": "7",
+      "partner": "Ein Kaffee, eine Suppe und ein Wasser, das macht 9 Euro 50. Bezahlen Sie bar oder mit Karte?",
+      "gloss": {"en": "A coffee, a soup and a water, that is 9 euros 50. Are you paying in cash or by card?", "es": "Un café, una sopa y un agua, son 9 euros con 50. ¿Paga en efectivo o con tarjeta?", "tr": "Bir kahve, bir çorba ve bir su, toplam 9 avro 50 sent. Nakit mi ödeyeceksiniz, kartla mı?"},
+      "goal": "pay",
+      "task": {
+        "id": "de.scene.cafe.7", "type": "choose",
+        "sentence": "___",
+        "gloss": {"en": "I am paying by card.", "es": "Pago con tarjeta.", "tr": "Kartla ödüyorum."},
+        "accepted": ["Ich bezahle mit Karte."],
+        "wrong": [
+          {"answer": "Ich mit Karte bezahle.", "tag": "de.order.verb-last"},
+          {"answer": "Ich bezahlen mit Karte.", "tag": "de.verb.ending"}
+        ]
+      }
+    }
+  ],
+  "talk": {
+    "role": "Jonas, Kellner in einem Café",
+    "facts": [
+      "Ein Kaffee kostet 2 Euro 50.",
+      "Ein Tee kostet 2 Euro 20.",
+      "Ein Wasser kostet 2 Euro.",
+      "Eine Suppe kostet 5 Euro.",
+      "Die Suppe ist mit Tomaten.",
+      "Ein Stück Kuchen kostet 3 Euro 50.",
+      "Man kann bar oder mit Karte bezahlen.",
+      "Das Café ist bis 18 Uhr geöffnet."
+    ],
+    "lines": [
+      "Sehr gern. Möchten Sie auch etwas essen?",
+      "Heute haben wir Suppe und Kuchen.",
+      "Möchten Sie noch etwas?",
+      "Gern. Bezahlen Sie bar oder mit Karte?"
+    ],
+    "total": "Ein Kaffee, eine Suppe und ein Wasser, das macht zusammen 9 Euro 50.",
+    "unknown": "Das weiß ich leider nicht.",
+    "matters": [
+      {
+        "id": "order",
+        "many": true,
+        "asks": [],
+        "answers": [
+          {
+            "id": "coffee",
+            "phrases": [
+              "ich nehme * kaffee",
+              "einen kaffee"
+            ],
+            "note": "Die andere Person nimmt einen Kaffee.",
+            "say": "Ein Kaffee, sehr gern.",
+            "price": "Ein Kaffee kostet 2 Euro 50."
+          },
+          {
+            "id": "tea",
+            "phrases": [
+              "ich nehme * tee",
+              "einen tee"
+            ],
+            "note": "Die andere Person nimmt einen Tee.",
+            "say": "Ein Tee, sehr gern.",
+            "price": "Ein Tee kostet 2 Euro 20."
+          },
+          {
+            "id": "water",
+            "phrases": [
+              "ein wasser bitte",
+              "ich nehme * wasser",
+              "ich möchte * wasser"
+            ],
+            "note": "Die andere Person nimmt ein Wasser.",
+            "say": "Ein Wasser, sehr gern.",
+            "price": "Ein Wasser kostet 2 Euro."
+          },
+          {
+            "id": "soup",
+            "phrases": [
+              "ich nehme * suppe"
+            ],
+            "note": "Die andere Person nimmt eine Suppe.",
+            "say": "Eine Suppe, sehr gern.",
+            "price": "Eine Suppe kostet 5 Euro."
+          },
+          {
+            "id": "cake",
+            "phrases": [
+              "ich nehme * kuchen",
+              "ein stück kuchen bitte"
+            ],
+            "note": "Die andere Person nimmt ein Stück Kuchen.",
+            "say": "Ein Stück Kuchen, sehr gern.",
+            "price": "Ein Stück Kuchen kostet 3 Euro 50."
+          }
+        ]
+      },
+      {
+        "id": "more",
+        "after": [
+          "order"
+        ],
+        "asks": [
+          "noch etwas",
+          "noch einen wunsch",
+          "sonst noch etwas"
+        ],
+        "answers": []
+      },
+      {
+        "id": "pay",
+        "after": [
+          "order"
+        ],
+        "asks": [
+          "bar oder mit karte"
+        ],
+        "answers": [
+          {
+            "id": "card",
+            "phrases": [
+              "mit karte"
+            ],
+            "note": "Die andere Person bezahlt mit Karte.",
+            "say": "Gern, mit Karte geht das."
+          },
+          {
+            "id": "cash",
+            "phrases": [
+              "ich bezahle bar",
+              "bar"
+            ],
+            "note": "Die andere Person bezahlt bar.",
+            "say": "Gern, bar geht auch."
+          }
+        ]
+      }
+    ],
+    "totalOf": ["coffee", "soup", "water"],
+    "opening": "Guten Tag! Was möchten Sie trinken?",
+    "close": "Vielen Dank und auf Wiedersehen!",
+    "maxTurns": 8
+  }
+}
