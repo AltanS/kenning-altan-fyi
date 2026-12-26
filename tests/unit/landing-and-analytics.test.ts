@@ -138,15 +138,15 @@ describe('the privacy policy and the tag agree', () => {
   });
 
   it('never lets the tracker see the query string, which carries the search', () => {
-    // The privacy page states Matomo is never told what was searched for, and a
-    // results page is `/?q=<word>`. Reporting `location.href` would file every
-    // lookup in the analytics database.
+    // The privacy page states Matomo is never told what was searched for, and that
+    // it gets the address without the part after the question mark. An old link
+    // is `/?q=<word>`, and a mailed link has its token there.
     assert.match(matomo, /setCustomUrl.*location\.pathname/);
     assert.doesNotMatch(matomo, /location\.href/);
   });
 
   it('says so on the privacy page, because the tag exists', () => {
     assert.match(privacy, /const ANALYTICS_ENABLED = true;/);
-    assert.match(privacy, /s11BodyMatomo/);
+    assert.match(privacy, /s5BodyMatomo/);
   });
 });

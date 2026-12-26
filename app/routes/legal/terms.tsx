@@ -17,20 +17,25 @@ import { LegalPageLinks } from './page-links';
  * about. If money ever enters this product, that is a new document, not an
  * amendment squeezed into section 1.
  *
- * SECTION 5 IS THE ONE WITH A REAL OBLIGATION IN IT. The dictionary is built
- * from CC0 and CC BY sources only (`app/lib/dictionary/licences.ts` is the
- * allowlist that enforces it), and the CC BY half carries an attribution
- * requirement that this document PASSES THROUGH to anyone reusing the content.
- * We cannot waive it, so the terms say so and point at `/attribution`, which
- * renders every source, its licence and its version from the database.
+ * SECTION 4 NAMES WHAT A MACHINE WROTE. The courses, the phrasebook and the word
+ * list come from AI models, and the checks recorded in `content/` are programs
+ * and other models. When a person has read a course, this sentence changes.
  *
- * SECTION 6 HAS ONE EXCEPTION, AND IT IS WHERE A READER'S OWN WORDS BECOME
+ * SECTION 5 IS THE ONE WITH A REAL OBLIGATION IN IT. Three licences meet there:
+ * our own texts and the sentences of the packs (`scripts/content/pack/build.ts`),
+ * the translator of Mozilla (`scripts/packs/pins.json`), and the shared dictionary
+ * on the server, which is built from CC0 and CC BY sources only
+ * (`app/lib/dictionary/licences.ts` is the allowlist that enforces it). CC BY
+ * carries an attribution requirement that this document PASSES THROUGH to anyone
+ * reusing the content. We cannot waive it, so the terms say so and point at
+ * `/attribution`, which renders the sources of the dictionary from the database.
+ *
+ * SECTION 6 HAS ONE EXCEPTION, AND IT IS WHERE A READER'S OWN WORDS BECAME
  * PUBLIC. Lists, notes and revision progress stay the reader's. A question typed
- * on `/explain` that starts a new answer does not: unless the reader hides it,
- * it is published with its answer on `/browse/explanations` under CC0, and
- * hiding it later takes it off those pages without undoing a copy somebody
- * already made. `s6Body2` is that sentence. `listed` in
- * `drizzle/schema/explanation-authorship.ts` is the switch it describes, and
+ * on the explain screen of the old app did not: unless it was hidden, it is
+ * published with its answer on `/browse/explanations` under CC0. No screen asks
+ * such a question any more, but the published ones are still there. `listed` in
+ * `drizzle/schema/explanation-authorship.ts` is the switch, and
  * `app/models/explanation-browse.server.ts` is the query that honours it.
  *
  * The party is the legal person in `operator.ts`, named on the imprint page and
@@ -64,6 +69,7 @@ export function TermsContent() {
         <H2 variant="sectionHeader">{t('terms.s2Heading')}</H2>
         <P className="mt-4">{t('terms.s2Body1')}</P>
         <P className="mt-4">{t('terms.s2Body2')}</P>
+        <P className="mt-4">{t('terms.s2Body3')}</P>
       </section>
 
       <section className="mb-8">
@@ -80,6 +86,7 @@ export function TermsContent() {
         <H2 variant="sectionHeader">{t('terms.s5Heading')}</H2>
         <P className="mt-4">{t('terms.s5Body1')}</P>
         <P className="mt-4">{t('terms.s5Body2')}</P>
+        <P className="mt-4">{t('terms.s5Body3')}</P>
         <P className="mt-4">
           <Link to="/attribution">{t('terms.attributionLink')}</Link>
         </P>
