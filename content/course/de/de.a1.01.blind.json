@@ -1,0 +1,174 @@
+{
+ "items": {
+  "de.a1.01.01": {
+   "hash": "d8fad4c9dcef6138",
+   "solvers": {
+    "claude/sonnet-5-6": []
+   }
+  },
+  "de.a1.01.02": {
+   "hash": "1f88396484852719",
+   "solvers": {
+    "claude/sonnet-5-6": [
+     "Sie ist Spanierin."
+    ]
+   }
+  },
+  "de.a1.01.03": {
+   "hash": "29baa18113c275d5",
+   "solvers": {
+    "claude/sonnet-5-6": []
+   }
+  },
+  "de.a1.01.04": {
+   "hash": "5c8e2a10bed0a829",
+   "solvers": {
+    "claude/sonnet-5-6": []
+   }
+  },
+  "de.a1.01.05": {
+   "hash": "311c04cbe0cb9613",
+   "solvers": {
+    "claude/sonnet-5-6": []
+   }
+  },
+  "de.a1.01.06": {
+   "hash": "cd6090cfa9913063",
+   "solvers": {
+    "claude/sonnet-5-6": []
+   }
+  },
+  "de.a1.01.07": {
+   "hash": "36316494c2ac28a3",
+   "solvers": {
+    "claude/sonnet-5-6": []
+   }
+  },
+  "de.a1.01.08": {
+   "hash": "b38314caf935cbd0",
+   "solvers": {
+    "claude/sonnet-5-6": []
+   }
+  },
+  "de.a1.01.09": {
+   "hash": "b26e8414bb15c08d",
+   "solvers": {
+    "claude/sonnet-5-6": []
+   }
+  },
+  "de.a1.01.10": {
+   "hash": "871f1c32a6135761",
+   "solvers": {
+    "claude/sonnet-5-6": []
+   }
+  },
+  "de.a1.01.11": {
+   "hash": "740e6e32be684464",
+   "solvers": {
+    "claude/sonnet-5-6": []
+   }
+  },
+  "de.a1.01.12": {
+   "hash": "a1a79dc4ae278fd9",
+   "solvers": {
+    "claude/sonnet-5-6": []
+   }
+  },
+  "de.a1.01.13": {
+   "hash": "e8c04840fe7a9649",
+   "solvers": {
+    "claude/sonnet-5-6": []
+   }
+  },
+  "de.a1.01.14": {
+   "hash": "282b5c01584e720f",
+   "solvers": {
+    "claude/sonnet-5-6": []
+   }
+  },
+  "de.a1.01.15": {
+   "hash": "0fe305cf78046f26",
+   "solvers": {
+    "claude/sonnet-5-6": []
+   }
+  },
+  "de.a1.01.16": {
+   "hash": "da726be3d70b3ece",
+   "solvers": {
+    "claude/sonnet-5-6": []
+   }
+  },
+  "de.a1.01.17": {
+   "hash": "a04c0d645b98bc84",
+   "solvers": {
+    "claude/sonnet-5-6": []
+   }
+  },
+  "de.a1.01.18": {
+   "hash": "7cc60a61d2be572c",
+   "solvers": {
+    "claude/sonnet-5-6": []
+   }
+  },
+  "de.a1.01.19": {
+   "hash": "b3d4fc1b906b6a18",
+   "solvers": {
+    "claude/sonnet-5-6": []
+   }
+  },
+  "de.a1.01.20": {
+   "hash": "b07daf3f6a43b30a",
+   "solvers": {
+    "claude/sonnet-5-6": []
+   }
+  },
+  "de.a1.01.21": {
+   "hash": "88d0b6ab16199829",
+   "solvers": {
+    "claude/sonnet-5-6": []
+   }
+  },
+  "de.a1.01.22": {
+   "hash": "162dc858e7313e64",
+   "solvers": {
+    "claude/sonnet-5-6": []
+   }
+  },
+  "de.a1.01.23": {
+   "hash": "08a471c6bf06839e",
+   "solvers": {
+    "claude/sonnet-5-6": []
+   }
+  },
+  "de.a1.01.24": {
+   "hash": "a53039660bfbc540",
+   "solvers": {
+    "claude/sonnet-5-6": []
+   }
+  },
+  "de.a1.01.25": {
+   "hash": "817aaf0480d0f1a8",
+   "solvers": {
+    "claude/sonnet-5-6": []
+   }
+  },
+  "de.a1.01.26": {
+   "hash": "a8cc8ad815be1e46",
+   "solvers": {
+    "claude/sonnet-5-6": []
+   }
+  },
+  "de.a1.01.27": {
+   "hash": "e0e6317b5846892c",
+   "solvers": {
+    "claude/sonnet-5-6": []
+   }
+  },
+  "de.a1.01.28": {
+   "hash": "7bbfd1893df415ca",
+   "solvers": {
+    "claude/sonnet-5-6": []
+   }
+  }
+ }
+}

@@ -267,7 +267,7 @@
     {
       "id": "de.a1.03.23", "type": "translate",
       "gloss": {"en": "Here is a key.", "es": "Aquí hay una llave.", "tr": "Burada bir anahtar var."},
-      "accepted": ["[Hier|Da] [ist|liegt] ein Schlüssel."],
+      "accepted": ["[Hier|Da] [ist|liegt] ein Schlüssel.", "[Hier|Da] gibt es einen Schlüssel.", "Es gibt hier einen Schlüssel."],
       "wrong": [
         {"answer": "Hier ist eine Schlüssel.", "tag": "de.gender.article"},
         {"answer": "Hier ist Schlüssel.", "tag": "de.article.missing"}
@@ -276,9 +276,10 @@
     {
       "id": "de.a1.03.24", "type": "translate",
       "gloss": {"en": "Where is the lamp? It is here.", "es": "¿Dónde está la lámpara? Está aquí.", "tr": "Lamba nerede? Burada."},
-      "accepted": ["Wo [ist|steht] die Lampe? [Sie|Die] [ist|steht] [hier|da]."],
+      "accepted": ["Wo [ist|steht] die Lampe? [Sie|Die] [ist|steht] [hier|da].", "Wo [ist|steht] die Lampe? [Hier|Da] [ist|steht] sie."],
       "wrong": [
         {"answer": "Wo ist die Lampe? [Es|Er] ist [hier|da].", "tag": "de.gender.thing-pronoun"},
+        {"answer": "Wo ist die Lampe? [Hier|Da] ist [es|er].", "tag": "de.gender.thing-pronoun"},
         {"answer": "Wo ist [der|das] Lampe? [Sie|Er|Es] ist [hier|da].", "tag": "de.gender.article"},
         {"answer": "Wo ist Lampe? Sie ist [hier|da].", "tag": "de.article.missing"}
       ]
