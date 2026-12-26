@@ -4,11 +4,12 @@ import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router';
 
 import { useLearner } from '#app/components/practice/learner/use-learner';
+import { ModelNoLimit } from '#app/components/settings/model-no-limit';
 import { ContentLoading } from '#app/components/practice/ui/content-loading';
 import { PageTitle } from '#app/components/practice/ui/page-title';
 import { MAKE_PATH, readNewIntent } from '#app/lib/own-course/addresses';
 import { maker } from '#app/lib/own-course/client';
-import { screenOf } from '#app/lib/own-course/maker-screen-of';
+import { screenOf, showsNoLimit } from '#app/lib/own-course/maker-screen-of';
 import { EMPTY_DRAFT, wishDraft } from '#app/lib/own-course/wish-draft';
 import type { RunView } from '#app/lib/own-course/worker/protocol';
 import { QuestionView, RefusedView } from './ask-view';
@@ -56,7 +57,7 @@ function PlanOfRun({ run, choice, isConnected }: { run: RunView; choice: ModelCh
 function Body() {
   const setup = useLearner();
   const choice = useChoice();
-  const { account, run, isRunKnown, accountProblem } = useMaker();
+  const { account, run, isRunKnown, accountProblem, isGoPending } = useMaker();
   const draft = useSyncExternalStore(wishDraft.subscribe, wishDraft.read, () => EMPTY_DRAFT);
   const navigate = useNavigate();
   const { hash } = useLocation();
@@ -75,21 +76,44 @@ function Body() {
   const screen = screenOf({ isReady: isRunKnown, run, wantsNew: intent !== null, isPasting: draft.isPasting && !account.connected });
   const dropIntent = (): void => void navigate(MAKE_PATH, { replace: true });
 
+  const warning = account.connected && account.warning !== null && showsNoLimit(screen) && (
+    <div className="mt-4">
+      <ModelNoLimit
+        limitUsd={Math.max(choice.limitUsd, run?.limitUsd ?? 0)}
+        back={MAKE_PATH}
+        stay={choice.stay}
+        canConnect={run?.status !== 'making' && !isGoPending}
+      />
+    </div>
+  );
+
   if (screen === 'wish') {
     return (
-      <WishForm
-        draft={draft}
-        setup={setup}
-        account={account}
-        accountProblem={accountProblem}
-        choice={choice}
-        onSent={dropIntent}
-      />
+      <>
+        {warning}
+        <WishForm
+          draft={draft}
+          setup={setup}
+          account={account}
+          accountProblem={accountProblem}
+          choice={choice}
+          onSent={dropIntent}
+        />
+      </>
     );
   }
   if (screen === 'paste') return <PasteCourse draft={draft} setup={setup} />;
   if (run === null || screen === 'loading') return <ContentLoading />;
-  switch (screen) {
+  return (
+    <>
+      {warning}
+      {viewOfRun()}
+    </>
+  );
+
+  function viewOfRun() {
+    if (run === null || account === null || choice === null) return null;
+    switch (screen) {
     case 'open-run':
       return <OpenRun run={run} onGoOn={dropIntent} onRemove={discard} />;
     case 'planning':
@@ -119,6 +143,7 @@ function Body() {
       );
     case 'saving':
       return <SavingView run={run} />;
+    }
   }
 }
 

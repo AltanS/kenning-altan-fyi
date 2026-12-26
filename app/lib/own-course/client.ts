@@ -5,6 +5,7 @@
 import { OPEN_DATABASE } from '#app/lib/store/app-device';
 import { makerStore } from '#app/lib/store/maker-store';
 import type { PriceGuess } from './estimate';
+import { isStillWaiting, startsWaiting } from './go-pending';
 import { makerBusy } from './maker-busy';
 import type { Models } from './model-choice';
 import type { MakerProblem } from './problem';
@@ -21,6 +22,8 @@ export interface MakerSnapshot {
   prices: ReadonlyMap<string, PriceGuess | null>;
   /** Why the last thing about the account did not work. */
   accountProblem: MakerProblem | null;
+  /** "Go on" was asked for and waits for the calls from before "Stop". */
+  isGoPending: boolean;
   /** The answer to the last "price". */
   price: Extract<MakerEvent, { type: 'price' }> | null;
 }
@@ -29,7 +32,7 @@ export function priceName({ advanced, fast }: Models): string {
   return `${advanced} ${fast}`;
 }
 
-const EMPTY: MakerSnapshot = { account: null, run: null, isRunKnown: false, prices: new Map(), accountProblem: null, price: null };
+const EMPTY: MakerSnapshot = { account: null, run: null, isRunKnown: false, isGoPending: false, prices: new Map(), accountProblem: null, price: null };
 
 let worker: Worker | null = null;
 let snapshot = EMPTY;
@@ -46,7 +49,7 @@ function start(): Worker {
   worker.addEventListener('message', ({ data }: MessageEvent<MakerEvent>) => {
     if (data.type === 'run') {
       makerBusy.set(data.run?.status === 'planning' || data.run?.status === 'making');
-      set({ ...snapshot, run: data.run, isRunKnown: true });
+      set({ ...snapshot, run: data.run, isRunKnown: true, isGoPending: isStillWaiting(snapshot.isGoPending, data.run) });
       return;
     }
     if (data.type === 'price') {
@@ -63,6 +66,7 @@ function start(): Worker {
 export const maker = {
   send(command: Exclude<MakerCommand, { type: 'open' }>): void {
     start().postMessage(command, []);
+    if (startsWaiting(command, snapshot.run)) set({ ...snapshot, isGoPending: true });
   },
   subscribe(listener: () => void): () => void {
     listeners.add(listener);

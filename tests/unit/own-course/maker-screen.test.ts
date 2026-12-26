@@ -8,7 +8,9 @@ import { startConnect } from '#app/lib/own-course/connect';
 import { guessPrice } from '#app/lib/own-course/estimate';
 import { allowMoreUsd, failedTier, haltOf } from '#app/lib/own-course/halt';
 import { keepMade } from '#app/lib/own-course/keep-made';
-import { screenOf } from '#app/lib/own-course/maker-screen-of';
+import { screenOf, showsNoLimit } from '#app/lib/own-course/maker-screen-of';
+import { accountLine } from '#app/lib/own-course/account-line';
+import { isStillWaiting, startsWaiting } from '#app/lib/own-course/go-pending';
 import { DEFAULT_LIMIT_USD, DEFAULT_MODELS, isModelId, LIMITS_USD, modelName, sameCompany } from '#app/lib/own-course/model-choice';
 import type { OwnCourse } from '#app/lib/own-course/format';
 import { partState } from '#app/lib/own-course/part-line-of';
@@ -235,5 +237,38 @@ describe('the address of a new course', () => {
     assert.deepEqual(readNewIntent(address.hash), { wish: 'the word istasyon', lang: 'tr' });
     assert.equal(readNewIntent(''), null);
     assert.equal(madeCoursePath('abc'), '/practice/own/abc');
+  });
+});
+
+describe('"Go on" right after "Stop"', () => {
+  const stopped = { status: 'stopped', problem: 'stopped' } as const;
+
+  it('waits only after a stop, and only for "go"', () => {
+    assert.ok(startsWaiting({ type: 'go' }, stopped));
+    assert.ok(!startsWaiting({ type: 'stop' }, stopped));
+    assert.ok(!startsWaiting({ type: 'go' }, { status: 'stopped', problem: 'no-money' }));
+    assert.ok(!startsWaiting({ type: 'go' }, { status: 'planned', problem: null }));
+  });
+
+  it('lasts while the run still says stopped', () => {
+    assert.ok(isStillWaiting(true, { status: 'stopped', problem: 'key-ended' }));
+    assert.ok(!isStillWaiting(true, { status: 'making', problem: null }));
+    assert.ok(!isStillWaiting(true, { status: 'done', problem: null }));
+    assert.ok(!isStillWaiting(true, null));
+    assert.ok(!isStillWaiting(false, stopped));
+  });
+});
+
+describe('a key without a limit', () => {
+  it('is said on the screens that spend money', () => {
+    for (const name of ['wish', 'question', 'plan', 'writing'] as const) assert.ok(showsNoLimit(name), name);
+    for (const name of ['loading', 'paste', 'planning', 'saving'] as const) assert.ok(!showsNoLimit(name), name);
+  });
+
+  it('never makes a sentence with a missing number', () => {
+    assert.equal(accountLine({ leftUsd: null, limitUsd: null, endsAt: '2027-01-01T00:00:00Z' }).key, 'modelConnectedPlain');
+    assert.equal(accountLine({ leftUsd: 4, limitUsd: null, endsAt: null }).key, 'modelConnectedPlain');
+    assert.equal(accountLine({ leftUsd: 4, limitUsd: 5, endsAt: null }).key, 'modelConnectedNoEnd');
+    assert.equal(accountLine({ leftUsd: 4, limitUsd: 5, endsAt: '2027-01-01T00:00:00Z' }).key, 'modelConnected');
   });
 });
