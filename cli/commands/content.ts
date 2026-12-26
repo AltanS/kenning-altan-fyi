@@ -29,6 +29,7 @@ import { printError } from '../lib/output';
 interface ExportFlags {
   out: string;
   all?: boolean;
+  lang?: string;
 }
 
 interface ImportFlags {
@@ -122,6 +123,7 @@ function registerBlindCommands(blind: Command): void {
     .description('Write tasks without keys for a solver, with the instruction it gets')
     .requiredOption('--out <folder>', 'a new folder outside the content tree')
     .option('--all', 'also the items that are already solved as they are now')
+    .option('--lang <lang>', 'only the course and scenes of one language')
     .action((path: string, flags: ExportFlags) => {
       exportBlind(path, flags);
     });
@@ -141,7 +143,9 @@ function exportBlind(path: string, flags: ExportFlags): void {
   const out = resolve(flags.out);
   const fromContent = relative(resolve(path), out);
   if (fromContent === '' || !fromContent.startsWith('..')) throw new Error(`${out} is inside ${path}, export outside the content tree`);
-  const files = exportTasks(loadCorpus(path), { out, all: flags.all === true });
+  const { lang } = flags;
+  if (lang !== undefined && !isLang(lang)) throw new Error(`--lang must be one of: ${LANGS.join(', ')}`);
+  const files = exportTasks(loadCorpus(path), { out, all: flags.all === true, only: lang });
   if (files.size === 0) {
     console.log('nothing to solve: every item is solved by two families as it is now');
     return;
