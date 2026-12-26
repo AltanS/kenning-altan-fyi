@@ -6,7 +6,7 @@ import type { Lang } from '#app/lib/lang';
 import { checkItem } from '#app/lib/tutor/check/check-item';
 import { expand } from '#app/lib/tutor/check/expand';
 import { normalise } from '#app/lib/tutor/check/normalise';
-import { GAP_MARK, type ExerciseItem, type Wrong } from '#app/lib/tutor/types';
+import { GAP_MARK, type ExerciseItem, type Other, type Wrong } from '#app/lib/tutor/types';
 import type { ItemDraft } from './draft';
 
 const MAX_WORDS = 14;
@@ -16,7 +16,16 @@ const NO_FORMS: ReadonlySet<string> = new Set();
 export function toExercise({ id, item, explainIn }: { id: string; item: ItemDraft; explainIn: 'en' | 'de' }): ExerciseItem {
   const wrong: Wrong[] = item.wrong.map((entry) => ({ answer: entry.answer, tag: entry.mistake }));
   const why = item.why === null ? undefined : { en: item.why, de: item.why };
-  const base = { id, gloss: { [explainIn]: item.meaning }, wrong, why };
+  const other: Other[] = item.other.map((entry) => ({ answer: entry.answer, says: { en: entry.says, de: entry.says } }));
+  const { before } = item;
+  const base = {
+    id,
+    gloss: { [explainIn]: item.meaning },
+    wrong,
+    other,
+    why,
+    before: before === null ? undefined : { who: before.who, text: before.text, meaning: { en: before.meaning, de: before.meaning } },
+  };
   switch (item.type) {
     case 'choose':
       return { ...base, type: 'choose', sentence: item.sentence, accepted: [item.answer], cue: item.hint ?? undefined };
@@ -43,7 +52,8 @@ function structureFaults(exercise: ExerciseItem, lang: Lang): string[] {
   }
   if (exercise.type === 'order') {
     const chips = sortedWords(exercise.tokens.join(' '), lang);
-    for (const answer of [...exercise.accepted, ...exercise.wrong.map((entry) => entry.answer)].flatMap((pattern) => expand(pattern, lang))) {
+    const patterns = [...exercise.accepted, ...[...exercise.wrong, ...(exercise.other ?? [])].map((entry) => entry.answer)];
+    for (const answer of patterns.flatMap((pattern) => expand(pattern, lang))) {
       if (sortedWords(answer, lang) !== chips) faults.push(`the chips do not make "${answer}"`);
     }
   }
@@ -64,6 +74,10 @@ export function faultsOf({ exercise, lang, mistakes }: { exercise: ExerciseItem;
       const result = checkItem(exercise, answer, context);
       if (result.kind !== 'verdict' || result.verdict.kind !== 'miss') faults.push(`the wrong answer "${answer}" counts as right, it is too close to a right one`);
     }
+  }
+  for (const answer of (exercise.other ?? []).flatMap((entry) => expand(entry.answer, lang))) {
+    const result = checkItem(exercise, answer, context);
+    if (result.kind !== 'nudge' || !(result.reason instanceof Object)) faults.push(`the "other" answer "${answer}" counts as right, it is too close to a right one`);
   }
   return faults;
 }

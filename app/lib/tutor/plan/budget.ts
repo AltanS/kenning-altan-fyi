@@ -12,6 +12,7 @@ export const FIRST_DAY_WORDS = 3;
 export const MAX_DUE_SKILLS = 2;
 export const SKILL_EXERCISES = 3;
 export const UNIT_EXERCISES = 4;
+export const WEAK_SPOT_EXERCISES = 2;
 export const HEAT_FLOOR = 1.5;
 /** An exercise rests this many days before it comes again. */
 export const REST_DAYS = 7;

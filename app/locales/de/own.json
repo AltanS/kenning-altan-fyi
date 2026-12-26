@@ -1,4 +1,12 @@
 {
+  "words": "Wörter in den Übungen",
+  "exercises": "Die Übungen",
+  "alsoRight": "Auch richtig: {{answers}}",
+  "countsWrong": "Gilt als Fehler: {{answers}}",
+  "noMistake": "Zählt nicht als Fehler: {{answer}}.",
+  "chips": "Wörter zum Ordnen: {{chips}}",
+  "afterMistake": "Rückmeldung nach einem Fehler",
+  "dialogueTitle": "Dialog: {{title}}",
   "make": "Kurs erstellen",
   "wishLabel": "Was willst du lernen?",
   "wishHint": "Alltagswörter reichen. Du musst nicht wissen, wie die Grammatik heißt.",
@@ -118,5 +126,6 @@
   "pasteCheck": "Antwort übernehmen",
   "pasteBad": "Das ist nicht die ganze Antwort. Kopiere alles von der ersten { bis zur letzten }.",
   "pastePoor": "Ein Teil hat zu wenige gute Übungen. Bitte den Chat, den Kurs neu zu schreiben, und füge ihn noch mal ein.",
-  "againAction": "Neu schreiben"
+  "againAction": "Neu schreiben",
+  "notHere": "Nicht in diesem Kurs: {{text}}"
 }

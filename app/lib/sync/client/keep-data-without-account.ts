@@ -5,12 +5,14 @@
  * By default the words stay. They are left over then: they belong to nobody, and no account takes them over
  * by itself (app/lib/store/left-over.ts). When the reader wants them gone too, only the database of this
  * account is emptied. Other accounts on this device keep theirs.
+ *
+ * A reader who only signs out can want them gone as well (deleteWordsHere). That account lives on.
  */
 import { clearSignedInHint, readDeviceAccount } from '#app/lib/auth/signed-in-hint';
 import { reportError } from '#app/lib/report-error';
-import { emptyDatabaseOf, findDatabaseOf, letGoOf } from '#app/lib/store/account-databases';
+import { countUnsent, emptyDatabaseOf, findDatabaseOf, inside, letGoOf, makeNobodysDatabase } from '#app/lib/store/account-databases';
 import { appDevice, OPEN_DATABASE } from '#app/lib/store/app-device';
-import { LEFT_OVER_DATABASE, noteOwner, readDatabases, writeDatabases } from '#app/lib/store/databases';
+import { isAccountDatabase, LEFT_OVER_DATABASE, noteOwner, readDatabases, writeDatabases } from '#app/lib/store/databases';
 import { eraseCopiedRows } from '#app/lib/store/migrate-legacy';
 import { STORE_NAME, type Device } from '#app/lib/store/ports';
 import { clearSyncSession } from '#app/lib/sync/sync-session';
@@ -31,6 +33,30 @@ export function keepDataWithoutAccount(account: GoneAccount): Promise<void> {
 /** Throws when the browser does not delete. The words are still there then. */
 export function deleteDataOfAccount(account: GoneAccount): Promise<void> {
   return endAccount({ ...account, end: emptyForGood });
+}
+
+export interface WordsHere extends GoneAccount {
+  /** How many changes that no server has the reader agreed to lose. */
+  mayLose: number;
+}
+
+/**
+ * Deletes the words of an account that goes on elsewhere, from this browser only. The page has to load again
+ * after it. Throws when the browser does not delete, and when more would be lost than the reader knows of. The
+ * words are still there then.
+ */
+export function deleteWordsHere({ mayLose, open = OPEN_DATABASE, ...account }: WordsHere): Promise<void> {
+  return endAccount({
+    ...account,
+    open,
+    end: async (name) => {
+      const unsent = await inside(name, countUnsent);
+      if (unsent > mayLose) throw new Error(`${unsent} changes are only here, and the reader knows of ${mayLose}.`);
+      await emptyForGood(name);
+      // The name of the database holds the id, and this account can come back. So the next reader gets another one.
+      if (name === open && isAccountDatabase(open)) writeDatabases({ ...readDatabases(), open: await makeNobodysDatabase() });
+    },
+  });
 }
 
 async function endAccount({ userId, device = appDevice.store.device, open = OPEN_DATABASE, end }: GoneAccount & { end: (name: string) => Promise<void> }): Promise<void> {

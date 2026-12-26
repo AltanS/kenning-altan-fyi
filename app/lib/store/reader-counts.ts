@@ -1,6 +1,7 @@
 /** Rows as a reader counts them. A word is one word, also when it stands on a page and in two lists. */
 import { z } from 'zod';
 
+import { OWN_COURSE_KIND } from '#app/lib/own-course/format';
 import type { ReviewEvent } from '#app/lib/tutor/types';
 import type { RowCollection } from './ports';
 
@@ -9,6 +10,8 @@ export interface ReaderCounts {
   lists: number;
   /** Notes, and texts that the reader kept as one. */
   notes: number;
+  /** Own courses. */
+  courses: number;
   answers: number;
 }
 
@@ -30,16 +33,32 @@ export function wordOf(row: AnyKind): string | null {
   return wordSchema.safeParse(row).data?.trim() ?? null;
 }
 
+const courseSchema = z.object({ kind: z.literal(OWN_COURSE_KIND) });
+
+export function isCourse(row: AnyKind): boolean {
+  return courseSchema.safeParse(row).success;
+}
+
+const practiceWordSchema = z.object({ entryId: z.string() });
+
+/** "Haus" on a page and "ev" in practice are one word to the reader, who typed only one. */
+function withoutTwins(rows: readonly RowOf[]): readonly RowOf[] {
+  const pageIds = new Set(rows.filter(({ collection }) => collection === 'history').map(({ row }) => row.id));
+  return rows.filter(({ collection, row }) => collection !== 'items' || !pageIds.has(practiceWordSchema.safeParse(row).data?.entryId ?? ''));
+}
+
 export function wordsOf(rows: readonly RowOf[]): Set<string> {
-  return new Set(rows.flatMap(({ row }) => wordOf(row) ?? []));
+  return new Set(withoutTwins(rows).flatMap(({ row }) => wordOf(row) ?? []));
 }
 
 export function countForReader({ rows, events }: { rows: readonly RowOf[]; events: readonly ReviewEvent[] }): ReaderCounts {
   const numberOf = (wanted: RowCollection): number => rows.filter(({ collection }) => collection === wanted).length;
+  const courses = rows.filter(({ row }) => isCourse(row)).length;
   return {
     words: wordsOf(rows).size,
     lists: numberOf('lists'),
-    notes: numberOf('notes') + numberOf('documents'),
+    notes: numberOf('notes') + numberOf('documents') - courses,
+    courses,
     answers: new Set(events.filter((event) => event.kind === 'answer').map((event) => event.id)).size,
   };
 }

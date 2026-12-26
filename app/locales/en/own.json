@@ -1,4 +1,12 @@
 {
+  "words": "Words in the exercises",
+  "exercises": "The exercises",
+  "alsoRight": "Also right: {{answers}}",
+  "countsWrong": "Counts as a mistake: {{answers}}",
+  "noMistake": "Not counted as a mistake: {{answer}}.",
+  "chips": "Words to place: {{chips}}",
+  "afterMistake": "What it says after a mistake",
+  "dialogueTitle": "Dialogue: {{title}}",
   "make": "Make a course",
   "wishLabel": "What do you want to learn?",
   "wishHint": "Everyday words are fine. You do not need the name of the grammar.",
@@ -118,5 +126,6 @@
   "pasteCheck": "Take this answer",
   "pasteBad": "This is not the whole answer. Copy it from the first { to the last }.",
   "pastePoor": "One part has too few good exercises. Ask the chat to write the course again, then paste it once more.",
-  "againAction": "Write again"
+  "againAction": "Write again",
+  "notHere": "Not in this course: {{text}}"
 }

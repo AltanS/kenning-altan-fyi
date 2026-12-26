@@ -14,6 +14,7 @@ import { LEFT_OVER_DATABASE } from './databases';
 import { ASIDE, type KenningDb, type QuarantinedRow, type Tally } from './db';
 import { withPlace } from './history-limit';
 import { parseKv, type KvKey } from './kv-values';
+import { MAKER_KEYS } from './maker-keys';
 import { addEvents, mergeRows } from './merge-rows';
 import { readOwner } from './owner';
 import type { RowCollection, StampRef } from './ports';
@@ -53,7 +54,8 @@ export async function letGo(db: KenningDb): Promise<void> {
       delete event.refused;
     });
     // The cursor and the pause belong to the account that is gone. The other sync values name their user.
-    await db.kv.bulkDelete(['ownerUserId', 'syncCursor', 'syncPause']);
+    // The key and the wish of its reader are for nobody else (maker-store.ts).
+    await db.kv.bulkDelete(['ownerUserId', 'syncCursor', 'syncPause', ...Object.values(MAKER_KEYS)]);
     await db.kv.put({ key: 'leftOver', value: { leftBy: [] } });
     await db.kv.put({ key: 'wasLeft', value: true });
   });
@@ -80,7 +82,11 @@ export async function readRemains(db: KenningDb): Promise<Remains> {
     db.reviews.count(),
     db.kv.get('leftOver'),
   ]);
-  const rows = [...toStoredList(history), ...toStoredList(favorites), ...toStoredList(listItems), ...toStoredList(items)];
+  const pages = toStoredList(history);
+  const pageIds = new Set(pages.map(({ id }) => id));
+  // "Haus" on a page and "ev" in practice are one word to the reader, who typed only one.
+  const alone = toStoredList(items).filter(({ entryId }) => entryId === null || !pageIds.has(entryId));
+  const rows = [...pages, ...toStoredList(favorites), ...toStoredList(listItems), ...alone];
   const words = new Set(rows.map((row) => wordOf(row))).size;
   const others = toStoredList(lists).length + toStoredList(notes).length + toStoredList(documents).length + answers;
   return { words, isEmpty: words + others === 0, leftBy: parseKv('leftOver', record?.value)?.leftBy ?? [] };

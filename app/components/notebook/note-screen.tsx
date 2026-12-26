@@ -5,14 +5,13 @@ import { useTranslation } from 'react-i18next';
 import { ExplanationBody } from '#app/components/explanation-body';
 import { Link } from '#app/components/link';
 import { RoomSections } from '#app/components/rooms/room-sections';
-import type { DocumentRow } from '#app/lib/store/ports';
 import { useLive, useStore } from '#app/lib/store/use-live';
 import { EmptyPage } from './empty-page';
-import { isFromBeforeTheUpdate, NOTE_KIND_KEYS, noteDay, parseNoteBody, titleLang } from './notes-model';
+import { isFromBeforeTheUpdate, isNoteDocument, NOTE_KIND_KEYS, noteDay, parseNoteBody, titleLang, type NoteDocumentRow } from './notes-model';
 import { SentenceNotesView } from './sentence-notes-view';
 
 /** A kept document, read only. */
-function NoteDocument({ doc }: { doc: DocumentRow }) {
+function NoteDocument({ doc }: { doc: NoteDocumentRow }) {
   const { t } = useTranslation('notebook');
   const body = parseNoteBody(doc);
   if (body.kind === 'explanation') return <ExplanationBody answer={body.answer} from={doc.from ?? 'en'} to={doc.to ?? 'en'} variant="page" />;
@@ -34,8 +33,11 @@ export function NoteScreen({ id }: { id: string }) {
   const { t, i18n } = useTranslation('notebook');
   const store = useStore();
   // `undefined` while it loads, `null` when there is no such note.
-  const doc = useLive<DocumentRow | null | undefined>(
-    useCallback(() => store.rows.documents.get(id), [store, id]),
+  const doc = useLive<NoteDocumentRow | null | undefined>(
+    useCallback(async () => {
+      const found = await store.rows.documents.get(id);
+      return found !== null && isNoteDocument(found) ? found : null;
+    }, [store, id]),
     undefined,
   );
 

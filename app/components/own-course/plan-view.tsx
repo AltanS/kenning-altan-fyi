@@ -49,6 +49,7 @@ export function PlanView({ run, isConnected, onWrite, onConnect, onChange, onDel
             </li>
           ))}
         </ol>
+        {plan.notHere.trim() !== '' && <p className="mt-3 max-w-[60ch] text-sm text-muted-foreground">{t('notHere', { text: plan.notHere })}</p>}
       </Section>
       <p className="mt-4 text-sm tabular-nums">
         {t('planFacts', { count: planned.length, items: planned.length * ITEMS_ASKED, spent: money(run.spentUsd) })}

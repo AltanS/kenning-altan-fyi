@@ -1,8 +1,10 @@
 import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { useEffectiveUserId, useReaderState, type ReaderState } from '#app/hooks/use-effective-user-id';
 import { countWords, useLeftOver } from '#app/hooks/use-left-over';
-import { useSignedInHint } from '#app/hooks/use-signed-in-hint';
+import { useDeviceAccount } from '#app/hooks/use-signed-in-hint';
+import { isCourse } from '#app/lib/store/reader-counts';
 import { useLive, useStore } from '#app/lib/store/use-live';
 import type { ClosedWords } from '#app/lib/sync/client/closed-words';
 import type { LeftOverWords } from '#app/lib/sync/client/left-over-words';
@@ -12,6 +14,7 @@ import { EraseButton } from './erase-button';
 import { LeftOverRow } from './left-over-words';
 import { RefusedRows } from './only-here';
 import { SettingsSection } from './row';
+import { SignedOutWords } from './signed-out-words';
 
 function leaveErasedPage(): void {
   globalThis.location.assign('/');
@@ -21,13 +24,30 @@ export interface DeviceCountsProps {
   lookups: number;
   saved: number;
   notes: number;
+  /** Own courses. Not counted when there is none, because most readers never make one. */
+  courses: number;
   answers: number;
 }
 
 /** Each number is a part of its own, because each one decides between "word" and "words". */
-export function DeviceCounts({ lookups, saved, notes, answers }: DeviceCountsProps) {
+export function DeviceCounts({ lookups, saved, notes, courses, answers }: DeviceCountsProps) {
   const { t } = useTranslation('settings');
-  return [t('countLookups', { count: lookups }), t('countSaved', { count: saved }), t('countNotes', { count: notes }), t('countAnswers', { count: answers })].join(', ');
+  const ofCourses = courses === 0 ? [] : [t('countCourses', { count: courses })];
+  return [
+    t('countLookups', { count: lookups }),
+    t('countSaved', { count: saved }),
+    t('countNotes', { count: notes }),
+    ...ofCourses,
+    t('countAnswers', { count: answers }),
+  ].join(', ');
+}
+
+const WHERE = { 'signed-in': 'privacySignedIn', 'signed-out': 'privacySignedOut', guest: 'privacy' } as const satisfies Record<ReaderState, string>;
+
+/** Where the words of the reader go. */
+export function WhereWordsGo({ reader }: { reader: ReaderState }) {
+  const { t } = useTranslation('settings');
+  return <p className="mt-1 text-sm text-muted-foreground">{t(WHERE[reader])}</p>;
 }
 
 export interface DataSectionProps {
@@ -40,25 +60,31 @@ export interface DataSectionProps {
 export function DataSection({ files, leftOver = null, closed = null, onErased = leaveErasedPage }: DataSectionProps) {
   const { t } = useTranslation('settings');
   const store = useStore();
-  const userId = useSignedInHint()?.userId ?? null;
+  const userId = useEffectiveUserId();
+  const reader = useReaderState();
+  const deviceUserId = useDeviceAccount()?.userId ?? null;
   const found = useLeftOver(leftOver);
-  const counts = useLive(
+  const here = useLive(
     useCallback(async () => {
-      const [history, favorites, listItems, documents, notes, events] = await Promise.all([
+      const [history, favorites, listItems, documents, notes, events, lists] = await Promise.all([
         store.rows.history.list(),
         store.rows.favorites.list(),
         store.rows.listItems.list(),
         store.rows.documents.list(),
         store.rows.notes.list(),
         store.reviews.since(0),
+        store.rows.lists.list(),
       ]);
       const saved = new Set([...favorites, ...listItems].map((row) => [row.from, row.to, row.lemma].join('\u0000')));
-      return {
+      const courses = documents.filter((row) => isCourse(row)).length;
+      const counts = {
         lookups: history.length,
         saved: saved.size,
-        notes: documents.length + notes.length,
+        notes: documents.length - courses + notes.length,
+        courses,
         answers: events.filter((event) => event.kind === 'answer').length,
       };
+      return { counts, isEmpty: [history, saved, documents, notes, events, lists].every((rows) => [...rows].length === 0) };
     }, [store]),
     null,
   );
@@ -69,11 +95,12 @@ export function DataSection({ files, leftOver = null, closed = null, onErased = 
 
   return (
     <SettingsSection id="data" title={t('data')}>
-      <p className="mt-2 min-h-5 text-sm tabular-nums">{counts !== null && <DeviceCounts {...counts} />}</p>
+      <p className="mt-2 min-h-5 text-sm tabular-nums">{here !== null && <DeviceCounts {...here.counts} />}</p>
       {refused !== null && <RefusedRows refused={refused} />}
-      <p className="mt-1 text-sm text-muted-foreground">{t('privacy')}</p>
+      <WhereWordsGo reader={reader} />
+      {here?.isEmpty === false && reader === 'signed-out' && deviceUserId !== null && <SignedOutWords userId={deviceUserId} onDeleted={onErased} />}
       {leftOver !== null && found.length > 0 && <LeftOverRow found={found} words={leftOver} userId={userId} />}
-      {closed !== null && <ClosedWordsRow words={closed} />}
+      {closed !== null && <ClosedWordsRow words={closed} isAnother={reader === 'signed-out'} />}
       <div className="mt-4 flex flex-wrap gap-2">
         <DataFileButtons files={files} />
         <EraseButton onErased={onErased} leftOver={countWords(found.filter(({ isOpen }) => !isOpen))} />

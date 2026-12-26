@@ -16,6 +16,13 @@ const sentenceNotesSchema: z.ZodType<SentenceNotesBody> = z.object({
   modelId: z.string(),
 });
 
+/** Own courses are documents too, and stand on a shelf of their own (app/lib/own-course/shelf.ts). */
+export type NoteDocumentRow = DocumentRow & { kind: Exclude<DocumentRow['kind'], 'own-course'> };
+
+export function isNoteDocument<T extends DocumentRow>(doc: T): doc is T & NoteDocumentRow {
+  return doc.kind !== 'own-course';
+}
+
 export type NoteBody =
   | { kind: 'explanation'; answer: Explanation }
   | { kind: 'room'; content: RoomContent }
@@ -24,7 +31,7 @@ export type NoteBody =
   | { kind: 'unanswered' }
   | { kind: 'unreadable' };
 
-export function parseNoteBody(doc: Pick<DocumentRow, 'kind' | 'body'>): NoteBody {
+export function parseNoteBody(doc: Pick<NoteDocumentRow, 'kind' | 'body'>): NoteBody {
   if (doc.body === null) return { kind: 'unanswered' };
   if (doc.kind === 'explanation') {
     const parsed = explanationSchema.safeParse(doc.body);
@@ -42,7 +49,7 @@ export const NOTE_KIND_KEYS = {
   explanation: 'kindExplanation',
   room: 'kindRoom',
   'sentence-notes': 'kindSentence',
-} as const satisfies Record<DocumentRow['kind'], string>;
+} as const satisfies Record<NoteDocumentRow['kind'], string>;
 
 /** Copied from the old server tables, so written by a cloud model back then. */
 export function isFromBeforeTheUpdate(id: string): boolean {

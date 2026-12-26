@@ -3,16 +3,15 @@ import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { Link } from '#app/components/link';
-import type { DocumentRow } from '#app/lib/store/ports';
 import { useLive, useStore } from '#app/lib/store/use-live';
 import { EmptyPage } from './empty-page';
 import { NotebookViews } from './notebook-views';
-import { NOTE_KIND_KEYS, noteDay, titleLang } from './notes-model';
+import { isNoteDocument, NOTE_KIND_KEYS, noteDay, titleLang, type NoteDocumentRow } from './notes-model';
 import { runUndoable } from './undo-toast';
 import { WrittenNoteEntry } from './written-note-entry';
 import { deleteNote, writtenNotes, type WrittenNote } from './written-notes';
 
-function DocumentEntry({ doc }: { doc: DocumentRow }) {
+function DocumentEntry({ doc }: { doc: NoteDocumentRow }) {
   const { t, i18n } = useTranslation('notebook');
   return (
     <Link
@@ -37,7 +36,7 @@ export function NotesScreen() {
   const store = useStore();
   const entries = useLive(
     useCallback(async () => {
-      const documents = (await store.rows.documents.list()).map((doc) => ({ id: `d:${doc.id}`, at: doc.at, doc, note: null }));
+      const documents = (await store.rows.documents.list()).filter((doc) => isNoteDocument(doc)).map((doc) => ({ id: `d:${doc.id}`, at: doc.at, doc, note: null }));
       const notes = (await writtenNotes(store)).map((note) => ({ id: `n:${note.id}`, at: note.at, doc: null, note }));
       return [...documents, ...notes].toSorted((a, b) => b.at - a.at);
     }, [store]),

@@ -7,7 +7,7 @@ import { EXPLAIN_LANGS, LANGS } from '#app/lib/lang';
 import { localizedLanguageName } from '#app/lib/rooms/language-names';
 import { useLive, useStore } from '#app/lib/store/use-live';
 import type { Size } from '#app/lib/tutor/types';
-import { glossChoices, languageProfile, personProfile } from './profile-model';
+import { glossChoices, readerProfile } from './profile-model';
 import { SelectRow, SettingsSection, SwitchRow } from './row';
 import { useProfileRows } from './use-profile-rows';
 
@@ -27,9 +27,7 @@ export function LanguagesSection() {
 
   if (rows === null) return <SettingsSection id="lang" title={t('languages')}>{null}</SettingsSection>;
 
-  const person = personProfile(rows.profiles, uiLanguage);
-  const lang = person.activeLang;
-  const profile = lang === null ? null : languageProfile({ ...rows, lang, uiLanguage });
+  const { person, lang, profile } = readerProfile({ ...rows, uiLanguage });
   const nameOf = (code: (typeof LANGS)[number]) => localizedLanguageName({ code, uiLanguage });
   const save = (row: Parameters<typeof store.rows.profile.put>[0]) => void runWrite(async () => void (await store.rows.profile.put(row)), t('writeFailed'));
   const savePerson = (change: Partial<typeof person>) => save({ id: 'me', kind: 'person', activeLang: person.activeLang, explainIn: person.explainIn, lookupsIn: person.lookupsIn, ...change });

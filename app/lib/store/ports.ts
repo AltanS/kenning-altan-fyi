@@ -15,6 +15,7 @@
 import type { JsonValue } from '#app/lib/json';
 import type { DeviceTier, TranslationEngineId } from '#app/lib/ai/contracts';
 import type { ExplainLang, Lang } from '#app/lib/lang';
+import type { CourseOrigin } from '#app/lib/own-course/course-row';
 import type { StartedPlan } from '#app/lib/tutor/today/started-plan';
 import type { Card, FoldCard, ReviewEvent, Size } from '#app/lib/tutor/types';
 
@@ -148,19 +149,24 @@ export interface EntryRow {
 export const HISTORY_KEEP = 2000;
 export const HISTORY_MAX_AGE_DAYS = 365;
 
-export type DocumentKind = 'explanation' | 'room' | 'sentence-notes';
+export type DocumentKind = 'explanation' | 'room' | 'sentence-notes' | 'own-course';
 
-/** Old explanations and the old room (copied by the server), and sentence notes that the reader kept. */
+/** Old explanations and the old room (copied by the server), sentence notes that the reader kept, and own courses. */
 export interface DocumentRow {
-  /** "legacy:explanation:<ask id>", "legacy:room:<room id>", or a new random id. */
+  /** "legacy:explanation:<ask id>", "legacy:room:<room id>", "own-course:<course id>", or a new random id. */
   id: string;
   kind: DocumentKind;
   at: number;
   title: string;
   from: Lang | null;
   to: Lang | null;
-  /** explanation: the old answer JSON. room: RoomContent. sentence-notes: SentenceNotesBody. null: a question without an answer. */
+  /**
+   * explanation: the old answer JSON. room: RoomContent. sentence-notes: SentenceNotesBody. own-course: OwnCourse.
+   * null: a question without an answer.
+   */
   body: JsonValue | null;
+  /** On an own course, and only there. The screens use app/lib/own-course/shelf.ts and never write such a row themselves. */
+  origin?: CourseOrigin;
   entryId?: string;
   /** The model id, on text that a model wrote. */
   model?: string;
@@ -268,6 +274,7 @@ export interface WriteOptions<T> {
 /**
  * Every write reads, stamps and writes in ONE transaction and marks the row dirty.
  * Deleted rows are not returned. A tombstone keeps no content: deleted text leaves the device.
+ * `put` throws a StoreError for an own course that is no course, is too large, or is older than the one here.
  */
 export interface Collection<T extends { id: string }> {
   get(id: string): Promise<Stored<T> | null>;

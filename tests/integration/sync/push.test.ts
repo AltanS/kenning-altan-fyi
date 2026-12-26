@@ -6,15 +6,17 @@ import { listRow, newReader, read, send } from './harness';
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { and, eq, sql, sum } from 'drizzle-orm';
+import { and, eq, sql } from 'drizzle-orm';
 
 import type { JsonValue } from '../../../app/lib/json';
+import { OWN_COURSE_BYTES } from '../../../app/lib/own-course/format';
 import { HISTORY_KEEP } from '../../../app/lib/store/ports';
 import { ROW_BYTES, SYNC_LIMITS, type SyncCollection, type WirePayload, type WireRow } from '../../../app/lib/sync/wire';
 import { pushRows } from '../../../app/models/sync-rows.server';
 import * as pullRoute from '../../../app/routes/api.v2.sync.pull';
 import * as pushRoute from '../../../app/routes/api.v2.sync.push';
 import { getRawDb } from '../../../drizzle/db';
+import { aCourse, aCourseRow, courseOfBytes } from '../../unit/own-course/courses';
 import { searchHistory, syncRows, syncUsers, type SelectSyncUser } from '../../../drizzle/schema';
 import type { TestUserSession } from '../../fixtures/user-session';
 import { pullAnswer, pushAnswer, refusal } from './schemas';
@@ -50,7 +52,7 @@ async function assertCountersMatch(reader: TestUserSession): Promise<void> {
     .select({
       rows: sql`count(*) FILTER (WHERE NOT ${syncRows.deleted})`.mapWith(Number),
       tombstones: sql`count(*) FILTER (WHERE ${syncRows.deleted})`.mapWith(Number),
-      bytes: sum(syncRows.payloadBytes).mapWith(Number),
+      bytes: sql`sum(coalesce(octet_length(${syncRows.payload}::text), 0) + coalesce(octet_length(${syncRows.seen}::text), 0))`.mapWith(Number),
     })
     .from(syncRows)
     .where(eq(syncRows.userId, reader.userId));
@@ -190,6 +192,23 @@ describe('POST /api/v2/sync/push', () => {
     assert.deepEqual(body.rejected, [{ c: 'reviews', id: 'one', reason: 'insert-only' }]);
     const [row] = await stored(reader, 'reviews');
     assert.equal(row?.payload?.rating, 'good');
+  });
+
+  it('stores an own course as it came, and refuses one that is too large or no course', async () => {
+    const reader = await newReader();
+    const wireOf = ({ id, ...p }: ReturnType<typeof aCourseRow>, l = 1) => ({ c: 'documents', id, l, d: 'device-a', u: at, del: false, p });
+    const course = aCourseRow(aCourse(), { from: 'community', version: 1 });
+    assert.deepEqual((await accepted(reader, [wireOf(course)])).rejected, []);
+
+    const { id } = course;
+    const large = await accepted(reader, [wireOf(aCourseRow(courseOfBytes(OWN_COURSE_BYTES + 1)), 2)]);
+    assert.deepEqual(large.rejected, [{ c: 'documents', id, reason: 'too-large' }]);
+    const broken = await accepted(reader, [wireOf({ ...course, body: { kind: 'own-course' } }, 3)]);
+    assert.deepEqual(broken.rejected, [{ c: 'documents', id, reason: 'invalid' }]);
+
+    const { rows } = await pulled(reader);
+    assert.deepEqual(rows.map(({ p }) => p), [wireOf(course).p]);
+    await assertCountersMatch(reader);
   });
 
   it('refuses a bad row by name and stores the rest', async () => {
@@ -342,6 +361,28 @@ describe('POST /api/v2/sync/push', () => {
     await accepted(reader, [listRow('three')]);
     assert.equal((await push(reader, [listRow('four')])).status, 413);
     assert.deepEqual((await stored(reader)).map(({ rowId }) => rowId), ['two', 'one', 'three']);
+  });
+
+  it('counts what the writer had seen, so nobody can store it without end', async () => {
+    const reader = await newReader();
+    await accepted(reader, [{ ...listRow('one'), s: {} }]);
+    await assertCountersMatch(reader);
+    await fill(reader, { payloadBytes: SYNC_LIMITS.accountBytes });
+    const sameTextMoreSeen = { ...listRow('one', { l: 2 }), s: { 'device-a': [1] } };
+    assert.deepEqual(await read(await push(reader, [sameTextMoreSeen]), refusal), { status: 413, body: { error: 'account-full' } });
+  });
+
+  it('takes the deletion of a short text from a full account, though the names of its versions are longer', async () => {
+    const reader = await newReader();
+    const gone = (id: string, l: number) => ({ ...deletedList(id, l), s: { 'device-with-a-long-name-0123456789': upTo(20) } });
+    await accepted(reader, [{ ...listRow('one'), s: {} }, { ...listRow('two'), s: {} }]);
+    await fill(reader, { payloadBytes: SYNC_LIMITS.accountBytes });
+    await accepted(reader, [gone('one', 2)]);
+    assert.equal((await push(reader, [gone('two', 2), listRow('three')])).status, 413, 'nothing else gets in with it');
+    // That has an end too.
+    await fill(reader, { payloadBytes: 2 * SYNC_LIMITS.accountBytes });
+    assert.equal((await push(reader, [gone('two', 2)])).status, 413);
+    assert.deepEqual((await stored(reader)).map(({ rowId, deleted }) => [rowId, deleted]), [['two', false], ['one', true]]);
   });
 
   it('takes a batch back as a whole when it makes a full account larger', async () => {

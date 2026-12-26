@@ -412,7 +412,12 @@ export default function SuperLlm({ loaderData, actionData }: Route.ComponentProp
       <div>
         <h1 className="text-2xl font-semibold tracking-tight">Language model</h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          Configure the model and provider used to write dictionary explanations.
+          Configure the model and provider used to write dictionary explanations. Courses that wait for a decision are
+          under{' '}
+          <Link to="/super/courses" className="underline underline-offset-4">
+            shared courses
+          </Link>
+          .
         </p>
       </div>
 

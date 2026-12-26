@@ -1,0 +1,154 @@
+/**
+ * A course with its answers, for somebody who reads it and does not solve it. One reader for three places: the page of
+ * a part, "Read all of it" before sharing, and the page where the owner decides.
+ *
+ * `ReadExercises` is the list of one part, `ReadPart` is all of one part, and `ReadCourse` is the whole course. Each of
+ * them takes the two slots of an exercise, one at its right and one below it.
+ *
+ * EVERY TEXT OF THE COURSE STANDS HERE, right and wrong answers too, because a text that is hidden is a text that
+ * nobody read. Only the name of the mistake behind a wrong answer is left out: what the app says about it stands once,
+ * in the list of the part. The marks of the format are drawn as the lesson draws them, by the same components. React
+ * writes the rest as text, so a tag in it is a tag to read.
+ */
+import type { ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
+
+import type { OwnCourse, OwnItem, OwnPart } from '#app/lib/own-course/format';
+import { ExplainText } from '../practice/text/explain-text';
+import { languageName } from '../practice/text/language-name';
+import { AnswerLine } from '../practice/text/target-text';
+import { inPlace } from './in-place';
+import { Before, Block, Dialogue, Mistakes, Rule, Words, type Languages } from './reader-blocks';
+import { itemTexts } from './reader-texts';
+
+/** The place of an exercise on its page, so that a link can lead to it. */
+export function exerciseAnchor(exerciseId: string): string {
+  return `exercise-${exerciseId}`;
+}
+
+/** What a page adds to an exercise. `null` adds nothing. */
+export interface ReaderSlots {
+  /** At its right, such as "Take out". */
+  aside?: (item: OwnItem) => ReactNode;
+  /** Under it, over the whole width, such as the reports about it. */
+  below?: (item: OwnItem) => ReactNode;
+}
+
+const KIND_KEYS = {
+  choose: 'session:choose',
+  gap: 'session:gapWord',
+  order: 'session:order',
+  translate: 'session:translate',
+} as const satisfies Record<OwnItem['type'], string>;
+
+function ReadExercise({ item, lang, explainIn, aside, below }: Languages & ReaderSlots & { item: OwnItem }) {
+  const { t, i18n } = useTranslation(['own', 'session']);
+  const { solved, alsoRight, mistakes } = itemTexts(item, lang);
+  const isWithGap = item.type === 'gap' || item.type === 'choose';
+  return (
+    <li id={exerciseAnchor(item.id)} className="grid scroll-mt-4 grid-cols-[minmax(0,1fr)_auto] items-start border-b py-3.5 wrap-anywhere">
+      <div>
+        <p className="text-xs text-muted-foreground">
+          <span className="mr-2 tabular-nums">{item.id}</span>
+          {t(KIND_KEYS[item.type], { language: languageName(lang, i18n.language) })}
+          {isWithGap && item.hint !== null && `: ${item.hint}`}
+        </p>
+        {item.before !== null && <Before said={item.before} lang={lang} explainIn={explainIn} />}
+        {item.situation !== null && (
+          <p lang={explainIn} className="mt-1 text-sm">
+            {item.situation}
+          </p>
+        )}
+        <p className="mt-1 text-lg">
+          <AnswerLine parts={solved} lang={lang} />
+        </p>
+        <p lang={explainIn} className="text-sm text-muted-foreground">
+          {item.meaning}
+        </p>
+        {item.why !== null && (
+          <p lang={explainIn} className="mt-1.5 text-sm">
+            <ExplainText text={item.why} lang={lang} />
+          </p>
+        )}
+        {alsoRight.length > 0 && <p className="mt-1.5 text-sm">{t('own:alsoRight', { answers: alsoRight.join(' / ') })}</p>}
+        {item.type === 'order' && <p className="mt-1.5 text-sm">{t('own:chips', { chips: item.chips.join(' / ') })}</p>}
+        {mistakes.length > 0 && <p className="mt-1.5 text-sm">{t('own:countsWrong', { answers: mistakes.join(isWithGap ? ', ' : ' / ') })}</p>}
+        {inPlace(item.other).map(({ at, entry: { answer, says } }) => (
+          <p key={at} className="mt-1.5 text-sm">
+            {t('own:noMistake', { answer })} <span lang={explainIn}><ExplainText text={says} lang={lang} /></span>
+          </p>
+        ))}
+      </div>
+      <div className="ml-4 empty:hidden">{aside?.(item)}</div>
+      <div className="col-span-2 empty:hidden">{below?.(item)}</div>
+    </li>
+  );
+}
+
+/** The exercises alone, for a page that shows the rule in its own way. */
+export function ReadExercises({ items, ...rest }: Languages & ReaderSlots & { items: readonly OwnItem[] }) {
+  return (
+    <ol className="border-t">
+      {items.map((item) => (
+        <ReadExercise key={item.id} item={item} {...rest} />
+      ))}
+    </ol>
+  );
+}
+
+export interface ReadPartProps extends Languages, ReaderSlots {
+  part: OwnPart;
+  /** The place of the part in its course, from 1. */
+  number: number;
+  /** `false` shows the title and the exercises only. */
+  isWithRule?: boolean;
+}
+
+export function ReadPart({ part, number, isWithRule = true, lang, explainIn, ...slots }: ReadPartProps) {
+  const { t } = useTranslation('own');
+  const { title, goal, rule, mistakes, words, items } = part;
+  return (
+    <section className="mt-10 wrap-anywhere">
+      <h3 className="text-lg font-semibold">
+        {number}. {title}
+      </h3>
+      {isWithRule && (
+        <>
+          <p lang={explainIn} className="mt-1 max-w-[60ch] text-sm text-muted-foreground">
+            <ExplainText text={goal} lang={lang} />
+          </p>
+          <Rule rule={rule} lang={lang} explainIn={explainIn} />
+          <Mistakes mistakes={mistakes} lang={lang} explainIn={explainIn} />
+          <Words words={words} lang={lang} explainIn={explainIn} />
+        </>
+      )}
+      {items.length > 0 && (
+        <Block title={t('exercises')}>
+          <ReadExercises items={items} lang={lang} explainIn={explainIn} {...slots} />
+        </Block>
+      )}
+    </section>
+  );
+}
+
+export interface ReadCourseProps extends ReaderSlots {
+  course: OwnCourse;
+  /** The ids to show, for somebody who has read the rest before. Without it the whole course stands there. */
+  only?: { parts: readonly string[]; exercises: readonly string[]; isDialogueNew: boolean } | null;
+}
+
+/** The parts of a course. Its title, its goal and who made it belong to the page around it. */
+export function ReadCourse({ course: { parts, dialogue, lang, explainIn }, only = null, ...slots }: ReadCourseProps) {
+  const shown = inPlace(parts).map(({ at, entry: part }) => {
+    const isWithRule = only === null || only.parts.includes(part.id);
+    const items = only === null ? part.items : part.items.filter(({ id }) => only.exercises.includes(id));
+    if (!isWithRule && items.length === 0) return null;
+    return <ReadPart key={part.id} part={{ ...part, items }} number={at + 1} isWithRule={isWithRule} lang={lang} explainIn={explainIn} {...slots} />;
+  });
+  return (
+    <>
+      {shown}
+      {dialogue !== null && (only === null || only.isDialogueNew) && <Dialogue dialogue={dialogue} lang={lang} explainIn={explainIn} />}
+    </>
+  );
+}

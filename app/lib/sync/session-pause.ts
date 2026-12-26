@@ -1,8 +1,8 @@
 /**
  * The ways in which sync stops for this device, and none of them deletes anything.
  *
- *   'expired'        the session is over (401, or a redirect to the sign-in page). The same account signs in
- *                    again and sync goes on.
+ *   'expired'        the session is over (401, a redirect to the sign-in page, or /api/me that names nobody).
+ *                    The same account signs in again and sync goes on.
  *   'other-account'  the cookie names somebody else than the rows here belong to (412).
  *   'signed-out'     the reader signed out. The data stays, for the same account.
  *
@@ -28,6 +28,17 @@ export async function pauseSync(reason: PauseReason, kv: Kv = appDevice.store.kv
     // somebody signed in.
     reportError(cause, { operation: 'sync', step: 'pause' });
   }
+}
+
+/**
+ * The server names nobody, and this device still thinks that somebody is signed in: the password was changed
+ * elsewhere, or the session ran out. No sync would find out, because none starts without a name. After a
+ * sign-out there is no hint, so that one stays what it is.
+ */
+export async function pauseEndedSession(kv?: Kv): Promise<void> {
+  const hint = readSignedInHint();
+  if (hint === null || hint.pause !== undefined) return;
+  await pauseSync('expired', kv);
 }
 
 function writeHint(reason: PauseReason): void {

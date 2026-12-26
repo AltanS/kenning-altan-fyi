@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { stripOf, type StripInput } from '#app/lib/page/strip';
-import type { DayState, Today } from '#app/lib/tutor/types';
-import { DAY, MONDAY } from './fixtures';
+import { readStripFacts, stripOf, type StripInput } from '#app/lib/page/strip';
+import { isSameValue } from '#app/lib/store/same-value';
+import { learningDay, type DayState, type Today } from '#app/lib/tutor/types';
+import { answer } from '../tutor/events';
+import { DAY, MONDAY, pageStore } from './fixtures';
 
 const STEP = { kind: 'review-word', itemKey: 'k' } as const;
 const NONE = { steps: 0, reasons: [], unitId: null };
@@ -54,5 +56,15 @@ describe('the practice strip', () => {
     const first = { ...ready, today: today('first', 3) };
     assert.equal(stripOf({ ...first, items: [{ addedAt: MONDAY }] }), null);
     assert.ok(stripOf(first));
+  });
+});
+
+describe('what the strip is made of', () => {
+  it('changes with the first answer about a new word, also when that answer is from another device', async () => {
+    const store = pageStore({ now: MONDAY });
+    const day = learningDay(MONDAY);
+    const before = await readStripFacts(store, day);
+    await store.reviews.append(answer({ id: 'a', itemKey: 'w:tr:su:en:r', day, deviceId: 'laptop' }));
+    assert.equal(isSameValue(before, await readStripFacts(store, day)), false);
   });
 });

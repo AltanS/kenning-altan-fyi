@@ -13,7 +13,7 @@ import {
   AlertDialogTrigger,
 } from '#app/components/ui/alert-dialog';
 import { Button } from '#app/components/ui/button';
-import { useSignedInHint } from '#app/hooks/use-signed-in-hint';
+import { useEffectiveUserId } from '#app/hooks/use-effective-user-id';
 import { reportError } from '#app/lib/report-error';
 import type { Device } from '#app/lib/store/ports';
 import { StoreError } from '#app/lib/store/store-error';
@@ -58,7 +58,7 @@ export function EraseButton({ onErased, leftOver = 0 }: EraseButtonProps) {
   const { t } = useTranslation('settings');
   const store = useStore();
   /** Erase then signs out too, and the reader has to know it before. */
-  const isSignedIn = useSignedInHint() !== null;
+  const isSignedIn = useEffectiveUserId() !== null;
   const [open, setOpen] = useState(false);
   const [losses, setLosses] = useState<Losses | null>(null);
   const [isErasing, setIsErasing] = useState(false);

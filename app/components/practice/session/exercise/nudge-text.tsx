@@ -7,6 +7,7 @@ const ARTICLES = { en: '', tr: '', de: 'der, die, das', es: 'el, la' } as const 
 
 /** A second look, not a verdict. The next answer counts, and the text says so where that matters. */
 export function NudgeText({ reason, lang }: { reason: NudgeReason; lang: Lang }) {
-  const { t } = useTranslation('session');
-  return <p className="mt-2 text-sm font-medium">{t(`nudge.${reason}`, { articles: ARTICLES[lang] })}</p>;
+  const { t, i18n } = useTranslation('session');
+  const text = reason instanceof Object ? reason.says[i18n.language === 'de' ? 'de' : 'en'] : t(`nudge.${reason}`, { articles: ARTICLES[lang] });
+  return <p className="mt-2 text-sm font-medium">{text}</p>;
 }

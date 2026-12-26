@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router';
 
 import { Link } from '#app/components/link';
 import { Button } from '#app/components/ui/button';
+import { useSignedInHint } from '#app/hooks/use-signed-in-hint';
 import { reportError } from '#app/lib/report-error';
 import { useStore } from '#app/lib/store/use-live';
 import type { LanguageContent } from '../content/language-content';
@@ -28,6 +29,7 @@ import { PickLanguage } from './pick-language';
 import { PlanCard, PlanHead, TEXT_LINK } from './plan-card';
 import { planLineTexts } from './plan-lines';
 import type { PlanPage } from './read-plan';
+import { storedNote } from './stored-note';
 import { usePlanPage } from './use-plan-page';
 
 interface PageProps {
@@ -134,6 +136,7 @@ function Day(props: PageProps & { onReload: () => void }) {
   const { t, i18n } = useTranslation('practice');
   const store = useStore();
   const navigate = useNavigate();
+  const hint = useSignedInHint();
   const { today, units } = page;
   const { card, full } = today;
   const { title, note, action } = useHead(props);
@@ -197,7 +200,7 @@ function Day(props: PageProps & { onReload: () => void }) {
       )}
       {hasCourseSection && <CourseSection {...props} onReload={onReload} />}
       <TalkSection page={page} setup={setup} />
-      <p className="mt-8 text-xs text-muted-foreground">{t('storedHere')}</p>
+      <p className="mt-8 text-xs text-muted-foreground">{t(storedNote(hint))}</p>
     </>
   );
 }

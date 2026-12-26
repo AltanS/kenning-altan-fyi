@@ -43,14 +43,14 @@ function sentences(element: ReactElement, lng: 'en' | 'de' = 'en'): string[] {
 }
 
 describe('after an import', () => {
-  const none = { words: 0, lists: 0, notes: 0, answers: 0 };
+  const none = { words: 0, lists: 0, notes: 0, courses: 0, answers: 0 };
   const nothing = { added: none, here: none, newerHere: 0, noPlace: 0, unreadable: 0 };
   const said = (result: Partial<typeof nothing>, lng?: 'en' | 'de') => sentences(createElement(ImportOutcome, { result: { ...nothing, ...result } }), lng);
 
   it('says what came in and what was here already, each number with the right word, and nothing about zeros', () => {
-    const result = { added: { words: 12, lists: 1, notes: 1, answers: 40 }, here: { ...none, words: 1, lists: 2 } };
-    assert.deepEqual(said(result), ['Added: 12 words, 1 list, 1 note, 40 practice answers.', 'Already here: 1 word, 2 lists.']);
-    assert.deepEqual(said(result, 'de'), ['Dazugekommen: 12 Wörter, 1 Liste, 1 Notiz, 40 Antworten beim Üben.', 'Schon hier: 1 Wort, 2 Listen.']);
+    const result = { added: { words: 12, lists: 1, notes: 1, courses: 2, answers: 40 }, here: { ...none, words: 1, lists: 2 } };
+    assert.deepEqual(said(result), ['Added: 12 words, 1 list, 1 note, 2 courses, 40 practice answers.', 'Already here: 1 word, 2 lists.']);
+    assert.deepEqual(said(result, 'de'), ['Dazugekommen: 12 Wörter, 1 Liste, 1 Notiz, 2 Kurse, 40 Antworten beim Üben.', 'Schon hier: 1 Wort, 2 Listen.']);
   });
 
   it('says what did not come in, and why', () => {
@@ -85,9 +85,12 @@ describe('after an import', () => {
 
 describe('what is on this device', () => {
   it('is counted with the right word for one and for many', () => {
-    const counts = createElement(DeviceCounts, { lookups: 2, saved: 1, notes: 1, answers: 0 });
+    const none = { lookups: 2, saved: 1, notes: 1, courses: 0, answers: 0 };
+    const counts = createElement(DeviceCounts, none);
     assert.equal(markup(counts), '2 lookups, 1 saved word, 1 note, 0 practice answers');
     assert.equal(markup(counts, 'de'), '2 nachgeschlagene Einträge, 1 gespeichertes Wort, 1 Notiz, 0 Antworten beim Üben');
+    // A course is named only when there is one. Most readers never make one.
+    assert.equal(markup(createElement(DeviceCounts, { ...none, courses: 1 }), 'de'), '2 nachgeschlagene Einträge, 1 gespeichertes Wort, 1 Notiz, 1 Kurs, 0 Antworten beim Üben');
   });
 });
 
@@ -185,7 +188,7 @@ describe('words of an account that is signed out', () => {
   });
 
   it('are not mentioned before somebody has looked', () => {
-    const words = { areHere: async () => true, remove: async () => undefined };
+    const words = { areHere: async () => true, unsentCount: async () => 0, remove: async () => undefined };
     assert.equal(markup(createElement(ClosedWordsRow, { words })), '');
   });
 });

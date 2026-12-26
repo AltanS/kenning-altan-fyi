@@ -230,11 +230,11 @@
     "deleteConfirmAction": "Delete my account.",
     "changePasswordSubmit": "Change password",
     "exportTitle": "Export data",
-    "exportBody": "A JSON file with your lists, saved words, notes, and search history from this device.",
+    "exportBody": "A JSON file with the pages, saved words, lists, notes and practice answers on this device.",
     "exportButton": "Download export file",
     "exportEmpty": "There is nothing saved to export.",
     "signOutTitle": "Sign out",
-    "signOutBody": "Your words stay on this device, and new ones are added to them. If other people use this device, erase everything in Settings.",
+    "signOutBody": "You choose whether your words stay in this browser.",
     "signOutAction": "Sign out",
     "deleteTitle": "Delete account",
     "deleteBody": "This removes the account and the copy on our server. Your words stay on this device, unless you delete them too. Enter your password to confirm.",
@@ -246,7 +246,7 @@
     },
     "menuLabel": "Account menu",
     "signedOutLabel": "Not signed in",
-    "deviceDataKept": "Your lists and favourites stay on this device. Sign in to sync them again.",
+    "deviceDataKept": "Your lists and saved words stay on this device. Sign in to sync them again.",
     "checkInboxHint": "No mail after a few minutes? Look in the spam folder. We send one link per address and day.",
     "closedTitle": "Sign-up is closed",
     "closedBody": "New accounts are by invitation only. The app works without an account, and what you save stays on this device.",
@@ -277,8 +277,8 @@
     "generatedHint": "Made by a language model. It can contain mistakes."
   },
   "sync": {
-    "pausedExpired": "Sync is paused. Everything stays on this device.",
-    "pausedExpiredAction": "Sign in again to sync"
+    "pausedExpired": "You are signed out. New words stay on this device until you sign in again.",
+    "pausedExpiredAction": "Sign in again"
   },
   "email": {
     "verify": {
@@ -307,7 +307,7 @@
     }
   },
   "favourites": {
-    "metaTitle": "Favourites",
+    "metaTitle": "Saved words",
     "metaDescription": "The words you kept while translating.",
     "rowSummary": "{{term}} → {{answer}}",
     "pair": "{{from}} to {{to}}",

@@ -67,6 +67,20 @@ export const superadminMiddleware: MiddlewareFunction = ({ context }) => {
 };
 
 /**
+ * The operator who sent this request. Everybody else gets the 404 of {@link superadminMiddleware}.
+ *
+ * FOR A SCREEN THAT DECIDES WHAT THE PUBLIC SEES. It asks the database itself, so its loader and its action hold
+ * also when somebody moves the route out of the `_super` layout.
+ *
+ * @param request the incoming request, read only for its cookie header.
+ */
+export async function requireSuperadmin(request: Request): Promise<AuthenticatedUser> {
+  const user = await resolveUser(request);
+  if (user === null || !user.isSuperadmin) throw new Response('Not Found', { status: 404 });
+  return user;
+}
+
+/**
  * The signed-in user, or `null`.
  *
  * Four different "no" answers collapse into one `null`: no cookie, a cookie

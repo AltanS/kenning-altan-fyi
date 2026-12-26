@@ -57,12 +57,12 @@ export function WishForm({ draft, setup, account, accountProblem, choice, onSent
   }
 
   async function openFile(file: File): Promise<void> {
-    const course = readCourseFile(await file.text());
-    if (course === null) {
+    const read = readCourseFile(await file.text());
+    if (!read.ok) {
       setFault('file');
       return;
     }
-    await keep(course);
+    await keep(read.course);
   }
 
   const faultText = { empty: t('wishEmpty'), long: t('wishLong', { max: WISH_MAX }), file: t('settings:importNotOurs') } as const;

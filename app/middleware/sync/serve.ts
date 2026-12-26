@@ -99,7 +99,8 @@ async function admit({ request, method }: Pick<SyncRoute, 'request' | 'method'>)
 /** An error that Postgres raised. Only its code is safe to log, see the header of this file. */
 const postgresErrorSchema = z.object({ code: z.string().regex(/^[0-9A-Z]{5}$/) });
 
-function describeFailure(cause: unknown): JsonObject {
+/** What a log line may say about a failure. */
+export function describeFailure(cause: unknown): JsonObject {
   const fromPostgres = postgresErrorSchema.safeParse(cause);
   if (fromPostgres.success) return { sqlState: fromPostgres.data.code };
   if (cause instanceof Error) return { reason: `${cause.name}: ${cause.message}` };

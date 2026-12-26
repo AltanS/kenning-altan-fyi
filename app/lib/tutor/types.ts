@@ -39,7 +39,8 @@ export type Verdict =
   | { kind: 'not-checked' };
 export type VerdictKind = Verdict['kind'];
 
-export type NudgeReason = 'empty' | 'near' | 'article' | 'synonym';
+/** An object: the answer is right language but not the one asked for, and `says` tells what it says differently. */
+export type NudgeReason = 'empty' | 'near' | 'article' | 'synonym' | { says: Both };
 
 /** A nudge is not a verdict: it writes no event and the learner types again. */
 export type CheckResult =
@@ -53,6 +54,12 @@ export type CheckResult =
   | { kind: 'nudge'; reason: NudgeReason };
 
 // ───────────────────────── course items ─────────────────────────
+
+/** Right language that is not the answer: another shade, or not the form of the unit. A nudge, never a miss. */
+export interface Other {
+  answer: string;
+  says: Both;
+}
 
 /** A named wrong answer. `answer` may be a pattern. `tag` is an id from tags.json. */
 export interface Wrong {
@@ -74,6 +81,9 @@ interface ItemBase {
   why?: Both;
   /** One sentence above the exercise, when the meaning alone does not decide the answer. */
   situation?: Both;
+  other?: Other[];
+  /** What the other person said just before, in the course language. */
+  before?: { who: string; text: string; meaning: Both };
 }
 
 /** Exactly one GAP_MARK in `sentence`. Closed unless `open` is set. */
@@ -467,7 +477,7 @@ export interface Skill {
 
 export interface PlanInput {
   today: number;
-  /** "<deviceId>:<day>:<session number>". */
+  /** "<day>:<session number>". Without the device, so that two devices of one learner draw the same exercises. */
   seed: string;
   size: Size;
   /** Days since the last answer, null when there is no history at all. */
@@ -574,11 +584,12 @@ export interface PlanLine {
 }
 
 /**
- * Derived on every opening of /practice. Nothing is stored for it but KvValues.lastFinishedDay.
+ * Derived on every opening of /practice from the review log, so that every device of the learner says the same.
+ * KvValues.lastFinishedDay only keeps the device that finished the day from opening it again.
  *   'first'    no answer exists at all.
  *   'ready'    the plan has steps and none was answered today.
  *   'started'  answers of today exist and steps remain: "Go on" plans again from the log.
- *   'done'     a session was finished today.
+ *   'done'     the answers of today, from any device, leave nothing of the plan of the day.
  *   'quiet'    the plan has no step: nothing is due and nothing new waits.
  */
 export type DayState = 'first' | 'ready' | 'started' | 'done' | 'quiet';

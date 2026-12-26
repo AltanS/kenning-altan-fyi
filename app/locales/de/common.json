@@ -230,11 +230,11 @@
     "deleteConfirmAction": "Mein Konto löschen",
     "changePasswordSubmit": "Passwort ändern",
     "exportTitle": "Daten exportieren",
-    "exportBody": "Eine JSON-Datei mit deinen Listen, gespeicherten Wörtern, Notizen und dem Suchverlauf von diesem Gerät.",
+    "exportBody": "Eine JSON-Datei mit den Seiten, gespeicherten Wörtern, Listen, Notizen und Antworten beim Üben auf diesem Gerät.",
     "exportButton": "Exportdatei herunterladen",
     "exportEmpty": "Es ist nichts zum Exportieren gespeichert.",
     "signOutTitle": "Abmelden",
-    "signOutBody": "Deine Wörter bleiben auf diesem Gerät, und neue kommen dazu. Wenn auch andere dieses Gerät benutzen, lösche alles in den Einstellungen.",
+    "signOutBody": "Du entscheidest, ob deine Wörter in diesem Browser bleiben.",
     "signOutAction": "Abmelden",
     "deleteTitle": "Konto löschen",
     "deleteBody": "Das löscht das Konto und die Kopie auf unserem Server. Deine Wörter bleiben auf diesem Gerät, wenn du sie nicht mitlöschst. Gib zur Bestätigung dein Passwort ein.",
@@ -246,7 +246,7 @@
     },
     "menuLabel": "Kontomenü",
     "signedOutLabel": "Nicht angemeldet",
-    "deviceDataKept": "Deine Listen und Favoriten bleiben auf diesem Gerät. Melde dich an, um sie wieder zu synchronisieren.",
+    "deviceDataKept": "Deine Listen und gespeicherten Wörter bleiben auf diesem Gerät. Melde dich an, um sie wieder zu synchronisieren.",
     "checkInboxHint": "Nach ein paar Minuten noch keine E-Mail? Sieh im Spamordner nach. Wir schicken pro Adresse einen Link am Tag.",
     "closedTitle": "Die Registrierung ist geschlossen",
     "closedBody": "Neue Konten gibt es nur auf Einladung. Die App funktioniert ohne Konto, und was du speicherst, bleibt auf diesem Gerät.",
@@ -277,8 +277,8 @@
     "generatedHint": "Von einem Sprachmodell erstellt. Kann Fehler enthalten."
   },
   "sync": {
-    "pausedExpired": "Die Synchronisierung ist pausiert. Alles bleibt auf diesem Gerät.",
-    "pausedExpiredAction": "Melde dich erneut an, um zu synchronisieren"
+    "pausedExpired": "Du bist abgemeldet. Neue Wörter bleiben auf diesem Gerät, bis du dich wieder anmeldest.",
+    "pausedExpiredAction": "Wieder anmelden"
   },
   "email": {
     "verify": {
@@ -307,7 +307,7 @@
     }
   },
   "favourites": {
-    "metaTitle": "Favoriten",
+    "metaTitle": "Gespeicherte Wörter",
     "metaDescription": "Wörter, die du beim Übersetzen gespeichert hast.",
     "rowSummary": "{{term}} → {{answer}}",
     "pair": "{{from}} nach {{to}}",

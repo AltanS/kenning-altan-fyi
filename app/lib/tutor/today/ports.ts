@@ -33,6 +33,11 @@ export interface PlannerDeps {
   buildTime: number;
   /** null when the course of the language is absent or under its floor. */
   course: (lang: Lang) => Promise<CoursePack | null>;
+  /**
+   * The parts of the learner's own courses, `parts` of app/lib/own-course/shelf.ts. A part that the learner has
+   * opened comes back when it is due. None enters the plan by itself, and none opens a unit of the course.
+   */
+  ownParts?: (lang: Lang) => Promise<Pick<CoursePack, 'units' | 'tags'>>;
   /** Topic words of the word list, best first. */
   topicWords: (lang: Lang) => Promise<TopicWord[]>;
   /** The word of a concept of the word list in this language, null when the list is not there. */

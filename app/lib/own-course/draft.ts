@@ -16,9 +16,16 @@ export const wrongDraft = z.strictObject({
 });
 
 const shared = {
+  before: z
+    .strictObject({ who: said('Who says it: a name or a role, in the explanation language.'), text: said('What the other person just said, in the course language. 12 words or fewer.'), meaning: said('Its meaning in the explanation language.') })
+    .nullable()
+    .describe('What the other person said just before, when the learner answers it or passes it on. Else null.'),
   situation: z.string().nullable().describe('One short sentence in the explanation language that is shown above the exercise. Needed when the meaning alone does not decide the answer, for example who saw it and who only heard it. Else null.'),
   meaning: said('The meaning of the whole sentence in the explanation language, natural and complete.'),
   wrong: z.array(wrongDraft),
+  other: z
+    .array(z.strictObject({ answer: said('Right in the course language and possible in this situation, but another shade or not the form of this part.'), says: said('What it says differently, one sentence in the explanation language.') }))
+    .describe('At most 2 answers that are never counted as a mistake and are not the answer either. The learner reads "says" and tries again. Empty when there is none, and always empty in a "choose".'),
   why: z.string().nullable().describe('One extra sentence in the explanation language, only when the text of the mistake does not explain this answer. Else null.'),
 };
 const hint = z.string().nullable().describe('The base word that belongs into the gap, or a clue. null when the sentence is enough.');
@@ -40,12 +47,16 @@ export const planDraft = z.strictObject({
   name: said('What grammars call this topic, in the course language and in the explanation language.'),
   level: z.enum(['A1', 'A2', 'B1', 'B2', 'C1']),
   assumes: z.array(z.string()).describe('What the learner must know before, 0 to 4 short lines.'),
+  notHere: said('One sentence for the learner in the explanation language: what belongs to this topic but is not in this course. Empty text when nothing is left out.'),
+  tags: z.array(z.string()).describe('3 to 6 words that a learner would type to find this course, in the explanation language and in the course language, lower case.'),
+  rough: z.boolean().describe('True when the course has rough or rude words.'),
   parts: z.array(
     z.strictObject({
       title: said('50 characters or fewer.'),
       goal: said('One sentence, starting with a verb.'),
       teaches: said('The one rule of this part, stated exactly, with the forms. This is a note for the writer of the part.'),
       leavesOut: said('What belongs to a later part or to no part, so that no exercise needs it.'),
+      scene: said('Where the sentences of this part play and 6 first names for it. Each part gets another place and other names, so that two parts never write the same sentence.'),
     }),
   ).describe('1 to 4 parts. Each one teaches one thing and builds on the ones before.'),
 });
@@ -99,7 +110,7 @@ export const rulingDraft = z.strictObject({
 });
 
 /** A whole course in one answer, for a reader who pastes the prompt into a chat of their own. */
-export const wholeDraft = planDraft.pick({ title: true, goal: true, name: true, level: true, assumes: true }).extend({
+export const wholeDraft = planDraft.pick({ title: true, goal: true, name: true, level: true, assumes: true, notHere: true, tags: true, rough: true }).extend({
   parts: z.array(partDraft.extend({ title: said('50 characters or fewer.'), goal: said('One sentence, starting with a verb.') })).describe('1 to 4 parts. Each one teaches one thing and builds on the ones before.'),
 });
 
