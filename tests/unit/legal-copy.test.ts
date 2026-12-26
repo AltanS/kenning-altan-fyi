@@ -20,6 +20,9 @@
  *   4. No text may say that a person checked the course, the phrasebook or the
  *      word list. Programs and other models did.
  *
+ * What the pages say about courses that a learner makes or shares is in
+ * `legal-own-courses.test.ts`, which reads the pages and not only their texts.
+ *
  * The assertions are on TOPIC WORDS, never on a whole sentence, so a legitimate
  * rewording passes and a dropped disclosure does not. The vacuity guard below
  * is what stops a mistyped path from making all of it green.
@@ -55,7 +58,7 @@ const REQUIRED_CLAIMS: readonly Claim[] = [
   { claim: 'signing out deletes the words here only when the reader chooses it', pattern: /if you do not choose this, your words stay on the device/i },
   { claim: 'the next account is asked about what a deleted account left', pattern: /next account that signs in[^.]*is asked/i },
   { claim: 'an old tab can still store something', pattern: /tab that still runs the old app can still store/i },
-  { claim: 'nothing is published any more', pattern: /nothing new is published/i },
+  { claim: 'no question is published any more', pattern: /no new questions are published/i },
   { claim: 'the access log holds the IP address', pattern: /access log: your ip address/i },
   { claim: 'an old link sends its word', pattern: /old app can hold a word in the address/i },
   { claim: 'the legal bases are named', pattern: /art\. 6\(1\)\(f\) gdpr[^]*art\. 6\(1\)\(b\) gdpr/i },
@@ -77,7 +80,7 @@ const REQUIRED_GERMAN_CLAIMS: readonly Claim[] = [
   { claim: 'signing out deletes the words here only when the reader chooses it', pattern: /Wenn Sie das nicht auswählen, bleiben Ihre Wörter auf dem Gerät/i },
   { claim: 'the next account is asked about what a deleted account left', pattern: /das nächste Konto[^.]*wird gefragt/i },
   { claim: 'an old tab can still store something', pattern: /Tab, in dem noch die alte App läuft, kann dort weiterhin/i },
-  { claim: 'nothing is published any more', pattern: /nichts Neues veröffentlicht/i },
+  { claim: 'no question is published any more', pattern: /keine neuen Fragen veröffentlicht/i },
   { claim: 'an old link sends its word', pattern: /alten App können ein Wort in der Adresse/i },
   { claim: 'the legal bases are named', pattern: /Buchst\. f DSGVO[^]*Buchst\. b DSGVO/i },
   { claim: 'no person checked the course', pattern: /Kein Mensch hat sie geprüft/i },
@@ -88,7 +91,7 @@ const FORBIDDEN = /stripe|subscription|refund|pricing|paid plan|encrypt|verschl�
 
 /** What was true of the old app and is false now, in either language. */
 const OUTDATED =
-  /account is required|needs? a free account|signing out clears|as plaintext|vote on public questions|still answers the interfaces|Konto ist erforderlich|kostenloses Konto|Abmelden entfernt|im Klartext an|über öffentliche Fragen abstimmen|beantwortet die Schnittstellen/i;
+  /account is required|needs? a free account|signing out clears|as plaintext|vote on public questions|still answers the interfaces|Konto ist erforderlich|kostenloses Konto|Abmelden entfernt|im Klartext an|über öffentliche Fragen abstimmen|beantwortet die Schnittstellen|nothing new is published|nichts Neues veröffentlicht|Neither the app nor our server sends|Weder die App noch unser Server sendet/i;
 
 /** German legal copy says Sie. */
 const INFORMAL_GERMAN = /(?<!\p{L})(du|dich|dir|dein\p{L}*|versuch|schreibe)(?!\p{L})/iu;
