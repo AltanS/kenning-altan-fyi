@@ -142,12 +142,11 @@ describe('a session of one unit', () => {
       content: content(),
       glossLang: 'en',
       day: TODAY,
-      countsForDay: started.countsForDay,
       before: started.cards,
       itemKeys: [],
       now: NOW,
     });
-    assert.equal(await store.kv.get('lastFinishedDay'), undefined);
+    assert.notEqual((await plannerFor(store).planToday(NOW)).card.state, 'done');
   });
 
   it('writes nothing for a unit that is not in the course', async () => {
@@ -224,13 +223,11 @@ describe('the end card', () => {
       content: content(),
       glossLang: 'en',
       day: TODAY,
-      countsForDay: true,
       before: started.cards,
       itemKeys: [itemKey, wordKeyOf('kitap')],
       now: NOW,
     });
     assert.equal(facts.safeNow, 1);
-    assert.equal(await store.kv.get('lastFinishedDay'), TODAY);
 
     const card = await store.cards.get(itemKey);
     assert.ok(card !== null);
@@ -241,7 +238,6 @@ describe('the end card', () => {
       content: content(),
       glossLang: 'en',
       day: TODAY,
-      countsForDay: true,
       before: after,
       itemKeys: [itemKey],
       now: NOW,
@@ -257,7 +253,6 @@ describe('the end card', () => {
       content: content(),
       glossLang: 'en',
       day: TODAY,
-      countsForDay: true,
       before: new Map(),
       itemKeys: [],
       now: NOW,

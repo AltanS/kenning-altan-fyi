@@ -5,8 +5,7 @@ import type { LanguageContent } from '#app/components/practice/content/language-
 import { learnerSetup } from '#app/components/practice/learner/learner-setup';
 import { readPlan, type PlanPage } from '#app/components/practice/plan/read-plan';
 import { endSession, type EndFacts } from '#app/components/practice/session/end-session';
-import { planToKeep } from '#app/components/practice/session/keep-plan';
-import { answerEvent } from '#app/components/practice/session/review-events';
+import { answerEvent, passEvents } from '#app/components/practice/session/review-events';
 import {
   currentEntry,
   openSession,
@@ -58,7 +57,10 @@ export async function planPage(
 
 export const hasAnswer = ({ task }: Entry): boolean => task.kind !== 'meet' && task.kind !== 'rule';
 
-/** What the hook of the page does for one line: the answer first, then the line, then the place in the plan. */
+/** No two lines are done in the same millisecond. */
+let ticks = 0;
+
+/** What the hook of the page does for one line: the marks and the answer first, then the line. */
 export async function solve(
   store: Store,
   { started, state }: OpenPage,
@@ -66,14 +68,16 @@ export async function solve(
 ): Promise<OpenPage> {
   const entry = currentEntry(state);
   assert.ok(entry !== null);
+  ticks += 1;
+  const place = { day: started.day, deviceId: started.deviceId, now: now + ticks };
+  // A card without a question leaves its mark only when the learner goes on.
+  const marks = hasAnswer(entry) || goesOn ? passEvents({ entry, lang: started.lang, startsShort: started.startsShort && state.index === 0, startsMore: started.startsMore && state.index === 0 }, place) : [];
+  for (const event of marks) await store.reviews.append(event);
   if (hasAnswer(entry)) {
     const verdict = isMiss ? ({ kind: 'miss', errorTag: null } as const) : ({ kind: 'correct', slip: null } as const);
-    const place = { day: started.day, deviceId: started.deviceId, now };
     await store.reviews.append(answerEvent({ entry, verdict, isHinted: false, self: null, askedAt: now }, place));
   }
-  const next = goesOn ? sessionReducer(state, { type: 'advance', line: null, comesBack: isMiss }) : state;
-  if (goesOn && started.place !== null) await store.kv.set('startedPlan', planToKeep(next, started.place));
-  return { started, state: next };
+  return { started, state: goesOn ? sessionReducer(state, { type: 'advance', line: null, comesBack: isMiss && hasAnswer(entry) }) : state };
 }
 
 export async function solveMany(store: Store, page: OpenPage, count: number, now = NOW): Promise<OpenPage> {
@@ -97,7 +101,6 @@ export async function finish(
     content: from,
     glossLang: 'en',
     day: started.day,
-    countsForDay: started.countsForDay,
     before: started.cards,
     itemKeys: [],
     now,

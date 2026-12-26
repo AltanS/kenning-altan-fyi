@@ -58,7 +58,6 @@ export interface EndInput extends DueInput {
   store: Store;
   planner: Pick<Planner, 'planToday'>;
   day: number;
-  countsForDay: boolean;
   /** The cards as they were when the session started. */
   before: ReadonlyMap<string, Card>;
   /** What was answered in the session. */
@@ -72,14 +71,12 @@ export async function endSession({
   content,
   glossLang,
   day,
-  countsForDay,
   before,
   itemKeys,
   now,
 }: EndInput): Promise<EndFacts> {
   const cards = await store.cards.getMany([...new Set(itemKeys)]);
   const after = new Map(cards.flatMap((card) => (card === null ? [] : [[card.itemKey, card] as const])));
-  if (countsForDay) await store.kv.set('lastFinishedDay', day);
   const next = await planner.planToday(now);
   return {
     safeNow: newlySafe(before, after),

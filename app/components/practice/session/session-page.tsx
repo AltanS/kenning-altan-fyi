@@ -65,7 +65,7 @@ function RunningSession({ started, content, setup, onMore }: RunningProps) {
   const lineId = entry === null ? 'end' : `${entry.id}:${attempt}`;
   const isOver = entry === null;
   /** Lines of today's plan from before it was stopped. */
-  const done = started.place?.done ?? 0;
+  const done = started.done;
   const { lineRef, barRef } = useLineInView({
     lineId,
     isFirst: isOver || (lines.length === 0 && index === 0),

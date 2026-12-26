@@ -69,7 +69,9 @@ describe('the five states of the day', () => {
       await store.reviews.append(
         answer({ id: `again-${lemma}`, itemKey: wordKeyOf(lemma), day: TODAY, rating: 'again' }),
       );
-    await store.kv.set('lastFinishedDay', TODAY);
+    // A finished plan has had the second try of each miss too.
+    for (const lemma of LEMMAS)
+      await store.reviews.append(answer({ id: `second-${lemma}`, itemKey: wordKeyOf(lemma), day: TODAY, retry: true }));
     const { page } = await read(store);
     assert.equal(page.today.card.state, 'done');
     assert.deepEqual(page.dueTomorrow, { words: 3, rules: 0 });
