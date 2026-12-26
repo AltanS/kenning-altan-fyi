@@ -13,11 +13,11 @@
       "de": "Jedes Nomen hat der, die oder das: der Tisch, die Lampe, das Buch. Lerne es immer zusammen mit dem Wort."
     },
     "body": {
-      "en": "Every German noun belongs to one of three groups: {der Tisch}, {die Lampe}, {das Buch}. The group is called gender. It is a fact about the word, not about the thing, so learn {der}, {die} or {das} together with the noun.\n\n\"A\" is {ein} for der and das words: {ein Tisch}, {ein Buch}. For die words it is {eine}: {eine Lampe}.\n\nWhen you speak about the thing again, the small word follows the group. {Der Tisch ist neu. Er ist groß.} {Die Lampe ist alt. Sie ist schön.} {Das Buch ist gut. Es ist neu.}\n\nWords for one thing need {der} or {ein} before them: {Das ist ein Tisch.}",
+      "en": "Every German noun belongs to one of three groups: {der Tisch}, {die Lampe}, {das Buch}. The group is called gender. It is a fact about the word, not about the thing, so learn {der}, {die} or {das} together with the noun.\n\n\"A\" is {ein} for der and das words: {ein Tisch}, {ein Buch}. For die words it is {eine}: {eine Lampe}.\n\nWhen you speak about the thing again, the word for \"it\" depends on the group. {Der Tisch ist neu. Er ist groß.} {Die Lampe ist alt. Sie ist schön.} {Das Buch ist gut. Es ist neu.}\n\nOne single thing needs a small word such as {der} or {ein} before it: {Das ist ein Tisch.}",
       "de": "Jedes deutsche Nomen gehört zu einer von drei Gruppen: {der Tisch}, {die Lampe}, {das Buch}. Die Gruppe heißt Genus. Sie gehört zum Wort und nicht zum Ding, deshalb lernst du {der}, {die} oder {das} immer mit dem Nomen.\n\nBei Wörtern mit der und das heißt es {ein}: {ein Tisch}, {ein Buch}. Bei Wörtern mit die heißt es {eine}: {eine Lampe}.\n\nWenn du weiter über das Ding sprichst, richtet sich das Wort dafür nach der Gruppe. {Der Tisch ist neu. Er ist groß.} {Die Lampe ist alt. Sie ist schön.} {Das Buch ist gut. Es ist neu.}\n\nEin einzelnes Ding braucht einen Artikel, also ein Wort wie {der} oder {ein}: {Das ist ein Tisch.}"
     },
     "table": {
-      "head": [{"en": "Group", "de": "Gruppe"}, {"en": "the", "de": "bestimmt"}, {"en": "a", "de": "unbestimmt"}, {"en": "it", "de": "Ersatz"}],
+      "head": [{"en": "Group", "de": "Gruppe"}, {"en": "the", "de": "bestimmt"}, {"en": "a", "de": "unbestimmt"}, {"en": "it", "de": "Wort dafür"}],
       "rows": [
         ["der", "|der| Tisch", "|ein| Tisch", "|er|"],
         ["die", "|die| Lampe", "|eine| Lampe", "|sie|"],
@@ -32,16 +32,16 @@
     ],
     "contrast": {
       "en": {
-        "en": "English has only \"the\" and calls every thing \"it\". In German a table is er, a lamp is sie and a book is es.",
-        "de": "Das Englische hat nur \"the\" und nennt jedes Ding \"it\". Im Deutschen ist ein Tisch er, eine Lampe sie und ein Buch es."
+        "en": "For der, die and das English has only \"the\", and it calls every thing \"it\". In German a table is er, a lamp is sie and a book is es.",
+        "de": "Für der, die und das hat das Englische nur \"the\", und jedes Ding heißt \"it\". Im Deutschen ist ein Tisch er, eine Lampe sie und ein Buch es."
       },
       "es": {
         "en": "Spanish has two groups, German has three, and they often differ: \"la mesa\" is der Tisch, \"el sol\" is die Sonne. Do not carry the Spanish article over.",
         "de": "Das Spanische hat zwei Gruppen, das Deutsche drei, und oft passen sie nicht zusammen: \"la mesa\" ist der Tisch, \"el sol\" ist die Sonne. Übernimm den spanischen Artikel nicht."
       },
       "tr": {
-        "en": "Turkish has \"bir\" but no word for \"the\", and no groups. In German the noun nearly always has a small word before it, and \"o\" becomes er, sie or es.",
-        "de": "Das Türkische hat \"bir\", aber kein Wort für \"der\", und es hat keine Gruppen. Im Deutschen steht fast immer ein Artikel vor dem Nomen. Aus \"o\" wird er, sie oder es."
+        "en": "Turkish has \"bir\" but no word for \"the\", and no groups. In German one single thing has a small word such as der or ein before it, and \"o\" becomes er, sie or es.",
+        "de": "Das Türkische hat \"bir\", aber kein Wort für \"der\", und es hat keine Gruppen. Im Deutschen steht vor einem einzelnen Ding ein Artikel wie der oder ein. Aus \"o\" wird er, sie oder es."
       }
     }
   },

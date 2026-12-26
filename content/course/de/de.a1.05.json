@@ -32,8 +32,8 @@
     ],
     "contrast": {
       "en": {
-        "en": "English keeps this only in \"he\" and \"him\". Where you would say \"him\", a der word takes den: I see him, ich sehe den Mann.",
-        "de": "Das Englische hat das nur noch bei Wörtern wie \"he\" und \"him\". Wo man im Englischen \"him\" sagt, heißt es den statt der: I see him, ich sehe den Mann."
+        "en": "English keeps this only in words such as \"he\" and \"him\". Compare: \"He is here\", der Mann ist hier. \"I see him\", ich sehe den Mann.",
+        "de": "Das Englische hat das nur noch bei Wörtern wie \"he\" und \"him\". Vergleiche: \"He is here\", der Mann ist hier. \"I see him\", ich sehe den Mann."
       },
       "es": {
         "en": "Spanish articles never change like this, and people take \"a\": \"veo a Lisa\". German has no extra word there: Ich sehe Lisa. The article shows the object.",
@@ -221,7 +221,7 @@
       "wrong": [
         {"answer": "[hat|haben|habt|hast]", "tag": "de.verb.ending"}
       ],
-      "why": {"en": "German has hunger and thirst: Ich habe Hunger.", "de": "Hunger und Durst stehen mit haben: Ich habe Hunger."}
+      "why": {"en": "Hunger and thirst go with haben: Ich habe Hunger.", "de": "Hunger und Durst stehen mit haben: Ich habe Hunger."}
     },
     {
       "id": "de.a1.05.17", "type": "gap",
@@ -274,7 +274,8 @@
         {"answer": "Paul hat ein Bruder und eine Schwester.", "tag": "de.case.acc-article"},
         {"answer": "Paul hat einen Bruder und [einen|ein] Schwester.", "tag": "de.gender.article"},
         {"answer": "Paul [habt|haben|habe] einen Bruder und eine Schwester.", "tag": "de.verb.ending"}
-      ]
+      ],
+      "why": {"en": "Haben loses its b with du, er and sie: du hast, er hat.", "de": "Haben verliert bei du, er und sie das b: du hast, er hat."}
     },
     {
       "id": "de.a1.05.22", "type": "translate",

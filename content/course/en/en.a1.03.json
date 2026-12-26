@@ -9,12 +9,12 @@
   "requires": ["en.a1.01"],
   "rule": {
     "short": {
-      "en": "He, she and it take -s: she works. Always, often and never stand before the verb.",
-      "de": "He, she und it bekommen -s: she works. Always, often und never stehen vor dem Verb."
+      "en": "He, she and it take -s: she works. Always, often and never go before most verbs: I always work.",
+      "de": "He, she und it bekommen -s: she works. Always, often und never stehen vor den meisten Verben: I always work."
     },
     "body": {
-      "en": "For habits and facts English uses the plain verb: {I work}, {you work}, {they work}. With {he}, {she}, {it} or one name it ends in -s: {Lena works here.}\n\nAfter -s, -sh, -ch and -o the ending is -es: {she watches}, {he goes}. A consonant and -y become -ies: {she studies}. And {have} becomes {has}.\n\nWords such as {always}, {often}, {sometimes} and {never} stand before the verb: {I always drink tea.} After {be} they come second: {She is always late.}\n\nThe order is person, verb, thing. A time word in front does not change it: {On Sundays Paul reads the newspaper.}",
-      "de": "Für Gewohnheiten und Tatsachen steht im Englischen die Grundform: {I work}, {you work}, {they work}. Bei {he}, {she}, {it} oder einem Namen endet das Verb auf -s: {Lena works here.}\n\nNach -s, -sh, -ch und -o heißt die Endung -es: {she watches}, {he goes}. Aus Konsonant und -y wird -ies: {she studies}. Und {have} wird zu {has}.\n\nWörter wie {always}, {often}, {sometimes} und {never} stehen vor dem Verb: {I always drink tea.} Bei {be} stehen sie danach: {She is always late.}\n\nDie Reihenfolge ist Person, Verb, Sache. Eine Zeitangabe am Anfang ändert daran nichts: {On Sundays Paul reads the newspaper.}"
+      "en": "For habits and facts English uses the plain verb: {I work}, {you work}, {they work}. With {he}, {she}, {it}, one name or one thing it ends in -s: {Lena works here.} {The train leaves at nine.}\n\nAfter -s, -sh, -ch and -o the ending is -es: {she watches}, {he goes}. A consonant and -y become -ies: {she studies}. And {have} becomes {has}.\n\nWords such as {always}, {often}, {sometimes} and {never} usually stand between the person and the verb: {I always drink tea.} With {be} they come after it: {She is always late.}\n\nThe order is person, verb, thing. A time word in front does not change it: {On Sundays Paul reads the newspaper.}",
+      "de": "Für Gewohnheiten und Tatsachen steht im Englischen die Grundform: {I work}, {you work}, {they work}. Bei {he}, {she}, {it}, einem Namen oder einer Sache endet das Verb auf -s: {Lena works here.} {The train leaves at nine.}\n\nNach -s, -sh, -ch und -o heißt die Endung -es: {she watches}, {he goes}. Aus Konsonant und -y wird -ies: {she studies}. Und {have} wird zu {has}.\n\nWörter wie {always}, {often}, {sometimes} und {never} stehen meist zwischen Person und Verb: {I always drink tea.} Bei {be} stehen sie danach: {She is always late.}\n\nDie Reihenfolge ist Person, Verb, Sache. Eine Zeitangabe am Anfang ändert daran nichts: {On Sundays Paul reads the newspaper.}"
     },
     "table": {
       "head": [{"en": "Person", "de": "Person"}, {"en": "work", "de": "work"}, {"en": "go", "de": "go"}, {"en": "study", "de": "study"}, {"en": "have", "de": "have"}],
@@ -39,8 +39,8 @@
         "de": "Im Deutschen steht das Verb an zweiter Stelle: \"Sonntags liest Paul.\" Im Englischen bleibt die Person vor dem Verb: On Sundays Paul reads. Und often steht vor dem Verb, nicht danach."
       },
       "es": {
-        "en": "In Spanish the -s belongs to \"tú\": \"trabajas\". In English it belongs to he, she and it, and nothing else changes. You always say the person too: He works.",
-        "de": "Im Spanischen gehört das -s zu \"tú\": \"trabajas\". Im Englischen gehört es zu he, she und it, sonst ändert sich nichts. Und die Person steht immer dabei: He works."
+        "en": "In Spanish an -s can stand for \"tú\": \"trabajas\". In English it stands for he, she or it, and no other person has an ending. You always say the person too: He works.",
+        "de": "Im Spanischen kann ein -s für \"tú\" stehen: \"trabajas\". Im Englischen steht es bei he, she und it, sonst ändert sich nichts. Und die Person steht immer dabei: He works."
       },
       "tr": {
         "en": "In Turkish the form for \"o\" is the one without a person ending: \"çalışıyor\". In English it is the only one with an ending: she works. And the verb does not go last: Ali drinks tea.",

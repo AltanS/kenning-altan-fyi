@@ -8,13 +8,13 @@
   "goal": {"en": "Say which certain thing or person you see, read or look for.", "de": "Du sagst, welche bestimmte Sache oder Person du siehst, liest oder suchst."},
   "requires": ["tr.a1.03", "tr.a1.05"],
   "rule": {
-    "short": {"en": "A certain object takes -i, -ı, -u or -ü: kitabı okuyorum. Any object stays without: kitap okuyorum.", "de": "Das bestimmte Objekt bekommt -i, -ı, -u, -ü: kitabı okuyorum. Das unbestimmte bleibt ohne: kitap okuyorum."},
+    "short": {"en": "A certain object takes -i, -ı, -u or -ü: kitabı okuyorum. One that is not certain has none: kitap okuyorum.", "de": "Das bestimmte Objekt bekommt -i, -ı, -u, -ü: kitabı okuyorum. Das unbestimmte bleibt ohne: kitap okuyorum."},
     "body": {
-      "en": "If you mean a certain book, one that both of us know, the word takes {-i}, {-ı}, {-u} or {-ü}: {Kitabı okuyorum}, I am reading the book. If you mean any book, there is no ending: {Kitap okuyorum}, I am reading a book.\n\nAfter a vowel a y goes in: {arabayı}. Names are always certain, and so are words with {bu}: {Ayşe'yi görüyorum}, {bu filmi seviyorum}.\n\nBefore a vowel the last letter of many words gets softer. p becomes b, ç becomes c, t becomes d and k becomes ğ: {kitap}, {kitabı}, {çocuk}, {çocuğu}. Many short words keep theirs: {süt}, {sütü}.\n\nThe verb decides if you need this ending. {Görmek} takes it, {bakmak} takes {-e} or {-a}: {Ali'yi görüyorum}, {Ali'ye bakıyorum}.",
-      "de": "Meinst du ein bestimmtes Buch, das wir beide kennen, bekommt das Wort {-i}, {-ı}, {-u} oder {-ü}: {Kitabı okuyorum}, ich lese das Buch. Meinst du irgendein Buch, steht keine Endung: {Kitap okuyorum}, ich lese ein Buch.\n\nNach einem Vokal steht ein y davor: {arabayı}. Namen sind immer bestimmt, Wörter mit {bu} auch: {Ayşe'yi görüyorum}, {bu filmi seviyorum}.\n\nVor einem Vokal wird der letzte Buchstabe vieler Wörter weicher. Aus p wird b, aus ç wird c, aus t wird d und aus k wird ğ: {kitap}, {kitabı}, {çocuk}, {çocuğu}. Viele kurze Wörter behalten ihren Buchstaben: {süt}, {sütü}.\n\nDas Verb entscheidet, ob du diese Endung brauchst. {Görmek} verlangt sie, {bakmak} verlangt {-e} oder {-a}: {Ali'yi görüyorum}, {Ali'ye bakıyorum}."
+      "en": "If you mean a certain book, one that both of us know, the word takes {-i}, {-ı}, {-u} or {-ü}: {Kitabı okuyorum}, I am reading the book. If you mean any book, there is no ending: {Kitap okuyorum}, I am reading a book or books.\n\nAfter a vowel a y goes in: {arabayı}. Names are always certain, and so are words with {bu}: {Ayşe'yi görüyorum}, {bu filmi seviyorum}.\n\nBefore a vowel the last letter of many words gets softer. p becomes b, ç becomes c and k becomes ğ: {kitap}, {kitabı}, {çocuk}, {çocuğu}. A t usually stays: {süt}, {sütü}. Many short words keep their last letter too: {park}, {parkı}.\n\nThe verb decides if you need this ending. {Görmek} takes it, {bakmak} takes {-e} or {-a}: {Ali'yi görüyorum}, {Ali'ye bakıyorum}.",
+      "de": "Meinst du ein bestimmtes Buch, das wir beide kennen, bekommt das Wort {-i}, {-ı}, {-u} oder {-ü}: {Kitabı okuyorum}, ich lese das Buch. Meinst du irgendein Buch, steht keine Endung: {Kitap okuyorum}, ich lese ein Buch oder Bücher.\n\nNach einem Vokal steht ein y davor: {arabayı}. Namen sind immer bestimmt, Wörter mit {bu} auch: {Ayşe'yi görüyorum}, {bu filmi seviyorum}.\n\nVor einem Vokal wird der letzte Buchstabe vieler Wörter weicher. Aus p wird b, aus ç wird c und aus k wird ğ: {kitap}, {kitabı}, {çocuk}, {çocuğu}. Ein t bleibt meistens: {süt}, {sütü}. Auch viele kurze Wörter behalten ihren letzten Buchstaben: {park}, {parkı}.\n\nDas Verb entscheidet, ob du diese Endung brauchst. {Görmek} verlangt sie, {bakmak} verlangt {-e} oder {-a}: {Ali'yi görüyorum}, {Ali'ye bakıyorum}."
     },
     "table": {
-      "head": [{"en": "Word", "de": "Wort"}, {"en": "The certain one", "de": "Der bestimmte"}],
+      "head": [{"en": "Word", "de": "Wort"}, {"en": "The certain one", "de": "Bestimmt"}],
       "rows": [
         ["ev", "ev|i|"],
         ["kapı", "kapı|yı|"],
@@ -33,7 +33,7 @@
     ],
     "contrast": {
       "en": {"en": "English \"the\" is a good guide, but only for the object of the verb. In {Kitap masada} the book is certain too, and it has no ending.", "de": "Das englische \"the\" hilft dir, aber nur beim Objekt. In {Kitap masada} ist das Buch auch bestimmt, hat aber keine Endung."},
-      "de": {"en": "German \"den\" is a good guide: {Filmi seviyorum}, ich liebe den Film. For \"einen Film\" there is no ending.", "de": "Das deutsche \"den\" hilft dir: {Filmi seviyorum}, ich liebe den Film. Bei \"einen Film\" steht keine Endung."},
+      "de": {"en": "German \"den\", \"die\" or \"das\" before the object is a good guide: {Filmi seviyorum}, ich liebe den Film. For \"einen Film\" there is no ending.", "de": "Ein \"den\", \"die\" oder \"das\" vor dem Objekt hilft dir: {Filmi seviyorum}, ich liebe den Film. Bei \"einen Film\" steht keine Endung."},
       "es": {"en": "Spanish puts \"a\" before a person: \"Veo a Ayşe\". Turkish marks every certain object, also things: {Ayşe'yi görüyorum}, {kitabı görüyorum}.", "de": "Das Spanische setzt \"a\" vor eine Person: \"Veo a Ayşe\". Das Türkische markiert jedes bestimmte Objekt, auch Dinge: {Ayşe'yi görüyorum}, {kitabı görüyorum}."}
     },
     "mix": [

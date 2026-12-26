@@ -9,12 +9,12 @@
   "requires": ["de.a1.03", "de.a1.05"],
   "rule": {
     "short": {
-      "en": "The word follows the owner, its ending follows the noun: Emma und ihr Bruder, Emma und ihre Mutter.",
+      "en": "The word depends on the owner, its ending on the noun: Emma und ihr Bruder, Emma und ihre Mutter.",
       "de": "Das Wort richtet sich nach dem Besitzer, die Endung nach dem Nomen: Emma und ihr Bruder, Emma und ihre Mutter."
     },
     "body": {
-      "en": "Two questions lead to the right word.\n\nFirst: whose is it? {ich} has {mein}, {du} has {dein}, {er} has {sein}, {sie} has {ihr}, {wir} has {unser}. For several people it is {ihr} again: {Ali und Emma suchen ihr Auto.} The polite form is {Ihr} with a capital letter.\n\nSecond: what follows? The endings are those of {ein}. Before der and das words there is none: {mein Bruder}, {mein Auto}. Before die words and before several things it is -e: {meine Mutter}, {meine Schuhe}.\n\nAs an object, der words take -en: {Ich suche meinen Schlüssel.}",
-      "de": "Zwei Fragen führen zum richtigen Wort.\n\nErstens: Wem gehört es? Zu {ich} gehört {mein}, zu {du} {dein}, zu {er} {sein}, zu {sie} {ihr}, zu {wir} {unser}. Bei mehreren Personen heißt es wieder {ihr}: {Ali und Emma suchen ihr Auto.} Die höfliche Form ist {Ihr} mit großem I.\n\nZweitens: Was folgt? Die Endungen sind wie bei {ein}. Vor Wörtern mit der und das steht keine: {mein Bruder}, {mein Auto}. Vor Wörtern mit die und vor einem Plural steht -e: {meine Mutter}, {meine Schuhe}.\n\nVor Wörtern mit der steht -en, wenn sie das Objekt sind: {Ich suche meinen Schlüssel.}"
+      "en": "Two questions lead to the right word.\n\nFirst: whose is it? {ich} has {mein}, {du} has {dein}, {er} has {sein}, {sie} has {ihr}, {wir} has {unser}, {ihr} has {euer}. When {sie} means several people, it is {ihr} again: {Ali und Emma suchen ihr Auto.} The polite form is {Ihr} with a capital letter.\n\nSecond: what follows? The endings are those of {ein}. Before der and das words there is none: {mein Bruder}, {mein Auto}. Before die words and before several things it is -e: {meine Mutter}, {meine Schuhe}.\n\nAs an object, der words take -en: {Ich suche meinen Schlüssel.}",
+      "de": "Zwei Fragen führen zum richtigen Wort.\n\nErstens: Wem gehört es? Zu {ich} gehört {mein}, zu {du} {dein}, zu {er} {sein}, zu {sie} {ihr}, zu {wir} {unser}, zu {ihr} {euer}. Auch zu {sie} im Plural gehört {ihr}: {Ali und Emma suchen ihr Auto.} Die höfliche Form ist {Ihr} mit großem I.\n\nZweitens: Was folgt? Die Endungen sind wie bei {ein}. Vor Wörtern mit der und das steht keine: {mein Bruder}, {mein Auto}. Vor Wörtern mit die und vor einem Plural steht -e: {meine Mutter}, {meine Schuhe}.\n\nVor Wörtern mit der steht -en, wenn sie das Objekt sind: {Ich suche meinen Schlüssel.}"
     },
     "table": {
       "head": [{"en": "Owner", "de": "Besitzer"}, {"en": "der, das", "de": "der, das"}, {"en": "die, several", "de": "die, mehrere"}, {"en": "der as object", "de": "der als Objekt"}],
@@ -24,7 +24,8 @@
         ["er", "sein", "sein|e|", "sein|en|"],
         ["sie", "ihr", "ihr|e|", "ihr|en|"],
         ["wir", "unser", "unser|e|", "unser|en|"],
-        ["sie (several), Sie", "ihr, Ihr", "ihr|e|, Ihr|e|", "ihr|en|, Ihr|en|"]
+        ["ihr", "euer", "eur|e|", "eur|en|"],
+        ["sie (Plural), Sie", "ihr, Ihr", "ihr|e|, Ihr|e|", "ihr|en|, Ihr|en|"]
       ]
     },
     "examples": [

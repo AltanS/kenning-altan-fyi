@@ -14,7 +14,7 @@
     },
     "body": {
       "en": "In a German statement the verb always stands in second place. In first place there can be the person: {Ich gehe heute ins Kino.} There can also be the time or something else: {Heute gehe ich ins Kino.} Then the person moves behind the verb.\n\nSecond place does not mean second word. {Am Montag} is one place: {Am Montag arbeite ich.}\n\nA question with a question word works the same way. The question word is first, the verb is second: {Wo wohnst du?} {Wann kommt Ali?}\n\nIn a yes or no question the verb comes first: {Wohnst du in Berlin?} There is no helper word.",
-      "de": "Im deutschen Aussagesatz steht das Verb immer an zweiter Stelle. An erster Stelle kann die Person stehen: {Ich gehe heute ins Kino.} Dort kann auch die Zeit oder etwas anderes stehen: {Heute gehe ich ins Kino.} Dann rückt die Person hinter das Verb.\n\nZweite Stelle heißt nicht zweites Wort. {Am Montag} ist eine Stelle: {Am Montag arbeite ich.}\n\nEine Frage mit Fragewort ist genauso gebaut. Zuerst kommt das Fragewort, dann das Verb: {Wo wohnst du?} {Wann kommt Ali?}\n\nIn einer Ja-Nein-Frage steht das Verb ganz vorn: {Wohnst du in Berlin?}"
+      "de": "Im deutschen Aussagesatz steht das Verb immer an zweiter Stelle. An erster Stelle kann die Person stehen: {Ich gehe heute ins Kino.} Dort kann auch die Zeit oder etwas anderes stehen: {Heute gehe ich ins Kino.} Dann rückt die Person hinter das Verb.\n\nZweite Stelle heißt nicht zweites Wort. {Am Montag} ist eine Stelle: {Am Montag arbeite ich.}\n\nEine Frage mit Fragewort ist genauso gebaut. Zuerst kommt das Fragewort, dann das Verb: {Wo wohnst du?} {Wann kommt Ali?}\n\nIn einer Ja-Nein-Frage steht das Verb ganz vorn: {Wohnst du in Berlin?} Ein zusätzliches Wort brauchst du nicht."
     },
     "table": {
       "head": [{"en": "Place 1", "de": "Stelle 1"}, {"en": "Verb", "de": "Verb"}, {"en": "The rest", "de": "Der Rest"}],
@@ -41,8 +41,8 @@
         "de": "Im Spanischen ist die Reihenfolge ziemlich frei, und oft zeigt nur der Tonfall, dass etwas eine Frage ist. Im Deutschen zeigt es der Platz des Verbs: an zweiter Stelle in der Aussage, vorn in der Ja-Nein-Frage."
       },
       "tr": {
-        "en": "In Turkish the verb likes to come last. In a German main clause it stands second, and the rest follows. A question needs no \"mi\", the verb goes to the front.",
-        "de": "Im Türkischen steht das Verb meist am Ende. Im deutschen Hauptsatz steht es an zweiter Stelle, und der Rest folgt. Eine Frage braucht kein \"mi\", das Verb rückt nach vorn."
+        "en": "In Turkish the verb likes to come last. In a German main clause it stands second, and the rest follows. A yes or no question needs no \"mi\", the verb goes to the front.",
+        "de": "Im Türkischen steht das Verb meist am Ende. Im deutschen Hauptsatz steht es an zweiter Stelle, und der Rest folgt. Eine Ja-Nein-Frage braucht kein \"mi\", das Verb rückt nach vorn."
       }
     },
     "mix": [

@@ -96,7 +96,7 @@
         {"answer": "köpekler", "tag": "tr.case.missing-abl"},
         {"answer": "köpeklerde", "tag": "tr.case.loc-for-abl"}
       ],
-      "why": {"en": "Korkmak, to be afraid, always takes the ending -den or -dan.", "de": "Korkmak, Angst haben, verlangt immer die Endung für woher: -den, -dan, -ten oder -tan."}
+      "why": {"en": "Korkmak, to be afraid, always takes the ending for where from: -den, -dan, -ten or -tan.", "de": "Korkmak, Angst haben, verlangt immer die Endung für woher: -den, -dan, -ten oder -tan."}
     },
     {
       "id": "tr.a1.06.05", "type": "choose",
@@ -185,7 +185,7 @@
         {"answer": "kedilerde", "tag": "tr.case.loc-for-abl"},
         {"answer": "kedilerdan", "tag": "tr.harmony.two"}
       ],
-      "why": {"en": "Korkmak, to be afraid, always takes the ending -den or -dan.", "de": "Korkmak, Angst haben, verlangt immer die Endung für woher: -den, -dan, -ten oder -tan."}
+      "why": {"en": "Korkmak, to be afraid, always takes the ending for where from: -den, -dan, -ten or -tan.", "de": "Korkmak, Angst haben, verlangt immer die Endung für woher: -den, -dan, -ten oder -tan."}
     },
     {
       "id": "tr.a1.06.12", "type": "gap",
@@ -199,7 +199,7 @@
         {"answer": "otobüse", "tag": "tr.case.dat-abl-mix"},
         {"answer": "otobüstan", "tag": "tr.harmony.two"}
       ],
-      "why": {"en": "İnmek, to get off, always takes the ending -den or -dan. Its opposite binmek takes -e or -a.", "de": "İnmek, aussteigen, verlangt immer die Endung für woher: -den, -dan, -ten oder -tan. Das Gegenteil binmek verlangt -e oder -a."}
+      "why": {"en": "İnmek, to get off, always takes the ending for where from: -den, -dan, -ten or -tan. Its opposite binmek takes -e or -a.", "de": "İnmek, aussteigen, verlangt immer die Endung für woher: -den, -dan, -ten oder -tan. Das Gegenteil binmek verlangt -e oder -a."}
     },
     {
       "id": "tr.a1.06.13", "type": "gap",
@@ -227,7 +227,7 @@
         {"answer": "şarkıda", "tag": "tr.case.loc-for-abl"},
         {"answer": "şarkıden", "tag": "tr.harmony.two"}
       ],
-      "why": {"en": "Hoşlanmak, to like, always takes the ending -den or -dan.", "de": "Hoşlanmak, mögen, verlangt immer die Endung für woher: -den, -dan, -ten oder -tan."}
+      "why": {"en": "Hoşlanmak, to like, always takes the ending for where from: -den, -dan, -ten or -tan.", "de": "Hoşlanmak, mögen, verlangt immer die Endung für woher: -den, -dan, -ten oder -tan."}
     },
     {
       "id": "tr.a1.06.15", "type": "gap",

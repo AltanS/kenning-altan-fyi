@@ -15,7 +15,7 @@
    }
   },
   "en.scene.cafe.3": {
-   "hash": "c98e128aaea5fe0e",
+   "hash": "de3fa1f7d8dcbdf5",
    "solvers": {
     "claude/sonnet-5-6": [],
     "google/gemma-4-e4b": []

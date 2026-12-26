@@ -32,12 +32,12 @@
     ],
     "contrast": {
       "en": {
-        "en": "\"In\" and \"into\" show the same idea, but English often leaves it out. German always shows it. And \"on the wall\" is an der Wand, because the wall is a side and not a top.",
-        "de": "\"In\" und \"into\" zeigen denselben Unterschied, aber das Englische macht ihn oft nicht. Das Deutsche macht ihn immer. Und \"on the wall\" heißt an der Wand, denn auf heißt obendrauf."
+        "en": "\"In\" and \"into\" show the same difference, but English often says \"in\" for both. German shows it with the article: in der Küche, in die Küche. And \"on the wall\" is an der Wand, because auf means on top.",
+        "de": "\"In\" und \"into\" zeigen denselben Unterschied, aber das Englische sagt oft für beides \"in\". Das Deutsche zeigt ihn am Artikel: in der Küche, in die Küche. Und \"on the wall\" heißt an der Wand, denn auf heißt obendrauf."
       },
       "es": {
-        "en": "Spanish uses \"en\" for where and \"a\" for where to. German keeps the same small word and changes the article. For \"en\" you choose between in, auf and an.",
-        "de": "Das Spanische hat \"en\" für wo und \"a\" für wohin. Das Deutsche behält das kleine Wort und ändert den Artikel. Für \"en\" wählst du zwischen in, auf und an."
+        "en": "Spanish has \"en\" for where and \"a\" for where you go: \"en el parque\", \"al parque\". But after \"poner\" it is \"en\" too: \"poner en la nevera\". German asks where to: in den Kühlschrank. For \"en\" you choose between in, auf and an.",
+        "de": "Das Spanische hat \"en\" für wo und \"a\" für wohin man geht: \"en el parque\", \"al parque\". Aber auch nach \"poner\" steht \"en\": \"poner en la nevera\". Das Deutsche fragt hier wohin: in den Kühlschrank. Für \"en\" wählst du zwischen in, auf und an."
       },
       "tr": {
         "en": "You know this difference: \"parkta\" and \"parka\". German shows it in the article: im Park, in den Park. New is the choice between in, auf and an.",
@@ -142,7 +142,7 @@
       "accepted": ["den"],
       "wrong": [
         {"answer": "dem", "tag": "de.case.wo-wohin"},
-        {"answer": "der", "tag": "de.case.acc-article"}
+        {"answer": "der", "tag": "de.case.wo-wohin"}
       ]
     },
     {
@@ -268,7 +268,7 @@
       "accepted": ["Lena geht in den Garten.", "Lena geht [raus|hinaus] in den Garten."],
       "wrong": [
         {"answer": "Lena geht [im|in dem] Garten.", "tag": "de.case.wo-wohin"},
-        {"answer": "Lena geht in der Garten.", "tag": "de.case.acc-article"},
+        {"answer": "Lena geht in der Garten.", "tag": "de.case.wo-wohin"},
         {"answer": "Lena geht auf den Garten.", "tag": "de.prep.in-auf-an"}
       ]
     },

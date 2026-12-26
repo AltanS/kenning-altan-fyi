@@ -10,8 +10,8 @@
   "rule": {
     "short": {"en": "El libro, la mesa: learn each noun with its article. Several things: los libros, las mesas.", "de": "El libro, la mesa: Lerne jedes Nomen mit Artikel. Im Plural: los libros, las mesas."},
     "body": {
-      "en": "Every Spanish noun is masculine or feminine. The article shows which: {el libro}, {la mesa}. For \"a\" it is {un libro}, {una mesa}.\n\nMost nouns in -o are masculine, most in -a are feminine. Some go their own way: {la foto}, {la mano}, {el día}, {el problema}. With other endings only the article tells you, so learn both together: {la llave}, {el hotel}.\n\nFor several things {el} becomes {los} and {la} becomes {las}. The noun adds -s after a vowel and -es after a consonant: {libros}, {hoteles}. A final z becomes c: {luz}, {luces}.\n\nThe noun a sentence is about has its article, also when you mean the thing in general: {La música es importante.}\n\n{agua} is feminine, but {la} becomes {el} before its strong first a: {el agua}.",
-      "de": "Jedes spanische Nomen ist maskulin oder feminin. Der Artikel zeigt es: {el libro}, {la mesa}. Für \"ein\" und \"eine\" heißt es {un libro}, {una mesa}.\n\nDie meisten Nomen auf -o sind maskulin, die meisten auf -a feminin. Es gibt Ausnahmen: {la foto}, {la mano}, {el día}, {el problema}. Bei anderen Endungen hilft nur der Artikel, also lerne beides zusammen: {la llave}, {el hotel}.\n\nIm Plural wird {el} zu {los} und {la} zu {las}. Das Nomen bekommt -s nach einem Vokal und -es nach einem Konsonanten: {libros}, {hoteles}. Ein z am Ende wird zu c: {luz}, {luces}.\n\nDas Nomen, um das es im Satz geht, hat einen Artikel, auch wenn du es allgemein meinst: {La música es importante.}\n\n{agua} ist feminin, aber vor dem betonten a am Anfang wird {la} zu {el}: {el agua}."
+      "en": "Every Spanish noun is masculine or feminine. The article shows which: {el libro}, {la mesa}. For \"a\" it is {un libro}, {una mesa}.\n\nMost nouns in -o are masculine, most in -a are feminine. Some go their own way: {la foto}, {la mano}, {el día}, {el problema}. Nouns in -ción are feminine: {la canción}. Other endings often tell you nothing: {la llave}, {el hotel}.\n\nFor several things {el} becomes {los} and {la} becomes {las}. The noun adds -s after a vowel and -es after a consonant: {libros}, {hoteles}. A final z becomes c: {luz}, {luces}.\n\nThe noun a sentence is about usually has an article, also when you mean the thing in general: {La música es importante.}\n\n{agua} is feminine, but {la} becomes {el} before its strong first a: {el agua}, in the plural {las aguas}.",
+      "de": "Jedes spanische Nomen ist maskulin oder feminin. Der Artikel zeigt es: {el libro}, {la mesa}. Für \"ein\" und \"eine\" heißt es {un libro}, {una mesa}.\n\nDie meisten Nomen auf -o sind maskulin, die meisten auf -a feminin. Es gibt Ausnahmen: {la foto}, {la mano}, {el día}, {el problema}. Nomen auf -ción sind feminin: {la canción}. Andere Endungen verraten oft nichts: {la llave}, {el hotel}.\n\nIm Plural wird {el} zu {los} und {la} zu {las}. Das Nomen bekommt -s nach einem Vokal und -es nach einem Konsonanten: {libros}, {hoteles}. Ein z am Ende wird zu c: {luz}, {luces}.\n\nDas Nomen, um das es im Satz geht, hat meistens einen Artikel, auch wenn du es allgemein meinst: {La música es importante.}\n\n{agua} ist feminin, aber vor dem betonten a am Anfang wird {la} zu {el}: {el agua}, im Plural {las aguas}."
     },
     "table": {
       "head": [{"en": "How many", "de": "Anzahl"}, {"en": "masculine", "de": "maskulin"}, {"en": "feminine", "de": "feminin"}],
@@ -30,16 +30,16 @@
     ],
     "contrast": {
       "en": {
-        "en": "English has one \"the\" and no gender. In Spanish the article is a part of the word you learn. Where English says \"Music is important\", Spanish needs it too: {La música es importante.}",
+        "en": "English has one \"the\" and no gender. In Spanish you learn the article with the word. Where English says \"Music is important\", Spanish puts an article: {La música es importante.}",
         "de": "Das Englische hat nur \"the\", maskulin und feminin gibt es dort nicht. Im Spanischen lernst du den Artikel mit dem Wort. Und wo das Englische \"Music is important\" sagt, steht im Spanischen ein Artikel: {La música es importante.}"
       },
       "de": {
-        "en": "German has gender too, but often another one: \"der Tisch\" is {la mesa}, \"der Schlüssel\" is {la llave}. There is no \"das\". Learn the Spanish article anew for each word.",
-        "de": "Auch deutsche Nomen sind maskulin oder feminin, aber oft anders als im Spanischen: \"der Tisch\" ist {la mesa}, \"der Schlüssel\" ist {la llave}. Ein \"das\" gibt es nicht. Lerne den spanischen Artikel für jedes Wort neu."
+        "en": "German has \"der\", \"die\" and \"das\" for a single thing, Spanish has only {el} and {la}. They often do not match: \"der Tisch\" is {la mesa}, \"der Schlüssel\" is {la llave}. Learn the Spanish article anew for each word.",
+        "de": "Für ein Ding hat das Deutsche \"der\", \"die\" und \"das\", das Spanische nur {el} und {la}. Oft passt das nicht zusammen: \"der Tisch\" ist {la mesa}, \"der Schlüssel\" ist {la llave}. Lerne den spanischen Artikel für jedes Wort neu."
       },
       "tr": {
-        "en": "Turkish has no gender and no word for \"the\". In Spanish a noun rarely stands alone: {La casa es grande}, \"Ev büyük\". The plural -s works like -ler and -lar, but the article changes with it.",
-        "de": "Das Türkische kennt kein maskulin und feminin und hat kein Wort für \"der, die, das\". Im Spanischen steht ein Nomen selten allein: {La casa es grande}, \"Ev büyük\". Das -s im Plural funktioniert wie -ler und -lar, aber der Artikel ändert sich mit."
+        "en": "Turkish has no gender and no word for \"the\". Spanish often needs an article where Turkish has nothing: {La casa es grande}, \"Ev büyük\". The plural -s is like -ler and -lar, but it also comes after a number: {dos libros}, \"iki kitap\".",
+        "de": "Das Türkische kennt kein maskulin und feminin und hat kein Wort für \"der, die, das\". Im Spanischen steht oft ein Artikel, wo im Türkischen nichts steht: {La casa es grande}, \"Ev büyük\". Das -s im Plural ist wie -ler und -lar, steht aber auch nach einer Zahl: {dos libros}, \"iki kitap\"."
       }
     }
   },

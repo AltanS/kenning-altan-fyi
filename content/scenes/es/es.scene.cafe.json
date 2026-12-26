@@ -68,7 +68,7 @@
         "gloss": {"en": "No, thank you. A water, please.", "de": "Nein, danke. Ein Wasser, bitte.", "tr": "Hayır, teşekkürler. Bir su, lütfen."},
         "accepted": ["No, gracias. Un agua, por favor.", "No, gracias. [Una botella|Un vaso] de agua, por favor.", "No, gracias. Agua, por favor."],
         "wrong": [
-          {"answer": "No, gracias. Una agua, por favor.", "tag": "es.gender.article"}
+          {"answer": "No, gracias. Un botella de agua, por favor.", "tag": "es.gender.article"}
         ]
       }
     },

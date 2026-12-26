@@ -8,10 +8,10 @@
   "goal": {"en": "Say what you are doing now, and what you are not doing.", "de": "Du sagst, was du gerade tust und was nicht."},
   "requires": ["tr.a1.01", "tr.a1.02"],
   "rule": {
-    "short": {"en": "Stem, then ı, i, u or ü, then -yor, then the person: gel, geliyor, geliyorum. Not: gelmiyorum.", "de": "Stamm, dann ı, i, u oder ü, dann -yor, dann die Person: gel, geliyor, geliyorum. Verneint: gelmiyorum."},
+    "short": {"en": "Stem, then ı, i, u or ü, then -yor, then the person: gel, geliyor, geliyorum. With \"not\": gelmiyorum.", "de": "Stamm, dann ı, i, u oder ü, dann -yor, dann die Person: gel, geliyor, geliyorum. Verneint: gelmiyorum."},
     "body": {
-      "en": "For what happens now, the verb takes {-yor}. Take {-mek} or {-mak} off to get the stem: {gelmek}, {gel}.\n\nOne vowel stands before {-yor}, and it follows the last vowel of the stem: {geliyor}, {alıyor}, {okuyor}, {görüyor}. A stem that ends in a or e gives up that vowel: {beklemek}, {bekliyor}.\n\n{-yor} itself never changes. After it comes the person: {geliyorum}, I, {geliyorsun}, you, {geliyor}, he or she, {geliyoruz}, we.\n\nFor \"not\", {-mi-}, {-mı-}, {-mu-} or {-mü-} stands before {-yor}: {gelmiyorum}.\n\nThe verb closes the sentence, and a thing without an ending stands right before it: {çay içiyorum}.",
-      "de": "Für das, was jetzt passiert, bekommt das Verb {-yor}. Für den Stamm lässt du {-mek} oder {-mak} weg: {gelmek}, {gel}.\n\nVor {-yor} steht ein Vokal, und er richtet sich nach dem letzten Vokal im Stamm: {geliyor}, {alıyor}, {okuyor}, {görüyor}. Endet der Stamm auf a oder e, fällt dieser Vokal weg: {beklemek}, {bekliyor}.\n\n{-yor} selbst bleibt immer gleich. Danach kommt die Person: {geliyorum}, ich, {geliyorsun}, du, {geliyor}, er oder sie, {geliyoruz}, wir.\n\nFür \"nicht\" steht {-mi-}, {-mı-}, {-mu-} oder {-mü-} vor {-yor}: {gelmiyorum}.\n\nDas Verb steht am Ende, und eine Sache ohne Endung steht direkt davor: {çay içiyorum}."
+      "en": "For what happens now, the verb takes {-yor}. Take {-mek} or {-mak} off to get the stem: {gelmek}, {gel}.\n\nOne vowel stands before {-yor}, and it follows the last vowel of the stem: {geliyor}, {alıyor}, {görüyor}. If the stem already ends in ı, i, u or ü, nothing is added: {oku}, {okuyor}. A stem that ends in a or e gives up that vowel, and the one before it decides: {beklemek}, {bekliyor}, {oynamak}, {oynuyor}.\n\n{-yor} itself never changes. After it comes the person: {geliyorum}, I, {geliyorsun}, you, {geliyor}, he or she, {geliyoruz}, we.\n\nFor \"not\", {-mi-}, {-mı-}, {-mu-} or {-mü-} stands before {-yor}: {gelmiyorum}. The stem stays whole there: {anlamak}, {anlamıyorum}.\n\nThe verb usually closes the sentence, and a thing without an ending stands right before it: {çay içiyorum}.",
+      "de": "Für das, was jetzt passiert, bekommt das Verb {-yor}. Für den Stamm lässt du {-mek} oder {-mak} weg: {gelmek}, {gel}.\n\nVor {-yor} steht ein Vokal, und er richtet sich nach dem letzten Vokal im Stamm: {geliyor}, {alıyor}, {görüyor}. Endet der Stamm schon auf ı, i, u oder ü, kommt kein Vokal dazu: {oku}, {okuyor}. Endet der Stamm auf a oder e, fällt dieser Vokal weg, und der davor entscheidet: {beklemek}, {bekliyor}, {oynamak}, {oynuyor}.\n\n{-yor} selbst bleibt immer gleich. Danach kommt die Person: {geliyorum}, ich, {geliyorsun}, du, {geliyor}, er oder sie, {geliyoruz}, wir.\n\nFür \"nicht\" steht {-mi-}, {-mı-}, {-mu-} oder {-mü-} vor {-yor}: {gelmiyorum}. Der Stamm bleibt dabei ganz: {anlamak}, {anlamıyorum}.\n\nDas Verb steht meistens am Ende, und eine Sache ohne Endung steht direkt davor: {çay içiyorum}."
     },
     "table": {
       "head": [{"en": "Who", "de": "Wer"}, {"en": "come", "de": "kommen"}, {"en": "wait", "de": "warten"}, {"en": "not come", "de": "nicht kommen"}],
@@ -244,7 +244,7 @@
       "accepted": ["oynuyoruz"],
       "wrong": [
         {"answer": "oynayoruz", "tag": "tr.yor.vowel"},
-        {"answer": "oynıyoruz", "tag": "tr.harmony.four"},
+        {"answer": "oynıyoruz", "tag": "tr.yor.vowel"},
         {"answer": "oynuyor", "tag": "tr.yor.person"}
       ]
     },

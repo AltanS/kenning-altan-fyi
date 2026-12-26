@@ -86,7 +86,7 @@
    }
   },
   "en.a1.12.12": {
-   "hash": "7f605320a7a070b6",
+   "hash": "334b4a440b413497",
    "solvers": {
     "claude/sonnet-5-6": [],
     "google/gemma-4-e4b": []

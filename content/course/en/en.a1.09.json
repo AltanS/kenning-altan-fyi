@@ -9,12 +9,12 @@
   "requires": ["en.a1.04"],
   "rule": {
     "short": {
-      "en": "After can and must comes the plain verb. After want and would like comes to: I want to go.",
-      "de": "Nach can und must steht die Grundform. Nach want und would like steht to: I want to go."
+      "en": "After can and must the next verb follows directly. After want and would like it takes to: I want to go.",
+      "de": "Nach can und must folgt das nächste Verb direkt, nach want und would like mit to: I want to go."
     },
     "body": {
-      "en": "{can} says that somebody is able to do something or may do it: {I can swim.} {You can pay here.} {must} says that it is necessary: {I must work today.} After both the next verb follows directly.\n\nThese two never change: {she can}, {he must}. They make questions and negatives alone: {Can you help me?} {I can't come.}\n\n{want} is a normal verb, and the next verb takes {to}: {I want to go home.} {She wants to sleep.} Its question needs a helper: {Do you want to come?}\n\n{would like} means the same as want, but it is more polite. In speech it gets short: {I'd like to pay.} {Would you like to sit down?}",
-      "de": "{can} heißt, dass jemand etwas kann oder darf: {I can swim.} {You can pay here.} {must} heißt, dass etwas nötig ist: {I must work today.} Nach beiden folgt das nächste Verb direkt.\n\nDie zwei ändern sich nie: {she can}, {he must}. Frage und Verneinung bilden sie selbst: {Can you help me?} {I can't come.}\n\n{want} ist ein normales Verb, und das nächste Verb bekommt {to}: {I want to go home.} {She wants to sleep.} Die Frage braucht ein Hilfsverb: {Do you want to come?}\n\n{would like} heißt dasselbe wie want, ist aber höflicher. Beim Sprechen wird es kurz: {I'd like to pay.} {Would you like to sit down?}"
+      "en": "{can} says that somebody is able to do something or may do it: {I can swim.} {You can pay here.} {must} says that it is necessary: {I must work today.} After both the next verb follows directly.\n\nThese two are the same for every person: {she can}, {he must}. They make questions and negatives alone: {Can you help me?} {I can't come.}\n\n{want} is a normal verb, and the next verb takes {to}: {I want to go home.} {She wants to sleep.} Its question needs a helper: {Do you want to come?}\n\n{would like} means the same as want, but it is more polite. In speech it gets short: {I'd like to pay.} {Would you like to sit down?} Before a thing there is no {to}: {I'd like a tea.}",
+      "de": "{can} heißt, dass jemand etwas kann oder darf: {I can swim.} {You can pay here.} {must} heißt, dass etwas nötig ist: {I must work today.} Nach beiden folgt das nächste Verb direkt.\n\nDie zwei sind bei jeder Person gleich: {she can}, {he must}. Frage und Verneinung bilden sie selbst: {Can you help me?} {I can't come.}\n\n{want} ist ein normales Verb, und das nächste Verb bekommt {to}: {I want to go home.} {She wants to sleep.} Die Frage braucht ein Hilfsverb: {Do you want to come?}\n\n{would like} heißt dasselbe wie want, ist aber höflicher. Beim Sprechen wird es kurz: {I'd like to pay.} {Would you like to sit down?} Vor einer Sache steht kein {to}: {I'd like a tea.}"
     },
     "table": {
       "head": [{"en": "Statement", "de": "Aussage"}, {"en": "Question", "de": "Frage"}, {"en": "No", "de": "Verneinung"}],

@@ -13,8 +13,8 @@
       "de": "Eines von vielen: a oder an. Das, was ihr beide kennt: the. Allgemeines: kein Artikel."
     },
     "body": {
-      "en": "{a} is one of many, or one that is new in the conversation: {a car}. Before a vowel sound it becomes {an}: {an apple}, {an hour}. The sound counts, not the letter: {a university} starts like {you}.\n\n{the} is the one that both of you know, or the only one: {the door}, {the sun}. It never changes.\n\nThings in general take no small word: {Life is beautiful.} Languages do not either: {English is easy.}\n\nJobs always take {a} or {an}: {She is a teacher.}\n\nSeveral things end in -s, also after a number: {two cars}. Some words have a form of their own: {child, children}, {foot, feet}.",
-      "de": "{a} steht für eines von vielen oder für etwas, das im Gespräch neu ist: {a car}. Vor einem gesprochenen Vokal wird daraus {an}: {an apple}, {an hour}. Es zählt der Laut, nicht der Buchstabe: {a university} beginnt wie {you}.\n\n{the} steht für das, was ihr beide kennt oder was es nur einmal gibt: {the door}, {the sun}. Es ändert sich nie.\n\nAllgemeines steht ohne Artikel: {Life is beautiful.} Sprachen auch: {English is easy.}\n\nBerufe stehen immer mit {a} oder {an}: {She is a teacher.}\n\nIm Plural enden Nomen auf -s, auch nach einer Zahl: {two cars}. Manche Wörter haben eine eigene Form: {child, children}, {foot, feet}."
+      "en": "{a} is one of many, or one that is new in the conversation: {a car}. Before a vowel sound it becomes {an}: {an apple}, {an hour}. The sound counts, not the letter: {a university} starts like {you}.\n\n{the} is the one that both of you know, or the only one: {the door}, {the sun}. It never changes.\n\nThings in general take no small word: {Life is beautiful.} Languages do not either: {English is easy.}\n\nThe job of one person takes {a} or {an}: {She is a teacher.} Several people take no small word: {They are teachers.}\n\nFor several things the word ends in -s, also after a number: {two cars}. Some words have a form of their own: {child, children}, {foot, feet}.",
+      "de": "{a} steht für eines von vielen oder für etwas, das im Gespräch neu ist: {a car}. Vor einem gesprochenen Vokal wird daraus {an}: {an apple}, {an hour}. Es zählt der Laut, nicht der Buchstabe: {a university} beginnt wie {you}.\n\n{the} steht für das, was ihr beide kennt oder was es nur einmal gibt: {the door}, {the sun}. Es ändert sich nie.\n\nAllgemeines steht ohne Artikel: {Life is beautiful.} Sprachen auch: {English is easy.}\n\nBei einer Person steht vor dem Beruf {a} oder {an}: {She is a teacher.} Bei mehreren steht kein Artikel: {They are teachers.}\n\nIm Plural enden Nomen auf -s, auch nach einer Zahl: {two cars}. Manche Wörter haben eine eigene Form: {child, children}, {foot, feet}."
     },
     "table": {
       "head": [{"en": "One", "de": "Eins"}, {"en": "Several", "de": "Mehrere"}],
@@ -44,7 +44,7 @@
         "de": "Bei Berufen steht im Deutschen kein Artikel: \"Sie ist Lehrerin.\" Im Englischen schon: She is a teacher. Und der, die, das heißen hier immer the."
       },
       "es": {
-        "en": "Spanish says \"la vida\" and \"el inglés\" when it means the thing in general. English leaves the out: Life is beautiful. With jobs it is the other way round: \"es profesora\", but She is a teacher.",
+        "en": "Spanish says \"la vida\" and \"el inglés\" when it means the thing in general. English has no small word there: Life is beautiful. With jobs it is the other way round: \"es profesora\", but She is a teacher.",
         "de": "Das Spanische sagt \"la vida\" und \"el inglés\", auch wenn es allgemein gemeint ist. Das Englische lässt the weg: Life is beautiful. Bei Berufen ist es umgekehrt: \"es profesora\", aber She is a teacher."
       },
       "tr": {

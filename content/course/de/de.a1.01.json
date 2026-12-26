@@ -9,12 +9,12 @@
   "requires": [],
   "rule": {
     "short": {
-      "en": "The verb follows the person: ich bin, du bist, Sie sind. The word for the person always stays.",
-      "de": "Das Verb richtet sich nach der Person: ich bin, du bist, Sie sind. Das Wort für die Person steht immer dabei."
+      "en": "The verb changes with the person: ich bin, du bist, Sie sind. Do not leave out the word for the person.",
+      "de": "Das Verb richtet sich nach der Person: ich bin, du bist, Sie sind. Lass das Wort für die Person nicht weg."
     },
     "body": {
-      "en": "To say who or how somebody is, German uses {sein}. It has a form for each person: {ich bin}, {du bist}, {er ist}.\n\nThe word for the person stays, also when it is clear who is meant: {Das ist Marta. Sie kommt aus Spanien.}\n\nEnglish \"you\" is three words in German. {du} is one friend, relative or child. {ihr} is several of them. {Sie}, with a capital letter, is for adults you do not know well. It takes the same verb form as {wir}: {Woher kommen Sie?}\n\nAge goes with {sein} too: {Ich bin 30 Jahre alt.} For your name you use {heißen}: {Ich heiße Lisa.}",
-      "de": "Wer oder wie jemand ist, sagst du mit {sein}. Es hat für jede Person eine eigene Form: {ich bin}, {du bist}, {er ist}.\n\nDas Wort für die Person steht immer dabei, auch wenn klar ist, wer gemeint ist: {Das ist Marta. Sie kommt aus Spanien.}\n\n{du} sagst du zu einem Freund, einem Verwandten oder einem Kind, {ihr} zu mehreren von ihnen. {Sie}, mit großem S, sagst du zu Erwachsenen, die du nicht gut kennst. Das Verb hat dann dieselbe Form wie bei {wir}: {Woher kommen Sie?}\n\nAuch das Alter steht mit {sein}: {Ich bin 30 Jahre alt.} Deinen Namen nennst du mit {heißen}: {Ich heiße Lisa.}"
+      "en": "To say who or how somebody is, German uses {sein}. The form changes with the person: {ich bin}, {du bist}, {er ist}.\n\nThe word for the person stays, also when it is clear who is meant: {Das ist Marta. Sie kommt aus Spanien.}\n\nEnglish \"you\" is three words in German. {du} is one friend, relative or child. {ihr} is several of them. {Sie}, with a capital letter, is for adults you do not know well. It takes the same verb form as {wir}: {Woher kommen Sie?}\n\nAge goes with {sein} too: {Ich bin 30 Jahre alt.} For your name you use {heißen}: {Ich heiße Lisa.}",
+      "de": "Wer oder wie jemand ist, sagst du mit {sein}. Die Form richtet sich nach der Person: {ich bin}, {du bist}, {er ist}.\n\nDas Wort für die Person lässt du nicht weg, auch wenn klar ist, wer gemeint ist: {Das ist Marta. Sie kommt aus Spanien.}\n\n{du} sagst du zu einem Freund, einem Verwandten oder einem Kind, {ihr} zu mehreren von ihnen. {Sie}, mit großem S, sagst du zu Erwachsenen, die du nicht gut kennst. Das Verb hat dann dieselbe Form wie bei {wir}: {Woher kommen Sie?}\n\nAuch das Alter steht mit {sein}: {Ich bin 30 Jahre alt.} Deinen Namen nennst du mit {heißen}: {Ich heiße Lisa.}"
     },
     "table": {
       "head": [{"en": "Person", "de": "Person"}, {"en": "sein", "de": "sein"}, {"en": "heißen", "de": "heißen"}, {"en": "kommen", "de": "kommen"}],
@@ -115,7 +115,7 @@
         {"answer": "Sie Lehrerin.", "tag": "de.verb.sein-person"},
         {"answer": "Ist Lehrerin.", "tag": "de.pron.missing"}
       ],
-      "why": {"en": "Jobs stand without ein or eine in German.", "de": "Berufe stehen im Deutschen meist ohne ein oder eine."}
+      "why": {"en": "Jobs usually stand without ein or eine in German.", "de": "Berufe stehen im Deutschen meist ohne ein oder eine."}
     },
     {
       "id": "de.a1.01.07", "type": "gap",
@@ -136,7 +136,7 @@
       "wrong": [
         {"answer": "[bin|sind|sein]", "tag": "de.verb.sein-person"}
       ],
-      "why": {"en": "Jobs stand without ein or eine in German.", "de": "Berufe stehen im Deutschen meist ohne ein oder eine."}
+      "why": {"en": "Jobs usually stand without ein or eine in German.", "de": "Berufe stehen im Deutschen meist ohne ein oder eine."}
     },
     {
       "id": "de.a1.01.09", "type": "gap",
@@ -147,7 +147,7 @@
       "wrong": [
         {"answer": "[sind|bist|sein|seit]", "tag": "de.verb.sein-person"}
       ],
-      "why": {"en": "Seid with d is a form of sein. Seit with t means since.", "de": "Seid mit d gehört zu sein. Seit mit t ist ein anderes Wort und steht vor einer Zeitangabe: seit Montag."}
+      "why": {"en": "Seid with d is a form of sein. Seit with t is another word and stands before a time: seit Montag, since Monday.", "de": "Seid mit d gehört zu sein. Seit mit t ist ein anderes Wort und steht vor einer Zeitangabe: seit Montag."}
     },
     {
       "id": "de.a1.01.10", "type": "gap",
@@ -295,7 +295,7 @@
         {"answer": "Anna Ärztin.", "tag": "de.verb.sein-person"},
         {"answer": "Anna [bin|sind|bist] Ärztin.", "tag": "de.verb.sein-person"}
       ],
-      "why": {"en": "Jobs stand without ein or eine in German. For a woman the word usually ends in -in.", "de": "Berufe stehen im Deutschen meist ohne ein oder eine. Bei einer Frau endet das Wort meist auf -in."}
+      "why": {"en": "Jobs usually stand without ein or eine in German. For a woman the word usually ends in -in.", "de": "Berufe stehen im Deutschen meist ohne ein oder eine. Bei einer Frau endet das Wort meist auf -in."}
     },
     {
       "id": "de.a1.01.25", "type": "translate",

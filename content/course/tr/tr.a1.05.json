@@ -33,7 +33,7 @@
     "contrast": {
       "en": {"en": "English says \"to school\" but only \"home\". Turkish always uses the ending, also for home: {eve}.", "de": "Im Englischen heißt es \"to school\", aber nur \"home\". Das Türkische nutzt immer die Endung, auch bei nach Hause: {eve}."},
       "de": {"en": "German chooses between \"nach\", \"zu\", \"in\" and \"auf\". Turkish has one ending for all of them.", "de": "Im Deutschen wählst du zwischen nach, zu, in und auf. Im Türkischen gibt es dafür eine einzige Endung."},
-      "es": {"en": "Spanish puts \"a\" before the noun and keeps the article: \"a la escuela\". Turkish has no article, and the ending comes after the noun.", "de": "Im Spanischen steht \"a\" vor dem Nomen, mit Artikel: \"a la escuela\". Das Türkische hat keinen Artikel, und die Endung steht hinter dem Nomen."}
+      "es": {"en": "Spanish puts \"a\" before the noun and keeps the article: \"a la escuela\". Turkish has no word for \"la\", and the ending comes after the noun.", "de": "Im Spanischen steht \"a\" vor dem Nomen, mit Artikel: \"a la escuela\". Das Türkische hat kein Wort für \"la\", und die Endung steht hinter dem Nomen."}
     },
     "mix": [
       {"target": "Okul|da|yım.", "gloss": {"en": "I am at school.", "de": "Ich bin in der Schule.", "es": "Estoy en la escuela."}, "says": {"en": "You are there already.", "de": "Du bist schon dort."}},
@@ -126,7 +126,7 @@
         {"answer": "işa", "tag": "tr.harmony.two"},
         {"answer": "iş", "tag": "tr.case.missing-dat"}
       ],
-      "why": {"en": "Başlamak, to start, always takes the ending -e or -a.", "de": "Başlamak, anfangen, verlangt immer die Endung -e oder -a."}
+      "why": {"en": "With başlamak, to start, the thing that you start takes the ending -e or -a.", "de": "Bei başlamak, anfangen, bekommt das, was du anfängst, die Endung -e oder -a."}
     },
     {
       "id": "tr.a1.05.08", "type": "gap",

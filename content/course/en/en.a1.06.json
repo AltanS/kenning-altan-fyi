@@ -9,12 +9,12 @@
   "requires": ["en.a1.02", "en.a1.03"],
   "rule": {
     "short": {
-      "en": "The word follows the owner: his for him, her for her. A name takes 's: Anna's car.",
+      "en": "Look at the owner: his goes with he, her goes with she. A name takes 's: Anna's car.",
       "de": "Das Wort richtet sich nach dem Besitzer: his bei he, her bei she. Ein Name bekommt 's: Anna's car."
     },
     "body": {
-      "en": "Look at the owner, not at the thing. {he} has {his}, {she} has {her}, {they} have {their}: {Tom and his sister}, {Emma and her brother}. The word stays the same before several things: {my book}, {my books}.\n\nWhen you name the owner, the owner comes first and takes 's: {Anna's car}, {my father's house}. After an -s for several people the apostrophe is enough: {my parents' house}.\n\nTo say what somebody has, there are two ways: {I have a car} and {I've got a car}. They mean the same. Only the question and the negative differ: {Do you have a car?} {Have you got a car?} {I don't have a car.} {I haven't got a car.}",
-      "de": "Schau auf den Besitzer, nicht auf die Sache. Zu {he} gehört {his}, zu {she} {her}, zu {they} {their}: {Tom and his sister}, {Emma and her brother}. Auch vor einem Plural bleibt das Wort gleich: {my book}, {my books}.\n\nWenn du den Besitzer nennst, steht er vorn und bekommt 's: {Anna's car}, {my father's house}. Nach dem -s im Plural reicht der Apostroph: {my parents' house}.\n\nWas jemand hat, sagst du auf zwei Arten: {I have a car} und {I've got a car}. Beides heißt dasselbe. Nur Frage und Verneinung sind verschieden: {Do you have a car?} {Have you got a car?} {I don't have a car.} {I haven't got a car.}"
+      "en": "Look at the owner, not at the thing. {he} has {his}, {she} has {her}, {they} have {their}: {Tom and his sister}, {Emma and her brother}. The word stays the same before several things: {my book}, {my books}.\n\nWhen you name the owner, the owner comes first and takes 's: {Anna's car}, {my father's house}. After an -s for several people the apostrophe is enough: {my parents' house}.\n\nTo say what somebody has, there are two ways: {I have a car} and {I've got a car}. They mean the same, but they make questions and negatives in different ways: {Do you have a car?} {Have you got a car?} {I don't have a car.} {I haven't got a car.}",
+      "de": "Schau auf den Besitzer, nicht auf die Sache. Zu {he} gehört {his}, zu {she} {her}, zu {they} {their}: {Tom and his sister}, {Emma and her brother}. Auch vor einem Plural bleibt das Wort gleich: {my book}, {my books}.\n\nWenn du den Besitzer nennst, steht er vorn und bekommt 's: {Anna's car}, {my father's house}. Nach dem -s im Plural reicht der Apostroph: {my parents' house}.\n\nWas jemand hat, sagst du auf zwei Arten: {I have a car} und {I've got a car}. Beides heißt dasselbe, aber Frage und Verneinung bildest du verschieden: {Do you have a car?} {Have you got a car?} {I don't have a car.} {I haven't got a car.}"
     },
     "table": {
       "head": [{"en": "Person", "de": "Person"}, {"en": "Before a thing", "de": "Vor einer Sache"}],

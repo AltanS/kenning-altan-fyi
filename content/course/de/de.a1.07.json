@@ -13,8 +13,8 @@
       "de": "Das Modalverb steht an zweiter Stelle, das andere Verb ganz am Ende: Ich muss heute arbeiten."
     },
     "body": {
-      "en": "{können}, {müssen}, {wollen} and {möchten} say that you can, must, want to or would like to do something. They are called modal verbs.\n\nThe modal verb takes the second place. The other verb keeps its basic form with -en and closes the sentence: {Ich muss heute arbeiten.} Everything else stands in between. No {zu} comes before it: {Ali kann schwimmen.}\n\nIn a yes or no question the modal verb comes first: {Kannst du morgen kommen?}\n\nWith {ich} and {er} these verbs have the same form, without -t: {ich kann}, {er kann}. The vowel changes too: {können}, {ich kann}, but {wir können}. {möchten} keeps its vowel: {ich möchte}, {er möchte}.",
-      "de": "Mit {können}, {müssen}, {wollen} und {möchten} sagst du, was jemand kann, muss, will oder gern tun würde. Sie heißen Modalverben.\n\nDas Modalverb steht an zweiter Stelle. Das andere Verb behält seine Grundform mit -en und steht am Ende: {Ich muss heute arbeiten.} Alles andere steht dazwischen. Vor dem zweiten Verb steht kein {zu}: {Ali kann schwimmen.}\n\nIn einer Ja-Nein-Frage steht das Modalverb vorn: {Kannst du morgen kommen?}\n\nBei {ich} und {er} haben diese Verben die gleiche Form, ohne -t: {ich kann}, {er kann}. Auch der Vokal ändert sich: {können}, {ich kann}, aber {wir können}. {möchten} behält seinen Vokal: {ich möchte}, {er möchte}."
+      "en": "{können}, {müssen}, {wollen} and {möchten} say that you can, must, want to or would like to do something. They are called modal verbs.\n\nThe modal verb takes the second place. The other verb keeps its basic form, such as {arbeiten}, and closes the sentence: {Ich muss heute arbeiten.} The rest stands in between. There is no {zu} before the second verb: {Ali kann schwimmen.}\n\nIn a yes or no question the modal verb comes first: {Kannst du morgen kommen?}\n\nWith {ich} and {er} these verbs have the same form, without -t: {ich kann}, {er kann}. With {ich}, {du} and {er} the vowel changes too: {du kannst}, but {wir können}. {möchten} keeps its vowel: {ich möchte}, {er möchte}.",
+      "de": "Mit {können}, {müssen}, {wollen} und {möchten} sagst du, was jemand kann, muss, will oder gern tun würde. Sie heißen Modalverben.\n\nDas Modalverb steht an zweiter Stelle. Das andere Verb bleibt in der Grundform, zum Beispiel {arbeiten}, und steht am Ende: {Ich muss heute arbeiten.} Der Rest steht dazwischen. Vor dem zweiten Verb steht kein {zu}: {Ali kann schwimmen.}\n\nIn einer Ja-Nein-Frage steht das Modalverb vorn: {Kannst du morgen kommen?}\n\nBei {ich} und {er} haben diese Verben die gleiche Form, ohne -t: {ich kann}, {er kann}. Bei {ich}, {du} und {er} ändert sich auch der Vokal: {du kannst}, aber {wir können}. {möchten} behält seinen Vokal: {ich möchte}, {er möchte}."
     },
     "table": {
       "head": [{"en": "Person", "de": "Person"}, {"en": "can", "de": "können"}, {"en": "must", "de": "müssen"}, {"en": "want to", "de": "wollen"}, {"en": "would like to", "de": "möchten"}],
@@ -35,8 +35,8 @@
     ],
     "contrast": {
       "en": {
-        "en": "English keeps the two verbs together: \"I must work today\". German puts everything else between them. And ich will means \"I want to\", it does not speak about the future.",
-        "de": "Im Englischen bleiben die zwei Verben zusammen: \"I must work today\". Im Deutschen steht alles andere dazwischen. Und ich will heißt \"I want to\" und hat nichts mit der Zukunft zu tun."
+        "en": "English keeps the two verbs together: \"I must work today\". German puts the rest of the sentence between them. And ich will means \"I want to\", it does not speak about the future.",
+        "de": "Im Englischen bleiben die zwei Verben zusammen: \"I must work today\". Im Deutschen steht der Rest des Satzes dazwischen. Und ich will heißt \"I want to\" und hat nichts mit der Zukunft zu tun."
       },
       "es": {
         "en": "In Spanish the two verbs stay close: \"tengo que trabajar hoy\". In German the second one waits for the end. The \"que\" of \"tener que\" has no partner in German.",

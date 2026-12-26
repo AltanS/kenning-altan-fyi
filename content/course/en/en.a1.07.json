@@ -13,8 +13,8 @@
       "de": "Jetzt: am, are oder is mit -ing. Jeden Tag: die einfache Form. I am working now, I work every day."
     },
     "body": {
-      "en": "English has two forms for the present. For something that is happening now, use {am}, {are} or {is} and the verb with -ing: {I am cooking.} {She is reading.}\n\nFor habits and for things that are always true, use the simple form: {I cook every day.} {She reads in bed.}\n\nTime words help you. {now} and {at the moment} go with -ing. {always}, {usually} and {every day} go with the simple form.\n\nIn a question {am}, {are} or {is} comes first: {Are you working?} To say no, add {not}: {He isn't working today.}\n\nSome verbs name a state and not an action: {know}, {want}, {need}, {like}, {understand}. They stay simple, also for now: {I know the answer.}",
-      "de": "Das Englische hat zwei Formen für die Gegenwart. Für etwas, das gerade passiert, stehen {am}, {are} oder {is} und das Verb mit -ing: {I am cooking.} {She is reading.}\n\nFür Gewohnheiten und für das, was immer gilt, steht die einfache Form: {I cook every day.} {She reads in bed.}\n\nZeitwörter helfen dir. {now} und {at the moment} passen zu -ing. {always}, {usually} und {every day} passen zur einfachen Form.\n\nIn der Frage kommt {am}, {are} oder {is} zuerst: {Are you working?} Für die Verneinung kommt {not} dazu: {He isn't working today.}\n\nManche Verben nennen einen Zustand und keine Handlung: {know}, {want}, {need}, {like}, {understand}. Sie stehen immer in der einfachen Form, auch für jetzt: {I know the answer.}"
+      "en": "English has two forms for the present. For something that is happening now, use {am}, {are} or {is} and the verb with -ing: {I am cooking.} {She is reading.}\n\nFor habits and for things that are always true, use the simple form: {I cook every day.} {She reads in bed.}\n\nTime words help you. {now} and {at the moment} usually go with -ing. {always}, {usually} and {every day} go with the simple form.\n\nIn a question {am}, {are} or {is} comes before the person: {Are you working?} {What are you reading?} To say no, add {not}: {He isn't working today.}\n\nSome verbs name a state and not an action: {know}, {want}, {need}, {like}, {understand}. They take the simple form, also for now: {I know the answer.}",
+      "de": "Das Englische hat zwei Formen für die Gegenwart. Für etwas, das gerade passiert, stehen {am}, {are} oder {is} und das Verb mit -ing: {I am cooking.} {She is reading.}\n\nFür Gewohnheiten und für das, was immer gilt, steht die einfache Form: {I cook every day.} {She reads in bed.}\n\nZeitwörter helfen dir. {now} und {at the moment} passen meist zu -ing. {always}, {usually} und {every day} passen zur einfachen Form.\n\nIn der Frage steht {am}, {are} oder {is} vor der Person: {Are you working?} {What are you reading?} Für die Verneinung kommt {not} dazu: {He isn't working today.}\n\nManche Verben nennen einen Zustand und keine Handlung: {know}, {want}, {need}, {like}, {understand}. Sie stehen in der einfachen Form, auch für jetzt: {I know the answer.}"
     },
     "table": {
       "head": [{"en": "Now", "de": "Jetzt"}, {"en": "Every day", "de": "Jeden Tag"}],
@@ -37,12 +37,12 @@
     ],
     "contrast": {
       "de": {
-        "en": "German has one form for both: \"ich arbeite\". English makes you choose. If you can add \"gerade\", take am, are or is with -ing.",
-        "de": "Das Deutsche hat für beides eine Form: \"ich arbeite\". Im Englischen musst du wählen. Wenn \"gerade\" passt, nimm am, are oder is mit -ing."
+        "en": "German has one form for both: \"ich arbeite\". English makes you choose. If you can add \"gerade\", it is usually am, are or is with -ing.",
+        "de": "Das Deutsche hat für beides eine Form: \"ich arbeite\". Im Englischen musst du wählen. Wenn \"gerade\" passt, steht meist am, are oder is mit -ing."
       },
       "es": {
-        "en": "\"Estoy trabajando\" and I am working match. But in Spanish \"trabajo\" can also mean now. In English the simple form cannot: for now you need -ing.",
-        "de": "\"Estoy trabajando\" und I am working passen zusammen. Im Spanischen kann aber auch \"trabajo\" jetzt bedeuten. Im Englischen geht das nicht: Für jetzt brauchst du -ing."
+        "en": "\"Estoy trabajando\" and I am working match. But in Spanish \"trabajo\" can also mean now. In English I work is for every day, and for now you say I am working.",
+        "de": "\"Estoy trabajando\" und I am working passen zusammen. Im Spanischen kann aber auch \"trabajo\" jetzt bedeuten. Im Englischen steht I work für jeden Tag, und für jetzt sagst du I am working."
       },
       "tr": {
         "en": "Turkish \"çalışıyorum\" can mean now and also every day. English has a form for each. With always or every day the -ing form does not fit: I work every day.",

@@ -10,7 +10,7 @@
   "rule": {
     "short": {"en": "Lo, la, los, las stand before the verb: lo compro. Before a person as object stands a: veo a Ana.", "de": "Lo, la, los, las stehen vor dem Verb: lo compro. Vor einer Person als Objekt steht a: veo a Ana."},
     "body": {
-      "en": "When you do not want to repeat a noun, a small word stands for it: {¿El pan? Lo compro yo.} It follows the noun: {lo} for {el pan}, {la} for {la leche}, {los} and {las} for several.\n\nIts place is before the verb, not after it: {Lo compro.} {no} goes before both: {No lo compro.}\n\nWith a second verb in its basic form there are two good places. The small word stands before the first verb, or it hangs on the end of the second: {Lo quiero comprar} and {Quiero comprarlo} mean the same.\n\nThe second point is about people. When the object is a certain person, {a} stands before it: {Veo a María.} {Llamo a mi madre.} With {el} it becomes {al}: {Espero al médico.} A thing has no {a}: {Veo la casa.}",
+      "en": "When you do not want to repeat a noun, a small word stands for it: {¿El pan? Lo compro yo.} It matches the noun: {lo} for {el pan}, {la} for {la leche}, {los} and {las} for several.\n\nIts place is before the verb, not after it: {Lo compro.} {no} goes before both: {No lo compro.}\n\nWith a second verb in its basic form there are two good places. The small word stands before the first verb, or it hangs on the end of the second: {Lo quiero comprar} and {Quiero comprarlo} mean the same.\n\nThe second point is about people. When the object is a certain person, {a} stands before it: {Veo a María.} {Llamo a mi madre.} With {el} it becomes {al}: {Espero al médico.} A thing has no {a}: {Veo la casa.}",
       "de": "Wenn du ein Nomen nicht wiederholen willst, steht ein kleines Wort dafür: {¿El pan? Lo compro yo.} Es richtet sich nach dem Nomen: {lo} für {el pan}, {la} für {la leche}, {los} und {las} für mehrere.\n\nEs steht vor dem Verb, nicht dahinter: {Lo compro.} {no} steht noch davor: {No lo compro.}\n\nKommt ein zweites Verb in der Grundform dazu, gibt es zwei Plätze. Das kleine Wort steht vor dem ersten Verb, oder es hängt am Ende des zweiten: {Lo quiero comprar} und {Quiero comprarlo} heißen dasselbe.\n\nDer zweite Punkt betrifft Menschen. Ist das Objekt eine bestimmte Person, steht {a} davor: {Veo a María.} {Llamo a mi madre.} Mit {el} wird daraus {al}: {Espero al médico.} Vor einer Sache steht kein {a}: {Veo la casa.}"
     },
     "table": {
@@ -34,12 +34,12 @@
         "de": "Das Englische stellt \"it\" hinter das Verb: \"I buy it\". Das Spanische stellt es davor: {lo compro}. Und \"it\" ist {lo} oder {la}, je nach Nomen. \"I see María\" braucht ein Wort mehr: {Veo a María.}"
       },
       "de": {
-        "en": "German too says \"ihn\" or \"sie\" for a thing, but after the verb and by the German article: \"der Tisch, ich kaufe ihn\" is {la mesa, la compro}. For people German has only the case: \"Ich sehe den Arzt\", {Veo al médico}.",
-        "de": "Auch das Deutsche sagt \"ihn\" oder \"sie\" für eine Sache, aber hinter dem Verb und passend zum deutschen Artikel: \"der Tisch, ich kaufe ihn\" ist {la mesa, la compro}. Bei Menschen ändert sich im Deutschen nur der Artikel: \"Ich sehe den Arzt\", {Veo al médico}."
+        "en": "German too says \"ihn\" or \"sie\" for a thing, but usually after the verb and matching the German article: \"der Tisch, ich kaufe ihn\" is {la mesa, la compro}. With people only the article changes in German: \"Ich sehe den Arzt\", {Veo al médico}.",
+        "de": "Auch das Deutsche sagt \"ihn\" oder \"sie\" für eine Sache, aber meistens hinter dem Verb und passend zum deutschen Artikel: \"der Tisch, ich kaufe ihn\" ist {la mesa, la compro}. Bei Menschen ändert sich im Deutschen nur der Artikel: \"Ich sehe den Arzt\", {Veo al médico}."
       },
       "tr": {
-        "en": "Turkish often leaves the object out: \"Ekmek mi? Alıyorum.\" Spanish says it: {¿El pan? Lo compro.} The ending in \"Marta'yı görüyorum\" is a bridge to the small {a}: {Veo a Marta.} Only people have it in Spanish.",
-        "de": "Das Türkische lässt das Objekt oft weg: \"Ekmek mi? Alıyorum.\" Das Spanische sagt es: {¿El pan? Lo compro.} Die Endung in \"Marta'yı görüyorum\" entspricht dem kleinen {a}: {Veo a Marta.} Im Spanischen steht es nur vor Menschen."
+        "en": "Turkish often leaves the object out: \"Ekmek mi? Alıyorum.\" Spanish says it: {¿El pan? Lo compro.} The ending in \"Marta'yı görüyorum\" matches the small {a}: {Veo a Marta.} But a thing takes no {a} in Spanish: \"Evi görüyorum\", {Veo la casa}.",
+        "de": "Das Türkische lässt das Objekt oft weg: \"Ekmek mi? Alıyorum.\" Das Spanische sagt es: {¿El pan? Lo compro.} Die Endung in \"Marta'yı görüyorum\" entspricht dem kleinen {a}: {Veo a Marta.} Vor einer Sache steht im Spanischen aber kein {a}: \"Evi görüyorum\", {Veo la casa}."
       }
     },
     "mix": [

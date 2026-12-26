@@ -56,8 +56,7 @@
         "gloss": {"de": "Ich möchte ein Stück Schokoladenkuchen, bitte.", "es": "Quisiera un trozo de tarta de chocolate, por favor.", "tr": "Bir dilim çikolatalı pasta istiyorum, lütfen."},
         "accepted": ["[I'd like|I would like|I'll have|I'll take|I want] [a piece of|a slice of|some|the] chocolate cake, please.", "[Can|Could] I have [a piece of|a slice of|some|the] chocolate cake, please?"],
         "wrong": [
-          {"answer": "[I'd like|I would like|I'll have] [piece|slice] of chocolate cake, please.", "tag": "en.article.missing"},
-          {"answer": "[I'd like|I would like] to a piece of chocolate cake, please.", "tag": "en.modal.to"}
+          {"answer": "[I'd like|I would like|I'll have] [piece|slice] of chocolate cake, please.", "tag": "en.article.missing"}
         ]
       }
     },
