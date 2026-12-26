@@ -1,0 +1,2077 @@
+[
+  {
+    "id": "emergency.help-me",
+    "topic": "body",
+    "texts": {
+      "en": [
+        {
+          "text": "Please help me!"
+        }
+      ],
+      "de": [
+        {
+          "text": "Bitte hilf mir!",
+          "register": "informal"
+        },
+        {
+          "text": "Bitte helfen Sie mir!",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¡Ayúdame, por favor!",
+          "register": "informal"
+        },
+        {
+          "text": "¡Ayúdeme, por favor!",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Lütfen bana yardım et!",
+          "register": "informal"
+        },
+        {
+          "text": "Lütfen bana yardım edin!",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Help me, please!",
+        "Help me!",
+        "Somebody help me!",
+        "Someone help me!"
+      ],
+      "de": [
+        "Helfen Sie mir bitte!",
+        "Helfen Sie mir!",
+        "Hilf mir!",
+        "Hilf mir bitte!"
+      ],
+      "es": [
+        "¡Ayúdame!",
+        "¡Ayúdeme!",
+        "¡Por favor, ayúdame!",
+        "¡Por favor, ayúdeme!",
+        "¡Que alguien me ayude!"
+      ],
+      "tr": [
+        "Bana yardım edin!",
+        "Bana yardım et!",
+        "Yardım edin!",
+        "Yardım edin lütfen!",
+        "Yardım et lütfen!"
+      ]
+    }
+  },
+  {
+    "id": "emergency.ambulance",
+    "topic": "body",
+    "texts": {
+      "en": [
+        {
+          "text": "Call an ambulance!"
+        }
+      ],
+      "de": [
+        {
+          "text": "Ruf einen Krankenwagen!",
+          "register": "informal"
+        },
+        {
+          "text": "Rufen Sie einen Krankenwagen!",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¡Llama a una ambulancia!",
+          "register": "informal"
+        },
+        {
+          "text": "¡Llame a una ambulancia!",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Ambulans çağır!",
+          "register": "informal"
+        },
+        {
+          "text": "Ambulans çağırın!",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Please call an ambulance!",
+        "Somebody call an ambulance!",
+        "Call an ambulance, please!",
+        "Phone for an ambulance!"
+      ],
+      "de": [
+        "Rufen Sie bitte einen Krankenwagen!",
+        "Bitte rufen Sie einen Krankenwagen!",
+        "Ruf bitte einen Krankenwagen!",
+        "Ruft einen Krankenwagen!",
+        "Rufen Sie einen Rettungswagen!"
+      ],
+      "es": [
+        "¡Llame a una ambulancia, por favor!",
+        "¡Llama a una ambulancia, por favor!",
+        "¡Que alguien llame a una ambulancia!",
+        "¡Llamen a una ambulancia!",
+        "¡Pida una ambulancia!"
+      ],
+      "tr": [
+        "Lütfen ambulans çağırın!",
+        "Ambulans çağırın lütfen!",
+        "Bir ambulans çağırın!",
+        "Biri ambulans çağırsın!",
+        "Ambulansı arayın!"
+      ]
+    }
+  },
+  {
+    "id": "emergency.police",
+    "topic": "body",
+    "texts": {
+      "en": [
+        {
+          "text": "Call the police!"
+        }
+      ],
+      "de": [
+        {
+          "text": "Ruf die Polizei!",
+          "register": "informal"
+        },
+        {
+          "text": "Rufen Sie die Polizei!",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¡Llama a la policía!",
+          "register": "informal"
+        },
+        {
+          "text": "¡Llame a la policía!",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Polisi ara!",
+          "register": "informal"
+        },
+        {
+          "text": "Polisi arayın!",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Please call the police!",
+        "Somebody call the police!",
+        "Call the police, please!",
+        "Phone the police!"
+      ],
+      "de": [
+        "Rufen Sie bitte die Polizei!",
+        "Bitte rufen Sie die Polizei!",
+        "Ruf bitte die Polizei!",
+        "Ruft die Polizei!"
+      ],
+      "es": [
+        "¡Llame a la policía, por favor!",
+        "¡Llama a la policía, por favor!",
+        "¡Que alguien llame a la policía!",
+        "¡Llamen a la policía!"
+      ],
+      "tr": [
+        "Lütfen polisi arayın!",
+        "Polis çağırın!",
+        "Polisi çağırın!",
+        "Polis çağır!",
+        "Biri polisi arasın!"
+      ]
+    }
+  },
+  {
+    "id": "emergency.its-an-emergency",
+    "topic": "body",
+    "texts": {
+      "en": [
+        {
+          "text": "It's an emergency."
+        }
+      ],
+      "de": [
+        {
+          "text": "Es ist ein Notfall."
+        }
+      ],
+      "es": [
+        {
+          "text": "Es una emergencia."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Bu acil bir durum."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "This is an emergency.",
+        "It is an emergency."
+      ],
+      "de": [
+        "Das ist ein Notfall.",
+        "Es handelt sich um einen Notfall."
+      ],
+      "es": [
+        "Es una urgencia.",
+        "Esto es una emergencia."
+      ],
+      "tr": [
+        "Acil bir durum.",
+        "Acil bir durum var.",
+        "Bu bir acil durum."
+      ]
+    }
+  },
+  {
+    "id": "emergency.accident",
+    "topic": "body",
+    "texts": {
+      "en": [
+        {
+          "text": "There's been an accident."
+        }
+      ],
+      "de": [
+        {
+          "text": "Es gab einen Unfall."
+        }
+      ],
+      "es": [
+        {
+          "text": "Ha habido un accidente."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Kaza oldu."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "There has been an accident.",
+        "There was an accident.",
+        "An accident has happened."
+      ],
+      "de": [
+        "Hier gab es einen Unfall.",
+        "Es hat einen Unfall gegeben.",
+        "Es ist ein Unfall passiert.",
+        "Hier ist ein Unfall passiert."
+      ],
+      "es": [
+        "Hubo un accidente.",
+        "Ha ocurrido un accidente.",
+        "Aquí ha habido un accidente."
+      ],
+      "tr": [
+        "Bir kaza oldu.",
+        "Burada kaza oldu.",
+        "Burada bir kaza oldu."
+      ]
+    }
+  },
+  {
+    "id": "emergency.fire",
+    "topic": "body",
+    "texts": {
+      "en": [
+        {
+          "text": "There's a fire!"
+        }
+      ],
+      "de": [
+        {
+          "text": "Es brennt!"
+        }
+      ],
+      "es": [
+        {
+          "text": "¡Hay un incendio!"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Yangın var!"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "There is a fire!",
+        "Something's on fire!"
+      ],
+      "de": [
+        "Hier brennt es!",
+        "Feuer, es brennt!",
+        "Da brennt es!"
+      ],
+      "es": [
+        "¡Hay fuego!",
+        "¡Fuego, fuego!",
+        "¡Hay un fuego!"
+      ],
+      "tr": [
+        "Burada yangın var!",
+        "Yangın çıktı!",
+        "Yangın var, yangın!"
+      ]
+    }
+  },
+  {
+    "id": "emergency.is-there-a-doctor",
+    "topic": "body",
+    "texts": {
+      "en": [
+        {
+          "text": "Is there a doctor here?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Gibt es hier einen Arzt?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Hay algún médico aquí?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Burada doktor var mı?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Is anyone here a doctor?",
+        "Is there a doctor around?",
+        "Is anybody here a doctor?"
+      ],
+      "de": [
+        "Ist hier ein Arzt?",
+        "Ist hier irgendwo ein Arzt?",
+        "Ist jemand hier Arzt?"
+      ],
+      "es": [
+        "¿Hay un médico aquí?",
+        "¿Hay algún médico?",
+        "¿Hay un médico por aquí?"
+      ],
+      "tr": [
+        "Burada bir doktor var mı?",
+        "Aranızda doktor var mı?",
+        "İçinizde doktor var mı?"
+      ]
+    }
+  },
+  {
+    "id": "emergency.cant-breathe",
+    "topic": "body",
+    "texts": {
+      "en": [
+        {
+          "text": "I'm having trouble breathing."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich bekomme schlecht Luft."
+        }
+      ],
+      "es": [
+        {
+          "text": "Me cuesta respirar."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Nefes almakta zorlanıyorum."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I can't breathe properly.",
+        "I have trouble breathing.",
+        "I'm having difficulty breathing.",
+        "I'm struggling to breathe."
+      ],
+      "de": [
+        "Ich kriege schlecht Luft.",
+        "Ich kann schlecht atmen.",
+        "Ich habe Probleme beim Atmen.",
+        "Ich bekomme kaum Luft."
+      ],
+      "es": [
+        "Respiro con dificultad.",
+        "Tengo problemas para respirar.",
+        "Tengo dificultad para respirar.",
+        "No puedo respirar bien."
+      ],
+      "tr": [
+        "Zor nefes alıyorum.",
+        "Nefes almakta güçlük çekiyorum.",
+        "Rahat nefes alamıyorum."
+      ]
+    }
+  },
+  {
+    "id": "emergency.chest-pain",
+    "topic": "body",
+    "texts": {
+      "en": [
+        {
+          "text": "I have chest pain."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich habe Schmerzen in der Brust."
+        }
+      ],
+      "es": [
+        {
+          "text": "Me duele el pecho."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Göğsüm ağrıyor."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I've got chest pain.",
+        "My chest hurts.",
+        "I have a pain in my chest.",
+        "I've got a pain in my chest."
+      ],
+      "de": [
+        "Ich habe Brustschmerzen.",
+        "Mir tut die Brust weh.",
+        "Meine Brust tut weh."
+      ],
+      "es": [
+        "Tengo dolor en el pecho.",
+        "Tengo un dolor en el pecho.",
+        "Tengo dolor de pecho."
+      ],
+      "tr": [
+        "Göğsümde ağrı var.",
+        "Göğsümde bir ağrı var.",
+        "Göğüs ağrım var."
+      ]
+    }
+  },
+  {
+    "id": "doctor.need-a-doctor",
+    "topic": "body",
+    "texts": {
+      "en": [
+        {
+          "text": "I need a doctor."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich brauche einen Arzt."
+        }
+      ],
+      "es": [
+        {
+          "text": "Necesito un médico."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Doktora ihtiyacım var."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I need to see a doctor.",
+        "I have to see a doctor.",
+        "I need to go to the doctor."
+      ],
+      "de": [
+        "Ich muss zum Arzt.",
+        "Ich brauche ärztliche Hilfe.",
+        "Ich muss zu einem Arzt."
+      ],
+      "es": [
+        "Necesito ver a un médico.",
+        "Tengo que ir al médico.",
+        "Necesito ir al médico."
+      ],
+      "tr": [
+        "Bana doktor lazım.",
+        "Doktora gitmem lazım.",
+        "Doktora görünmem lazım.",
+        "Bir doktora ihtiyacım var.",
+        "Doktora gitmem gerekiyor."
+      ]
+    }
+  },
+  {
+    "id": "doctor.dont-feel-well",
+    "topic": "body",
+    "texts": {
+      "en": [
+        {
+          "text": "I don't feel well."
+        }
+      ],
+      "de": [
+        {
+          "text": "Mir geht es nicht gut."
+        }
+      ],
+      "es": [
+        {
+          "text": "No me encuentro bien."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Kendimi iyi hissetmiyorum."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I'm not feeling well.",
+        "I don't feel very well.",
+        "I don't feel good.",
+        "I'm not feeling very well.",
+        "I'm not feeling good."
+      ],
+      "de": [
+        "Mir geht's nicht gut.",
+        "Ich fühle mich nicht gut.",
+        "Ich fühle mich nicht wohl.",
+        "Mir geht es gar nicht gut."
+      ],
+      "es": [
+        "Me encuentro mal.",
+        "No me siento bien.",
+        "Me siento mal.",
+        "No estoy bien.",
+        "No me encuentro muy bien."
+      ],
+      "tr": [
+        "İyi hissetmiyorum.",
+        "Kendimi kötü hissediyorum.",
+        "İyi değilim.",
+        "Kendimi pek iyi hissetmiyorum."
+      ]
+    }
+  },
+  {
+    "id": "doctor.where-does-it-hurt",
+    "topic": "body",
+    "texts": {
+      "en": [
+        {
+          "text": "Where does it hurt?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Wo tut es weh?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Dónde te duele?",
+          "register": "informal"
+        },
+        {
+          "text": "¿Dónde le duele?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Neren ağrıyor?",
+          "register": "informal"
+        },
+        {
+          "text": "Nereniz ağrıyor?",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Where is the pain?",
+        "Where do you feel the pain?"
+      ],
+      "de": [
+        "Wo tut es dir weh?",
+        "Wo tut es Ihnen weh?",
+        "Wo hast du Schmerzen?",
+        "Wo haben Sie Schmerzen?",
+        "Wo tut's weh?"
+      ],
+      "es": [
+        "¿Dónde tienes dolor?",
+        "¿Dónde duele?",
+        "¿Dónde tiene dolor?",
+        "¿Qué parte te duele?"
+      ],
+      "tr": [
+        "Neren acıyor?",
+        "Nereniz acıyor?",
+        "Neresi ağrıyor?",
+        "Ağrın nerede?",
+        "Ağrınız nerede?"
+      ]
+    }
+  },
+  {
+    "id": "doctor.it-hurts-here",
+    "topic": "body",
+    "texts": {
+      "en": [
+        {
+          "text": "It hurts here."
+        }
+      ],
+      "de": [
+        {
+          "text": "Hier tut es weh."
+        }
+      ],
+      "es": [
+        {
+          "text": "Me duele aquí."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Buram ağrıyor."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "It hurts right here.",
+        "This is where it hurts.",
+        "I have pain here.",
+        "The pain is here."
+      ],
+      "de": [
+        "Es tut hier weh.",
+        "Hier tut's weh.",
+        "Ich habe hier Schmerzen.",
+        "Hier habe ich Schmerzen.",
+        "Mir tut es hier weh."
+      ],
+      "es": [
+        "Aquí me duele.",
+        "Tengo dolor aquí.",
+        "Es aquí donde me duele."
+      ],
+      "tr": [
+        "Burası ağrıyor.",
+        "Buram acıyor.",
+        "Burada ağrı var.",
+        "Burası acıyor."
+      ]
+    }
+  },
+  {
+    "id": "doctor.headache",
+    "topic": "body",
+    "texts": {
+      "en": [
+        {
+          "text": "I have a headache."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich habe Kopfschmerzen."
+        }
+      ],
+      "es": [
+        {
+          "text": "Me duele la cabeza."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Başım ağrıyor."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I've got a headache.",
+        "My head hurts.",
+        "My head is aching."
+      ],
+      "de": [
+        "Mir tut der Kopf weh.",
+        "Ich hab Kopfschmerzen.",
+        "Mein Kopf tut weh.",
+        "Ich habe Kopfweh."
+      ],
+      "es": [
+        "Tengo dolor de cabeza.",
+        "Tengo un dolor de cabeza."
+      ],
+      "tr": [
+        "Benim başım ağrıyor.",
+        "Baş ağrım var."
+      ]
+    }
+  },
+  {
+    "id": "doctor.stomach-ache",
+    "topic": "body",
+    "texts": {
+      "en": [
+        {
+          "text": "I have a stomach ache."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich habe Bauchschmerzen."
+        }
+      ],
+      "es": [
+        {
+          "text": "Me duele la tripa."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Karnım ağrıyor."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I've got a stomach ache.",
+        "My stomach hurts.",
+        "I have a stomachache.",
+        "I've got tummy ache.",
+        "My tummy hurts.",
+        "My belly hurts."
+      ],
+      "de": [
+        "Mir tut der Bauch weh.",
+        "Ich hab Bauchschmerzen.",
+        "Mein Bauch tut weh.",
+        "Ich habe Bauchweh."
+      ],
+      "es": [
+        "Me duele la barriga.",
+        "Tengo dolor de barriga.",
+        "Tengo dolor de tripa.",
+        "Me duele el vientre.",
+        "Me duele la panza."
+      ],
+      "tr": [
+        "Benim karnım ağrıyor.",
+        "Karın ağrım var."
+      ]
+    }
+  },
+  {
+    "id": "doctor.toothache",
+    "topic": "body",
+    "texts": {
+      "en": [
+        {
+          "text": "I have a toothache."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich habe Zahnschmerzen."
+        }
+      ],
+      "es": [
+        {
+          "text": "Me duele una muela."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Dişim ağrıyor."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I've got toothache.",
+        "My tooth hurts.",
+        "I have toothache.",
+        "I've got a toothache."
+      ],
+      "de": [
+        "Mir tut der Zahn weh.",
+        "Mir tut ein Zahn weh.",
+        "Ich hab Zahnschmerzen.",
+        "Mein Zahn tut weh."
+      ],
+      "es": [
+        "Me duele un diente.",
+        "Tengo dolor de muelas.",
+        "Me duele la muela.",
+        "Me duelen los dientes.",
+        "Me duelen las muelas."
+      ],
+      "tr": [
+        "Benim dişim ağrıyor.",
+        "Diş ağrım var."
+      ]
+    }
+  },
+  {
+    "id": "doctor.sore-throat",
+    "topic": "body",
+    "texts": {
+      "en": [
+        {
+          "text": "I have a sore throat."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich habe Halsschmerzen."
+        }
+      ],
+      "es": [
+        {
+          "text": "Me duele la garganta."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Boğazım ağrıyor."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I've got a sore throat.",
+        "My throat hurts.",
+        "My throat is sore."
+      ],
+      "de": [
+        "Mir tut der Hals weh.",
+        "Ich hab Halsschmerzen.",
+        "Mein Hals tut weh.",
+        "Ich habe Halsweh."
+      ],
+      "es": [
+        "Tengo dolor de garganta.",
+        "Tengo la garganta irritada."
+      ],
+      "tr": [
+        "Benim boğazım ağrıyor.",
+        "Boğaz ağrım var."
+      ]
+    }
+  },
+  {
+    "id": "doctor.my-back-hurts",
+    "topic": "body",
+    "texts": {
+      "en": [
+        {
+          "text": "My back hurts."
+        }
+      ],
+      "de": [
+        {
+          "text": "Mir tut der Rücken weh."
+        }
+      ],
+      "es": [
+        {
+          "text": "Me duele la espalda."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Sırtım ağrıyor."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I have back pain.",
+        "I've got back pain.",
+        "I have a backache.",
+        "I've got backache.",
+        "My back is hurting."
+      ],
+      "de": [
+        "Ich habe Rückenschmerzen.",
+        "Mein Rücken tut weh.",
+        "Ich hab Rückenschmerzen."
+      ],
+      "es": [
+        "Tengo dolor de espalda.",
+        "Tengo dolores de espalda."
+      ],
+      "tr": [
+        "Benim sırtım ağrıyor.",
+        "Sırt ağrım var."
+      ]
+    }
+  },
+  {
+    "id": "doctor.fever",
+    "topic": "body",
+    "texts": {
+      "en": [
+        {
+          "text": "I have a temperature."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich habe Fieber."
+        }
+      ],
+      "es": [
+        {
+          "text": "Tengo fiebre."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Ateşim var."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I've got a temperature.",
+        "I have a fever.",
+        "I've got a fever.",
+        "I'm running a temperature."
+      ],
+      "de": [
+        "Ich hab Fieber.",
+        "Ich habe erhöhte Temperatur."
+      ],
+      "es": [
+        "Yo tengo fiebre.",
+        "Me ha subido la fiebre."
+      ],
+      "tr": [
+        "Benim ateşim var.",
+        "Ateşim çıktı."
+      ]
+    }
+  },
+  {
+    "id": "doctor.i-have-a-cold",
+    "topic": "body",
+    "texts": {
+      "en": [
+        {
+          "text": "I have a cold."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich bin erkältet."
+        }
+      ],
+      "es": [
+        {
+          "text": "Tengo un resfriado."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Nezle oldum."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I've got a cold.",
+        "I've caught a cold.",
+        "I caught a cold."
+      ],
+      "de": [
+        "Ich habe eine Erkältung.",
+        "Ich hab eine Erkältung.",
+        "Ich habe mich erkältet."
+      ],
+      "es": [
+        "Estoy resfriado.",
+        "Estoy resfriada.",
+        "Tengo catarro.",
+        "Me he resfriado.",
+        "Estoy constipado.",
+        "Estoy constipada."
+      ],
+      "tr": [
+        "Nezleyim.",
+        "Üşüttüm.",
+        "Soğuk aldım.",
+        "Üşütmüşüm.",
+        "Soğuk algınlığım var."
+      ]
+    }
+  },
+  {
+    "id": "doctor.nauseous",
+    "topic": "body",
+    "texts": {
+      "en": [
+        {
+          "text": "I feel nauseous."
+        }
+      ],
+      "de": [
+        {
+          "text": "Mir ist übel."
+        }
+      ],
+      "es": [
+        {
+          "text": "Tengo náuseas."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Midem bulanıyor."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I'm feeling nauseous.",
+        "I'm nauseous.",
+        "I feel like throwing up.",
+        "I feel sick to my stomach."
+      ],
+      "de": [
+        "Mir ist schlecht.",
+        "Mir ist ganz schlecht.",
+        "Mir ist ganz übel."
+      ],
+      "es": [
+        "Tengo ganas de vomitar.",
+        "Siento náuseas."
+      ],
+      "tr": [
+        "Benim midem bulanıyor.",
+        "Mide bulantım var."
+      ]
+    }
+  },
+  {
+    "id": "doctor.dizzy",
+    "topic": "body",
+    "texts": {
+      "en": [
+        {
+          "text": "I feel dizzy."
+        }
+      ],
+      "de": [
+        {
+          "text": "Mir ist schwindelig."
+        }
+      ],
+      "es": [
+        {
+          "text": "Me da vueltas la cabeza."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Başım dönüyor."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I'm dizzy.",
+        "I'm feeling dizzy.",
+        "My head is spinning."
+      ],
+      "de": [
+        "Mir ist schwindlig.",
+        "Mir ist ganz schwindelig.",
+        "Mir wird schwindelig.",
+        "Mir dreht sich alles."
+      ],
+      "es": [
+        "Todo me da vueltas.",
+        "Me da vueltas todo.",
+        "La cabeza me da vueltas."
+      ],
+      "tr": [
+        "Benim başım dönüyor.",
+        "Baş dönmem var."
+      ]
+    }
+  },
+  {
+    "id": "doctor.pregnant",
+    "topic": "body",
+    "texts": {
+      "en": [
+        {
+          "text": "I'm pregnant."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich bin schwanger."
+        }
+      ],
+      "es": [
+        {
+          "text": "Estoy embarazada."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Hamileyim."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I'm expecting a baby.",
+        "I am going to have a baby."
+      ],
+      "de": [
+        "Ich erwarte ein Kind.",
+        "Ich erwarte ein Baby."
+      ],
+      "es": [
+        "Estoy esperando un bebé.",
+        "Espero un bebé.",
+        "Estoy en estado."
+      ],
+      "tr": [
+        "Ben hamileyim.",
+        "Bebek bekliyorum."
+      ]
+    }
+  },
+  {
+    "id": "doctor.allergic-to-penicillin",
+    "topic": "body",
+    "texts": {
+      "en": [
+        {
+          "text": "I'm allergic to penicillin."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich bin allergisch gegen Penicillin."
+        }
+      ],
+      "es": [
+        {
+          "text": "Tengo alergia a la penicilina."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Penisiline alerjim var."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I have a penicillin allergy.",
+        "I've got a penicillin allergy.",
+        "I have an allergy to penicillin."
+      ],
+      "de": [
+        "Ich habe eine Penicillinallergie.",
+        "Ich bin gegen Penicillin allergisch.",
+        "Ich habe eine Allergie gegen Penicillin."
+      ],
+      "es": [
+        "Soy alérgico a la penicilina.",
+        "Soy alérgica a la penicilina."
+      ],
+      "tr": [
+        "Benim penisiline alerjim var.",
+        "Penisilin alerjim var.",
+        "Penisiline karşı alerjim var."
+      ]
+    }
+  },
+  {
+    "id": "doctor.on-medication",
+    "topic": "body",
+    "texts": {
+      "en": [
+        {
+          "text": "I'm on medication."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich nehme Medikamente."
+        }
+      ],
+      "es": [
+        {
+          "text": "Estoy tomando medicación."
+        }
+      ],
+      "tr": [
+        {
+          "text": "İlaç kullanıyorum."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I'm taking medication.",
+        "I take medication.",
+        "I take medicine.",
+        "I'm taking medicine."
+      ],
+      "de": [
+        "Ich nehme Medikamente ein.",
+        "Ich muss Medikamente nehmen.",
+        "Ich nehme zurzeit Medikamente."
+      ],
+      "es": [
+        "Tomo medicación.",
+        "Estoy tomando medicamentos.",
+        "Tomo medicamentos.",
+        "Tomo medicinas."
+      ],
+      "tr": [
+        "İlaç alıyorum.",
+        "Ben ilaç kullanıyorum.",
+        "İlaç içiyorum."
+      ]
+    }
+  },
+  {
+    "id": "doctor.diabetes",
+    "topic": "body",
+    "texts": {
+      "en": [
+        {
+          "text": "I have diabetes."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich habe Diabetes."
+        }
+      ],
+      "es": [
+        {
+          "text": "Tengo diabetes."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Şeker hastasıyım."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I'm diabetic.",
+        "I've got diabetes.",
+        "I'm a diabetic."
+      ],
+      "de": [
+        "Ich hab Diabetes.",
+        "Ich bin Diabetiker.",
+        "Ich bin Diabetikerin.",
+        "Ich bin zuckerkrank."
+      ],
+      "es": [
+        "Soy diabético.",
+        "Soy diabética.",
+        "Yo tengo diabetes."
+      ],
+      "tr": [
+        "Ben şeker hastasıyım.",
+        "Diyabetim var.",
+        "Şeker hastalığım var.",
+        "Diyabet hastasıyım."
+      ]
+    }
+  },
+  {
+    "id": "doctor.health-insurance",
+    "topic": "body",
+    "texts": {
+      "en": [
+        {
+          "text": "I have health insurance."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich bin krankenversichert."
+        }
+      ],
+      "es": [
+        {
+          "text": "Tengo seguro médico."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Sağlık sigortam var."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I've got health insurance.",
+        "I have medical insurance.",
+        "I've got medical insurance."
+      ],
+      "de": [
+        "Ich habe eine Krankenversicherung.",
+        "Ich hab eine Krankenversicherung."
+      ],
+      "es": [
+        "Tengo un seguro médico.",
+        "Tengo seguro de salud.",
+        "Tengo un seguro de salud."
+      ],
+      "tr": [
+        "Benim sağlık sigortam var.",
+        "Sağlık sigortalıyım."
+      ]
+    }
+  },
+  {
+    "id": "doctor.how-do-you-feel",
+    "topic": "body",
+    "texts": {
+      "en": [
+        {
+          "text": "How do you feel?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Wie fühlst du dich?",
+          "register": "informal"
+        },
+        {
+          "text": "Wie fühlen Sie sich?",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Cómo te encuentras?",
+          "register": "informal"
+        },
+        {
+          "text": "¿Cómo se encuentra?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Kendini nasıl hissediyorsun?",
+          "register": "informal"
+        },
+        {
+          "text": "Kendinizi nasıl hissediyorsunuz?",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "How are you feeling?",
+        "How do you feel now?",
+        "How are you feeling now?",
+        "How do you feel today?",
+        "How are you feeling today?"
+      ],
+      "de": [
+        "Wie fühlst du dich jetzt?",
+        "Wie fühlen Sie sich jetzt?",
+        "Wie fühlst du dich heute?",
+        "Wie fühlen Sie sich heute?"
+      ],
+      "es": [
+        "¿Cómo te sientes?",
+        "¿Cómo se siente usted?",
+        "¿Cómo se encuentra usted?",
+        "¿Qué tal te encuentras?",
+        "¿Cómo te encuentras hoy?",
+        "¿Cómo te encuentras ahora?"
+      ],
+      "tr": [
+        "Nasıl hissediyorsun?",
+        "Nasıl hissediyorsunuz?",
+        "Şimdi nasıl hissediyorsun?",
+        "Bugün kendini nasıl hissediyorsun?"
+      ]
+    }
+  },
+  {
+    "id": "doctor.are-you-ok",
+    "topic": "body",
+    "texts": {
+      "en": [
+        {
+          "text": "Are you okay?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Geht es dir gut?",
+          "register": "informal"
+        },
+        {
+          "text": "Geht es Ihnen gut?",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Estás bien?",
+          "register": "informal"
+        },
+        {
+          "text": "¿Está usted bien?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "İyi misin?",
+          "register": "informal"
+        },
+        {
+          "text": "İyi misiniz?",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Are you OK?",
+        "Are you all right?",
+        "Are you alright?",
+        "Are you feeling okay?",
+        "Are you feeling all right?"
+      ],
+      "de": [
+        "Geht's dir gut?",
+        "Geht's Ihnen gut?",
+        "Bist du okay?",
+        "Geht es euch gut?"
+      ],
+      "es": [
+        "¿Te encuentras bien?",
+        "¿Se encuentra bien?",
+        "¿Te sientes bien?",
+        "¿Estáis bien?",
+        "¿Se encuentra usted bien?"
+      ],
+      "tr": [
+        "Sen iyi misin?",
+        "Siz iyi misiniz?",
+        "Kendini iyi hissediyor musun?",
+        "İyi misin sen?"
+      ]
+    }
+  },
+  {
+    "id": "doctor.feeling-better",
+    "topic": "body",
+    "texts": {
+      "en": [
+        {
+          "text": "I'm feeling better."
+        }
+      ],
+      "de": [
+        {
+          "text": "Mir geht es besser."
+        }
+      ],
+      "es": [
+        {
+          "text": "Me encuentro mejor."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Daha iyiyim."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I feel better.",
+        "I'm better now.",
+        "I feel better now.",
+        "I'm feeling better now."
+      ],
+      "de": [
+        "Mir geht's besser.",
+        "Mir geht es schon besser.",
+        "Es geht mir besser.",
+        "Mir geht es wieder besser.",
+        "Ich fühle mich besser."
+      ],
+      "es": [
+        "Ya me encuentro mejor.",
+        "Me siento mejor.",
+        "Ya me siento mejor.",
+        "Ya estoy mejor.",
+        "Estoy mejor."
+      ],
+      "tr": [
+        "Şimdi daha iyiyim.",
+        "Kendimi daha iyi hissediyorum.",
+        "Daha iyi hissediyorum.",
+        "Artık daha iyiyim."
+      ]
+    }
+  },
+  {
+    "id": "doctor.cant-sleep",
+    "topic": "body",
+    "texts": {
+      "en": [
+        {
+          "text": "I can't sleep."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich kann nicht schlafen."
+        }
+      ],
+      "es": [
+        {
+          "text": "No puedo dormir."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Uyuyamıyorum."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I can't get to sleep.",
+        "I can't fall asleep.",
+        "I'm not able to sleep."
+      ],
+      "de": [
+        "Ich kann nicht einschlafen.",
+        "Ich kriege kein Auge zu."
+      ],
+      "es": [
+        "No consigo dormir.",
+        "No me puedo dormir.",
+        "No logro dormir.",
+        "No consigo dormirme."
+      ],
+      "tr": [
+        "Ben uyuyamıyorum.",
+        "Bir türlü uyuyamıyorum.",
+        "Uyku tutmuyor."
+      ]
+    }
+  },
+  {
+    "id": "wishes.get-well-soon",
+    "topic": "body",
+    "texts": {
+      "en": [
+        {
+          "text": "Get well soon!"
+        }
+      ],
+      "de": [
+        {
+          "text": "Gute Besserung!"
+        }
+      ],
+      "es": [
+        {
+          "text": "¡Que te mejores!",
+          "register": "informal"
+        },
+        {
+          "text": "¡Que se mejore!",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Geçmiş olsun!"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I hope you feel better soon!",
+        "I hope you get better soon!",
+        "Hope you feel better soon!",
+        "Feel better soon!",
+        "Get better soon!"
+      ],
+      "de": [
+        "Ich wünsche dir gute Besserung!",
+        "Ich wünsche Ihnen gute Besserung!",
+        "Werd schnell wieder gesund!",
+        "Werden Sie schnell wieder gesund!"
+      ],
+      "es": [
+        "¡Que te mejores pronto!",
+        "¡Que se mejore pronto!",
+        "¡Ponte bien pronto!",
+        "¡Espero que te mejores!",
+        "¡Espero que te recuperes pronto!",
+        "¡Mejórate!"
+      ],
+      "tr": [
+        "Çok geçmiş olsun!",
+        "Sana geçmiş olsun!",
+        "Size geçmiş olsun!",
+        "Geçmiş olsun, umarım çabuk iyileşirsin!",
+        "Acil şifalar dilerim!"
+      ]
+    }
+  },
+  {
+    "id": "wishes.sleep-well",
+    "topic": "body",
+    "texts": {
+      "en": [
+        {
+          "text": "Sleep well!"
+        }
+      ],
+      "de": [
+        {
+          "text": "Schlaf gut!",
+          "register": "informal"
+        },
+        {
+          "text": "Schlafen Sie gut!",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¡Que duermas bien!",
+          "register": "informal"
+        },
+        {
+          "text": "¡Que duerma bien!",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "İyi uykular!"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Sleep tight!",
+        "I hope you sleep well!",
+        "Have a good sleep!"
+      ],
+      "de": [
+        "Schlaf schön!",
+        "Schlafen Sie schön!",
+        "Schlaft gut!"
+      ],
+      "es": [
+        "¡Duerme bien!",
+        "¡Duerma bien!",
+        "¡Que descanses!",
+        "¡Que descanse!",
+        "¡Que durmáis bien!"
+      ],
+      "tr": [
+        "Sana iyi uykular!",
+        "Size iyi uykular!"
+      ]
+    }
+  },
+  {
+    "id": "body.be-careful",
+    "topic": "body",
+    "texts": {
+      "en": [
+        {
+          "text": "Be careful!"
+        }
+      ],
+      "de": [
+        {
+          "text": "Sei vorsichtig!",
+          "register": "informal"
+        },
+        {
+          "text": "Seien Sie vorsichtig!",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¡Ten cuidado!",
+          "register": "informal"
+        },
+        {
+          "text": "¡Tenga cuidado!",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Dikkatli ol!",
+          "register": "informal"
+        },
+        {
+          "text": "Dikkatli olun!",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Please be careful!",
+        "Do be careful!"
+      ],
+      "de": [
+        "Pass auf!",
+        "Passen Sie auf!",
+        "Bitte sei vorsichtig!",
+        "Bitte seien Sie vorsichtig!",
+        "Seid vorsichtig!"
+      ],
+      "es": [
+        "¡Ve con cuidado!",
+        "¡Vaya con cuidado!",
+        "¡Ten mucho cuidado!",
+        "¡Tenga mucho cuidado!",
+        "¡Tened cuidado!"
+      ],
+      "tr": [
+        "Dikkat et!",
+        "Dikkat edin!",
+        "Lütfen dikkatli ol!",
+        "Lütfen dikkatli olun!"
+      ]
+    }
+  },
+  {
+    "id": "pharmacy.nearest",
+    "topic": "body",
+    "texts": {
+      "en": [
+        {
+          "text": "Where's the nearest pharmacy?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Wo ist die nächste Apotheke?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Dónde está la farmacia más cercana?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "En yakın eczane nerede?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Where is the nearest pharmacy?",
+        "Where's the nearest chemist's?",
+        "Where is the nearest chemist?",
+        "Where's the closest pharmacy?",
+        "Where is the nearest drugstore?"
+      ],
+      "de": [
+        "Wo ist hier die nächste Apotheke?",
+        "Wo finde ich die nächste Apotheke?"
+      ],
+      "es": [
+        "¿Dónde queda la farmacia más cercana?",
+        "¿Cuál es la farmacia más cercana?",
+        "¿Dónde hay una farmacia por aquí cerca?"
+      ],
+      "tr": [
+        "En yakın eczane ne tarafta?",
+        "Buraya en yakın eczane nerede?",
+        "En yakındaki eczane nerede?"
+      ]
+    }
+  },
+  {
+    "id": "pharmacy.nearest-hospital",
+    "topic": "body",
+    "texts": {
+      "en": [
+        {
+          "text": "Where's the nearest hospital?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Wo ist das nächste Krankenhaus?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Dónde está el hospital más cercano?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "En yakın hastane nerede?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Where is the nearest hospital?",
+        "Where's the closest hospital?",
+        "Where is the closest hospital?"
+      ],
+      "de": [
+        "Wo ist hier das nächste Krankenhaus?",
+        "Wo finde ich das nächste Krankenhaus?"
+      ],
+      "es": [
+        "¿Dónde queda el hospital más cercano?",
+        "¿Cuál es el hospital más cercano?",
+        "¿Dónde hay un hospital por aquí cerca?"
+      ],
+      "tr": [
+        "En yakın hastane ne tarafta?",
+        "Buraya en yakın hastane nerede?",
+        "En yakındaki hastane nerede?"
+      ]
+    }
+  },
+  {
+    "id": "pharmacy.for-a-headache",
+    "topic": "body",
+    "texts": {
+      "en": [
+        {
+          "text": "Do you have anything for a headache?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Hast du etwas gegen Kopfschmerzen?",
+          "register": "informal"
+        },
+        {
+          "text": "Haben Sie etwas gegen Kopfschmerzen?",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Tienes algo para el dolor de cabeza?",
+          "register": "informal"
+        },
+        {
+          "text": "¿Tiene algo para el dolor de cabeza?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Baş ağrısı için bir şey var mı?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Do you have something for a headache?",
+        "Have you got anything for a headache?",
+        "Have you got something for a headache?"
+      ],
+      "de": [
+        "Haben Sie was gegen Kopfschmerzen?",
+        "Hast du was gegen Kopfschmerzen?"
+      ],
+      "es": [
+        "¿Tenéis algo para el dolor de cabeza?",
+        "¿Tienen algo para el dolor de cabeza?",
+        "¿Me da algo para el dolor de cabeza?"
+      ],
+      "tr": [
+        "Baş ağrısı için bir şeyiniz var mı?",
+        "Baş ağrısına iyi gelen bir şey var mı?",
+        "Baş ağrısı için bir ilaç var mı?",
+        "Baş ağrısı için bir şeyin var mı?"
+      ]
+    }
+  },
+  {
+    "id": "pharmacy.need-a-prescription",
+    "topic": "body",
+    "texts": {
+      "en": [
+        {
+          "text": "Do I need a prescription for this?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Brauche ich dafür ein Rezept?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Necesito receta para esto?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Bunun için reçete gerekiyor mu?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Do I need a prescription for that?",
+        "Do you need a prescription for this?",
+        "Is this prescription only?"
+      ],
+      "de": [
+        "Braucht man dafür ein Rezept?",
+        "Ist das rezeptpflichtig?",
+        "Brauche ich ein Rezept dafür?"
+      ],
+      "es": [
+        "¿Hace falta receta para esto?",
+        "¿Se necesita receta para esto?",
+        "¿Necesito una receta para esto?",
+        "¿Esto necesita receta?"
+      ],
+      "tr": [
+        "Bunun için reçete lazım mı?",
+        "Bunun için reçete gerekli mi?",
+        "Bu reçeteyle mi satılıyor?"
+      ]
+    }
+  },
+  {
+    "id": "pharmacy.how-many-times-a-day",
+    "topic": "body",
+    "texts": {
+      "en": [
+        {
+          "text": "How many times a day should I take this?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Wie oft am Tag muss ich das nehmen?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Cuántas veces al día tengo que tomarlo?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Bunu günde kaç kere almam gerekiyor?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "How many times a day do I have to take this?",
+        "How many times a day do I take it?",
+        "How many times a day do I need to take this?",
+        "How often a day should I take this?"
+      ],
+      "de": [
+        "Wie oft am Tag soll ich das nehmen?",
+        "Wie oft am Tag muss ich das einnehmen?",
+        "Wie oft täglich muss ich das nehmen?",
+        "Wie viele Male am Tag muss ich das nehmen?"
+      ],
+      "es": [
+        "¿Cuántas veces al día me lo tengo que tomar?",
+        "¿Cuántas veces al día lo tomo?",
+        "¿Cuántas veces al día tengo que tomar esto?",
+        "¿Cuántas veces al día debo tomarlo?"
+      ],
+      "tr": [
+        "Bunu günde kaç kez almam gerekiyor?",
+        "Bunu günde kaç defa içmem gerekiyor?",
+        "Bunu günde kaç kere içeceğim?",
+        "Bunu günde kaç defa almam lazım?"
+      ]
+    }
+  }
+]

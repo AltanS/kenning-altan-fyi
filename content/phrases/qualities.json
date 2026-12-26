@@ -1,0 +1,1412 @@
+[
+  {
+    "id": "feel.dont-worry",
+    "topic": "qualities",
+    "texts": {
+      "en": [
+        {
+          "text": "Don't worry."
+        }
+      ],
+      "de": [
+        {
+          "text": "Mach dir keine Sorgen.",
+          "register": "informal"
+        },
+        {
+          "text": "Machen Sie sich keine Sorgen.",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "No te preocupes.",
+          "register": "informal"
+        },
+        {
+          "text": "No se preocupe.",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Merak etme.",
+          "register": "informal"
+        },
+        {
+          "text": "Merak etmeyin.",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Don't worry about it.",
+        "Please don't worry.",
+        "There's no need to worry.",
+        "You don't need to worry."
+      ],
+      "de": [
+        "Keine Sorge.",
+        "Mach dir keinen Kopf.",
+        "Mach dir keine Gedanken.",
+        "Machen Sie sich keine Gedanken.",
+        "Macht euch keine Sorgen."
+      ],
+      "es": [
+        "No te preocupes por eso.",
+        "No se preocupe por eso.",
+        "Tú no te preocupes.",
+        "No os preocupéis.",
+        "No hay por qué preocuparse."
+      ],
+      "tr": [
+        "Endişelenme.",
+        "Endişelenmeyin.",
+        "Sen merak etme.",
+        "Siz merak etmeyin.",
+        "Hiç merak etme.",
+        "Endişe etme."
+      ]
+    }
+  },
+  {
+    "id": "feel.im-scared",
+    "topic": "qualities",
+    "texts": {
+      "en": [
+        {
+          "text": "I'm scared."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich habe Angst."
+        }
+      ],
+      "es": [
+        {
+          "text": "Tengo miedo."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Korkuyorum."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I'm afraid.",
+        "I'm frightened.",
+        "I feel scared."
+      ],
+      "de": [
+        "Ich hab Angst.",
+        "Ich fürchte mich."
+      ],
+      "es": [
+        "Yo tengo miedo.",
+        "Estoy asustado.",
+        "Estoy asustada."
+      ],
+      "tr": [
+        "Ben korkuyorum.",
+        "Korkuyorum ben."
+      ]
+    }
+  },
+  {
+    "id": "feel.im-bored",
+    "topic": "qualities",
+    "texts": {
+      "en": [
+        {
+          "text": "I'm bored."
+        }
+      ],
+      "de": [
+        {
+          "text": "Mir ist langweilig."
+        }
+      ],
+      "es": [
+        {
+          "text": "Me aburro."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Canım sıkılıyor."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I feel bored.",
+        "I'm feeling bored."
+      ],
+      "de": [
+        "Ich langweile mich.",
+        "Ich hab Langeweile."
+      ],
+      "es": [
+        "Me estoy aburriendo.",
+        "Estoy aburrido.",
+        "Estoy aburrida."
+      ],
+      "tr": [
+        "Benim canım sıkılıyor.",
+        "Sıkılıyorum.",
+        "Sıkıldım."
+      ]
+    }
+  },
+  {
+    "id": "feel.looking-forward",
+    "topic": "qualities",
+    "texts": {
+      "en": [
+        {
+          "text": "I'm looking forward to it."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich freue mich darauf."
+        }
+      ],
+      "es": [
+        {
+          "text": "Tengo muchas ganas."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Sabırsızlıkla bekliyorum."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I'm really looking forward to it.",
+        "Looking forward to it.",
+        "I can't wait.",
+        "I look forward to it."
+      ],
+      "de": [
+        "Ich freue mich schon darauf.",
+        "Ich freu mich drauf.",
+        "Ich freue mich schon sehr darauf.",
+        "Ich freu mich schon drauf.",
+        "Ich kann es kaum erwarten."
+      ],
+      "es": [
+        "Lo estoy deseando.",
+        "Estoy deseándolo.",
+        "Me hace mucha ilusión.",
+        "Qué ganas tengo."
+      ],
+      "tr": [
+        "Dört gözle bekliyorum.",
+        "Heyecanla bekliyorum.",
+        "İple çekiyorum."
+      ]
+    }
+  },
+  {
+    "id": "feel.looking-forward-to-seeing-you",
+    "topic": "qualities",
+    "texts": {
+      "en": [
+        {
+          "text": "I'm looking forward to seeing you."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich freue mich auf dich.",
+          "register": "informal"
+        },
+        {
+          "text": "Ich freue mich darauf, Sie zu sehen.",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "Tengo muchas ganas de verte.",
+          "register": "informal"
+        },
+        {
+          "text": "Tengo muchas ganas de verle.",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Seni görmek için sabırsızlanıyorum.",
+          "register": "informal"
+        },
+        {
+          "text": "Sizi görmek için sabırsızlanıyorum.",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Looking forward to seeing you.",
+        "I look forward to seeing you.",
+        "I can't wait to see you.",
+        "I'm really looking forward to seeing you."
+      ],
+      "de": [
+        "Ich freue mich schon auf dich.",
+        "Ich freu mich auf dich.",
+        "Ich freu mich schon auf dich.",
+        "Ich freue mich darauf, dich zu sehen.",
+        "Ich freue mich auf Sie."
+      ],
+      "es": [
+        "Tengo ganas de verte.",
+        "Estoy deseando verte.",
+        "Qué ganas tengo de verte.",
+        "Estoy deseando verle.",
+        "Me hace mucha ilusión verte."
+      ],
+      "tr": [
+        "Seni görmeyi dört gözle bekliyorum.",
+        "Sizi görmeyi dört gözle bekliyorum.",
+        "Seni görmeyi sabırsızlıkla bekliyorum.",
+        "Sizi görmeyi sabırsızlıkla bekliyorum."
+      ]
+    }
+  },
+  {
+    "id": "feel.happy-for-you",
+    "topic": "qualities",
+    "texts": {
+      "en": [
+        {
+          "text": "I'm so happy for you!"
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich freue mich so für dich!",
+          "register": "informal"
+        },
+        {
+          "text": "Ich freue mich so für Sie!",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¡Me alegro mucho por ti!",
+          "register": "informal"
+        },
+        {
+          "text": "¡Me alegro mucho por usted!",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Senin adına çok sevindim!",
+          "register": "informal"
+        },
+        {
+          "text": "Sizin adınıza çok sevindim!",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I'm happy for you!",
+        "I'm really happy for you!",
+        "I'm very happy for you!",
+        "I'm so pleased for you!"
+      ],
+      "de": [
+        "Ich freue mich für dich!",
+        "Ich freue mich für Sie!",
+        "Ich freu mich für dich!",
+        "Ich freue mich sehr für dich!",
+        "Das freut mich für dich!"
+      ],
+      "es": [
+        "¡Me alegro por ti!",
+        "¡Me alegro por usted!",
+        "¡Cuánto me alegro por ti!",
+        "¡Me alegro muchísimo por ti!"
+      ],
+      "tr": [
+        "Senin adına sevindim!",
+        "Sizin adınıza sevindim!",
+        "Senin için çok sevindim!",
+        "Sizin için çok sevindim!"
+      ]
+    }
+  },
+  {
+    "id": "feel.sorry-to-hear-that",
+    "topic": "qualities",
+    "texts": {
+      "en": [
+        {
+          "text": "I'm sorry to hear that."
+        }
+      ],
+      "de": [
+        {
+          "text": "Das tut mir leid für dich.",
+          "register": "informal"
+        },
+        {
+          "text": "Das tut mir leid für Sie.",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "Siento mucho oír eso."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Bunu duyduğuma üzüldüm."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I'm so sorry to hear that.",
+        "Sorry to hear that.",
+        "I'm very sorry to hear that.",
+        "Oh, I'm sorry to hear that."
+      ],
+      "de": [
+        "Das tut mir wirklich leid für dich.",
+        "Tut mir leid für dich.",
+        "Das tut mir sehr leid für Sie.",
+        "Es tut mir leid, das zu hören."
+      ],
+      "es": [
+        "Siento oír eso.",
+        "Lamento oír eso.",
+        "Lamento mucho oír eso.",
+        "Siento mucho escuchar eso."
+      ],
+      "tr": [
+        "Bunu duyduğuma çok üzüldüm.",
+        "Duyduğuma üzüldüm.",
+        "Duyduğuma çok üzüldüm.",
+        "Çok üzüldüm bunu duyunca."
+      ]
+    }
+  },
+  {
+    "id": "feel.what-a-pity",
+    "topic": "qualities",
+    "texts": {
+      "en": [
+        {
+          "text": "What a pity!"
+        }
+      ],
+      "de": [
+        {
+          "text": "Wie schade!"
+        }
+      ],
+      "es": [
+        {
+          "text": "¡Qué pena!"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Ne yazık!"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "What a shame!",
+        "That's a shame!",
+        "That's a pity!",
+        "That's too bad!"
+      ],
+      "de": [
+        "Das ist schade!",
+        "Das ist aber schade!",
+        "So schade!",
+        "Ach, wie schade!",
+        "Zu schade!"
+      ],
+      "es": [
+        "¡Qué lástima!",
+        "¡Es una pena!",
+        "¡Es una lástima!",
+        "¡Vaya, qué pena!"
+      ],
+      "tr": [
+        "Çok yazık!",
+        "Çok yazık oldu!",
+        "Ne kadar yazık!",
+        "Yazık oldu!"
+      ]
+    }
+  },
+  {
+    "id": "feel.great-news",
+    "topic": "qualities",
+    "texts": {
+      "en": [
+        {
+          "text": "That's great news!"
+        }
+      ],
+      "de": [
+        {
+          "text": "Das sind ja tolle Neuigkeiten!"
+        }
+      ],
+      "es": [
+        {
+          "text": "¡Qué buena noticia!"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Bu harika bir haber!"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "That is great news!",
+        "What great news!",
+        "That's wonderful news!",
+        "That's fantastic news!",
+        "That's really good news!"
+      ],
+      "de": [
+        "Das sind tolle Neuigkeiten!",
+        "Das sind gute Neuigkeiten!",
+        "Das sind ja super Neuigkeiten!",
+        "Das ist eine tolle Nachricht!",
+        "Was für eine tolle Nachricht!"
+      ],
+      "es": [
+        "¡Es una noticia estupenda!",
+        "¡Es una gran noticia!",
+        "¡Qué gran noticia!",
+        "¡Qué noticia tan buena!",
+        "¡Son muy buenas noticias!"
+      ],
+      "tr": [
+        "Harika bir haber!",
+        "Ne güzel haber!",
+        "Bu çok güzel bir haber!",
+        "Çok güzel bir haber!",
+        "Ne kadar güzel bir haber!"
+      ]
+    }
+  },
+  {
+    "id": "opinion.youre-right",
+    "topic": "qualities",
+    "texts": {
+      "en": [
+        {
+          "text": "You're right."
+        }
+      ],
+      "de": [
+        {
+          "text": "Du hast recht.",
+          "register": "informal"
+        },
+        {
+          "text": "Sie haben recht.",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "Tienes razón.",
+          "register": "informal"
+        },
+        {
+          "text": "Tiene usted razón.",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Haklısın.",
+          "register": "informal"
+        },
+        {
+          "text": "Haklısınız.",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "You're absolutely right.",
+        "You're quite right.",
+        "You're totally right.",
+        "Yes, you're right."
+      ],
+      "de": [
+        "Da hast du recht.",
+        "Da haben Sie recht.",
+        "Du hast völlig recht.",
+        "Sie haben völlig recht.",
+        "Ja, du hast recht."
+      ],
+      "es": [
+        "Tienes toda la razón.",
+        "Tiene razón.",
+        "Tiene toda la razón.",
+        "Tienes mucha razón.",
+        "Sí, tienes razón."
+      ],
+      "tr": [
+        "Çok haklısın.",
+        "Çok haklısınız.",
+        "Sen haklısın.",
+        "Siz haklısınız.",
+        "Evet, haklısın.",
+        "Kesinlikle haklısın."
+      ]
+    }
+  },
+  {
+    "id": "opinion.thats-right",
+    "topic": "qualities",
+    "texts": {
+      "en": [
+        {
+          "text": "Yes, that's right."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ja, das stimmt."
+        }
+      ],
+      "es": [
+        {
+          "text": "Sí, es verdad."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Evet, doğru."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "That's right.",
+        "That is right.",
+        "That's correct.",
+        "Yes, that's correct.",
+        "That's true."
+      ],
+      "de": [
+        "Das stimmt.",
+        "Das ist richtig.",
+        "Ja, das ist richtig.",
+        "Ja, stimmt.",
+        "Das ist wahr."
+      ],
+      "es": [
+        "Es verdad.",
+        "Es cierto.",
+        "Sí, así es.",
+        "Así es.",
+        "Sí, es cierto.",
+        "Sí, eso es."
+      ],
+      "tr": [
+        "Bu doğru.",
+        "Evet, bu doğru.",
+        "Evet, öyle.",
+        "Çok doğru.",
+        "Aynen öyle."
+      ]
+    }
+  },
+  {
+    "id": "opinion.i-think-so",
+    "topic": "qualities",
+    "texts": {
+      "en": [
+        {
+          "text": "I think so."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich glaube schon."
+        }
+      ],
+      "es": [
+        {
+          "text": "Creo que sí."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Sanırım öyle."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Yes, I think so.",
+        "I believe so.",
+        "I do think so."
+      ],
+      "de": [
+        "Ich denke schon.",
+        "Ja, ich glaube schon.",
+        "Ich glaube ja.",
+        "Ich denke ja.",
+        "Ich glaub schon."
+      ],
+      "es": [
+        "Yo creo que sí.",
+        "Me parece que sí.",
+        "Sí, creo que sí.",
+        "Pienso que sí."
+      ],
+      "tr": [
+        "Galiba öyle.",
+        "Sanırım evet.",
+        "Öyle sanıyorum.",
+        "Evet, sanırım.",
+        "Öyle galiba."
+      ]
+    }
+  },
+  {
+    "id": "opinion.i-dont-think-so",
+    "topic": "qualities",
+    "texts": {
+      "en": [
+        {
+          "text": "I don't think so."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich glaube nicht."
+        }
+      ],
+      "es": [
+        {
+          "text": "Creo que no."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Sanmıyorum."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "No, I don't think so.",
+        "I don't believe so."
+      ],
+      "de": [
+        "Ich denke nicht.",
+        "Nein, ich glaube nicht.",
+        "Das glaube ich nicht.",
+        "Ich glaub nicht."
+      ],
+      "es": [
+        "Yo creo que no.",
+        "No creo.",
+        "No lo creo.",
+        "Me parece que no.",
+        "No, creo que no."
+      ],
+      "tr": [
+        "Hiç sanmıyorum.",
+        "Hayır, sanmıyorum.",
+        "Zannetmiyorum.",
+        "Pek sanmıyorum."
+      ]
+    }
+  },
+  {
+    "id": "opinion.i-hope-so",
+    "topic": "qualities",
+    "texts": {
+      "en": [
+        {
+          "text": "I hope so."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich hoffe es."
+        }
+      ],
+      "es": [
+        {
+          "text": "Eso espero."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Umarım öyle olur."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I really hope so.",
+        "Let's hope so."
+      ],
+      "de": [
+        "Ich hoffe schon.",
+        "Das hoffe ich.",
+        "Hoffen wir es.",
+        "Ich hoffe ja."
+      ],
+      "es": [
+        "Espero que sí.",
+        "Yo espero que sí.",
+        "Esperemos que sí.",
+        "Ojalá que sí."
+      ],
+      "tr": [
+        "Umarım öyledir.",
+        "Öyle umuyorum.",
+        "İnşallah öyle olur.",
+        "İnşallah öyledir."
+      ]
+    }
+  },
+  {
+    "id": "opinion.it-depends",
+    "topic": "qualities",
+    "texts": {
+      "en": [
+        {
+          "text": "It depends."
+        }
+      ],
+      "de": [
+        {
+          "text": "Das kommt darauf an."
+        }
+      ],
+      "es": [
+        {
+          "text": "Depende."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Duruma göre değişir."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "That depends.",
+        "Well, it depends.",
+        "It all depends."
+      ],
+      "de": [
+        "Es kommt darauf an.",
+        "Kommt drauf an.",
+        "Das kommt drauf an.",
+        "Kommt darauf an."
+      ],
+      "es": [
+        "Eso depende.",
+        "Pues depende.",
+        "Todo depende.",
+        "Bueno, depende."
+      ],
+      "tr": [
+        "Duruma bağlı.",
+        "Duruma göre.",
+        "Bu duruma bağlı."
+      ]
+    }
+  },
+  {
+    "id": "opinion.all-the-same-to-me",
+    "topic": "qualities",
+    "texts": {
+      "en": [
+        {
+          "text": "It's all the same to me."
+        }
+      ],
+      "de": [
+        {
+          "text": "Das ist mir egal."
+        }
+      ],
+      "es": [
+        {
+          "text": "Me da igual."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Bana fark etmez."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "It's all the same for me.",
+        "I don't mind either way.",
+        "It makes no difference to me.",
+        "It doesn't make any difference to me."
+      ],
+      "de": [
+        "Ist mir egal.",
+        "Mir ist das egal.",
+        "Es ist mir egal.",
+        "Mir egal.",
+        "Das ist mir gleich.",
+        "Mir ist es egal."
+      ],
+      "es": [
+        "A mí me da igual.",
+        "Me da lo mismo.",
+        "A mí me da lo mismo.",
+        "Me es igual.",
+        "A mí me es igual."
+      ],
+      "tr": [
+        "Fark etmez.",
+        "Benim için fark etmez.",
+        "Benim için hepsi bir.",
+        "Bana göre hava hoş."
+      ]
+    }
+  },
+  {
+    "id": "opinion.i-agree-with-you",
+    "topic": "qualities",
+    "texts": {
+      "en": [
+        {
+          "text": "I agree with you."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich bin deiner Meinung.",
+          "register": "informal"
+        },
+        {
+          "text": "Ich bin Ihrer Meinung.",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "Estoy de acuerdo contigo.",
+          "register": "informal"
+        },
+        {
+          "text": "Estoy de acuerdo con usted.",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Sana katılıyorum.",
+          "register": "informal"
+        },
+        {
+          "text": "Size katılıyorum.",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I totally agree with you.",
+        "I completely agree with you.",
+        "I'm of the same opinion as you.",
+        "I'm with you on that."
+      ],
+      "de": [
+        "Ich bin ganz deiner Meinung.",
+        "Ich bin ganz Ihrer Meinung.",
+        "Da bin ich ganz deiner Meinung.",
+        "Ich stimme dir zu.",
+        "Ich stimme Ihnen zu.",
+        "Da stimme ich dir zu."
+      ],
+      "es": [
+        "Yo estoy de acuerdo contigo.",
+        "Estoy totalmente de acuerdo contigo.",
+        "Estoy totalmente de acuerdo con usted.",
+        "Pienso lo mismo que tú.",
+        "Opino lo mismo que tú."
+      ],
+      "tr": [
+        "Seninle aynı fikirdeyim.",
+        "Sizinle aynı fikirdeyim.",
+        "Sana tamamen katılıyorum.",
+        "Size tamamen katılıyorum.",
+        "Ben de senin gibi düşünüyorum."
+      ]
+    }
+  },
+  {
+    "id": "opinion.what-do-you-think",
+    "topic": "qualities",
+    "texts": {
+      "en": [
+        {
+          "text": "What do you think?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Was meinst du?",
+          "register": "informal"
+        },
+        {
+          "text": "Was meinen Sie?",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Tú qué opinas?",
+          "register": "informal"
+        },
+        {
+          "text": "¿Usted qué opina?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Sen ne düşünüyorsun?",
+          "register": "informal"
+        },
+        {
+          "text": "Siz ne düşünüyorsunuz?",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "What do you think about it?",
+        "What do you think about that?",
+        "What's your opinion?",
+        "What is your opinion?",
+        "What do you think of it?"
+      ],
+      "de": [
+        "Was denkst du?",
+        "Was denken Sie?",
+        "Was hältst du davon?",
+        "Was halten Sie davon?",
+        "Was denkst du darüber?",
+        "Wie ist deine Meinung?"
+      ],
+      "es": [
+        "¿Qué opinas?",
+        "¿Qué piensas?",
+        "¿Qué te parece?",
+        "¿Tú qué piensas?",
+        "¿Qué opina usted?",
+        "¿Qué le parece?"
+      ],
+      "tr": [
+        "Ne düşünüyorsun?",
+        "Ne düşünüyorsunuz?",
+        "Sence nasıl?",
+        "Bu konuda ne düşünüyorsun?",
+        "Bu konuda ne düşünüyorsunuz?",
+        "Senin fikrin ne?"
+      ]
+    }
+  },
+  {
+    "id": "opinion.changed-my-mind",
+    "topic": "qualities",
+    "texts": {
+      "en": [
+        {
+          "text": "I've changed my mind."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich habe es mir anders überlegt."
+        }
+      ],
+      "es": [
+        {
+          "text": "He cambiado de opinión."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Fikrimi değiştirdim."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I changed my mind.",
+        "Sorry, I've changed my mind.",
+        "I've had a change of heart."
+      ],
+      "de": [
+        "Ich hab's mir anders überlegt.",
+        "Ich habe meine Meinung geändert.",
+        "Ich hab es mir anders überlegt."
+      ],
+      "es": [
+        "Cambié de opinión.",
+        "He cambiado de idea.",
+        "Cambié de idea."
+      ],
+      "tr": [
+        "Ben fikrimi değiştirdim.",
+        "Fikrim değişti."
+      ]
+    }
+  },
+  {
+    "id": "opinion.cant-believe-it",
+    "topic": "qualities",
+    "texts": {
+      "en": [
+        {
+          "text": "I can't believe it!"
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich kann es nicht glauben!"
+        }
+      ],
+      "es": [
+        {
+          "text": "¡No me lo puedo creer!"
+        }
+      ],
+      "tr": [
+        {
+          "text": "İnanamıyorum!"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I can't believe this!",
+        "I just can't believe it!",
+        "I don't believe it!",
+        "I simply can't believe it!"
+      ],
+      "de": [
+        "Das kann ich nicht glauben!",
+        "Ich glaube es nicht!",
+        "Ich fasse es nicht!",
+        "Ich kann das nicht glauben!",
+        "Ich kann es kaum glauben!"
+      ],
+      "es": [
+        "¡No puedo creerlo!",
+        "¡No me lo creo!",
+        "¡No lo puedo creer!",
+        "¡Es que no me lo puedo creer!"
+      ],
+      "tr": [
+        "Buna inanamıyorum!",
+        "Ben buna inanamıyorum!",
+        "Hâlâ inanamıyorum!",
+        "Hala inanamıyorum!"
+      ]
+    }
+  },
+  {
+    "id": "opinion.just-joking",
+    "topic": "qualities",
+    "texts": {
+      "en": [
+        {
+          "text": "I'm only joking."
+        }
+      ],
+      "de": [
+        {
+          "text": "Das war nur ein Scherz."
+        }
+      ],
+      "es": [
+        {
+          "text": "Es broma."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Şaka yapıyorum."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I'm just joking.",
+        "I'm just kidding.",
+        "I'm only kidding.",
+        "Just kidding.",
+        "I was only joking.",
+        "It was just a joke."
+      ],
+      "de": [
+        "Ich mache nur Spaß.",
+        "War nur ein Scherz.",
+        "Ich mach nur Spaß.",
+        "Das war nur Spaß.",
+        "War nur Spaß.",
+        "Kleiner Scherz."
+      ],
+      "es": [
+        "Era broma.",
+        "Estoy de broma.",
+        "Solo era una broma.",
+        "Es una broma.",
+        "Te lo digo de broma."
+      ],
+      "tr": [
+        "Şaka yaptım.",
+        "Sadece şaka yapıyorum.",
+        "Şakaydı.",
+        "Şaka şaka.",
+        "Sadece şaka yaptım."
+      ]
+    }
+  },
+  {
+    "id": "opinion.well-done",
+    "topic": "qualities",
+    "texts": {
+      "en": [
+        {
+          "text": "Well done!"
+        }
+      ],
+      "de": [
+        {
+          "text": "Gut gemacht!"
+        }
+      ],
+      "es": [
+        {
+          "text": "¡Bien hecho!"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Çok iyi yaptın!",
+          "register": "informal"
+        },
+        {
+          "text": "Çok iyi yaptınız!",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Good job!",
+        "Great job!",
+        "You did a great job!",
+        "You did a good job!"
+      ],
+      "de": [
+        "Das hast du gut gemacht!",
+        "Das haben Sie gut gemacht!",
+        "Super gemacht!",
+        "Sehr gut gemacht!",
+        "Toll gemacht!"
+      ],
+      "es": [
+        "¡Muy bien hecho!",
+        "¡Lo has hecho muy bien!",
+        "¡Lo hiciste muy bien!",
+        "¡Buen trabajo!",
+        "¡Qué bien lo has hecho!"
+      ],
+      "tr": [
+        "İyi iş çıkardın!",
+        "İyi iş çıkardınız!",
+        "Harika iş çıkardın!",
+        "Çok iyi iş çıkardın!",
+        "Çok iyi iş çıkardınız!"
+      ]
+    }
+  },
+  {
+    "id": "opinion.looks-good-on-you",
+    "topic": "qualities",
+    "texts": {
+      "en": [
+        {
+          "text": "That looks good on you."
+        }
+      ],
+      "de": [
+        {
+          "text": "Das steht dir gut.",
+          "register": "informal"
+        },
+        {
+          "text": "Das steht Ihnen gut.",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "Te queda muy bien.",
+          "register": "informal"
+        },
+        {
+          "text": "Le queda muy bien.",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Sana çok yakışmış.",
+          "register": "informal"
+        },
+        {
+          "text": "Size çok yakışmış.",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "That suits you.",
+        "It suits you.",
+        "That really suits you.",
+        "It looks good on you.",
+        "That looks great on you."
+      ],
+      "de": [
+        "Das steht dir.",
+        "Steht dir gut.",
+        "Das steht dir sehr gut.",
+        "Das steht Ihnen sehr gut.",
+        "Das steht dir super."
+      ],
+      "es": [
+        "Te queda bien.",
+        "Te sienta bien.",
+        "Te sienta muy bien.",
+        "Le queda bien.",
+        "Le sienta muy bien.",
+        "Eso te queda muy bien."
+      ],
+      "tr": [
+        "Sana yakışmış.",
+        "Size yakışmış.",
+        "Sana çok yakıştı.",
+        "Size çok yakıştı.",
+        "Bu sana çok yakışmış.",
+        "Üstünde çok güzel durmuş."
+      ]
+    }
+  },
+  {
+    "id": "feel.calm-down",
+    "topic": "qualities",
+    "texts": {
+      "en": [
+        {
+          "text": "Calm down!"
+        }
+      ],
+      "de": [
+        {
+          "text": "Beruhig dich!",
+          "register": "informal"
+        },
+        {
+          "text": "Beruhigen Sie sich!",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¡Cálmate!",
+          "register": "informal"
+        },
+        {
+          "text": "¡Cálmese!",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Sakin ol!",
+          "register": "informal"
+        },
+        {
+          "text": "Sakin olun!",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Please calm down!",
+        "Calm down, please!",
+        "Just calm down!"
+      ],
+      "de": [
+        "Beruhige dich!",
+        "Bitte beruhig dich!",
+        "Bitte beruhigen Sie sich!",
+        "Jetzt beruhig dich!",
+        "Beruhigt euch!"
+      ],
+      "es": [
+        "¡Cálmate, por favor!",
+        "¡Cálmese, por favor!",
+        "¡Tranquilízate!",
+        "¡Tranquilícese!",
+        "¡Calmaos!"
+      ],
+      "tr": [
+        "Lütfen sakin ol!",
+        "Lütfen sakin olun!",
+        "Sakinleş!",
+        "Sakin ol lütfen!",
+        "Sakin olun lütfen!"
+      ]
+    }
+  }
+]

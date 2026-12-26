@@ -1,0 +1,2758 @@
+[
+  {
+    "id": "cafe.bill",
+    "topic": "food",
+    "texts": {
+      "en": [
+        {
+          "text": "Could I have the bill, please?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Die Rechnung, bitte."
+        }
+      ],
+      "es": [
+        {
+          "text": "La cuenta, por favor."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Hesabı alabilir miyim?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Can I have the bill, please?",
+        "Could we have the bill, please?",
+        "Can we have the bill, please?",
+        "The bill, please.",
+        "Could I have the check, please?",
+        "Can I get the check, please?",
+        "The check, please.",
+        "Check, please."
+      ],
+      "de": [
+        "Können wir bitte zahlen?",
+        "Kann ich bitte zahlen?",
+        "Zahlen, bitte.",
+        "Wir möchten bitte zahlen.",
+        "Ich möchte bitte zahlen.",
+        "Könnten wir bitte die Rechnung haben?",
+        "Könnte ich bitte die Rechnung haben?"
+      ],
+      "es": [
+        "¿Me trae la cuenta, por favor?",
+        "¿Nos trae la cuenta, por favor?",
+        "¿Me traes la cuenta, por favor?",
+        "¿Me puede traer la cuenta, por favor?",
+        "¿Me cobra, por favor?",
+        "¿Nos cobra, por favor?",
+        "¿Nos cobras, por favor?"
+      ],
+      "tr": [
+        "Hesap, lütfen.",
+        "Hesabı alabilir miyiz?",
+        "Hesabı getirir misiniz?",
+        "Hesabı alabilir miyim lütfen?",
+        "Hesabı alayım, lütfen.",
+        "Hesabı rica edebilir miyim?",
+        "Hesabı istiyoruz, lütfen."
+      ]
+    }
+  },
+  {
+    "id": "cafe.table-for-two",
+    "topic": "food",
+    "texts": {
+      "en": [
+        {
+          "text": "A table for two, please."
+        }
+      ],
+      "de": [
+        {
+          "text": "Einen Tisch für zwei, bitte."
+        }
+      ],
+      "es": [
+        {
+          "text": "Una mesa para dos, por favor."
+        }
+      ],
+      "tr": [
+        {
+          "text": "İki kişilik bir masa, lütfen."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Table for two, please.",
+        "A table for 2, please.",
+        "A table for two people, please.",
+        "We'd like a table for two, please.",
+        "Could we have a table for two, please?"
+      ],
+      "de": [
+        "Ein Tisch für zwei, bitte.",
+        "Einen Tisch für zwei Personen, bitte.",
+        "Einen Tisch für 2, bitte.",
+        "Wir hätten gern einen Tisch für zwei.",
+        "Wir möchten einen Tisch für zwei Personen."
+      ],
+      "es": [
+        "Mesa para dos, por favor.",
+        "Una mesa para dos personas, por favor.",
+        "Una mesa para 2, por favor.",
+        "Queríamos una mesa para dos.",
+        "Queremos una mesa para dos, por favor."
+      ],
+      "tr": [
+        "İki kişilik masa, lütfen.",
+        "2 kişilik bir masa, lütfen.",
+        "İki kişilik bir masa istiyoruz.",
+        "İki kişilik bir masa alabilir miyiz?"
+      ]
+    }
+  },
+  {
+    "id": "cafe.any-table-free",
+    "topic": "food",
+    "texts": {
+      "en": [
+        {
+          "text": "Do you have a table free?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Ist noch ein Tisch frei?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Hay alguna mesa libre?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Boş masa var mı?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Do you have a free table?",
+        "Have you got a table free?",
+        "Is there a table free?",
+        "Do you have any free tables?",
+        "Are there any tables free?"
+      ],
+      "de": [
+        "Haben Sie noch einen Tisch frei?",
+        "Haben Sie einen Tisch frei?",
+        "Haben Sie einen freien Tisch?",
+        "Habt ihr noch einen Tisch frei?",
+        "Gibt es noch einen freien Tisch?"
+      ],
+      "es": [
+        "¿Hay mesa?",
+        "¿Tienen alguna mesa libre?",
+        "¿Tenéis alguna mesa libre?",
+        "¿Tienen mesa libre?",
+        "¿Queda alguna mesa libre?",
+        "¿Tienen una mesa libre?"
+      ],
+      "tr": [
+        "Boş masanız var mı?",
+        "Boş bir masanız var mı?",
+        "Boş yeriniz var mı?",
+        "Boş bir masa var mı?"
+      ]
+    }
+  },
+  {
+    "id": "cafe.i-have-a-reservation",
+    "topic": "food",
+    "texts": {
+      "en": [
+        {
+          "text": "I have a reservation."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich habe reserviert."
+        }
+      ],
+      "es": [
+        {
+          "text": "Tengo una reserva."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Rezervasyonum var."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I've got a reservation.",
+        "I have a booking.",
+        "I've got a booking.",
+        "I made a reservation.",
+        "I've made a reservation.",
+        "I've booked."
+      ],
+      "de": [
+        "Ich habe eine Reservierung.",
+        "Ich hab reserviert.",
+        "Ich habe schon reserviert."
+      ],
+      "es": [
+        "Tengo reserva.",
+        "He reservado.",
+        "He hecho una reserva.",
+        "Hice una reserva.",
+        "Tengo una reservación.",
+        "Yo tengo una reserva."
+      ],
+      "tr": [
+        "Benim rezervasyonum var.",
+        "Rezervasyon yaptırmıştım.",
+        "Rezervasyon yaptırdım.",
+        "Bir rezervasyonum var."
+      ]
+    }
+  },
+  {
+    "id": "cafe.book-a-table",
+    "topic": "food",
+    "texts": {
+      "en": [
+        {
+          "text": "I'd like to book a table for tonight."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich möchte für heute Abend einen Tisch reservieren."
+        }
+      ],
+      "es": [
+        {
+          "text": "Quisiera reservar una mesa para esta noche."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Bu akşam için bir masa ayırtmak istiyorum."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I would like to book a table for tonight.",
+        "I'd like to reserve a table for tonight.",
+        "Can I book a table for tonight?",
+        "Could I book a table for this evening?",
+        "I'd like to book a table for this evening.",
+        "Can I reserve a table for tonight?"
+      ],
+      "de": [
+        "Ich möchte einen Tisch für heute Abend reservieren.",
+        "Ich würde gern für heute Abend einen Tisch reservieren.",
+        "Kann ich für heute Abend einen Tisch reservieren?",
+        "Ich würde gerne einen Tisch für heute Abend reservieren."
+      ],
+      "es": [
+        "Quiero reservar una mesa para esta noche.",
+        "Quería reservar una mesa para esta noche.",
+        "Me gustaría reservar una mesa para esta noche.",
+        "¿Puedo reservar una mesa para esta noche?",
+        "Quería reservar mesa para esta noche."
+      ],
+      "tr": [
+        "Bu akşam için masa ayırtmak istiyorum.",
+        "Bu akşam için rezervasyon yaptırmak istiyorum.",
+        "Bu akşama bir masa ayırtmak istiyorum.",
+        "Bu akşam için bir masa ayırtabilir miyim?",
+        "Bu akşama rezervasyon yaptırmak istiyorum."
+      ]
+    }
+  },
+  {
+    "id": "cafe.menu",
+    "topic": "food",
+    "texts": {
+      "en": [
+        {
+          "text": "Could I have the menu, please?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Kann ich bitte die Speisekarte haben?"
+        }
+      ],
+      "es": [
+        {
+          "text": "La carta, por favor."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Menüyü alabilir miyim?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Can I have the menu, please?",
+        "Could we have the menu, please?",
+        "Can we have the menu, please?",
+        "The menu, please.",
+        "Could I see the menu, please?",
+        "Can I see the menu?"
+      ],
+      "de": [
+        "Die Speisekarte, bitte.",
+        "Die Karte, bitte.",
+        "Kann ich bitte die Karte haben?",
+        "Könnte ich bitte die Speisekarte haben?",
+        "Können wir bitte die Speisekarte haben?",
+        "Könnten wir bitte die Karte haben?"
+      ],
+      "es": [
+        "¿Me trae la carta, por favor?",
+        "¿Nos trae la carta, por favor?",
+        "¿Me traes la carta, por favor?",
+        "¿Me puede traer la carta?",
+        "¿Me deja la carta, por favor?",
+        "¿Puedo ver la carta?"
+      ],
+      "tr": [
+        "Menü, lütfen.",
+        "Menüyü alabilir miyiz?",
+        "Menüye bakabilir miyim?",
+        "Menüyü getirir misiniz?",
+        "Menüyü görebilir miyim?"
+      ]
+    }
+  },
+  {
+    "id": "cafe.english-menu",
+    "topic": "food",
+    "texts": {
+      "en": [
+        {
+          "text": "Do you have a menu in English?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Gibt es die Speisekarte auch auf Englisch?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Tenéis la carta en inglés?",
+          "register": "informal"
+        },
+        {
+          "text": "¿Tienen la carta en inglés?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "İngilizce menü var mı?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Do you have an English menu?",
+        "Have you got a menu in English?",
+        "Is there a menu in English?",
+        "Is there an English menu?",
+        "Have you got an English menu?"
+      ],
+      "de": [
+        "Haben Sie eine Speisekarte auf Englisch?",
+        "Haben Sie eine englische Speisekarte?",
+        "Gibt es eine Karte auf Englisch?",
+        "Haben Sie die Karte auf Englisch?",
+        "Haben Sie eine englische Karte?",
+        "Gibt es eine englische Speisekarte?"
+      ],
+      "es": [
+        "¿Tiene la carta en inglés?",
+        "¿Tienen carta en inglés?",
+        "¿Hay carta en inglés?",
+        "¿Tienen una carta en inglés?",
+        "¿Tienen el menú en inglés?"
+      ],
+      "tr": [
+        "İngilizce menünüz var mı?",
+        "Menünün İngilizcesi var mı?",
+        "İngilizce bir menünüz var mı?",
+        "Menünüzün İngilizcesi var mı?"
+      ]
+    }
+  },
+  {
+    "id": "cafe.wed-like-to-order",
+    "topic": "food",
+    "texts": {
+      "en": [
+        {
+          "text": "We'd like to order, please."
+        }
+      ],
+      "de": [
+        {
+          "text": "Wir möchten bitte bestellen."
+        }
+      ],
+      "es": [
+        {
+          "text": "Queremos pedir, por favor."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Sipariş vermek istiyoruz."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "We would like to order, please.",
+        "We'd like to order.",
+        "Can we order, please?",
+        "Could we order, please?",
+        "We're ready to order."
+      ],
+      "de": [
+        "Wir möchten bestellen.",
+        "Wir würden gern bestellen.",
+        "Können wir bitte bestellen?",
+        "Wir würden gerne bestellen.",
+        "Können wir bestellen?"
+      ],
+      "es": [
+        "Queríamos pedir.",
+        "Nos gustaría pedir.",
+        "¿Podemos pedir, por favor?",
+        "¿Podemos pedir ya?"
+      ],
+      "tr": [
+        "Sipariş verebilir miyiz?",
+        "Sipariş vermek istiyoruz, lütfen.",
+        "Siparişimizi verebilir miyiz?",
+        "Siparişimizi vermek istiyoruz."
+      ]
+    }
+  },
+  {
+    "id": "cafe.need-more-time",
+    "topic": "food",
+    "texts": {
+      "en": [
+        {
+          "text": "We need a little more time, please."
+        }
+      ],
+      "de": [
+        {
+          "text": "Wir brauchen noch einen Moment, bitte."
+        }
+      ],
+      "es": [
+        {
+          "text": "Necesitamos un poco más de tiempo, por favor."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Biraz daha zamana ihtiyacımız var."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "We need a bit more time.",
+        "We need a few more minutes.",
+        "We need another minute, please.",
+        "Could we have a few more minutes, please?"
+      ],
+      "de": [
+        "Wir brauchen noch einen Moment.",
+        "Wir brauchen noch ein bisschen Zeit.",
+        "Wir brauchen noch etwas Zeit.",
+        "Wir brauchen noch ein paar Minuten."
+      ],
+      "es": [
+        "Necesitamos un momento más.",
+        "Necesitamos unos minutos más.",
+        "Todavía necesitamos un momento.",
+        "Necesitamos un poco más de tiempo.",
+        "Denos un momento más, por favor."
+      ],
+      "tr": [
+        "Birkaç dakika daha lütfen.",
+        "Birkaç dakikaya daha ihtiyacımız var.",
+        "Bize biraz daha zaman verir misiniz?",
+        "Biraz daha zamana ihtiyacımız var lütfen."
+      ]
+    }
+  },
+  {
+    "id": "cafe.recommend",
+    "topic": "food",
+    "texts": {
+      "en": [
+        {
+          "text": "What would you recommend?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Was kannst du empfehlen?",
+          "register": "informal"
+        },
+        {
+          "text": "Was können Sie empfehlen?",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Qué me recomiendas?",
+          "register": "informal"
+        },
+        {
+          "text": "¿Qué me recomienda?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Ne önerirsin?",
+          "register": "informal"
+        },
+        {
+          "text": "Ne önerirsiniz?",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "What do you recommend?",
+        "What can you recommend?",
+        "Can you recommend something?",
+        "Can you recommend anything?",
+        "Could you recommend something?"
+      ],
+      "de": [
+        "Was empfehlen Sie?",
+        "Was empfiehlst du?",
+        "Was würden Sie empfehlen?",
+        "Was würdest du empfehlen?",
+        "Können Sie etwas empfehlen?",
+        "Können Sie mir etwas empfehlen?",
+        "Kannst du mir etwas empfehlen?"
+      ],
+      "es": [
+        "¿Qué nos recomienda?",
+        "¿Qué recomiendas?",
+        "¿Me recomiendas algo?",
+        "¿Me recomienda algo?",
+        "¿Qué nos recomiendas?",
+        "¿Me puede recomendar algo?"
+      ],
+      "tr": [
+        "Ne tavsiye edersin?",
+        "Ne tavsiye edersiniz?",
+        "Bize ne önerirsiniz?",
+        "Bana ne önerirsiniz?",
+        "Bana ne önerirsin?",
+        "Bir şey önerebilir misiniz?"
+      ]
+    }
+  },
+  {
+    "id": "cafe.the-same",
+    "topic": "food",
+    "texts": {
+      "en": [
+        {
+          "text": "I'll have the same."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich nehme das Gleiche."
+        }
+      ],
+      "es": [
+        {
+          "text": "Para mí, lo mismo."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Ben de aynısından alayım."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I'll have the same, please.",
+        "The same for me, please.",
+        "Same for me, please.",
+        "I'd like the same, please.",
+        "I'll have the same as well."
+      ],
+      "de": [
+        "Ich nehme dasselbe.",
+        "Für mich das Gleiche, bitte.",
+        "Für mich bitte das Gleiche.",
+        "Ich nehme auch das Gleiche.",
+        "Ich hätte gern das Gleiche.",
+        "Für mich dasselbe, bitte."
+      ],
+      "es": [
+        "Para mí lo mismo, por favor.",
+        "Lo mismo para mí.",
+        "Yo tomaré lo mismo.",
+        "Yo quiero lo mismo.",
+        "Lo mismo para mí, por favor.",
+        "A mí, lo mismo."
+      ],
+      "tr": [
+        "Ben de aynısını alayım.",
+        "Bana da aynısından.",
+        "Bana da aynısından, lütfen.",
+        "Ben de aynısından istiyorum.",
+        "Bana da aynısı."
+      ]
+    }
+  },
+  {
+    "id": "cafe.a-coffee",
+    "topic": "food",
+    "texts": {
+      "en": [
+        {
+          "text": "A coffee, please."
+        }
+      ],
+      "de": [
+        {
+          "text": "Einen Kaffee, bitte."
+        }
+      ],
+      "es": [
+        {
+          "text": "Un café, por favor."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Bir kahve, lütfen."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "One coffee, please.",
+        "I'd like a coffee, please.",
+        "I would like a coffee.",
+        "Can I have a coffee, please?",
+        "Could I have a coffee, please?",
+        "I'll have a coffee, please.",
+        "Can I get a coffee, please?"
+      ],
+      "de": [
+        "Ein Kaffee, bitte.",
+        "Ich hätte gern einen Kaffee.",
+        "Ich möchte einen Kaffee, bitte.",
+        "Ich nehme einen Kaffee.",
+        "Kann ich bitte einen Kaffee haben?",
+        "Ich hätte gerne einen Kaffee.",
+        "Für mich einen Kaffee, bitte."
+      ],
+      "es": [
+        "Quiero un café, por favor.",
+        "Quisiera un café, por favor.",
+        "¿Me pone un café, por favor?",
+        "¿Me pones un café, por favor?",
+        "Ponme un café, por favor.",
+        "Póngame un café, por favor.",
+        "Para mí un café, por favor."
+      ],
+      "tr": [
+        "Bir kahve alabilir miyim?",
+        "Bir kahve istiyorum, lütfen.",
+        "Bir kahve alayım.",
+        "Ben bir kahve alayım.",
+        "Bana bir kahve lütfen.",
+        "Bir kahve rica edeceğim."
+      ]
+    }
+  },
+  {
+    "id": "cafe.some-water",
+    "topic": "food",
+    "texts": {
+      "en": [
+        {
+          "text": "Could I have some water, please?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Kann ich bitte etwas Wasser haben?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Me pones un poco de agua, por favor?",
+          "register": "informal"
+        },
+        {
+          "text": "¿Me pone un poco de agua, por favor?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Biraz su alabilir miyim, lütfen?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Can I have some water, please?",
+        "Some water, please.",
+        "I'd like some water, please.",
+        "Can I get some water, please?",
+        "Could I get some water?",
+        "May I have some water, please?",
+        "Can I have some water?"
+      ],
+      "de": [
+        "Etwas Wasser, bitte.",
+        "Könnte ich bitte etwas Wasser haben?",
+        "Kann ich etwas Wasser haben?",
+        "Kann ich ein bisschen Wasser haben?",
+        "Ich hätte gern etwas Wasser.",
+        "Könnte ich etwas Wasser bekommen?"
+      ],
+      "es": [
+        "Un poco de agua, por favor.",
+        "¿Me das un poco de agua, por favor?",
+        "¿Me da un poco de agua, por favor?",
+        "¿Me puede dar un poco de agua?",
+        "¿Me trae un poco de agua, por favor?"
+      ],
+      "tr": [
+        "Biraz su alabilir miyim?",
+        "Su alabilir miyim?",
+        "Biraz su, lütfen.",
+        "Su alabilir miyim lütfen?",
+        "Biraz su rica edebilir miyim?",
+        "Bana biraz su verir misiniz?"
+      ]
+    }
+  },
+  {
+    "id": "food.something-without-meat",
+    "topic": "food",
+    "texts": {
+      "en": [
+        {
+          "text": "Do you have anything without meat?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Habt ihr etwas ohne Fleisch?",
+          "register": "informal"
+        },
+        {
+          "text": "Haben Sie etwas ohne Fleisch?",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Tenéis algo sin carne?",
+          "register": "informal"
+        },
+        {
+          "text": "¿Tienen algo sin carne?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Etsiz bir şey var mı?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Do you have something without meat?",
+        "Have you got anything without meat?",
+        "Is there anything without meat?",
+        "Have you got something without meat?",
+        "Do you have any dishes without meat?"
+      ],
+      "de": [
+        "Gibt es etwas ohne Fleisch?",
+        "Haben Sie auch etwas ohne Fleisch?",
+        "Gibt es auch etwas ohne Fleisch?",
+        "Haben Sie Gerichte ohne Fleisch?",
+        "Haben Sie was ohne Fleisch?",
+        "Habt ihr was ohne Fleisch?"
+      ],
+      "es": [
+        "¿Tiene algo sin carne?",
+        "¿Hay algo sin carne?",
+        "¿Tienen algún plato sin carne?",
+        "¿Tenéis algún plato sin carne?",
+        "¿Hay algún plato sin carne?"
+      ],
+      "tr": [
+        "Etsiz bir şeyiniz var mı?",
+        "Etsiz yemek var mı?",
+        "Etsiz yemeğiniz var mı?",
+        "Etsiz bir yemeğiniz var mı?",
+        "Etsiz bir yemek var mı?"
+      ]
+    }
+  },
+  {
+    "id": "food.i-dont-eat-meat",
+    "topic": "food",
+    "texts": {
+      "en": [
+        {
+          "text": "I don't eat meat."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich esse kein Fleisch."
+        }
+      ],
+      "es": [
+        {
+          "text": "No como carne."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Et yemiyorum."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I don't eat any meat.",
+        "I never eat meat."
+      ],
+      "de": [
+        "Fleisch esse ich nicht.",
+        "Ich esse gar kein Fleisch.",
+        "Ich esse überhaupt kein Fleisch."
+      ],
+      "es": [
+        "Yo no como carne.",
+        "No como nada de carne.",
+        "No como carne nunca."
+      ],
+      "tr": [
+        "Ben et yemiyorum.",
+        "Et yemem.",
+        "Ben et yemem.",
+        "Hiç et yemiyorum."
+      ]
+    }
+  },
+  {
+    "id": "food.i-dont-eat-pork",
+    "topic": "food",
+    "texts": {
+      "en": [
+        {
+          "text": "I don't eat pork."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich esse kein Schweinefleisch."
+        }
+      ],
+      "es": [
+        {
+          "text": "No como cerdo."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Domuz eti yemiyorum."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I don't eat any pork.",
+        "I never eat pork."
+      ],
+      "de": [
+        "Schweinefleisch esse ich nicht.",
+        "Ich esse kein Schwein."
+      ],
+      "es": [
+        "No como carne de cerdo.",
+        "Yo no como cerdo.",
+        "Yo no como carne de cerdo."
+      ],
+      "tr": [
+        "Ben domuz eti yemiyorum.",
+        "Domuz eti yemem.",
+        "Ben domuz eti yemem."
+      ]
+    }
+  },
+  {
+    "id": "food.is-there-meat-in-it",
+    "topic": "food",
+    "texts": {
+      "en": [
+        {
+          "text": "Is there meat in it?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Ist da Fleisch drin?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Lleva carne?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "İçinde et var mı?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Is there any meat in it?",
+        "Is there meat in this?",
+        "Does it have meat in it?",
+        "Does this have meat in it?",
+        "Does it contain meat?",
+        "Is there any meat in this?"
+      ],
+      "de": [
+        "Enthält das Fleisch?",
+        "Ist da Fleisch dabei?",
+        "Ist darin Fleisch?",
+        "Ist in dem Gericht Fleisch?",
+        "Ist Fleisch drin?"
+      ],
+      "es": [
+        "¿Esto lleva carne?",
+        "¿Tiene carne?",
+        "¿Esto tiene carne?",
+        "¿Contiene carne?",
+        "¿El plato lleva carne?"
+      ],
+      "tr": [
+        "Bunun içinde et var mı?",
+        "Bunda et var mı?",
+        "Et var mı içinde?",
+        "Bu etli mi?"
+      ]
+    }
+  },
+  {
+    "id": "food.are-there-nuts-in-it",
+    "topic": "food",
+    "texts": {
+      "en": [
+        {
+          "text": "Are there nuts in it?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Sind da Nüsse drin?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Lleva frutos secos?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "İçinde kuruyemiş var mı?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Are there any nuts in it?",
+        "Are there any nuts in this?",
+        "Does it contain nuts?",
+        "Does this contain nuts?",
+        "Does it have nuts in it?",
+        "Are there nuts in this?"
+      ],
+      "de": [
+        "Enthält das Nüsse?",
+        "Sind in dem Gericht Nüsse?",
+        "Sind darin Nüsse?",
+        "Sind da Nüsse dabei?"
+      ],
+      "es": [
+        "¿Esto lleva frutos secos?",
+        "¿Tiene frutos secos?",
+        "¿Contiene frutos secos?",
+        "¿Esto tiene frutos secos?"
+      ],
+      "tr": [
+        "Bunun içinde kuruyemiş var mı?",
+        "Bunda kuruyemiş var mı?",
+        "Kuruyemiş var mı içinde?"
+      ]
+    }
+  },
+  {
+    "id": "food.is-there-milk-in-it",
+    "topic": "food",
+    "texts": {
+      "en": [
+        {
+          "text": "Is there milk in it?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Ist da Milch drin?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Lleva leche?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "İçinde süt var mı?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Is there any milk in it?",
+        "Is there milk in this?",
+        "Does it have milk in it?",
+        "Does it contain milk?",
+        "Does this contain milk?",
+        "Is there any milk in this?"
+      ],
+      "de": [
+        "Enthält das Milch?",
+        "Ist darin Milch?",
+        "Ist da Milch dabei?"
+      ],
+      "es": [
+        "¿Esto lleva leche?",
+        "¿Tiene leche?",
+        "¿Contiene leche?",
+        "¿Esto tiene leche?"
+      ],
+      "tr": [
+        "Bunun içinde süt var mı?",
+        "Bunda süt var mı?",
+        "Süt var mı içinde?"
+      ]
+    }
+  },
+  {
+    "id": "food.allergic-to-nuts",
+    "topic": "food",
+    "texts": {
+      "en": [
+        {
+          "text": "I'm allergic to nuts."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich bin allergisch gegen Nüsse."
+        }
+      ],
+      "es": [
+        {
+          "text": "Tengo alergia a los frutos secos."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Kuruyemişe alerjim var."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I have a nut allergy.",
+        "I've got a nut allergy."
+      ],
+      "de": [
+        "Ich habe eine Nussallergie.",
+        "Ich bin gegen Nüsse allergisch.",
+        "Ich hab eine Nussallergie.",
+        "Ich habe eine Allergie gegen Nüsse."
+      ],
+      "es": [
+        "Soy alérgico a los frutos secos.",
+        "Soy alérgica a los frutos secos.",
+        "Me dan alergia los frutos secos.",
+        "Los frutos secos me dan alergia."
+      ],
+      "tr": [
+        "Kuruyemişlere alerjim var.",
+        "Benim kuruyemişe alerjim var.",
+        "Kuruyemiş alerjim var.",
+        "Benim kuruyemiş alerjim var."
+      ]
+    }
+  },
+  {
+    "id": "food.allergic-to-peanuts",
+    "topic": "food",
+    "texts": {
+      "en": [
+        {
+          "text": "I'm allergic to peanuts."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich bin allergisch gegen Erdnüsse."
+        }
+      ],
+      "es": [
+        {
+          "text": "Tengo alergia a los cacahuetes."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Yer fıstığına alerjim var."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I have a peanut allergy.",
+        "I've got a peanut allergy."
+      ],
+      "de": [
+        "Ich habe eine Erdnussallergie.",
+        "Ich bin gegen Erdnüsse allergisch.",
+        "Ich habe eine Allergie gegen Erdnüsse."
+      ],
+      "es": [
+        "Soy alérgico a los cacahuetes.",
+        "Soy alérgica a los cacahuetes.",
+        "Tengo alergia al cacahuete.",
+        "Tengo alergia al maní.",
+        "Soy alérgico al cacahuate."
+      ],
+      "tr": [
+        "Benim yer fıstığına alerjim var.",
+        "Yer fıstığı alerjim var.",
+        "Benim yer fıstığı alerjim var."
+      ]
+    }
+  },
+  {
+    "id": "food.food-allergy",
+    "topic": "food",
+    "texts": {
+      "en": [
+        {
+          "text": "I have a food allergy."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich habe eine Lebensmittelallergie."
+        }
+      ],
+      "es": [
+        {
+          "text": "Tengo una alergia alimentaria."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Gıda alerjim var."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I've got a food allergy.",
+        "I suffer from a food allergy."
+      ],
+      "de": [
+        "Ich hab eine Lebensmittelallergie.",
+        "Ich habe eine Nahrungsmittelallergie.",
+        "Ich leide an einer Lebensmittelallergie."
+      ],
+      "es": [
+        "Tengo alergia alimentaria.",
+        "Padezco una alergia alimentaria.",
+        "Sufro una alergia alimentaria."
+      ],
+      "tr": [
+        "Benim gıda alerjim var.",
+        "Besin alerjim var.",
+        "Benim besin alerjim var."
+      ]
+    }
+  },
+  {
+    "id": "food.lactose",
+    "topic": "food",
+    "texts": {
+      "en": [
+        {
+          "text": "I'm lactose intolerant."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich vertrage keine Laktose."
+        }
+      ],
+      "es": [
+        {
+          "text": "Soy intolerante a la lactosa."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Laktoz intoleransım var."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I am lactose-intolerant.",
+        "I have a lactose intolerance.",
+        "I can't tolerate lactose."
+      ],
+      "de": [
+        "Ich bin laktoseintolerant.",
+        "Ich habe eine Laktoseintoleranz.",
+        "Ich hab eine Laktoseintoleranz.",
+        "Laktose vertrage ich nicht."
+      ],
+      "es": [
+        "Tengo intolerancia a la lactosa.",
+        "No tolero la lactosa."
+      ],
+      "tr": [
+        "Benim laktoz intoleransım var.",
+        "Laktoza karşı intoleransım var."
+      ]
+    }
+  },
+  {
+    "id": "food.gluten-free",
+    "topic": "food",
+    "texts": {
+      "en": [
+        {
+          "text": "Do you have anything gluten-free?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Habt ihr etwas Glutenfreies?",
+          "register": "informal"
+        },
+        {
+          "text": "Haben Sie etwas Glutenfreies?",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Tenéis algo sin gluten?",
+          "register": "informal"
+        },
+        {
+          "text": "¿Tienen algo sin gluten?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Glütensiz bir şey var mı?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Do you have anything gluten free?",
+        "Do you have something gluten-free?",
+        "Is there anything gluten-free?",
+        "Have you got anything gluten-free?",
+        "Do you have anything without gluten?"
+      ],
+      "de": [
+        "Haben Sie etwas ohne Gluten?",
+        "Gibt es etwas Glutenfreies?",
+        "Habt ihr etwas ohne Gluten?",
+        "Gibt es etwas ohne Gluten?",
+        "Haben Sie auch etwas Glutenfreies?"
+      ],
+      "es": [
+        "¿Tiene algo sin gluten?",
+        "¿Hay algo sin gluten?",
+        "¿Tienen algún plato sin gluten?",
+        "¿Tenéis algún plato sin gluten?"
+      ],
+      "tr": [
+        "Glütensiz bir şeyiniz var mı?",
+        "Glütensiz yemeğiniz var mı?",
+        "Glütensiz yemek var mı?",
+        "Glutensiz bir şey var mı?"
+      ]
+    }
+  },
+  {
+    "id": "food.is-it-spicy",
+    "topic": "food",
+    "texts": {
+      "en": [
+        {
+          "text": "Is it spicy?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Ist das scharf?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Es picante?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Bu acılı mı?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Is this spicy?",
+        "Is that spicy?",
+        "Is it a spicy dish?",
+        "Is this dish spicy?"
+      ],
+      "de": [
+        "Ist es scharf?",
+        "Ist das Essen scharf?",
+        "Ist das Gericht scharf?",
+        "Ist das hier scharf?"
+      ],
+      "es": [
+        "¿Esto es picante?",
+        "¿Está picante?",
+        "¿Esto pica?",
+        "¿Es picante este plato?"
+      ],
+      "tr": [
+        "Acılı mı?",
+        "Acılı mı bu?",
+        "Bu yemek acılı mı?",
+        "Yemek acılı mı?"
+      ]
+    }
+  },
+  {
+    "id": "food.not-too-spicy",
+    "topic": "food",
+    "texts": {
+      "en": [
+        {
+          "text": "Not too spicy, please."
+        }
+      ],
+      "de": [
+        {
+          "text": "Nicht zu scharf, bitte."
+        }
+      ],
+      "es": [
+        {
+          "text": "Que no pique mucho, por favor."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Çok acı olmasın, lütfen."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Not very spicy, please.",
+        "Please don't make it too spicy.",
+        "Please, not too spicy."
+      ],
+      "de": [
+        "Bitte nicht zu scharf.",
+        "Nicht so scharf, bitte.",
+        "Bitte nicht so scharf."
+      ],
+      "es": [
+        "No muy picante, por favor.",
+        "Que no sea muy picante, por favor.",
+        "Por favor, que no pique mucho."
+      ],
+      "tr": [
+        "Lütfen çok acı olmasın.",
+        "Fazla acı olmasın, lütfen.",
+        "Çok acılı olmasın, lütfen."
+      ]
+    }
+  },
+  {
+    "id": "food.no-ice",
+    "topic": "food",
+    "texts": {
+      "en": [
+        {
+          "text": "Without ice, please."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ohne Eis, bitte."
+        }
+      ],
+      "es": [
+        {
+          "text": "Sin hielo, por favor."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Buzsuz olsun, lütfen."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "No ice, please.",
+        "Please, no ice.",
+        "I'd like it without ice, please."
+      ],
+      "de": [
+        "Bitte ohne Eis.",
+        "Ohne Eiswürfel, bitte.",
+        "Bitte ohne Eiswürfel.",
+        "Kein Eis, bitte."
+      ],
+      "es": [
+        "Por favor, sin hielo.",
+        "Lo quiero sin hielo, por favor.",
+        "Sin hielos, por favor."
+      ],
+      "tr": [
+        "Buzsuz, lütfen.",
+        "Lütfen buzsuz olsun.",
+        "Buz olmasın, lütfen.",
+        "Buz koymayın, lütfen."
+      ]
+    }
+  },
+  {
+    "id": "food.to-take-away",
+    "topic": "food",
+    "texts": {
+      "en": [
+        {
+          "text": "To take away, please."
+        }
+      ],
+      "de": [
+        {
+          "text": "Zum Mitnehmen, bitte."
+        }
+      ],
+      "es": [
+        {
+          "text": "Para llevar, por favor."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Paket olsun, lütfen."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Takeaway, please.",
+        "To go, please.",
+        "I'd like it to take away, please.",
+        "I'd like it to go, please.",
+        "Can I have it to take away, please?"
+      ],
+      "de": [
+        "Bitte zum Mitnehmen.",
+        "Ich hätte es gern zum Mitnehmen.",
+        "Ich möchte es zum Mitnehmen, bitte."
+      ],
+      "es": [
+        "Lo quiero para llevar, por favor.",
+        "Es para llevar, por favor.",
+        "Es para llevar."
+      ],
+      "tr": [
+        "Paket, lütfen.",
+        "Paket yapar mısınız?",
+        "Lütfen paket yapın.",
+        "Paket olarak alayım."
+      ]
+    }
+  },
+  {
+    "id": "food.here-or-take-away",
+    "topic": "food",
+    "texts": {
+      "en": [
+        {
+          "text": "For here or to take away?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Für hier oder zum Mitnehmen?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Para tomar aquí o para llevar?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Burada mı yenecek, paket mi olsun?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "For here or to go?",
+        "Eat in or take away?",
+        "Is that for here or to take away?",
+        "Is that for here or to go?",
+        "Is that to eat in or take away?"
+      ],
+      "de": [
+        "Hier essen oder mitnehmen?",
+        "Zum Mitnehmen oder für hier?",
+        "Ist das für hier oder zum Mitnehmen?"
+      ],
+      "es": [
+        "¿Para comer aquí o para llevar?",
+        "¿Es para tomar aquí o para llevar?",
+        "¿Para llevar o para tomar aquí?",
+        "¿Para aquí o para llevar?"
+      ],
+      "tr": [
+        "Burada mı, paket mi?",
+        "Burada mı yiyeceksiniz, paket mi olsun?",
+        "Paket mi, burada mı?",
+        "Burada mı yiyeceksin, paket mi?"
+      ]
+    }
+  },
+  {
+    "id": "food.enjoy-your-meal",
+    "topic": "food",
+    "texts": {
+      "en": [
+        {
+          "text": "Enjoy your meal!"
+        }
+      ],
+      "de": [
+        {
+          "text": "Guten Appetit!"
+        }
+      ],
+      "es": [
+        {
+          "text": "¡Que aproveche!"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Afiyet olsun!"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Bon appetit!",
+        "Enjoy your food!",
+        "Enjoy your lunch!",
+        "Enjoy your dinner!"
+      ],
+      "de": [
+        "Lass es dir schmecken!",
+        "Lassen Sie es sich schmecken!",
+        "Lasst es euch schmecken!",
+        "Ich wünsche guten Appetit!",
+        "Einen guten Appetit!"
+      ],
+      "es": [
+        "¡Buen provecho!",
+        "¡Que te aproveche!",
+        "¡Que le aproveche!",
+        "¡Que os aproveche!"
+      ],
+      "tr": [
+        "Sana afiyet olsun!",
+        "Size afiyet olsun!",
+        "Hepinize afiyet olsun!"
+      ]
+    }
+  },
+  {
+    "id": "food.it-was-delicious",
+    "topic": "food",
+    "texts": {
+      "en": [
+        {
+          "text": "It was delicious."
+        }
+      ],
+      "de": [
+        {
+          "text": "Es war sehr lecker."
+        }
+      ],
+      "es": [
+        {
+          "text": "Estaba todo muy rico."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Çok lezzetliydi."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "That was delicious.",
+        "It was very tasty.",
+        "The food was delicious.",
+        "It tasted great.",
+        "It was really tasty."
+      ],
+      "de": [
+        "Das war sehr lecker.",
+        "Es hat sehr gut geschmeckt.",
+        "Das war lecker.",
+        "Es hat mir sehr gut geschmeckt.",
+        "Das Essen war sehr lecker.",
+        "Es war köstlich."
+      ],
+      "es": [
+        "Estaba muy rico.",
+        "Estaba riquísimo.",
+        "Estaba buenísimo.",
+        "Estaba delicioso.",
+        "La comida estaba muy rica.",
+        "Estaba todo buenísimo.",
+        "Estaba todo riquísimo."
+      ],
+      "tr": [
+        "Yemek çok lezzetliydi.",
+        "Yemekler çok lezzetliydi.",
+        "Her şey çok lezzetliydi.",
+        "Tadı çok güzeldi."
+      ]
+    }
+  },
+  {
+    "id": "food.thank-the-cook",
+    "topic": "food",
+    "texts": {
+      "en": [
+        {
+          "text": "Thank you for cooking, it was delicious."
+        }
+      ],
+      "de": [
+        {
+          "text": "Danke fürs Kochen, es war sehr lecker."
+        }
+      ],
+      "es": [
+        {
+          "text": "Gracias por cocinar, estaba todo muy rico."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Ellerine sağlık, çok güzel olmuş.",
+          "register": "informal"
+        },
+        {
+          "text": "Ellerinize sağlık, çok güzel olmuş.",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Thanks for cooking, it was delicious.",
+        "Thank you for cooking, that was delicious.",
+        "Thanks for the meal, it was delicious.",
+        "Thank you for the meal, it was delicious.",
+        "Thanks for dinner, it was delicious."
+      ],
+      "de": [
+        "Vielen Dank fürs Kochen, es war sehr lecker.",
+        "Danke für das Essen, es war sehr lecker.",
+        "Danke für das leckere Essen.",
+        "Vielen Dank für das leckere Essen."
+      ],
+      "es": [
+        "Gracias por la comida, estaba todo muy rico.",
+        "Gracias por la comida, estaba riquísima.",
+        "Gracias por cocinar, estaba riquísimo.",
+        "Muchas gracias por la comida, estaba muy rica."
+      ],
+      "tr": [
+        "Ellerine sağlık.",
+        "Ellerinize sağlık.",
+        "Eline sağlık.",
+        "Elinize sağlık.",
+        "Eline sağlık, çok güzel olmuş.",
+        "Ellerine sağlık, çok lezzetli olmuş."
+      ]
+    }
+  },
+  {
+    "id": "food.pay-by-card",
+    "topic": "food",
+    "texts": {
+      "en": [
+        {
+          "text": "Can I pay by card?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Kann ich mit Karte zahlen?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Puedo pagar con tarjeta?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Kartla ödeyebilir miyim?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Can I pay with a card?",
+        "Could I pay by card?",
+        "Can I pay by credit card?",
+        "Can I pay with card?",
+        "Do you take cards?",
+        "Do you accept cards?",
+        "Can I use my card?"
+      ],
+      "de": [
+        "Kann ich mit Karte bezahlen?",
+        "Kann man mit Karte zahlen?",
+        "Kann man hier mit Karte zahlen?",
+        "Kann ich hier mit Karte zahlen?",
+        "Nehmen Sie Karten?",
+        "Geht auch Kartenzahlung?"
+      ],
+      "es": [
+        "¿Se puede pagar con tarjeta?",
+        "¿Aceptan tarjeta?",
+        "¿Cogen tarjeta?",
+        "¿Puedo pagar con la tarjeta?",
+        "¿Aceptan tarjetas?",
+        "¿Podría pagar con tarjeta?"
+      ],
+      "tr": [
+        "Kredi kartıyla ödeyebilir miyim?",
+        "Kart geçiyor mu?",
+        "Kart ile ödeyebilir miyim?",
+        "Kartla ödeme yapabilir miyim?",
+        "Kart kabul ediyor musunuz?"
+      ]
+    }
+  },
+  {
+    "id": "food.pay-separately",
+    "topic": "food",
+    "texts": {
+      "en": [
+        {
+          "text": "We'd like to pay separately."
+        }
+      ],
+      "de": [
+        {
+          "text": "Wir möchten getrennt zahlen."
+        }
+      ],
+      "es": [
+        {
+          "text": "Queremos pagar por separado."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Ayrı ayrı ödemek istiyoruz."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "We would like to pay separately, please.",
+        "We'd like to pay separately, please.",
+        "Can we pay separately?",
+        "Could we pay separately, please?",
+        "Can we have separate bills, please?",
+        "Could we have separate checks, please?"
+      ],
+      "de": [
+        "Wir möchten bitte getrennt zahlen.",
+        "Wir zahlen getrennt.",
+        "Können wir getrennt zahlen?",
+        "Getrennt, bitte.",
+        "Wir würden gern getrennt zahlen.",
+        "Können wir bitte getrennt bezahlen?"
+      ],
+      "es": [
+        "Nos gustaría pagar por separado.",
+        "¿Podemos pagar por separado?",
+        "Vamos a pagar por separado.",
+        "Pagamos por separado.",
+        "¿Nos puede cobrar por separado?"
+      ],
+      "tr": [
+        "Ayrı ödemek istiyoruz.",
+        "Ayrı ayrı ödeyebilir miyiz?",
+        "Hesabı ayrı ayrı ödeyeceğiz.",
+        "Hesapları ayrı alabilir miyiz?",
+        "Ayrı ayrı ödeyeceğiz."
+      ]
+    }
+  },
+  {
+    "id": "food.keep-the-change",
+    "topic": "food",
+    "texts": {
+      "en": [
+        {
+          "text": "Keep the change."
+        }
+      ],
+      "de": [
+        {
+          "text": "Stimmt so."
+        }
+      ],
+      "es": [
+        {
+          "text": "Quédate con el cambio.",
+          "register": "informal"
+        },
+        {
+          "text": "Quédese con el cambio.",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Üstü kalsın."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "You can keep the change.",
+        "Please keep the change.",
+        "The rest is for you."
+      ],
+      "de": [
+        "Das stimmt so.",
+        "Der Rest ist für Sie.",
+        "Behalten Sie den Rest.",
+        "Behalte den Rest.",
+        "Der Rest ist für dich."
+      ],
+      "es": [
+        "Quédate el cambio.",
+        "Quédese el cambio.",
+        "Quédate con la vuelta.",
+        "Quédese con la vuelta.",
+        "Quédese con las vueltas."
+      ],
+      "tr": [
+        "Paranın üstü kalsın.",
+        "Üstü sizde kalsın.",
+        "Üstü sende kalsın."
+      ]
+    }
+  },
+  {
+    "id": "food.mistake-in-the-bill",
+    "topic": "food",
+    "texts": {
+      "en": [
+        {
+          "text": "I think there's a mistake in the bill."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich glaube, die Rechnung stimmt nicht."
+        }
+      ],
+      "es": [
+        {
+          "text": "Creo que hay un error en la cuenta."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Sanırım hesapta bir yanlışlık var."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I think there is a mistake in the bill.",
+        "I think there's a mistake on the bill.",
+        "There's a mistake in the bill.",
+        "I think the bill is wrong.",
+        "I think there's a mistake on the check.",
+        "I think there's an error in the bill."
+      ],
+      "de": [
+        "Die Rechnung stimmt nicht.",
+        "Ich glaube, da ist ein Fehler in der Rechnung.",
+        "Ich glaube, auf der Rechnung ist ein Fehler.",
+        "Da ist ein Fehler in der Rechnung.",
+        "In der Rechnung ist ein Fehler."
+      ],
+      "es": [
+        "Hay un error en la cuenta.",
+        "Me parece que hay un error en la cuenta.",
+        "Creo que la cuenta está mal.",
+        "La cuenta está mal.",
+        "Creo que se han equivocado en la cuenta."
+      ],
+      "tr": [
+        "Hesapta bir yanlışlık var.",
+        "Hesapta bir hata var.",
+        "Sanırım hesapta bir hata var.",
+        "Hesapta yanlışlık var galiba.",
+        "Hesap yanlış galiba."
+      ]
+    }
+  },
+  {
+    "id": "food.didnt-order-this",
+    "topic": "food",
+    "texts": {
+      "en": [
+        {
+          "text": "I didn't order this."
+        }
+      ],
+      "de": [
+        {
+          "text": "Das habe ich nicht bestellt."
+        }
+      ],
+      "es": [
+        {
+          "text": "Yo no he pedido esto."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Ben bunu sipariş etmedim."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I didn't order that.",
+        "This isn't what I ordered.",
+        "That's not what I ordered.",
+        "That isn't what I ordered.",
+        "Sorry, I didn't order this."
+      ],
+      "de": [
+        "Ich habe das nicht bestellt.",
+        "Das hab ich nicht bestellt.",
+        "Entschuldigung, das habe ich nicht bestellt.",
+        "Das ist nicht das, was ich bestellt habe."
+      ],
+      "es": [
+        "No he pedido esto.",
+        "Esto no es lo que he pedido.",
+        "Esto no lo he pedido yo.",
+        "Yo no pedí esto.",
+        "Esto no es lo que pedí.",
+        "Perdone, yo no he pedido esto."
+      ],
+      "tr": [
+        "Bunu sipariş etmedim.",
+        "Bunu ben sipariş etmedim.",
+        "Pardon, ben bunu sipariş etmedim.",
+        "Benim siparişim bu değil."
+      ]
+    }
+  },
+  {
+    "id": "food.food-is-cold",
+    "topic": "food",
+    "texts": {
+      "en": [
+        {
+          "text": "The food is cold."
+        }
+      ],
+      "de": [
+        {
+          "text": "Das Essen ist kalt."
+        }
+      ],
+      "es": [
+        {
+          "text": "La comida está fría."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Yemek soğuk."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "My food is cold.",
+        "The food's cold.",
+        "The meal is cold.",
+        "This food is cold."
+      ],
+      "de": [
+        "Mein Essen ist kalt.",
+        "Das Essen ist ja kalt.",
+        "Das Essen ist schon kalt."
+      ],
+      "es": [
+        "Mi comida está fría.",
+        "El plato está frío.",
+        "Esta comida está fría."
+      ],
+      "tr": [
+        "Yemeğim soğuk.",
+        "Yemek soğumuş.",
+        "Bu yemek soğuk.",
+        "Yemeğim soğumuş."
+      ]
+    }
+  },
+  {
+    "id": "food.its-on-me",
+    "topic": "food",
+    "texts": {
+      "en": [
+        {
+          "text": "It's on me."
+        }
+      ],
+      "de": [
+        {
+          "text": "Das geht auf mich."
+        }
+      ],
+      "es": [
+        {
+          "text": "Invito yo."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Hesap benden."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "This one's on me.",
+        "It's my treat.",
+        "My treat.",
+        "I'm paying, it's on me."
+      ],
+      "de": [
+        "Geht auf mich.",
+        "Die Rechnung geht auf mich.",
+        "Ich zahle, das geht auf mich."
+      ],
+      "es": [
+        "Yo invito.",
+        "Esta la pago yo.",
+        "Pago yo, invito yo.",
+        "Hoy invito yo.",
+        "A esta invito yo."
+      ],
+      "tr": [
+        "Bu benden.",
+        "Bu benden olsun.",
+        "Ben ısmarlıyorum.",
+        "Bugün hesap benden.",
+        "Hesap bana ait."
+      ]
+    }
+  },
+  {
+    "id": "food.im-hungry",
+    "topic": "food",
+    "texts": {
+      "en": [
+        {
+          "text": "I'm hungry."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich habe Hunger."
+        }
+      ],
+      "es": [
+        {
+          "text": "Tengo hambre."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Acıktım."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I feel hungry.",
+        "I'm feeling hungry."
+      ],
+      "de": [
+        "Ich bin hungrig.",
+        "Ich hab Hunger."
+      ],
+      "es": [
+        "Yo tengo hambre.",
+        "Me ha entrado hambre.",
+        "Estoy con hambre."
+      ],
+      "tr": [
+        "Karnım aç.",
+        "Ben acıktım.",
+        "Karnım acıktı."
+      ]
+    }
+  },
+  {
+    "id": "food.are-you-hungry",
+    "topic": "food",
+    "texts": {
+      "en": [
+        {
+          "text": "Are you hungry?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Hast du Hunger?",
+          "register": "informal"
+        },
+        {
+          "text": "Haben Sie Hunger?",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Tienes hambre?",
+          "register": "informal"
+        },
+        {
+          "text": "¿Tiene hambre?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Acıktın mı?",
+          "register": "informal"
+        },
+        {
+          "text": "Acıktınız mı?",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Do you feel hungry?",
+        "Are you feeling hungry?"
+      ],
+      "de": [
+        "Bist du hungrig?",
+        "Sind Sie hungrig?",
+        "Habt ihr Hunger?"
+      ],
+      "es": [
+        "¿Tiene usted hambre?",
+        "¿Tenéis hambre?",
+        "¿Tú tienes hambre?"
+      ],
+      "tr": [
+        "Aç mısın?",
+        "Aç mısınız?",
+        "Karnın aç mı?",
+        "Karnınız aç mı?",
+        "Karnın acıktı mı?"
+      ]
+    }
+  },
+  {
+    "id": "food.im-thirsty",
+    "topic": "food",
+    "texts": {
+      "en": [
+        {
+          "text": "I'm thirsty."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich habe Durst."
+        }
+      ],
+      "es": [
+        {
+          "text": "Tengo sed."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Susadım."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I feel thirsty.",
+        "I'm feeling thirsty."
+      ],
+      "de": [
+        "Ich bin durstig.",
+        "Ich hab Durst."
+      ],
+      "es": [
+        "Yo tengo sed.",
+        "Me ha entrado sed."
+      ],
+      "tr": [
+        "Ben susadım.",
+        "Susamışım."
+      ]
+    }
+  },
+  {
+    "id": "food.im-full",
+    "topic": "food",
+    "texts": {
+      "en": [
+        {
+          "text": "I'm full."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich bin satt."
+        }
+      ],
+      "es": [
+        {
+          "text": "Ya no puedo comer más."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Doydum."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I'm full, thank you.",
+        "I'm stuffed.",
+        "I can't eat any more.",
+        "I couldn't eat another bite."
+      ],
+      "de": [
+        "Ich bin schon satt.",
+        "Ich bin satt, danke.",
+        "Ich kann nichts mehr essen."
+      ],
+      "es": [
+        "Estoy lleno.",
+        "Estoy llena.",
+        "No puedo comer más.",
+        "No me cabe nada más.",
+        "Ya estoy lleno.",
+        "Ya estoy llena."
+      ],
+      "tr": [
+        "Ben doydum.",
+        "Karnım doydu.",
+        "Daha fazla yiyemeyeceğim."
+      ]
+    }
+  },
+  {
+    "id": "food.some-more",
+    "topic": "food",
+    "texts": {
+      "en": [
+        {
+          "text": "Would you like some more?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Möchtest du noch ein bisschen?",
+          "register": "informal"
+        },
+        {
+          "text": "Möchten Sie noch ein bisschen?",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Quieres un poco más?",
+          "register": "informal"
+        },
+        {
+          "text": "¿Quiere un poco más?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Biraz daha ister misin?",
+          "register": "informal"
+        },
+        {
+          "text": "Biraz daha ister misiniz?",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Do you want some more?",
+        "Would you like a bit more?",
+        "Would you like a little more?",
+        "Do you want a bit more?",
+        "Can I give you some more?"
+      ],
+      "de": [
+        "Willst du noch ein bisschen?",
+        "Möchtest du noch etwas davon?",
+        "Möchten Sie noch etwas davon?",
+        "Möchtest du noch mehr?",
+        "Möchten Sie noch mehr?"
+      ],
+      "es": [
+        "¿Te pongo un poco más?",
+        "¿Le pongo un poco más?",
+        "¿Quieres más?",
+        "¿Quiere más?",
+        "¿Te apetece un poco más?"
+      ],
+      "tr": [
+        "Biraz daha alır mısın?",
+        "Biraz daha alır mısınız?",
+        "Daha ister misin?",
+        "Daha ister misiniz?",
+        "Biraz daha vereyim mi?"
+      ]
+    }
+  },
+  {
+    "id": "food.still-waiting",
+    "topic": "food",
+    "texts": {
+      "en": [
+        {
+          "text": "We're still waiting for our food."
+        }
+      ],
+      "de": [
+        {
+          "text": "Wir warten noch auf unser Essen."
+        }
+      ],
+      "es": [
+        {
+          "text": "Todavía estamos esperando la comida."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Hâlâ yemeğimizi bekliyoruz."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "We are still waiting for the food.",
+        "We're still waiting for our order.",
+        "We still haven't got our food."
+      ],
+      "de": [
+        "Wir warten immer noch auf unser Essen.",
+        "Wir warten noch auf das Essen.",
+        "Wir warten immer noch auf das Essen."
+      ],
+      "es": [
+        "Aún estamos esperando la comida.",
+        "Seguimos esperando la comida.",
+        "Todavía estamos esperando nuestra comida."
+      ],
+      "tr": [
+        "Hala yemeğimizi bekliyoruz.",
+        "Yemeğimizi hâlâ bekliyoruz.",
+        "Yemeğimizi hala bekliyoruz.",
+        "Yemeğimiz hâlâ gelmedi.",
+        "Yemeğimiz hala gelmedi."
+      ]
+    }
+  },
+  {
+    "id": "food.what-to-drink",
+    "topic": "food",
+    "texts": {
+      "en": [
+        {
+          "text": "What would you like to drink?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Was möchtest du trinken?",
+          "register": "informal"
+        },
+        {
+          "text": "Was möchten Sie trinken?",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Qué quieres beber?",
+          "register": "informal"
+        },
+        {
+          "text": "¿Qué quiere beber?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Ne içmek istersin?",
+          "register": "informal"
+        },
+        {
+          "text": "Ne içmek istersiniz?",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "What do you want to drink?",
+        "What can I get you to drink?",
+        "What will you have to drink?",
+        "And to drink?"
+      ],
+      "de": [
+        "Was willst du trinken?",
+        "Was wollen Sie trinken?",
+        "Was trinkst du?",
+        "Was trinken Sie?",
+        "Was darf es zu trinken sein?",
+        "Was möchtet ihr trinken?"
+      ],
+      "es": [
+        "¿Qué quieres tomar?",
+        "¿Y para beber?",
+        "¿Qué te apetece beber?",
+        "¿Qué le apetece beber?",
+        "¿Qué desea beber?",
+        "¿Qué queréis beber?"
+      ],
+      "tr": [
+        "Ne içersin?",
+        "Ne içersiniz?",
+        "İçecek ne alırsınız?",
+        "İçecek olarak ne istersiniz?",
+        "Ne içmek istiyorsun?"
+      ]
+    }
+  },
+  {
+    "id": "food.what-to-eat",
+    "topic": "food",
+    "texts": {
+      "en": [
+        {
+          "text": "What would you like to eat?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Was möchtest du essen?",
+          "register": "informal"
+        },
+        {
+          "text": "Was möchten Sie essen?",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Qué quieres comer?",
+          "register": "informal"
+        },
+        {
+          "text": "¿Qué quiere comer?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Ne yemek istersin?",
+          "register": "informal"
+        },
+        {
+          "text": "Ne yemek istersiniz?",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "What do you want to eat?",
+        "What can I get you to eat?",
+        "What do you feel like eating?"
+      ],
+      "de": [
+        "Was willst du essen?",
+        "Was wollen Sie essen?",
+        "Was möchtet ihr essen?",
+        "Worauf hast du Hunger?"
+      ],
+      "es": [
+        "¿Qué te apetece comer?",
+        "¿Qué le apetece comer?",
+        "¿Qué desea comer?",
+        "¿Qué queréis comer?"
+      ],
+      "tr": [
+        "Ne yersin?",
+        "Ne yersiniz?",
+        "Ne yemek istiyorsun?",
+        "Yemek olarak ne alırsınız?"
+      ]
+    }
+  },
+  {
+    "id": "food.sit-outside",
+    "topic": "food",
+    "texts": {
+      "en": [
+        {
+          "text": "Can we sit outside?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Können wir draußen sitzen?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Podemos sentarnos fuera?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Dışarıda oturabilir miyiz?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Could we sit outside?",
+        "Is it possible to sit outside?",
+        "Can we have a table outside?",
+        "Could we have a table outside, please?"
+      ],
+      "de": [
+        "Kann man draußen sitzen?",
+        "Können wir uns nach draußen setzen?",
+        "Könnten wir draußen sitzen?",
+        "Können wir einen Tisch draußen haben?"
+      ],
+      "es": [
+        "¿Nos podemos sentar fuera?",
+        "¿Podemos sentarnos en la terraza?",
+        "¿Podemos sentarnos afuera?"
+      ],
+      "tr": [
+        "Dışarıya oturabilir miyiz?",
+        "Dışarıda oturmak mümkün mü?",
+        "Dışarıda bir masa alabilir miyiz?"
+      ]
+    }
+  },
+  {
+    "id": "food.pass-the-salt",
+    "topic": "food",
+    "texts": {
+      "en": [
+        {
+          "text": "Could you pass me the salt, please?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Kannst du mir bitte das Salz geben?",
+          "register": "informal"
+        },
+        {
+          "text": "Können Sie mir bitte das Salz geben?",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Me pasas la sal, por favor?",
+          "register": "informal"
+        },
+        {
+          "text": "¿Me pasa la sal, por favor?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Tuzu uzatır mısın, lütfen?",
+          "register": "informal"
+        },
+        {
+          "text": "Tuzu uzatır mısınız, lütfen?",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Can you pass the salt, please?",
+        "Could you pass the salt, please?",
+        "Pass me the salt, please.",
+        "Pass the salt, please.",
+        "Can you pass me the salt?",
+        "Would you pass the salt, please?"
+      ],
+      "de": [
+        "Kannst du mir mal das Salz geben?",
+        "Gibst du mir bitte das Salz?",
+        "Gib mir bitte das Salz.",
+        "Kannst du mir das Salz geben?",
+        "Können Sie mir das Salz reichen?",
+        "Könntest du mir bitte das Salz reichen?"
+      ],
+      "es": [
+        "Pásame la sal, por favor.",
+        "Páseme la sal, por favor.",
+        "¿Me puedes pasar la sal?",
+        "¿Me puede pasar la sal, por favor?",
+        "¿Me das la sal, por favor?"
+      ],
+      "tr": [
+        "Tuzu uzatır mısın?",
+        "Tuzu uzatır mısınız?",
+        "Tuzu verir misin?",
+        "Tuzu verir misiniz?",
+        "Bana tuzu uzatır mısın?",
+        "Tuzu uzatabilir misiniz?"
+      ]
+    }
+  }
+]

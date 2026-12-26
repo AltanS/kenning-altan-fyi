@@ -1,0 +1,2968 @@
+[
+  {
+    "id": "greet.good-morning",
+    "topic": "first-words",
+    "texts": {
+      "en": [
+        {
+          "text": "Good morning!"
+        }
+      ],
+      "de": [
+        {
+          "text": "Guten Morgen!"
+        }
+      ],
+      "es": [
+        {
+          "text": "¡Buenos días!"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Günaydın!"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Good morning to you!",
+        "A very good morning!",
+        "Good morning everyone!"
+      ],
+      "de": [
+        "Schönen guten Morgen!",
+        "Einen schönen guten Morgen!",
+        "Guten Morgen zusammen!"
+      ],
+      "es": [
+        "¡Muy buenos días!",
+        "¡Buen día!",
+        "¡Buenos días a todos!"
+      ],
+      "tr": [
+        "Günaydınlar!",
+        "Herkese günaydın!"
+      ]
+    }
+  },
+  {
+    "id": "greet.good-night",
+    "topic": "first-words",
+    "texts": {
+      "en": [
+        {
+          "text": "Good night!"
+        }
+      ],
+      "de": [
+        {
+          "text": "Gute Nacht!"
+        }
+      ],
+      "es": [
+        {
+          "text": "Buenas noches, que descanses.",
+          "register": "informal"
+        },
+        {
+          "text": "Buenas noches, que descanse.",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "İyi geceler!"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Night night!",
+        "Nighty night!",
+        "Good night, sleep well!",
+        "Good night, sleep tight!"
+      ],
+      "de": [
+        "Gute Nacht, schlaf gut!",
+        "Gute Nacht, schlafen Sie gut!",
+        "Ich wünsche dir eine gute Nacht!",
+        "Ich wünsche Ihnen eine gute Nacht!"
+      ],
+      "es": [
+        "Buenas noches y que descanses.",
+        "Buenas noches, que duermas bien.",
+        "Buenas noches, que duerma bien."
+      ],
+      "tr": [
+        "Sana iyi geceler!",
+        "Size iyi geceler!",
+        "İyi geceler, iyi uykular!",
+        "Hayırlı geceler!",
+        "İyi geceler dilerim!"
+      ]
+    }
+  },
+  {
+    "id": "greet.how-are-you",
+    "topic": "first-words",
+    "texts": {
+      "en": [
+        {
+          "text": "How are you?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Wie geht's dir?",
+          "register": "informal"
+        },
+        {
+          "text": "Wie geht es Ihnen?",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Cómo estás?",
+          "register": "informal"
+        },
+        {
+          "text": "¿Cómo está usted?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Nasılsın?",
+          "register": "informal"
+        },
+        {
+          "text": "Nasılsınız?",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "How are you doing?",
+        "How's it going?",
+        "How is it going?",
+        "How are things?",
+        "How are you today?",
+        "How are you doing today?"
+      ],
+      "de": [
+        "Wie geht es dir?",
+        "Wie geht's?",
+        "Wie gehts?",
+        "Wie geht's Ihnen?",
+        "Wie geht es dir heute?",
+        "Na, wie geht's?",
+        "Wie geht es Ihnen heute?"
+      ],
+      "es": [
+        "¿Qué tal?",
+        "¿Qué tal estás?",
+        "¿Qué tal está usted?",
+        "¿Cómo te va?",
+        "¿Cómo andas?",
+        "¿Cómo estáis?",
+        "Hola, ¿cómo estás?"
+      ],
+      "tr": [
+        "Nasıl gidiyor?",
+        "Naber?",
+        "Ne haber?",
+        "Bugün nasılsın?",
+        "Bugün nasılsınız?",
+        "Merhaba, nasılsın?"
+      ]
+    }
+  },
+  {
+    "id": "greet.fine-and-you",
+    "topic": "first-words",
+    "texts": {
+      "en": [
+        {
+          "text": "I'm fine, thanks. And you?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Mir geht's gut, danke. Und dir?",
+          "register": "informal"
+        },
+        {
+          "text": "Mir geht es gut, danke. Und Ihnen?",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "Muy bien, gracias. ¿Y tú?",
+          "register": "informal"
+        },
+        {
+          "text": "Muy bien, gracias. ¿Y usted?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "İyiyim, teşekkürler. Sen nasılsın?",
+          "register": "informal"
+        },
+        {
+          "text": "İyiyim, teşekkür ederim. Siz nasılsınız?",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I'm fine, thank you. And you?",
+        "I'm good, thanks. And you?",
+        "Fine, thanks. And you?",
+        "I'm well, thank you. And you?",
+        "I'm fine, thanks. How about you?",
+        "Good, thanks. And you?"
+      ],
+      "de": [
+        "Danke, gut. Und dir?",
+        "Danke, gut. Und Ihnen?",
+        "Gut, danke. Und dir?",
+        "Gut, danke. Und Ihnen?",
+        "Mir geht es gut, danke. Und dir?",
+        "Danke, mir geht es gut. Und Ihnen?"
+      ],
+      "es": [
+        "Bien, gracias. ¿Y tú?",
+        "Bien, gracias. ¿Y usted?",
+        "Estoy bien, gracias. ¿Y tú?",
+        "Estoy muy bien, gracias. ¿Y tú?",
+        "Todo bien, gracias. ¿Y tú?"
+      ],
+      "tr": [
+        "İyiyim, sağ ol. Sen nasılsın?",
+        "İyiyim, teşekkür ederim. Sen nasılsın?",
+        "İyiyim, teşekkürler. Siz nasılsınız?",
+        "İyiyim, ya sen?",
+        "İyiyim, sen nasılsın?",
+        "İyiyim, ya siz?"
+      ]
+    }
+  },
+  {
+    "id": "greet.nice-to-meet-you",
+    "topic": "first-words",
+    "texts": {
+      "en": [
+        {
+          "text": "Nice to meet you."
+        }
+      ],
+      "de": [
+        {
+          "text": "Schön, dich kennenzulernen.",
+          "register": "informal"
+        },
+        {
+          "text": "Freut mich, Sie kennenzulernen.",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "Mucho gusto."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Tanıştığımıza memnun oldum."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "It's nice to meet you.",
+        "It is nice to meet you.",
+        "Pleased to meet you.",
+        "Good to meet you.",
+        "It's a pleasure to meet you.",
+        "Great to meet you.",
+        "It's good to meet you."
+      ],
+      "de": [
+        "Freut mich, dich kennenzulernen.",
+        "Schön, Sie kennenzulernen.",
+        "Nett, dich kennenzulernen.",
+        "Nett, Sie kennenzulernen.",
+        "Es freut mich, Sie kennenzulernen.",
+        "Es freut mich, dich kennenzulernen."
+      ],
+      "es": [
+        "Encantado de conocerte.",
+        "Encantada de conocerte.",
+        "Encantado de conocerle.",
+        "Encantada de conocerle.",
+        "Un placer conocerte.",
+        "Mucho gusto en conocerte.",
+        "Es un placer conocerle."
+      ],
+      "tr": [
+        "Memnun oldum.",
+        "Tanıştığıma memnun oldum.",
+        "Çok memnun oldum.",
+        "Tanıştığımıza çok memnun oldum.",
+        "Tanıştığımıza sevindim.",
+        "Sizinle tanıştığıma memnun oldum.",
+        "Seninle tanıştığıma memnun oldum."
+      ]
+    }
+  },
+  {
+    "id": "greet.long-time-no-see",
+    "topic": "first-words",
+    "texts": {
+      "en": [
+        {
+          "text": "Long time no see!"
+        }
+      ],
+      "de": [
+        {
+          "text": "Lange nicht gesehen!"
+        }
+      ],
+      "es": [
+        {
+          "text": "¡Cuánto tiempo sin vernos!"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Görüşmeyeli uzun zaman oldu!"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I haven't seen you for ages!",
+        "I haven't seen you in ages!",
+        "We haven't seen each other for ages!",
+        "It's been ages since we last met!",
+        "It's been a long time since we last saw each other!"
+      ],
+      "de": [
+        "Wir haben uns lange nicht gesehen!",
+        "Wir haben uns ja lange nicht gesehen!",
+        "Wir haben uns ewig nicht gesehen!",
+        "Wir haben uns ja ewig nicht gesehen!",
+        "Lang nicht gesehen!"
+      ],
+      "es": [
+        "¡Cuánto tiempo sin verte!",
+        "¡Cuánto tiempo sin verle!",
+        "Hace mucho que no nos vemos.",
+        "Hace mucho tiempo que no nos vemos.",
+        "Hace siglos que no nos vemos."
+      ],
+      "tr": [
+        "Uzun zamandır görüşemedik!",
+        "Uzun zamandır görüşmedik!",
+        "Çoktandır görüşemedik!",
+        "Ne zamandır görüşemedik!",
+        "Uzun zaman oldu görüşmeyeli!"
+      ]
+    }
+  },
+  {
+    "id": "greet.see-you-soon",
+    "topic": "first-words",
+    "texts": {
+      "en": [
+        {
+          "text": "See you soon!"
+        }
+      ],
+      "de": [
+        {
+          "text": "Bis bald!"
+        }
+      ],
+      "es": [
+        {
+          "text": "¡Hasta pronto!"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Yakında görüşürüz!"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I'll see you soon!",
+        "See you again soon!",
+        "Hope to see you soon!",
+        "See you soon then!"
+      ],
+      "de": [
+        "Wir sehen uns bald!",
+        "Auf bald!",
+        "Bis demnächst!",
+        "Dann bis bald!",
+        "Bis ganz bald!"
+      ],
+      "es": [
+        "¡Nos vemos pronto!",
+        "¡Hasta muy pronto!",
+        "¡Te veo pronto!",
+        "¡Pues hasta pronto!"
+      ],
+      "tr": [
+        "Yakında görüşmek üzere!",
+        "O zaman yakında görüşürüz!",
+        "Yakında yine görüşürüz!",
+        "En yakın zamanda görüşmek üzere!"
+      ]
+    }
+  },
+  {
+    "id": "greet.see-you-tomorrow",
+    "topic": "first-words",
+    "texts": {
+      "en": [
+        {
+          "text": "See you tomorrow!"
+        }
+      ],
+      "de": [
+        {
+          "text": "Bis morgen!"
+        }
+      ],
+      "es": [
+        {
+          "text": "¡Hasta mañana!"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Yarın görüşürüz!"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I'll see you tomorrow!",
+        "See you tomorrow then!",
+        "Until tomorrow!",
+        "Bye, see you tomorrow!"
+      ],
+      "de": [
+        "Wir sehen uns morgen!",
+        "Dann bis morgen!",
+        "Also bis morgen!",
+        "Tschüss, bis morgen!"
+      ],
+      "es": [
+        "¡Nos vemos mañana!",
+        "¡Te veo mañana!",
+        "¡Mañana nos vemos!",
+        "¡Adiós, hasta mañana!"
+      ],
+      "tr": [
+        "Yarın görüşmek üzere!",
+        "O zaman yarın görüşürüz!",
+        "Yarın görüşürüz o zaman!",
+        "Hoşça kal, yarın görüşürüz!"
+      ]
+    }
+  },
+  {
+    "id": "greet.have-a-nice-day",
+    "topic": "first-words",
+    "texts": {
+      "en": [
+        {
+          "text": "Have a nice day!"
+        }
+      ],
+      "de": [
+        {
+          "text": "Schönen Tag noch!"
+        }
+      ],
+      "es": [
+        {
+          "text": "¡Que tengas un buen día!",
+          "register": "informal"
+        },
+        {
+          "text": "¡Que tenga un buen día!",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "İyi günler dilerim!"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Have a good day!",
+        "Have a great day!",
+        "Have a lovely day!",
+        "Enjoy your day!"
+      ],
+      "de": [
+        "Einen schönen Tag noch!",
+        "Ich wünsche dir einen schönen Tag!",
+        "Ich wünsche Ihnen einen schönen Tag!",
+        "Hab einen schönen Tag!",
+        "Haben Sie einen schönen Tag!",
+        "Einen schönen Tag!"
+      ],
+      "es": [
+        "¡Que pases un buen día!",
+        "¡Que pase un buen día!",
+        "¡Ten un buen día!",
+        "¡Que tengas buen día!",
+        "¡Que tenga buen día!",
+        "¡Que tengáis un buen día!"
+      ],
+      "tr": [
+        "Size iyi günler dilerim!",
+        "Sana iyi günler dilerim!",
+        "Günün güzel geçsin!",
+        "Gününüz güzel geçsin!",
+        "Güzel bir gün dilerim!",
+        "Güzel bir gün geçirmeni dilerim!"
+      ]
+    }
+  },
+  {
+    "id": "greet.take-care",
+    "topic": "first-words",
+    "texts": {
+      "en": [
+        {
+          "text": "Take care!"
+        }
+      ],
+      "de": [
+        {
+          "text": "Mach's gut!",
+          "register": "informal"
+        },
+        {
+          "text": "Machen Sie es gut!",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¡Cuídate!",
+          "register": "informal"
+        },
+        {
+          "text": "¡Cuídese!",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Kendine iyi bak!",
+          "register": "informal"
+        },
+        {
+          "text": "Kendinize iyi bakın!",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Take care of yourself!",
+        "Look after yourself!",
+        "You take care!",
+        "Bye, take care!"
+      ],
+      "de": [
+        "Machs gut!",
+        "Mach es gut!",
+        "Pass auf dich auf!",
+        "Passen Sie auf sich auf!",
+        "Machen Sie's gut!"
+      ],
+      "es": [
+        "¡Cuídate mucho!",
+        "¡Cuídese mucho!",
+        "¡Cuidaos!",
+        "¡Adiós, cuídate!"
+      ],
+      "tr": [
+        "Kendine dikkat et!",
+        "Kendinize dikkat edin!",
+        "Kendine çok iyi bak!",
+        "Hoşça kal, kendine iyi bak!"
+      ]
+    }
+  },
+  {
+    "id": "thanks.very-much",
+    "topic": "first-words",
+    "texts": {
+      "en": [
+        {
+          "text": "Thank you very much."
+        }
+      ],
+      "de": [
+        {
+          "text": "Vielen Dank!"
+        }
+      ],
+      "es": [
+        {
+          "text": "Muchas gracias."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Çok teşekkür ederim."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Thank you so much.",
+        "Thanks a lot.",
+        "Many thanks.",
+        "Thanks so much.",
+        "Thanks very much.",
+        "Thanks a million.",
+        "Thank you ever so much."
+      ],
+      "de": [
+        "Danke schön!",
+        "Dankeschön!",
+        "Herzlichen Dank!",
+        "Vielen lieben Dank!",
+        "Danke vielmals!",
+        "Tausend Dank!",
+        "Danke sehr!"
+      ],
+      "es": [
+        "Muchísimas gracias.",
+        "Mil gracias.",
+        "Te lo agradezco mucho.",
+        "Se lo agradezco mucho.",
+        "Muchas gracias, de verdad."
+      ],
+      "tr": [
+        "Çok teşekkürler.",
+        "Çok sağ ol.",
+        "Çok sağ olun.",
+        "Çok çok teşekkür ederim.",
+        "Teşekkür ederim, çok sağ ol."
+      ]
+    }
+  },
+  {
+    "id": "thanks.for-your-help",
+    "topic": "first-words",
+    "texts": {
+      "en": [
+        {
+          "text": "Thank you for your help."
+        }
+      ],
+      "de": [
+        {
+          "text": "Danke für deine Hilfe.",
+          "register": "informal"
+        },
+        {
+          "text": "Danke für Ihre Hilfe.",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "Gracias por tu ayuda.",
+          "register": "informal"
+        },
+        {
+          "text": "Gracias por su ayuda.",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Yardımın için teşekkür ederim.",
+          "register": "informal"
+        },
+        {
+          "text": "Yardımınız için teşekkür ederim.",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Thanks for your help.",
+        "Thanks for helping me.",
+        "Thank you for helping me.",
+        "Thanks for the help.",
+        "Thank you very much for your help.",
+        "Thank you so much for your help.",
+        "Thanks a lot for your help."
+      ],
+      "de": [
+        "Danke für die Hilfe.",
+        "Vielen Dank für deine Hilfe.",
+        "Vielen Dank für Ihre Hilfe.",
+        "Danke, dass du mir geholfen hast.",
+        "Danke, dass Sie mir geholfen haben.",
+        "Danke fürs Helfen.",
+        "Vielen Dank für die Hilfe."
+      ],
+      "es": [
+        "Gracias por la ayuda.",
+        "Gracias por ayudarme.",
+        "Muchas gracias por tu ayuda.",
+        "Muchas gracias por su ayuda.",
+        "Muchas gracias por ayudarme.",
+        "Muchas gracias por la ayuda."
+      ],
+      "tr": [
+        "Yardımın için teşekkürler.",
+        "Yardımınız için teşekkürler.",
+        "Yardımların için teşekkür ederim.",
+        "Yardımlarınız için teşekkür ederim.",
+        "Yardım ettiğin için teşekkür ederim.",
+        "Yardım ettiğiniz için teşekkür ederim.",
+        "Yardımın için sağ ol."
+      ]
+    }
+  },
+  {
+    "id": "thanks.kind-of-you",
+    "topic": "first-words",
+    "texts": {
+      "en": [
+        {
+          "text": "That's very kind of you."
+        }
+      ],
+      "de": [
+        {
+          "text": "Das ist sehr nett von dir.",
+          "register": "informal"
+        },
+        {
+          "text": "Das ist sehr nett von Ihnen.",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "Eres muy amable.",
+          "register": "informal"
+        },
+        {
+          "text": "Es usted muy amable.",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Çok naziksin.",
+          "register": "informal"
+        },
+        {
+          "text": "Çok naziksiniz.",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "That is very kind of you.",
+        "That's so kind of you.",
+        "That's really kind of you.",
+        "How kind of you.",
+        "That's very nice of you.",
+        "That's so nice of you.",
+        "That's very sweet of you."
+      ],
+      "de": [
+        "Das ist wirklich nett von dir.",
+        "Das ist wirklich nett von Ihnen.",
+        "Das ist lieb von dir.",
+        "Das ist sehr lieb von dir.",
+        "Sehr nett von Ihnen.",
+        "Das ist sehr freundlich von Ihnen.",
+        "Sehr freundlich von Ihnen."
+      ],
+      "es": [
+        "Muy amable de tu parte.",
+        "Muy amable de su parte.",
+        "Muy amable por tu parte.",
+        "Muy amable por su parte.",
+        "Qué amable eres.",
+        "Es muy amable de su parte.",
+        "Es usted muy amable, gracias."
+      ],
+      "tr": [
+        "Ne kadar naziksin.",
+        "Ne kadar naziksiniz.",
+        "Çok incesin.",
+        "Çok incesiniz.",
+        "Çok kibarsın.",
+        "Çok kibarsınız.",
+        "Çok naziksiniz, teşekkür ederim."
+      ]
+    }
+  },
+  {
+    "id": "thanks.youre-welcome",
+    "topic": "first-words",
+    "texts": {
+      "en": [
+        {
+          "text": "You're welcome."
+        }
+      ],
+      "de": [
+        {
+          "text": "Gern geschehen."
+        }
+      ],
+      "es": [
+        {
+          "text": "De nada."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Rica ederim."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "You're very welcome.",
+        "My pleasure.",
+        "Don't mention it.",
+        "It was my pleasure.",
+        "You're most welcome."
+      ],
+      "de": [
+        "Gerne geschehen.",
+        "Nichts zu danken.",
+        "Keine Ursache.",
+        "Sehr gern geschehen.",
+        "Da nicht für."
+      ],
+      "es": [
+        "No hay de qué.",
+        "No hay por qué darlas.",
+        "No hay por qué."
+      ],
+      "tr": [
+        "Bir şey değil.",
+        "Ne demek, rica ederim.",
+        "Rica ederim, ne demek."
+      ]
+    }
+  },
+  {
+    "id": "sorry.i-apologise",
+    "topic": "first-words",
+    "texts": {
+      "en": [
+        {
+          "text": "I apologise."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich bitte um Entschuldigung."
+        }
+      ],
+      "es": [
+        {
+          "text": "Te pido disculpas.",
+          "register": "informal"
+        },
+        {
+          "text": "Le pido disculpas.",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Özür dilerim."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I apologize.",
+        "I want to apologise.",
+        "I want to apologize.",
+        "I'd like to apologise.",
+        "I would like to apologise.",
+        "Please accept my apologies.",
+        "My apologies."
+      ],
+      "de": [
+        "Ich möchte mich entschuldigen.",
+        "Ich entschuldige mich.",
+        "Ich bitte dich um Entschuldigung.",
+        "Ich bitte Sie um Entschuldigung.",
+        "Ich möchte mich bei dir entschuldigen.",
+        "Ich möchte mich bei Ihnen entschuldigen."
+      ],
+      "es": [
+        "Te pido perdón.",
+        "Le pido perdón.",
+        "Quiero pedirte perdón.",
+        "Quiero pedirle disculpas.",
+        "Quiero pedirte disculpas.",
+        "Mis disculpas."
+      ],
+      "tr": [
+        "Özür diliyorum.",
+        "Senden özür dilerim.",
+        "Sizden özür dilerim.",
+        "Özür dilemek istiyorum.",
+        "Özürlerimi kabul edin."
+      ]
+    }
+  },
+  {
+    "id": "sorry.my-fault",
+    "topic": "first-words",
+    "texts": {
+      "en": [
+        {
+          "text": "Sorry, that was my fault."
+        }
+      ],
+      "de": [
+        {
+          "text": "Entschuldigung, das war meine Schuld."
+        }
+      ],
+      "es": [
+        {
+          "text": "Perdón, ha sido culpa mía."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Özür dilerim, benim hatamdı."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I'm sorry, it was my fault.",
+        "Sorry, it was my fault.",
+        "I'm sorry, that was my fault.",
+        "Sorry, my fault.",
+        "Sorry, my mistake.",
+        "Sorry, that was my mistake.",
+        "Sorry, my bad."
+      ],
+      "de": [
+        "Tut mir leid, das war meine Schuld.",
+        "Es tut mir leid, das war meine Schuld.",
+        "Entschuldigung, mein Fehler.",
+        "Entschuldigung, das war mein Fehler.",
+        "Sorry, das war meine Schuld.",
+        "Sorry, mein Fehler."
+      ],
+      "es": [
+        "Perdona, ha sido culpa mía.",
+        "Lo siento, ha sido culpa mía.",
+        "Lo siento, fue mi culpa.",
+        "Perdón, fue mi culpa.",
+        "Perdón, fue culpa mía.",
+        "Lo siento, es culpa mía."
+      ],
+      "tr": [
+        "Özür dilerim, benim hatam.",
+        "Kusura bakma, benim hatam.",
+        "Kusura bakmayın, benim hatam.",
+        "Pardon, benim hatam.",
+        "Özür dilerim, benim suçumdu.",
+        "Kusura bakma, benim hatamdı."
+      ]
+    }
+  },
+  {
+    "id": "sorry.doesnt-matter",
+    "topic": "first-words",
+    "texts": {
+      "en": [
+        {
+          "text": "It doesn't matter."
+        }
+      ],
+      "de": [
+        {
+          "text": "Das macht nichts."
+        }
+      ],
+      "es": [
+        {
+          "text": "No importa."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Önemi yok."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "It really doesn't matter.",
+        "Never mind, it doesn't matter.",
+        "It doesn't matter at all.",
+        "Oh, it doesn't matter."
+      ],
+      "de": [
+        "Macht nichts.",
+        "Das macht doch nichts.",
+        "Nicht schlimm.",
+        "Das ist nicht schlimm.",
+        "Ach, das macht nichts."
+      ],
+      "es": [
+        "No tiene importancia.",
+        "No pasa nada, no importa.",
+        "No importa nada.",
+        "Bah, no importa."
+      ],
+      "tr": [
+        "Hiç önemi yok.",
+        "Bir önemi yok.",
+        "Boş ver, önemi yok.",
+        "Hiçbir önemi yok."
+      ]
+    }
+  },
+  {
+    "id": "ask.a-question",
+    "topic": "first-words",
+    "texts": {
+      "en": [
+        {
+          "text": "Excuse me, can I ask you something?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Entschuldigung, darf ich dich etwas fragen?",
+          "register": "informal"
+        },
+        {
+          "text": "Entschuldigung, darf ich Sie etwas fragen?",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "Perdona, ¿te puedo hacer una pregunta?",
+          "register": "informal"
+        },
+        {
+          "text": "Perdone, ¿le puedo hacer una pregunta?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Affedersin, sana bir şey sorabilir miyim?",
+          "register": "informal"
+        },
+        {
+          "text": "Affedersiniz, size bir şey sorabilir miyim?",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Can I ask you something?",
+        "Can I ask you a question?",
+        "May I ask you something?",
+        "Could I ask you something?",
+        "Excuse me, can I ask you a question?",
+        "Sorry, can I ask you something?",
+        "May I ask you a question?"
+      ],
+      "de": [
+        "Darf ich dich etwas fragen?",
+        "Darf ich Sie etwas fragen?",
+        "Kann ich dich was fragen?",
+        "Kann ich Sie etwas fragen?",
+        "Kann ich dich etwas fragen?",
+        "Darf ich dir eine Frage stellen?",
+        "Darf ich Ihnen eine Frage stellen?"
+      ],
+      "es": [
+        "¿Te puedo hacer una pregunta?",
+        "¿Le puedo hacer una pregunta?",
+        "¿Te puedo preguntar algo?",
+        "¿Le puedo preguntar algo?",
+        "¿Puedo hacerte una pregunta?",
+        "¿Puedo hacerle una pregunta?",
+        "Disculpe, ¿le puedo hacer una pregunta?"
+      ],
+      "tr": [
+        "Bir şey sorabilir miyim?",
+        "Sana bir şey sorabilir miyim?",
+        "Size bir şey sorabilir miyim?",
+        "Affedersiniz, bir şey sorabilir miyim?",
+        "Pardon, bir şey sorabilir miyim?",
+        "Sana bir soru sorabilir miyim?",
+        "Size bir soru sorabilir miyim?"
+      ]
+    }
+  },
+  {
+    "id": "ask.help-me",
+    "topic": "first-words",
+    "texts": {
+      "en": [
+        {
+          "text": "Could you help me, please?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Kannst du mir bitte helfen?",
+          "register": "informal"
+        },
+        {
+          "text": "Können Sie mir bitte helfen?",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Me puedes ayudar, por favor?",
+          "register": "informal"
+        },
+        {
+          "text": "¿Me puede ayudar, por favor?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Bana yardım edebilir misin?",
+          "register": "informal"
+        },
+        {
+          "text": "Bana yardım edebilir misiniz?",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Can you help me?",
+        "Could you help me?",
+        "Can you help me, please?",
+        "Would you help me, please?",
+        "Can you please help me?",
+        "Could you please help me?",
+        "Please can you help me?"
+      ],
+      "de": [
+        "Kannst du mir helfen?",
+        "Können Sie mir helfen?",
+        "Könntest du mir bitte helfen?",
+        "Könnten Sie mir bitte helfen?",
+        "Könnten Sie mir helfen?",
+        "Kannst du mir mal helfen?",
+        "Hilfst du mir bitte?"
+      ],
+      "es": [
+        "¿Me puedes ayudar?",
+        "¿Me puede ayudar?",
+        "¿Puedes ayudarme?",
+        "¿Puede ayudarme?",
+        "¿Me ayudas, por favor?",
+        "¿Podrías ayudarme?",
+        "¿Podría ayudarme, por favor?"
+      ],
+      "tr": [
+        "Bana yardım eder misin?",
+        "Bana yardım eder misiniz?",
+        "Yardım edebilir misiniz?",
+        "Yardım eder misin?",
+        "Bana yardımcı olabilir misiniz?",
+        "Bana yardım eder misin lütfen?",
+        "Bana yardım eder misiniz lütfen?"
+      ]
+    }
+  },
+  {
+    "id": "ask.can-i-help",
+    "topic": "first-words",
+    "texts": {
+      "en": [
+        {
+          "text": "Can I help you?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Kann ich dir helfen?",
+          "register": "informal"
+        },
+        {
+          "text": "Kann ich Ihnen helfen?",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Te puedo ayudar?",
+          "register": "informal"
+        },
+        {
+          "text": "¿Le puedo ayudar?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Sana yardım edebilir miyim?",
+          "register": "informal"
+        },
+        {
+          "text": "Size yardım edebilir miyim?",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "May I help you?",
+        "Could I help you?",
+        "Can I help you with something?",
+        "Can I help you with anything?"
+      ],
+      "de": [
+        "Kann ich dir irgendwie helfen?",
+        "Kann ich Ihnen irgendwie helfen?",
+        "Kann ich dir behilflich sein?",
+        "Kann ich Ihnen behilflich sein?",
+        "Darf ich Ihnen helfen?"
+      ],
+      "es": [
+        "¿Puedo ayudarte?",
+        "¿Puedo ayudarle?",
+        "¿Te puedo ayudar en algo?",
+        "¿Le puedo ayudar en algo?",
+        "¿Puedo ayudarte en algo?",
+        "¿Puedo ayudarle en algo?"
+      ],
+      "tr": [
+        "Yardım edebilir miyim?",
+        "Yardımcı olabilir miyim?",
+        "Sana yardımcı olabilir miyim?",
+        "Size yardımcı olabilir miyim?"
+      ]
+    }
+  },
+  {
+    "id": "understand.dont-understand",
+    "topic": "first-words",
+    "texts": {
+      "en": [
+        {
+          "text": "I don't understand."
+        }
+      ],
+      "de": [
+        {
+          "text": "Das verstehe ich nicht."
+        }
+      ],
+      "es": [
+        {
+          "text": "No entiendo."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Anlamıyorum."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I don't understand that.",
+        "I don't understand this.",
+        "Sorry, I don't understand.",
+        "I'm sorry, I don't understand.",
+        "I don't understand it.",
+        "I didn't understand that."
+      ],
+      "de": [
+        "Ich verstehe nicht.",
+        "Ich verstehe das nicht.",
+        "Tut mir leid, ich verstehe nicht.",
+        "Entschuldigung, ich verstehe nicht.",
+        "Das habe ich nicht verstanden.",
+        "Ich habe das nicht verstanden."
+      ],
+      "es": [
+        "No lo entiendo.",
+        "No comprendo.",
+        "Lo siento, no entiendo.",
+        "Perdón, no entiendo.",
+        "No lo comprendo.",
+        "No lo he entendido."
+      ],
+      "tr": [
+        "Anlamadım.",
+        "Bunu anlamıyorum.",
+        "Bunu anlamadım.",
+        "Özür dilerim, anlamadım.",
+        "Kusura bakmayın, anlamıyorum.",
+        "Pardon, anlamadım."
+      ]
+    }
+  },
+  {
+    "id": "understand.do-you-understand-me",
+    "topic": "first-words",
+    "texts": {
+      "en": [
+        {
+          "text": "Do you understand me?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Verstehst du mich?",
+          "register": "informal"
+        },
+        {
+          "text": "Verstehen Sie mich?",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Me entiendes?",
+          "register": "informal"
+        },
+        {
+          "text": "¿Me entiende?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Beni anlıyor musun?",
+          "register": "informal"
+        },
+        {
+          "text": "Beni anlıyor musunuz?",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Can you understand me?",
+        "Do you understand what I'm saying?",
+        "Can you understand what I'm saying?",
+        "Are you able to understand me?"
+      ],
+      "de": [
+        "Kannst du mich verstehen?",
+        "Können Sie mich verstehen?",
+        "Verstehst du, was ich sage?",
+        "Verstehen Sie, was ich sage?"
+      ],
+      "es": [
+        "¿Me comprendes?",
+        "¿Me entiende usted?",
+        "¿Entiendes lo que digo?",
+        "¿Entiende lo que digo?",
+        "¿Me puedes entender?",
+        "¿Entendéis lo que digo?"
+      ],
+      "tr": [
+        "Ne dediğimi anlıyor musun?",
+        "Ne dediğimi anlıyor musunuz?",
+        "Dediğimi anlıyor musun?",
+        "Söylediklerimi anlıyor musunuz?",
+        "Beni anlayabiliyor musun?",
+        "Beni anlayabiliyor musunuz?"
+      ]
+    }
+  },
+  {
+    "id": "understand.repeat",
+    "topic": "first-words",
+    "texts": {
+      "en": [
+        {
+          "text": "Could you repeat that, please?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Kannst du das bitte wiederholen?",
+          "register": "informal"
+        },
+        {
+          "text": "Können Sie das bitte wiederholen?",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Puedes repetirlo, por favor?",
+          "register": "informal"
+        },
+        {
+          "text": "¿Puede repetirlo, por favor?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Tekrar eder misin, lütfen?",
+          "register": "informal"
+        },
+        {
+          "text": "Tekrar eder misiniz, lütfen?",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Can you repeat that?",
+        "Could you say that again, please?",
+        "Can you say that again?",
+        "Can you repeat that, please?",
+        "Could you repeat that?",
+        "Could you say it again, please?",
+        "Can you say it again?"
+      ],
+      "de": [
+        "Können Sie das wiederholen?",
+        "Kannst du das wiederholen?",
+        "Könnten Sie das bitte wiederholen?",
+        "Kannst du das noch mal sagen?",
+        "Können Sie das bitte noch einmal sagen?",
+        "Kannst du das bitte nochmal sagen?",
+        "Können Sie das nochmal sagen?"
+      ],
+      "es": [
+        "¿Me lo puedes repetir?",
+        "¿Me lo puede repetir, por favor?",
+        "¿Puedes repetir, por favor?",
+        "¿Puede repetir, por favor?",
+        "¿Podría repetirlo, por favor?",
+        "¿Podrías repetirlo?",
+        "¿Lo puedes decir otra vez?"
+      ],
+      "tr": [
+        "Tekrar eder misiniz?",
+        "Tekrar söyler misin?",
+        "Tekrar söyler misiniz?",
+        "Bir daha söyler misin?",
+        "Bir daha söyler misiniz?",
+        "Tekrar edebilir misiniz?",
+        "Tekrarlar mısınız?"
+      ]
+    }
+  },
+  {
+    "id": "understand.more-slowly",
+    "topic": "first-words",
+    "texts": {
+      "en": [
+        {
+          "text": "Could you speak more slowly, please?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Kannst du bitte langsamer sprechen?",
+          "register": "informal"
+        },
+        {
+          "text": "Können Sie bitte langsamer sprechen?",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Puedes hablar más despacio, por favor?",
+          "register": "informal"
+        },
+        {
+          "text": "¿Puede hablar más despacio, por favor?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Daha yavaş konuşur musun, lütfen?",
+          "register": "informal"
+        },
+        {
+          "text": "Daha yavaş konuşur musunuz, lütfen?",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Can you speak more slowly?",
+        "Could you speak slower, please?",
+        "Can you speak slower?",
+        "Could you speak a little more slowly, please?",
+        "Could you speak a bit slower?",
+        "Can you talk slower, please?",
+        "Please speak more slowly."
+      ],
+      "de": [
+        "Können Sie langsamer sprechen?",
+        "Kannst du langsamer sprechen?",
+        "Könnten Sie bitte etwas langsamer sprechen?",
+        "Können Sie bitte etwas langsamer sprechen?",
+        "Kannst du bitte langsamer reden?",
+        "Sprechen Sie bitte langsamer.",
+        "Bitte sprechen Sie langsamer."
+      ],
+      "es": [
+        "Habla más despacio, por favor.",
+        "Hable más despacio, por favor.",
+        "¿Podría hablar más despacio?",
+        "¿Podrías hablar más despacio?",
+        "¿Puede hablar un poco más despacio?",
+        "¿Puedes hablar más lento?",
+        "¿Puede hablar más lento, por favor?"
+      ],
+      "tr": [
+        "Daha yavaş konuşur musunuz?",
+        "Daha yavaş konuşabilir misin?",
+        "Daha yavaş konuşabilir misiniz?",
+        "Biraz daha yavaş konuşur musun?",
+        "Biraz daha yavaş konuşur musunuz?",
+        "Biraz daha yavaş konuşabilir misiniz?",
+        "Lütfen daha yavaş konuşun."
+      ]
+    }
+  },
+  {
+    "id": "understand.write-it-down",
+    "topic": "first-words",
+    "texts": {
+      "en": [
+        {
+          "text": "Could you write that down, please?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Kannst du das bitte aufschreiben?",
+          "register": "informal"
+        },
+        {
+          "text": "Können Sie das bitte aufschreiben?",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Me lo puedes escribir, por favor?",
+          "register": "informal"
+        },
+        {
+          "text": "¿Me lo puede escribir, por favor?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Bunu yazar mısın, lütfen?",
+          "register": "informal"
+        },
+        {
+          "text": "Bunu yazar mısınız, lütfen?",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Can you write it down?",
+        "Could you write it down, please?",
+        "Can you write that down for me?",
+        "Could you write that down for me, please?",
+        "Can you write that down?",
+        "Please write it down."
+      ],
+      "de": [
+        "Können Sie das aufschreiben?",
+        "Können Sie mir das bitte aufschreiben?",
+        "Kannst du mir das aufschreiben?",
+        "Könnten Sie das bitte aufschreiben?",
+        "Könnten Sie mir das aufschreiben?",
+        "Schreiben Sie das bitte auf."
+      ],
+      "es": [
+        "¿Me lo escribes, por favor?",
+        "¿Puede escribirlo, por favor?",
+        "¿Puedes escribirlo?",
+        "¿Me lo puedes apuntar?",
+        "¿Me lo puede apuntar, por favor?",
+        "¿Me lo escribe, por favor?",
+        "¿Podría escribirlo, por favor?"
+      ],
+      "tr": [
+        "Bunu yazar mısınız?",
+        "Bunu yazabilir misin?",
+        "Bunu yazabilir misiniz?",
+        "Bunu bana yazar mısınız?",
+        "Bunu bir yere yazar mısınız?",
+        "Bunu kâğıda yazar mısınız?"
+      ]
+    }
+  },
+  {
+    "id": "understand.what-does-that-mean",
+    "topic": "first-words",
+    "texts": {
+      "en": [
+        {
+          "text": "What does that mean?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Was bedeutet das?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Qué significa eso?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Bu ne demek?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "What does this mean?",
+        "What does it mean?"
+      ],
+      "de": [
+        "Was heißt das?",
+        "Was bedeutet das hier?",
+        "Was bedeutet das denn?",
+        "Was heißt das denn?"
+      ],
+      "es": [
+        "¿Qué significa esto?",
+        "¿Qué quiere decir eso?",
+        "¿Qué quiere decir esto?",
+        "¿Y eso qué significa?",
+        "¿Eso qué significa?"
+      ],
+      "tr": [
+        "Bu ne anlama geliyor?",
+        "Ne demek bu?",
+        "Bunun anlamı ne?",
+        "Bunun anlamı nedir?"
+      ]
+    }
+  },
+  {
+    "id": "understand.say-in-english",
+    "topic": "first-words",
+    "texts": {
+      "en": [
+        {
+          "text": "How do you say that in English?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Wie sagt man das auf Englisch?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Cómo se dice eso en inglés?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Bunun İngilizcesi ne?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "How do you say this in English?",
+        "What's that in English?",
+        "What is this in English?",
+        "How do I say that in English?",
+        "What's this called in English?"
+      ],
+      "de": [
+        "Wie heißt das auf Englisch?",
+        "Was heißt das auf Englisch?",
+        "Wie sage ich das auf Englisch?",
+        "Was ist das auf Englisch?"
+      ],
+      "es": [
+        "¿Cómo se dice esto en inglés?",
+        "¿Cómo se dice en inglés?",
+        "¿Cómo digo esto en inglés?",
+        "¿Cómo se llama esto en inglés?"
+      ],
+      "tr": [
+        "Bunun İngilizcesi nedir?",
+        "Bu İngilizce nasıl söylenir?",
+        "Bu İngilizcede nasıl söylenir?",
+        "İngilizcede buna ne denir?",
+        "Bu İngilizcede nasıl denir?"
+      ]
+    }
+  },
+  {
+    "id": "understand.say-in-german",
+    "topic": "first-words",
+    "texts": {
+      "en": [
+        {
+          "text": "How do you say that in German?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Wie sagt man das auf Deutsch?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Cómo se dice eso en alemán?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Bunun Almancası ne?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "How do you say this in German?",
+        "What's that in German?",
+        "What is this in German?",
+        "How do I say that in German?",
+        "What's this called in German?"
+      ],
+      "de": [
+        "Wie heißt das auf Deutsch?",
+        "Was heißt das auf Deutsch?",
+        "Wie sage ich das auf Deutsch?",
+        "Was ist das auf Deutsch?"
+      ],
+      "es": [
+        "¿Cómo se dice esto en alemán?",
+        "¿Cómo se dice en alemán?",
+        "¿Cómo digo esto en alemán?",
+        "¿Cómo se llama esto en alemán?"
+      ],
+      "tr": [
+        "Bunun Almancası nedir?",
+        "Bu Almanca nasıl söylenir?",
+        "Bu Almancada nasıl söylenir?",
+        "Almancada buna ne denir?",
+        "Bu Almancada nasıl denir?"
+      ]
+    }
+  },
+  {
+    "id": "understand.pronounce",
+    "topic": "first-words",
+    "texts": {
+      "en": [
+        {
+          "text": "How do you pronounce this?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Wie spricht man das aus?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Cómo se pronuncia esto?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Bu nasıl telaffuz edilir?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "How do you pronounce that?",
+        "How do you pronounce this word?",
+        "How is this pronounced?",
+        "How do I pronounce this?"
+      ],
+      "de": [
+        "Wie spricht man dieses Wort aus?",
+        "Wie wird das ausgesprochen?",
+        "Wie spreche ich das aus?",
+        "Wie spricht man das richtig aus?"
+      ],
+      "es": [
+        "¿Cómo se pronuncia?",
+        "¿Cómo se pronuncia eso?",
+        "¿Cómo se pronuncia esta palabra?",
+        "¿Esto cómo se pronuncia?"
+      ],
+      "tr": [
+        "Bu nasıl okunur?",
+        "Bu nasıl telaffuz ediliyor?",
+        "Bu kelime nasıl okunur?",
+        "Bu kelime nasıl telaffuz edilir?",
+        "Bunun telaffuzu nasıl?"
+      ]
+    }
+  },
+  {
+    "id": "understand.speak-english",
+    "topic": "first-words",
+    "texts": {
+      "en": [
+        {
+          "text": "Do you speak English?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Sprichst du Englisch?",
+          "register": "informal"
+        },
+        {
+          "text": "Sprechen Sie Englisch?",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Hablas inglés?",
+          "register": "informal"
+        },
+        {
+          "text": "¿Habla usted inglés?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "İngilizce biliyor musun?",
+          "register": "informal"
+        },
+        {
+          "text": "İngilizce biliyor musunuz?",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Can you speak English?",
+        "Do you speak any English?",
+        "Excuse me, do you speak English?",
+        "Do you know English?"
+      ],
+      "de": [
+        "Kannst du Englisch?",
+        "Können Sie Englisch?",
+        "Kannst du Englisch sprechen?",
+        "Können Sie Englisch sprechen?",
+        "Entschuldigung, sprechen Sie Englisch?"
+      ],
+      "es": [
+        "¿Habla inglés?",
+        "¿Sabes inglés?",
+        "¿Sabe usted inglés?",
+        "¿Puedes hablar inglés?",
+        "¿Habláis inglés?",
+        "Perdone, ¿habla inglés?"
+      ],
+      "tr": [
+        "İngilizce konuşuyor musun?",
+        "İngilizce konuşuyor musunuz?",
+        "İngilizce konuşabiliyor musun?",
+        "İngilizce konuşabiliyor musunuz?",
+        "Affedersiniz, İngilizce biliyor musunuz?"
+      ]
+    }
+  },
+  {
+    "id": "understand.speak-german",
+    "topic": "first-words",
+    "texts": {
+      "en": [
+        {
+          "text": "Do you speak German?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Sprichst du Deutsch?",
+          "register": "informal"
+        },
+        {
+          "text": "Sprechen Sie Deutsch?",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Hablas alemán?",
+          "register": "informal"
+        },
+        {
+          "text": "¿Habla usted alemán?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Almanca biliyor musun?",
+          "register": "informal"
+        },
+        {
+          "text": "Almanca biliyor musunuz?",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Can you speak German?",
+        "Do you speak any German?",
+        "Excuse me, do you speak German?",
+        "Do you know German?"
+      ],
+      "de": [
+        "Kannst du Deutsch?",
+        "Können Sie Deutsch?",
+        "Kannst du Deutsch sprechen?",
+        "Können Sie Deutsch sprechen?",
+        "Entschuldigung, sprechen Sie Deutsch?"
+      ],
+      "es": [
+        "¿Habla alemán?",
+        "¿Sabes alemán?",
+        "¿Sabe usted alemán?",
+        "¿Puedes hablar alemán?",
+        "¿Habláis alemán?",
+        "Perdone, ¿habla alemán?"
+      ],
+      "tr": [
+        "Almanca konuşuyor musun?",
+        "Almanca konuşuyor musunuz?",
+        "Almanca konuşabiliyor musun?",
+        "Almanca konuşabiliyor musunuz?",
+        "Affedersiniz, Almanca biliyor musunuz?"
+      ]
+    }
+  },
+  {
+    "id": "understand.speak-spanish",
+    "topic": "first-words",
+    "texts": {
+      "en": [
+        {
+          "text": "Do you speak Spanish?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Sprichst du Spanisch?",
+          "register": "informal"
+        },
+        {
+          "text": "Sprechen Sie Spanisch?",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Hablas español?",
+          "register": "informal"
+        },
+        {
+          "text": "¿Habla usted español?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "İspanyolca biliyor musun?",
+          "register": "informal"
+        },
+        {
+          "text": "İspanyolca biliyor musunuz?",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Can you speak Spanish?",
+        "Do you speak any Spanish?",
+        "Excuse me, do you speak Spanish?",
+        "Do you know Spanish?"
+      ],
+      "de": [
+        "Kannst du Spanisch?",
+        "Können Sie Spanisch?",
+        "Kannst du Spanisch sprechen?",
+        "Können Sie Spanisch sprechen?",
+        "Entschuldigung, sprechen Sie Spanisch?"
+      ],
+      "es": [
+        "¿Habla español?",
+        "¿Sabes español?",
+        "¿Hablas castellano?",
+        "¿Habla usted castellano?",
+        "¿Puedes hablar español?",
+        "¿Habláis español?",
+        "Perdone, ¿habla español?"
+      ],
+      "tr": [
+        "İspanyolca konuşuyor musun?",
+        "İspanyolca konuşuyor musunuz?",
+        "İspanyolca konuşabiliyor musun?",
+        "İspanyolca konuşabiliyor musunuz?",
+        "Affedersiniz, İspanyolca biliyor musunuz?"
+      ]
+    }
+  },
+  {
+    "id": "understand.speak-turkish",
+    "topic": "first-words",
+    "texts": {
+      "en": [
+        {
+          "text": "Do you speak Turkish?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Sprichst du Türkisch?",
+          "register": "informal"
+        },
+        {
+          "text": "Sprechen Sie Türkisch?",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Hablas turco?",
+          "register": "informal"
+        },
+        {
+          "text": "¿Habla usted turco?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Türkçe biliyor musun?",
+          "register": "informal"
+        },
+        {
+          "text": "Türkçe biliyor musunuz?",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Can you speak Turkish?",
+        "Do you speak any Turkish?",
+        "Excuse me, do you speak Turkish?",
+        "Do you know Turkish?"
+      ],
+      "de": [
+        "Kannst du Türkisch?",
+        "Können Sie Türkisch?",
+        "Kannst du Türkisch sprechen?",
+        "Können Sie Türkisch sprechen?",
+        "Entschuldigung, sprechen Sie Türkisch?"
+      ],
+      "es": [
+        "¿Habla turco?",
+        "¿Sabes turco?",
+        "¿Sabe usted turco?",
+        "¿Puedes hablar turco?",
+        "¿Habláis turco?",
+        "Perdone, ¿habla turco?"
+      ],
+      "tr": [
+        "Türkçe konuşuyor musun?",
+        "Türkçe konuşuyor musunuz?",
+        "Türkçe konuşabiliyor musun?",
+        "Türkçe konuşabiliyor musunuz?",
+        "Affedersiniz, Türkçe biliyor musunuz?"
+      ]
+    }
+  },
+  {
+    "id": "understand.anyone-speak-english",
+    "topic": "first-words",
+    "texts": {
+      "en": [
+        {
+          "text": "Does anyone here speak English?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Spricht hier jemand Englisch?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Hay alguien aquí que hable inglés?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Burada İngilizce bilen var mı?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Does anybody here speak English?",
+        "Is there anyone here who speaks English?",
+        "Is there somebody here who speaks English?",
+        "Does anyone speak English?"
+      ],
+      "de": [
+        "Gibt es hier jemanden, der Englisch spricht?",
+        "Kann hier jemand Englisch?",
+        "Ist hier jemand, der Englisch spricht?"
+      ],
+      "es": [
+        "¿Alguien habla inglés?",
+        "¿Hay alguien que hable inglés?",
+        "¿Alguien aquí habla inglés?"
+      ],
+      "tr": [
+        "İngilizce bilen var mı?",
+        "Burada İngilizce bilen biri var mı?",
+        "Burada İngilizce konuşan var mı?"
+      ]
+    }
+  },
+  {
+    "id": "understand.a-little-english",
+    "topic": "first-words",
+    "texts": {
+      "en": [
+        {
+          "text": "I only speak a little English."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich spreche nur ein bisschen Englisch."
+        }
+      ],
+      "es": [
+        {
+          "text": "Solo hablo un poco de inglés."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Sadece biraz İngilizce biliyorum."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I speak a little English.",
+        "I speak just a little English.",
+        "I only know a little English.",
+        "I only speak a bit of English.",
+        "I speak a bit of English."
+      ],
+      "de": [
+        "Ich spreche ein bisschen Englisch.",
+        "Ich spreche nur wenig Englisch.",
+        "Ich kann nur ein bisschen Englisch.",
+        "Ich kann ein bisschen Englisch.",
+        "Ich spreche nur ein wenig Englisch."
+      ],
+      "es": [
+        "Hablo un poco de inglés.",
+        "Hablo solo un poco de inglés.",
+        "Solo sé un poco de inglés.",
+        "Hablo un poquito de inglés."
+      ],
+      "tr": [
+        "Biraz İngilizce biliyorum.",
+        "Sadece biraz İngilizce konuşabiliyorum.",
+        "Biraz İngilizce konuşabiliyorum."
+      ]
+    }
+  },
+  {
+    "id": "understand.a-little-german",
+    "topic": "first-words",
+    "texts": {
+      "en": [
+        {
+          "text": "I only speak a little German."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich spreche nur ein bisschen Deutsch."
+        }
+      ],
+      "es": [
+        {
+          "text": "Solo hablo un poco de alemán."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Sadece biraz Almanca biliyorum."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I speak a little German.",
+        "I speak just a little German.",
+        "I only know a little German.",
+        "I only speak a bit of German.",
+        "I speak a bit of German."
+      ],
+      "de": [
+        "Ich spreche ein bisschen Deutsch.",
+        "Ich spreche nur wenig Deutsch.",
+        "Ich kann nur ein bisschen Deutsch.",
+        "Ich kann ein bisschen Deutsch.",
+        "Ich spreche nur ein wenig Deutsch."
+      ],
+      "es": [
+        "Hablo un poco de alemán.",
+        "Hablo solo un poco de alemán.",
+        "Solo sé un poco de alemán.",
+        "Hablo un poquito de alemán."
+      ],
+      "tr": [
+        "Biraz Almanca biliyorum.",
+        "Sadece biraz Almanca konuşabiliyorum.",
+        "Biraz Almanca konuşabiliyorum."
+      ]
+    }
+  },
+  {
+    "id": "understand.a-little-spanish",
+    "topic": "first-words",
+    "texts": {
+      "en": [
+        {
+          "text": "I only speak a little Spanish."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich spreche nur ein bisschen Spanisch."
+        }
+      ],
+      "es": [
+        {
+          "text": "Solo hablo un poco de español."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Sadece biraz İspanyolca biliyorum."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I speak a little Spanish.",
+        "I speak just a little Spanish.",
+        "I only know a little Spanish.",
+        "I only speak a bit of Spanish.",
+        "I speak a bit of Spanish."
+      ],
+      "de": [
+        "Ich spreche ein bisschen Spanisch.",
+        "Ich spreche nur wenig Spanisch.",
+        "Ich kann nur ein bisschen Spanisch.",
+        "Ich kann ein bisschen Spanisch.",
+        "Ich spreche nur ein wenig Spanisch."
+      ],
+      "es": [
+        "Hablo un poco de español.",
+        "Hablo solo un poco de español.",
+        "Solo sé un poco de español.",
+        "Hablo un poquito de español."
+      ],
+      "tr": [
+        "Biraz İspanyolca biliyorum.",
+        "Sadece biraz İspanyolca konuşabiliyorum.",
+        "Biraz İspanyolca konuşabiliyorum."
+      ]
+    }
+  },
+  {
+    "id": "understand.a-little-turkish",
+    "topic": "first-words",
+    "texts": {
+      "en": [
+        {
+          "text": "I only speak a little Turkish."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich spreche nur ein bisschen Türkisch."
+        }
+      ],
+      "es": [
+        {
+          "text": "Solo hablo un poco de turco."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Sadece biraz Türkçe biliyorum."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I speak a little Turkish.",
+        "I speak just a little Turkish.",
+        "I only know a little Turkish.",
+        "I only speak a bit of Turkish.",
+        "I speak a bit of Turkish."
+      ],
+      "de": [
+        "Ich spreche ein bisschen Türkisch.",
+        "Ich spreche nur wenig Türkisch.",
+        "Ich kann nur ein bisschen Türkisch.",
+        "Ich kann ein bisschen Türkisch.",
+        "Ich spreche nur ein wenig Türkisch."
+      ],
+      "es": [
+        "Hablo un poco de turco.",
+        "Hablo solo un poco de turco.",
+        "Solo sé un poco de turco.",
+        "Hablo un poquito de turco."
+      ],
+      "tr": [
+        "Biraz Türkçe biliyorum.",
+        "Sadece biraz Türkçe konuşabiliyorum.",
+        "Biraz Türkçe konuşabiliyorum."
+      ]
+    }
+  },
+  {
+    "id": "answer.dont-know",
+    "topic": "first-words",
+    "texts": {
+      "en": [
+        {
+          "text": "I don't know."
+        }
+      ],
+      "de": [
+        {
+          "text": "Das weiß ich nicht."
+        }
+      ],
+      "es": [
+        {
+          "text": "No lo sé."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Bilmiyorum."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I have no idea.",
+        "No idea.",
+        "Sorry, I don't know."
+      ],
+      "de": [
+        "Ich weiß es nicht.",
+        "Ich weiß nicht.",
+        "Weiß ich nicht.",
+        "Keine Ahnung.",
+        "Ich habe keine Ahnung.",
+        "Tut mir leid, das weiß ich nicht."
+      ],
+      "es": [
+        "No sé.",
+        "Ni idea.",
+        "No tengo ni idea.",
+        "No tengo idea.",
+        "Lo siento, no lo sé."
+      ],
+      "tr": [
+        "Hiç bilmiyorum.",
+        "Hiçbir fikrim yok.",
+        "Onu bilmiyorum.",
+        "Bunu bilmiyorum.",
+        "Kusura bakmayın, bilmiyorum."
+      ]
+    }
+  },
+  {
+    "id": "answer.dont-remember",
+    "topic": "first-words",
+    "texts": {
+      "en": [
+        {
+          "text": "I don't remember."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich kann mich nicht erinnern."
+        }
+      ],
+      "es": [
+        {
+          "text": "No me acuerdo."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Hatırlamıyorum."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I can't remember.",
+        "I don't remember that.",
+        "I can't recall.",
+        "I can't remember that."
+      ],
+      "de": [
+        "Ich erinnere mich nicht.",
+        "Das weiß ich nicht mehr.",
+        "Ich weiß es nicht mehr.",
+        "Daran kann ich mich nicht erinnern.",
+        "Ich kann mich nicht daran erinnern."
+      ],
+      "es": [
+        "No lo recuerdo.",
+        "No recuerdo.",
+        "Ya no me acuerdo.",
+        "No me acuerdo de eso.",
+        "No consigo acordarme."
+      ],
+      "tr": [
+        "Hatırlayamıyorum.",
+        "Bunu hatırlamıyorum.",
+        "Onu hatırlamıyorum.",
+        "Hiç hatırlamıyorum."
+      ]
+    }
+  },
+  {
+    "id": "answer.i-forgot",
+    "topic": "first-words",
+    "texts": {
+      "en": [
+        {
+          "text": "I forgot."
+        }
+      ],
+      "de": [
+        {
+          "text": "Das habe ich vergessen."
+        }
+      ],
+      "es": [
+        {
+          "text": "Se me ha olvidado."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Unuttum."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I've forgotten.",
+        "Sorry, I forgot.",
+        "I forgot about it.",
+        "I completely forgot.",
+        "I totally forgot."
+      ],
+      "de": [
+        "Ich habe es vergessen.",
+        "Ich hab's vergessen.",
+        "Ich habe das vergessen.",
+        "Das habe ich ganz vergessen.",
+        "Das habe ich total vergessen."
+      ],
+      "es": [
+        "Se me olvidó.",
+        "Lo he olvidado.",
+        "Me he olvidado.",
+        "Lo olvidé.",
+        "Se me ha olvidado por completo.",
+        "Se me olvidó por completo."
+      ],
+      "tr": [
+        "Unutmuşum.",
+        "Tamamen unuttum.",
+        "Onu unuttum.",
+        "Aklımdan çıkmış.",
+        "Tamamen aklımdan çıkmış."
+      ]
+    }
+  },
+  {
+    "id": "answer.just-a-moment",
+    "topic": "first-words",
+    "texts": {
+      "en": [
+        {
+          "text": "Just a moment, please."
+        }
+      ],
+      "de": [
+        {
+          "text": "Einen Moment, bitte."
+        }
+      ],
+      "es": [
+        {
+          "text": "Un momento, por favor."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Bir dakika, lütfen."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "One moment, please.",
+        "Please wait a moment.",
+        "Wait a moment, please.",
+        "Just a minute, please.",
+        "Just a second, please.",
+        "Hold on a moment, please.",
+        "Could you wait a moment, please?"
+      ],
+      "de": [
+        "Moment, bitte.",
+        "Einen Augenblick, bitte.",
+        "Einen kleinen Moment, bitte.",
+        "Warte bitte kurz.",
+        "Warten Sie bitte einen Moment.",
+        "Bitte warten Sie einen Moment.",
+        "Eine Sekunde, bitte."
+      ],
+      "es": [
+        "Un momentito, por favor.",
+        "Espera un momento, por favor.",
+        "Espere un momento, por favor.",
+        "Un segundo, por favor.",
+        "Un minuto, por favor.",
+        "Espera un momento."
+      ],
+      "tr": [
+        "Bir saniye, lütfen.",
+        "Bir dakika bekler misin?",
+        "Bir dakika bekler misiniz?",
+        "Lütfen bir dakika bekleyin.",
+        "Biraz bekler misiniz?",
+        "Lütfen biraz bekleyin."
+      ]
+    }
+  },
+  {
+    "id": "answer.yes-please",
+    "topic": "first-words",
+    "texts": {
+      "en": [
+        {
+          "text": "Yes, please."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ja, bitte."
+        }
+      ],
+      "es": [
+        {
+          "text": "Sí, por favor."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Evet, lütfen."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Oh yes, please.",
+        "Yes please, thank you.",
+        "Yes, I'd like that, please."
+      ],
+      "de": [
+        "Ja, gerne.",
+        "Ja, gern.",
+        "Ja, sehr gerne.",
+        "O ja, bitte."
+      ],
+      "es": [
+        "Sí, por favor, gracias.",
+        "Sí, porfa."
+      ],
+      "tr": [
+        "Evet, alayım.",
+        "Evet, isterim."
+      ]
+    }
+  },
+  {
+    "id": "answer.no-thanks",
+    "topic": "first-words",
+    "texts": {
+      "en": [
+        {
+          "text": "No, thank you."
+        }
+      ],
+      "de": [
+        {
+          "text": "Nein, danke."
+        }
+      ],
+      "es": [
+        {
+          "text": "No, gracias."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Hayır, teşekkür ederim."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "No, thanks.",
+        "No, thank you very much.",
+        "No, I'm fine, thanks.",
+        "No, I'm okay, thanks."
+      ],
+      "de": [
+        "Nein, vielen Dank.",
+        "Nein, danke schön.",
+        "Danke, nein."
+      ],
+      "es": [
+        "No, muchas gracias.",
+        "Gracias, pero no.",
+        "No, te lo agradezco.",
+        "No, se lo agradezco."
+      ],
+      "tr": [
+        "Hayır, teşekkürler.",
+        "Yok, teşekkürler.",
+        "Yok, teşekkür ederim.",
+        "Hayır, sağ ol.",
+        "Hayır, sağ olun.",
+        "Yok, sağ ol."
+      ]
+    }
+  },
+  {
+    "id": "answer.here-you-are",
+    "topic": "first-words",
+    "texts": {
+      "en": [
+        {
+          "text": "Here you are."
+        }
+      ],
+      "de": [
+        {
+          "text": "Hier, bitte."
+        }
+      ],
+      "es": [
+        {
+          "text": "Aquí tienes.",
+          "register": "informal"
+        },
+        {
+          "text": "Aquí tiene.",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Buyur, al.",
+          "register": "informal"
+        },
+        {
+          "text": "Buyurun, alın.",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Here you go.",
+        "There you go.",
+        "Here, take it."
+      ],
+      "de": [
+        "Hier, bitte schön.",
+        "Hier, bitte sehr.",
+        "Hier, nimm.",
+        "Hier, nehmen Sie."
+      ],
+      "es": [
+        "Aquí lo tienes.",
+        "Aquí lo tiene.",
+        "Aquí la tienes.",
+        "Aquí la tiene.",
+        "Toma, aquí tienes.",
+        "Tenga, aquí tiene."
+      ],
+      "tr": [
+        "Al, buyur.",
+        "Alın, buyurun.",
+        "Buyrun alın.",
+        "İşte, buyurun."
+      ]
+    }
+  },
+  {
+    "id": "ask.what-is-this",
+    "topic": "first-words",
+    "texts": {
+      "en": [
+        {
+          "text": "What is this?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Was ist das?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Qué es esto?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Bu ne?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "What's this?",
+        "What is that?",
+        "What's that?",
+        "What is this thing?"
+      ],
+      "de": [
+        "Was ist das hier?",
+        "Was ist denn das?",
+        "Was ist das denn?",
+        "Was ist das da?"
+      ],
+      "es": [
+        "¿Qué es eso?",
+        "¿Esto qué es?",
+        "¿Y esto qué es?",
+        "¿Eso qué es?"
+      ],
+      "tr": [
+        "Bu nedir?",
+        "Şu ne?",
+        "Şu nedir?",
+        "Bu şey ne?"
+      ]
+    }
+  },
+  {
+    "id": "ask.what-happened",
+    "topic": "first-words",
+    "texts": {
+      "en": [
+        {
+          "text": "What happened?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Was ist passiert?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Qué ha pasado?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Ne oldu?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "What has happened?",
+        "What's happened?",
+        "What happened here?",
+        "What just happened?"
+      ],
+      "de": [
+        "Was ist denn passiert?",
+        "Was ist geschehen?",
+        "Was ist hier passiert?",
+        "Was ist da passiert?"
+      ],
+      "es": [
+        "¿Qué pasó?",
+        "¿Qué ha ocurrido?",
+        "¿Qué ocurrió?",
+        "¿Qué ha sucedido?",
+        "¿Qué sucedió?",
+        "¿Qué ha pasado aquí?"
+      ],
+      "tr": [
+        "Ne oldu böyle?",
+        "Neler oldu?",
+        "Burada ne oldu?",
+        "Ne olmuş?"
+      ]
+    }
+  },
+  {
+    "id": "ask.something-wrong",
+    "topic": "first-words",
+    "texts": {
+      "en": [
+        {
+          "text": "Is something wrong?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Stimmt etwas nicht?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Pasa algo?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Bir sorun mu var?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Is anything wrong?",
+        "Is something the matter?",
+        "Is anything the matter?",
+        "Is there something wrong?",
+        "Is there a problem?"
+      ],
+      "de": [
+        "Ist etwas nicht in Ordnung?",
+        "Ist irgendwas nicht in Ordnung?",
+        "Gibt es ein Problem?",
+        "Gibt's ein Problem?",
+        "Stimmt was nicht?"
+      ],
+      "es": [
+        "¿Hay algún problema?",
+        "¿Ocurre algo?",
+        "¿Va algo mal?",
+        "¿Algo va mal?",
+        "¿Pasa algo malo?"
+      ],
+      "tr": [
+        "Bir problem mi var?",
+        "Sorun mu var?",
+        "Bir sıkıntı mı var?",
+        "Yanlış bir şey mi var?"
+      ]
+    }
+  }
+]

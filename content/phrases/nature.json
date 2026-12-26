@@ -1,0 +1,575 @@
+[
+  {
+    "id": "weather.today",
+    "topic": "nature",
+    "texts": {
+      "en": [
+        {
+          "text": "What's the weather like today?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Wie ist das Wetter heute?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Qué tiempo hace hoy?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Bugün hava nasıl?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "What is the weather like today?",
+        "How's the weather today?",
+        "How is the weather today?",
+        "What's the weather today?",
+        "What's today's weather like?"
+      ],
+      "de": [
+        "Wie ist heute das Wetter?",
+        "Wie wird das Wetter heute?",
+        "Was für ein Wetter ist heute?"
+      ],
+      "es": [
+        "¿Hoy qué tiempo hace?",
+        "¿Cómo está el tiempo hoy?",
+        "¿Cómo está el clima hoy?",
+        "¿Qué tal el tiempo hoy?"
+      ],
+      "tr": [
+        "Hava nasıl bugün?",
+        "Bugün hava durumu nasıl?",
+        "Bugün havalar nasıl?"
+      ]
+    }
+  },
+  {
+    "id": "weather.tomorrow",
+    "topic": "nature",
+    "texts": {
+      "en": [
+        {
+          "text": "What will the weather be like tomorrow?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Wie wird das Wetter morgen?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Qué tiempo hará mañana?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Yarın hava nasıl olacak?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "What's the weather going to be like tomorrow?",
+        "What's the weather like tomorrow?",
+        "How will the weather be tomorrow?",
+        "What is the weather going to be like tomorrow?",
+        "What's the weather tomorrow?"
+      ],
+      "de": [
+        "Wie wird morgen das Wetter?",
+        "Wie ist das Wetter morgen?",
+        "Wie ist morgen das Wetter?"
+      ],
+      "es": [
+        "¿Qué tiempo va a hacer mañana?",
+        "¿Qué tiempo hace mañana?",
+        "¿Cómo estará el tiempo mañana?",
+        "¿Cómo va a estar el clima mañana?",
+        "¿Mañana qué tiempo hará?"
+      ],
+      "tr": [
+        "Hava yarın nasıl olacak?",
+        "Yarın hava nasıl?",
+        "Yarın hava durumu nasıl?",
+        "Yarın hava nasıl olur?"
+      ]
+    }
+  },
+  {
+    "id": "weather.will-it-rain",
+    "topic": "nature",
+    "texts": {
+      "en": [
+        {
+          "text": "Is it going to rain today?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Soll es heute regnen?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Va a llover hoy?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Bugün yağmur yağacak mı?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Will it rain today?",
+        "Is it supposed to rain today?"
+      ],
+      "de": [
+        "Wird es heute regnen?",
+        "Regnet es heute?",
+        "Gibt es heute Regen?"
+      ],
+      "es": [
+        "¿Hoy va a llover?",
+        "¿Lloverá hoy?",
+        "¿Hoy lloverá?"
+      ],
+      "tr": [
+        "Yağmur yağacak mı bugün?",
+        "Bugün yağmur yağar mı?",
+        "Bugün yağmur var mı?"
+      ]
+    }
+  },
+  {
+    "id": "weather.its-raining",
+    "topic": "nature",
+    "texts": {
+      "en": [
+        {
+          "text": "It's raining."
+        }
+      ],
+      "de": [
+        {
+          "text": "Es regnet."
+        }
+      ],
+      "es": [
+        {
+          "text": "Está lloviendo."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Yağmur yağıyor."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "It is raining.",
+        "It's raining outside.",
+        "It's raining now."
+      ],
+      "de": [
+        "Es regnet draußen.",
+        "Draußen regnet es.",
+        "Es regnet gerade.",
+        "Gerade regnet es."
+      ],
+      "es": [
+        "Llueve.",
+        "Está lloviendo fuera.",
+        "Fuera está lloviendo.",
+        "Está lloviendo ahora."
+      ],
+      "tr": [
+        "Dışarıda yağmur yağıyor.",
+        "Şu an yağmur yağıyor.",
+        "Yağmur yağıyor dışarıda."
+      ]
+    }
+  },
+  {
+    "id": "weather.take-an-umbrella",
+    "topic": "nature",
+    "texts": {
+      "en": [
+        {
+          "text": "Take an umbrella with you."
+        }
+      ],
+      "de": [
+        {
+          "text": "Nimm einen Schirm mit.",
+          "register": "informal"
+        },
+        {
+          "text": "Nehmen Sie einen Schirm mit.",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "Llévate un paraguas.",
+          "register": "informal"
+        },
+        {
+          "text": "Llévese un paraguas.",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Yanına şemsiye al.",
+          "register": "informal"
+        },
+        {
+          "text": "Yanınıza şemsiye alın.",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Take an umbrella.",
+        "Take your umbrella with you.",
+        "Don't forget your umbrella.",
+        "Don't forget to take an umbrella."
+      ],
+      "de": [
+        "Nimm einen Regenschirm mit.",
+        "Nehmen Sie einen Regenschirm mit.",
+        "Vergiss den Schirm nicht.",
+        "Vergiss deinen Regenschirm nicht.",
+        "Vergessen Sie den Regenschirm nicht."
+      ],
+      "es": [
+        "Llévate el paraguas.",
+        "Llévese el paraguas.",
+        "Coge un paraguas.",
+        "No te olvides el paraguas.",
+        "No olvides el paraguas.",
+        "Lleva un paraguas."
+      ],
+      "tr": [
+        "Şemsiyeni al.",
+        "Şemsiyenizi alın.",
+        "Şemsiye al yanına.",
+        "Şemsiyeni unutma.",
+        "Şemsiyenizi unutmayın."
+      ]
+    }
+  },
+  {
+    "id": "weather.very-hot",
+    "topic": "nature",
+    "texts": {
+      "en": [
+        {
+          "text": "It's very hot today."
+        }
+      ],
+      "de": [
+        {
+          "text": "Heute ist es sehr heiß."
+        }
+      ],
+      "es": [
+        {
+          "text": "Hoy hace mucho calor."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Bugün hava çok sıcak."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "It's so hot today.",
+        "It's really hot today.",
+        "Today it's very hot."
+      ],
+      "de": [
+        "Es ist heute sehr heiß.",
+        "Heute ist es richtig heiß.",
+        "Heute ist es so heiß."
+      ],
+      "es": [
+        "Hace mucho calor hoy.",
+        "Qué calor hace hoy.",
+        "Hoy hace muchísimo calor."
+      ],
+      "tr": [
+        "Hava bugün çok sıcak.",
+        "Bugün çok sıcak.",
+        "Bugün hava ne kadar sıcak."
+      ]
+    }
+  },
+  {
+    "id": "weather.very-cold",
+    "topic": "nature",
+    "texts": {
+      "en": [
+        {
+          "text": "It's very cold today."
+        }
+      ],
+      "de": [
+        {
+          "text": "Heute ist es sehr kalt."
+        }
+      ],
+      "es": [
+        {
+          "text": "Hoy hace mucho frío."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Bugün hava çok soğuk."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "It's so cold today.",
+        "It's really cold today.",
+        "It's freezing today.",
+        "Today it's very cold."
+      ],
+      "de": [
+        "Es ist heute sehr kalt.",
+        "Heute ist es richtig kalt.",
+        "Heute ist es so kalt."
+      ],
+      "es": [
+        "Hace mucho frío hoy.",
+        "Qué frío hace hoy.",
+        "Hoy hace muchísimo frío."
+      ],
+      "tr": [
+        "Hava bugün çok soğuk.",
+        "Bugün çok soğuk.",
+        "Bugün hava ne kadar soğuk."
+      ]
+    }
+  },
+  {
+    "id": "weather.lovely-weather",
+    "topic": "nature",
+    "texts": {
+      "en": [
+        {
+          "text": "What lovely weather!"
+        }
+      ],
+      "de": [
+        {
+          "text": "Was für ein schönes Wetter!"
+        }
+      ],
+      "es": [
+        {
+          "text": "¡Qué buen tiempo hace!"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Hava ne kadar güzel!"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "What beautiful weather!",
+        "The weather is lovely!",
+        "The weather is beautiful!",
+        "What great weather!",
+        "Lovely weather, isn't it?"
+      ],
+      "de": [
+        "So ein schönes Wetter!",
+        "Das Wetter ist herrlich!",
+        "Das Wetter ist wunderschön!",
+        "Was für ein tolles Wetter!",
+        "Schönes Wetter, oder?"
+      ],
+      "es": [
+        "¡Qué tiempo tan bueno!",
+        "¡Hace un tiempo estupendo!",
+        "¡Hace muy buen tiempo!",
+        "¡Qué buen día hace!",
+        "¡Qué día tan bonito hace!"
+      ],
+      "tr": [
+        "Hava ne güzel!",
+        "Ne güzel hava!",
+        "Hava çok güzel!",
+        "Ne kadar güzel bir hava!"
+      ]
+    }
+  },
+  {
+    "id": "weather.im-cold",
+    "topic": "nature",
+    "texts": {
+      "en": [
+        {
+          "text": "I'm cold."
+        }
+      ],
+      "de": [
+        {
+          "text": "Mir ist kalt."
+        }
+      ],
+      "es": [
+        {
+          "text": "Tengo frío."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Üşüyorum."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I feel cold.",
+        "I'm feeling cold."
+      ],
+      "de": [
+        "Ich friere.",
+        "Mir ist so kalt."
+      ],
+      "es": [
+        "Yo tengo frío.",
+        "Estoy pasando frío."
+      ],
+      "tr": [
+        "Ben üşüyorum.",
+        "Üşüdüm."
+      ]
+    }
+  },
+  {
+    "id": "weather.im-hot",
+    "topic": "nature",
+    "texts": {
+      "en": [
+        {
+          "text": "I'm too hot."
+        }
+      ],
+      "de": [
+        {
+          "text": "Mir ist zu heiß."
+        }
+      ],
+      "es": [
+        {
+          "text": "Tengo mucho calor."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Çok sıcakladım."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I feel hot.",
+        "I'm really hot.",
+        "I feel too hot.",
+        "I'm boiling."
+      ],
+      "de": [
+        "Mir ist heiß.",
+        "Mir ist sehr heiß.",
+        "Mir ist viel zu heiß.",
+        "Mir ist zu warm."
+      ],
+      "es": [
+        "Tengo calor.",
+        "Yo tengo calor.",
+        "Tengo demasiado calor.",
+        "Me muero de calor."
+      ],
+      "tr": [
+        "Sıcakladım.",
+        "Ben çok sıcakladım.",
+        "Çok sıcak bastı.",
+        "Sıcaktan bunaldım."
+      ]
+    }
+  },
+  {
+    "id": "nature.beautiful-view",
+    "topic": "nature",
+    "texts": {
+      "en": [
+        {
+          "text": "What a beautiful view!"
+        }
+      ],
+      "de": [
+        {
+          "text": "Was für eine schöne Aussicht!"
+        }
+      ],
+      "es": [
+        {
+          "text": "¡Qué vistas tan bonitas!"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Manzara ne kadar güzel!"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "What a lovely view!",
+        "The view is beautiful!",
+        "What a great view!",
+        "What a view!"
+      ],
+      "de": [
+        "Die Aussicht ist wunderschön!",
+        "Was für eine tolle Aussicht!",
+        "So eine schöne Aussicht!",
+        "Die Aussicht ist toll!"
+      ],
+      "es": [
+        "¡Qué bonitas vistas!",
+        "¡Qué vista tan bonita!",
+        "¡Las vistas son preciosas!",
+        "¡Qué vistas!",
+        "¡Qué hermosa vista!"
+      ],
+      "tr": [
+        "Manzara çok güzel!",
+        "Ne güzel manzara!",
+        "Manzara ne güzel!",
+        "Ne kadar güzel bir manzara!"
+      ]
+    }
+  }
+]

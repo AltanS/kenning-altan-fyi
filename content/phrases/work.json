@@ -1,0 +1,1829 @@
+[
+  {
+    "id": "phone.whos-calling",
+    "topic": "work",
+    "texts": {
+      "en": [
+        {
+          "text": "Who's calling, please?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Wer ist am Apparat, bitte?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿De parte de quién?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Kim arıyor acaba?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Who is calling, please?",
+        "Who's calling?",
+        "May I ask who's calling?",
+        "Can I ask who's calling?"
+      ],
+      "de": [
+        "Wer ist am Apparat?",
+        "Mit wem spreche ich, bitte?",
+        "Wer spricht da, bitte?",
+        "Wer ruft an, bitte?"
+      ],
+      "es": [
+        "¿De parte de quién, por favor?",
+        "¿Quién llama, por favor?",
+        "¿Quién llama?",
+        "¿Quién le llama?"
+      ],
+      "tr": [
+        "Kim arıyor?",
+        "Kim arıyordu acaba?",
+        "Arayan kim acaba?",
+        "Pardon, kim arıyor?"
+      ]
+    }
+  },
+  {
+    "id": "phone.call-you-back",
+    "topic": "work",
+    "texts": {
+      "en": [
+        {
+          "text": "I'll call you back."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich rufe dich zurück.",
+          "register": "informal"
+        },
+        {
+          "text": "Ich rufe Sie zurück.",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "Te devuelvo la llamada.",
+          "register": "informal"
+        },
+        {
+          "text": "Le devuelvo la llamada.",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Seni geri ararım.",
+          "register": "informal"
+        },
+        {
+          "text": "Sizi geri ararım.",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I'll ring you back.",
+        "I'll phone you back.",
+        "I will give you a call back.",
+        "Let me call you back."
+      ],
+      "de": [
+        "Ich ruf dich zurück.",
+        "Ich melde mich zurück.",
+        "Ich rufe zurück."
+      ],
+      "es": [
+        "Ahora te devuelvo la llamada.",
+        "Te devolveré la llamada.",
+        "Le devolveré la llamada."
+      ],
+      "tr": [
+        "Ben seni geri ararım.",
+        "Ben sizi geri ararım.",
+        "Seni geri arayacağım.",
+        "Sizi geri arayacağım.",
+        "Geri ararım."
+      ]
+    }
+  },
+  {
+    "id": "phone.call-you-later",
+    "topic": "work",
+    "texts": {
+      "en": [
+        {
+          "text": "I'll call you later."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich rufe dich später an.",
+          "register": "informal"
+        },
+        {
+          "text": "Ich rufe Sie später an.",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "Te llamo luego.",
+          "register": "informal"
+        },
+        {
+          "text": "Le llamo luego.",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Seni sonra ararım.",
+          "register": "informal"
+        },
+        {
+          "text": "Sizi sonra ararım.",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I'll ring you later.",
+        "I'll phone you later.",
+        "I'll give you a call later.",
+        "I'm going to call you later."
+      ],
+      "de": [
+        "Ich ruf dich später an.",
+        "Ich rufe später an.",
+        "Ich rufe dich nachher an.",
+        "Ich rufe Sie nachher an."
+      ],
+      "es": [
+        "Luego te llamo.",
+        "Te llamo más tarde.",
+        "Le llamo más tarde.",
+        "Luego le llamo.",
+        "Te llamaré más tarde.",
+        "La llamo luego."
+      ],
+      "tr": [
+        "Sonra ararım.",
+        "Seni daha sonra ararım.",
+        "Sizi daha sonra ararım.",
+        "Ben seni sonra ararım.",
+        "Seni sonra arayacağım."
+      ]
+    }
+  },
+  {
+    "id": "phone.can-you-call-later",
+    "topic": "work",
+    "texts": {
+      "en": [
+        {
+          "text": "Could you call back later, please?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Kannst du bitte später noch mal anrufen?",
+          "register": "informal"
+        },
+        {
+          "text": "Können Sie bitte später noch einmal anrufen?",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Puedes llamar más tarde, por favor?",
+          "register": "informal"
+        },
+        {
+          "text": "¿Puede llamar más tarde, por favor?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Daha sonra tekrar arar mısın, lütfen?",
+          "register": "informal"
+        },
+        {
+          "text": "Daha sonra tekrar arar mısınız, lütfen?",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Can you call back later?",
+        "Could you call again later, please?",
+        "Can you call me later?",
+        "Could you call me back later, please?",
+        "Please call back later."
+      ],
+      "de": [
+        "Können Sie später noch mal anrufen?",
+        "Kannst du später noch mal anrufen?",
+        "Rufen Sie bitte später noch einmal an.",
+        "Könnten Sie bitte später noch einmal anrufen?",
+        "Kannst du mich später noch mal anrufen?"
+      ],
+      "es": [
+        "¿Puedes llamarme más tarde?",
+        "¿Puede llamarme más tarde?",
+        "¿Me puedes llamar más tarde?",
+        "¿Me puede llamar más tarde?",
+        "¿Podría llamar más tarde?",
+        "Llame más tarde, por favor."
+      ],
+      "tr": [
+        "Sonra tekrar arar mısın?",
+        "Sonra tekrar arar mısınız?",
+        "Daha sonra arayabilir misiniz?",
+        "Daha sonra tekrar arayabilir misiniz?",
+        "Lütfen daha sonra tekrar arayın."
+      ]
+    }
+  },
+  {
+    "id": "phone.cant-hear-you",
+    "topic": "work",
+    "texts": {
+      "en": [
+        {
+          "text": "I can't hear you."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich kann dich nicht hören.",
+          "register": "informal"
+        },
+        {
+          "text": "Ich kann Sie nicht hören.",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "No te oigo.",
+          "register": "informal"
+        },
+        {
+          "text": "No le oigo.",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Seni duyamıyorum.",
+          "register": "informal"
+        },
+        {
+          "text": "Sizi duyamıyorum.",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Sorry, I can't hear you.",
+        "I'm sorry, I can't hear you."
+      ],
+      "de": [
+        "Ich höre dich nicht.",
+        "Ich höre Sie nicht."
+      ],
+      "es": [
+        "No te escucho.",
+        "Perdona, no te oigo.",
+        "Perdone, no le oigo.",
+        "No la oigo."
+      ],
+      "tr": [
+        "Sesini duyamıyorum.",
+        "Sesinizi duyamıyorum.",
+        "Sesin gelmiyor.",
+        "Sesiniz gelmiyor."
+      ]
+    }
+  },
+  {
+    "id": "phone.wrong-number",
+    "topic": "work",
+    "texts": {
+      "en": [
+        {
+          "text": "You've got the wrong number."
+        }
+      ],
+      "de": [
+        {
+          "text": "Du hast dich verwählt.",
+          "register": "informal"
+        },
+        {
+          "text": "Sie haben sich verwählt.",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "Te has equivocado de número.",
+          "register": "informal"
+        },
+        {
+          "text": "Se ha equivocado de número.",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Yanlış numarayı aradın.",
+          "register": "informal"
+        },
+        {
+          "text": "Yanlış numarayı aradınız.",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "You have the wrong number.",
+        "I think you've got the wrong number.",
+        "Sorry, you've got the wrong number.",
+        "You've dialled the wrong number.",
+        "You've dialed the wrong number."
+      ],
+      "de": [
+        "Sie haben die falsche Nummer.",
+        "Du hast die falsche Nummer.",
+        "Ich glaube, Sie haben sich verwählt.",
+        "Tut mir leid, Sie haben sich verwählt."
+      ],
+      "es": [
+        "Te equivocaste de número.",
+        "Se equivocó de número.",
+        "Creo que se ha equivocado de número.",
+        "Lo siento, se ha equivocado de número.",
+        "Tiene el número equivocado."
+      ],
+      "tr": [
+        "Yanlış aradınız.",
+        "Yanlış numara aradınız.",
+        "Sanırım yanlış numarayı aradınız.",
+        "Yanlış numara çevirdiniz.",
+        "Kusura bakmayın, yanlış numara."
+      ]
+    }
+  },
+  {
+    "id": "phone.battery-dead",
+    "topic": "work",
+    "texts": {
+      "en": [
+        {
+          "text": "My battery is dead."
+        }
+      ],
+      "de": [
+        {
+          "text": "Mein Akku ist leer."
+        }
+      ],
+      "es": [
+        {
+          "text": "Me he quedado sin batería."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Şarjım bitti."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "My battery's dead.",
+        "My phone battery is dead.",
+        "My phone is out of battery.",
+        "My battery has died.",
+        "My phone has died.",
+        "I'm out of battery."
+      ],
+      "de": [
+        "Der Akku ist leer.",
+        "Mein Handyakku ist leer.",
+        "Mein Handy ist leer.",
+        "Mein Akku ist alle."
+      ],
+      "es": [
+        "No tengo batería.",
+        "Se me ha acabado la batería.",
+        "Me quedé sin batería.",
+        "Estoy sin batería.",
+        "Se me acabó la batería."
+      ],
+      "tr": [
+        "Telefonumun şarjı bitti.",
+        "Şarjım kalmadı.",
+        "Telefonumun şarjı kalmadı.",
+        "Şarjım bitmiş.",
+        "Bataryam bitti."
+      ]
+    }
+  },
+  {
+    "id": "phone.charge-here",
+    "topic": "work",
+    "texts": {
+      "en": [
+        {
+          "text": "Can I charge my phone here?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Kann ich hier mein Handy aufladen?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Puedo cargar el móvil aquí?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Telefonumu burada şarj edebilir miyim?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Could I charge my phone here?",
+        "Can I charge my mobile here?",
+        "Is it okay if I charge my phone here?"
+      ],
+      "de": [
+        "Kann ich mein Handy hier aufladen?",
+        "Kann ich hier mein Handy laden?",
+        "Darf ich hier mein Handy aufladen?",
+        "Könnte ich hier mein Handy aufladen?"
+      ],
+      "es": [
+        "¿Puedo cargar aquí el móvil?",
+        "¿Puedo cargar mi móvil aquí?",
+        "¿Podría cargar el móvil aquí?",
+        "¿Puedo cargar el celular aquí?",
+        "¿Puedo cargar el teléfono aquí?"
+      ],
+      "tr": [
+        "Burada telefonumu şarj edebilir miyim?",
+        "Telefonumu şarj edebilir miyim?",
+        "Telefonumu burada şarja takabilir miyim?",
+        "Telefonumu şarja takabilir miyim?"
+      ]
+    }
+  },
+  {
+    "id": "phone.spell-that",
+    "topic": "work",
+    "texts": {
+      "en": [
+        {
+          "text": "Could you spell that, please?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Kannst du das bitte buchstabieren?",
+          "register": "informal"
+        },
+        {
+          "text": "Können Sie das bitte buchstabieren?",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Me lo puedes deletrear, por favor?",
+          "register": "informal"
+        },
+        {
+          "text": "¿Me lo puede deletrear, por favor?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Harf harf söyler misin, lütfen?",
+          "register": "informal"
+        },
+        {
+          "text": "Harf harf söyler misiniz, lütfen?",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Can you spell that?",
+        "Could you spell it, please?",
+        "Can you spell that, please?",
+        "Could you spell that for me, please?"
+      ],
+      "de": [
+        "Können Sie das buchstabieren?",
+        "Kannst du das buchstabieren?",
+        "Könnten Sie das bitte buchstabieren?",
+        "Können Sie mir das buchstabieren?",
+        "Buchstabieren Sie das bitte."
+      ],
+      "es": [
+        "¿Puedes deletrearlo?",
+        "¿Puede deletrearlo, por favor?",
+        "¿Me lo deletreas, por favor?",
+        "¿Me lo deletrea, por favor?",
+        "¿Podría deletrearlo, por favor?"
+      ],
+      "tr": [
+        "Harf harf söyler misiniz?",
+        "Harf harf söyler misin?",
+        "Harf harf söyleyebilir misiniz?",
+        "Heceler misiniz?",
+        "Heceleyebilir misiniz?",
+        "Heceler misin?"
+      ]
+    }
+  },
+  {
+    "id": "phone.send-me-an-email",
+    "topic": "work",
+    "texts": {
+      "en": [
+        {
+          "text": "Could you send me an email?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Kannst du mir eine E-Mail schicken?",
+          "register": "informal"
+        },
+        {
+          "text": "Können Sie mir eine E-Mail schicken?",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Me puedes mandar un correo?",
+          "register": "informal"
+        },
+        {
+          "text": "¿Me puede mandar un correo?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Bana e-posta gönderir misin?",
+          "register": "informal"
+        },
+        {
+          "text": "Bana e-posta gönderir misiniz?",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Can you send me an email?",
+        "Could you email me, please?",
+        "Can you send me an e-mail?",
+        "Could you send me an email, please?",
+        "Please send me an email."
+      ],
+      "de": [
+        "Können Sie mir bitte eine E-Mail schicken?",
+        "Kannst du mir eine Mail schicken?",
+        "Können Sie mir eine Mail schicken?",
+        "Schicken Sie mir bitte eine E-Mail.",
+        "Schick mir bitte eine E-Mail.",
+        "Könnten Sie mir eine E-Mail schicken?"
+      ],
+      "es": [
+        "¿Me mandas un correo?",
+        "¿Me manda un correo?",
+        "¿Me puedes enviar un correo?",
+        "¿Me puede enviar un correo electrónico?",
+        "¿Me envías un correo?",
+        "¿Me puede mandar un email?"
+      ],
+      "tr": [
+        "Bana mail atar mısın?",
+        "Bana mail atar mısınız?",
+        "Bana e-posta atar mısın?",
+        "Bana mail gönderir misiniz?",
+        "Bana e-posta gönderebilir misiniz?",
+        "Bana e-posta atar mısınız?"
+      ]
+    }
+  },
+  {
+    "id": "appointment.make",
+    "topic": "work",
+    "texts": {
+      "en": [
+        {
+          "text": "I'd like to make an appointment."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich möchte einen Termin vereinbaren."
+        }
+      ],
+      "es": [
+        {
+          "text": "Quisiera pedir cita."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Randevu almak istiyorum."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I would like to make an appointment.",
+        "I need an appointment.",
+        "I want to make an appointment.",
+        "Can I make an appointment?",
+        "Could I make an appointment, please?",
+        "I'd like an appointment, please."
+      ],
+      "de": [
+        "Ich hätte gern einen Termin.",
+        "Ich möchte einen Termin machen.",
+        "Ich brauche einen Termin.",
+        "Ich würde gern einen Termin vereinbaren.",
+        "Kann ich einen Termin vereinbaren?",
+        "Ich möchte gern einen Termin."
+      ],
+      "es": [
+        "Quería pedir cita.",
+        "Quiero pedir cita.",
+        "Quiero pedir una cita.",
+        "Necesito una cita.",
+        "¿Puedo pedir cita?",
+        "Me gustaría pedir cita.",
+        "Quisiera pedir una cita."
+      ],
+      "tr": [
+        "Bir randevu almak istiyorum.",
+        "Randevu alabilir miyim?",
+        "Bir randevu alabilir miyim?",
+        "Randevu almak istiyordum.",
+        "Randevuya ihtiyacım var."
+      ]
+    }
+  },
+  {
+    "id": "appointment.have",
+    "topic": "work",
+    "texts": {
+      "en": [
+        {
+          "text": "I have an appointment."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich habe einen Termin."
+        }
+      ],
+      "es": [
+        {
+          "text": "Tengo cita."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Randevum var."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I've got an appointment.",
+        "I have an appointment booked."
+      ],
+      "de": [
+        "Ich hab einen Termin.",
+        "Ich habe hier einen Termin."
+      ],
+      "es": [
+        "Yo tengo cita.",
+        "Tengo una cita concertada."
+      ],
+      "tr": [
+        "Benim randevum var.",
+        "Bir randevum var."
+      ]
+    }
+  },
+  {
+    "id": "appointment.cancel",
+    "topic": "work",
+    "texts": {
+      "en": [
+        {
+          "text": "I have to cancel my appointment."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich muss meinen Termin absagen."
+        }
+      ],
+      "es": [
+        {
+          "text": "Tengo que anular mi cita."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Randevumu iptal etmem gerekiyor."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I need to cancel my appointment.",
+        "I'd like to cancel my appointment.",
+        "I want to cancel my appointment.",
+        "I'm calling to cancel my appointment."
+      ],
+      "de": [
+        "Ich möchte meinen Termin absagen.",
+        "Leider muss ich meinen Termin absagen.",
+        "Ich muss leider meinen Termin absagen.",
+        "Ich will meinen Termin absagen."
+      ],
+      "es": [
+        "Tengo que cancelar mi cita.",
+        "Quiero cancelar mi cita.",
+        "Quisiera cancelar mi cita.",
+        "Quiero anular mi cita.",
+        "Tengo que cancelar la cita.",
+        "Llamo para cancelar mi cita."
+      ],
+      "tr": [
+        "Randevumu iptal etmek istiyorum.",
+        "Randevumu iptal etmem lazım.",
+        "Randevumu iptal etmek zorundayım.",
+        "Randevumu iptal ettirmek istiyorum."
+      ]
+    }
+  },
+  {
+    "id": "appointment.move",
+    "topic": "work",
+    "texts": {
+      "en": [
+        {
+          "text": "Can I move my appointment to another day?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Kann ich meinen Termin auf einen anderen Tag verschieben?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Puedo cambiar mi cita a otro día?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Randevumu başka bir güne alabilir miyim?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Could I move my appointment to another day?",
+        "Can I change my appointment to another day?",
+        "I'd like to move my appointment to another day.",
+        "Could I change my appointment to a different day?"
+      ],
+      "de": [
+        "Kann ich meinen Termin auf einen anderen Tag verlegen?",
+        "Könnte ich meinen Termin auf einen anderen Tag verschieben?",
+        "Ich möchte meinen Termin auf einen anderen Tag verschieben."
+      ],
+      "es": [
+        "¿Puedo cambiar mi cita para otro día?",
+        "¿Puedo cambiar la cita a otro día?",
+        "¿Podría cambiar mi cita a otro día?",
+        "Quisiera cambiar mi cita a otro día."
+      ],
+      "tr": [
+        "Randevumu başka güne alabilir miyim?",
+        "Randevumu başka bir güne aldırabilir miyim?",
+        "Randevumu başka bir güne almak istiyorum.",
+        "Randevumu başka bir güne erteleyebilir miyim?"
+      ]
+    }
+  },
+  {
+    "id": "work.how-can-i-help",
+    "topic": "work",
+    "texts": {
+      "en": [
+        {
+          "text": "How can I help you?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Wie kann ich dir helfen?",
+          "register": "informal"
+        },
+        {
+          "text": "Wie kann ich Ihnen helfen?",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿En qué te puedo ayudar?",
+          "register": "informal"
+        },
+        {
+          "text": "¿En qué le puedo ayudar?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Nasıl yardımcı olabilirim?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "How may I help you?",
+        "How can I help?",
+        "What can I do for you?",
+        "How can I be of help?"
+      ],
+      "de": [
+        "Was kann ich für Sie tun?",
+        "Was kann ich für dich tun?",
+        "Womit kann ich Ihnen helfen?",
+        "Womit kann ich dir helfen?",
+        "Wie kann ich Ihnen behilflich sein?"
+      ],
+      "es": [
+        "¿En qué puedo ayudarte?",
+        "¿En qué puedo ayudarle?",
+        "¿Cómo te puedo ayudar?",
+        "¿Cómo puedo ayudarle?",
+        "¿Qué puedo hacer por usted?",
+        "¿Qué puedo hacer por ti?"
+      ],
+      "tr": [
+        "Size nasıl yardımcı olabilirim?",
+        "Sana nasıl yardımcı olabilirim?",
+        "Size nasıl yardım edebilirim?",
+        "Sana nasıl yardım edebilirim?",
+        "Sizin için ne yapabilirim?"
+      ]
+    }
+  },
+  {
+    "id": "work.what-do-you-do",
+    "topic": "work",
+    "texts": {
+      "en": [
+        {
+          "text": "What do you do for a living?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Was machst du beruflich?",
+          "register": "informal"
+        },
+        {
+          "text": "Was machen Sie beruflich?",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿A qué te dedicas?",
+          "register": "informal"
+        },
+        {
+          "text": "¿A qué se dedica usted?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Ne iş yapıyorsun?",
+          "register": "informal"
+        },
+        {
+          "text": "Ne iş yapıyorsunuz?",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "What's your job?",
+        "What is your job?",
+        "What do you do for work?",
+        "What kind of work do you do?",
+        "What do you work as?"
+      ],
+      "de": [
+        "Was bist du von Beruf?",
+        "Was sind Sie von Beruf?",
+        "Als was arbeitest du?",
+        "Als was arbeiten Sie?",
+        "Was arbeitest du?",
+        "Was arbeiten Sie?"
+      ],
+      "es": [
+        "¿En qué trabajas?",
+        "¿En qué trabaja usted?",
+        "¿Cuál es tu trabajo?",
+        "¿A qué se dedica?",
+        "¿Qué trabajo tienes?",
+        "¿De qué trabajas?"
+      ],
+      "tr": [
+        "Mesleğin ne?",
+        "Mesleğiniz ne?",
+        "Mesleğin nedir?",
+        "Mesleğiniz nedir?",
+        "Sen ne iş yapıyorsun?",
+        "Ne işle meşgulsün?",
+        "Ne işle meşgulsünüz?"
+      ]
+    }
+  },
+  {
+    "id": "work.where-do-you-work",
+    "topic": "work",
+    "texts": {
+      "en": [
+        {
+          "text": "Where do you work?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Wo arbeitest du?",
+          "register": "informal"
+        },
+        {
+          "text": "Wo arbeiten Sie?",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Dónde trabajas?",
+          "register": "informal"
+        },
+        {
+          "text": "¿Dónde trabaja usted?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Nerede çalışıyorsun?",
+          "register": "informal"
+        },
+        {
+          "text": "Nerede çalışıyorsunuz?",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Where are you working?",
+        "Where do you work now?",
+        "Where are you working now?"
+      ],
+      "de": [
+        "Wo arbeitest du denn?",
+        "Wo arbeiten Sie denn?",
+        "Wo arbeitest du zurzeit?"
+      ],
+      "es": [
+        "¿En dónde trabajas?",
+        "¿Tú dónde trabajas?",
+        "¿Usted dónde trabaja?",
+        "¿Dónde estás trabajando?"
+      ],
+      "tr": [
+        "Sen nerede çalışıyorsun?",
+        "Siz nerede çalışıyorsunuz?",
+        "Şu an nerede çalışıyorsun?"
+      ]
+    }
+  },
+  {
+    "id": "work.looking-for-a-job",
+    "topic": "work",
+    "texts": {
+      "en": [
+        {
+          "text": "I'm looking for a job."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich suche Arbeit."
+        }
+      ],
+      "es": [
+        {
+          "text": "Estoy buscando trabajo."
+        }
+      ],
+      "tr": [
+        {
+          "text": "İş arıyorum."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I'm looking for work.",
+        "I am job hunting.",
+        "I'm searching for a job.",
+        "I'm trying to find a job."
+      ],
+      "de": [
+        "Ich suche einen Job.",
+        "Ich suche eine Arbeit.",
+        "Ich bin auf Arbeitssuche.",
+        "Ich bin auf Jobsuche.",
+        "Ich suche eine Stelle."
+      ],
+      "es": [
+        "Busco trabajo.",
+        "Estoy buscando un trabajo.",
+        "Busco empleo.",
+        "Estoy buscando empleo.",
+        "Busco un trabajo."
+      ],
+      "tr": [
+        "Ben iş arıyorum.",
+        "Bir iş arıyorum.",
+        "Kendime iş arıyorum."
+      ]
+    }
+  },
+  {
+    "id": "work.at-work",
+    "topic": "work",
+    "texts": {
+      "en": [
+        {
+          "text": "I'm at work."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich bin auf der Arbeit."
+        }
+      ],
+      "es": [
+        {
+          "text": "Estoy en el trabajo."
+        }
+      ],
+      "tr": [
+        {
+          "text": "İşteyim."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I'm at work right now.",
+        "I'm at work at the moment."
+      ],
+      "de": [
+        "Ich bin bei der Arbeit.",
+        "Bin auf der Arbeit.",
+        "Ich bin gerade auf der Arbeit.",
+        "Ich bin auf Arbeit."
+      ],
+      "es": [
+        "Ahora estoy en el trabajo.",
+        "Estoy en el curro."
+      ],
+      "tr": [
+        "Ben işteyim.",
+        "Şu an işteyim.",
+        "Şimdi işteyim."
+      ]
+    }
+  },
+  {
+    "id": "work.in-a-meeting",
+    "topic": "work",
+    "texts": {
+      "en": [
+        {
+          "text": "I'm in a meeting."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich bin in einer Besprechung."
+        }
+      ],
+      "es": [
+        {
+          "text": "Estoy en una reunión."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Toplantıdayım."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I am in a meeting right now.",
+        "I'm in a meeting at the moment.",
+        "I'm currently in a meeting."
+      ],
+      "de": [
+        "Ich bin in einem Meeting.",
+        "Ich bin gerade in einer Besprechung.",
+        "Ich bin gerade in einem Meeting.",
+        "Bin in einem Meeting.",
+        "Bin in einer Besprechung."
+      ],
+      "es": [
+        "Estoy reunido.",
+        "Estoy reunida.",
+        "Ahora estoy en una reunión.",
+        "Estoy en una reunión en este momento."
+      ],
+      "tr": [
+        "Şu an toplantıdayım.",
+        "Ben toplantıdayım.",
+        "Şimdi toplantıdayım.",
+        "Bir toplantıdayım."
+      ]
+    }
+  },
+  {
+    "id": "work.working-from-home",
+    "topic": "work",
+    "texts": {
+      "en": [
+        {
+          "text": "I'm working from home today."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich arbeite heute von zu Hause."
+        }
+      ],
+      "es": [
+        {
+          "text": "Hoy trabajo desde casa."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Bugün evden çalışıyorum."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I am working at home today.",
+        "Today I'm working from home.",
+        "I work from home today."
+      ],
+      "de": [
+        "Ich arbeite heute von zu Hause aus.",
+        "Ich bin heute im Homeoffice.",
+        "Heute arbeite ich von zu Hause.",
+        "Ich mache heute Homeoffice.",
+        "Heute bin ich im Homeoffice."
+      ],
+      "es": [
+        "Hoy teletrabajo.",
+        "Hoy estoy trabajando desde casa.",
+        "Trabajo desde casa hoy.",
+        "Hoy trabajo en casa."
+      ],
+      "tr": [
+        "Ben bugün evden çalışıyorum.",
+        "Bugün evde çalışıyorum.",
+        "Evden çalışıyorum bugün."
+      ]
+    }
+  },
+  {
+    "id": "work.sign-here",
+    "topic": "work",
+    "texts": {
+      "en": [
+        {
+          "text": "Please sign here."
+        }
+      ],
+      "de": [
+        {
+          "text": "Unterschreib bitte hier.",
+          "register": "informal"
+        },
+        {
+          "text": "Unterschreiben Sie bitte hier.",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "Firma aquí, por favor.",
+          "register": "informal"
+        },
+        {
+          "text": "Firme aquí, por favor.",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Burayı imzala, lütfen.",
+          "register": "informal"
+        },
+        {
+          "text": "Burayı imzalayın, lütfen.",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Sign here, please.",
+        "Could you sign here, please?",
+        "Can you sign here, please?"
+      ],
+      "de": [
+        "Bitte hier unterschreiben.",
+        "Bitte unterschreiben Sie hier.",
+        "Können Sie bitte hier unterschreiben?",
+        "Hier bitte unterschreiben.",
+        "Kannst du bitte hier unterschreiben?"
+      ],
+      "es": [
+        "¿Puede firmar aquí, por favor?",
+        "¿Puedes firmar aquí, por favor?",
+        "¿Me firma aquí, por favor?",
+        "¿Me firmas aquí, por favor?"
+      ],
+      "tr": [
+        "Lütfen burayı imzalayın.",
+        "Burayı imzalar mısınız?",
+        "Burayı imzalar mısın?",
+        "Lütfen burayı imzala."
+      ]
+    }
+  },
+  {
+    "id": "work.internet-down",
+    "topic": "work",
+    "texts": {
+      "en": [
+        {
+          "text": "The internet isn't working."
+        }
+      ],
+      "de": [
+        {
+          "text": "Das Internet funktioniert nicht."
+        }
+      ],
+      "es": [
+        {
+          "text": "No funciona internet."
+        }
+      ],
+      "tr": [
+        {
+          "text": "İnternet çalışmıyor."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "The internet doesn't work.",
+        "The internet is down.",
+        "The internet's down.",
+        "The Internet has stopped working."
+      ],
+      "de": [
+        "Das Internet geht nicht.",
+        "Das Internet ist ausgefallen."
+      ],
+      "es": [
+        "Internet no funciona.",
+        "No va internet.",
+        "El internet no funciona.",
+        "No hay internet."
+      ],
+      "tr": [
+        "İnternet yok.",
+        "İnternet gitti.",
+        "İnternet gelmiyor.",
+        "İnternetim çalışmıyor."
+      ]
+    }
+  },
+  {
+    "id": "work.i-have-a-question",
+    "topic": "work",
+    "texts": {
+      "en": [
+        {
+          "text": "I have a question."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich habe eine Frage."
+        }
+      ],
+      "es": [
+        {
+          "text": "Tengo una pregunta."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Bir sorum var."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I've got a question.",
+        "I'd like to ask a question."
+      ],
+      "de": [
+        "Ich hab eine Frage.",
+        "Ich hätte eine Frage.",
+        "Ich hätte da eine Frage.",
+        "Ich habe mal eine Frage.",
+        "Ich habe da eine Frage."
+      ],
+      "es": [
+        "Tengo una duda.",
+        "Yo tengo una pregunta.",
+        "Tenía una pregunta.",
+        "Quería hacer una pregunta."
+      ],
+      "tr": [
+        "Benim bir sorum var.",
+        "Sorum var.",
+        "Bir sorum olacak.",
+        "Bir soru sormak istiyorum."
+      ]
+    }
+  },
+  {
+    "id": "school.studying-at-university",
+    "topic": "work",
+    "texts": {
+      "en": [
+        {
+          "text": "I'm studying at university."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich studiere."
+        }
+      ],
+      "es": [
+        {
+          "text": "Estudio en la universidad."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Üniversitede okuyorum."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I'm a university student.",
+        "I go to university.",
+        "I'm studying at uni.",
+        "I'm a student at university.",
+        "I'm in college."
+      ],
+      "de": [
+        "Ich studiere an der Uni.",
+        "Ich studiere an der Universität.",
+        "Ich bin Student.",
+        "Ich bin Studentin."
+      ],
+      "es": [
+        "Voy a la universidad.",
+        "Estoy estudiando en la universidad.",
+        "Soy estudiante universitario.",
+        "Soy estudiante universitaria."
+      ],
+      "tr": [
+        "Üniversite okuyorum.",
+        "Ben üniversitede okuyorum.",
+        "Üniversite öğrencisiyim.",
+        "Ben üniversite öğrencisiyim."
+      ]
+    }
+  },
+  {
+    "id": "school.learning-english",
+    "topic": "work",
+    "texts": {
+      "en": [
+        {
+          "text": "I'm learning English."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich lerne Englisch."
+        }
+      ],
+      "es": [
+        {
+          "text": "Estoy aprendiendo inglés."
+        }
+      ],
+      "tr": [
+        {
+          "text": "İngilizce öğreniyorum."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I am learning English at the moment.",
+        "I'm studying English."
+      ],
+      "de": [
+        "Ich lerne gerade Englisch.",
+        "Ich bin dabei, Englisch zu lernen."
+      ],
+      "es": [
+        "Aprendo inglés.",
+        "Estoy estudiando inglés.",
+        "Estudio inglés."
+      ],
+      "tr": [
+        "Ben İngilizce öğreniyorum.",
+        "Şu an İngilizce öğreniyorum."
+      ]
+    }
+  },
+  {
+    "id": "school.learning-german",
+    "topic": "work",
+    "texts": {
+      "en": [
+        {
+          "text": "I'm learning German."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich lerne Deutsch."
+        }
+      ],
+      "es": [
+        {
+          "text": "Estoy aprendiendo alemán."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Almanca öğreniyorum."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I am learning German at the moment.",
+        "I'm studying German."
+      ],
+      "de": [
+        "Ich lerne gerade Deutsch.",
+        "Ich bin dabei, Deutsch zu lernen."
+      ],
+      "es": [
+        "Aprendo alemán.",
+        "Estoy estudiando alemán.",
+        "Estudio alemán."
+      ],
+      "tr": [
+        "Ben Almanca öğreniyorum.",
+        "Şu an Almanca öğreniyorum."
+      ]
+    }
+  },
+  {
+    "id": "school.learning-spanish",
+    "topic": "work",
+    "texts": {
+      "en": [
+        {
+          "text": "I'm learning Spanish."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich lerne Spanisch."
+        }
+      ],
+      "es": [
+        {
+          "text": "Estoy aprendiendo español."
+        }
+      ],
+      "tr": [
+        {
+          "text": "İspanyolca öğreniyorum."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I am learning Spanish at the moment.",
+        "I'm studying Spanish."
+      ],
+      "de": [
+        "Ich lerne gerade Spanisch.",
+        "Ich bin dabei, Spanisch zu lernen."
+      ],
+      "es": [
+        "Aprendo español.",
+        "Estoy estudiando español.",
+        "Estudio español.",
+        "Estoy aprendiendo castellano."
+      ],
+      "tr": [
+        "Ben İspanyolca öğreniyorum.",
+        "Şu an İspanyolca öğreniyorum."
+      ]
+    }
+  },
+  {
+    "id": "school.learning-turkish",
+    "topic": "work",
+    "texts": {
+      "en": [
+        {
+          "text": "I'm learning Turkish."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich lerne Türkisch."
+        }
+      ],
+      "es": [
+        {
+          "text": "Estoy aprendiendo turco."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Türkçe öğreniyorum."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I am learning Turkish at the moment.",
+        "I'm studying Turkish."
+      ],
+      "de": [
+        "Ich lerne gerade Türkisch.",
+        "Ich bin dabei, Türkisch zu lernen."
+      ],
+      "es": [
+        "Aprendo turco.",
+        "Estoy estudiando turco.",
+        "Estudio turco."
+      ],
+      "tr": [
+        "Ben Türkçe öğreniyorum.",
+        "Şu an Türkçe öğreniyorum."
+      ]
+    }
+  },
+  {
+    "id": "school.exam-tomorrow",
+    "topic": "work",
+    "texts": {
+      "en": [
+        {
+          "text": "I have an exam tomorrow."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich habe morgen eine Prüfung."
+        }
+      ],
+      "es": [
+        {
+          "text": "Mañana tengo un examen."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Yarın sınavım var."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I've got an exam tomorrow.",
+        "I have a test tomorrow.",
+        "I've got a test tomorrow.",
+        "Tomorrow I have an exam."
+      ],
+      "de": [
+        "Morgen habe ich eine Prüfung.",
+        "Ich hab morgen eine Prüfung.",
+        "Ich schreibe morgen eine Prüfung.",
+        "Ich habe morgen einen Test."
+      ],
+      "es": [
+        "Tengo un examen mañana.",
+        "Mañana tengo examen.",
+        "Tengo examen mañana.",
+        "Yo mañana tengo un examen."
+      ],
+      "tr": [
+        "Benim yarın sınavım var.",
+        "Yarın bir sınavım var.",
+        "Yarın bir sınava gireceğim.",
+        "Yarın sınava gireceğim."
+      ]
+    }
+  },
+  {
+    "id": "school.good-luck-exam",
+    "topic": "work",
+    "texts": {
+      "en": [
+        {
+          "text": "Good luck in your exam!"
+        }
+      ],
+      "de": [
+        {
+          "text": "Viel Glück bei der Prüfung!"
+        }
+      ],
+      "es": [
+        {
+          "text": "¡Mucha suerte en el examen!"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Sınavda başarılar!"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Good luck with your exam!",
+        "Good luck on your exam!",
+        "Good luck in the exam!",
+        "Good luck with the exam!",
+        "Good luck on your test!"
+      ],
+      "de": [
+        "Viel Erfolg bei der Prüfung!",
+        "Viel Glück bei deiner Prüfung!",
+        "Viel Erfolg bei deiner Prüfung!",
+        "Viel Glück für die Prüfung!",
+        "Viel Erfolg bei Ihrer Prüfung!"
+      ],
+      "es": [
+        "¡Suerte en el examen!",
+        "¡Buena suerte en el examen!",
+        "¡Suerte con el examen!",
+        "¡Mucha suerte con el examen!",
+        "¡Que te vaya bien el examen!"
+      ],
+      "tr": [
+        "Sınavında başarılar!",
+        "Sınavınızda başarılar!",
+        "Sınavda bol şans!",
+        "Sınavın için bol şans!",
+        "Sınavda başarılar dilerim!"
+      ]
+    }
+  },
+  {
+    "id": "school.homework",
+    "topic": "work",
+    "texts": {
+      "en": [
+        {
+          "text": "Have you done your homework?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Hast du deine Hausaufgaben gemacht?",
+          "register": "informal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Has hecho los deberes?",
+          "register": "informal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Ödevini yaptın mı?",
+          "register": "informal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Did you do your homework?",
+        "Have you finished your homework?",
+        "Is your homework done?"
+      ],
+      "de": [
+        "Hast du die Hausaufgaben gemacht?",
+        "Hast du deine Hausaufgaben schon gemacht?",
+        "Hast du schon Hausaufgaben gemacht?",
+        "Sind deine Hausaufgaben fertig?"
+      ],
+      "es": [
+        "¿Ya has hecho los deberes?",
+        "¿Hiciste los deberes?",
+        "¿Hiciste la tarea?",
+        "¿Has terminado los deberes?",
+        "¿Has hecho la tarea?"
+      ],
+      "tr": [
+        "Ödevlerini yaptın mı?",
+        "Ödevini bitirdin mi?",
+        "Ödevlerini bitirdin mi?"
+      ]
+    }
+  }
+]

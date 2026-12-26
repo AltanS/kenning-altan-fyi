@@ -1,0 +1,1761 @@
+[
+  {
+    "id": "people.whats-your-name",
+    "topic": "people",
+    "texts": {
+      "en": [
+        {
+          "text": "What's your name?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Wie heißt du?",
+          "register": "informal"
+        },
+        {
+          "text": "Wie heißen Sie?",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Cómo te llamas?",
+          "register": "informal"
+        },
+        {
+          "text": "¿Cómo se llama usted?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Adın ne?",
+          "register": "informal"
+        },
+        {
+          "text": "Adınız ne?",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "What is your name?",
+        "Can I ask your name?",
+        "May I ask your name?",
+        "What are you called?"
+      ],
+      "de": [
+        "Wie ist dein Name?",
+        "Wie ist Ihr Name?",
+        "Was ist dein Name?",
+        "Was ist Ihr Name?",
+        "Wie heißt du denn?",
+        "Wie heißen Sie denn?"
+      ],
+      "es": [
+        "¿Cuál es tu nombre?",
+        "¿Cuál es su nombre?",
+        "¿Tú cómo te llamas?",
+        "¿Usted cómo se llama?",
+        "¿Me dices tu nombre?",
+        "¿Me dice su nombre?"
+      ],
+      "tr": [
+        "İsmin ne?",
+        "İsminiz ne?",
+        "Adın nedir?",
+        "Adınız nedir?",
+        "İsminiz nedir?",
+        "Senin adın ne?",
+        "Sizin adınız ne?"
+      ]
+    }
+  },
+  {
+    "id": "people.where-from",
+    "topic": "people",
+    "texts": {
+      "en": [
+        {
+          "text": "Where are you from?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Woher kommst du?",
+          "register": "informal"
+        },
+        {
+          "text": "Woher kommen Sie?",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿De dónde eres?",
+          "register": "informal"
+        },
+        {
+          "text": "¿De dónde es usted?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Nerelisin?",
+          "register": "informal"
+        },
+        {
+          "text": "Nerelisiniz?",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Where do you come from?",
+        "What country are you from?",
+        "Which country are you from?",
+        "What country do you come from?"
+      ],
+      "de": [
+        "Wo kommst du her?",
+        "Wo kommen Sie her?",
+        "Woher bist du?",
+        "Aus welchem Land kommst du?",
+        "Aus welchem Land kommen Sie?",
+        "Woher kommst du denn?"
+      ],
+      "es": [
+        "¿Tú de dónde eres?",
+        "¿Usted de dónde es?",
+        "¿De dónde sois?",
+        "¿De qué país eres?",
+        "¿De qué país es usted?"
+      ],
+      "tr": [
+        "Sen nerelisin?",
+        "Siz nerelisiniz?",
+        "Nerelisin sen?",
+        "Hangi ülkedensin?",
+        "Hangi ülkedensiniz?"
+      ]
+    }
+  },
+  {
+    "id": "people.from-england",
+    "topic": "people",
+    "texts": {
+      "en": [
+        {
+          "text": "I'm from England."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich komme aus England."
+        }
+      ],
+      "es": [
+        {
+          "text": "Soy de Inglaterra."
+        }
+      ],
+      "tr": [
+        {
+          "text": "İngiltere'denim."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I come from England.",
+        "From England."
+      ],
+      "de": [
+        "Ich bin aus England.",
+        "Ich stamme aus England."
+      ],
+      "es": [
+        "Yo soy de Inglaterra.",
+        "De Inglaterra."
+      ],
+      "tr": [
+        "Ben İngiltere'denim.",
+        "İngiltere'den geliyorum."
+      ]
+    }
+  },
+  {
+    "id": "people.from-germany",
+    "topic": "people",
+    "texts": {
+      "en": [
+        {
+          "text": "I'm from Germany."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich komme aus Deutschland."
+        }
+      ],
+      "es": [
+        {
+          "text": "Soy de Alemania."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Almanya'danım."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I come from Germany.",
+        "From Germany."
+      ],
+      "de": [
+        "Ich bin aus Deutschland.",
+        "Ich stamme aus Deutschland."
+      ],
+      "es": [
+        "Yo soy de Alemania.",
+        "De Alemania."
+      ],
+      "tr": [
+        "Ben Almanya'danım.",
+        "Almanyalıyım.",
+        "Ben Almanyalıyım.",
+        "Almanya'dan geliyorum."
+      ]
+    }
+  },
+  {
+    "id": "people.from-spain",
+    "topic": "people",
+    "texts": {
+      "en": [
+        {
+          "text": "I'm from Spain."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich komme aus Spanien."
+        }
+      ],
+      "es": [
+        {
+          "text": "Soy de España."
+        }
+      ],
+      "tr": [
+        {
+          "text": "İspanya'danım."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I come from Spain.",
+        "From Spain."
+      ],
+      "de": [
+        "Ich bin aus Spanien.",
+        "Ich stamme aus Spanien."
+      ],
+      "es": [
+        "Yo soy de España.",
+        "De España."
+      ],
+      "tr": [
+        "Ben İspanya'danım.",
+        "İspanyalıyım.",
+        "Ben İspanyalıyım.",
+        "İspanya'dan geliyorum."
+      ]
+    }
+  },
+  {
+    "id": "people.from-turkey",
+    "topic": "people",
+    "texts": {
+      "en": [
+        {
+          "text": "I'm from Turkey."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich komme aus der Türkei."
+        }
+      ],
+      "es": [
+        {
+          "text": "Soy de Turquía."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Türkiye'denim."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I come from Turkey.",
+        "From Turkey.",
+        "I'm from Türkiye.",
+        "I come from Türkiye."
+      ],
+      "de": [
+        "Ich bin aus der Türkei.",
+        "Ich stamme aus der Türkei."
+      ],
+      "es": [
+        "Yo soy de Turquía.",
+        "De Turquía."
+      ],
+      "tr": [
+        "Ben Türkiye'denim.",
+        "Türkiyeliyim.",
+        "Ben Türkiyeliyim.",
+        "Türkiye'den geliyorum."
+      ]
+    }
+  },
+  {
+    "id": "people.where-do-you-live",
+    "topic": "people",
+    "texts": {
+      "en": [
+        {
+          "text": "Where do you live?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Wo wohnst du?",
+          "register": "informal"
+        },
+        {
+          "text": "Wo wohnen Sie?",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Dónde vives?",
+          "register": "informal"
+        },
+        {
+          "text": "¿Dónde vive usted?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Nerede yaşıyorsun?",
+          "register": "informal"
+        },
+        {
+          "text": "Nerede yaşıyorsunuz?",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Where are you living?",
+        "Where do you live now?",
+        "Where are you living now?"
+      ],
+      "de": [
+        "Wo lebst du?",
+        "Wo leben Sie?",
+        "Wo wohnst du denn?",
+        "Wo wohnen Sie denn?",
+        "Wo wohnt ihr?"
+      ],
+      "es": [
+        "¿Tú dónde vives?",
+        "¿Usted dónde vive?",
+        "¿En dónde vives?",
+        "¿Dónde vivís?"
+      ],
+      "tr": [
+        "Sen nerede yaşıyorsun?",
+        "Siz nerede yaşıyorsunuz?",
+        "Nerede yaşıyorsun sen?"
+      ]
+    }
+  },
+  {
+    "id": "people.how-old-are-you",
+    "topic": "people",
+    "texts": {
+      "en": [
+        {
+          "text": "How old are you?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Wie alt bist du?",
+          "register": "informal"
+        },
+        {
+          "text": "Wie alt sind Sie?",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Cuántos años tienes?",
+          "register": "informal"
+        },
+        {
+          "text": "¿Cuántos años tiene usted?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Kaç yaşındasın?",
+          "register": "informal"
+        },
+        {
+          "text": "Kaç yaşındasınız?",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "What age are you?",
+        "What's your age?",
+        "What is your age?"
+      ],
+      "de": [
+        "Wie alt bist du denn?",
+        "Wie alt sind Sie denn?",
+        "Wie alt bist du eigentlich?"
+      ],
+      "es": [
+        "¿Qué edad tienes?",
+        "¿Qué edad tiene usted?",
+        "¿Cuál es tu edad?",
+        "¿Tú cuántos años tienes?"
+      ],
+      "tr": [
+        "Yaşın kaç?",
+        "Yaşınız kaç?",
+        "Sen kaç yaşındasın?",
+        "Siz kaç yaşındasınız?"
+      ]
+    }
+  },
+  {
+    "id": "people.do-you-have-children",
+    "topic": "people",
+    "texts": {
+      "en": [
+        {
+          "text": "Do you have any children?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Hast du Kinder?",
+          "register": "informal"
+        },
+        {
+          "text": "Haben Sie Kinder?",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Tienes hijos?",
+          "register": "informal"
+        },
+        {
+          "text": "¿Tiene usted hijos?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Çocuğun var mı?",
+          "register": "informal"
+        },
+        {
+          "text": "Çocuğunuz var mı?",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Do you have children?",
+        "Do you have kids?",
+        "Do you have any kids?",
+        "Have you got any children?",
+        "Have you got children?",
+        "Have you got any kids?",
+        "Have you got kids?"
+      ],
+      "de": [
+        "Habt ihr Kinder?",
+        "Hast du eigentlich Kinder?",
+        "Haben Sie eigentlich Kinder?"
+      ],
+      "es": [
+        "¿Tiene hijos?",
+        "¿Tenéis hijos?",
+        "¿Tienes niños?",
+        "¿Tienes algún hijo?",
+        "¿Tú tienes hijos?"
+      ],
+      "tr": [
+        "Çocukların var mı?",
+        "Çocuklarınız var mı?",
+        "Senin çocuğun var mı?",
+        "Sizin çocuğunuz var mı?",
+        "Hiç çocuğun var mı?"
+      ]
+    }
+  },
+  {
+    "id": "people.i-have-two-children",
+    "topic": "people",
+    "texts": {
+      "en": [
+        {
+          "text": "I have two children."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich habe zwei Kinder."
+        }
+      ],
+      "es": [
+        {
+          "text": "Tengo dos hijos."
+        }
+      ],
+      "tr": [
+        {
+          "text": "İki çocuğum var."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I have two kids.",
+        "I've got two children.",
+        "I've got two kids.",
+        "I have 2 children.",
+        "I have 2 kids."
+      ],
+      "de": [
+        "Ich habe 2 Kinder.",
+        "Ich hab zwei Kinder."
+      ],
+      "es": [
+        "Tengo 2 hijos.",
+        "Yo tengo dos hijos."
+      ],
+      "tr": [
+        "2 çocuğum var.",
+        "Benim iki çocuğum var.",
+        "İki tane çocuğum var."
+      ]
+    }
+  },
+  {
+    "id": "people.brothers-or-sisters",
+    "topic": "people",
+    "texts": {
+      "en": [
+        {
+          "text": "Do you have any brothers or sisters?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Hast du Geschwister?",
+          "register": "informal"
+        },
+        {
+          "text": "Haben Sie Geschwister?",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Tienes hermanos?",
+          "register": "informal"
+        },
+        {
+          "text": "¿Tiene usted hermanos?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Kardeşin var mı?",
+          "register": "informal"
+        },
+        {
+          "text": "Kardeşiniz var mı?",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Do you have any siblings?",
+        "Do you have brothers or sisters?",
+        "Do you have siblings?",
+        "Have you got any brothers or sisters?",
+        "Have you got any siblings?",
+        "Do you have any brothers and sisters?",
+        "Do you have brothers and sisters?"
+      ],
+      "de": [
+        "Hast du noch Geschwister?",
+        "Haben Sie noch Geschwister?",
+        "Hast du Brüder oder Schwestern?",
+        "Haben Sie Brüder oder Schwestern?"
+      ],
+      "es": [
+        "¿Tiene hermanos?",
+        "¿Tienes hermanos o hermanas?",
+        "¿Tienes algún hermano?",
+        "¿Tú tienes hermanos?",
+        "¿Tenéis hermanos?"
+      ],
+      "tr": [
+        "Kardeşlerin var mı?",
+        "Kardeşleriniz var mı?",
+        "Senin kardeşin var mı?",
+        "Sizin kardeşiniz var mı?",
+        "Hiç kardeşin var mı?"
+      ]
+    }
+  },
+  {
+    "id": "people.my-husband",
+    "topic": "people",
+    "texts": {
+      "en": [
+        {
+          "text": "This is my husband."
+        }
+      ],
+      "de": [
+        {
+          "text": "Das ist mein Mann."
+        }
+      ],
+      "es": [
+        {
+          "text": "Este es mi marido."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Bu benim kocam."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Meet my husband.",
+        "And this is my husband."
+      ],
+      "de": [
+        "Das hier ist mein Mann.",
+        "Das ist mein Ehemann.",
+        "Dies ist mein Mann."
+      ],
+      "es": [
+        "Este es mi esposo.",
+        "Él es mi marido.",
+        "Él es mi esposo.",
+        "Te presento a mi marido.",
+        "Le presento a mi marido."
+      ],
+      "tr": [
+        "Bu kocam.",
+        "Sizi kocamla tanıştırayım."
+      ]
+    }
+  },
+  {
+    "id": "people.my-wife",
+    "topic": "people",
+    "texts": {
+      "en": [
+        {
+          "text": "This is my wife."
+        }
+      ],
+      "de": [
+        {
+          "text": "Das ist meine Frau."
+        }
+      ],
+      "es": [
+        {
+          "text": "Esta es mi mujer."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Bu benim karım."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Meet my wife.",
+        "And this is my wife."
+      ],
+      "de": [
+        "Das hier ist meine Frau.",
+        "Das ist meine Ehefrau.",
+        "Dies ist meine Frau."
+      ],
+      "es": [
+        "Esta es mi esposa.",
+        "Ella es mi mujer.",
+        "Ella es mi esposa.",
+        "Te presento a mi mujer.",
+        "Le presento a mi mujer."
+      ],
+      "tr": [
+        "Bu karım.",
+        "Sizi karımla tanıştırayım."
+      ]
+    }
+  },
+  {
+    "id": "people.my-son",
+    "topic": "people",
+    "texts": {
+      "en": [
+        {
+          "text": "This is my son."
+        }
+      ],
+      "de": [
+        {
+          "text": "Das ist mein Sohn."
+        }
+      ],
+      "es": [
+        {
+          "text": "Este es mi hijo."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Bu benim oğlum."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Meet my son.",
+        "And this is my son."
+      ],
+      "de": [
+        "Das hier ist mein Sohn.",
+        "Dies ist mein Sohn."
+      ],
+      "es": [
+        "Él es mi hijo.",
+        "Te presento a mi hijo.",
+        "Le presento a mi hijo."
+      ],
+      "tr": [
+        "Bu oğlum.",
+        "Sizi oğlumla tanıştırayım."
+      ]
+    }
+  },
+  {
+    "id": "people.my-daughter",
+    "topic": "people",
+    "texts": {
+      "en": [
+        {
+          "text": "This is my daughter."
+        }
+      ],
+      "de": [
+        {
+          "text": "Das ist meine Tochter."
+        }
+      ],
+      "es": [
+        {
+          "text": "Esta es mi hija."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Bu benim kızım."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Meet my daughter.",
+        "And this is my daughter."
+      ],
+      "de": [
+        "Das hier ist meine Tochter.",
+        "Dies ist meine Tochter."
+      ],
+      "es": [
+        "Ella es mi hija.",
+        "Te presento a mi hija.",
+        "Le presento a mi hija."
+      ],
+      "tr": [
+        "Bu kızım.",
+        "Sizi kızımla tanıştırayım."
+      ]
+    }
+  },
+  {
+    "id": "people.how-is-your-family",
+    "topic": "people",
+    "texts": {
+      "en": [
+        {
+          "text": "How's your family?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Wie geht es deiner Familie?",
+          "register": "informal"
+        },
+        {
+          "text": "Wie geht es Ihrer Familie?",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Qué tal tu familia?",
+          "register": "informal"
+        },
+        {
+          "text": "¿Qué tal su familia?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Ailen nasıl?",
+          "register": "informal"
+        },
+        {
+          "text": "Aileniz nasıl?",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "How is your family?",
+        "How is your family doing?",
+        "How's the family?",
+        "How is the family?",
+        "How's your family doing?"
+      ],
+      "de": [
+        "Wie geht's deiner Familie?",
+        "Wie geht's Ihrer Familie?",
+        "Wie geht's der Familie?",
+        "Wie geht es der Familie?",
+        "Und wie geht es Ihrer Familie?"
+      ],
+      "es": [
+        "¿Cómo está tu familia?",
+        "¿Cómo está su familia?",
+        "¿Qué tal la familia?",
+        "¿Cómo está la familia?",
+        "¿Y tu familia, qué tal?"
+      ],
+      "tr": [
+        "Aile nasıl?",
+        "Ailen iyi mi?",
+        "Aileniz iyi mi?"
+      ]
+    }
+  },
+  {
+    "id": "people.say-hello-to-family",
+    "topic": "people",
+    "texts": {
+      "en": [
+        {
+          "text": "Say hello to your family from me."
+        }
+      ],
+      "de": [
+        {
+          "text": "Grüß deine Familie von mir.",
+          "register": "informal"
+        },
+        {
+          "text": "Grüßen Sie Ihre Familie von mir.",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "Saluda a tu familia de mi parte.",
+          "register": "informal"
+        },
+        {
+          "text": "Salude a su familia de mi parte.",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Ailene selam söyle.",
+          "register": "informal"
+        },
+        {
+          "text": "Ailenize selam söyleyin.",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Say hi to your family from me.",
+        "Say hello to your family for me.",
+        "Say hi to your family for me.",
+        "Give my regards to your family.",
+        "Give your family my best.",
+        "Give your family my regards."
+      ],
+      "de": [
+        "Grüß bitte deine Familie von mir.",
+        "Bitte grüßen Sie Ihre Familie von mir.",
+        "Schöne Grüße an deine Familie.",
+        "Schöne Grüße an Ihre Familie.",
+        "Liebe Grüße an deine Familie.",
+        "Viele Grüße an deine Familie.",
+        "Viele Grüße an Ihre Familie."
+      ],
+      "es": [
+        "Dale recuerdos a tu familia.",
+        "Dele recuerdos a su familia.",
+        "Recuerdos a tu familia.",
+        "Recuerdos a su familia.",
+        "Saludos a tu familia.",
+        "Dale saludos a tu familia."
+      ],
+      "tr": [
+        "Ailene benden selam söyle.",
+        "Ailenize benden selam söyleyin.",
+        "Ailene selamlar.",
+        "Ailenize selamlar.",
+        "Ailene selamlarımı ilet.",
+        "Ailenize selamlarımı iletin."
+      ]
+    }
+  },
+  {
+    "id": "people.how-long-lived-here",
+    "topic": "people",
+    "texts": {
+      "en": [
+        {
+          "text": "How long have you lived here?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Wie lange wohnst du schon hier?",
+          "register": "informal"
+        },
+        {
+          "text": "Wie lange wohnen Sie schon hier?",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Cuánto tiempo llevas viviendo aquí?",
+          "register": "informal"
+        },
+        {
+          "text": "¿Cuánto tiempo lleva viviendo aquí?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Ne kadar zamandır burada yaşıyorsun?",
+          "register": "informal"
+        },
+        {
+          "text": "Ne kadar zamandır burada yaşıyorsunuz?",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "How long have you been living here?",
+        "Since when have you lived here?"
+      ],
+      "de": [
+        "Wie lange lebst du schon hier?",
+        "Wie lange leben Sie schon hier?",
+        "Seit wann wohnst du hier?",
+        "Seit wann wohnen Sie hier?",
+        "Seit wann lebst du hier?",
+        "Seit wann leben Sie hier?"
+      ],
+      "es": [
+        "¿Cuánto llevas viviendo aquí?",
+        "¿Cuánto hace que vives aquí?",
+        "¿Cuánto tiempo hace que vives aquí?",
+        "¿Cuánto hace que vive aquí?",
+        "¿Desde cuándo vives aquí?",
+        "¿Desde cuándo vive usted aquí?"
+      ],
+      "tr": [
+        "Ne zamandır burada yaşıyorsun?",
+        "Ne zamandır burada yaşıyorsunuz?",
+        "Ne zamandan beri burada yaşıyorsun?"
+      ]
+    }
+  },
+  {
+    "id": "people.i-love-you",
+    "topic": "people",
+    "texts": {
+      "en": [
+        {
+          "text": "I love you."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich liebe dich.",
+          "register": "informal"
+        }
+      ],
+      "es": [
+        {
+          "text": "Te quiero.",
+          "register": "informal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Seni seviyorum.",
+          "register": "informal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Love you.",
+        "I do love you."
+      ],
+      "de": [
+        "Ich lieb dich.",
+        "Ich hab dich lieb."
+      ],
+      "es": [
+        "Te amo.",
+        "Yo te quiero."
+      ],
+      "tr": [
+        "Ben seni seviyorum.",
+        "Seviyorum seni."
+      ]
+    }
+  },
+  {
+    "id": "people.i-miss-you",
+    "topic": "people",
+    "texts": {
+      "en": [
+        {
+          "text": "I miss you."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich vermisse dich.",
+          "register": "informal"
+        }
+      ],
+      "es": [
+        {
+          "text": "Te echo de menos.",
+          "register": "informal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Seni özledim.",
+          "register": "informal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I'm missing you.",
+        "Miss you."
+      ],
+      "de": [
+        "Du fehlst mir.",
+        "Ich vermiss dich."
+      ],
+      "es": [
+        "Te extraño.",
+        "Te echo en falta."
+      ],
+      "tr": [
+        "Özledim seni.",
+        "Seni özlüyorum."
+      ]
+    }
+  },
+  {
+    "id": "people.marry-me",
+    "topic": "people",
+    "texts": {
+      "en": [
+        {
+          "text": "Will you marry me?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Willst du mich heiraten?",
+          "register": "informal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Quieres casarte conmigo?",
+          "register": "informal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Benimle evlenir misin?",
+          "register": "informal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Would you marry me?",
+        "Do you want to marry me?",
+        "Marry me!"
+      ],
+      "de": [
+        "Möchtest du mich heiraten?",
+        "Heiratest du mich?"
+      ],
+      "es": [
+        "¿Te quieres casar conmigo?",
+        "¿Te casas conmigo?",
+        "¿Te casarías conmigo?"
+      ],
+      "tr": [
+        "Benimle evlenmek ister misin?",
+        "Evlenir misin benimle?"
+      ]
+    }
+  },
+  {
+    "id": "people.good-to-see-you",
+    "topic": "people",
+    "texts": {
+      "en": [
+        {
+          "text": "It's good to see you!"
+        }
+      ],
+      "de": [
+        {
+          "text": "Schön, dich zu sehen!",
+          "register": "informal"
+        },
+        {
+          "text": "Schön, Sie zu sehen!",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¡Qué alegría verte!",
+          "register": "informal"
+        },
+        {
+          "text": "¡Qué alegría verle!",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Seni görmek ne güzel!",
+          "register": "informal"
+        },
+        {
+          "text": "Sizi görmek ne güzel!",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Good to see you!",
+        "Nice to see you!",
+        "It's nice to see you!",
+        "It's great to see you!",
+        "Great to see you!",
+        "It's lovely to see you!",
+        "Lovely to see you!"
+      ],
+      "de": [
+        "Es ist schön, dich zu sehen!",
+        "Es ist schön, Sie zu sehen!",
+        "Freut mich, dich zu sehen!",
+        "Freut mich, Sie zu sehen!",
+        "Toll, dich zu sehen!",
+        "Wie schön, dich zu sehen!"
+      ],
+      "es": [
+        "¡Me alegro de verte!",
+        "¡Me alegro de verle!",
+        "¡Qué gusto verte!",
+        "¡Qué bueno verte!",
+        "¡Da gusto verte!",
+        "¡Me alegra verte!",
+        "¡Qué gusto verle!"
+      ],
+      "tr": [
+        "Seni gördüğüme sevindim!",
+        "Sizi gördüğüme sevindim!",
+        "Seni gördüğüme çok sevindim!",
+        "Sizi gördüğüme çok sevindim!",
+        "Seni görmek çok güzel!",
+        "Sizi görmek çok güzel!"
+      ]
+    }
+  },
+  {
+    "id": "people.phone-number",
+    "topic": "people",
+    "texts": {
+      "en": [
+        {
+          "text": "Can I have your phone number?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Kann ich deine Telefonnummer haben?",
+          "register": "informal"
+        },
+        {
+          "text": "Kann ich Ihre Telefonnummer haben?",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Me das tu número de teléfono?",
+          "register": "informal"
+        },
+        {
+          "text": "¿Me da su número de teléfono?",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Telefon numaranı alabilir miyim?",
+          "register": "informal"
+        },
+        {
+          "text": "Telefon numaranızı alabilir miyim?",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Could I have your phone number?",
+        "Can I have your number?",
+        "Could I have your number?",
+        "Can I get your number?",
+        "Can I get your phone number?",
+        "Can you give me your phone number?",
+        "Can you give me your number?"
+      ],
+      "de": [
+        "Kann ich deine Nummer haben?",
+        "Kann ich Ihre Nummer haben?",
+        "Gibst du mir deine Nummer?",
+        "Geben Sie mir Ihre Telefonnummer?",
+        "Gibst du mir deine Telefonnummer?",
+        "Können Sie mir Ihre Telefonnummer geben?"
+      ],
+      "es": [
+        "¿Me das tu número?",
+        "¿Me da su número?",
+        "¿Me puedes dar tu número de teléfono?",
+        "¿Me puede dar su número de teléfono?"
+      ],
+      "tr": [
+        "Numaranı alabilir miyim?",
+        "Numaranızı alabilir miyim?",
+        "Telefon numaranı verir misin?",
+        "Telefon numaranızı verir misiniz?",
+        "Bana numaranı verir misin?"
+      ]
+    }
+  },
+  {
+    "id": "people.keep-in-touch",
+    "topic": "people",
+    "texts": {
+      "en": [
+        {
+          "text": "Let's keep in touch!"
+        }
+      ],
+      "de": [
+        {
+          "text": "Lass uns in Kontakt bleiben!",
+          "register": "informal"
+        },
+        {
+          "text": "Lassen Sie uns in Kontakt bleiben!",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¡Seguimos en contacto!"
+        }
+      ],
+      "tr": [
+        {
+          "text": "İletişimde kalalım!"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Let's stay in touch!",
+        "Keep in touch!",
+        "Stay in touch!",
+        "Let's keep in contact!"
+      ],
+      "de": [
+        "Bleiben wir in Kontakt!",
+        "Wir bleiben in Kontakt!",
+        "Lasst uns in Kontakt bleiben!",
+        "Lass uns Kontakt halten!"
+      ],
+      "es": [
+        "¡Sigamos en contacto!",
+        "¡Mantengamos el contacto!",
+        "¡Mantengámonos en contacto!",
+        "¡No perdamos el contacto!",
+        "¡Estamos en contacto!"
+      ],
+      "tr": [
+        "İrtibatta kalalım!",
+        "İletişimi koparmayalım!",
+        "Bağlantıyı koparmayalım!",
+        "İrtibatı koparmayalım!",
+        "Haberleşelim!"
+      ]
+    }
+  },
+  {
+    "id": "people.leave-me-alone",
+    "topic": "people",
+    "texts": {
+      "en": [
+        {
+          "text": "Leave me alone!"
+        }
+      ],
+      "de": [
+        {
+          "text": "Lass mich in Ruhe!",
+          "register": "informal"
+        },
+        {
+          "text": "Lassen Sie mich in Ruhe!",
+          "register": "formal"
+        }
+      ],
+      "es": [
+        {
+          "text": "¡Déjame en paz!",
+          "register": "informal"
+        },
+        {
+          "text": "¡Déjeme en paz!",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Beni rahat bırak!",
+          "register": "informal"
+        },
+        {
+          "text": "Beni rahat bırakın!",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Please leave me alone!",
+        "Leave me alone, please!",
+        "Just leave me alone!",
+        "Leave me in peace!"
+      ],
+      "de": [
+        "Lass mich bitte in Ruhe!",
+        "Lassen Sie mich bitte in Ruhe!",
+        "Lass mich doch in Ruhe!",
+        "Bitte lassen Sie mich in Ruhe!",
+        "Lasst mich in Ruhe!"
+      ],
+      "es": [
+        "¡Déjame tranquilo!",
+        "¡Déjame tranquila!",
+        "¡Déjeme tranquila!",
+        "¡Déjeme tranquilo!",
+        "¡Por favor, déjame en paz!",
+        "¡Por favor, déjeme en paz!"
+      ],
+      "tr": [
+        "Rahat bırak beni!",
+        "Rahat bırakın beni!",
+        "Lütfen beni rahat bırak!",
+        "Lütfen beni rahat bırakın!"
+      ]
+    }
+  },
+  {
+    "id": "people.not-interested",
+    "topic": "people",
+    "texts": {
+      "en": [
+        {
+          "text": "I'm not interested."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich habe kein Interesse."
+        }
+      ],
+      "es": [
+        {
+          "text": "No me interesa."
+        }
+      ],
+      "tr": [
+        {
+          "text": "İlgilenmiyorum."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Sorry, I'm not interested.",
+        "I'm not interested, thank you.",
+        "No thanks, I'm not interested.",
+        "I'm not interested, thanks."
+      ],
+      "de": [
+        "Kein Interesse.",
+        "Danke, kein Interesse.",
+        "Nein danke, kein Interesse.",
+        "Ich habe kein Interesse, danke.",
+        "Ich bin nicht interessiert.",
+        "Tut mir leid, ich habe kein Interesse."
+      ],
+      "es": [
+        "No me interesa, gracias.",
+        "No, gracias, no me interesa.",
+        "Lo siento, no me interesa.",
+        "No estoy interesado.",
+        "No estoy interesada."
+      ],
+      "tr": [
+        "İlgilenmiyorum, teşekkürler.",
+        "Hayır, ilgilenmiyorum.",
+        "Kusura bakmayın, ilgilenmiyorum.",
+        "Teşekkürler, ilgilenmiyorum."
+      ]
+    }
+  },
+  {
+    "id": "wishes.congratulations",
+    "topic": "people",
+    "texts": {
+      "en": [
+        {
+          "text": "Congratulations!"
+        }
+      ],
+      "de": [
+        {
+          "text": "Herzlichen Glückwunsch!"
+        }
+      ],
+      "es": [
+        {
+          "text": "¡Enhorabuena!"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Tebrikler!"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Congrats!",
+        "Many congratulations!",
+        "Congratulations to you!",
+        "Huge congratulations!"
+      ],
+      "de": [
+        "Glückwunsch!",
+        "Herzliche Glückwünsche!",
+        "Ich gratuliere!",
+        "Ich gratuliere dir!",
+        "Ich gratuliere Ihnen!",
+        "Meinen Glückwunsch!"
+      ],
+      "es": [
+        "¡Mi enhorabuena!",
+        "¡Te felicito!",
+        "¡Le felicito!",
+        "¡Mis felicitaciones!",
+        "¡Muchas felicitaciones!"
+      ],
+      "tr": [
+        "Tebrik ederim!",
+        "Seni tebrik ederim!",
+        "Sizi tebrik ederim!",
+        "Çok tebrikler!",
+        "Seni kutlarım!",
+        "Sizi kutlarım!"
+      ]
+    }
+  },
+  {
+    "id": "wishes.wedding",
+    "topic": "people",
+    "texts": {
+      "en": [
+        {
+          "text": "Congratulations on your wedding!"
+        }
+      ],
+      "de": [
+        {
+          "text": "Herzlichen Glückwunsch zur Hochzeit!"
+        }
+      ],
+      "es": [
+        {
+          "text": "¡Enhorabuena por la boda!"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Tebrikler, bir ömür boyu mutluluklar!"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Congratulations on your marriage!",
+        "Congratulations on getting married!",
+        "Congrats on your wedding!",
+        "Congratulations on your wedding day!"
+      ],
+      "de": [
+        "Alles Gute zur Hochzeit!",
+        "Glückwunsch zur Hochzeit!",
+        "Herzliche Glückwünsche zur Hochzeit!",
+        "Alles Liebe zur Hochzeit!"
+      ],
+      "es": [
+        "¡Felicidades por la boda!",
+        "¡Enhorabuena por vuestra boda!",
+        "¡Felicidades por vuestra boda!",
+        "¡Enhorabuena por su boda!",
+        "¡Felicidades por su boda!"
+      ],
+      "tr": [
+        "Düğününüz kutlu olsun!",
+        "Evliliğinizi kutlarım!",
+        "Evliliğinizi tebrik ederim!",
+        "Evliliğiniz hayırlı olsun!",
+        "Evliliğiniz kutlu olsun!",
+        "Bir ömür boyu mutluluklar dilerim!"
+      ]
+    }
+  },
+  {
+    "id": "wishes.new-baby",
+    "topic": "people",
+    "texts": {
+      "en": [
+        {
+          "text": "Congratulations on the new baby!"
+        }
+      ],
+      "de": [
+        {
+          "text": "Herzlichen Glückwunsch zum Baby!"
+        }
+      ],
+      "es": [
+        {
+          "text": "¡Enhorabuena por el bebé!"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Bebeğiniz hayırlı olsun!"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Congratulations on your new baby!",
+        "Congratulations on the baby!",
+        "Congratulations on the birth of your baby!",
+        "Congratulations on the birth of your child!",
+        "Congrats on the baby!"
+      ],
+      "de": [
+        "Herzlichen Glückwunsch zur Geburt!",
+        "Glückwunsch zum Baby!",
+        "Glückwunsch zur Geburt!",
+        "Alles Gute zur Geburt!",
+        "Herzlichen Glückwunsch zum Nachwuchs!",
+        "Herzlichen Glückwunsch zur Geburt eures Babys!"
+      ],
+      "es": [
+        "¡Felicidades por el bebé!",
+        "¡Enhorabuena por el nacimiento!",
+        "¡Enhorabuena por el nacimiento del bebé!",
+        "¡Felicidades por el nacimiento de tu bebé!"
+      ],
+      "tr": [
+        "Bebeğin hayırlı olsun!",
+        "Yeni bebeğiniz hayırlı olsun!",
+        "Bebeğiniz için tebrikler!",
+        "Bebeğiniz için tebrik ederim!"
+      ]
+    }
+  },
+  {
+    "id": "wishes.condolences",
+    "topic": "people",
+    "texts": {
+      "en": [
+        {
+          "text": "I'm sorry for your loss."
+        }
+      ],
+      "de": [
+        {
+          "text": "Mein herzliches Beileid."
+        }
+      ],
+      "es": [
+        {
+          "text": "Te acompaño en el sentimiento.",
+          "register": "informal"
+        },
+        {
+          "text": "Le acompaño en el sentimiento.",
+          "register": "formal"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Başın sağ olsun.",
+          "register": "informal"
+        },
+        {
+          "text": "Başınız sağ olsun.",
+          "register": "formal"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I'm so sorry for your loss.",
+        "My condolences.",
+        "Please accept my condolences.",
+        "My deepest condolences.",
+        "My deepest sympathy.",
+        "My sincere condolences."
+      ],
+      "de": [
+        "Herzliches Beileid.",
+        "Mein Beileid.",
+        "Mein aufrichtiges Beileid.",
+        "Mein tiefes Beileid.",
+        "Ich möchte Ihnen mein Beileid aussprechen."
+      ],
+      "es": [
+        "Mi más sentido pésame.",
+        "Mis condolencias.",
+        "Siento mucho tu pérdida.",
+        "Siento mucho su pérdida.",
+        "Mi más sincero pésame.",
+        "Mis más sinceras condolencias."
+      ],
+      "tr": [
+        "Başınız sağ olsun, çok üzüldüm.",
+        "Allah rahmet eylesin, başınız sağ olsun."
+      ]
+    }
+  }
+]
