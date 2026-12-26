@@ -108,7 +108,7 @@
     "en.order.question",
     "en.do.short-answer"
   ],
-  "vocab": ["meat", "language", "airport", "film", "lesson", "smoke.verb", "understand", "child"],
+  "vocab": ["meat", "language", "airport", "lesson", "smoke.verb", "understand", "i-need"],
   "triggers": {"slots": [], "words": ["do", "does", "don't", "doesn't"]},
   "items": [
     {
@@ -164,9 +164,9 @@
     },
     {
       "id": "en.a1.04.06", "type": "gap",
-      "sentence": "What time ___ the film start?",
+      "sentence": "What time ___ your mother come home?",
       "cue": "do",
-      "gloss": {"de": "Um wie viel Uhr fängt der Film an?", "es": "¿A qué hora empieza la película?", "tr": "Film saat kaçta başlıyor?"},
+      "gloss": {"de": "Um wie viel Uhr kommt deine Mutter nach Hause?", "es": "¿A qué hora llega tu madre a casa?", "tr": "Annen eve saat kaçta geliyor?"},
       "accepted": ["does"],
       "wrong": [
         {"answer": "do", "tag": "en.do.agree"},
@@ -175,9 +175,9 @@
     },
     {
       "id": "en.a1.04.07", "type": "gap",
-      "sentence": "I ___ like coffee.",
+      "sentence": "I ___ drink milk.",
       "cue": "do, not",
-      "gloss": {"de": "Ich mag keinen Kaffee.", "es": "No me gusta el café.", "tr": "Kahve sevmiyorum."},
+      "gloss": {"de": "Ich trinke keine Milch.", "es": "No bebo leche.", "tr": "Süt içmiyorum."},
       "accepted": ["don't"],
       "wrong": [
         {"answer": "doesn't", "tag": "en.do.agree"},
@@ -300,12 +300,12 @@
     },
     {
       "id": "en.a1.04.18", "type": "order",
-      "tokens": ["work", "you", "where", "do"],
-      "gloss": {"de": "Wo arbeitest du?", "es": "¿Dónde trabajas?", "tr": "Nerede çalışıyorsun?"},
-      "accepted": ["Where do you work?"],
+      "tokens": ["buy", "you", "where", "your bread", "do"],
+      "gloss": {"de": "Wo kaufst du dein Brot?", "es": "¿Dónde compras el pan?", "tr": "Ekmeğini nereden alıyorsun?"},
+      "accepted": ["Where do you buy your bread?"],
       "wrong": [
-        {"answer": "Where you do work?", "tag": "en.order.question"},
-        {"answer": "Where do work you?", "tag": "en.order.question"}
+        {"answer": "Where you do buy your bread?", "tag": "en.order.question"},
+        {"answer": "Where do buy you your bread?", "tag": "en.order.question"}
       ]
     },
     {
@@ -331,19 +331,19 @@
     },
     {
       "id": "en.a1.04.21", "type": "translate",
-      "gloss": {"de": "Wo wohnst du?", "es": "¿Dónde vives?", "tr": "Nerede yaşıyorsun?"},
-      "accepted": ["Where do you live?", "Where are you living?"],
+      "gloss": {"de": "Was brauchst du?", "es": "¿Qué necesitas?", "tr": "Neye ihtiyacın var?"},
+      "accepted": ["What do you need?"],
       "wrong": [
-        {"answer": "Where [live you|you live]?", "tag": "en.do.missing"},
-        {"answer": "Where are you live?", "tag": "en.do.with-be"},
-        {"answer": "Where does you live?", "tag": "en.do.agree"},
-        {"answer": "Where you do live?", "tag": "en.order.question"}
+        {"answer": "What [need you|you need]?", "tag": "en.do.missing"},
+        {"answer": "What are you need?", "tag": "en.do.with-be"},
+        {"answer": "What does you need?", "tag": "en.do.agree"},
+        {"answer": "What you do need?", "tag": "en.order.question"}
       ]
     },
     {
       "id": "en.a1.04.22", "type": "translate",
       "gloss": {"de": "Anna arbeitet nicht hier.", "es": "Anna no trabaja aquí.", "tr": "Anna burada çalışmıyor."},
-      "accepted": ["Anna [doesn't work|isn't working] here."],
+      "accepted": ["Anna [doesn't work|isn't working] here.", "Anna's not working here."],
       "wrong": [
         {"answer": "Anna [works not|not works|no works|not work|no work] here.", "tag": "en.neg.helper"},
         {"answer": "Anna don't work here.", "tag": "en.do.agree"},
@@ -353,11 +353,11 @@
     },
     {
       "id": "en.a1.04.23", "type": "translate",
-      "gloss": {"de": "Hast du Kinder?", "es": "¿Tienes hijos?", "tr": "Çocuğun var mı?"},
-      "accepted": ["Do you have (any) [children|kids]?", "Have you got (any) [children|kids]?", "Have you any children?", "[Do you have|Have you got] a [child|kid]?"],
+      "gloss": {"de": "Hast du heute Zeit?", "es": "¿Tienes tiempo hoy?", "tr": "Bugün vaktin var mı?"},
+      "accepted": ["Do you have [time|any time|some time] today?", "Have you got [time|any time|some time] today?", "Are you free today?"],
       "wrong": [
-        {"answer": "Are you have (any) [children|kids]?", "tag": "en.do.with-be"},
-        {"answer": "Does you have (any) [children|kids]?", "tag": "en.do.agree"}
+        {"answer": "Are you have (any) time today?", "tag": "en.do.with-be"},
+        {"answer": "Does you have (any) time today?", "tag": "en.do.agree"}
       ]
     },
     {

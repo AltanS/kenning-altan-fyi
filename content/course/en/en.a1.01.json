@@ -128,12 +128,13 @@
     },
     {
       "id": "en.a1.01.08", "type": "gap",
-      "sentence": "My name ___ Zeynep.",
-      "cue": "be",
+      "sentence": "___ Zeynep.",
+      "cue": "my name, be",
       "gloss": {"de": "Ich heiße Zeynep.", "es": "Me llamo Zeynep.", "tr": "Benim adım Zeynep."},
-      "accepted": ["is"],
+      "accepted": ["My name is", "My name's"],
       "wrong": [
-        {"answer": "[am|are|be]", "tag": "en.be.person"}
+        {"answer": "My name", "tag": "en.be.missing"},
+        {"answer": "My name [am|are|be]", "tag": "en.be.person"}
       ]
     },
     {
@@ -163,8 +164,8 @@
     },
     {
       "id": "en.a1.01.11", "type": "gap",
-      "sentence": "My sister ___ 19 years old.",
-      "gloss": {"de": "Meine Schwester ist 19 Jahre alt.", "es": "Mi hermana tiene 19 años.", "tr": "Kız kardeşim 19 yaşında."},
+      "sentence": "Felix ___ 19 years old.",
+      "gloss": {"de": "Felix ist 19 Jahre alt.", "es": "Felix tiene 19 años.", "tr": "Felix 19 yaşında."},
       "accepted": ["is"],
       "wrong": [
         {"answer": "[has|have]", "tag": "en.be.have-age"},
@@ -294,7 +295,7 @@
     {
       "id": "en.a1.01.23", "type": "translate",
       "gloss": {"de": "Wie alt ist deine Tochter?", "es": "¿Cuántos años tiene tu hija?", "tr": "Kızın kaç yaşında?"},
-      "accepted": ["How old is your daughter?"],
+      "accepted": ["[How old is|How old's] your daughter?"],
       "wrong": [
         {"answer": "How old your daughter is?", "tag": "en.be.question"},
         {"answer": "[How many years has your daughter?|How old has your daughter?]", "tag": "en.be.have-age"},
@@ -325,7 +326,7 @@
     {
       "id": "en.a1.01.26", "type": "translate",
       "gloss": {"de": "Heute ist es kalt.", "es": "Hoy hace frío.", "tr": "Bugün hava soğuk."},
-      "accepted": ["[It is|It's] cold today.", "Today [it is|it's] cold.", "The weather is cold today.", "Today the weather is cold."],
+      "accepted": ["[It is|It's] cold today.", "Today [it is|it's] cold.", "The [weather is|weather's] cold today.", "Today the [weather is|weather's] cold."],
       "wrong": [
         {"answer": "Is cold today.", "tag": "en.pron.missing"},
         {"answer": "It cold today.", "tag": "en.be.missing"},

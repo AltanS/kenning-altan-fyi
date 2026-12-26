@@ -298,7 +298,7 @@
     {
       "id": "en.a1.08.25", "type": "translate",
       "gloss": {"de": "Die Besprechung ist am Donnerstag um drei.", "es": "La reunión es el jueves a las tres.", "tr": "Toplantı perşembe günü saat üçte."},
-      "accepted": ["The meeting is on Thursday at [three|3|three o'clock|3 o'clock].", "The meeting is at [three|3|three o'clock|3 o'clock] on Thursday."],
+      "accepted": ["The [meeting is|meeting's] on Thursday at [three|3|three o'clock|3 o'clock].", "The [meeting is|meeting's] at [three|3|three o'clock|3 o'clock] on Thursday."],
       "wrong": [
         {"answer": "The meeting is [in|at] Thursday at [three|3|three o'clock].", "tag": "en.prep.time"},
         {"answer": "The meeting is on Thursday [on|in] [three|3|three o'clock].", "tag": "en.prep.time"}
@@ -307,7 +307,7 @@
     {
       "id": "en.a1.08.26", "type": "translate",
       "gloss": {"de": "Mein Handy ist in meiner Tasche.", "es": "Mi móvil está en mi bolso.", "tr": "Telefonum çantamda."},
-      "accepted": ["My [phone|mobile|mobile phone|cell phone] is in my [bag|handbag|purse]."],
+      "accepted": ["My [phone|mobile|mobile phone|cell phone] is in my [bag|handbag|purse].", "My [phone's|mobile's|mobile phone's|cell phone's] in my [bag|handbag|purse]."],
       "wrong": [
         {"answer": "My [phone|mobile|mobile phone] is [on|at] my [bag|handbag].", "tag": "en.prep.place"}
       ]

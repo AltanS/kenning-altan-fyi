@@ -54,9 +54,9 @@
       "task": {
         "id": "en.scene.cafe.3", "type": "translate",
         "gloss": {"de": "Ich möchte ein Stück Schokoladenkuchen, bitte.", "es": "Quisiera un trozo de tarta de chocolate, por favor.", "tr": "Bir dilim çikolatalı pasta istiyorum, lütfen."},
-        "accepted": ["[I'd like|I would like|I'll have|I'll take|I want] [a piece of|some|the] chocolate cake, please.", "[Can|Could] I have [a piece of|some|the] chocolate cake, please?"],
+        "accepted": ["[I'd like|I would like|I'll have|I'll take|I want] [a piece of|a slice of|some|the] chocolate cake, please.", "[Can|Could] I have [a piece of|a slice of|some|the] chocolate cake, please?"],
         "wrong": [
-          {"answer": "[I'd like|I would like|I'll have] piece of chocolate cake, please.", "tag": "en.article.missing"},
+          {"answer": "[I'd like|I would like|I'll have] [piece|slice] of chocolate cake, please.", "tag": "en.article.missing"},
           {"answer": "[I'd like|I would like] to a piece of chocolate cake, please.", "tag": "en.modal.to"}
         ]
       }
@@ -100,7 +100,7 @@
       "task": {
         "id": "en.scene.cafe.6", "type": "translate",
         "gloss": {"de": "Mit Karte, bitte.", "es": "Con tarjeta, por favor.", "tr": "Kartla, lütfen."},
-        "accepted": ["[By card|With card|Card|With my card], please.", "I'd like to pay by card, please.", "Can I pay by card, please?"],
+        "accepted": ["[By card|With card|Card|With my card], please.", "[I'd like|I would like] to pay by card, please.", "Can I pay by card, please?"],
         "wrong": []
       }
     }
@@ -132,7 +132,7 @@
         "asks": [],
         "answers": [
           {"id": "tea", "phrases": ["* a tea with milk", "i'd like a tea *"], "note": "The other person wants a tea.", "say": "A tea, of course.", "price": "A tea is 3 euros."},
-          {"id": "cake", "phrases": ["* a piece of chocolate cake", "* some chocolate cake"], "note": "The other person wants a piece of cake.", "say": "A piece of cake, very good.", "price": "A piece of cake is 4 euros."}
+          {"id": "cake", "phrases": ["* a piece of chocolate cake", "* a slice of chocolate cake", "* some chocolate cake"], "note": "The other person wants a piece of cake.", "say": "A piece of cake, very good.", "price": "A piece of cake is 4 euros."}
         ]
       },
       {

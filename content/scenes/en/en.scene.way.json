@@ -39,7 +39,7 @@
       "task": {
         "id": "en.scene.way.2", "type": "translate",
         "gloss": {"de": "Ist es weit von hier?", "es": "¿Está lejos de aquí?", "tr": "Buradan uzak mı?"},
-        "accepted": ["Is it far from here?", "Is it far (away)?"],
+        "accepted": ["Is [it|that] far from here?", "Is [it|that] far (away)?"],
         "wrong": [
           {"answer": "Is far (from here)?", "tag": "en.pron.missing"},
           {"answer": "It is far from here?", "tag": "en.be.question"}
