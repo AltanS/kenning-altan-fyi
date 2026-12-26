@@ -2,7 +2,7 @@
  * A part of an own course as a unit, so that the lesson screens of our own courses show it.
  *
  * An own course is written in ONE explanation language. The screens ask for English or German, so both get that
- * one text. A unit knows A1 and A2 only, so a higher level reads as A2.
+ * one text.
  */
 import type { Both } from '#app/lib/lang';
 import type { ErrorTag, ExerciseItem, Unit } from '#app/lib/tutor/types';
@@ -57,7 +57,7 @@ export function toUnit(course: OwnCourse, part: OwnPart): OwnUnit {
       id,
       lang: course.lang,
       order: at + 1,
-      level: course.level === 'A1' ? 'A1' : 'A2',
+      level: course.level,
       title: both(part.title),
       goal: both(part.goal),
       requires: course.parts.slice(0, at).map((earlier) => ownUnitId(course.id, earlier.id)),

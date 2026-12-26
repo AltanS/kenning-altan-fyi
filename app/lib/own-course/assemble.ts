@@ -138,8 +138,12 @@ export function buildCourse({ courseId, day, wish, head, parts, madeBy, checked 
     madeBy: { ...madeBy, day },
     checked: { ...checked, readBy: null },
   });
-  if (!read.success) return null;
-  let course: OwnCourse | null = read.data;
+  return read.success ? fitCourse(read.data) : null;
+}
+
+/** The course within the bytes of one stored row, or null. */
+export function fitCourse(whole: OwnCourse): OwnCourse | null {
+  let course: OwnCourse | null = whole;
   while (course !== null && bytesOf(course) > OWN_COURSE_BYTES) course = smaller(course);
   return course;
 }

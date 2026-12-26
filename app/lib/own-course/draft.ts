@@ -34,6 +34,7 @@ export const itemDraft = z.union([
 export const planDraft = z.strictObject({
   answer: z.enum(['course', 'ask', 'refuse']).describe('"course": you can teach this. "ask": the wish can mean two different things. "refuse": it is not about learning this language.'),
   reply: z.string().nullable().describe('For "ask" one question to the learner, for "refuse" one sentence that says why. In the explanation language. null for "course".'),
+  choices: z.array(z.string()).nullable().describe('For "ask" 2 or 3 short answers to your question, in the explanation language, for the learner to tap. Else null.'),
   title: said('The title in the explanation language, 50 characters or fewer.'),
   goal: said('What the learner can do after the course, one sentence, starting with a verb.'),
   name: said('What grammars call this topic, in the course language and in the explanation language.'),

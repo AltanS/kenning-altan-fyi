@@ -4,9 +4,12 @@
  */
 import { newCourseId } from '../assemble';
 import { planDraft } from '../draft';
-import { ownCourseSchema, type OwnCourse } from '../format';
+import { guessPrice, guessRest, STEP_TOKENS, type Price, type Prices } from '../estimate';
+import { OWN_COURSE_PARTS, ownCourseSchema, type OwnCourse } from '../format';
 import type { MakerProblem } from '../problem';
-import { createRun, estimateUsd, forgetFailedParts, MakerStop, type MakerState, type PartStep, type Price } from '../run';
+import { PROMPT_VERSION } from '../prompts';
+import { planOf } from '../rewrite';
+import { createRun, forgetFailedParts, MAX_TOKENS, MakerStop, NOT_STARTED, type MakerState, type PartProgress, type RunPorts } from '../run';
 import type { OpenRouter } from './openrouter';
 import type { Account, MakerCommand, MakerEvent, RunStatus, RunView } from './protocol';
 
@@ -34,6 +37,11 @@ const UNKNOWN_PRICE: Price = { prompt: 5 / 1e6, completion: 25 / 1e6 };
 
 const DONE = 'course';
 
+/** For a replay: the run is told never to ask, and this says so if it does. */
+async function neverAsked(): Promise<never> {
+  throw new Error('A replay asks nothing.');
+}
+
 function savedCourse(state: MakerState): OwnCourse | null {
   const text = state.answers[DONE];
   if (text === undefined) return null;
@@ -52,7 +60,8 @@ export function createMaker({ router, store: openStore, emit, wait, now, random,
   let account: Account = { connected: false };
   let state: MakerState | null = null;
   let prices: ReadonlyMap<string, Price> = new Map();
-  let parts: PartStep[] = [];
+  /** The progress of each part, by its place in the plan. */
+  let parts = new Map<number, PartProgress>();
   let problem: MakerProblem | null = null;
   let isBusy = false;
   let isStopped = false;
@@ -60,6 +69,11 @@ export function createMaker({ router, store: openStore, emit, wait, now, random,
   let working: Promise<void> = Promise.resolve();
 
   const priceOf = (model: string): Price => prices.get(model) ?? UNKNOWN_PRICE;
+  const pricesOf = ({ advanced, fast }: MakerState['models']): Prices => ({ advanced: prices.get(advanced), fast: prices.get(fast) });
+
+  async function loadPrices(): Promise<void> {
+    if (prices.size === 0) prices = await router.prices();
+  }
 
   function statusOf(current: MakerState): RunStatus {
     if (savedCourse(current) !== null) return 'done';
@@ -71,21 +85,95 @@ export function createMaker({ router, store: openStore, emit, wait, now, random,
     return 'stopped';
   }
 
+  /** The parts that this run writes, by their place in the plan. */
+  function partsOf(current: MakerState): { index: number; title: string }[] {
+    const plan = savedPlan(current);
+    if (plan?.answer !== 'course') return [];
+    const all = plan.parts.slice(0, OWN_COURSE_PARTS).map(({ title }, index) => ({ index, title }));
+    const { rewrite } = current;
+    return rewrite === null ? all : all.filter(({ index }) => rewrite.course.parts[index]?.id === rewrite.partId);
+  }
+
+  /** What is left to pay, and by how much the limit must grow for it: the guess plus one largest call. */
+  function moneyOf(current: MakerState): Pick<RunView, 'estimateUsd' | 'restUsd' | 'allowUsd'> {
+    const chosen = pricesOf(current.models);
+    const listed = partsOf(current);
+    const guess = guessPrice(chosen);
+    const unfinished = listed
+      .filter(({ index }) => parts.get(index)?.step !== 'done')
+      .map(({ index }) => ({
+        isWritten: !current.failedParts.includes(index) && Object.keys(current.answers).some((step) => step.startsWith(`part:${index + 1}.`)),
+      }));
+    const rest = guessRest(chosen, unfinished);
+    const largest = chosen.advanced === undefined ? null : STEP_TOKENS.part.input * chosen.advanced.prompt + MAX_TOKENS.part * chosen.advanced.completion;
+    const missing = rest === null || largest === null || rest === 0 ? 0 : current.spentUsd + rest + largest - current.limitUsd;
+    return {
+      estimateUsd: guess === null || listed.length === 0 ? null : guess.planUsd + listed.length * guess.partUsd,
+      restUsd: listed.length === 0 ? null : rest,
+      // Whole tens of cents, upwards.
+      allowUsd: rest === null || largest === null ? null : Math.ceil(Math.max(0, missing) * 10) / 10,
+    };
+  }
+
   function viewOf(current: MakerState): RunView {
     const plan = savedPlan(current);
     const status = statusOf(current);
+    const { wish, models, startedAt, rewrite, spentUsd, limitUsd } = current;
     return {
       status,
-      wish: current.wish,
+      wish,
+      models,
+      startedAt,
+      rewrite: rewrite === null ? null : { courseId: rewrite.course.id, partId: rewrite.partId },
       plan,
       reply: plan?.reply ?? null,
-      parts: plan?.answer === 'course' ? plan.parts.slice(0, 4).map(({ title }, index) => ({ title, step: status === 'done' ? 'done' : (parts[index] ?? 'waiting') })) : [],
-      spentUsd: current.spentUsd,
-      limitUsd: current.limitUsd,
-      estimateUsd: plan?.answer === 'course' ? estimateUsd({ parts: plan.parts.length, advanced: priceOf(current.models.advanced), fast: priceOf(current.models.fast) }) : null,
+      parts: partsOf(current).map(({ index, title }) => Object.assign({ title }, parts.get(index) ?? NOT_STARTED)),
+      spentUsd,
+      limitUsd,
+      ...moneyOf(current),
       problem: status === 'stopped' ? problem : null,
       course: savedCourse(current),
     };
+  }
+
+  function portsFor(current: MakerState, ask: RunPorts['ask']): RunPorts {
+    const isCurrent = (): boolean => state === current;
+    return {
+      ask,
+      // A run that was discarded must not come back into the store.
+      save: async (next) => {
+        if (isCurrent()) await theStore().writeRun(next);
+      },
+      wait,
+      priceOf,
+      isStopped: () => isStopped || controller.signal.aborted,
+      onPart: (index, progress) => {
+        parts.set(index, progress);
+        if (isCurrent()) emitRun();
+      },
+      onSpent: () => {
+        if (isCurrent()) emitRun();
+      },
+    };
+  }
+
+  /** Reads what the saved answers give, and asks nothing: the progress of the parts, and the course of the ready ones. */
+  async function replay(current: MakerState, into: Map<number, PartProgress>): Promise<OwnCourse | null> {
+    if (savedPlan(current)?.answer !== 'course') return null;
+    const run = createRun(current, { ...portsFor(current, neverAsked), onPart: (index, progress) => void into.set(index, progress) }, { isSavedOnly: true });
+    try {
+      return await run.ready();
+    } catch (cause) {
+      if (cause instanceof MakerStop) return null;
+      throw cause;
+    }
+  }
+
+  async function keepCourse(current: MakerState, course: OwnCourse): Promise<void> {
+    // A course that "finish" made while calls were on their way stays: the page may have saved it already.
+    if (current.answers[DONE] !== undefined) return;
+    current.answers[DONE] = JSON.stringify(course);
+    if (state === current) await theStore().writeRun(current);
   }
 
   const emitRun = (): void => emit({ type: 'run', run: state === null ? null : viewOf(state) });
@@ -131,6 +219,10 @@ export function createMaker({ router, store: openStore, emit, wait, now, random,
   async function open(database: string): Promise<void> {
     store = openStore(database);
     state = await store.readRun();
+    if (state !== null) {
+      await loadPrices();
+      await replay(state, parts);
+    }
     const kept = key === null ? await store.readKey() : null;
     if (kept !== null) await adopt(kept, true);
     else emitAccount();
@@ -145,32 +237,11 @@ export function createMaker({ router, store: openStore, emit, wait, now, random,
       return;
     }
     const { signal } = controller;
-    const isCurrent = (): boolean => state === current;
-    const run = createRun(current, {
-      ask: (input) => router.ask(input, { key: apiKey, signal }),
-      // A run that was discarded must not come back into the store.
-      save: async (next) => {
-        if (isCurrent()) await theStore().writeRun(next);
-      },
-      wait,
-      priceOf,
-      isStopped: () => isStopped || signal.aborted,
-      onPart: (index, value) => {
-        parts[index] = value;
-        if (isCurrent()) emitRun();
-      },
-      onSpent: () => {
-        if (isCurrent()) emitRun();
-      },
-    });
-    if (prices.size === 0) prices = await router.prices();
+    const run = createRun(current, portsFor(current, (input) => router.ask(input, { key: apiKey, signal })));
+    await loadPrices();
     try {
       if (step === 'plan') await run.plan();
-      else {
-        const course = await run.make();
-        current.answers[DONE] = JSON.stringify(course);
-        if (isCurrent()) await theStore().writeRun(current);
-      }
+      else await keepCourse(current, await run.make());
     } catch (cause) {
       problem = cause instanceof MakerStop ? cause.problem : 'failed';
       if (problem === 'key-ended') {
@@ -191,7 +262,7 @@ export function createMaker({ router, store: openStore, emit, wait, now, random,
       isBusy = true;
       isStopped = false;
       problem = null;
-      parts = [];
+      parts = new Map();
       emitRun();
       try {
         await lock(() => work(current, step));
@@ -204,23 +275,57 @@ export function createMaker({ router, store: openStore, emit, wait, now, random,
     return working;
   }
 
-  function newState({ wish, models, limitUsd }: Extract<MakerCommand, { type: 'plan' }>): MakerState {
+  function newState({ wish, models, limitUsd }: Pick<Extract<MakerCommand, { type: 'plan' }>, 'wish' | 'models' | 'limitUsd'>): MakerState {
     return {
       version: 1,
       courseId: newCourseId(random),
       day: new Date(now()).toISOString().slice(0, 10),
+      startedAt: now(),
       wish,
       models,
       limitUsd,
       spentUsd: 0,
       approved: false,
       failedParts: [],
+      rewrite: null,
       answers: {},
+      writers: {},
     };
   }
 
-  async function go(): Promise<void> {
-    if (state === null || (isBusy && !isStopped)) {
+  /** The run that writes one part of a saved course: its plan is the course, so none is asked for. */
+  function rewriteState({ course, partId, note, models, limitUsd }: Extract<MakerCommand, { type: 'rewrite' }>): MakerState {
+    const wish = { request: course.title, lang: course.lang, explainIn: course.explainIn, level: course.level };
+    const base = newState({ wish, models, limitUsd });
+    return {
+      ...base,
+      courseId: course.id,
+      approved: true,
+      rewrite: { course: { ...course, madeBy: { ...course.madeBy, promptVersion: PROMPT_VERSION } }, partId, note },
+      answers: { plan: JSON.stringify(planOf(course)) },
+    };
+  }
+
+  /** Takes the place of the run of before. */
+  async function begin(next: MakerState, step: 'plan' | 'make'): Promise<void> {
+    controller.abort();
+    controller = new AbortController();
+    state = next;
+    parts = new Map();
+    await theStore().writeRun(next);
+    return queue(next, step);
+  }
+
+  async function go({ limitUsd, models }: Extract<MakerCommand, { type: 'go' }>): Promise<void> {
+    if (state === null || savedCourse(state) !== null) {
+      emitRun();
+      return;
+    }
+    // The run reads both from the state before every call, so they also count while it writes.
+    state.limitUsd = limitUsd ?? state.limitUsd;
+    state.models = models ?? state.models;
+    await theStore().writeRun(state);
+    if (isBusy && !isStopped) {
       emitRun();
       return;
     }
@@ -235,6 +340,22 @@ export function createMaker({ router, store: openStore, emit, wait, now, random,
     state.approved = true;
     await theStore().writeRun(state);
     await queue(state, 'make');
+  }
+
+  async function finish(): Promise<void> {
+    const current = state;
+    if (current === null || current.rewrite !== null || savedCourse(current) !== null) {
+      emitRun();
+      return;
+    }
+    // Into a map of its own, so that a run that is writing keeps its progress.
+    const course = await replay(current, new Map());
+    // Nothing is ready: the run goes on as it was.
+    if (course !== null) {
+      isStopped = true;
+      await keepCourse(current, course);
+    }
+    emitRun();
   }
 
   /** The store is read before any other command, or a new plan would be lost under the old run. */
@@ -272,13 +393,18 @@ export function createMaker({ router, store: openStore, emit, wait, now, random,
       case 'refresh':
         return refresh();
       case 'plan':
-        controller.abort();
-        controller = new AbortController();
-        state = newState(command);
-        await theStore().writeRun(state);
-        return queue(state, 'plan');
+        return begin(newState(command), 'plan');
+      case 'rewrite':
+        if (!command.course.parts.some((part) => part.id === command.partId)) throw new Error(`The course has no part ${command.partId}.`);
+        return begin(rewriteState(command), 'make');
       case 'go':
-        return go();
+        return go(command);
+      case 'finish':
+        return finish();
+      case 'price':
+        await loadPrices();
+        emit({ type: 'price', models: command.models, price: guessPrice(pricesOf(command.models)) });
+        return;
       case 'stop':
         isStopped = true;
         problem = 'stopped';

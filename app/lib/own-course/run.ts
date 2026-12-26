@@ -11,15 +11,25 @@ import { EXPLAIN_LANGS, LANGS } from '#app/lib/lang';
 import { buildCourse, itemFaults, mistakeId, toOwnItem, toOwnPart, withCleanIds } from './assemble';
 import { isNamedWrong, isSolved, toExercise } from './check';
 import { partDraft, planDraft, rulingDraft, solverDraft, type ItemDraft, type PlanDraft } from './draft';
-import { ITEMS_PER_PART, LEVELS, type OwnCourse, type OwnItem, type OwnPart } from './format';
+import { ITEMS_PER_PART, LEVELS, OWN_COURSE_PARTS, ownCourseSchema, type OwnCourse, type OwnItem, type OwnPart } from './format';
+import type { Price } from './estimate';
 import type { MakerProblem } from './problem';
 import { partPrompt, planPrompt, PROMPT_VERSION, rulingPrompt, solverPrompt, solverTask, type Doubt, type Prompt } from './prompts';
+import { joinNames, newItemPrefix, withNewPart, type Rewritten } from './rewrite';
 
 export const makerStateSchema = z.object({
   version: z.literal(1),
   courseId: z.string(),
   day: z.string(),
-  wish: z.object({ request: z.string(), lang: z.enum(LANGS), explainIn: z.enum(EXPLAIN_LANGS), level: z.enum(LEVELS).nullable() }),
+  /** When the run began, ms since 1970. */
+  startedAt: z.number().default(0),
+  wish: z.object({
+    request: z.string(),
+    lang: z.enum(LANGS),
+    explainIn: z.enum(EXPLAIN_LANGS),
+    level: z.enum(LEVELS).nullable(),
+    asked: z.object({ question: z.string(), answer: z.string() }).nullable().optional(),
+  }),
   models: z.object({ advanced: z.string().min(1), fast: z.string().min(1) }),
   limitUsd: z.number(),
   spentUsd: z.number(),
@@ -27,13 +37,19 @@ export const makerStateSchema = z.object({
   approved: z.boolean(),
   /** Parts that kept too few exercises. "Go" writes them anew. */
   failedParts: z.array(z.number()).default([]),
+  /** Set when the run writes one part of a saved course again. */
+  rewrite: z.object({ course: ownCourseSchema, partId: z.string(), note: z.string().nullable() }).nullable().default(null),
   /** The JSON text of each answer, by the name of its step. */
   answers: z.record(z.string(), z.string()),
+  /** The model that gave each answer. A learner may change the models in the middle of a run. */
+  writers: z.record(z.string(), z.string()).default({}),
 });
 
 export type MakerState = z.infer<typeof makerStateSchema>;
 
 export type Tier = keyof MakerState['models'];
+
+export type { Price };
 
 export interface AskInput {
   step: string;
@@ -49,13 +65,39 @@ export type Answer =
   /** `retryAfterMs` null: asking again makes no sense. */
   | { ok: false; problem: MakerProblem; usd: number; retryAfterMs: number | null };
 
-/** Dollars per token. */
-export interface Price {
-  prompt: number;
-  completion: number;
+export type PartStep = 'waiting' | 'writing' | 'solving' | 'ruling' | 'done' | 'failed';
+
+/** One change that the check of an exercise led to. Every text is model text: show it as data. */
+export interface PartChange {
+  /** What the second reader answered, null when it gave nothing. */
+  given: string | null;
+  /** The first right answer of the exercise as it was. */
+  key: string;
+  reason: string | null;
+  isLeftOut: boolean;
 }
 
-export type PartStep = 'waiting' | 'writing' | 'solving' | 'ruling' | 'done' | 'failed';
+export interface PartProgress {
+  step: PartStep;
+  /** Exercises the writer wrote. 0 until the part is there. */
+  written: number;
+  /** Solved by the second reader without the key. */
+  solved: number;
+  changed: number;
+  leftOut: number;
+  changes: PartChange[];
+}
+
+export const NOT_STARTED: PartProgress = { step: 'waiting', written: 0, solved: 0, changed: 0, leftOut: 0, changes: [] };
+
+export interface MadePart extends Rewritten {
+  index: number;
+}
+
+export interface RunOptions {
+  /** Ask nothing: read what the saved answers give. For the progress after a closed tab, and for "finish". */
+  isSavedOnly?: boolean;
+}
 
 export interface RunPorts {
   ask: (input: AskInput) => Promise<Answer>;
@@ -64,7 +106,7 @@ export interface RunPorts {
   priceOf: (model: string) => Price;
   /** True after "Stop": no new call starts. A call that is on its way is paid, so its answer is kept. */
   isStopped: () => boolean;
-  onPart: (index: number, step: PartStep) => void;
+  onPart: (index: number, progress: PartProgress) => void;
   onSpent: () => void;
 }
 
@@ -89,7 +131,8 @@ const ATTEMPTS = 2;
 /** A part that keeps too few exercises is written once more. */
 const PART_VERSIONS = 2;
 const ROUNDS = 2;
-const MAX_TOKENS = { plan: 8000, part: 32_000, solve: 12_000, rule: 24_000 };
+/** About twice the largest answer of the real runs. The limit of a course reserves this much for each call. */
+export const MAX_TOKENS = { plan: 6000, part: 24_000, solve: 8000, rule: 8000 };
 
 function readAnswer<Schema extends z.ZodType>(schema: Schema, text: string): z.infer<Schema> | null {
   try {
@@ -123,12 +166,17 @@ function createBudget(state: MakerState) {
   };
 }
 
-export function createRun(state: MakerState, ports: RunPorts) {
+function keyOf(item: ItemDraft): string {
+  return item.type === 'choose' ? item.answer : (item.answers[0] ?? '');
+}
+
+export function createRun(state: MakerState, ports: RunPorts, { isSavedOnly = false }: RunOptions = {}) {
   const budget = createBudget(state);
   const { wish } = state;
+  const lastOf = new Map<number, PartProgress>();
 
   async function attempt<Schema extends z.ZodType>({ step, tier, schema, prompt, maxTokens }: CallInput<Schema>) {
-    if (ports.isStopped()) throw new MakerStop('stopped');
+    if (isSavedOnly || ports.isStopped()) throw new MakerStop('stopped');
     const model = state.models[tier];
     const price = ports.priceOf(model);
     const jsonSchema = z.toJSONSchema(schema);
@@ -141,7 +189,7 @@ export function createRun(state: MakerState, ports: RunPorts) {
       const answer = await ports.ask({ step, model, schema: jsonSchema, prompt, effort: 'medium', maxTokens });
       state.spentUsd += answer.usd;
       ports.onSpent();
-      return answer;
+      return { ...answer, model };
     } finally {
       budget.release(worst);
     }
@@ -155,7 +203,10 @@ export function createRun(state: MakerState, ports: RunPorts) {
     for (let tries = 1; ; tries += 1) {
       const answer = await attempt(input);
       const read = answer.ok ? readAnswer(input.schema, answer.text) : null;
-      if (answer.ok && read !== null) state.answers[input.step] = answer.text;
+      if (answer.ok && read !== null) {
+        state.answers[input.step] = answer.text;
+        state.writers[input.step] = answer.model;
+      }
       // Also after a failed call: what it cost must not be forgotten.
       await ports.save(state);
       if (read !== null) return read;
@@ -170,38 +221,48 @@ export function createRun(state: MakerState, ports: RunPorts) {
   }
 
   /** One writing of one part, with its rounds of checks. null when too little of it is left. */
-  async function writePart(course: PlanDraft, index: number, version: number) {
+  async function writePart(course: PlanDraft, index: number, version: number): Promise<MadePart | null> {
     const name = `${index + 1}.${version}`;
-    ports.onPart(index, 'writing');
+    const { rewrite } = state;
+    const prefix = rewrite === null ? `${index + 1}.` : newItemPrefix(rewrite.course, index);
+    let progress: PartProgress = { ...NOT_STARTED, step: 'writing' };
+    const report = (next: Partial<PartProgress>): void => {
+      progress = { ...progress, ...next };
+      lastOf.set(index, progress);
+      ports.onPart(index, progress);
+    };
+    report({});
+    const steps = [`part:${name}`];
     const draft = await call({
       step: `part:${name}`,
       tier: 'advanced',
       schema: partDraft,
-      prompt: partPrompt({ wish, plan: course, index }),
+      prompt: partPrompt({ wish, plan: course, index, note: rewrite?.note }),
       maxTokens: MAX_TOKENS.part,
     });
     const mistakes = draft.mistakes.map((mistake) => mistakeId(mistake.id));
     const items = new Map<string, ItemDraft>(
-      draft.items.map((item, place) => [`${index + 1}.${String(place + 1).padStart(2, '0')}`, withCleanIds(item)]),
+      draft.items.map((item, place) => [`${prefix}${String(place + 1).padStart(2, '0')}`, withCleanIds(item)]),
     );
     const solved = new Set<string>();
     const changed = new Set<string>();
+    /** The last answer of the second reader that did not agree, by the id of the exercise. */
+    const given = new Map<string, string | null>();
+    const changes = new Map<string, PartChange>();
+    const tell = (step: PartStep): void =>
+      report({ step, written: draft.items.length, solved: solved.size, changed: changed.size, leftOut: draft.items.length - items.size, changes: [...changes.values()] });
 
-    let open = [...items.keys()];
-    for (let round = 1; round <= ROUNDS && open.length > 0; round += 1) {
-      ports.onPart(index, 'solving');
+    /** Asks the second reader and returns what speaks against each exercise. */
+    async function solve(open: readonly string[], round: number): Promise<Doubt[]> {
+      tell('solving');
       const tasks = open.flatMap((id) => {
         const item = items.get(id);
         return item === undefined ? [] : [solverTask(id, item)];
       });
-      const solutions = await call({
-        step: `solve:${name}.${round}`,
-        tier: 'fast',
-        schema: solverDraft,
-        prompt: solverPrompt({ wish, tasks }),
-        maxTokens: MAX_TOKENS.solve,
-      });
-      const doubts: Doubt[] = open.flatMap((id) => {
+      const step = `solve:${name}.${round}`;
+      const solutions = await call({ step, tier: 'fast', schema: solverDraft, prompt: solverPrompt({ wish, tasks }), maxTokens: MAX_TOKENS.solve });
+      steps.push(step);
+      return open.flatMap((id) => {
         const item = items.get(id);
         if (item === undefined) return [];
         const exercise = toExercise({ id, item, explainIn: wish.explainIn });
@@ -211,92 +272,161 @@ export function createRun(state: MakerState, ports: RunPorts) {
         const agrees = isSolved(checked) && !isNamedWrong(checked);
         if (agrees) solved.add(id);
         const found = itemFaults({ id, item, wish, mistakes });
-        if (!agrees) found.push(`the second reader answered: ${answers.join(' / ') || 'nothing'}`);
+        if (!agrees) {
+          given.set(id, answers[0] ?? null);
+          found.push(`the second reader answered: ${answers.join(' / ') || 'nothing'}`);
+        }
         if (solution?.remark) found.push(`the second reader says: ${solution.remark}`);
         return found.length === 0 ? [] : [{ id, item, found: found.join('. ') }];
       });
+    }
+
+    const note = (id: string, item: ItemDraft, reason: string | null, isLeftOut: boolean): void => {
+      changes.set(id, { given: given.get(id) ?? null, key: keyOf(item), reason, isLeftOut });
+    };
+
+    let open = [...items.keys()];
+    for (let round = 1; round <= ROUNDS && open.length > 0; round += 1) {
+      const doubts = await solve(open, round);
+      open = [];
       if (doubts.length === 0) break;
 
-      ports.onPart(index, 'ruling');
-      const { rulings } = await call({
-        step: `rule:${name}.${round}`,
-        tier: 'advanced',
-        schema: rulingDraft,
-        prompt: rulingPrompt({ wish, part: draft, doubts }),
-        maxTokens: MAX_TOKENS.rule,
-      });
-      open = [];
-      for (const { id } of doubts) {
+      tell('ruling');
+      const step = `rule:${name}.${round}`;
+      const { rulings } = await call({ step, tier: 'advanced', schema: rulingDraft, prompt: rulingPrompt({ wish, part: draft, doubts }), maxTokens: MAX_TOKENS.rule });
+      steps.push(step);
+      for (const { id, item } of doubts) {
         const ruling = rulings.find((entry) => entry.id === id);
         if (ruling?.ruling === 'keep') continue;
         solved.delete(id);
-        if (ruling?.ruling === 'replace' && ruling.item !== null) {
-          items.set(id, withCleanIds(ruling.item));
-          changed.add(id);
-          open.push(id);
+        const replacement = ruling?.ruling === 'replace' ? ruling.item : null;
+        note(id, item, ruling?.because || null, replacement === null);
+        if (replacement === null) {
+          items.delete(id);
+          changed.delete(id);
           continue;
         }
-        items.delete(id);
+        items.set(id, withCleanIds(replacement));
+        changed.add(id);
+        open.push(id);
       }
     }
 
-    const kept: OwnItem[] = [...items].flatMap(([id, item]) =>
-      itemFaults({ id, item, wish, mistakes }).length === 0 ? [toOwnItem(id, item)] : [],
-    );
+    // What the last round wrote anew has not been solved yet. Nothing goes into a course unsolved after a doubt.
+    if (open.length > 0) {
+      for (const { id, item } of await solve(open, ROUNDS + 1)) {
+        note(id, item, null, true);
+        items.delete(id);
+        changed.delete(id);
+        solved.delete(id);
+      }
+    }
+
+    const kept: OwnItem[] = [];
+    for (const [id, item] of items) {
+      if (itemFaults({ id, item, wish, mistakes }).length === 0) kept.push(toOwnItem(id, item));
+      else {
+        note(id, item, null, true);
+        items.delete(id);
+        changed.delete(id);
+        solved.delete(id);
+      }
+    }
+    tell('solving');
     if (kept.length < ITEMS_PER_PART.min) return null;
     const planned = course.parts[index];
     const part = toOwnPart({ number: index + 1, title: planned?.title ?? '', goal: planned?.goal ?? '', draft, items: kept });
     if (part === null) return null;
-    return {
+    const modelsOf = (kind: (step: string) => boolean): string[] =>
+      steps.filter(kind).flatMap((step) => (state.writers[step] === undefined ? [] : [state.writers[step]]));
+    const made = {
+      index,
       part,
       solvedBlind: part.items.filter((item) => solved.has(item.id)).length,
       changed: part.items.filter((item) => changed.has(item.id)).length,
       dropped: draft.items.length - part.items.length,
+      advanced: modelsOf((step) => !step.startsWith('solve:')),
+      fast: modelsOf((step) => step.startsWith('solve:')),
     };
+    report({ step: 'done', solved: made.solvedBlind, changed: made.changed, leftOut: made.dropped });
+    return made;
   }
 
-  async function makePart(course: PlanDraft, index: number) {
+  async function makePart(course: PlanDraft, index: number): Promise<MadePart> {
     try {
       for (let version = 1; version <= PART_VERSIONS; version += 1) {
         const made = await writePart(course, index, version);
-        if (made === null) continue;
-        ports.onPart(index, 'done');
-        return made;
+        if (made !== null) return made;
       }
-      state.failedParts.push(index);
-      await ports.save(state);
+      if (!state.failedParts.includes(index)) {
+        state.failedParts.push(index);
+        if (!isSavedOnly) await ports.save(state);
+      }
       throw new MakerStop('part-failed');
     } catch (cause) {
-      ports.onPart(index, 'failed');
+      // Read from saved answers, a part that was not finished is only waiting.
+      const isWaiting = isSavedOnly && !state.failedParts.includes(index);
+      ports.onPart(index, { ...(lastOf.get(index) ?? NOT_STARTED), step: isWaiting ? 'waiting' : 'failed' });
       throw cause;
     }
   }
 
-  /** All parts at the same time, then the course. Throws the MakerStop of the first part that failed. */
-  async function make(): Promise<OwnCourse> {
-    const course = await plan();
-    if (course.answer !== 'course') throw new MakerStop('refused');
+  async function makeParts(course: PlanDraft) {
+    const all = course.parts.slice(0, OWN_COURSE_PARTS).map((_part, index) => index);
+    const rewritten = state.rewrite === null ? null : state.rewrite.course.parts.findIndex((part) => part.id === state.rewrite?.partId);
     // Every part ends before this does, so that no answer arrives after the run has said it stopped.
-    const ended = await Promise.allSettled(course.parts.slice(0, 4).map((_part, index) => makePart(course, index)));
-    const failed = ended.find((result) => result.status === 'rejected');
-    if (failed !== undefined) throw failed.reason;
-    const made = ended.flatMap((result) => (result.status === 'fulfilled' ? [result.value] : []));
-    const parts: OwnPart[] = made.map((result) => result.part);
+    return Promise.allSettled((rewritten === null ? all : [rewritten]).map((index) => makePart(course, index)));
+  }
+
+  function assemble(course: PlanDraft, made: readonly MadePart[]): OwnCourse {
     const total = (count: 'solvedBlind' | 'changed' | 'dropped'): number => made.reduce((sum, result) => sum + result[count], 0);
-    const built = buildCourse({
-      courseId: state.courseId,
-      day: state.day,
-      wish,
-      head: course,
-      parts,
-      madeBy: { ...state.models, promptVersion: PROMPT_VERSION },
-      checked: { solvedBlind: total('solvedBlind'), changed: total('changed'), dropped: total('dropped') },
-    });
+    const [first] = made;
+    const { rewrite } = state;
+    const planner = state.writers.plan === undefined ? [] : [state.writers.plan];
+    const built =
+      rewrite !== null && first !== undefined
+        ? withNewPart(rewrite.course, first.index, first)
+        : buildCourse({
+            courseId: state.courseId,
+            day: state.day,
+            wish,
+            head: course,
+            parts: made.map((result): OwnPart => result.part),
+            madeBy: {
+              advanced: joinNames([...planner, ...made.flatMap((result) => result.advanced)]),
+              fast: joinNames(made.flatMap((result) => result.fast)) || null,
+              promptVersion: PROMPT_VERSION,
+            },
+            checked: { solvedBlind: total('solvedBlind'), changed: total('changed'), dropped: total('dropped') },
+          });
     if (built === null) throw new MakerStop('unreadable');
     return built;
   }
 
-  return { plan, make };
+  async function coursePlan(): Promise<PlanDraft> {
+    const course = await plan();
+    if (course.answer !== 'course') throw new MakerStop('refused');
+    return course;
+  }
+
+  /** All parts at the same time, then the course. Throws the MakerStop of the first part that failed. */
+  async function make(): Promise<OwnCourse> {
+    const course = await coursePlan();
+    const ended = await makeParts(course);
+    const failed = ended.find((result) => result.status === 'rejected');
+    if (failed !== undefined) throw failed.reason;
+    return assemble(course, ended.flatMap((result) => (result.status === 'fulfilled' ? [result.value] : [])));
+  }
+
+  /** The course of the parts that the saved answers make whole. Also tells the progress of every part. */
+  async function ready(): Promise<OwnCourse> {
+    const course = await coursePlan();
+    const made = (await makeParts(course)).flatMap((result) => (result.status === 'fulfilled' ? [result.value] : []));
+    if (made.length === 0) throw new MakerStop('part-failed');
+    return assemble(course, made);
+  }
+
+  return { plan, make, ready };
 }
 
 /** Drops the answers of the parts that failed, so that "try again" writes them anew. What they cost stays counted. */
@@ -306,12 +436,4 @@ export function forgetFailedParts(state: MakerState): void {
   state.answers = Object.fromEntries(
     Object.entries(state.answers).filter(([step]) => !names.has(/^(?:part|solve|rule):(\d+)\./u.exec(step)?.[1] ?? '')),
   );
-}
-
-/** A guess before "go", from what the runs of docs/own-courses.md used. It is no promise. */
-export function estimateUsd({ parts, advanced, fast }: { parts: number; advanced: Price; fast: Price }): number {
-  const write = 3000 * advanced.prompt + 9000 * advanced.completion;
-  const solve = 3000 * fast.prompt + 3000 * fast.completion;
-  const rule = 2000 * advanced.prompt + 1500 * advanced.completion;
-  return parts * (write + solve + rule);
 }

@@ -8,6 +8,7 @@ export const WISH: CourseWish = { request: 'the ending -de', lang: 'tr', explain
 export const PLAN: PlanDraft = {
   answer: 'course',
   reply: null,
+  choices: null,
   title: 'Where something is',
   goal: 'Say where a thing is.',
   name: 'bulunma durumu, locative',
@@ -60,13 +61,16 @@ export function newState(overrides: Partial<MakerState> = {}): MakerState {
     version: 1,
     courseId: 'abcdefgh12345678',
     day: '2026-12-26',
+    startedAt: 0,
     wish: WISH,
     models: { advanced: 'a/writer', fast: 'b/solver' },
     limitUsd: 2,
     spentUsd: 0,
     approved: true,
     failedParts: [],
+    rewrite: null,
     answers: {},
+    writers: {},
     ...overrides,
   };
 }

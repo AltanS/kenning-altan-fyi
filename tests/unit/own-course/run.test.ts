@@ -7,6 +7,8 @@ import { fakePorts, HAPPY, newState, PART, PLAN, solutions } from './fixtures';
 
 const stoppedWith = (problem: string) => (cause: Error) => cause instanceof MakerStop && cause.problem === problem;
 
+const onlyFirst = (answers: string[]) => ({ solved: [{ id: '1.01', answers, remark: null }] });
+
 describe('the run of a course', () => {
   it('ends with a course that the schema of the file reads, and counts the money', async () => {
     const state = newState();
@@ -47,6 +49,25 @@ describe('the run of a course', () => {
     assert.ok(asked.includes('rule:1.1.1'));
     assert.equal(course.checked.dropped, 1);
     assert.equal(course.parts[0]?.items.length, 9);
+  });
+
+  it('solves what the last round wrote anew, and leaves it out when it is not solved', async () => {
+    const [first] = PART.items;
+    const replaced = (round: string) => ({ rulings: [{ id: '1.01', ruling: 'replace', because: round, item: first }] });
+    const { ports, asked } = fakePorts({
+      ...HAPPY,
+      'solve:1.1.1': solutions((id) => (id === '1.01' ? ['gidiyor'] : ['oturuyor'])),
+      'rule:1.1.1': replaced('first'),
+      'solve:1.1.2': onlyFirst(['gidiyor']),
+      'rule:1.1.2': replaced('second'),
+      'solve:1.1.3': onlyFirst(['kalıyor']),
+    });
+
+    const course = await createRun(newState(), ports).make();
+
+    assert.equal(asked.at(-1), 'solve:1.1.3');
+    assert.equal(course.parts[0]?.items.length, 9);
+    assert.deepEqual(course.checked, { solvedBlind: 9, changed: 0, dropped: 1, readBy: null });
   });
 
   it('writes a part with too few exercises once more, then says that it failed', async () => {

@@ -13,9 +13,11 @@ export interface MakerSnapshot {
   run: RunView | null;
   /** Why the last thing about the account did not work. */
   accountProblem: MakerProblem | null;
+  /** The answer to the last "price". */
+  price: Extract<MakerEvent, { type: 'price' }> | null;
 }
 
-const EMPTY: MakerSnapshot = { account: null, run: null, accountProblem: null };
+const EMPTY: MakerSnapshot = { account: null, run: null, accountProblem: null, price: null };
 
 let worker: Worker | null = null;
 let snapshot = EMPTY;
@@ -31,6 +33,7 @@ function start(): Worker {
   worker = new Worker(new URL('./worker/own-course-maker.worker.ts', import.meta.url), { type: 'module' });
   worker.addEventListener('message', ({ data }: MessageEvent<MakerEvent>) => {
     if (data.type === 'run') set({ ...snapshot, run: data.run });
+    else if (data.type === 'price') set({ ...snapshot, price: data });
     else set({ ...snapshot, account: data.account, accountProblem: data.problem });
   });
   worker.postMessage({ type: 'open', database: OPEN_DATABASE } satisfies MakerCommand, []);
