@@ -87,14 +87,14 @@ ex: Please wait ten *seconds*. | Warte bitte zehn *Sekunden*. | Espera diez *seg
 de: pl Sekunden
 
 [noon]
-ex: The shop closes at *noon*. | Das Geschäft schließt am *Mittag*. | La tienda cierra al *mediodía*. | Dükkân *öğlen* kapanıyor.
+ex: The shop closes at *noon*. | Das Geschäft schließt am *Mittag*. | La tienda cierra al *mediodía*. | Dükkân *öğle* vakti kapanıyor.
 en: also midday; pl -
 de: pl Mittage
 tr: var öğlen
 
 [quarter]
 ex: It's a *quarter* past three. | Es ist *Viertel* nach drei. | Son las tres y *cuarto*. | Saat üçü *çeyrek* geçiyor.
-de: also Viertelstunde; pl Viertel
+de: near Viertelstunde; pl Viertel
 
 [half-past]
 # German counts to the next hour: half past seven is halb acht.
@@ -106,14 +106,14 @@ tr: near yarım
 
 [last.previous]
 ex: *Last* week I was in Berlin. | *Letzte* Woche war ich in Berlin. | La semana *pasada* estuve en Berlín. | *Geçen* hafta Berlin'deydim.
-de: also letzte, letztes, letzten, vorige, vergangen
-es: also último
+de: also letzte, letztes, letzten, vorige, vergangene
+es: near último
 tr: near son
 
 [next]
 ex: I'm on holiday *next* week. | *Nächste* Woche habe ich Urlaub. | La *próxima* semana estoy de vacaciones. | *Gelecek* hafta tatildeyim.
 de: also nächste, nächstes, nächsten, kommende
-es: also siguiente, que viene
+es: also que viene; near siguiente
 tr: also önümüzdeki
 
 [day-after-tomorrow]
@@ -135,7 +135,7 @@ tr: also bu gece
 [already]
 ex: The shop is *already* closed. | Das Geschäft ist *schon* geschlossen. | La tienda *ya* está cerrada. | Dükkân *çoktan* kapandı.
 de: also bereits
-tr: also şimdiden, zaten
+tr: also şimdiden; near zaten
 
 [once]
 ex: I swim *once* a week. | Ich schwimme *einmal* in der Woche. | Nado *una vez* a la semana. | Haftada *bir kez* yüzüyorum.
@@ -202,7 +202,7 @@ en: also till
 
 [last.verb]
 ex: The film *lasts* two hours. | Der Film *dauert* zwei Stunden. | La película *dura* dos horas. | Film iki saat *sürüyor*.
-en: also take
+en: near take
 
 [calendar]
 ex: The *calendar* is on the wall. | Der *Kalender* hängt an der Wand. | El *calendario* está en la pared. | *Takvim* duvarda.
@@ -210,10 +210,10 @@ de: pl Kalender
 
 [public-holiday]
 ex: Tomorrow is a *public holiday*. | Morgen ist ein *Feiertag*. | Mañana es *día festivo*. | Yarın *resmî tatil*.
-en: also bank holiday, holiday
+en: also bank holiday; near holiday
 de: pl Feiertage
-es: also festivo, feriado; near fiesta
-tr: also bayram; near tatil; var resmi tatil
+es: also festivo, feriado, fiesta
+tr: near tatil, bayram; var resmi tatil
 
 [christmas]
 ex: The children love *Christmas*. | Die Kinder lieben *Weihnachten*. | A los niños les encanta la *Navidad*. | Çocuklar *Noel*'i çok seviyor.
@@ -244,7 +244,7 @@ tr: also gecikmek
 [hurry]
 ex: She always *hurries*. | Sie *beeilt sich* immer. | Siempre *se da prisa*. | Her zaman *acele ediyor*.
 en: also hurry up
-es: also apurarse, apresurarse
+es: also apresurarse; near apurarse
 tr: also çabuk olmak
 
 [go-to-bed]

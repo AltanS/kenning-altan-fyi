@@ -46,6 +46,7 @@
   },
   {
     "id": "there-is", "topic": "qualities", "band": 1, "pos": "phrase",
+    "hint": {"en":"a park in the town, for example","de":"zum Beispiel ein Park in der Stadt","es":"por ejemplo, un parque en la ciudad","tr":"örneğin şehirde bir park"},
     "words": {
       "en": {"lemma":"there is","forms":{"pl":"there |are|"},"also":["there are"]},
       "de": {"lemma":"es gibt","forms":{},"near":["da ist"],"variants":["gibt es"]},
@@ -209,7 +210,7 @@
       "en": {"lemma":"kind","forms":{},"also":["nice","friendly"]},
       "de": {"lemma":"nett","forms":{},"also":["freundlich","lieb"]},
       "tr": {"lemma":"nazik","forms":{},"also":["kibar"]},
-      "es": {"lemma":"amable","forms":{"f":"amable","pl":"amable|s|","f.pl":"amable|s|"},"also":["simpático"]}
+      "es": {"lemma":"amable","forms":{"f":"amable","pl":"amable|s|","f.pl":"amable|s|"},"near":["simpático"]}
     },
     "example": {"en":"The new doctor is very kind.","de":"Der neue Arzt ist sehr nett.","es":"El nuevo médico es muy amable.","tr":"Yeni doktor çok nazik."},
     "exampleForm": {"en":"kind","de":"nett","es":"amable","tr":"nazik"}
@@ -275,7 +276,7 @@
     "words": {
       "en": {"lemma":"black","forms":{}},
       "de": {"lemma":"schwarz","forms":{}},
-      "tr": {"lemma":"siyah","forms":{},"also":["kara"]},
+      "tr": {"lemma":"siyah","forms":{},"near":["kara"]},
       "es": {"lemma":"negro","forms":{"f":"negr|a|","pl":"negr|os|","f.pl":"negr|as|"}}
     },
     "example": {"en":"My bag is black.","de":"Meine Tasche ist schwarz.","es":"Mi bolso es negro.","tr":"Çantam siyah."},
@@ -298,7 +299,7 @@
       "en": {"lemma":"brown","forms":{}},
       "de": {"lemma":"braun","forms":{}},
       "tr": {"lemma":"kahverengi","forms":{}},
-      "es": {"lemma":"marrón","forms":{"f":"marrón","pl":"marr|o|n|es|","f.pl":"marr|o|n|es|"},"also":["café","castaño"]}
+      "es": {"lemma":"marrón","forms":{"f":"marrón","pl":"marr|o|n|es|","f.pl":"marr|o|n|es|"},"near":["castaño","café"]}
     },
     "example": {"en":"The horse is brown.","de":"Das Pferd ist braun.","es":"El caballo es marrón.","tr":"At kahverengi."},
     "exampleForm": {"en":"brown","de":"braun","es":"marrón","tr":"kahverengi"}
@@ -346,8 +347,8 @@
       "tr": {"lemma":"her şey","forms":{},"near":["hepsi"]},
       "es": {"lemma":"todo","forms":{}}
     },
-    "example": {"en":"Everything is expensive here.","de":"Alles ist hier teuer.","es":"Aquí todo es caro.","tr":"Burada her şey pahalı."},
-    "exampleForm": {"en":"Everything","de":"Alles","es":"todo","tr":"her şey"}
+    "example": {"en":"Everything is expensive here.","de":"Hier ist alles teuer.","es":"Aquí todo es caro.","tr":"Burada her şey pahalı."},
+    "exampleForm": {"en":"Everything","de":"alles","es":"todo","tr":"her şey"}
   },
   {
     "id": "full", "topic": "qualities", "band": 1, "pos": "adj",
@@ -410,7 +411,7 @@
   },
   {
     "id": "heavy", "topic": "qualities", "band": 1, "pos": "adj",
-    "hint": {"en":"many kilos","de":"viele Kilo","es":"de muchos kilos","tr":"çok kilolu"},
+    "hint": {"en":"many kilos","de":"viele Kilo","es":"de muchos kilos","tr":"kilosu çok"},
     "words": {
       "en": {"lemma":"heavy","forms":{}},
       "de": {"lemma":"schwer","forms":{}},
@@ -427,7 +428,7 @@
       "en": {"lemma":"quiet","forms":{}},
       "de": {"lemma":"ruhig","forms":{},"also":["leise","still"]},
       "tr": {"lemma":"sessiz","forms":{},"also":["sakin"]},
-      "es": {"lemma":"silencioso","forms":{"f":"silencios|a|","pl":"silencios|os|","f.pl":"silencios|as|"},"also":["tranquilo","callado"]}
+      "es": {"lemma":"silencioso","forms":{"f":"silencios|a|","pl":"silencios|os|","f.pl":"silencios|as|"},"also":["tranquilo"],"near":["callado"]}
     },
     "example": {"en":"At night the street is quiet.","de":"In der Nacht ist die Straße ruhig.","es":"Por la noche la calle está silenciosa.","tr":"Sokak gece sessiz."},
     "exampleForm": {"en":"quiet","de":"ruhig","es":"silenciosa","tr":"sessiz"}
@@ -495,7 +496,7 @@
     "words": {
       "en": {"lemma":"other","forms":{},"near":["another","different"]},
       "de": {"lemma":"anderer","forms":{},"also":["andere","anderes","anderen"],"near":["verschieden"]},
-      "tr": {"lemma":"diğer","forms":{},"also":["öbür","öteki","başka"]},
+      "tr": {"lemma":"diğer","forms":{},"also":["öbür","öteki"],"near":["başka"]},
       "es": {"lemma":"otro","forms":{"f":"otr|a|","pl":"otr|os|","f.pl":"otr|as|"}}
     },
     "example": {"en":"I'd like the other bag.","de":"Ich möchte die andere Tasche.","es":"Quiero el otro bolso.","tr":"Diğer çantayı istiyorum."},
@@ -514,7 +515,7 @@
   },
   {
     "id": "light.weight", "topic": "qualities", "band": 2, "pos": "adj",
-    "hint": {"en":"few kilos","de":"wenige Kilo","es":"de pocos kilos","tr":"az kilolu"},
+    "hint": {"en":"few kilos","de":"wenige Kilo","es":"de pocos kilos","tr":"kilosu az"},
     "words": {
       "en": {"lemma":"light","forms":{}},
       "de": {"lemma":"leicht","forms":{}},
@@ -553,11 +554,11 @@
     "hint": {"en":"a table or a wall","de":"ein Tisch oder eine Mauer","es":"una mesa o un muro","tr":"masa ya da duvar"},
     "words": {
       "en": {"lemma":"low","forms":{}},
-      "de": {"lemma":"niedrig","forms":{},"also":["tief"]},
+      "de": {"lemma":"niedrig","forms":{},"near":["tief"]},
       "tr": {"lemma":"alçak","forms":{},"near":["düşük"]},
       "es": {"lemma":"bajo","forms":{"f":"baj|a|","pl":"baj|os|","f.pl":"baj|as|"}}
     },
-    "example": {"en":"The table is too low.","de":"Der Tisch ist zu niedrig.","es":"La mesa es demasiado baja.","tr":"Masa çok alçak."},
+    "example": {"en":"The table is too low.","de":"Der Tisch ist zu niedrig.","es":"La mesa es demasiado baja.","tr":"Masa fazla alçak."},
     "exampleForm": {"en":"low","de":"niedrig","es":"baja","tr":"alçak"}
   },
   {
@@ -579,7 +580,7 @@
       "tr": {"lemma":"dar","forms":{}},
       "es": {"lemma":"estrecho","forms":{"f":"estrech|a|","pl":"estrech|os|","f.pl":"estrech|as|"},"also":["angosto"]}
     },
-    "example": {"en":"The stairs are too narrow.","de":"Die Treppe ist zu schmal.","es":"La escalera es demasiado estrecha.","tr":"Merdiven çok dar."},
+    "example": {"en":"The stairs are too narrow.","de":"Die Treppe ist zu schmal.","es":"La escalera es demasiado estrecha.","tr":"Merdiven fazla dar."},
     "exampleForm": {"en":"narrow","de":"schmal","es":"estrecha","tr":"dar"}
   },
   {
@@ -625,7 +626,7 @@
       "tr": {"lemma":"sert","forms":{}},
       "es": {"lemma":"duro","forms":{"f":"dur|a|","pl":"dur|os|","f.pl":"dur|as|"}}
     },
-    "example": {"en":"This bed is too hard.","de":"Dieses Bett ist zu hart.","es":"Esta cama es demasiado dura.","tr":"Bu yatak çok sert."},
+    "example": {"en":"This bed is too hard.","de":"Dieses Bett ist zu hart.","es":"Esta cama es demasiado dura.","tr":"Bu yatak fazla sert."},
     "exampleForm": {"en":"hard","de":"hart","es":"dura","tr":"sert"}
   },
   {
@@ -634,7 +635,7 @@
       "en": {"lemma":"soft","forms":{}},
       "de": {"lemma":"weich","forms":{}},
       "tr": {"lemma":"yumuşak","forms":{}},
-      "es": {"lemma":"blando","forms":{"f":"bland|a|","pl":"bland|os|","f.pl":"bland|as|"},"also":["suave"]}
+      "es": {"lemma":"blando","forms":{"f":"bland|a|","pl":"bland|os|","f.pl":"bland|as|"},"near":["suave"]}
     },
     "example": {"en":"The new sofa is very soft.","de":"Das neue Sofa ist sehr weich.","es":"El sofá nuevo es muy blando.","tr":"Yeni kanepe çok yumuşak."},
     "exampleForm": {"en":"soft","de":"weich","es":"blando","tr":"yumuşak"}
@@ -667,7 +668,7 @@
     "hint": {"en":"the colour","de":"die Farbe","es":"el color","tr":"renk"},
     "words": {
       "en": {"lemma":"pink","forms":{}},
-      "de": {"lemma":"rosa","forms":{},"also":["pink"]},
+      "de": {"lemma":"rosa","forms":{},"near":["pink"]},
       "tr": {"lemma":"pembe","forms":{}},
       "es": {"lemma":"rosa","forms":{"f":"rosa","pl":"rosas","f.pl":"rosas"},"also":["rosado"]}
     },
@@ -694,7 +695,7 @@
       "tr": {"lemma":"açık","forms":{}},
       "es": {"lemma":"claro","forms":{"f":"clar|a|","pl":"clar|os|","f.pl":"clar|as|"}}
     },
-    "example": {"en":"This blue is too light.","de":"Dieses Blau ist zu hell.","es":"Este azul es demasiado claro.","tr":"Bu mavi çok açık."},
+    "example": {"en":"This blue is too light.","de":"Dieses Blau ist zu hell.","es":"Este azul es demasiado claro.","tr":"Bu mavi fazla açık."},
     "exampleForm": {"en":"light","de":"hell","es":"claro","tr":"açık"}
   },
   {
@@ -702,7 +703,7 @@
     "words": {
       "en": {"lemma":"dark","forms":{}},
       "de": {"lemma":"dunkel","forms":{}},
-      "tr": {"lemma":"karanlık","forms":{},"also":["koyu"]},
+      "tr": {"lemma":"karanlık","forms":{},"near":["koyu"]},
       "es": {"lemma":"oscuro","forms":{"f":"oscur|a|","pl":"oscur|os|","f.pl":"oscur|as|"}}
     },
     "example": {"en":"This room is very dark.","de":"Dieses Zimmer ist sehr dunkel.","es":"Esta habitación es muy oscura.","tr":"Bu oda çok karanlık."},
@@ -713,8 +714,8 @@
     "words": {
       "en": {"lemma":"loud","forms":{},"also":["noisy"]},
       "de": {"lemma":"laut","forms":{}},
-      "tr": {"lemma":"gürültülü","forms":{},"also":["yüksek sesli"]},
-      "es": {"lemma":"ruidoso","forms":{"f":"ruidos|a|","pl":"ruidos|os|","f.pl":"ruidos|as|"},"also":["alto"]}
+      "tr": {"lemma":"gürültülü","forms":{},"near":["yüksek sesli"]},
+      "es": {"lemma":"ruidoso","forms":{"f":"ruidos|a|","pl":"ruidos|os|","f.pl":"ruidos|as|"},"near":["alto"]}
     },
     "example": {"en":"The street is very loud.","de":"Die Straße ist sehr laut.","es":"La calle es muy ruidosa.","tr":"Sokak çok gürültülü."},
     "exampleForm": {"en":"loud","de":"laut","es":"ruidosa","tr":"gürültülü"}
@@ -758,7 +759,7 @@
       "en": {"lemma":"lazy","forms":{}},
       "de": {"lemma":"faul","forms":{}},
       "tr": {"lemma":"tembel","forms":{}},
-      "es": {"lemma":"perezoso","forms":{"f":"perezos|a|","pl":"perezos|os|","f.pl":"perezos|as|"},"also":["vago","flojo"]}
+      "es": {"lemma":"perezoso","forms":{"f":"perezos|a|","pl":"perezos|os|","f.pl":"perezos|as|"},"also":["vago"],"near":["flojo"]}
     },
     "example": {"en":"Our cat is very lazy.","de":"Unsere Katze ist sehr faul.","es":"Nuestro gato es muy perezoso.","tr":"Kedimiz çok tembel."},
     "exampleForm": {"en":"lazy","de":"faul","es":"perezoso","tr":"tembel"}
@@ -890,7 +891,7 @@
     "id": "different", "topic": "qualities", "band": 2, "pos": "adj",
     "words": {
       "en": {"lemma":"different","forms":{}},
-      "de": {"lemma":"verschieden","forms":{},"also":["unterschiedlich","anders"]},
+      "de": {"lemma":"verschieden","forms":{},"also":["unterschiedlich"],"near":["anders"]},
       "tr": {"lemma":"farklı","forms":{},"also":["değişik"]},
       "es": {"lemma":"diferente","forms":{"f":"diferente","pl":"diferente|s|","f.pl":"diferente|s|"},"also":["distinto"]}
     },
@@ -902,7 +903,7 @@
     "words": {
       "en": {"lemma":"possible","forms":{}},
       "de": {"lemma":"möglich","forms":{}},
-      "tr": {"lemma":"mümkün","forms":{},"also":["olası"]},
+      "tr": {"lemma":"mümkün","forms":{},"near":["olası"]},
       "es": {"lemma":"posible","forms":{"f":"posible","pl":"posible|s|","f.pl":"posible|s|"}}
     },
     "example": {"en":"Is that possible?","de":"Ist das möglich?","es":"¿Es posible?","tr":"Bu mümkün mü?"},

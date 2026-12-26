@@ -53,7 +53,7 @@ es: near pez
 ex: There is no *rice* at home. | Zu Hause ist kein *Reis*. | No hay *arroz* en casa. | Evde *pirinç* yok.
 en: pl -
 de: pl -
-tr: also pilav
+tr: near pilav
 
 [pasta]
 ex: The children love *pasta*. | Die Kinder lieben *Nudeln*. | A los niños les encanta la *pasta*. | Çocuklar *makarnayı* çok seviyor.
@@ -107,14 +107,14 @@ en: pl -
 de: pl -
 
 [salt]
-ex: The soup has a lot of *salt*. | Die Suppe hat viel *Salz*. | La sopa tiene mucha *sal*. | Çorbada çok *tuz* var.
+ex: The soup has a lot of *salt*. | In der Suppe ist viel *Salz*. | La sopa tiene mucha *sal*. | Çorbada çok *tuz* var.
 en: pl -
 de: pl -
 
 [cake]
 ex: This *cake* is for your birthday. | Dieser *Kuchen* ist für deinen Geburtstag. | Esta *tarta* es para tu cumpleaños. | Bu *pasta* doğum günün için.
-de: also Torte; pl Kuchen
-es: also pastel, torta; near bizcocho
+de: near Torte; pl Kuchen
+es: near bizcocho, torta, pastel
 tr: near kek, tatlı
 
 [chocolate]
@@ -141,7 +141,7 @@ ex: The *food* here is very good. | Das *Essen* ist hier sehr gut. | Aquí la *c
 en: near meal
 de: pl -; near Lebensmittel
 es: near alimento
-tr: also yiyecek
+tr: near yiyecek
 
 [drink.verb]
 ex: What would you like to *drink*? | Was möchtest du *trinken*? | ¿Qué quieres *beber*? | Ne *içmek* istersin?

@@ -64,12 +64,12 @@ tr: also ebeveyn, anne ve baba
 [brother]
 ex: My *brother* works in Berlin. | Mein *Bruder* arbeitet in Berlin. | Mi *hermano* trabaja en Berlín. | *Erkek kardeşim* Berlin'de çalışıyor.
 de: pl Brüder
-tr: also abi, ağabey; near kardeş
+tr: near kardeş, abi, ağabey
 
 [sister]
 ex: My *sister* is at school. | Meine *Schwester* ist in der Schule. | Mi *hermana* está en la escuela. | *Kız kardeşim* okulda.
 de: pl Schwestern
-tr: also abla; near kardeş
+tr: near kardeş, abla
 
 [son]
 ex: My *son* is five years old. | Mein *Sohn* ist fünf Jahre alt. | Mi *hijo* tiene cinco años. | *Oğlum* beş yaşında.
@@ -118,13 +118,13 @@ tr: also dost
 
 [person]
 ex: How much does it cost per *person*? | Was kostet das pro *Person*? | ¿Cuánto cuesta por *persona*? | *Kişi* başı ne kadar?
-de: also Mensch; pl Personen
+de: near Mensch; pl Personen
 tr: near insan, kimse
 
 [people]
 ex: There are many *people* here. | Hier sind viele *Leute*. | Aquí hay mucha *gente*. | Burada çok *insan* var.
 de: also Menschen
-es: pl -; near personas
+es: also personas; pl -
 tr: also insan; near halk
 
 [neighbour]
@@ -144,7 +144,7 @@ ex: Are you *married*? | Sind Sie *verheiratet*? | ¿Está usted *casado*? | *Ev
 
 [meet.first]
 ex: I *met* Mia at a party. | Ich habe Mia auf einer Party *kennengelernt*. | *Conocí* a Mia en una fiesta. | Mia'yla bir partide *tanıştım*.
-en: also get to know
+en: near get to know
 de: near treffen
 es: near encontrar, quedar
 tr: near buluşmak
@@ -181,7 +181,7 @@ ex: On Sunday I *visit* my parents. | Am Sonntag *besuche* ich meine Eltern. | E
 [call.phone]
 ex: I want to *call* my mother. | Ich will meine Mutter *anrufen*. | Quiero *llamar* a mi madre. | Annemi *aramak* istiyorum.
 en: also phone, ring
-de: also telefonieren
+de: near telefonieren
 es: also telefonear
 tr: also telefon etmek
 

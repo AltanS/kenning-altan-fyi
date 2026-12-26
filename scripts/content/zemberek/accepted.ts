@@ -23,10 +23,16 @@ export interface AcceptedForm {
 
 export const ACCEPTED_FORMS: readonly AcceptedForm[] = [
   { form: 'sıcakladım', reason: 'everyday "I got hot" from sıcaklamak, which Zemberek has no dictionary entry for' },
+  { form: 'ebilmek', reason: 'the ending -ebilmek, the lemma of "can". Zemberek reads it only on a verb' },
 ];
 
 export const ACCEPTED_WORDS: readonly AcceptedWord[] = [
   { id: 'book.verb', lemma: 'ayırtmak', reason: CAUSATIVE },
+  {
+    id: 'brush-teeth',
+    lemma: 'dişlerini fırçalamak',
+    reason: 'the teeth go with the person (dişlerimi fırçalıyorum), and the check wants the first word of the lemma unchanged',
+  },
   { id: 'exchange.goods', lemma: 'değiştirmek', reason: CAUSATIVE },
   { id: 'hug.verb', lemma: 'sarılmak', reason: 'a reflexive that Zemberek has no dictionary entry for, forms like any regular verb' },
   { id: 'introduce', lemma: 'tanıştırmak', reason: CAUSATIVE },

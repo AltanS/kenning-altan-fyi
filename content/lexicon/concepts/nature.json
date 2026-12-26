@@ -106,7 +106,7 @@
       "en": {"lemma":"mountain","forms":{"pl":"mountain|s|"}},
       "de": {"lemma":"Berg","forms":{"pl":"Berg|e|","dat.pl":"Berg|en|"},"article":"der","gender":"m"},
       "tr": {"lemma":"dağ","forms":{"pl":"dağ|lar|","loc.sg":"dağ|da|","abl.sg":"dağ|dan|","acc.sg":"dağ|ı|","dat.sg":"dağ|a|","gen.sg":"dağ|ın|","poss.1sg":"dağ|ım|","poss.2sg":"dağ|ın|","poss.3sg":"dağ|ı|"}},
-      "es": {"lemma":"montaña","forms":{"pl":"montaña|s|"},"article":"la","gender":"f","also":["monte"]}
+      "es": {"lemma":"montaña","forms":{"pl":"montaña|s|"},"article":"la","gender":"f","near":["monte"]}
     },
     "example": {"en":"This mountain is very high.","de":"Dieser Berg ist sehr hoch.","es":"Esta montaña es muy alta.","tr":"Bu dağ çok yüksek."},
     "exampleForm": {"en":"mountain","de":"Berg","es":"montaña","tr":"dağ"}
@@ -354,9 +354,9 @@
     "id": "grass", "topic": "nature", "band": 2, "pos": "noun",
     "words": {
       "en": {"lemma":"grass","forms":{},"uncountable":true},
-      "de": {"lemma":"Gras","forms":{"pl":"Gr|ä|s|er|","dat.pl":"Gr|ä|s|ern|"},"article":"das","gender":"n","also":["Rasen"]},
+      "de": {"lemma":"Gras","forms":{"pl":"Gr|ä|s|er|","dat.pl":"Gr|ä|s|ern|"},"article":"das","gender":"n","near":["Rasen"]},
       "tr": {"lemma":"çimen","forms":{"pl":"çimen|ler|","loc.sg":"çimen|de|","abl.sg":"çimen|den|","acc.sg":"çimen|i|","dat.sg":"çimen|e|","gen.sg":"çimen|in|","poss.1sg":"çimen|im|","poss.2sg":"çimen|in|","poss.3sg":"çimen|i|"},"also":["çim"],"near":["ot"]},
-      "es": {"lemma":"hierba","forms":{"pl":"hierba|s|"},"article":"la","gender":"f","also":["césped","pasto"]}
+      "es": {"lemma":"hierba","forms":{"pl":"hierba|s|"},"article":"la","gender":"f","near":["césped","pasto"]}
     },
     "example": {"en":"The grass is very green.","de":"Das Gras ist sehr grün.","es":"La hierba está muy verde.","tr":"Çimen çok yeşil."},
     "exampleForm": {"en":"grass","de":"Gras","es":"hierba","tr":"Çimen"}
@@ -436,8 +436,8 @@
     "words": {
       "en": {"lemma":"nature","forms":{},"uncountable":true},
       "de": {"lemma":"Natur","forms":{},"article":"die","gender":"f","uncountable":true},
-      "tr": {"lemma":"doğa","forms":{"pl":"doğa|lar|","loc.sg":"doğa|da|","abl.sg":"doğa|dan|","acc.sg":"doğa|yı|","dat.sg":"doğa|ya|","gen.sg":"doğa|nın|","poss.1sg":"doğa|m|","poss.2sg":"doğa|n|","poss.3sg":"doğa|sı|"},"also":["tabiat"]},
-      "es": {"lemma":"naturaleza","forms":{"pl":"naturaleza|s|"},"article":"la","gender":"f"}
+      "tr": {"lemma":"doğa","forms":{"loc.sg":"doğa|da|","abl.sg":"doğa|dan|","acc.sg":"doğa|yı|","dat.sg":"doğa|ya|","gen.sg":"doğa|nın|","poss.1sg":"doğa|m|","poss.2sg":"doğa|n|","poss.3sg":"doğa|sı|"},"also":["tabiat"],"uncountable":true},
+      "es": {"lemma":"naturaleza","forms":{},"article":"la","gender":"f","uncountable":true}
     },
     "example": {"en":"The children love nature.","de":"Die Kinder lieben die Natur.","es":"A los niños les encanta la naturaleza.","tr":"Çocuklar doğayı çok seviyor."},
     "exampleForm": {"en":"nature","de":"Natur","es":"naturaleza","tr":"doğayı"}
@@ -560,7 +560,7 @@
     "words": {
       "en": {"lemma":"temperature","forms":{"pl":"temperature|s|"}},
       "de": {"lemma":"Temperatur","forms":{"pl":"Temperatur|en|","dat.pl":"Temperatur|en|"},"article":"die","gender":"f"},
-      "tr": {"lemma":"sıcaklık","forms":{"pl":"sıcaklık|lar|","loc.sg":"sıcaklık|ta|","abl.sg":"sıcaklık|tan|","acc.sg":"sıcaklığ|ı|","dat.sg":"sıcaklığ|a|","gen.sg":"sıcaklığ|ın|","poss.1sg":"sıcaklığ|ım|","poss.2sg":"sıcaklığ|ın|","poss.3sg":"sıcaklığ|ı|"},"also":["ısı"]},
+      "tr": {"lemma":"sıcaklık","forms":{"pl":"sıcaklık|lar|","loc.sg":"sıcaklık|ta|","abl.sg":"sıcaklık|tan|","acc.sg":"sıcaklığ|ı|","dat.sg":"sıcaklığ|a|","gen.sg":"sıcaklığ|ın|","poss.1sg":"sıcaklığ|ım|","poss.2sg":"sıcaklığ|ın|","poss.3sg":"sıcaklığ|ı|"},"near":["ısı"]},
       "es": {"lemma":"temperatura","forms":{"pl":"temperatura|s|"},"article":"la","gender":"f"}
     },
     "example": {"en":"The temperature is very high today.","de":"Die Temperatur ist heute sehr hoch.","es":"Hoy la temperatura es muy alta.","tr":"Sıcaklık bugün çok yüksek."},
@@ -606,7 +606,7 @@
       "en": {"lemma":"farm","forms":{"pl":"farm|s|"}},
       "de": {"lemma":"Bauernhof","forms":{"pl":"Bauernh|ö|f|e|","dat.pl":"Bauernh|ö|f|en|"},"article":"der","gender":"m","also":["Hof"]},
       "tr": {"lemma":"çiftlik","forms":{"pl":"çiftlik|ler|","loc.sg":"çiftlik|te|","abl.sg":"çiftlik|ten|","acc.sg":"çiftliğ|i|","dat.sg":"çiftliğ|e|","gen.sg":"çiftliğ|in|","poss.1sg":"çiftliğ|im|","poss.2sg":"çiftliğ|in|","poss.3sg":"çiftliğ|i|"}},
-      "es": {"lemma":"granja","forms":{"pl":"granja|s|"},"article":"la","gender":"f","also":["finca"]}
+      "es": {"lemma":"granja","forms":{"pl":"granja|s|"},"article":"la","gender":"f","near":["finca"]}
     },
     "example": {"en":"There are many animals on the farm.","de":"Auf dem Bauernhof gibt es viele Tiere.","es":"En la granja hay muchos animales.","tr":"Çiftlikte çok hayvan var."},
     "exampleForm": {"en":"farm","de":"Bauernhof","es":"granja","tr":"Çiftlikte"}
@@ -619,7 +619,7 @@
       "tr": {"lemma":"kıyı","forms":{"pl":"kıyı|lar|","loc.sg":"kıyı|da|","abl.sg":"kıyı|dan|","acc.sg":"kıyı|yı|","dat.sg":"kıyı|ya|","gen.sg":"kıyı|nın|","poss.1sg":"kıyı|m|","poss.2sg":"kıyı|n|","poss.3sg":"kıyı|sı|"},"also":["sahil"]},
       "es": {"lemma":"costa","forms":{"pl":"costa|s|"},"article":"la","gender":"f"}
     },
-    "example": {"en":"We live on the coast.","de":"Wir wohnen an der Küste.","es":"Vivimos en la costa.","tr":"Kıyıda oturuyoruz."},
+    "example": {"en":"We live on the coast.","de":"Wir wohnen an der Küste.","es":"Vivimos en la costa.","tr":"Kıyıda yaşıyoruz."},
     "exampleForm": {"en":"coast","de":"Küste","es":"costa","tr":"Kıyıda"}
   },
   {
@@ -642,7 +642,7 @@
       "tr": {"lemma":"yaprak","forms":{"pl":"yaprak|lar|","loc.sg":"yaprak|ta|","abl.sg":"yaprak|tan|","acc.sg":"yaprağ|ı|","dat.sg":"yaprağ|a|","gen.sg":"yaprağ|ın|","poss.1sg":"yaprağ|ım|","poss.2sg":"yaprağ|ın|","poss.3sg":"yaprağ|ı|"}},
       "es": {"lemma":"hoja","forms":{"pl":"hoja|s|"},"article":"la","gender":"f"}
     },
-    "example": {"en":"The leaves are yellow in autumn.","de":"Im Herbst sind die Blätter gelb.","es":"En otoño las hojas son amarillas.","tr":"Sonbaharda yapraklar sarı."},
+    "example": {"en":"The leaves are yellow in autumn.","de":"Im Herbst sind die Blätter gelb.","es":"En otoño las hojas están amarillas.","tr":"Sonbaharda yapraklar sarı."},
     "exampleForm": {"en":"leaves","de":"Blätter","es":"hojas","tr":"yapraklar"}
   },
   {
@@ -685,7 +685,7 @@
     "id": "rabbit", "topic": "nature", "band": 2, "pos": "noun",
     "words": {
       "en": {"lemma":"rabbit","forms":{"pl":"rabbit|s|"}},
-      "de": {"lemma":"Kaninchen","forms":{"pl":"Kaninchen","dat.pl":"Kaninchen"},"article":"das","gender":"n","also":["Hase"]},
+      "de": {"lemma":"Kaninchen","forms":{"pl":"Kaninchen","dat.pl":"Kaninchen"},"article":"das","gender":"n","near":["Hase"]},
       "tr": {"lemma":"tavşan","forms":{"pl":"tavşan|lar|","loc.sg":"tavşan|da|","abl.sg":"tavşan|dan|","acc.sg":"tavşan|ı|","dat.sg":"tavşan|a|","gen.sg":"tavşan|ın|","poss.1sg":"tavşan|ım|","poss.2sg":"tavşan|ın|","poss.3sg":"tavşan|ı|"}},
       "es": {"lemma":"conejo","forms":{"pl":"conejo|s|"},"article":"el","gender":"m","near":["liebre"]}
     },
@@ -777,7 +777,7 @@
       "en": {"lemma":"snake","forms":{"pl":"snake|s|"}},
       "de": {"lemma":"Schlange","forms":{"pl":"Schlange|n|","dat.pl":"Schlange|n|"},"article":"die","gender":"f"},
       "tr": {"lemma":"yılan","forms":{"pl":"yılan|lar|","loc.sg":"yılan|da|","abl.sg":"yılan|dan|","acc.sg":"yılan|ı|","dat.sg":"yılan|a|","gen.sg":"yılan|ın|","poss.1sg":"yılan|ım|","poss.2sg":"yılan|ın|","poss.3sg":"yılan|ı|"}},
-      "es": {"lemma":"serpiente","forms":{"pl":"serpiente|s|"},"article":"la","gender":"f","also":["culebra"]}
+      "es": {"lemma":"serpiente","forms":{"pl":"serpiente|s|"},"article":"la","gender":"f","near":["culebra"]}
     },
     "example": {"en":"There is a snake in the grass.","de":"Im Gras ist eine Schlange.","es":"Hay una serpiente en la hierba.","tr":"Çimende bir yılan var."},
     "exampleForm": {"en":"snake","de":"Schlange","es":"serpiente","tr":"yılan"}
@@ -788,7 +788,7 @@
       "en": {"lemma":"insect","forms":{"pl":"insect|s|"},"also":["bug"]},
       "de": {"lemma":"Insekt","forms":{"pl":"Insekt|en|","dat.pl":"Insekt|en|"},"article":"das","gender":"n"},
       "tr": {"lemma":"böcek","forms":{"pl":"böcek|ler|","loc.sg":"böcek|te|","abl.sg":"böcek|ten|","acc.sg":"böceğ|i|","dat.sg":"böceğ|e|","gen.sg":"böceğ|in|","poss.1sg":"böceğ|im|","poss.2sg":"böceğ|in|","poss.3sg":"böceğ|i|"}},
-      "es": {"lemma":"insecto","forms":{"pl":"insecto|s|"},"article":"el","gender":"m","also":["bicho"]}
+      "es": {"lemma":"insecto","forms":{"pl":"insecto|s|"},"article":"el","gender":"m","near":["bicho"]}
     },
     "example": {"en":"This insect has six legs.","de":"Dieses Insekt hat sechs Beine.","es":"Este insecto tiene seis patas.","tr":"Bu böceğin altı bacağı var."},
     "exampleForm": {"en":"insect","de":"Insekt","es":"insecto","tr":"böceğin"}
@@ -833,7 +833,7 @@
     "hint": {"en":"the sun","de":"die Sonne","es":"el sol","tr":"güneş"},
     "words": {
       "en": {"lemma":"shine","forms":{"pres.she":"shine|s|","ing":"shin|ing|","past":"sh|o|ne","part":"sh|o|ne"}},
-      "de": {"lemma":"scheinen","forms":{"pres.ich":"schein|e|","pres.du":"schein|st|","pres.er":"schein|t|","pres.wir":"schein|en|","pres.ihr":"schein|t|","pres.sie":"schein|en|","part":"|ge|sch|ie|n|en|"},"also":["leuchten"],"aux":"haben"},
+      "de": {"lemma":"scheinen","forms":{"pres.ich":"schein|e|","pres.du":"schein|st|","pres.er":"schein|t|","pres.wir":"schein|en|","pres.ihr":"schein|t|","pres.sie":"schein|en|","part":"|ge|sch|ie|n|en|"},"near":["leuchten"],"aux":"haben"},
       "tr": {"lemma":"parlamak","forms":{"yor.1sg":"parl|ıyorum|","yor.2sg":"parl|ıyorsun|","yor.3sg":"parl|ıyor|","yor.1pl":"parl|ıyoruz|","yor.2pl":"parl|ıyorsunuz|","yor.3pl":"parl|ıyorlar|","neg.yor.3sg":"parla|mıyor|","past.1sg":"parla|dım|","past.2sg":"parla|dın|","past.3sg":"parla|dı|","past.1pl":"parla|dık|","past.2pl":"parla|dınız|","past.3pl":"parla|dılar|","inf":"parla|mak|"}},
       "es": {"lemma":"brillar","forms":{"pres.yo":"brill|o|","pres.tu":"brill|as|","pres.el":"brill|a|","pres.nosotros":"brill|amos|","pres.vosotros":"brill|áis|","pres.ellos":"brill|an|","indef.yo":"brill|é|","indef.tu":"brill|aste|","indef.el":"brill|ó|","indef.nosotros":"brill|amos|","indef.vosotros":"brill|asteis|","indef.ellos":"brill|aron|","part":"brill|ado|","ger":"brill|ando|"}}
     },
@@ -845,7 +845,7 @@
     "words": {
       "en": {"lemma":"environment","forms":{},"uncountable":true},
       "de": {"lemma":"Umwelt","forms":{},"article":"die","gender":"f","uncountable":true},
-      "tr": {"lemma":"çevre","forms":{"pl":"çevre|ler|","loc.sg":"çevre|de|","abl.sg":"çevre|den|","acc.sg":"çevre|yi|","dat.sg":"çevre|ye|","gen.sg":"çevre|nin|","poss.1sg":"çevre|m|","poss.2sg":"çevre|n|","poss.3sg":"çevre|si|"}},
+      "tr": {"lemma":"çevre","forms":{"loc.sg":"çevre|de|","abl.sg":"çevre|den|","acc.sg":"çevre|yi|","dat.sg":"çevre|ye|","gen.sg":"çevre|nin|","poss.1sg":"çevre|m|","poss.2sg":"çevre|n|","poss.3sg":"çevre|si|"},"uncountable":true},
       "es": {"lemma":"medio ambiente","forms":{},"article":"el","gender":"m","variants":["medioambiente"],"uncountable":true}
     },
     "example": {"en":"We want to protect the environment.","de":"Wir wollen die Umwelt schützen.","es":"Queremos proteger el medio ambiente.","tr":"Çevreyi korumak istiyoruz."},

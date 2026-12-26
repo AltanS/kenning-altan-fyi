@@ -9,10 +9,10 @@ ex: The dog *is called* Max. | Der Hund *heißt* Max. | El perro *se llama* Max.
 en: as verb; pres.i am called; pres.you are called; pres.we are called; pres.they are called
 de: as verb
 es: as verb
-tr: also ismi olmak, adı, denmek
+tr: also ismi olmak, adı; near denmek
 
 [live.alive]
-ex: Elephants *live* for a very long time. | Elefanten *leben* sehr lange. | Los elefantes *viven* muchos años. | Filler uzun yıllar *yaşıyor*.
+ex: Elephants *live* for a very long time. | Elefanten *leben* sehr lange. | Los elefantes *viven* muchos años. | Filler uzun yıllar *yaşar*.
 en: also be alive
 de: also am Leben sein; near wohnen
 es: also estar vivo
@@ -36,7 +36,7 @@ de: also Enkel, Enkelin; pl Enkelkinder
 es: also nieta
 
 [siblings]
-ex: Do you have any *siblings*? | Hast du *Geschwister*? | ¿Tienes *hermanos*? | *Kardeşlerin* var mı?
+ex: How old are your *siblings*? | Wie alt sind deine *Geschwister*? | ¿Cuántos años tienen tus *hermanos*? | *Kardeşlerin* kaç yaşında?
 en: also brothers and sisters
 de: also Brüder und Schwestern
 es: also hermanos y hermanas
@@ -44,14 +44,14 @@ tr: also kardeş
 
 [guest]
 ex: The *guests* are coming today. | Die *Gäste* kommen heute. | Los *invitados* vienen hoy. | *Misafirler* bugün geliyor.
-en: also visitor
+en: near visitor
 de: near Besucher; pl Gäste
 es: also invitada; near huésped, visita
 tr: also konuk
 
 [couple]
 ex: They are a happy *couple*. | Sie sind ein glückliches *Paar*. | Son una *pareja* feliz. | Onlar mutlu bir *çift*.
-de: also Pärchen, Ehepaar; pl Paare
+de: also Pärchen; near Ehepaar; pl Paare
 
 [boyfriend]
 ex: Her *boyfriend* plays the guitar. | Ihr *Freund* spielt Gitarre. | Su *novio* toca la guitarra. | *Erkek arkadaşı* gitar çalıyor.
@@ -66,14 +66,14 @@ tr: also sevgili
 [adult]
 ex: This film is only for *adults*. | Dieser Film ist nur für *Erwachsene*. | Esta película es solo para *adultos*. | Bu film sadece *yetişkinler* için.
 en: also grown-up
-de: also Erwachsener; pl Erwachsene
+de: also Erwachsener; pl Erwachsenen
 es: also adulta
 
 [teenager]
 ex: *Teenagers* sleep a lot. | *Teenager* schlafen viel. | Los *adolescentes* duermen mucho. | *Ergenler* çok uyuyor.
 en: also teen
 de: also Jugendliche, Jugendlicher; pl Teenager
-tr: also genç
+tr: near genç
 
 [group]
 ex: The *group* is very small. | Die *Gruppe* ist sehr klein. | El *grupo* es muy pequeño. | *Grup* çok küçük.
@@ -93,7 +93,7 @@ en: also get married
 ex: The *wedding* is on Saturday. | Die *Hochzeit* ist am Samstag. | La *boda* es el sábado. | *Düğün* cumartesi günü.
 de: pl Hochzeiten
 es: also casamiento
-tr: also nikâh
+tr: near nikâh
 
 [be-born]
 ex: I *was born* in Berlin. | Ich bin in Berlin *geboren*. | *Nací* en Berlín. | Berlin'de *doğdum*.
@@ -106,9 +106,9 @@ es: also criarse
 
 [die]
 ex: Our old cat *died* yesterday. | Unsere alte Katze ist gestern *gestorben*. | Nuestra gata vieja *murió* ayer. | Yaşlı kedimiz dün *öldü*.
-en: also pass away
-es: also fallecer
-tr: also vefat etmek
+en: near pass away
+es: near fallecer
+tr: near vefat etmek
 
 [surname]
 ex: What is your *surname*? | Wie ist dein *Nachname*? | ¿Cuál es tu *apellido*? | *Soyadın* ne?
@@ -117,17 +117,17 @@ de: also Familienname; pl Nachnamen; acc.sg Nachnamen
 tr: also soyisim
 
 [conversation]
-ex: The *conversation* is very interesting. | Das *Gespräch* ist sehr interessant. | La *conversación* es muy interesante. | *Konuşma* çok ilginç.
-en: also talk, chat
+ex: The *conversation* is very interesting. | Das *Gespräch* ist sehr interessant. | La *conversación* es muy interesante. | *Sohbet* çok ilginç.
+en: also chat; near talk
 de: also Unterhaltung; pl Gespräche
 es: also charla
-tr: also sohbet
+tr: near konuşma
 
 [chat.verb]
 ex: We often *chat* in the kitchen. | Wir *plaudern* oft in der Küche. | *Charlamos* a menudo en la cocina. | Sık sık mutfakta *sohbet ediyoruz*.
-en: also talk
-de: also sich unterhalten, quatschen, chatten
-es: also platicar, chatear
+en: near talk
+de: also sich unterhalten, quatschen; near chatten
+es: also platicar; near chatear
 tr: also çene çalmak; near konuşmak
 
 [tell]
@@ -145,7 +145,7 @@ tr: also selam vermek
 
 [introduce]
 ex: I'd like to *introduce* my wife to you. | Ich möchte Ihnen meine Frau *vorstellen*. | Le quiero *presentar* a mi mujer. | Sizi eşimle *tanıştırmak* istiyorum.
-tr: also tanıtmak
+tr: near tanıtmak
 
 [thank.verb]
 ex: I *thank* you for the help. | Ich *danke* dir für die Hilfe. | Te *agradezco* la ayuda. | Yardımın için *teşekkür ediyorum*.
@@ -170,7 +170,7 @@ es: also extranjera
 
 [relative]
 ex: I have many *relatives* in Spain. | Ich habe viele *Verwandte* in Spanien. | Tengo muchos *parientes* en España. | İspanya'da çok *akrabam* var.
-de: also Verwandter; pl Verwandte
+de: also Verwandter; pl Verwandten
 es: also familiar
 
 [relationship]
@@ -222,8 +222,8 @@ tr: also iyi akşamlar dilerim; near iyi geceler
 
 [opinion]
 ex: What is your *opinion*? | Was ist deine *Meinung*? | ¿Cuál es tu *opinión*? | Senin *görüşün* ne?
-en: near view, idea
-de: near Ansicht; pl Meinungen
+en: near idea, view
+de: also Ansicht; pl Meinungen
 tr: also fikir, düşünce
 
 [life]
@@ -252,9 +252,9 @@ tr: also birisi
 
 [good-luck]
 ex: You have an exam today, *good luck*. | Du hast heute eine Prüfung, *viel Glück*. | Hoy tienes un examen, *buena suerte*. | Bugün sınavın var, *bol şans*.
-de: also viel Erfolg
+de: near viel Erfolg
 es: also suerte, mucha suerte
-tr: also iyi şanslar, başarılar
+tr: also iyi şanslar; near başarılar
 
 [problem]
 ex: I have a small *problem*. | Ich habe ein kleines *Problem*. | Tengo un *problema* pequeño. | Küçük bir *sorunum* var.
@@ -272,19 +272,19 @@ en: also tell a lie
 es: also decir mentiras
 
 [joke]
-ex: That is a good *joke*. | Das ist ein guter *Witz*. | Es un buen *chiste*. | Bu iyi bir *şaka*.
+ex: That is a good *joke*. | Das ist ein guter *Witz*. | Es un buen *chiste*. | Bu iyi bir *fıkra*.
 de: near Scherz; pl Witze
-es: also broma
-tr: also fıkra, espri
+es: near broma
+tr: near şaka, espri
 
 [mr]
 ex: *Mr* Deniz works in a bank. | *Herr* Deniz arbeitet in einer Bank. | El *señor* Deniz trabaja en un banco. | Deniz *Bey* bir bankada çalışıyor.
 en: near sir
 es: near don
-tr: also bay
+tr: near bay
 
 [mrs]
 ex: *Mrs* Deniz is our teacher. | *Frau* Deniz ist unsere Lehrerin. | La *señora* Deniz es nuestra profesora. | Deniz *Hanım* bizim öğretmenimiz.
-en: also Ms, Miss
+en: also Ms; near Miss
 es: near doña
-tr: also bayan
+tr: near bayan

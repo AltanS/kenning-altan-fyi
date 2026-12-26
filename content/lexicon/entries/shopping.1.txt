@@ -66,15 +66,15 @@ de: also eintausend
 ex: I don't have any *money*. | Ich habe kein *Geld*. | No tengo *dinero*. | *Param* yok.
 en: pl -
 de: pl -
-es: also plata
+es: near plata; pl -
 
 [price]
-ex: The *price* is too high. | Der *Preis* ist zu hoch. | El *precio* es demasiado alto. | *Fiyat* çok yüksek.
+ex: The *price* is too high. | Der *Preis* ist zu hoch. | El *precio* es demasiado alto. | *Fiyat* fazla yüksek.
 de: pl Preise
 tr: near ücret
 
 [shop.place]
-ex: This *shop* is closed on Sunday. | Dieses *Geschäft* ist am Sonntag geschlossen. | Esta *tienda* está cerrada los domingos. | Bu *dükkân* pazar günü kapalı.
+ex: This *shop* is closed on Sunday. | Dieses *Geschäft* ist am Sonntag geschlossen. | Esta *tienda* está cerrada el domingo. | Bu *dükkân* pazar günü kapalı.
 en: also store
 de: also Laden; pl Geschäfte
 tr: also mağaza; var dükkan
@@ -97,7 +97,7 @@ ex: I want to *pay*, please. | Ich möchte bitte *bezahlen*. | Quiero *pagar*, p
 de: also zahlen
 
 [how-much-is-it]
-ex: The bag is beautiful, *how much is it?* | Die Tasche ist schön, *was kostet das?* | El bolso es bonito, *¿cuánto cuesta?* | Çanta güzel, *bu ne kadar?*
+ex: Excuse me, *how much is it?* | Entschuldigung, *was kostet das?* | Perdón, *¿cuánto cuesta?* | Affedersiniz, *bu ne kadar?*
 en: also how much does it cost?, how much is this?, how much is that?
 de: also wie viel kostet das?, wie teuer ist das?
 es: also ¿cuánto es?, ¿cuánto vale?, ¿cuánto cuesta esto?
@@ -114,17 +114,17 @@ de: also günstig, preiswert
 ex: My *bag* is very heavy. | Meine *Tasche* ist sehr schwer. | Mi *bolso* es muy pesado. | *Çantam* çok ağır.
 en: also handbag
 de: also Handtasche; near Tüte, Rucksack; pl Taschen
-es: also bolsa; near mochila
+es: near mochila, bolsa
 
 [clothes]
 ex: These *clothes* are very expensive. | Diese *Kleidung* ist sehr teuer. | Esta *ropa* es muy cara. | Bu *kıyafetler* çok pahalı.
 en: also clothing
 de: also Kleider, Klamotten; pl -
 es: pl -
-tr: also giysi, elbise
+tr: also giysi; near elbise
 
 [shoe]
-ex: These *shoes* are too small. | Diese *Schuhe* sind zu klein. | Estos *zapatos* son demasiado pequeños. | Bu *ayakkabılar* çok küçük.
+ex: These *shoes* are too small. | Diese *Schuhe* sind zu klein. | Estos *zapatos* son demasiado pequeños. | Bu *ayakkabılar* fazla küçük.
 de: pl Schuhe
 
 [shirt]
@@ -183,9 +183,9 @@ tr: near aramak
 
 [shop.groceries]
 ex: We *do the shopping* on Saturday. | Am Samstag gehen wir *einkaufen*. | El sábado *hacemos la compra*. | Cumartesi günü *alışveriş yapıyoruz*.
-en: also go shopping, go grocery shopping
+en: also go grocery shopping; near go shopping
 es: also hacer las compras; near ir de compras, comprar
-tr: also alışverişe çıkmak
+tr: near alışverişe çıkmak
 
 [thirteen]
 ex: She is *thirteen* years old. | Sie ist *dreizehn* Jahre alt. | Tiene *trece* años. | *On üç* yaşında.

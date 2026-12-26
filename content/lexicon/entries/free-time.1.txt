@@ -1,7 +1,7 @@
 [like]
 ex: I *like* this song. | Ich *mag* dieses Lied. | Me *gusta* esta canción. | Bu şarkıyı *seviyorum*.
 en: near love
-de: also gefallen, gernhaben; near lieben
+de: also gernhaben; near lieben, gefallen
 es: near querer, amar
 tr: also hoşlanmak, beğenmek
 
@@ -99,7 +99,7 @@ tr: near bakmak
 [look-at]
 ex: We want to *look at* the photos. | Wir wollen die Fotos *ansehen*. | Queremos *mirar* las fotos. | Fotoğraflara *bakmak* istiyoruz.
 en: near see
-de: also anschauen, schauen, gucken, angucken; near sehen
+de: also anschauen, angucken; near sehen, schauen, gucken
 es: near ver
 tr: near görmek
 
@@ -113,11 +113,11 @@ tr: also televizyon seyretmek
 [holiday.break]
 ex: My *holiday* starts tomorrow. | Mein *Urlaub* beginnt morgen. | Mis *vacaciones* empiezan mañana. | *Tatilim* yarın başlıyor.
 en: also holidays, vacation
-de: also Ferien; pl Urlaube
+de: near Ferien; pl Urlaube
 
 [party]
 ex: The *party* was very good. | Die *Party* war sehr gut. | La *fiesta* fue muy buena. | *Parti* çok güzeldi.
-de: also Feier, Fest; pl Partys
+de: near Feier, Fest; pl Partys
 
 [go-out]
 ex: On Friday I want to *go out*. | Am Freitag will ich *ausgehen*. | El viernes quiero *salir*. | Cuma günü *dışarı çıkmak* istiyorum.

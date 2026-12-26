@@ -1,7 +1,7 @@
 [speak]
 ex: My mother *speaks* three languages. | Meine Mutter *spricht* drei Sprachen. | Mi madre *habla* tres idiomas. | Annem üç dil *konuşuyor*.
-en: also talk; near say
-de: also reden; near sagen
+en: near say, talk
+de: near sagen, reden
 es: near decir
 tr: near söylemek
 
@@ -12,7 +12,7 @@ es: also comprender
 [do]
 ex: I *do* my homework in the evening. | Ich *mache* am Abend meine Hausaufgaben. | *Hago* los deberes por la noche. | Ödevimi akşam *yapıyorum*.
 en: near make
-de: also tun
+de: near tun
 tr: near etmek
 
 [work.noun]
@@ -52,7 +52,7 @@ es: near alumno
 ex: The *lesson* starts at nine. | Der *Unterricht* beginnt um neun. | La *clase* empieza a las nueve. | *Ders* saat dokuzda başlıyor.
 en: also class
 de: also Stunde, Unterrichtsstunde; near Klasse; pl -
-es: also lección
+es: near lección
 tr: near sınıf
 
 [book]
@@ -63,7 +63,7 @@ de: pl Bücher
 ex: Do you have a *pen*? | Hast du einen *Kugelschreiber*? | ¿Tienes un *bolígrafo*? | *Kalemin* var mı?
 en: near pencil
 de: also Stift, Kuli; near Bleistift; pl Kugelschreiber
-es: also boli, pluma, lapicera; near lápiz
+es: also boli, lapicera; near lápiz, pluma
 tr: also tükenmez kalem
 
 [paper]
@@ -160,7 +160,7 @@ tr: near tanımak
 
 [explain]
 ex: The teacher *explains* the sentence. | Der Lehrer *erklärt* den Satz. | El profesor *explica* la frase. | Öğretmen cümleyi *açıklıyor*.
-tr: also anlatmak
+tr: near anlatmak
 
 [repeat]
 ex: We *repeat* the word. | Wir *wiederholen* das Wort. | *Repetimos* la palabra. | Kelimeyi *tekrar ediyoruz*.
@@ -187,7 +187,7 @@ ex: This question is *easy*. | Diese Frage ist *einfach*. | Esta pregunta es *f�
 en: also simple
 de: also leicht
 es: also sencillo
-tr: near basit
+tr: also basit
 
 [difficult]
 ex: German is not *difficult*. | Deutsch ist nicht *schwierig*. | El alemán no es *difícil*. | Almanca *zor* değil.
