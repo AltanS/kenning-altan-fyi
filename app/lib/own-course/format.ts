@@ -37,6 +37,13 @@ export const ownItemSchema = z.discriminatedUnion('type', [
 const example = z.strictObject({ target: text(200), meaning: text(200) });
 const side = z.strictObject({ target: text(160), meaning: text(160), says: text(200) });
 
+export const ownTableSchema = z.strictObject({ head: z.array(text(60)).min(1).max(5), rows: z.array(z.array(text(80)).min(1).max(5)).min(1).max(10) }).nullable();
+export const ownMixUpSchema = z.strictObject({ one: side, other: side }).nullable();
+export const ownWordSchema = z.strictObject({ word: text(80), meaning: text(120) });
+export const ownDialogueSchema = z
+  .strictObject({ title: text(80), setting: text(240), lines: z.array(z.strictObject({ who: text(40), text: text(200), meaning: text(200) })).min(2).max(14) })
+  .nullable();
+
 export const ownPartSchema = z.strictObject({
   id,
   title: text(80),
@@ -44,14 +51,14 @@ export const ownPartSchema = z.strictObject({
   rule: z.strictObject({
     short: text(160),
     body: text(2400),
-    table: z.strictObject({ head: z.array(text(60)).min(1).max(5), rows: z.array(z.array(text(80)).min(1).max(5)).min(1).max(10) }).nullable(),
+    table: ownTableSchema,
     examples: z.array(example).min(2).max(6),
-    mixUp: z.strictObject({ one: side, other: side }).nullable(),
+    mixUp: ownMixUpSchema,
   }),
   mistakes: z.array(z.strictObject({ id, say: text(400) })).min(1).max(8),
-  words: z.array(z.strictObject({ word: text(80), meaning: text(120) })).max(16),
+  words: z.array(ownWordSchema).max(16),
   items: z.array(ownItemSchema).min(ITEMS_PER_PART.min).max(ITEMS_PER_PART.max),
-  dialogue: z.strictObject({ title: text(80), setting: text(240), lines: z.array(z.strictObject({ who: text(40), text: text(200), meaning: text(200) })).min(2).max(14) }).nullable(),
+  dialogue: ownDialogueSchema,
 });
 
 export const ownCourseSchema = z

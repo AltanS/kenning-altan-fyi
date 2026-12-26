@@ -1,0 +1,107 @@
+import assert from 'node:assert/strict';
+import { describe, it } from 'node:test';
+
+import { ownCourseSchema } from '#app/lib/own-course/format';
+import { createRun, forgetFailedParts, MakerStop, type Answer } from '#app/lib/own-course/run';
+import { fakePorts, HAPPY, newState, PART, PLAN, solutions } from './fixtures';
+
+const stoppedWith = (problem: string) => (cause: Error) => cause instanceof MakerStop && cause.problem === problem;
+
+describe('the run of a course', () => {
+  it('ends with a course that the schema of the file reads, and counts the money', async () => {
+    const state = newState();
+    const { ports, asked } = fakePorts(HAPPY);
+
+    const course = await createRun(state, ports).make();
+
+    assert.deepEqual(asked, ['plan', 'part:1.1', 'solve:1.1.1']);
+    assert.equal(ownCourseSchema.parse(course).parts[0]?.items.length, 10);
+    assert.deepEqual(course.checked, { solvedBlind: 10, changed: 0, dropped: 0, readBy: null });
+    assert.ok(Math.abs(state.spentUsd - 0.03) < 1e-9);
+  });
+
+  it('goes on from a saved state and pays nothing twice', async () => {
+    const first = fakePorts(
+      { plan: PLAN, 'part:1.1': PART },
+      {},
+    );
+    await assert.rejects(createRun(newState(), first.ports).make(), /no answer for solve/u);
+    const kept = first.saved.at(-1);
+    assert.ok(kept);
+
+    const second = fakePorts(HAPPY);
+    await createRun(kept, second.ports).make();
+
+    assert.deepEqual(second.asked, ['solve:1.1.1']);
+  });
+
+  it('doubts an exercise when any answer of the solver is a named wrong one', async () => {
+    const { ports, asked } = fakePorts({
+      ...HAPPY,
+      'solve:1.1.1': solutions((id) => (id === '1.01' ? ['oturuyor', 'oturuyorum'] : ['oturuyor'])),
+      'rule:1.1.1': { rulings: [{ id: '1.01', ruling: 'drop', because: 'two answers', item: null }] },
+    });
+
+    const course = await createRun(newState(), ports).make();
+
+    assert.ok(asked.includes('rule:1.1.1'));
+    assert.equal(course.checked.dropped, 1);
+    assert.equal(course.parts[0]?.items.length, 9);
+  });
+
+  it('writes a part with too few exercises once more, then says that it failed', async () => {
+    const thin = { ...PART, items: PART.items.slice(0, 5) };
+    const five = solutions(() => ['oturuyor'], 5);
+    const script = { plan: PLAN, 'part:1.1': thin, 'solve:1.1.1': five, 'part:1.2': thin, 'solve:1.2.1': five };
+    const state = newState();
+    const { ports, asked } = fakePorts(script);
+
+    await assert.rejects(createRun(state, ports).make(), stoppedWith('part-failed'));
+    assert.equal(asked.filter((step) => step.startsWith('part:')).length, 2);
+
+    forgetFailedParts(state);
+    assert.deepEqual(Object.keys(state.answers), ['plan']);
+  });
+
+  it('stops before a call that could pass the limit', async () => {
+    const { ports, asked } = fakePorts(HAPPY);
+
+    await assert.rejects(createRun(newState({ limitUsd: 0.01 }), ports).make(), stoppedWith('limit'));
+    assert.deepEqual(asked, []);
+  });
+
+  it('starts no call after stop', async () => {
+    const { ports, asked } = fakePorts(HAPPY, { isStopped: () => true });
+
+    await assert.rejects(createRun(newState(), ports).make(), stoppedWith('stopped'));
+    assert.deepEqual(asked, []);
+  });
+
+  it('tries a broken answer once more, counts both, and gives a reason', async () => {
+    const state = newState();
+    let calls = 0;
+    const { ports } = fakePorts(HAPPY, {
+      ask: async (): Promise<Answer> => {
+        calls += 1;
+        return { ok: true, usd: 0.1, text: '{"title": "cut' };
+      },
+    });
+
+    await assert.rejects(createRun(state, ports).plan(), stoppedWith('unreadable'));
+    assert.equal(calls, 2);
+    assert.ok(Math.abs(state.spentUsd - 0.2) < 1e-9);
+  });
+
+  it('does not ask again when the key has ended', async () => {
+    let calls = 0;
+    const { ports } = fakePorts(HAPPY, {
+      ask: async (): Promise<Answer> => {
+        calls += 1;
+        return { ok: false, usd: 0, problem: 'key-ended', retryAfterMs: null };
+      },
+    });
+
+    await assert.rejects(createRun(newState(), ports).plan(), stoppedWith('key-ended'));
+    assert.equal(calls, 1);
+  });
+});

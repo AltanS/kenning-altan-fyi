@@ -97,6 +97,12 @@ export const rulingDraft = z.strictObject({
   ),
 });
 
+/** A whole course in one answer, for a reader who pastes the prompt into a chat of their own. */
+export const wholeDraft = planDraft.pick({ title: true, goal: true, name: true, level: true, assumes: true }).extend({
+  parts: z.array(partDraft.extend({ title: said('50 characters or fewer.'), goal: said('One sentence, starting with a verb.') })).describe('1 to 4 parts. Each one teaches one thing and builds on the ones before.'),
+});
+
+export type WholeDraft = z.infer<typeof wholeDraft>;
 export type PlanDraft = z.infer<typeof planDraft>;
 export type PartDraft = z.infer<typeof partDraft>;
 export type ItemDraft = z.infer<typeof itemDraft>;

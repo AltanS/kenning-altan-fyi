@@ -72,6 +72,8 @@ interface ItemBase {
   strict?: true;
   /** One extra sentence for this item, when the tag text does not explain it. The app has no model call for it. */
   why?: Both;
+  /** One sentence above the exercise, when the meaning alone does not decide the answer. */
+  situation?: Both;
 }
 
 /** Exactly one GAP_MARK in `sentence`. Closed unless `open` is set. */
