@@ -336,6 +336,7 @@ export interface KvValues {
   stripOff: boolean;
   /** Sentences translated on this device. The model offer line shows after five (ruling L2-11). */
   sentencesTranslated: number;
+  wordTapped: boolean;
   modelOffer: 'unseen' | 'refused' | 'accepted';
 }
 

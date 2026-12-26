@@ -20,6 +20,8 @@ export interface RunViewProps {
   ui: Lang;
   /** The language the reader is learning, when they said so. */
   active: Lang | null;
+  /** The reader has once tapped a word of a sentence on this device. */
+  hasTapped: boolean;
   onAgain: (request: PageRequest) => void;
   onCancel: () => void;
   onImprove: () => void;
@@ -40,7 +42,7 @@ function NeedsTap({ request }: { request: PageRequest }) {
 }
 
 /** The place of the answer. One lookup shows one thing here at a time. */
-export function RunView({ state, ui, active, onAgain, onCancel, onImprove }: RunViewProps) {
+export function RunView({ state, ui, active, hasTapped, onAgain, onCancel, onImprove }: RunViewProps) {
   const { t, i18n } = useTranslation(['translate', 'states']);
   switch (state.step) {
     case 'idle':
@@ -87,17 +89,19 @@ export function RunView({ state, ui, active, onAgain, onCancel, onImprove }: Run
           answer={answer}
           entryId={entryId}
           studied={studiedSide(request, { active, ui })}
+          hasTapHint={!hasTapped}
           better={better}
           onImprove={onImprove}
         />
       );
     }
     case 'word': {
-      const { request, answer, word, entryId } = state;
+      const { request, answer, lexicon, word, entryId } = state;
       return (
         <WordCard
           key={entryId}
           answer={answer}
+          lexicon={lexicon}
           word={word}
           entryId={entryId}
           studied={studiedSide(request, { active, ui })}

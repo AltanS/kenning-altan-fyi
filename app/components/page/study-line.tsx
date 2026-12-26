@@ -5,7 +5,9 @@ import { useTranslation } from 'react-i18next';
 import { late } from '#app/components/late';
 import { useEscape } from '#app/components/page/use-escape';
 import type { Lang } from '#app/lib/lang';
+import { keepWordTapped } from '#app/lib/page/tapped-word';
 import { lineTokens, nextWord } from '#app/lib/page/tokens';
+import { useStore } from '#app/lib/store/use-live';
 import { cn } from '#app/lib/utils';
 
 const WordNote = late(async () => (await import('#app/components/page/word-note')).WordNote);
@@ -42,6 +44,7 @@ export function StudyLine({
   size = 'large',
 }: StudyLineProps) {
   const { t } = useTranslation('translate');
+  const store = useStore();
   const noteId = useId();
   const line = useRef<HTMLDivElement>(null);
   const buttons = useRef(new Map<number, HTMLButtonElement>());
@@ -109,6 +112,8 @@ export function StudyLine({
                   onClick={() => {
                     setStop(at);
                     setOpen(at === open ? null : at);
+                    // The sentence of a first visit is a sample. Who taps there still gets the hint once.
+                    if (goesIntoPractice) void keepWordTapped(store);
                   }}
                   onKeyDown={(event) => onWordKey(event, at)}
                 >

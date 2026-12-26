@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 
 import { LangNotes } from '#app/components/lang-notes';
 import { Link } from '#app/components/link';
-import { OwnSource, SourceMark } from '#app/components/page/source-mark';
+import { SourceMark } from '#app/components/page/source-mark';
 import { useUnitTitle } from '#app/components/page/use-unit-title';
 import type { FormMatch, ListSense, WordAnswer, WordLayer } from '#app/lib/dictionary/contracts';
 import { plain, type Lang, type MarkedPart } from '#app/lib/lang';
@@ -155,53 +155,52 @@ export function ListLayer({ layer, answer, isFirst }: { layer: Layer<'list'>; an
           </span>
         </p>
       )}
-      {isFirst ?
-        <OwnSource className="mt-3" />
-      : <div className="mt-3">
-          <SourceMark source="list" />
-        </div>
-      }
+    </div>
+  );
+}
+
+/** Whose words these are: the file that the reader added. */
+export function DeviceNote({ layer, className }: { layer: Layer<'device'>; className?: string }) {
+  const { t } = useTranslation('word');
+  return (
+    <div className={cn('flex flex-wrap items-center gap-x-3 gap-y-1', className)}>
+      <SourceMark source="device" />
+      <span className="text-xs text-muted-foreground">
+        {t('sourceDeviceHint')} {layer.attribution}
+      </span>
+    </div>
+  );
+}
+
+/** That a program made it and that it can be wrong. This one is never behind a tap. */
+export function GuessNote({ className }: { className?: string }) {
+  const { t } = useTranslation('word');
+  return (
+    <div className={className}>
+      <SourceMark source="guess" />
+      <p className="mt-1.5 text-xs text-muted-foreground">{t('sourceGuessHint')}</p>
     </div>
   );
 }
 
 export function DeviceLayer({ layer, into, className }: { layer: Layer<'device'>; into: Lang; className?: string }) {
-  const { t } = useTranslation('word');
   return (
     <div className={className}>
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-        <SourceMark source="device" />
-        <span className="text-xs text-muted-foreground">
-          {t('sourceDeviceHint')} {layer.attribution}
-        </span>
-      </div>
-      <p lang={into} className="mt-2 font-mono">
+      <p lang={into} className="font-mono">
         {layer.translations.join(', ')}
       </p>
+      <DeviceNote layer={layer} className="mt-2" />
     </div>
   );
 }
 
-interface GuessLayerProps {
-  layer: Layer<'guess'>;
-  into: Lang;
-  /** The card of a word starts each source with its mark. In the small note the mark stands behind the guess. */
-  isMarkFirst?: boolean;
-  className?: string;
-}
-
-export function GuessLayer({ layer, into, isMarkFirst = false, className }: GuessLayerProps) {
-  const { t } = useTranslation('word');
+export function GuessLayer({ layer, into, className }: { layer: Layer<'guess'>; into: Lang; className?: string }) {
   return (
     <div className={className}>
-      {isMarkFirst && <SourceMark source="guess" />}
-      <div className={cn('flex flex-wrap items-center gap-x-3 gap-y-1', isMarkFirst && 'mt-2')}>
-        <span lang={into} className="font-mono text-lg">
-          {layer.text}
-        </span>
-        {!isMarkFirst && <SourceMark source="guess" />}
-      </div>
-      <p className="mt-1 text-xs text-muted-foreground">{t('sourceGuessHint')}</p>
+      <p lang={into} className="font-mono text-lg">
+        {layer.text}
+      </p>
+      <GuessNote className="mt-1.5" />
     </div>
   );
 }

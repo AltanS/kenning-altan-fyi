@@ -18,6 +18,8 @@ import enStates from '#app/locales/en/states.json';
 import enTranslate from '#app/locales/en/translate.json';
 import enWord from '#app/locales/en/word.json';
 import type { EntryRow as Entry } from '#app/lib/store/ports';
+import { StoreProvider } from '#app/lib/store/use-live';
+import { pageStore } from './fixtures';
 
 function drawn(lng: 'en' | 'de', element: ReactElement): string {
   const i18n = createInstance();
@@ -26,7 +28,8 @@ function drawn(lng: 'en' | 'de', element: ReactElement): string {
     de: { notebook: deNotebook, translate: deTranslate, word: deWord },
   };
   void i18n.use(initReactI18next).init({ lng, resources });
-  return renderToStaticMarkup(createElement(I18nextProvider, { i18n }, element));
+  const inStore = createElement(StoreProvider, { value: pageStore({ now: 0 }) }, element);
+  return renderToStaticMarkup(createElement(I18nextProvider, { i18n }, inStore));
 }
 
 function textOf(lng: 'en' | 'de', element: ReactElement): string {
@@ -76,7 +79,14 @@ describe('a text with line breaks', () => {
 
 describe('a text in a language that Kenning does not have', () => {
   it('gets a sentence where the answer would stand, and not an empty screen', () => {
-    const view = { ui: 'en', active: null, onAgain: nothing, onCancel: nothing, onImprove: nothing } as const;
+    const view = {
+      ui: 'en',
+      active: null,
+      hasTapped: false,
+      onAgain: nothing,
+      onCancel: nothing,
+      onImprove: nothing,
+    } as const;
     const text = textOf('en', createElement(RunView, { state: { step: 'unknown-language' }, ...view }));
     assert.match(text, /Kenning does not know this language/);
   });

@@ -26,11 +26,13 @@ export interface SentenceCardProps {
   entryId: string;
   /** The side whose words can be tapped. The other side is plain. */
   studied: Lang;
+  /** "Tap a word to see what it means", for a reader who has not done it yet. */
+  hasTapHint: boolean;
   better: BetterAnswer | null;
   onImprove: () => void;
 }
 
-export function SentenceCard({ request, answer, entryId, studied, better, onImprove }: SentenceCardProps) {
+export function SentenceCard({ request, answer, entryId, studied, hasTapHint, better, onImprove }: SentenceCardProps) {
   const { t } = useTranslation('translate');
   const { text, from, to } = request;
   const isTargetStudied = studied === to;
@@ -69,6 +71,7 @@ export function SentenceCard({ request, answer, entryId, studied, better, onImpr
       {!isTargetStudied && (
         <StudyLine key={text} text={text} lang={from} into={to} gloss={answer.text} entryId={entryId} size="small" />
       )}
+      {hasTapHint && <p className="pt-1 text-sm text-muted-foreground">{t('tapHint')}</p>}
       {answer.written !== null && (
         <>
           <OwnSource isPhrase className="mt-3" />

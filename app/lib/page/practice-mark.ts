@@ -1,8 +1,9 @@
 /**
  * When a word comes back, and "Leave it out". Every screen that says one of the two asks here.
  *
- * A word with a card comes back on the day of the card. A word without one waits for the planner, which takes
- * a few new words a day. So its day is read from the plan and never promised.
+ * THE PLAN SAYS IT, NOT THE CLOCK. What the plan of today holds is in today's practice, also a word that was looked
+ * up a minute ago: Practice counts it already. A card that is due on a later day comes back on that day. For all
+ * others the plan of tomorrow is asked, and a word that has no place there either waits for its turn.
  *
  * Leaving out is a mark in the review log, so every device of the reader sees it, and taking back cancels
  * the mark. The row of the word does not change.
@@ -35,21 +36,14 @@ export async function readPractice(store: Store, rows: readonly LearnerItem[]): 
   return cards.filter((card) => card !== null);
 }
 
-interface NewWords {
-  /** The words that the day of practice has yet to begin with. */
-  toMeet: ReadonlySet<string>;
-  /** Met on this day in a session that was stopped: only the first question about them is left. */
-  met: ReadonlySet<string>;
+/** The words that the practice of a day asks about. A day that is done holds none: "A few more" is an extra. */
+async function wordsOn(planToday: PlanToday, at: number): Promise<ReadonlySet<string>> {
+  const { card, full } = await planToday(at);
+  if (card.state === 'done') return new Set();
+  return new Set(full.steps.map((step) => step.itemKey));
 }
 
-async function newOn(planToday: PlanToday, at: number): Promise<NewWords> {
-  const { full } = await planToday(at);
-  const toMeet = new Set(full.steps.flatMap((step) => (step.kind === 'meet-word' ? [step.itemKey] : [])));
-  const asked = full.steps.flatMap((step) => (step.kind === 'first-recall' ? [step.itemKey] : []));
-  return { toMeet, met: new Set(asked.filter((itemKey) => !toMeet.has(itemKey))) };
-}
-
-const NOTHING: NewWords = { toMeet: new Set(), met: new Set() };
+const NONE: ReadonlySet<string> = new Set();
 
 export interface PracticeInput {
   rows: readonly LearnerItem[];
@@ -66,28 +60,41 @@ export async function practiceStates({
   now,
 }: PracticeInput): Promise<ReadonlyMap<string, PracticeState>> {
   const today = learningDay(now);
-  const cardsOf = (row: LearnerItem): Card[] => {
+  const cardOf = new Map(cards.map((card) => [card.itemKey, card]));
+  const words = rows.map((row) => {
     const keys = candidateKeys(row);
-    return cards.filter((card) => keys.includes(card.itemKey));
-  };
-  // Who looked a word up a minute ago has just seen it. It comes back tomorrow at the earliest, unless a session of
-  // today has shown it: then its first question is still to come today.
-  const isFresh = (row: LearnerItem): boolean => learningDay(row.addedAt) === today;
-  const unmet = rows.filter((row) => cardsOf(row).length === 0);
-  const [newToday, newTomorrow] = await Promise.all(
-    unmet.length === 0 ? [NOTHING, NOTHING] : [newOn(planToday, now), newOn(planToday, now + DAY_MS)],
-  );
+    const own = keys.flatMap((key) => cardOf.get(key) ?? []);
+    const dueDay = Math.min(NEVER, ...own.map((card) => card.dueDay));
+    return {
+      id: row.id,
+      isOut: own.some((card) => card.status !== 'active'),
+      isOn: (day: ReadonlySet<string>): boolean => keys.some((key) => day.has(key)),
+      /** null for a word without a card, and for one whose day has come. */
+      laterIn: dueDay > today && dueDay !== NEVER ? dueDay - today : null,
+    };
+  });
+  const heldToday = words.every(({ isOut }) => isOut) ? NONE : await wordsOn(planToday, now);
+  const isOpen = words.some(({ isOut, isOn, laterIn }) => !isOut && !isOn(heldToday) && laterIn === null);
+  const heldTomorrow = isOpen ? await wordsOn(planToday, now + DAY_MS) : NONE;
 
-  const stateOf = (row: LearnerItem): PracticeState => {
-    const own = cardsOf(row);
-    if (own.some((card) => card.status !== 'active')) return { state: 'out' };
-    const due = Math.min(NEVER, ...own.map((card) => card.dueDay));
-    if (due !== NEVER) return { state: 'in', inDays: Math.max(0, due - today) };
-    const isIn = (plan: ReadonlySet<string>): boolean => candidateKeys(row).some((key) => plan.has(key));
-    if (isIn(newToday.met) || (!isFresh(row) && isIn(newToday.toMeet))) return { state: 'in', inDays: 0 };
-    return isIn(newTomorrow.toMeet) ? { state: 'in', inDays: 1 } : { state: 'waiting' };
+  const stateOf = ({ isOut, isOn, laterIn }: (typeof words)[number]): PracticeState => {
+    if (isOut) return { state: 'out' };
+    if (isOn(heldToday)) return { state: 'in', inDays: 0 };
+    if (laterIn !== null) return { state: 'in', inDays: laterIn };
+    return isOn(heldTomorrow) ? { state: 'in', inDays: 1 } : { state: 'waiting' };
   };
-  return new Map(rows.map((row) => [row.id, stateOf(row)]));
+  return new Map(words.map((word) => [word.id, stateOf(word)]));
+}
+
+/** The state of one word, read now. null for a word that has no row in practice. */
+export async function practiceOf(
+  store: Store,
+  { id, planToday, now }: Pick<PracticeInput, 'planToday' | 'now'> & { id: string },
+): Promise<PracticeState | null> {
+  const row = await store.rows.items.get(id);
+  if (row === null) return null;
+  const states = await practiceStates({ rows: [row], cards: await readPractice(store, [row]), planToday, now });
+  return states.get(id) ?? null;
 }
 
 async function mark(store: Store, input: Pick<MarkEvent, 'kind' | 'itemKey' | 'ref'>, now: number): Promise<void> {
