@@ -73,13 +73,15 @@ function baseOf(task: AnswerTask): string | null {
   return item.cue ?? word?.lemma ?? null;
 }
 
-/** Only for a miss that has no name of its own, and never where the marks are what is asked. */
+/** For a letter slip, and for a miss that has no name of its own. Never where the marks are what is asked. */
 function lettersOf(
   task: AnswerTask,
   { verdict, feedback, content }: { verdict: Verdict; feedback: Feedback; content: LanguageContent },
 ): LetterSlip | null {
   const isStrict = task.kind === 'exercise' && task.item.strict === true;
-  if (verdict.kind !== 'miss' || verdict.errorTag !== null || isStrict || !isTyped(task)) return null;
+  const isForgiven = verdict.kind === 'correct' && verdict.slip === 'letter';
+  const isUnnamedMiss = verdict.kind === 'miss' && verdict.errorTag === null;
+  if (!(isForgiven || isUnnamedMiss) || isStrict || !isTyped(task)) return null;
   const { lang, knownForms, wordOf } = content;
   return letterSlip({
     typed: feedback.given,
@@ -88,6 +90,7 @@ function lettersOf(
     base: baseOf(task),
     isBaseForm: (word) => wordOf(word) !== null,
     knownForms,
+    isForgiven,
   });
 }
 
@@ -100,6 +103,8 @@ export function checkAnswer(
   const { written, result } = readTask(task, typed, {
     lang: content.lang,
     knownForms: content.knownForms,
+    isBaseForm: (word) => content.wordOf(word) !== null,
+    base: baseOf(task),
     nudged: isNudged,
   });
   if (result.kind === 'nudge') return result;

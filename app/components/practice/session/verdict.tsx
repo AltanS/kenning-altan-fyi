@@ -23,17 +23,10 @@ import { unitOf, type Task } from './task';
 
 const HEAD = 'flex items-start gap-2.5 text-lg leading-snug font-semibold';
 
-function RightHead({
-  feedback,
-  lang,
-  isArticleUnchecked,
-}: {
-  feedback: Feedback;
-  lang: Lang;
-  isArticleUnchecked: boolean;
-}) {
+function RightHead({ shown, lang }: { shown: Shown; lang: Lang }) {
   const { t } = useTranslation('session');
-  const almost = quote(t('almost', { answer: SLOT }), feedback.right);
+  const { feedback, letters, isArticleUnchecked } = shown;
+  const almost = quote(t('almost', { answer: SLOT }), letters?.right ?? feedback.right);
   return (
     <>
       <p className={HEAD}>
@@ -42,14 +35,25 @@ function RightHead({
           {feedback.frame === 'right' ?
             t('right')
           : <Fill text={almost.text}>
-              <Target lang={lang}>{almost.answer}</Target>
+              <Target lang={lang}>
+                <InkedText text={almost.answer} />
+              </Target>
             </Fill>
           }
         </span>
       </p>
+      {letters !== null && <Sentences texts={letterTexts(letters, t)} lang={lang} />}
       {isArticleUnchecked && <p className="mt-2 max-w-[60ch]">{t('articleUnknown')}</p>}
     </>
   );
+}
+
+function Sentences({ texts, lang }: { texts: readonly string[]; lang: Lang }) {
+  return texts.map((text) => (
+    <p key={text} className="mt-2 max-w-[60ch]">
+      <ExplainText text={text} lang={lang} />
+    </p>
+  ));
 }
 
 /** ExplainText draws what stands in braces as a word of the learned language. */
@@ -198,8 +202,7 @@ export function VerdictNote({ shown, task, content, setup, readBack }: VerdictPr
   const { lang } = content;
   const { feedback, kind } = shown;
   const unit = unitOf(task);
-  if (kind === 'right')
-    return <RightHead feedback={feedback} lang={lang} isArticleUnchecked={shown.isArticleUnchecked} />;
+  if (kind === 'right') return <RightHead shown={shown} lang={lang} />;
 
   // The note of an item explains its key. Beside an unchecked answer it would read as a verdict.
   const reasons = kind === 'not-checked' ? [] : [feedback.say, feedback.note].filter((text) => text !== null);
@@ -219,11 +222,7 @@ export function VerdictNote({ shown, task, content, setup, readBack }: VerdictPr
       {kind === 'not-checked' && (
         <p className="mt-2 max-w-[60ch]">{t(isSentence ? 'notCheckedBody' : 'notCheckedWord')}</p>
       )}
-      {why.map((text) => (
-        <p key={text} className="mt-2 max-w-[60ch]">
-          <ExplainText text={text} lang={lang} />
-        </p>
-      ))}
+      <Sentences texts={why} lang={lang} />
       {article !== null && (
         <p className="mt-2 max-w-[60ch]">
           <Fill text={t('articleOnly', { article: SLOT })}>

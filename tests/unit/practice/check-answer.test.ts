@@ -84,13 +84,14 @@ describe('a slip in the spelling', () => {
   };
   const read = (task: AnswerTask, typed: string) => {
     const checked = checkAnswer(task, { typed, isNudged: true }, sources);
-    assert.ok(checked.kind === 'verdict' && checked.verdict.kind === 'miss', typed);
+    assert.ok(checked.kind === 'verdict', typed);
     const { say, note, linkToRule } = checked.feedback;
-    return { letters: checked.letters, says: [say, note], linkToRule };
+    return { kind: checked.verdict.kind, letters: checked.letters, says: [say, note], linkToRule };
   };
 
-  it('is answered with the letter and without the rule of the unit, and stays a miss', () => {
+  it('is answered with the letter and without the rule of the unit, and counts as right', () => {
     assert.deepEqual(read(big, 'büyuk'), {
+      kind: 'correct',
       letters: { right: 'Büy|ü|k', letters: [{ right: 'ü', given: 'u' }] },
       says: [null, null],
       linkToRule: false,
@@ -98,8 +99,8 @@ describe('a slip in the spelling', () => {
   });
 
   it('is not seen in a named mistake or in another word, which keep their rule', () => {
-    assert.deepEqual(read(big, 'büyükler'), { letters: null, says: [tag.say.en, null], linkToRule: true });
-    assert.deepEqual(read(big, 'evler'), { letters: null, says: [course.rule.short.en, null], linkToRule: true });
+    assert.deepEqual(read(big, 'büyükler'), { kind: 'miss', letters: null, says: [tag.say.en, null], linkToRule: true });
+    assert.deepEqual(read(big, 'evler'), { kind: 'miss', letters: null, says: [course.rule.short.en, null], linkToRule: true });
   });
 
   it('is not seen where the marks are the lesson', () => {

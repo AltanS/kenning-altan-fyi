@@ -677,6 +677,10 @@ export interface CheckContext {
   knownForms: ReadonlySet<string>;
   /** True when this answer already got a nudge. */
   nudged: boolean;
+  /** True for a dictionary form of the word list, which has no ending. Absent where no list is at hand. */
+  isBaseForm?: (word: string) => boolean;
+  /** The dictionary form behind the line, when the screen knows it and the item does not say. */
+  base?: string | null;
 }
 
 export interface RecallKey {
