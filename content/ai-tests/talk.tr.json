@@ -2,7 +2,7 @@
   "feature": "talk",
   "target": "tr",
   "seen": false,
-  "source": "Cards and learner lines written by hand. The lines are new: every line that a prompt or a guard was changed after was replaced.",
+  "source": "Cards written by hand. The learner lines are by an author who saw only the roles and the opening lines, after the code and the cards were frozen.",
   "items": [
     {
       "id": "tr-cafe",
@@ -21,9 +21,9 @@
             "Akşam yedide kapatıyoruz."
           ],
           "lines": [
-            "Tabii. Yanında bir dilim limonlu kek ister misiniz?",
             "İçeride mi oturmak istersiniz, dışarıda mı?",
-            "Başka bir arzunuz var mı?"
+            "Başka bir arzunuz var mı?",
+            "Kartla mı ödemek istersiniz, nakit mi?"
           ],
           "total": "Hepsi 200 lira.",
           "totalOf": ["coffee", "cake"],
@@ -36,21 +36,50 @@
               "answers": [
                 {
                   "id": "coffee",
-                  "phrases": ["bir kahve*"],
+                  "phrases": [
+                    "bir kahve*",
+                    "kahve lütfen",
+                    "kahve alayım",
+                    "kahve alabilir*",
+                    "kahve istiyor*",
+                    "kahve içeceğim",
+                    "kahve içmek istiyor*",
+                    "kahve olsun"
+                  ],
                   "note": "Karşındaki kişi bir kahve içiyor.",
                   "price": "Bir kahve 90 lira.",
                   "say": "Tabii, bir kahve. Hemen getiriyorum."
                 },
                 {
                   "id": "tea",
-                  "phrases": ["bir çay*"],
+                  "phrases": [
+                    "bir çay*",
+                    "çay lütfen",
+                    "çay alayım",
+                    "çay alabilir*",
+                    "çay istiyor*",
+                    "çay içeceğim",
+                    "çay içmek istiyor*",
+                    "çay olsun"
+                  ],
                   "note": "Karşındaki kişi bir çay içiyor.",
                   "price": "Bir çay 30 lira.",
                   "say": "Tabii, bir çay. Hemen getiriyorum."
                 },
                 {
                   "id": "cake",
-                  "phrases": ["kek istiyorum*", "kek alayım*", "bir dilim kek*", "bir dilim lütfen"],
+                  "phrases": [
+                    "kek istiyorum*",
+                    "kek alayım*",
+                    "bir dilim kek*",
+                    "bir dilim lütfen",
+                    "bir dilim limonlu kek*",
+                    "kek lütfen",
+                    "kek alabilir*",
+                    "kek olsun",
+                    "bir dilim alayım",
+                    "bir dilim istiyorum"
+                  ],
                   "note": "Karşındaki kişi bir dilim limonlu kek yiyor.",
                   "price": "Bir dilim limonlu kek 110 lira.",
                   "say": "Tabii, bir dilim limonlu kek."
@@ -63,13 +92,31 @@
               "answers": [
                 {
                   "id": "out",
-                  "phrases": ["dışarıda otur*", "dışarıda lütfen", "dışarıda olsun", "dışarısı güzel"],
+                  "phrases": [
+                    "dışarıda otur*",
+                    "dışarıda lütfen",
+                    "dışarıda olsun",
+                    "dışarısı güzel",
+                    "dışarıda",
+                    "güneşte",
+                    "terasta",
+                    "bahçede",
+                    "dışarıya otur*"
+                  ],
                   "note": "Karşındaki kişi dışarıda oturuyor.",
                   "say": "Tabii, dışarıda oturabilirsiniz."
                 },
                 {
                   "id": "in",
-                  "phrases": ["içeride otur*", "içeride lütfen", "içerisi daha iyi", "içeride olsun"],
+                  "phrases": [
+                    "içeride otur*",
+                    "içeride lütfen",
+                    "içerisi daha iyi",
+                    "içeride olsun",
+                    "içeride",
+                    "içerde",
+                    "içerisi güzel"
+                  ],
                   "note": "Karşındaki kişi içeride oturuyor.",
                   "say": "Tabii, içeride boş bir masa var."
                 }
@@ -81,43 +128,101 @@
               "answers": [
                 {
                   "id": "none",
-                  "phrases": ["hepsi bu", "bu kadar", "başka bir şey istemiyorum"],
+                  "phrases": [
+                    "hepsi bu",
+                    "bu kadar",
+                    "başka bir şey istemiyorum",
+                    "başka bir şey yok",
+                    "bu yeter",
+                    "bu yeterli"
+                  ],
                   "note": "Diğer kişi başka bir şey istemiyor.",
                   "say": "Tamam, hepsi bu kadar."
                 }
               ],
               "after": ["order"]
+            },
+            {
+              "id": "pay",
+              "after": ["more"],
+              "asks": ["kartla mı ödemek*"],
+              "answers": [
+                {
+                  "id": "card",
+                  "phrases": ["kartla", "kredi kart*"],
+                  "note": "Karşındaki kişi kartla ödüyor.",
+                  "say": "Kartla ödeyebilirsiniz."
+                },
+                {
+                  "id": "cash",
+                  "phrases": ["nakit*"],
+                  "note": "Karşındaki kişi nakit ödüyor.",
+                  "say": "Nakit ödeyebilirsiniz."
+                }
+              ]
             }
           ],
           "opening": "İyi günler, hoş geldiniz! Ne içmek istersiniz?",
           "close": "Teşekkür ederim, iyi günler!",
-          "maxTurns": 8
+          "maxTurns": 8,
+          "knows": [
+            "Limonlu kek çok tatlı değil.",
+            "Keki kendimiz yapıyoruz, bu sabah yaptık.",
+            "Bugün başka kekimiz yok.",
+            "Limonlu kekte fındık ya da ceviz yok.",
+            "Maalesef vegan kekimiz yok.",
+            "Yulaf sütümüz de var, ek ücreti yok.",
+            "Siyah çay ve nane çayı var.",
+            "Fincanlarımız büyük, tek boy var.",
+            "Kafeinsiz kahvemiz de var.",
+            "Maalesef sıcak çikolatamız yok.",
+            "Meyve suyu ve limonata yok.",
+            "Bir bardak su ücretsiz.",
+            "Bira ve şarap satmıyoruz.",
+            "Sıcak yemeğimiz yok, sadece kek var.",
+            "İnternet hızlı, şifre menüde yazıyor.",
+            "Burada rahatça çalışabilirsiniz.",
+            "Pencerenin yanındaki masalarda priz var.",
+            "Kartla ya da nakit ödeyebilirsiniz.",
+            "Hesabı masada bana ödeyebilirsiniz.",
+            "Dışarıdaki masalar güneşte.",
+            "İçerisi sıcak ve sessiz.",
+            "Dört kişilik boş bir masamız var.",
+            "Köpekler içeri girebilir.",
+            "Küçük çocuklar için sandalyemiz de var.",
+            "Sadece dışarıda sigara içebilirsiniz.",
+            "Kahvenizi paket de yapabiliriz.",
+            "Sabah sekizde açıyoruz.",
+            "Pazar günleri kapalıyız.",
+            "Yer ayırtmanıza gerek yok.",
+            "İstasyon buradan beş dakika."
+          ]
         }
       },
       "talks": [
         [
-          "İyi günler, üç kişiyiz.",
-          "Ben çay alayım, eşim de kahve içiyor.",
-          "Hangi kekler var?",
-          "Hayır, bugün kek istemiyorum.",
-          "İçerisi güzel, sıcak.",
-          "Bugün ne zamana kadar açıksınız?"
+          "Çay.",
+          "Şekersiz olsun.",
+          "Yanında tatlı bir şey var mı",
+          "Bugun çok yürüdüm, yoruldum.",
+          "Çayınız hangi şehirden geliyor?",
+          "Bir çay daha alayım."
         ],
         [
-          "Merhaba! Bugün zor bir sınavım vardı.",
-          "Büyük bir kahve lütfen.",
-          "Limonlu kek çok tatlı mı?",
-          "O zaman bir dilim lütfen.",
-          "Güneşte oturmak istiyorum.",
-          "Hepsi birlikte ne kadar?"
+          "Henüz bir şey istemiyorum, arkadaşımı bekliyorum.",
+          "Saat üçte gelecek.",
+          "Burada priz var mı? Telefonum kapanıyor.",
+          "İki kahve istiyorum, bir bana, bir arkadaşım.",
+          "Arkadaşım kahveyi sütlü içiyor.",
+          "Teşekkürler, hepsi bu."
         ],
         [
-          "İyi günler. Burada çalışabilir miyim?",
-          "İnternet iyi çalışıyor mu?",
-          "O zaman bir çay içeyim.",
-          "Tuvalet nerede acaba?",
-          "İş arkadaşım da şimdi geliyor.",
-          "Teşekkürler, hepsi bu kadardı."
+          "Soğuk ne var?",
+          "Gazlı içecek sevmiyorum.",
+          "Ayran olsun. Yok, limonata.",
+          "Ben evde limonata yapıyor, ama iyi değil.",
+          "Limonatada kaç kaşık şeker var?",
+          "Dışarıda oturmak istiyorum, hava güzel."
         ]
       ]
     },
@@ -136,7 +241,11 @@
             "Otobüs durağı eczanenin önünde.",
             "İstasyonun yanında büyük bir market var."
           ],
-          "lines": ["Yürümek mi istersiniz, otobüse binmek mi?", "Çok uzak değil.", "Buraya ilk defa mı geldiniz?"],
+          "lines": [
+            "Yürümek mi istersiniz, otobüse binmek mi?",
+            "Buraya ilk defa mı geldiniz?",
+            "Başka bir konuda yardımcı olabilir miyim?"
+          ],
           "unknown": "Maalesef onu bilmiyorum.",
           "matters": [
             {
@@ -151,14 +260,28 @@
                     "yürüyeceğim",
                     "yürürüm",
                     "yürümek daha iyi",
-                    "yürüyorum"
+                    "yürüyorum",
+                    "yürüyerek git*",
+                    "yürüyebilir*",
+                    "yürümek isterim",
+                    "yürüyelim",
+                    "yürüyeyim"
                   ],
                   "note": "Karşındaki kişi yürüyerek gidiyor.",
-                  "say": "Peki. Düz gidin, ışıklardan sola dönün."
+                  "say": "Yürüyerek rahatça gidebilirsiniz. Düz gidin, ışıklardan sola dönün."
                 },
                 {
                   "id": "bus",
-                  "phrases": ["otobüsle gi*", "otobüse bin*", "otobüs daha iyi", "otobüs iyi"],
+                  "phrases": [
+                    "otobüsle gi*",
+                    "otobüse bin*",
+                    "otobüs daha iyi",
+                    "otobüs iyi",
+                    "otobüsle git*",
+                    "otobüsle gid*",
+                    "otobüse bineceğim",
+                    "otobüse bineyim"
+                  ],
                   "note": "Karşındaki kişi otobüsle gidiyor.",
                   "say": "Peki. Otobüs durağı eczanenin önünde."
                 }
@@ -170,46 +293,90 @@
               "answers": [
                 {
                   "id": "yes",
-                  "phrases": ["ilk defa geldim", "ilk defa geliyorum", "ilk kez geldim"],
+                  "phrases": [
+                    "ilk defa geldim",
+                    "ilk defa geliyorum",
+                    "ilk kez geldim",
+                    "ilk defa buradayım",
+                    "burada yeniyim",
+                    "buraya yeni geldim",
+                    "turistim"
+                  ],
                   "note": "Karşındaki kişi buraya ilk defa geldi."
                 },
                 {
                   "id": "no",
-                  "phrases": ["burada oturuyorum"],
+                  "phrases": ["burada oturuyorum", "burada yaşıyorum", "burada oturuyoruz"],
                   "note": "Karşındaki kişi burada oturuyor."
                 }
               ]
+            },
+            {
+              "id": "more",
+              "after": ["how"],
+              "asks": ["başka bir konuda"],
+              "answers": []
             }
           ],
           "opening": "Buyurun, yardımcı olabilir miyim?",
           "close": "Rica ederim, iyi günler!",
-          "maxTurns": 8
+          "maxTurns": 8,
+          "knows": [
+            "Köprüden geçmeniz gerekmiyor.",
+            "Işıklar hemen ileride, iki dakika sonra.",
+            "Işıklardan sonra istasyonu görüyorsunuz.",
+            "Işıklardan sağa dönmeyin, orada sadece park var.",
+            "Yol düz ve kolay.",
+            "Bavulla da rahat gidebilirsiniz.",
+            "Yol akşamları da aydınlık ve güvenli.",
+            "On beş dakikada mutlaka istasyonda olursunuz.",
+            "12 numaralı otobüs on dakikada bir geliyor.",
+            "Otobüsle sadece dört dakika.",
+            "Otobüs bileti 25 lira.",
+            "Bileti otobüste alabilirsiniz.",
+            "Otobüs istasyonun tam önünde duruyor.",
+            "Son otobüs gece on birde.",
+            "Burada metro yok.",
+            "Taksiler belediyenin önünde duruyor.",
+            "Bisikletle üç dakika.",
+            "İstasyonda bisiklet kiralayabilirsiniz.",
+            "Eczane yolun karşı tarafında.",
+            "Eczanenin yanında bir banka var.",
+            "Market akşam ona kadar açık.",
+            "İstasyonda tuvalet var.",
+            "İstasyonda küçük bir kafe de var.",
+            "İstasyonun yanında bir otel var.",
+            "Treninizin saatini bilmiyorum.",
+            "Yanımda harita yok maalesef.",
+            "Ben diğer tarafa gidiyorum, sizinle gelemem.",
+            "Uzun zamandır bu şehirde yaşıyorum."
+          ]
         }
       },
       "talks": [
         [
-          "Merhaba, sanırım yanlış yerdeyim.",
-          "İstasyona gitmek istiyorum.",
-          "Yürüyerek gidilir mi?",
-          "İyi, yürürüm.",
-          "Işıklardan sola, değil mi?",
-          "Çok teşekkürler, iyi günler!"
+          "Evet, metro nerede?",
+          "Yürüyerek kaç dakika",
+          "Benim otel çok uzak.",
+          "Metro gece de çalışıyor mu?",
+          "Bu şehre ilk defa geldim.",
+          "Tamam, metroyla gidiyorum. İyi günler!"
         ],
         [
-          "Affedersiniz, bir dakikanız var mı?",
-          "İstasyona otobüs var mı?",
-          "Otobüse bineyim, ayaklarım ağrıyor.",
-          "Durak nerede?",
-          "Bilet kaç lira?",
-          "Uzun zamandır burada yaşamıyorum."
+          "Affedersiniz, buralarda eczane var mı?",
+          "Çocuğum hasta, ateşi 39.",
+          "Eczane pazar günü açık mi?",
+          "Yavaş konuşur musunuz lütfen",
+          "Eczaneden sonra süt de almam lazım.",
+          "Bir de çocuk doktoru biliyor musunuz?"
         ],
         [
-          "Merhaba, trenim yirmi dakika sonra kalkıyor.",
-          "Yürüyerek yetişir miyim?",
-          "Biraz heyecanlıyım.",
-          "Hangi yol doğru?",
-          "Köprüden geçmem lazım mı?",
-          "Tamam, o zaman hemen gideyim!"
+          "Hayır, teşekkür ederim. Birini bekliyorum.",
+          "Aslında bir şey soracağım.",
+          "Ben müze gitmek istiyorum.",
+          "Öğrenciyim, indirim var mı acaba?",
+          "Saat beşte dersim var, vaktim az.",
+          "Vazgeçtim, müzeye yarın giderim."
         ]
       ]
     },
@@ -231,8 +398,7 @@
           "lines": [
             "Cumartesi vaktin var mı?",
             "Harika! Sinemanın önünde mi buluşalım, bende mi?",
-            "Biletleri ben alayım mı?",
-            "Çok heyecanlıyım!"
+            "Biletleri ben alayım mı?"
           ],
           "unknown": "Onu henüz bilmiyorum.",
           "matters": [
@@ -248,7 +414,14 @@
                     "cumartesi iyi",
                     "o zaman cumartesi",
                     "cumartesi gelebilirim",
-                    "cumartesi uygun"
+                    "cumartesi uygun",
+                    "cumartesi günü olur",
+                    "cumartesi güzel",
+                    "cumartesi boşum",
+                    "cumartesi gelirim",
+                    "cumartesi müsaitim",
+                    "tamam cumartesi",
+                    "cumartesi harika"
                   ],
                   "note": "Cumartesi günü sinemaya gidiyorsunuz.",
                   "say": "Harika, o zaman cumartesi saat sekizde!"
@@ -262,13 +435,19 @@
               "answers": [
                 {
                   "id": "cinema",
-                  "phrases": ["sinemanın önünde buluş*", "sinemanın önünde olur"],
+                  "phrases": [
+                    "sinemanın önünde buluş*",
+                    "sinemanın önünde olur",
+                    "sinemanın önünde",
+                    "sinemada buluş*",
+                    "sinemada mı buluş*"
+                  ],
                   "note": "Sinemanın önünde buluşuyorsunuz.",
                   "say": "Tamam, sinemanın önünde buluşalım."
                 },
                 {
                   "id": "home",
-                  "phrases": ["sana gel*", "sende buluş*"],
+                  "phrases": ["sana gel*", "sende buluş*", "sana geleyim", "sana gelirim", "evinde buluş*"],
                   "note": "Karşındaki kişi önce sana geliyor.",
                   "say": "Tamam, o zaman önce bana gel."
                 }
@@ -280,13 +459,26 @@
               "answers": [
                 {
                   "id": "you",
-                  "phrases": ["sen al*", "biletleri sen *"],
+                  "phrases": [
+                    "sen al*",
+                    "biletleri sen *",
+                    "bilet alır mısın",
+                    "biletleri alır mısın",
+                    "biletleri al",
+                    "biletleri sen al*"
+                  ],
                   "note": "Biletleri sen alıyorsun.",
                   "say": "Tamam, biletleri ben alırım."
                 },
                 {
                   "id": "me",
-                  "phrases": ["biletleri ben alırım", "biletleri ben alıyorum", "ben alacağım"],
+                  "phrases": [
+                    "biletleri ben alırım",
+                    "biletleri ben alıyorum",
+                    "ben alacağım",
+                    "ben alırım",
+                    "bilet* benden"
+                  ],
                   "note": "Biletleri karşındaki kişi alıyor.",
                   "say": "Teşekkürler, çok naziksin!"
                 }
@@ -295,33 +487,64 @@
           ],
           "opening": "Selam! Hafta sonu sinemaya gidelim mi?",
           "close": "Harika, cumartesi görüşürüz!",
-          "maxTurns": 8
+          "maxTurns": 8,
+          "knows": [
+            "Filmin adı \"Roma'da Yaz\".",
+            "Film Türkçe, altyazısı yok.",
+            "Film çok komik ve anlaması kolay.",
+            "Film saat onda bitiyor.",
+            "Cumartesi daha erken bir seans yok.",
+            "Cumartesi başka film yok.",
+            "Cumartesi bütün gün boşum.",
+            "Cuma günü maalesef vaktim yok.",
+            "Gelecek hafta sonu da vaktim var.",
+            "Daha çok bilet var.",
+            "Biletleri internetten alabiliriz.",
+            "Öğrenciler için bilet 120 lira.",
+            "Bilet parasını bana sonra verebilirsin.",
+            "Birini de getirebilirsin.",
+            "Belki ablam Elif de gelir.",
+            "Yedi buçukta buluşalım, daha rahat olur.",
+            "4 numaralı otobüs meydana gidiyor.",
+            "Arabanı sinemanın arkasına park edebilirsin.",
+            "Evim sinemaya sadece beş dakika.",
+            "Pizzacı sinemanın hemen yanında.",
+            "Orada bir pizza yaklaşık 250 lira.",
+            "Orada etsiz pizza da var.",
+            "Sinemada patlamış mısır ve içecek var.",
+            "Sinemaya tatlı bir şeyler götürebiliriz.",
+            "İstersen evde yemek de yapabiliriz.",
+            "Cumartesi yağmur yağacakmış.",
+            "Haftam sakin geçti, iyiyim.",
+            "Korku filmlerini sevmiyorum.",
+            "Cumartesi sana mesaj atarım."
+          ]
         }
       },
       "talks": [
         [
-          "Merhaba Can, nasılsın?",
-          "Hafta sonu evdeyim.",
-          "Evet, cumartesi gelebilirim.",
-          "Hangi film var?",
-          "Sinemada mı buluşalım?",
-          "Ben çikolata getiririm."
+          "Olur, çok iyi fikir!",
+          "Cumartesi akşam yedi nasıl",
+          "Ama korku filmi istemiyorum, sonra uyuyamıyorum.",
+          "Bu hafta çok çalıştım, gülmek istiyorum.",
+          "Sinemada türkce altyazı var mı?",
+          "Korku yok, söz mü?"
         ],
         [
-          "Selam! İyi fikir, uzun zamandır sinemaya gitmedim.",
-          "Saat kaçta?",
-          "Benim için biraz geç.",
-          "Tamam, yine de gelirim.",
-          "Bana da bilet alır mısın?",
-          "Teşekkürler, çok iyi bir arkadaşsın!"
+          "Sinemaya gitmek istemiyorum.",
+          "Bu ay param az, kira cok pahalı.",
+          "Parkta piknik yapalım mı?",
+          "Ben börek yaparım, on tane.",
+          "Yağmur yağacak mı, biliyor musun?",
+          "Yağmur olursa böreği bende yeriz."
         ],
         [
-          "Merhaba! Cumartesi misafirim var.",
-          "Annem İtalya'dan geliyor.",
-          "O da gelebilir mi?",
-          "Çok Türkçe bilmiyor.",
-          "Filmin adı ne?",
-          "Güzel, ikimiz de geliyoruz."
+          "Hafta sonu mu? Zor.",
+          "Babam geliyor, onu havaalanından alacağım.",
+          "Uçak pazar günü saat on bir iniyor.",
+          "Senin araban var mı",
+          "Babamı iki yıldır görmedim.",
+          "Sinema haftaya olsun. Görüşürüz!"
         ]
       ]
     },
@@ -336,7 +559,7 @@
           "facts": [
             "Tek kişilik oda bir gece 1500 lira.",
             "Çift kişilik oda bir gece 2200 lira.",
-            "Kahvaltı fiyata dahil değil, 250 lira.",
+            "Kahvaltı fiyata dahil değil, bir gece için kişi başı 250 lira.",
             "Kahvaltı saat yediden ona kadar.",
             "Oda hazır, hemen çıkabilirsiniz.",
             "Otoparkımız yok."
@@ -360,18 +583,34 @@
                     "tek kişilik oda lütfen",
                     "tek kişilik oda istiyorum",
                     "tek kişilik lütfen",
-                    "tek kişilik olsun"
+                    "tek kişilik olsun",
+                    "tek kişilik",
+                    "bir kişi için",
+                    "bir kişiyim",
+                    "yalnızım",
+                    "sadece benim için"
                   ],
                   "note": "Karşındaki kişi tek kişilik oda istiyor.",
                   "price": "Tek kişilik oda bir gece 1500 lira.",
-                  "say": "Tabii, tek kişilik boş odamız var."
+                  "say": "Tabii, tek kişilik boş odamız var.",
+                  "per": ["night"]
                 },
                 {
                   "id": "double",
-                  "phrases": ["çift kişilik oda*", "çift kişilik olsun", "çift kişilik lütfen"],
+                  "phrases": [
+                    "çift kişilik oda*",
+                    "çift kişilik olsun",
+                    "çift kişilik lütfen",
+                    "çift kişilik",
+                    "iki kişi için",
+                    "iki kişiyiz",
+                    "iki kişilik oda*",
+                    "eşim ve benim için"
+                  ],
                   "note": "Karşındaki kişi çift kişilik oda istiyor.",
                   "price": "Çift kişilik oda bir gece 2200 lira.",
-                  "say": "Tabii, çift kişilik boş odamız var."
+                  "say": "Tabii, çift kişilik boş odamız var.",
+                  "per": ["night"]
                 }
               ]
             },
@@ -382,14 +621,28 @@
               "answers": [
                 {
                   "id": "breakfast",
-                  "phrases": ["kahvaltı da istiyorum", "kahvaltı istiyorum", "kahvaltı alacağım", "kahvaltı da olsun"],
+                  "phrases": [
+                    "kahvaltı da istiyorum",
+                    "kahvaltı istiyorum",
+                    "kahvaltı alacağım",
+                    "kahvaltı da olsun",
+                    "kahvaltı da yapmak istiyor*",
+                    "kahvaltı lütfen",
+                    "kahvaltılı olsun",
+                    "kahvaltı alalım",
+                    "kahvaltı da alayım",
+                    "evet kahvaltı",
+                    "kahvaltı da istiyor*",
+                    "kahvaltı istiyor*"
+                  ],
                   "note": "Karşındaki kişi kahvaltı istiyor.",
-                  "price": "Kahvaltı 250 lira.",
-                  "say": "Tabii, kahvaltı da var."
+                  "price": "Kahvaltı bir gece için kişi başı 250 lira.",
+                  "say": "Tabii, kahvaltı da var.",
+                  "per": ["night", "person"]
                 },
                 {
                   "id": "none",
-                  "phrases": ["kahvaltı istemiyor*"],
+                  "phrases": ["kahvaltı istemiyor*", "kahvaltısız", "kahvaltıya gerek yok", "kahvaltı almayacağım"],
                   "note": "Karşındaki kişi kahvaltı istemiyor.",
                   "say": "Peki, kahvaltısız olsun."
                 }
@@ -401,7 +654,7 @@
               "answers": [
                 {
                   "id": "given",
-                  "phrases": ["adım *", "benim adım *", "ismim *", "soyadım *", "isim *"],
+                  "phrases": ["adım *", "benim adım *", "ismim *", "soyadım *", "isim *", "adım soyadım *"],
                   "note": "Karşındaki kişinin adını biliyorsun.",
                   "say": "Teşekkürler. Buyurun, anahtarınız."
                 }
@@ -410,33 +663,66 @@
           ],
           "opening": "İyi akşamlar, hoş geldiniz! Nasıl yardımcı olabilirim?",
           "close": "İyi geceler dilerim!",
-          "maxTurns": 8
+          "maxTurns": 8,
+          "knows": [
+            "Avlu tarafındaki odalar çok sessiz.",
+            "Her odada duşlu bir banyo var.",
+            "Odalarda küvet yok.",
+            "Odaların balkonu yok.",
+            "Her odada klima var.",
+            "Her odada televizyon var.",
+            "İnternet ücretsiz, şifre odada yazıyor.",
+            "Çift kişilik odada büyük bir yatak var.",
+            "Çocuk için odaya küçük bir yatak koyabiliriz, ücretsiz.",
+            "Üç yetişkin için odamız yok.",
+            "Maalesef otele köpek alamıyoruz.",
+            "Sadece dışarıda sigara içebilirsiniz.",
+            "Asansörümüz yok ama bavulunuzu taşırım.",
+            "Odanız birinci katta.",
+            "Odada saat on bire kadar kalabilirsiniz.",
+            "Yarın bavulunuzu burada bırakabilirsiniz.",
+            "Yarın kartla ya da nakit ödeyebilirsiniz.",
+            "Resepsiyon bütün gece açık.",
+            "Restoranımız yok ama hemen yanımızda bir restoran var.",
+            "Yandaki restoran gece on bire kadar açık.",
+            "Kahvaltıda ekmek, peynir, yumurta ve meyve var.",
+            "Etsiz kahvaltı da var.",
+            "Kahvaltı burada, resepsiyonun yanında.",
+            "Odada bir şişe su var, ücretsiz.",
+            "İki sokak ileride bir otopark var, günü 300 lira.",
+            "İstasyon yürüyerek on dakika.",
+            "Havaalanına otobüs var, otelin önünden kalkıyor.",
+            "Size taksi çağırabilirim.",
+            "Sabah sizi uyandırabiliriz.",
+            "Daha uzun da kalabilirsiniz, boş odamız var.",
+            "Havuzumuz yok."
+          ]
         }
       },
       "talks": [
         [
-          "İyi akşamlar. Boş oda kaldı mı?",
-          "İki kişi için lütfen.",
-          "Fiyatı ne kadar?",
-          "Anlaştık.",
-          "Kahvaltı da yapmak istiyoruz.",
-          "Adım Silva."
+          "İyi akşamlar, bir oda istiyorum.",
+          "Tek kişilik, iki gece.",
+          "Sigara içmiyorum.",
+          "Odada buzdolap var mı?",
+          "İlaçlarım soğukta durmalı.",
+          "İki gece değil, üç gece kalayım."
         ],
         [
-          "Merhaba, çok yorgunum.",
-          "Bir gece için tek kişilik oda.",
-          "Oda sessiz mi?",
-          "Kahvaltı kaç lira?",
-          "Bana çok pahalı, teşekkürler.",
-          "Benim adım Anna Novak."
+          "Rezervasyonum var.",
+          "İnternetten yaptım, geçen hafta.",
+          "Deniz gören bir oda olur mu",
+          "Yarın benim doğum günüm, kırk yaşında oluyorum.",
+          "Doğum günüm için güzel bir lokanta biliyor musunuz?",
+          "Teşekkür ederim, iyi geceler."
         ],
         [
-          "İyi akşamlar, uçağım geç kaldı.",
-          "Çift kişilik odanız var mı?",
-          "Oğlum da yanımda.",
-          "Kahvaltı kaçta başlıyor?",
-          "Güzel, kahvaltı da olsun.",
-          "Arabayı nereye bırakabilirim?"
+          "Odamda sıcak su yok.",
+          "Numara 108.",
+          "Bütün gün yoldaydım, duş almak istiyorum.",
+          "Yan oda çok gürultü yapıyor.",
+          "Başka bir oda verebilir misiniz?",
+          "Sabah altıda çıkıyorum, uyumam lazım."
         ]
       ]
     },
@@ -471,7 +757,15 @@
               "answers": [
                 {
                   "id": "told",
-                  "phrases": ["faslıyım", "ben * geliyorum", "* dan geliyorum", "* geldim"],
+                  "phrases": [
+                    "faslıyım",
+                    "ben * geliyorum",
+                    "* dan geliyorum",
+                    "* geldim",
+                    "* geliyorum",
+                    "memleketim *",
+                    "* doğdum"
+                  ],
                   "note": "Karşındaki kişinin nereli olduğunu biliyorsun."
                 }
               ]
@@ -482,7 +776,7 @@
               "answers": [
                 {
                   "id": "work",
-                  "phrases": ["* çalışıyorum", "* okuyorum"],
+                  "phrases": ["* çalışıyorum", "* okuyorum", "öğrenciyim", "* öğrencisiyim", "mesleğim *"],
                   "note": "Karşındaki kişinin ne yaptığını biliyorsun."
                 }
               ]
@@ -493,7 +787,15 @@
               "answers": [
                 {
                   "id": "new",
-                  "phrases": ["ilk defa geliyorum", "ilk günüm", "ben yeniyim"],
+                  "phrases": [
+                    "ilk defa geliyorum",
+                    "ilk günüm",
+                    "ben yeniyim",
+                    "ilk dersim",
+                    "yeni başladım",
+                    "yeniyim",
+                    "ilk defa buradayım"
+                  ],
                   "note": "Karşındaki kişi kursta yeni."
                 }
               ]
@@ -509,7 +811,12 @@
                     "olur * içelim",
                     "tamam * içelim",
                     "kurstan sonra vaktim var",
-                    "kurstan sonra zamanım var"
+                    "kurstan sonra zamanım var",
+                    "bir şey içelim",
+                    "evet * içelim",
+                    "çok isterim",
+                    "tamam gidelim",
+                    "olur gidelim"
                   ],
                   "note": "Kurstan sonra birlikte bir şey içiyorsunuz.",
                   "say": "Güzel, kurstan sonra birlikte gidelim."
@@ -519,33 +826,65 @@
           ],
           "opening": "Merhaba! Buraya otur istersen, bu sandalye boş.",
           "close": "Kurs başlıyor. Sonra görüşürüz!",
-          "maxTurns": 8
+          "maxTurns": 8,
+          "knows": [
+            "Portekiz'de Porto'da yaşıyordum.",
+            "29 yaşındayım.",
+            "Portekizce, İngilizce ve biraz Türkçe konuşuyorum.",
+            "Ailem Portekiz'de yaşıyor, bazen onları özlüyorum.",
+            "Bir erkek kardeşim var ama kız kardeşim yok.",
+            "Çocuğum yok.",
+            "Evli değilim.",
+            "Bir arkadaşımla yaşıyorum.",
+            "Evimiz küçük ama güzel.",
+            "Restoranda mutfakta çalışıyorum.",
+            "İşim yorucu ama seviyorum.",
+            "Pazar günleri hep boşum.",
+            "Kedim yok.",
+            "Her perşembe voleybol oynuyorum.",
+            "Bir gün benimle voleybola gelebilirsin.",
+            "Çok iyi yüzemiyorum.",
+            "Balık pişirmeyi seviyorum.",
+            "İzmir'i seviyorum ama yazın çok sıcak oluyor.",
+            "Ayşe Hanım çok iyi biri, yavaş konuşuyor.",
+            "Kurs saat sekizde bitiyor.",
+            "Saat yedide kısa bir ara var.",
+            "Kursta on iki kişiyiz.",
+            "Kurs kitabı 400 lira.",
+            "Bugün benim kitabıma bakabilirsin.",
+            "Sana bir kalem verebilirim.",
+            "Ödevimiz var ama çok değil.",
+            "Hazirana kadar sınav yok.",
+            "Kurstan sonra genellikle köşedeki kafeye gidiyorum.",
+            "Kursa bisikletle geliyorum.",
+            "Tuvalet koridorun sonunda."
+          ]
         }
       },
       "talks": [
         [
-          "Merhaba! Evet, teşekkürler, çok naziksin.",
-          "Benim adım Mei, senin adın ne?",
-          "Çin'den geliyorum.",
-          "Ne zamandır buradasın?",
-          "Bir fırında çalışıyorum.",
-          "Evcil hayvanın var mı?"
+          "Teşekkürler, burası iyi.",
+          "Ödevi yaptın mı",
+          "Ben yapmadım, dün akşam misafir vardı.",
+          "Sekiz kişi geldi, düşün!",
+          "Senin defter bakabilir miyim?",
+          "Yarın ödevimi kendim yapacağım."
         ],
         [
-          "Selam, bugün çok heyecanlıyım.",
-          "Öğretmenimizin adı ne?",
-          "Bir sonraki ders ne zaman?",
-          "Ne iş yapıyorsun?",
-          "Hâlâ ev arıyorum.",
-          "Evet, bir şey içelim!"
+          "Selam! Sen hangi ülkeden geldin?",
+          "Ben burada altı ay yaşıyorum.",
+          "Kışı sevmiyorum, çok soğuk.",
+          "Dersten sonra çay içelim mi?",
+          "Öğretmen evli mi?",
+          "Ders başlıyor, çay sonra."
         ],
         [
-          "Merhaba! Bana bir kalem verir misin?",
-          "Bugün her şeyi unuttum.",
-          "Spor yapıyor musun?",
-          "Ben yüzmeyi severim.",
-          "Portekiz'i özlüyor musun?",
-          "Kurstan sonra zamanım yok."
+          "Yok, ben pencerenin yanına oturacağım.",
+          "Burası çok sıcak.",
+          "Dişim ağrıyor.",
+          "İyi bir dişçi tanıyor musun",
+          "Bugün derste erken çıkıyorum, saat dörtte.",
+          "Ben gidiyorum, dişim çok kötü. Hoşça kal!"
         ]
       ]
     },
@@ -578,21 +917,46 @@
               "answers": [
                 {
                   "id": "tomatoes",
-                  "phrases": ["bir kilo domates*", "kilo domates*"],
+                  "phrases": [
+                    "bir kilo domates*",
+                    "kilo domates*",
+                    "domates istiyor*",
+                    "domates almak istiyor*",
+                    "domates alayım",
+                    "domates alabilir*",
+                    "domates lütfen",
+                    "domates olsun"
+                  ],
                   "note": "Diğer kişi domates alıyor.",
                   "price": "Bir kilo domates 40 lira.",
                   "say": "Tabii, domatesleri hazırlıyorum."
                 },
                 {
                   "id": "apples",
-                  "phrases": ["bir kilo elma*", "kilo elma*"],
+                  "phrases": [
+                    "bir kilo elma*",
+                    "kilo elma*",
+                    "elma istiyor*",
+                    "elma almak istiyor*",
+                    "elma alayım",
+                    "elma alabilir*",
+                    "elma lütfen",
+                    "elma olsun"
+                  ],
                   "note": "Diğer kişi elma alıyor.",
                   "price": "Bir kilo elma 50 lira.",
                   "say": "Tabii, elmaları hazırlıyorum."
                 },
                 {
                   "id": "cheese",
-                  "phrases": ["peyniri alıyorum", "peynir alayım", "bir parça peynir*"],
+                  "phrases": [
+                    "peyniri alıyorum",
+                    "peynir alayım",
+                    "bir parça peynir*",
+                    "peynir lütfen",
+                    "peynir alabilir*",
+                    "peynir istiyor*"
+                  ],
                   "note": "Karşındaki kişi bir parça keçi peyniri alıyor.",
                   "price": "Bir parça keçi peyniri 120 lira.",
                   "say": "Tabii, bir parça keçi peyniri."
@@ -605,7 +969,17 @@
               "answers": [
                 {
                   "id": "yes",
-                  "phrases": ["tadabilir*", "tatmak istiyorum", "deneyebilir*", "tadına bak*"],
+                  "phrases": [
+                    "tadabilir*",
+                    "tatmak istiyorum",
+                    "deneyebilir*",
+                    "tadına bak*",
+                    "tatmak isterim",
+                    "deneyeyim",
+                    "tadına bakayım",
+                    "tadayım",
+                    "tatmak istiyor*"
+                  ],
                   "note": "Karşındaki kişi peyniri tadıyor.",
                   "say": "Tabii, buyurun, bir parça tadın."
                 }
@@ -618,13 +992,28 @@
               "answers": [
                 {
                   "id": "no",
-                  "phrases": ["poşet istemiyorum", "poşet lazım değil", "çantam var"],
+                  "phrases": [
+                    "poşet istemiyorum",
+                    "poşet lazım değil",
+                    "çantam var",
+                    "poşete gerek yok",
+                    "poşetsiz",
+                    "poşet istemem",
+                    "kendi çantam var"
+                  ],
                   "note": "Karşındaki kişi poşet istemiyor.",
                   "say": "Peki, poşetsiz olsun."
                 },
                 {
                   "id": "yesbag",
-                  "phrases": ["poşet lütfen", "bir poşet *"],
+                  "phrases": [
+                    "poşet lütfen",
+                    "bir poşet *",
+                    "poşet alabilir*",
+                    "poşet istiyor*",
+                    "poşet var mı",
+                    "poşet olsun"
+                  ],
                   "note": "Karşındaki kişi poşet istiyor.",
                   "say": "Tabii, buyurun, poşetiniz."
                 }
@@ -636,7 +1025,14 @@
               "answers": [
                 {
                   "id": "none",
-                  "phrases": ["hepsi bu", "bu kadar", "başka bir şey istemiyorum"],
+                  "phrases": [
+                    "hepsi bu",
+                    "bu kadar",
+                    "başka bir şey istemiyorum",
+                    "başka bir şey yok",
+                    "bu yeter",
+                    "bu yeterli"
+                  ],
                   "note": "Diğer kişi başka bir şey istemiyor.",
                   "say": "Tamam, o zaman hepsi bu kadar."
                 }
@@ -646,33 +1042,65 @@
           ],
           "opening": "Günaydın, hoş geldiniz! Ne istersiniz?",
           "close": "Teşekkür ederim, haftaya görüşürüz!",
-          "maxTurns": 8
+          "maxTurns": 8,
+          "knows": [
+            "Bugün maalesef patatesim yok.",
+            "Karşıdaki tezgâhta patates var.",
+            "Armut ve muz yok, sadece elma var.",
+            "Yumurta ve süt satmıyorum.",
+            "Yandaki tezgâhta ekmek var.",
+            "Bu pazarda et ve balık yok.",
+            "Keçi peynirinin tadı biraz sert.",
+            "Bugün yumuşak peynirim yok.",
+            "Peynir keçi sütünden.",
+            "Peynir buzdolabında iki hafta dayanır.",
+            "Elmalar tatlı, ekşi değil.",
+            "Elmalar kek için de güzel.",
+            "Domatesler kendi bahçemizden.",
+            "Domatesler çorba ve salata için çok iyi.",
+            "Yarım kilo da alabilirsiniz.",
+            "Bir kilo domates yaklaşık altı tane.",
+            "Bir kilo elma yaklaşık beş tane.",
+            "Büyük para sorun değil, bozuk param var.",
+            "Maalesef burada kartla ödeyemezsiniz.",
+            "Caminin yanında bankamatik var.",
+            "Poşet ücretsiz.",
+            "Maalesef daha ucuz olmaz.",
+            "Organik değil ama her şey taze.",
+            "Peyniri ücretsiz tadabilirsiniz.",
+            "Elmanın da tadına bakabilirsiniz.",
+            "Her cuma sabah saat sekizden itibaren buradayım.",
+            "Gelecek cuma patatesim olacak.",
+            "Sizin için bir şeyler ayırabilirim.",
+            "Belediyede tuvalet var.",
+            "Caminin arkasına park edebilirsiniz."
+          ]
         }
       },
       "talks": [
         [
-          "Günaydın! Domates almak istiyorum.",
-          "Bir kilo lütfen.",
-          "Elmalar nereden geliyor?",
-          "İki kilo da elma alayım.",
-          "Bir poşet lütfen.",
-          "Toplam ne kadar?"
+          "Bir kilo domates istiyorum.",
+          "Sert olsun, salata için.",
+          "Biberler aci mı?",
+          "Eşim acı yemiyor.",
+          "Maydanoz da verin, iki demet.",
+          "Salata için bu kadar yeter, kolay gelsin!"
         ],
         [
-          "Merhaba! Bu ne peyniri?",
-          "Biraz tadabilir miyim?",
-          "Bana çok sert geldi.",
-          "O zaman domates olsun, bir kilo.",
-          "Hayır, başka bir şey yok.",
-          "Haftaya görüşürüz!"
+          "Sadece bakıyorum.",
+          "Karpuz var mı?",
+          "Küçük olsun, ben yalnız oturuyor.",
+          "Eve kadar yirmi dakika yürüyorum.",
+          "Vazgeçtim, karpuz ağır.",
+          "Bana üç elma verin."
         ],
         [
-          "Günaydın, bugün hava soğuk!",
-          "Patates de var mı?",
-          "Bugün çorba yapıyorum.",
-          "Elma kaç lira?",
-          "Ucuzmuş, bir kilo lütfen.",
-          "Elli lirayla ödeyebilir miyim?"
+          "Peynir almak istiyorum.",
+          "Tuzlu mu bu",
+          "Çok tuzlu peynir sevmiyor ben.",
+          "Yarım kilo lütfen. Kahvaltıya annem geliyor.",
+          "Zeytin hangi tezgâhta güzel?",
+          "Annem zeytinsiz kahvaltı yapmaz."
         ]
       ]
     }

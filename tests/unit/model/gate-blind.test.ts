@@ -38,6 +38,7 @@ const talks = parseItemFile(
           talk: {
             role: 'Verkäuferin',
             facts: ['Ein Brot kostet 2 Euro.'],
+            knows: ['Kuchen haben wir nicht.'],
             lines: ['Ja.', 'Gern.', 'Bitte.'],
             unknown: 'Das weiß ich nicht.',
             opening: 'Guten Tag!',
@@ -149,7 +150,7 @@ describe('a talk', () => {
   it('is one item with the card and the dialogue', () => {
     assert.deepEqual(blind.items[0].given, {
       role: 'Verkäuferin',
-      facts: ['Ein Brot kostet 2 Euro.'],
+      facts: ['Ein Brot kostet 2 Euro.', 'Kuchen haben wir nicht.'],
       opening: 'Guten Tag!',
     });
     assert.deepEqual(blind.items[0].A, [

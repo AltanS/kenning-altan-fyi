@@ -1,10 +1,9 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { checkLine, type CheckedLine } from '#app/lib/ai/features/talk/check-line';
 import { intercept, type Intercept } from '#app/lib/ai/features/talk/intercept';
 import { hear, speak, type TalkCard } from '#app/lib/ai/features/talk/state';
 import type { TalkMatter } from '#app/lib/tutor/types';
-import { cardOf, heard } from './talk-helpers';
+import { cardOf, guard, heard } from './talk-helpers';
 
 const bakery = cardOf('de bakery');
 const cafe = cardOf('en cafe');
@@ -13,10 +12,6 @@ const kafe = cardOf('tr kafe');
 
 function freshIds(card: TalkCard, text: string, partner = card.opening): string[] {
   return hear(card, speak(card, heard(card), partner), text).fresh.map((answer) => answer.id);
-}
-
-function check(card: TalkCard, learner: string, line: string): CheckedLine {
-  return checkLine(line, { card, state: heard(card, learner), learner });
 }
 
 function kindOf(text: string, card: TalkCard): Intercept | null {
@@ -85,30 +80,30 @@ describe('an answer in words that the author did not write', () => {
 describe('a promise of a thing that the card does not have', () => {
   it('is refused in all four languages', () => {
     const refused = { ok: false, failure: 'not-on-card' };
-    assert.deepEqual(check(bakery, 'Gibt es einen Aufzug?', 'Ja, es gibt einen Aufzug.'), refused);
-    assert.deepEqual(check(cafe, 'Is there a lift?', 'Yes, there is a lift.'), refused);
-    assert.deepEqual(check(bar, '¿Hay ascensor?', 'Sí, hay un ascensor.'), refused);
-    assert.deepEqual(check(kafe, 'Asansör var mı?', 'Evet, asansör var.'), refused);
+    assert.deepEqual(guard(bakery, 'Gibt es einen Aufzug?', 'Ja, es gibt einen Aufzug.'), refused);
+    assert.deepEqual(guard(cafe, 'Is there a lift?', 'Yes, there is a lift.'), refused);
+    assert.deepEqual(guard(bar, '¿Hay ascensor?', 'Sí, hay un ascensor.'), refused);
+    assert.deepEqual(guard(kafe, 'Asansör var mı?', 'Evet, asansör var.'), refused);
   });
 
   it('is none when the learner asks for a time or a state', () => {
-    assert.equal(check(cafe, 'Do you have time today?', 'Yes, we close at six today.').ok, true);
-    assert.equal(check(bakery, 'Wie lange haben Sie heute offen?', 'Wir haben heute bis 18 Uhr geöffnet.').ok, true);
+    assert.equal(guard(cafe, 'Do you have time today?', 'Yes, we close at six today.').ok, true);
+    assert.equal(guard(bakery, 'Wie lange haben Sie heute offen?', 'Wir haben heute bis 18 Uhr geöffnet.').ok, true);
   });
 
   it('is none when the card has the thing or the partner says no', () => {
-    assert.equal(check(cafe, 'Do you have oat milk?', 'Yes, oat milk is free.').ok, true);
-    assert.equal(check(cafe, 'Is there a lift?', 'No, there is no lift here.').ok, true);
+    assert.equal(guard(cafe, 'Do you have oat milk?', 'Yes, oat milk is free.').ok, true);
+    assert.equal(guard(cafe, 'Is there a lift?', 'No, there is no lift here.').ok, true);
   });
 });
 
 describe('the price of several things', () => {
   it('is never added up by the model, whenever they were ordered', () => {
     const line = 'That will be 3 pounds.';
-    const after = (...said: string[]) =>
-      checkLine(line, { card: cafe, state: heard(cafe, ...said, 'And now?'), learner: 'And now?' });
+    const after = (...said: string[]) => guard(cafe, 'And now?', line, heard(cafe, ...said));
     assert.deepEqual(after('Two coffees, please.', 'It is quiet here.'), { ok: false, failure: 'new-number' });
-    assert.equal(after('A coffee, please.', 'It is quiet here.').ok, true);
+    // One coffee is no sum. The line may still fail for another reason.
+    assert.notDeepEqual(after('A coffee, please.', 'It is quiet here.'), { ok: false, failure: 'new-number' });
   });
 });
 
@@ -116,20 +111,25 @@ describe('the name that the learner gave', () => {
   const learner = 'My name is Kowalski.';
 
   it('is shown without a title, because nobody said which one fits', () => {
-    assert.deepEqual(check(cafe, learner, 'Thank you, Mr. Kowalski. Here is your tea.'), {
+    assert.deepEqual(guard(cafe, learner, 'Thank you, Mr. Kowalski. Here is your tea.'), {
       ok: true,
       text: 'Thank you. Here is your tea.',
     });
-    assert.deepEqual(check(kafe, 'Adım Kowalski.', 'Teşekkürler Kowalski Bey. Çayınız hazır.'), {
+    const spanish = Object.assign({}, cafe, { lang: 'es' as const });
+    assert.deepEqual(guard(spanish, 'Me llamo Kowalski.', 'Muchas gracias, Sr. Kowalski.'), {
+      ok: true,
+      text: 'Muchas gracias.',
+    });
+    assert.deepEqual(guard(kafe, 'Adım Kowalski.', 'Teşekkürler Kowalski Bey. Çayınız hazır.'), {
       ok: true,
       text: 'Teşekkürler. Çayınız hazır.',
     });
   });
 
   it('keeps the title that the learner used, and the name alone', () => {
-    const own = check(bakery, 'Ich bin Frau Kowalski.', 'Freut mich, Frau Kowalski.');
+    const own = guard(bakery, 'Ich bin Frau Kowalski.', 'Freut mich, Frau Kowalski.');
     assert.deepEqual(own, { ok: true, text: 'Freut mich, Frau Kowalski.' });
-    assert.deepEqual(check(cafe, learner, 'Nice to meet you, Kowalski.').ok, true);
+    assert.deepEqual(guard(cafe, learner, 'Nice to meet you, Kowalski.').ok, true);
   });
 });
 

@@ -6,13 +6,21 @@
  * the server.
  */
 import { detectCapability } from '#app/lib/ai/capability';
-import type { FeatureGate, LanguageModel, Speech, Translator } from '#app/lib/ai/contracts';
+import type {
+  FeatureGate,
+  LanguageModel,
+  SecondAnswer,
+  SecondRequest,
+  Speech,
+  Translator,
+} from '#app/lib/ai/contracts';
 import { ENGINE_TABLE } from '#app/lib/ai/engine-table';
 import { createExplainSentence, type ExplainSentence } from '#app/lib/ai/features/explain-sentence';
 import { createMoreExamples, type MoreExamples } from '#app/lib/ai/features/more-examples';
 import { createOpenTalk, type OpenTalk } from '#app/lib/ai/features/talk';
 import { createSecondAnswer } from '#app/lib/ai/features/translate';
 import { AI_GATES_MODE, createGate, GATE_FILE } from '#app/lib/ai/gates';
+import { HAS_MORE_EXAMPLES, HAS_SECOND_ANSWER, HAS_TALK } from '#app/lib/ai/in-build';
 import { createLanguageModel } from '#app/lib/ai/lm/client';
 import { createSpeech } from '#app/lib/ai/speech';
 import { createBergamotEngine, spawnBergamotWorker } from '#app/lib/ai/translate/bergamot';
@@ -46,6 +54,18 @@ export const getLanguageModel: () => Promise<LanguageModel | null> = once(async 
 
 export const featureGate: FeatureGate = createGate(GATE_FILE, AI_GATES_MODE);
 
+const noSecondAnswer = async (): Promise<SecondAnswer> => ({ state: 'absent' });
+
+const secondAnswer: () => (request: SecondRequest) => Promise<SecondAnswer> =
+  HAS_SECOND_ANSWER ?
+    () =>
+      createSecondAnswer({
+        model: getLanguageModel,
+        gate: featureGate,
+        choice: async (from, to) => ENGINE_TABLE[(await detectCapability()).tier][pairKey(from, to)] ?? null,
+      })
+  : () => noSecondAnswer;
+
 export const getTranslator: () => Translator = once(() =>
   createTranslator({
     engines: {
@@ -58,11 +78,7 @@ export const getTranslator: () => Translator = once(() =>
     },
     table: ENGINE_TABLE,
     tier: async () => (await detectCapability()).tier,
-    second: createSecondAnswer({
-      model: getLanguageModel,
-      gate: featureGate,
-      choice: async (from, to) => ENGINE_TABLE[(await detectCapability()).tier][pairKey(from, to)] ?? null,
-    }),
+    second: secondAnswer(),
   }),
 );
 
@@ -75,10 +91,14 @@ export const getExplainSentence: () => ExplainSentence = once(() =>
   createExplainSentence({ model: getLanguageModel, gate: featureGate }),
 );
 
-const getOpenTalk: () => OpenTalk = once(() => createOpenTalk({ model: getLanguageModel, gate: featureGate }));
+const noTalk: OpenTalk = async () => null;
+
+const getOpenTalk: () => OpenTalk =
+  HAS_TALK ? once(() => createOpenTalk({ model: getLanguageModel, gate: featureGate })) : () => noTalk;
 
 export const openTalk: OpenTalk = (scene) => getOpenTalk()(scene);
 
-export const getMoreExamples: () => MoreExamples = once(() =>
-  createMoreExamples({ model: getLanguageModel, gate: featureGate }),
-);
+const noExamples: MoreExamples = { open: async () => null, examples: async () => ({ state: 'absent' }) };
+
+export const getMoreExamples: () => MoreExamples =
+  HAS_MORE_EXAMPLES ? once(() => createMoreExamples({ model: getLanguageModel, gate: featureGate })) : () => noExamples;

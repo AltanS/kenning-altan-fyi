@@ -46,16 +46,16 @@ const LEAVES_THE_SCENE = [
 /** "Can I pay by card?" asks something else, so the wish to pay has to stand alone. */
 const SUM = {
   de: word(
-    `was macht das|(?:wie ?viel|was) (?:kostet|macht|ist|bekommen sie).{0,12}(?:zusammen|alles|insgesamt)|(?:alles|das) zusammen|die rechnung|(?:ich|wir) (?:möchten?|will|wollen|würden? gern) (?:jetzt |bitte |gern )*(?:be)?zahlen${END}|(?:ich (?:be)?zahle|wir (?:be)?zahlen)(?: jetzt| dann| gleich)*${END}|(?:kann|könnte|können|könnten) (?:ich|wir) (?:jetzt |bitte )*(?:be)?zahlen(?=\\s*(?:\\?|$))|(?:be)?zahlen,? bitte|${START}(?:alles )?zusammen,? bitte${END}|(?:ich (?:be)?zahle|wir (?:be)?zahlen) (?:alles|zusammen)|was bekommen sie(?: von (?:mir|uns))?(?=\\s*(?:\\?|$))`,
+    `was macht das|(?:wie ?viel|was) (?:kostet|macht|ist|bekommen sie).{0,12}(?:zusammen|alles|insgesamt)|(?:alles|das) zusammen|die rechnung|(?:ich|wir) (?:möchten?|will|wollen|würden? gern) (?:jetzt |bitte |gern )*(?:be)?zahlen${END}|(?:ich (?:be)?zahle|wir (?:be)?zahlen)(?: jetzt| dann| gleich)*${END}|(?:kann|könnte|können|könnten) (?:ich|wir) (?:jetzt |bitte )*(?:be)?zahlen(?=\\s*(?:\\?|$))|(?:be)?zahlen,? bitte|${START}(?:alles )?zusammen,? bitte${END}|(?:ich (?:be)?zahle|wir (?:be)?zahlen) (?:alles|zusammen)|was bekommen sie(?: von (?:mir|uns))?(?=\\s*(?:\\?|$))|wie ?viel macht (?:das|es)|(?:was|wie ?viel) (?:muss|soll) ich (?:be)?zahlen|was schulde ich|wie ?viel ist (?:das|es) (?:zusammen|alles)`,
   ),
   en: word(
-    `how much is (?:it|that|everything|all)(?: all)?(?: together)?|(?:how much|what) (?:do )?i (?:owe|pay|have to pay|must pay)|${START}(?:all )?together,? please${END}|i(?:['’]ll| will)? pay (?:for )?(?:everything|all|both)|can (?:i|we) pay(?: now)?(?=\\s*(?:\\?|$))|(?:in total|altogether)|the bill|the check(?![ -]?in)|(?:like|want) to pay(?: now)?${END}`,
+    `how much is (?:it|that|everything|all)(?: all)?(?: together)?|(?:how much|what) (?:do )?i (?:owe|pay|have to pay|must pay)|${START}(?:all )?together,? please${END}|i(?:['’]ll| will)? pay (?:for )?(?:everything|all|both)|can (?:i|we) pay(?: now)?(?=\\s*(?:\\?|$))|(?:in total|altogether)|the bill|the check(?![ -]?in)|(?:like|want) to pay(?: now)?${END}|how much (?:do i have to pay|must i pay|for everything|is all)|what do i owe`,
   ),
   es: word(
-    `cu[áa]nto (?:es|cuesta|son) todo|cu[áa]nto es|(?:cu[áa]nto|qu[ée]) (?:le )?debo|${START}todo junto,? por favor${END}|(?:yo )?(?:lo )?pago todo|en total|la cuenta|(?:quiero|quisiera|queremos|me gustaría) pagar(?: ya| ahora)?${END}|(?:puedo|podemos) pagar(?: ya| ahora)?(?=\\s*(?:\\?|$))`,
+    `cu[áa]nto (?:es|cuesta|son) todo|cu[áa]nto es|(?:cu[áa]nto|qu[ée]) (?:le )?debo|${START}todo junto,? por favor${END}|(?:yo )?(?:lo )?pago todo|en total|la cuenta|(?:quiero|quisiera|queremos|me gustaría) pagar(?: ya| ahora)?${END}|(?:puedo|podemos) pagar(?: ya| ahora)?(?=\\s*(?:\\?|$))|cu[áa]nto (?:tengo que pagar|ser[íi]a|hace todo)|me cobra`,
   ),
   tr: word(
-    `hepsi ne kadar|toplam(?:ı)? ne kadar|hepsi kaç\\p{L}*|${START}hepsi birlikte(?: lütfen)?${END}|${START}(?:hepsini )?ben ödüyorum${END}|ne kadar (?:tuttu|ödeyeceğim|ödüyorum)|borcum|hesap|hesabı|${START}(?:şimdi )?ödemek istiyor\\p{L}*(?: lütfen)?${END}|${START}(?:şimdi )?ödeyebilir mi\\p{L}*(?=\\s*(?:\\?|$))`,
+    `hepsi ne kadar|toplam(?:ı)? ne kadar|hepsi kaç\\p{L}*|${START}hepsi birlikte(?: lütfen)?${END}|${START}(?:hepsini )?ben ödüyorum${END}|ne kadar (?:tuttu|ödeyeceğim|ödüyorum)|borcum|hesap|hesabı|${START}(?:şimdi )?ödemek istiyor\\p{L}*(?: lütfen)?${END}|${START}(?:şimdi )?ödeyebilir mi\\p{L}*(?=\\s*(?:\\?|$))|hepsi birlikte ne kadar|ne kadar [öo]deyece[ğg]im|hesab[ıi] alabilir`,
   ),
 } satisfies Record<Lang, RegExp>;
 

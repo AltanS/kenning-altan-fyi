@@ -1,7 +1,8 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import type { AiGatesMode, GateContext } from '#app/lib/ai/contracts';
+import type { AiGatesMode, GateContext, ModelFeature } from '#app/lib/ai/contracts';
 import { AI_GATES_MODE, createGate, GATE_FILE, gatesMode, type GateRecord } from '#app/lib/ai/gates';
+import { HAS_MORE_EXAMPLES, HAS_SECOND_ANSWER, HAS_TALK } from '#app/lib/ai/in-build';
 
 const context: GateContext = { modelId: 'm@1', feature: 'translate', target: 'tr', source: 'de' };
 
@@ -26,6 +27,8 @@ const decide = (mode: AiGatesMode, over: Partial<GateRecord> = {}, asked: GateCo
   createGate({ generatedAt: '', entries: [entry(over)] }, mode).decide(asked);
 
 const unread = { readBy: '', readAt: '', pass: false };
+
+const measured = (feature: ModelFeature) => GATE_FILE.entries.some((made) => made.feature === feature);
 
 describe('the gate', () => {
   it('opens only for a reader and a pass', () => {
@@ -74,5 +77,14 @@ describe('the gate', () => {
 
   it('ships a gate file that parses', () => {
     assert.ok(Array.isArray(GATE_FILE.entries));
+  });
+
+  it('has a feature in the build exactly when the gate file has an entry for it', () => {
+    const inBuild = { talk: HAS_TALK, 'more-examples': HAS_MORE_EXAMPLES, translate: HAS_SECOND_ANSWER };
+    assert.deepEqual(inBuild, {
+      talk: measured('talk'),
+      'more-examples': measured('more-examples'),
+      translate: measured('translate'),
+    });
   });
 });
