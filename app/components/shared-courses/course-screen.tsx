@@ -2,6 +2,7 @@ import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { Link } from '#app/components/link';
+import { ExplainText } from '#app/components/practice/text/explain-text';
 import { ContentLoading } from '#app/components/practice/ui/content-loading';
 import { TextButton } from '#app/components/practice/ui/text-link';
 import { Button } from '#app/components/ui/button';
@@ -81,7 +82,9 @@ function Found({ found, local }: { found: PublicCourse; local: Local }) {
       <BackTitle backTo={SHARED_PATH} backLabel={t('back')}>
         {course.title}
       </BackTitle>
-      <p className="mt-3 max-w-[60ch] text-[1.0625rem] break-words">{course.goal}</p>
+      <p className="mt-3 max-w-[60ch] text-[1.0625rem] break-words">
+        <ExplainText text={course.goal} lang={course.lang} />
+      </p>
       {sharedBy !== null && <p className="mt-3 text-sm break-words">{t('own:courseBy', { name: sharedBy })}</p>}
       <CourseClaims course={course} isMadeHere={false} readBy={readBy} rough={rough} />
       {local.isReadable ?

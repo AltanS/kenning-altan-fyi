@@ -34,7 +34,9 @@ export function PlanView({ run, isConnected, onWrite, onConnect, onChange, onDel
       <WishLine text={wish.request} />
       <div className="mt-7">
         <h2 className="text-[1.75rem] leading-tight font-semibold tracking-tight text-balance">{plan.title}</h2>
-        <p className="mt-2 max-w-[60ch] text-[1.0625rem]">{plan.goal}</p>
+        <p className="mt-2 max-w-[60ch] text-[1.0625rem]">
+          <ExplainText text={plan.goal} lang={wish.lang} />
+        </p>
         <p className="mt-1 max-w-[60ch] text-sm text-muted-foreground">{t('grammarName', { name: plan.name })}</p>
       </div>
       <Section title={t('planHeading')}>
@@ -45,11 +47,17 @@ export function PlanView({ run, isConnected, onWrite, onConnect, onChange, onDel
                 {index + 1}
               </span>
               <span className="min-w-0 font-semibold">{part.title}</span>
-              <span className="col-start-2 mt-0.5 text-[0.9375rem]">{part.goal}</span>
+              <span className="col-start-2 mt-0.5 text-[0.9375rem]">
+                <ExplainText text={part.goal} lang={wish.lang} />
+              </span>
             </li>
           ))}
         </ol>
-        {plan.notHere.trim() !== '' && <p className="mt-3 max-w-[60ch] text-sm text-muted-foreground">{t('notHere', { text: plan.notHere })}</p>}
+        {plan.notHere.trim() !== '' && (
+          <p className="mt-3 max-w-[60ch] text-sm text-muted-foreground">
+            <ExplainText text={t('notHere', { text: plan.notHere })} lang={wish.lang} />
+          </p>
+        )}
       </Section>
       <p className="mt-4 text-sm tabular-nums">
         {t('planFacts', { count: planned.length, items: planned.length * ITEMS_ASKED, spent: money(run.spentUsd) })}
