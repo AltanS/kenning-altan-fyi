@@ -285,9 +285,11 @@ export async function changePassword(input: {
  *
  * THE DELETE ITSELF IS ONE STATEMENT, and that is the erasure guarantee:
  * `user_tokens`, `sync_blobs`, `user_profiles`, `explanation_asks`,
- * `explanation_authorship`, `explanation_votes` and `explanation_reports` all
- * cascade off `users`, so there is no cleanup job to forget to run and no
- * window in which an orphaned document survives its owner. Because an
+ * `explanation_authorship`, `explanation_votes`, `explanation_reports` and
+ * `shared_courses` with its `course_reports` all cascade off `users`, so there
+ * is no cleanup job to forget to run and no window in which an orphaned document
+ * survives its owner. A public course is gone from the caches of others five
+ * minutes later. Because an
  * explanation with no authorship row is never listed, the answers this
  * reader's own questions opened leave the public browse pages in that same
  * statement, while the text itself stays in the shared ledger naming nobody.

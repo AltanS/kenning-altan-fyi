@@ -17,6 +17,8 @@
  * `issuedAt`: a cookie the password epoch refuses (`authMiddleware`,
  * `resolveUser`) is refused after it is renewed exactly as before.
  *
+ * IT LEAVES AN ANSWER ALONE THAT IS FOR EVERYBODY, such as the public list of shared courses.
+ *
  * IT LEAVES A RESPONSE ALONE THAT ALREADY SETS `_session`. A sign-in, a
  * sign-out, a password change and `authMiddleware`'s own refusal all write the
  * cookie themselves, and a renewal built from the OLD request cookie would
@@ -40,7 +42,7 @@ export const sessionRenewalMiddleware: MiddlewareFunction = async ({ request }, 
   // On the server `next()` always resolves to a `Response`; the guard is what
   // lets the rest of this function treat it as one.
   if (!(response instanceof Response)) return response;
-  if (setsSessionCookie(response)) return response;
+  if (setsSessionCookie(response) || isForEverybody(response)) return response;
 
   const setCookie = await renewUserSession({ request, now: new Date() });
   if (setCookie === null) return response;
@@ -52,6 +54,14 @@ export const sessionRenewalMiddleware: MiddlewareFunction = async ({ request }, 
   renewed.headers.append('Set-Cookie', setCookie);
   return renewed;
 };
+
+/**
+ * Whether a cache between here and the reader may keep the answer and give it to somebody else. A session cookie
+ * in it would sign that person in. The next request to anything else renews the cookie.
+ */
+function isForEverybody(response: Response): boolean {
+  return /\bpublic\b/i.test(response.headers.get('Cache-Control') ?? '');
+}
 
 /** Whether the response already carries its own `_session` cookie, which renewal must not overwrite. */
 function setsSessionCookie(response: Response): boolean {

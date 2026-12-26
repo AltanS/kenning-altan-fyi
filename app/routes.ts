@@ -73,6 +73,18 @@ export default [
   route('/api/v2/headwords/languages', 'routes/api.v2.headwords.languages.ts'),
 
   // =============================================================================
+  // Courses that learners share
+  // =============================================================================
+  // Reading and reporting need no account, and the two reads are the same bytes
+  // for everybody. The other three run the checks of the sync endpoints above.
+  route('/api/v2/courses', 'routes/api.v2.courses.ts'),
+  route('/api/v2/courses/mine', 'routes/api.v2.courses.mine.ts'),
+  route('/api/v2/courses/share', 'routes/api.v2.courses.share.ts'),
+  route('/api/v2/courses/:id', 'routes/api.v2.courses.$id.ts'),
+  route('/api/v2/courses/:id/report', 'routes/api.v2.courses.$id.report.ts'),
+  route('/api/v2/courses/:id/take-back', 'routes/api.v2.courses.$id.take-back.ts'),
+
+  // =============================================================================
   // For tabs that still run an old build: they read, they store and start nothing
   // =============================================================================
   // Where a cached answer stands. Public and read only.
@@ -197,7 +209,7 @@ export default [
     // the whole org surface below it are gone, so `_super.tsx` now carries the
     // account resolution and the superadmin check itself.
     layout('routes/_super.tsx', { id: '_super' }, [
-      // `/super` is a hop, not a screen. Three screens live here now, and a bare
+      // `/super` is a hop, not a screen. The screens are below, and a bare
       // `/super` redirects to `/super/llm` rather than answering a 404.
       route('/super', 'routes/super/index-redirect.ts'),
       // The model configuration enrichment reads out of `app_settings`.
@@ -206,6 +218,10 @@ export default [
       // what was taken down. A hide is written against the question's own cache
       // key, so the ledger row itself is never touched.
       route('/super/explanations', 'routes/super/explanations.tsx'),
+      // The courses that wait for a yes, and what people reported. Both files ask
+      // for the superadmin once more, on their own.
+      route('/super/courses', 'routes/super/courses.tsx'),
+      route('/super/courses/:id', 'routes/super/courses.$id.tsx'),
       // What the server believes the caller's IP is, for checking the
       // `TRUST_PROXY` hop count against a live reverse proxy.
       route('/super/whoami-ip', 'routes/super/whoami-ip.tsx'),

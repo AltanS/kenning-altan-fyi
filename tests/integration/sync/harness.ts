@@ -61,6 +61,8 @@ interface Route {
 export interface Call {
   path: string;
   method?: 'GET' | 'POST';
+  /** The named pieces of the path, as React Router reads them. */
+  params?: Record<string, string>;
   reader?: TestUserSession;
   /** Sent as JSON. */
   json?: object;
@@ -89,7 +91,7 @@ export async function send(route: Route, call: Call): Promise<Response> {
     headers,
     ...(body !== undefined && { body, duplex: 'half' }),
   });
-  const args = { request, url: new URL(request.url), pattern: call.path, params: {}, context: new RouterContextProvider() };
+  const args = { request, url: new URL(request.url), pattern: call.path, params: call.params ?? {}, context: new RouterContextProvider() };
   return method === 'GET' ? route.loader(args) : route.action(args);
 }
 

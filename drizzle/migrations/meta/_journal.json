@@ -253,6 +253,13 @@
       "when": 1798313503619,
       "tag": "0035_funny_cable",
       "breakpoints": true
+    },
+    {
+      "idx": 36,
+      "version": "7",
+      "when": 1798318063367,
+      "tag": "0036_curly_alice",
+      "breakpoints": true
     }
   ]
 }
