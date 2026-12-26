@@ -103,7 +103,7 @@ describe('the pages of the owner', () => {
     const { version, publicVersion } = await visitCourse(operator, course.id);
     assert.deepEqual([version, publicVersion], [2, 1]);
     // Only the title is another one, so nothing in it has to be read again.
-    assert.deepEqual((await visitCourse(operator, course.id)).news, { parts: [], exercises: [] });
+    assert.deepEqual((await visitCourse(operator, course.id)).news, { parts: [], exercises: [], isDialogueNew: false });
     assert.equal((await visitCourse(operator, course.id, '?version=1')).news, null);
     assert.equal((await visitCourse(operator, course.id, '?version=1')).state, 'public');
     assert.equal(await thrownStatus(visitCourse(operator, course.id, '?version=9')), 404);
