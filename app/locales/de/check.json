@@ -1,3 +1,104 @@
 {
-  "title": "Gerätetest"
+  "title": "Gerätetest",
+  "intro": "Was dieses Gerät kann. Nichts davon verlässt das Gerät.",
+  "reading": "Wird gelesen…",
+  "unreadable": "Dein Browser hat nicht geantwortet.",
+  "unknown": "Unbekannt",
+  "pairs": {
+    "title": "Übersetzer",
+    "yours": "{{pair}}, dein Sprachpaar",
+    "others": "Alle anderen Sprachpaare",
+    "throughEnglish": "Er übersetzt zuerst ins Englische."
+  },
+  "translator": {
+    "browser": "Der Übersetzer deines Browsers",
+    "bergamot": "Kennings Übersetzer, auf diesem Gerät",
+    "none": "Kein Übersetzer"
+  },
+  "reason": {
+    "browser-ready": "Er ist in diesen Browser eingebaut und bereit.",
+    "browser-not-loaded": "Dein Browser hat auch einen Übersetzer, hat dieses Paar aber noch nicht geladen.",
+    "browser-needs-load": "Er ist in diesen Browser eingebaut. Das Paar wird beim ersten Benutzen geladen.",
+    "no-browser-translator": "Dieser Browser hat keinen eigenen Übersetzer.",
+    "no-browser-pair": "Der Übersetzer deines Browsers kennt dieses Paar nicht.",
+    "nothing": "Weder der Browser noch Kenning kann dieses Paar hier gerade übersetzen."
+  },
+  "pack": {
+    "here": "Kennings Paket ist auf diesem Gerät.",
+    "missing": "Kennings Paket ist nicht auf diesem Gerät.",
+    "missingSize": "Kennings Paket ist nicht auf diesem Gerät ({{size}}).",
+    "unknown": "Ob Kenning ein Paket für dieses Paar hat, ließ sich nicht lesen."
+  },
+  "test": {
+    "title": "Übersetzung testen",
+    "body": "Zwölf Sätze, {{pair}}, jeder einzeln gemessen.",
+    "download": "Ist noch kein Übersetzer geladen, lädt der Test zuerst Kennings Paket ({{size}}).",
+    "button": "Übersetzung testen",
+    "preparing": "Wird vorbereitet…",
+    "preparingPercent": "Wird vorbereitet, {{percent}} %…",
+    "running": "Übersetzt, {{done}} von {{total}} fertig.",
+    "done": "Bereit nach {{ready}} s. Ein typischer Satz dauerte {{typical}} ms. Übersetzer: {{translator}}.",
+    "ms": "{{ms}} ms",
+    "failed": {
+      "not-ready": "Auf diesem Gerät ist kein Übersetzer bereit.",
+      "network": "Der Download kam nicht an. Prüfe die Verbindung und versuche es noch einmal.",
+      "hash": "Die heruntergeladene Datei war beschädigt. Versuche es noch einmal.",
+      "no-room": "Auf diesem Gerät ist nicht genug Platz.",
+      "evicted": "Der Browser hat das Paket entfernt. Versuche es noch einmal, um es neu zu laden.",
+      "other-tab": "Ein anderer Tab lädt das Paket gerade. Versuche es, wenn er fertig ist.",
+      "needs-tap": "Dein Browser braucht noch einen Fingertipp. Drücke den Knopf erneut.",
+      "device-lost": "Der Grafikchip hat aufgehört zu arbeiten. Versuche es noch einmal.",
+      "not-isolated": "Der Server hat die Kopfzeile nicht gesendet, die der Übersetzer braucht.",
+      "too-little-memory": "Dieses Gerät hat nicht genug Arbeitsspeicher.",
+      "metered": "Der Download wartet, weil die Verbindung getaktet ist.",
+      "unknown": "Der Test ist fehlgeschlagen. Kopiere das Ergebnis und schicke es mit einer Fehlermeldung."
+    },
+    "browserRefused": "Der Übersetzer deines Browsers ließ sich nicht starten, deshalb wird der von Kenning getestet."
+  },
+  "model": {
+    "title": "Sprachmodell",
+    "yes": "Dieses Gerät kann es ausführen.",
+    "no": "Dieses Gerät kann es nicht ausführen.",
+    "why": {
+      "laptop": "Es ist ein Computer mit genug Arbeitsspeicher, und der Browser kann den Grafikchip nutzen.",
+      "laptop-cpu": "Der Browser kann den Grafikchip dafür nicht nutzen, deshalb läuft es auf dem Prozessor und ist langsamer.",
+      "phone": "Handys und Tablets bekommen in dieser Version kein Sprachmodell.",
+      "no-webgpu": "Dieser Browser hat kein WebGPU, den Zugang zum Grafikchip.",
+      "adapter-refused": "Der Browser hat keinen Zugriff auf den Grafikchip gegeben.",
+      "not-isolated": "Der Server hat die Kopfzeile nicht gesendet, mit der der Browser mehrere Prozessor-Threads nutzen kann.",
+      "too-little-memory": "Es braucht 16 GB Arbeitsspeicher, und der Browser meldet weniger oder sagt es nicht.",
+      "too-few-cores": "Ohne Grafikchip braucht es 8 Prozessor-Threads, und dieses Gerät hat weniger.",
+      "browser-not-tested": "Es braucht einen Chromium-Browser wie Chrome. Mit diesem hier ist es nicht getestet."
+    }
+  },
+  "storage": {
+    "title": "Speicher",
+    "used": "Von Kenning belegt",
+    "packs": "Pakete: {{size}}",
+    "free": "Frei für Kenning",
+    "freeHint": "Die Zahl des Browsers. Auf der Festplatte kann weniger frei sein.",
+    "permanent": "Dauerhaft gespeichert",
+    "kept": {
+      "yes": "Der Browser hat zugestimmt, diese Daten zu behalten.",
+      "no": "Der Browser darf diese Daten löschen, wenn der Platz knapp wird.",
+      "unknown": "Dein Browser sagt es nicht."
+    },
+    "answer": {
+      "yes": "Ja",
+      "no": "Nein",
+      "unknown": "Unbekannt"
+    }
+  },
+  "voices": {
+    "title": "Stimmen",
+    "body": "Stimmen auf diesem Gerät, zum Vorlesen.",
+    "none": "Keine Stimme auf diesem Gerät"
+  },
+  "report": {
+    "title": "Fehlermeldung",
+    "body": "Das Ergebnis nennt den Browser, die Angaben auf dieser Seite und die Testzeiten. Es enthält keinen Text von dir und keine Stimmnamen.",
+    "copy": "Ergebnis kopieren",
+    "copied": "Ergebnis kopiert",
+    "failed": "Kopieren nicht möglich"
+  }
 }

@@ -1,0 +1,65 @@
+/**
+ * The twelve sentences of the translation test, per source language. Fixed text,
+ * so a bug report can name times without carrying anything the reader wrote.
+ * Everyday sentences with a question, a polite form and a command among them.
+ */
+import type { Lang } from '#app/lib/lang';
+
+export const TEST_SENTENCES = {
+  en: [
+    'Where is the nearest train station?',
+    'Can you help me, please?',
+    'I would like two rolls and a coffee.',
+    'Do you have time on Sunday?',
+    'I will be home a little later today.',
+    'How much is a ticket to the city centre?',
+    'Excuse me, is this seat still free?',
+    'Call me when you have time.',
+    'The heating in our room does not work.',
+    'I left my suitcase on the bus.',
+    'Can we pay separately, please?',
+    'The train is half an hour late.',
+  ],
+  de: [
+    'Wo ist der nächste Bahnhof?',
+    'Kannst du mir bitte helfen?',
+    'Ich hätte gern zwei Brötchen und einen Kaffee.',
+    'Habt ihr am Sonntag Zeit?',
+    'Ich komme heute etwas später nach Hause.',
+    'Was kostet eine Fahrkarte in die Innenstadt?',
+    'Entschuldigen Sie, ist dieser Platz noch frei?',
+    'Ruf mich an, wenn du Zeit hast.',
+    'Die Heizung in unserem Zimmer funktioniert nicht.',
+    'Ich habe meinen Koffer im Bus vergessen.',
+    'Können wir bitte getrennt bezahlen?',
+    'Der Zug hat eine halbe Stunde Verspätung.',
+  ],
+  tr: [
+    'En yakın tren istasyonu nerede?',
+    'Bana yardım eder misin, lütfen?',
+    'İki küçük ekmek ve bir kahve istiyorum.',
+    'Pazar günü vaktiniz var mı?',
+    'Bugün eve biraz geç geleceğim.',
+    'Şehir merkezine bilet ne kadar?',
+    'Affedersiniz, bu yer boş mu?',
+    'Vaktin olunca beni ara.',
+    'Odamızdaki kalorifer çalışmıyor.',
+    'Valizimi otobüste unuttum.',
+    'Hesabı ayrı ayrı ödeyebilir miyiz?',
+    'Tren yarım saat gecikmeli.',
+  ],
+  es: [
+    '¿Dónde está la estación de tren más cercana?',
+    '¿Me puedes ayudar, por favor?',
+    'Quisiera dos panecillos y un café.',
+    '¿Tenéis tiempo el domingo?',
+    'Hoy llegaré a casa un poco más tarde.',
+    '¿Cuánto cuesta un billete al centro?',
+    'Perdone, ¿está libre este asiento?',
+    'Llámame cuando tengas tiempo.',
+    'La calefacción de nuestra habitación no funciona.',
+    'He olvidado mi maleta en el autobús.',
+    '¿Podemos pagar por separado, por favor?',
+    'El tren lleva media hora de retraso.',
+  ],
+} satisfies Record<Lang, readonly string[]>;
