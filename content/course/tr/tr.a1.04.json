@@ -346,7 +346,7 @@
     {
       "id": "tr.a1.04.34", "type": "translate",
       "gloss": {"en": "The bill is on the table.", "de": "Die Rechnung liegt auf dem Tisch.", "es": "La cuenta está en la mesa."},
-      "accepted": ["Hesap masa[da|nın üstünde|nın üzerinde]."],
+      "accepted": ["[Hesap|Fatura] masa[da|nın üstünde|nın üzerinde]."],
       "wrong": [
         {"answer": "Hesap masa.", "tag": "tr.case.missing-loc"},
         {"answer": "Hesap masade.", "tag": "tr.harmony.two"},

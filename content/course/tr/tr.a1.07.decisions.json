@@ -1,0 +1,4 @@
+[
+  {"item":"tr.a1.07.28","answer":"Gelir misin?","reason":"Another tense. The learner sees the name of the tense beside the word, the solver saw only the slot id."},
+  {"item":"tr.a1.07.30","answer":"Çalışır mı?","reason":"Another tense. The learner sees the name of the tense beside the word, the solver saw only the slot id."}
+]

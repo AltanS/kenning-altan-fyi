@@ -77,7 +77,8 @@ export interface PhraseText {
 }
 
 /**
- * One everyday sentence in four languages, written by a person: "Could I have the bill, please?".
+ * One everyday sentence in four languages, written and checked for this app: "Could I have the bill, please?".
+ * Models wrote the first 400. No fluent reader has checked them, so no text of the app may say that a person did.
  * The small translation engine is weakest exactly here, so this answer comes first and needs no download.
  */
 export interface Phrase {
