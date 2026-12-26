@@ -313,7 +313,7 @@
     {
       "id": "es.a1.09.19", "type": "translate",
       "gloss": {"en": "I like coffee.", "de": "Ich mag Kaffee.", "tr": "Kahve severim."},
-      "accepted": ["(A mí) me gusta el café."],
+      "accepted": ["(A mí) me gusta el café.", "El café me gusta."],
       "wrong": [
         {"answer": "(A mí) me gusta café.", "tag": "es.gustar.article"},
         {"answer": "[Yo gusto|Gusto] (el) café.", "tag": "es.gustar.subject"},

@@ -1,0 +1,300 @@
+{
+  "schema": 1,
+  "id": "es.a1.03",
+  "lang": "es",
+  "order": 3,
+  "level": "A1",
+  "title": {"en": "Describing things: una casa blanca", "de": "Dinge beschreiben: una casa blanca"},
+  "goal": {"en": "Say what things look like and what they are like.", "de": "Du sagst, wie Dinge aussehen und wie sie sind."},
+  "requires": ["es.a1.02"],
+  "rule": {
+    "short": {"en": "First the noun, then the word that describes it, with the same ending: una casa blanca.", "de": "Zuerst das Nomen, dann das Wort, das es beschreibt, mit passender Endung: una casa blanca."},
+    "body": {
+      "en": "The word that describes a thing comes after it: {una casa blanca}, {un coche rojo}.\n\nIt follows the noun, also when {es} or {son} stands between them: {La casa es blanca.} With -o there are four forms: {rojo}, {roja}, {rojos}, {rojas}. With -e, or with a consonant at the end, there are only two: {verde}, {verdes}, {azul}, {azules}.\n\nWords for countries and languages add -a for a feminine noun, also after a consonant: {español}, {española}.\n\nA group of men and women counts as masculine: {Carlos y Lucía son altos.}\n\nSome common words, such as {bueno}, {nuevo} and {pequeño}, can also stand before the noun. Words for colours and countries stand after it.",
+      "de": "Das Wort, das ein Ding beschreibt, steht dahinter: {una casa blanca}, {un coche rojo}.\n\nEs richtet sich nach dem Nomen, auch wenn {es} oder {son} dazwischensteht: {La casa es blanca.} Auf -o gibt es vier Formen: {rojo}, {roja}, {rojos}, {rojas}. Auf -e oder auf Konsonant gibt es nur zwei: {verde}, {verdes}, {azul}, {azules}.\n\nWörter für Länder und Sprachen bekommen bei einem femininen Nomen ein -a, auch nach einem Konsonanten: {español}, {española}.\n\nEine Gruppe aus Männern und Frauen zählt als maskulin: {Carlos y Lucía son altos.}\n\nEinige häufige Wörter, etwa {bueno}, {nuevo} und {pequeño}, können auch vor dem Nomen stehen. Wörter für Farben und Länder stehen dahinter."
+    },
+    "table": {
+      "head": [{"en": "Noun", "de": "Nomen"}, {"en": "ends in -o", "de": "auf -o"}, {"en": "ends in -e", "de": "auf -e"}, {"en": "ends in a consonant", "de": "auf Konsonant"}, {"en": "country", "de": "Land"}],
+      "rows": [
+        ["el coche", "roj|o|", "verde", "azul", "español"],
+        ["la casa", "roj|a|", "verde", "azul", "español|a|"],
+        ["los coches", "roj|os|", "verde|s|", "azul|es|", "español|es|"],
+        ["las casas", "roj|as|", "verde|s|", "azul|es|", "español|as|"]
+      ]
+    },
+    "examples": [
+      {"target": "Es una camisa amarill|a|.", "gloss": {"en": "It is a yellow shirt.", "de": "Das ist ein gelbes Hemd.", "tr": "Bu sarı bir gömlek."}},
+      {"target": "Las noches son larg|as|.", "gloss": {"en": "The nights are long.", "de": "Die Nächte sind lang.", "tr": "Geceler uzun."}},
+      {"target": "Emma y Sofía son baj|as|.", "gloss": {"en": "Emma and Sofía are short.", "de": "Emma und Sofía sind klein.", "tr": "Emma ve Sofía kısa boylu."}},
+      {"target": "Los árboles son verde|s|.", "gloss": {"en": "The trees are green.", "de": "Die Bäume sind grün.", "tr": "Ağaçlar yeşil."}}
+    ],
+    "contrast": {
+      "en": {
+        "en": "English puts the colour first and never changes it: \"white house, white houses\". Spanish puts it last and changes it: {casa blanca, casas blancas}.",
+        "de": "Das Englische stellt die Farbe nach vorn und ändert sie nie: \"white house, white houses\". Das Spanische stellt sie nach hinten und ändert sie: {casa blanca, casas blancas}."
+      },
+      "de": {
+        "en": "German changes the word before the noun, \"ein weißes Haus\", but not after \"sein\": \"Die Häuser sind weiß\". Spanish changes it there too: {Las casas son blancas.}",
+        "de": "Das Deutsche verändert das Wort vor dem Nomen, \"ein weißes Haus\", aber nicht nach \"sein\": \"Die Häuser sind weiß\". Das Spanische verändert es auch dort: {Las casas son blancas.}"
+      },
+      "tr": {
+        "en": "Turkish says \"beyaz ev, beyaz evler\": the colour comes first and stays the same. In Spanish it comes last and takes the ending of the noun: {casa blanca, casas blancas}.",
+        "de": "Im Türkischen heißt es \"beyaz ev, beyaz evler\": Die Farbe steht vorn und bleibt gleich. Im Spanischen steht sie hinten und bekommt die Endung des Nomens: {casa blanca, casas blancas}."
+      }
+    }
+  },
+  "tags": ["es.adj.position", "es.adj.agreement", "es.gender.article", "es.article.missing"],
+  "vocab": ["red", "white", "black", "blue", "green", "yellow", "long", "high", "beautiful", "happy", "cold.adj", "boring"],
+  "items": [
+    {
+      "id": "es.a1.03.01", "type": "choose",
+      "sentence": "Es ___.",
+      "gloss": {"en": "It is a white house.", "de": "Das ist ein weißes Haus.", "tr": "Bu beyaz bir ev."},
+      "accepted": ["una casa blanca"],
+      "wrong": [
+        {"answer": "una blanca casa", "tag": "es.adj.position"},
+        {"answer": "una casa blanco", "tag": "es.adj.agreement"}
+      ]
+    },
+    {
+      "id": "es.a1.03.02", "type": "choose",
+      "sentence": "Las calles son muy ___.",
+      "gloss": {"en": "The streets are very long.", "de": "Die Straßen sind sehr lang.", "tr": "Sokaklar çok uzun."},
+      "accepted": ["largas"],
+      "wrong": [
+        {"answer": "largos", "tag": "es.adj.agreement"},
+        {"answer": "larga", "tag": "es.adj.agreement"}
+      ]
+    },
+    {
+      "id": "es.a1.03.03", "type": "choose",
+      "sentence": "El coche ___ es de Marta.",
+      "gloss": {"en": "The red car is Marta's.", "de": "Das rote Auto gehört Marta.", "tr": "Kırmızı araba Marta'nın."},
+      "accepted": ["rojo"],
+      "wrong": [
+        {"answer": "roja", "tag": "es.adj.agreement"},
+        {"answer": "rojos", "tag": "es.adj.agreement"}
+      ]
+    },
+    {
+      "id": "es.a1.03.04", "type": "choose",
+      "sentence": "Es ___.",
+      "gloss": {"en": "It is an expensive hotel.", "de": "Das ist ein teures Hotel.", "tr": "Bu pahalı bir otel."},
+      "accepted": ["un hotel caro"],
+      "wrong": [
+        {"answer": "un caro hotel", "tag": "es.adj.position"},
+        {"answer": "un hotel cara", "tag": "es.adj.agreement"}
+      ]
+    },
+    {
+      "id": "es.a1.03.05", "type": "choose",
+      "sentence": "Carlos y Lucía son muy ___.",
+      "gloss": {"en": "Carlos and Lucía are very tall.", "de": "Carlos und Lucía sind sehr groß.", "tr": "Carlos ve Lucía çok uzun boylu."},
+      "accepted": ["altos"],
+      "wrong": [
+        {"answer": "alto", "tag": "es.adj.agreement"},
+        {"answer": "altas", "tag": "es.adj.agreement"}
+      ],
+      "why": {"en": "A man and a woman together count as masculine: altos.", "de": "Ein Mann und eine Frau zusammen zählen als maskulin: altos."}
+    },
+    {
+      "id": "es.a1.03.06", "type": "choose",
+      "sentence": "Es una canción ___.",
+      "gloss": {"en": "It is a Spanish song.", "de": "Das ist ein spanisches Lied.", "tr": "Bu bir İspanyol şarkısı."},
+      "accepted": ["española"],
+      "wrong": [
+        {"answer": "español", "tag": "es.adj.agreement"},
+        {"answer": "españoles", "tag": "es.adj.agreement"}
+      ],
+      "why": {"en": "Words for countries add -a after a consonant: español, española.", "de": "Wörter für Länder bekommen auch nach einem Konsonanten ein -a: español, española."}
+    },
+    {
+      "id": "es.a1.03.07", "type": "gap",
+      "sentence": "La puerta es ___.",
+      "cue": "rojo",
+      "gloss": {"en": "The door is red.", "de": "Die Tür ist rot.", "tr": "Kapı kırmızı."},
+      "accepted": ["roja"],
+      "wrong": [
+        {"answer": "[rojo|rojas|rojos]", "tag": "es.adj.agreement"}
+      ]
+    },
+    {
+      "id": "es.a1.03.08", "type": "gap",
+      "sentence": "Las camisas ___ son nuevas.",
+      "cue": "blanco",
+      "gloss": {"en": "The white shirts are new.", "de": "Die weißen Hemden sind neu.", "tr": "Beyaz gömlekler yeni."},
+      "accepted": ["blancas"],
+      "wrong": [
+        {"answer": "[blanco|blanca|blancos]", "tag": "es.adj.agreement"}
+      ]
+    },
+    {
+      "id": "es.a1.03.09", "type": "gap",
+      "sentence": "Los zapatos son muy ___.",
+      "cue": "caro",
+      "gloss": {"en": "The shoes are very expensive.", "de": "Die Schuhe sind sehr teuer.", "tr": "Ayakkabılar çok pahalı."},
+      "accepted": ["caros"],
+      "wrong": [
+        {"answer": "[caro|cara|caras]", "tag": "es.adj.agreement"}
+      ]
+    },
+    {
+      "id": "es.a1.03.10", "type": "gap",
+      "sentence": "Es una ciudad muy ___.",
+      "cue": "bonito",
+      "gloss": {"en": "It is a very beautiful city.", "de": "Das ist eine sehr schöne Stadt.", "tr": "Çok güzel bir şehir."},
+      "accepted": ["bonita"],
+      "wrong": [
+        {"answer": "[bonito|bonitas|bonitos]", "tag": "es.adj.agreement"}
+      ]
+    },
+    {
+      "id": "es.a1.03.11", "type": "gap",
+      "sentence": "Mi hermano es alto y mi hermana también es ___.",
+      "cue": "alto",
+      "gloss": {"en": "My brother is tall and my sister is tall too.", "de": "Mein Bruder ist groß, und meine Schwester ist auch groß.", "tr": "Erkek kardeşim uzun boylu, kız kardeşim de uzun boylu."},
+      "accepted": ["alta"],
+      "wrong": [
+        {"answer": "[alto|altos|altas]", "tag": "es.adj.agreement"}
+      ]
+    },
+    {
+      "id": "es.a1.03.12", "type": "gap",
+      "sentence": "El agua ___ es para Tom.",
+      "cue": "frío",
+      "gloss": {"en": "The cold water is for Tom.", "de": "Das kalte Wasser ist für Tom.", "tr": "Soğuk su Tom için."},
+      "accepted": ["fría"],
+      "wrong": [
+        {"answer": "[frío|frio|fríos|frías]", "tag": "es.adj.agreement"}
+      ],
+      "why": {"en": "Agua is feminine although it stands with el: el agua fría.", "de": "Agua ist feminin, obwohl el davorsteht: el agua fría."}
+    },
+    {
+      "id": "es.a1.03.13", "type": "gap",
+      "sentence": "Las flores son ___.",
+      "cue": "azul",
+      "gloss": {"en": "The flowers are blue.", "de": "Die Blumen sind blau.", "tr": "Çiçekler mavi."},
+      "accepted": ["azules"],
+      "wrong": [
+        {"answer": "[azul|azulas|azuls|azulos]", "tag": "es.adj.agreement"}
+      ],
+      "why": {"en": "Azul has one form for masculine and feminine. Only the plural adds -es.", "de": "Azul hat eine Form für maskulin und feminin. Nur im Plural kommt -es dazu."}
+    },
+    {
+      "id": "es.a1.03.14", "type": "gap",
+      "sentence": "La mesa es ___.",
+      "cue": "verde",
+      "gloss": {"en": "The table is green.", "de": "Der Tisch ist grün.", "tr": "Masa yeşil."},
+      "accepted": ["verde"],
+      "wrong": [
+        {"answer": "[verda|verdes|verdo]", "tag": "es.adj.agreement"}
+      ],
+      "why": {"en": "Words in -e have one form for masculine and feminine: el coche verde, la mesa verde.", "de": "Wörter auf -e haben eine Form für maskulin und feminin: el coche verde, la mesa verde."}
+    },
+    {
+      "id": "es.a1.03.15", "type": "gap",
+      "sentence": "Los niños son muy ___.",
+      "cue": "feliz",
+      "gloss": {"en": "The children are very happy.", "de": "Die Kinder sind sehr glücklich.", "tr": "Çocuklar çok mutlu."},
+      "accepted": ["felices"],
+      "wrong": [
+        {"answer": "[feliz|felizes|felizos|felizs]", "tag": "es.adj.agreement"}
+      ],
+      "why": {"en": "A final z becomes c before -es: feliz, felices.", "de": "Ein z am Ende wird vor -es zu c: feliz, felices."}
+    },
+    {
+      "id": "es.a1.03.16", "type": "gap",
+      "sentence": "Es una palabra ___.",
+      "cue": "alemán",
+      "gloss": {"en": "It is a German word.", "de": "Das ist ein deutsches Wort.", "tr": "Bu Almanca bir kelime."},
+      "accepted": ["alemana"],
+      "wrong": [
+        {"answer": "[alemán|aleman|alemano|alemanes]", "tag": "es.adj.agreement"}
+      ]
+    },
+    {
+      "id": "es.a1.03.17", "type": "order",
+      "tokens": ["es", "negro", "un", "perro"],
+      "gloss": {"en": "It is a black dog.", "de": "Das ist ein schwarzer Hund.", "tr": "Bu siyah bir köpek."},
+      "accepted": ["Es un perro negro."],
+      "wrong": [
+        {"answer": "Es un negro perro.", "tag": "es.adj.position"}
+      ]
+    },
+    {
+      "id": "es.a1.03.18", "type": "order",
+      "tokens": ["vestido", "es", "el", "para Lucía", "rojo"],
+      "gloss": {"en": "The red dress is for Lucía.", "de": "Das rote Kleid ist für Lucía.", "tr": "Kırmızı elbise Lucía için."},
+      "accepted": ["El vestido rojo es para Lucía.", "Es para Lucía el vestido rojo."],
+      "wrong": [
+        {"answer": "El rojo vestido es para Lucía.", "tag": "es.adj.position"}
+      ]
+    },
+    {
+      "id": "es.a1.03.19", "type": "order",
+      "tokens": ["azul", "mi", "es", "camisa", "nueva"],
+      "gloss": {"en": "My blue shirt is new.", "de": "Mein blaues Hemd ist neu.", "tr": "Mavi gömleğim yeni."},
+      "accepted": ["Mi camisa azul es nueva.", "Es nueva mi camisa azul."],
+      "wrong": [
+        {"answer": "Mi azul camisa es nueva.", "tag": "es.adj.position"}
+      ]
+    },
+    {
+      "id": "es.a1.03.20", "type": "translate",
+      "gloss": {"en": "It is a red car.", "de": "Das ist ein rotes Auto.", "tr": "Bu kırmızı bir araba."},
+      "accepted": ["[Es|Este es|Ese es|Esto es|Eso es] un [coche|carro|auto] rojo."],
+      "wrong": [
+        {"answer": "[Es|Este es] un rojo [coche|carro|auto].", "tag": "es.adj.position"},
+        {"answer": "[Es|Este es] un [coche|carro|auto] roja.", "tag": "es.adj.agreement"},
+        {"answer": "Es una [coche|carro|auto] rojo.", "tag": "es.gender.article"}
+      ]
+    },
+    {
+      "id": "es.a1.03.21", "type": "translate",
+      "gloss": {"en": "The houses are white.", "de": "Die Häuser sind weiß.", "tr": "Evler beyaz."},
+      "accepted": ["Las casas son blancas."],
+      "wrong": [
+        {"answer": "Las casas son [blanco|blanca|blancos].", "tag": "es.adj.agreement"},
+        {"answer": "Casas son blancas.", "tag": "es.article.missing"}
+      ]
+    },
+    {
+      "id": "es.a1.03.22", "type": "translate",
+      "gloss": {"en": "The yellow flowers are for Emma.", "de": "Die gelben Blumen sind für Emma.", "tr": "Sarı çiçekler Emma için."},
+      "accepted": ["Las flores amarillas son para Emma."],
+      "wrong": [
+        {"answer": "Las amarillas flores son para Emma.", "tag": "es.adj.position"},
+        {"answer": "Las flores [amarillo|amarilla|amarillos] son para Emma.", "tag": "es.adj.agreement"}
+      ]
+    },
+    {
+      "id": "es.a1.03.23", "type": "translate",
+      "gloss": {"en": "The film is boring.", "de": "Der Film ist langweilig.", "tr": "Film sıkıcı."},
+      "accepted": ["La [película|peli] es aburrida.", "El film es aburrido."],
+      "wrong": [
+        {"answer": "La película es [aburrido|aburridas].", "tag": "es.adj.agreement"},
+        {"answer": "El película es [aburrida|aburrido].", "tag": "es.gender.article"}
+      ]
+    },
+    {
+      "id": "es.a1.03.24", "type": "translate",
+      "gloss": {"en": "It is a German car.", "de": "Das ist ein deutsches Auto.", "tr": "Bu bir Alman arabası."},
+      "accepted": ["[Es|Este es|Ese es|Esto es|Eso es] un [coche|carro|auto] alemán."],
+      "wrong": [
+        {"answer": "[Es|Este es] un alemán [coche|carro|auto].", "tag": "es.adj.position"},
+        {"answer": "Es un [coche|carro|auto] alemana.", "tag": "es.adj.agreement"}
+      ]
+    },
+    {
+      "id": "es.a1.03.25", "type": "translate",
+      "gloss": {"en": "The books are old.", "de": "Die Bücher sind alt.", "tr": "Kitaplar eski."},
+      "accepted": ["Los libros son [viejos|antiguos]."],
+      "wrong": [
+        {"answer": "Los libros son [viejo|viejas|antiguo|antiguas].", "tag": "es.adj.agreement"},
+        {"answer": "Libros son viejos.", "tag": "es.article.missing"}
+      ]
+    }
+  ],
+  "triggers": {"slots": ["f", "f.pl"], "words": []},
+  "checks": []
+}

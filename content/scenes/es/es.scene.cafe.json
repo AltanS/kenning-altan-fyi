@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "id": "es.scene.cafe",
+  "lang": "es",
+  "level": "A1",
+  "after": "es.a1.07",
+  "title": {"en": "A break at the café", "de": "Pause im Café"},
+  "setting": {"en": "You have walked through the city all morning, and you are hungry and thirsty. Order something at a café, then pay.", "de": "Du bist den ganzen Vormittag durch die Stadt gelaufen und hast Hunger und Durst. Bestell etwas in einem Café und bezahl."},
+  "partner": {"name": "Marta", "who": {"en": "the waitress", "de": "die Kellnerin"}, "address": "usted"},
+  "goals": [
+    {"id": "drink", "say": {"en": "Order something to drink.", "de": "Bestell etwas zu trinken."}, "phrases": ["un zumo", "un café", "un té", "un agua", "agua"], "model": "Un café, por favor.", "gloss": {"en": "A coffee, please.", "de": "Einen Kaffee, bitte.", "tr": "Bir kahve, lütfen."}},
+    {"id": "food", "say": {"en": "Ask what there is to eat, and order something.", "de": "Frag, was es zu essen gibt, und bestell etwas."}, "phrases": ["un bocadillo", "una sopa", "bocadillos hay", "hay sopa", "hay bocadillos"], "model": "Una sopa, por favor.", "gloss": {"en": "A soup, please.", "de": "Eine Suppe, bitte.", "tr": "Bir çorba, lütfen."}},
+    {"id": "bathroom", "say": {"en": "Ask where the bathroom is.", "de": "Frag, wo die Toilette ist."}, "phrases": ["dónde está el baño", "hay un baño"], "model": "¿Dónde está el baño, por favor?", "gloss": {"en": "Where is the bathroom, please?", "de": "Wo ist bitte die Toilette?", "tr": "Tuvalet nerede acaba?"}},
+    {"id": "bill", "say": {"en": "Ask for the bill.", "de": "Bitte um die Rechnung."}, "phrases": ["la cuenta", "quiero pagar"], "model": "La cuenta, por favor.", "gloss": {"en": "The bill, please.", "de": "Die Rechnung, bitte.", "tr": "Hesap, lütfen."}},
+    {"id": "pay", "say": {"en": "Say how you are paying.", "de": "Sag, wie du bezahlst."}, "phrases": ["con tarjeta", "en efectivo"], "model": "En efectivo, por favor.", "gloss": {"en": "In cash, please.", "de": "Bar, bitte.", "tr": "Nakit, lütfen."}}
+  ],
+  "turns": [
+    {
+      "id": "1",
+      "partner": "¡Buenos días! ¿Qué quiere beber?",
+      "gloss": {"en": "Good morning! What would you like to drink?", "de": "Guten Tag! Was möchten Sie trinken?", "tr": "İyi günler! Ne içmek istersiniz?"},
+      "goal": "drink",
+      "task": {
+        "id": "es.scene.cafe.1", "type": "gap",
+        "sentence": "Tengo ___ sed. Un zumo, por favor.",
+        "cue": "muy, mucho",
+        "gloss": {"en": "I am very thirsty. A juice, please.", "de": "Ich habe großen Durst. Einen Saft, bitte.", "tr": "Çok susadım. Bir meyve suyu, lütfen."},
+        "accepted": ["mucha"],
+        "wrong": [
+          {"answer": "[muy|mucho|muchos]", "tag": "es.tener.mucho"}
+        ]
+      }
+    },
+    {
+      "id": "2",
+      "partner": "Muy bien. ¿Y para comer?",
+      "gloss": {"en": "Very good. And to eat?", "de": "Sehr gern. Und zu essen?", "tr": "Tabii. Yemek için ne alırsınız?"},
+      "goal": "food",
+      "task": {
+        "id": "es.scene.cafe.2", "type": "order",
+        "tokens": ["hay", "hoy", "bocadillos", "qué"],
+        "gloss": {"en": "What sandwiches are there today?", "de": "Was für Sandwiches gibt es heute?", "tr": "Bugün hangi sandviçler var?"},
+        "accepted": ["¿Qué bocadillos hay hoy?", "¿Hoy qué bocadillos hay?"],
+        "wrong": []
+      }
+    },
+    {
+      "id": "3",
+      "partner": "Hoy hay bocadillos de queso y de pollo. También hay sopa.",
+      "gloss": {"en": "Today there are cheese and chicken sandwiches. There is soup too.", "de": "Heute gibt es Sandwiches mit Käse und mit Hähnchen. Es gibt auch Suppe.", "tr": "Bugün peynirli ve tavuklu sandviç var. Çorba da var."},
+      "goal": "food",
+      "task": {
+        "id": "es.scene.cafe.3", "type": "translate",
+        "gloss": {"en": "A cheese sandwich, please.", "de": "Ein Sandwich mit Käse, bitte.", "tr": "Bir peynirli sandviç, lütfen."},
+        "accepted": ["Un [bocadillo|sándwich] de queso, por favor.", "(Yo) [quiero|quisiera] un [bocadillo|sándwich] de queso(, por favor).", "Para mí un [bocadillo|sándwich] de queso(, por favor).", "Un [bocadillo|sándwich] con queso, por favor."],
+        "wrong": [
+          {"answer": "Una [bocadillo|sándwich] de queso, por favor.", "tag": "es.gender.article"}
+        ]
+      }
+    },
+    {
+      "id": "4",
+      "partner": "Muy bien. ¿Quiere también un café?",
+      "gloss": {"en": "Very good. Would you like a coffee too?", "de": "Sehr gern. Möchten Sie auch einen Kaffee?", "tr": "Tabii. Kahve de ister misiniz?"},
+      "goal": "drink",
+      "task": {
+        "id": "es.scene.cafe.4", "type": "translate",
+        "gloss": {"en": "No, thank you. A water, please.", "de": "Nein, danke. Ein Wasser, bitte.", "tr": "Hayır, teşekkürler. Bir su, lütfen."},
+        "accepted": ["No, gracias. Un agua, por favor.", "No, gracias. [Una botella|Un vaso] de agua, por favor.", "No, gracias. Agua, por favor."],
+        "wrong": [
+          {"answer": "No, gracias. Una agua, por favor.", "tag": "es.gender.article"}
+        ]
+      }
+    },
+    {
+      "id": "5",
+      "partner": "Aquí tiene. ¿Está todo bien?",
+      "gloss": {"en": "Here you are. Is everything all right?", "de": "Bitte sehr. Ist alles in Ordnung?", "tr": "Buyurun. Her şey yolunda mı?"},
+      "goal": "bathroom",
+      "task": {
+        "id": "es.scene.cafe.5", "type": "gap",
+        "sentence": "Sí, gracias. ¿Dónde ___ el baño?",
+        "cue": "ser, estar",
+        "gloss": {"en": "Yes, thank you. Where is the bathroom?", "de": "Ja, danke. Wo ist die Toilette?", "tr": "Evet, teşekkürler. Tuvalet nerede?"},
+        "accepted": ["está"],
+        "wrong": [
+          {"answer": "[es|son]", "tag": "es.ser-for-estar"},
+          {"answer": "hay", "tag": "es.hay-estar"},
+          {"answer": "[estoy|están]", "tag": "es.estar.person"}
+        ]
+      }
+    },
+    {
+      "id": "6",
+      "partner": "Está allí, a la derecha.",
+      "gloss": {"en": "It is over there, on the right.", "de": "Die ist dort, rechts.", "tr": "Orada, sağda."},
+      "goal": "bill",
+      "task": {
+        "id": "es.scene.cafe.6", "type": "choose",
+        "sentence": "Gracias. ___, por favor.",
+        "gloss": {"en": "Thank you. The bill, please.", "de": "Danke. Die Rechnung, bitte.", "tr": "Teşekkürler. Hesap, lütfen."},
+        "accepted": ["La cuenta"],
+        "wrong": [
+          {"answer": "El cuenta", "tag": "es.gender.article"},
+          {"answer": "Cuenta", "tag": "es.article.missing"}
+        ]
+      }
+    },
+    {
+      "id": "7",
+      "partner": "Claro. Un zumo, un agua y un bocadillo, son 9 euros. ¿Con tarjeta o en efectivo?",
+      "gloss": {"en": "Of course. A juice, a water and a sandwich, that is 9 euros. By card or in cash?", "de": "Natürlich. Ein Saft, ein Wasser und ein Sandwich, das macht 9 Euro. Mit Karte oder bar?", "tr": "Tabii. Bir meyve suyu, bir su ve bir sandviç, hepsi 9 avro. Kartla mı, nakit mi?"},
+      "goal": "pay",
+      "task": {
+        "id": "es.scene.cafe.7", "type": "gap",
+        "sentence": "Tengo ___ pagar con tarjeta. No tengo dinero.",
+        "gloss": {"en": "I have to pay by card. I have no money.", "de": "Ich muss mit Karte bezahlen. Ich habe kein Geld dabei.", "tr": "Kartla ödemem lazım. Yanımda para yok."},
+        "accepted": ["que"],
+        "wrong": [
+          {"answer": "[de|a|por|para]", "tag": "es.tener.que-missing"}
+        ]
+      }
+    }
+  ],
+  "talk": {
+    "role": "Marta, camarera en una cafetería",
+    "facts": [
+      "Un zumo cuesta 3 euros.",
+      "Un café cuesta 2 euros.",
+      "Un agua cuesta 1 euro con 50.",
+      "Un bocadillo cuesta 4 euros con 50.",
+      "Una sopa cuesta 5 euros.",
+      "Hoy hay bocadillos de queso y de pollo.",
+      "El baño está a la derecha.",
+      "Puede pagar con tarjeta o en efectivo.",
+      "La cafetería está abierta hasta las ocho."
+    ],
+    "lines": [
+      "Muy bien. ¿Y para comer?",
+      "Hoy hay bocadillos y sopa.",
+      "¿Quiere algo más?",
+      "¿Con tarjeta o en efectivo?"
+    ],
+    "total": "Un zumo, un agua y un bocadillo, son 9 euros.",
+    "unknown": "No lo sé, lo siento.",
+    "matters": [
+      {"id": "order", "many": true, "asks": [], "answers": [{"id": "juice", "phrases": ["un zumo"], "note": "La otra persona quiere un zumo.", "say": "Un zumo, muy bien.", "price": "Un zumo cuesta 3 euros."}, {"id": "coffee", "phrases": ["un café"], "note": "La otra persona quiere un café.", "say": "Un café, muy bien.", "price": "Un café cuesta 2 euros."}, {"id": "water", "phrases": ["un agua", "agua por favor"], "note": "La otra persona quiere un agua.", "say": "Un agua, muy bien.", "price": "Un agua cuesta 1 euro con 50."}, {"id": "sandwich", "phrases": ["un bocadillo"], "note": "La otra persona quiere un bocadillo.", "say": "Un bocadillo, muy bien.", "price": "Un bocadillo cuesta 4 euros con 50."}, {"id": "soup", "phrases": ["una sopa"], "note": "La otra persona quiere una sopa.", "say": "Una sopa, muy bien.", "price": "Una sopa cuesta 5 euros."}]},
+      {"id": "more", "after": ["order"], "asks": ["algo más"], "answers": []},
+      {"id": "pay", "after": ["order"], "asks": ["con tarjeta o en efectivo"], "answers": [{"id": "card", "phrases": ["con tarjeta"], "note": "La otra persona paga con tarjeta.", "say": "Con tarjeta, muy bien."}, {"id": "cash", "phrases": ["en efectivo"], "note": "La otra persona paga en efectivo.", "say": "En efectivo, muy bien."}]}
+    ],
+    "totalOf": ["juice", "water", "sandwich"],
+    "opening": "¡Buenos días! ¿Qué quiere beber?",
+    "close": "¡Muchas gracias y hasta luego!",
+    "maxTurns": 8
+  }
+}

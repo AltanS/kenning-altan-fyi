@@ -1,0 +1,328 @@
+{
+  "schema": 1,
+  "id": "es.a1.08",
+  "lang": "es",
+  "order": 8,
+  "level": "A1",
+  "title": {"en": "Places and plans: voy al cine, voy a comer", "de": "Ziele und Pläne: voy al cine, voy a comer"},
+  "goal": {"en": "Say where you are going and what you are going to do.", "de": "Du sagst, wohin du gehst und was du vorhast."},
+  "requires": ["es.a1.04"],
+  "rule": {
+    "short": {"en": "Ir a names a place or a plan: voy a la playa, voy a comer. A and el become al: voy al cine.", "de": "Ir a nennt ein Ziel oder einen Plan: voy a la playa, voy a comer. Aus a und el wird al: voy al cine."},
+    "body": {
+      "en": "{ir} means \"to go\". Its forms are short: {voy}, {vas}, {va}, {vamos}, {vais}, {van}.\n\nWhere you go stands with {a}: {Voy a la playa.} Together with {el} it becomes one word: {Voy al cine.} In the same way {de} and {el} become {del}: {Vengo del cine.} Before {la}, {los} and {las} both stay as they are.\n\nWhere you are stands with {en}: {Estoy en el cine.}\n\nA plan works the same way: {ir}, then {a}, then the verb in its basic form. {Voy a comer.} {Mañana vamos a nadar.} Only {ir} names the person. {¿Vamos?} is an offer to go together.\n\n\"Home\" is {a casa}, without an article: {Voy a casa.}",
+      "de": "{ir} heißt \"gehen\" oder \"fahren\". Die Formen sind kurz: {voy}, {vas}, {va}, {vamos}, {vais}, {van}.\n\nWohin du gehst, steht mit {a}: {Voy a la playa.} Mit {el} wird daraus ein Wort: {Voy al cine.} Ebenso werden {de} und {el} zu {del}: {Vengo del cine.} Vor {la}, {los} und {las} bleiben beide, wie sie sind.\n\nWo du bist, steht mit {en}: {Estoy en el cine.}\n\nEin Plan geht genauso: {ir}, dann {a}, dann das Verb in der Grundform. {Voy a comer.} {Mañana vamos a nadar.} Nur {ir} nennt die Person. Mit {¿Vamos?} schlägst du vor, zusammen zu gehen.\n\n\"Nach Hause\" heißt {a casa}, ohne Artikel: {Voy a casa.}"
+    },
+    "table": {
+      "head": [{"en": "Person", "de": "Person"}, {"en": "place", "de": "Ziel"}, {"en": "plan", "de": "Plan"}],
+      "rows": [
+        ["yo", "|voy| al cine", "|voy| a comer"],
+        ["tú", "|vas| al cine", "|vas| a comer"],
+        ["él, ella, usted", "|va| al cine", "|va| a comer"],
+        ["nosotros", "|vamos| al cine", "|vamos| a comer"],
+        ["vosotros", "|vais| al cine", "|vais| a comer"],
+        ["ellos, ustedes", "|van| al cine", "|van| a comer"]
+      ]
+    },
+    "examples": [
+      {"target": "Mañana voy |al| dentista.", "gloss": {"en": "I am going to the dentist tomorrow.", "de": "Morgen gehe ich zum Zahnarzt.", "tr": "Yarın dişçiye gidiyorum."}},
+      {"target": "¿Vas |a| llamar a tu madre?", "gloss": {"en": "Are you going to call your mother?", "de": "Rufst du deine Mutter an?", "tr": "Anneni arayacak mısın?"}},
+      {"target": "Salimos |del| teatro a las diez.", "gloss": {"en": "We leave the theatre at ten.", "de": "Wir kommen um zehn aus dem Theater.", "tr": "Tiyatrodan onda çıkıyoruz."}},
+      {"target": "El domingo |vamos a| descansar.", "gloss": {"en": "On Sunday we are going to rest.", "de": "Am Sonntag ruhen wir uns aus.", "tr": "Pazar günü dinleneceğiz."}}
+    ],
+    "contrast": {
+      "en": {
+        "en": "\"I am going to eat\" is {Voy a comer}, almost word for word. The new part is the place: \"to the cinema\" is one short word and the noun, {al cine}.",
+        "de": "\"I am going to eat\" ist {Voy a comer}, fast Wort für Wort. Neu ist das Ziel: \"to the cinema\" wird zu einem kurzen Wort und dem Nomen, {al cine}."
+      },
+      "de": {
+        "en": "German has \"ins\", \"zum\", \"nach\" and \"an den\". Spanish has {a} for all of them. For a plan German often takes \"morgen\" and the present. Spanish says {voy a comer}.",
+        "de": "Das Deutsche hat \"ins\", \"zum\", \"nach\" und \"an den\". Das Spanische hat für alle {a}. Für einen Plan reicht auf Deutsch oft \"morgen\" mit dem Präsens. Auf Spanisch sagst du {voy a comer}."
+      },
+      "tr": {
+        "en": "The endings -e and -de are {a} and {en}: \"sinemaya\", {al cine}, \"sinemada\", {en el cine}. The ending -ecek for a plan is {ir a} and the verb: \"yiyeceğim\", {voy a comer}.",
+        "de": "Die Endungen -e und -de sind {a} und {en}: \"sinemaya\", {al cine}, \"sinemada\", {en el cine}. Die Endung -ecek für einen Plan ist {ir a} mit dem Verb: \"yiyeceğim\", {voy a comer}."
+      }
+    },
+    "mix": [
+      {"target": "Voy |al| parque.", "gloss": {"en": "I am going to the park.", "de": "Ich gehe in den Park.", "tr": "Parka gidiyorum."}, "says": {"en": "Where to.", "de": "Wohin."}},
+      {"target": "Estoy |en el| parque.", "gloss": {"en": "I am in the park.", "de": "Ich bin im Park.", "tr": "Parktayım."}, "says": {"en": "Where.", "de": "Wo."}}
+    ]
+  },
+  "tags": ["es.prep.al-del", "es.prep.a-en", "es.ir.a-missing", "es.ir.person", "es.verb.second-plain", "es.article.missing", "es.ser-for-estar"],
+  "vocab": ["go", "come", "cinema", "beach", "tomorrow", "lake", "market", "swim", "cook.verb", "teacher", "work.noun", "august"],
+  "items": [
+    {
+      "id": "es.a1.08.01", "type": "choose",
+      "sentence": "Voy ___ cine.",
+      "gloss": {"en": "I am going to the cinema.", "de": "Ich gehe ins Kino.", "tr": "Sinemaya gidiyorum."},
+      "accepted": ["al"],
+      "wrong": [
+        {"answer": "a el", "tag": "es.prep.al-del"},
+        {"answer": "en el", "tag": "es.prep.a-en"},
+        {"answer": "el", "tag": "es.ir.a-missing"}
+      ]
+    },
+    {
+      "id": "es.a1.08.02", "type": "choose",
+      "sentence": "Hoy ___ cocinar.",
+      "gloss": {"en": "I am going to cook today.", "de": "Heute werde ich kochen.", "tr": "Bugün yemek yapacağım."},
+      "accepted": ["voy a"],
+      "wrong": [
+        {"answer": "voy", "tag": "es.ir.a-missing"},
+        {"answer": "va a", "tag": "es.ir.person"}
+      ]
+    },
+    {
+      "id": "es.a1.08.03", "type": "choose",
+      "sentence": "Estamos ___ la playa.",
+      "gloss": {"en": "We are at the beach.", "de": "Wir sind am Strand.", "tr": "Plajdayız."},
+      "accepted": ["en"],
+      "wrong": [
+        {"answer": "a", "tag": "es.prep.a-en"},
+        {"answer": "al", "tag": "es.prep.al-del"}
+      ]
+    },
+    {
+      "id": "es.a1.08.04", "type": "choose",
+      "sentence": "Vamos ___ la playa.",
+      "gloss": {"en": "We are going to the beach.", "de": "Wir gehen an den Strand.", "tr": "Plaja gidiyoruz."},
+      "accepted": ["a"],
+      "wrong": [
+        {"answer": "en", "tag": "es.prep.a-en"},
+        {"answer": "al", "tag": "es.prep.al-del"}
+      ],
+      "why": {"en": "Al stands for a and el. Playa has la, so a stays: a la playa.", "de": "Al steht für a und el. Bei playa steht la, also bleibt a: a la playa."}
+    },
+    {
+      "id": "es.a1.08.05", "type": "choose",
+      "sentence": "El libro es ___ profesor.",
+      "gloss": {"en": "The book is the teacher's.", "de": "Das Buch gehört dem Lehrer.", "tr": "Kitap öğretmenin."},
+      "accepted": ["del"],
+      "wrong": [
+        {"answer": "de el", "tag": "es.prep.al-del"},
+        {"answer": "al", "tag": "es.prep.al-del"}
+      ]
+    },
+    {
+      "id": "es.a1.08.06", "type": "choose",
+      "sentence": "___",
+      "gloss": {"en": "What are you going to do tomorrow?", "de": "Was machst du morgen?", "tr": "Yarın ne yapacaksın?"},
+      "accepted": ["¿Qué vas a hacer mañana?"],
+      "wrong": [
+        {"answer": "¿Qué vas hacer mañana?", "tag": "es.ir.a-missing"},
+        {"answer": "¿Qué vas a haces mañana?", "tag": "es.verb.second-plain"},
+        {"answer": "¿Qué voy a hacer mañana?", "tag": "es.ir.person"}
+      ]
+    },
+    {
+      "id": "es.a1.08.07", "type": "gap",
+      "sentence": "Yo ___ a la escuela en autobús.",
+      "cue": "ir",
+      "gloss": {"en": "I go to school by bus.", "de": "Ich fahre mit dem Bus zur Schule.", "tr": "Okula otobüsle gidiyorum."},
+      "accepted": ["voy"],
+      "wrong": [
+        {"answer": "[va|vo|vas|ir]", "tag": "es.ir.person"}
+      ]
+    },
+    {
+      "id": "es.a1.08.08", "type": "gap",
+      "sentence": "¿Adónde ___ vosotros?",
+      "cue": "ir",
+      "gloss": {"en": "Where are you two going?", "de": "Wohin geht ihr?", "tr": "Siz ikiniz nereye gidiyorsunuz?"},
+      "accepted": ["vais"],
+      "wrong": [
+        {"answer": "[van|vas|vamos|ir]", "tag": "es.ir.person"}
+      ]
+    },
+    {
+      "id": "es.a1.08.09", "type": "gap",
+      "sentence": "Mis padres ___ a viajar en agosto.",
+      "cue": "ir",
+      "gloss": {"en": "My parents are going to travel in August.", "de": "Meine Eltern werden im August verreisen.", "tr": "Annemle babam ağustosta seyahat edecek."},
+      "accepted": ["van"],
+      "wrong": [
+        {"answer": "[va|vamos|voy|ir]", "tag": "es.ir.person"}
+      ]
+    },
+    {
+      "id": "es.a1.08.10", "type": "gap",
+      "sentence": "Mañana vamos a ___ en el lago.",
+      "cue": "nadar",
+      "gloss": {"en": "Tomorrow we are going to swim in the lake.", "de": "Morgen werden wir im See schwimmen.", "tr": "Yarın gölde yüzeceğiz."},
+      "accepted": ["nadar"],
+      "wrong": [
+        {"answer": "[nadamos|nadando|nada]", "tag": "es.verb.second-plain"}
+      ]
+    },
+    {
+      "id": "es.a1.08.11", "type": "gap",
+      "sentence": "Vengo ___ supermercado.",
+      "cue": "de, el",
+      "gloss": {"en": "I am coming from the supermarket.", "de": "Ich komme aus dem Supermarkt.", "tr": "Süpermarketten geliyorum."},
+      "accepted": ["del"],
+      "wrong": [
+        {"answer": "[de el|de]", "tag": "es.prep.al-del"}
+      ]
+    },
+    {
+      "id": "es.a1.08.12", "type": "gap",
+      "sentence": "El sábado vamos ___ mercado.",
+      "cue": "a, el",
+      "gloss": {"en": "On Saturday we are going to the market.", "de": "Am Samstag gehen wir auf den Markt.", "tr": "Cumartesi pazara gidiyoruz."},
+      "accepted": ["al"],
+      "wrong": [
+        {"answer": "[a el|a]", "tag": "es.prep.al-del"},
+        {"answer": "en el", "tag": "es.prep.a-en"},
+        {"answer": "el", "tag": "es.ir.a-missing"}
+      ]
+    },
+    {
+      "id": "es.a1.08.13", "type": "gap",
+      "sentence": "Paul está ___ hotel.",
+      "cue": "a, en, el",
+      "gloss": {"en": "Paul is at the hotel.", "de": "Paul ist im Hotel.", "tr": "Paul otelde."},
+      "accepted": ["en el"],
+      "wrong": [
+        {"answer": "[al|a el|a]", "tag": "es.prep.a-en"},
+        {"answer": "en", "tag": "es.article.missing"}
+      ]
+    },
+    {
+      "id": "es.a1.08.14", "type": "gap",
+      "sentence": "¿Vas ___ comer con nosotros?",
+      "gloss": {"en": "Are you going to eat with us?", "de": "Isst du mit uns?", "tr": "Bizimle yemek yiyecek misin?"},
+      "accepted": ["a"],
+      "wrong": [
+        {"answer": "[de|que|por|para]", "tag": "es.ir.a-missing"},
+        {"answer": "en", "tag": "es.prep.a-en"}
+      ]
+    },
+    {
+      "id": "es.a1.08.15", "type": "gap",
+      "sentence": "Mia ___ estudiar en Viena.",
+      "cue": "ir a",
+      "gloss": {"en": "Mia is going to study in Vienna.", "de": "Mia wird in Wien studieren.", "tr": "Mia Viyana'da okuyacak."},
+      "accepted": ["va a"],
+      "wrong": [
+        {"answer": "va", "tag": "es.ir.a-missing"},
+        {"answer": "[voy a|vas a|van a]", "tag": "es.ir.person"}
+      ]
+    },
+    {
+      "id": "es.a1.08.16", "type": "gap",
+      "sentence": "Nosotros ___ comprar pan.",
+      "cue": "ir a",
+      "gloss": {"en": "We are going to buy bread.", "de": "Wir werden Brot kaufen.", "tr": "Biz ekmek alacağız."},
+      "accepted": ["vamos a"],
+      "wrong": [
+        {"answer": "vamos", "tag": "es.ir.a-missing"},
+        {"answer": "[van a|voy a]", "tag": "es.ir.person"}
+      ]
+    },
+    {
+      "id": "es.a1.08.17", "type": "gap",
+      "sentence": "La puerta ___ baño está cerrada.",
+      "cue": "de, el",
+      "gloss": {"en": "The bathroom door is closed.", "de": "Die Tür vom Bad ist zu.", "tr": "Banyonun kapısı kapalı."},
+      "accepted": ["del"],
+      "wrong": [
+        {"answer": "[de el|de]", "tag": "es.prep.al-del"}
+      ]
+    },
+    {
+      "id": "es.a1.08.18", "type": "gap",
+      "sentence": "Tom va ___ médico esta tarde.",
+      "cue": "a, el",
+      "gloss": {"en": "Tom is going to the doctor this afternoon.", "de": "Tom geht heute Nachmittag zum Arzt.", "tr": "Tom bu öğleden sonra doktora gidiyor."},
+      "accepted": ["al"],
+      "wrong": [
+        {"answer": "[a el|a]", "tag": "es.prep.al-del"},
+        {"answer": "en el", "tag": "es.prep.a-en"},
+        {"answer": "el", "tag": "es.ir.a-missing"}
+      ]
+    },
+    {
+      "id": "es.a1.08.19", "type": "form",
+      "lemma": "ir",
+      "slot": "pres.tu",
+      "gloss": {"en": "to go", "de": "gehen", "tr": "gitmek"},
+      "accepted": ["(tú) vas"],
+      "wrong": [
+        {"answer": "(tú) [va|voy|vais]", "tag": "es.ir.person"}
+      ]
+    },
+    {
+      "id": "es.a1.08.20", "type": "form",
+      "lemma": "ir",
+      "slot": "pres.nosotros",
+      "gloss": {"en": "to go", "de": "gehen", "tr": "gitmek"},
+      "accepted": ["[vamos|nosotros vamos|nosotras vamos]"],
+      "wrong": [
+        {"answer": "(nosotros) [van|voy|vais]", "tag": "es.ir.person"}
+      ]
+    },
+    {
+      "id": "es.a1.08.21", "type": "translate",
+      "gloss": {"en": "I am going to the bank.", "de": "Ich gehe zur Bank.", "tr": "Bankaya gidiyorum."},
+      "accepted": ["(Yo) voy al banco.", "(Yo) estoy yendo al banco."],
+      "wrong": [
+        {"answer": "(Yo) voy a el banco.", "tag": "es.prep.al-del"},
+        {"answer": "(Yo) voy en el banco.", "tag": "es.prep.a-en"},
+        {"answer": "(Yo) voy el banco.", "tag": "es.ir.a-missing"},
+        {"answer": "(Yo) va al banco.", "tag": "es.ir.person"}
+      ]
+    },
+    {
+      "id": "es.a1.08.22", "type": "translate",
+      "gloss": {"en": "Lena is going to buy a car.", "de": "Lena wird ein Auto kaufen.", "tr": "Lena bir araba alacak."},
+      "accepted": ["Lena va a comprar un [coche|carro|auto]."],
+      "wrong": [
+        {"answer": "Lena va comprar un [coche|carro|auto].", "tag": "es.ir.a-missing"},
+        {"answer": "Lena va a compra un [coche|carro|auto].", "tag": "es.verb.second-plain"},
+        {"answer": "Lena [voy|vas|van] a comprar un [coche|carro|auto].", "tag": "es.ir.person"}
+      ]
+    },
+    {
+      "id": "es.a1.08.23", "type": "translate",
+      "gloss": {"en": "When are you travelling to Spain?", "de": "Wann fährst du nach Spanien?", "tr": "İspanya'ya ne zaman gidiyorsun?"},
+      "accepted": ["¿Cuándo [vas|viajas] (tú) a España?", "¿Cuándo [va|viaja] (usted) a España?", "¿Cuándo [vais|viajáis] (vosotros) a España?", "¿Cuándo [van|viajan] (ustedes) a España?", "¿Cuándo vas a [ir|viajar] a España?", "¿Cuándo te vas a España?"],
+      "wrong": [
+        {"answer": "¿Cuándo [vas|viajas] en España?", "tag": "es.prep.a-en"},
+        {"answer": "¿Cuándo [vas|viajas] España?", "tag": "es.ir.a-missing"}
+      ]
+    },
+    {
+      "id": "es.a1.08.24", "type": "translate",
+      "gloss": {"en": "We are at the restaurant.", "de": "Wir sind im Restaurant.", "tr": "Restorandayız."},
+      "accepted": ["(Nosotros) estamos en el restaurante.", "Nosotras estamos en el restaurante.", "(Nosotros) estamos en un restaurante."],
+      "wrong": [
+        {"answer": "(Nosotros) estamos [al|a el] restaurante.", "tag": "es.prep.a-en"},
+        {"answer": "(Nosotros) somos en el restaurante.", "tag": "es.ser-for-estar"},
+        {"answer": "(Nosotros) estamos en restaurante.", "tag": "es.article.missing"}
+      ]
+    },
+    {
+      "id": "es.a1.08.25", "type": "translate",
+      "gloss": {"en": "The children are going to the park.", "de": "Die Kinder gehen in den Park.", "tr": "Çocuklar parka gidiyor."},
+      "accepted": ["Los niños van al parque.", "Los niños están yendo al parque."],
+      "wrong": [
+        {"answer": "Los niños van a el parque.", "tag": "es.prep.al-del"},
+        {"answer": "Los niños van en el parque.", "tag": "es.prep.a-en"},
+        {"answer": "Los niños va al parque.", "tag": "es.ir.person"},
+        {"answer": "Los niños van el parque.", "tag": "es.ir.a-missing"}
+      ]
+    },
+    {
+      "id": "es.a1.08.26", "type": "translate",
+      "gloss": {"en": "I am coming from work.", "de": "Ich komme von der Arbeit.", "tr": "İşten geliyorum."},
+      "accepted": ["(Yo) vengo [del trabajo|de trabajar]."],
+      "wrong": [
+        {"answer": "(Yo) vengo de el trabajo.", "tag": "es.prep.al-del"},
+        {"answer": "(Yo) vengo de trabajando.", "tag": "es.verb.second-plain"}
+      ]
+    }
+  ],
+  "triggers": {"slots": [], "words": ["voy", "vas", "va", "vamos", "vais", "van", "al", "del"]},
+  "checks": []
+}
