@@ -1,0 +1,315 @@
+{
+  "schema": 1,
+  "id": "es.a1.06",
+  "lang": "es",
+  "order": 6,
+  "level": "A1",
+  "title": {"en": "There is and it is there: hay, está", "de": "Es gibt und es ist da: hay, está"},
+  "goal": {"en": "Say what there is in a place, and where things are.", "de": "Du sagst, was es an einem Ort gibt und wo etwas ist."},
+  "requires": ["es.a1.02", "es.a1.05"],
+  "rule": {
+    "short": {"en": "Hay for something new: hay un banco. Está for something you both know: el banco está aquí.", "de": "Hay für etwas Neues: hay un banco. Está für etwas, das man schon kennt: el banco está aquí."},
+    "body": {
+      "en": "{hay} brings something new into the talk. It means \"there is\" and also \"there are\", and it never changes: {Hay un banco aquí.} {Hay dos bancos aquí.}\n\nAfter it comes {un} or {una}, a number, a word such as {muchos}, or the noun alone: {Hay leche.} The words {el}, {la}, {los} and {las} do not go with it.\n\nWhen you both know which thing is meant, you say where it is with {está} or {están}: {El banco está en la plaza.} People with a name take {está} too: {Ana está en casa.}\n\nSo there are two questions. {¿Hay una farmacia por aquí?} asks if one exists. {¿Dónde está la farmacia?} asks for the way to one you know of.\n\nFor \"no\" and \"not any\": {No hay pan.}",
+      "de": "{hay} bringt etwas Neues ins Gespräch. Es heißt \"es gibt\" oder \"es ist da\" und ändert sich nie: {Hay un banco aquí.} {Hay dos bancos aquí.}\n\nDanach steht {un} oder {una}, eine Zahl, ein Wort wie {muchos} oder das Nomen allein: {Hay leche.} Die Wörter {el}, {la}, {los} und {las} passen nicht dazu.\n\nWeiß man schon, welches Ding gemeint ist, sagst du mit {está} oder {están}, wo es ist: {El banco está en la plaza.} Auch Menschen mit Namen stehen mit {está}: {Ana está en casa.}\n\nEs gibt also zwei Fragen. {¿Hay una farmacia por aquí?} fragt, ob es eine gibt. {¿Dónde está la farmacia?} fragt nach einer, die du kennst.\n\nFür \"kein\" sagst du: {No hay pan.}"
+    },
+    "examples": [
+      {"target": "|Hay| un perro en el jardín.", "gloss": {"en": "There is a dog in the garden.", "de": "Im Garten ist ein Hund.", "tr": "Bahçede bir köpek var."}},
+      {"target": "El perro |está| en el jardín.", "gloss": {"en": "The dog is in the garden.", "de": "Der Hund ist im Garten.", "tr": "Köpek bahçede."}},
+      {"target": "En el pueblo |hay| dos iglesias.", "gloss": {"en": "There are two churches in the village.", "de": "Im Dorf gibt es zwei Kirchen.", "tr": "Köyde iki kilise var."}},
+      {"target": "Hoy no |hay| clase.", "gloss": {"en": "There is no class today.", "de": "Heute ist kein Unterricht.", "tr": "Bugün ders yok."}}
+    ],
+    "contrast": {
+      "en": {
+        "en": "English has \"there is\" and \"there are\", Spanish has {hay} for both. Careful with \"is\": \"There is a bank\" is {hay}, \"The bank is here\" is {está}.",
+        "de": "Das Englische hat \"there is\" und \"there are\", das Spanische hat für beides {hay}. \"There is a bank\" ist {hay}, \"The bank is here\" ist {está}."
+      },
+      "de": {
+        "en": "{hay} is close to \"es gibt\", with one form for one and for many. But German also says \"Auf dem Tisch ist ein Buch\". There Spanish keeps {hay}.",
+        "de": "{hay} ist nah an \"es gibt\", auch das hat nur eine Form. Aber auf Deutsch sagt man auch \"Auf dem Tisch ist ein Buch\". Dort bleibt es im Spanischen bei {hay}."
+      },
+      "tr": {
+        "en": "{hay} is \"var\" and {no hay} is \"yok\". The ending -de is {está en}: \"Banka meydanda\", {El banco está en la plaza}. {hay} stands before the thing, \"var\" after it.",
+        "de": "{hay} ist \"var\" und {no hay} ist \"yok\". Die Endung -de ist {está en}: \"Banka meydanda\", {El banco está en la plaza}. {hay} steht vor der Sache, \"var\" dahinter."
+      }
+    },
+    "mix": [
+      {"target": "¿|Hay| un banco por aquí?", "gloss": {"en": "Is there a bank around here?", "de": "Gibt es hier eine Bank?", "tr": "Buralarda bir banka var mı?"}, "says": {"en": "You do not know if there is one.", "de": "Du weißt nicht, ob es eine gibt."}},
+      {"target": "¿Dónde |está| el banco?", "gloss": {"en": "Where is the bank?", "de": "Wo ist die Bank?", "tr": "Banka nerede?"}, "says": {"en": "You know the bank and want the place.", "de": "Du kennst die Bank und willst wissen, wo sie ist."}}
+    ]
+  },
+  "tags": ["es.hay-estar", "es.estar.person", "es.hay.number", "es.hay.article", "es.gender.article", "es.neg.position", "es.ser-for-estar", "es.article.missing"],
+  "vocab": ["there-is", "bank.money", "street", "museum", "square", "taxi", "garage", "people", "problem", "fridge", "park", "supermarket"],
+  "items": [
+    {
+      "id": "es.a1.06.01", "type": "choose",
+      "sentence": "En esta calle ___ un banco.",
+      "gloss": {"en": "There is a bank in this street.", "de": "In dieser Straße gibt es eine Bank.", "tr": "Bu sokakta bir banka var."},
+      "accepted": ["hay"],
+      "wrong": [
+        {"answer": "está", "tag": "es.hay-estar"},
+        {"answer": "es", "tag": "es.hay-estar"}
+      ]
+    },
+    {
+      "id": "es.a1.06.02", "type": "choose",
+      "sentence": "El banco ___ en la plaza.",
+      "gloss": {"en": "The bank is on the square.", "de": "Die Bank ist am Platz.", "tr": "Banka meydanda."},
+      "accepted": ["está"],
+      "wrong": [
+        {"answer": "hay", "tag": "es.hay-estar"},
+        {"answer": "están", "tag": "es.estar.person"}
+      ]
+    },
+    {
+      "id": "es.a1.06.03", "type": "choose",
+      "sentence": "En mi ciudad ___ dos museos.",
+      "gloss": {"en": "There are two museums in my city.", "de": "In meiner Stadt gibt es zwei Museen.", "tr": "Şehrimde iki müze var."},
+      "accepted": ["hay"],
+      "wrong": [
+        {"answer": "son", "tag": "es.hay.number"},
+        {"answer": "están", "tag": "es.hay-estar"}
+      ]
+    },
+    {
+      "id": "es.a1.06.04", "type": "choose",
+      "sentence": "¿Hay ___ por aquí?",
+      "gloss": {"en": "Is there a pharmacy around here?", "de": "Gibt es hier in der Nähe eine Apotheke?", "tr": "Buralarda bir eczane var mı?"},
+      "accepted": ["una farmacia"],
+      "wrong": [
+        {"answer": "la farmacia", "tag": "es.hay.article"},
+        {"answer": "un farmacia", "tag": "es.gender.article"}
+      ]
+    },
+    {
+      "id": "es.a1.06.05", "type": "choose",
+      "sentence": "___",
+      "gloss": {"en": "There is no milk.", "de": "Es ist keine Milch da.", "tr": "Süt yok."},
+      "accepted": ["No hay leche."],
+      "wrong": [
+        {"answer": "No está leche.", "tag": "es.hay-estar"},
+        {"answer": "Hay no leche.", "tag": "es.neg.position"},
+        {"answer": "No hay la leche.", "tag": "es.hay.article"}
+      ]
+    },
+    {
+      "id": "es.a1.06.06", "type": "choose",
+      "sentence": "¿Dónde ___ el baño?",
+      "gloss": {"en": "Where is the bathroom?", "de": "Wo ist das Bad?", "tr": "Banyo nerede?"},
+      "accepted": ["está"],
+      "wrong": [
+        {"answer": "hay", "tag": "es.hay-estar"},
+        {"answer": "están", "tag": "es.estar.person"}
+      ]
+    },
+    {
+      "id": "es.a1.06.07", "type": "gap",
+      "sentence": "En la mesa ___ tres libros.",
+      "cue": "hay, estar",
+      "gloss": {"en": "There are three books on the table.", "de": "Auf dem Tisch sind drei Bücher.", "tr": "Masada üç kitap var."},
+      "accepted": ["hay"],
+      "wrong": [
+        {"answer": "son", "tag": "es.hay.number"},
+        {"answer": "[están|está|es]", "tag": "es.hay-estar"}
+      ]
+    },
+    {
+      "id": "es.a1.06.08", "type": "gap",
+      "sentence": "Los libros ___ en la mesa.",
+      "cue": "hay, estar",
+      "gloss": {"en": "The books are on the table.", "de": "Die Bücher sind auf dem Tisch.", "tr": "Kitaplar masada."},
+      "accepted": ["están"],
+      "wrong": [
+        {"answer": "hay", "tag": "es.hay-estar"},
+        {"answer": "son", "tag": "es.ser-for-estar"},
+        {"answer": "está", "tag": "es.estar.person"}
+      ]
+    },
+    {
+      "id": "es.a1.06.09", "type": "gap",
+      "sentence": "¿___ un supermercado cerca de aquí?",
+      "cue": "hay, estar",
+      "gloss": {"en": "Is there a supermarket near here?", "de": "Gibt es hier in der Nähe einen Supermarkt?", "tr": "Buraya yakın bir süpermarket var mı?"},
+      "accepted": ["Hay"],
+      "wrong": [
+        {"answer": "[Está|Es|Esta]", "tag": "es.hay-estar"},
+        {"answer": "Son", "tag": "es.hay.number"}
+      ]
+    },
+    {
+      "id": "es.a1.06.10", "type": "gap",
+      "sentence": "Aquí no ___ taxis.",
+      "cue": "hay, estar",
+      "gloss": {"en": "There are no taxis here.", "de": "Hier gibt es keine Taxis.", "tr": "Burada taksi yok."},
+      "accepted": ["hay"],
+      "wrong": [
+        {"answer": "[están|está]", "tag": "es.hay-estar"},
+        {"answer": "son", "tag": "es.hay.number"}
+      ]
+    },
+    {
+      "id": "es.a1.06.11", "type": "gap",
+      "sentence": "Mi coche ___ en el garaje.",
+      "cue": "hay, estar",
+      "gloss": {"en": "My car is in the garage.", "de": "Mein Auto ist in der Garage.", "tr": "Arabam garajda."},
+      "accepted": ["está"],
+      "wrong": [
+        {"answer": "hay", "tag": "es.hay-estar"},
+        {"answer": "es", "tag": "es.ser-for-estar"},
+        {"answer": "[estoy|están]", "tag": "es.estar.person"}
+      ]
+    },
+    {
+      "id": "es.a1.06.12", "type": "gap",
+      "sentence": "Hoy ___ mucha gente en la playa.",
+      "cue": "hay, estar",
+      "gloss": {"en": "There are a lot of people at the beach today.", "de": "Heute sind viele Leute am Strand.", "tr": "Bugün plajda çok insan var."},
+      "accepted": ["hay"],
+      "wrong": [
+        {"answer": "[está|están|es]", "tag": "es.hay-estar"},
+        {"answer": "son", "tag": "es.hay.number"}
+      ]
+    },
+    {
+      "id": "es.a1.06.13", "type": "gap",
+      "sentence": "¿Cuántas habitaciones ___ en el hotel?",
+      "cue": "hay, estar",
+      "gloss": {"en": "How many rooms are there in the hotel?", "de": "Wie viele Zimmer gibt es im Hotel?", "tr": "Otelde kaç oda var?"},
+      "accepted": ["hay"],
+      "wrong": [
+        {"answer": "son", "tag": "es.hay.number"},
+        {"answer": "[están|está]", "tag": "es.hay-estar"}
+      ]
+    },
+    {
+      "id": "es.a1.06.14", "type": "gap",
+      "sentence": "El hospital no ___ lejos.",
+      "cue": "hay, estar",
+      "gloss": {"en": "The hospital is not far.", "de": "Das Krankenhaus ist nicht weit weg.", "tr": "Hastane uzak değil."},
+      "accepted": ["está"],
+      "wrong": [
+        {"answer": "hay", "tag": "es.hay-estar"},
+        {"answer": "[están|estoy]", "tag": "es.estar.person"}
+      ]
+    },
+    {
+      "id": "es.a1.06.15", "type": "gap",
+      "sentence": "¿___ Ana en casa?",
+      "cue": "hay, estar",
+      "gloss": {"en": "Is Ana at home?", "de": "Ist Ana zu Hause?", "tr": "Ana evde mi?"},
+      "accepted": ["Está"],
+      "wrong": [
+        {"answer": "Hay", "tag": "es.hay-estar"},
+        {"answer": "Es", "tag": "es.ser-for-estar"},
+        {"answer": "[Estás|Están]", "tag": "es.estar.person"}
+      ]
+    },
+    {
+      "id": "es.a1.06.16", "type": "gap",
+      "sentence": "Hay ___ problema con el coche.",
+      "cue": "el, un",
+      "gloss": {"en": "There is a problem with the car.", "de": "Es gibt ein Problem mit dem Auto.", "tr": "Arabayla ilgili bir sorun var."},
+      "accepted": ["un"],
+      "wrong": [
+        {"answer": "el", "tag": "es.hay.article"},
+        {"answer": "una", "tag": "es.gender.article"}
+      ],
+      "why": {"en": "Problema ends in -a and is masculine: el problema, un problema.", "de": "Problema endet auf -a und ist maskulin: el problema, un problema."}
+    },
+    {
+      "id": "es.a1.06.17", "type": "gap",
+      "sentence": "En la cocina hay ___ mesa grande.",
+      "cue": "la, una",
+      "gloss": {"en": "There is a big table in the kitchen.", "de": "In der Küche steht ein großer Tisch.", "tr": "Mutfakta büyük bir masa var."},
+      "accepted": ["una"],
+      "wrong": [
+        {"answer": "la", "tag": "es.hay.article"},
+        {"answer": "un", "tag": "es.gender.article"}
+      ]
+    },
+    {
+      "id": "es.a1.06.18", "type": "gap",
+      "sentence": "En el centro ___ muchas tiendas.",
+      "cue": "hay, estar",
+      "gloss": {"en": "There are many shops in the centre.", "de": "Im Zentrum gibt es viele Geschäfte.", "tr": "Merkezde çok dükkân var."},
+      "accepted": ["hay"],
+      "wrong": [
+        {"answer": "son", "tag": "es.hay.number"},
+        {"answer": "[están|está]", "tag": "es.hay-estar"}
+      ]
+    },
+    {
+      "id": "es.a1.06.19", "type": "translate",
+      "gloss": {"en": "There is a park near here.", "de": "Hier in der Nähe gibt es einen Park.", "tr": "Buraya yakın bir park var."},
+      "accepted": ["Hay un parque [cerca de aquí|aquí cerca|por aquí|cerca|por aquí cerca].", "[Cerca de aquí|Aquí cerca|Por aquí|Cerca|Por aquí cerca] hay un parque."],
+      "wrong": [
+        {"answer": "[Está|Es] un parque [cerca de aquí|aquí cerca].", "tag": "es.hay-estar"},
+        {"answer": "[Cerca de aquí|Aquí cerca] [está|es] un parque.", "tag": "es.hay-estar"},
+        {"answer": "Hay el parque [cerca de aquí|aquí cerca].", "tag": "es.hay.article"},
+        {"answer": "[Cerca de aquí|Aquí cerca] hay el parque.", "tag": "es.hay.article"}
+      ]
+    },
+    {
+      "id": "es.a1.06.20", "type": "translate",
+      "gloss": {"en": "There are two beds in the room.", "de": "Im Zimmer sind zwei Betten.", "tr": "Odada iki yatak var."},
+      "accepted": ["Hay [dos|2] camas en [la habitación|el cuarto|el dormitorio].", "En [la habitación|el cuarto|el dormitorio] hay [dos|2] camas."],
+      "wrong": [
+        {"answer": "Son dos camas en [la habitación|el cuarto].", "tag": "es.hay.number"},
+        {"answer": "En [la habitación|el cuarto] son dos camas.", "tag": "es.hay.number"},
+        {"answer": "Están dos camas en [la habitación|el cuarto].", "tag": "es.hay-estar"},
+        {"answer": "En [la habitación|el cuarto] están dos camas.", "tag": "es.hay-estar"}
+      ]
+    },
+    {
+      "id": "es.a1.06.21", "type": "translate",
+      "gloss": {"en": "Is there a toilet here?", "de": "Gibt es hier eine Toilette?", "tr": "Burada tuvalet var mı?"},
+      "accepted": ["¿Hay (un) [baño|servicio|aseo] [aquí|por aquí]?", "¿Hay algún [baño|servicio|aseo] [aquí|por aquí]?", "¿[Aquí hay|Hay aquí] (un) [baño|servicio|aseo]?", "¿Hay [baños|servicios] aquí?"],
+      "wrong": [
+        {"answer": "¿[Está|Es] un [baño|servicio|aseo] aquí?", "tag": "es.hay-estar"},
+        {"answer": "¿Hay el [baño|servicio|aseo] aquí?", "tag": "es.hay.article"}
+      ]
+    },
+    {
+      "id": "es.a1.06.22", "type": "translate",
+      "gloss": {"en": "There is no bread.", "de": "Es ist kein Brot da.", "tr": "Ekmek yok."},
+      "accepted": ["No hay pan."],
+      "wrong": [
+        {"answer": "No [está|es] (el) pan.", "tag": "es.hay-estar"},
+        {"answer": "No hay el pan.", "tag": "es.hay.article"},
+        {"answer": "Hay no pan.", "tag": "es.neg.position"}
+      ]
+    },
+    {
+      "id": "es.a1.06.23", "type": "translate",
+      "gloss": {"en": "Where are the cups?", "de": "Wo sind die Tassen?", "tr": "Fincanlar nerede?"},
+      "accepted": ["¿Dónde están las tazas?"],
+      "wrong": [
+        {"answer": "¿Dónde hay las tazas?", "tag": "es.hay-estar"},
+        {"answer": "¿Dónde son las tazas?", "tag": "es.ser-for-estar"},
+        {"answer": "¿Dónde está las tazas?", "tag": "es.estar.person"},
+        {"answer": "¿Dónde están tazas?", "tag": "es.article.missing"}
+      ]
+    },
+    {
+      "id": "es.a1.06.24", "type": "translate",
+      "gloss": {"en": "There are many cars in the city.", "de": "In der Stadt gibt es viele Autos.", "tr": "Şehirde çok araba var."},
+      "accepted": ["Hay muchos [coches|carros|autos] en la ciudad.", "En la ciudad hay muchos [coches|carros|autos]."],
+      "wrong": [
+        {"answer": "Son muchos [coches|carros|autos] en la ciudad.", "tag": "es.hay.number"},
+        {"answer": "En la ciudad son muchos [coches|carros|autos].", "tag": "es.hay.number"},
+        {"answer": "Están muchos [coches|carros|autos] en la ciudad.", "tag": "es.hay-estar"},
+        {"answer": "En la ciudad están muchos [coches|carros|autos].", "tag": "es.hay-estar"}
+      ]
+    },
+    {
+      "id": "es.a1.06.25", "type": "translate",
+      "gloss": {"en": "What is in the bag?", "de": "Was ist in der Tasche?", "tr": "Çantada ne var?"},
+      "accepted": ["¿Qué hay en [el bolso|la bolsa]?"],
+      "wrong": [
+        {"answer": "¿Qué [está|es] en [el bolso|la bolsa]?", "tag": "es.hay-estar"}
+      ]
+    }
+  ],
+  "triggers": {"slots": [], "words": ["hay"]},
+  "checks": []
+}

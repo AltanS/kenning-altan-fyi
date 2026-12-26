@@ -1,0 +1,372 @@
+{
+  "schema": 1,
+  "id": "es.a1.04",
+  "lang": "es",
+  "order": 4,
+  "level": "A1",
+  "title": {"en": "What people do: hablo, comes, vive", "de": "Was Leute tun: hablo, comes, vive"},
+  "goal": {"en": "Say what you do, and what you do not do.", "de": "Du sagst, was du tust und was nicht."},
+  "requires": ["es.a1.01"],
+  "rule": {
+    "short": {"en": "The ending says who: hablo, hablas, habla. For \"not\", no stands before the verb: no hablo.", "de": "Die Endung sagt, wer: hablo, hablas, habla. Für \"nicht\" steht no vor dem Verb: no hablo."},
+    "body": {
+      "en": "Spanish verbs end in -ar, -er or -ir: {hablar}, {comer}, {vivir}. Take that ending off, and add a new one that names the person.\n\nFor \"I\" it is always -o: {hablo}, {como}, {vivo}. For the others the vowel of the group stays: {hablas}, {comes}. Verbs in -ir go with -er, {vive}, {viven}, except for \"we\" and \"you all\": {vivimos}, {vivís}.\n\nThe ending is enough, so the pronoun can stay away: {Vivo en Madrid.} One form covers \"I work\" and \"I am working\": {trabajo}.\n\n{usted} takes the same form as {él} and {ella}: {¿Usted trabaja aquí?}\n\nFor \"not\", {no} stands before the verb: {No hablo inglés.} There is no extra helper.",
+      "de": "Spanische Verben enden auf -ar, -er oder -ir: {hablar}, {comer}, {vivir}. Nimm diese Endung weg und hänge eine neue an, die die Person nennt.\n\nBei \"ich\" ist es immer -o: {hablo}, {como}, {vivo}. Bei den anderen bleibt der Vokal der Gruppe: {hablas}, {comes}. Verben auf -ir gehen wie die auf -er, {vive}, {viven}, außer bei \"wir\" und \"ihr\": {vivimos}, {vivís}.\n\nDie Endung genügt, das Pronomen kann also wegfallen: {Vivo en Madrid.}\n\n{usted} hat dieselbe Form wie {él} und {ella}: {¿Usted trabaja aquí?}\n\nFür \"nicht\" und \"kein\" steht {no} vor dem Verb: {No hablo inglés.} Mehr brauchst du nicht."
+    },
+    "table": {
+      "head": [{"en": "Person", "de": "Person"}, {"en": "hablar", "de": "hablar"}, {"en": "comer", "de": "comer"}, {"en": "vivir", "de": "vivir"}],
+      "rows": [
+        ["yo", "habl|o|", "com|o|", "viv|o|"],
+        ["tú", "habl|as|", "com|es|", "viv|es|"],
+        ["él, ella, usted", "habl|a|", "com|e|", "viv|e|"],
+        ["nosotros", "habl|amos|", "com|emos|", "viv|imos|"],
+        ["vosotros", "habl|áis|", "com|éis|", "viv|ís|"],
+        ["ellos, ustedes", "habl|an|", "com|en|", "viv|en|"]
+      ]
+    },
+    "examples": [
+      {"target": "Estudi|o| en casa.", "gloss": {"en": "I study at home.", "de": "Ich lerne zu Hause.", "tr": "Evde ders çalışıyorum."}},
+      {"target": "¿Dónde viv|es|?", "gloss": {"en": "Where do you live?", "de": "Wo wohnst du?", "tr": "Nerede yaşıyorsun?"}},
+      {"target": "Jack |no| bebe leche.", "gloss": {"en": "Jack doesn't drink milk.", "de": "Jack trinkt keine Milch.", "tr": "Jack süt içmez."}},
+      {"target": "Cocin|amos| todos los días.", "gloss": {"en": "We cook every day.", "de": "Wir kochen jeden Tag.", "tr": "Her gün yemek yapıyoruz."}}
+    ],
+    "contrast": {
+      "en": {
+        "en": "English has one ending, the -s in \"works\". Spanish has six, and they do the work of \"I\", \"you\" and \"we\". For \"don't\" there is only {no}: {No como carne.}",
+        "de": "Das Englische hat eine Endung, das -s in \"works\". Das Spanische hat sechs, und sie leisten die Arbeit von \"I\", \"you\" und \"we\". Für \"don't\" gibt es nur {no}: {No como carne.}"
+      },
+      "de": {
+        "en": "Endings for each person are familiar from German. The place of \"not\" is new: German says \"Ich rauche nicht\", Spanish puts {no} first: {No fumo.}",
+        "de": "Endungen für jede Person kennst du aus dem Deutschen. Neu ist der Platz von \"nicht\": Auf Deutsch heißt es \"Ich rauche nicht\", auf Spanisch steht {no} davor: {No fumo.}"
+      },
+      "tr": {
+        "en": "Endings that name the person work as in Turkish: {trabajo}, çalışıyorum. But \"not\" is no ending. It is a word of its own before the verb: {no trabajo}, çalışmıyorum.",
+        "de": "Endungen, die die Person nennen, kennst du aus dem Türkischen: {trabajo}, çalışıyorum. Aber \"nicht\" ist keine Endung, sondern ein eigenes Wort vor dem Verb: {no trabajo}, çalışmıyorum."
+      }
+    },
+    "mix": [
+      {"target": "Beb|e| café.", "gloss": {"en": "He or she drinks coffee.", "de": "Er oder sie trinkt Kaffee.", "tr": "O kahve içer."}, "says": {"en": "One verb, and the ending says who.", "de": "Ein Verb, und die Endung sagt, wer."}},
+      {"target": "|No| bebe café.", "gloss": {"en": "He or she doesn't drink coffee.", "de": "Er oder sie trinkt keinen Kaffee.", "tr": "O kahve içmez."}, "says": {"en": "No stands before the verb. The verb stays the same.", "de": "No steht vor dem Verb. Das Verb bleibt gleich."}}
+    ]
+  },
+  "tags": ["es.verb.ending", "es.verb.class", "es.neg.position", "es.verb.extra-be", "es.article.missing"],
+  "vocab": ["speak", "work.verb", "eat", "live.reside", "learn", "read", "write", "drink.verb", "open.verb", "understand", "travel.verb", "sell"],
+  "items": [
+    {
+      "id": "es.a1.04.01", "type": "choose",
+      "sentence": "Yo ___ en una escuela.",
+      "gloss": {"en": "I work at a school.", "de": "Ich arbeite an einer Schule.", "tr": "Ben bir okulda çalışıyorum."},
+      "accepted": ["trabajo"],
+      "wrong": [
+        {"answer": "trabaja", "tag": "es.verb.ending"},
+        {"answer": "trabajas", "tag": "es.verb.ending"}
+      ]
+    },
+    {
+      "id": "es.a1.04.02", "type": "choose",
+      "sentence": "Nosotros ___ en Barcelona.",
+      "gloss": {"en": "We live in Barcelona.", "de": "Wir wohnen in Barcelona.", "tr": "Biz Barselona'da yaşıyoruz."},
+      "accepted": ["vivimos"],
+      "wrong": [
+        {"answer": "vivemos", "tag": "es.verb.class"},
+        {"answer": "viven", "tag": "es.verb.ending"}
+      ]
+    },
+    {
+      "id": "es.a1.04.03", "type": "choose",
+      "sentence": "___",
+      "gloss": {"en": "I don't speak Turkish.", "de": "Ich spreche kein Türkisch.", "tr": "Türkçe bilmiyorum."},
+      "accepted": ["No hablo turco."],
+      "wrong": [
+        {"answer": "Hablo no turco.", "tag": "es.neg.position"},
+        {"answer": "Hablo turco no.", "tag": "es.neg.position"}
+      ]
+    },
+    {
+      "id": "es.a1.04.04", "type": "choose",
+      "sentence": "Mi hermana ___ carne.",
+      "gloss": {"en": "My sister doesn't eat meat.", "de": "Meine Schwester isst kein Fleisch.", "tr": "Kız kardeşim et yemez."},
+      "accepted": ["no come"],
+      "wrong": [
+        {"answer": "come no", "tag": "es.neg.position"},
+        {"answer": "no como", "tag": "es.verb.ending"}
+      ]
+    },
+    {
+      "id": "es.a1.04.05", "type": "choose",
+      "sentence": "¿Vosotros ___ español en casa?",
+      "gloss": {"en": "Do you two speak Spanish at home?", "de": "Sprecht ihr zu Hause Spanisch?", "tr": "Siz ikiniz evde İspanyolca mı konuşuyorsunuz?"},
+      "accepted": ["habláis"],
+      "wrong": [
+        {"answer": "habléis", "tag": "es.verb.class"},
+        {"answer": "hablan", "tag": "es.verb.ending"},
+        {"answer": "hablas", "tag": "es.verb.ending"}
+      ]
+    },
+    {
+      "id": "es.a1.04.06", "type": "choose",
+      "sentence": "Emma y Jack ___ español.",
+      "gloss": {"en": "Emma and Jack are learning Spanish.", "de": "Emma und Jack lernen Spanisch.", "tr": "Emma ve Jack İspanyolca öğreniyor."},
+      "accepted": ["aprenden"],
+      "wrong": [
+        {"answer": "aprendan", "tag": "es.verb.class"},
+        {"answer": "aprende", "tag": "es.verb.ending"}
+      ]
+    },
+    {
+      "id": "es.a1.04.07", "type": "gap",
+      "sentence": "Elif ___ en un hospital.",
+      "cue": "trabajar",
+      "gloss": {"en": "Elif works at a hospital.", "de": "Elif arbeitet in einem Krankenhaus.", "tr": "Elif bir hastanede çalışıyor."},
+      "accepted": ["trabaja"],
+      "wrong": [
+        {"answer": "[trabajo|trabajas|trabajan|trabajar]", "tag": "es.verb.ending"},
+        {"answer": "trabaje", "tag": "es.verb.class"},
+        {"answer": "[es|está] trabaja", "tag": "es.verb.extra-be"}
+      ]
+    },
+    {
+      "id": "es.a1.04.08", "type": "gap",
+      "sentence": "Yo ___ cerca de aquí.",
+      "cue": "vivir",
+      "gloss": {"en": "I live near here.", "de": "Ich wohne hier in der Nähe.", "tr": "Ben buraya yakın oturuyorum."},
+      "accepted": ["vivo"],
+      "wrong": [
+        {"answer": "[vive|vives|vivir]", "tag": "es.verb.ending"},
+        {"answer": "[soy|estoy] vivo", "tag": "es.verb.extra-be"}
+      ]
+    },
+    {
+      "id": "es.a1.04.09", "type": "gap",
+      "sentence": "Tú siempre ___ muy rápido.",
+      "cue": "comer",
+      "gloss": {"en": "You always eat very fast.", "de": "Du isst immer sehr schnell.", "tr": "Sen her zaman çok hızlı yersin."},
+      "accepted": ["comes"],
+      "wrong": [
+        {"answer": "[come|como|comen|comer]", "tag": "es.verb.ending"},
+        {"answer": "comas", "tag": "es.verb.class"}
+      ]
+    },
+    {
+      "id": "es.a1.04.10", "type": "gap",
+      "sentence": "Nosotros no ___ carne.",
+      "cue": "comer",
+      "gloss": {"en": "We don't eat meat.", "de": "Wir essen kein Fleisch.", "tr": "Biz et yemeyiz."},
+      "accepted": ["comemos"],
+      "wrong": [
+        {"answer": "[comen|como|come|comer]", "tag": "es.verb.ending"},
+        {"answer": "[comamos|comimos]", "tag": "es.verb.class"}
+      ]
+    },
+    {
+      "id": "es.a1.04.11", "type": "gap",
+      "sentence": "¿Vosotros ___ mucho?",
+      "cue": "viajar",
+      "gloss": {"en": "Do you two travel a lot?", "de": "Reist ihr viel?", "tr": "Siz ikiniz çok seyahat eder misiniz?"},
+      "accepted": ["viajáis"],
+      "wrong": [
+        {"answer": "[viajan|viajas|viajar]", "tag": "es.verb.ending"},
+        {"answer": "[viajéis|viajeis]", "tag": "es.verb.class"}
+      ]
+    },
+    {
+      "id": "es.a1.04.12", "type": "gap",
+      "sentence": "Mis padres ___ en Esmirna.",
+      "cue": "vivir",
+      "gloss": {"en": "My parents live in Izmir.", "de": "Meine Eltern wohnen in Izmir.", "tr": "Annemle babam İzmir'de yaşıyor."},
+      "accepted": ["viven"],
+      "wrong": [
+        {"answer": "[vive|vivimos|vivir]", "tag": "es.verb.ending"},
+        {"answer": "vivan", "tag": "es.verb.class"}
+      ]
+    },
+    {
+      "id": "es.a1.04.13", "type": "gap",
+      "sentence": "Usted ___ muy bien español.",
+      "cue": "hablar",
+      "gloss": {"en": "You speak Spanish very well.", "de": "Sie sprechen sehr gut Spanisch.", "tr": "Siz çok iyi İspanyolca konuşuyorsunuz."},
+      "accepted": ["habla"],
+      "wrong": [
+        {"answer": "[hablas|hablo|hablan|hablar]", "tag": "es.verb.ending"},
+        {"answer": "hable", "tag": "es.verb.class"}
+      ],
+      "why": {"en": "Usted takes the same form as él and ella.", "de": "Usted hat dieselbe Form wie él und ella."}
+    },
+    {
+      "id": "es.a1.04.14", "type": "gap",
+      "sentence": "Zeynep ___ muchos libros.",
+      "cue": "leer",
+      "gloss": {"en": "Zeynep reads a lot of books.", "de": "Zeynep liest viele Bücher.", "tr": "Zeynep çok kitap okur."},
+      "accepted": ["lee"],
+      "wrong": [
+        {"answer": "[leo|lees|leen|leer]", "tag": "es.verb.ending"},
+        {"answer": "lea", "tag": "es.verb.class"}
+      ]
+    },
+    {
+      "id": "es.a1.04.15", "type": "gap",
+      "sentence": "Nosotros ___ muchos mensajes.",
+      "cue": "escribir",
+      "gloss": {"en": "We write a lot of messages.", "de": "Wir schreiben viele Nachrichten.", "tr": "Biz çok mesaj yazarız."},
+      "accepted": ["escribimos"],
+      "wrong": [
+        {"answer": "[escribemos|escribamos]", "tag": "es.verb.class"},
+        {"answer": "[escriben|escribe|escribir]", "tag": "es.verb.ending"}
+      ]
+    },
+    {
+      "id": "es.a1.04.16", "type": "gap",
+      "sentence": "La tienda ___ a las nueve.",
+      "cue": "abrir",
+      "gloss": {"en": "The shop opens at nine.", "de": "Das Geschäft öffnet um neun.", "tr": "Dükkân dokuzda açılıyor."},
+      "accepted": ["abre"],
+      "wrong": [
+        {"answer": "[abro|abren|abrir]", "tag": "es.verb.ending"},
+        {"answer": "abra", "tag": "es.verb.class"}
+      ]
+    },
+    {
+      "id": "es.a1.04.17", "type": "gap",
+      "sentence": "Mi padre ___ café.",
+      "cue": "no beber",
+      "gloss": {"en": "My father doesn't drink coffee.", "de": "Mein Vater trinkt keinen Kaffee.", "tr": "Babam kahve içmez."},
+      "accepted": ["no bebe"],
+      "wrong": [
+        {"answer": "bebe no", "tag": "es.neg.position"},
+        {"answer": "no [bebo|bebes|beben|beber]", "tag": "es.verb.ending"}
+      ]
+    },
+    {
+      "id": "es.a1.04.18", "type": "gap",
+      "sentence": "Yo ___ en casa.",
+      "cue": "no trabajar",
+      "gloss": {"en": "I don't work at home.", "de": "Ich arbeite nicht zu Hause.", "tr": "Ben evde çalışmıyorum."},
+      "accepted": ["no trabajo"],
+      "wrong": [
+        {"answer": "trabajo no", "tag": "es.neg.position"},
+        {"answer": "no [trabaja|trabajas|trabajar]", "tag": "es.verb.ending"}
+      ]
+    },
+    {
+      "id": "es.a1.04.19", "type": "form",
+      "lemma": "aprender",
+      "slot": "pres.nosotros",
+      "gloss": {"en": "to learn", "de": "lernen", "tr": "öğrenmek"},
+      "accepted": ["[aprendemos|nosotros aprendemos|nosotras aprendemos]"],
+      "wrong": [
+        {"answer": "(nosotros) [aprendimos|aprendamos]", "tag": "es.verb.class"},
+        {"answer": "(nosotros) [aprenden|aprendo]", "tag": "es.verb.ending"}
+      ]
+    },
+    {
+      "id": "es.a1.04.20", "type": "form",
+      "lemma": "vender",
+      "slot": "pres.el",
+      "gloss": {"en": "to sell", "de": "verkaufen", "tr": "satmak"},
+      "accepted": ["[vende|él vende|ella vende|usted vende]"],
+      "wrong": [
+        {"answer": "(él) [venda|vendi]", "tag": "es.verb.class"},
+        {"answer": "(él) [vendo|vendes|venden]", "tag": "es.verb.ending"}
+      ]
+    },
+    {
+      "id": "es.a1.04.21", "type": "form",
+      "lemma": "cantar",
+      "slot": "pres.vosotros",
+      "gloss": {"en": "to sing", "de": "singen", "tr": "şarkı söylemek"},
+      "accepted": ["[cantáis|vosotros cantáis|vosotras cantáis]"],
+      "wrong": [
+        {"answer": "(vosotros) [cantéis|canteis]", "tag": "es.verb.class"},
+        {"answer": "(vosotros) [cantan|cantas|cantamos]", "tag": "es.verb.ending"}
+      ]
+    },
+    {
+      "id": "es.a1.04.22", "type": "form",
+      "lemma": "abrir",
+      "slot": "pres.nosotros",
+      "gloss": {"en": "to open", "de": "öffnen", "tr": "açmak"},
+      "accepted": ["[abrimos|nosotros abrimos|nosotras abrimos]"],
+      "wrong": [
+        {"answer": "(nosotros) [abremos|abramos]", "tag": "es.verb.class"},
+        {"answer": "(nosotros) [abren|abro]", "tag": "es.verb.ending"}
+      ]
+    },
+    {
+      "id": "es.a1.04.23", "type": "translate",
+      "gloss": {"en": "I live in Madrid.", "de": "Ich wohne in Madrid.", "tr": "Madrid'de yaşıyorum."},
+      "accepted": ["(Yo) vivo en Madrid."],
+      "wrong": [
+        {"answer": "(Yo) [vive|vives|vivir] en Madrid.", "tag": "es.verb.ending"},
+        {"answer": "(Yo) [estoy|soy] vivo en Madrid.", "tag": "es.verb.extra-be"}
+      ]
+    },
+    {
+      "id": "es.a1.04.24", "type": "translate",
+      "gloss": {"en": "We speak German.", "de": "Wir sprechen Deutsch.", "tr": "Biz Almanca konuşuyoruz."},
+      "accepted": ["(Nosotros) hablamos alemán.", "Nosotras hablamos alemán."],
+      "wrong": [
+        {"answer": "(Nosotros) [hablemos|hablimos] alemán.", "tag": "es.verb.class"},
+        {"answer": "(Nosotros) [hablan|hablo|hablar] alemán.", "tag": "es.verb.ending"},
+        {"answer": "(Nosotros) somos hablamos alemán.", "tag": "es.verb.extra-be"}
+      ]
+    },
+    {
+      "id": "es.a1.04.25", "type": "translate",
+      "gloss": {"en": "Emma doesn't eat fish.", "de": "Emma isst keinen Fisch.", "tr": "Emma balık yemez."},
+      "accepted": ["Emma no come pescado."],
+      "wrong": [
+        {"answer": "Emma come no pescado.", "tag": "es.neg.position"},
+        {"answer": "Emma come pescado no.", "tag": "es.neg.position"},
+        {"answer": "Emma no [como|comes|comer] pescado.", "tag": "es.verb.ending"},
+        {"answer": "Emma no coma pescado.", "tag": "es.verb.class"}
+      ]
+    },
+    {
+      "id": "es.a1.04.26", "type": "translate",
+      "gloss": {"en": "Do you work here?", "de": "Arbeitest du hier?", "tr": "Burada mı çalışıyorsun?"},
+      "accepted": ["¿(Tú) trabajas [aquí|acá]?", "¿Trabajas tú [aquí|acá]?", "¿(Usted) trabaja [aquí|acá]?", "¿Trabaja usted [aquí|acá]?", "¿(Vosotros) trabajáis [aquí|acá]?", "¿(Ustedes) trabajan [aquí|acá]?", "¿Trabajan ustedes [aquí|acá]?"],
+      "wrong": [
+        {"answer": "¿Tú [trabaja|trabajo|trabajar] aquí?", "tag": "es.verb.ending"},
+        {"answer": "¿Trabajar aquí?", "tag": "es.verb.ending"},
+        {"answer": "¿(Tú) [eres|estás] trabajas aquí?", "tag": "es.verb.extra-be"}
+      ]
+    },
+    {
+      "id": "es.a1.04.27", "type": "translate",
+      "gloss": {"en": "My friends live in Istanbul.", "de": "Meine Freunde wohnen in Istanbul.", "tr": "Arkadaşlarım İstanbul'da yaşıyor."},
+      "accepted": ["Mis [amigos|amigas] viven en Estambul."],
+      "wrong": [
+        {"answer": "Mis [amigos|amigas] [vive|vivimos|vivir] en Estambul.", "tag": "es.verb.ending"},
+        {"answer": "Mis [amigos|amigas] vivan en Estambul.", "tag": "es.verb.class"},
+        {"answer": "Mis [amigos|amigas] [son|están] viven en Estambul.", "tag": "es.verb.extra-be"}
+      ]
+    },
+    {
+      "id": "es.a1.04.28", "type": "translate",
+      "gloss": {"en": "I am not working today.", "de": "Ich arbeite heute nicht.", "tr": "Bugün çalışmıyorum."},
+      "accepted": ["(Yo) hoy no trabajo.", "Hoy yo no trabajo.", "(Yo) no trabajo hoy.", "Hoy no estoy trabajando.", "No estoy trabajando hoy."],
+      "wrong": [
+        {"answer": "Hoy trabajo no.", "tag": "es.neg.position"},
+        {"answer": "(Yo) trabajo no hoy.", "tag": "es.neg.position"},
+        {"answer": "(Yo) trabajo hoy no.", "tag": "es.neg.position"},
+        {"answer": "Hoy no [trabaja|trabajar].", "tag": "es.verb.ending"},
+        {"answer": "(Yo) no [trabaja|trabajar] hoy.", "tag": "es.verb.ending"},
+        {"answer": "Hoy no [estoy|soy] trabajo.", "tag": "es.verb.extra-be"},
+        {"answer": "(Yo) no [estoy|soy] trabajo hoy.", "tag": "es.verb.extra-be"}
+      ]
+    },
+    {
+      "id": "es.a1.04.29", "type": "translate",
+      "gloss": {"en": "We don't understand the question.", "de": "Wir verstehen die Frage nicht.", "tr": "Soruyu anlamıyoruz."},
+      "accepted": ["(Nosotros) no [entendemos|comprendemos] la pregunta.", "Nosotras no [entendemos|comprendemos] la pregunta.", "La pregunta no la [entendemos|comprendemos]."],
+      "wrong": [
+        {"answer": "(Nosotros) [entendemos|comprendemos] no la pregunta.", "tag": "es.neg.position"},
+        {"answer": "(Nosotros) [entendemos|comprendemos] la pregunta no.", "tag": "es.neg.position"},
+        {"answer": "(Nosotros) no [entienden|comprenden] la pregunta.", "tag": "es.verb.ending"},
+        {"answer": "(Nosotros) no [entendemos|comprendemos] pregunta.", "tag": "es.article.missing"}
+      ]
+    }
+  ],
+  "triggers": {"slots": ["pres.yo", "pres.tu", "pres.el", "pres.nosotros", "pres.vosotros", "pres.ellos"], "words": ["no"]},
+  "checks": []
+}

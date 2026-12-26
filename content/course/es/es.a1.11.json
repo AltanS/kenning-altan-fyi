@@ -1,0 +1,320 @@
+{
+  "schema": 1,
+  "id": "es.a1.11",
+  "lang": "es",
+  "order": 11,
+  "level": "A1",
+  "title": {"en": "Not saying it twice: lo compro, veo a María", "de": "Nicht alles zweimal sagen: lo compro, veo a María"},
+  "goal": {"en": "Talk about a thing without naming it again, and about people you see and know.", "de": "Du sprichst über eine Sache, ohne sie noch einmal zu nennen, und über Leute, die du siehst und kennst."},
+  "requires": ["es.a1.02", "es.a1.08"],
+  "rule": {
+    "short": {"en": "Lo, la, los, las stand before the verb: lo compro. Before a person as object stands a: veo a Ana.", "de": "Lo, la, los, las stehen vor dem Verb: lo compro. Vor einer Person als Objekt steht a: veo a Ana."},
+    "body": {
+      "en": "When you do not want to repeat a noun, a small word stands for it: {¿El pan? Lo compro yo.} It follows the noun: {lo} for {el pan}, {la} for {la leche}, {los} and {las} for several.\n\nIts place is before the verb, not after it: {Lo compro.} {no} goes before both: {No lo compro.}\n\nWith a second verb in its basic form there are two good places. The small word stands before the first verb, or it hangs on the end of the second: {Lo quiero comprar} and {Quiero comprarlo} mean the same.\n\nThe second point is about people. When the object is a certain person, {a} stands before it: {Veo a María.} {Llamo a mi madre.} With {el} it becomes {al}: {Espero al médico.} A thing has no {a}: {Veo la casa.}",
+      "de": "Wenn du ein Nomen nicht wiederholen willst, steht ein kleines Wort dafür: {¿El pan? Lo compro yo.} Es richtet sich nach dem Nomen: {lo} für {el pan}, {la} für {la leche}, {los} und {las} für mehrere.\n\nEs steht vor dem Verb, nicht dahinter: {Lo compro.} {no} steht noch davor: {No lo compro.}\n\nMit einem zweiten Verb in der Grundform gibt es zwei gute Plätze. Das kleine Wort steht vor dem ersten Verb, oder es hängt am Ende des zweiten: {Lo quiero comprar} und {Quiero comprarlo} heißen dasselbe.\n\nDer zweite Punkt betrifft Menschen. Ist das Objekt eine bestimmte Person, steht {a} davor: {Veo a María.} {Llamo a mi madre.} Mit {el} wird daraus {al}: {Espero al médico.} Eine Sache hat kein {a}: {Veo la casa.}"
+    },
+    "table": {
+      "head": [{"en": "You mean", "de": "Gemeint ist"}, {"en": "one verb", "de": "ein Verb"}, {"en": "two verbs", "de": "zwei Verben"}],
+      "rows": [
+        ["el pan", "|lo| compro", "quiero comprar|lo|"],
+        ["la leche", "|la| compro", "quiero comprar|la|"],
+        ["los huevos", "|los| compro", "quiero comprar|los|"],
+        ["las patatas", "|las| compro", "quiero comprar|las|"]
+      ]
+    },
+    "examples": [
+      {"target": "¿La radio? No |la| escucho nunca.", "gloss": {"en": "The radio? I never listen to it.", "de": "Das Radio? Das höre ich nie.", "tr": "Radyo mu? Onu hiç dinlemem."}},
+      {"target": "¿Los deberes? |Los| hago ahora.", "gloss": {"en": "My homework? I am doing it now.", "de": "Die Hausaufgaben? Die mache ich jetzt.", "tr": "Ödevler mi? Onları şimdi yapıyorum."}},
+      {"target": "Mañana voy a llamar|lo|.", "gloss": {"en": "I am going to call him tomorrow.", "de": "Morgen rufe ich ihn an.", "tr": "Onu yarın arayacağım."}},
+      {"target": "Invitamos |a| nuestros vecinos.", "gloss": {"en": "We are inviting our neighbours.", "de": "Wir laden unsere Nachbarn ein.", "tr": "Komşularımızı davet ediyoruz."}}
+    ],
+    "contrast": {
+      "en": {
+        "en": "English puts \"it\" after the verb: \"I buy it\". Spanish puts it first: {lo compro}. And \"it\" is {lo} or {la}, as the noun wants. \"I see María\" needs one more word: {Veo a María.}",
+        "de": "Das Englische stellt \"it\" hinter das Verb: \"I buy it\". Das Spanische stellt es davor: {lo compro}. Und \"it\" ist {lo} oder {la}, je nach Nomen. \"I see María\" braucht ein Wort mehr: {Veo a María.}"
+      },
+      "de": {
+        "en": "German too says \"ihn\" or \"sie\" for a thing, but after the verb and by the German article: \"der Tisch, ich kaufe ihn\" is {la mesa, la compro}. For people German has only the case: \"Ich sehe den Arzt\", {Veo al médico}.",
+        "de": "Auch das Deutsche sagt \"ihn\" oder \"sie\" für eine Sache, aber hinter dem Verb und nach dem deutschen Artikel: \"der Tisch, ich kaufe ihn\" ist {la mesa, la compro}. Bei Menschen hat das Deutsche nur den Fall: \"Ich sehe den Arzt\", {Veo al médico}."
+      },
+      "tr": {
+        "en": "Turkish often leaves the object out: \"Ekmek mi? Alıyorum.\" Spanish says it: {¿El pan? Lo compro.} The ending in \"Marta'yı görüyorum\" is a bridge to the small {a}: {Veo a Marta.} Only people have it in Spanish.",
+        "de": "Das Türkische lässt das Objekt oft weg: \"Ekmek mi? Alıyorum.\" Das Spanische sagt es: {¿El pan? Lo compro.} Die Endung in \"Marta'yı görüyorum\" ist eine Brücke zum kleinen {a}: {Veo a Marta.} Im Spanischen haben es nur Menschen."
+      }
+    },
+    "mix": [
+      {"target": "Veo la casa.", "gloss": {"en": "I see the house.", "de": "Ich sehe das Haus.", "tr": "Evi görüyorum."}, "says": {"en": "A thing, so no a.", "de": "Eine Sache, also kein a."}},
+      {"target": "Veo |a| Marta.", "gloss": {"en": "I see Marta.", "de": "Ich sehe Marta.", "tr": "Marta'yı görüyorum."}, "says": {"en": "A person, so a stands before the name.", "de": "Ein Mensch, also steht a vor dem Namen."}}
+    ]
+  },
+  "tags": ["es.clitic.position", "es.clitic.gender", "es.clitic.missing", "es.a-personal", "es.prep.al-del", "es.verb.stem-change", "es.neg.before-small-word", "es.neg.position", "es.verb.ending"],
+  "vocab": ["see", "find", "sell", "wait", "call.phone", "know.person", "visit", "look-for", "forget", "letter.post", "exercise", "invite"],
+  "items": [
+    {
+      "id": "es.a1.11.01", "type": "choose",
+      "sentence": "¿El libro? Sí, ___.",
+      "gloss": {"en": "The book? Yes, I am buying it.", "de": "Das Buch? Ja, ich kaufe es.", "tr": "Kitap mı? Evet, onu alıyorum."},
+      "accepted": ["lo compro"],
+      "wrong": [
+        {"answer": "compro lo", "tag": "es.clitic.position"},
+        {"answer": "la compro", "tag": "es.clitic.gender"},
+        {"answer": "compro", "tag": "es.clitic.missing"}
+      ]
+    },
+    {
+      "id": "es.a1.11.02", "type": "choose",
+      "sentence": "Veo ___ todos los días.",
+      "gloss": {"en": "I see Marta every day.", "de": "Ich sehe Marta jeden Tag.", "tr": "Marta'yı her gün görüyorum."},
+      "accepted": ["a Marta"],
+      "wrong": [
+        {"answer": "Marta", "tag": "es.a-personal"},
+        {"answer": "para Marta", "tag": "es.a-personal"}
+      ]
+    },
+    {
+      "id": "es.a1.11.03", "type": "choose",
+      "sentence": "¿La mesa? Mi padre ___.",
+      "gloss": {"en": "The table? My father is selling it.", "de": "Der Tisch? Mein Vater verkauft ihn.", "tr": "Masa mı? Babam onu satıyor."},
+      "accepted": ["la vende"],
+      "wrong": [
+        {"answer": "lo vende", "tag": "es.clitic.gender"},
+        {"answer": "vende la", "tag": "es.clitic.position"},
+        {"answer": "vende", "tag": "es.clitic.missing"}
+      ]
+    },
+    {
+      "id": "es.a1.11.04", "type": "choose",
+      "sentence": "¿Las llaves? No ___.",
+      "gloss": {"en": "The keys? I can't find them.", "de": "Die Schlüssel? Ich finde sie nicht.", "tr": "Anahtarlar mı? Onları bulamıyorum."},
+      "accepted": ["las encuentro"],
+      "wrong": [
+        {"answer": "los encuentro", "tag": "es.clitic.gender"},
+        {"answer": "encuentro las", "tag": "es.clitic.position"},
+        {"answer": "encuentro", "tag": "es.clitic.missing"}
+      ]
+    },
+    {
+      "id": "es.a1.11.05", "type": "choose",
+      "sentence": "¿El coche? Quiero ___ mañana.",
+      "gloss": {"en": "The car? I want to buy it tomorrow.", "de": "Das Auto? Ich will es morgen kaufen.", "tr": "Araba mı? Onu yarın almak istiyorum."},
+      "accepted": ["comprarlo"],
+      "wrong": [
+        {"answer": "lo comprar", "tag": "es.clitic.position"},
+        {"answer": "comprarla", "tag": "es.clitic.gender"},
+        {"answer": "comprar", "tag": "es.clitic.missing"}
+      ]
+    },
+    {
+      "id": "es.a1.11.06", "type": "choose",
+      "sentence": "¿Conoces ___?",
+      "gloss": {"en": "Do you know my brother?", "de": "Kennst du meinen Bruder?", "tr": "Erkek kardeşimi tanıyor musun?"},
+      "accepted": ["a mi hermano"],
+      "wrong": [
+        {"answer": "mi hermano", "tag": "es.a-personal"},
+        {"answer": "al mi hermano", "tag": "es.prep.al-del"}
+      ]
+    },
+    {
+      "id": "es.a1.11.07", "type": "gap",
+      "sentence": "¿El pan? ___ compro yo.",
+      "cue": "lo, la, los, las",
+      "gloss": {"en": "The bread? I will buy it.", "de": "Das Brot? Das kaufe ich.", "tr": "Ekmek mi? Onu ben alırım."},
+      "accepted": ["Lo"],
+      "wrong": [
+        {"answer": "[La|Los|Las|Le]", "tag": "es.clitic.gender"}
+      ]
+    },
+    {
+      "id": "es.a1.11.08", "type": "gap",
+      "sentence": "¿Las manzanas? ___ compro en el mercado.",
+      "cue": "lo, la, los, las",
+      "gloss": {"en": "The apples? I buy them at the market.", "de": "Die Äpfel? Die kaufe ich auf dem Markt.", "tr": "Elmalar mı? Onları pazardan alıyorum."},
+      "accepted": ["Las"],
+      "wrong": [
+        {"answer": "[Los|La|Lo|Les]", "tag": "es.clitic.gender"}
+      ]
+    },
+    {
+      "id": "es.a1.11.09", "type": "gap",
+      "sentence": "¿Lucía? Sí, ___ conozco muy bien.",
+      "cue": "lo, la, los, las",
+      "gloss": {"en": "Lucía? Yes, I know her very well.", "de": "Lucía? Ja, ich kenne sie sehr gut.", "tr": "Lucía mı? Evet, onu çok iyi tanıyorum."},
+      "accepted": ["la"],
+      "wrong": [
+        {"answer": "[lo|las|los|le]", "tag": "es.clitic.gender"}
+      ]
+    },
+    {
+      "id": "es.a1.11.10", "type": "gap",
+      "sentence": "¿Los billetes? Ana ___ tiene.",
+      "cue": "lo, la, los, las",
+      "gloss": {"en": "The tickets? Ana has them.", "de": "Die Fahrkarten? Die hat Ana.", "tr": "Biletler mi? Onlar Ana'da."},
+      "accepted": ["los"],
+      "wrong": [
+        {"answer": "[las|lo|la|les]", "tag": "es.clitic.gender"}
+      ]
+    },
+    {
+      "id": "es.a1.11.11", "type": "gap",
+      "sentence": "La canción es bonita. ___ escucho mucho.",
+      "cue": "lo, la, los, las",
+      "gloss": {"en": "The song is beautiful. I listen to it a lot.", "de": "Das Lied ist schön. Ich höre es oft.", "tr": "Şarkı güzel. Onu çok dinliyorum."},
+      "accepted": ["La"],
+      "wrong": [
+        {"answer": "[Lo|Los|Las|Le]", "tag": "es.clitic.gender"}
+      ]
+    },
+    {
+      "id": "es.a1.11.12", "type": "gap",
+      "sentence": "Llamo ___ todos los días.",
+      "cue": "mi madre",
+      "gloss": {"en": "I call my mother every day.", "de": "Ich rufe meine Mutter jeden Tag an.", "tr": "Annemi her gün arıyorum."},
+      "accepted": ["a mi madre"],
+      "wrong": [
+        {"answer": "[mi madre|para mi madre]", "tag": "es.a-personal"},
+        {"answer": "al mi madre", "tag": "es.prep.al-del"}
+      ]
+    },
+    {
+      "id": "es.a1.11.13", "type": "gap",
+      "sentence": "Esperamos ___.",
+      "cue": "el médico",
+      "gloss": {"en": "We are waiting for the doctor.", "de": "Wir warten auf den Arzt.", "tr": "Doktoru bekliyoruz."},
+      "accepted": ["al médico"],
+      "wrong": [
+        {"answer": "[el médico|para el médico|por el médico]", "tag": "es.a-personal"},
+        {"answer": "a el médico", "tag": "es.prep.al-del"}
+      ]
+    },
+    {
+      "id": "es.a1.11.14", "type": "gap",
+      "sentence": "¿Ves ___?",
+      "cue": "Emma",
+      "gloss": {"en": "Can you see Emma?", "de": "Siehst du Emma?", "tr": "Emma'yı görüyor musun?"},
+      "accepted": ["a Emma"],
+      "wrong": [
+        {"answer": "[Emma|la Emma]", "tag": "es.a-personal"}
+      ]
+    },
+    {
+      "id": "es.a1.11.15", "type": "gap",
+      "sentence": "¿El ejercicio? No ___.",
+      "cue": "entender",
+      "gloss": {"en": "The exercise? I don't understand it.", "de": "Die Übung? Ich verstehe sie nicht.", "tr": "Alıştırma mı? Onu anlamıyorum."},
+      "accepted": ["lo entiendo"],
+      "wrong": [
+        {"answer": "entiendo", "tag": "es.clitic.missing"},
+        {"answer": "entiendo lo", "tag": "es.clitic.position"},
+        {"answer": "la entiendo", "tag": "es.clitic.gender"},
+        {"answer": "lo entendo", "tag": "es.verb.stem-change"}
+      ]
+    },
+    {
+      "id": "es.a1.11.16", "type": "gap",
+      "sentence": "La carta es larga, pero quiero ___.",
+      "cue": "leer, la",
+      "gloss": {"en": "The letter is long, but I want to read it.", "de": "Der Brief ist lang, aber ich will ihn lesen.", "tr": "Mektup uzun ama onu okumak istiyorum."},
+      "accepted": ["leerla"],
+      "wrong": [
+        {"answer": "la leer", "tag": "es.clitic.position"},
+        {"answer": "leer", "tag": "es.clitic.missing"},
+        {"answer": "leerlo", "tag": "es.clitic.gender"}
+      ]
+    },
+    {
+      "id": "es.a1.11.17", "type": "order",
+      "tokens": ["lo", "no", "hoy", "necesito"],
+      "gloss": {"en": "I don't need it today.", "de": "Ich brauche es heute nicht.", "tr": "Ona bugün ihtiyacım yok."},
+      "accepted": ["No lo necesito hoy.", "Hoy no lo necesito."],
+      "wrong": [
+        {"answer": "No necesito lo hoy.", "tag": "es.clitic.position"},
+        {"answer": "Hoy no necesito lo.", "tag": "es.clitic.position"},
+        {"answer": "Lo no necesito hoy.", "tag": "es.neg.before-small-word"},
+        {"answer": "Hoy lo no necesito.", "tag": "es.neg.before-small-word"}
+      ]
+    },
+    {
+      "id": "es.a1.11.18", "type": "order",
+      "tokens": ["tu hermana", "no", "a", "conozco"],
+      "gloss": {"en": "I don't know your sister.", "de": "Ich kenne deine Schwester nicht.", "tr": "Kız kardeşini tanımıyorum."},
+      "accepted": ["No conozco a tu hermana."],
+      "wrong": [
+        {"answer": "Conozco no a tu hermana.", "tag": "es.neg.position"},
+        {"answer": "Conozco a tu hermana no.", "tag": "es.neg.position"}
+      ]
+    },
+    {
+      "id": "es.a1.11.19", "type": "order",
+      "tokens": ["siempre", "olvida", "las", "Carlos"],
+      "gloss": {"en": "Carlos always forgets them.", "de": "Carlos vergisst sie immer.", "tr": "Carlos onları hep unutur."},
+      "accepted": ["Carlos siempre las olvida.", "Carlos las olvida siempre.", "Siempre las olvida Carlos.", "Siempre Carlos las olvida.", "Las olvida siempre Carlos.", "Las olvida Carlos siempre."],
+      "wrong": [
+        {"answer": "Carlos siempre olvida las.", "tag": "es.clitic.position"},
+        {"answer": "Carlos olvida las siempre.", "tag": "es.clitic.position"},
+        {"answer": "Carlos las siempre olvida.", "tag": "es.clitic.position"}
+      ]
+    },
+    {
+      "id": "es.a1.11.20", "type": "translate",
+      "gloss": {"en": "I know Pablo.", "de": "Ich kenne Pablo.", "tr": "Pablo'yu tanıyorum."},
+      "accepted": ["(Yo) conozco a Pablo.", "A Pablo [lo|le] conozco."],
+      "wrong": [
+        {"answer": "(Yo) conozco Pablo.", "tag": "es.a-personal"},
+        {"answer": "(Yo) [conoce|conoces] a Pablo.", "tag": "es.verb.ending"}
+      ]
+    },
+    {
+      "id": "es.a1.11.21", "type": "translate",
+      "gloss": {"en": "The key? I don't have it.", "de": "Der Schlüssel? Ich habe ihn nicht.", "tr": "Anahtar mı? O bende değil."},
+      "accepted": ["¿La llave? [No|Yo no] la tengo."],
+      "wrong": [
+        {"answer": "¿[La|El] llave? (Yo) no lo tengo.", "tag": "es.clitic.gender"},
+        {"answer": "¿La llave? (Yo) no tengo la.", "tag": "es.clitic.position"},
+        {"answer": "¿La llave? (Yo) no tengo.", "tag": "es.clitic.missing"},
+        {"answer": "¿La llave? (Yo) la no tengo.", "tag": "es.neg.before-small-word"}
+      ]
+    },
+    {
+      "id": "es.a1.11.22", "type": "translate",
+      "gloss": {"en": "The house? We want to buy it.", "de": "Das Haus? Wir wollen es kaufen.", "tr": "Ev mi? Onu satın almak istiyoruz."},
+      "accepted": ["¿La casa? [Queremos|Nosotros queremos|Nosotras queremos] comprarla.", "¿La casa? [La|Nosotros la|Nosotras la] queremos comprar."],
+      "wrong": [
+        {"answer": "¿La casa? (Nosotros) queremos la comprar.", "tag": "es.clitic.position"},
+        {"answer": "¿La casa? (Nosotros) queremos comprarlo.", "tag": "es.clitic.gender"},
+        {"answer": "¿La casa? (Nosotros) lo queremos comprar.", "tag": "es.clitic.gender"},
+        {"answer": "¿La casa? (Nosotros) queremos comprar.", "tag": "es.clitic.missing"},
+        {"answer": "¿La casa? (Nosotros) [quieremos comprarla|la quieremos comprar].", "tag": "es.verb.stem-change"}
+      ]
+    },
+    {
+      "id": "es.a1.11.23", "type": "translate",
+      "gloss": {"en": "We are waiting for Sofía.", "de": "Wir warten auf Sofía.", "tr": "Sofía'yı bekliyoruz."},
+      "accepted": ["(Nosotros) esperamos a Sofía.", "Nosotras esperamos a Sofía.", "(Nosotros) estamos esperando a Sofía."],
+      "wrong": [
+        {"answer": "(Nosotros) esperamos [Sofía|para Sofía|por Sofía].", "tag": "es.a-personal"},
+        {"answer": "Estamos esperando [Sofía|para Sofía|por Sofía].", "tag": "es.a-personal"}
+      ]
+    },
+    {
+      "id": "es.a1.11.24", "type": "translate",
+      "gloss": {"en": "I visit my grandmother on Sundays.", "de": "Sonntags besuche ich meine Oma.", "tr": "Pazar günleri büyükannemi ziyaret ederim."},
+      "accepted": ["(Yo) los domingos visito a mi abuela.", "Los domingos yo visito a mi abuela.", "(Yo) visito a mi abuela los domingos.", "(Yo) visito los domingos a mi abuela."],
+      "wrong": [
+        {"answer": "(Yo) los domingos visito mi abuela.", "tag": "es.a-personal"},
+        {"answer": "(Yo) visito mi abuela los domingos.", "tag": "es.a-personal"}
+      ]
+    },
+    {
+      "id": "es.a1.11.25", "type": "translate",
+      "gloss": {"en": "The tomatoes? I buy them here.", "de": "Die Tomaten? Die kaufe ich hier.", "tr": "Domatesler mi? Onları buradan alıyorum."},
+      "accepted": ["¿Los tomates? [Los|Yo los] compro [aquí|acá].", "¿Los tomates? [Aquí|Acá] los compro."],
+      "wrong": [
+        {"answer": "¿Los tomates? (Yo) compro los aquí.", "tag": "es.clitic.position"},
+        {"answer": "¿Los tomates? (Yo) las compro aquí.", "tag": "es.clitic.gender"},
+        {"answer": "¿Los tomates? (Yo) compro aquí.", "tag": "es.clitic.missing"}
+      ]
+    }
+  ],
+  "triggers": {"slots": [], "words": ["lo", "la", "los", "las"]},
+  "checks": []
+}

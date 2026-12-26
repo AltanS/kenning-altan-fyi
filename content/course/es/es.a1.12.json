@@ -1,0 +1,410 @@
+{
+  "schema": 1,
+  "id": "es.a1.12",
+  "lang": "es",
+  "order": 12,
+  "level": "A2",
+  "title": {"en": "Yesterday: hablé, comió, fui", "de": "Gestern: hablé, comió, fui"},
+  "goal": {"en": "Tell somebody what you did yesterday or last week.", "de": "Du erzählst, was du gestern oder letzte Woche gemacht hast."},
+  "requires": ["es.a1.04", "es.a1.08"],
+  "rule": {
+    "short": {"en": "For a time that is over: ayer hablé, ayer habló. The accent decides: hablo is now, habló is then.", "de": "Für eine Zeit, die vorbei ist: ayer hablé, ayer habló. Der Akzent entscheidet: hablo heute, habló gestern."},
+    "body": {
+      "en": "For something that happened at a time that is over, such as {ayer}, Spanish uses one word: {Ayer hablé con Ana.}\n\nVerbs in -ar take {-é}, {-aste}, {-ó}, {-amos}, {-asteis}, {-aron}. Verbs in -er and -ir share one set: {comí}, {comiste}, {comió}, {comimos}, {comisteis}, {comieron}.\n\nThe accent carries the meaning. {hablo} is \"I speak\", {habló} is \"he or she spoke\". Say the last vowel strongly, and write the accent.\n\nThe most used verbs have a form of their own, without an accent: {ser} and {ir} share {fui}, {fue}, {hacer} is {hice}, {hizo}, {tener} is {tuve}, {tuvo}, {estar} is {estuve}, {estuvo}.\n\nIn Spain you also hear {he comido}, for today. With {ayer} it is {comí}.",
+      "de": "Für etwas, das zu einer Zeit passiert ist, die vorbei ist, etwa {ayer}, nimmt das Spanische ein einziges Wort: {Ayer hablé con Ana.}\n\nVerben auf -ar bekommen {-é}, {-aste}, {-ó}, {-amos}, {-asteis}, {-aron}. Verben auf -er und -ir teilen sich eine Reihe: {comí}, {comiste}, {comió}, {comimos}, {comisteis}, {comieron}.\n\nDer Akzent trägt die Bedeutung. {hablo} heißt \"ich spreche\", {habló} heißt \"er oder sie sprach\". Betone den letzten Vokal und schreib den Akzent.\n\nDie häufigsten Verben haben eine eigene Form, ohne Akzent: {ser} und {ir} teilen sich {fui}, {fue}, {hacer} hat {hice}, {hizo}, {tener} hat {tuve}, {tuvo}, {estar} hat {estuve}, {estuvo}.\n\nIn Spanien hörst du auch {he comido}, für heute. Mit {ayer} heißt es {comí}."
+    },
+    "table": {
+      "head": [{"en": "Person", "de": "Person"}, {"en": "hablar", "de": "hablar"}, {"en": "comer", "de": "comer"}, {"en": "ir, ser", "de": "ir, ser"}, {"en": "hacer", "de": "hacer"}, {"en": "tener", "de": "tener"}],
+      "rows": [
+        ["yo", "habl|é|", "com|í|", "fu|i|", "h|ice|", "t|uve|"],
+        ["tú", "habl|aste|", "com|iste|", "fu|iste|", "h|iciste|", "t|uviste|"],
+        ["él, ella, usted", "habl|ó|", "com|ió|", "fu|e|", "h|izo|", "t|uvo|"],
+        ["nosotros", "habl|amos|", "com|imos|", "fu|imos|", "h|icimos|", "t|uvimos|"],
+        ["vosotros", "habl|asteis|", "com|isteis|", "fu|isteis|", "h|icisteis|", "t|uvisteis|"],
+        ["ellos, ustedes", "habl|aron|", "com|ieron|", "fu|eron|", "h|icieron|", "t|uvieron|"]
+      ]
+    },
+    "examples": [
+      {"target": "Ayer com|í| en casa de Lucía.", "gloss": {"en": "I ate at Lucía's yesterday.", "de": "Gestern habe ich bei Lucía gegessen.", "tr": "Dün Lucía'larda yemek yedim."}},
+      {"target": "El verano pasado |fuimos| a Turquía.", "gloss": {"en": "Last summer we went to Turkey.", "de": "Letzten Sommer sind wir in die Türkei gefahren.", "tr": "Geçen yaz Türkiye'ye gittik."}},
+      {"target": "Emre naci|ó| en 1998.", "gloss": {"en": "Emre was born in 1998.", "de": "Emre ist 1998 geboren.", "tr": "Emre 1998'de doğdu."}},
+      {"target": "¿Qué |hiciste| el domingo?", "gloss": {"en": "What did you do on Sunday?", "de": "Was hast du am Sonntag gemacht?", "tr": "Pazar günü ne yaptın?"}}
+    ],
+    "contrast": {
+      "en": {
+        "en": "\"Yesterday I spoke\" is {ayer hablé}. The two languages agree here, one word for a time that is over. New are the ending for each person and the accent: {hablé, habló}.",
+        "de": "\"Yesterday I spoke\" ist {ayer hablé}. Hier sind sich die beiden Sprachen einig, ein Wort für eine Zeit, die vorbei ist. Neu sind die Endung für jede Person und der Akzent: {hablé, habló}."
+      },
+      "de": {
+        "en": "Spoken German says \"Gestern habe ich gegessen\", with \"haben\". With {ayer} Spanish has no such helper: {Ayer comí.} Think of the written \"ich aß\".",
+        "de": "Gesprochenes Deutsch sagt \"Gestern habe ich gegessen\", mit \"haben\". Bei {ayer} hat das Spanische keinen solchen Helfer: {Ayer comí.} Denk an das geschriebene \"ich aß\"."
+      },
+      "tr": {
+        "en": "The ending -di works like this form: \"dün konuştum\", {ayer hablé}. Watch the accent. In Turkish a mark makes another letter, here it makes another person and another time: {hablo, habló}.",
+        "de": "Die Endung -di arbeitet wie diese Form: \"dün konuştum\", {ayer hablé}. Achte auf den Akzent. Im Türkischen macht ein Zeichen einen anderen Buchstaben, hier eine andere Person und eine andere Zeit: {hablo, habló}."
+      }
+    },
+    "mix": [
+      {"target": "Habl|o| con Ana.", "gloss": {"en": "I am talking to Ana.", "de": "Ich spreche mit Ana.", "tr": "Ana'yla konuşuyorum."}, "says": {"en": "Now, and it is me.", "de": "Jetzt, und ich bin es."}},
+      {"target": "Habl|ó| con Ana.", "gloss": {"en": "He or she talked to Ana.", "de": "Er oder sie hat mit Ana gesprochen.", "tr": "Ana'yla konuştu."}, "says": {"en": "Then, and it was somebody else.", "de": "Damals, und es war jemand anderes."}}
+    ]
+  },
+  "tags": ["es.past.present-form", "es.past.perfect-for-past", "es.past.person", "es.past.accent", "es.past.irregular", "es.reflexive.missing", "es.verb.stem-change", "es.ser-for-estar", "es.tener.que-missing"],
+  "vocab": ["yesterday", "last.previous", "week", "party", "late", "restaurant", "bicycle", "dinner", "depart", "arrive", "do", "wait"],
+  "items": [
+    {
+      "id": "es.a1.12.01", "type": "choose",
+      "sentence": "Ayer ___ con Carlos.",
+      "gloss": {"en": "I spoke to Carlos yesterday.", "de": "Gestern habe ich mit Carlos gesprochen.", "tr": "Dün Carlos'la konuştum."},
+      "accepted": ["hablé"],
+      "wrong": [
+        {"answer": "hablo", "tag": "es.past.present-form"},
+        {"answer": "he hablado", "tag": "es.past.perfect-for-past"},
+        {"answer": "habló", "tag": "es.past.person"}
+      ]
+    },
+    {
+      "id": "es.a1.12.02", "type": "choose",
+      "sentence": "___",
+      "gloss": {"en": "Yesterday we ate fish.", "de": "Gestern haben wir Fisch gegessen.", "tr": "Dün balık yedik."},
+      "accepted": ["Ayer comimos pescado."],
+      "wrong": [
+        {"answer": "Ayer hemos comido pescado.", "tag": "es.past.perfect-for-past"},
+        {"answer": "Ayer comemos pescado.", "tag": "es.past.present-form"},
+        {"answer": "Ayer comieron pescado.", "tag": "es.past.person"}
+      ]
+    },
+    {
+      "id": "es.a1.12.03", "type": "choose",
+      "sentence": "Elif ___ a España el año pasado.",
+      "gloss": {"en": "Elif travelled to Spain last year.", "de": "Elif ist letztes Jahr nach Spanien gereist.", "tr": "Elif geçen yıl İspanya'ya gitti."},
+      "accepted": ["viajó"],
+      "wrong": [
+        {"answer": "viajo", "tag": "es.past.accent"},
+        {"answer": "viajé", "tag": "es.past.person"},
+        {"answer": "ha viajado", "tag": "es.past.perfect-for-past"}
+      ]
+    },
+    {
+      "id": "es.a1.12.04", "type": "choose",
+      "sentence": "El sábado pasado ___ al mercado.",
+      "gloss": {"en": "Last Saturday I went to the market.", "de": "Letzten Samstag bin ich auf den Markt gegangen.", "tr": "Geçen cumartesi pazara gittim."},
+      "accepted": ["fui"],
+      "wrong": [
+        {"answer": "fue", "tag": "es.past.person"},
+        {"answer": "he ido", "tag": "es.past.perfect-for-past"},
+        {"answer": "voy", "tag": "es.past.present-form"}
+      ]
+    },
+    {
+      "id": "es.a1.12.05", "type": "choose",
+      "sentence": "¿Quién ___ la cena ayer?",
+      "gloss": {"en": "Who made dinner yesterday?", "de": "Wer hat gestern das Abendessen gemacht?", "tr": "Dün akşam yemeğini kim yaptı?"},
+      "accepted": ["hizo"],
+      "wrong": [
+        {"answer": "hació", "tag": "es.past.irregular"},
+        {"answer": "hace", "tag": "es.past.present-form"},
+        {"answer": "ha hecho", "tag": "es.past.perfect-for-past"}
+      ]
+    },
+    {
+      "id": "es.a1.12.06", "type": "gap",
+      "sentence": "Ayer yo ___ con mi madre.",
+      "cue": "hablar",
+      "gloss": {"en": "I spoke to my mother yesterday.", "de": "Gestern habe ich mit meiner Mutter gesprochen.", "tr": "Dün annemle konuştum."},
+      "accepted": ["hablé"],
+      "wrong": [
+        {"answer": "hable", "tag": "es.past.accent"},
+        {"answer": "[habló|hablaste]", "tag": "es.past.person"},
+        {"answer": "hablo", "tag": "es.past.present-form"},
+        {"answer": "he hablado", "tag": "es.past.perfect-for-past"}
+      ]
+    },
+    {
+      "id": "es.a1.12.07", "type": "gap",
+      "sentence": "Pablo ___ en casa ayer.",
+      "cue": "trabajar",
+      "gloss": {"en": "Pablo worked at home yesterday.", "de": "Pablo hat gestern zu Hause gearbeitet.", "tr": "Pablo dün evde çalıştı."},
+      "accepted": ["trabajó"],
+      "wrong": [
+        {"answer": "trabajo", "tag": "es.past.accent"},
+        {"answer": "[trabajé|trabajaron]", "tag": "es.past.person"},
+        {"answer": "trabaja", "tag": "es.past.present-form"},
+        {"answer": "ha trabajado", "tag": "es.past.perfect-for-past"}
+      ]
+    },
+    {
+      "id": "es.a1.12.08", "type": "gap",
+      "sentence": "Ayer Mia ___ un coche.",
+      "cue": "comprar",
+      "gloss": {"en": "Mia bought a car yesterday.", "de": "Mia hat gestern ein Auto gekauft.", "tr": "Mia dün bir araba aldı."},
+      "accepted": ["compró", "se compró"],
+      "wrong": [
+        {"answer": "(se) compro", "tag": "es.past.accent"},
+        {"answer": "[compré|compraron]", "tag": "es.past.person"},
+        {"answer": "(se) compra", "tag": "es.past.present-form"},
+        {"answer": "(se) ha comprado", "tag": "es.past.perfect-for-past"}
+      ]
+    },
+    {
+      "id": "es.a1.12.09", "type": "gap",
+      "sentence": "Yo ___ español el año pasado.",
+      "cue": "aprender",
+      "gloss": {"en": "I learned Spanish last year.", "de": "Ich habe letztes Jahr Spanisch gelernt.", "tr": "Geçen yıl İspanyolca öğrendim."},
+      "accepted": ["aprendí"],
+      "wrong": [
+        {"answer": "aprendi", "tag": "es.past.accent"},
+        {"answer": "[aprendió|aprendiste]", "tag": "es.past.person"},
+        {"answer": "aprendo", "tag": "es.past.present-form"},
+        {"answer": "he aprendido", "tag": "es.past.perfect-for-past"}
+      ]
+    },
+    {
+      "id": "es.a1.12.10", "type": "gap",
+      "sentence": "Ayer el tren ___ tarde.",
+      "cue": "salir",
+      "gloss": {"en": "The train left late yesterday.", "de": "Der Zug ist gestern spät abgefahren.", "tr": "Tren dün geç kalktı."},
+      "accepted": ["salió"],
+      "wrong": [
+        {"answer": "salio", "tag": "es.past.accent"},
+        {"answer": "[salí|salieron]", "tag": "es.past.person"},
+        {"answer": "sale", "tag": "es.past.present-form"},
+        {"answer": "ha salido", "tag": "es.past.perfect-for-past"}
+      ]
+    },
+    {
+      "id": "es.a1.12.11", "type": "gap",
+      "sentence": "Ayer nosotros ___ al cine.",
+      "cue": "ir",
+      "gloss": {"en": "We went to the cinema yesterday.", "de": "Wir sind gestern ins Kino gegangen.", "tr": "Biz dün sinemaya gittik."},
+      "accepted": ["fuimos"],
+      "wrong": [
+        {"answer": "[iimos|imos]", "tag": "es.past.irregular"},
+        {"answer": "[fueron|fui]", "tag": "es.past.person"},
+        {"answer": "vamos", "tag": "es.past.present-form"},
+        {"answer": "hemos ido", "tag": "es.past.perfect-for-past"}
+      ]
+    },
+    {
+      "id": "es.a1.12.12", "type": "gap",
+      "sentence": "¿Qué ___ tú ayer?",
+      "cue": "hacer",
+      "gloss": {"en": "What did you do yesterday?", "de": "Was hast du gestern gemacht?", "tr": "Sen dün ne yaptın?"},
+      "accepted": ["hiciste"],
+      "wrong": [
+        {"answer": "[haciste|hacistes|hicistes]", "tag": "es.past.irregular"},
+        {"answer": "[hizo|hice]", "tag": "es.past.person"},
+        {"answer": "haces", "tag": "es.past.present-form"},
+        {"answer": "has hecho", "tag": "es.past.perfect-for-past"}
+      ]
+    },
+    {
+      "id": "es.a1.12.13", "type": "gap",
+      "sentence": "Ayer yo ___ que esperar dos horas.",
+      "cue": "tener",
+      "gloss": {"en": "I had to wait two hours yesterday.", "de": "Gestern musste ich zwei Stunden warten.", "tr": "Dün iki saat beklemem gerekti."},
+      "accepted": ["tuve"],
+      "wrong": [
+        {"answer": "[tení|teni]", "tag": "es.past.irregular"},
+        {"answer": "tuvo", "tag": "es.past.person"},
+        {"answer": "tengo", "tag": "es.past.present-form"},
+        {"answer": "he tenido", "tag": "es.past.perfect-for-past"}
+      ]
+    },
+    {
+      "id": "es.a1.12.14", "type": "gap",
+      "sentence": "La semana pasada Lucía ___ tres días en Londres.",
+      "cue": "estar",
+      "gloss": {"en": "Lucía was in London for three days last week.", "de": "Lucía war letzte Woche drei Tage in London.", "tr": "Lucía geçen hafta üç gün Londra'daydı."},
+      "accepted": ["estuvo"],
+      "wrong": [
+        {"answer": "[estó|esto]", "tag": "es.past.irregular"},
+        {"answer": "[estuve|estuvieron]", "tag": "es.past.person"},
+        {"answer": "[está|esta]", "tag": "es.past.present-form"},
+        {"answer": "ha estado", "tag": "es.past.perfect-for-past"}
+      ]
+    },
+    {
+      "id": "es.a1.12.15", "type": "gap",
+      "sentence": "La fiesta ___ el sábado pasado.",
+      "cue": "ser",
+      "gloss": {"en": "The party was last Saturday.", "de": "Die Party war letzten Samstag.", "tr": "Parti geçen cumartesiydi."},
+      "accepted": ["fue"],
+      "wrong": [
+        {"answer": "[fui|fueron]", "tag": "es.past.person"},
+        {"answer": "es", "tag": "es.past.present-form"},
+        {"answer": "ha sido", "tag": "es.past.perfect-for-past"}
+      ],
+      "why": {"en": "Ser and ir share their past forms: fui, fue, fuimos.", "de": "Ser und ir haben dieselben Formen der Vergangenheit: fui, fue, fuimos."}
+    },
+    {
+      "id": "es.a1.12.16", "type": "gap",
+      "sentence": "Ayer los niños ___ a las nueve.",
+      "cue": "acostarse",
+      "gloss": {"en": "The children went to bed at nine yesterday.", "de": "Die Kinder sind gestern um neun ins Bett gegangen.", "tr": "Çocuklar dün dokuzda yattı."},
+      "accepted": ["se acostaron"],
+      "wrong": [
+        {"answer": "acostaron", "tag": "es.reflexive.missing"},
+        {"answer": "se acostó", "tag": "es.past.person"},
+        {"answer": "se acuestan", "tag": "es.past.present-form"},
+        {"answer": "se han acostado", "tag": "es.past.perfect-for-past"},
+        {"answer": "se acuestaron", "tag": "es.verb.stem-change"}
+      ]
+    },
+    {
+      "id": "es.a1.12.17", "type": "gap",
+      "sentence": "¿Vosotros ___ ayer en el restaurante?",
+      "cue": "comer",
+      "gloss": {"en": "Did you two eat at the restaurant yesterday?", "de": "Habt ihr gestern im Restaurant gegessen?", "tr": "Siz ikiniz dün restoranda mı yediniz?"},
+      "accepted": ["comisteis"],
+      "wrong": [
+        {"answer": "[comieron|comiste]", "tag": "es.past.person"},
+        {"answer": "coméis", "tag": "es.past.present-form"},
+        {"answer": "habéis comido", "tag": "es.past.perfect-for-past"}
+      ]
+    },
+    {
+      "id": "es.a1.12.18", "type": "gap",
+      "sentence": "Ayer Tom ___ mucho.",
+      "cue": "comer",
+      "gloss": {"en": "Tom ate a lot yesterday.", "de": "Tom hat gestern viel gegessen.", "tr": "Tom dün çok yedi."},
+      "accepted": ["comió"],
+      "wrong": [
+        {"answer": "comio", "tag": "es.past.accent"},
+        {"answer": "[comí|comieron]", "tag": "es.past.person"},
+        {"answer": "come", "tag": "es.past.present-form"},
+        {"answer": "ha comido", "tag": "es.past.perfect-for-past"}
+      ]
+    },
+    {
+      "id": "es.a1.12.19", "type": "form",
+      "lemma": "hablar",
+      "slot": "indef.el",
+      "gloss": {"en": "to speak", "de": "sprechen", "tr": "konuşmak"},
+      "accepted": ["[habló|él habló|ella habló|usted habló]"],
+      "wrong": [
+        {"answer": "(él) hablo", "tag": "es.past.accent"},
+        {"answer": "(él) [hablé|hablaron]", "tag": "es.past.person"},
+        {"answer": "(él) habla", "tag": "es.past.present-form"}
+      ]
+    },
+    {
+      "id": "es.a1.12.20", "type": "form",
+      "lemma": "vivir",
+      "slot": "indef.yo",
+      "gloss": {"en": "to live", "de": "wohnen", "tr": "yaşamak"},
+      "accepted": ["(yo) viví"],
+      "wrong": [
+        {"answer": "(yo) vivi", "tag": "es.past.accent"},
+        {"answer": "(yo) [vivió|viviste]", "tag": "es.past.person"},
+        {"answer": "(yo) vivo", "tag": "es.past.present-form"}
+      ]
+    },
+    {
+      "id": "es.a1.12.21", "type": "form",
+      "lemma": "ir",
+      "slot": "indef.ellos",
+      "gloss": {"en": "to go", "de": "gehen", "tr": "gitmek"},
+      "accepted": ["[fueron|ellos fueron|ellas fueron|ustedes fueron]"],
+      "wrong": [
+        {"answer": "(ellos) [ieron|iron]", "tag": "es.past.irregular"},
+        {"answer": "(ellos) [fue|fuimos]", "tag": "es.past.person"},
+        {"answer": "(ellos) van", "tag": "es.past.present-form"}
+      ]
+    },
+    {
+      "id": "es.a1.12.22", "type": "form",
+      "lemma": "hacer",
+      "slot": "indef.yo",
+      "gloss": {"en": "to do", "de": "machen", "tr": "yapmak"},
+      "accepted": ["(yo) hice"],
+      "wrong": [
+        {"answer": "(yo) [hací|haci]", "tag": "es.past.irregular"},
+        {"answer": "(yo) [hizo|hiciste]", "tag": "es.past.person"},
+        {"answer": "(yo) hago", "tag": "es.past.present-form"}
+      ]
+    },
+    {
+      "id": "es.a1.12.23", "type": "translate",
+      "gloss": {"en": "I worked in the garden yesterday.", "de": "Ich habe gestern im Garten gearbeitet.", "tr": "Dün bahçede çalıştım."},
+      "accepted": ["(Yo) ayer trabajé en el jardín.", "Ayer yo trabajé en el jardín.", "(Yo) trabajé en el jardín ayer.", "(Yo) trabajé ayer en el jardín."],
+      "wrong": [
+        {"answer": "(Yo) ayer trabaje en el jardín.", "tag": "es.past.accent"},
+        {"answer": "(Yo) trabaje en el jardín ayer.", "tag": "es.past.accent"},
+        {"answer": "(Yo) ayer trabajo en el jardín.", "tag": "es.past.present-form"},
+        {"answer": "(Yo) trabajo en el jardín ayer.", "tag": "es.past.present-form"},
+        {"answer": "(Yo) ayer trabajó en el jardín.", "tag": "es.past.person"},
+        {"answer": "(Yo) trabajó en el jardín ayer.", "tag": "es.past.person"},
+        {"answer": "(Yo) ayer he trabajado en el jardín.", "tag": "es.past.perfect-for-past"},
+        {"answer": "(Yo) he trabajado en el jardín ayer.", "tag": "es.past.perfect-for-past"}
+      ]
+    },
+    {
+      "id": "es.a1.12.24", "type": "translate",
+      "gloss": {"en": "Emma bought a bicycle yesterday.", "de": "Emma hat gestern ein Fahrrad gekauft.", "tr": "Emma dün bir bisiklet aldı."},
+      "accepted": ["Emma (se) compró una [bicicleta|bici] ayer.", "Ayer Emma (se) compró una [bicicleta|bici].", "Emma ayer (se) compró una [bicicleta|bici]."],
+      "wrong": [
+        {"answer": "Emma (se) compro una [bicicleta|bici] ayer.", "tag": "es.past.accent"},
+        {"answer": "Ayer Emma (se) compro una [bicicleta|bici].", "tag": "es.past.accent"},
+        {"answer": "Emma compré una bicicleta ayer.", "tag": "es.past.person"},
+        {"answer": "Ayer Emma compré una bicicleta.", "tag": "es.past.person"},
+        {"answer": "Emma (se) ha comprado una [bicicleta|bici] ayer.", "tag": "es.past.perfect-for-past"},
+        {"answer": "Ayer Emma (se) ha comprado una [bicicleta|bici].", "tag": "es.past.perfect-for-past"},
+        {"answer": "Emma compra una bicicleta ayer.", "tag": "es.past.present-form"},
+        {"answer": "Ayer Emma compra una bicicleta.", "tag": "es.past.present-form"}
+      ]
+    },
+    {
+      "id": "es.a1.12.25", "type": "translate",
+      "gloss": {"en": "Where did you go yesterday?", "de": "Wohin bist du gestern gegangen?", "tr": "Dün nereye gittin?"},
+      "accepted": ["¿Adónde [fuiste|fue|fuisteis|fueron] ayer?", "¿Dónde [fuiste|fue|fuisteis|fueron] ayer?", "¿Ayer adónde [fuiste|fue|fuisteis|fueron]?"],
+      "wrong": [
+        {"answer": "¿Adónde [has|ha|habéis|han] ido ayer?", "tag": "es.past.perfect-for-past"},
+        {"answer": "¿Adónde [vas|va|vais|van] ayer?", "tag": "es.past.present-form"},
+        {"answer": "¿Adónde [iste|iiste] ayer?", "tag": "es.past.irregular"}
+      ]
+    },
+    {
+      "id": "es.a1.12.26", "type": "translate",
+      "gloss": {"en": "My brother was in Berlin last week.", "de": "Mein Bruder war letzte Woche in Berlin.", "tr": "Erkek kardeşim geçen hafta Berlin'deydi."},
+      "accepted": ["Mi hermano [estuvo|estaba] en Berlín la semana pasada.", "La semana pasada mi hermano [estuvo|estaba] en Berlín.", "Mi hermano la semana pasada [estuvo|estaba] en Berlín."],
+      "wrong": [
+        {"answer": "Mi hermano estuve en Berlín la semana pasada.", "tag": "es.past.person"},
+        {"answer": "La semana pasada mi hermano estuve en Berlín.", "tag": "es.past.person"},
+        {"answer": "Mi hermano está en Berlín la semana pasada.", "tag": "es.past.present-form"},
+        {"answer": "La semana pasada mi hermano está en Berlín.", "tag": "es.past.present-form"},
+        {"answer": "Mi hermano ha estado en Berlín la semana pasada.", "tag": "es.past.perfect-for-past"},
+        {"answer": "La semana pasada mi hermano ha estado en Berlín.", "tag": "es.past.perfect-for-past"},
+        {"answer": "Mi hermano fue en Berlín la semana pasada.", "tag": "es.ser-for-estar"},
+        {"answer": "La semana pasada mi hermano fue en Berlín.", "tag": "es.ser-for-estar"}
+      ]
+    },
+    {
+      "id": "es.a1.12.27", "type": "translate",
+      "gloss": {"en": "Yesterday we had to cook.", "de": "Gestern mussten wir kochen.", "tr": "Dün yemek yapmamız gerekti."},
+      "accepted": ["(Nosotros) ayer tuvimos que cocinar.", "Ayer nosotros tuvimos que cocinar.", "(Nosotros) tuvimos que cocinar ayer."],
+      "wrong": [
+        {"answer": "Ayer (nosotros) tenimos que cocinar.", "tag": "es.past.irregular"},
+        {"answer": "Ayer (nosotros) tenemos que cocinar.", "tag": "es.past.present-form"},
+        {"answer": "Ayer (nosotros) hemos tenido que cocinar.", "tag": "es.past.perfect-for-past"},
+        {"answer": "Ayer (nosotros) tuvieron que cocinar.", "tag": "es.past.person"},
+        {"answer": "Ayer (nosotros) tuvimos cocinar.", "tag": "es.tener.que-missing"}
+      ]
+    },
+    {
+      "id": "es.a1.12.28", "type": "translate",
+      "gloss": {"en": "Ali and Zeynep arrived yesterday.", "de": "Ali und Zeynep sind gestern angekommen.", "tr": "Ali ve Zeynep dün geldi."},
+      "accepted": ["Ali y Zeynep llegaron ayer.", "Ayer llegaron Ali y Zeynep.", "Ayer Ali y Zeynep llegaron.", "Ali y Zeynep vinieron ayer.", "Ayer vinieron Ali y Zeynep."],
+      "wrong": [
+        {"answer": "Ali y Zeynep [llegó|llegamos] ayer.", "tag": "es.past.person"},
+        {"answer": "Ayer [llegó|llegamos] Ali y Zeynep.", "tag": "es.past.person"},
+        {"answer": "Ali y Zeynep llegan ayer.", "tag": "es.past.present-form"},
+        {"answer": "Ayer llegan Ali y Zeynep.", "tag": "es.past.present-form"},
+        {"answer": "Ali y Zeynep han llegado ayer.", "tag": "es.past.perfect-for-past"},
+        {"answer": "Ayer han llegado Ali y Zeynep.", "tag": "es.past.perfect-for-past"}
+      ]
+    }
+  ],
+  "triggers": {"slots": ["indef.yo", "indef.tu", "indef.el", "indef.nosotros", "indef.vosotros", "indef.ellos"], "words": ["fui", "fue", "fueron", "estuve", "estuvo", "hubo"]},
+  "checks": []
+}

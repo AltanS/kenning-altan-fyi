@@ -1,0 +1,153 @@
+{
+  "schema": 1,
+  "id": "es.scene.meet",
+  "lang": "es",
+  "level": "A1",
+  "after": "es.a1.04",
+  "title": {"en": "Meeting a neighbour", "de": "Einen Nachbarn kennenlernen"},
+  "setting": {"en": "You are new in the building. On the stairs you meet a neighbour. Say who you are, and find out something about him.", "de": "Du bist neu im Haus. Auf der Treppe triffst du einen Nachbarn. Sag, wer du bist, und finde etwas über ihn heraus."},
+  "partner": {"name": "Carlos", "who": {"en": "your neighbour", "de": "dein Nachbar"}, "address": "tú"},
+  "goals": [
+    {"id": "name", "say": {"en": "Say your name.", "de": "Sag, wie du heißt."}, "phrases": ["me llamo *", "mi nombre es *", "soy *"], "model": "¡Hola! Me llamo Mia.", "gloss": {"en": "Hi! My name is Mia.", "de": "Hallo! Ich heiße Mia.", "tr": "Merhaba! Benim adım Mia."}},
+    {"id": "origin", "say": {"en": "Say where you are from.", "de": "Sag, woher du kommst."}, "phrases": ["soy de *", "vengo de *"], "model": "Soy de Alemania.", "gloss": {"en": "I am from Germany.", "de": "Ich komme aus Deutschland.", "tr": "Almanyalıyım."}},
+    {"id": "work", "say": {"en": "Say where you work or what you do.", "de": "Sag, wo du arbeitest oder was du machst."}, "phrases": ["trabajo en *", "soy profesor*", "estudio *"], "model": "Trabajo en una escuela.", "gloss": {"en": "I work at a school.", "de": "Ich arbeite an einer Schule.", "tr": "Bir okulda çalışıyorum."}},
+    {"id": "ask", "say": {"en": "Ask your neighbour something.", "de": "Frag deinen Nachbarn etwas."}, "phrases": ["vives *", "trabajas *", "de dónde eres", "hablas *"], "model": "¿Vives aquí con tu familia?", "gloss": {"en": "Do you live here with your family?", "de": "Wohnst du hier mit deiner Familie?", "tr": "Burada ailenle mi yaşıyorsun?"}},
+    {"id": "bye", "say": {"en": "Say goodbye.", "de": "Verabschiede dich."}, "phrases": ["adiós", "hasta luego", "hasta mañana", "chao"], "model": "¡Adiós, Carlos!", "gloss": {"en": "Bye, Carlos!", "de": "Tschüs, Carlos!", "tr": "Hoşça kal Carlos!"}}
+  ],
+  "turns": [
+    {
+      "id": "1",
+      "partner": "¡Hola! Soy Carlos, tu vecino. ¿Y tú?",
+      "gloss": {"en": "Hi! I am Carlos, your neighbour. And you?", "de": "Hallo! Ich bin Carlos, dein Nachbar. Und du?", "tr": "Merhaba! Ben Carlos, komşun. Ya sen?"},
+      "goal": "name",
+      "task": {
+        "id": "es.scene.meet.1", "type": "translate",
+        "gloss": {"en": "Hi! I am Mia.", "de": "Hallo! Ich bin Mia.", "tr": "Merhaba! Ben Mia."},
+        "accepted": ["¡Hola! Soy Mia.", "¡Hola! Yo soy Mia.", "(Yo) soy Mia.", "¡Hola! Me llamo Mia.", "Me llamo Mia.", "¡Hola! Mi nombre es Mia."],
+        "wrong": [
+          {"answer": "¡Hola! Yo [es|eres] Mia.", "tag": "es.ser.person"},
+          {"answer": "(Yo) [es|eres] Mia.", "tag": "es.ser.person"},
+          {"answer": "¡Hola! Yo Mia.", "tag": "es.ser.missing"},
+          {"answer": "Yo Mia.", "tag": "es.ser.missing"}
+        ]
+      }
+    },
+    {
+      "id": "2",
+      "partner": "¡Mucho gusto, Mia! ¿De dónde eres?",
+      "gloss": {"en": "Nice to meet you, Mia! Where are you from?", "de": "Freut mich, Mia! Woher kommst du?", "tr": "Memnun oldum Mia! Nerelisin?"},
+      "goal": "origin",
+      "task": {
+        "id": "es.scene.meet.2", "type": "gap",
+        "sentence": "Soy ___ Alemania.",
+        "gloss": {"en": "I am from Germany.", "de": "Ich komme aus Deutschland.", "tr": "Almanyalıyım."},
+        "accepted": ["de"],
+        "wrong": [
+          {"answer": "[desde|en|a|por]", "tag": "es.ser.de-origin"}
+        ]
+      }
+    },
+    {
+      "id": "3",
+      "partner": "¡Qué bien! ¿Y trabajas aquí en Madrid?",
+      "gloss": {"en": "Great! And do you work here in Madrid?", "de": "Schön! Und arbeitest du hier in Madrid?", "tr": "Ne güzel! Peki burada, Madrid'de mi çalışıyorsun?"},
+      "goal": "work",
+      "task": {
+        "id": "es.scene.meet.3", "type": "gap",
+        "sentence": "Sí, ___ en una escuela.",
+        "cue": "trabajar",
+        "gloss": {"en": "Yes, I work at a school.", "de": "Ja, ich arbeite an einer Schule.", "tr": "Evet, bir okulda çalışıyorum."},
+        "accepted": ["trabajo", "yo trabajo"],
+        "wrong": [
+          {"answer": "[trabaja|trabajas|trabajar]", "tag": "es.verb.ending"},
+          {"answer": "[soy|estoy] trabajo", "tag": "es.verb.extra-be"}
+        ]
+      }
+    },
+    {
+      "id": "4",
+      "partner": "¿En una escuela? ¿Eres profesora?",
+      "gloss": {"en": "At a school? Are you a teacher?", "de": "An einer Schule? Bist du Lehrerin?", "tr": "Bir okulda mı? Öğretmen misin?"},
+      "goal": "work",
+      "task": {
+        "id": "es.scene.meet.4", "type": "choose",
+        "sentence": "___",
+        "gloss": {"en": "Yes, I am a teacher.", "de": "Ja, ich bin Lehrerin.", "tr": "Evet, öğretmenim."},
+        "accepted": ["Sí, soy profesora."],
+        "wrong": [
+          {"answer": "Sí, soy una profesora.", "tag": "es.ser.article-job"},
+          {"answer": "Sí, es profesora.", "tag": "es.ser.person"},
+          {"answer": "Sí, yo profesora.", "tag": "es.ser.missing"}
+        ]
+      }
+    },
+    {
+      "id": "5",
+      "partner": "¡Qué interesante! Yo soy médico. Trabajo en el hospital.",
+      "gloss": {"en": "How interesting! I am a doctor. I work at the hospital.", "de": "Interessant! Ich bin Arzt. Ich arbeite im Krankenhaus.", "tr": "Ne ilginç! Ben doktorum. Hastanede çalışıyorum."},
+      "goal": "ask",
+      "task": {
+        "id": "es.scene.meet.5", "type": "order",
+        "tokens": ["tu familia", "vives", "con", "aquí"],
+        "gloss": {"en": "Do you live here with your family?", "de": "Wohnst du hier mit deiner Familie?", "tr": "Burada ailenle mi yaşıyorsun?"},
+        "accepted": ["¿Vives aquí con tu familia?", "¿Vives con tu familia aquí?", "¿Aquí vives con tu familia?"],
+        "wrong": []
+      }
+    },
+    {
+      "id": "6",
+      "partner": "No, vivo con dos amigos. ¿Quieres un café?",
+      "gloss": {"en": "No, I live with two friends. Do you want a coffee?", "de": "Nein, ich wohne mit zwei Freunden zusammen. Möchtest du einen Kaffee?", "tr": "Hayır, iki arkadaşımla yaşıyorum. Kahve ister misin?"},
+      "task": {
+        "id": "es.scene.meet.6", "type": "gap",
+        "sentence": "Gracias, pero ___ café.",
+        "cue": "no beber",
+        "gloss": {"en": "Thank you, but I don't drink coffee.", "de": "Danke, aber ich trinke keinen Kaffee.", "tr": "Teşekkürler ama ben kahve içmem."},
+        "accepted": ["no bebo", "yo no bebo", "no tomo", "yo no tomo"],
+        "wrong": [
+          {"answer": "(yo) [bebo|tomo] no", "tag": "es.neg.position"},
+          {"answer": "(yo) no [bebe|bebes|beber|toma|tomar]", "tag": "es.verb.ending"}
+        ]
+      }
+    },
+    {
+      "id": "7",
+      "partner": "¡Vale, un té! Vivo en el número cinco. ¡Hasta luego, Mia!",
+      "gloss": {"en": "Okay, a tea! I live at number five. See you later, Mia!", "de": "Gut, dann einen Tee! Ich wohne in Nummer fünf. Bis später, Mia!", "tr": "Tamam, bir çay o zaman! Beş numarada oturuyorum. Görüşürüz Mia!"},
+      "goal": "bye",
+      "task": {
+        "id": "es.scene.meet.7", "type": "translate",
+        "gloss": {"en": "Bye, Carlos! See you tomorrow!", "de": "Tschüs, Carlos! Bis morgen!", "tr": "Hoşça kal Carlos! Yarın görüşürüz!"},
+        "accepted": ["¡[Adiós|Chao|Hasta luego], Carlos! ¡Hasta mañana!", "¡Hasta mañana, Carlos!"],
+        "wrong": []
+      }
+    }
+  ],
+  "talk": {
+    "role": "Carlos, un vecino de la otra persona, en la escalera de la casa",
+    "facts": [
+      "Me llamo Carlos y vivo en el número cinco.",
+      "Soy médico y trabajo en el hospital.",
+      "Soy de Barcelona y ahora vivo en Madrid.",
+      "Vivo con dos amigos y un perro.",
+      "Hablo español, inglés y un poco de alemán.",
+      "El supermercado de esta calle abre a las nueve."
+    ],
+    "lines": [
+      "¡Qué bien! ¿Y dónde trabajas?",
+      "¿Vives aquí con tu familia?",
+      "¿Qué idiomas hablas?",
+      "Yo trabajo en el hospital."
+    ],
+    "unknown": "No lo sé, lo siento.",
+    "matters": [
+      {"id": "name", "asks": ["cómo te llamas", "quién eres"], "answers": [{"id": "named", "phrases": ["me llamo *", "mi nombre es *", "hola soy *"], "note": "La otra persona ya ha dicho su nombre.", "say": "¡Mucho gusto! ¿De dónde eres?"}]},
+      {"id": "origin", "asks": ["de dónde eres"], "answers": [{"id": "from", "phrases": ["soy de *"], "note": "La otra persona ya ha dicho de dónde es.", "say": "¡Qué bien! Yo soy de Barcelona."}]},
+      {"id": "work", "asks": ["dónde trabajas", "trabajas aquí", "en qué trabajas", "trabajas en *"], "answers": [{"id": "job", "phrases": ["trabajo en *", "soy profesora"], "note": "La otra persona ya ha dicho en qué trabaja.", "say": "¡Qué interesante! Yo soy médico."}]},
+      {"id": "coffee", "asks": ["quieres un café", "un café con nosotros"], "answers": [{"id": "no-coffee", "phrases": ["no bebo café", "no tomo café"], "note": "La otra persona no toma café.", "say": "¡Vale, un té!"}]}
+    ],
+    "opening": "¡Hola! Soy Carlos, tu vecino. ¿Y tú?",
+    "close": "Vivo en el número cinco. ¡Hasta luego!",
+    "maxTurns": 8
+  }
+}

@@ -1,0 +1,351 @@
+{
+  "schema": 1,
+  "id": "es.a1.02",
+  "lang": "es",
+  "order": 2,
+  "level": "A1",
+  "title": {"en": "One thing and several: el, la, los, las", "de": "Eine Sache und mehrere: el, la, los, las"},
+  "goal": {"en": "Name things with the right small word, one thing or several.", "de": "Du nennst Dinge mit dem richtigen kleinen Wort, eins oder mehrere."},
+  "requires": [],
+  "rule": {
+    "short": {"en": "El libro, la mesa: learn each noun with its article. Several things: los libros, las mesas.", "de": "El libro, la mesa: Lerne jedes Nomen mit Artikel. Bei mehreren: los libros, las mesas."},
+    "body": {
+      "en": "Every Spanish noun is masculine or feminine. The article shows which: {el libro}, {la mesa}. For \"a\" it is {un libro}, {una mesa}.\n\nMost nouns in -o are masculine, most in -a are feminine. Some go their own way: {la foto}, {la mano}, {el día}, {el problema}. With other endings only the article tells you, so learn both together: {la llave}, {el hotel}.\n\nFor several things {el} becomes {los} and {la} becomes {las}. The noun adds -s after a vowel and -es after a consonant: {libros}, {hoteles}. A final z becomes c: {luz}, {luces}.\n\nThe noun a sentence is about has its article, also when you mean the thing in general: {La música es importante.}\n\n{agua} is feminine, but {la} becomes {el} before its strong first a: {el agua}.",
+      "de": "Jedes spanische Nomen ist maskulin oder feminin. Der Artikel zeigt es: {el libro}, {la mesa}. Für \"ein\" und \"eine\" heißt es {un libro}, {una mesa}.\n\nDie meisten Nomen auf -o sind maskulin, die meisten auf -a feminin. Einige machen es anders: {la foto}, {la mano}, {el día}, {el problema}. Bei anderen Endungen hilft nur der Artikel, also lerne beides zusammen: {la llave}, {el hotel}.\n\nBei mehreren Dingen wird {el} zu {los} und {la} zu {las}. Das Nomen bekommt -s nach einem Vokal und -es nach einem Konsonanten: {libros}, {hoteles}. Ein z am Ende wird zu c: {luz}, {luces}.\n\nDas Nomen, um das es im Satz geht, hat einen Artikel, auch wenn du es allgemein meinst: {La música es importante.}\n\n{agua} ist feminin, aber vor dem betonten a am Anfang wird {la} zu {el}: {el agua}."
+    },
+    "table": {
+      "head": [{"en": "How many", "de": "Anzahl"}, {"en": "masculine", "de": "maskulin"}, {"en": "feminine", "de": "feminin"}],
+      "rows": [
+        ["1", "|el| libro, |un| libro", "|la| mesa, |una| mesa"],
+        ["2, 3, 4", "|los| libro|s|", "|las| mesa|s|"],
+        ["1", "|el| hotel", "|la| flor"],
+        ["2, 3, 4", "|los| hotel|es|", "|las| flor|es|"]
+      ]
+    },
+    "examples": [
+      {"target": "|La| puerta es muy vieja.", "gloss": {"en": "The door is very old.", "de": "Die Tür ist sehr alt.", "tr": "Kapı çok eski."}},
+      {"target": "¿De quién es |el| bolso?", "gloss": {"en": "Whose bag is it?", "de": "Wem gehört die Tasche?", "tr": "Çanta kimin?"}},
+      {"target": "|Los| tomate|s| son de España.", "gloss": {"en": "The tomatoes are from Spain.", "de": "Die Tomaten sind aus Spanien.", "tr": "Domatesler İspanya'dan."}},
+      {"target": "Hamburgo es |una| ciudad grande.", "gloss": {"en": "Hamburg is a big city.", "de": "Hamburg ist eine große Stadt.", "tr": "Hamburg büyük bir şehir."}}
+    ],
+    "contrast": {
+      "en": {
+        "en": "English has one \"the\" and no gender. In Spanish the article is a part of the word you learn. Where English says \"Music is important\", Spanish needs it too: {La música es importante.}",
+        "de": "Das Englische hat nur \"the\" und kein Genus. Im Spanischen gehört der Artikel zum Wort, das du lernst. Wo das Englische \"Music is important\" sagt, braucht das Spanische ihn auch: {La música es importante.}"
+      },
+      "de": {
+        "en": "German has gender too, but often another one: \"der Tisch\" is {la mesa}, \"der Schlüssel\" is {la llave}. There is no \"das\". Learn the Spanish article anew for each word.",
+        "de": "Auch das Deutsche hat ein Genus, aber oft ein anderes: \"der Tisch\" ist {la mesa}, \"der Schlüssel\" ist {la llave}. Ein \"das\" gibt es nicht. Lerne den spanischen Artikel für jedes Wort neu."
+      },
+      "tr": {
+        "en": "Turkish has no gender and no word for \"the\". In Spanish a noun rarely stands alone: {La casa es grande}, \"Ev büyük\". The plural -s works like -ler and -lar, but the article changes with it.",
+        "de": "Das Türkische hat kein Genus und kein Wort für \"der, die, das\". Im Spanischen steht ein Nomen selten allein: {La casa es grande}, \"Ev büyük\". Das -s im Plural arbeitet wie -ler und -lar, aber der Artikel ändert sich mit."
+      }
+    }
+  },
+  "tags": ["es.gender.article", "es.plural.ending", "es.article.missing"],
+  "vocab": ["table", "house", "chair", "key.lock", "flower", "photo", "water", "day", "hotel", "light.lamp", "apple", "song"],
+  "items": [
+    {
+      "id": "es.a1.02.01", "type": "choose",
+      "sentence": "___ libro es muy interesante.",
+      "gloss": {"en": "The book is very interesting.", "de": "Das Buch ist sehr interessant.", "tr": "Kitap çok ilginç."},
+      "accepted": ["El"],
+      "wrong": [
+        {"answer": "La", "tag": "es.gender.article"},
+        {"answer": "Los", "tag": "es.gender.article"}
+      ]
+    },
+    {
+      "id": "es.a1.02.02", "type": "choose",
+      "sentence": "___ mesa es muy grande.",
+      "gloss": {"en": "The table is very big.", "de": "Der Tisch ist sehr groß.", "tr": "Masa çok büyük."},
+      "accepted": ["La"],
+      "wrong": [
+        {"answer": "El", "tag": "es.gender.article"},
+        {"answer": "Las", "tag": "es.gender.article"}
+      ]
+    },
+    {
+      "id": "es.a1.02.03", "type": "choose",
+      "sentence": "¿De quién son ___?",
+      "gloss": {"en": "Whose keys are these?", "de": "Wem gehören die Schlüssel?", "tr": "Anahtarlar kimin?"},
+      "accepted": ["las llaves"],
+      "wrong": [
+        {"answer": "las llave", "tag": "es.plural.ending"},
+        {"answer": "los llaves", "tag": "es.gender.article"}
+      ]
+    },
+    {
+      "id": "es.a1.02.04", "type": "choose",
+      "sentence": "___ es importante.",
+      "gloss": {"en": "Work is important.", "de": "Arbeit ist wichtig.", "tr": "İş önemlidir."},
+      "accepted": ["El trabajo"],
+      "wrong": [
+        {"answer": "Trabajo", "tag": "es.article.missing"},
+        {"answer": "La trabajo", "tag": "es.gender.article"}
+      ]
+    },
+    {
+      "id": "es.a1.02.05", "type": "choose",
+      "sentence": "Es ___ foto de Barcelona.",
+      "gloss": {"en": "It is a photo of Barcelona.", "de": "Das ist ein Foto von Barcelona.", "tr": "Bu bir Barselona fotoğrafı."},
+      "accepted": ["una"],
+      "wrong": [
+        {"answer": "un", "tag": "es.gender.article"},
+        {"answer": "unas", "tag": "es.gender.article"}
+      ],
+      "why": {"en": "Foto is short for fotografía, so it is feminine: la foto.", "de": "Foto ist die Kurzform von fotografía, also feminin: la foto."}
+    },
+    {
+      "id": "es.a1.02.06", "type": "choose",
+      "sentence": "___ agua es para Lucía.",
+      "gloss": {"en": "The water is for Lucía.", "de": "Das Wasser ist für Lucía.", "tr": "Su Lucía için."},
+      "accepted": ["El"],
+      "wrong": [
+        {"answer": "La", "tag": "es.gender.article"},
+        {"answer": "Las", "tag": "es.gender.article"}
+      ],
+      "why": {"en": "Agua is feminine, but la becomes el before its strong first a: el agua, las aguas.", "de": "Agua ist feminin, aber vor dem betonten a am Anfang wird la zu el: el agua, las aguas."}
+    },
+    {
+      "id": "es.a1.02.07", "type": "gap",
+      "sentence": "___ silla es para Tom.",
+      "cue": "el, la",
+      "gloss": {"en": "The chair is for Tom.", "de": "Der Stuhl ist für Tom.", "tr": "Sandalye Tom için."},
+      "accepted": ["La"],
+      "wrong": [
+        {"answer": "[El|Las|Los]", "tag": "es.gender.article"}
+      ]
+    },
+    {
+      "id": "es.a1.02.08", "type": "gap",
+      "sentence": "___ coche es de mi padre.",
+      "cue": "el, la",
+      "gloss": {"en": "The car is my father's.", "de": "Das Auto gehört meinem Vater.", "tr": "Araba babamın."},
+      "accepted": ["El"],
+      "wrong": [
+        {"answer": "[La|Los|Las]", "tag": "es.gender.article"}
+      ]
+    },
+    {
+      "id": "es.a1.02.09", "type": "gap",
+      "sentence": "Es ___ regalo para Ana.",
+      "cue": "un, una",
+      "gloss": {"en": "It is a present for Ana.", "de": "Das ist ein Geschenk für Ana.", "tr": "Bu, Ana için bir hediye."},
+      "accepted": ["un"],
+      "wrong": [
+        {"answer": "una", "tag": "es.gender.article"}
+      ]
+    },
+    {
+      "id": "es.a1.02.10", "type": "gap",
+      "sentence": "Hoy es ___ día muy importante.",
+      "cue": "un, una",
+      "gloss": {"en": "Today is a very important day.", "de": "Heute ist ein sehr wichtiger Tag.", "tr": "Bugün çok önemli bir gün."},
+      "accepted": ["un"],
+      "wrong": [
+        {"answer": "una", "tag": "es.gender.article"}
+      ],
+      "why": {"en": "Día ends in -a and is masculine all the same: el día, buenos días.", "de": "Día endet auf -a und ist trotzdem maskulin: el día, buenos días."}
+    },
+    {
+      "id": "es.a1.02.11", "type": "gap",
+      "sentence": "Es ___ canción de México.",
+      "cue": "un, una",
+      "gloss": {"en": "It is a song from Mexico.", "de": "Das ist ein Lied aus Mexiko.", "tr": "Bu, Meksika'dan bir şarkı."},
+      "accepted": ["una"],
+      "wrong": [
+        {"answer": "un", "tag": "es.gender.article"}
+      ],
+      "why": {"en": "Nouns in -ción are feminine: la canción, la estación.", "de": "Nomen auf -ción sind feminin: la canción, la estación."}
+    },
+    {
+      "id": "es.a1.02.12", "type": "gap",
+      "sentence": "Los ___ son de Lucía.",
+      "cue": "libro",
+      "gloss": {"en": "The books are Lucía's.", "de": "Die Bücher gehören Lucía.", "tr": "Kitaplar Lucía'nın."},
+      "accepted": ["libros"],
+      "wrong": [
+        {"answer": "[libro|libroes]", "tag": "es.plural.ending"}
+      ]
+    },
+    {
+      "id": "es.a1.02.13", "type": "gap",
+      "sentence": "Las ___ son para mi abuela.",
+      "cue": "flor",
+      "gloss": {"en": "The flowers are for my grandmother.", "de": "Die Blumen sind für meine Oma.", "tr": "Çiçekler büyükannem için."},
+      "accepted": ["flores"],
+      "wrong": [
+        {"answer": "[flor|flors]", "tag": "es.plural.ending"}
+      ]
+    },
+    {
+      "id": "es.a1.02.14", "type": "gap",
+      "sentence": "Los ___ son muy caros.",
+      "cue": "hotel",
+      "gloss": {"en": "The hotels are very expensive.", "de": "Die Hotels sind sehr teuer.", "tr": "Oteller çok pahalı."},
+      "accepted": ["hoteles"],
+      "wrong": [
+        {"answer": "[hotel|hotels]", "tag": "es.plural.ending"}
+      ]
+    },
+    {
+      "id": "es.a1.02.15", "type": "gap",
+      "sentence": "Las ___ de la ciudad son bonitas.",
+      "cue": "luz",
+      "gloss": {"en": "The lights of the city are beautiful.", "de": "Die Lichter der Stadt sind schön.", "tr": "Şehrin ışıkları güzel."},
+      "accepted": ["luces"],
+      "wrong": [
+        {"answer": "[luz|luzes|luzs]", "tag": "es.plural.ending"}
+      ],
+      "why": {"en": "A final z becomes c before -es: la luz, las luces.", "de": "Ein z am Ende wird vor -es zu c: la luz, las luces."}
+    },
+    {
+      "id": "es.a1.02.16", "type": "gap",
+      "sentence": "___ zapatos son de Pablo.",
+      "cue": "el, la, los, las",
+      "gloss": {"en": "The shoes are Pablo's.", "de": "Die Schuhe gehören Pablo.", "tr": "Ayakkabılar Pablo'nun."},
+      "accepted": ["Los"],
+      "wrong": [
+        {"answer": "[El|La|Las]", "tag": "es.gender.article"}
+      ]
+    },
+    {
+      "id": "es.a1.02.17", "type": "gap",
+      "sentence": "___ fotos son de México.",
+      "cue": "el, la, los, las",
+      "gloss": {"en": "The photos are from Mexico.", "de": "Die Fotos sind aus Mexiko.", "tr": "Fotoğraflar Meksika'dan."},
+      "accepted": ["Las"],
+      "wrong": [
+        {"answer": "[El|La|Los]", "tag": "es.gender.article"}
+      ],
+      "why": {"en": "Foto is short for fotografía, so it is feminine: la foto, las fotos.", "de": "Foto ist die Kurzform von fotografía, also feminin: la foto, las fotos."}
+    },
+    {
+      "id": "es.a1.02.18", "type": "gap",
+      "sentence": "___ es muy importante para mí.",
+      "cue": "música",
+      "gloss": {"en": "Music is very important to me.", "de": "Musik ist mir sehr wichtig.", "tr": "Müzik benim için çok önemli."},
+      "accepted": ["La música"],
+      "wrong": [
+        {"answer": "Música", "tag": "es.article.missing"},
+        {"answer": "El música", "tag": "es.gender.article"}
+      ]
+    },
+    {
+      "id": "es.a1.02.19", "type": "gap",
+      "sentence": "___ es bueno para todos.",
+      "cue": "deporte",
+      "gloss": {"en": "Sport is good for everyone.", "de": "Sport ist gut für alle.", "tr": "Spor herkes için iyidir."},
+      "accepted": ["El deporte"],
+      "wrong": [
+        {"answer": "Deporte", "tag": "es.article.missing"},
+        {"answer": "La deporte", "tag": "es.gender.article"}
+      ]
+    },
+    {
+      "id": "es.a1.02.20", "type": "form",
+      "lemma": "ciudad",
+      "slot": "pl",
+      "gloss": {"en": "city", "de": "Stadt", "tr": "şehir"},
+      "accepted": ["(las) ciudades"],
+      "wrong": [
+        {"answer": "(las) ciudads", "tag": "es.plural.ending"},
+        {"answer": "los ciudades", "tag": "es.gender.article"}
+      ]
+    },
+    {
+      "id": "es.a1.02.21", "type": "form",
+      "lemma": "canción",
+      "slot": "pl",
+      "gloss": {"en": "song", "de": "Lied", "tr": "şarkı"},
+      "accepted": ["(las) canciones"],
+      "wrong": [
+        {"answer": "(las) [cancións|cancions]", "tag": "es.plural.ending"},
+        {"answer": "los canciones", "tag": "es.gender.article"}
+      ]
+    },
+    {
+      "id": "es.a1.02.22", "type": "form",
+      "lemma": "pez",
+      "slot": "pl",
+      "gloss": {"en": "fish, the animal", "de": "Fisch, das Tier", "tr": "balık, canlı olan"},
+      "accepted": ["(los) peces"],
+      "wrong": [
+        {"answer": "(los) [pezes|pezs]", "tag": "es.plural.ending"}
+      ],
+      "why": {"en": "A final z becomes c before -es: el pez, los peces.", "de": "Ein z am Ende wird vor -es zu c: el pez, los peces."}
+    },
+    {
+      "id": "es.a1.02.23", "type": "form",
+      "lemma": "árbol",
+      "slot": "pl",
+      "gloss": {"en": "tree", "de": "Baum", "tr": "ağaç"},
+      "accepted": ["(los) árboles"],
+      "wrong": [
+        {"answer": "(los) árbols", "tag": "es.plural.ending"},
+        {"answer": "las árboles", "tag": "es.gender.article"}
+      ]
+    },
+    {
+      "id": "es.a1.02.24", "type": "translate",
+      "gloss": {"en": "The house is big.", "de": "Das Haus ist groß.", "tr": "Ev büyük."},
+      "accepted": ["La casa es grande."],
+      "wrong": [
+        {"answer": "Casa es grande.", "tag": "es.article.missing"},
+        {"answer": "[El|Las] casa es grande.", "tag": "es.gender.article"}
+      ]
+    },
+    {
+      "id": "es.a1.02.25", "type": "translate",
+      "gloss": {"en": "The books are for Ana.", "de": "Die Bücher sind für Ana.", "tr": "Kitaplar Ana için."},
+      "accepted": ["Los libros son para Ana."],
+      "wrong": [
+        {"answer": "Libros son para Ana.", "tag": "es.article.missing"},
+        {"answer": "[Las|El] libros son para Ana.", "tag": "es.gender.article"},
+        {"answer": "Los [libro|libroes] son para Ana.", "tag": "es.plural.ending"}
+      ]
+    },
+    {
+      "id": "es.a1.02.26", "type": "translate",
+      "gloss": {"en": "The apples are for the children.", "de": "Die Äpfel sind für die Kinder.", "tr": "Elmalar çocuklar için."},
+      "accepted": ["Las manzanas son para [los niños|los chicos|las niñas]."],
+      "wrong": [
+        {"answer": "Manzanas son para los niños.", "tag": "es.article.missing"},
+        {"answer": "Los manzanas son para los niños.", "tag": "es.gender.article"},
+        {"answer": "Las manzanas son para las niños.", "tag": "es.gender.article"}
+      ]
+    },
+    {
+      "id": "es.a1.02.27", "type": "translate",
+      "gloss": {"en": "Water is important.", "de": "Wasser ist wichtig.", "tr": "Su önemlidir."},
+      "accepted": ["El agua es importante."],
+      "wrong": [
+        {"answer": "Agua es importante.", "tag": "es.article.missing"},
+        {"answer": "La agua es importante.", "tag": "es.gender.article"}
+      ],
+      "why": {"en": "Agua is feminine, but la becomes el before its strong first a: el agua.", "de": "Agua ist feminin, aber vor dem betonten a am Anfang wird la zu el: el agua."}
+    },
+    {
+      "id": "es.a1.02.28", "type": "translate",
+      "gloss": {"en": "Barcelona is a city in Spain.", "de": "Barcelona ist eine Stadt in Spanien.", "tr": "Barselona İspanya'da bir şehir."},
+      "accepted": ["Barcelona es una ciudad [de|en] España."],
+      "wrong": [
+        {"answer": "Barcelona es un ciudad [de|en] España.", "tag": "es.gender.article"}
+      ]
+    },
+    {
+      "id": "es.a1.02.29", "type": "translate",
+      "gloss": {"en": "The flowers are from Sofía.", "de": "Die Blumen sind von Sofía.", "tr": "Çiçekler Sofía'dan."},
+      "accepted": ["Las flores son de Sofía."],
+      "wrong": [
+        {"answer": "Flores son de Sofía.", "tag": "es.article.missing"},
+        {"answer": "Los flores son de Sofía.", "tag": "es.gender.article"},
+        {"answer": "Las flors son de Sofía.", "tag": "es.plural.ending"}
+      ]
+    }
+  ],
+  "triggers": {"slots": ["pl"], "words": ["el", "la", "los", "las", "un", "una"]},
+  "checks": []
+}

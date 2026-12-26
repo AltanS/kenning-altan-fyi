@@ -1,0 +1,311 @@
+{
+  "schema": 1,
+  "id": "es.a1.01",
+  "lang": "es",
+  "order": 1,
+  "level": "A1",
+  "title": {"en": "Who you are: soy, eres, es", "de": "Wer du bist: soy, eres, es"},
+  "goal": {"en": "Say who you are, where you are from and what your job is.", "de": "Du sagst, wer du bist, woher du kommst und was du von Beruf bist."},
+  "requires": [],
+  "rule": {
+    "short": {"en": "Ser changes with the person: soy, eres, es. The pronoun can stay away: Soy Ana.", "de": "Ser ändert sich mit der Person: soy, eres, es. Das Pronomen kann wegfallen: Soy Ana."},
+    "body": {
+      "en": "Who you are, where you are from and what your job is: for all three Spanish uses {ser}. {Soy Ana.} {Soy de Berlín.} {Soy profesora.}\n\nEach person has its own form, so the form already says who is meant. That is why {yo} and {tú} often stay away. You say them for a contrast: {Yo soy de Berlín y ella es de Madrid.}\n\n{tú} is for a friend, a relative or a child. {usted} is for an adult you do not know well, and it takes {es}. Several friends are {vosotros} in Spain and {ustedes} in Latin America. {ustedes} always takes {son}.\n\nThe place you come from stands with {de}. A job stands without {un} or {una}: {Soy médico.}",
+      "de": "Wer du bist, woher du kommst und was du von Beruf bist: Für alle drei nimmt das Spanische {ser}. {Soy Ana.} {Soy de Berlín.} {Soy profesora.}\n\nJede Person hat ihre eigene Form, deshalb sagt schon die Form, wer gemeint ist. {yo} und {tú} fallen darum oft weg. Du sagst sie, wenn du einen Gegensatz betonst: {Yo soy de Berlín y ella es de Madrid.}\n\n{tú} sagst du zu Freunden, Verwandten und Kindern. {usted} sagst du zu Erwachsenen, die du nicht gut kennst, und dazu gehört {es}. Mehrere Freunde sind in Spanien {vosotros}, in Lateinamerika {ustedes}. Bei {ustedes} steht immer {son}.\n\nDer Ort, aus dem du kommst, steht mit {de}. Ein Beruf steht ohne {un} oder {una}: {Soy médico.}"
+    },
+    "table": {
+      "head": [{"en": "Person", "de": "Person"}, {"en": "ser", "de": "ser"}],
+      "rows": [
+        ["yo", "|soy|"],
+        ["tú", "|eres|"],
+        ["él, ella, usted", "|es|"],
+        ["nosotros, nosotras", "|somos|"],
+        ["vosotros, vosotras", "|sois|"],
+        ["ellos, ellas, ustedes", "|son|"]
+      ]
+    },
+    "examples": [
+      {"target": "|Soy| Diego. ¿Y tú?", "gloss": {"en": "I am Diego. And you?", "de": "Ich bin Diego. Und du?", "tr": "Ben Diego. Ya sen?"}},
+      {"target": "¿|Eres| estudiante?", "gloss": {"en": "Are you a student?", "de": "Bist du Student?", "tr": "Öğrenci misin?"}},
+      {"target": "Clara |es| de Viena.", "gloss": {"en": "Clara is from Vienna.", "de": "Clara ist aus Wien.", "tr": "Clara Viyanalı."}},
+      {"target": "Mis padres |son| médicos.", "gloss": {"en": "My parents are doctors.", "de": "Meine Eltern sind Ärzte.", "tr": "Annemle babam doktor."}}
+    ],
+    "contrast": {
+      "en": {
+        "en": "English always says \"I\" or \"she\", Spanish mostly leaves it to the verb. English puts \"a\" before a job, Spanish puts nothing: {Soy profesor.}",
+        "de": "Das Englische sagt immer \"I\" oder \"she\", das Spanische überlässt das meist dem Verb. Vor einem Beruf steht im Englischen \"a\", im Spanischen nichts: {Soy profesor.}"
+      },
+      "de": {
+        "en": "German always says \"ich\" or \"sie\", Spanish mostly leaves it to the verb. Jobs stand without an article in both languages: {Soy profesor}, \"Ich bin Lehrer\".",
+        "de": "Im Deutschen steht \"ich\" oder \"sie\" immer dabei, das Spanische überlässt das meist dem Verb. Berufe stehen in beiden Sprachen ohne Artikel: {Soy profesor}, \"Ich bin Lehrer\"."
+      },
+      "tr": {
+        "en": "In Turkish \"to be\" is an ending, and with \"o\" there is often nothing at all. In Spanish it is a word of its own and always there: {Ella es médica.} Leaving out the pronoun works as in Turkish.",
+        "de": "Im Türkischen ist \"sein\" eine Endung, und bei \"o\" steht oft gar nichts. Im Spanischen ist es ein eigenes Wort und immer da: {Ella es médica.} Das Pronomen lässt du weg wie im Türkischen."
+      }
+    },
+    "mix": [
+      {"target": "¿De dónde |eres|?", "gloss": {"en": "Where are you from?", "de": "Woher kommst du?", "tr": "Nerelisin?"}, "says": {"en": "To a friend, a relative or a child.", "de": "Zu Freunden, Verwandten und Kindern."}},
+      {"target": "¿De dónde |es| usted?", "gloss": {"en": "Where are you from?", "de": "Woher kommen Sie?", "tr": "Nerelisiniz?"}, "says": {"en": "To an adult you do not know well.", "de": "Zu Erwachsenen, die du nicht gut kennst."}}
+    ]
+  },
+  "tags": ["es.ser.person", "es.ser.article-job", "es.ser.missing", "es.ser.de-origin"],
+  "vocab": ["who", "where", "this", "doctor", "teacher", "student", "friend", "mother", "brother"],
+  "items": [
+    {
+      "id": "es.a1.01.01", "type": "choose",
+      "sentence": "Yo ___ Ana.",
+      "gloss": {"en": "I am Ana.", "de": "Ich bin Ana.", "tr": "Ben Ana."},
+      "accepted": ["soy"],
+      "wrong": [
+        {"answer": "es", "tag": "es.ser.person"},
+        {"answer": "eres", "tag": "es.ser.person"}
+      ]
+    },
+    {
+      "id": "es.a1.01.02", "type": "choose",
+      "sentence": "___",
+      "gloss": {"en": "Carlos is a doctor.", "de": "Carlos ist Arzt.", "tr": "Carlos doktor."},
+      "accepted": ["Carlos es médico."],
+      "wrong": [
+        {"answer": "Carlos es un médico.", "tag": "es.ser.article-job"},
+        {"answer": "Carlos médico.", "tag": "es.ser.missing"},
+        {"answer": "Carlos soy médico.", "tag": "es.ser.person"}
+      ]
+    },
+    {
+      "id": "es.a1.01.03", "type": "choose",
+      "sentence": "¿Tú ___ de Madrid?",
+      "gloss": {"en": "Are you from Madrid?", "de": "Bist du aus Madrid?", "tr": "Sen Madridli misin?"},
+      "accepted": ["eres"],
+      "wrong": [
+        {"answer": "es", "tag": "es.ser.person"},
+        {"answer": "soy", "tag": "es.ser.person"}
+      ]
+    },
+    {
+      "id": "es.a1.01.04", "type": "choose",
+      "sentence": "Somos ___ Alemania.",
+      "gloss": {"en": "We are from Germany.", "de": "Wir sind aus Deutschland.", "tr": "Biz Almanyalıyız."},
+      "accepted": ["de"],
+      "wrong": [
+        {"answer": "desde", "tag": "es.ser.de-origin"},
+        {"answer": "en", "tag": "es.ser.de-origin"}
+      ]
+    },
+    {
+      "id": "es.a1.01.05", "type": "choose",
+      "sentence": "Lucía y Pablo ___ estudiantes.",
+      "gloss": {"en": "Lucía and Pablo are students.", "de": "Lucía und Pablo sind Studenten.", "tr": "Lucía ve Pablo öğrenci."},
+      "accepted": ["son"],
+      "wrong": [
+        {"answer": "es", "tag": "es.ser.person"},
+        {"answer": "somos", "tag": "es.ser.person"}
+      ]
+    },
+    {
+      "id": "es.a1.01.06", "type": "choose",
+      "sentence": "¿De dónde ___ usted?",
+      "gloss": {"en": "Where are you from?", "de": "Woher kommen Sie?", "tr": "Nerelisiniz?"},
+      "accepted": ["es"],
+      "wrong": [
+        {"answer": "eres", "tag": "es.ser.person"},
+        {"answer": "son", "tag": "es.ser.person"}
+      ],
+      "why": {"en": "Usted speaks to one person and takes the same form as él and ella.", "de": "Usted spricht eine Person an und hat dieselbe Form wie él und ella."}
+    },
+    {
+      "id": "es.a1.01.07", "type": "gap",
+      "sentence": "Yo ___ de Estambul.",
+      "cue": "ser",
+      "gloss": {"en": "I am from Istanbul.", "de": "Ich bin aus Istanbul.", "tr": "Ben İstanbulluyum."},
+      "accepted": ["soy"],
+      "wrong": [
+        {"answer": "[es|eres|ser|son]", "tag": "es.ser.person"}
+      ]
+    },
+    {
+      "id": "es.a1.01.08", "type": "gap",
+      "sentence": "Elif ___ profesora.",
+      "cue": "ser",
+      "gloss": {"en": "Elif is a teacher.", "de": "Elif ist Lehrerin.", "tr": "Elif öğretmen."},
+      "accepted": ["es"],
+      "wrong": [
+        {"answer": "[soy|eres|son|ser]", "tag": "es.ser.person"},
+        {"answer": "es una", "tag": "es.ser.article-job"}
+      ]
+    },
+    {
+      "id": "es.a1.01.09", "type": "gap",
+      "sentence": "Nosotros ___ de Madrid.",
+      "cue": "ser",
+      "gloss": {"en": "We are from Madrid.", "de": "Wir sind aus Madrid.", "tr": "Biz Madridliyiz."},
+      "accepted": ["somos"],
+      "wrong": [
+        {"answer": "[son|sois|soy|ser]", "tag": "es.ser.person"}
+      ]
+    },
+    {
+      "id": "es.a1.01.10", "type": "gap",
+      "sentence": "Mehmet y Zeynep ___ de Ankara.",
+      "cue": "ser",
+      "gloss": {"en": "Mehmet and Zeynep are from Ankara.", "de": "Mehmet und Zeynep sind aus Ankara.", "tr": "Mehmet ve Zeynep Ankaralı."},
+      "accepted": ["son"],
+      "wrong": [
+        {"answer": "[es|somos|sois|ser]", "tag": "es.ser.person"}
+      ]
+    },
+    {
+      "id": "es.a1.01.11", "type": "gap",
+      "sentence": "Vosotros ___ de Barcelona, ¿no?",
+      "cue": "ser",
+      "gloss": {"en": "You two are from Barcelona, right?", "de": "Ihr seid aus Barcelona, oder?", "tr": "Siz ikiniz Barselonalısınız, değil mi?"},
+      "accepted": ["sois"],
+      "wrong": [
+        {"answer": "[son|somos|eres|ser]", "tag": "es.ser.person"}
+      ]
+    },
+    {
+      "id": "es.a1.01.12", "type": "gap",
+      "sentence": "Ustedes ___ de México, ¿no?",
+      "cue": "ser",
+      "gloss": {"en": "You are from Mexico, right?", "de": "Sie kommen aus Mexiko, oder?", "tr": "Siz Meksikalısınız, değil mi?"},
+      "accepted": ["son"],
+      "wrong": [
+        {"answer": "[sois|es|eres|ser]", "tag": "es.ser.person"}
+      ],
+      "why": {"en": "Ustedes speaks to several people and takes the same form as ellos.", "de": "Ustedes spricht mehrere Personen an und hat dieselbe Form wie ellos."}
+    },
+    {
+      "id": "es.a1.01.13", "type": "gap",
+      "sentence": "¿De dónde ___ tú?",
+      "cue": "ser",
+      "gloss": {"en": "Where are you from?", "de": "Woher kommst du?", "tr": "Sen nerelisin?"},
+      "accepted": ["eres"],
+      "wrong": [
+        {"answer": "[es|soy|sois|ser]", "tag": "es.ser.person"}
+      ]
+    },
+    {
+      "id": "es.a1.01.14", "type": "gap",
+      "sentence": "¿Quién ___ Marta?",
+      "cue": "ser",
+      "gloss": {"en": "Who is Marta?", "de": "Wer ist Marta?", "tr": "Marta kim?"},
+      "accepted": ["es"],
+      "wrong": [
+        {"answer": "[eres|son|soy|ser]", "tag": "es.ser.person"}
+      ]
+    },
+    {
+      "id": "es.a1.01.15", "type": "gap",
+      "sentence": "Este ___ Ali, mi amigo.",
+      "cue": "ser",
+      "gloss": {"en": "This is Ali, my friend.", "de": "Das ist Ali, mein Freund.", "tr": "Bu Ali, arkadaşım."},
+      "accepted": ["es"],
+      "wrong": [
+        {"answer": "[soy|son|eres|ser]", "tag": "es.ser.person"}
+      ]
+    },
+    {
+      "id": "es.a1.01.16", "type": "gap",
+      "sentence": "Mi madre ___ médica.",
+      "cue": "ser",
+      "gloss": {"en": "My mother is a doctor.", "de": "Meine Mutter ist Ärztin.", "tr": "Annem doktor."},
+      "accepted": ["es"],
+      "wrong": [
+        {"answer": "[soy|son|eres|ser]", "tag": "es.ser.person"},
+        {"answer": "es una", "tag": "es.ser.article-job"}
+      ]
+    },
+    {
+      "id": "es.a1.01.17", "type": "gap",
+      "sentence": "Soy ___ Londres.",
+      "gloss": {"en": "I am from London.", "de": "Ich komme aus London.", "tr": "Londralıyım."},
+      "accepted": ["de"],
+      "wrong": [
+        {"answer": "[desde|en|a|por]", "tag": "es.ser.de-origin"}
+      ]
+    },
+    {
+      "id": "es.a1.01.18", "type": "translate",
+      "gloss": {"en": "I am Lena.", "de": "Ich bin Lena.", "tr": "Ben Lena."},
+      "accepted": ["(Yo) soy Lena.", "Me llamo Lena.", "Mi nombre es Lena."],
+      "wrong": [
+        {"answer": "(Yo) [es|eres] Lena.", "tag": "es.ser.person"},
+        {"answer": "Yo Lena.", "tag": "es.ser.missing"}
+      ]
+    },
+    {
+      "id": "es.a1.01.19", "type": "translate",
+      "gloss": {"en": "Are you from Spain?", "de": "Bist du aus Spanien?", "tr": "İspanyalı mısın?"},
+      "accepted": ["¿(Tú) eres de España?", "¿Eres tú de España?", "¿(Usted) es de España?", "¿Es usted de España?", "¿(Vosotros) sois de España?", "¿(Ustedes) son de España?", "¿(Tú) eres [español|española]?", "¿(Usted) es [español|española]?"],
+      "wrong": [
+        {"answer": "¿Tú [es|soy] de España?", "tag": "es.ser.person"},
+        {"answer": "¿Usted eres de España?", "tag": "es.ser.person"},
+        {"answer": "¿(Tú) eres [desde|en] España?", "tag": "es.ser.de-origin"}
+      ]
+    },
+    {
+      "id": "es.a1.01.20", "type": "translate",
+      "gloss": {"en": "I am a teacher.", "de": "Ich bin Lehrer.", "tr": "Ben öğretmenim."},
+      "accepted": ["(Yo) soy [profesor|profesora|maestro|maestra]."],
+      "wrong": [
+        {"answer": "(Yo) soy [un profesor|una profesora|un maestro|una maestra].", "tag": "es.ser.article-job"},
+        {"answer": "Yo [profesor|profesora|maestro|maestra].", "tag": "es.ser.missing"},
+        {"answer": "(Yo) es [profesor|profesora|maestro|maestra].", "tag": "es.ser.person"}
+      ]
+    },
+    {
+      "id": "es.a1.01.21", "type": "translate",
+      "gloss": {"en": "My brother is a doctor.", "de": "Mein Bruder ist Arzt.", "tr": "Erkek kardeşim doktor."},
+      "accepted": ["Mi hermano es [médico|doctor]."],
+      "wrong": [
+        {"answer": "Mi hermano es un [médico|doctor].", "tag": "es.ser.article-job"},
+        {"answer": "Mi hermano [médico|doctor].", "tag": "es.ser.missing"},
+        {"answer": "Mi hermano [soy|son|eres] [médico|doctor].", "tag": "es.ser.person"}
+      ]
+    },
+    {
+      "id": "es.a1.01.22", "type": "translate",
+      "gloss": {"en": "We are students.", "de": "Wir sind Studenten.", "tr": "Biz öğrenciyiz."},
+      "accepted": ["(Nosotros) somos estudiantes.", "Nosotras somos estudiantes.", "(Nosotros) somos alumnos.", "(Nosotras) somos alumnas."],
+      "wrong": [
+        {"answer": "(Nosotros) somos unos estudiantes.", "tag": "es.ser.article-job"},
+        {"answer": "Nosotros estudiantes.", "tag": "es.ser.missing"},
+        {"answer": "(Nosotros) [son|sois|soy] estudiantes.", "tag": "es.ser.person"}
+      ]
+    },
+    {
+      "id": "es.a1.01.23", "type": "translate",
+      "gloss": {"en": "Sofía is from Mexico.", "de": "Sofía kommt aus Mexiko.", "tr": "Sofía Meksikalı."},
+      "accepted": ["Sofía es de México.", "Sofía es mexicana."],
+      "wrong": [
+        {"answer": "Sofía de México.", "tag": "es.ser.missing"},
+        {"answer": "Sofía es [desde|en] México.", "tag": "es.ser.de-origin"},
+        {"answer": "Sofía [soy|son|eres] de México.", "tag": "es.ser.person"}
+      ]
+    },
+    {
+      "id": "es.a1.01.24", "type": "translate",
+      "gloss": {"en": "Who are you?", "de": "Wer bist du?", "tr": "Sen kimsin?"},
+      "accepted": ["¿Quién eres (tú)?", "¿(Y) tú quién eres?", "¿Quién es usted?", "¿Quiénes sois (vosotros)?", "¿Quiénes son ustedes?"],
+      "wrong": [
+        {"answer": "¿Quién [es|soy] tú?", "tag": "es.ser.person"},
+        {"answer": "¿Quién eres usted?", "tag": "es.ser.person"},
+        {"answer": "¿Quién tú?", "tag": "es.ser.missing"}
+      ]
+    },
+    {
+      "id": "es.a1.01.25", "type": "translate",
+      "gloss": {"en": "Ali and Deniz are from Turkey.", "de": "Ali und Deniz sind aus der Türkei.", "tr": "Ali ve Deniz Türkiyeli."},
+      "accepted": ["Ali y Deniz son de Turquía.", "Ali y Deniz son turcos."],
+      "wrong": [
+        {"answer": "Ali y Deniz de Turquía.", "tag": "es.ser.missing"},
+        {"answer": "Ali y Deniz [es|somos|soy] de Turquía.", "tag": "es.ser.person"},
+        {"answer": "Ali y Deniz son [desde|en] Turquía.", "tag": "es.ser.de-origin"}
+      ]
+    }
+  ],
+  "triggers": {"slots": [], "words": ["soy", "eres", "es", "somos", "sois", "son", "ser"]},
+  "checks": []
+}

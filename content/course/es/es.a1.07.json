@@ -1,0 +1,326 @@
+{
+  "schema": 1,
+  "id": "es.a1.07",
+  "lang": "es",
+  "order": 7,
+  "level": "A1",
+  "title": {"en": "What you have and must do: tengo", "de": "Was du hast und tun musst: tengo"},
+  "goal": {"en": "Say how old you are, that you are hungry or cold, and what you have to do.", "de": "Du sagst, wie alt du bist, dass du Hunger hast oder frierst, und was du tun musst."},
+  "requires": ["es.a1.04"],
+  "rule": {
+    "short": {"en": "Tener is for age, hunger and cold: tengo 30 años, tengo hambre. Duty: tengo que trabajar.", "de": "Tener steht bei Alter, Hunger und Kälte: tengo 30 años, tengo hambre. Pflicht: tengo que trabajar."},
+    "body": {
+      "en": "{tener} means \"to have\": {Tengo dos hermanos.} Its forms are {tengo}, {tienes}, {tiene}, {tenemos}, {tenéis}, {tienen}.\n\nSpanish also \"has\" its age: {Tengo 30 años.} The word {años} stays. And it \"has\" hunger, thirst, cold, heat and fear: {Tengo hambre.} {Tengo frío.}\n\nThese words are nouns. So \"very\" is {mucho} or {mucha}: {Tengo mucha hambre}, {tengo mucho frío}.\n\nFor what you must do, put {que} after {tener}, and then the verb in its basic form: {Tengo que trabajar.} Only {tener} changes with the person: {Ana tiene que trabajar.}\n\nA thing can be cold with {estar}: {El café está frío.} A person who feels cold takes {tener}: {Ana tiene frío.}",
+      "de": "{tener} heißt \"haben\": {Tengo dos hermanos.} Die Formen sind {tengo}, {tienes}, {tiene}, {tenemos}, {tenéis}, {tienen}.\n\nAuch sein Alter \"hat\" man im Spanischen: {Tengo 30 años.} Das Wort {años} bleibt stehen. Ebenso \"hat\" man Hunger, Durst, Kälte, Hitze und Angst: {Tengo hambre.} {Tengo frío.}\n\nDas sind Nomen. \"Sehr\" heißt davor also {mucho} oder {mucha}: {Tengo mucha hambre}, {tengo mucho frío}.\n\nWas du tun musst, sagst du mit {tener}, dann {que}, dann der Grundform: {Tengo que trabajar.} Nur {tener} ändert sich mit der Person: {Ana tiene que trabajar.}\n\nEin Ding ist kalt mit {estar}: {El café está frío.} Ein Mensch, der friert, steht mit {tener}: {Ana tiene frío.}"
+    },
+    "table": {
+      "head": [{"en": "Person", "de": "Person"}, {"en": "have", "de": "haben"}, {"en": "must work", "de": "arbeiten müssen"}],
+      "rows": [
+        ["yo", "ten|go|", "ten|go| que trabajar"],
+        ["tú", "t|ie|n|es|", "t|ie|n|es| que trabajar"],
+        ["él, ella, usted", "t|ie|n|e|", "t|ie|n|e| que trabajar"],
+        ["nosotros", "ten|emos|", "ten|emos| que trabajar"],
+        ["vosotros", "ten|éis|", "ten|éis| que trabajar"],
+        ["ellos, ustedes", "t|ie|n|en|", "t|ie|n|en| que trabajar"]
+      ]
+    },
+    "examples": [
+      {"target": "Mi hija |tiene| doce años.", "gloss": {"en": "My daughter is twelve years old.", "de": "Meine Tochter ist zwölf Jahre alt.", "tr": "Kızım on iki yaşında."}},
+      {"target": "El perro |tiene| sed.", "gloss": {"en": "The dog is thirsty.", "de": "Der Hund hat Durst.", "tr": "Köpek susadı."}},
+      {"target": "|Tenemos| mucha hambre.", "gloss": {"en": "We are very hungry.", "de": "Wir haben großen Hunger.", "tr": "Çok açız."}},
+      {"target": "Paul |tiene que| estudiar.", "gloss": {"en": "Paul has to study.", "de": "Paul muss lernen.", "tr": "Paul'ün ders çalışması lazım."}}
+    ],
+    "contrast": {
+      "en": {
+        "en": "English says \"I am 30, I am hungry, I am cold\". Spanish has all three: {tengo 30 años, tengo hambre, tengo frío}. \"I have to\" matches {tengo que}.",
+        "de": "Das Englische sagt \"I am 30, I am hungry, I am cold\". Im Spanischen hat man alle drei: {tengo 30 años, tengo hambre, tengo frío}. \"I have to\" passt zu {tengo que}."
+      },
+      "de": {
+        "en": "\"Ich habe Hunger\" works as in Spanish. Age is not: \"Ich bin 30\" is {Tengo 30 años}. And \"Mir ist kalt\" is {Tengo frío}.",
+        "de": "\"Ich habe Hunger\" geht wie im Spanischen. Beim Alter ist es anders: \"Ich bin 30\" heißt {Tengo 30 años}. Und \"Mir ist kalt\" heißt {Tengo frío}."
+      },
+      "tr": {
+        "en": "Turkish uses an ending for hunger and age: açım, 30 yaşındayım. In Spanish you \"have\" both: {tengo hambre, tengo 30 años}. {tengo que trabajar} is \"çalışmam lazım\", with the person in the first verb.",
+        "de": "Das Türkische nimmt für Hunger und Alter eine Endung: açım, 30 yaşındayım. Im Spanischen \"hat\" man beides: {tengo hambre, tengo 30 años}. {tengo que trabajar} ist \"çalışmam lazım\", und die Person steckt im ersten Verb."
+      }
+    },
+    "mix": [
+      {"target": "La sopa |está| fría.", "gloss": {"en": "The soup is cold.", "de": "Die Suppe ist kalt.", "tr": "Çorba soğuk."}, "says": {"en": "A thing is cold.", "de": "Ein Ding ist kalt."}},
+      {"target": "Ana |tiene| frío.", "gloss": {"en": "Ana is cold.", "de": "Ana ist kalt.", "tr": "Ana üşüyor."}, "says": {"en": "A person feels cold.", "de": "Ein Mensch friert."}}
+    ]
+  },
+  "tags": ["es.tener.ser-age", "es.tener.person", "es.tener.estar-hunger", "es.tener.que-missing", "es.tener.mucho", "es.verb.second-plain"],
+  "vocab": ["year", "son", "daughter", "child", "i-am-hungry", "i-am-thirsty", "i-am-cold", "be-afraid", "thirty", "eighty", "study", "buy"],
+  "items": [
+    {
+      "id": "es.a1.07.01", "type": "choose",
+      "sentence": "Yo ___ 30 años.",
+      "gloss": {"en": "I am 30 years old.", "de": "Ich bin 30 Jahre alt.", "tr": "Ben 30 yaşındayım."},
+      "accepted": ["tengo"],
+      "wrong": [
+        {"answer": "soy", "tag": "es.tener.ser-age"},
+        {"answer": "estoy", "tag": "es.tener.ser-age"},
+        {"answer": "tiene", "tag": "es.tener.person"}
+      ]
+    },
+    {
+      "id": "es.a1.07.02", "type": "choose",
+      "sentence": "___ hambre.",
+      "gloss": {"en": "I am hungry.", "de": "Ich habe Hunger.", "tr": "Karnım aç."},
+      "accepted": ["Tengo"],
+      "wrong": [
+        {"answer": "Estoy", "tag": "es.tener.estar-hunger"},
+        {"answer": "Soy", "tag": "es.tener.estar-hunger"},
+        {"answer": "Tiene", "tag": "es.tener.person"}
+      ]
+    },
+    {
+      "id": "es.a1.07.03", "type": "choose",
+      "sentence": "Hoy ___ trabajar.",
+      "gloss": {"en": "I have to work today.", "de": "Ich muss heute arbeiten.", "tr": "Bugün çalışmam lazım."},
+      "accepted": ["tengo que"],
+      "wrong": [
+        {"answer": "tengo", "tag": "es.tener.que-missing"},
+        {"answer": "tengo a", "tag": "es.tener.que-missing"}
+      ]
+    },
+    {
+      "id": "es.a1.07.04", "type": "choose",
+      "sentence": "Tenemos ___ sed.",
+      "gloss": {"en": "We are very thirsty.", "de": "Wir haben großen Durst.", "tr": "Çok susadık."},
+      "accepted": ["mucha"],
+      "wrong": [
+        {"answer": "muy", "tag": "es.tener.mucho"},
+        {"answer": "mucho", "tag": "es.tener.mucho"}
+      ]
+    },
+    {
+      "id": "es.a1.07.05", "type": "choose",
+      "sentence": "___",
+      "gloss": {"en": "My grandmother is 80 years old.", "de": "Meine Oma ist 80 Jahre alt.", "tr": "Büyükannem 80 yaşında."},
+      "accepted": ["Mi abuela tiene 80 años."],
+      "wrong": [
+        {"answer": "Mi abuela es 80 años.", "tag": "es.tener.ser-age"},
+        {"answer": "Mi abuela está 80 años.", "tag": "es.tener.ser-age"},
+        {"answer": "Mi abuela tengo 80 años.", "tag": "es.tener.person"}
+      ]
+    },
+    {
+      "id": "es.a1.07.06", "type": "choose",
+      "sentence": "¿Cuántos años ___ tu hijo?",
+      "gloss": {"en": "How old is your son?", "de": "Wie alt ist dein Sohn?", "tr": "Oğlun kaç yaşında?"},
+      "accepted": ["tiene"],
+      "wrong": [
+        {"answer": "es", "tag": "es.tener.ser-age"},
+        {"answer": "está", "tag": "es.tener.ser-age"},
+        {"answer": "tienes", "tag": "es.tener.person"}
+      ]
+    },
+    {
+      "id": "es.a1.07.07", "type": "gap",
+      "sentence": "¿Tú ___ hermanos?",
+      "cue": "tener",
+      "gloss": {"en": "Do you have brothers and sisters?", "de": "Hast du Geschwister?", "tr": "Senin kardeşin var mı?"},
+      "accepted": ["tienes"],
+      "wrong": [
+        {"answer": "[tiene|tengo|tenes|tener]", "tag": "es.tener.person"}
+      ]
+    },
+    {
+      "id": "es.a1.07.08", "type": "gap",
+      "sentence": "Nosotros ___ un perro.",
+      "cue": "tener",
+      "gloss": {"en": "We have a dog.", "de": "Wir haben einen Hund.", "tr": "Bizim bir köpeğimiz var."},
+      "accepted": ["tenemos"],
+      "wrong": [
+        {"answer": "[tienemos|tienen|tengo|tener]", "tag": "es.tener.person"}
+      ]
+    },
+    {
+      "id": "es.a1.07.09", "type": "gap",
+      "sentence": "Mis hijos ___ mucho frío.",
+      "cue": "estar, tener",
+      "gloss": {"en": "My children are very cold.", "de": "Meinen Kindern ist sehr kalt.", "tr": "Çocuklarım çok üşüyor."},
+      "accepted": ["tienen"],
+      "wrong": [
+        {"answer": "[están|son|estan]", "tag": "es.tener.estar-hunger"},
+        {"answer": "[tiene|tenen|tenemos]", "tag": "es.tener.person"}
+      ]
+    },
+    {
+      "id": "es.a1.07.10", "type": "gap",
+      "sentence": "Felix ___ 20 años.",
+      "cue": "ser, tener",
+      "gloss": {"en": "Felix is 20 years old.", "de": "Felix ist 20 Jahre alt.", "tr": "Felix 20 yaşında."},
+      "accepted": ["tiene"],
+      "wrong": [
+        {"answer": "es", "tag": "es.tener.ser-age"},
+        {"answer": "[tengo|tienen|tene]", "tag": "es.tener.person"}
+      ]
+    },
+    {
+      "id": "es.a1.07.11", "type": "gap",
+      "sentence": "¿Vosotros ___ sed?",
+      "cue": "estar, tener",
+      "gloss": {"en": "Are you two thirsty?", "de": "Habt ihr Durst?", "tr": "Siz ikiniz susadınız mı?"},
+      "accepted": ["tenéis"],
+      "wrong": [
+        {"answer": "[estáis|estais|sois]", "tag": "es.tener.estar-hunger"},
+        {"answer": "[tienen|tienes|tienéis]", "tag": "es.tener.person"}
+      ]
+    },
+    {
+      "id": "es.a1.07.12", "type": "gap",
+      "sentence": "Tengo ___ estudiar.",
+      "gloss": {"en": "I have to study.", "de": "Ich muss lernen.", "tr": "Ders çalışmam lazım."},
+      "accepted": ["que"],
+      "wrong": [
+        {"answer": "[de|a|por|para]", "tag": "es.tener.que-missing"}
+      ]
+    },
+    {
+      "id": "es.a1.07.13", "type": "gap",
+      "sentence": "Elif tiene que ___ mucho.",
+      "cue": "leer",
+      "gloss": {"en": "Elif has to read a lot.", "de": "Elif muss viel lesen.", "tr": "Elif'in çok okuması lazım."},
+      "accepted": ["leer"],
+      "wrong": [
+        {"answer": "[lee|leyendo|leo]", "tag": "es.verb.second-plain"}
+      ]
+    },
+    {
+      "id": "es.a1.07.14", "type": "gap",
+      "sentence": "Hoy tenemos que ___ la cena.",
+      "cue": "hacer",
+      "gloss": {"en": "We have to make dinner today.", "de": "Wir müssen heute das Abendessen machen.", "tr": "Bugün akşam yemeğini bizim yapmamız lazım."},
+      "accepted": ["hacer"],
+      "wrong": [
+        {"answer": "[hacemos|haciendo|hace]", "tag": "es.verb.second-plain"}
+      ]
+    },
+    {
+      "id": "es.a1.07.15", "type": "gap",
+      "sentence": "Tengo ___ hambre.",
+      "cue": "muy, mucho",
+      "gloss": {"en": "I am very hungry.", "de": "Ich habe großen Hunger.", "tr": "Karnım çok aç."},
+      "accepted": ["mucha"],
+      "wrong": [
+        {"answer": "[muy|mucho|muchos]", "tag": "es.tener.mucho"}
+      ],
+      "why": {"en": "Hambre is feminine: mucha hambre.", "de": "Hambre ist feminin: mucha hambre."}
+    },
+    {
+      "id": "es.a1.07.16", "type": "gap",
+      "sentence": "¿Usted ___ tiempo?",
+      "cue": "tener",
+      "gloss": {"en": "Do you have time?", "de": "Haben Sie Zeit?", "tr": "Sizin vaktiniz var mı?"},
+      "accepted": ["tiene"],
+      "wrong": [
+        {"answer": "[tienes|tienen|tengo|tener]", "tag": "es.tener.person"}
+      ],
+      "why": {"en": "Usted takes the same form as él and ella.", "de": "Usted hat dieselbe Form wie él und ella."}
+    },
+    {
+      "id": "es.a1.07.17", "type": "gap",
+      "sentence": "El niño ___ miedo.",
+      "cue": "estar, tener",
+      "gloss": {"en": "The child is afraid.", "de": "Das Kind hat Angst.", "tr": "Çocuk korkuyor."},
+      "accepted": ["tiene"],
+      "wrong": [
+        {"answer": "[está|es]", "tag": "es.tener.estar-hunger"},
+        {"answer": "[tengo|tienen|tienes]", "tag": "es.tener.person"}
+      ]
+    },
+    {
+      "id": "es.a1.07.18", "type": "gap",
+      "sentence": "Mi hermano ___ trabajar el sábado.",
+      "cue": "tener que",
+      "gloss": {"en": "My brother has to work on Saturday.", "de": "Mein Bruder muss am Samstag arbeiten.", "tr": "Erkek kardeşimin cumartesi çalışması lazım."},
+      "accepted": ["tiene que"],
+      "wrong": [
+        {"answer": "[tiene|tiene de|tiene a]", "tag": "es.tener.que-missing"},
+        {"answer": "[tengo que|tienen que]", "tag": "es.tener.person"}
+      ]
+    },
+    {
+      "id": "es.a1.07.19", "type": "gap",
+      "sentence": "Yo no ___ dinero.",
+      "cue": "tener",
+      "gloss": {"en": "I don't have any money.", "de": "Ich habe kein Geld.", "tr": "Benim param yok."},
+      "accepted": ["tengo"],
+      "wrong": [
+        {"answer": "[tiene|tieno|teno|tener]", "tag": "es.tener.person"}
+      ]
+    },
+    {
+      "id": "es.a1.07.20", "type": "translate",
+      "gloss": {"en": "I am 20 years old.", "de": "Ich bin 20 Jahre alt.", "tr": "20 yaşındayım."},
+      "accepted": ["(Yo) tengo [20|veinte] años.", "(Yo) tengo [20|veinte]."],
+      "wrong": [
+        {"answer": "(Yo) [soy|estoy] [20|veinte] años.", "tag": "es.tener.ser-age"},
+        {"answer": "(Yo) soy [20|veinte].", "tag": "es.tener.ser-age"},
+        {"answer": "(Yo) tiene [20|veinte] años.", "tag": "es.tener.person"}
+      ]
+    },
+    {
+      "id": "es.a1.07.21", "type": "translate",
+      "gloss": {"en": "We are hungry.", "de": "Wir haben Hunger.", "tr": "Karnımız aç."},
+      "accepted": ["(Nosotros) tenemos hambre.", "Nosotras tenemos hambre."],
+      "wrong": [
+        {"answer": "(Nosotros) [estamos|somos] hambre.", "tag": "es.tener.estar-hunger"},
+        {"answer": "(Nosotros) [tienemos|tienen] hambre.", "tag": "es.tener.person"}
+      ]
+    },
+    {
+      "id": "es.a1.07.22", "type": "translate",
+      "gloss": {"en": "I have to buy bread.", "de": "Ich muss Brot kaufen.", "tr": "Ekmek almam lazım."},
+      "accepted": ["(Yo) tengo que comprar pan.", "(Yo) [debo|necesito] comprar pan."],
+      "wrong": [
+        {"answer": "(Yo) tengo comprar pan.", "tag": "es.tener.que-missing"},
+        {"answer": "(Yo) tengo [a|de] comprar pan.", "tag": "es.tener.que-missing"},
+        {"answer": "(Yo) tengo que compro pan.", "tag": "es.verb.second-plain"},
+        {"answer": "(Yo) tiene que comprar pan.", "tag": "es.tener.person"}
+      ]
+    },
+    {
+      "id": "es.a1.07.23", "type": "translate",
+      "gloss": {"en": "Are you cold?", "de": "Ist dir kalt?", "tr": "Üşüyor musun?"},
+      "accepted": ["¿(Tú) tienes frío?", "¿(Usted) tiene frío?", "¿(Vosotros) tenéis frío?", "¿(Ustedes) tienen frío?"],
+      "wrong": [
+        {"answer": "¿(Tú) [estás|eres] [frío|fría]?", "tag": "es.tener.estar-hunger"},
+        {"answer": "¿Tú tiene frío?", "tag": "es.tener.person"}
+      ]
+    },
+    {
+      "id": "es.a1.07.24", "type": "translate",
+      "gloss": {"en": "How old is Emma?", "de": "Wie alt ist Emma?", "tr": "Emma kaç yaşında?"},
+      "accepted": ["¿Cuántos años tiene Emma?", "¿Emma cuántos años tiene?"],
+      "wrong": [
+        {"answer": "¿Cuántos años [es|está] Emma?", "tag": "es.tener.ser-age"},
+        {"answer": "¿Cómo vieja es Emma?", "tag": "es.tener.ser-age"},
+        {"answer": "¿Cuántos años [tienes|tienen] Emma?", "tag": "es.tener.person"}
+      ]
+    },
+    {
+      "id": "es.a1.07.25", "type": "translate",
+      "gloss": {"en": "The children have to sleep.", "de": "Die Kinder müssen schlafen.", "tr": "Çocukların uyuması lazım."},
+      "accepted": ["Los niños tienen que dormir."],
+      "wrong": [
+        {"answer": "Los niños tienen [dormir|a dormir|de dormir].", "tag": "es.tener.que-missing"},
+        {"answer": "Los niños tienen que duermen.", "tag": "es.verb.second-plain"},
+        {"answer": "Los niños tiene que dormir.", "tag": "es.tener.person"}
+      ]
+    },
+    {
+      "id": "es.a1.07.26", "type": "translate",
+      "gloss": {"en": "I am very thirsty.", "de": "Ich habe großen Durst.", "tr": "Çok susadım."},
+      "accepted": ["(Yo) tengo mucha sed."],
+      "wrong": [
+        {"answer": "(Yo) tengo [muy|mucho] sed.", "tag": "es.tener.mucho"},
+        {"answer": "(Yo) [estoy|soy] [muy|mucha|mucho] sed.", "tag": "es.tener.estar-hunger"}
+      ]
+    }
+  ],
+  "triggers": {"slots": [], "words": ["tengo", "tienes", "tiene", "tenemos", "tenéis", "tienen", "tener"]},
+  "checks": []
+}

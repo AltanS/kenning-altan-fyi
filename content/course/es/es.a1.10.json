@@ -1,0 +1,373 @@
+{
+  "schema": 1,
+  "id": "es.a1.10",
+  "lang": "es",
+  "order": 10,
+  "level": "A1",
+  "title": {"en": "Your day: me levanto, duermo, quiero", "de": "Dein Tag: me levanto, duermo, quiero"},
+  "goal": {"en": "Tell somebody about your day, from getting up to going to bed.", "de": "Du erzählst von deinem Tag, vom Aufstehen bis zum Schlafengehen."},
+  "requires": ["es.a1.04"],
+  "rule": {
+    "short": {"en": "Me levanto, te levantas: the small word follows the person. In duermo and quiero the vowel changes.", "de": "Me levanto, te levantas: Das kleine Wort folgt der Person. Bei duermo und quiero ändert sich der Vokal."},
+    "body": {
+      "en": "Two things are new here.\n\nFirst, many verbs of the day carry a small word for the same person: {me levanto}, \"I get up\". In the dictionary they end in -se: {levantarse}, {ducharse}, {acostarse}. The small word stands before the verb and changes with the person: {me}, {te}, {se}, {nos}, {os}, {se}.\n\nSecond, in some verbs the vowel changes: {dormir}, {duermo}, {querer}, {quiero}. An o becomes ue, and an e becomes ie. It happens where the voice is strong on that vowel. With {nosotros} and {vosotros} the voice is strong on the ending, so the old vowel stays: {dormimos}, {queréis}.\n\nSome verbs do both: {acostarse}, {me acuesto}, {nos acostamos}.\n\nThe endings are the ones you know.",
+      "de": "Zwei Dinge sind neu.\n\nErstens tragen viele Verben des Tages ein kleines Wort für dieselbe Person: {me levanto}, \"ich stehe auf\". Im Wörterbuch enden sie auf -se: {levantarse}, {ducharse}, {acostarse}. Das kleine Wort steht vor dem Verb und ändert sich mit der Person: {me}, {te}, {se}, {nos}, {os}, {se}.\n\nZweitens ändert sich bei manchen Verben der Vokal: {dormir}, {duermo}, {querer}, {quiero}. Aus o wird ue, aus e wird ie. Das passiert dort, wo dieser Vokal betont ist. Bei {nosotros} und {vosotros} ist die Endung betont, also bleibt der alte Vokal: {dormimos}, {queréis}.\n\nManche Verben tun beides: {acostarse}, {me acuesto}, {nos acostamos}.\n\nDie Endungen kennst du schon."
+    },
+    "table": {
+      "head": [{"en": "Person", "de": "Person"}, {"en": "levantarse", "de": "levantarse"}, {"en": "dormir", "de": "dormir"}, {"en": "querer", "de": "querer"}],
+      "rows": [
+        ["yo", "|me| levanto", "d|ue|rmo", "qu|ie|ro"],
+        ["tú", "|te| levantas", "d|ue|rmes", "qu|ie|res"],
+        ["él, ella, usted", "|se| levanta", "d|ue|rme", "qu|ie|re"],
+        ["nosotros", "|nos| levantamos", "dormimos", "queremos"],
+        ["vosotros", "|os| levantáis", "dormís", "queréis"],
+        ["ellos, ustedes", "|se| levantan", "d|ue|rmen", "qu|ie|ren"]
+      ]
+    },
+    "examples": [
+      {"target": "Mi marido |se| ducha por la mañana.", "gloss": {"en": "My husband has a shower in the morning.", "de": "Mein Mann duscht morgens.", "tr": "Kocam sabahları duş alır."}},
+      {"target": "No enc|ue|ntro mis gafas.", "gloss": {"en": "I can't find my glasses.", "de": "Ich finde meine Brille nicht.", "tr": "Gözlüğümü bulamıyorum."}},
+      {"target": "¿Qu|ie|res un té?", "gloss": {"en": "Do you want a tea?", "de": "Möchtest du einen Tee?", "tr": "Çay ister misin?"}},
+      {"target": "|Nos| despertamos muy temprano.", "gloss": {"en": "We wake up very early.", "de": "Wir wachen sehr früh auf.", "tr": "Çok erken uyanıyoruz."}}
+    ],
+    "contrast": {
+      "en": {
+        "en": "\"I get up\" and \"I sit down\" have no small word in English, in Spanish they do: {me levanto, me siento}. Vowel changes like \"sing, sang\" mark the time in English. In Spanish they mark the person.",
+        "de": "\"I get up\" und \"I sit down\" haben im Englischen kein kleines Wort, im Spanischen schon: {me levanto, me siento}. Ein neuer Vokal wie in \"sing, sang\" zeigt im Englischen die Zeit. Im Spanischen zeigt er die Person."
+      },
+      "de": {
+        "en": "\"Ich setze mich\" is built like {me siento}. But \"aufstehen\" and \"duschen\" need no \"mich\" in German, and in Spanish they do: {me levanto, me ducho}. The vowel also changes with {yo}: {duermo}, not only as in \"du schläfst\".",
+        "de": "\"Ich setze mich\" ist gebaut wie {me siento}. Aber \"aufstehen\" und \"duschen\" kommen im Deutschen ohne \"mich\" aus, im Spanischen nicht: {me levanto, me ducho}. Und der Vokal ändert sich auch bei {yo}: {duermo}, nicht nur wie in \"du schläfst\"."
+      },
+      "tr": {
+        "en": "In Turkish such a verb is one word: kalkıyorum. In Spanish the person shows twice, in the small word and in the ending: {me levanto}. A Turkish stem keeps its vowel, a Spanish one may change it: {dormir, duermo}.",
+        "de": "Im Türkischen ist so ein Verb ein Wort: kalkıyorum. Im Spanischen siehst du die Person zweimal, im kleinen Wort und in der Endung: {me levanto}. Der türkische Stamm behält seinen Vokal, der spanische kann ihn ändern: {dormir, duermo}."
+      }
+    },
+    "mix": [
+      {"target": "D|ue|rmo ocho horas.", "gloss": {"en": "I sleep eight hours.", "de": "Ich schlafe acht Stunden.", "tr": "Sekiz saat uyuyorum."}, "says": {"en": "The strong vowel changes.", "de": "Der betonte Vokal ändert sich."}},
+      {"target": "Dorm|imos| ocho horas.", "gloss": {"en": "We sleep eight hours.", "de": "Wir schlafen acht Stunden.", "tr": "Sekiz saat uyuyoruz."}, "says": {"en": "The ending is strong, so the vowel stays.", "de": "Die Endung ist betont, der Vokal bleibt."}}
+    ]
+  },
+  "tags": ["es.reflexive.missing", "es.reflexive.pronoun", "es.verb.stem-change", "es.verb.ending", "es.verb.second-plain", "es.article.missing", "es.neg.position"],
+  "vocab": ["get-up", "wake-up", "shower.verb", "go-to-bed", "sit-down", "sleep.verb", "want", "start", "go-back", "play.game", "early", "late"],
+  "items": [
+    {
+      "id": "es.a1.10.01", "type": "choose",
+      "sentence": "___ a las siete.",
+      "gloss": {"en": "I get up at seven.", "de": "Ich stehe um sieben auf.", "tr": "Yedide kalkıyorum."},
+      "accepted": ["Me levanto"],
+      "wrong": [
+        {"answer": "Levanto", "tag": "es.reflexive.missing"},
+        {"answer": "Se levanto", "tag": "es.reflexive.pronoun"},
+        {"answer": "Te levanto", "tag": "es.reflexive.pronoun"}
+      ]
+    },
+    {
+      "id": "es.a1.10.02", "type": "choose",
+      "sentence": "Los sábados ___ hasta las diez.",
+      "gloss": {"en": "On Saturdays I sleep until ten.", "de": "Samstags schlafe ich bis zehn.", "tr": "Cumartesileri ona kadar uyurum."},
+      "accepted": ["duermo"],
+      "wrong": [
+        {"answer": "dormo", "tag": "es.verb.stem-change"},
+        {"answer": "duerme", "tag": "es.verb.ending"}
+      ]
+    },
+    {
+      "id": "es.a1.10.03", "type": "choose",
+      "sentence": "Nosotros ___ ocho horas.",
+      "gloss": {"en": "We sleep eight hours.", "de": "Wir schlafen acht Stunden.", "tr": "Biz sekiz saat uyuyoruz."},
+      "accepted": ["dormimos"],
+      "wrong": [
+        {"answer": "duermimos", "tag": "es.verb.stem-change"},
+        {"answer": "duermen", "tag": "es.verb.ending"}
+      ]
+    },
+    {
+      "id": "es.a1.10.04", "type": "choose",
+      "sentence": "Elif ___ por la mañana.",
+      "gloss": {"en": "Elif has a shower in the morning.", "de": "Elif duscht morgens.", "tr": "Elif sabahları duş alır."},
+      "accepted": ["se ducha"],
+      "wrong": [
+        {"answer": "ducha", "tag": "es.reflexive.missing"},
+        {"answer": "me ducha", "tag": "es.reflexive.pronoun"},
+        {"answer": "te ducha", "tag": "es.reflexive.pronoun"}
+      ]
+    },
+    {
+      "id": "es.a1.10.05", "type": "choose",
+      "sentence": "¿Qué ___ hacer tú hoy?",
+      "gloss": {"en": "What do you want to do today?", "de": "Was möchtest du heute machen?", "tr": "Sen bugün ne yapmak istiyorsun?"},
+      "accepted": ["quieres"],
+      "wrong": [
+        {"answer": "queres", "tag": "es.verb.stem-change"},
+        {"answer": "quiere", "tag": "es.verb.ending"}
+      ]
+    },
+    {
+      "id": "es.a1.10.06", "type": "choose",
+      "sentence": "Pablo y Marta ___ tarde.",
+      "gloss": {"en": "Pablo and Marta get up late.", "de": "Pablo und Marta stehen spät auf.", "tr": "Pablo ve Marta geç kalkar."},
+      "accepted": ["se levantan"],
+      "wrong": [
+        {"answer": "levantan", "tag": "es.reflexive.missing"},
+        {"answer": "nos levantan", "tag": "es.reflexive.pronoun"},
+        {"answer": "se levanta", "tag": "es.verb.ending"}
+      ]
+    },
+    {
+      "id": "es.a1.10.07", "type": "gap",
+      "sentence": "Yo siempre ___ temprano.",
+      "cue": "levantarse",
+      "gloss": {"en": "I always get up early.", "de": "Ich stehe immer früh auf.", "tr": "Ben hep erken kalkarım."},
+      "accepted": ["me levanto"],
+      "wrong": [
+        {"answer": "levanto", "tag": "es.reflexive.missing"},
+        {"answer": "[se|te] levanto", "tag": "es.reflexive.pronoun"},
+        {"answer": "me levanta", "tag": "es.verb.ending"}
+      ]
+    },
+    {
+      "id": "es.a1.10.08", "type": "gap",
+      "sentence": "Mi padre ___ a las seis.",
+      "cue": "despertarse",
+      "gloss": {"en": "My father wakes up at six.", "de": "Mein Vater wacht um sechs auf.", "tr": "Babam altıda uyanır."},
+      "accepted": ["se despierta"],
+      "wrong": [
+        {"answer": "despierta", "tag": "es.reflexive.missing"},
+        {"answer": "[me|le] despierta", "tag": "es.reflexive.pronoun"},
+        {"answer": "se desperta", "tag": "es.verb.stem-change"}
+      ]
+    },
+    {
+      "id": "es.a1.10.09", "type": "gap",
+      "sentence": "¿Tú ___ por la noche?",
+      "cue": "ducharse",
+      "gloss": {"en": "Do you have a shower in the evening?", "de": "Duschst du abends?", "tr": "Sen akşamları mı duş alırsın?"},
+      "accepted": ["te duchas"],
+      "wrong": [
+        {"answer": "duchas", "tag": "es.reflexive.missing"},
+        {"answer": "[se|me] duchas", "tag": "es.reflexive.pronoun"},
+        {"answer": "te ducha", "tag": "es.verb.ending"}
+      ]
+    },
+    {
+      "id": "es.a1.10.10", "type": "gap",
+      "sentence": "Nosotros ___ a las once.",
+      "cue": "acostarse",
+      "gloss": {"en": "We go to bed at eleven.", "de": "Wir gehen um elf ins Bett.", "tr": "Biz on birde yatarız."},
+      "accepted": ["nos acostamos"],
+      "wrong": [
+        {"answer": "acostamos", "tag": "es.reflexive.missing"},
+        {"answer": "[se|os] acostamos", "tag": "es.reflexive.pronoun"},
+        {"answer": "nos acuestamos", "tag": "es.verb.stem-change"}
+      ]
+    },
+    {
+      "id": "es.a1.10.11", "type": "gap",
+      "sentence": "La película ___ a las ocho.",
+      "cue": "empezar",
+      "gloss": {"en": "The film starts at eight.", "de": "Der Film fängt um acht an.", "tr": "Film sekizde başlıyor."},
+      "accepted": ["empieza"],
+      "wrong": [
+        {"answer": "empeza", "tag": "es.verb.stem-change"},
+        {"answer": "[empiezan|empiezo|empiezas]", "tag": "es.verb.ending"}
+      ]
+    },
+    {
+      "id": "es.a1.10.12", "type": "gap",
+      "sentence": "Yo no ___ dormir.",
+      "cue": "poder",
+      "gloss": {"en": "I can't sleep.", "de": "Ich kann nicht schlafen.", "tr": "Uyuyamıyorum."},
+      "accepted": ["puedo"],
+      "wrong": [
+        {"answer": "podo", "tag": "es.verb.stem-change"},
+        {"answer": "[puede|puedes|poder]", "tag": "es.verb.ending"}
+      ]
+    },
+    {
+      "id": "es.a1.10.13", "type": "gap",
+      "sentence": "Los niños siempre ___ en el parque.",
+      "cue": "jugar",
+      "gloss": {"en": "The children always play in the park.", "de": "Die Kinder spielen immer im Park.", "tr": "Çocuklar hep parkta oynar."},
+      "accepted": ["juegan"],
+      "wrong": [
+        {"answer": "jugan", "tag": "es.verb.stem-change"},
+        {"answer": "[juega|juegas|jugar]", "tag": "es.verb.ending"}
+      ]
+    },
+    {
+      "id": "es.a1.10.14", "type": "gap",
+      "sentence": "¿Vosotros ___ un café?",
+      "cue": "querer",
+      "gloss": {"en": "Do you two want a coffee?", "de": "Möchtet ihr einen Kaffee?", "tr": "Siz ikiniz kahve ister misiniz?"},
+      "accepted": ["queréis"],
+      "wrong": [
+        {"answer": "[quieréis|quiereis]", "tag": "es.verb.stem-change"},
+        {"answer": "[quieren|quieres|queremos]", "tag": "es.verb.ending"}
+      ]
+    },
+    {
+      "id": "es.a1.10.15", "type": "gap",
+      "sentence": "Nosotros ___ a casa a las cinco.",
+      "cue": "volver",
+      "gloss": {"en": "We come back home at five.", "de": "Wir kommen um fünf nach Hause.", "tr": "Biz beşte eve dönüyoruz."},
+      "accepted": ["volvemos"],
+      "wrong": [
+        {"answer": "vuelvemos", "tag": "es.verb.stem-change"},
+        {"answer": "[vuelven|vuelvo|volver]", "tag": "es.verb.ending"}
+      ]
+    },
+    {
+      "id": "es.a1.10.16", "type": "gap",
+      "sentence": "Clara siempre ___ aquí.",
+      "cue": "sentarse",
+      "gloss": {"en": "Clara always sits here.", "de": "Clara setzt sich immer hierhin.", "tr": "Clara hep buraya oturur."},
+      "accepted": ["se sienta"],
+      "wrong": [
+        {"answer": "sienta", "tag": "es.reflexive.missing"},
+        {"answer": "[me|te] sienta", "tag": "es.reflexive.pronoun"},
+        {"answer": "se senta", "tag": "es.verb.stem-change"}
+      ]
+    },
+    {
+      "id": "es.a1.10.17", "type": "gap",
+      "sentence": "¿A qué hora ___ ustedes?",
+      "cue": "levantarse",
+      "gloss": {"en": "What time do you get up?", "de": "Um wie viel Uhr stehen Sie auf?", "tr": "Siz saat kaçta kalkıyorsunuz?"},
+      "accepted": ["se levantan"],
+      "wrong": [
+        {"answer": "levantan", "tag": "es.reflexive.missing"},
+        {"answer": "[os|les] levantan", "tag": "es.reflexive.pronoun"},
+        {"answer": "se levanta", "tag": "es.verb.ending"}
+      ],
+      "why": {"en": "Ustedes takes the same forms as ellos: se levantan.", "de": "Ustedes hat dieselben Formen wie ellos: se levantan."}
+    },
+    {
+      "id": "es.a1.10.18", "type": "gap",
+      "sentence": "Tom ___ trabajar en España.",
+      "cue": "querer",
+      "gloss": {"en": "Tom wants to work in Spain.", "de": "Tom will in Spanien arbeiten.", "tr": "Tom İspanya'da çalışmak istiyor."},
+      "accepted": ["quiere"],
+      "wrong": [
+        {"answer": "quere", "tag": "es.verb.stem-change"},
+        {"answer": "[quieren|quiero|quieres]", "tag": "es.verb.ending"}
+      ]
+    },
+    {
+      "id": "es.a1.10.19", "type": "form",
+      "lemma": "dormir",
+      "slot": "pres.tu",
+      "gloss": {"en": "to sleep", "de": "schlafen", "tr": "uyumak"},
+      "accepted": ["(tú) duermes"],
+      "wrong": [
+        {"answer": "(tú) dormes", "tag": "es.verb.stem-change"},
+        {"answer": "(tú) [duerme|duermo]", "tag": "es.verb.ending"}
+      ]
+    },
+    {
+      "id": "es.a1.10.20", "type": "form",
+      "lemma": "levantarse",
+      "slot": "pres.nosotros",
+      "gloss": {"en": "to get up", "de": "aufstehen", "tr": "kalkmak"},
+      "accepted": ["[nos levantamos|nosotros nos levantamos|nosotras nos levantamos]"],
+      "wrong": [
+        {"answer": "(nosotros) levantamos", "tag": "es.reflexive.missing"},
+        {"answer": "(nosotros) [se|os] levantamos", "tag": "es.reflexive.pronoun"}
+      ]
+    },
+    {
+      "id": "es.a1.10.21", "type": "form",
+      "lemma": "volver",
+      "slot": "pres.yo",
+      "gloss": {"en": "to go back", "de": "zurückkommen", "tr": "dönmek"},
+      "accepted": ["(yo) vuelvo"],
+      "wrong": [
+        {"answer": "(yo) volvo", "tag": "es.verb.stem-change"},
+        {"answer": "(yo) vuelve", "tag": "es.verb.ending"}
+      ]
+    },
+    {
+      "id": "es.a1.10.22", "type": "form",
+      "lemma": "cerrar",
+      "slot": "pres.el",
+      "gloss": {"en": "to close", "de": "schließen", "tr": "kapatmak"},
+      "accepted": ["[cierra|él cierra|ella cierra|usted cierra]"],
+      "wrong": [
+        {"answer": "(él) cerra", "tag": "es.verb.stem-change"},
+        {"answer": "(él) [cierro|cierras]", "tag": "es.verb.ending"}
+      ]
+    },
+    {
+      "id": "es.a1.10.23", "type": "translate",
+      "gloss": {"en": "I go to bed late.", "de": "Ich gehe spät ins Bett.", "tr": "Geç yatıyorum."},
+      "accepted": ["(Yo) me acuesto tarde.", "(Yo) me voy a la cama tarde.", "(Yo) me voy tarde a la cama.", "(Yo) me voy a dormir tarde."],
+      "wrong": [
+        {"answer": "(Yo) acuesto tarde.", "tag": "es.reflexive.missing"},
+        {"answer": "(Yo) se acuesto tarde.", "tag": "es.reflexive.pronoun"},
+        {"answer": "(Yo) me acosto tarde.", "tag": "es.verb.stem-change"}
+      ]
+    },
+    {
+      "id": "es.a1.10.24", "type": "translate",
+      "gloss": {"en": "Ana wants to learn German.", "de": "Ana möchte Deutsch lernen.", "tr": "Ana Almanca öğrenmek istiyor."},
+      "accepted": ["Ana quiere [aprender|estudiar] alemán."],
+      "wrong": [
+        {"answer": "Ana quere aprender alemán.", "tag": "es.verb.stem-change"},
+        {"answer": "Ana quiere aprende alemán.", "tag": "es.verb.second-plain"},
+        {"answer": "Ana [quiero|quieren] aprender alemán.", "tag": "es.verb.ending"}
+      ]
+    },
+    {
+      "id": "es.a1.10.25", "type": "translate",
+      "gloss": {"en": "We get up early.", "de": "Wir stehen früh auf.", "tr": "Erken kalkıyoruz."},
+      "accepted": ["(Nosotros) nos levantamos [temprano|pronto].", "Nosotras nos levantamos [temprano|pronto]."],
+      "wrong": [
+        {"answer": "(Nosotros) levantamos [temprano|pronto].", "tag": "es.reflexive.missing"},
+        {"answer": "(Nosotros) [se|os] levantamos [temprano|pronto].", "tag": "es.reflexive.pronoun"}
+      ]
+    },
+    {
+      "id": "es.a1.10.26", "type": "translate",
+      "gloss": {"en": "The baby sleeps a lot.", "de": "Das Baby schläft viel.", "tr": "Bebek çok uyuyor."},
+      "accepted": ["[El|La] bebé duerme mucho."],
+      "wrong": [
+        {"answer": "El bebé dorme mucho.", "tag": "es.verb.stem-change"},
+        {"answer": "Bebé duerme mucho.", "tag": "es.article.missing"},
+        {"answer": "El bebé [duermo|duermen] mucho.", "tag": "es.verb.ending"}
+      ]
+    },
+    {
+      "id": "es.a1.10.27", "type": "translate",
+      "gloss": {"en": "The shop closes at nine.", "de": "Das Geschäft schließt um neun.", "tr": "Dükkân dokuzda kapanıyor."},
+      "accepted": ["La tienda (se) cierra a las [nueve|9].", "A las [nueve|9] (se) cierra la tienda."],
+      "wrong": [
+        {"answer": "La tienda cerra a las [nueve|9].", "tag": "es.verb.stem-change"},
+        {"answer": "La tienda [cierran|cierro] a las [nueve|9].", "tag": "es.verb.ending"}
+      ]
+    },
+    {
+      "id": "es.a1.10.28", "type": "translate",
+      "gloss": {"en": "What time do you get up?", "de": "Um wie viel Uhr stehst du auf?", "tr": "Saat kaçta kalkıyorsun?"},
+      "accepted": ["¿A qué hora te levantas (tú)?", "¿A qué hora se levanta (usted)?", "¿A qué hora os levantáis (vosotros)?", "¿A qué hora se levantan (ustedes)?", "¿Cuándo te levantas?"],
+      "wrong": [
+        {"answer": "¿A qué hora levantas (tú)?", "tag": "es.reflexive.missing"},
+        {"answer": "¿A qué hora [se|me] levantas (tú)?", "tag": "es.reflexive.pronoun"}
+      ]
+    },
+    {
+      "id": "es.a1.10.29", "type": "translate",
+      "gloss": {"en": "I can't come today.", "de": "Ich kann heute nicht kommen.", "tr": "Bugün gelemem."},
+      "accepted": ["(Yo) hoy no puedo [venir|ir].", "(Yo) no puedo [venir|ir] hoy."],
+      "wrong": [
+        {"answer": "(Yo) hoy no podo [venir|ir].", "tag": "es.verb.stem-change"},
+        {"answer": "(Yo) no podo [venir|ir] hoy.", "tag": "es.verb.stem-change"},
+        {"answer": "Hoy no puedo [vengo|voy].", "tag": "es.verb.second-plain"},
+        {"answer": "Hoy puedo no [venir|ir].", "tag": "es.neg.position"}
+      ],
+      "why": {"en": "When you mean the place of the person you talk to, Spanish says ir: no puedo ir.", "de": "Meinst du den Ort der Person, mit der du sprichst, sagt das Spanische ir: no puedo ir."}
+    }
+  ],
+  "triggers": {"slots": ["pres.yo", "pres.tu", "pres.el", "pres.ellos"], "words": ["me", "te", "se", "nos", "os"]},
+  "checks": []
+}

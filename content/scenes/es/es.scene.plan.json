@@ -1,0 +1,154 @@
+{
+  "schema": 1,
+  "id": "es.scene.plan",
+  "lang": "es",
+  "level": "A1",
+  "after": "es.a1.10",
+  "title": {"en": "A day at the lake", "de": "Ein Tag am See"},
+  "setting": {"en": "Your friend Lucía calls. She wants to do something with you on Sunday. Make a plan with her.", "de": "Deine Freundin Lucía ruft an. Sie will am Sonntag etwas mit dir unternehmen. Mach mit ihr einen Plan."},
+  "partner": {"name": "Lucía", "who": {"en": "your friend", "de": "deine Freundin"}, "address": "tú"},
+  "goals": [
+    {"id": "yes", "say": {"en": "Say that you like the idea.", "de": "Sag, dass dir die Idee gefällt."}, "phrases": ["me gusta *", "me gusta", "quiero ir *", "quiero nadar"], "model": "¡Sí! Quiero ir al lago.", "gloss": {"en": "Yes! I want to go to the lake.", "de": "Ja! Ich möchte an den See fahren.", "tr": "Evet! Göle gitmek istiyorum."}},
+    {"id": "how", "say": {"en": "Say how you want to get there.", "de": "Sag, womit du fahren willst."}, "phrases": ["en tren", "en coche"], "model": "Quiero ir en coche.", "gloss": {"en": "I want to go by car.", "de": "Ich möchte mit dem Auto fahren.", "tr": "Arabayla gitmek istiyorum."}},
+    {"id": "time", "say": {"en": "Say what time suits you.", "de": "Sag, wann es dir passt."}, "phrases": ["a las *"], "model": "A las ocho, por favor.", "gloss": {"en": "At eight, please.", "de": "Um acht, bitte.", "tr": "Sekizde, lütfen."}},
+    {"id": "place", "say": {"en": "Say where you are meeting.", "de": "Sag, wo ihr euch trefft."}, "phrases": ["en la estación", "en mi casa", "en tu casa"], "model": "En la estación.", "gloss": {"en": "At the station.", "de": "Am Bahnhof.", "tr": "İstasyonda."}},
+    {"id": "food", "say": {"en": "Say what you can buy.", "de": "Sag, was du kaufen kannst."}, "phrases": ["puedo comprar *", "yo compro *"], "model": "Yo compro la fruta.", "gloss": {"en": "I will buy the fruit.", "de": "Ich kaufe das Obst.", "tr": "Meyveleri ben alırım."}}
+  ],
+  "turns": [
+    {
+      "id": "1",
+      "partner": "¡Hola! Soy Lucía. El domingo quiero ir al lago. ¿Vienes?",
+      "gloss": {"en": "Hi! It's Lucía. I want to go to the lake on Sunday. Are you coming?", "de": "Hallo! Hier ist Lucía. Ich möchte am Sonntag an den See fahren. Kommst du mit?", "tr": "Merhaba! Ben Lucía. Pazar günü göle gitmek istiyorum. Geliyor musun?"},
+      "goal": "yes",
+      "task": {
+        "id": "es.scene.plan.1", "type": "gap",
+        "sentence": "¡Sí! Me ___ mucho nadar.",
+        "cue": "gustar",
+        "gloss": {"en": "Yes! I like swimming a lot.", "de": "Ja! Ich schwimme sehr gern.", "tr": "Evet! Yüzmeyi çok seviyorum."},
+        "accepted": ["gusta"],
+        "wrong": [
+          {"answer": "gustan", "tag": "es.gustar.agree"},
+          {"answer": "[gusto|gustar]", "tag": "es.gustar.subject"}
+        ]
+      }
+    },
+    {
+      "id": "2",
+      "partner": "¡Qué bien! ¿Vamos en tren o en coche?",
+      "gloss": {"en": "Great! Are we going by train or by car?", "de": "Schön! Fahren wir mit dem Zug oder mit dem Auto?", "tr": "Ne güzel! Trenle mi gidiyoruz, arabayla mı?"},
+      "goal": "how",
+      "task": {
+        "id": "es.scene.plan.2", "type": "gap",
+        "sentence": "En tren. Yo no ___ conducir.",
+        "cue": "querer",
+        "gloss": {"en": "By train. I don't want to drive.", "de": "Mit dem Zug. Ich will nicht Auto fahren.", "tr": "Trenle. Araba kullanmak istemiyorum."},
+        "accepted": ["quiero"],
+        "wrong": [
+          {"answer": "quero", "tag": "es.verb.stem-change"},
+          {"answer": "[quiere|quieres|querer]", "tag": "es.verb.ending"}
+        ]
+      }
+    },
+    {
+      "id": "3",
+      "partner": "Vale, en tren. Hay un tren a las ocho y un tren a las diez.",
+      "gloss": {"en": "Okay, by train. There is a train at eight and a train at ten.", "de": "Gut, mit dem Zug. Es gibt einen Zug um acht und einen Zug um zehn.", "tr": "Tamam, trenle. Sekizde bir tren var, onda da bir tren var."},
+      "goal": "time",
+      "task": {
+        "id": "es.scene.plan.3", "type": "choose",
+        "sentence": "A las diez. Los domingos ___ tarde.",
+        "gloss": {"en": "At ten. On Sundays I get up late.", "de": "Um zehn. Sonntags stehe ich spät auf.", "tr": "Onda. Pazar günleri geç kalkıyorum."},
+        "accepted": ["me levanto"],
+        "wrong": [
+          {"answer": "levanto", "tag": "es.reflexive.missing"},
+          {"answer": "se levanto", "tag": "es.reflexive.pronoun"}
+        ]
+      }
+    },
+    {
+      "id": "4",
+      "partner": "¡Yo también! ¿Dónde quedamos?",
+      "gloss": {"en": "Me too! Where shall we meet?", "de": "Ich auch! Wo treffen wir uns?", "tr": "Ben de! Nerede buluşuyoruz?"},
+      "goal": "place",
+      "task": {
+        "id": "es.scene.plan.4", "type": "translate",
+        "gloss": {"en": "At the station, at half past nine.", "de": "Am Bahnhof, um halb zehn.", "tr": "İstasyonda, dokuz buçukta."},
+        "accepted": ["En la estación a las [nueve y media|9:30].", "A las [nueve y media|9:30] en la estación."],
+        "wrong": [
+          {"answer": "En el estación a las nueve y media.", "tag": "es.gender.article"},
+          {"answer": "En estación a las nueve y media.", "tag": "es.article.missing"}
+        ]
+      }
+    },
+    {
+      "id": "5",
+      "partner": "Muy bien. ¿Y qué comemos?",
+      "gloss": {"en": "Very good. And what are we going to eat?", "de": "Sehr gut. Und was essen wir?", "tr": "Çok iyi. Peki ne yiyeceğiz?"},
+      "goal": "food",
+      "task": {
+        "id": "es.scene.plan.5", "type": "gap",
+        "sentence": "Yo ___ comprar pan y queso.",
+        "cue": "poder",
+        "gloss": {"en": "I can buy bread and cheese.", "de": "Ich kann Brot und Käse kaufen.", "tr": "Ben ekmek ve peynir alabilirim."},
+        "accepted": ["puedo"],
+        "wrong": [
+          {"answer": "podo", "tag": "es.verb.stem-change"},
+          {"answer": "[puede|puedes|poder]", "tag": "es.verb.ending"}
+        ]
+      }
+    },
+    {
+      "id": "6",
+      "partner": "Gracias. Yo compro la fruta. ¿Volvemos por la noche?",
+      "gloss": {"en": "Thank you. I will buy the fruit. Are we coming back in the evening?", "de": "Danke. Ich kaufe das Obst. Kommen wir abends zurück?", "tr": "Teşekkürler. Meyveleri ben alırım. Akşam mı döneriz?"},
+      "task": {
+        "id": "es.scene.plan.6", "type": "order",
+        "tokens": ["en casa", "a las siete", "estar", "tengo que"],
+        "gloss": {"en": "I have to be at home at seven.", "de": "Ich muss um sieben zu Hause sein.", "tr": "Yedide evde olmam lazım."},
+        "accepted": ["Tengo que estar en casa a las siete.", "A las siete tengo que estar en casa.", "Tengo que estar a las siete en casa."],
+        "wrong": []
+      }
+    },
+    {
+      "id": "7",
+      "partner": "Muy bien, hay un tren a las cinco.",
+      "gloss": {"en": "Very good, there is a train at five.", "de": "Sehr gut, es gibt einen Zug um fünf.", "tr": "Çok iyi, beşte bir tren var."},
+      "task": {
+        "id": "es.scene.plan.7", "type": "translate",
+        "gloss": {"en": "Great! See you on Sunday, Lucía!", "de": "Schön! Bis Sonntag, Lucía!", "tr": "Harika! Pazar günü görüşürüz Lucía!"},
+        "accepted": ["¡[Genial|Perfecto|Muy bien|Qué bien]! ¡[Hasta el domingo|Nos vemos el domingo], Lucía!", "¡[Hasta el domingo|Nos vemos el domingo], Lucía!"],
+        "wrong": [
+          {"answer": "¡[Perfecto|Genial|Muy bien]! ¡Hasta domingo, Lucía!", "tag": "es.article.missing"},
+          {"answer": "¡Hasta domingo, Lucía!", "tag": "es.article.missing"}
+        ]
+      }
+    }
+  ],
+  "talk": {
+    "role": "Lucía, una amiga de la otra persona, por teléfono",
+    "facts": [
+      "El domingo quiero ir al lago.",
+      "Hay un tren a las ocho y un tren a las diez.",
+      "El billete de tren cuesta 6 euros.",
+      "Mi coche es pequeño, pero va bien.",
+      "Por la tarde hay un tren a las cinco.",
+      "Hay un restaurante en el lago, pero es caro."
+    ],
+    "lines": [
+      "¿Vamos en tren o en coche?",
+      "¿A las ocho o a las diez?",
+      "¿Dónde quedamos?",
+      "Yo compro la fruta."
+    ],
+    "unknown": "No lo sé, lo siento.",
+    "matters": [
+      {"id": "join", "asks": ["vienes", "quieres venir"], "answers": [{"id": "comes", "phrases": ["me gusta * nadar", "quiero ir al lago"], "note": "La otra persona quiere ir contigo al lago.", "say": "¡Qué bien!"}]},
+      {"id": "means", "after": ["join"], "asks": ["en tren o en coche"], "answers": [{"id": "by-train", "phrases": ["en tren"], "note": "Vais al lago en tren.", "say": "Vale, vamos en tren."}, {"id": "by-car", "phrases": ["en coche"], "note": "Vais al lago en tu coche.", "say": "Vale, vamos en mi coche."}]},
+      {"id": "time", "after": ["join"], "asks": ["a las ocho o a las diez", "a qué hora"], "answers": [{"id": "eight", "phrases": ["a las ocho"], "note": "Vais al lago a las ocho.", "say": "Muy bien, a las ocho."}, {"id": "ten", "phrases": ["a las diez"], "note": "Vais al lago a las diez.", "say": "Muy bien, a las diez."}]},
+      {"id": "place", "after": ["join"], "asks": ["dónde quedamos"], "answers": [{"id": "station", "phrases": ["en la estación"], "note": "Habéis quedado en la estación.", "say": "Vale, en la estación."}]}
+    ],
+    "opening": "¡Hola! Soy Lucía. El domingo quiero ir al lago. ¿Vienes?",
+    "close": "¡Hasta el domingo!",
+    "maxTurns": 9
+  }
+}

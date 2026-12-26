@@ -1,0 +1,159 @@
+{
+  "schema": 1,
+  "id": "es.scene.way",
+  "lang": "es",
+  "level": "A1",
+  "after": "es.a1.08",
+  "title": {"en": "The way to the hotel", "de": "Der Weg zum Hotel"},
+  "setting": {"en": "You have just arrived in Barcelona and you are looking for your hotel. An older man on the street wants to help you.", "de": "Du bist gerade in Barcelona angekommen und suchst dein Hotel. Ein älterer Mann auf der Straße will dir helfen."},
+  "partner": {"name": "Antonio", "who": {"en": "a man on the street", "de": "ein Mann auf der Straße"}, "address": "usted"},
+  "goals": [
+    {"id": "ask", "say": {"en": "Ask where your hotel is.", "de": "Frag, wo dein Hotel ist."}, "phrases": ["dónde está el hotel", "busco el hotel", "busco mi hotel", "voy al hotel"], "model": "Voy al Hotel Sol.", "gloss": {"en": "I am going to the Hotel Sol.", "de": "Ich möchte zum Hotel Sol.", "tr": "Hotel Sol'a gidiyorum."}},
+    {"id": "how", "say": {"en": "Ask about a bus, or say that you are walking.", "de": "Frag nach einem Bus, oder sag, dass du zu Fuß gehst."}, "phrases": ["hay un autobús", "voy en autobús", "voy a pie", "qué autobús *"], "model": "Voy a pie.", "gloss": {"en": "I am walking.", "de": "Ich gehe zu Fuß.", "tr": "Yürüyerek gidiyorum."}},
+    {"id": "plan", "say": {"en": "Say what you are going to do in Barcelona.", "de": "Sag, was du in Barcelona machst."}, "phrases": ["voy a trabajar", "voy a estudiar *", "voy a visitar *", "voy a ver *", "voy a vivir *", "voy a aprender *"], "model": "Voy a trabajar aquí.", "gloss": {"en": "I am going to work here.", "de": "Ich werde hier arbeiten.", "tr": "Burada çalışacağım."}},
+    {"id": "ticket", "say": {"en": "Say that you need a ticket.", "de": "Sag, dass du eine Fahrkarte brauchst."}, "phrases": ["comprar un billete", "necesito un billete", "cuánto cuesta *"], "model": "Necesito un billete.", "gloss": {"en": "I need a ticket.", "de": "Ich brauche eine Fahrkarte.", "tr": "Bir bilete ihtiyacım var."}},
+    {"id": "thanks", "say": {"en": "Thank the man.", "de": "Bedank dich bei dem Mann."}, "phrases": ["gracias", "muy amable"], "model": "¡Muchas gracias!", "gloss": {"en": "Thank you very much!", "de": "Vielen Dank!", "tr": "Çok teşekkür ederim!"}}
+  ],
+  "turns": [
+    {
+      "id": "1",
+      "partner": "¡Buenas tardes! ¿Le puedo ayudar?",
+      "gloss": {"en": "Good afternoon! Can I help you?", "de": "Guten Tag! Kann ich Ihnen helfen?", "tr": "İyi günler! Yardım edebilir miyim?"},
+      "goal": "ask",
+      "task": {
+        "id": "es.scene.way.1", "type": "gap",
+        "sentence": "Sí, por favor. ¿Dónde ___ el Hotel Sol?",
+        "cue": "hay, estar",
+        "gloss": {"en": "Yes, please. Where is the Hotel Sol?", "de": "Ja, bitte. Wo ist das Hotel Sol?", "tr": "Evet, lütfen. Hotel Sol nerede?"},
+        "accepted": ["está"],
+        "wrong": [
+          {"answer": "hay", "tag": "es.hay-estar"},
+          {"answer": "es", "tag": "es.ser-for-estar"},
+          {"answer": "[estoy|están]", "tag": "es.estar.person"}
+        ]
+      }
+    },
+    {
+      "id": "2",
+      "partner": "Está en la plaza, al lado del banco. ¿Va a pie?",
+      "gloss": {"en": "It is on the square, next to the bank. Are you walking?", "de": "Es ist am Platz, neben der Bank. Gehen Sie zu Fuß?", "tr": "Meydanda, bankanın yanında. Yürüyerek mi gidiyorsunuz?"},
+      "goal": "how",
+      "task": {
+        "id": "es.scene.way.2", "type": "order",
+        "tokens": ["un", "por aquí", "autobús", "hay"],
+        "gloss": {"en": "Is there a bus around here?", "de": "Gibt es hier in der Nähe einen Bus?", "tr": "Buralarda otobüs var mı?"},
+        "accepted": ["¿Hay un autobús por aquí?", "¿Por aquí hay un autobús?", "¿Hay por aquí un autobús?"],
+        "wrong": []
+      }
+    },
+    {
+      "id": "3",
+      "partner": "Sí, el autobús 7. La parada está allí, en la esquina.",
+      "gloss": {"en": "Yes, bus 7. The stop is over there, at the corner.", "de": "Ja, der Bus 7. Die Haltestelle ist dort, an der Ecke.", "tr": "Evet, 7 numaralı otobüs. Durak orada, köşede."},
+      "goal": "how",
+      "task": {
+        "id": "es.scene.way.3", "type": "choose",
+        "sentence": "¿Y el autobús va ___ plaza?",
+        "gloss": {"en": "And does the bus go to the square?", "de": "Und fährt der Bus zum Platz?", "tr": "Peki otobüs meydana gidiyor mu?"},
+        "accepted": ["a la"],
+        "wrong": [
+          {"answer": "al", "tag": "es.prep.al-del"},
+          {"answer": "en la", "tag": "es.prep.a-en"}
+        ]
+      }
+    },
+    {
+      "id": "4",
+      "partner": "Sí, claro. ¿Viene usted de la estación?",
+      "gloss": {"en": "Yes, of course. Are you coming from the station?", "de": "Ja, natürlich. Kommen Sie vom Bahnhof?", "tr": "Evet, tabii. İstasyondan mı geliyorsunuz?"},
+      "task": {
+        "id": "es.scene.way.4", "type": "gap",
+        "sentence": "No, vengo ___ aeropuerto.",
+        "cue": "de, el",
+        "gloss": {"en": "No, I am coming from the airport.", "de": "Nein, ich komme vom Flughafen.", "tr": "Hayır, havaalanından geliyorum."},
+        "accepted": ["del"],
+        "wrong": [
+          {"answer": "[de el|de|al]", "tag": "es.prep.al-del"}
+        ]
+      }
+    },
+    {
+      "id": "5",
+      "partner": "¡Muy bien! ¿Y qué va a hacer en Barcelona?",
+      "gloss": {"en": "Very good! And what are you going to do in Barcelona?", "de": "Schön! Und was machen Sie in Barcelona?", "tr": "Çok güzel! Peki Barselona'da ne yapacaksınız?"},
+      "goal": "plan",
+      "task": {
+        "id": "es.scene.way.5", "type": "gap",
+        "sentence": "___ estudiar en la universidad.",
+        "cue": "ir a",
+        "gloss": {"en": "I am going to study at the university.", "de": "Ich werde an der Universität studieren.", "tr": "Üniversitede okuyacağım."},
+        "accepted": ["Voy a", "Yo voy a"],
+        "wrong": [
+          {"answer": "(Yo) voy", "tag": "es.ir.a-missing"},
+          {"answer": "(Yo) [va a|vas a|van a]", "tag": "es.ir.person"}
+        ]
+      }
+    },
+    {
+      "id": "6",
+      "partner": "¡Qué interesante! El autobús viene en dos minutos. ¿Tiene billete?",
+      "gloss": {"en": "How interesting! The bus is coming in two minutes. Do you have a ticket?", "de": "Interessant! Der Bus kommt in zwei Minuten. Haben Sie eine Fahrkarte?", "tr": "Ne ilginç! Otobüs iki dakika sonra geliyor. Biletiniz var mı?"},
+      "goal": "ticket",
+      "task": {
+        "id": "es.scene.way.6", "type": "translate",
+        "gloss": {"en": "No, I have to buy a ticket.", "de": "Nein, ich muss eine Fahrkarte kaufen.", "tr": "Hayır, bir bilet almam lazım."},
+        "accepted": ["No, (yo) tengo que comprar un [billete|boleto].", "No, (yo) tengo que comprar uno.", "No, (yo) [necesito|debo] comprar un [billete|boleto]."],
+        "wrong": [
+          {"answer": "No, (yo) tengo comprar un [billete|boleto].", "tag": "es.tener.que-missing"},
+          {"answer": "No, (yo) tengo [a|de] comprar un [billete|boleto].", "tag": "es.tener.que-missing"},
+          {"answer": "No, (yo) tengo que compro un [billete|boleto].", "tag": "es.verb.second-plain"},
+          {"answer": "No, (yo) tiene que comprar un [billete|boleto].", "tag": "es.tener.person"}
+        ]
+      }
+    },
+    {
+      "id": "7",
+      "partner": "Puede comprar el billete en el autobús. Cuesta 2 euros.",
+      "gloss": {"en": "You can buy the ticket on the bus. It costs 2 euros.", "de": "Sie können die Fahrkarte im Bus kaufen. Sie kostet 2 Euro.", "tr": "Bileti otobüste alabilirsiniz. 2 avro."},
+      "goal": "thanks",
+      "task": {
+        "id": "es.scene.way.7", "type": "gap",
+        "sentence": "Muchas gracias. ___ usted muy amable.",
+        "cue": "ser, estar",
+        "gloss": {"en": "Thank you very much. You are very kind.", "de": "Vielen Dank. Sie sind sehr freundlich.", "tr": "Çok teşekkür ederim. Çok naziksiniz."},
+        "accepted": ["Es"],
+        "wrong": [
+          {"answer": "[Está|Esta|Estás]", "tag": "es.estar-for-ser"},
+          {"answer": "[Eres|Son|Soy]", "tag": "es.ser.person"}
+        ]
+      }
+    }
+  ],
+  "talk": {
+    "role": "Antonio, un hombre en la calle que conoce muy bien la ciudad",
+    "facts": [
+      "El Hotel Sol está en la plaza, al lado del banco.",
+      "A pie son 20 minutos.",
+      "El autobús 7 va a la plaza.",
+      "La parada está en la esquina.",
+      "Hay un autobús cada 10 minutos.",
+      "Un billete cuesta 2 euros.",
+      "Puede comprar el billete en el autobús."
+    ],
+    "lines": [
+      "¿Adónde va?",
+      "¿Va a pie o en autobús?",
+      "La parada está en la esquina.",
+      "¿Qué va a hacer en Barcelona?"
+    ],
+    "unknown": "No lo sé, lo siento.",
+    "matters": [
+      {"id": "place", "asks": ["adónde va", "puedo ayudar"], "answers": [{"id": "hotel", "phrases": ["dónde está el hotel", "al hotel"], "note": "La otra persona busca el Hotel Sol.", "say": "El Hotel Sol está en la plaza, al lado del banco."}]},
+      {"id": "means", "after": ["place"], "asks": ["a pie o en autobús", "va a pie"], "answers": [{"id": "by-bus", "phrases": ["un autobús"], "note": "La otra persona quiere ir en autobús.", "say": "El autobús 7 va a la plaza. La parada está en la esquina."}, {"id": "on-foot", "phrases": ["voy a pie"], "note": "La otra persona va a pie.", "say": "Muy bien. A pie son 20 minutos."}]},
+      {"id": "ticket", "after": ["means"], "asks": ["tiene billete"], "answers": [{"id": "no-ticket", "phrases": ["comprar un billete", "necesito un billete"], "note": "La otra persona no tiene billete.", "say": "Puede comprar el billete en el autobús."}]}
+    ],
+    "opening": "¡Buenas tardes! ¿Le puedo ayudar?",
+    "close": "¡De nada! ¡Hasta luego!",
+    "maxTurns": 8
+  }
+}
