@@ -88,6 +88,7 @@ const payloadSchemas = {
     note: z.string(),
     from: lang.nullable(),
     to: lang.nullable(),
+    addedAt: z.number().optional(),
   }),
   notes: z.object({ headwordId: z.string().nullable(), text: z.string(), entryId: z.string().optional() }),
   favorites: z.object({
@@ -97,6 +98,7 @@ const payloadSchemas = {
     translationSnapshot: z.string(),
     from: lang,
     to: lang,
+    addedAt: z.number().optional(),
   }),
   history: z.object({
     day,

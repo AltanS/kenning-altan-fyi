@@ -32,9 +32,10 @@ const KV_SCHEMAS: KvSchemas = {
   targetLanguage: z.enum(LANGS),
   lastExportAt: z.number(),
   nudgeShownOn: z.string(),
-  tier: z.enum(['a', 'b', 'c']),
+  tier: z.enum(['a', 'b', 'c', 'd']),
   lastFinishedDay: z.number(),
   stripHiddenDay: z.number(),
+  stripOff: z.boolean(),
   sentencesTranslated: z.number(),
   modelOffer: z.enum(['unseen', 'refused', 'accepted']),
 };

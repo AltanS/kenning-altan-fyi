@@ -76,6 +76,8 @@ export interface ListItemRow {
   /** null on a copied row until the language is known. Filling it in is a normal edit. */
   from: Lang | null;
   to: Lang | null;
+  /** When it was saved, for "Newest first". Absent on rows of the old app: then `updatedAt` stands in. An edit keeps it. */
+  addedAt?: number;
   local?: LocalOnly;
 }
 
@@ -96,6 +98,8 @@ export interface FavoriteRow {
   translationSnapshot: string;
   from: Lang;
   to: Lang;
+  /** As on ListItemRow. */
+  addedAt?: number;
   local?: LocalOnly;
 }
 
@@ -302,6 +306,8 @@ export interface KvValues {
   lastFinishedDay: number;
   /** The learning day on which the reader tapped "Not today" on the practice strip. */
   stripHiddenDay: number;
+  /** "Show practice on the translate page" in Settings is off. */
+  stripOff: boolean;
   /** Sentences translated on this device. The model offer line shows after five (ruling L2-11). */
   sentencesTranslated: number;
   modelOffer: 'unseen' | 'refused' | 'accepted';
