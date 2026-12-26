@@ -117,9 +117,9 @@
     },
     {
       "id": "en.a1.12.07", "type": "gap",
-      "sentence": "My parents ___ their house.",
+      "sentence": "My parents ___ their house soon.",
       "cue": "go, sell",
-      "gloss": {"de": "Meine Eltern verkaufen bald ihr Haus, das ist schon geplant.", "es": "Mis padres van a vender su casa.", "tr": "Annemle babam evlerini satacak, planları bu."},
+      "gloss": {"de": "Meine Eltern verkaufen bald ihr Haus.", "es": "Mis padres van a vender su casa pronto.", "tr": "Annemle babam yakında evlerini satacak."},
       "accepted": ["are going to sell", "are selling"],
       "wrong": [
         {"answer": "going to sell", "tag": "en.future.missing-be"},
@@ -288,7 +288,7 @@
     {
       "id": "en.a1.12.22", "type": "translate",
       "gloss": {"de": "Morgen regnet es.", "es": "Mañana va a llover.", "tr": "Yarın yağmur yağacak."},
-      "accepted": ["[It's going to|It'll] rain tomorrow.", "Tomorrow [it's going to|it'll] rain."],
+      "accepted": ["[It's going to|It is going to|It'll] rain tomorrow.", "Tomorrow [it's going to|it is going to|it'll] rain."],
       "wrong": [
         {"answer": "It going to rain tomorrow.", "tag": "en.future.missing-be"},
         {"answer": "It rains tomorrow.", "tag": "en.future.missing-will"},
@@ -298,12 +298,12 @@
     },
     {
       "id": "en.a1.12.23", "type": "translate",
-      "gloss": {"de": "Gut, ich nehme es.", "es": "Vale, me lo llevo.", "tr": "Tamam, alıyorum."},
-      "accepted": ["[Okay|OK|Good|All right|Fine|Great], I'll [take|have] it."],
+      "gloss": {"de": "Gut, ich nehme das blaue Hemd.", "es": "Vale, me llevo la camisa azul.", "tr": "Tamam, mavi gömleği alıyorum."},
+      "accepted": ["[Okay|OK|Good|All right|Fine|Great], I'll [take|have|buy|get] the blue shirt."],
       "wrong": [
-        {"answer": "[Okay|OK|Good], I take it.", "tag": "en.future.missing-will"},
-        {"answer": "[Okay|OK|Good], I will to take it.", "tag": "en.future.to-extra"},
-        {"answer": "[Okay|OK|Good], I want take it.", "tag": "en.to.missing"}
+        {"answer": "[Okay|OK|Good], I [take|buy] the blue shirt.", "tag": "en.future.missing-will"},
+        {"answer": "[Okay|OK|Good], I will to take the blue shirt.", "tag": "en.future.to-extra"},
+        {"answer": "[Okay|OK|Good], I want take the blue shirt.", "tag": "en.to.missing"}
       ]
     },
     {

@@ -226,14 +226,14 @@
     {
       "id": "en.a1.07.16", "type": "gap",
       "sentence": "Why ___?",
-      "cue": "the baby, cry",
-      "gloss": {"de": "Warum weint das Baby gerade?", "es": "¿Por qué está llorando el bebé?", "tr": "Bebek şu anda neden ağlıyor?"},
-      "accepted": ["is the baby crying"],
+      "cue": "the girls, cry",
+      "gloss": {"de": "Warum weinen die Mädchen gerade?", "es": "¿Por qué están llorando las niñas?", "tr": "Kızlar şu anda neden ağlıyor?"},
+      "accepted": ["are the girls crying"],
       "wrong": [
-        {"answer": "the baby is crying", "tag": "en.be.question"},
-        {"answer": "does the baby cry", "tag": "en.tense.simple-for-now"},
-        {"answer": "the baby crying", "tag": "en.cont.missing-be"},
-        {"answer": "is the baby cry", "tag": "en.cont.missing-ing"}
+        {"answer": "the girls are crying", "tag": "en.be.question"},
+        {"answer": "do the girls cry", "tag": "en.tense.simple-for-now"},
+        {"answer": "the girls crying", "tag": "en.cont.missing-be"},
+        {"answer": "are the girls cry", "tag": "en.cont.missing-ing"}
       ]
     },
     {

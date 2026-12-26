@@ -137,9 +137,9 @@
     },
     {
       "id": "en.a1.03.09", "type": "gap",
-      "sentence": "Emre ___ English at university.",
+      "sentence": "Max ___ English at university.",
       "cue": "study",
-      "gloss": {"de": "Emre studiert Englisch an der Universität.", "es": "Emre estudia inglés en la universidad.", "tr": "Emre üniversitede İngilizce okuyor."},
+      "gloss": {"de": "Max studiert Englisch an der Universität.", "es": "Max estudia inglés en la universidad.", "tr": "Max üniversitede İngilizce okuyor."},
       "accepted": ["studies", "is studying"],
       "wrong": [
         {"answer": "studys", "tag": "en.verb.s-spelling"},
@@ -213,9 +213,9 @@
     },
     {
       "id": "en.a1.03.16", "type": "gap",
-      "sentence": "Tom ___ a dog and two cats.",
+      "sentence": "Felix ___ a dog and two cats.",
       "cue": "have",
-      "gloss": {"de": "Tom hat einen Hund und zwei Katzen.", "es": "Tom tiene un perro y dos gatos.", "tr": "Tom'un bir köpeği ve iki kedisi var."},
+      "gloss": {"de": "Felix hat einen Hund und zwei Katzen.", "es": "Felix tiene un perro y dos gatos.", "tr": "Felix'in bir köpeği ve iki kedisi var."},
       "accepted": ["has", "has got"],
       "wrong": [
         {"answer": "have", "tag": "en.verb.third-s"},
@@ -300,7 +300,7 @@
     {
       "id": "en.a1.03.24", "type": "translate",
       "gloss": {"de": "Mein Mann arbeitet zu Hause.", "es": "Mi marido trabaja en casa.", "tr": "Kocam evde çalışıyor."},
-      "accepted": ["My husband [works|is working] [at|from] home."],
+      "accepted": ["My husband [works|is working] [at|from] home.", "My husband's working [at|from] home."],
       "wrong": [
         {"answer": "My husband work [at|from] home.", "tag": "en.verb.third-s"},
         {"answer": "My husband is work [at|from] home.", "tag": "en.verb.extra-be"}

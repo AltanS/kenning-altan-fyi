@@ -251,7 +251,7 @@
     {
       "id": "en.a1.05.19", "type": "translate",
       "gloss": {"de": "In meiner Stadt gibt es ein Theater.", "es": "En mi ciudad hay un teatro.", "tr": "Şehrimde bir tiyatro var."},
-      "accepted": ["[There is|There's] a [theatre|theater] in my [city|town].", "In my [city|town] [there is|there's] a [theatre|theater].", "My [city|town] has (got) a [theatre|theater]."],
+      "accepted": ["[There is|There's] a [theatre|theater] in my [city|town].", "In my [city|town] [there is|there's] a [theatre|theater].", "My [city|town] has (got) a [theatre|theater].", "My [city's|town's] got a [theatre|theater]."],
       "wrong": [
         {"answer": "In my [city|town] [it has|it gives] a [theatre|theater].", "tag": "en.there.have"},
         {"answer": "There are a [theatre|theater] in my [city|town].", "tag": "en.there.agree"}
@@ -290,7 +290,7 @@
     {
       "id": "en.a1.05.23", "type": "translate",
       "gloss": {"de": "Heute gibt es keine Züge.", "es": "Hoy no hay trenes.", "tr": "Bugün tren yok."},
-      "accepted": ["There are no trains today.", "There aren't any trains today.", "Today there are no trains.", "Today there aren't any trains.", "[There is|There's] no train today.", "There isn't a train today."],
+      "accepted": ["There are no trains today.", "There aren't any trains today.", "Today there are no trains.", "Today there aren't any trains.", "[There is|There's] no train today.", "[There isn't|There's not] a train today."],
       "wrong": [
         {"answer": "There aren't [some|no] trains today.", "tag": "en.some-any"},
         {"answer": "[It has|It gives] no trains today.", "tag": "en.there.have"},

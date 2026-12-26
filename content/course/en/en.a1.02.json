@@ -300,7 +300,7 @@
     {
       "id": "en.a1.02.24", "type": "translate",
       "gloss": {"de": "Mein Sohn ist Arzt.", "es": "Mi hijo es médico.", "tr": "Oğlum doktor."},
-      "accepted": ["My son is a doctor."],
+      "accepted": ["My [son is|son's] a doctor."],
       "wrong": [
         {"answer": "My son is doctor.", "tag": "en.article.missing"},
         {"answer": "My son a doctor.", "tag": "en.be.missing"},
@@ -320,7 +320,7 @@
     {
       "id": "en.a1.02.26", "type": "translate",
       "gloss": {"de": "Gesundheit ist wichtig.", "es": "La salud es importante.", "tr": "Sağlık önemlidir."},
-      "accepted": ["(Good) health is important."],
+      "accepted": ["(Good) [health is|health's] important."],
       "wrong": [
         {"answer": "The health is important.", "tag": "en.article.extra"},
         {"answer": "Health important.", "tag": "en.be.missing"}
@@ -347,7 +347,7 @@
     {
       "id": "en.a1.02.29", "type": "translate",
       "gloss": {"de": "Die Sonne ist ein Stern.", "es": "El sol es una estrella.", "tr": "Güneş bir yıldızdır."},
-      "accepted": ["The sun is a star."],
+      "accepted": ["The [sun is|sun's] a star."],
       "wrong": [
         {"answer": "Sun is a star.", "tag": "en.article.missing"},
         {"answer": "The sun is star.", "tag": "en.article.missing"},

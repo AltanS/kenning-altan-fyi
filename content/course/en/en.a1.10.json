@@ -81,7 +81,7 @@
     {
       "id": "en.a1.10.03", "type": "choose",
       "sentence": "___",
-      "gloss": {"de": "Ich habe ihn letzte Woche gesehen.", "es": "Lo vi la semana pasada.", "tr": "Onu geçen hafta gördüm."},
+      "gloss": {"de": "Ich habe ihn letzte Woche gesehen.", "es": "Lo vi a él la semana pasada.", "tr": "Onu geçen hafta gördüm."},
       "accepted": ["I saw him last week."],
       "wrong": [
         {"answer": "I have seen him last week.", "tag": "en.past.perfect-for-past"},

@@ -192,9 +192,9 @@
     },
     {
       "id": "en.a1.09.14", "type": "gap",
-      "sentence": "My father ___ work on Saturday.",
+      "sentence": "Max ___ work on Saturday.",
       "cue": "must",
-      "gloss": {"de": "Mein Vater muss am Samstag arbeiten.", "es": "Mi padre tiene que trabajar el sábado.", "tr": "Babam cumartesi günü çalışmak zorunda."},
+      "gloss": {"de": "Max muss am Samstag arbeiten.", "es": "Max tiene que trabajar el sábado.", "tr": "Max cumartesi günü çalışmak zorunda."},
       "accepted": ["must", "[has|needs] to", "has got to"],
       "wrong": [
         {"answer": "musts", "tag": "en.modal.s"},
@@ -279,7 +279,7 @@
     {
       "id": "en.a1.09.23", "type": "translate",
       "gloss": {"de": "Mehmet kann sehr gut kochen.", "es": "Mehmet sabe cocinar muy bien.", "tr": "Mehmet çok iyi yemek yapabiliyor."},
-      "accepted": ["Mehmet can cook [very|really] well."],
+      "accepted": ["Mehmet can cook [very|really] well.", "Mehmet cooks [very|really] well.", "[Mehmet is|Mehmet's] a [very|really] good cook."],
       "wrong": [
         {"answer": "Mehmet [cans cook|can cooks] [very|really] well.", "tag": "en.modal.s"},
         {"answer": "Mehmet can to cook [very|really] well.", "tag": "en.modal.to"},
