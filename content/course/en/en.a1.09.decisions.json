@@ -1,0 +1,8 @@
+[
+  {"item":"en.a1.09.03","answer":"knows","reason":"Wrong: for something that you have learned to do, English says can. Knows is the Spanish sabe, word for word. The item names this error now."},
+  {"item":"en.a1.09.08","answer":"can drive","reason":"Wrong: can stands in the sentence already, so only drive is missing."},
+  {"item":"en.a1.09.10","answer":"coming","reason":"Wrong: want takes to and the plain verb, to come. The item names this error."},
+  {"item":"en.a1.09.11","answer":"learning","reason":"Wrong: would like takes to and the plain verb, to learn. The item names this error."},
+  {"item":"en.a1.09.13","answer":"I can","reason":"Wrong: in a question can comes before I. The item names this error."},
+  {"item":"en.a1.09.15","answer":"cook","reason":"Wrong: want takes to before the next verb, to cook. The item names this error."}
+]

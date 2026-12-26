@@ -294,8 +294,8 @@
     },
     {
       "id": "en.a1.11.23", "type": "translate",
-      "gloss": {"de": "Waren deine Eltern böse?", "es": "¿Tus padres estaban enfadados?", "tr": "Annenle baban kızgın mıydı?"},
-      "accepted": ["Were your parents [angry|mad|cross]?"],
+      "gloss": {"de": "Waren deine Eltern böse?", "es": "¿Tus padres estaban enfadados?", "tr": "Annen ve baban kızgın mıydı?"},
+      "accepted": ["Were your parents [angry|mad|cross]?", "Were your mother and father [angry|mad|cross]?"],
       "wrong": [
         {"answer": "Did your parents [be|were] angry?", "tag": "en.did.with-be"},
         {"answer": "Was your parents angry?", "tag": "en.past.was-were"},

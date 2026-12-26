@@ -49,7 +49,7 @@
       }
     }
   },
-  "tags": ["en.modal.to", "en.modal.s", "en.modal.do", "en.modal.question", "en.to.missing", "en.verb.third-s", "en.order.statement", "en.do.missing", "en.tense.state-verb"],
+  "tags": ["en.modal.to", "en.modal.s", "en.modal.do", "en.modal.question", "en.modal.know", "en.to.missing", "en.verb.third-s", "en.order.statement", "en.do.missing", "en.tense.state-verb"],
   "vocab": ["guitar", "drive", "help.verb", "pay", "card.payment", "ticket.travel", "homework", "table", "film", "tomorrow", "dance", "learn"],
   "triggers": {"slots": [], "words": ["can", "can't", "must", "would"]},
   "items": [
@@ -79,6 +79,7 @@
       "gloss": {"de": "Lena kann Gitarre spielen.", "es": "Lena sabe tocar la guitarra.", "tr": "Lena gitar çalabiliyor."},
       "accepted": ["can"],
       "wrong": [
+        {"answer": "knows", "tag": "en.modal.know"},
         {"answer": "cans", "tag": "en.modal.s"},
         {"answer": "can to", "tag": "en.modal.to"}
       ]
@@ -119,10 +120,10 @@
       "sentence": "You must ___ this film!",
       "cue": "see",
       "gloss": {"de": "Du musst diesen Film sehen!", "es": "¡Tienes que ver esta película!", "tr": "Bu filmi mutlaka görmelisin!"},
-      "accepted": ["see"],
+      "accepted": ["see", "watch"],
       "wrong": [
-        {"answer": "to see", "tag": "en.modal.to"},
-        {"answer": "sees", "tag": "en.modal.s"}
+        {"answer": "[to see|to watch]", "tag": "en.modal.to"},
+        {"answer": "[sees|watches]", "tag": "en.modal.s"}
       ]
     },
     {
@@ -169,13 +170,14 @@
     },
     {
       "id": "en.a1.09.12", "type": "gap",
-      "sentence": "My sister ___ to live by the sea.",
-      "cue": "want",
+      "sentence": "My sister ___ by the sea.",
+      "cue": "want, live",
       "gloss": {"de": "Meine Schwester will am Meer leben.", "es": "Mi hermana quiere vivir junto al mar.", "tr": "Kız kardeşim deniz kenarında yaşamak istiyor."},
-      "accepted": ["wants"],
+      "accepted": ["wants to live"],
       "wrong": [
-        {"answer": "want", "tag": "en.verb.third-s"},
-        {"answer": "is wanting", "tag": "en.tense.state-verb"}
+        {"answer": "[wants live|wants living]", "tag": "en.to.missing"},
+        {"answer": "want to live", "tag": "en.verb.third-s"},
+        {"answer": "is wanting to live", "tag": "en.tense.state-verb"}
       ]
     },
     {
@@ -281,6 +283,7 @@
       "gloss": {"de": "Mehmet kann sehr gut kochen.", "es": "Mehmet sabe cocinar muy bien.", "tr": "Mehmet çok iyi yemek yapabiliyor."},
       "accepted": ["Mehmet can cook [very|really] well.", "Mehmet cooks [very|really] well.", "[Mehmet is|Mehmet's] a [very|really] good cook."],
       "wrong": [
+        {"answer": "Mehmet knows [cook|to cook] [very|really] well.", "tag": "en.modal.know"},
         {"answer": "Mehmet [cans cook|can cooks] [very|really] well.", "tag": "en.modal.s"},
         {"answer": "Mehmet can to cook [very|really] well.", "tag": "en.modal.to"},
         {"answer": "Mehmet can [very|really] well cook.", "tag": "en.order.statement"}

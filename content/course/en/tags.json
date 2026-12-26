@@ -428,6 +428,14 @@
     }
   },
   {
+    "id": "en.modal.know",
+    "unit": "en.a1.09",
+    "say": {
+      "en": "For something that you have learned to do, English takes can: I can swim. Know is for facts and people: I know the answer.",
+      "de": "Für etwas, das du gelernt hast, nimmt das Englische can: I can swim. Know steht bei Wissen und bei Personen: I know the answer."
+    }
+  },
+  {
     "id": "en.to.missing",
     "unit": "en.a1.09",
     "say": {

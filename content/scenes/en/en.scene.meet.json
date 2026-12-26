@@ -20,15 +20,13 @@
       "partner": "Hello! Are you new here?",
       "gloss": {"de": "Hallo! Bist du neu hier?", "es": "¡Hola! ¿Eres nuevo aquí?", "tr": "Merhaba! Burada yeni misin?"},
       "task": {
-        "id": "en.scene.meet.1", "type": "gap",
-        "sentence": "Yes, ___ your new neighbour.",
-        "cue": "be",
+        "id": "en.scene.meet.1", "type": "translate",
         "gloss": {"de": "Ja, ich bin dein neuer Nachbar.", "es": "Sí, soy tu nuevo vecino.", "tr": "Evet, yeni komşunum."},
-        "accepted": ["I am"],
+        "accepted": ["Yes, I am [your|the] new [neighbour|neighbor].", "I am [your|the] new [neighbour|neighbor]."],
         "wrong": [
-          {"answer": "am", "tag": "en.pron.missing"},
-          {"answer": "I", "tag": "en.be.missing"},
-          {"answer": "[I is|I are|I be]", "tag": "en.be.person"}
+          {"answer": "Yes, am your new neighbour.", "tag": "en.pron.missing"},
+          {"answer": "Yes, I your new neighbour.", "tag": "en.be.missing"},
+          {"answer": "Yes, I [is|are|be] your new neighbour.", "tag": "en.be.person"}
         ]
       }
     },

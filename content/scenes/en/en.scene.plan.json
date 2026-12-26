@@ -20,15 +20,13 @@
       "partner": "Hi! What are you going to do on Sunday?",
       "gloss": {"de": "Hi! Was hast du am Sonntag vor?", "es": "¡Hola! ¿Qué vas a hacer el domingo?", "tr": "Selam! Pazar günü ne yapacaksın?"},
       "task": {
-        "id": "en.scene.plan.1", "type": "gap",
-        "sentence": "___ the train to the sea.",
-        "cue": "I, go, take",
+        "id": "en.scene.plan.1", "type": "translate",
         "gloss": {"de": "Ich fahre mit dem Zug ans Meer.", "es": "Voy a ir a la playa en tren.", "tr": "Trenle deniz kenarına gideceğim."},
-        "accepted": ["I am going to take", "I am taking"],
+        "accepted": ["I'm [going to take|taking] the train to the [sea|beach|seaside|coast].", "I'm [going to go|going] to the [sea|beach|seaside|coast] [by train|on the train].", "I'm [going to go|going] by train to the [sea|beach|seaside|coast]."],
         "wrong": [
-          {"answer": "I going to take", "tag": "en.future.missing-be"},
-          {"answer": "[I am going take|I go to take]", "tag": "en.future.going-to"},
-          {"answer": "am I going to take", "tag": "en.order.statement"}
+          {"answer": "I [going to take the train to the sea|going to the sea by train|going to go to the sea by train].", "tag": "en.future.missing-be"},
+          {"answer": "I [am going take the train to the sea|go to take the train to the sea|go to the sea by train|take the train to the sea].", "tag": "en.future.going-to"},
+          {"answer": "I will to [take the train to the sea|go to the sea by train].", "tag": "en.future.to-extra"}
         ]
       }
     },

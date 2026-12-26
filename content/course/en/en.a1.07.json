@@ -329,9 +329,9 @@
     {
       "id": "en.a1.07.26", "type": "translate",
       "gloss": {"de": "Tom und Mia frühstücken gerade.", "es": "Tom y Mia están desayunando.", "tr": "Tom ve Mia şu anda kahvaltı ediyor."},
-      "accepted": ["Tom and Mia are [having|eating] breakfast[| now| at the moment]."],
+      "accepted": ["Tom and Mia are [having|eating] breakfast[| now| right now| at the moment].", "[Now|Right now|At the moment] Tom and Mia are [having|eating] breakfast."],
       "wrong": [
-        {"answer": "Tom and Mia [have|eat] breakfast[| now].", "tag": "en.tense.simple-for-now"},
+        {"answer": "Tom and Mia [have|eat] breakfast[| now| right now| at the moment].", "tag": "en.tense.simple-for-now"},
         {"answer": "Tom and Mia [having|eating] breakfast.", "tag": "en.cont.missing-be"},
         {"answer": "Tom and Mia are [have|eat] breakfast.", "tag": "en.cont.missing-ing"}
       ]

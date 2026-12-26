@@ -325,7 +325,7 @@
     {
       "id": "en.a1.08.28", "type": "translate",
       "gloss": {"de": "Ich sehe meine Eltern jeden Samstag.", "es": "Veo a mis padres todos los sábados.", "tr": "Annemle babamı her cumartesi görüyorum."},
-      "accepted": ["I see my parents every Saturday.", "Every Saturday I see my parents."],
+      "accepted": ["I see my parents every Saturday.", "Every Saturday I see my parents.", "I see my mother and father every Saturday.", "Every Saturday I see my mother and father."],
       "wrong": [
         {"answer": "I see my parents [on|in|at] every Saturday.", "tag": "en.prep.none"},
         {"answer": "[On|In|At] every Saturday I see my parents.", "tag": "en.prep.none"},
