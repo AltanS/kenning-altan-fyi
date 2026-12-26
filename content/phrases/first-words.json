@@ -78,7 +78,6 @@
     },
     "also": {
       "en": [
-        "Night night!",
         "Nighty night!",
         "Good night, sleep well!",
         "Good night, sleep tight!"
@@ -407,7 +406,6 @@
       "en": [
         "I'll see you soon!",
         "See you again soon!",
-        "Hope to see you soon!",
         "See you soon then!"
       ],
       "de": [
@@ -561,7 +559,7 @@
           "register": "informal"
         },
         {
-          "text": "Machen Sie es gut!",
+          "text": "Machen Sie's gut!",
           "register": "formal"
         }
       ],
@@ -594,11 +592,10 @@
         "Bye, take care!"
       ],
       "de": [
-        "Machs gut!",
         "Mach es gut!",
         "Pass auf dich auf!",
         "Passen Sie auf sich auf!",
-        "Machen Sie's gut!"
+        "Machen Sie es gut!"
       ],
       "es": [
         "¡Cuídate mucho!",
@@ -651,7 +648,6 @@
       ],
       "de": [
         "Danke schön!",
-        "Dankeschön!",
         "Herzlichen Dank!",
         "Vielen lieben Dank!",
         "Danke vielmals!",
@@ -823,8 +819,6 @@
       "tr": [
         "Ne kadar naziksin.",
         "Ne kadar naziksiniz.",
-        "Çok incesin.",
-        "Çok incesiniz.",
         "Çok kibarsın.",
         "Çok kibarsınız.",
         "Çok naziksiniz, teşekkür ederim."
@@ -865,7 +859,6 @@
         "You're most welcome."
       ],
       "de": [
-        "Gerne geschehen.",
         "Nichts zu danken.",
         "Keine Ursache.",
         "Sehr gern geschehen.",
@@ -889,7 +882,7 @@
     "texts": {
       "en": [
         {
-          "text": "I apologise."
+          "text": "I apologize."
         }
       ],
       "de": [
@@ -915,13 +908,11 @@
     },
     "also": {
       "en": [
-        "I apologize.",
-        "I want to apologise.",
-        "I want to apologize.",
-        "I'd like to apologise.",
-        "I would like to apologise.",
         "Please accept my apologies.",
-        "My apologies."
+        "My apologies.",
+        "I want to apologize.",
+        "I'd like to apologize.",
+        "I would like to apologize."
       ],
       "de": [
         "Ich möchte mich entschuldigen.",
@@ -1356,7 +1347,7 @@
     "texts": {
       "en": [
         {
-          "text": "Do you understand me?"
+          "text": "Can you understand me?"
         }
       ],
       "de": [
@@ -1392,10 +1383,10 @@
     },
     "also": {
       "en": [
-        "Can you understand me?",
         "Do you understand what I'm saying?",
         "Can you understand what I'm saying?",
-        "Are you able to understand me?"
+        "Are you able to understand me?",
+        "Do you understand me?"
       ],
       "de": [
         "Kannst du mich verstehen?",
@@ -1917,15 +1908,12 @@
       "de": [
         "Kannst du Englisch?",
         "Können Sie Englisch?",
-        "Kannst du Englisch sprechen?",
-        "Können Sie Englisch sprechen?",
         "Entschuldigung, sprechen Sie Englisch?"
       ],
       "es": [
         "¿Habla inglés?",
         "¿Sabes inglés?",
         "¿Sabe usted inglés?",
-        "¿Puedes hablar inglés?",
         "¿Habláis inglés?",
         "Perdone, ¿habla inglés?"
       ],
@@ -1988,15 +1976,12 @@
       "de": [
         "Kannst du Deutsch?",
         "Können Sie Deutsch?",
-        "Kannst du Deutsch sprechen?",
-        "Können Sie Deutsch sprechen?",
         "Entschuldigung, sprechen Sie Deutsch?"
       ],
       "es": [
         "¿Habla alemán?",
         "¿Sabes alemán?",
         "¿Sabe usted alemán?",
-        "¿Puedes hablar alemán?",
         "¿Habláis alemán?",
         "Perdone, ¿habla alemán?"
       ],
@@ -2059,8 +2044,6 @@
       "de": [
         "Kannst du Spanisch?",
         "Können Sie Spanisch?",
-        "Kannst du Spanisch sprechen?",
-        "Können Sie Spanisch sprechen?",
         "Entschuldigung, sprechen Sie Spanisch?"
       ],
       "es": [
@@ -2068,7 +2051,6 @@
         "¿Sabes español?",
         "¿Hablas castellano?",
         "¿Habla usted castellano?",
-        "¿Puedes hablar español?",
         "¿Habláis español?",
         "Perdone, ¿habla español?"
       ],
@@ -2131,15 +2113,12 @@
       "de": [
         "Kannst du Türkisch?",
         "Können Sie Türkisch?",
-        "Kannst du Türkisch sprechen?",
-        "Können Sie Türkisch sprechen?",
         "Entschuldigung, sprechen Sie Türkisch?"
       ],
       "es": [
         "¿Habla turco?",
         "¿Sabes turco?",
         "¿Sabe usted turco?",
-        "¿Puedes hablar turco?",
         "¿Habláis turco?",
         "Perdone, ¿habla turco?"
       ],
@@ -2673,9 +2652,7 @@
         "Yes, I'd like that, please."
       ],
       "de": [
-        "Ja, gerne.",
         "Ja, gern.",
-        "Ja, sehr gerne.",
         "O ja, bitte."
       ],
       "es": [
@@ -2779,7 +2756,6 @@
     "also": {
       "en": [
         "Here you go.",
-        "There you go.",
         "Here, take it."
       ],
       "de": [
@@ -2810,7 +2786,7 @@
     "texts": {
       "en": [
         {
-          "text": "What is this?"
+          "text": "What's this?"
         }
       ],
       "de": [
@@ -2831,27 +2807,20 @@
     },
     "also": {
       "en": [
-        "What's this?",
-        "What is that?",
-        "What's that?",
-        "What is this thing?"
+        "What is this thing?",
+        "What is this?"
       ],
       "de": [
         "Was ist das hier?",
         "Was ist denn das?",
-        "Was ist das denn?",
-        "Was ist das da?"
+        "Was ist das denn?"
       ],
       "es": [
-        "¿Qué es eso?",
         "¿Esto qué es?",
-        "¿Y esto qué es?",
-        "¿Eso qué es?"
+        "¿Y esto qué es?"
       ],
       "tr": [
         "Bu nedir?",
-        "Şu ne?",
-        "Şu nedir?",
         "Bu şey ne?"
       ]
     }
@@ -2905,8 +2874,7 @@
       "tr": [
         "Ne oldu böyle?",
         "Neler oldu?",
-        "Burada ne oldu?",
-        "Ne olmuş?"
+        "Burada ne oldu?"
       ]
     }
   },
@@ -2952,16 +2920,12 @@
       ],
       "es": [
         "¿Hay algún problema?",
-        "¿Ocurre algo?",
-        "¿Va algo mal?",
-        "¿Algo va mal?",
-        "¿Pasa algo malo?"
+        "¿Ocurre algo?"
       ],
       "tr": [
         "Bir problem mi var?",
         "Sorun mu var?",
-        "Bir sıkıntı mı var?",
-        "Yanlış bir şey mi var?"
+        "Bir sıkıntı mı var?"
       ]
     }
   }

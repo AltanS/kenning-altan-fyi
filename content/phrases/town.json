@@ -93,14 +93,12 @@
       "en": [
         "Where is the exit?",
         "Where's the way out?",
-        "Where is the way out?",
-        "How do I get out of here?"
+        "Where is the way out?"
       ],
       "de": [
         "Wo geht es hier raus?",
         "Wo ist hier der Ausgang?",
-        "Wo geht's hier raus?",
-        "Wie komme ich hier raus?"
+        "Wo geht's hier raus?"
       ],
       "es": [
         "¿Por dónde se sale?",
@@ -111,6 +109,53 @@
         "Çıkış ne tarafta?",
         "Nereden çıkılıyor?",
         "Affedersiniz, çıkış nerede?"
+      ]
+    }
+  },
+  {
+    "id": "town.entrance",
+    "topic": "town",
+    "texts": {
+      "en": [
+        {
+          "text": "Where's the entrance?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Wo ist der Eingang?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Dónde está la entrada?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Giriş nerede?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Where is the entrance?",
+        "Where's the way in?",
+        "Where is the way in?"
+      ],
+      "de": [
+        "Wo ist hier der Eingang?",
+        "Wo geht es hier rein?",
+        "Wo geht's hier rein?"
+      ],
+      "es": [
+        "¿Por dónde se entra?",
+        "Perdone, ¿dónde está la entrada?"
+      ],
+      "tr": [
+        "Giriş ne tarafta?",
+        "Nereden giriliyor?",
+        "Affedersiniz, giriş nerede?"
       ]
     }
   },
@@ -189,16 +234,15 @@
     "also": {
       "en": [
         "I've got lost.",
-        "I got lost.",
         "I think I'm lost.",
         "I've lost my way."
       ],
       "de": [
         "Ich hab mich verlaufen.",
-        "Ich glaube, ich habe mich verlaufen."
+        "Ich glaube, ich habe mich verlaufen.",
+        "Ich habe mich verfahren."
       ],
       "es": [
-        "Me perdí.",
         "Estoy perdido.",
         "Estoy perdida.",
         "Creo que me he perdido."
@@ -269,6 +313,105 @@
     }
   },
   {
+    "id": "town.get-to-the-station",
+    "topic": "town",
+    "texts": {
+      "en": [
+        {
+          "text": "How do I get to the train station?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Wie komme ich zum Bahnhof?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Cómo llego a la estación de tren?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Tren istasyonuna nasıl gidebilirim?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "How do I get to the station?",
+        "How can I get to the train station?",
+        "How can I get to the station?",
+        "How do I get to the railway station?"
+      ],
+      "de": [
+        "Wie kommt man zum Bahnhof?",
+        "Wie komme ich von hier zum Bahnhof?"
+      ],
+      "es": [
+        "¿Cómo llego a la estación?",
+        "¿Cómo puedo llegar a la estación de tren?",
+        "¿Cómo se llega a la estación de tren?",
+        "¿Cómo voy a la estación de tren?"
+      ],
+      "tr": [
+        "Tren istasyonuna nasıl giderim?",
+        "Tren istasyonuna nasıl gidilir?",
+        "İstasyona nasıl gidebilirim?",
+        "Gara nasıl gidebilirim?"
+      ]
+    }
+  },
+  {
+    "id": "town.get-to-the-airport",
+    "topic": "town",
+    "texts": {
+      "en": [
+        {
+          "text": "How do I get to the airport?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Wie komme ich zum Flughafen?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Cómo llego al aeropuerto?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Havalimanına nasıl gidebilirim?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "How can I get to the airport?",
+        "How do you get to the airport?"
+      ],
+      "de": [
+        "Wie kommt man zum Flughafen?",
+        "Wie komme ich von hier zum Flughafen?"
+      ],
+      "es": [
+        "¿Cómo puedo llegar al aeropuerto?",
+        "¿Cómo se llega al aeropuerto?",
+        "¿Cómo voy al aeropuerto?",
+        "¿Cómo se va al aeropuerto?"
+      ],
+      "tr": [
+        "Havaalanına nasıl gidebilirim?",
+        "Havalimanına nasıl giderim?",
+        "Havaalanına nasıl giderim?",
+        "Havalimanına nasıl gidilir?",
+        "Havaalanına nasıl gidilir?"
+      ]
+    }
+  },
+  {
     "id": "town.train-station",
     "topic": "town",
     "texts": {
@@ -299,7 +442,9 @@
         "Where is the railway station?",
         "Where's the railway station?",
         "Excuse me, where's the train station?",
-        "Can you tell me where the train station is?"
+        "Can you tell me where the train station is?",
+        "Where's the station?",
+        "Where is the station?"
       ],
       "de": [
         "Wo ist hier der Bahnhof?",
@@ -310,13 +455,330 @@
       "es": [
         "¿Dónde está la estación de trenes?",
         "¿Dónde queda la estación de tren?",
-        "Perdone, ¿dónde está la estación de tren?"
+        "Perdone, ¿dónde está la estación de tren?",
+        "¿Dónde está la estación?"
       ],
       "tr": [
         "Gar nerede?",
         "Tren garı nerede?",
         "Tren istasyonu ne tarafta?",
-        "Affedersiniz, tren istasyonu nerede?"
+        "Affedersiniz, tren istasyonu nerede?",
+        "İstasyon nerede?"
+      ]
+    }
+  },
+  {
+    "id": "town.stop",
+    "topic": "town",
+    "texts": {
+      "en": [
+        {
+          "text": "Where's the stop?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Wo ist die Haltestelle?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Dónde está la parada?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Durak nerede?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Where is the stop?",
+        "Excuse me, where's the stop?"
+      ],
+      "de": [
+        "Wo ist hier die Haltestelle?",
+        "Wo finde ich die Haltestelle?"
+      ],
+      "es": [
+        "¿Dónde queda la parada?",
+        "Perdone, ¿dónde está la parada?"
+      ],
+      "tr": [
+        "Durak ne tarafta?",
+        "Affedersiniz, durak nerede?"
+      ]
+    }
+  },
+  {
+    "id": "town.bus-stop",
+    "topic": "town",
+    "texts": {
+      "en": [
+        {
+          "text": "Where's the bus stop?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Wo ist die Bushaltestelle?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Dónde está la parada de autobús?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Otobüs durağı nerede?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Where is the bus stop?",
+        "Excuse me, where's the bus stop?",
+        "Can you tell me where the bus stop is?"
+      ],
+      "de": [
+        "Wo ist hier die Bushaltestelle?",
+        "Wo finde ich die Bushaltestelle?",
+        "Entschuldigung, wo ist die Bushaltestelle?"
+      ],
+      "es": [
+        "¿Dónde está la parada del autobús?",
+        "¿Dónde queda la parada de autobús?",
+        "¿Dónde está la parada de bus?"
+      ],
+      "tr": [
+        "Otobüs durağı ne tarafta?",
+        "Affedersiniz, otobüs durağı nerede?"
+      ]
+    }
+  },
+  {
+    "id": "town.bus-station",
+    "topic": "town",
+    "texts": {
+      "en": [
+        {
+          "text": "Where's the bus station?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Wo ist der Busbahnhof?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Dónde está la estación de autobuses?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Otogar nerede?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Where is the bus station?",
+        "Excuse me, where's the bus station?"
+      ],
+      "de": [
+        "Wo ist hier der Busbahnhof?",
+        "Wo finde ich den Busbahnhof?"
+      ],
+      "es": [
+        "¿Dónde queda la estación de autobuses?",
+        "Perdone, ¿dónde está la estación de autobuses?"
+      ],
+      "tr": [
+        "Otogar ne tarafta?",
+        "Otobüs terminali nerede?"
+      ]
+    }
+  },
+  {
+    "id": "town.underground",
+    "topic": "town",
+    "texts": {
+      "en": [
+        {
+          "text": "Where's the underground station?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Wo ist die U-Bahn-Station?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Dónde está la estación de metro?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Metro istasyonu nerede?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Where is the underground station?",
+        "Where's the metro station?",
+        "Where is the metro station?",
+        "Where's the tube station?",
+        "Where's the subway station?",
+        "Where is the subway station?"
+      ],
+      "de": [
+        "Wo ist hier die U-Bahn-Station?",
+        "Wo ist die U-Bahn-Haltestelle?",
+        "Wo finde ich die U-Bahn-Station?"
+      ],
+      "es": [
+        "¿Dónde queda la estación de metro?",
+        "¿Dónde está la parada de metro?"
+      ],
+      "tr": [
+        "Metro istasyonu ne tarafta?",
+        "Metro durağı nerede?"
+      ]
+    }
+  },
+  {
+    "id": "town.airport",
+    "topic": "town",
+    "texts": {
+      "en": [
+        {
+          "text": "Where's the airport?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Wo ist der Flughafen?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Dónde está el aeropuerto?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Havalimanı nerede?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Where is the airport?"
+      ],
+      "de": [
+        "Wo ist hier der Flughafen?",
+        "Wo liegt der Flughafen?"
+      ],
+      "es": [
+        "¿Dónde queda el aeropuerto?"
+      ],
+      "tr": [
+        "Havaalanı nerede?",
+        "Havalimanı ne tarafta?"
+      ]
+    }
+  },
+  {
+    "id": "town.city-centre",
+    "topic": "town",
+    "texts": {
+      "en": [
+        {
+          "text": "Where's the city centre?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Wo ist das Zentrum?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Dónde está el centro?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Şehir merkezi nerede?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Where is the city centre?",
+        "Where's the city center?",
+        "Where is the city center?",
+        "Where's the town centre?"
+      ],
+      "de": [
+        "Wo ist die Innenstadt?",
+        "Wo ist das Stadtzentrum?",
+        "Wo ist hier das Zentrum?"
+      ],
+      "es": [
+        "¿Dónde queda el centro?",
+        "¿Dónde está el centro de la ciudad?"
+      ],
+      "tr": [
+        "Şehir merkezi ne tarafta?"
+      ]
+    }
+  },
+  {
+    "id": "town.hotel",
+    "topic": "town",
+    "texts": {
+      "en": [
+        {
+          "text": "Where's the hotel?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Wo ist das Hotel?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Dónde está el hotel?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Otel nerede?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Where is the hotel?",
+        "Excuse me, where's the hotel?"
+      ],
+      "de": [
+        "Wo ist hier das Hotel?",
+        "Wo finde ich das Hotel?",
+        "Wo liegt das Hotel?"
+      ],
+      "es": [
+        "¿Dónde queda el hotel?"
+      ],
+      "tr": [
+        "Otel ne tarafta?"
       ]
     }
   },
@@ -405,8 +867,7 @@
       "de": [
         "Wo ist die nächste U-Bahn-Haltestelle?",
         "Wo ist die nächste U-Bahn?",
-        "Wo ist hier die nächste U-Bahn-Station?",
-        "Wo ist die nächste U-Bahnstation?"
+        "Wo ist hier die nächste U-Bahn-Station?"
       ],
       "es": [
         "¿Dónde está el metro más cercano?",
@@ -451,7 +912,6 @@
         "Is there an ATM near here?",
         "Is there an ATM nearby?",
         "Is there a cash machine nearby?",
-        "Is there a cashpoint near here?",
         "Is there an ATM around here?"
       ],
       "de": [
@@ -473,6 +933,105 @@
         "Buralarda ATM var mı?",
         "Yakında ATM var mı?",
         "Buraya yakın bir bankamatik var mı?"
+      ]
+    }
+  },
+  {
+    "id": "town.hotel-near-here",
+    "topic": "town",
+    "texts": {
+      "en": [
+        {
+          "text": "Is there a hotel near here?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Gibt es hier in der Nähe ein Hotel?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Hay un hotel por aquí cerca?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Yakınlarda bir otel var mı?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Is there a hotel nearby?",
+        "Is there a hotel around here?",
+        "Is there a hotel close by?"
+      ],
+      "de": [
+        "Gibt es in der Nähe ein Hotel?",
+        "Gibt es hier ein Hotel in der Nähe?",
+        "Ist hier in der Nähe ein Hotel?"
+      ],
+      "es": [
+        "¿Hay algún hotel por aquí cerca?",
+        "¿Hay un hotel cerca?",
+        "¿Hay algún hotel cerca?",
+        "¿Hay un hotel cerca de aquí?"
+      ],
+      "tr": [
+        "Yakınlarda otel var mı?",
+        "Buralarda bir otel var mı?",
+        "Buralarda otel var mı?",
+        "Buraya yakın bir otel var mı?"
+      ]
+    }
+  },
+  {
+    "id": "town.supermarket-near-here",
+    "topic": "town",
+    "texts": {
+      "en": [
+        {
+          "text": "Is there a supermarket near here?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Gibt es hier in der Nähe einen Supermarkt?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Hay un supermercado por aquí cerca?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Yakınlarda bir süpermarket var mı?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Is there a supermarket nearby?",
+        "Is there a supermarket around here?",
+        "Is there a supermarket close by?"
+      ],
+      "de": [
+        "Gibt es in der Nähe einen Supermarkt?",
+        "Gibt es hier einen Supermarkt in der Nähe?",
+        "Ist hier in der Nähe ein Supermarkt?"
+      ],
+      "es": [
+        "¿Hay algún supermercado por aquí cerca?",
+        "¿Hay un supermercado cerca?",
+        "¿Hay algún supermercado cerca?",
+        "¿Hay un supermercado cerca de aquí?"
+      ],
+      "tr": [
+        "Yakınlarda süpermarket var mı?",
+        "Buralarda bir süpermarket var mı?",
+        "Buraya yakın bir süpermarket var mı?"
       ]
     }
   },
@@ -857,6 +1416,150 @@
     }
   },
   {
+    "id": "travel.one-ticket",
+    "topic": "town",
+    "texts": {
+      "en": [
+        {
+          "text": "One ticket, please."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ein Ticket, bitte."
+        }
+      ],
+      "es": [
+        {
+          "text": "Un billete, por favor."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Bir bilet, lütfen."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "A ticket, please.",
+        "I'd like a ticket, please.",
+        "Can I have a ticket, please?"
+      ],
+      "de": [
+        "Eine Fahrkarte, bitte.",
+        "Einen Fahrschein, bitte.",
+        "Ich hätte gern ein Ticket."
+      ],
+      "es": [
+        "Quería un billete, por favor.",
+        "¿Me da un billete, por favor?",
+        "Un boleto, por favor."
+      ],
+      "tr": [
+        "Bir tane bilet, lütfen.",
+        "Bir bilet alabilir miyim?",
+        "Bir bilet istiyorum."
+      ]
+    }
+  },
+  {
+    "id": "travel.two-tickets",
+    "topic": "town",
+    "texts": {
+      "en": [
+        {
+          "text": "Two tickets, please."
+        }
+      ],
+      "de": [
+        {
+          "text": "Zwei Tickets, bitte."
+        }
+      ],
+      "es": [
+        {
+          "text": "Dos billetes, por favor."
+        }
+      ],
+      "tr": [
+        {
+          "text": "İki bilet, lütfen."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I'd like two tickets, please.",
+        "Can I have two tickets, please?",
+        "2 tickets, please."
+      ],
+      "de": [
+        "Zwei Fahrkarten, bitte.",
+        "Zwei Fahrscheine, bitte.",
+        "Ich hätte gern zwei Tickets."
+      ],
+      "es": [
+        "Quería dos billetes, por favor.",
+        "¿Me da dos billetes, por favor?",
+        "Dos boletos, por favor."
+      ],
+      "tr": [
+        "İki tane bilet, lütfen.",
+        "İki bilet alabilir miyim?",
+        "2 bilet, lütfen."
+      ]
+    }
+  },
+  {
+    "id": "travel.bus-ticket-price",
+    "topic": "town",
+    "texts": {
+      "en": [
+        {
+          "text": "How much is a bus ticket?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Was kostet eine Busfahrkarte?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Cuánto cuesta el billete de autobús?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Otobüs bileti ne kadar?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "How much does a bus ticket cost?",
+        "What does a bus ticket cost?",
+        "How much is the bus ticket?"
+      ],
+      "de": [
+        "Wie viel kostet eine Busfahrkarte?",
+        "Was kostet ein Busticket?",
+        "Wie viel kostet ein Busticket?",
+        "Wie teuer ist eine Busfahrkarte?"
+      ],
+      "es": [
+        "¿Cuánto cuesta un billete de autobús?",
+        "¿Cuánto vale el billete de autobús?",
+        "¿Cuánto cuesta el boleto de autobús?"
+      ],
+      "tr": [
+        "Bir otobüs bileti ne kadar?",
+        "Otobüs bileti kaç para?"
+      ]
+    }
+  },
+  {
     "id": "travel.single-or-return",
     "topic": "town",
     "texts": {
@@ -1216,6 +1919,232 @@
     }
   },
   {
+    "id": "travel.which-bus-to-the-centre",
+    "topic": "town",
+    "texts": {
+      "en": [
+        {
+          "text": "Which bus goes to the city centre?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Welcher Bus fährt ins Zentrum?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Qué autobús va al centro?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Şehir merkezine hangi otobüs gidiyor?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Which bus goes to the city center?",
+        "What bus goes to the city centre?",
+        "Which bus goes to the centre?",
+        "Which bus goes downtown?"
+      ],
+      "de": [
+        "Welcher Bus fährt in die Innenstadt?",
+        "Welcher Bus geht ins Zentrum?"
+      ],
+      "es": [
+        "¿Cuál es el autobús que va al centro?",
+        "¿Qué bus va al centro?"
+      ],
+      "tr": [
+        "Hangi otobüs şehir merkezine gidiyor?",
+        "Merkeze hangi otobüs gidiyor?",
+        "Hangi otobüs merkeze gidiyor?"
+      ]
+    }
+  },
+  {
+    "id": "travel.which-bus-to-the-station",
+    "topic": "town",
+    "texts": {
+      "en": [
+        {
+          "text": "Which bus goes to the train station?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Welcher Bus fährt zum Bahnhof?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Qué autobús va a la estación de tren?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Tren istasyonuna hangi otobüs gidiyor?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Which bus goes to the station?",
+        "What bus goes to the train station?",
+        "Which bus goes to the railway station?"
+      ],
+      "de": [
+        "Welcher Bus geht zum Bahnhof?"
+      ],
+      "es": [
+        "¿Qué autobús va a la estación?",
+        "¿Qué bus va a la estación de tren?"
+      ],
+      "tr": [
+        "Hangi otobüs tren istasyonuna gidiyor?",
+        "İstasyona hangi otobüs gidiyor?",
+        "Gara hangi otobüs gidiyor?"
+      ]
+    }
+  },
+  {
+    "id": "travel.which-bus-to-the-airport",
+    "topic": "town",
+    "texts": {
+      "en": [
+        {
+          "text": "Which bus goes to the airport?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Welcher Bus fährt zum Flughafen?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Qué autobús va al aeropuerto?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Havalimanına hangi otobüs gidiyor?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "What bus goes to the airport?"
+      ],
+      "de": [
+        "Welcher Bus geht zum Flughafen?"
+      ],
+      "es": [
+        "¿Cuál es el autobús que va al aeropuerto?",
+        "¿Qué bus va al aeropuerto?"
+      ],
+      "tr": [
+        "Havaalanına hangi otobüs gidiyor?",
+        "Hangi otobüs havalimanına gidiyor?",
+        "Hangi otobüs havaalanına gidiyor?"
+      ]
+    }
+  },
+  {
+    "id": "travel.where-is-the-bus-to-the-centre",
+    "topic": "town",
+    "texts": {
+      "en": [
+        {
+          "text": "Where does the bus to the city centre leave from?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Wo fährt der Bus ins Zentrum ab?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿De dónde sale el autobús al centro?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Şehir merkezine giden otobüs nereden kalkıyor?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Where does the bus to the city center leave from?",
+        "Where's the bus to the city centre?",
+        "Where is the bus to the city centre?",
+        "Where is the bus to the city center?"
+      ],
+      "de": [
+        "Wo ist der Bus ins Zentrum?",
+        "Wo fährt der Bus in die Innenstadt ab?"
+      ],
+      "es": [
+        "¿Desde dónde sale el autobús al centro?",
+        "¿Dónde está el autobús al centro?"
+      ],
+      "tr": [
+        "Merkeze giden otobüs nereden kalkıyor?",
+        "Şehir merkezine giden otobüs nerede?"
+      ]
+    }
+  },
+  {
+    "id": "travel.where-is-the-bus-to-the-airport",
+    "topic": "town",
+    "texts": {
+      "en": [
+        {
+          "text": "Where does the bus to the airport leave from?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Wo fährt der Bus zum Flughafen ab?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿De dónde sale el autobús al aeropuerto?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Havalimanına giden otobüs nereden kalkıyor?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Where's the bus to the airport?",
+        "Where is the bus to the airport?"
+      ],
+      "de": [
+        "Wo ist der Bus zum Flughafen?"
+      ],
+      "es": [
+        "¿Desde dónde sale el autobús al aeropuerto?",
+        "¿Dónde está el autobús al aeropuerto?"
+      ],
+      "tr": [
+        "Havaalanına giden otobüs nereden kalkıyor?",
+        "Havalimanı otobüsü nereden kalkıyor?",
+        "Havaalanı otobüsü nereden kalkıyor?",
+        "Havalimanına giden otobüs nerede?"
+      ]
+    }
+  },
+  {
     "id": "travel.change-trains",
     "topic": "town",
     "texts": {
@@ -1359,8 +2288,8 @@
     },
     "also": {
       "en": [
-        "Is this place free?",
-        "Is this seat available?"
+        "Is this seat available?",
+        "Excuse me, is this seat free?"
       ],
       "de": [
         "Ist dieser Platz frei?",
@@ -1558,24 +2487,19 @@
     "also": {
       "en": [
         "My suitcase didn't arrive.",
-        "My luggage hasn't arrived.",
-        "My suitcase has not come yet.",
-        "My luggage didn't arrive."
+        "My suitcase has not come yet."
       ],
       "de": [
-        "Mein Gepäck ist nicht angekommen.",
         "Mein Koffer ist nicht da.",
         "Mein Koffer fehlt."
       ],
       "es": [
         "No ha llegado mi maleta.",
-        "Mi equipaje no ha llegado.",
         "Mi maleta no llegó.",
         "Mi maleta no aparece."
       ],
       "tr": [
         "Valizim gelmedi.",
-        "Bagajım gelmedi.",
         "Benim bavulum gelmedi.",
         "Bavulum çıkmadı."
       ]
@@ -2154,6 +3078,266 @@
     }
   },
   {
+    "id": "travel.admission-ticket",
+    "topic": "town",
+    "texts": {
+      "en": [
+        {
+          "text": "One admission ticket, please."
+        }
+      ],
+      "de": [
+        {
+          "text": "Eine Eintrittskarte, bitte."
+        }
+      ],
+      "es": [
+        {
+          "text": "Una entrada, por favor."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Bir giriş bileti, lütfen."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "An entrance ticket, please.",
+        "One entry ticket, please."
+      ],
+      "de": [
+        "Ich hätte gern eine Eintrittskarte.",
+        "Ich möchte eine Eintrittskarte, bitte."
+      ],
+      "es": [
+        "Quería una entrada, por favor.",
+        "¿Me da una entrada, por favor?"
+      ],
+      "tr": [
+        "Bir giriş bileti alabilir miyim?",
+        "Bir giriş bileti istiyorum."
+      ]
+    }
+  },
+  {
+    "id": "travel.is-it-open-today",
+    "topic": "town",
+    "texts": {
+      "en": [
+        {
+          "text": "Is it open today?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Ist heute geöffnet?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Está abierto hoy?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Bugün açık mı?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Is this open today?"
+      ],
+      "de": [
+        "Ist heute offen?",
+        "Hat das heute geöffnet?",
+        "Hat das heute offen?",
+        "Hat das heute auf?"
+      ],
+      "es": [
+        "¿Hoy está abierto?",
+        "¿Abre hoy?",
+        "¿Hoy abre?"
+      ],
+      "tr": [
+        "Burası bugün açık mı?",
+        "Bugün açık mı acaba?"
+      ]
+    }
+  },
+  {
+    "id": "travel.when-does-it-open",
+    "topic": "town",
+    "texts": {
+      "en": [
+        {
+          "text": "When does it open?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Wann macht es auf?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Cuándo abre?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Ne zaman açılıyor?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "When does this open?"
+      ],
+      "de": [
+        "Wann öffnet es?",
+        "Wann wird geöffnet?"
+      ],
+      "es": [
+        "¿Esto cuándo abre?"
+      ],
+      "tr": [
+        "Ne zaman açılır?",
+        "Burası ne zaman açılıyor?"
+      ]
+    }
+  },
+  {
+    "id": "travel.what-time-does-it-open",
+    "topic": "town",
+    "texts": {
+      "en": [
+        {
+          "text": "What time does it open?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Um wie viel Uhr macht es auf?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿A qué hora abre?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Saat kaçta açılıyor?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "At what time does it open?",
+        "What time does this open?"
+      ],
+      "de": [
+        "Um wie viel Uhr öffnet es?",
+        "Um wie viel Uhr wird geöffnet?"
+      ],
+      "es": [
+        "¿Esto a qué hora abre?"
+      ],
+      "tr": [
+        "Kaçta açılıyor?",
+        "Saat kaçta açılır?"
+      ]
+    }
+  },
+  {
+    "id": "travel.when-does-it-close",
+    "topic": "town",
+    "texts": {
+      "en": [
+        {
+          "text": "When does it close?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Wann macht es zu?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Cuándo cierra?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Ne zaman kapanıyor?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "When does this close?"
+      ],
+      "de": [
+        "Wann schließt es?",
+        "Wann wird geschlossen?"
+      ],
+      "es": [
+        "¿Esto cuándo cierra?"
+      ],
+      "tr": [
+        "Ne zaman kapanır?",
+        "Burası ne zaman kapanıyor?"
+      ]
+    }
+  },
+  {
+    "id": "travel.what-time-does-it-close",
+    "topic": "town",
+    "texts": {
+      "en": [
+        {
+          "text": "What time does it close?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Um wie viel Uhr macht es zu?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿A qué hora cierra?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Saat kaçta kapanıyor?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "At what time does it close?",
+        "What time does this close?"
+      ],
+      "de": [
+        "Um wie viel Uhr schließt es?",
+        "Um wie viel Uhr wird geschlossen?"
+      ],
+      "es": [
+        "¿Esto a qué hora cierra?"
+      ],
+      "tr": [
+        "Kaçta kapanıyor?",
+        "Saat kaçta kapanır?"
+      ]
+    }
+  },
+  {
     "id": "hotel.any-rooms",
     "topic": "town",
     "texts": {
@@ -2192,7 +3376,6 @@
       "en": [
         "Do you have a room available?",
         "Do you have any rooms free?",
-        "Do you have a free room?",
         "Have you got any rooms available?",
         "Have you got a room free?",
         "Are there any rooms available?"
@@ -2473,20 +3656,16 @@
       ],
       "de": [
         "Um wie viel Uhr gibt es Frühstück?",
-        "Ab wann gibt es Frühstück?",
-        "Von wann bis wann gibt es Frühstück?",
         "Wann ist Frühstück?"
       ],
       "es": [
         "¿A qué hora se desayuna?",
         "¿A qué hora se sirve el desayuno?",
-        "¿Cuándo es el desayuno?",
-        "¿A partir de qué hora se puede desayunar?"
+        "¿Cuándo es el desayuno?"
       ],
       "tr": [
         "Kahvaltı kaçta?",
         "Kahvaltı ne zaman?",
-        "Kahvaltı saatleri nedir?",
         "Kahvaltı saat kaçta veriliyor?"
       ]
     }
@@ -2519,31 +3698,25 @@
     "also": {
       "en": [
         "What time is check-out?",
-        "When do I have to check out?",
         "What time is checkout?",
-        "When is check-out?",
         "What time do we have to check out?",
         "By what time do I have to check out?"
       ],
       "de": [
-        "Wann muss ich auschecken?",
-        "Bis wann muss man auschecken?",
         "Um wie viel Uhr muss ich auschecken?",
-        "Bis wann muss ich das Zimmer räumen?",
-        "Wann ist Check-out?"
+        "Bis wie viel Uhr muss ich auschecken?",
+        "Bis wann muss man auschecken?",
+        "Bis wann muss ich das Zimmer räumen?"
       ],
       "es": [
         "¿A qué hora hay que dejar la habitación?",
         "¿A qué hora es el check-out?",
-        "¿Hasta qué hora puedo dejar la habitación?",
-        "¿Cuándo tengo que dejar la habitación?"
+        "¿Hasta qué hora puedo dejar la habitación?"
       ],
       "tr": [
         "Odayı kaçta boşaltmam gerekiyor?",
-        "Check-out saat kaçta?",
         "Çıkış saati kaçta?",
-        "Odadan saat kaçta çıkmam gerekiyor?",
-        "Odayı ne zaman boşaltmam gerekiyor?"
+        "Odadan saat kaçta çıkmam gerekiyor?"
       ]
     }
   },
@@ -2608,7 +3781,7 @@
     "texts": {
       "en": [
         {
-          "text": "What's the wifi password?"
+          "text": "What's the Wi-Fi password?"
         }
       ],
       "de": [
@@ -2629,12 +3802,10 @@
     },
     "also": {
       "en": [
-        "What is the wifi password?",
-        "What's the wi-fi password?",
-        "What is the wi-fi password?",
-        "Could you give me the wifi password?",
-        "Can I have the wifi password?",
-        "What's the password for the wifi?"
+        "What is the Wi-Fi password?",
+        "Could you give me the Wi-Fi password?",
+        "Can I have the Wi-Fi password?",
+        "What's the password for the Wi-Fi?"
       ],
       "de": [
         "Wie lautet das WLAN-Passwort?",
@@ -2648,8 +3819,7 @@
         "¿Cuál es la clave del wifi?",
         "¿Me das la contraseña del wifi?",
         "¿Me da la contraseña del wifi?",
-        "¿Qué contraseña tiene el wifi?",
-        "¿Cuál es la contraseña del wi-fi?"
+        "¿Qué contraseña tiene el wifi?"
       ],
       "tr": [
         "Wifi şifresi ne?",
@@ -2736,14 +3906,13 @@
     "also": {
       "en": [
         "I lost my wallet.",
-        "I've lost my purse."
+        "I seem to have lost my wallet."
       ],
       "de": [
         "Ich habe meinen Geldbeutel verloren.",
         "Ich habe meine Geldbörse verloren.",
         "Ich habe meine Brieftasche verloren.",
-        "Mein Portemonnaie ist weg.",
-        "Ich habe mein Portmonee verloren."
+        "Mein Portemonnaie ist weg."
       ],
       "es": [
         "He perdido mi cartera.",
@@ -2841,8 +4010,7 @@
         "Somebody stole my wallet.",
         "Someone has stolen my wallet.",
         "Someone stole my wallet.",
-        "They stole my wallet.",
-        "My purse has been stolen."
+        "They stole my wallet."
       ],
       "de": [
         "Mein Geldbeutel wurde gestohlen.",
@@ -2969,6 +4137,54 @@
         "En yakın polis karakolu nerede?",
         "En yakın karakol ne tarafta?",
         "En yakın polis merkezi nerede?"
+      ]
+    }
+  },
+  {
+    "id": "police.police-station",
+    "topic": "town",
+    "texts": {
+      "en": [
+        {
+          "text": "Where's the police station?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Wo ist die Polizeiwache?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Dónde está la comisaría?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Karakol nerede?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Where is the police station?",
+        "Excuse me, where's the police station?"
+      ],
+      "de": [
+        "Wo ist die Polizeistation?",
+        "Wo ist hier die Polizeiwache?",
+        "Wo ist das Polizeirevier?",
+        "Wo finde ich die Polizeiwache?"
+      ],
+      "es": [
+        "¿Dónde está la comisaría de policía?",
+        "¿Dónde queda la comisaría?",
+        "¿Dónde está la estación de policía?"
+      ],
+      "tr": [
+        "Polis karakolu nerede?",
+        "Karakol ne tarafta?",
+        "Polis merkezi nerede?"
       ]
     }
   },

@@ -29,15 +29,12 @@
         "How much does this cost?",
         "How much is it?",
         "How much does it cost?",
-        "How much is that?",
-        "How much does that cost?",
         "What does this cost?",
         "How much are you asking for this?"
       ],
       "de": [
         "Wie viel kostet das?",
         "Was kostet das hier?",
-        "Wieviel kostet das?",
         "Wie teuer ist das?",
         "Was kostet es?",
         "Wie viel kostet das hier?"
@@ -48,7 +45,6 @@
         "¿Cuánto vale?",
         "¿Qué precio tiene esto?",
         "¿Qué precio tiene?",
-        "¿Cuánto cuesta eso?",
         "¿Esto cuánto cuesta?"
       ],
       "tr": [
@@ -644,8 +640,7 @@
         "¿Puedo probármelo?",
         "¿Me puedo probar esto?",
         "¿Puedo probarme esto?",
-        "¿Me lo podría probar?",
-        "¿Me lo puedo medir?"
+        "¿Me lo podría probar?"
       ],
       "tr": [
         "Bunu üzerimde deneyebilir miyim?",
@@ -720,12 +715,12 @@
       ],
       "de": [
         {
-          "text": "Das passt mir nicht."
+          "text": "Die Größe passt mir nicht."
         }
       ],
       "es": [
         {
-          "text": "No me queda bien."
+          "text": "No es de mi talla."
         }
       ],
       "tr": [
@@ -741,20 +736,15 @@
         "This doesn't fit."
       ],
       "de": [
-        "Es passt mir nicht.",
-        "Das passt nicht.",
-        "Es passt nicht."
+        "Das ist nicht meine Größe.",
+        "Die Größe passt nicht."
       ],
       "es": [
-        "Esto no me queda bien.",
-        "No me está bien.",
-        "No es de mi talla.",
-        "Esta no es mi talla."
+        "Esta no es mi talla.",
+        "No es mi talla."
       ],
       "tr": [
-        "Bana olmuyor.",
         "Bu bana olmadı.",
-        "Bana olmadı.",
         "Üzerime olmuyor."
       ]
     }
@@ -1042,7 +1032,6 @@
     },
     "also": {
       "en": [
-        "Are you open on Sunday?",
         "Do you open on Sundays?",
         "Are you open Sundays?",
         "Is the shop open on Sundays?"
@@ -1051,20 +1040,14 @@
         "Haben Sie sonntags offen?",
         "Haben Sie sonntags auf?",
         "Habt ihr sonntags offen?",
-        "Habt ihr sonntags auf?",
-        "Haben Sie am Sonntag geöffnet?",
-        "Ist am Sonntag geöffnet?"
+        "Habt ihr sonntags auf?"
       ],
       "es": [
         "¿Está abierto los domingos?",
-        "¿Abren el domingo?",
-        "¿Abrís el domingo?",
         "¿Están abiertos los domingos?"
       ],
       "tr": [
-        "Pazar günü açık mısınız?",
         "Pazarları açık mısınız?",
-        "Pazar açık mısınız?",
         "Pazar günleri açık mı?"
       ]
     }
@@ -1340,7 +1323,6 @@
       "de": [
         "Ich würde das gern zurückgeben.",
         "Kann ich das zurückgeben?",
-        "Ich möchte das gerne zurückgeben.",
         "Ich will das zurückgeben."
       ],
       "es": [
@@ -1351,7 +1333,6 @@
         "Vengo a devolver esto."
       ],
       "tr": [
-        "Bunu geri vermek istiyorum.",
         "Bunu iade edebilir miyim?",
         "İade etmek istiyorum bunu.",
         "Bu ürünü iade etmek istiyorum."
@@ -1364,7 +1345,7 @@
     "texts": {
       "en": [
         {
-          "text": "I'd like to exchange this item."
+          "text": "I'd like to exchange this, please."
         }
       ],
       "de": [
@@ -1374,7 +1355,7 @@
       ],
       "es": [
         {
-          "text": "Quisiera cambiar este artículo."
+          "text": "Quisiera cambiar esto."
         }
       ],
       "tr": [
@@ -1389,19 +1370,20 @@
         "I would like to exchange this.",
         "I want to exchange this.",
         "Can I exchange this?",
-        "Could I exchange this, please?"
+        "Could I exchange this, please?",
+        "I'd like to exchange this item."
       ],
       "de": [
         "Ich würde das gern umtauschen.",
         "Kann ich das umtauschen?",
-        "Ich möchte das gerne umtauschen.",
         "Ich will das umtauschen."
       ],
       "es": [
         "Quiero cambiar este artículo.",
         "Quería cambiar este artículo.",
         "¿Puedo cambiar este artículo?",
-        "Me gustaría cambiar este artículo."
+        "Me gustaría cambiar este artículo.",
+        "Quisiera cambiar este artículo."
       ],
       "tr": [
         "Bu ürünü değiştirebilir miyim?",
@@ -1460,7 +1442,6 @@
       "tr": [
         "Paramın iadesini alabilir miyim?",
         "Para iadesi alabilir miyim?",
-        "Para iadesi yapıyor musunuz?",
         "Paramı iade edebilir misiniz?"
       ]
     }
@@ -1933,7 +1914,6 @@
         "Do you have change?",
         "Have you got any change?",
         "Have you got change?",
-        "Do you have any coins?",
         "Do you have small change?"
       ],
       "de": [
@@ -1945,9 +1925,7 @@
       "es": [
         "¿Llevas suelto?",
         "¿Lleva suelto?",
-        "¿Tienes algo suelto?",
-        "¿Tienes monedas?",
-        "¿Tiene monedas?"
+        "¿Tienes algo suelto?"
       ],
       "tr": [
         "Bozukluğun var mı?",

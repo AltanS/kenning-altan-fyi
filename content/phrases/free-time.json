@@ -244,7 +244,6 @@
       ],
       "de": [
         "Gehen wir einen Kaffee trinken?",
-        "Lust auf einen Kaffee?",
         "Sollen wir einen Kaffee trinken gehen?",
         "Wollen wir Kaffee trinken gehen?",
         "Hast du Lust, einen Kaffee trinken zu gehen?"
@@ -252,14 +251,10 @@
       "es": [
         "¿Nos tomamos un café?",
         "¿Quieres ir a tomar un café?",
-        "¿Te apetece un café?",
         "¿Tomamos un café?",
-        "¿Quieres tomar un café?",
         "¿Te apetece ir a tomar un café?"
       ],
       "tr": [
-        "Bir kahve içelim mi?",
-        "Kahve içelim mi?",
         "Gidip bir kahve içelim mi?",
         "Kahve içmeye gitmek ister misin?",
         "Kahve içmeye ne dersin?"
@@ -416,7 +411,7 @@
           "register": "informal"
         },
         {
-          "text": "¿Se quiere venir?",
+          "text": "¿Quiere venir con nosotros?",
           "register": "formal"
         }
       ],
@@ -451,7 +446,6 @@
         "¿Te vienes?",
         "¿Quieres venir?",
         "¿Quieres venir con nosotros?",
-        "¿Quiere venir con nosotros?",
         "¿Te apetece venir?",
         "¿Quieres venirte?"
       ],
@@ -496,10 +490,8 @@
         "I'd really like to!"
       ],
       "de": [
-        "Das würde ich sehr gerne!",
         "Ja, das würde ich sehr gern!",
-        "Das würde ich gern!",
-        "Das würde ich gerne machen!"
+        "Das würde ich gern!"
       ],
       "es": [
         "¡Sí, me encantaría!",
@@ -1184,7 +1176,6 @@
       "tr": [
         "Şu an ne yapıyorsun?",
         "Şu an ne yapıyorsunuz?",
-        "Napıyorsun?",
         "Sen ne yapıyorsun?"
       ]
     }
@@ -1364,29 +1355,20 @@
       "en": [
         "What do you like doing in your free time?",
         "What do you like to do in your free time?",
-        "What do you do in your spare time?",
-        "What are your hobbies?",
-        "Do you have any hobbies?"
+        "What do you do in your spare time?"
       ],
       "de": [
         "Was machst du gern in deiner Freizeit?",
-        "Was machen Sie gern in Ihrer Freizeit?",
-        "Was sind deine Hobbys?",
-        "Was sind Ihre Hobbys?",
-        "Welche Hobbys hast du?"
+        "Was machen Sie gern in Ihrer Freizeit?"
       ],
       "es": [
         "¿Qué te gusta hacer en tu tiempo libre?",
-        "¿Qué le gusta hacer en su tiempo libre?",
-        "¿Cuáles son tus aficiones?",
-        "¿Qué aficiones tienes?"
+        "¿Qué le gusta hacer en su tiempo libre?"
       ],
       "tr": [
         "Boş zamanlarında neler yaparsın?",
         "Boş zamanlarınızda neler yaparsınız?",
-        "Boş vakitlerinde ne yaparsın?",
-        "Hobilerin neler?",
-        "Hobileriniz neler?"
+        "Boş vakitlerinde ne yaparsın?"
       ]
     }
   },
@@ -1401,7 +1383,7 @@
       ],
       "de": [
         {
-          "text": "Ich bin unterwegs."
+          "text": "Ich bin auf dem Weg."
         }
       ],
       "es": [
@@ -1423,10 +1405,7 @@
         "I'm on my way now."
       ],
       "de": [
-        "Bin unterwegs.",
-        "Ich bin auf dem Weg.",
         "Bin auf dem Weg.",
-        "Ich bin schon unterwegs.",
         "Ich bin schon auf dem Weg."
       ],
       "es": [

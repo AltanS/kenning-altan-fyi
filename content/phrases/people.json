@@ -184,7 +184,7 @@
       ],
       "tr": [
         "Ben İngiltere'denim.",
-        "İngiltere'den geliyorum."
+        "Memleketim İngiltere."
       ]
     }
   },
@@ -228,9 +228,7 @@
       ],
       "tr": [
         "Ben Almanya'danım.",
-        "Almanyalıyım.",
-        "Ben Almanyalıyım.",
-        "Almanya'dan geliyorum."
+        "Memleketim Almanya."
       ]
     }
   },
@@ -275,8 +273,7 @@
       "tr": [
         "Ben İspanya'danım.",
         "İspanyalıyım.",
-        "Ben İspanyalıyım.",
-        "İspanya'dan geliyorum."
+        "Ben İspanyalıyım."
       ]
     }
   },
@@ -323,8 +320,7 @@
       "tr": [
         "Ben Türkiye'denim.",
         "Türkiyeliyim.",
-        "Ben Türkiyeliyim.",
-        "Türkiye'den geliyorum."
+        "Ben Türkiyeliyim."
       ]
     }
   },
@@ -371,8 +367,7 @@
     "also": {
       "en": [
         "Where are you living?",
-        "Where do you live now?",
-        "Where are you living now?"
+        "Whereabouts do you live?"
       ],
       "de": [
         "Wo lebst du?",
@@ -637,7 +632,6 @@
       "es": [
         "¿Tiene hermanos?",
         "¿Tienes hermanos o hermanas?",
-        "¿Tienes algún hermano?",
         "¿Tú tienes hermanos?",
         "¿Tenéis hermanos?"
       ],
@@ -743,6 +737,52 @@
       "tr": [
         "Bu karım.",
         "Sizi karımla tanıştırayım."
+      ]
+    }
+  },
+  {
+    "id": "people.we-are-married",
+    "topic": "people",
+    "texts": {
+      "en": [
+        {
+          "text": "We're married."
+        }
+      ],
+      "de": [
+        {
+          "text": "Wir sind verheiratet."
+        }
+      ],
+      "es": [
+        {
+          "text": "Somos matrimonio."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Biz evliyiz."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "We are a married couple.",
+        "The two of us are married."
+      ],
+      "de": [
+        "Wir sind ein Ehepaar.",
+        "Wir beide sind verheiratet."
+      ],
+      "es": [
+        "Somos un matrimonio.",
+        "Estamos casados.",
+        "Estamos casadas."
+      ],
+      "tr": [
+        "İkimiz evliyiz.",
+        "Bu eşim.",
+        "Bu benim eşim."
       ]
     }
   },
@@ -1083,8 +1123,7 @@
         "I do love you."
       ],
       "de": [
-        "Ich lieb dich.",
-        "Ich hab dich lieb."
+        "Ich lieb dich."
       ],
       "es": [
         "Te amo.",
@@ -1173,7 +1212,6 @@
     },
     "also": {
       "en": [
-        "Would you marry me?",
         "Do you want to marry me?",
         "Marry me!"
       ],
@@ -1183,8 +1221,7 @@
       ],
       "es": [
         "¿Te quieres casar conmigo?",
-        "¿Te casas conmigo?",
-        "¿Te casarías conmigo?"
+        "¿Te casas conmigo?"
       ],
       "tr": [
         "Benimle evlenmek ister misin?",
@@ -1396,8 +1433,7 @@
         "İrtibatta kalalım!",
         "İletişimi koparmayalım!",
         "Bağlantıyı koparmayalım!",
-        "İrtibatı koparmayalım!",
-        "Haberleşelim!"
+        "İrtibatı koparmayalım!"
       ]
     }
   },
@@ -1500,7 +1536,7 @@
       "en": [
         "Sorry, I'm not interested.",
         "I'm not interested, thank you.",
-        "No thanks, I'm not interested.",
+        "No, thanks, I'm not interested.",
         "I'm not interested, thanks."
       ],
       "de": [
@@ -1571,7 +1607,8 @@
         "¡Te felicito!",
         "¡Le felicito!",
         "¡Mis felicitaciones!",
-        "¡Muchas felicitaciones!"
+        "¡Muchas felicitaciones!",
+        "¡Felicidades!"
       ],
       "tr": [
         "Tebrik ederim!",

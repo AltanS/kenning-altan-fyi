@@ -95,27 +95,31 @@
         "A table for 2, please.",
         "A table for two people, please.",
         "We'd like a table for two, please.",
-        "Could we have a table for two, please?"
+        "Could we have a table for two, please?",
+        "A table for two."
       ],
       "de": [
         "Ein Tisch für zwei, bitte.",
         "Einen Tisch für zwei Personen, bitte.",
         "Einen Tisch für 2, bitte.",
         "Wir hätten gern einen Tisch für zwei.",
-        "Wir möchten einen Tisch für zwei Personen."
+        "Wir möchten einen Tisch für zwei Personen.",
+        "Einen Tisch für zwei."
       ],
       "es": [
         "Mesa para dos, por favor.",
         "Una mesa para dos personas, por favor.",
         "Una mesa para 2, por favor.",
         "Queríamos una mesa para dos.",
-        "Queremos una mesa para dos, por favor."
+        "Queremos una mesa para dos, por favor.",
+        "Una mesa para dos."
       ],
       "tr": [
         "İki kişilik masa, lütfen.",
         "2 kişilik bir masa, lütfen.",
         "İki kişilik bir masa istiyoruz.",
-        "İki kişilik bir masa alabilir miyiz?"
+        "İki kişilik bir masa alabilir miyiz?",
+        "İki kişilik bir masa."
       ]
     }
   },
@@ -267,8 +271,7 @@
       "de": [
         "Ich möchte einen Tisch für heute Abend reservieren.",
         "Ich würde gern für heute Abend einen Tisch reservieren.",
-        "Kann ich für heute Abend einen Tisch reservieren?",
-        "Ich würde gerne einen Tisch für heute Abend reservieren."
+        "Kann ich für heute Abend einen Tisch reservieren?"
       ],
       "es": [
         "Quiero reservar una mesa para esta noche.",
@@ -395,8 +398,7 @@
         "¿Tiene la carta en inglés?",
         "¿Tienen carta en inglés?",
         "¿Hay carta en inglés?",
-        "¿Tienen una carta en inglés?",
-        "¿Tienen el menú en inglés?"
+        "¿Tienen una carta en inglés?"
       ],
       "tr": [
         "İngilizce menünüz var mı?",
@@ -443,7 +445,6 @@
         "Wir möchten bestellen.",
         "Wir würden gern bestellen.",
         "Können wir bitte bestellen?",
-        "Wir würden gerne bestellen.",
         "Können wir bestellen?"
       ],
       "es": [
@@ -687,7 +688,6 @@
         "Ich möchte einen Kaffee, bitte.",
         "Ich nehme einen Kaffee.",
         "Kann ich bitte einen Kaffee haben?",
-        "Ich hätte gerne einen Kaffee.",
         "Für mich einen Kaffee, bitte."
       ],
       "es": [
@@ -970,15 +970,13 @@
         "Is there any meat in this?"
       ],
       "de": [
-        "Enthält das Fleisch?",
-        "Ist da Fleisch dabei?",
         "Ist darin Fleisch?",
         "Ist in dem Gericht Fleisch?",
-        "Ist Fleisch drin?"
+        "Ist Fleisch drin?",
+        "Ist da Fleisch enthalten?"
       ],
       "es": [
         "¿Esto lleva carne?",
-        "¿Tiene carne?",
         "¿Esto tiene carne?",
         "¿Contiene carne?",
         "¿El plato lleva carne?"
@@ -997,22 +995,22 @@
     "texts": {
       "en": [
         {
-          "text": "Are there nuts in it?"
+          "text": "Are there nuts in it, such as hazelnuts, walnuts or almonds?"
         }
       ],
       "de": [
         {
-          "text": "Sind da Nüsse drin?"
+          "text": "Sind da Nüsse drin, zum Beispiel Haselnüsse, Walnüsse oder Mandeln?"
         }
       ],
       "es": [
         {
-          "text": "¿Lleva frutos secos?"
+          "text": "¿Lleva frutos secos, como avellanas, nueces o almendras?"
         }
       ],
       "tr": [
         {
-          "text": "İçinde kuruyemiş var mı?"
+          "text": "İçinde fındık, ceviz, badem gibi kuru yemiş var mı?"
         }
       ]
     },
@@ -1023,24 +1021,74 @@
         "Does it contain nuts?",
         "Does this contain nuts?",
         "Does it have nuts in it?",
-        "Are there nuts in this?"
+        "Are there nuts in this?",
+        "Are there nuts in it?"
       ],
       "de": [
-        "Enthält das Nüsse?",
         "Sind in dem Gericht Nüsse?",
         "Sind darin Nüsse?",
-        "Sind da Nüsse dabei?"
+        "Sind da Nüsse drin?",
+        "Sind da Nüsse enthalten?",
+        "Enthält es Nüsse?"
       ],
       "es": [
-        "¿Esto lleva frutos secos?",
-        "¿Tiene frutos secos?",
-        "¿Contiene frutos secos?",
-        "¿Esto tiene frutos secos?"
+        "¿Esto lleva frutos secos, como avellanas, nueces o almendras?",
+        "¿Contiene frutos secos, como avellanas, nueces o almendras?",
+        "¿Hay frutos secos en esto, como avellanas, nueces o almendras?"
       ],
       "tr": [
-        "Bunun içinde kuruyemiş var mı?",
-        "Bunda kuruyemiş var mı?",
-        "Kuruyemiş var mı içinde?"
+        "Bunun içinde fındık, ceviz, badem gibi kuru yemiş var mı?",
+        "İçinde fındık, ceviz, badem gibi kuruyemiş var mı?",
+        "İçinde fındık, ceviz veya badem var mı?"
+      ]
+    }
+  },
+  {
+    "id": "food.are-there-peanuts-in-it",
+    "topic": "food",
+    "texts": {
+      "en": [
+        {
+          "text": "Are there peanuts in it?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Sind da Erdnüsse drin?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Lleva cacahuetes?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "İçinde yer fıstığı var mı?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Are there any peanuts in it?",
+        "Are there peanuts in this?",
+        "Does it contain peanuts?",
+        "Does this contain peanuts?"
+      ],
+      "de": [
+        "Sind darin Erdnüsse?",
+        "Sind da Erdnüsse enthalten?",
+        "Enthält es Erdnüsse?"
+      ],
+      "es": [
+        "¿Esto lleva cacahuetes?",
+        "¿Contiene cacahuetes?",
+        "¿Lleva maní?",
+        "¿Contiene maní?"
+      ],
+      "tr": [
+        "Bunun içinde yer fıstığı var mı?",
+        "Bunda yer fıstığı var mı?"
       ]
     }
   },
@@ -1079,13 +1127,12 @@
         "Is there any milk in this?"
       ],
       "de": [
-        "Enthält das Milch?",
         "Ist darin Milch?",
-        "Ist da Milch dabei?"
+        "Ist da Milch enthalten?",
+        "Enthält es Milch?"
       ],
       "es": [
         "¿Esto lleva leche?",
-        "¿Tiene leche?",
         "¿Contiene leche?",
         "¿Esto tiene leche?"
       ],
@@ -1102,47 +1149,45 @@
     "texts": {
       "en": [
         {
-          "text": "I'm allergic to nuts."
+          "text": "I'm allergic to nuts, such as hazelnuts, walnuts and almonds."
         }
       ],
       "de": [
         {
-          "text": "Ich bin allergisch gegen Nüsse."
+          "text": "Ich bin allergisch gegen Nüsse, zum Beispiel Haselnüsse, Walnüsse und Mandeln."
         }
       ],
       "es": [
         {
-          "text": "Tengo alergia a los frutos secos."
+          "text": "Tengo alergia a los frutos secos, como avellanas, nueces y almendras."
         }
       ],
       "tr": [
         {
-          "text": "Kuruyemişe alerjim var."
+          "text": "Fındık, ceviz, badem gibi kuru yemişlere alerjim var."
         }
       ]
     },
     "also": {
       "en": [
         "I have a nut allergy.",
-        "I've got a nut allergy."
+        "I've got a nut allergy.",
+        "I'm allergic to nuts."
       ],
       "de": [
         "Ich habe eine Nussallergie.",
         "Ich bin gegen Nüsse allergisch.",
         "Ich hab eine Nussallergie.",
-        "Ich habe eine Allergie gegen Nüsse."
+        "Ich habe eine Allergie gegen Nüsse.",
+        "Ich bin allergisch gegen Nüsse."
       ],
       "es": [
-        "Soy alérgico a los frutos secos.",
-        "Soy alérgica a los frutos secos.",
-        "Me dan alergia los frutos secos.",
-        "Los frutos secos me dan alergia."
+        "Soy alérgico a los frutos secos, como avellanas, nueces y almendras.",
+        "Soy alérgica a los frutos secos, como avellanas, nueces y almendras."
       ],
       "tr": [
-        "Kuruyemişlere alerjim var.",
-        "Benim kuruyemişe alerjim var.",
-        "Kuruyemiş alerjim var.",
-        "Benim kuruyemiş alerjim var."
+        "Fındık, ceviz, badem gibi kuruyemişlere alerjim var.",
+        "Fındığa, cevize, bademe alerjim var."
       ]
     }
   },
@@ -1196,6 +1241,51 @@
     }
   },
   {
+    "id": "food.allergic-to-nuts-and-peanuts",
+    "topic": "food",
+    "texts": {
+      "en": [
+        {
+          "text": "I'm allergic to nuts and peanuts."
+        }
+      ],
+      "de": [
+        {
+          "text": "Ich bin allergisch gegen Nüsse und Erdnüsse."
+        }
+      ],
+      "es": [
+        {
+          "text": "Tengo alergia a los frutos secos y a los cacahuetes."
+        }
+      ],
+      "tr": [
+        {
+          "text": "Kuru yemişlere ve yer fıstığına alerjim var."
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "I'm allergic to peanuts and nuts.",
+        "I have a nut and peanut allergy."
+      ],
+      "de": [
+        "Ich bin gegen Nüsse und Erdnüsse allergisch.",
+        "Ich bin allergisch gegen Erdnüsse und Nüsse."
+      ],
+      "es": [
+        "Soy alérgico a los frutos secos y a los cacahuetes.",
+        "Soy alérgica a los frutos secos y a los cacahuetes.",
+        "Tengo alergia a los frutos secos y al maní."
+      ],
+      "tr": [
+        "Kuruyemişe ve yer fıstığına alerjim var.",
+        "Yer fıstığına ve kuru yemişlere alerjim var."
+      ]
+    }
+  },
+  {
     "id": "food.food-allergy",
     "topic": "food",
     "texts": {
@@ -1232,8 +1322,7 @@
       ],
       "es": [
         "Tengo alergia alimentaria.",
-        "Padezco una alergia alimentaria.",
-        "Sufro una alergia alimentaria."
+        "Padezco una alergia alimentaria."
       ],
       "tr": [
         "Benim gıda alerjim var.",
@@ -1326,7 +1415,6 @@
     },
     "also": {
       "en": [
-        "Do you have anything gluten free?",
         "Do you have something gluten-free?",
         "Is there anything gluten-free?",
         "Have you got anything gluten-free?",
@@ -1394,14 +1482,14 @@
       "es": [
         "¿Esto es picante?",
         "¿Está picante?",
-        "¿Esto pica?",
         "¿Es picante este plato?"
       ],
       "tr": [
         "Acılı mı?",
         "Acılı mı bu?",
         "Bu yemek acılı mı?",
-        "Yemek acılı mı?"
+        "Yemek acılı mı?",
+        "Bu acı mı?"
       ]
     }
   },
@@ -1459,7 +1547,7 @@
     "texts": {
       "en": [
         {
-          "text": "Without ice, please."
+          "text": "No ice, please."
         }
       ],
       "de": [
@@ -1480,9 +1568,9 @@
     },
     "also": {
       "en": [
-        "No ice, please.",
         "Please, no ice.",
-        "I'd like it without ice, please."
+        "I'd like it without ice, please.",
+        "Without ice, please."
       ],
       "de": [
         "Bitte ohne Eis.",
@@ -1560,7 +1648,7 @@
     "texts": {
       "en": [
         {
-          "text": "For here or to take away?"
+          "text": "Eat in or take away?"
         }
       ],
       "de": [
@@ -1575,17 +1663,22 @@
       ],
       "tr": [
         {
-          "text": "Burada mı yenecek, paket mi olsun?"
+          "text": "Burada mı yiyeceksin, paket mi olsun?",
+          "register": "informal"
+        },
+        {
+          "text": "Burada mı yiyeceksiniz, paket mi olsun?",
+          "register": "formal"
         }
       ]
     },
     "also": {
       "en": [
         "For here or to go?",
-        "Eat in or take away?",
         "Is that for here or to take away?",
         "Is that for here or to go?",
-        "Is that to eat in or take away?"
+        "Is that to eat in or take away?",
+        "For here or to take away?"
       ],
       "de": [
         "Hier essen oder mitnehmen?",
@@ -1600,9 +1693,9 @@
       ],
       "tr": [
         "Burada mı, paket mi?",
-        "Burada mı yiyeceksiniz, paket mi olsun?",
         "Paket mi, burada mı?",
-        "Burada mı yiyeceksin, paket mi?"
+        "Burada mı yiyeceksin, paket mi?",
+        "Burada mı yenecek, paket mi olsun?"
       ]
     }
   },
@@ -1633,7 +1726,6 @@
     },
     "also": {
       "en": [
-        "Bon appetit!",
         "Enjoy your food!",
         "Enjoy your lunch!",
         "Enjoy your dinner!"
@@ -1737,11 +1829,11 @@
       ],
       "tr": [
         {
-          "text": "Ellerine sağlık, çok güzel olmuş.",
+          "text": "Ellerine sağlık, çok lezzetli olmuş.",
           "register": "informal"
         },
         {
-          "text": "Ellerinize sağlık, çok güzel olmuş.",
+          "text": "Ellerinize sağlık, çok lezzetli olmuş.",
           "register": "formal"
         }
       ]
@@ -1767,12 +1859,9 @@
         "Muchas gracias por la comida, estaba muy rica."
       ],
       "tr": [
-        "Ellerine sağlık.",
-        "Ellerinize sağlık.",
-        "Eline sağlık.",
-        "Elinize sağlık.",
-        "Eline sağlık, çok güzel olmuş.",
-        "Ellerine sağlık, çok lezzetli olmuş."
+        "Eline sağlık, çok lezzetli olmuş.",
+        "Ellerine sağlık, yemek çok lezzetliydi.",
+        "Ellerinize sağlık, yemekler çok lezzetliydi."
       ]
     }
   },
@@ -1805,7 +1894,6 @@
       "en": [
         "Can I pay with a card?",
         "Could I pay by card?",
-        "Can I pay by credit card?",
         "Can I pay with card?",
         "Do you take cards?",
         "Do you accept cards?",
@@ -1828,7 +1916,6 @@
         "¿Podría pagar con tarjeta?"
       ],
       "tr": [
-        "Kredi kartıyla ödeyebilir miyim?",
         "Kart geçiyor mu?",
         "Kart ile ödeyebilir miyim?",
         "Kartla ödeme yapabilir miyim?",
@@ -1927,15 +2014,12 @@
     "also": {
       "en": [
         "You can keep the change.",
-        "Please keep the change.",
-        "The rest is for you."
+        "Please keep the change."
       ],
       "de": [
         "Das stimmt so.",
-        "Der Rest ist für Sie.",
         "Behalten Sie den Rest.",
-        "Behalte den Rest.",
-        "Der Rest ist für dich."
+        "Behalte den Rest."
       ],
       "es": [
         "Quédate el cambio.",
@@ -1957,7 +2041,7 @@
     "texts": {
       "en": [
         {
-          "text": "I think there's a mistake in the bill."
+          "text": "I think there's a mistake on the bill."
         }
       ],
       "de": [
@@ -1979,11 +2063,11 @@
     "also": {
       "en": [
         "I think there is a mistake in the bill.",
-        "I think there's a mistake on the bill.",
         "There's a mistake in the bill.",
         "I think the bill is wrong.",
         "I think there's a mistake on the check.",
-        "I think there's an error in the bill."
+        "I think there's an error in the bill.",
+        "I think there's a mistake in the bill."
       ],
       "de": [
         "Die Rechnung stimmt nicht.",
@@ -2102,7 +2186,6 @@
       ],
       "es": [
         "Mi comida está fría.",
-        "El plato está frío.",
         "Esta comida está fría."
       ],
       "tr": [
@@ -2543,13 +2626,10 @@
       "de": [
         "Was willst du trinken?",
         "Was wollen Sie trinken?",
-        "Was trinkst du?",
-        "Was trinken Sie?",
         "Was darf es zu trinken sein?",
         "Was möchtet ihr trinken?"
       ],
       "es": [
-        "¿Qué quieres tomar?",
         "¿Y para beber?",
         "¿Qué te apetece beber?",
         "¿Qué le apetece beber?",

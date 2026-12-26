@@ -315,7 +315,7 @@
       "tr": [
         "Hava bugün çok sıcak.",
         "Bugün çok sıcak.",
-        "Bugün hava ne kadar sıcak."
+        "Bugün hava ne kadar da sıcak."
       ]
     }
   },
@@ -364,7 +364,7 @@
       "tr": [
         "Hava bugün çok soğuk.",
         "Bugün çok soğuk.",
-        "Bugün hava ne kadar soğuk."
+        "Bugün hava ne kadar da soğuk."
       ]
     }
   },
@@ -495,7 +495,6 @@
     "also": {
       "en": [
         "I feel hot.",
-        "I'm really hot.",
         "I feel too hot.",
         "I'm boiling."
       ],

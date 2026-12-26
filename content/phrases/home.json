@@ -389,15 +389,12 @@
       "es": [
         "¡La comida está lista!",
         "¡Ya está la comida!",
-        "¡La cena está lista!",
-        "¡Ya está la cena!",
         "¡A la mesa!",
         "¡La comida ya está lista!"
       ],
       "tr": [
         "Yemekler hazır!",
         "Sofra hazır!",
-        "Akşam yemeği hazır!",
         "Yemek hazır, sofraya gelin!"
       ]
     }
@@ -429,8 +426,6 @@
     },
     "also": {
       "en": [
-        "I'm home.",
-        "I am home now.",
         "I'm at home now.",
         "I'm at home right now."
       ],
@@ -441,7 +436,6 @@
         "Ich bin gerade zu Hause."
       ],
       "es": [
-        "Ya estoy en casa.",
         "Yo estoy en casa.",
         "Ahora estoy en casa."
       ],
@@ -586,7 +580,6 @@
         "The heating doesn't work.",
         "The heating is broken.",
         "The heating's not working.",
-        "The heater isn't working.",
         "The heat isn't working.",
         "The heating has stopped working."
       ],
@@ -831,22 +824,22 @@
     "texts": {
       "en": [
         {
-          "text": "Are the bills included in the rent?"
+          "text": "Are electricity, heating and water included in the rent?"
         }
       ],
       "de": [
         {
-          "text": "Sind die Nebenkosten in der Miete enthalten?"
+          "text": "Sind Strom, Heizung und Wasser in der Miete enthalten?"
         }
       ],
       "es": [
         {
-          "text": "¿Están incluidos los gastos en el alquiler?"
+          "text": "¿Están incluidos la luz, la calefacción y el agua en el alquiler?"
         }
       ],
       "tr": [
         {
-          "text": "Faturalar kiraya dâhil mi?"
+          "text": "Elektrik, ısınma ve su kiraya dâhil mi?"
         }
       ]
     },
@@ -857,28 +850,27 @@
         "Are bills included in the rent?",
         "Are utilities included?",
         "Are utilities included in the rent?",
-        "Does the rent include bills?"
+        "Does the rent include bills?",
+        "Are the bills included in the rent?"
       ],
       "de": [
-        "Sind die Nebenkosten inklusive?",
-        "Sind die Nebenkosten schon dabei?",
-        "Sind die Nebenkosten inbegriffen?",
-        "Sind die Nebenkosten schon enthalten?",
-        "Ist die Miete inklusive Nebenkosten?"
+        "Sind Strom, Heizung und Wasser in der Miete drin?",
+        "Sind Strom, Heizung und Wasser in der Miete inbegriffen?",
+        "Ist die Miete inklusive Strom, Heizung und Wasser?"
       ],
       "es": [
-        "¿Los gastos están incluidos?",
-        "¿Están incluidos los gastos?",
-        "¿El alquiler incluye los gastos?",
-        "¿Entran los gastos en el alquiler?",
-        "¿Están los gastos incluidos en el alquiler?"
+        "¿El alquiler incluye la luz, la calefacción y el agua?",
+        "¿La luz, la calefacción y el agua están incluidas en el alquiler?",
+        "¿Entran la luz, la calefacción y el agua en el alquiler?"
       ],
       "tr": [
         "Faturalar kiraya dahil mi?",
         "Kiraya faturalar dahil mi?",
         "Faturalar dahil mi?",
         "Faturalar dâhil mi?",
-        "Kira faturalar dahil mi?"
+        "Kira faturalar dahil mi?",
+        "Faturalar kiraya dâhil mi?",
+        "Elektrik, ısınma ve su kiraya dahil mi?"
       ]
     }
   },
@@ -959,7 +951,7 @@
       ],
       "tr": [
         {
-          "text": "Ne zaman taşınabilirim?"
+          "text": "Daireye ne zaman taşınabilirim?"
         }
       ]
     },
@@ -982,9 +974,7 @@
         "¿A partir de cuándo me puedo mudar?"
       ],
       "tr": [
-        "Eve ne zaman taşınabilirim?",
-        "Daireye ne zaman taşınabilirim?",
-        "Ne zamandan itibaren taşınabilirim?"
+        "Eve ne zaman taşınabilirim?"
       ]
     }
   },
@@ -1030,8 +1020,7 @@
       "es": [
         "Me acabo de mudar.",
         "Acabo de mudarme.",
-        "Acabo de mudarme aquí.",
-        "Me he mudado hace poco."
+        "Acabo de mudarme aquí."
       ],
       "tr": [
         "Yeni taşındım.",
@@ -1155,7 +1144,6 @@
       ],
       "de": [
         "Tut mir leid wegen des Lärms.",
-        "Tut mir leid wegen dem Lärm.",
         "Es tut mir leid wegen des Lärms.",
         "Entschuldige den Lärm.",
         "Entschuldigen Sie den Lärm.",

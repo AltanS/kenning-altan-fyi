@@ -372,7 +372,7 @@
       ],
       "es": [
         {
-          "text": "Siento mucho oír eso."
+          "text": "Vaya, lo siento mucho."
         }
       ],
       "tr": [
@@ -398,7 +398,8 @@
         "Siento oír eso.",
         "Lamento oír eso.",
         "Lamento mucho oír eso.",
-        "Siento mucho escuchar eso."
+        "Siento mucho escuchar eso.",
+        "Siento mucho oír eso."
       ],
       "tr": [
         "Bunu duyduğuma çok üzüldüm.",
@@ -414,7 +415,7 @@
     "texts": {
       "en": [
         {
-          "text": "What a pity!"
+          "text": "What a shame!"
         }
       ],
       "de": [
@@ -435,10 +436,10 @@
     },
     "also": {
       "en": [
-        "What a shame!",
         "That's a shame!",
         "That's a pity!",
-        "That's too bad!"
+        "That's too bad!",
+        "What a pity!"
       ],
       "de": [
         "Das ist schade!",
@@ -604,7 +605,7 @@
       ],
       "es": [
         {
-          "text": "Sí, es verdad."
+          "text": "Sí, eso es."
         }
       ],
       "tr": [
@@ -618,23 +619,18 @@
         "That's right.",
         "That is right.",
         "That's correct.",
-        "Yes, that's correct.",
-        "That's true."
+        "Yes, that's correct."
       ],
       "de": [
         "Das stimmt.",
         "Das ist richtig.",
         "Ja, das ist richtig.",
-        "Ja, stimmt.",
-        "Das ist wahr."
+        "Ja, stimmt."
       ],
       "es": [
-        "Es verdad.",
-        "Es cierto.",
         "Sí, así es.",
         "Así es.",
-        "Sí, es cierto.",
-        "Sí, eso es."
+        "Eso es."
       ],
       "tr": [
         "Bu doğru.",
@@ -731,7 +727,6 @@
       "de": [
         "Ich denke nicht.",
         "Nein, ich glaube nicht.",
-        "Das glaube ich nicht.",
         "Ich glaub nicht."
       ],
       "es": [
@@ -783,7 +778,7 @@
         "Ich hoffe schon.",
         "Das hoffe ich.",
         "Hoffen wir es.",
-        "Ich hoffe ja."
+        "Ich hoffe doch."
       ],
       "es": [
         "Espero que sí.",
@@ -855,12 +850,12 @@
     "texts": {
       "en": [
         {
-          "text": "It's all the same to me."
+          "text": "I don't mind either way."
         }
       ],
       "de": [
         {
-          "text": "Das ist mir egal."
+          "text": "Mir ist beides recht."
         }
       ],
       "es": [
@@ -877,17 +872,14 @@
     "also": {
       "en": [
         "It's all the same for me.",
-        "I don't mind either way.",
         "It makes no difference to me.",
-        "It doesn't make any difference to me."
+        "It doesn't make any difference to me.",
+        "It's all the same to me.",
+        "Either is fine with me."
       ],
       "de": [
-        "Ist mir egal.",
-        "Mir ist das egal.",
-        "Es ist mir egal.",
-        "Mir egal.",
         "Das ist mir gleich.",
-        "Mir ist es egal."
+        "Mir ist es gleich."
       ],
       "es": [
         "A mí me da igual.",
@@ -986,11 +978,11 @@
       ],
       "de": [
         {
-          "text": "Was meinst du?",
+          "text": "Was meinst du dazu?",
           "register": "informal"
         },
         {
-          "text": "Was meinen Sie?",
+          "text": "Was meinen Sie dazu?",
           "register": "formal"
         }
       ],
@@ -1024,8 +1016,6 @@
         "What do you think of it?"
       ],
       "de": [
-        "Was denkst du?",
-        "Was denken Sie?",
         "Was hältst du davon?",
         "Was halten Sie davon?",
         "Was denkst du darüber?",
@@ -1033,15 +1023,11 @@
       ],
       "es": [
         "¿Qué opinas?",
-        "¿Qué piensas?",
         "¿Qué te parece?",
-        "¿Tú qué piensas?",
         "¿Qué opina usted?",
         "¿Qué le parece?"
       ],
       "tr": [
-        "Ne düşünüyorsun?",
-        "Ne düşünüyorsunuz?",
         "Sence nasıl?",
         "Bu konuda ne düşünüyorsun?",
         "Bu konuda ne düşünüyorsunuz?",
@@ -1143,9 +1129,7 @@
       ],
       "tr": [
         "Buna inanamıyorum!",
-        "Ben buna inanamıyorum!",
-        "Hâlâ inanamıyorum!",
-        "Hala inanamıyorum!"
+        "Ben buna inanamıyorum!"
       ]
     }
   },
@@ -1228,11 +1212,11 @@
       ],
       "tr": [
         {
-          "text": "Çok iyi yaptın!",
+          "text": "Çok iyi iş çıkardın!",
           "register": "informal"
         },
         {
-          "text": "Çok iyi yaptınız!",
+          "text": "Çok iyi iş çıkardınız!",
           "register": "formal"
         }
       ]
@@ -1261,9 +1245,7 @@
       "tr": [
         "İyi iş çıkardın!",
         "İyi iş çıkardınız!",
-        "Harika iş çıkardın!",
-        "Çok iyi iş çıkardın!",
-        "Çok iyi iş çıkardınız!"
+        "Harika iş çıkardın!"
       ]
     }
   },

@@ -20,7 +20,7 @@
       ],
       "tr": [
         {
-          "text": "Kim arıyor acaba?"
+          "text": "Kiminle görüşüyorum acaba?"
         }
       ]
     },
@@ -40,14 +40,12 @@
       "es": [
         "¿De parte de quién, por favor?",
         "¿Quién llama, por favor?",
-        "¿Quién llama?",
-        "¿Quién le llama?"
+        "¿Quién llama?"
       ],
       "tr": [
-        "Kim arıyor?",
         "Kim arıyordu acaba?",
         "Arayan kim acaba?",
-        "Pardon, kim arıyor?"
+        "Kiminle görüşüyorum?"
       ]
     }
   },
@@ -100,11 +98,9 @@
       ],
       "de": [
         "Ich ruf dich zurück.",
-        "Ich melde mich zurück.",
         "Ich rufe zurück."
       ],
       "es": [
-        "Ahora te devuelvo la llamada.",
         "Te devolveré la llamada.",
         "Le devolveré la llamada."
       ],
@@ -309,10 +305,8 @@
         "Ich höre Sie nicht."
       ],
       "es": [
-        "No te escucho.",
         "Perdona, no te oigo.",
-        "Perdone, no le oigo.",
-        "No la oigo."
+        "Perdone, no le oigo."
       ],
       "tr": [
         "Sesini duyamıyorum.",
@@ -564,10 +558,7 @@
       "tr": [
         "Harf harf söyler misiniz?",
         "Harf harf söyler misin?",
-        "Harf harf söyleyebilir misiniz?",
-        "Heceler misiniz?",
-        "Heceleyebilir misiniz?",
-        "Heceler misin?"
+        "Harf harf söyleyebilir misiniz?"
       ]
     }
   },
@@ -737,7 +728,7 @@
       ],
       "de": [
         "Ich hab einen Termin.",
-        "Ich habe hier einen Termin."
+        "Ich habe einen Termin vereinbart."
       ],
       "es": [
         "Yo tengo cita.",
@@ -778,8 +769,7 @@
       "en": [
         "I need to cancel my appointment.",
         "I'd like to cancel my appointment.",
-        "I want to cancel my appointment.",
-        "I'm calling to cancel my appointment."
+        "I want to cancel my appointment."
       ],
       "de": [
         "Ich möchte meinen Termin absagen.",
@@ -792,8 +782,7 @@
         "Quiero cancelar mi cita.",
         "Quisiera cancelar mi cita.",
         "Quiero anular mi cita.",
-        "Tengo que cancelar la cita.",
-        "Llamo para cancelar mi cita."
+        "Tengo que cancelar la cita."
       ],
       "tr": [
         "Randevumu iptal etmek istiyorum.",
@@ -849,8 +838,7 @@
       "tr": [
         "Randevumu başka güne alabilir miyim?",
         "Randevumu başka bir güne aldırabilir miyim?",
-        "Randevumu başka bir güne almak istiyorum.",
-        "Randevumu başka bir güne erteleyebilir miyim?"
+        "Randevumu başka bir güne almak istiyorum."
       ]
     }
   },
@@ -1038,13 +1026,11 @@
     "also": {
       "en": [
         "Where are you working?",
-        "Where do you work now?",
-        "Where are you working now?"
+        "Whereabouts do you work?"
       ],
       "de": [
         "Wo arbeitest du denn?",
-        "Wo arbeiten Sie denn?",
-        "Wo arbeitest du zurzeit?"
+        "Wo arbeiten Sie denn?"
       ],
       "es": [
         "¿En dónde trabajas?",
@@ -1054,8 +1040,7 @@
       ],
       "tr": [
         "Sen nerede çalışıyorsun?",
-        "Siz nerede çalışıyorsunuz?",
-        "Şu an nerede çalışıyorsun?"
+        "Siz nerede çalışıyorsunuz?"
       ]
     }
   },
@@ -1368,11 +1353,9 @@
       "es": [
         "Internet no funciona.",
         "No va internet.",
-        "El internet no funciona.",
-        "No hay internet."
+        "El internet no funciona."
       ],
       "tr": [
-        "İnternet yok.",
         "İnternet gitti.",
         "İnternet gelmiyor.",
         "İnternetim çalışmıyor."
@@ -1460,8 +1443,7 @@
         "I'm a university student.",
         "I go to university.",
         "I'm studying at uni.",
-        "I'm a student at university.",
-        "I'm in college."
+        "I'm a student at university."
       ],
       "de": [
         "Ich studiere an der Uni.",
@@ -1470,7 +1452,6 @@
         "Ich bin Studentin."
       ],
       "es": [
-        "Voy a la universidad.",
         "Estoy estudiando en la universidad.",
         "Soy estudiante universitario.",
         "Soy estudiante universitaria."
@@ -1692,15 +1673,12 @@
     "also": {
       "en": [
         "I've got an exam tomorrow.",
-        "I have a test tomorrow.",
-        "I've got a test tomorrow.",
         "Tomorrow I have an exam."
       ],
       "de": [
         "Morgen habe ich eine Prüfung.",
         "Ich hab morgen eine Prüfung.",
-        "Ich schreibe morgen eine Prüfung.",
-        "Ich habe morgen einen Test."
+        "Ich schreibe morgen eine Prüfung."
       ],
       "es": [
         "Tengo un examen mañana.",
@@ -1746,8 +1724,7 @@
         "Good luck with your exam!",
         "Good luck on your exam!",
         "Good luck in the exam!",
-        "Good luck with the exam!",
-        "Good luck on your test!"
+        "Good luck with the exam!"
       ],
       "de": [
         "Viel Erfolg bei der Prüfung!",
