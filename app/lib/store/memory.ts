@@ -28,8 +28,10 @@ import {
   compareIds,
   duplicateEvent,
   editedRow,
+  forNextAccount,
   indexFor,
   isLive,
+  ROW_COLLECTIONS,
   tombstoneOf,
   toEvent,
   toStored,
@@ -226,9 +228,10 @@ function memoryDevice(memory: Memory): Device {
   return {
     owner: () => read(memory, owner),
     adopt: (userId) => write(memory, () => void kv.set('ownerUserId', adoptedOwner({ current: owner(), userId }))),
-    // Nothing here ever sends a row, so every row is unsent already.
+    // Nothing here ever sends a row, so every row and event is unsent already.
     detach: () =>
       write(memory, () => {
+        for (const name of ROW_COLLECTIONS) detachTable(tables, name);
         for (const key of ['ownerUserId', 'syncCursor', 'syncPause'] as const) kv.delete(key);
       }),
     unsentCount: () => read(memory, () => Object.values(tables).reduce((sum, table) => sum + table.size, events.size)),
@@ -237,6 +240,14 @@ function memoryDevice(memory: Memory): Device {
       watchers.clear();
     },
   };
+}
+
+function detachTable<C extends RowCollection>(tables: Tables, name: C): void {
+  const table: Tables[C] = tables[name];
+  for (const [id, row] of table) {
+    if (isLive(row)) table.set(id, forNextAccount(row));
+    if (!isLive(row)) table.delete(id);
+  }
 }
 
 interface WatchOptions<T> {

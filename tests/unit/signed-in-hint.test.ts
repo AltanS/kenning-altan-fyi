@@ -25,6 +25,9 @@ import {
   SIGNED_IN_HINT_KEY,
   clearSignedInHint,
   confirmSignedInHint,
+  markSignedOut,
+  pauseForOwner,
+  readDeviceAccount,
   readSignedInHint,
   replaceSignedInHint,
   setSyncPause,
@@ -216,6 +219,51 @@ describe('setSyncPause', () => {
     setSyncPause('expired', storage);
     assert.equal(readSignedInHint(storage), null);
     assert.equal(storage.values.size, 0);
+  });
+});
+
+describe('after a sign-out', () => {
+  it('nobody is signed in, and the device still says whose rows it holds', () => {
+    const storage = memoryStorage();
+    replaceSignedInHint(4, storage);
+    markSignedOut(storage);
+    assert.equal(readSignedInHint(storage), null);
+    const account = readDeviceAccount(storage);
+    assert.deepEqual([account?.userId, account?.pause?.reason], [4, 'signed-out']);
+  });
+
+  it('the same account goes on, and another one is told', () => {
+    const storage = memoryStorage();
+    replaceSignedInHint(4, storage);
+    markSignedOut(storage);
+    assert.equal(confirmSignedInHint(8, storage), 'other-account');
+    assert.deepEqual([readSignedInHint(storage)?.userId, readSignedInHint(storage)?.pause?.reason], [4, 'other-account']);
+    markSignedOut(storage);
+    assert.equal(confirmSignedInHint(4, storage), 'confirmed');
+    assert.deepEqual(readSignedInHint(storage), { userId: 4 });
+  });
+
+  it('a tab of the old build, which does not know the mark, reads a pause and not "no hint"', () => {
+    const storage = memoryStorage();
+    replaceSignedInHint(4, storage);
+    markSignedOut(storage);
+    const { userId, pause } = JSON.parse(storage.values.get(SIGNED_IN_HINT_KEY) ?? 'null');
+    assert.deepEqual([userId, pause.reason], [4, 'expired']);
+  });
+
+  it('invents nothing on a device that holds the rows of no account', () => {
+    const storage = memoryStorage();
+    markSignedOut(storage);
+    assert.equal(storage.values.size, 0);
+  });
+});
+
+describe('pauseForOwner', () => {
+  it('corrects a hint that names somebody else than the store does', () => {
+    const storage = memoryStorage();
+    replaceSignedInHint(9, storage);
+    pauseForOwner(4, storage);
+    assert.deepEqual([readSignedInHint(storage)?.userId, readSignedInHint(storage)?.pause?.reason], [4, 'other-account']);
   });
 });
 

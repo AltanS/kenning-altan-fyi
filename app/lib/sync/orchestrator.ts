@@ -47,7 +47,7 @@ import { buildEnvelope, parseEnvelope } from '#app/lib/sync/engine/envelope/buil
 import type { DataEnvelope, SyncPayload } from '#app/lib/sync/engine/envelope/types';
 import { jsonValueSchema, type JsonValue } from '#app/lib/json';
 import { SyncRequestError } from '#app/lib/sync/sync-error';
-import { SCHEMA_VERSION, type SyncedSnapshot } from '#app/lib/local-store';
+import { SCHEMA_VERSION, type SyncedSnapshot } from '#app/lib/local-store/tinybase';
 import { mergeSnapshots, payloadsEqual, toWireMeta, type StampedSnapshot } from './snapshot-sync';
 import { applyMergedSnapshot, parseRemoteSnapshot, readLocalSnapshot } from './local-store-bridge';
 import { createBrowserSyncHttpClient, type SyncHttpClient } from './http-client';

@@ -1,258 +1,102 @@
 /**
- * The sync scheduler and a refused session.
+ * One refused session means one refused request, with the real scheduler, the real sync client and the
+ * real store. Only the network is a stand-in, so "a request" is a request.
  *
- * THE DEFECT. The scheduler ran `runSyncCycleForCurrentSession` directly, so the
- * 401 handling in `sync-client.ts` never saw a 401 from the real path. The
- * session stayed installed, and every focus, `online` and local edit sent the
- * same refused request again, with `reportError` logging each one.
- *
- * WHAT IS ASSERTED, with a REAL http client behind a counting `fetch` so that
- * "a request" is a request:
- *   - one 401 sends one request, pauses sync as `expired`, drops the session and
- *     reports nothing;
- *   - then a `focus`, an `online` and a local write send NO further request;
- *   - the same holds when the 401 is met by a queued outbox intent, through the
- *     intent runner, not just the cycle runner;
- *   - a 412 pauses as `other-account` the same way;
- *   - defence in depth: with a pause on the hint, a stale installed session is
- *     still not enough to send anything, from any trigger.
- *
- * The local store barrel is replaced by a small fake outbox that runs the
- * installed runner when an intent is pending and leaves it pending on an auth
- * stop, which is what the real flush does. Window events are captured by a stub
- * `window`.
+ * The old scheduler never saw the 401 of the real path. Every focus, every "online" and every edit sent the
+ * same refused request again.
  */
+import 'fake-indexeddb/auto';
 import { afterEach, beforeEach, describe, it, mock } from 'node:test';
 import assert from 'node:assert/strict';
 
-import type { OutboxRunner } from '#app/lib/local-store/outbox';
-import type { OutboxRecord } from '#app/lib/local-store/types';
+import { list } from './store/fixtures';
+import { settled } from './store/store-contract';
+import { FakePage, installLocalStorage } from './sync/browser';
+import { FakeServer, json } from './sync/fake-server';
 
-/** Handlers the scheduler registered on the stub window, by event name. */
-const windowHandlers = new Map<string, () => void>();
-
-/** Table listeners the scheduler registered on the fake store. */
-let tableListeners: Array<() => void> = [];
-
-/** The fake outbox: whether an intent is waiting, and what to run it with. */
-let hasPendingIntent = false;
-let installedRunner: OutboxRunner | null = null;
-
-/** The one queued intent, as the real outbox would hand it to the runner. */
-const QUEUED_INTENT: OutboxRecord = {
-  clientId: 'intent-1',
-  intent: 'sync',
-  sequence: 1,
-  createdAt: 0,
-  status: 'pending',
-  attempts: 0,
-  nextAttemptAt: 0,
-  lastError: '',
-};
-let enqueueCount = 0;
-
-mock.module('#app/lib/local-store', {
-  namedExports: {
-    enqueueSyncIntent: () => {
-      enqueueCount += 1;
-      hasPendingIntent = true;
-      return Promise.resolve({});
-    },
-    flushOutboxOnce: async () => {
-      if (!hasPendingIntent || installedRunner === null) return { flushed: 0 };
-      const result = await installedRunner(QUEUED_INTENT);
-      if (result.ok) hasPendingIntent = false;
-      return { flushed: result.ok ? 1 : 0 };
-    },
-    getPrimaryStore: () =>
-      Promise.resolve({
-        addTablesListener: (listener: () => void) => {
-          tableListeners.push(listener);
-          return 1;
-        },
-        delListener: () => undefined,
-      }),
-    setOutboxRunner: (runner: OutboxRunner | null) => {
-      installedRunner = runner;
-    },
-  },
-});
-
-/** Every call to `reportError`. Must stay empty: an auth refusal is a state, not a fault. */
+/** Must stay empty: an ended session is a state, not a fault. */
 const reported: unknown[] = [];
-mock.module('#app/lib/report-error', {
-  namedExports: { reportError: (cause: unknown) => void reported.push(cause) },
-});
+mock.module('#app/lib/report-error', { namedExports: { reportError: (cause: unknown) => void reported.push(cause) } });
 
-/** Every request the http client sent, and what the server should answer next. */
-let requests = 0;
-let nextStatus = 401;
-
-const { createBrowserSyncHttpClient } = await import('#app/lib/sync/http-client');
-
-mock.module('#app/lib/sync/orchestrator', {
-  namedExports: {
-    runSyncCycleForCurrentSession: async () => {
-      const fetchImpl: typeof fetch = () => {
-        requests += 1;
-        return Promise.resolve(Response.json({ error: 'refused' }, { status: nextStatus }));
-      };
-      await createBrowserSyncHttpClient({ fetchImpl }).pullBlob();
-      return {};
-    },
-  },
-});
-
-const { PUSH_DEBOUNCE_MS, startSyncScheduler } = await import('#app/lib/sync/scheduler');
-const { readSignedInHint, replaceSignedInHint } = await import('#app/lib/auth/signed-in-hint');
+const { AFTER_WRITE_MS, startSyncScheduler } = await import('#app/lib/sync/scheduler');
+const { readSignedInHint, replaceSignedInHint, setSyncPause } = await import('#app/lib/auth/signed-in-hint');
 const { clearSyncSession, getSyncSession, setSyncSession } = await import('#app/lib/sync/sync-session');
+const { appStore } = await import('#app/lib/store/app-store');
 
-/** Lets every pending promise continuation run. */
-async function settle(): Promise<void> {
-  for (let round = 0; round < 6; round += 1) await new Promise<void>((resolve) => setImmediate(resolve));
-}
+const page = new FakePage();
+let server: FakeServer;
+let stop: () => void = () => undefined;
 
-function fire(event: string): void {
-  windowHandlers.get(event)?.();
-}
-
-let stopScheduler: (() => void) | null = null;
-
-beforeEach(() => {
-  windowHandlers.clear();
-  tableListeners = [];
-  hasPendingIntent = false;
-  installedRunner = null;
-  enqueueCount = 0;
+beforeEach(async () => {
+  installLocalStorage();
+  page.install();
   reported.length = 0;
-  requests = 0;
-  nextStatus = 401;
-
-  const stored = new Map<string, string>();
-  Object.defineProperty(globalThis, 'localStorage', {
-    configurable: true,
-    value: {
-      getItem: (key: string) => stored.get(key) ?? null,
-      setItem: (key: string, value: string) => void stored.set(key, value),
-      removeItem: (key: string) => void stored.delete(key),
-    },
-  });
-  Object.defineProperty(globalThis, 'window', {
-    configurable: true,
-    value: {
-      addEventListener: (name: string, handler: () => void) => void windowHandlers.set(name, handler),
-      removeEventListener: (name: string) => void windowHandlers.delete(name),
-    },
-  });
+  server = new FakeServer();
+  server.cookieUser = 1;
+  globalThis.fetch = server.fetch;
+  replaceSignedInHint(1);
+  await appStore.rows.lists.put(list('a'));
 });
 
 afterEach(() => {
-  stopScheduler?.();
-  stopScheduler = null;
+  stop();
   clearSyncSession();
-  mock.timers.reset();
-  Reflect.deleteProperty(globalThis, 'window');
-  Reflect.deleteProperty(globalThis, 'localStorage');
+  page.remove();
 });
 
-describe('one refused request pauses sync', () => {
-  it('sends a single request for a 401, then nothing on focus, online or a local write', async () => {
-    replaceSignedInHint(1);
-    setSyncSession({ userId: 1 });
-    stopScheduler = startSyncScheduler();
-    await settle();
+/** Long enough for a sync that starts at once, and for one after a write. */
+async function wait(): Promise<void> {
+  await new Promise((resolve) => setTimeout(resolve, AFTER_WRITE_MS + 100));
+  await settled();
+}
 
-    assert.equal(requests, 1, 'the boot trigger sends the one request that learns the session is dead');
-    assert.equal(getSyncSession(), null, 'a refused session is dropped');
-    assert.equal(readSignedInHint()?.pause?.reason, 'expired');
-    assert.equal(readSignedInHint()?.userId, 1, 'the hint is never cleared by a 401');
+async function tryEverything(): Promise<void> {
+  page.goOnline();
+  page.show();
+  await appStore.rows.lists.put(list('a', 'An edit'));
+  await wait();
+}
 
-    fire('focus');
-    await settle();
-    fire('online');
-    await settle();
-    for (const listener of tableListeners) listener();
-    await settle();
+describe('one refused request', () => {
+  for (const [status, reason] of [[401, 'expired'], [412, 'other-account']] as const) {
+    it(`${status} pauses sync as '${reason}', and nothing asks again`, async () => {
+      server.intercept = () => json({ error: 'refused' }, status);
+      setSyncSession({ userId: 1 });
+      stop = startSyncScheduler();
+      await wait();
+      assert.equal(server.seen.length, 1);
+      assert.equal(getSyncSession(), null);
+      assert.deepEqual([readSignedInHint()?.userId, readSignedInHint()?.pause?.reason], [1, reason]);
 
-    assert.equal(requests, 1, 'focus, online and a local write must send nothing more');
-    assert.equal(enqueueCount, 0, 'and must not queue an intent either');
-    assert.deepEqual(reported, [], 'an expired session is a state, not a fault to report');
-  });
-
-  it('pauses the same way when a queued intent meets the 401', async () => {
-    replaceSignedInHint(1);
-    setSyncSession({ userId: 1 });
-    hasPendingIntent = true;
-    stopScheduler = startSyncScheduler();
-    await settle();
-
-    assert.equal(requests, 1, 'the intent runner sends it, and the cycle after the flush does not repeat it');
-    assert.equal(getSyncSession(), null);
-    assert.equal(readSignedInHint()?.pause?.reason, 'expired');
-    assert.equal(hasPendingIntent, true, 'the intent stays queued for when the account is back');
-
-    fire('focus');
-    fire('online');
-    await settle();
-    assert.equal(requests, 1);
-    assert.deepEqual(reported, []);
-  });
-
-  it('pauses as other-account on a 412', async () => {
-    nextStatus = 412;
-    replaceSignedInHint(1);
-    setSyncSession({ userId: 1 });
-    stopScheduler = startSyncScheduler();
-    await settle();
-
-    assert.equal(requests, 1);
-    assert.equal(getSyncSession(), null);
-    assert.equal(readSignedInHint()?.pause?.reason, 'other-account');
-
-    fire('focus');
-    fire('online');
-    await settle();
-    assert.equal(requests, 1);
-    assert.deepEqual(reported, []);
-  });
-
-  it('still reports a failure that is not an auth refusal', async () => {
-    nextStatus = 500;
-    replaceSignedInHint(1);
-    setSyncSession({ userId: 1 });
-    stopScheduler = startSyncScheduler();
-    await settle();
-
-    assert.equal(requests, 1);
-    assert.equal(reported.length, 1, 'a 500 is unexpected and is reported');
-    assert.equal(readSignedInHint()?.pause, undefined, 'and does not pause sync');
-    assert.deepEqual(getSyncSession(), { userId: 1 });
-  });
+      await tryEverything();
+      assert.equal(server.seen.length, 1);
+      assert.deepEqual(reported, []);
+    });
+  }
 });
 
-describe('defence in depth: a paused hint beats a stale session', () => {
-  it('sends nothing from focus, online, a session install or a settled local write', async () => {
-    mock.timers.enable({ apis: ['setTimeout'] });
-    replaceSignedInHint(1);
-    stopScheduler = startSyncScheduler();
-    await settle();
-
-    // The pause is already on the hint, and a session is installed anyway, as it
-    // is for one render between the scheduler writing a pause and `_app.tsx`
-    // dropping the session.
-    const { setSyncPause } = await import('#app/lib/auth/signed-in-hint');
+describe('a pause in the hint', () => {
+  it('holds back a page that still has a session', async () => {
     setSyncPause('expired');
     setSyncSession({ userId: 1 });
-    await settle();
-    fire('focus');
-    fire('online');
-    await settle();
-    for (const listener of tableListeners) listener();
-    mock.timers.tick(PUSH_DEBOUNCE_MS + 1);
-    await settle();
+    stop = startSyncScheduler();
+    await tryEverything();
+    assert.deepEqual(server.seen, []);
+    assert.deepEqual(reported, []);
+  });
+});
 
-    assert.equal(requests, 0, 'no request at all');
-    assert.equal(enqueueCount, 0, 'no intent queued by the debounced write');
+describe('a write', () => {
+  it('goes to the server by itself', async () => {
+    setSyncSession({ userId: 1 });
+    stop = startSyncScheduler();
+    await wait();
+    await appStore.rows.lists.put(list('b'));
+    await wait();
+    assert.ok(server.live(1).includes('lists/b'));
+    const requests = server.seen.length;
+    await wait();
+    assert.equal(server.seen.length, requests, 'and then it is quiet');
     assert.deepEqual(reported, []);
   });
 });

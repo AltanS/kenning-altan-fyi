@@ -28,7 +28,7 @@ import { closePool, db, poolInitialized } from '../../drizzle/db';
 import { users } from '../../drizzle/schema';
 import { jsonValueSchema, type JsonValue } from '../../app/lib/json';
 import { parseEnvelope } from '../../app/lib/sync/engine/envelope/build-envelope';
-import { syncedSnapshotSchema, type SyncedSnapshot } from '../../app/lib/local-store';
+import { syncedSnapshotSchema, type SyncedSnapshot } from '../../app/lib/local-store/tinybase';
 import { mergeSnapshots, toWireMeta, type StampedSnapshot } from '../../app/lib/sync/snapshot-sync';
 import { putBlobIfVersionMatches, readBlob } from '../../app/lib/sync/server/blob-store.server';
 

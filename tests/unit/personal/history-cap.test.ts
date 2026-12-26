@@ -28,7 +28,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { HISTORY_MAX_AGE_DAYS, HISTORY_MAX_ENTRIES, pruneHistory, type LocalHistoryEntry } from '#app/lib/local-store';
+import { HISTORY_MAX_AGE_DAYS, HISTORY_MAX_ENTRIES, pruneHistory, type LocalHistoryEntry } from '#app/lib/local-store/tinybase';
 
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
 

@@ -2,7 +2,8 @@
  * Who may write and who may clear the signed-in hint.
  *
  * THE RULE THIS HOLDS IN PLACE. The hint names the account whose data a device
- * holds, and it is cleared only by a deliberate sign-out. An expired session, a
+ * holds, and it is cleared only when the data is gone (Erase) or belongs to
+ * nobody any more (the account was deleted). A sign-out, an expired session, a
  * 401, a 412 and a redirect pause sync and clear nothing. The easiest way to
  * break that is one innocent `clearSignedInHint()` in a handler that "knows" the
  * session is dead, which brings back the original defect: the offline shell
@@ -58,8 +59,11 @@ function filesImporting(name: string): string[] {
 }
 
 describe('who clears the signed-in hint', () => {
-  it('only sign-out.tsx imports clearSignedInHint', () => {
-    assert.deepEqual(filesImporting('clearSignedInHint'), ['app/routes/sign-out.tsx']);
+  it('only Erase and the end of an account import clearSignedInHint', () => {
+    assert.deepEqual(filesImporting('clearSignedInHint'), [
+      'app/lib/sync/client/erase-device.ts',
+      'app/lib/sync/client/keep-data-without-account.ts',
+    ]);
   });
 
   it('the old writer is gone everywhere', () => {
@@ -72,9 +76,10 @@ describe('who clears the signed-in hint', () => {
     assert.ok(!source.includes('clearSignedInHint'));
   });
 
-  it('the sync client no longer clears the hint on a 401', () => {
-    const source = readFileSync(join(REPO_ROOT, 'app/components/account/sync-client.ts'), 'utf8');
-    assert.ok(!source.includes('clearSignedInHint'));
+  it('the sync client does not clear the hint on a 401, and sign-out does not clear it at all', () => {
+    for (const path of ['app/lib/sync/client/sync-once.ts', 'app/lib/sync/session-pause.ts', 'app/routes/sign-out.tsx']) {
+      assert.ok(!readFileSync(join(REPO_ROOT, path), 'utf8').includes('clearSignedInHint'), path);
+    }
   });
 });
 
@@ -83,12 +88,17 @@ describe('who writes the signed-in hint', () => {
     assert.deepEqual(filesImporting('confirmSignedInHint'), ['app/routes/_app.tsx']);
   });
 
-  it('only the pause helper and sign-out.tsx set a pause', () => {
-    assert.deepEqual(filesImporting('setSyncPause'), ['app/lib/sync/session-pause.ts', 'app/routes/sign-out.tsx']);
+  it('only the pause helper sets a pause or marks a sign-out', () => {
+    assert.deepEqual(filesImporting('setSyncPause'), ['app/lib/sync/session-pause.ts']);
+    assert.deepEqual(filesImporting('markSignedOut'), ['app/lib/sync/session-pause.ts']);
   });
 
-  it('only the erase flow replaces the hint', () => {
-    assert.deepEqual(filesImporting('replaceSignedInHint'), ['app/lib/sync/erase-other-account.ts']);
+  it('only the sync client corrects it after the store', () => {
+    assert.deepEqual(filesImporting('pauseForOwner'), ['app/lib/sync/client/sync-once.ts']);
+  });
+
+  it('only Erase replaces the hint', () => {
+    assert.deepEqual(filesImporting('replaceSignedInHint'), ['app/lib/sync/client/erase-device.ts']);
   });
 
   it('no file outside the hint module writes the storage key by hand', () => {

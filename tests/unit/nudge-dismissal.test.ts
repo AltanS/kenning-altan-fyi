@@ -46,7 +46,7 @@ import {
   putLocalListItem,
   shouldShowNudge,
   toSyncedSnapshot,
-} from '#app/lib/local-store';
+} from '#app/lib/local-store/tinybase';
 
 /** What one visit to the home screen decides, against a store that persists between visits. */
 async function visit(store: ReturnType<typeof createPrimaryStore>, at: Date): Promise<boolean> {

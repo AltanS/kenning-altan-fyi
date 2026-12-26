@@ -1,6 +1,7 @@
 /**
  * The "sync is paused" ribbon: which state it is in, where its sign-in link
- * goes, what it draws, and what its erase button does.
+ * goes, and what it draws. What its erase button does is in
+ * tests/unit/sync/erase-device.test.ts.
  *
  * The CHOICE of state is a pure function (`resolvePausedRibbon`), so the quiet
  * cases are checked as data: no hint, no pause, offline, a fallback root answer
@@ -23,11 +24,7 @@ import { createRoutesStub } from 'react-router';
 import { createInstance } from 'i18next';
 
 import { SyncPausedRibbonView } from '#app/components/sync-paused-ribbon';
-import { SIGNED_IN_HINT_KEY, readSignedInHint, replaceSignedInHint, setSyncPause } from '#app/lib/auth/signed-in-hint';
-import { eraseOtherAccountData } from '#app/lib/sync/erase-other-account';
 import { resolvePausedRibbon, signInHref, type PausedRibbonState } from '#app/lib/sync/paused-ribbon-state';
-import { createMemoryStorage, createSyncStateStore } from '#app/lib/sync/sync-state';
-import { clearSyncSession, getSyncSession, setSyncSession } from '#app/lib/sync/sync-session';
 import enCommon from '#app/locales/en/common.json';
 
 const EXPIRED_HINT = { userId: 5, pause: { reason: 'expired', at: 1 } } as const;
@@ -156,76 +153,6 @@ describe('the ribbon markup', () => {
       assert.ok(!/fixed|absolute|animate-/.test(rootTag), 'in flow, no animation');
       assert.ok(!/aria-label="[^"]*(close|dismiss)/i.test(markup), 'no dismiss control');
       assert.ok(markup.includes('aria-hidden="true"'), 'the icon is hidden from assistive tech');
-    }
-  });
-});
-
-/** A hint for user 5 with an other-account pause, and a stub `localStorage` holding it. */
-function setUp() {
-  const stored = new Map<string, string>();
-  Object.defineProperty(globalThis, 'localStorage', {
-    configurable: true,
-    value: {
-      getItem: (key: string) => stored.get(key) ?? null,
-      setItem: (key: string, value: string) => void stored.set(key, value),
-      removeItem: (key: string) => void stored.delete(key),
-    },
-  });
-  replaceSignedInHint(5);
-  setSyncPause('other-account');
-  const syncStateStorage = createMemoryStorage();
-  createSyncStateStore({ storage: syncStateStorage, userId: 5 }).save({
-    formatVersion: 1,
-    lastBlobVersion: 12,
-    lastSyncedAt: 100,
-  });
-  setSyncSession({ userId: 5 });
-  return { stored, syncStateStorage };
-}
-
-function tearDown(): void {
-  clearSyncSession();
-  Reflect.deleteProperty(globalThis, 'localStorage');
-}
-
-const BOTH = ['translate-primary', 'translate-outbox'];
-
-describe('eraseOtherAccountData', () => {
-  it('wipes, forgets the old sync state, hands the hint to the new account and drops the session', async () => {
-    const { syncStateStorage } = setUp();
-    try {
-      const outcome = await eraseOtherAccountData({
-        oldUserId: 5,
-        newUserId: 9,
-        wipe: () => Promise.resolve(BOTH),
-        syncStateStorage,
-      });
-      assert.equal(outcome, 'erased');
-      assert.deepEqual(readSignedInHint(), { userId: 9 });
-      assert.equal(createSyncStateStore({ storage: syncStateStorage, userId: 5 }).load().lastBlobVersion, 0);
-      assert.equal(getSyncSession(), null);
-    } finally {
-      tearDown();
-    }
-  });
-
-  it('stops with the hint and the sync state unchanged when fewer than two databases went', async () => {
-    const { stored, syncStateStorage } = setUp();
-    try {
-      const before = stored.get(SIGNED_IN_HINT_KEY);
-      for (const deleted of [[], ['translate-primary'], ['translate-outbox']]) {
-        const outcome = await eraseOtherAccountData({
-          oldUserId: 5,
-          newUserId: 9,
-          wipe: () => Promise.resolve(deleted),
-          syncStateStorage,
-        });
-        assert.equal(outcome, 'blocked', JSON.stringify(deleted));
-        assert.equal(stored.get(SIGNED_IN_HINT_KEY), before, 'the hint must not change');
-        assert.equal(createSyncStateStore({ storage: syncStateStorage, userId: 5 }).load().lastBlobVersion, 12);
-      }
-    } finally {
-      tearDown();
     }
   });
 });

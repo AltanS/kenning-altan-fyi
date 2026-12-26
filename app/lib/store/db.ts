@@ -4,21 +4,43 @@ import { Dexie, type Table } from 'dexie';
 import type { Card } from '#app/lib/tutor/types';
 import type { KvRecord } from './kv-values';
 import { STORE_NAME, STORE_TABLES_V1, type RowCollection, type Rows } from './ports';
-import type { SavedEvent, SavedRow } from './saved-row';
+import type { AnyRow, SavedEvent, SavedRow } from './saved-row';
+
+/** What a flashcard session of the old screens counted for one list item. It stays on this device. */
+export interface Tally {
+  /** The id of the list item. */
+  id: string;
+  gotItCount: number;
+  stillLearningCount: number;
+  lastReviewedAt: number;
+}
+
+/** A row of the old build that this build cannot read, kept as it was. The export file contains it. */
+export interface QuarantinedRow {
+  source: string;
+  id: string;
+  text: string;
+}
 
 export interface KenningDbOptions {
   /** Only a test passes a name. */
   name?: string;
   /** Another tab upgraded or erased the store. This tab has let go of it and cannot use it any more. */
   onClosed?: () => void;
+  /**
+   * Runs each time the database opens, before any other call gets through. The handle it gets is the only
+   * one that works in the meantime. When it throws, the database does not open.
+   */
+  beforeUse?: (db: KenningDb) => Promise<void>;
 }
 
 export class KenningDb extends Dexie {
   declare reviews: Table<SavedEvent, string>;
   declare cards: Table<Card, string>;
   declare kv: Table<KvRecord, string>;
+  declare quarantine: Table<QuarantinedRow, [string, string]>;
 
-  constructor({ name = STORE_NAME, onClosed }: KenningDbOptions = {}) {
+  constructor({ name = STORE_NAME, onClosed, beforeUse }: KenningDbOptions = {}) {
     super(name);
     this.version(1).stores(STORE_TABLES_V1);
 
@@ -32,9 +54,28 @@ export class KenningDb extends Dexie {
       onClosed?.();
       return false;
     });
+
+    this.on(
+      'ready',
+      async (opened) => {
+        if (beforeUse === undefined) return;
+        if (!(opened instanceof KenningDb)) throw new Error('Dexie opened another database than this one.');
+        await beforeUse(opened);
+      },
+      true,
+    );
   }
 
   rows<C extends RowCollection>(collection: C): Table<SavedRow<Rows[C]>, string> {
     return this.table(collection);
+  }
+
+  /** The same table, for code that moves rows and never looks into them. */
+  synced(collection: RowCollection): Table<SavedRow<AnyRow>, string> {
+    return this.table(collection);
+  }
+
+  tallies(): Table<SavedRow<Tally>, string> {
+    return this.table('reviewState');
   }
 }

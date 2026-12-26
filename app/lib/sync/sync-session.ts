@@ -24,6 +24,9 @@ export interface SyncSession {
 
 let current: SyncSession | null = null;
 
+/** Aborted when the session ends, so that no request of it is still on its way after a sign-out or an Erase. */
+let requests = new AbortController();
+
 /**
  * Notified when a session is installed. One slot, installed by the scheduler,
  * mirroring `setOutboxRunner`.
@@ -42,6 +45,7 @@ export function setSyncSessionListener(listener: (() => void) | null): void {
 
 /** Installs the session the sync engine runs under. Called once the page knows who is signed in. */
 export function setSyncSession(session: SyncSession): void {
+  if (requests.signal.aborted) requests = new AbortController();
   current = session;
   sessionListener?.();
 }
@@ -51,7 +55,13 @@ export function getSyncSession(): SyncSession | null {
   return current;
 }
 
+/** Ends the requests of the current session. */
+export function syncSessionSignal(): AbortSignal {
+  return requests.signal;
+}
+
 /** Drops the session. Sign-out calls it, and so does a `401` from the sync endpoint. */
 export function clearSyncSession(): void {
   current = null;
+  requests.abort();
 }

@@ -8,10 +8,10 @@
  */
 import { Dexie, type Table } from 'dexie';
 
-import { DAY_MS } from '#app/lib/tutor/types';
 import type { KenningDb } from './db';
+import { pruneHistory } from './history-limit';
 import { parseKv } from './kv-values';
-import { HISTORY_KEEP, HISTORY_MAX_AGE_DAYS, type Collection, type RowCollection, type Rows, type Store } from './ports';
+import type { Collection, RowCollection, Rows, Store } from './ports';
 import {
   editedRow,
   indexFor,
@@ -103,14 +103,6 @@ function historyCollection(context: DexieContext): Collection<Rows['history']> {
       return visible(saved);
     },
   };
-}
-
-/** Pruned entries leave no tombstone: they are old, the reader did not delete them. */
-async function pruneHistory(table: Table<SavedRow<Rows['history']>, string>, now: number): Promise<void> {
-  await table.where('at').below(now - HISTORY_MAX_AGE_DAYS * DAY_MS).delete();
-  // Tombstones have no `at`, so the index counts live entries only.
-  const surplus = (await table.orderBy('at').count()) - HISTORY_KEEP;
-  if (surplus > 0) await table.orderBy('at').limit(surplus).delete();
 }
 
 /** Call it inside a read-write transaction on `table`. */

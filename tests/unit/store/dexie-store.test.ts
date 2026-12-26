@@ -28,8 +28,8 @@ interface TabOptions {
 }
 
 /** One tab on the device `name`. */
-function tab({ name, onClosed, alsoErase }: TabOptions): Store {
-  return createStore({ fold: countingFold, now: () => NOW, name, onClosed, alsoErase });
+function tab({ name, onClosed, alsoErase = [] }: TabOptions): Store {
+  return createStore({ fold: countingFold, now: () => NOW, name, onClosed, alsoErase: async () => alsoErase });
 }
 
 async function databaseNames(): Promise<(string | undefined)[]> {
@@ -221,7 +221,47 @@ describe('Erase', () => {
     await store.device.erase();
     assert.equal((await databaseNames()).includes(name), false);
   });
+
+  it('leaves no delete in the queue of the browser when it gives up', async () => {
+    const name = newName();
+    const old = await createDatabase('translate-primary');
+    old.close();
+    const held = await createDatabase('held-too', { keepOpen: true });
+    const store = tab({ name, alsoErase: ['held-too'] });
+    await store.rows.lists.put(list('a'));
+    await assert.rejects(store.device.erase(), { kind: 'erase-blocked' });
+    // The other tab closes later, and the reader works on in this one.
+    held.close();
+    await store.rows.lists.put(list('b'));
+    await settled();
+    const left = await databaseNames();
+    assert.deepEqual(['translate-primary', 'held-too', name].filter((known) => left.includes(known)), ['translate-primary', 'held-too', name]);
+    assert.equal((await store.rows.lists.list()).length, 2);
+    await store.device.erase();
+  });
+
+  it('gives up without loss when a tab holds the store itself and does not react', async () => {
+    const name = newName();
+    const store = tab({ name });
+    await store.rows.lists.put(list('a'));
+    const deaf = await openDeaf(name);
+    await assert.rejects(store.device.erase(), { kind: 'erase-blocked' });
+    const waiting = store.rows.lists.put(list('b'));
+    deaf.close();
+    await waiting;
+    await settled();
+    assert.equal((await store.rows.lists.list()).length, 2);
+  });
 });
+
+/** A tab that keeps its connection when it is asked to let go. */
+function openDeaf(name: string): Promise<IDBDatabase> {
+  return new Promise((resolve, reject) => {
+    const request = indexedDB.open(name);
+    request.addEventListener('error', () => reject(new Error(`could not open ${name}`)));
+    request.addEventListener('success', () => resolve(request.result));
+  });
+}
 
 /** A database that is not ours, made without Dexie. */
 function createDatabase(name: string, { keepOpen = false } = {}): Promise<IDBDatabase> {

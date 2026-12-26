@@ -33,7 +33,7 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 
 import { mergeSnapshots, stableStringify, toWireMeta, type StampedSnapshot } from '#app/lib/sync/snapshot-sync';
-import type { LocalList, LocalListItem, LocalNote, LocalReviewState, SyncedSnapshot } from '#app/lib/local-store';
+import type { LocalList, LocalListItem, LocalNote, LocalReviewState, SyncedSnapshot } from '#app/lib/local-store/tinybase';
 
 /** Wall clock is never an ordering authority (§3.3), so every fixture shares one value for it. */
 const UPDATED_AT = 1_760_000_000_000;

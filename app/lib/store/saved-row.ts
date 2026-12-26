@@ -4,8 +4,10 @@
  * Pure on purpose: the Dexie store and the in-memory store call these functions, so a stamp or a
  * tombstone cannot come out one way in a test and another way on a device.
  */
+import type { JsonValue } from '#app/lib/json';
+import { SYNC_COLLECTIONS } from '#app/lib/sync/wire';
 import type { ReviewEvent } from '#app/lib/tutor/types';
-import { STORE_TABLES_V1, type RowCollection, type Stamp, type StampRef, type Stored } from './ports';
+import { isNewer, STORE_TABLES_V1, type RowCollection, type Stamp, type StampRef, type Stored } from './ports';
 import { StoreError } from './store-error';
 
 /** `dirty` is 1 or absent, never 0. An absent field is not in the index, so the index holds only unsent rows. */
@@ -25,6 +27,15 @@ export interface Tombstone extends Stamp {
 }
 
 export type SavedRow<T> = LiveRow<T> | Tombstone;
+
+/** All collections that hold stamped rows. The review log is the one synced thing that does not. */
+export const ROW_COLLECTIONS = SYNC_COLLECTIONS.filter((name) => name !== 'reviews');
+
+/** A row of any collection, for code that moves rows and never looks into them. */
+export interface AnyRow {
+  id: string;
+  [field: string]: JsonValue | undefined;
+}
 
 /** Events carry no stamp of their own: on the wire the lamport is 1 and the device is the event's. */
 export type SavedEvent = ReviewEvent & SendState;
@@ -66,6 +77,66 @@ export function tombstoneOf(current: { id: string; lamport: number }, edit: Edit
     deleted: true,
     dirty: 1,
   };
+}
+
+/**
+ * Where a row with a stamp of its own comes from.
+ * 'old-database' is the TinyBase database of this browser, 'old-document' the one document that the old
+ * build kept on the server. No new server knows their rows, so both come in unsent.
+ */
+export type RowSource = 'server' | 'old-database' | 'old-document';
+
+export interface Merge {
+  incoming: SavedRow<AnyRow>;
+  current: SavedRow<AnyRow> | undefined;
+  from: RowSource;
+}
+
+/** The row to save, or null when the device already holds the right one. The greater stamp wins, whole. */
+export function mergedRow({ incoming, current, from }: Merge): SavedRow<AnyRow> | null {
+  if (current === undefined || wins({ incoming, current, from })) return takenOver({ incoming, current, from });
+  if (from !== 'server') return null;
+
+  const isSettled = current.dirty === undefined && refusalOf(current) === undefined;
+  if (!isNewer(current, incoming)) return isSettled ? null : withoutSendState(current);
+  // The server holds an older row than the one it once took from this device, so it lost something.
+  return isSettled ? { ...current, dirty: 1 } : null;
+}
+
+function wins({ incoming, current, from }: Merge & { current: StampRef & { updatedAt: number } }): boolean {
+  // `forNextAccount` took the lamport of this row away, so against its own old copy only the clock is left.
+  if (from === 'old-database' && current.lamport === 0) return incoming.updatedAt > current.updatedAt;
+  return isNewer(incoming, current);
+}
+
+function takenOver({ incoming, current, from }: Merge): SavedRow<AnyRow> {
+  const next = withoutSendState(incoming);
+  if (from !== 'server') next.dirty = 1;
+  if (isLive(next) && isLive(current) && current.local !== undefined) next.local = current.local;
+  return next;
+}
+
+function withoutSendState(row: SavedRow<AnyRow>): SavedRow<AnyRow> {
+  const next = { ...row };
+  delete next.dirty;
+  if (isLive(next)) delete next.refused;
+  return next;
+}
+
+function refusalOf(row: SavedRow<AnyRow>): string | undefined {
+  return isLive(row) ? row.refused : undefined;
+}
+
+/**
+ * The row of an account that is gone, ready for the next one. Many ids are made from content, so the next
+ * account can hold the same id. Lamport 0 loses against every row of that account, also against one that
+ * the server copied from its old tables: 'legacy' sorts after every device id. A row that the next
+ * account does not have goes in as it is.
+ */
+export function forNextAccount<T>(row: LiveRow<T>): LiveRow<T> {
+  const next: LiveRow<T> = { ...row, lamport: 0, dirty: 1 };
+  delete next.refused;
+  return next;
 }
 
 export function isLive<T>(saved: SavedRow<T> | undefined): saved is LiveRow<T> {

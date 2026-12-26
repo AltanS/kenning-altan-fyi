@@ -44,7 +44,7 @@ import {
   putFavorite,
   removeFavorite,
   type LocalFavoriteInput,
-} from '#app/lib/local-store';
+} from '#app/lib/local-store/tinybase';
 
 const NOW = 1_760_000_000_000;
 
