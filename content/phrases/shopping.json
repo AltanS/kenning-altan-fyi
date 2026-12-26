@@ -1323,7 +1323,8 @@
       "de": [
         "Ich würde das gern zurückgeben.",
         "Kann ich das zurückgeben?",
-        "Ich will das zurückgeben."
+        "Ich will das zurückgeben.",
+        "Ich möchte das gerne zurückgeben."
       ],
       "es": [
         "Quiero devolver esto.",
@@ -1376,7 +1377,8 @@
       "de": [
         "Ich würde das gern umtauschen.",
         "Kann ich das umtauschen?",
-        "Ich will das umtauschen."
+        "Ich will das umtauschen.",
+        "Ich möchte das gerne umtauschen."
       ],
       "es": [
         "Quiero cambiar este artículo.",
@@ -1388,7 +1390,9 @@
       "tr": [
         "Bu ürünü değiştirebilir miyim?",
         "Bu ürünü değiştirmek istiyordum.",
-        "Aldığım ürünü değiştirmek istiyorum."
+        "Aldığım ürünü değiştirmek istiyorum.",
+        "Bunu değiştirmek istiyorum.",
+        "Bunu değiştirebilir miyim?"
       ]
     }
   },

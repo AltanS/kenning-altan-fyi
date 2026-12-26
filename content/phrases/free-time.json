@@ -453,8 +453,7 @@
         "Sen de gelir misin?",
         "Siz de gelir misiniz?",
         "Bizimle gelmek ister misin?",
-        "Bizimle gelmek ister misiniz?",
-        "Sen de geliyor musun?"
+        "Bizimle gelmek ister misiniz?"
       ]
     }
   },
@@ -491,7 +490,9 @@
       ],
       "de": [
         "Ja, das würde ich sehr gern!",
-        "Das würde ich gern!"
+        "Das würde ich gern!",
+        "Das würde ich sehr gerne!",
+        "Das würde ich gerne machen!"
       ],
       "es": [
         "¡Sí, me encantaría!",
@@ -1047,8 +1048,7 @@
       ],
       "es": [
         "¿Queréis que lleve algo?",
-        "¿Hace falta que lleve algo?",
-        "¿Puedo llevar algo?"
+        "¿Hace falta que lleve algo?"
       ],
       "tr": [
         "Gelirken bir şey getireyim mi?",

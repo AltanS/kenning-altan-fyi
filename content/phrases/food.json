@@ -271,7 +271,8 @@
       "de": [
         "Ich möchte einen Tisch für heute Abend reservieren.",
         "Ich würde gern für heute Abend einen Tisch reservieren.",
-        "Kann ich für heute Abend einen Tisch reservieren?"
+        "Kann ich für heute Abend einen Tisch reservieren?",
+        "Ich würde gerne einen Tisch für heute Abend reservieren."
       ],
       "es": [
         "Quiero reservar una mesa para esta noche.",
@@ -445,7 +446,8 @@
         "Wir möchten bestellen.",
         "Wir würden gern bestellen.",
         "Können wir bitte bestellen?",
-        "Können wir bestellen?"
+        "Können wir bestellen?",
+        "Wir würden gerne bestellen."
       ],
       "es": [
         "Queríamos pedir.",
@@ -688,7 +690,8 @@
         "Ich möchte einen Kaffee, bitte.",
         "Ich nehme einen Kaffee.",
         "Kann ich bitte einen Kaffee haben?",
-        "Für mich einen Kaffee, bitte."
+        "Für mich einen Kaffee, bitte.",
+        "Ich hätte gerne einen Kaffee."
       ],
       "es": [
         "Quiero un café, por favor.",
@@ -1038,8 +1041,7 @@
       ],
       "tr": [
         "Bunun içinde fındık, ceviz, badem gibi kuru yemiş var mı?",
-        "İçinde fındık, ceviz, badem gibi kuruyemiş var mı?",
-        "İçinde fındık, ceviz veya badem var mı?"
+        "İçinde fındık, ceviz, badem gibi kuruyemiş var mı?"
       ]
     }
   },
@@ -1186,8 +1188,7 @@
         "Soy alérgica a los frutos secos, como avellanas, nueces y almendras."
       ],
       "tr": [
-        "Fındık, ceviz, badem gibi kuruyemişlere alerjim var.",
-        "Fındığa, cevize, bademe alerjim var."
+        "Fındık, ceviz, badem gibi kuruyemişlere alerjim var."
       ]
     }
   },
@@ -1246,42 +1247,45 @@
     "texts": {
       "en": [
         {
-          "text": "I'm allergic to nuts and peanuts."
+          "text": "I'm allergic to nuts, such as hazelnuts, walnuts and almonds, and to peanuts."
         }
       ],
       "de": [
         {
-          "text": "Ich bin allergisch gegen Nüsse und Erdnüsse."
+          "text": "Ich bin allergisch gegen Nüsse, zum Beispiel Haselnüsse, Walnüsse und Mandeln, und gegen Erdnüsse."
         }
       ],
       "es": [
         {
-          "text": "Tengo alergia a los frutos secos y a los cacahuetes."
+          "text": "Tengo alergia a los frutos secos, como avellanas, nueces y almendras, y a los cacahuetes."
         }
       ],
       "tr": [
         {
-          "text": "Kuru yemişlere ve yer fıstığına alerjim var."
+          "text": "Fındık, ceviz, badem gibi kuru yemişlere ve yer fıstığına alerjim var."
         }
       ]
     },
     "also": {
       "en": [
         "I'm allergic to peanuts and nuts.",
-        "I have a nut and peanut allergy."
+        "I have a nut and peanut allergy.",
+        "I'm allergic to nuts and peanuts."
       ],
       "de": [
         "Ich bin gegen Nüsse und Erdnüsse allergisch.",
-        "Ich bin allergisch gegen Erdnüsse und Nüsse."
+        "Ich bin allergisch gegen Erdnüsse und Nüsse.",
+        "Ich bin allergisch gegen Nüsse und Erdnüsse."
       ],
       "es": [
         "Soy alérgico a los frutos secos y a los cacahuetes.",
         "Soy alérgica a los frutos secos y a los cacahuetes.",
-        "Tengo alergia a los frutos secos y al maní."
+        "Tengo alergia a los frutos secos y al maní.",
+        "Tengo alergia a los frutos secos y a los cacahuetes."
       ],
       "tr": [
-        "Kuruyemişe ve yer fıstığına alerjim var.",
-        "Yer fıstığına ve kuru yemişlere alerjim var."
+        "Fındık, ceviz, badem gibi kuruyemişlere ve yer fıstığına alerjim var.",
+        "Yer fıstığına ve fındık, ceviz, badem gibi kuru yemişlere alerjim var."
       ]
     }
   },

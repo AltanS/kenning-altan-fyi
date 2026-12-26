@@ -862,7 +862,8 @@
         "Nichts zu danken.",
         "Keine Ursache.",
         "Sehr gern geschehen.",
-        "Da nicht für."
+        "Da nicht für.",
+        "Gerne geschehen."
       ],
       "es": [
         "No hay de qué.",
@@ -882,7 +883,7 @@
     "texts": {
       "en": [
         {
-          "text": "I apologize."
+          "text": "I apologise."
         }
       ],
       "de": [
@@ -912,7 +913,9 @@
         "My apologies.",
         "I want to apologize.",
         "I'd like to apologize.",
-        "I would like to apologize."
+        "I would like to apologize.",
+        "I apologize.",
+        "I'd like to apologise."
       ],
       "de": [
         "Ich möchte mich entschuldigen.",
@@ -2653,7 +2656,9 @@
       ],
       "de": [
         "Ja, gern.",
-        "O ja, bitte."
+        "O ja, bitte.",
+        "Ja, gerne.",
+        "Ja, sehr gerne."
       ],
       "es": [
         "Sí, por favor, gracias.",
