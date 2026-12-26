@@ -1,12 +1,13 @@
 /** When a word comes back. The real planner answers, so the text under a word and in Saved is what practice does. */
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
+import { isDeepStrictEqual } from 'node:util';
 
 import type { LearnerWord } from '#app/lib/page/learner-word';
 import { leaveOut, practiceStates, readPractice, takeBack, type PracticeState } from '#app/lib/page/practice-mark';
 import { learnWord, toggleStar } from '#app/lib/page/record';
 import type { Store } from '#app/lib/store/ports';
-import { createPlanner } from '#app/lib/tutor/today/create-planner';
+import { createPlanner, type Planner } from '#app/lib/tutor/today/create-planner';
 import { settingsOf } from '#app/lib/tutor/today/started-plan';
 import { learningDay, wordKey } from '#app/lib/tutor/types';
 import { DAY, HOUR, MONDAY, pageStore } from './fixtures';
@@ -19,15 +20,14 @@ const word = (lemma: string, lang: LearnerWord['lang'] = 'tr'): LearnerWord => (
   glossSource: 'guess',
   conceptId: null,
 });
+const TODAY: PracticeState = { state: 'in', inDays: 0 };
 const TOMORROW: PracticeState = { state: 'in', inDays: 1 };
 
 const lookUp = (store: Store, lemma: string, now: number, lang?: LearnerWord['lang']) =>
   learnWord(store, { word: word(lemma, lang), source: 'looked-up', entryId: null, context: null, now });
 
-/** What both screens say about every word, by its lemma. */
-async function statesOf(store: Store, now: number): Promise<Record<string, PracticeState | undefined>> {
-  const rows = await store.rows.items.list();
-  const { planToday } = createPlanner({
+const plannerOf = (store: Store): Planner =>
+  createPlanner({
     store,
     buildTime: 0,
     course: async () => null,
@@ -35,6 +35,11 @@ async function statesOf(store: Store, now: number): Promise<Record<string, Pract
     lemmaOf: async () => null,
     bankSentences: async () => [],
   });
+
+/** What every screen says about every word, by its lemma. */
+async function statesOf(store: Store, now: number): Promise<Record<string, PracticeState | undefined>> {
+  const rows = await store.rows.items.list();
+  const { planToday } = plannerOf(store);
   const states = await practiceStates({ rows, cards: await readPractice(store, rows), planToday, now });
   return Object.fromEntries(rows.map((row) => [row.lemma, states.get(row.id)]));
 }
@@ -73,10 +78,33 @@ async function answer(store: Store, lemma: string, at: number): Promise<void> {
 }
 
 describe('a word without a card', () => {
-  it('comes back tomorrow when it was looked up a minute ago', async () => {
+  it('is in the practice of today a minute after it was looked up, because the plan of today holds it', async () => {
     const store = pageStore({ now: MONDAY });
     await lookUp(store, 'su', MONDAY);
-    assert.deepEqual(await statesOf(store, MONDAY), { su: TOMORROW });
+    assert.deepEqual(await statesOf(store, MONDAY), { su: TODAY });
+  });
+
+  it('is in the practice of today exactly when Practice counts it', async () => {
+    const store = pageStore({ now: MONDAY });
+    for (const [index, lemma] of ['bir', 'iki', 'üç', 'dört', 'beş'].entries())
+      await lookUp(store, lemma, MONDAY + index);
+    const { full } = await plannerOf(store).planToday(MONDAY + HOUR);
+    const counted = full.steps.filter((step) => step.kind === 'meet-word').length;
+    const said = Object.values(await statesOf(store, MONDAY + HOUR)).filter((state) => isDeepStrictEqual(state, TODAY));
+    assert.ok(counted > 0);
+    assert.equal(said.length, counted);
+  });
+
+  it('comes back tomorrow when the day is done, also when "A few more" would hold it', async () => {
+    const now = MONDAY + DAY;
+    const store = pageStore({ now });
+    await lookUp(store, 'su', MONDAY);
+    await answer(store, 'su', now);
+    await lookUp(store, 'yol', now + HOUR);
+    const { card, full } = await plannerOf(store).planToday(now + HOUR);
+    assert.equal(card.state, 'done');
+    assert.ok(full.steps.some((step) => step.kind === 'meet-word'));
+    assert.deepEqual((await statesOf(store, now + HOUR)).yol, TOMORROW);
   });
 
   it('waits when the day has no room for it, and the newest words go first', async () => {
@@ -86,9 +114,9 @@ describe('a word without a card', () => {
     assert.deepEqual(await statesOf(store, MONDAY + HOUR), {
       bir: { state: 'waiting' },
       iki: { state: 'waiting' },
-      üç: TOMORROW,
-      dört: TOMORROW,
-      beş: TOMORROW,
+      üç: TODAY,
+      dört: TODAY,
+      beş: TODAY,
     });
   });
 
@@ -97,7 +125,7 @@ describe('a word without a card', () => {
     for (const [index, lemma] of ['bir', 'iki', 'üç', 'dört'].entries()) await lookUp(store, lemma, MONDAY + index);
     await toggleStar(store, { word: word('bir'), entryId: null, context: null, now: MONDAY + HOUR });
     const states = await statesOf(store, MONDAY + HOUR);
-    assert.deepEqual(states.bir, TOMORROW);
+    assert.deepEqual(states.bir, TODAY);
     assert.deepEqual(states.iki, { state: 'waiting' });
   });
 
@@ -107,15 +135,7 @@ describe('a word without a card', () => {
     assert.deepEqual(await statesOf(store, MONDAY + DAY), { su: { state: 'in', inDays: 0 } });
   });
 
-  it('is not promised for today when it is new, also when an older word is', async () => {
-    const now = MONDAY + DAY;
-    const store = pageStore({ now });
-    await lookUp(store, 'su', MONDAY);
-    await lookUp(store, 'yol', now);
-    assert.deepEqual(await statesOf(store, now), { su: { state: 'in', inDays: 0 }, yol: TOMORROW });
-  });
-
-  it('comes back today when a session of today has shown it and was stopped, also when it was looked up today', async () => {
+  it('comes back today when a session of today has shown it and was stopped, and a later word comes tomorrow', async () => {
     const now = MONDAY + DAY;
     const store = pageStore({ now });
     await lookUp(store, 'su', MONDAY);
@@ -150,6 +170,20 @@ describe('a word with a card', () => {
     assert.deepEqual(await statesOf(store, MONDAY + 90 * DAY), { su: { state: 'in', inDays: 0 } });
   });
 
+  it('is in the practice of today only as far as the plan has room for what is due', async () => {
+    const store = pageStore({ now: MONDAY });
+    const lemmas = Array.from({ length: 20 }, (_, index) => `kelime${index}`);
+    for (const lemma of lemmas) {
+      await lookUp(store, lemma, MONDAY - DAY);
+      await answer(store, lemma, MONDAY);
+    }
+    const now = MONDAY + 90 * DAY;
+    const { full } = await plannerOf(store).planToday(now);
+    const states = Object.values(await statesOf(store, now));
+    assert.ok(full.steps.length > 0 && full.steps.length < lemmas.length);
+    assert.equal(states.filter((state) => isDeepStrictEqual(state, TODAY)).length, full.steps.length);
+  });
+
   it('is out after "Leave it out", and back in the queue after taking it back', async () => {
     const store = pageStore({ now: MONDAY });
     const row = await lookUp(store, 'su', MONDAY);
@@ -157,7 +191,7 @@ describe('a word with a card', () => {
     await leaveOut(store, row, MONDAY);
     assert.deepEqual(await statesOf(store, MONDAY), { su: { state: 'out' } });
     await takeBack(store, row, MONDAY + 1);
-    assert.deepEqual(await statesOf(store, MONDAY + 1), { su: TOMORROW });
+    assert.deepEqual(await statesOf(store, MONDAY + 1), { su: TODAY });
     assert.equal((await store.rows.items.list()).length, 1);
   });
 });

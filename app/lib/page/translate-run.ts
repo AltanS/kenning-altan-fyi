@@ -66,7 +66,15 @@ export type RunState =
   | { step: 'getting'; request: PageRequest; progress: number; bytes: number | null; isElsewhere: boolean }
   | { step: 'stopped'; request: PageRequest; reason: StopReason; progress: number; bytes: number | null }
   | { step: 'sentence'; request: PageRequest; answer: SentenceAnswer; entryId: string; better: BetterAnswer | null }
-  | { step: 'word'; request: PageRequest; answer: WordAnswer; word: LearnerWord | null; entryId: string };
+  | {
+      step: 'word';
+      request: PageRequest;
+      answer: WordAnswer;
+      /** The word list that gave the answer. */
+      lexicon: Lexicon | null;
+      word: LearnerWord | null;
+      entryId: string;
+    };
 
 export interface RunDeps {
   store: Store;
@@ -166,7 +174,7 @@ export function createTranslateRun(deps: RunDeps): TranslateRun {
     if (known === null && word !== null && (await takesLookups(store))) {
       await learnWord(store, { word, source: 'looked-up', entryId: entry.id, context: null, now: now() });
     }
-    showIf(signal, { step: 'word', request, answer, word, entryId: entry.id });
+    showIf(signal, { step: 'word', request, answer, lexicon: list, word, entryId: entry.id });
   }
 
   /** The meaning the reader chose when they looked this word up. */

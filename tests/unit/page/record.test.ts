@@ -1,12 +1,16 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import type { WordAnswer } from '#app/lib/dictionary/contracts';
+import type { LexiconPack, WordAnswer } from '#app/lib/dictionary/contracts';
+import { createLexicon } from '#app/lib/dictionary/lexicon';
 import type { Lang } from '#app/lib/lang';
 import { learnerWord, type LearnerWord } from '#app/lib/page/learner-word';
 import { learnWord, pickMeaning, takesLookups, toggleStar } from '#app/lib/page/record';
 import type { LearnerItem, Store } from '#app/lib/store/ports';
-import { DAY, fakeServices, HOUR, MONDAY, pageStore } from './fixtures';
+import { candidateKeys } from '#app/lib/tutor/own-words/recall-items';
+import { learningDay } from '#app/lib/tutor/types';
+import { answer as answerEvent } from '../tutor/events';
+import { concept, DAY, fakeServices, HOUR, MONDAY, pageStore } from './fixtures';
 
 const ownFile = { 'tr-en okul': { headword: 'okul', translations: ['school'], attribution: 'WikDict' } };
 
@@ -152,11 +156,94 @@ describe('the meaning the reader picks', () => {
     const answer = await lookUp({ surface: 'Schloss', lang: 'de', into: 'en' });
     const first = wordFrom(answer, 'de');
     await learnWord(store, { word: first, source: 'looked-up', entryId: null, context: null, now: MONDAY });
-    await pickMeaning(store, wordFrom(answer, 'de', { conceptId: 'lock' }));
+    await pickMeaning(store, {
+      word: wordFrom(answer, 'de', { conceptId: 'lock' }),
+      before: first,
+      entryId: 'e1',
+      now: MONDAY,
+    });
     await learnWord(store, { word: first, source: 'looked-up', entryId: null, context: null, now: MONDAY + DAY });
     const item = await onlyItem(store);
     assert.equal(item.conceptId, 'lock');
     assert.equal(item.gloss, 'lock');
+  });
+});
+
+describe('another meaning that is another word', () => {
+  const LIGHT: LexiconPack = {
+    schema: 1,
+    version: 'test',
+    phrases: [],
+    concepts: [
+      concept({ id: 'lamp', words: { en: 'light', de: 'Licht', tr: 'ışık', es: 'luz' } }),
+      concept({ id: 'weight', pos: 'adj', words: { en: 'light', de: 'leicht', tr: 'hafif', es: 'ligero' } }),
+    ],
+  };
+  const lexicon = createLexicon(LIGHT);
+
+  /** "light" was looked up to say it in Turkish, and "ışık" went into practice. */
+  async function lightLookedUp(now = MONDAY) {
+    const store = pageStore({ now });
+    const answer = await fakeServices({ lexiconPack: async () => LIGHT }).lookUp({
+      surface: 'light',
+      lang: 'en',
+      into: 'tr',
+    });
+    const meaning = (conceptId: string): LearnerWord => {
+      const word = learnerWord({ answer, studied: 'tr', conceptId, lexicon });
+      assert.ok(word);
+      return word;
+    };
+    const [lamp, weight] = [meaning('lamp'), meaning('weight')];
+    await learnWord(store, { word: lamp, source: 'looked-up', entryId: 'e1', context: null, now });
+    const pick = (word: LearnerWord, before: LearnerWord) =>
+      pickMeaning(store, { word, before, entryId: 'e1', now: now + HOUR });
+    const lemmas = async () => (await store.rows.items.list()).map((row) => row.lemma);
+    return { store, lamp, weight, pick, lemmas };
+  }
+
+  it('goes into practice, and the word that the lookup had put there goes', async () => {
+    const { lamp, weight, pick, lemmas } = await lightLookedUp();
+    await pick(weight, lamp);
+    assert.deepEqual(await lemmas(), ['hafif']);
+    await pick(lamp, weight);
+    assert.deepEqual(await lemmas(), ['ışık']);
+  });
+
+  it('leaves a word there that the reader has starred, has answered, has opened in a sentence, or had before', async () => {
+    const starred = await lightLookedUp();
+    await toggleStar(starred.store, { word: starred.lamp, entryId: 'e1', context: null, now: MONDAY });
+    await starred.pick(starred.weight, starred.lamp);
+    assert.deepEqual((await starred.lemmas()).toSorted(), ['hafif', 'ışık']);
+
+    const answered = await lightLookedUp();
+    const [row] = await answered.store.rows.items.list();
+    assert.ok(row);
+    await answered.store.reviews.append(
+      answerEvent({ id: 'a', itemKey: candidateKeys(row)[0] ?? '', day: learningDay(MONDAY) }),
+    );
+    await answered.pick(answered.weight, answered.lamp);
+    assert.deepEqual((await answered.lemmas()).toSorted(), ['hafif', 'ışık']);
+
+    const opened = await lightLookedUp();
+    const [looked] = await opened.store.rows.items.list();
+    assert.ok(looked);
+    await opened.store.rows.items.put({ ...looked, source: 'opened' });
+    await opened.pick(opened.weight, opened.lamp);
+    assert.deepEqual((await opened.lemmas()).toSorted(), ['hafif', 'ışık']);
+
+    const older = await lightLookedUp();
+    const { store, lamp } = older;
+    await learnWord(store, { word: lamp, source: 'looked-up', entryId: 'e1', context: null, now: MONDAY + DAY });
+    await older.pick(older.weight, lamp);
+    assert.deepEqual((await older.lemmas()).toSorted(), ['hafif', 'ışık']);
+  });
+
+  it('stays out of practice when Settings says that only stars count', async () => {
+    const { store, lamp, weight, pick, lemmas } = await lightLookedUp();
+    await store.rows.profile.put({ id: 'me', kind: 'person', activeLang: 'tr', explainIn: 'en', lookupsIn: false });
+    await pick(weight, lamp);
+    assert.deepEqual(await lemmas(), ['ışık']);
   });
 });
 

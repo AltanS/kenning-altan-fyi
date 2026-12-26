@@ -3,7 +3,7 @@
  *
  * It can stand on either side of the arrow. Who looks up "bill" to say it in Turkish learns "hesap".
  */
-import type { WordAnswer, WordLayer } from '#app/lib/dictionary/contracts';
+import type { ListSense, WordAnswer, WordLayer } from '#app/lib/dictionary/contracts';
 import { listKey, type Lexicon } from '#app/lib/dictionary/lexicon';
 import { lowerCaseFor } from '#app/lib/dictionary/locale-fold';
 import { glossOf } from '#app/lib/dictionary/lookup';
@@ -37,6 +37,31 @@ export function listMeanings(answer: WordAnswer) {
 }
 
 export type ListMeaning = ReturnType<typeof listMeanings>[number];
+
+/** A translation as the card draws it: one word in large letters, and the other words for the same thing after it. */
+export interface ShownWord {
+  text: string;
+  others: readonly string[];
+}
+
+export interface ShownWordInput extends Pick<WordAnswer, 'into'> {
+  studied: Lang;
+  lexicon: Lexicon | null;
+}
+
+/**
+ * The gloss of a meaning, taken apart. The list says where a word ends: "one moment, please" is one. Its article
+ * comes along for who learns the language, and nobody else needs it.
+ */
+export function shownWord(
+  { conceptId, gloss }: Pick<ListSense, 'conceptId' | 'gloss'>,
+  { into, studied, lexicon }: ShownWordInput,
+): ShownWord {
+  const word = lexicon?.concept(conceptId)?.words[into];
+  if (word === undefined) return { text: gloss, others: [] };
+  const { lemma, article = null, also = [] } = word;
+  return { text: headOf({ lemma, article: studied === into ? article : null }), others: also };
+}
 
 /** What the reader's own file and the engine add to the word list. A word that stands above already is not said again. */
 export function addedLayers(answer: WordAnswer) {

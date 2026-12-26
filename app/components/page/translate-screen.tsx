@@ -30,6 +30,7 @@ import { arrivingLexicon, readPatiently } from '#app/lib/page/read-patiently';
 import { detectedLanguage, readRequest, shownCost, type PageRequest } from '#app/lib/page/request';
 import { usePageServices } from '#app/lib/page/services';
 import { spokenAnswer } from '#app/lib/page/spoken-answer';
+import { hasTappedWord } from '#app/lib/page/tapped-word';
 import type { RunState } from '#app/lib/page/translate-run';
 import { useFirstTextHold } from '#app/lib/shell/late-part';
 import { isFirstStart } from '#app/lib/shell/start-attribute';
@@ -51,27 +52,29 @@ interface Kept {
   entries: EntryRow[];
   /** The reader's own line on each entry that has one. */
   notes: ReadonlyMap<string, string>;
+  hasTapped: boolean;
 }
 
 /** What the store holds for this screen, null until the first read. On the first start of a device that is known without one. */
 function useKept(ui: Lang): Kept | null {
   const store = useStore();
   const [atStart] = useState<Kept | null>(() =>
-    isFirstStart() ? { pair: firstPair(ui), active: null, entries: [], notes: new Map() } : null,
+    isFirstStart() ? { pair: firstPair(ui), active: null, entries: [], notes: new Map(), hasTapped: false } : null,
   );
   return useLive(
     useCallback(async () => {
-      const [from, to, me, entries, notes] = await Promise.all([
+      const [from, to, me, entries, notes, hasTapped] = await Promise.all([
         store.kv.get('sourceLanguage'),
         store.kv.get('targetLanguage'),
         store.rows.profile.get('me'),
         store.rows.history.list(),
         store.rows.notes.list(),
+        hasTappedWord(store),
       ]);
       const first = firstPair(ui);
       const pair = from === undefined || to === undefined || from === to ? first : { from, to };
       const active = me?.kind === 'person' ? me.activeLang : null;
-      return { pair, active, entries, notes: notesByEntry(notes) };
+      return { pair, active, entries, notes: notesByEntry(notes), hasTapped };
     }, [store, ui]),
     atStart,
   );
@@ -249,6 +252,7 @@ function Page({ kept, ui, list }: PageProps) {
         state={drawn}
         ui={ui}
         active={kept.active}
+        hasTapped={kept.hasTapped}
         onAgain={again}
         onCancel={run.cancel}
         onImprove={run.improve}

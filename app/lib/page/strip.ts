@@ -40,7 +40,8 @@ export interface Strip {
 
 /**
  * null keeps the strip away: there is nothing to do, the reader is done or said "Not today", or Settings has it off.
- * A reader who looked up their first words a minute ago gets no strip either: the words come back tomorrow.
+ * A reader who looked up their first words a minute ago gets no strip either: the card of the word has just said that
+ * it is in today's practice, with the way there.
  */
 export function stripOf({ today, isOff, hiddenDay, items, now }: StripInput): Strip | null {
   const { card, full } = today;

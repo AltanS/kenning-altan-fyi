@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { AnswerLayers } from '#app/components/page/answer-layers';
-import { ListenButton } from '#app/components/page/icon-button';
+import { GuessOffer } from '#app/components/page/guess-offer';
 import { PracticeFoot } from '#app/components/page/practice-foot';
-import { StarButton } from '#app/components/page/star-button';
+import { WordBody } from '#app/components/page/word-body';
 import type { WordAnswer } from '#app/lib/dictionary/contracts';
+import type { Lexicon } from '#app/lib/dictionary/lexicon';
 import type { Lang } from '#app/lib/lang';
-import { headOf, layerOf, learnerWord, type LearnerWord } from '#app/lib/page/learner-word';
+import { learnerWord, type LearnerWord } from '#app/lib/page/learner-word';
 import { learnWord, takesLookups } from '#app/lib/page/record';
 import { usePageServices } from '#app/lib/page/services';
 import { reportError } from '#app/lib/report-error';
@@ -26,6 +26,7 @@ export interface OpenWordProps {
 
 interface FoundWord {
   answer: WordAnswer;
+  lexicon: Lexicon | null;
   word: LearnerWord | null;
 }
 
@@ -39,7 +40,7 @@ function useFoundWord({ surface, lang, into, studied, entryId, isLookup }: OpenW
       const [answer, list] = await Promise.all([lookUp({ surface, lang, into }), lexicon()]);
       const word = learnerWord({ answer, studied, conceptId: null, lexicon: list });
       if (!isOpen) return;
-      setFound({ answer, word });
+      setFound({ answer, lexicon: list, word });
       if (!isLookup || word === null || !(await takesLookups(store))) return;
       await learnWord(store, { word, source: 'looked-up', entryId, context: null, now: Date.now() });
     };
@@ -53,25 +54,17 @@ function useFoundWord({ surface, lang, into, studied, entryId, isLookup }: OpenW
 
 /** One word opened in place, under the line it belongs to. */
 export function OpenWord(props: OpenWordProps) {
-  const { id, surface, lang, entryId, isLookup } = props;
+  const { id, lang, into, studied, entryId, isLookup } = props;
   const { t } = useTranslation('word');
   const [round, setRound] = useState(0);
   const found = useFoundWord(props, round);
-  const head = found === null ? null : layerOf(found.answer, 'list');
   return (
-    <div id={id} className="mt-1 rounded-lg bg-muted p-4 dark:**:border-foreground/20" aria-busy={found === null}>
-      <div className="-mt-1.5 -mr-2 flex items-start gap-1">
-        <p className="min-w-0 flex-1 pt-1.5">
-          <b lang={lang} className="mr-2 font-mono text-xl font-semibold tracking-tight wrap-anywhere">
-            {head === null ? surface : headOf(head)}
-          </b>
-          {head !== null && <span className="text-sm text-muted-foreground">{t(`pos.${head.pos}`)}</span>}
-        </p>
-        {found?.word && <StarButton word={found.word} entryId={entryId} context={null} />}
-        <ListenButton text={surface} lang={lang} />
-      </div>
-      {found === null && <p className="mt-2 text-sm text-muted-foreground">{t('lookingUp')}</p>}
-      {found !== null && <AnswerLayers answer={found.answer} onArrived={() => setRound(round + 1)} />}
+    <div id={id} className="mt-1 rounded-lg bg-muted px-4 py-3 dark:**:border-foreground/20" aria-busy={found === null}>
+      {found === null && <p className="text-sm text-muted-foreground">{t('lookingUp')}</p>}
+      {found !== null && <WordBody {...found} studied={studied} entryId={entryId} />}
+      {found?.answer.layers.length === 0 && (
+        <GuessOffer direction={{ from: lang, to: into }} onArrived={() => setRound(round + 1)} />
+      )}
       {isLookup && found?.word && <PracticeFoot word={found.word} />}
     </div>
   );

@@ -88,7 +88,7 @@ export function WordNote(props: WordNoteProps) {
         {found?.word && (
           <StarButton word={found.word} entryId={entryId} context={{ sentence, gloss: sentenceGloss, form: surface }} />
         )}
-        <ListenButton text={surface} lang={lang} />
+        <ListenButton text={head} lang={lang} />
         <IconButton aria-label={t('closeNote', { word: head })} onClick={onClose}>
           <X className="size-4.5" aria-hidden="true" />
         </IconButton>

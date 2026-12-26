@@ -42,6 +42,7 @@ const KV_SCHEMAS: KvSchemas = {
   stripHiddenDay: z.number(),
   stripOff: z.boolean(),
   sentencesTranslated: z.number(),
+  wordTapped: z.boolean(),
   modelOffer: z.enum(['unseen', 'refused', 'accepted']),
 };
 
