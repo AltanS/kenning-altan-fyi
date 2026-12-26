@@ -16,6 +16,7 @@
   "noPack": "Der Kurs für {{language}} ist noch nicht auf diesem Gerät.",
   "getCourse": "Kurs laden, {{size}}",
   "storedHere": "Deine Antworten bleiben auf diesem Gerät.",
+  "storedInAccount": "Deine Antworten werden auf diesem Gerät gespeichert und in dein Konto kopiert.",
   "newWords_one": "{{count}} neues Wort",
   "newWords_other": "{{count}} neue Wörter",
   "noPackBody": "Mit deinen eigenen Wörtern kannst du auch so üben.",

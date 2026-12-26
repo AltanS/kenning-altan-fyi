@@ -20,6 +20,11 @@ describe('readerPair', () => {
     assert.deepEqual(readerPair({ rows: { profiles, items }, uiLanguage: 'en', cookie: '' }), { from: 'tr', to: 'es' });
   });
 
+  it('takes the language that Practice runs when none was chosen', () => {
+    const rows = { profiles: [], items: [word('ekmek')] };
+    assert.deepEqual(readerPair({ rows, uiLanguage: 'en', cookie: 'translate-pair=de:es' }), { from: 'tr', to: 'en' });
+  });
+
   it('takes the pair of the translator when no language is learned', () => {
     assert.deepEqual(readerPair({ rows: { profiles: [], items: [] }, uiLanguage: 'en', cookie: 'translate-pair=tr:es' }), { from: 'tr', to: 'es' });
   });

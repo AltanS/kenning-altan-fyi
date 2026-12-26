@@ -2,12 +2,12 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
 import { learnerSetup } from '../../../app/components/practice/learner/learner-setup.ts';
-import { glossChoices, languageProfile } from '../../../app/components/settings/profile-model.ts';
+import { glossChoices, languageProfile, readerProfile } from '../../../app/components/settings/profile-model.ts';
 import { arrangePacks, listedPacks, sizeText } from '../../../app/components/settings/packs-model.ts';
 import type { Lang } from '../../../app/lib/lang.ts';
 import type { PackEntry, PackState } from '../../../app/lib/packs/manifest.ts';
 import type { LanguageProfile, PersonProfile, ProfileRow } from '../../../app/lib/store/ports.ts';
-import { word } from '../practice/helpers.ts';
+import { NOW, word } from '../practice/helpers.ts';
 
 function pack(id: string, kind: PackEntry['kind']): PackEntry {
   return { id, kind, version: '1', files: [], requires: [], resumable: false, licence: 'x', attribution: 'x' };
@@ -34,6 +34,23 @@ describe('settings models', () => {
     };
     assert.equal(shown([inTurkish]), 'es');
     assert.equal(shown([inTurkish, set]), 'de');
+  });
+
+  it('shows the language that Practice runs, also when nobody has chosen one', () => {
+    const items = [word('ekmek'), { ...word('Haus', { lastLookupAt: NOW }), id: 'de:Haus', lang: 'de' as const }];
+    const chosen: PersonProfile = { id: 'me', kind: 'person', activeLang: 'tr', explainIn: 'en', lookupsIn: true };
+    for (const [profiles, lang] of [[[], 'de'], [[{ ...chosen, activeLang: null }], 'de'], [[chosen], 'tr']] as const) {
+      const input = { profiles, items, uiLanguage: 'en' as const };
+      const shown = readerProfile(input);
+      assert.equal(shown.lang, lang);
+      assert.equal(shown.lang, learnerSetup(input).lang);
+      assert.equal(shown.profile?.id, lang);
+    }
+    assert.equal(readerProfile({ profiles: [], items: [], uiLanguage: 'en' }).lang, null);
+  });
+
+  it('writes no language that the reader did not choose, when another switch is used', () => {
+    assert.equal(readerProfile({ profiles: [], items: [word('ekmek')], uiLanguage: 'en' }).person.activeLang, null);
   });
 
   it('leaves the model and its runtimes to the model slot', () => {
