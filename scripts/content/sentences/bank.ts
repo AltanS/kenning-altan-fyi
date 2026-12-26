@@ -8,6 +8,7 @@ import type { FunctionWords } from '../../../content/schema';
 import { normalise } from '../engine';
 import { formsOf, wordSet } from '../words';
 import { sentenceProblem, unknownWords } from './filters';
+import { topicProblem } from './topics';
 
 export const ISO3 = { en: 'eng', de: 'deu', tr: 'tur', es: 'spa' } as const satisfies Record<Lang, string>;
 
@@ -73,6 +74,10 @@ function conceptFinder(concepts: readonly Concept[], lang: Lang): (text: string)
   };
 }
 
+function isFit(text: string, lang: Lang): boolean {
+  return sentenceProblem(text) === null && topicProblem(text, lang) === null;
+}
+
 /** Tatoeba writes "\N" where a sentence has no owner. SPEC 7 leaves such rows out. */
 function parseSentence(line: string): { id: string; text: string; author: string } | null {
   const [id = '', , text = '', author = ''] = line.split('\t');
@@ -85,7 +90,7 @@ async function candidates({ lang, concepts, functionWords, names, exports }: Ban
   const byText = new Map<string, Candidate>();
   for await (const line of exports.sentences(lang)) {
     const sentence = parseSentence(line);
-    if (sentence === null || sentenceProblem(sentence.text) !== null || unknownWords(sentence.text, lang, known).length > 0) continue;
+    if (sentence === null || !isFit(sentence.text, lang) || unknownWords(sentence.text, lang, known).length > 0) continue;
     const found = conceptsIn(sentence.text);
     if (found.length === 0) continue;
     const key = normalise(sentence.text, lang);
@@ -108,7 +113,8 @@ async function pairsOf(ids: ReadonlySet<string>, lang: Lang, exports: Exports): 
     const free = await cc0Among(new Set(wanted.keys()), other, exports);
     for await (const line of exports.sentences(other)) {
       const sentence = parseSentence(line);
-      if (sentence === null || !wanted.has(sentence.id)) continue;
+      // A clean sentence with a translation that says something else is left without that pair.
+      if (sentence === null || !wanted.has(sentence.id) || topicProblem(sentence.text, other) !== null) continue;
       for (const from of wanted.get(sentence.id) ?? []) {
         const before = found.get(from);
         // One pair per language: the shortest, then the oldest id, so two runs choose the same.
