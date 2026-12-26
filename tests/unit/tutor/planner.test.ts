@@ -60,17 +60,23 @@ describe('simulation of 180 days', () => {
     assert.ok(median >= 39 && median <= 43, `median ${median}`);
   });
 
-  it('puts every step in exactly one of the three parts', () => {
+  it('counts every step once, in the part its kind belongs to', () => {
     for (const { plan } of all.flat()) {
       const reasons = plan.steps.map((step) => reasonOf(step, { card: null, origin: null, lookups: 0 }));
       const lines = planLines(plan, reasons);
-      assert.equal(lines['bring-back'].steps + lines.new.steps + lines.make.steps, plan.steps.length);
+      const make = plan.steps.filter((step) => step.kind === 'exercise' && step.why === 'production').length;
+      const fresh = plan.steps.filter(
+        (step) => step.kind === 'meet-word' || step.kind === 'first-recall' || (step.kind === 'rule' && step.form === 'full') || (step.kind === 'exercise' && step.why === 'new'),
+      ).length;
+      assert.deepEqual([lines['bring-back'].steps, lines.new.steps, lines.make.steps], [plan.steps.length - make - fresh, fresh, make]);
     }
   });
 
   it('keeps the short plan to 10 steps with nothing new', () => {
     for (const { input } of everyDay.flat()) {
-      const { steps } = planSession({ ...input, short: true });
+      // The simulation has no error tags, so one skill is made hot here: a short plan must still leave it out.
+      const skills = new Map([...input.skills].map(([key, skill]) => [key, skill.introduced ? { ...skill, heat: 5 } : skill]));
+      const { steps } = planSession({ ...input, skills, short: true });
       assert.ok(steps.length <= 10);
       assert.deepEqual(steps.filter((step) => partOf(step) === 'new' || (step.kind === 'exercise' && step.why === 'weak-spot')), []);
     }

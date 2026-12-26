@@ -11,7 +11,7 @@ import { dayState, minutesOf, planLines } from '#app/lib/tutor/plan/plan-card';
 import { planSession } from '#app/lib/tutor/plan/plan-session';
 import { reasonOf } from '#app/lib/tutor/plan/reason';
 import { unitGate } from '#app/lib/tutor/plan/unit-gate';
-import { courseWords, isStarred, ownCandidates, type CourseWord } from '#app/lib/tutor/today/new-words';
+import { courseWords, isStarred, ownCandidates, ownConcepts, type CourseWord } from '#app/lib/tutor/today/new-words';
 import type { PlannerDeps } from '#app/lib/tutor/today/ports';
 import { readLearner, type Learner } from '#app/lib/tutor/today/read-learner';
 import { sentenceTasks, type PlanWord } from '#app/lib/tutor/today/sentences';
@@ -81,22 +81,23 @@ async function gather({ deps, learner, now }: { deps: PlannerDeps; learner: Lear
   const read = await readCards(deps, [...skillKeys, ...todayKeys, ...vocabKeys, ...rows.flatMap(candidateKeys)]);
   const cards = new Map([...read, ...dueAll.map((card) => [card.itemKey, card] as const)]);
 
+  const heat = heatByUnit({ events, tags: pack?.tags ?? [], today });
+  const skills = lang === null ? new Map<string, Skill>() : await courseSkills({ lang, units, cards, heat, eventsOf: (itemKey) => store.reviews.forItem(itemKey) });
+  const empty = new Set([...skills.values()].filter((skill) => skill.pool.length === 0).map((skill) => skill.itemKey));
   const order = skillKeys;
   const requires = new Map(units.map((unit, index) => [order[index] ?? '', unit.requires.map((id) => (lang === null ? id : skillKey(lang, id)))]));
   const startAt = Math.max(0, units.findIndex((unit) => unit.id === profile?.startUnit));
-  const nextSkill = isCourse ? unitGate({ order, requires, cards, startAt }) : null;
+  const nextSkill = isCourse ? unitGate({ order, requires, cards, startAt, empty }) : null;
 
   // Words of the units the learner has met, and of the one that may open now.
   const openUnits = units.filter((_, index) => cards.has(order[index] ?? '') || order[index] === nextSkill);
   const courseWordList = lang === null || !isCourse ? [] : courseWords({ lang, topics, units: openUnits });
-  const taught = new Set(rows.flatMap((row) => (row.conceptId === null ? [] : [row.conceptId])));
+  const owned = { rows, favorites, lookupsIn: learner.lookupsIn, now, cards };
+  const taught = ownConcepts(owned);
   const fromCourse = courseWordList
     .filter((word) => !taught.has(word.conceptId) && !cards.has(word.itemKey) && !cards.has(word.itemKey.replace(/:p$/u, ':r')))
     .map((word) => word.itemKey);
-  const own = ownCandidates({ rows, favorites, lookupsIn: learner.lookupsIn, now, cards });
-
-  const heat = heatByUnit({ events, tags: pack?.tags ?? [], today });
-  const skills = lang === null ? new Map<string, Skill>() : await courseSkills({ lang, units, cards, heat, eventsOf: (itemKey) => store.reviews.forItem(itemKey) });
+  const own = ownCandidates(owned);
   const isKnownSkill = (card: Card): boolean => card.kind !== 'skill' || skills.has(card.itemKey);
   const ofLang = (card: Card): boolean => langOfKey(card.itemKey) === lang && isKnownSkill(card);
   const introduced = [...cards.values()].filter((card) => card.firstDay === today && card.status === 'active');
@@ -146,6 +147,13 @@ function withSentencePool({ input, lang, pool }: { input: PlanInput; lang: Lang;
 
 const hasSentence = (plan: SessionPlan): boolean => plan.steps.some((step) => step.kind === 'exercise' && step.why === 'production');
 
+/** The sentences marked "not right", however long ago: the log of each word, not the recent log. */
+async function hiddenSentences({ deps, words }: { deps: PlannerDeps; words: readonly PlanWord[] }): Promise<Set<string>> {
+  const keys = words.flatMap(({ row, itemKey }) => (row === null ? [itemKey] : candidateKeys(row)));
+  const logs = await Promise.all([...new Set(keys)].map((itemKey) => deps.store.reviews.forItem(itemKey)));
+  return new Set(liveEvents(logs.flat()).flatMap((event) => (event.kind === 'hide' ? [event.ref] : [])));
+}
+
 /** A course skill makes the sentence when it can. Else the learner's own sentences, then the sentence bank. */
 async function buildPlan({ deps, gathered, input }: { deps: PlannerDeps; gathered: Gathered; input: PlanInput }): Promise<Built> {
   const { lang, events } = gathered.learner;
@@ -158,9 +166,10 @@ async function buildPlan({ deps, gathered, input }: { deps: PlannerDeps; gathere
   const words = await Promise.all(keys.map((itemKey) => planWord({ deps, gathered, itemKey })));
 
   const seen = lastSeenDays(events);
-  const hidden = new Set(liveEvents(events).flatMap((event) => (event.kind === 'hide' ? [event.ref] : [])));
+  const planned = words.filter((word) => word !== null);
+  const hidden = await hiddenSentences({ deps, words: planned });
   const isUsable = (id: string): boolean => !hidden.has(id) && input.today - (seen.get(id) ?? Number.NEGATIVE_INFINITY) >= REST_DAYS;
-  const found = await sentenceTasks({ lang, deps, words: words.filter((word) => word !== null), isUsable });
+  const found = await sentenceTasks({ lang, deps, words: planned, isUsable });
   const tasks = [...new Map(found.toReversed().map((task) => [task.item.id, task])).values()].toReversed();
   if (tasks.length === 0) return { plan: fromCourse, tasks };
   const pool = tasks.map(({ item }) => ({ id: item.id, type: item.type, lastSeen: seen.get(item.id) ?? null }));
@@ -212,7 +221,7 @@ async function toToday({ deps, gathered, full, short }: { deps: PlannerDeps; gat
 
 export function createPlanner(deps: PlannerDeps): Planner {
   let units: Unit[] = [];
-  let tasks = new Map<string, ResolvedExercise>();
+  const tasks = new Map<string, ResolvedExercise>();
 
   const planToday: PlanToday = async (now) => {
     const learner = await readLearner({ store: deps.store, now, buildTime: deps.buildTime });
@@ -222,7 +231,8 @@ export function createPlanner(deps: PlannerDeps): Planner {
       buildPlan({ deps, gathered, input: { ...gathered.input, short: true } }),
     ]);
     units = gathered.units;
-    tasks = new Map([...short.tasks, ...full.tasks].map((task) => [task.item.id, task]));
+    // Added, never replaced: a session that is running keeps its sentences when the plan is made again.
+    for (const task of [...short.tasks, ...full.tasks]) tasks.set(task.item.id, task);
     return toToday({ deps, gathered, full: full.plan, short: short.plan });
   };
 

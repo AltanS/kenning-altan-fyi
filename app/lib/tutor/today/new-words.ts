@@ -9,15 +9,6 @@ export function isStarred(row: LearnerItem, favorites: readonly FavoriteRow[]): 
   return favorites.some((favorite) => favorite.lemma === row.lemma && (favorite.from === row.lang || favorite.to === row.lang));
 }
 
-/** Starred, then looked up twice, then once. null when the row may not enter: too old, or lookups are switched off. */
-function rankOf({ row, favorites, lookupsIn, now }: { row: LearnerItem; favorites: readonly FavoriteRow[]; lookupsIn: boolean; now: number }): number | null {
-  if (isStarred(row, favorites)) return 0;
-  if (!lookupsIn) return null;
-  const isLookup = row.source === 'looked-up' || row.source === 'opened';
-  if (isLookup && now - row.lastLookupAt > CANDIDATE_MAX_AGE_DAYS * DAY_MS) return null;
-  return row.lookups >= 2 ? 1 : 2;
-}
-
 export interface OwnWordsInput {
   rows: readonly Stored<LearnerItem>[];
   favorites: readonly FavoriteRow[];
@@ -26,18 +17,42 @@ export interface OwnWordsInput {
   cards: ReadonlyMap<string, Card>;
 }
 
-/** Item keys of the learner's own words that have no card yet. A word that was left out stays out. */
-export function ownCandidates({ rows, favorites, lookupsIn, now, cards }: OwnWordsInput): string[] {
+type RankInput = Omit<OwnWordsInput, 'rows'> & { row: LearnerItem };
+
+/**
+ * Starred, then looked up twice, then once. null when the row may not enter: too old, or lookups are
+ * switched off. Both only hold for a word that never got its turn.
+ */
+function rankOf({ row, favorites, lookupsIn, now, cards }: RankInput): number | null {
+  if (isStarred(row, favorites)) return 0;
+  const hasCard = candidateKeys(row).some((key) => cards.has(key));
+  const rank = row.lookups >= 2 ? 1 : 2;
+  if (hasCard) return rank;
+  if (!lookupsIn) return null;
+  const isLookup = row.source === 'looked-up' || row.source === 'opened';
+  return isLookup && now - row.lastLookupAt > CANDIDATE_MAX_AGE_DAYS * DAY_MS ? null : rank;
+}
+
+/** The meanings the learner's own words stand for. A row that dropped out leaves its course word free. */
+export function ownConcepts({ rows, ...rest }: OwnWordsInput): Set<string> {
+  return new Set(rows.flatMap((row) => (row.conceptId !== null && rankOf({ row, ...rest }) !== null ? [row.conceptId] : [])));
+}
+
+/** Item keys of the learner's own words that have no card yet, each once. A word that was left out stays out. */
+export function ownCandidates(input: OwnWordsInput): string[] {
+  const { rows, cards } = input;
   const cardOf = (itemKey: string): Card | null => cards.get(itemKey) ?? null;
-  return rows
+  const itemKeys = rows
     .flatMap((row) => {
-      const rank = rankOf({ row, favorites, lookupsIn, now });
+      const rank = rankOf({ ...input, row });
       if (rank === null || candidateKeys(row).some((key) => (cardOf(key)?.status ?? 'active') !== 'active')) return [];
       return [{ row, rank }];
     })
     .toSorted((a, b) => a.rank - b.rank || b.row.lastLookupAt - a.row.lastLookupAt || (a.row.id < b.row.id ? -1 : 1))
     .flatMap(({ row }) => recallItems({ row, facts: null, cardOf }).map((item) => item.itemKey))
     .filter((itemKey) => cardOf(itemKey) === null);
+  // Two rows can hold one concept, then they share its key.
+  return [...new Set(itemKeys)];
 }
 
 export interface CourseWord {
