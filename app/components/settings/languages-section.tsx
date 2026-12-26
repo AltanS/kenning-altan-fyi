@@ -25,7 +25,19 @@ export function LanguagesSection() {
   );
   const uiLanguage = isLanguageCode(i18n.resolvedLanguage) ? i18n.resolvedLanguage : DEFAULT_LANGUAGE;
 
-  if (rows === null) return <SettingsSection id="lang" title={t('languages')}>{null}</SettingsSection>;
+  if (rows === null) {
+    // The room of the rows that every reader has, so that less of the page moves when they arrive.
+    return (
+      <>
+        <SettingsSection id="lang" title={t('languages')}>
+          <div className="min-h-52" aria-busy="true" />
+        </SettingsSection>
+        <SettingsSection id="practice" title={t('practice')}>
+          <div className="min-h-30" aria-busy="true" />
+        </SettingsSection>
+      </>
+    );
+  }
 
   const { person, lang, profile } = readerProfile({ ...rows, uiLanguage });
   const nameOf = (code: (typeof LANGS)[number]) => localizedLanguageName({ code, uiLanguage });

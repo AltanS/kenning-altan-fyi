@@ -7,7 +7,7 @@ import { Button } from '#app/components/ui/button';
 import { DEFAULT_LANGUAGE, isLanguageCode } from '#app/i18n/language-prefs';
 import type { Packs } from '#app/lib/packs/manifest';
 import { useStorageFacts, type ReadStorage } from './device-facts';
-import { PackRows } from './pack-rows';
+import { PackRows, PacksPlace } from './pack-rows';
 import { sizeText, type ReaderLanguages } from './packs-model';
 import { readerProfile } from './profile-model';
 import { SettingsRow, SettingsSection } from './row';
@@ -46,14 +46,14 @@ function StorageRow({ readStorage }: { readStorage: ReadStorage }) {
   );
 }
 
-/** null while the profile loads. */
-function useReaderLanguages(): ReaderLanguages | null {
+/** While the profile loads, a reader who learns nothing yet. */
+function useReaderLanguages(): ReaderLanguages & { isKnown: boolean } {
   const { i18n } = useTranslation('settings');
   const rows = useProfileRows();
-  if (rows === null) return null;
   const uiLanguage = isLanguageCode(i18n.resolvedLanguage) ? i18n.resolvedLanguage : DEFAULT_LANGUAGE;
+  if (rows === null) return { learning: null, own: uiLanguage, isKnown: false };
   const { lang, profile } = readerProfile({ ...rows, uiLanguage });
-  return { learning: lang, own: profile?.glossLang ?? uiLanguage };
+  return { learning: lang, own: profile?.glossLang ?? uiLanguage, isKnown: true };
 }
 
 export function DeviceSection({ packs, readStorage }: { packs: Packs | null; readStorage: ReadStorage }) {
@@ -62,7 +62,7 @@ export function DeviceSection({ packs, readStorage }: { packs: Packs | null; rea
   return (
     <SettingsSection id="device" title={t('device')}>
       <p className="mt-1 text-sm text-muted-foreground">{t('deviceBody')}</p>
-      {packs === null || reader === null ? <div className="min-h-14" aria-busy="true" /> : <PackRows packs={packs} reader={reader} />}
+      {packs === null || !reader.isKnown ? <PacksPlace reader={reader} /> : <PackRows packs={packs} reader={reader} />}
       <DictionaryRow />
       <StorageRow readStorage={readStorage} />
       <SettingsRow label={t('check:title')} hint={t('check:intro')}>

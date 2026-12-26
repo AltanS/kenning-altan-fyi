@@ -3,6 +3,7 @@ import type { MetaFunction } from 'react-router';
 
 import { SettingsScreen } from '#app/components/settings/settings-screen';
 import type { Voices } from '#app/components/settings/device-facts';
+import { useSectionLink } from '#app/hooks/use-section-link';
 import { documentTitle, metaLanguage, metaTitle } from '#app/i18n/meta-title';
 import { getPacks, getSpeech } from '#app/lib/ai/device';
 import type { Packs } from '#app/lib/packs/manifest';
@@ -22,6 +23,7 @@ export const meta: MetaFunction = ({ matches }) => {
 const NO_VOICES: Voices = { localVoices: async () => [] };
 
 export default function SettingsRoute() {
+  useSectionLink();
   const [device, setDevice] = useState<{ packs: Packs; voices: Voices } | null>(null);
   // The pack client and the voices need the browser, so they are made after the first render, never on a server.
   useEffect(() => setDevice({ packs: getPacks(), voices: getSpeech() ?? NO_VOICES }), []);

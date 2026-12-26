@@ -28,7 +28,7 @@ export function AccountGoneNoticeView({ onClose }: { onClose: () => void }) {
       <Info className="h-4 w-4 shrink-0 text-brand-ink" aria-hidden="true" />
       <span className="min-w-0 flex-1 basis-60">{t('accountGone.body')}</span>
       {!isInSettings && (
-        <Link to={SETTINGS} className={cn(buttonVariants({ variant: 'outline', size: 'sm' }), 'h-11 shrink-0 sm:h-7')}>
+        <Link to={`${SETTINGS}#data`} className={cn(buttonVariants({ variant: 'outline', size: 'sm' }), 'h-11 shrink-0 sm:h-7')}>
           {t('accountGone.settings')}
         </Link>
       )}

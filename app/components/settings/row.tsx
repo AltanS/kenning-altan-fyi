@@ -3,11 +3,12 @@ import { useId, type ReactNode } from 'react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '#app/components/ui/select';
 import { Switch } from '#app/components/ui/switch';
 
+/** A link like `/settings#data` leads here and puts the focus on the heading (`use-section-link.ts`). */
 export function SettingsSection({ id, title, children }: { id?: string; title: string; children: ReactNode }) {
   const headingId = useId();
   return (
     <section id={id} aria-labelledby={headingId} className="border-t py-6 first:border-t-0 first:pt-2">
-      <h2 id={headingId} className="font-display text-lg font-semibold tracking-tight">
+      <h2 id={headingId} tabIndex={-1} className="font-display text-lg font-semibold tracking-tight outline-none">
         {title}
       </h2>
       {children}
