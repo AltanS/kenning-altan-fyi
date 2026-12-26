@@ -6,11 +6,9 @@
  * ledger keyed by the question and carrying no reader at all, so it cannot say
  * what anybody asked, and it must not learn.
  *
- * EVERY FUNCTION TAKES THE READER FIRST, AND IT IS ALWAYS PART OF THE WHERE
- * CLAUSE. `getExplanationAsk` and `removeExplanationAsk` both match on the id
- * AND the user, so a guessed row id from another account reads as "no such row"
- * rather than as somebody else's question. An id-only read with a check
- * afterwards would be the same query with one more chance to forget the check.
+ * NOTHING WRITES A QUESTION ANY MORE. The rows from before are still read, and
+ * they go with the account. The read takes the reader first, and the reader is
+ * always part of the WHERE clause.
  *
  * NOTHING HERE LOGS A QUESTION. This module holds an account id and free text a
  * person typed in one scope, which makes it one of the few places the product
@@ -18,7 +16,7 @@
  * level, the same rule `app/models/search-history.server.ts` follows. Keep it
  * that way.
  */
-import { and, count, desc, eq, sql } from 'drizzle-orm';
+import { count, desc, eq } from 'drizzle-orm';
 
 import { explanationAsks, type SelectExplanationAsk } from '#drizzle/schema';
 import { getRawDb } from '#drizzle/db';
@@ -36,54 +34,6 @@ export const EXPLANATION_ASKS_PAGE_SIZE = 20;
  * times.
  */
 export const EXPLANATION_ASKS_MAX_ROWS = 200;
-
-/** What a caller supplies for one recorded ask. The instant is this module's to assign. */
-export interface RecordExplanationAskInput {
-  userId: number;
-  /** As typed, trimmed. It is what a re-ask would send. */
-  question: string;
-  /** `normalizeQuery(question, from).normalized`, which is the identity's fourth column. */
-  questionNormalized: string;
-  /** The languages the ask RAN in, after detection resolved, never the reader's raw statement. */
-  fromLanguage: string;
-  toLanguage: string;
-}
-
-/**
- * Records one ask.
- *
- * AN UPSERT on `(user_id, from_language, to_language, question_normalized)`. A
- * question already in the log keeps its row and takes the new instant and the
- * new raw text, so asking the same thing again MOVES a row rather than adding a
- * second copy beside the first. The read below orders on `asked_at`, so moving
- * the instant is moving the row, and no ordering code has to know any of this.
- *
- * THE RAW TEXT IS OVERWRITTEN AND THE FOLDED TEXT IS NOT, because the folded
- * text is the identity and cannot differ. Overwriting the raw text means the row
- * says what the reader wrote the LAST time they asked, which is the wording they
- * will recognise on the list.
- */
-export async function recordExplanationAsk(input: RecordExplanationAskInput): Promise<void> {
-  const db = getRawDb();
-  await db
-    .insert(explanationAsks)
-    .values({
-      userId: input.userId,
-      question: input.question,
-      questionNormalized: input.questionNormalized,
-      fromLanguage: input.fromLanguage,
-      toLanguage: input.toLanguage,
-    })
-    .onConflictDoUpdate({
-      target: [
-        explanationAsks.userId,
-        explanationAsks.fromLanguage,
-        explanationAsks.toLanguage,
-        explanationAsks.questionNormalized,
-      ],
-      set: { question: input.question, askedAt: sql`now()` },
-    });
-}
 
 /** One page of the ask list. */
 export interface ExplanationAskPage {
@@ -135,45 +85,4 @@ export async function listExplanationAsks(
   ]);
 
   return { rows, total: Number(totalRow?.value ?? 0) };
-}
-
-/**
- * One ask of this reader's, or null.
- *
- * NULL COVERS BOTH "no such row" AND "not yours", deliberately and with no way
- * to tell them apart: the detail page answers a 404 either way, so a row that
- * exists under another account is indistinguishable from one that never
- * existed.
- */
-export async function getExplanationAsk(userId: number, id: number): Promise<SelectExplanationAsk | null> {
-  const db = getRawDb();
-  const rows = await db
-    .select()
-    .from(explanationAsks)
-    .where(and(eq(explanationAsks.userId, userId), eq(explanationAsks.id, id)))
-    .limit(1);
-  return rows[0] ?? null;
-}
-
-/**
- * Drops one ask. A HARD delete: there is no peer to converge with and nothing
- * for a tombstone to tell, so "remove" here means removed.
- *
- * THE ANSWER IN `explanations` IS UNTOUCHED, and the ledger row itself names
- * nobody: it is the installation's own record of a paid run and its cache of
- * the reply. The reader's claim on that answer lives in a THIRD table,
- * `explanation_authorship`, and it is not this function's to drop. Every caller
- * withdraws it first, through `withdrawOwnAuthorship`, so by the time this runs
- * the only edge left between the person and the question is the ask row below.
- *
- * @returns Whether a row went, so the caller can answer a repeated submit
- *   honestly rather than reporting a removal that removed nothing.
- */
-export async function removeExplanationAsk(userId: number, id: number): Promise<boolean> {
-  const db = getRawDb();
-  const deleted = await db
-    .delete(explanationAsks)
-    .where(and(eq(explanationAsks.userId, userId), eq(explanationAsks.id, id)))
-    .returning({ id: explanationAsks.id });
-  return deleted.length > 0;
 }

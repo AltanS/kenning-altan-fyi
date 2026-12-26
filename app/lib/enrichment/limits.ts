@@ -23,19 +23,6 @@
 export const ENRICHMENT_SENSE_LIMIT = 6;
 
 /**
- * Explicit request timeout for the provider call, in milliseconds.
- *
- * WHY THE VALUE IS STATED AT ALL. undici caps any non-streaming fetch at 300
- * seconds, and it surfaces that failure in the `json()` catch rather than the
- * `fetch` catch. A call with no explicit timeout can therefore hang for five
- * minutes and then fail in a place that reads like a parsing bug.
- *
- * 120 seconds is the deliberate ceiling, and a timeout is treated as an ordinary
- * failure: it writes a failed row like any other rejection does.
- */
-export const ENRICHMENT_TIMEOUT_MS = 120_000;
-
-/**
  * The pg-boss queue enrichment jobs are sent to.
  *
  * A DEDICATED QUEUE, AND IT HAS TO BE. In pg-boss 10.4.2 the dedupe that a

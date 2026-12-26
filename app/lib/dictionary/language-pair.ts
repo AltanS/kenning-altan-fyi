@@ -72,10 +72,9 @@ export const DEFAULT_PAIR: LanguagePair = { source: DETECT, target: 'de' };
 /**
  * Native display names, one per served language.
  *
- * THE SINGLE SOURCE OF TRUTH FOR WHAT A LANGUAGE IS CALLED. `VOICE_LANGUAGES`
- * in `app/components/voice-input.tsx` derives its own labels from this table
- * rather than repeating them: a language named twice in two files is a
- * language that will eventually be named two different ways.
+ * THE SINGLE SOURCE OF TRUTH FOR WHAT A LANGUAGE IS CALLED: a language named
+ * twice in two files is a language that will eventually be named two different
+ * ways.
  *
  * A language is always named in its own language and never translated, so a
  * reader can find their own in a list they cannot otherwise read. That is the
@@ -119,30 +118,6 @@ export function isPairLanguage(value: string | null | undefined): value is Langu
 /** Whether a URL, cookie or store value names a source the bar can be set to. */
 export function isSourceSelection(value: string | null | undefined): value is SourceSelection {
   return value === DETECT || isPairLanguage(value);
-}
-
-/** A stored language code, and what to read it as when it no longer names a served language. */
-export interface StoredLanguageParams {
-  code: string;
-  fallback: LanguageCode;
-}
-
-/**
- * A stored language code, narrowed for the callers that need a real one.
- *
- * THE COLUMNS ARE PLAIN TEXT, on purpose: a row written while a language was
- * served must stay readable after it is withdrawn. The fallback keeps that row
- * rendering rather than throwing a page away over a `lang` attribute.
- *
- * IT IS SHARED RATHER THAN COPIED INTO EACH CALLER, and that matters more than
- * it looks: `/explanations/:id` and `resolveOwnAuthorship` both turn one stored
- * ask row into a cache key, and two fallbacks that disagreed would resolve the
- * page and its own write to two different explanations.
- *
- * @param params The stored code, and the reading to fall back to.
- */
-export function storedLanguage(params: StoredLanguageParams): LanguageCode {
-  return isPairLanguage(params.code) ? params.code : params.fallback;
 }
 
 /**
@@ -276,14 +251,3 @@ export function writeLanguagePairCookie(pair: LanguagePair): void {
   if (globalThis.document === undefined) return;
   document.cookie = `${LANGUAGE_PAIR_COOKIE}=${serializeLanguagePair(pair)}; path=/; max-age=${MAX_AGE_SECONDS}; SameSite=Lax`;
 }
-
-/**
- * The four served languages with their native names, in the order the bar
- * offers them. Derived from {@link PAIR_LANGUAGES} and
- * {@link LANGUAGE_NAMES}, so the bar cannot offer a language with no name and
- * cannot name a language it does not offer.
- */
-export const LANGUAGE_OPTIONS = PAIR_LANGUAGES.map((code) => ({
-  code,
-  name: LANGUAGE_NAMES[code],
-}));

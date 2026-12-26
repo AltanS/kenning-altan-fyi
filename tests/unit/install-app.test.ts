@@ -1,7 +1,7 @@
 /**
  * The install card on the settings screen, driven by a fixed `InstallOffer`.
  *
- * There is no DOM library in this repo (see `voice-input.test.ts`), so
+ * There is no DOM library in this repo, so
  * `InstallCard` is rendered through `react-dom/server`, which needs no DOM.
  * `InstallCard` is the presentational half of `install-app.tsx`, split out for
  * exactly this: `InstallApp` itself calls `useInstallPrompt`, which reads

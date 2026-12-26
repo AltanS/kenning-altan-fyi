@@ -54,21 +54,14 @@ export async function initializeWorkflows(): Promise<WorkflowOrchestrator> {
     queues: [
       { name: 'default', workers: 2, pollingIntervalMs: 2000 },
       { name: 'sequential', workers: 1 }, // For workflows that must run one at a time
-      { name: ENRICHMENT_QUEUE, workers: 2, pollingIntervalMs: 2000 },
-      // Its own pool, not enrichment's: a reader is waiting on a translation, and
-      // sharing a pool would put that wait behind a set of study notes nobody
-      // asked for yet. The polling interval is shorter for the same reason.
+      // Its own pool, and a short interval: the owner's request waits for the answer.
       { name: TRANSLATION_QUEUE, workers: 2, pollingIntervalMs: 1000 },
-      // Its own pool again, and ONE worker. An explain call is the slowest this
-      // app makes, so sharing the translation pool would let one explanation hold
-      // a reader's single-word translation behind it. One worker, because two
-      // concurrent explanations are two of the most expensive calls this
-      // installation can make running at once, and the day's cap is half the
-      // other two.
-      { name: EXPLAIN_QUEUE, workers: 1, pollingIntervalMs: 1000 },
-      // Room builds, ONE worker. A build is one large call and then two reviews,
-      // so it is both the longest and the most expensive job here.
-      { name: ROOM_QUEUE, workers: 1, pollingIntervalMs: 1000 },
+      // Study notes, answers and rooms have ended and nothing sends to these three.
+      // They stay so that what waited in them is taken out and marked as ended, see
+      // `app/workflows/operations/ended-jobs.ts`.
+      { name: ENRICHMENT_QUEUE, workers: 1, pollingIntervalMs: 2000 },
+      { name: EXPLAIN_QUEUE, workers: 1, pollingIntervalMs: 2000 },
+      { name: ROOM_QUEUE, workers: 1, pollingIntervalMs: 2000 },
     ],
     defaultTimeout: 30000,
     defaultRetryLimit: 3,

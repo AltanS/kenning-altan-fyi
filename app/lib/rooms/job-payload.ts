@@ -19,8 +19,3 @@ export const roomJobPayloadSchema = z.strictObject({
 });
 
 export type RoomJobPayload = z.infer<typeof roomJobPayloadSchema>;
-
-/** One job per room and attempt. */
-export function roomSingletonKey({ roomId, attempt }: RoomJobPayload): string {
-  return `room:${roomId}:${attempt}`;
-}

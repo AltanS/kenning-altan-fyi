@@ -42,6 +42,7 @@ import { GENERATED_SOURCE_SLUG } from '#app/lib/dictionary/generated-source';
 import { normalizeForLanguage } from '#app/lib/dictionary/normalize';
 import type { Pos } from '#app/lib/dictionary/pos';
 import type { DictionaryDb } from '#app/lib/dictionary/queries.server';
+import { ENDED_RUN_ERROR } from '#app/lib/ended-run';
 import { jsonValueSchema, type JsonValue } from '#app/lib/json';
 import { estimateCostUsd, modelPrice } from '#app/lib/llm/catalog';
 import { registry, type ActiveModel } from '#app/lib/llm/registry.server';
@@ -56,6 +57,7 @@ import { createComponentLogger } from '#app/lib/logger';
 import { MAX_SENSES, TRANSLATION_TIMEOUT_MS } from '#app/lib/translation/limits';
 import type { TranslationJobPayload } from '#app/lib/translation/job-payload';
 import { getActiveModel } from '#app/models/app-settings.server';
+import { endTranslationRun } from '#app/models/ended-runs.server';
 import { emptyWrittenRowIds, finishRun, getRun, type WrittenRowIds } from '#app/models/translation-runs.server';
 import { renderTranslationPrompt, type OfferedSense, type RevisionRequest } from '#app/prompts/translation';
 import { listTranslationsInto } from '#app/lib/translation/translations-query.server';
@@ -139,7 +141,7 @@ const CONFIDENCE_VALUES = {
 
 /** What one run of the job did. */
 export interface TranslationRunSummary {
-  outcome: 'written' | 'skipped-not-configured' | 'skipped-no-entry' | 'skipped-no-run' | 'budget' | 'failed';
+  outcome: 'written' | 'ended' | 'skipped-not-configured' | 'skipped-no-entry' | 'skipped-no-run' | 'budget' | 'failed';
   /** The run row this job reported into, when there was one to report into. */
   runId: string | null;
   /** The ids this run inserted, per table. Empty on every outcome but `written`. */
@@ -471,6 +473,12 @@ async function writeCorpusRows(db: DictionaryDb, params: WriteParams): Promise<W
  */
 export async function runTranslateHeadword(payload: TranslationJobPayload): Promise<TranslationRunSummary> {
   const db = getRawDb();
+
+  // A reader started this one, before that ended. Nothing of it goes to a provider.
+  if (payload.startedBy !== 'owner') {
+    await endTranslationRun(db, payload.runId);
+    return emptySummary('ended', payload.runId, ENDED_RUN_ERROR);
+  }
 
   const run = await getRun(db, payload.runId);
   if (run === null) {

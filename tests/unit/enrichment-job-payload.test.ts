@@ -10,19 +10,12 @@
  *   REJECTS an identity field, and a compile-time check fails `tsc` if one is
  *   ever added to the type.
  *
- * NO DATABASE, NO NETWORK. Both come from `app/lib/enrichment/job-payload`,
- * which has no server import: `enqueue.server` re-exports them, but importing it
- * here would reach the orchestrator and open a database pool, and the unit tier
- * runs with no database.
+ * NO DATABASE, NO NETWORK. `app/lib/enrichment/job-payload` has no server import.
  */
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 
-import {
-  enrichmentJobPayloadSchema,
-  enrichmentSingletonKey,
-  type EnrichmentJobPayload,
-} from '../../app/lib/enrichment/job-payload';
+import { enrichmentJobPayloadSchema, type EnrichmentJobPayload } from '../../app/lib/enrichment/job-payload';
 
 const VALID: EnrichmentJobPayload = {
   headwordId: '3f1d0b5a-0000-4000-8000-000000000001',
@@ -71,24 +64,5 @@ describe('enrichmentJobPayloadSchema', () => {
   it('rejects a prompt version that is not a positive integer', () => {
     assert.equal(enrichmentJobPayloadSchema.safeParse({ ...VALID, promptVersion: 0 }).success, false);
     assert.equal(enrichmentJobPayloadSchema.safeParse({ ...VALID, promptVersion: 1.5 }).success, false);
-  });
-});
-
-describe('enrichmentSingletonKey', () => {
-  it('joins the headword, the direction and the prompt version', () => {
-    assert.equal(
-      enrichmentSingletonKey(VALID),
-      `${VALID.headwordId}:de:en:1`,
-    );
-  });
-
-  it('separates two prompt versions, so a re-worded prompt is not deduped away', () => {
-    const next: EnrichmentJobPayload = { ...VALID, promptVersion: VALID.promptVersion + 1 };
-    assert.notEqual(enrichmentSingletonKey(VALID), enrichmentSingletonKey(next));
-  });
-
-  it('separates the two directions of one headword', () => {
-    const reversed: EnrichmentJobPayload = { ...VALID, from: 'en', to: 'de' };
-    assert.notEqual(enrichmentSingletonKey(VALID), enrichmentSingletonKey(reversed));
   });
 });

@@ -27,6 +27,7 @@ import { OLD_DATABASE } from '#app/lib/store/legacy-file';
 import type { OldBuild } from '#app/lib/store/migrate-legacy';
 import type { Stamp } from '#app/lib/store/ports';
 import { DAY_MS } from '#app/lib/tutor/types';
+import { action as endedSearchHistory } from '#app/routes/api.search-history';
 import { until } from '../until';
 import { countingFold, NOW, NOW_S } from './fixtures';
 import { dumpOldDatabase, forgetOldDatabase, inOldTab, opened } from './old-build';
@@ -269,6 +270,32 @@ describe('later starts', () => {
       assert.deepEqual(await listHistory({ store }), []);
     });
     assert.equal((await start().store.rows.history.list()).length, 1);
+  });
+});
+
+/** What the old build did with its list at a start: `migrate-local-history.tsx`, line for line. */
+async function handOver(answer: Response): Promise<void> {
+  await inOldTab(async ({ store }) => {
+    const entries = await listHistory({ store });
+    if (entries.length === 0) return;
+    if (!answer.ok) return;
+    await clearHistory({ store });
+  });
+}
+
+describe('a list of searches that an old tab hands to the server', () => {
+  it('stays in the browser when the address says that it has ended, and comes over at the next start', async () => {
+    await fillOldBuild();
+    const before = await dumpOldDatabase();
+    await handOver(endedSearchHistory());
+    assert.equal(await dumpOldDatabase(), before);
+    assert.deepEqual((await start().store.rows.history.list()).map((row) => row.query), ['Haus']);
+  });
+
+  it('would be empty after an answer that is ok, so the case above looks at the right thing', async () => {
+    await fillOldBuild();
+    await handOver(Response.json({ state: 'recorded', recorded: 1 }));
+    assert.deepEqual(await start().store.rows.history.list(), []);
   });
 });
 

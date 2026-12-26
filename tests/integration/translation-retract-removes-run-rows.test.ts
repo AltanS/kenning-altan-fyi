@@ -93,6 +93,7 @@ async function generate(headwordId: string, targetLemma: string, gloss: string):
   runIds.push(runId);
 
   const summary = await runTranslateHeadword({
+    startedBy: 'owner',
     headwordId,
     from: FROM,
     to: TO,

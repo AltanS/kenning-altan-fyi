@@ -56,9 +56,6 @@ export const EXPLAIN_REGISTERS = [
   'regional',
 ] as const;
 
-/** One register label, as the card looks it up. */
-export type ExplainRegister = (typeof EXPLAIN_REGISTERS)[number];
-
 /**
  * One sentence showing a term in use, with its translation under it.
  *
@@ -191,9 +188,3 @@ export type Explanation = z.infer<typeof explanationSchema>;
 
 /** One term of a parsed explanation. */
 export type ExplanationTerm = Explanation['terms'][number];
-
-/** One row of a parsed explanation's comparison table. */
-export type ExplanationContrast = Explanation['contrasts'][number];
-
-/** One place a parsed explanation points the reader at. */
-export type ExplanationReference = Explanation['references'][number];

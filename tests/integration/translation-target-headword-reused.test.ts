@@ -128,6 +128,7 @@ describe('a translation whose target word is already in the dictionary', () => {
       runIds.push(runId);
 
       const summary = await runTranslateHeadword({
+        startedBy: 'owner',
         headwordId,
         from: FROM,
         to: TO,

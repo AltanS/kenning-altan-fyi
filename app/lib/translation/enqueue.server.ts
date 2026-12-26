@@ -62,14 +62,14 @@ export {
 export type TranslationEnqueueResult =
   { outcome: 'queued'; runId: string } | { outcome: 'deduped'; runId: null } | { outcome: 'unavailable'; runId: null };
 
-/** What an enqueue did, without the run id. Handy where only the branch matters. */
-export type TranslationEnqueueOutcome = TranslationEnqueueResult['outcome'];
-
-/** The payload a caller supplies. The run id is minted here, so it is not the caller's to pass. */
-export type TranslationEnqueueRequest = Omit<TranslationJobPayload, 'runId'>;
+/** The payload a caller supplies. The run id and the mark of the owner are set here, so they are not the caller's to pass. */
+export type TranslationEnqueueRequest = Omit<TranslationJobPayload, 'runId' | 'startedBy'>;
 
 /**
  * Open a run and queue one translation job, at most once per key.
+ *
+ * IT MARKS THE JOB AS THE OWNER'S, so nothing but the owner's route and the CLI may
+ * reach this function. `tests/unit/no-reader-reaches-a-provider.test.ts` holds that.
  *
  * @param db The database handle, so the run row is written on the caller's
  *   connection rather than through a second import of the pool.
@@ -104,7 +104,7 @@ export async function enqueueTranslation(
   // Parsed again here even though the caller has a typed value, because this is
   // where the privacy rule is enforced and a compile-time type does not enforce
   // it against a value that arrived over HTTP.
-  const parsed = translationJobPayloadSchema.parse({ ...request, runId });
+  const parsed = translationJobPayloadSchema.parse({ ...request, runId, startedBy: 'owner' });
   const singletonKey = translationSingletonKey(parsed);
 
   try {
@@ -173,27 +173,4 @@ async function readOrchestrator(): Promise<WorkflowOrchestrator | null> {
     });
     return null;
   }
-}
-
-/**
- * What a loader calls.
- *
- * It never awaits the provider and it never rejects. The search page renders the
- * entries it already has and the job it just asked for arrives later, so making
- * the render wait on a queue round trip would trade the whole benefit away.
- *
- * THE RETURN VALUE IS GENUINELY NOT NEEDED HERE, and that is worth stating
- * because discarding an outcome union is a defect shape this repo has already
- * paid for once. Nothing downstream of a background enqueue takes a decision on
- * the outcome: the pane polls `latestRun`, which reports the truth whichever
- * branch was taken. A caller that DOES need to branch calls `enqueueTranslation`
- * and awaits it.
- */
-export function enqueueTranslationInBackground(db: DictionaryDb, request: TranslationEnqueueRequest): void {
-  void enqueueTranslation(db, request).catch((cause: unknown) => {
-    log.error('Background translation enqueue rejected', {
-      headwordId: request.headwordId,
-      reason: cause instanceof Error ? cause.message : String(cause),
-    });
-  });
 }

@@ -260,8 +260,7 @@ export interface RoomSectionsProps {
  * The room itself: words, sentences and rules, one tab each, the open tab kept
  * in the address. A room with no surviving rule has no rules tab.
  *
- * THE TABS ARE LINKS in a `<nav>`, for the reason `mode-switch.tsx` gives: each
- * has an address of its own.
+ * THE TABS ARE LINKS in a `<nav>`, because each has an address of its own.
  *
  * THE TABS STICK TO THE TOP OF THE WINDOW. The app header scrolls away with the
  * page, so there is nothing above them to clear.

@@ -39,10 +39,14 @@ function loadedBy(file: string): string[] {
   });
 }
 
-/** Everything one file loads, itself included, each with the file that loaded it first. */
-export function modulesFrom(start: string): Map<string, string | null> {
+/**
+ * Everything one file loads, itself included, each with the file that loaded it first.
+ * A walk does not go through a file of `cut`, so it finds what is reached another way.
+ */
+export function modulesFrom(start: string, cut: readonly string[] = []): Map<string, string | null> {
   const found = new Map<string, string | null>([[start, null]]);
   for (const file of found.keys()) {
+    if (cut.includes(file)) continue;
     for (const next of loadedBy(file)) if (!found.has(next)) found.set(next, file);
   }
   return found;

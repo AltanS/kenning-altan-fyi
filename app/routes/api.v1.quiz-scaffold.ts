@@ -5,10 +5,9 @@
  * THE OPERATOR ESCAPE HATCH FOR A SHARED, MODEL-WRITTEN POOL (M203/04,
  * ADR-0012). `quiz_scaffold_cards` and `quiz_scaffold_runs` are the only
  * write surface this feature has for a bad or wrong scaffold word: there is
- * no per-card edit and no moderation queue, deliberately minimal. Deleting
- * both tables' rows for the pair, not just the cards, matters:
- * `claimScaffoldRun` (`app/models/quiz.server.ts`) would otherwise still see
- * the pair's `ok` run row and refuse to ever queue a fresh backfill.
+ * no per-card edit and no moderation queue, deliberately minimal. Nothing
+ * writes a new pool any more. The rows of both tables go, so no run row says
+ * that the pair has words when it has none.
  *
  * SUPERADMIN, NOT AN ORDINARY KEY, modelled on `DELETE /api/v1/api-keys/:id`
  * (`api.v1.api-keys.$id.ts`): this deletes shared, generated content every

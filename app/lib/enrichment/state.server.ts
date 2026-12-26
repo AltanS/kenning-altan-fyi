@@ -2,14 +2,9 @@
  * Which of the four enrichment states an entry page is in, and the rows that
  * go with it.
  *
- * THIS MODULE NEVER ENQUEUES, AND THAT IS THE REASON IT EXISTS.
- *   Two callers need the same answer: the entry loader, which renders the page
- *   and DOES want a job queued when nothing is cached yet, and the polling
- *   route, which is asked the same question every three seconds while that job
- *   runs. Folding the enqueue into the resolver would make every poll queue
- *   another job for work already in flight, so a reader who waits a minute
- *   would pay for twenty runs of one enrichment. The enqueue is therefore the
- *   caller's decision, taken once, in the loader.
+ * THIS MODULE NEVER ENQUEUES, and nothing else does either: study notes have ended.
+ *   The poll of an old tab still asks for the state, and the notes that a model
+ *   wrote before are still answered.
  *
  * THE DATABASE IS A PARAMETER, NEVER AN IMPORT.
  *   The same rule the dictionary queries and the enrichment model follow. Only
@@ -29,9 +24,6 @@ import {
 } from '#app/models/enrichments.server';
 import { readVotesForAccount, tallyVotes } from '#app/models/votes.server';
 import { PROMPT_VERSION } from '#app/prompts/enrichment/version';
-
-/** The four states of the generated explanation and extra examples. */
-export type EnrichmentState = 'idle' | 'pending' | 'ready' | 'failed';
 
 /**
  * Why a panel is idle.

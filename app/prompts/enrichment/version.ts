@@ -1,13 +1,7 @@
 /**
- * The prompt version stored on every enrichment row. Bump it when `v<n>.md`
- * changes meaning.
+ * The prompt version that stands on every row of written study notes.
  *
- * WHY THIS IS ITS OWN MODULE
- *   `index.ts` beside it reads `v1.md` from disk with `readFileSync` at module
- *   load. A route loader needs the version number to build a cache key, and
- *   nothing else, so importing it from `index.ts` would pull a synchronous file
- *   read, and `node:fs`, into the React Router server build for the sake of one
- *   integer. This file has no imports at all, so a loader can take the number
- *   and leave the file system behind.
+ * No prompt goes with it any more, no new notes are written. It stays because the
+ * notes that are there are found by it, see `app/lib/enrichment/state.server.ts`.
  */
 export const PROMPT_VERSION = 1;

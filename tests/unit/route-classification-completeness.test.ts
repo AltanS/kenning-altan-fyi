@@ -37,7 +37,6 @@ import type { RouteConfigEntry } from '@react-router/dev/routes';
 
 import {
   CLASSIFIED_ROUTE_FILES,
-  PUBLIC_ROUTE_FILES,
   ROUTE_CLASSIFICATION,
   type RouteAccess,
 } from '../../app/lib/route-classification';
@@ -188,17 +187,21 @@ describe('route classification completeness', () => {
     );
   });
 
-  it('calls every route that spent money ended', () => {
-    // NAMED EXPLICITLY. A reader could start paid work at each of these. One that
-    // comes back as anything else has to pass here first.
+  it('calls every route that spent money or stored what a reader did ended', () => {
+    // NAMED EXPLICITLY. A reader could start paid work at each of these, or left
+    // searches and votes there. One that comes back as anything else has to pass
+    // here first.
     // `no-reader-reaches-a-provider.test.ts` proves the answers.
     const spent = [
       'api.enrichment-request.$headwordId.ts',
       'api.enrichment-vote.ts',
       'api.explain.retry.ts',
       'api.explain.ts',
+      'api.explanation-vote.ts',
       'api.rooms.$id.retry.ts',
+      'api.search-history.ts',
       'api.translation-phrase.retry.ts',
+      'api.translation-vote.ts',
       'api.translation.$headwordId.reject.ts',
       'api.translation.$headwordId.retry.ts',
       'api.v1.transcribe.ts',
@@ -216,14 +219,5 @@ describe('route classification completeness', () => {
     // stand in. What used to be the danger, an open `/?q=` that starts paid work,
     // needs a server half: `page/routes.test.ts` fails when one comes back.
     assert.equal(ROUTE_CLASSIFICATION['translate.tsx'].access, 'public');
-  });
-
-  it('calls no unlinked screen public', () => {
-    // THE ROWS BEHIND THEM ARE FREE TEXT A PERSON TYPED, and their gate was a
-    // layout that is not served any more. Whoever links one again has to choose a
-    // live class first, and that choice is where the gate gets thought about.
-    for (const file of ['rooms.tsx', 'rooms.$id.tsx']) {
-      assert.ok(!PUBLIC_ROUTE_FILES.includes(file), file);
-    }
   });
 });

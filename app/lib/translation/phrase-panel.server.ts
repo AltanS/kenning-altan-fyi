@@ -15,6 +15,7 @@
 import { isBudgetExhausted } from '#app/lib/abuse/budget.server';
 import { checkTriggerRateLimit } from '#app/lib/abuse/rate-limit.server';
 import type { DictionaryDb } from '#app/lib/dictionary/queries.server';
+import { ENDED_RUN_ERROR } from '#app/lib/ended-run';
 import { MAX_PHRASE_RUNS_PER_DAY, PHRASE_MAX_CHARS } from '#app/lib/translation/limits';
 import type { TranslationPanel, TranslationRefusal } from '#app/lib/translation/panel-read.server';
 import { enqueuePhrase } from '#app/lib/translation/phrase-enqueue.server';
@@ -71,7 +72,9 @@ export async function resolveTriggeredPhrasePanel(
 
   const resolved = await resolvePhrasePanel(db, key);
   if (resolved.state === 'ready' || resolved.state === 'translating') return resolved;
-  if (resolved.state === 'failed' && !retry) return resolved;
+  // A run of a reader that the worker ended was never tried, so it does not count.
+  const wasTried = resolved.state === 'failed' && resolved.error !== ENDED_RUN_ERROR;
+  if (wasTried && !retry) return resolved;
 
   const refusal = await refusePhrase(db, request, sourceText);
   // A refusal WRITES NOTHING. No row is opened, so nothing newer than the

@@ -26,10 +26,10 @@
  *   and M200 did not change that. What M200 did change is the inference: a
  *   reader who follows the rule above to "therefore nothing about the asker is
  *   recorded anywhere" would now be wrong. A signed-in reader whose request
- *   OPENS a ledger row also gets a row in `explanation_authorship`, written by
- *   `enqueueExplain` in the same transaction as the ledger row and before any
- *   job is sent. That row exists by default, not by a decision the reader
- *   takes; the name shown beside a public question is the part they switch on.
+ *   OPENED a ledger row also got a row in `explanation_authorship`, in the same
+ *   transaction and before the job was sent. That row existed by default, not by
+ *   a decision the reader took; the name shown beside a public question is the
+ *   part they switched on.
  *   See `drizzle/schema/explanation-authorship.ts`.
  *
  * NOTHING SENDS SUCH A JOB ANY MORE. The worker still knows the shape, for one
@@ -76,22 +76,3 @@ export const explainJobPayloadSchema = z.strictObject({
    */
   runId: z.string().min(1),
 });
-
-export type ExplainJobPayload = z.infer<typeof explainJobPayloadSchema>;
-
-/**
- * The key two identical requests collide on.
- *
- * `runId` IS DELIBERATELY ABSENT, for the reason `phraseSingletonKey` gives: it
- * is fresh on every request by construction, so including it would make every
- * key unique and the dedupe could never fire once. The whole point is that a
- * second reader asking the same question rides the first reader's job.
- *
- * THE PREFIX IS KEPT EVEN THOUGH THIS QUEUE HOLDS ONE JOB TYPE. `explain-terms`
- * carries only this job today, so nothing can collide with it; the namespace
- * costs one word and is what keeps that true if a second job ever joins the
- * queue, which is exactly how the word and phrase keys came to need theirs.
- */
-export function explainSingletonKey(payload: ExplainJobPayload): string {
-  return `explain:${payload.from}:${payload.to}:${payload.promptVersion}:${payload.questionNormalized}`;
-}

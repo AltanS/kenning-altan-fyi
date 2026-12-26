@@ -71,6 +71,8 @@ export interface PhraseEnqueueRequest {
 /**
  * Open a row and queue one phrase job, at most once per key.
  *
+ * It marks the job as the owner's, see `enqueueTranslation`.
+ *
  * @param db The database handle, so the row is written on the caller's
  *   connection rather than through a second import of the pool.
  * @param request The text, the direction and the prompt version. The row id is
@@ -109,6 +111,7 @@ export async function enqueuePhrase(db: DictionaryDb, request: PhraseEnqueueRequ
     sourceNormalized: request.sourceNormalized,
     promptVersion: request.promptVersion,
     runId,
+    startedBy: 'owner',
   });
   const singletonKey = phraseSingletonKey(parsed);
 
