@@ -10,7 +10,7 @@
  * --judges takes the score files of judge.ts, --settled those of the judge who decided where the others differ.
  * --reader takes the files that the reading page of read.ts saves. One counts only for the entry of its own feature,
  * target and source. A reader or a judge who says odd counts as misfit.
- * Judges count wrong and misfit outputs, they never set readBy or pass.
+ * Judges count wrong and misfit outputs, they never set readBy or pass. What they fail no reader can open.
  * --openable yes leaves out what no reader can open any more. Without an entry a feature is closed everywhere.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -81,6 +81,12 @@ export function cannotPassOf({ samples, asked, notShown, fresh }: Counts): strin
 /** The rules of DESIGN.md 11.1 without the reader, who is asked about in `entryOf`. Whole numbers, no rounding. */
 export function meetsRules(counts: Counts): boolean {
   return cannotPassOf(counts) === undefined && hasFewFaults(counts);
+}
+
+/** A person's reading may close what the judges passed. It may not open what they failed. */
+function failedByJudges(counts: Pick<Counts, 'samples' | 'wrong' | 'misfit'>): string | undefined {
+  if (hasFewFaults(counts)) return undefined;
+  return `the judges found ${counts.wrong} wrong and ${counts.misfit} misfit of ${counts.samples}`;
 }
 
 function hasFewFaults({ samples, wrong, misfit }: Pick<Counts, 'samples' | 'wrong' | 'misfit'>): boolean {
@@ -218,9 +224,8 @@ export interface Row {
 }
 
 /** false: the run or its judges have already ruled it out, so a fluent person need not read it. */
-export function canOpen({ entry, isJudged }: Pick<Row, 'entry' | 'isJudged'>): boolean {
-  if (entry.cannotPass !== undefined) return false;
-  return !isJudged || hasFewFaults(entry);
+export function canOpen({ entry }: Pick<Row, 'entry'>): boolean {
+  return entry.cannotPass === undefined;
 }
 
 export interface ScoreInput {
@@ -297,7 +302,10 @@ function entryOf(outputs: readonly Output[], input: ScoreInput): Row {
     misfit,
     fresh: sum(outputs, (output) => (input.isFresh(output) ? output.asked : 0)),
   };
-  const cannotPass = cannotPassOf(counts);
+  const cannotPass =
+    [cannotPassOf(counts), judged.isComplete ? failedByJudges({ samples, ...judged }) : undefined]
+      .filter((reason) => reason !== undefined)
+      .join('; ') || undefined;
   const entry: GateRecord = {
     modelId: run.modelId,
     feature,
@@ -318,7 +326,7 @@ function entryOf(outputs: readonly Output[], input: ScoreInput): Row {
           .toSorted()
           .at(-1) ?? '')
       : '',
-    pass: isRead && meetsRules(counts),
+    pass: isRead && cannotPass === undefined && meetsRules(counts),
   };
   if (cannotPass !== undefined) entry.cannotPass = cannotPass;
   return {
