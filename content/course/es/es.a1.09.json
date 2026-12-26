@@ -1,0 +1,393 @@
+{
+  "schema": 1,
+  "id": "es.a1.09",
+  "lang": "es",
+  "order": 9,
+  "level": "A1",
+  "title": {"en": "What you like: me gusta, me gustan", "de": "Was dir gefällt: me gusta, me gustan"},
+  "goal": {"en": "Say what you and other people like.", "de": "Du sagst, was dir und anderen gefällt."},
+  "requires": ["es.a1.02", "es.a1.04"],
+  "rule": {
+    "short": {
+      "en": "The verb follows the thing you like: me gusta el café, me gustan los gatos.",
+      "de": "Das Verb richtet sich nach dem, was gefällt: me gusta el café, me gustan los gatos."
+    },
+    "body": {
+      "en": "Spanish turns the sentence around. It does not say \"I like coffee\". It says that coffee pleases me: {Me gusta el café.}\n\nThe person is a small word before the verb: {me}, {te}, {le}, {nos}, {os}, {les}. The verb follows the thing. One thing takes {gusta}. An action takes {gusta} too: {Me gusta bailar.} Several things take {gustan}: {Me gustan los gatos.}\n\nA thing in general keeps its article: {el café}, {los gatos}.\n\nTo say no, start with {no}: {No me gusta el té.}\n\nTo name the person, add {a}. The small word stays: {A Ana le gusta el cine.} With {a mí} you make a contrast: {A mí me gusta.}",
+      "de": "Das Spanische dreht den Satz um. Es sagt nicht \"ich mag Kaffee\", sondern \"mir gefällt der Kaffee\": {Me gusta el café.}\n\nDie Person ist ein kleines Wort vor dem Verb: {me}, {te}, {le}, {nos}, {os}, {les}. Das Verb richtet sich nach der Sache. Bei einer Sache steht {gusta}. Auch bei einer Tätigkeit steht {gusta}: {Me gusta bailar.} Bei mehreren Sachen steht {gustan}: {Me gustan los gatos.}\n\nEine Sache im Allgemeinen behält ihren Artikel: {el café}, {los gatos}.\n\nFür die Verneinung steht {no} ganz vorn: {No me gusta el té.}\n\nNennst du die Person, steht {a} davor. Das kleine Wort bleibt: {A Ana le gusta el cine.} Mit {a mí} betonst du einen Gegensatz: {A mí me gusta.}"
+    },
+    "table": {
+      "head": [
+        {
+          "en": "Person",
+          "de": "Person"
+        },
+        {
+          "en": "One thing or an action",
+          "de": "Eine Sache oder Tätigkeit"
+        },
+        {
+          "en": "Several things",
+          "de": "Mehrere Sachen"
+        }
+      ],
+      "rows": [
+        [
+          "a mí",
+          "me gusta",
+          "me gustan"
+        ],
+        [
+          "a ti",
+          "te gusta",
+          "te gustan"
+        ],
+        [
+          "a él, a ella, a usted",
+          "le gusta",
+          "le gustan"
+        ],
+        [
+          "a nosotros",
+          "nos gusta",
+          "nos gustan"
+        ],
+        [
+          "a vosotros",
+          "os gusta",
+          "os gustan"
+        ],
+        [
+          "a ellos, a ustedes",
+          "les gusta",
+          "les gustan"
+        ]
+      ]
+    },
+    "examples": [
+      {
+        "target": "Me gusta el café.",
+        "gloss": {
+          "en": "I like coffee.",
+          "de": "Ich mag Kaffee.",
+          "tr": "Kahve severim."
+        }
+      },
+      {
+        "target": "¿Te gustan los gatos?",
+        "gloss": {
+          "en": "Do you like cats?",
+          "de": "Magst du Katzen?",
+          "tr": "Kedileri sever misin?"
+        }
+      },
+      {
+        "target": "No me gusta cocinar.",
+        "gloss": {
+          "en": "I don't like cooking.",
+          "de": "Ich koche nicht gern.",
+          "tr": "Yemek yapmayı sevmiyorum."
+        }
+      },
+      {
+        "target": "A mi hermana le gusta esta canción.",
+        "gloss": {
+          "en": "My sister likes this song.",
+          "de": "Meiner Schwester gefällt dieses Lied.",
+          "tr": "Kız kardeşim bu şarkıyı seviyor."
+        }
+      }
+    ],
+    "contrast": {
+      "en": {
+        "en": "In English the person comes first and rules the verb: \"I like\". In Spanish the thing rules the verb. Think of \"coffee pleases me\".",
+        "de": "Im Englischen steht die Person vorn und bestimmt das Verb: \"I like\". Im Spanischen bestimmt die Sache das Verb."
+      },
+      "de": {
+        "en": "German has the same pattern: \"mir gefällt, mir gefallen\". Build the Spanish sentence on that, not on \"ich mag\".",
+        "de": "Das Deutsche kennt dasselbe Muster: \"mir gefällt, mir gefallen\". Baue den spanischen Satz danach, nicht nach \"ich mag\"."
+      },
+      "tr": {
+        "en": "Turkish says \"kahve severim\", and the verb ending names the person. In Spanish the ending belongs to the thing, and the person is the small word before it.",
+        "de": "Im Türkischen sagt man \"kahve severim\", und die Endung am Verb nennt die Person. Im Spanischen gehört die Endung zur Sache, und die Person ist das kleine Wort davor."
+      }
+    }
+  },
+  "tags": [
+    "es.gustar.agree",
+    "es.gustar.subject",
+    "es.gustar.article",
+    "es.gustar.small-word",
+    "es.gustar.a-missing",
+    "es.gustar.which-person",
+    "es.gustar.action",
+    "es.neg.before-small-word",
+    "es.gender.article"
+  ],
+  "vocab": ["please.like", "dance", "song", "strawberry", "vegetable", "swim", "cook.verb", "summer"],
+  "items": [
+    {
+      "id": "es.a1.09.01", "type": "choose",
+      "sentence": "Me ___ los perros.",
+      "gloss": {"en": "I like dogs.", "de": "Ich mag Hunde.", "tr": "Köpekleri severim."},
+      "accepted": ["gustan"],
+      "wrong": [
+        {"answer": "gusta", "tag": "es.gustar.agree"},
+        {"answer": "gusto", "tag": "es.gustar.subject"}
+      ]
+    },
+    {
+      "id": "es.a1.09.02", "type": "choose",
+      "sentence": "A mi hermana le gusta ___.",
+      "gloss": {"en": "My sister likes dancing.", "de": "Meine Schwester tanzt gern.", "tr": "Kız kardeşim dans etmeyi seviyor."},
+      "accepted": ["bailar"],
+      "wrong": [
+        {"answer": "baila", "tag": "es.gustar.action"},
+        {"answer": "a bailar", "tag": "es.gustar.action"}
+      ]
+    },
+    {
+      "id": "es.a1.09.03", "type": "choose",
+      "sentence": "___",
+      "gloss": {"en": "Carlos likes football.", "de": "Carlos mag Fußball.", "tr": "Carlos futbolu seviyor."},
+      "accepted": ["A Carlos le gusta el fútbol."],
+      "wrong": [
+        {"answer": "Carlos le gusta el fútbol.", "tag": "es.gustar.a-missing"},
+        {"answer": "A Carlos gusta el fútbol.", "tag": "es.gustar.small-word"},
+        {"answer": "Carlos gusta el fútbol.", "tag": "es.gustar.subject"}
+      ]
+    },
+    {
+      "id": "es.a1.09.04", "type": "choose",
+      "sentence": "No me ___ esta canción.",
+      "gloss": {"en": "I don't like this song.", "de": "Dieses Lied gefällt mir nicht.", "tr": "Bu şarkıyı beğenmiyorum."},
+      "accepted": ["gusta"],
+      "wrong": [
+        {"answer": "gustan", "tag": "es.gustar.agree"},
+        {"answer": "gusto", "tag": "es.gustar.subject"}
+      ]
+    },
+    {
+      "id": "es.a1.09.05", "type": "choose",
+      "sentence": "¿Te gustan ___?",
+      "gloss": {"en": "Do you like strawberries?", "de": "Magst du Erdbeeren?", "tr": "Çilek sever misin?"},
+      "accepted": ["las fresas"],
+      "wrong": [
+        {"answer": "fresas", "tag": "es.gustar.article"},
+        {"answer": "la fresa", "tag": "es.gustar.agree"}
+      ]
+    },
+    {
+      "id": "es.a1.09.06", "type": "choose",
+      "sentence": "A nosotros ___ gusta el verano.",
+      "gloss": {"en": "We like summer.", "de": "Wir mögen den Sommer.", "tr": "Biz yaz mevsimini severiz."},
+      "accepted": ["nos"],
+      "wrong": [
+        {"answer": "les", "tag": "es.gustar.which-person"},
+        {"answer": "nosotros", "tag": "es.gustar.small-word"}
+      ]
+    },
+    {
+      "id": "es.a1.09.07", "type": "gap",
+      "sentence": "A mis padres ___ gusta viajar.",
+      "gloss": {"en": "My parents like travelling.", "de": "Meine Eltern reisen gern.", "tr": "Annemle babam seyahat etmeyi seviyor."},
+      "accepted": ["les"],
+      "wrong": [
+        {"answer": "[le|se|los|nos]", "tag": "es.gustar.which-person"},
+        {"answer": "ellos", "tag": "es.gustar.small-word"}
+      ]
+    },
+    {
+      "id": "es.a1.09.08", "type": "gap",
+      "sentence": "¿A ti ___ gusta el chocolate?",
+      "gloss": {"en": "Do you like chocolate?", "de": "Magst du Schokolade?", "tr": "Sen çikolata sever misin?"},
+      "accepted": ["te"],
+      "wrong": [
+        {"answer": "[me|le|se]", "tag": "es.gustar.which-person"},
+        {"answer": "tú", "tag": "es.gustar.small-word"}
+      ]
+    },
+    {
+      "id": "es.a1.09.09", "type": "gap",
+      "sentence": "Nos ___ mucho la música.",
+      "cue": "gustar",
+      "gloss": {"en": "We like music a lot.", "de": "Wir mögen Musik sehr.", "tr": "Müziği çok seviyoruz."},
+      "accepted": ["gusta"],
+      "wrong": [
+        {"answer": "gustan", "tag": "es.gustar.agree"},
+        {"answer": "gustamos", "tag": "es.gustar.subject"}
+      ]
+    },
+    {
+      "id": "es.a1.09.10", "type": "gap",
+      "sentence": "Me gustan ___ gatos.",
+      "gloss": {"en": "I like cats.", "de": "Ich mag Katzen.", "tr": "Kedileri severim."},
+      "accepted": ["los"],
+      "wrong": [
+        {"answer": "las", "tag": "es.gender.article"},
+        {"answer": "el", "tag": "es.gustar.agree"}
+      ]
+    },
+    {
+      "id": "es.a1.09.11", "type": "gap",
+      "sentence": "No ___ gusta el café.",
+      "cue": "a mí",
+      "gloss": {"en": "I don't like coffee.", "de": "Ich mag keinen Kaffee.", "tr": "Kahve sevmiyorum."},
+      "accepted": ["me"],
+      "wrong": [
+        {"answer": "[yo|mí|mi]", "tag": "es.gustar.small-word"},
+        {"answer": "[te|le|se]", "tag": "es.gustar.which-person"}
+      ]
+    },
+    {
+      "id": "es.a1.09.12", "type": "gap",
+      "sentence": "A Lucía no ___ gustan las verduras.",
+      "gloss": {"en": "Lucía doesn't like vegetables.", "de": "Lucía mag kein Gemüse.", "tr": "Lucía sebze sevmiyor."},
+      "accepted": ["le"],
+      "wrong": [
+        {"answer": "[les|la|se]", "tag": "es.gustar.which-person"},
+        {"answer": "ella", "tag": "es.gustar.small-word"}
+      ]
+    },
+    {
+      "id": "es.a1.09.13", "type": "gap",
+      "sentence": "Me gusta ___ en el mar.",
+      "cue": "nadar",
+      "gloss": {"en": "I like swimming in the sea.", "de": "Ich schwimme gern im Meer.", "tr": "Denizde yüzmeyi seviyorum."},
+      "accepted": ["nadar"],
+      "wrong": [
+        {"answer": "[nado|nadando|a nadar|de nadar]", "tag": "es.gustar.action"}
+      ]
+    },
+    {
+      "id": "es.a1.09.14", "type": "gap",
+      "sentence": "¿Os ___ estos zapatos?",
+      "cue": "gustar",
+      "gloss": {"en": "Do you two like these shoes?", "de": "Gefallen euch diese Schuhe?", "tr": "Bu ayakkabıları beğeniyor musunuz?"},
+      "accepted": ["gustan"],
+      "wrong": [
+        {"answer": "gusta", "tag": "es.gustar.agree"},
+        {"answer": "gustáis", "tag": "es.gustar.subject"}
+      ]
+    },
+    {
+      "id": "es.a1.09.15", "type": "gap",
+      "sentence": "A Marta y a Luis les gusta ___ cine.",
+      "gloss": {"en": "Marta and Luis like the cinema.", "de": "Marta und Luis mögen Kino.", "tr": "Marta ve Luis sinemayı seviyor."},
+      "accepted": ["el"],
+      "wrong": [
+        {"answer": "la", "tag": "es.gender.article"},
+        {"answer": "los", "tag": "es.gustar.agree"}
+      ]
+    },
+    {
+      "id": "es.a1.09.16", "type": "gap",
+      "sentence": "A mi abuela le ___ las flores.",
+      "cue": "gustar",
+      "gloss": {"en": "My grandmother likes flowers.", "de": "Meine Oma mag Blumen.", "tr": "Büyükannem çiçekleri sever."},
+      "accepted": ["gustan"],
+      "wrong": [
+        {"answer": "gusta", "tag": "es.gustar.agree"}
+      ]
+    },
+    {
+      "id": "es.a1.09.17", "type": "order",
+      "tokens": ["leer", "le", "a", "gusta", "mi madre"],
+      "gloss": {"en": "My mother likes reading.", "de": "Meine Mutter liest gern.", "tr": "Annem okumayı seviyor."},
+      "accepted": ["A mi madre le gusta leer.", "Le gusta leer a mi madre.", "Leer le gusta a mi madre.", "Le gusta a mi madre leer."],
+      "wrong": [
+        {"answer": "Mi madre le gusta a leer.", "tag": "es.gustar.a-missing"},
+        {"answer": "A mi madre gusta le leer.", "tag": "es.gustar.small-word"}
+      ]
+    },
+    {
+      "id": "es.a1.09.18", "type": "order",
+      "tokens": ["gustan", "los lunes", "me", "no"],
+      "gloss": {"en": "I don't like Mondays.", "de": "Ich mag keine Montage.", "tr": "Pazartesileri sevmiyorum."},
+      "accepted": ["No me gustan los lunes.", "Los lunes no me gustan."],
+      "wrong": [
+        {"answer": "Me no gustan los lunes.", "tag": "es.neg.before-small-word"},
+        {"answer": "Los lunes me no gustan.", "tag": "es.neg.before-small-word"}
+      ]
+    },
+    {
+      "id": "es.a1.09.19", "type": "translate",
+      "gloss": {"en": "I like coffee.", "de": "Ich mag Kaffee.", "tr": "Kahve severim."},
+      "accepted": ["(A mí) me gusta el café."],
+      "wrong": [
+        {"answer": "(A mí) me gusta café.", "tag": "es.gustar.article"},
+        {"answer": "[Yo gusto|Gusto] (el) café.", "tag": "es.gustar.subject"},
+        {"answer": "Yo me gusta (el) café.", "tag": "es.gustar.subject"},
+        {"answer": "Me gusto (el) café.", "tag": "es.gustar.subject"},
+        {"answer": "Me gustan el café.", "tag": "es.gustar.agree"}
+      ]
+    },
+    {
+      "id": "es.a1.09.20", "type": "translate",
+      "gloss": {"en": "We like this city.", "de": "Uns gefällt diese Stadt.", "tr": "Bu şehri seviyoruz."},
+      "accepted": ["(A nosotros) nos gusta esta ciudad.", "A nosotras nos gusta esta ciudad.", "Esta ciudad nos gusta."],
+      "wrong": [
+        {"answer": "[Nos gustamos|Nosotros gustamos|Gustamos] esta ciudad.", "tag": "es.gustar.subject"},
+        {"answer": "Nos gustan esta ciudad.", "tag": "es.gustar.agree"},
+        {"answer": "Nosotros nos gusta esta ciudad.", "tag": "es.gustar.a-missing"}
+      ]
+    },
+    {
+      "id": "es.a1.09.21", "type": "translate",
+      "gloss": {"en": "Do you like cats?", "de": "Magst du Katzen?", "tr": "Kedileri sever misin?"},
+      "accepted": ["¿(A ti) te gustan los gatos?", "¿(A usted) le gustan los gatos?", "¿(A vosotros) os gustan los gatos?", "¿(A ustedes) les gustan los gatos?", "¿Los gatos te gustan?"],
+      "wrong": [
+        {"answer": "¿(A ti) te gusta los gatos?", "tag": "es.gustar.agree"},
+        {"answer": "¿(A ti) te gustan gatos?", "tag": "es.gustar.article"},
+        {"answer": "¿[Tú gustas|Gustas] (los) gatos?", "tag": "es.gustar.subject"},
+        {"answer": "¿Tú te gustan los gatos?", "tag": "es.gustar.a-missing"}
+      ]
+    },
+    {
+      "id": "es.a1.09.22", "type": "translate",
+      "gloss": {"en": "My brother doesn't like fish.", "de": "Mein Bruder mag keinen Fisch.", "tr": "Erkek kardeşim balık sevmiyor."},
+      "accepted": ["A mi hermano no le gusta el pescado.", "No le gusta el pescado a mi hermano.", "El pescado no le gusta a mi hermano."],
+      "wrong": [
+        {"answer": "Mi hermano no le gusta (el) pescado.", "tag": "es.gustar.a-missing"},
+        {"answer": "A mi hermano no gusta (el) pescado.", "tag": "es.gustar.small-word"},
+        {"answer": "A mi hermano no le gusta pescado.", "tag": "es.gustar.article"},
+        {"answer": "A mi hermano le no gusta (el) pescado.", "tag": "es.neg.before-small-word"},
+        {"answer": "Mi hermano no gusta (el) pescado.", "tag": "es.gustar.subject"}
+      ]
+    },
+    {
+      "id": "es.a1.09.23", "type": "translate",
+      "gloss": {"en": "I like cooking.", "de": "Ich koche gern.", "tr": "Yemek yapmayı seviyorum."},
+      "accepted": ["(A mí) me gusta cocinar."],
+      "wrong": [
+        {"answer": "Me gusta [cocino|cocinando|a cocinar|de cocinar].", "tag": "es.gustar.action"},
+        {"answer": "[Yo gusto|Gusto|Me gusto] cocinar.", "tag": "es.gustar.subject"}
+      ]
+    },
+    {
+      "id": "es.a1.09.24", "type": "translate",
+      "gloss": {"en": "Ana likes books.", "de": "Ana mag Bücher.", "tr": "Ana kitapları seviyor."},
+      "accepted": ["A Ana le gustan los libros.", "Le gustan los libros a Ana.", "Los libros le gustan a Ana."],
+      "wrong": [
+        {"answer": "Ana le gustan (los) libros.", "tag": "es.gustar.a-missing"},
+        {"answer": "A Ana le gusta los libros.", "tag": "es.gustar.agree"},
+        {"answer": "A Ana le gustan libros.", "tag": "es.gustar.article"},
+        {"answer": "A Ana gustan (los) libros.", "tag": "es.gustar.small-word"},
+        {"answer": "Ana gusta (los) libros.", "tag": "es.gustar.subject"}
+      ]
+    },
+    {
+      "id": "es.a1.09.25", "type": "translate",
+      "gloss": {"en": "My friends like this restaurant.", "de": "Meinen Freunden gefällt dieses Restaurant.", "tr": "Arkadaşlarım bu restoranı seviyor."},
+      "accepted": ["A mis [amigos|amigas] les gusta este restaurante.", "Este restaurante les gusta a mis [amigos|amigas].", "Les gusta este restaurante a mis [amigos|amigas]."],
+      "wrong": [
+        {"answer": "A mis [amigos|amigas] le gusta este restaurante.", "tag": "es.gustar.which-person"},
+        {"answer": "Mis [amigos|amigas] les gusta este restaurante.", "tag": "es.gustar.a-missing"},
+        {"answer": "A mis [amigos|amigas] gusta este restaurante.", "tag": "es.gustar.small-word"},
+        {"answer": "Mis [amigos|amigas] gustan este restaurante.", "tag": "es.gustar.subject"},
+        {"answer": "A mis [amigos|amigas] les gustan este restaurante.", "tag": "es.gustar.agree"}
+      ]
+    }
+  ],
+  "checks": ["schema", "keys", "forms", "languagetool"]
+}

@@ -1,0 +1,425 @@
+{
+  "schema": 1,
+  "id": "de.a1.08",
+  "lang": "de",
+  "order": 8,
+  "level": "A1",
+  "title": {"en": "Verbs in two parts: ich stehe auf", "de": "Verben in zwei Teilen: ich stehe auf"},
+  "goal": {"en": "Say when you get up, whom you call and what you do in the evening.", "de": "Du sagst, wann du aufstehst, wen du anrufst und was du am Abend machst."},
+  "requires": ["de.a1.04", "de.a1.07"],
+  "rule": {
+    "short": {
+      "en": "The first part of the verb goes to the end of the sentence: ich stehe auf.",
+      "de": "Der erste Teil des Verbs steht am Ende des Satzes: ich stehe auf."
+    },
+    "body": {
+      "en": "Some German verbs have two parts: {aufstehen}, {anrufen}, {einkaufen}. In a main clause they come apart.\n\nThe verb takes its ending and stands in second place. The first part goes to the very end: {Ich stehe um sieben Uhr auf.} Everything else stands between the two. In a yes or no question the verb comes first, and the first part still comes last: {Rufst du mich heute an?}\n\nAfter a modal verb such as {können} or {müssen} the verb stays in one piece: {Ich muss früh aufstehen.}\n\nYou can hear which verbs split: the stress is on the first part. Verbs with be-, ge-, er-, ver- or zer- never split: {Ich besuche dich am Sonntag.}",
+      "de": "Manche deutschen Verben haben zwei Teile: {aufstehen}, {anrufen}, {einkaufen}. Im Hauptsatz trennen sie sich.\n\nDas Verb bekommt seine Endung und steht an zweiter Stelle. Der erste Teil geht ganz ans Ende: {Ich stehe um sieben Uhr auf.} Alles andere steht dazwischen. In einer Ja-Nein-Frage steht das Verb vorn, der erste Teil steht trotzdem am Ende: {Rufst du mich heute an?}\n\nNach einem Modalverb wie {können} oder {müssen} bleibt das Verb ganz: {Ich muss früh aufstehen.}\n\nMan hört, welche Verben trennbar sind: Der erste Teil ist betont. Verben mit be-, ge-, er-, ver- oder zer- sind nie trennbar: {Ich besuche dich am Sonntag.}"
+    },
+    "table": {
+      "head": [
+        {
+          "en": "Verb",
+          "de": "Verb"
+        },
+        {
+          "en": "ich",
+          "de": "ich"
+        },
+        {
+          "en": "er, sie",
+          "de": "er, sie"
+        },
+        {
+          "en": "after a modal verb",
+          "de": "nach einem Modalverb"
+        }
+      ],
+      "rows": [
+        [
+          "aufstehen",
+          "ich stehe auf",
+          "sie steht auf",
+          "ich muss aufstehen"
+        ],
+        [
+          "anrufen",
+          "ich rufe an",
+          "er ruft an",
+          "ich kann anrufen"
+        ],
+        [
+          "einkaufen",
+          "ich kaufe ein",
+          "sie kauft ein",
+          "ich will einkaufen"
+        ],
+        [
+          "abfahren",
+          "ich fahre ab",
+          "er fährt ab",
+          "ich möchte abfahren"
+        ]
+      ]
+    },
+    "examples": [
+      {
+        "target": "Ich stehe jeden Tag um sieben Uhr auf.",
+        "gloss": {
+          "en": "I get up at seven every day.",
+          "es": "Me levanto todos los días a las siete.",
+          "tr": "Her gün saat yedide kalkıyorum."
+        }
+      },
+      {
+        "target": "Am Abend sehen wir fern.",
+        "gloss": {
+          "en": "We watch TV in the evening.",
+          "es": "Por la noche vemos la tele.",
+          "tr": "Akşamları televizyon izliyoruz."
+        }
+      },
+      {
+        "target": "Wann fängt der Film an?",
+        "gloss": {
+          "en": "When does the film start?",
+          "es": "¿Cuándo empieza la película?",
+          "tr": "Film ne zaman başlıyor?"
+        }
+      },
+      {
+        "target": "Kannst du mich morgen anrufen?",
+        "gloss": {
+          "en": "Can you call me tomorrow?",
+          "es": "¿Puedes llamarme mañana?",
+          "tr": "Yarın beni arayabilir misin?"
+        }
+      }
+    ],
+    "contrast": {
+      "en": {
+        "en": "English has pairs such as \"get up\" and \"call back\" too. In German the small part must go to the very end, and in the dictionary it is glued to the front.",
+        "de": "Auch das Englische hat Paare wie \"get up\" und \"call back\". Im Deutschen muss der kleine Teil ganz ans Ende, und im Wörterbuch steht er vorn am Verb."
+      },
+      "es": {
+        "en": "A Spanish verb is always one word. Read to the end of a German sentence before you decide what the verb means.",
+        "de": "Ein spanisches Verb ist immer ein einziges Wort. Lies einen deutschen Satz bis zum Ende, bevor du entscheidest, was das Verb bedeutet."
+      },
+      "tr": {
+        "en": "In Turkish the whole verb comes last. In German only the first part comes last, and the part with the ending stands in second place.",
+        "de": "Im Türkischen steht das ganze Verb am Ende. Im Deutschen steht nur der erste Teil am Ende, der Teil mit der Endung steht an zweiter Stelle."
+      }
+    }
+  },
+  "tags": [
+    "de.sep.not-split",
+    "de.sep.part-missing",
+    "de.sep.part-early",
+    "de.sep.modal-split",
+    "de.sep.false-split",
+    "de.sep.wrong-part",
+    "de.verb.ending",
+    "de.verb.stem-vowel",
+    "de.order.v2",
+    "de.order.question",
+    "de.case.acc-article",
+    "de.modal.infinitive-end"
+  ],
+  "vocab": ["get-up", "call.phone", "shop.groceries", "start", "arrive", "depart", "close", "watch-tv", "invite", "come-along", "go-out"],
+  "items": [
+    {
+      "id": "de.a1.08.01", "type": "choose",
+      "sentence": "Der Film fängt um acht Uhr ___.",
+      "gloss": {"en": "The film starts at eight.", "es": "La película empieza a las ocho.", "tr": "Film saat sekizde başlıyor."},
+      "accepted": ["an"],
+      "wrong": [
+        {"answer": "auf", "tag": "de.sep.wrong-part"},
+        {"answer": "ein", "tag": "de.sep.wrong-part"}
+      ]
+    },
+    {
+      "id": "de.a1.08.02", "type": "choose",
+      "sentence": "Wir ___ heute im Supermarkt ein.",
+      "gloss": {"en": "We are shopping at the supermarket today.", "es": "Hoy hacemos la compra en el supermercado.", "tr": "Bugün süpermarkette alışveriş yapıyoruz."},
+      "accepted": ["kaufen"],
+      "wrong": [
+        {"answer": "einkaufen", "tag": "de.sep.not-split"},
+        {"answer": "kauft", "tag": "de.verb.ending"}
+      ]
+    },
+    {
+      "id": "de.a1.08.03", "type": "choose",
+      "sentence": "Ich muss am Montag früh ___.",
+      "gloss": {"en": "I have to get up early on Monday.", "es": "El lunes tengo que levantarme temprano.", "tr": "Pazartesi günü erken kalkmam gerekiyor."},
+      "accepted": ["aufstehen"],
+      "wrong": [
+        {"answer": "stehe auf", "tag": "de.sep.modal-split"},
+        {"answer": "stehen auf", "tag": "de.sep.modal-split"},
+        {"answer": "stehen", "tag": "de.sep.part-missing"}
+      ]
+    },
+    {
+      "id": "de.a1.08.04", "type": "choose",
+      "sentence": "___",
+      "gloss": {"en": "I am visiting you on Sunday.", "es": "Te visito el domingo.", "tr": "Pazar günü seni ziyaret ediyorum."},
+      "accepted": ["Ich besuche dich am Sonntag."],
+      "wrong": [
+        {"answer": "Ich suche dich am Sonntag be.", "tag": "de.sep.false-split"},
+        {"answer": "Ich dich besuche am Sonntag.", "tag": "de.order.v2"}
+      ]
+    },
+    {
+      "id": "de.a1.08.05", "type": "choose",
+      "sentence": "___",
+      "gloss": {"en": "Will you call me today?", "es": "¿Me llamas hoy?", "tr": "Bugün beni arayacak mısın?"},
+      "accepted": ["Rufst du mich heute an?"],
+      "wrong": [
+        {"answer": "Anrufst du mich heute?", "tag": "de.sep.not-split"},
+        {"answer": "Rufst du an mich heute?", "tag": "de.sep.part-early"}
+      ]
+    },
+    {
+      "id": "de.a1.08.06", "type": "gap",
+      "sentence": "Ich stehe jeden Tag um sieben Uhr ___.",
+      "cue": "aufstehen",
+      "gloss": {"en": "I get up at seven every day.", "es": "Me levanto todos los días a las siete.", "tr": "Her gün saat yedide kalkıyorum."},
+      "accepted": ["auf"],
+      "wrong": [
+        {"answer": "an", "tag": "de.sep.wrong-part"},
+        {"answer": "[aufstehen|aufstehe]", "tag": "de.sep.not-split"}
+      ]
+    },
+    {
+      "id": "de.a1.08.07", "type": "gap",
+      "sentence": "Maria ___ ihre Mutter jeden Abend an.",
+      "cue": "anrufen",
+      "gloss": {"en": "Maria calls her mother every evening.", "es": "María llama a su madre todas las noches.", "tr": "Maria her akşam annesini arıyor."},
+      "accepted": ["ruft"],
+      "wrong": [
+        {"answer": "[anruft|anrufen]", "tag": "de.sep.not-split"},
+        {"answer": "[rufe|rufen]", "tag": "de.verb.ending"}
+      ]
+    },
+    {
+      "id": "de.a1.08.08", "type": "gap",
+      "sentence": "Der Bus kommt um neun Uhr ___.",
+      "cue": "ankommen",
+      "gloss": {"en": "The bus arrives at nine.", "es": "El autobús llega a las nueve.", "tr": "Otobüs saat dokuzda geliyor."},
+      "accepted": ["an"],
+      "wrong": [
+        {"answer": "auf", "tag": "de.sep.wrong-part"},
+        {"answer": "[ankommt|ankommen]", "tag": "de.sep.not-split"}
+      ]
+    },
+    {
+      "id": "de.a1.08.09", "type": "gap",
+      "sentence": "Der Zug ___ um zehn Uhr ab.",
+      "cue": "abfahren",
+      "gloss": {"en": "The train leaves at ten.", "es": "El tren sale a las diez.", "tr": "Tren saat onda kalkıyor."},
+      "accepted": ["fährt"],
+      "wrong": [
+        {"answer": "[abfährt|abfahren]", "tag": "de.sep.not-split"},
+        {"answer": "fahrt", "tag": "de.verb.stem-vowel"},
+        {"answer": "[fahre|fahren]", "tag": "de.verb.ending"}
+      ]
+    },
+    {
+      "id": "de.a1.08.10", "type": "gap",
+      "sentence": "Peter macht das Fenster ___.",
+      "cue": "zumachen",
+      "gloss": {"en": "Peter is closing the window.", "es": "Peter cierra la ventana.", "tr": "Peter pencereyi kapatıyor."},
+      "accepted": ["zu"],
+      "wrong": [
+        {"answer": "[auf|an]", "tag": "de.sep.wrong-part"},
+        {"answer": "[zumacht|zumachen]", "tag": "de.sep.not-split"}
+      ]
+    },
+    {
+      "id": "de.a1.08.11", "type": "gap",
+      "sentence": "Am Abend ___ wir fern.",
+      "cue": "fernsehen",
+      "gloss": {"en": "We watch TV in the evening.", "es": "Por la noche vemos la tele.", "tr": "Akşamları televizyon izliyoruz."},
+      "accepted": ["sehen"],
+      "wrong": [
+        {"answer": "fernsehen", "tag": "de.sep.not-split"},
+        {"answer": "[sehe|seht|sieht]", "tag": "de.verb.ending"}
+      ]
+    },
+    {
+      "id": "de.a1.08.12", "type": "gap",
+      "sentence": "Kannst du mich heute Abend ___?",
+      "cue": "anrufen",
+      "gloss": {"en": "Can you call me this evening?", "es": "¿Puedes llamarme esta noche?", "tr": "Bu akşam beni arayabilir misin?"},
+      "accepted": ["anrufen"],
+      "wrong": [
+        {"answer": "rufen", "tag": "de.sep.part-missing"},
+        {"answer": "[rufen an|rufst an]", "tag": "de.sep.modal-split"}
+      ]
+    },
+    {
+      "id": "de.a1.08.13", "type": "gap",
+      "sentence": "Ich möchte am Samstag ___.",
+      "cue": "ausgehen",
+      "gloss": {"en": "I would like to go out on Saturday.", "es": "El sábado me gustaría salir.", "tr": "Cumartesi günü dışarı çıkmak istiyorum."},
+      "accepted": ["ausgehen"],
+      "wrong": [
+        {"answer": "gehen", "tag": "de.sep.part-missing"},
+        {"answer": "[gehe aus|gehen aus]", "tag": "de.sep.modal-split"}
+      ]
+    },
+    {
+      "id": "de.a1.08.14", "type": "gap",
+      "sentence": "Meine Freunde ___ mich zum Essen ein.",
+      "cue": "einladen",
+      "gloss": {"en": "My friends are inviting me for a meal.", "es": "Mis amigos me invitan a comer.", "tr": "Arkadaşlarım beni yemeğe davet ediyor."},
+      "accepted": ["laden"],
+      "wrong": [
+        {"answer": "einladen", "tag": "de.sep.not-split"},
+        {"answer": "[lädt|ladet|lade]", "tag": "de.verb.ending"}
+      ]
+    },
+    {
+      "id": "de.a1.08.15", "type": "gap",
+      "sentence": "Am Wochenende ___ ich spät auf.",
+      "cue": "aufstehen",
+      "gloss": {"en": "At the weekend I get up late.", "es": "Los fines de semana me levanto tarde.", "tr": "Hafta sonu geç kalkıyorum."},
+      "accepted": ["stehe"],
+      "wrong": [
+        {"answer": "[aufstehe|aufstehen]", "tag": "de.sep.not-split"},
+        {"answer": "[stehen|steht]", "tag": "de.verb.ending"}
+      ]
+    },
+    {
+      "id": "de.a1.08.16", "type": "form",
+      "lemma": "aufstehen",
+      "slot": "pres.ich",
+      "gloss": {"en": "to get up", "es": "levantarse", "tr": "kalkmak"},
+      "accepted": ["(ich) stehe auf"],
+      "wrong": [
+        {"answer": "(ich) aufstehe", "tag": "de.sep.not-split"},
+        {"answer": "(ich) stehe", "tag": "de.sep.part-missing"}
+      ]
+    },
+    {
+      "id": "de.a1.08.17", "type": "form",
+      "lemma": "anrufen",
+      "slot": "pres.er",
+      "gloss": {"en": "to call", "es": "llamar por teléfono", "tr": "telefonla aramak"},
+      "accepted": ["[ruft an|er ruft an|sie ruft an|es ruft an]"],
+      "wrong": [
+        {"answer": "(er) anruft", "tag": "de.sep.not-split"},
+        {"answer": "(er) ruft", "tag": "de.sep.part-missing"},
+        {"answer": "(er) [rufe|rufen] an", "tag": "de.verb.ending"}
+      ]
+    },
+    {
+      "id": "de.a1.08.18", "type": "form",
+      "lemma": "mitkommen",
+      "slot": "pres.du",
+      "gloss": {"en": "to come along", "es": "venir con alguien", "tr": "birlikte gelmek"},
+      "accepted": ["(du) kommst mit"],
+      "wrong": [
+        {"answer": "(du) mitkommst", "tag": "de.sep.not-split"},
+        {"answer": "(du) kommst", "tag": "de.sep.part-missing"},
+        {"answer": "(du) [kommt|kommen] mit", "tag": "de.verb.ending"}
+      ]
+    },
+    {
+      "id": "de.a1.08.19", "type": "order",
+      "tokens": ["auf", "spät", "stehe", "am Wochenende", "ich"],
+      "gloss": {"en": "At the weekend I get up late.", "es": "Los fines de semana me levanto tarde.", "tr": "Hafta sonu geç kalkıyorum."},
+      "accepted": ["Am Wochenende stehe ich spät auf.", "Ich stehe am Wochenende spät auf."],
+      "wrong": [
+        {"answer": "Am Wochenende ich stehe spät auf.", "tag": "de.order.v2"},
+        {"answer": "Ich stehe auf spät am Wochenende.", "tag": "de.sep.part-early"},
+        {"answer": "Ich stehe spät auf am Wochenende.", "tag": "de.sep.part-early"}
+      ]
+    },
+    {
+      "id": "de.a1.08.20", "type": "order",
+      "tokens": ["mich", "an", "du", "morgen", "rufst"],
+      "gloss": {"en": "Will you call me tomorrow?", "es": "¿Me llamas mañana?", "tr": "Yarın beni arayacak mısın?"},
+      "accepted": ["Rufst du mich morgen an?"],
+      "wrong": [
+        {"answer": "Rufst du an mich morgen?", "tag": "de.sep.part-early"},
+        {"answer": "Rufst du mich an morgen?", "tag": "de.sep.part-early"}
+      ]
+    },
+    {
+      "id": "de.a1.08.21", "type": "order",
+      "tokens": ["noch", "einkaufen", "ich", "heute", "muss"],
+      "gloss": {"en": "I still have to go shopping today.", "es": "Hoy todavía tengo que hacer la compra.", "tr": "Bugün daha alışverişe gitmem gerekiyor."},
+      "accepted": ["Ich muss heute noch einkaufen.", "Heute muss ich noch einkaufen."],
+      "wrong": [
+        {"answer": "Ich muss einkaufen heute noch.", "tag": "de.modal.infinitive-end"},
+        {"answer": "Ich muss noch einkaufen heute.", "tag": "de.modal.infinitive-end"},
+        {"answer": "Heute ich muss noch einkaufen.", "tag": "de.order.v2"}
+      ]
+    },
+    {
+      "id": "de.a1.08.22", "type": "translate",
+      "gloss": {"en": "I get up at seven.", "es": "Me levanto a las siete.", "tr": "Saat yedide kalkıyorum."},
+      "accepted": ["Ich stehe um [sieben|7] (Uhr) auf.", "Um [sieben|7] (Uhr) stehe ich auf."],
+      "wrong": [
+        {"answer": "Ich aufstehe um [sieben|7] (Uhr).", "tag": "de.sep.not-split"},
+        {"answer": "Ich stehe auf um [sieben|7] (Uhr).", "tag": "de.sep.part-early"},
+        {"answer": "Ich stehe um [sieben|7] (Uhr).", "tag": "de.sep.part-missing"},
+        {"answer": "Um [sieben|7] (Uhr) ich stehe auf.", "tag": "de.order.v2"}
+      ]
+    },
+    {
+      "id": "de.a1.08.23", "type": "translate",
+      "gloss": {"en": "Maria is calling her brother.", "es": "María llama a su hermano.", "tr": "Maria erkek kardeşini arıyor."},
+      "accepted": ["Maria ruft (gerade) ihren Bruder an.", "Maria telefoniert (gerade) mit ihrem Bruder."],
+      "wrong": [
+        {"answer": "Maria anruft ihren Bruder.", "tag": "de.sep.not-split"},
+        {"answer": "Maria ruft an ihren Bruder.", "tag": "de.sep.part-early"},
+        {"answer": "Maria ruft ihren Bruder.", "tag": "de.sep.part-missing"},
+        {"answer": "Maria ruft ihr Bruder an.", "tag": "de.case.acc-article"},
+        {"answer": "Maria ruft ihrem Bruder an.", "tag": "de.case.acc-article"}
+      ]
+    },
+    {
+      "id": "de.a1.08.24", "type": "translate",
+      "gloss": {"en": "When does the film start?", "es": "¿Cuándo empieza la película?", "tr": "Film ne zaman başlıyor?"},
+      "accepted": ["[Wann|Um wie viel Uhr] [fängt der Film an|beginnt der Film|startet der Film|geht der Film los]?"],
+      "wrong": [
+        {"answer": "Wann anfängt der Film?", "tag": "de.sep.not-split"},
+        {"answer": "Wann fängt an der Film?", "tag": "de.sep.part-early"},
+        {"answer": "Wann der Film fängt an?", "tag": "de.order.question"},
+        {"answer": "Wann fangt der Film an?", "tag": "de.verb.stem-vowel"},
+        {"answer": "Wann fängt der Film?", "tag": "de.sep.part-missing"}
+      ]
+    },
+    {
+      "id": "de.a1.08.25", "type": "translate",
+      "gloss": {"en": "I have to get up early tomorrow.", "es": "Mañana tengo que levantarme temprano.", "tr": "Yarın erken kalkmam gerekiyor."},
+      "accepted": ["Ich muss morgen [früh aufstehen|zeitig aufstehen|früh raus].", "Morgen muss ich [früh aufstehen|zeitig aufstehen|früh raus]."],
+      "wrong": [
+        {"answer": "Ich muss morgen früh [stehe|stehen] auf.", "tag": "de.sep.modal-split"},
+        {"answer": "Ich muss [morgen aufstehen früh|aufstehen morgen früh|aufstehen früh morgen].", "tag": "de.modal.infinitive-end"},
+        {"answer": "Morgen ich muss früh aufstehen.", "tag": "de.order.v2"}
+      ]
+    },
+    {
+      "id": "de.a1.08.26", "type": "translate",
+      "gloss": {"en": "We watch TV in the evening.", "es": "Por la noche vemos la tele.", "tr": "Akşamları televizyon izliyoruz."},
+      "accepted": ["[Am Abend|Abends] [sehen|schauen] wir fern.", "Wir [sehen|schauen] [am Abend|abends] fern.", "[Am Abend|Abends] [schauen|gucken] wir Fernsehen.", "Wir [schauen|gucken] [am Abend|abends] Fernsehen."],
+      "wrong": [
+        {"answer": "Wir fernsehen [am Abend|abends].", "tag": "de.sep.not-split"},
+        {"answer": "[Am Abend|Abends] wir sehen fern.", "tag": "de.order.v2"},
+        {"answer": "Wir sehen fern [am Abend|abends].", "tag": "de.sep.part-early"}
+      ]
+    },
+    {
+      "id": "de.a1.08.27", "type": "translate",
+      "gloss": {"en": "Are you coming with us?", "es": "¿Vienes con nosotros?", "tr": "Bizimle geliyor musun?"},
+      "accepted": ["Kommst du mit?", "Kommst du mit uns (mit)?", "Kommt ihr mit?", "Kommt ihr mit uns (mit)?", "Kommen Sie mit?", "Kommen Sie mit uns (mit)?"],
+      "wrong": [
+        {"answer": "Mitkommst du?", "tag": "de.sep.not-split"},
+        {"answer": "Mitkommen Sie?", "tag": "de.sep.not-split"}
+      ]
+    }
+  ],
+  "checks": ["schema", "keys", "languagetool"]
+}

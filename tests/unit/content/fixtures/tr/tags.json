@@ -1,0 +1,86 @@
+[
+  {
+    "id": "tr.case.loc-for-dat",
+    "unit": "tr.a1.05",
+    "ask": {
+      "en": "Is this where something is, or where it goes?",
+      "de": "Ist das ein Ort oder ein Ziel?"
+    },
+    "say": {
+      "en": "The ending -e or -a gives the goal. The ending -de, -da, -te or -ta says where something is.",
+      "de": "Die Endung -e oder -a nennt das Ziel. Die Endung -de, -da, -te oder -ta sagt, wo etwas ist."
+    }
+  },
+  {
+    "id": "tr.case.dat-for-loc",
+    "unit": "tr.a1.05",
+    "ask": {
+      "en": "Is this where something is, or where it goes?",
+      "de": "Ist das ein Ort oder ein Ziel?"
+    },
+    "say": {
+      "en": "The ending -de, -da, -te or -ta says where something is or happens. The ending -e or -a gives the goal.",
+      "de": "Die Endung -de, -da, -te oder -ta sagt, wo etwas ist oder passiert. Die Endung -e oder -a nennt das Ziel."
+    }
+  },
+  {
+    "id": "tr.case.missing-dat",
+    "unit": "tr.a1.05",
+    "ask": {
+      "en": "Which ending marks the goal?",
+      "de": "Welche Endung zeigt das Ziel?"
+    },
+    "say": {
+      "en": "The goal always carries an ending: -e or -a, after a vowel -ye or -ya.",
+      "de": "Das Ziel trägt immer eine Endung: -e oder -a, nach einem Vokal -ye oder -ya."
+    }
+  },
+  {
+    "id": "tr.buffer.y",
+    "unit": "tr.a1.05",
+    "ask": {
+      "en": "Does the word end in a vowel?",
+      "de": "Endet das Wort auf einen Vokal?"
+    },
+    "say": {
+      "en": "A y goes in after a vowel, and only there: araba, arabaya, but okul, okula.",
+      "de": "Ein y steht nach einem Vokal, und nur dort: araba, arabaya, aber okul, okula."
+    }
+  },
+  {
+    "id": "tr.harmony.two",
+    "unit": "tr.a1.01",
+    "ask": {
+      "en": "What is the last vowel of the word?",
+      "de": "Was ist der letzte Vokal im Wort?"
+    },
+    "say": {
+      "en": "After e, i, ö, ü the ending has e. After a, ı, o, u it has a.",
+      "de": "Nach e, i, ö, ü hat die Endung ein e. Nach a, ı, o, u hat sie ein a."
+    }
+  },
+  {
+    "id": "tr.loc.consonant",
+    "unit": "tr.a1.04",
+    "ask": {
+      "en": "What is the last sound of the word?",
+      "de": "Was ist der letzte Laut im Wort?"
+    },
+    "say": {
+      "en": "After f, s, t, k, ç, ş, h, p the ending starts with t: -te or -ta.",
+      "de": "Nach f, s, t, k, ç, ş, h, p beginnt die Endung mit t: -te oder -ta."
+    }
+  },
+  {
+    "id": "tr.order.verb-last",
+    "unit": "tr.a1.03",
+    "ask": {
+      "en": "Where does the verb go?",
+      "de": "Wo steht das Verb?"
+    },
+    "say": {
+      "en": "In a neutral sentence the verb comes last.",
+      "de": "Im neutralen Satz steht das Verb am Ende."
+    }
+  }
+]
