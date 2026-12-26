@@ -261,7 +261,8 @@
       "wrong": [
         {"answer": "(er) nehmt", "tag": "de.verb.stem-vowel"},
         {"answer": "(er) [nehme|nehmen]", "tag": "de.verb.ending"}
-      ]
+      ],
+      "why": {"en": "Nehmen changes more than the vowel: er nimmt, without h and with two m.", "de": "Bei nehmen ändert sich mehr als der Vokal: er nimmt, ohne h und mit zwei m."}
     },
     {
       "id": "de.a1.02.21", "type": "form",
@@ -328,7 +329,8 @@
       "wrong": [
         {"answer": "Du [arbeitst|arbeite|arbeiten|arbeitet] viel.", "tag": "de.verb.ending"},
         {"answer": "Du bist [arbeiten|arbeitest] viel.", "tag": "de.verb.extra-sein"}
-      ]
+      ],
+      "why": {"en": "After the t of arbeit- an e comes before the ending.", "de": "Nach dem t von arbeit- steht ein e vor der Endung."}
     }
   ],
   "triggers": {"slots": ["pres.ich","pres.du","pres.er","pres.wir","pres.ihr","pres.sie"], "words": []},

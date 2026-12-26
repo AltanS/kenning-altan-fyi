@@ -36,8 +36,8 @@
         "de": "Das Englische hat das nur noch bei Wörtern wie \"he\" und \"him\". Vergleiche: \"He is here\", der Mann ist hier. \"I see him\", ich sehe den Mann."
       },
       "es": {
-        "en": "Spanish articles never change like this, and people take \"a\": \"veo a Lisa\". German has no extra word there: Ich sehe Lisa. The article shows the object.",
-        "de": "Spanische Artikel ändern sich beim Objekt nicht, und vor Personen steht \"a\": \"veo a Lisa\". Das Deutsche hat dort kein zusätzliches Wort: Ich sehe Lisa. Das Objekt zeigt der Artikel."
+        "en": "Spanish articles never change like this, and people take \"a\": \"veo a Lisa\". German has no extra word there: Ich sehe Lisa. With der words the article shows the object: Ich sehe den Mann.",
+        "de": "Spanische Artikel ändern sich beim Objekt nicht, und vor Personen steht \"a\": \"veo a Lisa\". Das Deutsche hat dort kein zusätzliches Wort: Ich sehe Lisa. Bei Wörtern mit der zeigt der Artikel das Objekt: Ich sehe den Mann."
       },
       "tr": {
         "en": "Turkish marks the object too, but only a definite one: \"masayı\", \"bir masa\". In German ein changes as well: einen Tisch. And \"var\" becomes a verb, haben.",

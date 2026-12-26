@@ -31,7 +31,7 @@
       {"target": "Ad|ım| Elif.", "gloss": {"en": "My name is Elif.", "de": "Ich heiße Elif.", "es": "Me llamo Elif."}}
     ],
     "contrast": {
-      "en": {"en": "English needs \"have\" and \"my\". Turkish needs one ending and {var}: {Arabam var}, word for word \"my car exists\".", "de": "Das Englische braucht \"have\" und \"my\". Das Türkische braucht eine Endung und {var}: {Arabam var}, Wort für Wort \"mein Auto existiert\"."},
+      "en": {"en": "English says \"I have a car\", with a verb. Turkish has an ending and {var}: {Arabam var}, word for word \"my car exists\".", "de": "Im Englischen heißt es \"I have a car\", mit einem Verb. Im Türkischen gibt es eine Endung und {var}: {Arabam var}, Wort für Wort \"mein Auto existiert\"."},
       "de": {"en": "German has \"haben\". Turkish has an ending and {var}: {Arabam var}, word for word \"mein Auto existiert\". The ending does not change for gender.", "de": "Im Deutschen gibt es \"haben\". Im Türkischen gibt es eine Endung und {var}: {Arabam var}, Wort für Wort \"mein Auto existiert\". Maskulin und feminin gibt es dabei nicht."},
       "es": {"en": "Spanish puts \"mi, tu, su\" before the noun and uses \"tener\". Turkish puts the owner on the noun as an ending and uses {var}: {Arabam var}.", "de": "Im Spanischen stehen \"mi, tu, su\" vor dem Nomen, dazu kommt \"tener\". Im Türkischen steht der Besitzer als Endung am Nomen, dazu kommt {var}: {Arabam var}."}
     },

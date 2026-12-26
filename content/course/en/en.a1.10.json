@@ -5,7 +5,7 @@
   "order": 10,
   "level": "A1",
   "title": {"en": "Yesterday I went home", "de": "Yesterday I went home"},
-  "goal": {"en": "Tell what you did yesterday, last week or last year.", "de": "Du erzählst, was du gestern, letzte Woche oder letztes Jahr gemacht hast."},
+  "goal": {"en": "Say what you did yesterday, last week or last year.", "de": "Du erzählst, was du gestern, letzte Woche oder letztes Jahr gemacht hast."},
   "requires": ["en.a1.03"],
   "rule": {
     "short": {
@@ -13,8 +13,8 @@
       "de": "Regelmäßige Verben bekommen -ed: worked. Viele häufige haben eine eigene Form: went, saw, bought."
     },
     "body": {
-      "en": "When something is over, the verb takes the past form. It is the same for every person: {I worked}, {she worked}, {they worked}.\n\nRegular verbs end in -ed: {live, lived}. A consonant and -y become -ied: {study, studied}. In short verbs with one short vowel the last letter usually doubles: {stop, stopped}.\n\nMany common verbs have a form of their own: {go, went}, {see, saw}, {buy, bought}. Learn it together with the verb.\n\n{be} has two forms: {was} for I, he, she and it, {were} for you, we and they.\n\nWith a finished time such as {yesterday}, {last week} or {two days ago}, one word is enough: {I saw him yesterday.}",
-      "de": "Wenn etwas vorbei ist, steht das Verb in der Vergangenheitsform. Sie ist für jede Person gleich: {I worked}, {she worked}, {they worked}.\n\nRegelmäßige Verben enden auf -ed: {live, lived}. Aus Konsonant und -y wird -ied: {study, studied}. Bei kurzen Verben mit kurzem Vokal verdoppelt sich oft der letzte Buchstabe: {stop, stopped}.\n\nViele häufige Verben haben eine eigene Form: {go, went}, {see, saw}, {buy, bought}. Lerne sie zusammen mit dem Verb.\n\n{be} hat zwei Formen: {was} bei I, he, she und it, {were} bei you, we und they.\n\nBei einer abgeschlossenen Zeit wie {yesterday}, {last week} oder {two days ago} reicht ein Wort: {I saw him yesterday.}"
+      "en": "When something is over, the verb takes the past form. It is the same for every person: {I worked}, {she worked}, {they worked}.\n\nRegular verbs end in -ed: {live, lived}. A consonant and -y become -ied: {study, studied}. In short verbs that end in one short vowel and one consonant, the last letter usually doubles: {stop, stopped}.\n\nMany common verbs have a form of their own: {go, went}, {see, saw}, {buy, bought}. Learn it together with the verb.\n\n{be} has two forms: {was} for I, he, she and it, {were} for you, we and they.\n\nWith a finished time such as {yesterday}, {last week} or {two days ago}, do not put {have} before the verb: {I saw him yesterday.}",
+      "de": "Wenn etwas vorbei ist, steht das Verb in der Vergangenheitsform. Sie ist für jede Person gleich: {I worked}, {she worked}, {they worked}.\n\nRegelmäßige Verben enden auf -ed: {live, lived}. Aus Konsonant und -y wird -ied: {study, studied}. Endet ein kurzes Verb auf einen kurzen Vokal und einen Konsonanten, verdoppelt sich meist der letzte Buchstabe: {stop, stopped}.\n\nViele häufige Verben haben eine eigene Form: {go, went}, {see, saw}, {buy, bought}. Lerne sie zusammen mit dem Verb.\n\n{be} hat zwei Formen: {was} bei I, he, she und it, {were} bei you, we und they.\n\nBei einer abgeschlossenen Zeit wie {yesterday}, {last week} oder {two days ago} steht kein {have} vor dem Verb: {I saw him yesterday.}"
     },
     "table": {
       "head": [{"en": "Verb", "de": "Verb"}, {"en": "Past", "de": "Vergangenheit"}, {"en": "Verb", "de": "Verb"}, {"en": "Past", "de": "Vergangenheit"}],

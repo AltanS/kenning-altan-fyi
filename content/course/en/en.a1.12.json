@@ -41,15 +41,15 @@
       },
       "es": {
         "en": "\"Voy a comer\" matches I'm going to eat. For an offer Spanish uses the present, \"te ayudo\", and English uses will: I'll help you.",
-        "de": "\"Voy a comer\" passt zu I'm going to eat. Für ein Angebot nimmt das Spanische die Gegenwart, \"te ayudo\", das Englische will: I'll help you."
+        "de": "\"Voy a comer\" passt zu I'm going to eat. Für ein Angebot nimmt das Spanische die Gegenwart, \"te ayudo\", im Englischen steht will: I'll help you."
       },
       "tr": {
-        "en": "The Turkish ending -ecek covers both ways. For an offer Turkish often has -ir, \"yardım ederim\", and there English has will. A plan is going to.",
-        "de": "Die türkische Endung -ecek steht für beide Wege. Für ein Angebot hat das Türkische oft -ir, \"yardım ederim\", und dort steht im Englischen will. Für einen Plan steht going to."
+        "en": "The Turkish ending -ecek covers both ways. For an offer Turkish often has -er, \"yardım ederim\", and there English has will. For a plan English has going to.",
+        "de": "Die türkische Endung -ecek steht für beide Wege. Für ein Angebot hat das Türkische oft -er, \"yardım ederim\", und dort steht im Englischen will. Für einen Plan steht going to."
       }
     }
   },
-  "tags": ["en.future.missing-be", "en.future.going-to", "en.future.will-want", "en.future.to-extra", "en.future.missing-will", "en.be.person", "en.article.missing", "en.article.a-an", "en.verb.third-s", "en.order.statement", "en.do.with-be", "en.modal.s", "en.modal.do", "en.to.missing"],
+  "tags": ["en.future.missing-be", "en.future.going-to", "en.future.will-want", "en.future.to-extra", "en.future.missing-will", "en.be.person", "en.article.missing", "en.article.a-an", "en.verb.third-s", "en.order.statement", "en.modal.s", "en.modal.do", "en.to.missing"],
   "vocab": ["tomorrow", "heavy", "later", "sell", "move-house", "visit", "rain.noun", "ice-cream", "window", "exam", "tonight", "want"],
   "triggers": {"slots": [], "words": ["will", "won't", "going to"]},
   "items": [
@@ -312,7 +312,7 @@
       "accepted": ["We're not going to sell the car.", "We won't sell the car.", "We're not selling the car."],
       "wrong": [
         {"answer": "We not going to sell the car.", "tag": "en.future.missing-be"},
-        {"answer": "We don't going to sell the car.", "tag": "en.do.with-be"},
+        {"answer": "We don't going to sell the car.", "tag": "en.future.missing-be"},
         {"answer": "We don't will sell the car.", "tag": "en.modal.do"},
         {"answer": "We won't to sell the car.", "tag": "en.future.to-extra"}
       ]

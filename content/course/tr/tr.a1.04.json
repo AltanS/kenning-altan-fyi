@@ -303,7 +303,7 @@
       "id": "tr.a1.04.23", "type": "order",
       "tokens": ["süt", "yok", "bugün", "evde"],
       "gloss": {"en": "There is no milk at home today.", "de": "Heute ist keine Milch zu Hause.", "es": "Hoy no hay leche en casa."},
-      "accepted": ["Bugün evde süt yok.", "Evde bugün süt yok."],
+      "accepted": ["Bugün evde süt yok.", "Evde bugün süt yok.", "Evde süt yok bugün."],
       "wrong": []
     },
     {

@@ -8,10 +8,10 @@
   "goal": {"en": "Name several things, and count them.", "de": "Du nennst mehrere Dinge und zählst sie."},
   "requires": [],
   "rule": {
-    "short": {"en": "After e, i, ö, ü the plural is -ler, after a, ı, o, u it is -lar. After a number there is no ending.", "de": "Nach e, i, ö, ü heißt der Plural -ler, nach a, ı, o, u -lar. Nach einer Zahl steht keine Endung."},
+    "short": {"en": "After e, i, ö, ü the plural is -ler, after a, ı, o, u it is -lar. After a number there is no plural ending.", "de": "Nach e, i, ö, ü heißt der Plural -ler, nach a, ı, o, u -lar. Nach einer Zahl steht keine Pluralendung."},
     "body": {
-      "en": "Turkish works with endings, and the vowel of an ending follows the word before it. This is called vowel harmony, and you will meet it in every unit.\n\nLook at the last vowel of the word. After e, i, ö or ü the plural is {-ler}: {ev}, {evler}. After a, ı, o or u it is {-lar}: {okul}, {okullar}. A few borrowed words have their own way: {saat}, {saatler}.\n\nAfter a number the noun stays as it is, because the number already says how many: {iki ev}. An adjective before the noun does not take the ending: {güzel evler}.\n\nThere is no word for \"the\". In {Evler güzel} you hear from the situation which houses are meant.",
-      "de": "Das Türkische arbeitet mit Endungen, und der Vokal der Endung richtet sich nach dem Wort davor. Das heißt Vokalharmonie, und du triffst sie in jeder Einheit.\n\nSchau auf den letzten Vokal im Wort. Nach e, i, ö oder ü heißt der Plural {-ler}: {ev}, {evler}. Nach a, ı, o oder u heißt er {-lar}: {okul}, {okullar}. Einige Lehnwörter, also Wörter aus anderen Sprachen, sind Ausnahmen: {saat}, {saatler}.\n\nNach einer Zahl bleibt das Nomen, wie es ist, denn die Zahl sagt schon, wie viele es sind: {iki ev}. Ein Adjektiv vor dem Nomen bekommt die Endung nicht: {güzel evler}.\n\nEin Wort für \"der, die, das\" gibt es nicht. Bei {Evler güzel} zeigt die Situation, welche Häuser gemeint sind."
+      "en": "Turkish works with endings, and the vowel of an ending follows the word before it. This is called vowel harmony, and you will meet it in every unit.\n\nLook at the last vowel of the word. After e, i, ö or ü the plural is {-ler}: {ev}, {evler}. After a, ı, o or u it is {-lar}: {okul}, {okullar}. A few borrowed words have their own way: {saat}, {saatler}.\n\nAfter a number the noun takes no plural ending, because the number already says how many: {iki ev}. An adjective before the noun does not take the ending: {güzel evler}.\n\nThere is no word for \"the\". In {Evler güzel} you hear from the situation which houses are meant.",
+      "de": "Das Türkische arbeitet mit Endungen, und der Vokal der Endung richtet sich nach dem Wort davor. Das heißt Vokalharmonie, und du triffst sie in jeder Einheit.\n\nSchau auf den letzten Vokal im Wort. Nach e, i, ö oder ü heißt der Plural {-ler}: {ev}, {evler}. Nach a, ı, o oder u heißt er {-lar}: {okul}, {okullar}. Einige Lehnwörter, also Wörter aus anderen Sprachen, sind Ausnahmen: {saat}, {saatler}.\n\nNach einer Zahl bekommt das Nomen keine Pluralendung, denn die Zahl sagt schon, wie viele es sind: {iki ev}. Ein Adjektiv vor dem Nomen bekommt die Endung nicht: {güzel evler}.\n\nEin Wort für \"der, die, das\" gibt es nicht. Bei {Evler güzel} zeigt die Situation, welche Häuser gemeint sind."
     },
     "table": {
       "head": [{"en": "One", "de": "Eins"}, {"en": "Several", "de": "Mehrere"}],
@@ -33,12 +33,12 @@
     ],
     "contrast": {
       "en": {"en": "In English the noun has a plural after a number too: \"two houses\". In Turkish the number is enough: {iki ev}.", "de": "Im Englischen steht das Nomen auch nach einer Zahl im Plural: \"two houses\". Im Türkischen reicht die Zahl: {iki ev}."},
-      "de": {"en": "German has many plural forms, and you learn them word by word. Turkish has two, and the last vowel chooses. After a number there is none: {iki ev}.", "de": "Im Deutschen gibt es viele Pluralformen, die du einzeln lernst. Im Türkischen gibt es zwei. Der letzte Vokal entscheidet. Nach einer Zahl steht keine Endung: {iki ev}."},
+      "de": {"en": "German has many plural forms, and you learn them word by word. Turkish has two, and the last vowel chooses. After a number there is none: {iki ev}.", "de": "Im Deutschen gibt es viele Pluralformen, die du einzeln lernst. Im Türkischen gibt es zwei. Der letzte Vokal entscheidet. Nach einer Zahl steht keine Pluralendung: {iki ev}."},
       "es": {"en": "In Spanish the adjective has a plural too: \"casas bonitas\". In Turkish only the noun has one: {güzel evler}.", "de": "Im Spanischen steht auch das Adjektiv im Plural: \"casas bonitas\". Im Türkischen steht nur das Nomen im Plural: {güzel evler}."}
     },
     "mix": [
       {"target": "ev|ler|", "gloss": {"en": "houses", "de": "Häuser", "es": "casas"}, "says": {"en": "Several, without a number.", "de": "Mehrere, ohne Zahl."}},
-      {"target": "iki ev", "gloss": {"en": "two houses", "de": "zwei Häuser", "es": "dos casas"}, "says": {"en": "With a number there is no ending.", "de": "Mit einer Zahl steht keine Endung."}}
+      {"target": "iki ev", "gloss": {"en": "two houses", "de": "zwei Häuser", "es": "dos casas"}, "says": {"en": "With a number there is no plural ending.", "de": "Mit einer Zahl steht keine Pluralendung."}}
     ]
   },
   "tags": [

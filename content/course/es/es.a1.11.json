@@ -30,7 +30,7 @@
     ],
     "contrast": {
       "en": {
-        "en": "English puts \"it\" after the verb: \"I buy it\". Spanish puts it first: {lo compro}. And \"it\" is {lo} or {la}, as the noun wants. \"I see María\" needs one more word: {Veo a María.}",
+        "en": "English puts \"it\" after the verb: \"I buy it\". Spanish puts it before the verb: {lo compro}. And \"it\" is {lo} or {la}, as the noun wants. \"I see María\" needs one more word: {Veo a María.}",
         "de": "Das Englische stellt \"it\" hinter das Verb: \"I buy it\". Das Spanische stellt es davor: {lo compro}. Und \"it\" ist {lo} oder {la}, je nach Nomen. \"I see María\" braucht ein Wort mehr: {Veo a María.}"
       },
       "de": {

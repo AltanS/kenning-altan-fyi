@@ -233,8 +233,7 @@
       "accepted": ["teachers"],
       "wrong": [
         {"answer": "teacher", "tag": "en.plural.form"},
-        {"answer": "[a teacher|a teachers]", "tag": "en.article.a-many"},
-        {"answer": "the teachers", "tag": "en.article.a-the"}
+        {"answer": "[a teacher|a teachers]", "tag": "en.article.a-many"}
       ]
     },
     {

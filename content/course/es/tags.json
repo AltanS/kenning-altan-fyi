@@ -67,8 +67,8 @@
     "unit": "es.a1.03",
     "ask": {"en": "Which noun does the word describe?", "de": "Zu welchem Nomen gehört das Wort?"},
     "say": {
-      "en": "The adjective matches its noun, also after es, son and está: el coche rojo, la casa roja, las casas son rojas.",
-      "de": "Das Adjektiv richtet sich nach seinem Nomen, auch nach es, son und está: el coche rojo, la casa roja, las casas son rojas."
+      "en": "The adjective matches its noun, also after es, son and está: el coche rojo, la casa roja, las casas son rojas. Verde and azul change only in the plural: la casa verde, las casas verdes.",
+      "de": "Das Adjektiv richtet sich nach seinem Nomen, auch nach es, son und está: el coche rojo, la casa roja, las casas son rojas. Verde und azul ändern sich nur im Plural: la casa verde, las casas verdes."
     }
   },
   {
@@ -112,8 +112,8 @@
     "unit": "es.a1.04",
     "ask": {"en": "Where does no stand?", "de": "Wo steht no?"},
     "say": {
-      "en": "No stands before the verb: no hablo inglés.",
-      "de": "No steht vor dem Verb: no hablo inglés."
+      "en": "No stands before the verb: no hablo inglés. With two verbs it stands before the first: no puedo ir.",
+      "de": "No steht vor dem Verb: no hablo inglés. Bei zwei Verben steht es vor dem ersten: no puedo ir."
     }
   },
   {
@@ -121,8 +121,8 @@
     "unit": "es.a1.05",
     "ask": {"en": "Is it what somebody is, or how and where?", "de": "Geht es darum, was jemand ist, oder wie es ihm geht und wo er ist?"},
     "say": {
-      "en": "How somebody feels, what state a thing is in and where something is take estar: está cansada, está en Madrid.",
-      "de": "Wie es jemandem geht, in welchem Zustand etwas ist und wo etwas ist, sagst du mit estar: está cansada, está en Madrid."
+      "en": "How somebody feels, what state a thing is in and where somebody or something is take estar: está cansada, está en Madrid.",
+      "de": "Wie es jemandem geht, in welchem Zustand etwas ist und wo jemand oder etwas ist, sagst du mit estar: está cansada, está en Madrid."
     }
   },
   {
@@ -256,8 +256,8 @@
     "unit": "es.a1.08",
     "ask": {"en": "Is it where somebody goes, or where somebody is?", "de": "Geht es darum, wohin jemand geht, oder darum, wo jemand ist?"},
     "say": {
-      "en": "Where to takes a, where takes en: voy al cine, estoy en el cine.",
-      "de": "Wohin steht mit a, wo steht mit en: voy al cine, estoy en el cine."
+      "en": "The place somebody goes to takes a, the place where somebody is takes en: voy al cine, estoy en el cine.",
+      "de": "Der Ort, zu dem jemand geht, steht mit a. Der Ort, an dem jemand ist, steht mit en: voy al cine, estoy en el cine."
     }
   },
   {
@@ -283,8 +283,8 @@
     "unit": "es.a1.09",
     "ask": {"en": "What goes before the noun?", "de": "Was steht vor dem Nomen?"},
     "say": {
-      "en": "For things in general Spanish keeps the article: el café, los gatos.",
-      "de": "Auch wenn du etwas allgemein meinst, steht im Spanischen der Artikel: el café, los gatos."
+      "en": "With gusta and gustan the noun needs an article here, also when you mean the thing in general: me gusta el café, me gustan los gatos.",
+      "de": "Bei gusta und gustan braucht das Nomen hier einen Artikel, auch wenn du es allgemein meinst: me gusta el café, me gustan los gatos."
     }
   },
   {
@@ -301,8 +301,8 @@
     "unit": "es.a1.09",
     "ask": {"en": "What goes before the person?", "de": "Was steht vor der Person?"},
     "say": {
-      "en": "The person who likes something comes with a: a Ana le gusta, a mi hermano le gusta.",
-      "de": "Vor der Person, der etwas gefällt, steht a: a Ana le gusta, a mi hermano le gusta."
+      "en": "The person who likes something comes with a: a Ana le gusta, a mi hermano le gusta. Yo becomes a mí, tú becomes a ti.",
+      "de": "Vor der Person, der etwas gefällt, steht a: a Ana le gusta, a mi hermano le gusta. Aus yo wird a mí, aus tú wird a ti."
     }
   },
   {
@@ -310,8 +310,8 @@
     "unit": "es.a1.09",
     "ask": {"en": "Who likes it?", "de": "Wem gefällt es?"},
     "say": {
-      "en": "me is for me, te for you, le for him or her, nos for us, os for all of you, les for them.",
-      "de": "me heißt mir, te heißt dir, le heißt ihm oder ihr, nos heißt uns, os heißt euch, les heißt ihnen."
+      "en": "me is for me, te for you, le for him, her or usted, nos for us, os for all of you, les for them or ustedes.",
+      "de": "me heißt mir, te heißt dir, le heißt ihm oder ihr, nos heißt uns, os heißt euch, les heißt ihnen. Zu usted gehört le, zu ustedes les."
     }
   },
   {
@@ -400,8 +400,8 @@
     "unit": "es.a1.12",
     "ask": {"en": "Which vowel is strong, and what does the accent say?", "de": "Welcher Vokal ist betont, und was sagt der Akzent?"},
     "say": {
-      "en": "With yo and with él or ella these verbs have an accent on the last vowel: hablé, habló, comí, comió. Without it, hablo is I speak.",
-      "de": "Bei yo und bei él oder ella haben diese Verben einen Akzent auf dem letzten Vokal: hablé, habló, comí, comió. Ohne Akzent heißt hablo ich spreche."
+      "en": "With yo and with él or ella these verbs have an accent on the last vowel: hablé, habló, comí, comió. Without it, hablo is \"I speak\".",
+      "de": "Bei yo und bei él oder ella haben diese Verben einen Akzent auf dem letzten Vokal: hablé, habló, comí, comió. Ohne Akzent heißt hablo \"ich spreche\"."
     }
   },
   {
@@ -409,8 +409,8 @@
     "unit": "es.a1.12",
     "ask": {"en": "Who did it?", "de": "Wer hat es getan?"},
     "say": {
-      "en": "In the past too the ending names the person: hablé is I, hablaste is you, habló is he, she or usted, hablamos is we, hablasteis is you all, hablaron is they or ustedes.",
-      "de": "Auch in der Vergangenheit nennt die Endung die Person: hablé (ich), hablaste (du), habló (er, sie oder usted), hablamos (wir), hablasteis (ihr), hablaron (sie im Plural oder ustedes)."
+      "en": "In the past too the ending names the person: hablé is I, hablaste is you, habló is he, she or usted, hablamos is we, hablasteis is you all, hablaron is they or ustedes. For ser and ir, fui is I and fue is he, she or usted.",
+      "de": "Auch in der Vergangenheit nennt die Endung die Person: hablé (ich), hablaste (du), habló (er, sie oder usted), hablamos (wir), hablasteis (ihr), hablaron (sie im Plural oder ustedes). Bei ser und ir: fui (ich), fue (er, sie oder usted)."
     }
   },
   {

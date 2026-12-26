@@ -31,7 +31,7 @@
       {"target": "There aren't |any| chairs here.", "gloss": {"de": "Hier sind keine Stühle.", "es": "Aquí no hay sillas.", "tr": "Burada hiç sandalye yok."}}
     ],
     "mix": [
-      {"target": "|There is| a cat in the garden.", "gloss": {"de": "Im Garten ist eine Katze.", "es": "Hay un gato en el jardín.", "tr": "Bahçede bir kedi var."}, "says": {"en": "You have not talked about the cat yet. You tell what you see.", "de": "Von der Katze war noch nicht die Rede. Du sagst, was du siehst."}},
+      {"target": "|There is| a cat in the garden.", "gloss": {"de": "Im Garten ist eine Katze.", "es": "Hay un gato en el jardín.", "tr": "Bahçede bir kedi var."}, "says": {"en": "You have not talked about the cat yet. You say what you see.", "de": "Von der Katze war noch nicht die Rede. Du sagst, was du siehst."}},
       {"target": "|The cat is| in the garden.", "gloss": {"de": "Die Katze ist im Garten.", "es": "El gato está en el jardín.", "tr": "Kedi bahçede."}, "says": {"en": "You both know the cat. You say where it is.", "de": "Ihr kennt die Katze beide. Du sagst, wo sie ist."}}
     ],
     "contrast": {

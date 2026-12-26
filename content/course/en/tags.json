@@ -351,8 +351,8 @@
     "id": "en.cont.spelling",
     "unit": "en.a1.07",
     "say": {
-      "en": "A silent -e at the end falls away: write, writing. In short verbs with one short vowel the last letter usually doubles: swim, swimming.",
-      "de": "Ein stummes -e am Ende fällt weg: write, writing. Bei kurzen Verben mit kurzem Vokal verdoppelt sich oft der letzte Buchstabe: swim, swimming."
+      "en": "A silent -e at the end falls away: write, writing. In short verbs that end in one short vowel and one consonant, the last letter usually doubles: swim, swimming.",
+      "de": "Ein stummes -e am Ende fällt weg: write, writing. Endet ein kurzes Verb auf einen kurzen Vokal und einen Konsonanten, verdoppelt sich meist der letzte Buchstabe: swim, swimming."
     }
   },
   {
@@ -463,8 +463,8 @@
     "id": "en.past.perfect-for-past",
     "unit": "en.a1.10",
     "say": {
-      "en": "When something is over, for example yesterday or last week, English does not use have: I saw him yesterday. Did you see him yesterday?",
-      "de": "Wenn etwas vorbei ist, zum Beispiel gestern oder letzte Woche, steht im Englischen kein have: I saw him yesterday. Did you see him yesterday?"
+      "en": "With a time that is over, such as yesterday or last week, English puts no have before the verb: I saw him yesterday. Did you see him yesterday?",
+      "de": "Bei einer Zeit, die vorbei ist, zum Beispiel gestern oder letzte Woche, steht im Englischen kein have vor dem Verb: I saw him yesterday. Did you see him yesterday?"
     }
   },
   {
@@ -479,8 +479,8 @@
     "id": "en.past.spelling",
     "unit": "en.a1.10",
     "say": {
-      "en": "A consonant and -y become -ied: study, studied. In short verbs with one short vowel the last letter usually doubles: stop, stopped.",
-      "de": "Aus Konsonant und -y wird -ied: study, studied. Bei kurzen Verben mit kurzem Vokal verdoppelt sich oft der letzte Buchstabe: stop, stopped."
+      "en": "A consonant and -y become -ied: study, studied. In short verbs that end in one short vowel and one consonant, the last letter usually doubles: stop, stopped.",
+      "de": "Aus Konsonant und -y wird -ied: study, studied. Endet ein kurzes Verb auf einen kurzen Vokal und einen Konsonanten, verdoppelt sich meist der letzte Buchstabe: stop, stopped."
     }
   },
   {

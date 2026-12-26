@@ -43,8 +43,8 @@
       "de": "Kennst du diese Person gut?"
     },
     "say": {
-      "en": "Friends, family and children are du, and several of them are ihr. Adults you do not know well are Sie, for one person and for several.",
-      "de": "Zu Freunden, Familie und Kindern sagst du du, zu mehreren von ihnen ihr. Erwachsene, die du nicht gut kennst, sprichst du mit Sie an, einen oder mehrere."
+      "en": "Friends, family and children are du, and several of them are ihr. Adults you do not know well are Sie, for one person and for several. Ihr and Ihnen belong to Sie and have a capital letter too: Ihr Auto, ich danke Ihnen.",
+      "de": "Zu Freunden, Familie und Kindern sagst du du, zu mehreren von ihnen ihr. Erwachsene, die du nicht gut kennst, sprichst du mit Sie an, einen oder mehrere. Zu Sie gehören Ihr und Ihnen, auch mit großem I: Ihr Auto, ich danke Ihnen."
     }
   },
   {
@@ -91,8 +91,8 @@
       "de": "Was passiert mit dem Vokal bei du, er und sie?"
     },
     "say": {
-      "en": "Some verbs change their vowel with du, er, sie and es: fahren, er fährt.",
-      "de": "Manche Verben ändern den Vokal bei du, er, sie und es: fahren, er fährt."
+      "en": "Some verbs change their vowel with du, er, sie and es: fahren gives er fährt, sprechen gives er spricht.",
+      "de": "Manche Verben ändern den Vokal bei du, er, sie und es: Aus fahren wird er fährt, aus sprechen wird er spricht."
     }
   },
   {
@@ -140,7 +140,7 @@
     },
     "say": {
       "en": "The word for a thing depends on its article: der Tisch is er, die Lampe is sie, das Buch is es.",
-      "de": "Das Wort für ein Ding richtet sich nach dem Artikel: Zu der Tisch gehört er, zu die Lampe gehört sie, zu das Buch gehört es."
+      "de": "Das Wort für ein Ding richtet sich nach dem Artikel: der Tisch, also er. Die Lampe, also sie. Das Buch, also es."
     }
   },
   {
@@ -223,8 +223,20 @@
       "de": "Was wird verneint: der ganze Satz oder nur ein Wort?"
     },
     "say": {
-      "en": "Nicht comes after the verb in second place. It stands late in the sentence, or before the word it says no to: Ich komme heute nicht. Das ist nicht teuer.",
-      "de": "Nicht kommt nach dem Verb an zweiter Stelle. Es steht weit hinten im Satz oder direkt vor dem Wort, das es verneint: Ich komme heute nicht. Das ist nicht teuer."
+      "en": "Nicht comes after the verb that stands in second place. It stands late in the sentence, or before the word it says no to: Ich komme heute nicht. Das ist nicht teuer.",
+      "de": "Nicht kommt nach dem Verb, das an zweiter Stelle steht. Es steht weit hinten im Satz oder direkt vor dem Wort, das es verneint: Ich komme heute nicht. Das ist nicht teuer."
+    }
+  },
+  {
+    "id": "de.neg.nichts",
+    "unit": "de.a1.06",
+    "ask": {
+      "en": "Do you say no to the whole sentence, or do you mean not one thing?",
+      "de": "Verneinst du den Satz, oder meinst du keine einzige Sache?"
+    },
+    "say": {
+      "en": "Nichts means not one thing: Ich sehe nichts. Nicht only says no to the rest of the sentence.",
+      "de": "Nichts heißt: keine einzige Sache. Ich sehe nichts. Nicht verneint nur den Rest des Satzes."
     }
   },
   {

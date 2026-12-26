@@ -17,7 +17,7 @@
   {
     "id": "tr.plural.on-adjective", "unit": "tr.a1.01",
     "ask": {"en": "Which word is the noun?", "de": "Welches Wort ist das Nomen?"},
-    "say": {"en": "Only the noun takes -ler or -lar. The adjective before it stays as it is: güzel evler.", "de": "Nur das Nomen bekommt -ler oder -lar. Das Adjektiv davor bleibt, wie es ist: güzel evler."}
+    "say": {"en": "The noun takes -ler or -lar. The adjective before it stays as it is: güzel evler.", "de": "Das Nomen bekommt -ler oder -lar. Das Adjektiv davor bleibt, wie es ist: güzel evler."}
   },
   {
     "id": "tr.plural.missing", "unit": "tr.a1.01",
@@ -132,7 +132,7 @@
   {
     "id": "tr.question.person-order", "unit": "tr.a1.07",
     "ask": {"en": "Where does the ending for the person go?", "de": "Wohin kommt die Endung für die Person?"},
-    "say": {"en": "In the present the ending for I, you, we and you all stands on mi: geliyor musun, yorgun musun.", "de": "In der Gegenwart steht die Endung für ich, du, wir und ihr an mi: geliyor musun, yorgun musun."}
+    "say": {"en": "In the present the ending for I, you, we and you all stands on mi: geliyor musun, yorgun musun.", "de": "In der Gegenwart steht die Endung für ich, du, wir, ihr und Sie an mi: geliyor musun, yorgun musun."}
   },
   {
     "id": "tr.question.with-question-word", "unit": "tr.a1.07",

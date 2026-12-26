@@ -304,7 +304,7 @@
     {
       "id": "tr.a1.12.22", "type": "order",
       "tokens": ["okumak", "gazete", "istiyor", "babam"],
-      "gloss": {"en": "My father wants to read the newspaper.", "de": "Mein Vater möchte Zeitung lesen.", "es": "Mi padre quiere leer el periódico."},
+      "gloss": {"en": "My father wants to read a newspaper.", "de": "Mein Vater möchte Zeitung lesen.", "es": "Mi padre quiere leer el periódico."},
       "accepted": ["Babam gazete okumak istiyor.", "Gazete okumak istiyor babam."],
       "wrong": [
         {"answer": "Babam okumak gazete istiyor.", "tag": "tr.want.order"},

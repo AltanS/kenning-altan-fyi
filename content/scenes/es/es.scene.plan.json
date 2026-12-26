@@ -28,7 +28,8 @@
         "accepted": ["Me gusta", "A mí me gusta"],
         "wrong": [
           {"answer": "(A mí) me gustan", "tag": "es.gustar.agree"},
-          {"answer": "[Gusto|Yo gusto|Me gusto|Yo me gusta]", "tag": "es.gustar.subject"},
+          {"answer": "[Gusto|Yo gusto|Me gusto]", "tag": "es.gustar.subject"},
+          {"answer": "Yo me gusta", "tag": "es.gustar.a-missing"},
           {"answer": "[Gusta|A mí gusta]", "tag": "es.gustar.small-word"}
         ]
       }

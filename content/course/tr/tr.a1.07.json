@@ -11,7 +11,7 @@
     "short": {"en": "Yes or no: mi, mı, mu or mü as a word of its own, geliyor musun. With ne, kim or nerede there is no mi.", "de": "Ja oder nein: mi, mı, mu oder mü als eigenes Wort, geliyor musun. Bei ne, kim oder nerede steht kein mi."},
     "body": {
       "en": "A yes or no question needs a small word: {mi}. It stands apart, after the word you ask about, usually at the end, and it follows the last vowel: {mi}, {mı}, {mu}, {mü}. After {-yor} it is always {mu}: {Ali geliyor mu?}\n\nWith {-yor} the ending for I, you, we and you all moves to this word: {geliyorsun}, {geliyor musun}. It works the same way without a verb: {yorgunsun}, {yorgun musun}. Only \"they\" keeps its ending on the verb: {geliyorlar mı}.\n\nWith a question word there is no {mi}: {Nerede oturuyorsun?} The question word stands where the answer will stand, most often right before the verb. You need {ne}, what, {kim}, who, {nerede}, where, {nereye}, where to, and {nereden}, where from.",
-      "de": "Eine Ja-Nein-Frage braucht ein kleines Wort: {mi}. Es steht allein hinter dem Wort, nach dem du fragst, meistens am Ende, und richtet sich nach dem letzten Vokal: {mi}, {mı}, {mu}, {mü}. Nach {-yor} heißt es immer {mu}: {Ali geliyor mu?}\n\nBei {-yor} wandert die Endung für ich, du, wir und ihr an dieses Wort: {geliyorsun}, {geliyor musun}. Ohne Verb ist es genauso: {yorgunsun}, {yorgun musun}. Nur bei \"sie\" im Plural bleibt sie am Verb: {geliyorlar mı}.\n\nBei einem Fragewort steht kein {mi}: {Nerede oturuyorsun?} Das Fragewort steht dort, wo die Antwort stehen wird, meistens direkt vor dem Verb. Du brauchst {ne}, was, {kim}, wer, {nerede}, wo, {nereye}, wohin, und {nereden}, woher."
+      "de": "Eine Ja-Nein-Frage braucht ein kleines Wort: {mi}. Es steht allein hinter dem Wort, nach dem du fragst, meistens am Ende, und richtet sich nach dem letzten Vokal: {mi}, {mı}, {mu}, {mü}. Nach {-yor} heißt es immer {mu}: {Ali geliyor mu?}\n\nBei {-yor} wandert die Endung für ich, du, wir, ihr und Sie an dieses Wort: {geliyorsun}, {geliyor musun}. Ohne Verb ist es genauso: {yorgunsun}, {yorgun musun}. Nur bei \"sie\" im Plural bleibt sie am Verb: {geliyorlar mı}.\n\nBei einem Fragewort steht kein {mi}: {Nerede oturuyorsun?} Das Fragewort steht dort, wo die Antwort stehen wird, meistens direkt vor dem Verb. Du brauchst {ne}, was, {kim}, wer, {nerede}, wo, {nereye}, wohin, und {nereden}, woher."
     },
     "table": {
       "head": [{"en": "Who", "de": "Wer"}, {"en": "coming?", "de": "kommen?"}, {"en": "tired?", "de": "müde?"}],
@@ -155,7 +155,8 @@
         {"answer": "gidiyorsun mu", "tag": "tr.question.with-question-word"},
         {"answer": "gidiyorsunuz mu", "tag": "tr.question.with-question-word"},
         {"answer": "gidiyor", "tag": "tr.yor.person"}
-      ]
+      ],
+      "why": {"en": "Gitmek changes its t to d before -iyor: gidiyorum, gidiyorsun.", "de": "Bei gitmek wird das t vor -iyor zu d: gidiyorum, gidiyorsun."}
     },
     {
       "id": "tr.a1.07.10", "type": "gap",

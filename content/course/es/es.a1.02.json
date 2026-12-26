@@ -262,7 +262,8 @@
       "wrong": [
         {"answer": "(las) [cancións|cancions]", "tag": "es.plural.ending"},
         {"answer": "los canciones", "tag": "es.gender.article"}
-      ]
+      ],
+      "why": {"en": "In the plural the accent goes away: la canción, las canciones.", "de": "Im Plural fällt der Akzent weg: la canción, las canciones."}
     },
     {
       "id": "es.a1.02.22", "type": "form",

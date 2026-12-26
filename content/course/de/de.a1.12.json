@@ -47,7 +47,7 @@
       }
     },
     "mix": [
-      {"target": "Ich |habe| gut geschlafen.", "gloss": {"en": "I slept well.", "es": "He dormido bien.", "tr": "İyi uyudum."}, "says": {"en": "Nobody goes anywhere: haben.", "de": "Niemand geht an einen anderen Ort: haben."}},
+      {"target": "Ich |habe| gut geschlafen.", "gloss": {"en": "I slept well.", "es": "He dormido bien.", "tr": "İyi uyudum."}, "says": {"en": "Schlafen takes haben, like most verbs.", "de": "Schlafen steht mit haben, wie die meisten Verben."}},
       {"target": "Ich |bin| nach Berlin gefahren.", "gloss": {"en": "I went to Berlin.", "es": "Fui a Berlín.", "tr": "Berlin'e gittim."}, "says": {"en": "From one place to another: sein.", "de": "Von einem Ort zum anderen: sein."}}
     ]
   },
