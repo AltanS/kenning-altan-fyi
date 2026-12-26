@@ -38,16 +38,21 @@ import { OPERATOR } from './operator';
  *     The refused entries: `app/middleware/sync/push-body.ts`. The marks of deleted
  *     words: `favoriteId` and `learnerItemId` in `app/lib/store/ports.ts`.
  *   - section 8: `app/routes/sign-out.tsx`, `app/lib/sync/client/owed-sign-out.ts`,
- *     `open-account.ts` and `keep-data-without-account.ts` beside it, and
- *     `deleteAccount` in `app/services/auth.server.ts`. Every table of a reader
- *     cascades off `users`.
+ *     `open-account.ts` beside it, and `deleteAccount` in
+ *     `app/services/auth.server.ts`. Every table of a reader cascades off `users`.
+ *     The words that stay: the choice in `app/routes/account.tsx`,
+ *     `keep-data-without-account.ts`, the question to the next account in
+ *     `app/components/left-over-notice.tsx`, and `goneUserId` in
+ *     `app/routes/api.me.ts`, which needs the cookie of the deleted account.
  *   - section 9, the old app: `carryOver` in `app/models/sync-rows.server.ts`, the
- *     public pages in `app/models/explanation-browse.server.ts`, the tables
- *     `explanation-asks`, `explanation-authorship`, `explanation-reports`, `votes`,
- *     `rooms` and `user-profiles` in `drizzle/schema/`.
- *   - section 10: the old interfaces in `app/routes.ts`, no clip stored in
- *     `app/services/transcribe.server.ts`, the counters in
- *     `app/lib/abuse/rate-limit.server.ts`, the label in `app/lib/ai-disclosure.ts`.
+ *     public pages that answer 410 in `app/routes/browse.explanations.tsx`, the
+ *     tables `explanation-asks`, `explanation-authorship`, `explanation-reports`,
+ *     `votes`, `rooms` and `user-profiles` in `drizzle/schema/`. What an old tab
+ *     can still store: the block for old builds in `app/routes.ts`.
+ *   - section 10: `app/lib/ended-answer.server.ts`, the ended block in
+ *     `app/routes.ts`, and `app/routes/api.v1.translate.ts`, which only the owner's
+ *     key gets past. `tests/unit/no-reader-reaches-a-provider.test.ts` holds it. The
+ *     label is `olderAnswer` in `app/components/notebook/note-screen.tsx`.
  *   - section 11: `app/lib/shell/head-script.ts`, `app/lib/auth/session-renewal.ts`,
  *     `app/components/ui/sidebar.tsx`, `app/utils/toast.server.ts` and
  *     `STORAGE_KEYS` in `app/lib/shell/contract.ts`.
@@ -175,8 +180,6 @@ export function PrivacyContent() {
         <P className="mt-4">{t('privacy.s9Body1')}</P>
         <P className="mt-4">{t('privacy.s9Body2')}</P>
         <P className="mt-4">{t('privacy.s9Body3')}</P>
-        <P className="mt-4">{t('privacy.s9Body4')}</P>
-        <P className="mt-4">{t('privacy.s9Body5')}</P>
       </section>
 
       <section className="mb-8">

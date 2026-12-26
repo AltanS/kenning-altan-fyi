@@ -23,20 +23,18 @@ import { LegalPageLinks } from './page-links';
  *
  * SECTION 5 IS THE ONE WITH A REAL OBLIGATION IN IT. Three licences meet there:
  * our own texts and the sentences of the packs (`scripts/content/pack/build.ts`),
- * the translator of Mozilla (`scripts/packs/pins.json`), and the shared dictionary
- * on the server, which is built from CC0 and CC BY sources only
- * (`app/lib/dictionary/licences.ts` is the allowlist that enforces it). CC BY
- * carries an attribution requirement that this document PASSES THROUGH to anyone
- * reusing the content. We cannot waive it, so the terms say so and point at
- * `/attribution`, which renders the sources of the dictionary from the database.
+ * the translator of Mozilla (`scripts/packs/pins.json`), and the dictionary of the
+ * old app, whose words are still in what readers saved. CC BY carries an
+ * attribution requirement that this document PASSES THROUGH to anyone reusing the
+ * content. We cannot waive it, so the terms say so and point at `/attribution`,
+ * which renders the list in `app/lib/source-credits.ts`.
  *
  * SECTION 6 HAS ONE EXCEPTION, AND IT IS WHERE A READER'S OWN WORDS BECAME
  * PUBLIC. Lists, notes and revision progress stay the reader's. A question typed
- * on the explain screen of the old app did not: unless it was hidden, it is
- * published with its answer on `/browse/explanations` under CC0. No screen asks
- * such a question any more, but the published ones are still there. `listed` in
- * `drizzle/schema/explanation-authorship.ts` is the switch, and
- * `app/models/explanation-browse.server.ts` is the query that honours it.
+ * on the explain screen of the old app did not: it was released under CC0, and
+ * unless it was hidden it stood with its answer on `/browse/explanations`. That
+ * page answers 410 now, but nobody can take back a release under CC0, so the
+ * paragraph stays.
  *
  * The party is the legal person in `operator.ts`, named on the imprint page and
  * linked from the lead, never a product name.
