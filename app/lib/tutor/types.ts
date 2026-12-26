@@ -14,7 +14,7 @@
  *   6. Rule tables and examples are Marked text (see app/lib/lang.ts).
  *   7. The plan for today of design/O2 is back (owner, L3-6) as a SUMMARY of the planner's steps:
  *      PlanPart, StepReason, PlanCard, DayState. The planner gains one optional input, `short`.
- *      SessionPlan and Step do not change.
+ *      SessionPlan and Step keep their types.
  *   8. SceneTalk gains what the tested talk prompt needs: role, lines, unknown and total (design/O5/DESIGN.md 10.2).
  *   9. `why` of an item is written when the course is built and read by a person (L3-9). No model writes it at run time.
  * The content zod schema (content/schema.ts) must infer exactly these types.
@@ -553,7 +553,7 @@ export interface Today {
 export type PlanToday = (now: number) => Promise<Today>;
 
 /**
- * How "make a sentence" is filled, in this order. The planner does not change: it draws its one
+ * How "make a sentence" is filled, in this order. It is never a gap or a form exercise. The planner draws its one
  * production step from a Skill pool, as design/O3/ref/planner.ts does.
  *   1. A 'translate' item of a course skill with two good days (O3, unchanged).
  *   2. Only when no such skill exists, the caller adds ONE extra Skill to PlanInput.skills, with the key

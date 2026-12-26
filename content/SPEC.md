@@ -179,7 +179,8 @@ interface Scene {
   partner: { name: string; who: Both; address: 'du' | 'Sie' | 'tú' | 'usted' | 'sen' | 'siz' | 'you' };
   goals: { id: string; say: Both; phrases: string[]; model: string; gloss: Gloss }[];   // 3 to 5
   turns: { id: string; partner: string; gloss: Gloss; goal?: string; task: ExerciseItem }[]; // 5 to 8
-  talk?: { facts: string[]; opening: string; close: string; maxTurns: number };          // de, en, es only
+  // The scene card for the model. Every language may have one, the 'talk' gate decides if it is used. See SceneTalk in app/lib/tutor/types.ts.
+  talk?: { role: string; facts: string[]; lines: string[]; total?: string; unknown: string; opening: string; close: string; maxTurns: number };
 }
 ```
 

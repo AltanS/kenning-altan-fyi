@@ -74,7 +74,18 @@ export const sceneSchema = z.strictObject({
   partner: z.strictObject({ name: text, who: bothSchema, address: z.enum(['du', 'Sie', 'tú', 'usted', 'sen', 'siz', 'you']) }),
   goals: z.array(z.strictObject({ id: text, say: bothSchema, phrases: z.array(text).min(1), model: text, gloss: glossSchema })).min(3).max(5),
   turns: z.array(z.strictObject({ id: text, partner: text, gloss: glossSchema, goal: text.optional(), task: itemSchema })).min(5).max(8),
-  talk: z.strictObject({ facts: z.array(text), opening: text, close: text, maxTurns: z.number().int().min(1) }).optional(),
+  talk: z
+    .strictObject({
+      role: text,
+      facts: z.array(text).min(1),
+      lines: z.array(text).min(3).max(5),
+      total: text.optional(),
+      unknown: text,
+      opening: text,
+      close: text,
+      maxTurns: z.number().int().min(1),
+    })
+    .optional(),
 });
 
 const formsSchema = z.partialRecord(z.string(), text);
