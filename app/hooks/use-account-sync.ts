@@ -32,8 +32,8 @@
  * settled here, before the reader can sign in again, and no sync runs until then.
  * A page that a server wrote for the old session loads its data again after it.
  *
- * A DEAD SESSION IS NOT INFERRED FROM AN ANSWER THAT NAMES NOBODY. The pause
- * comes from the server refusing a sync request.
+ * AN ANSWER THAT NAMES NOBODY PAUSES SYNC TOO. No request would be refused then,
+ * because none starts without a name, so `useHintConfirmation` writes the pause.
  */
 import { useEffect } from 'react';
 import { useRevalidator } from 'react-router';

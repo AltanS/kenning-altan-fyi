@@ -27,11 +27,11 @@
  * server has answered, and offline, the signed-in hint says which door to show,
  * and the line for the address is left out.
  */
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useSubmit } from 'react-router';
 import { LogIn, LogOut, Settings, User } from 'lucide-react';
 
+import { SignOutDialog } from '#app/components/account/sign-out';
 import { Link } from '#app/components/link';
 import { useEffectiveUserId } from '#app/hooks/use-effective-user-id';
 import { useMe } from '#app/hooks/use-me';
@@ -95,24 +95,15 @@ const SEGMENT_CELL = cn(
 );
 
 /**
- * The way out. It POSTs to `/sign-out` rather than linking to it, because
- * `/sign-out` answers a GET with a redirect that changes nothing: a link there
- * would be a sign-out any prefetcher could trip, which is why that route is
- * POST only. The submit goes through react-router's own data flow, so
- * `sign-out.tsx`'s `clientAction` runs, and that is the step that empties this
- * device before the server destroys the cookie.
+ * The way out. It only opens the question (`account/sign-out.tsx`), which stands
+ * beside the menu: the content of a closed menu is taken away, and a dialog in it
+ * would go too.
  */
-function SignOutRow() {
+function SignOutRow({ onSelect }: { onSelect: () => void }) {
   const { t } = useTranslation();
-  const submit = useSubmit();
 
   return (
-    <DropdownMenuItem
-      className={MENU_ROW}
-      onSelect={() => {
-        void submit(null, { method: 'post', action: '/sign-out' });
-      }}
-    >
+    <DropdownMenuItem className={MENU_ROW} onSelect={onSelect}>
       <LogOut className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
       <span>{t('account.signOutAction')}</span>
     </DropdownMenuItem>
@@ -157,8 +148,8 @@ function IdentityLabel({ email }: { email: string | null }) {
 }
 
 /** The account door, whichever one `resolveAvatarMenuDoor` chose. */
-function AccountDoor({ door }: { door: AvatarMenuDoor }) {
-  if (door === 'sign-out') return <SignOutRow />;
+function AccountDoor({ door, onSignOut }: { door: AvatarMenuDoor; onSignOut: () => void }) {
+  if (door === 'sign-out') return <SignOutRow onSelect={onSignOut} />;
   return <SignInRow />;
 }
 
@@ -263,10 +254,12 @@ export interface AvatarMenuProps {
 export function AvatarMenu({ defaultOpen, takesFocus }: AvatarMenuProps) {
   const { t } = useTranslation();
   const me = useMe();
-  const isSignedIn = useEffectiveUserId() !== null;
-  const email = me.status === 'known' ? (me.user?.email ?? null) : null;
+  const userId = useEffectiveUserId();
+  const isSignedIn = userId !== null;
+  const email = isSignedIn && me.status === 'known' ? (me.user?.email ?? null) : null;
   const door = resolveAvatarMenuDoor({ isSignedIn });
   const button = useRef<HTMLButtonElement>(null);
+  const [isLeaving, setIsLeaving] = useState(false);
 
   // An open menu takes the keyboard itself.
   const isFocusOwed = takesFocus && !defaultOpen;
@@ -275,53 +268,74 @@ export function AvatarMenu({ defaultOpen, takesFocus }: AvatarMenuProps) {
   }, [isFocusOwed]);
 
   return (
-    <DropdownMenu defaultOpen={defaultOpen}>
-      <DropdownMenuTrigger asChild>
-        <AvatarButton ref={button} />
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-64">
-        {/* Signed in with no answer from the server yet: there is no address to show, and "signed out" would be wrong. */}
-        {(email !== null || !isSignedIn) && <IdentityLabel email={email} />}
+    <>
+      {/* Not modal, for the reason in item-actions-menu.tsx: the menu closes while a dialog opens. */}
+      <DropdownMenu defaultOpen={defaultOpen} modal={false}>
+        <DropdownMenuTrigger asChild>
+          <AvatarButton ref={button} />
+        </DropdownMenuTrigger>
+        <DropdownMenuContent
+          align="end"
+          className="w-64"
+          onCloseAutoFocus={(event) => {
+            // The closing menu must not pull the keyboard back out of the question.
+            if (isLeaving) event.preventDefault();
+          }}
+        >
+          {/* Signed in with no answer from the server yet: there is no address to show, and "signed out" would be wrong. */}
+          {(email !== null || !isSignedIn) && <IdentityLabel email={email} />}
 
-        <AccountDoor door={door} />
+          <AccountDoor door={door} onSignOut={() => setIsLeaving(true)} />
 
-        {isSignedIn && (
+          {isSignedIn && (
+            <DropdownMenuItem asChild className={MENU_ROW}>
+              <Link to="/account">
+                <User className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+                <span>{t('nav.account')}</span>
+              </Link>
+            </DropdownMenuItem>
+          )}
+
           <DropdownMenuItem asChild className={MENU_ROW}>
-            <Link to="/account">
-              <User className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-              <span>{t('nav.account')}</span>
+            <Link to="/settings">
+              <Settings className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+              <span>{t('nav.settings')}</span>
             </Link>
           </DropdownMenuItem>
-        )}
 
-        <DropdownMenuItem asChild className={MENU_ROW}>
-          <Link to="/settings">
-            <Settings className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-            <span>{t('nav.settings')}</span>
-          </Link>
-        </DropdownMenuItem>
+          <DropdownMenuSeparator />
+          <DropdownMenuLabel className="py-1 text-xs font-medium text-muted-foreground">
+            {t('theme.selector')}
+          </DropdownMenuLabel>
+          <ThemeRow />
 
-        <DropdownMenuSeparator />
-        <DropdownMenuLabel className="py-1 text-xs font-medium text-muted-foreground">
-          {t('theme.selector')}
-        </DropdownMenuLabel>
-        <ThemeRow />
+          <DropdownMenuLabel className="py-1 text-xs font-medium text-muted-foreground">
+            {t('settings.languageTitle')}
+          </DropdownMenuLabel>
+          <LanguageRow />
 
-        <DropdownMenuLabel className="py-1 text-xs font-medium text-muted-foreground">
-          {t('settings.languageTitle')}
-        </DropdownMenuLabel>
-        <LanguageRow />
-
-        {/* WHICH BUILD THIS PAGE IS, AT THE FOOT AND OUT OF THE WAY.
-            It is a line of text and not a menu item: it leads nowhere, it takes
-            no keyboard focus, and picking nothing means there is nothing for it
-            to close. It is here because it is the one fact an operator or a
-            reporter needs in order to say WHICH version misbehaved, and asking
-            somebody to find that in a page source is asking them not to say.
-            The stamp comes from the bundle this page is running, never from the
-            server, which is the whole point of it. */}
-        <div className="px-2 pb-1 pt-2 text-xs text-muted-foreground">{formatBuildLabel(BUILD)}</div>
-      </DropdownMenuContent>
-    </DropdownMenu>
+          {/* WHICH BUILD THIS PAGE IS, AT THE FOOT AND OUT OF THE WAY.
+              It is a line of text and not a menu item: it leads nowhere, it takes
+              no keyboard focus, and picking nothing means there is nothing for it
+              to close. It is here because it is the one fact an operator or a
+              reporter needs in order to say WHICH version misbehaved, and asking
+              somebody to find that in a page source is asking them not to say.
+              The stamp comes from the bundle this page is running, never from the
+              server, which is the whole point of it. */}
+          <div className="px-2 pb-1 pt-2 text-xs text-muted-foreground">{formatBuildLabel(BUILD)}</div>
+        </DropdownMenuContent>
+      </DropdownMenu>
+      {userId !== null && (
+        <SignOutDialog
+          userId={userId}
+          open={isLeaving}
+          onOpenChange={setIsLeaving}
+          onCloseAutoFocus={(event) => {
+            event.preventDefault();
+            button.current?.focus();
+          }}
+        />
+      )}
+    </>
   );
 }

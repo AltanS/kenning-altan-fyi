@@ -80,7 +80,11 @@ export async function readRemains(db: KenningDb): Promise<Remains> {
     db.reviews.count(),
     db.kv.get('leftOver'),
   ]);
-  const rows = [...toStoredList(history), ...toStoredList(favorites), ...toStoredList(listItems), ...toStoredList(items)];
+  const pages = toStoredList(history);
+  const pageIds = new Set(pages.map(({ id }) => id));
+  // "Haus" on a page and "ev" in practice are one word to the reader, who typed only one.
+  const alone = toStoredList(items).filter(({ entryId }) => entryId === null || !pageIds.has(entryId));
+  const rows = [...pages, ...toStoredList(favorites), ...toStoredList(listItems), ...alone];
   const words = new Set(rows.map((row) => wordOf(row))).size;
   const others = toStoredList(lists).length + toStoredList(notes).length + toStoredList(documents).length + answers;
   return { words, isEmpty: words + others === 0, leftBy: parseKv('leftOver', record?.value)?.leftBy ?? [] };

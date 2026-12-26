@@ -23,9 +23,9 @@
  *      before the confirm step has written the pause.
  *   4. Otherwise sync for the hint's account, when somebody is effectively
  *      signed in: the root answer names them, or the browser is offline and the
- *      hint stands in. Online with a root answer that names nobody is `none`:
- *      the cached `/offline` page is signed out on purpose, and an expired
- *      session is not inferred from it.
+ *      hint stands in. Online with a root answer that names nobody is `none`.
+ *      That the session has ended is written down elsewhere (`settle-reader.ts`),
+ *      and the next decision sees it as a pause.
  *
  * It never returns a user other than `hint.userId`: the store holds that
  * account's data, and that is the only account it may sync.

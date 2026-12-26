@@ -16,3 +16,10 @@ export function RefusedRows({ refused }: { refused: Refused }) {
     </div>
   );
 }
+
+/** Before a delete: the changes that are in no account, so that they are lost for good. Nothing for 0. */
+export function NeverSent({ count }: { count: number }) {
+  const { t } = useTranslation('settings');
+  if (count === 0) return null;
+  return <p className="text-sm font-semibold">{t('neverSent', { count })}</p>;
+}

@@ -10,9 +10,10 @@
  */
 import { confirmSignedInHint, readDeviceAccount, replaceSignedInHint } from '#app/lib/auth/signed-in-hint';
 import { reportError } from '#app/lib/report-error';
-import { findDatabaseOf, makeDatabaseFor } from '#app/lib/store/account-databases';
+import { findDatabaseOf, inside, makeDatabaseFor } from '#app/lib/store/account-databases';
 import { appDevice, OPEN_DATABASE } from '#app/lib/store/app-device';
 import { noteOwner, readDatabases, writeDatabases } from '#app/lib/store/databases';
+import { readRemains, type Remains } from '#app/lib/store/left-over';
 import type { Device } from '#app/lib/store/ports';
 import { withSyncLock } from './lock';
 
@@ -24,6 +25,8 @@ export interface OpenAccountOptions {
   /** The database of this page. */
   open?: string;
   loadAgain?: () => void;
+  /** Hears what a guest wrote here, once, when it now belongs to the account. */
+  onTakenOver?: (words: Remains) => void;
 }
 
 /**
@@ -37,6 +40,7 @@ export async function openAccount({
   device = appDevice.store.device,
   open = OPEN_DATABASE,
   loadAgain = () => globalThis.location.reload(),
+  onTakenOver = () => undefined,
 }: OpenAccountOptions): Promise<OpenAccountOutcome> {
   // At once, in every tab: when the hint names somebody else, no sync starts until this is settled.
   confirmSignedInHint(userId);
@@ -49,9 +53,11 @@ export async function openAccount({
     const own = owner === userId ? open : await findDatabaseOf({ userId, except: open });
 
     if (own === open || (holder === userId && own === null)) {
+      const guest = owner === null ? await inside(open, readRemains) : null;
       await device.adopt(userId);
       noteOwner({ name: open, userId });
       replaceSignedInHint(userId);
+      if (guest !== null && !guest.isEmpty) onTakenOver(guest);
       return 'here';
     }
 
