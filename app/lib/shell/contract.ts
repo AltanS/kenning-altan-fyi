@@ -202,5 +202,5 @@ export type SignUpMode = 'open' | 'invite';
  * Locale namespaces, with the names of design/O1/copy.en.json. O1's `nav` and `common` keys go into the
  * existing common.json, which only the lead edits. Each other namespace has one owner (SLICES.md).
  */
-export const NAMESPACES = ['common', 'legal', 'translate', 'word', 'states', 'practice', 'session', 'course', 'talk', 'explain', 'notebook', 'settings', 'check'] as const;
+export const NAMESPACES = ['common', 'legal', 'translate', 'word', 'states', 'practice', 'session', 'course', 'talk', 'explain', 'notebook', 'settings', 'check', 'own'] as const;
 export type Namespace = (typeof NAMESPACES)[number];

@@ -84,10 +84,10 @@ describe('the pages of the owner', () => {
       check: { total: 8, faults: [] },
       bytes: Buffer.byteLength(JSON.stringify(course)),
       publicName: null,
-      readBy: null,
       reason: null,
       licence: LICENCE.id,
       publicVersion: null,
+      news: null,
       author: { public: 1, refused: 1, takenDown: 0, accountSince: today() },
       reports: [],
     });
@@ -102,6 +102,9 @@ describe('the pages of the owner', () => {
     await shareOk(author, { ...course, version: 2, title: `Second ${course.id}` });
     const { version, publicVersion } = await visitCourse(operator, course.id);
     assert.deepEqual([version, publicVersion], [2, 1]);
+    // Only the title is another one, so nothing in it has to be read again.
+    assert.deepEqual((await visitCourse(operator, course.id)).news, { parts: [], exercises: [] });
+    assert.equal((await visitCourse(operator, course.id, '?version=1')).news, null);
     assert.equal((await visitCourse(operator, course.id, '?version=1')).state, 'public');
     assert.equal(await thrownStatus(visitCourse(operator, course.id, '?version=9')), 404);
     for (const id of [newId(), 'x', '%00']) assert.equal(await thrownStatus(visitCourse(operator, id)), 404);
@@ -119,24 +122,13 @@ describe('a decision', () => {
     assert.equal(row?.decidedBy, operator.userId);
   });
 
-  it('says who has read it only when the owner says so, and for that version alone', async () => {
+  it('never says that a person has read it, whatever the form or the file says', async () => {
     const operator = await newOperator();
-    const { author, course } = await waitingCourse();
-    const form = { intent: 'publish', version: '1' };
-    for (const readBy of ['', 'x', 'Admin', '<b>me</b>']) {
-      assert.match(String(await decide(operator, course.id, { ...form, hasRead: 'on', readBy })), /Your name/);
-    }
-    assert.equal(await isPublic(course.id), false);
-    assert.equal(await decide(operator, course.id, { ...form, hasRead: 'on', readBy: ' Deniz ' }), null);
+    const course = sampleCourse();
+    await shareOk(await newReader(), { ...course, checked: { ...course.checked, readBy: 'Deniz' } });
+    assert.equal(await decide(operator, course.id, { intent: 'publish', version: '1', hasRead: 'on', readBy: 'Deniz' }), null);
     const shown = await shownCourse(course.id);
-    assert.deepEqual([shown.readBy, shown.course.checked.readBy], ['Deniz', null]);
-
-    // The next version is another text. A name in the field without the tick says nothing.
-    const second = { ...course, version: 2, title: `Second ${course.id}`, checked: { ...course.checked, readBy: 'Deniz' } };
-    await shareOk(author, second);
-    assert.equal(await decide(operator, course.id, { intent: 'publish', version: '2', readBy: 'Deniz' }), null);
-    const next = await shownCourse(course.id);
-    assert.deepEqual([next.course.version, next.readBy, next.course.checked.readBy], [2, null, null]);
+    assert.deepEqual([shown.readBy, shown.course.checked.readBy], [null, null]);
   });
 
   it('refuses a course only with a reason, and the author reads it', async () => {
@@ -221,7 +213,7 @@ describe('a decision', () => {
       const { course } = await waitingCourse();
       const about = { courseId: course.id, version: 1 };
       const outcomes = await Promise.all([
-        publishCourse(db, { ...about, decidedBy: first.userId, readBy: null }),
+        publishCourse(db, { ...about, decidedBy: first.userId }),
         refuseCourse(db, { ...about, decidedBy: second.userId, reason: 'No.' }),
       ]);
       assert.deepEqual(outcomes.toSorted(), ['done', 'too-late']);
@@ -236,7 +228,7 @@ describe('a decision', () => {
     for (let round = 0; round < 5; round += 1) {
       const { author, course } = await waitingCourse();
       const [, back] = await Promise.all([
-        publishCourse(getRawDb(), { courseId: course.id, version: 1, decidedBy: operator.userId, readBy: null }),
+        publishCourse(getRawDb(), { courseId: course.id, version: 1, decidedBy: operator.userId }),
         takeBackCourse(getRawDb(), { courseId: course.id, userId: author.userId }),
       ]);
       assert.equal(back, 'withdrawn');

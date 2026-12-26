@@ -51,10 +51,10 @@ function hasExercise({ parts }: OwnCourse, exerciseId: string): boolean {
   return parts.some((part) => part.items.some((item) => item.id === exerciseId));
 }
 
-/** The owner has looked at it. A second click changes nothing. */
-export async function closeReport(db: DictionaryDb, reportId: string): Promise<void> {
+/** The owner has looked at them. A second click changes nothing. */
+export async function closeReports(db: DictionaryDb, { courseId, reportIds }: { courseId: string; reportIds: string[] }): Promise<void> {
   await db
     .update(courseReports)
     .set({ state: 'done', doneAt: new Date() })
-    .where(and(eq(courseReports.id, reportId), eq(courseReports.state, 'open')));
+    .where(and(eq(courseReports.courseId, courseId), inArray(courseReports.id, reportIds), eq(courseReports.state, 'open')));
 }
