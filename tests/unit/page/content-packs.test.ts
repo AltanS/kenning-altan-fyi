@@ -120,3 +120,41 @@ describe('the word list of this device', () => {
     );
   });
 });
+
+describe('a sentence of the bank', () => {
+  it('keeps the author of both of its texts', async () => {
+    const [castle] = CONCEPTS;
+    assert.ok(castle);
+    const pair = { lang: 'en', id: '8', text: 'The castle is old.', author: 'Ben', licence: 'CC BY 2.0 FR' };
+    const sentences = {
+      schema: 1,
+      sentences: [
+        {
+          id: '7',
+          lang: 'de',
+          text: 'Das Schloss ist alt.',
+          author: 'Ada',
+          licence: 'CC BY 2.0 FR',
+          concepts: ['castle'],
+          pairs: [pair, { ...pair, id: '9', text: 'The castle is ancient.', author: 'Cem' }],
+        },
+      ],
+    };
+    const packs = createContentPacks({
+      packs: { installed: async (id) => entryOf(id), download: async () => undefined },
+      isOnline: () => false,
+      now: () => 0,
+      wait: () => new Promise(() => undefined),
+      readFile: async (url) =>
+        new TextEncoder().encode(JSON.stringify(url.includes('lexicon') ? FILE : sentences)).slice().buffer,
+    });
+    assert.deepEqual(await packs.planner.bankSentences('de', castle.words.de.lemma), [
+      {
+        id: '7',
+        target: 'Das Schloss ist alt.',
+        gloss: { en: 'The castle is old.' },
+        credit: { target: { id: '7', author: 'Ada' }, gloss: { en: { id: '8', author: 'Ben' } } },
+      },
+    ]);
+  });
+});

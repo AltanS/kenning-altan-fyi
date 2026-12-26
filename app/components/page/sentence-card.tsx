@@ -9,8 +9,9 @@ import { BetterAnswerOffer } from '#app/components/page/better-answer';
 import { CopyButton, ListenButton } from '#app/components/page/icon-button';
 import { PivotLine } from '#app/components/page/pivot-line';
 import { RuleLinks } from '#app/components/page/rule-links';
+import { OwnSource } from '#app/components/page/source-mark';
 import { StudyLine } from '#app/components/page/study-line';
-import { ForWhom, WrittenMark } from '#app/components/page/written-line';
+import { ForWhom } from '#app/components/page/written-line';
 import type { PhraseText } from '#app/lib/dictionary/contracts';
 import { nativeName } from '#app/lib/dictionary/languages';
 import type { Lang } from '#app/lib/lang';
@@ -69,7 +70,7 @@ export function SentenceCard({ request, answer, entryId, studied, better, onImpr
       )}
       {answer.written !== null && (
         <>
-          <WrittenMark />
+          <OwnSource isPhrase className="mt-3" />
           <AlsoListed request={request} entryId={entryId} studied={studied} />
         </>
       )}

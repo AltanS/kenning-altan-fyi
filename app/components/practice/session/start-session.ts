@@ -5,6 +5,7 @@ import { candidateKeys } from '#app/lib/tutor/own-words/recall-items';
 import { langOfKey, unitIdOfKey } from '#app/lib/tutor/plan/item-key';
 import { liveEvents } from '#app/lib/tutor/schedule/fold';
 import type { Planner } from '#app/lib/tutor/today/create-planner';
+import { bankTask } from '#app/lib/tutor/today/sentences';
 import {
   bankSentenceId,
   DAY_MS,
@@ -13,6 +14,7 @@ import {
   type AnswerEvent,
   type Card,
   type Mode,
+  type ResolvedExercise,
   type Step,
   type Today,
   type TranslateItem,
@@ -66,17 +68,17 @@ async function readCards(store: Store, keys: readonly string[]): Promise<Map<str
 }
 
 /** The sentence with this id: from the learner's page, or from the sentence bank through the word it was asked for. */
-async function sentenceItem(id: string, itemKey: string, sources: StepSources): Promise<TranslateItem | null> {
+async function sentenceOf(id: string, itemKey: string, sources: StepSources): Promise<ResolvedExercise | null> {
   const row = sources.rows.find((candidate) => ownSentenceId(candidate.id) === id);
   if (row?.context != null) {
     const gloss: TranslateItem['gloss'] = {};
     if (row.contextGloss !== null) gloss[row.glossLang] = row.contextGloss;
-    return { type: 'translate', id, gloss, accepted: [row.context], wrong: [] };
+    return { recordKey: itemKey, item: { type: 'translate', id, gloss, accepted: [row.context], wrong: [] } };
   }
   const lemma = lemmaOfKey(itemKey, sources);
   const known = lemma === null ? [] : await sources.content.sentencesWith(lemma);
   const bank = known.find((sentence) => bankSentenceId(sentence.id) === id);
-  return bank === undefined ? null : { type: 'translate', id, gloss: bank.gloss, accepted: [bank.target], wrong: [] };
+  return bank === undefined ? null : bankTask({ sentence: bank, recordKey: itemKey });
 }
 
 /** The exercise behind an answer of today. null when it is gone. */
@@ -90,8 +92,8 @@ async function taskOfAnswer(event: AnswerEvent, sources: StepSources): Promise<T
       : { kind: 'exercise', item, recordKey: itemKey, unit, word: null };
   }
   if (event.exercise !== 'translate' || exerciseId === null) return wordTask(itemKey, sources);
-  const item = await sentenceItem(exerciseId, itemKey, sources);
-  return item === null ? null : { kind: 'exercise', item, recordKey: itemKey, unit: null, word: null };
+  const sentence = await sentenceOf(exerciseId, itemKey, sources);
+  return sentence === null ? null : { kind: 'exercise', ...sentence, unit: null, word: null };
 }
 
 function statusOf({ retry, verdict, rating }: AnswerEvent): LineStatus {

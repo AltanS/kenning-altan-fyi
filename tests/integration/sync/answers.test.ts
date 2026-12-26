@@ -65,7 +65,7 @@ async function askMe(cookie?: string) {
   const args = { request, url: new URL(request.url), pattern: '/api/me', params: {}, context: new RouterContextProvider() };
   const response = await meRoute.loader(args);
   assert.equal(response.headers.get('Cache-Control'), 'no-store');
-  return z.strictObject({ user: z.json(), build: z.string().min(1) }).parse(await response.json());
+  return z.strictObject({ user: z.json(), build: z.string().min(1), signUp: z.enum(['open', 'invite']) }).parse(await response.json());
 }
 
 describe('GET /api/me', () => {

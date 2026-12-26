@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { Link } from '#app/components/link';
 import { DeviceDictionaryCard } from '#app/components/personal/device-dictionary-card';
 import { Button } from '#app/components/ui/button';
 import { DEFAULT_LANGUAGE, isLanguageCode } from '#app/i18n/language-prefs';
@@ -60,7 +61,7 @@ function useReaderLanguages(): ReaderLanguages | null {
 }
 
 export function DeviceSection({ packs, readStorage }: { packs: Packs | null; readStorage: ReadStorage }) {
-  const { t } = useTranslation('settings');
+  const { t } = useTranslation(['settings', 'check']);
   const reader = useReaderLanguages();
   return (
     <SettingsSection id="device" title={t('device')}>
@@ -68,6 +69,11 @@ export function DeviceSection({ packs, readStorage }: { packs: Packs | null; rea
       {packs === null || reader === null ? <div className="min-h-14" aria-busy="true" /> : <PackRows packs={packs} reader={reader} />}
       <DictionaryRow />
       <StorageRow readStorage={readStorage} />
+      <SettingsRow label={t('check:title')} hint={t('check:intro')}>
+        <Button asChild variant="outline" className="min-h-11">
+          <Link to="/check">{t('openCheck')}</Link>
+        </Button>
+      </SettingsRow>
     </SettingsSection>
   );
 }

@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 
 import type { Lang } from '#app/lib/lang';
 import type { Card } from '#app/lib/tutor/types';
+import { SentenceAuthors } from '../text/sentence-authors';
 import { AnswerLine } from '../text/target-text';
 import { lineNote, type StatusIcon } from './line-status';
 import type { WrittenLine } from './written-line';
@@ -51,6 +52,7 @@ export function WrittenLines({ lines, cards, today, lang, firstNew }: WrittenLin
                 {line.gloss.text}
               </p>
             )}
+            <SentenceAuthors authors={line.authors} className="col-span-2 -mb-3" />
           </li>
         );
       })}

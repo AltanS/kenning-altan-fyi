@@ -30,10 +30,7 @@ const ignore = (): void => undefined;
 const noNetwork = (): Promise<Response> => Promise.reject(new TypeError('Failed to fetch'));
 const answers = (user: typeof READER | null) => (): Promise<Response> => Promise.resolve(Response.json({ user, build: 'abc' }));
 
-const DEVICE_NOW = Date.parse('2026-12-26T12:00:00Z');
-const HOUR_MS = 3_600_000;
-const withDate = (init: ResponseInit = {}) => (): Promise<Response> =>
-  Promise.resolve(Response.json({ user: READER, build: 'abc' }, { ...init, headers: { Date: 'Sat, 26 Dec 2026 14:00:00 GMT' } }));
+const byInvitation = (): Promise<Response> => Promise.resolve(Response.json({ user: null, build: 'abc', signUp: 'invite' }));
 
 function openPage(first: () => Promise<Response>): Page {
   let next = first;
@@ -47,7 +44,6 @@ function openPage(first: () => Promise<Response>): Page {
       questions += 1;
       return next();
     },
-    now: () => DEVICE_NOW,
     onOnline: (listener) => {
       goOnline = listener;
       return () => undefined;
@@ -92,7 +88,7 @@ describe('the me store', () => {
       calls += 1;
     });
     await page.settled();
-    assert.deepEqual(page.store.getSnapshot(), { status: 'known', user: READER, serverOffsetMs: null });
+    assert.deepEqual(page.store.getSnapshot(), { status: 'known', user: READER, signUp: null });
     assert.equal(calls, 1);
   });
 
@@ -100,7 +96,7 @@ describe('the me store', () => {
     const page = openPage(answers(null));
     page.store.subscribe(ignore);
     await page.settled();
-    assert.deepEqual(page.store.getSnapshot(), { status: 'known', user: null, serverOffsetMs: null });
+    assert.deepEqual(page.store.getSnapshot(), { status: 'known', user: null, signUp: null });
   });
 
   const failures = {
@@ -114,7 +110,7 @@ describe('the me store', () => {
       const page = openPage(failure);
       page.store.subscribe(ignore);
       await page.settled();
-      assert.deepEqual(page.store.getSnapshot(), { status: 'unknown', serverOffsetMs: null });
+      assert.deepEqual(page.store.getSnapshot(), { status: 'unknown', signUp: null });
     });
   }
 
@@ -136,7 +132,7 @@ describe('the me store', () => {
     page.store.subscribe(ignore);
     await page.settled();
     page.signOut();
-    assert.deepEqual(page.store.getSnapshot(), { status: 'known', user: null, serverOffsetMs: null });
+    assert.deepEqual(page.store.getSnapshot(), { status: 'known', user: null, signUp: null });
     assert.equal(page.questions(), 1);
   });
 
@@ -145,7 +141,7 @@ describe('the me store', () => {
     page.oweSignOut();
     page.store.subscribe(ignore);
     await page.settled();
-    assert.deepEqual(page.store.getSnapshot(), { status: 'known', user: null, serverOffsetMs: null });
+    assert.deepEqual(page.store.getSnapshot(), { status: 'known', user: null, signUp: null });
   });
 
   it('takes the time from an answer of the app, and not from the page of a proxy', async () => {
@@ -164,42 +160,25 @@ describe('the me store', () => {
     page.store.subscribe(ignore);
     page.signOut();
     await page.settled();
-    assert.deepEqual(page.store.getSnapshot(), { status: 'known', user: null, serverOffsetMs: null });
+    assert.deepEqual(page.store.getSnapshot(), { status: 'known', user: null, signUp: null });
   });
 });
 
-describe('the clock of the server', () => {
-  it('is known with the reader, as the difference to the clock of the device', async () => {
-    const page = openPage(withDate());
+describe('whether sign-up is open', () => {
+  it('is known from the answer of the server, and stays when the reader signs out', async () => {
+    const page = openPage(byInvitation);
     page.store.subscribe(ignore);
+    assert.equal(page.store.getSnapshot().signUp, null);
     await page.settled();
-    assert.deepEqual(page.store.getSnapshot(), { status: 'known', user: READER, serverOffsetMs: 2 * HOUR_MS });
-  });
-
-  it('is known after a failed answer too, and the reader stays unknown', async () => {
-    const page = openPage(withDate({ status: 503 }));
-    let calls = 0;
-    page.store.subscribe(() => {
-      calls += 1;
-    });
-    await page.settled();
-    assert.deepEqual(page.store.getSnapshot(), { status: 'unknown', serverOffsetMs: 2 * HOUR_MS });
-    assert.equal(calls, 1, 'a component that plans with it has to hear of it');
-  });
-
-  it('stays when the reader signs out, also from an answer that comes after it', async () => {
-    const page = openPage(withDate());
-    page.store.subscribe(ignore);
+    assert.equal(page.store.getSnapshot().signUp, 'invite');
     page.signOut();
-    assert.deepEqual(page.store.getSnapshot(), { status: 'known', user: null, serverOffsetMs: null });
-    await page.settled();
-    assert.deepEqual(page.store.getSnapshot(), { status: 'known', user: null, serverOffsetMs: 2 * HOUR_MS });
+    assert.equal(page.store.getSnapshot().signUp, 'invite');
   });
 
-  it('is not known without a network', async () => {
-    const page = openPage(noNetwork);
+  it('is not known from a server of the build before, which still names the reader', async () => {
+    const page = openPage(answers(null));
     page.store.subscribe(ignore);
     await page.settled();
-    assert.equal(page.store.getSnapshot().serverOffsetMs, null);
+    assert.deepEqual(page.store.getSnapshot(), { status: 'known', user: null, signUp: null });
   });
 });

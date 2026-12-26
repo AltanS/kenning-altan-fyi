@@ -1,6 +1,6 @@
 {
   "sourceList": "Word list",
-  "sourceListHint": "Kenning's own list, the same answer every time",
+  "sourceOwnHint": "Written by an AI, checked by programs and other AIs. The same answer every time.",
   "sourceDevice": "WikDict",
   "sourceDeviceHint": "The dictionary file you added. It stays on this device.",
   "sourceGuess": "Machine guess",
@@ -94,7 +94,6 @@
     }
   },
   "sourcePhrasebook": "Phrasebook",
-  "sourcePhrasebookHint": "Kenning's own, the same answer every time",
   "waiting": "Waiting for its turn",
   "guessGet": "Get a machine guess",
   "guessFailed": "That did not work. Try again later.",

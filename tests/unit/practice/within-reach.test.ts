@@ -7,6 +7,7 @@ import { createLearning } from '#app/lib/page/learning';
 import { createReach } from '#app/lib/page/within-reach';
 import { answer } from '../tutor/events';
 import { NOW, storeWith, TODAY, word, wordKeyOf } from './helpers';
+import type { BankSentence } from '#app/lib/tutor/today/ports';
 
 interface Seed {
   lemma: string;
@@ -43,8 +44,14 @@ const isWithinReach = createReach(
   'de',
 );
 
-const reaches = (lemma: string, target: string, en: string): boolean =>
-  isWithinReach(lemma, { id: '1', target, gloss: { en } });
+const sentence = (target: string, en: string): BankSentence => ({
+  id: target,
+  target,
+  gloss: { en },
+  credit: { target: { id: '1', author: 'Ada' }, gloss: {} },
+});
+
+const reaches = (lemma: string, target: string, en: string): boolean => isWithinReach(lemma, sentence(target, en));
 
 describe("a sentence for one of the learner's words", () => {
   it('has the word in one of its forms, and first words around it', () => {
@@ -86,7 +93,7 @@ async function askedToday(targets: readonly string[]): Promise<string[]> {
         course: async () => null,
         topicWords: async () => [],
         lemmaOf: async () => null,
-        bankSentences: async () => targets.map((target) => ({ id: target, target, gloss: { en: 'x' } })),
+        bankSentences: async () => targets.map((target) => sentence(target, 'x')),
       },
     },
   });

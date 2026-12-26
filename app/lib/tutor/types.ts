@@ -634,12 +634,27 @@ export function bankSentenceId(sentenceId: string): string {
   return `bank:${sentenceId}`;
 }
 
+/** Who wrote one sentence of the bank. */
+export interface SentenceAuthor {
+  /** The number of the sentence on tatoeba.org. */
+  id: string;
+  author: string;
+}
+
+/** The licence of the bank asks for the names wherever a text stands. The two texts of a pair are two sentences, mostly of two people. */
+export interface SentenceCredit {
+  target: SentenceAuthor;
+  gloss: Partial<Record<Lang, SentenceAuthor>>;
+}
+
 /** One exercise step, ready for the session page. */
 export interface ResolvedExercise {
   /** From the course pack by its id, or built at run time for an own or bank sentence (a TranslateItem, so it is open). */
   item: ExerciseItem;
   /** The item key the answer event is written against. For an own or bank sentence: the key of its word, never the pool. */
   recordKey: string;
+  /** Only for a sentence of the bank. */
+  credit?: SentenceCredit;
 }
 
 /** Owner: tutor. null when the exercise is gone, for example after a pack update. The session then skips the step. */

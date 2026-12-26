@@ -8,10 +8,11 @@ export interface SavedPage {
 }
 
 export async function loadSavedPage({ store }: { store: Store }): Promise<SavedPage> {
-  const [favorites, listItems, lists] = await Promise.all([
+  const [favorites, listItems, lists, notes] = await Promise.all([
     store.rows.favorites.list(),
     store.rows.listItems.list(),
     store.rows.lists.list(),
+    store.rows.notes.list(),
   ]);
-  return { lists: lists.toSorted((a, b) => a.name.localeCompare(b.name)), words: buildSavedWords({ favorites, listItems }) };
+  return { lists: lists.toSorted((a, b) => a.name.localeCompare(b.name)), words: buildSavedWords({ favorites, listItems, notes }) };
 }

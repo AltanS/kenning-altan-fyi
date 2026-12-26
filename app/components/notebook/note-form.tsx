@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Button } from '#app/components/ui/button';
 import { Label } from '#app/components/ui/label';
 import { Textarea } from '#app/components/ui/textarea';
-import { cn } from '#app/lib/utils';
+import { NoteLeft } from './note-left';
 import { noteLength } from './note-length';
 
 export interface NoteFormProps {
@@ -47,11 +47,7 @@ export function NoteForm({ word, initial, onSubmit, onCancel }: NoteFormProps) {
           if (event.key === 'Escape') onCancel();
         }}
       />
-      {left !== null && (
-        <p id={`${id}-left`} aria-live="polite" className={cn('text-xs tabular-nums', left < 0 ? 'text-destructive' : 'text-muted-foreground')}>
-          {left < 0 ? t('noteTooLong', { count: -left }) : t('noteLeft', { count: left })}
-        </p>
-      )}
+      <NoteLeft id={`${id}-left`} left={left} />
       <div className="mt-1 flex gap-2">
         <Button type="submit" className="min-h-11" disabled={!canSave}>
           {t('save')}

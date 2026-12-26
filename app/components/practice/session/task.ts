@@ -1,5 +1,5 @@
 /** What a step of the plan becomes on the page. */
-import type { ExerciseItem, GapItem, RecallKey, StepReason, Unit } from '#app/lib/tutor/types';
+import type { ExerciseItem, GapItem, RecallKey, SentenceCredit, StepReason, Unit } from '#app/lib/tutor/types';
 import type { ShownGloss } from '../learner/learner-setup';
 
 /** The sentence a word was opened in, with the word as it stands there. */
@@ -40,6 +40,8 @@ export type Task =
       unit: Unit | null;
       /** The word of an own gap sentence, whose meaning is part of the question. */
       word: WordView | null;
+      /** Only for a sentence of the bank. */
+      credit?: SentenceCredit;
     };
 
 export type ExerciseTask = Extract<Task, { kind: 'exercise' }>;

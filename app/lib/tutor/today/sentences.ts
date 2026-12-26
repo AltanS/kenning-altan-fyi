@@ -1,7 +1,7 @@
 /** The pool for "make a sentence" while no course skill is ready. See OWN_SENTENCES. */
 import type { Lang } from '#app/lib/lang';
 import type { EntryRow, LearnerItem } from '#app/lib/store/ports';
-import type { PlannerDeps } from '#app/lib/tutor/today/ports';
+import type { BankSentence, PlannerDeps } from '#app/lib/tutor/today/ports';
 import { bankSentenceId, ownSentenceId, type ResolvedExercise, type TranslateItem } from '#app/lib/tutor/types';
 
 const MAX_WORDS = 14;
@@ -17,6 +17,12 @@ export interface PlanWord {
 function sentenceTask(input: { id: string; target: string; gloss: TranslateItem['gloss']; recordKey: string }): ResolvedExercise {
   const { id, target, gloss, recordKey } = input;
   return { recordKey, item: { type: 'translate', id, gloss, accepted: [target], wrong: [] } };
+}
+
+/** A pair of the bank as an exercise. It keeps the names of its authors. */
+export function bankTask({ sentence, recordKey }: { sentence: BankSentence; recordKey: string }): ResolvedExercise {
+  const { id, target, gloss, credit } = sentence;
+  return { ...sentenceTask({ id: bankSentenceId(id), target, gloss, recordKey }), credit };
 }
 
 /** The sentence a word was opened in, only when the reader typed it in the learned language. */
@@ -54,7 +60,7 @@ export async function sentenceTasks({ lang, words, deps, isUsable }: SentenceInp
     words.map(async (word) =>
       (await deps.bankSentences(lang, word.lemma))
         .filter((sentence) => !PATTERN.test(sentence.target))
-        .map((sentence) => sentenceTask({ id: bankSentenceId(sentence.id), target: sentence.target, gloss: sentence.gloss, recordKey: word.itemKey })),
+        .map((sentence) => bankTask({ sentence, recordKey: word.itemKey })),
     ),
   );
   return banked.flat().filter((task) => isUsable(task.item.id));

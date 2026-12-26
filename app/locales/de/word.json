@@ -1,6 +1,6 @@
 {
   "sourceList": "Wortliste",
-  "sourceListHint": "Kennings eigene Liste, immer dieselbe Antwort",
+  "sourceOwnHint": "Von einer KI geschrieben, von Programmen und anderen KIs geprüft. Immer dieselbe Antwort.",
   "sourceDevice": "WikDict",
   "sourceDeviceHint": "Die Wörterbuchdatei, die du hinzugefügt hast. Sie bleibt auf diesem Gerät.",
   "sourceGuess": "Maschinelle Vermutung",
@@ -94,7 +94,6 @@
     }
   },
   "sourcePhrasebook": "Sprachführer",
-  "sourcePhrasebookHint": "Von Kenning, immer dieselbe Antwort",
   "waiting": "Wartet, bis es drankommt",
   "guessGet": "Maschinelle Vermutung holen",
   "guessFailed": "Das hat nicht geklappt. Versuche es später noch einmal.",

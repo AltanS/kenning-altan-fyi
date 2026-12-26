@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { AnswerCard } from '#app/components/page/answer-card';
 import { CopyButton, ListenButton } from '#app/components/page/icon-button';
 import { PracticeFoot } from '#app/components/page/practice-foot';
-import { SourceMark } from '#app/components/page/source-mark';
+import { OwnSource } from '#app/components/page/source-mark';
 import { StarButton } from '#app/components/page/star-button';
 import { useAttempt } from '#app/components/page/use-attempt';
 import { useLexicon } from '#app/components/page/use-lexicon';
@@ -124,10 +124,7 @@ export function WordCard({ answer, word: first, entryId, studied }: WordCardProp
       {list === null && <p className="mt-1 text-sm text-muted-foreground">{t('word:notInList', { word: surface })}</p>}
       {list !== null && (
         <>
-          <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1">
-            <SourceMark source="list" />
-            <span className="text-xs text-muted-foreground">{t('word:sourceListHint')}</span>
-          </div>
+          <OwnSource className="mt-4" />
           {meanings.length > 1 ?
             <MeaningPick senses={meanings} picked={picked} lang={lang} into={into} onPick={pick} />
           : <Senses senses={meanings} lang={lang} into={into} />}

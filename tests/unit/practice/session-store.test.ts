@@ -74,11 +74,20 @@ describe('a session of the plan', () => {
     );
   });
 
-  it('draws a sentence of the sentence bank again, through the word it was asked for', async () => {
+  it('draws a sentence of the sentence bank again, with its authors, through the word it was asked for', async () => {
     const store = await withDueWords('own');
     const from = content({
       sentencesWith: async (lemma) =>
-        lemma === 'kitap' ? [{ id: 'b1', target: 'Kitap masada.', gloss: { en: 'The book is on the table.' } }] : [],
+        lemma === 'kitap' ?
+          [
+            {
+              id: 'b1',
+              target: 'Kitap masada.',
+              gloss: { en: 'The book is on the table.' },
+              credit: { target: { id: '7', author: 'Ada' }, gloss: { en: { id: '8', author: 'Ben' } } },
+            },
+          ]
+        : [],
     });
     const itemKey = wordKeyOf('kitap');
     await store.reviews.append(
@@ -86,8 +95,8 @@ describe('a session of the plan', () => {
     );
     const { lines } = await start(store, plan, { from });
     assert.deepEqual(
-      lines.map(({ parts }) => parts.map((part) => part.text).join('')),
-      ['Kitap masada.'],
+      lines.map(({ parts, authors }) => [parts.map((part) => part.text).join(''), authors.map(({ author }) => author)]),
+      [['Kitap masada.', ['Ben', 'Ada']]],
     );
   });
 });

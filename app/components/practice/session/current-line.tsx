@@ -6,9 +6,10 @@ import { useTranslation } from 'react-i18next';
 
 import { resolveAnswerMode } from '#app/lib/tutor/exercise/answer-mode';
 import { coursePackOf, type LanguageContent } from '../content/language-content';
-import type { LearnerSetup } from '../learner/learner-setup';
+import { pickGloss, type LearnerSetup } from '../learner/learner-setup';
 import { languageName } from '../text/language-name';
 import { reasonText } from '../text/reason-text';
+import { SentenceAuthors } from '../text/sentence-authors';
 import { TextButton } from '../ui/text-link';
 import { AfterAnswer } from './after-answer';
 import { ExerciseView } from './exercise/exercise-view';
@@ -20,6 +21,7 @@ import { useReadBack } from './use-read-back';
 import { VerdictNote } from './verdict';
 import { FlipWord, MeetWord } from './word-card';
 import { isGapAll } from './word-view';
+import { authorsOf } from './written-line';
 
 function kindText(
   task: Task,
@@ -116,6 +118,7 @@ export function CurrentLine({ session, entry, started, content, setup }: Current
   }
 
   const isAnswered = shown !== null;
+  const gloss = task.kind === 'exercise' ? pickGloss(task.item.gloss, setup) : null;
   return (
     <>
       {head}
@@ -136,6 +139,7 @@ export function CurrentLine({ session, entry, started, content, setup }: Current
           <VerdictNote shown={shown} task={task} content={content} setup={setup} readBack={readBack} />
         )}
       </div>
+      <SentenceAuthors authors={authorsOf(task, { glossLang: gloss?.lang ?? null, isAnswered })} className="mt-1" />
       {shown !== null && (
         <AfterAnswer
           shown={shown}
