@@ -1,0 +1,166 @@
+{
+  "schema": 1,
+  "id": "tr.scene.tanisma",
+  "lang": "tr",
+  "level": "A1",
+  "after": "tr.a1.09",
+  "title": {"en": "Meeting someone", "de": "Jemanden kennenlernen"},
+  "setting": {"en": "You are at Elif's birthday party in Ankara. You are Alex, a teacher from Berlin.", "de": "Du bist auf Elifs Geburtstagsfeier in Ankara. Du bist Alex und unterrichtest in Berlin."},
+  "partner": {"name": "Zeynep", "who": {"en": "another guest", "de": "ein anderer Gast"}, "address": "sen"},
+  "goals": [
+    {"id": "name", "say": {"en": "Say your name.", "de": "Sag, wie du heißt."}, "phrases": ["adım *", "ismim *", "ben alex"], "model": "Benim adım Alex.", "gloss": {"en": "My name is Alex.", "de": "Ich heiße Alex.", "es": "Me llamo Alex."}},
+    {"id": "from", "say": {"en": "Say where you come from.", "de": "Sag, woher du kommst."}, "phrases": ["* geliyorum"], "model": "Berlin'den geliyorum.", "gloss": {"en": "I come from Berlin.", "de": "Ich komme aus Berlin.", "es": "Vengo de Berlín."}},
+    {"id": "live", "say": {"en": "Ask where she lives.", "de": "Frag, wo sie wohnt."}, "phrases": ["nerede oturuyorsun", "nerede yaşıyorsun"], "model": "Sen nerede oturuyorsun?", "gloss": {"en": "Where do you live?", "de": "Wo wohnst du?", "es": "¿Dónde vives?"}},
+    {"id": "siblings", "say": {"en": "Say if you have brothers or sisters.", "de": "Sag, ob du Geschwister hast."}, "phrases": ["kardeşim var", "kardeşim yok"], "model": "Hayır, kardeşim yok.", "gloss": {"en": "No, I have no brothers or sisters.", "de": "Nein, ich habe keine Geschwister.", "es": "No, no tengo hermanos."}},
+    {"id": "job", "say": {"en": "Say what your job is.", "de": "Sag, was du beruflich machst."}, "phrases": ["öğretmenim", "öğrenciyim"], "model": "Ben öğretmenim.", "gloss": {"en": "I am a teacher.", "de": "Ich bin Lehrer.", "es": "Soy profesor."}}
+  ],
+  "turns": [
+    {
+      "id": "1",
+      "partner": "Merhaba! Ben Zeynep. Senin adın ne?",
+      "gloss": {"en": "Hello! I am Zeynep. What is your name?", "de": "Hallo! Ich bin Zeynep. Wie heißt du?", "es": "¡Hola! Soy Zeynep. ¿Cómo te llamas?"},
+      "goal": "name",
+      "task": {
+        "id": "tr.scene.tanisma.1", "type": "gap",
+        "sentence": "Memnun oldum. Benim ___ Alex.",
+        "cue": "ad",
+        "gloss": {"en": "Nice to meet you. My name is Alex.", "de": "Freut mich. Mein Name ist Alex.", "es": "Mucho gusto. Mi nombre es Alex."},
+        "accepted": ["adım"],
+        "wrong": [
+          {"answer": "ad", "tag": "tr.poss.missing"},
+          {"answer": "adın", "tag": "tr.poss.person"},
+          {"answer": "adum", "tag": "tr.harmony.four"}
+        ]
+      }
+    },
+    {
+      "id": "2",
+      "partner": "Ben de memnun oldum! Nereden geliyorsun?",
+      "gloss": {"en": "Nice to meet you too! Where do you come from?", "de": "Freut mich auch! Woher kommst du?", "es": "¡Igualmente! ¿De dónde vienes?"},
+      "goal": "from",
+      "task": {
+        "id": "tr.scene.tanisma.2", "type": "gap",
+        "sentence": "___ geliyorum.",
+        "cue": "Berlin",
+        "gloss": {"en": "I come from Berlin.", "de": "Ich komme aus Berlin.", "es": "Vengo de Berlín."},
+        "accepted": ["Berlin'den"],
+        "wrong": [
+          {"answer": "Berlin'de", "tag": "tr.case.loc-for-abl"},
+          {"answer": "Berlin'e", "tag": "tr.case.dat-abl-mix"},
+          {"answer": "Berlin'dan", "tag": "tr.harmony.two"},
+          {"answer": "Berlin", "tag": "tr.case.missing-abl"}
+        ]
+      }
+    },
+    {
+      "id": "3",
+      "partner": "Berlin çok güzel bir şehir!",
+      "gloss": {"en": "Berlin is a very beautiful city!", "de": "Berlin ist eine sehr schöne Stadt!", "es": "¡Berlín es una ciudad muy bonita!"},
+      "goal": "live",
+      "task": {
+        "id": "tr.scene.tanisma.3", "type": "gap",
+        "sentence": "Evet, çok güzel. Sen nerede ___?",
+        "cue": "oturmak",
+        "gloss": {"en": "Yes, it is very beautiful. Where do you live?", "de": "Ja, sehr schön. Wo wohnst du?", "es": "Sí, es muy bonita. ¿Dónde vives tú?"},
+        "accepted": ["oturuyorsun"],
+        "wrong": [
+          {"answer": "oturuyor musun", "tag": "tr.question.with-question-word"},
+          {"answer": "oturuyorsun mu", "tag": "tr.question.with-question-word"},
+          {"answer": "oturuyor", "tag": "tr.yor.person"}
+        ]
+      }
+    },
+    {
+      "id": "4",
+      "partner": "Ben burada, Ankara'da oturuyorum. Elif senin arkadaşın mı?",
+      "gloss": {"en": "I live here, in Ankara. Is Elif your friend?", "de": "Ich wohne hier in Ankara. Ist Elif deine Freundin?", "es": "Yo vivo aquí, en Ankara. ¿Elif es tu amiga?"},
+      "task": {
+        "id": "tr.scene.tanisma.4", "type": "gap",
+        "sentence": "Evet, o benim ___.",
+        "cue": "arkadaş",
+        "gloss": {"en": "Yes, she is my friend.", "de": "Ja, sie ist meine Freundin.", "es": "Sí, es mi amiga."},
+        "accepted": ["arkadaşım"],
+        "wrong": [
+          {"answer": "arkadaş", "tag": "tr.poss.missing"},
+          {"answer": "arkadaşın", "tag": "tr.poss.person"},
+          {"answer": "arkadaşum", "tag": "tr.harmony.four"}
+        ]
+      }
+    },
+    {
+      "id": "5",
+      "partner": "Benim de arkadaşım. Kardeşin var mı?",
+      "gloss": {"en": "She is my friend too. Do you have any brothers or sisters?", "de": "Meine auch. Hast du Geschwister?", "es": "También es mi amiga. ¿Tienes hermanos?"},
+      "goal": "siblings",
+      "task": {
+        "id": "tr.scene.tanisma.5", "type": "gap",
+        "sentence": "Evet, iki ___ var.",
+        "cue": "kardeş",
+        "gloss": {"en": "Yes, I have two siblings.", "de": "Ja, ich habe zwei Geschwister.", "es": "Sí, tengo dos hermanos."},
+        "accepted": ["kardeşim"],
+        "wrong": [
+          {"answer": "kardeş", "tag": "tr.poss.missing"},
+          {"answer": "kardeşlerim", "tag": "tr.plural.after-number"},
+          {"answer": "kardeşin", "tag": "tr.poss.person"}
+        ]
+      }
+    },
+    {
+      "id": "6",
+      "partner": "Ne güzel! Benim kardeşim yok. Ne iş yapıyorsun?",
+      "gloss": {"en": "How nice! I have no brothers or sisters. What do you do?", "de": "Wie schön! Ich habe keine Geschwister. Was machst du beruflich?", "es": "¡Qué bien! Yo no tengo hermanos. ¿A qué te dedicas?"},
+      "goal": "job",
+      "task": {
+        "id": "tr.scene.tanisma.6", "type": "gap",
+        "sentence": "Ben ___.",
+        "cue": "öğretmen",
+        "gloss": {"en": "I am a teacher.", "de": "Ich bin Lehrer.", "es": "Soy profesor."},
+        "accepted": ["öğretmenim"],
+        "wrong": [
+          {"answer": "öğretmen", "tag": "tr.be.person"},
+          {"answer": "öğretmenyim", "tag": "tr.be.buffer"},
+          {"answer": "öğretmenum", "tag": "tr.harmony.four"}
+        ]
+      }
+    },
+    {
+      "id": "7",
+      "partner": "Ben de öğretmenim! Yarın zamanın var mı?",
+      "gloss": {"en": "I am a teacher too! Do you have time tomorrow?", "de": "Ich bin auch Lehrerin! Hast du morgen Zeit?", "es": "¡Yo también soy profesora! ¿Tienes tiempo mañana?"},
+      "task": {
+        "id": "tr.scene.tanisma.7", "type": "order",
+        "tokens": ["var", "yarın", "zamanım", "evet"],
+        "gloss": {"en": "Yes, I have time tomorrow.", "de": "Ja, morgen habe ich Zeit.", "es": "Sí, mañana tengo tiempo."},
+        "accepted": ["Evet, yarın zamanım var.", "Evet, zamanım var yarın.", "Yarın zamanım var, evet."],
+        "wrong": []
+      }
+    }
+  ],
+  "talk": {
+    "role": "Bir doğum günü partisinde misafir, adın Zeynep",
+    "facts": [
+      "Senin adın Zeynep.",
+      "Ankara'da oturuyorsun.",
+      "Sen öğretmensin.",
+      "Kardeşin yok.",
+      "Elif senin arkadaşın.",
+      "Bugün Elif'in doğum günü."
+    ],
+    "lines": [
+      "Ne güzel!",
+      "Elif çok iyi bir arkadaş.",
+      "Parti çok güzel, değil mi?",
+      "Ben de öğretmenim."
+    ],
+    "unknown": "Onu bilmiyorum.",
+    "matters": [
+      {"id":"name","asks":["adın ne","ismin ne"],"answers":[{"id":"name.said","phrases":["adım *"],"note":"Karşındaki kişi adını söyledi.","say":"Memnun oldum!"}]},
+      {"id":"origin","asks":["nereden geliyorsun","nerelisin"],"answers":[{"id":"origin.said","phrases":["* geliyorum"],"note":"Karşındaki kişi nereden geldiğini söyledi.","say":"Ne güzel! Türkçen çok iyi."}]},
+      {"id":"siblings","asks":["kardeşin var mı"],"answers":[{"id":"siblings.yes","phrases":["kardeşim var"],"note":"Karşındaki kişinin kardeşi var.","say":"Ne güzel! Benim kardeşim yok."},{"id":"siblings.no","phrases":["kardeşim yok"],"note":"Karşındaki kişinin kardeşi yok.","say":"Benim de kardeşim yok."}]},
+      {"id":"job","asks":["ne iş yapıyorsun"],"answers":[{"id":"teacher","phrases":["öğretmenim"],"note":"Karşındaki kişi öğretmen.","say":"Ben de öğretmenim!"}]}
+    ],
+    "opening": "Merhaba! Ben Zeynep. Senin adın ne?",
+    "close": "Çok memnun oldum. Görüşürüz!",
+    "maxTurns": 10
+  }
+}

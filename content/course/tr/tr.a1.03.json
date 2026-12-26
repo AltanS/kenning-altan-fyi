@@ -1,0 +1,398 @@
+{
+  "schema": 1,
+  "id": "tr.a1.03",
+  "lang": "tr",
+  "order": 3,
+  "level": "A1",
+  "title": {"en": "Now: geliyorum, gelmiyorum", "de": "Jetzt: geliyorum, gelmiyorum"},
+  "goal": {"en": "Say what you are doing now, and what you are not doing.", "de": "Du sagst, was du gerade tust und was nicht."},
+  "requires": ["tr.a1.01", "tr.a1.02"],
+  "rule": {
+    "short": {"en": "Stem, then ı, i, u or ü, then -yor, then the person: gel, geliyor, geliyorum. Not: gelmiyorum.", "de": "Stamm, dann ı, i, u oder ü, dann -yor, dann die Person: gel, geliyor, geliyorum. Nicht: gelmiyorum."},
+    "body": {
+      "en": "For what happens now, the verb takes {-yor}. Take {-mek} or {-mak} off to get the stem: {gelmek}, {gel}.\n\nOne vowel stands before {-yor}, and it follows the last vowel of the stem: {geliyor}, {alıyor}, {okuyor}, {görüyor}. A stem that ends in a or e gives up that vowel: {beklemek}, {bekliyor}.\n\n{-yor} itself never changes. After it comes the person: {geliyorum}, I, {geliyorsun}, you, {geliyor}, he or she, {geliyoruz}, we.\n\nFor \"not\", {-mi-}, {-mı-}, {-mu-} or {-mü-} stands before {-yor}: {gelmiyorum}.\n\nThe verb closes the sentence, and a thing without an ending stands right before it: {çay içiyorum}.",
+      "de": "Für das, was jetzt passiert, bekommt das Verb {-yor}. Den Stamm findest du ohne {-mek} oder {-mak}: {gelmek}, {gel}.\n\nVor {-yor} steht ein Vokal, und er richtet sich nach dem letzten Vokal im Stamm: {geliyor}, {alıyor}, {okuyor}, {görüyor}. Endet der Stamm auf a oder e, fällt dieser Vokal weg: {beklemek}, {bekliyor}.\n\n{-yor} selbst bleibt immer gleich. Danach kommt die Person: {geliyorum}, ich, {geliyorsun}, du, {geliyor}, er oder sie, {geliyoruz}, wir.\n\nFür \"nicht\" steht {-mi-}, {-mı-}, {-mu-} oder {-mü-} vor {-yor}: {gelmiyorum}.\n\nDas Verb steht am Ende, und eine Sache ohne Endung steht direkt davor: {çay içiyorum}."
+    },
+    "table": {
+      "head": [{"en": "Who", "de": "Wer"}, {"en": "come", "de": "kommen"}, {"en": "wait", "de": "warten"}, {"en": "not come", "de": "nicht kommen"}],
+      "rows": [
+        ["ben", "gel|iyorum|", "bekl|iyorum|", "gel|miyorum|"],
+        ["sen", "gel|iyorsun|", "bekl|iyorsun|", "gel|miyorsun|"],
+        ["o", "gel|iyor|", "bekl|iyor|", "gel|miyor|"],
+        ["biz", "gel|iyoruz|", "bekl|iyoruz|", "gel|miyoruz|"],
+        ["siz", "gel|iyorsunuz|", "bekl|iyorsunuz|", "gel|miyorsunuz|"],
+        ["onlar", "gel|iyorlar|", "bekl|iyorlar|", "gel|miyorlar|"]
+      ]
+    },
+    "examples": [
+      {"target": "Çay iç|iyorum|.", "gloss": {"en": "I am drinking tea.", "de": "Ich trinke gerade Tee.", "es": "Estoy tomando un té."}},
+      {"target": "Anna otobüs bekl|iyor|.", "gloss": {"en": "Anna is waiting for a bus.", "de": "Anna wartet auf einen Bus.", "es": "Anna está esperando un autobús."}},
+      {"target": "Çocuklar uyu|yor|.", "gloss": {"en": "The children are sleeping.", "de": "Die Kinder schlafen.", "es": "Los niños están durmiendo."}},
+      {"target": "Bugün çalış|mıyoruz|.", "gloss": {"en": "We are not working today.", "de": "Wir arbeiten heute nicht.", "es": "Hoy no trabajamos."}}
+    ],
+    "contrast": {
+      "en": {"en": "English puts the verb in the middle: \"I am drinking tea\". Turkish puts it at the end, in one word: {çay içiyorum}.", "de": "Im Englischen steht das Verb in der Mitte: \"I am drinking tea\". Im Türkischen steht es am Ende, als ein Wort: {çay içiyorum}."},
+      "de": {"en": "In German the verb is second: \"Ich trinke Tee\". In Turkish it closes the sentence: {çay içiyorum}. \"Nicht\" is a part of the verb.", "de": "Im Deutschen steht das Verb an zweiter Stelle: \"Ich trinke Tee\". Im Türkischen steht es am Ende: {çay içiyorum}. \"Nicht\" steckt im Verb."},
+      "es": {"en": "The endings for the person work as in Spanish, so the pronoun can stay away. The verb comes last: {çay içiyorum}, estoy tomando un té.", "de": "Die Endungen für die Person arbeiten wie im Spanischen, das Pronomen kann also wegfallen. Das Verb steht am Ende: {çay içiyorum}, estoy tomando un té."}
+    },
+    "mix": [
+      {"target": "Gel|iyor|um.", "gloss": {"en": "I am coming.", "de": "Ich komme.", "es": "Vengo."}, "says": {"en": "The verb without a \"not\".", "de": "Das Verb ohne \"nicht\"."}},
+      {"target": "Gel|miyor|um.", "gloss": {"en": "I am not coming.", "de": "Ich komme nicht.", "es": "No vengo."}, "says": {"en": "The m before -yor says \"not\".", "de": "Das m vor -yor sagt \"nicht\"."}}
+    ]
+  },
+  "tags": [
+    "tr.harmony.four",
+    "tr.yor.vowel",
+    "tr.yor.person",
+    "tr.order.verb-last",
+    "tr.neg.verb"
+  ],
+  "vocab": ["come", "wait", "drink.verb", "work.verb", "read", "sleep.verb", "listen", "speak", "learn", "play.game", "write", "know.fact"],
+  "items": [
+    {
+      "id": "tr.a1.03.01", "type": "choose",
+      "sentence": "Ben şimdi ___.",
+      "gloss": {"en": "I am working now.", "de": "Ich arbeite gerade.", "es": "Ahora estoy trabajando."},
+      "accepted": ["çalışıyorum"],
+      "wrong": [
+        {"answer": "çalışıyor", "tag": "tr.yor.person"},
+        {"answer": "çalışyorum", "tag": "tr.yor.vowel"},
+        {"answer": "çalışuyorum", "tag": "tr.harmony.four"}
+      ]
+    },
+    {
+      "id": "tr.a1.03.02", "type": "choose",
+      "sentence": "Anna otobüs ___.",
+      "gloss": {"en": "Anna is waiting for a bus.", "de": "Anna wartet auf einen Bus.", "es": "Anna está esperando un autobús."},
+      "accepted": ["bekliyor"],
+      "wrong": [
+        {"answer": "bekleiyor", "tag": "tr.yor.vowel"},
+        {"answer": "bekleyor", "tag": "tr.yor.vowel"},
+        {"answer": "bekliyorum", "tag": "tr.yor.person"}
+      ]
+    },
+    {
+      "id": "tr.a1.03.03", "type": "choose",
+      "sentence": "Ben ___.",
+      "gloss": {"en": "I am drinking tea.", "de": "Ich trinke gerade Tee.", "es": "Estoy tomando un té."},
+      "accepted": ["çay içiyorum"],
+      "wrong": [
+        {"answer": "içiyorum çay", "tag": "tr.order.verb-last"},
+        {"answer": "çay içiyor", "tag": "tr.yor.person"},
+        {"answer": "çay içyorum", "tag": "tr.yor.vowel"}
+      ]
+    },
+    {
+      "id": "tr.a1.03.04", "type": "choose",
+      "sentence": "Biz bugün ___.",
+      "gloss": {"en": "We are not working today.", "de": "Wir arbeiten heute nicht.", "es": "Hoy no trabajamos."},
+      "accepted": ["çalışmıyoruz"],
+      "wrong": [
+        {"answer": "çalışıyoruz değil", "tag": "tr.neg.verb"},
+        {"answer": "çalışmayoruz", "tag": "tr.yor.vowel"},
+        {"answer": "çalışmıyor", "tag": "tr.yor.person"}
+      ]
+    },
+    {
+      "id": "tr.a1.03.05", "type": "choose",
+      "sentence": "Zeynep ___.",
+      "gloss": {"en": "Zeynep is reading a newspaper.", "de": "Zeynep liest gerade Zeitung.", "es": "Zeynep está leyendo un periódico."},
+      "accepted": ["gazete okuyor"],
+      "wrong": [
+        {"answer": "okuyor gazete", "tag": "tr.order.verb-last"},
+        {"answer": "gazete okuyorum", "tag": "tr.yor.person"},
+        {"answer": "gazete okuyuyor", "tag": "tr.yor.vowel"}
+      ]
+    },
+    {
+      "id": "tr.a1.03.06", "type": "choose",
+      "sentence": "Çocuk ___.",
+      "gloss": {"en": "The child is not sleeping.", "de": "Das Kind schläft nicht.", "es": "El niño no está durmiendo."},
+      "accepted": ["uyumuyor"],
+      "wrong": [
+        {"answer": "uyuyor değil", "tag": "tr.neg.verb"},
+        {"answer": "değil uyuyor", "tag": "tr.neg.verb"},
+        {"answer": "uyumıyor", "tag": "tr.harmony.four"}
+      ]
+    },
+    {
+      "id": "tr.a1.03.07", "type": "gap",
+      "sentence": "Ben kahve ___.",
+      "cue": "içmek",
+      "gloss": {"en": "I am drinking coffee.", "de": "Ich trinke gerade Kaffee.", "es": "Estoy tomando café."},
+      "accepted": ["içiyorum"],
+      "wrong": [
+        {"answer": "içyorum", "tag": "tr.yor.vowel"},
+        {"answer": "içiyor", "tag": "tr.yor.person"},
+        {"answer": "içıyorum", "tag": "tr.harmony.four"}
+      ]
+    },
+    {
+      "id": "tr.a1.03.08", "type": "gap",
+      "sentence": "Biz müzik ___.",
+      "cue": "dinlemek",
+      "gloss": {"en": "We are listening to music.", "de": "Wir hören gerade Musik.", "es": "Estamos escuchando música."},
+      "accepted": ["dinliyoruz"],
+      "wrong": [
+        {"answer": "dinleiyoruz", "tag": "tr.yor.vowel"},
+        {"answer": "dinleyoruz", "tag": "tr.yor.vowel"},
+        {"answer": "dinliyor", "tag": "tr.yor.person"}
+      ]
+    },
+    {
+      "id": "tr.a1.03.09", "type": "gap",
+      "sentence": "Paul şimdi ___.",
+      "cue": "gelmek",
+      "gloss": {"en": "Paul is coming now.", "de": "Paul kommt jetzt.", "es": "Paul viene ahora."},
+      "accepted": ["geliyor"],
+      "wrong": [
+        {"answer": "gelyor", "tag": "tr.yor.vowel"},
+        {"answer": "geliyorum", "tag": "tr.yor.person"},
+        {"answer": "geluyor", "tag": "tr.harmony.four"}
+      ]
+    },
+    {
+      "id": "tr.a1.03.10", "type": "gap",
+      "sentence": "Şimdi ekmek ___.",
+      "cue": "almak",
+      "gloss": {"en": "I am buying bread now.", "de": "Ich kaufe gerade Brot.", "es": "Ahora estoy comprando pan."},
+      "accepted": ["alıyorum"],
+      "wrong": [
+        {"answer": "alyorum", "tag": "tr.yor.vowel"},
+        {"answer": "alıyor", "tag": "tr.yor.person"},
+        {"answer": "aluyorum", "tag": "tr.harmony.four"}
+      ]
+    },
+    {
+      "id": "tr.a1.03.11", "type": "gap",
+      "sentence": "Lena ve Tom ___.",
+      "cue": "beklemek",
+      "gloss": {"en": "Lena and Tom are waiting.", "de": "Lena und Tom warten.", "es": "Lena y Tom están esperando."},
+      "accepted": ["bekliyor", "bekliyorlar"],
+      "wrong": [
+        {"answer": "bekleiyor(lar)", "tag": "tr.yor.vowel"},
+        {"answer": "bekleyor(lar)", "tag": "tr.yor.vowel"},
+        {"answer": "bekliyoruz", "tag": "tr.yor.person"}
+      ]
+    },
+    {
+      "id": "tr.a1.03.12", "type": "gap",
+      "sentence": "Sen çok hızlı ___.",
+      "cue": "konuşmak",
+      "gloss": {"en": "You are speaking very fast.", "de": "Du sprichst sehr schnell.", "es": "Estás hablando muy rápido."},
+      "accepted": ["konuşuyorsun"],
+      "wrong": [
+        {"answer": "konuşuyor", "tag": "tr.yor.person"},
+        {"answer": "konuşyorsun", "tag": "tr.yor.vowel"},
+        {"answer": "konuşıyorsun", "tag": "tr.harmony.four"},
+        {"answer": "konuşiyorsun", "tag": "tr.harmony.four"}
+      ]
+    },
+    {
+      "id": "tr.a1.03.13", "type": "gap",
+      "sentence": "Seni ___.",
+      "cue": "anlamak",
+      "gloss": {"en": "I do not understand you.", "de": "Ich verstehe dich nicht.", "es": "No te entiendo."},
+      "accepted": ["anlamıyorum", "anlayamıyorum"],
+      "wrong": [
+        {"answer": "anlamayorum", "tag": "tr.yor.vowel"},
+        {"answer": "anlıyorum değil", "tag": "tr.neg.verb"},
+        {"answer": "anlamıyor", "tag": "tr.yor.person"}
+      ]
+    },
+    {
+      "id": "tr.a1.03.14", "type": "gap",
+      "sentence": "Kemal şimdi ___.",
+      "cue": "çalışmak",
+      "gloss": {"en": "Kemal is not working at the moment.", "de": "Kemal arbeitet gerade nicht.", "es": "Kemal no está trabajando ahora."},
+      "accepted": ["çalışmıyor"],
+      "wrong": [
+        {"answer": "çalışmayor", "tag": "tr.yor.vowel"},
+        {"answer": "çalışıyor değil", "tag": "tr.neg.verb"},
+        {"answer": "çalışmıyorum", "tag": "tr.yor.person"}
+      ]
+    },
+    {
+      "id": "tr.a1.03.15", "type": "gap",
+      "sentence": "Kedi ___.",
+      "cue": "uyumak",
+      "gloss": {"en": "The cat is sleeping.", "de": "Die Katze schläft.", "es": "El gato está durmiendo."},
+      "accepted": ["uyuyor"],
+      "wrong": [
+        {"answer": "uyuiyor", "tag": "tr.yor.vowel"},
+        {"answer": "uyuyuyor", "tag": "tr.yor.vowel"},
+        {"answer": "uyuyorum", "tag": "tr.yor.person"}
+      ]
+    },
+    {
+      "id": "tr.a1.03.16", "type": "gap",
+      "sentence": "Anna Türkçe ___.",
+      "cue": "öğrenmek",
+      "gloss": {"en": "Anna is learning Turkish.", "de": "Anna lernt Türkisch.", "es": "Anna está aprendiendo turco."},
+      "accepted": ["öğreniyor"],
+      "wrong": [
+        {"answer": "öğrenyor", "tag": "tr.yor.vowel"},
+        {"answer": "öğreniyorum", "tag": "tr.yor.person"},
+        {"answer": "öğrenıyor", "tag": "tr.harmony.four"}
+      ]
+    },
+    {
+      "id": "tr.a1.03.17", "type": "gap",
+      "sentence": "Biz futbol ___.",
+      "cue": "oynamak",
+      "gloss": {"en": "We are playing football.", "de": "Wir spielen gerade Fußball.", "es": "Estamos jugando al fútbol."},
+      "accepted": ["oynuyoruz"],
+      "wrong": [
+        {"answer": "oynayoruz", "tag": "tr.yor.vowel"},
+        {"answer": "oynıyoruz", "tag": "tr.harmony.four"},
+        {"answer": "oynuyor", "tag": "tr.yor.person"}
+      ]
+    },
+    {
+      "id": "tr.a1.03.18", "type": "form",
+      "lemma": "görmek", "slot": "yor.1sg",
+      "gloss": {"en": "to see", "de": "sehen", "es": "ver"},
+      "accepted": ["görüyorum"],
+      "wrong": [
+        {"answer": "göryorum", "tag": "tr.yor.vowel"},
+        {"answer": "görıyorum", "tag": "tr.harmony.four"},
+        {"answer": "görüyor", "tag": "tr.yor.person"}
+      ]
+    },
+    {
+      "id": "tr.a1.03.19", "type": "form",
+      "lemma": "yazmak", "slot": "yor.3pl",
+      "gloss": {"en": "to write", "de": "schreiben", "es": "escribir"},
+      "accepted": ["yazıyorlar"],
+      "wrong": [
+        {"answer": "yazyorlar", "tag": "tr.yor.vowel"},
+        {"answer": "yazuyorlar", "tag": "tr.harmony.four"},
+        {"answer": "yazıyoruz", "tag": "tr.yor.person"}
+      ]
+    },
+    {
+      "id": "tr.a1.03.20", "type": "form",
+      "lemma": "bilmek", "slot": "neg.yor.1sg",
+      "gloss": {"en": "to know", "de": "wissen", "es": "saber"},
+      "accepted": ["bilmiyorum"],
+      "wrong": [
+        {"answer": "bilmeyorum", "tag": "tr.yor.vowel"},
+        {"answer": "bilmiyor", "tag": "tr.yor.person"}
+      ]
+    },
+    {
+      "id": "tr.a1.03.21", "type": "form",
+      "lemma": "anlamak", "slot": "yor.2sg",
+      "gloss": {"en": "to understand", "de": "verstehen", "es": "entender"},
+      "accepted": ["anlıyorsun"],
+      "wrong": [
+        {"answer": "anlayorsun", "tag": "tr.yor.vowel"},
+        {"answer": "anlaıyorsun", "tag": "tr.yor.vowel"},
+        {"answer": "anlıyor", "tag": "tr.yor.person"}
+      ]
+    },
+    {
+      "id": "tr.a1.03.22", "type": "order",
+      "tokens": ["kitap", "okuyor", "Ayşe", "şimdi"],
+      "gloss": {"en": "Ayşe is reading a book now.", "de": "Ayşe liest gerade ein Buch.", "es": "Ayşe está leyendo un libro ahora."},
+      "accepted": ["Ayşe şimdi kitap okuyor.", "Şimdi Ayşe kitap okuyor."],
+      "wrong": [
+        {"answer": "Ayşe okuyor kitap şimdi.", "tag": "tr.order.verb-last"},
+        {"answer": "Ayşe şimdi okuyor kitap.", "tag": "tr.order.verb-last"},
+        {"answer": "Şimdi Ayşe okuyor kitap.", "tag": "tr.order.verb-last"}
+      ]
+    },
+    {
+      "id": "tr.a1.03.23", "type": "order",
+      "tokens": ["dinliyoruz", "biz", "müzik", "şimdi"],
+      "gloss": {"en": "We are listening to music now.", "de": "Wir hören jetzt Musik.", "es": "Ahora estamos escuchando música."},
+      "accepted": ["Biz şimdi müzik dinliyoruz.", "Şimdi biz müzik dinliyoruz."],
+      "wrong": [
+        {"answer": "Biz dinliyoruz müzik şimdi.", "tag": "tr.order.verb-last"},
+        {"answer": "Biz şimdi dinliyoruz müzik.", "tag": "tr.order.verb-last"},
+        {"answer": "Şimdi biz dinliyoruz müzik.", "tag": "tr.order.verb-last"}
+      ]
+    },
+    {
+      "id": "tr.a1.03.24", "type": "order",
+      "tokens": ["soğuk", "çocuk", "içiyor", "su"],
+      "gloss": {"en": "The child is drinking cold water.", "de": "Das Kind trinkt kaltes Wasser.", "es": "El niño está bebiendo agua fría."},
+      "accepted": ["Çocuk soğuk su içiyor."],
+      "wrong": [
+        {"answer": "Çocuk içiyor soğuk su.", "tag": "tr.order.verb-last"},
+        {"answer": "Çocuk içiyor su soğuk.", "tag": "tr.order.verb-last"}
+      ]
+    },
+    {
+      "id": "tr.a1.03.25", "type": "translate",
+      "gloss": {"en": "I am waiting.", "de": "Ich warte.", "es": "Estoy esperando."},
+      "accepted": ["(Ben) bekliyorum."],
+      "wrong": [
+        {"answer": "(Ben) bekleiyorum.", "tag": "tr.yor.vowel"},
+        {"answer": "(Ben) bekleyorum.", "tag": "tr.yor.vowel"},
+        {"answer": "Ben bekliyor.", "tag": "tr.yor.person"}
+      ]
+    },
+    {
+      "id": "tr.a1.03.26", "type": "translate",
+      "gloss": {"en": "We are coming.", "de": "Wir kommen.", "es": "Venimos."},
+      "accepted": ["(Biz) geliyoruz."],
+      "wrong": [
+        {"answer": "Biz geliyor.", "tag": "tr.yor.person"},
+        {"answer": "(Biz) gelyoruz.", "tag": "tr.yor.vowel"}
+      ]
+    },
+    {
+      "id": "tr.a1.03.27", "type": "translate",
+      "gloss": {"en": "I do not know.", "de": "Ich weiß es nicht.", "es": "No lo sé."},
+      "accepted": ["(Ben) (onu) [bilmiyorum|bilmem]."],
+      "wrong": [
+        {"answer": "(Ben) biliyorum değil.", "tag": "tr.neg.verb"},
+        {"answer": "(Ben) değil biliyorum.", "tag": "tr.neg.verb"},
+        {"answer": "(Ben) bilmeyorum.", "tag": "tr.yor.vowel"},
+        {"answer": "Ben bilmiyor.", "tag": "tr.yor.person"}
+      ]
+    },
+    {
+      "id": "tr.a1.03.28", "type": "translate",
+      "gloss": {"en": "Elif is drinking water.", "de": "Elif trinkt gerade Wasser.", "es": "Elif está bebiendo agua."},
+      "accepted": ["Elif su içiyor."],
+      "wrong": [
+        {"answer": "Elif içiyor su.", "tag": "tr.order.verb-last"},
+        {"answer": "Elif su içyor.", "tag": "tr.yor.vowel"},
+        {"answer": "Elif su içiyorum.", "tag": "tr.yor.person"}
+      ]
+    },
+    {
+      "id": "tr.a1.03.29", "type": "translate",
+      "gloss": {"en": "Tom is not sleeping.", "de": "Tom schläft nicht.", "es": "Tom no está durmiendo."},
+      "accepted": ["Tom uyumuyor."],
+      "wrong": [
+        {"answer": "Tom uyuyor değil.", "tag": "tr.neg.verb"},
+        {"answer": "Tom değil uyuyor.", "tag": "tr.neg.verb"},
+        {"answer": "Tom uyumayor.", "tag": "tr.yor.vowel"}
+      ]
+    },
+    {
+      "id": "tr.a1.03.30", "type": "translate",
+      "gloss": {"en": "Paul and Tom are playing football.", "de": "Paul und Tom spielen gerade Fußball.", "es": "Paul y Tom están jugando al fútbol."},
+      "accepted": ["Paul [ve|ile] Tom futbol oynuyor(lar)."],
+      "wrong": [
+        {"answer": "Paul ve Tom oynuyor(lar) futbol.", "tag": "tr.order.verb-last"},
+        {"answer": "Paul ve Tom futbol oynayor(lar).", "tag": "tr.yor.vowel"},
+        {"answer": "Paul ve Tom futbol oynuyoruz.", "tag": "tr.yor.person"}
+      ]
+    },
+    {
+      "id": "tr.a1.03.31", "type": "translate",
+      "gloss": {"en": "I am learning Turkish.", "de": "Ich lerne Türkisch.", "es": "Estoy aprendiendo turco."},
+      "accepted": ["(Ben) Türkçe öğreniyorum."],
+      "wrong": [
+        {"answer": "Ben Türkçe öğreniyor.", "tag": "tr.yor.person"},
+        {"answer": "(Ben) Türkçe öğrenyorum.", "tag": "tr.yor.vowel"}
+      ]
+    }
+  ],
+  "triggers": {"slots": ["yor.1sg", "yor.2sg", "yor.3sg", "yor.1pl", "yor.2pl", "yor.3pl", "neg.yor.3sg"], "words": []},
+  "checks": ["schema", "keys", "forms", "zemberek"]
+}

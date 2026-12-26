@@ -1,0 +1,378 @@
+{
+  "schema": 1,
+  "id": "tr.a1.02",
+  "lang": "tr",
+  "order": 2,
+  "level": "A1",
+  "title": {"en": "To be: öğretmenim, yorgun değilim", "de": "Sein: öğretmenim, yorgun değilim"},
+  "goal": {"en": "Say who you are and how you are, and what you are not.", "de": "Du sagst, wer du bist und wie es dir geht, und was du nicht bist."},
+  "requires": ["tr.a1.01"],
+  "rule": {
+    "short": {"en": "The ending says who: -im I, -sin you, -iz we, -siniz you all. With değil it stands on değil.", "de": "Die Endung sagt, wer: -im ich, -sin du, -iz wir, -siniz ihr oder Sie. Bei değil steht sie an değil."},
+    "body": {
+      "en": "Turkish has no word for \"am\" or \"are\". An ending on the last word says who it is: {öğretmenim}, I am a teacher, {öğretmensin}, you are a teacher. For he, she and it there is no ending: {Ali öğretmen}.\n\nThe vowel follows the last vowel of the word. After e or i it is i, after a or ı it is ı, after o or u it is u, after ö or ü it is ü: {iyiyim}, {kızgınım}, {yorgunum}, {üzgünüm}.\n\nAfter a vowel a y goes in before {-im} and {-iz}: {öğrenci}, {öğrenciyim}.\n\nThe word for \"not\" is {değil}. It carries the ending, and the word before it stays plain: {yorgun değilim}. You can leave out {ben} and {sen}, because the ending says it.",
+      "de": "Das Türkische hat kein Wort für \"bin\" oder \"bist\". Eine Endung am letzten Wort sagt, wer es ist: {öğretmenim}, ich bin Lehrer, {öğretmensin}, du bist Lehrer. Bei er, sie und es steht keine Endung: {Ali öğretmen}.\n\nDer Vokal richtet sich nach dem letzten Vokal im Wort. Nach e oder i ist es i, nach a oder ı ist es ı, nach o oder u ist es u, nach ö oder ü ist es ü: {iyiyim}, {kızgınım}, {yorgunum}, {üzgünüm}.\n\nNach einem Vokal steht ein y vor {-im} und {-iz}: {öğrenci}, {öğrenciyim}.\n\n\"Nicht\" heißt {değil}. Es trägt die Endung, und das Wort davor bleibt ohne: {yorgun değilim}. {Ben} und {sen} kannst du weglassen, denn die Endung sagt es schon."
+    },
+    "table": {
+      "head": [{"en": "Who", "de": "Wer"}, {"en": "tired", "de": "müde"}, {"en": "student", "de": "Student"}, {"en": "not", "de": "nicht"}],
+      "rows": [
+        ["ben", "yorgun|um|", "öğrenci|yim|", "değil|im|"],
+        ["sen", "yorgun|sun|", "öğrenci|sin|", "değil|sin|"],
+        ["o", "yorgun", "öğrenci", "değil"],
+        ["biz", "yorgun|uz|", "öğrenci|yiz|", "değil|iz|"],
+        ["siz", "yorgun|sunuz|", "öğrenci|siniz|", "değil|siniz|"],
+        ["onlar", "yorgun|lar|", "öğrenci|ler|", "değil|ler|"]
+      ]
+    },
+    "examples": [
+      {"target": "Öğretmen|im|.", "gloss": {"en": "I am a teacher.", "de": "Ich bin Lehrerin.", "es": "Soy profesora."}},
+      {"target": "Bugün çok yorgun|uz|.", "gloss": {"en": "We are very tired today.", "de": "Wir sind heute sehr müde.", "es": "Hoy estamos muy cansados."}},
+      {"target": "Anna öğrenci.", "gloss": {"en": "Anna is a student.", "de": "Anna ist Studentin.", "es": "Anna es estudiante."}},
+      {"target": "Hasta değil|im|.", "gloss": {"en": "I am not ill.", "de": "Ich bin nicht krank.", "es": "No estoy enferma."}}
+    ],
+    "contrast": {
+      "en": {"en": "English needs the word \"am\", and it needs \"I\". In Turkish one ending does both jobs: {yorgunum}, I am tired.", "de": "Das Englische braucht das Wort \"am\" und dazu \"I\". Im Türkischen übernimmt eine Endung beides: {yorgunum}, ich bin müde."},
+      "de": {"en": "In German \"bin\" is a word of its own. In Turkish it is the end of the last word: {yorgunum}, ich bin müde.", "de": "Im Deutschen ist \"bin\" ein eigenes Wort. Im Türkischen ist es das Ende des letzten Wortes: {yorgunum}, ich bin müde."},
+      "es": {"en": "Spanish chooses between \"soy\" and \"estoy\". Turkish has one set of endings for both: {öğretmenim}, {yorgunum}. The pronoun can stay away, as in Spanish.", "de": "Im Spanischen wählst du zwischen \"soy\" und \"estoy\". Im Türkischen gibt es dafür dieselben Endungen: {öğretmenim}, {yorgunum}. Das Pronomen kann wie im Spanischen wegfallen."}
+    },
+    "mix": [
+      {"target": "Yorgun|um|.", "gloss": {"en": "I am tired.", "de": "Ich bin müde.", "es": "Estoy cansado."}, "says": {"en": "The ending stands on the word itself.", "de": "Die Endung steht am Wort selbst."}},
+      {"target": "Yorgun değil|im|.", "gloss": {"en": "I am not tired.", "de": "Ich bin nicht müde.", "es": "No estoy cansado."}, "says": {"en": "The ending moves to değil.", "de": "Die Endung wandert zu değil."}}
+    ]
+  },
+  "tags": [
+    "tr.harmony.four",
+    "tr.be.person",
+    "tr.be.buffer",
+    "tr.be.negative"
+  ],
+  "vocab": ["teacher", "doctor", "student", "tired", "ill", "happy", "angry", "young", "sad", "kind", "ready", "married"],
+  "items": [
+    {
+      "id": "tr.a1.02.01", "type": "choose",
+      "sentence": "Ben ___.",
+      "gloss": {"en": "I am a teacher.", "de": "Ich bin Lehrer.", "es": "Soy profesor."},
+      "accepted": ["öğretmenim"],
+      "wrong": [
+        {"answer": "öğretmen", "tag": "tr.be.person"},
+        {"answer": "öğretmenım", "tag": "tr.harmony.four"},
+        {"answer": "öğretmensin", "tag": "tr.be.person"}
+      ]
+    },
+    {
+      "id": "tr.a1.02.02", "type": "choose",
+      "sentence": "Bugün çok ___.",
+      "gloss": {"en": "I am very tired today.", "de": "Ich bin heute sehr müde.", "es": "Hoy estoy muy cansado."},
+      "accepted": ["yorgunum"],
+      "wrong": [
+        {"answer": "yorgun", "tag": "tr.be.person"},
+        {"answer": "yorgunim", "tag": "tr.harmony.four"},
+        {"answer": "yorgunyum", "tag": "tr.be.buffer"}
+      ]
+    },
+    {
+      "id": "tr.a1.02.03", "type": "choose",
+      "sentence": "Biz ___.",
+      "gloss": {"en": "We are students.", "de": "Wir sind Studenten.", "es": "Somos estudiantes."},
+      "accepted": ["öğrenciyiz"],
+      "wrong": [
+        {"answer": "öğrenciiz", "tag": "tr.be.buffer"},
+        {"answer": "öğrenci", "tag": "tr.be.person"},
+        {"answer": "öğrencisiniz", "tag": "tr.be.person"}
+      ]
+    },
+    {
+      "id": "tr.a1.02.04", "type": "choose",
+      "sentence": "Ben ___.",
+      "gloss": {"en": "I am not tired.", "de": "Ich bin nicht müde.", "es": "No estoy cansado."},
+      "accepted": ["yorgun değilim"],
+      "wrong": [
+        {"answer": "yorgunum değil", "tag": "tr.be.negative"},
+        {"answer": "yorgun değil", "tag": "tr.be.person"},
+        {"answer": "değil yorgunum", "tag": "tr.be.negative"}
+      ]
+    },
+    {
+      "id": "tr.a1.02.05", "type": "choose",
+      "sentence": "Anna ___.",
+      "gloss": {"en": "Anna is a doctor.", "de": "Anna ist Ärztin.", "es": "Anna es médica."},
+      "accepted": ["doktor"],
+      "wrong": [
+        {"answer": "doktorum", "tag": "tr.be.person"},
+        {"answer": "doktorsun", "tag": "tr.be.person"}
+      ],
+      "why": {"en": "Anna is a third person, so there is no ending.", "de": "Anna ist eine dritte Person, also steht keine Endung."}
+    },
+    {
+      "id": "tr.a1.02.06", "type": "choose",
+      "sentence": "Sen çok ___.",
+      "gloss": {"en": "You are very kind.", "de": "Du bist sehr nett.", "es": "Eres muy amable."},
+      "accepted": ["naziksin"],
+      "wrong": [
+        {"answer": "nazik", "tag": "tr.be.person"},
+        {"answer": "naziksın", "tag": "tr.harmony.four"},
+        {"answer": "naziksiniz", "tag": "tr.be.person"}
+      ]
+    },
+    {
+      "id": "tr.a1.02.07", "type": "gap",
+      "sentence": "Ben ___.",
+      "cue": "doktor",
+      "gloss": {"en": "I am a doctor.", "de": "Ich bin Arzt.", "es": "Soy médico."},
+      "accepted": ["doktorum"],
+      "wrong": [
+        {"answer": "doktorim", "tag": "tr.harmony.four"},
+        {"answer": "doktorım", "tag": "tr.harmony.four"},
+        {"answer": "doktor", "tag": "tr.be.person"},
+        {"answer": "doktoryum", "tag": "tr.be.buffer"}
+      ]
+    },
+    {
+      "id": "tr.a1.02.08", "type": "gap",
+      "sentence": "Bugün biraz ___.",
+      "cue": "hasta",
+      "gloss": {"en": "I am a little ill today.", "de": "Ich bin heute ein bisschen krank.", "es": "Hoy estoy un poco enfermo."},
+      "accepted": ["hastayım"],
+      "wrong": [
+        {"answer": "hastaım", "tag": "tr.be.buffer"},
+        {"answer": "hasta", "tag": "tr.be.person"},
+        {"answer": "hastayum", "tag": "tr.harmony.four"}
+      ]
+    },
+    {
+      "id": "tr.a1.02.09", "type": "gap",
+      "sentence": "Biz çok ___.",
+      "cue": "mutlu",
+      "gloss": {"en": "We are very happy.", "de": "Wir sind sehr glücklich.", "es": "Estamos muy contentos."},
+      "accepted": ["mutluyuz"],
+      "wrong": [
+        {"answer": "mutluuz", "tag": "tr.be.buffer"},
+        {"answer": "mutlu", "tag": "tr.be.person"},
+        {"answer": "mutluyız", "tag": "tr.harmony.four"},
+        {"answer": "mutluyiz", "tag": "tr.harmony.four"}
+      ]
+    },
+    {
+      "id": "tr.a1.02.10", "type": "gap",
+      "sentence": "Çok ___.",
+      "cue": "kızgın",
+      "gloss": {"en": "I am very angry.", "de": "Ich bin sehr wütend.", "es": "Estoy muy enfadado."},
+      "accepted": ["kızgınım"],
+      "wrong": [
+        {"answer": "kızgın", "tag": "tr.be.person"},
+        {"answer": "kızgınyım", "tag": "tr.be.buffer"},
+        {"answer": "kızgınum", "tag": "tr.harmony.four"}
+      ]
+    },
+    {
+      "id": "tr.a1.02.11", "type": "gap",
+      "sentence": "Sen çok ___.",
+      "cue": "genç",
+      "gloss": {"en": "You are very young.", "de": "Du bist sehr jung.", "es": "Eres muy joven."},
+      "accepted": ["gençsin"],
+      "wrong": [
+        {"answer": "genç", "tag": "tr.be.person"},
+        {"answer": "gençsın", "tag": "tr.harmony.four"},
+        {"answer": "gençsun", "tag": "tr.harmony.four"}
+      ]
+    },
+    {
+      "id": "tr.a1.02.12", "type": "gap",
+      "sentence": "Hazır ___.",
+      "cue": "değil",
+      "gloss": {"en": "I am not ready.", "de": "Ich bin nicht bereit.", "es": "No estoy listo."},
+      "accepted": ["değilim"],
+      "wrong": [
+        {"answer": "değil", "tag": "tr.be.person"},
+        {"answer": "değilım", "tag": "tr.harmony.four"},
+        {"answer": "değilyim", "tag": "tr.be.buffer"}
+      ]
+    },
+    {
+      "id": "tr.a1.02.13", "type": "gap",
+      "sentence": "Biz evli ___.",
+      "cue": "değil",
+      "gloss": {"en": "We are not married.", "de": "Wir sind nicht verheiratet.", "es": "No estamos casados."},
+      "accepted": ["değiliz"],
+      "wrong": [
+        {"answer": "değil", "tag": "tr.be.person"},
+        {"answer": "değilız", "tag": "tr.harmony.four"},
+        {"answer": "değilyiz", "tag": "tr.be.buffer"}
+      ]
+    },
+    {
+      "id": "tr.a1.02.14", "type": "gap",
+      "sentence": "Siz çok ___.",
+      "cue": "nazik",
+      "gloss": {"en": "You are very kind.", "de": "Sie sind sehr nett.", "es": "Usted es muy amable."},
+      "accepted": ["naziksiniz"],
+      "wrong": [
+        {"answer": "nazik", "tag": "tr.be.person"},
+        {"answer": "naziksin", "tag": "tr.be.person"},
+        {"answer": "naziksınız", "tag": "tr.harmony.four"}
+      ]
+    },
+    {
+      "id": "tr.a1.02.15", "type": "gap",
+      "sentence": "Ben ___, Lena doktor.",
+      "cue": "öğrenci",
+      "gloss": {"en": "I am a student, Lena is a doctor.", "de": "Ich bin Student, Lena ist Ärztin.", "es": "Yo soy estudiante, Lena es médica."},
+      "accepted": ["öğrenciyim"],
+      "wrong": [
+        {"answer": "öğrenciim", "tag": "tr.be.buffer"},
+        {"answer": "öğrenci", "tag": "tr.be.person"},
+        {"answer": "öğrenciyım", "tag": "tr.harmony.four"}
+      ]
+    },
+    {
+      "id": "tr.a1.02.16", "type": "gap",
+      "sentence": "Ali bugün çok ___.",
+      "cue": "yorgun",
+      "gloss": {"en": "Ali is very tired today.", "de": "Ali ist heute sehr müde.", "es": "Ali está muy cansado hoy."},
+      "accepted": ["yorgun"],
+      "wrong": [
+        {"answer": "yorgunum", "tag": "tr.be.person"},
+        {"answer": "yorgunsun", "tag": "tr.be.person"}
+      ],
+      "why": {"en": "Ali is a third person, so there is no ending.", "de": "Ali ist eine dritte Person, also steht keine Endung."}
+    },
+    {
+      "id": "tr.a1.02.17", "type": "gap",
+      "sentence": "Çok ___.",
+      "cue": "üzgün",
+      "gloss": {"en": "I am very sad.", "de": "Ich bin sehr traurig.", "es": "Estoy muy triste."},
+      "accepted": ["üzgünüm"],
+      "wrong": [
+        {"answer": "üzgün", "tag": "tr.be.person"},
+        {"answer": "üzgünim", "tag": "tr.harmony.four"},
+        {"answer": "üzgünyüm", "tag": "tr.be.buffer"}
+      ]
+    },
+    {
+      "id": "tr.a1.02.18", "type": "form",
+      "lemma": "öğretmen", "slot": "be.1pl",
+      "gloss": {"en": "teacher", "de": "Lehrer", "es": "profesor"},
+      "accepted": ["öğretmeniz"],
+      "wrong": [
+        {"answer": "öğretmenız", "tag": "tr.harmony.four"},
+        {"answer": "öğretmenyiz", "tag": "tr.be.buffer"}
+      ]
+    },
+    {
+      "id": "tr.a1.02.19", "type": "form",
+      "lemma": "doktor", "slot": "be.2sg",
+      "gloss": {"en": "doctor", "de": "Arzt", "es": "médico"},
+      "accepted": ["doktorsun"],
+      "wrong": [
+        {"answer": "doktorsin", "tag": "tr.harmony.four"},
+        {"answer": "doktorum", "tag": "tr.be.person"}
+      ]
+    },
+    {
+      "id": "tr.a1.02.20", "type": "form",
+      "lemma": "anne", "slot": "be.1sg",
+      "gloss": {"en": "mother", "de": "Mutter", "es": "madre"},
+      "accepted": ["anneyim"],
+      "wrong": [
+        {"answer": "anneim", "tag": "tr.be.buffer"},
+        {"answer": "anneyım", "tag": "tr.harmony.four"}
+      ]
+    },
+    {
+      "id": "tr.a1.02.21", "type": "form",
+      "lemma": "arkadaş", "slot": "be.1pl",
+      "gloss": {"en": "friend", "de": "Freund", "es": "amigo"},
+      "accepted": ["arkadaşız"],
+      "wrong": [
+        {"answer": "arkadaşyız", "tag": "tr.be.buffer"},
+        {"answer": "arkadaşuz", "tag": "tr.harmony.four"}
+      ]
+    },
+    {
+      "id": "tr.a1.02.22", "type": "order",
+      "tokens": ["değil", "Ali", "öğretmen"],
+      "gloss": {"en": "Ali is not a teacher.", "de": "Ali ist kein Lehrer.", "es": "Ali no es profesor."},
+      "accepted": ["Ali öğretmen değil."],
+      "wrong": [
+        {"answer": "Ali değil öğretmen.", "tag": "tr.be.negative"},
+        {"answer": "Değil Ali öğretmen.", "tag": "tr.be.negative"}
+      ]
+    },
+    {
+      "id": "tr.a1.02.23", "type": "order",
+      "tokens": ["çok", "bugün", "mutluyuz", "biz"],
+      "gloss": {"en": "We are very happy today.", "de": "Wir sind heute sehr glücklich.", "es": "Hoy estamos muy contentos."},
+      "accepted": ["Biz bugün çok mutluyuz.", "Bugün biz çok mutluyuz."],
+      "wrong": []
+    },
+    {
+      "id": "tr.a1.02.24", "type": "translate",
+      "gloss": {"en": "I am a student.", "de": "Ich bin Student.", "es": "Soy estudiante."},
+      "accepted": ["(Ben) (bir) öğrenciyim."],
+      "wrong": [
+        {"answer": "(Ben) (bir) öğrenciim.", "tag": "tr.be.buffer"},
+        {"answer": "Ben (bir) öğrenci.", "tag": "tr.be.person"},
+        {"answer": "(Ben) (bir) öğrenciyım.", "tag": "tr.harmony.four"}
+      ]
+    },
+    {
+      "id": "tr.a1.02.25", "type": "translate",
+      "gloss": {"en": "We are tired.", "de": "Wir sind müde.", "es": "Estamos cansados."},
+      "accepted": ["(Biz) yorgunuz."],
+      "wrong": [
+        {"answer": "Biz yorgun.", "tag": "tr.be.person"},
+        {"answer": "(Biz) yorguniz.", "tag": "tr.harmony.four"},
+        {"answer": "(Biz) yorgunyuz.", "tag": "tr.be.buffer"}
+      ]
+    },
+    {
+      "id": "tr.a1.02.26", "type": "translate",
+      "gloss": {"en": "I am not ill.", "de": "Ich bin nicht krank.", "es": "No estoy enfermo."},
+      "accepted": ["(Ben) hasta değilim."],
+      "wrong": [
+        {"answer": "(Ben) hastayım değil.", "tag": "tr.be.negative"},
+        {"answer": "Ben hasta değil.", "tag": "tr.be.person"},
+        {"answer": "(Ben) değil hastayım.", "tag": "tr.be.negative"}
+      ]
+    },
+    {
+      "id": "tr.a1.02.27", "type": "translate",
+      "gloss": {"en": "You are a very good teacher.", "de": "Du bist ein sehr guter Lehrer.", "es": "Eres muy buen profesor."},
+      "accepted": ["(Sen) çok iyi (bir) öğretmensin.", "(Siz) çok iyi (bir) öğretmensiniz."],
+      "wrong": [
+        {"answer": "Sen çok iyi (bir) öğretmen.", "tag": "tr.be.person"},
+        {"answer": "(Sen) çok iyi (bir) öğretmensın.", "tag": "tr.harmony.four"}
+      ]
+    },
+    {
+      "id": "tr.a1.02.28", "type": "translate",
+      "gloss": {"en": "Carlos is not a doctor.", "de": "Carlos ist kein Arzt.", "es": "Carlos no es médico."},
+      "accepted": ["Carlos (bir) doktor değil."],
+      "wrong": [
+        {"answer": "Carlos değil (bir) doktor.", "tag": "tr.be.negative"}
+      ]
+    },
+    {
+      "id": "tr.a1.02.29", "type": "translate",
+      "gloss": {"en": "We are not ready.", "de": "Wir sind nicht bereit.", "es": "No estamos listos."},
+      "accepted": ["(Biz) hazır değiliz."],
+      "wrong": [
+        {"answer": "(Biz) hazırız değil.", "tag": "tr.be.negative"},
+        {"answer": "Biz hazır değil.", "tag": "tr.be.person"},
+        {"answer": "(Biz) değil hazırız.", "tag": "tr.be.negative"}
+      ]
+    },
+    {
+      "id": "tr.a1.02.30", "type": "translate",
+      "gloss": {"en": "I am ill today.", "de": "Ich bin heute krank.", "es": "Hoy estoy enfermo."},
+      "accepted": ["(Ben) bugün hastayım.", "Bugün ben hastayım."],
+      "wrong": [
+        {"answer": "(Ben) bugün hastaım.", "tag": "tr.be.buffer"},
+        {"answer": "Ben bugün hasta.", "tag": "tr.be.person"},
+        {"answer": "Bugün ben hasta.", "tag": "tr.be.person"}
+      ]
+    }
+  ],
+  "triggers": {"slots": ["be.1sg", "be.2sg", "be.3sg", "be.1pl", "be.2pl", "be.3pl"], "words": ["değil"]},
+  "checks": ["schema", "keys", "forms", "zemberek"]
+}

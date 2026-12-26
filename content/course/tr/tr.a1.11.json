@@ -1,0 +1,391 @@
+{
+  "schema": 1,
+  "id": "tr.a1.11",
+  "lang": "tr",
+  "order": 11,
+  "level": "A2",
+  "title": {"en": "Yesterday: geldim, gelmedim", "de": "Gestern: geldim, gelmedim"},
+  "goal": {"en": "Say what you did and what you did not do.", "de": "Du sagst, was du getan hast und was nicht."},
+  "requires": ["tr.a1.03", "tr.a1.05"],
+  "rule": {
+    "short": {"en": "The past is -di, -dı, -du or -dü: geldi, aldı. After f, s, t, k, ç, ş, h, p it is -ti: gitti.", "de": "Vergangenheit ist -di, -dı, -du oder -dü: geldi, aldı. Nach f, s, t, k, ç, ş, h, p steht -ti: gitti."},
+    "body": {
+      "en": "For something that is over, the verb takes {-di}, {-dı}, {-du} or {-dü}: {geldi}, {aldı}, {okudu}, {gördü}. After f, s, t, k, ç, ş, h and p the ending starts with t: {gitti}, {içti}, {çalıştı}.\n\nThen comes a short ending for the person: {geldim}, I came, {geldin}, you came, {geldik}, we came. He, she and it have none.\n\nFor \"not\", put {-me} or {-ma} before it. After that it is always d: {gitmedim}, {almadım}.\n\nIn a question the person stays on the verb, and {mi} stands alone after it: {Ali'yi gördün mü?} That is different from {görüyor musun}.",
+      "de": "Für etwas, das vorbei ist, bekommt das Verb {-di}, {-dı}, {-du} oder {-dü}: {geldi}, {aldı}, {okudu}, {gördü}. Nach f, s, t, k, ç, ş, h und p beginnt die Endung mit t: {gitti}, {içti}, {çalıştı}.\n\nDann kommt eine kurze Endung für die Person: {geldim}, ich kam, {geldin}, du kamst, {geldik}, wir kamen. Bei er, sie und es steht keine.\n\nFür \"nicht\" steht {-me} oder {-ma} davor. Danach kommt immer d: {gitmedim}, {almadım}.\n\nIn der Frage bleibt die Person am Verb, und {mi} steht allein dahinter: {Ali'yi gördün mü?} Das ist anders als bei {görüyor musun}."
+    },
+    "table": {
+      "head": [{"en": "Who", "de": "Wer"}, {"en": "came", "de": "kam"}, {"en": "went", "de": "ging"}, {"en": "did not come", "de": "kam nicht"}],
+      "rows": [
+        ["ben", "gel|dim|", "git|tim|", "gel|medim|"],
+        ["sen", "gel|din|", "git|tin|", "gel|medin|"],
+        ["o", "gel|di|", "git|ti|", "gel|medi|"],
+        ["biz", "gel|dik|", "git|tik|", "gel|medik|"],
+        ["siz", "gel|diniz|", "git|tiniz|", "gel|mediniz|"],
+        ["onlar", "gel|diler|", "git|tiler|", "gel|mediler|"]
+      ]
+    },
+    "examples": [
+      {"target": "Dün sinemaya git|tim|.", "gloss": {"en": "I went to the cinema yesterday.", "de": "Ich bin gestern ins Kino gegangen.", "es": "Ayer fui al cine."}},
+      {"target": "Annem ekmek al|dı|.", "gloss": {"en": "My mother bought bread.", "de": "Meine Mutter hat Brot gekauft.", "es": "Mi madre compró pan."}},
+      {"target": "Bugün hiç kahve iç|medim|.", "gloss": {"en": "I did not drink any coffee today.", "de": "Ich habe heute keinen Kaffee getrunken.", "es": "Hoy no he tomado café."}},
+      {"target": "Ali'yi gör|dün| mü?", "gloss": {"en": "Did you see Ali?", "de": "Hast du Ali gesehen?", "es": "¿Viste a Ali?"}}
+    ],
+    "contrast": {
+      "en": {"en": "English needs \"did\" for \"not\" and for questions. Turkish keeps everything in the verb: {gelmedim}, I did not come.", "de": "Das Englische braucht \"did\" für \"not\" und für Fragen. Im Türkischen steckt alles im Verb: {gelmedim}, I did not come."},
+      "de": {"en": "German often needs two words: \"ich habe gesehen\", \"ich bin gekommen\". Turkish needs one: {gördüm}, {geldim}. There is no choice between haben and sein.", "de": "Im Deutschen sind es oft zwei Wörter: \"ich habe gesehen\", \"ich bin gekommen\". Im Türkischen ist es eins: {gördüm}, {geldim}. Haben oder sein spielt keine Rolle."},
+      "es": {"en": "This works like \"hablé, hablaste, habló\": one word, and the ending says who. {Geldim} is \"vine\" and also \"he venido\".", "de": "Das geht wie \"hablé, hablaste, habló\": ein Wort, und die Endung sagt, wer. {Geldim} heißt \"vine\" und auch \"he venido\"."}
+    },
+    "mix": [
+      {"target": "Şimdi eve gid|iyorum|.", "gloss": {"en": "I am going home now.", "de": "Ich gehe jetzt nach Hause.", "es": "Ahora voy a casa."}, "says": {"en": "It is going on now.", "de": "Es passiert gerade."}},
+      {"target": "Dün eve git|tim|.", "gloss": {"en": "I went home yesterday.", "de": "Ich bin gestern nach Hause gegangen.", "es": "Ayer fui a casa."}, "says": {"en": "It is over.", "de": "Es ist vorbei."}}
+    ]
+  },
+  "tags": [
+    "tr.harmony.four",
+    "tr.neg.verb",
+    "tr.case.missing-dat",
+    "tr.question.joined",
+    "tr.question.with-question-word",
+    "tr.question.missing",
+    "tr.past.consonant",
+    "tr.past.person",
+    "tr.past.present-form"
+  ],
+  "vocab": ["yesterday", "start", "finish", "get-up", "early", "buy", "come", "why", "cinema", "glass.drink", "night", "evening"],
+  "items": [
+    {
+      "id": "tr.a1.11.01", "type": "choose",
+      "sentence": "Dün okula ___.",
+      "gloss": {"en": "I went to school yesterday.", "de": "Ich bin gestern zur Schule gegangen.", "es": "Ayer fui a la escuela."},
+      "accepted": ["gittim"],
+      "wrong": [
+        {"answer": "gitdim", "tag": "tr.past.consonant"},
+        {"answer": "gittiyim", "tag": "tr.past.person"},
+        {"answer": "gidiyorum", "tag": "tr.past.present-form"}
+      ]
+    },
+    {
+      "id": "tr.a1.11.02", "type": "choose",
+      "sentence": "Biz dün çok ___.",
+      "gloss": {"en": "We worked a lot yesterday.", "de": "Wir haben gestern viel gearbeitet.", "es": "Ayer trabajamos mucho."},
+      "accepted": ["çalıştık"],
+      "wrong": [
+        {"answer": "çalıştıyız", "tag": "tr.past.person"},
+        {"answer": "çalışdık", "tag": "tr.past.consonant"},
+        {"answer": "çalışıyoruz", "tag": "tr.past.present-form"}
+      ]
+    },
+    {
+      "id": "tr.a1.11.03", "type": "choose",
+      "sentence": "Paul dün işe ___.",
+      "gloss": {"en": "Paul did not go to work yesterday.", "de": "Paul ist gestern nicht zur Arbeit gegangen.", "es": "Paul no fue ayer al trabajo."},
+      "accepted": ["gitmedi"],
+      "wrong": [
+        {"answer": "gitti değil", "tag": "tr.neg.verb"},
+        {"answer": "gitmeti", "tag": "tr.past.consonant"},
+        {"answer": "gitmiyor", "tag": "tr.past.present-form"}
+      ]
+    },
+    {
+      "id": "tr.a1.11.04", "type": "choose",
+      "sentence": "Ali'yi ___?",
+      "gloss": {"en": "Did you see Ali?", "de": "Hast du Ali gesehen?", "es": "¿Viste a Ali?"},
+      "accepted": ["gördün mü"],
+      "wrong": [
+        {"answer": "gördünmü", "tag": "tr.question.joined"},
+        {"answer": "gördü müsün", "tag": "tr.past.person"},
+        {"answer": "görüyor musun", "tag": "tr.past.present-form"}
+      ]
+    },
+    {
+      "id": "tr.a1.11.05", "type": "choose",
+      "sentence": "Elif bu kitabı ___.",
+      "gloss": {"en": "Elif read this book.", "de": "Elif hat dieses Buch gelesen.", "es": "Elif leyó este libro."},
+      "accepted": ["okudu"],
+      "wrong": [
+        {"answer": "okutu", "tag": "tr.past.consonant"},
+        {"answer": "okudı", "tag": "tr.harmony.four"},
+        {"answer": "okuyor", "tag": "tr.past.present-form"}
+      ]
+    },
+    {
+      "id": "tr.a1.11.06", "type": "choose",
+      "sentence": "Dün Ayşe'yi ___.",
+      "gloss": {"en": "I saw Ayşe yesterday.", "de": "Ich habe gestern Ayşe gesehen.", "es": "Ayer vi a Ayşe."},
+      "accepted": ["gördüm"],
+      "wrong": [
+        {"answer": "gördım", "tag": "tr.harmony.four"},
+        {"answer": "gördüyüm", "tag": "tr.past.person"},
+        {"answer": "görüyorum", "tag": "tr.past.present-form"}
+      ]
+    },
+    {
+      "id": "tr.a1.11.07", "type": "gap",
+      "sentence": "Dün akşam eve geç ___.",
+      "cue": "gelmek",
+      "gloss": {"en": "I came home late yesterday evening.", "de": "Ich bin gestern Abend spät nach Hause gekommen.", "es": "Ayer por la noche llegué tarde a casa."},
+      "accepted": ["geldim"],
+      "wrong": [
+        {"answer": "geldi", "tag": "tr.past.person"},
+        {"answer": "geldiyim", "tag": "tr.past.person"},
+        {"answer": "geltim", "tag": "tr.past.consonant"},
+        {"answer": "geliyorum", "tag": "tr.past.present-form"}
+      ]
+    },
+    {
+      "id": "tr.a1.11.08", "type": "gap",
+      "sentence": "Sabah iki bardak çay ___.",
+      "cue": "içmek",
+      "gloss": {"en": "I drank two glasses of tea in the morning.", "de": "Ich habe am Morgen zwei Gläser Tee getrunken.", "es": "Por la mañana tomé dos vasos de té."},
+      "accepted": ["içtim"],
+      "wrong": [
+        {"answer": "içdim", "tag": "tr.past.consonant"},
+        {"answer": "içti", "tag": "tr.past.person"},
+        {"answer": "içtiyim", "tag": "tr.past.person"},
+        {"answer": "içiyorum", "tag": "tr.past.present-form"}
+      ]
+    },
+    {
+      "id": "tr.a1.11.09", "type": "gap",
+      "sentence": "Biz dün Ankara'dan ___.",
+      "cue": "dönmek",
+      "gloss": {"en": "We came back from Ankara yesterday.", "de": "Wir sind gestern aus Ankara zurückgekommen.", "es": "Ayer volvimos de Ankara."},
+      "accepted": ["döndük"],
+      "wrong": [
+        {"answer": "döndüyüz", "tag": "tr.past.person"},
+        {"answer": "döndü", "tag": "tr.past.person"},
+        {"answer": "döntük", "tag": "tr.past.consonant"},
+        {"answer": "döndik", "tag": "tr.harmony.four"},
+        {"answer": "dönüyoruz", "tag": "tr.past.present-form"}
+      ]
+    },
+    {
+      "id": "tr.a1.11.10", "type": "gap",
+      "sentence": "Annem pazardan elma ___.",
+      "cue": "almak",
+      "gloss": {"en": "My mother bought apples at the market.", "de": "Meine Mutter hat auf dem Markt Äpfel gekauft.", "es": "Mi madre compró manzanas en el mercado."},
+      "accepted": ["aldı"],
+      "wrong": [
+        {"answer": "altı", "tag": "tr.past.consonant"},
+        {"answer": "alıyor", "tag": "tr.past.present-form"},
+        {"answer": "aldım", "tag": "tr.past.person"},
+        {"answer": "aldu", "tag": "tr.harmony.four"}
+      ]
+    },
+    {
+      "id": "tr.a1.11.11", "type": "gap",
+      "sentence": "Bugün hiç kahve ___.",
+      "cue": "içmek",
+      "gloss": {"en": "I did not drink any coffee today.", "de": "Ich habe heute keinen Kaffee getrunken.", "es": "Hoy no he tomado café."},
+      "accepted": ["içmedim"],
+      "wrong": [
+        {"answer": "içtim değil", "tag": "tr.neg.verb"},
+        {"answer": "içmetim", "tag": "tr.past.consonant"},
+        {"answer": "içmedi", "tag": "tr.past.person"},
+        {"answer": "içmiyorum", "tag": "tr.past.present-form"}
+      ]
+    },
+    {
+      "id": "tr.a1.11.12", "type": "gap",
+      "sentence": "Dün akşam ne ___?",
+      "cue": "yapmak",
+      "gloss": {"en": "What did you do yesterday evening?", "de": "Was hast du gestern Abend gemacht?", "es": "¿Qué hiciste ayer por la noche?"},
+      "accepted": ["yaptın", "yaptınız"],
+      "wrong": [
+        {"answer": "yapdın(ız)", "tag": "tr.past.consonant"},
+        {"answer": "yaptın mı", "tag": "tr.question.with-question-word"},
+        {"answer": "yaptısın", "tag": "tr.past.person"},
+        {"answer": "yaptı", "tag": "tr.past.person"},
+        {"answer": "yapıyorsun(uz)", "tag": "tr.past.present-form"}
+      ]
+    },
+    {
+      "id": "tr.a1.11.13", "type": "gap",
+      "sentence": "Film saat sekizde ___.",
+      "cue": "başlamak",
+      "gloss": {"en": "The film started at eight o'clock.", "de": "Der Film hat um acht Uhr angefangen.", "es": "La película empezó a las ocho."},
+      "accepted": ["başladı"],
+      "wrong": [
+        {"answer": "başlatı", "tag": "tr.past.consonant"},
+        {"answer": "başlıyor", "tag": "tr.past.present-form"},
+        {"answer": "başladu", "tag": "tr.harmony.four"}
+      ]
+    },
+    {
+      "id": "tr.a1.11.14", "type": "gap",
+      "sentence": "Zeynep bu sabah erken ___.",
+      "cue": "kalkmak",
+      "gloss": {"en": "Zeynep got up early this morning.", "de": "Zeynep ist heute Morgen früh aufgestanden.", "es": "Zeynep se levantó temprano esta mañana."},
+      "accepted": ["kalktı"],
+      "wrong": [
+        {"answer": "kalkdı", "tag": "tr.past.consonant"},
+        {"answer": "kalkıyor", "tag": "tr.past.present-form"},
+        {"answer": "kalktım", "tag": "tr.past.person"}
+      ]
+    },
+    {
+      "id": "tr.a1.11.15", "type": "gap",
+      "sentence": "Siz dün neden ___?",
+      "cue": "gelmek",
+      "gloss": {"en": "Why did you not come yesterday?", "de": "Warum sind Sie gestern nicht gekommen?", "es": "¿Por qué no vino usted ayer?"},
+      "accepted": ["gelmediniz"],
+      "wrong": [
+        {"answer": "geldiniz değil", "tag": "tr.neg.verb"},
+        {"answer": "gelmediniz mi", "tag": "tr.question.with-question-word"},
+        {"answer": "gelmedin", "tag": "tr.past.person"},
+        {"answer": "gelmetiniz", "tag": "tr.past.consonant"},
+        {"answer": "gelmiyorsunuz", "tag": "tr.past.present-form"}
+      ]
+    },
+    {
+      "id": "tr.a1.11.16", "type": "gap",
+      "sentence": "Dün altı saat ___.",
+      "cue": "çalışmak",
+      "gloss": {"en": "I worked for six hours yesterday.", "de": "Ich habe gestern sechs Stunden gearbeitet.", "es": "Ayer trabajé seis horas."},
+      "accepted": ["çalıştım"],
+      "wrong": [
+        {"answer": "çalışdım", "tag": "tr.past.consonant"},
+        {"answer": "çalıştıyım", "tag": "tr.past.person"},
+        {"answer": "çalıştı", "tag": "tr.past.person"},
+        {"answer": "çalışıyorum", "tag": "tr.past.present-form"}
+      ]
+    },
+    {
+      "id": "tr.a1.11.17", "type": "gap",
+      "sentence": "Ders saat onda ___.",
+      "cue": "bitmek",
+      "gloss": {"en": "The lesson ended at ten o'clock.", "de": "Der Unterricht war um zehn Uhr zu Ende.", "es": "La clase terminó a las diez."},
+      "accepted": ["bitti"],
+      "wrong": [
+        {"answer": "bitdi", "tag": "tr.past.consonant"},
+        {"answer": "bitiyor", "tag": "tr.past.present-form"},
+        {"answer": "bittü", "tag": "tr.harmony.four"}
+      ]
+    },
+    {
+      "id": "tr.a1.11.18", "type": "form",
+      "lemma": "almak", "slot": "past.1sg",
+      "gloss": {"en": "to take, to buy", "de": "nehmen, kaufen", "es": "tomar, comprar"},
+      "accepted": ["aldım"],
+      "wrong": [
+        {"answer": "altım", "tag": "tr.past.consonant"},
+        {"answer": "aldıyım", "tag": "tr.past.person"},
+        {"answer": "aldum", "tag": "tr.harmony.four"}
+      ]
+    },
+    {
+      "id": "tr.a1.11.19", "type": "form",
+      "lemma": "gitmek", "slot": "past.1pl",
+      "gloss": {"en": "to go", "de": "gehen", "es": "ir"},
+      "accepted": ["gittik"],
+      "wrong": [
+        {"answer": "gitdik", "tag": "tr.past.consonant"},
+        {"answer": "gittiyiz", "tag": "tr.past.person"},
+        {"answer": "gittiz", "tag": "tr.past.person"}
+      ]
+    },
+    {
+      "id": "tr.a1.11.20", "type": "form",
+      "lemma": "görmek", "slot": "neg.past.3sg",
+      "gloss": {"en": "to see", "de": "sehen", "es": "ver"},
+      "accepted": ["görmedi"],
+      "wrong": [
+        {"answer": "gördü değil", "tag": "tr.neg.verb"},
+        {"answer": "görmeti", "tag": "tr.past.consonant"},
+        {"answer": "görmedü", "tag": "tr.harmony.four"}
+      ]
+    },
+    {
+      "id": "tr.a1.11.21", "type": "form",
+      "lemma": "okumak", "slot": "past.2sg",
+      "gloss": {"en": "to read", "de": "lesen", "es": "leer"},
+      "accepted": ["okudun"],
+      "wrong": [
+        {"answer": "okutun", "tag": "tr.past.consonant"},
+        {"answer": "okudusun", "tag": "tr.past.person"},
+        {"answer": "okudın", "tag": "tr.harmony.four"}
+      ]
+    },
+    {
+      "id": "tr.a1.11.22", "type": "order",
+      "tokens": ["dün", "geç", "biz", "geldik", "eve"],
+      "gloss": {"en": "We came home late yesterday.", "de": "Wir sind gestern spät nach Hause gekommen.", "es": "Ayer llegamos tarde a casa."},
+      "accepted": ["Biz dün eve geç geldik.", "Dün biz eve geç geldik.", "Biz dün geç geldik eve.", "Dün eve geç geldik biz.", "Biz eve dün geç geldik."],
+      "wrong": []
+    },
+    {
+      "id": "tr.a1.11.23", "type": "order",
+      "tokens": ["çay", "bu sabah", "içtim", "bir bardak"],
+      "gloss": {"en": "I drank a glass of tea this morning.", "de": "Ich habe heute Morgen ein Glas Tee getrunken.", "es": "Esta mañana he tomado un vaso de té."},
+      "accepted": ["Bu sabah bir bardak çay içtim.", "Bir bardak çay içtim bu sabah."],
+      "wrong": []
+    },
+    {
+      "id": "tr.a1.11.24", "type": "translate",
+      "gloss": {"en": "I went to school yesterday.", "de": "Ich bin gestern zur Schule gegangen.", "es": "Ayer fui a la escuela."},
+      "accepted": ["(Ben) dün okula gittim.", "(Ben) okula dün gittim.", "Dün ben okula gittim."],
+      "wrong": [
+        {"answer": "(Ben) dün okula gitdim.", "tag": "tr.past.consonant"},
+        {"answer": "(Ben) dün okula gidiyorum.", "tag": "tr.past.present-form"},
+        {"answer": "(Ben) dün okul gittim.", "tag": "tr.case.missing-dat"},
+        {"answer": "(Ben) dün okula gitti.", "tag": "tr.past.person"}
+      ]
+    },
+    {
+      "id": "tr.a1.11.25", "type": "translate",
+      "gloss": {"en": "What did you buy?", "de": "Was hast du gekauft?", "es": "¿Qué compraste?"},
+      "accepted": ["(Sen) ne aldın?", "(Siz) ne aldınız?", "(Sen) ne satın aldın?", "(Siz) ne satın aldınız?", "(Sen) neler aldın?", "(Siz) neler aldınız?"],
+      "wrong": [
+        {"answer": "(Sen) ne aldın mı?", "tag": "tr.question.with-question-word"},
+        {"answer": "(Siz) ne aldınız mı?", "tag": "tr.question.with-question-word"},
+        {"answer": "(Sen) ne altın?", "tag": "tr.past.consonant"},
+        {"answer": "(Sen) ne alıyorsun?", "tag": "tr.past.present-form"},
+        {"answer": "(Sen) ne aldısın?", "tag": "tr.past.person"}
+      ]
+    },
+    {
+      "id": "tr.a1.11.26", "type": "translate",
+      "gloss": {"en": "I did not see Ayşe.", "de": "Ich habe Ayşe nicht gesehen.", "es": "No vi a Ayşe."},
+      "accepted": ["(Ben) Ayşe'yi görmedim."],
+      "wrong": [
+        {"answer": "(Ben) Ayşe'yi gördüm değil.", "tag": "tr.neg.verb"},
+        {"answer": "(Ben) Ayşe'yi değil gördüm.", "tag": "tr.neg.verb"},
+        {"answer": "(Ben) Ayşe'yi görmüyorum.", "tag": "tr.past.present-form"},
+        {"answer": "(Ben) Ayşe'yi görmedi.", "tag": "tr.past.person"}
+      ]
+    },
+    {
+      "id": "tr.a1.11.27", "type": "translate",
+      "gloss": {"en": "The train came late.", "de": "Der Zug kam spät.", "es": "El tren llegó tarde."},
+      "accepted": ["Tren geç geldi."],
+      "wrong": [
+        {"answer": "Tren geç geliyor.", "tag": "tr.past.present-form"},
+        {"answer": "Tren geç gelti.", "tag": "tr.past.consonant"}
+      ]
+    },
+    {
+      "id": "tr.a1.11.28", "type": "translate",
+      "gloss": {"en": "We watched a film yesterday.", "de": "Wir haben gestern einen Film gesehen.", "es": "Ayer vimos una película."},
+      "accepted": ["(Biz) dün (bir) film [izledik|seyrettik].", "Dün biz (bir) film [izledik|seyrettik]."],
+      "wrong": [
+        {"answer": "(Biz) dün (bir) film izliyoruz.", "tag": "tr.past.present-form"},
+        {"answer": "(Biz) dün (bir) film izlediyiz.", "tag": "tr.past.person"},
+        {"answer": "(Biz) dün (bir) film seyretdik.", "tag": "tr.past.consonant"},
+        {"answer": "(Biz) dün (bir) film izledi.", "tag": "tr.past.person"}
+      ]
+    },
+    {
+      "id": "tr.a1.11.29", "type": "translate",
+      "gloss": {"en": "Did you eat?", "de": "Hast du gegessen?", "es": "¿Has comido?"},
+      "accepted": ["(Sen) (yemek) yedin mi?", "(Siz) (yemek) yediniz mi?"],
+      "wrong": [
+        {"answer": "(Sen) (yemek) yedinmi?", "tag": "tr.question.joined"},
+        {"answer": "(Sen) (yemek) yedi misin?", "tag": "tr.past.person"},
+        {"answer": "(Sen) (yemek) yedin?", "tag": "tr.question.missing"},
+        {"answer": "(Sen) (yemek) yiyor musun?", "tag": "tr.past.present-form"}
+      ]
+    }
+  ],
+  "triggers": {"slots": ["past.1sg", "past.2sg", "past.3sg", "past.1pl", "past.2pl", "past.3pl", "neg.past.1sg", "neg.past.2sg", "neg.past.3sg", "neg.past.1pl", "neg.past.2pl", "neg.past.3pl"], "words": ["dün"]},
+  "checks": ["schema", "keys", "forms", "zemberek"]
+}

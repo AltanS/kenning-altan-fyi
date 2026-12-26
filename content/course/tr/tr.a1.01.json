@@ -1,0 +1,360 @@
+{
+  "schema": 1,
+  "id": "tr.a1.01",
+  "lang": "tr",
+  "order": 1,
+  "level": "A1",
+  "title": {"en": "One and many: ev, evler, okul, okullar", "de": "Eins und viele: ev, evler, okul, okullar"},
+  "goal": {"en": "Name several things, and count them.", "de": "Du nennst mehrere Dinge und zählst sie."},
+  "requires": [],
+  "rule": {
+    "short": {"en": "After e, i, ö, ü the plural is -ler, after a, ı, o, u it is -lar. After a number there is no ending.", "de": "Nach e, i, ö, ü heißt der Plural -ler, nach a, ı, o, u -lar. Nach einer Zahl steht keine Endung."},
+    "body": {
+      "en": "Turkish works with endings, and the vowel of an ending follows the word before it. This is called vowel harmony, and you will meet it in every unit.\n\nLook at the last vowel of the word. After e, i, ö or ü the plural is {-ler}: {ev}, {evler}. After a, ı, o or u it is {-lar}: {okul}, {okullar}. A few borrowed words have their own way: {saat}, {saatler}.\n\nAfter a number the noun stays as it is, because the number already says how many: {iki ev}. An adjective never takes the ending: {güzel evler}.\n\nThere is no word for \"the\". In {Evler güzel} you hear from the situation which houses are meant.",
+      "de": "Das Türkische arbeitet mit Endungen, und der Vokal der Endung richtet sich nach dem Wort davor. Das heißt Vokalharmonie, und du triffst sie in jeder Einheit.\n\nSchau auf den letzten Vokal im Wort. Nach e, i, ö oder ü heißt der Plural {-ler}: {ev}, {evler}. Nach a, ı, o oder u heißt er {-lar}: {okul}, {okullar}. Einige Lehnwörter gehen ihren eigenen Weg: {saat}, {saatler}.\n\nNach einer Zahl bleibt das Nomen, wie es ist, denn die Zahl sagt schon, wie viele es sind: {iki ev}. Ein Adjektiv bekommt die Endung nie: {güzel evler}.\n\nEin Wort für \"der, die, das\" gibt es nicht. Bei {Evler güzel} zeigt die Situation, welche Häuser gemeint sind."
+    },
+    "table": {
+      "head": [{"en": "One", "de": "Eins"}, {"en": "Several", "de": "Mehrere"}],
+      "rows": [
+        ["ev", "ev|ler|"],
+        ["göz", "göz|ler|"],
+        ["gün", "gün|ler|"],
+        ["kapı", "kapı|lar|"],
+        ["okul", "okul|lar|"],
+        ["yol", "yol|lar|"],
+        ["saat", "saat|ler|"]
+      ]
+    },
+    "examples": [
+      {"target": "Ev|ler| çok güzel.", "gloss": {"en": "The houses are very beautiful.", "de": "Die Häuser sind sehr schön.", "es": "Las casas son muy bonitas."}},
+      {"target": "Çocuk|lar| nerede?", "gloss": {"en": "Where are the children?", "de": "Wo sind die Kinder?", "es": "¿Dónde están los niños?"}},
+      {"target": "İki çay, lütfen.", "gloss": {"en": "Two teas, please.", "de": "Zwei Tee, bitte.", "es": "Dos tés, por favor."}},
+      {"target": "Yeni kitap|lar| burada.", "gloss": {"en": "The new books are here.", "de": "Die neuen Bücher sind hier.", "es": "Los libros nuevos están aquí."}}
+    ],
+    "contrast": {
+      "en": {"en": "In English the noun has a plural after a number too: \"two houses\". In Turkish the number is enough: {iki ev}.", "de": "Im Englischen steht das Nomen auch nach einer Zahl im Plural: \"two houses\". Im Türkischen reicht die Zahl: {iki ev}."},
+      "de": {"en": "German has many plural forms, and you learn them word by word. Turkish has two, and the last vowel chooses. After a number there is none: {iki ev}.", "de": "Im Deutschen gibt es viele Pluralformen, und du lernst sie Wort für Wort. Im Türkischen gibt es zwei, und der letzte Vokal entscheidet. Nach einer Zahl steht keine: {iki ev}."},
+      "es": {"en": "In Spanish the adjective has a plural too: \"casas bonitas\". In Turkish only the noun has one: {güzel evler}.", "de": "Im Spanischen steht auch das Adjektiv im Plural: \"casas bonitas\". Im Türkischen steht nur das Nomen im Plural: {güzel evler}."}
+    },
+    "mix": [
+      {"target": "ev|ler|", "gloss": {"en": "houses", "de": "Häuser", "es": "casas"}, "says": {"en": "Several, without a number.", "de": "Mehrere, ohne Zahl."}},
+      {"target": "iki ev", "gloss": {"en": "two houses", "de": "zwei Häuser", "es": "dos casas"}, "says": {"en": "With a number there is no ending.", "de": "Mit einer Zahl steht keine Endung."}}
+    ]
+  },
+  "tags": [
+    "tr.harmony.two",
+    "tr.harmony.loan",
+    "tr.plural.after-number",
+    "tr.plural.on-adjective",
+    "tr.plural.missing"
+  ],
+  "vocab": ["house", "book", "child", "flower", "key.lock", "egg", "door", "letter.alphabet", "dress", "bag", "closed", "expensive"],
+  "items": [
+    {
+      "id": "tr.a1.01.01", "type": "choose",
+      "sentence": "Bu ___ çok güzel.",
+      "gloss": {"en": "These houses are very beautiful.", "de": "Diese Häuser sind sehr schön.", "es": "Estas casas son muy bonitas."},
+      "accepted": ["evler"],
+      "wrong": [
+        {"answer": "evlar", "tag": "tr.harmony.two"},
+        {"answer": "ev", "tag": "tr.plural.missing"}
+      ]
+    },
+    {
+      "id": "tr.a1.01.02", "type": "choose",
+      "sentence": "___ burada.",
+      "gloss": {"en": "The books are here.", "de": "Die Bücher sind hier.", "es": "Los libros están aquí."},
+      "accepted": ["Kitaplar"],
+      "wrong": [
+        {"answer": "Kitapler", "tag": "tr.harmony.two"},
+        {"answer": "Kitap", "tag": "tr.plural.missing"}
+      ]
+    },
+    {
+      "id": "tr.a1.01.03", "type": "choose",
+      "sentence": "İki ___, lütfen.",
+      "gloss": {"en": "Two teas, please.", "de": "Zwei Tee, bitte.", "es": "Dos tés, por favor."},
+      "accepted": ["çay"],
+      "wrong": [
+        {"answer": "çaylar", "tag": "tr.plural.after-number"},
+        {"answer": "çayler", "tag": "tr.plural.after-number"}
+      ]
+    },
+    {
+      "id": "tr.a1.01.04", "type": "choose",
+      "sentence": "Beş ___, lütfen.",
+      "gloss": {"en": "Five apples, please.", "de": "Fünf Äpfel, bitte.", "es": "Cinco manzanas, por favor."},
+      "accepted": ["elma"],
+      "wrong": [
+        {"answer": "elmalar", "tag": "tr.plural.after-number"},
+        {"answer": "elmaler", "tag": "tr.plural.after-number"}
+      ]
+    },
+    {
+      "id": "tr.a1.01.05", "type": "choose",
+      "sentence": "___ burada.",
+      "gloss": {"en": "The new books are here.", "de": "Die neuen Bücher sind hier.", "es": "Los libros nuevos están aquí."},
+      "accepted": ["Yeni kitaplar"],
+      "wrong": [
+        {"answer": "Yeniler kitaplar", "tag": "tr.plural.on-adjective"},
+        {"answer": "Yeni kitapler", "tag": "tr.harmony.two"},
+        {"answer": "Yeni kitap", "tag": "tr.plural.missing"}
+      ]
+    },
+    {
+      "id": "tr.a1.01.06", "type": "choose",
+      "sentence": "___ çok pahalı.",
+      "gloss": {"en": "The small bags are very expensive.", "de": "Die kleinen Taschen sind sehr teuer.", "es": "Los bolsos pequeños son muy caros."},
+      "accepted": ["Küçük çantalar"],
+      "wrong": [
+        {"answer": "Küçükler çantalar", "tag": "tr.plural.on-adjective"},
+        {"answer": "Küçük çantaler", "tag": "tr.harmony.two"},
+        {"answer": "Küçük çanta", "tag": "tr.plural.missing"}
+      ]
+    },
+    {
+      "id": "tr.a1.01.07", "type": "gap",
+      "sentence": "___ nerede?",
+      "cue": "çocuk",
+      "gloss": {"en": "Where are the children?", "de": "Wo sind die Kinder?", "es": "¿Dónde están los niños?"},
+      "accepted": ["Çocuklar"],
+      "wrong": [
+        {"answer": "Çocukler", "tag": "tr.harmony.two"},
+        {"answer": "Çocuk", "tag": "tr.plural.missing"}
+      ]
+    },
+    {
+      "id": "tr.a1.01.08", "type": "gap",
+      "sentence": "___ çok güzel.",
+      "cue": "çiçek",
+      "gloss": {"en": "The flowers are very beautiful.", "de": "Die Blumen sind sehr schön.", "es": "Las flores son muy bonitas."},
+      "accepted": ["Çiçekler"],
+      "wrong": [
+        {"answer": "Çiçeklar", "tag": "tr.harmony.two"},
+        {"answer": "Çiçek", "tag": "tr.plural.missing"}
+      ]
+    },
+    {
+      "id": "tr.a1.01.09", "type": "gap",
+      "sentence": "Bugün ___ kapalı.",
+      "cue": "okul",
+      "gloss": {"en": "The schools are closed today.", "de": "Die Schulen sind heute geschlossen.", "es": "Las escuelas están cerradas hoy."},
+      "accepted": ["okullar"],
+      "wrong": [
+        {"answer": "okuller", "tag": "tr.harmony.two"},
+        {"answer": "okul", "tag": "tr.plural.missing"}
+      ]
+    },
+    {
+      "id": "tr.a1.01.10", "type": "gap",
+      "sentence": "Bu ___ benim.",
+      "cue": "anahtar",
+      "gloss": {"en": "These keys are mine.", "de": "Diese Schlüssel gehören mir.", "es": "Estas llaves son mías."},
+      "accepted": ["anahtarlar"],
+      "wrong": [
+        {"answer": "anahtarler", "tag": "tr.harmony.two"},
+        {"answer": "anahtar", "tag": "tr.plural.missing"}
+      ]
+    },
+    {
+      "id": "tr.a1.01.11", "type": "gap",
+      "sentence": "Altı ___, lütfen.",
+      "cue": "yumurta",
+      "gloss": {"en": "Six eggs, please.", "de": "Sechs Eier, bitte.", "es": "Seis huevos, por favor."},
+      "accepted": ["yumurta"],
+      "wrong": [
+        {"answer": "yumurtalar", "tag": "tr.plural.after-number"},
+        {"answer": "yumurtaler", "tag": "tr.plural.after-number"}
+      ]
+    },
+    {
+      "id": "tr.a1.01.12", "type": "gap",
+      "sentence": "Bir hafta yedi ___.",
+      "cue": "gün",
+      "gloss": {"en": "A week has seven days.", "de": "Eine Woche hat sieben Tage.", "es": "Una semana tiene siete días."},
+      "accepted": ["gün", "gündür"],
+      "wrong": [
+        {"answer": "günler", "tag": "tr.plural.after-number"},
+        {"answer": "günlar", "tag": "tr.plural.after-number"}
+      ]
+    },
+    {
+      "id": "tr.a1.01.13", "type": "gap",
+      "sentence": "İki ___ ve bir ekmek, lütfen.",
+      "cue": "süt",
+      "gloss": {"en": "Two milks and a loaf of bread, please.", "de": "Zwei Milch und ein Brot, bitte.", "es": "Dos leches y un pan, por favor."},
+      "accepted": ["süt"],
+      "wrong": [
+        {"answer": "sütler", "tag": "tr.plural.after-number"},
+        {"answer": "sütlar", "tag": "tr.plural.after-number"}
+      ]
+    },
+    {
+      "id": "tr.a1.01.14", "type": "gap",
+      "sentence": "Bu ___ çok pahalı.",
+      "cue": "saat",
+      "gloss": {"en": "These watches are very expensive.", "de": "Diese Uhren sind sehr teuer.", "es": "Estos relojes son muy caros."},
+      "accepted": ["saatler"],
+      "wrong": [
+        {"answer": "saatlar", "tag": "tr.harmony.loan"},
+        {"answer": "saat", "tag": "tr.plural.missing"}
+      ],
+      "why": {"en": "Saat is one of the borrowed words that take -ler.", "de": "Saat gehört zu den Lehnwörtern, die -ler bekommen."}
+    },
+    {
+      "id": "tr.a1.01.15", "type": "gap",
+      "sentence": "Yeni ___ çok iyi.",
+      "cue": "öğretmen",
+      "gloss": {"en": "The new teachers are very good.", "de": "Die neuen Lehrer sind sehr gut.", "es": "Los profesores nuevos son muy buenos."},
+      "accepted": ["öğretmenler"],
+      "wrong": [
+        {"answer": "öğretmenlar", "tag": "tr.harmony.two"},
+        {"answer": "öğretmen", "tag": "tr.plural.missing"}
+      ]
+    },
+    {
+      "id": "tr.a1.01.16", "type": "gap",
+      "sentence": "___ evler çok pahalı.",
+      "cue": "büyük",
+      "gloss": {"en": "The big houses are very expensive.", "de": "Die großen Häuser sind sehr teuer.", "es": "Las casas grandes son muy caras."},
+      "accepted": ["Büyük"],
+      "wrong": [
+        {"answer": "Büyükler", "tag": "tr.plural.on-adjective"},
+        {"answer": "Büyüklar", "tag": "tr.plural.on-adjective"}
+      ]
+    },
+    {
+      "id": "tr.a1.01.17", "type": "gap",
+      "sentence": "___ çocuklar nerede?",
+      "cue": "küçük",
+      "gloss": {"en": "Where are the little children?", "de": "Wo sind die kleinen Kinder?", "es": "¿Dónde están los niños pequeños?"},
+      "accepted": ["Küçük"],
+      "wrong": [
+        {"answer": "Küçükler", "tag": "tr.plural.on-adjective"},
+        {"answer": "Küçüklar", "tag": "tr.plural.on-adjective"}
+      ]
+    },
+    {
+      "id": "tr.a1.01.18", "type": "form",
+      "lemma": "göz", "slot": "pl",
+      "gloss": {"en": "eye", "de": "Auge", "es": "ojo"},
+      "accepted": ["gözler"],
+      "wrong": [
+        {"answer": "gözlar", "tag": "tr.harmony.two"}
+      ]
+    },
+    {
+      "id": "tr.a1.01.19", "type": "form",
+      "lemma": "kuş", "slot": "pl",
+      "gloss": {"en": "bird", "de": "Vogel", "es": "pájaro"},
+      "accepted": ["kuşlar"],
+      "wrong": [
+        {"answer": "kuşler", "tag": "tr.harmony.two"}
+      ]
+    },
+    {
+      "id": "tr.a1.01.20", "type": "form",
+      "lemma": "kapı", "slot": "pl",
+      "gloss": {"en": "door", "de": "Tür", "es": "puerta"},
+      "accepted": ["kapılar"],
+      "wrong": [
+        {"answer": "kapıler", "tag": "tr.harmony.two"}
+      ]
+    },
+    {
+      "id": "tr.a1.01.21", "type": "form",
+      "lemma": "harf", "slot": "pl",
+      "gloss": {"en": "letter of the alphabet", "de": "Buchstabe", "es": "letra"},
+      "accepted": ["harfler"],
+      "wrong": [
+        {"answer": "harflar", "tag": "tr.harmony.loan"}
+      ],
+      "why": {"en": "Harf is one of the borrowed words that take -ler, like saat.", "de": "Harf gehört wie saat zu den Lehnwörtern, die -ler bekommen."}
+    },
+    {
+      "id": "tr.a1.01.22", "type": "order",
+      "tokens": ["büyük", "lütfen", "kahve", "iki"],
+      "gloss": {"en": "Two large coffees, please.", "de": "Zwei große Kaffee, bitte.", "es": "Dos cafés grandes, por favor."},
+      "accepted": ["İki büyük kahve, lütfen.", "Lütfen iki büyük kahve."],
+      "wrong": []
+    },
+    {
+      "id": "tr.a1.01.23", "type": "order",
+      "tokens": ["çok", "elbiseler", "güzel", "bu"],
+      "gloss": {"en": "These dresses are very beautiful.", "de": "Diese Kleider sind sehr schön.", "es": "Estos vestidos son muy bonitos."},
+      "accepted": ["Bu elbiseler çok güzel."],
+      "wrong": []
+    },
+    {
+      "id": "tr.a1.01.24", "type": "translate",
+      "gloss": {"en": "Two coffees, please.", "de": "Zwei Kaffee, bitte.", "es": "Dos cafés, por favor."},
+      "accepted": ["İki (tane) kahve, lütfen.", "Lütfen iki (tane) kahve."],
+      "wrong": [
+        {"answer": "İki kahveler, lütfen.", "tag": "tr.plural.after-number"},
+        {"answer": "Lütfen iki kahveler.", "tag": "tr.plural.after-number"},
+        {"answer": "İki kahvelar, lütfen.", "tag": "tr.plural.after-number"}
+      ]
+    },
+    {
+      "id": "tr.a1.01.25", "type": "translate",
+      "gloss": {"en": "The children are here.", "de": "Die Kinder sind hier.", "es": "Los niños están aquí."},
+      "accepted": ["Çocuklar burada(lar)."],
+      "wrong": [
+        {"answer": "Çocukler burada(lar).", "tag": "tr.harmony.two"},
+        {"answer": "Çocuk burada.", "tag": "tr.plural.missing"}
+      ]
+    },
+    {
+      "id": "tr.a1.01.26", "type": "translate",
+      "gloss": {"en": "Where are the books?", "de": "Wo sind die Bücher?", "es": "¿Dónde están los libros?"},
+      "accepted": ["Kitaplar nerede?", "Nerede kitaplar?"],
+      "wrong": [
+        {"answer": "Kitapler nerede?", "tag": "tr.harmony.two"},
+        {"answer": "Kitap nerede?", "tag": "tr.plural.missing"}
+      ]
+    },
+    {
+      "id": "tr.a1.01.27", "type": "translate",
+      "gloss": {"en": "beautiful flowers", "de": "schöne Blumen", "es": "flores bonitas"},
+      "accepted": ["güzel çiçekler"],
+      "wrong": [
+        {"answer": "güzeller çiçekler", "tag": "tr.plural.on-adjective"},
+        {"answer": "güzeller çiçek", "tag": "tr.plural.on-adjective"},
+        {"answer": "güzel çiçeklar", "tag": "tr.harmony.two"},
+        {"answer": "güzel çiçek", "tag": "tr.plural.missing"}
+      ]
+    },
+    {
+      "id": "tr.a1.01.28", "type": "translate",
+      "gloss": {"en": "The new teachers are here.", "de": "Die neuen Lehrer sind hier.", "es": "Los profesores nuevos están aquí."},
+      "accepted": ["Yeni öğretmenler burada(lar)."],
+      "wrong": [
+        {"answer": "Yeniler öğretmenler burada(lar).", "tag": "tr.plural.on-adjective"},
+        {"answer": "Yeni öğretmenlar burada(lar).", "tag": "tr.harmony.two"},
+        {"answer": "Yeni öğretmen burada.", "tag": "tr.plural.missing"}
+      ]
+    },
+    {
+      "id": "tr.a1.01.29", "type": "translate",
+      "gloss": {"en": "Three apples and two eggs, please.", "de": "Drei Äpfel und zwei Eier, bitte.", "es": "Tres manzanas y dos huevos, por favor."},
+      "accepted": ["Üç (tane) elma (ve) iki (tane) yumurta, lütfen.", "Lütfen üç (tane) elma (ve) iki (tane) yumurta."],
+      "wrong": [
+        {"answer": "Üç elmalar (ve) iki yumurtalar, lütfen.", "tag": "tr.plural.after-number"},
+        {"answer": "Üç elmalar (ve) iki yumurta, lütfen.", "tag": "tr.plural.after-number"},
+        {"answer": "Üç elma (ve) iki yumurtalar, lütfen.", "tag": "tr.plural.after-number"}
+      ]
+    },
+    {
+      "id": "tr.a1.01.30", "type": "translate",
+      "gloss": {"en": "The big houses are expensive.", "de": "Die großen Häuser sind teuer.", "es": "Las casas grandes son caras."},
+      "accepted": ["Büyük evler pahalı(dır)."],
+      "wrong": [
+        {"answer": "Büyükler evler pahalı.", "tag": "tr.plural.on-adjective"},
+        {"answer": "Büyük evlar pahalı.", "tag": "tr.harmony.two"},
+        {"answer": "Büyük ev pahalı.", "tag": "tr.plural.missing"}
+      ]
+    }
+  ],
+  "triggers": {"slots": ["pl"], "words": []},
+  "checks": ["schema", "keys", "forms", "zemberek"]
+}

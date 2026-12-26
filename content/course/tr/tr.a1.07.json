@@ -1,0 +1,367 @@
+{
+  "schema": 1,
+  "id": "tr.a1.07",
+  "lang": "tr",
+  "order": 7,
+  "level": "A1",
+  "title": {"en": "Questions: geliyor musun? nerede oturuyorsun?", "de": "Fragen: geliyor musun? nerede oturuyorsun?"},
+  "goal": {"en": "Ask yes or no questions, and ask who, what and where.", "de": "Du stellst Ja-Nein-Fragen und fragst nach wer, was und wo."},
+  "requires": ["tr.a1.02", "tr.a1.03"],
+  "rule": {
+    "short": {"en": "Yes or no: mi, mı, mu or mü as a word of its own, geliyor musun. With ne, kim or nerede there is no mi.", "de": "Ja oder nein: mi, mı, mu oder mü als eigenes Wort, geliyor musun. Bei ne, kim oder nerede steht kein mi."},
+    "body": {
+      "en": "A yes or no question needs a small word: {mi}. It stands apart, after the word you ask about, and it follows the last vowel: {mi}, {mı}, {mu}, {mü}. After {-yor} it is always {mu}: {Ali geliyor mu?}\n\nThe ending for I, you and we moves to this word: {geliyorsun}, {geliyor musun}. It works the same way without a verb: {yorgunsun}, {yorgun musun}. Only \"they\" keeps its ending on the verb: {geliyorlar mı}.\n\nWith a question word there is no {mi}: {Nerede oturuyorsun?} The question word stands where the answer will stand, most often right before the verb. You need {ne}, what, {kim}, who, {nerede}, where, {nereye}, where to, and {nereden}, where from.",
+      "de": "Eine Ja-Nein-Frage braucht ein kleines Wort: {mi}. Es steht allein, nach dem Wort, nach dem du fragst, und richtet sich nach dem letzten Vokal: {mi}, {mı}, {mu}, {mü}. Nach {-yor} heißt es immer {mu}: {Ali geliyor mu?}\n\nDie Endung für ich, du, wir und ihr wandert zu diesem Wort: {geliyorsun}, {geliyor musun}. Ohne Verb ist es genauso: {yorgunsun}, {yorgun musun}. Nur bei \"sie\" im Plural bleibt sie am Verb: {geliyorlar mı}.\n\nBei einem Fragewort steht kein {mi}: {Nerede oturuyorsun?} Das Fragewort steht dort, wo die Antwort stehen wird, meistens direkt vor dem Verb. Du brauchst {ne}, was, {kim}, wer, {nerede}, wo, {nereye}, wohin, und {nereden}, woher."
+    },
+    "table": {
+      "head": [{"en": "Who", "de": "Wer"}, {"en": "coming?", "de": "kommen?"}, {"en": "tired?", "de": "müde?"}],
+      "rows": [
+        ["ben", "geliyor |muyum|", "yorgun |muyum|"],
+        ["sen", "geliyor |musun|", "yorgun |musun|"],
+        ["o", "geliyor |mu|", "yorgun |mu|"],
+        ["biz", "geliyor |muyuz|", "yorgun |muyuz|"],
+        ["siz", "geliyor |musunuz|", "yorgun |musunuz|"],
+        ["onlar", "geliyorlar |mı|", "yorgunlar |mı|"]
+      ]
+    },
+    "examples": [
+      {"target": "Bugün geliyor |musun|?", "gloss": {"en": "Are you coming today?", "de": "Kommst du heute?", "es": "¿Vienes hoy?"}},
+      {"target": "Hasta |mısınız|?", "gloss": {"en": "Are you ill?", "de": "Sind Sie krank?", "es": "¿Está usted enfermo?"}},
+      {"target": "Nerede oturuyor|sun|?", "gloss": {"en": "Where do you live?", "de": "Wo wohnst du?", "es": "¿Dónde vives?"}},
+      {"target": "Burada bir otel var |mı|?", "gloss": {"en": "Is there a hotel here?", "de": "Gibt es hier ein Hotel?", "es": "¿Hay un hotel aquí?"}}
+    ],
+    "contrast": {
+      "en": {"en": "English starts with a helper: \"Are you\", \"Do you\". Turkish keeps the order of the sentence and adds {mu} after the verb: {Geliyor musun?}", "de": "Das Englische beginnt mit einem Hilfsverb: \"Are you\", \"Do you\". Das Türkische behält die Reihenfolge und setzt {mu} hinter das Verb: {Geliyor musun?}"},
+      "de": {"en": "German moves the verb to the front: \"Kommst du?\" Turkish keeps the order of the sentence and adds {mu} after the verb: {Geliyor musun?}", "de": "Im Deutschen rückt das Verb nach vorn: \"Kommst du?\" Im Türkischen bleibt die Reihenfolge, und {mu} kommt hinter das Verb: {Geliyor musun?}"},
+      "es": {"en": "In Spanish the voice alone makes the question. In Turkish the word {mi} makes it, so it has to be there: {Geliyor musun?}", "de": "Im Spanischen macht der Tonfall die Frage. Im Türkischen macht sie das Wort {mi}, also muss es da sein: {Geliyor musun?}"}
+    },
+    "mix": [
+      {"target": "Çay içiyor |musun|?", "gloss": {"en": "Are you drinking tea?", "de": "Trinkst du Tee?", "es": "¿Estás bebiendo té?"}, "says": {"en": "The answer is yes or no.", "de": "Die Antwort ist ja oder nein."}},
+      {"target": "|Ne| içiyorsun?", "gloss": {"en": "What are you drinking?", "de": "Was trinkst du?", "es": "¿Qué estás bebiendo?"}, "says": {"en": "The answer is a thing.", "de": "Die Antwort ist eine Sache."}}
+    ]
+  },
+  "tags": [
+    "tr.harmony.four",
+    "tr.be.person",
+    "tr.yor.vowel",
+    "tr.yor.person",
+    "tr.question.joined",
+    "tr.question.person-order",
+    "tr.question.with-question-word",
+    "tr.question.missing",
+    "tr.question.place"
+  ],
+  "vocab": ["what", "who", "where", "live.reside", "do", "look-for", "cold.adj"],
+  "items": [
+    {
+      "id": "tr.a1.07.01", "type": "choose",
+      "sentence": "Bugün ___?",
+      "gloss": {"en": "Are you coming today?", "de": "Kommst du heute?", "es": "¿Vienes hoy?"},
+      "accepted": ["geliyor musun"],
+      "wrong": [
+        {"answer": "geliyormusun", "tag": "tr.question.joined"},
+        {"answer": "geliyorsun mu", "tag": "tr.question.person-order"},
+        {"answer": "geliyorsun", "tag": "tr.question.missing"}
+      ]
+    },
+    {
+      "id": "tr.a1.07.02", "type": "choose",
+      "sentence": "Nerede ___?",
+      "gloss": {"en": "Where do you live?", "de": "Wo wohnst du?", "es": "¿Dónde vives?"},
+      "accepted": ["oturuyorsun"],
+      "wrong": [
+        {"answer": "oturuyor musun", "tag": "tr.question.with-question-word"},
+        {"answer": "oturuyorsun mu", "tag": "tr.question.with-question-word"},
+        {"answer": "oturuyor", "tag": "tr.yor.person"}
+      ]
+    },
+    {
+      "id": "tr.a1.07.03", "type": "choose",
+      "sentence": "Ne ___?",
+      "gloss": {"en": "What are you drinking?", "de": "Was trinkst du?", "es": "¿Qué estás bebiendo?"},
+      "accepted": ["içiyorsun"],
+      "wrong": [
+        {"answer": "içiyor musun", "tag": "tr.question.with-question-word"},
+        {"answer": "içiyorsun mu", "tag": "tr.question.with-question-word"},
+        {"answer": "içiyor", "tag": "tr.yor.person"}
+      ]
+    },
+    {
+      "id": "tr.a1.07.04", "type": "choose",
+      "sentence": "Çok ___?",
+      "gloss": {"en": "Are you very tired?", "de": "Bist du sehr müde?", "es": "¿Estás muy cansado?"},
+      "accepted": ["yorgun musun"],
+      "wrong": [
+        {"answer": "yorgunmusun", "tag": "tr.question.joined"},
+        {"answer": "yorgunsun mu", "tag": "tr.question.person-order"},
+        {"answer": "yorgunsun", "tag": "tr.question.missing"}
+      ]
+    },
+    {
+      "id": "tr.a1.07.05", "type": "choose",
+      "sentence": "Zeynep öğretmen ___?",
+      "gloss": {"en": "Is Zeynep a teacher?", "de": "Ist Zeynep Lehrerin?", "es": "¿Zeynep es profesora?"},
+      "accepted": ["mi"],
+      "wrong": [
+        {"answer": "mı", "tag": "tr.harmony.four"},
+        {"answer": "mu", "tag": "tr.harmony.four"},
+        {"answer": "mü", "tag": "tr.harmony.four"}
+      ]
+    },
+    {
+      "id": "tr.a1.07.06", "type": "choose",
+      "sentence": "Kemal ___?",
+      "gloss": {"en": "Is Kemal drinking tea?", "de": "Trinkt Kemal gerade Tee?", "es": "¿Kemal está bebiendo té?"},
+      "accepted": ["çay içiyor mu"],
+      "wrong": [
+        {"answer": "mu çay içiyor", "tag": "tr.question.place"},
+        {"answer": "çay içiyormu", "tag": "tr.question.joined"},
+        {"answer": "çay içiyor", "tag": "tr.question.missing"}
+      ]
+    },
+    {
+      "id": "tr.a1.07.07", "type": "gap",
+      "sentence": "Türkçe ___?",
+      "cue": "bilmek",
+      "gloss": {"en": "Do you speak Turkish?", "de": "Kannst du Türkisch?", "es": "¿Sabes turco?"},
+      "accepted": ["biliyor musun", "biliyor musunuz", "bilir misin", "bilir misiniz"],
+      "wrong": [
+        {"answer": "biliyormusun(uz)", "tag": "tr.question.joined"},
+        {"answer": "biliyorsun mu", "tag": "tr.question.person-order"},
+        {"answer": "biliyorsunuz mu", "tag": "tr.question.person-order"},
+        {"answer": "biliyorsun(uz)", "tag": "tr.question.missing"}
+      ]
+    },
+    {
+      "id": "tr.a1.07.08", "type": "gap",
+      "sentence": "Anna şimdi ___?",
+      "cue": "uyumak",
+      "gloss": {"en": "Is Anna sleeping now?", "de": "Schläft Anna gerade?", "es": "¿Anna está durmiendo ahora?"},
+      "accepted": ["uyuyor mu"],
+      "wrong": [
+        {"answer": "uyuyormu", "tag": "tr.question.joined"},
+        {"answer": "uyuyor", "tag": "tr.question.missing"},
+        {"answer": "uyuyor mı", "tag": "tr.harmony.four"}
+      ]
+    },
+    {
+      "id": "tr.a1.07.09", "type": "gap",
+      "sentence": "Şimdi nereye ___?",
+      "cue": "gitmek",
+      "gloss": {"en": "Where are you going now?", "de": "Wohin gehst du jetzt?", "es": "¿Adónde vas ahora?"},
+      "accepted": ["gidiyorsun", "gidiyorsunuz"],
+      "wrong": [
+        {"answer": "gidiyor musun(uz)", "tag": "tr.question.with-question-word"},
+        {"answer": "gidiyorsun mu", "tag": "tr.question.with-question-word"},
+        {"answer": "gidiyorsunuz mu", "tag": "tr.question.with-question-word"},
+        {"answer": "gidiyor", "tag": "tr.yor.person"}
+      ]
+    },
+    {
+      "id": "tr.a1.07.10", "type": "gap",
+      "sentence": "Müzik ___?",
+      "cue": "dinlemek",
+      "gloss": {"en": "Are you listening to music?", "de": "Hörst du gerade Musik?", "es": "¿Estás escuchando música?"},
+      "accepted": ["dinliyor musun", "dinliyor musunuz"],
+      "wrong": [
+        {"answer": "dinliyormusun(uz)", "tag": "tr.question.joined"},
+        {"answer": "dinliyorsun mu", "tag": "tr.question.person-order"},
+        {"answer": "dinliyorsunuz mu", "tag": "tr.question.person-order"},
+        {"answer": "dinliyorsun(uz)", "tag": "tr.question.missing"},
+        {"answer": "dinleiyor musun(uz)", "tag": "tr.yor.vowel"}
+      ]
+    },
+    {
+      "id": "tr.a1.07.11", "type": "gap",
+      "sentence": "Siz öğretmen ___?",
+      "cue": "mi",
+      "gloss": {"en": "Are you a teacher?", "de": "Sind Sie Lehrer?", "es": "¿Es usted profesor?"},
+      "accepted": ["misiniz"],
+      "wrong": [
+        {"answer": "mısınız", "tag": "tr.harmony.four"},
+        {"answer": "musunuz", "tag": "tr.harmony.four"},
+        {"answer": "misin", "tag": "tr.be.person"},
+        {"answer": "mi", "tag": "tr.be.person"}
+      ]
+    },
+    {
+      "id": "tr.a1.07.12", "type": "gap",
+      "sentence": "Bu su soğuk ___?",
+      "cue": "mi",
+      "gloss": {"en": "Is this water cold?", "de": "Ist dieses Wasser kalt?", "es": "¿Está fría esta agua?"},
+      "accepted": ["mu"],
+      "wrong": [
+        {"answer": "mi", "tag": "tr.harmony.four"},
+        {"answer": "mı", "tag": "tr.harmony.four"},
+        {"answer": "mü", "tag": "tr.harmony.four"}
+      ]
+    },
+    {
+      "id": "tr.a1.07.13", "type": "gap",
+      "sentence": "Mutlu ___?",
+      "cue": "mi",
+      "gloss": {"en": "Are you happy?", "de": "Bist du glücklich?", "es": "¿Eres feliz?"},
+      "accepted": ["musun", "musunuz"],
+      "wrong": [
+        {"answer": "misin(iz)", "tag": "tr.harmony.four"},
+        {"answer": "mısın(ız)", "tag": "tr.harmony.four"},
+        {"answer": "mu", "tag": "tr.be.person"}
+      ]
+    },
+    {
+      "id": "tr.a1.07.14", "type": "gap",
+      "sentence": "Kim ___?",
+      "cue": "ağlamak",
+      "gloss": {"en": "Who is crying?", "de": "Wer weint da?", "es": "¿Quién está llorando?"},
+      "accepted": ["ağlıyor"],
+      "wrong": [
+        {"answer": "ağlıyor mu", "tag": "tr.question.with-question-word"},
+        {"answer": "ağlıyormu", "tag": "tr.question.with-question-word"},
+        {"answer": "ağlayor", "tag": "tr.yor.vowel"},
+        {"answer": "ağlaıyor", "tag": "tr.yor.vowel"}
+      ]
+    },
+    {
+      "id": "tr.a1.07.15", "type": "gap",
+      "sentence": "Siz ne ___?",
+      "cue": "yapmak",
+      "gloss": {"en": "What are you doing?", "de": "Was machen Sie gerade?", "es": "¿Qué está haciendo usted?"},
+      "accepted": ["yapıyorsunuz"],
+      "wrong": [
+        {"answer": "yapıyor musunuz", "tag": "tr.question.with-question-word"},
+        {"answer": "yapıyorsunuz mu", "tag": "tr.question.with-question-word"},
+        {"answer": "yapıyorsun", "tag": "tr.yor.person"}
+      ]
+    },
+    {
+      "id": "tr.a1.07.16", "type": "gap",
+      "sentence": "Paul bugün çalışıyor ___?",
+      "cue": "mi",
+      "gloss": {"en": "Is Paul working today?", "de": "Arbeitet Paul heute?", "es": "¿Paul trabaja hoy?"},
+      "accepted": ["mu"],
+      "wrong": [
+        {"answer": "mi", "tag": "tr.harmony.four"},
+        {"answer": "mı", "tag": "tr.harmony.four"},
+        {"answer": "musun", "tag": "tr.yor.person"}
+      ]
+    },
+    {
+      "id": "tr.a1.07.17", "type": "gap",
+      "sentence": "Ne ___?",
+      "cue": "okumak",
+      "gloss": {"en": "What are you reading?", "de": "Was liest du gerade?", "es": "¿Qué estás leyendo?"},
+      "accepted": ["okuyorsun", "okuyorsunuz"],
+      "wrong": [
+        {"answer": "okuyor musun(uz)", "tag": "tr.question.with-question-word"},
+        {"answer": "okuyorsun mu", "tag": "tr.question.with-question-word"},
+        {"answer": "okuyorsunuz mu", "tag": "tr.question.with-question-word"},
+        {"answer": "okuyor", "tag": "tr.yor.person"}
+      ]
+    },
+    {
+      "id": "tr.a1.07.18", "type": "order",
+      "tokens": ["musun", "bugün", "çalışıyor"],
+      "gloss": {"en": "Are you working today?", "de": "Arbeitest du heute?", "es": "¿Trabajas hoy?"},
+      "accepted": ["Bugün çalışıyor musun?", "Çalışıyor musun bugün?"],
+      "wrong": [
+        {"answer": "Musun bugün çalışıyor?", "tag": "tr.question.place"},
+        {"answer": "Bugün musun çalışıyor?", "tag": "tr.question.place"},
+        {"answer": "Musun çalışıyor bugün?", "tag": "tr.question.place"}
+      ]
+    },
+    {
+      "id": "tr.a1.07.19", "type": "order",
+      "tokens": ["mu", "Elif", "okuyor", "kitap"],
+      "gloss": {"en": "Is Elif reading a book?", "de": "Liest Elif gerade ein Buch?", "es": "¿Elif está leyendo un libro?"},
+      "accepted": ["Elif kitap okuyor mu?", "Kitap okuyor mu Elif?"],
+      "wrong": [
+        {"answer": "Mu Elif kitap okuyor?", "tag": "tr.question.place"},
+        {"answer": "Elif mu kitap okuyor?", "tag": "tr.question.place"},
+        {"answer": "Mu Elif okuyor kitap?", "tag": "tr.question.place"}
+      ]
+    },
+    {
+      "id": "tr.a1.07.20", "type": "order",
+      "tokens": ["nerede", "oturuyor", "Lena"],
+      "gloss": {"en": "Where does Lena live?", "de": "Wo wohnt Lena?", "es": "¿Dónde vive Lena?"},
+      "accepted": ["Lena nerede oturuyor?", "Nerede oturuyor Lena?"],
+      "wrong": []
+    },
+    {
+      "id": "tr.a1.07.21", "type": "translate",
+      "gloss": {"en": "Are you coming?", "de": "Kommst du?", "es": "¿Vienes?"},
+      "accepted": ["(Sen) geliyor musun?", "(Siz) geliyor musunuz?"],
+      "wrong": [
+        {"answer": "(Sen) geliyormusun?", "tag": "tr.question.joined"},
+        {"answer": "(Siz) geliyormusunuz?", "tag": "tr.question.joined"},
+        {"answer": "(Sen) geliyorsun mu?", "tag": "tr.question.person-order"},
+        {"answer": "(Siz) geliyorsunuz mu?", "tag": "tr.question.person-order"},
+        {"answer": "(Sen) geliyorsun?", "tag": "tr.question.missing"},
+        {"answer": "(Siz) geliyorsunuz?", "tag": "tr.question.missing"}
+      ]
+    },
+    {
+      "id": "tr.a1.07.22", "type": "translate",
+      "gloss": {"en": "Where do you live?", "de": "Wo wohnst du?", "es": "¿Dónde vives?"},
+      "accepted": ["(Sen) nerede [oturuyorsun|yaşıyorsun]?", "(Siz) nerede [oturuyorsunuz|yaşıyorsunuz]?"],
+      "wrong": [
+        {"answer": "(Sen) nerede [oturuyor|yaşıyor] musun?", "tag": "tr.question.with-question-word"},
+        {"answer": "(Siz) nerede [oturuyor|yaşıyor] musunuz?", "tag": "tr.question.with-question-word"},
+        {"answer": "(Sen) nerede oturuyorsun mu?", "tag": "tr.question.with-question-word"}
+      ]
+    },
+    {
+      "id": "tr.a1.07.23", "type": "translate",
+      "gloss": {"en": "What are you doing?", "de": "Was machst du gerade?", "es": "¿Qué estás haciendo?"},
+      "accepted": ["(Sen) ne yapıyorsun?", "(Siz) ne yapıyorsunuz?", "(Sen) şimdi ne yapıyorsun?", "(Sen) şu anda ne yapıyorsun?"],
+      "wrong": [
+        {"answer": "(Sen) ne yapıyor musun?", "tag": "tr.question.with-question-word"},
+        {"answer": "(Siz) ne yapıyor musunuz?", "tag": "tr.question.with-question-word"},
+        {"answer": "(Sen) ne yapıyorsun mu?", "tag": "tr.question.with-question-word"}
+      ]
+    },
+    {
+      "id": "tr.a1.07.24", "type": "translate",
+      "gloss": {"en": "Is Elif a student?", "de": "Ist Elif Studentin?", "es": "¿Elif es estudiante?"},
+      "accepted": ["Elif (bir) öğrenci mi?"],
+      "wrong": [
+        {"answer": "Elif (bir) öğrencimi?", "tag": "tr.question.joined"},
+        {"answer": "Elif (bir) öğrenci?", "tag": "tr.question.missing"},
+        {"answer": "Mi Elif (bir) öğrenci?", "tag": "tr.question.place"}
+      ]
+    },
+    {
+      "id": "tr.a1.07.25", "type": "translate",
+      "gloss": {"en": "Are you ill?", "de": "Bist du krank?", "es": "¿Estás enfermo?"},
+      "accepted": ["(Sen) hasta mısın?", "(Siz) hasta mısınız?"],
+      "wrong": [
+        {"answer": "(Sen) hastamısın?", "tag": "tr.question.joined"},
+        {"answer": "(Siz) hastamısınız?", "tag": "tr.question.joined"},
+        {"answer": "(Sen) hastasın mı?", "tag": "tr.question.person-order"},
+        {"answer": "(Siz) hastasınız mı?", "tag": "tr.question.person-order"},
+        {"answer": "(Sen) hastasın?", "tag": "tr.question.missing"},
+        {"answer": "(Siz) hastasınız?", "tag": "tr.question.missing"}
+      ]
+    },
+    {
+      "id": "tr.a1.07.26", "type": "translate",
+      "gloss": {"en": "Where is the key?", "de": "Wo ist der Schlüssel?", "es": "¿Dónde está la llave?"},
+      "accepted": ["Anahtar nerede?", "Nerede anahtar?"],
+      "wrong": [
+        {"answer": "Anahtar nerede mi?", "tag": "tr.question.with-question-word"}
+      ]
+    },
+    {
+      "id": "tr.a1.07.27", "type": "translate",
+      "gloss": {"en": "Is there a bank here?", "de": "Gibt es hier eine Bank?", "es": "¿Hay un banco aquí?"},
+      "accepted": ["[Burada|Buralarda] (bir) banka var mı?"],
+      "wrong": [
+        {"answer": "Burada (bir) banka varmı?", "tag": "tr.question.joined"},
+        {"answer": "Burada (bir) banka var?", "tag": "tr.question.missing"},
+        {"answer": "Mı burada (bir) banka var?", "tag": "tr.question.place"}
+      ]
+    }
+  ],
+  "triggers": {"slots": [], "words": ["mi", "mı", "mu", "mü", "ne", "kim", "nerede", "nereye", "nereden"]},
+  "checks": ["schema", "keys", "forms", "zemberek"]
+}

@@ -1,0 +1,385 @@
+{
+  "schema": 1,
+  "id": "tr.a1.04",
+  "lang": "tr",
+  "order": 4,
+  "level": "A1",
+  "title": {"en": "Where: evde, parkta, and var", "de": "Wo: evde, parkta, und var"},
+  "goal": {"en": "Say where something is, and what there is or is not.", "de": "Du sagst, wo etwas ist und was es gibt oder nicht gibt."},
+  "requires": ["tr.a1.01", "tr.a1.02"],
+  "rule": {
+    "short": {"en": "Where: -de or -da, after f, s, t, k, ç, ş, h, p -te or -ta. There is: var. There is not: yok.", "de": "Wo: -de oder -da, nach f, s, t, k, ç, ş, h, p -te oder -ta. Es gibt: var. Es gibt nicht: yok."},
+    "body": {
+      "en": "Turkish has no word for \"in\", \"on\" or \"at\". The ending {-de} or {-da} says where something is: {evde}, at home, {masada}, on the table. The last vowel chooses between e and a, as in the plural.\n\nAfter f, s, t, k, ç, ş, h and p the ending starts with t: {parkta}, {otobüste}. After a name comes an apostrophe: {Ankara'da}.\n\nIf it is about you, the ending for the person comes after it: {evdeyim}, I am at home.\n\n{Var} says that something exists, {yok} says that it does not: {Evde bir kedi var.} {Evde süt yok.} For a thing that both of us know, the place is enough: {Anahtar masada.}",
+      "de": "Das Türkische hat kein Wort für \"in\", \"auf\" oder \"an\". Die Endung {-de} oder {-da} sagt, wo etwas ist: {evde}, zu Hause, {masada}, auf dem Tisch. Der letzte Vokal entscheidet zwischen e und a, wie beim Plural.\n\nNach f, s, t, k, ç, ş, h und p beginnt die Endung mit t: {parkta}, {otobüste}. Nach einem Namen steht ein Apostroph: {Ankara'da}.\n\nGeht es um dich, kommt danach die Endung für die Person: {evdeyim}, ich bin zu Hause.\n\n{Var} sagt, dass es etwas gibt, {yok} sagt, dass es fehlt: {Evde bir kedi var.} {Evde süt yok.} Bei einer Sache, die wir beide kennen, reicht der Ort: {Anahtar masada.}"
+    },
+    "table": {
+      "head": [{"en": "Word", "de": "Wort"}, {"en": "Where?", "de": "Wo?"}, {"en": "I am there", "de": "Ich bin dort"}],
+      "rows": [
+        ["ev", "ev|de|", "ev|deyim|"],
+        ["oda", "oda|da|", "oda|dayım|"],
+        ["okul", "okul|da|", "okul|dayım|"],
+        ["otobüs", "otobüs|te|", "otobüs|teyim|"],
+        ["park", "park|ta|", "park|tayım|"],
+        ["İzmir", "İzmir|'de|", "İzmir|'deyim|"]
+      ]
+    },
+    "examples": [
+      {"target": "Ev|deyim|.", "gloss": {"en": "I am at home.", "de": "Ich bin zu Hause.", "es": "Estoy en casa."}},
+      {"target": "Çocuklar park|ta|.", "gloss": {"en": "The children are in the park.", "de": "Die Kinder sind im Park.", "es": "Los niños están en el parque."}},
+      {"target": "Masa|da| bir anahtar var.", "gloss": {"en": "There is a key on the table.", "de": "Auf dem Tisch liegt ein Schlüssel.", "es": "Hay una llave en la mesa."}},
+      {"target": "Bugün ders yok.", "gloss": {"en": "There is no class today.", "de": "Heute ist kein Unterricht.", "es": "Hoy no hay clase."}}
+    ],
+    "contrast": {
+      "en": {"en": "English chooses between \"in\", \"on\" and \"at\". Turkish has one ending for all three: {parkta}, {masada}, {okulda}.", "de": "Im Englischen wählst du zwischen \"in\", \"on\" und \"at\". Im Türkischen gibt es dafür eine Endung: {parkta}, {masada}, {okulda}."},
+      "de": {"en": "German chooses between \"in\", \"auf\", \"an\" and \"bei\". Turkish has one ending for all of them: {parkta}, {masada}, {okulda}.", "de": "Im Deutschen wählst du zwischen in, auf, an und bei. Im Türkischen gibt es dafür eine Endung: {parkta}, {masada}, {okulda}."},
+      "es": {"en": "Spanish \"en\" covers the same places as this ending. {Var} works like \"hay\", but it stands at the end: {Evde bir kedi var.}", "de": "Das spanische \"en\" deckt dieselben Orte ab wie diese Endung. {Var} arbeitet wie \"hay\", steht aber am Ende: {Evde bir kedi var.}"}
+    },
+    "mix": [
+      {"target": "Masada bir anahtar |var|.", "gloss": {"en": "There is a key on the table.", "de": "Auf dem Tisch liegt ein Schlüssel.", "es": "Hay una llave en la mesa."}, "says": {"en": "The key is new to you.", "de": "Der Schlüssel ist für dich neu."}},
+      {"target": "Anahtar masa|da|.", "gloss": {"en": "The key is on the table.", "de": "Der Schlüssel liegt auf dem Tisch.", "es": "La llave está en la mesa."}, "says": {"en": "We both know which key.", "de": "Wir wissen beide, welcher Schlüssel."}}
+    ]
+  },
+  "tags": [
+    "tr.harmony.two",
+    "tr.plural.after-number",
+    "tr.be.person",
+    "tr.be.buffer",
+    "tr.loc.consonant",
+    "tr.case.missing-loc",
+    "tr.var.yok",
+    "tr.var.known-thing"
+  ],
+  "vocab": ["garden", "park", "table", "street", "bank.money", "kitchen", "train", "cupboard", "class.group", "hotel", "lesson", "work.noun"],
+  "items": [
+    {
+      "id": "tr.a1.04.01", "type": "choose",
+      "sentence": "Ben şimdi ___.",
+      "gloss": {"en": "I am at home now.", "de": "Ich bin jetzt zu Hause.", "es": "Ahora estoy en casa."},
+      "accepted": ["evdeyim"],
+      "wrong": [
+        {"answer": "evim", "tag": "tr.case.missing-loc"},
+        {"answer": "evde", "tag": "tr.be.person"},
+        {"answer": "evdayım", "tag": "tr.harmony.two"}
+      ]
+    },
+    {
+      "id": "tr.a1.04.02", "type": "choose",
+      "sentence": "Çocuklar ___.",
+      "gloss": {"en": "The children are in the park.", "de": "Die Kinder sind im Park.", "es": "Los niños están en el parque."},
+      "accepted": ["parkta"],
+      "wrong": [
+        {"answer": "parkda", "tag": "tr.loc.consonant"},
+        {"answer": "park", "tag": "tr.case.missing-loc"},
+        {"answer": "parkte", "tag": "tr.harmony.two"}
+      ]
+    },
+    {
+      "id": "tr.a1.04.03", "type": "choose",
+      "sentence": "Evde süt ___.",
+      "gloss": {"en": "There is no milk at home.", "de": "Zu Hause ist keine Milch.", "es": "En casa no hay leche."},
+      "accepted": ["yok"],
+      "wrong": [
+        {"answer": "var değil", "tag": "tr.var.yok"},
+        {"answer": "değil", "tag": "tr.var.yok"}
+      ]
+    },
+    {
+      "id": "tr.a1.04.04", "type": "choose",
+      "sentence": "___ bir kedi var.",
+      "gloss": {"en": "There is a cat in the garden.", "de": "Im Garten ist eine Katze.", "es": "Hay un gato en el jardín."},
+      "accepted": ["Bahçede"],
+      "wrong": [
+        {"answer": "Bahçe", "tag": "tr.case.missing-loc"},
+        {"answer": "Bahçeda", "tag": "tr.harmony.two"},
+        {"answer": "Bahçete", "tag": "tr.loc.consonant"}
+      ]
+    },
+    {
+      "id": "tr.a1.04.05", "type": "choose",
+      "sentence": "Evde ___.",
+      "gloss": {"en": "There are two dogs in the house.", "de": "Im Haus sind zwei Hunde.", "es": "En la casa hay dos perros."},
+      "accepted": ["iki köpek var"],
+      "wrong": [
+        {"answer": "iki köpekler var", "tag": "tr.plural.after-number"},
+        {"answer": "iki köpekler", "tag": "tr.plural.after-number"}
+      ]
+    },
+    {
+      "id": "tr.a1.04.06", "type": "choose",
+      "sentence": "Anahtar ___.",
+      "gloss": {"en": "The key is on the table.", "de": "Der Schlüssel liegt auf dem Tisch.", "es": "La llave está en la mesa."},
+      "accepted": ["masada"],
+      "wrong": [
+        {"answer": "masa", "tag": "tr.case.missing-loc"},
+        {"answer": "masade", "tag": "tr.harmony.two"},
+        {"answer": "masada var", "tag": "tr.var.known-thing"}
+      ]
+    },
+    {
+      "id": "tr.a1.04.07", "type": "gap",
+      "sentence": "Anna ___.",
+      "cue": "okul",
+      "gloss": {"en": "Anna is at school.", "de": "Anna ist in der Schule.", "es": "Anna está en la escuela."},
+      "accepted": ["okulda", "okulunda"],
+      "wrong": [
+        {"answer": "okul", "tag": "tr.case.missing-loc"},
+        {"answer": "okulde", "tag": "tr.harmony.two"},
+        {"answer": "okulta", "tag": "tr.loc.consonant"}
+      ]
+    },
+    {
+      "id": "tr.a1.04.08", "type": "gap",
+      "sentence": "Telefon ___.",
+      "cue": "çanta",
+      "gloss": {"en": "The phone is in the bag.", "de": "Das Telefon ist in der Tasche.", "es": "El teléfono está en el bolso."},
+      "accepted": ["çantada", "çantanın içinde"],
+      "wrong": [
+        {"answer": "çanta", "tag": "tr.case.missing-loc"},
+        {"answer": "çantade", "tag": "tr.harmony.two"},
+        {"answer": "çantada var", "tag": "tr.var.known-thing"}
+      ]
+    },
+    {
+      "id": "tr.a1.04.09", "type": "gap",
+      "sentence": "Şimdi ___.",
+      "cue": "otobüs",
+      "gloss": {"en": "I am on the bus now.", "de": "Ich bin jetzt im Bus.", "es": "Ahora estoy en el autobús."},
+      "accepted": ["otobüsteyim", "otobüsün içindeyim"],
+      "wrong": [
+        {"answer": "otobüsdeyim", "tag": "tr.loc.consonant"},
+        {"answer": "otobüsüm", "tag": "tr.case.missing-loc"},
+        {"answer": "otobüste", "tag": "tr.be.person"},
+        {"answer": "otobüstayım", "tag": "tr.harmony.two"}
+      ]
+    },
+    {
+      "id": "tr.a1.04.10", "type": "gap",
+      "sentence": "Kemal ___.",
+      "cue": "İstanbul",
+      "gloss": {"en": "Kemal is in Istanbul.", "de": "Kemal ist in Istanbul.", "es": "Kemal está en Estambul."},
+      "accepted": ["İstanbul'da"],
+      "wrong": [
+        {"answer": "İstanbul'de", "tag": "tr.harmony.two"},
+        {"answer": "İstanbul", "tag": "tr.case.missing-loc"},
+        {"answer": "İstanbul'ta", "tag": "tr.loc.consonant"}
+      ]
+    },
+    {
+      "id": "tr.a1.04.11", "type": "gap",
+      "sentence": "Bu ___ bir banka var.",
+      "cue": "sokak",
+      "gloss": {"en": "There is a bank in this street.", "de": "In dieser Straße gibt es eine Bank.", "es": "En esta calle hay un banco."},
+      "accepted": ["sokakta"],
+      "wrong": [
+        {"answer": "sokakda", "tag": "tr.loc.consonant"},
+        {"answer": "sokakte", "tag": "tr.harmony.two"},
+        {"answer": "sokak", "tag": "tr.case.missing-loc"}
+      ]
+    },
+    {
+      "id": "tr.a1.04.12", "type": "gap",
+      "sentence": "Evde ekmek ___.",
+      "cue": "var, yok",
+      "gloss": {"en": "There is no bread at home.", "de": "Zu Hause ist kein Brot.", "es": "En casa no hay pan."},
+      "accepted": ["yok"],
+      "wrong": [
+        {"answer": "var değil", "tag": "tr.var.yok"},
+        {"answer": "değil", "tag": "tr.var.yok"},
+        {"answer": "yok değil", "tag": "tr.var.yok"}
+      ]
+    },
+    {
+      "id": "tr.a1.04.13", "type": "gap",
+      "sentence": "Bugün ders ___.",
+      "cue": "var, yok",
+      "gloss": {"en": "There is no class today.", "de": "Heute ist kein Unterricht.", "es": "Hoy no hay clase."},
+      "accepted": ["yok"],
+      "wrong": [
+        {"answer": "var değil", "tag": "tr.var.yok"},
+        {"answer": "değil", "tag": "tr.var.yok"},
+        {"answer": "yok değil", "tag": "tr.var.yok"}
+      ]
+    },
+    {
+      "id": "tr.a1.04.14", "type": "gap",
+      "sentence": "Kedi ___.",
+      "cue": "mutfak",
+      "gloss": {"en": "The cat is in the kitchen.", "de": "Die Katze ist in der Küche.", "es": "El gato está en la cocina."},
+      "accepted": ["mutfakta"],
+      "wrong": [
+        {"answer": "mutfakda", "tag": "tr.loc.consonant"},
+        {"answer": "mutfak", "tag": "tr.case.missing-loc"},
+        {"answer": "mutfakte", "tag": "tr.harmony.two"},
+        {"answer": "mutfakta var", "tag": "tr.var.known-thing"}
+      ]
+    },
+    {
+      "id": "tr.a1.04.15", "type": "gap",
+      "sentence": "Biz ___.",
+      "cue": "Ankara",
+      "gloss": {"en": "We are in Ankara.", "de": "Wir sind in Ankara.", "es": "Estamos en Ankara."},
+      "accepted": ["Ankara'dayız"],
+      "wrong": [
+        {"answer": "Ankara'deyiz", "tag": "tr.harmony.two"},
+        {"answer": "Ankara'yız", "tag": "tr.case.missing-loc"},
+        {"answer": "Ankara'da", "tag": "tr.be.person"},
+        {"answer": "Ankara'daız", "tag": "tr.be.buffer"}
+      ]
+    },
+    {
+      "id": "tr.a1.04.16", "type": "gap",
+      "sentence": "Paul ve Emma ___.",
+      "cue": "tren",
+      "gloss": {"en": "Paul and Emma are on the train.", "de": "Paul und Emma sind im Zug.", "es": "Paul y Emma están en el tren."},
+      "accepted": ["trende", "trendeler"],
+      "wrong": [
+        {"answer": "trenda", "tag": "tr.harmony.two"},
+        {"answer": "tren", "tag": "tr.case.missing-loc"},
+        {"answer": "trente", "tag": "tr.loc.consonant"}
+      ]
+    },
+    {
+      "id": "tr.a1.04.17", "type": "gap",
+      "sentence": "Bardaklar ___.",
+      "cue": "dolap",
+      "gloss": {"en": "The glasses are in the cupboard.", "de": "Die Gläser sind im Schrank.", "es": "Los vasos están en el armario."},
+      "accepted": ["dolapta", "dolabın içinde"],
+      "wrong": [
+        {"answer": "dolapda", "tag": "tr.loc.consonant"},
+        {"answer": "dolap", "tag": "tr.case.missing-loc"},
+        {"answer": "dolapte", "tag": "tr.harmony.two"}
+      ]
+    },
+    {
+      "id": "tr.a1.04.18", "type": "form",
+      "lemma": "köy", "slot": "loc.sg",
+      "gloss": {"en": "village", "de": "Dorf", "es": "pueblo"},
+      "accepted": ["köyde"],
+      "wrong": [
+        {"answer": "köyda", "tag": "tr.harmony.two"},
+        {"answer": "köyte", "tag": "tr.loc.consonant"}
+      ]
+    },
+    {
+      "id": "tr.a1.04.19", "type": "form",
+      "lemma": "iş", "slot": "loc.sg",
+      "gloss": {"en": "work", "de": "Arbeit", "es": "trabajo"},
+      "accepted": ["işte"],
+      "wrong": [
+        {"answer": "işde", "tag": "tr.loc.consonant"},
+        {"answer": "işta", "tag": "tr.harmony.two"}
+      ]
+    },
+    {
+      "id": "tr.a1.04.20", "type": "form",
+      "lemma": "uçak", "slot": "loc.sg",
+      "gloss": {"en": "aeroplane", "de": "Flugzeug", "es": "avión"},
+      "accepted": ["uçakta"],
+      "wrong": [
+        {"answer": "uçakda", "tag": "tr.loc.consonant"},
+        {"answer": "uçakte", "tag": "tr.harmony.two"}
+      ]
+    },
+    {
+      "id": "tr.a1.04.21", "type": "form",
+      "lemma": "otel", "slot": "loc.sg",
+      "gloss": {"en": "hotel", "de": "Hotel", "es": "hotel"},
+      "accepted": ["otelde"],
+      "wrong": [
+        {"answer": "otelda", "tag": "tr.harmony.two"},
+        {"answer": "otelte", "tag": "tr.loc.consonant"}
+      ]
+    },
+    {
+      "id": "tr.a1.04.22", "type": "order",
+      "tokens": ["bir", "bahçede", "var", "köpek"],
+      "gloss": {"en": "There is a dog in the garden.", "de": "Im Garten ist ein Hund.", "es": "Hay un perro en el jardín."},
+      "accepted": ["Bahçede bir köpek var."],
+      "wrong": []
+    },
+    {
+      "id": "tr.a1.04.23", "type": "order",
+      "tokens": ["süt", "yok", "bugün", "evde"],
+      "gloss": {"en": "There is no milk at home today.", "de": "Heute ist keine Milch zu Hause.", "es": "Hoy no hay leche en casa."},
+      "accepted": ["Bugün evde süt yok.", "Evde bugün süt yok."],
+      "wrong": []
+    },
+    {
+      "id": "tr.a1.04.24", "type": "order",
+      "tokens": ["çok", "var", "sınıfta", "öğrenci"],
+      "gloss": {"en": "There are many students in the classroom.", "de": "Im Klassenzimmer sind viele Schüler.", "es": "En la clase hay muchos alumnos."},
+      "accepted": ["Sınıfta çok öğrenci var."],
+      "wrong": []
+    },
+    {
+      "id": "tr.a1.04.25", "type": "translate",
+      "gloss": {"en": "I am at home.", "de": "Ich bin zu Hause.", "es": "Estoy en casa."},
+      "accepted": ["(Ben) [evdeyim|evimdeyim]."],
+      "wrong": [
+        {"answer": "(Ben) evim.", "tag": "tr.case.missing-loc"},
+        {"answer": "Ben evde.", "tag": "tr.be.person"},
+        {"answer": "(Ben) evdayım.", "tag": "tr.harmony.two"}
+      ]
+    },
+    {
+      "id": "tr.a1.04.26", "type": "translate",
+      "gloss": {"en": "There is a cat in the kitchen.", "de": "In der Küche ist eine Katze.", "es": "Hay un gato en la cocina."},
+      "accepted": ["Mutfakta (bir) kedi var."],
+      "wrong": [
+        {"answer": "Mutfakda (bir) kedi var.", "tag": "tr.loc.consonant"},
+        {"answer": "Mutfak (bir) kedi var.", "tag": "tr.case.missing-loc"},
+        {"answer": "Mutfakte (bir) kedi var.", "tag": "tr.harmony.two"}
+      ]
+    },
+    {
+      "id": "tr.a1.04.27", "type": "translate",
+      "gloss": {"en": "There is no bread.", "de": "Es gibt kein Brot.", "es": "No hay pan."},
+      "accepted": ["(Hiç) ekmek yok."],
+      "wrong": [
+        {"answer": "Ekmek var değil.", "tag": "tr.var.yok"},
+        {"answer": "Ekmek değil.", "tag": "tr.var.yok"},
+        {"answer": "Ekmek yok değil.", "tag": "tr.var.yok"}
+      ]
+    },
+    {
+      "id": "tr.a1.04.28", "type": "translate",
+      "gloss": {"en": "The phone is on the table.", "de": "Das Telefon liegt auf dem Tisch.", "es": "El teléfono está en la mesa."},
+      "accepted": ["Telefon masa[da|nın üstünde|nın üzerinde]."],
+      "wrong": [
+        {"answer": "Telefon masa.", "tag": "tr.case.missing-loc"},
+        {"answer": "Telefon masade.", "tag": "tr.harmony.two"},
+        {"answer": "Telefon masada var.", "tag": "tr.var.known-thing"}
+      ]
+    },
+    {
+      "id": "tr.a1.04.29", "type": "translate",
+      "gloss": {"en": "The children are at school.", "de": "Die Kinder sind in der Schule.", "es": "Los niños están en la escuela."},
+      "accepted": ["Çocuklar okulda(lar)."],
+      "wrong": [
+        {"answer": "Çocuklar okul.", "tag": "tr.case.missing-loc"},
+        {"answer": "Çocuklar okulde.", "tag": "tr.harmony.two"}
+      ]
+    },
+    {
+      "id": "tr.a1.04.30", "type": "translate",
+      "gloss": {"en": "We are in the park.", "de": "Wir sind im Park.", "es": "Estamos en el parque."},
+      "accepted": ["(Biz) parktayız."],
+      "wrong": [
+        {"answer": "(Biz) parkdayız.", "tag": "tr.loc.consonant"},
+        {"answer": "Biz parkta.", "tag": "tr.be.person"},
+        {"answer": "(Biz) parkteyiz.", "tag": "tr.harmony.two"}
+      ]
+    },
+    {
+      "id": "tr.a1.04.31", "type": "translate",
+      "gloss": {"en": "There are two hotels here.", "de": "Hier gibt es zwei Hotels.", "es": "Aquí hay dos hoteles."},
+      "accepted": ["Burada iki (tane) otel var."],
+      "wrong": [
+        {"answer": "Burada iki (tane) oteller var.", "tag": "tr.plural.after-number"}
+      ]
+    }
+  ],
+  "triggers": {"slots": ["loc.sg"], "words": ["var", "yok"]},
+  "checks": ["schema", "keys", "forms", "zemberek"]
+}
