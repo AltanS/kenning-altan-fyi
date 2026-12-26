@@ -150,8 +150,8 @@ problem	people	2	noun	problem	das Problem	el problema	sorun
 help.noun	people	2	noun	help	die Hilfe	la ayuda	yardım	you get it or give it	man bekommt oder gibt sie	se recibe o se da	alınır ya da verilir
 lie.untruth	people	2	verb	lie	lügen	mentir	yalan söylemek	say something that is not true	etwas Falsches sagen	decir algo falso	doğru olmayan bir şey demek
 joke	people	2	noun	joke	der Witz	el chiste	fıkra				
-mr	people	2	function	Mr	Herr	señor	bey	with the surname, in Turkish with the first name	mit dem Nachnamen, im Türkischen mit dem Vornamen	con el apellido, en turco con el nombre	soyadıyla, Türkçede ise adla
-mrs	people	2	function	Mrs	Frau	señora	hanım	with the surname, in Turkish with the first name	mit dem Nachnamen, im Türkischen mit dem Vornamen	con el apellido, en turco con el nombre	soyadıyla, Türkçede ise adla
+mr	people	2	function	Mr	Herr	señor	bey	with the surname	mit dem Nachnamen	con el apellido	soyadıyla
+mrs	people	2	function	Mrs	Frau	señora	hanım	with the surname	mit dem Nachnamen	con el apellido	soyadıyla
 twin	people	3	noun	twin	der Zwilling	el gemelo	ikiz				
 nephew	people	3	noun	nephew	der Neffe	el sobrino	erkek yeğen				
 niece	people	3	noun	niece	die Nichte	la sobrina	kız yeğen				

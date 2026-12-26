@@ -1040,7 +1040,8 @@
   },
   {
     "id": "mr", "topic": "people", "band": 2, "pos": "function",
-    "hint": {"en":"with the surname, in Turkish with the first name","de":"mit dem Nachnamen, im Türkischen mit dem Vornamen","es":"con el apellido, en turco con el nombre","tr":"soyadıyla, Türkçede ise adla"},
+    "hint": {"en":"with the surname","de":"mit dem Nachnamen","es":"con el apellido","tr":"soyadıyla"},
+    "notes": {"tr":{"en":"In Turkish after the first name: {Deniz Bey}","de":"Im Türkischen nach dem Vornamen: {Deniz Bey}","es":"En turco, después del nombre: {Deniz Bey}","tr":"Türkçede addan sonra: {Deniz Bey}"}},
     "words": {
       "en": {"lemma":"Mr","forms":{},"near":["sir"]},
       "de": {"lemma":"Herr","forms":{}},
@@ -1052,7 +1053,8 @@
   },
   {
     "id": "mrs", "topic": "people", "band": 2, "pos": "function",
-    "hint": {"en":"with the surname, in Turkish with the first name","de":"mit dem Nachnamen, im Türkischen mit dem Vornamen","es":"con el apellido, en turco con el nombre","tr":"soyadıyla, Türkçede ise adla"},
+    "hint": {"en":"with the surname","de":"mit dem Nachnamen","es":"con el apellido","tr":"soyadıyla"},
+    "notes": {"tr":{"en":"In Turkish after the first name: {Deniz Hanım}","de":"Im Türkischen nach dem Vornamen: {Deniz Hanım}","es":"En turco, después del nombre: {Deniz Hanım}","tr":"Türkçede addan sonra: {Deniz Hanım}"}},
     "words": {
       "en": {"lemma":"Mrs","forms":{},"also":["Ms"],"near":["Miss"]},
       "de": {"lemma":"Frau","forms":{}},

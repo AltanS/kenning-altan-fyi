@@ -282,9 +282,11 @@ ex: *Mr* Deniz works in a bank. | *Herr* Deniz arbeitet in einer Bank. | El *se�
 en: near sir
 es: near don
 tr: near bay
+tr note: In Turkish after the first name: {Deniz Bey} | Im Türkischen nach dem Vornamen: {Deniz Bey} | En turco, después del nombre: {Deniz Bey} | Türkçede addan sonra: {Deniz Bey}
 
 [mrs]
 ex: *Mrs* Deniz is our teacher. | *Frau* Deniz ist unsere Lehrerin. | La *señora* Deniz es nuestra profesora. | Deniz *Hanım* bizim öğretmenimiz.
 en: also Ms; near Miss
 es: near doña
 tr: near bayan
+tr note: In Turkish after the first name: {Deniz Hanım} | Im Türkischen nach dem Vornamen: {Deniz Hanım} | En turco, después del nombre: {Deniz Hanım} | Türkçede addan sonra: {Deniz Hanım}
