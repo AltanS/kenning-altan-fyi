@@ -1,7 +1,7 @@
 /** Copies a fixture unit into a scratch directory, lets a test damage it, and runs the checks on it. */
-import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 
 import { unitSchema, tagFileSchema } from '../../../content/schema.ts';
 import type { Concept } from '../../../app/lib/dictionary/contracts.ts';
@@ -36,7 +36,10 @@ export function writeTree(unit: Unit, extra: Record<string, string> = {}): strin
   const tags = tagFileSchema.parse(JSON.parse(readFileSync(join(FIXTURES, unit.lang, 'tags.json'), 'utf8')));
   writeFileSync(join(directory, 'tags.json'), JSON.stringify(tags));
   writeFileSync(join(directory, `${unit.id}.json`), JSON.stringify(unit));
-  for (const [name, text] of Object.entries(extra)) writeFileSync(join(directory, name), text);
+  for (const [name, text] of Object.entries(extra)) {
+    mkdirSync(dirname(join(directory, name)), { recursive: true });
+    writeFileSync(join(directory, name), text);
+  }
   return directory;
 }
 

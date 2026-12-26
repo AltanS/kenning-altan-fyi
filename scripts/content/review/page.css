@@ -25,3 +25,7 @@ button { font: inherit; min-height: 44px; padding: 0 1rem; }
 .mark button { flex: 1; }
 button[aria-pressed="true"] { font-weight: 700; outline: 3px solid Highlight; }
 textarea { width: 100%; font: inherit; }
+/* The phrasebook: four columns on a desk, two on a phone. */
+body[data-lang="phrases"] main { max-width: 70rem; }
+.languages { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 1rem; }
+@media (max-width: 40rem) { .languages { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

@@ -23,7 +23,7 @@ function units(count: number): Unit[] {
 }
 
 function content(unitCount: number): Eligible {
-  return { units: units(unitCount), scenes: [], concepts, sentences: [], left: [] };
+  return { units: units(unitCount), scenes: [], concepts, phrases: [], sentences: [], left: [] };
 }
 
 const manifestSchema = z.object({ generatedAt: z.string(), packs: z.array(z.looseObject({ id: z.string(), version: z.string(), files: z.array(z.object({ url: z.string(), bytes: z.number(), sha256: z.string() })) })) });

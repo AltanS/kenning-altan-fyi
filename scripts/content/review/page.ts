@@ -1,5 +1,5 @@
 /**
- * One page per language for a person who reads it: every sentence, every meaning, every accepted and
+ * One page per language, and one for the phrasebook, for a person who reads it: every sentence, every meaning, every accepted and
  * named wrong answer, and a mark per item that stays on the device. One HTML file, no server.
  */
 import { createHash } from 'node:crypto';
@@ -7,6 +7,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { LANGS, plain, type Both, type Gloss, type Lang } from '#app/lib/lang';
+import type { Phrase } from '#app/lib/dictionary/contracts';
 import type { ErrorTag, ExerciseItem, Scene, Unit } from '#app/lib/tutor/types';
 import { expand } from '../engine';
 import { keysOf, rightSentences } from '../items';
@@ -130,18 +131,57 @@ export function reviewPage(corpus: Corpus, { lang, questions }: ReviewOptions): 
     ...units.map((unit) => section(`${unit.id} ${unit.title.en}`, [ruleBlock(unit, tags.filter((tag) => tag.unit === unit.id)), ...unit.items.map((item) => itemBlock(item, context))])),
     ...scenes.map((scene) => sceneSection(scene, context)),
   ];
+  return htmlPage({
+    key: lang,
+    title: `Review ${NAMES[lang]}`,
+    intro: 'Open a part. Read each block: the sentence, the meanings, what is accepted. Mark it fine or not right, and say why in the note.',
+    sections,
+  });
+}
+
+/** One phrase in four columns, so that the reader compares the languages line by line. */
+function phraseBlock(phrase: Phrase): string {
+  const columns = LANGS.map((lang) => {
+    const shown = phrase.texts[lang].map((entry) => `<p class="right" lang="${lang}">${esc(entry.text)}${entry.register === undefined ? '' : ` <small>${entry.register}</small>`}</p>`);
+    const also = (phrase.also?.[lang] ?? []).map((text) => `<li lang="${lang}">${esc(text)}</li>`);
+    return `<div><p class="label">${NAMES[lang]}</p>${shown.join('')}${also.length === 0 ? '' : `<p class="label">also typed</p><ul>${also.join('')}</ul>`}</div>`;
+  });
+  return block({ key: phrase.id, body: `<h4>${esc(phrase.id)}</h4><div class="languages">${columns.join('')}</div>` });
+}
+
+export function phraseReviewPage(corpus: Corpus): string {
+  const phrases = corpus.phrases.flatMap((list) => list.value);
+  if (phrases.length === 0) throw new Error('there are no phrases to review');
+  const topics = [...new Set(phrases.map((phrase) => phrase.topic))].toSorted();
+  return htmlPage({
+    key: 'phrases',
+    title: 'Review phrases',
+    intro: 'Open a topic. Each block is one phrase in four languages. Mark it fine or not right, and say in the note which language is wrong.',
+    sections: topics.map((topic) => section(topic, phrases.filter((phrase) => phrase.topic === topic).map(phraseBlock))),
+  });
+}
+
+interface Page {
+  /** Names the marks in the browser and in the copied result. */
+  key: string;
+  title: string;
+  intro: string;
+  sections: readonly string[];
+}
+
+function htmlPage({ key, title, intro, sections }: Page): string {
   return `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Review ${NAMES[lang]}</title>
+<title>${title}</title>
 <style>${asset('page.css')}</style>
 </head>
-<body data-lang="${lang}">
-<header><h1>Review ${NAMES[lang]}</h1><p id="progress"></p><button type="button" id="copy">Copy result</button></header>
+<body data-lang="${key}">
+<header><h1>${title}</h1><p id="progress"></p><button type="button" id="copy">Copy result</button></header>
 <main>
-<p>Open a part. Read each block: the sentence, the meanings, what is accepted. Mark it fine or not right, and say why in the note. Your marks stay on this device. When you stop, press "Copy result" and send the text.</p>
+<p>${intro} Your marks stay on this device. When you stop, press "Copy result" and send the text.</p>
 ${sections.join('\n')}
 <textarea id="result" rows="10" aria-label="Result" hidden readonly></textarea>
 </main>

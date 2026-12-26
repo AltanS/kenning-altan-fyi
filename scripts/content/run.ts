@@ -7,6 +7,7 @@ import { checkFormTables, formItemsNeedingTable } from './checks/forms';
 import { checkLanguageTool, languageTool, languageToolSentences, tagger, type LanguageTool, type Tagger } from './checks/languagetool';
 import { checkMarks } from './checks/marks';
 import { checkMix } from './checks/mix';
+import { checkPhrases } from './checks/phrases';
 import { checkSentenceRows, shownBySentences } from './checks/sentences';
 import { checkTalk } from './checks/talk';
 import { checkTurkishDrill } from './checks/tr-drill';
@@ -44,11 +45,12 @@ export async function runChecks(corpus: Corpus, tools: Tools): Promise<RunResult
   const findings: Finding[] = [...corpus.findings];
   const skips = new Map<CheckName, Skip>();
   const items = placedItems(corpus);
-  checkMarks([...corpus.units, ...corpus.scenes, ...corpus.concepts], findings);
+  checkMarks([...corpus.units, ...corpus.scenes, ...corpus.concepts, ...corpus.phrases], findings);
   checkCourse(corpus, findings);
   checkMixes(corpus, findings);
   checkConcepts(corpus, findings);
   checkSentenceRows(corpus, findings);
+  checkPhrases(corpus, findings);
   checkForms(corpus, items, tools.morphology, findings, skips);
   checkWordList(corpus, tools, findings, skips);
   checkProse(corpus, items, tools.languageTool, findings, skips);
@@ -108,7 +110,7 @@ function withTool(names: readonly CheckName[], skips: Map<CheckName, Skip>, work
 
 function checkForms(corpus: Corpus, items: PlacedItem[], morphology: Morphology, findings: Finding[], skips: Map<CheckName, Skip>): void {
   checkTurkishDrill(items, findings);
-  const hasTurkish = items.some((placed) => placed.lang === 'tr' && placed.isTarget) || corpus.concepts.some((list) => list.isTarget) || corpus.sentences.some((list) => list.isTarget);
+  const hasTurkish = items.some((placed) => placed.lang === 'tr' && placed.isTarget) || corpus.concepts.some((list) => list.isTarget) || corpus.sentences.some((list) => list.isTarget) || corpus.phrases.some((list) => list.isTarget);
   if (hasTurkish) withTool(['zemberek', 'forms'], skips, () => checkTurkish(corpus, items, morphology, findings));
   if (formItemsNeedingTable(items).length === 0) return;
   if (corpus.concepts.length === 0) {

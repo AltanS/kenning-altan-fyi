@@ -2,12 +2,12 @@
  * F1 4.11: what a language needs before its course, the word list or the sentence bank ship at all.
  * Under the floor a language keeps practice on own words and only loses that part.
  */
-import type { Concept, SentenceRow } from '#app/lib/dictionary/contracts';
+import type { Concept, Phrase, SentenceRow } from '#app/lib/dictionary/contracts';
 import type { Lang } from '#app/lib/lang';
 import type { Unit } from '#app/lib/tutor/types';
 
-export const FLOOR = { units: 8, itemsPerUnit: 16, concepts: 800, topics: 6, sentenceShare: 0.6, scenes: 4 } as const;
-export const TARGET = { units: 12, itemsPerUnit: 24, concepts: 1500, topics: 12, sentenceShare: 0.8, scenes: 8 } as const;
+export const FLOOR = { units: 8, itemsPerUnit: 16, concepts: 800, topics: 6, sentenceShare: 0.6, scenes: 4, phrases: 200 } as const;
+export const TARGET = { units: 12, itemsPerUnit: 24, concepts: 1500, topics: 12, sentenceShare: 0.8, scenes: 8, phrases: 200 } as const;
 
 export interface Shortfall {
   isMet: boolean;
@@ -28,6 +28,11 @@ export function unitShortfall(units: readonly Unit[]): Shortfall {
 export function lexiconShortfalls(concepts: readonly Concept[]): Shortfall[] {
   const topics = new Set(concepts.map((concept) => concept.topic)).size;
   return [count('concepts', concepts.length, FLOOR.concepts, TARGET.concepts), count('topics', topics, FLOOR.topics, TARGET.topics)];
+}
+
+/** Under it the word list ships without a phrasebook. */
+export function phraseShortfall(phrases: readonly Phrase[]): Shortfall {
+  return count('phrases', phrases.length, FLOOR.phrases, TARGET.phrases);
 }
 
 /** The share of the word list that has a sentence in this language. */

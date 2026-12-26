@@ -12,7 +12,7 @@ import { LANGS, type Lang } from '#app/lib/lang';
 import { PACKS_PATH, type PackEntry, type PackKind } from '#app/lib/packs/manifest';
 import type { LexiconPack, SentencePack } from '#app/lib/dictionary/contracts';
 import type { CoursePack, ErrorTag } from '#app/lib/tutor/types';
-import { lexiconShortfalls, sentenceShortfall, unitShortfall, type Shortfall } from '../floors';
+import { lexiconShortfalls, phraseShortfall, sentenceShortfall, unitShortfall, type Shortfall } from '../floors';
 import { canonicalJson } from './canonical';
 import type { Eligible } from './eligible';
 
@@ -76,8 +76,11 @@ export function buildContentPacks(content: Eligible, tags: ReadonlyMap<Lang, rea
   const lexicon = underFloor('lexicon', lexiconShortfalls(concepts));
   if (lexicon !== null) return { files: [], withheld: [lexicon, 'course and sentences: they need the lexicon pack'] };
 
-  const files = [packFile<LexiconPack>({ id: 'lexicon', kind: 'lexicon', requires: [], ...OWN_LICENCE }, { schema: 1, concepts, phrases: [] })];
-  const withheld: string[] = [];
+  // The phrasebook has its own floor: under it the word list ships alone.
+  const fewPhrases = underFloor('phrases', [phraseShortfall(content.phrases)]);
+  const phrases = fewPhrases === null ? byId(content.phrases) : [];
+  const files = [packFile<LexiconPack>({ id: 'lexicon', kind: 'lexicon', requires: [], ...OWN_LICENCE }, { schema: 1, concepts, phrases })];
+  const withheld: string[] = fewPhrases === null ? [] : [fewPhrases];
   for (const lang of LANGS) {
     const course = underFloor(`course-${lang}`, [unitShortfall(content.units.filter((unit) => unit.lang === lang))]);
     if (course === null) files.push(coursePack(lang, content, tags.get(lang) ?? []));

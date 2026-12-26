@@ -2,7 +2,7 @@
  * What may go into a pack: a unit, scene, concept or sentence with no finding, whose checks all ran.
  * The checks run again at build time, so a file edited after its last check does not slip in.
  */
-import type { Concept, SentenceRow } from '#app/lib/dictionary/contracts';
+import type { Concept, Phrase, SentenceRow } from '#app/lib/dictionary/contracts';
 import type { Scene, Unit, UnitCheck } from '#app/lib/tutor/types';
 import type { Corpus, Loaded } from '../load';
 import { passedChecks } from '../results';
@@ -12,6 +12,7 @@ export interface Eligible {
   units: Unit[];
   scenes: Scene[];
   concepts: Concept[];
+  phrases: Phrase[];
   sentences: SentenceRow[];
   /** One line per thing that is left out, with the reason. */
   left: string[];
@@ -63,7 +64,14 @@ export function eligible(corpus: Corpus, result: RunResult, options: EligibleOpt
     return kept;
   };
 
-  return { units, scenes, concepts: keep(corpus.concepts, 'word list'), sentences: keep(corpus.sentences, 'sentences'), left };
+  return {
+    units,
+    scenes,
+    concepts: keep(corpus.concepts, 'word list'),
+    phrases: keep(corpus.phrases, 'phrases'),
+    sentences: keep(corpus.sentences, 'sentences'),
+    left,
+  };
 }
 
 function sceneProblem({ scene, hasFindings, included, isSolved }: { scene: Scene; hasFindings: boolean; included: ReadonlySet<string>; isSolved: boolean }): string | null {
