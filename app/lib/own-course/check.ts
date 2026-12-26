@@ -68,6 +68,14 @@ export function faultsOf({ exercise, lang, mistakes }: { exercise: ExerciseItem;
   return faults;
 }
 
+/** True when any answer of the solver, not only the first, is one of the named wrong answers. */
+export function isNamedWrong({ exercise, answers, lang }: { exercise: ExerciseItem; answers: readonly string[]; lang: Lang }): boolean {
+  return answers.some((answer) => {
+    const result = checkItem(exercise, answer, { lang, knownForms: NO_FORMS, nudged: true });
+    return result.kind === 'verdict' && result.verdict.kind === 'miss' && result.verdict.errorTag !== null;
+  });
+}
+
 /** True when the first answer of a solver, who saw no key, is one that the app accepts. */
 export function isSolved({ exercise, answers, lang }: { exercise: ExerciseItem; answers: readonly string[]; lang: Lang }): boolean {
   const [first] = answers;

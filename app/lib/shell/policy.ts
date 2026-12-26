@@ -65,6 +65,20 @@ export const WORKER_POLICY = [
 ].join('; ');
 
 /**
+ * The one worker that may leave the house: the course maker talks to the reader's model account, and to nothing
+ * else, also not to us. It loads no engine, so it gets no WebAssembly either.
+ */
+export const MAKER_POLICY = ["default-src 'none'", "script-src 'self'", 'connect-src https://openrouter.ai'].join('; ');
+
+/** The name of the built file of app/lib/own-course/worker/own-course-maker.worker.ts. */
+const MAKER_FILE = /(?:^|[/\\])own-course-maker\.worker-[\w-]+\.js$/;
+
+/** The policy of one built file under `/assets`. */
+export function assetPolicy(path: string): string {
+  return MAKER_FILE.test(path) ? MAKER_POLICY : WORKER_POLICY;
+}
+
+/**
  * The policy of the shell document.
  *
  * @param scriptHashes `'sha256-...'` of every inline script of the built file, quotes included.

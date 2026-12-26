@@ -22,7 +22,7 @@ export const bothSchema = z.strictObject({ en: text, de: text });
 export const glossSchema = z.partialRecord(langSchema, text);
 
 const wrongSchema = z.strictObject({ answer: text, tag: text });
-const itemBase = { id: text, gloss: glossSchema, strict: z.literal(true).optional(), why: bothSchema.optional() };
+const itemBase = { id: text, gloss: glossSchema, strict: z.literal(true).optional(), why: bothSchema.optional(), situation: bothSchema.optional() };
 const answers = { accepted: z.array(text).min(1), wrong: z.array(wrongSchema) };
 
 export const itemSchema = z.discriminatedUnion('type', [

@@ -15,6 +15,7 @@ import { redirect } from 'react-router';
 
 import type { Route } from './+types/sign-out';
 import { syncNow } from '#app/components/account/sync-client';
+import { forgetMaker } from '#app/lib/own-course/client';
 import { reportError } from '#app/lib/report-error';
 import { signOutOrOwe } from '#app/lib/sync/client/owed-sign-out';
 import { isSyncFailed } from '#app/lib/sync/client/sync-failed';
@@ -39,6 +40,8 @@ export async function clientAction(): Promise<Response> {
   await Promise.race([sendLastEdits(), after(LAST_SYNC_MS)]);
   // Ends the sync above too, when it is still on its way.
   await pauseSync('signed-out');
+  // The one thing that sign-out does delete: the key to the reader's model account.
+  await forgetKey();
   // It posts to `action` above by itself, because `serverAction` fails without a network.
   await Promise.race([signOutOrOwe(), after(SIGN_OUT_MS)]);
   return redirect('/');
@@ -46,6 +49,14 @@ export async function clientAction(): Promise<Response> {
 
 function after(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+async function forgetKey(): Promise<void> {
+  try {
+    await forgetMaker();
+  } catch (cause) {
+    reportError(cause, { operation: 'sign-out', step: 'forget-model-key' });
+  }
 }
 
 async function sendLastEdits(): Promise<void> {

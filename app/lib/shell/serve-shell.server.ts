@@ -13,7 +13,7 @@ import { join } from 'node:path';
 import express, { type RequestHandler } from 'express';
 
 import { isAppPath } from './contract';
-import { POLICY_HEADER, shellPolicy, WORKER_POLICY } from './policy';
+import { assetPolicy, POLICY_HEADER, shellPolicy } from './policy';
 import { shellFileSchema } from './shell-file';
 
 export interface BuiltShell {
@@ -61,8 +61,8 @@ export function serveAssets(buildDirectory: string): RequestHandler {
     immutable: true,
     maxAge: '1y',
     // Some of the scripts are workers, and a worker takes its policy from its own file.
-    setHeaders: (res) => {
-      res.setHeader(POLICY_HEADER, WORKER_POLICY);
+    setHeaders: (res, path) => {
+      res.setHeader(POLICY_HEADER, assetPolicy(path));
     },
   });
 }
