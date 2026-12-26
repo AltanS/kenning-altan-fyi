@@ -223,9 +223,8 @@
       "why": {"en": "Foto is short for fotografía, so it is feminine: la foto, las fotos.", "de": "Foto ist die Kurzform von fotografía, also feminin: la foto, las fotos."}
     },
     {
-      "id": "es.a1.02.18", "type": "gap",
+      "id": "es.a1.02.18", "type": "choose",
       "sentence": "___ es muy importante para mí.",
-      "cue": "música",
       "gloss": {"en": "Music is very important to me.", "de": "Musik ist mir sehr wichtig.", "tr": "Müzik benim için çok önemli."},
       "accepted": ["La música"],
       "wrong": [
@@ -234,9 +233,8 @@
       ]
     },
     {
-      "id": "es.a1.02.19", "type": "gap",
+      "id": "es.a1.02.19", "type": "choose",
       "sentence": "___ es bueno para todos.",
-      "cue": "deporte",
       "gloss": {"en": "Sport is good for everyone.", "de": "Sport ist gut für alle.", "tr": "Spor herkes için iyidir."},
       "accepted": ["El deporte"],
       "wrong": [

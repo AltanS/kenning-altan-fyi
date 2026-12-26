@@ -1,3 +1,5 @@
 [
+  {"item":"es.a1.01.04","answer":"alemanes","reason":"Mistake of the solver: the word Alemania stands after the gap, and somos alemanes Alemania is no sentence."},
+  {"item":"es.a1.01.06","answer":"son","reason":"Wrong: usted is one person and takes es, son goes with ustedes, and the item names this mistake."},
   {"item":"es.a1.01.23","answer":"Sofía viene de México.","reason":"Another meaning: viene de says that she is arriving from Mexico now. The gloss says where she is from, and that is es de."}
 ]

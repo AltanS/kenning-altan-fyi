@@ -96,12 +96,13 @@
     },
     {
       "id": "es.a1.10.05", "type": "choose",
-      "sentence": "¿Qué ___ hacer tú hoy?",
+      "sentence": "¿Tú qué ___ hacer hoy?",
       "gloss": {"en": "What do you want to do today?", "de": "Was möchtest du heute machen?", "tr": "Sen bugün ne yapmak istiyorsun?"},
       "accepted": ["quieres"],
       "wrong": [
         {"answer": "queres", "tag": "es.verb.stem-change"},
-        {"answer": "quiere", "tag": "es.verb.ending"}
+        {"answer": "quiere", "tag": "es.verb.ending"},
+        {"answer": "querer", "tag": "es.verb.ending"}
       ]
     },
     {
