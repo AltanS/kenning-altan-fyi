@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
 import type { Scene } from '../../../app/lib/tutor/types.ts';
-import { concept, messages, outcomesOf, readUnit, writeTree } from './harness.ts';
+import { concept, messages, NO_TOOLS, outcomesOf, readUnit, writeTree } from './harness.ts';
 
 const unit = readUnit('tr');
 const scene: Scene = {
@@ -21,7 +21,9 @@ const scene: Scene = {
 describe('the vocabulary of a scene', () => {
   it('names the partner line and the talk card field with a word the learner does not have', async () => {
     const tree = writeTree(unit, { 'scene.json': JSON.stringify(scene), 'words.json': JSON.stringify([concept('a', {})]) });
-    const found = messages(await outcomesOf(tree), 'vocabulary');
+    // The lemmas of Turkish come from Zemberek, so this run needs one that answers.
+    const tools = { ...NO_TOOLS, morphology: { analyse: () => new Map(), generate: () => [] } };
+    const found = messages(await outcomesOf(tree, tools), 'vocabulary');
     assert.ok(found.includes('turn 2 partner: not known after tr.a1.05: zurnacı'), found.join('\n'));
     assert.ok(found.includes('talk.facts: not known after tr.a1.05: kemancı'));
     assert.ok(!found.some((message) => message.startsWith('turn 1 ')), 'the partner name is known');

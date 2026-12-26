@@ -2,10 +2,12 @@
 import type { SentenceRow } from '#app/lib/dictionary/contracts';
 import { LANGS, type Lang } from '#app/lib/lang';
 import { normalise } from '../engine';
+import { wordsOf } from '../items';
 import type { Corpus } from '../load';
 import { collector, type Finding } from '../report';
-import { LICENCES, sentenceProblem, unknownWords } from '../sentences/filters';
+import { LICENCES, sentenceProblem } from '../sentences/filters';
 import { formsOf, wordSet } from '../words';
+import type { Shown } from './vocabulary';
 
 function targetRows(corpus: Corpus): { file: string; row: SentenceRow }[] {
   return corpus.sentences.filter((list) => list.isTarget).flatMap(({ file, value }) => value.map((row) => ({ file, row })));
@@ -26,13 +28,17 @@ export function checkSentenceRows(corpus: Corpus, into: Finding[]): void {
   }
 }
 
-export function checkSentenceWords(corpus: Corpus, into: Finding[]): void {
+export function shownBySentences(corpus: Corpus, into: Finding[]): Shown[] {
   const concepts = corpus.concepts.flatMap((list) => list.value);
   const knownByLang = new Map<Lang, Set<string>>(
     LANGS.map((lang) => [lang, wordSet([...concepts.flatMap((concept) => formsOf(concept, lang)), ...(corpus.functionWords[lang] ?? []), ...corpus.names], lang)]),
   );
-  for (const { file, row } of targetRows(corpus)) {
-    const unknown = unknownWords(row.text, row.lang, knownByLang.get(row.lang) ?? new Set());
-    if (unknown.length > 0) collector('vocabulary', file, into)(row.id, `not in the word list: ${unknown.join(', ')}`);
-  }
+  return targetRows(corpus).map(({ file, row }) => ({
+    say: collector('vocabulary', file, into),
+    id: row.id,
+    message: 'not in the word list',
+    lang: row.lang,
+    known: knownByLang.get(row.lang) ?? new Set(),
+    words: wordsOf(row.text),
+  }));
 }

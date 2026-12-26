@@ -22,6 +22,7 @@ export const NO_TOOLS: Tools = {
     generate: () => [],
   },
   languageTool: () => [],
+  tagger: () => [],
   blind: null,
 };
 

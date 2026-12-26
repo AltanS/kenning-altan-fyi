@@ -4,15 +4,15 @@ import { targetOwners, unsolvedReason } from './blind/owners';
 import { checkBlind, type BlindConfig } from './checks/blind';
 import { checkConcepts } from './checks/concepts';
 import { checkFormTables, formItemsNeedingTable } from './checks/forms';
-import { checkLanguageTool, languageTool, languageToolSentences, type LanguageTool } from './checks/languagetool';
+import { checkLanguageTool, languageTool, languageToolSentences, tagger, type LanguageTool, type Tagger } from './checks/languagetool';
 import { checkMarks } from './checks/marks';
 import { checkMix } from './checks/mix';
-import { checkSentenceRows, checkSentenceWords } from './checks/sentences';
+import { checkSentenceRows, shownBySentences } from './checks/sentences';
 import { checkTalk } from './checks/talk';
 import { checkTurkishDrill } from './checks/tr-drill';
 import { checkTurkish } from './checks/turkish';
 import { checkScene, checkUnit, courseForms } from './checks/unit-rules';
-import { checkVocabulary } from './checks/vocabulary';
+import { reportUnknown, shownByCourse } from './checks/vocabulary';
 import { readCurriculum } from './curriculum';
 import { placedItems, type PlacedItem } from './items';
 import type { Corpus } from './load';
@@ -22,11 +22,12 @@ import { ToolMissing, zemberek, type Morphology } from './zemberek/runner';
 export interface Tools {
   morphology: Morphology;
   languageTool: LanguageTool;
+  tagger: Tagger;
   /** null: the blind solve was not asked for. A reason: asked for, but not configured. */
   blind: BlindConfig | { reason: string } | null;
 }
 
-export const REAL_TOOLS: Tools = { morphology: zemberek, languageTool, blind: null };
+export const REAL_TOOLS: Tools = { morphology: zemberek, languageTool, tagger, blind: null };
 
 interface Skip {
   cause: SkipCause;
@@ -49,7 +50,7 @@ export async function runChecks(corpus: Corpus, tools: Tools): Promise<RunResult
   checkConcepts(corpus, findings);
   checkSentenceRows(corpus, findings);
   checkForms(corpus, items, tools.morphology, findings, skips);
-  checkWordList(corpus, findings, skips);
+  checkWordList(corpus, tools, findings, skips);
   checkProse(corpus, items, tools.languageTool, findings, skips);
   await checkSolvers(corpus, items, tools.blind, findings, skips);
   const outcomes = CHECK_NAMES.map((check): CheckOutcome => {
@@ -117,13 +118,12 @@ function checkForms(corpus: Corpus, items: PlacedItem[], morphology: Morphology,
   checkFormTables(corpus, items, findings);
 }
 
-function checkWordList(corpus: Corpus, findings: Finding[], skips: Map<CheckName, Skip>): void {
+function checkWordList(corpus: Corpus, tools: Tools, findings: Finding[], skips: Map<CheckName, Skip>): void {
   if (corpus.concepts.length === 0) {
     skips.set('vocabulary', { cause: 'missing-input', reason: 'no word list under content/lexicon' });
     return;
   }
-  checkVocabulary(corpus, findings);
-  checkSentenceWords(corpus, findings);
+  withTool(['vocabulary'], skips, () => reportUnknown(corpus, [...shownByCourse(corpus, findings), ...shownBySentences(corpus, findings)], tools));
 }
 
 function checkProse(corpus: Corpus, items: PlacedItem[], tool: LanguageTool, findings: Finding[], skips: Map<CheckName, Skip>): void {

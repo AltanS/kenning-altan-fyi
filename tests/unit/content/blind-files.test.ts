@@ -41,6 +41,8 @@ interface Exported {
   out: string;
 }
 
+const beforeSchema = z.object({ exercises: z.array(z.object({ id: z.string(), before: z.string().optional() })) });
+
 function exported(): Exported {
   const content = writeTree(unit);
   const out = join(mkdtempSync(join(tmpdir(), 'kenning-blind-')), 'out');
@@ -59,6 +61,26 @@ describe('the export', () => {
     assert.equal(exercises.length, unit.items.length);
     assert.deepEqual(exercises.slice(0, 4).map((task) => task.meaningLanguage), ['en', 'de', 'es', 'en']);
     assert.match(readFileSync(join(out, 'INSTRUCTION.md'), 'utf8'), /up to 3 answers/u);
+  });
+});
+
+describe('the export of a scene', () => {
+  it('gives each task the line the partner said before it, and a unit item none', () => {
+    const task = unit.items.find((item) => item.type === 'gap');
+    assert.ok(task);
+    const scene = {
+      schema: 1, id: 'tr.scene.test', lang: 'tr', level: 'A1', after: unit.id,
+      title: { en: 'x', de: 'x' }, setting: { en: 'x', de: 'x' },
+      partner: { name: 'Ali', who: { en: 'x', de: 'x' }, address: 'sen' },
+      goals: ['1', '2', '3'].map((id) => ({ id, say: { en: 'x', de: 'x' }, phrases: ['x'], model: 'x', gloss: task.gloss })),
+      turns: ['1', '2', '3', '4', '5'].map((id) => ({ id, partner: `Soru ${id}?`, gloss: task.gloss, task: { ...task, id: `tr.scene.test.${id}` } })),
+    };
+    const content = writeTree(unit, { 'scene.json': JSON.stringify(scene) });
+    const out = join(mkdtempSync(join(tmpdir(), 'kenning-blind-')), 'out');
+    exportTasks(loadCorpus(content), { out });
+    const { exercises } = beforeSchema.parse(JSON.parse(readFileSync(join(out, 'tasks-tr-001.json'), 'utf8')));
+    assert.equal(exercises.find((entry) => entry.id === 'tr.scene.test.2')?.before, 'Soru 2?');
+    assert.equal(exercises.find((entry) => entry.id === task.id)?.before, undefined);
   });
 });
 
