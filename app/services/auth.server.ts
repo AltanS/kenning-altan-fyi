@@ -1,24 +1,33 @@
 /**
- * The server half of the account: register, confirm, sign in, reset, change,
- * delete.
+ * The server half of the account: sign up, sign in, reset, change, delete.
  *
  * ── It never says which half of a credential was wrong ────────────────────
  *
- * {@link signIn} answers `null` for an unknown address, a wrong password and an
- * unconfirmed address alike, and {@link registerUser} and
- * {@link requestPasswordReset} answer the same way whether or not the address
- * is on file. Every one of those is a decision made HERE rather than in a
- * screen, because an enumeration oracle is built by the one caller that forgets
- * to be careful. What a screen may say is fixed by what this module returns.
+ * {@link signIn} answers the same for an unknown address, a wrong password and
+ * an address nobody ever confirmed. {@link requestSignUp} and
+ * {@link requestPasswordReset} answer the same whether or not the address is on
+ * file, and they answer BEFORE they look, so a stopwatch learns nothing either.
+ * Every one of those is a decision made HERE rather than in a screen, because
+ * an enumeration oracle is built by the one caller that forgets to be careful.
+ *
+ * ── There is no account before the link ───────────────────────────────────
+ *
+ * Asking for an account writes no user. The mailed link does, and only when a
+ * password is posted from it. So a typed address is worth nothing to a robot,
+ * and a mail scanner that opens links makes nobody an account.
+ *
+ * ROWS FROM BEFORE THAT RULE STILL EXIST: users whose address was never
+ * confirmed. They are inert. They cannot sign in, they get no mail, no link that
+ * was mailed to them works any more, and the one way to turn such a row into an
+ * account is a new sign-up link, which throws their old password away.
  *
  * ── A token is consumed in one statement ──────────────────────────────────
  *
- * Confirming an address and spending a reset link are a single UPDATE with the
- * "unused and unexpired" test in the WHERE clause and `RETURNING user_id`.
- * Zero rows means used, expired or unknown, and the three are indistinguishable
- * on purpose. A read-then-write pair here would let two clicks on the same link
- * both pass the read, which for a reset link means two different new passwords
- * both being accepted.
+ * Spending a link is a single UPDATE with the "unused and unexpired" test in the
+ * WHERE clause. Zero rows means used, expired or unknown, and the three are
+ * indistinguishable on purpose. A read-then-write pair here would let two clicks
+ * on the same link both pass the read, which for a reset link means two
+ * different new passwords both being accepted.
  *
  * ── A password change is a session epoch ──────────────────────────────────
  *
@@ -30,18 +39,25 @@
  * step.
  */
 import bcrypt from 'bcryptjs';
-import { and, eq, isNull, sql } from 'drizzle-orm';
-import type { TFunction } from 'i18next';
+import { and, eq, exists, isNotNull, isNull, sql } from 'drizzle-orm';
 
 import { getRawDb } from '#drizzle/db';
-import { users, userTokens, type SelectUser, type UserTokenKind } from '#drizzle/schema';
-import { normalizeEmail } from '#app/lib/auth/email';
-import { isAcceptablePassword } from '#app/lib/auth/password-rule';
-import { buildTokenUrl, expiryFor, generateToken, hashToken } from '#app/lib/auth/tokens';
+import { users, userTokens, type SelectUser } from '#drizzle/schema';
+import { CONFIG } from '#app/config';
+import { existingAccountTemplate } from '#app/emails/existing-account';
+import { getServerT } from '#app/emails/i18n.server';
 import { resetPasswordTemplate } from '#app/emails/reset-password';
 import { verifyEmailTemplate } from '#app/emails/verify-email';
-import { sendMail } from '#app/services/email.server';
+import type { LanguageCode } from '#app/i18n/language-prefs';
+import { normalizeEmail } from '#app/lib/auth/email';
+import { isAcceptablePassword } from '#app/lib/auth/password-rule';
+import { SIGN_IN_PATH } from '#app/lib/auth/paths';
+import { buildTokenUrl, expiryFor, generateToken, hashToken } from '#app/lib/auth/tokens';
 import { createComponentLogger } from '#app/lib/logger';
+import { readFormToken } from '#app/middleware/form-token.server';
+import { countFormRefusal, isFirstCapOfDay, takeResetMail, takeSignUpMail } from '#app/models/mail-quota.server';
+import { confirmSignUp, createSignUpRequest, markMailed, readSignUpRequest } from '#app/models/signup-requests.server';
+import { MailError, sendMail } from '#app/services/email.server';
 import { commitUserSession } from '#app/services/session.server';
 
 const log = createComponentLogger('Auth');
@@ -54,45 +70,35 @@ const VERIFY_PATH = '/verify-email';
 const RESET_PATH = '/reset-password';
 
 /**
- * What a mail needs that this module cannot know: the language to write in and
- * the origin to build an absolute link against.
+ * What the sign-up form is told.
  *
- * BOTH COME FROM THE REQUEST, never from module state. A process-wide i18next
- * instance would render one reader's mail in another reader's language, which
- * is the same trap `app/i18n/meta-title.ts` documents for page titles.
+ * `on-its-way` SAYS NOTHING ABOUT THE ADDRESS. It covers a new one, one with an
+ * account, one that has had its mail for today, and a robot that filled the
+ * hidden field. The other answers are about this installation, this network or
+ * this form, and are safe to say.
  */
-export interface MailContext {
-  t: TFunction;
-  /** For example `https://kenning.altan.fyi`. Taken from the request URL by the caller. */
-  origin: string;
+export type SignUpAnswer = 'on-its-way' | 'closed' | 'closed-today' | 'network-busy' | 'form-refused';
+
+export interface SignUpInput {
+  /** As `parseEmail` returned it. */
+  email: string;
+  language: LanguageCode;
+  /** From `clientNetwork`. */
+  network: string;
+  /** The token that the page's script fetched. */
+  formToken: string;
+  /** The field no person can see. */
+  trap: string;
 }
 
-/** The uniform answer to "make an account" and "send me a reset link". It never says whether the address was known. */
-export type MailedResult = { status: 'mailed' };
-
-/** What {@link registerUser} refuses outright, which is only ever the caller's own input. */
-export type RegisterResult = MailedResult | { status: 'invalid-password' };
-
-/** The outcome of spending a mailed link. */
-export type ConsumeResult = { status: 'ok'; userId: number } | { status: 'invalid' };
-
-/** The outcome of setting a new password from a reset link. */
-export type ResetResult =
+/** The outcome of using a sign-up link or a reset link. */
+export type NewPasswordResult =
   | { status: 'ok'; userId: number; setCookie: string }
   | { status: 'invalid-token' }
   | { status: 'invalid-password' };
 
-/**
- * The outcome of a sign-in attempt.
- *
- * `refused` covers an unknown address AND a wrong password, which is what keeps
- * this from being a list of who holds an account. `unconfirmed` is only ever
- * reached with the correct password. See {@link signIn}.
- */
-export type SignInResult =
-  | { status: 'ok'; user: SelectUser }
-  | { status: 'unconfirmed' }
-  | { status: 'refused' };
+/** The outcome of a sign-in attempt. One refusal for every cause, see {@link signIn}. */
+export type SignInResult = { status: 'ok'; user: SelectUser } | { status: 'refused' };
 
 /** The outcome of closing an account. */
 export type DeleteResult = { status: 'ok' } | { status: 'wrong-password' };
@@ -100,132 +106,119 @@ export type DeleteResult = { status: 'ok' } | { status: 'wrong-password' };
 /** The outcome of changing a password while signed in. */
 export type ChangeResult = { status: 'ok'; setCookie: string } | { status: 'wrong-password' } | { status: 'invalid-password' };
 
-/**
- * Creates an account and mails the confirmation link.
- *
- * IT ANSWERS `mailed` FOR AN ADDRESS THAT IS ALREADY ON FILE. An unconfirmed
- * one is mailed a fresh link, which is the useful behaviour for the reader who
- * lost the first mail; a confirmed one is mailed nothing at all, and the screen
- * says the same sentence either way. The only refusal is a password this
- * installation will not accept, which is the caller's own input and reveals
- * nothing about anybody else.
- *
- * @param input.email the address as typed.
- * @param input.password the password as typed.
- * @param input.mail the language and origin for the confirmation mail.
- * @returns `mailed`, or `invalid-password` for a password under the floor.
- */
-export async function registerUser(input: { email: string; password: string; mail: MailContext }): Promise<RegisterResult> {
-  if (!isAcceptablePassword(input.password)) return { status: 'invalid-password' };
+/** Asks for a sign-up link. The mail is written after the answer. */
+export async function requestSignUp(input: SignUpInput): Promise<SignUpAnswer> {
+  if (CONFIG.signUp.mode !== 'open') return 'closed';
 
-  const email = normalizeEmail(input.email);
   const db = getRawDb();
-  const existing = await db.query.users.findFirst({ where: eq(users.email, email) });
-
-  if (existing) {
-    // Already confirmed: nothing to send, and nothing to say that the screen
-    // does not already say to a stranger.
-    if (existing.emailVerifiedAt !== null) return { status: 'mailed' };
-    await mailVerification({ user: existing, mail: input.mail });
-    return { status: 'mailed' };
+  const at = new Date();
+  if (input.trap !== '') {
+    await countFormRefusal(db, { kind: 'trap', at });
+    // The robot is told what everybody is told. A refusal would teach it.
+    return 'on-its-way';
+  }
+  const form = readFormToken(input.formToken, at);
+  if (form === null) {
+    await countFormRefusal(db, { kind: 'token', at });
+    return 'form-refused';
   }
 
-  const [created] = await db
-    .insert(users)
-    .values({ email, passwordHash: await bcrypt.hash(input.password, BCRYPT_COST) })
-    .returning();
-  if (!created) throw new Error('Could not create the user row.');
+  const refusal = await takeSignUpMail(db, { email: input.email, network: input.network, form, at });
+  switch (refusal) {
+    case null:
+      afterTheAnswer(() => mailSignUpLink({ email: input.email, language: input.language }));
+      return 'on-its-way';
+    case 'address':
+      return 'on-its-way';
+    case 'form':
+      return 'form-refused';
+    case 'network':
+      return 'network-busy';
+    case 'all':
+      if (await isFirstCapOfDay(db, at)) log.warn('signup_mail_cap_reached');
+      return 'closed-today';
+  }
+}
 
-  await mailVerification({ user: created, mail: input.mail });
-  return { status: 'mailed' };
+/** What {@link inviteToSignUp} hands to whoever invites. */
+export type Invitation = { status: 'invited'; url: string; expiresAt: Date } | { status: 'has-account' };
+
+/**
+ * A sign-up link for one address, for an operator to hand over. No mail goes out
+ * and no quota is touched, so it works on a day when sign-up is closed, and for
+ * an address that has had its three mails.
+ */
+export async function inviteToSignUp(input: { email: string; language: LanguageCode }): Promise<Invitation> {
+  const email = normalizeEmail(input.email);
+  if ((await findConfirmedUser(email)) !== null) return { status: 'has-account' };
+
+  const link = await createSignUpRequest(getRawDb(), { email, language: input.language, at: new Date() });
+  return { status: 'invited', url: mailedUrl({ path: VERIFY_PATH, token: link.token }), expiresAt: link.expiresAt };
+}
+
+/** The address a sign-up link was made for, or `null` for a link that does not work any more. It uses nothing up. */
+export function readSignUpLink(rawToken: string): Promise<string | null> {
+  return readSignUpRequest(getRawDb(), { token: rawToken, at: new Date() });
 }
 
 /**
- * Mails a fresh confirmation link to an address that has not confirmed one.
+ * Makes the account behind a sign-up link and signs its reader in.
  *
- * Same non-disclosure contract as {@link registerUser}: a confirmed address and
- * an unknown one both answer `mailed` and receive nothing.
- *
- * @param input.email the address as typed.
- * @param input.mail the language and origin for the mail.
- * @returns `mailed`, always.
+ * A LINK IS LOOKED UP BEFORE THE PASSWORD IS HASHED, because the hash is the
+ * expensive part and an invented token must not buy one.
  */
-export async function resendVerification(input: { email: string; mail: MailContext }): Promise<MailedResult> {
-  const user = await getRawDb().query.users.findFirst({ where: eq(users.email, normalizeEmail(input.email)) });
-  if (user && user.emailVerifiedAt === null) await mailVerification({ user, mail: input.mail });
-  return { status: 'mailed' };
-}
+export async function completeSignUp(input: {
+  rawToken: string;
+  password: string;
+  request: Request;
+}): Promise<NewPasswordResult> {
+  if (!isAcceptablePassword(input.password)) return { status: 'invalid-password' };
+  if ((await readSignUpLink(input.rawToken)) === null) return { status: 'invalid-token' };
 
-/**
- * Spends a confirmation link and marks the address confirmed.
- *
- * @param rawToken the token from the URL.
- * @returns the confirmed user's id, or `invalid` for a token that is used,
- *   expired or unknown.
- */
-export async function verifyEmailToken(rawToken: string): Promise<ConsumeResult> {
-  const consumed = await consumeToken({ rawToken, kind: 'verify' });
-  if (consumed.status !== 'ok') return consumed;
+  const passwordHash = await bcrypt.hash(input.password, BCRYPT_COST);
+  const at = new Date();
+  const userId = await confirmSignUp(getRawDb(), { token: input.rawToken, passwordHash, at });
+  if (userId === null) return { status: 'invalid-token' };
 
-  await getRawDb()
-    .update(users)
-    .set({ emailVerifiedAt: sql`now()` })
-    .where(and(eq(users.id, consumed.userId), isNull(users.emailVerifiedAt)));
-  return consumed;
+  log.info('Account made', { userId });
+  return { status: 'ok', userId, setCookie: await commitUserSession({ request: input.request, userId, issuedAt: at }) };
 }
 
 /**
  * The user behind an address and password.
  *
- * TWO REFUSALS ARE ONE ANSWER, AND THE THIRD IS NOT. An unknown address and a
- * wrong password both answer `refused`, so nothing here tells a stranger
- * whether an address is on file. An address that is on file, confirmed by the
- * CORRECT password and not yet verified, answers `unconfirmed`, because at that
- * point the caller has already proved they hold the password: telling them to
- * go and open the mailed link discloses nothing they did not just demonstrate,
- * and the alternative is a person with the right credentials being told, over
- * and over, that their password is wrong.
+ * ONE REFUSAL FOR EVERY CAUSE: an unknown address, a wrong password, and a row
+ * whose address was never confirmed. The last one is refused even with the right
+ * password. Anybody could write such a row for anybody's address, so knowing its
+ * password proves nothing, and the way on is a sign-up link, not this form.
  *
- * THE ORDER OF THE CHECKS IS THE WHOLE PROPERTY. The password is compared
- * BEFORE the confirmed state is read, and the bcrypt comparison runs even when
- * there is no row at all, so an unknown address and a wrong password cost the
- * same wall-clock time. Reading `emailVerifiedAt` first would answer
- * `unconfirmed` to somebody guessing, which IS an oracle.
+ * THE BCRYPT COMPARISON ALWAYS RUNS, also when there is no row at all, so the
+ * causes cost the same time as well. Without it "no such user" returns in
+ * microseconds and "wrong password" in ~80ms, which is an enumeration oracle
+ * with a stopwatch.
  *
  * @param input.email the address as typed.
  * @param input.password the password as typed.
- * @returns the user, an unconfirmed answer, or one refusal for two causes.
+ * @returns the user, or the one refusal.
  */
 export async function signIn(input: { email: string; password: string }): Promise<SignInResult> {
-  const user = await getRawDb().query.users.findFirst({ where: eq(users.email, normalizeEmail(input.email)) });
+  const user = await findUser(normalizeEmail(input.email));
+  const matches = await bcrypt.compare(input.password, user?.passwordHash ?? DUMMY_HASH);
 
-  // A DUMMY COMPARISON FOR AN UNKNOWN ADDRESS, so the answer takes the same
-  // time either way. Without it, "no such user" returns in microseconds and
-  // "wrong password" in ~80ms, which is an enumeration oracle with a stopwatch.
-  const hash = user?.passwordHash ?? DUMMY_HASH;
-  const matches = await bcrypt.compare(input.password, hash);
-
-  if (!user || !matches) return { status: 'refused' };
-  if (user.emailVerifiedAt === null) return { status: 'unconfirmed' };
+  if (user === undefined || !matches || user.emailVerifiedAt === null) return { status: 'refused' };
   return { status: 'ok', user };
 }
 
 /**
- * Mails a reset link, if the address is on file and confirmed.
+ * Asks for a reset link. It returns before anything is looked up, and the mail,
+ * if there is one, goes out on its own.
  *
- * @param input.email the address as typed.
- * @param input.mail the language and origin for the mail.
- * @returns `mailed`, always, whether or not anything was sent.
+ * Only a confirmed account is mailed. An address that never confirmed gets
+ * nothing here: a reset link would turn that row into an account, past the
+ * switch that closes sign-up.
  */
-export async function requestPasswordReset(input: { email: string; mail: MailContext }): Promise<MailedResult> {
-  const user = await getRawDb().query.users.findFirst({ where: eq(users.email, normalizeEmail(input.email)) });
-  if (!user || user.emailVerifiedAt === null) return { status: 'mailed' };
-
-  const token = await mintToken({ userId: user.id, kind: 'reset' });
-  const url = buildTokenUrl({ origin: input.mail.origin, path: RESET_PATH, token });
-  const message = resetPasswordTemplate(input.mail.t, { url });
-  await sendMail({ to: user.email, subject: message.subject, text: message.text });
-  return { status: 'mailed' };
+export function requestPasswordReset(input: { email: string; language: LanguageCode }): void {
+  afterTheAnswer(() => mailResetLink({ email: normalizeEmail(input.email), language: input.language }));
 }
 
 /**
@@ -245,15 +238,15 @@ export async function resetPassword(input: {
   rawToken: string;
   password: string;
   request: Request;
-}): Promise<ResetResult> {
+}): Promise<NewPasswordResult> {
   if (!isAcceptablePassword(input.password)) return { status: 'invalid-password' };
 
-  const consumed = await consumeToken({ rawToken: input.rawToken, kind: 'reset' });
-  if (consumed.status !== 'ok') return { status: 'invalid-token' };
+  const userId = await consumeResetToken(input.rawToken);
+  if (userId === null) return { status: 'invalid-token' };
 
-  const issuedAt = await writeNewPassword({ userId: consumed.userId, password: input.password });
-  const setCookie = await commitUserSession({ request: input.request, userId: consumed.userId, issuedAt });
-  return { status: 'ok', userId: consumed.userId, setCookie };
+  const issuedAt = await writeNewPassword({ userId, password: input.password });
+  const setCookie = await commitUserSession({ request: input.request, userId, issuedAt });
+  return { status: 'ok', userId, setCookie };
 }
 
 /**
@@ -325,43 +318,131 @@ export async function deleteAccount(input: { userId: number; password: string })
  */
 const DUMMY_HASH = bcrypt.hashSync('this password authenticates nobody', BCRYPT_COST);
 
-/** Mints a token row and returns the raw value, which exists nowhere else afterwards. */
-async function mintToken(input: { userId: number; kind: UserTokenKind }): Promise<string> {
+function findUser(email: string): Promise<SelectUser | undefined> {
+  return getRawDb().query.users.findFirst({ where: eq(users.email, email) });
+}
+
+/** A user who may be told that they exist. */
+async function findConfirmedUser(email: string): Promise<SelectUser | null> {
+  const user = await findUser(email);
+  return user === undefined || user.emailVerifiedAt === null ? null : user;
+}
+
+/**
+ * The link of a mail. It starts with `APP_URL` and never with the host of the
+ * request: whoever sends the request writes that host, and could have our mail
+ * point at a page of their own.
+ */
+function mailedUrl(input: { path: string; token: string }): string {
+  return buildTokenUrl({ origin: CONFIG.app.url, ...input });
+}
+
+/** The mails that are being written right now. Only a test waits for them. */
+const underway = new Set<Promise<void>>();
+
+/**
+ * Does the part of a request whose length would give something away, without
+ * keeping the answer waiting.
+ *
+ * A FAILURE IS LOGGED AND NOT RETRIED. The reader has their answer already, and a
+ * queue would be a second thing that can be wrong about whether a mail went out.
+ * The log names no address.
+ */
+function afterTheAnswer(work: () => Promise<void>): void {
+  const task = tryOnce(work).finally(() => underway.delete(task));
+  underway.add(task);
+}
+
+async function tryOnce(work: () => Promise<void>): Promise<void> {
+  try {
+    await work();
+  } catch (cause) {
+    // The text of a mail service can repeat the address it refused, so only its code is logged.
+    const reason = cause instanceof MailError ? cause.code : String(cause);
+    log.error('A mail did not go out', { reason });
+  }
+}
+
+/** Resolves when no mail is being written. For tests. */
+export async function mailsSettled(): Promise<void> {
+  await Promise.all(underway);
+}
+
+/** The sign-up link, or the news that there is an account already. Both come out of the same quota. */
+async function mailSignUpLink({ email, language }: { email: string; language: LanguageCode }): Promise<void> {
+  const t = getServerT(language);
+  if ((await findConfirmedUser(email)) !== null) {
+    await sendMail({ to: email, ...existingAccountTemplate(t, { url: new URL(SIGN_IN_PATH, CONFIG.app.url).href }) });
+    return;
+  }
+
+  const db = getRawDb();
+  const link = await createSignUpRequest(db, { email, language, at: new Date() });
+  await sendMail({ to: email, ...verifyEmailTemplate(t, { url: mailedUrl({ path: VERIFY_PATH, token: link.token }) }) });
+  await markMailed(db, { id: link.id, at: new Date() });
+}
+
+async function mailResetLink({ email, language }: { email: string; language: LanguageCode }): Promise<void> {
+  const user = await findConfirmedUser(email);
+  if (user === null) return;
+
+  const refusal = await takeResetMail(getRawDb(), { email, at: new Date() });
+  if (refusal !== null) {
+    log.warn('A reset mail was held back by its quota', { userId: user.id, refusal });
+    return;
+  }
+  const token = await mintResetToken(user.id);
+  await sendMail({ to: email, ...resetPasswordTemplate(getServerT(language), { url: mailedUrl({ path: RESET_PATH, token }) }) });
+}
+
+/** Writes a reset token and returns the raw value, which exists nowhere else afterwards. */
+async function mintResetToken(userId: number): Promise<string> {
   const token = generateToken();
   await getRawDb().insert(userTokens).values({
-    userId: input.userId,
-    kind: input.kind,
+    userId,
+    kind: 'reset',
     tokenHash: hashToken(token),
-    expiresAt: expiryFor({ kind: input.kind, now: new Date() }),
+    expiresAt: expiryFor({ kind: 'reset', now: new Date() }),
   });
   return token;
 }
 
 /**
- * Spends a token, atomically.
+ * Spends a reset token, atomically, and returns its user.
  *
  * ONE STATEMENT. The "unused and unexpired" test is in the WHERE clause and the
  * row is stamped in the same UPDATE, so two concurrent clicks on the same link
  * cannot both succeed: exactly one of them matches a row.
+ *
+ * ONLY FOR A CONFIRMED USER, whatever the token says. No such token is written
+ * for anybody else, and a row that was written some other way opens nothing.
+ *
+ * Tokens of the kind `verify` still lie in this table from the old sign-up.
+ * Nothing reads them, so the links in those mails are dead.
  */
-async function consumeToken(input: { rawToken: string; kind: UserTokenKind }): Promise<ConsumeResult> {
-  const [row] = await getRawDb()
+async function consumeResetToken(rawToken: string): Promise<number | null> {
+  const db = getRawDb();
+  const confirmedOwner = db
+    .select({ id: users.id })
+    .from(users)
+    .where(and(eq(users.id, userTokens.userId), isNotNull(users.emailVerifiedAt)));
+  const [row] = await db
     .update(userTokens)
     .set({ usedAt: sql`now()` })
     .where(
       and(
-        eq(userTokens.tokenHash, hashToken(input.rawToken)),
-        eq(userTokens.kind, input.kind),
+        eq(userTokens.tokenHash, hashToken(rawToken)),
+        eq(userTokens.kind, 'reset'),
         isNull(userTokens.usedAt),
         sql`${userTokens.expiresAt} > now()`,
+        exists(confirmedOwner),
       ),
     )
     .returning({ userId: userTokens.userId });
 
   // Used, expired or never existed. The three are one answer on purpose: a
   // caller that could tell them apart would be telling an attacker too.
-  if (!row) return { status: 'invalid' };
-  return { status: 'ok', userId: row.userId };
+  return row?.userId ?? null;
 }
 
 /** Writes the new hash and moves the session epoch. Returns the instant the caller's fresh session must carry. */
@@ -372,13 +453,4 @@ async function writeNewPassword(input: { userId: number; password: string }): Pr
     .set({ passwordHash: await bcrypt.hash(input.password, BCRYPT_COST), passwordChangedAt })
     .where(eq(users.id, input.userId));
   return passwordChangedAt;
-}
-
-/** Mints a confirmation token and mails its link. Never told the caller whether it ran. */
-async function mailVerification(input: { user: SelectUser; mail: MailContext }): Promise<void> {
-  const token = await mintToken({ userId: input.user.id, kind: 'verify' });
-  const url = buildTokenUrl({ origin: input.mail.origin, path: VERIFY_PATH, token });
-  const message = verifyEmailTemplate(input.mail.t, { url });
-  await sendMail({ to: input.user.email, subject: message.subject, text: message.text });
-  log.info('Confirmation mail sent', { userId: input.user.id });
 }

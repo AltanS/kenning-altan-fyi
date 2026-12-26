@@ -3,8 +3,7 @@
  *
  * ANONYMOUS IS A NORMAL STATE HERE, and this screen reports it rather than
  * ending it. Its loader never redirects, which is what lets the shell link to
- * it from every screen and what lets a signed-out reader still export the data
- * their own device holds.
+ * it from every screen.
  *
  * WHAT LEFT THIS SCREEN IN M191. The sign-in name, the device list, the
  * recovery code and the "resume syncing" unlock card were all parts of the
@@ -21,12 +20,12 @@
  * whether they meant it. The password alone was the whole gate until now, which
  * turned one mis-aimed tap into a deleted account.
  */
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Form, redirect, useNavigation, type MetaFunction } from 'react-router';
 import { useTranslation } from 'react-i18next';
 
 import type { Route } from './+types/account';
-import { AuthCard, AuthField, AuthNotice } from '#app/components/account/auth-card';
+import { AUTH_BUTTON_CLASSES, AuthField, AuthNotice, AuthRowLink, AuthSheet } from '#app/components/account/auth-card';
 import { ExportDataButton } from '#app/components/account/export-data-button';
 import { ConfirmAction } from '#app/components/confirm-action';
 import { NeedsConnectionBoundary } from '#app/components/needs-connection-boundary';
@@ -34,10 +33,12 @@ import { Button, buttonVariants } from '#app/components/ui/button';
 import { Input } from '#app/components/ui/input';
 import { Label } from '#app/components/ui/label';
 import { Link } from '#app/components/link';
+import { CONFIG } from '#app/config';
 import { documentTitle, metaLanguage } from '#app/i18n/meta-title';
 import { requestT } from '#app/i18n/request-t';
 import { MIN_PASSWORD_LENGTH } from '#app/lib/auth/password-rule';
 import { SIGN_IN_PATH, SIGN_UP_PATH } from '#app/lib/auth/paths';
+import type { SignUpMode } from '#app/lib/shell/contract';
 import { changePassword, deleteAccount } from '#app/services/auth.server';
 import { resolveUser } from '#app/middleware/auth';
 import { redirectWithToast } from '#app/utils/toast.server';
@@ -60,9 +61,9 @@ type AccountResult =
   | { status: 'delete-wrong-password'; success: false; error: string };
 
 /** Anonymous is a NORMAL state here: this screen reports it rather than ending it. */
-export async function loader({ request }: Route.LoaderArgs): Promise<{ email: string | null }> {
+export async function loader({ request }: Route.LoaderArgs): Promise<{ email: string | null; mode: SignUpMode }> {
   const user = await resolveUser(request);
-  return { email: user?.email ?? null };
+  return { email: user?.email ?? null, mode: CONFIG.signUp.mode };
 }
 
 export async function action({ request }: Route.ActionArgs): Promise<Response | AccountResult> {
@@ -122,42 +123,14 @@ export default function AccountRoute({ loaderData, actionData }: Route.Component
   const isSigningOut = isNavigating && navigation.formAction?.endsWith('/sign-out') === true;
   const isChangingPassword = isNavigating && !isSigningOut;
 
-  if (email === null) {
-    return (
-      <div className="mx-auto flex w-full max-w-2xl flex-col gap-6">
-        <AuthCard title={t('account.title')} headingLevel="h2" description={t('account.signedOutBody')}>
-          <div className="flex flex-wrap items-center gap-4">
-            <Link to={SIGN_UP_PATH} className={buttonVariants()}>
-              {t('account.createAction')}
-            </Link>
-            <Link to={SIGN_IN_PATH} className="text-sm underline underline-offset-4 hover:text-foreground">
-              {t('account.signInAction')}
-            </Link>
-          </div>
-        </AuthCard>
-        {/* NO EXPORT CARD FOR A SIGNED-OUT READER, and it is not a feature
-            being withheld. Every screen that writes to the device is gated, so
-            somebody without an account has nothing on it to export, and
-            somebody who just signed out had it wiped. What the card is not free
-            of is a side effect: the check it runs on mount OPENS
-            `translate-primary` in IndexedDB, which re-creates the database
-            sign-out just deleted. */}
-      </div>
-    );
-  }
+  if (email === null) return <SignedOut mode={loaderData.mode} />;
 
   return (
-    <div className="mx-auto flex w-full max-w-2xl flex-col gap-6">
-      <section className="rounded-xl border bg-card p-6">
-        <h2 className="font-display text-base font-semibold">{t('account.title')}</h2>
-        <p className="mt-2 text-sm text-muted-foreground">{t('account.signedInBody')}</p>
-        <p className="mt-4 font-mono text-sm">{email}</p>
-      </section>
+    <div className="mx-auto w-full max-w-md">
+      <AccountSection title={email} body={t('account.signedInBody')} />
 
-      <section className="rounded-xl border bg-card p-6">
-        <h2 className="font-display text-base font-semibold">{t('account.changePasswordTitle')}</h2>
-        <p className="mt-2 text-sm text-muted-foreground">{t('account.changePasswordBody')}</p>
-        <Form method="post" className="mt-6 flex flex-col gap-5">
+      <AccountSection title={t('account.changePasswordTitle')} body={t('account.changePasswordBody')}>
+        <Form method="post" className="flex flex-col gap-5">
           <AuthField
             name="current"
             label={t('account.currentPasswordLabel')}
@@ -182,32 +155,69 @@ export default function AccountRoute({ loaderData, actionData }: Route.Component
           {actionData?.status === 'invalid-password' && (
             <AuthNotice>{t('account.passwordTooShort', { min: MIN_PASSWORD_LENGTH })}</AuthNotice>
           )}
-          <Button type="submit" className="self-start" pending={isChangingPassword}>
+          <Button type="submit" className={AUTH_BUTTON_CLASSES} pending={isChangingPassword}>
             {isChangingPassword ? t('account.changingPassword') : t('account.changePasswordSubmit')}
           </Button>
         </Form>
-      </section>
+      </AccountSection>
 
-      <ExportCard />
+      {/* The export draws its own heading and frame, and Settings shows the same one. */}
+      <div className="border-t py-6">
+        <ExportDataButton />
+      </div>
 
-      <section className="rounded-xl border bg-card p-6">
-        <h2 className="font-display text-base font-semibold">{t('account.signOutTitle')}</h2>
-        <p className="mt-2 text-sm text-muted-foreground">{t('account.signOutBody')}</p>
+      <AccountSection title={t('account.signOutTitle')} body={t('account.signOutBody')}>
         {/* Posts to `/sign-out`, which syncs once and then empties this device.
             The wipe is why the sentence above warns rather than reassures. */}
-        <Form method="post" action="/sign-out" className="mt-4">
-          <Button type="submit" variant="outline" pending={isSigningOut}>
+        <Form method="post" action="/sign-out" className="flex flex-col">
+          <Button type="submit" variant="outline" className={AUTH_BUTTON_CLASSES} pending={isSigningOut}>
             {isSigningOut ? t('account.signingOut') : t('account.signOutAction')}
           </Button>
         </Form>
-      </section>
+      </AccountSection>
 
-      <section className="rounded-xl border bg-card p-6">
-        <h2 className="font-display text-base font-semibold">{t('account.deleteTitle')}</h2>
-        <p className="mt-2 text-sm text-muted-foreground">{t('account.deleteBody')}</p>
+      <AccountSection title={t('account.deleteTitle')} body={t('account.deleteBody')}>
         <DeleteAccountForm />
-      </section>
+      </AccountSection>
     </div>
+  );
+}
+
+/**
+ * The page for a reader without an account.
+ *
+ * NO EXPORT HERE. What an account-less reader has is on the device, and Settings
+ * exports it. The check that the export runs when it appears also OPENS the
+ * local database, which would re-create the one that signing out just deleted.
+ */
+function SignedOut({ mode }: { mode: SignUpMode }) {
+  const { t } = useTranslation();
+  return (
+    <AuthSheet
+      title={t('account.signedOutLabel')}
+      headingLevel="h2"
+      description={t('account.signedOutBody')}
+      footer={
+        mode === 'open' ?
+          <AuthRowLink to={SIGN_UP_PATH} label={t('account.createAction')} hint={t('account.noAccountPrompt')} />
+        : undefined
+      }
+    >
+      <Link to={SIGN_IN_PATH} className={buttonVariants({ className: AUTH_BUTTON_CLASSES })}>
+        {t('account.signInAction')}
+      </Link>
+    </AuthSheet>
+  );
+}
+
+/** One ruled block of the page. */
+function AccountSection({ title, body, children }: { title: string; body: string; children?: ReactNode }) {
+  return (
+    <section className="border-t py-6 first:border-t-0 first:pt-2">
+      <h2 className="break-words font-display text-lg font-semibold tracking-tight">{title}</h2>
+      <p className="mt-2 text-sm text-muted-foreground">{body}</p>
+      {children !== undefined && <div className="mt-5">{children}</div>}
+    </section>
   );
 }
 
@@ -229,7 +239,7 @@ function DeleteAccountForm() {
   const [password, setPassword] = useState('');
 
   return (
-    <div className="mt-6 flex flex-col gap-5">
+    <div className="flex flex-col gap-5">
       <div className="flex flex-col gap-2">
         <Label htmlFor="deleteCurrent">{t('account.currentPasswordLabel')}</Label>
         <Input
@@ -238,13 +248,14 @@ function DeleteAccountForm() {
           type="password"
           required
           autoComplete="current-password"
+          className="min-h-11 bg-background"
           value={password}
           onChange={(event) => setPassword(event.target.value)}
         />
       </div>
       <ConfirmAction
         trigger={
-          <Button type="button" variant="destructive" className="self-start" disabled={password === ''}>
+          <Button type="button" variant="destructive" className={AUTH_BUTTON_CLASSES} disabled={password === ''}>
             {t('account.deleteSubmit')}
           </Button>
         }
@@ -257,21 +268,6 @@ function DeleteAccountForm() {
         cancelText={t('favourites.removeCancel')}
       />
     </div>
-  );
-}
-
-/** The export, which works signed in and signed out alike: it reads this device, never the server. */
-function ExportCard() {
-  const { t } = useTranslation();
-
-  return (
-    <section className="rounded-xl border bg-card p-6">
-      <h2 className="font-display text-base font-semibold">{t('account.exportTitle')}</h2>
-      <p className="mt-2 text-sm text-muted-foreground">{t('account.exportBody')}</p>
-      <div className="mt-4">
-        <ExportDataButton />
-      </div>
-    </section>
   );
 }
 

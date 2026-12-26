@@ -6,14 +6,14 @@ import { listRow, newReader, read, send } from './harness';
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { and, count, eq, sql, sum } from 'drizzle-orm';
+import { and, eq, sql, sum } from 'drizzle-orm';
 
 import { HISTORY_KEEP } from '../../../app/lib/store/ports';
 import { ROW_BYTES, SYNC_LIMITS, type SyncCollection, type WirePayload, type WireRow } from '../../../app/lib/sync/wire';
 import { pushRows } from '../../../app/models/sync-rows.server';
 import * as pushRoute from '../../../app/routes/api.v2.sync.push';
 import { getRawDb } from '../../../drizzle/db';
-import { searchHistory, syncRows, syncUsers } from '../../../drizzle/schema';
+import { searchHistory, syncRows, syncUsers, type SelectSyncUser } from '../../../drizzle/schema';
 import type { TestUserSession } from '../../fixtures/user-session';
 import { pushAnswer, refusal } from './schemas';
 
@@ -40,11 +40,27 @@ function stored(reader: TestUserSession, collection: SyncCollection = 'lists') {
 async function assertCountersMatch(reader: TestUserSession): Promise<void> {
   const db = getRawDb();
   const [real] = await db
-    .select({ rows: count(), bytes: sum(syncRows.payloadBytes).mapWith(Number) })
+    .select({
+      rows: sql`count(*) FILTER (WHERE NOT ${syncRows.deleted})`.mapWith(Number),
+      tombstones: sql`count(*) FILTER (WHERE ${syncRows.deleted})`.mapWith(Number),
+      bytes: sum(syncRows.payloadBytes).mapWith(Number),
+    })
     .from(syncRows)
     .where(eq(syncRows.userId, reader.userId));
   const [account] = await db.select().from(syncUsers).where(eq(syncUsers.userId, reader.userId));
-  assert.deepEqual({ rows: account?.rowCount, bytes: account?.payloadBytes }, { rows: real?.rows, bytes: real?.bytes });
+  assert.deepEqual(
+    { rows: account?.rowCount, tombstones: account?.tombstoneCount, bytes: account?.payloadBytes },
+    real,
+  );
+}
+
+/** Puts the counters of an account at their limits, without a hundred thousand rows. */
+async function fill(reader: TestUserSession, counters: Partial<SelectSyncUser>): Promise<void> {
+  await getRawDb().update(syncUsers).set(counters).where(eq(syncUsers.userId, reader.userId));
+}
+
+function deletedList(id: string, l: number): WireRow {
+  return { ...listRow(id, { l }), del: true, p: null };
 }
 
 const at = Date.UTC(2026, 11, 1, 10);
@@ -256,6 +272,40 @@ describe('POST /api/v2/sync/push', () => {
       assert.deepEqual(answer, { status: 413, body: { error: 'account-full' } });
       assert.equal((await stored(reader)).length, 1);
     }
+  });
+
+  it('lets a full account get smaller, and then grow again', async () => {
+    const reader = await newReader();
+    await accepted(reader, [listRow('one', { name: 'a long name' }), listRow('two')]);
+    await fill(reader, { rowCount: SYNC_LIMITS.accountRows, payloadBytes: SYNC_LIMITS.accountBytes });
+
+    assert.equal((await push(reader, [listRow('three')])).status, 413);
+    assert.equal((await push(reader, [listRow('two', { l: 2, name: 'longer' })])).status, 413);
+    await accepted(reader, [listRow('one', { l: 2, name: 'short' })]);
+    await accepted(reader, [deletedList('one', 3)]);
+    // The delete made room for one row, so it is taken, and the next is not.
+    await getRawDb().update(syncUsers).set({ payloadBytes: 0 }).where(eq(syncUsers.userId, reader.userId));
+    await accepted(reader, [listRow('three')]);
+    assert.equal((await push(reader, [listRow('four')])).status, 413);
+    assert.deepEqual((await stored(reader)).map(({ rowId }) => rowId), ['two', 'one', 'three']);
+  });
+
+  it('takes a batch back as a whole when it makes a full account larger', async () => {
+    const reader = await newReader();
+    const { after } = await accepted(reader, [listRow('one')]);
+    await fill(reader, { rowCount: SYNC_LIMITS.accountRows });
+    assert.equal((await push(reader, [deletedList('one', 2), listRow('two'), listRow('three')])).status, 413);
+    assert.deepEqual((await stored(reader)).map(({ rowId, deleted }) => ({ rowId, deleted })), [{ rowId: 'one', deleted: false }]);
+    const [account] = await getRawDb().select().from(syncUsers).where(eq(syncUsers.userId, reader.userId));
+    assert.equal(account?.lastSeq, after, 'the refused batch used up numbers');
+  });
+
+  it('has a limit for deleted rows too, which nobody can store without end', async () => {
+    const reader = await newReader();
+    await accepted(reader, [listRow('one')]);
+    await fill(reader, { tombstoneCount: SYNC_LIMITS.accountRows });
+    assert.equal((await push(reader, [deletedList('never seen', 1)])).status, 413);
+    await accepted(reader, [listRow('two')]);
   });
 
   it('keeps the newest lookups only', async () => {

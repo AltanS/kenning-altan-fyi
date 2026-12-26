@@ -91,6 +91,10 @@ export * from './schema/user-profiles';
 // JSON under a compare-and-swap version. Reached through `getRawDb()`.
 export * from './schema/sync';
 
+// Sign-up: links that were asked for or handed out, before there is a user.
+// Reached through `getRawDb()`.
+export * from './schema/signup-requests';
+
 // Sync version 2: one counter row per account and one row per synced row, with
 // the device's own stamp. It runs beside the document above, which only old app
 // builds still write. Reached through `getRawDb()`.

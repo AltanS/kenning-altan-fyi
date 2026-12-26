@@ -21,6 +21,8 @@
 
 import { requireEnv, optionalEnv, optionalBoolEnv, optionalIntEnv } from '@sprqvntrs/helpers';
 
+import type { SignUpMode } from '#app/lib/shell/contract';
+
 /**
  * Parses the `TRUST_PROXY` env var into a value suitable for Express's
  * `app.set('trust proxy', <value>)`. Deliberately polymorphic (matches
@@ -104,11 +106,27 @@ export const CONFIG = {
   },
 
   /**
+   * Who may make an account
+   *
+   * ONLY THE EXACT WORD `open` OPENS IT. A missing, empty or misspelled SIGN_UP
+   * means `invite`, so a forgotten setting cannot let the bots back in. In
+   * `invite` the page says that sign-up is closed, and `pnpm cli invite` prints
+   * a link. Read when it is asked for, so a test can turn it.
+   */
+  signUp: {
+    get mode(): SignUpMode {
+      return process.env.SIGN_UP === 'open' ? 'open' : 'invite';
+    },
+  },
+
+  /**
    * Transactional mail (M191)
    *
-   * Two mails exist: the address confirmation and the password reset. The
-   * transport is a plain `fetch` to pigeon's REST endpoint; without a key and a
-   * base URL, development logs the mail to the console instead of sending it.
+   * Three mails exist: the sign-up link, its answer for an address that already
+   * has an account, and the password reset. Their links start with `APP_URL`,
+   * never with the host of a request, which the caller chooses. The transport is
+   * a plain `fetch` to pigeon's REST endpoint; without a key and a base URL,
+   * development logs the mail to the console instead of sending it.
    */
   email: {
     // `kenning.altan.fyi` must be registered and verified as a sending domain

@@ -239,6 +239,13 @@
       "when": 1798287772144,
       "tag": "0033_overconfident_gravity",
       "breakpoints": true
+    },
+    {
+      "idx": 34,
+      "version": "7",
+      "when": 1798289519186,
+      "tag": "0034_strong_miss_america",
+      "breakpoints": true
     }
   ]
 }

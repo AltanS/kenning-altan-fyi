@@ -1,74 +1,93 @@
 /**
- * The one card every account screen is drawn in, and the three pieces that go
- * inside it.
+ * The one sheet every account screen is drawn on, and the pieces that go on it.
  *
- * IT IS CENTRED, AND THAT IS A FIX RATHER THAN A PREFERENCE. The forms these
- * screens replaced sat inside the app shell's normal content column, which is
- * left aligned under a full-width header, so a narrow form appeared pushed to
- * one side of an otherwise empty page. `mx-auto` with a `max-w-md` puts it
- * where a reader looks for it.
+ * A SHEET OF THE NOTEBOOK, NOT A CARD. The rest of the app is ruled rows on a
+ * white page, so these screens are too: a heading, the form between two ink
+ * rules, and below them the other ways to go, one ruled row each. Nothing here
+ * has a fill or a rounded frame except the controls themselves.
  *
- * SEVEN SCREENS, ONE SHAPE. Sign-up, confirm, sign-in, sign-out, forgot, reset
- * and the signed-out half of `/account` all render a heading, a sentence, a
- * short form and one line of small print. Sharing the shape is what keeps the
- * seventh from quietly drifting a heading level or a gap size away from the
- * first six.
+ * SIX SCREENS, ONE SHAPE. Sign-up, choose a password, sign-in, forgot, reset and
+ * the signed-out half of `/account`. Sharing the shape is what keeps the sixth
+ * from quietly drifting a heading level or a gap away from the first five.
  *
- * NO STATE, NO DATA, NO ROUTER. These are layout components: every screen owns
- * its own `<Form>`, its own action and its own copy. That is deliberate, and it
- * is why the file has no `useTranslation` call anywhere in it.
+ * NO STATE, NO DATA, NO COPY. These are layout components: every screen owns its
+ * own `<Form>`, its own action and its own words. That is deliberate, and it is
+ * why the file has no `useTranslation` call anywhere in it.
  */
 import type { ReactNode } from 'react';
+import { ArrowRight, TriangleAlert } from 'lucide-react';
 
+import { Link } from '#app/components/link';
 import { H1, H2 } from '#app/components/typography';
 import { Input } from '#app/components/ui/input';
 import { Label } from '#app/components/ui/label';
 
-export interface AuthCardProps {
+/** Every control on these screens is at least 44px high, because they are used with a thumb. */
+export const AUTH_BUTTON_CLASSES = 'min-h-11 w-full sm:w-auto sm:self-start';
+
+export interface AuthSheetProps {
   /** The heading. */
   title: string;
   /**
    * Which heading element the title is.
    *
    * `h1` BY DEFAULT, because the five doors render under `PublicWrapper`, which
-   * draws no page heading of its own, so this card IS the page. `/account` is
-   * the exception: it sits in the app shell, whose header already renders the
-   * route title as the page's `h1`, so it passes `h2` and the document keeps
-   * one top-level heading.
+   * draws no page heading of its own. `/account` is the exception: its chrome
+   * already renders the route title as the page's `h1`, so it passes `h2` and
+   * the document keeps one top-level heading.
    */
   headingLevel?: 'h1' | 'h2';
-  /** One sentence under the heading. Optional: a form that needs no explanation should carry none. */
+  /** One or two sentences under the heading. Optional: a form that needs no explanation should carry none. */
   description?: string;
-  /** Optional: a screen that only reports an outcome carries a heading and a sentence and nothing else. */
+  /** What stands between the two rules. A screen that only reports an outcome has none. */
   children?: ReactNode;
-  /** The small print under the card: the link to the other door, usually. */
+  /** The other ways to go, as {@link AuthRowLink} rows. */
   footer?: ReactNode;
 }
 
-/** One size for the card's heading, whichever element it turns out to be. */
-const HEADING_CLASSES = 'font-display text-lg font-semibold tracking-tight';
+/** One size for the heading, whichever element it turns out to be. */
+const HEADING_CLASSES = 'font-display text-2xl font-semibold tracking-tight';
 
-/** The centred card. */
-export function AuthCard({ title, headingLevel = 'h1', description, children, footer }: AuthCardProps) {
+export function AuthSheet({ title, headingLevel = 'h1', description, children, footer }: AuthSheetProps) {
   // THE VARIANTS ARE THE UNDECORATED ONES, not the defaults. `H1`'s default
   // carries `lg:text-5xl`, which `cn` cannot merge away with a base-breakpoint
-  // `text-lg`, so the card heading tripled in size on a wide screen; `H2`'s
-  // default carries `border-b pb-2`, which drew a rule across the card. Both
-  // are decisions those variants make for a document page, and this is a card.
+  // size, and `H2`'s default draws a rule of its own.
   const heading =
     headingLevel === 'h1' ?
       <H1 variant="subtlePageHeader" className={HEADING_CLASSES}>{title}</H1>
     : <H2 variant="subSectionHeader" className={HEADING_CLASSES}>{title}</H2>;
 
   return (
-    <div className="mx-auto flex w-full max-w-md flex-col gap-4">
-      <div className="rounded-xl border bg-card p-6">
-        {heading}
-        {description !== undefined && <p className="mt-2 text-sm text-muted-foreground">{description}</p>}
-        {children !== undefined && <div className="mt-6 flex flex-col gap-5">{children}</div>}
-      </div>
-      {footer !== undefined && <div className="text-center text-sm text-muted-foreground">{footer}</div>}
+    <div className="mx-auto w-full max-w-md">
+      {heading}
+      {description !== undefined && <p className="mt-2 text-muted-foreground">{description}</p>}
+      {children !== undefined && (
+        <div className="mt-6 flex flex-col gap-5 border-y border-brand-ink py-6">{children}</div>
+      )}
+      {footer !== undefined && (
+        <nav className={children === undefined ? 'mt-6 border-t border-brand-ink' : undefined}>{footer}</nav>
+      )}
     </div>
+  );
+}
+
+export interface AuthRowLinkProps {
+  to: string;
+  label: string;
+  /** One line under the label, for a way that needs a reason. */
+  hint?: string;
+}
+
+/** One ruled row that leads to another screen. The whole row is the link. */
+export function AuthRowLink({ to, label, hint }: AuthRowLinkProps) {
+  return (
+    <Link to={to} className="group flex min-h-14 items-center gap-4 border-b py-3">
+      <span className="min-w-0 flex-1">
+        <span className="block font-semibold underline-offset-4 group-hover:underline">{label}</span>
+        {hint !== undefined && <span className="block text-sm text-muted-foreground">{hint}</span>}
+      </span>
+      <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
+    </Link>
   );
 }
 
@@ -81,6 +100,8 @@ export interface AuthFieldProps {
   /** One line under the field. The password rule lives here rather than in an error nobody reads first. */
   hint?: string;
   defaultValue?: string;
+  /** Shown but not editable, for the address a link belongs to. A password manager stores it with the password. */
+  readOnly?: boolean;
 }
 
 /**
@@ -90,7 +111,8 @@ export interface AuthFieldProps {
  * submitted is the accessibility bug this shape cannot express, and every
  * screen here has at least two password inputs on it at some point.
  */
-export function AuthField({ name, label, type, autoComplete, hint, defaultValue }: AuthFieldProps) {
+export function AuthField({ name, label, type, autoComplete, hint, defaultValue, readOnly = false }: AuthFieldProps) {
+  const hintId = `${name}-hint`;
   return (
     <div className="flex flex-col gap-2">
       <Label htmlFor={name}>{label}</Label>
@@ -101,8 +123,11 @@ export function AuthField({ name, label, type, autoComplete, hint, defaultValue 
         required
         autoComplete={autoComplete}
         defaultValue={defaultValue}
+        readOnly={readOnly}
+        aria-describedby={hint === undefined ? undefined : hintId}
+        className="min-h-11 bg-background read-only:bg-muted"
       />
-      {hint !== undefined && <p className="text-xs text-muted-foreground">{hint}</p>}
+      {hint !== undefined && <p id={hintId} className="text-xs text-muted-foreground">{hint}</p>}
     </div>
   );
 }
@@ -111,12 +136,14 @@ export function AuthField({ name, label, type, autoComplete, hint, defaultValue 
  * The refusal line.
  *
  * `role="alert"` so a screen reader is told about it when it appears after a
- * submit, rather than only on the next deliberate read of the page.
+ * submit, rather than only on the next deliberate read of the page. The icon
+ * says "look here" to a reader who does not see the colour.
  */
 export function AuthNotice({ children }: { children: ReactNode }) {
   return (
-    <p role="alert" className="text-sm text-destructive">
-      {children}
+    <p role="alert" className="flex gap-3 rounded-lg border p-4 text-sm">
+      <TriangleAlert className="mt-0.5 size-4 shrink-0 text-warning" aria-hidden="true" />
+      <span className="min-w-0 flex-1">{children}</span>
     </p>
   );
 }

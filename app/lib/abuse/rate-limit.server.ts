@@ -171,6 +171,19 @@ function sessionValue(request: Request): string | null {
 }
 
 /**
+ * What a bucket counts. The names with `signup` and `reset` belong to the mail
+ * quota (`app/models/mail-quota.server.ts`), whose windows are not all an hour.
+ */
+export type CounterScope =
+  | 'ip'
+  | 'session'
+  | 'signup-form'
+  | 'signup-address-day'
+  | 'signup-address-total'
+  | 'signup-network-hour'
+  | 'reset-address-day';
+
+/**
  * The row key for one bucket.
  *
  * `sha256(pepper + ':' + scope + ':' + value)`, hex, truncated, behind a scope
@@ -186,9 +199,9 @@ function sessionValue(request: Request): string | null {
  * @param scope which kind of bucket this is.
  * @param value the raw address or the raw cookie value. It is hashed here and
  *   never stored, never logged and never returned anywhere else.
- * @returns `ip:<hash>` or `session:<hash>`.
+ * @returns the scope and the hash, for example `ip:<hash>`.
  */
-export function counterKey(scope: 'ip' | 'session', value: string): string {
+export function counterKey(scope: CounterScope, value: string): string {
   const digest = createHash('sha256').update(`${readPepper()}:${scope}:${value}`).digest('hex');
   return `${scope}:${digest.slice(0, KEY_HASH_LENGTH)}`;
 }

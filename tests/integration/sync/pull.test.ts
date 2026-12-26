@@ -1,7 +1,7 @@
 /**
  * What a pull hands out, page by page, and when it tells a device to start again.
  */
-import { listRow, newReader, read, send } from './harness';
+import { cli, listRow, newReader, read, send } from './harness';
 
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
@@ -105,6 +105,26 @@ describe('GET /api/v2/sync/pull', () => {
     const empty = await newReader();
     const lost = await read(await pull(empty, { since: '4', epoch }), epochChanged);
     assert.deepEqual(lost, { status: 409, body: { error: 'epoch-changed', epoch: null } });
+  });
+
+  it('makes every device start again when an operator has restored a backup', async () => {
+    const accounts: { reader: TestUserSession; epoch: string }[] = [];
+    for (const reader of [await newReader(), await newReader()]) {
+      const epoch = await given(reader, ['one', 'two', 'three']);
+      accounts.push({ reader, epoch });
+      // A device that was behind the backup. Nothing in the numbers tells it.
+      assert.equal((await pull(reader, { since: '1', epoch })).status, 200);
+    }
+
+    const { code, output } = await cli('account', 'rotate-epochs');
+    assert.equal(code, 0, output);
+    for (const { reader, epoch } of accounts) {
+      const { status, body } = await read(await pull(reader, { since: '1', epoch }), epochChanged);
+      assert.equal(status, 409);
+      assert.notEqual(body.epoch, epoch);
+      const again = await page(reader, { since: '0', epoch: body.epoch ?? '' });
+      assert.deepEqual(again.rows.map(({ id }) => id), ['one', 'two', 'three'], 'the rows themselves stay');
+    }
   });
 
   it('refuses a push that names another copy, and names an epoch that stays', async () => {

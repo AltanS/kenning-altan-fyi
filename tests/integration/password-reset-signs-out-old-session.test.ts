@@ -22,25 +22,25 @@
  * instant the column holds, which is what a real sign-in produces: a session no
  * older than the password it was opened with.
  *
- * ISOLATION. Every user is deleted by id in `after()`.
+ * ISOLATION. Every user is deleted by address in `after()`. The counters of the
+ * reset mails stay, under a hash, until the daily cleaning.
  */
 import { after, before, describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { eq } from 'drizzle-orm';
 
 import { closePool, db, poolInitialized } from '../../drizzle/db';
-import { users } from '../../drizzle/schema';
+import { signupRequests, users } from '../../drizzle/schema';
 import { resolveUser } from '../../app/middleware/auth';
 import {
   changePassword,
-  registerUser,
+  completeSignUp,
+  inviteToSignUp,
+  mailsSettled,
   requestPasswordReset,
   resetPassword,
   signIn,
-  verifyEmailToken,
 } from '../../app/services/auth.server';
-import { getServerT } from '../../app/emails/i18n.server';
-import { DEFAULT_LANGUAGE } from '../../app/i18n/language-prefs';
 import { commitUserSession } from '../../app/services/session.server';
 import {
   createMemoryTransport,
@@ -63,17 +63,16 @@ const NEW_PASSWORD = 'the second long password';
 const createdEmails: string[] = [];
 let transport: MemoryTransport;
 
-/**
- * The mail context a route hands the service: a real translator for the repo's
- * default language, not a stub. The copy is irrelevant to these cases; that the
- * templates can RENDER is not, and a stub would hide a missing key.
- */
-const mail = { t: getServerT(DEFAULT_LANGUAGE), origin: ORIGIN };
-
 function freshEmail(label: string): string {
   const email = `zzreset-${label}-${Date.now()}-${createdEmails.length}@example.invalid`;
   createdEmails.push(email);
   return email;
+}
+
+/** Asks for a reset and waits until its mail, which goes out after the answer, is written. */
+async function askForReset(email: string): Promise<void> {
+  requestPasswordReset({ email, language: 'en' });
+  await mailsSettled();
 }
 
 function tokenFromLastMail(): string {
@@ -94,8 +93,10 @@ function requestWithCookie(setCookie: string): Request {
 /** A confirmed, signed-in user, plus two cookies at the account's current epoch, standing for two devices. */
 async function seedSignedInUser(label: string): Promise<{ id: number; email: string; devices: string[] }> {
   const email = freshEmail(label);
-  await registerUser({ email, password: OLD_PASSWORD, mail });
-  await verifyEmailToken(tokenFromLastMail());
+  const invitation = await inviteToSignUp({ email, language: 'en' });
+  assert.ok(invitation.status === 'invited', 'the fixture address already had an account');
+  const rawToken = new URL(invitation.url).searchParams.get('token') ?? '';
+  await completeSignUp({ rawToken, password: OLD_PASSWORD, request: new Request(`${ORIGIN}/verify-email`) });
 
   const attempt = await signIn({ email, password: OLD_PASSWORD });
   assert.equal(attempt.status, 'ok', 'the fixture user could not sign in');
@@ -124,6 +125,7 @@ after(async () => {
   setTransportForTests(null);
   for (const email of createdEmails) {
     await db.delete(users).where(eq(users.email, email));
+    await db.delete(signupRequests).where(eq(signupRequests.email, email));
   }
   await poolInitialized;
   await closePool();
@@ -140,7 +142,7 @@ describe('a reset ends the other sessions', () => {
     assert.equal((await resolveUser(requestWithCookie(phone)))?.id, account.id);
     assert.equal((await resolveUser(requestWithCookie(laptop)))?.id, account.id);
 
-    await requestPasswordReset({ email: account.email, mail });
+    await askForReset(account.email);
     const result = await resetPassword({
       rawToken: tokenFromLastMail(),
       password: NEW_PASSWORD,
@@ -160,7 +162,7 @@ describe('a reset ends the other sessions', () => {
 
   it('replaces the password rather than adding one', { skip: !DB_HOST ? 'DB_HOST not set' : false }, async () => {
     const account = await seedSignedInUser('replaced');
-    await requestPasswordReset({ email: account.email, mail });
+    await askForReset(account.email);
     await resetPassword({
       rawToken: tokenFromLastMail(),
       password: NEW_PASSWORD,
@@ -181,7 +183,7 @@ describe('a reset ends the other sessions', () => {
 
   it('spends a reset link once, so two clicks cannot set two passwords', { skip: !DB_HOST ? 'DB_HOST not set' : false }, async () => {
     const account = await seedSignedInUser('once');
-    await requestPasswordReset({ email: account.email, mail });
+    await askForReset(account.email);
     const token = tokenFromLastMail();
 
     const first = await resetPassword({
@@ -204,15 +206,15 @@ describe('a reset ends the other sessions', () => {
     );
   });
 
-  it('mails nothing for an address nobody holds, and says so either way', { skip: !DB_HOST ? 'DB_HOST not set' : false }, async () => {
+  it('mails nothing for an address nobody holds', { skip: !DB_HOST ? 'DB_HOST not set' : false }, async () => {
     const account = await seedSignedInUser('unknown-address');
     transport.clear();
 
-    const known = await requestPasswordReset({ email: account.email, mail });
+    // The route answers before either of these runs, so there is no answer to compare.
+    await askForReset(account.email);
     const sentForKnown = transport.messages.length;
-    const unknown = await requestPasswordReset({ email: 'zznobody@example.invalid', mail });
+    await askForReset('zznobody@example.invalid');
 
-    assert.deepEqual(known, unknown, 'the two answers differ, so this form is an enumeration oracle');
     assert.equal(sentForKnown, 1, 'a known address was mailed nothing');
     assert.equal(transport.messages.length, 1, 'an unknown address was mailed something');
   });

@@ -50,8 +50,13 @@ export const syncUsers = pgTable('sync_users', {
   epoch: uuid('epoch').defaultRandom().notNull(),
   /** The last number given out. A push takes the lock on this row before it reads it. */
   lastSeq: bigint('last_seq', { mode: 'number' }).default(0).notNull(),
-  /** How many rows and payload bytes this account holds. Kept in step by every push, for the account limit. */
+  /**
+   * What this account holds, kept in step by every push, for the account limit.
+   * Live rows and deleted ones are counted apart: with one number for both, a
+   * reader at the limit could delete everything and still be at the limit.
+   */
   rowCount: integer('row_count').default(0).notNull(),
+  tombstoneCount: integer('tombstone_count').default(0).notNull(),
   payloadBytes: bigint('payload_bytes', { mode: 'number' }).default(0).notNull(),
   /** When the old tables were copied into `sync_rows`. NULL means not yet. The copy may safely run again. */
   carriedOverAt: timestamp('carried_over_at', { withTimezone: true }),
