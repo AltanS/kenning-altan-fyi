@@ -1,7 +1,9 @@
 import type { Lang } from '#app/lib/lang';
-import { baseLetters, joinedLetters, normalise, readings, unmarked } from '#app/lib/tutor/check/normalise';
+import { baseLetters, hasTurkishKeyboard, isAllCapitals, joinedLetters, normalise, readings, unmarked } from '#app/lib/tutor/check/normalise';
 import { spellDigits } from '#app/lib/tutor/check/numbers';
+import { isSwappedEi } from '#app/lib/tutor/check/spelling';
 import { isFingerSlip, isOneTypo } from '#app/lib/tutor/check/typo';
+import { isWrongPair } from '#app/lib/tutor/check/word-pairs';
 import type { Slip } from '#app/lib/tutor/types';
 
 export interface CompareOptions {
@@ -19,24 +21,43 @@ export interface Match {
 }
 
 /**
- * A mark may be left off, never added: "u" for "ü" is a keyboard, "ü" for "u" is another word.
- * Turkish ı and ü carry vowel harmony: a learner who typed one of ı, ö or ü has the keys, so leaving
- * ı or ü off is then a mistake. A first letter is free both ways, because of the capital "I".
+ * The marked letters that were left off, when that is all that differs. null for any other difference,
+ * a mark that was added included: "u" for "ü" is a keyboard, "ü" for "u" is another word.
  */
-function onlyDropsMarks({ word, raw, lang, hasTurkishVowels }: { word: string; raw: string; lang: Lang; hasTurkishVowels: boolean }): boolean {
+function leftOffMarks({ word, raw, lang }: { word: string; raw: string; lang: Lang }): string[] | null {
   const typed = unmarked(word, lang);
   const base = unmarked(baseLetters(raw, lang), lang);
   const full = unmarked(normalise(raw, lang), lang);
-  if (typed.length !== full.length || full.length !== base.length) return typed === base;
-  return [...typed].every((letter, index) => {
+  if (typed.length !== full.length || full.length !== base.length) return typed === base ? [] : null;
+  const leftOff: string[] = [];
+  for (const [index, letter] of [...typed].entries()) {
     const want = full[index] ?? '';
-    if (letter === want || (index === 0 && lang === 'tr' && letter === 'ı' && want === 'i')) return true;
-    return letter === base[index] && !(hasTurkishVowels && (want === 'ı' || want === 'ü'));
-  });
+    // A first "ı" for "i" is the capital "I" of another keyboard, written small.
+    if (letter === want || (index === 0 && lang === 'tr' && letter === 'ı' && want === 'i')) continue;
+    if (letter !== base[index]) return null;
+    leftOff.push(want);
+  }
+  return leftOff;
 }
 
-/** Letter and typing slips are judged word by word, and only where the word is not another real word. */
-function compareWords({ given, key, options, hasTurkishVowels }: { given: string; key: string; options: CompareOptions; hasTurkishVowels: boolean }): Match | null {
+/**
+ * True when the learner had the key for a mark that is missing: a Turkish keyboard has them all, and a
+ * typed "ö", "ü" or "ç" proves that letter.
+ */
+function couldType({ letter, typed, lang }: { letter: string; typed: string; lang: Lang }): boolean {
+  if (lang !== 'tr') return false;
+  return hasTurkishKeyboard(typed) || ('öüç'.includes(letter) && typed.toLocaleLowerCase('tr').includes(letter));
+}
+
+interface WordsInput {
+  typed: string;
+  given: string;
+  key: string;
+  options: CompareOptions;
+}
+
+/** Letter and typing slips are judged word by word. */
+function compareWords({ typed, given, key, options }: WordsInput): Match | null {
   const { lang, allowTypo, knownForms } = options;
   const givenWords = given.split(' ');
   const targets = normalise(key, lang).split(' ');
@@ -47,28 +68,57 @@ function compareWords({ given, key, options, hasTurkishVowels }: { given: string
   const pairs = givenWords
     .map((word, index) => ({ word, want: targets[index] ?? '', raw: keyWords[index] ?? '' }))
     .filter(({ word, want }) => unmarked(word, lang) !== unmarked(want, lang));
+  const marks = pairs.map(({ word, raw }) => leftOffMarks({ word, raw, lang }));
+  // A left-off mark is judged before the word list: that the bare form is a word too makes it no miss.
+  if (marks.every((leftOff) => leftOff !== null)) {
+    return marks.flat().some((letter) => couldType({ letter, typed, lang })) ? null : { slip: 'letter' };
+  }
+  // A typo that makes another real word is no typo.
   if (pairs.some(({ word }) => knownForms.has(word))) return null;
-  const isBase = pairs.every(({ word, raw }) => onlyDropsMarks({ word, raw, lang, hasTurkishVowels }));
-  if (isBase) return { slip: 'letter' };
   const [only] = pairs;
   if (!allowTypo || pairs.length !== 1 || only === undefined) return null;
+  if (lang === 'de' && isSwappedEi(only)) return null;
   const passes = options.onlyFingerSlips === true ? isFingerSlip : isOneTypo;
   return passes({ typed: only.word, key: only.want }) ? { slip: 'typo' } : null;
 }
 
-/** null when the two differ in more than a tolerated slip. `key` is one expanded answer, as written. */
-export function compare({ typed, key, options }: { typed: string; key: string; options: CompareOptions }): Match | null {
+/** One reading of the typed text against a key it does not equal. */
+function compareReading({ typed, given, key, options }: WordsInput): Match | null {
   const { lang, strict } = options;
   const target = normalise(key, lang);
-  const tries = readings(typed, lang);
-  if (tries.includes(target)) return { slip: tries[0] === target ? null : 'mark' };
-  const given = tries.at(-1) ?? '';
   // A strict item is about spaces, apostrophes and accents, so only digits are free there.
   if (strict) return spellDigits(given, lang) === spellDigits(target, lang) ? { slip: 'mark' } : null;
+  if (isWrongPair({ typed: given, key: target, lang })) return null;
+  if (joinedLetters(given, lang) === joinedLetters(target, lang)) return { slip: 'mark' };
   const asWords = (text: string): string => joinedLetters(spellDigits(text, lang), lang);
   if (asWords(given) === asWords(target)) return { slip: 'mark' };
   if (unmarked(given, lang) === unmarked(target, lang)) return { slip: 'mark' };
   // The written key, not the normalised one: German base letters need the umlaut, which normalising spells out.
-  const hasTurkishVowels = lang === 'tr' && /[ıöüÖÜ]/u.test(typed);
-  return compareWords({ given, key: key.replace(/[.,!?¿¡;:…](?!\d)/gu, ' ').replace(/\s+/gu, ' ').trim(), options, hasTurkishVowels });
+  return compareWords({ typed, given, key: key.replace(/[.,!?¿¡;:…](?!\d)/gu, ' ').replace(/\s+/gu, ' ').trim(), options });
+}
+
+/**
+ * The reading of a text in capitals that fits the key best: each "I" is read as the key has that letter,
+ * so "ALISVERIS" is not held to one reading for the whole word.
+ */
+function fitDots(plain: string, target: string): string {
+  return [...plain].map((letter, index) => (letter === 'ı' && target[index] === 'i' ? 'i' : letter)).join('');
+}
+
+/** null when the two differ in more than a tolerated slip. `key` is one expanded answer, as written. */
+export function compare({ typed, key, options }: { typed: string; key: string; options: CompareOptions }): Match | null {
+  const { lang } = options;
+  const target = normalise(key, lang);
+  const tries = readings(typed, lang);
+  const fitted = isAllCapitals(typed, lang) ? fitDots(tries[0] ?? '', target) : null;
+  // All capitals say nothing of the dots. A first "I" for "İ" is another keyboard, and is marked.
+  if (fitted === target) return { slip: null };
+  if (tries.includes(target)) return { slip: tries[0] === target ? null : 'mark' };
+  // In capitals every reading may be what was meant, the closest to the key is asked first.
+  const meant = fitted === null ? tries.slice(-1) : [fitted, ...tries.toReversed()];
+  for (const given of meant) {
+    const match = compareReading({ typed, given, key, options });
+    if (match !== null) return match;
+  }
+  return null;
 }

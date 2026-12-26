@@ -43,7 +43,13 @@ export type NudgeReason = 'empty' | 'near' | 'article' | 'synonym';
 
 /** A nudge is not a verdict: it writes no event and the learner types again. */
 export type CheckResult =
-  | { kind: 'verdict'; verdict: Verdict; closest: string }
+  | {
+      kind: 'verdict';
+      verdict: Verdict;
+      closest: string;
+      /** A synonym of a noun whose own article the word list does not know: it was judged without one. */
+      isArticleUnchecked?: true;
+    }
   | { kind: 'nudge'; reason: NudgeReason };
 
 // ───────────────────────── course items ─────────────────────────
@@ -649,6 +655,8 @@ export interface RecallKey {
   also: string[];
   /** Words that share the prompt but mean something else. They get a second look. */
   near: string[];
+  /** The synonyms of `also` that the word list has as words of their own, with their article. */
+  alsoKeys?: Pick<RecallKey, 'lemma' | 'article' | 'gender'>[];
 }
 
 export type CheckItem = (item: ExerciseItem, typed: string, context: CheckContext) => CheckResult;

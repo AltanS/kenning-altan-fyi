@@ -11,11 +11,12 @@ import { dayState, minutesOf, planLines } from '#app/lib/tutor/plan/plan-card';
 import { planSession } from '#app/lib/tutor/plan/plan-session';
 import { reasonOf } from '#app/lib/tutor/plan/reason';
 import { unitGate } from '#app/lib/tutor/plan/unit-gate';
+import { conceptStates } from '#app/lib/tutor/today/concepts';
 import { courseWords, isStarred, ownCandidates, ownConcepts, type CourseWord } from '#app/lib/tutor/today/new-words';
 import type { PlannerDeps } from '#app/lib/tutor/today/ports';
 import { readLearner, type Learner } from '#app/lib/tutor/today/read-learner';
 import { sentenceTasks, type PlanWord } from '#app/lib/tutor/today/sentences';
-import { liveEvents } from '#app/lib/tutor/schedule/fold';
+import { foldCard, liveEvents } from '#app/lib/tutor/schedule/fold';
 import { courseSkills, heatByUnit, lastSeenDays } from '#app/lib/tutor/today/skills';
 import {
   cardKindOf,
@@ -57,6 +58,28 @@ async function readCards(deps: PlannerDeps, itemKeys: string[]): Promise<Map<str
   return new Map(found.flatMap((card) => (card === null ? [] : [[card.itemKey, card] as const])));
 }
 
+/** No answer at all is a first day. Answers that are all from the future say nothing of how long it was. */
+function daysAwayOf({ last, hasAnswers, today }: Learner): number | null {
+  if (last !== null) return today - last.day;
+  return hasAnswers ? 0 : null;
+}
+
+/** The skill cards without the answers from the future, so that such an answer opens or blocks no unit. */
+async function trustedCards({ deps, learner, cards, itemKeys }: { deps: PlannerDeps; learner: Learner; cards: ReadonlyMap<string, Card>; itemKeys: readonly string[] }): Promise<Map<string, Card>> {
+  const trusted = new Map(cards);
+  await Promise.all(
+    itemKeys.map(async (itemKey) => {
+      const events = await deps.store.reviews.forItem(itemKey);
+      const kept = events.filter((event) => !learner.isAhead(event));
+      if (kept.length === events.length) return;
+      const card = foldCard(itemKey, kept);
+      trusted.delete(itemKey);
+      if (card !== null) trusted.set(itemKey, card);
+    }),
+  );
+  return trusted;
+}
+
 /** Steps already due on each of the next seven days. */
 function loadOf(upcoming: readonly Card[], today: number): number[] {
   return Array.from({ length: 7 }, (_, index) => upcoming.filter((card) => card.dueDay === today + index + 1).reduce((sum, card) => sum + costOf(card), 0));
@@ -78,26 +101,31 @@ async function gather({ deps, learner, now }: { deps: PlannerDeps; learner: Lear
   const skillKeys = lang === null ? [] : units.map((unit) => skillKey(lang, unit.id));
   const todayKeys = events.filter((event) => event.kind === 'answer' && event.day === today).map((event) => event.itemKey);
   const vocabKeys = lang === null ? [] : courseWords({ lang, topics, units }).flatMap((word) => [word.itemKey, word.itemKey.replace(/:p$/u, ':r')]);
-  const read = await readCards(deps, [...skillKeys, ...todayKeys, ...vocabKeys, ...rows.flatMap(candidateKeys)]);
+  // A meaning left out in one direction is left out in the other, so both are read for every due card.
+  const siblingKeys = [...dueAll, ...upcomingAll].flatMap(({ itemKey }) => (itemKey.startsWith('c:') ? [itemKey.replace(/:p$/u, ':r'), itemKey.replace(/:r$/u, ':p')] : []));
+  const read = await readCards(deps, [...new Set([...skillKeys, ...todayKeys, ...vocabKeys, ...siblingKeys, ...rows.flatMap(candidateKeys)])]);
   const cards = new Map([...read, ...dueAll.map((card) => [card.itemKey, card] as const)]);
 
   const heat = heatByUnit({ events, tags: pack?.tags ?? [], today });
   const skills = lang === null ? new Map<string, Skill>() : await courseSkills({ lang, units, cards, heat, eventsOf: (itemKey) => store.reviews.forItem(itemKey) });
   const empty = new Set([...skills.values()].filter((skill) => skill.pool.length === 0).map((skill) => skill.itemKey));
   const order = skillKeys;
+  const gateCards = await trustedCards({ deps, learner, cards, itemKeys: order });
   const requires = new Map(units.map((unit, index) => [order[index] ?? '', unit.requires.map((id) => (lang === null ? id : skillKey(lang, id)))]));
   const startAt = Math.max(0, units.findIndex((unit) => unit.id === profile?.startUnit));
-  const nextSkill = isCourse ? unitGate({ order, requires, cards, startAt, empty }) : null;
+  const nextSkill = isCourse ? unitGate({ order, requires, cards: gateCards, startAt, empty }) : null;
 
   // Words of the units the learner has met, and of the one that may open now.
   const openUnits = units.filter((_, index) => cards.has(order[index] ?? '') || order[index] === nextSkill);
   const courseWordList = lang === null || !isCourse ? [] : courseWords({ lang, topics, units: openUnits });
   const owned = { rows, favorites, lookupsIn: learner.lookupsIn, now, cards };
   const taught = ownConcepts(owned);
+  const concepts = conceptStates({ rows, cards, lang });
+  const isKept = (card: Card): boolean => !concepts.leftOut.has(concepts.conceptOf(card.itemKey) ?? '');
   const fromCourse = courseWordList
-    .filter((word) => !taught.has(word.conceptId) && !cards.has(word.itemKey) && !cards.has(word.itemKey.replace(/:p$/u, ':r')))
+    .filter((word) => !taught.has(word.conceptId) && !concepts.carded.has(word.conceptId))
     .map((word) => word.itemKey);
-  const own = ownCandidates(owned);
+  const own = ownCandidates({ ...owned, concepts });
   const isKnownSkill = (card: Card): boolean => card.kind !== 'skill' || skills.has(card.itemKey);
   const ofLang = (card: Card): boolean => langOfKey(card.itemKey) === lang && isKnownSkill(card);
   const introduced = [...cards.values()].filter((card) => card.firstDay === today && card.status === 'active');
@@ -108,9 +136,9 @@ async function gather({ deps, learner, now }: { deps: PlannerDeps; learner: Lear
     today,
     seed: `${deviceId}:${today}:${session}`,
     size: profile?.size ?? 'normal',
-    daysAway: learner.last === null ? null : today - learner.last.day,
-    due: dueAll.filter(ofLang),
-    load: loadOf(upcomingAll.filter(ofLang), today),
+    daysAway: daysAwayOf(learner),
+    due: dueAll.filter(ofLang).filter(isKept),
+    load: loadOf(upcomingAll.filter(ofLang).filter(isKept), today),
     introducedToday: {
       words: introduced.filter((card) => cardKindOf(card.itemKey) === 'word').length,
       units: introduced.filter((card) => cardKindOf(card.itemKey) === 'skill').length,
@@ -206,7 +234,7 @@ async function toToday({ deps, gathered, full, short }: { deps: PlannerDeps; gat
     card: {
       day: learner.today,
       state: dayState({
-        hasAnswers: learner.last !== null,
+        hasAnswers: learner.hasAnswers,
         isFinishedToday,
         answeredToday: learner.events.some((event) => event.kind === 'answer' && event.day === learner.today),
         steps: full.steps.length,

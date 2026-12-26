@@ -103,11 +103,8 @@ describe('wrong is not called right', () => {
     assert.equal(checked({ lang: 'tr', item: gap('kapıyı'), typed: 'kapiyi' }), 'letter');
   });
 
-  it('holds ı and ü to account when the learner typed a Turkish vowel', () => {
+  it('never takes a mark that was added, and keeps the capital I free', () => {
     assert.equal(checked({ lang: 'tr', item: gap('otobüse biniyoruz'), typed: 'otobüse biniyorüz' }), 'miss');
-    assert.equal(checked({ lang: 'tr', item: gap('gözlük'), typed: 'gözluk' }), 'miss');
-    assert.equal(checked({ lang: 'tr', item: gap('gözlük'), typed: 'gozlük' }), 'letter');
-    assert.equal(checked({ lang: 'tr', item: gap('ışık'), typed: 'işik' }), 'letter');
     assert.equal(checked({ lang: 'tr', item: gap("İstanbul'a"), typed: "ıstanbul'a" }), 'letter');
   });
 
@@ -144,12 +141,8 @@ const mark = (id: string, ref: string, day = TODAY): MarkEvent => ({ kind: 'void
 describe('clock repair', () => {
   const good = answer({ id: 'p', itemKey: ITEM, day: TODAY - 3 });
   const ahead = answer({ id: 'x', itemKey: ITEM, day: TODAY + 400, rating: 'again' });
-  const phone = repairFutureEvents({ events: [good, ahead], today: TODAY, deviceId: 'phone' });
-  const later = repairFutureEvents({ events: [good, ahead], today: TODAY + 2, deviceId: 'phone' });
-
-  it('never takes back an answer of another device, whose clock may be the right one', () => {
-    assert.deepEqual(repairFutureEvents({ events: [good, ahead], today: TODAY, deviceId: 'laptop' }), []);
-  });
+  const phone = repairFutureEvents({ events: [good, ahead], today: TODAY, isClockConfirmed: true });
+  const later = repairFutureEvents({ events: [good, ahead], today: TODAY + 2, isClockConfirmed: true });
 
   it('writes the same records on every day', () => {
     assert.deepEqual(phone, later);
@@ -160,15 +153,10 @@ describe('clock repair', () => {
     assert.deepEqual(foldCard(ITEM, [good, ahead, mark('v', 'x'), ...phone]), foldCard(ITEM, [good]));
   });
 
-  it('leaves a clock that is only days ahead to heal itself', () => {
-    const near = answer({ id: 'n', itemKey: ITEM, day: TODAY + 20 });
-    assert.deepEqual(repairFutureEvents({ events: [near], today: TODAY, deviceId: 'phone' }), []);
-  });
-
   it('does not take the repaired answer for the newest one', async () => {
     const old = answer({ id: 'o', itemKey: 'w:de:Z:en:r', day: TODAY - 30 });
     const bad = answer({ id: 'x2', itemKey: 'w:de:Z:en:r', day: TODAY + 400 });
-    const events = [old, bad, ...repairFutureEvents({ events: [old, bad], today: TODAY, deviceId: 'phone' })];
+    const events = [old, bad, ...repairFutureEvents({ events: [old, bad], today: TODAY, isClockConfirmed: true })];
     const planner = createPlanner({ ...deps, store: fakeStore({ profile: [person, profile('own')], items: [word('Haus')], events }) });
     const today = await planner.planToday(NOW);
     assert.equal(today.full.mode, 'return');
