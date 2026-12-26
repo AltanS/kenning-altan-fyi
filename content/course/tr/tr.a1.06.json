@@ -1,0 +1,383 @@
+{
+  "schema": 1,
+  "id": "tr.a1.06",
+  "lang": "tr",
+  "order": 6,
+  "level": "A1",
+  "title": {"en": "Where from: evden, okuldan", "de": "Woher: evden, okuldan"},
+  "goal": {"en": "Say where you are coming from, and what you are afraid of.", "de": "Du sagst, woher du kommst und wovor du Angst hast."},
+  "requires": ["tr.a1.05"],
+  "rule": {
+    "short": {"en": "Where from takes -den or -dan. After f, s, t, k, ç, ş, h, p it is -ten or -tan.", "de": "Woher bekommt -den oder -dan. Nach f, s, t, k, ç, ş, h, p heißt es -ten oder -tan."},
+    "body": {
+      "en": "You know two place endings. {Evde} says where, {eve} says where to. The third one says where from: {evden}.\n\nThe last vowel chooses again: {evden}, {okuldan}. After f, s, t, k, ç, ş, h and p the ending starts with t: {işten}, {parktan}. After a name comes the apostrophe: {Ankara'dan}. No y is needed after a vowel: {arabadan}.\n\nSome verbs want this ending where English has another word or none: {köpekten korkmak}, to be afraid of a dog, {otobüsten inmek}, to get off the bus, {müzikten hoşlanmak}, to like music.\n\nKeep the three apart: {okuldayım}, I am at school, {okula gidiyorum}, I am going to school, {okuldan geliyorum}, I am coming from school.",
+      "de": "Zwei Ortsendungen kennst du schon. {Evde} sagt, wo, {eve} sagt, wohin. Die dritte sagt, woher: {evden}.\n\nWieder entscheidet der letzte Vokal: {evden}, {okuldan}. Nach f, s, t, k, ç, ş, h und p beginnt die Endung mit t: {işten}, {parktan}. Nach einem Namen steht der Apostroph: {Ankara'dan}. Ein y brauchst du nach einem Vokal nicht: {arabadan}.\n\nEinige Verben verlangen diese Endung, wo im Deutschen etwas anderes steht: {köpekten korkmak}, Angst vor einem Hund haben, {otobüsten inmek}, aus dem Bus steigen, {müzikten hoşlanmak}, Musik mögen.\n\nHalte die drei auseinander: {okuldayım}, ich bin in der Schule, {okula gidiyorum}, ich gehe zur Schule, {okuldan geliyorum}, ich komme von der Schule."
+    },
+    "table": {
+      "head": [{"en": "Where?", "de": "Wo?"}, {"en": "Where to?", "de": "Wohin?"}, {"en": "Where from?", "de": "Woher?"}],
+      "rows": [
+        ["ev|de|", "ev|e|", "ev|den|"],
+        ["okul|da|", "okul|a|", "okul|dan|"],
+        ["araba|da|", "araba|ya|", "araba|dan|"],
+        ["iş|te|", "iş|e|", "iş|ten|"],
+        ["park|ta|", "park|a|", "park|tan|"],
+        ["Ankara|'da|", "Ankara|'ya|", "Ankara|'dan|"]
+      ]
+    },
+    "examples": [
+      {"target": "Okul|dan| geliyorum.", "gloss": {"en": "I am coming from school.", "de": "Ich komme von der Schule.", "es": "Vengo de la escuela."}},
+      {"target": "Kadın otobüs|ten| iniyor.", "gloss": {"en": "The woman is getting off the bus.", "de": "Die Frau steigt aus dem Bus.", "es": "La mujer baja del autobús."}},
+      {"target": "Emre köpekler|den| korkuyor.", "gloss": {"en": "Emre is afraid of dogs.", "de": "Emre hat Angst vor Hunden.", "es": "Emre tiene miedo de los perros."}},
+      {"target": "Tren İzmir|'den| geliyor.", "gloss": {"en": "The train is coming from İzmir.", "de": "Der Zug kommt aus Izmir.", "es": "El tren viene de Esmirna."}}
+    ],
+    "contrast": {
+      "en": {"en": "English says \"from school\", \"off the bus\" and \"afraid of dogs\". Turkish uses one ending for all three: {okuldan}, {otobüsten}, {köpeklerden}.", "de": "Im Englischen heißt es \"from school\", \"off the bus\" und \"afraid of dogs\". Im Türkischen gibt es dafür eine Endung: {okuldan}, {otobüsten}, {köpeklerden}."},
+      "de": {"en": "German has \"aus\", \"von\" and, with Angst, \"vor\". Turkish uses one ending for all three: {evden}, {okuldan}, {köpeklerden}.", "de": "Im Deutschen gibt es aus, von und bei Angst auch vor. Im Türkischen gibt es dafür eine Endung: {evden}, {okuldan}, {köpeklerden}."},
+      "es": {"en": "Spanish \"de\" matches well, also in \"miedo de los perros\". In Turkish it comes after the noun: {okuldan}, {köpeklerden}.", "de": "Das spanische \"de\" passt gut, auch bei \"miedo de los perros\". Im Türkischen steht es hinter dem Nomen: {okuldan}, {köpeklerden}."}
+    },
+    "mix": [
+      {"target": "Okul|a| gidiyorum.", "gloss": {"en": "I am going to school.", "de": "Ich gehe zur Schule.", "es": "Voy a la escuela."}, "says": {"en": "School is the goal.", "de": "Die Schule ist das Ziel."}},
+      {"target": "Okul|dan| geliyorum.", "gloss": {"en": "I am coming from school.", "de": "Ich komme von der Schule.", "es": "Vengo de la escuela."}, "says": {"en": "School is the starting point.", "de": "Die Schule ist der Ausgangspunkt."}}
+    ]
+  },
+  "tags": [
+    "tr.harmony.two",
+    "tr.loc.consonant",
+    "tr.case.loc-for-dat",
+    "tr.case.dat-for-loc",
+    "tr.case.missing-dat",
+    "tr.case.loc-for-abl",
+    "tr.case.dat-abl-mix",
+    "tr.case.missing-abl",
+    "tr.case.abl-for-loc"
+  ],
+  "vocab": ["get-off", "be-afraid", "dog", "school", "woman", "song", "bottle", "letter.post", "pharmacy", "aeroplane", "depart"],
+  "items": [
+    {
+      "id": "tr.a1.06.01", "type": "choose",
+      "sentence": "Şimdi ___ geliyorum.",
+      "gloss": {"en": "I am coming from work now.", "de": "Ich komme jetzt von der Arbeit.", "es": "Ahora vengo del trabajo."},
+      "accepted": ["işten"],
+      "wrong": [
+        {"answer": "işte", "tag": "tr.case.loc-for-abl"},
+        {"answer": "işe", "tag": "tr.case.dat-abl-mix"},
+        {"answer": "işden", "tag": "tr.loc.consonant"}
+      ]
+    },
+    {
+      "id": "tr.a1.06.02", "type": "choose",
+      "sentence": "Şimdi ___ gidiyorum.",
+      "gloss": {"en": "I am going to work now.", "de": "Ich gehe jetzt zur Arbeit.", "es": "Ahora voy al trabajo."},
+      "accepted": ["işe"],
+      "wrong": [
+        {"answer": "işten", "tag": "tr.case.dat-abl-mix"},
+        {"answer": "işte", "tag": "tr.case.loc-for-dat"},
+        {"answer": "iş", "tag": "tr.case.missing-dat"}
+      ]
+    },
+    {
+      "id": "tr.a1.06.03", "type": "choose",
+      "sentence": "Anna şimdi ___.",
+      "gloss": {"en": "Anna is at work now.", "de": "Anna ist jetzt bei der Arbeit.", "es": "Anna está ahora en el trabajo."},
+      "accepted": ["işte"],
+      "wrong": [
+        {"answer": "işten", "tag": "tr.case.abl-for-loc"},
+        {"answer": "işe", "tag": "tr.case.dat-for-loc"},
+        {"answer": "işde", "tag": "tr.loc.consonant"}
+      ]
+    },
+    {
+      "id": "tr.a1.06.04", "type": "choose",
+      "sentence": "Ayşe ___ korkuyor.",
+      "gloss": {"en": "Ayşe is afraid of dogs.", "de": "Ayşe hat Angst vor Hunden.", "es": "Ayşe tiene miedo de los perros."},
+      "accepted": ["köpeklerden"],
+      "wrong": [
+        {"answer": "köpeklere", "tag": "tr.case.dat-abl-mix"},
+        {"answer": "köpekler", "tag": "tr.case.missing-abl"},
+        {"answer": "köpeklerde", "tag": "tr.case.loc-for-abl"}
+      ],
+      "why": {"en": "Korkmak, to be afraid, always takes the ending -den or -dan.", "de": "Korkmak, Angst haben, verlangt immer die Endung -den oder -dan."}
+    },
+    {
+      "id": "tr.a1.06.05", "type": "choose",
+      "sentence": "Tren ___ geliyor.",
+      "gloss": {"en": "The train is coming from Ankara.", "de": "Der Zug kommt aus Ankara.", "es": "El tren viene de Ankara."},
+      "accepted": ["Ankara'dan"],
+      "wrong": [
+        {"answer": "Ankara'da", "tag": "tr.case.loc-for-abl"},
+        {"answer": "Ankara'ya", "tag": "tr.case.dat-abl-mix"},
+        {"answer": "Ankara'den", "tag": "tr.harmony.two"}
+      ]
+    },
+    {
+      "id": "tr.a1.06.06", "type": "choose",
+      "sentence": "Çocuklar ___ geliyor.",
+      "gloss": {"en": "The children are coming from the park.", "de": "Die Kinder kommen vom Park.", "es": "Los niños vienen del parque."},
+      "accepted": ["parktan"],
+      "wrong": [
+        {"answer": "parkdan", "tag": "tr.loc.consonant"},
+        {"answer": "parkta", "tag": "tr.case.loc-for-abl"},
+        {"answer": "parka", "tag": "tr.case.dat-abl-mix"}
+      ]
+    },
+    {
+      "id": "tr.a1.06.07", "type": "gap",
+      "sentence": "Çocuklar ___ geliyor.",
+      "cue": "okul",
+      "gloss": {"en": "The children are coming from school.", "de": "Die Kinder kommen von der Schule.", "es": "Los niños vienen de la escuela."},
+      "accepted": ["okuldan", "okullarından"],
+      "wrong": [
+        {"answer": "okulda", "tag": "tr.case.loc-for-abl"},
+        {"answer": "okula", "tag": "tr.case.dat-abl-mix"},
+        {"answer": "okulden", "tag": "tr.harmony.two"},
+        {"answer": "okul", "tag": "tr.case.missing-abl"}
+      ]
+    },
+    {
+      "id": "tr.a1.06.08", "type": "gap",
+      "sentence": "Ali ___ dönüyor.",
+      "cue": "market",
+      "gloss": {"en": "Ali is coming back from the supermarket.", "de": "Ali kommt vom Supermarkt zurück.", "es": "Ali vuelve del supermercado."},
+      "accepted": ["marketten"],
+      "wrong": [
+        {"answer": "marketden", "tag": "tr.loc.consonant"},
+        {"answer": "markette", "tag": "tr.case.loc-for-abl"},
+        {"answer": "markete", "tag": "tr.case.dat-abl-mix"}
+      ]
+    },
+    {
+      "id": "tr.a1.06.09", "type": "gap",
+      "sentence": "Zeynep ___ geliyor.",
+      "cue": "İzmir",
+      "gloss": {"en": "Zeynep is coming from İzmir.", "de": "Zeynep kommt gerade aus Izmir.", "es": "Zeynep viene ahora de Esmirna."},
+      "accepted": ["İzmir'den"],
+      "wrong": [
+        {"answer": "İzmir'de", "tag": "tr.case.loc-for-abl"},
+        {"answer": "İzmir'e", "tag": "tr.case.dat-abl-mix"},
+        {"answer": "İzmir'dan", "tag": "tr.harmony.two"},
+        {"answer": "İzmir'ten", "tag": "tr.loc.consonant"}
+      ]
+    },
+    {
+      "id": "tr.a1.06.10", "type": "gap",
+      "sentence": "Bu mektup ___ geliyor.",
+      "cue": "Almanya",
+      "gloss": {"en": "This letter comes from Germany.", "de": "Dieser Brief kommt aus Deutschland.", "es": "Esta carta viene de Alemania."},
+      "accepted": ["Almanya'dan"],
+      "wrong": [
+        {"answer": "Almanya'da", "tag": "tr.case.loc-for-abl"},
+        {"answer": "Almanya'ya", "tag": "tr.case.dat-abl-mix"},
+        {"answer": "Almanya'den", "tag": "tr.harmony.two"},
+        {"answer": "Almanya", "tag": "tr.case.missing-abl"}
+      ]
+    },
+    {
+      "id": "tr.a1.06.11", "type": "gap",
+      "sentence": "Paul ___ korkuyor.",
+      "cue": "kedi",
+      "gloss": {"en": "Paul is afraid of cats.", "de": "Paul hat Angst vor Katzen.", "es": "Paul tiene miedo de los gatos."},
+      "accepted": ["kedilerden", "kediden"],
+      "wrong": [
+        {"answer": "kedilere", "tag": "tr.case.dat-abl-mix"},
+        {"answer": "kediye", "tag": "tr.case.dat-abl-mix"},
+        {"answer": "kediler", "tag": "tr.case.missing-abl"},
+        {"answer": "kedi", "tag": "tr.case.missing-abl"},
+        {"answer": "kedilerde", "tag": "tr.case.loc-for-abl"},
+        {"answer": "kedilerdan", "tag": "tr.harmony.two"}
+      ],
+      "why": {"en": "Korkmak, to be afraid, always takes the ending -den or -dan.", "de": "Korkmak, Angst haben, verlangt immer die Endung -den oder -dan."}
+    },
+    {
+      "id": "tr.a1.06.12", "type": "gap",
+      "sentence": "Kadın ___ iniyor.",
+      "cue": "otobüs",
+      "gloss": {"en": "The woman is getting off the bus.", "de": "Die Frau steigt aus dem Bus.", "es": "La mujer baja del autobús."},
+      "accepted": ["otobüsten"],
+      "wrong": [
+        {"answer": "otobüsden", "tag": "tr.loc.consonant"},
+        {"answer": "otobüste", "tag": "tr.case.loc-for-abl"},
+        {"answer": "otobüse", "tag": "tr.case.dat-abl-mix"},
+        {"answer": "otobüstan", "tag": "tr.harmony.two"}
+      ],
+      "why": {"en": "İnmek, to get off, always takes the ending -den or -dan. Its opposite binmek takes -e or -a.", "de": "İnmek, aussteigen, verlangt immer die Endung -den oder -dan. Das Gegenteil binmek verlangt -e oder -a."}
+    },
+    {
+      "id": "tr.a1.06.13", "type": "gap",
+      "sentence": "Kemal ___ su içiyor.",
+      "cue": "şişe",
+      "gloss": {"en": "Kemal is drinking water from the bottle.", "de": "Kemal trinkt Wasser aus der Flasche.", "es": "Kemal está bebiendo agua de la botella."},
+      "accepted": ["şişeden"],
+      "wrong": [
+        {"answer": "şişede", "tag": "tr.case.loc-for-abl"},
+        {"answer": "şişeye", "tag": "tr.case.dat-abl-mix"},
+        {"answer": "şişedan", "tag": "tr.harmony.two"},
+        {"answer": "şişe", "tag": "tr.case.missing-abl"}
+      ]
+    },
+    {
+      "id": "tr.a1.06.14", "type": "gap",
+      "sentence": "Bu ___ hoşlanıyorum.",
+      "cue": "şarkı",
+      "gloss": {"en": "I like this song.", "de": "Ich mag dieses Lied.", "es": "Me gusta esta canción."},
+      "accepted": ["şarkıdan"],
+      "wrong": [
+        {"answer": "şarkı", "tag": "tr.case.missing-abl"},
+        {"answer": "şarkıya", "tag": "tr.case.dat-abl-mix"},
+        {"answer": "şarkıda", "tag": "tr.case.loc-for-abl"},
+        {"answer": "şarkıden", "tag": "tr.harmony.two"}
+      ],
+      "why": {"en": "Hoşlanmak, to like, always takes the ending -den or -dan.", "de": "Hoşlanmak, mögen, verlangt immer die Endung -den oder -dan."}
+    },
+    {
+      "id": "tr.a1.06.15", "type": "gap",
+      "sentence": "Annem ___ dönüyor.",
+      "cue": "eczane",
+      "gloss": {"en": "My mother is coming back from the pharmacy.", "de": "Meine Mutter kommt aus der Apotheke zurück.", "es": "Mi madre vuelve de la farmacia."},
+      "accepted": ["eczaneden"],
+      "wrong": [
+        {"answer": "eczanede", "tag": "tr.case.loc-for-abl"},
+        {"answer": "eczaneye", "tag": "tr.case.dat-abl-mix"},
+        {"answer": "eczanedan", "tag": "tr.harmony.two"},
+        {"answer": "eczane", "tag": "tr.case.missing-abl"}
+      ]
+    },
+    {
+      "id": "tr.a1.06.16", "type": "gap",
+      "sentence": "Uçak yarın ___ kalkıyor.",
+      "cue": "Berlin",
+      "gloss": {"en": "The plane leaves from Berlin tomorrow.", "de": "Das Flugzeug fliegt morgen von Berlin ab.", "es": "El avión sale mañana de Berlín."},
+      "accepted": ["Berlin'den"],
+      "wrong": [
+        {"answer": "Berlin'de", "tag": "tr.case.loc-for-abl"},
+        {"answer": "Berlin'e", "tag": "tr.case.dat-abl-mix"},
+        {"answer": "Berlin'dan", "tag": "tr.harmony.two"},
+        {"answer": "Berlin", "tag": "tr.case.missing-abl"}
+      ]
+    },
+    {
+      "id": "tr.a1.06.17", "type": "form",
+      "lemma": "deniz", "slot": "abl.sg",
+      "gloss": {"en": "sea", "de": "Meer", "es": "mar"},
+      "accepted": ["denizden"],
+      "wrong": [
+        {"answer": "denizdan", "tag": "tr.harmony.two"},
+        {"answer": "denizde", "tag": "tr.case.loc-for-abl"},
+        {"answer": "denize", "tag": "tr.case.dat-abl-mix"}
+      ]
+    },
+    {
+      "id": "tr.a1.06.18", "type": "form",
+      "lemma": "uçak", "slot": "abl.sg",
+      "gloss": {"en": "aeroplane", "de": "Flugzeug", "es": "avión"},
+      "accepted": ["uçaktan"],
+      "wrong": [
+        {"answer": "uçakdan", "tag": "tr.loc.consonant"},
+        {"answer": "uçakta", "tag": "tr.case.loc-for-abl"},
+        {"answer": "uçakten", "tag": "tr.harmony.two"}
+      ]
+    },
+    {
+      "id": "tr.a1.06.19", "type": "form",
+      "lemma": "banka", "slot": "abl.sg",
+      "gloss": {"en": "bank", "de": "Bank", "es": "banco"},
+      "accepted": ["bankadan"],
+      "wrong": [
+        {"answer": "bankaden", "tag": "tr.harmony.two"},
+        {"answer": "bankada", "tag": "tr.case.loc-for-abl"},
+        {"answer": "bankaya", "tag": "tr.case.dat-abl-mix"}
+      ]
+    },
+    {
+      "id": "tr.a1.06.20", "type": "form",
+      "lemma": "köy", "slot": "abl.sg",
+      "gloss": {"en": "village", "de": "Dorf", "es": "pueblo"},
+      "accepted": ["köyden"],
+      "wrong": [
+        {"answer": "köydan", "tag": "tr.harmony.two"},
+        {"answer": "köyten", "tag": "tr.loc.consonant"},
+        {"answer": "köyde", "tag": "tr.case.loc-for-abl"}
+      ]
+    },
+    {
+      "id": "tr.a1.06.21", "type": "order",
+      "tokens": ["geliyor", "Ankara'dan", "bugün", "Kemal"],
+      "gloss": {"en": "Kemal is coming from Ankara today.", "de": "Kemal kommt heute aus Ankara.", "es": "Kemal viene hoy de Ankara."},
+      "accepted": ["Kemal bugün Ankara'dan geliyor.", "Bugün Kemal Ankara'dan geliyor.", "Kemal Ankara'dan bugün geliyor.", "Bugün Ankara'dan Kemal geliyor.", "Ankara'dan bugün Kemal geliyor.", "Ankara'dan Kemal bugün geliyor."],
+      "wrong": []
+    },
+    {
+      "id": "tr.a1.06.22", "type": "order",
+      "tokens": ["köpeklerden", "küçük", "korkuyor", "çocuk"],
+      "gloss": {"en": "The little child is afraid of dogs.", "de": "Das kleine Kind hat Angst vor Hunden.", "es": "El niño pequeño tiene miedo de los perros."},
+      "accepted": ["Küçük çocuk köpeklerden korkuyor."],
+      "wrong": []
+    },
+    {
+      "id": "tr.a1.06.23", "type": "translate",
+      "gloss": {"en": "I am coming from school.", "de": "Ich komme von der Schule.", "es": "Vengo de la escuela."},
+      "accepted": ["(Ben) okuldan geliyorum."],
+      "wrong": [
+        {"answer": "(Ben) okulda geliyorum.", "tag": "tr.case.loc-for-abl"},
+        {"answer": "(Ben) okula geliyorum.", "tag": "tr.case.dat-abl-mix"},
+        {"answer": "(Ben) okul geliyorum.", "tag": "tr.case.missing-abl"},
+        {"answer": "(Ben) okulden geliyorum.", "tag": "tr.harmony.two"}
+      ]
+    },
+    {
+      "id": "tr.a1.06.24", "type": "translate",
+      "gloss": {"en": "We are coming from the park.", "de": "Wir kommen vom Park.", "es": "Venimos del parque."},
+      "accepted": ["(Biz) parktan geliyoruz."],
+      "wrong": [
+        {"answer": "(Biz) parkta geliyoruz.", "tag": "tr.case.loc-for-abl"},
+        {"answer": "(Biz) parkdan geliyoruz.", "tag": "tr.loc.consonant"},
+        {"answer": "(Biz) parka geliyoruz.", "tag": "tr.case.dat-abl-mix"}
+      ]
+    },
+    {
+      "id": "tr.a1.06.25", "type": "translate",
+      "gloss": {"en": "I am afraid of dogs.", "de": "Ich habe Angst vor Hunden.", "es": "Tengo miedo de los perros."},
+      "accepted": ["(Ben) [köpeklerden|köpekten] [korkuyorum|korkarım]."],
+      "wrong": [
+        {"answer": "(Ben) köpekler korkuyorum.", "tag": "tr.case.missing-abl"},
+        {"answer": "(Ben) köpek korkuyorum.", "tag": "tr.case.missing-abl"},
+        {"answer": "(Ben) köpeklere korkuyorum.", "tag": "tr.case.dat-abl-mix"},
+        {"answer": "(Ben) köpeklerde korkuyorum.", "tag": "tr.case.loc-for-abl"},
+        {"answer": "(Ben) köpeklerdan korkuyorum.", "tag": "tr.harmony.two"}
+      ]
+    },
+    {
+      "id": "tr.a1.06.26", "type": "translate",
+      "gloss": {"en": "My mother is getting off the train.", "de": "Meine Mutter steigt aus dem Zug.", "es": "Mi madre baja del tren."},
+      "accepted": ["(Benim) annem trenden iniyor."],
+      "wrong": [
+        {"answer": "(Benim) annem trende iniyor.", "tag": "tr.case.loc-for-abl"},
+        {"answer": "(Benim) annem trene iniyor.", "tag": "tr.case.dat-abl-mix"},
+        {"answer": "(Benim) annem tren iniyor.", "tag": "tr.case.missing-abl"},
+        {"answer": "(Benim) annem trendan iniyor.", "tag": "tr.harmony.two"}
+      ]
+    },
+    {
+      "id": "tr.a1.06.27", "type": "translate",
+      "gloss": {"en": "The plane is coming from Istanbul.", "de": "Das Flugzeug kommt aus Istanbul.", "es": "El avión viene de Estambul."},
+      "accepted": ["Uçak İstanbul'dan geliyor."],
+      "wrong": [
+        {"answer": "Uçak İstanbul'da geliyor.", "tag": "tr.case.loc-for-abl"},
+        {"answer": "Uçak İstanbul'a geliyor.", "tag": "tr.case.dat-abl-mix"},
+        {"answer": "Uçak İstanbul'den geliyor.", "tag": "tr.harmony.two"},
+        {"answer": "Uçak İstanbul geliyor.", "tag": "tr.case.missing-abl"}
+      ]
+    },
+    {
+      "id": "tr.a1.06.28", "type": "translate",
+      "gloss": {"en": "Emma is coming back from the sea.", "de": "Emma kommt vom Meer zurück.", "es": "Emma vuelve del mar."},
+      "accepted": ["Emma denizden [dönüyor|geri dönüyor|geliyor|geri geliyor]."],
+      "wrong": [
+        {"answer": "Emma denizde dönüyor.", "tag": "tr.case.loc-for-abl"},
+        {"answer": "Emma denize dönüyor.", "tag": "tr.case.dat-abl-mix"},
+        {"answer": "Emma denizdan dönüyor.", "tag": "tr.harmony.two"}
+      ]
+    }
+  ],
+  "triggers": {"slots": ["abl.sg"], "words": []},
+  "checks": ["schema", "keys", "forms", "zemberek"]
+}

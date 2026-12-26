@@ -1,0 +1,387 @@
+{
+  "schema": 1,
+  "id": "tr.a1.09",
+  "lang": "tr",
+  "order": 9,
+  "level": "A1",
+  "title": {"en": "Mine and yours: evim, araban var mı?", "de": "Mein und dein: evim, araban var mı?"},
+  "goal": {"en": "Say what is yours, and what you have or do not have.", "de": "Du sagst, was dir gehört und was du hast oder nicht hast."},
+  "requires": ["tr.a1.04", "tr.a1.07", "tr.a1.08"],
+  "rule": {
+    "short": {"en": "My is -im, your is -in, his or her is -i or -si. I have: arabam var. I do not have: arabam yok.", "de": "Mein ist -im, dein ist -in, sein oder ihr ist -i oder -si. Ich habe: arabam var. Ich habe nicht: arabam yok."},
+    "body": {
+      "en": "The owner is an ending on the thing: {evim}, my house, {evin}, your house, {evi}, his or her house. The vowel follows the last vowel of the word: {kızım}, {okulum}, {gözüm}.\n\nAfter a vowel, my and your lose their vowel: {arabam}, {araban}. His or her takes an s: {arabası}. The soft letters come back too: {kitap}, {kitabım}.\n\nTurkish has no verb for \"to have\". You say that the thing exists, and the ending says whose it is: {Arabam var}, I have a car, {Arabam yok}, I have no car. To ask, you add {mı}: {Araban var mı?}\n\n{Benim}, my, and {senin}, your, only add weight: {Bu benim kitabım.} The ending stays all the same.",
+      "de": "Der Besitzer ist eine Endung an der Sache: {evim}, mein Haus, {evin}, dein Haus, {evi}, sein oder ihr Haus. Der Vokal richtet sich nach dem letzten Vokal im Wort: {kızım}, {okulum}, {gözüm}.\n\nNach einem Vokal verlieren mein und dein ihren Vokal: {arabam}, {araban}. Sein oder ihr bekommt ein s: {arabası}. Auch die weichen Buchstaben sind wieder da: {kitap}, {kitabım}.\n\nDas Türkische hat kein Verb für \"haben\". Du sagst, dass es die Sache gibt, und die Endung sagt, wem sie gehört: {Arabam var}, ich habe ein Auto, {Arabam yok}, ich habe kein Auto. Für die Frage kommt {mı} dazu: {Araban var mı?}\n\n{Benim}, mein, und {senin}, dein, betonen nur: {Bu benim kitabım.} Die Endung bleibt trotzdem."
+    },
+    "table": {
+      "head": [{"en": "Whose", "de": "Wessen"}, {"en": "house", "de": "Haus"}, {"en": "car", "de": "Auto"}, {"en": "book", "de": "Buch"}],
+      "rows": [
+        ["benim", "ev|im|", "araba|m|", "kitab|ım|"],
+        ["senin", "ev|in|", "araba|n|", "kitab|ın|"],
+        ["onun", "ev|i|", "araba|sı|", "kitab|ı|"],
+        ["bizim", "ev|imiz|", "araba|mız|", "kitab|ımız|"],
+        ["sizin", "ev|iniz|", "araba|nız|", "kitab|ınız|"],
+        ["onların", "ev|leri|", "araba|ları|", "kitap|ları|"]
+      ]
+    },
+    "examples": [
+      {"target": "Araba|m| var.", "gloss": {"en": "I have a car.", "de": "Ich habe ein Auto.", "es": "Tengo coche."}},
+      {"target": "Kardeş|in| var mı?", "gloss": {"en": "Do you have any brothers or sisters?", "de": "Hast du Geschwister?", "es": "¿Tienes hermanos?"}},
+      {"target": "Emma öğretmen, anne|si| doktor.", "gloss": {"en": "Emma is a teacher, her mother is a doctor.", "de": "Emma ist Lehrerin, ihre Mutter ist Ärztin.", "es": "Emma es profesora, su madre es médica."}},
+      {"target": "Ad|ım| Elif.", "gloss": {"en": "My name is Elif.", "de": "Ich heiße Elif.", "es": "Me llamo Elif."}}
+    ],
+    "contrast": {
+      "en": {"en": "English needs \"have\" and \"my\". Turkish needs one ending and {var}: {Arabam var}, word for word \"my car exists\".", "de": "Das Englische braucht \"have\" und \"my\". Das Türkische braucht eine Endung und {var}: {Arabam var}, Wort für Wort \"mein Auto existiert\"."},
+      "de": {"en": "German has \"haben\". Turkish has an ending and {var}: {Arabam var}, word for word \"mein Auto existiert\". The ending does not change for gender.", "de": "Im Deutschen gibt es \"haben\". Im Türkischen gibt es eine Endung und {var}: {Arabam var}, Wort für Wort \"mein Auto existiert\". Ein Geschlecht spielt keine Rolle."},
+      "es": {"en": "Spanish puts \"mi, tu, su\" before the noun and uses \"tener\". Turkish puts the owner after the noun and uses {var}: {Arabam var}.", "de": "Im Spanischen stehen \"mi, tu, su\" vor dem Nomen, dazu kommt \"tener\". Im Türkischen steht der Besitzer hinter dem Nomen, dazu kommt {var}: {Arabam var}."}
+    },
+    "mix": [
+      {"target": "Araba|m| var.", "gloss": {"en": "I have a car.", "de": "Ich habe ein Auto.", "es": "Tengo coche."}, "says": {"en": "The ending says whose it is.", "de": "Die Endung sagt, wem es gehört."}},
+      {"target": "Araba var.", "gloss": {"en": "There is a car.", "de": "Da ist ein Auto.", "es": "Hay un coche."}, "says": {"en": "It is there, and nobody owns it in this sentence.", "de": "Es ist da, und der Satz nennt keinen Besitzer."}}
+    ]
+  },
+  "tags": [
+    "tr.harmony.loan",
+    "tr.harmony.four",
+    "tr.plural.after-number",
+    "tr.var.yok",
+    "tr.question.joined",
+    "tr.soft.consonant",
+    "tr.poss.missing",
+    "tr.poss.buffer",
+    "tr.poss.person",
+    "tr.have.var"
+  ],
+  "vocab": ["my-name-is", "mother", "father", "siblings", "friend", "daughter", "car", "bicycle", "time.general", "child", "name"],
+  "items": [
+    {
+      "id": "tr.a1.09.01", "type": "choose",
+      "sentence": "___ çok küçük.",
+      "gloss": {"en": "My house is very small.", "de": "Mein Haus ist sehr klein.", "es": "Mi casa es muy pequeña."},
+      "accepted": ["Evim"],
+      "wrong": [
+        {"answer": "Ev", "tag": "tr.poss.missing"},
+        {"answer": "Evin", "tag": "tr.poss.person"},
+        {"answer": "Evım", "tag": "tr.harmony.four"}
+      ]
+    },
+    {
+      "id": "tr.a1.09.02", "type": "choose",
+      "sentence": "___ var.",
+      "gloss": {"en": "I have a car.", "de": "Ich habe ein Auto.", "es": "Tengo coche."},
+      "accepted": ["Arabam"],
+      "wrong": [
+        {"answer": "Ben araba", "tag": "tr.have.var"},
+        {"answer": "Araban", "tag": "tr.poss.person"},
+        {"answer": "Arabaım", "tag": "tr.poss.buffer"}
+      ]
+    },
+    {
+      "id": "tr.a1.09.03", "type": "choose",
+      "sentence": "Emma öğretmen, ___ doktor.",
+      "gloss": {"en": "Emma is a teacher, her mother is a doctor.", "de": "Emma ist Lehrerin, ihre Mutter ist Ärztin.", "es": "Emma es profesora, su madre es médica."},
+      "accepted": ["annesi"],
+      "wrong": [
+        {"answer": "annei", "tag": "tr.poss.buffer"},
+        {"answer": "anne", "tag": "tr.poss.missing"},
+        {"answer": "annem", "tag": "tr.poss.person"}
+      ]
+    },
+    {
+      "id": "tr.a1.09.04", "type": "choose",
+      "sentence": "Senin ___ var mı?",
+      "gloss": {"en": "Do you have any brothers or sisters?", "de": "Hast du Geschwister?", "es": "¿Tienes hermanos?"},
+      "accepted": ["kardeşin"],
+      "wrong": [
+        {"answer": "kardeş", "tag": "tr.poss.missing"},
+        {"answer": "kardeşim", "tag": "tr.poss.person"},
+        {"answer": "kardeşun", "tag": "tr.harmony.four"}
+      ]
+    },
+    {
+      "id": "tr.a1.09.05", "type": "choose",
+      "sentence": "Benim ___ Elif.",
+      "gloss": {"en": "My name is Elif.", "de": "Mein Name ist Elif.", "es": "Mi nombre es Elif."},
+      "accepted": ["adım"],
+      "wrong": [
+        {"answer": "ad", "tag": "tr.poss.missing"},
+        {"answer": "adın", "tag": "tr.poss.person"},
+        {"answer": "adum", "tag": "tr.harmony.four"}
+      ]
+    },
+    {
+      "id": "tr.a1.09.06", "type": "choose",
+      "sentence": "Bugün ___.",
+      "gloss": {"en": "I have no time today.", "de": "Ich habe heute keine Zeit.", "es": "Hoy no tengo tiempo."},
+      "accepted": ["zamanım yok"],
+      "wrong": [
+        {"answer": "ben zaman yok", "tag": "tr.have.var"},
+        {"answer": "zamanım değil", "tag": "tr.var.yok"},
+        {"answer": "zamanım var değil", "tag": "tr.var.yok"}
+      ]
+    },
+    {
+      "id": "tr.a1.09.07", "type": "gap",
+      "sentence": "Benim ___ öğretmen.",
+      "cue": "baba",
+      "gloss": {"en": "My father is a teacher.", "de": "Mein Vater ist Lehrer.", "es": "Mi padre es profesor."},
+      "accepted": ["babam"],
+      "wrong": [
+        {"answer": "baba", "tag": "tr.poss.missing"},
+        {"answer": "babaım", "tag": "tr.poss.buffer"},
+        {"answer": "baban", "tag": "tr.poss.person"}
+      ]
+    },
+    {
+      "id": "tr.a1.09.08", "type": "gap",
+      "sentence": "Bu benim ___.",
+      "cue": "kitap",
+      "gloss": {"en": "This is my book.", "de": "Das ist mein Buch.", "es": "Este es mi libro."},
+      "accepted": ["kitabım"],
+      "wrong": [
+        {"answer": "kitapım", "tag": "tr.soft.consonant"},
+        {"answer": "kitap", "tag": "tr.poss.missing"},
+        {"answer": "kitabın", "tag": "tr.poss.person"}
+      ]
+    },
+    {
+      "id": "tr.a1.09.09", "type": "gap",
+      "sentence": "Senin ___ nerede?",
+      "cue": "çanta",
+      "gloss": {"en": "Where is your bag?", "de": "Wo ist deine Tasche?", "es": "¿Dónde está tu bolso?"},
+      "accepted": ["çantan"],
+      "wrong": [
+        {"answer": "çanta", "tag": "tr.poss.missing"},
+        {"answer": "çantaın", "tag": "tr.poss.buffer"},
+        {"answer": "çantam", "tag": "tr.poss.person"}
+      ]
+    },
+    {
+      "id": "tr.a1.09.10", "type": "gap",
+      "sentence": "___ çok eski.",
+      "cue": "araba",
+      "gloss": {"en": "Our car is very old.", "de": "Unser Auto ist sehr alt.", "es": "Nuestro coche es muy viejo."},
+      "accepted": ["Arabamız"],
+      "wrong": [
+        {"answer": "Arabaımız", "tag": "tr.poss.buffer"},
+        {"answer": "Araba", "tag": "tr.poss.missing"},
+        {"answer": "Arabam", "tag": "tr.poss.person"},
+        {"answer": "Arabanız", "tag": "tr.poss.person"}
+      ]
+    },
+    {
+      "id": "tr.a1.09.11", "type": "gap",
+      "sentence": "İki ___ var.",
+      "cue": "kardeş",
+      "gloss": {"en": "I have two siblings.", "de": "Ich habe zwei Geschwister.", "es": "Tengo dos hermanos."},
+      "accepted": ["kardeşim"],
+      "wrong": [
+        {"answer": "kardeş", "tag": "tr.poss.missing"},
+        {"answer": "kardeşlerim", "tag": "tr.plural.after-number"},
+        {"answer": "kardeşin", "tag": "tr.poss.person"}
+      ]
+    },
+    {
+      "id": "tr.a1.09.12", "type": "gap",
+      "sentence": "___ yok.",
+      "cue": "bisiklet",
+      "gloss": {"en": "I do not have a bicycle.", "de": "Ich habe kein Fahrrad.", "es": "No tengo bicicleta."},
+      "accepted": ["Bisikletim"],
+      "wrong": [
+        {"answer": "Bisiklet", "tag": "tr.poss.missing"},
+        {"answer": "Ben bisiklet", "tag": "tr.have.var"},
+        {"answer": "Bisikledim", "tag": "tr.soft.consonant"},
+        {"answer": "Bisikletin", "tag": "tr.poss.person"}
+      ]
+    },
+    {
+      "id": "tr.a1.09.13", "type": "gap",
+      "sentence": "Tom geliyor, ama ___ gelmiyor.",
+      "cue": "arkadaş",
+      "gloss": {"en": "Tom is coming, but his friend is not coming.", "de": "Tom kommt, aber sein Freund kommt nicht.", "es": "Tom viene, pero su amigo no viene."},
+      "accepted": ["arkadaşı"],
+      "wrong": [
+        {"answer": "arkadaş", "tag": "tr.poss.missing"},
+        {"answer": "arkadaşsı", "tag": "tr.poss.buffer"},
+        {"answer": "arkadaşım", "tag": "tr.poss.person"},
+        {"answer": "arkadaşu", "tag": "tr.harmony.four"}
+      ]
+    },
+    {
+      "id": "tr.a1.09.14", "type": "gap",
+      "sentence": "Ayşe burada, ama ___ nerede?",
+      "cue": "anne",
+      "gloss": {"en": "Ayşe is here, but where is her mother?", "de": "Ayşe ist hier, aber wo ist ihre Mutter?", "es": "Ayşe está aquí, pero ¿dónde está su madre?"},
+      "accepted": ["annesi"],
+      "wrong": [
+        {"answer": "annei", "tag": "tr.poss.buffer"},
+        {"answer": "anne", "tag": "tr.poss.missing"},
+        {"answer": "annem", "tag": "tr.poss.person"},
+        {"answer": "annesı", "tag": "tr.harmony.four"}
+      ]
+    },
+    {
+      "id": "tr.a1.09.15", "type": "gap",
+      "sentence": "___ ne?",
+      "cue": "ad",
+      "gloss": {"en": "What is your name?", "de": "Wie heißt du?", "es": "¿Cómo te llamas?"},
+      "accepted": ["Adın", "Adınız"],
+      "wrong": [
+        {"answer": "Ad", "tag": "tr.poss.missing"},
+        {"answer": "Adım", "tag": "tr.poss.person"},
+        {"answer": "Adun", "tag": "tr.harmony.four"}
+      ]
+    },
+    {
+      "id": "tr.a1.09.16", "type": "gap",
+      "sentence": "Senin ___ var mı?",
+      "cue": "köpek",
+      "gloss": {"en": "Do you have a dog?", "de": "Hast du einen Hund?", "es": "¿Tienes perro?"},
+      "accepted": ["köpeğin"],
+      "wrong": [
+        {"answer": "köpekin", "tag": "tr.soft.consonant"},
+        {"answer": "köpek", "tag": "tr.poss.missing"},
+        {"answer": "köpeğim", "tag": "tr.poss.person"}
+      ]
+    },
+    {
+      "id": "tr.a1.09.17", "type": "gap",
+      "sentence": "Kemal doktor, ___ öğrenci.",
+      "cue": "kız",
+      "gloss": {"en": "Kemal is a doctor, his daughter is a student.", "de": "Kemal ist Arzt, seine Tochter ist Studentin.", "es": "Kemal es médico, su hija es estudiante."},
+      "accepted": ["kızı"],
+      "wrong": [
+        {"answer": "kız", "tag": "tr.poss.missing"},
+        {"answer": "kızsı", "tag": "tr.poss.buffer"},
+        {"answer": "kızım", "tag": "tr.poss.person"}
+      ]
+    },
+    {
+      "id": "tr.a1.09.18", "type": "form",
+      "lemma": "ev", "slot": "poss.1sg",
+      "gloss": {"en": "house", "de": "Haus", "es": "casa"},
+      "accepted": ["evim"],
+      "wrong": [
+        {"answer": "evım", "tag": "tr.harmony.four"},
+        {"answer": "evin", "tag": "tr.poss.person"}
+      ]
+    },
+    {
+      "id": "tr.a1.09.19", "type": "form",
+      "lemma": "oda", "slot": "poss.3sg",
+      "gloss": {"en": "room", "de": "Zimmer", "es": "habitación"},
+      "accepted": ["odası"],
+      "wrong": [
+        {"answer": "odaı", "tag": "tr.poss.buffer"},
+        {"answer": "odam", "tag": "tr.poss.person"}
+      ]
+    },
+    {
+      "id": "tr.a1.09.20", "type": "form",
+      "lemma": "okul", "slot": "poss.2sg",
+      "gloss": {"en": "school", "de": "Schule", "es": "escuela"},
+      "accepted": ["okulun"],
+      "wrong": [
+        {"answer": "okulin", "tag": "tr.harmony.four"},
+        {"answer": "okulum", "tag": "tr.poss.person"}
+      ]
+    },
+    {
+      "id": "tr.a1.09.21", "type": "form",
+      "lemma": "saat", "slot": "poss.1sg",
+      "gloss": {"en": "watch", "de": "Uhr", "es": "reloj"},
+      "accepted": ["saatim"],
+      "wrong": [
+        {"answer": "saatım", "tag": "tr.harmony.loan"},
+        {"answer": "saadim", "tag": "tr.soft.consonant"},
+        {"answer": "saatin", "tag": "tr.poss.person"}
+      ],
+      "why": {"en": "Saat keeps its t, and it takes the endings of e and i.", "de": "Saat behält sein t und bekommt die Endungen von e und i."}
+    },
+    {
+      "id": "tr.a1.09.22", "type": "order",
+      "tokens": ["var", "bir", "kardeşim", "küçük"],
+      "gloss": {"en": "I have a little brother.", "de": "Ich habe einen kleinen Bruder.", "es": "Tengo un hermano pequeño."},
+      "accepted": ["Küçük bir kardeşim var.", "Bir küçük kardeşim var."],
+      "wrong": []
+    },
+    {
+      "id": "tr.a1.09.23", "type": "order",
+      "tokens": ["arabam", "yok", "benim"],
+      "gloss": {"en": "I do not have a car.", "de": "Ich habe kein Auto.", "es": "No tengo coche."},
+      "accepted": ["Benim arabam yok.", "Arabam yok benim."],
+      "wrong": []
+    },
+    {
+      "id": "tr.a1.09.24", "type": "translate",
+      "gloss": {"en": "I have a car.", "de": "Ich habe ein Auto.", "es": "Tengo coche."},
+      "accepted": ["(Benim) (bir) arabam var."],
+      "wrong": [
+        {"answer": "Ben (bir) araba var.", "tag": "tr.have.var"},
+        {"answer": "Benim (bir) araba var.", "tag": "tr.poss.missing"},
+        {"answer": "(Benim) (bir) arabaım var.", "tag": "tr.poss.buffer"}
+      ]
+    },
+    {
+      "id": "tr.a1.09.25", "type": "translate",
+      "gloss": {"en": "Do you have children?", "de": "Hast du Kinder?", "es": "¿Tienes hijos?"},
+      "accepted": ["(Senin) çocuğun var mı?", "(Sizin) çocuğunuz var mı?", "(Senin) çocukların var mı?", "(Sizin) çocuklarınız var mı?"],
+      "wrong": [
+        {"answer": "Sen çocuk var mı?", "tag": "tr.have.var"},
+        {"answer": "Senin çocuk var mı?", "tag": "tr.poss.missing"},
+        {"answer": "(Senin) çocukun var mı?", "tag": "tr.soft.consonant"},
+        {"answer": "(Senin) çocuğun varmı?", "tag": "tr.question.joined"}
+      ]
+    },
+    {
+      "id": "tr.a1.09.26", "type": "translate",
+      "gloss": {"en": "My mother is a doctor.", "de": "Meine Mutter ist Ärztin.", "es": "Mi madre es médica."},
+      "accepted": ["(Benim) annem (bir) doktor."],
+      "wrong": [
+        {"answer": "Benim anne doktor.", "tag": "tr.poss.missing"},
+        {"answer": "Anne doktor.", "tag": "tr.poss.missing"},
+        {"answer": "(Benim) anneim doktor.", "tag": "tr.poss.buffer"}
+      ]
+    },
+    {
+      "id": "tr.a1.09.27", "type": "translate",
+      "gloss": {"en": "My name is Paul.", "de": "Ich heiße Paul.", "es": "Me llamo Paul."},
+      "accepted": ["(Benim) [adım|ismim] Paul.", "Ben Paul."],
+      "wrong": [
+        {"answer": "Benim [ad|isim] Paul.", "tag": "tr.poss.missing"},
+        {"answer": "Ben ad Paul.", "tag": "tr.poss.missing"}
+      ]
+    },
+    {
+      "id": "tr.a1.09.28", "type": "translate",
+      "gloss": {"en": "I have no time.", "de": "Ich habe keine Zeit.", "es": "No tengo tiempo."},
+      "accepted": ["(Benim) (hiç) [zamanım|vaktim] yok."],
+      "wrong": [
+        {"answer": "Ben [zaman|vakit] yok.", "tag": "tr.have.var"},
+        {"answer": "[Zamanım|Vaktim] değil.", "tag": "tr.var.yok"},
+        {"answer": "[Zamanım|Vaktim] var değil.", "tag": "tr.var.yok"}
+      ]
+    },
+    {
+      "id": "tr.a1.09.29", "type": "translate",
+      "gloss": {"en": "Our house is very small.", "de": "Unser Haus ist sehr klein.", "es": "Nuestra casa es muy pequeña."},
+      "accepted": ["(Bizim) evimiz çok küçük.", "Bizim ev çok küçük."],
+      "wrong": [
+        {"answer": "Ev çok küçük.", "tag": "tr.poss.missing"},
+        {"answer": "(Benim) evim çok küçük.", "tag": "tr.poss.person"}
+      ]
+    },
+    {
+      "id": "tr.a1.09.30", "type": "translate",
+      "gloss": {"en": "My book is on the table.", "de": "Mein Buch liegt auf dem Tisch.", "es": "Mi libro está en la mesa."},
+      "accepted": ["(Benim) kitabım masa[da|nın üstünde|nın üzerinde]."],
+      "wrong": [
+        {"answer": "(Benim) kitapım masada.", "tag": "tr.soft.consonant"},
+        {"answer": "Kitap masada.", "tag": "tr.poss.missing"},
+        {"answer": "(Senin) kitabın masada.", "tag": "tr.poss.person"}
+      ]
+    }
+  ],
+  "triggers": {"slots": ["poss.1sg", "poss.2sg", "poss.3sg"], "words": ["benim", "senin", "onun", "bizim", "sizin"]},
+  "checks": ["schema", "keys", "forms", "zemberek"]
+}

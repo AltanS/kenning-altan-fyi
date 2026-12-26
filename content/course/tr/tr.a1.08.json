@@ -1,0 +1,391 @@
+{
+  "schema": 1,
+  "id": "tr.a1.08",
+  "lang": "tr",
+  "order": 8,
+  "level": "A1",
+  "title": {"en": "The certain thing: kitabı okuyorum", "de": "Die bestimmte Sache: kitabı okuyorum"},
+  "goal": {"en": "Say which certain thing or person you see, read or look for.", "de": "Du sagst, welche bestimmte Sache oder Person du siehst, liest oder suchst."},
+  "requires": ["tr.a1.03", "tr.a1.05"],
+  "rule": {
+    "short": {"en": "A certain object takes -i, -ı, -u or -ü: kitabı okuyorum. Any object stays without: kitap okuyorum.", "de": "Ein bestimmtes Objekt bekommt -i, -ı, -u oder -ü: kitabı okuyorum. Ein beliebiges bleibt ohne: kitap okuyorum."},
+    "body": {
+      "en": "If you mean a certain book, one that both of us know, the word takes {-i}, {-ı}, {-u} or {-ü}: {Kitabı okuyorum}, I am reading the book. If you mean any book, there is no ending: {Kitap okuyorum}, I am reading a book.\n\nAfter a vowel a y goes in: {arabayı}. Names are always certain, and so are words with {bu}: {Ayşe'yi görüyorum}, {bu filmi seviyorum}.\n\nBefore a vowel the last letter of many words gets softer. p becomes b, ç becomes c, t becomes d and k becomes ğ: {kitap}, {kitabı}, {çocuk}, {çocuğu}. Many short words keep theirs: {süt}, {sütü}.\n\nThe verb decides if you need this ending. {Görmek} takes it, {bakmak} takes {-e} or {-a}: {Ali'yi görüyorum}, {Ali'ye bakıyorum}.",
+      "de": "Meinst du ein bestimmtes Buch, das wir beide kennen, bekommt das Wort {-i}, {-ı}, {-u} oder {-ü}: {Kitabı okuyorum}, ich lese das Buch. Meinst du irgendein Buch, steht keine Endung: {Kitap okuyorum}, ich lese ein Buch.\n\nNach einem Vokal steht ein y davor: {arabayı}. Namen sind immer bestimmt, Wörter mit {bu} auch: {Ayşe'yi görüyorum}, {bu filmi seviyorum}.\n\nVor einem Vokal wird der letzte Buchstabe vieler Wörter weicher. Aus p wird b, aus ç wird c, aus t wird d und aus k wird ğ: {kitap}, {kitabı}, {çocuk}, {çocuğu}. Viele kurze Wörter behalten ihren: {süt}, {sütü}.\n\nDas Verb entscheidet, ob du diese Endung brauchst. {Görmek} verlangt sie, {bakmak} verlangt {-e} oder {-a}: {Ali'yi görüyorum}, {Ali'ye bakıyorum}."
+    },
+    "table": {
+      "head": [{"en": "Word", "de": "Wort"}, {"en": "The certain one", "de": "Der bestimmte"}],
+      "rows": [
+        ["ev", "ev|i|"],
+        ["kapı", "kapı|yı|"],
+        ["okul", "okul|u|"],
+        ["göz", "göz|ü|"],
+        ["kitap", "kita|bı|"],
+        ["çocuk", "çocu|ğu|"],
+        ["Ayşe", "Ayşe|'yi|"]
+      ]
+    },
+    "examples": [
+      {"target": "Kita|bı| okuyorum.", "gloss": {"en": "I am reading the book.", "de": "Ich lese das Buch.", "es": "Estoy leyendo el libro."}},
+      {"target": "Her sabah çay içiyorum.", "gloss": {"en": "I drink tea every morning.", "de": "Ich trinke jeden Morgen Tee.", "es": "Tomo té todas las mañanas."}},
+      {"target": "Ayşe|'yi| görüyor musun?", "gloss": {"en": "Can you see Ayşe?", "de": "Siehst du Ayşe?", "es": "¿Ves a Ayşe?"}},
+      {"target": "Bu film|i| çok seviyorum.", "gloss": {"en": "I love this film.", "de": "Ich liebe diesen Film.", "es": "Me encanta esta película."}}
+    ],
+    "contrast": {
+      "en": {"en": "English \"the\" is a good guide, but only for the object of the verb. In {Kitap masada} the book is certain too, and it has no ending.", "de": "Das englische \"the\" hilft dir, aber nur beim Objekt. In {Kitap masada} ist das Buch auch bestimmt und hat keine Endung."},
+      "de": {"en": "German \"den\" is a good guide: {Filmi seviyorum}, ich liebe den Film. For \"einen Film\" there is no ending.", "de": "Das deutsche \"den\" hilft dir: {Filmi seviyorum}, ich liebe den Film. Bei \"einen Film\" steht keine Endung."},
+      "es": {"en": "Spanish puts \"a\" before a person: \"Veo a Ayşe\". Turkish marks every certain object, also things: {Ayşe'yi görüyorum}, {kitabı görüyorum}.", "de": "Das Spanische setzt \"a\" vor eine Person: \"Veo a Ayşe\". Das Türkische markiert jedes bestimmte Objekt, auch Dinge: {Ayşe'yi görüyorum}, {kitabı görüyorum}."}
+    },
+    "mix": [
+      {"target": "Kitap okuyorum.", "gloss": {"en": "I am reading a book.", "de": "Ich lese ein Buch.", "es": "Estoy leyendo un libro."}, "says": {"en": "Any book.", "de": "Irgendein Buch."}},
+      {"target": "Kita|bı| okuyorum.", "gloss": {"en": "I am reading the book.", "de": "Ich lese das Buch.", "es": "Estoy leyendo el libro."}, "says": {"en": "The book that we both know.", "de": "Das Buch, das wir beide kennen."}}
+    ]
+  },
+  "tags": [
+    "tr.harmony.loan",
+    "tr.harmony.four",
+    "tr.order.verb-last",
+    "tr.buffer.y",
+    "tr.acc.missing-definite",
+    "tr.acc.on-indefinite",
+    "tr.soft.consonant",
+    "tr.case.acc-dat-mix"
+  ],
+  "vocab": ["look-for", "see", "film", "love", "open.verb", "market", "tomato", "clock", "tree", "know.person", "watch-tv", "apple"],
+  "items": [
+    {
+      "id": "tr.a1.08.01", "type": "choose",
+      "sentence": "Şimdi ___ okuyorum.",
+      "gloss": {"en": "I am reading the book now.", "de": "Ich lese jetzt das Buch.", "es": "Ahora estoy leyendo el libro."},
+      "accepted": ["kitabı"],
+      "wrong": [
+        {"answer": "kitap", "tag": "tr.acc.missing-definite"},
+        {"answer": "kitapı", "tag": "tr.soft.consonant"},
+        {"answer": "kitaba", "tag": "tr.case.acc-dat-mix"}
+      ]
+    },
+    {
+      "id": "tr.a1.08.02", "type": "choose",
+      "sentence": "Her sabah ___ içiyorum.",
+      "gloss": {"en": "I drink tea every morning.", "de": "Ich trinke jeden Morgen Tee.", "es": "Tomo té todas las mañanas."},
+      "accepted": ["çay"],
+      "wrong": [
+        {"answer": "çayı", "tag": "tr.acc.on-indefinite"},
+        {"answer": "çaya", "tag": "tr.case.acc-dat-mix"}
+      ]
+    },
+    {
+      "id": "tr.a1.08.03", "type": "choose",
+      "sentence": "Anna ___ arıyor.",
+      "gloss": {"en": "Anna is looking for the key.", "de": "Anna sucht den Schlüssel.", "es": "Anna está buscando la llave."},
+      "accepted": ["anahtarı"],
+      "wrong": [
+        {"answer": "anahtar", "tag": "tr.acc.missing-definite"},
+        {"answer": "anahtara", "tag": "tr.case.acc-dat-mix"},
+        {"answer": "anahtaryı", "tag": "tr.buffer.y"}
+      ]
+    },
+    {
+      "id": "tr.a1.08.04", "type": "choose",
+      "sentence": "___ görüyor musun?",
+      "gloss": {"en": "Can you see Ali?", "de": "Siehst du Ali?", "es": "¿Ves a Ali?"},
+      "accepted": ["Ali'yi"],
+      "wrong": [
+        {"answer": "Ali", "tag": "tr.acc.missing-definite"},
+        {"answer": "Ali'ye", "tag": "tr.case.acc-dat-mix"},
+        {"answer": "Ali'i", "tag": "tr.buffer.y"}
+      ]
+    },
+    {
+      "id": "tr.a1.08.05", "type": "choose",
+      "sentence": "Bu ___ çok seviyorum.",
+      "gloss": {"en": "I love this film.", "de": "Ich liebe diesen Film.", "es": "Me encanta esta película."},
+      "accepted": ["filmi"],
+      "wrong": [
+        {"answer": "film", "tag": "tr.acc.missing-definite"},
+        {"answer": "filme", "tag": "tr.case.acc-dat-mix"},
+        {"answer": "filmyi", "tag": "tr.buffer.y"}
+      ]
+    },
+    {
+      "id": "tr.a1.08.06", "type": "choose",
+      "sentence": "Çocuk ___ içiyor.",
+      "gloss": {"en": "The child is drinking the milk.", "de": "Das Kind trinkt die Milch.", "es": "El niño está bebiendo la leche."},
+      "accepted": ["sütü"],
+      "wrong": [
+        {"answer": "süt", "tag": "tr.acc.missing-definite"},
+        {"answer": "südü", "tag": "tr.soft.consonant"},
+        {"answer": "süte", "tag": "tr.case.acc-dat-mix"}
+      ]
+    },
+    {
+      "id": "tr.a1.08.07", "type": "gap",
+      "sentence": "Paul ___ açıyor.",
+      "cue": "kapı",
+      "gloss": {"en": "Paul is opening the door.", "de": "Paul öffnet die Tür.", "es": "Paul está abriendo la puerta."},
+      "accepted": ["kapıyı"],
+      "wrong": [
+        {"answer": "kapı", "tag": "tr.acc.missing-definite"},
+        {"answer": "kapıı", "tag": "tr.buffer.y"},
+        {"answer": "kapıya", "tag": "tr.case.acc-dat-mix"},
+        {"answer": "kapıyu", "tag": "tr.harmony.four"}
+      ]
+    },
+    {
+      "id": "tr.a1.08.08", "type": "gap",
+      "sentence": "Ayşe ___ bekliyor.",
+      "cue": "Elif",
+      "gloss": {"en": "Ayşe is waiting for Elif.", "de": "Ayşe wartet auf Elif.", "es": "Ayşe está esperando a Elif."},
+      "accepted": ["Elif'i"],
+      "wrong": [
+        {"answer": "Elif", "tag": "tr.acc.missing-definite"},
+        {"answer": "Elif'e", "tag": "tr.case.acc-dat-mix"},
+        {"answer": "Elif'yi", "tag": "tr.buffer.y"},
+        {"answer": "Elif'ı", "tag": "tr.harmony.four"}
+      ]
+    },
+    {
+      "id": "tr.a1.08.09", "type": "gap",
+      "sentence": "Emma ___ çok seviyor.",
+      "cue": "kedi",
+      "gloss": {"en": "Emma loves the cat very much.", "de": "Emma liebt die Katze sehr.", "es": "Emma quiere mucho al gato."},
+      "accepted": ["kediyi"],
+      "wrong": [
+        {"answer": "kedi", "tag": "tr.acc.missing-definite"},
+        {"answer": "kedii", "tag": "tr.buffer.y"},
+        {"answer": "kediye", "tag": "tr.case.acc-dat-mix"},
+        {"answer": "kediyı", "tag": "tr.harmony.four"}
+      ]
+    },
+    {
+      "id": "tr.a1.08.10", "type": "gap",
+      "sentence": "Bu ___ istiyorum.",
+      "cue": "çanta",
+      "gloss": {"en": "I want this bag.", "de": "Ich möchte diese Tasche.", "es": "Quiero este bolso."},
+      "accepted": ["çantayı"],
+      "wrong": [
+        {"answer": "çanta", "tag": "tr.acc.missing-definite"},
+        {"answer": "çantaı", "tag": "tr.buffer.y"},
+        {"answer": "çantaya", "tag": "tr.case.acc-dat-mix"},
+        {"answer": "çantayu", "tag": "tr.harmony.four"}
+      ]
+    },
+    {
+      "id": "tr.a1.08.11", "type": "gap",
+      "sentence": "Zeynep ___ yazıyor.",
+      "cue": "mektup",
+      "gloss": {"en": "Zeynep is writing the letter.", "de": "Zeynep schreibt den Brief.", "es": "Zeynep está escribiendo la carta."},
+      "accepted": ["mektubu"],
+      "wrong": [
+        {"answer": "mektup", "tag": "tr.acc.missing-definite"},
+        {"answer": "mektupu", "tag": "tr.soft.consonant"},
+        {"answer": "mektuba", "tag": "tr.case.acc-dat-mix"},
+        {"answer": "mektubı", "tag": "tr.harmony.four"}
+      ]
+    },
+    {
+      "id": "tr.a1.08.12", "type": "gap",
+      "sentence": "Pazardan ___ alıyorum.",
+      "cue": "domates",
+      "gloss": {"en": "I am buying tomatoes at the market.", "de": "Ich kaufe Tomaten auf dem Markt.", "es": "Compro tomates en el mercado."},
+      "accepted": ["domates"],
+      "wrong": [
+        {"answer": "domatesi", "tag": "tr.acc.on-indefinite"},
+        {"answer": "domatesleri", "tag": "tr.acc.on-indefinite"}
+      ]
+    },
+    {
+      "id": "tr.a1.08.13", "type": "gap",
+      "sentence": "Akşamları ___ okuyorum.",
+      "cue": "kitap",
+      "gloss": {"en": "I read books in the evening.", "de": "Abends lese ich Bücher.", "es": "Por las noches leo libros."},
+      "accepted": ["kitap"],
+      "wrong": [
+        {"answer": "kitabı", "tag": "tr.acc.on-indefinite"},
+        {"answer": "kitapı", "tag": "tr.acc.on-indefinite"},
+        {"answer": "kitapları", "tag": "tr.acc.on-indefinite"}
+      ]
+    },
+    {
+      "id": "tr.a1.08.14", "type": "gap",
+      "sentence": "Her gün ___ dinliyorum.",
+      "cue": "müzik",
+      "gloss": {"en": "I listen to music every day.", "de": "Ich höre jeden Tag Musik.", "es": "Escucho música todos los días."},
+      "accepted": ["müzik"],
+      "wrong": [
+        {"answer": "müziği", "tag": "tr.acc.on-indefinite"},
+        {"answer": "müziki", "tag": "tr.acc.on-indefinite"}
+      ]
+    },
+    {
+      "id": "tr.a1.08.15", "type": "gap",
+      "sentence": "Şimdi ___ yiyorum.",
+      "cue": "elma",
+      "gloss": {"en": "I am eating the apple now.", "de": "Ich esse jetzt den Apfel.", "es": "Ahora me como la manzana."},
+      "accepted": ["elmayı"],
+      "wrong": [
+        {"answer": "elma", "tag": "tr.acc.missing-definite"},
+        {"answer": "elmaı", "tag": "tr.buffer.y"},
+        {"answer": "elmaya", "tag": "tr.case.acc-dat-mix"}
+      ]
+    },
+    {
+      "id": "tr.a1.08.16", "type": "gap",
+      "sentence": "Küçük ___ görüyor musun?",
+      "cue": "köpek",
+      "gloss": {"en": "Can you see the little dog?", "de": "Siehst du den kleinen Hund?", "es": "¿Ves el perro pequeño?"},
+      "accepted": ["köpeği"],
+      "wrong": [
+        {"answer": "köpek", "tag": "tr.acc.missing-definite"},
+        {"answer": "köpeki", "tag": "tr.soft.consonant"},
+        {"answer": "köpeğe", "tag": "tr.case.acc-dat-mix"},
+        {"answer": "köpeyi", "tag": "tr.soft.consonant"}
+      ]
+    },
+    {
+      "id": "tr.a1.08.17", "type": "gap",
+      "sentence": "___ görüyor musun?",
+      "cue": "saat",
+      "gloss": {"en": "Can you see the clock?", "de": "Siehst du die Uhr?", "es": "¿Ves el reloj?"},
+      "accepted": ["Saati"],
+      "wrong": [
+        {"answer": "Saat", "tag": "tr.acc.missing-definite"},
+        {"answer": "Saatı", "tag": "tr.harmony.loan"},
+        {"answer": "Saadi", "tag": "tr.soft.consonant"},
+        {"answer": "Saate", "tag": "tr.case.acc-dat-mix"}
+      ],
+      "why": {"en": "Saat keeps its t, and it takes the endings of e and i.", "de": "Saat behält sein t und bekommt die Endungen von e und i."}
+    },
+    {
+      "id": "tr.a1.08.18", "type": "form",
+      "lemma": "ağaç", "slot": "acc.sg",
+      "gloss": {"en": "tree", "de": "Baum", "es": "árbol"},
+      "accepted": ["ağacı"],
+      "wrong": [
+        {"answer": "ağaçı", "tag": "tr.soft.consonant"},
+        {"answer": "ağaca", "tag": "tr.case.acc-dat-mix"}
+      ]
+    },
+    {
+      "id": "tr.a1.08.19", "type": "form",
+      "lemma": "çocuk", "slot": "acc.sg",
+      "gloss": {"en": "child", "de": "Kind", "es": "niño"},
+      "accepted": ["çocuğu"],
+      "wrong": [
+        {"answer": "çocuku", "tag": "tr.soft.consonant"},
+        {"answer": "çocuğa", "tag": "tr.case.acc-dat-mix"}
+      ]
+    },
+    {
+      "id": "tr.a1.08.20", "type": "form",
+      "lemma": "göz", "slot": "acc.sg",
+      "gloss": {"en": "eye", "de": "Auge", "es": "ojo"},
+      "accepted": ["gözü"],
+      "wrong": [
+        {"answer": "gözi", "tag": "tr.harmony.four"},
+        {"answer": "göze", "tag": "tr.case.acc-dat-mix"}
+      ]
+    },
+    {
+      "id": "tr.a1.08.21", "type": "form",
+      "lemma": "bahçe", "slot": "acc.sg",
+      "gloss": {"en": "garden", "de": "Garten", "es": "jardín"},
+      "accepted": ["bahçeyi"],
+      "wrong": [
+        {"answer": "bahçei", "tag": "tr.buffer.y"},
+        {"answer": "bahçeye", "tag": "tr.case.acc-dat-mix"},
+        {"answer": "bahçeyı", "tag": "tr.harmony.four"}
+      ]
+    },
+    {
+      "id": "tr.a1.08.22", "type": "order",
+      "tokens": ["yeni", "Elif", "kitabı", "okuyor"],
+      "gloss": {"en": "Elif is reading the new book.", "de": "Elif liest das neue Buch.", "es": "Elif está leyendo el libro nuevo."},
+      "accepted": ["Elif yeni kitabı okuyor.", "Yeni kitabı Elif okuyor."],
+      "wrong": []
+    },
+    {
+      "id": "tr.a1.08.23", "type": "order",
+      "tokens": ["çok", "seni", "seviyorum"],
+      "gloss": {"en": "I love you very much.", "de": "Ich liebe dich sehr.", "es": "Te quiero mucho."},
+      "accepted": ["Seni çok seviyorum.", "Çok seviyorum seni."],
+      "wrong": []
+    },
+    {
+      "id": "tr.a1.08.24", "type": "order",
+      "tokens": ["içiyorum", "çay", "sabahları"],
+      "gloss": {"en": "I drink tea in the morning.", "de": "Morgens trinke ich Tee.", "es": "Por la mañana tomo té."},
+      "accepted": ["Sabahları çay içiyorum.", "Çay içiyorum sabahları."],
+      "wrong": [
+        {"answer": "Sabahları içiyorum çay.", "tag": "tr.order.verb-last"}
+      ]
+    },
+    {
+      "id": "tr.a1.08.25", "type": "translate",
+      "gloss": {"en": "I am reading the book.", "de": "Ich lese das Buch.", "es": "Estoy leyendo el libro."},
+      "accepted": ["(Ben) kitabı okuyorum."],
+      "wrong": [
+        {"answer": "(Ben) kitap okuyorum.", "tag": "tr.acc.missing-definite"},
+        {"answer": "(Ben) kitapı okuyorum.", "tag": "tr.soft.consonant"},
+        {"answer": "(Ben) kitaba okuyorum.", "tag": "tr.case.acc-dat-mix"}
+      ]
+    },
+    {
+      "id": "tr.a1.08.26", "type": "translate",
+      "gloss": {"en": "I can see Ayşe.", "de": "Ich sehe Ayşe.", "es": "Veo a Ayşe."},
+      "accepted": ["(Ben) Ayşe'yi [görüyorum|görebiliyorum]."],
+      "wrong": [
+        {"answer": "(Ben) Ayşe görüyorum.", "tag": "tr.acc.missing-definite"},
+        {"answer": "(Ben) Ayşe'ye görüyorum.", "tag": "tr.case.acc-dat-mix"},
+        {"answer": "(Ben) Ayşe'i görüyorum.", "tag": "tr.buffer.y"}
+      ]
+    },
+    {
+      "id": "tr.a1.08.27", "type": "translate",
+      "gloss": {"en": "I am looking for the key.", "de": "Ich suche den Schlüssel.", "es": "Estoy buscando la llave."},
+      "accepted": ["(Ben) anahtarı arıyorum."],
+      "wrong": [
+        {"answer": "(Ben) anahtar arıyorum.", "tag": "tr.acc.missing-definite"},
+        {"answer": "(Ben) anahtara arıyorum.", "tag": "tr.case.acc-dat-mix"}
+      ]
+    },
+    {
+      "id": "tr.a1.08.28", "type": "translate",
+      "gloss": {"en": "I love this house.", "de": "Ich liebe dieses Haus.", "es": "Me encanta esta casa."},
+      "accepted": ["(Ben) bu evi (çok) seviyorum."],
+      "wrong": [
+        {"answer": "(Ben) bu ev (çok) seviyorum.", "tag": "tr.acc.missing-definite"},
+        {"answer": "(Ben) bu eve (çok) seviyorum.", "tag": "tr.case.acc-dat-mix"}
+      ]
+    },
+    {
+      "id": "tr.a1.08.29", "type": "translate",
+      "gloss": {"en": "I drink coffee every morning.", "de": "Ich trinke jeden Morgen Kaffee.", "es": "Tomo café todas las mañanas."},
+      "accepted": ["(Ben) her sabah kahve [içiyorum|içerim]."],
+      "wrong": [
+        {"answer": "(Ben) her sabah kahveyi [içiyorum|içerim].", "tag": "tr.acc.on-indefinite"},
+        {"answer": "(Ben) her sabah içiyorum kahve.", "tag": "tr.order.verb-last"}
+      ]
+    },
+    {
+      "id": "tr.a1.08.30", "type": "translate",
+      "gloss": {"en": "We are watching the film.", "de": "Wir sehen uns den Film an.", "es": "Estamos viendo la película."},
+      "accepted": ["(Biz) filmi [izliyoruz|seyrediyoruz]."],
+      "wrong": [
+        {"answer": "(Biz) film [izliyoruz|seyrediyoruz].", "tag": "tr.acc.missing-definite"},
+        {"answer": "(Biz) filme [izliyoruz|seyrediyoruz].", "tag": "tr.case.acc-dat-mix"}
+      ]
+    },
+    {
+      "id": "tr.a1.08.31", "type": "translate",
+      "gloss": {"en": "Do you know Ali?", "de": "Kennst du Ali?", "es": "¿Conoces a Ali?"},
+      "accepted": ["(Sen) Ali'yi tanıyor musun?", "(Siz) Ali'yi tanıyor musunuz?"],
+      "wrong": [
+        {"answer": "(Sen) Ali tanıyor musun?", "tag": "tr.acc.missing-definite"},
+        {"answer": "(Sen) Ali'ye tanıyor musun?", "tag": "tr.case.acc-dat-mix"}
+      ]
+    }
+  ],
+  "triggers": {"slots": ["acc.sg"], "words": []},
+  "checks": ["schema", "keys", "forms", "zemberek"]
+}

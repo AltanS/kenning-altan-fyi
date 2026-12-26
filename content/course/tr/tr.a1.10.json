@@ -1,0 +1,382 @@
+{
+  "schema": 1,
+  "id": "tr.a1.10",
+  "lang": "tr",
+  "order": 10,
+  "level": "A1",
+  "title": {"en": "Whose: Ali'nin arabası", "de": "Wessen: Ali'nin arabası"},
+  "goal": {"en": "Say who something belongs to, and ask whose it is.", "de": "Du sagst, wem etwas gehört, und fragst danach."},
+  "requires": ["tr.a1.09"],
+  "rule": {
+    "short": {"en": "Both words carry an ending: the owner -in or -nin, the thing -i or -si. Ali'nin arabası, Elif'in evi.", "de": "Beide Wörter tragen eine Endung: Besitzer -in oder -nin, Sache -i oder -si. Ali'nin arabası, Elif'in evi."},
+    "body": {
+      "en": "Ali's car is {Ali'nin arabası}. Both words are marked. The owner takes {-in}, {-ın}, {-un} or {-ün}, and the thing takes the ending for his or her that you know from {arabası} and {evi}.\n\nAfter a vowel the owner gets an n in front: {Ayşe}, {Ayşe'nin}. After a consonant there is none: {Zeynep}, {Zeynep'in}. A name has its apostrophe, other words do not: {annemin evi}, my mother's house.\n\nThe owner comes first, then the thing. Other words can stand between them: {Ali'nin yeni arabası}, Ali's new car.\n\nTo ask, use {kimin}, whose: {Bu kimin çantası?}",
+      "de": "Alis Auto heißt {Ali'nin arabası}. Beide Wörter sind markiert. Der Besitzer bekommt {-in}, {-ın}, {-un} oder {-ün}, und die Sache bekommt die Endung für sein oder ihr, die du von {arabası} und {evi} kennst.\n\nNach einem Vokal steht beim Besitzer ein n davor: {Ayşe}, {Ayşe'nin}. Nach einem Konsonanten steht keins: {Zeynep}, {Zeynep'in}. Ein Name hat seinen Apostroph, andere Wörter nicht: {annemin evi}, das Haus meiner Mutter.\n\nZuerst kommt der Besitzer, dann die Sache. Andere Wörter können dazwischenstehen: {Ali'nin yeni arabası}, Alis neues Auto.\n\nFür die Frage nimmst du {kimin}, wessen: {Bu kimin çantası?}"
+    },
+    "table": {
+      "head": [{"en": "Owner", "de": "Besitzer"}, {"en": "Thing", "de": "Sache"}, {"en": "Together", "de": "Zusammen"}],
+      "rows": [
+        ["Ali", "araba", "Ali|'nin| araba|sı|"],
+        ["Zeynep", "ev", "Zeynep|'in| ev|i|"],
+        ["Tom", "çanta", "Tom|'un| çanta|sı|"],
+        ["öğretmen", "kitap", "öğretmen|in| kitab|ı|"],
+        ["annem", "telefon", "annem|in| telefon|u|"],
+        ["çocuk", "oda", "çocuğ|un| oda|sı|"]
+      ]
+    },
+    "examples": [
+      {"target": "Bu Ali|'nin| araba|sı|.", "gloss": {"en": "This is Ali's car.", "de": "Das ist Alis Auto.", "es": "Este es el coche de Ali."}},
+      {"target": "Elif|'in| anne|si| öğretmen.", "gloss": {"en": "Elif's mother is a teacher.", "de": "Elifs Mutter ist Lehrerin.", "es": "La madre de Elif es profesora."}},
+      {"target": "Annem|in| telefon|u| masada.", "gloss": {"en": "My mother's phone is on the table.", "de": "Das Telefon meiner Mutter liegt auf dem Tisch.", "es": "El teléfono de mi madre está en la mesa."}},
+      {"target": "Bu kim|in| çanta|sı|?", "gloss": {"en": "Whose bag is this?", "de": "Wessen Tasche ist das?", "es": "¿De quién es este bolso?"}}
+    ],
+    "contrast": {
+      "en": {"en": "The order is the same as in \"Ali's car\". New is the second ending: Turkish also marks the car, {arabası}.", "de": "Die Reihenfolge ist wie bei \"Ali's car\". Neu ist die zweite Endung: Das Türkische markiert auch das Auto, {arabası}."},
+      "de": {"en": "\"Das Auto von Ali\" has the other order. \"Alis Auto\" is closer, and Turkish marks the second word too: {Ali'nin arabası}.", "de": "\"Das Auto von Ali\" hat die andere Reihenfolge. \"Alis Auto\" ist näher dran, und das Türkische markiert auch das zweite Wort: {Ali'nin arabası}."},
+      "es": {"en": "Spanish starts with the thing: \"el coche de Ali\". Turkish starts with the owner, and both words change: {Ali'nin arabası}.", "de": "Das Spanische beginnt mit der Sache: \"el coche de Ali\". Das Türkische beginnt mit dem Besitzer, und beide Wörter ändern sich: {Ali'nin arabası}."}
+    },
+    "mix": [
+      {"target": "Ayşe|'nin| kedi|si|", "gloss": {"en": "Ayşe's cat", "de": "Ayşes Katze", "es": "el gato de Ayşe"}, "says": {"en": "Both words end in a vowel: n for the owner, s for the thing.", "de": "Beide Wörter enden auf einen Vokal: n beim Besitzer, s bei der Sache."}},
+      {"target": "Zeynep|'in| ev|i|", "gloss": {"en": "Zeynep's house", "de": "Zeyneps Haus", "es": "la casa de Zeynep"}, "says": {"en": "Both words end in a consonant: no n and no s.", "de": "Beide Wörter enden auf einen Konsonanten: kein n und kein s."}}
+    ]
+  },
+  "tags": [
+    "tr.harmony.four",
+    "tr.soft.consonant",
+    "tr.poss.buffer",
+    "tr.poss.person",
+    "tr.gen.missing",
+    "tr.gen.poss-missing",
+    "tr.gen.order",
+    "tr.gen.buffer"
+  ],
+  "vocab": ["birthday", "cat", "phone", "room"],
+  "items": [
+    {
+      "id": "tr.a1.10.01", "type": "choose",
+      "sentence": "Bu ___.",
+      "gloss": {"en": "This is Ali's car.", "de": "Das ist Alis Auto.", "es": "Este es el coche de Ali."},
+      "accepted": ["Ali'nin arabası"],
+      "wrong": [
+        {"answer": "Ali arabası", "tag": "tr.gen.missing"},
+        {"answer": "Ali'nin araba", "tag": "tr.gen.poss-missing"},
+        {"answer": "Ali'in arabası", "tag": "tr.gen.buffer"}
+      ]
+    },
+    {
+      "id": "tr.a1.10.02", "type": "choose",
+      "sentence": "___ çok büyük.",
+      "gloss": {"en": "Ayşe's house is very big.", "de": "Ayşes Haus ist sehr groß.", "es": "La casa de Ayşe es muy grande."},
+      "accepted": ["Ayşe'nin evi"],
+      "wrong": [
+        {"answer": "Evi Ayşe'nin", "tag": "tr.gen.order"},
+        {"answer": "Ayşe evi", "tag": "tr.gen.missing"},
+        {"answer": "Ayşe'nin ev", "tag": "tr.gen.poss-missing"}
+      ]
+    },
+    {
+      "id": "tr.a1.10.03", "type": "choose",
+      "sentence": "Zeynep'in ___ doktor.",
+      "gloss": {"en": "Zeynep's father is a doctor.", "de": "Zeyneps Vater ist Arzt.", "es": "El padre de Zeynep es médico."},
+      "accepted": ["babası"],
+      "wrong": [
+        {"answer": "baba", "tag": "tr.gen.poss-missing"},
+        {"answer": "babaı", "tag": "tr.poss.buffer"},
+        {"answer": "babam", "tag": "tr.poss.person"}
+      ]
+    },
+    {
+      "id": "tr.a1.10.04", "type": "choose",
+      "sentence": "___ telefonu masada.",
+      "gloss": {"en": "My mother's phone is on the table.", "de": "Das Telefon meiner Mutter liegt auf dem Tisch.", "es": "El teléfono de mi madre está en la mesa."},
+      "accepted": ["Annemin"],
+      "wrong": [
+        {"answer": "Annem", "tag": "tr.gen.missing"},
+        {"answer": "Annemnin", "tag": "tr.gen.buffer"},
+        {"answer": "Annemın", "tag": "tr.harmony.four"}
+      ]
+    },
+    {
+      "id": "tr.a1.10.05", "type": "choose",
+      "sentence": "Bu ___ çantası?",
+      "gloss": {"en": "Whose bag is this?", "de": "Wessen Tasche ist das?", "es": "¿De quién es este bolso?"},
+      "accepted": ["kimin"],
+      "wrong": [
+        {"answer": "kim", "tag": "tr.gen.missing"},
+        {"answer": "kimnin", "tag": "tr.gen.buffer"},
+        {"answer": "kimın", "tag": "tr.harmony.four"}
+      ]
+    },
+    {
+      "id": "tr.a1.10.06", "type": "choose",
+      "sentence": "___ öğretmen.",
+      "gloss": {"en": "Elif's mother is a teacher.", "de": "Elifs Mutter ist Lehrerin.", "es": "La madre de Elif es profesora."},
+      "accepted": ["Elif'in annesi"],
+      "wrong": [
+        {"answer": "Annesi Elif'in", "tag": "tr.gen.order"},
+        {"answer": "Elif annesi", "tag": "tr.gen.missing"},
+        {"answer": "Elif'in anne", "tag": "tr.gen.poss-missing"}
+      ]
+    },
+    {
+      "id": "tr.a1.10.07", "type": "gap",
+      "sentence": "___ evi çok güzel.",
+      "cue": "Ali",
+      "gloss": {"en": "Ali's house is very beautiful.", "de": "Alis Haus ist sehr schön.", "es": "La casa de Ali es muy bonita."},
+      "accepted": ["Ali'nin"],
+      "wrong": [
+        {"answer": "Ali'in", "tag": "tr.gen.buffer"},
+        {"answer": "Ali", "tag": "tr.gen.missing"},
+        {"answer": "Ali'nın", "tag": "tr.harmony.four"}
+      ]
+    },
+    {
+      "id": "tr.a1.10.08", "type": "gap",
+      "sentence": "___ annesi doktor.",
+      "cue": "Zeynep",
+      "gloss": {"en": "Zeynep's mother is a doctor.", "de": "Zeyneps Mutter ist Ärztin.", "es": "La madre de Zeynep es médica."},
+      "accepted": ["Zeynep'in"],
+      "wrong": [
+        {"answer": "Zeynep'nin", "tag": "tr.gen.buffer"},
+        {"answer": "Zeynep", "tag": "tr.gen.missing"},
+        {"answer": "Zeynep'ın", "tag": "tr.harmony.four"}
+      ]
+    },
+    {
+      "id": "tr.a1.10.09", "type": "gap",
+      "sentence": "Bu ___ bisikleti.",
+      "cue": "Tom",
+      "gloss": {"en": "This is Tom's bicycle.", "de": "Das ist Toms Fahrrad.", "es": "Esta es la bicicleta de Tom."},
+      "accepted": ["Tom'un"],
+      "wrong": [
+        {"answer": "Tom'in", "tag": "tr.harmony.four"},
+        {"answer": "Tom'nun", "tag": "tr.gen.buffer"},
+        {"answer": "Tom", "tag": "tr.gen.missing"}
+      ]
+    },
+    {
+      "id": "tr.a1.10.10", "type": "gap",
+      "sentence": "___ adı ne?",
+      "cue": "çocuk",
+      "gloss": {"en": "What is the child's name?", "de": "Wie heißt das Kind?", "es": "¿Cómo se llama el niño?"},
+      "accepted": ["Çocuğun"],
+      "wrong": [
+        {"answer": "Çocukun", "tag": "tr.soft.consonant"},
+        {"answer": "Çocuk", "tag": "tr.gen.missing"},
+        {"answer": "Çocuğin", "tag": "tr.harmony.four"}
+      ]
+    },
+    {
+      "id": "tr.a1.10.11", "type": "gap",
+      "sentence": "___ arabası nerede?",
+      "cue": "öğretmen",
+      "gloss": {"en": "Where is the teacher's car?", "de": "Wo ist das Auto des Lehrers?", "es": "¿Dónde está el coche del profesor?"},
+      "accepted": ["Öğretmenin"],
+      "wrong": [
+        {"answer": "Öğretmen", "tag": "tr.gen.missing"},
+        {"answer": "Öğretmennin", "tag": "tr.gen.buffer"},
+        {"answer": "Öğretmenın", "tag": "tr.harmony.four"}
+      ]
+    },
+    {
+      "id": "tr.a1.10.12", "type": "gap",
+      "sentence": "Elif'in ___ çok yeni.",
+      "cue": "araba",
+      "gloss": {"en": "Elif's car is very new.", "de": "Elifs Auto ist sehr neu.", "es": "El coche de Elif es muy nuevo."},
+      "accepted": ["arabası"],
+      "wrong": [
+        {"answer": "araba", "tag": "tr.gen.poss-missing"},
+        {"answer": "arabaı", "tag": "tr.poss.buffer"},
+        {"answer": "arabam", "tag": "tr.poss.person"}
+      ]
+    },
+    {
+      "id": "tr.a1.10.13", "type": "gap",
+      "sentence": "Lena'nın ___ İspanya'da.",
+      "cue": "kardeş",
+      "gloss": {"en": "Lena's brother is in Spain.", "de": "Lenas Bruder ist in Spanien.", "es": "El hermano de Lena está en España."},
+      "accepted": ["kardeşi"],
+      "wrong": [
+        {"answer": "kardeş", "tag": "tr.gen.poss-missing"},
+        {"answer": "kardeşsi", "tag": "tr.poss.buffer"},
+        {"answer": "kardeşim", "tag": "tr.poss.person"}
+      ]
+    },
+    {
+      "id": "tr.a1.10.14", "type": "gap",
+      "sentence": "Ayşe'nin ___ çok küçük.",
+      "cue": "kedi",
+      "gloss": {"en": "Ayşe's cat is very small.", "de": "Ayşes Katze ist sehr klein.", "es": "El gato de Ayşe es muy pequeño."},
+      "accepted": ["kedisi"],
+      "wrong": [
+        {"answer": "kedi", "tag": "tr.gen.poss-missing"},
+        {"answer": "kedii", "tag": "tr.poss.buffer"},
+        {"answer": "kedim", "tag": "tr.poss.person"}
+      ]
+    },
+    {
+      "id": "tr.a1.10.15", "type": "gap",
+      "sentence": "Bu, öğretmenin ___.",
+      "cue": "kitap",
+      "gloss": {"en": "This is the teacher's book.", "de": "Das ist das Buch des Lehrers.", "es": "Este es el libro del profesor."},
+      "accepted": ["kitabı"],
+      "wrong": [
+        {"answer": "kitapı", "tag": "tr.soft.consonant"},
+        {"answer": "kitap", "tag": "tr.gen.poss-missing"},
+        {"answer": "kitapsı", "tag": "tr.poss.buffer"}
+      ]
+    },
+    {
+      "id": "tr.a1.10.16", "type": "gap",
+      "sentence": "Emma'nın ___ nerede?",
+      "cue": "telefon",
+      "gloss": {"en": "Where is Emma's phone?", "de": "Wo ist Emmas Telefon?", "es": "¿Dónde está el teléfono de Emma?"},
+      "accepted": ["telefonu"],
+      "wrong": [
+        {"answer": "telefon", "tag": "tr.gen.poss-missing"},
+        {"answer": "telefonsu", "tag": "tr.poss.buffer"},
+        {"answer": "telefoni", "tag": "tr.harmony.four"}
+      ]
+    },
+    {
+      "id": "tr.a1.10.17", "type": "gap",
+      "sentence": "Bugün ___ doğum günü.",
+      "cue": "Anna",
+      "gloss": {"en": "Today is Anna's birthday.", "de": "Heute hat Anna Geburtstag.", "es": "Hoy es el cumpleaños de Anna."},
+      "accepted": ["Anna'nın"],
+      "wrong": [
+        {"answer": "Anna", "tag": "tr.gen.missing"},
+        {"answer": "Anna'ın", "tag": "tr.gen.buffer"},
+        {"answer": "Anna'nun", "tag": "tr.harmony.four"}
+      ]
+    },
+    {
+      "id": "tr.a1.10.18", "type": "form",
+      "lemma": "Ayşe", "slot": "gen.sg",
+      "gloss": {"en": "a name", "de": "ein Name", "es": "un nombre"},
+      "accepted": ["Ayşe'nin"],
+      "wrong": [
+        {"answer": "Ayşe'in", "tag": "tr.gen.buffer"},
+        {"answer": "Ayşe'nın", "tag": "tr.harmony.four"}
+      ]
+    },
+    {
+      "id": "tr.a1.10.19", "type": "form",
+      "lemma": "doktor", "slot": "gen.sg",
+      "gloss": {"en": "doctor", "de": "Arzt", "es": "médico"},
+      "accepted": ["doktorun"],
+      "wrong": [
+        {"answer": "doktorin", "tag": "tr.harmony.four"},
+        {"answer": "doktornun", "tag": "tr.gen.buffer"}
+      ]
+    },
+    {
+      "id": "tr.a1.10.20", "type": "form",
+      "lemma": "köpek", "slot": "gen.sg",
+      "gloss": {"en": "dog", "de": "Hund", "es": "perro"},
+      "accepted": ["köpeğin"],
+      "wrong": [
+        {"answer": "köpekin", "tag": "tr.soft.consonant"},
+        {"answer": "köpeknin", "tag": "tr.gen.buffer"}
+      ]
+    },
+    {
+      "id": "tr.a1.10.21", "type": "form",
+      "lemma": "kız", "slot": "gen.sg",
+      "gloss": {"en": "girl", "de": "Mädchen", "es": "niña"},
+      "accepted": ["kızın"],
+      "wrong": [
+        {"answer": "kıznın", "tag": "tr.gen.buffer"},
+        {"answer": "kızun", "tag": "tr.harmony.four"}
+      ]
+    },
+    {
+      "id": "tr.a1.10.22", "type": "order",
+      "tokens": ["arabası", "yeni", "Ali'nin", "çok"],
+      "gloss": {"en": "Ali's car is very new.", "de": "Alis Auto ist sehr neu.", "es": "El coche de Ali es muy nuevo."},
+      "accepted": ["Ali'nin arabası çok yeni.", "Çok yeni Ali'nin arabası."],
+      "wrong": [
+        {"answer": "Arabası Ali'nin çok yeni.", "tag": "tr.gen.order"}
+      ]
+    },
+    {
+      "id": "tr.a1.10.23", "type": "order",
+      "tokens": ["babası", "doktor", "Elif'in"],
+      "gloss": {"en": "Elif's father is a doctor.", "de": "Elifs Vater ist Arzt.", "es": "El padre de Elif es médico."},
+      "accepted": ["Elif'in babası doktor."],
+      "wrong": [
+        {"answer": "Babası Elif'in doktor.", "tag": "tr.gen.order"}
+      ]
+    },
+    {
+      "id": "tr.a1.10.24", "type": "order",
+      "tokens": ["çantası", "bu", "kimin"],
+      "gloss": {"en": "Whose bag is this?", "de": "Wessen Tasche ist das?", "es": "¿De quién es este bolso?"},
+      "accepted": ["Bu kimin çantası?", "Kimin çantası bu?"],
+      "wrong": []
+    },
+    {
+      "id": "tr.a1.10.25", "type": "translate",
+      "gloss": {"en": "Ali's car is new.", "de": "Alis Auto ist neu.", "es": "El coche de Ali es nuevo."},
+      "accepted": ["Ali'nin arabası yeni."],
+      "wrong": [
+        {"answer": "Ali arabası yeni.", "tag": "tr.gen.missing"},
+        {"answer": "Ali'nin araba yeni.", "tag": "tr.gen.poss-missing"},
+        {"answer": "Arabası Ali'nin yeni.", "tag": "tr.gen.order"},
+        {"answer": "Ali'in arabası yeni.", "tag": "tr.gen.buffer"}
+      ]
+    },
+    {
+      "id": "tr.a1.10.26", "type": "translate",
+      "gloss": {"en": "This is Maria's house.", "de": "Das ist Marias Haus.", "es": "Esta es la casa de Maria."},
+      "accepted": ["[Bu|Burası] Maria'nın evi.", "Bu ev Maria'nın."],
+      "wrong": [
+        {"answer": "[Bu|Burası] Maria evi.", "tag": "tr.gen.missing"},
+        {"answer": "[Bu|Burası] Maria'nın ev.", "tag": "tr.gen.poss-missing"},
+        {"answer": "[Bu|Burası] Maria'ın evi.", "tag": "tr.gen.buffer"}
+      ]
+    },
+    {
+      "id": "tr.a1.10.27", "type": "translate",
+      "gloss": {"en": "My mother's name is Lena.", "de": "Meine Mutter heißt Lena.", "es": "Mi madre se llama Lena."},
+      "accepted": ["(Benim) annemin [adı|ismi] Lena."],
+      "wrong": [
+        {"answer": "(Benim) annem [adı|ismi] Lena.", "tag": "tr.gen.missing"},
+        {"answer": "(Benim) annemin [ad|isim] Lena.", "tag": "tr.gen.poss-missing"},
+        {"answer": "Adı annemin Lena.", "tag": "tr.gen.order"}
+      ]
+    },
+    {
+      "id": "tr.a1.10.28", "type": "translate",
+      "gloss": {"en": "Where is Tom's bag?", "de": "Wo ist Toms Tasche?", "es": "¿Dónde está el bolso de Tom?"},
+      "accepted": ["Tom'un çantası nerede?", "Nerede Tom'un çantası?"],
+      "wrong": [
+        {"answer": "Tom çantası nerede?", "tag": "tr.gen.missing"},
+        {"answer": "Tom'un çanta nerede?", "tag": "tr.gen.poss-missing"},
+        {"answer": "Tom'in çantası nerede?", "tag": "tr.harmony.four"}
+      ]
+    },
+    {
+      "id": "tr.a1.10.29", "type": "translate",
+      "gloss": {"en": "Ayşe's brother is a student.", "de": "Ayşes Bruder ist Student.", "es": "El hermano de Ayşe es estudiante."},
+      "accepted": ["Ayşe'nin (erkek) kardeşi (bir) öğrenci.", "Ayşe'nin [abisi|ağabeyi] (bir) öğrenci."],
+      "wrong": [
+        {"answer": "Ayşe kardeşi öğrenci.", "tag": "tr.gen.missing"},
+        {"answer": "Ayşe'nin kardeş öğrenci.", "tag": "tr.gen.poss-missing"},
+        {"answer": "Kardeşi Ayşe'nin öğrenci.", "tag": "tr.gen.order"}
+      ]
+    },
+    {
+      "id": "tr.a1.10.30", "type": "translate",
+      "gloss": {"en": "The child's cat is very small.", "de": "Die Katze des Kindes ist sehr klein.", "es": "El gato del niño es muy pequeño."},
+      "accepted": ["Çocuğun kedisi çok küçük."],
+      "wrong": [
+        {"answer": "Çocuk kedisi çok küçük.", "tag": "tr.gen.missing"},
+        {"answer": "Çocuğun kedi çok küçük.", "tag": "tr.gen.poss-missing"},
+        {"answer": "Çocukun kedisi çok küçük.", "tag": "tr.soft.consonant"}
+      ]
+    }
+  ],
+  "triggers": {"slots": ["gen.sg"], "words": ["kimin"]},
+  "checks": ["schema", "keys", "forms", "zemberek"]
+}

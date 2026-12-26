@@ -1,0 +1,152 @@
+{
+  "schema": 1,
+  "id": "tr.scene.cafe",
+  "lang": "tr",
+  "level": "A1",
+  "after": "tr.a1.04",
+  "title": {"en": "At the café", "de": "Im Café"},
+  "setting": {"en": "You are at a café with a friend. Order something, and pay.", "de": "Du bist mit einem Freund im Café. Bestelle etwas und bezahle."},
+  "partner": {"name": "Emre", "who": {"en": "the waiter", "de": "der Kellner"}, "address": "siz"},
+  "goals": [
+    {"id": "people", "say": {"en": "Say how many you are.", "de": "Sag, wie viele ihr seid."}, "phrases": ["iki kişi*"], "model": "Biz iki kişiyiz.", "gloss": {"en": "There are two of us.", "de": "Wir sind zu zweit.", "es": "Somos dos."}},
+    {"id": "drink", "say": {"en": "Order two teas and two waters.", "de": "Bestelle zwei Tee und zwei Wasser."}, "phrases": ["iki çay*"], "model": "İki çay ve iki su, lütfen.", "gloss": {"en": "Two teas and two waters, please.", "de": "Zwei Tee und zwei Wasser, bitte.", "es": "Dos tés y dos aguas, por favor."}},
+    {"id": "sugar", "say": {"en": "Say that there is no sugar on the table.", "de": "Sag, dass auf dem Tisch kein Zucker ist."}, "phrases": ["şeker yok*"], "model": "Affedersiniz, masada şeker yok.", "gloss": {"en": "Excuse me, there is no sugar on the table.", "de": "Entschuldigung, auf dem Tisch ist kein Zucker.", "es": "Perdone, no hay azúcar en la mesa."}},
+    {"id": "bill", "say": {"en": "Ask for the bill.", "de": "Bitte um die Rechnung."}, "phrases": ["hesap*", "hesabı*"], "model": "Hesap, lütfen.", "gloss": {"en": "The bill, please.", "de": "Die Rechnung, bitte.", "es": "La cuenta, por favor."}},
+    {"id": "pay", "say": {"en": "Say if you pay in cash or by card.", "de": "Sag, ob du bar oder mit Karte bezahlst."}, "phrases": ["nakit*", "kart*"], "model": "Nakit, lütfen.", "gloss": {"en": "In cash, please.", "de": "Bar, bitte.", "es": "En efectivo, por favor."}}
+  ],
+  "turns": [
+    {
+      "id": "1",
+      "partner": "Merhaba, hoş geldiniz! Kaç kişisiniz?",
+      "gloss": {"en": "Hello, welcome! How many of you are there?", "de": "Hallo, willkommen! Wie viele sind Sie?", "es": "¡Hola, bienvenidos! ¿Cuántos son?"},
+      "goal": "people",
+      "task": {
+        "id": "tr.scene.cafe.1", "type": "gap",
+        "sentence": "Merhaba! Biz iki ___.",
+        "cue": "kişi",
+        "gloss": {"en": "Hello! There are two of us.", "de": "Hallo! Wir sind zu zweit.", "es": "¡Hola! Somos dos."},
+        "accepted": ["kişiyiz"],
+        "wrong": [
+          {"answer": "kişi", "tag": "tr.be.person"},
+          {"answer": "kişiiz", "tag": "tr.be.buffer"},
+          {"answer": "kişiyız", "tag": "tr.harmony.four"}
+        ]
+      }
+    },
+    {
+      "id": "2",
+      "partner": "Bu masa boş, buyurun. Ne içmek istersiniz?",
+      "gloss": {"en": "This table is free, please have a seat. What would you like to drink?", "de": "Dieser Tisch ist frei, bitte sehr. Was möchten Sie trinken?", "es": "Esta mesa está libre, adelante. ¿Qué desean beber?"},
+      "goal": "drink",
+      "task": {
+        "id": "tr.scene.cafe.2", "type": "gap",
+        "sentence": "İki ___ ve iki su, lütfen.",
+        "cue": "çay",
+        "gloss": {"en": "Two teas and two waters, please.", "de": "Zwei Tee und zwei Wasser, bitte.", "es": "Dos tés y dos aguas, por favor."},
+        "accepted": ["çay"],
+        "wrong": [
+          {"answer": "çaylar", "tag": "tr.plural.after-number"},
+          {"answer": "çayler", "tag": "tr.plural.after-number"}
+        ]
+      }
+    },
+    {
+      "id": "3",
+      "partner": "Tabii. Bugün pasta da var, çok güzel.",
+      "gloss": {"en": "Of course. We also have cake today, it is very good.", "de": "Gern. Heute gibt es auch Kuchen, er ist sehr gut.", "es": "Claro. Hoy también hay tarta, está muy buena."},
+      "task": {
+        "id": "tr.scene.cafe.3", "type": "gap",
+        "sentence": "Teşekkürler, aç ___.",
+        "cue": "değil",
+        "gloss": {"en": "Thank you, I am not hungry.", "de": "Danke, ich habe keinen Hunger.", "es": "Gracias, no tengo hambre."},
+        "accepted": ["değilim", "değiliz"],
+        "wrong": [
+          {"answer": "değil", "tag": "tr.be.person"},
+          {"answer": "değilım", "tag": "tr.harmony.four"},
+          {"answer": "değilyim", "tag": "tr.be.buffer"}
+        ]
+      }
+    },
+    {
+      "id": "4",
+      "partner": "Peki. Çaylar geldi, afiyet olsun!",
+      "gloss": {"en": "All right. Here are the teas, enjoy!", "de": "In Ordnung. Hier kommt der Tee, lassen Sie ihn sich schmecken!", "es": "De acuerdo. Aquí están los tés, ¡que aproveche!"},
+      "goal": "sugar",
+      "task": {
+        "id": "tr.scene.cafe.4", "type": "gap",
+        "sentence": "Affedersiniz, ___ şeker yok.",
+        "cue": "masa",
+        "gloss": {"en": "Excuse me, there is no sugar on the table.", "de": "Entschuldigung, auf dem Tisch ist kein Zucker.", "es": "Perdone, no hay azúcar en la mesa."},
+        "accepted": ["masada", "masamızda"],
+        "wrong": [
+          {"answer": "masa", "tag": "tr.case.missing-loc"},
+          {"answer": "masade", "tag": "tr.harmony.two"},
+          {"answer": "masata", "tag": "tr.loc.consonant"}
+        ]
+      }
+    },
+    {
+      "id": "5",
+      "partner": "Çok özür dilerim, hemen getiriyorum. Buyurun!",
+      "gloss": {"en": "I am very sorry, I will bring it right away. Here you are!", "de": "Das tut mir sehr leid, ich bringe ihn sofort. Bitte sehr!", "es": "Lo siento mucho, ahora mismo lo traigo. ¡Aquí tiene!"},
+      "goal": "bill",
+      "task": {
+        "id": "tr.scene.cafe.5", "type": "order",
+        "tokens": ["hesap", "teşekkürler", "lütfen"],
+        "gloss": {"en": "Thank you. The bill, please.", "de": "Danke. Die Rechnung, bitte.", "es": "Gracias. La cuenta, por favor."},
+        "accepted": ["Teşekkürler. Hesap, lütfen.", "Hesap, lütfen. Teşekkürler."],
+        "wrong": []
+      }
+    },
+    {
+      "id": "6",
+      "partner": "Tabii. Hepsi 180 lira. Nakit mi, kart mı?",
+      "gloss": {"en": "Of course. That is 180 lira in all. Cash or card?", "de": "Gern. Das macht zusammen 180 Lira. Bar oder mit Karte?", "es": "Claro. Son 180 liras en total. ¿En efectivo o con tarjeta?"},
+      "goal": "pay",
+      "task": {
+        "id": "tr.scene.cafe.6", "type": "gap",
+        "sentence": "Kartla, lütfen. İyi ___!",
+        "cue": "gün",
+        "gloss": {"en": "By card, please. Have a nice day!", "de": "Mit Karte, bitte. Einen schönen Tag noch!", "es": "Con tarjeta, por favor. ¡Que tenga un buen día!"},
+        "accepted": ["günler"],
+        "wrong": [
+          {"answer": "gün", "tag": "tr.plural.missing"},
+          {"answer": "günlar", "tag": "tr.harmony.two"}
+        ],
+        "why": {"en": "The greeting is always in the plural: İyi günler.", "de": "Der Gruß steht immer im Plural: İyi günler."}
+      }
+    }
+  ],
+  "talk": {
+    "role": "Bir kafede garson",
+    "facts": [
+      "Bir çay 60 lira.",
+      "Bir su 30 lira.",
+      "Bir kahve 120 lira.",
+      "Bir dilim pasta 180 lira.",
+      "Nakit ya da kartla ödeyebilirsiniz.",
+      "Kafe akşam saat 10'a kadar açık."
+    ],
+    "lines": [
+      "Tabii. Başka bir şey ister misiniz?",
+      "Pastamız çok taze. Bir dilim ister misiniz?",
+      "Hemen getiriyorum.",
+      "Nakit mi, kart mı?"
+    ],
+    "total": "İki çay ve iki su, hepsi 180 lira.",
+    "unknown": "Maalesef onu bilmiyorum.",
+    "opening": "Merhaba, hoş geldiniz! Kaç kişisiniz?",
+    "close": "Teşekkür ederim, iyi günler!",
+    "maxTurns": 8,
+    "totalOf": [
+      "tea2",
+      "water2"
+    ],
+    "matters": [
+      {"id":"people","asks":["kaç kişi*"],"answers":[{"id":"two","phrases":["iki kişi*"],"note":"Müşteriler iki kişi.","say":"Tamam, iki kişi. Buyurun."}]},
+      {"id":"order","many":true,"asks":[],"answers":[{"id":"tea2","phrases":["iki çay*"],"note":"Müşteri iki çay istedi.","price":"Bir çay 60 lira."},{"id":"water2","phrases":["iki su"],"note":"Müşteri iki su istedi.","price":"Bir su 30 lira."}]},
+      {"id":"more","after":["order"],"asks":["başka bir şey*","bir dilim ister*"],"answers":[]},
+      {"id":"pay","after":["order"],"asks":["nakit mi*","kart mı*"],"answers":[{"id":"card","phrases":["kart*"],"note":"Müşteri kartla ödüyor.","say":"Tabii, kartla ödeyebilirsiniz."},{"id":"cash","phrases":["nakit*"],"note":"Müşteri nakit ödüyor.","say":"Tabii, nakit de olur."}]}
+    ]
+  }
+}

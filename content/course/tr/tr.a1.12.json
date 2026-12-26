@@ -1,0 +1,382 @@
+{
+  "schema": 1,
+  "id": "tr.a1.12",
+  "lang": "tr",
+  "order": 12,
+  "level": "A2",
+  "title": {"en": "I want to: gitmek istiyorum", "de": "Ich will: gitmek istiyorum"},
+  "goal": {"en": "Say what you want and what you want to do.", "de": "Du sagst, was du willst und was du tun möchtest."},
+  "requires": ["tr.a1.05", "tr.a1.08"],
+  "rule": {
+    "short": {"en": "What you want to do ends in -mek or -mak and stands right before istemek: gitmek istiyorum.", "de": "Was du tun willst, endet auf -mek oder -mak und steht direkt vor istemek: gitmek istiyorum."},
+    "body": {
+      "en": "If you want a thing, it stands before {istiyorum}: {Çay istiyorum}, I want tea. If you want to do something, the verb takes {-mek} after e, i, ö, ü and {-mak} after a, ı, o, u: {gitmek istiyorum}, {uyumak istiyorum}.\n\nOnly {istemek} carries the person. The verb with {-mek} does not change: {gitmek istiyoruz}, we want to go, {gitmek istiyor}, he or she wants to go.\n\nWhat belongs to the first verb stands before it, with its own ending: {eve gitmek istiyorum}, I want to go home, {bu kitabı okumak istiyorum}, I want to read this book.\n\nFor \"not\", change {istemek}: {Gitmek istemiyorum.} For a question, {mu} follows as always: {Gitmek istiyor musun?}",
+      "de": "Möchtest du eine Sache, steht sie vor {istiyorum}: {Çay istiyorum}, ich möchte Tee. Möchtest du etwas tun, bekommt das Verb {-mek} nach e, i, ö, ü und {-mak} nach a, ı, o, u: {gitmek istiyorum}, {uyumak istiyorum}.\n\nNur {istemek} trägt die Person. Das Verb mit {-mek} ändert sich nicht: {gitmek istiyoruz}, wir möchten gehen, {gitmek istiyor}, er oder sie möchte gehen.\n\nWas zum ersten Verb gehört, steht davor, mit seiner eigenen Endung: {eve gitmek istiyorum}, ich möchte nach Hause gehen, {bu kitabı okumak istiyorum}, ich möchte dieses Buch lesen.\n\nFür \"nicht\" änderst du {istemek}: {Gitmek istemiyorum.} Bei der Frage folgt wie immer {mu}: {Gitmek istiyor musun?}"
+    },
+    "table": {
+      "head": [{"en": "Who", "de": "Wer"}, {"en": "want to go", "de": "will gehen"}, {"en": "do not want to go", "de": "will nicht gehen"}],
+      "rows": [
+        ["ben", "git|mek| istiyorum", "git|mek| istemiyorum"],
+        ["sen", "git|mek| istiyorsun", "git|mek| istemiyorsun"],
+        ["o", "git|mek| istiyor", "git|mek| istemiyor"],
+        ["biz", "git|mek| istiyoruz", "git|mek| istemiyoruz"],
+        ["siz", "git|mek| istiyorsunuz", "git|mek| istemiyorsunuz"],
+        ["onlar", "git|mek| istiyorlar", "git|mek| istemiyorlar"]
+      ]
+    },
+    "examples": [
+      {"target": "Eve git|mek| istiyorum.", "gloss": {"en": "I want to go home.", "de": "Ich möchte nach Hause gehen.", "es": "Quiero ir a casa."}},
+      {"target": "Çay iç|mek| istiyor musun?", "gloss": {"en": "Do you want to drink tea?", "de": "Möchtest du Tee trinken?", "es": "¿Quieres tomar té?"}},
+      {"target": "Bu kitabı oku|mak| istiyorum.", "gloss": {"en": "I want to read this book.", "de": "Ich möchte dieses Buch lesen.", "es": "Quiero leer este libro."}},
+      {"target": "Bugün çalış|mak| istemiyorum.", "gloss": {"en": "I do not want to work today.", "de": "Ich möchte heute nicht arbeiten.", "es": "Hoy no quiero trabajar."}}
+    ],
+    "contrast": {
+      "en": {"en": "English says \"I want to go\". Turkish turns it around: first {gitmek}, then {istiyorum}. The word \"to\" is the ending {-mek}.", "de": "Im Englischen heißt es \"I want to go\". Das Türkische dreht es um: zuerst {gitmek}, dann {istiyorum}. Das Wort \"to\" ist die Endung {-mek}."},
+      "de": {"en": "German says \"Ich will Tee trinken\", with the wish near the front. In Turkish the wish comes last: {Çay içmek istiyorum}.", "de": "Im Deutschen steht der Wunsch weit vorn: \"Ich will Tee trinken\". Im Türkischen kommt er zuletzt: {Çay içmek istiyorum}."},
+      "es": {"en": "Spanish says \"quiero ir\". Turkish has the reverse order: {gitmek istiyorum}. Both keep the second verb in its basic form.", "de": "Im Spanischen heißt es \"quiero ir\". Das Türkische hat die umgekehrte Reihenfolge: {gitmek istiyorum}. In beiden Sprachen bleibt das andere Verb in der Grundform."}
+    },
+    "mix": [
+      {"target": "Çay istiyorum.", "gloss": {"en": "I want tea.", "de": "Ich möchte Tee.", "es": "Quiero té."}, "says": {"en": "You want a thing.", "de": "Du möchtest eine Sache."}},
+      {"target": "Çay iç|mek| istiyorum.", "gloss": {"en": "I want to drink tea.", "de": "Ich möchte Tee trinken.", "es": "Quiero tomar té."}, "says": {"en": "You want to do something.", "de": "Du möchtest etwas tun."}}
+    ]
+  },
+  "tags": [
+    "tr.harmony.two",
+    "tr.yor.vowel",
+    "tr.yor.person",
+    "tr.neg.verb",
+    "tr.case.loc-for-dat",
+    "tr.case.missing-dat",
+    "tr.buffer.y",
+    "tr.question.joined",
+    "tr.question.person-order",
+    "tr.question.with-question-word",
+    "tr.question.missing",
+    "tr.acc.missing-definite",
+    "tr.acc.on-indefinite",
+    "tr.soft.consonant",
+    "tr.case.acc-dat-mix",
+    "tr.want.infinitive",
+    "tr.want.order"
+  ],
+  "vocab": ["want", "learn", "swim", "go-out", "buy", "understand", "sleep.verb", "tonight", "read", "cinema"],
+  "items": [
+    {
+      "id": "tr.a1.12.01", "type": "choose",
+      "sentence": "Şimdi eve ___.",
+      "gloss": {"en": "I want to go home now.", "de": "Ich möchte jetzt nach Hause gehen.", "es": "Ahora quiero ir a casa."},
+      "accepted": ["gitmek istiyorum"],
+      "wrong": [
+        {"answer": "gidiyorum istiyorum", "tag": "tr.want.infinitive"},
+        {"answer": "git istiyorum", "tag": "tr.want.infinitive"},
+        {"answer": "gitmak istiyorum", "tag": "tr.harmony.two"}
+      ]
+    },
+    {
+      "id": "tr.a1.12.02", "type": "choose",
+      "sentence": "Emma Türkçe ___.",
+      "gloss": {"en": "Emma wants to learn Turkish.", "de": "Emma möchte Türkisch lernen.", "es": "Emma quiere aprender turco."},
+      "accepted": ["öğrenmek istiyor"],
+      "wrong": [
+        {"answer": "öğreniyor istiyor", "tag": "tr.want.infinitive"},
+        {"answer": "öğrenmak istiyor", "tag": "tr.harmony.two"},
+        {"answer": "istiyor öğrenmek", "tag": "tr.want.order"}
+      ]
+    },
+    {
+      "id": "tr.a1.12.03", "type": "choose",
+      "sentence": "Bugün ___ istemiyorum.",
+      "gloss": {"en": "I do not want to work today.", "de": "Ich möchte heute nicht arbeiten.", "es": "Hoy no quiero trabajar."},
+      "accepted": ["çalışmak"],
+      "wrong": [
+        {"answer": "çalışıyorum", "tag": "tr.want.infinitive"},
+        {"answer": "çalış", "tag": "tr.want.infinitive"},
+        {"answer": "çalışmek", "tag": "tr.harmony.two"}
+      ]
+    },
+    {
+      "id": "tr.a1.12.04", "type": "choose",
+      "sentence": "Bu ___ okumak istiyorum.",
+      "gloss": {"en": "I want to read this book.", "de": "Ich möchte dieses Buch lesen.", "es": "Quiero leer este libro."},
+      "accepted": ["kitabı"],
+      "wrong": [
+        {"answer": "kitap", "tag": "tr.acc.missing-definite"},
+        {"answer": "kitaba", "tag": "tr.case.acc-dat-mix"},
+        {"answer": "kitapı", "tag": "tr.soft.consonant"}
+      ]
+    },
+    {
+      "id": "tr.a1.12.05", "type": "choose",
+      "sentence": "Bizimle gelmek ___?",
+      "gloss": {"en": "Do you want to come with us?", "de": "Möchtest du mit uns kommen?", "es": "¿Quieres venir con nosotros?"},
+      "accepted": ["istiyor musun"],
+      "wrong": [
+        {"answer": "istiyormusun", "tag": "tr.question.joined"},
+        {"answer": "istiyorsun mu", "tag": "tr.question.person-order"},
+        {"answer": "istiyorsun", "tag": "tr.question.missing"}
+      ]
+    },
+    {
+      "id": "tr.a1.12.06", "type": "choose",
+      "sentence": "Bu akşam ___ gitmek istiyoruz.",
+      "gloss": {"en": "We want to go to the cinema tonight.", "de": "Wir möchten heute Abend ins Kino gehen.", "es": "Esta noche queremos ir al cine."},
+      "accepted": ["sinemaya"],
+      "wrong": [
+        {"answer": "sinema", "tag": "tr.case.missing-dat"},
+        {"answer": "sinemaye", "tag": "tr.harmony.two"},
+        {"answer": "sinemayı", "tag": "tr.case.acc-dat-mix"}
+      ]
+    },
+    {
+      "id": "tr.a1.12.07", "type": "gap",
+      "sentence": "Bir bardak su ___ istiyorum.",
+      "cue": "içmek",
+      "gloss": {"en": "I want to drink a glass of water.", "de": "Ich möchte ein Glas Wasser trinken.", "es": "Quiero beber un vaso de agua."},
+      "accepted": ["içmek"],
+      "wrong": [
+        {"answer": "içmak", "tag": "tr.harmony.two"},
+        {"answer": "içiyorum", "tag": "tr.want.infinitive"},
+        {"answer": "iç", "tag": "tr.want.infinitive"},
+        {"answer": "içme", "tag": "tr.want.infinitive"}
+      ]
+    },
+    {
+      "id": "tr.a1.12.08", "type": "gap",
+      "sentence": "Kemal denizde ___ istiyor.",
+      "cue": "yüzmek",
+      "gloss": {"en": "Kemal wants to swim in the sea.", "de": "Kemal möchte im Meer schwimmen.", "es": "Kemal quiere nadar en el mar."},
+      "accepted": ["yüzmek"],
+      "wrong": [
+        {"answer": "yüzmak", "tag": "tr.harmony.two"},
+        {"answer": "yüzüyor", "tag": "tr.want.infinitive"},
+        {"answer": "yüz", "tag": "tr.want.infinitive"}
+      ]
+    },
+    {
+      "id": "tr.a1.12.09", "type": "gap",
+      "sentence": "Müzik dinlemek ___.",
+      "cue": "istemek",
+      "gloss": {"en": "I want to listen to music.", "de": "Ich möchte Musik hören.", "es": "Quiero escuchar música."},
+      "accepted": ["istiyorum", "isterim"],
+      "wrong": [
+        {"answer": "istiyor", "tag": "tr.yor.person"},
+        {"answer": "isteyorum", "tag": "tr.yor.vowel"},
+        {"answer": "isteiyorum", "tag": "tr.yor.vowel"}
+      ]
+    },
+    {
+      "id": "tr.a1.12.10", "type": "gap",
+      "sentence": "Paul yeni bir araba almak ___.",
+      "cue": "istemek",
+      "gloss": {"en": "Paul wants to buy a new car.", "de": "Paul möchte ein neues Auto kaufen.", "es": "Paul quiere comprar un coche nuevo."},
+      "accepted": ["istiyor"],
+      "wrong": [
+        {"answer": "istiyorum", "tag": "tr.yor.person"},
+        {"answer": "isteyor", "tag": "tr.yor.vowel"},
+        {"answer": "isteiyor", "tag": "tr.yor.vowel"}
+      ]
+    },
+    {
+      "id": "tr.a1.12.11", "type": "gap",
+      "sentence": "Bugün ne yapmak ___?",
+      "cue": "istemek",
+      "gloss": {"en": "What do you want to do today?", "de": "Was möchtest du heute machen?", "es": "¿Qué quieres hacer hoy?"},
+      "accepted": ["istiyorsun", "istiyorsunuz", "istersin", "istersiniz"],
+      "wrong": [
+        {"answer": "istiyor musun(uz)", "tag": "tr.question.with-question-word"},
+        {"answer": "istiyorsun mu", "tag": "tr.question.with-question-word"},
+        {"answer": "istiyor", "tag": "tr.yor.person"},
+        {"answer": "isteyorsun(uz)", "tag": "tr.yor.vowel"}
+      ]
+    },
+    {
+      "id": "tr.a1.12.12", "type": "gap",
+      "sentence": "Dışarı çıkmak ___.",
+      "cue": "istemek",
+      "gloss": {"en": "I do not want to go out.", "de": "Ich möchte nicht ausgehen.", "es": "No quiero salir."},
+      "accepted": ["istemiyorum", "istemem"],
+      "wrong": [
+        {"answer": "istiyorum değil", "tag": "tr.neg.verb"},
+        {"answer": "istemeyorum", "tag": "tr.yor.vowel"},
+        {"answer": "istemiyor", "tag": "tr.yor.person"}
+      ]
+    },
+    {
+      "id": "tr.a1.12.13", "type": "gap",
+      "sentence": "Bugün ___ gitmek istiyor musun?",
+      "cue": "park",
+      "gloss": {"en": "Do you want to go to the park today?", "de": "Möchtest du heute in den Park gehen?", "es": "¿Quieres ir hoy al parque?"},
+      "accepted": ["parka"],
+      "wrong": [
+        {"answer": "park", "tag": "tr.case.missing-dat"},
+        {"answer": "parkta", "tag": "tr.case.loc-for-dat"},
+        {"answer": "parke", "tag": "tr.harmony.two"}
+      ]
+    },
+    {
+      "id": "tr.a1.12.14", "type": "gap",
+      "sentence": "Bu ___ almak istiyorum.",
+      "cue": "çanta",
+      "gloss": {"en": "I want to buy this bag.", "de": "Ich möchte diese Tasche kaufen.", "es": "Quiero comprar este bolso."},
+      "accepted": ["çantayı"],
+      "wrong": [
+        {"answer": "çanta", "tag": "tr.acc.missing-definite"},
+        {"answer": "çantaya", "tag": "tr.case.acc-dat-mix"},
+        {"answer": "çantaı", "tag": "tr.buffer.y"}
+      ]
+    },
+    {
+      "id": "tr.a1.12.15", "type": "gap",
+      "sentence": "Çocuklar şimdi ___ istemiyor.",
+      "cue": "uyumak",
+      "gloss": {"en": "The children do not want to sleep now.", "de": "Die Kinder möchten jetzt nicht schlafen.", "es": "Los niños no quieren dormir ahora."},
+      "accepted": ["uyumak"],
+      "wrong": [
+        {"answer": "uyumek", "tag": "tr.harmony.two"},
+        {"answer": "uyuyor", "tag": "tr.want.infinitive"},
+        {"answer": "uyumuyor", "tag": "tr.want.infinitive"},
+        {"answer": "uyu", "tag": "tr.want.infinitive"}
+      ]
+    },
+    {
+      "id": "tr.a1.12.16", "type": "gap",
+      "sentence": "Ben de ___ istiyorum.",
+      "cue": "gelmek",
+      "gloss": {"en": "I want to come too.", "de": "Ich möchte auch mitkommen.", "es": "Yo también quiero venir."},
+      "accepted": ["gelmek"],
+      "wrong": [
+        {"answer": "gelmak", "tag": "tr.harmony.two"},
+        {"answer": "geliyorum", "tag": "tr.want.infinitive"},
+        {"answer": "gel", "tag": "tr.want.infinitive"}
+      ]
+    },
+    {
+      "id": "tr.a1.12.17", "type": "gap",
+      "sentence": "Bu ___ gitmek istemiyorum.",
+      "cue": "otel",
+      "gloss": {"en": "I do not want to go to this hotel.", "de": "Ich möchte nicht in dieses Hotel gehen.", "es": "No quiero ir a este hotel."},
+      "accepted": ["otele"],
+      "wrong": [
+        {"answer": "otel", "tag": "tr.case.missing-dat"},
+        {"answer": "otelde", "tag": "tr.case.loc-for-dat"},
+        {"answer": "otela", "tag": "tr.harmony.two"}
+      ]
+    },
+    {
+      "id": "tr.a1.12.18", "type": "form",
+      "lemma": "istemek", "slot": "yor.1pl",
+      "gloss": {"en": "to want", "de": "wollen", "es": "querer"},
+      "accepted": ["istiyoruz"],
+      "wrong": [
+        {"answer": "isteyoruz", "tag": "tr.yor.vowel"},
+        {"answer": "istiyor", "tag": "tr.yor.person"}
+      ]
+    },
+    {
+      "id": "tr.a1.12.19", "type": "form",
+      "lemma": "istemek", "slot": "neg.yor.3sg",
+      "gloss": {"en": "to want", "de": "wollen", "es": "querer"},
+      "accepted": ["istemiyor"],
+      "wrong": [
+        {"answer": "istemeyor", "tag": "tr.yor.vowel"},
+        {"answer": "istiyor değil", "tag": "tr.neg.verb"}
+      ]
+    },
+    {
+      "id": "tr.a1.12.20", "type": "order",
+      "tokens": ["istiyorum", "çay", "içmek"],
+      "gloss": {"en": "I want to drink tea.", "de": "Ich möchte Tee trinken.", "es": "Quiero tomar té."},
+      "accepted": ["Çay içmek istiyorum."],
+      "wrong": [
+        {"answer": "İçmek çay istiyorum.", "tag": "tr.want.order"},
+        {"answer": "İstiyorum içmek çay.", "tag": "tr.want.order"}
+      ]
+    },
+    {
+      "id": "tr.a1.12.21", "type": "order",
+      "tokens": ["gitmek", "Zeynep", "istiyor", "eve"],
+      "gloss": {"en": "Zeynep wants to go home.", "de": "Zeynep möchte nach Hause gehen.", "es": "Zeynep quiere ir a casa."},
+      "accepted": ["Zeynep eve gitmek istiyor.", "Eve gitmek istiyor Zeynep."],
+      "wrong": [
+        {"answer": "Zeynep gitmek eve istiyor.", "tag": "tr.want.order"}
+      ]
+    },
+    {
+      "id": "tr.a1.12.22", "type": "order",
+      "tokens": ["okumak", "gazete", "istiyor", "babam"],
+      "gloss": {"en": "My father wants to read the newspaper.", "de": "Mein Vater möchte Zeitung lesen.", "es": "Mi padre quiere leer el periódico."},
+      "accepted": ["Babam gazete okumak istiyor.", "Gazete okumak istiyor babam."],
+      "wrong": [
+        {"answer": "Babam okumak gazete istiyor.", "tag": "tr.want.order"},
+        {"answer": "Babam istiyor okumak gazete.", "tag": "tr.want.order"}
+      ]
+    },
+    {
+      "id": "tr.a1.12.23", "type": "translate",
+      "gloss": {"en": "I want to go home.", "de": "Ich möchte nach Hause gehen.", "es": "Quiero ir a casa."},
+      "accepted": ["(Ben) eve gitmek istiyorum."],
+      "wrong": [
+        {"answer": "(Ben) eve gidiyorum istiyorum.", "tag": "tr.want.infinitive"},
+        {"answer": "(Ben) eve git istiyorum.", "tag": "tr.want.infinitive"},
+        {"answer": "(Ben) ev gitmek istiyorum.", "tag": "tr.case.missing-dat"},
+        {"answer": "(Ben) eve gitmak istiyorum.", "tag": "tr.harmony.two"},
+        {"answer": "(Ben) gitmek eve istiyorum.", "tag": "tr.want.order"}
+      ]
+    },
+    {
+      "id": "tr.a1.12.24", "type": "translate",
+      "gloss": {"en": "I want to drink coffee.", "de": "Ich möchte Kaffee trinken.", "es": "Quiero tomar café."},
+      "accepted": ["(Ben) (bir) kahve içmek [istiyorum|isterim]."],
+      "wrong": [
+        {"answer": "(Ben) içmek kahve istiyorum.", "tag": "tr.want.order"},
+        {"answer": "(Ben) istiyorum içmek kahve.", "tag": "tr.want.order"},
+        {"answer": "(Ben) kahve içiyorum istiyorum.", "tag": "tr.want.infinitive"},
+        {"answer": "(Ben) kahve içmak istiyorum.", "tag": "tr.harmony.two"},
+        {"answer": "(Ben) kahveyi içmek istiyorum.", "tag": "tr.acc.on-indefinite"}
+      ]
+    },
+    {
+      "id": "tr.a1.12.25", "type": "translate",
+      "gloss": {"en": "I do not want to go.", "de": "Ich möchte nicht gehen.", "es": "No quiero ir."},
+      "accepted": ["(Ben) gitmek istemiyorum."],
+      "wrong": [
+        {"answer": "(Ben) gitmek istiyorum değil.", "tag": "tr.neg.verb"},
+        {"answer": "(Ben) gitmek değil istiyorum.", "tag": "tr.neg.verb"},
+        {"answer": "(Ben) gidiyorum istemiyorum.", "tag": "tr.want.infinitive"},
+        {"answer": "(Ben) gitmak istemiyorum.", "tag": "tr.harmony.two"}
+      ]
+    },
+    {
+      "id": "tr.a1.12.26", "type": "translate",
+      "gloss": {"en": "What do you want to eat?", "de": "Was möchtest du essen?", "es": "¿Qué quieres comer?"},
+      "accepted": ["(Sen) ne yemek [istiyorsun|istersin]?", "(Siz) ne yemek [istiyorsunuz|istersiniz]?"],
+      "wrong": [
+        {"answer": "(Sen) ne yemek istiyor musun?", "tag": "tr.question.with-question-word"},
+        {"answer": "(Sen) ne yiyorsun istiyorsun?", "tag": "tr.want.infinitive"},
+        {"answer": "(Siz) ne yiyorsunuz istiyorsunuz?", "tag": "tr.want.infinitive"}
+      ]
+    },
+    {
+      "id": "tr.a1.12.27", "type": "translate",
+      "gloss": {"en": "My mother wants to sleep.", "de": "Meine Mutter möchte schlafen.", "es": "Mi madre quiere dormir."},
+      "accepted": ["(Benim) annem uyumak istiyor."],
+      "wrong": [
+        {"answer": "(Benim) annem uyuyor istiyor.", "tag": "tr.want.infinitive"},
+        {"answer": "(Benim) annem uyumek istiyor.", "tag": "tr.harmony.two"},
+        {"answer": "(Benim) annem uyumak istiyorum.", "tag": "tr.yor.person"}
+      ]
+    },
+    {
+      "id": "tr.a1.12.28", "type": "translate",
+      "gloss": {"en": "We want to buy this house.", "de": "Wir möchten dieses Haus kaufen.", "es": "Queremos comprar esta casa."},
+      "accepted": ["(Biz) bu evi (satın) almak istiyoruz."],
+      "wrong": [
+        {"answer": "(Biz) bu ev (satın) almak istiyoruz.", "tag": "tr.acc.missing-definite"},
+        {"answer": "(Biz) bu eve (satın) almak istiyoruz.", "tag": "tr.case.acc-dat-mix"},
+        {"answer": "(Biz) bu evi (satın) alıyoruz istiyoruz.", "tag": "tr.want.infinitive"}
+      ]
+    }
+  ],
+  "triggers": {"slots": ["inf"], "words": ["istemek"]},
+  "checks": ["schema", "keys", "forms", "zemberek"]
+}

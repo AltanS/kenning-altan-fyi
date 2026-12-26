@@ -1,0 +1,145 @@
+{
+  "schema": 1,
+  "id": "tr.scene.plan",
+  "lang": "tr",
+  "level": "A2",
+  "after": "tr.a1.12",
+  "title": {"en": "Making a plan", "de": "Sich verabreden"},
+  "setting": {"en": "Your friend Ali calls. Tell him about yesterday, and make a plan for tonight.", "de": "Dein Freund Ali ruft an. Erzähl von gestern und verabrede dich für heute Abend."},
+  "partner": {"name": "Ali", "who": {"en": "your friend", "de": "dein Freund"}, "address": "sen"},
+  "goals": [
+    {"id": "yesterday", "say": {"en": "Say what you did yesterday.", "de": "Sag, was du gestern gemacht hast."}, "phrases": ["dün *"], "model": "Dün çok çalıştım.", "gloss": {"en": "I worked a lot yesterday.", "de": "Ich habe gestern viel gearbeitet.", "es": "Ayer trabajé mucho."}},
+    {"id": "wish", "say": {"en": "Say that you want to go to the cinema.", "de": "Sag, dass du ins Kino gehen möchtest."}, "phrases": ["sinemaya * istiyorum"], "model": "Sinemaya gitmek istiyorum.", "gloss": {"en": "I want to go to the cinema.", "de": "Ich möchte ins Kino gehen.", "es": "Quiero ir al cine."}},
+    {"id": "time", "say": {"en": "Agree on a time.", "de": "Einige dich auf eine Uhrzeit."}, "phrases": ["yedide", "dokuzda"], "model": "Saat dokuzda gitmek istiyorum.", "gloss": {"en": "I want to go at nine o'clock.", "de": "Ich möchte um neun Uhr gehen.", "es": "Quiero ir a las nueve."}},
+    {"id": "place", "say": {"en": "Say where you are meeting.", "de": "Sag, wo ihr euch trefft."}, "phrases": ["sinemada", "meydanda"], "model": "Meydanda buluşuyoruz.", "gloss": {"en": "We are meeting in the square.", "de": "Wir treffen uns am Platz.", "es": "Quedamos en la plaza."}}
+  ],
+  "turns": [
+    {
+      "id": "1",
+      "partner": "Merhaba! Dün ne yaptın?",
+      "gloss": {"en": "Hello! What did you do yesterday?", "de": "Hallo! Was hast du gestern gemacht?", "es": "¡Hola! ¿Qué hiciste ayer?"},
+      "goal": "yesterday",
+      "task": {
+        "id": "tr.scene.plan.1", "type": "gap",
+        "sentence": "Dün çok ___.",
+        "cue": "çalışmak",
+        "gloss": {"en": "I worked a lot yesterday.", "de": "Ich habe gestern viel gearbeitet.", "es": "Ayer trabajé mucho."},
+        "accepted": ["çalıştım"],
+        "wrong": [
+          {"answer": "çalışdım", "tag": "tr.past.consonant"},
+          {"answer": "çalıştıyım", "tag": "tr.past.person"},
+          {"answer": "çalıştı", "tag": "tr.past.person"},
+          {"answer": "çalışıyorum", "tag": "tr.past.present-form"}
+        ]
+      }
+    },
+    {
+      "id": "2",
+      "partner": "Şimdi yorgun musun? Bu akşam ne yapmak istiyorsun?",
+      "gloss": {"en": "Are you tired now? What do you want to do tonight?", "de": "Bist du jetzt müde? Was möchtest du heute Abend machen?", "es": "¿Estás cansado ahora? ¿Qué quieres hacer esta noche?"},
+      "goal": "wish",
+      "task": {
+        "id": "tr.scene.plan.2", "type": "choose",
+        "sentence": "Sinemaya ___.",
+        "gloss": {"en": "I want to go to the cinema.", "de": "Ich möchte ins Kino gehen.", "es": "Quiero ir al cine."},
+        "accepted": ["gitmek istiyorum"],
+        "wrong": [
+          {"answer": "gidiyorum istiyorum", "tag": "tr.want.infinitive"},
+          {"answer": "gitmak istiyorum", "tag": "tr.harmony.two"},
+          {"answer": "git istiyorum", "tag": "tr.want.infinitive"}
+        ]
+      }
+    },
+    {
+      "id": "3",
+      "partner": "Güzel! Yeni bir film var.",
+      "gloss": {"en": "Nice! There is a new film.", "de": "Schön! Es gibt einen neuen Film.", "es": "¡Qué bien! Hay una película nueva."},
+      "task": {
+        "id": "tr.scene.plan.3", "type": "gap",
+        "sentence": "Evet, bu ___ izlemek istiyorum.",
+        "cue": "film",
+        "gloss": {"en": "Yes, I want to see this film.", "de": "Ja, diesen Film möchte ich sehen.", "es": "Sí, quiero ver esta película."},
+        "accepted": ["filmi"],
+        "wrong": [
+          {"answer": "film", "tag": "tr.acc.missing-definite"},
+          {"answer": "filme", "tag": "tr.case.acc-dat-mix"},
+          {"answer": "filmyi", "tag": "tr.buffer.y"},
+          {"answer": "filmı", "tag": "tr.harmony.four"}
+        ]
+      }
+    },
+    {
+      "id": "4",
+      "partner": "Film yedide ve dokuzda başlıyor. Saat kaçta gitmek istiyorsun?",
+      "gloss": {"en": "The film starts at seven and at nine. What time do you want to go?", "de": "Der Film beginnt um sieben und um neun. Um wie viel Uhr möchtest du gehen?", "es": "La película empieza a las siete y a las nueve. ¿A qué hora quieres ir?"},
+      "goal": "time",
+      "task": {
+        "id": "tr.scene.plan.4", "type": "gap",
+        "sentence": "Saat ___ gitmek istiyorum.",
+        "cue": "yedi",
+        "gloss": {"en": "I want to go at seven o'clock.", "de": "Ich möchte um sieben Uhr gehen.", "es": "Quiero ir a las siete."},
+        "accepted": ["yedide"],
+        "wrong": [
+          {"answer": "yedi", "tag": "tr.case.missing-loc"},
+          {"answer": "yedida", "tag": "tr.harmony.two"},
+          {"answer": "yedite", "tag": "tr.loc.consonant"}
+        ]
+      }
+    },
+    {
+      "id": "5",
+      "partner": "Tamam. Nerede buluşuyoruz?",
+      "gloss": {"en": "All right. Where are we meeting?", "de": "In Ordnung. Wo treffen wir uns?", "es": "De acuerdo. ¿Dónde quedamos?"},
+      "goal": "place",
+      "task": {
+        "id": "tr.scene.plan.5", "type": "order",
+        "tokens": ["buluşuyoruz", "altı buçukta", "sinemada"],
+        "gloss": {"en": "We are meeting at the cinema at half past six.", "de": "Wir treffen uns um halb sieben am Kino.", "es": "Quedamos en el cine a las seis y media."},
+        "accepted": ["Altı buçukta sinemada buluşuyoruz.", "Sinemada altı buçukta buluşuyoruz.", "Sinemada buluşuyoruz altı buçukta.", "Altı buçukta buluşuyoruz sinemada."],
+        "wrong": []
+      }
+    },
+    {
+      "id": "6",
+      "partner": "Harika! Filmden sonra çay içmek istiyor musun?",
+      "gloss": {"en": "Great! Do you want to drink tea after the film?", "de": "Super! Möchtest du nach dem Film einen Tee trinken?", "es": "¡Genial! ¿Quieres tomar un té después de la película?"},
+      "task": {
+        "id": "tr.scene.plan.6", "type": "gap",
+        "sentence": "Hayır, eve geç gitmek ___.",
+        "cue": "istemek",
+        "gloss": {"en": "No, I do not want to go home late.", "de": "Nein, ich möchte nicht spät nach Hause gehen.", "es": "No, no quiero ir tarde a casa."},
+        "accepted": ["istemiyorum", "istemem"],
+        "wrong": [
+          {"answer": "istiyorum değil", "tag": "tr.neg.verb"},
+          {"answer": "istemeyorum", "tag": "tr.yor.vowel"},
+          {"answer": "istemiyor", "tag": "tr.yor.person"}
+        ]
+      }
+    }
+  ],
+  "talk": {
+    "role": "Yakın bir arkadaş, adın Ali",
+    "facts": [
+      "Bu akşam zamanın var.",
+      "Yeni bir film var.",
+      "Film saat yedide ve dokuzda başlıyor.",
+      "Bir bilet 200 lira.",
+      "Sinema meydanda."
+    ],
+    "lines": [
+      "Güzel fikir!",
+      "Tamam, çok güzel.",
+      "Yeni bir film var.",
+      "Çok iyi, geliyorum."
+    ],
+    "unknown": "Onu bilmiyorum.",
+    "matters": [
+      {"id":"what","asks":["ne yapmak istiyorsun","ne yapıyoruz"],"answers":[{"id":"cinema","phrases":["sinemaya *"],"note":"Karşındaki kişi sinemaya gitmek istiyor.","say":"Güzel fikir! Yeni bir film var."}]},
+      {"id":"time","after":["what"],"asks":["saat kaçta","yedide mi*","dokuzda mı*"],"answers":[{"id":"seven","phrases":["yedide"],"note":"Film için saat yedide anlaştınız.","say":"Tamam, saat yedide."},{"id":"nine","phrases":["dokuzda"],"note":"Film için saat dokuzda anlaştınız.","say":"Tamam, saat dokuzda."}]},
+      {"id":"place","after":["what"],"asks":["nerede buluş*"],"answers":[{"id":"at.cinema","phrases":["sinemada"],"note":"Sinemada buluşuyorsunuz.","say":"Tamam, sinemada buluşuyoruz."},{"id":"at.square","phrases":["meydanda"],"note":"Meydanda buluşuyorsunuz.","say":"Tamam, meydanda buluşuyoruz."}]}
+    ],
+    "opening": "Merhaba! Dün ne yaptın?",
+    "close": "Tamam, akşam görüşürüz!",
+    "maxTurns": 10
+  }
+}

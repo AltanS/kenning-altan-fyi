@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "id": "tr.scene.yol",
+  "lang": "tr",
+  "level": "A1",
+  "after": "tr.a1.07",
+  "title": {"en": "Asking the way", "de": "Nach dem Weg fragen"},
+  "setting": {"en": "You are in a town you do not know, and you need a pharmacy. Ask a woman on the street.", "de": "Du bist in einer fremden Stadt und brauchst eine Apotheke. Frag eine Frau auf der Straße."},
+  "partner": {"name": "Ayşe", "who": {"en": "a woman on the street", "de": "eine Frau auf der Straße"}, "address": "siz"},
+  "goals": [
+    {"id": "pharmacy", "say": {"en": "Ask for a pharmacy.", "de": "Frag nach einer Apotheke."}, "phrases": ["eczane var mı", "eczane nerede*"], "model": "Affedersiniz, eczane nerede?", "gloss": {"en": "Excuse me, where is the pharmacy?", "de": "Entschuldigung, wo ist die Apotheke?", "es": "Perdone, ¿dónde está la farmacia?"}},
+    {"id": "square", "say": {"en": "Ask where the square is.", "de": "Frag, wo der Platz ist."}, "phrases": ["meydan nerede*"], "model": "Meydan nerede?", "gloss": {"en": "Where is the square?", "de": "Wo ist der Platz?", "es": "¿Dónde está la plaza?"}},
+    {"id": "how", "say": {"en": "Say if you walk or take the bus.", "de": "Sag, ob du zu Fuß gehst oder den Bus nimmst."}, "phrases": ["otobüse*", "yürüyorum*"], "model": "Evet, yürüyorum.", "gloss": {"en": "Yes, I am walking.", "de": "Ja, ich gehe zu Fuß.", "es": "Sí, voy a pie."}},
+    {"id": "when", "say": {"en": "Ask when the bus comes.", "de": "Frag, wann der Bus kommt."}, "phrases": ["ne zaman *"], "model": "Otobüs ne zaman geliyor?", "gloss": {"en": "When does the bus come?", "de": "Wann kommt der Bus?", "es": "¿Cuándo viene el autobús?"}},
+    {"id": "from", "say": {"en": "Say where you come from.", "de": "Sag, woher du kommst."}, "phrases": ["* geliyorum"], "model": "Almanya'dan geliyorum.", "gloss": {"en": "I come from Germany.", "de": "Ich komme aus Deutschland.", "es": "Vengo de Alemania."}}
+  ],
+  "turns": [
+    {
+      "id": "1",
+      "partner": "Merhaba, yardım ister misiniz?",
+      "gloss": {"en": "Hello, would you like some help?", "de": "Hallo, brauchen Sie Hilfe?", "es": "Hola, ¿necesita ayuda?"},
+      "goal": "pharmacy",
+      "task": {
+        "id": "tr.scene.yol.1", "type": "gap",
+        "sentence": "Evet, lütfen. Burada bir eczane ___?",
+        "cue": "var",
+        "gloss": {"en": "Yes, please. Is there a pharmacy here?", "de": "Ja, bitte. Gibt es hier eine Apotheke?", "es": "Sí, por favor. ¿Hay una farmacia aquí?"},
+        "accepted": ["var mı"],
+        "wrong": [
+          {"answer": "varmı", "tag": "tr.question.joined"},
+          {"answer": "var", "tag": "tr.question.missing"},
+          {"answer": "mı var", "tag": "tr.question.place"}
+        ]
+      }
+    },
+    {
+      "id": "2",
+      "partner": "Var. Eczane meydanda, bankanın yanında.",
+      "gloss": {"en": "There is. The pharmacy is in the square, next to the bank.", "de": "Ja. Die Apotheke ist am Platz, neben der Bank.", "es": "Sí. La farmacia está en la plaza, al lado del banco."},
+      "goal": "square",
+      "task": {
+        "id": "tr.scene.yol.2", "type": "choose",
+        "sentence": "Meydan ___?",
+        "gloss": {"en": "Where is the square?", "de": "Wo ist der Platz?", "es": "¿Dónde está la plaza?"},
+        "accepted": ["nerede"],
+        "wrong": [
+          {"answer": "nerede mi", "tag": "tr.question.with-question-word"},
+          {"answer": "nereye", "tag": "tr.case.dat-for-loc"},
+          {"answer": "nereden", "tag": "tr.case.abl-for-loc"}
+        ]
+      }
+    },
+    {
+      "id": "3",
+      "partner": "Buradan düz gidin, sonra sağa dönün. Yürüyor musunuz?",
+      "gloss": {"en": "Go straight on from here, then turn right. Are you walking?", "de": "Gehen Sie von hier geradeaus und dann nach rechts. Gehen Sie zu Fuß?", "es": "Siga todo recto y luego gire a la derecha. ¿Va a pie?"},
+      "goal": "how",
+      "task": {
+        "id": "tr.scene.yol.3", "type": "gap",
+        "sentence": "Hayır, otobüse ___.",
+        "cue": "binmek",
+        "gloss": {"en": "No, I am taking the bus.", "de": "Nein, ich nehme den Bus.", "es": "No, voy en autobús."},
+        "accepted": ["biniyorum"],
+        "wrong": [
+          {"answer": "biniyor", "tag": "tr.yor.person"},
+          {"answer": "binyorum", "tag": "tr.yor.vowel"},
+          {"answer": "biniyorsun", "tag": "tr.yor.person"}
+        ]
+      }
+    },
+    {
+      "id": "4",
+      "partner": "Tamam. Durak şurada. Otobüs meydana gidiyor.",
+      "gloss": {"en": "All right. The bus stop is over there. The bus goes to the square.", "de": "In Ordnung. Die Haltestelle ist dort. Der Bus fährt zum Platz.", "es": "De acuerdo. La parada está ahí. El autobús va a la plaza."},
+      "goal": "when",
+      "task": {
+        "id": "tr.scene.yol.4", "type": "gap",
+        "sentence": "Otobüs ne zaman ___?",
+        "cue": "gelmek",
+        "gloss": {"en": "When does the bus come?", "de": "Wann kommt der Bus?", "es": "¿Cuándo viene el autobús?"},
+        "accepted": ["geliyor", "gelir", "gelecek"],
+        "wrong": [
+          {"answer": "geliyor mu", "tag": "tr.question.with-question-word"},
+          {"answer": "geliyormu", "tag": "tr.question.with-question-word"},
+          {"answer": "gelyor", "tag": "tr.yor.vowel"}
+        ]
+      }
+    },
+    {
+      "id": "5",
+      "partner": "Beş dakika sonra. Nereden geliyorsunuz?",
+      "gloss": {"en": "In five minutes. Where do you come from?", "de": "In fünf Minuten. Woher kommen Sie?", "es": "En cinco minutos. ¿De dónde viene?"},
+      "goal": "from",
+      "task": {
+        "id": "tr.scene.yol.5", "type": "gap",
+        "sentence": "___ geliyorum.",
+        "cue": "Almanya",
+        "gloss": {"en": "I come from Germany.", "de": "Ich komme aus Deutschland.", "es": "Vengo de Alemania."},
+        "accepted": ["Almanya'dan"],
+        "wrong": [
+          {"answer": "Almanya'da", "tag": "tr.case.loc-for-abl"},
+          {"answer": "Almanya'ya", "tag": "tr.case.dat-abl-mix"},
+          {"answer": "Almanya'den", "tag": "tr.harmony.two"},
+          {"answer": "Almanya", "tag": "tr.case.missing-abl"}
+        ]
+      }
+    },
+    {
+      "id": "6",
+      "partner": "Türkçeniz çok güzel! İyi günler!",
+      "gloss": {"en": "Your Turkish is very good! Have a nice day!", "de": "Ihr Türkisch ist sehr gut! Einen schönen Tag noch!", "es": "¡Su turco es muy bueno! ¡Que tenga un buen día!"},
+      "task": {
+        "id": "tr.scene.yol.6", "type": "order",
+        "tokens": ["iyi günler", "teşekkürler", "çok"],
+        "gloss": {"en": "Thank you very much. Have a nice day!", "de": "Vielen Dank. Einen schönen Tag noch!", "es": "Muchas gracias. ¡Que tenga un buen día!"},
+        "accepted": ["Çok teşekkürler. İyi günler!", "İyi günler. Çok teşekkürler!"],
+        "wrong": []
+      }
+    }
+  ],
+  "talk": {
+    "role": "Sokakta bir kadın",
+    "facts": [
+      "Eczane meydanda, bankanın yanında.",
+      "Meydan yürüyerek on dakika.",
+      "Otobüs durağı kafenin önünde.",
+      "Otobüs meydana gidiyor.",
+      "Otobüs beş dakika sonra geliyor.",
+      "Eczane akşam saat yediye kadar açık."
+    ],
+    "lines": [
+      "Buradan düz gidin, sonra sağa dönün.",
+      "Meydan çok uzak değil.",
+      "Otobüs durağı kafenin önünde.",
+      "Türkçeniz çok güzel!"
+    ],
+    "unknown": "Maalesef onu bilmiyorum.",
+    "matters": [
+      {"id":"place","asks":["ne arıyorsunuz","nereye gidiyorsunuz"],"answers":[{"id":"pharmacy","phrases":["eczane var mı","eczane nerede*"],"note":"Karşındaki kişi eczane arıyor.","say":"Eczane meydanda, bankanın yanında."}]},
+      {"id":"way","asks":["yürüyor musunuz","yürüyerek mi*","otobüse mi*"],"answers":[{"id":"bus","phrases":["otobüse*"],"note":"Karşındaki kişi otobüse biniyor.","say":"Tamam. Otobüs durağı kafenin önünde."},{"id":"walk","phrases":["yürüyorum*"],"note":"Karşındaki kişi yürüyor.","say":"Tamam. Meydan yürüyerek on dakika."}]},
+      {"id":"origin","asks":["nereden geliyorsunuz","nerelisiniz"],"answers":[{"id":"abroad","phrases":["* geliyorum"],"note":"Karşındaki kişi nereden geldiğini söyledi.","say":"Hoş geldiniz! Türkçeniz çok güzel."}]}
+    ],
+    "opening": "Merhaba, yardım ister misiniz?",
+    "close": "Rica ederim, iyi günler!",
+    "maxTurns": 8
+  }
+}
