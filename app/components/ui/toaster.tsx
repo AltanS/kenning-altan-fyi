@@ -1,9 +1,14 @@
-import { Toaster as Sonner } from 'sonner';
+import { useEffect } from 'react';
+import { toast, Toaster as Sonner } from 'sonner';
 import { SirenIcon, CheckIcon, AlertTriangleIcon } from 'lucide-react';
+
+import { toasterIsThere } from '#app/lib/shell/late-toast';
 
 type ToasterProps = React.ComponentProps<typeof Sonner>;
 
 const Toaster = ({ theme, ...props }: ToasterProps) => {
+  // The effects of a child run first, so sonner listens by now.
+  useEffect(() => toasterIsThere(toast), []);
   return (
     <Sonner
       theme={theme}

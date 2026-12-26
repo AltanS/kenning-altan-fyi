@@ -20,7 +20,9 @@ shows comes from the device. All other pages are written by the server.
 - An app screen always comes from the cache. The network is not asked.
 - The install is all or nothing. A missing file, a redirect or a document of
   another build fails it, and the worker of before goes on.
-- A newer worker waits until every tab is closed. Open tabs keep their build.
+- A newer worker takes over as soon as its install is complete. An open tab keeps
+  running the build it was loaded with: `static-v4` holds the files of that build
+  and of the one before. The next load of a page is the new build.
 - A server page waits four seconds for the network, then the reader lands on
   `/offline?next=<path>`.
 - Nothing under `/api/`, no route data and no server page is ever kept.
@@ -38,8 +40,12 @@ shows comes from the device. All other pages are written by the server.
 - A tab of the build before the static app asks for route data. The server answers
   with "load the document again", after 1.5 seconds. That build writes to IndexedDB
   after a tap, and a reload at once loses the write (`request-rules.server.ts`).
-- A start whose scripts do not arrive loads itself again after 1, 3 and then every
-  10 seconds (`start-rescue.ts`).
+- A start whose scripts do not arrive loads the page again, once per build. When
+  that did not help, the page says so in one sentence with a button, and nothing
+  reloads by itself any more. `sessionStorage` keeps the list of builds, so a
+  browser that blocks it gets the sentence at once (`start-rescue.ts`).
+- A part that comes after the first text and does not arrive changes nothing on the
+  page. The update ribbon asks for the reload (`late-part.ts`).
 - The new store copies the old database `translate-primary` and never changes it.
 - An old address goes to the screen that took over: `APP_REDIRECTS`.
 

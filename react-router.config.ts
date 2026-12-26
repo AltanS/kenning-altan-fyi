@@ -11,4 +11,7 @@ export default {
   // worker precaches that file (scripts/build-precache.ts), so a client
   // navigation to a screen the reader never opened still works offline.
   routeDiscovery: { mode: "initial" },
+  // One file per route. Split, the document names the parts of `_app.tsx` but
+  // not its component, and the first screen waits for one more round trip.
+  splitRouteModules: false,
 } satisfies Config;

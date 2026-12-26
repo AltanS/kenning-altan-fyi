@@ -11,8 +11,9 @@ const fetcherToastSchema = ToastSchema.extend({
   type: z.enum(['message', 'success', 'error', 'warning']),
 });
 import { useEffect, useRef } from 'react';
-import { toast as showToast } from 'sonner';
 import { useFetcher } from 'react-router';
+
+import { withToast } from '#app/lib/shell/late-toast';
 
 export function useToast(toast?: Toast | null) {
   const shown = useRef(new Set<string>());
@@ -20,12 +21,12 @@ export function useToast(toast?: Toast | null) {
   useEffect(() => {
     if (toast && !shown.current.has(toast.id)) {
       shown.current.add(toast.id);
-      setTimeout(() => {
+      withToast((showToast) =>
         showToast[toast.type](toast.title, {
           id: toast.id,
           description: toast.description,
-        });
-      }, 0);
+        }),
+      );
     }
   }, [toast]);
 }
@@ -40,21 +41,7 @@ export function useFetcherWithToast<T>() {
     if (parsed.success) {
       const { type, title, description, id } = parsed.data;
 
-      switch (type) {
-        case 'error':
-          showToast.error(title, { id, description });
-          break;
-        case 'warning':
-          showToast.warning(title, { id, description });
-          break;
-        case 'success':
-          showToast.success(title, { id, description });
-          break;
-        case 'message':
-        default:
-          showToast.message(title, { id, description });
-          break;
-      }
+      withToast((showToast) => showToast[type](title, { id, description }));
     }
   }, [fetcher.data]);
 
