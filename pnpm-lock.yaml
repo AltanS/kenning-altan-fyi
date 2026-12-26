@@ -104,6 +104,9 @@ importers:
       cross-env:
         specifier: ^7.0.3
         version: 7.0.3
+      dexie:
+        specifier: 4.4.7
+        version: 4.4.7
       dotenv:
         specifier: ^16.6.1
         version: 16.6.1
@@ -164,6 +167,9 @@ importers:
       tinybase:
         specifier: ^9.5.1
         version: 9.5.1(react-dom@19.2.8(react@19.2.8))(react@19.2.8)(valibot@1.4.2(typescript@7.0.2))(zod@4.4.3)
+      ts-fsrs:
+        specifier: 5.4.2
+        version: 5.4.2
       tsx:
         specifier: ^4.21.0
         version: 4.23.12
@@ -210,6 +216,9 @@ importers:
       concurrently:
         specifier: ^9.2.1
         version: 9.2.4
+      fake-indexeddb:
+        specifier: 6.2.9
+        version: 6.2.9
       oxlint:
         specifier: 1.78.0
         version: 1.78.0
@@ -2086,6 +2095,9 @@ packages:
   detect-node-es@1.1.0:
     resolution: {integrity: sha512-ypdmJU/TbBby2Dxibuv7ZLW3Bs1QEmM7nHjEANfohJLvE0XVujisn1qPJcZxg+qDucsr+bP6fLD1rPS3AhJ7EQ==}
 
+  dexie@4.4.7:
+    resolution: {integrity: sha512-wemFiCl3DTCnfzyqepUTX1ugbYbkTrw3aEZOG7YjAOUoEQB5g5PrEywPzk5JpbX/SxqQ9IvjUpxCDIEjoOWEfA==}
+
   dotenv@16.6.1:
     resolution: {integrity: sha512-uBq4egWHTcTt33a72vpSG0z3HnPuIl6NqYcTrKEg2azoEyl2hpW0zqlxysq2pK9HlDIHyHyakeYaYnSAwd8bow==}
     engines: {node: '>=12'}
@@ -2274,6 +2286,10 @@ packages:
 
   exsolve@1.1.1:
     resolution: {integrity: sha512-9U/jZUgjnSGyntRr6y5Muu1MJcwFl6kPu7k8qLF0IMNfLqvw0NZ4nnVDq0RVoZ0RvCyumib4Ez3KYrVfilrw+g==}
+
+  fake-indexeddb@6.2.9:
+    resolution: {integrity: sha512-riYRHgdGy2MzV5yqahreP5RmPUFNSQqQvJo1NfJri+p3OjBE9x1wF4xx1Ibvr47AZEjHOsBUVSLl5ihaGkmEWg==}
+    engines: {node: '>=18'}
 
   fast-copy@4.0.4:
     resolution: {integrity: sha512-eVAiWVNPSEGIzDl5yPuLrx8fNMogScXvD9xp1Kzd41FjRIz2I3sSIcxsFeM5EzFfHAfobdvs8ZySffUopljvIA==}
@@ -3268,6 +3284,10 @@ packages:
 
   ts-algebra@2.0.0:
     resolution: {integrity: sha512-FPAhNPFMrkwz76P7cdjdmiShwMynZYN6SgOujD1urY4oNm80Ou9oMdmbR45LotcKOXoy7wSmHkRFE6Mxbrhefw==}
+
+  ts-fsrs@5.4.2:
+    resolution: {integrity: sha512-z4qop4pzTcyTzuJ566d9EaX/4bZZzhYfeaPImfVr+xcYT65c5oBgFDijUhCE/D+C78eaolHIhKRZ04/RwF+v2g==}
+    engines: {node: '>=20.0.0'}
 
   tslib@2.8.1:
     resolution: {integrity: sha512-oJFu94HQb+KVduSUQL7wnpmqnfmLsOA/nAh6b6EH0wCEoK0/mPeXU6c3wKDV83MkOuHPRHtSXKKU99IBazS/2w==}
@@ -4968,6 +4988,8 @@ snapshots:
 
   detect-node-es@1.1.0: {}
 
+  dexie@4.4.7: {}
+
   dotenv@16.6.1: {}
 
   drizzle-kit@0.30.6:
@@ -5190,6 +5212,8 @@ snapshots:
       - supports-color
 
   exsolve@1.1.1: {}
+
+  fake-indexeddb@6.2.9: {}
 
   fast-copy@4.0.4: {}
 
@@ -6021,6 +6045,8 @@ snapshots:
   tree-kill@1.2.2: {}
 
   ts-algebra@2.0.0: {}
+
+  ts-fsrs@5.4.2: {}
 
   tslib@2.8.1: {}
 

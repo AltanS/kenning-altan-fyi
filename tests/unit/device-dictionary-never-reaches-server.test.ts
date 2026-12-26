@@ -16,13 +16,15 @@
  * NINE CHECKS.
  *   1. No server-side file imports anything under `app/lib/local-dictionary/`.
  *   2. Nothing under `app/lib/local-dictionary/` imports a server module, the
- *      database, TinyBase or the local store (TinyBase syncs to the server).
+ *      database, TinyBase, Dexie or a synced store (both stores sync to the server).
  *   3. Outside that directory, only an explicit list of files may import it.
  *   4. The history recorder, the favourite star and the local store never name
  *      the device dictionary, so a hit cannot be handed to them.
  *   5. No route reads the `device-dict` cookie itself. Routes ask the gate
  *      module, which answers yes or no for one direction.
- *   6. `package.json` gains no SQLite or IndexedDB-wrapper package.
+ *   6. `package.json` gains no SQLite package, and Dexie stays out of the engine
+ *      (check 2). Dexie is the learner's own store since the local-first round, so
+ *      its name alone is no longer the tripwire. An import of it here is.
  *   7. The directory opens no network connection and writes no cookie.
  *   8. `SERVED_LICENCES` is still exactly the three licences.
  *   9. Offline search hands the route ROUTING FACTS only: the plan and the
@@ -83,14 +85,15 @@ const HIT_FREE_COMPONENTS = [
   'app/components/personal/favorite-toggle.tsx',
 ] as const;
 
-/** Package names that would put a SQL engine or an IndexedDB wrapper in the dependency list. */
-const FORBIDDEN_PACKAGE = /sqlite|sql\.js|better-sqlite|wa-sqlite|idb(-keyval)?$|dexie|fake-indexeddb/;
+/** Package names that would put a SQL engine or a second IndexedDB wrapper in the dependency list. */
+const FORBIDDEN_PACKAGE = /sqlite|sql\.js|better-sqlite|wa-sqlite|idb(-keyval)?$/;
 
 /** Module specifiers the engine directory may not import, beyond the `.server` suffix. */
-const FORBIDDEN_ENGINE_PREFIXES = ['#drizzle', 'drizzle-orm', 'tinybase'] as const;
+const FORBIDDEN_ENGINE_PREFIXES = ['#drizzle', 'drizzle-orm', 'tinybase', 'dexie'] as const;
 
-/** The local store syncs to the server in a blob, so the engine may not touch it. */
+/** The old local store syncs in a blob, the new store syncs by rows. The engine may touch neither. */
 const LOCAL_STORE_DIRECTORY = 'app/lib/local-store';
+const SYNCED_DIRECTORIES = [LOCAL_STORE_DIRECTORY, 'app/lib/store', 'app/lib/sync'] as const;
 
 /** What opens a connection or writes a cookie. The cookie writer lives outside the engine directory. */
 const OUTBOUND_TOKENS = ['XMLHttpRequest', 'sendBeacon', 'WebSocket', 'document.cookie'] as const;
@@ -176,7 +179,7 @@ function forbiddenEngineImports(source: string, importer: string): string[] {
   return specifiersOf(source).filter((specifier) => {
     if (/\.server(\.[cm]?[jt]sx?)?$/.test(specifier)) return true;
     const resolved = resolveSpecifier({ importer, specifier });
-    if (isInside({ path: resolved, directory: LOCAL_STORE_DIRECTORY })) return true;
+    if (SYNCED_DIRECTORIES.some((directory) => isInside({ path: resolved, directory }))) return true;
     return FORBIDDEN_ENGINE_PREFIXES.some((prefix) => isInside({ path: specifier, directory: prefix }));
   });
 }
@@ -250,6 +253,9 @@ describe('the detectors', () => {
       `import { createStore } from 'tinybase';`,
       `import { getStore } from '#app/lib/local-store/store';`,
       `import { getStore } from '../local-store/favorites';`,
+      `import Dexie from 'dexie';`,
+      `import type { Store } from '#app/lib/store/ports';`,
+      `import { pushRows } from '../sync/client/push';`,
     ];
     for (const source of bad) {
       assert.equal(forbiddenEngineImports(source, importer).length, 1, `${source} was not flagged\n${RULE}`);
@@ -279,7 +285,7 @@ describe('the device dictionary never reaches the server', () => {
   const serverFiles = serverSideFiles();
   const appFiles = sourceFilesUnder('app');
   const routeFiles = sourceFilesUnder('app/routes');
-  const localStoreFiles = sourceFilesUnder(LOCAL_STORE_DIRECTORY);
+  const localStoreFiles = SYNCED_DIRECTORIES.flatMap((directory) => sourceFilesUnder(directory));
 
   it('found every set of files it claims to scan', () => {
     assert.ok(
@@ -371,12 +377,12 @@ describe('the device dictionary never reaches the server', () => {
     });
   }
 
-  it('is named by no file under app/lib/local-store', () => {
+  it('is named by no file of a synced store', () => {
     const offenders = localStoreFiles.filter((file) => namesDeviceDictionary(read(file)));
     assert.deepEqual(
       offenders,
       [],
-      `${offenders.join(', ')} names the device dictionary. The local store syncs to the server in a blob.\n${RULE}`,
+      `${offenders.join(', ')} names the device dictionary. Every store syncs to the server.\n${RULE}`,
     );
   });
 
@@ -392,7 +398,7 @@ describe('the device dictionary never reaches the server', () => {
   });
 
   // Check 6.
-  it('adds no SQLite or IndexedDB package to package.json', () => {
+  it('adds no SQLite package to package.json', () => {
     const manifest = z
       .object({
         dependencies: z.record(z.string(), z.string()).default({}),
