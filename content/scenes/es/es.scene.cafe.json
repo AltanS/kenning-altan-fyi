@@ -113,8 +113,8 @@
       "goal": "pay",
       "task": {
         "id": "es.scene.cafe.7", "type": "gap",
-        "sentence": "Tengo ___ pagar con tarjeta. No tengo dinero.",
-        "gloss": {"en": "I have to pay by card. I have no money.", "de": "Ich muss mit Karte bezahlen. Ich habe kein Geld dabei.", "tr": "Kartla ödemem lazım. Yanımda para yok."},
+        "sentence": "Tengo ___ pagar con tarjeta. No tengo efectivo.",
+        "gloss": {"en": "I have to pay by card. I have no cash.", "de": "Ich muss mit Karte bezahlen. Ich habe kein Bargeld.", "tr": "Kartla ödemem lazım. Nakit param yok."},
         "accepted": ["que"],
         "wrong": [
           {"answer": "[de|a|por|para]", "tag": "es.tener.que-missing"}

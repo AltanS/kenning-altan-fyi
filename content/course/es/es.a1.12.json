@@ -342,7 +342,7 @@
     {
       "id": "es.a1.12.24", "type": "translate",
       "gloss": {"en": "Emma bought a bicycle yesterday.", "de": "Emma hat gestern ein Fahrrad gekauft.", "tr": "Emma dün bir bisiklet aldı."},
-      "accepted": ["Emma (se) compró una [bicicleta|bici] ayer.", "Ayer Emma (se) compró una [bicicleta|bici].", "Emma ayer (se) compró una [bicicleta|bici]."],
+      "accepted": ["Emma (se) compró una [bicicleta|bici] ayer.", "Ayer Emma (se) compró una [bicicleta|bici].", "Emma ayer (se) compró una [bicicleta|bici].", "Emma (se) compró ayer una [bicicleta|bici]."],
       "wrong": [
         {"answer": "Emma (se) compro una [bicicleta|bici] ayer.", "tag": "es.past.accent"},
         {"answer": "Ayer Emma (se) compro una [bicicleta|bici].", "tag": "es.past.accent"},
@@ -357,7 +357,7 @@
     {
       "id": "es.a1.12.25", "type": "translate",
       "gloss": {"en": "Where did you go yesterday?", "de": "Wohin bist du gestern gegangen?", "tr": "Dün nereye gittin?"},
-      "accepted": ["¿Adónde [fuiste|fue|fuisteis|fueron] ayer?", "¿Dónde [fuiste|fue|fuisteis|fueron] ayer?", "¿Ayer adónde [fuiste|fue|fuisteis|fueron]?"],
+      "accepted": ["¿[Adónde|A dónde] [fuiste|fue|fuisteis|fueron] ayer?", "¿Dónde [fuiste|fue|fuisteis|fueron] ayer?", "¿Ayer [adónde|a dónde] [fuiste|fue|fuisteis|fueron]?"],
       "wrong": [
         {"answer": "¿Adónde [has|ha|habéis|han] ido ayer?", "tag": "es.past.perfect-for-past"},
         {"answer": "¿Adónde [vas|va|vais|van] ayer?", "tag": "es.past.present-form"},
@@ -367,7 +367,7 @@
     {
       "id": "es.a1.12.26", "type": "translate",
       "gloss": {"en": "My brother was in Berlin last week.", "de": "Mein Bruder war letzte Woche in Berlin.", "tr": "Erkek kardeşim geçen hafta Berlin'deydi."},
-      "accepted": ["Mi hermano [estuvo|estaba] en Berlín la semana pasada.", "La semana pasada mi hermano [estuvo|estaba] en Berlín.", "Mi hermano la semana pasada [estuvo|estaba] en Berlín."],
+      "accepted": ["Mi hermano [estuvo|estaba] en Berlín la semana pasada.", "La semana pasada mi hermano [estuvo|estaba] en Berlín.", "Mi hermano la semana pasada [estuvo|estaba] en Berlín.", "Mi hermano [estuvo|estaba] la semana pasada en Berlín."],
       "wrong": [
         {"answer": "Mi hermano estuve en Berlín la semana pasada.", "tag": "es.past.person"},
         {"answer": "La semana pasada mi hermano estuve en Berlín.", "tag": "es.past.person"},
@@ -382,7 +382,7 @@
     {
       "id": "es.a1.12.27", "type": "translate",
       "gloss": {"en": "Yesterday we had to cook.", "de": "Gestern mussten wir kochen.", "tr": "Dün yemek yapmamız gerekti."},
-      "accepted": ["(Nosotros) ayer tuvimos que cocinar.", "Ayer nosotros tuvimos que cocinar.", "(Nosotros) tuvimos que cocinar ayer."],
+      "accepted": ["(Nosotros) ayer tuvimos que [cocinar|hacer la comida|preparar la comida].", "Nosotras ayer tuvimos que [cocinar|hacer la comida|preparar la comida].", "Ayer [nosotros|nosotras] tuvimos que [cocinar|hacer la comida|preparar la comida].", "(Nosotros) tuvimos que [cocinar|hacer la comida|preparar la comida] ayer.", "Nosotras tuvimos que [cocinar|hacer la comida|preparar la comida] ayer."],
       "wrong": [
         {"answer": "Ayer (nosotros) tenimos que cocinar.", "tag": "es.past.irregular"},
         {"answer": "Ayer (nosotros) tenemos que cocinar.", "tag": "es.past.present-form"},
@@ -394,7 +394,7 @@
     {
       "id": "es.a1.12.28", "type": "translate",
       "gloss": {"en": "Ali and Zeynep arrived yesterday.", "de": "Ali und Zeynep sind gestern angekommen.", "tr": "Ali ve Zeynep dün geldi."},
-      "accepted": ["Ali y Zeynep llegaron ayer.", "Ayer llegaron Ali y Zeynep.", "Ayer Ali y Zeynep llegaron.", "Ali y Zeynep vinieron ayer.", "Ayer vinieron Ali y Zeynep."],
+      "accepted": ["Ali y Zeynep llegaron ayer.", "Ayer llegaron Ali y Zeynep.", "Ayer Ali y Zeynep llegaron.", "Ali y Zeynep vinieron ayer.", "Ayer vinieron Ali y Zeynep.", "[Llegaron|Vinieron] ayer Ali y Zeynep."],
       "wrong": [
         {"answer": "Ali y Zeynep [llegó|llegamos] ayer.", "tag": "es.past.person"},
         {"answer": "Ayer [llegó|llegamos] Ali y Zeynep.", "tag": "es.past.person"},

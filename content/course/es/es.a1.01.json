@@ -238,7 +238,7 @@
     {
       "id": "es.a1.01.19", "type": "translate",
       "gloss": {"en": "Are you from Spain?", "de": "Bist du aus Spanien?", "tr": "İspanyalı mısın?"},
-      "accepted": ["¿(Tú) eres de España?", "¿Eres tú de España?", "¿(Usted) es de España?", "¿Es usted de España?", "¿(Vosotros) sois de España?", "¿(Ustedes) son de España?", "¿(Tú) eres [español|española]?", "¿(Usted) es [español|española]?"],
+      "accepted": ["¿(Tú) eres de España?", "¿Eres tú de España?", "¿(Usted) es de España?", "¿Es usted de España?", "¿(Vosotros) sois de España?", "¿(Ustedes) son de España?", "¿(Tú) eres [español|española]?", "¿(Usted) es [español|española]?", "¿(Vosotros) sois [españoles|españolas]?", "¿(Ustedes) son [españoles|españolas]?"],
       "wrong": [
         {"answer": "¿Tú [es|soy] de España?", "tag": "es.ser.person"},
         {"answer": "¿Usted eres de España?", "tag": "es.ser.person"},

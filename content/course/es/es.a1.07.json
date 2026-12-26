@@ -274,7 +274,7 @@
     {
       "id": "es.a1.07.22", "type": "translate",
       "gloss": {"en": "I have to buy bread.", "de": "Ich muss Brot kaufen.", "tr": "Ekmek almam lazım."},
-      "accepted": ["(Yo) tengo que comprar pan.", "(Yo) [debo|necesito] comprar pan."],
+      "accepted": ["(Yo) tengo que comprar pan.", "(Yo) [debo|necesito] comprar pan.", "(Yo) [tengo que|debo|necesito] comprar el pan."],
       "wrong": [
         {"answer": "(Yo) tengo comprar pan.", "tag": "es.tener.que-missing"},
         {"answer": "(Yo) tengo [a|de] comprar pan.", "tag": "es.tener.que-missing"},
@@ -294,7 +294,7 @@
     {
       "id": "es.a1.07.24", "type": "translate",
       "gloss": {"en": "How old is Emma?", "de": "Wie alt ist Emma?", "tr": "Emma kaç yaşında?"},
-      "accepted": ["¿Cuántos años tiene Emma?", "¿Emma cuántos años tiene?"],
+      "accepted": ["¿Cuántos años tiene Emma?", "¿Emma cuántos años tiene?", "¿Qué edad tiene Emma?", "¿Emma qué edad tiene?"],
       "wrong": [
         {"answer": "¿Cuántos años [es|está] Emma?", "tag": "es.tener.ser-age"},
         {"answer": "¿Cómo vieja es Emma?", "tag": "es.tener.ser-age"},
@@ -304,7 +304,7 @@
     {
       "id": "es.a1.07.25", "type": "translate",
       "gloss": {"en": "The children have to sleep.", "de": "Die Kinder müssen schlafen.", "tr": "Çocukların uyuması lazım."},
-      "accepted": ["Los niños tienen que dormir."],
+      "accepted": ["Los niños tienen que dormir.", "Los niños [deben|necesitan] dormir."],
       "wrong": [
         {"answer": "Los niños tienen [dormir|a dormir|de dormir].", "tag": "es.tener.que-missing"},
         {"answer": "Los niños tienen que duermen.", "tag": "es.verb.second-plain"},

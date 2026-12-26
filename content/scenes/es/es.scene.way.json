@@ -102,7 +102,7 @@
       "task": {
         "id": "es.scene.way.6", "type": "translate",
         "gloss": {"en": "No, I have to buy a ticket.", "de": "Nein, ich muss eine Fahrkarte kaufen.", "tr": "Hayır, bir bilet almam lazım."},
-        "accepted": ["No, (yo) tengo que comprar un [billete|boleto].", "No, (yo) tengo que comprar uno.", "No, (yo) [necesito|debo] comprar un [billete|boleto]."],
+        "accepted": ["No, (yo) tengo que [comprar|comprarme|sacar] un [billete|boleto].", "No, (yo) tengo que comprar uno.", "No, (yo) [necesito|debo] comprar un [billete|boleto]."],
         "wrong": [
           {"answer": "No, (yo) tengo comprar un [billete|boleto].", "tag": "es.tener.que-missing"},
           {"answer": "No, (yo) tengo [a|de] comprar un [billete|boleto].", "tag": "es.tener.que-missing"},

@@ -330,7 +330,7 @@
     {
       "id": "es.a1.02.28", "type": "translate",
       "gloss": {"en": "Barcelona is a city in Spain.", "de": "Barcelona ist eine Stadt in Spanien.", "tr": "Barselona İspanya'da bir şehir."},
-      "accepted": ["Barcelona es una ciudad [de|en] España."],
+      "accepted": ["Barcelona es una ciudad [de|en] España.", "Barcelona es una ciudad española."],
       "wrong": [
         {"answer": "Barcelona es un ciudad [de|en] España.", "tag": "es.gender.article"}
       ]

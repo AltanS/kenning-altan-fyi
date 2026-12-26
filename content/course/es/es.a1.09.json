@@ -358,7 +358,7 @@
     {
       "id": "es.a1.09.23", "type": "translate",
       "gloss": {"en": "I like cooking.", "de": "Ich koche gern.", "tr": "Yemek yapmayı seviyorum."},
-      "accepted": ["(A mí) me gusta cocinar."],
+      "accepted": ["(A mí) me gusta [cocinar|hacer la comida|hacer de comer].", "Cocinar me gusta."],
       "wrong": [
         {"answer": "Me gusta [cocino|cocinando|a cocinar|de cocinar].", "tag": "es.gustar.action"},
         {"answer": "[Yo gusto|Gusto|Me gusto] cocinar.", "tag": "es.gustar.subject"}

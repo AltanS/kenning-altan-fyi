@@ -1,0 +1,4 @@
+[
+  {"item":"es.a1.09.09","answer":"encanta","reason":"Mistake of the solver: the cue is gustar, and encantar does not go with mucho (nos encanta la música, without mucho)."},
+  {"item":"es.a1.09.24","answer":"A Ana le encantan los libros.","reason":"Another meaning: encantar says that she loves books. The English and German glosses say likes and mag, and the Turkish seviyor covers both."}
+]
