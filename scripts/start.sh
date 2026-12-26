@@ -1,11 +1,13 @@
 #!/bin/sh
 set -e
 
+# Not through pnpm: before it runs a script, pnpm may ask the npm registry something. On 2026-12-26 that took two
+# minutes on a slow line. A start must not wait for a server that is not ours.
 echo "[start] Running schema migrations..."
-pnpm drizzle:migrate
+node --import tsx node_modules/drizzle-kit/bin.cjs migrate
 
 echo "[start] Running data migrations..."
-pnpm cli data-migration run
+node --import tsx ./cli/index.ts data-migration run
 
 # TWO PROCESSES IN ONE CONTAINER, ON PURPOSE.
 #
