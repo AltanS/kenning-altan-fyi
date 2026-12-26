@@ -3,133 +3,155 @@
   "en.a1.11.01": {
    "hash": "9b66f5e5442ebefe",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "en.a1.11.02": {
    "hash": "31f0a04821ea5a20",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "en.a1.11.03": {
    "hash": "00a1e4cf143bcee0",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "en.a1.11.04": {
    "hash": "c89221fb98b32a2d",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "en.a1.11.05": {
    "hash": "c6ebab2c2bb9cd4d",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "en.a1.11.06": {
    "hash": "2a246bf15e154141",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "en.a1.11.07": {
    "hash": "4d37ee6ad9b37c01",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "en.a1.11.08": {
    "hash": "8b6617cc402a808f",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "en.a1.11.09": {
    "hash": "d88b8e3b7aee9505",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "en.a1.11.10": {
    "hash": "de4f7bc9728ee6fc",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "en.a1.11.11": {
    "hash": "f55e4087ffe19d23",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "en.a1.11.12": {
    "hash": "8560115326595533",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "en.a1.11.13": {
    "hash": "38febd936edd9940",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "en.a1.11.14": {
    "hash": "d29eb94d1e6dc043",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "en.a1.11.15": {
    "hash": "d554f0da43dbb5b1",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "en.a1.11.16": {
    "hash": "3c30c56ec13b756c",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "en.a1.11.17": {
    "hash": "9d003fd9e11dddbd",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "en.a1.11.18": {
    "hash": "04c83a3bd233c1d4",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "en.a1.11.19": {
    "hash": "cf73e3b8c4ab3104",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "en.a1.11.20": {
    "hash": "02c795e15e1df9ed",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "en.a1.11.21": {
    "hash": "688b9b2a2caa9a69",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "en.a1.11.22": {
    "hash": "40c54f5abede7fc6",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "en.a1.11.23": {
@@ -141,13 +163,15 @@
   "en.a1.11.24": {
    "hash": "6b58d7852c5987a0",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "en.a1.11.25": {
    "hash": "4bf43af87c79a5b7",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   }
  }

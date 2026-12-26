@@ -405,5 +405,5 @@
       ]
     }
   ],
-  "checks": ["schema", "keys", "languagetool"]
+  "checks": ["schema", "keys", "languagetool", "blind2"]
 }
