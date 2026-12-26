@@ -1,0 +1,34 @@
+{
+ "items": {
+  "en.scene.way.1": {
+   "hash": "6ef8f20527bb4e42",
+   "solvers": {
+    "claude/sonnet-5-6": []
+   }
+  },
+  "en.scene.way.3": {
+   "hash": "5b43e3deb303345a",
+   "solvers": {
+    "claude/sonnet-5-6": []
+   }
+  },
+  "en.scene.way.4": {
+   "hash": "9bda5f92d563a217",
+   "solvers": {
+    "claude/sonnet-5-6": []
+   }
+  },
+  "en.scene.way.5": {
+   "hash": "2a2cf320e778f875",
+   "solvers": {
+    "claude/sonnet-5-6": []
+   }
+  },
+  "en.scene.way.6": {
+   "hash": "d9b063906e7ba8d9",
+   "solvers": {
+    "claude/sonnet-5-6": []
+   }
+  }
+ }
+}
