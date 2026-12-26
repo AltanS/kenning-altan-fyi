@@ -15,6 +15,8 @@ export const APP_SCREENS = [
   '/',
   '/practice',
   '/practice/session',
+  '/practice/shared',
+  '/practice/shared/:id',
   '/practice/course',
   '/practice/course/:unitId',
   '/practice/talk/:sceneId',
@@ -204,5 +206,5 @@ export type SignUpMode = 'open' | 'invite';
  * Locale namespaces, with the names of design/O1/copy.en.json. O1's `nav` and `common` keys go into the
  * existing common.json, which only the lead edits. Each other namespace has one owner (SLICES.md).
  */
-export const NAMESPACES = ['common', 'legal', 'translate', 'word', 'states', 'practice', 'session', 'course', 'talk', 'explain', 'notebook', 'settings', 'check', 'own'] as const;
+export const NAMESPACES = ['common', 'legal', 'translate', 'word', 'states', 'practice', 'session', 'course', 'talk', 'explain', 'notebook', 'settings', 'check', 'own', 'shared'] as const;
 export type Namespace = (typeof NAMESPACES)[number];

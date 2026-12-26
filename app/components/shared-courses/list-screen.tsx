@@ -1,0 +1,111 @@
+import { useCallback } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useSearchParams } from 'react-router';
+
+import { Link } from '#app/components/link';
+import { useLearner } from '#app/components/practice/learner/use-learner';
+import { languageName } from '#app/components/practice/text/language-name';
+import { ContentLoading } from '#app/components/practice/ui/content-loading';
+import { PageTitle } from '#app/components/practice/ui/page-title';
+import { TextButton } from '#app/components/practice/ui/text-link';
+import { Button } from '#app/components/ui/button';
+import { useIsOffline } from '#app/hooks/use-is-offline';
+import { useLive } from '#app/lib/store/use-live';
+import { coursesClient, type Problem } from '#app/lib/shared-courses/client';
+import type { CourseList, CourseQuery } from '#app/lib/shared-courses/contract';
+import { ALL, readFilters, withFilter, type LearnerDefaults } from '#app/lib/shared-courses/list-filters';
+import { MAKE_PATH } from '#app/lib/own-course/addresses';
+import { useRequest, useShelf } from './hooks';
+import { FiltersBar, type FilterName } from './list-filters-bar';
+import { ListRow } from './list-row';
+import { Notice } from './parts';
+
+export function ListScreen() {
+  const { t } = useTranslation('shared');
+  const learner = useLearner();
+  return (
+    <div className="mx-auto w-full max-w-[42rem]">
+      <PageTitle backTo="/practice" backLabel={t('course:back')}>
+        {t('title')}
+      </PageTitle>
+      <p className="mt-3 max-w-[60ch] text-sm text-muted-foreground">{t('intro')}</p>
+      {learner === null ? <ContentLoading /> : <Catalogue learner={learner} />}
+    </div>
+  );
+}
+
+function Catalogue({ learner }: { learner: LearnerDefaults }) {
+  const [params, setParams] = useSearchParams();
+  const { lang, level, explainIn, page } = readFilters(params, learner);
+  const load = useCallback(() => coursesClient.list({ lang, level, explainIn, page }), [lang, level, explainIn, page]);
+  const { value, reload } = useRequest(load);
+  const set = (name: FilterName | 'page', next: string): void => setParams(withFilter(params, { name, value: next }), { replace: name !== 'page' });
+  const query: CourseQuery = { lang, level, explainIn, page };
+  return (
+    <>
+      <FiltersBar query={query} onChange={set} />
+      {value === null && <ContentLoading />}
+      {value?.ok === false && <ListProblem problem={value.problem} onRetry={reload} />}
+      {value?.ok === true && <Results list={value.value} query={query} onSet={set} />}
+    </>
+  );
+}
+
+function ListProblem({ problem, onRetry }: { problem: Problem; onRetry: () => void }) {
+  const { t } = useTranslation('shared');
+  const isOffline = useIsOffline() || problem === 'offline';
+  return (
+    <Notice>
+      <output>{t(isOffline ? 'offline' : 'failed')}</output>
+      <TextButton onClick={onRetry}>{t('practice:tryAgain')}</TextButton>
+    </Notice>
+  );
+}
+
+function Results({ list, query, onSet }: { list: CourseList; query: CourseQuery; onSet: (name: FilterName | 'page', value: string) => void }) {
+  const { t } = useTranslation('shared');
+  const shelf = useShelf();
+  const here = useLive(useCallback(() => shelf.list(), [shelf]), null);
+  if (list.courses.length === 0 && list.page === 1) return <Empty query={query} onAllLanguages={() => onSet('lang', ALL)} />;
+  const versionOf = (id: string): number | null => here?.courses.find((course) => course.id === id)?.version ?? null;
+  return (
+    <section className="mt-7">
+      <h3 className="mb-2 text-sm font-semibold">
+        <output>{t('count', { count: list.total })}</output>
+      </h3>
+      <ul className="border-t">
+        {list.courses.map((card) => (
+          <ListRow key={card.id} card={card} localVersion={versionOf(card.id)} />
+        ))}
+      </ul>
+      {list.pages > 1 && (
+        <nav className="mt-4 flex items-center justify-between gap-3 text-sm">
+          <Button variant="outline" className="h-11" disabled={list.page <= 1} onClick={() => onSet('page', String(list.page - 1))}>
+            {t('previous')}
+          </Button>
+          <span>{t('pageOf', { page: list.page, pages: list.pages })}</span>
+          <Button variant="outline" className="h-11" disabled={list.page >= list.pages} onClick={() => onSet('page', String(list.page + 1))}>
+            {t('next')}
+          </Button>
+        </nav>
+      )}
+    </section>
+  );
+}
+
+function Empty({ query, onAllLanguages }: { query: CourseQuery; onAllLanguages: () => void }) {
+  const { t, i18n } = useTranslation('shared');
+  const title = query.lang === undefined ? t('emptyAll') : t('emptyTitle', { language: languageName(query.lang, i18n.language) });
+  return (
+    <div className="mt-8">
+      <output className="block text-[1.375rem] leading-snug font-semibold tracking-tight">{title}</output>
+      <p className="mt-1 text-muted-foreground">{t('emptyBody')}</p>
+      <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
+        <Button asChild className="h-11 flex-1 px-5 whitespace-normal sm:flex-none">
+          <Link to={MAKE_PATH}>{t('make')}</Link>
+        </Button>
+        {query.lang !== undefined && <TextButton onClick={onAllLanguages}>{t('emptyFilter')}</TextButton>}
+      </div>
+    </div>
+  );
+}
