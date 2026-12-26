@@ -147,7 +147,9 @@ export const planSession: PlanSession = (input) => {
   const twoDays = mode === 'normal' ? [...skills.values()].filter((skill) => skill.introduced && skill.reps >= 2) : [];
   const ready = exercises.withExercise(twoDays, sentenceFor(today));
   const room = budgetOf(input, mode) - (ready.length > 0 ? 1 : 0);
-  const due = takeDue({ due: input.due, today, room });
+  // A skill whose exercises are all hidden has nothing to ask.
+  const askable = input.due.filter((card) => card.kind !== 'skill' || (skills.get(card.itemKey)?.pool.length ?? 0) > 0);
+  const due = takeDue({ due: askable, today, room });
   let left = due.left;
 
   const [easiest, ...otherWords] = due.words.toSorted((a, b) => recallChance(b, today) - recallChance(a, today));
@@ -164,7 +166,7 @@ export const planSession: PlanSession = (input) => {
     left -= 2;
   }
 
-  const allPlaced = due.words.length + due.skills.length === input.due.length;
+  const allPlaced = due.words.length + due.skills.length === askable.length;
   const fresh = allPlaced && !input.short ? newMaterial({ input, mode, left, draw, random }) : [];
   const production = productionStep({ ready, inSession: due.skills, exercises, today, random });
 

@@ -38,7 +38,7 @@ function isNearMiss({ item, typed, keys, lang, knownForms }: { item: ExerciseIte
 /** One reading of the answer. The order matters: exact key, named wrong answer, tolerated slip, then the rest. */
 function checkWritten(item: ExerciseItem, typed: string, { lang, knownForms, nudged }: CheckContext): CheckResult {
   if (normalise(typed, lang) === '') return { kind: 'nudge', reason: 'empty' };
-  const options: CompareOptions = { lang, knownForms, strict: item.strict === true, allowTypo: item.type === 'translate' && lang !== 'tr' };
+  const options: CompareOptions = { lang, knownForms, strict: item.strict === true, allowTypo: item.type === 'translate' && lang !== 'tr', onlyFingerSlips: true };
   const keys = item.accepted.flatMap((pattern) => expand(pattern, lang));
   const hits = keys.flatMap((key) => {
     const match = compare({ typed, key, options });

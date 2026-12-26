@@ -14,3 +14,19 @@ export function isOneTypo({ typed, key }: { typed: string; key: string }): boole
     typed.slice(start + 1) === key.slice(start)
   );
 }
+
+/**
+ * The typos that hardly ever make another form of a word: two letters swapped, or a double letter typed
+ * once, a letter typed twice, or "ie" typed as "i". "schauten" and "sahen" are not among them, so a sentence with them is
+ * not called right. The learner judges it.
+ */
+export function isFingerSlip({ typed, key }: { typed: string; key: string }): boolean {
+  if (!isOneTypo({ typed, key })) return false;
+  if (typed.length === key.length) return [...typed].toSorted().join('') === [...key].toSorted().join('');
+  const [long, short] = typed.length > key.length ? [typed, key] : [key, typed];
+  return [...long].some((letter, index) => {
+    const before = long[index - 1];
+    const isQuiet = letter === before || (letter === 'e' && before === 'i');
+    return isQuiet && long.slice(0, index) + long.slice(index + 1) === short;
+  });
+}

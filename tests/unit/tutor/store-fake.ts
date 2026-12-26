@@ -1,5 +1,4 @@
 import type { EntryRow, FavoriteRow, KvValues, LearnerItem, ProfileRow, Stored } from '#app/lib/store/ports';
-import { liveEvents } from '#app/lib/tutor/schedule/fold';
 import { foldCard } from '#app/lib/tutor/schedule/fold';
 import type { PlannerStore } from '#app/lib/tutor/today/ports';
 import type { Card, ReviewEvent } from '#app/lib/tutor/types';
@@ -22,7 +21,6 @@ export interface FakeContent {
 /** The part of the store the planner reads, held in memory. Cards are the fold of the events. */
 export function fakeStore(content: FakeContent): PlannerStore {
   const { profile = [], items = [], favorites = [], history = [], events = [], kv = {} } = content;
-  const newest = liveEvents(events).toReversed();
   const cards = (): Card[] =>
     [...new Set(events.map((event) => event.itemKey))].flatMap((itemKey) => foldCard(itemKey, events) ?? []);
   return {
@@ -38,7 +36,8 @@ export function fakeStore(content: FakeContent): PlannerStore {
       },
     },
     reviews: {
-      recent: async (limit) => newest.slice(0, limit),
+      // Like the real log: everything by time, voids and voided answers included.
+      recent: async (limit) => events.toSorted((a, b) => b.at - a.at).slice(0, limit),
       since: async (time) => events.filter((event) => event.at >= time),
       forItem: async (itemKey) => events.filter((event) => event.itemKey === itemKey),
     },

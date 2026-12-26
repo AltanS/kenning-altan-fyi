@@ -1,4 +1,4 @@
-import { compare, type CompareOptions } from '#app/lib/tutor/check/compare';
+import { compare, type CompareOptions, type Match } from '#app/lib/tutor/check/compare';
 import { normalise } from '#app/lib/tutor/check/normalise';
 import type { CheckRecall, CheckResult, RecallKey } from '#app/lib/tutor/types';
 
@@ -6,7 +6,7 @@ import type { CheckRecall, CheckResult, RecallKey } from '#app/lib/tutor/types';
 const LEADING = {
   en: /^(the|a|an|to) (?=.)/u,
   de: /^(der|die|das|ein|eine) (?=.)/u,
-  es: /^(el|la|un|una) (?=.)/u,
+  es: /^(el|la|los|las|un|una|unos|unas) (?=.)/u,
   tr: /^(bir) (?=.)/u,
 } as const;
 
@@ -16,6 +16,8 @@ const INDEFINITE = new Map([
   ['eine', 'f'],
   ['un', 'm'],
   ['una', 'f'],
+  ['unos', 'm'],
+  ['unas', 'f'],
 ]);
 
 type ArticleFit = 'right' | 'vague' | 'wrong';
@@ -29,25 +31,48 @@ function articleFit({ key, article }: { key: RecallKey; article: string | null }
   return genders.includes(key.gender) ? 'vague' : 'wrong';
 }
 
+interface EntryMatch {
+  slip: Match['slip'];
+  /** The article typed before the word. undefined when it is part of the entry itself, as in "bir şey". */
+  article: string | null | undefined;
+}
+
+/**
+ * The answer against one entry of the key: first as both stand, then with the article cut from the answer.
+ * The exact entry must always pass, also when it starts like an article.
+ */
+function matchEntry({ given, entry, options }: { given: string; entry: string; options: CompareOptions }): EntryMatch | null {
+  const { lang } = options;
+  const whole = compare({ typed: given, key: entry, options });
+  if (whole !== null) return { slip: whole.slip, article: LEADING[lang].test(normalise(entry, lang)) ? undefined : null };
+  const article = LEADING[lang].exec(given)?.[1];
+  if (article === undefined) return null;
+  const rest = compare({ typed: given.replace(LEADING[lang], ''), key: entry, options });
+  return rest === null ? null : { slip: rest.slip, article };
+}
+
 /** Typed recall of one word. A noun of a gender language is learned with its article. */
 export const checkRecall: CheckRecall = (key, typed, { lang, knownForms, nudged }) => {
   const given = normalise(typed, lang);
   if (given === '') return { kind: 'nudge', reason: 'empty' };
-  const article = LEADING[lang].exec(given)?.[1] ?? null;
-  const word = given.replace(LEADING[lang], '');
   const closest = key.article === null ? key.lemma : `${key.article} ${key.lemma}`;
   const options: CompareOptions = { lang, knownForms, strict: false, allowTypo: true };
-  const matchOf = (entry: string) => compare({ typed: word, key: entry, options });
-  const isExactly = (entry: string): boolean => matchOf(entry)?.slip === null;
-  const correct = (slip: 'mark' | 'letter' | 'typo' | null): CheckResult => ({ kind: 'verdict', verdict: { kind: 'correct', slip }, closest });
+  const matchOf = (entry: string): EntryMatch | null => matchEntry({ given, entry, options });
+  // A synonym or a near word counts with a missing accent or dot, never by a typo: that would guess the word.
+  const asWritten = (entry: string): EntryMatch | null => {
+    const found = matchOf(entry);
+    return found === null || found.slip === 'typo' ? null : found;
+  };
+  const correct = (slip: Match['slip']): CheckResult => ({ kind: 'verdict', verdict: { kind: 'correct', slip }, closest });
 
-  if (key.also.some(isExactly)) return correct(null);
   const match = matchOf(key.lemma);
+  const [synonym] = key.also.flatMap((entry) => asWritten(entry) ?? []);
+  if (synonym !== undefined && match?.slip !== null) return correct(synonym.slip);
   if (match === null) {
-    if (!nudged && key.near.some(isExactly)) return { kind: 'nudge', reason: 'synonym' };
+    if (!nudged && key.near.some((entry) => asWritten(entry) !== null)) return { kind: 'nudge', reason: 'synonym' };
     return { kind: 'verdict', verdict: { kind: 'miss', errorTag: null }, closest };
   }
-  const fit = articleFit({ key, article });
+  const fit = match.article === undefined ? 'right' : articleFit({ key, article: match.article });
   if (fit === 'right') return correct(match.slip);
   if (fit === 'vague' && !nudged) return { kind: 'nudge', reason: 'article' };
   return { kind: 'verdict', verdict: { kind: 'miss', errorTag: `${lang}.gender.article` }, closest };

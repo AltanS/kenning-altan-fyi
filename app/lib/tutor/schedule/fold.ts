@@ -26,8 +26,15 @@ function compareEvents(a: ReviewEvent, b: ReviewEvent): number {
 /** The events that still count: each id once (two devices may merge a copy), without voids and what they cancel. */
 export function liveEvents(events: readonly ReviewEvent[]): ReviewEvent[] {
   const byId = new Map(events.map((event) => [event.id, event]));
-  const voided = new Set([...byId.values()].flatMap((event) => (event.kind === 'void' ? [event.ref] : [])));
-  return [...byId.values()].filter((event) => event.kind !== 'void' && !voided.has(event.id)).toSorted(compareEvents);
+  const voids = new Map<string, string[]>();
+  for (const event of byId.values()) {
+    if (event.kind !== 'void') continue;
+    voids.set(event.ref, [...(voids.get(event.ref) ?? []), event.id]);
+  }
+  // A void that is voided itself cancels nothing. The path stops two voids that name each other.
+  const isCancelled = (id: string, path: ReadonlySet<string>): boolean =>
+    (voids.get(id) ?? []).some((voidId) => !path.has(voidId) && !isCancelled(voidId, new Set([...path, voidId])));
+  return [...byId.values()].filter((event) => event.kind !== 'void' && !isCancelled(event.id, new Set([event.id]))).toSorted(compareEvents);
 }
 
 /** Only a hide of the item itself hides the card. A hide of one broken exercise does not. */

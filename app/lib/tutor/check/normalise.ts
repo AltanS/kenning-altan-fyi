@@ -56,7 +56,7 @@ export function baseLetters(text: string, lang: Lang): string {
   return spellOut(flat, lang);
 }
 
-/** Accents, apostrophes, hyphens and spaces. They decide nothing unless the item is strict. Takes normalised text. */
+/** Accents, apostrophes, hyphens and (outside German) spaces. They decide nothing unless the item is strict. Takes normalised text. */
 export function unmarked(text: string, lang: Lang): string {
   const spelled =
     lang === 'en'
@@ -65,13 +65,23 @@ export function unmarked(text: string, lang: Lang): string {
           .replace(/\bcant\b/gu, 'can not')
           .replace(/\bim\b/gu, 'i am')
       : text;
-  const joined = joinedLetters(spelled);
-  if (lang !== 'es') return joined;
-  return joined.normalize('NFD').replace(/([aeiou])[\u0301\u0308]/gu, '$1').normalize('NFC');
+  return joinedLetters(spelled, lang).normalize('NFD').replace(ACCENTS[lang], '$1').normalize('NFC');
 }
 
-export function joinedLetters(text: string): string {
-  return text.replace(/['\s-]/gu, '');
+/**
+ * Acute, grave and circumflex say nothing about which letter it is, in any language (café, dükkân).
+ * The marks that make another letter (ä, ñ, ç, ğ, ş) stay. Spanish ü is such an accent too.
+ */
+const ACCENTS = {
+  en: /(\p{L})[\u0300-\u0302]/gu,
+  de: /(\p{L})[\u0300-\u0302]/gu,
+  es: /([aeiou])[\u0300-\u0302\u0308]/gu,
+  tr: /(\p{L})[\u0300-\u0302]/gu,
+} as const satisfies Record<Lang, RegExp>;
+
+/** Apostrophes, hyphens and spaces. In German a space is grammar (aufstehen), so it stays. */
+export function joinedLetters(text: string, lang: Lang): string {
+  return text.replace(lang === 'de' ? /['-]/gu : /['\s-]/gu, '');
 }
 
 /** Turkish: a phone with another keyboard writes a first "i" as "I". That capital is read both ways. */
