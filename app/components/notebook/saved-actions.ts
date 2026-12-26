@@ -3,10 +3,19 @@
  * log: saving, sorting and covering are not answers.
  */
 import { favoriteId, type FavoriteRow, type ListItemRow, type ListRow, type Store } from '#app/lib/store/ports';
-import type { SavedWord } from './saved-model';
+import { savedAt, type SavedWord } from './saved-model';
 import { stripStamp } from './strip-stamp';
 
 export type Undo = () => Promise<void>;
+
+/**
+ * Writes the word's first day into the rows that stay, when the row that carried it goes or when an old row
+ * has none. Without it "newest first" would move the word.
+ */
+async function keepPlace({ store, word, favorite, items }: { store: Store; word: SavedWord; favorite: SavedWord['favorite']; items: SavedWord['items'] }): Promise<void> {
+  if (favorite !== null && favorite.addedAt !== word.at) await store.rows.favorites.put({ ...stripStamp(favorite), addedAt: word.at });
+  for (const item of items.filter((row) => row.addedAt !== word.at)) await store.rows.listItems.put({ ...stripStamp(item), addedAt: word.at });
+}
 
 /** Takes the word off the star and every list. */
 export async function deleteWord({ store, word }: { store: Store; word: SavedWord }): Promise<Undo> {
@@ -20,7 +29,10 @@ export async function deleteWord({ store, word }: { store: Store; word: SavedWor
 
 /** Stars the word, or gives the star back. A word without languages cannot be starred. */
 export async function toggleStar({ store, word }: { store: Store; word: SavedWord }): Promise<void> {
-  if (word.favorite !== null) return store.rows.favorites.remove(word.favorite.id);
+  if (word.favorite !== null) {
+    await keepPlace({ store, word, favorite: null, items: word.items });
+    return store.rows.favorites.remove(word.favorite.id);
+  }
   const [item] = word.items;
   if (item === undefined || word.from === null || word.to === null) return;
   const favorite: FavoriteRow = {
@@ -31,6 +43,7 @@ export async function toggleStar({ store, word }: { store: Store; word: SavedWor
     translationSnapshot: item.translationSnapshot,
     from: word.from,
     to: word.to,
+    addedAt: word.at,
   };
   if (item.local !== undefined) favorite.local = item.local;
   await store.rows.favorites.put(favorite);
@@ -54,11 +67,13 @@ export async function moveToList({ store, word, listId }: { store: Store; word: 
       note: first?.note ?? '',
       from: word.from,
       to: word.to,
+      addedAt: word.at,
     };
     if (source.local !== undefined) row.local = source.local;
     await store.rows.listItems.put(row);
   }
   const leaving = before.filter((item) => item.listId !== listId);
+  await keepPlace({ store, word, favorite: word.favorite, items: word.items.filter((item) => item.listId === listId) });
   for (const item of leaving) await store.rows.listItems.remove(item.id);
   return async () => {
     if (added !== null) await store.rows.listItems.remove(added);
@@ -68,10 +83,15 @@ export async function moveToList({ store, word, listId }: { store: Store; word: 
 
 export async function removeFromList({ store, word, listId }: { store: Store; word: SavedWord; listId: string }): Promise<Undo> {
   const leaving = word.items.filter((item) => item.listId === listId);
+  await keepPlace({ store, word, favorite: word.favorite, items: word.items.filter((item) => item.listId !== listId) });
   for (const item of leaving) await store.rows.listItems.remove(item.id);
   return async () => {
     for (const item of leaving) await store.rows.listItems.put(stripStamp(item));
   };
+}
+
+export async function writeNote({ store, item, note }: { store: Store; item: SavedWord['items'][number]; note: string }): Promise<void> {
+  await store.rows.listItems.put({ ...stripStamp(item), addedAt: savedAt(item), note: note.trim() });
 }
 
 export async function createList({ store, name }: { store: Store; name: string }): Promise<string> {

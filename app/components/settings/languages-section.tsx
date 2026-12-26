@@ -20,6 +20,11 @@ export function LanguagesSection() {
     useCallback(() => store.rows.profile.list(), [store]),
     null,
   );
+  // Kept as "off", so that a device that never chose shows the strip.
+  const stripOff = useLive(
+    useCallback(async () => (await store.kv.get('stripOff')) ?? false, [store]),
+    null,
+  );
   const uiLanguage = isLanguageCode(i18n.resolvedLanguage) ? i18n.resolvedLanguage : DEFAULT_LANGUAGE;
 
   if (rows === null) return <SettingsSection id="lang" title={t('languages')}>{null}</SettingsSection>;
@@ -78,6 +83,9 @@ export function LanguagesSection() {
           />
         )}
         <SwitchRow label={t('lookupsIn')} hint={t('lookupsInHint')} checked={person.lookupsIn} onChange={(lookupsIn) => savePerson({ lookupsIn })} />
+        {stripOff !== null && (
+          <SwitchRow label={t('stripOnPage')} checked={!stripOff} onChange={(isShown) => void runWrite(() => store.kv.set('stripOff', !isShown), t('writeFailed'))} />
+        )}
       </SettingsSection>
     </>
   );

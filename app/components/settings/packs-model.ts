@@ -1,9 +1,49 @@
 /** Which packs Settings lists, and what each state shows. */
+import type { Lang } from '#app/lib/lang';
 import type { PackEntry, PackManifest, PackState } from '#app/lib/packs/manifest';
 
 /** The language model has its own block (ModelSettingsSlot): its pack and its runtimes are not listed here. */
 export function listedPacks(manifest: PackManifest): PackEntry[] {
   return manifest.packs.filter((pack) => pack.kind !== 'lm' && pack.runtime === undefined);
+}
+
+export interface ReaderLanguages {
+  /** The learned language, null before one is chosen. */
+  learning: Lang | null;
+  /** The language meanings are shown in, or the app language while nothing is learned. */
+  own: Lang;
+}
+
+function isOwn(pack: PackEntry, { learning, own }: ReaderLanguages): boolean {
+  if (pack.pair !== undefined) {
+    const { from, to } = pack.pair;
+    if (learning === null) return from === own || to === own;
+    return (from === learning && to === own) || (from === own && to === learning);
+  }
+  if (pack.lang !== undefined) return pack.lang === learning;
+  return true;
+}
+
+/** The order a reader thinks in: their pairs, from the learned language first, then words, course, sentences and the engine. */
+function rank(pack: PackEntry, { learning }: ReaderLanguages): number {
+  if (pack.kind === 'mt') return pack.pair?.from === learning ? 0 : 1;
+  return { lexicon: 2, course: 3, sentences: 4, engine: 5, lm: 6 }[pack.kind];
+}
+
+/**
+ * Splits the list. A pack of another language goes behind "More languages", unless something of it is on the
+ * device or happening to it: what takes room or needs a tap is never hidden.
+ */
+export interface ArrangedPacks<Row> {
+  main: Row[];
+  more: Row[];
+}
+
+export function arrangePacks<Row extends { pack: PackEntry; state: PackState }>(rows: readonly Row[], reader: ReaderLanguages): ArrangedPacks<Row> {
+  const sorted = rows.toSorted((a, b) => rank(a.pack, reader) - rank(b.pack, reader));
+  const own = sorted.filter((row) => isOwn(row.pack, reader));
+  const busy = sorted.filter((row) => !isOwn(row.pack, reader) && row.state.state !== 'absent');
+  return { main: [...own, ...busy], more: sorted.filter((row) => !isOwn(row.pack, reader) && row.state.state === 'absent') };
 }
 
 export function packBytes(pack: PackEntry): number {

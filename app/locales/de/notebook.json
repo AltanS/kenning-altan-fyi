@@ -60,5 +60,9 @@
   "noAnswer": "Auf diese Frage kam nie eine Antwort.",
   "parts": "Die Teile",
   "examples": "Neue Beispiele",
-  "writtenOnDevice": "Von einem Modell auf diesem Gerät geschrieben. Es kann falsch sein."
+  "writtenOnDevice": "Von einem Modell auf diesem Gerät geschrieben. Es kann falsch sein.",
+  "note": "Notiz",
+  "addNote": "Notiz hinzufügen",
+  "editNote": "Notiz bearbeiten",
+  "noteFor": "Notiz zu {{word}}"
 }

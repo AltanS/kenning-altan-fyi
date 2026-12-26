@@ -9,7 +9,7 @@ import { useLocalVoice, type Voices } from './device-facts';
 import { personProfile } from './profile-model';
 import { SettingsSection } from './row';
 
-function VoiceLine({ lang, voices }: { lang: Lang; voices: Voices }) {
+function VoiceLine({ lang, voices }: { lang: Lang; voices: Voices | null }) {
   const { t, i18n } = useTranslation('settings');
   const uiLanguage = isLanguageCode(i18n.resolvedLanguage) ? i18n.resolvedLanguage : DEFAULT_LANGUAGE;
   const voice = useLocalVoice({ voices, lang });
@@ -19,7 +19,7 @@ function VoiceLine({ lang, voices }: { lang: Lang; voices: Voices }) {
 }
 
 /** The voice of the learned language. Before one is chosen, the section says nothing. */
-export function VoiceSection({ voices }: { voices: Voices }) {
+export function VoiceSection({ voices }: { voices: Voices | null }) {
   const { t } = useTranslation('settings');
   const store = useStore();
   const rows = useLive(

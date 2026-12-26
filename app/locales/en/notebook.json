@@ -60,5 +60,9 @@
   "noAnswer": "This question never got an answer.",
   "parts": "The parts",
   "examples": "New examples",
-  "writtenOnDevice": "Written by a model on this device. It can be wrong."
+  "writtenOnDevice": "Written by a model on this device. It can be wrong.",
+  "note": "Note",
+  "addNote": "Add a note",
+  "editNote": "Edit note",
+  "noteFor": "Note on {{word}}"
 }

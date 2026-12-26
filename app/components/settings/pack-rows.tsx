@@ -1,4 +1,4 @@
-import { Check } from 'lucide-react';
+import { Check, ChevronRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { runWrite } from '#app/components/notebook/undo-toast';
@@ -14,12 +14,13 @@ import {
   AlertDialogTrigger,
 } from '#app/components/ui/alert-dialog';
 import { Button } from '#app/components/ui/button';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '#app/components/ui/collapsible';
 import { DEFAULT_LANGUAGE, isLanguageCode } from '#app/i18n/language-prefs';
 import type { PackEntry, Packs, PackState } from '#app/lib/packs/manifest';
 import { localizedLanguageName } from '#app/lib/rooms/language-names';
-import { sizeText, packBytes } from './packs-model';
+import { arrangePacks, packBytes, sizeText, type ReaderLanguages } from './packs-model';
 import { SettingsRow } from './row';
-import { usePacks } from './use-packs';
+import { usePacks, type PackRowState } from './use-packs';
 
 interface PackActions {
   onGet: () => void;
@@ -163,7 +164,7 @@ function PackRow({ pack, state, actions }: { pack: PackEntry; state: PackState; 
   );
 }
 
-export function PackRows({ packs }: { packs: Packs }) {
+export function PackRows({ packs, reader }: { packs: Packs; reader: ReaderLanguages }) {
   const { t } = useTranslation('settings');
   const { list, refresh, download, stop, remove } = usePacks(packs);
 
@@ -177,20 +178,33 @@ export function PackRows({ packs }: { packs: Packs }) {
       </SettingsRow>
     );
   }
+  const { main, more } = arrangePacks(list.rows, reader);
+  const toRow = ({ pack, state }: PackRowState) => (
+    <PackRow
+      key={pack.id}
+      pack={pack}
+      state={state}
+      actions={{
+        onGet: () => void download(pack.id),
+        onStop: () => stop(pack.id),
+        onRemove: () => void runWrite(() => remove(pack.id), t('writeFailed')),
+      }}
+    />
+  );
   return (
-    <ul>
-      {list.rows.map(({ pack, state }) => (
-        <PackRow
-          key={pack.id}
-          pack={pack}
-          state={state}
-          actions={{
-            onGet: () => void download(pack.id),
-            onStop: () => stop(pack.id),
-            onRemove: () => void runWrite(() => remove(pack.id), t('writeFailed')),
-          }}
-        />
-      ))}
-    </ul>
+    <>
+      <ul>{main.map(toRow)}</ul>
+      {more.length > 0 && (
+        <Collapsible className="border-b">
+          <CollapsibleTrigger className="group flex min-h-11 w-full items-center gap-2 rounded-sm text-sm underline-offset-4 outline-none hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50">
+            <ChevronRight className="size-4 transition-transform group-data-[state=open]:rotate-90 motion-reduce:transition-none" aria-hidden="true" />
+            {t('moreLanguages')}
+          </CollapsibleTrigger>
+          <CollapsibleContent>
+            <ul className="border-t">{more.map(toRow)}</ul>
+          </CollapsibleContent>
+        </Collapsible>
+      )}
+    </>
   );
 }
