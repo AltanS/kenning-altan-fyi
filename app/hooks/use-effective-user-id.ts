@@ -1,6 +1,6 @@
 /**
- * use-effective-user-id.ts, "is somebody signed in?" for the controls that only
- * need to DRAW, answered the same way everywhere.
+ * use-effective-user-id.ts, "is somebody signed in?" for everything that only
+ * needs to DRAW or to SAY it, answered the same way everywhere.
  *
  * THE PROBLEM. The page paints before it knows who is signed in, and offline it
  * never learns it: `GET /api/me` names the user, and no server is there to ask.
@@ -11,8 +11,13 @@
  * THE ANSWER. As long as the server has not answered, the display-only hint
  * (`signed-in-hint.ts`) stands in. Once it has answered, the hint is ignored
  * completely, so a signed-out visitor sees no rows of somebody else. Every caller
- * goes through this one hook so the sidebar, the drawer and the star cannot
+ * goes through this one hook so the account menu, Settings and the notices cannot
  * disagree.
+ *
+ * THE LAST ANSWER COUNTS, WHEREVER IT CAME FROM. A sync that is refused is an
+ * answer too, and so is the one of an earlier page. Both stand in the hint as the
+ * pause `expired`, and then nobody is signed in, with or without a network. Being
+ * offline by itself changes nothing.
  *
  * IT DRAWS AND IT GATES NOTHING. Same rule as the hint: `authMiddleware` and
  * the server loaders decide who may do anything. The value here picks which
@@ -20,14 +25,15 @@
  *
  * IT DOES NOT DECIDE SYNC. The sync session is installed from
  * `decideSyncSession` (`app/lib/sync/sync-decision.ts`), which also reads the
- * hint's pause. A PAUSED HINT STILL DRAWS THE SHELL here: the data on the device
- * is still there to read, and a paused sync is not a reason to take the rows away.
+ * hint's pause. The words on the device stay readable in every case.
  *
  * SERVER AND FIRST CLIENT RENDER AGREE. Both hooks below start from "nothing
  * known" and switch to the real value after hydration.
  */
 import { useMe } from '#app/hooks/use-me';
-import { useSignedInHint } from '#app/hooks/use-signed-in-hint';
+import { useDeviceAccount, useSignedInHint } from '#app/hooks/use-signed-in-hint';
+import type { SignedInHint } from '#app/lib/auth/signed-in-hint';
+import type { MeState } from '#app/lib/shell/me-store';
 
 /** What {@link offlineHintUserId} reads. */
 export interface OfflineHintInputs {
@@ -66,17 +72,37 @@ export function resolveEffectiveUserId({ rootUserId, offlineHintUserId: hintUser
 }
 
 /**
- * The signed-in user id for DRAWING, with or without an answer from the server.
+ * Who is signed in, from what this device has heard so far.
  *
- * @returns The id the server named. Until it has answered, the hint's id. Otherwise `null`.
+ * @returns `null` once the session has ended. The id the server named. Until it has answered, the hint's id.
  */
-export function useEffectiveUserId(): number | null {
-  const me = useMe();
-  const hint = useSignedInHint();
+export function signedInUserId({ me, hint }: { me: MeState; hint: SignedInHint | null }): number | null {
   const hasAnswered = me.status === 'known';
+  if (hint?.pause?.reason === 'expired') return null;
   return resolveEffectiveUserId({
     rootUserId: hasAnswered ? (me.user?.id ?? null) : null,
     // "Online" means here that the server has answered. `navigator.onLine` can say yes on a dead network.
     offlineHintUserId: offlineHintUserId({ isOnline: hasAnswered, hintUserId: hint?.userId ?? null }),
   });
+}
+
+/** The signed-in user id for DRAWING, with or without an answer from the server. */
+export function useEffectiveUserId(): number | null {
+  return signedInUserId({ me: useMe(), hint: useSignedInHint() });
+}
+
+/**
+ * 'signed-out': nobody is signed in, and the words on this device belong to an account. 'guest': nobody is, and
+ * they belong to nobody.
+ */
+export type ReaderState = 'signed-in' | 'signed-out' | 'guest';
+
+export function readerStateOf({ userId, deviceUserId }: { userId: number | null; deviceUserId: number | null }): ReaderState {
+  if (userId !== null) return 'signed-in';
+  return deviceUserId === null ? 'guest' : 'signed-out';
+}
+
+/** For the sentences that say what happens to the words. */
+export function useReaderState(): ReaderState {
+  return readerStateOf({ userId: useEffectiveUserId(), deviceUserId: useDeviceAccount()?.userId ?? null });
 }

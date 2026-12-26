@@ -18,7 +18,9 @@
  * is an answer by itself: nobody is signed in. Asking then would be wrong, since
  * the hint goes first and the cookie last. Signing in ends on a new document.
  * It also asks again when the server has refused the session while the page was
- * open: the account may be gone, and only this answer says so (`goneUserId`).
+ * open: the account may be gone, and only this answer says so (`goneUserId`). And
+ * when the reader has signed in in another tab, or this one would go on saying
+ * that nobody is here.
  *
  * A SIGN-OUT WITHOUT A NETWORK leaves the cookie behind. The server then still
  * names the reader, and this store says "nobody" until the cookie is gone.
@@ -66,7 +68,7 @@ export interface MePorts {
   onOnline: (listener: () => void) => () => void;
   /** Calls back when the hint was cleared, which only a sign-out does. Returns a stop function. */
   onSignedOut: (listener: () => void) => () => void;
-  /** Calls back when the server has refused the session of this page. Returns a stop function. */
+  /** Calls back when the session of this browser has ended, or a new one is there. Returns a stop function. */
   onRefused: (listener: () => void) => () => void;
   /** Whether the reader has signed out while the server could not be told. */
   owesSignOut: () => boolean;
@@ -167,17 +169,20 @@ function watchSignOut(listener: () => void): () => void {
   });
 }
 
-function isRefused(): boolean {
-  return readSignedInHint()?.pause?.reason === 'expired';
+/** null: nobody is signed in here, because they signed out or never were. */
+function sessionOfHint(): 'open' | 'ended' | null {
+  const hint = readSignedInHint();
+  if (hint === null) return null;
+  return hint.pause?.reason === 'expired' ? 'ended' : 'open';
 }
 
-/** Once for each refusal. The hint can change again while it says so. */
-function watchRefusal(listener: () => void): () => void {
-  let wasRefused = isRefused();
+/** Once for each change. After a sign-out there is no question: the cookie goes last, so the answer would be wrong. */
+function watchSession(listener: () => void): () => void {
+  let known = sessionOfHint();
   return subscribeSignedInHint(() => {
-    const hasBeen = wasRefused;
-    wasRefused = isRefused();
-    if (wasRefused && !hasBeen) listener();
+    const before = known;
+    known = sessionOfHint();
+    if (known !== before && known !== null) listener();
   });
 }
 
@@ -186,7 +191,7 @@ export const meStore: MeStore = createMeStore({
   fetchMe: () => fetch(API_PATHS.me, { headers: { Accept: 'application/json' }, cache: 'no-store' }),
   onOnline: watchConnection,
   onSignedOut: watchSignOut,
-  onRefused: watchRefusal,
+  onRefused: watchSession,
   owesSignOut,
   learnTime: (answer) => deviceClock.learnFrom(answer),
 });

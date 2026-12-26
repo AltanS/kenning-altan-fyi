@@ -23,15 +23,16 @@
  * THE DIALOG ALSO ASKS ABOUT THE WORDS ON THIS DEVICE. They stay unless the
  * reader says otherwise, and then they are in no account.
  */
-import { useId, useState, type ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Form, redirect, useNavigation, type MetaFunction } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { Check } from 'lucide-react';
 import { z } from 'zod';
 
 import type { Route } from './+types/account';
 import { AUTH_BUTTON_CLASSES, AuthField, AuthNotice, AuthRowLink, AuthSheet } from '#app/components/account/auth-card';
+import { ChoiceBox } from '#app/components/account/choice-box';
 import { ExportDataButton } from '#app/components/account/export-data-button';
+import { SignOutButton } from '#app/components/account/sign-out';
 import { ConfirmAction } from '#app/components/confirm-action';
 import { NeedsConnectionBoundary } from '#app/components/needs-connection-boundary';
 import { Button, buttonVariants } from '#app/components/ui/button';
@@ -177,14 +178,12 @@ export default function AccountRoute({ loaderData, actionData }: Route.Component
   const { userId, email } = loaderData;
   // THREE FORMS, ONE NAVIGATION, SO THE PENDING STATE IS SCOPED BY WHAT WAS
   // POSTED. A bare `state !== 'idle'` would spin the password button while the
-  // reader was signing out. The sign-out form posts to another route, so its
+  // reader was signing out. The sign-out posts to another route, so its
   // own `formAction` names it; the password form is this route's only other
   // navigation, and the deletion never appears here at all because
   // `ConfirmAction` submits through a fetcher.
   const navigation = useNavigation();
-  const isNavigating = navigation.state !== 'idle';
-  const isSigningOut = isNavigating && navigation.formAction?.endsWith('/sign-out') === true;
-  const isChangingPassword = isNavigating && !isSigningOut;
+  const isChangingPassword = navigation.state !== 'idle' && navigation.formAction?.endsWith('/sign-out') !== true;
 
   if (userId === null || email === null) return <SignedOut mode={loaderData.mode} />;
 
@@ -230,12 +229,9 @@ export default function AccountRoute({ loaderData, actionData }: Route.Component
       </div>
 
       <AccountSection title={t('account.signOutTitle')} body={t('account.signOutBody')}>
-        {/* Posts to `/sign-out`, which syncs once more and leaves the words on this device. */}
-        <Form method="post" action="/sign-out" className="flex flex-col">
-          <Button type="submit" variant="outline" className={AUTH_BUTTON_CLASSES} pending={isSigningOut}>
-            {isSigningOut ? t('account.signingOut') : t('account.signOutAction')}
-          </Button>
-        </Form>
+        <div className="flex flex-col">
+          <SignOutButton userId={userId} variant="outline" className={AUTH_BUTTON_CLASSES} />
+        </div>
       </AccountSection>
 
       <AccountSection title={t('account.deleteTitle')} body={t('account.deleteBody')}>
@@ -339,25 +335,7 @@ function DeleteAccountForm({ userId }: { userId: number }) {
 /** Whether the words on this device go with the account. Exported for its test. */
 export function WordsChoice({ isChecked, onChange }: { isChecked: boolean; onChange: (isChecked: boolean) => void }) {
   const { t } = useTranslation();
-  const hintId = useId();
-  return (
-    <div className="text-sm">
-      <label className="relative flex min-h-11 items-center gap-3">
-        <input
-          type="checkbox"
-          checked={isChecked}
-          onChange={(event) => onChange(event.target.checked)}
-          aria-describedby={hintId}
-          className="peer size-5 shrink-0 appearance-none rounded-sm border border-brand-ink outline-offset-2"
-        />
-        <Check aria-hidden="true" className="pointer-events-none invisible absolute left-0.5 size-4 peer-checked:visible" />
-        <span>{t('account.deleteWordsToo')}</span>
-      </label>
-      <p id={hintId} className="pl-8 text-muted-foreground">
-        {t('account.deleteWordsHint')}
-      </p>
-    </div>
-  );
+  return <ChoiceBox label={t('account.deleteWordsToo')} hint={t('account.deleteWordsHint')} isChecked={isChecked} onChange={onChange} />;
 }
 
 /**

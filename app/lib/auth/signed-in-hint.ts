@@ -25,9 +25,9 @@
  * signed in right now. `pause` says sync is withheld, why, and since when.
  * The address, the name and every flag stay on the server.
  *
- *   `expired`        the server ended the session (a 401). The data on the device
- *                    is still this account's. Signing in as the same account
- *                    resumes sync.
+ *   `expired`        the server ended the session (a 401, or `/api/me` names
+ *                    nobody). The data on the device is still this account's.
+ *                    Signing in as the same account resumes sync.
  *   `other-account`  somebody else is signed in than the account whose data this
  *                    page shows. It lasts until the app has opened the database
  *                    of the other account (`open-account.ts`). No screen shows it.
@@ -39,7 +39,8 @@
  *   - `confirmSignedInHint`, from `open-account.ts`, when a live answer of the
  *     server names a user: adopts the first account, clears a pause for the
  *     same account, or pauses for a different one.
- *   - `setSyncPause`, from `session-pause.ts` (a 401 or a 412 on a sync request).
+ *   - `setSyncPause`, from `session-pause.ts` (a 401 or a 412 on a sync request,
+ *     and an answer of `/api/me` that names nobody).
  *   - `replaceSignedInHint`, from `open-account.ts`, once the database of the
  *     account is the one to open.
  *   - `markSignedOut`, from `session-pause.ts`, when the reader signs out. See SIGNED OUT below.

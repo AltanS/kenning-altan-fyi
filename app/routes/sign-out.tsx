@@ -1,21 +1,27 @@
 /**
  * `/sign-out`. A POST: a GET that signs somebody out is an address that any image tag can call.
  *
- * SIGNING OUT DELETES NOTHING. The words stay on this device, for the account they belong to. Only Erase
- * removes them (app/lib/sync/client/erase-device.ts). The old build wiped the device here after one last
- * sync, and lost whatever that sync had not carried up.
+ * SIGNING OUT DELETES NOTHING UNASKED. The words stay on this device, for the account they belong to. The old
+ * build wiped the device here after one last sync, and lost whatever that sync had not carried up.
  *
  * So the last sync below is a courtesy to the reader's other devices. It gets a few seconds, and nothing
  * depends on how it ends.
  *
+ * WHO CHOSE "ALSO DELETE MY WORDS" (app/components/account/sign-out.tsx) said how many changes may be lost with
+ * them. When there are more after the last sync, the words stay, and Settings offers the delete again.
+ *
  * IT WORKS WITHOUT A NETWORK. This device is signed out at once. The cookie goes with the next answer of the
  * server, and until then nothing syncs (app/lib/sync/client/owed-sign-out.ts).
  */
-import { redirect } from 'react-router';
+import { redirect, redirectDocument } from 'react-router';
+import { z } from 'zod';
 
 import type { Route } from './+types/sign-out';
 import { syncNow } from '#app/components/account/sync-client';
+import i18n from '#app/i18n/i18n';
 import { reportError } from '#app/lib/report-error';
+import { withToast } from '#app/lib/shell/late-toast';
+import { deleteWordsHere } from '#app/lib/sync/client/keep-data-without-account';
 import { signOutOrOwe } from '#app/lib/sync/client/owed-sign-out';
 import { isSyncFailed } from '#app/lib/sync/client/sync-failed';
 import { pauseSync } from '#app/lib/sync/session-pause';
@@ -35,13 +41,39 @@ export async function action({ request }: Route.ActionArgs): Promise<Response> {
   return redirect('/', { headers: { 'Set-Cookie': await destroyUserSession(request) } });
 }
 
-export async function clientAction(): Promise<Response> {
+/** What the dialog sends when the words go too. Everything else is a sign-out that deletes nothing. */
+const deletionSchema = z.object({
+  words: z.literal('delete'),
+  /** Whose words. The page can show those of somebody else for a moment. */
+  userId: z.coerce.number().int().positive(),
+  mayLose: z.coerce.number().int().nonnegative(),
+});
+type Deletion = z.infer<typeof deletionSchema>;
+
+export async function clientAction(args?: Pick<Route.ClientActionArgs, 'request'>): Promise<Response> {
+  const form = args === undefined ? null : await args.request.formData();
+  const deletion = deletionSchema.safeParse(form === null ? null : Object.fromEntries(form));
   await Promise.race([sendLastEdits(), after(LAST_SYNC_MS)]);
   // Ends the sync above too, when it is still on its way.
   await pauseSync('signed-out');
+  // Before the server hears of it, so that a lost network holds nothing back.
+  const words = deletion.success ? await deleteWords(deletion.data) : 'kept';
   // It posts to `action` above by itself, because `serverAction` fails without a network.
   await Promise.race([signOutOrOwe(), after(SIGN_OUT_MS)]);
-  return redirect('/');
+  // A new document, because this one can still hold the words in its memory.
+  if (words === 'deleted') return redirectDocument('/');
+  return redirect(words === 'kept' ? '/' : '/settings#data');
+}
+
+async function deleteWords({ userId, mayLose }: Deletion): Promise<'deleted' | 'still-here'> {
+  try {
+    await deleteWordsHere({ userId, mayLose });
+    return 'deleted';
+  } catch (cause) {
+    reportError(cause, { operation: 'sign-out', step: 'delete-words' });
+    withToast((toast) => toast.error(i18n.t('settings:signOutStillHere'), { duration: Infinity }));
+    return 'still-here';
+  }
 }
 
 function after(ms: number): Promise<void> {
