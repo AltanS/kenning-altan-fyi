@@ -2,9 +2,16 @@
  * Unit tests for `connectWithRetry` — the exponential-backoff helper used by
  * `drizzle/db.ts:initializePool()`. No real database is involved; the pool is a
  * plain object satisfying the `ClientSource` contract.
+ *
+ * The last block is about WHEN that helper runs: at the first
+ * `await poolInitialized`, never at import.
  */
-import { describe, it, mock } from 'node:test';
+import { spawn, type ChildProcess } from 'node:child_process';
+import { once } from 'node:events';
+import { createServer, type AddressInfo } from 'node:net';
+import { after, before, beforeEach, describe, it, mock } from 'node:test';
 import assert from 'node:assert/strict';
+import { resolve } from 'node:path';
 
 import { connectWithRetry, type ClientSource, type RetryLogger } from '../../drizzle/pool-retry';
 
@@ -302,5 +309,98 @@ describe('connectWithRetry', () => {
     assert.strictEqual(connect.mock.callCount(), 1);
     assert.strictEqual(sleep.mock.callCount(), 0);
     assert.strictEqual(warn.mock.callCount(), 0);
+  });
+});
+
+/** Waits for a process to end and returns what it said. */
+async function exitOf(child: ChildProcess): Promise<{ code: number | null; output: string }> {
+  let output = '';
+  for (const stream of [child.stdout, child.stderr]) {
+    stream?.on('data', (chunk: Buffer) => {
+      output += chunk.toString();
+    });
+  }
+  await once(child, 'close');
+  return { code: child.exitCode, output };
+}
+
+/**
+ * `pnpm build` loads the server modules to prerender pages, on a machine with no
+ * database and no secret. So importing them must open nothing and need nothing,
+ * and the process must be able to end. A real process and a real port prove all
+ * three. The other half matters as much: a SERVER without its secret must still
+ * stop at the start, not serve every reader as signed out.
+ */
+describe('drizzle/db.ts opens its pool at first use', () => {
+  const REPO = resolve(import.meta.dirname, '../..');
+  let connections = 0;
+  const listener = createServer((socket) => {
+    connections += 1;
+    socket.destroy();
+  });
+
+  before(async () => {
+    listener.listen(0, '127.0.0.1');
+    await once(listener, 'listening');
+  });
+  beforeEach(() => {
+    connections = 0;
+  });
+  after(() => {
+    listener.close();
+  });
+
+  /** Runs a script in a production process whose only settings are the port above and `env`. */
+  function run(script: string, env: Record<string, string> = {}): ChildProcess {
+    // SAFETY: a listening TCP server always has an address with a port.
+    const { port } = listener.address() as AddressInfo;
+    const { PATH = '', HOME = '' } = process.env;
+    return spawn(process.execPath, ['--import', 'tsx', '--input-type=module', '--eval', script], {
+      cwd: REPO,
+      env: { PATH, HOME, NODE_ENV: 'production', DB_HOST: '127.0.0.1', DB_PORT: String(port), ...env },
+      stdio: ['ignore', 'pipe', 'pipe'],
+      timeout: 30_000,
+    });
+  }
+
+  it('imports the pool and the sessions without a connection, a secret or a timer', async () => {
+    const { code, output } = await exitOf(
+      run(`await import('#drizzle/db'); await import('#app/services/session.server'); console.log('imported');`),
+    );
+    assert.equal(code, 0, output);
+    assert.match(output, /imported/);
+    assert.equal(connections, 0);
+  });
+
+  it('reads "signed out" without a secret only when there is no cookie to check', async () => {
+    const { code, output } = await exitOf(
+      run(`
+        const { readUserSession } = await import('#app/services/session.server');
+        const ask = (headers) => readUserSession(new Request('https://kenning.test/', { headers }));
+        console.log('no cookie:', await ask({}));
+        console.log('cookie:', await ask({ cookie: '_session=x' }).catch((cause) => cause.message));
+      `),
+    );
+    assert.equal(code, 0, output);
+    assert.match(output, /no cookie: null/);
+    assert.match(output, /cookie: Missing required environment variable: SESSION_SECRET/);
+  });
+
+  it('connects when the boot is awaited', async () => {
+    const child = run(`const { poolInitialized } = await import('#drizzle/db'); await poolInitialized;`, {
+      SESSION_SECRET: 'only-for-this-test',
+    });
+    await once(listener, 'connection', { signal: AbortSignal.timeout(30_000) });
+    child.kill();
+    assert.ok(connections > 0);
+  });
+
+  it('stops the start without a session secret, before it connects', async () => {
+    const { code, output } = await exitOf(
+      run(`const { poolInitialized } = await import('#drizzle/db'); await poolInitialized;`),
+    );
+    assert.notEqual(code, 0);
+    assert.match(output, /Missing required environment variable: SESSION_SECRET/);
+    assert.equal(connections, 0);
   });
 });

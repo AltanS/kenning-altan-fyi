@@ -1,0 +1,297 @@
+/**
+ * What a push stores, what it hands back, and what it refuses.
+ */
+import { DB_HOST, listRow, newReader, read, send } from './harness';
+
+import assert from 'node:assert/strict';
+import { describe, it } from 'node:test';
+
+import { and, count, eq, sql, sum } from 'drizzle-orm';
+
+import { HISTORY_KEEP } from '../../../app/lib/store/ports';
+import { ROW_BYTES, SYNC_LIMITS, type SyncCollection, type WirePayload, type WireRow } from '../../../app/lib/sync/wire';
+import { pushRows } from '../../../app/models/sync-rows.server';
+import * as pushRoute from '../../../app/routes/api.v2.sync.push';
+import { getRawDb } from '../../../drizzle/db';
+import { searchHistory, syncRows, syncUsers } from '../../../drizzle/schema';
+import type { TestUserSession } from '../../fixtures/user-session';
+import { pushAnswer, refusal } from './schemas';
+
+const NO_DATABASE = 'needs a live Postgres: PG_URL';
+
+function push(reader: TestUserSession, rows: readonly object[]): Promise<Response> {
+  return send(pushRoute, { path: '/api/v2/sync/push', reader, json: { deviceId: 'device-a', epoch: null, rows } });
+}
+
+async function accepted(reader: TestUserSession, rows: readonly object[]) {
+  const { status, body } = await read(await push(reader, rows), pushAnswer);
+  assert.equal(status, 200);
+  return body;
+}
+
+function stored(reader: TestUserSession, collection: SyncCollection = 'lists') {
+  return getRawDb()
+    .select()
+    .from(syncRows)
+    .where(and(eq(syncRows.userId, reader.userId), eq(syncRows.collection, collection)))
+    .orderBy(syncRows.seq);
+}
+
+/** The counters of the account must be what the table really holds, or the account limit drifts. */
+async function assertCountersMatch(reader: TestUserSession): Promise<void> {
+  const db = getRawDb();
+  const [real] = await db
+    .select({ rows: count(), bytes: sum(syncRows.payloadBytes).mapWith(Number) })
+    .from(syncRows)
+    .where(eq(syncRows.userId, reader.userId));
+  const [account] = await db.select().from(syncUsers).where(eq(syncUsers.userId, reader.userId));
+  assert.deepEqual({ rows: account?.rowCount, bytes: account?.payloadBytes }, { rows: real?.rows, bytes: real?.bytes });
+}
+
+const at = Date.UTC(2026, 11, 1, 10);
+const word = { lemma: 'Haus', translationSnapshot: 'house', headwordId: null, senseId: null };
+
+/** One complete row of each collection, typed by the contract. */
+const samples = {
+  lists: { name: 'Kitchen', languagePair: 'de-en' },
+  listItems: { ...word, listId: 'list-1', note: '', from: 'de', to: null },
+  notes: { headwordId: null, text: 'Grüße, naïve, 日本語, 👋🏽' },
+  favorites: { ...word, from: 'de', to: 'en' },
+  history: { day: '2026-12-01', at, query: 'Haus', from: 'de', to: 'en', headwordId: null, translation: 'house' },
+  documents: { kind: 'room', at, title: 'Bakery', from: 'de', to: 'en', body: { words: [{ term: 'Brot' }] } },
+  profile: { kind: 'person', activeLang: 'de', explainIn: 'en', lookupsIn: false },
+  items: {
+    lang: 'de',
+    lemma: 'Haus',
+    glossLang: 'en',
+    gloss: 'house',
+    glossSource: 'list',
+    conceptId: null,
+    source: 'looked-up',
+    entryId: null,
+    context: null,
+    contextGloss: null,
+    addedAt: at,
+    lookups: 1,
+    lastLookupAt: at,
+  },
+  reviews: {
+    kind: 'answer',
+    itemKey: 'item',
+    at,
+    day: 20_000,
+    deviceId: 'device-a',
+    exercise: 'gap',
+    exerciseId: null,
+    verdict: 'correct',
+    rating: 'good',
+    hintUsed: false,
+    retry: false,
+  },
+} satisfies { [C in SyncCollection]: WirePayload<C> };
+
+const sampleRows = Object.entries(samples).map(([c, p]) => ({ c, id: 'one', l: 1, d: 'device-a', u: at, del: false, p }));
+
+describe('POST /api/v2/sync/push', () => {
+  it(
+    'stores one row of every collection of the contract, with fields it does not know',
+    { skip: !DB_HOST ? NO_DATABASE : false },
+    async () => {
+      const reader = await newReader();
+      const fromTheFuture = sampleRows.map((row) => ({ ...row, p: { ...row.p, addedNextYear: { deep: [1] } } }));
+      const body = await accepted(reader, fromTheFuture);
+
+      assert.deepEqual(body.rejected, []);
+      assert.deepEqual({ before: body.before, after: body.after }, { before: 0, after: sampleRows.length });
+      const rows = await getRawDb().select().from(syncRows).where(eq(syncRows.userId, reader.userId)).orderBy(syncRows.seq);
+      assert.deepEqual(rows.map(({ collection, payload }) => ({ c: collection, p: payload })), fromTheFuture.map(({ c, p }) => ({ c, p })));
+      await assertCountersMatch(reader);
+    },
+  );
+
+  it('keeps the last write, by lamport and then by device id', { skip: !DB_HOST ? NO_DATABASE : false }, async () => {
+    const reader = await newReader();
+    const name = async () => (await stored(reader))[0]?.payload?.name;
+
+    await accepted(reader, [listRow('list', { l: 5, d: 'device-b', name: 'five b' })]);
+    await accepted(reader, [listRow('list', { l: 4, d: 'device-z', name: 'four z' })]);
+    assert.equal(await name(), 'five b', 'an older stamp loses');
+    await accepted(reader, [listRow('list', { l: 5, d: 'device-a', name: 'five a' })]);
+    assert.equal(await name(), 'five b', 'the smaller device id loses a tie');
+    // Byte order, as the devices compare: every capital letter sorts before every small one.
+    await accepted(reader, [listRow('list', { l: 5, d: 'device-Z', name: 'five Z' })]);
+    assert.equal(await name(), 'five b', 'the tie does not depend on the collation of the database');
+    await accepted(reader, [listRow('list', { l: 5, d: 'device-c', name: 'five c' })]);
+    assert.equal(await name(), 'five c', 'the greater device id wins a tie');
+
+    const twice = [listRow('list', { l: 7, name: 'seven' }), listRow('list', { l: 6, name: 'six' })];
+    await accepted(reader, twice);
+    assert.equal(await name(), 'seven', 'the greatest stamp of one batch wins');
+    await assertCountersMatch(reader);
+  });
+
+  it('changes nothing when a push is sent again', { skip: !DB_HOST ? NO_DATABASE : false }, async () => {
+    const reader = await newReader();
+    const rows = [listRow('one'), listRow('two')];
+    await accepted(reader, rows);
+    const before = await stored(reader);
+    assert.deepEqual((await accepted(reader, rows)).rejected, []);
+    assert.deepEqual(await stored(reader), before);
+    await assertCountersMatch(reader);
+  });
+
+  it('keeps no content of a deleted row', { skip: !DB_HOST ? NO_DATABASE : false }, async () => {
+    const reader = await newReader();
+    await accepted(reader, [listRow('list')]);
+    await accepted(reader, [{ ...listRow('list'), l: 2, del: true, p: null }]);
+    const [row] = await stored(reader);
+    assert.deepEqual({ deleted: row?.deleted, payload: row?.payload, bytes: row?.payloadBytes }, { deleted: true, payload: null, bytes: 0 });
+    await assertCountersMatch(reader);
+  });
+
+  it('never changes or deletes a review', { skip: !DB_HOST ? NO_DATABASE : false }, async () => {
+    const reader = await newReader();
+    const review = sampleRows.find(({ c }) => c === 'reviews');
+    if (review === undefined) throw new Error('the samples have no review');
+    await accepted(reader, [review]);
+    await accepted(reader, [{ ...review, l: 9, p: { ...review.p, rating: 'again' } }]);
+    const body = await accepted(reader, [{ ...review, l: 10, del: true, p: null }]);
+    assert.deepEqual(body.rejected, [{ c: 'reviews', id: 'one', reason: 'insert-only' }]);
+    const [row] = await stored(reader, 'reviews');
+    assert.equal(row?.payload?.rating, 'good');
+  });
+
+  it('refuses a bad row by name and stores the rest', { skip: !DB_HOST ? NO_DATABASE : false }, async () => {
+    const reader = await newReader();
+    const good = Array.from({ length: 499 }, (_, index) => listRow(`good ${index}`));
+    const nul = await accepted(reader, [...good, listRow('bad', { name: 'pasted\u0000text' })]);
+    assert.deepEqual(nul.rejected, [{ c: 'lists', id: 'bad', reason: 'bad-text' }]);
+    assert.equal((await stored(reader)).length, 499);
+
+    const list = listRow('x');
+    const cases: [reason: string, row: object][] = [
+      ['bad-text', listRow('half a pair', { name: 'half \ud83d' })],
+      ['bad-text', { ...list, id: 'key', p: { ...list.p, 'a\u0000b': 1 } }],
+      ['bad-text', { ...list, id: 'nul in the id\u0000' }],
+      ['bad-text', { ...list, id: 'nul in the device', d: 'a\u0000' }],
+      ['too-large', listRow('large', { name: 'ü'.repeat(ROW_BYTES.lists / 2) })],
+      ['invalid', { ...list, id: 'no name', p: { languagePair: 'de-en' } }],
+      ['invalid', { ...list, id: 'local text', p: { ...list.p, local: { gloss: 'from an imported dictionary' } } }],
+      ['invalid', { ...list, id: 'live without content', p: null }],
+      ['invalid', { ...list, id: 'deleted with content', del: true }],
+      ['invalid', { ...list, id: 'lamport', l: SYNC_LIMITS.lamportMax + 1 }],
+      ['invalid', { ...list, id: 'fraction', l: 1.5 }],
+      ['invalid', { ...list, id: 'time', u: -1 }],
+      ['invalid', { ...list, id: 'i'.repeat(SYNC_LIMITS.idChars + 1) }],
+      ['invalid', { ...list, id: '' }],
+    ];
+    const body = await accepted(reader, [...cases.map(([, row]) => row), listRow('still fine')]);
+    assert.deepEqual(body.rejected.map(({ reason }) => reason), cases.map(([reason]) => reason));
+    assert.deepEqual((await stored(reader)).slice(499).map(({ rowId }) => rowId), ['still fine']);
+  });
+
+  it('refuses a row that nests too deep for Postgres, and stores the rest', { skip: !DB_HOST ? NO_DATABASE : false }, async () => {
+    const reader = await newReader();
+    const rows = [listRow('deep', { name: 'DEEP' }), listRow('fine')];
+    // Built as text, because `JSON.stringify` runs out of stack on it as well.
+    const body = JSON.stringify({ deviceId: 'device-a', epoch: null, rows }).replace(
+      '"DEEP"',
+      `"DEEP","nested":${'['.repeat(20_000)}${']'.repeat(20_000)}`,
+    );
+    const answer = await read(await send(pushRoute, { path: '/api/v2/sync/push', reader, body }), pushAnswer);
+    assert.deepEqual(answer.body.rejected, [{ c: 'lists', id: 'deep', reason: 'invalid' }]);
+    assert.deepEqual((await stored(reader)).map(({ rowId }) => rowId), ['fine']);
+  });
+
+  it('keeps text that only looks like a bad character', { skip: !DB_HOST ? NO_DATABASE : false }, async () => {
+    const reader = await newReader();
+    const names = ['\\u0000', '\\\\u0000', '\\ud83d', '👋 \ud83d\ude00', '\ufffd', '\u0001'];
+    const body = await accepted(reader, names.map((name, index) => listRow(`name ${index}`, { name })));
+    assert.deepEqual(body.rejected, []);
+    assert.deepEqual((await stored(reader)).map(({ payload }) => payload?.name), names);
+  });
+
+  it('refuses a body it cannot read, and stores nothing of it', { skip: !DB_HOST ? NO_DATABASE : false }, async () => {
+    const reader = await newReader();
+    const path = '/api/v2/sync/push';
+    const envelope = { deviceId: 'device-a', epoch: null, rows: [listRow('one')] };
+    const bodies: [status: number, error: string, call: { json?: object; body?: BodyInit }][] = [
+      [400, 'invalid-body', { body: '{' }],
+      [400, 'invalid-body', { body: '' }],
+      [400, 'invalid-body', { body: '['.repeat(100_000) }],
+      [400, 'invalid-body', { body: new Uint8Array([0x22, 0xff, 0x22]) }],
+      [400, 'invalid-body', { json: [] }],
+      [400, 'invalid-body', { json: { ...envelope, epoch: 'yesterday' } }],
+      [400, 'invalid-body', { json: { ...envelope, rows: [{ ...listRow('one'), c: 'passwords' }] } }],
+      [413, 'body-too-large', { json: { ...envelope, rows: Array.from({ length: 501 }, (_, index) => listRow(`${index}`)) } }],
+      [413, 'body-too-large', { body: 'x'.repeat(SYNC_LIMITS.pushBytes + 1) }],
+    ];
+    for (const [status, error, call] of bodies) {
+      const answer = await read(await send(pushRoute, { path, reader, ...call }), refusal);
+      assert.deepEqual(answer, { status, body: { error } });
+    }
+    assert.deepEqual(await stored(reader), []);
+  });
+
+  it('stops reading a stream that never says how long it is', { skip: !DB_HOST ? NO_DATABASE : false }, async () => {
+    const reader = await newReader();
+    let sent = 0;
+    const endless = new ReadableStream<Uint8Array>({
+      pull(controller) {
+        sent += 65_536;
+        controller.enqueue(new Uint8Array(65_536).fill(0x20));
+      },
+    });
+    const response = await send(pushRoute, { path: '/api/v2/sync/push', reader, body: endless });
+    assert.deepEqual(await read(response, refusal), { status: 413, body: { error: 'body-too-large' } });
+    assert.ok(sent <= SYNC_LIMITS.pushBytes + 3 * 65_536, `it read ${sent} bytes`);
+  });
+
+  it('stops at the limit of the account, in rows and in bytes', { skip: !DB_HOST ? NO_DATABASE : false }, async () => {
+    const limits = [{ rowCount: SYNC_LIMITS.accountRows }, { payloadBytes: SYNC_LIMITS.accountBytes }];
+    for (const full of limits) {
+      const reader = await newReader();
+      await accepted(reader, [listRow('one')]);
+      await getRawDb().update(syncUsers).set(full).where(eq(syncUsers.userId, reader.userId));
+      const answer = await read(await push(reader, [listRow('two')]), refusal);
+      assert.deepEqual(answer, { status: 413, body: { error: 'account-full' } });
+      assert.equal((await stored(reader)).length, 1);
+    }
+  });
+
+  it('keeps the newest lookups only', { skip: !DB_HOST ? NO_DATABASE : false }, async () => {
+    const reader = await newReader();
+    const lookups: WireRow[] = Array.from({ length: HISTORY_KEEP + 120 }, (_, index) => ({
+      c: 'history', id: `lookup ${index}`, l: 1, d: 'device-a', u: at + index, del: false, p: samples.history,
+    }));
+    for (let start = 0; start < lookups.length; start += SYNC_LIMITS.pushRows) {
+      const rows = lookups.slice(start, start + SYNC_LIMITS.pushRows);
+      await pushRows(getRawDb(), { userId: reader.userId, epoch: null, rows });
+    }
+    const kept = await stored(reader, 'history');
+    assert.equal(kept.length, HISTORY_KEEP);
+    assert.equal(kept[0]?.rowId, 'lookup 120');
+    await assertCountersMatch(reader);
+  });
+
+  it('deletes a lookup from the old log too, and only that one', { skip: !DB_HOST ? NO_DATABASE : false }, async () => {
+    const [reader, other] = await Promise.all([newReader(), newReader()]);
+    const db = getRawDb();
+    const old = ['Haus', 'Baum'].flatMap((query) =>
+      [reader, other].map(({ userId }) => ({ userId, query, fromLanguage: 'de', toLanguage: 'en', at: new Date(at) })),
+    );
+    await db.insert(searchHistory).values(old);
+    // sha256 of day, languages and text, first 16 bytes. Written out, so that a change of the id shows up here.
+    const id = await db
+      .execute(sql`SELECT 'h:' || left(encode(sha256(decode('323032362d31322d303100646500656e0048617573', 'hex')), 'hex'), 32) AS id`)
+      .then(({ rows }) => String(rows[0]?.id));
+    await accepted(reader, [{ c: 'history', id, l: 2, d: 'device-a', u: at, del: true, p: null }]);
+
+    const left = await db.select().from(searchHistory).orderBy(searchHistory.id);
+    const mine = left.filter(({ userId }) => userId === reader.userId || userId === other.userId);
+    assert.deepEqual(
+      mine.map(({ userId, query }) => `${userId === reader.userId ? 'reader' : 'other'} ${query}`).toSorted(),
+      ['other Baum', 'other Haus', 'reader Baum'],
+    );
+  });
+});
