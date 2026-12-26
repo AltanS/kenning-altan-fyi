@@ -47,7 +47,7 @@
    }
   },
   "en.a1.12.07": {
-   "hash": "11a2722eed63c1e8",
+   "hash": "f86388edee417f2e",
    "solvers": {
     "claude/sonnet-5-6": []
    }
@@ -69,7 +69,7 @@
    }
   },
   "en.a1.12.10": {
-   "hash": "dcf2c03b661c16e5",
+   "hash": "5c653f1a1aea2d7e",
    "solvers": {
     "claude/sonnet-5-6": []
    }
@@ -110,7 +110,7 @@
    }
   },
   "en.a1.12.16": {
-   "hash": "d13bbe4bf0aa7e3e",
+   "hash": "213bb2a821250659",
    "solvers": {
     "claude/sonnet-5-6": []
    }
