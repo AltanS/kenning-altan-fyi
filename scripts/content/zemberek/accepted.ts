@@ -1,6 +1,6 @@
 /**
- * Words that are correct Turkish and that Zemberek 0.22.0 does not know as the word list means them. A person
- * accepted each one. Their forms follow the regular rules, so the check compares them with what
+ * Words that are correct Turkish and that Zemberek 0.22.0 does not know as the word list means them. Each one
+ * was looked up and accepted by hand, with its reason. Their forms follow the regular rules, so the check compares them with what
  * scripts/lexicon/turkish.ts builds, and a typo is still found. A word that Zemberek learns makes the check
  * red, so the list cannot go stale.
  */
