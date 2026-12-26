@@ -3,7 +3,7 @@ import 'fake-indexeddb/auto';
 
 import type { Store } from '#app/lib/store/ports';
 import { createDeviceStore, type DeviceStore } from '#app/lib/store/dexie-store';
-import { runCycle } from '#app/lib/sync/client/cycle';
+import { runCycle, type PushScope } from '#app/lib/sync/client/cycle';
 import { createSyncHttp } from '#app/lib/sync/client/http';
 import { countingFold, NOW } from '../store/fixtures';
 
@@ -12,7 +12,7 @@ export const ME = 4;
 export interface Phone extends DeviceStore {
   name: string;
   store: Store;
-  sync: (options?: { canPush?: boolean }) => Promise<void>;
+  sync: (options?: { scope?: PushScope }) => Promise<void>;
   /** What stands between this device and the server from now on. */
   setFetch: (fetch: typeof globalThis.fetch) => void;
 }
@@ -31,8 +31,8 @@ export async function newPhone(server: { fetch: typeof globalThis.fetch }, userI
   await device.store.device.adopt(userId);
   let { fetch } = server;
   const http = createSyncHttp({ userId, signal: new AbortController().signal, fetch: (input, init) => fetch(input, init) });
-  const sync = ({ canPush = true } = {}): Promise<void> =>
-    runCycle({ userId, replica: device.replicaOf(userId), kv: device.store.kv, http, canPush });
+  const sync: Phone['sync'] = ({ scope = 'all' } = {}) =>
+    runCycle({ userId, replica: device.replicaOf(userId), kv: device.store.kv, http, scope });
   return {
     ...device,
     sync,

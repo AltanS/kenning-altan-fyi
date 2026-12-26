@@ -31,7 +31,7 @@ export interface Replica {
   /** A page of the server and the cursor behind it, in one transaction. */
   applyPage(page: Pick<PullAnswer, 'epoch' | 'rows' | 'cursor'>): Promise<void>;
   /** The next rows to send, as many as fit. */
-  unsent(limits: { rows: number; bytes: number }): Promise<WireRow[]>;
+  unsent(batch: BatchOptions): Promise<WireRow[]>;
   /** What the server said to `sent`. A row that was edited in the meantime stays unsent. */
   settle(input: { sent: readonly WireRow[]; rejected: PushAnswer['rejected'] }): Promise<void>;
   /** Moves the cursor past the own rows, but only when no other device wrote in between. */
@@ -43,6 +43,13 @@ export interface Replica {
   /** Headword ids of list items whose language nobody knows yet. */
   headwordsWithoutLanguage(): Promise<string[]>;
   fillLanguages(languages: Readonly<Record<string, Lang>>): Promise<void>;
+}
+
+export interface BatchOptions {
+  rows: number;
+  bytes: number;
+  /** Only rows that the reader deleted. A review is never deleted. */
+  onlyDeletes?: boolean;
 }
 
 export interface ReplicaDeps {
@@ -77,7 +84,7 @@ export function dexieReplica({ db, fold, now, userId }: ReplicaDeps): Replica {
         await applyEvents({ db, fold, rows });
         await db.kv.put({ key: 'syncCursor', value: { epoch, seq: cursor } });
       }),
-    unsent: (limits) => db.transaction('r', synced, () => collectUnsent({ db, limits })),
+    unsent: (options) => db.transaction('r', synced, () => collectUnsent({ db, ...options })),
     settle: ({ sent, rejected }) =>
       db.transaction('rw', [...synced, db.kv], async () => {
         await assertOwner();
@@ -148,26 +155,35 @@ async function setAside(db: KenningDb, rows: readonly WireRow[]): Promise<void> 
   await db.quarantine.bulkPut(rows.map((row) => ({ source: `server:${row.c}`, id: row.id, text: JSON.stringify(row) })));
 }
 
-async function collectUnsent({ db, limits }: { db: KenningDb; limits: { rows: number; bytes: number } }): Promise<WireRow[]> {
+async function collectUnsent({ db, rows, bytes, onlyDeletes = false }: BatchOptions & { db: KenningDb }): Promise<WireRow[]> {
   const batch: WireRow[] = [];
-  let bytes = 0;
+  let size = 0;
   for (const collection of SYNC_COLLECTIONS) {
-    for (const row of await unsentOf({ db, collection, limit: limits.rows - batch.length })) {
-      bytes += bytesOf(row);
-      if (batch.length > 0 && bytes > limits.bytes) return batch;
+    for (const row of await unsentOf({ db, collection, limit: rows - batch.length, onlyDeletes })) {
+      size += bytesOf(row);
+      if (batch.length > 0 && size > bytes) return batch;
       batch.push(row);
     }
-    if (batch.length >= limits.rows) return batch;
+    if (batch.length >= rows) return batch;
   }
   return batch;
 }
 
-async function unsentOf({ db, collection, limit }: { db: KenningDb; collection: SyncCollection; limit: number }): Promise<WireRow[]> {
+interface UnsentOf {
+  db: KenningDb;
+  collection: SyncCollection;
+  limit: number;
+  onlyDeletes: boolean;
+}
+
+async function unsentOf({ db, collection, limit, onlyDeletes }: UnsentOf): Promise<WireRow[]> {
   if (collection === 'reviews') {
+    if (onlyDeletes) return [];
     const events = await db.reviews.where('dirty').equals(1).limit(limit).toArray();
     return events.map((event) => eventToWire(event));
   }
-  const unsent = db.synced(collection).where('dirty').equals(1);
+  const dirty = db.synced(collection).where('dirty').equals(1);
+  const unsent = onlyDeletes ? dirty.filter((row) => !isLive(row)) : dirty;
   if (collection !== 'history') return (await unsent.limit(limit).toArray()).map((row) => rowToWire({ collection, row }));
   // The server keeps the entries that reached it last, so the oldest ones go first.
   const entries = await unsent.toArray();

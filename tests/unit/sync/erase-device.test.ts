@@ -18,12 +18,16 @@ import { getSyncSession, setSyncSession } from '#app/lib/sync/sync-session';
 import { answer, countingFold, list } from '../store/fixtures';
 import { inOldTab, opened } from '../store/old-build';
 import { installLocalStorage } from './browser';
+import { FakeServer } from './fake-server';
 import { newDevice } from './phone';
 
 const ME = 4;
 let values: Map<string, string>;
+let server: FakeServer;
 beforeEach(() => {
   values = installLocalStorage();
+  server = new FakeServer();
+  globalThis.fetch = server.fetch;
   replaceSignedInHint(ME);
   setSyncSession({ userId: ME });
 });
@@ -55,6 +59,7 @@ describe('Erase of the page', () => {
     assert.deepEqual(await databases(), ['of-another-app']);
     assert.deepEqual([...values.keys()].toSorted(), [STORAGE_KEYS.erasedAt, STORAGE_KEYS.theme].toSorted());
     assert.equal(getSyncSession(), null);
+    assert.equal(server.cookieUser, null, 'and nobody is signed in');
   });
 
   it('holds back the rows that an old tab writes afterwards', async () => {
@@ -82,6 +87,7 @@ describe('an Erase that another tab blocks', () => {
     values.set(STORAGE_KEYS.erasedAt, '123');
     await assert.rejects(eraseDevice({ wipe: blocked }));
     assert.equal(values.get(STORAGE_KEYS.erasedAt), '123', 'the time of an earlier Erase still counts');
+    assert.equal(server.cookieUser, ME, 'and the reader stays signed in');
   });
 });
 
@@ -91,6 +97,7 @@ describe('Erase of the data of another account', () => {
     assert.equal(outcome, 'erased');
     assert.deepEqual(readSignedInHint(), { userId: 9 });
     assert.equal(getSyncSession(), null);
+    assert.deepEqual(server.seen, [], 'and signs nobody out');
   });
 
   it("answers 'blocked' and changes nothing when another tab holds the data", async () => {

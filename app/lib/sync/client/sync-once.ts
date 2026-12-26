@@ -4,23 +4,24 @@ import { appDevice } from '#app/lib/store/app-device';
 import type { DeviceStore } from '#app/lib/store/dexie-store';
 import { pauseSync } from '#app/lib/sync/session-pause';
 import { getSyncSession, syncSessionSignal } from '#app/lib/sync/sync-session';
-import { runCycle } from './cycle';
+import { runCycle, type PushScope } from './cycle';
 import { createSyncHttp } from './http';
 import { withSyncLock } from './lock';
+import { payOwedSignOut } from './owed-sign-out';
 import { setSyncStatus } from './status';
 import { isSyncFailed, SyncFailed } from './sync-failed';
 
 export interface SyncOnceOptions {
-  canPush?: boolean;
+  scope?: PushScope;
   device?: DeviceStore;
   fetch?: typeof globalThis.fetch;
 }
 
 /**
- * False when there was nothing to do: nobody is signed in here, or sync is paused.
+ * False when there was nothing to do: nobody is signed in here, sync is paused, or an Erase had to sign out first.
  * Throws `SyncFailed`. A refusal of the account has paused sync by then.
  */
-export async function syncOnce(options: SyncOnceOptions = {}): Promise<boolean> {
+export async function syncOnce({ scope = 'all', device = appDevice, fetch }: SyncOnceOptions = {}): Promise<boolean> {
   if (activeUserId() === null) return false;
   return withSyncLock(async () => {
     // Waiting for the lock can take a while, and the reader may have signed out in the meantime.
@@ -28,8 +29,13 @@ export async function syncOnce(options: SyncOnceOptions = {}): Promise<boolean> 
     if (userId === null) return false;
     setSyncStatus({ isRunning: true });
     try {
-      await syncFor({ ...options, userId });
-      setSyncStatus({ isRunning: false, failure: null, lastSyncedAt: Date.now() });
+      if (await payOwedSignOut({ kv: device.store.kv, fetch })) {
+        setSyncStatus({ isRunning: false, failure: null });
+        return false;
+      }
+      await syncFor({ scope, device, fetch, userId });
+      // With less than everything going out, the account is still full as far as this page knows.
+      setSyncStatus({ isRunning: false, failure: scope === 'all' ? null : 'account-full', lastSyncedAt: Date.now() });
       return true;
     } catch (cause) {
       setSyncStatus({ isRunning: false, failure: isSyncFailed(cause) ? cause.failure : 'client-bug' });
@@ -44,7 +50,14 @@ function activeUserId(): number | null {
   return getSyncSession()?.userId ?? null;
 }
 
-async function syncFor({ userId, device = appDevice, canPush = true, fetch }: SyncOnceOptions & { userId: number }): Promise<void> {
+interface SyncFor {
+  userId: number;
+  scope: PushScope;
+  device: DeviceStore;
+  fetch: SyncOnceOptions['fetch'];
+}
+
+async function syncFor({ userId, scope, device, fetch }: SyncFor): Promise<void> {
   const { store } = device;
   const owner = await store.device.owner();
   if (owner !== null && owner !== userId) {
@@ -56,5 +69,5 @@ async function syncFor({ userId, device = appDevice, canPush = true, fetch }: Sy
   const pause = (await store.kv.get('syncPause')) ?? null;
   if (pause !== null) await store.kv.set('syncPause', null);
   const http = createSyncHttp({ userId, signal: syncSessionSignal(), fetch });
-  await runCycle({ userId, replica: device.replicaOf(userId), kv: store.kv, http, canPush });
+  await runCycle({ userId, replica: device.replicaOf(userId), kv: store.kv, http, scope });
 }

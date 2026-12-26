@@ -2,6 +2,7 @@
 import { afterEach, beforeEach, describe, it, mock } from 'node:test';
 import assert from 'node:assert/strict';
 
+import type { PushScope } from '#app/lib/sync/client/cycle';
 import type { SyncFailure } from '#app/lib/sync/wire';
 import { FakePage } from './browser';
 
@@ -15,7 +16,7 @@ const { clearSyncSession, setSyncSession } = await import('#app/lib/sync/sync-se
 
 const page = new FakePage();
 /** What each sync was asked, in order. */
-let syncs: { canPush: boolean }[] = [];
+let syncs: { scope: PushScope }[] = [];
 let fails: () => Error | null = () => null;
 let updates = 0;
 let onUnsent: (count: number) => void = () => undefined;
@@ -230,17 +231,30 @@ describe('after a failure', () => {
     assert.equal(syncs.length, 2);
   });
 
-  it("'account-full' goes on without sending", async () => {
+  it("'account-full' goes on with deletes only, and a delete starts a sync", async () => {
     failWith('account-full');
     await start();
     fails = () => null;
+    for (let write = 0; write < 2; write += 1) {
+      onUnsent(1);
+      await pass(AFTER_WRITE_MS);
+    }
+    assert.deepEqual(syncs, [{ scope: 'all' }, { scope: 'deletes' }, { scope: 'deletes' }]);
+  });
+
+  it("'account-full' for deletes too goes on without sending, and a write starts nothing", async () => {
+    failWith('account-full');
+    await start();
+    onUnsent(1);
+    await pass(AFTER_WRITE_MS);
+    fails = () => null;
     onUnsent(1);
     await pass(AFTER_WRITE_MAX_MS);
-    assert.equal(syncs.length, 1, 'a write starts nothing, because nothing may go out');
+    assert.equal(syncs.length, 2);
     await pass(BETWEEN_VISITS_MS);
     page.show();
     await settle();
-    assert.deepEqual(syncs, [{ canPush: true }, { canPush: false }]);
+    assert.deepEqual(syncs, [{ scope: 'all' }, { scope: 'deletes' }, { scope: 'none' }]);
   });
 
   it("'client-too-old' asks for the new build and stops", async () => {

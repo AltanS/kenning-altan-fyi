@@ -46,8 +46,9 @@
  *   - `pauseForOwner`, from the sync client, when the store says that its rows
  *     belong to another account than the hint does. The store is right.
  * WHO CLEARS IT
- *   - `clearSignedInHint`, from Erase, when the data is gone, and after the
- *     account was deleted, when the data belongs to nobody. Nothing else.
+ *   - `clearSignedInHint`, from Erase, when the data is gone, from the sign-out
+ *     that an Erase without a network still owes, and after the account was
+ *     deleted, when the data belongs to nobody. Nothing else.
  *
  * SIGNED OUT. The data stays on the device after a sign-out, so the device must
  * go on saying whose it is, or the next account would get it. But the shell must

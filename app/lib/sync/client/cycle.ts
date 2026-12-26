@@ -10,13 +10,18 @@ import { ROW_BYTES, SYNC_LIMITS, type PushAnswer, type WireRow } from '#app/lib/
 import type { SyncHttp } from './http';
 import { isSyncFailed } from './sync-failed';
 
+/**
+ * What may go out. 'deletes' after the server said that the account is full: they are how the reader gets
+ * below the limit again. 'none' when it did not take those either.
+ */
+export type PushScope = 'all' | 'deletes' | 'none';
+
 export interface CycleDeps {
   userId: number;
   replica: Replica;
   kv: Kv;
   http: SyncHttp;
-  /** False after the server said that the account is full. Pulling goes on. */
-  canPush: boolean;
+  scope: PushScope;
 }
 
 /** Bounds for loops that end by themselves. Past them something is wrong, and an endless loop would hide it. */
@@ -25,17 +30,17 @@ const MAX_PUSHES = 10_000;
 const LANGUAGE_IDS = 1000;
 
 export async function runCycle(deps: CycleDeps): Promise<void> {
-  const { userId, kv, http } = deps;
+  const { userId, kv, http, scope } = deps;
   if ((await kv.get('carriedOverFor')) !== userId) {
     await http.carryOver();
     await kv.set('carriedOverFor', userId);
   }
   const cycle = createCycle(deps);
   const oldVersion = await cycle.pull();
-  if (deps.canPush) await cycle.push();
+  await cycle.push(scope);
   // After the push: an old document that cannot be read must not hold back what the reader wrote.
   const hasOldRows = await mergeOldDocument(deps, oldVersion);
-  if (deps.canPush && hasOldRows) await cycle.push();
+  if (hasOldRows) await cycle.push(scope);
   await askLanguages(deps);
 }
 
@@ -67,11 +72,22 @@ function createCycle({ replica, kv, http }: CycleDeps) {
     throw new Error('The server always has one more page.');
   }
 
-  async function push(): Promise<void> {
+  /** A full account still takes deletes. They go out before the refusal is passed on. */
+  async function push(scope: PushScope): Promise<void> {
+    if (scope === 'none') return;
+    try {
+      await send({ onlyDeletes: scope === 'deletes' });
+    } catch (cause) {
+      if (scope === 'all' && isSyncFailed(cause) && cause.failure === 'account-full') await send({ onlyDeletes: true });
+      throw cause;
+    }
+  }
+
+  async function send({ onlyDeletes }: { onlyDeletes: boolean }): Promise<void> {
     let limit: number = SYNC_LIMITS.pushRows;
     const deviceId = (await kv.get('deviceId')) ?? '';
     for (let batch = 0; batch < MAX_PUSHES; batch += 1) {
-      const rows = await replica.unsent({ rows: limit, bytes: SYNC_LIMITS.pushBytesClient });
+      const rows = await replica.unsent({ rows: limit, bytes: SYNC_LIMITS.pushBytesClient, onlyDeletes });
       if (rows.length === 0) return;
 
       const tooLarge = rows.filter((row) => isTooLarge(row));

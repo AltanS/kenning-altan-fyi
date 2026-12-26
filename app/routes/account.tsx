@@ -38,7 +38,9 @@ import { documentTitle, metaLanguage } from '#app/i18n/meta-title';
 import { requestT } from '#app/i18n/request-t';
 import { MIN_PASSWORD_LENGTH } from '#app/lib/auth/password-rule';
 import { SIGN_IN_PATH, SIGN_UP_PATH } from '#app/lib/auth/paths';
+import { reportError } from '#app/lib/report-error';
 import type { SignUpMode } from '#app/lib/shell/contract';
+import { keepDataWithoutAccount } from '#app/lib/sync/client/keep-data-without-account';
 import { changePassword, deleteAccount } from '#app/services/auth.server';
 import { resolveUser } from '#app/middleware/auth';
 import { redirectWithToast } from '#app/utils/toast.server';
@@ -60,6 +62,9 @@ type AccountResult =
    */
   | { status: 'delete-wrong-password'; success: false; error: string };
 
+/** Where the action sends the reader when it deleted the account, and for no other reason. The client action relies on it. */
+const ACCOUNT_DELETED_PATH = '/';
+
 /** Anonymous is a NORMAL state here: this screen reports it rather than ending it. */
 export async function loader({ request }: Route.LoaderArgs): Promise<{ email: string | null; mode: SignUpMode }> {
   const user = await resolveUser(request);
@@ -80,7 +85,7 @@ export async function action({ request }: Route.ActionArgs): Promise<Response | 
     // The account is gone, so the cookie names nobody. `/sign-out` would be
     // the tidier destination, but it needs a session to sync one last time and
     // there is nothing left to sync to.
-    throw redirect('/');
+    throw redirect(ACCOUNT_DELETED_PATH);
   }
 
   const next = String(form.get('next') ?? '');
@@ -107,6 +112,38 @@ export async function action({ request }: Route.ActionArgs): Promise<Response | 
     { description: requestT(request)('account.passwordChangedToast'), type: 'success' },
     { headers: { 'Set-Cookie': result.setCookie } },
   );
+}
+
+/**
+ * The words stay on this device when the account goes, and from then on they belong to nobody.
+ *
+ * ONLY THE SERVER KNOWS THAT THE ACCOUNT IS GONE, and it says so with one redirect. The other ends of a
+ * delete look different: a wrong password is data, an ended session leads to the sign-in page, and a lost
+ * network is an error without an answer. After those the words still belong to the account.
+ */
+export async function clientAction({ request, serverAction }: Route.ClientActionArgs) {
+  // From a copy, because the server action sends the body.
+  const form = await request.clone().formData();
+  const isDelete = form.get('intent') === 'delete';
+  try {
+    return await serverAction();
+  } catch (cause) {
+    if (isDelete && saysAccountDeleted(cause)) await releaseDevice();
+    throw cause;
+  }
+}
+
+function saysAccountDeleted(cause: unknown): boolean {
+  return cause instanceof Response && cause.headers.get('Location') === ACCOUNT_DELETED_PATH;
+}
+
+async function releaseDevice(): Promise<void> {
+  try {
+    await keepDataWithoutAccount();
+  } catch (cause) {
+    // The account is gone all the same, and the reader must hear that and not an error about this device.
+    reportError(cause, { operation: 'delete-account', step: 'release-device' });
+  }
 }
 
 export default function AccountRoute({ loaderData, actionData }: Route.ComponentProps) {

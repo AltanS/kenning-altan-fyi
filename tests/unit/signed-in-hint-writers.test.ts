@@ -2,8 +2,8 @@
  * Who may write and who may clear the signed-in hint.
  *
  * THE RULE THIS HOLDS IN PLACE. The hint names the account whose data a device
- * holds, and it is cleared only when the data is gone (Erase) or belongs to
- * nobody any more (the account was deleted). A sign-out, an expired session, a
+ * holds, and it is cleared only when the data is gone (Erase, and the sign-out
+ * that it still owes) or belongs to nobody any more (the account was deleted). A sign-out, an expired session, a
  * 401, a 412 and a redirect pause sync and clear nothing. The easiest way to
  * break that is one innocent `clearSignedInHint()` in a handler that "knows" the
  * session is dead, which brings back the original defect: the offline shell
@@ -63,6 +63,7 @@ describe('who clears the signed-in hint', () => {
     assert.deepEqual(filesImporting('clearSignedInHint'), [
       'app/lib/sync/client/erase-device.ts',
       'app/lib/sync/client/keep-data-without-account.ts',
+      'app/lib/sync/client/owed-sign-out.ts',
     ]);
   });
 

@@ -211,6 +211,19 @@ describe('what goes out', () => {
     assert.ok(ROW_BYTES.lists < ALL.bytes);
   });
 
+  it('can be deletes only, of every collection, and as many as fit', async () => {
+    const { store, replica } = await newPhone();
+    for (const id of ['a', 'b', 'c']) await store.rows.lists.put(list(id));
+    for (const id of ['x', 'y']) await store.rows.history.put(entry(id, NOW));
+    await store.reviews.append(answer('e1'));
+    for (const id of ['b', 'c']) await store.rows.lists.remove(id);
+    await store.rows.history.remove('y');
+    const deletes = await replica.unsent({ ...ALL, onlyDeletes: true });
+    assert.deepEqual(deletes.map(({ c, id, del }) => [c, id, del]), [['lists', 'b', true], ['lists', 'c', true], ['history', 'y', true]]);
+    assert.equal((await replica.unsent({ ...ALL, rows: 1, onlyDeletes: true })).length, 1);
+    assert.equal((await replica.unsent(ALL)).length, 6);
+  });
+
   it('leaves a row unsent that was edited while the push was on its way', async () => {
     const { store, replica } = await newPhone();
     await store.rows.lists.put(list('a', 'First'));

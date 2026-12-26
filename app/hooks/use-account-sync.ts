@@ -28,14 +28,20 @@
  * here clears the hint: an expired session pauses sync and keeps the data. Only
  * a deliberate sign-out clears it (`app/lib/auth/signed-in-hint.ts`).
  *
+ * AN ERASE WITHOUT A NETWORK LEAVES A SIGN-OUT OWED (`owed-sign-out.ts`). It is
+ * settled here, before the reader can sign in again, and no sync runs until then.
+ * A page that a server wrote for the old session loads its data again after it.
+ *
  * A DEAD SESSION IS NOT INFERRED FROM AN ANSWER THAT NAMES NOBODY. The pause
  * comes from the server refusing a sync request.
  */
 import { useEffect } from 'react';
+import { useRevalidator } from 'react-router';
 
 import { useIsOffline } from '#app/hooks/use-is-offline';
 import { useMe } from '#app/hooks/use-me';
 import { useSignedInHint } from '#app/hooks/use-signed-in-hint';
+import { watchOwedSignOut } from '#app/lib/sync/client/owed-sign-out';
 import { startSyncScheduler } from '#app/lib/sync/scheduler';
 import { decideSyncSession } from '#app/lib/sync/sync-decision';
 import { clearSyncSession, getSyncSession, setSyncSession } from '#app/lib/sync/sync-session';
@@ -48,6 +54,9 @@ export function useAccountSync(): void {
   const decision = decideSyncSession({ rootUserId, isOnline, hint });
   const syncUserId = decision.kind === 'sync' ? decision.userId : null;
 
+  const { revalidate } = useRevalidator();
+
+  useEffect(() => watchOwedSignOut({ onSignedOut: () => void revalidate() }), [revalidate]);
   useEffect(() => startSyncScheduler(), []);
 
   useEffect(() => {

@@ -42,6 +42,8 @@ export class FakeServer {
   oldDocument: { blobVersion: number; payload: JsonValue } | null = null;
   languages: Record<string, string> = {};
   legacy: WireRow[] = [];
+  /** At this many live rows the account is full, and at this many deleted ones it takes no more deletes. */
+  accountRows = Number.POSITIVE_INFINITY;
   intercept: Interceptor = () => undefined;
   #epochs = 0;
 
@@ -92,6 +94,10 @@ export class FakeServer {
 
   #answer({ url, text, body, headers }: { url: URL; text: string; body?: PushRequest; headers: Headers }): Response {
     const { cookieUser } = this;
+    if (url.pathname === '/sign-out') {
+      this.cookieUser = null;
+      return opaqueRedirect();
+    }
     const isOldRoute = url.pathname === SYNC_PATHS.blobV1;
     if (!isOldRoute && headers.get(SYNC_HEADER) !== '2') return json({ error: 'client-too-old' }, 426);
     if (cookieUser === null) return json({ error: 'unauthorized' }, 401);
@@ -140,9 +146,32 @@ export class FakeServer {
     if (epoch !== null && epoch !== account.epoch) return json({ error: 'epoch-changed', epoch: account.epoch }, 409);
     if (rows.length > SYNC_LIMITS.pushRows) return json({ error: 'body-too-large' }, 413);
     const before = account.lastSeq;
+    const kept = new Map(account.rows);
     this.write(userId, rows);
+    if (this.#outgrows({ before: kept, after: account.rows })) {
+      account.rows = kept;
+      account.lastSeq = before;
+      return json({ error: 'account-full' }, 413);
+    }
     return json({ epoch: account.epoch, before, after: account.lastSeq, rejected: [] });
   }
+
+  /** Measured after the write, like the server does it: a full account may get smaller, but not larger. */
+  #outgrows({ before, after }: { before: ReadonlyMap<string, StoredRow>; after: ReadonlyMap<string, StoredRow> }): boolean {
+    return [false, true].some((deleted) => {
+      const had = countOf(before, { deleted });
+      return had >= this.accountRows && countOf(after, { deleted }) > had;
+    });
+  }
+}
+
+/** As a browser shows a redirect that it was told not to follow. */
+export function opaqueRedirect(): Response {
+  return Object.defineProperty(new Response(null), 'type', { value: 'opaqueredirect' });
+}
+
+function countOf(rows: ReadonlyMap<string, StoredRow>, { deleted }: { deleted: boolean }): number {
+  return [...rows.values()].filter((row) => row.del === deleted).length;
 }
 
 type SentJson = JsonValue | PullAnswer;

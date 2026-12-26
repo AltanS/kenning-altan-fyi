@@ -8,6 +8,7 @@
 import { reportError } from '#app/lib/report-error';
 import { appDevice } from '#app/lib/store/app-device';
 import type { SyncFailure } from '#app/lib/sync/wire';
+import type { PushScope } from './client/cycle';
 import { isSyncFailed } from './client/sync-failed';
 import { syncOnce } from './client/sync-once';
 import { getSyncSession, setSyncSessionListener } from './sync-session';
@@ -24,7 +25,7 @@ export const LAST_RETRY_MS = 300 * SECOND;
 export const SERVER_TOO_OLD_MS = 60 * SECOND;
 
 export interface SchedulerDeps {
-  sync: (options: { canPush: boolean }) => Promise<boolean>;
+  sync: (options: { scope: PushScope }) => Promise<boolean>;
   /** Calls back after each write, with the number of rows that no server has. */
   watchUnsent: (onCount: (count: number) => void) => () => void;
   askForUpdate: () => void;
@@ -64,7 +65,7 @@ function createScheduler({ sync, watchUnsent, askForUpdate, random }: SchedulerD
   let isStopped = false;
   let isRunning = false;
   let runsAgain = false;
-  let canPush = true;
+  let scope: PushScope = 'all';
   let retries = 0;
   let lastFailure: SyncFailure | null = null;
   let notBefore = 0;
@@ -92,7 +93,7 @@ function createScheduler({ sync, watchUnsent, askForUpdate, random }: SchedulerD
     firstWriteAt = null;
     lastStart = Date.now();
     try {
-      await sync({ canPush });
+      await sync({ scope });
       retries = 0;
       lastFailure = null;
     } catch (cause) {
@@ -126,7 +127,8 @@ function createScheduler({ sync, watchUnsent, askForUpdate, random }: SchedulerD
         notBefore = Date.now() + (cause.waitMs ?? SERVER_TOO_OLD_MS);
         return;
       case 'account-full':
-        canPush = false;
+        // Full of deleted rows too, when it did not even take deletes.
+        scope = scope === 'all' ? 'deletes' : 'none';
         return;
       case 'client-too-old':
         isStopped = true;
@@ -143,7 +145,7 @@ function createScheduler({ sync, watchUnsent, askForUpdate, random }: SchedulerD
   }
 
   function onUnsent(count: number): void {
-    if (count === 0 || !canPush || isStopped) return;
+    if (count === 0 || scope === 'none' || isStopped) return;
     firstWriteAt ??= Date.now();
     const latest = firstWriteAt + AFTER_WRITE_MAX_MS - Date.now();
     clearTimeout(writeTimer);

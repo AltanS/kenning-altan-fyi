@@ -50,6 +50,7 @@
   "erase": "Erase this device",
   "eraseTitle": "Erase everything on this device?",
   "eraseBody": "Pages, saved words, notes and practice are removed from this browser. A copy in your account stays. You cannot undo it.",
+  "eraseBodySignedIn": "This empties this device and signs you out here. Pages, saved words, notes and practice are removed from this browser. The copy in your account stays. You cannot undo it.",
   "eraseConfirm": "Erase this device",
   "account": "Account",
   "accountBody": "You do not need one. An account does one thing: it copies your pages, saved words, notes and practice to Kenning's own database, so that your other devices have them too.",

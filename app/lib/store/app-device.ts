@@ -7,9 +7,10 @@
 import { readDeviceAccount } from '#app/lib/auth/signed-in-hint';
 import { STORAGE_KEYS } from '#app/lib/shell/contract';
 import { foldCard } from '#app/lib/tutor/schedule/fold';
+import { KenningDb } from './db';
 import { createDeviceStore, type DeviceStore } from './dexie-store';
 import type { OldBuild } from './migrate-legacy';
-import { STORE_NAME } from './ports';
+import { STORE_NAME, type KvValues } from './ports';
 
 const oldBuild: OldBuild = {
   account: () => {
@@ -51,4 +52,17 @@ export const appDevice: DeviceStore = createDeviceStore({
 /** Deletes every database of the reader. Only Erase calls it (app/lib/sync/client/erase-device.ts). */
 export function wipeDeviceStore(): Promise<void> {
   return appDevice.store.device.erase();
+}
+
+/**
+ * Writes a pause into the store that the next page will open. After an Erase the store of this page stays
+ * closed for good, so this needs a connection of its own.
+ */
+export async function pauseNewStore(pause: NonNullable<KvValues['syncPause']>): Promise<void> {
+  const db = new KenningDb();
+  try {
+    await db.kv.put({ key: 'syncPause', value: pause });
+  } finally {
+    db.close();
+  }
 }

@@ -50,6 +50,7 @@
   "erase": "Alles hier löschen",
   "eraseTitle": "Alles auf diesem Gerät löschen?",
   "eraseBody": "Seiten, gespeicherte Wörter, Notizen und dein Übungsstand werden aus diesem Browser entfernt. Eine Kopie in deinem Konto bleibt. Du kannst das nicht rückgängig machen.",
+  "eraseBodySignedIn": "Das leert dieses Gerät und meldet dich hier ab. Seiten, gespeicherte Wörter, Notizen und dein Übungsstand werden aus diesem Browser entfernt. Die Kopie in deinem Konto bleibt. Du kannst das nicht rückgängig machen.",
   "eraseConfirm": "Alles hier löschen",
   "account": "Konto",
   "accountBody": "Du brauchst keines. Ein Konto tut genau eines: Es kopiert deine Seiten, gespeicherten Wörter, Notizen und deinen Übungsstand in die eigene Datenbank von Kenning, damit deine anderen Geräte sie auch haben.",

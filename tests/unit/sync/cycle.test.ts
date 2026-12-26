@@ -229,15 +229,50 @@ describe('what the server will not take', () => {
     assert.equal(await phone.store.device.unsentCount(), 0);
   });
 
-  it('goes on reading when the account is full', async () => {
-    const [phone, laptop] = [await newPhone(server), await newPhone(server)];
-    await laptop.store.rows.lists.put(list('b'));
-    await laptop.sync();
-    await phone.store.rows.lists.put(list('a'));
-    server.intercept = ({ path }) => (path === SYNC_PATHS.push ? json({ error: 'account-full' }, 413) : undefined);
+});
+
+describe('a full account', () => {
+  let phone: Phone;
+  beforeEach(async () => {
+    phone = await newPhone(server);
+    for (const id of ['a', 'b', 'c']) await phone.store.rows.lists.put(list(id));
+    await phone.store.reviews.append(answer('e1'));
+    await phone.sync();
+    server.accountRows = 4;
+  });
+
+  it('gets the deletes of the same moment, and none of what is new', async () => {
+    await phone.store.rows.lists.remove('a');
+    await phone.store.rows.lists.put(list('d'));
+    await phone.store.rows.lists.put(list('e'));
     await assert.rejects(phone.sync(), { failure: 'account-full' });
-    await phone.sync({ canPush: false });
-    assert.deepEqual(await names(phone), ['List a', 'List b']);
+    assert.deepEqual(server.live(ME), ['lists/b', 'lists/c', 'reviews/e1']);
+    assert.equal(await phone.store.device.unsentCount(), 2, 'the new ones wait on this device');
+
+    await phone.sync();
+    assert.deepEqual(server.live(ME), ['lists/b', 'lists/c', 'reviews/e1', 'lists/d', 'lists/e'], 'the next start finds room');
+    assert.equal(await phone.store.device.unsentCount(), 0);
+  });
+
+  it('goes on getting deletes only, and what other devices write still comes in', async () => {
+    await phone.store.rows.lists.put(list('d'));
+    await phone.store.reviews.append(answer('e2'));
+    await assert.rejects(phone.sync(), { failure: 'account-full' });
+    server.write(ME, [{ c: 'lists', id: 'b', l: 9, d: 'laptop', u: NOW, del: false, p: { name: 'From the laptop', languagePair: '' } }]);
+    await phone.store.rows.lists.remove('a');
+    await phone.sync({ scope: 'deletes' });
+    assert.deepEqual(server.live(ME), ['lists/b', 'lists/c', 'reviews/e1']);
+    assert.deepEqual(await names(phone), ['From the laptop', 'List c', 'List d']);
+    assert.equal(await phone.store.device.unsentCount(), 2);
+  });
+
+  it('says so when it takes no deletes either, and then nothing goes out', async () => {
+    server.accountRows = 0;
+    await phone.store.rows.lists.remove('a');
+    await assert.rejects(phone.sync({ scope: 'deletes' }), { failure: 'account-full' });
+    const pushes = server.count(SYNC_PATHS.push);
+    await phone.sync({ scope: 'none' });
+    assert.equal(server.count(SYNC_PATHS.push), pushes);
     assert.equal(await phone.store.device.unsentCount(), 1);
   });
 });

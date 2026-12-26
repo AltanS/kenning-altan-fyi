@@ -87,6 +87,17 @@ describe('a sync of this page', () => {
   });
 });
 
+describe('a full account', () => {
+  it('stays the last word while only deletes go out', async () => {
+    const device = newDevice();
+    signIn(ME);
+    await syncOnce({ device, fetch: server.fetch, scope: 'deletes' });
+    assert.equal(getSyncStatus().failure, 'account-full');
+    await syncOnce({ device, fetch: server.fetch });
+    assert.equal(getSyncStatus().failure, null);
+  });
+});
+
 describe('a refusal of the account', () => {
   for (const [status, reason] of [[401, 'expired'], [412, 'other-account']] as const) {
     it(`${status} pauses sync as '${reason}', keeps the rows and names their owner`, async () => {

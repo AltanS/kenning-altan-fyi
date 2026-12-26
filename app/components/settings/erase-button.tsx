@@ -13,8 +13,8 @@ import {
   AlertDialogTrigger,
 } from '#app/components/ui/alert-dialog';
 import { Button } from '#app/components/ui/button';
+import { useSignedInHint } from '#app/hooks/use-signed-in-hint';
 import { reportError } from '#app/lib/report-error';
-import { STORAGE_KEYS } from '#app/lib/shell/contract';
 import { StoreError } from '#app/lib/store/store-error';
 import { useStore } from '#app/lib/store/use-live';
 
@@ -22,6 +22,8 @@ import { useStore } from '#app/lib/store/use-live';
 export function EraseButton({ onErased }: { onErased: () => void }) {
   const { t } = useTranslation('settings');
   const store = useStore();
+  /** Erase then signs out too, and the reader has to know it before. */
+  const isSignedIn = useSignedInHint() !== null;
   const [open, setOpen] = useState(false);
   /** Changes that are not in the account. null when there is no account to hold them. */
   const [unsent, setUnsent] = useState<number | null>(null);
@@ -42,8 +44,6 @@ export function EraseButton({ onErased }: { onErased: () => void }) {
     setFailure(null);
     try {
       await store.device.erase();
-      // The migration ignores older rows of the old database from here on.
-      globalThis.localStorage?.setItem(STORAGE_KEYS.erasedAt, String(Date.now()));
       onErased();
     } catch (cause) {
       reportError(cause, { operation: 'erase-device' });
@@ -63,7 +63,7 @@ export function EraseButton({ onErased }: { onErased: () => void }) {
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle>{t('eraseTitle')}</AlertDialogTitle>
-          <AlertDialogDescription>{t('eraseBody')}</AlertDialogDescription>
+          <AlertDialogDescription>{isSignedIn ? t('eraseBodySignedIn') : t('eraseBody')}</AlertDialogDescription>
         </AlertDialogHeader>
         {unsent !== null && unsent > 0 && <p className="text-sm font-semibold">{t('eraseUnsent', { count: unsent })}</p>}
         {failure !== null && (
