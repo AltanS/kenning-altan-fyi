@@ -12,6 +12,9 @@
  *   4. ErrorTag.ask is optional: O1's miss shows the answer at once, so no screen asks first.
  *   5. Unit gains `triggers`, `rule.mix` (both from O1) and `readBy` (O6). UnitCheck gains 'vocabulary'.
  *   6. Rule tables and examples are Marked text (see app/lib/lang.ts).
+ *   7. The plan for today of design/O2 is back (owner, L3-6) as a SUMMARY of the planner's steps:
+ *      PlanPart, StepReason, PlanCard, DayState. The planner gains one optional input, `short`.
+ *      SessionPlan and Step do not change.
  * The content zod schema (content/schema.ts) must infer exactly these types.
  */
 import type { Both, Gloss, Lang, Marked } from '#app/lib/lang';
@@ -399,11 +402,21 @@ export interface PlanInput {
   /** Steps already due on each of the next seven days. */
   load: number[];
   introducedToday: { words: number; units: number };
-  /** Item keys, ranked as O1 section 4 says: starred, looked up twice, looked up once, topic words, words of the open unit. */
+  /**
+   * Item keys, ranked as O1 section 4 says: starred, looked up twice, looked up once, topic words, words of the open unit.
+   * While the learner has started no unit (profile source 'own'), the caller passes their own words only.
+   */
   newWords: string[];
-  /** Resolved by the unit gate, null when no unit may open. */
+  /** Resolved by the unit gate, null when no unit may open. Always null while the profile source is 'own'. */
   nextSkill: string | null;
+  /** May hold one extra pool for "make a sentence", see OWN_SENTENCES. */
   skills: Map<string, Skill>;
+  /**
+   * "Only 3 minutes today": the budget of size 'short' whatever `size` says, and nothing new.
+   * No new word, no new unit, no weak-spot extra. Due items and the one production step stay.
+   * A choice per day on the plan card. It is not stored and not a profile setting.
+   */
+  short?: true;
 }
 
 export interface SessionPlan {
@@ -415,15 +428,14 @@ export interface SessionPlan {
 
 /**
  * Pure: the same input gives the same steps. It never reads the whole log. Owner: tutor.
- * SessionPlan stays, although the plan card of design/O2 is gone, because it is the return value of the
- * reference planner that was simulated: `steps` is the page a session fills, `dueShown` plus the new
- * steps is the one number on Practice and on the practice strip, and `mode` picks the copy after a long break.
+ * SessionPlan is the return value of the reference planner that was simulated, and it does not change:
+ * `steps` is the page a session fills, `seconds` is the estimate, `mode` picks the copy after a long break.
  * Nothing about a running session is stored: leaving loses nothing, and the next opening plans again from the log.
  */
 export type PlanSession = (input: PlanInput) => SessionPlan;
 
 /**
- * Where an item came from, for the groups on Practice ("From your page, Tuesday") and one line of copy.
+ * Where an item came from: "From your page, Tuesday". O1's groups by origin are the reasons of the plan.
  * Computed for display from the LearnerItem row and the item key. The planner does not know it.
  */
 export type ItemOrigin =
@@ -433,6 +445,134 @@ export type ItemOrigin =
   | { kind: 'room' }
   | { kind: 'topic'; topic: string }
   | { kind: 'course'; unitId: string };
+
+// ───────────────────────── the plan for today ─────────────────────────
+// Owner decision L3-6: Practice opens on the plan of design/O2 sections 3.7 and 3.8, drawn in O1's look.
+// Everything below is derived from SessionPlan. The planner itself knows no part and no reason.
+
+/** The three lines of the plan card. */
+export type PlanPart = 'bring-back' | 'new' | 'make';
+
+export function partOf(step: Step): PlanPart {
+  if (step.kind === 'review-word') return 'bring-back';
+  if (step.kind === 'meet-word' || step.kind === 'first-recall') return 'new';
+  if (step.kind === 'rule') return step.form === 'full' ? 'new' : 'bring-back';
+  if (step.why === 'production') return 'make';
+  return step.why === 'new' ? 'new' : 'bring-back';
+}
+
+/**
+ * Why a step is in the plan: one line of copy per step, and one or two per part of the card.
+ *   'missed'     the card's last rating is 'again': "This was hard on Tuesday".
+ *   'origin'     a word with a known origin: "From your page, Tuesday", "You looked this up twice", "Starred".
+ *   'rule'       an exercise or the card of a unit. `isNew`: the rule is new today.
+ *   'weak-spot'  two extra exercises of a unit whose error tags came up lately.
+ *   'make'       the production step, with the source of its sentence.
+ *   'due'        nothing else is known: "Due today".
+ */
+export type StepReason =
+  | { kind: 'due' }
+  | { kind: 'missed'; day: number }
+  | { kind: 'origin'; origin: ItemOrigin; lookups: number }
+  | { kind: 'rule'; unitId: string; isNew: boolean }
+  | { kind: 'weak-spot'; unitId: string }
+  | { kind: 'make'; from: 'unit' | 'own-sentence' | 'sentence-bank' };
+
+/** What the reason of one step is read from. The caller looks these up in the store. */
+export interface ReasonFacts {
+  card: Card | null;
+  origin: ItemOrigin | null;
+  /** LearnerItem.lookups, 0 when the item has no row. */
+  lookups: number;
+}
+
+/** Pure. Owner: tutor. */
+export type ReasonOf = (step: Step, facts: ReasonFacts) => StepReason;
+
+/** One line of the plan card. */
+export interface PlanLine {
+  /** Steps of this part in the full plan. With 0 the line is not drawn. */
+  steps: number;
+  /** The reasons of its steps, the most frequent first, each kind and origin once. The card prints one or two. */
+  reasons: StepReason[];
+  /** For 'new': the unit whose rule is new today, which the card names. null when today brings words only. */
+  unitId: string | null;
+}
+
+/**
+ * Derived on every opening of /practice. Nothing is stored for it but KvValues.lastFinishedDay.
+ *   'first'    no answer exists at all.
+ *   'ready'    the plan has steps and none was answered today.
+ *   'started'  answers of today exist and steps remain: "Go on" plans again from the log.
+ *   'done'     a session was finished today.
+ *   'quiet'    the plan has no step: nothing is due and nothing new waits.
+ */
+export type DayState = 'first' | 'ready' | 'started' | 'done' | 'quiet';
+
+/** What the plan card shows. It never lists the words that are due: reading the answers first would spoil the recall. */
+export interface PlanCard {
+  day: number;
+  state: DayState;
+  parts: Record<PlanPart, PlanLine>;
+  /** The estimate for the full plan: SessionPlan.seconds, rounded up to minutes. The copy says "about". */
+  minutes: number;
+  /** The estimate of the short plan. null when the short plan would equal the full one, so no second button is drawn. */
+  shortMinutes: number | null;
+  /**
+   * One line in the part 'new' while the learner has started no unit: "Start the course with <unit title>".
+   * A tap sets the profile to source 'course' with this unit, and the course list lets the learner pick another.
+   * null when a unit is started, or the course pack is absent or under its floor.
+   * With no own word waiting, the part 'new' has 0 steps and this line stands alone.
+   */
+  courseOffer: { unitId: string } | null;
+}
+
+/** What /practice and the practice strip get. `reasons` has one entry per step of `full`. */
+export interface Today {
+  card: PlanCard;
+  full: SessionPlan;
+  /** Planned with `short: true`. null when it equals `full`. */
+  short: SessionPlan | null;
+  reasons: StepReason[];
+}
+
+/** Owner: tutor. It reads the store through the ports, calls PlanSession twice and ReasonOf per step. */
+export type PlanToday = (now: number) => Promise<Today>;
+
+/**
+ * How "make a sentence" is filled, in this order. The planner does not change: it draws its one
+ * production step from a Skill pool, as design/O3/ref/planner.ts does.
+ *   1. A 'translate' item of a course skill with two good days (O3, unchanged).
+ *   2. Only when no such skill exists, the caller adds ONE extra Skill to PlanInput.skills, with the key
+ *      skillKey(lang, OWN_SENTENCES), introduced: true, reps: 2, heat: 0, and a pool of 'translate' entries:
+ *      a. ownSentenceId(): the sentence a word of today's plan was opened in, when the reader typed that
+ *         sentence in the learned language themselves (the page entry's `from` is the learned language)
+ *         and it has 14 words or fewer. The task is its translation. The reference is the reader's own sentence.
+ *      b. bankSentenceId(): a pair of the sentence bank that holds a word of today's plan.
+ *      A sentence that a machine translated INTO the learned language is never a reference.
+ *   3. Else the plan has no production step, and the card draws two lines.
+ * The extra pool has no card and is never due. Its answer is recorded against the WORD, see ResolvedExercise.
+ */
+export const OWN_SENTENCES = 'own';
+
+export function ownSentenceId(learnerItemId: string): string {
+  return `own:${learnerItemId}`;
+}
+
+export function bankSentenceId(sentenceId: string): string {
+  return `bank:${sentenceId}`;
+}
+
+/** One exercise step, ready for the session page. */
+export interface ResolvedExercise {
+  /** From the course pack by its id, or built at run time for an own or bank sentence (a TranslateItem, so it is open). */
+  item: ExerciseItem;
+  /** The item key the answer event is written against. For an own or bank sentence: the key of its word, never the pool. */
+  recordKey: string;
+}
+
+/** Owner: tutor. null when the exercise is gone, for example after a pack update. The session then skips the step. */
+export type ResolveExercise = (step: Extract<Step, { kind: 'exercise' }>) => ResolvedExercise | null;
 
 // ───────────────────────── checking and feedback ─────────────────────────
 

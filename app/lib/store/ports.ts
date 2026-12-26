@@ -159,8 +159,9 @@ export interface LanguageProfile {
   glossLang: Lang;
   size: Size;
   /**
-   * 'own' is the default: the plan holds the learner's own words and topic words, and no course unit opens by itself.
-   * 'course': set when the learner starts a unit from the course list. The course is a table of contents, not a path.
+   * 'own' is the default: the plan holds the learner's own words only. No topic word and no course unit enters by itself.
+   * 'course': set when the learner starts a unit, from the course list or from the one-line offer on the plan card.
+   * Then units and topic words join. The course is a table of contents, not a path.
    */
   source: 'own' | 'course';
   /** The unit the learner started from. null while `source` is 'own'. */
