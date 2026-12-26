@@ -8,14 +8,14 @@
 import { z } from 'zod';
 
 import { EXPLAIN_LANGS, LANGS } from '#app/lib/lang';
-import { buildCourse, itemFaults, mistakeId, toOwnItem, toOwnPart, withCleanIds } from './assemble';
+import { buildCourse, formatFaults, itemFaults, mistakeId, newItemId, toOwnDialogue, toOwnItem, toOwnPart, withCleanIds } from './assemble';
 import { isNamedWrong, isSolved, toExercise } from './check';
 import { partDraft, planDraft, rulingDraft, solverDraft, type ItemDraft, type PlanDraft } from './draft';
 import { ITEMS_PER_PART, LEVELS, OWN_COURSE_PARTS, ownCourseSchema, type OwnCourse, type OwnItem, type OwnPart } from './format';
 import type { Price } from './estimate';
 import type { MakerProblem } from './problem';
 import { partPrompt, planPrompt, PROMPT_VERSION, rulingPrompt, solverPrompt, solverTask, type Doubt, type Prompt } from './prompts';
-import { joinNames, newItemPrefix, withNewPart, type Rewritten } from './rewrite';
+import { joinNames, withNewPart, type Rewritten } from './rewrite';
 
 export const makerStateSchema = z.object({
   version: z.literal(1),
@@ -136,7 +136,8 @@ export const MAX_TOKENS = { plan: 6000, part: 24_000, solve: 8000, rule: 8000 };
 
 function readAnswer<Schema extends z.ZodType>(schema: Schema, text: string): z.infer<Schema> | null {
   try {
-    const read = schema.safeParse(JSON.parse(text));
+    // The stored file takes composed letters only.
+    const read = schema.safeParse(JSON.parse(text.normalize('NFC')));
     return read.success ? read.data : null;
   } catch {
     return null;
@@ -224,7 +225,8 @@ export function createRun(state: MakerState, ports: RunPorts, { isSavedOnly = fa
   async function writePart(course: PlanDraft, index: number, version: number): Promise<MadePart | null> {
     const name = `${index + 1}.${version}`;
     const { rewrite } = state;
-    const prefix = rewrite === null ? `${index + 1}.` : newItemPrefix(rewrite.course, index);
+    /** The id in the file. In the run an exercise is known by its place, such as "1.07". */
+    const storedId = (place: string): string => newItemId(`${state.courseId}:${(rewrite?.course.version ?? 0) + 1}:${state.startedAt}:${version}:${place}`);
     let progress: PartProgress = { ...NOT_STARTED, step: 'writing' };
     const report = (next: Partial<PartProgress>): void => {
       progress = { ...progress, ...next };
@@ -242,10 +244,12 @@ export function createRun(state: MakerState, ports: RunPorts, { isSavedOnly = fa
     });
     const mistakes = draft.mistakes.map((mistake) => mistakeId(mistake.id));
     const items = new Map<string, ItemDraft>(
-      draft.items.map((item, place) => [`${prefix}${String(place + 1).padStart(2, '0')}`, withCleanIds(item)]),
+      draft.items.map((item, place) => [`${index + 1}.${String(place + 1).padStart(2, '0')}`, withCleanIds(item)]),
     );
     const solved = new Set<string>();
     const changed = new Set<string>();
+    /** Ruled "keep" although the second reader answered otherwise. */
+    const keptAgainst = new Set<string>();
     /** The last answer of the second reader that did not agree, by the id of the exercise. */
     const given = new Map<string, string | null>();
     const changes = new Map<string, PartChange>();
@@ -265,11 +269,12 @@ export function createRun(state: MakerState, ports: RunPorts, { isSavedOnly = fa
       return open.flatMap((id) => {
         const item = items.get(id);
         if (item === undefined) return [];
-        const exercise = toExercise({ id, item, explainIn: wish.explainIn });
         const solution = solutions.solved.find((entry) => entry.id === id);
         const answers = solution?.answers ?? [];
-        const checked = { exercise, answers, lang: wish.lang };
-        const agrees = isSolved(checked) && !isNamedWrong(checked);
+        // The checker runs only on what the file takes, which bounds its work.
+        const isStorable = formatFaults(item).length === 0;
+        const checked = { exercise: toExercise({ id, item, explainIn: wish.explainIn }), answers, lang: wish.lang };
+        const agrees = isStorable && isSolved(checked) && !isNamedWrong(checked);
         if (agrees) solved.add(id);
         const found = itemFaults({ id, item, wish, mistakes });
         if (!agrees) {
@@ -297,7 +302,10 @@ export function createRun(state: MakerState, ports: RunPorts, { isSavedOnly = fa
       steps.push(step);
       for (const { id, item } of doubts) {
         const ruling = rulings.find((entry) => entry.id === id);
-        if (ruling?.ruling === 'keep') continue;
+        if (ruling?.ruling === 'keep') {
+          if (!solved.has(id)) keptAgainst.add(id);
+          continue;
+        }
         solved.delete(id);
         const replacement = ruling?.ruling === 'replace' ? ruling.item : null;
         note(id, item, ruling?.because || null, replacement === null);
@@ -324,7 +332,7 @@ export function createRun(state: MakerState, ports: RunPorts, { isSavedOnly = fa
 
     const kept: OwnItem[] = [];
     for (const [id, item] of items) {
-      if (itemFaults({ id, item, wish, mistakes }).length === 0) kept.push(toOwnItem(id, item));
+      if (itemFaults({ id, item, wish, mistakes }).length === 0) kept.push(toOwnItem(storedId(id), item));
       else {
         note(id, item, null, true);
         items.delete(id);
@@ -339,11 +347,15 @@ export function createRun(state: MakerState, ports: RunPorts, { isSavedOnly = fa
     if (part === null) return null;
     const modelsOf = (kind: (step: string) => boolean): string[] =>
       steps.filter(kind).flatMap((step) => (state.writers[step] === undefined ? [] : [state.writers[step]]));
+    const stored = new Set(part.items.map((item) => item.id));
+    const inPart = (places: ReadonlySet<string>): number => [...places].filter((place) => items.has(place) && stored.has(storedId(place))).length;
     const made = {
       index,
       part,
-      solvedBlind: part.items.filter((item) => solved.has(item.id)).length,
-      changed: part.items.filter((item) => changed.has(item.id)).length,
+      solvedBlind: inPart(solved),
+      changed: inPart(changed),
+      keptAgainst: inPart(keptAgainst),
+      dialogue: toOwnDialogue(draft.dialogue),
       dropped: draft.items.length - part.items.length,
       advanced: modelsOf((step) => !step.startsWith('solve:')),
       fast: modelsOf((step) => step.startsWith('solve:')),
@@ -379,7 +391,7 @@ export function createRun(state: MakerState, ports: RunPorts, { isSavedOnly = fa
   }
 
   function assemble(course: PlanDraft, made: readonly MadePart[]): OwnCourse {
-    const total = (count: 'solvedBlind' | 'changed' | 'dropped'): number => made.reduce((sum, result) => sum + result[count], 0);
+    const total = (count: 'solvedBlind' | 'changed' | 'dropped' | 'keptAgainst'): number => made.reduce((sum, result) => sum + result[count], 0);
     const [first] = made;
     const { rewrite } = state;
     const planner = state.writers.plan === undefined ? [] : [state.writers.plan];
@@ -392,12 +404,20 @@ export function createRun(state: MakerState, ports: RunPorts, { isSavedOnly = fa
             wish,
             head: course,
             parts: made.map((result): OwnPart => result.part),
+            dialogue: made.findLast((result) => result.dialogue !== null)?.dialogue ?? null,
             madeBy: {
+              how: 'run',
               advanced: joinNames([...planner, ...made.flatMap((result) => result.advanced)]),
               fast: joinNames(made.flatMap((result) => result.fast)) || null,
               promptVersion: PROMPT_VERSION,
             },
-            checked: { solvedBlind: total('solvedBlind'), changed: total('changed'), dropped: total('dropped') },
+            checked: {
+              solvedBlind: total('solvedBlind'),
+              changed: total('changed'),
+              dropped: total('dropped'),
+              checks: ['code', 'solved'],
+              keptAgainst: total('keptAgainst'),
+            },
           });
     if (built === null) throw new MakerStop('unreadable');
     return built;

@@ -129,14 +129,14 @@ describe('a decision', () => {
     assert.equal(await isPublic(course.id), false);
     assert.equal(await decide(operator, course.id, { ...form, hasRead: 'on', readBy: ' Deniz ' }), null);
     const shown = await shownCourse(course.id);
-    assert.deepEqual([shown.readBy, shown.course.checked.readBy], ['Deniz', null]);
+    assert.equal(shown.readBy, 'Deniz');
 
     // The next version is another text. A name in the field without the tick says nothing.
-    const second = { ...course, version: 2, title: `Second ${course.id}`, checked: { ...course.checked, readBy: 'Deniz' } };
+    const second = { ...course, version: 2, title: `Second ${course.id}` };
     await shareOk(author, second);
     assert.equal(await decide(operator, course.id, { intent: 'publish', version: '2', readBy: 'Deniz' }), null);
     const next = await shownCourse(course.id);
-    assert.deepEqual([next.course.version, next.readBy, next.course.checked.readBy], [2, null, null]);
+    assert.deepEqual([next.course.version, next.readBy], [2, null]);
   });
 
   it('refuses a course only with a reason, and the author reads it', async () => {
@@ -251,7 +251,7 @@ describe('an account that is deleted', () => {
     const { author, course } = await waitingCourse();
     await publish(operator, course);
     await shareOk(author, { ...course, version: 2, title: `Second ${course.id}` });
-    await report({ id: course.id, json: { version: 1, exercise: '1.01', reason: 'mistake', text: 'x', wantsAnswer: false } });
+    await report({ id: course.id, json: { version: 1, exercise: 'ex0001', reason: 'mistake', text: 'x', wantsAnswer: false } });
 
     await getRawDb().delete(users).where(eq(users.id, author.userId));
     assert.deepEqual(await rowsOf(course.id), []);

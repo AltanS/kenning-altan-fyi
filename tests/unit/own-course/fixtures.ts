@@ -14,7 +14,10 @@ export const PLAN: PlanDraft = {
   name: 'bulunma durumu, locative',
   level: 'A1',
   assumes: [],
-  parts: [{ title: 'At home', goal: 'Say where you are.', teaches: '-de', leavesOut: 'the rest' }],
+  parts: [{ title: 'At home', goal: 'Say where you are.', teaches: '-de', leavesOut: 'the rest', scene: 'At home.' }],
+  notHere: '',
+  tags: ['locative'],
+  rough: false,
 };
 
 const PLACES = ['Ankara', 'İzmir', 'Bursa', 'Konya', 'Adana', 'Mersin', 'Sivas', 'Kars', 'Edirne', 'Sinop'];
@@ -25,6 +28,8 @@ export function item(place: string): ItemDraft {
     sentence: `Ali ${place} ___.`,
     hint: null,
     answers: ['oturuyor'],
+    before: null,
+    other: [],
     situation: null,
     meaning: `Ali lives in ${place}.`,
     wrong: [{ answer: 'oturuyorum', mistake: 'person' }],

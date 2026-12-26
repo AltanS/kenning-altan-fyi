@@ -29,18 +29,18 @@ async function hashOf(course: OwnCourse): Promise<string> {
 /** One exercise of a good course in another form. */
 function withItem(over: JsonObject): JsonValue {
   const part = samplePart();
-  return { ...sampleCourse(), parts: [{ ...part, items: [{ ...sampleItem('1.01'), ...over }, ...part.items.slice(1)] }] };
+  return { ...sampleCourse(), parts: [{ ...part, items: [{ ...sampleItem('ex0001'), ...over }, ...part.items.slice(1)] }] };
 }
 
 /** The first exercise, with nothing to do but translate. */
 function withTranslation(answers: string[]): JsonValue {
   const part = samplePart();
-  return { ...sampleCourse(), parts: [{ ...part, items: [translation('1.01', answers), ...part.items.slice(1)] }] };
+  return { ...sampleCourse(), parts: [{ ...part, items: [translation('ex0001', answers), ...part.items.slice(1)] }] };
 }
 
 function translation(id: string, answers: string[]): OwnItem {
-  const { situation, meaning, why } = sampleItem(id);
-  return { id, type: 'translate', situation, meaning, why, answers, wrong: [] };
+  const { before, situation, meaning, why } = sampleItem(id);
+  return { id, type: 'translate', before, situation, meaning, why, answers, wrong: [], other: [] };
 }
 
 /** As much text as the schema lets into one part. */
@@ -48,8 +48,8 @@ function longPart(id: string, number: number): OwnPart {
   return samplePart({
     id,
     rule: Object.assign(samplePart().rule, { body: 'ü'.repeat(2400) }),
-    mistakes: ['person', 'b', 'c', 'd', 'e', 'f', 'g', 'h'].map((mistake) => ({ id: mistake, say: 'ü'.repeat(400) })),
-    items: Array.from({ length: 16 }, (_, index) => Object.assign(sampleItem(`${number}.${index}`), { why: 'ü'.repeat(300), situation: 'ü'.repeat(240) })),
+    mistakes: ['person', `b${number}`, `c${number}`, `d${number}`, `e${number}`, `f${number}`, `g${number}`, `h${number}`].map((mistake) => ({ id: number > 1 && mistake === 'person' ? `person${number}` : mistake, say: 'ü'.repeat(400) })),
+    items: Array.from({ length: 16 }, (_, index) => Object.assign(sampleItem(`p${number}ex${String(index).padStart(2, '0')}`), { why: 'ü'.repeat(300), situation: 'ü'.repeat(240), wrong: [] })),
   });
 }
 
@@ -59,11 +59,11 @@ function pattern(seed: string, choices: number): string {
 }
 
 describe('a shared course', () => {
-  it('is taken when it is good, and never says that a person has read it', async () => {
-    const course = sampleCourse({ checked: { solvedBlind: 8, changed: 1, dropped: 2, readBy: 'Prof. Dr. Nobody' } });
+  it('is taken when it is good, and is stored as it was sent', async () => {
+    const course = sampleCourse({ checked: { solvedBlind: 8, changed: 1, dropped: 2, checks: ['code'], keptAgainst: 0 } });
     const judged = await judgeCourse(sent(course));
     assert.ok(judged.ok);
-    assert.deepEqual(judged.course, { ...course, checked: { solvedBlind: 8, changed: 1, dropped: 2, readBy: null } });
+    assert.deepEqual(judged.course, course);
     assert.equal(judged.bytes, Buffer.byteLength(JSON.stringify(judged.course)));
   });
 
@@ -105,7 +105,7 @@ describe('a shared course', () => {
     const deep = JSON.parse(`${'['.repeat(20_000)}${']'.repeat(20_000)}`);
     assert.equal((await judgeCourse(deep)).ok, false);
     assert.equal((await judgeCourse({ ...Object.assign({}, sampleCourse()), parts: deep })).ok, false);
-    const part = samplePart({ items: Array.from({ length: 10_000 }, (_, index) => sampleItem(`1.${index}`)) });
+    const part = samplePart({ items: Array.from({ length: 10_000 }, (_, index) => sampleItem(`e${String(index).padStart(5, '0')}`)) });
     assert.match((await faultsIn(sampleCourse({ parts: [part] }))).join(), /parts\.0\.items/);
   });
 
@@ -116,46 +116,39 @@ describe('a shared course', () => {
   });
 
   it('has each id once', async () => {
-    const twice = samplePart();
-    const faults = await faultsIn(sampleCourse({ parts: [twice, samplePart()] }));
-    assert.ok(faults.includes('p1: this part id stands there twice'));
-    assert.ok(faults.includes('1.01: this exercise id stands there twice'));
-
-    const mistakes = [samplePart().mistakes[0], samplePart().mistakes[0]].flatMap((mistake) => (mistake === undefined ? [] : [mistake]));
-    assert.deepEqual(await faultsIn(sampleCourse({ parts: [samplePart({ mistakes })] })), ['person: this mistake id stands there twice']);
+    const faults = await faultsIn(sampleCourse({ parts: [samplePart(), samplePart()] }));
+    assert.deepEqual(faults, [': two parts have one id', ': two exercises have one id', ': two mistakes have one id']);
   });
 
   it('has only exercises that the app can judge', async () => {
     const unknown = await faultsIn(withItem({ wrong: [{ answer: 'oturuyorum', mistake: 'tense' }] }));
-    assert.deepEqual(unknown, ['1.01: the mistake "tense" is not in the list of mistakes']);
-    assert.match((await faultsIn(withItem({ sentence: 'Ali Ankara.' }))).join(), /^1\.01: .*___/);
-    assert.match((await faultsIn(withItem({ wrong: [{ answer: 'oturuyor', mistake: 'person' }] }))).join(), /^1\.01: .*counts as right/);
+    assert.deepEqual(unknown, ['ex0001: the mistake "tense" is not in the list of mistakes']);
+    assert.match((await faultsIn(withItem({ sentence: 'Ali Ankara.' }))).join(), /^ex0001: .*___/);
+    assert.match((await faultsIn(withItem({ wrong: [{ answer: 'oturuyor', mistake: 'person' }] }))).join(), /^ex0001: .*counts as right/);
   });
 
   it('has exercises of every kind', async () => {
     const [first, second, third, ...rest] = samplePart().items;
     assert.ok(first && second && third);
-    const { id, situation, meaning, why } = first;
+    const { id, before, situation, meaning, why } = first;
+    
     const items = [
-      { id, situation, meaning, why, type: 'choose' as const, sentence: 'Ali evde ___.', hint: null, answers: ['oturuyor'], wrong: [{ answer: 'oturuyorum', mistake: 'person' }, { answer: 'oturuyoruz', mistake: 'person' }] },
-      { id: second.id, situation, meaning, why, type: 'order' as const, chips: ['Ali', 'evde', 'oturuyor'], answers: ['Ali evde oturuyor.'], wrong: [] },
-      { id: third.id, situation, meaning, why, type: 'translate' as const, answers: ['Ali evde (şimdi) oturuyor.'], wrong: [] },
+      { id, before, other: [], situation, meaning, why, type: 'choose' as const, sentence: 'Ali evde ___.', hint: null, answers: ['oturuyor'], wrong: [{ answer: 'oturuyorum', mistake: 'person' }, { answer: 'oturuyoruz', mistake: 'person' }] },
+      { id: second.id, before, other: [], situation, meaning, why, type: 'order' as const, chips: ['Ali', 'evde', 'oturuyor'], answers: ['Ali evde oturuyor.'], wrong: [] },
+      { id: third.id, before, other: [], situation, meaning, why, type: 'translate' as const, answers: ['Ali evde (şimdi) oturuyor.'], wrong: [] },
       ...rest,
     ];
     assert.ok((await judgeCourse(sent(sampleCourse({ parts: [samplePart({ items })] })))).ok);
   });
 
   it('cannot keep the server busy with answers that stand for many', { timeout: 30_000 }, async () => {
-    assert.deepEqual(await faultsIn(withTranslation([pattern('a', 7)])), [
-      '1.01: its answers stand for more than 64 texts',
-      ': the answers of all exercises stand for more than 700 texts',
-    ]);
+    assert.match((await faultsIn(withTranslation([pattern('a', 7)]))).join(), /answers: more than 64 answers written out/);
     // Each answer is small enough alone.
-    assert.deepEqual(await faultsIn(withTranslation([pattern('a', 5), pattern('b', 5), 'c'])), ['1.01: its answers stand for more than 64 texts']);
+    assert.match((await faultsIn(withTranslation([pattern('a', 5), pattern('b', 5), 'c']))).join(), /more than 64 answers written out/);
 
-    const items = Array.from({ length: 16 }, (_, index) => translation(`1.${index}`, [pattern('a', 6)]));
+    const items = Array.from({ length: 16 }, (_, index) => translation(`tr${String(index).padStart(4, '0')}`, [pattern('a', 6)]));
     const started = performance.now();
-    assert.deepEqual(await faultsIn(sampleCourse({ parts: [samplePart({ items })] })), [': the answers of all exercises stand for more than 700 texts']);
+    assert.deepEqual(await faultsIn(sampleCourse({ parts: [samplePart({ items })] })), [': more than 700 answers written out']);
     assert.ok(performance.now() - started < 1_000, 'it was counted, not checked');
   });
 

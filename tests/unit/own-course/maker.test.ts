@@ -37,7 +37,7 @@ const PRICES = new Map([
 const THIN = { ...PART, items: PART.items.slice(0, 3) };
 const TWO_PARTS: Script = {
   ...HAPPY,
-  plan: { ...PLAN, parts: [...PLAN.parts, { title: 'Away', goal: 'Say where you go.', teaches: '-e', leavesOut: 'the rest' }] },
+  plan: { ...PLAN, parts: [...PLAN.parts, { title: 'Away', goal: 'Say where you go.', teaches: '-e', leavesOut: 'the rest', scene: 'Outside.' }] },
   'part:2.1': THIN,
   'part:2.2': THIN,
   'solve:2.1.1': thinSolutions(),
@@ -171,8 +171,7 @@ describe('the maker', () => {
     await first.maker.handle({ type: 'go' });
     const course = first.run()?.course;
     assert.ok(course);
-    const ids = solutions(() => ['oturuyor']).solved.map(({ id, ...entry }) => Object.assign({ id: id.replace('1.', '1.v2.') }, entry));
-    const second = setUp(memory(), { 'part:1.1': PART, 'solve:1.1.1': { solved: ids } });
+    const second = setUp(memory(), { 'part:1.1': PART, 'solve:1.1.1': solutions(() => ['oturuyor']) });
     await second.maker.handle({ type: 'open', database: 'test' });
     await second.maker.handle({ type: 'paste-key', key: 'sk-good', stay: false });
 

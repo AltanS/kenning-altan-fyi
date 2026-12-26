@@ -115,7 +115,8 @@ describe('one course as a file', () => {
     const found = await shelf.get(COURSE_ID);
     const { text } = toCourseFile(found?.course ?? aCourse({ id: OTHER_ID }));
     assert.deepEqual(Object.keys(JSON.parse(text)).toSorted(), Object.keys(aCourse()).toSorted());
-    assert.deepEqual(readCourseFile(text), { ok: true, course: aCourse() });
+    const { madeBy } = aCourse();
+    assert.deepEqual(readCourseFile(text), { ok: true, course: aCourse({ madeBy: { ...madeBy, how: 'file' } }) });
   });
 
   it('may be laid out for reading, also when that takes more room than a course may', () => {
@@ -133,9 +134,8 @@ describe('one course as a file', () => {
     assert.equal(refusalOf(' '.repeat(10_000_000)), 'too-large');
   });
 
-  it('does not say that a person has read the course, because anybody can write that into a file', () => {
-    const { checked } = aCourse();
-    const read = readCourseFile(JSON.stringify(aCourse({ checked: { ...checked, readBy: 'A professor' } })));
-    assert.equal(read.ok ? read.course.checked.readBy : 'refused', null);
+  it('says that the file names who wrote it, also when the file says that a run did', () => {
+    const read = readCourseFile(JSON.stringify(aCourse()));
+    assert.equal(read.ok ? read.course.madeBy.how : 'refused', 'file');
   });
 });

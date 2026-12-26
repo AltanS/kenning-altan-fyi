@@ -29,12 +29,26 @@ export function mistakeId(id: string): string {
 
 /** The exercise with the ids of its mistakes in their stored form. */
 export function withCleanIds(item: ItemDraft): ItemDraft {
-  return { ...item, wrong: item.wrong.map(({ answer, mistake }) => ({ answer, mistake: mistakeId(mistake) })) };
+  const wrong = item.wrong.map(({ answer, mistake }) => ({ answer, mistake: mistakeId(mistake) }));
+  // A third "other" is not worth a ruling.
+  return { ...item, wrong, other: item.other.slice(0, 2) };
+}
+
+const ID_LETTERS = 'abcdefghijklmnopqrstuvwxyz0123456789';
+
+/**
+ * The id of an exercise: 6 letters and digits from a seed that is used once, such as the course, the run and the
+ * place in the draft. From a seed and not from chance, so that a run that is read again gives the same course.
+ */
+export function newItemId(seed: string): string {
+  let hash = 0x81_1c_9d_c5;
+  for (const letter of seed) hash = Math.imul(hash ^ (letter.codePointAt(0) ?? 0), 0x01_00_01_93) >>> 0;
+  return Array.from({ length: 6 }, (_, place) => ID_LETTERS.charAt(Math.floor(hash / ID_LETTERS.length ** place) % ID_LETTERS.length)).join('');
 }
 
 function storedItem(id: string, item: ItemDraft) {
-  const { situation, meaning, why, wrong } = item;
-  const seen = { id, situation, meaning, why, wrong };
+  const { before, situation, meaning, why, wrong, other } = item;
+  const seen = { id, before, situation, meaning, why, wrong, other };
   switch (item.type) {
     case 'choose':
       return { ...seen, type: item.type, sentence: item.sentence, hint: item.hint, answers: [item.answer] };
@@ -47,12 +61,21 @@ function storedItem(id: string, item: ItemDraft) {
   }
 }
 
-/** Every fault that code can see: what the checker finds, and what the stored file would refuse. */
+/** What the stored file would refuse. */
+export function formatFaults(item: ItemDraft): string[] {
+  // The id of a draft is its place. The stored one is made later, so a sound one stands in here.
+  const stored = ownItemSchema.safeParse(storedItem('aaaaaa', item));
+  return stored.success ? [] : stored.error.issues.map((issue) => `"${issue.path.join('.')}" does not fit: ${issue.message}`);
+}
+
+/**
+ * Every fault that code can see: what the stored file would refuse, and what the checker finds. In this order,
+ * because the file bounds the work of the checker.
+ */
 export function itemFaults({ id, item, wish, mistakes }: { id: string; item: ItemDraft; wish: Pick<CourseWish, 'lang' | 'explainIn'>; mistakes: readonly string[] }): string[] {
-  const faults = faultsOf({ exercise: toExercise({ id, item, explainIn: wish.explainIn }), lang: wish.lang, mistakes });
-  const stored = ownItemSchema.safeParse(storedItem(id, item));
-  if (stored.success) return faults;
-  return [...faults, ...stored.error.issues.map((issue) => `"${issue.path.join('.')}" does not fit: ${issue.message}`)];
+  const faults = formatFaults(item);
+  if (faults.length > 0) return faults;
+  return faultsOf({ exercise: toExercise({ id, item, explainIn: wish.explainIn }), lang: wish.lang, mistakes });
 }
 
 export function toOwnItem(id: string, item: ItemDraft): OwnItem {
@@ -74,7 +97,7 @@ function fits<Value>(schema: { safeParse: (value: Value) => { success: boolean }
 
 /** null when the part cannot be stored: too few exercises, or a rule that does not fit the file. */
 export function toOwnPart({ number, title, goal, draft, items }: PartInput): OwnPart | null {
-  const { rule, dialogue } = draft;
+  const { rule } = draft;
   const table = rule.table === null ? null : { head: rule.table.head, rows: rule.table.rows.slice(0, 10) };
   const part = {
     id: `p${number}`,
@@ -90,38 +113,67 @@ export function toOwnPart({ number, title, goal, draft, items }: PartInput): Own
     mistakes: draft.mistakes.slice(0, 8).map(({ id, say }) => ({ id: mistakeId(id), say: say.slice(0, 400) })),
     words: draft.words.filter((word) => fits(ownWordSchema, word)).slice(0, 16),
     items: items.slice(0, ITEMS_PER_PART.max),
-    dialogue: dialogue !== null && fits(ownDialogueSchema, dialogue) ? dialogue : null,
   };
   const read = ownPartSchema.safeParse(part);
   return read.success ? read.data : null;
+}
+
+/** null when there is none, or when it does not fit the file. */
+export function toOwnDialogue(dialogue: PartDraft['dialogue']): OwnCourse['dialogue'] {
+  return dialogue !== null && fits(ownDialogueSchema, dialogue) ? dialogue : null;
 }
 
 export interface CourseInput {
   courseId: string;
   day: string;
   wish: Pick<CourseWish, 'lang' | 'explainIn'>;
-  head: Pick<PlanDraft, 'title' | 'goal' | 'name' | 'level' | 'assumes'>;
+  head: Pick<PlanDraft, 'title' | 'goal' | 'name' | 'level' | 'assumes' | 'notHere' | 'tags' | 'rough'>;
   parts: readonly OwnPart[];
-  madeBy: { advanced: string; fast: string | null; promptVersion: number };
-  checked: { solvedBlind: number; changed: number; dropped: number };
+  dialogue: OwnCourse['dialogue'];
+  madeBy: Pick<OwnCourse['madeBy'], 'advanced' | 'fast' | 'how' | 'promptVersion'>;
+  checked: OwnCourse['checked'];
 }
 
 function bytesOf(course: OwnCourse): number {
   return new TextEncoder().encode(JSON.stringify(course)).length;
 }
 
-/** What a course that is too large gives up, in this order: dialogues, word lists, then the last exercises. */
+/** What a course that is too large gives up, in this order: word lists, the last exercises, then the dialogue. */
 function smaller(course: OwnCourse): OwnCourse | null {
-  const { parts } = course;
-  if (parts.some((part) => part.dialogue !== null)) return { ...course, parts: parts.map((part) => Object.assign({}, part, { dialogue: null })) };
+  const { parts, checked } = course;
   if (parts.some((part) => part.words.length > 0)) return { ...course, parts: parts.map((part) => Object.assign({}, part, { words: [] })) };
   const longest = Math.max(...parts.map((part) => part.items.length));
-  if (longest <= ITEMS_PER_PART.min) return null;
-  return { ...course, parts: parts.map((part) => Object.assign({}, part, { items: part.items.slice(0, longest - 1) })) };
+  if (longest <= ITEMS_PER_PART.min) return course.dialogue === null ? null : { ...course, dialogue: null };
+  const shorter = parts.map((part) => Object.assign({}, part, { items: part.items.slice(0, longest - 1) }));
+  const lost = parts.reduce((sum, part, index) => sum + part.items.length - (shorter[index]?.items.length ?? 0), 0);
+  return {
+    ...course,
+    parts: shorter,
+    checked: { ...checked, solvedBlind: Math.max(0, checked.solvedBlind - lost), dropped: checked.dropped + lost },
+  };
+}
+
+/** A mistake id that two parts share gets a number in the later one, with the wrong answers that name it. */
+export function withOwnMistakeIds(parts: readonly OwnPart[]): OwnPart[] {
+  const taken = new Set<string>();
+  return parts.map((part) => {
+    const renamed = new Map<string, string>();
+    const mistakes = part.mistakes.map((mistake) => {
+      let next = mistake.id;
+      for (let number = 2; taken.has(next); number += 1) next = `${mistake.id.slice(0, 36)}-${number}`;
+      taken.add(next);
+      renamed.set(mistake.id, next);
+      return Object.assign({}, mistake, { id: next });
+    });
+    const items = part.items.map((item) =>
+      Object.assign({}, item, { wrong: item.wrong.map((entry) => ({ answer: entry.answer, mistake: renamed.get(entry.mistake) ?? entry.mistake })) }),
+    );
+    return Object.assign({}, part, { mistakes, items });
+  });
 }
 
 /** The finished course, read through the schema of the stored file. null when it cannot be stored. */
-export function buildCourse({ courseId, day, wish, head, parts, madeBy, checked }: CourseInput): OwnCourse | null {
+export function buildCourse({ courseId, day, wish, head, parts, dialogue, madeBy, checked }: CourseInput): OwnCourse | null {
   const read = ownCourseSchema.safeParse({
     schema: 1,
     kind: OWN_COURSE_KIND,
@@ -134,9 +186,14 @@ export function buildCourse({ courseId, day, wish, head, parts, madeBy, checked 
     goal: head.goal.trim().slice(0, 200),
     name: head.name.trim().slice(0, 120),
     assumes: head.assumes.filter((line) => line.trim() !== '').slice(0, 5).map((line) => line.trim().slice(0, 160)),
-    parts,
+    tags: [...new Set(head.tags.map((tag) => tag.trim().toLowerCase().slice(0, 30)))].filter((tag) => tag !== '').slice(0, 6),
+    notHere: head.notHere.trim().slice(0, 200),
+    rough: head.rough,
+    from: null,
+    parts: withOwnMistakeIds(parts),
+    dialogue,
     madeBy: { ...madeBy, day },
-    checked: { ...checked, readBy: null },
+    checked,
   });
   return read.success ? fitCourse(read.data) : null;
 }
@@ -147,8 +204,6 @@ export function fitCourse(whole: OwnCourse): OwnCourse | null {
   while (course !== null && bytesOf(course) > OWN_COURSE_BYTES) course = smaller(course);
   return course;
 }
-
-const ID_LETTERS = 'abcdefghijklmnopqrstuvwxyz0123456789';
 
 /** 16 random letters and digits. */
 export function newCourseId(random: () => number): string {

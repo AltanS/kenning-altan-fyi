@@ -20,13 +20,20 @@ function optionsOf(part: string): string[] {
   return [part];
 }
 
+const PARTS = /(\([^()]*\)|\[[^[\]]*\])/u;
+
+/** How many answers a pattern stands for, without writing them out. Cheap, also for a pattern that is far too wide. */
+export function countVariants(pattern: string): number {
+  return pattern.split(PARTS).reduce((product, part) => product * optionsOf(part).length, 1);
+}
+
 /**
  * Key pattern: "(x)" is optional, "[a|b]" is a choice, no nesting. Returns every full answer.
  * The first one is the model answer: optional parts left out, first choices taken.
  */
 export function expand(pattern: string, lang: Lang): string[] {
   let variants = [''];
-  for (const part of pattern.split(/(\([^()]*\)|\[[^[\]]*\])/u)) {
+  for (const part of pattern.split(PARTS)) {
     const options = optionsOf(part);
     variants = variants.flatMap((head) => options.map((option) => head + option));
     if (variants.length > MAX_VARIANTS) throw new Error(`More than ${MAX_VARIANTS} variants: ${pattern}`);

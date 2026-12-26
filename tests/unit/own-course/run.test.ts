@@ -18,7 +18,7 @@ describe('the run of a course', () => {
 
     assert.deepEqual(asked, ['plan', 'part:1.1', 'solve:1.1.1']);
     assert.equal(ownCourseSchema.parse(course).parts[0]?.items.length, 10);
-    assert.deepEqual(course.checked, { solvedBlind: 10, changed: 0, dropped: 0, readBy: null });
+    assert.deepEqual(course.checked, { solvedBlind: 10, changed: 0, dropped: 0, checks: ['code', 'solved'], keptAgainst: 0 });
     assert.ok(Math.abs(state.spentUsd - 0.03) < 1e-9);
   });
 
@@ -67,7 +67,7 @@ describe('the run of a course', () => {
 
     assert.equal(asked.at(-1), 'solve:1.1.3');
     assert.equal(course.parts[0]?.items.length, 9);
-    assert.deepEqual(course.checked, { solvedBlind: 9, changed: 0, dropped: 1, readBy: null });
+    assert.deepEqual(course.checked, { solvedBlind: 9, changed: 0, dropped: 1, checks: ['code', 'solved'], keptAgainst: 0 });
   });
 
   it('writes a part with too few exercises once more, then says that it failed', async () => {

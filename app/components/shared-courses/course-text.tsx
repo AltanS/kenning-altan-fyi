@@ -25,6 +25,7 @@ function ItemText({ item }: { item: OwnItem }) {
       <p className="font-mono text-xs text-muted-foreground">
         {item.id}, {item.type}
       </p>
+      {item.before !== null && <Line label="Before">{`${item.before.who}: ${item.before.text} = ${item.before.meaning}`}</Line>}
       {item.situation !== null && <Line label="Situation">{item.situation}</Line>}
       <Line label="Meaning">{item.meaning}</Line>
       {(item.type === 'gap' || item.type === 'choose') && <Line label="Sentence">{item.sentence}</Line>}
@@ -32,6 +33,7 @@ function ItemText({ item }: { item: OwnItem }) {
       {item.type === 'order' && <Line label="Chips">{item.chips.join(' / ')}</Line>}
       <Line label="Right">{item.answers.join(' / ')}</Line>
       {item.wrong.length > 0 && <Line label="Wrong">{item.wrong.map(({ answer, mistake }) => `${answer} (${mistake})`).join(' / ')}</Line>}
+      {item.other.length > 0 && <Line label="Other">{item.other.map(({ answer, says }) => `${answer} = ${says}`).join(' / ')}</Line>}
       {item.why !== null && <Line label="Why">{item.why}</Line>}
     </li>
   );
@@ -53,7 +55,7 @@ function RuleText({ rule }: { rule: OwnPart['rule'] }) {
 }
 
 function PartText({ part }: { part: OwnPart }) {
-  const { id, title, goal, rule, mistakes, words, items, dialogue } = part;
+  const { id, title, goal, rule, mistakes, words, items } = part;
   return (
     <section className="space-y-2 border-t pt-4">
       <h4 className="font-semibold">
@@ -72,33 +74,36 @@ function PartText({ part }: { part: OwnPart }) {
           <ItemText key={item.id} item={item} />
         ))}
       </ul>
-      {dialogue !== null && (
-        <Line label={`Dialogue, ${dialogue.title}`}>
-          {[dialogue.setting, ...dialogue.lines.map(({ who, text, meaning }) => `${who}: ${text} = ${meaning}`)].join('\n')}
-        </Line>
-      )}
     </section>
   );
 }
 
 export function CourseText({ course }: { course: OwnCourse }) {
-  const { goal, name, assumes, parts, madeBy, checked } = course;
+  const { goal, name, assumes, tags, notHere, rough, parts, dialogue, madeBy, checked } = course;
   return (
     <div className="space-y-4 text-sm">
       <div className="space-y-1">
         <Line label="Goal">{goal}</Line>
         <Line label="Topic">{name}</Line>
         {assumes.length > 0 && <Line label="Assumes">{assumes.join('\n')}</Line>}
+        {tags.length > 0 && <Line label="Tags">{tags.join(', ')}</Line>}
+        {notHere !== '' && <Line label="Not in this course">{notHere}</Line>}
+        {rough && <Line label="Marked">rough words</Line>}
         <Line label="Made by">
           {madeBy.advanced}, checked by {madeBy.fast ?? 'no second model'}, on {madeBy.day}, prompt {madeBy.promptVersion}
         </Line>
         <Line label="Checks, as the sender says">
-          {checked.solvedBlind} solved without the key, {checked.changed} changed, {checked.dropped} dropped
+          {checked.solvedBlind} solved without the key, {checked.changed} changed, {checked.dropped} dropped, {checked.keptAgainst} kept against the second reader
         </Line>
       </div>
       {parts.map((part) => (
         <PartText key={part.id} part={part} />
       ))}
+      {dialogue !== null && (
+        <Line label={`Dialogue, ${dialogue.title}`}>
+          {[dialogue.setting, ...dialogue.lines.map(({ who, text, meaning }) => `${who}: ${text} = ${meaning}`)].join('\n')}
+        </Line>
+      )}
     </div>
   );
 }

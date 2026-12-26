@@ -51,6 +51,10 @@ function checkWritten(item: ExerciseItem, typed: string, { lang, knownForms, nud
   if (exact !== undefined) return verdict({ kind: 'correct', slip: null }, exact.key);
 
   const closest = closestKey({ keys, typed, lang });
+  // Before the named mistakes and the tolerated slips: this text is right language, so it is neither.
+  const given = new Set(readings(typed, lang));
+  const other = (item.other ?? []).find((entry) => expand(entry.answer, lang).some((answer) => given.has(normalise(answer, lang))));
+  if (other !== undefined) return { kind: 'nudge', reason: { says: other.says } };
   const named = findWrong({ wrong: item.wrong, typed, lang, loosely: false });
   if (named !== null) return verdict({ kind: 'miss', errorTag: named.tag }, closest);
 
@@ -82,7 +86,7 @@ function writtenForms({ item, typed, lang }: { item: ExerciseItem; typed: string
   if (lower.startsWith(stem)) return [text, joined];
   const variants = (patterns: string[]): string[] => patterns.flatMap((pattern) => expand(pattern, lang));
   const accepted = variants(item.accepted);
-  const named = variants(item.wrong.map((wrong) => wrong.answer));
+  const named = variants([...item.wrong, ...(item.other ?? [])].map((entry) => entry.answer));
   // The stem is printed, so nobody writes an article after it as an ending: "die Tür" after "T" is the whole word.
   // An item with an article in one of its answers asks for it, and there "a teachers" stays what it is.
   const bare = withoutArticle(text, lang);
@@ -97,6 +101,7 @@ function writtenForms({ item, typed, lang }: { item: ExerciseItem; typed: string
 
 /** How good a reading is for the learner. A right reading always beats a wrong one. */
 function rankOf(result: CheckResult): number {
+  if (result.kind === 'nudge' && result.reason instanceof Object) return 1.5;
   if (result.kind === 'nudge') return result.reason === 'empty' ? 6 : 4;
   if (result.verdict.kind === 'correct') return result.verdict.slip === null ? 0 : 1;
   if (result.verdict.kind === 'not-checked') return 3;
