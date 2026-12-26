@@ -30,23 +30,19 @@
  *   `enqueueExplain` in the same transaction as the ledger row and before any
  *   job is sent. That row exists by default, not by a decision the reader
  *   takes; the name shown beside a public question is the part they switch on.
- *   See `app/lib/translation/explain-enqueue.server.ts`,
- *   `app/models/explanation-authorship.server.ts` and
- *   `drizzle/schema/explanation-authorship.ts`.
+ *   See `drizzle/schema/explanation-authorship.ts`.
+ *
+ * NOTHING SENDS SUCH A JOB ANY MORE. The worker still knows the shape, for one
+ * that was queued before the explain route ended.
  *
  * THE QUESTION AS TYPED IS NOT IN THE PAYLOAD, AND THAT IS NOT A PRIVACY POINT.
  *   The job reads it from its own row, which already holds it. Carrying it here
  *   too would mean the queue and the row could disagree about what was asked,
  *   and the row is the one a reader is served from.
  *
- * WHY THIS IS ITS OWN MODULE, RATHER THAN LIVING IN `explain-enqueue.server`
- *   The same two reasons `phrase-job-payload.ts` gives. `#app/workflows/types`
- *   needs this shape for the workflow's context and `explain-enqueue.server`
- *   needs `WORKFLOW_TYPES` from that module, so defining it on either side makes
- *   an evaluation cycle, and the loser of a cycle reads a still uninitialised
- *   binding and throws at module load. And `explain-enqueue.server` reaches the
- *   orchestrator, and through it the database pool, which connects at import,
- *   while the unit tier runs with no database.
+ * WHY THIS IS ITS OWN MODULE. The two reasons `phrase-job-payload.ts` gives: it
+ *   breaks an evaluation cycle with `#app/workflows/types`, and the unit tier can
+ *   read it without a database.
  *
  * NO SERVER IMPORTS BELONG HERE.
  */

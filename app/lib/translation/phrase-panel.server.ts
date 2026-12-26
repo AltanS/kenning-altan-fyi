@@ -1,112 +1,26 @@
 /**
- * What the search pane says about a typed SENTENCE, and whether asking a model
- * for one is the right move.
+ * Whether asking a model for a typed SENTENCE is the right move, and the asking.
+ *
+ * ONLY THE OWNER'S KEY REACHES THIS FILE, through `translate-request.server.ts`
+ * and the CLI. No screen and no route of a reader starts a run any more.
  *
  * THE SPLIT IS THE SAME ONE `panel.server.ts` MAKES, AND FOR THE SAME REASON.
- *   `resolvePhrasePanel` READS and never enqueues, so the polling route can call
- *   it every three seconds without queueing a fresh job on every poll.
- *   `resolveTriggeredPhrasePanel` is the half that may start work, and the
- *   loader calls it once per search. Folding the two together is how a reader
- *   who waits a minute pays for twenty runs of one sentence.
- *
- * IT ANSWERS THE SAME UNION THE WORD PATH ANSWERS, AND THAT IS A PRODUCT RULE,
- * NOT A CONVENIENCE.
- *   A reader must not be able to tell which branch answered them. The pane has
- *   exactly five states and renders one component; a phrase-shaped panel type
- *   would mean a second component, a second set of sentences, and two features
- *   that drift. So `ready` here carries one row, whose `lemma` is the translated
- *   sentence.
- *
- * THE CACHE IS READ FIRST AND WINS OUTRIGHT. A sentence with an answer is
- * `ready` even when a later attempt failed, because the reader is served the
- * answer and does not care that some retry went wrong afterwards. That is the
- * same shape as the word path reading the corpus before the run ledger.
+ *   `resolvePhrasePanel` in `phrase-panel-read.server.ts` READS and never
+ *   enqueues. `resolveTriggeredPhrasePanel` is the half that may start work, and
+ *   a caller runs it once per question.
  *
  * THE DATABASE IS A PARAMETER, NEVER AN IMPORT.
  */
 
 import { isBudgetExhausted } from '#app/lib/abuse/budget.server';
 import { checkTriggerRateLimit } from '#app/lib/abuse/rate-limit.server';
-import { isServedLanguage, type LanguageCode } from '#app/lib/dictionary/detect-language';
-import { normalizeQuery } from '#app/lib/dictionary/normalize';
 import type { DictionaryDb } from '#app/lib/dictionary/queries.server';
 import { MAX_PHRASE_RUNS_PER_DAY, PHRASE_MAX_CHARS } from '#app/lib/translation/limits';
+import type { TranslationPanel, TranslationRefusal } from '#app/lib/translation/panel-read.server';
 import { enqueuePhrase } from '#app/lib/translation/phrase-enqueue.server';
-import type { TranslationPanel, TranslationRefusal } from '#app/lib/translation/panel.server';
-import type { TranslationRow } from '#app/lib/translation/translations-query.server';
-import { countPhraseRunsToday, latestPhrase, latestPhraseAnswer } from '#app/models/phrase-runs.server';
+import { resolvePhrasePanel, type PhrasePanelKey } from '#app/lib/translation/phrase-panel-read.server';
+import { countPhraseRunsToday } from '#app/models/phrase-runs.server';
 import { PHRASE_PROMPT_VERSION } from '#app/prompts/phrase/version';
-
-export type { TranslationPanel } from '#app/lib/translation/panel.server';
-
-/** Which sentence, in which direction. */
-export interface PhrasePanelKey {
-  /** The text as the reader typed it, trimmed. It is what a new run would translate. */
-  sourceText: string;
-  /** The folded form, `normalizeQuery(sourceText, from).normalized`, which is the cache key. */
-  sourceNormalized: string;
-  from: LanguageCode;
-  to: LanguageCode;
-}
-
-/**
- * One answered sentence, in the shape the pane already renders.
- *
- * `pos` IS NULL AND `generated` IS TRUE, both by construction. A sentence has no
- * part of speech, and every sentence on this path was written by a model, so
- * neither field is ever anything else.
- *
- * `translationId` CARRIES THE `phrase_translations` ROW ID, WHICH IS NOT AN EDGE
- * ID. Votes point at a dictionary edge, and there is no edge behind a sentence,
- * so the vote control must not be offered on a phrase answer. The id is carried
- * anyway because it identifies the row a reader is looking at, which is what a
- * report or a retraction would need. The counters are zero and the reader's own
- * vote is null for the same reason: nobody can vote on this.
- *
- * `note` IS NULL, AND NOT BECAUSE IT IS MISSING. The note says when one word is
- * used rather than another, and a sentence has no other word to be chosen over.
- */
-function toRow(id: string, translation: string): TranslationRow {
-  return {
-    translationId: id,
-    lemma: translation,
-    pos: null,
-    confidence: null,
-    note: null,
-    generated: true,
-    up: 0,
-    down: 0,
-    myVote: null,
-  };
-}
-
-/**
- * Read the cache and the ledger, and say where this sentence stands.
- *
- * IT NEVER ENQUEUES AND IT NEVER REFUSES. It holds no request, so it cannot ask
- * the rate limiter anything, and it starts nothing, so it has nothing to refuse.
- *
- * @param db The database handle.
- * @param key The sentence and the direction.
- * @returns One of `ready`, `translating`, `failed`, `budget` or `none`.
- */
-export async function resolvePhrasePanel(db: DictionaryDb, key: PhrasePanelKey): Promise<TranslationPanel> {
-  const answered = await latestPhraseAnswer(db, key);
-  if (answered !== null && answered.translationText !== null) {
-    return { state: 'ready', translations: [toRow(answered.id, answered.translationText)] };
-  }
-
-  const row = await latestPhrase(db, key);
-  if (row === null) return { state: 'none' };
-  if (row.status === 'pending') return { state: 'translating' };
-  if (row.status === 'failed') return { state: 'failed', canRetry: true, error: row.error };
-  if (row.status === 'budget') return { state: 'budget', reason: 'budget' };
-  // `ok` with no text: the check above already returned for every readable
-  // answer, so this is a row the writer left empty. It is treated as "nothing is
-  // coming", exactly like a sentence nobody has ever asked about, and the
-  // trigger half decides what to do next.
-  return { state: 'none' };
-}
 
 export interface ResolveTriggeredPhrasePanelParams extends PhrasePanelKey {
   /** The screen's own request. The rate limiter reads its cookie and its address. */
@@ -116,8 +30,8 @@ export interface ResolveTriggeredPhrasePanelParams extends PhrasePanelKey {
    *
    * `false`, the search path: a failed sentence stays failed, so one provider
    * outage does not re-queue a job on every reload.
-   * `true`, the retry button: the reader asked, so the failure is stepped over
-   * and the guards decide.
+   * `true`: somebody asked again on purpose, so the failure is stepped over and
+   * the guards decide. No caller passes it today, see `panel.server.ts`.
    */
   retry?: boolean;
 }
@@ -195,27 +109,4 @@ async function refusePhrase(db: DictionaryDb, request: Request, sourceText: stri
   if ((await countPhraseRunsToday(db)) >= MAX_PHRASE_RUNS_PER_DAY) return 'daily-cap';
   if (await isBudgetExhausted()) return 'budget';
   return null;
-}
-
-/**
- * The key one polling request is about, read out of its query string.
- *
- * IT IS HERE RATHER THAN IN EACH ROUTE so the poll and the retry fold the text
- * the SAME way. Two copies of this would be two cache keys, and the second one
- * would miss every row the first one wrote while looking exactly right.
- *
- * @param url The request's URL. `q` is the text, `from` and `to` the direction.
- * @returns The key, or null when the text is empty or a language is not served.
- *   Null is not an error: a stale poll is an ordinary thing, and the route
- *   answers it with the same panel it would give an unknown word.
- */
-export function phraseKeyFromRequest(url: URL): PhrasePanelKey | null {
-  const raw = url.searchParams.get('q')?.trim() ?? '';
-  const from = url.searchParams.get('from');
-  const to = url.searchParams.get('to');
-  if (raw === '' || !isServedLanguage(from) || !isServedLanguage(to)) return null;
-
-  const normalized = normalizeQuery(raw, from).normalized;
-  if (normalized === '') return null;
-  return { sourceText: raw, sourceNormalized: normalized, from, to };
 }

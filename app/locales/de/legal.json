@@ -12,12 +12,16 @@
     "notFoundBody": "Diese Seite gibt es nicht.",
     "failedTitle": "Etwas ist schiefgegangen",
     "failedBody": "Die Seite konnte nicht geladen werden. Versuchen Sie es gleich noch einmal.",
+    "goneTitle": "Diese Seiten gibt es nicht mehr",
+    "goneBody": "Kenning veröffentlicht keine Fragen und Antworten mehr.",
     "back": "Zur Startseite"
   },
   "meta": {
     "imprintTitle": "Impressum",
     "privacyTitle": "Datenschutzerklärung",
-    "termsTitle": "Nutzungsbedingungen"
+    "termsTitle": "Nutzungsbedingungen",
+    "sourcesTitle": "Quellen",
+    "sourcesDescription": "Von wem stammt, was Kenning zeigt und ausführt, und unter welcher Lizenz es steht."
   },
   "imprint": {
     "title": "Impressum",
@@ -131,7 +135,7 @@
     "s4Heading": "4. Maschinell erstellte Inhalte",
     "s4Body": "Die Kurse, der Sprachführer und die Wortliste wurden mit KI-Modellen geschrieben. Programme und andere KI-Modelle haben sie geprüft, aber kein Mensch. Erklärungen aus der alten App wurden von einem Sprachmodell geschrieben und nicht von einem Menschen geprüft. Übersetzungen kommen von einem Übersetzungsprogramm. All das kann fehlerhaft sein. Es stellt keinerlei rechtliche, medizinische, finanzielle oder sonstige fachliche Beratung dar; wesentliche Angaben sollten Sie stets eigenständig prüfen.",
     "s5Heading": "5. Inhalte, Lizenzen und Urheberangaben",
-    "s5Body1": "Der Text der Kurse, der Sprachführer und die Wortliste stammen von uns und stehen unter der MIT-Lizenz. Beispielsätze in den Kursen stammen von Tatoeba unter der Lizenz Creative Commons Attribution 2.0 France. Einige davon stehen unter CC0. Die heruntergeladenen Dateien nennen den Autor jedes Satzes. Der Übersetzer Bergamot und seine Sprachdateien stammen von Mozilla und stehen unter der Mozilla Public License 2.0.",
+    "s5Body1": "Der Text der Kurse, der Sprachführer und die Wortliste stammen von uns und stehen unter der MIT-Lizenz. Beispielsätze beim Üben stammen von Tatoeba unter der Lizenz Creative Commons Attribution 2.0 France. Einige davon stehen unter CC0. Die heruntergeladenen Dateien nennen den Autor jedes Satzes. Der Übersetzer Bergamot und seine Sprachdateien stammen von Mozilla und stehen unter der Mozilla Public License 2.0.",
     "s5Body2": "Das gemeinsame Wörterbuch auf unserem Server basiert ausschließlich auf frei lizenzierten Quellen. Seine Beispielsätze stammen von Tatoeba unter der Lizenz Creative Commons Attribution 2.0 France und seine Wortdaten von Wikidata Lexemes unter der Creative Commons CC0-Verzichtserklärung zur Gemeinfreiheit. Die Seite zu den Urheberangaben auf dieser Website nennt jede Quelle dieses Wörterbuchs, ihre Lizenz und ihre Version.",
     "s5Body3": "Wenn Sie Inhalte dieser Website weiterverwenden, die einer Lizenz mit Namensnennungspflicht unterliegen, müssen Sie diese Urheberangaben übernehmen und die Lizenz nennen. Diese Verpflichtung ergibt sich aus der ursprünglichen Lizenz und kann von uns nicht erlassen werden.",
     "s6Heading": "6. Ihre gespeicherten Daten",
@@ -148,5 +152,32 @@
     "s11Heading": "11. Anwendbares Recht",
     "s11Body": "Es gilt deutsches Recht. Wenn Sie Verbraucher sind, entzieht Ihnen dies nicht den Schutz der zwingenden Rechtsvorschriften des Landes, in dem Sie Ihren gewöhnlichen Aufenthalt haben. Wir sind weder bereit noch verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.",
     "attributionLink": "Wörterbuchquellen, Lizenzen und Versionen anzeigen"
+  },
+  "sources": {
+    "title": "Quellen und Lizenzen",
+    "intro": "Diese Seite nennt, was Kenning Ihnen zeigt und was auf Ihrem Gerät läuft. Sie sagt, von wem es stammt und unter welcher Lizenz es steht.",
+    "creditLabel": "Von",
+    "licenceLabel": "Lizenz",
+    "websiteLabel": "Website",
+    "content": {
+      "title": "Kurse, Gespräche, Sprachführer und Wortliste",
+      "body": "Diese Texte haben KI-Modelle geschrieben. Programme und andere KI-Modelle haben sie geprüft, aber kein Mensch. Sie können Fehler enthalten."
+    },
+    "sentences": {
+      "title": "Beispielsätze beim Üben",
+      "body": "Diese Sätze und ihre Übersetzungen stammen von Tatoeba, einer offenen Sammlung. Bei jedem Satz steht der Name des Autors. Einige Sätze stehen unter CC0."
+    },
+    "translator": {
+      "title": "Übersetzer",
+      "body": "Hat Ihr Browser keinen eigenen Übersetzer, übersetzt Kenning mit Bergamot und dessen Sprachdateien. Beides stammt von Mozilla und läuft auf Ihrem Gerät. Den Quellcode finden Sie auf der Website unten."
+    },
+    "fonts": {
+      "title": "Schriften",
+      "body": "Kenning lädt diese Schriften vom eigenen Server."
+    },
+    "oldApp": {
+      "title": "Wörter aus der alten App",
+      "body": "Wörter, Erklärungen und Räume aus der alten App behalten ihren Text. Das alte Wörterbuch nutzte Wikidata. Einige seiner Einträge und alle Erklärungen und Räume haben Sprachmodelle geschrieben, und kein Mensch hat sie geprüft. Wenn Sie in der alten App eine Wörterbuchdatei hinzugefügt haben, stammt sie von WikDict."
+    }
   }
 }

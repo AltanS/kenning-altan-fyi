@@ -320,13 +320,8 @@ describe('a room belongs to its owner', () => {
     apiArgs.context.set(userContext, { id: other.userId, email: other.email, isSuperadmin: false });
     assert.equal(await refusedStatus(() => apiRoomLoader({ ...apiArgs, pattern: '/api/rooms/:id' })), 404);
 
-    const retryRequest = new Request(`https://kenning.altan.fyi/api/rooms/${roomId}/retry`, { method: 'POST' });
-    const retryArgs = routeArgs(retryRequest, roomId);
-    retryArgs.context.set(userContext, { id: other.userId, email: other.email, isSuperadmin: false });
-    assert.equal(
-      await refusedStatus(() => apiRetryAction({ ...retryArgs, pattern: '/api/rooms/:id/retry' })),
-      404,
-    );
+    // Nobody can retry a room any more, so the stranger learns nothing from this one.
+    assert.equal(apiRetryAction().status, 410);
 
     const room = await getOwnedRoom(db, { userId: mine.userId, roomId });
     assert.equal(room?.attempt, 1, 'a stranger must start nothing');

@@ -117,9 +117,8 @@ mock.module('#app/lib/translation/enqueue.server', {
   },
 });
 
-const { resolveTranslationPanel, resolveTriggeredTranslationPanel } = await import(
-  '#app/lib/translation/panel.server'
-);
+const { resolveTranslationPanel } = await import('#app/lib/translation/panel-read.server');
+const { resolveTriggeredTranslationPanel } = await import('#app/lib/translation/panel.server');
 const { MAX_TRANSLATION_RUNS_PER_DAY } = await import('#app/lib/translation/limits');
 
 // SAFETY: every read this module performs is faked above, so the handle is

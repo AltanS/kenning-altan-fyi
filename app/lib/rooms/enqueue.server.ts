@@ -5,8 +5,7 @@
  * ride along. See `job-payload.ts`.
  *
  * THE ORCHESTRATOR IMPORT IS DYNAMIC, to cut the module graph edge from a route
- * to the operation handlers and their prompt files. See
- * `app/lib/translation/explain-enqueue.server.ts`.
+ * to the operation handlers and their prompt files.
  */
 
 import { WorkflowError } from '@sprqvntrs/workflows';

@@ -12,12 +12,16 @@
     "notFoundBody": "This page does not exist.",
     "failedTitle": "Something went wrong",
     "failedBody": "The page could not be loaded. Try again in a moment.",
+    "goneTitle": "These pages have ended",
+    "goneBody": "Kenning does not publish questions and answers any more.",
     "back": "Back to the start page"
   },
   "meta": {
     "imprintTitle": "Imprint",
     "privacyTitle": "Privacy Policy",
-    "termsTitle": "Terms of Service"
+    "termsTitle": "Terms of Service",
+    "sourcesTitle": "Sources",
+    "sourcesDescription": "Who made what Kenning shows and runs, and under which licence."
   },
   "imprint": {
     "title": "Imprint (Impressum)",
@@ -131,7 +135,7 @@
     "s4Heading": "4. Machine generated content",
     "s4Body": "The courses, the phrasebook, and the word list were written with AI models. Programs and other AI models checked them, but no person did. Explanations from the old app were written by a language model and were not reviewed by a person. Translations come from a translation program. All of this can be wrong. It is not legal, medical, financial, or professional advice of any kind, and you should check anything that matters.",
     "s5Heading": "5. Content, licences, and attribution",
-    "s5Body1": "The text of the courses, the phrasebook, and the word list is ours and is open under the MIT licence. Example sentences in the courses come from Tatoeba under the Creative Commons Attribution 2.0 France licence. Some of them are under CC0. The downloaded files name the author of each sentence. The Bergamot translator and its language files come from Mozilla under the Mozilla Public License 2.0.",
+    "s5Body1": "The text of the courses, the phrasebook, and the word list is ours and is open under the MIT licence. Example sentences in Practice come from Tatoeba under the Creative Commons Attribution 2.0 France licence. Some of them are under CC0. The downloaded files name the author of each sentence. The Bergamot translator and its language files come from Mozilla under the Mozilla Public License 2.0.",
     "s5Body2": "The shared dictionary on our server is built from openly licensed sources only. Its example sentences come from Tatoeba under the Creative Commons Attribution 2.0 France licence, and its word data comes from Wikidata Lexemes under the Creative Commons CC0 public domain dedication. The attribution page on the site names every source of this dictionary, its licence, and its version.",
     "s5Body3": "If you reuse content from this site that came from an attribution licence, you must carry that attribution with it, and you must name the licence. That obligation comes from the source licence and we cannot waive it for you.",
     "s6Heading": "6. What you save",
@@ -148,5 +152,32 @@
     "s11Heading": "11. Governing law",
     "s11Body": "German law applies. If you are a consumer, this does not remove the protection of mandatory law in the country where you live. We are neither willing nor obliged to take part in proceedings before a consumer arbitration board.",
     "attributionLink": "View dictionary sources, licences, and versions"
+  },
+  "sources": {
+    "title": "Sources and licences",
+    "intro": "This page names what Kenning shows you and what it runs on your device. It says who made it and which licence it has.",
+    "creditLabel": "Made by",
+    "licenceLabel": "Licence",
+    "websiteLabel": "Website",
+    "content": {
+      "title": "Courses, conversations, phrasebook, and word list",
+      "body": "AI models wrote these texts. Programs and other AI models checked them, but no person did. They can contain mistakes."
+    },
+    "sentences": {
+      "title": "Example sentences in Practice",
+      "body": "These sentences and their translations come from Tatoeba, an open collection. The name of the author stands with each sentence. Some sentences are under CC0."
+    },
+    "translator": {
+      "title": "Translator",
+      "body": "If your browser has no translator of its own, Kenning translates with Bergamot and its language files. Both come from Mozilla and run on your device. The website below has the source code."
+    },
+    "fonts": {
+      "title": "Fonts",
+      "body": "Kenning loads these fonts from its own server."
+    },
+    "oldApp": {
+      "title": "Words from the old app",
+      "body": "Words, explanations, and rooms from the old app keep their text. The old dictionary used Wikidata. Language models wrote some of its entries, all explanations, and all rooms, and no person checked them. If you added a dictionary file in the old app, it comes from WikDict."
+    }
   }
 }

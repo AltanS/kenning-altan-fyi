@@ -521,9 +521,8 @@ export function ServerVoiceControl({ state, onToggle, className }: ServerVoiceCo
           </output>
 
           {/* THE DISCLOSURE. A model wrote these words and the reader is told
-              so, under the same catalogue key the enrichment panel uses. See
-              `app/lib/ai-disclosure.ts`: this is EU AI Act Article 50, not
-              decoration, and it must not be deleted. */}
+              so, under the same catalogue key the enrichment panel uses. This is
+              EU AI Act Article 50, not decoration, and it must not be deleted. */}
           {state.kind === 'transcribed' && (
             <p className="text-xs text-muted-foreground">{t(state.labelKey, { model: state.model })}</p>
           )}

@@ -96,7 +96,8 @@ mock.module('#app/lib/translation/enqueue.server', {
   },
 });
 
-const { resolveTranslationPanel, resolveTriggeredTranslationPanel } = await import('#app/lib/translation/panel.server');
+const { resolveTranslationPanel } = await import('#app/lib/translation/panel-read.server');
+const { resolveTriggeredTranslationPanel } = await import('#app/lib/translation/panel.server');
 const { isDeviceDictionaryDirection, resolveWordTranslationPanel } =
   await import('#app/lib/translation/device-dictionary-gate');
 const { DEVICE_DICTIONARY_COOKIE } = await import('#app/lib/dictionary/device-dictionary-cookie');

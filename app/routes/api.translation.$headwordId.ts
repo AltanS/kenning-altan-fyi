@@ -2,7 +2,7 @@ import type { Route } from './+types/api.translation.$headwordId';
 import { isServedLanguage, type LanguageCode } from '#app/lib/dictionary/detect-language';
 import { entryHeadwordQuery } from '#app/lib/dictionary/entry.server';
 import { createEntryLookups, resolveEntry } from '#app/lib/dictionary/queries.server';
-import { resolveTranslationPanel, type TranslationPanel } from '#app/lib/translation/panel.server';
+import { resolveTranslationPanel, type TranslationPanel } from '#app/lib/translation/panel-read.server';
 import { requireVoterAccount } from '#app/lib/votes/account-gate.server';
 import { getRawDb } from '#drizzle/db';
 

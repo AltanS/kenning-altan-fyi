@@ -41,18 +41,11 @@ const API_V1_PREFIX = '/api/v1/';
 const SESSION_AUTH_PREFIXES = ['/api/v1/auth/', '/api/v1/sync/'] as const;
 
 /**
- * The `/api/v1/*` paths that carry NO credential at all, by design.
+ * The `/api/v1/*` paths that carry NO credential at all.
  *
- * `/api/v1/transcribe` is the voice fallback's server half. Its caller is a
- * browser with no Web Speech API, not an API client, and the product has no
- * account requirement and no payment, so there is no credential for it to
- * send. It is guarded by the shared per-IP and per-session hourly limits and
- * by the daily budget cap instead.
- *
- * THIS ENTRY IS LOAD-BEARING. Without it the guard below answers 401 to every
- * recording before the route runs, and the fallback is dead for exactly the
- * browsers it exists to serve. A stage check caught that on 2026-09-02, and
- * `tests/unit/transcribe.test.ts` now pins it.
+ * `/api/v1/transcribe` took recordings from a browser, which has no key to send.
+ * It has ended and answers 410. An old tab understands that answer, and it must
+ * get it instead of a 401 that asks for a key.
  */
 const CREDENTIAL_FREE_PREFIXES = ['/api/v1/transcribe'] as const;
 
