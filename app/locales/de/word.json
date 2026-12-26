@@ -92,5 +92,11 @@
     "en": {
       "pres": "Gegenwart"
     }
-  }
+  },
+  "sourcePhrasebook": "Sprachführer",
+  "sourcePhrasebookHint": "Von Kenning, immer dieselbe Antwort",
+  "waiting": "Wartet, bis es drankommt",
+  "guessGet": "Maschinelle Vermutung holen",
+  "guessFailed": "Das hat nicht geklappt. Versuche es später noch einmal.",
+  "guessOffline": "Gerade gibt es kein Netzwerk."
 }

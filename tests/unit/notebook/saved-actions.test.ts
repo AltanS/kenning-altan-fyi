@@ -19,16 +19,16 @@ async function seeded(): Promise<{ store: Store; listId: string }> {
 }
 
 async function onlyWord(store: Store) {
-  const page = await loadSavedPage({ store, today: 100 });
-  assert.equal(page.entries.length, 1);
-  return page.entries[0]!.word;
+  const page = await loadSavedPage({ store });
+  assert.equal(page.words.length, 1);
+  return page.words[0]!;
 }
 
 describe('the writes of /saved', () => {
   it('delete takes the star and every list away, and undo brings both back', async () => {
     const { store } = await seeded();
     const undo = await deleteWord({ store, word: await onlyWord(store) });
-    assert.equal((await loadSavedPage({ store, today: 100 })).entries.length, 0);
+    assert.equal((await loadSavedPage({ store })).words.length, 0);
     await undo();
     const word = await onlyWord(store);
     assert.notEqual(word.favorite, null);

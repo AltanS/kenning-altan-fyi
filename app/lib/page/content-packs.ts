@@ -19,7 +19,12 @@ import { conceptSchema, phraseSchema, sceneSchema, tagSchema, unitSchema } from 
 const langSchema = z.enum(LANGS);
 
 /** A concept that a newer pack writes in another way is left out, and the others still answer. */
-const lexiconSchema = z.object({ schema: z.literal(1), version: z.string(), concepts: z.array(z.json()), phrases: z.array(z.json()).default([]) });
+const lexiconSchema = z.object({
+  schema: z.literal(1),
+  version: z.string(),
+  concepts: z.array(z.json()),
+  phrases: z.array(z.json()).default([]),
+});
 const looseConceptSchema = conceptSchema.strip();
 const loosePhraseSchema = phraseSchema.strip();
 

@@ -12,7 +12,10 @@ export interface SpokenAnswer {
  * null for a state that is not an answer.
  */
 export function spokenAnswer(state: RunState): SpokenAnswer | null {
-  if (state.step === 'sentence') return { text: state.answer.text, lang: state.request.to };
+  if (state.step === 'sentence') {
+    const { text, written } = state.answer;
+    return { text: written?.map((line) => line.text).join(' ') ?? text, lang: state.request.to };
+  }
   if (state.step !== 'word') return null;
   const meanings = listMeanings(state.answer).map((meaning) => meaning.gloss);
   const text =

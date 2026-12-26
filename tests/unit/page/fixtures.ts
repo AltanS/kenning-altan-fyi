@@ -1,6 +1,6 @@
 /** A small word list, a reader's dictionary file and engines that end the way a test wants. */
 import type { EngineStatus, Speech, TranslationResult, Translator } from '#app/lib/ai/contracts';
-import type { Concept, LexiconPack, PartOfSpeech, Word } from '#app/lib/dictionary/contracts';
+import type { Concept, LexiconPack, PartOfSpeech, Phrase, Word } from '#app/lib/dictionary/contracts';
 import type { DeviceAnswer } from '#app/lib/dictionary/lookup';
 import { LANGS, type Lang } from '#app/lib/lang';
 import { createPageServices, type PageServiceParts, type PageServices } from '#app/lib/page/services';
@@ -172,6 +172,91 @@ export const LEXICON: LexiconPack = {
   ],
 };
 
+const PHRASES: Phrase[] = [
+  {
+    id: 'cafe.bill',
+    topic: 'food',
+    texts: {
+      en: [{ text: 'Could I have the bill, please?' }],
+      de: [{ text: 'Könnte ich bitte die Rechnung haben?' }],
+      tr: [{ text: 'Hesabı alabilir miyim?' }],
+      es: [{ text: '¿Me trae la cuenta, por favor?' }],
+    },
+    also: { en: ['Can I have the bill, please?', 'The bill, please.'], tr: ['Hesap, lütfen.'] },
+  },
+  {
+    // The formal text first, so that a test sees who puts the informal one there.
+    id: 'people.how-are-you',
+    topic: 'people',
+    texts: {
+      en: [{ text: 'How are you?' }],
+      de: [
+        { text: 'Wie geht es Ihnen?', register: 'formal' },
+        { text: 'Wie geht es dir?', register: 'informal' },
+      ],
+      tr: [
+        { text: 'Nasılsınız?', register: 'formal' },
+        { text: 'Nasılsın?', register: 'informal' },
+      ],
+      es: [
+        { text: '¿Cómo está?', register: 'formal' },
+        { text: '¿Cómo estás?', register: 'informal' },
+      ],
+    },
+  },
+  {
+    // In the word list too.
+    id: 'people.good-morning',
+    topic: 'people',
+    texts: {
+      en: [{ text: 'Good morning!' }],
+      de: [{ text: 'Guten Morgen!' }],
+      tr: [{ text: 'Günaydın!' }],
+      es: [{ text: '¡Buenos días!' }],
+    },
+  },
+  {
+    id: 'town.late',
+    topic: 'town',
+    texts: {
+      en: [{ text: "I'm going to be late." }],
+      de: [{ text: 'Ich komme zu spät.' }],
+      tr: [{ text: 'Geç kalacağım.' }],
+      es: [{ text: 'Llego tarde.' }],
+    },
+  },
+  {
+    id: 'people.marry-me',
+    topic: 'people',
+    texts: {
+      en: [{ text: 'Will you marry me?' }],
+      de: [{ text: 'Willst du mich heiraten?', register: 'informal' }],
+      tr: [{ text: 'Benimle evlenir misin?', register: 'informal' }],
+      es: [{ text: '¿Quieres casarte conmigo?', register: 'informal' }],
+    },
+  },
+  {
+    id: 'people.no',
+    topic: 'people',
+    texts: { en: [{ text: 'No.' }], de: [{ text: 'Nein.' }], tr: [{ text: 'Hayır.' }], es: [{ text: 'No.' }] },
+  },
+  {
+    // Shares a text with the first phrase, which shows it.
+    id: 'cafe.pay',
+    topic: 'food',
+    texts: {
+      en: [{ text: 'I would like to pay.' }],
+      de: [{ text: 'Ich möchte zahlen.' }],
+      tr: [{ text: 'Ödemek istiyorum.' }],
+      es: [{ text: 'Quiero pagar.' }],
+    },
+    also: { en: ['Could I have the bill, please?'] },
+  },
+];
+
+/** The word list with its phrasebook. */
+export const PHRASEBOOK: LexiconPack = { ...LEXICON, phrases: PHRASES };
+
 /** One unit per slot that a test needs. The rest of a unit is not read by the page. */
 export function unitWith({
   id,
@@ -306,6 +391,7 @@ export function fakeServices({
     speech: NO_SPEECH,
     detect: fakeDetect,
     planToday: async () => NOTHING_TODAY,
+    appLang: () => 'en',
     lexiconPack: async () => LEXICON,
     deviceEntry: async ({ surface, lang, into }) =>
       ownFile[`${lang}-${into} ${surface.toLocaleLowerCase(lang)}`] ?? null,

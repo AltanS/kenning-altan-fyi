@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import type { WordAnswer } from '#app/lib/dictionary/contracts';
+import type { WordAnswer, WordQuery } from '#app/lib/dictionary/contracts';
 import { createLexicon } from '#app/lib/dictionary/lexicon';
+import { createLookUpWord } from '#app/lib/dictionary/lookup';
+import type { Lang } from '#app/lib/lang';
 import { fakeServices, LEXICON } from './fixtures';
 
 const lexicon = createLexicon(LEXICON);
@@ -52,6 +54,12 @@ describe('the word list', () => {
   });
 });
 
+async function hintIn(app: Lang, query: WordQuery): Promise<string | null | undefined> {
+  const { lookUp } = fakeServices({ appLang: () => app, script: { status: { state: 'unavailable' } } });
+  const [layer] = (await lookUp(query)).layers;
+  return layer?.source === 'list' ? layer.senses[0]?.hint : undefined;
+}
+
 describe('looking a word up', () => {
   it('gives the layers in the order list, own file, guess, and keeps them apart', async () => {
     const { lookUp } = fakeServices({
@@ -62,6 +70,31 @@ describe('looking a word up', () => {
     assert.deepEqual(sources(answer), ['list', 'device', 'guess']);
     assert.deepEqual(answer.layers[1], { source: 'device', ...ownFile['tr-en hesap'] });
     assert.deepEqual(answer.layers[2], { source: 'guess', text: 'Account', engine: 'bergamot' });
+  });
+
+  it('gives the hint in the language of the app, whatever the two languages are', async () => {
+    assert.equal(await hintIn('en', { surface: 'bill', lang: 'en', into: 'tr' }), 'what you pay');
+    assert.equal(await hintIn('de', { surface: 'cuenta', lang: 'es', into: 'tr' }), 'was du bezahlst');
+  });
+
+  it('gives the guess more time only when nothing else knows the word', async () => {
+    const asked: [string, boolean][] = [];
+    const lookUp = createLookUpWord({
+      lexicon: async () => lexicon,
+      device: async () => null,
+      guess: async ({ surface }, isAlone) => {
+        asked.push([surface, isAlone]);
+        return null;
+      },
+      unitOfSlot: async () => null,
+      hintLang: () => 'en',
+    });
+    await lookUp({ surface: 'hesabı', lang: 'tr', into: 'en' });
+    await lookUp({ surface: 'alabilir', lang: 'tr', into: 'en' });
+    assert.deepEqual(asked, [
+      ['hesabı', false],
+      ['alabilir', true],
+    ]);
   });
 
   it('puts the two meanings of one word into one layer', async () => {

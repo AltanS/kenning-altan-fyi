@@ -1,8 +1,9 @@
-import { useCallback, useId, useState } from 'react';
+import { useCallback, useId, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router';
 
 import { Link } from '#app/components/link';
+import { usePracticeStates, type PracticeRow } from '#app/components/page/use-practice-states';
 import { Button } from '#app/components/ui/button';
 import { Input } from '#app/components/ui/input';
 import { Label } from '#app/components/ui/label';
@@ -10,14 +11,13 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '#
 import { Switch } from '#app/components/ui/switch';
 import { writeFragment } from '#app/lib/shell/contract';
 import { useLive, useStore } from '#app/lib/store/use-live';
-import { learningDay } from '#app/lib/tutor/types';
 import { EmptyPage } from './empty-page';
 import { filterFragment, readFilterFragment } from './list-address';
 import { ListBar } from './list-bar';
 import { loadSavedPage } from './load-saved';
 import { NotebookViews } from './notebook-views';
 import { createList, deleteList, deleteWord, moveToList, removeFromList, renameList, toggleStar, writeNote } from './saved-actions';
-import { selectWords, type ListFilter, type SortOrder } from './saved-model';
+import { practisedAs, selectWords, type ListFilter, type SavedWord, type SortOrder } from './saved-model';
 import { SavedWordEntry } from './saved-word-entry';
 import { runUndoable, runWrite } from './undo-toast';
 
@@ -36,14 +36,21 @@ function useCover() {
   };
 }
 
+/** null while it is read. A word that never went into practice is out of it too. */
+function statusOf(word: SavedWord, practised: ReadonlyMap<string, PracticeRow> | null): PracticeRow['now'] {
+  if (practised === null) return null;
+  const row = practised.get(practisedAs(word) ?? '');
+  return row === undefined ? { state: 'out' } : row.now;
+}
+
 export function SavedScreen() {
   const { t } = useTranslation('notebook');
   const store = useStore();
-  const [today] = useState(() => learningDay(Date.now()));
   const page = useLive(
-    useCallback(() => loadSavedPage({ store, today }), [store, today]),
+    useCallback(() => loadSavedPage({ store }), [store]),
     null,
   );
+  const practised = usePracticeStates(useMemo(() => (page?.words ?? []).flatMap((word) => practisedAs(word) ?? []), [page]));
   // The filter lives in the address fragment, so a list has its own address.
   const chosen = readFilterFragment(useLocation().hash);
   const navigate = useNavigate();
@@ -62,11 +69,9 @@ export function SavedScreen() {
     );
   }
 
-  const { lists, entries } = page;
+  const { lists, words } = page;
   // A list that was deleted, here or in another tab, falls back to everything.
   const filter: ListFilter = chosen.kind === 'list' && !lists.some((list) => list.id === chosen.listId) ? { kind: 'all' } : chosen;
-  const words = entries.map((entry) => entry.word);
-  const statuses = new Map(entries.map((entry) => [entry.word.key, entry.status]));
   const shown = selectWords({ words, filter, query, order });
   const listId = filter.kind === 'list' ? filter.listId : null;
   const notice = { undoLabel: t('undo'), failed: t('writeFailed') };
@@ -133,7 +138,7 @@ export function SavedScreen() {
               <SavedWordEntry
                 key={word.key}
                 word={word}
-                status={statuses.get(word.key) ?? { kind: 'none' }}
+                status={statusOf(word, practised)}
                 lists={lists}
                 listId={listId}
                 isCovered={cover.covers(word.key)}

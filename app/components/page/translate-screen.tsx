@@ -17,12 +17,14 @@ import { TranslateBox } from '#app/components/page/translate-box';
 import { useAttempt } from '#app/components/page/use-attempt';
 import { useEngineStatus } from '#app/components/page/use-engine-status';
 import { useLexicon } from '#app/components/page/use-lexicon';
+import { useReadyPhrases } from '#app/components/page/use-ready-phrases';
 import { useCalmState, useTranslateRun } from '#app/components/page/use-translate-run';
 import { useExplainLang } from '#app/components/page/use-unit-title';
 import type { Lang } from '#app/lib/lang';
 import { byDay, newestDays, otherDays } from '#app/lib/page/days';
 import { hashOf, readAddress } from '#app/lib/page/fragment';
 import { directionOf, firstPair, type Pair } from '#app/lib/page/pair';
+import { readPatiently } from '#app/lib/page/read-patiently';
 import { detectedLanguage, readRequest, startsDownload, type PageRequest } from '#app/lib/page/request';
 import { usePageServices } from '#app/lib/page/services';
 import { spokenAnswer } from '#app/lib/page/spoken-answer';
@@ -33,8 +35,6 @@ import { useLive, useStore } from '#app/lib/store/use-live';
 
 /** Older entries stand in the notebook. */
 const SHOWN = { count: 3, most: 24 };
-
-const LIST_PATIENCE_MS = 1500;
 
 interface Kept {
   pair: Pair;
@@ -89,13 +89,17 @@ function Page({ kept, ui }: { kept: Kept; ui: Lang }) {
   const store = useStore();
   const attempt = useAttempt();
   const { detect, lexicon: readLexicon } = usePageServices();
-  const lexicon = useLexicon() ?? null;
+  const list = useLexicon();
+  const lexicon = list ?? null;
+  useReadyPhrases(list);
   const { hash } = useLocation();
   const navigate = useNavigate();
   const { run, state } = useTranslateRun(ui);
   const drawn = useCalmState(state);
   const [text, setText] = useState(() => readAddress(hash, kept.pair)?.text ?? '');
   const [pair, setPair] = useState(() => readAddress(hash, kept.pair)?.pair ?? kept.pair);
+  /** The button was tapped before the word list was here. */
+  const [isReading, setIsReading] = useState(false);
   /** The address whose text is on the screen already. */
   const shownHash = useRef<string | null>(null);
 
@@ -117,12 +121,8 @@ function Page({ kept, ui }: { kept: Kept; ui: Lang }) {
     setText(asked.text);
     setPair(asked.pair);
     attempt('open-address', async () => {
-      // The word list decides whether this needs the engine, so it is asked first. A slow one is not waited for.
-      const list = await Promise.race([
-        readLexicon(),
-        new Promise<null>((resolve) => setTimeout(() => resolve(null), LIST_PATIENCE_MS)),
-      ]);
-      if (shownHash.current === address) run.open(readRequest({ ...asked, ui, lexicon: list, detect }));
+      const wanted = await readPatiently({ ...asked, ui, detect, readLexicon });
+      if (shownHash.current === address) run.open(wanted);
     });
   });
   useEffect(() => {
@@ -146,11 +146,27 @@ function Page({ kept, ui }: { kept: Kept; ui: Lang }) {
     });
   };
   const start = (asked: PageRequest): void => {
-    run.submit(asked, status);
+    // The cost on the screen is that of one direction. For another one the run shows its cost first.
+    const isShown = asked.from === direction.from && asked.to === direction.to;
+    run.submit(asked, isShown ? status : null);
     const next = hashOf({ text: asked.text, pair });
     if (next === hash) return;
     shownHash.current = next;
     void navigate({ hash: next }, { preventScrollReset: true });
+  };
+
+  const submit = (asked: PageRequest): void => {
+    if (list !== undefined) {
+      start(asked);
+      return;
+    }
+    const address = shownHash.current;
+    setIsReading(true);
+    attempt('read-word-list', async () => {
+      const wanted = await readPatiently({ text: asked.text, pair, ui, detect, readLexicon });
+      setIsReading(false);
+      if (shownHash.current === address) start(wanted);
+    });
   };
 
   const busy = state.step === 'working' || state.step === 'getting' ? state.step : null;
@@ -167,11 +183,16 @@ function Page({ kept, ui }: { kept: Kept; ui: Lang }) {
         direction={direction}
         ui={ui}
         cost={cost}
-        busy={drawn.step === 'working' || busy === 'getting' ? busy : null}
+        busy={
+          isReading ? 'working'
+          : drawn.step === 'working' || busy === 'getting' ?
+            busy
+          : null
+        }
         onText={setText}
         onPair={changePair}
         onSubmit={() => {
-          if (request !== null && busy === null) start(request);
+          if (request !== null && busy === null && !isReading) submit(request);
         }}
       />
       <output className="sr-only" lang={spoken?.lang}>

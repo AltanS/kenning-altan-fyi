@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import type { ExplainLang, Lang } from '#app/lib/lang';
+import { explainLangOf } from '#app/lib/page/app-lang';
 import { usePageServices } from '#app/lib/page/services';
 import type { CoursePack } from '#app/lib/tutor/types';
 
@@ -26,7 +27,7 @@ export function useCourse(lang: Lang): CoursePack | null {
 /** Rule titles are written in the languages of the interface. */
 export function useExplainLang(): ExplainLang {
   const { i18n } = useTranslation();
-  return i18n.language === 'de' ? 'de' : 'en';
+  return explainLangOf(i18n.language);
 }
 
 export function useUnitTitle(lang: Lang, unitId: string): string | null {

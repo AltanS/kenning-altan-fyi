@@ -1,7 +1,7 @@
 {
-  "firstHeading": "Hier übersetzen. Üben, was du nachgeschlagen hast.",
-  "firstBody": "Englisch, Deutsch, Türkisch und Spanisch. Du brauchst kein Konto. Nach dem ersten Download funktioniert es ohne Netzwerk.",
-  "exampleLabel": "Ein Beispiel. Tippe auf ein beliebiges Wort.",
+  "firstHeading": "Übersetze einen Satz. Lerne seine Wörter.",
+  "firstBody": "Englisch, Deutsch, Türkisch und Spanisch. Du brauchst kein Konto. Ohne Konto verlässt nichts, was du tippst, dieses Gerät.",
+  "exampleLabel": "So sieht eine Antwort aus. Tippe auf ein Wort und du siehst, was es heißt.",
   "from": "Von",
   "into": "Nach",
   "detect": "Erkennen",
@@ -30,7 +30,7 @@
   "today": "Heute",
   "yesterday": "Gestern",
   "olderPages": "Ältere Seiten stehen im Heft",
-  "emptyPage": "Was du nachschlägst, steht hier. Die Wörter kommen zum Üben wieder.",
+  "emptyPage": "Was du nachschlägst, bleibt hier, Tag für Tag. Die Wörter kommen unter „Üben“ wieder.",
   "lookedUpAlso": "Auch nachgeschlagen am {{day}}",
   "yourNote": "Deine Notiz",
   "addNote": "Notiz hinzufügen",
@@ -51,5 +51,7 @@
   "betterGetting": "Wird geholt",
   "betterAgain": "Sie ist noch nicht bereit. Tippe noch einmal.",
   "betterFailed": "Das hat nicht geklappt. Die Übersetzung oben bleibt.",
-  "betterOffline": "Gerade gibt es kein Netzwerk. Die Übersetzung oben bleibt."
+  "betterOffline": "Gerade gibt es kein Netzwerk. Die Übersetzung oben bleibt.",
+  "forFriend": "Zu Freunden und Kindern",
+  "forStranger": "Zu Fremden, höflich"
 }

@@ -8,17 +8,28 @@ import { MAX_CHARS, readRequest, type PageRequest } from '#app/lib/page/request'
 import { spokenAnswer } from '#app/lib/page/spoken-answer';
 import { createTranslateRun, type RunState } from '#app/lib/page/translate-run';
 import { EngineError } from '#app/lib/ai/translate/engine-error';
+import { createLexicon } from '#app/lib/dictionary/lexicon';
 import { setErrorReporter } from '#app/lib/report-error';
-import { fakeDetect, fakeServices, MONDAY, pageStore, restOf, type EngineScript, type ServicesInput } from './fixtures';
+import {
+  fakeDetect,
+  fakeServices,
+  MONDAY,
+  pageStore,
+  PHRASEBOOK,
+  restOf,
+  type EngineScript,
+  type ServicesInput,
+} from './fixtures';
 
 const BILL: PageRequest = {
   text: 'Kannst du mir die Rechnung bringen?',
   from: 'de',
   to: 'tr',
   kind: 'sentence',
+  written: null,
   needsEngine: true,
 };
-const CASTLE: PageRequest = { text: 'Schloss', from: 'de', to: 'en', kind: 'word', needsEngine: false };
+const CASTLE: PageRequest = { text: 'Schloss', from: 'de', to: 'en', kind: 'word', written: null, needsEngine: false };
 const NEEDS: EngineStatus = { state: 'needs-download', bytes: 40_000_000 };
 
 interface Setup extends ServicesInput {
@@ -76,6 +87,7 @@ describe('a sentence', () => {
       isWeak: true,
       isRegisterUnknown: true,
       engine: 'bergamot',
+      written: null,
     });
     const [entry, ...others] = await store.rows.history.list();
     assert.equal(others.length, 0);
@@ -100,6 +112,55 @@ describe('a sentence', () => {
     run.submit({ ...BILL, text: 'a'.repeat(MAX_CHARS + 1) }, { state: 'ready' });
     assert.equal((await end()).step, 'too-long');
     assert.deepEqual(services.translator.calls, []);
+  });
+});
+
+describe('a sentence of the phrasebook', () => {
+  const lexicon = createLexicon(PHRASEBOOK);
+  const ask = (text: string): PageRequest =>
+    readRequest({ text, pair: { from: 'en', to: 'tr' }, ui: 'en', lexicon, detect: fakeDetect });
+  const THE_BILL = 'Could I have the bill, please?';
+
+  it('is answered on a first visit without a network, an engine or a download', async () => {
+    const { store, services, run, end } = setUp({ isOnline: false, script: { status: NEEDS } });
+    run.submit(ask(THE_BILL), NEEDS);
+    const state = await end();
+    assert.ok(state.step === 'sentence');
+    assert.equal(state.answer.text, 'Hesabı alabilir miyim?');
+    assert.deepEqual(state.answer.written, [{ text: 'Hesabı alabilir miyim?' }]);
+    assert.equal(state.better, null);
+    assert.deepEqual(services.translator.calls, []);
+    const [entry, ...others] = await store.rows.history.list();
+    assert.equal(others.length, 0);
+    assert.equal(entry?.id, state.entryId);
+    assert.equal(entry?.kind, 'sentence');
+    assert.equal(entry?.translation, 'Hesabı alabilir miyim?');
+    assert.equal(entry?.answeredBy, 'list');
+    assert.deepEqual(await store.rows.items.list(), []);
+  });
+
+  it('reads out both texts and keeps the informal one on the page', async () => {
+    const { store, run, end } = setUp();
+    run.submit(ask('How are you?'), { state: 'ready' });
+    assert.deepEqual(spokenAnswer(await end()), { text: 'Nasılsın? Nasılsınız?', lang: 'tr' });
+    assert.equal((await store.rows.history.list())[0]?.translation, 'Nasılsın?');
+  });
+
+  it('takes the place of what an engine once said, on the same line of the page', async () => {
+    const { store, run, end } = setUp({
+      script: { status: { state: 'ready' }, translate: () => ({ text: 'Tasarı alabilir miyim?' }) },
+    });
+    run.submit({ ...ask(THE_BILL), written: null, needsEngine: true }, { state: 'ready' });
+    await end();
+    run.open(ask(THE_BILL));
+    const state = await end();
+    assert.ok(state.step === 'sentence');
+    assert.equal(state.answer.text, 'Hesabı alabilir miyim?');
+    const [entry, ...others] = await store.rows.history.list();
+    assert.equal(others.length, 0);
+    assert.equal(entry?.translation, 'Hesabı alabilir miyim?');
+    assert.equal(entry?.answeredBy, 'list');
+    assert.equal(await store.kv.get('sentencesTranslated'), 1);
   });
 });
 

@@ -4,9 +4,8 @@ import { describe, it } from 'node:test';
 import type { WordAnswer } from '#app/lib/dictionary/contracts';
 import type { Lang } from '#app/lib/lang';
 import { learnerWord, type LearnerWord } from '#app/lib/page/learner-word';
-import { leaveOut, practiceState, takeBack } from '#app/lib/page/practice-mark';
 import { learnWord, pickMeaning, takesLookups, toggleStar } from '#app/lib/page/record';
-import { learnerItemId, type LearnerItem, type Store } from '#app/lib/store/ports';
+import type { LearnerItem, Store } from '#app/lib/store/ports';
 import { DAY, fakeServices, HOUR, MONDAY, pageStore } from './fixtures';
 
 const ownFile = { 'tr-en okul': { headword: 'okul', translations: ['school'], attribution: 'WikDict' } };
@@ -184,22 +183,5 @@ describe('the setting for words that were looked up', () => {
     assert.equal(await takesLookups(store), true);
     await store.rows.profile.put({ id: 'me', kind: 'person', activeLang: 'tr', explainIn: 'en', lookupsIn: false });
     assert.equal(await takesLookups(store), false);
-  });
-});
-
-describe('leave it out', () => {
-  it('takes the word out of practice and back in, and the row stays', async () => {
-    const store = pageStore({ now: MONDAY });
-    const { lookUp } = fakeServices();
-    const word = wordFrom(await lookUp({ surface: 'durak', lang: 'tr', into: 'en' }), 'tr');
-    await learnWord(store, { word, source: 'opened', entryId: null, context: null, now: MONDAY });
-    const row = await store.rows.items.get(learnerItemId(word));
-    assert.ok(row);
-    assert.deepEqual(await practiceState(store, row, MONDAY), { state: 'in', inDays: 1 });
-    await leaveOut(store, row, MONDAY);
-    assert.deepEqual(await practiceState(store, row, MONDAY), { state: 'out' });
-    await takeBack(store, row, MONDAY + 1);
-    assert.equal((await practiceState(store, row, MONDAY + 1)).state, 'in');
-    assert.equal((await store.rows.items.list()).length, 1);
   });
 });

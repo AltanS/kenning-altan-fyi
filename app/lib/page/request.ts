@@ -1,5 +1,6 @@
 /** What the reader asked for, before anything answers it. */
 import type { EngineStatus } from '#app/lib/ai/contracts';
+import type { PhraseText } from '#app/lib/dictionary/contracts';
 import type { Lexicon } from '#app/lib/dictionary/lexicon';
 import { directionOf, type Direction, type Pair } from '#app/lib/page/pair';
 import type { DetectText } from '#app/lib/page/services';
@@ -12,6 +13,8 @@ export const MAX_CHARS = 2000;
 export interface PageRequest extends Direction {
   text: string;
   kind: 'word' | 'sentence';
+  /** What the phrasebook has for this text, the informal text first. null when it has nothing, or a word has more. */
+  written: readonly PhraseText[] | null;
   /** False when the word list alone can answer. Then nothing has to be downloaded for it. */
   needsEngine: boolean;
 }
@@ -27,16 +30,33 @@ export interface ReadRequestInput {
 /** The language of the text in the box, null while the box is empty or nobody can say. */
 export function detectedLanguage({ text, ui, lexicon, detect }: Omit<ReadRequestInput, 'pair'>): Lang | null {
   if (text.trim() === '') return null;
-  return detect(text, { hits: lexicon?.hits(text) ?? {}, ui }).lang;
+  const spoken = lexicon?.phraseLangs(text) ?? [];
+  const [first] = spoken;
+  const { lang } = detect(text, { hits: lexicon?.hits(text) ?? {}, ui });
+  // A phrase names its language. "No" is a phrase in two, and the detector chooses between them.
+  return first === undefined || spoken.includes(lang) ? lang : first;
+}
+
+function writtenFor(lexicon: Lexicon | null, text: string, { from, to }: Direction): readonly PhraseText[] | null {
+  const texts = lexicon?.phrase(text, from)?.texts[to] ?? [];
+  if (texts.length === 0) return null;
+  return texts.toSorted((a, b) => Number(a.register === 'formal') - Number(b.register === 'formal'));
 }
 
 export function readRequest(input: ReadRequestInput): PageRequest {
   const { pair, ui, lexicon } = input;
   const text = input.text.normalize('NFC').trim();
-  const direction = directionOf(pair, detectedLanguage({ ...input, text }) ?? ui, ui);
-  const isListed =
-    (lexicon?.words(text, direction.from).length ?? 0) + (lexicon?.forms(text, direction.from).length ?? 0) > 0;
-  return { ...direction, text, kind: isListed || isSingleWord(text) ? 'word' : 'sentence', needsEngine: !isListed };
+  // Only "Detect" asks for the language. It reads the phrasebook of all four, and a phone feels that.
+  const detected = pair.from === 'detect' ? detectedLanguage({ ...input, text }) : null;
+  const direction = directionOf(pair, detected ?? ui, ui);
+  // The word list goes first. "Good morning" is in both, and the card of a word has more: an example and practice.
+  const isWord = (lexicon?.words(text, direction.from).length ?? 0) > 0;
+  const written = isWord ? null : writtenFor(lexicon, text, direction);
+  // A phrase goes before a form: "Unuttum" is "I forgot", and the form table only leads to "to forget".
+  if (written !== null) return { ...direction, text, kind: 'sentence', written, needsEngine: false };
+  const isListed = isWord || (lexicon?.forms(text, direction.from).length ?? 0) > 0;
+  const kind = isListed || isSingleWord(text) ? 'word' : 'sentence';
+  return { ...direction, text, kind, written, needsEngine: !isListed };
 }
 
 /** Whether a tap on the button starts a download. The cost must stand above the button before that tap. */

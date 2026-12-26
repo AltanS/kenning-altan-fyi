@@ -1,7 +1,7 @@
 {
-  "firstHeading": "Translate here. Practise what you looked up.",
-  "firstBody": "English, German, Turkish and Spanish. You need no account. After the first download it works without a network.",
-  "exampleLabel": "An example. Tap any word.",
+  "firstHeading": "Translate a sentence. Learn its words.",
+  "firstBody": "English, German, Turkish and Spanish. You need no account. Without one, nothing you type leaves this device.",
+  "exampleLabel": "An answer looks like this. Tap a word to see what it means.",
   "from": "From",
   "into": "Into",
   "detect": "Detect",
@@ -30,7 +30,7 @@
   "today": "Today",
   "yesterday": "Yesterday",
   "olderPages": "Older pages are in the notebook",
-  "emptyPage": "What you look up is written here. The words come back for practice.",
+  "emptyPage": "What you look up is kept here, day by day. Its words come back in Practice.",
   "lookedUpAlso": "Also looked up on {{day}}",
   "yourNote": "Your note",
   "addNote": "Add a note",
@@ -51,5 +51,7 @@
   "betterGetting": "Getting it",
   "betterAgain": "It is not ready yet. Tap once more.",
   "betterFailed": "That did not work. The translation above stays.",
-  "betterOffline": "There is no network now. The translation above stays."
+  "betterOffline": "There is no network now. The translation above stays.",
+  "forFriend": "To a friend or a child",
+  "forStranger": "To a stranger, politely"
 }

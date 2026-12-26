@@ -4,6 +4,7 @@ import { getPacks, getSpeech, getTranslator } from '#app/lib/ai/device';
 import type { Speech } from '#app/lib/ai/contracts';
 import { BUILD } from '#app/lib/build-info';
 import { openDeviceStorage } from '#app/lib/local-dictionary/device-storage';
+import { appLang } from '#app/lib/page/app-lang';
 import { createContentPacks } from '#app/lib/page/content-packs';
 import { readDeviceEntry } from '#app/lib/page/device-entry';
 import { createLearning, type Learning } from '#app/lib/page/learning';
@@ -42,6 +43,7 @@ function make(store: Store): PageServices {
     course: content.course,
     detect: detectLanguage,
     planToday: planner.planToday,
+    appLang,
     lexiconPack: content.lexiconPack,
     deviceEntry: (query) => readDeviceEntry(openDeviceStorage(), query),
   });

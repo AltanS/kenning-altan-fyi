@@ -33,11 +33,16 @@ async function newEntry({ text, from, to }: Asked, now: number) {
   return { id: await entryId({ day, from, to, query }), day, at: now, query, from, to, headwordId: null };
 }
 
+/** The answer to a sentence. A result of the engine fits, and so does a text of the phrasebook. */
+export interface GivenSentence extends Pick<TranslationResult, 'text' | 'pivot'> {
+  engine: NonNullable<EntryRow['answeredBy']>;
+}
+
 /**
- * A better engine translated the same text. The entry keeps its place on the page, and nothing is counted again.
+ * A better answer to the same text, from a better engine or from the phrasebook. The entry keeps its place on the page, and nothing is counted again.
  * An entry that the reader removed meanwhile stays removed.
  */
-export async function improveSentence(store: Store, id: string, result: TranslationResult): Promise<void> {
+export async function improveSentence(store: Store, id: string, result: GivenSentence): Promise<void> {
   const entry = await store.rows.history.get(id);
   if (entry === null) return;
   await store.rows.history.put({
@@ -51,7 +56,7 @@ export async function improveSentence(store: Store, id: string, result: Translat
 export async function recordSentence(
   store: Store,
   asked: Asked,
-  result: TranslationResult,
+  result: GivenSentence,
   now: number,
 ): Promise<EntryRow> {
   const entry: EntryRow = {

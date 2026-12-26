@@ -9,7 +9,7 @@ import { createMemoryStore } from '../../../app/lib/store/memory.ts';
 import { favoriteId, type Store } from '../../../app/lib/store/ports.ts';
 
 async function words(store: Store): Promise<SavedWord[]> {
-  return (await loadSavedPage({ store, today: 1 })).entries.map((entry) => entry.word);
+  return (await loadSavedPage({ store })).words;
 }
 
 async function newestFirst(store: Store): Promise<string[]> {
