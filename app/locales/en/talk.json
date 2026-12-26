@@ -1,5 +1,4 @@
 {
-  "goal": "Your goal",
   "phrases": "What to say",
   "useLine": "Use this line",
   "mark": "On-device AI plays the other person. It can say odd things. It does not check your language.",
@@ -19,7 +18,6 @@
   "said": "you said it",
   "written": "This talk is written. {{name}} answers with fixed lines.",
   "back": "Back to practice",
-  "next": "Go on",
   "notFoundTitle": "This talk is not here.",
   "notFoundBody": "It belongs to a course that is not on this device.",
   "scriptLabel": "The talk so far",

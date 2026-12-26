@@ -24,8 +24,8 @@
  *
  * ```ts
  * export const meta: MetaFunction = ({ matches }) => [
- *   { title: documentTitle(metaLanguage(matches), 'search.metaTitle') },
- *   { name: 'description', content: metaTitle(metaLanguage(matches), 'search.metaDescription') },
+ *   { title: documentTitle(metaLanguage(matches), 'settings.metaTitle') },
+ *   { name: 'description', content: metaTitle(metaLanguage(matches), 'settings.metaDescription') },
  * ];
  * ```
  *
@@ -53,7 +53,7 @@ function isNamespace(value: string): value is Namespace {
  * the same visible-but-harmless outcome as any other unknown key, and it is
  * deliberately not a throw, because this code runs in a document head.
  *
- * @param key either `'search.metaTitle'` or `'legal:privacy.title'`.
+ * @param key either `'settings.metaTitle'` or `'legal:privacy.title'`.
  * @returns the namespace and the dotted path inside it.
  */
 function splitNamespace(key: string) {
@@ -143,7 +143,7 @@ function interpolate(template: string, values: Readonly<Record<string, string>>)
  * result against the key it passed.
  *
  * @param language - the active language, e.g. `i18n.language` or a stored code.
- * @param key - a dotted catalog key, e.g. `'search.metaTitle'`, optionally
+ * @param key - a dotted catalog key, e.g. `'settings.metaTitle'`, optionally
  *   prefixed with a namespace, e.g. `'legal:privacy.title'`.
  * @param values - `{{name}}` interpolation values, as i18next's `t` takes them.
  * @returns the translated string.
