@@ -1,11 +1,11 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import type { AiGatesMode, GateContext, GateEntry } from '#app/lib/ai/contracts';
-import { AI_GATES_MODE, createGate, GATE_FILE, gatesMode } from '#app/lib/ai/gates';
+import type { AiGatesMode, GateContext } from '#app/lib/ai/contracts';
+import { AI_GATES_MODE, createGate, GATE_FILE, gatesMode, type GateRecord } from '#app/lib/ai/gates';
 
 const context: GateContext = { modelId: 'm@1', feature: 'translate', target: 'tr', source: 'de' };
 
-function entry(over: Partial<GateEntry> = {}): GateEntry {
+function entry(over: Partial<GateRecord> = {}): GateRecord {
   return {
     ...context,
     tier: 'c',
@@ -22,7 +22,7 @@ function entry(over: Partial<GateEntry> = {}): GateEntry {
   };
 }
 
-const decide = (mode: AiGatesMode, over: Partial<GateEntry> = {}, asked: GateContext = context) =>
+const decide = (mode: AiGatesMode, over: Partial<GateRecord> = {}, asked: GateContext = context) =>
   createGate({ generatedAt: '', entries: [entry(over)] }, mode).decide(asked);
 
 const unread = { readBy: '', readAt: '', pass: false };
@@ -40,6 +40,14 @@ describe('the gate', () => {
     assert.equal(decide('preview', unread), 'unread');
     assert.equal(decide('preview', { ...unread, wrong: 20, misfit: 20, clean: 20 }), 'unread');
     assert.equal(decide('preview', { ...unread, samples: 0, clean: 0 }), 'closed');
+  });
+
+  it('stays closed for a run that cannot pass, whatever the reader said', () => {
+    const cannotPass = '10 of 60 refused, the limit is 10%';
+    assert.equal(decide('enforced', { cannotPass }), 'closed');
+    assert.equal(decide('preview', { cannotPass }), 'closed');
+    assert.equal(decide('enforced', { ...unread, cannotPass }), 'closed');
+    assert.equal(decide('preview', { ...unread, cannotPass }), 'unread');
   });
 
   it('needs model, feature, target and source to match', () => {

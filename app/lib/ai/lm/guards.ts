@@ -22,7 +22,7 @@ function normalise(text: string): string {
   return text.normalize('NFC').replace(/İ/g, 'i').replace(/[’‘]/g, "'").replace(/[“”„]/g, '"').toLowerCase();
 }
 
-function wordsOf(text: string): string[] {
+export function wordsOf(text: string): string[] {
   return normalise(text).match(/[\p{L}\p{N}']+/gu) ?? [];
 }
 
@@ -74,7 +74,7 @@ export function checkTranslation({ source, text, to }: { source: string; text: s
  * The places of one side of a part in its sentence: whole words, in order, on words that no earlier part used.
  * "..." marks a split verb. The tightest match wins. null when the side does not stand there.
  */
-function placeOf(side: string, words: string[], used: Set<number>): number[] | null {
+export function placeOf(side: string, words: string[], used: Set<number>): number[] | null {
   const wanted = side.split('...').flatMap(wordsOf);
   let best: number[] | null = null;
   for (let start = 0; start < words.length; start += 1) {
@@ -101,9 +101,9 @@ export function matchedParts(opts: { answer: string; sentence: string; translati
   const parts: { start: number; line: string }[] = [];
   for (const line of linesOf(opts.answer)) {
     const sides = line.split('=').map((side) => side.trim());
-    if (sides.length !== 2) continue;
-    // Ruling L3-13: a part with nothing on one side says that the model lost its way, so nothing of it is shown.
-    if (sides.some((side) => wordsOf(side).length === 0)) return fail('empty');
+    // Ruling L3-13: a part with an empty or missing side says that the model lost its way, so nothing of it is shown.
+    if (sides.length < 2 || sides.some((side) => wordsOf(side).length === 0)) return fail('empty');
+    if (sides.length > 2) continue;
     const here = placeOf(sides[0], sentence, usedSentence);
     const there = placeOf(sides[1], translation, usedTranslation);
     if (here === null || there === null) continue;
@@ -160,6 +160,7 @@ const VERDICTS = {
 } satisfies Record<Lang, RegExp>;
 const MAX_QUESTION_MARKS = 2;
 
+/** The rules that need no knowledge of the scene. The rest is in features/talk/check-line.ts. */
 export function talkLine(opts: {
   text: string;
   lang: Lang;
@@ -167,8 +168,6 @@ export function talkLine(opts: {
   card: string;
   /** Every line of the learner so far. */
   said: string[];
-  /** Every line of the partner so far. */
-  partnerLines: string[];
 }): GuardResult {
   const text = opts.text.trim();
   if (text === '') return fail('empty');
@@ -179,8 +178,5 @@ export function talkLine(opts: {
   if (VERDICTS[opts.lang].test(text)) return fail('verdict');
   if ((text.match(/\?/g) ?? []).length > MAX_QUESTION_MARKS) return fail('too-long');
   if (MARKS.test(text)) return fail('markup');
-  const line = wordsOf(text).join(' ');
-  // Ruling L3-15: any earlier line, not only the last one.
-  if (opts.partnerLines.some((earlier) => wordsOf(earlier).join(' ') === line)) return fail('repeat');
   return pass(text);
 }

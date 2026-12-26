@@ -8,6 +8,9 @@
 import { detectCapability } from '#app/lib/ai/capability';
 import type { FeatureGate, LanguageModel, Speech, Translator } from '#app/lib/ai/contracts';
 import { ENGINE_TABLE } from '#app/lib/ai/engine-table';
+import { createExplainSentence, type ExplainSentence } from '#app/lib/ai/features/explain-sentence';
+import { createMoreExamples, type MoreExamples } from '#app/lib/ai/features/more-examples';
+import { createOpenTalk, type OpenTalk } from '#app/lib/ai/features/talk';
 import { createSecondAnswer } from '#app/lib/ai/features/translate';
 import { AI_GATES_MODE, createGate, GATE_FILE } from '#app/lib/ai/gates';
 import { createLanguageModel } from '#app/lib/ai/lm/client';
@@ -66,4 +69,16 @@ export const getTranslator: () => Translator = once(() =>
 /** null in a browser with no speech output. */
 export const getSpeech: () => Speech | null = once(() =>
   'speechSynthesis' in globalThis ? createSpeech(speechSynthesis, SpeechSynthesisUtterance) : null,
+);
+
+export const getExplainSentence: () => ExplainSentence = once(() =>
+  createExplainSentence({ model: getLanguageModel, gate: featureGate }),
+);
+
+const getOpenTalk: () => OpenTalk = once(() => createOpenTalk({ model: getLanguageModel, gate: featureGate }));
+
+export const openTalk: OpenTalk = (scene) => getOpenTalk()(scene);
+
+export const getMoreExamples: () => MoreExamples = once(() =>
+  createMoreExamples({ model: getLanguageModel, gate: featureGate }),
 );

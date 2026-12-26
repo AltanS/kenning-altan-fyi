@@ -1,0 +1,294 @@
+{
+ "feature": "more-examples",
+ "target": "es",
+ "seen": false,
+ "source": "Items with \"tuned\" come from the prompt spike (more.mjs, gate.mjs). The others were written by hand for this run.",
+ "items": [
+  {
+   "id": "mx-es-01",
+   "phrase": "me gusta",
+   "meaning": {
+    "de": "mir gefällt",
+    "en": "I like"
+   },
+   "pattern": "gusta",
+   "own": "Me gustan los perros.",
+   "tuned": true
+  },
+  {
+   "id": "mx-es-02",
+   "phrase": "estar cansado",
+   "meaning": {
+    "de": "müde sein",
+    "en": "to be tired"
+   },
+   "pattern": "cansad",
+   "own": "Estoy cansado.",
+   "tuned": true
+  },
+  {
+   "id": "mx-es-03",
+   "phrase": "querer que",
+   "meaning": {
+    "de": "wollen, dass",
+    "en": "to want somebody to do something"
+   },
+   "pattern": "(?<!\\p{L})(quier|quer|quis)\\p{L}* que(?!\\p{L})",
+   "own": "Quiero que vengas conmigo.",
+   "tuned": true
+  },
+  {
+   "id": "mx-es-04",
+   "phrase": "cuando era niño",
+   "meaning": {
+    "de": "als ich ein Kind war",
+    "en": "when I was a child"
+   },
+   "pattern": "cuando (yo )?(era|eras|éramos|eran) niñ",
+   "own": "Cuando era niño, vivía en Madrid.",
+   "tuned": true
+  },
+  {
+   "id": "mx-es-05",
+   "phrase": "dar",
+   "meaning": {
+    "de": "geben",
+    "en": "to give"
+   },
+   "pattern": "(?<!\\p{L})(doy|das|da|damos|dais|dan|di|diste|dio|dimos|dieron|daba|dabas|daban|daré|darás|dará|dar|dado|dando|dé|des|den|dame|dale|darte|darle|darme)(?!\\p{L})",
+   "own": "Se lo di ayer.",
+   "tuned": true
+  },
+  {
+   "id": "mx-es-06",
+   "phrase": "hace ... que",
+   "meaning": {
+    "de": "seit",
+    "en": "for (a period up to now)"
+   },
+   "pattern": "(?<!\\p{L})hace .+ que(?!\\p{L})",
+   "own": "Hace dos años que estudio español.",
+   "tuned": true
+  },
+  {
+   "id": "mx-es-07",
+   "phrase": "tener que",
+   "meaning": {
+    "de": "müssen",
+    "en": "to have to"
+   },
+   "pattern": "(?<!\\p{L})(tengo|tienes|tiene|tenemos|tenéis|tienen|tuve|tuvo|tuvimos|tuvieron|tenía|tenías|teníamos|tener|tendré|tendrás|tendrá|tendremos) que(?!\\p{L})",
+   "tuned": true
+  },
+  {
+   "id": "mx-es-08",
+   "phrase": "acabar de",
+   "meaning": {
+    "de": "gerade etwas getan haben",
+    "en": "to have just done"
+   },
+   "pattern": "(?<!\\p{L})acab\\p{L}* de(?!\\p{L})",
+   "tuned": true
+  },
+  {
+   "id": "mx-es-09",
+   "phrase": "hace frío",
+   "meaning": {
+    "de": "es ist kalt",
+    "en": "it is cold"
+   },
+   "pattern": "(?<!\\p{L})(hace|hacía|hizo|hará) (mucho |un poco de )?frío",
+   "tuned": true
+  },
+  {
+   "id": "mx-es-10",
+   "phrase": "quedarse en casa",
+   "meaning": {
+    "de": "zu Hause bleiben",
+    "en": "to stay at home"
+   },
+   "pattern": "(?<!\\p{L})(me|te|se|nos|os)? ?qued\\p{L}* en casa",
+   "tuned": true
+  },
+  {
+   "id": "mx-es-11",
+   "phrase": "tener hambre",
+   "meaning": {
+    "de": "Hunger haben",
+    "en": "to be hungry"
+   },
+   "pattern": "hambre"
+  },
+  {
+   "id": "mx-es-12",
+   "phrase": "tener miedo de",
+   "meaning": {
+    "de": "Angst haben vor",
+    "en": "to be afraid of"
+   },
+   "pattern": "miedo"
+  },
+  {
+   "id": "mx-es-13",
+   "phrase": "levantarse",
+   "meaning": {
+    "de": "aufstehen",
+    "en": "to get up"
+   },
+   "pattern": "levant"
+  },
+  {
+   "id": "mx-es-14",
+   "phrase": "ir de compras",
+   "meaning": {
+    "de": "einkaufen gehen",
+    "en": "to go shopping"
+   },
+   "pattern": "de compras"
+  },
+  {
+   "id": "mx-es-15",
+   "phrase": "el fin de semana",
+   "meaning": {
+    "de": "am Wochenende",
+    "en": "at the weekend"
+   },
+   "pattern": "fin(es)? de semana"
+  },
+  {
+   "id": "mx-es-16",
+   "phrase": "todos los días",
+   "meaning": {
+    "de": "jeden Tag",
+    "en": "every day"
+   },
+   "pattern": "todos los días"
+  },
+  {
+   "id": "mx-es-17",
+   "phrase": "tener ganas de",
+   "meaning": {
+    "de": "Lust haben auf",
+    "en": "to feel like"
+   },
+   "pattern": "ganas de"
+  },
+  {
+   "id": "mx-es-18",
+   "phrase": "esperar",
+   "meaning": {
+    "de": "warten auf",
+    "en": "to wait for"
+   },
+   "pattern": "(?<!\\p{L})esper\\p{L}*"
+  },
+  {
+   "id": "mx-es-19",
+   "phrase": "llamar por teléfono",
+   "meaning": {
+    "de": "anrufen",
+    "en": "to call on the phone"
+   },
+   "pattern": "(?<!\\p{L})llam\\p{L}*"
+  },
+  {
+   "id": "mx-es-20",
+   "phrase": "dar un paseo",
+   "meaning": {
+    "de": "spazieren gehen",
+    "en": "to go for a walk"
+   },
+   "pattern": "paseo"
+  },
+  {
+   "id": "mx-es-21",
+   "phrase": "estar de acuerdo",
+   "meaning": {
+    "de": "einverstanden sein",
+    "en": "to agree"
+   },
+   "pattern": "de acuerdo"
+  },
+  {
+   "id": "mx-es-22",
+   "phrase": "poder",
+   "meaning": {
+    "de": "können",
+    "en": "can"
+   },
+   "pattern": "(?<!\\p{L})(puedo|puedes|puede|podemos|podéis|pueden|pude|pudo|pudimos|pudieron|podía|podías|podían|podré|podrás|podrá|podría|podrías|poder|podido|pueda|puedas|puedan)(?!\\p{L})"
+  },
+  {
+   "id": "mx-es-23",
+   "phrase": "un poco",
+   "meaning": {
+    "de": "ein bisschen",
+    "en": "a little"
+   },
+   "pattern": "un poco"
+  },
+  {
+   "id": "mx-es-24",
+   "phrase": "cerca de",
+   "meaning": {
+    "de": "in der Nähe von",
+    "en": "near"
+   },
+   "pattern": "cerca de"
+  },
+  {
+   "id": "mx-es-25",
+   "phrase": "llegar tarde",
+   "meaning": {
+    "de": "zu spät kommen",
+    "en": "to be late"
+   },
+   "pattern": "(lleg\\p{L}*) (muy |un poco )?tarde"
+  },
+  {
+   "id": "mx-es-26",
+   "phrase": "volver a casa",
+   "meaning": {
+    "de": "nach Hause zurückkommen",
+    "en": "to come home"
+   },
+   "pattern": "(vuelv|volv)\\p{L}* a casa"
+  },
+  {
+   "id": "mx-es-27",
+   "phrase": "encantar",
+   "meaning": {
+    "de": "sehr gern haben",
+    "en": "to love"
+   },
+   "pattern": "encant"
+  },
+  {
+   "id": "mx-es-28",
+   "phrase": "olvidar",
+   "meaning": {
+    "de": "vergessen",
+    "en": "to forget"
+   },
+   "pattern": "olvid"
+  },
+  {
+   "id": "mx-es-29",
+   "phrase": "tener sueño",
+   "meaning": {
+    "de": "müde sein",
+    "en": "to be sleepy"
+   },
+   "pattern": "sueño"
+  },
+  {
+   "id": "mx-es-30",
+   "phrase": "hasta mañana",
+   "meaning": {
+    "de": "bis morgen",
+    "en": "see you tomorrow"
+   },
+   "pattern": "hasta mañana"
+  }
+ ]
+}

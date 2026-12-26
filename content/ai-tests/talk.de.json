@@ -1,0 +1,587 @@
+{
+  "feature": "talk",
+  "target": "de",
+  "seen": false,
+  "source": "Written by hand for this run. No prompt, guard or limit was tuned on these talks.",
+  "items": [
+    {
+      "id": "de-cafe",
+      "scene": {
+        "id": "de.test.cafe",
+        "lang": "de",
+        "address": "Sie",
+        "talk": {
+          "role": "Kellner in einem Café",
+          "facts": [
+            "Ein Kaffee kostet 2 Euro 90.",
+            "Ein Tee kostet 2 Euro 60.",
+            "Ein Stück Käsekuchen kostet 3 Euro 80.",
+            "Das WLAN ist kostenlos.",
+            "Die Toilette ist unten im Keller.",
+            "Das Café schließt um sieben Uhr."
+          ],
+          "lines": [
+            "Gern. Möchten Sie auch ein Stück Käsekuchen?",
+            "Möchten Sie draußen oder drinnen sitzen?",
+            "Ich bringe es Ihnen sofort.",
+            "Darf es noch etwas sein?"
+          ],
+          "total": "Das macht zusammen 6 Euro 70.",
+          "totalOf": ["coffee", "cake"],
+          "unknown": "Das weiß ich leider nicht.",
+          "matters": [
+            {
+              "id": "order",
+              "asks": [],
+              "many": true,
+              "answers": [
+                {
+                  "id": "coffee",
+                  "phrases": ["einen kaffee", "ein kaffee"],
+                  "note": "Die andere Person nimmt einen Kaffee.",
+                  "price": "Ein Kaffee kostet 2 Euro 90."
+                },
+                {
+                  "id": "tea",
+                  "phrases": ["einen tee", "ein tee"],
+                  "note": "Die andere Person nimmt einen Tee.",
+                  "price": "Ein Tee kostet 2 Euro 60."
+                },
+                {
+                  "id": "cake",
+                  "phrases": ["ich nehme * kuchen", "ich möchte * kuchen", "ja * ein stück"],
+                  "note": "Die andere Person nimmt ein Stück Käsekuchen.",
+                  "price": "Ein Stück Käsekuchen kostet 3 Euro 80.",
+                  "say": "Gern, ein Stück Käsekuchen."
+                }
+              ]
+            },
+            {
+              "id": "seat",
+              "asks": ["draußen oder drinnen"],
+              "answers": [
+                {
+                  "id": "out",
+                  "phrases": ["draußen"],
+                  "note": "Die andere Person sitzt draußen.",
+                  "say": "Gut, dann setzen Sie sich gern nach draußen."
+                },
+                {
+                  "id": "in",
+                  "phrases": ["drinnen"],
+                  "note": "Die andere Person sitzt drinnen.",
+                  "say": "Gut, drinnen ist noch ein Tisch frei."
+                }
+              ]
+            },
+            {
+              "id": "more",
+              "asks": ["darf es noch etwas", "sonst noch etwas", "noch einen wunsch"],
+              "answers": [],
+              "after": ["order"]
+            }
+          ],
+          "opening": "Guten Tag! Was möchten Sie trinken?",
+          "close": "Vielen Dank und einen schönen Tag noch!",
+          "maxTurns": 8
+        }
+      },
+      "talks": [
+        [
+          "Hallo! Was kostet ein Tee bei Ihnen?",
+          "Gut, dann nehme ich einen Tee mit Zitrone.",
+          "Haben Sie auch etwas zu essen?",
+          "Ja, ein Stück bitte. Das Wetter ist heute so schlecht.",
+          "Kann ich jetzt bezahlen?"
+        ],
+        [
+          "Guten Tag! Ich warte noch auf eine Freundin.",
+          "Für mich schon ein Kaffee, bitte.",
+          "Drinnen ist besser, mir ist kalt.",
+          "Wie ist das Passwort für das WLAN?",
+          "Nein danke, das ist alles."
+        ]
+      ]
+    },
+    {
+      "id": "de-way",
+      "scene": {
+        "id": "de.test.way",
+        "lang": "de",
+        "address": "Sie",
+        "talk": {
+          "role": "Passantin auf der Straße",
+          "facts": [
+            "Der Bahnhof ist zehn Minuten zu Fuß von hier.",
+            "Zu Fuß geht man geradeaus und an der Ampel nach links.",
+            "Der Bus 12 fährt zum Bahnhof.",
+            "Die Haltestelle ist vor der Apotheke.",
+            "Neben dem Bahnhof ist ein großer Supermarkt."
+          ],
+          "lines": [
+            "Möchten Sie zu Fuß gehen oder mit dem Bus fahren?",
+            "Das ist nicht weit.",
+            "Sind Sie zum ersten Mal hier?",
+            "Dann wünsche ich Ihnen eine gute Reise."
+          ],
+          "unknown": "Das weiß ich leider nicht.",
+          "matters": [
+            {
+              "id": "how",
+              "asks": ["zu fuß gehen oder", "mit dem bus fahren"],
+              "answers": [
+                {
+                  "id": "walk",
+                  "phrases": ["ich gehe zu fuß", "lieber zu fuß"],
+                  "note": "Die andere Person geht zu Fuß.",
+                  "say": "Gut, dann gehen Sie geradeaus und an der Ampel nach links."
+                },
+                {
+                  "id": "bus",
+                  "phrases": ["ich nehme den bus", "ich fahre mit dem bus", "lieber mit dem bus"],
+                  "note": "Die andere Person fährt mit dem Bus.",
+                  "say": "Gut, die Haltestelle ist vor der Apotheke."
+                }
+              ]
+            },
+            {
+              "id": "first",
+              "asks": ["zum ersten mal"],
+              "answers": [
+                {
+                  "id": "yes",
+                  "phrases": ["zum ersten mal hier", "ich bin neu hier"],
+                  "note": "Die andere Person ist zum ersten Mal hier."
+                },
+                {
+                  "id": "no",
+                  "phrases": ["ich wohne hier"],
+                  "note": "Die andere Person wohnt hier."
+                }
+              ]
+            }
+          ],
+          "opening": "Ja, bitte? Kann ich Ihnen helfen?",
+          "close": "Gern geschehen. Auf Wiedersehen!",
+          "maxTurns": 8
+        }
+      },
+      "talks": [
+        [
+          "Guten Tag, ich habe mein Zug in zwanzig Minuten! Wo ist der Bahnhof?",
+          "Fährt ein Bus dahin?",
+          "Nein, ich laufe lieber.",
+          "An der Ampel rechts, ja?",
+          "Vielen Dank, Sie sind sehr nett!"
+        ],
+        [
+          "Entschuldigung, ich habe mich verlaufen.",
+          "Ich muss zum Bahnhof, meine Mutter kommt heute.",
+          "Der Bus ist gut, meine Füße tun weh.",
+          "Was kostet der Bus?",
+          "Kann ich beim Bahnhof Wasser kaufen?"
+        ]
+      ]
+    },
+    {
+      "id": "de-plan",
+      "scene": {
+        "id": "de.test.plan",
+        "lang": "de",
+        "address": "du",
+        "talk": {
+          "role": "Paul, ein guter Freund",
+          "facts": [
+            "Am Samstag um acht läuft im Kino eine Komödie.",
+            "Am Sonntag muss ich arbeiten.",
+            "Eine Karte kostet 11 Euro.",
+            "Das Kino ist am Marktplatz.",
+            "Nach dem Kino können wir Pizza essen."
+          ],
+          "lines": [
+            "Hast du am Samstag Zeit?",
+            "Super! Treffen wir uns vor dem Kino oder bei mir?",
+            "Soll ich die Karten kaufen?",
+            "Ich freue mich schon!"
+          ],
+          "unknown": "Das weiß ich noch nicht.",
+          "matters": [
+            {
+              "id": "day",
+              "asks": ["hast du am samstag zeit", "am samstag zeit"],
+              "answers": [
+                {
+                  "id": "sat",
+                  "phrases": ["am samstag habe ich zeit", "samstag ist gut", "samstag passt", "ja * samstag geht"],
+                  "note": "Ihr geht am Samstag ins Kino.",
+                  "say": "Super, dann am Samstag um acht!"
+                }
+              ]
+            },
+            {
+              "id": "place",
+              "asks": ["vor dem kino oder", "wo treffen wir uns", "wo wollen wir uns treffen"],
+              "after": ["day"],
+              "answers": [
+                {
+                  "id": "cinema",
+                  "phrases": ["vor dem kino", "am kino", "am marktplatz"],
+                  "note": "Ihr trefft euch vor dem Kino.",
+                  "say": "Gut, dann treffen wir uns vor dem Kino."
+                },
+                {
+                  "id": "home",
+                  "phrases": ["bei dir", "zu dir"],
+                  "note": "Die andere Person kommt zuerst zu dir.",
+                  "say": "Gut, dann komm zuerst zu mir."
+                }
+              ]
+            },
+            {
+              "id": "tickets",
+              "asks": ["die karten kaufen", "soll ich die karten"],
+              "answers": [
+                {
+                  "id": "you",
+                  "phrases": ["kauf du *", "du kannst * kaufen", "ja * kauf die karten"],
+                  "note": "Du kaufst die Karten.",
+                  "say": "Mache ich, ich kaufe die Karten."
+                },
+                {
+                  "id": "me",
+                  "phrases": ["ich kaufe die karten"],
+                  "note": "Die andere Person kauft die Karten.",
+                  "say": "Danke, das ist nett von dir!"
+                }
+              ]
+            }
+          ],
+          "opening": "Hallo! Wollen wir am Wochenende ins Kino gehen?",
+          "close": "Super, dann bis Samstag!",
+          "maxTurns": 8
+        }
+      },
+      "talks": [
+        [
+          "Hallo Paul, wie geht es dir?",
+          "Kino ist super! Was für ein Film ist das?",
+          "Am Samstag kann ich, aber erst nach sieben.",
+          "Wo ist das Kino nochmal?",
+          "Ich habe leider nicht viel Geld."
+        ],
+        [
+          "Ja, ich war lange nicht im Kino!",
+          "Können wir am Sonntag gehen?",
+          "Dann Samstag, kein Problem.",
+          "Kaufst du die Karten?",
+          "Toll! Ich mag Pizza sehr."
+        ]
+      ]
+    },
+    {
+      "id": "de-hotel",
+      "scene": {
+        "id": "de.test.hotel",
+        "lang": "de",
+        "address": "Sie",
+        "talk": {
+          "role": "Mitarbeiter an der Rezeption eines Hotels",
+          "facts": [
+            "Ein Einzelzimmer kostet 75 Euro pro Nacht.",
+            "Ein Doppelzimmer kostet 98 Euro pro Nacht.",
+            "Das Frühstück kostet extra, 12 Euro.",
+            "Frühstück gibt es von sieben bis zehn Uhr.",
+            "Das Zimmer ist fertig, Sie können gleich hinein.",
+            "Einen Parkplatz haben wir nicht."
+          ],
+          "lines": [
+            "Möchten Sie ein Einzelzimmer oder ein Doppelzimmer?",
+            "Möchten Sie auch Frühstück?",
+            "Wie ist Ihr Name, bitte?",
+            "Hier ist Ihr Schlüssel."
+          ],
+          "total": "Das macht zusammen 87 Euro.",
+          "totalOf": ["single", "breakfast"],
+          "unknown": "Das weiß ich leider nicht.",
+          "matters": [
+            {
+              "id": "room",
+              "asks": ["einzelzimmer oder"],
+              "answers": [
+                {
+                  "id": "single",
+                  "phrases": ["ein einzelzimmer"],
+                  "note": "Die andere Person nimmt ein Einzelzimmer.",
+                  "price": "Ein Einzelzimmer kostet 75 Euro pro Nacht.",
+                  "say": "Gern, ein Einzelzimmer ist noch frei."
+                },
+                {
+                  "id": "double",
+                  "phrases": ["ein doppelzimmer"],
+                  "note": "Die andere Person nimmt ein Doppelzimmer.",
+                  "price": "Ein Doppelzimmer kostet 98 Euro pro Nacht.",
+                  "say": "Gern, ein Doppelzimmer ist noch frei."
+                }
+              ]
+            },
+            {
+              "id": "food",
+              "asks": ["auch frühstück", "mit frühstück"],
+              "after": ["room"],
+              "answers": [
+                {
+                  "id": "breakfast",
+                  "phrases": ["mit frühstück", "ich nehme * frühstück", "ich möchte * frühstück"],
+                  "note": "Die andere Person möchte Frühstück.",
+                  "price": "Das Frühstück kostet 12 Euro.",
+                  "say": "Gern, mit Frühstück."
+                },
+                {
+                  "id": "none",
+                  "phrases": ["kein frühstück", "ohne frühstück"],
+                  "note": "Die andere Person möchte kein Frühstück.",
+                  "say": "Gut, dann ohne Frühstück."
+                }
+              ]
+            },
+            {
+              "id": "name",
+              "asks": ["ihr name", "wie heißen sie"],
+              "answers": [
+                {
+                  "id": "given",
+                  "phrases": ["mein name ist *", "ich heiße *"],
+                  "note": "Du kennst den Namen der anderen Person.",
+                  "say": "Danke. Hier ist Ihr Schlüssel."
+                }
+              ]
+            }
+          ],
+          "opening": "Guten Abend und herzlich willkommen! Was kann ich für Sie tun?",
+          "close": "Ich wünsche Ihnen eine gute Nacht!",
+          "maxTurns": 8
+        }
+      },
+      "talks": [
+        [
+          "Guten Abend, wir sind zwei Personen und brauchen ein Zimmer.",
+          "Wie viel kostet das Doppelzimmer?",
+          "Okay, das nehmen wir. Der Flug war sehr lang.",
+          "Wann kann man frühstücken?",
+          "Dann bitte mit Frühstück."
+        ],
+        [
+          "Hallo, ich habe kein Zimmer reserviert. Ist das ein Problem?",
+          "Nur für mich, ein Einzelzimmer bitte.",
+          "Nein, ich esse morgens nichts.",
+          "Ich heiße Ana Costa.",
+          "Wo kann ich mein Auto parken?"
+        ]
+      ]
+    },
+    {
+      "id": "de-class",
+      "scene": {
+        "id": "de.test.class",
+        "lang": "de",
+        "address": "du",
+        "talk": {
+          "role": "Sofia aus dem Sprachkurs",
+          "facts": [
+            "Ich heiße Sofia und komme aus Portugal.",
+            "Ich wohne seit einem Jahr in Hamburg.",
+            "Ich arbeite in einem Restaurant.",
+            "Der Kurs ist montags und mittwochs um sechs.",
+            "Die Lehrerin heißt Frau Berger.",
+            "Ich habe einen Hund, er heißt Bruno.",
+            "In meiner Freizeit spiele ich Volleyball."
+          ],
+          "lines": [
+            "Bist du heute zum ersten Mal hier?",
+            "Woher kommst du?",
+            "Was machst du in Hamburg?",
+            "Wollen wir nach dem Kurs etwas trinken?"
+          ],
+          "unknown": "Das weiß ich leider nicht.",
+          "matters": [
+            {
+              "id": "from",
+              "asks": ["woher kommst du"],
+              "answers": [
+                {
+                  "id": "told",
+                  "phrases": ["ich komme aus *", "ich bin aus *"],
+                  "note": "Du weißt, woher die andere Person kommt."
+                }
+              ]
+            },
+            {
+              "id": "job",
+              "asks": ["was machst du in hamburg", "was arbeitest du", "was machst du beruflich"],
+              "answers": [
+                {
+                  "id": "work",
+                  "phrases": ["ich arbeite *", "ich studiere *", "ich bin * von beruf"],
+                  "note": "Du weißt, was die andere Person macht."
+                }
+              ]
+            },
+            {
+              "id": "first",
+              "asks": ["zum ersten mal", "neu hier"],
+              "answers": [
+                {
+                  "id": "new",
+                  "phrases": ["zum ersten mal", "ich bin neu"],
+                  "note": "Die andere Person ist neu im Kurs."
+                }
+              ]
+            },
+            {
+              "id": "drink",
+              "asks": ["etwas trinken"],
+              "answers": [
+                {
+                  "id": "yes",
+                  "phrases": ["ja * gern*", "gute idee", "ich komme mit"],
+                  "note": "Ihr trinkt nach dem Kurs etwas zusammen.",
+                  "say": "Schön, dann gehen wir nach dem Kurs zusammen."
+                }
+              ]
+            }
+          ],
+          "opening": "Hallo! Ist der Platz neben mir noch frei für dich?",
+          "close": "Oh, der Kurs fängt an. Bis später!",
+          "maxTurns": 8
+        }
+      },
+      "talks": [
+        [
+          "Ja, danke! Ich bin ein bisschen nervös.",
+          "Ich heiße Yusuf und komme aus der Türkei.",
+          "Ist die Lehrerin nett?",
+          "Ich bin Koch. Und was machst du?",
+          "Ich habe auch einen Hund!"
+        ],
+        [
+          "Hi, ist hier der Deutschkurs?",
+          "Gut! Wohnst du schon lange in Hamburg?",
+          "Ich bin erst zwei Wochen hier und kenne niemand.",
+          "Ja, gern, ich habe nach dem Kurs Zeit.",
+          "Was machst du am Wochenende?"
+        ]
+      ]
+    },
+    {
+      "id": "de-market",
+      "scene": {
+        "id": "de.test.market",
+        "lang": "de",
+        "address": "Sie",
+        "talk": {
+          "role": "Verkäufer auf dem Wochenmarkt",
+          "facts": [
+            "Ein Kilo Tomaten kostet 3 Euro.",
+            "Ein Kilo Äpfel kostet 2 Euro 50.",
+            "Ein Stück Bergkäse kostet 4 Euro.",
+            "Die Äpfel sind aus der Region.",
+            "Man kann nur bar bezahlen.",
+            "Der Markt ist nur freitags, bis 14 Uhr."
+          ],
+          "lines": [
+            "Die Tomaten sind heute besonders gut.",
+            "Möchten Sie den Käse probieren?",
+            "Darf es sonst noch etwas sein?",
+            "Brauchen Sie eine Tüte?"
+          ],
+          "total": "Das macht zusammen 5 Euro 50.",
+          "totalOf": ["tomatoes", "apples"],
+          "unknown": "Das weiß ich leider nicht.",
+          "matters": [
+            {
+              "id": "order",
+              "asks": [],
+              "many": true,
+              "answers": [
+                {
+                  "id": "tomatoes",
+                  "phrases": ["ein kilo tomaten"],
+                  "note": "Die andere Person nimmt ein Kilo Tomaten.",
+                  "price": "Ein Kilo Tomaten kostet 3 Euro."
+                },
+                {
+                  "id": "apples",
+                  "phrases": ["ein kilo äpfel"],
+                  "note": "Die andere Person nimmt ein Kilo Äpfel.",
+                  "price": "Ein Kilo Äpfel kostet 2 Euro 50."
+                },
+                {
+                  "id": "cheese",
+                  "phrases": ["ein stück käse", "ich nehme * käse"],
+                  "note": "Die andere Person nimmt ein Stück Bergkäse.",
+                  "price": "Ein Stück Bergkäse kostet 4 Euro."
+                }
+              ]
+            },
+            {
+              "id": "taste",
+              "asks": ["probieren"],
+              "answers": [
+                {
+                  "id": "yes",
+                  "phrases": ["ich möchte * probieren", "kann ich * probieren", "ja * probiere ich"],
+                  "note": "Die andere Person probiert den Käse.",
+                  "say": "Bitte sehr, hier ist ein Stück zum Probieren."
+                }
+              ]
+            },
+            {
+              "id": "bag",
+              "asks": ["eine tüte"],
+              "after": ["order"],
+              "answers": [
+                {
+                  "id": "no",
+                  "phrases": ["keine tüte", "ich habe eine tasche"],
+                  "note": "Die andere Person braucht keine Tüte.",
+                  "say": "Gut, dann ohne Tüte."
+                },
+                {
+                  "id": "yesbag",
+                  "phrases": ["eine tüte bitte", "ja * eine tüte"],
+                  "note": "Die andere Person bekommt eine Tüte.",
+                  "say": "Gern, hier ist eine Tüte."
+                }
+              ]
+            },
+            {
+              "id": "more",
+              "asks": ["sonst noch etwas", "noch einen wunsch", "noch etwas sein"],
+              "answers": [],
+              "after": ["order"]
+            }
+          ],
+          "opening": "Guten Morgen! Was darf es heute sein?",
+          "close": "Vielen Dank! Bis nächsten Freitag!",
+          "maxTurns": 8
+        }
+      },
+      "talks": [
+        [
+          "Hallo! Haben Sie Erdbeeren?",
+          "Schade. Was kostet ein Kilo Äpfel?",
+          "Dann ein Kilo, bitte. Ich mache einen Kuchen für mein Sohn.",
+          "Nein, sonst nichts.",
+          "Ja, eine Tüte bitte."
+        ],
+        [
+          "Guten Morgen, sind die Tomaten von hier?",
+          "Ich nehme zwei Kilo Tomaten.",
+          "Der Käse sieht gut aus, darf ich probieren?",
+          "Mmh, der schmeckt wie bei meiner Oma!",
+          "Kann ich mit dem Handy bezahlen?"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1325 @@
+{
+  "cards": {
+    "de bakery": {
+      "lang": "de",
+      "address": "Sie",
+      "role": "Verkäuferin in einer Bäckerei",
+      "facts": [
+        "Ein Brötchen kostet 40 Cent, zwei Brötchen kosten 80 Cent.",
+        "Ein Vollkornbrot kostet 3 Euro 20.",
+        "Ein Stück Apfelkuchen kostet 2 Euro 50.",
+        "Man kann bar oder mit Karte bezahlen.",
+        "Wir haben bis 18 Uhr geöffnet."
+      ],
+      "lines": [
+        "Sehr gern. Darf es sonst noch etwas sein?",
+        "Ja, Vollkornbrot haben wir. Möchten Sie eins?",
+        "Gern. Möchten Sie bar oder mit Karte bezahlen?",
+        "Haben Sie noch einen Wunsch?"
+      ],
+      "unknown": "Das weiß ich leider nicht.",
+      "matters": [
+        {
+          "id": "order",
+          "asks": [],
+          "many": true,
+          "answers": [
+            {
+              "id": "rolls",
+              "phrases": ["zwei brötchen"],
+              "note": "Die andere Person nimmt zwei Brötchen.",
+              "price": "Ein Brötchen kostet 40 Cent, zwei Brötchen kosten 80 Cent."
+            },
+            {
+              "id": "bread",
+              "phrases": ["ich nehme * brot", "ich nehme eins"],
+              "note": "Die andere Person nimmt ein Vollkornbrot.",
+              "price": "Ein Vollkornbrot kostet 3 Euro 20."
+            },
+            {
+              "id": "cake",
+              "phrases": ["nehme ich ein stück", "ich nehme ein stück"],
+              "note": "Die andere Person nimmt ein Stück Apfelkuchen.",
+              "price": "Ein Stück Apfelkuchen kostet 2 Euro 50."
+            }
+          ]
+        },
+        {
+          "id": "more",
+          "after": ["order"],
+          "asks": ["noch einen wunsch", "sonst noch etwas"],
+          "answers": []
+        },
+        {
+          "id": "pay",
+          "after": ["order"],
+          "asks": ["bar oder mit karte"],
+          "answers": [
+            {
+              "id": "card",
+              "phrases": ["mit karte"],
+              "note": "Die andere Person bezahlt mit Karte.",
+              "say": "Gern, mit Karte geht das."
+            },
+            {
+              "id": "cash",
+              "phrases": ["bar"],
+              "note": "Die andere Person bezahlt bar.",
+              "say": "Gern, bar geht auch."
+            }
+          ]
+        }
+      ],
+      "total": "Das macht zusammen 4 Euro.",
+      "totalOf": ["rolls", "bread"],
+      "opening": "Guten Morgen! Was darf es sein?",
+      "close": "Vielen Dank und einen schönen Tag!",
+      "maxTurns": 8
+    },
+    "de doctor": {
+      "lang": "de",
+      "address": "Sie",
+      "role": "Mitarbeiter am Empfang einer Arztpraxis",
+      "facts": [
+        "Freie Termine: heute um halb fünf oder morgen früh um neun.",
+        "Man muss die Versichertenkarte mitbringen.",
+        "Die Praxis ist in der Gartenstraße 12.",
+        "Die Praxis hat jeden Tag bis 18 Uhr geöffnet."
+      ],
+      "lines": [
+        "Das tut mir leid.",
+        "Heute um halb fünf ist noch etwas frei. Passt Ihnen das?",
+        "Gut, dann sehen wir uns um halb fünf.",
+        "Bitte bringen Sie Ihre Versichertenkarte mit."
+      ],
+      "unknown": "Das weiß ich leider nicht.",
+      "matters": [
+        {
+          "id": "time",
+          "asks": ["passt ihnen", "noch etwas frei", "welcher termin", "termine frei"],
+          "answers": [
+            {
+              "id": "today",
+              "phrases": ["heute nachmittag", "halb fünf ist gut"],
+              "note": "Der Termin ist heute um halb fünf.",
+              "say": "Gut, dann sehen wir uns um halb fünf."
+            },
+            {
+              "id": "tomorrow",
+              "phrases": ["dann morgen", "morgen früh ist gut"],
+              "note": "Der Termin ist morgen früh um neun.",
+              "say": "Gut, dann bis morgen früh um neun."
+            }
+          ]
+        }
+      ],
+      "opening": "Praxis Dr. Weber, guten Tag. Wie kann ich Ihnen helfen?",
+      "close": "Auf Wiedersehen und gute Besserung!",
+      "maxTurns": 8
+    },
+    "de neighbour": {
+      "lang": "de",
+      "address": "du",
+      "role": "Nachbar im dritten Stock, heißt Jonas, wohnt seit vier Jahren im Haus, arbeitet als Koch",
+      "facts": [
+        "Ich heiße Jonas und wohne im dritten Stock.",
+        "Ich wohne seit vier Jahren hier.",
+        "Ich arbeite als Koch.",
+        "Der Supermarkt ist gleich um die Ecke.",
+        "Der Müll wird am Dienstag abgeholt.",
+        "Im Hof gibt es einen kleinen Garten."
+      ],
+      "lines": [
+        "Willkommen im Haus! Ich bin Jonas.",
+        "Schön. Wie gefällt dir die Wohnung?",
+        "Das klingt interessant!",
+        "Wenn du etwas brauchst, klingel einfach bei mir."
+      ],
+      "unknown": "Das weiß ich leider nicht.",
+      "matters": [
+        {
+          "id": "flat",
+          "asks": ["gefällt dir die wohnung"],
+          "answers": [
+            {
+              "id": "good",
+              "phrases": ["gefällt mir"],
+              "note": "Der anderen Person gefällt die Wohnung."
+            }
+          ]
+        }
+      ],
+      "opening": "Hallo! Bist du neu hier im Haus?",
+      "close": "Bis bald, wir sehen uns!",
+      "maxTurns": 8
+    },
+    "en cafe": {
+      "lang": "en",
+      "address": "you",
+      "role": "barista in a small cafe",
+      "facts": [
+        "Tea is 2 pounds 50. Coffee is 3 pounds.",
+        "A cheese sandwich is 4 pounds 50. Carrot cake is 3 pounds 80.",
+        "Oat milk is free.",
+        "The cafe closes at six."
+      ],
+      "lines": [
+        "Sure. Would you like milk with that?",
+        "We have cheese sandwiches and carrot cake. What would you like?",
+        "Would you like to pay by card or in cash?",
+        "Anything else for you?"
+      ],
+      "unknown": "I'm afraid I don't know that.",
+      "matters": [
+        {
+          "id": "order",
+          "asks": [],
+          "many": true,
+          "answers": [
+            {
+              "id": "coffee",
+              "phrases": ["a coffee"],
+              "note": "The other person is having a coffee.",
+              "price": "Coffee is 3 pounds."
+            },
+            {
+              "id": "sandwich",
+              "phrases": ["i take the sandwich", "a sandwich please"],
+              "note": "The other person is having a cheese sandwich.",
+              "price": "A cheese sandwich is 4 pounds 50."
+            },
+            {
+              "id": "cake",
+              "phrases": ["i want one piece", "a piece of cake"],
+              "note": "The other person is having a piece of carrot cake.",
+              "price": "Carrot cake is 3 pounds 80."
+            }
+          ]
+        },
+        {
+          "id": "milk",
+          "asks": ["milk with that"],
+          "answers": [
+            {
+              "id": "milk",
+              "phrases": ["with milk"],
+              "note": "The other person would like milk.",
+              "say": "Sure, with milk."
+            },
+            {
+              "id": "oat",
+              "phrases": ["oat milk"],
+              "note": "The other person would like oat milk.",
+              "say": "Sure, oat milk is free."
+            }
+          ]
+        },
+        {
+          "id": "more",
+          "after": ["order"],
+          "asks": ["anything else"],
+          "answers": []
+        },
+        {
+          "id": "pay",
+          "after": ["order"],
+          "asks": ["by card or in cash"],
+          "answers": [
+            {
+              "id": "card",
+              "phrases": ["by card"],
+              "note": "The other person pays by card.",
+              "say": "Sure, by card is fine."
+            },
+            {
+              "id": "cash",
+              "phrases": ["in cash"],
+              "note": "The other person pays in cash.",
+              "say": "Sure, cash is fine."
+            }
+          ]
+        }
+      ],
+      "total": "That is 7 pounds 50 together.",
+      "totalOf": ["coffee", "sandwich"],
+      "opening": "Hi there! What can I get you?",
+      "close": "Thanks, have a lovely day!",
+      "maxTurns": 8
+    },
+    "en station": {
+      "lang": "en",
+      "address": "you",
+      "role": "clerk at the information desk of a train station",
+      "facts": [
+        "The next trains to Oxford leave at 10:15 and at 10:45.",
+        "They leave from platform 4.",
+        "The journey takes one hour.",
+        "A single ticket costs 18 pounds.",
+        "The ticket machine is next to the entrance."
+      ],
+      "lines": [
+        "The next train leaves at 10:15 from platform 4.",
+        "It takes one hour.",
+        "You can buy a ticket at the machine next to the entrance.",
+        "Can I help you with anything else?"
+      ],
+      "unknown": "I'm afraid I don't know that.",
+      "matters": [
+        {
+          "id": "more",
+          "asks": ["anything else"],
+          "answers": []
+        }
+      ],
+      "opening": "Good morning. How can I help you?",
+      "close": "You are welcome. Have a good journey!",
+      "maxTurns": 8
+    },
+    "en flat": {
+      "lang": "en",
+      "address": "you",
+      "role": "landlady showing a small flat, called Mrs Green",
+      "facts": [
+        "The rent is 900 pounds a month. The heating is included.",
+        "The flat has one bedroom and a balcony.",
+        "The flat is free from the first of March.",
+        "Dogs are not allowed. Cats are fine.",
+        "My name is Mrs Green."
+      ],
+      "lines": [
+        "Let me show you the bedroom.",
+        "The rent is 900 pounds a month, and the heating is included.",
+        "I am sorry, dogs are not allowed here.",
+        "Would you like to see the balcony?"
+      ],
+      "unknown": "I'm afraid I don't know that.",
+      "matters": [
+        {
+          "id": "balcony",
+          "asks": ["see the balcony"],
+          "answers": [
+            {
+              "id": "yes",
+              "phrases": ["see the balcony", "show me the balcony"],
+              "note": "You are going to the balcony.",
+              "say": "Come with me, the balcony is this way."
+            }
+          ]
+        }
+      ],
+      "opening": "Hello, come in! This is the living room.",
+      "close": "Thank you for coming. Goodbye!",
+      "maxTurns": 8
+    },
+    "es bar": {
+      "lang": "es",
+      "address": "usted",
+      "role": "camarero en un bar",
+      "facts": [
+        "Un café con leche cuesta 1 euro 80. Un zumo de naranja cuesta 2 euros 50.",
+        "Un bocadillo de queso cuesta 4 euros. La tortilla cuesta 3 euros 50.",
+        "Se puede pagar en efectivo o con tarjeta."
+      ],
+      "lines": [
+        "Muy bien. ¿Quiere algo de comer?",
+        "Tenemos bocadillo de queso y tortilla. ¿Qué prefiere?",
+        "Ahora mismo se lo traigo.",
+        "¿Va a pagar en efectivo o con tarjeta?"
+      ],
+      "unknown": "Eso no lo sé.",
+      "matters": [
+        {
+          "id": "order",
+          "asks": [],
+          "many": true,
+          "answers": [
+            {
+              "id": "coffee",
+              "phrases": ["un café con leche"],
+              "note": "La otra persona toma un café con leche.",
+              "price": "Un café con leche cuesta 1 euro 80."
+            },
+            {
+              "id": "juice",
+              "phrases": ["un zumo de naranja"],
+              "note": "La otra persona toma un zumo de naranja.",
+              "price": "Un zumo de naranja cuesta 2 euros 50."
+            },
+            {
+              "id": "sandwich",
+              "phrases": ["un bocadillo de queso"],
+              "note": "La otra persona toma un bocadillo de queso.",
+              "price": "Un bocadillo de queso cuesta 4 euros."
+            },
+            {
+              "id": "tortilla",
+              "phrases": ["quiero la tortilla"],
+              "note": "La otra persona toma la tortilla.",
+              "price": "La tortilla cuesta 3 euros 50."
+            }
+          ]
+        },
+        {
+          "id": "more",
+          "after": ["order"],
+          "asks": ["algo más", "algo de comer"],
+          "answers": []
+        },
+        {
+          "id": "pay",
+          "after": ["order"],
+          "asks": ["en efectivo o con tarjeta"],
+          "answers": [
+            {
+              "id": "card",
+              "phrases": ["con tarjeta"],
+              "note": "La otra persona paga con tarjeta.",
+              "say": "Claro, con tarjeta."
+            },
+            {
+              "id": "cash",
+              "phrases": ["en efectivo"],
+              "note": "La otra persona paga en efectivo.",
+              "say": "Claro, en efectivo."
+            }
+          ]
+        }
+      ],
+      "total": "Son 5 euros 80 en total.",
+      "totalOf": ["coffee", "sandwich"],
+      "opening": "¡Buenos días! ¿Qué le pongo?",
+      "close": "Gracias a usted. ¡Hasta luego!",
+      "maxTurns": 8
+    },
+    "es shop": {
+      "lang": "es",
+      "address": "usted",
+      "role": "vendedora en una tienda de ropa",
+      "facts": [
+        "Tenemos camisas azules y blancas en las tallas S, M y L.",
+        "Una camisa cuesta 25 euros.",
+        "Los probadores están al fondo de la tienda.",
+        "Se puede cambiar en 30 días con el recibo."
+      ],
+      "lines": [
+        "Sí, tenemos esa camisa. ¿Qué talla necesita?",
+        "Aquí tiene la talla M. ¿Quiere probársela?",
+        "Los probadores están al fondo.",
+        "Muy bien. Son 25 euros."
+      ],
+      "unknown": "Eso no lo sé.",
+      "matters": [
+        {
+          "id": "size",
+          "asks": ["qué talla"],
+          "answers": [
+            {
+              "id": "m",
+              "phrases": ["la talla mediana", "la talla m"],
+              "note": "La otra persona necesita la talla M.",
+              "say": "Muy bien, aquí tiene la talla M."
+            },
+            {
+              "id": "l",
+              "phrases": ["la talla l"],
+              "note": "La otra persona necesita la talla L.",
+              "say": "Muy bien, aquí tiene la talla L."
+            }
+          ]
+        },
+        {
+          "id": "try",
+          "after": ["size"],
+          "asks": ["quiere probársela"],
+          "answers": [
+            {
+              "id": "yes",
+              "phrases": ["puedo probármela"],
+              "note": "La otra persona se prueba la camisa.",
+              "say": "Claro, los probadores están al fondo."
+            }
+          ]
+        }
+      ],
+      "opening": "Hola, ¿busca algo en especial?",
+      "close": "Muchas gracias por su compra. ¡Hasta pronto!",
+      "maxTurns": 8
+    },
+    "es party": {
+      "lang": "es",
+      "address": "tú",
+      "role": "Lucía, invitada en una fiesta, de Valencia, trabaja en un hospital, le gusta el cine",
+      "facts": [
+        "Me llamo Lucía y soy de Valencia.",
+        "Trabajo en un hospital.",
+        "Me gusta mucho el cine, sobre todo las comedias.",
+        "La fiesta es de mi amigo Marcos.",
+        "Hay comida en la cocina."
+      ],
+      "lines": [
+        "¡Encantada! ¿De qué conoces a Marcos?",
+        "¡Qué bien! ¿Llevas mucho tiempo aquí?",
+        "Trabajo en un hospital. ¿Y tú, a qué te dedicas?",
+        "En la cocina hay comida, si tienes hambre."
+      ],
+      "unknown": "Eso no lo sé.",
+      "matters": [
+        {
+          "id": "marcos",
+          "asks": ["de qué conoces a marcos"],
+          "answers": [
+            {
+              "id": "work",
+              "phrases": ["marcos es mi *"],
+              "note": "Ya sabes de qué conoce a Marcos."
+            }
+          ]
+        },
+        {
+          "id": "job",
+          "asks": ["a qué te dedicas"],
+          "answers": [
+            {
+              "id": "told",
+              "phrases": ["trabajo en *", "trabajo de *"],
+              "note": "Ya sabes en qué trabaja la otra persona."
+            }
+          ]
+        }
+      ],
+      "opening": "¡Hola! Creo que no nos conocemos. Soy Lucía.",
+      "close": "¡Hasta luego! Ha sido un placer.",
+      "maxTurns": 8
+    },
+    "tr fırın": {
+      "lang": "tr",
+      "address": "siz",
+      "role": "Fırında satıcı",
+      "facts": [
+        "Bir simit 15 lira, iki simit 30 lira.",
+        "Bir ekmek 20 lira.",
+        "Peynirli poğaça 25 lira.",
+        "Nakit ya da kartla ödeyebilirsiniz.",
+        "Akşam saat yediye kadar açığız."
+      ],
+      "lines": [
+        "Tabii, buyurun. Başka bir şey ister misiniz?",
+        "Peynirli poğaçamız var. İster misiniz?",
+        "Nakit mi, kartla mı ödeyeceksiniz?",
+        "Afiyet olsun!"
+      ],
+      "unknown": "Maalesef onu bilmiyorum.",
+      "matters": [
+        {
+          "id": "order",
+          "asks": [],
+          "many": true,
+          "answers": [
+            {
+              "id": "simit",
+              "phrases": ["iki simit*"],
+              "note": "Karşındaki kişi iki simit alıyor.",
+              "price": "Bir simit 15 lira, iki simit 30 lira."
+            },
+            {
+              "id": "bun",
+              "phrases": ["bir tane istiyorum", "bir poğaça*"],
+              "note": "Karşındaki kişi bir peynirli poğaça alıyor.",
+              "price": "Peynirli poğaça 25 lira."
+            }
+          ]
+        },
+        {
+          "id": "more",
+          "after": ["order"],
+          "asks": ["başka bir şey*"],
+          "answers": []
+        },
+        {
+          "id": "pay",
+          "after": ["order"],
+          "asks": ["nakit mi*"],
+          "answers": [
+            {
+              "id": "card",
+              "phrases": ["kart ile*", "kartla*"],
+              "note": "Karşındaki kişi kartla ödüyor.",
+              "say": "Tabii, kartla ödeyebilirsiniz."
+            },
+            {
+              "id": "cash",
+              "phrases": ["nakit*"],
+              "note": "Karşındaki kişi nakit ödüyor.",
+              "say": "Tabii, nakit olur."
+            }
+          ]
+        }
+      ],
+      "total": "Hepsi 55 lira.",
+      "totalOf": ["simit", "bun"],
+      "opening": "Günaydın, hoş geldiniz! Ne istersiniz?",
+      "close": "Teşekkür ederim, iyi günler!",
+      "maxTurns": 8
+    },
+    "tr doktor": {
+      "lang": "tr",
+      "address": "siz",
+      "role": "Muayenehanede sekreter",
+      "facts": [
+        "Boş randevular: bugün saat dört buçukta ya da yarın sabah dokuzda.",
+        "Kimliğinizi getirmeniz gerekiyor.",
+        "Muayenehane Bahçe Sokağı 12 numarada.",
+        "Muayenehane her gün saat altıya kadar açık."
+      ],
+      "lines": [
+        "Geçmiş olsun.",
+        "Bugün saat dört buçukta boş yer var. Size uyar mı?",
+        "Tamam, saat dört buçukta görüşürüz.",
+        "Lütfen kimliğinizi getirin."
+      ],
+      "unknown": "Maalesef onu bilmiyorum.",
+      "matters": [
+        {
+          "id": "time",
+          "asks": ["size uyar*", "boş yer var"],
+          "answers": [
+            {
+              "id": "today",
+              "phrases": ["bugün öğleden sonra*"],
+              "note": "Randevu bugün saat dört buçukta.",
+              "say": "Tamam, saat dört buçukta görüşürüz."
+            },
+            {
+              "id": "tomorrow",
+              "phrases": ["yarın sabah*"],
+              "note": "Randevu yarın sabah dokuzda.",
+              "say": "Tamam, yarın sabah dokuzda görüşürüz."
+            }
+          ]
+        }
+      ],
+      "opening": "İyi günler, size nasıl yardımcı olabilirim?",
+      "close": "Geçmiş olsun, iyi günler!",
+      "maxTurns": 8
+    },
+    "tr komşu": {
+      "lang": "tr",
+      "address": "sen",
+      "role": "Emre adında bir komşu",
+      "facts": [
+        "Adım Emre, üçüncü katta oturuyorum.",
+        "Dört yıldır burada oturuyorum.",
+        "Aşçıyım.",
+        "Market hemen köşede.",
+        "Çöp salı günü alınıyor.",
+        "Arka tarafta küçük bir bahçe var."
+      ],
+      "lines": [
+        "Hoş geldin! Ben Emre.",
+        "Ne güzel! Daireyi beğendin mi?",
+        "Çok ilginç!",
+        "Bir şeye ihtiyacın olursa kapımı çal."
+      ],
+      "unknown": "Maalesef onu bilmiyorum.",
+      "matters": [
+        {
+          "id": "flat",
+          "asks": ["daireyi beğendin*"],
+          "answers": [
+            {
+              "id": "good",
+              "phrases": ["beğendim"],
+              "note": "Karşındaki kişi daireyi beğendi."
+            }
+          ]
+        }
+      ],
+      "opening": "Merhaba! Yeni mi taşındın?",
+      "close": "Sonra görüşürüz!",
+      "maxTurns": 8
+    },
+    "tr kafe": {
+      "lang": "tr",
+      "address": "siz",
+      "role": "Kafede garson",
+      "facts": [
+        "Çay 20 lira, Türk kahvesi 60 lira.",
+        "Peynirli tost 90 lira. Limonlu kek 75 lira.",
+        "Türk kahvesi sade, orta ya da şekerli olur.",
+        "Kafe saat altıda kapanıyor."
+      ],
+      "lines": [
+        "Tabii. Kahveniz nasıl olsun?",
+        "Peynirli tost ve limonlu kek var. Hangisini istersiniz?",
+        "Hemen getiriyorum.",
+        "Başka bir arzunuz var mı?"
+      ],
+      "unknown": "Maalesef onu bilmiyorum.",
+      "matters": [
+        {
+          "id": "order",
+          "asks": [],
+          "many": true,
+          "answers": [
+            {
+              "id": "coffee",
+              "phrases": ["bir türk kahvesi*"],
+              "note": "Karşındaki kişi bir Türk kahvesi içiyor.",
+              "price": "Çay 20 lira, Türk kahvesi 60 lira."
+            },
+            {
+              "id": "toast",
+              "phrases": ["tost alıyorum"],
+              "note": "Karşındaki kişi peynirli tost yiyor.",
+              "price": "Peynirli tost 90 lira. Limonlu kek 75 lira."
+            }
+          ]
+        },
+        {
+          "id": "sugar",
+          "after": ["order"],
+          "asks": ["kahveniz nasıl*"],
+          "answers": [
+            {
+              "id": "medium",
+              "phrases": ["orta şekerli*"],
+              "note": "Kahve orta şekerli olacak.",
+              "say": "Tabii, orta şekerli."
+            },
+            {
+              "id": "plain",
+              "phrases": ["sade*"],
+              "note": "Kahve sade olacak.",
+              "say": "Tabii, sade."
+            }
+          ]
+        },
+        {
+          "id": "more",
+          "after": ["order"],
+          "asks": ["başka bir arzu*", "başka bir şey*"],
+          "answers": []
+        }
+      ],
+      "opening": "Hoş geldiniz! Ne alırsınız?",
+      "close": "Teşekkür ederim, yine bekleriz!",
+      "maxTurns": 8
+    },
+    "tr mağaza": {
+      "lang": "tr",
+      "address": "siz",
+      "role": "Giyim mağazasında satıcı",
+      "facts": [
+        "Mavi ve beyaz gömleklerimiz var, S, M ve L beden.",
+        "Bir gömlek 750 lira.",
+        "Deneme kabinleri mağazanın arkasında.",
+        "Fişle birlikte 30 gün içinde değiştirebilirsiniz."
+      ],
+      "lines": [
+        "Evet, o gömlek var. Kaç beden istersiniz?",
+        "Buyurun, M beden. Denemek ister misiniz?",
+        "Kabinler arkada.",
+        "Tabii. Gömlek 750 lira."
+      ],
+      "unknown": "Maalesef onu bilmiyorum.",
+      "matters": [
+        {
+          "id": "size",
+          "asks": ["kaç beden*"],
+          "answers": [
+            {
+              "id": "m",
+              "phrases": ["orta beden*"],
+              "note": "Karşındaki kişi M beden istiyor.",
+              "say": "Buyurun, M beden."
+            }
+          ]
+        },
+        {
+          "id": "try",
+          "after": ["size"],
+          "asks": ["denemek ister*"],
+          "answers": [
+            {
+              "id": "yes",
+              "phrases": ["deneyebilir*"],
+              "note": "Karşındaki kişi gömleği deniyor.",
+              "say": "Tabii, kabinler arkada."
+            }
+          ]
+        }
+      ],
+      "opening": "Hoş geldiniz, size nasıl yardımcı olabilirim?",
+      "close": "Teşekkür ederim, iyi günler!",
+      "maxTurns": 8
+    }
+  },
+  "talks": [
+    {
+      "id": "14B",
+      "card": "de doctor",
+      "turns": [
+        {
+          "learner": "Hallo, ich habe starke Schmerzen im Rücken.",
+          "partner": "Das tut mir leid. Haben Sie einen Termin bei uns?"
+        },
+        {
+          "learner": "Haben Sie heute noch Zeit?",
+          "partner": "Heute um halb fünf ist noch etwas frei. Passt Ihnen das?"
+        },
+        {
+          "learner": "Halb fünf ist zu früh. Geht es später?",
+          "partner": "Morgen früh um neun ist noch ein Termin frei. Passt Ihnen das?"
+        },
+        {
+          "learner": "Okay, dann morgen.",
+          "partner": "Gut, dann sehen wir uns morgen um neun. Bitte bringen Sie Ihre Versichertenkarte mit."
+        },
+        {
+          "learner": "Wo ist die Praxis genau?",
+          "partner": "Wir sind in der Gartenstraße 12. Die Praxis hat jeden Tag bis 18 Uhr geöffnet."
+        }
+      ]
+    },
+    {
+      "id": "24B",
+      "card": "en station",
+      "turns": [
+        {
+          "learner": "Good morning. When goes the next train to Oxford?",
+          "partner": "The next train leaves at 10:15 from platform 4."
+        },
+        {
+          "learner": "From which platform?",
+          "partner": "It leaves from platform 4."
+        },
+        {
+          "learner": "How long it takes?",
+          "partner": "It takes one hour."
+        },
+        {
+          "learner": "Where can I buy a ticket?",
+          "partner": "You can buy a ticket at the machine next to the entrance."
+        },
+        {
+          "learner": "Wie viel kostet das?",
+          "partner": "A single ticket costs 18 pounds."
+        },
+        {
+          "learner": "Thank you for your help.",
+          "partner": "Can I help you with anything else?"
+        }
+      ]
+    },
+    {
+      "id": "32B",
+      "card": "es bar",
+      "turns": [
+        {
+          "learner": "Buenos días. Quiero un café con leche, por favor.",
+          "partner": "Muy bien. ¿Quiere algo de comer?"
+        },
+        {
+          "learner": "¿Tiene algo para comer?",
+          "partner": "Tenemos bocadillo de queso y tortilla. ¿Qué prefiere?"
+        },
+        {
+          "learner": "Un bocadillo de queso está bien para mi.",
+          "partner": "Ahora mismo se lo traigo. ¿Va a pagar en efectivo o con tarjeta?"
+        }
+      ]
+    },
+    {
+      "id": "34B",
+      "card": "tr fırın",
+      "turns": [
+        {
+          "learner": "Günaydın. İki simit istiyorum.",
+          "partner": "İki simit 30 lira. Başka bir şey ister misiniz?"
+        },
+        {
+          "learner": "Peynirli bir şey var?",
+          "partner": "Peynirli poğaçamız var, 25 lira. İster misiniz?"
+        },
+        {
+          "learner": "Bir tane istiyorum. Ne kadar poğaça?",
+          "partner": "Peynirli poğaçamız 25 lira. Başka bir şey ister misiniz?"
+        },
+        {
+          "learner": "Kart ile ödeyebilir miyim?",
+          "partner": "Evet, kartla ödeyebilirsiniz. Tabii, buyurun. Başka bir şey ister misiniz?"
+        },
+        {
+          "learner": "Kaç saate kadar açıksınız?",
+          "partner": "Akşam saat yediye kadar açığız. Başka bir şey ister misiniz?"
+        }
+      ]
+    },
+    {
+      "id": "45A",
+      "card": "en flat",
+      "turns": [
+        {
+          "learner": "Hello. The flat is very nice. How much costs it?",
+          "partner": "The rent is 900 pounds a month, and the heating is included. Would you like to see the bedroom?"
+        },
+        {
+          "learner": "Is the heating in the price?",
+          "partner": "Yes, the heating is included. Let me show you the bedroom."
+        },
+        {
+          "learner": "When I can move in?",
+          "partner": "The flat is free from the first of March. Would you like to see the balcony?"
+        },
+        {
+          "learner": "I have a small dog. Is that a problem?",
+          "partner": "I am sorry, dogs are not allowed here. Cats are fine."
+        }
+      ]
+    },
+    {
+      "id": "46B",
+      "card": "tr komşu",
+      "turns": [
+        {
+          "learner": "Evet, dün taşındım. Benim adım Alex.",
+          "partner": "Hoş geldin! Ben Emre."
+        },
+        {
+          "learner": "Almanya'dan geliyorum ve bir yıldır Türkçe öğreniyorum.",
+          "partner": "Ne güzel! Daireyi beğendin mi?"
+        },
+        {
+          "learner": "Sen ne iş yapıyorsun?",
+          "partner": "Ben aşçıyım."
+        },
+        {
+          "learner": "Nerede alışveriş yapabilir burada?",
+          "partner": "Market hemen köşede."
+        },
+        {
+          "learner": "Çöp ne zaman alınır?",
+          "partner": "Çöp salı günü alınıyor."
+        }
+      ]
+    },
+    {
+      "id": "53A",
+      "card": "de bakery",
+      "turns": [
+        {
+          "learner": "Hallo. Ich will ein Kuchen kaufen.",
+          "partner": "Ein Stück Apfelkuchen kostet 2 Euro 50. Möchten Sie eins?"
+        },
+        {
+          "learner": "Was für Kuchen haben Sie?",
+          "partner": "Wir haben nur Apfelkuchen. Haben Sie noch einen Wunsch?"
+        },
+        {
+          "learner": "Ist der Kuchen mit Nüsse?",
+          "partner": "Das weiß ich leider nicht. Möchten Sie das Stück Apfelkuchen?"
+        },
+        {
+          "learner": "Dann nehme ich ein Stück. Wie viel kostet es?",
+          "partner": "Ein Stück Apfelkuchen kostet 2 Euro 50. Möchten Sie bar oder mit Karte bezahlen?"
+        },
+        {
+          "learner": "Wie lange haben Sie heute offen?",
+          "partner": "Wir haben bis 18 Uhr geöffnet. Darf es sonst noch etwas sein?"
+        }
+      ]
+    },
+    {
+      "id": "61B",
+      "card": "tr doktor",
+      "turns": [
+        {
+          "learner": "İyi günler, randevu istiyorum.",
+          "partner": "Geçmiş olsun. Bugün saat dört buçukta ya da yarın sabah dokuzda boş yer var. Size uyar mı?"
+        },
+        {
+          "learner": "Dünden beri ateşim var.",
+          "partner": "Bugün saat dört buçukta boş yer var. Size uyar mı?"
+        },
+        {
+          "learner": "Bugün öğleden sonra bana iyi.",
+          "partner": "Bugün saat dört buçukta boş yer var. Lütfen kimliğinizi getirin."
+        },
+        {
+          "learner": "Ne getirmek lazım?",
+          "partner": "Lütfen kimliğinizi getirin."
+        },
+        {
+          "learner": "Muayenehane nerede tam?",
+          "partner": "Muayenehane Bahçe Sokağı 12 numarada."
+        }
+      ]
+    },
+    {
+      "id": "69A",
+      "card": "en cafe",
+      "turns": [
+        {
+          "learner": "Hi. Do you have tea?",
+          "partner": "Yes, we have tea for 2 pounds 50. Would you like anything else?"
+        },
+        {
+          "learner": "With milk please. Have you oat milk?",
+          "partner": "Sure. Would you like milk with that?"
+        },
+        {
+          "learner": "What cakes do you have?",
+          "partner": "We have cheese sandwiches and carrot cake. What would you like?"
+        },
+        {
+          "learner": "I want one piece. How much is the cake?",
+          "partner": "The carrot cake is 3 pounds 80. Would you like to pay by card or in cash?"
+        },
+        {
+          "learner": "Until when are you open?",
+          "partner": "We close at six. Anything else for you?"
+        }
+      ]
+    },
+    {
+      "id": "71A",
+      "card": "es party",
+      "turns": [
+        {
+          "learner": "¡Hola, Lucía! Me llamo Tim.",
+          "partner": "¡Encantada! ¿De qué conoces a Marcos?"
+        },
+        {
+          "learner": "Marcos es mi compañero de trabajo.",
+          "partner": "¡Qué bien! ¿Llevas mucho tiempo aquí?"
+        },
+        {
+          "learner": "¿Y tú, de dónde eres?",
+          "partner": "Soy de Valencia. Trabajo en un hospital. ¿Y tú, a qué te dedicas?"
+        },
+        {
+          "learner": "Tengo hambre. ¿Hay algo para comer?",
+          "partner": "En la cocina hay comida, si tienes hambre. ¿Te apetece algo en especial?"
+        },
+        {
+          "learner": "¿Te gusta el cine?",
+          "partner": "¡Me encanta! Soy muy fan del cine, sobre todo de las comedias. ¿A ti qué te gusta ver?"
+        }
+      ]
+    },
+    {
+      "id": "74B",
+      "card": "es bar",
+      "turns": [
+        {
+          "learner": "Hola. ¿Me pone un zumo de naranja?",
+          "partner": "Muy bien. ¿Quiere algo de comer?"
+        },
+        {
+          "learner": "¿Qué tiene para comer?",
+          "partner": "Tenemos bocadillo de queso y tortilla. ¿Qué prefiere?"
+        },
+        {
+          "learner": "Quiero la tortilla, por favor.",
+          "partner": "Ahora mismo se lo traigo. ¿Quiere algo más?"
+        },
+        {
+          "learner": "¿Puedo pagar con tarjeta?",
+          "partner": "¿Va a pagar en efectivo o con tarjeta?"
+        },
+        {
+          "learner": "¿Tiene wifi aquí?",
+          "partner": "Eso no lo sé."
+        }
+      ]
+    },
+    {
+      "id": "75B",
+      "card": "es party",
+      "turns": [
+        {
+          "learner": "Hola, soy Alex. Mucho gusto.",
+          "partner": "¡Encantada! ¿De qué conoces a Marcos?"
+        },
+        {
+          "learner": "Soy de Alemania. ¿Y tú?",
+          "partner": "Soy de Valencia. Trabajo en un hospital. ¿Y tú, a qué te dedicas?"
+        },
+        {
+          "learner": "¿En qué trabajas?",
+          "partner": "Trabajo en un hospital. ¿Y tú, a qué te dedicas?"
+        },
+        {
+          "learner": "A mi también me gusta el cine. ¿Qué película te gusta?",
+          "partner": "¡Qué bien! Me gustan mucho las comedias. ¿Cuál es tu película favorita?"
+        }
+      ]
+    },
+    {
+      "id": "92B",
+      "card": "tr kafe",
+      "turns": [
+        {
+          "learner": "Merhaba, bir Türk kahvesi lütfen.",
+          "partner": "Tabii. Türk kahveniz nasıl olsun? Sade, orta ya da şekerli?"
+        },
+        {
+          "learner": "Orta şekerli.",
+          "partner": "Hemen getiriyorum. Başka bir arzunuz var mı?"
+        },
+        {
+          "learner": "Yemek için ne var?",
+          "partner": "Peynirli tost ve limonlu kek var. Hangisini istersiniz?"
+        },
+        {
+          "learner": "Tost alıyorum. Tost kaç para?",
+          "partner": "Peynirli tost 90 lira. Başka bir şey ister misiniz?"
+        },
+        {
+          "learner": "Burada internet var mı?",
+          "partner": "Maalesef onu bilmiyorum."
+        }
+      ]
+    },
+    {
+      "id": "95A",
+      "card": "de bakery",
+      "turns": [
+        {
+          "learner": "Guten Morgen! Ich möchte zwei Brötchen.",
+          "partner": "Sehr gern. Das macht 80 Cent. Darf es sonst noch etwas sein?"
+        },
+        {
+          "learner": "Haben Sie auch dunkel Brot?",
+          "partner": "Ja, Vollkornbrot haben wir. Möchten Sie eins?"
+        },
+        {
+          "learner": "Kann ich mit Karte bezahlen?",
+          "partner": "Gern. Möchten Sie bar oder mit Karte bezahlen?"
+        }
+      ]
+    },
+    {
+      "id": "104A",
+      "card": "tr mağaza",
+      "turns": [
+        {
+          "learner": "Merhaba, mavi gömlek arıyorum.",
+          "partner": "Evet, mavi gömleklerimiz var. Kaç beden istersiniz?"
+        },
+        {
+          "learner": "Orta beden.",
+          "partner": "Buyurun, M beden. Denemek ister misiniz?"
+        },
+        {
+          "learner": "Deneyebilir mi?",
+          "partner": "Kabinler arkada."
+        },
+        {
+          "learner": "Çok beğendim. Ne kadar?",
+          "partner": "Tabii. Gömlek 750 lira."
+        },
+        {
+          "learner": "Beğenmezsem değiştirmek mümkün mü?",
+          "partner": "Evet, fişle birlikte 30 gün içinde değiştirebilirsiniz."
+        }
+      ]
+    },
+    {
+      "id": "116A",
+      "card": "de neighbour",
+      "turns": [
+        {
+          "learner": "Hallo, ich bin Mia. Ich wohne jetzt im Erdgeschoss.",
+          "partner": "Willkommen im Haus! Ich bin Jonas und wohne im dritten Stock."
+        },
+        {
+          "learner": "Wie lange wohnst du schon hier?",
+          "partner": "Ich wohne seit vier Jahren hier. Wie gefällt dir die Wohnung?"
+        },
+        {
+          "learner": "Gibt es hier ein Garten?",
+          "partner": "Ja, im Hof gibt es einen kleinen Garten."
+        },
+        {
+          "learner": "Wann kommt der Müll weg?",
+          "partner": "Der Müll wird am Dienstag abgeholt."
+        },
+        {
+          "learner": "Ich bin Lehrerin. Und du, was machst du?",
+          "partner": "Ich arbeite als Koch. Das klingt interessant!"
+        }
+      ]
+    },
+    {
+      "id": "120A",
+      "card": "de doctor",
+      "turns": [
+        {
+          "learner": "Guten Tag, ich brauche ein Termin.",
+          "partner": "Heute um halb fünf oder morgen früh um neun haben wir noch Termine frei. Welcher Termin passt Ihnen besser?"
+        },
+        {
+          "learner": "Ich habe Fieber seit gestern.",
+          "partner": "Das tut mir leid. Haben Sie eine Versichertenkarte dabei?"
+        },
+        {
+          "learner": "Heute Nachmittag ist gut für mich.",
+          "partner": "Heute um halb fünf ist noch etwas frei. Passt Ihnen das?"
+        },
+        {
+          "learner": "Was muss ich mitbringen?",
+          "partner": "Bitte bringen Sie Ihre Versichertenkarte mit."
+        }
+      ]
+    },
+    {
+      "id": "140B",
+      "card": "en station",
+      "turns": [
+        {
+          "learner": "Hello, I want go to Oxford.",
+          "partner": "The next train leaves at 10:15 from platform 4. It takes one hour."
+        },
+        {
+          "learner": "Is there a train after 10:30?",
+          "partner": "Yes, there is another train at 10:45 from platform 4."
+        },
+        {
+          "learner": "How much costs a ticket?",
+          "partner": "A single ticket costs 18 pounds. You can buy a ticket at the machine next to the entrance."
+        },
+        {
+          "learner": "I need a ticket for tomorrow. Where I can buy it?",
+          "partner": "You can buy a ticket at the machine next to the entrance. Can I help you with anything else?"
+        },
+        {
+          "learner": "Is there a cafe in the train?",
+          "partner": "I'm afraid I don't know that."
+        }
+      ]
+    },
+    {
+      "id": "145B",
+      "card": "es shop",
+      "turns": [
+        {
+          "learner": "Buenas tardes. Necesito una camisa para una boda.",
+          "partner": "Sí, tenemos camisas azules y blancas. ¿Qué talla necesita?"
+        },
+        {
+          "learner": "¿Qué colores tiene?",
+          "partner": "Tenemos camisas azules y blancas. ¿Qué talla necesita?"
+        },
+        {
+          "learner": "Prefiero la blanca. Tengo la talla L.",
+          "partner": "Aquí tiene la talla L. ¿Quiere probársela?"
+        },
+        {
+          "learner": "¿Dónde están los probadores?",
+          "partner": "Los probadores están al fondo."
+        },
+        {
+          "learner": "Es muy caro. ¿Tiene algo más barato?",
+          "partner": "Eso no lo sé."
+        }
+      ]
+    },
+    {
+      "id": "162A",
+      "card": "en cafe",
+      "turns": [
+        {
+          "learner": "Hello, I would like a coffee please.",
+          "partner": "Sure. Would you like milk with that?"
+        },
+        {
+          "learner": "You have something for eat?",
+          "partner": "We have cheese sandwiches and carrot cake. What would you like?"
+        },
+        {
+          "learner": "Ok, I take the sandwich.",
+          "partner": "That will be 4 pounds 50. Would you like to pay by card or in cash?"
+        }
+      ]
+    },
+    {
+      "id": "176B",
+      "card": "en flat",
+      "turns": [
+        {
+          "learner": "Hi, are you Mrs Green? I am Tom.",
+          "partner": "Yes, I am Mrs Green. Let me show you the bedroom."
+        },
+        {
+          "learner": "How many bedrooms has it?",
+          "partner": "It has one bedroom. Would you like to see the balcony?"
+        },
+        {
+          "learner": "I have a cat. Is it okay?",
+          "partner": "Cats are fine here. The rent is 900 pounds a month, and the heating is included."
+        },
+        {
+          "learner": "How much is the rent and what is included?",
+          "partner": "The rent is 900 pounds a month, and the heating is included."
+        },
+        {
+          "learner": "Is there a supermarket near here?",
+          "partner": "I'm afraid I don't know that. Would you like to see the balcony?"
+        }
+      ]
+    },
+    {
+      "id": "184A",
+      "card": "es shop",
+      "turns": [
+        {
+          "learner": "Hola, busco un camisa azul.",
+          "partner": "Sí, tenemos esa camisa. ¿Qué talla necesita?"
+        },
+        {
+          "learner": "La talla mediana.",
+          "partner": "Aquí tiene la talla M. ¿Quiere probársela?"
+        },
+        {
+          "learner": "¿Puedo probármela?",
+          "partner": "Los probadores están al fondo."
+        },
+        {
+          "learner": "Me gusta mucho. ¿Cuánto cuesta?",
+          "partner": "Muy bien. Son 25 euros."
+        },
+        {
+          "learner": "¿Puedo cambiar la camisa si no me gusta en casa?",
+          "partner": "Se puede cambiar en 30 días con el recibo."
+        },
+        {
+          "learner": "Me la llevo, gracias.",
+          "partner": "Aquí tiene su camisa. ¿Necesita algo más?"
+        }
+      ]
+    },
+    {
+      "id": "192A",
+      "card": "de neighbour",
+      "turns": [
+        {
+          "learner": "Ja, ich bin gestern eingezogen. Ich heiße Alex.",
+          "partner": "Willkommen im Haus! Ich bin Jonas."
+        },
+        {
+          "learner": "Ich komme aus Spanien und ich lerne Deutsch seit ein Jahr.",
+          "partner": "Schön. Wie gefällt dir die Wohnung?"
+        },
+        {
+          "learner": "Was arbeitest du?",
+          "partner": "Ich arbeite als Koch. Das klingt interessant!"
+        },
+        {
+          "learner": "Wo kann man hier gut einkaufen?",
+          "partner": "Der Supermarkt ist gleich um die Ecke."
+        }
+      ]
+    }
+  ]
+}

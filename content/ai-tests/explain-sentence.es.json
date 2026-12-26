@@ -1,0 +1,548 @@
+{
+ "feature": "explain-sentence",
+ "target": "es",
+ "seen": false,
+ "source": "Sentences chosen by hand from the example lines (ex:) of the word list drafts, content/lexicon/entries/*.txt, stars removed.",
+ "items": [
+  {
+   "id": "s-es-001",
+   "texts": {
+    "de": "Wasser ist gut für den Körper.",
+    "en": "Water is good for the body.",
+    "es": "El agua es buena para el cuerpo.",
+    "tr": "Su vücut için iyidir."
+   }
+  },
+  {
+   "id": "s-es-002",
+   "texts": {
+    "de": "Der Mund ist unter der Nase.",
+    "en": "The mouth is under the nose.",
+    "es": "La boca está debajo de la nariz.",
+    "tr": "Ağız burnun altında."
+   }
+  },
+  {
+   "id": "s-es-003",
+   "texts": {
+    "de": "Heute tut ihm der Rücken weh.",
+    "en": "His back hurts today.",
+    "es": "Hoy le duele la espalda.",
+    "tr": "Bugün sırtı ağrıyor."
+   }
+  },
+  {
+   "id": "s-es-004",
+   "texts": {
+    "de": "Der Arzt arbeitet im Krankenhaus.",
+    "en": "The doctor works in the hospital.",
+    "es": "El médico trabaja en el hospital.",
+    "tr": "Doktor hastanede çalışıyor."
+   }
+  },
+  {
+   "id": "s-es-005",
+   "texts": {
+    "de": "Meine Großmutter ist im Krankenhaus.",
+    "en": "My grandmother is in hospital.",
+    "es": "Mi abuela está en el hospital.",
+    "tr": "Büyükannem hastanede."
+   }
+  },
+  {
+   "id": "s-es-006",
+   "texts": {
+    "de": "Ich dusche jeden Morgen.",
+    "en": "I have a shower every morning.",
+    "es": "Me ducho todas las mañanas.",
+    "tr": "Her sabah duş alıyorum."
+   }
+  },
+  {
+   "id": "s-es-007",
+   "texts": {
+    "de": "Mein rechtes Knie tut weh.",
+    "en": "My right knee hurts.",
+    "es": "Me duele la rodilla derecha.",
+    "tr": "Sağ dizim ağrıyor."
+   }
+  },
+  {
+   "id": "s-es-008",
+   "texts": {
+    "de": "Sport ist gut für die Gesundheit.",
+    "en": "Sport is good for your health.",
+    "es": "El deporte es bueno para la salud.",
+    "tr": "Spor sağlık için iyidir."
+   }
+  },
+  {
+   "id": "s-es-009",
+   "texts": {
+    "de": "Der Hund läuft im Park.",
+    "en": "The dog is running in the park.",
+    "es": "El perro corre en el parque.",
+    "tr": "Köpek parkta koşuyor."
+   }
+  },
+  {
+   "id": "s-es-010",
+   "texts": {
+    "de": "Ich gehe nach Hause, bis später.",
+    "en": "I'm going home, see you later.",
+    "es": "Me voy a casa, hasta luego.",
+    "tr": "Eve gidiyorum, görüşürüz."
+   }
+  },
+  {
+   "id": "s-es-011",
+   "texts": {
+    "de": "Ein Glas Wasser, bitte.",
+    "en": "A glass of water, please.",
+    "es": "Un vaso de agua, por favor.",
+    "tr": "Bir bardak su, lütfen."
+   }
+  },
+  {
+   "id": "s-es-012",
+   "texts": {
+    "de": "Das Haus ist klein, aber schön.",
+    "en": "The house is small but beautiful.",
+    "es": "La casa es pequeña, pero bonita.",
+    "tr": "Ev küçük ama güzel."
+   }
+  },
+  {
+   "id": "s-es-013",
+   "texts": {
+    "de": "Ich bin zu Hause, weil ich krank bin.",
+    "en": "I'm at home because I'm ill.",
+    "es": "Estoy en casa porque estoy enfermo.",
+    "tr": "Evdeyim, çünkü hastayım."
+   }
+  },
+  {
+   "id": "s-es-014",
+   "texts": {
+    "de": "Meine Mutter spricht drei Sprachen.",
+    "en": "My mother speaks three languages.",
+    "es": "Mi madre habla tres idiomas.",
+    "tr": "Annem üç dil konuşuyor."
+   }
+  },
+  {
+   "id": "s-es-015",
+   "texts": {
+    "de": "Ich mache am Abend meine Hausaufgaben.",
+    "en": "I do my homework in the evening.",
+    "es": "Hago los deberes por la noche.",
+    "tr": "Ödevimi akşam yapıyorum."
+   }
+  },
+  {
+   "id": "s-es-016",
+   "texts": {
+    "de": "Am Sonntag gehen wir in den Park.",
+    "en": "On Sunday we go to the park.",
+    "es": "El domingo vamos al parque.",
+    "tr": "Pazar günü parka gidiyoruz."
+   }
+  },
+  {
+   "id": "s-es-017",
+   "texts": {
+    "de": "Deine Schwester ist sehr nett.",
+    "en": "Your sister is very kind.",
+    "es": "Tu hermana es muy amable.",
+    "tr": "Kız kardeşin çok nazik."
+   }
+  },
+  {
+   "id": "s-es-018",
+   "texts": {
+    "de": "In der Tasche ist nichts.",
+    "en": "There is nothing in the bag.",
+    "es": "No hay nada en el bolso.",
+    "tr": "Çantada hiçbir şey yok."
+   }
+  },
+  {
+   "id": "s-es-019",
+   "texts": {
+    "de": "Der Saft ist im Kühlschrank.",
+    "en": "The juice is in the fridge.",
+    "es": "El zumo está en la nevera.",
+    "tr": "Meyve suyu buzdolabında."
+   }
+  },
+  {
+   "id": "s-es-020",
+   "texts": {
+    "de": "Im Kühlschrank sind drei Eier.",
+    "en": "There are three eggs in the fridge.",
+    "es": "Hay tres huevos en la nevera.",
+    "tr": "Buzdolabında üç yumurta var."
+   }
+  },
+  {
+   "id": "s-es-021",
+   "texts": {
+    "de": "Die Butter ist auf dem Tisch.",
+    "en": "The butter is on the table.",
+    "es": "La mantequilla está en la mesa.",
+    "tr": "Tereyağı masada."
+   }
+  },
+  {
+   "id": "s-es-022",
+   "texts": {
+    "de": "Der Fisch ist hier sehr gut.",
+    "en": "The fish is very good here.",
+    "es": "Aquí el pescado está muy bueno.",
+    "tr": "Burada balık çok güzel."
+   }
+  },
+  {
+   "id": "s-es-023",
+   "texts": {
+    "de": "Die Kinder lieben Nudeln.",
+    "en": "The children love pasta.",
+    "es": "A los niños les encanta la pasta.",
+    "tr": "Çocuklar makarnayı çok seviyor."
+   }
+  },
+  {
+   "id": "s-es-024",
+   "texts": {
+    "de": "Die Tomaten sind heute sehr billig.",
+    "en": "The tomatoes are very cheap today.",
+    "es": "Los tomates están muy baratos hoy.",
+    "tr": "Domatesler bugün çok ucuz."
+   }
+  },
+  {
+   "id": "s-es-025",
+   "texts": {
+    "de": "Im Salat ist keine Zwiebel.",
+    "en": "There is no onion in the salad.",
+    "es": "No hay cebolla en la ensalada.",
+    "tr": "Salatada soğan yok."
+   }
+  },
+  {
+   "id": "s-es-026",
+   "texts": {
+    "de": "Das Frühstück ist um acht Uhr.",
+    "en": "Breakfast is at eight o'clock.",
+    "es": "El desayuno es a las ocho.",
+    "tr": "Kahvaltı saat sekizde."
+   }
+  },
+  {
+   "id": "s-es-027",
+   "texts": {
+    "de": "Das Mittagessen ist um eins.",
+    "en": "Lunch is at one o'clock.",
+    "es": "La comida es a la una.",
+    "tr": "Öğle yemeği saat birde."
+   }
+  },
+  {
+   "id": "s-es-028",
+   "texts": {
+    "de": "Dieser Film ist sehr langweilig.",
+    "en": "This film is very boring.",
+    "es": "Esta película es muy aburrida.",
+    "tr": "Bu film çok sıkıcı."
+   }
+  },
+  {
+   "id": "s-es-029",
+   "texts": {
+    "de": "Das Fenster in der Küche ist offen.",
+    "en": "The window in the kitchen is open.",
+    "es": "La ventana de la cocina está abierta.",
+    "tr": "Mutfaktaki pencere açık."
+   }
+  },
+  {
+   "id": "s-es-030",
+   "texts": {
+    "de": "Am Samstag putzen wir die Wohnung.",
+    "en": "On Saturday we clean the flat.",
+    "es": "El sábado limpiamos el piso.",
+    "tr": "Cumartesi günü daireyi temizliyoruz."
+   }
+  },
+  {
+   "id": "s-es-031",
+   "texts": {
+    "de": "Dein Telefon liegt auf dem Sofa.",
+    "en": "Your phone is on the sofa.",
+    "es": "Tu teléfono está en el sofá.",
+    "tr": "Telefonun kanepede."
+   }
+  },
+  {
+   "id": "s-es-032",
+   "texts": {
+    "de": "Die Küche ist jetzt sauber.",
+    "en": "The kitchen is clean now.",
+    "es": "La cocina ya está limpia.",
+    "tr": "Mutfak şimdi temiz."
+   }
+  },
+  {
+   "id": "s-es-033",
+   "texts": {
+    "de": "Im Garten steht ein Baum.",
+    "en": "There is a tree in the garden.",
+    "es": "En el jardín hay un árbol.",
+    "tr": "Bahçede bir ağaç var."
+   }
+  },
+  {
+   "id": "s-es-034",
+   "texts": {
+    "de": "Diese Blumen sind für meine Mutter.",
+    "en": "These flowers are for my mother.",
+    "es": "Estas flores son para mi madre.",
+    "tr": "Bu çiçekler annem için."
+   }
+  },
+  {
+   "id": "s-es-035",
+   "texts": {
+    "de": "Der Winter ist lang und kalt.",
+    "en": "The winter is long and cold.",
+    "es": "El invierno es largo y frío.",
+    "tr": "Kış uzun ve soğuk."
+   }
+  },
+  {
+   "id": "s-es-036",
+   "texts": {
+    "de": "Im Frühling ist der Garten schön.",
+    "en": "The garden is beautiful in spring.",
+    "es": "En primavera el jardín está bonito.",
+    "tr": "Bahçe ilkbaharda çok güzel."
+   }
+  },
+  {
+   "id": "s-es-037",
+   "texts": {
+    "de": "Im Herbst gehen wir in den Wald.",
+    "en": "In autumn we go to the forest.",
+    "es": "En otoño vamos al bosque.",
+    "tr": "Sonbaharda ormana gidiyoruz."
+   }
+  },
+  {
+   "id": "s-es-038",
+   "texts": {
+    "de": "Dieser Stein ist sehr schwer.",
+    "en": "This stone is very heavy.",
+    "es": "Esta piedra es muy pesada.",
+    "tr": "Bu taş çok ağır."
+   }
+  },
+  {
+   "id": "s-es-039",
+   "texts": {
+    "de": "Das Baby schläft jetzt.",
+    "en": "The baby is sleeping now.",
+    "es": "El bebé está durmiendo ahora.",
+    "tr": "Bebek şimdi uyuyor."
+   }
+  },
+  {
+   "id": "s-es-040",
+   "texts": {
+    "de": "Meine Eltern wohnen in Izmir.",
+    "en": "My parents live in Izmir.",
+    "es": "Mis padres viven en Esmirna.",
+    "tr": "Anne babam İzmir'de oturuyor."
+   }
+  },
+  {
+   "id": "s-es-041",
+   "texts": {
+    "de": "Meine Familie ist sehr groß.",
+    "en": "My family is very big.",
+    "es": "Mi familia es muy grande.",
+    "tr": "Ailem çok büyük."
+   }
+  },
+  {
+   "id": "s-es-042",
+   "texts": {
+    "de": "Meine Großmutter trinkt viel Tee.",
+    "en": "My grandmother drinks a lot of tea.",
+    "es": "Mi abuela bebe mucho té.",
+    "tr": "Büyükannem çok çay içiyor."
+   }
+  },
+  {
+   "id": "s-es-043",
+   "texts": {
+    "de": "Ich wohne in einer kleinen Wohnung.",
+    "en": "I live in a small flat.",
+    "es": "Vivo en un piso pequeño.",
+    "tr": "Küçük bir dairede oturuyorum."
+   }
+  },
+  {
+   "id": "s-es-044",
+   "texts": {
+    "de": "Der neue Lehrer ist sehr jung.",
+    "en": "The new teacher is very young.",
+    "es": "El nuevo profesor es muy joven.",
+    "tr": "Yeni öğretmen çok genç."
+   }
+  },
+  {
+   "id": "s-es-045",
+   "texts": {
+    "de": "Sein neues Auto ist sehr schnell.",
+    "en": "His new car is very fast.",
+    "es": "Su coche nuevo es muy rápido.",
+    "tr": "Yeni arabası çok hızlı."
+   }
+  },
+  {
+   "id": "s-es-046",
+   "texts": {
+    "de": "In der Nacht ist die Straße ruhig.",
+    "en": "At night the street is quiet.",
+    "es": "Por la noche la calle está tranquila.",
+    "tr": "Sokak gece sessiz."
+   }
+  },
+  {
+   "id": "s-es-047",
+   "texts": {
+    "de": "Das Baby weint in der Nacht.",
+    "en": "The baby cries at night.",
+    "es": "El bebé llora por la noche.",
+    "tr": "Bebek gece ağlıyor."
+   }
+  },
+  {
+   "id": "s-es-048",
+   "texts": {
+    "de": "Die Fahrkarte kostet zwanzig Euro.",
+    "en": "The ticket costs twenty euros.",
+    "es": "El billete cuesta veinte euros.",
+    "tr": "Bilet yirmi avro."
+   }
+  },
+  {
+   "id": "s-es-049",
+   "texts": {
+    "de": "Dieses Hotel ist sehr teuer.",
+    "en": "This hotel is very expensive.",
+    "es": "Este hotel es muy caro.",
+    "tr": "Bu otel çok pahalı."
+   }
+  },
+  {
+   "id": "s-es-050",
+   "texts": {
+    "de": "Diese Schuhe sind zu klein.",
+    "en": "These shoes are too small.",
+    "es": "Estos zapatos son demasiado pequeños.",
+    "tr": "Bu ayakkabılar çok küçük."
+   }
+  },
+  {
+   "id": "s-es-051",
+   "texts": {
+    "de": "Das Geschäft ist heute geschlossen.",
+    "en": "The shop is closed today.",
+    "es": "La tienda está cerrada hoy.",
+    "tr": "Dükkân bugün kapalı."
+   }
+  },
+  {
+   "id": "s-es-052",
+   "texts": {
+    "de": "Ich arbeite acht Stunden am Tag.",
+    "en": "I work eight hours a day.",
+    "es": "Trabajo ocho horas al día.",
+    "tr": "Günde sekiz saat çalışıyorum."
+   }
+  },
+  {
+   "id": "s-es-053",
+   "texts": {
+    "de": "Die Prüfung ist am Dienstag.",
+    "en": "The exam is on Tuesday.",
+    "es": "El examen es el martes.",
+    "tr": "Sınav salı günü."
+   }
+  },
+  {
+   "id": "s-es-054",
+   "texts": {
+    "de": "Am Donnerstag habe ich eine Prüfung.",
+    "en": "On Thursday I have an exam.",
+    "es": "El jueves tengo un examen.",
+    "tr": "Perşembe günü sınavım var."
+   }
+  },
+  {
+   "id": "s-es-055",
+   "texts": {
+    "de": "Mein Geburtstag ist im Sommer.",
+    "en": "My birthday is in summer.",
+    "es": "Mi cumpleaños es en verano.",
+    "tr": "Doğum günüm yazın."
+   }
+  },
+  {
+   "id": "s-es-056",
+   "texts": {
+    "de": "Das Dorf liegt in den Bergen.",
+    "en": "The village is in the mountains.",
+    "es": "El pueblo está en las montañas.",
+    "tr": "Köy dağlarda."
+   }
+  },
+  {
+   "id": "s-es-057",
+   "texts": {
+    "de": "Mein Bruder ist Student in Madrid.",
+    "en": "My brother is a student in Madrid.",
+    "es": "Mi hermano es estudiante en Madrid.",
+    "tr": "Erkek kardeşim Madrid'de öğrenci."
+   }
+  },
+  {
+   "id": "s-es-058",
+   "texts": {
+    "de": "Spanisch ist eine schöne Sprache.",
+    "en": "Spanish is a beautiful language.",
+    "es": "El español es un idioma bonito.",
+    "tr": "İspanyolca güzel bir dil."
+   }
+  },
+  {
+   "id": "s-es-059",
+   "texts": {
+    "de": "Mein Computer ist sehr langsam.",
+    "en": "My computer is very slow.",
+    "es": "Mi ordenador es muy lento.",
+    "tr": "Bilgisayarım çok yavaş."
+   }
+  },
+  {
+   "id": "s-es-060",
+   "texts": {
+    "de": "Ich denke oft an meine Familie.",
+    "en": "I often think about my family.",
+    "es": "Pienso a menudo en mi familia.",
+    "tr": "Sık sık ailemi düşünüyorum."
+   }
+  }
+ ]
+}

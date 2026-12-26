@@ -1,0 +1,180 @@
+{
+ "feature": "translate",
+ "target": "tr",
+ "seen": true,
+ "source": "The de>tr sentences of the blind translation test of 2026-12-26, known and used to compare engines.",
+ "items": [
+  {
+   "id": "mt-001",
+   "text": "Unser Aufzug ist seit Montag kaputt, deshalb trage ich die Einkäufe in den vierten Stock."
+  },
+  {
+   "id": "mt-002",
+   "text": "Ich habe den Termin beim Zahnarzt auf Donnerstag verschoben."
+  },
+  {
+   "id": "mt-003",
+   "text": "Am Samstag wollen wir auf dem Markt frisches Gemüse kaufen."
+  },
+  {
+   "id": "mt-004",
+   "text": "Mein Akku ist fast leer, ich melde mich später."
+  },
+  {
+   "id": "mt-005",
+   "text": "Die Waschmaschine macht seit ein paar Tagen komische Geräusche."
+  },
+  {
+   "id": "mt-006",
+   "text": "Unsere Nachbarn haben angeboten, unsere Blumen zu gießen, während wir weg sind."
+  },
+  {
+   "id": "mt-007",
+   "text": "Ich kann nichts essen, was Nüsse enthält, sonst bekomme ich Probleme."
+  },
+  {
+   "id": "mt-008",
+   "text": "Der Bus kommt heute nicht, weil die Straße gesperrt ist."
+  },
+  {
+   "id": "mt-009",
+   "text": "Er hat mir nicht gesagt, dass er schon ausgezogen ist."
+  },
+  {
+   "id": "mt-010",
+   "text": "Wir müssen die Miete bis zum dritten des Monats überweisen."
+  },
+  {
+   "id": "mt-011",
+   "text": "Meine Tochter ist gestern zum ersten Mal allein zur Schule gegangen."
+  },
+  {
+   "id": "mt-012",
+   "text": "Ich habe mir beim Kochen in den Finger geschnitten."
+  },
+  {
+   "id": "mt-013",
+   "text": "Könnte es sein, dass wir uns schon einmal begegnet sind?"
+  },
+  {
+   "id": "mt-014",
+   "text": "Das Paket wurde bei der falschen Adresse abgegeben."
+  },
+  {
+   "id": "mt-015",
+   "text": "Nach der Arbeit bin ich meistens zu müde, um noch Sport zu machen."
+  },
+  {
+   "id": "mt-016",
+   "text": "Hast du zufällig mein Ladekabel gesehen?"
+  },
+  {
+   "id": "mt-017",
+   "text": "Die Heizung im Büro funktioniert endlich wieder."
+  },
+  {
+   "id": "mt-018",
+   "text": "Wir haben uns verlaufen und mussten einen Fremden nach dem Weg fragen."
+  },
+  {
+   "id": "mt-019",
+   "text": "Ich würde gern mit Karte zahlen, falls das möglich ist."
+  },
+  {
+   "id": "mt-020",
+   "text": "Sie ruft ihre Eltern jeden Abend an, damit sie sich keine Sorgen machen."
+  },
+  {
+   "id": "mt-021",
+   "text": "Bevor du gehst, vergiss nicht, den Müll rauszubringen."
+  },
+  {
+   "id": "mt-022",
+   "text": "Im Sommer ziehen viele Leute aus der Stadt an die Küste."
+  },
+  {
+   "id": "mt-023",
+   "text": "Der Arzt meinte, ich solle drei Tage lang im Bett bleiben."
+  },
+  {
+   "id": "mt-024",
+   "text": "Obwohl es kalt war, haben wir draußen gefrühstückt."
+  },
+  {
+   "id": "mt-025",
+   "text": "Mein Kollege leiht mir sein Fahrrad, solange meins in der Werkstatt ist."
+  },
+  {
+   "id": "mt-041",
+   "text": "Kannst du mir kurz deinen Stift leihen?"
+  },
+  {
+   "id": "mt-042",
+   "text": "Können Sie mir bitte Ihren Ausweis zeigen?"
+  },
+  {
+   "id": "mt-043",
+   "text": "Kommt ihr am Freitag zu unserer Feier?"
+  },
+  {
+   "id": "mt-044",
+   "text": "Setz dich und erzähl mir alles."
+  },
+  {
+   "id": "mt-045",
+   "text": "Nehmen Sie bitte hier Platz, der Doktor kommt gleich."
+  },
+  {
+   "id": "mt-046",
+   "text": "Macht bitte die Tür hinter euch zu, Kinder."
+  },
+  {
+   "id": "mt-047",
+   "text": "Wären Sie so freundlich, mir beim Koffer zu helfen?"
+  },
+  {
+   "id": "mt-048",
+   "text": "Ruf mich an, wenn du angekommen bist."
+  },
+  {
+   "id": "mt-049",
+   "text": "Herr Aydın, haben Sie meine E-Mail schon gelesen?"
+  },
+  {
+   "id": "mt-056",
+   "text": "Ich drücke dir für die Prüfung die Daumen."
+  },
+  {
+   "id": "mt-057",
+   "text": "Das ist mir völlig Wurst."
+  },
+  {
+   "id": "mt-058",
+   "text": "Er hat heute wohl mit dem linken Fuß zuerst aufgestanden."
+  },
+  {
+   "id": "mt-059",
+   "text": "Jetzt mach mal halblang!"
+  },
+  {
+   "id": "mt-060",
+   "text": "Guten Appetit und lasst es euch schmecken!"
+  },
+  {
+   "id": "mt-061",
+   "text": "Du nimmst mich doch auf den Arm."
+  },
+  {
+   "id": "mt-066",
+   "text": "Wir sind letzte Woche in eine neue Wohnung gezogen. Sie ist kleiner als die alte, aber viel heller. Leider fehlt uns noch ein Kleiderschrank. Deshalb liegen die Kleider im Moment auf dem Boden."
+  },
+  {
+   "id": "mt-067",
+   "text": "Liebe Frau Demir, leider kann ich morgen nicht zum Kurs kommen. Mein Sohn hat Fieber und ich muss bei ihm bleiben. Könnten Sie mir die Hausaufgaben per E-Mail schicken? Vielen Dank und viele Grüße."
+  },
+  {
+   "id": "mt-068",
+   "text": "Du hast mich gefragt, wie mein Vorstellungsgespräch war. Ehrlich gesagt war ich sehr nervös. Zum Glück waren die Leute freundlich. Nächste Woche wollen sie mir Bescheid geben."
+  }
+ ]
+}
