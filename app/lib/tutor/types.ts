@@ -210,7 +210,12 @@ export type Address = 'du' | 'Sie' | 'tú' | 'usted' | 'sen' | 'siz' | 'you';
 export interface SceneGoal {
   id: string;
   say: Both;
-  /** Code ticks the goal when one phrase occurs. "*" is a wildcard. A goal that is not ticked is not a mistake. */
+  /**
+   * Code ticks the goal when one phrase occurs anywhere in the line (phraseOccurs in tutor/check/phrase.ts).
+   * A "*" on its own stands for one word or more: "ich möchte *". A "*" at the end of a word stands for any
+   * ending, also none: "iki çay*" fits "iki çay" and "iki çayı". Case, marks and left-off dots decide nothing.
+   * A goal that is not ticked is not a mistake.
+   */
   phrases: string[];
   model: string;
   gloss: Gloss;
