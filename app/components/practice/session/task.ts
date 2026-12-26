@@ -71,6 +71,10 @@ export function unitOf(task: Task): Unit | null {
   return task.kind === 'exercise' || task.kind === 'rule' ? task.unit : null;
 }
 
+/** The learner writes the answer with the keyboard, letter by letter. */
+export const isTyped = (task: Task): boolean =>
+  task.kind === 'recall' || (task.kind === 'exercise' && task.item.type !== 'choose' && task.item.type !== 'order');
+
 /** A gap in the learner's own sentence, built from the row and not from a pack. */
 export function isOwnGap(task: Task): task is ExerciseTask & { item: GapItem } {
   return task.kind === 'exercise' && task.item.type === 'gap' && task.unit === null;

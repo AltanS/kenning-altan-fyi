@@ -10,7 +10,7 @@ import type { LearnerSetup } from '../learner/learner-setup';
 import { checkAnswer, revealAnswer, type AnswerTask } from './check-answer';
 import { endSession, type EndFacts } from './end-session';
 import { answerEvent, markEvent, passEvents } from './review-events';
-import { currentEntry, openSession, sessionReducer, type SessionState } from './session-state';
+import { currentEntry, openSession, REVEALED, sessionReducer, type SessionState } from './session-state';
 import type { StartedSession } from './start-session';
 import { recordKeyOf, type Entry } from './task';
 import { rightAnswerOf, writtenLine, type LineStatus } from './written-line';
@@ -50,7 +50,6 @@ export interface SessionInput {
 
 const MISS: Verdict = { kind: 'miss', errorTag: null };
 const RIGHT: Verdict = { kind: 'correct', slip: null };
-
 function toAnswerTask(entry: Entry): AnswerTask {
   const { task } = entry;
   if (task.kind !== 'exercise' && task.kind !== 'recall')
@@ -167,8 +166,8 @@ export function useSession({ started, content, setup }: SessionInput): Session {
       if (entry === null || shown !== null) return;
       const checked = checkAnswer(toAnswerTask(entry), { typed, isNudged: state.isNudged }, { content, setup });
       if (checked.kind === 'nudge') return dispatch({ type: 'nudge', reason: checked.reason });
-      const { verdict, feedback, isArticleUnchecked } = checked;
-      const shownNow = { feedback, isArticleUnchecked };
+      const { verdict, feedback, isArticleUnchecked, letters } = checked;
+      const shownNow = { feedback, isArticleUnchecked, letters };
       if (verdict.kind === 'not-checked')
         return dispatch({ type: 'verdict', shown: { ...shownNow, kind: 'not-checked', eventId: null } });
       const eventId = recordAnswer(entry, verdict, null);
@@ -180,7 +179,7 @@ export function useSession({ started, content, setup }: SessionInput): Session {
       if (entry === null || shown !== null) return;
       const feedback = revealAnswer(toAnswerTask(entry), { content, setup });
       const eventId = recordAnswer(entry, MISS, null);
-      dispatch({ type: 'verdict', shown: { kind: 'revealed', feedback, isArticleUnchecked: false, eventId } });
+      dispatch({ type: 'verdict', shown: { ...REVEALED, feedback, eventId } });
     },
     judge: (isRight) => {
       if (entry === null || shown?.kind !== 'not-checked') return;

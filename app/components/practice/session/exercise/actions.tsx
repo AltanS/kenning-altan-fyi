@@ -4,17 +4,13 @@ import { useTranslation } from 'react-i18next';
 
 import { Button } from '#app/components/ui/button';
 
-/** The buttons of a line. They stay at the bottom edge when the line is longer than the screen. */
+/** The buttons of a line. They stand under it and never stick to the screen: there they would lie over the letter keys. */
 export function ActionRow({ children }: { children: ReactNode }) {
-  return (
-    <div className="sticky bottom-0 mt-5 flex flex-wrap gap-2 bg-background pt-2 pb-[calc(env(safe-area-inset-bottom)+0.5rem)]">
-      {children}
-    </div>
-  );
+  return <div className="mt-7 flex flex-wrap gap-2 pb-2">{children}</div>;
 }
 
-/** The one filled button of a line. It takes the free width on a phone. */
-export const MAIN_ACTION = 'h-11 flex-[1_1_9rem] sm:min-w-36 sm:flex-none';
+/** The one filled button of a line. It takes the free width on a phone. The margin keeps it out from under the bar. */
+export const MAIN_ACTION = 'h-11 scroll-mt-20 flex-[1_1_9rem] sm:min-w-36 sm:flex-none';
 
 export interface AnswerActionsProps {
   canCheck: boolean;

@@ -1,19 +1,22 @@
 /**
  * The lines of the plan card, in words. The planner merges reasons of one kind, so every sentence here
  * holds for the whole group: no weekday, no single word. No due word is ever named, because reading the
- * answers first would spoil the recall.
+ * answers first would spoil the recall. A new word is named, because the learner meets it before it is asked.
  */
 import type { TFunction } from 'i18next';
 
 import type { ExplainLang } from '#app/lib/lang';
-import { partOf, type PlanPart, type StepReason, type Today, type Unit } from '#app/lib/tutor/types';
+import { partOf, type PlanPart, type Step, type StepReason, type Today, type Unit } from '#app/lib/tutor/types';
 import { countText, type WordsAndRules } from '../text/count-text';
+import { SLOT } from '../text/fill';
 
 export interface PlanLineText {
   part: PlanPart;
   title: string;
   /** What is in it: "4 words and 1 rule". */
   details: string[];
+  /** "2 new words: istasyon, hesap", with the SLOT where the names stand. They are in the learned language. */
+  named: { text: string; names: string } | null;
   /** Why it is there, one or two short sentences. */
   why: string[];
   /** The unit whose rule is new today, for "Read the rule first". */
@@ -22,6 +25,8 @@ export interface PlanLineText {
 
 export interface PlanLinesInput {
   today: Pick<Today, 'card' | 'full'>;
+  /** The new words by name. Empty when one of them was met already. */
+  newWords: readonly string[];
   units: readonly Unit[];
   explainIn: ExplainLang;
   /** The name of the learned language in the language of the interface. */
@@ -35,25 +40,46 @@ const TITLES = { 'bring-back': 'part.bringBack', new: 'part.new', make: 'part.ma
   string
 >;
 const MAX_REASONS = 2;
+/** More names than this would be a list to read and not a line. */
+const MAX_NAMES = 5;
+/** The end of an item key that says in which direction a word is asked. */
+const DIRECTION = /:[rp]$/u;
 
-function countsOf(part: PlanPart, { today }: PlanLinesInput): WordsAndRules {
-  const keys = new Set(today.full.steps.filter((step) => partOf(step) === part).map((step) => step.itemKey));
+/** What the steps are about. A word that is met and then asked is one word, a rule with four exercises is one rule. */
+function countsOf(steps: readonly Step[]): WordsAndRules {
+  const keys = new Set(steps.map((step) => step.itemKey.replace(DIRECTION, '')));
   const rules = [...keys].filter((key) => key.startsWith('s:')).length;
   return { words: keys.size - rules, rules };
 }
 
+/** The headline of a plan with steps: "5 words and 1 rule". A learner counts these, and not the steps they take. */
+export function planTitle({
+  today,
+  language,
+  t,
+}: Pick<PlanLinesInput, 'language' | 't'> & { today: Pick<Today, 'full'> }): string {
+  const counts = countsOf(today.full.steps.filter((step) => partOf(step) !== 'make'));
+  return counts.words + counts.rules === 0 ? t('oneSentence', { language }) : countText(counts, t);
+}
+
 function detailsOf(part: PlanPart, input: PlanLinesInput): string[] {
-  const { t, language, explainIn } = input;
+  const { t, language, explainIn, today } = input;
   if (part === 'make') return [t('oneSentence', { language })];
-  const counts = countsOf(part, input);
+  const counts = countsOf(today.full.steps.filter((step) => partOf(step) === part));
   if (part === 'new') {
     const unit = newUnitOf(input);
+    const isCounted = counts.words > 0 && namedOf(input) === null;
     return [
       ...(unit === null ? [] : [unit.title[explainIn]]),
-      ...(counts.words === 0 ? [] : [t('newWords', { count: counts.words })]),
+      ...(isCounted ? [t('newWords', { count: counts.words })] : []),
     ];
   }
   return [countText(counts, t)];
+}
+
+function namedOf({ newWords, t }: PlanLinesInput): PlanLineText['named'] {
+  if (newWords.length === 0 || newWords.length > MAX_NAMES) return null;
+  return { text: t('newWordsNamed', { count: newWords.length, words: SLOT }), names: newWords.join(', ') };
 }
 
 function newUnitOf({ today, units }: PlanLinesInput): Unit | null {
@@ -92,6 +118,7 @@ export function planLineTexts(input: PlanLinesInput): PlanLineText[] {
       part,
       title: input.t(TITLES[part]),
       details: detailsOf(part, input),
+      named: part === 'new' ? namedOf(input) : null,
       why: [...new Set(why)].slice(0, MAX_REASONS),
       newUnit: part === 'new' ? newUnitOf(input) : null,
     };

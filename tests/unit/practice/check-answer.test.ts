@@ -72,6 +72,46 @@ describe('a miss', () => {
   });
 });
 
+describe('a slip in the spelling', () => {
+  const big: AnswerTask = {
+    ...gapTask,
+    item: gap('b', {
+      sentence: '___ evler çok pahalı.',
+      cue: 'büyük',
+      accepted: ['Büyük'],
+      wrong: [{ answer: 'büyükler', tag: tag.id }],
+    }),
+  };
+  const read = (task: AnswerTask, typed: string) => {
+    const checked = checkAnswer(task, { typed, isNudged: true }, sources);
+    assert.ok(checked.kind === 'verdict' && checked.verdict.kind === 'miss', typed);
+    const { say, note, linkToRule } = checked.feedback;
+    return { letters: checked.letters, says: [say, note], linkToRule };
+  };
+
+  it('is answered with the letter and without the rule of the unit, and stays a miss', () => {
+    assert.deepEqual(read(big, 'büyuk'), {
+      letters: { right: 'Büy|ü|k', letters: [{ right: 'ü', given: 'u' }] },
+      says: [null, null],
+      linkToRule: false,
+    });
+  });
+
+  it('is not seen in a named mistake or in another word, which keep their rule', () => {
+    assert.deepEqual(read(big, 'büyükler'), { letters: null, says: [tag.say.en, null], linkToRule: true });
+    assert.deepEqual(read(big, 'evler'), { letters: null, says: [course.rule.short.en, null], linkToRule: true });
+  });
+
+  it('is not seen where the marks are the lesson', () => {
+    const strict = { ...big, item: { ...big.item, strict: true as const } };
+    assert.equal(read(strict, 'büyuk').letters, null);
+  });
+
+  it('is found in an own word too', () => {
+    assert.equal(read(recall({ lemma: 'gürültü' }), 'gürultü').letters?.right, 'gür|ü|ltü');
+  });
+});
+
 describe('an open sentence', () => {
   it('that is not in the key is not checked, never a miss', () => {
     const checked = check(openTask, 'Şimdi evime dönüyorum.');
