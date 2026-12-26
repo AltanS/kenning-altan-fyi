@@ -1,6 +1,6 @@
-import { useTranslation } from 'react-i18next';
+import type { Route } from './+types/practice.talk.$sceneId';
+import { TalkScreen } from '#app/components/practice/talk/talk-screen';
 
-export default function PracticeTalkRoute() {
-  const { t } = useTranslation('talk');
-  return <h2 className="font-display text-base font-semibold">{t('goal')}</h2>;
+export default function PracticeTalkRoute({ params }: Route.ComponentProps) {
+  return <TalkScreen sceneId={params.sceneId} />;
 }

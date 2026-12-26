@@ -1,7 +1,6 @@
 {
   "goal": "Dein Ziel",
-  "phrases": "Bausteine für dein Gespräch",
-  "phraseUsed": "verwendet",
+  "phrases": "Was du sagen kannst",
   "useLine": "Diesen Satz verwenden",
   "mark": "Die KI auf deinem Gerät übernimmt die andere Rolle. Sie kann merkwürdige Dinge sagen. Sie prüft deine Sprache nicht.",
   "turn": "Runde {{n}} von {{total}}",
@@ -10,11 +9,18 @@
   "send": "Sagen",
   "writing": "Schreibt...",
   "finish": "Beenden",
-  "endTitle": "Du hast {{used}} von {{total}} Bausteinen verwendet.",
-  "endTry": "Noch auszuprobieren",
-  "endUsed": "Verwendet",
-  "lineFor": "Ein geschriebener Satz dazu",
+  "endTitle": "Du hast {{used}} von {{total}} gesagt.",
+  "endTry": "Noch zu versuchen",
+  "endUsed": "Gesagt",
+  "lineFor": "So kann man es sagen",
   "backToPractice": "Zurück zum Üben",
   "again": "Noch einmal sprechen",
-  "stopped": "Das Modell hat mittendrin abgebrochen. Deine Sätze bleiben erhalten."
+  "stopped": "Das Modell hat mittendrin abgebrochen. Deine Sätze bleiben erhalten.",
+  "said": "hast du gesagt",
+  "written": "Dieses Gespräch ist geschrieben. {{name}} antwortet mit festen Sätzen.",
+  "back": "Zurück zum Üben",
+  "next": "Weiter",
+  "notFoundTitle": "Dieses Gespräch gibt es hier nicht.",
+  "notFoundBody": "Es gehört zu einem Kurs, der nicht auf diesem Gerät ist.",
+  "scriptLabel": "Das Gespräch bis hierher"
 }

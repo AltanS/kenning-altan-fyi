@@ -1,6 +1,5 @@
-import { useTranslation } from 'react-i18next';
+import { SessionScreen } from '#app/components/practice/session/session-screen';
 
 export default function PracticeSessionRoute() {
-  const { t } = useTranslation('session');
-  return <h2 className="font-display text-base font-semibold">{t('endPage')}</h2>;
+  return <SessionScreen />;
 }
