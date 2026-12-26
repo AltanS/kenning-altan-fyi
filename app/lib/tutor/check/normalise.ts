@@ -84,10 +84,24 @@ export function joinedLetters(text: string, lang: Lang): string {
   return text.replace(lang === 'de' ? /['-]/gu : /['\s-]/gu, '');
 }
 
-/** Turkish: a phone with another keyboard writes a first "i" as "I". That capital is read both ways. */
+/** A Turkish text written all in capitals. Its "I" says nothing about the dot. */
+export function isAllCapitals(typed: string, lang: Lang): boolean {
+  return lang === 'tr' && /I/u.test(typed) && !/\p{Ll}/u.test(typed);
+}
+
+/**
+ * Turkish: another keyboard writes "i" in capitals as "I". A first "I", and every "I" of a text all in
+ * capitals, is read both ways. The first reading is the text as typed, the second has the dots.
+ */
 export function readings(typed: string, lang: Lang): string[] {
   const plain = normalise(typed, lang);
   if (lang !== 'tr') return [plain];
-  const dotted = normalise(typed.replace(/(^|\s)I(?=\p{Ll})/gu, '$1İ'), lang);
+  const capitals = isAllCapitals(typed, lang) ? /I/gu : /(?<=^|\s)I(?=\p{Ll})/gu;
+  const dotted = normalise(typed.replace(capitals, 'İ'), lang);
   return dotted === plain ? [plain] : [plain, dotted];
+}
+
+/** Only ı, ş, ğ and İ prove a Turkish keyboard. German and French ones have ö, ü and ç. */
+export function hasTurkishKeyboard(typed: string): boolean {
+  return /[ışğİŞĞ]/u.test(typed);
 }

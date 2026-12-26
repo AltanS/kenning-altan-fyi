@@ -5,6 +5,8 @@ import { editDistance } from '#app/lib/tutor/check/distance';
 import { expand } from '#app/lib/tutor/check/expand';
 import { normalise, readings } from '#app/lib/tutor/check/normalise';
 import { isOneTypo } from '#app/lib/tutor/check/typo';
+import { hasSwappedEi } from '#app/lib/tutor/check/spelling';
+import { isWrongPair } from '#app/lib/tutor/check/word-pairs';
 import { resolveAnswerMode } from '#app/lib/tutor/exercise/answer-mode';
 import { isOpenItem, type CheckContext, type CheckItem, type CheckResult, type ExerciseItem, type Slip, type Verdict, type Wrong } from '#app/lib/tutor/types';
 
@@ -56,14 +58,16 @@ function checkWritten(item: ExerciseItem, typed: string, { lang, knownForms, nud
   // Only now: a tolerated right answer must never lose to a wrong one read without its apostrophe.
   const loose = findWrong({ wrong: item.wrong, typed, lang, loosely: true });
   if (loose !== null) return verdict({ kind: 'miss', errorTag: loose.tag }, closest);
-  if (isOpenItem(item)) return verdict({ kind: 'not-checked' }, closest);
+  // The wrong word of a pair is a miss also in a sentence, which is otherwise never called wrong.
+  if (keys.some((key) => isWrongPair({ typed, key, lang }))) return verdict({ kind: 'miss', errorTag: null }, closest);
+  if (isOpenItem(item) || keys.some((key) => hasSwappedEi({ typed, key, lang }))) return verdict({ kind: 'not-checked' }, closest);
   if (!nudged && isNearMiss({ item, typed, keys, lang, knownForms })) return { kind: 'nudge', reason: 'near' };
   return verdict({ kind: 'miss', errorTag: null }, closest);
 }
 
 /**
- * What the typed text may stand for. With a printed stem it is the ending, or the whole word typed out,
- * or the stem joined to a whole word by the caller. The likeliest comes first and wins a tie.
+ * What the typed text may stand for. With a printed stem it is the ending, joined to the stem or as a
+ * word of its own ("zu" + "der"), or the whole answer typed out. The likeliest comes first and wins a tie.
  */
 function writtenForms({ item, typed, lang }: { item: ExerciseItem; typed: string; lang: Lang }): string[] {
   if (item.type !== 'gap' && item.type !== 'form') return [typed];
@@ -74,7 +78,14 @@ function writtenForms({ item, typed, lang }: { item: ExerciseItem; typed: string
   const lower = lowerCaseFor(text, lang);
   const joined = mode.stem + text;
   if (lower.startsWith(stem + stem)) return [text.slice(mode.stem.length), text, joined];
-  return lower.startsWith(stem) ? [text, joined] : [joined, text];
+  if (lower.startsWith(stem)) return [text, joined];
+  const spaced = `${mode.stem} ${text}`;
+  const isApart = (key: string): boolean => lowerCaseFor(key, lang).startsWith(`${stem} `);
+  const variants = (patterns: string[]): string[] => patterns.flatMap((pattern) => expand(pattern, lang));
+  const accepted = variants(item.accepted);
+  // Only an item that itself has a word after the stem is read so: Turkish joins freely, and "bil iyormusun" is not meant.
+  if (![...accepted, ...variants(item.wrong.map((wrong) => wrong.answer))].some(isApart)) return [joined, text];
+  return accepted.every(isApart) ? [spaced, joined, text] : [joined, spaced, text];
 }
 
 /** How good a reading is for the learner. A right reading always beats a wrong one. */

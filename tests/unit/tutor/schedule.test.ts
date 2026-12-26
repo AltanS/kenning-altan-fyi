@@ -40,9 +40,9 @@ describe('learning day', () => {
 
   it('repairs an event from a clock that ran ahead, once', () => {
     const wrong = answer({ id: 'a', itemKey: WORD, day: DAY + 400 });
-    const repair = repairFutureEvents({ events: [wrong], today: DAY, deviceId: 'phone' });
+    const repair = repairFutureEvents({ events: [wrong], today: DAY, isClockConfirmed: true });
     assert.deepEqual(repair.map((event) => event.id), ['fixvoid:a']);
-    assert.deepEqual(repairFutureEvents({ events: [wrong, ...repair], today: DAY, deviceId: 'phone' }), []);
+    assert.deepEqual(repairFutureEvents({ events: [wrong, ...repair], today: DAY, isClockConfirmed: true }), []);
     assert.equal(foldCard(WORD, [wrong, ...repair]), null);
   });
 });

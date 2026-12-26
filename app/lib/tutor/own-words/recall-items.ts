@@ -12,7 +12,7 @@ export function isPractisable(lemma: string): boolean {
 }
 
 /** What the word list knows about a word. An own word outside the list has none of it. */
-export type WordFacts = Pick<RecallKey, 'gender' | 'article' | 'also' | 'near'>;
+export type WordFacts = Pick<RecallKey, 'gender' | 'article' | 'also' | 'near' | 'alsoKeys'>;
 
 const NO_FACTS: WordFacts = { gender: null, article: null, also: [], near: [] };
 
@@ -57,7 +57,7 @@ function keyFor({ row, direction, cardOf }: { row: LearnerItem; direction: Direc
  */
 export function recallItems({ row, facts, cardOf }: RecallInput): RecallItem[] {
   if (!isPractisable(row.lemma)) return [];
-  const { gender, article, also, near } = facts ?? NO_FACTS;
+  const { gender, article, also, near, alsoKeys } = facts ?? NO_FACTS;
   const recognise = keyFor({ row, direction: 'r', cardOf });
   const produce = keyFor({ row, direction: 'p', cardOf });
   // A meaning is the whole prompt of 'p', so without one there is nothing to ask.
@@ -69,7 +69,7 @@ export function recallItems({ row, facts, cardOf }: RecallInput): RecallItem[] {
     mode: direction === 'r' ? 'flip' : 'typed',
     gloss: row.gloss,
     isMachineGuess: row.glossSource === 'guess',
-    key: { lemma: row.lemma, gender, article, also, near },
+    key: { lemma: row.lemma, gender, article, also, near, alsoKeys },
     gap: gapFromContext(row),
   }));
 }

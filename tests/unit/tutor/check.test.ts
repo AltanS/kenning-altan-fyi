@@ -51,9 +51,11 @@ describe('Turkish', () => {
     [istanbul, "Istanbul'a", correct('mark')],
     [istanbul, 'İstanbula', correct('mark')],
     [isik, 'isik', correct('letter')],
-    [isik, 'işik', correct('letter')],
+    // ş proves a Turkish keyboard, so the missing ı is a mistake (ruling of review round 2).
+    [isik, 'işik', 'miss null'],
     [isik, 'IŞIK', correct()],
-    [gap(['öldü']), 'oldu', 'miss null'],
+    // A left-off mark is no miss only because the bare form is a word too (ruling of review round 2).
+    [gap(['öldü']), 'oldu', correct('letter')],
     [translate(['Arkadaşım geliyor.']), 'arkadasim geliyr', 'not-checked'],
   ]);
 });
@@ -62,7 +64,7 @@ describe('German', () => {
   const sentence = translate(['Ich stehe um [sieben|7] (Uhr) auf.'], [{ answer: 'Ich aufstehe um sieben Uhr.', tag: 'de.sep.not-split' }]);
   table('de', [
     [gap(['schön']), 'schoen', correct()],
-    [gap(['schön']), 'schon', 'miss null'],
+    [gap(['schön']), 'schon', correct('letter')],
     [gap(['Straße']), 'strasse', correct()],
     [gap(['Straße']), 'STRASSE', correct()],
     [gap(['fährt']), 'faehrt', correct()],
@@ -82,7 +84,7 @@ describe('Spanish', () => {
   table('es', [
     [gap(['está']), 'esta', correct('mark')],
     [gap(['habló'], [{ answer: 'hablo', tag: 'es.past.accent' }]), 'hablo', 'miss es.past.accent'],
-    [gap(['año']), 'ano', 'miss null'],
+    [gap(['año']), 'ano', correct('letter')],
     [clitic, 'lo quiero comprar', correct()],
     [clitic, 'quiero comprarlo', correct()],
     [clitic, 'quiero lo comprar', 'not-checked'],
