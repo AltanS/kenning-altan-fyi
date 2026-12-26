@@ -132,19 +132,15 @@ describe('the doors, for somebody who is already through them', () => {
       const signUpData = await signUpLoader(
         loaderArgs({ url: 'https://kenning.altan.fyi/sign-up', pattern: '/sign-up', cookie: null }),
       );
-      assert.equal(
-        signUpData,
-        null,
-        'A signed-out stranger was redirected away from the account-creation form, so this instance cannot be joined.',
-      );
+      // That both loaders RETURNED is the point: a refusal is a thrown redirect,
+      // which would fail the await. Whether the page then shows a form or says
+      // that sign-up is closed is the switch, and `signup/invite.test.ts` has it.
+      assert.equal(signUpData.formToken, null, 'the page itself carries a form token');
 
-      // The sign-in loader answers with the `?next=` destination rather than
-      // `null`, so the assertion is that it RETURNED at all: a refusal here is
-      // a thrown redirect, which would fail the await above.
       const signInData = await signInLoader(
         loaderArgs({ url: 'https://kenning.altan.fyi/sign-in', pattern: '/sign-in', cookie: null }),
       );
-      assert.deepEqual(signInData, { next: '/' }, 'a signed-out visitor was turned away from the sign-in form');
+      assert.equal(signInData.next, '/', 'a signed-out visitor was turned away from the sign-in form');
     },
   );
 });

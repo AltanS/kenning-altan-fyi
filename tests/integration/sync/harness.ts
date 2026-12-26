@@ -8,6 +8,7 @@
 import { DB_NAME, SERVER_URL } from './postgres-url';
 
 import assert from 'node:assert/strict';
+import { execFile } from 'node:child_process';
 import { after, before } from 'node:test';
 
 import { drizzle } from 'drizzle-orm/node-postgres';
@@ -97,6 +98,18 @@ export async function read<T>(response: Response, schema: z.ZodType<T>): Promise
   assert.equal(response.headers.get(SYNC_HEADER), String(SYNC_VERSION), 'every answer names the sync version');
   assert.equal(response.headers.get('Cache-Control'), 'no-store', 'no answer may be stored');
   return { status: response.status, body: schema.parse(await response.json()) };
+}
+
+/** Runs the real command line against the database of these tests. */
+export function cli(...args: readonly string[]): Promise<{ code: number; output: string }> {
+  return new Promise((resolve) => {
+    const child = execFile(
+      process.execPath,
+      ['--import', 'tsx', 'cli/index.ts', '--no-color', ...args],
+      { env: { ...process.env, APP_URL: 'https://app.example' } },
+      (_error, stdout, stderr) => resolve({ code: child.exitCode ?? -1, output: `${stdout}${stderr}` }),
+    );
+  });
 }
 
 /** A list, the simplest live row. */

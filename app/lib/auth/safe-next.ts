@@ -1,12 +1,10 @@
 /**
- * The `next` path the offline page may send a reader back to.
+ * The `next` path that the offline page and the sign-in form may send a reader to.
  *
- * `/offline?next=` is written by the service worker, but a query string is
- * something anybody can type, so the offline page treats it as hostile input.
- * `sign-in.tsx` has its own private `safeNext` that falls back to `/`; this one
- * is stricter, because it also decides whether to leave the page automatically,
- * and it answers `null` rather than a fallback so the caller can tell "nothing
- * to go back to" from "go home".
+ * Both write it themselves, but a query string is something anybody can type, so
+ * both treat it as hostile input. `parseOfflineNext` answers `null` rather than a
+ * fallback, so the offline page can tell "nothing to go back to" from "go home".
+ * {@link safeNext} is the same rule for a caller that always goes somewhere.
  */
 
 /** The origin the candidate is parsed against. Any value works, it is never used for navigation. */
@@ -64,4 +62,9 @@ export function parseOfflineNext(raw: string | null): string | null {
   if (REFUSED_PATHS.has(path)) return null;
 
   return `${parsed.pathname}${parsed.search}${parsed.hash}`;
+}
+
+/** Where to go after signing in: the wanted path when it is safe, else the home page. */
+export function safeNext(raw: string | null): string {
+  return parseOfflineNext(raw) ?? '/';
 }

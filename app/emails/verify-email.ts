@@ -1,5 +1,6 @@
 /**
- * verify-email.ts, the mail that confirms a new address.
+ * verify-email.ts, the mail with the sign-up link: its reader opens it and chooses
+ * a password, and only then there is an account.
  *
  * Every word comes from the catalogs under `email.verify.*`, so the two
  * languages are one template and cannot drift apart. The file therefore holds
@@ -33,10 +34,10 @@ export type RenderedMail = {
 const PARAGRAPH_BREAK = '\n\n';
 
 /**
- * Renders the verification mail.
+ * Renders the sign-up mail.
  *
  * @param t - a translator for the reader's language.
- * @param url - the verification link, the only URL in the message.
+ * @param url - the sign-up link, the only URL in the message.
  * @returns the subject line and the plain-text body.
  */
 export function verifyEmailTemplate(t: (key: string) => string, { url }: { url: string }): RenderedMail {

@@ -54,24 +54,48 @@ export type PushOutcome =
   | { state: 'epoch-changed'; epoch: string }
   | { state: 'account-full' };
 
+/** Thrown inside the transaction, so that Postgres takes the whole batch back. */
+class AccountFullError extends Error {}
+
 /** Applies one batch, whole or not at all. A row that lost against a newer one is not an error. */
 export async function pushRows(db: DictionaryDb, input: PushInput): Promise<PushOutcome> {
-  return db.transaction(async (tx) => {
-    const account = await lockAccount(tx, input.userId);
-    // Committed, not rolled back: the epoch in this answer may be one this very
-    // transaction created, and a device must not be told a name that is gone.
-    if (input.epoch !== null && input.epoch !== account.epoch) {
-      return { state: 'epoch-changed', epoch: account.epoch };
-    }
-    if (account.rowCount >= SYNC_LIMITS.accountRows || account.payloadBytes >= SYNC_LIMITS.accountBytes) {
-      return { state: 'account-full' };
-    }
+  try {
+    return await db.transaction((tx) => applyBatch(tx, input));
+  } catch (cause) {
+    if (cause instanceof AccountFullError) return { state: 'account-full' };
+    throw cause;
+  }
+}
 
-    const rows = newestOfEach(input.rows);
-    const after = await applyRows(tx, { account, rows });
-    await forgetOldSearches(tx, { userId: input.userId, rows });
-    return { state: 'applied', epoch: account.epoch, before: account.lastSeq, after };
-  });
+async function applyBatch(tx: DictionaryDb, input: PushInput): Promise<PushOutcome> {
+  const account = await lockAccount(tx, input.userId);
+  // Committed, not rolled back: the epoch in this answer may be one this very
+  // transaction created, and a device must not be told a name that is gone.
+  if (input.epoch !== null && input.epoch !== account.epoch) {
+    return { state: 'epoch-changed', epoch: account.epoch };
+  }
+
+  const rows = newestOfEach(input.rows);
+  const { after, change } = await applyRows(tx, { account, rows });
+  if (outgrowsLimit(account, change)) throw new AccountFullError();
+  await forgetOldSearches(tx, { userId: input.userId, rows });
+  return { state: 'applied', epoch: account.epoch, before: account.lastSeq, after };
+}
+
+/**
+ * Whether a counter that already stands at its limit would grow.
+ *
+ * MEASURED AFTER THE WRITE, NOT GUESSED FROM THE BATCH. A full account must still
+ * take what makes it smaller, a delete or a shorter note, else its reader can
+ * never get below the limit. What a row really changes depends on the row it
+ * replaces and on the stamp that wins, and only the write knows both.
+ */
+function outgrowsLimit(account: SelectSyncUser, change: Change): boolean {
+  const { accountRows, accountBytes } = SYNC_LIMITS;
+  if (account.rowCount >= accountRows && change.rows > 0) return true;
+  if (account.payloadBytes >= accountBytes && change.bytes > 0) return true;
+  // Deleted rows have a limit of their own, or a script could store them forever.
+  return account.tombstoneCount >= accountRows && change.tombstones > 0;
 }
 
 /** Reads and locks the account row, and creates it for an account that has never synced. */
@@ -98,8 +122,11 @@ function isNewer(row: WireRow, than: WireRow): boolean {
   return row.l > than.l || (row.l === than.l && row.d > than.d);
 }
 
-const changeSchema = z.object({ rows: z.number(), bytes: z.number() });
+/** What a statement did to the account: live rows, deleted rows and payload bytes. */
+const changeSchema = z.object({ rows: z.number(), tombstones: z.number(), bytes: z.number() });
 type Change = z.infer<typeof changeSchema>;
+
+const NO_CHANGE = { rows: 0, tombstones: 0, bytes: 0 } satisfies Change;
 
 /**
  * Numbers the rows, writes them and brings the counters of the account along.
@@ -110,23 +137,29 @@ type Change = z.infer<typeof changeSchema>;
 async function applyRows(
   tx: DictionaryDb,
   { account, rows }: { account: SelectSyncUser; rows: readonly WireRow[] },
-): Promise<number> {
-  if (rows.length === 0) return account.lastSeq;
+): Promise<{ after: number; change: Change }> {
+  if (rows.length === 0) return { after: account.lastSeq, change: NO_CHANGE };
 
   const { userId } = account;
   const after = account.lastSeq + rows.length;
   const written = await upsertRows(tx, { account, rows });
-  const pruned = rows.some((row) => row.c === 'history') ? await pruneHistory(tx, userId) : { rows: 0, bytes: 0 };
+  const pruned = rows.some((row) => row.c === 'history') ? await pruneHistory(tx, userId) : NO_CHANGE;
+  const change = {
+    rows: written.rows - pruned.rows,
+    tombstones: written.tombstones - pruned.tombstones,
+    bytes: written.bytes - pruned.bytes,
+  };
   await tx
     .update(syncUsers)
     .set({
       lastSeq: after,
-      rowCount: account.rowCount + written.rows - pruned.rows,
-      payloadBytes: account.payloadBytes + written.bytes - pruned.bytes,
+      rowCount: account.rowCount + change.rows,
+      tombstoneCount: account.tombstoneCount + change.tombstones,
+      payloadBytes: account.payloadBytes + change.bytes,
       updatedAt: sql`now()`,
     })
     .where(eq(syncUsers.userId, userId));
-  return after;
+  return { after, change };
 }
 
 /**
@@ -147,7 +180,7 @@ async function upsertRows(
       FROM jsonb_to_recordset(${batch}::jsonb)
         AS r(ord int, c text, id text, l bigint, d text, u bigint, del boolean, p jsonb)
     ), old AS (
-      SELECT s.collection, s.row_id, s.payload_bytes
+      SELECT s.collection, s.row_id, s.deleted, s.payload_bytes
       FROM sync_rows s
       JOIN incoming i ON s.user_id = ${account.userId} AND s.collection = i.c AND s.row_id = i.id
     ), applied AS (
@@ -163,9 +196,10 @@ async function upsertRows(
       WHERE cur.collection <> 'reviews'
         AND (excluded.lamport > cur.lamport
           OR (excluded.lamport = cur.lamport AND excluded.device_id COLLATE "C" > cur.device_id COLLATE "C"))
-      RETURNING collection, row_id, payload_bytes
+      RETURNING collection, row_id, deleted, payload_bytes
     )
-    SELECT (count(*) - count(old.row_id))::int AS rows,
+    SELECT (count(*) FILTER (WHERE NOT applied.deleted) - count(*) FILTER (WHERE NOT old.deleted))::int AS rows,
+      (count(*) FILTER (WHERE applied.deleted) - count(*) FILTER (WHERE old.deleted))::int AS tombstones,
       coalesce(sum(applied.payload_bytes - coalesce(old.payload_bytes, 0)), 0)::float8 AS bytes
     FROM applied LEFT JOIN old ON old.collection = applied.collection AND old.row_id = applied.row_id
   `);
@@ -180,8 +214,10 @@ async function pruneHistory(tx: DictionaryDb, userId: number): Promise<Change> {
       WHERE user_id = ${userId} AND collection = 'history' AND seq <= (
         SELECT seq FROM sync_rows WHERE user_id = ${userId} AND collection = 'history'
         ORDER BY seq DESC OFFSET ${HISTORY_KEEP} LIMIT 1)
-      RETURNING payload_bytes)
-    SELECT count(*)::int AS rows, coalesce(sum(payload_bytes), 0)::float8 AS bytes FROM gone
+      RETURNING deleted, payload_bytes)
+    SELECT count(*) FILTER (WHERE NOT deleted)::int AS rows, count(*) FILTER (WHERE deleted)::int AS tombstones,
+      coalesce(sum(payload_bytes), 0)::float8 AS bytes
+    FROM gone
   `);
   return changeSchema.parse(result.rows[0]);
 }
@@ -312,6 +348,23 @@ export async function carryOver(db: DictionaryDb, userId: number): Promise<Carry
     await tx.update(syncUsers).set({ carriedOverAt: sql`now()` }).where(eq(syncUsers.userId, userId));
     return { state: 'copied', rows: rows.length };
   });
+}
+
+/**
+ * Gives every account a new epoch, and returns how many there were.
+ *
+ * FOR A RESTORED DATABASE, AND FOR NOTHING ELSE. The counters go back with the
+ * backup. A device whose cursor is ahead of them is told so by a pull. A device
+ * that stayed behind them is not, and would skip every number that was given out
+ * twice. A new epoch makes all of them start again from zero and send what they
+ * have, which also brings back what was written after the backup.
+ */
+export async function rotateEpochs(db: DictionaryDb): Promise<number> {
+  const rotated = await db
+    .update(syncUsers)
+    .set({ epoch: sql`gen_random_uuid()`, updatedAt: sql`now()` })
+    .returning({ userId: syncUsers.userId });
+  return rotated.length;
 }
 
 async function oldSearches(tx: DictionaryDb, userId: number): Promise<WireRow[]> {

@@ -1,41 +1,50 @@
 /**
- * `/sign-up`, the front door.
+ * `/sign-up`, where somebody asks for an account.
  *
- * IT SAYS THE SAME SENTENCE WHATEVER HAPPENS. A new address, an address that
- * already exists unconfirmed, and an address that is already confirmed all end
- * on the same "check your inbox" screen. `registerUser` decides that
- * (`app/services/auth.server.ts`); this file only renders what it returns, and
- * the two refusals it can render, a malformed address and a short password, are
- * both facts about what the reader just typed rather than about who else holds
- * an account here.
+ * THE SWITCH DECIDES WHAT THE PAGE IS. With `SIGN_UP=invite`, which is also what
+ * a missing setting means, there is no form at all: the page says that sign-up
+ * is closed and that the app works without an account. `requestSignUp` refuses a
+ * posted form in that mode too, so the page is not what holds the door.
  *
- * THE RESEND FORM IS ON THE SAME SCREEN, not behind a link. The reader who
- * needs it is the reader whose mail did not arrive, and asking them to find a
- * second page to say so is asking them to give up.
+ * IT SAYS THE SAME SENTENCE WHATEVER THE ADDRESS IS. A new one, one that has an
+ * account and one that has had its mail for today all end on "check your inbox".
+ * What the page does say apart is about the day, the network or the form itself.
  *
- * A FAILED SEND SAYS SO AND QUEUES NOTHING. The account row exists either way,
- * so the honest recovery is the resend button on the same screen; a retry queue
- * would be a second thing that can be wrong about whether a mail went out.
+ * NO PASSWORD IS ASKED FOR HERE. It is chosen on the page behind the mailed link,
+ * by whoever can read the mail.
+ *
+ * THE FORM TOKEN COMES FROM A SECOND REQUEST that only a page with a running
+ * script makes, `?form` on this same address. The document never carries one, so
+ * a robot that posts what it finds in the HTML is refused.
  */
-import { Form, redirect, useNavigation, type MetaFunction } from 'react-router';
+import { useEffect } from 'react';
+import { Form, redirect, useFetcher, useNavigation, type MetaFunction } from 'react-router';
 import { useTranslation } from 'react-i18next';
 
 import type { Route } from './+types/sign-up';
-import { AuthCard, AuthField, AuthNotice } from '#app/components/account/auth-card';
-import { Button } from '#app/components/ui/button';
+import { AUTH_BUTTON_CLASSES, AuthField, AuthNotice, AuthRowLink, AuthSheet } from '#app/components/account/auth-card';
+import { Button, buttonVariants } from '#app/components/ui/button';
 import { Link } from '#app/components/link';
+import { CONFIG } from '#app/config';
+import { resolveRequestLanguage } from '#app/i18n/language-prefs';
 import { documentTitle, metaLanguage } from '#app/i18n/meta-title';
-import { requestT } from '#app/i18n/request-t';
 import { parseEmail } from '#app/lib/auth/email';
-import { MIN_PASSWORD_LENGTH } from '#app/lib/auth/password-rule';
-import { SIGN_IN_PATH } from '#app/lib/auth/paths';
+import { SIGN_IN_PATH, SIGN_UP_PATH } from '#app/lib/auth/paths';
 import type { TitleHandle } from '#app/lib/route-title';
-import { rateLimit } from '#app/middleware/rate-limit';
-import { registerUser, resendVerification } from '#app/services/auth.server';
+import type { SignUpMode } from '#app/lib/shell/contract';
 import { resolveUser } from '#app/middleware/auth';
+import { issueFormToken } from '#app/middleware/form-token.server';
+import { clientNetwork, spendRequest, tooManyTries, type RefusedTry } from '#app/middleware/rate-limit';
+import { requestSignUp, type SignUpAnswer } from '#app/services/auth.server';
 
-/** Five accounts an hour from one address. A person makes one; a script makes thousands. */
-export const middleware = [rateLimit({ limit: 5, windowMs: 60 * 60 * 1000, name: 'sign-up' })];
+/** The mails have their own, stored quota. This only keeps a script from hammering the form. */
+const TRIES = { limit: 20, windowMs: 60 * 60 * 1000 };
+
+/** The query parameter with which the page's script asks for a form token. */
+const FORM_PARAM = 'form';
+
+/** A name that no browser fills in by itself. */
+const TRAP_FIELD = 'leave_empty';
 
 export const meta: MetaFunction = ({ matches }) => [
   { title: documentTitle(metaLanguage(matches), 'account.createMetaTitle') },
@@ -43,106 +52,115 @@ export const meta: MetaFunction = ({ matches }) => [
 
 export const handle = { titleKey: 'account.createMetaTitle' } satisfies TitleHandle;
 
-/** What the screen renders after a post. One literal per member, so each narrows on its own. */
-type SignUpResult =
-  | { status: 'mailed'; email: string }
-  | { status: 'resent'; email: string }
-  | { status: 'mail-failed'; email: string }
-  | { status: 'invalid-email' }
-  | { status: 'invalid-password' }
-  | { status: 'password-mismatch' };
-
-/** A reader who already holds an account is answering a finished question, so they go to it. */
-export async function loader({ request }: Route.LoaderArgs): Promise<null> {
-  if ((await resolveUser(request)) !== null) throw redirect('/account');
-  return null;
+/** A form token is for one page and one hour. */
+export function headers(): HeadersInit {
+  return { 'Cache-Control': 'no-store' };
 }
 
-export async function action({ request }: Route.ActionArgs): Promise<SignUpResult> {
+interface SignUpLoaderData {
+  mode: SignUpMode;
+  formToken: string | null;
+}
+
+/** A reader who already holds an account is answering a finished question, so they go to it. */
+export async function loader({ request }: Route.LoaderArgs): Promise<SignUpLoaderData> {
+  if ((await resolveUser(request)) !== null) throw redirect('/account');
+
+  const { mode } = CONFIG.signUp;
+  const wantsForm = mode === 'open' && new URL(request.url).searchParams.has(FORM_PARAM);
+  return { mode, formToken: wantsForm ? issueFormToken(new Date()) : null };
+}
+
+export async function action({
+  request,
+}: Route.ActionArgs): Promise<RefusedTry | { status: 'invalid-email' | SignUpAnswer }> {
+  const network = clientNetwork(request);
+  const wait = spendRequest({ key: `sign-up:${network}`, ...TRIES });
+  if (wait !== null) return tooManyTries(wait);
+
   const form = await request.formData();
-  const mail = { t: requestT(request), origin: new URL(request.url).origin };
   const email = parseEmail(String(form.get('email') ?? ''));
   if (email === null) return { status: 'invalid-email' };
 
-  if (String(form.get('intent') ?? '') === 'resend') {
-    await resendVerification({ email, mail });
-    return { status: 'resent', email };
-  }
-
-  const password = String(form.get('password') ?? '');
-  if (password !== String(form.get('passwordConfirm') ?? '')) return { status: 'password-mismatch' };
-
-  // A send that fails leaves the account row in place, which is why the answer
-  // is "we could not send it" and not "that did not work": the reader's next
-  // move is the resend button, not a second sign-up.
-  try {
-    const result = await registerUser({ email, password, mail });
-    if (result.status === 'invalid-password') return { status: 'invalid-password' };
-  } catch {
-    return { status: 'mail-failed', email };
-  }
-  return { status: 'mailed', email };
+  const status = await requestSignUp({
+    email,
+    network,
+    language: resolveRequestLanguage(request.headers.get('cookie')),
+    formToken: String(form.get('formToken') ?? ''),
+    trap: String(form.get(TRAP_FIELD) ?? ''),
+  });
+  return { status };
 }
 
-export default function SignUpRoute({ actionData }: Route.ComponentProps) {
-  const { t } = useTranslation();
-  // The resend form and the create form are two BRANCHES of this component,
-  // never both on screen, so one navigation state names the form in flight.
-  const isSubmitting = useNavigation().state !== 'idle';
+export default function SignUpRoute({ loaderData, actionData }: Route.ComponentProps) {
+  if (loaderData.mode === 'invite' || actionData?.status === 'closed') return <SignUpClosed />;
+  if (actionData?.status === 'on-its-way') return <CheckInbox />;
+  return <AskForLink answer={actionData} />;
+}
 
-  if (actionData?.status === 'mailed' || actionData?.status === 'resent' || actionData?.status === 'mail-failed') {
-    return (
-      <AuthCard title={t('account.checkInboxTitle')} description={t('account.checkInboxBody')}>
-        {actionData.status === 'mail-failed' && <AuthNotice>{t('account.mailFailed')}</AuthNotice>}
-        {actionData.status === 'resent' && <p className="text-sm text-muted-foreground">{t('account.resentLabel')}</p>}
-        <Form method="post" className="flex flex-col gap-4">
-          <input type="hidden" name="intent" value="resend" />
-          <input type="hidden" name="email" value={actionData.email} />
-          <Button type="submit" variant="outline" pending={isSubmitting}>
-            {isSubmitting ? t('auth.sendingAgain') : t('account.resendAction')}
-          </Button>
-        </Form>
-      </AuthCard>
-    );
-  }
+function SignUpClosed() {
+  const { t } = useTranslation();
+  return (
+    <AuthSheet
+      title={t('account.closedTitle')}
+      description={t('account.closedBody')}
+      footer={<AuthRowLink to={SIGN_IN_PATH} label={t('account.signInAction')} hint={t('account.haveAccountPrompt')} />}
+    >
+      <Link to="/" className={buttonVariants({ className: AUTH_BUTTON_CLASSES })}>
+        {t('account.openApp')}
+      </Link>
+    </AuthSheet>
+  );
+}
+
+function CheckInbox() {
+  const { t } = useTranslation();
+  return (
+    <AuthSheet
+      title={t('account.checkInboxTitle')}
+      description={t('account.checkInboxBody')}
+      footer={<AuthRowLink to={SIGN_IN_PATH} label={t('account.signInAction')} hint={t('account.haveAccountPrompt')} />}
+    >
+      <p className="text-sm">{t('account.checkInboxHint')}</p>
+    </AuthSheet>
+  );
+}
+
+function AskForLink({ answer }: { answer: Route.ComponentProps['actionData'] }) {
+  const { t } = useTranslation();
+  const isSubmitting = useNavigation().state !== 'idle';
+  const { load, data: page } = useFetcher<typeof loader>();
+
+  // Once is enough: the router loads a fetcher again after every answer of the
+  // action, so a form that was refused has a fresh token when it is sent again.
+  useEffect(() => {
+    void load(`${SIGN_UP_PATH}?${FORM_PARAM}`);
+  }, [load]);
 
   return (
-    <AuthCard
+    <AuthSheet
       title={t('account.createTitle')}
       description={t('account.createBody')}
-      footer={
-        <>
-          {t('account.haveAccountPrompt')}{' '}
-          <Link to={SIGN_IN_PATH} className="underline underline-offset-4 hover:text-foreground">
-            {t('account.signInAction')}
-          </Link>
-        </>
-      }
+      footer={<AuthRowLink to={SIGN_IN_PATH} label={t('account.signInAction')} hint={t('account.haveAccountPrompt')} />}
     >
       <Form method="post" className="flex flex-col gap-5">
+        <input type="hidden" name="formToken" value={page?.formToken ?? ''} />
+        {/* Off the page rather than `display: none`, which robots look for. */}
+        <div aria-hidden="true" className="sr-only">
+          <input type="text" name={TRAP_FIELD} tabIndex={-1} autoComplete="off" />
+        </div>
         <AuthField name="email" label={t('account.emailLabel')} type="email" autoComplete="email" />
-        <AuthField
-          name="password"
-          label={t('account.passwordLabel')}
-          type="password"
-          autoComplete="new-password"
-          hint={t('account.passwordHint')}
-        />
-        <AuthField
-          name="passwordConfirm"
-          label={t('account.passwordConfirmLabel')}
-          type="password"
-          autoComplete="new-password"
-        />
-        {actionData?.status === 'invalid-email' && <AuthNotice>{t('account.invalidEmail')}</AuthNotice>}
-        {actionData?.status === 'password-mismatch' && <AuthNotice>{t('account.passwordMismatch')}</AuthNotice>}
-        {actionData?.status === 'invalid-password' && (
-          <AuthNotice>{t('account.passwordTooShort', { min: MIN_PASSWORD_LENGTH })}</AuthNotice>
+        {answer?.status === 'invalid-email' && <AuthNotice>{t('account.invalidEmail')}</AuthNotice>}
+        {answer?.status === 'form-refused' && <AuthNotice>{t('account.formRefused')}</AuthNotice>}
+        {answer?.status === 'network-busy' && <AuthNotice>{t('account.networkBusy')}</AuthNotice>}
+        {answer?.status === 'closed-today' && <AuthNotice>{t('account.closedToday')}</AuthNotice>}
+        {answer?.status === 'too-many-tries' && (
+          <AuthNotice>{t('account.tooManyTries', { minutes: answer.minutes })}</AuthNotice>
         )}
-        <Button type="submit" pending={isSubmitting}>
-          {isSubmitting ? t('auth.creatingAccount') : t('account.createAction')}
+        <Button type="submit" pending={isSubmitting} className={AUTH_BUTTON_CLASSES}>
+          {isSubmitting ? t('auth.sendingLink') : t('account.forgotSubmit')}
         </Button>
       </Form>
-    </AuthCard>
+    </AuthSheet>
   );
 }

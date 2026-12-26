@@ -15,10 +15,11 @@
  */
 
 import { Command } from 'commander';
-import { desc, eq } from 'drizzle-orm';
+import { and, desc, eq, isNotNull } from 'drizzle-orm';
 import { users } from '#drizzle/schema';
 import { getRawDb } from '#drizzle/db';
 import { normalizeEmail } from '#app/lib/auth/email';
+import { rotateEpochs } from '#app/models/sync-rows.server';
 import { formatDate, outputTable, printError, printSuccess } from '../lib/output';
 import type { OutputFormat, TableColumn } from '../lib/types';
 
@@ -62,29 +63,45 @@ export function registerAccountCommands(program: Command): void {
     .action(async (options: { format: OutputFormat }) => {
       await listAccountsCmd(options);
     });
+
+  account
+    .command('rotate-epochs')
+    .description('After a database restore: make every device sync from the start (docs/restore.md)')
+    .action(rotateEpochsCmd);
 }
 
 // ---------------------------------------------------------------------------
 // Command implementations
 // ---------------------------------------------------------------------------
 
+/**
+ * A GRANT NEEDS A CONFIRMED ADDRESS. Before invitations anybody could write a row
+ * for any address. Such a row cannot sign in, but whoever is invited to that
+ * address later takes it over, flag included. Revoking works on every row.
+ */
 async function setSuperadminCmd(input: { email: string; isSuperadmin: boolean }): Promise<void> {
   const email = normalizeEmail(input.email);
+  const isThisAccount = eq(users.email, email);
 
   const [updated] = await getRawDb()
     .update(users)
     .set({ isSuperadmin: input.isSuperadmin })
-    .where(eq(users.email, email))
+    .where(input.isSuperadmin ? and(isThisAccount, isNotNull(users.emailVerifiedAt)) : isThisAccount)
     .returning({ id: users.id, email: users.email });
 
   if (!updated) {
-    printError(`No account for "${email}". Addresses are stored lower-cased, so check the spelling.`);
+    printError(`No confirmed account for "${email}". Addresses are stored lower-cased, so check the spelling.`);
     process.exitCode = 1;
     return;
   }
 
   const verb = input.isSuperadmin ? 'granted to' : 'revoked from';
   printSuccess(`Superadmin privileges ${verb} account ${updated.id} ("${updated.email}")`);
+}
+
+async function rotateEpochsCmd(): Promise<void> {
+  const accounts = await rotateEpochs(getRawDb());
+  printSuccess(`New epoch for ${accounts} account(s). Every device now sends and fetches everything once.`);
 }
 
 async function listAccountsCmd(options: { format: OutputFormat }): Promise<void> {

@@ -1,13 +1,12 @@
 /**
- * The per-route request limiter: a fixed number of attempts per address per
- * window.
+ * The request limiter: a fixed number of tries per key per window.
  *
  * IT IS IN MEMORY, AND IT RESETS ON EVERY DEPLOY. That is accepted: this app
  * runs as ONE container, so a process-local map is the whole population, and a
  * limiter that survived restarts would need a table and a sweeper for a
- * defence whose job is to slow a script down rather than to be exact. If a
- * second instance ever appears, this module is the thing that has to move to
- * the database, and nothing else does.
+ * defence whose job is to slow a script down rather than to be exact. What has
+ * to be exact, the mails that go out, is counted in the database instead
+ * (`app/models/mail-quota.server.ts`).
  *
  * IT KEYS ON THE ADDRESS EXPRESS DERIVED, NEVER ON A FORWARDING HEADER. Behind
  * Traefik the forwarding header is a list the client can prepend to, so
@@ -17,8 +16,16 @@
  * reads it and nothing else. A request that arrives without one is counted
  * under a single shared key rather than waved through, so a misconfiguration
  * fails closed.
+ *
+ * TWO PEOPLE BEHIND ONE ADDRESS. A household or an office is one address here.
+ * So a form never counts only the address: it counts the address together with
+ * the account that is tried, tightly, and the address alone, widely. One person
+ * who mistypes does not use up the tries of the person beside them. A refusal is
+ * a sentence on the form, with the minutes to wait, never an error page.
  */
-import type { MiddlewareFunction } from 'react-router';
+import { data } from 'react-router';
+
+import { networkOf } from './client-network';
 
 /**
  * The header `server.ts` writes the proxy-resolved client address into.
@@ -31,62 +38,43 @@ export const CLIENT_IP_HEADER = 'x-client-ip';
 /** What a request with no resolvable address is counted under. One shared bucket, so the limiter fails closed. */
 const UNKNOWN_CLIENT_KEY = 'unknown';
 
-/** One bucket: the timestamps of the attempts still inside the window. */
-const buckets = new Map<string, number[]>();
+/** The tries still inside the window. */
+interface Bucket {
+  at: number[];
+  windowMs: number;
+}
+
+const buckets = new Map<string, Bucket>();
+
+/** Above this many keys the ones with no recent try are dropped, so nobody can grow the map without end. */
+const MAX_BUCKETS = 10_000;
 
 /**
  * Counts one request against a bucket, if there is room for it.
- *
- * For a limit whose key is not the address, such as the account behind a sync
- * request. {@link rateLimit} below is this with the address as the key.
  *
  * @param input.key the whole bucket name, for example `sync:7`.
  * @returns `null` when the request may go on, else the seconds to wait.
  */
 export function spendRequest(input: { key: string; limit: number; windowMs: number }): number | null {
   const now = Date.now();
-  const recent = (buckets.get(input.key) ?? []).filter((at) => now - at < input.windowMs);
+  const recent = (buckets.get(input.key)?.at ?? []).filter((at) => now - at < input.windowMs);
 
   if (recent.length >= input.limit) {
-    buckets.set(input.key, recent);
+    buckets.set(input.key, { at: recent, windowMs: input.windowMs });
     const oldest = recent[0] ?? now;
     return Math.max(Math.ceil((input.windowMs - (now - oldest)) / 1000), 1);
   }
 
+  if (buckets.size >= MAX_BUCKETS) dropQuietBuckets(now);
   recent.push(now);
-  buckets.set(input.key, recent);
+  buckets.set(input.key, { at: recent, windowMs: input.windowMs });
   return null;
 }
 
-export interface RateLimitOptions {
-  /** How many requests are allowed inside the window. */
-  limit: number;
-  /** The window, in milliseconds. */
-  windowMs: number;
-  /** Names the bucket, so `/sign-in` and `/sign-up` do not share a count. */
-  name: string;
-}
-
-/**
- * A middleware that refuses once an address has spent its allowance.
- *
- * @param options the allowance, the window and the bucket name.
- * @returns a middleware that throws a `429` carrying `Retry-After`.
- */
-export function rateLimit(options: RateLimitOptions): MiddlewareFunction {
-  return ({ request }) => {
-    // Only the verbs that change something are counted. A limiter on a GET
-    // would throttle a reader reloading the form they just failed to submit.
-    if (request.method === 'GET' || request.method === 'HEAD') return;
-
-    const retryAfter = spendRequest({
-      key: `${options.name}:${clientAddress(request)}`,
-      limit: options.limit,
-      windowMs: options.windowMs,
-    });
-    if (retryAfter === null) return;
-    throw new Response('Too Many Requests', { status: 429, headers: { 'Retry-After': String(retryAfter) } });
-  };
+function dropQuietBuckets(now: number): void {
+  for (const [key, { at, windowMs }] of buckets) {
+    if (at.every((time) => now - time >= windowMs)) buckets.delete(key);
+  }
 }
 
 /** Drops every bucket. For tests, which must not inherit another case's counts. */
@@ -94,8 +82,24 @@ export function resetRateLimits(): void {
   buckets.clear();
 }
 
-/** The address this request is counted under. See the module header for why it is this header and no other. */
-function clientAddress(request: Request): string {
+/** What this request's tries are counted under. See the module header for why it is this header and no other. */
+export function clientNetwork(request: Request): string {
   const address = request.headers.get(CLIENT_IP_HEADER);
-  return address === null || address === '' ? UNKNOWN_CLIENT_KEY : address;
+  return address === null || address === '' ? UNKNOWN_CLIENT_KEY : networkOf(address);
+}
+
+/** What a form is told when the tries are used up. */
+export interface TooManyTries {
+  status: 'too-many-tries';
+  minutes: number;
+}
+
+export type RefusedTry = ReturnType<typeof data<TooManyTries>>;
+
+/** The answer of a form's action, with the status and the header a program understands. */
+export function tooManyTries(seconds: number): RefusedTry {
+  return data(
+    { status: 'too-many-tries', minutes: Math.ceil(seconds / 60) },
+    { status: 429, headers: { 'Retry-After': String(seconds) } },
+  );
 }

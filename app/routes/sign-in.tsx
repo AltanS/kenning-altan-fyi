@@ -1,44 +1,46 @@
 /**
  * `/sign-in`, where every gated redirect lands.
  *
- * ONE REFUSAL FOR TWO CAUSES, AND A THIRD ANSWER THAT IS NOT A REFUSAL. An
- * unknown address and a wrong password read identically, so this form is not a
- * list of who holds an account. An address whose CORRECT password was just
- * typed, and which has not confirmed its mailed link, is told exactly that and
- * is given the resend form on the spot. `signIn` decides which of the three it
- * is (`app/services/auth.server.ts`); this screen only renders the answer.
+ * ONE REFUSAL FOR EVERY CAUSE. An unknown address, a wrong password and an
+ * address nobody ever confirmed read identically, so this form is not a list of
+ * who holds an account. `signIn` decides that (`app/services/auth.server.ts`);
+ * this screen only renders the answer.
  *
- * THAT THIRD ANSWER DISCLOSES NOTHING NEW. Reaching it requires the password,
- * so the reader has already proved what it would otherwise reveal. The
- * alternative, which a browser walk found on 2026-09-04, is telling somebody
- * holding the right credentials that they are wrong, with no way forward.
+ * TWO COUNTERS, SO THAT ONE PERSON CANNOT LOCK OUT THE NEXT. Behind one address
+ * there is a household or an office. Ten tries a minute belong to one account
+ * tried from one network, thirty to the whole network. Whoever mistypes uses up
+ * their own ten. When the thirty are gone, everybody there reads how long to
+ * wait.
  *
  * `?next=` ROUND TRIPS, AND ONLY AS A PATH. `authMiddleware` puts the refused
  * path in the query string, this form carries it through as a hidden field, and
- * the action refuses anything that is not a same-site path. An absolute URL
+ * `safeNext` refuses anything that is not a same-site path. An absolute URL
  * here would let a crafted link bounce a reader onto somebody else's site with
  * a fresh session in their browser.
  */
-import { Form, redirect, useNavigation, type MetaFunction } from 'react-router';
+import { Form, redirect, redirectDocument, useNavigation, type MetaFunction } from 'react-router';
 import { useTranslation } from 'react-i18next';
 
 import type { Route } from './+types/sign-in';
-import { AuthCard, AuthField, AuthNotice } from '#app/components/account/auth-card';
+import { AUTH_BUTTON_CLASSES, AuthField, AuthNotice, AuthRowLink, AuthSheet } from '#app/components/account/auth-card';
 import { DeviceDataKeptNotice } from '#app/components/account/device-data-kept-notice';
 import { Button } from '#app/components/ui/button';
-import { Link } from '#app/components/link';
+import { CONFIG } from '#app/config';
 import { documentTitle, metaLanguage } from '#app/i18n/meta-title';
 import { parseEmail } from '#app/lib/auth/email';
 import { SIGN_UP_PATH } from '#app/lib/auth/paths';
+import { safeNext } from '#app/lib/auth/safe-next';
 import type { TitleHandle } from '#app/lib/route-title';
-import { requestT } from '#app/i18n/request-t';
-import { rateLimit } from '#app/middleware/rate-limit';
-import { resendVerification, signIn } from '#app/services/auth.server';
-import { commitUserSession } from '#app/services/session.server';
+import type { SignUpMode } from '#app/lib/shell/contract';
 import { resolveUser } from '#app/middleware/auth';
+import { clientNetwork, spendRequest, tooManyTries, type RefusedTry } from '#app/middleware/rate-limit';
+import { signIn } from '#app/services/auth.server';
+import { commitUserSession } from '#app/services/session.server';
 
-/** Ten a minute. Fast enough for a mistyped password, slow enough that a list is not worth walking. */
-export const middleware = [rateLimit({ limit: 10, windowMs: 60 * 1000, name: 'sign-in' })];
+const MINUTE_MS = 60 * 1000;
+/** Fast enough for a mistyped password, slow enough that a list is not worth walking. */
+const TRIES_PER_ACCOUNT = 10;
+const TRIES_PER_NETWORK = 30;
 
 export const meta: MetaFunction = ({ matches }) => [
   { title: documentTitle(metaLanguage(matches), 'account.signInMetaTitle') },
@@ -46,114 +48,74 @@ export const meta: MetaFunction = ({ matches }) => [
 
 export const handle = { titleKey: 'account.signInMetaTitle' } satisfies TitleHandle;
 
-/** What the screen renders after a post. One literal per member, so each narrows on its own. */
-type SignInView =
-  | { status: 'failed' }
-  | { status: 'unconfirmed'; email: string }
-  | { status: 'resent' }
-  | { status: 'invalid-email' };
-
-/** A reader who is already signed in has nothing to do on a sign-in form. */
-export async function loader({ request }: Route.LoaderArgs): Promise<{ next: string }> {
-  if ((await resolveUser(request)) !== null) throw redirect('/account');
-  return { next: safeNext(new URL(request.url).searchParams.get('next') ?? '') };
+interface SignInLoaderData {
+  next: string;
+  mode: SignUpMode;
 }
 
-export async function action({ request }: Route.ActionArgs): Promise<Response | SignInView> {
+/** A reader who is already signed in has nothing to do on a sign-in form. */
+export async function loader({ request }: Route.LoaderArgs): Promise<SignInLoaderData> {
+  if ((await resolveUser(request)) !== null) throw redirect('/account');
+  return { next: safeNext(new URL(request.url).searchParams.get('next')), mode: CONFIG.signUp.mode };
+}
+
+export async function action({
+  request,
+}: Route.ActionArgs): Promise<Response | RefusedTry | { status: 'invalid-email' | 'failed' }> {
   const form = await request.formData();
   const email = parseEmail(String(form.get('email') ?? ''));
   if (email === null) return { status: 'invalid-email' };
 
-  const mail = { t: requestT(request), origin: new URL(request.url).origin };
-
-  // The resend button on the unconfirmed screen below. It posts back here with
-  // the address the reader already proved they hold.
-  if (String(form.get('intent') ?? '') === 'resend') {
-    await resendVerification({ email, mail });
-    return { status: 'resent' };
-  }
+  const wait = spendSignInTry({ network: clientNetwork(request), email });
+  if (wait !== null) return tooManyTries(wait);
 
   const attempt = await signIn({ email, password: String(form.get('password') ?? '') });
   if (attempt.status === 'refused') return { status: 'failed' };
-  if (attempt.status === 'unconfirmed') return { status: 'unconfirmed', email };
 
-  return redirect(safeNext(String(form.get('next') ?? '')), {
+  // A new document, because everything the open page knows was read signed out.
+  return redirectDocument(safeNext(String(form.get('next') ?? '')), {
     headers: { 'Set-Cookie': await commitUserSession({ request, userId: attempt.user.id }) },
   });
 }
 
-/**
- * The destination, or the home page.
- *
- * A SAME-SITE PATH AND NOTHING ELSE. `//evil.example` is a protocol-relative
- * URL that a browser treats as another origin, so the second character is
- * checked as well as the first.
- */
-function safeNext(raw: string): string {
-  return raw.startsWith('/') && !raw.startsWith('//') ? raw : '/';
+/** The narrow counter first, so that somebody who has used it up takes nothing more from the wide one. */
+function spendSignInTry({ network, email }: { network: string; email: string }): number | null {
+  return (
+    spendRequest({ key: `sign-in:${network}:${email}`, limit: TRIES_PER_ACCOUNT, windowMs: MINUTE_MS }) ??
+    spendRequest({ key: `sign-in:${network}`, limit: TRIES_PER_NETWORK, windowMs: MINUTE_MS })
+  );
 }
 
 export default function SignInRoute({ loaderData, actionData }: Route.ComponentProps) {
   const { t } = useTranslation();
-  // ONE NAVIGATION STATE IS ENOUGH HERE, and that is a fact about the screen
-  // rather than a shortcut. The resend form and the sign-in form are two
-  // BRANCHES of this component: whichever one is on screen is the only form
-  // there is, so a post in flight can only belong to it.
   const isSubmitting = useNavigation().state !== 'idle';
 
-  if (actionData?.status === 'resent') {
-    return <AuthCard title={t('account.checkInboxTitle')} description={t('account.checkInboxBody')} />;
-  }
-
-  // The correct password on an address that never opened its mailed link. The
-  // resend form IS this screen, rather than a link somewhere on it: the reader
-  // is stuck, and one button is the whole way out.
-  if (actionData?.status === 'unconfirmed') {
-    return (
-      <AuthCard title={t('account.verifyFirstTitle')} description={t('account.verifyFirst')}>
-        <Form method="post" className="flex flex-col gap-4">
-          <input type="hidden" name="intent" value="resend" />
-          <input type="hidden" name="email" value={actionData.email} />
-          <Button type="submit" pending={isSubmitting}>
-            {isSubmitting ? t('auth.sendingAgain') : t('account.resendAction')}
-          </Button>
-        </Form>
-      </AuthCard>
-    );
-  }
-
   return (
-    <AuthCard
+    <AuthSheet
       title={t('account.signInTitle')}
       footer={
         <>
-          {t('account.noAccountPrompt')}{' '}
-          <Link to={SIGN_UP_PATH} className="underline underline-offset-4 hover:text-foreground">
-            {t('account.createAction')}
-          </Link>
+          <AuthRowLink to="/forgot-password" label={t('account.forgotAction')} />
+          {loaderData.mode === 'open' && (
+            <AuthRowLink to={SIGN_UP_PATH} label={t('account.createAction')} hint={t('account.noAccountPrompt')} />
+          )}
         </>
       }
     >
       <DeviceDataKeptNotice />
       <Form method="post" className="flex flex-col gap-5">
         <input type="hidden" name="next" value={loaderData.next} />
-        <AuthField name="email" label={t('account.emailLabel')} type="email" autoComplete="email" />
+        <AuthField name="email" label={t('account.emailLabel')} type="email" autoComplete="username" />
         <AuthField name="password" label={t('account.passwordLabel')} type="password" autoComplete="current-password" />
         {actionData?.status === 'invalid-email' && <AuthNotice>{t('account.invalidEmail')}</AuthNotice>}
         {actionData?.status === 'failed' && <AuthNotice>{t('account.signInFailed')}</AuthNotice>}
-        <Button type="submit" pending={isSubmitting}>
+        {actionData?.status === 'too-many-tries' && (
+          <AuthNotice>{t('account.tooManyTries', { minutes: actionData.minutes })}</AuthNotice>
+        )}
+        <Button type="submit" pending={isSubmitting} className={AUTH_BUTTON_CLASSES}>
           {isSubmitting ? t('auth.signingIn') : t('account.signInAction')}
         </Button>
       </Form>
-
-      <div className="flex flex-col gap-2 border-t pt-5 text-sm text-muted-foreground">
-        <Link to="/forgot-password" className="underline underline-offset-4 hover:text-foreground">
-          {t('account.forgotAction')}
-        </Link>
-        {/* No standing "resend" link. A reader who never confirmed reaches the
-            resend form by signing in with the right password, which is both
-            fewer steps and the only version that knows the address already. */}
-      </div>
-    </AuthCard>
+    </AuthSheet>
   );
 }

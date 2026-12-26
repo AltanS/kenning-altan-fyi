@@ -5,7 +5,7 @@
  * The unit tests prove the transport builds the right request against a
  * stubbed `fetch`. They cannot prove a key is valid, a domain is verified or
  * an inbox accepts the sender, and every one of those has failed silently
- * before. So this script sends the actual verification mail, in German, with a
+ * before. So this script sends the actual sign-up mail, in German, with a
  * dummy link, and prints the message id the service hands back.
  *
  * Usage:
@@ -20,7 +20,7 @@ import { getServerT } from '#app/emails/i18n.server';
 import { sendMail } from '#app/services/email.server';
 
 /** A link that goes nowhere, so a stray click on a test mail cannot verify anything. */
-const DUMMY_URL = 'https://kenning.altan.fyi/verify?token=test-token-not-valid';
+const DUMMY_URL = 'https://kenning.altan.fyi/verify-email?token=test-token-not-valid';
 
 async function main(): Promise<void> {
   const to = process.argv[2];
