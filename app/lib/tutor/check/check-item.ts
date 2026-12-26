@@ -80,15 +80,18 @@ function writtenForms({ item, typed, lang }: { item: ExerciseItem; typed: string
   const joined = mode.stem + text;
   if (lower.startsWith(stem + stem)) return [text.slice(mode.stem.length), text, joined];
   if (lower.startsWith(stem)) return [text, joined];
-  // The stem is printed, so nobody writes an article after it as an ending: "die Tür" after "T" is the whole word.
-  const bare = withoutArticle(text, lang);
-  if (bare !== text && lowerCaseFor(bare, lang).startsWith(stem)) return [bare, joined];
-  const spaced = `${mode.stem} ${text}`;
-  const isApart = (key: string): boolean => lowerCaseFor(key, lang).startsWith(`${stem} `);
   const variants = (patterns: string[]): string[] => patterns.flatMap((pattern) => expand(pattern, lang));
   const accepted = variants(item.accepted);
+  const named = variants(item.wrong.map((wrong) => wrong.answer));
+  // The stem is printed, so nobody writes an article after it as an ending: "die Tür" after "T" is the whole word.
+  // An item with an article in one of its answers asks for it, and there "a teachers" stays what it is.
+  const bare = withoutArticle(text, lang);
+  const isArticleAsked = [...accepted, ...named].some((key) => withoutArticle(key, lang) !== key);
+  if (bare !== text && !isArticleAsked && lowerCaseFor(bare, lang).startsWith(stem)) return [bare, joined];
+  const spaced = `${mode.stem} ${text}`;
+  const isApart = (key: string): boolean => lowerCaseFor(key, lang).startsWith(`${stem} `);
   // Only an item that itself has a word after the stem is read so: Turkish joins freely, and "bil iyormusun" is not meant.
-  if (![...accepted, ...variants(item.wrong.map((wrong) => wrong.answer))].some(isApart)) return [joined, text];
+  if (![...accepted, ...named].some(isApart)) return [joined, text];
   return accepted.every(isApart) ? [spaced, joined, text] : [joined, spaced, text];
 }
 

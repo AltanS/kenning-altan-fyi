@@ -131,6 +131,12 @@ describe('a printed stem', () => {
     }
   });
 
+  it('keeps the article where the exercise asks for it', () => {
+    const teachers: GapItem = { ...gap(['teachers'], 'teacher'), wrong: [{ answer: '[a teacher|a teachers]', tag: 'a-many' }] };
+    const { result } = readAnswer({ item: teachers, typed: 'a teachers', context: { ...context, lang: 'en' } });
+    assert.deepEqual(result.kind === 'verdict' && result.verdict, { kind: 'miss', errorTag: 'a-many' });
+  });
+
   it('shows the word alone when it is another one than the key', () => {
     const { written } = readAnswer({ item: gap(['Tür'], 'T'), typed: 'die Tasse', context: { ...context, lang: 'de' } });
     assert.equal(written, 'Tasse');

@@ -173,7 +173,7 @@
       "id": "de.a1.01.12", "type": "gap",
       "sentence": "Guten Tag! Wie ___ Sie?",
       "cue": "heißen",
-      "gloss": {"en": "Good afternoon! What is your name?", "es": "¡Buenas tardes! ¿Cómo se llama usted?", "tr": "İyi günler! Adınız ne?"},
+      "gloss": {"en": "Hello! What is your name?", "es": "¡Buenas! ¿Cómo se llama usted?", "tr": "İyi günler! Adınız ne?"},
       "accepted": ["heißen"],
       "wrong": [
         {"answer": "[heißt|heiße|heißst]", "tag": "de.verb.person"}

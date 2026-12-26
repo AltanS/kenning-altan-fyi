@@ -41,7 +41,7 @@
     {
       "id": "1",
       "partner": "Guten Tag! Was möchten Sie trinken?",
-      "gloss": {"en": "Good afternoon! What would you like to drink?", "es": "¡Buenas tardes! ¿Qué desea beber?", "tr": "İyi günler! Ne içmek istersiniz?"},
+      "gloss": {"en": "Hello! What would you like to drink?", "es": "¡Buenas! ¿Qué desea beber?", "tr": "İyi günler! Ne içmek istersiniz?"},
       "goal": "drink",
       "task": {
         "id": "de.scene.cafe.1", "type": "gap",
