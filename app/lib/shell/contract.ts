@@ -157,6 +157,8 @@ export const STORAGE_KEYS = {
 export interface MeAnswer {
   user: { id: number; email: string; name: string | null; isAdmin: boolean } | null;
   build: string;
+  /** Whether anybody can make an account now. The app is a static file, so it can learn it only here. */
+  signUp: SignUpMode;
 }
 
 /**

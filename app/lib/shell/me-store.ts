@@ -23,43 +23,42 @@
  *
  * IT GATES NOTHING. It picks which rows a menu shows.
  *
- * THE CLOCK COMES WITH IT. Every answer of a server carries its time, also a
- * failed one, and Practice plans its days with it when the clock of the device is
- * wrong. A kept answer would carry an old time. So the request goes past the
- * browser's cache, and the service worker leaves `/api/` alone, which a test holds.
+ * THE CLOCK COMES WITH IT. Every answer of our server carries its time, and the
+ * clock of the device learns from it (`app/lib/store/clock.ts`). A kept answer
+ * would carry an old time. So the request goes past the browser's cache, and the
+ * service worker leaves `/api/` alone, which a test holds.
  */
 import { z } from 'zod';
 
 import { readSignedInHint, subscribeSignedInHint } from '#app/lib/auth/signed-in-hint';
 import { deviceClock } from '#app/lib/store/clock';
 import { owesSignOut } from '#app/lib/sync/client/owed-sign-out';
-import { serverOffsetOf } from '#app/lib/tutor/schedule/clock';
-import { API_PATHS, type MeAnswer } from './contract';
+import { API_PATHS, type MeAnswer, type SignUpMode } from './contract';
 
 type Reader = { status: 'unknown' } | { status: 'known'; user: MeAnswer['user'] };
 
-interface ServerClock {
-  /** The server's time minus the device's. `null` until a server has answered. */
-  serverOffsetMs: number | null;
+interface Door {
+  /** Whether anybody can make an account now. `null` until our server has said it. */
+  signUp: SignUpMode | null;
 }
 
-export type MeState = Reader & ServerClock;
+export type MeState = Reader & Door;
 
 /** Before the first answer. The server and the first render of a page see this too. */
-export const NOTHING_KNOWN: MeState = { status: 'unknown', serverOffsetMs: null };
+export const NOTHING_KNOWN: MeState = { status: 'unknown', signUp: null };
 
-const meAnswerSchema: z.ZodType<MeAnswer> = z.object({
+const meAnswerSchema = z.object({
   user: z
     .object({ id: z.number().int().positive(), email: z.string(), name: z.string().nullable(), isAdmin: z.boolean() })
     .nullable(),
   build: z.string(),
+  // A server of the build before says nothing about it.
+  signUp: z.enum(['open', 'invite']).nullable().default(null),
 });
 
 /** What the store needs from the page around it, so a test can stand in for all of it. */
 export interface MePorts {
   fetchMe: () => Promise<Response>;
-  /** The clock of the device. */
-  now: () => number;
   /** Calls back when the browser says the network is there again. Returns a stop function. */
   onOnline: (listener: () => void) => () => void;
   /** Calls back when the hint was cleared, which only a sign-out does. Returns a stop function. */
@@ -75,31 +74,29 @@ export interface MeStore {
   getSnapshot: () => MeState;
 }
 
-async function readReader(response: Response): Promise<Reader> {
-  if (!response.ok) return { status: 'unknown' };
+async function readAnswer(response: Response): Promise<MeState> {
+  if (!response.ok) return NOTHING_KNOWN;
   try {
     const answer = meAnswerSchema.safeParse(await response.json());
-    return answer.success ? { status: 'known', user: answer.data.user } : { status: 'unknown' };
+    return answer.success ? { status: 'known', user: answer.data.user, signUp: answer.data.signUp } : NOTHING_KNOWN;
   } catch {
     // Not JSON, for example the page of a proxy. It says nothing about the reader.
-    return { status: 'unknown' };
+    return NOTHING_KNOWN;
   }
 }
 
-type Server = Pick<MePorts, 'fetchMe' | 'now' | 'owesSignOut' | 'learnTime'>;
+type Server = Pick<MePorts, 'fetchMe' | 'owesSignOut' | 'learnTime'>;
 
-async function askServer({ fetchMe, now, owesSignOut: isLeaving, learnTime }: Server): Promise<MeState> {
+async function askServer({ fetchMe, owesSignOut: isLeaving, learnTime }: Server): Promise<MeState> {
   try {
     const response = await fetchMe();
-    // Before the body: reading it takes time, and that time would count as a wrong clock.
-    const serverOffsetMs = serverOffsetOf({ dateHeader: response.headers.get('date'), deviceNow: now() });
-    const reader = await readReader(response);
-    if (reader.status === 'unknown') return { ...reader, serverOffsetMs };
+    const answer = await readAnswer(response);
+    if (answer.status === 'unknown') return answer;
     // Only an answer of our own server may set the clock that stamps every edit.
     learnTime(response);
-    return { status: 'known', user: isLeaving() ? null : reader.user, serverOffsetMs };
+    return { ...answer, user: isLeaving() ? null : answer.user };
   } catch {
-    // No network, so no answer and no time.
+    // No network, so no answer.
     return NOTHING_KNOWN;
   }
 }
@@ -120,18 +117,12 @@ export function createMeStore({ onOnline, onSignedOut, ...server }: MePorts): Me
     latestQuestion += 1;
     const question = latestQuestion;
     const answer = await askServer(server);
-    // The time is right whoever is signed in, so it counts even when the rest of the answer does not.
-    const serverOffsetMs = answer.serverOffsetMs ?? state.serverOffsetMs;
-    if (question === latestQuestion && answer.status === 'known') {
-      settle({ ...answer, serverOffsetMs });
-      return;
-    }
-    if (serverOffsetMs !== state.serverOffsetMs) settle({ ...state, serverOffsetMs });
+    if (question === latestQuestion && answer.status === 'known') settle(answer);
   }
 
   function forget(): void {
     latestQuestion += 1;
-    settle({ status: 'known', user: null, serverOffsetMs: state.serverOffsetMs });
+    settle({ status: 'known', user: null, signUp: state.signUp });
   }
 
   /** The two listeners live as long as the page, like the answer itself. */
@@ -171,7 +162,6 @@ function watchSignOut(listener: () => void): () => void {
 /** The one store of the page. */
 export const meStore: MeStore = createMeStore({
   fetchMe: () => fetch(API_PATHS.me, { headers: { Accept: 'application/json' }, cache: 'no-store' }),
-  now: Date.now,
   onOnline: watchConnection,
   onSignedOut: watchSignOut,
   owesSignOut,

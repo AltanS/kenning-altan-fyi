@@ -10,7 +10,7 @@ import type { PracticeState } from '#app/lib/page/practice-mark';
 import type { ListRow } from '#app/lib/store/ports';
 import { cn } from '#app/lib/utils';
 import { NoteForm } from './note-form';
-import { noteItem, notesOf, type SavedWord } from './saved-model';
+import { notePlace, notesOf, type NotePlace, type SavedWord } from './saved-model';
 
 export interface SavedWordEntryProps {
   word: SavedWord;
@@ -25,7 +25,7 @@ export interface SavedWordEntryProps {
   onMove: (list: ListRow) => void;
   onRemoveFromList: (listId: string) => void;
   onDelete: () => void;
-  onNote: (item: SavedWord['items'][number], note: string) => void;
+  onNote: (place: NotePlace, note: string) => void;
 }
 
 /** The same states as under a word on the page, in fewer words. */
@@ -45,7 +45,7 @@ export function SavedWordEntry(props: SavedWordEntryProps) {
   const canStar = word.favorite !== null || (word.from !== null && word.to !== null);
   const [isEditing, setIsEditing] = useState(false);
   const notes = notesOf(word, listId);
-  const editable = noteItem(word, listId);
+  const editable = notePlace(word, listId);
   // The text goes into the fragment, which a browser never sends.
   const lookup = `/${writeFragment({ q: word.lemma, from: word.from ?? 'detect', to: word.to })}`;
 
@@ -126,7 +126,7 @@ export function SavedWordEntry(props: SavedWordEntryProps) {
             : {
                 kind: 'button',
                 key: 'note',
-                label: t(editable.note === '' ? 'addNote' : 'editNote'),
+                label: t(editable.text === '' ? 'addNote' : 'editNote'),
                 icon: NotebookPen,
                 onSelect: () => setIsEditing(true),
               },
@@ -136,7 +136,7 @@ export function SavedWordEntry(props: SavedWordEntryProps) {
       {isEditing && editable !== null && (
         <NoteForm
           word={word.lemma}
-          initial={editable.note}
+          initial={editable.text}
           onCancel={() => setIsEditing(false)}
           onSubmit={(note) => {
             setIsEditing(false);

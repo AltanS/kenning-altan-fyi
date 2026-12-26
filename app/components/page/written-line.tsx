@@ -2,7 +2,6 @@ import { UserRound } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { SourceMark } from '#app/components/page/source-mark';
 import type { Register } from '#app/lib/dictionary/contracts';
 import type { Lang } from '#app/lib/lang';
 import { ADDRESS } from '#app/lib/page/register';
@@ -37,17 +36,6 @@ export function ForWhom({ register, lang, actions }: ForWhomProps) {
         </span>
       </p>
       <div className="flex shrink-0">{actions}</div>
-    </div>
-  );
-}
-
-/** Where the answer comes from, as on the card of a word. */
-export function WrittenMark() {
-  const { t } = useTranslation('word');
-  return (
-    <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1">
-      <SourceMark source="list" isPhrase />
-      <span className="text-xs text-muted-foreground">{t('sourcePhrasebookHint')}</span>
     </div>
   );
 }

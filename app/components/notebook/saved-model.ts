@@ -1,6 +1,6 @@
 /** What /saved shows, computed from the store's rows. No store access, no writes. */
 import type { Lang } from '#app/lib/lang';
-import { learnerItemId, type ListItemRow, type FavoriteRow, type Stored } from '#app/lib/store/ports';
+import { favoriteId, learnerItemId, type FavoriteRow, type ListItemRow, type NoteRow, type Stored } from '#app/lib/store/ports';
 
 export interface SavedWord {
   key: string;
@@ -11,6 +11,8 @@ export interface SavedWord {
   meaning: string;
   favorite: Stored<FavoriteRow> | null;
   items: Stored<ListItemRow>[];
+  /** The note on the word itself, for a word that is on no list. */
+  note: string;
   /** When it was first saved, for "newest first". */
   at: number;
 }
@@ -32,15 +34,41 @@ function meaningOf(row: { translationSnapshot: string; local?: { translationSnap
   return row.translationSnapshot || (row.local?.translationSnapshot ?? '');
 }
 
+type WordOfRow = Pick<SavedWord, 'lemma' | 'from' | 'to'>;
+
+const WORD_NOTE = 'n:';
+
+/** The server takes no longer id. */
+const ID_CHARS = 200;
+
+/**
+ * One note per word and direction, so writing it again changes the same row on every device. It belongs to the
+ * word and not to its star: it stays when the word moves to a list, and it is there again after a new star.
+ */
+export function wordNoteId({ lemma, from, to }: WordOfRow): string | null {
+  if (from === null || to === null) return null;
+  const id = `${WORD_NOTE}${favoriteId({ lemma, from, to })}`;
+  return id.length > ID_CHARS ? null : id;
+}
+
+/** The word of such a note, read from its id: the row of the word can be gone. null for every other note. */
+export function wordOfNoteId(id: string): string | null {
+  return /^n:f:[a-z]{2}:[a-z]{2}:(?<lemma>.+)$/su.exec(id)?.groups?.lemma ?? null;
+}
+
 /** One entry per word and direction of translation, whether it is starred, listed or both. */
 export function buildSavedWords({
   favorites,
   listItems,
+  notes = [],
 }: {
   favorites: readonly Stored<FavoriteRow>[];
   listItems: readonly Stored<ListItemRow>[];
+  notes?: readonly Pick<NoteRow, 'id' | 'text'>[];
 }): SavedWord[] {
   const words = new Map<string, SavedWord>();
+  const texts = new Map(notes.map(({ id, text }) => [id, text]));
+  const noteOn = (row: WordOfRow): string => texts.get(wordNoteId(row) ?? '') ?? '';
   for (const favorite of favorites) {
     const key = wordIdentity(favorite);
     words.set(key, {
@@ -51,6 +79,7 @@ export function buildSavedWords({
       meaning: meaningOf(favorite),
       favorite,
       items: [],
+      note: noteOn(favorite),
       at: savedAt(favorite),
     });
   }
@@ -64,6 +93,7 @@ export function buildSavedWords({
       meaning: meaningOf(item),
       favorite: null,
       items: [],
+      note: noteOn(item),
       at: savedAt(item),
     };
     words.set(key, { ...word, meaning: word.meaning || meaningOf(item), items: [...word.items, item], at: Math.min(word.at, savedAt(item)) });
@@ -83,13 +113,26 @@ function noteRows(word: SavedWord, listId: string | null): Stored<ListItemRow>[]
 
 /** The notes to read, each text once. */
 export function notesOf(word: SavedWord, listId: string | null): string[] {
-  return [...new Set(noteRows(word, listId).map((item) => item.note).filter((note) => note !== ''))];
+  const texts = [...noteRows(word, listId).map((item) => item.note), word.note];
+  return [...new Set(texts.filter((note) => note !== ''))];
 }
 
-/** The one item an edit writes to: the one whose note reads first, so no other note is overwritten. null for a word on no list. */
-export function noteItem(word: SavedWord, listId: string | null): Stored<ListItemRow> | null {
+/** Where a note is written: into the row of a list, or as a note on the word itself. */
+export type NotePlace = { text: string } & ({ item: Stored<ListItemRow> } | { item: null; noteId: string });
+
+/**
+ * The one place an edit writes to: the note that reads first, so no other note is overwritten. A word on no list
+ * has a note of its own. null when nothing can name that one: the language of an old row is not known yet, or the
+ * word is as long as a paragraph.
+ */
+export function notePlace(word: SavedWord, listId: string | null): NotePlace | null {
   const rows = noteRows(word, listId);
-  return rows.find((item) => item.note !== '') ?? rows[0] ?? null;
+  const noteId = wordNoteId(word);
+  const written = rows.find((item) => item.note !== '');
+  if (written !== undefined) return { item: written, text: written.note };
+  const [first] = rows;
+  if (first !== undefined && word.note === '') return { item: first, text: '' };
+  return noteId === null ? null : { item: null, noteId, text: word.note };
 }
 
 export function matchesQuery(word: SavedWord, query: string): boolean {

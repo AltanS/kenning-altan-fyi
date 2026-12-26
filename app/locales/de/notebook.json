@@ -71,5 +71,6 @@
   "noteTooLong_other": "{{count}} Zeichen zu viel. Kürze die Notiz, um sie zu speichern.",
   "noteKept": "Ein neuerer Text hat seinen Platz eingenommen. Dieser hier wurde für dich aufgehoben.",
   "deleteNote": "Diese Notiz löschen",
-  "noteDeleted": "Notiz gelöscht."
+  "noteDeleted": "Notiz gelöscht.",
+  "noStorage": "Dein Browser lässt Kenning nichts speichern, deshalb bleibt dein Heft hier leer."
 }

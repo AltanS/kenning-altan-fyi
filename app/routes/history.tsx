@@ -1,5 +1,6 @@
 import type { MetaFunction } from 'react-router';
 
+import { StoreGate } from '#app/components/notebook/store-gate';
 import { DevicePageServices } from '#app/components/page/device-page-services';
 import { HistoryScreen } from '#app/components/page/history-screen';
 import { documentTitle, metaLanguage, metaTitle } from '#app/i18n/meta-title';
@@ -19,7 +20,9 @@ export const handle = { titleKey: 'nav.notebook' } satisfies TitleHandle;
 export default function HistoryRoute() {
   return (
     <DevicePageServices>
-      <HistoryScreen />
+      <StoreGate current="byDay">
+        <HistoryScreen />
+      </StoreGate>
     </DevicePageServices>
   );
 }

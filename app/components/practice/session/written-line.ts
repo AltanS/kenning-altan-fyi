@@ -2,6 +2,7 @@
 import type { MarkedPart } from '#app/lib/lang';
 import { expand } from '#app/lib/tutor/check/expand';
 import type { Lang } from '#app/lib/lang';
+import type { SentenceAuthor } from '#app/lib/tutor/types';
 import { pickGloss, type LearnerSetup, type ShownGloss } from '../learner/learner-setup';
 import { recordKeyOf, type Task, type WordView } from './task';
 import { splitGap } from './word-view';
@@ -18,6 +19,8 @@ export interface WrittenLine {
   parts: MarkedPart[];
   gloss: ShownGloss | null;
   status: LineStatus;
+  /** Who wrote the two texts of the line. Empty unless it is a sentence of the bank. */
+  authors: SentenceAuthor[];
 }
 
 export function wordWithArticle({ article, lemma }: Pick<WordView, 'article' | 'lemma'>): string {
@@ -43,6 +46,14 @@ function partsOf(task: Task, answer: string): MarkedPart[] {
   ].filter((part) => part.text !== '');
 }
 
+/** The names that belong to what stands on the page now. The author of the answer comes with the answer. */
+export function authorsOf(task: Task, { glossLang, isAnswered }: { glossLang: Lang | null; isAnswered: boolean }): SentenceAuthor[] {
+  if (task.kind !== 'exercise' || task.credit === undefined) return [];
+  const { target, gloss } = task.credit;
+  const asked = glossLang === null ? undefined : gloss[glossLang];
+  return [...(asked === undefined ? [] : [asked]), ...(isAnswered ? [target] : [])];
+}
+
 export interface LineInput {
   id: string;
   task: Task;
@@ -56,5 +67,6 @@ export function writtenLine({ id, task, answer, status, setup }: LineInput): Wri
   const itemKey = recordKeyOf(task);
   if (itemKey === null || task.kind === 'rule') return null;
   const own = task.kind === 'exercise' ? pickGloss(task.item.gloss, setup) : task.word.gloss;
-  return { id, itemKey, parts: partsOf(task, answer), gloss: own ?? task.word?.gloss ?? null, status };
+  const authors = authorsOf(task, { glossLang: own?.lang ?? null, isAnswered: true });
+  return { id, itemKey, parts: partsOf(task, answer), gloss: own ?? task.word?.gloss ?? null, status, authors };
 }

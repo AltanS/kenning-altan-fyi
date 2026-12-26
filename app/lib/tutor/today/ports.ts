@@ -1,6 +1,6 @@
 import type { Gloss, Lang } from '#app/lib/lang';
 import type { Cards, Kv, ReviewLog, Rows, Collection } from '#app/lib/store/ports';
-import type { CoursePack } from '#app/lib/tutor/types';
+import type { CoursePack, SentenceCredit } from '#app/lib/tutor/types';
 
 /** The part of the store the planner reads. A `Store` satisfies it. It writes nothing. */
 export interface PlannerStore {
@@ -25,6 +25,7 @@ export interface BankSentence {
   /** In the learned language. Never a machine translation into it. */
   target: string;
   gloss: Gloss;
+  credit: SentenceCredit;
 }
 
 export interface PlannerDeps {

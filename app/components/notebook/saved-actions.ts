@@ -3,7 +3,7 @@
  * log: saving, sorting and covering are not answers.
  */
 import { favoriteId, type FavoriteRow, type ListItemRow, type ListRow, type Store } from '#app/lib/store/ports';
-import { savedAt, type SavedWord } from './saved-model';
+import { savedAt, wordNoteId, type NotePlace, type SavedWord } from './saved-model';
 import { stripStamp } from './strip-stamp';
 
 export type Undo = () => Promise<void>;
@@ -17,11 +17,15 @@ async function keepPlace({ store, word, favorite, items }: { store: Store; word:
   for (const item of items.filter((row) => row.addedAt !== word.at)) await store.rows.listItems.put({ ...stripStamp(item), addedAt: word.at });
 }
 
-/** Takes the word off the star and every list. */
+/** Takes the word off the star and every list, with its notes. */
 export async function deleteWord({ store, word }: { store: Store; word: SavedWord }): Promise<Undo> {
+  const noteId = wordNoteId(word);
+  const note = noteId === null ? null : await store.rows.notes.get(noteId);
   if (word.favorite !== null) await store.rows.favorites.remove(word.favorite.id);
   for (const item of word.items) await store.rows.listItems.remove(item.id);
+  if (note !== null) await store.rows.notes.remove(note.id);
   return async () => {
+    if (note !== null) await store.rows.notes.put(stripStamp(note));
     if (word.favorite !== null) await store.rows.favorites.put(stripStamp(word.favorite));
     for (const item of word.items) await store.rows.listItems.put(stripStamp(item));
   };
@@ -90,8 +94,15 @@ export async function removeFromList({ store, word, listId }: { store: Store; wo
   };
 }
 
-export async function writeNote({ store, item, note }: { store: Store; item: SavedWord['items'][number]; note: string }): Promise<void> {
-  await store.rows.listItems.put({ ...stripStamp(item), addedAt: savedAt(item), note: note.trim() });
+/** An empty note on a word goes away. In the row of a list the text is only emptied. */
+export async function writeNote({ store, place, note }: { store: Store; place: NotePlace; note: string }): Promise<void> {
+  const text = note.trim();
+  if (place.item !== null) {
+    await store.rows.listItems.put({ ...stripStamp(place.item), addedAt: savedAt(place.item), note: text });
+    return;
+  }
+  if (text === '') return store.rows.notes.remove(place.noteId);
+  await store.rows.notes.put({ id: place.noteId, headwordId: null, text });
 }
 
 export async function createList({ store, name }: { store: Store; name: string }): Promise<string> {

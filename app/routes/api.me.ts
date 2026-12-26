@@ -1,7 +1,8 @@
 /**
- * `GET /api/me`: who is signed in, and which build this server runs.
+ * `GET /api/me`: who is signed in, which build this server runs, and whether
+ * sign-up is open.
  *
- * The app is one static document, so it cannot know either when it starts. It
+ * The app is one static document, so it cannot know any of it when it starts. It
  * paints first and asks afterwards. `user: null` means "nobody", said by the
  * server. A failed request means "unknown", and the client must never read it
  * as signed out.
@@ -12,6 +13,7 @@
  */
 import type { LoaderFunctionArgs } from 'react-router';
 
+import { CONFIG } from '#app/config';
 import { SERVER_BUILD } from '#app/lib/build-info.server';
 import type { MeAnswer } from '#app/lib/shell/contract';
 import { readUserForDisplay } from '#app/middleware/auth';
@@ -19,7 +21,7 @@ import { getUserProfile } from '#app/models/user-profiles.server';
 import { getRawDb } from '#drizzle/db';
 
 export async function loader({ request }: LoaderFunctionArgs): Promise<Response> {
-  const answer: MeAnswer = { user: await readMe(request), build: SERVER_BUILD.sha };
+  const answer: MeAnswer = { user: await readMe(request), build: SERVER_BUILD.sha, signUp: CONFIG.signUp.mode };
   return Response.json(answer, { headers: { 'Cache-Control': 'no-store' } });
 }
 

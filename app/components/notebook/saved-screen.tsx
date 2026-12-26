@@ -151,7 +151,7 @@ export function SavedScreen() {
                   void runUndoable(() => removeFromList({ store, word, listId: from }), { ...notice, done: t('removedFromList') })
                 }
                 onDelete={() => remove(word)}
-                onNote={(item, note) => void runWrite(() => writeNote({ store, item, note }), t('writeFailed'))}
+                onNote={(place, note) => void runWrite(() => writeNote({ store, place, note }), t('writeFailed'))}
               />
             ))}
           </ul>
