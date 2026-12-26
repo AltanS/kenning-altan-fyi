@@ -22,13 +22,14 @@
       "goal": "yes",
       "task": {
         "id": "es.scene.plan.1", "type": "gap",
-        "sentence": "¡Sí! Me ___ mucho nadar.",
+        "sentence": "¡Sí! ___ mucho nadar.",
         "cue": "gustar",
         "gloss": {"en": "Yes! I like swimming a lot.", "de": "Ja! Ich schwimme sehr gern.", "tr": "Evet! Yüzmeyi çok seviyorum."},
-        "accepted": ["gusta"],
+        "accepted": ["Me gusta", "A mí me gusta"],
         "wrong": [
-          {"answer": "gustan", "tag": "es.gustar.agree"},
-          {"answer": "[gusto|gustar]", "tag": "es.gustar.subject"}
+          {"answer": "(A mí) me gustan", "tag": "es.gustar.agree"},
+          {"answer": "[Gusto|Yo gusto|Me gusto|Yo me gusta]", "tag": "es.gustar.subject"},
+          {"answer": "[Gusta|A mí gusta]", "tag": "es.gustar.small-word"}
         ]
       }
     },

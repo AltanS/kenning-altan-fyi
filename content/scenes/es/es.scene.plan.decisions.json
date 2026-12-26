@@ -1,3 +1,3 @@
 [
-  {"item":"es.scene.plan.1","answer":"encanta","reason":"Mistake of the solver: the cue is gustar, and encantar does not go with mucho (me encanta nadar, without mucho)."}
+  {"item":"es.scene.plan.1","answer":"Me encanta","reason":"Mistake of the solver: the cue is gustar, and encantar does not go with mucho (me encanta nadar, without mucho)."}
 ]
