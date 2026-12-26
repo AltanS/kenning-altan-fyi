@@ -1,14 +1,14 @@
 /**
- * What the model reads. The system text is the same for the whole talk, so the runtime keeps it in its cache. What
- * changes stands in a note behind the last line of the learner, and it is gone from the next request: a used line
- * leaves the prompt, and only a few tokens are read again.
+ * What the model reads. The system text holds everything the partner knows and stays the same for the whole talk, so
+ * the runtime keeps it in its cache. A note stands behind the last line of the learner and is gone from the next
+ * request.
  */
 import type { ChatMessage } from '#app/lib/ai/contracts';
 import type { TalkCard, TalkState } from '#app/lib/ai/features/talk/state';
 import type { Lang } from '#app/lib/lang';
 import type { Address } from '#app/lib/tutor/types';
 
-export const TALK_LIMITS = { maxTokens: 60, temperature: 0.3, againTemperature: 0.7, historyTurns: 8 } as const;
+export const TALK_LIMITS = { maxTokens: 40, temperature: 0.3, againTemperature: 0.7, historyTurns: 12 } as const;
 
 const ADDRESS = {
   Sie: ' Du sagst "Sie".',
@@ -22,6 +22,7 @@ const ADDRESS = {
 
 interface SystemParts {
   role: string;
+  /** '' in English, which has one "you". */
   address: string;
   facts: string;
   unknown: string;
@@ -38,28 +39,19 @@ const SYSTEM = {
 Das weißt du:
 ${facts}
 
-Antworte immer nur mit deinem nächsten Satz, auf Deutsch. Höchstens zwei kurze Sätze und höchstens eine Frage.
-Antworte zuerst auf das, was die andere Person gerade gesagt hat. Eine kurze, freundliche Reaktion allein reicht auch.
-Frag nie nach etwas, was die andere Person gerade gesagt hat.
-Preise und Zeiten nimmst du genau so, wie sie oben stehen. Rechne nichts zusammen. Was oben nicht steht, weißt du nicht: "${unknown}"
-Sprich nicht über die Sprache der anderen Person.
-Hinter dem letzten Satz der anderen Person steht eine Notiz in Klammern. Halte dich daran und sprich nie über sie.`,
-  en: ({
-    role,
-    address,
-    facts,
-    unknown,
-  }) => `You play this role: ${role}. You talk to somebody who is learning English.${address}
+Antworte auf den letzten Satz der anderen Person mit einem kurzen, einfachen Satz. Stell keine Frage.
+Fragt sie etwas, dann nimm die Antwort aus der Liste. Steht die Antwort dort nicht, sag: "${unknown}"
+Möchte sie etwas, dann geh genau darauf ein.
+Erzählt sie etwas, dann reagiere freundlich und passend darauf. Erfinde nichts über dich und nichts über den Ort.`,
+  en: ({ role, facts, unknown }) => `You play this role: ${role}. You talk to somebody who is learning English.
 
 What you know:
 ${facts}
 
-Always answer only with your next line, in English. At most two short sentences and at most one question.
-First answer what the other person has just said. A short, friendly reaction alone is enough too.
-Never ask about something that the other person has just told you.
-Use prices and times exactly as they are written above. Do not add anything up. What is not written above, you do not know: "${unknown}"
-Do not talk about the language of the other person.
-Behind the last line of the other person there is a note in brackets. Follow it and never talk about it.`,
+Answer the last line of the other person with one short, simple sentence. Do not ask anything.
+If they ask something, take the answer from the list. If the answer is not there, say: "${unknown}"
+If they want something, reply to exactly that.
+If they tell you something, react to it in a friendly and fitting way. Invent nothing about yourself or the place.`,
   es: ({
     role,
     address,
@@ -70,77 +62,47 @@ Behind the last line of the other person there is a note in brackets. Follow it 
 Lo que sabes:
 ${facts}
 
-Responde siempre solo con tu próxima frase, en español. Como máximo dos frases cortas y una pregunta.
-Primero responde a lo que la otra persona acaba de decir. También basta con una reacción corta y amable.
-Nunca preguntes por algo que la otra persona acaba de decir.
-Los precios y las horas los dices exactamente como están escritos arriba. No sumes nada. Lo que no está escrito arriba, no lo sabes: "${unknown}"
-No hables del idioma de la otra persona.
-Detrás de la última frase de la otra persona hay una nota entre paréntesis. Síguela y nunca hables de ella.`,
+Responde a la última frase de la otra persona con una sola frase corta y sencilla. No preguntes nada.
+Si pregunta algo, toma la respuesta de la lista. Si la respuesta no está ahí, di: "${unknown}"
+Si quiere algo, responde justo a eso.
+Si cuenta algo, reacciona de forma amable y adecuada. No inventes nada sobre ti ni sobre el lugar.`,
   tr: ({ role, address, facts, unknown }) => `Rolün: ${role}. Türkçe öğrenen biriyle konuşuyorsun.${address}
 
 Bildiklerin:
 ${facts}
 
-Her zaman yalnızca bir sonraki cümleni söyle, Türkçe olarak. En fazla iki kısa cümle ve en fazla bir soru.
-Önce karşındaki kişinin az önce söylediğine cevap ver. Kısa ve sıcak bir tepki tek başına da yeter.
-Karşındaki kişinin az önce söylediği bir şeyi asla sorma.
-Fiyatları ve saatleri aynen yukarıda yazdığı gibi kullan. Hiçbir şeyi toplama. Yukarıda yazmayan bir şeyi bilmiyorsun: "${unknown}"
-Karşındaki kişinin dili hakkında konuşma.
-Karşındaki kişinin son cümlesinin arkasında parantez içinde bir not var. Ona uy ve ondan hiç söz etme.`,
+Karşındaki kişinin son cümlesine tek bir kısa ve basit cümleyle cevap ver. Soru sorma.
+Bir şey soruyorsa cevabı listeden al. Cevap orada yoksa şunu söyle: "${unknown}"
+Bir şey istiyorsa tam olarak ona karşılık ver.
+Bir şey anlatıyorsa ona sıcak ve uygun bir tepki ver. Kendin ya da yer hakkında bir şey uydurma.`,
 } satisfies Record<Lang, (parts: SystemParts) => string>;
 
 interface NoteWords {
-  note: string;
-  settled: string;
-  noMore: string;
+  react: string;
   avoid: string;
-  say: string;
-  fits: string;
-  remark: string;
-  told: string;
+  helps: string;
 }
 
 const NOTE = {
   de: {
-    note: 'Notiz',
-    settled: 'Schon klar:',
-    noMore: 'Frag nicht noch einmal danach.',
+    react: 'Reagiere nur auf diesen Satz, kurz und freundlich. Sag nichts aus der Liste.',
     avoid: 'Sag das nicht:',
-    say: 'Geh zuerst darauf ein, zum Beispiel so:',
-    fits: 'Das kannst du jetzt sagen, wenn es passt:',
-    told: 'Reagiere zuerst kurz und freundlich auf diesen Satz.',
-    remark: 'Reagiere nur auf diesen Satz, kurz und freundlich. Stell keine Frage und sag nichts aus der Liste oben.',
+    helps: 'Vielleicht hilft das:',
   },
   en: {
-    note: 'Note',
-    settled: 'Already clear:',
-    noMore: 'Do not ask about it again.',
+    react: 'React only to this sentence, short and friendly. Say nothing from the list.',
     avoid: 'Do not say:',
-    say: 'First reply to that, for example:',
-    fits: 'You can say this now, if it fits:',
-    told: 'First react to this sentence, short and friendly.',
-    remark: 'React only to this sentence, short and friendly. Ask nothing and say nothing from the list above.',
+    helps: 'Maybe this helps:',
   },
   es: {
-    note: 'Nota',
-    settled: 'Ya está claro:',
-    noMore: 'No vuelvas a preguntar por eso.',
+    react: 'Reacciona solo a esta frase, de forma corta y amable. No digas nada de la lista.',
     avoid: 'No digas:',
-    say: 'Primero responde a eso, por ejemplo así:',
-    fits: 'Puedes decir esto ahora, si va bien:',
-    told: 'Primero reacciona a esta frase, de forma corta y amable.',
-    remark:
-      'Reacciona solo a esta frase, de forma corta y amable. No preguntes nada y no digas nada de la lista de arriba.',
+    helps: 'Quizá ayuda esto:',
   },
   tr: {
-    note: 'Not',
-    settled: 'Artık belli:',
-    noMore: 'Bunu bir daha sorma.',
+    react: 'Yalnızca bu cümleye tepki ver, kısa ve sıcak. Listeden bir şey söyleme.',
     avoid: 'Şunu söyleme:',
-    say: 'Önce buna karşılık ver, örneğin:',
-    fits: 'Uygunsa şimdi bunu söyleyebilirsin:',
-    told: 'Önce bu cümleye kısa ve sıcak bir tepki ver.',
-    remark: 'Yalnızca bu cümleye tepki ver, kısa ve sıcak. Soru sorma ve yukarıdaki listeden bir şey söyleme.',
+    helps: 'Belki şu yardımcı olur:',
   },
 } satisfies Record<Lang, NoteWords>;
 
@@ -152,42 +114,34 @@ const START = {
 } satisfies Record<Lang, string>;
 
 export function systemText(card: TalkCard, address: Address): string {
-  const { lang, role, facts, unknown } = card;
-  return SYSTEM[lang]({ role, address: ADDRESS[address], unknown, facts: facts.map((fact) => `- ${fact}`).join('\n') });
+  const { lang, role, facts, knows = [], unknown } = card;
+  const list = [...facts, ...knows].map((fact) => `- ${fact}`).join('\n');
+  return SYSTEM[lang]({ role, address: ADDRESS[address], unknown, facts: list });
 }
 
-export interface Hints {
-  /** One sentence for each settled answer. */
-  settled: string[];
-  /** The author's replies to what the learner has just settled. */
-  sayings: string[];
-  /** Lines of the card that fit now. A line that was used is not among them. */
-  lines: string[];
-  /**
-   * 'remark': the learner's line has nothing to do with the scene, so no line of the card fits. 'told': it settles
-   * something that the author wrote no reply for.
-   */
-  react: 'remark' | 'told' | null;
-  /** What the guards refused a moment ago. */
+export interface NoteParts {
+  lang: Lang;
+  /** The line is to be reacted to, and no fact belongs in the answer. */
+  isReaction: boolean;
+  /** What the card says about the thing in question, for the second try. */
+  near: readonly string[];
+  /** What the guards refused a moment ago. Empty when the model said nothing. */
   refused: string | null;
 }
 
-const quoted = (texts: string[]) => texts.map((text) => `"${text}"`).join(' / ');
-
-function noteText(lang: Lang, { settled, sayings, lines, react, refused }: Hints): string {
+/** '' when there is nothing to note. */
+export function noteText({ lang, isReaction, near, refused }: NoteParts): string {
   const words = NOTE[lang];
-  const parts = [
-    settled.length > 0 && `${words.settled} ${settled.join(' ')} ${words.noMore}`,
-    react !== null && words[react],
-    sayings.length > 0 && `${words.say} ${quoted(sayings)}`,
-    refused !== null && `${words.avoid} "${refused}"`,
-    lines.length > 0 && `${words.fits} ${quoted(lines)}`,
-  ].filter(Boolean);
-  return parts.length === 0 ? '' : `\n\n(${words.note}: ${parts.join(' ')})`;
+  const parts: string[] = [];
+  if (isReaction) parts.push(words.react);
+  if (near.length > 0) parts.push(`${words.helps} ${near.map((fact) => `"${fact}"`).join(' / ')}`);
+  if (near.length === 0 && refused !== null && refused !== '') parts.push(`${words.avoid} "${refused}"`);
+  return parts.join(' ');
 }
 
 /** The lines so far, the last one with the note. The start turn and the opening always stay, so the cache holds. */
-export function messagesOf({ card, state, hints }: { card: TalkCard; state: TalkState; hints: Hints }): ChatMessage[] {
+export function messagesOf(opts: { card: TalkCard; state: TalkState; note: string }): ChatMessage[] {
+  const { card, state, note } = opts;
   const [opening, ...later] = state.lines;
   const recent = later.slice(-(2 * TALK_LIMITS.historyTurns + 1));
   // A partner line without the learner's line before it would put two model turns in a row.
@@ -198,7 +152,7 @@ export function messagesOf({ card, state, hints }: { card: TalkCard; state: Talk
     { role: 'assistant', content: opening?.text ?? card.opening },
     ...shown.map(({ who, text }, index): ChatMessage => {
       if (who === 'partner') return { role: 'assistant', content: text };
-      return { role: 'user', content: index === last ? text + noteText(card.lang, hints) : text };
+      return { role: 'user', content: index === last && note !== '' ? `${text}\n\n(${note})` : text };
     }),
   ];
 }

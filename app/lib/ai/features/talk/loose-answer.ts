@@ -2,7 +2,8 @@
  * Answers in other words than the author's. No author can list them all, and a matter that code does not see as settled
  * is asked for again. Each rule needs a sign that the learner decides something, not only that he names a thing.
  */
-import { hasNegation, isQuestion, keyOf, sentencesOf, tellingWords, wordsOf } from '#app/lib/ai/features/talk/words';
+import { isQuestion } from '#app/lib/ai/features/talk/question';
+import { hasNegation, keyOf, sentencesOf, tellingWords, wordsOf } from '#app/lib/ai/features/talk/words';
 import type { Lang } from '#app/lib/lang';
 import type { TalkAnswer, TalkMatter } from '#app/lib/tutor/types';
 

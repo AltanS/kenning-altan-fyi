@@ -1,6 +1,8 @@
 /** The scene cards and the recorded talks of the fixture, and the replay of a talk through the pure parts. */
 import { readFileSync } from 'node:fs';
-import { checkLine, type CheckedLine } from '#app/lib/ai/features/talk/check-line';
+import { checkReply, type CheckedLine } from '#app/lib/ai/features/talk/check-line';
+import type { Moment } from '#app/lib/ai/features/talk/facts';
+import { kindOf } from '#app/lib/ai/features/talk/question';
 import { EMPTY_STATE, hear, speak, type TalkCard, type TalkState } from '#app/lib/ai/features/talk/state';
 import { LANGS } from '#app/lib/lang';
 import { z } from 'zod';
@@ -11,6 +13,7 @@ const answerSchema = z.strictObject({
   note: z.string(),
   say: z.string().optional(),
   price: z.string().optional(),
+  per: z.array(z.enum(['night', 'person'])).optional(),
 });
 
 const matterSchema = z.strictObject({
@@ -26,6 +29,7 @@ const cardSchema = z.strictObject({
   address: z.enum(['du', 'Sie', 'tú', 'usted', 'sen', 'siz', 'you']),
   role: z.string(),
   facts: z.array(z.string()),
+  knows: z.array(z.string()).optional(),
   lines: z.array(z.string()),
   unknown: z.string(),
   matters: z.array(matterSchema),
@@ -62,6 +66,16 @@ export function heard(card: TalkCard, ...learnerTexts: string[]): TalkState {
   return learnerTexts.reduce((state, text) => hear(card, state, text).state, speak(card, EMPTY_STATE, card.opening));
 }
 
+/** The moment after a line of the learner, as the session hands it to the guard and the written replies. */
+export function momentOf(card: TalkCard, learner: string, before = heard(card)): Moment {
+  return { card, learner, kind: kindOf(learner, card.lang), ...hear(card, before, learner) };
+}
+
+/** The guard on a line of the model, right after these words of the learner. */
+export function guard(card: TalkCard, learner: string, line: string, state = heard(card)): CheckedLine {
+  return checkReply(line, momentOf(card, learner, state));
+}
+
 export interface ReplayedTurn {
   talk: string;
   card: TalkCard;
@@ -76,9 +90,9 @@ export function replay({ id, card: name, turns }: RecordedTalk): ReplayedTurn[] 
   const card = cardOf(name);
   let state = speak(card, EMPTY_STATE, card.opening);
   return turns.map(({ learner, partner }, turn) => {
-    const after = hear(card, state, learner).state;
-    const result = checkLine(partner, { card, state: after, learner });
-    state = speak(card, after, partner);
+    const moment = momentOf(card, learner, state);
+    const result = checkReply(partner, moment);
+    state = speak(card, moment.state, partner);
     return { talk: id, card, turn, learner, recorded: partner, result };
   });
 }

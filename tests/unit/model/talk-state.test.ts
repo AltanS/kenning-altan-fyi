@@ -1,7 +1,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { intercept, type Intercept } from '#app/lib/ai/features/talk/intercept';
-import { hear, mayAsk, speak, sumLine, type TalkCard, type TalkState } from '#app/lib/ai/features/talk/state';
+import { hear, mayAsk, speak, type TalkCard, type TalkState } from '#app/lib/ai/features/talk/state';
 import type { Lang } from '#app/lib/lang';
 import type { TalkMatter } from '#app/lib/tutor/types';
 import { cardOf, heard } from './talk-helpers';
@@ -90,29 +90,6 @@ describe('what the partner may ask for', () => {
   });
 });
 
-describe('the sum that code says', () => {
-  it('is the written total exactly when the priced answers are those of totalOf', () => {
-    const state = heard(bakery, 'Ich nehme zwei Brötchen.', 'Ich nehme ein Brot.', 'Mit Karte, bitte.');
-    assert.equal(sumLine(bakery, state), 'Das macht zusammen 4 Euro.');
-  });
-
-  it('is each single price when the total does not fit', () => {
-    assert.equal(
-      sumLine(bakery, heard(bakery, 'Ich nehme zwei Brötchen.')),
-      'Ein Brötchen kostet 40 Cent, zwei Brötchen kosten 80 Cent.',
-    );
-    const three = heard(bakery, 'Ich nehme zwei Brötchen.', 'Ich nehme ein Brot.', 'Ich nehme ein Stück Kuchen.');
-    assert.equal(
-      sumLine(bakery, three),
-      'Ein Brötchen kostet 40 Cent, zwei Brötchen kosten 80 Cent. Ein Vollkornbrot kostet 3 Euro 20. Ein Stück Apfelkuchen kostet 2 Euro 50.',
-    );
-  });
-
-  it('is null when nothing with a price is settled', () => {
-    assert.equal(sumLine(bakery, heard(bakery, 'Mit Karte, bitte.')), null);
-  });
-});
-
 interface Case {
   lang: Lang;
   text: string;
@@ -147,6 +124,14 @@ const CASES: Case[] = [
   { lang: 'en', text: 'I have to go now. Thank you!', kind: 'goodbye' },
   { lang: 'es', text: 'Bueno, me voy. ¡Hasta luego!', kind: 'goodbye' },
   { lang: 'tr', text: 'Artık gitmem lazım.', kind: 'goodbye' },
+  { lang: 'de', text: 'Was muss ich bezahlen?', kind: 'sum' },
+  { lang: 'de', text: 'Wie viel macht es?', kind: 'sum' },
+  { lang: 'en', text: 'How much do I have to pay?', kind: 'sum' },
+  { lang: 'en', text: 'What do I owe', kind: 'sum' },
+  { lang: 'es', text: '¿Cuánto tengo que pagar?', kind: 'sum' },
+  { lang: 'es', text: '¿Me cobra?', kind: 'sum' },
+  { lang: 'tr', text: 'Ne kadar ödeyeceğim?', kind: 'sum' },
+  { lang: 'tr', text: 'Hesabı alabilir miyim?', kind: 'sum' },
   { lang: 'de', text: 'Ich nehme zwei Brötchen.', kind: null },
   { lang: 'en', text: 'Can I see your flat?', kind: null },
   { lang: 'es', text: 'Quiero un café con leche.', kind: null },

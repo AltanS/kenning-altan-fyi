@@ -4,24 +4,18 @@
  */
 import type { LanguageModel } from '#app/lib/ai/contracts';
 import { generateText, openModel, type FeatureDeps } from '#app/lib/ai/features/feature';
-import { checkLine } from '#app/lib/ai/features/talk/check-line';
-import { fallbackLine, freshSayings, isRemark, isTold, linesThatFit } from '#app/lib/ai/features/talk/card-lines';
+import { checkReply } from '#app/lib/ai/features/talk/check-line';
+import type { Moment } from '#app/lib/ai/features/talk/facts';
 import { intercept } from '#app/lib/ai/features/talk/intercept';
 import { isMeant } from '#app/lib/ai/features/talk/meant';
-import { messagesOf, systemText, TALK_LIMITS } from '#app/lib/ai/features/talk/prompt';
-import {
-  EMPTY_STATE,
-  hear,
-  learnerLines,
-  settledAnswers,
-  speak,
-  sumLine,
-  type TalkCard,
-  type TalkState,
-} from '#app/lib/ai/features/talk/state';
-import { isQuestion, sentencesOf, withoutCutEnd } from '#app/lib/ai/features/talk/words';
+import { messagesOf, noteText, systemText, TALK_LIMITS } from '#app/lib/ai/features/talk/prompt';
+import { isQuestion, kindOf } from '#app/lib/ai/features/talk/question';
+import { fallbackLine, nearFacts, needsNote, nextQuestion, writtenReply } from '#app/lib/ai/features/talk/reply';
+import { EMPTY_STATE, hear, learnerLines, settledAnswers, speak, type TalkCard } from '#app/lib/ai/features/talk/state';
+import { sumLine } from '#app/lib/ai/features/talk/sum';
+import { sentencesOf, withoutCutEnd } from '#app/lib/ai/features/talk/words';
 import { ModelError } from '#app/lib/ai/lm/errors';
-import type { Scene, TalkAnswer } from '#app/lib/tutor/types';
+import type { Scene } from '#app/lib/tutor/types';
 
 export interface TalkTurn {
   /** null: the partner says nothing, `aside` tells why. */
@@ -53,33 +47,33 @@ export interface TalkScene extends Pick<Scene, 'id' | 'lang' | 'goals' | 'talk'>
 /** null: the scene keeps its written dialogue. */
 export type OpenTalk = (scene: TalkScene) => Promise<TalkSession | null>;
 
-/** The learner has said something, and the partner has to answer. */
-interface Moment {
-  state: TalkState;
-  learner: string;
-  fresh: TalkAnswer[];
-}
-
 type Answer = { state: 'line'; text: string } | { state: 'stopped' } | { state: 'other-tab' };
 
-/** The model gets two tries. The second one knows what was refused. null: neither may be shown. */
-async function modelLine(opts: {
+interface Asking {
   model: LanguageModel;
-  scene: TalkScene;
-  card: TalkCard;
+  system: string;
   moment: Moment;
   signal?: AbortSignal;
-}): Promise<Answer | null> {
-  const { model, scene, card, moment, signal } = opts;
-  const system = systemText(card, scene.partner.address);
-  const told = isTold(card, moment) ? 'told' : null;
-  const react = isRemark(card, moment) ? 'remark' : told;
-  const lines = react === 'remark' ? [] : linesThatFit(card, moment);
-  const sayings = freshSayings(moment, card);
-  const settled = settledAnswers(moment.state).map((answer) => answer.note);
+}
+
+/** What goes behind the learner's line. The second try knows the facts near the question, or what was refused. */
+function noteFor(moment: Moment, refused: string | null): string {
+  const isAsked = moment.kind === 'question';
+  const isRetry = refused !== null;
+  return noteText({
+    lang: moment.card.lang,
+    isReaction: needsNote(moment) || (isRetry && !isAsked),
+    near: isRetry && isAsked ? nearFacts(moment) : [],
+    refused,
+  });
+}
+
+/** The model gets two tries. null: neither may be shown. */
+async function modelLine({ model, system, moment, signal }: Asking): Promise<Answer | null> {
+  const { card, state } = moment;
   let refused: string | null = null;
   for (const temperature of [TALK_LIMITS.temperature, TALK_LIMITS.againTemperature]) {
-    const messages = messagesOf({ card, state: moment.state, hints: { settled, sayings, lines, react, refused } });
+    const messages = messagesOf({ card, state, note: noteFor(moment, refused) });
     const answer = await generateText(model, {
       system,
       messages,
@@ -88,12 +82,27 @@ async function modelLine(opts: {
       signal,
     });
     if (answer.state !== 'text') return answer;
-    const text = answer.finish === 'length' ? withoutCutEnd(answer.text, card.lang) : answer.text;
-    const checked = checkLine(text, { card, state: moment.state, learner: moment.learner });
+    // The token limit is low. A sentence without a full stop that the model ended itself is whole.
+    const isCut = answer.finish === 'length';
+    const text = (isCut && withoutCutEnd(answer.text, card.lang)) || answer.text;
+    const checked = checkReply(text, { ...moment, isLastTry: refused !== null });
     if (checked.ok) return { state: 'line', text: checked.text };
-    refused = text.trim() === '' ? null : text.trim();
+    refused = answer.text.trim();
   }
   return null;
+}
+
+/**
+ * One request whose answer nobody reads. After it the runtime has the long system text in its cache, while the learner
+ * reads the opening. It takes no signal, because the screen ends that one with the first line. A failure shows at the
+ * next request.
+ */
+function warmUp({ model, system, card }: { model: LanguageModel; system: string; card: TalkCard }): void {
+  const opened = speak(card, EMPTY_STATE, card.opening);
+  const state = { ...opened, lines: [...opened.lines, { who: 'learner' as const, text: '.' }] };
+  const messages = messagesOf({ card, state, note: '' });
+  const request = { system, messages, maxTokens: 1, temperature: TALK_LIMITS.temperature };
+  void model.generate(request).catch(() => undefined);
 }
 
 /** The last turn: the answer without a new question, then the goodbye. */
@@ -114,7 +123,9 @@ function createSession({
   card: TalkCard;
 }): TalkSession {
   const { lang } = card;
+  const system = systemText(card, scene.partner.address);
   let state = speak(card, EMPTY_STATE, card.opening);
+  let isWarm = false;
   const used = new Set<string>();
 
   /** Only now is the learner's line a part of the talk. After a stopped model the same line comes again. */
@@ -126,6 +137,29 @@ function createSession({
     return { state: 'ok', turn: { line, aside: null, ended } };
   };
 
+  /** The last turn gets the goodbye. Before it, a line that settled something is followed by the next question. */
+  const finish = (moment: Moment, { line, isSum }: { line: string; isSum: boolean }): TalkReply => {
+    if (learnerLines(moment.state).length >= card.maxTurns) {
+      return settle(moment, { line: withClose(line, card), ended: true });
+    }
+    const next = isSum ? null : nextQuestion(moment, line);
+    return settle(moment, { line: next === null ? line : `${line} ${next}`, ended: false });
+  };
+
+  /** A sum comes from code, a reply that the author wrote for this moment too, and the rest from the model. */
+  const answerTo = async (moment: Moment, opts: { isSum: boolean; signal?: AbortSignal }): Promise<TalkReply> => {
+    if (opts.isSum) {
+      const all = card.matters.flatMap((matter) => matter.answers);
+      const sum = sumLine({ answers: settledAnswers(moment.state), all, lines: moment.state.lines, lang });
+      if (sum !== null) return finish(moment, { line: sum, isSum: true });
+    }
+    const written = writtenReply(moment);
+    if (written !== null) return finish(moment, { line: written, isSum: false });
+    const answer = await modelLine({ model, system, moment, signal: opts.signal });
+    if (answer === null) return finish(moment, { line: fallbackLine(moment), isSum: false });
+    return answer.state === 'line' ? finish(moment, { line: answer.text, isSum: false }) : answer;
+  };
+
   return {
     unread,
     opening: card.opening,
@@ -134,32 +168,24 @@ function createSession({
     async prepare(signal) {
       try {
         await model.load({ signal });
-        return 'ready';
       } catch (error) {
         signal?.throwIfAborted();
         if (error instanceof ModelError) return error.reason === 'other-tab' ? 'other-tab' : 'stopped';
         throw error;
       }
+      if (!isWarm) warmUp({ model, system, card });
+      isWarm = true;
+      return 'ready';
     },
     async say(text, signal) {
       const learner = text.trim();
-      const kind = intercept({ text: learner, lang, isFirst: state.lines.length === 1 });
-      if (kind === 'language-question' || kind === 'off-scene') {
-        return { state: 'ok', turn: { line: null, aside: kind, ended: false } };
+      const intercepted = intercept({ text: learner, lang, isFirst: state.lines.length === 1 });
+      if (intercepted === 'language-question' || intercepted === 'off-scene') {
+        return { state: 'ok', turn: { line: null, aside: intercepted, ended: false } };
       }
-      const moment: Moment = { learner, ...hear(card, state, learner) };
-      if (kind === 'goodbye') return settle(moment, { line: card.close, ended: true });
-
-      const isLast = learnerLines(moment.state).length >= card.maxTurns;
-      const finish = (line: string) => settle(moment, { line: isLast ? withClose(line, card) : line, ended: isLast });
-      const sum = kind === 'sum' ? sumLine(card, moment.state) : null;
-      if (sum !== null) return finish(sum);
-      const answer = await modelLine({ model, scene, card, moment, signal });
-      if (answer === null) {
-        const written = fallbackLine(card, moment);
-        return written === null ? settle(moment, { line: card.close, ended: true }) : finish(written);
-      }
-      return answer.state === 'line' ? finish(answer.text) : answer;
+      const moment: Moment = { card, learner, kind: kindOf(learner, lang), ...hear(card, state, learner) };
+      if (intercepted === 'goodbye') return settle(moment, { line: card.close, ended: true });
+      return answerTo(moment, { isSum: intercepted === 'sum', signal });
     },
   };
 }

@@ -12,7 +12,8 @@ import {
   type Said,
 } from '#app/lib/ai/features/talk/loose-answer';
 import { isMeant } from '#app/lib/ai/features/talk/meant';
-import { asksForSomething, asksHowItIs, sentencesOf } from '#app/lib/ai/features/talk/words';
+import { asksForSomething, asksHowItIs } from '#app/lib/ai/features/talk/question';
+import { sentencesOf } from '#app/lib/ai/features/talk/words';
 import type { Lang } from '#app/lib/lang';
 import { phraseOccurs } from '#app/lib/tutor/check/phrase';
 import type { SceneTalk, TalkAnswer, TalkMatter } from '#app/lib/tutor/types';
@@ -152,17 +153,6 @@ export function mayAsk(state: TalkState, matter: TalkMatter): boolean {
 
 export function settledAnswers(state: TalkState): TalkAnswer[] {
   return [...state.settled.values()].flat();
-}
-
-/** What the learner has to pay: `total` when exactly its answers are settled, else each price, else null. */
-export function sumLine(card: TalkCard, state: TalkState): string | null {
-  const answers = settledAnswers(state).filter((answer) => answer.price !== undefined);
-  const ids = new Set(answers.map((answer) => answer.id));
-  const wanted = card.totalOf ?? [];
-  const isWhole = wanted.length > 0 && wanted.length === ids.size && wanted.every((id) => ids.has(id));
-  if (isWhole && card.total !== undefined) return card.total;
-  const prices = [...new Set(answers.flatMap((answer) => answer.price ?? []))];
-  return prices.length === 0 ? null : prices.join(' ');
 }
 
 export function partnerLines(state: TalkState): string[] {

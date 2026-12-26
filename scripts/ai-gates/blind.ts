@@ -76,8 +76,9 @@ export function givenOf(output: Output, file: ItemFile): Blind['items'][number][
   if (file.feature === 'talk') {
     const item = file.items.find((candidate) => itemId.startsWith(`${candidate.id}#`));
     if (item === undefined) throw missing();
-    const { role, facts, opening } = item.scene.talk;
-    return { role, facts, opening };
+    const { role, facts, knows = [], opening } = item.scene.talk;
+    // The partner may say both, so the judge gets both as facts.
+    return { role, facts: [...facts, ...knows], opening };
   }
   if (file.feature === 'more-examples') {
     const item = file.items.find((candidate) => candidate.id === itemId);

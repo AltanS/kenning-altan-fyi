@@ -67,9 +67,11 @@ function lastContent(request: GenerateRequest | undefined): string {
   return request?.messages.at(-1)?.content ?? '';
 }
 
-const OFFER = 'Sehr gern. Darf es sonst noch etwas sein?';
-const PAY_QUESTION = 'Möchten Sie bar oder mit Karte bezahlen?';
+const OFFER = 'Darf es sonst noch etwas sein?';
 const ORDER = 'Ich nehme zwei Brötchen.';
+/** Settles nothing and asks for a fact, so the model answers it. */
+const HOURS = 'Wie lange haben Sie heute geöffnet?';
+const HOURS_FACT = 'Wir haben bis 18 Uhr geöffnet.';
 
 describe('talk session, open', () => {
   const { model } = fakeModel([]);
@@ -95,61 +97,161 @@ describe('talk session, open', () => {
 });
 
 describe('talk session, what the model reads', () => {
-  it('offers a card line in no later note once the partner has said it', async () => {
-    const { talk, asked } = await session([says(OFFER), says('Gern.')]);
-    await say(talk, ORDER);
-    assert.ok(lastContent(asked[0]).includes(OFFER));
-    await say(talk, 'Und ich nehme ein Brot.');
-    assert.ok(!lastContent(asked[1]).includes('sonst noch etwas'));
-  });
-
-  it('puts the note only behind the last line and keeps the start of the prompt', async () => {
-    const { talk, asked } = await session([says(OFFER), says('Gern.')]);
+  it('has the facts, the longer list and the same system text in every request', async () => {
+    const card = { ...bakery, knows: ['Kuchen mit Nüssen habe ich heute nicht.'] };
+    const { talk, asked } = await session([says('Gern.'), says('Gern.')], card);
     await say(talk, ORDER);
     await say(talk, 'Und ich nehme ein Brot.');
     const [first, second] = asked;
     assert.ok(first && second);
+    assert.ok(first.system?.includes(`- ${bakery.facts[0]}`));
+    assert.ok(first.system?.includes('- Kuchen mit Nüssen habe ich heute nicht.'));
     assert.equal(second.system, first.system);
+    assert.equal(first.maxTokens, 40);
+  });
+
+  it('keeps the start of the prompt and puts a note only behind the last line', async () => {
+    const { talk, asked } = await session([says('Ach so.'), says('Ach ja.')]);
+    await say(talk, 'Ich bin heute müde.');
+    await say(talk, 'Ich war gestern im Kino.');
+    const [first, second] = asked;
+    assert.ok(first && second);
     assert.deepEqual(second.messages.slice(0, 2), first.messages.slice(0, 2));
-    assert.deepEqual(second.messages[2], { role: 'user', content: ORDER });
-    assert.deepEqual(second.messages[3], { role: 'assistant', content: OFFER });
-    assert.ok(lastContent(second).startsWith('Und ich nehme ein Brot.\n\n(Notiz: '));
+    assert.deepEqual(second.messages[2], { role: 'user', content: 'Ich bin heute müde.' });
+    assert.deepEqual(second.messages[3], { role: 'assistant', content: 'Ach so.' });
+    assert.ok(lastContent(second).startsWith('Ich war gestern im Kino.\n\n(Reagiere'));
     assert.equal(second.messages.length, 5);
   });
 
-  it('states a settled answer in the note and drops the card lines that ask for it', async () => {
-    const { talk, asked } = await session([says('Gern.')]);
-    await say(talk, 'Ich nehme zwei Brötchen und zahle mit Karte.');
-    assert.ok(lastContent(asked[0]).includes('Die andere Person bezahlt mit Karte.'));
-    assert.ok(!lastContent(asked[0]).includes('bar oder mit Karte'));
+  it('keeps the opening and the last twelve turns of a long talk', async () => {
+    const card = { ...bakery, maxTurns: 40 };
+    const { talk, asked } = await session(
+      Array.from({ length: 15 }, () => says(HOURS_FACT)),
+      card,
+    );
+    for (let turn = 0; turn < 15; turn += 1) await say(talk, HOURS);
+    const messages = asked.at(-1)?.messages ?? [];
+    assert.equal(messages.length, 2 + 2 * 12 + 1);
+    assert.deepEqual(messages[1], { role: 'assistant', content: bakery.opening });
   });
 });
 
 describe('talk session, a refused line', () => {
-  const learner = 'Ich nehme zwei Brötchen und zahle mit Karte.';
+  const INVENTED = 'Ja, es gibt einen Aufzug.';
+  const LIFT = 'Gibt es einen Aufzug?';
 
   it('is asked again once, at the second temperature, with the refused text in the note', async () => {
-    const { talk, asked } = await session([says(PAY_QUESTION), says('Gern.')]);
-    assert.equal((await say(talk, learner)).line, 'Gern.');
+    const { talk, asked } = await session([says(INVENTED), says(bakery.unknown)]);
+    assert.equal((await say(talk, LIFT)).line, bakery.unknown);
     assert.deepEqual(
       asked.map((request) => request.temperature),
       [0.3, 0.7],
     );
-    assert.ok(lastContent(asked[1]).includes(`Sag das nicht: "${PAY_QUESTION}"`));
+    assert.ok(lastContent(asked[1]).includes(`Sag das nicht: "${INVENTED}"`));
   });
 
-  it('gives a written line of the card after a second refusal', async () => {
-    const { talk, asked } = await session([says(PAY_QUESTION), says(PAY_QUESTION), says('Gern.')]);
-    assert.equal((await say(talk, learner)).line, 'Gern, mit Karte geht das.');
+  const NOWHERE = 'Der Zug fährt gleich.';
+
+  it('gets the facts near the question on the second try', async () => {
+    const { talk, asked } = await session([says(NOWHERE), says(HOURS_FACT)]);
+    await say(talk, HOURS);
+    assert.ok(lastContent(asked[1]).includes(`Vielleicht hilft das: "${HOURS_FACT}"`));
+  });
+
+  it('gives the fact that fits the question after a second refusal', async () => {
+    const { talk, asked } = await session([says(NOWHERE), says(NOWHERE), says('Gern.')]);
+    assert.equal(
+      (await say(talk, 'Was kostet ein Stück Apfelkuchen?')).line,
+      'Ein Stück Apfelkuchen kostet 2 Euro 50.',
+    );
     assert.equal(asked.length, 2);
+  });
+
+  it('says it does not know when no fact shares two words with the question', async () => {
+    const { talk } = await session([says(NOWHERE), says(NOWHERE)]);
+    assert.equal((await say(talk, HOURS)).line, bakery.unknown);
+  });
+
+  it('gives a word that fits everything after a remark, and another one the next time', async () => {
+    const lost = () => says('Möchten Sie einen Tee?');
+    const { talk } = await session([lost(), lost(), lost(), lost()]);
+    assert.equal((await say(talk, 'Ich bin heute müde.')).line, 'Ach so.');
+    assert.equal((await say(talk, 'Ich war gestern im Kino.')).line, 'Alles klar.');
+  });
+});
+
+describe('talk session, what the model leaves open', () => {
+  it('keeps a last sentence without a full stop when the model ended by itself', async () => {
+    const { talk } = await session([says('Wir haben bis 18 Uhr geöffnet')]);
+    assert.equal((await say(talk, HOURS)).line, 'Wir haben bis 18 Uhr geöffnet');
+  });
+
+  it('does not quote an empty answer in the note of the second try', async () => {
+    const { talk, asked } = await session([says(''), says('Das freut mich.')]);
+    await say(talk, 'Ich bin heute sehr müde.');
+    assert.doesNotMatch(lastContent(asked[1]), /""/);
   });
 });
 
 describe('talk session, lines that code answers', () => {
-  it('says the sum without a request', async () => {
+  it('says the sum without a request and asks no next question', async () => {
     const { talk, asked } = await session([says('Gern.')]);
-    await say(talk, 'Ich nehme zwei Brötchen und ich nehme ein Brot.');
-    assert.deepEqual(await say(talk, 'Was macht das?'), { line: bakery.total, aside: null, ended: false });
+    await say(talk, 'Ich nehme zwei Brötchen.');
+    const turn = await say(talk, 'Was macht das?');
+    assert.deepEqual(turn, {
+      line: 'Ein Brötchen kostet 40 Cent, zwei Brötchen kosten 80 Cent.',
+      aside: null,
+      ended: false,
+    });
+    assert.equal(asked.length, 1);
+  });
+
+  it("says the author's reply word for word without a request", async () => {
+    const { talk, asked } = await session([says('Gern.')]);
+    await say(talk, ORDER);
+    const turn = await say(talk, 'Mit Karte, bitte.');
+    assert.equal(turn.line, `Gern, mit Karte geht das. ${OFFER}`);
+    assert.equal(asked.length, 1);
+  });
+
+  it('does not answer "drei Kaffee" with a reply about one', async () => {
+    const coffee = {
+      id: 'coffee',
+      phrases: ['kaffee bitte'],
+      note: '.',
+      price: 'Ein Kaffee kostet 2 Euro 90.',
+      say: 'Gern, ein Kaffee.',
+    };
+    const card = { ...bakery, matters: [{ id: 'order', asks: [], many: true as const, answers: [coffee] }] };
+    const one = await session([], card);
+    assert.equal((await say(one.talk, 'Einen Kaffee bitte.')).line, 'Gern, ein Kaffee.');
+    const three = await session([says('Gern.')], card);
+    assert.equal((await say(three.talk, 'Drei Kaffee bitte.')).line, 'Gern.');
+    assert.equal(three.asked.length, 1);
+  });
+
+  it('leaves "ein paar" to the model, because the reply is about one', async () => {
+    const card = {
+      ...bakery,
+      matters: [
+        {
+          id: 'order',
+          many: true as const,
+          asks: [],
+          answers: [
+            {
+              id: 'coffee',
+              phrases: ['kaffee'],
+              note: 'Die andere Person nimmt Kaffee.',
+              say: 'Gern, ein Kaffee.',
+              price: 'Ein Kaffee kostet 2 Euro.',
+            },
+          ],
+        },
+      ],
+    };
+    const { talk, asked } = await session([says('Gern.')], card);
+    await say(talk, 'Ein paar Kaffee, bitte.');
     assert.equal(asked.length, 1);
   });
 
@@ -169,6 +271,31 @@ describe('talk session, lines that code answers', () => {
   });
 });
 
+describe('talk session, the next question of the scene', () => {
+  it('comes after something was settled', async () => {
+    const { talk } = await session([says('Gern.')]);
+    assert.equal((await say(talk, ORDER)).line, `Gern. ${OFFER}`);
+  });
+
+  it('does not come after a line that settles nothing', async () => {
+    const { talk } = await session([says(HOURS_FACT)]);
+    assert.equal((await say(talk, HOURS)).line, HOURS_FACT);
+  });
+
+  it('does not come after thanks', async () => {
+    const { talk } = await session([says('Gern.')]);
+    assert.equal((await say(talk, 'Danke. Ich nehme zwei Brötchen.')).line, 'Gern.');
+  });
+
+  it('does not come after "nothing else"', async () => {
+    const nothing = { id: 'none', phrases: ['nichts mehr'], note: '.' };
+    const matters = bakery.matters.map((matter) => (matter.id === 'more' ? { ...matter, answers: [nothing] } : matter));
+    const { talk } = await session([says('Gern.'), says('Gut.')], { ...bakery, matters });
+    await say(talk, ORDER);
+    assert.equal((await say(talk, 'Nein, nichts mehr.')).line, 'Gut.');
+  });
+});
+
 describe('talk session, a model that fails or is cut', () => {
   for (const reason of ['device-lost', 'other-tab'] as const) {
     it(`leaves the talk as it was after ${reason}, so the same line stands once in the next request`, async () => {
@@ -185,16 +312,46 @@ describe('talk session, a model that fails or is cut', () => {
 
   it('loses the half sentence of an answer cut at the token limit', async () => {
     const { talk } = await session([says('Gern, zwei Brötchen. Das ist eine gute', 'length')]);
-    assert.equal((await say(talk, ORDER)).line, 'Gern, zwei Brötchen.');
+    assert.equal((await say(talk, ORDER)).line, `Gern, zwei Brötchen. ${OFFER}`);
+  });
+});
+
+describe('talk session, the warm-up', () => {
+  it('sends the system text once, without waiting for the answer and without the signal', async () => {
+    // It never answers: prepare() and say() must not wait for it.
+    const { model, asked } = fakeModel([says('Gern.')]);
+    const warmUps: GenerateRequest[] = [];
+    const slow: LanguageModel = {
+      ...model,
+      generate(request) {
+        if (request.maxTokens !== 1) return model.generate(request);
+        warmUps.push(request);
+        return new Promise<GenerateResult>(() => {});
+      },
+    };
+    const talk = await createOpenTalk({ model: async () => slow, gate: { decide: () => 'open' } })(sceneOf(bakery));
+    assert.ok(talk);
+    assert.equal(await talk.prepare(new AbortController().signal), 'ready');
+    assert.equal(await talk.prepare(new AbortController().signal), 'ready');
+    await say(talk, ORDER);
+    assert.equal(warmUps.length, 1);
+    const [warmUp] = warmUps;
+    assert.equal(warmUp?.signal, undefined);
+    assert.equal(warmUp?.system, asked[0]?.system);
+    assert.deepEqual(warmUp?.messages, [...(asked[0]?.messages.slice(0, 2) ?? []), { role: 'user', content: '.' }]);
+  });
+
+  it('ignores its failure', async () => {
+    const { talk, asked } = await session([new ModelError('device-lost', 'gone'), says('Gern.')]);
+    assert.equal(await talk.prepare(), 'ready');
+    assert.equal((await say(talk, ORDER)).line, `Gern. ${OFFER}`);
+    assert.equal(asked.length, 2);
   });
 });
 
 describe('talk session, the end and the goals', () => {
-  it('answers the last turn without a question and says the close', async () => {
-    const { talk } = await session([says('Gern, zwei Brötchen. Darf es sonst noch etwas sein?')], {
-      ...bakery,
-      maxTurns: 1,
-    });
+  it('answers the last turn without a question, then says the close', async () => {
+    const { talk } = await session([says('Gern, zwei Brötchen.')], { ...bakery, maxTurns: 1 });
     assert.deepEqual(await say(talk, ORDER), {
       line: `Gern, zwei Brötchen. ${bakery.close}`,
       aside: null,
@@ -203,7 +360,7 @@ describe('talk session, the end and the goals', () => {
   });
 
   it('holds a goal once one of its phrases was said', async () => {
-    const { talk } = await session([says('Gern.'), says('Gern.')]);
+    const { talk } = await session([says('Gern.')]);
     assert.deepEqual([...talk.usedGoals()], []);
     await say(talk, ORDER);
     assert.deepEqual([...talk.usedGoals()], ['zwei brötchen']);
