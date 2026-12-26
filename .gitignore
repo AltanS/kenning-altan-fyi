@@ -24,3 +24,6 @@ node_modules
 # Dictionary seed dumps produced by scripts/dictionary-dump.sh.
 *.dump
 *.dump.md5
+
+# Built packs (translation engines, word list, courses). Gigabytes, rebuilt by scripts.
+/packs/

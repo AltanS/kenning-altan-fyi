@@ -16,7 +16,23 @@
     "favourites": "Favoriten",
     "explain": "Erklären",
     "explanations": "Erklärungen",
-    "quiz": "Quiz"
+    "quiz": "Quiz",
+    "translate": "Übersetzen",
+    "practice": "Üben",
+    "notebook": "Heft",
+    "sources": "Quellen",
+    "main": "Hauptnavigation"
+  },
+  "common": {
+    "cancel": "Abbrechen",
+    "close": "Schließen",
+    "tryAgain": "Nochmal versuchen",
+    "remove": "Entfernen",
+    "offline": "Offline",
+    "offlineHint": "Kein Netz. Deine Seiten und das Üben funktionieren wie gewohnt.",
+    "languages": "{{from}} nach {{to}}",
+    "mb": "{{n}} MB",
+    "gb": "{{n}} GB"
   },
   "theme": {
     "selector": "Farbschema",

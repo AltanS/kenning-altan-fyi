@@ -225,8 +225,8 @@ through the M186 blue repalette and was only caught when this palette landed.
 
 ## 3. Surfaces
 
-Build all UI from these four v1 surfaces. To introduce a fifth surface, define
-it here first.
+Build all UI from these five surfaces. To introduce a sixth surface, define it
+here first.
 
 **Translator surface.** The `/translate` screen, which the index `/` also
 renders. It replaced the old search hero card, and the three rules below are the
@@ -282,6 +282,23 @@ relative timestamp with `text-xs text-muted-foreground tabular-nums`. History
 lists are chronological and repeat often. Keep them visual-light: omit the card
 container and shadow, and render simple rows on the page.
 
+**Page entry.** A looked-up text on the translate page and in the notebook. It
+is a ruled row, not a card: `border-t`, no radius, no fill, at least 56px high.
+Closed, it is sans: the text at 16px medium, its translation below in
+`text-muted-foreground`. Opened, the line under study turns `font-mono` and its
+words become buttons. A day of entries has one heading and one closing rule.
+Entries never sit inside a card, and a card never sits between entries.
+
+*Study line.* Each word is a button with a 1px ink rule at 50%. The open word is
+a pressed control: `bg-primary text-primary-foreground`. One word is open per
+line. The word note below is `bg-muted rounded-lg p-4` without a border.
+
+*Two rules are stricter on Translate, Practice and Notebook.* There is no
+`.surface-brand` and no `.surface-brand-soft` anywhere, and an empty state is
+three ruled lines instead of a dashed panel. Block headings are sentence case at
+14px semibold, not the 11px capitals of section 2, because a heading here often
+holds a date or a rule name.
+
 ---
 
 ## 4. Typography
@@ -300,6 +317,12 @@ container and shadow, and render simple rows on the page.
   place in a collection, and the mono face is reserved for the word being looked
   at right now. It also does not apply to a gloss, an explanation, a usage note
   or an example sentence, which are prose ABOUT a word rather than the word.
+- **Ink line.** An answer the reader writes stands on a 2px ink rule in
+  `font-mono`, without a box.
+- **The display face never sets text in a learned language.** The shipped
+  Bricolage subset has no ş, ğ or İ, so a Turkish word would fall back in the
+  middle of a line. Such text is `font-mono` or `font-sans`, and it carries
+  `lang`.
 - **Topic rooms: only the headword is monospaced.** The term in the learned
   language, with its article, takes `font-mono`. Translations, notes, rule titles
   and every other line the room writes in the explanation language stay in

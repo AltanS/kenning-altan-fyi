@@ -16,7 +16,23 @@
     "favourites": "Favourites",
     "explain": "Explain",
     "explanations": "Explanations",
-    "quiz": "Quiz"
+    "quiz": "Quiz",
+    "translate": "Translate",
+    "practice": "Practice",
+    "notebook": "Notebook",
+    "sources": "Sources",
+    "main": "Main navigation"
+  },
+  "common": {
+    "cancel": "Cancel",
+    "close": "Close",
+    "tryAgain": "Try again",
+    "remove": "Remove",
+    "offline": "Offline",
+    "offlineHint": "No network. Your pages and your practice work as usual.",
+    "languages": "{{from}} to {{to}}",
+    "mb": "{{n}} MB",
+    "gb": "{{n}} GB"
   },
   "theme": {
     "selector": "Color theme",

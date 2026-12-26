@@ -2,3 +2,6 @@
 build
 node_modules
 README.md
+# Model and dictionary packs live on a volume, never in the image.
+packs
+.data

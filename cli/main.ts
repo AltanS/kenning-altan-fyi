@@ -24,6 +24,8 @@ import { registerDictionaryCommands } from './commands/dictionary';
 import { registerTranslationCommands } from './commands/translation';
 import { registerTranslateCommand } from './commands/translate';
 import { registerQuizCommands } from './commands/quiz';
+import { registerContentCommands } from './commands/content';
+import { registerInviteCommand } from './commands/invite';
 
 interface GlobalCliOptions {
   color?: boolean;
@@ -92,6 +94,8 @@ async function main(): Promise<void> {
   registerTranslationCommands(program);
   registerTranslateCommand(program);
   registerQuizCommands(program);
+  registerContentCommands(program);
+  registerInviteCommand(program);
 
   await program.parseAsync(process.argv);
 }
