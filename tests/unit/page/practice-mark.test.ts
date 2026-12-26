@@ -7,7 +7,7 @@ import { leaveOut, practiceStates, readPractice, takeBack, type PracticeState } 
 import { learnWord, toggleStar } from '#app/lib/page/record';
 import type { Store } from '#app/lib/store/ports';
 import { createPlanner } from '#app/lib/tutor/today/create-planner';
-import { settingsOf } from '#app/lib/tutor/today/started-plan';
+import { passRef } from '#app/lib/tutor/today/day-facts';
 import { learningDay, wordKey } from '#app/lib/tutor/types';
 import { DAY, HOUR, MONDAY, pageStore } from './fixtures';
 
@@ -39,18 +39,12 @@ async function statesOf(store: Store, now: number): Promise<Record<string, Pract
   return Object.fromEntries(rows.map((row) => [row.lemma, states.get(row.id)]));
 }
 
-/** "Stop here" once the new words were shown: what is left of the plan is the first question about each. */
+/** "Stop here" once the new words were shown: each has its mark, and the first question about each is left. */
 async function stopAfterMeeting(store: Store, lemmas: readonly string[], at: number): Promise<void> {
-  const rest = lemmas.map((lemma) => ({
-    step: {
-      kind: 'first-recall' as const,
-      itemKey: wordKey({ lang: 'tr', lemma, glossLang: 'en', direction: 'r' }),
-    },
-    isRepeat: false,
-    wordKey: null,
-  }));
-  const place = { day: learningDay(at), lang: 'tr', settings: settingsOf(null), mode: 'first' } as const;
-  await store.kv.set('startedPlan', { ...place, done: lemmas.length, rest });
+  for (const lemma of lemmas) {
+    const itemKey = wordKey({ lang: 'tr', lemma, glossLang: 'en', direction: 'r' });
+    await store.reviews.append({ kind: 'void', id: `met ${lemma}`, ref: passRef('meet-word'), itemKey, at, day: learningDay(at), deviceId: 'd' });
+  }
 }
 
 async function answer(store: Store, lemma: string, at: number): Promise<void> {

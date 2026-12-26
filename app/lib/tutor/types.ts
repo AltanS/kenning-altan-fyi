@@ -571,11 +571,10 @@ export interface PlanLine {
 }
 
 /**
- * Derived on every opening of /practice from the review log, so that every device of the learner says the same.
- * KvValues.lastFinishedDay only keeps the device that finished the day from opening it again.
+ * Derived on every opening of /practice from what travels, so that every device of the learner says the same.
  *   'first'    no answer exists at all.
  *   'ready'    the plan has steps and none was answered today.
- *   'started'  answers of today exist and steps remain: "Go on" plans again from the log.
+ *   'started'  something of the plan of today is done and steps remain.
  *   'done'     the answers of today, from any device, leave nothing of the plan of the day.
  *   'quiet'    the plan has no step: nothing is due and nothing new waits.
  */
@@ -607,11 +606,13 @@ export interface Today {
   short: SessionPlan | null;
   reasons: StepReason[];
   /** Set when the learner has started the plan of today: `full` is what is left of it. */
+  /** Set when `full` is another round, after what was done today. Its first line marks where the round begins. */
+  startsRound?: true;
   resumed?: {
     /** How many lines are behind the learner. */
     done: number;
     /** For each step of `full`: a second try after a miss. */
-    isRepeat: boolean[];
+    isRepeat: boolean[]; replayed: number;
   };
 }
 

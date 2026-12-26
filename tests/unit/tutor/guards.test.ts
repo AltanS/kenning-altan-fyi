@@ -186,9 +186,12 @@ describe('new words', () => {
 describe('a second session of the day', () => {
   it('is drawn with another seed', async () => {
     const events = [answer({ id: 'a', itemKey: 's:de:de.u1', day: DAY - 9 })];
-    const drawn = async (kv: FakeContent['kv']): Promise<string> =>
-      (await steps({ events, kv })).flatMap((step) => (step.kind === 'exercise' ? [step.exerciseId] : [])).join(' ');
-    assert.notEqual(await drawn({ deviceId: 'phone' }), await drawn({ deviceId: 'phone', lastFinishedDay: DAY }));
+    const drawn = async (log: typeof events): Promise<string[]> =>
+      (await steps({ events: log })).flatMap((step) => (step.kind === 'exercise' ? [step.exerciseId] : []));
+    const first = await drawn(events);
+    const answered = first.map((exerciseId, index) => answer({ id: `t${index}`, itemKey: 's:de:de.u1', day: DAY, exercise: 'gap', exerciseId }));
+    const second = await drawn([...events, ...answered]);
+    assert.notDeepEqual(second, first);
   });
 });
 

@@ -15,7 +15,6 @@
 import type { JsonValue } from '#app/lib/json';
 import type { DeviceTier, TranslationEngineId } from '#app/lib/ai/contracts';
 import type { ExplainLang, Lang } from '#app/lib/lang';
-import type { StartedPlan } from '#app/lib/tutor/today/started-plan';
 import type { Card, FoldCard, ReviewEvent, Size } from '#app/lib/tutor/types';
 
 // ───────────────────────── stamps ─────────────────────────
@@ -331,10 +330,6 @@ export interface KvValues {
   lastExportAt: number;
   nudgeShownOn: string;
   tier: DeviceTier;
-  /** The learning day on which a session was last finished. */
-  lastFinishedDay: number;
-  /** What is left of today's practice. */
-  startedPlan: StartedPlan;
   /** The learning day on which the reader tapped "Not today" on the practice strip. */
   stripHiddenDay: number;
   /** "Show practice on the translate page" in Settings is off. */

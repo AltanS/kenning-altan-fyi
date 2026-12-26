@@ -6,7 +6,6 @@ import { langOfKey, unitIdOfKey } from '#app/lib/tutor/plan/item-key';
 import { liveEvents } from '#app/lib/tutor/schedule/fold';
 import type { Planner } from '#app/lib/tutor/today/create-planner';
 import { bankTask } from '#app/lib/tutor/today/sentences';
-import { settingsOf } from '#app/lib/tutor/today/started-plan';
 import {
   bankSentenceId,
   DAY_MS,
@@ -25,7 +24,6 @@ import type { Clock } from '../learner/clock';
 import { repairClock } from '../learner/clock-repair';
 import type { LearnerSetup } from '../learner/learner-setup';
 import { startCourse } from '../learner/profile-writes';
-import type { PlanPlace } from './keep-plan';
 import { entriesOf, reasonFor, type PlannedStep, type StepSources } from './resolve-step';
 import type { SessionStart } from './session-state';
 import type { Task } from './task';
@@ -36,13 +34,18 @@ import { rightAnswerOf, writtenLine, type LineStatus, type WrittenLine } from '.
 export type SessionRequest = { kind: 'plan'; isShort: boolean } | { kind: 'unit'; unitId: string };
 
 export interface StartedSession extends SessionStart {
+  lang: Lang;
   day: number;
   deviceId: string;
   /** Fixes the order of the options, so that a redraw does not shuffle them. */
   seed: string;
   mode: Mode;
-  /** Where the plan of today is written down. null while one unit is practised by hand. */
-  place: PlanPlace | null;
+  /** How many lines of the plan of today are behind the learner. */
+  done: number;
+  /** "Only a few minutes": the first line says so in the log. */
+  startsShort: boolean;
+  /** The day was done and this begins another round: the first line says so too. */
+  startsMore: boolean;
   /** Finishing the plan finishes the day. Practising one unit by hand does not. */
   countsForDay: boolean;
 }
@@ -162,8 +165,6 @@ export async function startSession({
   await repairClock(store, clock);
   const today = await planner.planToday(now);
   const { day } = today.card;
-  // "A few more" after another device has finished the day: from here on this one knows it too.
-  if (request.kind === 'plan' && today.card.state === 'done') await store.kv.set('lastFinishedDay', day);
 
   const units = coursePackOf(content)?.units ?? [];
   if (request.kind === 'unit' && units.some((unit) => unit.id === request.unitId))
@@ -197,20 +198,15 @@ export async function startSession({
     cards,
     hidden,
     asked: new Set(answers.flatMap(({ exerciseId }) => exerciseId ?? [])),
+    replayed: request.kind === 'unit' ? 0 : (today.resumed?.replayed ?? 0),
+    lang: content.lang,
     day,
     deviceId,
     seed,
     mode: request.kind === 'unit' ? 'normal' : today.full.mode,
-    place:
-      request.kind === 'unit' ?
-        null
-      : {
-          day,
-          lang: content.lang,
-          settings: settingsOf(setup.profile),
-          mode: today.full.mode,
-          done: today.resumed?.done ?? 0,
-        },
+    done: request.kind === 'unit' ? 0 : (today.resumed?.done ?? 0),
+    startsShort: request.kind === 'plan' && request.isShort && today.short !== null,
+    startsMore: request.kind === 'plan' && today.startsRound === true,
     countsForDay: request.kind === 'plan',
   };
 }

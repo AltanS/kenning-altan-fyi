@@ -149,14 +149,17 @@ describe('a day that was finished on device A', () => {
     await assertDone(pair, { now: later });
   });
 
-  it('is done on B when nothing is left of its plan, also when a third device made more words due', async () => {
+  it('is not called done on B while a word is due that no plan has asked', async () => {
     const pair = await twoDevices();
     await solveMany(pair.b.store, await openPage(pair.b.store), 1);
     await finish(pair.a.store, await openPage(pair.a.store));
     await pair.a.store.rows.items.put(word('üçüncü'));
     await pair.a.store.reviews.append(answer({ id: 'third', itemKey: wordKeyOf('üçüncü'), day: TODAY - 9 }));
     await syncAll(pair);
-    await assertDone(pair);
+    for (const device of [pair.a, pair.b]) {
+      const { state, steps } = await dayOn(device);
+      assert.deepEqual([state, asked(steps)], ['started', [JSON.stringify({ kind: 'review-word', itemKey: wordKeyOf('üçüncü') })]]);
+    }
   });
 
   it('is a new day tomorrow, on both', async () => {
@@ -218,16 +221,15 @@ describe('a session that was stopped on device A', () => {
     }
   });
 
-  it('offers on B what the short plan of A has left out', async () => {
+  it('is done on B after the short plan of A, which offers the same "A few more"', async () => {
     const pair = await twoDevices();
     const whole = await openPage(pair.a.store);
     const short = await openPage(pair.a.store, { request: { kind: 'plan', isShort: true } });
     assert.ok(short.state.queue.length < whole.state.queue.length);
     await finish(pair.a.store, short);
     await syncAll(pair);
-    const onB = await dayOn(pair.b);
-    const had = new Set(left(short));
-    assert.deepEqual(onB.steps.toSorted(), plain(left(whole).filter((line) => !had.has(line))).toSorted());
+    await assertDone(pair);
+    assert.deepEqual((await dayOn(pair.b)).steps, (await dayOn(pair.a)).steps);
   });
 
   it('takes its answers out of the plan that B has started, and B ends the day for both', async () => {

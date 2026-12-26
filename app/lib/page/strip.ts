@@ -15,22 +15,20 @@ export interface StripInput {
 export interface StripFacts extends Pick<StripInput, 'isOff' | 'hiddenDay'> {
   items: Stored<LearnerItem>[];
   due: number;
-  finishedDay: number | null;
   /** The first answer about a new word changes the plan, and no other fact here: that card is due on a later day. */
   newest: ReviewEvent[];
 }
 
 /** Only store calls, so a live query can hold it. The plan is made again when one of these facts changes. */
 export async function readStripFacts({ rows, cards, reviews, kv }: Store, day: number): Promise<StripFacts> {
-  const [items, due, isOff, hiddenDay, finishedDay, newest] = await Promise.all([
+  const [items, due, isOff, hiddenDay, newest] = await Promise.all([
     rows.items.list(),
     cards.countDue(day),
     kv.get('stripOff'),
     kv.get('stripHiddenDay'),
-    kv.get('lastFinishedDay'),
     reviews.recent(1),
   ]);
-  return { items, due, isOff: isOff ?? false, hiddenDay: hiddenDay ?? null, finishedDay: finishedDay ?? null, newest };
+  return { items, due, isOff: isOff ?? false, hiddenDay: hiddenDay ?? null, newest };
 }
 
 export interface Strip {

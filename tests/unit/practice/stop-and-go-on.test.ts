@@ -6,11 +6,8 @@ import type { LanguageContent } from '#app/components/practice/content/language-
 import { markEvent } from '#app/components/practice/session/review-events';
 import { currentEntry } from '#app/components/practice/session/session-state';
 import { COURSE_FLOOR } from '#app/lib/page/learning';
-import { parseKv } from '#app/lib/store/kv-values';
 import type { Store } from '#app/lib/store/ports';
-import { restOfPlan } from '#app/lib/tutor/today/resume-plan';
-import { settingsOf, type StartedPlan } from '#app/lib/tutor/today/started-plan';
-import { DAY_MS, skillKey } from '#app/lib/tutor/types';
+import { DAY_MS, } from '#app/lib/tutor/types';
 import { answer } from '../tutor/events';
 import { content, gap, language, NOW, pack, storeWith, TODAY, unit, word, wordKeyOf } from './helpers';
 import { finish, hasAnswer, left, names, openPage, planPage, solve, solveMany } from './session-driver';
@@ -34,7 +31,7 @@ describe('a session that was stopped', () => {
       await solveMany(store, await openPage(store), count);
       const again = await openPage(store);
       assert.deepEqual(names(again.started.queue), names(queue).slice(count), `stopped after ${count}`);
-      assert.equal(again.started.place?.done, count);
+      assert.equal(again.started.done, count);
     }
   });
 
@@ -45,7 +42,7 @@ describe('a session that was stopped', () => {
     const third = await openPage(store);
     assert.deepEqual(left(third), left(first).slice(3));
     assert.deepEqual(left(third), left(second));
-    assert.equal(third.started.place?.done, 5);
+    assert.equal(third.started.done, 5);
   });
 
   it('brings a miss back at the end, as the second try that it is', async () => {
@@ -107,51 +104,13 @@ describe('the page of the day after a stop', () => {
     const facts = await finish(store, await openPage(store));
     const more = await openPage(store);
     assert.equal(facts.hasMore, more.started.queue.length > 0);
-    assert.equal(more.started.place?.done, 0);
+    assert.equal(more.started.done, 0);
   });
 });
 
-const fresh = async (store: Store, from?: LanguageContent, now?: number) => {
-  const { started } = await openPage(store, { from, now });
-  assert.equal(started.place?.done, 0, 'the day is planned new');
-  return started;
-};
+const fresh = async (store: Store, from?: LanguageContent, now?: number) => (await openPage(store, { from, now })).started;
 
-describe('a rule that was practised today', () => {
-  const itemKey = skillKey('tr', 'tr.a1.01');
-  const step = { kind: 'exercise', itemKey, exerciseId: 'tr.a1.01.1', why: 'weak-spot' } as const;
-  const started: StartedPlan = {
-    day: TODAY,
-    lang: 'tr',
-    settings: settingsOf(null),
-    mode: 'normal',
-    done: 1,
-    rest: [{ step, isRepeat: false, wordKey: null }],
-  };
-  const answered = ['tr.a1.01.2', 'tr.a1.01.3'].map((exerciseId) =>
-    answer({ id: exerciseId, itemKey, day: TODAY, exercise: 'gap', exerciseId }),
-  );
-  const leftWhen = (isExtra: boolean): number | undefined =>
-    restOfPlan({
-      started,
-      isExtra,
-      learner: { lang: 'tr', today: TODAY, profile: null, answered },
-      units: [unit(1)],
-      skills: new Map([
-        [
-          itemKey,
-          { itemKey, reps: 2, introduced: true, heat: 2, pool: [{ id: step.exerciseId, type: 'gap', lastSeen: null }] },
-        ],
-      ]),
-      openWords: new Set(),
-    })?.rest.length;
-
-  it('has had its turn in the plan of the day, and may come again in "A few more"', () => {
-    assert.deepEqual([leftWhen(false), leftWhen(true)], [0, 1]);
-  });
-});
-
-describe('a started plan that does not fit any more', () => {
+describe('a stopped day when something has changed', () => {
   const stoppedStore = async (): Promise<Store> => {
     const store = await learnerStore();
     await solveMany(store, await openPage(store), 3);
@@ -165,8 +124,8 @@ describe('a started plan that does not fit any more', () => {
 
   it('is dropped without an error when the course does not have one of its exercises any more', async () => {
     const store = await stoppedStore();
-    const kept = await store.kv.get('startedPlan');
-    const gone = kept?.rest.flatMap(({ step }) => (step.kind === 'exercise' ? [step.exerciseId] : []))[0];
+    const { queue: before } = (await openPage(store)).started;
+    const gone = before.flatMap(({ step }) => (step?.kind === 'exercise' ? [step.exerciseId] : []))[0];
     assert.ok(gone !== undefined);
     const units = Array.from({ length: COURSE_FLOOR.units }, (_, index) => {
       const { items } = unit(index + 1);
@@ -195,7 +154,4 @@ describe('a started plan that does not fit any more', () => {
     );
   });
 
-  it('counts as none when it cannot be read', () => {
-    assert.equal(parseKv('startedPlan', { day: TODAY, rest: 'all of it' }) ?? null, null);
-  });
 });
