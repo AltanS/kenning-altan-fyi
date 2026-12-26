@@ -559,7 +559,7 @@
           "facts": [
             "Tek kişilik oda bir gece 1500 lira.",
             "Çift kişilik oda bir gece 2200 lira.",
-            "Kahvaltı fiyata dahil değil, 250 lira.",
+            "Kahvaltı fiyata dahil değil, bir gece için kişi başı 250 lira.",
             "Kahvaltı saat yediden ona kadar.",
             "Oda hazır, hemen çıkabilirsiniz.",
             "Otoparkımız yok."
@@ -636,7 +636,7 @@
                     "kahvaltı istiyor*"
                   ],
                   "note": "Karşındaki kişi kahvaltı istiyor.",
-                  "price": "Kahvaltı 250 lira.",
+                  "price": "Kahvaltı bir gece için kişi başı 250 lira.",
                   "say": "Tabii, kahvaltı da var.",
                   "per": ["night", "person"]
                 },

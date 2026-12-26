@@ -534,7 +534,7 @@
           "facts": [
             "Una habitación individual cuesta 60 euros por noche.",
             "Una habitación doble cuesta 85 euros por noche.",
-            "El desayuno no está incluido, cuesta 9 euros.",
+            "El desayuno no está incluido, cuesta 9 euros por persona y noche.",
             "El desayuno es de siete a diez.",
             "La habitación está lista, ya pueden subir.",
             "No tenemos aparcamiento."
@@ -611,7 +611,7 @@
                     "sí * desayuno"
                   ],
                   "note": "La otra persona quiere el desayuno.",
-                  "price": "El desayuno cuesta 9 euros.",
+                  "price": "El desayuno cuesta 9 euros por persona y noche.",
                   "say": "Muy bien, con desayuno.",
                   "per": ["night", "person"]
                 },

@@ -550,7 +550,7 @@
           "facts": [
             "A single room is 80 pounds a night.",
             "A double room is 110 pounds a night.",
-            "Breakfast is not included, it is 14 pounds extra.",
+            "Breakfast is not included, it is 14 pounds extra per person per night.",
             "Breakfast is from seven to ten.",
             "The room is ready, you can go up now.",
             "We do not have a car park."
@@ -627,7 +627,7 @@
                     "we would like * breakfast"
                   ],
                   "note": "The other person would like breakfast.",
-                  "price": "Breakfast is 14 pounds.",
+                  "price": "Breakfast is 14 pounds per person per night.",
                   "say": "Good, with breakfast then.",
                   "per": ["night", "person"]
                 },

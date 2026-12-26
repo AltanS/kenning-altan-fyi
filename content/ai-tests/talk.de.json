@@ -550,7 +550,7 @@
           "facts": [
             "Ein Einzelzimmer kostet 75 Euro pro Nacht.",
             "Ein Doppelzimmer kostet 98 Euro pro Nacht.",
-            "Das Frühstück kostet extra, 12 Euro.",
+            "Das Frühstück kostet extra, 12 Euro pro Person und Nacht.",
             "Frühstück gibt es von sieben bis zehn Uhr.",
             "Das Zimmer ist fertig, Sie können gleich hinein.",
             "Einen Parkplatz haben wir nicht."
@@ -625,7 +625,7 @@
                     "wir möchten * frühstück"
                   ],
                   "note": "Die andere Person möchte Frühstück.",
-                  "price": "Das Frühstück kostet 12 Euro.",
+                  "price": "Das Frühstück kostet 12 Euro pro Person und Nacht.",
                   "say": "Gern, mit Frühstück.",
                   "per": ["night", "person"]
                 },
