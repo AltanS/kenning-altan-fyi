@@ -30,6 +30,7 @@ const itemBase = {
   situation: bothSchema.optional(),
   other: z.array(z.strictObject({ answer: text, says: bothSchema })).optional(),
   before: z.strictObject({ who: text, text, meaning: bothSchema }).optional(),
+  whole: z.literal(true).optional(),
 };
 const answers = { accepted: z.array(text).min(1), wrong: z.array(wrongSchema) };
 
@@ -73,7 +74,7 @@ export const unitSchema = z.strictObject({
   vocab: z.array(text).max(12),
   items: z.array(itemSchema),
   triggers: z.strictObject({ slots: z.array(text), words: z.array(text) }).optional(),
-  checks: z.array(z.enum(['schema', 'keys', 'forms', 'vocabulary', 'languagetool', 'zemberek', 'blind2', 'human'])),
+  checks: z.array(z.enum(['schema', 'keys', 'forms', 'vocabulary', 'languagetool', 'zemberek', 'blind2', 'solved-once', 'human'])),
   readBy: text.optional(),
 }).refine((unit) => !unit.checks.includes('human') || unit.readBy !== undefined, "'human' in checks needs readBy");
 

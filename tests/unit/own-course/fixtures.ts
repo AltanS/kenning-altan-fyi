@@ -81,7 +81,7 @@ export function newState(overrides: Partial<MakerState> = {}): MakerState {
 }
 
 /** Each step answers with its value, at one cent. A step with no value fails the test. */
-export function fakePorts(script: Record<string, PlanDraft | PartDraft | ReturnType<typeof solutions> | { rulings: unknown[] }>, more: Partial<RunPorts> = {}) {
+export function fakePorts(script: Record<string, PlanDraft | PartDraft | ReturnType<typeof solutions> | { rulings: unknown[] } | { said: unknown[] }>, more: Partial<RunPorts> = {}) {
   const asked: string[] = [];
   const saved: MakerState[] = [];
   const ports: RunPorts = {
@@ -102,4 +102,5 @@ export function fakePorts(script: Record<string, PlanDraft | PartDraft | ReturnT
   return { ports, asked, saved };
 }
 
-export const HAPPY = { plan: PLAN, 'part:1.1': PART, 'solve:1.1.1': solutions(() => ['oturuyor']) };
+export const NOTHING_SAID = { said: [] };
+export const HAPPY = { plan: PLAN, 'part:1.1': PART, 'solve:1.1.1': solutions(() => ['oturuyor']), 'wrong:1.1': NOTHING_SAID };

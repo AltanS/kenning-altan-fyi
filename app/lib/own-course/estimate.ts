@@ -1,6 +1,6 @@
 /**
- * What a course costs, from the tokens that real runs used (14 runs of 2026-12-26, the middle and the largest of
- * each step). A guess and no promise. A model whose price is unknown gives null and never 0.
+ * What a course costs, from what real runs of 2026-12-26 paid (the middle and the largest of each step, the
+ * runs with prompt version 3 counted back from dollars to tokens). A guess and no promise. A model whose price is unknown gives null and never 0.
  */
 
 /** Dollars per token. */
@@ -21,15 +21,16 @@ interface Tokens {
 }
 
 export const STEP_TOKENS = {
-  plan: { input: 2200, output: 1900, largest: 2300 },
-  part: { input: 7500, output: 8000, largest: 11_600 },
+  plan: { input: 2200, output: 2900, largest: 3500 },
+  part: { input: 7500, output: 12_500, largest: 15_500 },
   /** Both rounds of one part together. */
-  solve: { input: 800, output: 1400, largest: 3500 },
-  rule: { input: 5000, output: 700, largest: 2300 },
+  solve: { input: 800, output: 2000, largest: 3500 },
+  wrong: { input: 1500, output: 200, largest: 800 },
+  rule: { input: 5000, output: 2500, largest: 6000 },
 } as const satisfies Record<string, Tokens>;
 
-/** About one part in four has a doubt that goes to the advanced model. */
-const RULE_SHARE = 0.25;
+/** Most parts have a doubt that goes to the advanced model. */
+const RULE_SHARE = 0.75;
 const MOST_PARTS = 4;
 const USUAL_PARTS = 3;
 
@@ -39,6 +40,11 @@ function usual(price: Price, { input, output }: Tokens): number {
 
 function most(price: Price, { input, largest }: Tokens): number {
   return input * price.prompt + largest * price.completion;
+}
+
+/** Both readers of one part, and the ruling on what they doubt. */
+function checkUsd({ advanced, fast }: { advanced: Price; fast: Price }): number {
+  return usual(fast, STEP_TOKENS.solve) + usual(fast, STEP_TOKENS.wrong) + RULE_SHARE * usual(advanced, STEP_TOKENS.rule);
 }
 
 export interface PriceGuess {
@@ -55,10 +61,10 @@ export interface PriceGuess {
 
 export function guessPrice({ advanced, fast }: Prices): PriceGuess | null {
   if (advanced === undefined || fast === undefined) return null;
-  const partUsd = usual(advanced, STEP_TOKENS.part) + usual(fast, STEP_TOKENS.solve) + RULE_SHARE * usual(advanced, STEP_TOKENS.rule);
-  const long = most(advanced, STEP_TOKENS.part) + most(fast, STEP_TOKENS.solve) + most(advanced, STEP_TOKENS.rule);
+  const partUsd = usual(advanced, STEP_TOKENS.part) + checkUsd({ advanced, fast });
+  const long = most(advanced, STEP_TOKENS.part) + most(fast, STEP_TOKENS.solve) + most(fast, STEP_TOKENS.wrong) + most(advanced, STEP_TOKENS.rule);
   const planUsd = usual(advanced, STEP_TOKENS.plan);
-  const checkerUsd = USUAL_PARTS * usual(fast, STEP_TOKENS.solve);
+  const checkerUsd = USUAL_PARTS * (usual(fast, STEP_TOKENS.solve) + usual(fast, STEP_TOKENS.wrong));
   const writerUsd = planUsd + USUAL_PARTS * partUsd - checkerUsd;
   return { planUsd, partUsd, lowUsd: partUsd, highUsd: MOST_PARTS * long, writerUsd, checkerUsd };
 }
@@ -66,6 +72,6 @@ export function guessPrice({ advanced, fast }: Prices): PriceGuess | null {
 /** What is left to pay: `isWritten` says for each unfinished part whether its text is there already. */
 export function guessRest({ advanced, fast }: Prices, unfinished: readonly { isWritten: boolean }[]): number | null {
   if (advanced === undefined || fast === undefined) return null;
-  const check = usual(fast, STEP_TOKENS.solve) + RULE_SHARE * usual(advanced, STEP_TOKENS.rule);
+  const check = checkUsd({ advanced, fast });
   return unfinished.reduce((sum, { isWritten }) => sum + check + (isWritten ? 0 : usual(advanced, STEP_TOKENS.part)), 0);
 }

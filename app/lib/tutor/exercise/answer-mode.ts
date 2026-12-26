@@ -19,7 +19,7 @@ export const resolveAnswerMode: ResolveAnswerMode = (item, lang) => {
   const word = item.type === 'gap' ? item.cue : item.lemma;
   const written = item.accepted.flatMap((pattern) => expand(pattern, lang));
   const [model] = written;
-  if (word === undefined || model === undefined) return { mode: 'whole' };
+  if (item.whole === true || word === undefined || model === undefined) return { mode: 'whole' };
   const keys = written.map((key) => lowerCaseFor(key, lang));
   const stem = stemsOf({ word, keys, lang }).find((candidate) => {
     const start = lowerCaseFor(candidate, lang);

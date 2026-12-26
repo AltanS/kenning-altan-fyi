@@ -61,7 +61,7 @@ export function withNewPart(course: OwnCourse, index: number, rewritten: Rewritt
       changed: course.checked.changed + changed,
       dropped: course.checked.dropped + dropped,
       keptAgainst: course.checked.keptAgainst + keptAgainst,
-      checks: course.checked.checks.includes('solved') ? course.checked.checks : [...course.checked.checks, 'solved'],
+      checks: [...new Set([...course.checked.checks, 'code' as const, 'solved' as const, 'wrong-answers' as const])],
     },
   });
 }

@@ -48,7 +48,7 @@ const before = z.strictObject({ who: text(40), text: own(200), meaning: text(200
 const seen = { id: itemId, before, situation: text(240).nullable(), meaning: text(200), why: text(300).nullable() };
 const answers = z.array(own(200)).min(1).max(16);
 const sentence = own(200);
-const hint = own(80).nullable();
+const hint = own(40).nullable();
 
 const written = (patterns: readonly string[]): number => patterns.reduce((sum, pattern) => sum + countVariants(pattern), 0);
 const notAnswers = (item: { wrong: { answer: string }[]; other: { answer: string }[] }): string[] => [...item.wrong, ...item.other].map((entry) => entry.answer);

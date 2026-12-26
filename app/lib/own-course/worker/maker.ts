@@ -10,6 +10,7 @@ import type { MakerProblem } from '../problem';
 import { PROMPT_VERSION } from '../prompts';
 import { planOf } from '../rewrite';
 import { createRun, forgetFailedParts, MAX_TOKENS, MakerStop, NOT_STARTED, type MakerState, type PartProgress, type RunPorts } from '../run';
+import { checkBounds } from './bounds';
 import type { OpenRouter } from './openrouter';
 import type { Account, MakerCommand, MakerEvent, RunStatus, RunView } from './protocol';
 
@@ -197,8 +198,10 @@ export function createMaker({ router, store: openStore, emit, wait, now, random,
       return;
     }
     key = candidate;
-    account = { connected: true, stayConnected: stay, ...answer.info };
-    await theStore().writeKey(stay ? candidate : null);
+    const warning = answer.info.limitUsd === null ? 'no-limit' : null;
+    const isKept = stay && warning === null;
+    account = { connected: true, stayConnected: isKept, warning, ...answer.info };
+    await theStore().writeKey(isKept ? candidate : null);
     emitAccount();
   }
 
@@ -208,7 +211,12 @@ export function createMaker({ router, store: openStore, emit, wait, now, random,
       return;
     }
     const answer = await router.keyInfo(key);
-    if (answer.ok) account = { ...account, ...answer.info };
+    if (answer.ok) {
+      // A limit that was taken off at the provider: the key is not kept any longer.
+      const warning = answer.info.limitUsd === null ? 'no-limit' : null;
+      account = { ...account, ...answer.info, warning, stayConnected: account.stayConnected && warning === null };
+      if (warning !== null) await theStore().writeKey(null);
+    }
     else if (answer.problem === 'key-ended') {
       forgetKey();
       await theStore().writeKey(null);
@@ -367,6 +375,7 @@ export function createMaker({ router, store: openStore, emit, wait, now, random,
       return opened;
     }
     await opened;
+    checkBounds(command);
     switch (command.type) {
       case 'connect': {
         const fresh = await router.exchange(command);
@@ -379,8 +388,8 @@ export function createMaker({ router, store: openStore, emit, wait, now, random,
       case 'paste-key':
         return adopt(command.key.trim(), command.stay);
       case 'stay':
-        if (account.connected) account = { ...account, stayConnected: command.stay };
-        await theStore().writeKey(command.stay ? key : null);
+        if (account.connected) account = { ...account, stayConnected: command.stay && account.warning === null };
+        await theStore().writeKey(account.connected && account.stayConnected ? key : null);
         emitAccount();
         return;
       case 'disconnect':

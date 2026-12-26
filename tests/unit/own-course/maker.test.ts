@@ -42,6 +42,8 @@ const TWO_PARTS: Script = {
   'part:2.2': THIN,
   'solve:2.1.1': thinSolutions(),
   'solve:2.2.1': thinSolutions(),
+  'wrong:2.1': { said: [] },
+  'wrong:2.2': { said: [] },
 };
 
 function thinSolutions() {
@@ -59,8 +61,10 @@ function setUp(device = memory(), script: Script = HAPPY) {
       models.push(model);
       return { ok: true, usd: 0.01, text: JSON.stringify(answers.get(step)) };
     },
-    keyInfo: async (key) =>
-      key === 'sk-good' ? { ok: true, info: { limitUsd: 5, leftUsd: 4, endsAt: null } } : { ok: false, problem: 'key-ended' },
+    keyInfo: async (key) => {
+      if (key === 'sk-open') return { ok: true, info: { limitUsd: null, leftUsd: null, endsAt: null } };
+      return key === 'sk-good' ? { ok: true, info: { limitUsd: 5, leftUsd: 4, endsAt: null } } : { ok: false, problem: 'key-ended' };
+    },
     exchange: async () => null,
     prices: async () => PRICES,
   };
@@ -136,8 +140,8 @@ describe('the maker', () => {
 
     await maker.handle({ type: 'go', limitUsd: 2, models: { advanced: 'c/other', fast: 'b/solver' } });
 
-    assert.deepEqual(asked, ['plan', 'part:1.1', 'solve:1.1.1']);
-    assert.deepEqual(models, ['a/writer', 'c/other', 'b/solver']);
+    assert.deepEqual(asked, ['plan', 'part:1.1', 'solve:1.1.1', 'wrong:1.1']);
+    assert.deepEqual(models, ['a/writer', 'c/other', 'b/solver', 'b/solver']);
     assert.equal(run()?.course?.madeBy.advanced, 'a/writer, c/other');
   });
 
@@ -171,7 +175,7 @@ describe('the maker', () => {
     await first.maker.handle({ type: 'go' });
     const course = first.run()?.course;
     assert.ok(course);
-    const second = setUp(memory(), { 'part:1.1': PART, 'solve:1.1.1': solutions(() => ['oturuyor']) });
+    const second = setUp(memory(), { 'part:1.1': PART, 'solve:1.1.1': solutions(() => ['oturuyor']), 'wrong:1.1': { said: [] } });
     await second.maker.handle({ type: 'open', database: 'test' });
     await second.maker.handle({ type: 'paste-key', key: 'sk-good', stay: false });
 
@@ -182,7 +186,7 @@ describe('the maker', () => {
     assert.equal(again?.version, 2);
     const before = new Set(course.parts[0]?.items.map((item) => item.id));
     assert.ok(again?.parts[0]?.items.every((item) => !before.has(item.id)));
-    assert.deepEqual(second.asked, ['part:1.1', 'solve:1.1.1']);
+    assert.deepEqual(second.asked, ['part:1.1', 'solve:1.1.1', 'wrong:1.1']);
     assert.doesNotMatch(JSON.stringify(again), /too easy/u);
   });
 
@@ -197,6 +201,27 @@ describe('the maker', () => {
 
     assert.ok(known?.type === 'price' && known.price !== null && known.price.lowUsd < known.price.highUsd);
     assert.ok(unknown?.type === 'price' && unknown.price === null);
+  });
+
+  it('never keeps a key that has no limit, and says so', async () => {
+    const { maker, events, kept } = setUp();
+    await maker.handle({ type: 'open', database: 'test' });
+
+    await maker.handle({ type: 'paste-key', key: 'sk-open', stay: true });
+    assert.equal(kept.key, null);
+    await maker.handle({ type: 'stay', stay: true });
+
+    const account = events.findLast((event) => event.type === 'account')?.account;
+    assert.ok(account?.connected && account.warning === 'no-limit' && !account.stayConnected);
+    assert.equal(kept.key, null);
+  });
+
+  it('refuses a wish that is too long and a limit that is too high, whatever a screen sends', async () => {
+    const { maker, asked } = await planned();
+
+    await assert.rejects(maker.handle({ type: 'plan', wish: { ...WISH, request: 'x'.repeat(301) }, models: MODELS, limitUsd: 2 }));
+    await assert.rejects(maker.handle({ type: 'go', limitUsd: 50 }));
+    assert.deepEqual(asked, ['plan']);
   });
 
   it('forgets the run on discard', async () => {
