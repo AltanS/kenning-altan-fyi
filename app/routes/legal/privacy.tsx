@@ -57,7 +57,8 @@ import { OPERATOR } from './operator';
  *     `app/components/ui/sidebar.tsx`, `app/utils/toast.server.ts` and
  *     `STORAGE_KEYS` in `app/lib/shell/contract.ts`.
  *
- * NOT IN THIS REPO: the access log and its 15 days, CrowdSec, and the backups.
+ * NOT IN THIS REPO: the access log and its 15 days, CrowdSec, the backups, and
+ * Matomo, which showed shortened addresses and visits of two years ago on 2026-12-26.
  * They belong to the server that Kenning runs on, and its configuration decides.
  *
  * TYPOGRAPHY: `H2 variant="sectionHeader"` rather than the `default` variant
@@ -211,6 +212,7 @@ export function PrivacyContent() {
           <li>{t('privacy.s12Item3')}</li>
           <li>{t('privacy.s12Item4')}</li>
           <li>{t('privacy.s12Item5')}</li>
+          {ANALYTICS_ENABLED && <li>{t('privacy.s12Item6')}</li>}
         </ul>
         <P className="mt-4">{t('privacy.s12Body2')}</P>
       </section>
