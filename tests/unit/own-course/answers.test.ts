@@ -135,7 +135,7 @@ describe('a new version of a course', () => {
     assert.deepEqual(skillsIn(await planToday()), [keyOf('p1'), keyOf('p2')]);
 
     await shelf.replace({ course: withParts(2, 'p1', 'p3') });
-    assert.deepEqual(skillsIn(await planToday()), [keyOf('p1')], 'p2 is gone, and p3 waits until the learner opens it');
+    assert.deepEqual(skillsIn(await planToday()), [keyOf('p1'), keyOf('p3')], 'p2 is gone, and p3 is the next part of a course that was begun');
     assert.deepEqual(await store.cards.get(keyOf('p1')), card);
     assert.equal((await store.reviews.since(0)).length, 3);
   });

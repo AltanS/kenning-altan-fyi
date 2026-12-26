@@ -4,7 +4,6 @@ import { reportError } from '#app/lib/report-error';
 import { useStore } from '#app/lib/store/use-live';
 import type { Rating, ReviewEvent, Verdict } from '#app/lib/tutor/types';
 import { useContentSource } from '../content/content-context';
-import type { LanguageContent } from '../content/language-content';
 import { readClock } from '../learner/clock';
 import type { LearnerSetup } from '../learner/learner-setup';
 import { checkAnswer, revealAnswer, type AnswerTask } from './check-answer';
@@ -13,7 +12,7 @@ import { planToKeep } from './keep-plan';
 import { answerEvent, markEvent } from './review-events';
 import { currentEntry, openSession, sessionReducer, type SessionState } from './session-state';
 import type { StartedSession } from './start-session';
-import { recordKeyOf, type Entry } from './task';
+import { recordKeyOf, setupForTask, type Entry } from './task';
 import { rightAnswerOf, writtenLine, type LineStatus } from './written-line';
 
 export interface SessionActions {
@@ -45,7 +44,6 @@ export interface Session {
 
 export interface SessionInput {
   started: StartedSession;
-  content: LanguageContent;
   setup: LearnerSetup;
 }
 
@@ -66,7 +64,8 @@ function keyToRecord(entry: Entry): string {
 }
 
 /** The session on the page. Every answer is written the moment its verdict falls, so leaving loses nothing. */
-export function useSession({ started, content, setup }: SessionInput): Session {
+export function useSession({ started, setup }: SessionInput): Session {
+  const { content } = started;
   const store = useStore();
   const { planner } = useContentSource();
   const [state, dispatch] = useReducer(sessionReducer, started, openSession);
@@ -132,7 +131,13 @@ export function useSession({ started, content, setup }: SessionInput): Session {
     const answer = shown?.feedback.right ?? rightAnswerOf(answered.task, content.lang);
     dispatch({
       type: 'advance',
-      line: writtenLine({ id: line.id, task: answered.task, answer, status, setup }),
+      line: writtenLine({
+        id: line.id,
+        task: answered.task,
+        answer,
+        status,
+        setup: setupForTask(answered.task, { content, setup }),
+      }),
       comesBack: line.comesBack,
     });
   };
@@ -176,10 +181,12 @@ export function useSession({ started, content, setup }: SessionInput): Session {
     record(markEvent({ kind: 'void', itemKey: keyToRecord(answered), ref: shown.eventId }, place()));
   };
 
+  const sourcesFor = ({ task }: Entry) => ({ content, setup: setupForTask(task, { content, setup }) });
+
   const act: SessionActions = {
     check: (typed) => {
       if (entry === null || shown !== null) return;
-      const checked = checkAnswer(toAnswerTask(entry), { typed, isNudged: state.isNudged }, { content, setup });
+      const checked = checkAnswer(toAnswerTask(entry), { typed, isNudged: state.isNudged }, sourcesFor(entry));
       if (checked.kind === 'nudge') return dispatch({ type: 'nudge', reason: checked.reason });
       const { verdict, feedback, isArticleUnchecked } = checked;
       const shownNow = { feedback, isArticleUnchecked };
@@ -192,7 +199,7 @@ export function useSession({ started, content, setup }: SessionInput): Session {
     hint: () => dispatch({ type: 'hint' }),
     reveal: () => {
       if (entry === null || shown !== null) return;
-      const feedback = revealAnswer(toAnswerTask(entry), { content, setup });
+      const feedback = revealAnswer(toAnswerTask(entry), sourcesFor(entry));
       const eventId = recordAnswer(entry, MISS, null);
       dispatch({ type: 'verdict', shown: { kind: 'revealed', feedback, isArticleUnchecked: false, eventId } });
     },

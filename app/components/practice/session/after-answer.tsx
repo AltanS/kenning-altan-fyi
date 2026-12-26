@@ -1,5 +1,5 @@
 /** What the learner can do under a verdict: write it once, go on, take a slip back, take the exercise out. */
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 import { Undo2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
@@ -23,9 +23,11 @@ export interface AfterAnswerProps {
   onRedo: () => void;
   /** Takes the exercise or the word out of practice. Left out where nothing is recorded. */
   onRemove?: () => void;
+  /** The last line for an exercise of an own course. It stands there after a right answer too. */
+  ownNote?: ReactNode;
 }
 
-export function AfterAnswer({ shown, task, lang, onNext, onJudge, onRedo, onRemove }: AfterAnswerProps) {
+export function AfterAnswer({ shown, task, lang, onNext, onJudge, onRedo, onRemove, ownNote }: AfterAnswerProps) {
   const { t } = useTranslation('session');
   const mainRef = useRef<HTMLButtonElement>(null);
   const { kind, feedback } = shown;
@@ -62,9 +64,12 @@ export function AfterAnswer({ shown, task, lang, onNext, onJudge, onRedo, onRemo
           </Button>
         )}
       </ActionRow>
-      {kind !== 'right' && onRemove !== undefined && (
-        <TextButton onClick={onRemove}>{t(task.kind === 'exercise' ? 'hide' : 'leaveOut')}</TextButton>
-      )}
+      <div className="flex flex-wrap gap-x-6 empty:hidden">
+        {kind !== 'right' && onRemove !== undefined && (
+          <TextButton onClick={onRemove}>{t(task.kind === 'exercise' ? 'hide' : 'leaveOut')}</TextButton>
+        )}
+        {ownNote}
+      </div>
     </div>
   );
 }

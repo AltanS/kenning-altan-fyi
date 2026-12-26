@@ -6,10 +6,13 @@ import { useTranslation } from 'react-i18next';
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '#app/components/ui/sheet';
 import { Button } from '#app/components/ui/button';
 import type { ExplainLang, Lang } from '#app/lib/lang';
+import { ownPartOf } from '#app/lib/tutor/plan/item-key';
 import type { Feedback, Unit } from '#app/lib/tutor/types';
+import { cn } from '#app/lib/utils';
 import type { LanguageContent } from '../content/language-content';
 import { RuleBody } from '../course/rule-body';
 import type { LearnerSetup } from '../learner/learner-setup';
+import { titleFace } from '../own/title-face';
 import { ExplainText } from '../text/explain-text';
 import { Fill, quote, SLOT } from '../text/fill';
 import { DiffText, Target } from '../text/target-text';
@@ -20,6 +23,8 @@ import type { Shown } from './session-state';
 import { unitOf, type Task } from './task';
 
 const HEAD = 'flex items-start gap-2.5 text-lg leading-snug font-semibold';
+
+const isOwnUnit = (unit: Unit | null): boolean => unit !== null && ownPartOf(unit.id) !== null;
 
 function RightHead({
   feedback,
@@ -113,7 +118,7 @@ function RuleLink({ unit, lang, setup }: { unit: Unit; lang: Lang; setup: Learne
       <Sheet open={isOpen} onOpenChange={setIsOpen}>
         <SheetContent side="right" className="w-full gap-0 overflow-y-auto sm:max-w-lg">
           <SheetHeader className="pr-12">
-            <SheetTitle className="font-display text-xl">{title}</SheetTitle>
+            <SheetTitle className={cn('text-xl', titleFace(unit.id))}>{title}</SheetTitle>
             <SheetDescription className="sr-only">{unit.goal[setup.explainIn]}</SheetDescription>
           </SheetHeader>
           <div className="px-4 pb-6">
@@ -185,7 +190,9 @@ export function VerdictNote({ shown, task, content, setup, readBack }: VerdictPr
     return <RightHead feedback={feedback} lang={lang} isArticleUnchecked={shown.isArticleUnchecked} />;
 
   // The note of an item explains its key. Beside an unchecked answer it would read as a verdict.
-  const why = kind === 'not-checked' ? [] : [feedback.say, feedback.note].filter((text) => text !== null);
+  // In an own course it was written for a miss that has no name, so a named one is enough alone.
+  const notes = isOwnUnit(unit) && feedback.say !== null ? [feedback.say] : [feedback.say, feedback.note];
+  const why = kind === 'not-checked' ? [] : notes.filter((text) => text !== null);
   const isSentence = task.kind === 'exercise' && (task.item.type === 'translate' || task.item.type === 'order');
   const forms = kind === 'not-checked' ? null : rowsOf(task, feedback.right, content);
   const article = articleOf(task, feedback);

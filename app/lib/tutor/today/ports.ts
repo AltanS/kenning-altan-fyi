@@ -35,7 +35,8 @@ export interface PlannerDeps {
   course: (lang: Lang) => Promise<CoursePack | null>;
   /**
    * The parts of the learner's own courses, `parts` of app/lib/own-course/shelf.ts. A part that the learner has
-   * opened comes back when it is due. None enters the plan by itself, and none opens a unit of the course.
+   * opened comes back when it is due, and the next one of its course can be the new rule of a day (next-rule.ts).
+   * No course begins by itself, and no own part opens a unit of our course.
    */
   ownParts?: (lang: Lang) => Promise<Pick<CoursePack, 'units' | 'tags'>>;
   /** Topic words of the word list, best first. */

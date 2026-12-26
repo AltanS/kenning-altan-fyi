@@ -29,7 +29,14 @@ async function read(
   const units = page.units.map((state) => state.unit);
   return {
     page,
-    lines: planLineTexts({ today: page.today, units, explainIn: 'en', language: 'Turkish', t: copy('practice') }),
+    lines: planLineTexts({
+      today: page.today,
+      units,
+      own: page.own,
+      explainIn: 'en',
+      language: 'Turkish',
+      t: copy('practice'),
+    }),
   };
 }
 
@@ -137,6 +144,7 @@ describe('the lines of the plan', () => {
         const [line] = planLineTexts({
           today,
           units: [unit(1)],
+          own: page.own,
           explainIn: lng,
           language: 'Turkish',
           t: copy('practice', lng),

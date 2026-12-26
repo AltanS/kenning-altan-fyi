@@ -39,7 +39,8 @@
     "weakSpot": "Goes with {{title}}",
     "ownSentence": "A sentence from your page",
     "bank": "A sentence with one of your words",
-    "pageOnly": "From your page"
+    "pageOnly": "From your page",
+    "own": "From {{title}}"
   },
   "topic": {
     "body": "the body",
@@ -86,7 +87,8 @@
     "weakSpot": "One more look at {{title}}.",
     "unit": "With a rule you have met.",
     "ownSentence": "You wrote it on your page.",
-    "bank": "With one of your words."
+    "bank": "With one of your words.",
+    "own": "From {{title}}."
   },
   "readRule": "Read the rule first",
   "comesOnce": "What you miss comes back once at the end.",

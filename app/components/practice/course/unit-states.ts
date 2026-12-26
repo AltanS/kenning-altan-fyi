@@ -16,7 +16,8 @@ export interface UnitRow {
 export interface UnitStatesInput {
   units: readonly Unit[];
   cards: ReadonlyMap<string, Card>;
-  profile: LearnerSetup['profile'];
+  /** Where the course was begun. */
+  profile: Pick<NonNullable<LearnerSetup['profile']>, 'source' | 'startUnit'> | null;
 }
 
 function currentKey({ units, cards, profile }: UnitStatesInput): string | null {

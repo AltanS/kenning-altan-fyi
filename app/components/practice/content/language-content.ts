@@ -9,6 +9,7 @@ import { toKnownForms } from '#app/lib/tutor/check/normalise';
 import type { WordFacts } from '#app/lib/tutor/own-words/recall-items';
 import type { BankSentence } from '#app/lib/tutor/today/ports';
 import type { CoursePack, ErrorTag, Unit } from '#app/lib/tutor/types';
+import { NO_OWN_COURSES, type OwnCourses } from '../own/own-courses';
 import type { Held } from './course-arrival';
 
 export type CourseState =
@@ -30,6 +31,8 @@ export type ListWord = Concept['words'][Lang];
 export interface LanguageContent {
   lang: Lang;
   course: CourseState;
+  /** The learner's own courses. Empty until a screen adds them, because they can change at any time. */
+  own: OwnCourses;
   tags: ReadonlyMap<string, ErrorTag>;
   conceptOf: (conceptId: string) => Concept | null;
   /** Every meaning the word list has for a dictionary form, in its order. A lookup keeps the first one. */
@@ -92,6 +95,7 @@ export function buildLanguageContent({
   return {
     lang,
     course,
+    own: NO_OWN_COURSES,
     tags: new Map((pack?.tags ?? []).map((tag) => [tag.id, tag])),
     conceptOf: (conceptId) => byId.get(conceptId) ?? null,
     sensesOf: (lemma) => senses.get(lemma) ?? [],
@@ -110,4 +114,20 @@ export function buildLanguageContent({
 
 export function coursePackOf(content: LanguageContent | null): CoursePack | null {
   return content?.course.state === 'ready' ? content.course.pack : null;
+}
+
+/** The same content with the own courses in it: their mistakes, and the forms of their answers. */
+export function withOwnCourses(content: LanguageContent, own: OwnCourses): LanguageContent {
+  const forms = toKnownForms(formsOfUnits(own.units, content.lang), content.lang);
+  return {
+    ...content,
+    own,
+    tags: new Map([...content.tags, ...own.tags.map((tag) => [tag.id, tag] as const)]),
+    knownForms: new Set([...content.knownForms, ...forms]),
+  };
+}
+
+/** Everything that can be asked: the units of our course, then the parts of the own ones. */
+export function unitsOf(content: LanguageContent): readonly Unit[] {
+  return [...(coursePackOf(content)?.units ?? []), ...content.own.units];
 }

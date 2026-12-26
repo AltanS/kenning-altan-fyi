@@ -7,6 +7,7 @@ import type { TFunction } from 'i18next';
 
 import type { ExplainLang } from '#app/lib/lang';
 import { partOf, type PlanPart, type StepReason, type Today, type Unit } from '#app/lib/tutor/types';
+import { ownCourseOf, type OwnCourses } from '../own/own-courses';
 import { countText, type WordsAndRules } from '../text/count-text';
 
 export interface PlanLineText {
@@ -22,7 +23,9 @@ export interface PlanLineText {
 
 export interface PlanLinesInput {
   today: Pick<Today, 'card' | 'full'>;
+  /** Of our course, and the parts of the own courses. */
   units: readonly Unit[];
+  own: OwnCourses;
   explainIn: ExplainLang;
   /** The name of the learned language in the language of the interface. */
   language: string;
@@ -61,7 +64,17 @@ function newUnitOf({ today, units }: PlanLinesInput): Unit | null {
   return units.find((unit) => unit.id === unitId) ?? null;
 }
 
-function whyText(reason: StepReason, { steps, units, explainIn, t }: PlanLinesInput & { steps: number }): string {
+/** The title of a course can end with a full stop or a question mark of its own. */
+const CLOSING = /[.!?…\s]+$/u;
+
+/** The learner chose the course, so its name says more than "the next rule". null for a rule of our course. */
+function ownWhy(unitId: string, { own, t }: PlanLinesInput): string | null {
+  const course = ownCourseOf(own, { id: unitId })?.course;
+  return course === undefined ? null : t('why.own', { title: course.title.replace(CLOSING, '') });
+}
+
+function whyText(reason: StepReason, input: PlanLinesInput & { steps: number }): string {
+  const { steps, units, explainIn, t } = input;
   switch (reason.kind) {
     case 'due':
       return t('why.due');
@@ -70,7 +83,7 @@ function whyText(reason: StepReason, { steps, units, explainIn, t }: PlanLinesIn
     case 'origin':
       return t(`why.${reason.origin.kind}`);
     case 'rule':
-      return reason.isNew ? t('why.nextRule') : t('why.course');
+      return ownWhy(reason.unitId, input) ?? (reason.isNew ? t('why.nextRule') : t('why.course'));
     case 'weak-spot': {
       const unit = units.find((candidate) => candidate.id === reason.unitId);
       return unit === undefined ? t('why.course') : t('why.weakSpot', { title: unit.title[explainIn] });

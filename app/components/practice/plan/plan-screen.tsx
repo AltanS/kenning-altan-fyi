@@ -25,6 +25,7 @@ import { Section } from '../ui/section';
 import { FirstDay, firstWay } from './first-day';
 import { LanguageSelect } from './language-select';
 import { LookUpButton } from './look-up-button';
+import { MoreCourses } from './more-courses';
 import { PickLanguage } from './pick-language';
 import { PlanCard, PlanHead, TEXT_LINK } from './plan-card';
 import { planLineTexts } from './plan-lines';
@@ -167,7 +168,8 @@ function Day(props: PageProps & { onReload: () => void }) {
       []
     : planLineTexts({
         today,
-        units: units.map(({ unit }) => unit),
+        units: [...units.map(({ unit }) => unit), ...page.own.units],
+        own: page.own,
         explainIn: setup.explainIn,
         language: languageName(lang, i18n.language),
         t,
@@ -200,6 +202,7 @@ function Day(props: PageProps & { onReload: () => void }) {
       )}
       {hasCourseSection && <CourseSection {...props} onReload={onReload} />}
       <TalkSection page={page} setup={setup} />
+      <MoreCourses lang={lang} />
       <p className="mt-8 text-xs text-muted-foreground">{t(storedNote(hint))}</p>
     </>
   );
@@ -216,7 +219,14 @@ function PlanBody({ setup }: { setup: LearnerSetup }) {
   const loaded = useLanguageContent(setup.lang);
   const { content, reload } = loaded;
   useCourseArrival(loaded);
-  if (setup.lang === null) return <PickLanguage setup={setup} />;
+  if (setup.lang === null) {
+    return (
+      <>
+        <PickLanguage setup={setup} />
+        <MoreCourses lang={null} />
+      </>
+    );
+  }
   return content === null ?
       <ContentLoading />
     : <PlanOf key={setup.lang} content={content} setup={setup} onReload={reload} />;

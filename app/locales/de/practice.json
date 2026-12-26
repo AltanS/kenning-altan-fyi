@@ -39,7 +39,8 @@
     "weakSpot": "Gehört zu {{title}}",
     "ownSentence": "Ein Satz von deiner Seite",
     "bank": "Ein Satz mit einem deiner Wörter",
-    "pageOnly": "Von deiner Seite"
+    "pageOnly": "Von deiner Seite",
+    "own": "Aus {{title}}"
   },
   "topic": {
     "body": "Körper",
@@ -86,7 +87,8 @@
     "weakSpot": "Noch ein Blick auf {{title}}.",
     "unit": "Mit einer Regel, die du schon kennst.",
     "ownSentence": "Du hast ihn auf deiner Seite geschrieben.",
-    "bank": "Mit einem deiner Wörter."
+    "bank": "Mit einem deiner Wörter.",
+    "own": "Aus {{title}}."
   },
   "readRule": "Erst die Regel lesen",
   "comesOnce": "Was nicht klappt, kommt am Ende einmal wieder.",

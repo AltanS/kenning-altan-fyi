@@ -15,6 +15,7 @@ import type { AnswerTask } from '../check-answer';
 import type { WordView } from '../task';
 import { splitGap } from '../word-view';
 import { AnswerActions } from './actions';
+import { CueLine } from './cue-line';
 import { hintText } from './hint-text';
 import { InkField, type InkKind } from './ink-field';
 import { LetterKeys, type Field } from './letter-keys';
@@ -75,7 +76,6 @@ function WordInSentence({ word, lang }: { word: WordView; lang: Lang }) {
 }
 
 function GapSentence({ item, lang, field }: { item: GapItem; lang: Lang; field: ReactNode }) {
-  const { t } = useTranslation('session');
   const { before, after } = splitGap(item.sentence);
   const mode = resolveAnswerMode(item, lang);
   const isStemPrinted = mode.mode === 'ending';
@@ -89,14 +89,7 @@ function GapSentence({ item, lang, field }: { item: GapItem; lang: Lang; field: 
         </span>
         {after}
       </p>
-      {!isStemPrinted && item.cue !== undefined && (
-        <p className="text-sm text-muted-foreground">
-          {item.open === true ? t('cueLetter') : t('cueWord')}{' '}
-          <Target lang={lang} className="text-foreground">
-            {item.cue}
-          </Target>
-        </p>
-      )}
+      {!isStemPrinted && item.cue !== undefined && <CueLine cue={item.cue} isLetter={item.open === true} lang={lang} />}
     </>
   );
 }
@@ -255,7 +248,7 @@ export function TypedExercise(props: TypedExerciseProps) {
       {!isAnswered && <LetterKeys lang={lang} fieldRef={fieldRef} onChange={setText} />}
       <div id={noteId} aria-live="polite">
         {!isAnswered && isHinted && <Hint text={hintText(task, { lang, explainIn: setup.explainIn, t })} lang={lang} />}
-        {!isAnswered && nudge !== null && <NudgeText reason={nudge} lang={lang} />}
+        {!isAnswered && nudge !== null && <NudgeText reason={nudge} lang={lang} explainIn={setup.explainIn} />}
       </div>
       {!isAnswered && <AnswerActions canCheck isHinted={isHinted} onHint={askHint} onReveal={onReveal} />}
     </form>

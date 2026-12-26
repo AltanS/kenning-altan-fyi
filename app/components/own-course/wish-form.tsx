@@ -2,11 +2,11 @@
 import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { OpenCourseFile } from '#app/components/practice/own/open-course-file';
 import { TextButton } from '#app/components/practice/ui/text-link';
 import { Button } from '#app/components/ui/button';
 import { maker } from '#app/lib/own-course/client';
 import { MAKE_PATH } from '#app/lib/own-course/addresses';
-import { readCourseFile } from '#app/lib/own-course/course-file';
 import { wishDraft, type WishDraft } from '#app/lib/own-course/wish-draft';
 import type { Account } from '#app/lib/own-course/worker/protocol';
 import type { MakerProblem } from '#app/lib/own-course/problem';
@@ -16,7 +16,6 @@ import { InkTextarea } from './ink-textarea';
 import { ModelFacts } from './model-facts';
 import type { ModelChoice } from './use-choice';
 import { useConnect } from './use-connect';
-import { useKeep } from './use-keep';
 import { usePrice } from './use-maker';
 import { WhoWrites } from './who-writes';
 import { faultOf, WISH_MAX, wishFrom, type WishFault } from './wish';
@@ -35,12 +34,11 @@ export interface WishFormProps {
 }
 
 export function WishForm({ draft, setup, account, accountProblem, choice, onSent }: WishFormProps) {
-  const { t } = useTranslation(['own', 'settings', 'states']);
+  const { t } = useTranslation('own');
   const fieldId = useId();
   const price = usePrice(choice.models);
   const { connect, failed, isLeaving } = useConnect({ back: MAKE_PATH, stay: choice.stay });
-  const { keep, hasFailed } = useKeep(() => wishDraft.clear());
-  const [fault, setFault] = useState<WishFault | 'file' | null>(null);
+  const [fault, setFault] = useState<WishFault | null>(null);
   const wish = wishFrom(draft, setup);
 
   /** True when the wish can go. */
@@ -56,16 +54,7 @@ export function WishForm({ draft, setup, account, accountProblem, choice, onSent
     onSent();
   }
 
-  async function openFile(file: File): Promise<void> {
-    const read = readCourseFile(await file.text());
-    if (!read.ok) {
-      setFault('file');
-      return;
-    }
-    await keep(read.course);
-  }
-
-  const faultText = { empty: t('wishEmpty'), long: t('wishLong', { max: WISH_MAX }), file: t('settings:importNotOurs') } as const;
+  const faultText = { empty: t('wishEmpty'), long: t('wishLong', { max: WISH_MAX }) } as const;
 
   return (
     <>
@@ -76,7 +65,7 @@ export function WishForm({ draft, setup, account, accountProblem, choice, onSent
       <InkTextarea
         id={fieldId}
         value={draft.request}
-        aria-invalid={fault === 'empty' || fault === 'long'}
+        aria-invalid={fault !== null}
         onChange={(event) => {
           setFault(null);
           wishDraft.change({ request: event.target.value });
@@ -86,11 +75,6 @@ export function WishForm({ draft, setup, account, accountProblem, choice, onSent
       {fault !== null && (
         <p role="alert" className="mt-2 text-sm">
           {faultText[fault]}
-        </p>
-      )}
-      {hasFailed && (
-        <p role="alert" className="mt-2 text-sm">
-          {t('states:notSaved')}
         </p>
       )}
       {draft.request === '' && wish.lang === 'tr' && (
@@ -113,6 +97,9 @@ export function WishForm({ draft, setup, account, accountProblem, choice, onSent
             </Button>
           </div>
           <p className="mt-3 max-w-[60ch] text-xs text-muted-foreground">{t('wishGoes')}</p>
+          <div className="mt-3">
+            <OpenCourseFile />
+          </div>
         </>
       ) : (
         <WhoWrites
@@ -123,7 +110,6 @@ export function WishForm({ draft, setup, account, accountProblem, choice, onSent
           onPaste={() => {
             if (check()) wishDraft.change({ isPasting: true });
           }}
-          onFile={(file) => void openFile(file)}
         />
       )}
     </>

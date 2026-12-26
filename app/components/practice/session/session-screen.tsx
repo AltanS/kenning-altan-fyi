@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { useSearchParams } from 'react-router';
 
+import type { Lang } from '#app/lib/lang';
 import { useLanguageContent } from '../content/use-language-content';
-import { langOfUnit } from '../course/unit-lang';
 import { setupFor, type LearnerSetup } from '../learner/learner-setup';
 import { useLearner } from '../learner/use-learner';
+import { useUnitLang } from '../own/use-unit-lang';
 import { ContentLoading } from '../ui/content-loading';
 import { RuledLines } from '../ui/ruled';
 import { NothingHere } from './end-card';
@@ -19,11 +20,9 @@ export function sessionRequest(search: URLSearchParams): SessionRequest {
   return { kind: 'plan', isShort: search.get('plan') === 'short' };
 }
 
-function SessionOf({ setup }: { setup: LearnerSetup }) {
+function SessionIn({ lang, setup }: { lang: Lang | null; setup: LearnerSetup }) {
   const [search, setSearch] = useSearchParams();
   const [round, setRound] = useState(0);
-  const request = sessionRequest(search);
-  const lang = request.kind === 'unit' ? langOfUnit(request.unitId) : setup.lang;
   const { content } = useLanguageContent(lang);
   if (lang === null) {
     return (
@@ -45,7 +44,7 @@ function SessionOf({ setup }: { setup: LearnerSetup }) {
   return (
     <SessionPage
       key={`${round} ${search.toString()}`}
-      request={request}
+      request={sessionRequest(search)}
       content={content}
       setup={setupFor(setup, lang)}
       onAgain={again}
@@ -53,7 +52,17 @@ function SessionOf({ setup }: { setup: LearnerSetup }) {
   );
 }
 
+function UnitSession({ unitId, setup }: { unitId: string; setup: LearnerSetup }) {
+  const found = useUnitLang(unitId);
+  return found === null ? <ContentLoading /> : <SessionIn lang={found.lang} setup={setup} />;
+}
+
 export function SessionScreen() {
+  const [search] = useSearchParams();
   const setup = useLearner();
-  return setup === null ? <RuledLines /> : <SessionOf key={setup.lang} setup={setup} />;
+  const request = sessionRequest(search);
+  if (setup === null) return <RuledLines />;
+  return request.kind === 'unit' ?
+      <UnitSession key={request.unitId} unitId={request.unitId} setup={setup} />
+    : <SessionIn key={setup.lang} lang={setup.lang} setup={setup} />;
 }

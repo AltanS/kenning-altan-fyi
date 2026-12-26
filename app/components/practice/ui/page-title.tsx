@@ -3,9 +3,19 @@ import { ArrowLeft } from 'lucide-react';
 
 import { Link } from '#app/components/link';
 import { Button } from '#app/components/ui/button';
+import type { Lang } from '#app/lib/lang';
+import { cn } from '#app/lib/utils';
+
+export interface PageTitleProps {
+  backTo: string;
+  backLabel: string;
+  /** The language of a title that a model wrote. It stands in the text face, since the display face has no ş, ğ and İ. */
+  writtenIn?: Lang;
+  children: ReactNode;
+}
 
 /** The name of a screen below Practice, with the way back beside it. */
-export function PageTitle({ backTo, backLabel, children }: { backTo: string; backLabel: string; children: ReactNode }) {
+export function PageTitle({ backTo, backLabel, writtenIn, children }: PageTitleProps) {
   return (
     <div className="-ml-3 flex items-center gap-1">
       <Button asChild variant="ghost" className="size-11 shrink-0">
@@ -13,7 +23,15 @@ export function PageTitle({ backTo, backLabel, children }: { backTo: string; bac
           <ArrowLeft aria-hidden="true" className="size-4" />
         </Link>
       </Button>
-      <h2 className="min-w-0 font-display text-xl font-semibold tracking-tight">{children}</h2>
+      <h2
+        lang={writtenIn}
+        className={cn(
+          'min-w-0 text-xl font-semibold tracking-tight wrap-anywhere',
+          writtenIn === undefined && 'font-display',
+        )}
+      >
+        {children}
+      </h2>
     </div>
   );
 }

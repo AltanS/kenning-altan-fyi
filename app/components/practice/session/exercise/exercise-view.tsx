@@ -70,6 +70,7 @@ export function ExerciseView({
         lang={lang}
         setup={setup}
         isHinted={isHinted}
+        nudge={nudge}
         isAnswered={isAnswered}
         onCheck={onCheck}
         onHint={onHint}

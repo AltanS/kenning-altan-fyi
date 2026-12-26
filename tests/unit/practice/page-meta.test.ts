@@ -7,10 +7,13 @@ import { APP_NAME } from '#app/lib/app-name';
 import { meta as plan } from '#app/routes/practice';
 import { meta as course } from '#app/routes/practice.course';
 import { meta as unit } from '#app/routes/practice.course.$unitId';
+import { meta as ownCourse } from '#app/routes/practice.own.$id';
+import { meta as ownPart } from '#app/routes/practice.own.$id.$part';
+import { meta as ownDialogue } from '#app/routes/practice.own.$id.dialogue';
 import { meta as session } from '#app/routes/practice.session';
 import { meta as talk } from '#app/routes/practice.talk.$sceneId';
 
-const PAGES = [plan, course, unit, session, talk];
+const PAGES = [plan, course, unit, session, talk, ownCourse, ownPart, ownDialogue];
 
 function tagsOf(meta: MetaFunction, language: string): MetaDescriptor[] {
   const match = {

@@ -1,9 +1,9 @@
 /** "Who writes it?": the two ways for a learner with no model, and the two links under them. */
-import { useRef, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { Link } from '#app/components/link';
-import { TextButton } from '#app/components/practice/ui/text-link';
+import { OpenCourseFile } from '#app/components/practice/own/open-course-file';
 import { Button } from '#app/components/ui/button';
 import type { PriceGuess } from '#app/lib/own-course/estimate';
 import type { MakerProblem } from '#app/lib/own-course/problem';
@@ -29,13 +29,11 @@ export interface WhoWritesProps {
   isLeaving: boolean;
   onConnect: () => void;
   onPaste: () => void;
-  onFile: (file: File) => void;
 }
 
-export function WhoWrites({ price, problem, isLeaving, onConnect, onPaste, onFile }: WhoWritesProps) {
+export function WhoWrites({ price, problem, isLeaving, onConnect, onPaste }: WhoWritesProps) {
   const { t } = useTranslation(['own', 'settings']);
   const money = useMoney();
-  const fileRef = useRef<HTMLInputElement>(null);
   return (
     <>
       <section className="mt-8">
@@ -59,18 +57,7 @@ export function WhoWrites({ price, problem, isLeaving, onConnect, onPaste, onFil
         <Link to="/practice/shared" className="inline-flex min-h-11 items-center text-sm underline underline-offset-4 hover:no-underline">
           {t('wayOthers')}
         </Link>
-        <TextButton onClick={() => fileRef.current?.click()}>{t('wayFile')}</TextButton>
-        <input
-          ref={fileRef}
-          type="file"
-          accept="application/json,.json"
-          className="hidden"
-          onChange={(event) => {
-            const [file] = event.target.files ?? [];
-            event.target.value = '';
-            if (file !== undefined) onFile(file);
-          }}
-        />
+        <OpenCourseFile />
       </div>
     </>
   );

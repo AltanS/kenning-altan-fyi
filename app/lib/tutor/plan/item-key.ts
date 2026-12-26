@@ -8,6 +8,14 @@ export function langOfKey(itemKey: string): Lang | null {
   return isLang(code) ? code : null;
 }
 
+const OWN = 'own';
+
+/** The course and the part behind "own:<course id>:<part id>". null for a unit of our courses. */
+export function ownPartOf(unitId: string): { courseId: string; partId: string } | null {
+  const [kind, courseId = '', ...partId] = unitId.split(':');
+  return kind === OWN && partId.length > 0 ? { courseId, partId: partId.join(':') } : null;
+}
+
 /** Everything behind the language: the id of a part of an own course has colons in it, "own:<course id>:<part id>". */
 export function unitIdOfKey(skillItemKey: string): string {
   const [kind, lang, ...unitId] = skillItemKey.split(':');

@@ -92,6 +92,7 @@
   "gotIt": "Verstanden",
   "closeRule": "Zurück zur Übung",
   "endUnitTitle": "Das war es mit dieser Einheit.",
+  "endPartTitle": "Das war es mit diesem Teil.",
   "toPractice": "Zurück zum Üben",
   "back": "Üben",
   "lineRight": "richtig",
@@ -166,5 +167,9 @@
   },
   "metaTitle": "Übungen",
   "metaDescription": "Kurze Aufgaben, eine nach der anderen. Jede Antwort wird sofort gespeichert.",
-  "chooseSentence": "Wähle den passenden Satz"
+  "chooseSentence": "Wähle den passenden Satz",
+  "situation": "Situation:",
+  "exerciseWrong": "Diese Übung ist fehlerhaft",
+  "takenOut": "Aus dem Kurs entfernt.",
+  "takeOutLast": "Ein Teil braucht {{min}} Übungen. Diese Übung ist beim Training ausgeblendet. Lass den Teil neu schreiben, um sie zu ersetzen."
 }

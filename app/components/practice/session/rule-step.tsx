@@ -4,8 +4,10 @@ import { useTranslation } from 'react-i18next';
 import { Button } from '#app/components/ui/button';
 import type { Lang } from '#app/lib/lang';
 import type { Unit } from '#app/lib/tutor/types';
+import { cn } from '#app/lib/utils';
 import { RuleBody } from '../course/rule-body';
 import type { LearnerSetup } from '../learner/learner-setup';
+import { titleFace } from '../own/title-face';
 import { ExplainText } from '../text/explain-text';
 import { ActionRow, MAIN_ACTION } from './exercise/actions';
 
@@ -38,7 +40,8 @@ export function RuleStep({
       <h2
         ref={headRef}
         tabIndex={-1}
-        className="mt-2 mb-3 font-display text-xl font-semibold tracking-tight outline-none"
+        lang={explainIn}
+        className={cn('mt-2 mb-3 text-xl font-semibold tracking-tight outline-none', titleFace(unit.id))}
       >
         {unit.title[explainIn]}
       </h2>

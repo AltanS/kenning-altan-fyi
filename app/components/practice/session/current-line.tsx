@@ -5,17 +5,20 @@ import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
 
 import { resolveAnswerMode } from '#app/lib/tutor/exercise/answer-mode';
-import { coursePackOf, type LanguageContent } from '../content/language-content';
+import { unitsOf, type LanguageContent } from '../content/language-content';
 import { pickGloss, type LearnerSetup } from '../learner/learner-setup';
+import { isByOthers, ownCourseOf, setupForCourse } from '../own/own-courses';
+import { OwnExerciseNote } from '../own/own-exercise-note';
 import { languageName } from '../text/language-name';
 import { reasonText } from '../text/reason-text';
 import { SentenceAuthors } from '../text/sentence-authors';
 import { TextButton } from '../ui/text-link';
 import { AfterAnswer } from './after-answer';
 import { ExerciseView } from './exercise/exercise-view';
+import { SituationLine } from './exercise/situation-line';
 import { RuleStep } from './rule-step';
 import type { StartedSession } from './start-session';
-import type { Entry, Task } from './task';
+import { unitOf, type Entry, type Task } from './task';
 import type { Session } from './use-session';
 import { useReadBack } from './use-read-back';
 import { VerdictNote } from './verdict';
@@ -52,11 +55,11 @@ function LineHead({
   const isStemPrinted =
     task.kind === 'exercise' && task.item.type === 'gap' && resolveAnswerMode(task.item, lang).mode === 'ending';
   const kind = kindText(task, { language: languageName(lang, i18n.language), isStemPrinted, t });
-  const units = coursePackOf(content)?.units ?? [];
-  const from =
-    reason === null || task.kind === 'rule' ?
-      null
-    : reasonText(reason, { today, uiLanguage: i18n.language, explainIn: setup.explainIn, units, t: tPractice });
+  const ownTitle = ownCourseOf(content.own, unitOf(task))?.course.title ?? null;
+  const context = { today, uiLanguage: i18n.language, explainIn: setup.explainIn, units: unitsOf(content), ownTitle };
+  // A rule of our course needs no word about where it is from. One of an own course says which course it is.
+  const isPlain = reason === null || (task.kind === 'rule' && ownTitle === null);
+  const from = isPlain ? null : reasonText(reason, { ...context, t: tPractice });
   return (
     <p className="flex flex-wrap items-baseline gap-x-2">
       <span className="text-sm font-semibold">{isRepeat ? `${t('again')}: ${kind}` : kind}</span>
@@ -69,16 +72,18 @@ export interface CurrentLineProps {
   session: Session;
   entry: Entry;
   started: StartedSession;
-  content: LanguageContent;
   setup: LearnerSetup;
 }
 
-export function CurrentLine({ session, entry, started, content, setup }: CurrentLineProps) {
+export function CurrentLine({ session, entry, started, setup: learner }: CurrentLineProps) {
   const { t } = useTranslation('session');
+  const { content } = started;
   const { state, act } = session;
   const { shown, isHinted, nudge } = state;
   const { task } = entry;
   const { lang } = content;
+  const own = ownCourseOf(content.own, unitOf(task));
+  const setup = setupForCourse(learner, own);
 
   const isUnchecked = shown?.kind === 'not-checked' && task.kind === 'exercise';
   const readBack = useReadBack({ text: isUnchecked ? shown.feedback.given : null, from: lang, to: setup.glossLang });
@@ -119,9 +124,14 @@ export function CurrentLine({ session, entry, started, content, setup }: Current
 
   const isAnswered = shown !== null;
   const gloss = task.kind === 'exercise' ? pickGloss(task.item.gloss, setup) : null;
+  const ownNote =
+    own === null || task.kind !== 'exercise' ? null : <OwnExerciseNote own={own} task={task} hide={act.hideExercise} />;
+  // In a course of the learner's own a wrong exercise is taken out, so hiding it needs no line of its own.
+  const canHide = own === null || isByOthers(own);
   return (
     <>
       {head}
+      {task.kind === 'exercise' && <SituationLine item={task.item} lang={lang} explainIn={setup.explainIn} />}
       <ExerciseView
         task={task}
         shown={shown}
@@ -148,7 +158,8 @@ export function CurrentLine({ session, entry, started, content, setup }: Current
           onNext={act.goOn}
           onJudge={act.judge}
           onRedo={act.redo}
-          onRemove={remove}
+          onRemove={canHide ? remove : undefined}
+          ownNote={ownNote}
         />
       )}
     </>

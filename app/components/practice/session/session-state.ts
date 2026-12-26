@@ -54,6 +54,9 @@ export interface SessionStart {
   asked: ReadonlySet<string>;
 }
 
+/** An empty field is no try. An answer that is right, but not the one asked for, may be followed by a near one. */
+const countsAsNudge = (reason: NudgeReason): boolean => !(reason instanceof Object) && reason !== 'empty';
+
 const FRESH = { isHinted: false, nudge: null, isNudged: false, shown: null } as const;
 
 export function openSession(start: SessionStart): SessionState {
@@ -112,7 +115,7 @@ export function sessionReducer(state: SessionState, action: SessionAction): Sess
   switch (action.type) {
     case 'nudge':
       // An empty field is no answer, so it does not use up the second look.
-      return { ...state, nudge: action.reason, isNudged: state.isNudged || action.reason !== 'empty' };
+      return { ...state, nudge: action.reason, isNudged: state.isNudged || countsAsNudge(action.reason) };
     case 'hint':
       return { ...state, isHinted: true, nudge: null };
     case 'verdict':

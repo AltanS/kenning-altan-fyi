@@ -86,7 +86,7 @@ export async function solveMany(store: Store, page: OpenPage, count: number, now
 export async function finish(
   store: Store,
   page: OpenPage,
-  { from = content(), now = NOW }: Omit<OpenOptions, 'request'> = {},
+  { from = page.started.content, now = NOW }: Omit<OpenOptions, 'request'> = {},
 ): Promise<EndFacts> {
   const { started, state } = page;
   const end = await solveMany(store, page, state.queue.length - state.index, now);
