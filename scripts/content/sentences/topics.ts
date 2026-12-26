@@ -43,10 +43,10 @@ const BLOCKED = {
 
 // "yok" alone is everyday Turkish ("Zamanım yok"), only "yok et" destroys.
 const PHRASES = {
-  en: ['like girls', 'like your body', 'nice body', 'like balls', 'some bodies'],
+  en: ['like girls', 'like your body', 'nice body', 'like balls', 'some bodies', 'touch my body', 'show me the body', 'throat was cut'],
   de: ['danke ab', 'mag mädchen', 'du gras'],
-  es: ['ojo por ojo'],
-  tr: ['yok et', 'kötü bir dil', 'güzel vücudun', 'güzel bir vücudu', 'çok içti', 'biraz içti'],
+  es: ['ojo por ojo', 'tan judía'],
+  tr: ['yok et', 'kötü bir dil', 'güzel vücudun', 'güzel bir vücudu', 'çok içti', 'biraz içti', 'vücutta hayat yok', 'mükemmel bir vücudu'],
 } satisfies Record<Lang, string[]>;
 
 const PATTERNS = new Map(

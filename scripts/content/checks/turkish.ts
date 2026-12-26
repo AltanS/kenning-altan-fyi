@@ -8,6 +8,8 @@ import type { ExerciseItem, FormItem, Unit } from '#app/lib/tutor/types';
 import { keysOf, rightSentences, wordsOf, type PlacedItem } from '../items';
 import type { Corpus } from '../load';
 import { collector, type Finding, type Say } from '../report';
+import { ACCEPTED_WORDS } from '../zemberek/accepted';
+import { checkAccepted } from './accepted';
 import { phraseTexts } from './phrases';
 import { formWord, headOfLemma, holds, type Claim } from '../zemberek/claim';
 import { holdsQuestion, questionWords } from '../zemberek/question';
@@ -99,6 +101,11 @@ function checkForms(corpus: Corpus, items: readonly PlacedItem[], morphology: Mo
   for (const { file, value, isTarget } of corpus.concepts) {
     if (!isTarget) continue;
     for (const concept of value) {
+      const accepted = ACCEPTED_WORDS.find((word) => word.id === concept.id);
+      if (accepted !== undefined) {
+        checkAccepted({ concept, word: accepted, say: collector('forms', file, into) }, morphology);
+        continue;
+      }
       for (const [slot, form] of Object.entries(concept.words.tr.forms)) {
         const wanted = slotMorphemes(slot);
         if (wanted === null) collector('forms', file, into)(concept.id, `slot ${slot} cannot be checked`);

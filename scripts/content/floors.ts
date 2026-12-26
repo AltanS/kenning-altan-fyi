@@ -4,9 +4,10 @@
  */
 import type { Concept, Phrase, SentenceRow } from '#app/lib/dictionary/contracts';
 import type { Lang } from '#app/lib/lang';
+import { COURSE_FLOOR } from '#app/lib/page/learning';
 import type { Unit } from '#app/lib/tutor/types';
 
-export const FLOOR = { units: 8, itemsPerUnit: 16, concepts: 800, topics: 6, sentenceShare: 0.6, scenes: 4, phrases: 200 } as const;
+export const FLOOR = { ...COURSE_FLOOR, concepts: 800, topics: 6, sentenceShare: 0.6, scenes: 4, phrases: 200 } as const;
 export const TARGET = { units: 12, itemsPerUnit: 24, concepts: 1500, topics: 12, sentenceShare: 0.8, scenes: 8, phrases: 200 } as const;
 
 export interface Shortfall {

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
 import type { Concept } from '../../../app/lib/dictionary/contracts.ts';
-import { buildBank, type Exports } from '../../../scripts/content/sentences/bank.ts';
+import { bankFile, buildBank, type Exports } from '../../../scripts/content/sentences/bank.ts';
 import { sentenceProblem } from '../../../scripts/content/sentences/filters.ts';
 import { topicProblem } from '../../../scripts/content/sentences/topics.ts';
 import { concept } from './harness.ts';
@@ -47,6 +47,15 @@ describe('the sentence bank', () => {
 
   it('keeps a bounded number of sentences per concept', async () => {
     assert.deepEqual(await buildBank({ ...INPUT, perConcept: 0 }), []);
+  });
+
+  it('takes a sentence per concept away until the file fits', async () => {
+    const two: Exports = { ...EXPORTS, links: (from, to) => lines(from === 'de' && to === 'en' ? ['1\t11', '7\t11'] : []) };
+    const all = await buildBank({ ...INPUT, exports: two });
+    assert.equal(all.length, 2);
+    const small = await buildBank({ ...INPUT, exports: two, maxBytes: Buffer.byteLength(bankFile(all)) - 1 });
+    assert.deepEqual(small, all.slice(0, 1));
+    assert.deepEqual(await buildBank({ ...INPUT, exports: two, maxBytes: 1 }), []);
   });
 
   it('leaves out what a teacher would not show a beginner, as whole words only', () => {

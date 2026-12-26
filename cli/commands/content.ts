@@ -19,7 +19,7 @@ import { phraseReviewPage, reviewPage } from '../../scripts/content/review/page'
 import { loadCorpus } from '../../scripts/content/load';
 import { buildContentPacks, writeContentPacks } from '../../scripts/content/pack/build';
 import { eligible } from '../../scripts/content/pack/eligible';
-import { buildBank } from '../../scripts/content/sentences/bank';
+import { bankFile, buildBank } from '../../scripts/content/sentences/bank';
 import { proofread } from '../../scripts/content/sentences/proofread';
 import { downloadExports, exportsIn } from '../../scripts/content/sentences/tatoeba-files';
 import { formatResult, markSolved, redReasons, writeChecks } from '../../scripts/content/results';
@@ -204,7 +204,7 @@ async function sentences(lang: string, flags: SentenceFlags): Promise<void> {
   const directory = join(flags.content, 'sentences');
   mkdirSync(directory, { recursive: true });
   const file = join(directory, `${lang}.jsonl`);
-  writeFileSync(file, rows.map((row) => `${JSON.stringify(row)}\n`).join(''));
+  writeFileSync(file, bankFile(rows));
   console.log(`${file}: ${rows.length} sentences, ${found.length - rows.length} rejected by the language tools`);
 }
 
