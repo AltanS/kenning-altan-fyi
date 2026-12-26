@@ -136,6 +136,7 @@ export const conceptSchema = z.strictObject({
   band: z.union([z.literal(1), z.literal(2), z.literal(3)]),
   pos: z.enum(['noun', 'verb', 'adj', 'adv', 'phrase', 'function']),
   hint: perLang(text).optional(),
+  notes: z.partialRecord(langSchema, perLang(text)).optional(),
   words: perLang(wordSchema),
   example: perLang(text),
   exampleForm: perLang(text),

@@ -1,6 +1,7 @@
 import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { LangNotes } from '#app/components/lang-notes';
 import { AnswerCard } from '#app/components/page/answer-card';
 import { CopyButton, ListenButton } from '#app/components/page/icon-button';
 import { PracticeFoot } from '#app/components/page/practice-foot';
@@ -53,6 +54,7 @@ function MeaningPick({ senses, picked, lang, into, onPick }: PickProps) {
               {sense.gloss}
             </span>
             {sense.hint !== null && <span className="text-sm text-muted-foreground"> {sense.hint}</span>}
+            <LangNotes notes={sense.notes} />
             {sense.example !== null && (
               <>
                 <span lang={lang} className="block">

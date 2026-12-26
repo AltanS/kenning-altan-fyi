@@ -82,12 +82,17 @@ export function buildConcept(row: InventoryRow, entry: Entry): Concept {
   for (const lang of LANGS) {
     if (entry.example[lang].split('*').length !== 3) throw new Error(row.id + ' ' + lang + ': the example needs one word between two stars');
   }
-  const hint = hintOf(row);
-  const head = { id: row.id, topic: row.topic, band: row.band, pos: row.pos };
-  const body = {
+  const concept: Concept = {
+    id: row.id,
+    topic: row.topic,
+    band: row.band,
+    pos: row.pos,
     words: each((lang) => buildWord(lang, row, entry)),
     example: each((lang) => entry.example[lang].replaceAll('*', '')),
     exampleForm: each((lang) => STARRED.exec(entry.example[lang])?.[1] ?? ''),
   };
-  return hint === undefined ? { ...head, ...body } : { ...head, hint, ...body };
+  const hint = hintOf(row);
+  if (hint !== undefined) concept.hint = hint;
+  if (Object.keys(entry.langNotes).length > 0) concept.notes = entry.langNotes;
+  return concept;
 }

@@ -58,6 +58,27 @@ describe('entries', () => {
   });
 });
 
+describe('a note about one language', () => {
+  const NOTED = ENTRY + 'tr note: My key: {anahtarım} | Mein Schlüssel: {anahtarım} | Mi llave: {anahtarım} | Benimki: {anahtarım}\n';
+  const problems = (from: string, to: string): string => {
+    assert.ok(NOTED.includes(from));
+    return checkConcepts([build(NOTED.replace(from, () => to))]).join('\n');
+  };
+
+  it('is kept with the language it is about, and only there', () => {
+    assert.equal(build(ENTRY).notes, undefined);
+    const { notes } = build(NOTED);
+    assert.deepEqual(Object.keys(notes ?? {}), ['tr']);
+    assert.equal(notes?.tr?.de, 'Mein Schlüssel: {anahtarım}');
+    assert.deepEqual(checkConcepts([build(NOTED)]), []);
+  });
+  it('needs the texts of all four languages', () => assert.throws(() => build(NOTED.replace(' | Benimki: {anahtarım}', '')), /a note has four texts/u));
+  it('needs a language that there is', () => assert.throws(() => build(NOTED.replace('tr note', 'fr note')), /unknown or double/u));
+  it('cites the same words in every text', () => assert.match(problems('Mi llave: {anahtarım}', 'Mi llave: {anahtar}'), /key\.lock tr note, es: cites "anahtar"/u));
+  it('finds a brace that is left open', () => assert.match(problems('Mi llave: {anahtarım}', 'Mi llave: {anahtarım'), /tr note, es: a brace without its other half/u));
+  it('finds a long dash', () => assert.match(problems('My key:', 'My key —'), /tr note, en: a long dash/u));
+});
+
 describe('checkInventory', () => {
   const rows = readInventory();
   it('accepts the real inventory', () => assert.deepEqual(checkInventory(rows), []));

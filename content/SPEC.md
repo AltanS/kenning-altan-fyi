@@ -109,6 +109,7 @@ interface Concept {
   topic: TopicId; band: 1 | 2 | 3;
   pos: 'noun' | 'verb' | 'adj' | 'adv' | 'phrase' | 'function';
   hint?: Record<Lang, string>;   // needed when the word has two common meanings in any of the four languages
+  notes?: Partial<Record<Lang, Record<Lang, string>>>; // what only one language does with it, for its learners: notes.tr.en
   words: Record<Lang, Word>;
   example: Record<Lang, string>; // 4 sentences that mean the same
   exampleForm: Record<Lang, string>; // the form of the word in that sentence, exactly once

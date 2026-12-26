@@ -172,7 +172,7 @@ function InnerContent({ title, backTo, children }: { title?: string; backTo?: st
         <div className="flex w-full items-center gap-2.5 px-4">
           {/* Desktop only. Below md the drawer trigger beside it opens the same
               list, and two triggers for one sheet is one too many. */}
-          <SidebarTrigger className="-ml-1 hidden md:inline-flex" />
+          <SidebarTrigger className="-ml-1 hidden md:inline-flex pointer-coarse:size-11" />
           <Separator orientation="vertical" className="mr-2 hidden h-4 md:block" />
           <NavDrawer />
           <div className="flex flex-1 items-center justify-between">

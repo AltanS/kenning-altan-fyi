@@ -54,8 +54,8 @@ bad	first-words	1	adj	bad	schlecht	malo	kötü
 with	first-words	1	function	with	mit	con	ile				
 for	first-words	1	function	for	für	para	için	who gets it	wer es bekommt	quién lo recibe	kimin alacağını söyler
 of-course	first-words	1	phrase	of course	natürlich	claro	tabii	as an answer	als Antwort	como respuesta	cevap olarak
-be	first-words	1	function	be	sein	ser	olmak	who or what you are, in Turkish mostly an ending (doktorum)	wer oder was du bist, im Türkischen meist eine Endung (doktorum)	quién eres o cómo eres, en turco casi siempre una terminación (doktorum)	kim ya da nasıl olduğun, Türkçede çoğu zaman bir ek (doktorum)
-be.state	first-words	1	function	be	sein	estar	olmak	in a place, or how you feel now, in Turkish mostly an ending (evdeyim)	an einem Ort, oder wie es dir gerade geht, im Türkischen meist eine Endung (evdeyim)	en un lugar, o cómo te sientes ahora, en turco casi siempre una terminación (evdeyim)	bir yerde ya da şu anki hâlin, Türkçede çoğu zaman bir ek (evdeyim)
+be	first-words	1	function	be	sein	ser	olmak	who or what you are	wer oder was du bist	quién eres o cómo eres	kim ya da nasıl olduğun
+be.state	first-words	1	function	be	sein	estar	olmak	in a place, or how you feel now	an einem Ort, oder wie es dir gerade geht	en un lugar, o cómo te sientes ahora	bir yerde ya da şu anki hâlin
 have	first-words	1	function	have	haben	tener	var	a car or a brother, for example	zum Beispiel ein Auto oder einen Bruder	por ejemplo, un coche o un hermano	örneğin bir araba ya da bir kardeş
 can	first-words	1	function	can	können	poder	-ebilmek				
 must	first-words	1	function	must	müssen	tener que	zorunda olmak				

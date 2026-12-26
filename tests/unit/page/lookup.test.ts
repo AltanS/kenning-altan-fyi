@@ -1,11 +1,14 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 
+import { Senses } from '#app/components/page/word-layers';
 import type { WordAnswer, WordQuery } from '#app/lib/dictionary/contracts';
 import { createLexicon } from '#app/lib/dictionary/lexicon';
 import { createLookUpWord } from '#app/lib/dictionary/lookup';
 import type { Lang } from '#app/lib/lang';
-import { fakeServices, LEXICON } from './fixtures';
+import { concept, fakeServices, LEXICON } from './fixtures';
 
 const lexicon = createLexicon(LEXICON);
 const sources = (answer: WordAnswer): string[] => answer.layers.map((layer) => layer.source);
@@ -59,6 +62,48 @@ async function hintIn(app: Lang, query: WordQuery): Promise<string | null | unde
   const [layer] = (await lookUp(query)).layers;
   return layer?.source === 'list' ? layer.senses[0]?.hint : undefined;
 }
+
+const HAVE = concept({
+  id: 'have',
+  pos: 'function',
+  words: { en: 'have', de: 'haben', tr: 'var', es: 'tener' },
+  notes: {
+    tr: {
+      en: 'In Turkish {var} and an ending: {evim var}',
+      de: 'Im Türkischen {var} und eine Endung: {evim var}',
+      tr: 'Türkçede {var} ve bir ek: {evim var}',
+      es: 'En turco, {var} y una terminación: {evim var}',
+    },
+  },
+});
+
+/** The meanings of the word as the card draws them, for a reader of the app in `app`. */
+async function cardOf(app: Lang, query: WordQuery): Promise<string> {
+  const { lookUp } = fakeServices({
+    appLang: () => app,
+    lexiconPack: async () => ({ ...LEXICON, concepts: [HAVE] }),
+    script: { status: { state: 'unavailable' } },
+  });
+  const [layer] = (await lookUp(query)).layers;
+  assert.ok(layer?.source === 'list');
+  const { lang, into } = query;
+  return renderToStaticMarkup(createElement(Senses, { senses: layer.senses, lang, into }));
+}
+
+describe('a note about one language', () => {
+  it('is on the card when the word is in that language, or its meaning is, in the language of the app', async () => {
+    const said = /In Turkish <b lang="tr"[^>]*>var<\/b> and an ending: <b lang="tr"[^>]*>evim var<\/b>/;
+    assert.match(await cardOf('en', { surface: 'var', lang: 'tr', into: 'es' }), said);
+    assert.match(await cardOf('en', { surface: 'haben', lang: 'de', into: 'tr' }), said);
+    assert.match(await cardOf('de', { surface: 'var', lang: 'tr', into: 'es' }), /Im Türkischen/);
+  });
+
+  it('is not there for a reader of two other languages', async () => {
+    const card = await cardOf('en', { surface: 'haben', lang: 'de', into: 'es' });
+    assert.match(card, /tener/);
+    assert.doesNotMatch(card, /Turkish|evim/);
+  });
+});
 
 describe('looking a word up', () => {
   it('gives the layers in the order list, own file, guess, and keeps them apart', async () => {

@@ -2,6 +2,7 @@
 import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
 
+import { LangNotes } from '#app/components/lang-notes';
 import { Link } from '#app/components/link';
 import { OwnSource, SourceMark } from '#app/components/page/source-mark';
 import { useUnitTitle } from '#app/components/page/use-unit-title';
@@ -30,6 +31,7 @@ export function Senses({ senses, lang, into }: { senses: readonly ListSense[]; l
               {sense.gloss}
             </span>
             {sense.hint !== null && <span className="text-sm text-muted-foreground"> {sense.hint}</span>}
+            <LangNotes notes={sense.notes} />
             {sense.example !== null && (
               <span className="block text-sm">
                 <span lang={lang}>{plain(sense.example.target)}</span>{' '}

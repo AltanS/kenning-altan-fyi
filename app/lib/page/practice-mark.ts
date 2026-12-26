@@ -35,13 +35,21 @@ export async function readPractice(store: Store, rows: readonly LearnerItem[]): 
   return cards.filter((card) => card !== null);
 }
 
-/** The words that a day of practice would begin with. */
-async function newOn(planToday: PlanToday, at: number): Promise<ReadonlySet<string>> {
-  const { full } = await planToday(at);
-  return new Set(full.steps.flatMap((step) => (step.kind === 'meet-word' ? [step.itemKey] : [])));
+interface NewWords {
+  /** The words that the day of practice has yet to begin with. */
+  toMeet: ReadonlySet<string>;
+  /** Met on this day in a session that was stopped: only the first question about them is left. */
+  met: ReadonlySet<string>;
 }
 
-const NOTHING: ReadonlySet<string> = new Set();
+async function newOn(planToday: PlanToday, at: number): Promise<NewWords> {
+  const { full } = await planToday(at);
+  const toMeet = new Set(full.steps.flatMap((step) => (step.kind === 'meet-word' ? [step.itemKey] : [])));
+  const asked = full.steps.flatMap((step) => (step.kind === 'first-recall' ? [step.itemKey] : []));
+  return { toMeet, met: new Set(asked.filter((itemKey) => !toMeet.has(itemKey))) };
+}
+
+const NOTHING: NewWords = { toMeet: new Set(), met: new Set() };
 
 export interface PracticeInput {
   rows: readonly LearnerItem[];
@@ -62,13 +70,13 @@ export async function practiceStates({
     const keys = candidateKeys(row);
     return cards.filter((card) => keys.includes(card.itemKey));
   };
-  // Who looked a word up a minute ago has just seen it. It comes back tomorrow at the earliest.
+  // Who looked a word up a minute ago has just seen it. It comes back tomorrow at the earliest, unless a session of
+  // today has shown it: then its first question is still to come today.
   const isFresh = (row: LearnerItem): boolean => learningDay(row.addedAt) === today;
   const unmet = rows.filter((row) => cardsOf(row).length === 0);
-  const [newToday, newTomorrow] = await Promise.all([
-    unmet.every(isFresh) ? NOTHING : newOn(planToday, now),
-    unmet.length === 0 ? NOTHING : newOn(planToday, now + DAY_MS),
-  ]);
+  const [newToday, newTomorrow] = await Promise.all(
+    unmet.length === 0 ? [NOTHING, NOTHING] : [newOn(planToday, now), newOn(planToday, now + DAY_MS)],
+  );
 
   const stateOf = (row: LearnerItem): PracticeState => {
     const own = cardsOf(row);
@@ -76,8 +84,8 @@ export async function practiceStates({
     const due = Math.min(NEVER, ...own.map((card) => card.dueDay));
     if (due !== NEVER) return { state: 'in', inDays: Math.max(0, due - today) };
     const isIn = (plan: ReadonlySet<string>): boolean => candidateKeys(row).some((key) => plan.has(key));
-    if (!isFresh(row) && isIn(newToday)) return { state: 'in', inDays: 0 };
-    return isIn(newTomorrow) ? { state: 'in', inDays: 1 } : { state: 'waiting' };
+    if (isIn(newToday.met) || (!isFresh(row) && isIn(newToday.toMeet))) return { state: 'in', inDays: 0 };
+    return isIn(newTomorrow.toMeet) ? { state: 'in', inDays: 1 } : { state: 'waiting' };
   };
   return new Map(rows.map((row) => [row.id, stateOf(row)]));
 }

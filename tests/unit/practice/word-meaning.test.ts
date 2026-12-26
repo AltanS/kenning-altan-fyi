@@ -1,12 +1,20 @@
 /** What stands on a word card: the meaning of the sentence, in the one meaning language. */
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
+import { createElement, type ReactElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { I18nextProvider } from 'react-i18next';
 
-import { pickGloss, withMeaning } from '#app/components/practice/learner/learner-setup';
+import type { LanguageContent } from '#app/components/practice/content/language-content';
+import { learnerSetup, pickGloss, withMeaning } from '#app/components/practice/learner/learner-setup';
 import { rowMeaning } from '#app/components/practice/learner/word-meaning';
+import { TypedExercise } from '#app/components/practice/session/exercise/typed-exercise';
+import type { WordView } from '#app/components/practice/session/task';
+import { MeetWord } from '#app/components/practice/session/word-card';
+import { meetTask } from '#app/components/practice/session/word-view';
 import { learnerItemId, type LearnerItem } from '#app/lib/store/ports';
 import { glossLangOf } from '#app/lib/tutor/own-words/gloss-lang';
-import { word } from './helpers';
+import { i18n, person, word } from './helpers';
 import { realContent } from './real-content';
 
 const content = realContent('de');
@@ -51,6 +59,63 @@ describe('the meaning of a word with two meanings', () => {
 
   it('keeps its hint when the word was looked up without a sentence', () => {
     assert.equal(inEnglish(sein({ context: null }))?.hint, hintOf('be', 'en'));
+  });
+});
+
+/** The word of the list as the card shows it to somebody who learns the language of `from`. */
+function listedWord(itemKey: string, from: LanguageContent): WordView {
+  const task = meetTask(itemKey, {
+    content: from,
+    setup: { glossLang: 'en' },
+    rows: [],
+    cardOf: () => null,
+    hidden: new Set(),
+  });
+  assert.ok(task?.kind === 'meet');
+  return task.word;
+}
+
+const draw = (element: ReactElement): string => renderToStaticMarkup(createElement(I18nextProvider, { i18n }, element));
+const nothing = (): void => undefined;
+
+describe('a note about the learned language', () => {
+  const turkish = realContent('tr');
+  const have = word('var', { conceptId: 'have', gloss: 'have', context: null });
+
+  it('comes with the Turkish words that need it, whoever they come from', () => {
+    const said = [{ lang: 'tr', text: 'In Turkish {var} and an ending: {evim var}' }];
+    assert.deepEqual(rowMeaning(have, { content: turkish, glossLang: 'en' })?.notes, said);
+    assert.deepEqual(listedWord('c:have:tr:r', turkish).notes, said);
+    for (const id of ['be', 'be.state', 'can']) assert.ok(listedWord(`c:${id}:tr:r`, turkish).notes, id);
+  });
+
+  it('is not shown to a learner of German', () => {
+    assert.equal(inEnglish(sein({ context: null }))?.notes, undefined);
+    for (const id of ['be', 'be.state', 'have', 'can'])
+      assert.equal(listedWord(`c:${id}:de:r`, content).notes, undefined, id);
+  });
+
+  it('stands on the card that shows the word, and not on the question for it', () => {
+    const shown = listedWord('c:have:tr:p', turkish);
+    const card = draw(createElement(MeetWord, { word: shown, lang: 'tr', onNext: nothing, leaveOut: null }));
+    assert.match(card, /In Turkish <b lang="tr"[^>]*>var<\/b>/);
+    const setup = learnerSetup({ profiles: [person], items: [], uiLanguage: 'en' });
+    const question = draw(
+      createElement(TypedExercise, {
+        task: { kind: 'recall', word: shown },
+        lang: 'tr',
+        setup,
+        isHinted: false,
+        nudge: null,
+        isAnswered: false,
+        settled: null,
+        onCheck: nothing,
+        onHint: nothing,
+        onReveal: nothing,
+      }),
+    );
+    assert.match(question, /a car or a brother, for example/);
+    assert.doesNotMatch(question, /evim var/);
   });
 });
 

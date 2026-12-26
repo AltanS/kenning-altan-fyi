@@ -2,8 +2,8 @@
  * What a word of the learner means, in the one language they read meanings in. The word card, the exercises and the
  * table of own words all ask here, so they cannot say different things.
  */
-import type { Concept } from '#app/lib/dictionary/contracts';
-import { glossOf } from '#app/lib/dictionary/lookup';
+import type { Concept, LangNote } from '#app/lib/dictionary/contracts';
+import { glossOf, notesOf } from '#app/lib/dictionary/lookup';
 import { plain, type Lang } from '#app/lib/lang';
 import type { LearnerItem } from '#app/lib/store/ports';
 import { normalise } from '#app/lib/tutor/check/normalise';
@@ -16,6 +16,8 @@ export interface RowMeaning {
   gloss: ShownGloss | null;
   /** Tells two meanings of the word apart. null when nobody knows which of them is meant. */
   hint: string | null;
+  /** About the word in the learned language. Left out when there is none. */
+  notes?: LangNote[];
   isMachineGuess: boolean;
 }
 
@@ -55,17 +57,30 @@ function sharedGloss(senses: readonly Concept[], lang: Lang): string {
   return (shared.length > 0 ? shared : [...new Set(senses.map((sense) => sense.words[lang].lemma))]).join(', ');
 }
 
+/** One meaning of the word list, with `text` as the word for it. */
+export function conceptMeaning(
+  concept: Concept,
+  { lang, glossLang, text }: { lang: Lang; glossLang: Lang; text: string },
+): RowMeaning {
+  const meaning: RowMeaning = {
+    gloss: { text, lang: glossLang },
+    hint: concept.hint?.[glossLang] ?? null,
+    isMachineGuess: false,
+  };
+  const notes = notesOf(concept, { about: [lang], readIn: glossLang });
+  if (notes.length > 0) meaning.notes = notes;
+  return meaning;
+}
+
 function listMeaning(
   row: LearnerItem,
   { concept, content, glossLang }: MeaningSources & { concept: Concept },
 ): RowMeaning {
   const senses = sensesMeant(row, { concept, content });
   const [only] = senses;
-  const isMachineGuess = false;
   if (only === undefined || senses.length > 1)
-    return { gloss: { text: sharedGloss(senses, glossLang), lang: glossLang }, hint: null, isMachineGuess };
-  const text = glossOf({ concept: only }, glossLang);
-  return { gloss: { text, lang: glossLang }, hint: only.hint?.[glossLang] ?? null, isMachineGuess };
+    return { gloss: { text: sharedGloss(senses, glossLang), lang: glossLang }, hint: null, isMachineGuess: false };
+  return conceptMeaning(only, { lang: row.lang, glossLang, text: glossOf({ concept: only }, glossLang) });
 }
 
 /** null when the word has no meaning in this language. Then it is left out: a meaning in another one never stands in. */

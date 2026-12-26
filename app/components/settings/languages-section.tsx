@@ -9,6 +9,7 @@ import { useLive, useStore } from '#app/lib/store/use-live';
 import type { Size } from '#app/lib/tutor/types';
 import { glossChoices, languageProfile, personProfile } from './profile-model';
 import { SelectRow, SettingsSection, SwitchRow } from './row';
+import { useProfileRows } from './use-profile-rows';
 
 const SIZES = ['short', 'normal', 'long'] as const satisfies readonly Size[];
 
@@ -16,10 +17,7 @@ const SIZES = ['short', 'normal', 'long'] as const satisfies readonly Size[];
 export function LanguagesSection() {
   const { t, i18n } = useTranslation('settings');
   const store = useStore();
-  const rows = useLive(
-    useCallback(() => store.rows.profile.list(), [store]),
-    null,
-  );
+  const rows = useProfileRows();
   // Kept as "off", so that a device that never chose shows the strip.
   const stripOff = useLive(
     useCallback(async () => (await store.kv.get('stripOff')) ?? false, [store]),
@@ -29,9 +27,9 @@ export function LanguagesSection() {
 
   if (rows === null) return <SettingsSection id="lang" title={t('languages')}>{null}</SettingsSection>;
 
-  const person = personProfile(rows, uiLanguage);
+  const person = personProfile(rows.profiles, uiLanguage);
   const lang = person.activeLang;
-  const profile = lang === null ? null : languageProfile(rows, lang, uiLanguage);
+  const profile = lang === null ? null : languageProfile({ ...rows, lang, uiLanguage });
   const nameOf = (code: (typeof LANGS)[number]) => localizedLanguageName({ code, uiLanguage });
   const save = (row: Parameters<typeof store.rows.profile.put>[0]) => void runWrite(async () => void (await store.rows.profile.put(row)), t('writeFailed'));
   const savePerson = (change: Partial<typeof person>) => save({ id: 'me', kind: 'person', activeLang: person.activeLang, explainIn: person.explainIn, lookupsIn: person.lookupsIn, ...change });

@@ -7,6 +7,7 @@ import { leaveOut, practiceStates, readPractice, takeBack, type PracticeState } 
 import { learnWord, toggleStar } from '#app/lib/page/record';
 import type { Store } from '#app/lib/store/ports';
 import { createPlanner } from '#app/lib/tutor/today/create-planner';
+import { settingsOf } from '#app/lib/tutor/today/started-plan';
 import { learningDay, wordKey } from '#app/lib/tutor/types';
 import { DAY, HOUR, MONDAY, pageStore } from './fixtures';
 
@@ -36,6 +37,20 @@ async function statesOf(store: Store, now: number): Promise<Record<string, Pract
   });
   const states = await practiceStates({ rows, cards: await readPractice(store, rows), planToday, now });
   return Object.fromEntries(rows.map((row) => [row.lemma, states.get(row.id)]));
+}
+
+/** "Stop here" once the new words were shown: what is left of the plan is the first question about each. */
+async function stopAfterMeeting(store: Store, lemmas: readonly string[], at: number): Promise<void> {
+  const rest = lemmas.map((lemma) => ({
+    step: {
+      kind: 'first-recall' as const,
+      itemKey: wordKey({ lang: 'tr', lemma, glossLang: 'en', direction: 'r' }),
+    },
+    isRepeat: false,
+    wordKey: null,
+  }));
+  const place = { day: learningDay(at), lang: 'tr', settings: settingsOf(null), mode: 'first' } as const;
+  await store.kv.set('startedPlan', { ...place, done: lemmas.length, rest });
 }
 
 async function answer(store: Store, lemma: string, at: number): Promise<void> {
@@ -98,6 +113,20 @@ describe('a word without a card', () => {
     await lookUp(store, 'su', MONDAY);
     await lookUp(store, 'yol', now);
     assert.deepEqual(await statesOf(store, now), { su: { state: 'in', inDays: 0 }, yol: TOMORROW });
+  });
+
+  it('comes back today when a session of today has shown it and was stopped, also when it was looked up today', async () => {
+    const now = MONDAY + DAY;
+    const store = pageStore({ now });
+    await lookUp(store, 'su', MONDAY);
+    await lookUp(store, 'yol', now);
+    await lookUp(store, 'ev', now);
+    await stopAfterMeeting(store, ['su', 'yol'], now);
+    assert.deepEqual(await statesOf(store, now), {
+      su: { state: 'in', inDays: 0 },
+      yol: { state: 'in', inDays: 0 },
+      ev: TOMORROW,
+    });
   });
 
   it('waits while the reader learns another language', async () => {

@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { LangNotes } from '#app/components/lang-notes';
 import { Button } from '#app/components/ui/button';
 import type { Lang } from '#app/lib/lang';
 import { GuessMark } from '../ui/guess-mark';
@@ -31,7 +32,7 @@ function WordHead({ word, lang }: { word: WordView; lang: Lang }) {
 
 function Meaning({ word }: { word: WordView }) {
   const { t } = useTranslation('session');
-  const { gloss, hint, context, isMachineGuess } = word;
+  const { gloss, hint, notes, context, isMachineGuess } = word;
   return (
     <div className="mt-4 border-t pt-4">
       {gloss === null ?
@@ -41,6 +42,7 @@ function Meaning({ word }: { word: WordView }) {
         </p>
       }
       {hint !== null && <p className="text-sm text-muted-foreground">{hint}</p>}
+      <LangNotes notes={notes} />
       {context?.gloss != null && (
         <p lang={context.gloss.lang} className="mt-1 text-sm text-muted-foreground">
           {context.gloss.text}
