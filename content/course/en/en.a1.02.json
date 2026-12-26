@@ -54,8 +54,7 @@
     }
   },
   "tags": ["en.article.missing", "en.article.extra", "en.article.a-an", "en.article.a-the", "en.article.a-many", "en.plural.form", "en.be.missing", "en.pron.missing"],
-  "vocab": ["life", "engineer", "useful", "moon", "hour", "orange.fruit", "foot", "knife", "tooth", "glass.drink", "student", "ticket.travel",
-    "star"],
+  "vocab": ["life", "engineer", "useful", "moon", "hour", "orange.fruit", "foot", "knife", "tooth", "glass.drink", "student", "ticket.travel"],
   "triggers": {"slots": ["pl"], "words": ["a", "an", "the"]},
   "items": [
     {
