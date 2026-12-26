@@ -14,6 +14,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '#app/components/ui/alert-dialog';
+import { ownPartOf } from '#app/lib/tutor/plan/item-key';
 import { cn } from '#app/lib/utils';
 import type { LanguageContent } from '../content/language-content';
 import type { LearnerSetup } from '../learner/learner-setup';
@@ -23,6 +24,7 @@ import { CurrentLine } from './current-line';
 import { EndCard, NothingHere, SessionFailed } from './end-card';
 import { SessionBar } from './session-bar';
 import type { SessionRequest, StartedSession } from './start-session';
+import { unitOf } from './task';
 import { useLineInView } from './use-line-in-view';
 import { useSession } from './use-session';
 import { useStartedSession } from './use-started-session';
@@ -50,20 +52,22 @@ function StopDialog({ isOpen, onClose, onStop }: { isOpen: boolean; onClose: () 
 
 interface RunningProps {
   started: StartedSession;
-  content: LanguageContent;
   setup: LearnerSetup;
   onMore: () => void;
 }
 
-function RunningSession({ started, content, setup, onMore }: RunningProps) {
+function RunningSession({ started, setup, onMore }: RunningProps) {
   const { t } = useTranslation('session');
   const navigate = useNavigate();
-  const session = useSession({ started, content, setup });
+  const session = useSession({ started, setup });
   const [isAsking, setIsAsking] = useState(false);
   const { state, entry, facts, isUnsaved } = session;
   const { queue, index, lines, cards, attempt } = state;
   const lineId = entry === null ? 'end' : `${entry.id}:${attempt}`;
   const isOver = entry === null;
+  const isOwnPart = queue.some(({ task }) => ownPartOf(unitOf(task)?.id ?? '') !== null);
+  const byHand = isOwnPart ? 'part' : 'unit';
+  const practised = started.countsForDay ? 'day' : byHand;
   /** Lines of today's plan from before it was stopped. */
   const done = started.place?.done ?? 0;
   const { lineRef, barRef } = useLineInView({
@@ -82,7 +86,7 @@ function RunningSession({ started, content, setup, onMore }: RunningProps) {
       lines={lines}
       cards={cards}
       today={started.day}
-      lang={content.lang}
+      lang={started.content.lang}
       firstNew={isOver ? lines.length : started.lines.length}
       isFinal={facts !== null}
     />
@@ -104,12 +108,10 @@ function RunningSession({ started, content, setup, onMore }: RunningProps) {
               {t('unsaved')}
             </p>
           )}
-          {entry !== null && (
-            <CurrentLine session={session} entry={entry} started={started} content={content} setup={setup} />
-          )}
+          {entry !== null && <CurrentLine session={session} entry={entry} started={started} setup={setup} />}
           {isOver && queue.length === 0 && <NothingHere />}
           {isOver && queue.length > 0 && facts === null && <RuledLines />}
-          {isOver && facts !== null && <EndCard facts={facts} isUnit={!started.countsForDay} onMore={onMore} />}
+          {isOver && facts !== null && <EndCard facts={facts} practised={practised} onMore={onMore} />}
         </section>
         {isOver && lines.length > 0 && <Section title={t('endPage')}>{written}</Section>}
       </div>
@@ -129,8 +131,7 @@ export interface SessionPageProps {
 export function SessionPage({ request, content, setup, onAgain }: SessionPageProps) {
   const { t } = useTranslation('session');
   const start = useStartedSession({ request, content, setup });
-  if (start.state === 'ready')
-    return <RunningSession started={start.started} content={content} setup={setup} onMore={onAgain} />;
+  if (start.state === 'ready') return <RunningSession started={start.started} setup={setup} onMore={onAgain} />;
   return (
     <div className="mx-auto w-full max-w-[44rem]">
       {start.state === 'failed' && <SessionFailed onRetry={onAgain} />}

@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 
 import { Link } from '#app/components/link';
 import { Button } from '#app/components/ui/button';
+import { rulePath } from '../own/paths';
 import type { PlanLineText } from './plan-lines';
 
 const TEXT_LINK = 'inline-flex min-h-11 items-center text-sm underline underline-offset-4 hover:no-underline';
@@ -60,7 +61,7 @@ function LineText({ line, n, children }: { line: PlanLineText; n: number; childr
         ))}
         {line.why.length > 0 && <p className="mt-0.5 text-sm text-muted-foreground">{line.why.join(' ')}</p>}
         {line.newUnit !== null && (
-          <Link to={`/practice/course/${line.newUnit.id}`} className={TEXT_LINK}>
+          <Link to={rulePath(line.newUnit.id)} className={TEXT_LINK}>
             {t('readRule')}
           </Link>
         )}

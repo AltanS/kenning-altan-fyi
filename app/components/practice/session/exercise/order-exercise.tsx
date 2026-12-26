@@ -2,12 +2,13 @@ import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import type { Lang } from '#app/lib/lang';
-import type { OrderItem } from '#app/lib/tutor/types';
+import type { NudgeReason, OrderItem } from '#app/lib/tutor/types';
 import { ExplainText } from '../../text/explain-text';
 import { pickGloss, type LearnerSetup } from '../../learner/learner-setup';
 import type { AnswerTask } from '../check-answer';
 import { AnswerActions } from './actions';
 import { hintText } from './hint-text';
+import { NudgeText } from './nudge-text';
 import { Question } from './typed-exercise';
 
 export interface OrderExerciseProps {
@@ -16,6 +17,7 @@ export interface OrderExerciseProps {
   lang: Lang;
   setup: LearnerSetup;
   isHinted: boolean;
+  nudge: NudgeReason | null;
   isAnswered: boolean;
   onCheck: (typed: string) => void;
   onHint: () => void;
@@ -32,6 +34,7 @@ export function OrderExercise({
   lang,
   setup,
   isHinted,
+  nudge,
   isAnswered,
   onCheck,
   onHint,
@@ -102,6 +105,7 @@ export function OrderExercise({
             <ExplainText text={hintText(task, { lang, explainIn: setup.explainIn, t })} lang={lang} />
           </p>
         )}
+        {!isAnswered && nudge !== null && <NudgeText reason={nudge} lang={lang} explainIn={setup.explainIn} />}
       </div>
       {!isAnswered && <AnswerActions canCheck={isFull} isHinted={isHinted} onHint={onHint} onReveal={onReveal} />}
     </form>

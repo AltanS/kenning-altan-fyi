@@ -1,6 +1,6 @@
 /** What is left of a plan once the answers of today are taken out, see started-plan.ts. Pure. */
 import { SKILL_EXERCISES, UNIT_EXERCISES, WEAK_SPOT_EXERCISES } from '#app/lib/tutor/plan/budget';
-import { unitIdOfKey } from '#app/lib/tutor/plan/item-key';
+import { ownPartOf, unitIdOfKey } from '#app/lib/tutor/plan/item-key';
 import type { Learner } from '#app/lib/tutor/today/read-learner';
 import { settingsOf, type StartedPlan, type StartedStep } from '#app/lib/tutor/today/started-plan';
 import { cardKindOf, OWN_SENTENCES, type AnswerEvent, type Skill, type Step, type Unit } from '#app/lib/tutor/types';
@@ -23,7 +23,10 @@ const isOfCourse = (step: Step): step is Extract<Step, { kind: 'rule' | 'exercis
 /** False when a new version of the course has lost the unit or the exercise. */
 function isInCourse(step: Step, units: readonly Unit[]): boolean {
   if (!isOfCourse(step)) return true;
-  const unit = units.find(({ id }) => id === unitIdOfKey(step.itemKey));
+  const unitId = unitIdOfKey(step.itemKey);
+  // The learner changes an own course in the middle of a day. What is gone leaves the plan, and the rest goes on.
+  if (ownPartOf(unitId) !== null) return true;
+  const unit = units.find(({ id }) => id === unitId);
   return unit !== undefined && (step.kind === 'rule' || unit.items.some(({ id }) => id === step.exerciseId));
 }
 
@@ -66,7 +69,8 @@ export function restOfDay(entries: readonly StartedStep[], answered: readonly An
 function isOpen(entry: StartedStep, { skills, openWords }: ResumeInput): boolean {
   const { step, wordKey } = entry;
   if (!isOfCourse(step)) return openWords.has(wordKey ?? step.itemKey);
-  return step.kind === 'rule' || (skills.get(step.itemKey)?.pool.some(({ id }) => id === step.exerciseId) ?? false);
+  const skill = skills.get(step.itemKey);
+  return skill !== undefined && (step.kind === 'rule' || skill.pool.some(({ id }) => id === step.exerciseId));
 }
 
 /**

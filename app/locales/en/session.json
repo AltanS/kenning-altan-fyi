@@ -92,6 +92,7 @@
   "gotIt": "Got it",
   "closeRule": "Back to the exercise",
   "endUnitTitle": "That is it for this unit.",
+  "endPartTitle": "That is it for this part.",
   "toPractice": "Back to practice",
   "back": "Practice",
   "lineRight": "right",
@@ -166,5 +167,9 @@
   },
   "metaTitle": "Exercises",
   "metaDescription": "Short exercises, one after the other. Each answer is saved at once.",
-  "chooseSentence": "Choose the sentence that fits"
+  "chooseSentence": "Choose the sentence that fits",
+  "situation": "The situation:",
+  "exerciseWrong": "This exercise is wrong",
+  "takenOut": "Taken out of the course.",
+  "takeOutLast": "A part needs {{min}} exercises. This one is hidden from your practice. To replace it, write the part again."
 }

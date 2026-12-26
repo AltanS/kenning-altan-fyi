@@ -10,6 +10,8 @@ export interface ReasonContext {
   uiLanguage: string;
   explainIn: ExplainLang;
   units: readonly Unit[];
+  /** The title of the own course that the line is from. null for everything else. */
+  ownTitle: string | null;
   t: TFunction<'practice'>;
 }
 
@@ -36,7 +38,17 @@ function originText({ origin, lookups }: { origin: ItemOrigin; lookups: number }
   return day === null ? t('reason.pageOnly') : t('reason.page', { day: dayText(day, { ...context, isPhrase: false }) });
 }
 
+const courseText = ({ ownTitle, t }: ReasonContext): string =>
+  ownTitle === null ? t('reason.course') : t('reason.own', { title: ownTitle });
+
+/** A model wrote an own course, so each of its lines names the course, also when there is another reason for the line. */
 export function reasonText(reason: StepReason, context: ReasonContext): string {
+  const text = plainReason(reason, context);
+  const { ownTitle } = context;
+  return ownTitle === null || text === courseText(context) ? text : `${text}. ${courseText(context)}`;
+}
+
+function plainReason(reason: StepReason, context: ReasonContext): string {
   const { t, units, explainIn } = context;
   switch (reason.kind) {
     case 'due':
@@ -46,13 +58,13 @@ export function reasonText(reason: StepReason, context: ReasonContext): string {
     case 'origin':
       return originText(reason, context);
     case 'rule':
-      return t('reason.course');
+      return courseText(context);
     case 'weak-spot': {
       const unit = units.find((candidate) => candidate.id === reason.unitId);
-      return unit === undefined ? t('reason.course') : t('reason.weakSpot', { title: unit.title[explainIn] });
+      return unit === undefined ? courseText(context) : t('reason.weakSpot', { title: unit.title[explainIn] });
     }
     case 'make': {
-      if (reason.from === 'unit') return t('reason.course');
+      if (reason.from === 'unit') return courseText(context);
       return reason.from === 'own-sentence' ? t('reason.ownSentence') : t('reason.bank');
     }
   }

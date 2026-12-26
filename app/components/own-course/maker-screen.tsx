@@ -149,10 +149,11 @@ function Body() {
 
 export function MakerScreen() {
   const { t } = useTranslation(['own', 'common']);
+  const isRewrite = (useMaker().run?.rewrite ?? null) !== null;
   return (
     <div className="mx-auto w-full max-w-[42rem]">
       <PageTitle backTo="/practice" backLabel={t('common:nav.back')}>
-        {t('make')}
+        {t(isRewrite ? 'again' : 'make')}
       </PageTitle>
       <Body />
     </div>

@@ -10,6 +10,7 @@ import { cn } from '#app/lib/utils';
 import { pickGloss, type LearnerSetup } from '../../learner/learner-setup';
 import { isGapAll, splitGap } from '../word-view';
 import { ActionRow } from './actions';
+import { CueLine } from './cue-line';
 import { Question } from './typed-exercise';
 import { useNumberKeys } from './use-number-keys';
 
@@ -92,6 +93,7 @@ export function ChooseExercise({
           {after}
         </p>
       )}
+      {item.cue !== undefined && !isSentence && <CueLine cue={item.cue} lang={lang} />}
       <fieldset
         aria-label={t(isSentence ? 'chooseSentence' : 'choose')}
         className={cn('mt-4 grid gap-2', !isSentence && (options.length === 4 ? 'sm:grid-cols-2' : 'sm:grid-cols-3'))}

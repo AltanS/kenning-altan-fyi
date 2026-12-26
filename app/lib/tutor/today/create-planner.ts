@@ -16,9 +16,9 @@ import { langOfKey, unitIdOfKey } from '#app/lib/tutor/plan/item-key';
 import { dayState, minutesOf, planLines } from '#app/lib/tutor/plan/plan-card';
 import { planSession, secondsOf } from '#app/lib/tutor/plan/plan-session';
 import { reasonOf } from '#app/lib/tutor/plan/reason';
-import { unitGate } from '#app/lib/tutor/plan/unit-gate';
 import { conceptStates, type ConceptStates } from '#app/lib/tutor/today/concepts';
 import { courseWords, isStarred, ownCandidates, ownConcepts, type CourseWord } from '#app/lib/tutor/today/new-words';
+import { nextRule } from '#app/lib/tutor/today/next-rule';
 import type { PlannerDeps } from '#app/lib/tutor/today/ports';
 import { readLearner, type Learner } from '#app/lib/tutor/today/read-learner';
 import { restOfDay, restOfPlan } from '#app/lib/tutor/today/resume-plan';
@@ -164,20 +164,18 @@ async function gather({ deps, learner: found, now, isMorning = false }: { deps: 
   const heat = heatByUnit({ events, tags: [...(pack?.tags ?? []), ...own.tags], today });
   const skills = lang === null ? new Map<string, Skill>() : await courseSkills({ lang, units, cards, heat, eventsOf: async (itemKey) => (await store.reviews.forItem(itemKey)).filter((event) => !isOut(event)) });
   const empty = new Set([...skills.values()].filter((skill) => skill.pool.length === 0).map((skill) => skill.itemKey));
-  // Only the course has an order in which units open.
-  const order = skillKeys.slice(0, courseUnits.length);
   // An answer from the future opens or blocks no unit.
-  const gateCards = await cardsWithout({ deps, isOut: (event) => isOut(event) || learner.isAhead(event), cards, itemKeys: order });
-  const requires = new Map(courseUnits.map((unit, index) => [order[index] ?? '', unit.requires.map((id) => (lang === null ? id : skillKey(lang, id)))]));
-  const startAt = Math.max(0, courseUnits.findIndex((unit) => unit.id === profile?.startUnit));
+  const gateCards = await cardsWithout({ deps, isOut: (event) => isOut(event) || learner.isAhead(event), cards, itemKeys: skillKeys });
   const introduced = [...cardsNow.values()].filter((card) => card.firstDay === today && card.status === 'active').map((card) => card.itemKey);
   const begunSkills = introduced.filter((itemKey) => !isWordKey(itemKey));
-  const opens = isCourse ? unitGate({ order, requires, cards: gateCards, startAt, empty }) : null;
+  const course = isCourse ? { units: courseUnits, startUnit: profile.startUnit } : null;
+  const opens = lang === null ? null : nextRule({ lang, course, ownUnits: own.units, cards: gateCards, empty });
   // A unit or a part of an own course that was begun by hand is the new one of the day.
-  const nextSkill = isMorning && isCourse && !begunSkills.includes(opens ?? '') ? (begunSkills[0] ?? opens) : opens;
+  const begunHere = begunSkills.filter((itemKey) => skills.has(itemKey));
+  const nextSkill = isMorning && !begunHere.includes(opens ?? '') ? (begunHere[0] ?? opens) : opens;
 
   // Words of the units the learner has met, and of the one that may open now.
-  const openUnits = courseUnits.filter((_, index) => cards.has(order[index] ?? '') || order[index] === nextSkill);
+  const openUnits = courseUnits.filter((_, index) => cards.has(skillKeys[index] ?? '') || skillKeys[index] === nextSkill);
   const courseWordList = lang === null || !isCourse ? [] : courseWords({ lang, topics, units: openUnits });
   const readable = await readableRows({ deps, learner });
   const unreadable = unreadableKeys(rows, (row) => readable.some(({ id }) => id === row.id));
@@ -363,6 +361,9 @@ async function toToday({ deps, gathered, full, short, resumed }: { deps: Planner
   // A short plan that is the same, or that holds nothing, gets no button.
   const offered = short === null || short.steps.length === 0 || JSON.stringify(short.steps) === JSON.stringify(full.steps) ? null : short;
   const [first] = courseUnits;
+  const parts = planLines(full, reasons);
+  // One new rule a day: beside a part of an own course the first unit of ours is not offered.
+  const isOffered = learner.profile?.source !== 'course' && parts.new.unitId === null;
   const state = dayState({
     hasAnswers: learner.hasAnswers,
     isFinishedToday,
@@ -377,10 +378,10 @@ async function toToday({ deps, gathered, full, short, resumed }: { deps: Planner
       day: learner.today,
       // Who has only met new words has started, although the log is still empty.
       state: resumed === undefined || isFinishedToday ? state : 'started',
-      parts: planLines(full, reasons),
+      parts,
       minutes: minutesOf(full),
       shortMinutes: offered === null ? null : minutesOf(offered),
-      courseOffer: learner.profile?.source === 'course' || first === undefined ? null : { unitId: first.id },
+      courseOffer: isOffered && first !== undefined ? { unitId: first.id } : null,
     },
   };
   if (resumed !== undefined) planned.resumed = resumed;

@@ -35,6 +35,9 @@ export interface ReaderSlots {
   below?: (item: OwnItem) => ReactNode;
 }
 
+/** With a full stop, because a sentence follows. An answer that is a sentence has its own. */
+const closed = (text: string): string => (/[.!?…]$/u.test(text) ? text : `${text}.`);
+
 const KIND_KEYS = {
   choose: 'session:choose',
   gap: 'session:gapWord',
@@ -81,7 +84,7 @@ function ReadExercise({ item, places, lang, explainIn, aside, below }: ExerciseP
         {mistakes.length > 0 && <p className="mt-1.5 text-sm">{t('own:countsWrong', { answers: mistakes.join(isWithGap ? ', ' : ' / ') })}</p>}
         {inPlace(others).map(({ at, entry: { answers, says } }) => (
           <p key={at} className="mt-1.5 text-sm">
-            {t('own:noMistake', { answer: answers.join(' / ') })} <span lang={explainIn}><ExplainText text={says} lang={lang} /></span>
+            {t('own:noMistake', { answer: closed(answers.join(' / ')) })} <span lang={explainIn}><ExplainText text={says} lang={lang} /></span>
           </p>
         ))}
       </div>

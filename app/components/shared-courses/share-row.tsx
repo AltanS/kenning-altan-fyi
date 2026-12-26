@@ -47,7 +47,7 @@ export function ShareRow({ shelfCourse }: { shelfCourse: ShelfCourse }) {
     <div className="border-y py-3.5">
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <div className="min-w-0 flex-1 basis-40">
-          <p className="text-sm">{t('share')}</p>
+          <p>{t('share')}</p>
           {standing !== null && <ShareStateText state={standing.state} />}
           {standing === null && value !== null && <p className="text-xs text-muted-foreground">{t('shareUnknown')}</p>}
         </div>

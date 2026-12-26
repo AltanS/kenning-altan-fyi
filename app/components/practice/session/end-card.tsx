@@ -7,21 +7,23 @@ import { countText } from '../text/count-text';
 import { TextButton } from '../ui/text-link';
 import type { EndFacts } from './end-session';
 
+const TITLES = { day: 'endTitle', unit: 'endUnitTitle', part: 'endPartTitle' } as const;
+
 export interface EndCardProps {
   facts: EndFacts;
-  /** One unit was practised by hand, so the day is not declared done. */
-  isUnit: boolean;
+  /** A unit or a part that was practised by hand does not declare the day done. */
+  practised: keyof typeof TITLES;
   onMore: () => void;
 }
 
 /** Two facts, and the way out. No points and no praise. */
-export function EndCard({ facts, isUnit, onMore }: EndCardProps) {
+export function EndCard({ facts, practised, onMore }: EndCardProps) {
   const { t } = useTranslation('session');
   const { t: tPractice } = useTranslation('practice');
   const headRef = useRef<HTMLHeadingElement>(null);
   const { safeNow, tomorrow, hasMore, hasPage } = facts;
   const back = tomorrow.words + tomorrow.rules;
-  const isToPage = hasPage && !isUnit;
+  const isToPage = hasPage && practised === 'day';
 
   useEffect(() => {
     headRef.current?.focus({ preventScroll: true });
@@ -38,7 +40,7 @@ export function EndCard({ facts, isUnit, onMore }: EndCardProps) {
         tabIndex={-1}
         className="font-display text-[1.75rem] leading-tight font-semibold tracking-tight outline-none"
       >
-        {t(isUnit ? 'endUnitTitle' : 'endTitle')}
+        {t(TITLES[practised])}
       </h2>
       {sentences.length > 0 && <p className="mt-2 max-w-[60ch]">{sentences.join(' ')}</p>}
       <div className="mt-5 flex flex-wrap gap-2">

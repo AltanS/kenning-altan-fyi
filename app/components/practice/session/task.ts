@@ -1,7 +1,9 @@
 /** What a step of the plan becomes on the page. */
 import type { LangNote } from '#app/lib/dictionary/contracts';
 import type { ExerciseItem, GapItem, RecallKey, SentenceCredit, Step, StepReason, Unit } from '#app/lib/tutor/types';
-import type { ShownGloss } from '../learner/learner-setup';
+import type { LanguageContent } from '../content/language-content';
+import type { LearnerSetup, ShownGloss } from '../learner/learner-setup';
+import { ownCourseOf, setupForCourse } from '../own/own-courses';
 
 /** The sentence a word was opened in, with the word as it stands there. */
 export interface WordContext {
@@ -69,6 +71,14 @@ export function recordKeyOf(task: Task): string | null {
 
 export function unitOf(task: Task): Unit | null {
   return task.kind === 'exercise' || task.kind === 'rule' ? task.unit : null;
+}
+
+/** The languages one line is read in. A line of an own course is read in the language of that course. */
+export function setupForTask<Setup extends Pick<LearnerSetup, 'glossLang'>>(
+  task: Task,
+  { content, setup }: { content: Pick<LanguageContent, 'own'>; setup: Setup },
+): Setup {
+  return setupForCourse(setup, ownCourseOf(content.own, unitOf(task)));
 }
 
 /** A gap in the learner's own sentence, built from the row and not from a pack. */

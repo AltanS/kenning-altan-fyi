@@ -54,15 +54,6 @@ The app stays local-first: our server never calls a model and never sees the wis
 - The plan asks nothing of a part that is gone. The log keeps the answers, and the calendar is there again when the course comes back.
 - An own part is asked only after the learner has opened it once. It never enters a day by itself, and it opens no unit of our courses.
 
-### Still to do in the practice screens
-
-The planner takes the own parts through `ownParts`. Until these are done, no screen passes them:
-
-1. `lib/page/learning.ts`: pass `ownParts: shelf.parts` to `createPlanner`.
-2. `practice/session/start-session.ts`: look for the unit in `[...pack.units, ...(await shelf.parts(lang)).units]`. Do not call `startCourse` for an own part, because it would set the source of the day to our course.
-3. `practice/course/unit-lang.ts`: an own id does not name its language. Take it from the course on the shelf.
-4. `practice/session/end-session.ts`: `countedCards` also counts a rule whose part is gone, so "tomorrow 1 rule" would never come. Count a rule only when its unit is in the course or on the shelf.
-
 ## The community
 
 1. **Sharing is a separate act** with an account, and it shows exactly what will be sent. The wish is never sent. A public name is optional.

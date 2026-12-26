@@ -5,6 +5,7 @@
  * the word list is too big to be read twice.
  */
 import type { Lang } from '#app/lib/lang';
+import { createShelf, type ShelfDeps } from '#app/lib/own-course/shelf';
 import type { ContentPacks } from '#app/lib/page/content-packs';
 import { createReach, FIRST_TOPIC, type IsWithinReach } from '#app/lib/page/within-reach';
 import { createPlanner, type Planner } from '#app/lib/tutor/today/create-planner';
@@ -34,7 +35,7 @@ export interface Learning {
 }
 
 export interface LearningParts {
-  store: PlannerStore;
+  store: PlannerStore & ShelfDeps['store'];
   buildTime: number;
   content: ContentPacks;
 }
@@ -46,6 +47,7 @@ export function createLearning({ store, buildTime, content }: LearningParts): Le
   };
   const topicWords = async (...[lang]: Parameters<ContentPacks['planner']['topicWords']>): Promise<TopicWord[]> =>
     firstWordsFirst(await content.planner.topicWords(lang));
+  const { parts: ownParts } = createShelf({ store });
   const reach = new Map<Lang, IsWithinReach>();
   const bankSentences = async (lang: Lang, lemma: string): Promise<BankSentence[]> => {
     const [sentences, lexicon] = await Promise.all([content.planner.bankSentences(lang, lemma), content.lexiconPack()]);
@@ -56,7 +58,7 @@ export function createLearning({ store, buildTime, content }: LearningParts): Le
   };
   return {
     content: { ...content, course },
-    planner: createPlanner({ store, buildTime, ...content.planner, topicWords, bankSentences, course }),
+    planner: createPlanner({ store, buildTime, ...content.planner, topicWords, bankSentences, course, ownParts }),
     courseOnDevice: content.course,
   };
 }

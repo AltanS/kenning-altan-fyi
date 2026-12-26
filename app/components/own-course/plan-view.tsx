@@ -55,7 +55,7 @@ export function PlanView({ run, isConnected, onWrite, onConnect, onChange, onDel
         </ol>
         {plan.notHere.trim() !== '' && (
           <p className="mt-3 max-w-[60ch] text-sm text-muted-foreground">
-            <ExplainText text={t('notHere', { text: plan.notHere })} lang={wish.lang} />
+            <ExplainText text={plan.notHere} lang={wish.lang} />
           </p>
         )}
       </Section>

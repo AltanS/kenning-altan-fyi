@@ -1,9 +1,9 @@
 /** The two facts of the end card, and the mark that the day is done. */
 import type { Store } from '#app/lib/store/ports';
-import { langOfKey } from '#app/lib/tutor/plan/item-key';
+import { langOfKey, ownPartOf, unitIdOfKey } from '#app/lib/tutor/plan/item-key';
 import type { Planner } from '#app/lib/tutor/today/create-planner';
 import { SAFE_STABILITY_DAYS, type Card } from '#app/lib/tutor/types';
-import type { LanguageContent } from '../content/language-content';
+import { unitsOf, type LanguageContent } from '../content/language-content';
 import type { LearnerSetup } from '../learner/learner-setup';
 import { waitingKeys } from '../learner/word-meaning';
 import type { WordsAndRules } from '../text/count-text';
@@ -35,13 +35,21 @@ export interface DueInput {
   glossLang: LearnerSetup['glossLang'];
 }
 
-/** True for the cards of this language that can be asked now. */
+/** A part that was deleted keeps its card, and nothing can ask it. */
+function isGonePart({ kind, itemKey }: Card, unitIds: ReadonlySet<string>): boolean {
+  if (kind !== 'skill') return false;
+  const unitId = unitIdOfKey(itemKey);
+  return ownPartOf(unitId) !== null && !unitIds.has(unitId);
+}
+
+/** True for the cards of this language that can be asked now. `content` has to hold the own courses. */
 export async function countedCards(
   store: Pick<Store, 'rows'>,
   { content, glossLang }: DueInput,
 ): Promise<(card: Card) => boolean> {
   const waiting = waitingKeys(await store.rows.items.list(), { content, glossLang });
-  return ({ itemKey }) => langOfKey(itemKey) === content.lang && !waiting.has(itemKey);
+  const unitIds = new Set(unitsOf(content).map(({ id }) => id));
+  return (card) => langOfKey(card.itemKey) === content.lang && !waiting.has(card.itemKey) && !isGonePart(card, unitIds);
 }
 
 /** Cards of this language that are due by `day`. */

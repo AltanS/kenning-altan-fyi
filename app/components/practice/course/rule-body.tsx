@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { plain, type Lang } from '#app/lib/lang';
+import { ownPartOf } from '#app/lib/tutor/plan/item-key';
 import type { RuleTable, Unit } from '#app/lib/tutor/types';
 import { cn } from '#app/lib/utils';
 import { withMeaning, type LearnerSetup } from '../learner/learner-setup';
@@ -33,8 +34,13 @@ function Table({ table, columns, lang, explainIn }: TableProps) {
         <thead>
           <tr className="border-b border-brand-ink">
             {columns.map((column) => (
-              <th key={column} scope="col" className={cn(cellClass, 'text-xs font-medium text-muted-foreground')}>
-                {table.head[column]?.[explainIn]}
+              <th
+                key={column}
+                scope="col"
+                lang={explainIn}
+                className={cn(cellClass, 'text-xs font-medium text-muted-foreground')}
+              >
+                <ExplainText text={table.head[column]?.[explainIn] ?? ''} lang={lang} />
               </th>
             ))}
           </tr>
@@ -91,27 +97,32 @@ export function RuleBody({ unit, lang, setup, ownWords }: RuleBodyProps) {
   const contrast = rule.contrast[glossLang];
   const mix = withMeaning(rule.mix ?? [], setup);
   const examples = withMeaning(rule.examples, setup);
+  // An own course compares whole sentences, and two of them do not fit side by side on a phone.
+  const isStacked = ownPartOf(unit.id) !== null;
   return (
     <div>
-      <p className="text-[1.375rem] leading-snug font-semibold tracking-tight text-balance">
+      <p lang={explainIn} className="text-[1.375rem] leading-snug font-semibold tracking-tight text-balance">
         <ExplainText text={rule.short[explainIn]} lang={lang} />
       </p>
-      <div className="mt-3 grid max-w-[60ch] gap-3">
+      <div lang={explainIn} className="mt-3 grid max-w-[60ch] gap-3">
         <ExplainParagraphs text={rule.body[explainIn]} lang={lang} />
       </div>
       {rule.table !== undefined && <FittingTable table={rule.table} lang={lang} explainIn={explainIn} />}
       {mix.length > 0 && (
         <Section title={t('confused')}>
-          <div className="grid grid-cols-2 gap-x-6 border-y py-4">
+          <div className={cn('grid gap-x-6 border-y', isStacked ? 'sm:grid-cols-2 sm:py-4' : 'grid-cols-2 py-4')}>
             {mix.map(({ entry: { target, says }, meaning }) => (
-              <div key={plain(target)}>
+              <div
+                key={plain(target)}
+                className={cn(isStacked && 'py-4 not-first:border-t sm:py-0 sm:not-first:border-t-0')}
+              >
                 <p lang={lang} className="font-mono text-xl">
                   <InkedText text={target} />
                 </p>
                 <p lang={meaning.lang} className="mt-1 text-sm">
                   {meaning.text}
                 </p>
-                <p className="text-sm text-muted-foreground">
+                <p lang={explainIn} className="text-sm text-muted-foreground">
                   <ExplainText text={says[explainIn]} lang={lang} />
                 </p>
               </div>

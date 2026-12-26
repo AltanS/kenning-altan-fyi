@@ -2,7 +2,7 @@
 import type { Lang } from '#app/lib/lang';
 import type { Store } from '#app/lib/store/ports';
 import { candidateKeys } from '#app/lib/tutor/own-words/recall-items';
-import { langOfKey, unitIdOfKey } from '#app/lib/tutor/plan/item-key';
+import { langOfKey, ownPartOf, unitIdOfKey } from '#app/lib/tutor/plan/item-key';
 import { liveEvents } from '#app/lib/tutor/schedule/fold';
 import type { Planner } from '#app/lib/tutor/today/create-planner';
 import { bankTask } from '#app/lib/tutor/today/sentences';
@@ -20,15 +20,16 @@ import {
   type TranslateItem,
   type Unit,
 } from '#app/lib/tutor/types';
-import { coursePackOf, type LanguageContent } from '../content/language-content';
+import { coursePackOf, unitsOf, withOwnCourses, type LanguageContent } from '../content/language-content';
 import type { Clock } from '../learner/clock';
 import { repairClock } from '../learner/clock-repair';
 import type { LearnerSetup } from '../learner/learner-setup';
-import { startCourse } from '../learner/profile-writes';
+import { chooseLanguage, startCourse } from '../learner/profile-writes';
+import { readOwnCourses } from '../own/own-courses';
 import type { PlanPlace } from './keep-plan';
 import { entriesOf, reasonFor, type PlannedStep, type StepSources } from './resolve-step';
 import type { SessionStart } from './session-state';
-import type { Task } from './task';
+import { setupForTask, type Task } from './task';
 import { unitSteps } from './unit-steps';
 import { lemmaOfKey, wordTask } from './word-view';
 import { rightAnswerOf, writtenLine, type LineStatus, type WrittenLine } from './written-line';
@@ -36,6 +37,8 @@ import { rightAnswerOf, writtenLine, type LineStatus, type WrittenLine } from '.
 export type SessionRequest = { kind: 'plan'; isShort: boolean } | { kind: 'unit'; unitId: string };
 
 export interface StartedSession extends SessionStart {
+  /** With the own courses as they were at the start: what is asked must not change under the hands of the learner. */
+  content: LanguageContent;
   day: number;
   deviceId: string;
   /** Fixes the order of the options, so that a redraw does not shuffle them. */
@@ -112,7 +115,8 @@ async function linesOfToday(answers: readonly AnswerEvent[], sources: StepSource
     const task = tasks[index] ?? null;
     if (task === null) return [];
     const answer = rightAnswerOf(task, sources.content.lang);
-    return writtenLine({ id: event.id, task, answer, status: statusOf(event), setup: sources.setup }) ?? [];
+    const setup = setupForTask(task, sources);
+    return writtenLine({ id: event.id, task, answer, status: statusOf(event), setup }) ?? [];
   });
 }
 
@@ -149,14 +153,19 @@ async function hiddenExercises(store: Store, itemKeys: readonly string[]): Promi
   );
 }
 
-export async function startSession({
-  store,
-  planner,
-  content,
-  setup,
-  request,
-  clock,
-}: StartInput): Promise<StartedSession> {
+/** What practising one unit by hand says about the learner. */
+async function beginUnit({ store, content, setup }: StartInput, unitId: string): Promise<void> {
+  const { lang } = content;
+  const { explainIn, person } = setup;
+  if ((coursePackOf(content)?.units ?? []).some((unit) => unit.id === unitId))
+    return startCourse(store, { lang, unitId, explainIn });
+  // An own part starts no course of ours. Without a language nothing would plan the day on which it comes back.
+  const hasLanguage = person !== null && person.activeLang !== null;
+  if (ownPartOf(unitId) !== null && !hasLanguage) await chooseLanguage(store, { lang, explainIn });
+}
+
+export async function startSession(input: StartInput): Promise<StartedSession> {
+  const { store, planner, setup, request, clock } = input;
   const { now } = clock;
   const deviceId = (await store.kv.get('deviceId')) ?? '';
   await repairClock(store, clock);
@@ -165,9 +174,10 @@ export async function startSession({
   // "A few more" after another device has finished the day: from here on this one knows it too.
   if (request.kind === 'plan' && today.card.state === 'done') await store.kv.set('lastFinishedDay', day);
 
-  const units = coursePackOf(content)?.units ?? [];
+  const content = withOwnCourses(input.content, await readOwnCourses(store, input.content.lang));
+  const units = unitsOf(content);
   if (request.kind === 'unit' && units.some((unit) => unit.id === request.unitId))
-    await startCourse(store, { lang: content.lang, unitId: request.unitId, explainIn: setup.explainIn });
+    await beginUnit(input, request.unitId);
   const [items, recent] = await Promise.all([store.rows.items.list(), store.reviews.since(now - 2 * DAY_MS)]);
   const rows = items.filter((row) => row.lang === content.lang);
   const answers = answersOf(recent, { day, lang: content.lang });
@@ -194,6 +204,7 @@ export async function startSession({
         request.kind === 'unit' ? { kind: 'rule', unitId: request.unitId, isNew: false } : reasonFor(step, today),
     }),
     lines: await linesOfToday(answers, sources),
+    content,
     cards,
     hidden,
     asked: new Set(answers.flatMap(({ exerciseId }) => exerciseId ?? [])),

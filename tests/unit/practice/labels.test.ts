@@ -52,7 +52,7 @@ const dayAt = (distance: number) => dayLabel({ day: TODAY + distance, today: TOD
 const fromPage = (day: string | null, lookups: number) =>
   reasonText(
     { kind: 'origin', origin: { kind: 'page', entryId: null, day }, lookups },
-    { today: TODAY, uiLanguage: 'en', explainIn: 'en', units: [unit(1)], t: copy('practice') },
+    { today: TODAY, uiLanguage: 'en', explainIn: 'en', units: [unit(1)], ownTitle: null, t: copy('practice') },
   );
 
 describe('the name of a form', () => {
