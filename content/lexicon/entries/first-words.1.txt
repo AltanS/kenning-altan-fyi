@@ -55,7 +55,7 @@ tr: also iyi günler dilerim; near iyi akşamlar, hoşça kal
 [see-you-later]
 ex: I'm going home, *see you later*. | Ich gehe nach Hause, *bis dann*. | Me voy a casa, *hasta luego*. | Eve gidiyorum, *görüşürüz*.
 en: also see you; near goodbye, see you soon
-de: also bis später, bis nachher; near bis bald, tschüss
+de: also bis später; near bis bald, tschüss, bis nachher
 es: near hasta pronto, adiós
 tr: also sonra görüşürüz; near hoşça kal
 
@@ -120,7 +120,7 @@ tr: near ile
 [or]
 ex: She wants tea *or* coffee. | Sie möchte Tee *oder* Kaffee. | Quiere té *o* café. | Çay *veya* kahve istiyor.
 es: var u
-tr: also ya da, veyahut; near yoksa
+tr: also ya da; near yoksa, veyahut
 
 [but]
 ex: The house is small *but* beautiful. | Das Haus ist klein, *aber* schön. | La casa es pequeña, *pero* bonita. | Ev küçük *ama* güzel.
@@ -130,7 +130,7 @@ tr: also fakat; near ancak
 
 [because]
 ex: I'm at home *because* I'm ill. | Ich bin zu Hause, *weil* ich krank bin. | Estoy en casa *porque* estoy enfermo. | Evdeyim, *çünkü* hastayım.
-de: also denn; near da
+de: near da, denn
 es: near por qué
 tr: near için
 
@@ -202,8 +202,8 @@ tr: near şu; pl bunlar; acc.sg bunu; dat.sg buna; loc.sg bunda; abl.sg bundan; 
 [that]
 ex: What is *that*? | Was ist *das da*? | ¿Qué es *eso*? | *Şu* ne?
 en: near this; pl those
-de: also das, jenes; near dies
-es: also aquello, ese; near esto
+de: also das; near dies, jenes
+es: also aquello; near esto, ese
 tr: also o; near bu; pl şunlar; acc.sg şunu; dat.sg şuna; loc.sg şunda; abl.sg şundan; gen.sg şunun
 
 [i]
@@ -252,8 +252,8 @@ tr: acc.sg bizi; dat.sg bize; loc.sg bizde; abl.sg bizden; gen.sg bizim
 ex: We live here, and *you* two? | Wir wohnen hier, und *ihr*? | Nosotros vivimos aquí, ¿y *vosotros*? | Biz burada oturuyoruz, ya *siz*?
 en: acc.sg you
 de: near Sie, du; acc.sg euch; dat.sg euch
-es: also vosotras, ustedes; acc.sg os; dat.sg os
-tr: near sizler; acc.sg sizi; dat.sg size; loc.sg sizde; abl.sg sizden; gen.sg sizin
+es: also vosotras; near ustedes; acc.sg os; dat.sg os
+tr: also sizler; acc.sg sizi; dat.sg size; loc.sg sizde; abl.sg sizden; gen.sg sizin
 
 [they]
 ex: *They* are my parents. | *Sie* sind meine Eltern. | *Ellos* son mis padres. | *Onlar* benim annem ve babam.
@@ -295,7 +295,7 @@ de: near möchten, mögen
 es: near desear
 
 [go]
-ex: On Sunday we *go* to the park. | Am Sonntag *gehen* wir in den Park. | El domingo *vamos* al parque. | Pazar günü parka *gidiyoruz*.
+ex: On Sunday we are *going* to the park. | Am Sonntag *gehen* wir in den Park. | El domingo *vamos* al parque. | Pazar günü parka *gidiyoruz*.
 de: near fahren
 es: near andar
 
@@ -330,37 +330,43 @@ es: also claro que sí, por supuesto
 tr: also tabii ki, elbette
 
 [be]
-# Turkish has no verb for am, is and are: it uses endings (yorgunum). olmak is the verb after "I want to".
-ex: I want to *be* happy. | Ich will glücklich *sein*. | Quiero *ser* feliz. | Mutlu *olmak* istiyorum.
-en: pres.i am; pres.you are; pres.we are; pres.they are
-es: near estar
+# Turkish has no verb for am, is and are: it uses endings (yorgunum). olmak is the verb after "I want to", and oluyorum
+# means "I become". So this is no verb for all four languages, and Turkish has no table here.
+ex: I want to *be* your friend. | Ich will dein Freund *sein*. | Quiero *ser* tu amigo. | Arkadaşın *olmak* istiyorum.
+en: as verb; var to be; pres.i am; pres.you are; pres.we are; pres.they are
+de: as verb
+es: as verb; near estar
+
 
 [be.state]
 # See [be]. Spanish has two verbs, the other three languages have one.
 ex: I want to *be* at home. | Ich will zu Hause *sein*. | Quiero *estar* en casa. | Evde *olmak* istiyorum.
-en: pres.i am; pres.you are; pres.we are; pres.they are
-es: near ser
-tr: also bulunmak
+en: as verb; var to be; pres.i am; pres.you are; pres.we are; pres.they are
+de: as verb
+es: as verb; near ser
+tr: near bulunmak
+
 
 [have]
-# In daily Turkish, "I have" is var with an ending (arabam var). sahip olmak is the only verb.
-ex: I want to *have* a big house. | Ich will ein großes Haus *haben*. | Quiero *tener* una casa grande. | Büyük bir eve *sahip olmak* istiyorum.
-en: also have got; near own; pres.i have; pres.you have; pres.we have; pres.they have
-de: near besitzen
-es: near haber
-tr: near var
+# Turkish says it with var and an ending (evim var). sahip olmak is formal, and sahip oluyorum means "I come to own".
+ex: I *have* a big house. | Ich *habe* ein großes Haus. | *Tengo* una casa grande. | Büyük bir evim *var*.
+en: as verb; also have got; near own; var to have; pres.i have; pres.you have; pres.we have; pres.they have
+de: as verb; near besitzen
+es: as verb; near haber
+tr: near sahip olmak
+
 
 [can]
-# English can has no other forms. Turkish says it with an ending, -ebilmek: yapabilmek is "can do".
+# English can has no other forms. Turkish says it with an ending on the verb, gelebilirim. yapabilmek is "can do".
 ex: I *can* do this. | Ich *kann* das machen. | *Puedo* hacer esto. | Bunu *yapabilirim*.
 en: also be able to; near may; past could
 de: as verb; near dürfen
 es: as verb; near saber
-tr: also -ebilmek, edebilmek
+tr: also -abilmek; near yapabilmek
 
 [must]
 ex: We *must* wait here. | Wir *müssen* hier warten. | *Tenemos que* esperar aquí. | Burada beklemek *zorundayız*.
 en: also have to; near should
 de: as verb; near sollen
 es: as verb; also deber; near hay que
-tr: also gerek, mecbur olmak; near lazım
+tr: also mecbur olmak; near lazım, gerek

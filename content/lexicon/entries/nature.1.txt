@@ -47,7 +47,7 @@ de: pl Seen
 [mountain]
 ex: This *mountain* is very high. | Dieser *Berg* ist sehr hoch. | Esta *montaña* es muy alta. | Bu *dağ* çok yüksek.
 de: pl Berge
-es: also monte
+es: near monte
 
 [tree]
 ex: There is a *tree* in the garden. | Im Garten steht ein *Baum*. | En el jardín hay un *árbol*. | Bahçede bir *ağaç* var.

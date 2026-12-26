@@ -12,7 +12,7 @@ tr: also kafa
 ex: The baby has a small *face*. | Das Baby hat ein kleines *Gesicht*. | El bebé tiene la *cara* pequeña. | Bebeğin küçük bir *yüzü* var.
 de: pl Gesichter
 es: also rostro
-tr: also surat
+tr: near surat
 
 [eye]
 ex: My *eye* hurts. | Mein *Auge* tut weh. | Me duele el *ojo*. | *Gözüm* ağrıyor.
@@ -34,7 +34,7 @@ de: pl Münder
 [tooth]
 ex: This *tooth* hurts. | Dieser *Zahn* tut weh. | Me duele este *diente*. | Bu *diş* ağrıyor.
 de: pl Zähne
-es: also muela
+es: near muela
 
 [hair]
 ex: Her *hair* is very long. | Ihr *Haar* ist sehr lang. | Tiene el *pelo* muy largo. | *Saçı* çok uzun.
@@ -70,8 +70,8 @@ de: pl Rücken
 ex: My *stomach* is full. | Mein *Bauch* ist voll. | Tengo el *estómago* lleno. | *Karnım* tok.
 en: also belly, tummy
 de: near Magen; pl Bäuche
-es: also barriga, tripa, vientre
-tr: also mide
+es: also barriga, tripa; near vientre
+tr: near mide
 
 [doctor]
 ex: The *doctor* works in the hospital. | Der *Arzt* arbeitet im Krankenhaus. | El *médico* trabaja en el hospital. | *Doktor* hastanede çalışıyor.
@@ -144,7 +144,7 @@ de: pl Termine
 [glasses]
 ex: Where are my *glasses*? | Wo ist meine *Brille*? | ¿Dónde están mis *gafas*? | *Gözlüğüm* nerede?
 de: pl Brillen
-es: also lentes, anteojos
+es: also anteojos; near lentes
 
 [rest.verb]
 ex: I'm tired and I'm *resting*. | Ich bin müde und *ruhe mich aus*. | Estoy cansado y estoy *descansando*. | Yorgunum ve *dinleniyorum*.
@@ -175,5 +175,5 @@ en: also take a seat
 de: also sich hinsetzen; near sitzen
 
 [run]
-ex: The dog is *running* in the park. | Der Hund *läuft* im Park. | El perro *corre* en el parque. | Köpek parkta *koşuyor*.
+ex: The dog is *running* in the park. | Der Hund *läuft* im Park. | El perro *corre* por el parque. | Köpek parkta *koşuyor*.
 de: also rennen; near joggen

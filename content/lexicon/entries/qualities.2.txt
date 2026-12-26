@@ -16,8 +16,8 @@ de: near mögen
 tr: also hoşuna gitmek; near sevmek
 
 [low]
-ex: The table is too *low*. | Der Tisch ist zu *niedrig*. | La mesa es demasiado *baja*. | Masa çok *alçak*.
-de: also tief
+ex: The table is too *low*. | Der Tisch ist zu *niedrig*. | La mesa es demasiado *baja*. | Masa fazla *alçak*.
+de: near tief
 tr: near düşük
 
 [wide]
@@ -25,7 +25,7 @@ ex: The river is very *wide*. | Der Fluss ist sehr *breit*. | El río es muy *an
 en: also broad
 
 [narrow]
-ex: The stairs are too *narrow*. | Die Treppe ist zu *schmal*. | La escalera es demasiado *estrecha*. | Merdiven çok *dar*.
+ex: The stairs are too *narrow*. | Die Treppe ist zu *schmal*. | La escalera es demasiado *estrecha*. | Merdiven fazla *dar*.
 de: also eng
 es: also angosto
 
@@ -42,11 +42,11 @@ ex: I still feel *weak*. | Ich fühle mich noch *schwach*. | Todavía me siento 
 tr: also zayıf, halsiz
 
 [hard.material]
-ex: This bed is too *hard*. | Dieses Bett ist zu *hart*. | Esta cama es demasiado *dura*. | Bu yatak çok *sert*.
+ex: This bed is too *hard*. | Dieses Bett ist zu *hart*. | Esta cama es demasiado *dura*. | Bu yatak fazla *sert*.
 
 [soft]
 ex: The new sofa is very *soft*. | Das neue Sofa ist sehr *weich*. | El sofá nuevo es muy *blando*. | Yeni kanepe çok *yumuşak*.
-es: also suave
+es: near suave
 
 [grey]
 ex: The sky is *grey* today. | Der Himmel ist heute *grau*. | Hoy el cielo está *gris*. | Gökyüzü bugün *gri*.
@@ -58,7 +58,7 @@ es: also anaranjado
 
 [pink]
 ex: The bicycle is *pink*. | Das Fahrrad ist *rosa*. | La bicicleta es *rosa*. | Bisiklet *pembe*.
-de: also pink
+de: near pink
 es: also rosado
 
 [purple]
@@ -68,17 +68,17 @@ de: also violett
 es: also violeta, púrpura
 
 [light.colour]
-ex: This blue is too *light*. | Dieses Blau ist zu *hell*. | Este azul es demasiado *claro*. | Bu mavi çok *açık*.
+ex: This blue is too *light*. | Dieses Blau ist zu *hell*. | Este azul es demasiado *claro*. | Bu mavi fazla *açık*.
 
 [dark]
 ex: This room is very *dark*. | Dieses Zimmer ist sehr *dunkel*. | Esta habitación es muy *oscura*. | Bu oda çok *karanlık*.
-tr: also koyu
+tr: near koyu
 
 [loud]
 ex: The street is very *loud*. | Die Straße ist sehr *laut*. | La calle es muy *ruidosa*. | Sokak çok *gürültülü*.
 en: also noisy
-es: also alto
-tr: also yüksek sesli
+es: near alto
+tr: near yüksek sesli
 
 [polite]
 ex: Our neighbour is very *polite*. | Unser Nachbar ist sehr *höflich*. | Nuestro vecino es muy *educado*. | Komşumuz çok *kibar*.
@@ -98,7 +98,7 @@ tr: also zeki
 
 [lazy]
 ex: Our cat is very *lazy*. | Unsere Katze ist sehr *faul*. | Nuestro gato es muy *perezoso*. | Kedimiz çok *tembel*.
-es: also vago, flojo
+es: also vago; near flojo
 
 [hard-working]
 ex: The pupils are *hard-working*. | Die Schüler sind *fleißig*. | Los alumnos son *trabajadores*. | Öğrenciler *çalışkan*.
@@ -155,13 +155,13 @@ tr: also hemen hemen
 
 [different]
 ex: The two brothers are very *different*. | Die zwei Brüder sind sehr *verschieden*. | Los dos hermanos son muy *diferentes*. | İki kardeş çok *farklı*.
-de: also unterschiedlich, anders
+de: also unterschiedlich; near anders
 es: also distinto
 tr: also değişik
 
 [possible]
 ex: Is that *possible*? | Ist das *möglich*? | ¿Es *posible*? | Bu *mümkün* mü?
-tr: also olası
+tr: near olası
 
 [famous]
 ex: This castle is very *famous*. | Dieses Schloss ist sehr *berühmt*. | Este castillo es muy *famoso*. | Bu şato çok *ünlü*.

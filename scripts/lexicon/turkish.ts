@@ -2,6 +2,7 @@
  * Turkish forms by rule: vowel harmony, soft consonants, buffer letters and compounds.
  * What the rules cannot know (kâğıt and kâğıdı, burun and burnu, saat and saati) is in exceptions/turkish.ts.
  */
+import type { Marked } from '#app/lib/lang';
 import { TR_NOUNS, TR_VERBS, type TurkishYorStem } from './exceptions/turkish.ts';
 import { type Forms, lastWord } from './forms.ts';
 import { ending, joinInk } from './ink.ts';
@@ -125,7 +126,12 @@ function compoundNoun(lemma: string, base: string): Forms {
   };
 }
 
+/**
+ * "sığır eti" with the rule of a plain noun gives "sığır etiler". So a phrase that ends like a compound must be in
+ * the table: with its base, or with an empty rule when its last word only looks like one.
+ */
 export function turkishNoun(lemma: string): Forms {
+  if (/ .*[ıiuü]$/u.test(lemma) && !TR_NOUNS.has(lemma)) throw new Error('"' + lemma + '" ends like a compound, add its base to exceptions/turkish.ts');
   const base = TR_NOUNS.get(lemma)?.base;
   return base === undefined ? plainNoun(lemma) : compoundNoun(lemma, base);
 }
@@ -141,6 +147,18 @@ function yorStem(stem: string): TurkishYorStem {
   return { stem: cut, vowel: harmonyOf(cut, false).high };
 }
 
+/**
+ * dişlerini fırçalamak: the ending says whose teeth, so it goes with the person, dişlerimi fırçalıyorum. Only a thing
+ * in the plural (-lerini) is one that belongs to the person. "tadını çıkarmak" is the taste of something else.
+ */
+function ownThing(before: string, person: string): Marked {
+  const [, plural] = /^(.+l[ae]r)[ıi]n[ıi] $/u.exec(before) ?? [];
+  if (plural === undefined) return before;
+  const { high } = harmonyOf(plural, false);
+  const owner = new Map(Object.entries({ '1sg': 'm', '1pl': 'm' + high + 'z', '2pl': 'n' + high + 'z' })).get(person) ?? 'n';
+  return ending(plural, high + owner + high) + ' ';
+}
+
 const YOR = { '1sg': 'um', '2sg': 'sun', '3sg': '', '1pl': 'uz', '2pl': 'sunuz', '3pl': 'lar' };
 
 /** A verb lemma ends in -mek or -mak. In a phrase (yardım etmek) only the last word changes. */
@@ -153,9 +171,9 @@ export function turkishVerb(lemma: string): Forms {
   const past = dental(stem) + high;
   const PAST = { '1sg': 'm', '2sg': 'n', '3sg': '', '1pl': 'k', '2pl': 'n' + high + 'z', '3pl': 'l' + low + 'r' };
   return {
-    ...Object.fromEntries(Object.entries(YOR).map(([person, suffix]) => ['yor.' + person, before + ending(yor.stem, yor.vowel + 'yor' + suffix)])),
+    ...Object.fromEntries(Object.entries(YOR).map(([person, suffix]) => ['yor.' + person, ownThing(before, person) + ending(yor.stem, yor.vowel + 'yor' + suffix)])),
     'neg.yor.3sg': before + ending(stem, 'm' + high + 'yor'),
-    ...Object.fromEntries(Object.entries(PAST).map(([person, suffix]) => ['past.' + person, before + ending(stem, past + suffix)])),
+    ...Object.fromEntries(Object.entries(PAST).map(([person, suffix]) => ['past.' + person, ownThing(before, person) + ending(stem, past + suffix)])),
     inf: before + ending(stem, word.slice(-3)),
   };
 }

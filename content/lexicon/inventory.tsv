@@ -54,10 +54,10 @@ bad	first-words	1	adj	bad	schlecht	malo	kötü
 with	first-words	1	function	with	mit	con	ile				
 for	first-words	1	function	for	für	para	için	who gets it	wer es bekommt	quién lo recibe	kimin alacağını söyler
 of-course	first-words	1	phrase	of course	natürlich	claro	tabii	as an answer	als Antwort	como respuesta	cevap olarak
-be	first-words	1	verb	be	sein	ser	olmak	who or what you are	wer oder was du bist	quién eres o cómo eres	kim ya da nasıl olduğun
-be.state	first-words	1	verb	be	sein	estar	olmak	in a place, or how you feel now	an einem Ort, oder wie es dir gerade geht	en un lugar, o cómo te sientes ahora	bir yerde ya da şu anki hâlin
-have	first-words	1	verb	have	haben	tener	sahip olmak				
-can	first-words	1	function	can	können	poder	yapabilmek				
+be	first-words	1	function	be	sein	ser	olmak	who or what you are, in Turkish mostly an ending (doktorum)	wer oder was du bist, im Türkischen meist eine Endung (doktorum)	quién eres o cómo eres, en turco casi siempre una terminación (doktorum)	kim ya da nasıl olduğun, Türkçede çoğu zaman bir ek (doktorum)
+be.state	first-words	1	function	be	sein	estar	olmak	in a place, or how you feel now, in Turkish mostly an ending (evdeyim)	an einem Ort, oder wie es dir gerade geht, im Türkischen meist eine Endung (evdeyim)	en un lugar, o cómo te sientes ahora, en turco casi siempre una terminación (evdeyim)	bir yerde ya da şu anki hâlin, Türkçede çoğu zaman bir ek (evdeyim)
+have	first-words	1	function	have	haben	tener	var	a car or a brother, for example	zum Beispiel ein Auto oder einen Bruder	por ejemplo, un coche o un hermano	örneğin bir araba ya da bir kardeş
+can	first-words	1	function	can	können	poder	-ebilmek				
 must	first-words	1	function	must	müssen	tener que	zorunda olmak				
 welcome	people	1	phrase	welcome	willkommen	bienvenido	hoş geldin	to a person who arrives	zu jemandem, der ankommt	a alguien que llega	gelen birine
 nice-to-meet-you	people	1	phrase	nice to meet you	freut mich	encantado	memnun oldum	when you meet for the first time	beim ersten Treffen	al conocer a alguien	ilk kez tanışınca
@@ -122,7 +122,7 @@ be-born	people	2	verb	be born	geboren werden	nacer	doğmak	a baby	ein Baby	un be
 grow-up	people	2	verb	grow up	aufwachsen	crecer	büyümek				
 die	people	2	verb	die	sterben	morir	ölmek				
 surname	people	2	noun	surname	der Nachname	el apellido	soyadı				
-conversation	people	2	noun	conversation	das Gespräch	la conversación	konuşma				
+conversation	people	2	noun	conversation	das Gespräch	la conversación	sohbet				
 chat.verb	people	2	verb	chat	plaudern	charlar	sohbet etmek				
 tell	people	2	verb	tell	erzählen	contar	anlatmak	a story	eine Geschichte	una historia	bir hikâye
 greet	people	2	verb	greet	grüßen	saludar	selamlamak				
@@ -149,7 +149,7 @@ good-luck	people	2	phrase	good luck	viel Glück	buena suerte	bol şans
 problem	people	2	noun	problem	das Problem	el problema	sorun				
 help.noun	people	2	noun	help	die Hilfe	la ayuda	yardım	you get it or give it	man bekommt oder gibt sie	se recibe o se da	alınır ya da verilir
 lie.untruth	people	2	verb	lie	lügen	mentir	yalan söylemek	say something that is not true	etwas Falsches sagen	decir algo falso	doğru olmayan bir şey demek
-joke	people	2	noun	joke	der Witz	el chiste	şaka				
+joke	people	2	noun	joke	der Witz	el chiste	fıkra				
 mr	people	2	function	Mr	Herr	señor	bey	with the surname, in Turkish with the first name	mit dem Nachnamen, im Türkischen mit dem Vornamen	con el apellido, en turco con el nombre	soyadıyla, Türkçede ise adla
 mrs	people	2	function	Mrs	Frau	señora	hanım	with the surname, in Turkish with the first name	mit dem Nachnamen, im Türkischen mit dem Vornamen	con el apellido, en turco con el nombre	soyadıyla, Türkçede ise adla
 twin	people	3	noun	twin	der Zwilling	el gemelo	ikiz				
@@ -239,7 +239,7 @@ mirror	home	2	noun	mirror	der Spiegel	el espejo	ayna
 stay.remain	home	2	verb	stay	bleiben	quedarse	kalmak	not go away	nicht weggehen	no irse	gitmemek
 sit	home	2	verb	sit	sitzen	estar sentado	oturmak	you are already on the chair	du bist schon auf dem Stuhl	ya estás en la silla	zaten sandalyedesin
 lie.position	home	2	verb	lie	liegen	estar tumbado	yatmak	flat, on a bed for example	flach, zum Beispiel auf dem Bett	en una cama, por ejemplo	örneğin yatakta
-hang	home	2	verb	hang	hängen	estar colgado	asılı durmak				
+hang	home	2	verb	hang	hängen	estar colgado	asılı durmak	it is already on the wall	es ist schon an der Wand	ya está en la pared	zaten duvarda
 stairs	home	2	noun	stairs(pl)	die Treppe	la escalera	merdiven				
 lift	home	2	noun	lift	der Aufzug	el ascensor	asansör	it takes you up in a building	er bringt dich im Haus nach oben	te sube en un edificio	binada seni yukarı çıkarır
 roof	home	2	noun	roof	das Dach	el tejado	çatı				
@@ -398,7 +398,7 @@ taste.verb	food	2	verb	taste	probieren	probar	tatmak	a little food	ein wenig Ess
 sweet.adj	food	2	adj	sweet	süß	dulce	tatlı	like sugar	wie Zucker	como el azúcar	şeker gibi
 salty	food	2	adj	salty	salzig	salado	tuzlu				
 sour	food	2	adj	sour	sauer	ácido	ekşi	like a lemon	wie eine Zitrone	como un limón	limon gibi
-spicy	food	2	adj	spicy	scharf	picante	acı	hot food	vom Essen	la comida	yemek, biberli
+spicy	food	2	adj	spicy	scharf	picante	acı	food with a lot of chilli	vom Essen	la comida	yemek, biberli
 fresh	food	2	adj	fresh	frisch	fresco	taze	bread or fish	Brot oder Fisch	el pan o el pescado	ekmek ya da balık
 cut	food	2	verb	cut	schneiden	cortar	kesmek				
 bake	food	2	verb	bake	backen	hornear	fırında pişirmek				
@@ -523,7 +523,7 @@ card.payment	shopping	2	noun	card	die Karte	la tarjeta	kart	you pay with it	man 
 cash	shopping	2	noun	cash	das Bargeld	el efectivo	nakit				
 change.money	shopping	2	noun	change	das Wechselgeld	el cambio	para üstü	the money you get back	das Geld, das du zurückbekommst	el dinero que te devuelven	geri aldığın para
 wallet	shopping	2	noun	wallet	das Portemonnaie	la cartera	cüzdan				
-receipt	shopping	2	noun	receipt	der Kassenbon	el recibo	fiş				
+receipt	shopping	2	noun	receipt	der Kassenbon	el tique	fiş				
 till	shopping	2	noun	till	die Kasse	la caja	kasa	where you pay	wo man bezahlt	donde se paga	ödeme yapılan yer
 customer	shopping	2	noun	customer	der Kunde	el cliente	müşteri				
 shop-assistant	shopping	2	noun	shop assistant	der Verkäufer	el dependiente	satıcı				
@@ -531,7 +531,7 @@ market	shopping	2	noun	market	der Markt	el mercado	pazar	fruit and vegetables, o
 bakery	shopping	2	noun	bakery	die Bäckerei	la panadería	fırın	you buy bread there	dort kauft man Brot	allí se compra pan	ekmek alınan yer
 discount	shopping	2	noun	discount	der Rabatt	el descuento	indirim				
 kilo	shopping	2	noun	kilo	das Kilo	el kilo	kilo				
-bring	shopping	2	verb	bring	bringen	traer	getirmek	to the speaker	zu mir	a donde estoy yo	buraya
+bring	shopping	2	verb	bring	bringen	traer	getirmek	a coffee to the table, for example	zum Beispiel einen Kaffee an den Tisch	por ejemplo, un café a la mesa	örneğin masaya bir kahve
 free.cost	shopping	2	adj	free	kostenlos	gratis	bedava	you pay nothing	man bezahlt nichts	no se paga nada	para ödenmez
 choose	shopping	2	verb	choose	wählen	elegir	seçmek				
 exchange.goods	shopping	2	verb	exchange	umtauschen	cambiar	değiştirmek	a thing in the shop	etwas im Geschäft	algo en la tienda	mağazada bir ürün
@@ -606,8 +606,8 @@ park	town	1	noun	park	der Park	el parque	park	trees and grass in a city	Bäume u
 map	town	1	noun	map	die Karte	el mapa	harita	it shows streets and places	sie zeigt Straßen und Orte	muestra calles y lugares	sokakları ve yerleri gösterir
 trip	town	1	noun	trip	die Reise	el viaje	yolculuk				
 passport	town	1	noun	passport	der Reisepass	el pasaporte	pasaport				
-left	town	1	adv	left	links	a la izquierda	solda	the side	die Seite	el lado	yön
-right.direction	town	1	adv	right	rechts	a la derecha	sağda	the side	die Seite	el lado	yön
+left	town	1	adv	left	links	a la izquierda	solda	the side	die Seite	el lado	taraf
+right.direction	town	1	adv	right	rechts	a la derecha	sağda	the side	die Seite	el lado	taraf
 straight-on	town	1	adv	straight on	geradeaus	todo recto	düz	the way to go	die Richtung	la dirección	yön
 near.place	town	1	adv	near	nah	cerca	yakın	a place	ein Ort	un lugar	yer
 far	town	1	adv	far	weit	lejos	uzak				
@@ -629,12 +629,12 @@ pick-up	town	2	verb	pick up	abholen	recoger	almak	a person at the station	eine P
 ship	town	2	noun	ship	das Schiff	el barco	gemi				
 motorbike	town	2	noun	motorbike	das Motorrad	la moto	motosiklet				
 tram	town	2	noun	tram	die Straßenbahn	el tranvía	tramvay				
-platform	town	2	noun	platform	das Gleis	el andén	peron	where the train stops	wo der Zug hält	donde para el tren	trenin durduğu yer
+platform	town	2	noun	platform	der Bahnsteig	el andén	peron	where you wait for the train	wo du auf den Zug wartest	donde esperas el tren	treni beklediğin yer
 driver	town	2	noun	driver	der Fahrer	el conductor	şoför				
 traffic	town	2	noun	traffic	der Verkehr	el tráfico	trafik				
 traffic-light	town	2	noun	traffic light	die Ampel	el semáforo	trafik ışığı				
 bridge	town	2	noun	bridge	die Brücke	el puente	köprü	over a river	über einen Fluss	sobre un río	nehrin üzerinde
-corner	town	2	noun	corner	die Ecke	la esquina	köşe				
+corner	town	2	noun	corner	die Ecke	la esquina	köşe	where two streets meet	wo sich zwei Straßen treffen	donde se cruzan dos calles	iki sokağın birleştiği yer
 petrol-station	town	2	noun	petrol station	die Tankstelle	la gasolinera	benzin istasyonu				
 car-park	town	2	noun	car park	der Parkplatz	el aparcamiento	otopark				
 park.verb	town	2	verb	park	parken	aparcar	park etmek	a car	ein Auto	un coche	araba
@@ -755,7 +755,7 @@ soon	time	1	adv	soon	bald	pronto	yakında
 still	time	1	adv	still	noch	todavía	hâlâ	it has not ended	es ist nicht zu Ende	no ha terminado	bitmedi
 what-time-is-it	time	1	phrase	what time is it?	wie spät ist es?	¿qué hora es?	saat kaç?				
 date	time	1	noun	date	das Datum	la fecha	tarih	day, month and year	Tag, Monat und Jahr	día, mes y año	gün, ay ve yıl
-before	time	1	function	before	vor	antes de	önce	in time	zeitlich	en el tiempo	zaman olarak
+before	time	1	function	before	vor	antes de	önce	earlier than this time	früher als diese Zeit	más temprano que ese momento	bu zamandan daha erken
 after	time	1	function	after	nach	después de	sonra	later than this time	später als diese Zeit	más tarde que ese momento	bu zamandan daha geç
 again	time	1	adv	again	wieder	otra vez	tekrar				
 january	time	2	noun	January	der Januar	enero	ocak	month	Monat	mes	yılın ayı
@@ -773,7 +773,7 @@ december	time	2	noun	December	der Dezember	diciembre	aralık
 second.time	time	2	noun	second	die Sekunde	el segundo	saniye	60 make a minute	60 sind eine Minute	60 son un minuto	60 tanesi bir dakika
 noon	time	2	noun	noon	der Mittag	el mediodía	öğle				
 quarter	time	2	noun	quarter	das Viertel	el cuarto	çeyrek	15 minutes	15 Minuten	15 minutos	15 dakika
-half-past	time	2	function	half past	halb	y media	buçuk	with the time, 30 minutes	bei der Uhrzeit, 30 Minuten	con la hora, 30 minutos	saatle, 30 dakika
+half-past	time	2	function	half past	halb	y media	buçuk	with the time, 7:30 for example	bei der Uhrzeit, zum Beispiel 7:30	con la hora, por ejemplo 7:30	saatle, örneğin 7.30
 last.previous	time	2	adj	last	letzter	pasado	geçen	week or year, before this one	Woche oder Jahr, vor diesem	la semana o el año de antes	bundan önceki hafta ya da yıl
 next	time	2	adj	next	nächster	próximo	gelecek	week or year, after this one	Woche oder Jahr, nach diesem	la semana o el año que viene	bundan sonraki hafta ya da yıl
 day-after-tomorrow	time	2	adv	the day after tomorrow	übermorgen	pasado mañana	öbür gün				
@@ -833,7 +833,7 @@ history	time	3	noun	history	die Geschichte	la historia	tarih	the past of a count
 postpone	time	3	verb	postpone	verschieben	aplazar	ertelemek				
 cancel	time	3	verb	cancel	absagen	cancelar	iptal etmek				
 continue	time	3	verb	continue	weitermachen	continuar	devam etmek				
-stop.halt	time	3	verb	stop	anhalten	pararse	durmak	a car or a bus	ein Auto oder ein Bus	un coche o un autobús	araba ya da otobüs
+stop.halt	time	3	verb	stop	anhalten	parar	durmak	a car or a bus	ein Auto oder ein Bus	un coche o un autobús	araba ya da otobüs
 pass.time	time	3	verb	pass	vergehen	pasar	geçmek	time goes by	die Zeit geht weiter	el tiempo se va	zaman ilerler
 spend.time	time	3	verb	spend	verbringen	pasar	geçirmek	time with friends	Zeit mit Freunden	tiempo con amigos	arkadaşlarla zaman
 timetable	time	3	noun	timetable	der Fahrplan	el horario	tarife	of the bus or the train	von Bus oder Bahn	del autobús o del tren	otobüsün ya da trenin
@@ -1026,7 +1026,7 @@ tongue	body	2	noun	tongue	die Zunge	la lengua	dil	in the mouth	im Mund	en la boc
 skin	body	2	noun	skin	die Haut	la piel	cilt				
 blood	body	2	noun	blood	das Blut	la sangre	kan				
 bone	body	2	noun	bone	der Knochen	el hueso	kemik				
-chest	body	2	noun	chest	die Brust	el pecho	göğüs				
+chest	body	2	noun	chest	die Brust	el pecho	göğüs	between the neck and the stomach	zwischen Hals und Bauch	entre el cuello y el estómago	boyun ile karın arasında
 cold.illness	body	2	noun	cold	die Erkältung	el resfriado	nezle	you sneeze and cough	man niest und hustet	estornudas y toses	hapşırır ve öksürürsün
 cough.verb	body	2	verb	cough	husten	toser	öksürmek				
 flu	body	2	noun	flu	die Grippe	la gripe	grip				
@@ -1049,9 +1049,9 @@ stand	body	2	verb	stand	stehen	estar de pie	ayakta durmak
 jump	body	2	verb	jump	springen	saltar	atlamak				
 lift.raise	body	2	verb	lift	heben	levantar	kaldırmak	something heavy	etwas Schweres	algo pesado	ağır bir şey
 push	body	2	verb	push	schieben	empujar	itmek				
-pull	body	2	verb	pull	ziehen	tirar	çekmek				
+pull	body	2	verb	pull	ziehen	tirar	çekmek	the opposite of push	das Gegenteil von schieben	lo contrario de empujar	itmenin tersi
 touch	body	2	verb	touch	berühren	tocar	dokunmak	with your hand	mit der Hand	con la mano	elle
-smell.verb	body	2	verb	smell	riechen	oler	koklamak				
+smell.verb	body	2	verb	smell	riechen	oler	koklamak	with your nose, a flower for example	mit der Nase, zum Beispiel an einer Blume	con la nariz, por ejemplo una flor	burunla, örneğin bir çiçeği
 fat	body	2	adj	fat	dick	gordo	şişman	a person or an animal	eine Person oder ein Tier	una persona o un animal	insan ya da hayvan
 thin	body	2	adj	thin	dünn	delgado	zayıf	a person or an animal	eine Person oder ein Tier	una persona o un animal	insan ya da hayvan
 dream.verb	body	2	verb	dream	träumen	soñar	rüya görmek	the action	die Handlung	la acción	eylem
@@ -1184,7 +1184,7 @@ popular	free-time	2	adj	popular	beliebt	popular	popüler
 surprise.noun	free-time	2	noun	surprise	die Überraschung	la sorpresa	sürpriz				
 smile.verb	free-time	2	verb	smile	lächeln	sonreír	gülümsemek				
 prefer	free-time	2	verb	prefer	bevorzugen	preferir	tercih etmek				
-camera	free-time	2	noun	camera	die Kamera	la cámara	kamera				
+camera	free-time	2	noun	camera	die Kamera	la cámara	fotoğraf makinesi	to take photos	zum Fotografieren	para hacer fotos	fotoğraf çekmek için
 relax	free-time	2	verb	relax	sich entspannen	relajarse	rahatlamak				
 stadium	free-time	3	noun	stadium	das Stadion	el estadio	stadyum				
 novel	free-time	3	noun	novel	der Roman	la novela	roman				
@@ -1367,7 +1367,7 @@ very	qualities	1	adv	very	sehr	muy	çok	before an adjective	vor einem Adjektiv	d
 nothing	qualities	1	function	nothing	nichts	nada	hiçbir şey				
 something	qualities	1	function	something	etwas	algo	bir şey				
 maybe	qualities	1	adv	maybe	vielleicht	quizás	belki				
-there-is	qualities	1	phrase	there is	es gibt	hay	var				
+there-is	qualities	1	phrase	there is	es gibt	hay	var	a park in the town, for example	zum Beispiel ein Park in der Stadt	por ejemplo, un parque en la ciudad	örneğin şehirde bir park
 big	qualities	1	adj	big	groß	grande	büyük	a house or a city	ein Haus oder eine Stadt	una casa o una ciudad	ev ya da şehir
 small	qualities	1	adj	small	klein	pequeño	küçük				
 new	qualities	1	adj	new	neu	nuevo	yeni				
@@ -1399,7 +1399,7 @@ empty	qualities	1	adj	empty	leer	vacío	boş	nothing is inside	nichts ist drin	n
 important	qualities	1	adj	important	wichtig	importante	önemli				
 same	qualities	1	adj	same	gleich	mismo	aynı	not different	nicht anders	no diferente	farklı değil
 strong	qualities	1	adj	strong	stark	fuerte	güçlü	a person	eine Person	una persona	kişi
-heavy	qualities	1	adj	heavy	schwer	pesado	ağır	many kilos	viele Kilo	de muchos kilos	çok kilolu
+heavy	qualities	1	adj	heavy	schwer	pesado	ağır	many kilos	viele Kilo	de muchos kilos	kilosu çok
 quiet	qualities	1	adj	quiet	ruhig	silencioso	sessiz	without noise	ohne Lärm	sin ruido	gürültü yok
 really	qualities	1	adv	really	wirklich	de verdad	gerçekten				
 only	qualities	1	adv	only	nur	solo	sadece	and nothing more	und nichts weiter	y nada más	başka bir şey değil
@@ -1408,7 +1408,7 @@ well.adv	qualities	1	adv	well	gut	bien	iyi	how you do something	wie du etwas mac
 cry	qualities	1	verb	cry	weinen	llorar	ağlamak	with tears	mit Tränen	con lágrimas	gözyaşıyla
 other	qualities	1	adj	other	anderer	otro	diğer				
 ugly	qualities	2	adj	ugly	hässlich	feo	çirkin				
-light.weight	qualities	2	adj	light	leicht	ligero	hafif	few kilos	wenige Kilo	de pocos kilos	az kilolu
+light.weight	qualities	2	adj	light	leicht	ligero	hafif	few kilos	wenige Kilo	de pocos kilos	kilosu az
 tall	qualities	2	adj	tall	groß	alto	uzun boylu	a person	eine Person	una persona	kişi
 please.like	qualities	2	verb	like	gefallen	gustar	beğenmek	you find it beautiful	du findest es schön	te parece bonito	güzel bulmak
 low	qualities	2	adj	low	niedrig	bajo	alçak	a table or a wall	ein Tisch oder eine Mauer	una mesa o un muro	masa ya da duvar

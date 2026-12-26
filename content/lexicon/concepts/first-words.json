@@ -100,7 +100,7 @@
     "hint": {"en":"a friendly goodbye, without a fixed time","de":"ein freundlicher Abschied, ohne feste Zeit","es":"una despedida amistosa, sin hora fija","tr":"samimi bir veda, belli bir saat yok"},
     "words": {
       "en": {"lemma":"see you later","forms":{},"also":["see you"],"near":["goodbye","see you soon"]},
-      "de": {"lemma":"bis dann","forms":{},"also":["bis später","bis nachher"],"near":["bis bald","tschüss"]},
+      "de": {"lemma":"bis dann","forms":{},"also":["bis später"],"near":["bis bald","tschüss","bis nachher"]},
       "tr": {"lemma":"görüşürüz","forms":{},"also":["sonra görüşürüz"],"near":["hoşça kal"]},
       "es": {"lemma":"hasta luego","forms":{},"near":["hasta pronto","adiós"]}
     },
@@ -228,7 +228,7 @@
     "words": {
       "en": {"lemma":"or","forms":{}},
       "de": {"lemma":"oder","forms":{}},
-      "tr": {"lemma":"veya","forms":{},"also":["ya da","veyahut"],"near":["yoksa"]},
+      "tr": {"lemma":"veya","forms":{},"also":["ya da"],"near":["yoksa","veyahut"]},
       "es": {"lemma":"o","forms":{},"variants":["u"]}
     },
     "example": {"en":"She wants tea or coffee.","de":"Sie möchte Tee oder Kaffee.","es":"Quiere té o café.","tr":"Çay veya kahve istiyor."},
@@ -249,7 +249,7 @@
     "id": "because", "topic": "first-words", "band": 1, "pos": "function",
     "words": {
       "en": {"lemma":"because","forms":{}},
-      "de": {"lemma":"weil","forms":{},"also":["denn"],"near":["da"]},
+      "de": {"lemma":"weil","forms":{},"near":["da","denn"]},
       "tr": {"lemma":"çünkü","forms":{},"near":["için"]},
       "es": {"lemma":"porque","forms":{},"near":["por qué"]}
     },
@@ -399,9 +399,9 @@
     "hint": {"en":"you point at something not so near","de":"du zeigst auf etwas, das nicht so nah ist","es":"señalas algo menos cercano","tr":"biraz uzak bir şeyi gösterirken"},
     "words": {
       "en": {"lemma":"that","forms":{"pl":"th|ose|"},"near":["this"]},
-      "de": {"lemma":"das da","forms":{},"also":["das","jenes"],"near":["dies"]},
+      "de": {"lemma":"das da","forms":{},"also":["das"],"near":["dies","jenes"]},
       "tr": {"lemma":"şu","forms":{"pl":"şu|nlar|","acc.sg":"şu|nu|","dat.sg":"şu|na|","loc.sg":"şu|nda|","abl.sg":"şu|ndan|","gen.sg":"şu|nun|"},"also":["o"],"near":["bu"]},
-      "es": {"lemma":"eso","forms":{},"also":["aquello","ese"],"near":["esto"]}
+      "es": {"lemma":"eso","forms":{},"also":["aquello"],"near":["esto","ese"]}
     },
     "example": {"en":"What is that?","de":"Was ist das da?","es":"¿Qué es eso?","tr":"Şu ne?"},
     "exampleForm": {"en":"that","de":"das da","es":"eso","tr":"Şu"}
@@ -482,8 +482,8 @@
     "words": {
       "en": {"lemma":"you","forms":{"acc.sg":"you"}},
       "de": {"lemma":"ihr","forms":{"acc.sg":"euch","dat.sg":"euch"},"near":["Sie","du"]},
-      "tr": {"lemma":"siz","forms":{"acc.sg":"siz|i|","dat.sg":"siz|e|","loc.sg":"siz|de|","abl.sg":"siz|den|","gen.sg":"siz|in|"},"near":["sizler"]},
-      "es": {"lemma":"vosotros","forms":{"acc.sg":"os","dat.sg":"os"},"also":["vosotras","ustedes"]}
+      "tr": {"lemma":"siz","forms":{"acc.sg":"siz|i|","dat.sg":"siz|e|","loc.sg":"siz|de|","abl.sg":"siz|den|","gen.sg":"siz|in|"},"also":["sizler"]},
+      "es": {"lemma":"vosotros","forms":{"acc.sg":"os","dat.sg":"os"},"also":["vosotras"],"near":["ustedes"]}
     },
     "example": {"en":"We live here, and you two?","de":"Wir wohnen hier, und ihr?","es":"Nosotros vivimos aquí, ¿y vosotros?","tr":"Biz burada oturuyoruz, ya siz?"},
     "exampleForm": {"en":"you","de":"ihr","es":"vosotros","tr":"siz"}
@@ -566,8 +566,8 @@
       "tr": {"lemma":"gitmek","forms":{"yor.1sg":"gid|iyorum|","yor.2sg":"gid|iyorsun|","yor.3sg":"gid|iyor|","yor.1pl":"gid|iyoruz|","yor.2pl":"gid|iyorsunuz|","yor.3pl":"gid|iyorlar|","neg.yor.3sg":"git|miyor|","past.1sg":"git|tim|","past.2sg":"git|tin|","past.3sg":"git|ti|","past.1pl":"git|tik|","past.2pl":"git|tiniz|","past.3pl":"git|tiler|","inf":"git|mek|"}},
       "es": {"lemma":"ir","forms":{"pres.yo":"voy","pres.tu":"vas","pres.el":"va","pres.nosotros":"vamos","pres.vosotros":"vais","pres.ellos":"van","indef.yo":"fui","indef.tu":"fuiste","indef.el":"fue","indef.nosotros":"fuimos","indef.vosotros":"fuisteis","indef.ellos":"fueron","part":"ido","ger":"yendo"},"near":["andar"]}
     },
-    "example": {"en":"On Sunday we go to the park.","de":"Am Sonntag gehen wir in den Park.","es":"El domingo vamos al parque.","tr":"Pazar günü parka gidiyoruz."},
-    "exampleForm": {"en":"go","de":"gehen","es":"vamos","tr":"gidiyoruz"}
+    "example": {"en":"On Sunday we are going to the park.","de":"Am Sonntag gehen wir in den Park.","es":"El domingo vamos al parque.","tr":"Pazar günü parka gidiyoruz."},
+    "exampleForm": {"en":"going","de":"gehen","es":"vamos","tr":"gidiyoruz"}
   },
   {
     "id": "come", "topic": "first-words", "band": 1, "pos": "verb",
@@ -639,46 +639,47 @@
     "exampleForm": {"en":"Of course","de":"Natürlich","es":"Claro","tr":"Tabii"}
   },
   {
-    "id": "be", "topic": "first-words", "band": 1, "pos": "verb",
-    "hint": {"en":"who or what you are","de":"wer oder was du bist","es":"quién eres o cómo eres","tr":"kim ya da nasıl olduğun"},
+    "id": "be", "topic": "first-words", "band": 1, "pos": "function",
+    "hint": {"en":"who or what you are, in Turkish mostly an ending (doktorum)","de":"wer oder was du bist, im Türkischen meist eine Endung (doktorum)","es":"quién eres o cómo eres, en turco casi siempre una terminación (doktorum)","tr":"kim ya da nasıl olduğun, Türkçede çoğu zaman bir ek (doktorum)"},
     "words": {
-      "en": {"lemma":"be","forms":{"pres.she":"is","ing":"be|ing|","past":"was","part":"be|en|","pres.i":"am","pres.you":"|ar|e","pres.we":"|ar|e","pres.they":"|ar|e"}},
+      "en": {"lemma":"be","forms":{"pres.she":"is","ing":"be|ing|","past":"was","part":"be|en|","pres.i":"am","pres.you":"|ar|e","pres.we":"|ar|e","pres.they":"|ar|e"},"variants":["to be"]},
       "de": {"lemma":"sein","forms":{"pres.ich":"bin","pres.du":"bist","pres.er":"ist","pres.wir":"sind","pres.ihr":"sei|d|","pres.sie":"sind","part":"|ge|wesen"},"aux":"sein"},
-      "tr": {"lemma":"olmak","forms":{"yor.1sg":"ol|uyorum|","yor.2sg":"ol|uyorsun|","yor.3sg":"ol|uyor|","yor.1pl":"ol|uyoruz|","yor.2pl":"ol|uyorsunuz|","yor.3pl":"ol|uyorlar|","neg.yor.3sg":"ol|muyor|","past.1sg":"ol|dum|","past.2sg":"ol|dun|","past.3sg":"ol|du|","past.1pl":"ol|duk|","past.2pl":"ol|dunuz|","past.3pl":"ol|dular|","inf":"ol|mak|"}},
+      "tr": {"lemma":"olmak","forms":{}},
       "es": {"lemma":"ser","forms":{"pres.yo":"s|oy|","pres.tu":"eres","pres.el":"es","pres.nosotros":"s|omos|","pres.vosotros":"s|ois|","pres.ellos":"s|on|","indef.yo":"fui","indef.tu":"fuiste","indef.el":"fue","indef.nosotros":"fuimos","indef.vosotros":"fuisteis","indef.ellos":"fueron","part":"s|ido|","ger":"s|iendo|"},"near":["estar"]}
     },
-    "example": {"en":"I want to be happy.","de":"Ich will glücklich sein.","es":"Quiero ser feliz.","tr":"Mutlu olmak istiyorum."},
+    "example": {"en":"I want to be your friend.","de":"Ich will dein Freund sein.","es":"Quiero ser tu amigo.","tr":"Arkadaşın olmak istiyorum."},
     "exampleForm": {"en":"be","de":"sein","es":"ser","tr":"olmak"}
   },
   {
-    "id": "be.state", "topic": "first-words", "band": 1, "pos": "verb",
-    "hint": {"en":"in a place, or how you feel now","de":"an einem Ort, oder wie es dir gerade geht","es":"en un lugar, o cómo te sientes ahora","tr":"bir yerde ya da şu anki hâlin"},
+    "id": "be.state", "topic": "first-words", "band": 1, "pos": "function",
+    "hint": {"en":"in a place, or how you feel now, in Turkish mostly an ending (evdeyim)","de":"an einem Ort, oder wie es dir gerade geht, im Türkischen meist eine Endung (evdeyim)","es":"en un lugar, o cómo te sientes ahora, en turco casi siempre una terminación (evdeyim)","tr":"bir yerde ya da şu anki hâlin, Türkçede çoğu zaman bir ek (evdeyim)"},
     "words": {
-      "en": {"lemma":"be","forms":{"pres.she":"is","ing":"be|ing|","past":"was","part":"be|en|","pres.i":"am","pres.you":"|ar|e","pres.we":"|ar|e","pres.they":"|ar|e"}},
+      "en": {"lemma":"be","forms":{"pres.she":"is","ing":"be|ing|","past":"was","part":"be|en|","pres.i":"am","pres.you":"|ar|e","pres.we":"|ar|e","pres.they":"|ar|e"},"variants":["to be"]},
       "de": {"lemma":"sein","forms":{"pres.ich":"bin","pres.du":"bist","pres.er":"ist","pres.wir":"sind","pres.ihr":"sei|d|","pres.sie":"sind","part":"|ge|wesen"},"aux":"sein"},
-      "tr": {"lemma":"olmak","forms":{"yor.1sg":"ol|uyorum|","yor.2sg":"ol|uyorsun|","yor.3sg":"ol|uyor|","yor.1pl":"ol|uyoruz|","yor.2pl":"ol|uyorsunuz|","yor.3pl":"ol|uyorlar|","neg.yor.3sg":"ol|muyor|","past.1sg":"ol|dum|","past.2sg":"ol|dun|","past.3sg":"ol|du|","past.1pl":"ol|duk|","past.2pl":"ol|dunuz|","past.3pl":"ol|dular|","inf":"ol|mak|"},"also":["bulunmak"]},
+      "tr": {"lemma":"olmak","forms":{},"near":["bulunmak"]},
       "es": {"lemma":"estar","forms":{"pres.yo":"est|oy|","pres.tu":"est|ás|","pres.el":"est|á|","pres.nosotros":"est|amos|","pres.vosotros":"est|áis|","pres.ellos":"est|án|","indef.yo":"est|uve|","indef.tu":"est|uviste|","indef.el":"est|uvo|","indef.nosotros":"est|uvimos|","indef.vosotros":"est|uvisteis|","indef.ellos":"est|uvieron|","part":"est|ado|","ger":"est|ando|"},"near":["ser"]}
     },
     "example": {"en":"I want to be at home.","de":"Ich will zu Hause sein.","es":"Quiero estar en casa.","tr":"Evde olmak istiyorum."},
     "exampleForm": {"en":"be","de":"sein","es":"estar","tr":"olmak"}
   },
   {
-    "id": "have", "topic": "first-words", "band": 1, "pos": "verb",
+    "id": "have", "topic": "first-words", "band": 1, "pos": "function",
+    "hint": {"en":"a car or a brother, for example","de":"zum Beispiel ein Auto oder einen Bruder","es":"por ejemplo, un coche o un hermano","tr":"örneğin bir araba ya da bir kardeş"},
     "words": {
-      "en": {"lemma":"have","forms":{"pres.she":"ha|s|","ing":"hav|ing|","past":"ha|d|","part":"ha|d|","pres.i":"have","pres.you":"have","pres.we":"have","pres.they":"have"},"also":["have got"],"near":["own"]},
+      "en": {"lemma":"have","forms":{"pres.she":"ha|s|","ing":"hav|ing|","past":"ha|d|","part":"ha|d|","pres.i":"have","pres.you":"have","pres.we":"have","pres.they":"have"},"also":["have got"],"near":["own"],"variants":["to have"]},
       "de": {"lemma":"haben","forms":{"pres.ich":"hab|e|","pres.du":"ha|st|","pres.er":"ha|t|","pres.wir":"hab|en|","pres.ihr":"hab|t|","pres.sie":"hab|en|","part":"|ge|hab|t|"},"near":["besitzen"],"aux":"haben"},
-      "tr": {"lemma":"sahip olmak","forms":{"yor.1sg":"sahip ol|uyorum|","yor.2sg":"sahip ol|uyorsun|","yor.3sg":"sahip ol|uyor|","yor.1pl":"sahip ol|uyoruz|","yor.2pl":"sahip ol|uyorsunuz|","yor.3pl":"sahip ol|uyorlar|","neg.yor.3sg":"sahip ol|muyor|","past.1sg":"sahip ol|dum|","past.2sg":"sahip ol|dun|","past.3sg":"sahip ol|du|","past.1pl":"sahip ol|duk|","past.2pl":"sahip ol|dunuz|","past.3pl":"sahip ol|dular|","inf":"sahip ol|mak|"},"near":["var"]},
+      "tr": {"lemma":"var","forms":{},"near":["sahip olmak"]},
       "es": {"lemma":"tener","forms":{"pres.yo":"ten|go|","pres.tu":"t|ie|n|es|","pres.el":"t|ie|n|e|","pres.nosotros":"ten|emos|","pres.vosotros":"ten|éis|","pres.ellos":"t|ie|n|en|","indef.yo":"tuve","indef.tu":"tuviste","indef.el":"tuvo","indef.nosotros":"tuvimos","indef.vosotros":"tuvisteis","indef.ellos":"tuvieron","part":"ten|ido|","ger":"ten|iendo|"},"near":["haber"]}
     },
-    "example": {"en":"I want to have a big house.","de":"Ich will ein großes Haus haben.","es":"Quiero tener una casa grande.","tr":"Büyük bir eve sahip olmak istiyorum."},
-    "exampleForm": {"en":"have","de":"haben","es":"tener","tr":"sahip olmak"}
+    "example": {"en":"I have a big house.","de":"Ich habe ein großes Haus.","es":"Tengo una casa grande.","tr":"Büyük bir evim var."},
+    "exampleForm": {"en":"have","de":"habe","es":"Tengo","tr":"var"}
   },
   {
     "id": "can", "topic": "first-words", "band": 1, "pos": "function",
     "words": {
       "en": {"lemma":"can","forms":{"past":"could"},"also":["be able to"],"near":["may"]},
       "de": {"lemma":"können","forms":{"pres.ich":"k|a|nn","pres.du":"k|a|nn|st|","pres.er":"k|a|nn","pres.wir":"könn|en|","pres.ihr":"könn|t|","pres.sie":"könn|en|","part":"|ge|k|o|nn|t|"},"near":["dürfen"],"aux":"haben"},
-      "tr": {"lemma":"yapabilmek","forms":{},"also":["-ebilmek","edebilmek"]},
+      "tr": {"lemma":"-ebilmek","forms":{},"also":["-abilmek"],"near":["yapabilmek"]},
       "es": {"lemma":"poder","forms":{"pres.yo":"p|ue|d|o|","pres.tu":"p|ue|d|es|","pres.el":"p|ue|d|e|","pres.nosotros":"pod|emos|","pres.vosotros":"pod|éis|","pres.ellos":"p|ue|d|en|","indef.yo":"p|u|d|e|","indef.tu":"p|u|d|iste|","indef.el":"p|u|d|o|","indef.nosotros":"p|u|d|imos|","indef.vosotros":"p|u|d|isteis|","indef.ellos":"p|u|d|ieron|","part":"pod|ido|","ger":"p|u|d|iendo|"},"near":["saber"]}
     },
     "example": {"en":"I can do this.","de":"Ich kann das machen.","es":"Puedo hacer esto.","tr":"Bunu yapabilirim."},
@@ -689,7 +690,7 @@
     "words": {
       "en": {"lemma":"must","forms":{},"also":["have to"],"near":["should"]},
       "de": {"lemma":"müssen","forms":{"pres.ich":"m|u|ss","pres.du":"m|u|ss|t|","pres.er":"m|u|ss","pres.wir":"müss|en|","pres.ihr":"müss|t|","pres.sie":"müss|en|","part":"|ge|m|u|ss|t|"},"near":["sollen"],"aux":"haben"},
-      "tr": {"lemma":"zorunda olmak","forms":{},"also":["gerek","mecbur olmak"],"near":["lazım"]},
+      "tr": {"lemma":"zorunda olmak","forms":{},"also":["mecbur olmak"],"near":["lazım","gerek"]},
       "es": {"lemma":"tener que","forms":{"pres.yo":"ten|go| que","pres.tu":"t|ie|n|es| que","pres.el":"t|ie|n|e| que","pres.nosotros":"ten|emos| que","pres.vosotros":"ten|éis| que","pres.ellos":"t|ie|n|en| que","indef.yo":"tuve que","indef.tu":"tuviste que","indef.el":"tuvo que","indef.nosotros":"tuvimos que","indef.vosotros":"tuvisteis que","indef.ellos":"tuvieron que","part":"ten|ido| que","ger":"ten|iendo| que"},"also":["deber"],"near":["hay que"]}
     },
     "example": {"en":"We must wait here.","de":"Wir müssen hier warten.","es":"Tenemos que esperar aquí.","tr":"Burada beklemek zorundayız."},

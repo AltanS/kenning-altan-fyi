@@ -66,10 +66,13 @@ describe('Turkish nouns', () => {
     doğum günü: doğum günleri, doğum gününü, doğum gününe, doğum gününde, doğum gününden, doğum gününün, doğum günüm, doğum günün, doğum günü
     meyve suyu: meyve suları, meyve suyunu, meyve suyuna, meyve suyunda, meyve suyundan, meyve suyunun, meyve suyum, meyve suyun, meyve suyu
     buzdolabı: buzdolapları, buzdolabını, buzdolabına, buzdolabında, buzdolabından, buzdolabının, buzdolabım, buzdolabın, buzdolabı
+    sığır eti: sığır etleri, sığır etini, sığır etine, sığır etinde, sığır etinden, sığır etinin, sığır etim, sığır etin, sığır eti
+    fotoğraf makinesi: fotoğraf makineleri, fotoğraf makinesini, fotoğraf makinesine, fotoğraf makinesinde, fotoğraf makinesinden, fotoğraf makinesinin, fotoğraf makinem, fotoğraf makinen, fotoğraf makinesi
     `,
     slots,
     turkishNoun,
   );
+  it('stops at a phrase that ends like a compound and has no base', () => assert.throws(() => turkishNoun('keçi eti'), /add its base/u));
 });
 
 describe('Turkish verbs', () => {
@@ -105,6 +108,21 @@ describe('Turkish verbs', () => {
     ['yor.1sg', 'yor.2pl', 'yor.3pl', 'neg.yor.3sg', 'past.1sg', 'past.3sg', 'past.2pl', 'past.3pl'],
     turkishVerb,
   );
+
+  const persons = ['1sg', '2sg', '3sg', '1pl', '2pl', '3pl'];
+  it('says whose teeth, in every person', () => {
+    const forms = turkishVerb('dişlerini fırçalamak');
+    assert.equal(
+      show(forms, persons.map((person) => 'yor.' + person)),
+      'dişlerimi fırçalıyorum, dişlerini fırçalıyorsun, dişlerini fırçalıyor, dişlerimizi fırçalıyoruz, dişlerinizi fırçalıyorsunuz, dişlerini fırçalıyorlar',
+    );
+    assert.equal(
+      show(forms, persons.map((person) => 'past.' + person)),
+      'dişlerimi fırçaladım, dişlerini fırçaladın, dişlerini fırçaladı, dişlerimizi fırçaladık, dişlerinizi fırçaladınız, dişlerini fırçaladılar',
+    );
+    assert.equal(forms['yor.1pl'], 'dişler|imizi| fırçal|ıyoruz|');
+  });
+  it('leaves the taste of something else alone', () => assert.equal(show(turkishVerb('tadını çıkarmak'), ['yor.1sg', 'yor.1pl']), 'tadını çıkarıyorum, tadını çıkarıyoruz'));
 });
 
 describe('German verbs', () => {
@@ -250,6 +268,8 @@ describe('Spanish verbs', () => {
     sentirse: me siento, se siente, nos sentimos, os sentís, se sienten, me sentí, se sintió, se sintieron, sentido, sintiéndose
     reírse: me río, se ríe, nos reímos, os reís, se ríen, me reí, se rio, se rieron, reído, riéndose
     ver la televisión: veo la televisión, ve la televisión, vemos la televisión, veis la televisión, ven la televisión, vi la televisión, vio la televisión, vieron la televisión, visto la televisión, viendo la televisión
+    estar sentado: estoy sentado, está sentado, estamos sentados, estáis sentados, están sentados, estuve sentado, estuvo sentado, estuvieron sentados, estado sentado, estando sentado
+    estar de pie: estoy de pie, está de pie, estamos de pie, estáis de pie, están de pie, estuve de pie, estuvo de pie, estuvieron de pie, estado de pie, estando de pie
     `,
     ['pres.yo', 'pres.el', 'pres.nosotros', 'pres.vosotros', 'pres.ellos', 'indef.yo', 'indef.el', 'indef.ellos', 'part', 'ger'],
     spanishVerb,
@@ -338,6 +358,7 @@ describe('English', () => {
     be born: is born, being born, was born, been born
     lie: lies, lying, lied, lied
     lie down: lies down, lying down, lay down, lain down
+    brush your teeth: brushes her teeth, brushing your teeth, brushed your teeth, brushed your teeth
     `,
     ['pres.she', 'ing', 'past', 'part'],
     englishVerb,

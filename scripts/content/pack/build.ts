@@ -16,6 +16,14 @@ import { lexiconShortfalls, phraseShortfall, sentenceShortfall, unitShortfall, t
 import { canonicalJson } from './canonical';
 import type { Eligible } from './eligible';
 
+/** Concepts that come after the others of the same word and band, in this order. The lookup keeps the order of the pack. */
+export const LATER_SENSES: readonly string[] = [
+  'good-day', 'good-afternoon', 'have-a-nice-day', 'you.formal', 'you.several', 'love', 'like', 'light.colour',
+  'open.adj', 'stay.hotel', 'lie.position', 'fly.insect', 'miss.bus', 'letter.alphabet', 'ice', 'neighbourhood',
+  'drink.verb', 'cool', 'depart', 'floor.storey', 'child', 'alone', 'hard-working', 'morning', 'evening', 'after',
+  'departure', 'face', 'live.reside', 'have', 'dessert', 'bakery', 'cooker', 'daughter', 'much', 'clock', 'pupil',
+];
+
 const OWN_KINDS: ReadonlySet<PackKind> = new Set(['course', 'lexicon', 'sentences']);
 const HASH_LENGTH = 8;
 const OWN_LICENCE = { licence: 'MIT', attribution: 'Kenning course content' };
@@ -72,7 +80,7 @@ function coursePack(lang: Lang, content: Eligible, tags: readonly ErrorTag[]): P
 
 /** Builds in memory. A pack under its floor is not built, so an unfinished course never ships as finished. */
 export function buildContentPacks(content: Eligible, tags: ReadonlyMap<Lang, readonly ErrorTag[]>): Built {
-  const concepts = byId(content.concepts);
+  const concepts = byId(content.concepts).toSorted((a, b) => LATER_SENSES.indexOf(a.id) - LATER_SENSES.indexOf(b.id));
   const lexicon = underFloor('lexicon', lexiconShortfalls(concepts));
   if (lexicon !== null) return { files: [], withheld: [lexicon, 'course and sentences: they need the lexicon pack'] };
 

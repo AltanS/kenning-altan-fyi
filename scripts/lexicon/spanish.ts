@@ -94,7 +94,14 @@ function regular(infinitive: string): Record<'pres' | 'indef', string[]> & Recor
   };
 }
 
-/** In a phrase (ver la televisión) only the first word changes. */
+const IS_PLURAL = [false, false, false, true, true, true];
+
+/** estar sentado: the participle goes with the person, estamos sentados. "estar de pie" has nothing that changes. */
+function agreeing(after: string, index: number): string {
+  return IS_PLURAL[index] === true && /^ [^ ]+do$/u.test(after) ? ending(after, 's') : after;
+}
+
+/** In a phrase (ver la televisión) only the first word changes, and a participle after estar. */
 export function spanishVerb(lemma: string): Forms {
   const { word, after } = firstWord(lemma);
   const isReflexive = word.endsWith('se');
@@ -104,7 +111,7 @@ export function spanishVerb(lemma: string): Forms {
   const stem = infinitive.slice(0, -2);
   const pres = known.pres?.split(' ') ?? rule.pres;
   const indef = known.indef?.split(' ') ?? rule.indef;
-  const show = (form: string, index: number): string => (isReflexive ? inked(REFLEXIVE[index] ?? '') + ' ' : '') + ink(stem, form) + after;
+  const show = (form: string, index: number): string => (isReflexive ? inked(REFLEXIVE[index] ?? '') + ' ' : '') + ink(stem, form) + (infinitive === 'estar' ? agreeing(after, index) : after);
   if (pres.length !== PRESENT.length || indef.length !== PAST.length) throw new Error('Six persons expected: ' + lemma);
   const gerund = known.ger ?? rule.ger;
   return {

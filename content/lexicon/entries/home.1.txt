@@ -6,13 +6,13 @@ de: pl Häuser
 [flat]
 ex: The *flat* has three rooms. | Die *Wohnung* hat drei Zimmer. | El *piso* tiene tres habitaciones. | *Dairenin* üç odası var.
 en: also apartment
-de: also Apartment; pl Wohnungen
-es: also apartamento, departamento
+de: near Apartment; pl Wohnungen
+es: also apartamento; near departamento
 tr: also apartman dairesi; near ev, apartman
 
 [room]
 ex: My *room* is very small. | Mein *Zimmer* ist sehr klein. | Mi *habitación* es muy pequeña. | *Odam* çok küçük.
-de: also Raum; pl Zimmer
+de: near Raum; pl Zimmer
 es: also cuarto
 
 [kitchen]
@@ -28,7 +28,7 @@ es: also cuarto de baño
 [bedroom]
 ex: There is no television in the *bedroom*. | Im *Schlafzimmer* gibt es keinen Fernseher. | En el *dormitorio* no hay televisión. | *Yatak odasında* televizyon yok.
 de: pl Schlafzimmer
-es: also habitación, recámara
+es: also habitación; near recámara
 
 [living-room]
 ex: The children play in the *living room*. | Die Kinder spielen im *Wohnzimmer*. | Los niños juegan en el *salón*. | Çocuklar *oturma odasında* oynuyor.
@@ -82,7 +82,7 @@ tr: near tuş
 ex: Excuse me, where is the *toilet*? | Entschuldigung, wo ist die *Toilette*? | Perdón, ¿dónde está el *servicio*? | Affedersiniz, *tuvalet* nerede?
 en: also loo, bathroom, restroom, WC
 de: also Klo, WC; pl Toiletten
-es: also baño, aseo, váter, inodoro, lavabo
+es: also baño, aseo, váter, lavabo; near inodoro
 tr: also lavabo, WC
 
 [shower]
@@ -101,9 +101,9 @@ es: near muro
 
 [cupboard]
 ex: The cups are in the *cupboard*. | Die Tassen sind im *Schrank*. | Las tazas están en el *armario*. | Fincanlar *dolapta*.
-en: also wardrobe, closet
+en: near wardrobe, closet
 de: pl Schränke
-es: also ropero, clóset
+es: near ropero, clóset
 tr: near buzdolabı
 
 [at-home]
@@ -124,7 +124,7 @@ tr: also tablo; near fotoğraf
 ex: There is no milk in the *fridge*. | Im *Kühlschrank* ist keine Milch. | No hay leche en la *nevera*. | *Buzdolabında* süt yok.
 en: also refrigerator
 de: pl Kühlschränke
-es: also frigorífico, refrigerador, heladera
+es: also frigorífico, refrigerador; near heladera
 tr: near dolap
 
 [glass.drink]
@@ -190,7 +190,7 @@ tr: also cep telefonu
 [television]
 ex: The *television* is in the living room. | Der *Fernseher* steht im Wohnzimmer. | La *televisión* está en el salón. | *Televizyon* oturma odasında.
 en: also TV, telly
-de: also Fernsehen; pl Fernseher
+de: near Fernsehen; pl Fernseher
 es: also televisor, tele
 
 [clean.adj]

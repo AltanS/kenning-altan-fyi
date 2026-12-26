@@ -11,7 +11,7 @@ es: also un momento
 tr: also bir dakika, bir saniye
 
 [stop.halt]
-ex: The bus has to *stop* here. | Der Bus muss hier *anhalten*. | El autobús tiene que *pararse* aquí. | Otobüs burada *durmak* zorunda.
+ex: The bus has to *stop* here. | Der Bus muss hier *anhalten*. | El autobús tiene que *parar* aquí. | Otobüs burada *durmak* zorunda.
 de: also halten, stoppen
-es: also parar, detenerse
+es: also pararse, detenerse
 tr: near durdurmak
