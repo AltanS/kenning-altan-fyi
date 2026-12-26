@@ -346,12 +346,12 @@
     },
     {
       "id": "en.a1.02.29", "type": "translate",
-      "gloss": {"de": "Die Sonne ist ein Stern.", "es": "El sol es una estrella.", "tr": "Güneş bir yıldızdır."},
-      "accepted": ["The [sun is|sun's] a star."],
+      "gloss": {"de": "Das Buch ist ein Geschenk für dich.", "es": "El libro es un regalo para ti.", "tr": "Kitap senin için bir hediye."},
+      "accepted": ["The [book is|book's] a [present|gift] for you."],
       "wrong": [
-        {"answer": "Sun is a star.", "tag": "en.article.missing"},
-        {"answer": "The sun is star.", "tag": "en.article.missing"},
-        {"answer": "A sun is a star.", "tag": "en.article.a-the"}
+        {"answer": "Book is [a present|a gift|present|gift] for you.", "tag": "en.article.missing"},
+        {"answer": "The book is [present|gift] for you.", "tag": "en.article.missing"},
+        {"answer": "A book is a [present|gift] for you.", "tag": "en.article.a-the"}
       ]
     }
   ],
