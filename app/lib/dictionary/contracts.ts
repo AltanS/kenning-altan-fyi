@@ -68,11 +68,34 @@ export interface Concept {
   exampleForm: Record<Lang, string>;
 }
 
+/** Who a sentence can be said to. Left out when it fits everybody. */
+export type Register = 'informal' | 'formal';
+
+export interface PhraseText {
+  text: string;
+  register?: Register;
+}
+
+/**
+ * One everyday sentence in four languages, written by a person: "Could I have the bill, please?".
+ * The small translation engine is weakest exactly here, so this answer comes first and needs no download.
+ */
+export interface Phrase {
+  /** 'cafe.bill'. Never reused. */
+  id: string;
+  topic: TopicId;
+  /** What is shown: one text, or an informal and a formal one where the language makes that difference. */
+  texts: Record<Lang, PhraseText[]>;
+  /** Other ways to say the same. Typed, they find this phrase. They are never shown as the translation. */
+  also?: Partial<Record<Lang, string[]>>;
+}
+
 /** The content of the word list pack file. */
 export interface LexiconPack {
   schema: 1;
   version: string;
   concepts: Concept[];
+  phrases: Phrase[];
 }
 
 /** One row of the sentence bank. Text is from Tatoeba, with its author and licence. */

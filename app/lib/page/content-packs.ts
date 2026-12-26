@@ -14,13 +14,14 @@ import { readPackFile } from '#app/lib/packs/read';
 import { reportError } from '#app/lib/report-error';
 import type { BankSentence, PlannerDeps, TopicWord } from '#app/lib/tutor/today/ports';
 import type { CoursePack } from '#app/lib/tutor/types';
-import { conceptSchema, sceneSchema, tagSchema, unitSchema } from '../../../content/schema';
+import { conceptSchema, phraseSchema, sceneSchema, tagSchema, unitSchema } from '../../../content/schema';
 
 const langSchema = z.enum(LANGS);
 
 /** A concept that a newer pack writes in another way is left out, and the others still answer. */
-const lexiconSchema = z.object({ schema: z.literal(1), version: z.string(), concepts: z.array(z.json()) });
+const lexiconSchema = z.object({ schema: z.literal(1), version: z.string(), concepts: z.array(z.json()), phrases: z.array(z.json()).default([]) });
 const looseConceptSchema = conceptSchema.strip();
+const loosePhraseSchema = phraseSchema.strip();
 
 const courseSchema = z.object({
   schema: z.literal(1),
@@ -66,13 +67,17 @@ const PATIENCE_MS = 8000;
 const ASK_AGAIN_MS = 60_000;
 
 export function parseLexicon(file: JsonValue): LexiconPack {
-  const { schema, version, concepts } = lexiconSchema.parse(file);
+  const { schema, version, concepts, phrases } = lexiconSchema.parse(file);
   return {
     schema,
     version,
     concepts: concepts.flatMap((raw) => {
       const concept = looseConceptSchema.safeParse(raw);
       return concept.success ? [concept.data] : [];
+    }),
+    phrases: phrases.flatMap((raw) => {
+      const phrase = loosePhraseSchema.safeParse(raw);
+      return phrase.success ? [phrase.data] : [];
     }),
   };
 }

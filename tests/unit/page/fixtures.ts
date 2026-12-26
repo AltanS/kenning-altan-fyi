@@ -49,6 +49,7 @@ const CASTLE_FORMS = { pl: 'Schl|ö|ss|er|', 'dat.pl': 'Schl|ö|ss|ern|' };
 export const LEXICON: LexiconPack = {
   schema: 1,
   version: 'test',
+  phrases: [],
   concepts: [
     concept({
       id: 'bill',

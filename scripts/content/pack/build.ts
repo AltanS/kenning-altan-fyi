@@ -76,7 +76,7 @@ export function buildContentPacks(content: Eligible, tags: ReadonlyMap<Lang, rea
   const lexicon = underFloor('lexicon', lexiconShortfalls(concepts));
   if (lexicon !== null) return { files: [], withheld: [lexicon, 'course and sentences: they need the lexicon pack'] };
 
-  const files = [packFile<LexiconPack>({ id: 'lexicon', kind: 'lexicon', requires: [], ...OWN_LICENCE }, { schema: 1, concepts })];
+  const files = [packFile<LexiconPack>({ id: 'lexicon', kind: 'lexicon', requires: [], ...OWN_LICENCE }, { schema: 1, concepts, phrases: [] })];
   const withheld: string[] = [];
   for (const lang of LANGS) {
     const course = underFloor(`course-${lang}`, [unitShortfall(content.units.filter((unit) => unit.lang === lang))]);

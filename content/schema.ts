@@ -6,7 +6,7 @@
 import { z } from 'zod';
 
 import { LANGS, type Lang } from '#app/lib/lang';
-import type { Concept, SentenceRow, TopicId } from '#app/lib/dictionary/contracts';
+import type { Concept, Phrase, SentenceRow, TopicId } from '#app/lib/dictionary/contracts';
 import type { ErrorTag, ExerciseItem, Scene, Unit } from '#app/lib/tutor/types';
 
 const langSchema = z.enum(LANGS);
@@ -131,6 +131,14 @@ export const conceptSchema = z.strictObject({
   exampleForm: perLang(text),
 });
 
+const phraseTextSchema = z.strictObject({ text, register: z.enum(['informal', 'formal']).optional() });
+export const phraseSchema = z.strictObject({
+  id: text,
+  topic: z.enum(TOPICS),
+  texts: perLang(z.array(phraseTextSchema).min(1).max(2)),
+  also: z.partialRecord(langSchema, z.array(text)).optional(),
+});
+
 const sentenceOrigin = { lang: langSchema, id: text, text, author: text, licence: text };
 export const sentenceSchema = z.strictObject({
   ...sentenceOrigin,
@@ -155,4 +163,5 @@ export const matchesContract: [
   Same<z.infer<typeof sceneSchema>, Scene>,
   Same<z.infer<typeof conceptSchema>, Concept>,
   Same<z.infer<typeof sentenceSchema>, SentenceRow>,
-] = [true, true, true, true, true, true];
+  Same<z.infer<typeof phraseSchema>, Phrase>,
+] = [true, true, true, true, true, true, true];
