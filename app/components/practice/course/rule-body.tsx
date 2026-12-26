@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { plain, type Lang } from '#app/lib/lang';
 import type { RuleTable, Unit } from '#app/lib/tutor/types';
 import { cn } from '#app/lib/utils';
-import { pickGloss, type LearnerSetup } from '../learner/learner-setup';
+import { withMeaning, type LearnerSetup } from '../learner/learner-setup';
 import { ExplainParagraphs, ExplainText } from '../text/explain-text';
 import { languageName } from '../text/language-name';
 import { InkedText, Target } from '../text/target-text';
@@ -89,6 +89,8 @@ export function RuleBody({ unit, lang, setup, ownWords }: RuleBodyProps) {
   const { explainIn, glossLang } = setup;
   const { rule } = unit;
   const contrast = rule.contrast[glossLang];
+  const mix = withMeaning(rule.mix ?? [], setup);
+  const examples = withMeaning(rule.examples, setup);
   return (
     <div>
       <p className="text-[1.375rem] leading-snug font-semibold tracking-tight text-balance">
@@ -98,27 +100,22 @@ export function RuleBody({ unit, lang, setup, ownWords }: RuleBodyProps) {
         <ExplainParagraphs text={rule.body[explainIn]} lang={lang} />
       </div>
       {rule.table !== undefined && <FittingTable table={rule.table} lang={lang} explainIn={explainIn} />}
-      {rule.mix !== undefined && (
+      {mix.length > 0 && (
         <Section title={t('confused')}>
           <div className="grid grid-cols-2 gap-x-6 border-y py-4">
-            {rule.mix.map(({ target, gloss, says }) => {
-              const meaning = pickGloss(gloss, setup);
-              return (
-                <div key={plain(target)}>
-                  <p lang={lang} className="font-mono text-xl">
-                    <InkedText text={target} />
-                  </p>
-                  {meaning !== null && (
-                    <p lang={meaning.lang} className="mt-1 text-sm">
-                      {meaning.text}
-                    </p>
-                  )}
-                  <p className="text-sm text-muted-foreground">
-                    <ExplainText text={says[explainIn]} lang={lang} />
-                  </p>
-                </div>
-              );
-            })}
+            {mix.map(({ entry: { target, says }, meaning }) => (
+              <div key={plain(target)}>
+                <p lang={lang} className="font-mono text-xl">
+                  <InkedText text={target} />
+                </p>
+                <p lang={meaning.lang} className="mt-1 text-sm">
+                  {meaning.text}
+                </p>
+                <p className="text-sm text-muted-foreground">
+                  <ExplainText text={says[explainIn]} lang={lang} />
+                </p>
+              </div>
+            ))}
           </div>
         </Section>
       )}
@@ -130,24 +127,19 @@ export function RuleBody({ unit, lang, setup, ownWords }: RuleBodyProps) {
         </Section>
       )}
       {ownWords}
-      {rule.examples.length > 0 && (
+      {examples.length > 0 && (
         <Section title={t('examples')}>
           <ul className="border-t">
-            {rule.examples.map(({ target, gloss }) => {
-              const meaning = pickGloss(gloss, setup);
-              return (
-                <li key={target} className="border-b py-3">
-                  <p lang={lang} className="text-lg">
-                    <InkedText text={target} />
-                  </p>
-                  {meaning !== null && (
-                    <p lang={meaning.lang} className="text-sm text-muted-foreground">
-                      {meaning.text}
-                    </p>
-                  )}
-                </li>
-              );
-            })}
+            {examples.map(({ entry: { target }, meaning }) => (
+              <li key={target} className="border-b py-3">
+                <p lang={lang} className="text-lg">
+                  <InkedText text={target} />
+                </p>
+                <p lang={meaning.lang} className="text-sm text-muted-foreground">
+                  {meaning.text}
+                </p>
+              </li>
+            ))}
           </ul>
         </Section>
       )}

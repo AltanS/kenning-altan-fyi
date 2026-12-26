@@ -3,24 +3,28 @@
  * so that `resolveExercise` answers without another read.
  */
 import type { Lang } from '#app/lib/lang';
-import type { FavoriteRow } from '#app/lib/store/ports';
+import type { FavoriteRow, LearnerItem, Stored } from '#app/lib/store/ports';
+import { unreadableKeys } from '#app/lib/tutor/own-words/gloss-lang';
 import { candidateKeys } from '#app/lib/tutor/own-words/recall-items';
 import { costOf, REST_DAYS } from '#app/lib/tutor/plan/budget';
 import { langOfKey, unitIdOfKey } from '#app/lib/tutor/plan/item-key';
 import { dayState, minutesOf, planLines } from '#app/lib/tutor/plan/plan-card';
-import { planSession } from '#app/lib/tutor/plan/plan-session';
+import { planSession, secondsOf } from '#app/lib/tutor/plan/plan-session';
 import { reasonOf } from '#app/lib/tutor/plan/reason';
 import { unitGate } from '#app/lib/tutor/plan/unit-gate';
-import { conceptStates } from '#app/lib/tutor/today/concepts';
+import { conceptStates, type ConceptStates } from '#app/lib/tutor/today/concepts';
 import { courseWords, isStarred, ownCandidates, ownConcepts, type CourseWord } from '#app/lib/tutor/today/new-words';
 import type { PlannerDeps } from '#app/lib/tutor/today/ports';
 import { readLearner, type Learner } from '#app/lib/tutor/today/read-learner';
+import { restOfPlan } from '#app/lib/tutor/today/resume-plan';
 import { sentenceTasks, type PlanWord } from '#app/lib/tutor/today/sentences';
+import type { StartedPlan } from '#app/lib/tutor/today/started-plan';
 import { foldCard, liveEvents } from '#app/lib/tutor/schedule/fold';
 import { courseSkills, heatByUnit, lastSeenDays } from '#app/lib/tutor/today/skills';
 import {
   cardKindOf,
   OWN_SENTENCES,
+  partOf,
   skillKey,
   type Card,
   type ItemOrigin,
@@ -44,6 +48,7 @@ export interface Planner {
 }
 
 interface Gathered {
+  /** Its rows are the readable ones. */
   learner: Learner;
   input: PlanInput;
   cards: ReadonlyMap<string, Card>;
@@ -51,6 +56,9 @@ interface Gathered {
   courseWordList: CourseWord[];
   favorites: readonly FavoriteRow[];
   isFinishedToday: boolean;
+  concepts: ConceptStates;
+  /** The plan the session has kept, of whatever day. */
+  started: StartedPlan | null;
 }
 
 async function readCards(deps: PlannerDeps, itemKeys: string[]): Promise<Map<string, Card>> {
@@ -85,6 +93,18 @@ function loadOf(upcoming: readonly Card[], today: number): number[] {
   return Array.from({ length: 7 }, (_, index) => upcoming.filter((card) => card.dueDay === today + index + 1).reduce((sum, card) => sum + costOf(card), 0));
 }
 
+/**
+ * The words that have a meaning in the learner's one language: their own, or the one of the word list. A word that was
+ * looked up in this language comes first, because two rows can share a card.
+ */
+async function readableRows({ deps, learner }: { deps: PlannerDeps; learner: Learner }): Promise<Stored<LearnerItem>[]> {
+  const { rows, glossLang } = learner;
+  if (glossLang === null) return rows;
+  const others = rows.filter((row) => row.glossLang !== glossLang);
+  const listed = await Promise.all(others.map(({ conceptId }) => (conceptId === null ? null : deps.lemmaOf(conceptId, glossLang))));
+  return [...rows.filter((row) => row.glossLang === glossLang), ...others.filter((_, index) => (listed[index] ?? null) !== null)];
+}
+
 async function gather({ deps, learner, now }: { deps: PlannerDeps; learner: Learner; now: number }): Promise<Gathered> {
   const { lang, today, profile, rows, events } = learner;
   const { store } = deps;
@@ -92,18 +112,20 @@ async function gather({ deps, learner, now }: { deps: PlannerDeps; learner: Lear
   const units = (pack?.units ?? []).toSorted((a, b) => a.order - b.order);
   const isCourse = profile?.source === 'course';
   const topics = lang !== null && isCourse ? await deps.topicWords(lang) : [];
-  const [dueAll, upcomingAll, favorites, sessionDay] = await Promise.all([
+  const [dueAll, upcomingAll, favorites, sessionDay, started = null] = await Promise.all([
     store.cards.due(today, ALL_DUE),
     store.cards.upcoming(today + 1, today + 7),
     store.rows.favorites.list(),
     store.kv.get('lastFinishedDay'),
+    store.kv.get('startedPlan'),
   ]);
   const skillKeys = lang === null ? [] : units.map((unit) => skillKey(lang, unit.id));
   const todayKeys = events.filter((event) => event.kind === 'answer' && event.day === today).map((event) => event.itemKey);
   const vocabKeys = lang === null ? [] : courseWords({ lang, topics, units }).flatMap((word) => [word.itemKey, word.itemKey.replace(/:p$/u, ':r')]);
   // A meaning left out in one direction is left out in the other, so both are read for every due card.
   const siblingKeys = [...dueAll, ...upcomingAll].flatMap(({ itemKey }) => (itemKey.startsWith('c:') ? [itemKey.replace(/:p$/u, ':r'), itemKey.replace(/:r$/u, ':p')] : []));
-  const read = await readCards(deps, [...new Set([...skillKeys, ...todayKeys, ...vocabKeys, ...siblingKeys, ...rows.flatMap(candidateKeys)])]);
+  const startedKeys = (started?.rest ?? []).map(({ step, wordKey }) => wordKey ?? step.itemKey);
+  const read = await readCards(deps, [...new Set([...startedKeys, ...skillKeys, ...todayKeys, ...vocabKeys, ...siblingKeys, ...rows.flatMap(candidateKeys)])]);
   const cards = new Map([...read, ...dueAll.map((card) => [card.itemKey, card] as const)]);
 
   const heat = heatByUnit({ events, tags: pack?.tags ?? [], today });
@@ -118,7 +140,9 @@ async function gather({ deps, learner, now }: { deps: PlannerDeps; learner: Lear
   // Words of the units the learner has met, and of the one that may open now.
   const openUnits = units.filter((_, index) => cards.has(order[index] ?? '') || order[index] === nextSkill);
   const courseWordList = lang === null || !isCourse ? [] : courseWords({ lang, topics, units: openUnits });
-  const owned = { rows, favorites, lookupsIn: learner.lookupsIn, now, cards };
+  const readable = await readableRows({ deps, learner });
+  const unreadable = unreadableKeys(rows, (row) => readable.some(({ id }) => id === row.id));
+  const owned = { rows: readable, favorites, lookupsIn: learner.lookupsIn, now, cards };
   const taught = ownConcepts(owned);
   const concepts = conceptStates({ rows, cards, lang });
   const isKept = (card: Card): boolean => !concepts.leftOut.has(concepts.conceptOf(card.itemKey) ?? '');
@@ -127,7 +151,7 @@ async function gather({ deps, learner, now }: { deps: PlannerDeps; learner: Lear
     .map((word) => word.itemKey);
   const own = ownCandidates({ ...owned, concepts });
   const isKnownSkill = (card: Card): boolean => card.kind !== 'skill' || skills.has(card.itemKey);
-  const ofLang = (card: Card): boolean => langOfKey(card.itemKey) === lang && isKnownSkill(card);
+  const ofLang = (card: Card): boolean => langOfKey(card.itemKey) === lang && isKnownSkill(card) && !unreadable.has(card.itemKey);
   const introduced = [...cards.values()].filter((card) => card.firstDay === today && card.status === 'active');
   const session = sessionDay === today ? 1 : 0;
   const deviceId = (await store.kv.get('deviceId')) ?? '';
@@ -147,7 +171,7 @@ async function gather({ deps, learner, now }: { deps: PlannerDeps; learner: Lear
     nextSkill,
     skills,
   };
-  return { learner, input, cards, units, courseWordList, favorites, isFinishedToday: sessionDay === today };
+  return { learner: { ...learner, rows: readable }, input, cards, units, courseWordList, favorites, isFinishedToday: sessionDay === today, concepts, started };
 }
 
 /** The lemma of a word of the plan: from its row, from its own key, or from the word list. */
@@ -184,9 +208,9 @@ async function hiddenSentences({ deps, words }: { deps: PlannerDeps; words: read
 
 /** A course skill makes the sentence when it can. Else the learner's own sentences, then the sentence bank. */
 async function buildPlan({ deps, gathered, input }: { deps: PlannerDeps; gathered: Gathered; input: PlanInput }): Promise<Built> {
-  const { lang, events } = gathered.learner;
+  const { lang, glossLang, events } = gathered.learner;
   const fromCourse = planSession(input);
-  if (lang === null || fromCourse.mode !== 'normal' || hasSentence(fromCourse)) return { plan: fromCourse, tasks: [] };
+  if (lang === null || glossLang === null || fromCourse.mode !== 'normal' || hasSentence(fromCourse)) return { plan: fromCourse, tasks: [] };
 
   // Which words the plan holds does not depend on the sentences, only on there being a pool. So draft with a stand-in.
   const draft = planSession(withSentencePool({ input, lang, pool: [{ id: 'draft', type: 'translate', lastSeen: null }] }));
@@ -197,7 +221,7 @@ async function buildPlan({ deps, gathered, input }: { deps: PlannerDeps; gathere
   const planned = words.filter((word) => word !== null);
   const hidden = await hiddenSentences({ deps, words: planned });
   const isUsable = (id: string): boolean => !hidden.has(id) && input.today - (seen.get(id) ?? Number.NEGATIVE_INFINITY) >= REST_DAYS;
-  const found = await sentenceTasks({ lang, deps, words: planned, isUsable });
+  const found = await sentenceTasks({ lang, glossLang, deps, words: planned, isUsable });
   const tasks = [...new Map(found.toReversed().map((task) => [task.item.id, task])).values()].toReversed();
   if (tasks.length === 0) return { plan: fromCourse, tasks };
   const pool = tasks.map(({ item }) => ({ id: item.id, type: item.type, lastSeen: seen.get(item.id) ?? null }));
@@ -221,30 +245,86 @@ async function reasonFor({ deps, gathered, step }: { deps: PlannerDeps; gathered
   return reasonOf(step, { card, ...facts });
 }
 
-async function toToday({ deps, gathered, full, short }: { deps: PlannerDeps; gathered: Gathered; full: SessionPlan; short: SessionPlan }): Promise<Today> {
+/** The words of the kept plan that can still be asked. */
+async function openWords({ deps, gathered, itemKeys }: { deps: PlannerDeps; gathered: Gathered; itemKeys: readonly string[] }): Promise<Set<string>> {
+  const { learner, cards, concepts } = gathered;
+  const isThere = async (itemKey: string): Promise<boolean> => {
+    if (learner.rows.some((row) => candidateKeys(row).includes(itemKey))) return true;
+    const [kind, conceptId = ''] = itemKey.split(':');
+    return kind === 'c' && learner.lang !== null && (await deps.lemmaOf(conceptId, learner.lang)) !== null;
+  };
+  const isIn = (itemKey: string): boolean => (cards.get(itemKey)?.status ?? 'active') === 'active' && !concepts.leftOut.has(concepts.conceptOf(itemKey) ?? '');
+  const there = await Promise.all(itemKeys.map(isThere));
+  return new Set(itemKeys.filter((itemKey, index) => there[index] === true && isIn(itemKey)));
+}
+
+/** The sentence of one step, made again: a reload has forgotten it. null when it is gone or marked "not right". */
+async function sentenceAgain({ deps, gathered, wordKey, exerciseId }: { deps: PlannerDeps; gathered: Gathered; wordKey: string; exerciseId: string }): Promise<ResolvedExercise | null> {
+  const { lang, glossLang } = gathered.learner;
+  const word = await planWord({ deps, gathered, itemKey: wordKey });
+  if (lang === null || glossLang === null || word === null) return null;
+  const hidden = await hiddenSentences({ deps, words: [word] });
+  const [task] = await sentenceTasks({ lang, glossLang, deps, words: [word], isUsable: (id) => id === exerciseId && !hidden.has(id) });
+  return task ?? null;
+}
+
+interface Resumed extends Built {
+  resumed: NonNullable<Today['resumed']>;
+}
+
+/** The plan of today from where the learner stopped. null when none was started, or when it does not fit any more. */
+async function resume({ deps, gathered }: { deps: PlannerDeps; gathered: Gathered }): Promise<Resumed | null> {
+  const { started, learner, units, input } = gathered;
+  const itemKeys = (started?.rest ?? []).flatMap(({ step, wordKey }) => wordKey ?? (step.kind === 'exercise' || step.kind === 'rule' ? [] : step.itemKey));
+  const kept = restOfPlan({ started, learner, units, skills: input.skills, openWords: await openWords({ deps, gathered, itemKeys }) });
+  if (kept === null) return null;
+  const found = await Promise.all(
+    kept.rest.map(async ({ step, wordKey }) => (step.kind !== 'exercise' || wordKey === null ? null : sentenceAgain({ deps, gathered, wordKey, exerciseId: step.exerciseId }))),
+  );
+  const rest = kept.rest.filter(({ wordKey }, index) => wordKey === null || (found[index] ?? null) !== null);
+  if (rest.length === 0) return null;
+  const steps = rest.map(({ step }) => step);
+  return {
+    plan: { mode: kept.mode, steps, dueShown: steps.filter((step) => partOf(step) === 'bring-back').length, seconds: secondsOf(steps) },
+    tasks: found.filter((task) => task !== null),
+    resumed: { done: kept.done, isRepeat: rest.map(({ isRepeat }) => isRepeat) },
+  };
+}
+
+interface Plans {
+  full: SessionPlan;
+  short: SessionPlan | null;
+  resumed?: Today['resumed'];
+}
+
+async function toToday({ deps, gathered, full, short, resumed }: { deps: PlannerDeps; gathered: Gathered } & Plans): Promise<Today> {
   const { learner, units, isFinishedToday } = gathered;
   const reasons = await Promise.all(full.steps.map((step) => reasonFor({ deps, gathered, step })));
   // A short plan that is the same, or that holds nothing, gets no button.
-  const offered = short.steps.length === 0 || JSON.stringify(short.steps) === JSON.stringify(full.steps) ? null : short;
+  const offered = short === null || short.steps.length === 0 || JSON.stringify(short.steps) === JSON.stringify(full.steps) ? null : short;
   const [first] = units;
-  return {
+  const state = dayState({
+    hasAnswers: learner.hasAnswers,
+    isFinishedToday,
+    answeredToday: learner.events.some((event) => event.kind === 'answer' && event.day === learner.today),
+    steps: full.steps.length,
+  });
+  const planned: Today = {
     full,
     short: offered,
     reasons,
     card: {
       day: learner.today,
-      state: dayState({
-        hasAnswers: learner.hasAnswers,
-        isFinishedToday,
-        answeredToday: learner.events.some((event) => event.kind === 'answer' && event.day === learner.today),
-        steps: full.steps.length,
-      }),
+      // Who has only met new words has started, although the log is still empty.
+      state: resumed === undefined || isFinishedToday ? state : 'started',
       parts: planLines(full, reasons),
       minutes: minutesOf(full),
       shortMinutes: offered === null ? null : minutesOf(offered),
       courseOffer: learner.profile?.source === 'course' || first === undefined ? null : { unitId: first.id },
     },
   };
+  if (resumed !== undefined) planned.resumed = resumed;
+  return planned;
 }
 
 export function createPlanner(deps: PlannerDeps): Planner {
@@ -254,11 +334,16 @@ export function createPlanner(deps: PlannerDeps): Planner {
   const planToday: PlanToday = async (now) => {
     const learner = await readLearner({ store: deps.store, now, buildTime: deps.buildTime });
     const gathered = await gather({ deps, learner, now });
+    const kept = await resume({ deps, gathered });
+    units = gathered.units;
+    if (kept !== null) {
+      for (const task of kept.tasks) tasks.set(task.item.id, task);
+      return toToday({ deps, gathered, full: kept.plan, short: null, resumed: kept.resumed });
+    }
     const [full, short] = await Promise.all([
       buildPlan({ deps, gathered, input: gathered.input }),
       buildPlan({ deps, gathered, input: { ...gathered.input, short: true } }),
     ]);
-    units = gathered.units;
     // Added, never replaced: a session that is running keeps its sentences when the plan is made again.
     for (const task of [...short.tasks, ...full.tasks]) tasks.set(task.item.id, task);
     return toToday({ deps, gathered, full: full.plan, short: short.plan });

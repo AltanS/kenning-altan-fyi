@@ -66,7 +66,7 @@ export function PracticeStrip() {
     <div className="flex flex-wrap items-center gap-x-3 border-y border-brand-ink py-3">
       <p className="min-w-0 flex-1">
         <b className="text-[1.0625rem] font-semibold tabular-nums">{t('readyCount', { count: strip.steps })}</b>{' '}
-        <span className="text-sm text-muted-foreground">{t('about', { minutes: strip.minutes })}</span>
+        <span className="text-sm text-muted-foreground">{t('about', { count: strip.minutes })}</span>
       </p>
       <TextButton onClick={() => attempt('hide-strip', hide)}>{t('notToday')}</TextButton>
       <Button asChild variant="outline" className="h-11 px-4">

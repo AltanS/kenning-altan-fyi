@@ -3,7 +3,9 @@ import type { Store } from '#app/lib/store/ports';
 import { langOfKey } from '#app/lib/tutor/plan/item-key';
 import type { Planner } from '#app/lib/tutor/today/create-planner';
 import { SAFE_STABILITY_DAYS, type Card } from '#app/lib/tutor/types';
-import type { Lang } from '#app/lib/lang';
+import type { LanguageContent } from '../content/language-content';
+import type { LearnerSetup } from '../learner/learner-setup';
+import { waitingKeys } from '../learner/word-meaning';
 import type { WordsAndRules } from '../text/count-text';
 
 export interface EndFacts {
@@ -28,20 +30,33 @@ export function newlySafe(before: ReadonlyMap<string, Card>, after: ReadonlyMap<
 
 const ALL = 100_000;
 
+export interface DueInput {
+  content: LanguageContent;
+  glossLang: LearnerSetup['glossLang'];
+}
+
+/** True for the cards of this language that can be asked now. */
+export async function countedCards(
+  store: Pick<Store, 'rows'>,
+  { content, glossLang }: DueInput,
+): Promise<(card: Card) => boolean> {
+  const waiting = waitingKeys(await store.rows.items.list(), { content, glossLang });
+  return ({ itemKey }) => langOfKey(itemKey) === content.lang && !waiting.has(itemKey);
+}
+
 /** Cards of this language that are due by `day`. */
 export async function countDueBy(
-  store: Pick<Store, 'cards'>,
-  { day, lang }: { day: number; lang: Lang },
+  store: Pick<Store, 'cards' | 'rows'>,
+  { day, ...input }: DueInput & { day: number },
 ): Promise<WordsAndRules> {
-  const due = (await store.cards.due(day, ALL)).filter((card) => langOfKey(card.itemKey) === lang);
+  const due = (await store.cards.due(day, ALL)).filter(await countedCards(store, input));
   const words = due.filter((card) => card.kind === 'word').length;
   return { words, rules: due.length - words };
 }
 
-export interface EndInput {
+export interface EndInput extends DueInput {
   store: Store;
   planner: Pick<Planner, 'planToday'>;
-  lang: Lang;
   day: number;
   countsForDay: boolean;
   /** The cards as they were when the session started. */
@@ -54,7 +69,8 @@ export interface EndInput {
 export async function endSession({
   store,
   planner,
-  lang,
+  content,
+  glossLang,
   day,
   countsForDay,
   before,
@@ -67,7 +83,7 @@ export async function endSession({
   const next = await planner.planToday(now);
   return {
     safeNow: newlySafe(before, after),
-    tomorrow: await countDueBy(store, { day: day + 1, lang }),
+    tomorrow: await countDueBy(store, { day: day + 1, content, glossLang }),
     hasMore: next.full.steps.length > 0,
     hasPage: (await store.rows.history.list()).length > 0,
   };

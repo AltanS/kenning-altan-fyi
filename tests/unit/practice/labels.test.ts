@@ -132,15 +132,29 @@ describe('why a word is on the page', () => {
 
 describe('what stands beside a solved line', () => {
   const itemKey = 's:tr:tr.a1.01';
-  const note = (status: LineStatus, ratings: ('good' | 'again')[]) => {
+  const note = (status: LineStatus, ratings: ('good' | 'again')[], isFinal = true) => {
     const events = ratings.map((rating, index) => answer({ id: `${index}`, itemKey, day: TODAY, rating }));
     return lineNote({
       line: { status },
       card: foldCard(itemKey, events) ?? undefined,
       today: TODAY,
+      isFinal,
       t: copy('session'),
     });
   };
+
+  it('names no day while the session runs, because the next answer to the same rule can move it', () => {
+    for (const ratings of [['good'], ['good', 'good'], ['good', 'again']] as const)
+      assert.deepEqual(note('right', [...ratings], false), { icon: 'check', text: 'right' });
+    assert.deepEqual(note('missed', ['again'], false), { icon: 'again', text: 'comes again' });
+    assert.match(note('right', ['good'])?.text ?? '', /^back /u);
+  });
+
+  it('says how the answer went also before its card is written', () => {
+    const line = { status: 'right' } as const;
+    const running = lineNote({ line, card: undefined, today: TODAY, isFinal: false, t: copy('session') });
+    assert.equal(running?.text, 'right');
+  });
 
   it('never puts the tick on a missed line, also when one miss does not reset the rule', () => {
     const missed = note('missed', ['again', 'good', 'good']);
@@ -154,7 +168,10 @@ describe('what stands beside a solved line', () => {
   });
 
   it('promises nothing while the card is not known', () => {
-    assert.equal(lineNote({ line: { status: 'right' }, card: undefined, today: TODAY, t: copy('session') }), null);
+    assert.equal(
+      lineNote({ line: { status: 'right' }, card: undefined, today: TODAY, isFinal: true, t: copy('session') }),
+      null,
+    );
   });
 });
 

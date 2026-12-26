@@ -12,7 +12,14 @@ import { bankSentenceId, skillKey } from '#app/lib/tutor/types';
 import { answer } from '../tutor/events';
 import { content, NOW, plannerFor, storeWith, TODAY, word, wordKeyOf } from './helpers';
 
-const setup = { lang: 'tr', profile: null, person: null, explainIn: 'en', glossLang: 'en' } as const;
+const setup = {
+  lang: 'tr',
+  profile: null,
+  person: null,
+  explainIn: 'en',
+  glossLang: 'en',
+  glossLangs: { de: 'en', en: 'de', es: 'en', tr: 'en' },
+} as const;
 const plan: SessionRequest = { kind: 'plan', isShort: false };
 const unconfirmed: Clock = { now: NOW, isConfirmed: false };
 
@@ -132,7 +139,8 @@ describe('a session of one unit', () => {
     await endSession({
       store,
       planner: plannerFor(store),
-      lang: 'tr',
+      content: content(),
+      glossLang: 'en',
       day: TODAY,
       countsForDay: started.countsForDay,
       before: started.cards,
@@ -213,7 +221,8 @@ describe('the end card', () => {
     const facts = await endSession({
       store,
       planner: plannerFor(store),
-      lang: 'tr',
+      content: content(),
+      glossLang: 'en',
       day: TODAY,
       countsForDay: true,
       before: started.cards,
@@ -229,7 +238,8 @@ describe('the end card', () => {
     const second = await endSession({
       store,
       planner: plannerFor(store),
-      lang: 'tr',
+      content: content(),
+      glossLang: 'en',
       day: TODAY,
       countsForDay: true,
       before: after,
@@ -244,7 +254,8 @@ describe('the end card', () => {
     const end = {
       store,
       planner: plannerFor(store),
-      lang: 'tr',
+      content: content(),
+      glossLang: 'en',
       day: TODAY,
       countsForDay: true,
       before: new Map(),

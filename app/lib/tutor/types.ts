@@ -602,9 +602,16 @@ export interface PlanCard {
 export interface Today {
   card: PlanCard;
   full: SessionPlan;
-  /** Planned with `short: true`. null when it equals `full`. */
+  /** Planned with `short: true`. null when it equals `full`, and when `full` is the rest of a started plan. */
   short: SessionPlan | null;
   reasons: StepReason[];
+  /** Set when the learner has started the plan of today: `full` is what is left of it. */
+  resumed?: {
+    /** How many lines are behind the learner. */
+    done: number;
+    /** For each step of `full`: a second try after a miss. */
+    isRepeat: boolean[];
+  };
 }
 
 /** Owner: tutor. It reads the store through the ports, calls PlanSession twice and ReasonOf per step. */

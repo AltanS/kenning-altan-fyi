@@ -22,13 +22,16 @@ import {
   type Store,
 } from '#app/lib/store/ports';
 import { foldCard } from '#app/lib/tutor/schedule/fold';
+import type { Concept } from '#app/lib/dictionary/contracts';
+import type { Lang } from '#app/lib/lang';
 import type { Planner } from '#app/lib/tutor/today/create-planner';
 import { DAY_MS, GAP_MARK, learningDay, type CoursePack, type ExerciseItem, type Unit } from '#app/lib/tutor/types';
 
 export const NOW = Date.UTC(2026, 11, 26, 12);
 export const TODAY = learningDay(NOW);
 
-const i18n = createInstance();
+/** For a test that draws a component. */
+export const i18n = createInstance();
 await i18n.init({
   resources: {
     en: { practice: practiceEn, session: sessionEn, course: courseEn },
@@ -100,6 +103,21 @@ export function content(more: Partial<LanguageFiles> = {}): LanguageContent {
   });
 }
 
+/** One meaning of the word list, with a lemma for each language that a test names. */
+export function concept(id: string, lemmas: Partial<Record<Lang, string>>, more: Partial<Concept> = {}): Concept {
+  const listWord = (lang: Lang) => ({ lemma: lemmas[lang] ?? `${id}-${lang}`, forms: {} });
+  return {
+    id,
+    topic: 'home',
+    band: 1,
+    pos: 'noun',
+    words: { tr: listWord('tr'), en: listWord('en'), de: listWord('de'), es: listWord('es') },
+    example: { tr: '', en: '', de: '', es: '' },
+    exampleForm: { tr: '', en: '', de: '', es: '' },
+    ...more,
+  };
+}
+
 export function word(lemma: string, more: Partial<LearnerItem> = {}): LearnerItem {
   return {
     id: learnerItemId({ lang: 'tr', lemma, glossLang: 'en' }),
@@ -158,7 +176,7 @@ export function plannerFor(store: Store, from: LanguageContent = content()): Pla
       planner: {
         course,
         topicWords: async () => [],
-        lemmaOf: async () => null,
+        lemmaOf: async (conceptId, lang) => from.conceptOf(conceptId)?.words[lang].lemma ?? null,
         bankSentences: async (_lang, lemma) => from.sentencesWith(lemma),
       },
     },
