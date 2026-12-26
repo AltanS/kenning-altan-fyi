@@ -55,7 +55,7 @@
   "items": [
     {
       "id": "en.a1.11.01", "type": "choose",
-      "sentence": "___ you see the match yesterday?",
+      "sentence": "___ you see the game yesterday?",
       "gloss": {"de": "Hast du gestern das Spiel gesehen?", "es": "¿Viste el partido ayer?", "tr": "Dün maçı izledin mi?"},
       "accepted": ["Did"],
       "wrong": [

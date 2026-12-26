@@ -22,7 +22,9 @@ export function checkFormTables(corpus: Corpus, items: readonly PlacedItem[], in
       say(item.id, `the word list has no ${item.slot} form of ${item.lemma}`);
       continue;
     }
-    const isInKey = (key: string, form: string): boolean => contains(key, plain(form), lang);
+    // "she's" holds "is" too. Only "is" is written like that.
+    const isShortIs = (key: string, form: string): boolean => lang === 'en' && plain(form) === 'is' && key.endsWith("'s");
+    const isInKey = (key: string, form: string): boolean => contains(key, plain(form), lang) || isShortIs(key, form);
     if (!keysOf(item, lang).every((key) => expected.some((form) => isInKey(key, form)))) {
       say(item.id, `the key is not ${expected.map(plain).join(' or ')}, the ${item.slot} form of ${item.lemma}`);
     }

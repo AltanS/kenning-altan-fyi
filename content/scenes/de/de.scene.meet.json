@@ -171,7 +171,7 @@
       "Woher kennst du Ali?",
       "Spielst du auch Tennis?"
     ],
-    "unknown": "Das weiß ich leider nicht.",
+    "unknown": "Das weiß ich nicht.",
     "matters": [
       {
         "id": "origin",
