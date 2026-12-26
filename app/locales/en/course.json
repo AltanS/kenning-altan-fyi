@@ -1,0 +1,16 @@
+{
+  "heading": "{{language}} course",
+  "intro": "Twelve units. Each one is a rule on one card and practice with checked answers.",
+  "stateDone": "In your practice",
+  "stateNow": "You are here",
+  "stateLater": "After unit {{n}}",
+  "machineChecked": "Checked by two models and a grammar tool. No fluent reader has read this course yet.",
+  "openRule": "Open the rule",
+  "yourWords": "The rule on your own words",
+  "yourWordsBody": "Built from your page with the form table.",
+  "examples": "Examples",
+  "confused": "Easy to mix up",
+  "practiseThis": "Practise this rule",
+  "allUnits": "All units",
+  "unit": "Unit {{n}}"
+}

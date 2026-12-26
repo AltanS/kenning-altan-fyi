@@ -1,0 +1,20 @@
+{
+  "goal": "Dein Ziel",
+  "phrases": "Bausteine für dein Gespräch",
+  "phraseUsed": "verwendet",
+  "useLine": "Diesen Satz verwenden",
+  "mark": "Die KI auf deinem Gerät übernimmt die andere Rolle. Sie kann merkwürdige Dinge sagen. Sie prüft deine Sprache nicht.",
+  "turn": "Runde {{n}} von {{total}}",
+  "you": "Du",
+  "inputLabel": "Dein Satz auf {{language}}",
+  "send": "Sagen",
+  "writing": "Schreibt...",
+  "finish": "Beenden",
+  "endTitle": "Du hast {{used}} von {{total}} Bausteinen verwendet.",
+  "endTry": "Noch auszuprobieren",
+  "endUsed": "Verwendet",
+  "lineFor": "Ein geschriebener Satz dazu",
+  "backToPractice": "Zurück zum Üben",
+  "again": "Noch einmal sprechen",
+  "stopped": "Das Modell hat mittendrin abgebrochen. Deine Sätze bleiben erhalten."
+}

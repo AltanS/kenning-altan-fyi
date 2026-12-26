@@ -74,6 +74,16 @@ export type RouteAccess =
    */
   | 'unrouted'
   /**
+   * An old screen or endpoint that was taken out of `app/routes.ts` ON PURPOSE,
+   * while its file stays in the tree with the tests that read it. Unreachable.
+   *
+   * `unrouted` is a leftover nobody decided about. This is a decision: the file
+   * is frozen, nothing may link to it, and linking it again means choosing a
+   * live category first, because the gate it relied on may have been the layout
+   * it no longer sits in. The reason names what replaced it.
+   */
+  | 'unlinked'
+  /**
    * Registered by `app/routes.ts` only when `NODE_ENV` is not `production`, so
    * a production build has no such route, and the file's own loader answers 404
    * if one is reached anyway. Its own category because none of the others is
@@ -205,6 +215,19 @@ export const ROUTE_CLASSIFICATION = {
   'history.tsx': { access: 'gated-layout', reason: 'Under `_app.gated`.' },
   'quiz.tsx': { access: 'gated-layout', reason: 'Under `_app.gated`.' },
   'settings.tsx': { access: 'gated-layout', reason: 'Under `_app.gated`.' },
+
+  // ── The new screens of the local-first app ─────────────────────────────
+  // Placeholders: one heading each, no loader and no action. They sit under the
+  // gate only until the static shell replaces it, and then they are public.
+  'practice.tsx': { access: 'gated-layout', reason: 'Under `_app.gated`. Placeholder, reads nothing.' },
+  'practice.session.tsx': { access: 'gated-layout', reason: 'Under `_app.gated`. Placeholder, reads nothing.' },
+  'practice.course.tsx': { access: 'gated-layout', reason: 'Under `_app.gated`. Placeholder, reads nothing.' },
+  'practice.course.$unitId.tsx': { access: 'gated-layout', reason: 'Under `_app.gated`. Placeholder, reads nothing.' },
+  'practice.talk.$sceneId.tsx': { access: 'gated-layout', reason: 'Under `_app.gated`. Placeholder, reads nothing.' },
+  'saved.tsx': { access: 'gated-layout', reason: 'Under `_app.gated`. Placeholder, reads nothing.' },
+  'notes.tsx': { access: 'gated-layout', reason: 'Under `_app.gated`. Placeholder, reads nothing.' },
+  'notes.$id.tsx': { access: 'gated-layout', reason: 'Under `_app.gated`. Placeholder, reads nothing.' },
+  'check.tsx': { access: 'gated-layout', reason: 'Under `_app.gated`. Placeholder, reads nothing.' },
 
   // ── The public layout ──────────────────────────────────────────────────
   '_public.tsx': { access: 'public', reason: 'The chrome around the legal pages and the catch-all.' },

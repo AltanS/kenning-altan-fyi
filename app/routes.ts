@@ -295,6 +295,21 @@ export default [
       // `/api/quiz-deck` for the server half.
       route('/quiz', 'routes/quiz.tsx'),
       route('/settings', 'routes/settings.tsx'),
+
+      // The new screens of the local-first app, at the addresses that
+      // `app/lib/shell/contract.ts` names. Each file is a placeholder that its
+      // builder replaces, and nothing links here yet. They have no server loader
+      // and no server action, and none may be added: they move under a static
+      // shell that a server never renders per reader.
+      route('/practice', 'routes/practice.tsx'),
+      route('/practice/session', 'routes/practice.session.tsx'),
+      route('/practice/course', 'routes/practice.course.tsx'),
+      route('/practice/course/:unitId', 'routes/practice.course.$unitId.tsx'),
+      route('/practice/talk/:sceneId', 'routes/practice.talk.$sceneId.tsx'),
+      route('/saved', 'routes/saved.tsx'),
+      route('/notes', 'routes/notes.tsx'),
+      route('/notes/:id', 'routes/notes.$id.tsx'),
+      route('/check', 'routes/check.tsx'),
     ]),
   ]),
 

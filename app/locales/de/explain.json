@@ -1,0 +1,14 @@
+{
+  "action": "Diesen Satz erklären",
+  "writing": "Satz wird gelesen...",
+  "heading": "Notizen zu diesem Satz",
+  "foot": "Erstellt von einem Modell auf diesem Gerät. Es kann sich irren.",
+  "keep": "Auf der Seite behalten",
+  "kept": "Zu diesem Eintrag gespeichert.",
+  "hide": "Etwas stimmt nicht, ausblenden",
+  "hiddenToast": "Ausgeblendet.",
+  "noNotes": "Das Modell hat für diesen Satz keine Notizen geliefert, die wir anzeigen können. Die Wortliste erklärt weiterhin jedes Wort.",
+  "offer": "Dieser Laptop kann auch Sätze erklären und mit dir sprechen. Dafür ist ein einmaliger Download von 2,39 GB nötig.",
+  "offerAction": "Mehr dazu",
+  "offerNo": "Nein, danke"
+}
