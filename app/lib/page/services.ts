@@ -24,7 +24,7 @@ export interface DetectHints {
 }
 
 /** `detectLanguage` of app/lib/ai/detect.ts fits. */
-export type DetectText = (text: string, hints?: DetectHints) => { lang: Lang; sure: boolean };
+export type DetectText = (text: string, hints?: DetectHints) => { lang: Lang; sure: boolean; known?: boolean };
 
 export interface PageServices {
   translator: Translator;

@@ -11,6 +11,8 @@
   "unsupportedBody": "Die Wortliste und das Üben funktionieren. Öffne Kenning für Sätze in einem aktuellen Chrome, Edge oder Firefox.",
   "privateTitle": "Dieses Fenster behält nichts.",
   "privateBody": "Du kannst übersetzen. Wenn du das Fenster schließt, ist die Seite weg.",
+  "unknownLanguageTitle": "Kenning kennt diese Sprache nicht.",
+  "unknownLanguageBody": "Kenning übersetzt Englisch, Deutsch, Türkisch und Spanisch. Nichts wurde übersetzt oder gespeichert. Ist dein Text in einer dieser Sprachen, wähle sie oben aus.",
   "tooLongTitle": "Dieser Text ist länger als {{max}} Zeichen.",
   "tooLongBody": "Nichts wurde gekürzt und nichts wurde übersetzt. Nimm einen Teil heraus und versuche es noch einmal.",
   "loading": "Deine Seite wird geöffnet",

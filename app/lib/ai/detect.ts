@@ -9,6 +9,11 @@ export interface Detection {
   second: Lang;
   sure: boolean;
   margin: number;
+  /**
+   * false: a text of three words or more that looks like a language Kenning does not have. `lang` still names
+   * the nearest of the four. A shorter text is always true: it is too little to say that.
+   */
+  known: boolean;
 }
 
 export interface DetectOptions {
@@ -60,6 +65,53 @@ const STARTS = {
   es: /^(?:qu|gu|ll|ch|es[ptc])/u,
 } satisfies Record<Lang, RegExp | null>;
 
+/**
+ * Languages Kenning does not have, only to tell that a text is none of its four. Words that are also common in
+ * one of the four are left out, so they never count against it.
+ */
+const FOREIGN = {
+  fr: {
+    words: words(
+      "le les un une des du je tu il nous vous ils elle est sont suis c'est j'ai s'il qu'il n'est d'un l'on pas plus très avec pour dans sur chez mais ou où quand qui quoi ça cette ces mon ton voudrais veux peux pouvez bonjour merci plaît aujourd'hui demain beaucoup aussi être avoir fait",
+    ),
+    letters: /[àâêëîïôùûœ]/gu,
+  },
+  it: {
+    words: words(
+      'il gli che non sono sei siamo siete della dello degli nella questo questa quello vorrei voglio posso puoi grazie buongiorno per favore anche molto dove quando perché più oggi domani io lui lei noi voi loro ho hai abbiamo stazione treno treni trova dei',
+    ),
+    letters: /[ìò]/gu,
+  },
+  pt: {
+    words: words(
+      'o os um uma não você eu ele ela nós eles são está estão tenho tem temos obrigado obrigada bom dia gostaria quero posso pode também muito onde quando porque mais hoje amanhã com do da dos das no na em ao pelo estação comboios gostava',
+    ),
+    letters: /[ãõ]/gu,
+  },
+  nl: {
+    words: words(
+      'ik je jij hij zij wij jullie het een niet ook maar naar voor bij uit van wat waar wie hoe graag wil kan kunt ben bent zijn heb hebt heeft alstublieft dank goedemorgen vandaag morgen deze dit dat geen nog wel heel',
+    ),
+    letters: /ĳ/gu,
+  },
+  pl: {
+    words: words(
+      'jest są nie tak się czy jak gdzie kiedy proszę dziękuję dzień dobry chciałbym chciałabym mogę jestem masz mam mamy dla przez przy bardzo jutro dzisiaj który która',
+    ),
+    letters: /[ąćęłńśźż]/gu,
+  },
+  nordic: {
+    words: words(
+      'jag jeg och og är er inte ikke det att at som på til till med för har kan vill vilja skulle kopp kaffe gerne gärna tack takk hej hvor var när når mycket meget',
+    ),
+    letters: /[åø]/gu,
+  },
+} satisfies Record<string, { words: ReadonlySet<string>; letters: RegExp }>;
+
+const NON_LATIN = /[^\P{L}\p{Script=Latin}]/gu;
+/** Fewer words than this are too little to call a language unknown. */
+const WORDS_TO_JUDGE = 3;
+
 type Scores = Record<Lang, number>;
 
 function tokens(text: string, locale: Lang): string[] {
@@ -106,11 +158,48 @@ function scoreLetters(scores: Scores, text: string): void {
   scores.tr += 1.5;
 }
 
+function foreignScore(text: string, spoken: string[]): number {
+  return Math.max(
+    ...Object.values(FOREIGN).map(({ words: known, letters }) => {
+      const hits = spoken.filter((word) => known.has(word));
+      const fromWords = hits.reduce((sum, word) => sum + (word.length <= 1 ? 1 : 2), 0);
+      return fromWords + 3 * Math.min(3, text.match(letters)?.length ?? 0);
+    }),
+  );
+}
+
+/** Without accents and Turkish or German letters, as many people type them. */
+function bare(word: string): string {
+  return word.normalize('NFD').replaceAll(/\p{M}/gu, '').replaceAll('ı', 'i').replaceAll('ß', 'ss');
+}
+
+const BARE_WORDS = Object.values(FUNCTION_WORDS).map((list) => new Set([...list].map(bare)));
+
+/** How much speaks for the nearest of the four: the scores, with the word list, or words typed without marks. */
+function ownScore(scores: Scores, spoken: string[]): number {
+  const fromBare = BARE_WORDS.map((list) => 2 * spoken.filter((word) => list.has(bare(word))).length);
+  return Math.max(...Object.values(scores), ...fromBare);
+}
+
+/**
+ * Unknown only when a foreign language scores higher than all four. A short sentence of the four often carries
+ * no sign at all ("Birds lay eggs"), so silence is no reason to refuse. In doubt it is known: a refused sentence
+ * of the reader is worse than a foreign one that gets translated.
+ */
+function isKnown(text: string, scores: Scores): boolean {
+  const spoken = tokens(text.replaceAll('’', "'"), 'en');
+  const foreignLetters = text.match(NON_LATIN)?.length ?? 0;
+  if (foreignLetters > (text.match(/\p{L}/gu)?.length ?? 0) / 2) return false;
+  if (spoken.length < WORDS_TO_JUDGE) return true;
+  return foreignScore(text, spoken) <= ownScore(scores, spoken);
+}
+
 export function detectLanguage(text: string, { hits = {}, ui = 'en' }: DetectOptions = {}): Detection {
   const scores = { en: 0, de: 0, es: 0, tr: 0 } satisfies Scores;
   const count = scoreWords(scores, text);
   scoreLetters(scores, text);
   for (const lang of LANGS) scores[lang] += 3 * (hits[lang] ?? 0);
+  const known = isKnown(text, scores);
 
   const order: readonly Lang[] = ['en', 'de', 'es', 'tr'];
   const [first = 'en', second = 'de'] = order.toSorted(
@@ -118,5 +207,5 @@ export function detectLanguage(text: string, { hits = {}, ui = 'en' }: DetectOpt
   );
   const margin = scores[first] - scores[second];
   const needed = count <= 2 ? 2 : 1.5;
-  return { lang: first, second, sure: scores[first] > 0 && margin >= needed, margin };
+  return { lang: first, second, sure: scores[first] > 0 && margin >= needed, margin, known };
 }

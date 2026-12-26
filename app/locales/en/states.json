@@ -11,6 +11,8 @@
   "unsupportedBody": "The word list and practice work. For sentences, open Kenning in a current Chrome, Edge or Firefox.",
   "privateTitle": "This window keeps nothing.",
   "privateBody": "You can translate. When you close the window the page is gone.",
+  "unknownLanguageTitle": "Kenning does not know this language.",
+  "unknownLanguageBody": "It translates English, German, Turkish and Spanish. Nothing was translated or saved. If your text is one of these, choose it above.",
   "tooLongTitle": "This text is longer than {{max}} characters.",
   "tooLongBody": "Nothing was cut and nothing was translated. Take out a part and try again.",
   "loading": "Opening your page",
