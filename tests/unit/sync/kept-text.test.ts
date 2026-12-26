@@ -90,13 +90,29 @@ describe('two texts for one note', () => {
     await assertBoth(['Third, a word more']);
   });
 
-  it('make no copy when the newer text holds the other one, or when they are the same', async () => {
-    await phone.store.rows.notes.put(note('Milk'));
+  /** The first one on the phone, then the second one on the laptop. Neither had seen the other. */
+  async function writeBoth(first: string, second: string): Promise<void> {
+    await phone.store.rows.notes.put(note(first));
     await pass(60);
-    await laptop.store.rows.notes.put(note('Milk and bread'));
+    await laptop.store.rows.notes.put(note(second));
     await settle();
-    await assertBoth(['Milk and bread']);
-  });
+  }
+
+  const HOLDS = { 'starts with it': ['Milk', 'Milk\nBread'], 'ends with it': ['Bread\nEggs', 'Milk\nBread\nEggs'], 'is the same but for spaces around it': [' Milk\n', 'Milk'] } as const;
+  for (const [how, [first, second]] of Object.entries(HOLDS)) {
+    it(`make no copy when the newer text ${how}, in whole lines`, async () => {
+      await writeBoth(first, second);
+      await assertBoth([second]);
+    });
+  }
+
+  const HIDES = { 'inside a word': ['no', 'I do not know'], 'inside a line': ['Milk', 'Milk and bread'], 'at the end of a line': ['bread', 'Milk and bread'], 'between other lines': ['Bread', 'Milk\nBread\nEggs'] } as const;
+  for (const [where, [first, second]] of Object.entries(HIDES)) {
+    it(`are both there when the first one only happens to stand ${where} of the newer one`, async () => {
+      await writeBoth(first, second);
+      await assertBoth([first, second]);
+    });
+  }
 });
 
 describe('a text written without a network', () => {

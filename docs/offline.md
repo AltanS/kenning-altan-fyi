@@ -92,13 +92,15 @@ of every later request.
 - "Add them" also brings back a word that the account has deleted. Lookups that find
   no place in a full history stay where they are, and the message says how many.
 - While words of a signed-out account are on the device, Settings says so in one
-  line, without a name or a number, and can delete them.
+  line, without a name, and can delete them. Before that it says how many changes no
+  server has. What another tab has opened by then stays.
 
 ## Two texts that did not know of each other
 
 - A note and a list item carry `seen`: the versions that their writer had on the
   screen (`app/lib/store/seen.ts`, `s` on the wire). A text that loses its place and
-  is not among them is kept as a note of its own (`app/lib/store/kept-text.ts`).
+  is not among them is kept as a note of its own (`app/lib/store/kept-text.ts`),
+  unless the winner is the same text with whole lines added before or after it.
 - A field that stays open passes the row it was opened with, as `over`.
 - A row without `seen` says nothing, so the other text is kept. Time decides only
   which of the two stands in the place.
@@ -114,6 +116,10 @@ cp docs/sw-kill.js build/client/sw.js
 Each device installs it, empties every cache except `packs-*`, and reloads once. It
 does not unregister itself: the app registers `/sw.js` on every load, so it would
 come back and reload for ever. Ship the real worker to leave.
+
+The build of before shows only what is still in `translate-primary`. After "Delete" on
+left-over words that can be less than an account had there, and a file older than the
+last Erase that is imported into that build goes again with the new one.
 
 ## Check it
 
