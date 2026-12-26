@@ -93,7 +93,9 @@ describe('the words of an account that was deleted', () => {
     await syncOnce({ device: ben, fetch: server.fetch });
     assert.deepEqual(server.live(BEN), []);
     assert.deepEqual(readSignedInHint(), { userId: BEN }, 'and nothing holds the sync of the account back');
-    assert.deepEqual(await wordsOn(ben).find(), [{ name: STORE_NAME, isOpen: false, words: 2, isEmpty: false, leftBy: [] }]);
+    assert.deepEqual(await wordsOn(ben).find(), [
+      { name: STORE_NAME, isOpen: false, words: 2, lists: 1, notes: 0, answers: 1, isEmpty: false, leftBy: [] },
+    ]);
   });
 
   it('do not go to it through a sync that was waiting for the sign-in', async () => {

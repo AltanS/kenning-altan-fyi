@@ -37,6 +37,11 @@ export class FakePage {
     this.#window.dispatchEvent(new Event('online'));
   }
 
+  /** Another window was in front, and this page was visible beside it all the time. */
+  focus(): void {
+    this.#window.dispatchEvent(new Event('focus'));
+  }
+
   show(visibilityState: 'visible' | 'hidden' = 'visible'): void {
     this.#document.visibilityState = visibilityState;
     this.#document.dispatchEvent(new Event('visibilitychange'));

@@ -20,6 +20,7 @@ import { SidebarInset, SidebarProvider, SidebarTrigger } from './ui/sidebar';
 // Nobody has opened the drawer yet when the first text appears, and most readers never see one of the notices.
 const NavDrawerSheet = late(async () => (await import('./nav-drawer-sheet')).NavDrawerSheet);
 const SyncPausedRibbon = late(async () => (await import('./sync-paused-ribbon')).SyncPausedRibbon);
+const AccountGoneNotice = late(async () => (await import('./account-gone-notice')).AccountGoneNotice);
 const OldWordsNotice = late(async () => (await import('./old-words-notice')).OldWordsNotice);
 const LeftOverNotice = late(async () => (await import('./left-over-notice')).LeftOverNotice);
 
@@ -150,6 +151,7 @@ function InnerContent({ title, backTo, children }: { title?: string; backTo?: st
           hint carries a pause, and then it is one line with one control. See
           `#app/components/sync-paused-ribbon`. */}
       <SyncPausedRibbon />
+      <AccountGoneNotice />
       <OldWordsNotice />
       <LeftOverNotice />
       {/* The chrome sits on `bg-card`, not `bg-background`, so the header is a

@@ -169,10 +169,10 @@
     }
   },
   "auth": {
-    "signingIn": "Signing you in.",
-    "creatingAccount": "Creating your account.",
-    "sendingLink": "Sending the link.",
-    "settingPassword": "Setting your password."
+    "signingIn": "Signing you in",
+    "creatingAccount": "Creating your account",
+    "sendingLink": "Sending the link",
+    "settingPassword": "Setting your password"
   },
   "account": {
     "metaTitle": "Account",
@@ -218,16 +218,16 @@
     "resetInvalidBody": "It was used, or it expired. Request a new link.",
     "changePasswordTitle": "Change password",
     "changePasswordBody": "Your other devices are signed out. This device stays signed in.",
-    "changingPassword": "Changing your password.",
+    "changingPassword": "Changing your password",
     "passwordChangedToast": "Your password is changed. Other devices are signed out.",
-    "signingOut": "Signing out.",
-    "deletingAccount": "Deleting your account.",
+    "signingOut": "Signing out",
+    "deletingAccount": "Deleting your account",
     "deleteConfirmTitle": "Delete your account?",
     "deleteConfirmBody": "The copy of your words, lists and history on our server goes with it. This cannot be undone.",
     "deleteWordsToo": "Also delete my words on this device",
     "deleteWordsHint": "If not, they stay here without an account. Everybody who uses this device can read them.",
     "deleteWordsFailed": "Your account is deleted, but your words are still on this device. Delete them in Settings.",
-    "deleteConfirmAction": "Delete my account.",
+    "deleteConfirmAction": "Delete my account",
     "changePasswordSubmit": "Change password",
     "exportTitle": "Export data",
     "exportBody": "A JSON file with the pages, saved words, lists, notes and practice answers on this device.",
@@ -351,16 +351,20 @@
     "tryAgain": "Try again",
     "save": "Save as a file"
   },
+  "accountGone": {
+    "body": "Your account was deleted. Everything on this device is still here, and the app works without an account. You can add it to another account when you sign in, or export or delete it in Settings.",
+    "settings": "Open Settings"
+  },
   "leftOver": {
-    "ask_one": "{{count}} word on this device is not in an account. Add it to this account?",
-    "ask_other": "{{count}} words on this device are not in an account. Add them to this account?",
+    "ask_one": "{{what}} on this device is not in an account. Add it to this account?",
+    "ask_other": "{{what}} on this device are not in an account. Add them to this account?",
     "askOther": "Some entries on this device are not in an account. Add them to this account?",
     "add_one": "Add it",
     "add_other": "Add them",
     "leave_one": "Leave it",
     "leave_other": "Leave them",
-    "here_one": "{{count}} word on this device is not in an account.",
-    "here_other": "{{count}} words on this device are not in an account.",
+    "here_one": "{{what}} on this device is not in an account.",
+    "here_other": "{{what}} on this device are not in an account.",
     "hereOther": "Some entries on this device are not in an account.",
     "addHere_one": "Add it to this account",
     "addHere_other": "Add them to this account",

@@ -2,7 +2,7 @@
  * Hands what the server says about the reader to the device: whose words this page shows, and whether the
  * session is over (`settle-reader.ts`).
  *
- * The first account takes over what a guest wrote here, and the reader hears how many words that were. The
+ * The first account takes over what a guest wrote here, and the reader hears how much that was. The
  * SAME account goes on with them. For a DIFFERENT one the page loads again, on that account's own database.
  *
  * Both layouts with the app's chrome call it, so signing in on the way to a
@@ -11,6 +11,7 @@
  */
 import { useEffect } from 'react';
 
+import { countsPhrase } from '#app/components/reader-counts-text';
 import i18n from '#app/i18n/i18n';
 import { reportError } from '#app/lib/report-error';
 import { withToast } from '#app/lib/shell/late-toast';
@@ -33,7 +34,8 @@ export function useHintConfirmation(): void {
   }, [isKnown, userId, goneUserId]);
 }
 
-function sayTakenOver({ words }: Remains): void {
-  const text = words > 0 ? i18n.t('settings:takenOver', { count: words }) : i18n.t('settings:takenOverOther');
+function sayTakenOver(remains: Remains): void {
+  const { what, count } = countsPhrase({ counts: remains, t: i18n.getFixedT(null, 'settings'), language: i18n.language });
+  const text = count > 0 ? i18n.t('settings:takenOver', { what, count }) : i18n.t('settings:takenOverOther');
   withToast((toast) => toast(text, { duration: READING_MS }));
 }

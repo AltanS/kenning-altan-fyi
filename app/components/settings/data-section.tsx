@@ -2,7 +2,7 @@ import { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useEffectiveUserId, useReaderState, type ReaderState } from '#app/hooks/use-effective-user-id';
-import { countWords, useLeftOver } from '#app/hooks/use-left-over';
+import { addUp, useLeftOver } from '#app/hooks/use-left-over';
 import { useDeviceAccount } from '#app/hooks/use-signed-in-hint';
 import { useLive, useStore } from '#app/lib/store/use-live';
 import type { ClosedWords } from '#app/lib/sync/client/closed-words';
@@ -91,7 +91,7 @@ export function DataSection({ files, leftOver = null, closed = null, onErased = 
       {closed !== null && <ClosedWordsRow words={closed} isAnother={reader === 'signed-out'} />}
       <div className="mt-4 flex flex-wrap gap-2">
         <DataFileButtons files={files} />
-        <EraseButton onErased={onErased} leftOver={countWords(found.filter(({ isOpen }) => !isOpen))} />
+        <EraseButton onErased={onErased} leftOver={addUp(found.filter(({ isOpen }) => !isOpen))} />
       </div>
     </SettingsSection>
   );

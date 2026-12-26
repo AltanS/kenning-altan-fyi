@@ -169,10 +169,10 @@
     }
   },
   "auth": {
-    "signingIn": "Du wirst angemeldet.",
-    "creatingAccount": "Dein Konto wird erstellt.",
-    "sendingLink": "Link wird gesendet.",
-    "settingPassword": "Passwort wird festgelegt."
+    "signingIn": "Du wirst angemeldet",
+    "creatingAccount": "Dein Konto wird erstellt",
+    "sendingLink": "Link wird gesendet",
+    "settingPassword": "Passwort wird festgelegt"
   },
   "account": {
     "metaTitle": "Konto",
@@ -218,10 +218,10 @@
     "resetInvalidBody": "Er wurde bereits genutzt oder ist abgelaufen. Fordere einen neuen Link an.",
     "changePasswordTitle": "Passwort ändern",
     "changePasswordBody": "Deine anderen Geräte werden abgemeldet. Auf diesem Gerät bleibst du angemeldet.",
-    "changingPassword": "Passwort wird geändert.",
+    "changingPassword": "Passwort wird geändert",
     "passwordChangedToast": "Dein Passwort wurde geändert. Andere Geräte sind abgemeldet.",
-    "signingOut": "Du wirst abgemeldet.",
-    "deletingAccount": "Dein Konto wird gelöscht.",
+    "signingOut": "Du wirst abgemeldet",
+    "deletingAccount": "Dein Konto wird gelöscht",
     "deleteConfirmTitle": "Dein Konto löschen?",
     "deleteConfirmBody": "Damit wird auch die Kopie deiner Wörter, Listen und deines Verlaufs auf unserem Server gelöscht. Das lässt sich nicht rückgängig machen.",
     "deleteWordsToo": "Auch meine Wörter auf diesem Gerät löschen",
@@ -351,16 +351,20 @@
     "tryAgain": "Noch einmal versuchen",
     "save": "Als Datei speichern"
   },
+  "accountGone": {
+    "body": "Dein Konto wurde gelöscht. Alles auf diesem Gerät ist noch da, und die App funktioniert ohne Konto. Du kannst es in ein anderes Konto übernehmen, wenn du dich anmeldest, oder in den Einstellungen exportieren oder löschen.",
+    "settings": "Einstellungen öffnen"
+  },
   "leftOver": {
-    "ask_one": "{{count}} Wort auf diesem Gerät gehört zu keinem Konto. In dieses Konto übernehmen?",
-    "ask_other": "{{count}} Wörter auf diesem Gerät gehören zu keinem Konto. In dieses Konto übernehmen?",
+    "ask_one": "{{what}} auf diesem Gerät gehört zu keinem Konto. In dieses Konto übernehmen?",
+    "ask_other": "{{what}} auf diesem Gerät gehören zu keinem Konto. In dieses Konto übernehmen?",
     "askOther": "Einige Einträge auf diesem Gerät gehören zu keinem Konto. In dieses Konto übernehmen?",
     "add_one": "Übernehmen",
     "add_other": "Übernehmen",
     "leave_one": "Nicht übernehmen",
     "leave_other": "Nicht übernehmen",
-    "here_one": "{{count}} Wort auf diesem Gerät gehört zu keinem Konto.",
-    "here_other": "{{count}} Wörter auf diesem Gerät gehören zu keinem Konto.",
+    "here_one": "{{what}} auf diesem Gerät gehört zu keinem Konto.",
+    "here_other": "{{what}} auf diesem Gerät gehören zu keinem Konto.",
     "hereOther": "Einige Einträge auf diesem Gerät gehören zu keinem Konto.",
     "addHere_one": "In dieses Konto übernehmen",
     "addHere_other": "In dieses Konto übernehmen",

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { countsPhrase } from '#app/components/reader-counts-text';
 import { sayNoPlace } from '#app/components/say-no-place';
 import {
   AlertDialog,
@@ -13,7 +14,7 @@ import {
   AlertDialogTrigger,
 } from '#app/components/ui/alert-dialog';
 import { Button } from '#app/components/ui/button';
-import { countWords } from '#app/hooks/use-left-over';
+import { addUp } from '#app/hooks/use-left-over';
 import { reportError } from '#app/lib/report-error';
 import type { LeftOver } from '#app/lib/store/account-databases';
 import type { LeftOverWords } from '#app/lib/sync/client/left-over-words';
@@ -28,10 +29,11 @@ export interface LeftOverRowProps {
 
 /** The words that are in no account (app/lib/store/left-over.ts). Here for as long as they are on the device. */
 export function LeftOverRow({ found, words, userId }: LeftOverRowProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const { t: tSettings } = useTranslation('settings');
   const [isBusy, setIsBusy] = useState(false);
   const [hasFailed, setHasFailed] = useState(false);
-  const count = countWords(found);
+  const { what, count } = countsPhrase({ counts: addUp(found), t: tSettings, language: i18n.language });
   const closed = found.filter(({ isOpen }) => !isOpen);
   const [first] = closed;
 
@@ -49,7 +51,7 @@ export function LeftOverRow({ found, words, userId }: LeftOverRowProps) {
 
   return (
     <div className="mt-4 border-y py-3">
-      <p className="text-sm">{count > 0 ? t('leftOver.here', { count }) : t('leftOver.hereOther')}</p>
+      <p className="text-sm">{count > 0 ? t('leftOver.here', { what, count }) : t('leftOver.hereOther')}</p>
       {hasFailed && (
         <p role="alert" className="mt-1 text-sm text-destructive">
           {t('leftOver.failed')}

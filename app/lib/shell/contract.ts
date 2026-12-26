@@ -145,6 +145,8 @@ export const STORAGE_KEYS = {
   databases: 'kenning-databases',
   /** Set while the cookie of a signed-out reader waits for the network to be taken back (app/lib/sync/client/owed-sign-out.ts). */
   signOutOwed: 'kenning-sign-out-owed',
+  /** Set while the reader has not closed the notice that their account was deleted (app/lib/sync/client/gone-account.ts). */
+  accountGone: 'kenning-account-gone',
   /** What the server last said about the clock of this device (app/lib/store/clock.ts). */
   clock: 'kenning-clock',
   /** Which packs and models are on this device. The packs module owns the value (app/lib/packs/ledger.ts). */
