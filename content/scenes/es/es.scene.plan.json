@@ -116,7 +116,7 @@
       "task": {
         "id": "es.scene.plan.7", "type": "translate",
         "gloss": {"en": "Great! See you on Sunday, Lucía!", "de": "Schön! Bis Sonntag, Lucía!", "tr": "Harika! Pazar günü görüşürüz Lucía!"},
-        "accepted": ["¡[Genial|Perfecto|Muy bien|Qué bien]! ¡[Hasta el domingo|Nos vemos el domingo], Lucía!", "¡[Hasta el domingo|Nos vemos el domingo], Lucía!"],
+        "accepted": ["¡[Genial|Estupendo|Fantástico|Perfecto|Muy bien|Qué bien]! ¡[Hasta el domingo|Nos vemos el domingo], Lucía!", "¡[Hasta el domingo|Nos vemos el domingo], Lucía!"],
         "wrong": [
           {"answer": "¡[Perfecto|Genial|Muy bien]! ¡Hasta domingo, Lucía!", "tag": "es.article.missing"},
           {"answer": "¡Hasta domingo, Lucía!", "tag": "es.article.missing"}

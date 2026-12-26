@@ -26,7 +26,7 @@
     },
     "examples": [
       {"target": "Mañana voy |al| dentista.", "gloss": {"en": "I am going to the dentist tomorrow.", "de": "Morgen gehe ich zum Zahnarzt.", "tr": "Yarın dişçiye gidiyorum."}},
-      {"target": "¿Vas |a| llamar a tu madre?", "gloss": {"en": "Are you going to call your mother?", "de": "Rufst du deine Mutter an?", "tr": "Anneni arayacak mısın?"}},
+      {"target": "¿Vas |a| llamar hoy a tu madre?", "gloss": {"en": "Are you going to call your mother today?", "de": "Rufst du heute deine Mutter an?", "tr": "Bugün anneni arayacak mısın?"}},
       {"target": "Salimos |del| teatro a las diez.", "gloss": {"en": "We leave the theatre at ten.", "de": "Wir kommen um zehn aus dem Theater.", "tr": "Tiyatrodan onda çıkıyoruz."}},
       {"target": "El domingo |vamos a| descansar.", "gloss": {"en": "On Sunday we are going to rest.", "de": "Am Sonntag ruhen wir uns aus.", "tr": "Pazar günü dinleneceğiz."}}
     ],
@@ -190,8 +190,8 @@
     },
     {
       "id": "es.a1.08.14", "type": "gap",
-      "sentence": "¿Vas ___ comer con nosotros?",
-      "gloss": {"en": "Are you going to eat with us?", "de": "Isst du mit uns?", "tr": "Bizimle yemek yiyecek misin?"},
+      "sentence": "¿Vas ___ comer con nosotros mañana?",
+      "gloss": {"en": "Are you going to eat with us tomorrow?", "de": "Isst du morgen mit uns?", "tr": "Yarın bizimle yemek yiyecek misin?"},
       "accepted": ["a"],
       "wrong": [
         {"answer": "[de|que|por|para]", "tag": "es.ir.a-missing"},
@@ -276,7 +276,7 @@
     {
       "id": "es.a1.08.22", "type": "translate",
       "gloss": {"en": "Lena is going to buy a car.", "de": "Lena wird ein Auto kaufen.", "tr": "Lena bir araba alacak."},
-      "accepted": ["Lena va a comprar un [coche|carro|auto]."],
+      "accepted": ["Lena va a [comprar|comprarse] un [coche|carro|auto].", "Lena se va a comprar un [coche|carro|auto]."],
       "wrong": [
         {"answer": "Lena va comprar un [coche|carro|auto].", "tag": "es.ir.a-missing"},
         {"answer": "Lena va a compra un [coche|carro|auto].", "tag": "es.verb.second-plain"},

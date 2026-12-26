@@ -263,7 +263,7 @@
     {
       "id": "es.a1.06.21", "type": "translate",
       "gloss": {"en": "Is there a toilet here?", "de": "Gibt es hier eine Toilette?", "tr": "Burada tuvalet var mı?"},
-      "accepted": ["¿Hay (un) [baño|servicio|aseo] [aquí|por aquí]?", "¿Hay algún [baño|servicio|aseo] [aquí|por aquí]?", "¿[Aquí hay|Hay aquí] (un) [baño|servicio|aseo]?", "¿Hay [baños|servicios] aquí?"],
+      "accepted": ["¿Hay (un) [baño|servicio|aseo|lavabo] [aquí|por aquí]?", "¿Hay algún [baño|servicio|aseo|lavabo] [aquí|por aquí]?", "¿[Aquí hay|Hay aquí] (un) [baño|servicio|aseo|lavabo]?", "¿Hay [baños|servicios|aseos|lavabos] [aquí|por aquí]?", "¿[Aquí hay|Hay aquí] [baños|servicios|aseos|lavabos]?"],
       "wrong": [
         {"answer": "¿[Está|Es] un [baño|servicio|aseo] aquí?", "tag": "es.hay-estar"},
         {"answer": "¿Hay el [baño|servicio|aseo] aquí?", "tag": "es.hay.article"}
@@ -304,7 +304,7 @@
     {
       "id": "es.a1.06.25", "type": "translate",
       "gloss": {"en": "What is in the bag?", "de": "Was ist in der Tasche?", "tr": "Çantada ne var?"},
-      "accepted": ["¿Qué hay en [el bolso|la bolsa]?"],
+      "accepted": ["¿Qué hay en [el bolso|la bolsa|la mochila]?"],
       "wrong": [
         {"answer": "¿Qué [está|es] en [el bolso|la bolsa]?", "tag": "es.hay-estar"}
       ]

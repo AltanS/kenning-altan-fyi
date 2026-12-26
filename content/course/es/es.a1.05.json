@@ -269,7 +269,7 @@
     {
       "id": "es.a1.05.21", "type": "translate",
       "gloss": {"en": "Where is my bag?", "de": "Wo ist meine Tasche?", "tr": "Çantam nerede?"},
-      "accepted": ["¿Dónde está mi [bolso|bolsa]?"],
+      "accepted": ["¿Dónde está mi [bolso|bolsa|mochila]?"],
       "wrong": [
         {"answer": "¿Dónde es mi [bolso|bolsa]?", "tag": "es.ser-for-estar"},
         {"answer": "¿Dónde están mi [bolso|bolsa]?", "tag": "es.estar.person"}
@@ -278,7 +278,7 @@
     {
       "id": "es.a1.05.22", "type": "translate",
       "gloss": {"en": "Pablo is still very young.", "de": "Pablo ist noch sehr jung.", "tr": "Pablo daha çok genç."},
-      "accepted": ["Pablo [todavía|aún] es muy joven.", "Pablo es muy joven [todavía|aún].", "[Todavía|Aún] es muy joven Pablo."],
+      "accepted": ["Pablo [todavía|aún] es muy joven.", "Pablo es [todavía|aún] muy joven.", "Pablo es muy joven [todavía|aún].", "[Todavía|Aún] es muy joven Pablo.", "Pablo sigue siendo muy joven."],
       "wrong": [
         {"answer": "Pablo todavía está muy joven.", "tag": "es.estar-for-ser"},
         {"answer": "Pablo está muy joven todavía.", "tag": "es.estar-for-ser"},
@@ -298,7 +298,7 @@
     {
       "id": "es.a1.05.24", "type": "translate",
       "gloss": {"en": "We are from Vienna.", "de": "Wir sind aus Wien.", "tr": "Biz Viyanalıyız."},
-      "accepted": ["(Nosotros) somos de Viena.", "Nosotras somos de Viena."],
+      "accepted": ["(Nosotros) somos de Viena.", "Nosotras somos de Viena.", "(Nosotros) somos vieneses.", "Nosotras somos vienesas."],
       "wrong": [
         {"answer": "(Nosotros) estamos de Viena.", "tag": "es.estar-for-ser"},
         {"answer": "(Nosotros) son de Viena.", "tag": "es.ser.person"},

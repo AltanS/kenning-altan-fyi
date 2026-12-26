@@ -277,7 +277,7 @@
     {
       "id": "es.a1.11.22", "type": "translate",
       "gloss": {"en": "The house? We want to buy it.", "de": "Das Haus? Wir wollen es kaufen.", "tr": "Ev mi? Onu satın almak istiyoruz."},
-      "accepted": ["¿La casa? [Queremos|Nosotros queremos|Nosotras queremos] comprarla.", "¿La casa? [La|Nosotros la|Nosotras la] queremos comprar."],
+      "accepted": ["¿La casa? [Queremos|Nosotros queremos|Nosotras queremos] comprarla.", "¿La casa? [La|Nosotros la|Nosotras la] queremos comprar.", "¿La casa? [Queremos|Nosotros queremos|Nosotras queremos] comprárnosla.", "¿La casa? [Nos|Nosotros nos|Nosotras nos] la queremos comprar."],
       "wrong": [
         {"answer": "¿La casa? (Nosotros) queremos la comprar.", "tag": "es.clitic.position"},
         {"answer": "¿La casa? (Nosotros) queremos comprarlo.", "tag": "es.clitic.gender"},
