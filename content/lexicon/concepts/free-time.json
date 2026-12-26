@@ -275,17 +275,6 @@
     "exampleForm": {"en":"meeting","de":"treffen uns","es":"Quedamos","tr":"buluşuyoruz"}
   },
   {
-    "id": "hobby", "topic": "free-time", "band": 1, "pos": "noun",
-    "words": {
-      "en": {"lemma":"hobby","forms":{"pl":"hobb|ies|"}},
-      "de": {"lemma":"Hobby","forms":{"pl":"Hobby|s|","dat.pl":"Hobby|s|"},"article":"das","gender":"n"},
-      "tr": {"lemma":"hobi","forms":{"pl":"hobi|ler|","loc.sg":"hobi|de|","abl.sg":"hobi|den|","acc.sg":"hobi|yi|","dat.sg":"hobi|ye|","gen.sg":"hobi|nin|","poss.1sg":"hobi|m|","poss.2sg":"hobi|n|","poss.3sg":"hobi|si|"}},
-      "es": {"lemma":"afición","forms":{"pl":"afici|o|n|es|"},"article":"la","gender":"f","also":["hobby","pasatiempo"]}
-    },
-    "example": {"en":"Music is my hobby.","de":"Musik ist mein Hobby.","es":"La música es mi afición.","tr":"Müzik benim hobim."},
-    "exampleForm": {"en":"hobby","de":"Hobby","es":"afición","tr":"hobim"}
-  },
-  {
     "id": "go-for-a-walk", "topic": "free-time", "band": 1, "pos": "verb",
     "words": {
       "en": {"lemma":"go for a walk","forms":{"pres.she":"go|es| for a walk","ing":"go|ing| for a walk","past":"went for a walk","part":"go|ne| for a walk"},"near":["walk"]},
@@ -408,6 +397,17 @@
     },
     "example": {"en":"This guitar is very old.","de":"Diese Gitarre ist sehr alt.","es":"Esta guitarra es muy vieja.","tr":"Bu gitar çok eski."},
     "exampleForm": {"en":"guitar","de":"Gitarre","es":"guitarra","tr":"gitar"}
+  },
+  {
+    "id": "hobby", "topic": "free-time", "band": 2, "pos": "noun",
+    "words": {
+      "en": {"lemma":"hobby","forms":{"pl":"hobb|ies|"}},
+      "de": {"lemma":"Hobby","forms":{"pl":"Hobby|s|","dat.pl":"Hobby|s|"},"article":"das","gender":"n"},
+      "tr": {"lemma":"hobi","forms":{"pl":"hobi|ler|","loc.sg":"hobi|de|","abl.sg":"hobi|den|","acc.sg":"hobi|yi|","dat.sg":"hobi|ye|","gen.sg":"hobi|nin|","poss.1sg":"hobi|m|","poss.2sg":"hobi|n|","poss.3sg":"hobi|si|"}},
+      "es": {"lemma":"afición","forms":{"pl":"afici|o|n|es|"},"article":"la","gender":"f","also":["hobby","pasatiempo"]}
+    },
+    "example": {"en":"Music is my hobby.","de":"Musik ist mein Hobby.","es":"La música es mi afición.","tr":"Müzik benim hobim."},
+    "exampleForm": {"en":"hobby","de":"Hobby","es":"afición","tr":"hobim"}
   },
   {
     "id": "ball", "topic": "free-time", "band": 2, "pos": "noun",
@@ -649,17 +649,6 @@
     "exampleForm": {"en":"goal","de":"Tor","es":"gol","tr":"gol"}
   },
   {
-    "id": "stadium", "topic": "free-time", "band": 2, "pos": "noun",
-    "words": {
-      "en": {"lemma":"stadium","forms":{"pl":"stadium|s|"}},
-      "de": {"lemma":"Stadion","forms":{"pl":"Stadi|e|n","dat.pl":"Stadi|e|n"},"article":"das","gender":"n"},
-      "tr": {"lemma":"stadyum","forms":{"pl":"stadyum|lar|","loc.sg":"stadyum|da|","abl.sg":"stadyum|dan|","acc.sg":"stadyum|u|","dat.sg":"stadyum|a|","gen.sg":"stadyum|un|","poss.1sg":"stadyum|um|","poss.2sg":"stadyum|un|","poss.3sg":"stadyum|u|"},"also":["stat"]},
-      "es": {"lemma":"estadio","forms":{"pl":"estadio|s|"},"article":"el","gender":"m"}
-    },
-    "example": {"en":"The stadium is full today.","de":"Das Stadion ist heute voll.","es":"Hoy el estadio está lleno.","tr":"Stadyum bugün dolu."},
-    "exampleForm": {"en":"stadium","de":"Stadion","es":"estadio","tr":"Stadyum"}
-  },
-  {
     "id": "gym", "topic": "free-time", "band": 2, "pos": "noun",
     "words": {
       "en": {"lemma":"gym","forms":{"pl":"gym|s|"},"also":["fitness centre"]},
@@ -703,17 +692,6 @@
     },
     "example": {"en":"We often hike in the mountains.","de":"Wir wandern oft in den Bergen.","es":"A menudo hacemos senderismo en la montaña.","tr":"Dağlarda sık sık doğa yürüyüşü yapıyoruz."},
     "exampleForm": {"en":"hike","de":"wandern","es":"hacemos senderismo","tr":"doğa yürüyüşü yapıyoruz"}
-  },
-  {
-    "id": "novel", "topic": "free-time", "band": 2, "pos": "noun",
-    "words": {
-      "en": {"lemma":"novel","forms":{"pl":"novel|s|"}},
-      "de": {"lemma":"Roman","forms":{"pl":"Roman|e|","dat.pl":"Roman|en|"},"article":"der","gender":"m"},
-      "tr": {"lemma":"roman","forms":{"pl":"roman|lar|","loc.sg":"roman|da|","abl.sg":"roman|dan|","acc.sg":"roman|ı|","dat.sg":"roman|a|","gen.sg":"roman|ın|","poss.1sg":"roman|ım|","poss.2sg":"roman|ın|","poss.3sg":"roman|ı|"}},
-      "es": {"lemma":"novela","forms":{"pl":"novela|s|"},"article":"la","gender":"f"}
-    },
-    "example": {"en":"This novel is very exciting.","de":"Dieser Roman ist sehr spannend.","es":"Esta novela es muy emocionante.","tr":"Bu roman çok heyecanlı."},
-    "exampleForm": {"en":"novel","de":"Roman","es":"novela","tr":"roman"}
   },
   {
     "id": "magazine", "topic": "free-time", "band": 2, "pos": "noun",
@@ -920,7 +898,29 @@
     "exampleForm": {"en":"relax","de":"entspanne mich","es":"Me relajo","tr":"rahatlıyorum"}
   },
   {
-    "id": "headphones", "topic": "free-time", "band": 2, "pos": "noun",
+    "id": "stadium", "topic": "free-time", "band": 3, "pos": "noun",
+    "words": {
+      "en": {"lemma":"stadium","forms":{"pl":"stadium|s|"}},
+      "de": {"lemma":"Stadion","forms":{"pl":"Stadi|e|n","dat.pl":"Stadi|e|n"},"article":"das","gender":"n"},
+      "tr": {"lemma":"stadyum","forms":{"pl":"stadyum|lar|","loc.sg":"stadyum|da|","abl.sg":"stadyum|dan|","acc.sg":"stadyum|u|","dat.sg":"stadyum|a|","gen.sg":"stadyum|un|","poss.1sg":"stadyum|um|","poss.2sg":"stadyum|un|","poss.3sg":"stadyum|u|"},"also":["stat"]},
+      "es": {"lemma":"estadio","forms":{"pl":"estadio|s|"},"article":"el","gender":"m"}
+    },
+    "example": {"en":"The stadium is full today.","de":"Das Stadion ist heute voll.","es":"Hoy el estadio está lleno.","tr":"Stadyum bugün dolu."},
+    "exampleForm": {"en":"stadium","de":"Stadion","es":"estadio","tr":"Stadyum"}
+  },
+  {
+    "id": "novel", "topic": "free-time", "band": 3, "pos": "noun",
+    "words": {
+      "en": {"lemma":"novel","forms":{"pl":"novel|s|"}},
+      "de": {"lemma":"Roman","forms":{"pl":"Roman|e|","dat.pl":"Roman|en|"},"article":"der","gender":"m"},
+      "tr": {"lemma":"roman","forms":{"pl":"roman|lar|","loc.sg":"roman|da|","abl.sg":"roman|dan|","acc.sg":"roman|ı|","dat.sg":"roman|a|","gen.sg":"roman|ın|","poss.1sg":"roman|ım|","poss.2sg":"roman|ın|","poss.3sg":"roman|ı|"}},
+      "es": {"lemma":"novela","forms":{"pl":"novela|s|"},"article":"la","gender":"f"}
+    },
+    "example": {"en":"This novel is very exciting.","de":"Dieser Roman ist sehr spannend.","es":"Esta novela es muy emocionante.","tr":"Bu roman çok heyecanlı."},
+    "exampleForm": {"en":"novel","de":"Roman","es":"novela","tr":"roman"}
+  },
+  {
+    "id": "headphones", "topic": "free-time", "band": 3, "pos": "noun",
     "words": {
       "en": {"lemma":"headphones","forms":{"pl":"headphones"},"also":["earphones"]},
       "de": {"lemma":"Kopfhörer","forms":{"pl":"Kopfhörer","dat.pl":"Kopfhörer|n|"},"article":"die"},

@@ -1,15 +1,17 @@
 id	topic	band	pos	en	de	es	tr	hint.en	hint.de	hint.es	hint.tr
-hello	first-words	1	phrase	hello	hallo	hola	merhaba				
-good-morning	first-words	1	phrase	good morning	guten Morgen	buenos días	günaydın				
-good-afternoon	first-words	1	phrase	good afternoon	guten Tag	buenas tardes	iyi günler	after midday	am Nachmittag	después de comer	öğleden sonra
-good-evening	first-words	1	phrase	good evening	guten Abend	buenas noches	iyi akşamlar	when you arrive	wenn du kommst	al llegar	gelince
-good-night	first-words	1	phrase	good night	gute Nacht	buenas noches	iyi geceler	before you sleep	vor dem Schlafen	antes de dormir	uyumadan önce
-goodbye	first-words	1	phrase	goodbye	auf Wiedersehen	adiós	hoşça kal				
-see-you-later	first-words	1	phrase	see you later	bis später	hasta luego	görüşürüz				
+hello	first-words	1	phrase	hello	hallo	hola	merhaba	at any hour	zu jeder Uhrzeit	a cualquier hora	günün her saatinde
+good-day	first-words	1	phrase	hello	guten Tag	buenas	iyi günler	during the day, also to strangers	tagsüber, auch zu Fremden	durante el día, también a desconocidos	gündüz, yabancılara da
+good-morning	first-words	1	phrase	good morning	guten Morgen	buenos días	günaydın	at eight in the morning, for example	zum Beispiel um acht Uhr früh	por ejemplo, a las ocho de la mañana	örneğin sabah sekizde
+good-afternoon	first-words	1	phrase	good afternoon	guten Tag	buenas tardes	iyi günler	at four in the afternoon, for example	zum Beispiel um vier Uhr nachmittags	por ejemplo, a las cuatro de la tarde	örneğin öğleden sonra dörtte
+good-evening	first-words	1	phrase	good evening	guten Abend	buenas noches	iyi akşamlar	when you arrive at nine in the evening	wenn du um neun Uhr abends kommst	al llegar a las nueve de la noche	akşam dokuzda gelince
+good-night	first-words	1	phrase	good night	gute Nacht	buenas noches	iyi geceler	late, when you leave or go to bed	spät, wenn du gehst oder dich hinlegst	tarde, al irte o al acostarte	geç saatte, giderken ya da yatarken
+goodbye	first-words	1	phrase	goodbye	auf Wiedersehen	adiós	hoşça kal	when you leave	wenn du gehst	cuando te vas	sen giderken
+have-a-nice-day	first-words	1	phrase	have a nice day	schönen Tag noch	que tengas un buen día	iyi günler	when you say goodbye	zum Abschied	al despedirte	ayrılırken
+see-you-later	first-words	1	phrase	see you later	bis dann	hasta luego	görüşürüz	a friendly goodbye, without a fixed time	ein freundlicher Abschied, ohne feste Zeit	una despedida amistosa, sin hora fija	samimi bir veda, belli bir saat yok
 please	first-words	1	adv	please	bitte	por favor	lütfen	when you ask for something	wenn du um etwas bittest	cuando pides algo	bir şey isterken
 thank-you	first-words	1	phrase	thank you	danke	gracias	teşekkür ederim				
 you-are-welcome	first-words	1	phrase	you're welcome	gern geschehen	de nada	rica ederim	after a thank you	nach einem Dank	después de un gracias	teşekkürden sonra
-sorry	first-words	1	phrase	I'm sorry	es tut mir leid	lo siento	özür dilerim				
+sorry	first-words	1	phrase	I'm sorry	es tut mir leid	lo siento	özür dilerim	when you are late, for example	zum Beispiel, wenn du zu spät kommst	por ejemplo, si llegas tarde	örneğin geç kalınca
 excuse-me	first-words	1	phrase	excuse me	Entschuldigung	perdón	affedersiniz	to speak to a stranger	um jemanden anzusprechen	para llamar la atención	birine seslenirken
 yes	first-words	1	adv	yes	ja	sí	evet				
 no	first-words	1	adv	no	nein	no	hayır	as an answer	als Antwort	como respuesta	cevap olarak
@@ -27,7 +29,6 @@ when	first-words	1	function	when	wann	cuándo	ne zaman	in questions	in Fragen	en
 why	first-words	1	function	why	warum	por qué	neden	in questions	in Fragen	en preguntas	sorularda
 how	first-words	1	function	how	wie	cómo	nasıl	in questions	in Fragen	en preguntas	sorularda
 how-much	first-words	1	function	how much	wie viel	cuánto	ne kadar				
-how-many	first-words	1	function	how many	wie viele	cuántos	kaç				
 which	first-words	1	function	which	welcher	cuál	hangi				
 here	first-words	1	adv	here	hier	aquí	burada				
 there	first-words	1	adv	there	dort	allí	orada	in that place	an jenem Ort	en aquel lugar	o yerde
@@ -44,8 +45,7 @@ they	first-words	1	function	they	sie	ellos	onlar	several people	mehrere Personen
 my	first-words	1	function	my	mein	mi	benim				
 your	first-words	1	function	your	dein	tu	senin	to a friend	zu einem Freund	a un amigo	bir arkadaşa
 my-name-is	first-words	1	phrase	my name is	ich heiße	me llamo	benim adım				
-how-are-you	first-words	1	phrase	how are you?	wie geht's?	¿cómo estás?	nasılsın?				
-welcome	first-words	1	phrase	welcome	willkommen	bienvenido	hoş geldin	to a person who arrives	zu jemandem, der ankommt	a alguien que llega	gelen birine
+how-are-you	first-words	1	phrase	how are you?	wie geht's?	¿cómo estás?	nasılsın?	to a friend, for example	zum Beispiel zu einem Freund	por ejemplo, a un amigo	örneğin bir arkadaşa
 want	first-words	1	verb	want	wollen	querer	istemek	to wish for something	einen Wunsch haben	desear algo	bir dileği olmak
 go	first-words	1	verb	go	gehen	ir	gitmek				
 come	first-words	1	verb	come	kommen	venir	gelmek				
@@ -59,7 +59,8 @@ be.state	first-words	1	verb	be	sein	estar	olmak	in a place, or how you feel now	
 have	first-words	1	verb	have	haben	tener	sahip olmak				
 can	first-words	1	function	can	können	poder	yapabilmek				
 must	first-words	1	function	must	müssen	tener que	zorunda olmak				
-nice-to-meet-you	people	1	phrase	nice to meet you	freut mich	encantado	memnun oldum				
+welcome	people	1	phrase	welcome	willkommen	bienvenido	hoş geldin	to a person who arrives	zu jemandem, der ankommt	a alguien que llega	gelen birine
+nice-to-meet-you	people	1	phrase	nice to meet you	freut mich	encantado	memnun oldum	when you meet for the first time	beim ersten Treffen	al conocer a alguien	ilk kez tanışınca
 man	people	1	noun	man	der Mann	el hombre	adam	an adult, not a husband	erwachsen, nicht der Ehemann	adulto, no el marido	yetişkin, koca değil
 woman	people	1	noun	woman	die Frau	la mujer	kadın	an adult, not a wife	erwachsen, nicht die Ehefrau	adulta, no la esposa	yetişkin, eş değil
 child	people	1	noun	child	das Kind	el niño	çocuk				
@@ -136,7 +137,9 @@ trust	people	2	verb	trust	vertrauen	confiar	güvenmek
 argue	people	2	verb	argue	streiten	discutir	tartışmak	with angry words	mit bösen Worten	con palabras de enfado	kızgın sözlerle
 promise.verb	people	2	verb	promise	versprechen	prometer	söz vermek				
 miss.person	people	2	verb	miss	vermissen	echar de menos	özlemek	a person who is away	eine Person, die weg ist	a alguien que está lejos	uzaktaki birini
-congratulations	people	2	phrase	congratulations	herzlichen Glückwunsch	felicidades	tebrikler				
+congratulations	people	2	phrase	congratulations	herzlichen Glückwunsch	felicidades	tebrikler	for a baby or a new job, for example	zum Beispiel zu einem Baby oder einer neuen Arbeit	por ejemplo, por un bebé o un trabajo nuevo	örneğin bebek ya da yeni iş için
+goodbye.staying	people	2	phrase	goodbye	auf Wiedersehen	adiós	güle güle	when the other person leaves	wenn die andere Person geht	cuando se va la otra persona	karşındaki giderken
+have-a-nice-evening	people	2	phrase	have a nice evening	schönen Abend noch	que tengas una buena noche	iyi akşamlar	when you say goodbye in the evening	zum Abschied am Abend	al despedirte por la noche	akşam ayrılırken
 opinion	people	2	noun	opinion	die Meinung	la opinión	görüş				
 life	people	2	noun	life	das Leben	la vida	hayat	the noun	das Substantiv	el sustantivo	isim olarak
 everyone	people	2	function	everyone	alle	todos	herkes	all people	die ganze Gruppe	todas las personas	bütün insanlar
@@ -147,8 +150,8 @@ problem	people	2	noun	problem	das Problem	el problema	sorun
 help.noun	people	2	noun	help	die Hilfe	la ayuda	yardım	you get it or give it	man bekommt oder gibt sie	se recibe o se da	alınır ya da verilir
 lie.untruth	people	2	verb	lie	lügen	mentir	yalan söylemek	say something that is not true	etwas Falsches sagen	decir algo falso	doğru olmayan bir şey demek
 joke	people	2	noun	joke	der Witz	el chiste	şaka				
-mr	people	2	function	Mr	Herr	señor	bey	with a man's name	mit dem Namen eines Mannes	con el nombre de un hombre	erkek adıyla
-mrs	people	2	function	Mrs	Frau	señora	hanım	with a woman's name	mit dem Namen einer Frau	con el nombre de una mujer	kadın adıyla
+mr	people	2	function	Mr	Herr	señor	bey	with the surname, in Turkish with the first name	mit dem Nachnamen, im Türkischen mit dem Vornamen	con el apellido, en turco con el nombre	soyadıyla, Türkçede ise adla
+mrs	people	2	function	Mrs	Frau	señora	hanım	with the surname, in Turkish with the first name	mit dem Nachnamen, im Türkischen mit dem Vornamen	con el apellido, en turco con el nombre	soyadıyla, Türkçede ise adla
 twin	people	3	noun	twin	der Zwilling	el gemelo	ikiz				
 nephew	people	3	noun	nephew	der Neffe	el sobrino	erkek yeğen				
 niece	people	3	noun	niece	die Nichte	la sobrina	kız yeğen				
@@ -287,7 +290,6 @@ sheet.bed	home	3	noun	sheet	das Bettlaken	la sábana	çarşaf	on a bed	auf dem B
 bathtub	home	3	noun	bathtub	die Badewanne	la bañera	küvet				
 washbasin	home	3	noun	washbasin	das Waschbecken	el lavabo	lavabo				
 candle	home	3	noun	candle	die Kerze	la vela	mum				
-socket	home	3	noun	socket	die Steckdose	el enchufe	priz	for electricity	für Strom	para la electricidad	elektrik için
 light-bulb	home	3	noun	light bulb	die Glühbirne	la bombilla	ampul				
 lock.noun	home	3	noun	lock	das Schloss	la cerradura	kilit	in a door	in der Tür	en la puerta	kapıda
 lock.verb	home	3	verb	lock	abschließen	cerrar con llave	kilitlemek	a door	eine Tür	una puerta	kapıyı
@@ -298,14 +300,12 @@ vacuum-cleaner	home	3	noun	vacuum cleaner	der Staubsauger	la aspiradora	elektrik
 broom	home	3	noun	broom	der Besen	la escoba	süpürge				
 bucket	home	3	noun	bucket	der Eimer	el cubo	kova				
 sponge	home	3	noun	sponge	der Schwamm	la esponja	sünger				
-detergent	home	3	noun	detergent	das Waschmittel	el detergente	deterjan				
 laundry	home	3	noun	laundry	die Wäsche	la colada	çamaşır	clothes to wash	Kleidung zum Waschen	ropa para lavar	yıkanacak giysiler
 microwave	home	3	noun	microwave	die Mikrowelle	el microondas	mikrodalga				
 kettle	home	3	noun	kettle	der Wasserkocher	el hervidor	su ısıtıcısı				
 lid	home	3	noun	lid	der Deckel	la tapa	kapak	on a pot	auf einem Topf	de una olla	tencerede
 bowl	home	3	noun	bowl	die Schüssel	el bol	kâse				
 drawer	home	3	noun	drawer	die Schublade	el cajón	çekmece				
-hanger	home	3	noun	hanger	der Kleiderbügel	la percha	askı				
 fence	home	3	noun	fence	der Zaun	la valla	çit				
 tool	home	3	noun	tool	das Werkzeug	la herramienta	alet				
 hammer	home	3	noun	hammer	der Hammer	el martillo	çekiç				
@@ -405,7 +405,7 @@ bake	food	2	verb	bake	backen	hornear	fırında pişirmek
 fry	food	2	verb	fry	braten	freír	kızartmak				
 beer	food	2	noun	beer	das Bier	la cerveza	bira				
 wine	food	2	noun	wine	der Wein	el vino	şarap				
-enjoy-your-meal	food	2	phrase	enjoy your meal	guten Appetit	que aproveche	afiyet olsun				
+enjoy-your-meal	food	2	phrase	enjoy your meal	guten Appetit	que aproveche	afiyet olsun	to the people at the table	zu den Leuten am Tisch	a la gente de la mesa	sofradakilere
 vegetarian	food	2	adj	vegetarian	vegetarisch	vegetariano	vejetaryen				
 piece	food	2	noun	piece	das Stück	el trozo	parça				
 have-breakfast	food	2	verb	have breakfast	frühstücken	desayunar	kahvaltı yapmak				
@@ -436,7 +436,6 @@ flour	food	3	noun	flour	das Mehl	la harina	un
 cream	food	3	noun	cream	die Sahne	la nata	krema	from milk, for cooking	aus Milch, zum Kochen	de la leche, para cocinar	sütten, yemek için
 lamb.meat	food	3	noun	lamb	das Lammfleisch	el cordero	kuzu eti	meat	Fleisch	carne	et
 pork	food	3	noun	pork	das Schweinefleisch	el cerdo	domuz eti	meat	Fleisch	carne	et
-shrimp	food	3	noun	prawn	die Garnele	la gamba	karides				
 sauce	food	3	noun	sauce	die Soße	la salsa	sos				
 spice	food	3	noun	spice	das Gewürz	la especia	baharat				
 starter	food	3	noun	starter	die Vorspeise	el entrante	meze	the first dish	das erste Gericht	el primer plato pequeño	ana yemekten önce
@@ -454,6 +453,7 @@ tin	food	3	noun	tin	die Dose	la lata	konserve	food from the shop	Essen aus dem G
 ingredient	food	3	noun	ingredient	die Zutat	el ingrediente	malzeme	for a recipe	für ein Rezept	de una receta	tarif için
 cheers	food	3	phrase	cheers	prost	salud	şerefe	when people drink together	wenn man zusammen trinkt	cuando se brinda	birlikte içerken
 tip.money	food	3	noun	tip	das Trinkgeld	la propina	bahşiş	for the waiter	für den Kellner	para el camarero	garson için
+how-many	shopping	1	function	how many	wie viele	cuántos	kaç				
 zero	shopping	1	function	zero	null	cero	sıfır				
 one	shopping	1	function	one	eins	uno	bir	the number	die Zahl	el número	sayı
 two	shopping	1	function	two	zwei	dos	iki				
@@ -838,7 +838,7 @@ pass.time	time	3	verb	pass	vergehen	pasar	geçmek	time goes by	die Zeit geht wei
 spend.time	time	3	verb	spend	verbringen	pasar	geçirmek	time with friends	Zeit mit Freunden	tiempo con amigos	arkadaşlarla zaman
 timetable	time	3	noun	timetable	der Fahrplan	el horario	tarife	of the bus or the train	von Bus oder Bahn	del autobús o del tren	otobüsün ya da trenin
 deadline	time	3	noun	deadline	die Frist	la fecha límite	son tarih				
-happy-new-year	time	3	phrase	happy New Year	frohes neues Jahr	feliz Año Nuevo	mutlu yıllar				
+happy-new-year	time	3	phrase	happy New Year	frohes neues Jahr	feliz Año Nuevo	mutlu yıllar	at the turn of the year	zum Jahreswechsel	al empezar el año	yılbaşında
 period	time	3	noun	period	der Zeitraum	el período	dönem	a part of time	ein Teil der Zeit	una parte del tiempo	zamanın bir bölümü
 first.ordinal	time	3	adj	first	erster	primero	birinci	number one	Nummer eins	el número uno	bir numara
 second.ordinal	time	3	adj	second	zweiter	segundo	ikinci	number two	Nummer zwei	el número dos	iki numara
@@ -1013,7 +1013,7 @@ appointment	body	1	noun	appointment	der Termin	la cita	randevu	with a doctor	bei
 glasses	body	1	noun	glasses(pl)	die Brille	las gafas(pl)	gözlük	to see better	um besser zu sehen	para ver mejor	daha iyi görmek için
 rest.verb	body	1	verb	rest	sich ausruhen	descansar	dinlenmek	when you are tired	wenn man müde ist	cuando estás cansado	yorgunken
 wake-up	body	1	verb	wake up	aufwachen	despertarse	uyanmak				
-get-well	body	1	phrase	get well soon	gute Besserung	que te mejores	geçmiş olsun				
+get-well	body	1	phrase	get well soon	gute Besserung	que te mejores	geçmiş olsun	to somebody who is ill	zu jemandem, der krank ist	a alguien que está enfermo	hasta birine
 health	body	1	noun	health	die Gesundheit	la salud	sağlık	you are not ill	man ist nicht krank	no estar enfermo	hasta olmamak
 sit-down	body	1	verb	sit down	sich setzen	sentarse	oturmak	on a chair	auf einen Stuhl	en una silla	sandalyeye
 run	body	1	verb	run	laufen	correr	koşmak	fast, on foot	schnell, zu Fuß	rápido, a pie	hızlı, yayan
@@ -1027,7 +1027,6 @@ skin	body	2	noun	skin	die Haut	la piel	cilt
 blood	body	2	noun	blood	das Blut	la sangre	kan				
 bone	body	2	noun	bone	der Knochen	el hueso	kemik				
 chest	body	2	noun	chest	die Brust	el pecho	göğüs				
-beard	body	2	noun	beard	der Bart	la barba	sakal				
 cold.illness	body	2	noun	cold	die Erkältung	el resfriado	nezle	you sneeze and cough	man niest und hustet	estornudas y toses	hapşırır ve öksürürsün
 cough.verb	body	2	verb	cough	husten	toser	öksürmek				
 flu	body	2	noun	flu	die Grippe	la gripe	grip				
@@ -1062,6 +1061,7 @@ i-am-cold	body	2	phrase	I'm cold	mir ist kalt	tengo frío	üşüyorum
 allergy	body	2	noun	allergy	die Allergie	la alergia	alerji				
 careful	body	2	phrase	be careful	Vorsicht	cuidado	dikkat	you warn somebody	du warnst jemanden	avisas a alguien	birini uyarırken
 plaster	body	2	noun	plaster	das Pflaster	la tirita	yara bandı	for a small cut	für einen kleinen Schnitt	para un corte pequeño	küçük bir kesik için
+beard	body	3	noun	beard	der Bart	la barba	sakal				
 brain	body	3	noun	brain	das Gehirn	el cerebro	beyin				
 comb	body	3	noun	comb	der Kamm	el peine	tarak				
 lip	body	3	noun	lip	die Lippe	el labio	dudak				
@@ -1131,7 +1131,6 @@ holiday.break	free-time	1	noun	holiday	der Urlaub	las vacaciones(pl)	tatil	free 
 party	free-time	1	noun	party	die Party	la fiesta	parti	with music and friends	mit Musik und Freunden	con música y amigos	müzikli, arkadaşlarla
 go-out	free-time	1	verb	go out	ausgehen	salir	dışarı çıkmak	in the evening, for fun	am Abend, zum Spaß	por la noche, para divertirse	akşam, eğlenmek için
 meet.friends	free-time	1	verb	meet	sich treffen	quedar	buluşmak	friends, at a time and place	Freunde, zu einer Zeit an einem Ort	con amigos, a una hora y en un lugar	arkadaşlarla, belli bir yer ve saatte
-hobby	free-time	1	noun	hobby	das Hobby	la afición	hobi				
 go-for-a-walk	free-time	1	verb	go for a walk	spazieren gehen	pasear	yürüyüş yapmak				
 internet	free-time	1	noun	internet	das Internet	internet	internet				
 gift	free-time	1	noun	present	das Geschenk	el regalo	hediye	for a birthday	zum Geburtstag	de cumpleaños	doğum günü için
@@ -1143,6 +1142,7 @@ story	free-time	1	noun	story	die Geschichte	la historia	hikâye	you tell it or r
 send	free-time	1	verb	send	schicken	enviar	göndermek				
 message	free-time	1	noun	message	die Nachricht	el mensaje	mesaj	on the phone	auf dem Handy	en el móvil	telefonda
 guitar	free-time	1	noun	guitar	die Gitarre	la guitarra	gitar				
+hobby	free-time	2	noun	hobby	das Hobby	la afición	hobi				
 ball	free-time	2	noun	ball	der Ball	la pelota	top	you play with it	man spielt damit	se juega con ella	onunla oynanır
 swimming-pool	free-time	2	noun	swimming pool	das Schwimmbad	la piscina	yüzme havuzu				
 concert	free-time	2	noun	concert	das Konzert	el concierto	konser				
@@ -1164,12 +1164,10 @@ chess	free-time	2	noun	chess	das Schach	el ajedrez	satranç
 team	free-time	2	noun	team	die Mannschaft	el equipo	takım	in sport	im Sport	en el deporte	sporda
 player	free-time	2	noun	player	der Spieler	el jugador	oyuncu	in sport	im Sport	en el deporte	sporda
 goal.sport	free-time	2	noun	goal	das Tor	el gol	gol	in football	im Fußball	en el fútbol	futbolda
-stadium	free-time	2	noun	stadium	das Stadion	el estadio	stadyum				
 gym	free-time	2	noun	gym	das Fitnessstudio	el gimnasio	spor salonu				
 train.verb	free-time	2	verb	train	trainieren	entrenar	antrenman yapmak	for a sport	für einen Sport	para un deporte	spor için
 ride-a-bike	free-time	2	verb	ride a bike	Fahrrad fahren	montar en bicicleta	bisiklete binmek				
 hike	free-time	2	verb	hike	wandern	hacer senderismo	doğa yürüyüşü yapmak				
-novel	free-time	2	noun	novel	der Roman	la novela	roman				
 magazine	free-time	2	noun	magazine	die Zeitschrift	la revista	dergi				
 actor	free-time	2	noun	actor	der Schauspieler	el actor	oyuncu	in a film	im Film	en una película	filmde
 singer	free-time	2	noun	singer	der Sänger	el/la cantante	şarkıcı				
@@ -1188,7 +1186,9 @@ smile.verb	free-time	2	verb	smile	lächeln	sonreír	gülümsemek
 prefer	free-time	2	verb	prefer	bevorzugen	preferir	tercih etmek				
 camera	free-time	2	noun	camera	die Kamera	la cámara	kamera				
 relax	free-time	2	verb	relax	sich entspannen	relajarse	rahatlamak				
-headphones	free-time	2	noun	headphones(pl)	die Kopfhörer(pl)	los auriculares(pl)	kulaklık				
+stadium	free-time	3	noun	stadium	das Stadion	el estadio	stadyum				
+novel	free-time	3	noun	novel	der Roman	la novela	roman				
+headphones	free-time	3	noun	headphones(pl)	die Kopfhörer(pl)	los auriculares(pl)	kulaklık				
 barbecue	free-time	3	verb	have a barbecue	grillen	hacer una barbacoa	mangal yapmak				
 climb	free-time	3	verb	climb	klettern	escalar	tırmanmak				
 ski	free-time	3	verb	ski	Ski fahren	esquiar	kayak yapmak				
@@ -1260,8 +1260,8 @@ autumn	nature	1	noun	autumn	der Herbst	el otoño	sonbahar
 hot	nature	1	adj	hot	heiß	caliente	sıcak	35 degrees, or fresh tea	35 Grad, oder frischer Tee	el té recién hecho	35 derece ya da yeni çay
 warm	nature	1	adj	warm	warm	templado	ılık	between hot and cold	zwischen heiß und kalt	entre caliente y frío	sıcakla soğuk arası
 cold.adj	nature	1	adj	cold	kalt	frío	soğuk	like snow	wie Schnee	como la nieve	kar gibi
-world	nature	1	noun	world	die Welt	el mundo	dünya	all countries and people	alle Länder und Menschen	todos los países y su gente	bütün ülkeler ve insanlar
 umbrella	nature	1	noun	umbrella	der Regenschirm	el paraguas	şemsiye	for the rain	für den Regen	para la lluvia	yağmur için
+world	nature	2	noun	world	die Welt	el mundo	dünya	all countries and people	alle Länder und Menschen	todos los países y su gente	bütün ülkeler ve insanlar
 cloud	nature	2	noun	cloud	die Wolke	la nube	bulut				
 sky	nature	2	noun	sky	der Himmel	el cielo	gökyüzü	blue, above us	blau, über uns	azul, sobre nosotros	mavi, üstümüzde
 river	nature	2	noun	river	der Fluss	el río	nehir				

@@ -41,10 +41,6 @@ de: pl Knochen
 ex: My *chest* hurts when I cough. | Meine *Brust* tut weh, wenn ich huste. | Me duele el *pecho* cuando toso. | Öksürünce *göğsüm* ağrıyor.
 de: near Busen; pl Brüste
 
-[beard]
-ex: My uncle has a long *beard*. | Mein Onkel hat einen langen *Bart*. | Mi tío tiene una *barba* larga. | Amcamın uzun bir *sakalı* var.
-de: pl Bärte
-
 [cold.illness]
 ex: The *cold* lasts a week. | Die *Erkältung* dauert eine Woche. | El *resfriado* dura una semana. | *Nezle* bir hafta sürüyor.
 de: also Schnupfen; pl Erkältungen

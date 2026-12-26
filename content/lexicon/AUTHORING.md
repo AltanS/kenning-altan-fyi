@@ -27,7 +27,7 @@ The last two need the tools: `LANGUAGETOOL_BIN` is the path of `languagetool-com
 
 ## The state
 
-Bands 1 and 2 are complete (1,000 entries). Band 3 has its inventory rows, and seven entries, most of them words that a course uses. When a band is complete, add it to `COMPLETE_BANDS` in `scripts/lexicon/build.ts`. From then on a missing entry is an error. Two authors can work at the same time, because each topic and band has its own file.
+Bands 1 and 2 are complete (1,000 entries). Band 3 has its inventory rows, and a few entries, most of them words that a course uses. When a band is complete, add it to `COMPLETE_BANDS` in `scripts/lexicon/build.ts`. From then on a missing entry is an error. Two authors can work at the same time, because each topic and band has its own file.
 
 ## The inventory
 
@@ -57,6 +57,15 @@ es: near clave, tecla
 - `as verb`: this language has a verb where the concept is a phrase or a function word (be-called: heißen, llamarse). The build then makes the verb forms.
 - `pl -`: nobody counts this noun in this language. The build takes the plural away and sets `uncountable`.
 - A line that starts with `#` is a comment.
+
+## Both directions
+
+A learner sees the word of the other language and your lemma as its meaning. So read each concept twelve times, from each language to each other one, and ask: is this true for somebody who knows only this card?
+
+- "guten Tag" is a right answer for "good afternoon", but "good afternoon" is a wrong meaning of "guten Tag", because people say it all day. Greetings, farewells, wishes and polite words do this most of the time.
+- When a word is wider in one language, give the other sense a concept of its own (good-day, have-a-nice-day, goodbye.staying), and put the wider one first in the inventory.
+- A hint must be true for all four words. "after midday" is a limit, and it is false for "guten Tag". "at four in the afternoon, for example" is a case, and it is true for all of them.
+- A word that is right only in one direction does not belong in `also`. "gerne" answers a thank you, but it does not mean "you're welcome" in "Ich male gerne", so it is in `near`.
 
 ## The slots
 

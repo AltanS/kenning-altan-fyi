@@ -1,3 +1,8 @@
+[hobby]
+ex: Music is my *hobby*. | Musik ist mein *Hobby*. | La música es mi *afición*. | Müzik benim *hobim*.
+de: pl Hobbys
+es: also hobby, pasatiempo
+
 [ball]
 ex: The dog wants the *ball*. | Der Hund will den *Ball*. | El perro quiere la *pelota*. | Köpek *topu* istiyor.
 de: pl Bälle
@@ -104,11 +109,6 @@ es: also jugadora
 ex: That's a beautiful *goal*. | Das ist ein schönes *Tor*. | Es un *gol* bonito. | Bu güzel bir *gol*.
 de: also Treffer; pl Tore
 
-[stadium]
-ex: The *stadium* is full today. | Das *Stadion* ist heute voll. | Hoy el *estadio* está lleno. | *Stadyum* bugün dolu.
-de: pl Stadien
-tr: also stat
-
 [gym]
 ex: I go to the *gym* twice a week. | Ich gehe zweimal pro Woche ins *Fitnessstudio*. | Voy al *gimnasio* dos veces por semana. | Haftada iki kez *spor salonuna* gidiyorum.
 en: also fitness centre
@@ -131,10 +131,6 @@ tr: also bisiklet sürmek
 ex: We often *hike* in the mountains. | Wir *wandern* oft in den Bergen. | A menudo *hacemos senderismo* en la montaña. | Dağlarda sık sık *doğa yürüyüşü yapıyoruz*.
 en: also go hiking
 es: also ir de excursión
-
-[novel]
-ex: This *novel* is very exciting. | Dieser *Roman* ist sehr spannend. | Esta *novela* es muy emocionante. | Bu *roman* çok heyecanlı.
-de: pl Romane
 
 [magazine]
 ex: I'm reading a *magazine* about cars. | Ich lese eine *Zeitschrift* über Autos. | Leo una *revista* de coches. | Arabalar hakkında bir *dergi* okuyorum.
@@ -226,8 +222,3 @@ ex: I *relax* on the beach. | Ich *entspanne mich* am Strand. | *Me relajo* en l
 de: also entspannen; near sich ausruhen
 es: near descansar
 tr: also gevşemek; near dinlenmek
-
-[headphones]
-ex: These *headphones* are very good. | Diese *Kopfhörer* sind sehr gut. | Estos *auriculares* son muy buenos. | Bu *kulaklık* çok iyi.
-en: also earphones
-es: also cascos, audífonos

@@ -1,3 +1,9 @@
+[world]
+ex: The *world* is big and beautiful. | Die *Welt* ist groß und schön. | El *mundo* es grande y bonito. | *Dünya* büyük ve güzel.
+en: near earth
+de: near Erde; pl Welten
+es: near tierra
+
 [cloud]
 ex: There are no *clouds* in the sky. | Am Himmel sind keine *Wolken*. | No hay *nubes* en el cielo. | Gökyüzünde *bulut* yok.
 de: pl Wolken

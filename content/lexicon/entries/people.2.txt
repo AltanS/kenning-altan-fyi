@@ -206,6 +206,20 @@ de: also Glückwunsch, ich gratuliere, gratuliere
 es: also enhorabuena, felicitaciones
 tr: also tebrik ederim, kutlarım
 
+[goodbye.staying]
+ex: *Goodbye*, have a good trip. | *Auf Wiedersehen*, gute Reise. | *Adiós*, buen viaje. | *Güle güle*, iyi yolculuklar.
+en: also bye; near see you later
+de: also tschüss, ciao; near bis dann; var tschüs
+es: also chao, chau; near hasta luego
+tr: near hoşça kal, görüşürüz
+
+[have-a-nice-evening]
+ex: I'm going, *have a nice evening*. | Ich gehe, *schönen Abend noch*. | Me voy, *que tengas una buena noche*. | Gidiyorum, *iyi akşamlar*.
+en: also have a good evening; near good evening
+de: also einen schönen Abend noch, schönen Abend; near guten Abend
+es: also que tenga una buena noche, que pases una buena noche, buenas noches
+tr: also iyi akşamlar dilerim; near iyi geceler
+
 [opinion]
 ex: What is your *opinion*? | Was ist deine *Meinung*? | ¿Cuál es tu *opinión*? | Senin *görüşün* ne?
 en: near view, idea

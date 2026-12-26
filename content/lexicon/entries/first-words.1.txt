@@ -2,8 +2,15 @@
 ex: *Hello*, is Ana at home? | *Hallo*, ist Ana zu Hause? | *Hola*, ¿está Ana en casa? | *Merhaba*, Ana evde mi?
 en: also hi
 de: near guten Tag
-es: near buenos días
-tr: also selam
+es: near buenas, buenos días
+tr: also selam; near iyi günler
+
+[good-day]
+ex: *Hello*, is the shop open today? | *Guten Tag*, ist das Geschäft heute offen? | *Buenas*, ¿está abierta la tienda hoy? | *İyi günler*, dükkân bugün açık mı?
+en: also good day; near hi, good morning, good afternoon
+de: also grüß Gott, moin; near hallo, guten Morgen
+es: also muy buenas; near hola, buenos días, buenas tardes
+tr: near merhaba, günaydın, tünaydın
 
 [good-morning]
 ex: *Good morning*, did you sleep well? | *Guten Morgen*, hast du gut geschlafen? | *Buenos días*, ¿has dormido bien? | *Günaydın*, iyi uyudun mu?
@@ -22,7 +29,7 @@ tr: also tünaydın; near merhaba
 ex: *Good evening*, do you have a table? | *Guten Abend*, haben Sie einen Tisch? | *Buenas noches*, ¿tienen una mesa? | *İyi akşamlar*, bir masanız var mı?
 en: near good night
 de: near gute Nacht
-es: also buenas tardes
+es: near buenas tardes
 tr: near iyi geceler
 
 [good-night]
@@ -34,14 +41,21 @@ tr: near iyi akşamlar
 [goodbye]
 ex: *Goodbye*, Ana, and thank you. | *Auf Wiedersehen*, Ana, und danke. | *Adiós*, Ana, y gracias. | *Hoşça kal* Ana, teşekkürler.
 en: also bye; near see you later
-de: also tschüss, ciao; near bis später; var tschüs
+de: also tschüss, ciao; near bis dann, bis später; var tschüs
 es: also chao, chau; near hasta luego
-tr: also hoşça kalın, güle güle; near görüşürüz; var hoşçakal
+tr: also hoşça kalın; near güle güle, görüşürüz; var hoşçakal
+
+[have-a-nice-day]
+ex: Thank you, *have a nice day*. | Danke, *schönen Tag noch*. | Gracias, *que tengas un buen día*. | Teşekkürler, *iyi günler*.
+en: also have a good day; near goodbye
+de: also einen schönen Tag noch, schönen Tag; near auf Wiedersehen
+es: also que tenga un buen día, que pases un buen día; near adiós
+tr: also iyi günler dilerim; near iyi akşamlar, hoşça kal
 
 [see-you-later]
-ex: I'm going home, *see you later*. | Ich gehe nach Hause, *bis später*. | Me voy a casa, *hasta luego*. | Eve gidiyorum, *görüşürüz*.
+ex: I'm going home, *see you later*. | Ich gehe nach Hause, *bis dann*. | Me voy a casa, *hasta luego*. | Eve gidiyorum, *görüşürüz*.
 en: also see you; near goodbye, see you soon
-de: also bis nachher, bis dann; near bis bald, tschüss
+de: also bis später, bis nachher; near bis bald, tschüss
 es: near hasta pronto, adiós
 tr: also sonra görüşürüz; near hoşça kal
 
@@ -58,23 +72,23 @@ tr: also teşekkürler, teşekkür ederiz, sağ ol, sağ olun
 [you-are-welcome]
 ex: *You're welcome*, no problem. | *Gern geschehen*, kein Problem. | *De nada*, no hay problema. | *Rica ederim*, sorun değil.
 en: also not at all, no problem; var you are welcome
-de: also bitte, bitte schön, gerne, gerne geschehen
+de: also bitte, bitte schön, gerne geschehen; near gerne
 es: also no hay de qué, por nada
 tr: also bir şey değil
 
 [sorry]
 ex: *I'm sorry*, I'm late. | *Es tut mir leid*, ich bin zu spät. | *Lo siento*, llego tarde. | *Özür dilerim*, geç kaldım.
 en: also sorry; near excuse me; var I am sorry
-de: also tut mir leid; near Entschuldigung
-es: near perdón
-tr: also kusura bakma; near affedersiniz, üzgünüm
+de: also tut mir leid, Entschuldigung
+es: also perdón
+tr: also kusura bakma, affedersiniz; near üzgünüm
 
 [excuse-me]
 ex: *Excuse me*, where is the station? | *Entschuldigung*, wo ist der Bahnhof? | *Perdón*, ¿dónde está la estación? | *Affedersiniz*, istasyon nerede?
 en: near sorry
 de: also entschuldigen Sie, entschuldige, Verzeihung; near es tut mir leid
 es: also perdone, disculpe, perdona, disculpa; near lo siento
-tr: also pardon; near özür dilerim; var afedersiniz
+tr: also pardon, bakar mısınız; near özür dilerim; var afedersiniz
 
 [yes]
 ex: *Yes*, I speak German. | *Ja*, ich spreche Deutsch. | *Sí*, hablo alemán. | *Evet*, Almanca konuşuyorum.
@@ -159,13 +173,6 @@ en: near how many
 de: pl wie viele
 es: f cuánta; pl cuántos; f.pl cuántas
 tr: near kaç
-
-[how-many]
-ex: *How many* children do you have? | *Wie viele* Kinder hast du? | ¿*Cuántos* hijos tienes? | *Kaç* çocuğun var?
-en: near how much
-de: near wie viel
-es: also cuántas; near cuánto
-tr: also kaç tane; near ne kadar
 
 [which]
 ex: *Which* train goes to Berlin? | *Welcher* Zug fährt nach Berlin? | ¿*Cuál* es el tren a Berlín? | *Hangi* tren Berlin'e gidiyor?
@@ -281,12 +288,6 @@ ex: Hello, Mia, *how are you?* | Hallo Mia, *wie geht's?* | Hola, Mia, *¿cómo 
 de: also wie geht es dir?, wie geht es Ihnen?, wie geht es euch?; var wie geht es?
 es: also ¿qué tal?, ¿cómo está?, ¿cómo estáis?, ¿cómo te va?
 tr: also nasılsınız?, ne haber?
-
-[welcome]
-ex: *Welcome* to Berlin, Carlos. | *Willkommen* in Berlin, Carlos. | *Bienvenido* a Berlín, Carlos. | Berlin'e *hoş geldin*, Carlos.
-de: also herzlich willkommen
-es: also bienvenida, bienvenidos, bienvenidas
-tr: also hoş geldiniz
 
 [want]
 ex: I *want* a new phone. | Ich *will* ein neues Telefon. | *Quiero* un teléfono nuevo. | Yeni bir telefon *istiyorum*.
