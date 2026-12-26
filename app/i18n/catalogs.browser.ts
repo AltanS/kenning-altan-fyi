@@ -28,6 +28,7 @@ function emptyCatalogs(): LanguageCatalogs {
     notebook: {},
     settings: {},
     check: {},
+    own: {},
     legal: {},
     welcome: {},
   };

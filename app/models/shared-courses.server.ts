@@ -230,10 +230,10 @@ export type DecisionOutcome = 'done' | 'too-late';
 /**
  * Makes a waiting version public. The version that was public until now is replaced in the same moment.
  *
- * `readBy` is the name of the owner when they speak the language well and have read this version, else `null`. A
- * new version starts at `null` again, because nobody has read that one yet.
+ * `read_by` STAYS NULL. The owner looks for abuse and does not vouch for the language, so nobody may say here that a
+ * person has read the course.
  */
-export function publishCourse(db: DictionaryDb, { readBy, ...decision }: Decision & { readBy: string | null }): Promise<DecisionOutcome> {
+export function publishCourse(db: DictionaryDb, decision: Decision): Promise<DecisionOutcome> {
   return inLine(db, async (tx) => {
     const [waiting] = await tx.select({ version: sharedCourses.version }).from(sharedCourses).where(isVersion(decision, 'waiting'));
     if (waiting === undefined) return 'too-late';
@@ -242,19 +242,19 @@ export function publishCourse(db: DictionaryDb, { readBy, ...decision }: Decisio
       .update(sharedCourses)
       .set({ state: 'replaced', updatedAt: new Date() })
       .where(and(eq(sharedCourses.courseId, decision.courseId), eq(sharedCourses.state, 'public')));
-    return decide(tx, { decision, from: 'waiting', to: 'public', reason: null, readBy });
+    return decide(tx, { decision, from: 'waiting', to: 'public', reason: null });
   });
 }
 
 /** Refuses a waiting version. A public one of the same course stays. */
 export function refuseCourse(db: DictionaryDb, { reason, ...decision }: Decision & { reason: string }): Promise<DecisionOutcome> {
-  return inLine(db, (tx) => decide(tx, { decision, from: 'waiting', to: 'refused', reason, readBy: null }));
+  return inLine(db, (tx) => decide(tx, { decision, from: 'waiting', to: 'refused', reason }));
 }
 
 /** Takes a public version away. A waiting one of the same course stays in the queue. */
 export function takeDownCourse(db: DictionaryDb, { reason, ...decision }: Decision & { reason: string }): Promise<DecisionOutcome> {
   return inLine(db, async (tx) => {
-    const outcome = await decide(tx, { decision, from: 'public', to: 'taken-down', reason, readBy: null });
+    const outcome = await decide(tx, { decision, from: 'public', to: 'taken-down', reason });
     if (outcome === 'done') await closeReportsOf(tx, decision.courseId);
     return outcome;
   });
@@ -265,14 +265,13 @@ interface Step {
   from: CourseState;
   to: CourseState;
   reason: string | null;
-  readBy: string | null;
 }
 
-async function decide(tx: DictionaryDb, { decision, from, to, reason, readBy }: Step): Promise<DecisionOutcome> {
+async function decide(tx: DictionaryDb, { decision, from, to, reason }: Step): Promise<DecisionOutcome> {
   const now = new Date();
   const decided = await tx
     .update(sharedCourses)
-    .set({ state: to, reason, readBy, decidedAt: now, decidedBy: decision.decidedBy, updatedAt: now })
+    .set({ state: to, reason, decidedAt: now, decidedBy: decision.decidedBy, updatedAt: now })
     .where(isVersion(decision, from))
     .returning({ version: sharedCourses.version });
   return decided.length === 0 ? 'too-late' : 'done';

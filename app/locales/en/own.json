@@ -1,0 +1,9 @@
+{
+  "words": "Words in the exercises",
+  "exercises": "The exercises",
+  "alsoRight": "Also right: {{answers}}",
+  "countsWrong": "Counts as a mistake: {{answers}}",
+  "chips": "Words to place: {{chips}}",
+  "afterMistake": "What it says after a mistake",
+  "dialogueTitle": "Dialogue: {{title}}"
+}

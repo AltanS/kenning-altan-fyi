@@ -11,6 +11,7 @@ import explain from '../../locales/en/explain.json';
 import notebook from '../../locales/en/notebook.json';
 import settings from '../../locales/en/settings.json';
 import check from '../../locales/en/check.json';
+import own from '../../locales/en/own.json';
 import type { AppCatalogs } from '../namespaces';
 
-export default { common, translate, word, states, practice, session, course, talk, explain, notebook, settings, check } satisfies AppCatalogs;
+export default { common, translate, word, states, practice, session, course, talk, explain, notebook, settings, check, own } satisfies AppCatalogs;

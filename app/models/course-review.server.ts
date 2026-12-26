@@ -11,6 +11,7 @@ import type { DictionaryDb } from '#app/lib/dictionary/queries.server';
 import type { OwnCourse } from '#app/lib/own-course/format';
 import type { CourseState, ReportReason } from '#app/lib/shared-courses/contract';
 import { checkExercises, type ExerciseCheck } from '#app/lib/shared-courses/judge.server';
+import { whatIsNew, type CourseNews } from '#app/lib/shared-courses/what-is-new';
 import { sinceDay } from '#app/models/shared-courses.server';
 import { courseReports, sharedCourses, users, type SelectSharedCourse } from '#drizzle/schema';
 
@@ -107,11 +108,12 @@ export interface CourseUnderReview {
   check: ExerciseCheck | null;
   bytes: number;
   publicName: string | null;
-  readBy: string | null;
   reason: string | null;
   licence: string;
   /** The version that others see now, when it is another one. */
   publicVersion: number | null;
+  /** Against the last version that others could have. `null` for the first one, where everything is new. */
+  news: CourseNews | null;
   author: AuthorRecord;
   /** The open ones, about every version of the course. */
   reports: ReportLine[];
@@ -136,8 +138,10 @@ export async function readCourseUnderReview(db: DictionaryDb, { courseId, versio
     readOpenReports(db, courseId),
     row.body === null ? null : checkExercises(row.body),
   ]);
-  const { state, title, body: course, bytes, publicName, readBy, reason, licence } = row;
+  const { state, title, body: course, bytes, publicName, reason, licence } = row;
   const publicVersion = inState('public')?.version ?? null;
+  // The versions come newest first.
+  const before = versions.find((entry) => entry.version < row.version && (entry.state === 'public' || entry.state === 'replaced'));
   return {
     courseId,
     version: row.version,
@@ -148,10 +152,10 @@ export async function readCourseUnderReview(db: DictionaryDb, { courseId, versio
     check,
     bytes,
     publicName,
-    readBy,
     reason,
     licence,
     publicVersion: publicVersion === row.version ? null : publicVersion,
+    news: course === null || before === undefined || before.body === null ? null : whatIsNew({ now: course, before: before.body }),
     author,
     reports,
   };

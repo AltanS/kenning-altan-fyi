@@ -1,0 +1,9 @@
+{
+  "words": "Wörter in den Übungen",
+  "exercises": "Die Übungen",
+  "alsoRight": "Auch richtig: {{answers}}",
+  "countsWrong": "Gilt als Fehler: {{answers}}",
+  "chips": "Wörter zum Ordnen: {{chips}}",
+  "afterMistake": "Rückmeldung nach einem Fehler",
+  "dialogueTitle": "Dialog: {{title}}"
+}

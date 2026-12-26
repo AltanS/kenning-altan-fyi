@@ -1,7 +1,11 @@
 import type { Route } from './+types/courses';
+import type { ReactNode } from 'react';
 
 import { Link } from '#app/components/link';
+import { exerciseAnchor } from '#app/components/own-course/course-reader';
+import { reportInWords } from '#app/components/shared-courses/course-reports';
 import { languageName } from '#app/lib/dictionary/languages';
+import { dayInWords } from '#app/lib/shared-courses/day-in-words';
 import { requireSuperadmin } from '#app/middleware/auth';
 import { readReview, type ReviewLine } from '#app/models/course-review.server';
 import { getRawDb } from '#drizzle/db';
@@ -26,42 +30,49 @@ export async function loader({ request }: Route.LoaderArgs) {
 }
 
 interface LineProps {
-  courseId: string;
-  version: number;
+  to: string;
   title: string;
   aside: string;
-  children: React.ReactNode;
+  children: ReactNode;
 }
 
-function Line({ courseId, version, title, aside, children }: LineProps) {
+/** One ruled row. The whole of it leads to the course. */
+function Line({ to, title, aside, children }: LineProps) {
   return (
-    <li className="border-b py-3">
+    <li className="relative border-b py-3.5">
       <div className="flex items-baseline justify-between gap-4">
-        <Link to={`/super/courses/${courseId}?version=${version}`} className="min-w-0 break-words font-medium underline underline-offset-4">
+        <Link to={to} className="min-w-0 font-semibold underline underline-offset-4 wrap-anywhere after:absolute after:inset-0 hover:no-underline">
           {title}
         </Link>
-        <span className="shrink-0 text-xs text-muted-foreground">{aside}</span>
+        <span className="shrink-0 text-xs text-muted-foreground tabular-nums">{aside}</span>
       </div>
-      <p className="mt-1 break-words text-sm text-muted-foreground">{children}</p>
+      <p className="mt-0.5 text-sm text-muted-foreground wrap-anywhere">{children}</p>
     </li>
   );
 }
 
-function Lines({ title, count, children }: { title: string; count: number; children: React.ReactNode }) {
+interface LinesProps {
+  title: string;
+  count: number;
+  /** What stands there when there is nothing. */
+  none: string;
+  children: ReactNode;
+}
+
+function Lines({ title, count, none, children }: LinesProps) {
   return (
-    <section>
-      <h2 className="border-b pb-2 text-sm font-semibold">
+    <section className="mt-8 first:mt-1">
+      <h2 className="mb-2 text-sm font-semibold">
         {title}, {count}
       </h2>
-      {count === 0 && <p className="border-b py-3 text-sm text-muted-foreground">Nothing.</p>}
-      <ul>{children}</ul>
+      {count === 0 && <p className="border-y py-3.5 text-sm text-muted-foreground">{none}</p>}
+      {count > 0 && <ul className="border-t">{children}</ul>}
     </section>
   );
 }
 
-function aboutCourse({ lang, level, explainIn, publicName }: ReviewLine): string {
-  const by = publicName === null ? 'no name given' : `by ${publicName}`;
-  return `${languageName(lang, 'en')}, ${level}, explained in ${languageName(explainIn, 'en')}, ${by}.`;
+function pathOf({ courseId, version }: Pick<ReviewLine, 'courseId' | 'version'>): string {
+  return `/super/courses/${courseId}?version=${version}`;
 }
 
 export default function SuperCourses({ loaderData }: Route.ComponentProps) {
@@ -69,33 +80,33 @@ export default function SuperCourses({ loaderData }: Route.ComponentProps) {
   const isPublic = (courseId: string) => published.some((line) => line.courseId === courseId);
 
   return (
-    <div className="mx-auto max-w-3xl space-y-8 px-4 py-8">
-      <div>
-        <h1 className="text-2xl font-semibold tracking-tight">Shared courses</h1>
-        <p className="mt-1 text-sm text-muted-foreground">Nobody but the author sees a course before you make it public.</p>
-      </div>
-
-      <Lines title="Waiting for a yes" count={waiting.length}>
+    <div className="mx-auto w-full max-w-3xl">
+      <Lines title="Waiting for a yes" count={waiting.length} none="Nothing is waiting.">
         {waiting.map((line) => (
-          <Line key={`${line.courseId} ${line.version}`} {...line} aside={`since ${line.day}`}>
-            {aboutCourse(line)} {isPublic(line.courseId) ? `Version ${line.version} of a public course.` : 'New course.'}
+          <Line key={pathOf(line)} to={pathOf(line)} title={line.title} aside={`since ${dayInWords(line.day)}`}>
+            {languageName(line.lang, 'en')}, {line.level}, explained in {languageName(line.explainIn, 'en')}.{' '}
+            {isPublic(line.courseId) ? `Version ${line.version} of a public course.` : 'New course.'}
           </Line>
         ))}
       </Lines>
 
-      <Lines title="Reports" count={reports.length}>
+      <Lines title="Reports" count={reports.length} none="Nothing was reported.">
         {reports.map((report) => (
-          <Line key={report.id} {...report} aside={report.exerciseId ?? 'whole course'}>
-            {report.reason}
-            {report.text !== null && `: ${report.text}`}
+          <Line
+            key={report.id}
+            to={report.exerciseId === null ? pathOf(report) : `${pathOf(report)}#${exerciseAnchor(report.exerciseId)}`}
+            title={report.title}
+            aside={report.exerciseId ?? 'whole course'}
+          >
+            {reportInWords(report)}
           </Line>
         ))}
       </Lines>
 
-      <Lines title="Public" count={published.length}>
+      <Lines title="Public" count={published.length} none="Nothing is public yet.">
         {published.map((line) => (
-          <Line key={line.courseId} {...line} aside={line.day}>
-            {aboutCourse(line)}
+          <Line key={line.courseId} to={pathOf(line)} title={line.title} aside={dayInWords(line.day)}>
+            {languageName(line.lang, 'en')}, {line.level}, {line.publicName === null ? 'no name given' : `by ${line.publicName}`}
           </Line>
         ))}
       </Lines>
