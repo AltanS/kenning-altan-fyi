@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import type { ExplainLang, Lang } from '#app/lib/lang';
-import type { OwnPart } from '#app/lib/own-course/format';
+import type { OwnCourse, OwnItem, OwnPart } from '#app/lib/own-course/format';
 import { ExplainText } from '../practice/text/explain-text';
 import { InkedText, Target } from '../practice/text/target-text';
 import { inPlace } from './in-place';
@@ -133,7 +133,19 @@ export function Words({ words, lang, explainIn }: Languages & { words: OwnPart['
   );
 }
 
-export function Dialogue({ dialogue, lang, explainIn }: Languages & { dialogue: NonNullable<OwnPart['dialogue']> }) {
+/** What the other person just said. The learner answers it. */
+export function Before({ said, lang, explainIn }: Languages & { said: NonNullable<OwnItem['before']> }) {
+  return (
+    <p className="mt-1 text-sm">
+      <span className="font-semibold">{said.who}:</span> <span lang={lang}>{said.text}</span>{' '}
+      <span lang={explainIn} className="text-muted-foreground">
+        {said.meaning}
+      </span>
+    </p>
+  );
+}
+
+export function Dialogue({ dialogue, lang, explainIn }: Languages & { dialogue: NonNullable<OwnCourse['dialogue']> }) {
   const { t } = useTranslation('own');
   return (
     <Block title={t('dialogueTitle', { title: dialogue.title })}>

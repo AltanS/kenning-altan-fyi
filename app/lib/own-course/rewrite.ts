@@ -1,11 +1,11 @@
 /** Writing one part of a saved course again. Its id stays, its exercises are new, and the course counts one up. */
-import { fitCourse } from './assemble';
+import { fitCourse, withOwnMistakeIds } from './assemble';
 import type { PlanDraft } from './draft';
 import type { OwnCourse, OwnPart } from './format';
 
 /** The course as the plan that the writer of a part reads. */
 export function planOf(course: OwnCourse): PlanDraft {
-  const { title, goal, name, level, assumes, parts } = course;
+  const { title, goal, name, level, assumes, notHere, tags, rough, parts } = course;
   return {
     answer: 'course',
     reply: null,
@@ -15,16 +15,11 @@ export function planOf(course: OwnCourse): PlanDraft {
     name,
     level,
     assumes,
-    parts: parts.map((part) => ({ title: part.title, goal: part.goal, teaches: part.rule.short, leavesOut: 'What the other parts teach.' })),
+    notHere,
+    tags,
+    rough,
+    parts: parts.map((part) => ({ title: part.title, goal: part.goal, teaches: part.rule.short, leavesOut: 'What the other parts teach.', scene: '' })),
   };
-}
-
-/**
- * The first letters of the ids of new exercises. The version is in them, and it only counts up, so no id comes
- * back that older answers of the learner point at.
- */
-export function newItemPrefix(course: OwnCourse, index: number): string {
-  return `${index + 1}.v${course.version + 1}.`;
 }
 
 /** Model names as the file takes them: each once, in at most 100 letters. */
@@ -39,17 +34,22 @@ export interface Rewritten {
   solvedBlind: number;
   changed: number;
   dropped: number;
+  keptAgainst: number;
+  /** Only the last part writes one. */
+  dialogue: OwnCourse['dialogue'];
   advanced: readonly string[];
   fast: readonly string[];
 }
 
-export function withNewPart(course: OwnCourse, index: number, { part, solvedBlind, changed, dropped, advanced, fast }: Rewritten): OwnCourse | null {
+export function withNewPart(course: OwnCourse, index: number, rewritten: Rewritten): OwnCourse | null {
+  const { part, solvedBlind, changed, dropped, keptAgainst, dialogue, advanced, fast } = rewritten;
   const old = course.parts[index];
   if (old === undefined) return null;
   return fitCourse({
     ...course,
     version: course.version + 1,
-    parts: course.parts.with(index, { ...part, id: old.id }),
+    parts: withOwnMistakeIds(course.parts.with(index, { ...part, id: old.id })),
+    dialogue: dialogue ?? course.dialogue,
     madeBy: {
       ...course.madeBy,
       advanced: joinNames([course.madeBy.advanced, ...advanced]),
@@ -60,8 +60,8 @@ export function withNewPart(course: OwnCourse, index: number, { part, solvedBlin
       solvedBlind: Math.max(0, course.checked.solvedBlind - old.items.length) + solvedBlind,
       changed: course.checked.changed + changed,
       dropped: course.checked.dropped + dropped,
-      // Nobody has read the new text.
-      readBy: null,
+      keptAgainst: course.checked.keptAgainst + keptAgainst,
+      checks: course.checked.checks.includes('solved') ? course.checked.checks : [...course.checked.checks, 'solved'],
     },
   });
 }

@@ -28,9 +28,9 @@ export function readCourseFile(text: string): ReadCourse {
   if (text.length > TEXT_MAX) return { ok: false, refusal: 'too-large' };
   const read = readCourse(parsedJson(text));
   if (!read.ok) return read;
-  // Only the owner of the server says that a person has read a course. Anybody can write it into a file.
+  // What a file says about who wrote it is only its claim, so the screen says "the file says".
   const { course } = read;
-  return { ok: true, course: { ...course, checked: { ...course.checked, readBy: null } } };
+  return { ok: true, course: { ...course, madeBy: { ...course.madeBy, how: 'file' } } };
 }
 
 /** null when it is no JSON, which is no course either. */

@@ -3,6 +3,7 @@
   "exercises": "Die Übungen",
   "alsoRight": "Auch richtig: {{answers}}",
   "countsWrong": "Gilt als Fehler: {{answers}}",
+  "noMistake": "Zählt nicht als Fehler: {{answer}}.",
   "chips": "Wörter zum Ordnen: {{chips}}",
   "afterMistake": "Rückmeldung nach einem Fehler",
   "dialogueTitle": "Dialog: {{title}}"

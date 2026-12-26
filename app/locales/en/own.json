@@ -3,6 +3,7 @@
   "exercises": "The exercises",
   "alsoRight": "Also right: {{answers}}",
   "countsWrong": "Counts as a mistake: {{answers}}",
+  "noMistake": "Not counted as a mistake: {{answer}}.",
   "chips": "Words to place: {{chips}}",
   "afterMistake": "What it says after a mistake",
   "dialogueTitle": "Dialogue: {{title}}"

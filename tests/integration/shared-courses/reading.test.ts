@@ -121,7 +121,7 @@ async function statusOfReport(id: string, over: Partial<{ version: number; exerc
 describe('a report', () => {
   it('needs no account, and keeps no trace of who sent it', async () => {
     const { course, operator, author } = await publicCourse();
-    const json = { ...about, exercise: '1.02', text: ' <b>Wrong</b>\u202e, it is "-da". ' };
+    const json = { ...about, exercise: 'ex0002', text: ' <b>Wrong</b>\u202e, it is "-da". ' };
     // Signed in, but not asking for an answer: the account is not stored either.
     assert.deepEqual(await report({ id: course.id, json, reader: author }), { status: 200, body: { received: true } });
     const [row] = await stored(course.id);
@@ -131,7 +131,7 @@ describe('a report', () => {
     assert.deepEqual(rest, {
       courseId: course.id,
       version: 1,
-      exerciseId: '1.02',
+      exerciseId: 'ex0002',
       reason: 'language',
       text: '<b>Wrong</b>, it is "-da".',
       state: 'open',
@@ -140,7 +140,7 @@ describe('a report', () => {
     });
 
     const { reports } = await visitCourse(operator, course.id);
-    assert.deepEqual(reports, [{ id, courseId: course.id, version: 1, title: course.title, exerciseId: '1.02', reason: 'language', text: rest.text, answerTo: null, day: today() }]);
+    assert.deepEqual(reports, [{ id, courseId: course.id, version: 1, title: course.title, exerciseId: 'ex0002', reason: 'language', text: rest.text, answerTo: null, day: today() }]);
     assert.ok((await visitList(operator)).reports.some((line) => line.id === id));
     assert.equal(await decide(operator, course.id, { intent: 'report-done', reportId: id }), null);
     assert.equal((await visitList(operator)).reports.some((line) => line.id === id), false);

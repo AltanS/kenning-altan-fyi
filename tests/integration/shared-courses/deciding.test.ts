@@ -122,13 +122,11 @@ describe('a decision', () => {
     assert.equal(row?.decidedBy, operator.userId);
   });
 
-  it('never says that a person has read it, whatever the form or the file says', async () => {
+  it('never says that a person has read it, whatever the form says', async () => {
     const operator = await newOperator();
-    const course = sampleCourse();
-    await shareOk(await newReader(), { ...course, checked: { ...course.checked, readBy: 'Deniz' } });
+    const { course } = await waitingCourse();
     assert.equal(await decide(operator, course.id, { intent: 'publish', version: '1', hasRead: 'on', readBy: 'Deniz' }), null);
-    const shown = await shownCourse(course.id);
-    assert.deepEqual([shown.readBy, shown.course.checked.readBy], [null, null]);
+    assert.equal((await shownCourse(course.id)).readBy, null);
   });
 
   it('refuses a course only with a reason, and the author reads it', async () => {
@@ -243,7 +241,7 @@ describe('an account that is deleted', () => {
     const { author, course } = await waitingCourse();
     await publish(operator, course);
     await shareOk(author, { ...course, version: 2, title: `Second ${course.id}` });
-    await report({ id: course.id, json: { version: 1, exercise: '1.01', reason: 'mistake', text: 'x', wantsAnswer: false } });
+    await report({ id: course.id, json: { version: 1, exercise: 'ex0001', reason: 'mistake', text: 'x', wantsAnswer: false } });
 
     await getRawDb().delete(users).where(eq(users.id, author.userId));
     assert.deepEqual(await rowsOf(course.id), []);

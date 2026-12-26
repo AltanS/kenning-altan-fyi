@@ -7,6 +7,8 @@ export function sampleItem(id: string, place = 'Ankara'): OwnItem {
   return {
     id,
     type: 'gap',
+    before: null,
+    other: [],
     situation: null,
     meaning: `Ali lives in ${place}.`,
     why: null,
@@ -34,15 +36,7 @@ export function samplePart(over: Partial<OwnPart> = {}): OwnPart {
     },
     mistakes: [{ id: 'person', say: 'The ending must fit the person.' }],
     words: [{ word: 'ev', meaning: 'house' }],
-    items: PLACES.map((place, index) => sampleItem(`1.0${index + 1}`, place)),
-    dialogue: {
-      title: 'On the phone',
-      setting: 'Two friends talk.',
-      lines: [
-        { who: 'Ayşe', text: 'Neredesin?', meaning: 'Where are you?' },
-        { who: 'Can', text: 'Ev|de|yim.', meaning: 'I am at home.' },
-      ],
-    },
+    items: PLACES.map((place, index) => sampleItem(`ex000${index + 1}`, place)),
     ...over,
   };
 }
@@ -69,9 +63,21 @@ export function sampleCourse(over: Partial<OwnCourse> = {}): OwnCourse {
     goal: 'Say where a thing is.',
     name: 'bulunma durumu, locative',
     assumes: ['the letters'],
+    tags: ['locative'],
+    notHere: '',
+    rough: false,
+    from: null,
     parts: [samplePart()],
-    madeBy: { advanced: 'vendor/writer', fast: 'other/reader', promptVersion: 1, day: '2026-12-26' },
-    checked: { solvedBlind: 8, changed: 0, dropped: 0, readBy: null },
+    dialogue: {
+      title: 'On the phone',
+      setting: 'Two friends talk.',
+      lines: [
+        { who: 'Ayşe', text: 'Neredesin?', meaning: 'Where are you?' },
+        { who: 'Can', text: 'Ev|de|yim.', meaning: 'I am at home.' },
+      ],
+    },
+    madeBy: { advanced: 'vendor/writer', fast: 'other/reader', how: 'run', promptVersion: 1, day: '2026-12-26' },
+    checked: { solvedBlind: 8, changed: 0, dropped: 0, checks: ['code', 'solved'], keptAgainst: 0 },
     ...over,
   };
 }

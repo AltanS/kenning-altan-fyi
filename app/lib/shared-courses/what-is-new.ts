@@ -2,9 +2,10 @@
 import type { OwnCourse, OwnItem, OwnPart } from '#app/lib/own-course/format';
 
 export interface CourseNews {
-  /** The parts with another rule, mistake, word or dialogue. */
+  /** The parts with another rule, mistake or word. */
   parts: string[];
   exercises: string[];
+  isDialogueNew: boolean;
 }
 
 /** An exercise that only got another number is not new. Its text is the same, and somebody has read it. */
@@ -15,6 +16,7 @@ export function whatIsNew({ now, before }: { now: OwnCourse; before: OwnCourse }
   return {
     parts: now.parts.filter((part) => !knownParts.has(textOfPart(part))).map((part) => part.id),
     exercises: items.filter((item) => !knownExercises.has(textOfItem(item))).map((item) => item.id),
+    isDialogueNew: now.dialogue !== null && JSON.stringify(now.dialogue) !== JSON.stringify(before.dialogue),
   };
 }
 

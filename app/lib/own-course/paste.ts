@@ -4,7 +4,7 @@
  */
 import { z } from 'zod';
 
-import { buildCourse, itemFaults, mistakeId, toOwnItem, toOwnPart, withCleanIds } from './assemble';
+import { buildCourse, itemFaults, mistakeId, newItemId, toOwnDialogue, toOwnItem, toOwnPart, withCleanIds } from './assemble';
 import { itemDraft, partDraft, planDraft } from './draft';
 import type { OwnCourse, OwnPart } from './format';
 import { PROMPT_VERSION, type CourseWish } from './prompts';
@@ -15,7 +15,7 @@ export { wholePrompt as pastePrompt } from './prompts';
 const pastedItem = z.preprocess((value) => {
   const item = z.looseObject({}).safeParse(value);
   if (!item.success) return value;
-  return { situation: null, why: null, wrong: [], ...(item.data.type === 'gap' || item.data.type === 'choose' ? { hint: null } : null), ...item.data };
+  return { before: null, situation: null, why: null, wrong: [], other: [], ...(item.data.type === 'gap' || item.data.type === 'choose' ? { hint: null } : null), ...item.data };
 }, itemDraft);
 
 const pastedPart = partDraft.pick({ rule: true, mistakes: true }).strip().extend({
@@ -32,6 +32,9 @@ const pastedPart = partDraft.pick({ rule: true, mistakes: true }).strip().extend
 
 const pastedCourse = planDraft.pick({ title: true, goal: true, name: true, level: true }).strip().extend({
   assumes: z.array(z.string()).catch([]),
+  notHere: z.string().catch(''),
+  tags: z.array(z.string()).catch([]),
+  rough: z.boolean().catch(false),
   parts: z.array(pastedPart).min(1),
 });
 
@@ -56,7 +59,7 @@ function endOfObject(text: string, from: number): number {
 
 function readJson(text: string): z.infer<typeof pastedCourse> | null {
   try {
-    const read = pastedCourse.safeParse(JSON.parse(text));
+    const read = pastedCourse.safeParse(JSON.parse(text.normalize('NFC')));
     return read.success ? read.data : null;
   } catch {
     return null;
@@ -87,7 +90,7 @@ export function readPasted(text: string, { wish, courseId, day }: { wish: Pick<C
     const written = draft.items.flatMap((item) => (item === null ? [] : [withCleanIds(item)]));
     const kept = written.flatMap((item, place) => {
       const id = `${index + 1}.${String(place + 1).padStart(2, '0')}`;
-      return itemFaults({ id, item, wish, mistakes }).length === 0 ? [toOwnItem(id, item)] : [];
+      return itemFaults({ id, item, wish, mistakes }).length === 0 ? [toOwnItem(newItemId(`${courseId}:${id}`), item)] : [];
     });
     const part = toOwnPart({ number: index + 1, title: draft.title, goal: draft.goal, draft: { ...draft, items: written }, items: kept });
     if (part === null) return { ok: false, problem: 'part-failed' };
@@ -100,8 +103,9 @@ export function readPasted(text: string, { wish, courseId, day }: { wish: Pick<C
     wish,
     head: found,
     parts,
-    madeBy: { advanced: 'pasted answer', fast: null, promptVersion: PROMPT_VERSION },
-    checked: { solvedBlind: 0, changed: 0, dropped },
+    dialogue: found.parts.map((draft) => toOwnDialogue(draft.dialogue)).findLast((dialogue) => dialogue !== null) ?? null,
+    madeBy: { advanced: 'pasted answer', fast: null, how: 'paste', promptVersion: PROMPT_VERSION },
+    checked: { solvedBlind: 0, changed: 0, dropped, checks: ['code'], keptAgainst: 0 },
   });
   return course === null ? { ok: false, problem: 'unreadable' } : { ok: true, course };
 }

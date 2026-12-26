@@ -136,7 +136,7 @@ function Reading({ course, news, reports, isBusy }: ReadingProps) {
   };
   return (
     <>
-      {news !== null && <NewsSwitch count={news.parts.length + news.exercises.length} isOn={isNewOnly} onChange={setIsNewOnly} />}
+      {news !== null && <NewsSwitch count={news.parts.length + news.exercises.length + (news.isDialogueNew ? 1 : 0)} isOn={isNewOnly} onChange={setIsNewOnly} />}
       {reports.length > 0 && <ReportList reports={reports} isBusy={isBusy} exerciseIds={exerciseIds} />}
       <ReadCourse course={course} only={isNewOnly && news !== null ? withReported(news, reports) : null} below={below} />
     </>

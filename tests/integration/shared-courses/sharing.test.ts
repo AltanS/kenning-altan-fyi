@@ -37,7 +37,7 @@ function refusedBy(constraint: string): (error: PostgresError) => boolean {
 describe('sharing a course', () => {
   it('puts it in front of its author and the owner, and of nobody else', async () => {
     const [author, other] = await Promise.all([newReader(), newReader()]);
-    const course = sampleCourse({ checked: { solvedBlind: 8, changed: 0, dropped: 0, readBy: 'Somebody Famous' } });
+    const course = sampleCourse();
     await shareOk(author, course, 'Ayşe K.');
 
     assert.equal(await isPublic(course.id), false);
@@ -47,7 +47,6 @@ describe('sharing a course', () => {
     ]);
     const [row] = await rowsOf(course.id);
     assert.equal(row?.userId, author.userId);
-    assert.equal(row.body?.checked.readBy, null);
     assert.equal(row.readBy, null);
     assert.equal(row.licence, LICENCE.id);
     assert.ok(Date.now() - row.licenceAgreedAt.getTime() < 60_000);
@@ -94,7 +93,7 @@ describe('sharing a course', () => {
   it('stores nothing of a hostile body, and never fails on one', async () => {
     const reader = await newReader();
     const good = sampleCourse();
-    const manyItems = samplePart({ items: Array.from({ length: 10_000 }, () => sampleItem('1.01')) });
+    const manyItems = samplePart({ items: Array.from({ length: 10_000 }, () => sampleItem('ex0001')) });
     const hostile = {
       'not a course': 'x',
       'nothing': null,

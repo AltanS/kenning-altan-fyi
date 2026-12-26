@@ -24,8 +24,12 @@ function both(text: string): Both {
 }
 
 function exerciseOf({ item, unitId, course }: { item: OwnItem; unitId: string; course: OwnCourse }): ExerciseItem {
+  const { before } = item;
   const base = {
-    id: `${unitId}:${item.id}`,
+    // Without the part: an exercise keeps its id when the parts of a course change.
+    id: `own:${course.id}:${item.id}`,
+    other: item.other.map(({ answer, says }) => ({ answer, says: both(says) })),
+    before: before === null ? undefined : { who: before.who, text: before.text, meaning: both(before.meaning) },
     gloss: { [course.explainIn]: item.meaning },
     wrong: item.wrong.map(({ answer, mistake }) => ({ answer, tag: `${unitId}:${mistake}` })),
     why: item.why === null ? undefined : both(item.why),
@@ -73,7 +77,6 @@ export function toUnit(course: OwnCourse, part: OwnPart): OwnUnit {
       vocab: [],
       items: part.items.map((item) => exerciseOf({ item, unitId: id, course })),
       checks: course.checked.solvedBlind > 0 ? ['schema', 'keys', 'blind2'] : ['schema', 'keys'],
-      readBy: course.checked.readBy ?? undefined,
     },
   };
 }
