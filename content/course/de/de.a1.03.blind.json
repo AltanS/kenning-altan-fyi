@@ -123,7 +123,8 @@
   "de.a1.03.17": {
    "hash": "d8718f49239508a4",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "de.a1.03.18": {

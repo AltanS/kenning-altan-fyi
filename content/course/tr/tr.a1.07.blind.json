@@ -83,19 +83,28 @@
   "tr.a1.07.11": {
    "hash": "c86d9bbe9c33c514",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": [
+     "mı"
+    ]
    }
   },
   "tr.a1.07.12": {
    "hash": "64cf46862b1d09f1",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": [
+     "mı"
+    ]
    }
   },
   "tr.a1.07.13": {
    "hash": "b5d2ccc6c3caf8a3",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": [
+     "mı"
+    ]
    }
   },
   "tr.a1.07.14": {
@@ -115,7 +124,10 @@
   "tr.a1.07.16": {
    "hash": "ceb12ccad6148ec2",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": [
+     "mi"
+    ]
    }
   },
   "tr.a1.07.17": {
@@ -128,13 +140,17 @@
   "tr.a1.07.28": {
    "hash": "6692e66604827063",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": [
+     "gelir misin"
+    ]
    }
   },
   "tr.a1.07.29": {
    "hash": "8bdf580237ec0987",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "tr.a1.07.30": {
@@ -149,7 +165,8 @@
   "tr.a1.07.31": {
    "hash": "87cc510dcec61114",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "tr.a1.07.18": {

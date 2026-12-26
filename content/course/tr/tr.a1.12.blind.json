@@ -3,7 +3,8 @@
   "tr.a1.12.01": {
    "hash": "23c6326c810d3817",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "tr.a1.12.02": {
@@ -160,7 +161,8 @@
   "tr.a1.12.23": {
    "hash": "e697bbe691763b61",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "tr.a1.12.24": {

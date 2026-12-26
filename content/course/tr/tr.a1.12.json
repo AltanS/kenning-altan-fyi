@@ -379,5 +379,5 @@
     }
   ],
   "triggers": {"slots": ["inf"], "words": ["istemek"]},
-  "checks": ["schema", "keys", "forms", "vocabulary", "zemberek"]
+  "checks": ["schema", "keys", "forms", "vocabulary", "zemberek", "blind2"]
 }

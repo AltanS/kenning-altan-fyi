@@ -156,7 +156,8 @@
    "solvers": {
     "claude/sonnet-5-6": [
      "Dün eve biz geç geldik."
-    ]
+    ],
+    "google/gemma-4-e4b": []
    }
   },
   "tr.a1.11.23": {

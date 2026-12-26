@@ -345,5 +345,5 @@
     }
   ],
   "triggers": {"slots": ["pl"], "words": ["el", "la", "los", "las", "un", "una"]},
-  "checks": []
+  "checks": ["blind2"]
 }

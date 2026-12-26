@@ -3,7 +3,8 @@
   "es.scene.plan.1": {
    "hash": "1c817fcf9ccbcc05",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "es.scene.plan.2": {

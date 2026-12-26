@@ -286,5 +286,5 @@
     }
   ],
   "triggers": {"slots": [], "words": ["der","die","das","ein","eine"]},
-  "checks": ["schema", "keys", "forms", "languagetool"]
+  "checks": ["schema", "keys", "forms", "languagetool", "blind2"]
 }

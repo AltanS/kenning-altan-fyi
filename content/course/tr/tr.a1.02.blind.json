@@ -130,7 +130,10 @@
   "tr.a1.02.18": {
    "hash": "9d51736035607758",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": [
+     "öğretmenleriz"
+    ]
    }
   },
   "tr.a1.02.19": {
@@ -145,13 +148,19 @@
   "tr.a1.02.20": {
    "hash": "476c95aad8cc9446",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": [
+     "annem"
+    ]
    }
   },
   "tr.a1.02.21": {
    "hash": "22a33cb0343307c3",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": [
+     "arkadaşlarız"
+    ]
    }
   },
   "tr.a1.02.22": {

@@ -370,5 +370,5 @@
     }
   ],
   "triggers": {"slots": ["pres.yo", "pres.tu", "pres.el", "pres.ellos"], "words": ["me", "te", "se", "nos", "os"]},
-  "checks": []
+  "checks": ["blind2"]
 }

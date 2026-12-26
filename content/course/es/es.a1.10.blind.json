@@ -31,7 +31,8 @@
   "es.a1.10.05": {
    "hash": "557dd42d9aab1ed5",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "es.a1.10.06": {

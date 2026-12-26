@@ -126,13 +126,15 @@
   "es.a1.02.18": {
    "hash": "f9fde76306934ef7",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "es.a1.02.19": {
    "hash": "ae75baa23f062ed8",
    "solvers": {
-    "claude/sonnet-5-6": []
+    "claude/sonnet-5-6": [],
+    "google/gemma-4-e4b": []
    }
   },
   "es.a1.02.20": {

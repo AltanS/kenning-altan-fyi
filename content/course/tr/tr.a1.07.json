@@ -410,5 +410,5 @@
     }
   ],
   "triggers": {"slots": ["question.1sg", "question.2sg", "question.3sg", "question.1pl", "question.2pl", "question.3pl"], "words": ["mi", "mı", "mu", "mü", "ne", "kim", "nerede", "nereye", "nereden"]},
-  "checks": ["schema", "keys", "forms", "vocabulary", "zemberek"]
+  "checks": ["schema", "keys", "forms", "vocabulary", "zemberek", "blind2"]
 }
