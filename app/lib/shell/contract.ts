@@ -46,20 +46,46 @@ export const APP_REDIRECTS = {
   '/review': '/practice',
 } as const;
 
+/**
+ * TRANSITION. Paths of the two lists above whose screen still reads a server loader, so a server route answers them.
+ *
+ * They are NOT app paths yet: the shell document would open, ask the server for route data, and be told to load the
+ * document again, for ever. Whoever removes the loader takes the path out of this list and moves the route in
+ * `app/routes.ts` under `_app` (or drops it, and the redirect of APP_REDIRECTS takes over). A test names every path
+ * that can leave. The list is empty at the end of slice 4.
+ */
+export const SERVER_SCREENS: readonly string[] = [
+  '/translate',
+  '/explain',
+  '/explanations',
+  '/explanations/:id',
+  '/rooms',
+  '/rooms/:id',
+  '/entry/:headwordId',
+  '/history',
+  '/settings',
+  '/welcome',
+];
+
 /** Every path that gets the shell document. Server pages (_doc), /api, /packs and /assets are not in it. */
-export const APP_PATHS: readonly string[] = [...APP_SCREENS, ...Object.keys(APP_REDIRECTS)];
+export const APP_PATHS: readonly string[] = [...APP_SCREENS, ...Object.keys(APP_REDIRECTS)].filter(
+  (path) => !SERVER_SCREENS.includes(path),
+);
 
 function segmentsOf(path: string): string[] {
   return path.split('/').filter((segment) => segment !== '');
 }
 
+/** Whether a path is one of a pattern such as `/lists/:listId`. */
+export function matchesPattern({ pattern, pathname }: { pattern: string; pathname: string }): boolean {
+  const wanted = segmentsOf(pattern);
+  const given = segmentsOf(pathname);
+  return wanted.length === given.length && wanted.every((segment, index) => segment.startsWith(':') || segment === given[index]);
+}
+
 /** True when Express and the service worker answer `pathname` with the shell document. */
 export function isAppPath(pathname: string): boolean {
-  const given = segmentsOf(pathname);
-  return APP_PATHS.some((pattern) => {
-    const wanted = segmentsOf(pattern);
-    return wanted.length === given.length && wanted.every((segment, index) => segment.startsWith(':') || segment === given[index]);
-  });
+  return APP_PATHS.some((pattern) => matchesPattern({ pattern, pathname }));
 }
 
 /** The same rule as source text of one regular expression, for the service worker file that the build step writes. */
@@ -81,10 +107,15 @@ export const TABS = [
 
 export type TabId = (typeof TABS)[number]['id'];
 
-/** Which tab is lit (O1 section 2). The Notebook tab goes to /history. A session and a talk are full pages with no tab bar. */
+/** False for a session and a talk, which are full pages (O1 section 2). */
+export function hasTabBar(pathname: string): boolean {
+  return pathname !== '/practice/session' && !pathname.startsWith('/practice/talk/');
+}
+
+/** Which tab is lit (O1 section 2). The Notebook tab goes to /history. */
 export function tabOf(pathname: string): TabId | null {
   if (pathname === '/') return 'translate';
-  if (pathname === '/practice/session' || pathname.startsWith('/practice/talk/')) return null;
+  if (!hasTabBar(pathname)) return null;
   if (pathname === '/practice' || pathname.startsWith('/practice/')) return 'practice';
   const isNotebook = ['/history', '/saved', '/notes', '/lists'].some((root) => pathname === root || pathname.startsWith(`${root}/`));
   return isNotebook ? 'notebook' : null;
@@ -133,6 +164,8 @@ export const STORAGE_KEYS = {
   persistAsked: 'kenning.persist-storage-asked',
   /** Epoch ms of the last Erase. The migration ignores older rows of the old database. */
   erasedAt: 'kenning-erased-at',
+  /** Which packs and models are on this device. The packs module owns the value (app/lib/packs/ledger.ts). */
+  packs: 'kenning.packs',
 } as const;
 
 // ───────────────────────── server ─────────────────────────
@@ -179,5 +212,5 @@ export type SignUpMode = 'open' | 'invite';
  * Locale namespaces, with the names of design/O1/copy.en.json. O1's `nav` and `common` keys go into the
  * existing common.json, which only the lead edits. Each other namespace has one owner (SLICES.md).
  */
-export const NAMESPACES = ['common', 'legal', 'translate', 'word', 'states', 'practice', 'session', 'course', 'talk', 'explain', 'notebook', 'settings'] as const;
+export const NAMESPACES = ['common', 'legal', 'translate', 'word', 'states', 'practice', 'session', 'course', 'talk', 'explain', 'notebook', 'settings', 'check'] as const;
 export type Namespace = (typeof NAMESPACES)[number];

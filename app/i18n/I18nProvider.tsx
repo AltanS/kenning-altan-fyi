@@ -1,6 +1,6 @@
 /**
- * I18nProvider.tsx bridges the cookie-resolved language (root loader data)
- * into react-i18next for both the server render and the client hydration.
+ * I18nProvider.tsx bridges the language of the document (`document-info.ts`) into
+ * react-i18next for both the server render and the client hydration.
  *
  * `i18n` (./i18n.ts) is a MODULE-SCOPED SINGLETON, one per Node process, shared
  * by every concurrent request that process serves. Calling
@@ -18,14 +18,11 @@
  *   - CLIENT: one browser tab per instance, so mutating the singleton is safe.
  *     It is synced INLINE during render, not in a `useEffect`, because an
  *     effect runs a tick too late, after a mismatched first paint has already
- *     committed. `changeLanguage()` resolves synchronously because both bundles
- *     are inline ESM imports.
+ *     committed.
  *
- * In practice the client sync is a no-op: the singleton's detector reads the
- * same cookie the server's loader did, and a language change reloads the
- * document rather than switching live. It stays as a belt-and-braces guard for
- * the one case where they could drift, a cookie written between the server
- * render and hydration.
+ * In practice the client sync is a no-op: `entry.client.tsx` has loaded this
+ * language and switched the singleton to it before the first render, and a
+ * language change reloads the document rather than switching live.
  */
 import type { ReactNode } from 'react';
 import { I18nextProvider } from 'react-i18next';
@@ -37,7 +34,7 @@ export function I18nProvider({
   language,
   children,
 }: {
-  /** Locale resolved server-side from the cookie, authoritative on first paint. */
+  /** The language of this document. */
   language?: LanguageCode | null;
   children: ReactNode;
 }) {

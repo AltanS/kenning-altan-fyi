@@ -1,92 +1,61 @@
-// kenning.altan.fyi service worker, hand-rolled. No Workbox. Modelled on
-// openplate/public/sw.js.
+// kenning.altan.fyi service worker, written by hand. No Workbox.
 //
-// WHAT THIS WORKER IS FOR. The installed app has to open and run with no
-// network, and it must never show a stale answer. This app tells you what a
-// word means, and a cached answer is indistinguishable from a live one. So the
-// rule below has not changed: no route data (`.data`), no loader or action
-// response, no `/api/*` call and no page HTML is ever cached, with ONE
-// exception, the signed-out `/offline` page, which holds no user state.
+// WHAT IT IS FOR. The app opens and works with no network, and it opens fast with
+// one. The app is ONE static document and its files, so this worker keeps exactly
+// that: the document and the files of one build. It keeps NO answer of the
+// server: no page that was written for a reader, no route data, nothing under
+// `/api/`. What the reader has written lives in the device's own store.
 //
-// WHAT CHANGED, AND WHY.
+// THE RULES.
 //
-//   1. The worker used to precache whatever HTML it could fetch while signed
-//      out. Gated pages redirect, were dropped, and only three screens
-//      survived. Now it precaches the BUILD instead: every hashed file the
-//      build wrote (listed in `precache.json`, written by
-//      `scripts/build-precache.ts`) plus `/offline`. With every JS chunk on the
-//      device, the app shell hydrates offline on any route.
-//   2. The install is all or nothing. A missing file, a redirect or a network
-//      error FAILS the install, and the previous worker keeps serving. A
-//      half-deployed server therefore cannot leave a device with a shell that
-//      paints and cannot run. `/offline` is also checked against the file list,
-//      so a page built from a different build than the list is refused.
-//   3. A navigation never hangs. The old network-first code awaited `fetch`
-//      with no limit, so a stalled connection left the installed app on its
-//      splash screen forever. A navigation now waits four seconds.
-//   4. A navigation is answered BEFORE any query-string rule, so offline
-//      `/?q=word` reaches the offline page instead of the browser's error page.
-//   5. A hung network no longer costs every route data request fifteen seconds.
-//      After a navigation or a data request times out or fails, the worker waits
-//      only three seconds for data for the next minute, and any network answer
-//      ends that short wait at once.
+//   1. An app screen comes from the cache, always. The network is not asked, so a
+//      slow connection cannot slow down a start.
+//   2. The kept document changes only when a new worker installs. A document from
+//      one build with the files of another paints and then cannot start.
+//   3. The install is all or nothing. A missing file, a redirect, or a document
+//      that is not this build's fails it, and the worker of before keeps serving.
+//      In a deploy this file can come from the new container and the document from
+//      the old one. Then the browser tries again at the next start.
+//   4. A server page needs the server. When it does not answer in four seconds,
+//      the reader lands on the app's offline screen, which knows the way back.
+//   5. Language packs and models are the reader's own downloads, and the app keeps
+//      them. This worker only reads that cache, because an engine loads its parts
+//      itself and has to find them with no network. It never writes to it and never
+//      deletes a cache named `packs-`.
 //
-// The stamp below is replaced at build time by `scripts/build-precache.ts`. It
-// names the shell cache and makes this file differ between builds, which is what
-// makes the browser install the new worker.
-const PRECACHE_STAMP = '__PRECACHE_STAMP__';
+// The value below is replaced by `scripts/after-build.ts`. It names this build and
+// makes the file differ between builds, which is what makes the browser install it.
+const BUILD = '__BUILD__';
 
-// Hashed build files. Cumulative across builds: a file name carries its content,
-// so an entry can never be stale. Entries that no recent build lists are pruned
-// on activate.
+// Hashed build files. Shared by all builds: a file name carries its content, so an
+// entry can never be stale. What no recent build lists is dropped on activate.
 const STATIC_CACHE = 'static-v4';
-// The `/offline` HTML and nothing else. One cache per build.
-const SHELL_CACHE = `shell-${PRECACHE_STAMP}`;
-// Bookkeeping only: what the last install recorded. Read by the app to show
-// whether the device is ready for offline use.
+// The document. One cache per build.
+const SHELL_CACHE = `shell-${BUILD.stamp}`;
+// What the last install recorded. The app reads it to say whether the device is
+// ready for offline use.
 const META_CACHE = 'sw-meta';
 
+const APP_PATHS = new RegExp(BUILD.appPaths);
+const SHELL_PATH = '/';
 const OFFLINE_PATH = '/offline';
 const MANIFEST_PATH = '/precache.json';
 const META_KEY = '/__sw-meta';
 const CURRENT_MANIFEST_KEY = '/__sw-manifest-current';
 const PREVIOUS_MANIFEST_KEY = '/__sw-manifest-previous';
 
-// A navigation that has not answered in this long goes to the offline page.
+// How long a server page may take before the reader gets the offline screen.
 const NAVIGATION_TIMEOUT_MS = 4000;
-// While the network is known to be down (see `networkLooksDown`) a navigation
-// waits less, so a reader who retries does not sit through the full wait again.
-const NAVIGATION_TIMEOUT_DOWN_MS = 1500;
-// A route data request gets longer, because it is a loader and not a document.
-// The client treats the TypeError this produces as "offline".
-const DATA_TIMEOUT_MS = 15000;
-// While the network looks down, a data request gives up sooner, so a screen full
-// of loaders does not wait fifteen seconds each for an answer that is not coming.
-const DATA_TIMEOUT_DOWN_MS = 3000;
-// How long a failure keeps the short data timeout alive.
-const NETWORK_DOWN_MEMORY_MS = 60000;
 // How many files install downloads at once.
 const PRECACHE_CONCURRENCY = 6;
 
-// Every fetch made by install skips the HTTP cache and sends no cookies. A
-// cached copy could belong to the previous build, and the shell must never
-// carry a signed-in reader's page.
+// Every fetch made by install skips the HTTP cache and sends no cookies. A cached
+// copy could belong to the build before.
 const FRESH_FETCH = { cache: 'reload', credentials: 'omit' };
 
-// Set when a navigation or a data request timed out or failed, cleared by any
-// network answer. Lives in memory only: a restarted worker starts optimistic.
-let networkLooksDown = false;
-let networkLookedDownAt = 0;
-
-// What `fetchWithin` loses to when the timer wins the race.
-const TIMED_OUT = Symbol('timed-out');
-
-// Same-origin /assets/ URLs inside HTML: script src, link href, modulepreload
-// and inline import() strings all start with a quote or a bracket.
-const ASSET_URL_PATTERN = /["'(](\/assets\/[^"'\s<>()\\?#]+)/g;
-
-// The page shown when even the cached /offline page is gone. It needs nothing
-// from the network or the cache, and its button only reloads, so it cannot loop.
+// The page shown when the browser has thrown the kept document away and there is
+// no network. It needs nothing from either, and its button only reloads, so it
+// cannot loop.
 const LAST_RESORT_HTML = `<!doctype html>
 <html lang="en">
 <head>
@@ -111,49 +80,49 @@ button { font: inherit; padding: 0.5rem 1rem; }
 </html>`;
 
 // ---------------------------------------------------------------------------
-// Install, precache the build (all or nothing)
+// Install, all or nothing
 // ---------------------------------------------------------------------------
 self.addEventListener('install', (event) => {
   event.waitUntil(installThenActivate());
 });
 
-// `skipWaiting` comes last on purpose. Calling it before the precache finished
-// would hand the page to a worker that cannot yet serve it offline.
+// `skipWaiting` comes last on purpose. Calling it before everything is there would
+// hand the page to a worker that cannot serve it yet.
 async function installThenActivate() {
-  await installPrecache();
+  const manifest = await fetchManifest();
+  const shell = await fetchShell();
+  await precacheMissingAssets(await caches.open(STATIC_CACHE), manifest.assets);
+  await (await caches.open(SHELL_CACHE)).put(SHELL_PATH, shell);
+  await recordInstall(manifest);
   await self.skipWaiting();
 }
 
-async function installPrecache() {
-  const manifest = await fetchManifest();
-  const staticCache = await caches.open(STATIC_CACHE);
-  await precacheMissingAssets(staticCache, manifest.assets);
-  await precacheOfflinePage(new Set(manifest.assets));
-  await recordInstall(manifest);
-}
-
-/** Downloads `precache.json` and refuses one that is not this worker's build. */
+/** Downloads the file list and refuses one that is not this worker's build. */
 async function fetchManifest() {
   const response = await fetch(MANIFEST_PATH, FRESH_FETCH);
   assertPlainOk(response, MANIFEST_PATH);
   const manifest = await response.json();
-  if (manifest.version !== 1) {
-    throw new Error(`precache: unknown manifest version ${manifest.version}`);
+  if (manifest.version !== 1 || !Array.isArray(manifest.assets)) throw new Error('install: unknown file list');
+  if (manifest.stamp !== BUILD.stamp) {
+    throw new Error(`install: file list ${manifest.stamp} is not of build ${BUILD.stamp}`);
   }
-  if (manifest.stamp !== PRECACHE_STAMP) {
-    // sw.js and precache.json come from one build. A mismatch means the server
-    // is mid-deploy, or a cache served an old copy of one of the two.
-    throw new Error(`precache: manifest stamp ${manifest.stamp} does not match worker stamp ${PRECACHE_STAMP}`);
-  }
-  const isValid = Array.isArray(manifest.assets) && manifest.assets.every((asset) => asset?.startsWith?.('/') === true);
-  if (!isValid) throw new Error('precache: manifest assets are malformed');
   return manifest;
+}
+
+/** Downloads the document and refuses one that is not byte for byte this build's. */
+async function fetchShell() {
+  const response = await fetch(SHELL_PATH, FRESH_FETCH);
+  assertPlainOk(response, SHELL_PATH);
+  const digest = await crypto.subtle.digest('SHA-256', await response.clone().arrayBuffer());
+  const hex = Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join('');
+  if (hex !== BUILD.sha256) throw new Error(`install: the document is not of build ${BUILD.stamp}`);
+  return response;
 }
 
 /** Throws unless the response is a 200 that did not pass through a redirect. */
 function assertPlainOk(response, url) {
-  if (!response.ok) throw new Error(`precache: ${url} answered ${response.status}`);
-  if (response.redirected) throw new Error(`precache: ${url} redirected to ${response.url}`);
+  if (response.status !== 200) throw new Error(`install: ${url} answered ${response.status}`);
+  if (response.redirected) throw new Error(`install: ${url} redirected to ${response.url}`);
 }
 
 /** Fetches every listed file the cache does not already hold. Any failure rejects. */
@@ -171,41 +140,11 @@ async function drainQueue(queue, cache) {
       assertPlainOk(response, url);
       await cache.put(url, response);
     } catch (cause) {
-      // Stop the other workers from starting new downloads for a doomed install.
+      // Stop the other downloads of an install that has already failed.
       queue.length = 0;
       throw cause;
     }
   }
-}
-
-/** The /assets/ URLs a document names, de-duplicated. */
-function findAssetUrls(html) {
-  const urls = new Set();
-  for (const match of html.matchAll(ASSET_URL_PATTERN)) urls.add(match[1]);
-  return [...urls];
-}
-
-/**
- * Caches the `/offline` document, after proving every file it loads is on the
- * list. The page is fetched signed out (no cookies), so it holds no user state.
- */
-async function precacheOfflinePage(listedAssets) {
-  const response = await fetch(OFFLINE_PATH, FRESH_FETCH);
-  assertPlainOk(response, OFFLINE_PATH);
-  if (!(response.headers.get('content-type') ?? '').includes('text/html')) {
-    throw new Error(`precache: ${OFFLINE_PATH} is not an HTML document`);
-  }
-
-  const referenced = findAssetUrls(await response.clone().text());
-  // A page that names no file at all is a parse failure, not a clean bill.
-  if (referenced.length === 0) throw new Error(`precache: ${OFFLINE_PATH} names no /assets/ file`);
-  const unlisted = referenced.filter((url) => !listedAssets.has(url));
-  if (unlisted.length > 0) {
-    throw new Error(`precache: ${OFFLINE_PATH} loads files that are not in the manifest: ${unlisted.join(', ')}`);
-  }
-
-  const shell = await caches.open(SHELL_CACHE);
-  await shell.put(OFFLINE_PATH, response);
 }
 
 function jsonResponse(value) {
@@ -225,8 +164,8 @@ async function readJson(cache, key) {
 /**
  * Writes the install record, last of all. The app reads `/__sw-meta` to decide
  * the device is ready, so it must not exist before everything above succeeded.
- * The previous build's file list is kept for one generation, so a tab that is
- * still open on the old build can lazy-load its chunks after this one activates.
+ * The file list of the build before is kept for one generation, so a tab that is
+ * still open on that build can load its parts after this worker has taken over.
  */
 async function recordInstall(manifest) {
   const meta = await caches.open(META_CACHE);
@@ -243,7 +182,7 @@ async function recordInstall(manifest) {
 }
 
 // ---------------------------------------------------------------------------
-// Activate, drop old caches, prune old build files, then take over open pages
+// Activate, drop what older workers left, then take over open pages
 // ---------------------------------------------------------------------------
 self.addEventListener('activate', (event) => {
   event.waitUntil(activateAndClaim());
@@ -256,15 +195,16 @@ async function activateAndClaim() {
   await self.clients.claim();
 }
 
+/** Only the caches of a service worker of this app, by their prefixes. Every other name is somebody else's. */
 function isObsoleteCache(name) {
-  // `pages-*` held signed-in HTML in earlier versions. It is never read again.
+  // `pages-*` held signed-in HTML in the first versions. It is never read again.
   if (name.startsWith('pages-')) return true;
   if (name.startsWith('static-')) return name !== STATIC_CACHE;
   if (name.startsWith('shell-')) return name !== SHELL_CACHE;
   return false;
 }
 
-/** Drops hashed files that neither the current nor the previous build lists. */
+/** Drops hashed files that neither this build nor the one before it lists. */
 async function pruneStaticCache() {
   const meta = await caches.open(META_CACHE);
   const current = await readJson(meta, CURRENT_MANIFEST_KEY);
@@ -279,89 +219,34 @@ async function pruneStaticCache() {
 }
 
 // ---------------------------------------------------------------------------
-// Fetch, per-request-type strategies, with route data never cached
+// Fetch. What is not answered here goes to the network as if there were no worker.
 // ---------------------------------------------------------------------------
 self.addEventListener('fetch', (event) => {
   const { request } = event;
-
-  // A non-GET is a mutation. It always goes straight to the network.
   if (request.method !== 'GET') return;
-  if (!request.url.startsWith('http')) return;
 
   const url = new URL(request.url);
-
-  // Only same-origin GETs are handled. Anything external stays untouched.
   if (url.origin !== self.location.origin) return;
 
-  // A navigation comes BEFORE the query-string rule below. A document request
-  // for `/?q=word` carries a query string and still has to reach the offline
-  // page when the network is gone.
   if (request.mode === 'navigate') {
-    event.respondWith(answerNavigation(url, request));
+    event.respondWith(APP_PATHS.test(url.pathname) ? answerAppScreen(request) : answerServerPage(url, request));
     return;
   }
-
-  if (isDataRequest(url)) {
-    event.respondWith(answerData(request));
+  if (isBuildFile(url)) {
+    event.respondWith(answerBuildFile(request));
     return;
   }
-
-  // The whole no-stale-answers rule, in one guard. API calls, the public
-  // pages and any URL carrying a query string reach the network untouched, and
-  // are never written to a cache.
-  if (isUncacheable(url)) return;
-
-  if (isStaticAsset(url, request)) {
-    event.respondWith(cacheFirst(request));
-  }
+  if (isPackFile(url, request)) event.respondWith(answerPackFile(url, request));
 });
 
-// ---------------------------------------------------------------------------
-// Request classifiers
-// ---------------------------------------------------------------------------
-
-// The account screens. Every one of them renders differently depending on who
-// is signed in, and two of them are reached from a mailed link. They are never
-// served from cache.
-const AUTH_PATHS = new Set([
-  '/sign-in',
-  '/sign-up',
-  '/sign-out',
-  '/verify-email',
-  '/forgot-password',
-  '/reset-password',
-]);
-
-/** React Router's single-fetch route data, with or without a `_routes` search param. */
-function isDataRequest(url) {
-  return url.pathname.endsWith('.data');
-}
-
 /**
- * Never cache: route data, any `/api/` endpoint, any account screen, the public
- * browse pages, and any URL with a query string. A loader or action response is
- * live data by definition, and a query string means the URL names a specific
- * answer rather than a file.
- *
- * The browse rule is a take-down rule rather than a freshness one. An operator
- * can hide a public question at any moment, and a cached copy keeps it readable
- * on every device that opened the page before then.
+ * Whether a URL names a file of the build. A LIST OF WHAT IS KEPT, not of what is
+ * not: route data, `/api/`, `/packs/` and anything added later stay outside
+ * without a rule of their own. A query string names an answer and never a file.
  */
-function isUncacheable(url) {
-  if (isDataRequest(url)) return true;
-  if (url.pathname.startsWith('/api/')) return true;
-  if (url.pathname.startsWith('/browse/')) return true;
-  if (AUTH_PATHS.has(url.pathname)) return true;
-  if (url.search !== '') return true;
-  return false;
-}
-
-function isStaticAsset(url, request) {
+function isBuildFile(url) {
+  if (url.search !== '') return false;
   return (
-    request.destination === 'script' ||
-    request.destination === 'style' ||
-    request.destination === 'font' ||
-    request.destination === 'image' ||
     url.pathname.startsWith('/assets/') ||
     url.pathname.startsWith('/icons/') ||
     url.pathname.startsWith('/fonts/') ||
@@ -371,151 +256,105 @@ function isStaticAsset(url, request) {
   );
 }
 
+/**
+ * Whether a request is for a whole pack file. The list of packs is not one: only
+ * the server knows today's. A range belongs to a download that is under way, and
+ * a cache cannot answer a part of a file.
+ */
+function isPackFile(url, request) {
+  if (!url.pathname.startsWith(BUILD.packs.path)) return false;
+  return url.pathname !== BUILD.packs.manifest && !request.headers.has('range');
+}
+
 // ---------------------------------------------------------------------------
 // Answers
 // ---------------------------------------------------------------------------
 
-/** Resolves with the response, or rejects when `ms` pass first. A stray late answer is dropped. */
+/**
+ * The same response with the isolation header.
+ *
+ * The server puts it on every response, and a kept copy still carries it. Files
+ * that a worker of before the header stored do not, and neither does a page that
+ * is written here. Without it the browser gives neither the page nor its workers
+ * any threads.
+ */
+function withIsolation(response) {
+  const { name, value } = BUILD.isolationHeader;
+  if (response.headers.has(name)) return response;
+  const headers = new Headers(response.headers);
+  headers.set(name, value);
+  return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+}
+
+/** An app screen: the kept document, whatever the address. The network only when the browser has thrown the copy away. */
+async function answerAppScreen(request) {
+  const shell = await caches.open(SHELL_CACHE);
+  const kept = await shell.match(SHELL_PATH);
+  if (kept !== undefined) return withIsolation(kept);
+  try {
+    return await fetch(request);
+  } catch {
+    return answerLastResort();
+  }
+}
+
+function answerLastResort() {
+  return withIsolation(
+    new Response(LAST_RESORT_HTML, {
+      headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' },
+    }),
+  );
+}
+
+/**
+ * A page that the server writes. Its answer is returned whatever its status: a
+ * server 500 is a real answer, and a page that blames the connection would hide a
+ * bug. Only no answer means "offline". Nothing from here is ever kept.
+ */
+async function answerServerPage(url, request) {
+  try {
+    return await fetchWithin(request, NAVIGATION_TIMEOUT_MS);
+  } catch {
+    // The offline screen reads `next` and brings the reader back.
+    const target = `${OFFLINE_PATH}?next=${encodeURIComponent(url.pathname + url.search)}`;
+    return Response.redirect(new URL(target, self.location.origin).href, 302);
+  }
+}
+
+/** Resolves with the response, or rejects when `ms` pass first. A late answer is dropped. */
 async function fetchWithin(request, ms) {
   let timer;
-  const timeout = new Promise((resolve) => {
-    timer = setTimeout(resolve, ms, TIMED_OUT);
+  const timeout = new Promise((_resolve, reject) => {
+    timer = setTimeout(() => reject(new Error(`no answer within ${ms} ms`)), ms);
   });
   try {
-    const result = await Promise.race([fetch(request), timeout]);
-    if (result === TIMED_OUT) throw new Error(`no answer within ${ms} ms`);
-    return result;
+    return await Promise.race([fetch(request), timeout]);
   } finally {
     clearTimeout(timer);
   }
 }
 
-/**
- * A timeout or a failed fetch means the network looks down. An abort does not:
- * the page cancelled its own request, which says nothing about the connection.
- */
-function markNetworkDown(cause) {
-  if (cause?.name === 'AbortError') return;
-  networkLooksDown = true;
-  networkLookedDownAt = Date.now();
-}
-
-function markNetworkUp() {
-  networkLooksDown = false;
-}
-
-/** The short timeout applies only while the last failure is under a minute old. */
-/** How long a document request waits, shorter while the network is known to be down. */
-function navigationTimeoutMs() {
-  const isRecent = Date.now() - networkLookedDownAt < NETWORK_DOWN_MEMORY_MS;
-  return networkLooksDown && isRecent ? NAVIGATION_TIMEOUT_DOWN_MS : NAVIGATION_TIMEOUT_MS;
-}
-
-function dataTimeoutMs() {
-  const isRecent = Date.now() - networkLookedDownAt < NETWORK_DOWN_MEMORY_MS;
-  return networkLooksDown && isRecent ? DATA_TIMEOUT_DOWN_MS : DATA_TIMEOUT_MS;
-}
-
-/**
- * A document request. The network answer is returned whatever its status: a
- * server 500 is a real answer, and replacing it with a fallback would hide a
- * bug behind a page that blames the connection. Only a thrown fetch or a
- * timeout means "offline". No navigation response is ever cached.
- */
-async function answerNavigation(url, request) {
-  // THE OFFLINE PAGE COMES FROM THE CACHE FIRST. It is pinned to this build and
-  // holds no user state, so there is nothing to gain from asking the network. On
-  // a hung network that ask cost a second full timeout, right after the first one
-  // had already sent the reader here. A missing copy (install not finished) falls
-  // through to the network below.
-  if (url.pathname === OFFLINE_PATH) {
-    const cached = await readOfflinePage();
-    if (cached !== undefined) return cached;
-  }
-  if (navigator.onLine !== false) {
-    try {
-      const response = await fetchWithin(request, navigationTimeoutMs());
-      markNetworkUp();
-      return response;
-    } catch (cause) {
-      // Falls through to the offline answer below.
-      markNetworkDown(cause);
-    }
-  }
-  return answerOffline(url);
-}
-
-async function answerOffline(url) {
-  if (url.pathname === OFFLINE_PATH) {
-    const cached = await readOfflinePage();
-    if (cached !== undefined) return cached;
-    return new Response(LAST_RESORT_HTML, {
-      headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' },
-    });
-  }
-  // The offline page reads `next`, and brings the reader back here.
-  const target = `${OFFLINE_PATH}?next=${encodeURIComponent(url.pathname + url.search)}`;
-  return Response.redirect(new URL(target, self.location.origin).href, 302);
-}
-
-async function readOfflinePage() {
-  const shell = await caches.open(SHELL_CACHE);
-  return shell.match(OFFLINE_PATH, { ignoreSearch: true });
-}
-
-/**
- * A route data request. Never cached. A TypeError from here is what the
- * client's loaders read as "offline", so both the no-network and the too-slow
- * case answer with a network error.
- */
-async function answerData(request) {
-  if (navigator.onLine === false) return Response.error();
-  try {
-    const response = await fetchWithin(request, dataTimeoutMs());
-    markNetworkUp();
-    return response;
-  } catch (cause) {
-    markNetworkDown(cause);
-    return Response.error();
-  }
-}
-
-async function cacheFirst(request) {
+async function answerBuildFile(request) {
   const cache = await caches.open(STATIC_CACHE);
-  const cached = await cache.match(request, { ignoreVary: true });
-  if (cached !== undefined) return cached;
+  const kept = await cache.match(request, { ignoreVary: true });
+  return kept === undefined ? fetch(request) : withIsolation(kept);
+}
 
-  try {
-    const response = await fetch(request);
-    // Only a plain 200 is stored. A 404 or an error page cached under an asset
-    // URL would outlive the fault that produced it.
-    if (response.status === 200 && !response.redirected) {
-      await cache.put(request, response.clone());
-    }
-    return response;
-  } catch {
-    return new Response('', { status: 503, statusText: 'Offline' });
-  }
+/** The reader's own copy of a pack file, else the network. Never stored here: the app decides what stays. */
+async function answerPackFile(url, request) {
+  const kept = await caches.match(url.pathname, { cacheName: BUILD.packs.cache, ignoreVary: true });
+  return kept === undefined ? fetch(request) : withIsolation(kept);
 }
 
 // ---------------------------------------------------------------------------
-// Messages, SKIP_WAITING (update flow) and CLEAR_CACHE
+// Messages
 // ---------------------------------------------------------------------------
 self.addEventListener('message', (event) => {
-  const { data } = event;
-  if (!data || !data.type) return;
-
-  if (data.type === 'SKIP_WAITING') {
-    self.skipWaiting();
-  }
-
-  // Kept so a page still running the old sign-out code does not break. No user
-  // HTML is cached any more, so there is nothing to clear except the leftovers
-  // of the older `pages-*` caches. The build files and the offline page are
-  // not user data and stay.
-  if (data.type === 'CLEAR_CACHE') {
-    event.waitUntil(deleteLegacyPageCaches());
-  }
+  const type = event.data?.type;
+  if (type === 'SKIP_WAITING') self.skipWaiting();
+  // A page that still runs old sign-out code asks for this. No reader's HTML is
+  // kept any more, so only the leftovers of the first versions can go.
+  if (type === 'CLEAR_CACHE') event.waitUntil(deleteLegacyPageCaches());
 });
 
 async function deleteLegacyPageCaches() {

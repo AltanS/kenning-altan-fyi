@@ -22,16 +22,18 @@
  * device. Two rows lead out of it, `/account` and `/settings`, and that is the
  * whole of it.
  *
- * IT READS THE ROOT LOADER, NOT A SESSION. `userEmail` is a label for the
- * chrome and nothing more; every real gate re-reads the user on the server. It
- * comes from `root` rather than from a layout loader so it survives the
- * offline fallback in `root.tsx` unchanged.
+ * IT READS `GET /api/me`, NOT A SESSION. The address is a label for the chrome
+ * and nothing more; every real gate re-reads the user on the server. Until the
+ * server has answered, and offline, the signed-in hint says which door to show,
+ * and the line for the address is left out.
  */
 import { useTranslation } from 'react-i18next';
-import { useRouteLoaderData, useSubmit } from 'react-router';
+import { useSubmit } from 'react-router';
 import { LogIn, LogOut, Settings, User } from 'lucide-react';
 
 import { Link } from '#app/components/link';
+import { useEffectiveUserId } from '#app/hooks/use-effective-user-id';
+import { useMe } from '#app/hooks/use-me';
 import { isTheme, THEME_OPTIONS, useThemePreference } from '#app/hooks/use-theme-preference';
 import {
   DEFAULT_LANGUAGE,
@@ -71,7 +73,7 @@ export type AvatarMenuDoor = 'sign-in' | 'sign-out';
  * required for every search (AGENTS.md), so the answer here is the signed-in
  * question and nothing else.
  *
- * @param isSignedIn - whether the root loader named an account for this request.
+ * @param isSignedIn - whether this browser has an account, as far as the page knows.
  */
 export function resolveAvatarMenuDoor({ isSignedIn }: { isSignedIn: boolean }): AvatarMenuDoor {
   if (isSignedIn) return 'sign-out';
@@ -219,13 +221,12 @@ function ThemeRow() {
  * screen reader to pronounce the name that way.
  *
  * NO `preventDefault` HERE, unlike the theme. `selectLanguage` writes the
- * cookie and the localStorage mirror and then reloads the document, so the
- * server re-renders from the new cookie and the page is never half translated.
- * There is no menu left to keep open.
+ * cookie and the localStorage mirror and then reloads the document, so the page
+ * is never half translated. There is no menu left to keep open.
  *
  * NO HYDRATION GATE EITHER. The theme lives in storage the server cannot read;
- * the language is the cookie this very document was rendered from, so the
- * active code is known on the first paint and is marked from the start.
+ * the language is what this very document is in, so the active code is known on
+ * the first paint and is marked from the start.
  */
 function LanguageRow() {
   const { i18n } = useTranslation();
@@ -254,9 +255,10 @@ function LanguageRow() {
 
 export function AvatarMenu() {
   const { t } = useTranslation();
-  const rootData = useRouteLoaderData<{ userEmail: string | null }>('root');
-  const email = rootData?.userEmail ?? null;
-  const door = resolveAvatarMenuDoor({ isSignedIn: email !== null });
+  const me = useMe();
+  const isSignedIn = useEffectiveUserId() !== null;
+  const email = me.status === 'known' ? (me.user?.email ?? null) : null;
+  const door = resolveAvatarMenuDoor({ isSignedIn });
 
   return (
     <DropdownMenu>
@@ -278,11 +280,12 @@ export function AvatarMenu() {
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-64">
-        <IdentityLabel email={email} />
+        {/* Signed in with no answer from the server yet: there is no address to show, and "signed out" would be wrong. */}
+        {(email !== null || !isSignedIn) && <IdentityLabel email={email} />}
 
         <AccountDoor door={door} />
 
-        {email !== null && (
+        {isSignedIn && (
           <DropdownMenuItem asChild className={MENU_ROW}>
             <Link to="/account">
               <User className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />

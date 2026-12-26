@@ -21,7 +21,6 @@
 - [Toast a mutation from an effect, not the render](project_toast_after_client_action.md) — sonner mid-render warns; `t` in deps re-fires on language change
 - [One projection decides the blob's keys](project_one_projection_decides_the_blob_keys.md) — blob-schema.ts must stay free of the token `history`
 - [sync-client schemas pin the document](project_sync_client_schemas_pin_the_document.md) — all four wire schemas exported so a test can parse PROTOCOL.md
-- [root's clientLoader keeps offline mutations alive](project_root_clientloader_offline_revalidation.md) — only a network failure is absorbed
 - [root data's `headers` is an all-undefined method bag on the client](project_root_data_headers_serialized.md) — a fallback cannot return `combineHeaders()`
 - [A public /api/v1 route needs a bearer-guard exemption](project_api_v1_bearer_guard_exemptions.md) — an Express 401 lands before the router
 - [The LLM registry owns the audio call too](project_llm_registry_owns_the_audio_call.md) — use registry.transcribeAudio, fake it with withAudioPort
@@ -126,4 +125,5 @@
 - [Offline shell and sw.js traps](project_kenning_offline_shell_sw_traps.md) — stamp placeholder, kill worker must not unregister, text-scan test pins sw.js
 - [Session cookie slides via the root middleware](project_session_cookie_slides_via_auth_middleware.md) — covers `/`, `.data` and `/api/*`; reads no DB
 - [A dead session pauses sync](project_a_dead_session_pauses_sync.md) — hint is `{userId, pause?}`, 401/412 go through pauseSyncOnAuthFailure, only sign-out clears
+- [Static shell boot order](project_static_shell_boot_order.md) — route modules run before entry.client; report-only policy hits need a DOM listener
 - [root.tsx is testable with a loader hook](project_root_tsx_is_testable_with_a_loader_hook.md) — mock.module cannot mock .css, register tests/support/stub-assets-hooks.mjs

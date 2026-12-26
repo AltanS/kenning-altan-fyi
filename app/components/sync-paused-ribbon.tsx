@@ -16,7 +16,7 @@
  *                  only: offline there is no sign-in to do.
  *   OTHER ACCOUNT  "This device holds another account's data. It is not synced."
  *                  and an "Erase it" button behind a confirmation dialog. Shown
- *                  only for a live root answer that names a different account.
+ *                  only for a live answer that names a different account.
  *
  * THERE IS NO DISMISS CONTROL, on purpose. Each message is resolved by the
  * control beside it, and goes away by itself once it is: signing in as the same
@@ -32,7 +32,7 @@
  */
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useLocation, useRouteLoaderData } from 'react-router';
+import { useLocation } from 'react-router';
 import { CloudOff } from 'lucide-react';
 
 import { Link } from '#app/components/link';
@@ -48,6 +48,7 @@ import {
 } from '#app/components/ui/alert-dialog';
 import { Button, buttonVariants } from '#app/components/ui/button';
 import { useIsOffline } from '#app/hooks/use-is-offline';
+import { useMe } from '#app/hooks/use-me';
 import { useSignedInHint } from '#app/hooks/use-signed-in-hint';
 import { eraseOtherAccountData } from '#app/lib/sync/erase-other-account';
 import { resolvePausedRibbon, signInHref, type PausedRibbonState } from '#app/lib/sync/paused-ribbon-state';
@@ -121,25 +122,20 @@ export function SyncPausedRibbonView({ state, signInHref: signInTo, erasePhase, 
   );
 }
 
-/** The two root fields this ribbon reads. */
-interface RootRibbonData {
-  userId: number | null;
-  isOfflineFallback: boolean;
-}
-
-/** The ribbon wired to the hint, the connectivity flag, the root data and the location. */
+/** The ribbon wired to the hint, the connectivity flag, the server's answer and the location. */
 export function SyncPausedRibbon() {
   const hint = useSignedInHint();
   const isOnline = !useIsOffline();
-  const rootData = useRouteLoaderData<RootRibbonData>('root');
+  const me = useMe();
   const { pathname, search } = useLocation();
   const [erasePhase, setErasePhase] = useState<ErasePhase>('idle');
 
   const state = resolvePausedRibbon({
     hint,
     isOnline,
-    rootUserId: rootData?.userId ?? null,
-    isOfflineFallback: rootData?.isOfflineFallback ?? false,
+    rootUserId: me.status === 'known' ? (me.user?.id ?? null) : null,
+    // No answer yet proves nothing about who is signed in.
+    isOfflineFallback: me.status === 'unknown',
   });
 
   const erase = async (): Promise<void> => {

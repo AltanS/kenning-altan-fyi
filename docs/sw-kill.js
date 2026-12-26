@@ -4,8 +4,13 @@
 //
 // Browsers check /sw.js for a new version on every page load and at least once a
 // day. This file differs from the real worker, so each device installs it, empties
-// every cache this origin holds, and reloads its open pages once. After that the
-// device behaves like a plain website again.
+// the caches of the app, and reloads its open pages once. After that the device
+// behaves like a plain website again.
+//
+// IT KEEPS EVERY CACHE NAMED `packs-*`. Those are the language packs that a reader
+// downloaded on purpose, up to hundreds of megabytes, and they are never what is
+// wrong with a service worker. Everything the reader wrote is in IndexedDB, which
+// this file does not touch either.
 //
 // WHY IT DOES NOT UNREGISTER ITSELF. The app registers /sw.js on every page load
 // (app/lib/service-worker.ts). A worker that removed its own registration would
@@ -20,12 +25,12 @@ self.addEventListener('install', () => {
 });
 
 self.addEventListener('activate', (event) => {
-  event.waitUntil(clearEverythingThenReload());
+  event.waitUntil(clearAppCachesThenReload());
 });
 
-async function clearEverythingThenReload() {
+async function clearAppCachesThenReload() {
   const names = await caches.keys();
-  await Promise.all(names.map((name) => caches.delete(name)));
+  await Promise.all(names.filter((name) => !name.startsWith('packs-')).map((name) => caches.delete(name)));
   await self.clients.claim();
 
   // Each open page loads again from the network. A page that refuses is left alone.

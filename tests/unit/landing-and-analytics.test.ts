@@ -133,7 +133,7 @@ describe('the privacy policy and the tag agree', () => {
   const matomo = readAppFile('app/components/site/matomo.tsx');
 
   it('renders the tag from the root document, gated on the host', () => {
-    assert.match(root, /isAnalyticsEnabled && <Matomo \/>/);
+    assert.match(root, /isAnalyticsEnabled && <Matomo nonce=\{info\.nonce\} \/>/);
     assert.match(matomo, /setSiteId', '19'/);
   });
 

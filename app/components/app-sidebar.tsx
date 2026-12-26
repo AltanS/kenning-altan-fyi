@@ -4,8 +4,9 @@ import {
   DoorOpen,
   Download,
   GraduationCap,
-  History,
+  Layers,
   MessagesSquare,
+  NotebookPen,
   ScrollText,
   Search,
   Settings,
@@ -15,7 +16,7 @@ import {
   UserRound,
   type LucideIcon,
 } from 'lucide-react';
-import { useLocation, useRouteLoaderData } from 'react-router';
+import { useLocation } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { cn } from '#app/lib/utils';
 import { Link } from '#app/components/link';
@@ -23,6 +24,8 @@ import { APP_NAME } from '#app/lib/app-name';
 import { KenningMark } from '#app/components/kenning-mark';
 import { useEffectiveUserId } from '#app/hooks/use-effective-user-id';
 import { useInstallPrompt } from '#app/hooks/use-install-prompt';
+import { useMe } from '#app/hooks/use-me';
+import { TABS, tabOf, type TabId } from '#app/lib/shell/contract';
 import {
   Sidebar,
   SidebarContent,
@@ -39,11 +42,15 @@ import {
 } from '#app/components/ui/sidebar';
 
 /**
- * Where a destination sits in the drawer and the sidebar: with the day-to-day
- * destinations, or in the visually separated footer group that carries the
- * things you set once (Settings, Account).
+ * Where a destination sits in the drawer and the sidebar.
+ *
+ *   `primary`  the three places, which are also the three tabs.
+ *   `earlier`  the screens of before that still hold something of the reader's.
+ *              Each one leaves the catalog when Practice or Notebook has taken
+ *              over what it does.
+ *   `footer`   the things you set once (Settings, Account), below a rule.
  */
-export type NavigationGroup = 'primary' | 'footer';
+export type NavigationGroup = 'primary' | 'earlier' | 'footer';
 
 export type NavigationItem = {
   /**
@@ -56,11 +63,10 @@ export type NavigationItem = {
   icon: React.ComponentType<React.SVGProps<SVGSVGElement>> | LucideIcon;
   group: NavigationGroup;
   /**
-   * Present only for the destinations the mobile tab bar also carries. The
-   * `order` is the tab-bar slot, kept here so the bar and the drawer can never
-   * drift into two different labels for one destination.
+   * Present only for the destinations the mobile tab bar also carries, kept here
+   * so the bar and the drawer can never drift into two labels for one place.
    */
-  tab?: { order: number };
+  tab?: TabId;
   /**
    * Present only for the operator link. `visibleFooterNavigationItems` is the
    * one place this is read, so an ordinary reader and an anonymous visitor
@@ -68,15 +74,14 @@ export type NavigationItem = {
    */
   requiresSuperadmin?: boolean;
   /**
-   * Present on every destination behind the account gate.
+   * Present on every destination that keeps its rows on the server, under an
+   * account.
    *
    * IT DESCRIBES THE DESTINATION, IT DOES NOT GATE IT. The gate is
-   * `accountMiddleware` on `_app.gated.tsx`, on the server, and that is still
-   * the only thing that refuses anybody. This flag exists so the three
-   * navigation surfaces stop OFFERING a signed-out reader six rows that all
-   * end at `/sign-in`: every control on the screen refused them, and the only
-   * way to learn that was to press one, which is the same defect `/welcome`
-   * fixed for the home page.
+   * `authMiddleware` on `_app.gated.tsx`, on the server, and that is still the
+   * only thing that refuses anybody. This flag exists so the sidebar and the
+   * drawer do not OFFER a signed-out reader rows that all end at `/sign-in`.
+   * What lives on the device needs no account and carries no flag.
    */
   requiresAccount?: true;
 };
@@ -87,56 +92,27 @@ export type NavigationItem = {
  * in `bottom-nav.tsx`. A wording or href change lands in one entry and all
  * three move together.
  *
- * The primary entries are equal. This app has no flagship verb, so the tab bar
- * is flat tabs, with no raised centre button.
+ * THREE PLACES: translate something, practise it, look back over it. The tabs and
+ * their addresses are `TABS` of the shell contract. They are equal, with no raised
+ * centre button. Settings is not a place, it is in the avatar menu and the footer.
  *
- * Favourites sits between Lists and History because that is the order the three
- * are made in: a word is answered, kept with one tap, and only later curated or
- * looked back over.
+ * The rows after them are the earlier screens. They stay reachable because they
+ * still hold a reader's words, and they are not tabs.
  */
 export const navigationItems: NavigationItem[] = [
-  { labelKey: 'nav.search', to: '/', icon: Search, group: 'primary', tab: { order: 1 }, requiresAccount: true },
-  {
-    labelKey: 'nav.explain',
-    to: '/explain',
-    icon: MessagesSquare,
-    group: 'primary',
-    tab: { order: 2 },
-    requiresAccount: true,
-  },
-  // The kept explanations, beside Explain because that is where they are made.
-  // No `tab`: a saved-answer list is a place you go back to rather than one you
-  // work in, and the bar is full at five.
-  { labelKey: 'nav.explanations', to: '/explanations', icon: Sparkles, group: 'primary', requiresAccount: true },
-  { labelKey: 'nav.lists', to: '/lists', icon: BookMarked, group: 'primary', tab: { order: 3 }, requiresAccount: true },
-  // Topic rooms, beside Lists because both are collections of words a reader
-  // studies. No `tab`: the bar is full at five.
-  { labelKey: 'nav.rooms', to: '/rooms', icon: DoorOpen, group: 'primary', requiresAccount: true },
-  {
-    labelKey: 'nav.favourites',
-    to: '/favourites',
-    icon: Star,
-    group: 'primary',
-    tab: { order: 4 },
-    requiresAccount: true,
-  },
-  // The fifth and last tab: the bar holds five, and History closes it because a
-  // reader looks back over it after the work of the other four.
-  {
-    labelKey: 'nav.history',
-    to: '/history',
-    icon: History,
-    group: 'primary',
-    tab: { order: 5 },
-    requiresAccount: true,
-  },
-  // No `tab`: the bar holds five already, and a quiz is a place a reader visits
-  // deliberately rather than one they work in on every search (M203).
-  { labelKey: 'nav.quiz', to: '/quiz', icon: GraduationCap, group: 'primary', requiresAccount: true },
+  { labelKey: 'nav.translate', to: '/', icon: Search, group: 'primary', tab: 'translate' },
+  { labelKey: 'nav.practice', to: '/practice', icon: GraduationCap, group: 'primary', tab: 'practice' },
+  { labelKey: 'nav.notebook', to: '/history', icon: NotebookPen, group: 'primary', tab: 'notebook' },
+  { labelKey: 'nav.lists', to: '/lists', icon: BookMarked, group: 'earlier' },
+  { labelKey: 'nav.favourites', to: '/favourites', icon: Star, group: 'earlier' },
+  { labelKey: 'nav.quiz', to: '/quiz', icon: Layers, group: 'earlier' },
+  { labelKey: 'nav.explain', to: '/explain', icon: MessagesSquare, group: 'earlier', requiresAccount: true },
+  { labelKey: 'nav.explanations', to: '/explanations', icon: Sparkles, group: 'earlier', requiresAccount: true },
+  { labelKey: 'nav.rooms', to: '/rooms', icon: DoorOpen, group: 'earlier', requiresAccount: true },
   { labelKey: 'nav.settings', to: '/settings', icon: Settings, group: 'footer' },
   { labelKey: 'nav.account', to: '/account', icon: UserRound, group: 'footer' },
-  // No `tab`: the mobile bar is full at five. Sources is a licence
-  // obligation the reader consults once, not a place they go every day.
+  // Sources is a licence obligation the reader consults once, not a place they
+  // go every day.
   { labelKey: 'nav.attribution', to: '/attribution', icon: ScrollText, group: 'footer' },
   // The operator link, last in the catalog and last in the footer group.
   // `/super` itself is a redirect to `/super/llm` (`routes/super/index-redirect.ts`),
@@ -175,29 +151,24 @@ export const installNavigationAction = {
   icon: Download,
 } satisfies NavigationAction;
 
-/** The day-to-day destinations, in catalog order: the top block of the drawer and the sidebar. */
+/** The three places, in tab order: the top block of the drawer and the sidebar, and the whole tab bar. */
 export const primaryNavigationItems: NavigationItem[] = navigationItems.filter((item) => item.group === 'primary');
 
 /** The separated group at the bottom of the drawer and the sidebar. */
 export const footerNavigationItems: NavigationItem[] = navigationItems.filter((item) => item.group === 'footer');
 
 /**
- * The day-to-day destinations as a reader in this session should actually see
- * them.
+ * The earlier screens as a reader in this session should actually see them.
  *
  * A ROW BEHIND THE ACCOUNT GATE IS DROPPED FOR A SIGNED-OUT READER, not merely
  * dimmed, and the reasoning is `visibleFooterNavigationItems`'s: a row that is
  * in the DOM is a row a keyboard and a screen reader can reach, and reaching it
- * only leads to `/sign-in`. Signed out, this answers an empty list today,
- * because every primary destination needs an account; that is a fact about the
- * catalog rather than a shortcut, so the filter is written out and stays
- * correct if a public destination is ever added.
+ * only leads to `/sign-in`.
  *
- * @param isSignedIn - the root loader's `userId`, read as a presence check. A
- *   display convenience: `accountMiddleware` is the actual gate.
+ * @param isSignedIn - a display convenience: `authMiddleware` is the actual gate.
  */
-export function visiblePrimaryNavigationItems(isSignedIn: boolean): NavigationItem[] {
-  return primaryNavigationItems.filter((item) => item.requiresAccount !== true || isSignedIn);
+export function visibleEarlierNavigationItems(isSignedIn: boolean): NavigationItem[] {
+  return navigationItems.filter((item) => item.group === 'earlier' && (item.requiresAccount !== true || isSignedIn));
 }
 
 /**
@@ -209,67 +180,40 @@ export function visiblePrimaryNavigationItems(isSignedIn: boolean): NavigationIt
  * the DOM. Both the sidebar and the mobile drawer read this instead of
  * `footerNavigationItems` directly, so the two surfaces cannot drift.
  *
- * @param isSuperadmin - the root loader's `isSuperadmin`, itself a display
+ * @param isSuperadmin - what `GET /api/me` says, itself a display
  *   convenience: `superadminMiddleware` is what actually gates `/super/*`.
  */
 export function visibleFooterNavigationItems(isSuperadmin: boolean): NavigationItem[] {
   return footerNavigationItems.filter((item) => !item.requiresSuperadmin || isSuperadmin);
 }
 
-/**
- * The mobile tab bar's destinations, in bar order. Derived rather than
- * re-listed, so the bar cannot label a destination differently from the drawer.
- */
-export const tabNavigationItems: NavigationItem[] = navigationItems
-  .filter((item) => item.tab !== undefined)
-  .toSorted((a, b) => (a.tab?.order ?? 0) - (b.tab?.order ?? 0));
+/** The address of the tab that owns the URL (`tabOf` of the shell contract), or `null` when no tab does. */
+export function activeTabHref(pathname: string): string | null {
+  const active = tabOf(pathname);
+  return TABS.find((tab) => tab.id === active)?.to ?? null;
+}
 
 /**
- * Which nav item, if any, the current URL belongs to. The longest matching
- * href wins, so a future `/settings/theme` highlights that row rather than
- * both it and `/settings`.
+ * Which row of the sidebar and the drawer the current URL belongs to.
  *
- * The root href needs its own rule. Search lives at `/`, and a plain
- * `startsWith` would mark it active on every page in the app, because every
- * path starts with a slash. `/` therefore matches only when the pathname is
- * exactly `/`, which is what the first branch below expresses.
+ * The longest matching href wins, so a future `/settings/theme` highlights that
+ * row rather than both it and `/settings`. A screen with no row of its own, such
+ * as `/saved` or `/notes`, lights the row of its tab.
+ *
+ * `/` matches only itself: every path starts with a slash.
  *
  * Pure and exported, so the sidebar, the drawer and a unit test share one rule.
  *
  * @param pathname - the current `location.pathname`.
  * @returns the winning item's `to`, or `null` when the URL is outside the catalog.
  */
-export function activeNavigationHref(
-  pathname: string,
-  items: readonly NavigationItem[] = navigationItems,
-): string | null {
-  return items.reduce<string | null>((best, item) => {
+export function activeNavigationHref(pathname: string): string | null {
+  const own = navigationItems.reduce<string | null>((best, item) => {
     const isMatch = item.to === '/' ? pathname === '/' : pathname === item.to || pathname.startsWith(item.to + '/');
     if (!isMatch) return best;
     return best === null || item.to.length > best.length ? item.to : best;
   }, null);
-}
-
-/**
- * Which mobile tab, if any, the current URL belongs to.
- *
- * It differs from `activeNavigationHref` in one place on purpose:
- * `/explanations` and `/explanations/:id` are the saved answers of Explain,
- * and the bar has no tab of its own for them (it is full at five), so they
- * light the Explain tab. The sidebar and the drawer keep the longest-match rule
- * and show the Explanations row.
- *
- * Only tab destinations can win, so `/settings` and `/quiz` highlight nothing.
- *
- * Pure and exported so a unit test can pin it.
- *
- * @param pathname - the current `location.pathname`.
- * @returns the winning tab's `to`, or `null` when no tab owns the URL.
- */
-export function activeTabHref(pathname: string): string | null {
-  const isExplanations = pathname === '/explanations' || pathname.startsWith('/explanations/');
-  if (isExplanations) return '/explain';
-  return activeNavigationHref(pathname, tabNavigationItems);
+  return own ?? activeTabHref(pathname);
 }
 
 /**
@@ -344,19 +288,21 @@ function InstallRow() {
   );
 }
 
+/** Whether to offer the operator link. False until the server has said otherwise. */
+export function useIsSuperadmin(): boolean {
+  const me = useMe();
+  return me.status === 'known' && (me.user?.isAdmin ?? false);
+}
+
 export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
   const { t } = useTranslation();
   const location = useLocation();
   const activeHref = activeNavigationHref(location.pathname);
-  // Read through the root loader, the same source `AccountSlot` reads: a
-  // display convenience, never a gate. See `visibleFooterNavigationItems`.
-  const rootData = useRouteLoaderData<{ isSuperadmin: boolean }>('root');
-  const footerItems = visibleFooterNavigationItems(rootData?.isSuperadmin ?? false);
-  // A PRESENCE CHECK, NEVER A CREDENTIAL. `userId` says which rows are worth
-  // offering; `accountMiddleware` is what refuses anybody. It is the EFFECTIVE
-  // id, so a reader who is still signed in keeps the rows while offline.
-  const userId = useEffectiveUserId();
-  const primaryItems = visiblePrimaryNavigationItems(userId !== null);
+  const footerItems = visibleFooterNavigationItems(useIsSuperadmin());
+  // A PRESENCE CHECK, NEVER A CREDENTIAL. It says which rows are worth offering;
+  // `authMiddleware` is what refuses anybody. It is the EFFECTIVE id, so a reader
+  // who is still signed in keeps the rows while offline.
+  const earlierItems = visibleEarlierNavigationItems(useEffectiveUserId() !== null);
 
   return (
     <Sidebar collapsible="icon" {...props}>
@@ -369,18 +315,22 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
         </div>
       </SidebarHeader>
       <SidebarContent>
-        {/* Absent, not empty, for a signed-out reader: a labelled group with
-            no rows in it is a heading over nothing. */}
-        {primaryItems.length > 0 && (
-          <SidebarGroup>
-            <SidebarGroupLabel>{t('nav.groupLabel')}</SidebarGroupLabel>
-            <SidebarMenu>
-              {primaryItems.map((item) => (
-                <NavigationRow key={item.to} item={item} isActive={activeHref === item.to} />
-              ))}
-            </SidebarMenu>
-          </SidebarGroup>
-        )}
+        <SidebarGroup>
+          <SidebarGroupLabel>{t('nav.groupLabel')}</SidebarGroupLabel>
+          <SidebarMenu>
+            {primaryNavigationItems.map((item) => (
+              <NavigationRow key={item.to} item={item} isActive={activeHref === item.to} />
+            ))}
+          </SidebarMenu>
+        </SidebarGroup>
+        <SidebarSeparator className="mx-0" />
+        <SidebarGroup>
+          <SidebarMenu>
+            {earlierItems.map((item) => (
+              <NavigationRow key={item.to} item={item} isActive={activeHref === item.to} />
+            ))}
+          </SidebarMenu>
+        </SidebarGroup>
       </SidebarContent>
       {/* Settings and Account are things you set once, not places you go every
           day, so they sit below a rule rather than as two more equal rows. */}

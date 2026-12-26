@@ -111,6 +111,31 @@ function buildInfoFilePlugin(stamp: KenningBuildStamp): Plugin {
   };
 }
 
+const I18N_DIRECTORY = resolve(import.meta.dirname, 'app/i18n');
+
+/**
+ * Gives the BROWSER a table of copy that starts empty.
+ *
+ * `catalogs.ts` holds every language, which is right on a server that answers
+ * readers of both. A browser needs one, so in the client build the module is
+ * exchanged for `catalogs.browser.ts`, and `load-language.ts` fills that one.
+ * Without the exchange both languages would sit in the entry file.
+ */
+function oneLanguagePlugin(): Plugin {
+  const everyLanguage = resolve(I18N_DIRECTORY, 'catalogs.ts');
+  const oneLanguage = resolve(I18N_DIRECTORY, 'catalogs.browser.ts');
+  return {
+    name: 'kenning-one-language',
+    enforce: 'pre',
+    applyToEnvironment: (environment) => environment.name === 'client',
+    async resolveId(source, importer, options) {
+      if (!source.endsWith('/catalogs')) return null;
+      const resolved = await this.resolve(source, importer, { ...options, skipSelf: true });
+      return resolved?.id === everyLanguage ? oneLanguage : resolved;
+    },
+  };
+}
+
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
   const hmrPort = env.HMR_PORT ? parseInt(env.HMR_PORT, 10) : 24678;
@@ -128,10 +153,20 @@ export default defineConfig(({ mode }) => {
   const stamp = buildStamp(env.KENNING_BUILD_SHA);
 
   return {
-    plugins: [tailwindcss(), reactRouter(), buildInfoFilePlugin(stamp)],
+    plugins: [oneLanguagePlugin(), tailwindcss(), reactRouter(), buildInfoFilePlugin(stamp)],
     define: {
       __KENNING_BUILD__: JSON.stringify(stamp.build),
+      // The raw value. `app/lib/ai/gates.ts` reads it, and there everything but "preview" means enforced.
+      __KENNING_AI_GATES__: JSON.stringify(env.AI_GATES ?? ''),
     },
+    /**
+     * EVERY WEB WORKER IS ONE FILE WITHOUT IMPORTS. A browser runs such a file as
+     * a classic worker and as a module worker, so both kinds work, and the
+     * service worker has one file to keep per worker. The model workers must be
+     * classic: in a module worker their loader falls back to `eval()`, which the
+     * page's policy forbids.
+     */
+    worker: { format: 'iife' },
     resolve: {
       tsconfigPaths: true,
     },
