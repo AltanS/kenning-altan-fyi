@@ -17,6 +17,7 @@ import type { LearnerSetup } from '../learner/learner-setup';
 import { startCourse } from '../learner/profile-writes';
 import { useLearner } from '../learner/use-learner';
 import { languageName } from '../text/language-name';
+import { planHeadline } from '../text/plan-headline';
 import { dayText } from '../text/reason-text';
 import { countText } from '../text/count-text';
 import { ContentLoading } from '../ui/content-loading';
@@ -27,7 +28,7 @@ import { LanguageSelect } from './language-select';
 import { LookUpButton } from './look-up-button';
 import { PickLanguage } from './pick-language';
 import { PlanCard, PlanHead, TEXT_LINK } from './plan-card';
-import { planLineTexts, planTitle } from './plan-lines';
+import { planLineTexts } from './plan-lines';
 import type { PlanPage } from './read-plan';
 import { storedNote } from './stored-note';
 import { usePlanPage } from './use-plan-page';
@@ -66,10 +67,10 @@ interface Head {
 }
 
 /** What stands over the plan in each state of the day. */
-function useHead({ page, content }: PageProps): Head {
+function useHead({ page }: PageProps): Head {
   const { t, i18n } = useTranslation('practice');
   const { today, dueTomorrow, next } = page;
-  const { state, minutes, day } = today.card;
+  const { state, day } = today.card;
   const steps = today.full.steps.length;
   const waiting = dueTomorrow.words + dueTomorrow.rules;
 
@@ -94,11 +95,8 @@ function useHead({ page, content }: PageProps): Head {
         });
     return { title: t('nothingDueTitle'), note, action: <LookUpButton isMain={false} /> };
   }
-  return {
-    title: planTitle({ today, language: languageName(content.lang, i18n.language), t }),
-    note: t('minutes', { count: minutes }),
-    action: <StartButton page={page} />,
-  };
+  const { title, minutes } = planHeadline({ today, uiLanguage: i18n.language, t });
+  return { title, note: minutes, action: <StartButton page={page} /> };
 }
 
 interface CourseSectionProps extends PageProps {

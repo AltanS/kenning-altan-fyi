@@ -1,9 +1,16 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { I18nextProvider } from 'react-i18next';
+import { MemoryRouter } from 'react-router';
 
+import { StripRow } from '#app/components/page/practice-strip';
+import { planHeadline } from '#app/components/practice/text/plan-headline';
 import { readStripFacts, stripOf, type StripInput } from '#app/lib/page/strip';
 import { isSameValue } from '#app/lib/store/same-value';
 import { learningDay, type DayState, type Today } from '#app/lib/tutor/types';
+import { copy, i18n } from '../practice/helpers';
 import { answer } from '../tutor/events';
 import { DAY, MONDAY, pageStore } from './fixtures';
 
@@ -36,8 +43,8 @@ const ready: StripInput = {
 };
 
 describe('the practice strip', () => {
-  it('says how much is ready', () => {
-    assert.deepEqual(stripOf(ready), { steps: 6, minutes: 3 });
+  it('speaks about the plan of today', () => {
+    assert.equal(stripOf(ready), ready.today);
   });
 
   it('stays away when the reader said "Not today", and comes back on another day', () => {
@@ -56,6 +63,41 @@ describe('the practice strip', () => {
     const first = { ...ready, today: today('first', 3) };
     assert.equal(stripOf({ ...first, items: [{ addedAt: MONDAY }] }), null);
     assert.ok(stripOf(first));
+  });
+});
+
+/** Two new words, each met and asked, and a rule with three exercises: 8 steps. */
+function planned(): Today {
+  const words = ['w:tr:istasyon:en:r', 'w:tr:hesap:en:r'];
+  const itemKey = 's:tr:tr.a1.01';
+  const plan = today('ready', 0);
+  const steps: Today['full']['steps'] = [
+    ...words.map((word) => ({ kind: 'meet-word' as const, itemKey: word })),
+    ...words.map((word) => ({ kind: 'first-recall' as const, itemKey: word })),
+    { kind: 'rule', itemKey, form: 'full' },
+    ...['a', 'b', 'c'].map((exerciseId) => ({ kind: 'exercise' as const, itemKey, exerciseId, why: 'new' as const })),
+  ];
+  return { ...plan, card: { ...plan.card, minutes: 4 }, full: { ...plan.full, steps } };
+}
+
+function rowText(lng: 'en' | 'de'): string {
+  const row = createElement(StripRow, { today: planned(), onHide: () => undefined });
+  const page = createElement(I18nextProvider, { i18n: i18n.cloneInstance({ lng }) }, row);
+  return renderToStaticMarkup(createElement(MemoryRouter, null, page)).replace(/<[^>]+>/gu, ' ');
+}
+
+describe('the words of the strip', () => {
+  it('count what a learner counts, and not the steps', () => {
+    assert.match(rowText('en'), /2 words and 1 rule\s+about 4 minutes/u);
+    assert.match(rowText('de'), /2 Wörter und 1 Regel\s+ungefähr 4 Minuten/u);
+    for (const lng of ['en', 'de'] as const) assert.doesNotMatch(rowText(lng), /8/u);
+  });
+
+  it('are those of the headline of the plan', () => {
+    for (const lng of ['en', 'de'] as const) {
+      const { title, minutes } = planHeadline({ today: planned(), uiLanguage: lng, t: copy('practice', lng) });
+      assert.ok(rowText(lng).includes(title) && rowText(lng).includes(minutes));
+    }
   });
 });
 

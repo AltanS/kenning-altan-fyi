@@ -39,7 +39,7 @@ async function dayOn({ store }: Phone) {
   const { today } = await planPage(store);
   const items = (await store.rows.items.list()).map((item) => ({ addedAt: item.addedAt }));
   const strip = stripOf({ today, isOff: false, hiddenDay: null, items, now: NOW });
-  return { state: today.card.state, steps: today.full.steps.map((step) => JSON.stringify(step)), strip: strip?.steps ?? null };
+  return { state: today.card.state, steps: today.full.steps.map((step) => JSON.stringify(step)), strip: strip?.full.steps ?? null };
 }
 
 /** Some lines of the page, the first line that asks something right and the second one "Show me". */
