@@ -6,6 +6,7 @@ import { newCourseId } from '../assemble';
 import { planDraft } from '../draft';
 import { guessPrice, guessRest, STEP_TOKENS, type Price, type Prices } from '../estimate';
 import { OWN_COURSE_PARTS, ownCourseSchema, type OwnCourse } from '../format';
+import { LISTED_PRICES } from '../listed-prices';
 import type { MakerProblem } from '../problem';
 import { PROMPT_VERSION } from '../prompts';
 import { planOf } from '../rewrite';
@@ -60,7 +61,10 @@ export function createMaker({ router, store: openStore, emit, wait, now, random,
   let key: string | null = null;
   let account: Account = { connected: false };
   let state: MakerState | null = null;
-  let prices: ReadonlyMap<string, Price> = new Map();
+  let prices = LISTED_PRICES;
+  let hasPricesOfToday = false;
+  /** The pair that the page asked a price for last. */
+  let priced: MakerState['models'] | null = null;
   /** The progress of each part, by its place in the plan. */
   let parts = new Map<number, PartProgress>();
   let problem: MakerProblem | null = null;
@@ -72,8 +76,17 @@ export function createMaker({ router, store: openStore, emit, wait, now, random,
   const priceOf = (model: string): Price => prices.get(model) ?? UNKNOWN_PRICE;
   const pricesOf = ({ advanced, fast }: MakerState['models']): Prices => ({ advanced: prices.get(advanced), fast: prices.get(fast) });
 
+  /** Without a key nothing goes to the provider, also not the question what its models cost. */
   async function loadPrices(): Promise<void> {
-    if (prices.size === 0) prices = await router.prices();
+    if (key === null || hasPricesOfToday) return;
+    const today = await router.prices();
+    if (today.size === 0) return;
+    prices = today;
+    hasPricesOfToday = true;
+  }
+
+  function emitPrice(): void {
+    if (priced !== null) emit({ type: 'price', models: priced, price: guessPrice(pricesOf(priced)) });
   }
 
   function statusOf(current: MakerState): RunStatus {
@@ -203,6 +216,9 @@ export function createMaker({ router, store: openStore, emit, wait, now, random,
     account = { connected: true, stayConnected: isKept, warning, ...answer.info };
     await theStore().writeKey(isKept ? candidate : null);
     emitAccount();
+    await loadPrices();
+    emitPrice();
+    emitRun();
   }
 
   async function refresh(): Promise<void> {
@@ -411,8 +427,9 @@ export function createMaker({ router, store: openStore, emit, wait, now, random,
       case 'finish':
         return finish();
       case 'price':
+        priced = command.models;
         await loadPrices();
-        emit({ type: 'price', models: command.models, price: guessPrice(pricesOf(command.models)) });
+        emitPrice();
         return;
       case 'stop':
         isStopped = true;

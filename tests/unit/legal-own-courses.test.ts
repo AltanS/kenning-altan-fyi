@@ -149,7 +149,7 @@ const PRIVACY_CLAIMS: readonly Claim[] = [
   { claim: 'the contract is with OpenRouter', en: /with OpenRouter, not with us/, de: /mit OpenRouter, nicht mit uns/ },
   { claim: 'OpenRouter sees the IP address', en: /your key, your IP address/, de: /Ihren Schlüssel, Ihre IP-Adresse/ },
   { claim: 'OpenRouter passes the texts on', en: /passes these texts on to the company whose model you chose/, de: /gibt diese Texte an die Firma weiter/ },
-  { claim: 'the price list is asked for without an account', en: /prices of the models\. This also happens if you have no account/, de: /Preisen der Modelle\. Das geschieht auch, wenn Sie dort kein Konto haben/ },
+  { claim: 'nothing goes to OpenRouter before the learner connects', en: /Before you connect, nothing goes to OpenRouter/, de: /Bevor Sie eine Verbindung herstellen, wird nichts an OpenRouter übermittelt/ },
   { claim: 'a stored key can be read by a harmful script', en: /harmful script or extension could then read it/, de: /schädliches Skript oder eine Erweiterung könnte ihn dann lesen/ },
   { claim: 'signing out deletes the key', en: /Signing out always deletes the key/, de: /löscht das Abmelden immer/ },
   { claim: 'the key lives on at OpenRouter', en: /At OpenRouter the key stays valid until/, de: /Bei OpenRouter bleibt der Schlüssel gültig, bis/ },

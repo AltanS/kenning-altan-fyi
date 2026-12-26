@@ -56,8 +56,8 @@ import { OPERATOR } from './operator';
  *     key gets past. `tests/unit/no-reader-reaches-a-provider.test.ts` holds it. The
  *     label is `olderAnswer` in `app/components/notebook/note-screen.tsx`.
  *   - section 11, OpenRouter: what is sent, `app/lib/own-course/prompts.ts` and
- *     `worker/openrouter.ts` beside it. The price list goes out as soon as
- *     `usePrice` in `app/components/own-course/use-maker.ts` is on a page. The
+ *     `worker/openrouter.ts` beside it. Before a key is there the prices come from
+ *     `listed-prices.ts`, and `loadPrices` in `worker/maker.ts` asks nothing. The
  *     sign-in: `connect.ts`. The key and the wish: `worker/maker.ts`,
  *     `app/lib/store/maker-store.ts`, `letGo` in `app/lib/store/left-over.ts` and
  *     `forgetMaker` in `client.ts`. Only the worker may reach OpenRouter, and it

@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
+import { LISTED_PRICES } from '#app/lib/own-course/listed-prices';
+import { DEFAULT_MODELS, LIMITS_USD, SHORT_LIST } from '#app/lib/own-course/model-choice';
 import { createMaker, type MakerStore } from '#app/lib/own-course/worker/maker';
 import type { OpenRouter } from '#app/lib/own-course/worker/openrouter';
-import type { MakerEvent, RunView } from '#app/lib/own-course/worker/protocol';
+import { LIMIT_MAX_USD, type MakerEvent, type RunView } from '#app/lib/own-course/worker/protocol';
 import type { MakerState } from '#app/lib/own-course/run';
 import { fakePorts, HAPPY, PART, PLAN, solutions, WISH } from './fixtures';
 
@@ -54,6 +56,7 @@ function setUp(device = memory(), script: Script = HAPPY) {
   const events: MakerEvent[] = [];
   const asked: string[] = [];
   const models: string[] = [];
+  const reached: string[] = [];
   const answers = new Map(Object.entries(script));
   const router: OpenRouter = {
     ask: async ({ step, model }) => {
@@ -62,11 +65,15 @@ function setUp(device = memory(), script: Script = HAPPY) {
       return { ok: true, usd: 0.01, text: JSON.stringify(answers.get(step)) };
     },
     keyInfo: async (key) => {
+      reached.push('keyInfo');
       if (key === 'sk-open') return { ok: true, info: { limitUsd: null, leftUsd: null, endsAt: null } };
       return key === 'sk-good' ? { ok: true, info: { limitUsd: 5, leftUsd: 4, endsAt: null } } : { ok: false, problem: 'key-ended' };
     },
     exchange: async () => null,
-    prices: async () => PRICES,
+    prices: async () => {
+      reached.push('prices');
+      return PRICES;
+    },
   };
   const maker = createMaker({
     router,
@@ -78,7 +85,7 @@ function setUp(device = memory(), script: Script = HAPPY) {
     lock: (work) => work(),
   });
   const run = (): RunView | null => events.findLast((event) => event.type === 'run')?.run ?? null;
-  return { maker, events, asked, models, run, kept: device.kept, device };
+  return { maker, events, asked, reached, models, run, kept: device.kept, device };
 }
 
 async function planned(stay = false, script: Script = HAPPY, limitUsd = 2) {
@@ -190,9 +197,35 @@ describe('the maker', () => {
     assert.doesNotMatch(JSON.stringify(again), /too easy/u);
   });
 
+  it('asks the provider nothing before there is a key, and has a price for our own list', async () => {
+    const { maker, events, reached } = setUp();
+    await maker.handle({ type: 'open', database: 'test' });
+    await maker.handle({ type: 'price', models: DEFAULT_MODELS });
+    const listed = events.at(-1);
+    await maker.handle({ type: 'refresh' });
+
+    assert.ok(listed?.type === 'price' && listed.price !== null && listed.price.partUsd > 0.05);
+    assert.deepEqual(reached, []);
+
+    await maker.handle({ type: 'price', models: MODELS });
+    await maker.handle({ type: 'paste-key', key: 'sk-good', stay: false });
+    const today = events.findLast((event) => event.type === 'price');
+    assert.ok(today?.price !== null, 'the page gets the price of today without asking again');
+    assert.deepEqual(reached, ['keyInfo', 'prices']);
+  });
+
+  it('has a listed price for every model of the short list', () => {
+    for (const { id } of [...SHORT_LIST.advanced, ...SHORT_LIST.fast]) assert.ok(LISTED_PRICES.has(id), id);
+  });
+
+  it('offers no limit that the worker refuses', () => {
+    assert.ok(Math.max(...LIMITS_USD) <= LIMIT_MAX_USD);
+  });
+
   it('names a price before there is a plan, and none for a model it does not know', async () => {
     const { maker, events } = setUp();
     await maker.handle({ type: 'open', database: 'test' });
+    await maker.handle({ type: 'paste-key', key: 'sk-good', stay: false });
 
     await maker.handle({ type: 'price', models: MODELS });
     const known = events.at(-1);

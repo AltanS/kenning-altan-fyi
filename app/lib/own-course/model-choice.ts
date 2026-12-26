@@ -26,7 +26,8 @@ export const SHORT_LIST = {
 
 export const DEFAULT_MODELS: Models = { advanced: SHORT_LIST.advanced[0].id, fast: SHORT_LIST.fast[0].id };
 
-export const LIMITS_USD = [1, 2, 5, 10] as const;
+/** No more than a new key may spend, and the worker refuses more (`LIMIT_MAX_USD`). */
+export const LIMITS_USD = [1, 2, 5] as const;
 export const DEFAULT_LIMIT_USD = 2;
 
 /** What we suggest that a new key may spend, as `startConnect` asks for it. */
