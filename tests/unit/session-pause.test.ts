@@ -6,6 +6,9 @@
  * reason, and NOTHING is deleted. Everything else is not this module's business
  * and must come back `false` so the caller reports or retries it as before.
  *
+ * This is the old sync client's way in. The new one calls `pauseSync`, and
+ * tests/unit/sync/sync-once.test.ts covers it with real answers of a server.
+ *
  * `pauseSyncOnAuthFailure` reads the browser's `localStorage` through the
  * hint module's default, so each case installs an in-memory one on
  * `globalThis` and removes it afterwards.

@@ -74,7 +74,7 @@ import {
   syncedSnapshotSchema,
   toSyncedSnapshot,
   type LocalStoreSnapshot,
-} from '#app/lib/local-store';
+} from '#app/lib/local-store/tinybase';
 import { readLocalSnapshot } from '#app/lib/sync/local-store-bridge';
 
 /**

@@ -41,7 +41,7 @@ import {
   type OutboxRecord,
   type OutboxRunner,
   type SyncAttemptResult,
-} from '#app/lib/local-store';
+} from '#app/lib/local-store/tinybase';
 import type { Store } from 'tinybase';
 
 /** A fixed clock base, so every `nextAttemptAt` below is an exact expected value. */

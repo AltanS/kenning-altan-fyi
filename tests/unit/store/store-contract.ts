@@ -289,6 +289,21 @@ export function describeStoreContract(name: string, openEmpty: OpenEmpty): void 
         await store.device.adopt(4);
       });
 
+      it('gives the next account no deletion, and no row that would win over one of its own', async () => {
+        await store.device.adopt(3);
+        await store.rows.lists.put(list('kept'));
+        await store.rows.lists.put(list('kept', 'Edited twice'));
+        await store.rows.lists.put(list('gone'));
+        await store.rows.lists.remove('gone');
+        assert.equal(await store.device.unsentCount(), 2);
+        await store.device.detach();
+        assert.equal(await store.device.unsentCount(), 1, 'the tombstone would delete a row of the next account');
+        const kept = await store.rows.lists.get('kept');
+        assert.equal(kept?.name, 'Edited twice');
+        assert.equal(kept?.lamport, 0, 'every row of the next account must win');
+        assert.equal((await store.rows.lists.put(list('kept', 'Again'))).lamport, 1);
+      });
+
       it('answers nothing any more after Erase', async () => {
         await store.rows.lists.put(list('a'));
         await store.device.erase();

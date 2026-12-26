@@ -1,157 +1,99 @@
 /**
- * What `/sign-out` does to the device, by whose data the device holds.
+ * Signing out of a device that holds the rows of ANOTHER account: they stay, they stay that account's, and
+ * none of them goes to the account that signs out.
  *
- * The normal branch is unchanged: one last sync, then the session and the hint
- * go and both databases are wiped. The `other-account` branch is the new one.
- * There the stored data is NOT the signing-out account's: syncing it would push
- * one account's lists into another's document, and wiping it would destroy lists
- * the other account never synced. So that branch skips both, keeps the hint, sets
- * the pause to `expired`, and still runs the server action so the cookie goes.
- *
- * The order matters in both branches and is asserted: the server action is LAST
- * because it throws the redirect, and nothing after it runs.
+ * What a sign-out does to the reader's own rows is in tests/unit/store/sign-out-wipe.test.ts.
  */
+import 'fake-indexeddb/auto';
 import { beforeEach, describe, it, mock } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { SyncRequestError } from '#app/lib/sync/sync-error';
+import { list } from './store/fixtures';
+import { installLocalStorage } from './sync/browser';
+import { FakeServer } from './sync/fake-server';
 
-/** What happened, in order. */
-let events: string[] = [];
-
-/** What the stub final sync does besides recording itself. Reset before each test. */
-let onFinalSync: () => void = () => {};
-
-mock.module('#app/lib/local-store', {
-  namedExports: {
-    wipeDeviceStore: () => {
-      events.push('wipe');
-      return Promise.resolve(['translate-primary', 'translate-outbox']);
-    },
-  },
-});
-mock.module('#app/components/account/sync-client', {
-  namedExports: {
-    syncNow: () => {
-      events.push('final-sync');
-      onFinalSync();
-      return Promise.resolve(null);
-    },
-  },
-});
-mock.module('#app/services/session.server', {
-  namedExports: { destroyUserSession: () => Promise.resolve('cookie=') },
-});
-mock.module('#app/lib/report-error', {
-  namedExports: { reportError: () => events.push('report') },
-});
+mock.module('#app/services/session.server', { namedExports: { destroyUserSession: () => Promise.resolve('cookie=') } });
+const reported: unknown[] = [];
+mock.module('#app/lib/report-error', { namedExports: { reportError: (cause: unknown) => void reported.push(cause) } });
 
 const { clientAction } = await import('#app/routes/sign-out');
-const { SIGNED_IN_HINT_KEY, readSignedInHint } = await import('#app/lib/auth/signed-in-hint');
+const { confirmSignedInHint, readDeviceAccount, readSignedInHint, replaceSignedInHint, setSyncPause } = await import(
+  '#app/lib/auth/signed-in-hint'
+);
 const { getSyncSession, setSyncSession } = await import('#app/lib/sync/sync-session');
-const { pauseSyncOnAuthFailure } = await import('#app/lib/sync/session-pause');
+const { appStore } = await import('#app/lib/store/app-store');
 
-/** The map behind the stub `localStorage`. */
-let stored = new Map<string, string>();
+const OWNER = 3;
+const GUEST = 9;
+let server: FakeServer;
+/** Whether the page still had a session when the server action ran. That action throws the redirect, so it has to be last. */
+let sessionAtTheEnd: ReturnType<typeof getSyncSession> | 'not run' = 'not run';
 
-function runClientAction(): Promise<Response> {
+beforeEach(async () => {
+  installLocalStorage();
+  reported.length = 0;
+  sessionAtTheEnd = 'not run';
+  server = new FakeServer();
+  server.cookieUser = GUEST;
+  globalThis.fetch = server.fetch;
+  await appStore.device.adopt(OWNER);
+  await appStore.rows.lists.put(list('a'));
+});
+
+async function signOut(): Promise<void> {
   // SAFETY: `clientAction` reads only `serverAction` from its args.
-  return clientAction({
+  await clientAction({
     serverAction: () => {
-      events.push('server-action');
+      sessionAtTheEnd = getSyncSession();
       return Promise.resolve(new Response(null, { status: 302 }));
     },
   } as never);
 }
 
-beforeEach(() => {
-  events = [];
-  onFinalSync = () => {};
-  stored = new Map<string, string>();
-  Object.defineProperty(globalThis, 'localStorage', {
-    configurable: true,
-    value: {
-      getItem: (key: string) => stored.get(key) ?? null,
-      setItem: (key: string, value: string) => void stored.set(key, value),
-      removeItem: (key: string) => void stored.delete(key),
-    },
-  });
-  setSyncSession({ userId: 3 });
-});
+async function assertStillTheOwners(): Promise<void> {
+  assert.equal(sessionAtTheEnd, null);
+  assert.equal(await appStore.device.owner(), OWNER);
+  assert.equal((await appStore.rows.lists.list()).length, 1);
+  assert.equal(await appStore.device.unsentCount(), 1);
+  assert.deepEqual([...server.accounts.keys()], [], 'no row reached any account');
+  assert.equal(readSignedInHint(), null);
+  assert.deepEqual(readDeviceAccount()?.userId, OWNER);
+  assert.deepEqual(reported, []);
+}
 
-describe('signing out of a device that holds ANOTHER account', () => {
-  beforeEach(() => {
-    stored.set(SIGNED_IN_HINT_KEY, JSON.stringify({ userId: 3, pause: { reason: 'other-account', at: 10 } }));
-  });
-
-  it('skips the final sync and the wipe, and runs only the server action', async () => {
-    await runClientAction();
-    assert.deepEqual(events, ['server-action']);
+describe('signing out of a device that holds the rows of another account', () => {
+  it('sends no request at all when the page knows it', async () => {
+    replaceSignedInHint(OWNER);
+    setSyncPause('other-account');
+    setSyncSession({ userId: GUEST });
+    await signOut();
+    await assertStillTheOwners();
+    assert.deepEqual(server.seen, []);
   });
 
-  it('keeps the hint, naming the account whose data is still here, and records expired', async () => {
-    await runClientAction();
-    const hint = readSignedInHint();
-    assert.equal(hint?.userId, 3);
-    assert.equal(hint?.pause?.reason, 'expired');
+  it('sends no row when only the last sync finds out', async () => {
+    replaceSignedInHint(OWNER);
+    setSyncSession({ userId: OWNER });
+    await signOut();
+    await assertStillTheOwners();
+    assert.equal(server.seen.length, 1, 'the refused one');
   });
 
-  it('drops the in-memory session so nothing syncs mid-redirect', async () => {
-    await runClientAction();
-    assert.equal(getSyncSession(), null);
-  });
-});
-
-describe('signing out of a device that holds the signing-out account', () => {
-  it('syncs once, wipes both databases, clears the hint, and runs the server action last', async () => {
-    stored.set(SIGNED_IN_HINT_KEY, JSON.stringify({ userId: 3 }));
-    await runClientAction();
-    assert.deepEqual(events, ['final-sync', 'wipe', 'server-action']);
-    assert.equal(readSignedInHint(), null);
-    assert.equal(stored.has(SIGNED_IN_HINT_KEY), false);
-    assert.equal(getSyncSession(), null);
+  it('sends no row when the hint is wrong too', async () => {
+    replaceSignedInHint(GUEST);
+    setSyncSession({ userId: GUEST });
+    await signOut();
+    await assertStillTheOwners();
+    assert.deepEqual(server.seen, []);
   });
 
-  it('does the same for an expired pause: the data is this account\'s own', async () => {
-    stored.set(SIGNED_IN_HINT_KEY, JSON.stringify({ userId: 3, pause: { reason: 'expired', at: 10 } }));
-    await runClientAction();
-    assert.deepEqual(events, ['final-sync', 'wipe', 'server-action']);
-    assert.equal(readSignedInHint(), null);
-  });
-
-  it('does the same when there is no hint at all', async () => {
-    await runClientAction();
-    assert.deepEqual(events, ['final-sync', 'wipe', 'server-action']);
-  });
-});
-
-describe('signing out when only the final sync finds the cookie is another account\'s', () => {
-  beforeEach(() => {
-    // The hint carries no pause yet. The real sync client answers a 412 by
-    // pausing sync (`pauseSyncOnAuthFailure`) and then rethrowing.
-    stored.set(SIGNED_IN_HINT_KEY, JSON.stringify({ userId: 3 }));
-    onFinalSync = () => {
-      const refusal = new SyncRequestError({ kind: 'account-mismatch', message: 'account mismatch', status: 412 });
-      pauseSyncOnAuthFailure(refusal);
-      throw refusal;
-    };
-  });
-
-  it('does not wipe, does not clear the hint, and still runs the server action', async () => {
-    await runClientAction();
-    assert.deepEqual(events, ['final-sync', 'server-action']);
-  });
-
-  it('keeps the hint naming the other account and records expired', async () => {
-    await runClientAction();
-    const hint = readSignedInHint();
-    assert.equal(hint?.userId, 3);
-    assert.equal(hint?.pause?.reason, 'expired');
-  });
-
-  it('drops the in-memory session and reports nothing', async () => {
-    await runClientAction();
-    assert.equal(getSyncSession(), null);
-    assert.equal(events.includes('report'), false);
+  it('the next sign-in still finds out whose rows these are', async () => {
+    replaceSignedInHint(OWNER);
+    await signOut();
+    assert.equal(confirmSignedInHint(GUEST), 'other-account');
+    assert.equal(readSignedInHint()?.pause?.reason, 'other-account');
+    await signOut();
+    assert.equal(confirmSignedInHint(OWNER), 'confirmed');
+    assert.deepEqual(readSignedInHint(), { userId: OWNER });
   });
 });

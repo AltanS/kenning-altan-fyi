@@ -36,8 +36,8 @@
 import { mergeEntityMaps, type MergeCandidateMap } from '#app/lib/sync/engine/merge/merge-entities';
 import type { Tombstone } from '#app/lib/sync/engine/merge/types';
 import type { SyncMetaPayload } from '#app/lib/sync/engine/envelope/types';
-import type { SyncedSnapshot } from '#app/lib/local-store';
-import type { LocalFavorite, LocalList, LocalListItem, LocalNote, LocalReviewState, SyncStamp } from '#app/lib/local-store';
+import type { SyncedSnapshot } from '#app/lib/local-store/tinybase';
+import type { LocalFavorite, LocalList, LocalListItem, LocalNote, LocalReviewState, SyncStamp } from '#app/lib/local-store/tinybase';
 
 /** The entity-type tags that appear in tombstones and in namespaced entity keys. */
 export const SYNC_ENTITY_TYPES = {

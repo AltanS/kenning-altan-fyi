@@ -1,53 +1,52 @@
 /**
- * session-pause.ts, what the page does when a sync request is refused because
- * of WHO is asking.
+ * The ways in which sync stops for this device, and none of them deletes anything.
  *
- * Two refusals mean "this device may not sync right now" and neither means
- * "delete anything":
+ *   'expired'        the session is over (401, or a redirect to the sign-in page). The same account signs in
+ *                    again and sync goes on.
+ *   'other-account'  the cookie names somebody else than the rows here belong to (412).
+ *   'signed-out'     the reader signed out. The data stays, for the same account.
  *
- *   - `unauthorized` (401): the session cookie is gone or stale. The data on the
- *     device is still this account's. Sync pauses as `expired`; signing in again
- *     as the same account resumes it.
- *   - `account-mismatch` (412): the cookie names a different account from the
- *     one whose data this page was about to push. Sync pauses as
- *     `other-account`; nothing from one account may reach the other.
- *
- * Before this module the 401 handling lived in `withSignedOutCheck`
- * (`sync-client.ts`), which the scheduler never called, so a dead session
- * repeated its 401 on every focus, `online` and local edit. Every caller that
- * runs a cycle now goes through here.
- *
- * ORDER: the session is cleared first, so no trigger can start another request
- * while the pause is being written, and the pause second. The hint is never
- * cleared here. Only a deliberate sign-out does that (`signed-in-hint.ts`).
+ * The session goes first, so that no trigger starts another request while the pause is written. Then the
+ * hint, which the shell reads. The store keeps a copy, because a page without a hint must not start either.
  */
-import { readSignedInHint, setSyncPause } from '#app/lib/auth/signed-in-hint';
+import { markSignedOut, readSignedInHint, setSyncPause } from '#app/lib/auth/signed-in-hint';
+import { reportError } from '#app/lib/report-error';
+import { appDevice } from '#app/lib/store/app-device';
+import type { Kv, PauseReason } from '#app/lib/store/ports';
 import { isSyncRequestError } from '#app/lib/sync/sync-error';
 import { clearSyncSession } from '#app/lib/sync/sync-session';
 
+export async function pauseSync(reason: PauseReason, kv: Kv = appDevice.store.kv): Promise<void> {
+  clearSyncSession();
+  writeHint(reason);
+  try {
+    await kv.set('syncPause', { reason, at: Date.now() });
+  } catch (cause) {
+    // The hint and the ended session already hold sync back. A store that does not open must not keep
+    // somebody signed in.
+    reportError(cause, { operation: 'sync', step: 'pause' });
+  }
+}
+
+function writeHint(reason: PauseReason): void {
+  if (reason === 'signed-out') {
+    markSignedOut();
+    return;
+  }
+  // The data here is not of the account whose session just ended, so "expired" would say too little.
+  if (reason === 'expired' && readSignedInHint()?.pause?.reason === 'other-account') return;
+  setSyncPause(reason);
+}
+
 /**
- * Pause sync when a failure says this device may not sync.
+ * The same for an error of the old sync client.
  *
- * @param cause Whatever a sync call threw.
- * @returns `true` when the failure was an auth refusal and has been handled, so
- *   the caller must neither report nor retry it. `false` for anything else.
+ * @returns `true` when the failure was about who is asking, and has been handled.
  */
 export function pauseSyncOnAuthFailure(cause: unknown): boolean {
   if (!isSyncRequestError(cause)) return false;
-
-  if (cause.kind === 'unauthorized') {
-    clearSyncSession();
-    // An `other-account` pause is the stronger statement: the data here is not
-    // the account that just lost its session, so a 401 must not downgrade it.
-    if (readSignedInHint()?.pause?.reason !== 'other-account') setSyncPause('expired');
-    return true;
-  }
-
-  if (cause.kind === 'account-mismatch') {
-    clearSyncSession();
-    setSyncPause('other-account');
-    return true;
-  }
-
-  return false;
+  if (cause.kind !== 'unauthorized' && cause.kind !== 'account-mismatch') return false;
+  clearSyncSession();
+  writeHint(cause.kind === 'unauthorized' ? 'expired' : 'other-account');
+  return true;
 }

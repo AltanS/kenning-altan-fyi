@@ -28,7 +28,7 @@ import {
   putLocalList,
   setLanguagePair,
   toSyncedSnapshot,
-} from '#app/lib/local-store';
+} from '#app/lib/local-store/tinybase';
 
 describe('the device language pair', () => {
   it('has no pair before anybody has picked one', async () => {

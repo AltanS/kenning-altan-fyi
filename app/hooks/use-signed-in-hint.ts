@@ -22,9 +22,11 @@
 import { useMemo, useSyncExternalStore } from 'react';
 
 import {
+  parseDeviceAccount,
   parseSignedInHint,
   readRawSignedInHint,
   subscribeSignedInHint,
+  type DeviceAccount,
   type SignedInHint,
 } from '#app/lib/auth/signed-in-hint';
 
@@ -46,4 +48,10 @@ function readServerSnapshot(): string | null {
 export function useSignedInHint(): SignedInHint | null {
   const raw = useSyncExternalStore(subscribeSignedInHint, readSnapshot, readServerSnapshot);
   return useMemo(() => parseSignedInHint(raw), [raw]);
+}
+
+/** Whose rows this device holds, also after a sign-out. Followed in the same way. */
+export function useDeviceAccount(): DeviceAccount | null {
+  const raw = useSyncExternalStore(subscribeSignedInHint, readSnapshot, readServerSnapshot);
+  return useMemo(() => parseDeviceAccount(raw), [raw]);
 }

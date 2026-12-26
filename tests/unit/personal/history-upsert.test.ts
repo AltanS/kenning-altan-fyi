@@ -32,7 +32,7 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import type { Store } from 'tinybase';
 
-import { createPrimaryStore, listHistory, recordSearch, type LocalHistoryEntry } from '#app/lib/local-store';
+import { createPrimaryStore, listHistory, recordSearch, type LocalHistoryEntry } from '#app/lib/local-store/tinybase';
 
 const NOW = 1_760_000_000_000;
 

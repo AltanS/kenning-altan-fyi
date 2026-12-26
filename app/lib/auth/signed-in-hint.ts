@@ -39,16 +39,23 @@
  *   - `confirmSignedInHint`, from the `_app.tsx` confirm effect, when a live
  *     root answer names a user: adopts the first account, clears a pause for the
  *     same account, or pauses for a different one.
- *   - `setSyncPause`, from `pauseSyncOnAuthFailure` (a 401 or a 412 on a sync
- *     request, through the scheduler and `sync-client.ts`) and from
- *     `sign-out.tsx` when the stored data is not the signing-out account's.
- *   - `replaceSignedInHint`, from the erase flow in `sync-paused-ribbon.tsx`,
- *     once the old account's databases are gone.
+ *   - `setSyncPause`, from `session-pause.ts` (a 401 or a 412 on a sync request).
+ *   - `replaceSignedInHint`, from Erase when another account takes the device
+ *     over, once the databases of the old one are gone.
+ *   - `markSignedOut`, from `session-pause.ts`, when the reader signs out. See SIGNED OUT below.
+ *   - `pauseForOwner`, from the sync client, when the store says that its rows
+ *     belong to another account than the hint does. The store is right.
  * WHO CLEARS IT
- *   - `clearSignedInHint`, from `sign-out.tsx`'s normal branch ONLY. A deliberate
- *     sign-out is the one moment a person says they are done with this browser,
- *     and the wipe that goes with it is why the hint goes too. An expired
- *     session, a 401, a 412 and a redirect never clear it.
+ *   - `clearSignedInHint`, from Erase, when the data is gone, and after the
+ *     account was deleted, when the data belongs to nobody. Nothing else.
+ *
+ * SIGNED OUT. The data stays on the device after a sign-out, so the device must
+ * go on saying whose it is, or the next account would get it. But the shell must
+ * draw a signed-out page. So the hint stays with `signedOut: true`,
+ * {@link readSignedInHint} answers `null` for it, and {@link readDeviceAccount}
+ * still names the account. The value also carries an `expired` pause. A tab of
+ * the old build does not know `signedOut`, drops it, and reads a pause. With no
+ * hint, that tab would send this data to whoever signs in next.
  *
  * SSR-SAFE AND NEVER THROWING. `localStorage` does not exist during a server
  * render, and in a browser it can throw on access (blocked storage, a private
@@ -92,6 +99,12 @@ export interface SignedInHint {
   pause?: SyncPause;
 }
 
+/** Whose data this device holds, also after a sign-out. */
+export interface DeviceAccount {
+  userId: number;
+  pause?: { reason: SyncPauseReason | 'signed-out'; at: number };
+}
+
 /** What `confirmSignedInHint` did. */
 export type ConfirmOutcome = 'adopted' | 'confirmed' | 'other-account';
 
@@ -103,7 +116,10 @@ export type ConfirmOutcome = 'adopted' | 'confirmed' | 'other-account';
 const hintSchema = z.object({
   userId: z.number().int().positive(),
   pause: z.object({ reason: z.enum(['expired', 'other-account']), at: z.number() }).optional(),
+  signedOut: z.literal(true).optional(),
 });
+
+type StoredHint = z.infer<typeof hintSchema>;
 
 /** Called after every successful write or clear in this tab. */
 const listeners = new Set<() => void>();
@@ -154,6 +170,12 @@ export function readRawSignedInHint(storage: HintStorage | null = defaultStorage
  * @returns The hint, or `null` when there is none or the text is not a valid hint.
  */
 export function parseSignedInHint(raw: string | null): SignedInHint | null {
+  const stored = parseStoredHint(raw);
+  if (stored === null || stored.signedOut === true) return null;
+  return stored.pause === undefined ? { userId: stored.userId } : { userId: stored.userId, pause: stored.pause };
+}
+
+function parseStoredHint(raw: string | null): StoredHint | null {
   if (raw === null) return null;
   try {
     const parsed = hintSchema.safeParse(JSON.parse(raw));
@@ -174,10 +196,28 @@ export function readSignedInHint(storage: HintStorage | null = defaultStorage())
 }
 
 /**
+ * Whose data this device holds. Unlike {@link readSignedInHint} it also answers after a sign-out.
+ *
+ * @param storage Where to read. Left out, the browser's `localStorage`.
+ */
+export function readDeviceAccount(storage: HintStorage | null = defaultStorage()): DeviceAccount | null {
+  return parseDeviceAccount(readRawSignedInHint(storage));
+}
+
+/** The same from stored text, for `useDeviceAccount`. */
+export function parseDeviceAccount(raw: string | null): DeviceAccount | null {
+  const stored = parseStoredHint(raw);
+  if (stored === null) return null;
+  const { userId, pause, signedOut } = stored;
+  if (pause === undefined) return { userId };
+  return { userId, pause: signedOut === true ? { reason: 'signed-out', at: pause.at } : pause };
+}
+
+/**
  * Store a hint and tell this tab. A write that changes nothing is skipped, and a
  * failed write is ignored.
  */
-function writeHint({ hint, storage }: { hint: SignedInHint; storage: HintStorage | null }): void {
+function writeHint({ hint, storage }: { hint: StoredHint; storage: HintStorage | null }): void {
   if (storage === null) return;
   try {
     const next = JSON.stringify(hint);
@@ -208,7 +248,7 @@ function writeHint({ hint, storage }: { hint: SignedInHint; storage: HintStorage
  * @param storage Where to read and write. Left out, the browser's `localStorage`.
  */
 export function confirmSignedInHint(userId: number, storage: HintStorage | null = defaultStorage()): ConfirmOutcome {
-  const hint = readSignedInHint(storage);
+  const hint = readDeviceAccount(storage);
   if (hint === null) {
     writeHint({ hint: { userId }, storage });
     return 'adopted';
@@ -242,9 +282,30 @@ export function setSyncPause(reason: SyncPauseReason, storage: HintStorage | nul
 }
 
 /**
+ * Say that the reader signed out and the data stays. It changes nothing on a device that holds no account's data.
+ *
+ * @param storage Where to read and write. Left out, the browser's `localStorage`.
+ */
+export function markSignedOut(storage: HintStorage | null = defaultStorage()): void {
+  const account = readDeviceAccount(storage);
+  if (account === null) return;
+  writeHint({ hint: { userId: account.userId, pause: { reason: 'expired', at: Date.now() }, signedOut: true }, storage });
+}
+
+/**
+ * Name the account that the store says its rows belong to, and withhold sync for the one that is signed in.
+ *
+ * @param ownerId The owner in the store.
+ * @param storage Where to write. Left out, the browser's `localStorage`.
+ */
+export function pauseForOwner(ownerId: number, storage: HintStorage | null = defaultStorage()): void {
+  writeHint({ hint: { userId: ownerId, pause: { reason: 'other-account', at: Date.now() } }, storage });
+}
+
+/**
  * Replace the hint with a fresh one for another account, with no pause.
  *
- * ONLY THE ERASE FLOW CALLS THIS, after the old account's databases are gone:
+ * ONLY ERASE CALLS THIS, after the old account's databases are gone:
  * the device then holds nothing, and the account signed in now is the one whose
  * data it will pull.
  *
@@ -258,7 +319,7 @@ export function replaceSignedInHint(userId: number, storage: HintStorage | null 
 /**
  * Forget the hint. A failed delete is ignored.
  *
- * ONLY `sign-out.tsx`'s normal branch calls this. See the header.
+ * ONLY Erase and the end of an account call this. See the header.
  *
  * @param storage Where to delete. Left out, the browser's `localStorage`.
  */

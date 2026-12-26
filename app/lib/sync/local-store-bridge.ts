@@ -30,7 +30,7 @@ import {
   writeMergedSnapshot,
   SCHEMA_VERSION,
   type SyncedSnapshot,
-} from '#app/lib/local-store';
+} from '#app/lib/local-store/tinybase';
 import { SyncRequestError } from '#app/lib/sync/sync-error';
 
 /** Options accepted by the reads here, the same shape every `local-store` function takes — the store defaults to the browser singleton. */
