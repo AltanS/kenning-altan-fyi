@@ -1,0 +1,4 @@
+[
+  {"item":"tr.a1.11.01","answer":"okula gittim","reason":"The solver repeated okula, which stands before the gap. Its answer holds the right option, gittim."},
+  {"item":"tr.a1.11.02","answer":"çok çalıştık","reason":"The solver repeated çok, which stands before the gap. Its answer holds the right option, çalıştık."}
+]

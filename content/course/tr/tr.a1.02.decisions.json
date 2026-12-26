@@ -1,0 +1,10 @@
+[
+  {"item":"tr.a1.02.08","answer":"biraz hastayım","reason":"The solver repeated biraz, which stands before the gap. The app prints hasta there, so the learner types only the ending."},
+  {"item":"tr.a1.02.09","answer":"çok mutluyuz","reason":"The solver repeated çok, which stands before the gap. The app prints mutlu there, so the learner types only the ending."},
+  {"item":"tr.a1.02.10","answer":"Çok kızgınım","reason":"The solver repeated çok, which stands before the gap. The app prints kızgın there, so the learner types only the ending."},
+  {"item":"tr.a1.02.11","answer":"genç","reason":"Wrong: with sen the word needs the ending -sin. The item names this error."},
+  {"item":"tr.a1.02.18","answer":"öğretmenler","reason":"Wrong: this is the plural, teachers. The slot asks for we are, which is -iz. The item names this error."},
+  {"item":"tr.a1.02.19","answer":"doktor","reason":"Wrong: this is the word without an ending. The slot asks for you are, which is -sun."},
+  {"item":"tr.a1.02.20","answer":"annem","reason":"Wrong: this is my mother. The slot asks for I am, which is anneyim. The item names this error."},
+  {"item":"tr.a1.02.21","answer":"arkadaşlar","reason":"Wrong: this is the plural, friends. The slot asks for we are, which is -ız. The item names this error."}
+]

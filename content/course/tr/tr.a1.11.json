@@ -310,7 +310,7 @@
       "id": "tr.a1.11.22", "type": "order",
       "tokens": ["dün", "geç", "biz", "geldik", "eve"],
       "gloss": {"en": "We came home late yesterday.", "de": "Wir sind gestern spät nach Hause gekommen.", "es": "Ayer llegamos tarde a casa."},
-      "accepted": ["Biz dün eve geç geldik.", "Dün biz eve geç geldik.", "Biz dün geç geldik eve.", "Dün eve geç geldik biz.", "Biz eve dün geç geldik."],
+      "accepted": ["Biz dün eve geç geldik.", "Dün biz eve geç geldik.", "Biz dün geç eve geldik.", "Dün biz geç eve geldik.", "Biz dün geç geldik eve.", "Dün eve geç geldik biz.", "Biz eve dün geç geldik."],
       "wrong": []
     },
     {

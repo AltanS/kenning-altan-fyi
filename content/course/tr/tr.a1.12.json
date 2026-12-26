@@ -68,7 +68,7 @@
       "accepted": ["gitmek istiyorum"],
       "wrong": [
         {"answer": "gidiyorum istiyorum", "tag": "tr.want.infinitive"},
-        {"answer": "git istiyorum", "tag": "tr.want.infinitive"},
+        {"answer": "istiyorum", "tag": "tr.want.infinitive"},
         {"answer": "gitmak istiyorum", "tag": "tr.harmony.two"}
       ]
     },
@@ -316,6 +316,7 @@
       "gloss": {"en": "I want to go home.", "de": "Ich möchte nach Hause gehen.", "es": "Quiero ir a casa."},
       "accepted": ["(Ben) eve gitmek istiyorum."],
       "wrong": [
+        {"answer": "(Ben) eve istiyorum.", "tag": "tr.want.infinitive"},
         {"answer": "(Ben) eve gidiyorum istiyorum.", "tag": "tr.want.infinitive"},
         {"answer": "(Ben) eve git istiyorum.", "tag": "tr.want.infinitive"},
         {"answer": "(Ben) ev gitmek istiyorum.", "tag": "tr.case.missing-dat"},
