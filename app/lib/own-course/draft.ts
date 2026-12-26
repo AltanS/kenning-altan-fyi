@@ -28,19 +28,19 @@ const shared = {
     .describe('At most 2 answers that are never counted as a mistake and are not the answer either. The learner reads "says" and tries again. Empty when there is none, and always empty in a "choose".'),
   why: z.string().nullable().describe('One extra sentence in the explanation language, only when the text of the mistake does not explain this answer. Else null.'),
 };
-const hint = z.string().nullable().describe('The base word that belongs into the gap, or a clue. null when the sentence is enough.');
+const hint = z.string().nullable().describe('The base word of the answer in the course language, as a dictionary has it, and nothing else. Never the answer, never a list to pick from, never an instruction. null when there is no base word.');
 const answers = z.array(z.string()).describe('Every right answer, the most natural one first.');
 
 export const itemDraft = z.union([
   z.strictObject({ type: z.literal('choose'), sentence: said('The sentence in the course language with exactly one ___ in it.'), hint, answer: said('The one right option.'), ...shared }),
   z.strictObject({ type: z.literal('gap'), sentence: said('The sentence in the course language with exactly one ___ in it.'), hint, answers, ...shared }),
-  z.strictObject({ type: z.literal('order'), chips: z.array(z.string()).describe('The words of the sentence, 3 to 7 chips. Every answer uses each chip exactly once.'), answers, ...shared }),
+  z.strictObject({ type: z.literal('order'), chips: z.array(z.string()).describe('The words of the sentence, 5 to 7 chips, written as inside the sentence: lower case except names, no final mark. Every answer uses each chip exactly once.'), answers, ...shared }),
   z.strictObject({ type: z.literal('translate'), answers, ...shared }),
 ]);
 
 export const planDraft = z.strictObject({
   answer: z.enum(['course', 'ask', 'refuse']).describe('"course": you can teach this. "ask": the wish can mean two different things. "refuse": it is not about learning this language.'),
-  reply: z.string().nullable().describe('For "ask" one question to the learner, for "refuse" one sentence that says why. In the explanation language. null for "course".'),
+  reply: z.string().nullable().describe('For "ask" one question to the learner, for "refuse" one sentence that says why. In the explanation language, without braces. null for "course".'),
   choices: z.array(z.string()).nullable().describe('For "ask" 2 or 3 short answers to your question, in the explanation language, for the learner to tap. Else null.'),
   title: said('The title in the explanation language, 50 characters or fewer.'),
   goal: said('What the learner can do after the course, one sentence, starting with a verb.'),
@@ -105,6 +105,16 @@ export const rulingDraft = z.strictObject({
       ruling: z.enum(['keep', 'replace', 'drop']).describe('"keep": the exercise is right and the solver is wrong. "replace": write it anew in "item". "drop": it cannot be saved.'),
       because: said('One sentence.'),
       item: itemDraft.nullable().describe('The whole new exercise for "replace", else null.'),
+    }),
+  ),
+});
+
+export const wrongCheckDraft = z.strictObject({
+  said: z.array(
+    z.strictObject({
+      id: z.string(),
+      answer: said('The candidate, exactly as it was given.'),
+      differs: said('What it says differently from the most usual answer, one sentence, or "the same".'),
     }),
   ),
 });

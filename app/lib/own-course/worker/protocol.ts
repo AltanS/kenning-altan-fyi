@@ -6,6 +6,10 @@ import type { MakerProblem } from '../problem';
 import type { CourseWish } from '../prompts';
 import type { MakerState, PartProgress } from '../run';
 
+/** The worker refuses a longer wish, note or answer, and a higher limit, whatever a screen lets through. */
+export const WISH_MAX = 300;
+export const LIMIT_MAX_USD = 5;
+
 export type MakerCommand =
   /** First of all. `database` is the open database of the reader, where the run and a kept key lie. */
   | { type: 'open'; database: string }
@@ -37,7 +41,15 @@ export type MakerCommand =
 
 export type Account =
   | { connected: false }
-  | { connected: true; stayConnected: boolean; limitUsd: number | null; leftUsd: number | null; endsAt: string | null };
+  | {
+      connected: true;
+      stayConnected: boolean;
+      limitUsd: number | null;
+      leftUsd: number | null;
+      endsAt: string | null;
+      /** 'no-limit': the key can spend all of the account, so it is never kept on the device. */
+      warning: 'no-limit' | null;
+    };
 
 export type RunStatus =
   | 'planning'

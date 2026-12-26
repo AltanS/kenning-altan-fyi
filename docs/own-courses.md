@@ -10,11 +10,26 @@ The app stays local-first: our server never calls a model and never sees the wis
 3. **Connect, no key to copy.** OpenRouter's sign-in with PKCE, with a spending limit (5 dollars) and an end (30 days) prefilled. The code comes back to `/settings/connect`. Pasting a key works too.
 4. **The key lives in memory.** OpenRouter's docs say that an app must not store such a key in the browser, because every script of the page could read it. So the default is: it is gone when the tab closes. "Stay connected on this device" is a choice, off at first, with one honest sentence. The key never syncs, is never in an export or a log, and goes on Disconnect, Erase and sign-out.
 5. **Only one worker may leave the house.** The page keeps `connect-src 'self'`. The course maker runs in a worker of its own, whose file has its own policy with `connect-src https://openrouter.ai`. No other script gets that.
-6. **No finished step is paid twice.** A call that is on its way when the tab closes is lost, and paid. The plan is shown first and costs about 2 cents. The learner sees an estimate, may change the wish, then says go. Every finished step is saved on the device at once, so a closed tab goes on where it was. A limit per course (2 dollars) stops the run.
+6. **No finished step is paid twice.** A call that is on its way when the tab closes is lost, and paid. The plan is shown first and costs 3 to 4 cents. The learner sees an estimate, may change the wish, then says go. Every finished step is saved on the device at once, so a closed tab goes on where it was. A limit per course (2 dollars) stops the run.
 7. **One course is one row.** It is stored as a `documents` row of kind `own-course`, at most 60 KB. Sync, export, import and delete come from the store that exists.
 8. **The same lesson screens.** An adapter reads a part as a `Unit`. So the rule card, the exercises, the checker and the review calendar are those of our own courses. New: a line for the situation above an exercise, and the dialogue.
-9. **Without an account at a provider.** "Copy the prompt" gives the open prompt for any chat, "Paste the answer" takes the JSON back. A file works too. All go through the same checks.
-10. **It says what it is.** Every own course shows which model wrote it, what was checked, and that no person has read it, until one has.
+9. **Without an account at a provider.** "Copy the prompt" gives the open prompt for any chat, "Paste the answer" takes the JSON back. A file works too. All go through the same code checks. The prompt asks for 1 or 2 parts, because a chat that writes 4 at once writes them badly. No second reader sees a pasted course, and it says so.
+10. **It says what it is.** Every own course shows which model wrote it, what was checked, and that no person has checked the language. A file or a pasted course can claim any model, so "the file says" stands before the name.
+11. **The worker checks its own commands.** A wish has at most 300 characters and a limit is at most 5 dollars, whatever a screen sends. A key without a spending limit works, with a warning, and is never kept on the device.
+12. **The models refuse two kinds of wish:** one that is not about the language, and one where the course would help to hurt, cheat or harass somebody. The plan offers the nearest course that is fine.
+13. **The hash of the prompts is pinned.** A test fails when a prompt or a description in a schema changes and `PROMPT_VERSION` does not. The version is stored in every course.
+
+## The format
+
+`schema` is 1. Nothing of the format was released before these rules, so there is one form to read (`format.ts`).
+
+- An exercise has the accepted `answers` (up to 16), the named `wrong` ones, and at most 2 `other`: right language with another shade, or not the form that the part practises. An `other` is never a mistake and never the answer. The learner reads its one sentence and tries again. A "choose" has none: the situation must make the other form wrong.
+- `before` is what another person just said. `situation` and `meaning` are in the language of the explanations.
+- `hint` is the base word and nothing else, at most 40 characters. `why` is shown only after a miss that has no name.
+- An exercise id is 6 random letters and digits, made once and never used again. Ids of parts, mistakes and exercises are unique in a course.
+- Written-out patterns: at most 64 for the answers of an exercise, 32 for its wrong answers and 700 for a course. The schema counts them before any check runs.
+- Text of the course language is NFC and in Latin letters. Addresses, handles, long numbers and broken characters are refused.
+- A course over 60 KB loses word lists first, then the last exercises, the dialogue last. What is dropped is counted.
 
 ## On the device
 
@@ -51,35 +66,71 @@ The planner takes the own parts through `ownParts`. Until these are done, no scr
 ## The community
 
 1. **Sharing is a separate act** with an account, and it shows exactly what will be sent. The wish is never sent. A public name is optional.
-2. **Nobody sees a course before the owner of the server has said yes.** States: `waiting`, `public`, `refused` (with a reason that the author can read), `withdrawn`, `taken-down`.
-3. **The server trusts nothing.** It reads the course with the same schema and the same checks as the device, sets `readBy` to null, and refuses a course over 60 KB, a second copy of one that is there, and more than 5 waiting courses per account.
+2. **The owner looks at a waiting course for one thing: abuse. The owner does not check that the language in it is right. The page of every shared course says so, next to who wrote it and what was checked.** Who checks a content before it is public can make it their own (BGH, 12.11.2009, I ZR 166/07). So there is no "I speak this language well" tick in the first version; the column stays and is null. Nobody sees a course before the owner has let it through. States: `waiting`, `public`, `refused`, `withdrawn`, `taken-down`. "Refused" and "taken down" say the reason, and how to object: by mail to the address in the imprint.
+   Before sending, the author says yes to one more sentence: "I made this with the app or wrote it myself. No part is copied from a book or a site." A course with rough words is marked "Has rough words" in the list and on its page, and the owner can set the mark.
+3. **The server trusts nothing.** It reads the course with the same schema and the same checks as the device, keeps who has read it beside the course and per version, and refuses a course over 60 KB, a second copy of one that is there, and more than 5 waiting courses per account.
 4. **Reading needs no account.** The list and a course are public, cacheable and the same for everybody. Adding one copies it to the device. From then on it works offline, and nothing tells the server what the learner does with it.
 5. **A new version** goes through the same door. The old one stays public until then. A learner who has it is asked, and nothing changes by itself.
 6. **Anyone can report** a course or one exercise, also without an account. The owner sees reports on the same page as the waiting courses.
 7. **The author can take it back** at any time. Copies on devices stay. When an account is deleted, its shared courses go too.
-8. **Licence:** open, see the question to the owner.
+8. **Licence:** open, a question for the owner. The review recommends CC0.
+9. **On the shelf:** the same id and version with other content is a copy, with a new id and a `from` that names the old one. A course of a higher `schema` than the build knows is kept as it is, and the screen says "update the app".
 
 ## The steps of one course
 
 | Step | Tier | Input | Output | Then |
 |---|---|---|---|---|
 | Plan | advanced | wish, language, level | `planDraft` | the learner says go, or changes the wish |
-| Write | advanced, one call per part, at the same time | plan, number of the part | `partDraft` | code checks each exercise (`check.ts`) |
+| Write | advanced, one call per part, at the same time | plan, number of the part | `partDraft` | code repairs lone bars and braces, and checks each exercise (`check.ts`) |
 | Solve | fast | exercises without the key | `solverDraft` | code compares with the key |
-| Rule | advanced, only when there are doubts | exercise, what was found | `rulingDraft` | at most 2 rounds, then code drops what still fails |
+| Wrong answers | fast, little thought, first round only | exercises and the named wrong answers, without their labels | `wrongCheckDraft` | every answer that "people do say" is a doubt |
+| Rule | advanced, only when there are doubts | exercise, what was found | `rulingDraft` | at most 2 rounds |
+
+What makes a doubt or a fault:
+
+- **Fault** (the exercise cannot stay as it is): the schema, the checker does not read its own key, a mark of a pattern is left in an answer, bars or braces in the text of an exercise.
+- **Doubt from code:** the same full sentence twice, or one that is an example of the rule; a hint of more than one word, or one that gives the answer; an order exercise with 3 pieces; a capital that shows which piece comes first.
+- **Doubt from the solver:** its first answer is not accepted, any answer of it hits a named wrong answer, or, in a "gap" or "choose", any answer of it would be a plain miss.
+- **Doubt from the third reader:** a named wrong answer that people do say.
+
+The writer rules: keep, replace or drop. After round 2, what code faults is dropped. A "gap" or "choose" that a reader contested twice is dropped too. "keep" is the writer against the second reader alone, so these are counted in `checked.keptAgainst`.
 
 A part with fewer than 8 exercises is written once more, then the course says that the part failed and offers to try it again.
 
+## What the checks prove, and what they do not
+
+**Code proves:** the course has the form of the schema, the checker accepts every key and refuses every named wrong answer, no id is used twice, the size fits.
+
+**The second reader shows:** a fast model that did not see the key answered `solvedBlind` of the exercises with an accepted answer. The practice screens say "solved once" only when that is every exercise. It is one model, once, and not two models of different families.
+
+**Planted errors: the second reader found 55 of 55.** Read this next to the other number: **of 53 right answers beyond the first in the gaps, it named 16 (30 percent).** The planted fault swaps the right answer and a wrong one, and most wrong answers are no words, so any reader finds that. The fault that real courses have is a second right answer that the key lacks. The solver has about one chance in three to show it.
+
+**No check proves:**
+
+- that a fluent person would say every sentence,
+- that the rule card is true, or agrees with the answers. No reader reads the card, the mistake texts, the word list or the dialogue,
+- that a hint or a meaning does not give the answer away in a way that code cannot see,
+- that a part teaches enough,
+- anything about an exercise that the writer replaced, as far as the third reader goes: it reads the first round only. So a wrong form can hide in a new `other`, where it is taught as language,
+- not yet checked at all: a part with fewer than 14 exercises, or types out of order.
+
 ## Measured (2026-12-26)
 
-| Wish | Writer | Cost | Time | Exercises |
-|---|---|---|---|---|
-| the gossip tense (Turkish) | Opus 5.6 | $1.06 | 122 s | 56 of 56 |
-| the gossip tense (Turkish) | Sonnet 5.6 | $0.45 | 101 s | 56 of 56 |
-| die Klatschform (Turkish) | GPT-6.2 Sol | $0.21 | 89 s | 42 of 42 |
-| doch, mal, halt, eben (German) | Sonnet 5.6 | $0.48 | 94 s | 56 of 56 |
-| how to haggle at the bazaar (Turkish) | Sonnet 5.6 | $0.40 | 71 s | 55 of 55 |
+Prompt version 3, writer Sonnet 5.6, both readers Gemini 3.8 Flash:
 
-Planted errors: right and wrong answer swapped in 55 of 154 exercises. The second reader found 55 of 55 with Gemini 3.8 Flash and Mistral 5 Flash and doubted none of the 99 good ones. Haiku 5.5 found 53 and doubted 15.
+| Wish | Level | Cost | Time | Exercises | Solved blind | Kept against the reader |
+|---|---|---|---|---|---|---|
+| the gossip tense (Turkish) | A2 | $0.54 | 2 min | 42 in 3 parts | 41 | 1 |
+| doch, mal, ja, halt (German) | B1 | $0.84 | 3 min | 54 in 4 parts, 2 dropped | 46 | 8 |
+| por and para (Spanish) | A2 | $0.50 | 2 min | 42 in 3 parts | 42 | 0 |
+
+The check of the wrong answers costs under 1 cent for a course with little thought (0.5, 0.8 and 0.4 cents), and 2 to 8 cents with medium thought, which the gossip and the por and para run still used. With little thought it found more that people do say (14 against 4).
+
+What a reading of the three courses still finds:
+
+- A gap with no base word, where more than one verb fits ("cortar" or "partir", "schau mal" or "guck mal", "mach" or "schalt"). A right answer can be called wrong.
+- A "choose" about register where the right option is any adverb at all ("sofort", "immer") and the other two hold the word of the lesson. It is solved without knowing anything.
+- German particles: between `ja`, `doch` and `halt` the "wrong" choice is often a sentence that people say in another mood ("Du kannst ja Italienisch!"). The situation carries the whole difference, and not every situation can.
+
+Earlier runs, prompts of before (56 or 55 exercises): Opus 5.6 as writer $1.06, Sonnet 5.6 $0.40 to $0.48, GPT-6.2 Sol $0.21 for 42. Planted errors: right and wrong answer swapped in 55 of 154 exercises. Gemini 3.8 Flash and Mistral 5 Flash found 55 of 55 and doubted none of the 99 good ones. Haiku 5.5 found 53 and doubted 15.
 A wish that is not about the language is refused, an unclear one gets a question, and commands inside a wish change nothing.
-What this does not prove: that a fluent person would say every sentence.

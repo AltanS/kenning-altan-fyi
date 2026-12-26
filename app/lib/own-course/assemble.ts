@@ -91,13 +91,34 @@ export interface PartInput {
   items: readonly OwnItem[];
 }
 
+/**
+ * A text of the rule card with sound marks. Bars come in pairs and braces close: a text where they do not loses
+ * that mark, because the screen would colour the wrong letters.
+ */
+export function withSoundMarks(text: string): string {
+  const paired = (text.split('|').length - 1) % 2 === 0 ? text : text.replaceAll('|', '');
+  const isClosed = !/[{}]/u.test(paired.replaceAll(/\{[^{}]*\}/gu, ''));
+  return isClosed ? paired : paired.replaceAll(/[{}]/gu, '');
+}
+
+function soundRule({ short, body, table, examples, mixUp }: PartDraft['rule']): PartDraft['rule'] {
+  const side = ({ target, meaning, says }: NonNullable<PartDraft['rule']['mixUp']>['one']) => ({ target: withSoundMarks(target), meaning, says: withSoundMarks(says) });
+  return {
+    short: withSoundMarks(short),
+    body: withSoundMarks(body),
+    table: table === null ? null : { head: table.head.map(withSoundMarks), rows: table.rows.map((row) => row.map(withSoundMarks)) },
+    examples: examples.map(({ target, meaning }) => ({ target: withSoundMarks(target), meaning })),
+    mixUp: mixUp === null ? null : { one: side(mixUp.one), other: side(mixUp.other) },
+  };
+}
+
 function fits<Value>(schema: { safeParse: (value: Value) => { success: boolean } }, value: Value): boolean {
   return schema.safeParse(value).success;
 }
 
 /** null when the part cannot be stored: too few exercises, or a rule that does not fit the file. */
 export function toOwnPart({ number, title, goal, draft, items }: PartInput): OwnPart | null {
-  const { rule } = draft;
+  const rule = soundRule(draft.rule);
   const table = rule.table === null ? null : { head: rule.table.head, rows: rule.table.rows.slice(0, 10) };
   const part = {
     id: `p${number}`,
@@ -110,7 +131,7 @@ export function toOwnPart({ number, title, goal, draft, items }: PartInput): Own
       examples: rule.examples.slice(0, 6),
       mixUp: fits(ownMixUpSchema, rule.mixUp) ? rule.mixUp : null,
     },
-    mistakes: draft.mistakes.slice(0, 8).map(({ id, say }) => ({ id: mistakeId(id), say: say.slice(0, 400) })),
+    mistakes: draft.mistakes.slice(0, 8).map(({ id, say }) => ({ id: mistakeId(id), say: withSoundMarks(say.slice(0, 400)) })),
     words: draft.words.filter((word) => fits(ownWordSchema, word)).slice(0, 16),
     items: items.slice(0, ITEMS_PER_PART.max),
   };
@@ -120,7 +141,9 @@ export function toOwnPart({ number, title, goal, draft, items }: PartInput): Own
 
 /** null when there is none, or when it does not fit the file. */
 export function toOwnDialogue(dialogue: PartDraft['dialogue']): OwnCourse['dialogue'] {
-  return dialogue !== null && fits(ownDialogueSchema, dialogue) ? dialogue : null;
+  if (dialogue === null) return null;
+  const sound = { ...dialogue, lines: dialogue.lines.map((line) => Object.assign({}, line, { text: withSoundMarks(line.text) })) };
+  return fits(ownDialogueSchema, sound) ? sound : null;
 }
 
 export interface CourseInput {

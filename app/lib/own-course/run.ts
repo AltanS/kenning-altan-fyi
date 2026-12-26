@@ -8,13 +8,15 @@
 import { z } from 'zod';
 
 import { EXPLAIN_LANGS, LANGS } from '#app/lib/lang';
+import { expand } from '#app/lib/tutor/check/expand';
+import { normalise } from '#app/lib/tutor/check/normalise';
 import { buildCourse, formatFaults, itemFaults, mistakeId, newItemId, toOwnDialogue, toOwnItem, toOwnPart, withCleanIds } from './assemble';
-import { isNamedWrong, isSolved, toExercise } from './check';
-import { partDraft, planDraft, rulingDraft, solverDraft, type ItemDraft, type PlanDraft } from './draft';
+import { doubtsOf, fullSentence, isNamedWrong, isPlainMiss, isSolved, toExercise } from './check';
+import { partDraft, planDraft, rulingDraft, solverDraft, wrongCheckDraft, type ItemDraft, type PlanDraft } from './draft';
 import { ITEMS_PER_PART, LEVELS, OWN_COURSE_PARTS, ownCourseSchema, type OwnCourse, type OwnItem, type OwnPart } from './format';
 import type { Price } from './estimate';
 import type { MakerProblem } from './problem';
-import { partPrompt, planPrompt, PROMPT_VERSION, rulingPrompt, solverPrompt, solverTask, type Doubt, type Prompt } from './prompts';
+import { partPrompt, planPrompt, PROMPT_VERSION, rulingPrompt, solverPrompt, solverTask, wrongCheckPrompt, type Doubt, type Prompt, type WrongTask } from './prompts';
 import { joinNames, withNewPart, type Rewritten } from './rewrite';
 
 export const makerStateSchema = z.object({
@@ -132,7 +134,7 @@ const ATTEMPTS = 2;
 const PART_VERSIONS = 2;
 const ROUNDS = 2;
 /** About twice the largest answer of the real runs. The limit of a course reserves this much for each call. */
-export const MAX_TOKENS = { plan: 6000, part: 24_000, solve: 8000, rule: 8000 };
+export const MAX_TOKENS = { plan: 6000, part: 24_000, solve: 8000, rule: 8000, wrong: 6000 };
 
 function readAnswer<Schema extends z.ZodType>(schema: Schema, text: string): z.infer<Schema> | null {
   try {
@@ -167,6 +169,11 @@ function createBudget(state: MakerState) {
   };
 }
 
+/** True for a step of the fast tier. */
+function isFast(step: string): boolean {
+  return /^(?:solve|wrong):/u.test(step);
+}
+
 function keyOf(item: ItemDraft): string {
   return item.type === 'choose' ? item.answer : (item.answers[0] ?? '');
 }
@@ -187,7 +194,9 @@ export function createRun(state: MakerState, ports: RunPorts, { isSavedOnly = fa
     try {
       // "Stop" may have come while this call waited for room under the limit.
       if (ports.isStopped()) throw new MakerStop('stopped');
-      const answer = await ports.ask({ step, model, schema: jsonSchema, prompt, effort: 'medium', maxTokens });
+      // The wrong answers are read with little thought: it finds more that people do say, at a tenth of the price.
+      const effort = step.startsWith('wrong:') ? 'low' : 'medium';
+      const answer = await ports.ask({ step, model, schema: jsonSchema, prompt, effort, maxTokens });
       state.spentUsd += answer.usd;
       ports.onSpent();
       return { ...answer, model };
@@ -256,6 +265,47 @@ export function createRun(state: MakerState, ports: RunPorts, { isSavedOnly = fa
     const tell = (step: PartStep): void =>
       report({ step, written: draft.items.length, solved: solved.size, changed: changed.size, leftOut: draft.items.length - items.size, changes: [...changes.values()] });
 
+    /** Exercises that a reader has spoken against once, and closed ones that were spoken against again. */
+    const contested = new Set<string>();
+    const twice = new Set<string>();
+
+    /** The named wrong answers that a third reader says people do say, by the id of the exercise. */
+    async function readWrongAnswers(open: readonly string[]): Promise<Map<string, string[]>> {
+      const tasks: WrongTask[] = open.flatMap((id) => {
+        const item = items.get(id);
+        if (item === undefined || item.wrong.length === 0 || formatFaults(item).length > 0) return [];
+        // Without the options of a "choose": they would tell which answer the course holds to be right.
+        const { options: _options, ...seen } = solverTask(id, item);
+        return [{ ...seen, candidates: item.wrong.flatMap((entry) => expand(entry.answer, wish.lang)) }];
+      });
+      if (tasks.length === 0) return new Map();
+      const step = `wrong:${name}`;
+      const { said } = await call({ step, tier: 'fast', schema: wrongCheckDraft, prompt: wrongCheckPrompt({ wish, tasks }), maxTokens: MAX_TOKENS.wrong });
+      steps.push(step);
+      const hits = new Map<string, string[]>();
+      for (const { id, answer, differs } of said) {
+        const item = items.get(id);
+        if (item === undefined || !open.includes(id)) continue;
+        // Only what the course really calls a mistake: a reader may return another text.
+        if (!isNamedWrong({ exercise: toExercise({ id, item, explainIn: wish.explainIn }), answers: [answer], lang: wish.lang })) continue;
+        hits.set(id, [...(hits.get(id) ?? []), `a third reader says that people do say "${answer}": ${differs}`]);
+      }
+      return hits;
+    }
+
+    /** What code suspects, each exercise against the ones before it and the examples of the card. */
+    function suspicions(open: readonly string[]): Map<string, string[]> {
+      const taken = new Set(draft.rule.examples.map(({ target }) => normalise(target.replaceAll('|', ''), wish.lang)));
+      const found = new Map<string, string[]>();
+      for (const id of open) {
+        const item = items.get(id);
+        if (item === undefined || formatFaults(item).length > 0) continue;
+        found.set(id, doubtsOf({ item, lang: wish.lang, taken }));
+        taken.add(fullSentence(item, wish.lang));
+      }
+      return found;
+    }
+
     /** Asks the second reader and returns what speaks against each exercise. */
     async function solve(open: readonly string[], round: number): Promise<Doubt[]> {
       tell('solving');
@@ -264,8 +314,17 @@ export function createRun(state: MakerState, ports: RunPorts, { isSavedOnly = fa
         return item === undefined ? [] : [solverTask(id, item)];
       });
       const step = `solve:${name}.${round}`;
-      const solutions = await call({ step, tier: 'fast', schema: solverDraft, prompt: solverPrompt({ wish, tasks }), maxTokens: MAX_TOKENS.solve });
+      // The first round also reads the wrong answers and looks for what code can suspect.
+      const [solving, reading] = await Promise.allSettled([
+        call({ step, tier: 'fast', schema: solverDraft, prompt: solverPrompt({ wish, tasks }), maxTokens: MAX_TOKENS.solve }),
+        round === 1 ? readWrongAnswers(open) : Promise.resolve(new Map<string, string[]>()),
+      ]);
+      // Both have ended, so that no answer arrives after the run has said it stopped.
+      if (solving.status === 'rejected') throw solving.reason;
+      if (reading.status === 'rejected') throw reading.reason;
+      const solutions = solving.value;
       steps.push(step);
+      const suspected = round === 1 ? suspicions(open) : new Map<string, string[]>();
       return open.flatMap((id) => {
         const item = items.get(id);
         if (item === undefined) return [];
@@ -274,14 +333,23 @@ export function createRun(state: MakerState, ports: RunPorts, { isSavedOnly = fa
         // The checker runs only on what the file takes, which bounds its work.
         const isStorable = formatFaults(item).length === 0;
         const checked = { exercise: toExercise({ id, item, explainIn: wish.explainIn }), answers, lang: wish.lang };
-        const agrees = isStorable && isSolved(checked) && !isNamedWrong(checked);
-        if (agrees) solved.add(id);
+        // In a closed exercise every answer that would count as a miss is a hole in the key, not only the first.
+        const isClosed = item.type === 'gap' || item.type === 'choose';
+        const unlisted = isStorable && isClosed ? answers.filter((answer) => isPlainMiss({ exercise: checked.exercise, answer, lang: wish.lang })) : [];
+        const agrees = isStorable && isSolved(checked) && !isNamedWrong(checked) && unlisted.length === 0;
+        const third = reading.value.get(id) ?? [];
+        if (agrees && third.length === 0) solved.add(id);
+        if (!agrees || third.length > 0) {
+          if (contested.has(id) && isClosed) twice.add(id);
+          contested.add(id);
+        }
         const found = itemFaults({ id, item, wish, mistakes });
         if (!agrees) {
           given.set(id, answers[0] ?? null);
           found.push(`the second reader answered: ${answers.join(' / ') || 'nothing'}`);
         }
         if (solution?.remark) found.push(`the second reader says: ${solution.remark}`);
+        found.push(...third, ...(suspected.get(id) ?? []));
         return found.length === 0 ? [] : [{ id, item, found: found.join('. ') }];
       });
     }
@@ -292,7 +360,15 @@ export function createRun(state: MakerState, ports: RunPorts, { isSavedOnly = fa
 
     let open = [...items.keys()];
     for (let round = 1; round <= ROUNDS && open.length > 0; round += 1) {
-      const doubts = await solve(open, round);
+      const found = await solve(open, round);
+      // A closed exercise that is contested a second time goes, without a second ruling.
+      for (const { id, item } of found.filter((doubt) => twice.has(doubt.id))) {
+        note(id, item, null, true);
+        items.delete(id);
+        changed.delete(id);
+        solved.delete(id);
+      }
+      const doubts = found.filter((doubt) => !twice.has(doubt.id));
       open = [];
       if (doubts.length === 0) break;
 
@@ -357,8 +433,8 @@ export function createRun(state: MakerState, ports: RunPorts, { isSavedOnly = fa
       keptAgainst: inPart(keptAgainst),
       dialogue: toOwnDialogue(draft.dialogue),
       dropped: draft.items.length - part.items.length,
-      advanced: modelsOf((step) => !step.startsWith('solve:')),
-      fast: modelsOf((step) => step.startsWith('solve:')),
+      advanced: modelsOf((step) => !isFast(step)),
+      fast: modelsOf(isFast),
     };
     report({ step: 'done', solved: made.solvedBlind, changed: made.changed, leftOut: made.dropped });
     return made;
@@ -415,7 +491,7 @@ export function createRun(state: MakerState, ports: RunPorts, { isSavedOnly = fa
               solvedBlind: total('solvedBlind'),
               changed: total('changed'),
               dropped: total('dropped'),
-              checks: ['code', 'solved'],
+              checks: ['code', 'solved', 'wrong-answers'],
               keptAgainst: total('keptAgainst'),
             },
           });
@@ -454,6 +530,6 @@ export function forgetFailedParts(state: MakerState): void {
   const names = new Set(state.failedParts.map((index) => String(index + 1)));
   state.failedParts = [];
   state.answers = Object.fromEntries(
-    Object.entries(state.answers).filter(([step]) => !names.has(/^(?:part|solve|rule):(\d+)\./u.exec(step)?.[1] ?? '')),
+    Object.entries(state.answers).filter(([step]) => !names.has(/^(?:part|solve|wrong|rule):(\d+)\./u.exec(step)?.[1] ?? '')),
   );
 }

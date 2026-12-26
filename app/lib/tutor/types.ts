@@ -82,6 +82,8 @@ interface ItemBase {
   /** One sentence above the exercise, when the meaning alone does not decide the answer. */
   situation?: Both;
   other?: Other[];
+  /** The whole word is typed, although the right answers begin with the hint. */
+  whole?: true;
   /** What the other person said just before, in the course language. */
   before?: { who: string; text: string; meaning: Both };
 }
@@ -161,7 +163,7 @@ export interface ErrorTag {
   say: Both;
 }
 
-export type UnitCheck = 'schema' | 'keys' | 'forms' | 'vocabulary' | 'languagetool' | 'zemberek' | 'blind2' | 'human';
+export type UnitCheck = 'schema' | 'keys' | 'forms' | 'vocabulary' | 'languagetool' | 'zemberek' | 'blind2' | 'solved-once' | 'human';
 
 export interface RuleTable {
   head: Both[];

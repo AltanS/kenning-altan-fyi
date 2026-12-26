@@ -18,8 +18,10 @@ export function toExercise({ id, item, explainIn }: { id: string; item: ItemDraf
   const why = item.why === null ? undefined : { en: item.why, de: item.why };
   const other: Other[] = item.other.map((entry) => ({ answer: entry.answer, says: { en: entry.says, de: entry.says } }));
   const { before } = item;
+  const situation = item.situation === null ? undefined : { en: item.situation, de: item.situation };
   const base = {
     id,
+    situation,
     gloss: { [explainIn]: item.meaning },
     wrong,
     other,
@@ -60,9 +62,21 @@ function structureFaults(exercise: ExerciseItem, lang: Lang): string[] {
   return faults;
 }
 
+/** A mark of a pattern that is left in an answer that was written out, or a mark of the rule card in an exercise. */
+function markFaults(exercise: ExerciseItem, lang: Lang): string[] {
+  const patterns = [...exercise.accepted, ...[...exercise.wrong, ...(exercise.other ?? [])].map((entry) => entry.answer)];
+  const left = patterns.flatMap((pattern) => expand(pattern, lang)).filter((text) => /[()[\]|{}]/u.test(text));
+  const sentence = exercise.type === 'gap' || exercise.type === 'choose' ? [exercise.sentence, exercise.cue] : [];
+  const chips = exercise.type === 'order' ? exercise.tokens : [];
+  const shown = [...sentence, ...chips, ...Object.values(exercise.gloss), exercise.situation?.en, exercise.before?.text];
+  const faults = left.map((text) => `"${text}" still holds a mark of a pattern: brackets cannot be nested, and a bar stands only inside them`);
+  if (shown.some((text) => /[|{}]/u.test(text ?? ''))) faults.push('bars or braces stand in the exercise');
+  return faults;
+}
+
 /** Every fault in plain words. The same words go back to the model that wrote the exercise. */
 export function faultsOf({ exercise, lang, mistakes }: { exercise: ExerciseItem; lang: Lang; mistakes: readonly string[] }): string[] {
-  const faults = structureFaults(exercise, lang);
+  const faults = [...structureFaults(exercise, lang), ...markFaults(exercise, lang)];
   const context = { lang, knownForms: NO_FORMS, nudged: true };
   for (const key of exercise.accepted.flatMap((pattern) => expand(pattern, lang))) {
     const result = checkItem(exercise, key, context);
@@ -80,6 +94,43 @@ export function faultsOf({ exercise, lang, mistakes }: { exercise: ExerciseItem;
     if (result.kind !== 'nudge' || !(result.reason instanceof Object)) faults.push(`the "other" answer "${answer}" counts as right, it is too close to a right one`);
   }
   return faults;
+}
+
+/** The full sentence of an exercise with its first right answer in it, as two exercises are compared. */
+export function fullSentence(item: ItemDraft, lang: Lang): string {
+  const [first = ''] = item.type === 'choose' ? [item.answer] : item.answers;
+  const [answer = ''] = expand(first, lang);
+  const sentence = item.type === 'gap' || item.type === 'choose' ? item.sentence.replace(GAP_MARK, () => answer) : answer;
+  return normalise(sentence, lang);
+}
+
+const wordsOf = (text: string, lang: Lang): string[] => normalise(text, lang).split(' ');
+
+/**
+ * What code can only suspect about an exercise. The writer rules on it, as on a doubt of the second reader.
+ * `taken` holds the full sentences that stand in the part already, in examples or in earlier exercises.
+ */
+export function doubtsOf({ item, lang, taken }: { item: ItemDraft; lang: Lang; taken: ReadonlySet<string> }): string[] {
+  const doubts: string[] = [];
+  if (taken.has(fullSentence(item, lang))) doubts.push('this sentence stands in the part already');
+  if ((item.type === 'gap' || item.type === 'choose') && item.hint !== null) {
+    const hint = wordsOf(item.hint, lang);
+    const [key = ''] = item.type === 'choose' ? [item.answer] : item.answers;
+    if (hint.length > 1) doubts.push('the hint is more than one word');
+    if (wordsOf(key, lang).every((word) => hint.includes(word))) doubts.push('the hint gives the answer away');
+  }
+  if (item.type !== 'order') return doubts;
+  if (item.chips.length === 3) doubts.push('3 chips are too few to put in order');
+  const starts = new Set(item.answers.map((answer) => answer.split(' ')[0]));
+  const [start = ''] = starts;
+  if (starts.size === 1 && /^\p{Lu}/u.test(start) && item.chips.includes(start)) doubts.push(`the capital of the chip "${start}" shows that it comes first`);
+  return doubts;
+}
+
+/** An answer that is neither right nor a named mistake, where the app counts such an answer as a miss. */
+export function isPlainMiss({ exercise, answer, lang }: { exercise: ExerciseItem; answer: string; lang: Lang }): boolean {
+  const result = checkItem(exercise, answer, { lang, knownForms: NO_FORMS, nudged: true });
+  return result.kind === 'verdict' && result.verdict.kind === 'miss' && result.verdict.errorTag === null;
 }
 
 /** True when any answer of the solver, not only the first, is one of the named wrong answers. */

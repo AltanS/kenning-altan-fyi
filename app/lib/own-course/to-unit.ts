@@ -4,7 +4,10 @@
  * An own course is written in ONE explanation language. The screens ask for English or German, so both get that
  * one text.
  */
-import type { Both } from '#app/lib/lang';
+import { lowerCaseFor } from '#app/lib/dictionary/locale-fold';
+import type { Both, Lang } from '#app/lib/lang';
+import { expand } from '#app/lib/tutor/check/expand';
+import { resolveAnswerMode } from '#app/lib/tutor/exercise/answer-mode';
 import type { ErrorTag, ExerciseItem, Unit } from '#app/lib/tutor/types';
 import type { OwnCourse, OwnItem, OwnPart } from './format';
 
@@ -47,6 +50,20 @@ function exerciseOf({ item, unitId, course }: { item: OwnItem; unitId: string; c
   }
 }
 
+/**
+ * With a printed stem the learner types only the ending. When a named wrong answer is the hint itself or does not
+ * begin with the stem, it could not be typed, and the field would tell that an ending is needed.
+ */
+function withField(exercise: ExerciseItem, lang: Lang): ExerciseItem {
+  if (exercise.type !== 'gap') return exercise;
+  const mode = resolveAnswerMode(exercise, lang);
+  if (mode.mode === 'whole') return exercise;
+  const stem = lowerCaseFor(mode.stem, lang);
+  const goesOn = (text: string): boolean => text.length > stem.length && lowerCaseFor(text, lang).startsWith(stem);
+  const isTypable = exercise.wrong.flatMap((entry) => expand(entry.answer, lang)).every(goesOn);
+  return isTypable ? exercise : { ...exercise, whole: true };
+}
+
 export function toUnit(course: OwnCourse, part: OwnPart): OwnUnit {
   const gloss = (text: string) => ({ [course.explainIn]: text });
   const at = course.parts.findIndex((entry) => entry.id === part.id);
@@ -75,8 +92,9 @@ export function toUnit(course: OwnCourse, part: OwnPart): OwnUnit {
       },
       tags: tags.map((tag) => tag.id),
       vocab: [],
-      items: part.items.map((item) => exerciseOf({ item, unitId: id, course })),
-      checks: course.checked.solvedBlind > 0 ? ['schema', 'keys', 'blind2'] : ['schema', 'keys'],
+      items: part.items.map((item) => withField(exerciseOf({ item, unitId: id, course }), course.lang)),
+      // One model solved them, so not "blind2", which means two families. And only when it solved every one.
+      checks: course.checked.solvedBlind === course.parts.reduce((sum, entry) => sum + entry.items.length, 0) ? ['schema', 'keys', 'solved-once'] : ['schema', 'keys'],
     },
   };
 }
