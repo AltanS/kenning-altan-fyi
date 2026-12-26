@@ -160,9 +160,9 @@ describe('the me store', () => {
     page.refuse();
     await page.settled();
     assert.equal(page.questions(), 2);
-    assert.deepEqual(page.store.getSnapshot(), { status: 'known', user: null, goneUserId: READER.id, serverOffsetMs: null });
+    assert.deepEqual(page.store.getSnapshot(), { status: 'known', user: null, goneUserId: READER.id, signUp: null });
     page.signOut();
-    assert.deepEqual(page.store.getSnapshot(), { status: 'known', user: null, serverOffsetMs: null });
+    assert.deepEqual(page.store.getSnapshot(), { status: 'known', user: null, signUp: null });
   });
 
   it('takes the time from an answer of the app, and not from the page of a proxy', async () => {
