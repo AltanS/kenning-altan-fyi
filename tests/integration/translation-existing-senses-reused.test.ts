@@ -114,6 +114,7 @@ describe('a translation run on a headword that already has senses', () => {
 
       const runId = await openRun();
       const summary = await runTranslateHeadword({
+        startedBy: 'owner',
         headwordId,
         from: FROM,
         to: TO,
@@ -185,6 +186,7 @@ describe('a translation run on a headword that already has senses', () => {
 
       const runId = await openRun();
       const summary = await runTranslateHeadword({
+        startedBy: 'owner',
         headwordId,
         from: FROM,
         to: TO,

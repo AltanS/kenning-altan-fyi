@@ -33,6 +33,7 @@ import { getPrimaryStore } from './persist';
 
 /** The target side: one served language, and never `detect`. */
 const targetSchema = z.enum(PAIR_LANGUAGES);
+
 /** The source side: one served language, or the literal that asks for detection. */
 const sourceSchema = z.union([z.literal(DETECT), targetSchema]);
 

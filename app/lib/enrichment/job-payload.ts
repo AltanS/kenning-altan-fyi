@@ -15,18 +15,8 @@
  *   the boundary instead of a silently carried field in a JSONB column that
  *   nobody reads again until it matters.
  *
- * WHY THIS IS ITS OWN MODULE, RATHER THAN LIVING IN `enqueue.server`
- *   Two reasons, and both are load-bearing.
- *
- *   `#app/workflows/types` needs this shape for the workflow's context, and
- *   `enqueue.server` needs `WORKFLOW_TYPES` from that module. Defining the shape
- *   on either of those two sides makes an evaluation cycle, and the loser of a
- *   cycle reads a still-uninitialised binding and throws at module load.
- *
- *   `enqueue.server` reaches the orchestrator, and through it the database pool,
- *   which connects at import. The unit tier runs with no database. Keeping the
- *   payload rules here lets them be tested by a unit test rather than by an
- *   integration test that the pre-push gate never runs.
+ * NOTHING SENDS SUCH A JOB ANY MORE. The worker still knows the shape, for one that
+ * was queued before study notes ended.
  *
  * NO SERVER IMPORTS BELONG HERE.
  */
@@ -44,15 +34,3 @@ export const enrichmentJobPayloadSchema = z.strictObject({
 });
 
 export type EnrichmentJobPayload = z.infer<typeof enrichmentJobPayloadSchema>;
-
-/**
- * The key two identical requests collide on.
- *
- * Every field of the payload is in it, because every field changes the answer: a
- * different direction is different notes, and a different prompt version is a
- * different question. Nothing else belongs in it, for the reason at the top of
- * this file.
- */
-export function enrichmentSingletonKey(payload: EnrichmentJobPayload): string {
-  return `${payload.headwordId}:${payload.from}:${payload.to}:${payload.promptVersion}`;
-}

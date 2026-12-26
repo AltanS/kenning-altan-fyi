@@ -10,28 +10,24 @@
  *   has no database at all. Only the TYPE is imported, so importing this file
  *   opens nothing.
  *
- * A ROW IS BOTH THE RUN RECORD AND THE CACHE, exactly as `phrase_translations`
- * is. `latestExplanationAnswer` is the cache read, and it is asked FIRST, before
- * the state read, so a newer failed attempt cannot hide an answer that already
- * exists.
+ * NO NEW ANSWER IS WRITTEN. The rows from before are still read. The one write that
+ * is left marks a waiting row as ended, in `ended-runs.server.ts`.
  *
  * THE ANSWER IS PARSED ON THE WAY OUT, NOT ASSERTED.
  *   The column is `jsonb`, so Drizzle hands back an unknown document. Asserting
  *   `Explanation` onto it would mean one bad row, written by an older prompt
  *   version or repaired by hand, renders as a card with undefined fields in it.
  *   `explanationSchema.safeParse` is the boundary instead: a row that does not
- *   decode is treated as an answer this installation cannot show, which the
- *   resolver reads as "nothing is coming" and the trigger half may then queue
- *   afresh.
+ *   decode is treated as an answer this installation cannot show, which
+ *   reads as "nothing is coming".
  *
  * IT HOLDS NO READER. No account id, no session id, no device id, and no
  * function here takes one. See the header of `drizzle/schema/explanations.ts`.
  */
 
-import { and, count, desc, eq, gte, inArray, or } from 'drizzle-orm';
+import { and, desc, eq, or } from 'drizzle-orm';
 import { z } from 'zod';
 
-import type { LanguageCode } from '#app/lib/dictionary/detect-language';
 import type { DictionaryDb } from '#app/lib/dictionary/queries.server';
 import type { JsonValue } from '#app/lib/json';
 import { explanationSchema, type Explanation } from '#app/lib/llm/explain-schema';
@@ -181,65 +177,6 @@ function toView(row: ExplanationRow): ExplanationView {
   };
 }
 
-/** Everything a pending explanation row needs at the moment a reader asks. */
-export interface InsertPendingExplanationParams {
-  from: LanguageCode;
-  to: LanguageCode;
-  /** As typed, trimmed. It is what the model is shown. */
-  question: string;
-  /** The folded form, which is the cache key. */
-  questionNormalized: string;
-  promptVersion: number;
-  provider: string;
-  model: string;
-}
-
-/**
- * Open an explanation row, `pending`, before the job is queued.
- *
- * WRITTEN FIRST, ON PURPOSE. The pane resolves its state from the latest row for
- * a key, so a job queued with no row behind it leaves a reader looking at
- * nothing while a model is already answering, and a reload enqueues again. The
- * row is the promise that something is happening.
- *
- * @param db The database handle.
- * @param params The question, the two languages, the prompt version, and the
- *   model that is about to be asked. The model is recorded here rather than by
- *   the job, so the row names the selection at the moment the reader asked even
- *   if an operator switches models while the job waits.
- * @returns The new row's id, which becomes the job payload's `runId`.
- * @throws If the insert returns no row, which would mean a job whose every exit
- *   path writes to an id nothing holds.
- */
-export async function insertPendingExplanation(
-  db: DictionaryDb,
-  params: InsertPendingExplanationParams,
-): Promise<string> {
-  const [row] = await db
-    .insert(explanations)
-    .values({
-      fromLanguageCode: params.from,
-      toLanguageCode: params.to,
-      question: params.question,
-      questionNormalized: params.questionNormalized,
-      promptVersion: params.promptVersion,
-      provider: params.provider,
-      model: params.model,
-      status: 'pending',
-    })
-    .returning({ id: explanations.id });
-
-  if (!row) throw new Error('Failed to open an explanation row');
-  return row.id;
-}
-
-/** Which rows to read: one direction, one folded question. */
-export interface ExplanationKey {
-  from: LanguageCode;
-  to: LanguageCode;
-  questionNormalized: string;
-}
-
 /**
  * The same three parts, with the languages as plain strings.
  *
@@ -263,182 +200,6 @@ function keyCondition(key: ExplanationKeyParts) {
     eq(explanations.toLanguageCode, key.to),
     eq(explanations.questionNormalized, key.questionNormalized),
   );
-}
-
-/**
- * The newest ANSWERED row for one key, or null when there is none.
- *
- * THIS IS THE CACHE READ, AND IT IS THE ONE THAT MAKES THE SECOND READER FREE.
- * It is asked before the state read, so a later failed attempt cannot hide an
- * answer this installation has already paid for.
- */
-export async function latestExplanationAnswer(db: DictionaryDb, key: ExplanationKey): Promise<ExplanationView | null> {
-  const rows = await db
-    .select(EXPLANATION_COLUMNS)
-    .from(explanations)
-    .where(and(keyCondition(key), eq(explanations.status, 'ok')))
-    .orderBy(desc(explanations.createdAt))
-    .limit(1);
-
-  const row = rows[0];
-  return row === undefined ? null : toView(row);
-}
-
-/**
- * The newest row for one key whatever its status, or null when there is none.
- *
- * THE LATEST ROW IS THE STATE, and that is the whole reason this table is append
- * only. A failed run followed by a retry leaves two rows, and the reader's pane
- * must show the retry. Ordering on `created_at` desc is served by
- * `explanations_latest_idx`.
- */
-export async function latestExplanation(db: DictionaryDb, key: ExplanationKey): Promise<ExplanationView | null> {
-  const rows = await db
-    .select(EXPLANATION_COLUMNS)
-    .from(explanations)
-    .where(keyCondition(key))
-    .orderBy(desc(explanations.createdAt))
-    .limit(1);
-
-  const row = rows[0];
-  return row === undefined ? null : toView(row);
-}
-
-/** One row by id, or null. The job body starts here. */
-export async function getExplanation(db: DictionaryDb, id: string): Promise<ExplanationView | null> {
-  const rows = await db.select(EXPLANATION_COLUMNS).from(explanations).where(eq(explanations.id, id)).limit(1);
-  const row = rows[0];
-  return row === undefined ? null : toView(row);
-}
-
-/** How an explain run ends. Every field but `status` is optional, because a refused run has almost none of them. */
-export interface SettleExplanationParams {
-  status: Exclude<ExplainStatus, 'pending'>;
-  /** The parsed document. Only ever passed with `ok`. */
-  answer?: Explanation;
-  error?: string;
-  costUsd?: number | null;
-  latencyMs?: number;
-}
-
-/** The columns one terminal write sets. The shape `settleExplanation` hands to `.set()`. */
-export interface ExplanationTerminalValues {
-  status: Exclude<ExplainStatus, 'pending'>;
-  /** Always written, and null on a run that ended without one. See `explanationTerminalValues`. */
-  error: string | null;
-  finishedAt: Date;
-  answer?: JsonValue;
-  costUsd?: string | null;
-  latencyMs?: number;
-}
-
-/**
- * What a terminal write sets, as a value, so the shape can be asserted without a
- * database.
- *
- * `error` IS ALWAYS WRITTEN, AND THAT IS THE POINT OF THIS FUNCTION. It used to
- * be set only when the caller passed one, which left the previous attempt's
- * message sitting beside a good answer: pg-boss retries a timed-out job on the
- * SAME row, so a run that timed out and then succeeded ended as
- * `status = 'ok'` carrying `error = 'Request timed out after 90019ms'`. Every
- * operator surface that reads the column then reports a failure that did not
- * happen. A terminal write describes how the run ended, so a run that ended with
- * no error says so rather than saying nothing.
- *
- * @param params How the run ended.
- * @param finishedAt When it ended. Passed rather than read, so a test can name
- *   the instant.
- */
-export function explanationTerminalValues(
-  params: SettleExplanationParams,
-  finishedAt: Date,
-): ExplanationTerminalValues {
-  return {
-    status: params.status,
-    error: params.error ?? null,
-    finishedAt,
-    ...(params.answer !== undefined && { answer: params.answer }),
-    // `costUsd` is threaded through even when it is null, because null is a
-    // real answer here: it means the call ran and nothing could price it.
-    ...(params.costUsd !== undefined && { costUsd: params.costUsd === null ? null : params.costUsd.toFixed(6) }),
-    ...(params.latencyMs !== undefined && { latencyMs: params.latencyMs }),
-  };
-}
-
-/**
- * Write an explanation row's terminal status.
- *
- * THE ONE UPDATE THIS TABLE ALLOWS, and the job calls it on EVERY exit path,
- * including the ones an exception takes. A row left `pending` is a reader
- * watching a spinner that will never stop, and no timeout anywhere would clear
- * it: nothing else in the system knows the job is gone.
- */
-export async function settleExplanation(
-  db: DictionaryDb,
-  id: string,
-  params: SettleExplanationParams,
-): Promise<void> {
-  await db
-    .update(explanations)
-    .set(explanationTerminalValues(params, new Date()))
-    .where(eq(explanations.id, id));
-}
-
-/**
- * Drop a pending row that no job will ever finish.
- *
- * THE DEDUPE PATH, AND NOTHING ELSE CALLS IT. The enqueue opens the row before
- * it queues, so a request that turns out to be a duplicate has already written
- * one. Leaving it `pending` would give the pane a run nobody is working on;
- * marking it `failed` would be worse, because the pane reads the LATEST row and
- * would then show a failure while the real job, whose row is older, is still
- * running. Removing it puts the truth back.
- */
-export async function deletePendingExplanation(db: DictionaryDb, id: string): Promise<void> {
-  await db.delete(explanations).where(and(eq(explanations.id, id), eq(explanations.status, 'pending')));
-}
-
-/**
- * How many explain runs this installation has started today, UTC.
- *
- * `pending` AND `ok`, NOT `failed`. The count is what `MAX_EXPLAIN_RUNS_PER_DAY`
- * bounds, and that cap exists to bound how many paid calls a day can make. A
- * failed run produced no answer, so charging the day for it would let a provider
- * outage lock the feature out for everyone. A `pending` run DOES count: it is
- * about to call. `budget` rows are excluded for the same reason as `failed`: a
- * run refused by a cap must not itself consume the cap, or the first refusal of
- * the day would push every later one further out of reach.
- *
- * @param db The database handle.
- * @param at The instant whose UTC day to count. Passed rather than read so the
- *   arithmetic is testable, the same rule `app/lib/abuse/budget.server.ts` uses.
- */
-export async function countExplainRunsToday(db: DictionaryDb, at: Date = new Date()): Promise<number> {
-  const startOfDay = new Date(Date.UTC(at.getUTCFullYear(), at.getUTCMonth(), at.getUTCDate()));
-  const [row] = await db
-    .select({ total: count() })
-    .from(explanations)
-    .where(and(gte(explanations.createdAt, startOfDay), inArray(explanations.status, ['pending', 'ok'])));
-  return row?.total ?? 0;
-}
-
-/**
- * The most recent explanation rows, newest first.
- *
- * THE OPERATOR'S HALF, the same question `listPhraseRuns` answers for a
- * sentence. There are three run tables now, and an operator asking "what did we
- * spend on" wants all of them.
- *
- * @param db The database handle.
- * @param limit How many rows to return.
- */
-export async function listExplainRuns(db: DictionaryDb, limit: number): Promise<ExplanationView[]> {
-  const rows = await db
-    .select(EXPLANATION_COLUMNS)
-    .from(explanations)
-    .orderBy(desc(explanations.createdAt))
-    .limit(limit);
-  return rows.map(toView);
 }
 
 /**

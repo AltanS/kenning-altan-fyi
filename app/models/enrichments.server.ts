@@ -147,53 +147,6 @@ export async function listCachedEnrichments(
   return views;
 }
 
-/**
- * The sense ids that already hold an `ok` row for this key.
- *
- * This is the skip list the workflow builds its batch from, so it deliberately
- * does NOT parse `output`: a row that exists but cannot be read is still a row
- * that was paid for, and re-enriching it would collide with the cache key
- * anyway.
- *
- * @param db The database handle.
- * @param key The headword, direction, model and prompt version to read for.
- * @returns The distinct sense ids already covered.
- */
-export async function listEnrichedSenseIds(
-  db: DictionaryDb,
-  key: EnrichmentCacheKey,
-): Promise<string[]> {
-  const rows = await db
-    .selectDistinct({ senseId: enrichments.senseId })
-    .from(enrichments)
-    .where(matchesKey(key));
-
-  return rows.map((row) => row.senseId);
-}
-
-/**
- * Whether the NEWEST attempt at this key failed.
- *
- * WHY THE NEWEST ROW AND NOT "ANY FAILURE".
- *   Failures are appended, never updated, so a key that failed once and then
- *   succeeded still carries the old `failed` row forever. Asking whether any
- *   failure exists would therefore mark a perfectly enriched entry as broken.
- *   The newest row is the current fact: a retry that succeeded lands after the
- *   failure it replaces, and a retry that failed again lands after the first
- *   failure.
- *
- * The status is read raw rather than parsed, because the check constraint on
- * the column already pins it to `ok` or `failed`.
- *
- * @param db The database handle.
- * @param key The headword, direction, model and prompt version to read for.
- * @returns `true` when the latest row for the key is a failure.
- */
-export async function latestAttemptFailed(db: DictionaryDb, key: EnrichmentCacheKey): Promise<boolean> {
-  const latest = await latestAttempt(db, key);
-  return latest !== null && latest.failed;
-}
-
 /** The newest attempt at a key: whether it failed, and when it landed. */
 export interface LatestAttempt {
   failed: boolean;
@@ -233,71 +186,6 @@ export async function latestAttempt(db: DictionaryDb, key: EnrichmentCacheKey): 
   const row = rows[0];
   if (row === undefined) return null;
   return { failed: row.status === 'failed', at: row.createdAt };
-}
-
-/** One successful attempt, as the workflow reports it. */
-export interface RecordEnrichmentParams {
-  senseId: string;
-  headwordId: string;
-  from: LanguageCode;
-  to: LanguageCode;
-  provider: string;
-  model: string;
-  promptVersion: number;
-  output: EnrichmentSenseOutput;
-  /** `null` when the client's pricing table does not cover the model that ran. */
-  costUsd: number | null;
-  latencyMs: number;
-}
-
-/**
- * `cost_usd` is `numeric`, and Drizzle carries numerics as STRINGS in both
- * directions, because a Postgres numeric holds values a JavaScript number
- * cannot represent exactly. The workflow measures cost as a number, so the
- * conversion happens here, once, at six decimal places to match the column's
- * scale. Handing the number straight to Drizzle would be a type error, and
- * rounding it anywhere else would round it twice.
- */
-function toNumericColumn(costUsd: number | null): string | null {
-  return costUsd === null ? null : costUsd.toFixed(6);
-}
-
-/**
- * Write one successful row.
- *
- * IDEMPOTENT ON THE CACHE KEY: A CONCURRENT WINNER IS NOT AN ERROR.
- *   `onConflictDoNothing` swallows a collision with the partial unique index,
- *   and that is correct rather than merely convenient. A collision means two
- *   workers ran the same sense, in the same direction, on the same model, under
- *   the same prompt version, and therefore produced the same cache entry. The
- *   row that landed first is as good as the one that lost, so there is nothing
- *   to repair and nothing to report. Throwing here would turn a harmless race
- *   into a failed workflow run.
- *
- * @param db The database handle.
- * @param params The sense, the direction, the model, and what it answered.
- */
-export async function recordEnrichment(
-  db: DictionaryDb,
-  params: RecordEnrichmentParams,
-): Promise<void> {
-  await db
-    .insert(enrichments)
-    .values({
-      senseId: params.senseId,
-      headwordId: params.headwordId,
-      fromLanguageCode: params.from,
-      toLanguageCode: params.to,
-      provider: params.provider,
-      model: params.model,
-      promptVersion: params.promptVersion,
-      status: 'ok',
-      output: params.output,
-      error: null,
-      costUsd: toNumericColumn(params.costUsd),
-      latencyMs: params.latencyMs,
-    })
-    .onConflictDoNothing();
 }
 
 /** One failed attempt, as the workflow reports it. */

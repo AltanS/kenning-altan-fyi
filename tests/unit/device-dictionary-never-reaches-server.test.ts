@@ -6,9 +6,8 @@
  * only thing that keeps the product clear of a share-alike duty is that the
  * server never fetches, stores, proxies or serves any of it. This file is the
  * single named tripwire for that rule. `local-dictionary-store.test.ts` and
- * `device-dictionary-hit-stays-local.test.ts` hold narrower checks on the same
- * ground, and a short overlap with them is fine: this is the one a reviewer is
- * pointed at.
+ * `page/record.test.ts` hold narrower checks on the same ground, and a short
+ * overlap with them is fine: this is the one a reviewer is pointed at.
  *
  * EVERY FAILURE NAMES THE RULE. If one of these fails, fix the code that
  * crossed the line. Do not loosen the test to make the build green.
@@ -18,8 +17,8 @@
  *   2. Nothing under `app/lib/local-dictionary/` imports a server module, the
  *      database, TinyBase, Dexie or a synced store (both stores sync to the server).
  *   3. Outside that directory, only an explicit list of files may import it.
- *   4. The history recorder, the favourite star and the local store never name
- *      the device dictionary, so a hit cannot be handed to them.
+ *   4. The module that writes a reader's words and searches, and the local store,
+ *      never name the device dictionary, so a hit cannot be handed to them.
  *   5. No route reads the `device-dict` cookie itself. Routes ask the gate
  *      module, which answers yes or no for one direction.
  *   6. `package.json` gains no SQLite package, and Dexie stays out of the engine
@@ -61,10 +60,8 @@ const ENGINE_DIRECTORY = 'app/lib/local-dictionary';
 /**
  * The files outside the engine directory that may import it.
  *
- * Derived from the repo on 2026-10-07: the settings card, the hit card, and the
- * search screen that hosts the hook. `translation-pane.tsx` and
- * `device-dictionary-gate.ts` do not import the engine, and must not: the gate
- * reads the cookie, never the store.
+ * The settings card, the planner of offline search, and the two modules of the page
+ * that ask the file for a word.
  *
  * `app/lib/offline/plan-on-device.ts` joined on 2026-10-09 with offline search.
  * It is the one door the search route's client loader uses to PICK A DIRECTION
@@ -74,18 +71,13 @@ const ENGINE_DIRECTORY = 'app/lib/local-dictionary';
  */
 const ENGINE_IMPORTERS = new Set([
   'app/components/personal/device-dictionary-card.tsx',
-  'app/components/device-dictionary-hit.tsx',
-  'app/components/search-panes.tsx',
   'app/lib/offline/plan-on-device.ts',
   'app/lib/page/device-entry.ts',
   'app/lib/page/device-services.ts',
 ]);
 
-/** The two components that carry what a reader searched for, and so must never be handed a hit. */
-const HIT_FREE_COMPONENTS = [
-  'app/components/personal/record-search.tsx',
-  'app/components/personal/favorite-toggle.tsx',
-] as const;
+/** What writes the rows of a reader, which sync, and so must never read the dictionary itself. */
+const HIT_FREE_MODULES = ['app/lib/page/record.ts'] as const;
 
 /** Package names that would put a SQL engine or a second IndexedDB wrapper in the dependency list. */
 const FORBIDDEN_PACKAGE = /sqlite|sql\.js|better-sqlite|wa-sqlite|idb(-keyval)?$/;
@@ -312,7 +304,7 @@ describe('the device dictionary never reaches the server', () => {
       localStoreFiles.length > 0,
       `walked no files under ${LOCAL_STORE_DIRECTORY}, so check 4 would pass over nothing.\n${RULE}`,
     );
-    for (const file of [...HIT_FREE_COMPONENTS, ...ENGINE_IMPORTERS]) {
+    for (const file of [...HIT_FREE_MODULES, ...ENGINE_IMPORTERS]) {
       assert.ok(existsSync(`${REPO_ROOT}${file}`), `${file} does not exist. A rename must be noticed here.\n${RULE}`);
     }
   });
@@ -368,12 +360,12 @@ describe('the device dictionary never reaches the server', () => {
   });
 
   // Check 4.
-  for (const file of HIT_FREE_COMPONENTS) {
+  for (const file of HIT_FREE_MODULES) {
     it(`${file} does not name the device dictionary`, () => {
       assert.equal(
         namesDeviceDictionary(read(file)),
         false,
-        `${file} names the device dictionary. This component carries a search to the server or the sync blob, so a ` +
+        `${file} names the device dictionary. What this module writes is synced, so a ` +
           `hit must never be handed to it.\n${RULE}`,
       );
     });
@@ -473,12 +465,6 @@ describe('the device dictionary never reaches the server', () => {
     it('the door reports a failure without the query', () => {
       const code = stripComments(read('app/lib/offline/plan-on-device.ts'));
       assert.match(code, /reportError\(cause, \{ stage: 'plan-offline-search' \}\);/);
-    });
-
-    it('the offline result component receives a kind and facts, so it cannot draw an entry', () => {
-      const component = stripComments(read('app/components/offline-search-result.tsx'));
-      assert.doesNotMatch(component, ENTRY_NAMES, `the offline result component names a dictionary entry.\n${RULE}`);
-      assert.equal(specifiersOf(read('app/components/offline-search-result.tsx')).some((s) => s.includes('local-dictionary')), false);
     });
   });
 

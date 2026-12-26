@@ -33,7 +33,6 @@ import assert from 'node:assert/strict';
 
 import { SERVED_LANGUAGES, type LanguageCode } from '../../app/lib/dictionary/detect-language';
 import { isPhrase, normalizeForLanguage, normalizeQuery } from '../../app/lib/dictionary/normalize';
-import { selectPhraseExamples, type ExampleRow } from '../../app/lib/dictionary/search.server';
 
 /**
  * The ways a real query arrives wrong. Every one of these has to be covered by
@@ -333,82 +332,5 @@ describe('matrix coverage', () => {
     const trigram = FAULTY_INPUTS.filter((row) => row.settledBy === 'trigram');
     assert.ok(folded.length > 0, 'no row is settled by folding');
     assert.ok(trigram.length > 0, 'no row is left for the trigram branch');
-  });
-});
-
-/** A candidate sentence row, with only the fields the containment test reads filled in. */
-function candidate(id: string, text: string): ExampleRow {
-  return {
-    headwordId: 'headword',
-    id,
-    text,
-    languageCode: 'de',
-    translationText: null,
-    translationLanguageCode: null,
-    externalId: null,
-    sourceSlug: 'tatoeba',
-    sourceName: 'Tatoeba',
-    sourceLicence: 'CC-BY-2.0-FR',
-  };
-}
-
-/**
- * The phrase branch decides "does this sentence contain this phrase" in
- * TypeScript, on folded text, because Postgres cannot fold a sentence by the
- * app's own per-language rules. These are the cases that decision has to get
- * right, and none of them needs a database.
- */
-describe('phrase containment in example sentences', () => {
-  it('matches across punctuation and casing, and through a missing umlaut', () => {
-    const rows = [candidate('a', 'Ich habe Hunger, weil es spät ist.')];
-    const kept = selectPhraseExamples(rows, 'ich habe hunger', 'de', 5);
-    assert.deepEqual(
-      kept.map((example) => example.id),
-      ['a'],
-      'the comma after the phrase hid it. Both sides are folded and stripped of punctuation by ' +
-        'normalizeSentence, so a comma standing at the phrase boundary must not matter.',
-    );
-  });
-
-  it('matches a phrase typed without the German umlaut', () => {
-    const rows = [candidate('a', 'Das ist eine schöne Straße.')];
-    const kept = selectPhraseExamples(rows, 'schone strasse', 'de', 5);
-    assert.deepEqual(
-      kept.map((example) => example.id),
-      ['a'],
-      'a reader without an umlaut key types "schone strasse". The sentence is folded by the same ' +
-        'German rules, so both sides reach the same words.',
-    );
-  });
-
-  it('does not report a match inside a longer word', () => {
-    // THE BOUNDARY CASE. Without the space padding, "haus" reports a hit inside
-    // "Hausboot" and the phrase results fill with sentences that do not contain
-    // the phrase at all.
-    const rows = [candidate('a', 'Das Hausboot ist neu.')];
-    assert.deepEqual(selectPhraseExamples(rows, 'haus boot', 'de', 5), []);
-  });
-
-  it('requires the words to be adjacent and in order', () => {
-    const rows = [candidate('a', 'Der Hund sieht die Katze.'), candidate('b', 'Die Katze sieht den Hund.')];
-    // Both sentences hold both words. Only the second holds them in this order
-    // and next to each other, which is what a phrase is.
-    const kept = selectPhraseExamples(rows, 'katze sieht', 'de', 5);
-    assert.deepEqual(
-      kept.map((example) => example.id),
-      ['b'],
-      'a phrase is a sequence, not a bag of words. Only the sentence with the words next to each ' +
-        'other and in this order contains it.',
-    );
-  });
-
-  it('caps the result and de-duplicates a sentence returned twice', () => {
-    const rows = [candidate('a', 'Guten Tag.'), candidate('a', 'Guten Tag.'), candidate('b', 'Guten Tag, Anna.')];
-    const kept = selectPhraseExamples(rows, 'guten tag', 'de', 1);
-    assert.deepEqual(
-      kept.map((example) => example.id),
-      ['a'],
-      'the same sentence can arrive twice, once per headword it is attached to',
-    );
   });
 });

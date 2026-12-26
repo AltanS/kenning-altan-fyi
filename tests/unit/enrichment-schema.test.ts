@@ -11,10 +11,7 @@
  */
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import {
-  enrichmentOutputSchema,
-  enrichmentSenseSchema,
-} from '../../app/lib/llm/enrichment-schema';
+import { enrichmentSenseSchema } from '../../app/lib/llm/enrichment-schema';
 
 const SENSE_ID = '11111111-2222-4333-8444-555555555555';
 
@@ -70,16 +67,5 @@ describe('enrichmentSenseSchema', () => {
     const payload = wellFormedSense();
     payload.translation = ['a', 'b', 'c', 'd', 'e', 'f'];
     assert.equal(enrichmentSenseSchema.safeParse(payload).success, false);
-  });
-});
-
-describe('enrichmentOutputSchema', () => {
-  it('accepts one sense', () => {
-    const parsed = enrichmentOutputSchema.parse({ senses: [wellFormedSense()] });
-    assert.equal(parsed.senses.length, 1);
-  });
-
-  it('rejects an answer that covers no sense at all', () => {
-    assert.equal(enrichmentOutputSchema.safeParse({ senses: [] }).success, false);
   });
 });

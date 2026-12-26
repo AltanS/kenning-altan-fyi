@@ -8,12 +8,8 @@ import { getRawDb } from '#drizzle/db';
 /**
  * `GET /api/enrichment/:headwordId?to=<code>`, the enrichment panel, as JSON.
  *
- * IT NEVER ENQUEUES. THAT IS THE WHOLE POINT.
- *   The entry page polls this route every few seconds while a job runs. If the
- *   read also queued work, a reader who waited a minute would pay for twenty
- *   runs of one enrichment. The queueing decision is taken once, in the entry
- *   loader, and `resolveEnrichmentPanel` is deliberately free of it so both
- *   callers can share the same answer.
+ * IT NEVER ENQUEUES, and nothing else a reader can reach does. It stays for a tab
+ * of the old app that polls it, and for the notes a model wrote before.
  *
  * PUBLIC AND READ ONLY.
  *   No bearer token, unlike `/api/v1/*`. It serves exactly what the entry page

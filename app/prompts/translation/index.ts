@@ -27,8 +27,8 @@
  *   LITERAL text `{{lemma}}` where the word should be. The model would answer,
  *   the answer would parse, and the rows would be about nothing. Nothing else in
  *   the chain can notice that, so the substitution refuses to return a string
- *   that still holds a placeholder. The guard itself lives in the enrichment
- *   prompt module and is imported: one implementation, so the two prompts cannot
+ *   that still holds a placeholder. The guard itself lives in
+ *   `app/prompts/template.ts`: one implementation, so the two prompts cannot
  *   drift into two different definitions of "unresolved".
  */
 
@@ -39,7 +39,7 @@ import { fileURLToPath } from 'node:url';
 import type { LanguageCode } from '#app/lib/dictionary/detect-language';
 import { MAX_SENSES, MAX_TRANSLATIONS_PER_SENSE } from '#app/lib/translation/limits';
 import type { RejectionReason } from '#app/lib/translation/rejection';
-import { PromptFileNotShippedError, substitutePlaceholders } from '#app/prompts/enrichment';
+import { PromptFileNotShippedError, substitutePlaceholders } from '#app/prompts/template';
 
 export { PROMPT_VERSION } from './version';
 

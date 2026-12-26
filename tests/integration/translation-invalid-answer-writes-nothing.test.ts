@@ -133,6 +133,7 @@ describe('a model answer that does not parse', () => {
 
       const runId = await openRun();
       const summary = await runTranslateHeadword({
+        startedBy: 'owner',
         headwordId,
         from: FROM,
         to: TO,

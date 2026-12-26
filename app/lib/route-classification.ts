@@ -61,8 +61,8 @@ export type RouteAccess =
    * row, so there is nothing to gate and nothing it could start.
    *
    * These routes started a billed run or sent a reader's text or voice to a
-   * provider, or they were the public questions. They stay registered because an
-   * old tab understands this answer better than a 404.
+   * provider, or they stored searches and votes, or they were the public questions.
+   * They stay registered because an old tab understands this answer better than a 404.
    * `tests/unit/no-reader-reaches-a-provider.test.ts` holds all of it.
    */
   | 'ended'
@@ -197,11 +197,6 @@ export const ROUTE_CLASSIFICATION = {
     reason:
       'The service-worker fallback. It renders with no network, which is not a state in which a session can be resolved.',
   },
-  'entry.$headwordId.tsx': {
-    access: 'unlinked',
-    reason:
-      'One word of the server dictionary. The word note on the translate page replaced it, and `redirects.tsx` sends the address to `/`.',
-  },
   'attribution.tsx': {
     access: 'public',
     reason:
@@ -216,16 +211,6 @@ export const ROUTE_CLASSIFICATION = {
     access: 'unlinked',
     reason:
       'The notebook shows one list as a filter. `redirects.tsx` sends the address to `/saved#list=`.',
-  },
-  'rooms.tsx': {
-    access: 'unlinked',
-    reason:
-      'No new room is built. The rooms a reader has are in the notes, and `redirects.tsx` sends `/rooms` to `/notes`.',
-  },
-  'rooms.$id.tsx': {
-    access: 'unlinked',
-    reason:
-      'The rooms a reader has are in the notes. `redirects.tsx` sends the address to `/notes`.',
   },
   'favourites.tsx': {
     access: 'unlinked',
@@ -292,21 +277,9 @@ export const ROUTE_CLASSIFICATION = {
       'A vote on a written explanation, where a bad score could order a billed second run.',
   },
   'api.enrichment-request.$headwordId.ts': { access: 'ended', reason: 'It started a billed explanation of a word.' },
-  'api.translation-vote.ts': {
-    access: 'gated-inline',
-    reason:
-      'Its action calls `requireVoterAccount` first and answers 401 before it reads the body, so a signed-out post learns nothing from a well-formed one. It records a vote and starts no work, so there is nothing behind the gate to spend.',
-  },
-  'api.explanation-vote.ts': {
-    access: 'gated-inline',
-    reason:
-      'Its action calls `requireVoterAccount` first and answers 401 before it reads the body, so a signed-out post learns nothing from a well-formed one. It records a vote and starts no work, so there is nothing behind the gate to spend.',
-  },
-  'api.search-history.ts': {
-    access: 'gated-inline',
-    reason:
-      'Its action calls `resolveUser` first and answers 401 before it reads the body, so a signed-out post learns nothing from a well-formed one. Every row it writes belongs to the reader the cookie names, so there is no version of it that works without an account.',
-  },
+  'api.translation-vote.ts': { access: 'ended', reason: 'It stored a vote on a translated word.' },
+  'api.explanation-vote.ts': { access: 'ended', reason: 'It stored a vote on a written answer.' },
+  'api.search-history.ts': { access: 'ended', reason: 'It stored the searches of a reader.' },
   'api.quiz-deck.ts': {
     access: 'gated-inline',
     reason:
@@ -405,17 +378,3 @@ export const ROUTE_CLASSIFICATION = {
 
 /** Every classified path, for the completeness test and for a reader counting them. */
 export const CLASSIFIED_ROUTE_FILES: readonly string[] = Object.keys(ROUTE_CLASSIFICATION);
-
-/**
- * The files an anonymous request can reach in full.
- *
- * `landing-loader-split` is deliberately NOT in here: half of such a file is
- * public and half of it is not, and a list that called it either would be a
- * lie in one direction or the other. No file is that category today, and the
- * filter stays keyed on `public` rather than on "everything but the gated
- * ones" so that the next one to arrive is excluded without anybody
- * remembering to exclude it.
- */
-export const PUBLIC_ROUTE_FILES: readonly string[] = Object.entries(ROUTE_CLASSIFICATION)
-  .filter(([, classification]) => classification.access === 'public')
-  .map(([file]) => file);

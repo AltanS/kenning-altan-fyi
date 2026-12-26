@@ -249,6 +249,7 @@ describe('a phrase search', () => {
       const dictionaryBefore = await dictionarySize();
       fixture.fake.reset([llmValue({ translation: ANSWER })]);
       const summary = await runTranslatePhrase({
+        startedBy: 'owner',
         from: FROM,
         to: TO,
         sourceNormalized: cached.normalized,

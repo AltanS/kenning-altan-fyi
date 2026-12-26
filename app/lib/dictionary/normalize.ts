@@ -246,24 +246,3 @@ export function normalizeQuery(raw: string, languageCode: string): NormalizedQue
   const tokens = splitTokens(normalized);
   return { raw, normalized, tokens, isPhrase: tokens.length > 1 };
 }
-
-/**
- * Fold a whole sentence into the space-separated word sequence a phrase is
- * matched against.
- *
- * This is what makes "does this sentence contain this phrase" answerable. Both
- * sides go through the SAME `splitTokens` and the SAME `normalizeForLanguage`,
- * so a phrase typed without German umlauts still finds a sentence that has
- * them, and a comma standing between two words does not hide the phrase that
- * spans it.
- *
- * The containment test itself belongs to the caller, and it must pad both sides
- * with a space, so that `haus` does not report a match inside `hausboot`.
- *
- * @param sentence One sentence of running text.
- * @param languageCode The language the sentence is written in. Must be served.
- * @returns Its folded words, separated by single spaces, punctuation removed.
- */
-export function normalizeSentence(sentence: string, languageCode: string): string {
-  return splitTokens(normalizeForLanguage(sentence, languageCode)).join(' ');
-}

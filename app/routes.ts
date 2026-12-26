@@ -73,7 +73,7 @@ export default [
   route('/api/v2/headwords/languages', 'routes/api.v2.headwords.languages.ts'),
 
   // =============================================================================
-  // For tabs that still run an old build: they read or record, they start nothing
+  // For tabs that still run an old build: they read, they store and start nothing
   // =============================================================================
   // Where a cached answer stands. Public and read only.
   route('/api/enrichment/:headwordId', 'routes/api.enrichment.$headwordId.ts'),
@@ -81,15 +81,12 @@ export default [
   // A sentence and a room belong to a reader, so these two need the session.
   route('/api/translation-phrase', 'routes/api.translation-phrase.ts'),
   route('/api/rooms/:id', 'routes/api.rooms.$id.ts'),
-  // One row for the reader who sent it. No run follows a vote.
-  route('/api/translation-vote', 'routes/api.translation-vote.ts'),
-  route('/api/explanation-vote', 'routes/api.explanation-vote.ts'),
-  route('/api/search-history', 'routes/api.search-history.ts'),
   // The cards that are there already. It orders no new ones.
   route('/api/quiz-deck', 'routes/api.quiz-deck.ts'),
 
   // =============================================================================
-  // Ended: they started a billed run, or sent a text or a voice to a provider
+  // Ended: they started a billed run, sent a text or a voice to a provider, or
+  // stored searches and votes that nobody reads any more
   // =============================================================================
   // Each answers 410 to everybody and imports nothing but that answer. The body
   // has the shape its old screen reads, so an old tab says that it did not work
@@ -103,6 +100,9 @@ export default [
   route('/api/translation/:headwordId/reject', 'routes/api.translation.$headwordId.reject.ts'),
   route('/api/translation-phrase/retry', 'routes/api.translation-phrase.retry.ts'),
   route('/api/rooms/:id/retry', 'routes/api.rooms.$id.retry.ts'),
+  route('/api/translation-vote', 'routes/api.translation-vote.ts'),
+  route('/api/explanation-vote', 'routes/api.explanation-vote.ts'),
+  route('/api/search-history', 'routes/api.search-history.ts'),
 
   // =============================================================================
   // The app: one static document, everything runs in the browser

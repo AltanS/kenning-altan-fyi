@@ -32,6 +32,7 @@ import type { OperationHandler } from '@sprqvntrs/workflows';
 
 import { reserve, settle } from '#app/lib/abuse/budget.server';
 import { recordRejection } from '#app/lib/abuse/rate-limit.server';
+import { ENDED_RUN_ERROR } from '#app/lib/ended-run';
 import { estimateCostUsd, modelPrice } from '#app/lib/llm/catalog';
 import { phraseAnswerSchema } from '#app/lib/llm/phrase-schema';
 import { registry, type ActiveModel } from '#app/lib/llm/registry.server';
@@ -39,6 +40,7 @@ import { createComponentLogger } from '#app/lib/logger';
 import { TRANSLATION_TIMEOUT_MS } from '#app/lib/translation/limits';
 import type { PhraseJobPayload } from '#app/lib/translation/phrase-job-payload';
 import { getActiveModel } from '#app/models/app-settings.server';
+import { endPhrase } from '#app/models/ended-runs.server';
 import { finishPhrase, getPhrase } from '#app/models/phrase-runs.server';
 import { renderPhrasePrompt } from '#app/prompts/phrase';
 import { getRawDb } from '#drizzle/db';
@@ -88,7 +90,7 @@ function estimateRunCostUsd(model: string, prompt: string): number {
 
 /** What one run of the job did. */
 export interface PhraseRunSummary {
-  outcome: 'written' | 'skipped-not-configured' | 'skipped-no-row' | 'budget' | 'failed';
+  outcome: 'written' | 'ended' | 'skipped-not-configured' | 'skipped-no-row' | 'budget' | 'failed';
   /** The row this job reported into, when there was one to report into. */
   runId: string | null;
   providerCalls: number;
@@ -116,6 +118,12 @@ function emptySummary(
  */
 export async function runTranslatePhrase(payload: PhraseJobPayload): Promise<PhraseRunSummary> {
   const db = getRawDb();
+
+  // A reader started this one, before that ended. Nothing of it goes to a provider.
+  if (payload.startedBy !== 'owner') {
+    await endPhrase(db, payload.runId);
+    return emptySummary('ended', payload.runId, ENDED_RUN_ERROR);
+  }
 
   const row = await getPhrase(db, payload.runId);
   if (row === null) {

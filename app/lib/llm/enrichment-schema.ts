@@ -66,18 +66,5 @@ export const enrichmentSenseSchema = z.object({
   commonMistakes: z.array(z.string().min(1)).max(4),
 });
 
-/**
- * A whole model answer: one object per sense the prompt listed.
- *
- * The array is non-empty because an answer covering no sense at all is a failed
- * call wearing the shape of a successful one, and caching it would suppress
- * every later attempt at the same key.
- */
-export const enrichmentOutputSchema = z.object({
-  senses: z.array(enrichmentSenseSchema).min(1),
-});
-
 /** The parsed notes for one sense. */
 export type EnrichmentSenseOutput = z.infer<typeof enrichmentSenseSchema>;
-/** A parsed whole answer. */
-export type EnrichmentOutput = z.infer<typeof enrichmentOutputSchema>;

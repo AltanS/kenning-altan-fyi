@@ -61,6 +61,14 @@ export const phraseJobPayloadSchema = z.strictObject({
    * The job's every exit path writes a terminal status onto this id.
    */
   runId: z.string().min(1),
+  /**
+   * Who started this run. Only the owner's key does, and only a job with this mark
+   * may reach a provider.
+   *
+   * OPTIONAL, BECAUSE A MISSING ONE HAS A MEANING. A job that waited in the queue
+   * from the time when readers started runs carries none, and the worker ends it.
+   */
+  startedBy: z.literal('owner').optional(),
 });
 
 export type PhraseJobPayload = z.infer<typeof phraseJobPayloadSchema>;

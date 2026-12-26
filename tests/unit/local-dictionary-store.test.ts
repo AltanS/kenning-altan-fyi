@@ -355,7 +355,6 @@ describe('the device dictionary never leaves the device', () => {
       'device-storage.ts',
       'offline-search.ts',
       'sqlite-table-reader.ts',
-      'use-device-dictionary-hit.ts',
       'wikdict-downloads.ts',
       'wikdict.ts',
     ]);

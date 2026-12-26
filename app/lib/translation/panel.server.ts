@@ -4,21 +4,16 @@
  * ONLY THE OWNER'S KEY REACHES THIS FILE, through `translate-request.server.ts`
  * and the CLI. No screen and no route of a reader starts a run any more.
  *
- * THE SPLIT IS THE SAME ONE `app/lib/enrichment/` MAKES, AND FOR THE SAME
- * REASON.
+ * READING AND STARTING ARE TWO FUNCTIONS.
  *   `resolveTranslationPanel` in `panel-read.server.ts` READS and never enqueues,
  *   so a poll can call it every three seconds without queueing a fresh job.
  *   `resolveTriggeredTranslationPanel` is the half that may start work, and a
  *   caller runs it once per question. Folding the two together is how somebody
  *   who waits a minute pays for twenty runs of one translation.
  *
- * THE ZERO-SENSE SHORT CIRCUIT IS GONE, AND THAT IS WHY THIS FILE EXISTS AT
- * ALL.
- *   `resolveEnrichmentPanel` returns idle when a headword has no sense, and
- *   `triggerEnrichment` then returns without enqueuing, so 93.3% of German
- *   headwords could never grow a translation however many readers asked. Here a
- *   headword with no sense is not a reason to stop: it is exactly the case the
- *   job was written to answer, so it falls through to the guards and enqueues.
+ * A HEADWORD WITH NO SENSE IS NOT A REASON TO STOP. 93.3% of the German ones have
+ *   none, and it is exactly the case the job was written to answer, so it falls
+ *   through to the guards and enqueues.
  *
  * THE DATABASE IS A PARAMETER, NEVER AN IMPORT.
  */
@@ -26,6 +21,7 @@
 import { isBudgetExhausted } from '#app/lib/abuse/budget.server';
 import { checkTriggerRateLimit } from '#app/lib/abuse/rate-limit.server';
 import type { DictionaryDb } from '#app/lib/dictionary/queries.server';
+import { ENDED_RUN_ERROR } from '#app/lib/ended-run';
 import { enqueueTranslation } from '#app/lib/translation/enqueue.server';
 import type { RejectionReason } from '#app/lib/translation/rejection';
 import { MAX_TRANSLATION_RUNS_PER_DAY } from '#app/lib/translation/limits';
@@ -133,7 +129,9 @@ export async function resolveTriggeredTranslationPanel(
 
   // `failed` keeps its own rule: the search path leaves a failure alone, the
   // retry button steps over it, and a rejection steps over it as well.
-  if (resolved.state === 'failed' && !retry && rerun === null) return resolved;
+  // A run of a reader that the worker ended was never tried, so it does not count.
+  const wasTried = resolved.state === 'failed' && resolved.error !== ENDED_RUN_ERROR;
+  if (wasTried && !retry && rerun === null) return resolved;
 
   // A RE-RUN IS REFUSED BY THE THREE GUARDS EXACTLY LIKE A FIRST RUN, in the
   // same order, below. A reject button that skipped them would be a money hole

@@ -34,7 +34,7 @@ import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import type { LanguageCode } from '#app/lib/dictionary/detect-language';
-import { PromptFileNotShippedError, substitutePlaceholders } from '#app/prompts/enrichment';
+import { PromptFileNotShippedError, substitutePlaceholders } from '#app/prompts/template';
 
 export { PHRASE_PROMPT_VERSION } from './version';
 

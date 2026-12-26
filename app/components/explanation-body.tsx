@@ -1,8 +1,8 @@
 import { AlertTriangle, ExternalLink } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { GeneratedMarker } from '#app/components/generated-marker';
 import { Link } from '#app/components/link';
 import { httpsUrl } from '#app/components/notebook/safe-link';
-import { GeneratedMarker } from '#app/components/translation-pane';
 import type { LanguageCode } from '#app/lib/dictionary/detect-language';
 import type { Explanation, ExplanationTerm } from '#app/lib/llm/explain-schema';
 import { writeFragment } from '#app/lib/shell/contract';

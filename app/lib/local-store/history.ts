@@ -1,14 +1,12 @@
 /**
  * The device's OLD search log, kept only so it can be handed over.
  *
- * THIS MODULE IS TEMPORARY (2026-09-07). The search log lives in
- * `search_history` on the server now, under the reader's account, and nothing
- * writes here any more. `MigrateLocalHistory` reads what a device recorded
- * before the move, posts it to `POST /api/search-history`, and clears this
- * table; backup and restore still carry the collection so an old archive
- * restores without losing rows. When the devices in use have handed over, this
- * file and that component both go. The reasoning for the move is in ADR-0011
- * and at the top of `drizzle/schema/search-history.ts`.
+ * NOTHING IN THE APP WRITES HERE ANY MORE. `app/lib/store/migrate-legacy.ts` reads
+ * the rows of a device into the new store, and backup and restore still carry the
+ * collection so an old archive restores without losing rows. An old tab may try to
+ * hand its rows to `POST /api/search-history`. That answers 410, and the old code
+ * clears this table only after an answer that is ok, so the rows stay for the
+ * migration.
  *
  * Everything below describes the store as it was, and still governs the rows a
  * handover reads.

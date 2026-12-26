@@ -2,15 +2,13 @@
  * What a room looks like to a screen, and the rules read off a row: its state,
  * whether it may be retried, and why it has no document.
  *
- * PURE, AND SAFE FOR THE CLIENT BUNDLE. The room page parses the polled body
- * with `roomViewSchema`, and the tests read the retry rule with a fixed clock.
+ * PURE, AND SAFE FOR THE CLIENT BUNDLE. Only the room page of an old tab still asks.
  */
 
 import { z } from 'zod';
 
 import { roomContentSchema } from './content';
 import { ROOM_STALE_MS } from './limits';
-import { ROOM_REFUSALS } from './request';
 
 /** The four states of a room row. Everything but `pending` is terminal for its attempt. */
 export const ROOM_STATUSES = ['pending', 'ok', 'failed', 'budget'] as const;
@@ -31,8 +29,7 @@ export interface RetryableRoom {
  * Whether a new attempt may be started: after `failed` or `budget`, or on a
  * `pending` row that has not moved for longer than {@link ROOM_STALE_MS}.
  *
- * `claimRoomRetry` states the same rule as a SQL condition, which is the one
- * that actually decides. This one decides what the screen offers.
+ * It decides what the page of an old tab offers. The retry itself has ended.
  */
 export function isRoomRetryable(room: RetryableRoom, now: Date): boolean {
   if (room.status === 'failed' || room.status === 'budget') return true;
@@ -61,7 +58,7 @@ export function roomFailureReason({ status, checkedCount }: EndedRoom): RoomFail
   return checkedCount === null ? 'no-answer' : 'removed-too-much';
 }
 
-/** The body of `GET /api/rooms/:id`, and what the room page renders from. */
+/** The body of `GET /api/rooms/:id`, which the room page of an old tab renders from. */
 export const roomViewSchema = z.object({
   id: z.string(),
   topic: z.string(),
@@ -81,11 +78,3 @@ export const roomViewSchema = z.object({
 });
 
 export type RoomView = z.infer<typeof roomViewSchema>;
-
-/** The body of `POST /api/rooms/:id/retry`: where the room stands now, and why no attempt was started. */
-export const roomRetryResponseSchema = z.object({
-  room: roomViewSchema,
-  refusal: z.enum(ROOM_REFUSALS).nullable(),
-});
-
-export type RoomRetryResponse = z.infer<typeof roomRetryResponseSchema>;

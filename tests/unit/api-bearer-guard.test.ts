@@ -12,11 +12,10 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
 import { requiresBearerToken } from '#app/lib/api-middleware.server';
-import { TRANSCRIBE_PATH } from '#app/lib/voice/limits';
 
 describe('the api/v1 bearer guard', () => {
   it('does not ask a recording for a token it cannot have', () => {
-    assert.equal(requiresBearerToken(TRANSCRIBE_PATH), false);
+    assert.equal(requiresBearerToken('/api/v1/transcribe'), false);
   });
 
   it('still demands a token everywhere else under /api/v1/', () => {
