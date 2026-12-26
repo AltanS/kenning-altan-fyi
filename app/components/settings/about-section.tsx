@@ -7,10 +7,9 @@ const LINK = 'inline-flex min-h-11 items-center underline underline-offset-4';
 
 /** The imprint, privacy policy, terms and the sources. Settings is the one place that links them. */
 export function AboutSection() {
-  const { t } = useTranslation('legal');
+  const { t } = useTranslation('settings');
   return (
     <SettingsSection id="sources" title={t('links.title')}>
-      <p className="mt-2 text-sm text-muted-foreground">{t('links.body')}</p>
       <ul className="mt-2 flex flex-wrap gap-x-6 text-sm">
         <li>
           <Link to="/legal/imprint" className={LINK}>

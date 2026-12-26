@@ -107,5 +107,11 @@
   "signOutTitle": "Jetzt abmelden?",
   "signOutUnsent_one": "{{count}} Änderung wurde noch nicht an dein Konto gesendet. Sie bleibt auf diesem Gerät.",
   "signOutUnsent_other": "{{count}} Änderungen wurden noch nicht an dein Konto gesendet. Sie bleiben auf diesem Gerät.",
-  "signOutAnyway": "Trotzdem abmelden"
+  "signOutAnyway": "Trotzdem abmelden",
+  "links": {
+    "title": "Rechtliches und Quellen",
+    "imprint": "Impressum",
+    "privacy": "Datenschutz",
+    "terms": "Nutzungsbedingungen"
+  }
 }

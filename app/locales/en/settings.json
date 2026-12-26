@@ -107,5 +107,11 @@
   "signOutTitle": "Sign out now?",
   "signOutUnsent_one": "{{count}} change has not been sent to your account yet. It stays on this device.",
   "signOutUnsent_other": "{{count}} changes have not been sent to your account yet. They stay on this device.",
-  "signOutAnyway": "Sign out anyway"
+  "signOutAnyway": "Sign out anyway",
+  "links": {
+    "title": "Legal and sources",
+    "imprint": "Imprint",
+    "privacy": "Privacy",
+    "terms": "Terms"
+  }
 }
