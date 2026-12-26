@@ -213,6 +213,10 @@ describe('an account that was deleted on another device', () => {
     assert.equal(sentences(view, 'de').at(-1), 'Schließen');
   });
 
+  it('leads to the words that are left, and to the buttons for them', () => {
+    assert.ok(markup(view).includes('href="/settings#data"'));
+  });
+
   it('does not lead to Settings from there', () => {
     assert.deepEqual(sentences(on('/settings')).slice(1), ['Close']);
   });

@@ -21,6 +21,7 @@ import { syncNow } from '#app/components/account/sync-client';
 import i18n from '#app/i18n/i18n';
 import { reportError } from '#app/lib/report-error';
 import { withToast } from '#app/lib/shell/late-toast';
+import { readDocumentInfo } from '#app/lib/shell/read-document-info';
 import { deleteWordsHere } from '#app/lib/sync/client/keep-data-without-account';
 import { signOutOrOwe } from '#app/lib/sync/client/owed-sign-out';
 import { isSyncFailed } from '#app/lib/sync/client/sync-failed';
@@ -62,7 +63,10 @@ export async function clientAction(args?: Pick<Route.ClientActionArgs, 'request'
   await Promise.race([signOutOrOwe(), after(SIGN_OUT_MS)]);
   // A new document, because this one can still hold the words in its memory.
   if (words === 'deleted') return redirectDocument('/');
-  return redirect(words === 'kept' ? '/' : '/settings#data');
+  if (words === 'kept') return redirect('/');
+  // From /account the way into the app is a new document, and the router would drop the section (`world-guard.ts`).
+  const isInApp = readDocumentInfo(document.documentElement).world === 'app';
+  return isInApp ? redirect('/settings#data') : redirectDocument('/settings#data');
 }
 
 async function deleteWords({ userId, mayLose }: Deletion): Promise<'deleted' | 'still-here'> {

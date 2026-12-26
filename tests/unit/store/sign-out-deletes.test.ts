@@ -9,6 +9,8 @@ import 'fake-indexeddb/auto';
 import { beforeEach, describe, it, mock } from 'node:test';
 import assert from 'node:assert/strict';
 
+import type { World } from '#app/lib/shell/document-info';
+import type { DocumentRoot } from '#app/lib/shell/read-document-info';
 import { list } from './fixtures';
 import { installLocalStorage } from '../sync/browser';
 import { FakeServer } from '../sync/fake-server';
@@ -41,12 +43,19 @@ beforeEach(async () => {
   globalThis.fetch = server.fetch;
   reported.length = 0;
   toasts.length = 0;
+  openPage('app');
   replaceSignedInHint(ME);
   setSyncSession({ userId: ME });
   await emptyDatabaseOf(OPEN_DATABASE);
   await store.device.adopt(ME);
   await store.rows.lists.put(list('a'));
 });
+
+/** The reader signs out in the app, or on a page that the server writes, which is `/account`. */
+function openPage(world: World): void {
+  const documentElement: DocumentRoot = { lang: 'en', hasAttribute: (name) => world === 'server' && name === 'data-server-lang' };
+  Object.defineProperty(globalThis, 'document', { configurable: true, value: { documentElement } });
+}
 
 type Fields = Record<string, string>;
 
@@ -82,6 +91,12 @@ describe('a sign-out with the box', () => {
     assert.equal(await lists(), 1);
     assert.deepEqual([readSignedInHint(), readDeviceAccount()?.userId], [null, ME], 'the reader is signed out all the same');
     assert.equal(toasts.length, 1);
+  });
+
+  it('leads there from the account page too, with a new document, because the router drops the section on that way', async () => {
+    openPage('server');
+    server.intercept = () => 'no-network';
+    assert.deepEqual(await signOut(box(0)), { to: '/settings#data', isNewDocument: true });
   });
 
   it('does not touch the words of somebody else that the page still shows', async () => {

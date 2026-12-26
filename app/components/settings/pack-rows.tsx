@@ -18,7 +18,7 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '#app/compon
 import { DEFAULT_LANGUAGE, isLanguageCode } from '#app/i18n/language-prefs';
 import type { PackEntry, Packs, PackState } from '#app/lib/packs/manifest';
 import { localizedLanguageName } from '#app/lib/rooms/language-names';
-import { arrangePacks, packBytes, sizeText, type ReaderLanguages } from './packs-model';
+import { arrangePacks, packBytes, sizeText, usualRows, type ReaderLanguages } from './packs-model';
 import { SettingsRow } from './row';
 import { usePacks, type PackRowState } from './use-packs';
 
@@ -164,11 +164,23 @@ function PackRow({ pack, state, actions }: { pack: PackEntry; state: PackState; 
   );
 }
 
+/** The room of the list before it is there, so that nothing below it moves when it arrives. */
+export function PacksPlace({ reader }: { reader: ReaderLanguages }) {
+  return (
+    <div aria-busy="true">
+      {Array.from({ length: usualRows(reader) }, (_, row) => (
+        <div key={row} className="h-17.25 border-b" />
+      ))}
+      <div className="h-11 border-b" />
+    </div>
+  );
+}
+
 export function PackRows({ packs, reader }: { packs: Packs; reader: ReaderLanguages }) {
   const { t } = useTranslation('settings');
   const { list, refresh, download, stop, remove } = usePacks(packs);
 
-  if (list.status === 'loading') return <div className="min-h-14" aria-busy="true" />;
+  if (list.status === 'loading') return <PacksPlace reader={reader} />;
   if (list.status === 'failed') {
     return (
       <SettingsRow label={t('packsFailed')}>
