@@ -1,19 +1,23 @@
-import * as React from "react"
+import { useSyncExternalStore } from 'react';
 
-const MOBILE_BREAKPOINT = 768
+/** Below Tailwind's `md`. */
+const MOBILE = '(max-width: 767px)';
 
-export function useIsMobile() {
-  const [isMobile, setIsMobile] = React.useState<boolean | undefined>(undefined)
+function subscribe(onChange: () => void): () => void {
+  const query = window.matchMedia(MOBILE);
+  query.addEventListener('change', onChange);
+  return () => query.removeEventListener('change', onChange);
+}
 
-  React.useEffect(() => {
-    const mql = window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT - 1}px)`)
-    const onChange = () => {
-      setIsMobile(window.innerWidth < MOBILE_BREAKPOINT)
-    }
-    mql.addEventListener("change", onChange)
-    setIsMobile(window.innerWidth < MOBILE_BREAKPOINT)
-    return () => mql.removeEventListener("change", onChange)
-  }, [])
-
-  return !!isMobile
+/**
+ * Whether the screen is narrower than `md`. Known in the first render of an app
+ * screen, so a phone never draws the sidebar of a desktop first. A page that a
+ * server wrote starts with false, because the server cannot know.
+ */
+export function useIsMobile(): boolean {
+  return useSyncExternalStore(
+    subscribe,
+    () => window.matchMedia(MOBILE).matches,
+    () => false,
+  );
 }

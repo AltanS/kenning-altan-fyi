@@ -8,12 +8,11 @@ import { useCallback, useEffect, useEffectEvent, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router';
 
+import { late } from '#app/components/late';
 import { Link } from '#app/components/link';
-import { DayList } from '#app/components/page/day-list';
 import { FirstExample, FirstHeading } from '#app/components/page/first-visit';
-import { PracticeStrip } from '#app/components/page/practice-strip';
-import { RunView } from '#app/components/page/run-view';
 import { TranslateBox } from '#app/components/page/translate-box';
+import { TranslateFrame } from '#app/components/page/translate-frame';
 import { useAttempt } from '#app/components/page/use-attempt';
 import { useEngineStatus } from '#app/components/page/use-engine-status';
 import { useLexicon } from '#app/components/page/use-lexicon';
@@ -31,9 +30,16 @@ import { detectedLanguage, readRequest, shownCost, type PageRequest } from '#app
 import { usePageServices } from '#app/lib/page/services';
 import { spokenAnswer } from '#app/lib/page/spoken-answer';
 import type { RunState } from '#app/lib/page/translate-run';
+import { useFirstTextHold } from '#app/lib/shell/late-part';
+import { isFirstStart } from '#app/lib/shell/start-attribute';
 import { localDay } from '#app/lib/store/entry-id';
 import type { EntryRow } from '#app/lib/store/ports';
 import { useLive, useStore } from '#app/lib/store/use-live';
+
+// The answers and what was looked up before. A first visit shows none of them, and the box does not wait for them.
+const DayList = late(async () => (await import('#app/components/page/day-list')).DayList);
+const PracticeStrip = late(async () => (await import('#app/components/page/practice-strip')).PracticeStrip);
+const RunView = late(async () => (await import('#app/components/page/run-view')).RunView);
 
 /** Older entries stand in the notebook. */
 const SHOWN = { count: 3, most: 24 };
@@ -44,9 +50,12 @@ interface Kept {
   entries: EntryRow[];
 }
 
-/** What the store holds for this screen, null until the first read. */
+/** What the store holds for this screen, null until the first read. On the first start of a device that is known without one. */
 function useKept(ui: Lang): Kept | null {
   const store = useStore();
+  const [atStart] = useState<Kept | null>(() =>
+    isFirstStart() ? { pair: firstPair(ui), active: null, entries: [] } : null,
+  );
   return useLive(
     useCallback(async () => {
       const [from, to, me, entries] = await Promise.all([
@@ -59,7 +68,7 @@ function useKept(ui: Lang): Kept | null {
       const pair = from === undefined || to === undefined || from === to ? first : { from, to };
       return { pair, active: me?.kind === 'person' ? me.activeLang : null, entries };
     }, [store, ui]),
-    null,
+    atStart,
   );
 }
 
@@ -241,11 +250,13 @@ function Page({ kept, ui, list }: PageProps) {
 }
 
 export function TranslateScreen() {
+  const { t } = useTranslation();
   const ui = useExplainLang();
   const kept = useKept(ui);
+  useFirstTextHold(kept === null);
   // Asked for before the store has answered, and before any other pack: most first questions need nothing else.
   const list = useLexicon();
-  // Nothing for the few milliseconds of the first read: a heading for new readers must not flash at the others.
-  if (kept === null) return <div className="mx-auto w-full max-w-2xl" aria-busy="true" />;
+  // No heading for new readers until the first read is done: it must not flash at the others. See `TranslateFrame`.
+  if (kept === null) return <TranslateFrame textOf={(place) => t(place.replace('.', ':'))} />;
   return <Page kept={kept} ui={ui} list={list} />;
 }

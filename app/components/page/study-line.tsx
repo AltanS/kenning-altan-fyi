@@ -2,11 +2,13 @@
 import { useId, useRef, useState, type KeyboardEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { late } from '#app/components/late';
 import { useEscape } from '#app/components/page/use-escape';
-import { WordNote } from '#app/components/page/word-note';
 import type { Lang } from '#app/lib/lang';
 import { lineTokens, nextWord } from '#app/lib/page/tokens';
 import { cn } from '#app/lib/utils';
+
+const WordNote = late(async () => (await import('#app/components/page/word-note')).WordNote);
 
 export interface StudyLineProps {
   text: string;

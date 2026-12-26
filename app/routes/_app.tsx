@@ -17,10 +17,12 @@
 import { useEffect } from 'react';
 import { Outlet } from 'react-router';
 
-import AppWrapper, { AppFrame } from '#app/components/app-wrapper';
+import { AppFrame } from '#app/components/app-frame';
+import AppWrapper from '#app/components/app-wrapper';
 import { useAccountSync } from '#app/hooks/use-account-sync';
 import { useHintConfirmation } from '#app/hooks/use-hint-confirmation';
 import { appStore } from '#app/lib/shell/app-store';
+import { announceFirstText } from '#app/lib/shell/late-part';
 import { markAppStarted } from '#app/lib/shell/start-rescue';
 import { stayInWorld } from '#app/lib/shell/world-guard';
 import { StoreProvider } from '#app/lib/store/use-live';
@@ -28,6 +30,8 @@ import { StoreProvider } from '#app/lib/store/use-live';
 export const clientMiddleware = [stayInWorld('app')];
 
 export function clientLoader(): null {
+  // Opens the store while the frame is drawn. A store that cannot be opened is reported by the first screen that reads it.
+  appStore.kv.get('deviceId').catch(() => undefined);
   return null;
 }
 
@@ -43,7 +47,10 @@ export function HydrateFallback() {
 export default function AppLayout() {
   useHintConfirmation();
   useAccountSync();
-  useEffect(markAppStarted, []);
+  useEffect(() => {
+    markAppStarted();
+    announceFirstText();
+  }, []);
   return (
     <StoreProvider value={appStore}>
       <AppWrapper>

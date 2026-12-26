@@ -5,7 +5,7 @@ import { isRouteErrorResponse, Links, Meta, Outlet, Scripts, ScrollRestoration }
 import type { Route } from './+types/root';
 import { sessionRenewalMiddleware } from '#app/middleware/session-renewal';
 import stylesheet from './app.css?url';
-import { Toaster } from '#app/components/ui/toaster';
+import { late } from '#app/components/late';
 import { LoadingProvider } from '#app/context/loading';
 import { reportError } from '#app/lib/report-error';
 import { I18nProvider } from '#app/i18n/I18nProvider';
@@ -13,6 +13,7 @@ import { APP_NAME } from '#app/lib/app-name';
 import { registerServiceWorker } from '#app/lib/service-worker';
 import { documentAttributes, useDocumentInfo } from '#app/lib/shell/document-info';
 import { HEAD_SCRIPT } from '#app/lib/shell/head-script';
+import { afterFirstText, announceFirstText } from '#app/lib/shell/late-part';
 import { Matomo, MatomoRouteTracker } from '#app/components/site/matomo';
 
 /**
@@ -37,6 +38,9 @@ export const links: Route.LinksFunction = () => [
   { rel: 'manifest', href: '/manifest.webmanifest' },
   { rel: 'apple-touch-icon', href: '/icons/apple-touch-icon.png' },
 ];
+
+// Nothing has been said yet when the first text appears. `late-toast.ts` keeps what is said before it is here.
+const Toaster = late(async () => (await import('#app/components/ui/toaster')).Toaster);
 
 /** The title of every screen that has none of its own. A tab without a title shows the address. */
 export const meta: Route.MetaFunction = () => [{ title: APP_NAME }];
@@ -94,14 +98,20 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 export default function App() {
-  const { isAnalyticsEnabled } = useDocumentInfo();
+  const { isAnalyticsEnabled, world } = useDocumentInfo();
 
   // Register the service worker, production only. The rules and the reasons are
   // in `#app/lib/service-worker`: the registration OBJECT is what the update
-  // ribbon's reload path needs, and one module owns it.
+  // ribbon's reload path needs, and one module owns it. After the first text,
+  // because a first install asks for every file of the app at once.
   useEffect(() => {
-    registerServiceWorker();
+    void afterFirstText().then(registerServiceWorker);
   }, []);
+  // A page from a server has its text before any script. The app's layout says
+  // it for the app.
+  useEffect(() => {
+    if (world === 'server') announceFirstText();
+  }, [world]);
 
   return (
     <LoadingProvider>

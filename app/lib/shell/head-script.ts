@@ -31,8 +31,20 @@
  *   files does not promise that to any module. Zod keeps its settings on this
  *   global, and a test holds the name.
  *
- *   RESCUE. In the app document only: a start that fails tries again. See
- *   `start-rescue.ts`.
+ *   TEXTS. In the app document only. The language is known here and nowhere
+ *   earlier, so this is the first place that can ask for the file with the texts.
+ *   That file is small and needs no other, so it runs long before the app does,
+ *   and the script writes its words into the places that the static frame keeps
+ *   for them (`components/app-frame.tsx`). The name of the file is a fact of the
+ *   build, and `scripts/document-facts.ts` writes it in. A server page and the dev
+ *   server keep the placeholder, and there the texts come with React.
+ *
+ *   START. In the app document only. It marks `<html>` with what the frame must
+ *   know about the address: `data-start` on "/", with `first` on a device that was
+ *   never here, and `data-tabs="none"` on a full page without the tab bar.
+ *
+ *   RESCUE. In the app document only: a start that fails loads the page again,
+ *   once. See `start-rescue.ts`.
  *
  * EVERY PART SURVIVES A BROWSER THAT BLOCKS STORAGE. Reading `localStorage` can
  * throw there, and a thrown error in the first part would lose the other two.
@@ -40,9 +52,21 @@
  * The page's policy allows it by its hash in the shell and by the nonce in a
  * server page. A change here changes the shell, and with it the service worker.
  */
-import { LANGUAGE_COOKIE, SUPPORTED_LANGUAGES, DEFAULT_LANGUAGE } from '#app/i18n/language-prefs';
+import { LANGUAGE_COOKIE, SUPPORTED_LANGUAGES, DEFAULT_LANGUAGE, type LanguageCode } from '#app/i18n/language-prefs';
 import { STORAGE_KEYS } from './contract';
+import { START_ATTRIBUTE } from './start-attribute';
 import { START_RESCUE } from './start-rescue';
+
+/** What the static app document knows about its own build. */
+export interface DocumentFacts {
+  /** Names the set of scripts. It is not the stamp: that one covers the document, and these facts are in it. */
+  version: string;
+  /** The file with the texts of the app, per language. */
+  texts: Record<LanguageCode, string>;
+}
+
+/** In the script once, in quotes. The build writes `DocumentFacts` in its place. */
+export const DOCUMENT_FACTS_PLACEHOLDER = "'__DOCUMENT_FACTS__'";
 
 export const HEAD_SCRIPT = `(function () {
   var root = document.documentElement;
@@ -82,16 +106,41 @@ export const HEAD_SCRIPT = `(function () {
   var served = root.getAttribute('data-server-lang');
   var cookie = /(?:^|;\\s*)${LANGUAGE_COOKIE}=([^;]*)/.exec(document.cookie);
   var chosen = known(cookie && cookie[1]);
+  var isFirstVisit = false;
   if (!chosen) {
-    chosen = known(stored(${JSON.stringify(STORAGE_KEYS.uiLanguage)})) || served || fromBrowser();
+    chosen = known(stored(${JSON.stringify(STORAGE_KEYS.uiLanguage)}));
+    // The last build wrote no language down before somebody chose one, but it asked every device this.
+    isFirstVisit = !chosen && !stored(${JSON.stringify(STORAGE_KEYS.persistAsked)});
+    chosen = chosen || served || fromBrowser();
     document.cookie = '${LANGUAGE_COOKIE}=' + chosen + '; path=/; max-age=31536000; SameSite=Lax';
     try { localStorage.setItem(${JSON.stringify(STORAGE_KEYS.uiLanguage)}, chosen); } catch (e) {}
   }
   if (!served) {
     root.lang = chosen;
-    rescueStart();
+    var facts = ${DOCUMENT_FACTS_PLACEHOLDER};
+    markStart(location.pathname);
+    // The app asks for the same file again, and the rescue below hears of it when that fails.
+    if (facts.texts) import(facts.texts[chosen]).then(writeTexts, function () {});
+    rescueStart(facts.version || '');
   }
-  function rescueStart() {${START_RESCUE}}
+  function markStart(path) {
+    if (path === '/') root.setAttribute('${START_ATTRIBUTE}', isFirstVisit ? 'first' : 'again');
+    if (path === '/practice/session' || path.indexOf('/practice/talk/') === 0) root.setAttribute('data-tabs', 'none');
+  }
+  function writeTexts(file) {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', function () { writeTexts(file); });
+      return;
+    }
+    var places = document.querySelectorAll('[data-copy]');
+    for (var i = 0; i < places.length; i++) {
+      var keys = places[i].getAttribute('data-copy').split('.');
+      var text = file.default;
+      for (var k = 0; k < keys.length; k++) text = text && text[keys[k]];
+      if (text) places[i].textContent = text;
+    }
+  }
+  function rescueStart(version) {${START_RESCUE}}
 
   window.__zod_globalConfig = { jitless: true };
 
