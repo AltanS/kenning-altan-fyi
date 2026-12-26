@@ -1,0 +1,347 @@
+{
+  "schema": 1,
+  "id": "en.a1.01",
+  "lang": "en",
+  "order": 1,
+  "level": "A1",
+  "title": {"en": "I am, you are, she is", "de": "I am, you are, she is"},
+  "goal": {"en": "Say who you are, how you are and where you are from.", "de": "Du sagst, wer du bist, wie es dir geht und woher du kommst."},
+  "requires": [],
+  "rule": {
+    "short": {
+      "en": "To say who or how somebody is, use I am, you are, she is. The person is always named.",
+      "de": "Wer oder wie jemand ist, sagst du mit I am, you are, she is. Die Person steht immer dabei."
+    },
+    "body": {
+      "en": "To say who, how or where somebody is, English uses {be}. It has three forms: {I am}, {he is}, {we are}. The word {you} takes {are}, for one person and for several.\n\nIn speech and in messages the forms get short: {I'm}, {she's}, {they're}. Both are right.\n\nThe person or the thing is always named: {This is Lucy. She is my sister.} For things and for the weather the word is {it}: {It is cold.}\n\nIn a question the verb comes first: {Are you tired?} To say no, put {not} after the verb: {I'm not tired.} {She isn't here.}\n\nAge, hunger, thirst and cold go with {be} too: {I am 30.} {I am hungry.}",
+      "de": "Wer, wie oder wo jemand ist, sagst du mit {be}. Es hat drei Formen: {I am}, {he is}, {we are}. Zu {you} gehört {are}, egal ob du eine Person meinst oder mehrere.\n\nBeim Sprechen und in Nachrichten werden die Formen kurz: {I'm}, {she's}, {they're}. Beides ist richtig.\n\nDie Person oder die Sache steht immer dabei: {This is Lucy. She is my sister.} Für Dinge und für das Wetter steht {it}: {It is cold.}\n\nIn der Frage kommt das Verb zuerst: {Are you tired?} Für die Verneinung steht {not} nach dem Verb: {I'm not tired.} {She isn't here.}\n\nAuch Alter, Hunger, Durst und Kälte stehen mit {be}: {I am 30.} {I am hungry.}"
+    },
+    "table": {
+      "head": [{"en": "Person", "de": "Person"}, {"en": "be", "de": "be"}, {"en": "Short", "de": "Kurz"}, {"en": "No", "de": "Verneinung"}],
+      "rows": [
+        ["I", "|am|", "I'm", "I'm not"],
+        ["he, she, it", "|is|", "he's, she's, it's", "he isn't, she isn't, it isn't"],
+        ["you, we, they", "|are|", "you're, we're, they're", "you aren't, we aren't, they aren't"]
+      ]
+    },
+    "examples": [
+      {"target": "I |am| from Germany.", "gloss": {"de": "Ich komme aus Deutschland.", "es": "Soy de Alemania.", "tr": "Almanyalıyım."}},
+      {"target": "Paul |is| my brother.", "gloss": {"de": "Paul ist mein Bruder.", "es": "Paul es mi hermano.", "tr": "Paul benim erkek kardeşim."}},
+      {"target": "|Are| you alone?", "gloss": {"de": "Bist du allein?", "es": "¿Estás solo?", "tr": "Yalnız mısın?"}},
+      {"target": "|It's| late, and I|'m| hungry.", "gloss": {"de": "Es ist spät, und ich habe Hunger.", "es": "Es tarde y tengo hambre.", "tr": "Geç oldu ve acıktım."}}
+    ],
+    "mix": [
+      {"target": "You |are| from Berlin.", "gloss": {"de": "Du kommst aus Berlin.", "es": "Eres de Berlín.", "tr": "Berlinlisin."}, "says": {"en": "You know it and say it. The person comes first.", "de": "Du weißt es und sagst es. Die Person kommt zuerst."}},
+      {"target": "|Are| you from Berlin?", "gloss": {"de": "Kommst du aus Berlin?", "es": "¿Eres de Berlín?", "tr": "Berlinli misin?"}, "says": {"en": "You ask. The verb comes first.", "de": "Du fragst. Das Verb kommt zuerst."}}
+    ],
+    "contrast": {
+      "de": {
+        "en": "Be works much like sein. Two things differ: hunger and thirst are not something you have, and it is \"I am cold\", where German says \"mir ist kalt\". The person is I, never me.",
+        "de": "Be funktioniert fast wie sein. Zwei Dinge sind anders: Hunger und Durst hast du nicht, du bist es: I am hungry. Und aus \"mir ist kalt\" wird I am cold. Die Person heißt I, nie me."
+      },
+      "es": {
+        "en": "Spanish can leave out the person: \"es mi hermana\". English always says she, he or it. Ser and estar are one verb here. Age, hunger and cold go with be, where Spanish has \"tener\".",
+        "de": "Im Spanischen kann die Person wegfallen: \"es mi hermana\". Im Englischen steht immer she, he oder it. Ser und estar sind hier ein Verb. Alter, Hunger und Kälte stehen mit be, wo das Spanische \"tener\" hat."
+      },
+      "tr": {
+        "en": "In Turkish \"to be\" is an ending, and with \"o\" there is often nothing at all: \"annem öğretmen\". English always needs am, are or is. And \"o\" is three words: he, she and it.",
+        "de": "Im Türkischen ist \"sein\" eine Endung, und bei \"o\" steht oft gar nichts: \"annem öğretmen\". Im Englischen steht immer am, are oder is. Und \"o\" sind drei Wörter: he, she und it."
+      }
+    }
+  },
+  "tags": ["en.be.missing", "en.be.person", "en.be.have-age", "en.be.question", "en.be.not", "en.pron.missing", "en.pron.he-she-it", "en.pron.me"],
+  "vocab": ["tired", "i-am-hungry", "i-am-thirsty", "cold.adj", "at-home", "holiday.break", "key.lock", "garden", "old.person", "kind", "ill", "i-am-cold"],
+  "triggers": {"slots": [], "words": ["am", "is", "are"]},
+  "items": [
+    {
+      "id": "en.a1.01.01", "type": "choose",
+      "sentence": "My brother ___ tired.",
+      "gloss": {"de": "Mein Bruder ist müde.", "es": "Mi hermano está cansado.", "tr": "Erkek kardeşim yorgun."},
+      "accepted": ["is"],
+      "wrong": [
+        {"answer": "are", "tag": "en.be.person"},
+        {"answer": "am", "tag": "en.be.person"}
+      ]
+    },
+    {
+      "id": "en.a1.01.02", "type": "choose",
+      "sentence": "This is my sister. ___",
+      "gloss": {"de": "Das ist meine Schwester. Sie ist sehr nett.", "es": "Esta es mi hermana. Es muy simpática.", "tr": "Bu benim kız kardeşim. Çok cana yakın."},
+      "accepted": ["She is very nice."],
+      "wrong": [
+        {"answer": "Is very nice.", "tag": "en.pron.missing"},
+        {"answer": "She very nice.", "tag": "en.be.missing"},
+        {"answer": "He is very nice.", "tag": "en.pron.he-she-it"}
+      ]
+    },
+    {
+      "id": "en.a1.01.03", "type": "choose",
+      "sentence": "___",
+      "gloss": {"de": "Ich bin 25 Jahre alt.", "es": "Tengo 25 años.", "tr": "25 yaşındayım."},
+      "accepted": ["I am 25."],
+      "wrong": [
+        {"answer": "I have 25 years.", "tag": "en.be.have-age"},
+        {"answer": "I have 25.", "tag": "en.be.have-age"},
+        {"answer": "I is 25.", "tag": "en.be.person"}
+      ]
+    },
+    {
+      "id": "en.a1.01.04", "type": "choose",
+      "sentence": "___ your parents at home?",
+      "gloss": {"de": "Sind deine Eltern zu Hause?", "es": "¿Están tus padres en casa?", "tr": "Annenle baban evde mi?"},
+      "accepted": ["Are"],
+      "wrong": [
+        {"answer": "Is", "tag": "en.be.person"},
+        {"answer": "Am", "tag": "en.be.person"}
+      ]
+    },
+    {
+      "id": "en.a1.01.05", "type": "choose",
+      "sentence": "___",
+      "gloss": {"de": "Tom ist heute nicht hier.", "es": "Tom no está aquí hoy.", "tr": "Tom bugün burada değil."},
+      "accepted": ["Tom is not here today."],
+      "wrong": [
+        {"answer": "Tom not is here today.", "tag": "en.be.not"},
+        {"answer": "Tom not here today.", "tag": "en.be.missing"},
+        {"answer": "Tom no is here today.", "tag": "en.be.not"}
+      ]
+    },
+    {
+      "id": "en.a1.01.06", "type": "choose",
+      "sentence": "___",
+      "gloss": {"de": "Woher kommen deine Eltern?", "es": "¿De dónde son tus padres?", "tr": "Annenle baban nereli?"},
+      "accepted": ["Where are your parents from?"],
+      "wrong": [
+        {"answer": "Where your parents are from?", "tag": "en.be.question"},
+        {"answer": "Where is your parents from?", "tag": "en.be.person"}
+      ]
+    },
+    {
+      "id": "en.a1.01.07", "type": "gap",
+      "sentence": "Sarah and Max ___ in the garden.",
+      "cue": "be",
+      "gloss": {"de": "Sarah und Max sind im Garten.", "es": "Sarah y Max están en el jardín.", "tr": "Sarah ve Max bahçede."},
+      "accepted": ["are"],
+      "wrong": [
+        {"answer": "[is|am|be]", "tag": "en.be.person"}
+      ]
+    },
+    {
+      "id": "en.a1.01.08", "type": "gap",
+      "sentence": "My name ___ Zeynep.",
+      "cue": "be",
+      "gloss": {"de": "Ich heiße Zeynep.", "es": "Me llamo Zeynep.", "tr": "Benim adım Zeynep."},
+      "accepted": ["is"],
+      "wrong": [
+        {"answer": "[am|are|be]", "tag": "en.be.person"}
+      ]
+    },
+    {
+      "id": "en.a1.01.09", "type": "gap",
+      "sentence": "___ from Spain.",
+      "cue": "we, be",
+      "gloss": {"de": "Wir kommen aus Spanien.", "es": "Somos de España.", "tr": "Biz İspanyalıyız."},
+      "accepted": ["We are"],
+      "wrong": [
+        {"answer": "We", "tag": "en.be.missing"},
+        {"answer": "Are", "tag": "en.pron.missing"},
+        {"answer": "[We is|We am|We be]", "tag": "en.be.person"}
+      ]
+    },
+    {
+      "id": "en.a1.01.10", "type": "gap",
+      "sentence": "This is my father. ___ 60.",
+      "cue": "he, be",
+      "gloss": {"de": "Das ist mein Vater. Er ist 60.", "es": "Este es mi padre. Tiene 60 años.", "tr": "Bu benim babam. 60 yaşında."},
+      "accepted": ["He is", "He's"],
+      "wrong": [
+        {"answer": "[He has|He have]", "tag": "en.be.have-age"},
+        {"answer": "Is", "tag": "en.pron.missing"},
+        {"answer": "He", "tag": "en.be.missing"},
+        {"answer": "[He are|He am|He be]", "tag": "en.be.person"}
+      ]
+    },
+    {
+      "id": "en.a1.01.11", "type": "gap",
+      "sentence": "My sister ___ 19 years old.",
+      "gloss": {"de": "Meine Schwester ist 19 Jahre alt.", "es": "Mi hermana tiene 19 años.", "tr": "Kız kardeşim 19 yaşında."},
+      "accepted": ["is"],
+      "wrong": [
+        {"answer": "[has|have]", "tag": "en.be.have-age"},
+        {"answer": "[are|am|be]", "tag": "en.be.person"}
+      ]
+    },
+    {
+      "id": "en.a1.01.12", "type": "gap",
+      "sentence": "___ you hungry?",
+      "gloss": {"de": "Hast du Hunger?", "es": "¿Tienes hambre?", "tr": "Aç mısın?"},
+      "accepted": ["Are"],
+      "wrong": [
+        {"answer": "Have", "tag": "en.be.have-age"},
+        {"answer": "[Is|Am|Be]", "tag": "en.be.person"}
+      ]
+    },
+    {
+      "id": "en.a1.01.13", "type": "gap",
+      "sentence": "My parents ___ at home.",
+      "cue": "be, not",
+      "gloss": {"de": "Meine Eltern sind nicht zu Hause.", "es": "Mis padres no están en casa.", "tr": "Annemle babam evde değil."},
+      "accepted": ["aren't"],
+      "wrong": [
+        {"answer": "[not|no]", "tag": "en.be.missing"},
+        {"answer": "isn't", "tag": "en.be.person"},
+        {"answer": "[not are|no are]", "tag": "en.be.not"}
+      ]
+    },
+    {
+      "id": "en.a1.01.14", "type": "gap",
+      "sentence": "Where ___ my keys?",
+      "cue": "be",
+      "gloss": {"de": "Wo sind meine Schlüssel?", "es": "¿Dónde están mis llaves?", "tr": "Anahtarlarım nerede?"},
+      "accepted": ["are"],
+      "wrong": [
+        {"answer": "[is|am|be]", "tag": "en.be.person"}
+      ]
+    },
+    {
+      "id": "en.a1.01.15", "type": "gap",
+      "sentence": "Carlos is in Madrid. ___ on holiday.",
+      "cue": "he, be",
+      "gloss": {"de": "Carlos ist in Madrid. Er hat Urlaub.", "es": "Carlos está en Madrid. Está de vacaciones.", "tr": "Carlos Madrid'de. Tatilde."},
+      "accepted": ["He is", "He's"],
+      "wrong": [
+        {"answer": "Is", "tag": "en.pron.missing"},
+        {"answer": "He", "tag": "en.be.missing"},
+        {"answer": "[He has|He have]", "tag": "en.be.have-age"},
+        {"answer": "[She is|She's]", "tag": "en.pron.he-she-it"}
+      ]
+    },
+    {
+      "id": "en.a1.01.16", "type": "gap",
+      "sentence": "The soup is good, but ___ very hot.",
+      "cue": "be",
+      "gloss": {"de": "Die Suppe ist gut, aber sie ist sehr heiß.", "es": "La sopa está rica, pero está muy caliente.", "tr": "Çorba güzel ama çok sıcak."},
+      "accepted": ["it is", "it's"],
+      "wrong": [
+        {"answer": "is", "tag": "en.pron.missing"},
+        {"answer": "it", "tag": "en.be.missing"},
+        {"answer": "[she is|she's|he is|he's]", "tag": "en.pron.he-she-it"}
+      ]
+    },
+    {
+      "id": "en.a1.01.17", "type": "gap",
+      "sentence": "___ cold. Is the window open?",
+      "cue": "be",
+      "gloss": {"de": "Mir ist kalt. Ist das Fenster offen?", "es": "Tengo frío. ¿Está abierta la ventana?", "tr": "Üşüyorum. Pencere açık mı?"},
+      "accepted": ["I am"],
+      "wrong": [
+        {"answer": "I have", "tag": "en.be.have-age"},
+        {"answer": "[Me is|My is|Me am]", "tag": "en.pron.me"},
+        {"answer": "I", "tag": "en.be.missing"},
+        {"answer": "Am", "tag": "en.pron.missing"},
+        {"answer": "I is", "tag": "en.be.person"}
+      ]
+    },
+    {
+      "id": "en.a1.01.18", "type": "form",
+      "lemma": "be",
+      "slot": "pres.i",
+      "gloss": {"de": "sein", "es": "ser, estar", "tr": "olmak"},
+      "accepted": ["(I) am"],
+      "wrong": [
+        {"answer": "(I) [is|are|be]", "tag": "en.be.person"}
+      ]
+    },
+    {
+      "id": "en.a1.01.19", "type": "form",
+      "lemma": "be",
+      "slot": "pres.she",
+      "gloss": {"de": "sein", "es": "ser, estar", "tr": "olmak"},
+      "accepted": ["[is|she is|she's|he is|he's|it is|it's]"],
+      "wrong": [
+        {"answer": "(she) [are|am|be]", "tag": "en.be.person"}
+      ]
+    },
+    {
+      "id": "en.a1.01.20", "type": "form",
+      "lemma": "be",
+      "slot": "pres.they",
+      "gloss": {"de": "sein", "es": "ser, estar", "tr": "olmak"},
+      "accepted": ["(they) are"],
+      "wrong": [
+        {"answer": "(they) [is|am|be]", "tag": "en.be.person"}
+      ]
+    },
+    {
+      "id": "en.a1.01.21", "type": "translate",
+      "gloss": {"de": "Ich habe Durst.", "es": "Tengo sed.", "tr": "Susadım."},
+      "accepted": ["I am thirsty."],
+      "wrong": [
+        {"answer": "I have [thirst|thirsty].", "tag": "en.be.have-age"},
+        {"answer": "I thirsty.", "tag": "en.be.missing"},
+        {"answer": "Am thirsty.", "tag": "en.pron.missing"}
+      ]
+    },
+    {
+      "id": "en.a1.01.22", "type": "translate",
+      "gloss": {"de": "Meine Mutter ist krank.", "es": "Mi madre está enferma.", "tr": "Annem hasta."},
+      "accepted": ["My [mother|mum|mom] is [ill|sick].", "My [mother's|mum's|mom's] [ill|sick]."],
+      "wrong": [
+        {"answer": "My [mother|mum|mom] [ill|sick].", "tag": "en.be.missing"},
+        {"answer": "My [mother|mum|mom] are [ill|sick].", "tag": "en.be.person"}
+      ]
+    },
+    {
+      "id": "en.a1.01.23", "type": "translate",
+      "gloss": {"de": "Wie alt ist deine Tochter?", "es": "¿Cuántos años tiene tu hija?", "tr": "Kızın kaç yaşında?"},
+      "accepted": ["How old is your daughter?"],
+      "wrong": [
+        {"answer": "How old your daughter is?", "tag": "en.be.question"},
+        {"answer": "[How many years has your daughter?|How old has your daughter?]", "tag": "en.be.have-age"},
+        {"answer": "How old are your daughter?", "tag": "en.be.person"},
+        {"answer": "How old your daughter?", "tag": "en.be.missing"}
+      ]
+    },
+    {
+      "id": "en.a1.01.24", "type": "translate",
+      "gloss": {"de": "Wir sind nicht von hier.", "es": "No somos de aquí.", "tr": "Biz buralı değiliz."},
+      "accepted": ["We are not from (around) here."],
+      "wrong": [
+        {"answer": "We not from here.", "tag": "en.be.missing"},
+        {"answer": "We [not are|no are] from here.", "tag": "en.be.not"},
+        {"answer": "Are not from here.", "tag": "en.pron.missing"},
+        {"answer": "We isn't from here.", "tag": "en.be.person"}
+      ]
+    },
+    {
+      "id": "en.a1.01.25", "type": "translate",
+      "gloss": {"de": "Ist Clara deine Schwester?", "es": "¿Clara es tu hermana?", "tr": "Clara senin kız kardeşin mi?"},
+      "accepted": ["Is Clara your sister?"],
+      "wrong": [
+        {"answer": "Are Clara your sister?", "tag": "en.be.person"},
+        {"answer": "Clara your sister?", "tag": "en.be.missing"}
+      ]
+    },
+    {
+      "id": "en.a1.01.26", "type": "translate",
+      "gloss": {"de": "Heute ist es kalt.", "es": "Hoy hace frío.", "tr": "Bugün hava soğuk."},
+      "accepted": ["[It is|It's] cold today.", "Today [it is|it's] cold.", "The weather is cold today.", "Today the weather is cold."],
+      "wrong": [
+        {"answer": "Is cold today.", "tag": "en.pron.missing"},
+        {"answer": "It cold today.", "tag": "en.be.missing"},
+        {"answer": "[He is|He's|She is|She's] cold today.", "tag": "en.pron.he-she-it"}
+      ]
+    },
+    {
+      "id": "en.a1.01.27", "type": "translate",
+      "gloss": {"de": "Ich bin müde, aber glücklich.", "es": "Estoy cansado, pero feliz.", "tr": "Yorgunum ama mutluyum."},
+      "accepted": ["I am tired but happy.", "I am tired, but I am happy."],
+      "wrong": [
+        {"answer": "I tired but happy.", "tag": "en.be.missing"},
+        {"answer": "Am tired but happy.", "tag": "en.pron.missing"},
+        {"answer": "I have tired but happy.", "tag": "en.be.have-age"}
+      ]
+    }
+  ],
+  "checks": []
+}

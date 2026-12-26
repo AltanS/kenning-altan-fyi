@@ -1,0 +1,322 @@
+{
+  "schema": 1,
+  "id": "en.a1.05",
+  "lang": "en",
+  "order": 5,
+  "level": "A1",
+  "title": {"en": "There is a bank, there are two shops", "de": "There is a bank, there are two shops"},
+  "goal": {"en": "Say what there is in a place, and ask for it.", "de": "Du sagst, was es an einem Ort gibt, und fragst danach."},
+  "requires": ["en.a1.01", "en.a1.02"],
+  "rule": {
+    "short": {
+      "en": "There is goes with one thing, there are with several. After not comes any: There isn't any milk.",
+      "de": "There is steht bei einer Sache, there are bei mehreren. Nach not steht any: There isn't any milk."
+    },
+    "body": {
+      "en": "To say what is in a place, start with {there}: {There is a bank in my street.} With two or more things it is {there are}: {There are two shops.} In speech {there is} becomes {there's}.\n\nIn a question the two words change places: {Is there a bank here?}\n\nTo say no, use {not} and {any}: {There isn't any milk.} {There aren't any eggs.} Or use {no}: {There is no milk.} One negative word is enough.\n\n{some} is an amount or a number that you do not name: {There is some bread.}\n\nFor a thing that was already named, use {it is}: {Where is my bag? It is on the chair.}",
+      "de": "Was es an einem Ort gibt, beginnt mit {there}: {There is a bank in my street.} Bei zwei oder mehr Dingen heißt es {there are}: {There are two shops.} Beim Sprechen wird {there is} zu {there's}.\n\nIn der Frage tauschen die zwei Wörter den Platz: {Is there a bank here?}\n\nFür die Verneinung nimmst du {not} und {any}: {There isn't any milk.} {There aren't any eggs.} Oder du nimmst {no}: {There is no milk.} Ein verneinendes Wort reicht.\n\n{some} ist eine Menge oder Zahl, die du nicht nennst: {There is some bread.}\n\nFür eine Sache, die schon genannt ist, sagst du {it is}: {Where is my bag? It is on the chair.}"
+    },
+    "table": {
+      "head": [{"en": "One thing", "de": "Eine Sache"}, {"en": "Several", "de": "Mehrere"}],
+      "rows": [
+        ["There |is| a shop.", "There |are| two shops."],
+        ["|Is| there a shop?", "|Are| there two shops?"],
+        ["There |isn't| a shop.", "There |aren't| any shops."]
+      ]
+    },
+    "examples": [
+      {"target": "There |is| a letter for Emma.", "gloss": {"de": "Da ist ein Brief für Emma.", "es": "Hay una carta para Emma.", "tr": "Emma'ya bir mektup var."}},
+      {"target": "There |are| two parks near my house.", "gloss": {"de": "In der Nähe von meinem Haus gibt es zwei Parks.", "es": "Cerca de mi casa hay dos parques.", "tr": "Evimin yakınında iki park var."}},
+      {"target": "|Is there| a train at six?", "gloss": {"de": "Gibt es einen Zug um sechs?", "es": "¿Hay un tren a las seis?", "tr": "Saat altıda tren var mı?"}},
+      {"target": "There aren't |any| chairs here.", "gloss": {"de": "Hier sind keine Stühle.", "es": "Aquí no hay sillas.", "tr": "Burada hiç sandalye yok."}}
+    ],
+    "mix": [
+      {"target": "|There is| a cat in the garden.", "gloss": {"de": "Im Garten ist eine Katze.", "es": "Hay un gato en el jardín.", "tr": "Bahçede bir kedi var."}, "says": {"en": "The cat is new here. You tell what you see.", "de": "Die Katze ist hier neu. Du sagst, was du siehst."}},
+      {"target": "|The cat is| in the garden.", "gloss": {"de": "Die Katze ist im Garten.", "es": "El gato está en el jardín.", "tr": "Kedi bahçede."}, "says": {"en": "You both know the cat. You say where it is.", "de": "Ihr kennt die Katze beide. Du sagst, wo sie ist."}}
+    ],
+    "contrast": {
+      "de": {
+        "en": "\"Es gibt\" has one form for one thing and for several. English has two: there is and there are. The verb give has no part in it.",
+        "de": "\"Es gibt\" hat eine Form für eine Sache und für mehrere. Das Englische hat zwei: there is und there are. Das Verb give kommt darin nicht vor."
+      },
+      "es": {
+        "en": "Spanish \"hay\" has one form, English has two: there is, there are. When Spanish says \"está\", English says it is, and the thing was already named.",
+        "de": "Das spanische \"hay\" hat eine Form, das Englische zwei: there is, there are. Wo das Spanische \"está\" sagt, sagt das Englische it is, und die Sache ist schon genannt."
+      },
+      "tr": {
+        "en": "Turkish \"var\" comes last and has one form. English starts with there and looks at the number: there is one, there are two. For \"yok\" there is there isn't, there aren't or there is no.",
+        "de": "Das türkische \"var\" steht am Schluss und hat eine Form. Das Englische beginnt mit there und achtet auf die Zahl: there is one, there are two. Für \"yok\" gibt es there isn't, there aren't oder there is no."
+      }
+    }
+  },
+  "tags": ["en.there.have", "en.there.agree", "en.there.missing", "en.there.it", "en.some-any", "en.be.missing", "en.be.question", "en.pron.missing", "en.pron.he-she-it", "en.article.a-many", "en.plural.form"],
+  "vocab": ["fridge", "lift", "theatre", "pharmacy", "village", "problem", "biscuit", "letter.post", "picture", "bedroom", "building", "egg"],
+  "triggers": {"slots": [], "words": ["there", "some", "any"]},
+  "items": [
+    {
+      "id": "en.a1.05.01", "type": "choose",
+      "sentence": "___ a museum in this street.",
+      "gloss": {"de": "In dieser Straße gibt es ein Museum.", "es": "En esta calle hay un museo.", "tr": "Bu sokakta bir müze var."},
+      "accepted": ["There is"],
+      "wrong": [
+        {"answer": "It has", "tag": "en.there.have"},
+        {"answer": "It gives", "tag": "en.there.have"},
+        {"answer": "There are", "tag": "en.there.agree"}
+      ]
+    },
+    {
+      "id": "en.a1.05.02", "type": "choose",
+      "sentence": "___ two hotels near the station.",
+      "gloss": {"de": "In der Nähe vom Bahnhof gibt es zwei Hotels.", "es": "Cerca de la estación hay dos hoteles.", "tr": "İstasyonun yakınında iki otel var."},
+      "accepted": ["There are"],
+      "wrong": [
+        {"answer": "There is", "tag": "en.there.agree"},
+        {"answer": "It has", "tag": "en.there.have"}
+      ]
+    },
+    {
+      "id": "en.a1.05.03", "type": "choose",
+      "sentence": "There isn't ___ milk in the fridge.",
+      "gloss": {"de": "Im Kühlschrank ist keine Milch.", "es": "No hay leche en la nevera.", "tr": "Buzdolabında süt yok."},
+      "accepted": ["any"],
+      "wrong": [
+        {"answer": "some", "tag": "en.some-any"},
+        {"answer": "no", "tag": "en.some-any"}
+      ]
+    },
+    {
+      "id": "en.a1.05.04", "type": "choose",
+      "sentence": "There are ___ apples on the table.",
+      "gloss": {"de": "Auf dem Tisch sind ein paar Äpfel.", "es": "Hay unas manzanas en la mesa.", "tr": "Masada birkaç elma var."},
+      "accepted": ["some"],
+      "wrong": [
+        {"answer": "any", "tag": "en.some-any"},
+        {"answer": "an", "tag": "en.article.a-many"}
+      ]
+    },
+    {
+      "id": "en.a1.05.05", "type": "choose",
+      "sentence": "___",
+      "gloss": {"de": "Gibt es hier in der Nähe ein Krankenhaus?", "es": "¿Hay un hospital cerca de aquí?", "tr": "Buraya yakın bir hastane var mı?"},
+      "accepted": ["Is there a hospital near here?"],
+      "wrong": [
+        {"answer": "Is a hospital near here?", "tag": "en.there.missing"},
+        {"answer": "Has it a hospital near here?", "tag": "en.there.have"},
+        {"answer": "Are there a hospital near here?", "tag": "en.there.agree"}
+      ]
+    },
+    {
+      "id": "en.a1.05.06", "type": "choose",
+      "sentence": "There ___ no lift in this building.",
+      "gloss": {"de": "In diesem Gebäude gibt es keinen Aufzug.", "es": "En este edificio no hay ascensor.", "tr": "Bu binada asansör yok."},
+      "accepted": ["is"],
+      "wrong": [
+        {"answer": "has", "tag": "en.there.have"},
+        {"answer": "are", "tag": "en.there.agree"}
+      ]
+    },
+    {
+      "id": "en.a1.05.07", "type": "gap",
+      "sentence": "___ a dog in our garden.",
+      "cue": "there, be",
+      "gloss": {"de": "In unserem Garten ist ein Hund.", "es": "Hay un perro en nuestro jardín.", "tr": "Bahçemizde bir köpek var."},
+      "accepted": ["There is", "There's"],
+      "wrong": [
+        {"answer": "[There are|There're]", "tag": "en.there.agree"},
+        {"answer": "[It has|There has|It gives]", "tag": "en.there.have"},
+        {"answer": "[Is|It is|It's]", "tag": "en.there.missing"}
+      ]
+    },
+    {
+      "id": "en.a1.05.08", "type": "gap",
+      "sentence": "There ___ three bedrooms in our flat.",
+      "cue": "be",
+      "gloss": {"de": "In unserer Wohnung gibt es drei Schlafzimmer.", "es": "En nuestro piso hay tres dormitorios.", "tr": "Dairemizde üç yatak odası var."},
+      "accepted": ["are"],
+      "wrong": [
+        {"answer": "is", "tag": "en.there.agree"},
+        {"answer": "[have|has]", "tag": "en.there.have"}
+      ]
+    },
+    {
+      "id": "en.a1.05.09", "type": "gap",
+      "sentence": "There aren't ___ eggs in the kitchen.",
+      "cue": "some, any",
+      "gloss": {"de": "In der Küche sind keine Eier.", "es": "No hay huevos en la cocina.", "tr": "Mutfakta hiç yumurta yok."},
+      "accepted": ["any"],
+      "wrong": [
+        {"answer": "[some|no]", "tag": "en.some-any"}
+      ]
+    },
+    {
+      "id": "en.a1.05.10", "type": "gap",
+      "sentence": "There is ___ bread on the table.",
+      "cue": "some, any",
+      "gloss": {"de": "Auf dem Tisch ist etwas Brot.", "es": "Hay un poco de pan en la mesa.", "tr": "Masada biraz ekmek var."},
+      "accepted": ["some"],
+      "wrong": [
+        {"answer": "any", "tag": "en.some-any"}
+      ]
+    },
+    {
+      "id": "en.a1.05.11", "type": "gap",
+      "sentence": "How many students ___ in your class?",
+      "cue": "there, be",
+      "gloss": {"de": "Wie viele Schüler gibt es in deiner Klasse?", "es": "¿Cuántos alumnos hay en tu clase?", "tr": "Sınıfında kaç öğrenci var?"},
+      "accepted": ["are there", "are"],
+      "wrong": [
+        {"answer": "is there", "tag": "en.there.agree"},
+        {"answer": "there are", "tag": "en.be.question"},
+        {"answer": "[has it|it has]", "tag": "en.there.have"}
+      ]
+    },
+    {
+      "id": "en.a1.05.12", "type": "gap",
+      "sentence": "___ a chair for me?",
+      "cue": "there, be",
+      "gloss": {"de": "Gibt es einen Stuhl für mich?", "es": "¿Hay una silla para mí?", "tr": "Benim için sandalye var mı?"},
+      "accepted": ["Is there"],
+      "wrong": [
+        {"answer": "[There is|There's]", "tag": "en.be.question"},
+        {"answer": "Are there", "tag": "en.there.agree"},
+        {"answer": "Is", "tag": "en.there.missing"},
+        {"answer": "[Has it|It has]", "tag": "en.there.have"}
+      ]
+    },
+    {
+      "id": "en.a1.05.13", "type": "gap",
+      "sentence": "There ___ any shops in our village.",
+      "cue": "be, not",
+      "gloss": {"de": "In unserem Dorf gibt es keine Geschäfte.", "es": "En nuestro pueblo no hay tiendas.", "tr": "Köyümüzde hiç dükkân yok."},
+      "accepted": ["aren't"],
+      "wrong": [
+        {"answer": "isn't", "tag": "en.there.agree"},
+        {"answer": "[haven't|hasn't]", "tag": "en.there.have"},
+        {"answer": "[not|no]", "tag": "en.be.missing"}
+      ]
+    },
+    {
+      "id": "en.a1.05.14", "type": "gap",
+      "sentence": "___ many people in the park today.",
+      "cue": "there, be",
+      "gloss": {"de": "Heute sind viele Leute im Park.", "es": "Hoy hay mucha gente en el parque.", "tr": "Bugün parkta çok insan var."},
+      "accepted": ["There are"],
+      "wrong": [
+        {"answer": "[There is|There's]", "tag": "en.there.agree"},
+        {"answer": "[It has|There have]", "tag": "en.there.have"},
+        {"answer": "Are", "tag": "en.there.missing"}
+      ]
+    },
+    {
+      "id": "en.a1.05.15", "type": "gap",
+      "sentence": "___ a problem with my ticket.",
+      "cue": "there, be",
+      "gloss": {"de": "Es gibt ein Problem mit meinem Ticket.", "es": "Hay un problema con mi billete.", "tr": "Biletimde bir sorun var."},
+      "accepted": ["There is", "There's"],
+      "wrong": [
+        {"answer": "[It has|It gives|There has]", "tag": "en.there.have"},
+        {"answer": "There are", "tag": "en.there.agree"},
+        {"answer": "[Is|It is|It's]", "tag": "en.there.missing"}
+      ]
+    },
+    {
+      "id": "en.a1.05.16", "type": "gap",
+      "sentence": "Where is my bag? ___ on the chair.",
+      "cue": "be",
+      "gloss": {"de": "Wo ist meine Tasche? Sie ist auf dem Stuhl.", "es": "¿Dónde está mi bolso? Está en la silla.", "tr": "Çantam nerede? Sandalyenin üstünde."},
+      "accepted": ["It is", "It's"],
+      "wrong": [
+        {"answer": "[There is|There's]", "tag": "en.there.it"},
+        {"answer": "Is", "tag": "en.pron.missing"},
+        {"answer": "[She is|She's|He is|He's]", "tag": "en.pron.he-she-it"}
+      ]
+    },
+    {
+      "id": "en.a1.05.17", "type": "order",
+      "tokens": ["people", "how many", "are", "there"],
+      "gloss": {"de": "Wie viele Leute sind da?", "es": "¿Cuántas personas hay?", "tr": "Kaç kişi var?"},
+      "accepted": ["How many people are there?"],
+      "wrong": [
+        {"answer": "How many people there are?", "tag": "en.be.question"},
+        {"answer": "How many there are people?", "tag": "en.be.question"}
+      ]
+    },
+    {
+      "id": "en.a1.05.18", "type": "order",
+      "tokens": ["there", "on the wall", "is", "a picture"],
+      "gloss": {"de": "An der Wand ist ein Bild.", "es": "Hay un cuadro en la pared.", "tr": "Duvarda bir resim var."},
+      "accepted": ["There is a picture on the wall.", "On the wall there is a picture."],
+      "wrong": []
+    },
+    {
+      "id": "en.a1.05.19", "type": "translate",
+      "gloss": {"de": "In meiner Stadt gibt es ein Theater.", "es": "En mi ciudad hay un teatro.", "tr": "Şehrimde bir tiyatro var."},
+      "accepted": ["[There is|There's] a [theatre|theater] in my [city|town].", "In my [city|town] [there is|there's] a [theatre|theater].", "My [city|town] has (got) a [theatre|theater]."],
+      "wrong": [
+        {"answer": "In my [city|town] [it has|it gives] a [theatre|theater].", "tag": "en.there.have"},
+        {"answer": "There are a [theatre|theater] in my [city|town].", "tag": "en.there.agree"}
+      ]
+    },
+    {
+      "id": "en.a1.05.20", "type": "translate",
+      "gloss": {"de": "Es gibt kein Wasser.", "es": "No hay agua.", "tr": "Su yok."},
+      "accepted": ["[There is|There's] no water.", "There isn't any water.", "There's not any water."],
+      "wrong": [
+        {"answer": "[It has|It gives] no water.", "tag": "en.there.have"},
+        {"answer": "There isn't [no|some] water.", "tag": "en.some-any"},
+        {"answer": "There are no water.", "tag": "en.there.agree"}
+      ]
+    },
+    {
+      "id": "en.a1.05.21", "type": "translate",
+      "gloss": {"de": "Auf dem Tisch sind drei Bücher.", "es": "Hay tres libros en la mesa.", "tr": "Masada üç kitap var."},
+      "accepted": ["There are [three|3] books on the table.", "On the table there are [three|3] books.", "[Three|3] books are on the table."],
+      "wrong": [
+        {"answer": "There is [three|3] books on the table.", "tag": "en.there.agree"},
+        {"answer": "There are [three|3] book on the table.", "tag": "en.plural.form"},
+        {"answer": "On the table it has [three|3] books.", "tag": "en.there.have"}
+      ]
+    },
+    {
+      "id": "en.a1.05.22", "type": "translate",
+      "gloss": {"de": "Entschuldigung, gibt es hier eine Bank?", "es": "Perdone, ¿hay un banco por aquí?", "tr": "Affedersiniz, buralarda banka var mı?"},
+      "accepted": ["[Excuse me|Sorry], is there a bank [near here|around here|here|nearby]?"],
+      "wrong": [
+        {"answer": "Excuse me, [has it|gives it|does it have] a bank here?", "tag": "en.there.have"},
+        {"answer": "Excuse me, is a bank here?", "tag": "en.there.missing"},
+        {"answer": "Excuse me, are there a bank here?", "tag": "en.there.agree"}
+      ]
+    },
+    {
+      "id": "en.a1.05.23", "type": "translate",
+      "gloss": {"de": "Heute gibt es keine Züge.", "es": "Hoy no hay trenes.", "tr": "Bugün tren yok."},
+      "accepted": ["There are no trains today.", "There aren't any trains today.", "Today there are no trains.", "Today there aren't any trains.", "[There is|There's] no train today.", "There isn't a train today."],
+      "wrong": [
+        {"answer": "There aren't [some|no] trains today.", "tag": "en.some-any"},
+        {"answer": "[It has|It gives] no trains today.", "tag": "en.there.have"},
+        {"answer": "There is no trains today.", "tag": "en.there.agree"}
+      ]
+    },
+    {
+      "id": "en.a1.05.24", "type": "translate",
+      "gloss": {"de": "Was ist in deiner Tasche?", "es": "¿Qué hay en tu bolso?", "tr": "Çantanda ne var?"},
+      "accepted": ["[What is|What's] in your [bag|handbag|purse]?", "What do you have in your [bag|handbag|purse]?", "What have you got in your [bag|handbag|purse]?", "[What is|What's] there in your [bag|handbag|purse]?"],
+      "wrong": [
+        {"answer": "[What has|What has it] in your [bag|handbag|purse]?", "tag": "en.there.have"},
+        {"answer": "What there is in your [bag|handbag|purse]?", "tag": "en.be.question"}
+      ]
+    },
+    {
+      "id": "en.a1.05.25", "type": "translate",
+      "gloss": {"de": "In der Küche sind Kekse.", "es": "Hay galletas en la cocina.", "tr": "Mutfakta bisküvi var."},
+      "accepted": ["There are (some) [biscuits|cookies] in the kitchen.", "In the kitchen there are (some) [biscuits|cookies]."],
+      "wrong": [
+        {"answer": "There is (some) [biscuits|cookies] in the kitchen.", "tag": "en.there.agree"},
+        {"answer": "There are any [biscuits|cookies] in the kitchen.", "tag": "en.some-any"},
+        {"answer": "[It has|It gives] (some) [biscuits|cookies] in the kitchen.", "tag": "en.there.have"},
+        {"answer": "In the kitchen it has (some) [biscuits|cookies].", "tag": "en.there.have"}
+      ]
+    }
+  ],
+  "checks": []
+}

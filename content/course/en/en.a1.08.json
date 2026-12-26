@@ -1,0 +1,337 @@
+{
+  "schema": 1,
+  "id": "en.a1.08",
+  "lang": "en",
+  "order": 8,
+  "level": "A1",
+  "title": {"en": "On Monday, at seven, in the park", "de": "On Monday, at seven, in the park"},
+  "goal": {"en": "Say when and where something happens.", "de": "Du sagst, wann und wo etwas passiert."},
+  "requires": ["en.a1.02"],
+  "rule": {
+    "short": {
+      "en": "On goes with days, at with clock times, in with months. I am at home, but I go home.",
+      "de": "On steht bei Tagen, at bei Uhrzeiten, in bei Monaten. I am at home, aber I go home."
+    },
+    "body": {
+      "en": "Time first. {on} goes with days and dates: {on Monday}, {on 5 May}. {at} goes with clock times and with {night}: {at seven}, {at night}. {in} goes with months, seasons, years and parts of the day: {in May}, {in summer}, {in the evening}.\n\nNow the place. {in} is inside: {in the fridge}. {on} is on a surface: {on the table}, {on the wall}. {at} is a point, or a place where you do something: {at the bus stop}, {at work}.\n\n{home} is special: {I am at home}, but {I go home}.\n\nBefore {this}, {next}, {last} and {every} there is no small word: {next week}, {every morning}.\n\nBritish people say {at the weekend}, Americans say {on the weekend}.",
+      "de": "Zuerst die Zeit. {on} steht bei Tagen und Daten: {on Monday}, {on 5 May}. {at} steht bei Uhrzeiten und bei {night}: {at seven}, {at night}. {in} steht bei Monaten, Jahreszeiten, Jahren und Tageszeiten: {in May}, {in summer}, {in the evening}.\n\nJetzt der Ort. {in} heißt drinnen: {in the fridge}. {on} heißt auf oder an einer Fläche: {on the table}, {on the wall}. {at} ist ein Punkt oder ein Ort, an dem man etwas tut: {at the bus stop}, {at work}.\n\n{home} ist besonders: {I am at home}, aber {I go home}.\n\nVor {this}, {next}, {last} und {every} steht kein kleines Wort: {next week}, {every morning}.\n\nIn Großbritannien sagt man {at the weekend}, in den USA {on the weekend}."
+    },
+    "table": {
+      "head": [{"en": "Word", "de": "Wort"}, {"en": "When", "de": "Wann"}, {"en": "Where", "de": "Wo"}],
+      "rows": [
+        ["|on|", "on Monday, on 5 May", "on the table, on the wall"],
+        ["|at|", "at seven, at night", "at the door, at work"],
+        ["|in|", "in May, in the evening", "in the fridge, in Berlin"]
+      ]
+    },
+    "examples": [
+      {"target": "The shop opens |at| nine |on| Saturday.", "gloss": {"de": "Der Laden öffnet am Samstag um neun.", "es": "La tienda abre el sábado a las nueve.", "tr": "Dükkân cumartesi saat dokuzda açılıyor."}},
+      {"target": "It is very hot here |in| August.", "gloss": {"de": "Im August ist es hier sehr heiß.", "es": "En agosto hace mucho calor aquí.", "tr": "Ağustosta burası çok sıcak."}},
+      {"target": "Your coat is |on| the chair.", "gloss": {"de": "Dein Mantel ist auf dem Stuhl.", "es": "Tu abrigo está en la silla.", "tr": "Palton sandalyenin üstünde."}},
+      {"target": "She is |at| the station.", "gloss": {"de": "Sie ist am Bahnhof.", "es": "Ella está en la estación.", "tr": "O istasyonda."}}
+    ],
+    "mix": [
+      {"target": "I am |at home|.", "gloss": {"de": "Ich bin zu Hause.", "es": "Estoy en casa.", "tr": "Evdeyim."}, "says": {"en": "Where you are: at home.", "de": "Wo du bist: at home."}},
+      {"target": "I am going |home|.", "gloss": {"de": "Ich gehe nach Hause.", "es": "Voy a casa.", "tr": "Eve gidiyorum."}, "says": {"en": "Where you are going: home, and nothing before it.", "de": "Wohin du gehst: home, und nichts davor."}}
+    ],
+    "contrast": {
+      "de": {
+        "en": "Am Montag, um sieben, im Mai match on, at, in. Three pairs do not: \"am Abend\" is in the evening, \"an der Wand\" is on the wall, and \"nach Hause\" is only home.",
+        "de": "Am Montag, um sieben, im Mai passen zu on, at, in. Drei Paare passen nicht: \"am Abend\" heißt in the evening, \"an der Wand\" heißt on the wall, und \"nach Hause\" heißt nur home."
+      },
+      "es": {
+        "en": "Spanish \"en\" covers in, on and at. Ask yourself: inside, on a surface, or a point? With days Spanish has only the article, \"el lunes\", and English has on: on Monday.",
+        "de": "Das spanische \"en\" steht für in, on und at. Frag dich: drinnen, auf einer Fläche oder ein Punkt? Bei Tagen hat das Spanische nur den Artikel, \"el lunes\", das Englische hat on: on Monday."
+      },
+      "tr": {
+        "en": "The Turkish ending -de covers in, on and at, for time and for place. English has three words before the noun. With days Turkish often has nothing: \"pazartesi\" is on Monday.",
+        "de": "Die türkische Endung -de steht für in, on und at, bei der Zeit und beim Ort. Das Englische hat drei Wörter vor dem Nomen. Bei Tagen hat das Türkische oft nichts: \"pazartesi\" heißt on Monday."
+      }
+    }
+  },
+  "tags": ["en.prep.time", "en.prep.place", "en.prep.home", "en.prep.none", "en.order.statement", "en.tense.cont-for-habit"],
+  "vocab": ["monday", "march", "birthday", "bus-stop", "door", "wall", "meeting", "museum", "week", "weekend", "course", "dentist"],
+  "triggers": {"slots": [], "words": ["in", "on", "at"]},
+  "items": [
+    {
+      "id": "en.a1.08.01", "type": "choose",
+      "sentence": "The course starts ___ Monday.",
+      "gloss": {"de": "Der Kurs beginnt am Montag.", "es": "El curso empieza el lunes.", "tr": "Kurs pazartesi başlıyor."},
+      "accepted": ["on"],
+      "wrong": [
+        {"answer": "in", "tag": "en.prep.time"},
+        {"answer": "at", "tag": "en.prep.time"}
+      ]
+    },
+    {
+      "id": "en.a1.08.02", "type": "choose",
+      "sentence": "I get up ___ half past six.",
+      "gloss": {"de": "Ich stehe um halb sieben auf.", "es": "Me levanto a las seis y media.", "tr": "Altı buçukta kalkıyorum."},
+      "accepted": ["at"],
+      "wrong": [
+        {"answer": "on", "tag": "en.prep.time"},
+        {"answer": "in", "tag": "en.prep.time"}
+      ]
+    },
+    {
+      "id": "en.a1.08.03", "type": "choose",
+      "sentence": "My birthday is ___ March.",
+      "gloss": {"de": "Mein Geburtstag ist im März.", "es": "Mi cumpleaños es en marzo.", "tr": "Doğum günüm martta."},
+      "accepted": ["in"],
+      "wrong": [
+        {"answer": "on", "tag": "en.prep.time"},
+        {"answer": "at", "tag": "en.prep.time"}
+      ]
+    },
+    {
+      "id": "en.a1.08.04", "type": "choose",
+      "sentence": "We are ___ the bus stop.",
+      "gloss": {"de": "Wir sind an der Bushaltestelle.", "es": "Estamos en la parada de autobús.", "tr": "Otobüs durağındayız."},
+      "accepted": ["at"],
+      "wrong": [
+        {"answer": "in", "tag": "en.prep.place"},
+        {"answer": "on", "tag": "en.prep.place"}
+      ]
+    },
+    {
+      "id": "en.a1.08.05", "type": "choose",
+      "sentence": "What do you do ___ the evening?",
+      "gloss": {"de": "Was machst du am Abend?", "es": "¿Qué haces por la noche?", "tr": "Akşamları ne yapıyorsun?"},
+      "accepted": ["in"],
+      "wrong": [
+        {"answer": "on", "tag": "en.prep.time"},
+        {"answer": "at", "tag": "en.prep.time"}
+      ]
+    },
+    {
+      "id": "en.a1.08.06", "type": "choose",
+      "sentence": "Your keys are ___ the table.",
+      "gloss": {"de": "Deine Schlüssel sind auf dem Tisch.", "es": "Tus llaves están en la mesa.", "tr": "Anahtarların masanın üstünde."},
+      "accepted": ["on"],
+      "wrong": [
+        {"answer": "in", "tag": "en.prep.place"},
+        {"answer": "at", "tag": "en.prep.place"}
+      ]
+    },
+    {
+      "id": "en.a1.08.07", "type": "choose",
+      "sentence": "I go ___ at five.",
+      "gloss": {"de": "Ich gehe um fünf nach Hause.", "es": "Me voy a casa a las cinco.", "tr": "Saat beşte eve gidiyorum."},
+      "accepted": ["home"],
+      "wrong": [
+        {"answer": "to home", "tag": "en.prep.home"},
+        {"answer": "at home", "tag": "en.prep.home"}
+      ]
+    },
+    {
+      "id": "en.a1.08.08", "type": "choose",
+      "sentence": "See you ___!",
+      "gloss": {"de": "Bis nächste Woche!", "es": "¡Hasta la semana que viene!", "tr": "Haftaya görüşürüz!"},
+      "accepted": ["next week"],
+      "wrong": [
+        {"answer": "on next week", "tag": "en.prep.none"},
+        {"answer": "in next week", "tag": "en.prep.none"}
+      ]
+    },
+    {
+      "id": "en.a1.08.09", "type": "gap",
+      "sentence": "The concert starts ___ eight o'clock.",
+      "cue": "in, on, at",
+      "gloss": {"de": "Das Konzert beginnt um acht Uhr.", "es": "El concierto empieza a las ocho.", "tr": "Konser saat sekizde başlıyor."},
+      "accepted": ["at"],
+      "wrong": [
+        {"answer": "[in|on]", "tag": "en.prep.time"}
+      ]
+    },
+    {
+      "id": "en.a1.08.10", "type": "gap",
+      "sentence": "We have a meeting ___ Tuesday.",
+      "cue": "in, on, at",
+      "gloss": {"de": "Wir haben am Dienstag eine Besprechung.", "es": "Tenemos una reunión el martes.", "tr": "Salı günü toplantımız var."},
+      "accepted": ["on"],
+      "wrong": [
+        {"answer": "[in|at]", "tag": "en.prep.time"}
+      ]
+    },
+    {
+      "id": "en.a1.08.11", "type": "gap",
+      "sentence": "It is very cold here ___ winter.",
+      "cue": "in, on, at",
+      "gloss": {"de": "Im Winter ist es hier sehr kalt.", "es": "Aquí hace mucho frío en invierno.", "tr": "Kışın burası çok soğuk."},
+      "accepted": ["in", "in the"],
+      "wrong": [
+        {"answer": "[on|at]", "tag": "en.prep.time"}
+      ]
+    },
+    {
+      "id": "en.a1.08.12", "type": "gap",
+      "sentence": "My brother works ___ night.",
+      "cue": "in, on, at",
+      "gloss": {"de": "Mein Bruder arbeitet nachts.", "es": "Mi hermano trabaja de noche.", "tr": "Erkek kardeşim geceleri çalışıyor."},
+      "accepted": ["at"],
+      "wrong": [
+        {"answer": "[in|on]", "tag": "en.prep.time"}
+      ]
+    },
+    {
+      "id": "en.a1.08.13", "type": "gap",
+      "sentence": "___ the weekend we visit my grandmother.",
+      "cue": "in, on, at",
+      "gloss": {"de": "Am Wochenende besuchen wir meine Oma.", "es": "El fin de semana visitamos a mi abuela.", "tr": "Hafta sonu büyükannemi ziyaret ediyoruz."},
+      "accepted": ["At", "On"],
+      "wrong": [
+        {"answer": "In", "tag": "en.prep.time"}
+      ],
+      "why": {"en": "British people say at the weekend, Americans say on the weekend.", "de": "In Großbritannien sagt man at the weekend, in den USA on the weekend."}
+    },
+    {
+      "id": "en.a1.08.14", "type": "gap",
+      "sentence": "The party is ___ 5 May.",
+      "cue": "in, on, at",
+      "gloss": {"de": "Die Party ist am 5. Mai.", "es": "La fiesta es el 5 de mayo.", "tr": "Parti 5 Mayıs'ta."},
+      "accepted": ["on"],
+      "wrong": [
+        {"answer": "[in|at]", "tag": "en.prep.time"}
+      ]
+    },
+    {
+      "id": "en.a1.08.15", "type": "gap",
+      "sentence": "My mother is ___ work.",
+      "cue": "in, on, at",
+      "gloss": {"de": "Meine Mutter ist bei der Arbeit.", "es": "Mi madre está en el trabajo.", "tr": "Annem işte."},
+      "accepted": ["at"],
+      "wrong": [
+        {"answer": "[in|on]", "tag": "en.prep.place"}
+      ]
+    },
+    {
+      "id": "en.a1.08.16", "type": "gap",
+      "sentence": "The clock is ___ the wall.",
+      "cue": "in, on, at",
+      "gloss": {"de": "Die Uhr hängt an der Wand.", "es": "El reloj está en la pared.", "tr": "Saat duvarda."},
+      "accepted": ["on"],
+      "wrong": [
+        {"answer": "[in|at]", "tag": "en.prep.place"}
+      ]
+    },
+    {
+      "id": "en.a1.08.17", "type": "gap",
+      "sentence": "There is somebody ___ the door.",
+      "cue": "in, on, at",
+      "gloss": {"de": "Da ist jemand an der Tür.", "es": "Hay alguien en la puerta.", "tr": "Kapıda biri var."},
+      "accepted": ["at"],
+      "wrong": [
+        {"answer": "[in|on]", "tag": "en.prep.place"}
+      ]
+    },
+    {
+      "id": "en.a1.08.18", "type": "gap",
+      "sentence": "My aunt lives ___ the second floor.",
+      "cue": "in, on, at",
+      "gloss": {"de": "Meine Tante wohnt im zweiten Stock.", "es": "Mi tía vive en el segundo piso.", "tr": "Teyzem ikinci katta oturuyor."},
+      "accepted": ["on"],
+      "wrong": [
+        {"answer": "[in|at]", "tag": "en.prep.place"}
+      ]
+    },
+    {
+      "id": "en.a1.08.19", "type": "gap",
+      "sentence": "Is Emma ___ home?",
+      "cue": "in, on, at",
+      "gloss": {"de": "Ist Emma zu Hause?", "es": "¿Está Emma en casa?", "tr": "Emma evde mi?"},
+      "accepted": ["at"],
+      "wrong": [
+        {"answer": "[in|on]", "tag": "en.prep.home"}
+      ]
+    },
+    {
+      "id": "en.a1.08.20", "type": "gap",
+      "sentence": "After work, we ___.",
+      "cue": "go, home",
+      "gloss": {"de": "Nach der Arbeit gehen wir nach Hause.", "es": "Después del trabajo nos vamos a casa.", "tr": "İşten sonra eve gidiyoruz."},
+      "accepted": ["go home", "are going home", "will go home"],
+      "wrong": [
+        {"answer": "[go to home|go at home|go in home]", "tag": "en.prep.home"}
+      ]
+    },
+    {
+      "id": "en.a1.08.21", "type": "gap",
+      "sentence": "When do you come ___ in the evening?",
+      "cue": "home",
+      "gloss": {"de": "Wann kommst du abends nach Hause?", "es": "¿Cuándo vuelves a casa por la noche?", "tr": "Akşamları eve ne zaman geliyorsun?"},
+      "accepted": ["home", "back home"],
+      "wrong": [
+        {"answer": "[to home|at home]", "tag": "en.prep.home"}
+      ]
+    },
+    {
+      "id": "en.a1.08.22", "type": "gap",
+      "sentence": "I buy bread ___.",
+      "cue": "every, morning",
+      "gloss": {"de": "Ich kaufe jeden Morgen Brot.", "es": "Compro pan todas las mañanas.", "tr": "Her sabah ekmek alıyorum."},
+      "accepted": ["every morning"],
+      "wrong": [
+        {"answer": "[in every morning|on every morning|at every morning]", "tag": "en.prep.none"}
+      ]
+    },
+    {
+      "id": "en.a1.08.23", "type": "gap",
+      "sentence": "What are you doing ___?",
+      "cue": "this, weekend",
+      "gloss": {"de": "Was machst du dieses Wochenende?", "es": "¿Qué haces este fin de semana?", "tr": "Bu hafta sonu ne yapıyorsun?"},
+      "accepted": ["this weekend"],
+      "wrong": [
+        {"answer": "[in this weekend|on this weekend|at this weekend]", "tag": "en.prep.none"}
+      ]
+    },
+    {
+      "id": "en.a1.08.24", "type": "translate",
+      "gloss": {"de": "Am Sonntag bin ich zu Hause.", "es": "El domingo estoy en casa.", "tr": "Pazar günü evdeyim."},
+      "accepted": ["On Sunday I'm at home.", "I'm at home on Sunday.", "On Sunday I'm home.", "I'm home on Sunday.", "On Sunday I'll be (at) home.", "I'll be (at) home on Sunday."],
+      "wrong": [
+        {"answer": "[In|At] Sunday I'm at home.", "tag": "en.prep.time"},
+        {"answer": "I'm at home [in|at] Sunday.", "tag": "en.prep.time"},
+        {"answer": "On Sunday I'm [in|to] home.", "tag": "en.prep.home"},
+        {"answer": "On Sunday am I at home.", "tag": "en.order.statement"}
+      ]
+    },
+    {
+      "id": "en.a1.08.25", "type": "translate",
+      "gloss": {"de": "Die Besprechung ist am Donnerstag um drei.", "es": "La reunión es el jueves a las tres.", "tr": "Toplantı perşembe günü saat üçte."},
+      "accepted": ["The meeting is on Thursday at [three|3|three o'clock|3 o'clock].", "The meeting is at [three|3|three o'clock|3 o'clock] on Thursday."],
+      "wrong": [
+        {"answer": "The meeting is [in|at] Thursday at [three|3|three o'clock].", "tag": "en.prep.time"},
+        {"answer": "The meeting is on Thursday [on|in] [three|3|three o'clock].", "tag": "en.prep.time"}
+      ]
+    },
+    {
+      "id": "en.a1.08.26", "type": "translate",
+      "gloss": {"de": "Mein Handy ist in meiner Tasche.", "es": "Mi móvil está en mi bolso.", "tr": "Telefonum çantamda."},
+      "accepted": ["My [phone|mobile|mobile phone|cell phone] is in my [bag|handbag|purse]."],
+      "wrong": [
+        {"answer": "My [phone|mobile|mobile phone] is [on|at] my [bag|handbag].", "tag": "en.prep.place"}
+      ]
+    },
+    {
+      "id": "en.a1.08.27", "type": "translate",
+      "gloss": {"de": "Ich gehe jeden Tag um sechs nach Hause.", "es": "Todos los días me voy a casa a las seis.", "tr": "Her gün saat altıda eve gidiyorum."},
+      "accepted": ["I go home at [six|6|six o'clock|6 o'clock] every day.", "Every day I go home at [six|6|six o'clock|6 o'clock].", "I go home every day at [six|6|six o'clock|6 o'clock]."],
+      "wrong": [
+        {"answer": "I go to home at [six|6|six o'clock] every day.", "tag": "en.prep.home"},
+        {"answer": "Every day I go to home at [six|6|six o'clock].", "tag": "en.prep.home"},
+        {"answer": "I go home [on|in] [six|6] every day.", "tag": "en.prep.time"}
+      ]
+    },
+    {
+      "id": "en.a1.08.28", "type": "translate",
+      "gloss": {"de": "Ich sehe meine Eltern jeden Samstag.", "es": "Veo a mis padres todos los sábados.", "tr": "Annemle babamı her cumartesi görüyorum."},
+      "accepted": ["I see my parents every Saturday.", "Every Saturday I see my parents."],
+      "wrong": [
+        {"answer": "I see my parents [on|in|at] every Saturday.", "tag": "en.prep.none"},
+        {"answer": "[On|In|At] every Saturday I see my parents.", "tag": "en.prep.none"},
+        {"answer": "I'm seeing my parents every Saturday.", "tag": "en.tense.cont-for-habit"}
+      ]
+    }
+  ],
+  "checks": []
+}

@@ -1,0 +1,359 @@
+{
+  "schema": 1,
+  "id": "en.a1.02",
+  "lang": "en",
+  "order": 2,
+  "level": "A1",
+  "title": {"en": "A car, an apple, two children", "de": "A car, an apple, two children"},
+  "goal": {"en": "Name things with the right small word, one of them or several.", "de": "Du benennst Dinge mit dem richtigen kleinen Wort, eines oder mehrere."},
+  "requires": ["en.a1.01"],
+  "rule": {
+    "short": {
+      "en": "One of many: a or an. The one that you both know: the. Things in general: no small word.",
+      "de": "Eines von vielen: a oder an. Das, was ihr beide kennt: the. Allgemeines: kein kleines Wort."
+    },
+    "body": {
+      "en": "{a} is one of many, or one that is new in the conversation: {a car}. Before a vowel sound it becomes {an}: {an apple}, {an hour}. The sound counts, not the letter: {a university} starts like {you}.\n\n{the} is the one that both of you know, or the only one: {the door}, {the sun}. It never changes.\n\nThings in general take no small word: {Life is beautiful.} Languages do not either: {English is easy.}\n\nJobs always take {a} or {an}: {She is a teacher.}\n\nSeveral things end in -s, also after a number: {two cars}. Some words have a form of their own: {child, children}, {foot, feet}.",
+      "de": "{a} ist eines von vielen oder etwas, das im Gespräch neu ist: {a car}. Vor einem gesprochenen Vokal wird daraus {an}: {an apple}, {an hour}. Es zählt der Klang, nicht der Buchstabe: {a university} beginnt wie {you}.\n\n{the} ist das, was ihr beide kennt, oder das einzige: {the door}, {the sun}. Es ändert sich nie.\n\nAllgemeines steht ohne kleines Wort: {Life is beautiful.} Sprachen auch: {English is easy.}\n\nBerufe stehen immer mit {a} oder {an}: {She is a teacher.}\n\nMehrere Dinge enden auf -s, auch nach einer Zahl: {two cars}. Manche Wörter haben eine eigene Form: {child, children}, {foot, feet}."
+    },
+    "table": {
+      "head": [{"en": "One", "de": "Eins"}, {"en": "Several", "de": "Mehrere"}],
+      "rows": [
+        ["a car", "two car|s|"],
+        ["a glass", "two glass|es|"],
+        ["a baby", "two bab|ies|"],
+        ["a knife", "two kni|ves|"],
+        ["a child", "two child|ren|"],
+        ["a woman", "two wom|e|n"],
+        ["a foot", "two f|ee|t"]
+      ]
+    },
+    "examples": [
+      {"target": "Lena is |a| doctor.", "gloss": {"de": "Lena ist Ärztin.", "es": "Lena es médica.", "tr": "Lena doktor."}},
+      {"target": "This is |an| egg.", "gloss": {"de": "Das ist ein Ei.", "es": "Esto es un huevo.", "tr": "Bu bir yumurta."}},
+      {"target": "Where is |the| station?", "gloss": {"de": "Wo ist der Bahnhof?", "es": "¿Dónde está la estación?", "tr": "İstasyon nerede?"}},
+      {"target": "Dog|s| are good friends.", "gloss": {"de": "Hunde sind gute Freunde.", "es": "Los perros son buenos amigos.", "tr": "Köpekler iyi arkadaştır."}}
+    ],
+    "mix": [
+      {"target": "Here is |a| key.", "gloss": {"de": "Hier ist ein Schlüssel.", "es": "Aquí hay una llave.", "tr": "Burada bir anahtar var."}, "says": {"en": "Some key. You do not know yet which one.", "de": "Irgendein Schlüssel. Du weißt noch nicht, welcher."}},
+      {"target": "Here is |the| key.", "gloss": {"de": "Hier ist der Schlüssel.", "es": "Aquí está la llave.", "tr": "Anahtar burada."}, "says": {"en": "The key that you both have in mind.", "de": "Der Schlüssel, den ihr beide meint."}}
+    ],
+    "contrast": {
+      "de": {
+        "en": "German leaves the small word out with jobs: \"Sie ist Lehrerin.\" English needs it: She is a teacher. And der, die, das are all the same word here: the.",
+        "de": "Bei Berufen steht im Deutschen kein kleines Wort: \"Sie ist Lehrerin.\" Im Englischen schon: She is a teacher. Und der, die, das sind hier ein einziges Wort: the."
+      },
+      "es": {
+        "en": "Spanish says \"la vida\" and \"el inglés\" when it means the thing in general. English leaves the out: Life is beautiful. With jobs it is the other way round: \"es profesora\", but She is a teacher.",
+        "de": "Das Spanische sagt \"la vida\" und \"el inglés\", auch wenn es allgemein gemeint ist. Das Englische lässt the weg: Life is beautiful. Bei Berufen ist es umgekehrt: \"es profesora\", aber She is a teacher."
+      },
+      "tr": {
+        "en": "Turkish has \"bir\" but no word for the, so the is easy to forget. After a number a Turkish noun stays as it is: \"iki araba\". In English it still takes -s: two cars.",
+        "de": "Das Türkische hat \"bir\", aber kein Wort für the. Deshalb fehlt the leicht. Nach einer Zahl bleibt das Nomen im Türkischen, wie es ist: \"iki araba\". Im Englischen steht trotzdem -s: two cars."
+      }
+    }
+  },
+  "tags": ["en.article.missing", "en.article.extra", "en.article.a-an", "en.article.a-the", "en.article.a-many", "en.plural.form", "en.be.missing", "en.pron.missing"],
+  "vocab": ["life", "engineer", "useful", "moon", "hour", "orange.fruit", "foot", "knife", "tooth", "glass.drink", "student", "ticket.travel"],
+  "triggers": {"slots": ["pl"], "words": ["a", "an", "the"]},
+  "items": [
+    {
+      "id": "en.a1.02.01", "type": "choose",
+      "sentence": "This is ___ old house.",
+      "gloss": {"de": "Das ist ein altes Haus.", "es": "Esta es una casa antigua.", "tr": "Bu eski bir ev."},
+      "accepted": ["an"],
+      "wrong": [
+        {"answer": "a", "tag": "en.article.a-an"},
+        {"answer": "the", "tag": "en.article.a-the"}
+      ]
+    },
+    {
+      "id": "en.a1.02.02", "type": "choose",
+      "sentence": "This is Ali. He is ___.",
+      "gloss": {"de": "Das ist Ali. Er ist Student.", "es": "Este es Ali. Es estudiante.", "tr": "Bu Ali. Üniversite öğrencisi."},
+      "accepted": ["a student"],
+      "wrong": [
+        {"answer": "student", "tag": "en.article.missing"},
+        {"answer": "an student", "tag": "en.article.a-an"},
+        {"answer": "the student", "tag": "en.article.a-the"}
+      ]
+    },
+    {
+      "id": "en.a1.02.03", "type": "choose",
+      "sentence": "___ is beautiful.",
+      "gloss": {"de": "Das Leben ist schön.", "es": "La vida es bella.", "tr": "Hayat güzel."},
+      "accepted": ["Life"],
+      "wrong": [
+        {"answer": "The life", "tag": "en.article.extra"},
+        {"answer": "A life", "tag": "en.article.extra"}
+      ]
+    },
+    {
+      "id": "en.a1.02.04", "type": "choose",
+      "sentence": "Look at ___!",
+      "gloss": {"de": "Schau dir den Mond an!", "es": "¡Mira la luna!", "tr": "Aya bak!"},
+      "accepted": ["the moon"],
+      "wrong": [
+        {"answer": "moon", "tag": "en.article.missing"},
+        {"answer": "a moon", "tag": "en.article.a-the"}
+      ]
+    },
+    {
+      "id": "en.a1.02.05", "type": "choose",
+      "sentence": "The ___ are hungry.",
+      "gloss": {"de": "Die Kinder haben Hunger.", "es": "Los niños tienen hambre.", "tr": "Çocuklar aç."},
+      "accepted": ["children"],
+      "wrong": [
+        {"answer": "childs", "tag": "en.plural.form"},
+        {"answer": "childrens", "tag": "en.plural.form"},
+        {"answer": "child", "tag": "en.plural.form"}
+      ]
+    },
+    {
+      "id": "en.a1.02.06", "type": "choose",
+      "sentence": "It is ___ hour from here.",
+      "gloss": {"de": "Es ist eine Stunde von hier.", "es": "Está a una hora de aquí.", "tr": "Buradan bir saat sürüyor."},
+      "accepted": ["an"],
+      "wrong": [
+        {"answer": "a", "tag": "en.article.a-an"},
+        {"answer": "the", "tag": "en.article.a-the"}
+      ],
+      "why": {"en": "The h in hour is silent, so the word starts with a vowel sound.", "de": "Das h in hour spricht man nicht. Das Wort beginnt also mit einem Vokal."}
+    },
+    {
+      "id": "en.a1.02.07", "type": "gap",
+      "sentence": "It is ___ useful word.",
+      "cue": "a, an, the",
+      "gloss": {"de": "Das ist ein nützliches Wort.", "es": "Es una palabra útil.", "tr": "İşe yarayan bir kelime."},
+      "accepted": ["a"],
+      "wrong": [
+        {"answer": "an", "tag": "en.article.a-an"},
+        {"answer": "the", "tag": "en.article.a-the"}
+      ],
+      "why": {"en": "Useful starts with the same sound as you, and that is not a vowel sound.", "de": "Useful beginnt mit demselben Laut wie you, und das ist kein Vokal."}
+    },
+    {
+      "id": "en.a1.02.08", "type": "gap",
+      "sentence": "I have two ___.",
+      "cue": "brother",
+      "gloss": {"de": "Ich habe zwei Brüder.", "es": "Tengo dos hermanos.", "tr": "İki erkek kardeşim var."},
+      "accepted": ["brothers"],
+      "wrong": [
+        {"answer": "brother", "tag": "en.plural.form"}
+      ]
+    },
+    {
+      "id": "en.a1.02.09", "type": "gap",
+      "sentence": "These two ___ are sisters.",
+      "cue": "woman",
+      "gloss": {"de": "Diese zwei Frauen sind Schwestern.", "es": "Estas dos mujeres son hermanas.", "tr": "Bu iki kadın kardeş."},
+      "accepted": ["women"],
+      "wrong": [
+        {"answer": "[woman|womans|womens]", "tag": "en.plural.form"}
+      ]
+    },
+    {
+      "id": "en.a1.02.10", "type": "gap",
+      "sentence": "The ___ are on the table.",
+      "cue": "glass",
+      "gloss": {"de": "Die Gläser sind auf dem Tisch.", "es": "Los vasos están en la mesa.", "tr": "Bardaklar masanın üstünde."},
+      "accepted": ["glasses"],
+      "wrong": [
+        {"answer": "glass", "tag": "en.plural.form"}
+      ]
+    },
+    {
+      "id": "en.a1.02.11", "type": "gap",
+      "sentence": "My ___ are cold.",
+      "cue": "foot",
+      "gloss": {"de": "Meine Füße sind kalt.", "es": "Tengo los pies fríos.", "tr": "Ayaklarım üşüyor."},
+      "accepted": ["feet"],
+      "wrong": [
+        {"answer": "[foot|foots|feets]", "tag": "en.plural.form"}
+      ]
+    },
+    {
+      "id": "en.a1.02.12", "type": "gap",
+      "sentence": "Mehmet is ___ engineer.",
+      "cue": "a, an, the",
+      "gloss": {"de": "Mehmet ist Ingenieur.", "es": "Mehmet es ingeniero.", "tr": "Mehmet mühendis."},
+      "accepted": ["an"],
+      "wrong": [
+        {"answer": "a", "tag": "en.article.a-an"},
+        {"answer": "the", "tag": "en.article.a-the"}
+      ]
+    },
+    {
+      "id": "en.a1.02.13", "type": "gap",
+      "sentence": "___ is not everything.",
+      "cue": "money",
+      "gloss": {"de": "Geld ist nicht alles.", "es": "El dinero no lo es todo.", "tr": "Para her şey değil."},
+      "accepted": ["Money"],
+      "wrong": [
+        {"answer": "[The money|A money]", "tag": "en.article.extra"}
+      ]
+    },
+    {
+      "id": "en.a1.02.14", "type": "gap",
+      "sentence": "___ is closed today.",
+      "cue": "supermarket",
+      "gloss": {"de": "Der Supermarkt ist heute geschlossen.", "es": "El supermercado está cerrado hoy.", "tr": "Süpermarket bugün kapalı."},
+      "accepted": ["The supermarket"],
+      "wrong": [
+        {"answer": "Supermarket", "tag": "en.article.missing"},
+        {"answer": "[A supermarket|An supermarket]", "tag": "en.article.a-the"}
+      ]
+    },
+    {
+      "id": "en.a1.02.15", "type": "gap",
+      "sentence": "The hotel is small, but ___ rooms are beautiful.",
+      "gloss": {"de": "Das Hotel ist klein, aber die Zimmer sind schön.", "es": "El hotel es pequeño, pero las habitaciones son bonitas.", "tr": "Otel küçük ama odalar güzel."},
+      "accepted": ["the", "its"],
+      "wrong": [
+        {"answer": "[a|an]", "tag": "en.article.a-many"}
+      ]
+    },
+    {
+      "id": "en.a1.02.16", "type": "gap",
+      "sentence": "___ are beautiful animals.",
+      "cue": "cat",
+      "gloss": {"de": "Katzen sind schöne Tiere.", "es": "Los gatos son animales bonitos.", "tr": "Kediler güzel hayvanlardır."},
+      "accepted": ["Cats"],
+      "wrong": [
+        {"answer": "The cats", "tag": "en.article.extra"},
+        {"answer": "Cat", "tag": "en.plural.form"},
+        {"answer": "A cats", "tag": "en.article.a-many"}
+      ]
+    },
+    {
+      "id": "en.a1.02.17", "type": "gap",
+      "sentence": "My parents are ___.",
+      "cue": "teacher",
+      "gloss": {"de": "Meine Eltern sind Lehrer.", "es": "Mis padres son profesores.", "tr": "Annemle babam öğretmen."},
+      "accepted": ["teachers"],
+      "wrong": [
+        {"answer": "teacher", "tag": "en.plural.form"},
+        {"answer": "[a teacher|a teachers]", "tag": "en.article.a-many"},
+        {"answer": "the teachers", "tag": "en.article.a-the"}
+      ]
+    },
+    {
+      "id": "en.a1.02.18", "type": "gap",
+      "sentence": "Excuse me, where is ___ toilet?",
+      "cue": "a, an, the",
+      "gloss": {"de": "Entschuldigung, wo ist die Toilette?", "es": "Perdone, ¿dónde está el baño?", "tr": "Affedersiniz, tuvalet nerede?"},
+      "accepted": ["the"],
+      "wrong": [
+        {"answer": "[a|an]", "tag": "en.article.a-the"}
+      ]
+    },
+    {
+      "id": "en.a1.02.19", "type": "gap",
+      "sentence": "___ is not difficult.",
+      "cue": "English",
+      "gloss": {"de": "Englisch ist nicht schwer.", "es": "El inglés no es difícil.", "tr": "İngilizce zor değil."},
+      "accepted": ["English"],
+      "wrong": [
+        {"answer": "[The English|An English]", "tag": "en.article.extra"}
+      ]
+    },
+    {
+      "id": "en.a1.02.20", "type": "form",
+      "lemma": "baby",
+      "slot": "pl",
+      "gloss": {"de": "Baby", "es": "bebé", "tr": "bebek"},
+      "accepted": ["babies"],
+      "wrong": [
+        {"answer": "[baby|babys|babyes]", "tag": "en.plural.form"}
+      ]
+    },
+    {
+      "id": "en.a1.02.21", "type": "form",
+      "lemma": "knife",
+      "slot": "pl",
+      "gloss": {"de": "Messer", "es": "cuchillo", "tr": "bıçak"},
+      "accepted": ["knives"],
+      "wrong": [
+        {"answer": "[knife|knifes|knive]", "tag": "en.plural.form"}
+      ]
+    },
+    {
+      "id": "en.a1.02.22", "type": "form",
+      "lemma": "tooth",
+      "slot": "pl",
+      "gloss": {"de": "Zahn", "es": "diente", "tr": "diş"},
+      "accepted": ["teeth"],
+      "wrong": [
+        {"answer": "[tooth|tooths|teeths]", "tag": "en.plural.form"}
+      ]
+    },
+    {
+      "id": "en.a1.02.23", "type": "form",
+      "lemma": "man",
+      "slot": "pl",
+      "gloss": {"de": "Mann", "es": "hombre", "tr": "adam"},
+      "accepted": ["men"],
+      "wrong": [
+        {"answer": "[man|mans|mens]", "tag": "en.plural.form"}
+      ]
+    },
+    {
+      "id": "en.a1.02.24", "type": "translate",
+      "gloss": {"de": "Mein Sohn ist Arzt.", "es": "Mi hijo es médico.", "tr": "Oğlum doktor."},
+      "accepted": ["My son is a doctor."],
+      "wrong": [
+        {"answer": "My son is doctor.", "tag": "en.article.missing"},
+        {"answer": "My son a doctor.", "tag": "en.be.missing"},
+        {"answer": "My son is an doctor.", "tag": "en.article.a-an"}
+      ]
+    },
+    {
+      "id": "en.a1.02.25", "type": "translate",
+      "gloss": {"de": "Die Tür ist offen.", "es": "La puerta está abierta.", "tr": "Kapı açık."},
+      "accepted": ["The door is open.", "The door's open."],
+      "wrong": [
+        {"answer": "Door is open.", "tag": "en.article.missing"},
+        {"answer": "A door is open.", "tag": "en.article.a-the"},
+        {"answer": "The door open.", "tag": "en.be.missing"}
+      ]
+    },
+    {
+      "id": "en.a1.02.26", "type": "translate",
+      "gloss": {"de": "Gesundheit ist wichtig.", "es": "La salud es importante.", "tr": "Sağlık önemlidir."},
+      "accepted": ["(Good) health is important."],
+      "wrong": [
+        {"answer": "The health is important.", "tag": "en.article.extra"},
+        {"answer": "Health important.", "tag": "en.be.missing"}
+      ]
+    },
+    {
+      "id": "en.a1.02.27", "type": "translate",
+      "gloss": {"de": "Das ist ein interessantes Buch.", "es": "Es un libro interesante.", "tr": "Bu ilginç bir kitap."},
+      "accepted": ["[This is|It is|It's|That is|That's] an interesting book."],
+      "wrong": [
+        {"answer": "[This is|It is|It's|That is|That's] a interesting book.", "tag": "en.article.a-an"},
+        {"answer": "[This is|It is|It's|That is|That's] interesting book.", "tag": "en.article.missing"},
+        {"answer": "Is an interesting book.", "tag": "en.pron.missing"}
+      ]
+    },
+    {
+      "id": "en.a1.02.28", "type": "translate",
+      "gloss": {"de": "Drei Tickets, bitte.", "es": "Tres billetes, por favor.", "tr": "Üç bilet, lütfen."},
+      "accepted": ["[Three|3] tickets, please."],
+      "wrong": [
+        {"answer": "[Three|3] ticket, please.", "tag": "en.plural.form"}
+      ]
+    },
+    {
+      "id": "en.a1.02.29", "type": "translate",
+      "gloss": {"de": "Die Sonne ist ein Stern.", "es": "El sol es una estrella.", "tr": "Güneş bir yıldızdır."},
+      "accepted": ["The sun is a star."],
+      "wrong": [
+        {"answer": "Sun is a star.", "tag": "en.article.missing"},
+        {"answer": "The sun is star.", "tag": "en.article.missing"},
+        {"answer": "A sun is a star.", "tag": "en.article.a-the"}
+      ]
+    }
+  ],
+  "checks": []
+}

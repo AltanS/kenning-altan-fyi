@@ -1,0 +1,329 @@
+{
+  "schema": 1,
+  "id": "en.a1.11",
+  "lang": "en",
+  "order": 11,
+  "level": "A1",
+  "title": {"en": "Did you go? I didn't go", "de": "Did you go? I didn't go"},
+  "goal": {"en": "Ask about yesterday, and say what did not happen.", "de": "Du fragst nach gestern und sagst, was nicht passiert ist."},
+  "requires": ["en.a1.04", "en.a1.10"],
+  "rule": {
+    "short": {
+      "en": "Did shows the past, so the verb goes back to its plain form: Did you see it? I didn't see it.",
+      "de": "Did zeigt die Vergangenheit, das Verb steht wieder in der Grundform: Did you see it? I didn't see it."
+    },
+    "body": {
+      "en": "In the present the helper is {do} or {does}. In the past it is {did}, for every person: {Did you sleep well?} {Did she call?}\n\n{did} already shows the past. So the verb after it is plain: {I went}, but {Did you go?} The same with not: {I didn't go.}\n\nA question word comes before {did}: {Where did you meet?} {What did he say?}\n\nThe short answers are {Yes, I did} and {No, I didn't}.\n\n{be} needs no helper, not in the past either. {was} and {were} do the work alone: {Were you at home?} {I wasn't tired.}",
+      "de": "In der Gegenwart heißt das Hilfsverb {do} oder {does}. In der Vergangenheit heißt es {did}, für jede Person: {Did you sleep well?} {Did she call?}\n\n{did} zeigt die Vergangenheit schon an. Deshalb steht das Verb danach in der Grundform: {I went}, aber {Did you go?} Mit not ist es genauso: {I didn't go.}\n\nEin Fragewort steht vor {did}: {Where did you meet?} {What did he say?}\n\nDie kurzen Antworten sind {Yes, I did} und {No, I didn't}.\n\n{be} braucht auch in der Vergangenheit kein Hilfsverb. {was} und {were} schaffen es allein: {Were you at home?} {I wasn't tired.}"
+    },
+    "table": {
+      "head": [{"en": "Statement", "de": "Aussage"}, {"en": "Question", "de": "Frage"}, {"en": "No", "de": "Verneinung"}],
+      "rows": [
+        ["You |went| home.", "|Did| you |go| home?", "You |didn't go| home."],
+        ["She call|ed|.", "|Did| she |call|?", "She |didn't call|."],
+        ["They |were| here.", "|Were| they here?", "They |weren't| here."]
+      ]
+    },
+    "examples": [
+      {"target": "|Did| you |buy| any milk?", "gloss": {"de": "Hast du Milch gekauft?", "es": "¿Compraste leche?", "tr": "Süt aldın mı?"}},
+      {"target": "We |didn't see| the sea.", "gloss": {"de": "Wir haben das Meer nicht gesehen.", "es": "No vimos el mar.", "tr": "Denizi görmedik."}},
+      {"target": "What |did| she |say|?", "gloss": {"de": "Was hat sie gesagt?", "es": "¿Qué dijo ella?", "tr": "O ne dedi?"}},
+      {"target": "|Was| the film good?", "gloss": {"de": "War der Film gut?", "es": "¿Fue buena la película?", "tr": "Film iyi miydi?"}}
+    ],
+    "mix": [
+      {"target": "|Did| you |work| yesterday?", "gloss": {"de": "Hast du gestern gearbeitet?", "es": "¿Trabajaste ayer?", "tr": "Dün çalıştın mı?"}, "says": {"en": "Work is a normal verb, so it needs did.", "de": "Work ist ein normales Verb, also braucht es did."}},
+      {"target": "|Were| you at work yesterday?", "gloss": {"de": "Warst du gestern bei der Arbeit?", "es": "¿Estuviste ayer en el trabajo?", "tr": "Dün işte miydin?"}, "says": {"en": "Here the verb is be, so there is no did.", "de": "Hier ist das Verb be, also kein did."}}
+    ],
+    "contrast": {
+      "de": {
+        "en": "German asks \"Hast du ihn gesehen?\", with have and a changed verb. English asks with did and the plain verb: Did you see him?",
+        "de": "Das Deutsche fragt \"Hast du ihn gesehen?\", mit haben und einem veränderten Verb. Das Englische fragt mit did und der Grundform: Did you see him?"
+      },
+      "es": {
+        "en": "Spanish changes only the voice: \"¿Viste la película?\" English puts did in front, and the past leaves the verb: Did you see the film?",
+        "de": "Das Spanische ändert nur die Stimme: \"¿Viste la película?\" Das Englische stellt did nach vorn, und das Verb verliert die Vergangenheit: Did you see the film?"
+      },
+      "tr": {
+        "en": "Turkish has the past in the verb and adds \"mi\": \"Gördün mü?\" In English did holds the past and stands first, and the verb is plain: Did you see?",
+        "de": "Im Türkischen steckt die Vergangenheit im Verb, dazu kommt \"mi\": \"Gördün mü?\" Im Englischen trägt did die Vergangenheit und steht vorn, das Verb ist in der Grundform: Did you see?"
+      }
+    }
+  },
+  "tags": ["en.did.double-past", "en.did.missing", "en.did.with-be", "en.did.tense", "en.be.question", "en.order.statement", "en.do.plain-verb", "en.order.question", "en.past.present-form", "en.past.perfect-for-past", "en.past.was-were"],
+  "vocab": ["yesterday", "last.previous", "hear", "film", "angry", "start", "early", "miss.bus", "party", "why", "meet.first", "answer.verb"],
+  "triggers": {"slots": [], "words": ["did", "didn't"]},
+  "items": [
+    {
+      "id": "en.a1.11.01", "type": "choose",
+      "sentence": "___ you see the match yesterday?",
+      "gloss": {"de": "Hast du gestern das Spiel gesehen?", "es": "¿Viste el partido ayer?", "tr": "Dün maçı izledin mi?"},
+      "accepted": ["Did"],
+      "wrong": [
+        {"answer": "Do", "tag": "en.did.tense"},
+        {"answer": "Were", "tag": "en.did.with-be"},
+        {"answer": "Have", "tag": "en.past.perfect-for-past"}
+      ]
+    },
+    {
+      "id": "en.a1.11.02", "type": "choose",
+      "sentence": "I ___ sleep well last night.",
+      "gloss": {"de": "Ich habe letzte Nacht nicht gut geschlafen.", "es": "Anoche no dormí bien.", "tr": "Dün gece iyi uyumadım."},
+      "accepted": ["didn't"],
+      "wrong": [
+        {"answer": "don't", "tag": "en.did.tense"},
+        {"answer": "wasn't", "tag": "en.did.with-be"},
+        {"answer": "not", "tag": "en.did.missing"}
+      ]
+    },
+    {
+      "id": "en.a1.11.03", "type": "choose",
+      "sentence": "Where did you ___ your bag?",
+      "gloss": {"de": "Wo hast du deine Tasche gefunden?", "es": "¿Dónde encontraste tu bolso?", "tr": "Çantanı nerede buldun?"},
+      "accepted": ["find"],
+      "wrong": [
+        {"answer": "found", "tag": "en.did.double-past"},
+        {"answer": "finded", "tag": "en.did.double-past"}
+      ]
+    },
+    {
+      "id": "en.a1.11.04", "type": "choose",
+      "sentence": "___ you tired yesterday?",
+      "gloss": {"de": "Warst du gestern müde?", "es": "¿Estabas cansado ayer?", "tr": "Dün yorgun muydun?"},
+      "accepted": ["Were"],
+      "wrong": [
+        {"answer": "Did", "tag": "en.did.with-be"},
+        {"answer": "Was", "tag": "en.past.was-were"},
+        {"answer": "Are", "tag": "en.past.present-form"}
+      ]
+    },
+    {
+      "id": "en.a1.11.05", "type": "choose",
+      "sentence": "___",
+      "gloss": {"de": "Wann hat der Film angefangen?", "es": "¿Cuándo empezó la película?", "tr": "Film ne zaman başladı?"},
+      "accepted": ["When did the film start?"],
+      "wrong": [
+        {"answer": "When did the film started?", "tag": "en.did.double-past"},
+        {"answer": "When started the film?", "tag": "en.did.missing"},
+        {"answer": "When does the film start?", "tag": "en.did.tense"}
+      ]
+    },
+    {
+      "id": "en.a1.11.06", "type": "choose",
+      "sentence": "Did they win? No, they ___.",
+      "gloss": {"de": "Haben sie gewonnen? Nein, haben sie nicht.", "es": "¿Ganaron? No, no ganaron.", "tr": "Kazandılar mı? Hayır, kazanmadılar."},
+      "accepted": ["didn't"],
+      "wrong": [
+        {"answer": "don't", "tag": "en.did.tense"},
+        {"answer": "weren't", "tag": "en.did.with-be"}
+      ]
+    },
+    {
+      "id": "en.a1.11.07", "type": "gap",
+      "sentence": "What ___ last weekend?",
+      "cue": "you, do",
+      "gloss": {"de": "Was hast du letztes Wochenende gemacht?", "es": "¿Qué hiciste el fin de semana pasado?", "tr": "Geçen hafta sonu ne yaptın?"},
+      "accepted": ["did you do", "were you doing"],
+      "wrong": [
+        {"answer": "did you did", "tag": "en.did.double-past"},
+        {"answer": "[you did|did you|you do]", "tag": "en.did.missing"},
+        {"answer": "do you do", "tag": "en.did.tense"}
+      ]
+    },
+    {
+      "id": "en.a1.11.08", "type": "gap",
+      "sentence": "Did Emma ___ the bus?",
+      "cue": "miss",
+      "gloss": {"de": "Hat Emma den Bus verpasst?", "es": "¿Emma perdió el autobús?", "tr": "Emma otobüsü kaçırdı mı?"},
+      "accepted": ["miss"],
+      "wrong": [
+        {"answer": "missed", "tag": "en.did.double-past"},
+        {"answer": "misses", "tag": "en.do.plain-verb"}
+      ]
+    },
+    {
+      "id": "en.a1.11.09", "type": "gap",
+      "sentence": "We ___ out last night.",
+      "cue": "go, not",
+      "gloss": {"de": "Wir sind gestern Abend nicht ausgegangen.", "es": "Anoche no salimos.", "tr": "Dün akşam dışarı çıkmadık."},
+      "accepted": ["didn't go"],
+      "wrong": [
+        {"answer": "didn't went", "tag": "en.did.double-past"},
+        {"answer": "[went not|not went|not go]", "tag": "en.did.missing"},
+        {"answer": "don't go", "tag": "en.did.tense"}
+      ]
+    },
+    {
+      "id": "en.a1.11.10", "type": "gap",
+      "sentence": "Jack ___ to my party last week.",
+      "cue": "come, not",
+      "gloss": {"de": "Jack ist letzte Woche nicht zu meiner Party gekommen.", "es": "Jack no vino a mi fiesta la semana pasada.", "tr": "Jack geçen hafta partime gelmedi."},
+      "accepted": ["didn't come"],
+      "wrong": [
+        {"answer": "didn't came", "tag": "en.did.double-past"},
+        {"answer": "[came not|not came|not come]", "tag": "en.did.missing"},
+        {"answer": "[doesn't come|don't come]", "tag": "en.did.tense"}
+      ]
+    },
+    {
+      "id": "en.a1.11.11", "type": "gap",
+      "sentence": "___ at home last night?",
+      "cue": "you, be",
+      "gloss": {"de": "Warst du gestern Abend zu Hause?", "es": "¿Estuviste en casa anoche?", "tr": "Dün akşam evde miydin?"},
+      "accepted": ["Were you"],
+      "wrong": [
+        {"answer": "[Did you be|Did you were|Did you]", "tag": "en.did.with-be"},
+        {"answer": "Was you", "tag": "en.past.was-were"},
+        {"answer": "You were", "tag": "en.be.question"},
+        {"answer": "Are you", "tag": "en.past.present-form"}
+      ]
+    },
+    {
+      "id": "en.a1.11.12", "type": "gap",
+      "sentence": "Why ___ your brother leave so early?",
+      "cue": "do",
+      "gloss": {"de": "Warum ist dein Bruder so früh gegangen?", "es": "¿Por qué se fue tu hermano tan pronto?", "tr": "Erkek kardeşin neden bu kadar erken gitti?"},
+      "accepted": ["did"],
+      "wrong": [
+        {"answer": "[do|does]", "tag": "en.did.tense"}
+      ]
+    },
+    {
+      "id": "en.a1.11.13", "type": "gap",
+      "sentence": "I ___ hungry, so I didn't eat.",
+      "cue": "be, not",
+      "gloss": {"de": "Ich hatte keinen Hunger, also habe ich nichts gegessen.", "es": "No tenía hambre, así que no comí.", "tr": "Aç değildim, o yüzden yemek yemedim."},
+      "accepted": ["wasn't"],
+      "wrong": [
+        {"answer": "[didn't be|didn't]", "tag": "en.did.with-be"},
+        {"answer": "weren't", "tag": "en.past.was-were"},
+        {"answer": "[am not|isn't]", "tag": "en.past.present-form"}
+      ]
+    },
+    {
+      "id": "en.a1.11.14", "type": "gap",
+      "sentence": "When did your parents ___?",
+      "cue": "arrive",
+      "gloss": {"de": "Wann sind deine Eltern angekommen?", "es": "¿Cuándo llegaron tus padres?", "tr": "Annenle baban ne zaman geldi?"},
+      "accepted": ["arrive"],
+      "wrong": [
+        {"answer": "arrived", "tag": "en.did.double-past"}
+      ]
+    },
+    {
+      "id": "en.a1.11.15", "type": "gap",
+      "sentence": "Did you call her? Yes, I ___.",
+      "cue": "do",
+      "gloss": {"de": "Hast du sie angerufen? Ja, habe ich.", "es": "¿La llamaste? Sí, la llamé.", "tr": "Onu aradın mı? Evet, aradım."},
+      "accepted": ["did", "called her", "called"],
+      "wrong": [
+        {"answer": "do", "tag": "en.did.tense"},
+        {"answer": "[was|were]", "tag": "en.did.with-be"}
+      ]
+    },
+    {
+      "id": "en.a1.11.16", "type": "gap",
+      "sentence": "Sorry, I didn't ___ you.",
+      "cue": "hear",
+      "gloss": {"de": "Entschuldigung, ich habe dich nicht gehört.", "es": "Perdona, no te oí.", "tr": "Pardon, seni duymadım."},
+      "accepted": ["hear"],
+      "wrong": [
+        {"answer": "heard", "tag": "en.did.double-past"},
+        {"answer": "heared", "tag": "en.did.double-past"}
+      ]
+    },
+    {
+      "id": "en.a1.11.17", "type": "order",
+      "tokens": ["you", "meet", "did", "where"],
+      "gloss": {"de": "Wo habt ihr euch kennengelernt?", "es": "¿Dónde os conocisteis?", "tr": "Nerede tanıştınız?"},
+      "accepted": ["Where did you meet?"],
+      "wrong": [
+        {"answer": "Where you did meet?", "tag": "en.order.question"},
+        {"answer": "Did you meet where?", "tag": "en.order.question"}
+      ]
+    },
+    {
+      "id": "en.a1.11.18", "type": "order",
+      "tokens": ["find", "my phone", "I", "didn't"],
+      "gloss": {"de": "Ich habe mein Handy nicht gefunden.", "es": "No encontré mi móvil.", "tr": "Telefonumu bulamadım."},
+      "accepted": ["I didn't find my phone."],
+      "wrong": [
+        {"answer": "I didn't my phone find.", "tag": "en.order.statement"}
+      ]
+    },
+    {
+      "id": "en.a1.11.19", "type": "order",
+      "tokens": ["today", "you", "what time", "get up", "did"],
+      "gloss": {"de": "Um wie viel Uhr bist du heute aufgestanden?", "es": "¿A qué hora te levantaste hoy?", "tr": "Bugün saat kaçta kalktın?"},
+      "accepted": ["What time did you get up today?", "Today what time did you get up?"],
+      "wrong": [
+        {"answer": "What time you did get up today?", "tag": "en.order.question"},
+        {"answer": "What time did get up you today?", "tag": "en.order.question"}
+      ]
+    },
+    {
+      "id": "en.a1.11.20", "type": "translate",
+      "gloss": {"de": "Hat dir der Film gefallen?", "es": "¿Te gustó la película?", "tr": "Filmi beğendin mi?"},
+      "accepted": ["Did you [like|enjoy] the [film|movie]?"],
+      "wrong": [
+        {"answer": "Did you [liked|enjoyed] the [film|movie]?", "tag": "en.did.double-past"},
+        {"answer": "Liked you the [film|movie]?", "tag": "en.did.missing"},
+        {"answer": "Do you like the [film|movie]?", "tag": "en.did.tense"},
+        {"answer": "Were you like the [film|movie]?", "tag": "en.did.with-be"}
+      ]
+    },
+    {
+      "id": "en.a1.11.21", "type": "translate",
+      "gloss": {"de": "Das habe ich nicht gewusst.", "es": "No lo sabía.", "tr": "Bunu bilmiyordum."},
+      "accepted": ["I didn't know [that|this|it].", "I didn't know."],
+      "wrong": [
+        {"answer": "I didn't [knew|knowed] [that|this|it].", "tag": "en.did.double-past"},
+        {"answer": "I [knew not|not knew] [that|this|it].", "tag": "en.did.missing"},
+        {"answer": "I don't know [that|this|it].", "tag": "en.did.tense"}
+      ]
+    },
+    {
+      "id": "en.a1.11.22", "type": "translate",
+      "gloss": {"de": "Warum hast du nicht angerufen?", "es": "¿Por qué no llamaste?", "tr": "Neden aramadın?"},
+      "accepted": ["Why didn't you [call|phone|ring] (me)?", "Why did you not [call|phone|ring] (me)?"],
+      "wrong": [
+        {"answer": "Why didn't you [called|phoned] (me)?", "tag": "en.did.double-past"},
+        {"answer": "Why you didn't [call|phone] (me)?", "tag": "en.order.question"},
+        {"answer": "Why don't you [call|phone] (me)?", "tag": "en.did.tense"},
+        {"answer": "Why [you not|not you] [called|call] (me)?", "tag": "en.did.missing"}
+      ]
+    },
+    {
+      "id": "en.a1.11.23", "type": "translate",
+      "gloss": {"de": "Waren deine Eltern böse?", "es": "¿Tus padres estaban enfadados?", "tr": "Annenle baban kızgın mıydı?"},
+      "accepted": ["Were your parents [angry|mad|cross]?"],
+      "wrong": [
+        {"answer": "Did your parents [be|were] angry?", "tag": "en.did.with-be"},
+        {"answer": "Was your parents angry?", "tag": "en.past.was-were"},
+        {"answer": "Are your parents angry?", "tag": "en.past.present-form"}
+      ]
+    },
+    {
+      "id": "en.a1.11.24", "type": "translate",
+      "gloss": {"de": "Wo hast du Englisch gelernt?", "es": "¿Dónde aprendiste inglés?", "tr": "İngilizceyi nerede öğrendin?"},
+      "accepted": ["Where did you learn English?"],
+      "wrong": [
+        {"answer": "Where did you [learned|learnt] English?", "tag": "en.did.double-past"},
+        {"answer": "Where [learned you|you learned|you learnt] English?", "tag": "en.did.missing"},
+        {"answer": "Where do you learn English?", "tag": "en.did.tense"},
+        {"answer": "Where have you learned English?", "tag": "en.past.perfect-for-past"}
+      ]
+    },
+    {
+      "id": "en.a1.11.25", "type": "translate",
+      "gloss": {"de": "Sofía hat nicht geantwortet.", "es": "Sofía no contestó.", "tr": "Sofía cevap vermedi."},
+      "accepted": ["Sofía didn't [answer|reply|respond]."],
+      "wrong": [
+        {"answer": "Sofía didn't [answered|replied].", "tag": "en.did.double-past"},
+        {"answer": "Sofía doesn't [answer|reply].", "tag": "en.did.tense"},
+        {"answer": "Sofía [not answered|answered not|no answered].", "tag": "en.did.missing"},
+        {"answer": "Sofía wasn't answer.", "tag": "en.did.with-be"}
+      ]
+    }
+  ],
+  "checks": []
+}

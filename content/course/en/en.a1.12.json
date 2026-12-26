@@ -1,0 +1,322 @@
+{
+  "schema": 1,
+  "id": "en.a1.12",
+  "lang": "en",
+  "order": 12,
+  "level": "A2",
+  "title": {"en": "I am going to cook, I will help you", "de": "I am going to cook, I will help you"},
+  "goal": {"en": "Talk about plans, offers and wishes without mixing them up.", "de": "Du sprichst über Pläne, Angebote und Wünsche, ohne sie zu verwechseln."},
+  "requires": ["en.a1.07", "en.a1.09"],
+  "rule": {
+    "short": {
+      "en": "A plan: I'm going to stay. An offer in this moment: I'll help you. A wish: I want to go.",
+      "de": "Ein Plan: I'm going to stay. Ein Angebot in diesem Moment: I'll help you. Ein Wunsch: I want to go."
+    },
+    "body": {
+      "en": "English has no future form of the verb. It has two ways, and they do different jobs.\n\nFor a plan that you already have, use {am}, {are} or {is} and {going to}: {I'm going to visit my aunt on Sunday.} You also use it for something you can see coming: {Look at the sky. It's going to rain.}\n\nWhen you decide in this moment, or offer or promise something, use {will}: {The bag is heavy. I'll help you.} {will} is also good after {I think}: {I think she'll come.}\n\nAfter {will} the verb is plain and the same for all persons: {she will call}. The negative is {won't}.\n\nA wish is not the future. For a wish you need {want}: {I want to go home.}",
+      "de": "Das Englische hat keine Zukunftsform des Verbs. Es hat zwei Wege, und sie haben verschiedene Aufgaben.\n\nFür einen Plan, den du schon hast, nimmst du {am}, {are} oder {is} und {going to}: {I'm going to visit my aunt on Sunday.} So sagst du auch, was man schon kommen sieht: {Look at the sky. It's going to rain.}\n\nWenn du dich in diesem Moment entscheidest, etwas anbietest oder versprichst, nimmst du {will}: {The bag is heavy. I'll help you.} {will} passt auch nach {I think}: {I think she'll come.}\n\nNach {will} steht die Grundform, für alle Personen gleich: {she will call}. Die Verneinung heißt {won't}.\n\nEin Wunsch ist keine Zukunft. Für einen Wunsch brauchst du {want}: {I want to go home.}"
+    },
+    "table": {
+      "head": [{"en": "A plan", "de": "Ein Plan"}, {"en": "This moment", "de": "Dieser Moment"}, {"en": "A wish", "de": "Ein Wunsch"}],
+      "rows": [
+        ["I|'m going to| stay.", "I|'ll| stay.", "I |want to| stay."],
+        ["|Are| you |going to| stay?", "|Will| you stay?", "|Do| you |want to| stay?"],
+        ["She |isn't going to| stay.", "She |won't| stay.", "She |doesn't want to| stay."]
+      ]
+    },
+    "examples": [
+      {"target": "We|'re going to| paint the kitchen in May.", "gloss": {"de": "Im Mai streichen wir die Küche.", "es": "En mayo vamos a pintar la cocina.", "tr": "Mayısta mutfağı boyayacağız."}},
+      {"target": "There's the doorbell. I|'ll| open the door.", "gloss": {"de": "Es klingelt. Ich mache auf.", "es": "Llaman a la puerta. Abro yo.", "tr": "Zil çaldı. Kapıyı ben açarım."}},
+      {"target": "|Are| you |going to| sell your bike?", "gloss": {"de": "Willst du dein Fahrrad verkaufen, ist das der Plan?", "es": "¿Vas a vender tu bici?", "tr": "Bisikletini satacak mısın?"}},
+      {"target": "Emma |wants to| live in Spain.", "gloss": {"de": "Emma will in Spanien leben.", "es": "Emma quiere vivir en España.", "tr": "Emma İspanya'da yaşamak istiyor."}}
+    ],
+    "mix": [
+      {"target": "I|'m going to| cook tonight.", "gloss": {"de": "Heute Abend koche ich, das ist schon geplant.", "es": "Esta noche voy a cocinar, ya está decidido.", "tr": "Bu akşam yemek yapacağım, planım bu."}, "says": {"en": "You decided this before.", "de": "Du hast das schon vorher entschieden."}},
+      {"target": "Sit down, I|'ll| cook.", "gloss": {"de": "Setz dich, ich koche.", "es": "Siéntate, cocino yo.", "tr": "Otur, yemeği ben yaparım."}, "says": {"en": "You decide it now, and it is an offer.", "de": "Du entscheidest es jetzt, und es ist ein Angebot."}}
+    ],
+    "contrast": {
+      "de": {
+        "en": "German often uses the present for the future: \"Ich helfe dir.\" English says I'll help you. And \"ich will\" is a wish: I want.",
+        "de": "Das Deutsche nimmt für die Zukunft oft die Gegenwart: \"Ich helfe dir.\" Das Englische sagt I'll help you. Und \"ich will\" ist ein Wunsch: I want."
+      },
+      "es": {
+        "en": "\"Voy a comer\" matches I'm going to eat. For an offer Spanish uses the present, \"te ayudo\", and English uses will: I'll help you.",
+        "de": "\"Voy a comer\" passt zu I'm going to eat. Für ein Angebot nimmt das Spanische die Gegenwart, \"te ayudo\", das Englische will: I'll help you."
+      },
+      "tr": {
+        "en": "The Turkish ending -ecek covers both ways. For an offer Turkish often has -ir, \"yardım ederim\", and there English has will. A plan is going to.",
+        "de": "Die türkische Endung -ecek steht für beide Wege. Für ein Angebot hat das Türkische oft -ir, \"yardım ederim\", und dort steht im Englischen will. Ein Plan heißt going to."
+      }
+    }
+  },
+  "tags": ["en.future.missing-be", "en.future.going-to", "en.future.will-want", "en.future.to-extra", "en.future.missing-will", "en.be.person", "en.article.missing", "en.article.a-an", "en.verb.third-s", "en.order.statement", "en.do.with-be", "en.modal.s", "en.modal.do", "en.to.missing"],
+  "vocab": ["tomorrow", "heavy", "later", "sell", "move-house", "visit", "rain.noun", "ice-cream", "window", "exam", "tonight", "want"],
+  "triggers": {"slots": [], "words": ["will", "won't", "going to"]},
+  "items": [
+    {
+      "id": "en.a1.12.01", "type": "choose",
+      "sentence": "That bag is heavy. ___ you.",
+      "gloss": {"de": "Die Tasche ist schwer. Ich helfe dir.", "es": "Esa bolsa pesa mucho. Te ayudo.", "tr": "O çanta ağır. Sana yardım ederim."},
+      "accepted": ["I'll help"],
+      "wrong": [
+        {"answer": "I help", "tag": "en.future.missing-will"},
+        {"answer": "I will to help", "tag": "en.future.to-extra"},
+        {"answer": "I going to help", "tag": "en.future.missing-be"}
+      ]
+    },
+    {
+      "id": "en.a1.12.02", "type": "choose",
+      "sentence": "We ___ to move next year.",
+      "gloss": {"de": "Nächstes Jahr ziehen wir um, das ist der Plan.", "es": "El año que viene vamos a mudarnos.", "tr": "Gelecek yıl taşınacağız, planımız bu."},
+      "accepted": ["are going"],
+      "wrong": [
+        {"answer": "going", "tag": "en.future.missing-be"},
+        {"answer": "will", "tag": "en.future.to-extra"}
+      ]
+    },
+    {
+      "id": "en.a1.12.03", "type": "choose",
+      "sentence": "___ a coffee, please.",
+      "gloss": {"de": "Ich möchte bitte einen Kaffee.", "es": "Quisiera un café, por favor.", "tr": "Bir kahve istiyorum, lütfen."},
+      "accepted": ["I'd like"],
+      "wrong": [
+        {"answer": "I will", "tag": "en.future.will-want"},
+        {"answer": "I'll", "tag": "en.future.will-want"}
+      ]
+    },
+    {
+      "id": "en.a1.12.04", "type": "choose",
+      "sentence": "Look at the sky! It ___ rain.",
+      "gloss": {"de": "Schau dir den Himmel an! Es wird gleich regnen.", "es": "¡Mira el cielo! Va a llover.", "tr": "Gökyüzüne bak! Yağmur yağacak."},
+      "accepted": ["is going to"],
+      "wrong": [
+        {"answer": "going to", "tag": "en.future.missing-be"},
+        {"answer": "is going", "tag": "en.future.going-to"}
+      ]
+    },
+    {
+      "id": "en.a1.12.05", "type": "choose",
+      "sentence": "My brother ___ to go home.",
+      "gloss": {"de": "Mein Bruder will nach Hause gehen.", "es": "Mi hermano quiere irse a casa.", "tr": "Erkek kardeşim eve gitmek istiyor."},
+      "accepted": ["wants"],
+      "wrong": [
+        {"answer": "will", "tag": "en.future.will-want"},
+        {"answer": "want", "tag": "en.verb.third-s"}
+      ]
+    },
+    {
+      "id": "en.a1.12.06", "type": "choose",
+      "sentence": "What ___ on Saturday?",
+      "gloss": {"de": "Was hast du am Samstag vor?", "es": "¿Qué vas a hacer el sábado?", "tr": "Cumartesi günü ne yapacaksın?"},
+      "accepted": ["are you going to do"],
+      "wrong": [
+        {"answer": "you going to do", "tag": "en.future.missing-be"},
+        {"answer": "are you going do", "tag": "en.future.going-to"},
+        {"answer": "do you go to do", "tag": "en.future.going-to"}
+      ]
+    },
+    {
+      "id": "en.a1.12.07", "type": "gap",
+      "sentence": "My parents ___ their house.",
+      "cue": "go, sell",
+      "gloss": {"de": "Meine Eltern verkaufen bald ihr Haus, das ist schon geplant.", "es": "Mis padres van a vender su casa.", "tr": "Annemle babam evlerini satacak, planları bu."},
+      "accepted": ["are going to sell", "are selling"],
+      "wrong": [
+        {"answer": "going to sell", "tag": "en.future.missing-be"},
+        {"answer": "[are going sell|go to sell|are go to sell]", "tag": "en.future.going-to"},
+        {"answer": "is going to sell", "tag": "en.be.person"}
+      ]
+    },
+    {
+      "id": "en.a1.12.08", "type": "gap",
+      "sentence": "I'm busy now. I ___ you later.",
+      "cue": "will, call",
+      "gloss": {"de": "Ich habe gerade zu tun. Ich rufe dich später an.", "es": "Ahora estoy ocupado. Te llamo luego.", "tr": "Şimdi meşgulüm. Seni sonra ararım."},
+      "accepted": ["will call"],
+      "wrong": [
+        {"answer": "will to call", "tag": "en.future.to-extra"},
+        {"answer": "[call|am calling]", "tag": "en.future.missing-will"},
+        {"answer": "[want call|want to call]", "tag": "en.future.will-want"}
+      ]
+    },
+    {
+      "id": "en.a1.12.09", "type": "gap",
+      "sentence": "My daughter ___ a dog.",
+      "cue": "want, will",
+      "gloss": {"de": "Meine Tochter will einen Hund.", "es": "Mi hija quiere un perro.", "tr": "Kızım köpek istiyor."},
+      "accepted": ["wants"],
+      "wrong": [
+        {"answer": "[will|will want]", "tag": "en.future.will-want"},
+        {"answer": "want", "tag": "en.verb.third-s"}
+      ]
+    },
+    {
+      "id": "en.a1.12.10", "type": "gap",
+      "sentence": "Tonight ___ at home.",
+      "cue": "I, go, stay",
+      "gloss": {"de": "Heute Abend bleibe ich zu Hause, das habe ich so geplant.", "es": "Esta noche me voy a quedar en casa.", "tr": "Bu akşam evde kalacağım, planım bu."},
+      "accepted": ["I am going to stay", "I am staying"],
+      "wrong": [
+        {"answer": "I going to stay", "tag": "en.future.missing-be"},
+        {"answer": "[I go to stay|I am going stay|I am go to stay]", "tag": "en.future.going-to"},
+        {"answer": "am I going to stay", "tag": "en.order.statement"}
+      ]
+    },
+    {
+      "id": "en.a1.12.11", "type": "gap",
+      "sentence": "It's hot here. ___ the window.",
+      "cue": "I, will, open",
+      "gloss": {"de": "Es ist heiß hier. Ich mache das Fenster auf.", "es": "Hace calor aquí. Abro la ventana.", "tr": "Burası sıcak. Pencereyi açayım."},
+      "accepted": ["I will open"],
+      "wrong": [
+        {"answer": "I open", "tag": "en.future.missing-will"},
+        {"answer": "I will to open", "tag": "en.future.to-extra"},
+        {"answer": "I want open", "tag": "en.future.will-want"}
+      ]
+    },
+    {
+      "id": "en.a1.12.12", "type": "gap",
+      "sentence": "Is Ayşe ___ us on Sunday?",
+      "cue": "go, visit",
+      "gloss": {"de": "Besucht uns Ayşe am Sonntag?", "es": "¿Ayşe nos va a visitar el domingo?", "tr": "Ayşe pazar günü bizi ziyaret edecek mi?"},
+      "accepted": ["going to visit", "visiting"],
+      "wrong": [
+        {"answer": "[going visit|go to visit|go visit]", "tag": "en.future.going-to"},
+        {"answer": "will visit", "tag": "en.future.to-extra"}
+      ]
+    },
+    {
+      "id": "en.a1.12.13", "type": "gap",
+      "sentence": "Goodbye! We ___ tomorrow.",
+      "cue": "will, come back",
+      "gloss": {"de": "Tschüss! Wir kommen morgen wieder.", "es": "¡Adiós! Volveremos mañana.", "tr": "Hoşça kalın! Yarın yine geleceğiz."},
+      "accepted": ["will come back"],
+      "wrong": [
+        {"answer": "will to come back", "tag": "en.future.to-extra"},
+        {"answer": "come back", "tag": "en.future.missing-will"},
+        {"answer": "want to come back", "tag": "en.future.will-want"}
+      ]
+    },
+    {
+      "id": "en.a1.12.14", "type": "gap",
+      "sentence": "I think Paul ___ the exam.",
+      "cue": "will, pass",
+      "gloss": {"de": "Ich glaube, Paul besteht die Prüfung.", "es": "Creo que Paul aprobará el examen.", "tr": "Bence Paul sınavı geçecek."},
+      "accepted": ["will pass"],
+      "wrong": [
+        {"answer": "will to pass", "tag": "en.future.to-extra"},
+        {"answer": "wills pass", "tag": "en.modal.s"},
+        {"answer": "will passes", "tag": "en.modal.s"},
+        {"answer": "[passes|pass]", "tag": "en.future.missing-will"}
+      ]
+    },
+    {
+      "id": "en.a1.12.15", "type": "gap",
+      "sentence": "It's not far. We ___ the car.",
+      "cue": "will, need, not",
+      "gloss": {"de": "Es ist nicht weit. Wir werden das Auto nicht brauchen.", "es": "No está lejos. No necesitaremos el coche.", "tr": "Uzak değil. Arabaya ihtiyacımız olmayacak."},
+      "accepted": ["won't need"],
+      "wrong": [
+        {"answer": "[don't will need|will need not]", "tag": "en.modal.do"},
+        {"answer": "won't to need", "tag": "en.future.to-extra"},
+        {"answer": "don't want", "tag": "en.future.will-want"}
+      ]
+    },
+    {
+      "id": "en.a1.12.16", "type": "gap",
+      "sentence": "We ___ a baby in May.",
+      "cue": "go, have",
+      "gloss": {"de": "Wir bekommen im Mai ein Baby.", "es": "Vamos a tener un bebé en mayo.", "tr": "Mayısta bebeğimiz olacak."},
+      "accepted": ["are going to have", "are having"],
+      "wrong": [
+        {"answer": "going to have", "tag": "en.future.missing-be"},
+        {"answer": "[are going have|go to have|are go to have]", "tag": "en.future.going-to"},
+        {"answer": "is going to have", "tag": "en.be.person"}
+      ]
+    },
+    {
+      "id": "en.a1.12.17", "type": "translate",
+      "gloss": {"de": "Nächstes Jahr lerne ich Spanisch.", "es": "El año que viene voy a aprender español.", "tr": "Gelecek yıl İspanyolca öğreneceğim."},
+      "accepted": ["Next year [I'm going to|I'll] learn Spanish.", "[I'm going to|I'll] learn Spanish next year.", "Next year I'm learning Spanish.", "I'm learning Spanish next year."],
+      "wrong": [
+        {"answer": "Next year I going to learn Spanish.", "tag": "en.future.missing-be"},
+        {"answer": "Next year I learn Spanish.", "tag": "en.future.missing-will"},
+        {"answer": "Next year I will to learn Spanish.", "tag": "en.future.to-extra"},
+        {"answer": "I learn Spanish next year.", "tag": "en.future.missing-will"}
+      ]
+    },
+    {
+      "id": "en.a1.12.18", "type": "translate",
+      "gloss": {"de": "Ali will ein Eis.", "es": "Ali quiere un helado.", "tr": "Ali dondurma istiyor."},
+      "accepted": ["Ali wants [an|some] ice cream.", "Ali wants ice cream."],
+      "wrong": [
+        {"answer": "Ali will [an|some] ice cream.", "tag": "en.future.will-want"},
+        {"answer": "Ali want [an|some] ice cream.", "tag": "en.verb.third-s"},
+        {"answer": "Ali wants a ice cream.", "tag": "en.article.a-an"}
+      ]
+    },
+    {
+      "id": "en.a1.12.19", "type": "translate",
+      "gloss": {"de": "Warte, ich helfe dir!", "es": "¡Espera, te ayudo!", "tr": "Bekle, sana yardım edeyim!"},
+      "accepted": ["Wait, [I'll|let me] help you!", "Wait, I can help you!"],
+      "wrong": [
+        {"answer": "Wait, I help you!", "tag": "en.future.missing-will"},
+        {"answer": "Wait, I will to help you!", "tag": "en.future.to-extra"},
+        {"answer": "Wait, I going to help you!", "tag": "en.future.missing-be"}
+      ]
+    },
+    {
+      "id": "en.a1.12.20", "type": "translate",
+      "gloss": {"de": "Was kochst du heute Abend?", "es": "¿Qué vas a cocinar esta noche?", "tr": "Bu akşam ne pişireceksin?"},
+      "accepted": ["What are you [going to cook|cooking|going to make|making] [tonight|this evening]?", "What will you [cook|make] [tonight|this evening]?"],
+      "wrong": [
+        {"answer": "What you going to cook [tonight|this evening]?", "tag": "en.future.missing-be"},
+        {"answer": "What are you going cook [tonight|this evening]?", "tag": "en.future.going-to"},
+        {"answer": "What do you cook [tonight|this evening]?", "tag": "en.future.missing-will"}
+      ]
+    },
+    {
+      "id": "en.a1.12.21", "type": "translate",
+      "gloss": {"de": "Mein Bruder will Arzt werden.", "es": "Mi hermano quiere ser médico.", "tr": "Erkek kardeşim doktor olmak istiyor."},
+      "accepted": ["My brother wants to [be|become] a doctor."],
+      "wrong": [
+        {"answer": "My brother will [be|become] a doctor.", "tag": "en.future.will-want"},
+        {"answer": "My brother wants [be|become] a doctor.", "tag": "en.to.missing"},
+        {"answer": "My brother wants to [be|become] doctor.", "tag": "en.article.missing"}
+      ]
+    },
+    {
+      "id": "en.a1.12.22", "type": "translate",
+      "gloss": {"de": "Morgen regnet es.", "es": "Mañana va a llover.", "tr": "Yarın yağmur yağacak."},
+      "accepted": ["[It's going to|It'll] rain tomorrow.", "Tomorrow [it's going to|it'll] rain."],
+      "wrong": [
+        {"answer": "It going to rain tomorrow.", "tag": "en.future.missing-be"},
+        {"answer": "It rains tomorrow.", "tag": "en.future.missing-will"},
+        {"answer": "It will to rain tomorrow.", "tag": "en.future.to-extra"},
+        {"answer": "It wants to rain tomorrow.", "tag": "en.future.will-want"}
+      ]
+    },
+    {
+      "id": "en.a1.12.23", "type": "translate",
+      "gloss": {"de": "Gut, ich nehme es.", "es": "Vale, me lo llevo.", "tr": "Tamam, alıyorum."},
+      "accepted": ["[Okay|OK|Good|All right|Fine|Great], I'll [take|have] it."],
+      "wrong": [
+        {"answer": "[Okay|OK|Good], I take it.", "tag": "en.future.missing-will"},
+        {"answer": "[Okay|OK|Good], I will to take it.", "tag": "en.future.to-extra"},
+        {"answer": "[Okay|OK|Good], I want take it.", "tag": "en.to.missing"}
+      ]
+    },
+    {
+      "id": "en.a1.12.24", "type": "translate",
+      "gloss": {"de": "Wir verkaufen das Auto nicht, das haben wir nicht vor.", "es": "No vamos a vender el coche.", "tr": "Arabayı satmayacağız."},
+      "accepted": ["We're not going to sell the car.", "We won't sell the car.", "We're not selling the car."],
+      "wrong": [
+        {"answer": "We not going to sell the car.", "tag": "en.future.missing-be"},
+        {"answer": "We don't going to sell the car.", "tag": "en.do.with-be"},
+        {"answer": "We don't will sell the car.", "tag": "en.modal.do"},
+        {"answer": "We won't to sell the car.", "tag": "en.future.to-extra"}
+      ]
+    }
+  ],
+  "checks": []
+}

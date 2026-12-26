@@ -1,0 +1,350 @@
+{
+  "schema": 1,
+  "id": "en.a1.07",
+  "lang": "en",
+  "order": 7,
+  "level": "A1",
+  "title": {"en": "I am working now, I work every day", "de": "I am working now, I work every day"},
+  "goal": {"en": "Say what is happening now, and what happens again and again.", "de": "Du sagst, was gerade passiert und was immer wieder passiert."},
+  "requires": ["en.a1.03", "en.a1.04"],
+  "rule": {
+    "short": {
+      "en": "Now: am, are or is with -ing. Every day: the simple form. I am working now, I work every day.",
+      "de": "Jetzt: am, are oder is mit -ing. Jeden Tag: die einfache Form. I am working now, I work every day."
+    },
+    "body": {
+      "en": "English has two forms for the present. For something that is happening now, use {am}, {are} or {is} and the verb with -ing: {I am cooking.} {She is reading.}\n\nFor habits and for things that are always true, use the simple form: {I cook every day.} {She reads in bed.}\n\nTime words help you. {now} and {at the moment} go with -ing. {always}, {usually} and {every day} go with the simple form.\n\nIn a question {am}, {are} or {is} comes first: {Are you working?} To say no, add {not}: {He isn't working today.}\n\nSome verbs name a state and not an action: {know}, {want}, {need}, {like}, {understand}. They stay simple, also for now: {I know the answer.}",
+      "de": "Das Englische hat zwei Formen für die Gegenwart. Für etwas, das gerade passiert, stehen {am}, {are} oder {is} und das Verb mit -ing: {I am cooking.} {She is reading.}\n\nFür Gewohnheiten und für das, was immer gilt, steht die einfache Form: {I cook every day.} {She reads in bed.}\n\nZeitwörter helfen dir. {now} und {at the moment} passen zu -ing. {always}, {usually} und {every day} passen zur einfachen Form.\n\nIn der Frage kommt {am}, {are} oder {is} zuerst: {Are you working?} Für die Verneinung kommt {not} dazu: {He isn't working today.}\n\nManche Verben nennen einen Zustand und keine Handlung: {know}, {want}, {need}, {like}, {understand}. Sie bleiben einfach, auch für jetzt: {I know the answer.}"
+    },
+    "table": {
+      "head": [{"en": "Now", "de": "Jetzt"}, {"en": "Every day", "de": "Jeden Tag"}],
+      "rows": [
+        ["I |am| work|ing|.", "I work."],
+        ["She |is| work|ing|.", "She work|s|."],
+        ["|Are| you work|ing|?", "|Do| you work?"],
+        ["He |isn't| work|ing|.", "He |doesn't| work."]
+      ]
+    },
+    "examples": [
+      {"target": "Jack |is| cook|ing| at the moment.", "gloss": {"de": "Jack kocht gerade.", "es": "Jack está cocinando en este momento.", "tr": "Jack şu anda yemek yapıyor."}},
+      {"target": "Jack cook|s| every evening.", "gloss": {"de": "Jack kocht jeden Abend.", "es": "Jack cocina todas las noches.", "tr": "Jack her akşam yemek yapar."}},
+      {"target": "Where |are| you go|ing|?", "gloss": {"de": "Wohin gehst du gerade?", "es": "¿Adónde vas?", "tr": "Nereye gidiyorsun?"}},
+      {"target": "I |want| a coffee now.", "gloss": {"de": "Ich will jetzt einen Kaffee.", "es": "Quiero un café ahora.", "tr": "Şimdi bir kahve istiyorum."}}
+    ],
+    "mix": [
+      {"target": "What |are| you read|ing|?", "gloss": {"de": "Was liest du gerade?", "es": "¿Qué estás leyendo?", "tr": "Şu an ne okuyorsun?"}, "says": {"en": "About the book in your hand now.", "de": "Es geht um das Buch, das du jetzt in der Hand hast."}},
+      {"target": "What |do| you read?", "gloss": {"de": "Was liest du so?", "es": "¿Qué lees normalmente?", "tr": "Genelde ne okursun?"}, "says": {"en": "About your habits in general.", "de": "Es geht um deine Gewohnheiten."}}
+    ],
+    "contrast": {
+      "de": {
+        "en": "German has one form for both: \"ich arbeite\". English makes you choose. If you can add \"gerade\", take am, are or is with -ing.",
+        "de": "Das Deutsche hat für beides eine Form: \"ich arbeite\". Im Englischen musst du wählen. Wenn \"gerade\" passt, nimm am, are oder is mit -ing."
+      },
+      "es": {
+        "en": "\"Estoy trabajando\" and I am working match. But in Spanish \"trabajo\" can also mean now. In English the simple form cannot: for now you need -ing.",
+        "de": "\"Estoy trabajando\" und I am working passen zusammen. Im Spanischen kann aber auch \"trabajo\" jetzt bedeuten. Im Englischen geht das nicht: Für jetzt brauchst du -ing."
+      },
+      "tr": {
+        "en": "Turkish \"çalışıyorum\" can mean now and also every day. English has a form for each. With always or every day the -ing form does not fit: I work every day.",
+        "de": "Das türkische \"çalışıyorum\" kann jetzt und auch jeden Tag bedeuten. Das Englische hat für beides eine eigene Form. Zu always oder every day passt die Form mit -ing nicht: I work every day."
+      }
+    }
+  },
+  "tags": ["en.tense.cont-for-habit", "en.tense.simple-for-now", "en.cont.missing-be", "en.cont.missing-ing", "en.cont.spelling", "en.tense.state-verb", "en.be.person", "en.be.question", "en.pron.missing", "en.verb.third-s", "en.verb.s-extra", "en.verb.extra-be", "en.adv.position", "en.do.missing", "en.do.agree", "en.neg.helper", "en.do.with-be"],
+  "vocab": ["now", "baby", "quiet", "it-is-snowing", "moment", "usually", "i-need", "know.fact", "swim", "dance", "run", "have-breakfast"],
+  "triggers": {"slots": ["ing"], "words": ["now"]},
+  "items": [
+    {
+      "id": "en.a1.07.01", "type": "choose",
+      "sentence": "Quiet, please! The baby ___.",
+      "gloss": {"de": "Ruhe, bitte! Das Baby schläft.", "es": "¡Silencio, por favor! El bebé está durmiendo.", "tr": "Sessiz olun lütfen! Bebek uyuyor."},
+      "accepted": ["is sleeping"],
+      "wrong": [
+        {"answer": "sleeps", "tag": "en.tense.simple-for-now"},
+        {"answer": "sleeping", "tag": "en.cont.missing-be"},
+        {"answer": "is sleep", "tag": "en.cont.missing-ing"}
+      ]
+    },
+    {
+      "id": "en.a1.07.02", "type": "choose",
+      "sentence": "I ___ to work by bus every day.",
+      "gloss": {"de": "Ich fahre jeden Tag mit dem Bus zur Arbeit.", "es": "Voy al trabajo en autobús todos los días.", "tr": "Her gün işe otobüsle gidiyorum."},
+      "accepted": ["go"],
+      "wrong": [
+        {"answer": "am going", "tag": "en.tense.cont-for-habit"},
+        {"answer": "am go", "tag": "en.verb.extra-be"}
+      ]
+    },
+    {
+      "id": "en.a1.07.03", "type": "choose",
+      "sentence": "Look! It ___.",
+      "gloss": {"de": "Schau mal! Es schneit.", "es": "¡Mira! Está nevando.", "tr": "Bak! Kar yağıyor."},
+      "accepted": ["is snowing"],
+      "wrong": [
+        {"answer": "snows", "tag": "en.tense.simple-for-now"},
+        {"answer": "snowing", "tag": "en.cont.missing-be"}
+      ]
+    },
+    {
+      "id": "en.a1.07.04", "type": "choose",
+      "sentence": "___",
+      "gloss": {"de": "Was kochst du gerade?", "es": "¿Qué estás cocinando?", "tr": "Şu anda ne pişiriyorsun?"},
+      "accepted": ["What are you cooking?"],
+      "wrong": [
+        {"answer": "What do you cook?", "tag": "en.tense.simple-for-now"},
+        {"answer": "What you are cooking?", "tag": "en.be.question"},
+        {"answer": "What are you cook?", "tag": "en.cont.missing-ing"}
+      ]
+    },
+    {
+      "id": "en.a1.07.05", "type": "choose",
+      "sentence": "My mother ___ five languages.",
+      "gloss": {"de": "Meine Mutter spricht fünf Sprachen.", "es": "Mi madre habla cinco idiomas.", "tr": "Annem beş dil konuşuyor."},
+      "accepted": ["speaks"],
+      "wrong": [
+        {"answer": "is speaking", "tag": "en.tense.cont-for-habit"},
+        {"answer": "speak", "tag": "en.verb.third-s"}
+      ]
+    },
+    {
+      "id": "en.a1.07.06", "type": "choose",
+      "sentence": "I ___ a new phone.",
+      "gloss": {"de": "Ich brauche ein neues Handy.", "es": "Necesito un móvil nuevo.", "tr": "Yeni bir telefona ihtiyacım var."},
+      "accepted": ["need"],
+      "wrong": [
+        {"answer": "am needing", "tag": "en.tense.state-verb"},
+        {"answer": "am need", "tag": "en.verb.extra-be"}
+      ]
+    },
+    {
+      "id": "en.a1.07.07", "type": "gap",
+      "sentence": "___ dinner at the moment.",
+      "cue": "I, cook",
+      "gloss": {"de": "Ich koche gerade das Abendessen.", "es": "En este momento estoy haciendo la cena.", "tr": "Şu anda akşam yemeğini pişiriyorum."},
+      "accepted": ["I am cooking"],
+      "wrong": [
+        {"answer": "I cook", "tag": "en.tense.simple-for-now"},
+        {"answer": "I cooking", "tag": "en.cont.missing-be"},
+        {"answer": "I am cook", "tag": "en.cont.missing-ing"}
+      ]
+    },
+    {
+      "id": "en.a1.07.08", "type": "gap",
+      "sentence": "Carlos usually ___ up at seven.",
+      "cue": "get",
+      "gloss": {"de": "Carlos steht meistens um sieben auf.", "es": "Carlos normalmente se levanta a las siete.", "tr": "Carlos genellikle yedide kalkıyor."},
+      "accepted": ["gets"],
+      "wrong": [
+        {"answer": "is getting", "tag": "en.tense.cont-for-habit"},
+        {"answer": "get", "tag": "en.verb.third-s"}
+      ]
+    },
+    {
+      "id": "en.a1.07.09", "type": "gap",
+      "sentence": "Where is Lena? ___ in the garden.",
+      "cue": "she, read",
+      "gloss": {"de": "Wo ist Lena? Sie liest gerade im Garten.", "es": "¿Dónde está Lena? Está leyendo en el jardín.", "tr": "Lena nerede? Bahçede kitap okuyor."},
+      "accepted": ["She is reading", "She's reading"],
+      "wrong": [
+        {"answer": "She reads", "tag": "en.tense.simple-for-now"},
+        {"answer": "She reading", "tag": "en.cont.missing-be"},
+        {"answer": "[She is read|She's read]", "tag": "en.cont.missing-ing"},
+        {"answer": "Is reading", "tag": "en.pron.missing"}
+      ]
+    },
+    {
+      "id": "en.a1.07.10", "type": "gap",
+      "sentence": "My parents ___ television every evening.",
+      "cue": "watch",
+      "gloss": {"de": "Meine Eltern sehen jeden Abend fern.", "es": "Mis padres ven la televisión todas las noches.", "tr": "Annemle babam her akşam televizyon izliyor."},
+      "accepted": ["watch"],
+      "wrong": [
+        {"answer": "are watching", "tag": "en.tense.cont-for-habit"},
+        {"answer": "watches", "tag": "en.verb.s-extra"},
+        {"answer": "are watch", "tag": "en.verb.extra-be"}
+      ]
+    },
+    {
+      "id": "en.a1.07.11", "type": "gap",
+      "sentence": "The children ___ football in the park now.",
+      "cue": "play",
+      "gloss": {"de": "Die Kinder spielen jetzt im Park Fußball.", "es": "Los niños están jugando al fútbol en el parque ahora.", "tr": "Çocuklar şimdi parkta futbol oynuyor."},
+      "accepted": ["are playing"],
+      "wrong": [
+        {"answer": "play", "tag": "en.tense.simple-for-now"},
+        {"answer": "playing", "tag": "en.cont.missing-be"},
+        {"answer": "is playing", "tag": "en.be.person"},
+        {"answer": "are play", "tag": "en.cont.missing-ing"}
+      ]
+    },
+    {
+      "id": "en.a1.07.12", "type": "gap",
+      "sentence": "___ it raining?",
+      "gloss": {"de": "Regnet es gerade?", "es": "¿Está lloviendo?", "tr": "Yağmur yağıyor mu?"},
+      "accepted": ["Is"],
+      "wrong": [
+        {"answer": "[Does|Do]", "tag": "en.cont.missing-be"},
+        {"answer": "[Are|Am]", "tag": "en.be.person"}
+      ]
+    },
+    {
+      "id": "en.a1.07.13", "type": "gap",
+      "sentence": "Anna and Max ___ today. They are ill.",
+      "cue": "work, not",
+      "gloss": {"de": "Anna und Max arbeiten heute nicht. Sie sind krank.", "es": "Anna y Max no trabajan hoy. Están enfermos.", "tr": "Anna'yla Max bugün çalışmıyor. Hastalar."},
+      "accepted": ["aren't working"],
+      "wrong": [
+        {"answer": "[don't work|doesn't work]", "tag": "en.tense.simple-for-now"},
+        {"answer": "not working", "tag": "en.cont.missing-be"},
+        {"answer": "aren't work", "tag": "en.cont.missing-ing"},
+        {"answer": "isn't working", "tag": "en.be.person"}
+      ]
+    },
+    {
+      "id": "en.a1.07.14", "type": "gap",
+      "sentence": "What ___ for breakfast on Sundays?",
+      "cue": "you, eat",
+      "gloss": {"de": "Was isst du sonntags zum Frühstück?", "es": "¿Qué desayunas los domingos?", "tr": "Pazar günleri kahvaltıda ne yiyorsun?"},
+      "accepted": ["do you eat"],
+      "wrong": [
+        {"answer": "are you eating", "tag": "en.tense.cont-for-habit"},
+        {"answer": "[you eat|eat you]", "tag": "en.do.missing"},
+        {"answer": "does you eat", "tag": "en.do.agree"}
+      ]
+    },
+    {
+      "id": "en.a1.07.15", "type": "gap",
+      "sentence": "I ___ the answer now!",
+      "cue": "know",
+      "gloss": {"de": "Jetzt weiß ich die Antwort!", "es": "¡Ahora sé la respuesta!", "tr": "Cevabı şimdi biliyorum!"},
+      "accepted": ["know"],
+      "wrong": [
+        {"answer": "am knowing", "tag": "en.tense.state-verb"},
+        {"answer": "am know", "tag": "en.verb.extra-be"}
+      ]
+    },
+    {
+      "id": "en.a1.07.16", "type": "gap",
+      "sentence": "Why ___?",
+      "cue": "the baby, cry",
+      "gloss": {"de": "Warum weint das Baby gerade?", "es": "¿Por qué está llorando el bebé?", "tr": "Bebek şu anda neden ağlıyor?"},
+      "accepted": ["is the baby crying"],
+      "wrong": [
+        {"answer": "the baby is crying", "tag": "en.be.question"},
+        {"answer": "does the baby cry", "tag": "en.tense.simple-for-now"},
+        {"answer": "the baby crying", "tag": "en.cont.missing-be"},
+        {"answer": "is the baby cry", "tag": "en.cont.missing-ing"}
+      ]
+    },
+    {
+      "id": "en.a1.07.17", "type": "form",
+      "lemma": "write",
+      "slot": "ing",
+      "gloss": {"de": "schreiben", "es": "escribir", "tr": "yazmak"},
+      "accepted": ["writing"],
+      "wrong": [
+        {"answer": "[writeing|writting]", "tag": "en.cont.spelling"}
+      ]
+    },
+    {
+      "id": "en.a1.07.18", "type": "form",
+      "lemma": "swim",
+      "slot": "ing",
+      "gloss": {"de": "schwimmen", "es": "nadar", "tr": "yüzmek"},
+      "accepted": ["swimming"],
+      "wrong": [
+        {"answer": "[swiming|swimeing]", "tag": "en.cont.spelling"}
+      ]
+    },
+    {
+      "id": "en.a1.07.19", "type": "form",
+      "lemma": "dance",
+      "slot": "ing",
+      "gloss": {"de": "tanzen", "es": "bailar", "tr": "dans etmek"},
+      "accepted": ["dancing"],
+      "wrong": [
+        {"answer": "danceing", "tag": "en.cont.spelling"}
+      ]
+    },
+    {
+      "id": "en.a1.07.20", "type": "form",
+      "lemma": "run",
+      "slot": "ing",
+      "gloss": {"de": "laufen", "es": "correr", "tr": "koşmak"},
+      "accepted": ["running"],
+      "wrong": [
+        {"answer": "runing", "tag": "en.cont.spelling"}
+      ]
+    },
+    {
+      "id": "en.a1.07.21", "type": "translate",
+      "gloss": {"de": "Nicht jetzt, ich arbeite gerade.", "es": "Ahora no, estoy trabajando.", "tr": "Şimdi olmaz, çalışıyorum."},
+      "accepted": ["Not (right) now, I'm working."],
+      "wrong": [
+        {"answer": "Not (right) now, I work.", "tag": "en.tense.simple-for-now"},
+        {"answer": "Not (right) now, I working.", "tag": "en.cont.missing-be"},
+        {"answer": "Not (right) now, I'm work.", "tag": "en.cont.missing-ing"}
+      ]
+    },
+    {
+      "id": "en.a1.07.22", "type": "translate",
+      "gloss": {"de": "Was liest du gerade?", "es": "¿Qué estás leyendo?", "tr": "Şu an ne okuyorsun?"},
+      "accepted": ["What are you reading[| now| right now| at the moment]?"],
+      "wrong": [
+        {"answer": "What do you read[| now| right now| at the moment]?", "tag": "en.tense.simple-for-now"},
+        {"answer": "What you are reading[| now]?", "tag": "en.be.question"},
+        {"answer": "What are you read[| now]?", "tag": "en.cont.missing-ing"}
+      ]
+    },
+    {
+      "id": "en.a1.07.23", "type": "translate",
+      "gloss": {"de": "Elif trinkt meistens Tee.", "es": "Elif normalmente bebe té.", "tr": "Elif genellikle çay içiyor."},
+      "accepted": ["Elif [usually|normally|mostly] drinks tea.", "[Usually|Normally] Elif drinks tea."],
+      "wrong": [
+        {"answer": "Elif is [usually|normally] drinking tea.", "tag": "en.tense.cont-for-habit"},
+        {"answer": "Elif drinks [usually|normally] tea.", "tag": "en.adv.position"},
+        {"answer": "Elif [usually|normally] drink tea.", "tag": "en.verb.third-s"}
+      ]
+    },
+    {
+      "id": "en.a1.07.24", "type": "translate",
+      "gloss": {"de": "Kennst du meine Frau?", "es": "¿Conoces a mi mujer?", "tr": "Karımı tanıyor musun?"},
+      "accepted": ["Do you know my wife?", "Have you met my wife?"],
+      "wrong": [
+        {"answer": "Are you knowing my wife?", "tag": "en.tense.state-verb"},
+        {"answer": "Know you my wife?", "tag": "en.do.missing"},
+        {"answer": "Are you know my wife?", "tag": "en.do.with-be"}
+      ]
+    },
+    {
+      "id": "en.a1.07.25", "type": "translate",
+      "gloss": {"de": "Warte, ich komme!", "es": "¡Espera, ya voy!", "tr": "Bekle, geliyorum!"},
+      "accepted": ["Wait, I'm coming!"],
+      "wrong": [
+        {"answer": "Wait, I come!", "tag": "en.tense.simple-for-now"},
+        {"answer": "Wait, I coming!", "tag": "en.cont.missing-be"},
+        {"answer": "Wait, I'm come!", "tag": "en.cont.missing-ing"}
+      ]
+    },
+    {
+      "id": "en.a1.07.26", "type": "translate",
+      "gloss": {"de": "Tom und Mia frühstücken gerade.", "es": "Tom y Mia están desayunando.", "tr": "Tom ve Mia şu anda kahvaltı ediyor."},
+      "accepted": ["Tom and Mia are [having|eating] breakfast[| now| at the moment]."],
+      "wrong": [
+        {"answer": "Tom and Mia [have|eat] breakfast[| now].", "tag": "en.tense.simple-for-now"},
+        {"answer": "Tom and Mia [having|eating] breakfast.", "tag": "en.cont.missing-be"},
+        {"answer": "Tom and Mia are [have|eat] breakfast.", "tag": "en.cont.missing-ing"}
+      ]
+    },
+    {
+      "id": "en.a1.07.27", "type": "translate",
+      "gloss": {"de": "Ich verstehe die Frage nicht.", "es": "No entiendo la pregunta.", "tr": "Soruyu anlamıyorum."},
+      "accepted": ["I [don't|can't] understand the question."],
+      "wrong": [
+        {"answer": "I'm not understanding the question.", "tag": "en.tense.state-verb"},
+        {"answer": "I [not understand|understand not] the question.", "tag": "en.neg.helper"}
+      ]
+    }
+  ],
+  "checks": []
+}
