@@ -174,7 +174,7 @@
     {
       "id": "tr.a1.07.11", "type": "gap",
       "sentence": "Siz öğretmen ___?",
-      "cue": "mi",
+      "cue": "mi, mı, mu, mü",
       "gloss": {"en": "Are you a teacher?", "de": "Sind Sie Lehrer?", "es": "¿Es usted profesor?"},
       "accepted": ["misiniz"],
       "wrong": [
@@ -187,7 +187,7 @@
     {
       "id": "tr.a1.07.12", "type": "gap",
       "sentence": "Bu su soğuk ___?",
-      "cue": "mi",
+      "cue": "mi, mı, mu, mü",
       "gloss": {"en": "Is this water cold?", "de": "Ist dieses Wasser kalt?", "es": "¿Está fría esta agua?"},
       "accepted": ["mu"],
       "wrong": [
@@ -199,7 +199,7 @@
     {
       "id": "tr.a1.07.13", "type": "gap",
       "sentence": "Mutlu ___?",
-      "cue": "mi",
+      "cue": "mi, mı, mu, mü",
       "gloss": {"en": "Are you happy?", "de": "Bist du glücklich?", "es": "¿Eres feliz?"},
       "accepted": ["musun", "musunuz"],
       "wrong": [
@@ -236,7 +236,7 @@
     {
       "id": "tr.a1.07.16", "type": "gap",
       "sentence": "Paul bugün çalışıyor ___?",
-      "cue": "mi",
+      "cue": "mi, mı, mu, mü",
       "gloss": {"en": "Is Paul working today?", "de": "Arbeitet Paul heute?", "es": "¿Paul trabaja hoy?"},
       "accepted": ["mu"],
       "wrong": [
@@ -264,6 +264,7 @@
       "gloss": {"en": "to come", "de": "kommen", "es": "venir"},
       "accepted": ["geliyor musun"],
       "wrong": [
+        {"answer": "geliyorsun", "tag": "tr.question.missing"},
         {"answer": "geliyormusun", "tag": "tr.question.joined"},
         {"answer": "geliyorsun mu", "tag": "tr.question.person-order"},
         {"answer": "geliyor misin", "tag": "tr.harmony.four"}
@@ -275,6 +276,7 @@
       "gloss": {"en": "tired", "de": "müde", "es": "cansado"},
       "accepted": ["yorgun musunuz"],
       "wrong": [
+        {"answer": "yorgunsunuz", "tag": "tr.question.missing"},
         {"answer": "yorgunmusunuz", "tag": "tr.question.joined"},
         {"answer": "yorgunsunuz mu", "tag": "tr.question.person-order"},
         {"answer": "yorgun misiniz", "tag": "tr.harmony.four"}
@@ -297,6 +299,7 @@
       "gloss": {"en": "ill", "de": "krank", "es": "enfermo"},
       "accepted": ["hasta mısın"],
       "wrong": [
+        {"answer": "hastasın", "tag": "tr.question.missing"},
         {"answer": "hastamısın", "tag": "tr.question.joined"},
         {"answer": "hastasın mı", "tag": "tr.question.person-order"},
         {"answer": "hasta musun", "tag": "tr.harmony.four"}

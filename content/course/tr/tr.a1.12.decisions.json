@@ -1,0 +1,5 @@
+[
+  {"item":"tr.a1.12.01","answer":"istiyorum","reason":"Wrong: Turkish cannot leave out the verb gitmek here, as German can. It is a wrong option of the item."},
+  {"item":"tr.a1.12.11","answer":"istemek","reason":"Wrong: this is the form of the dictionary. After ne yapmak the verb needs its person, istiyorsun."},
+  {"item":"tr.a1.12.18","answer":"istiyorlar","reason":"Mistake of the solver: the slot asks for the biz form, istiyoruz. İstiyorlar is the onlar form."}
+]

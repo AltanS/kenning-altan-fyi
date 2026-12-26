@@ -1,0 +1,8 @@
+[
+  {"item":"tr.a1.09.02","answer":"Bir arabam","reason":"Right Turkish, but this is a choose item and it is not one of the options."},
+  {"item":"tr.a1.09.05","answer":"adın","reason":"Wrong: this is your name. After benim the word is adım. It is a wrong option of the item."},
+  {"item":"tr.a1.09.06","answer":"vaktim yok","reason":"Right Turkish with another word for time, but this is a choose item and it is not one of the options."},
+  {"item":"tr.a1.09.09","answer":"çantana","reason":"Wrong: this means to your bag. With nerede the word has no such ending, çantan."},
+  {"item":"tr.a1.09.20","answer":"senin okulun","reason":"Right Turkish with the pronoun in front. The app prints okul, so the learner types only the ending."},
+  {"item":"tr.a1.09.21","answer":"benim saatim","reason":"Right Turkish with the pronoun in front. The app prints saat, so the learner types only the ending."}
+]

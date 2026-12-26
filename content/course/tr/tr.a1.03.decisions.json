@@ -1,0 +1,4 @@
+[
+  {"item":"tr.a1.03.18","answer":"görüyorsun","reason":"Mistake of the solver: the slot asks for the ben form, görüyorum. Görüyorsun is the sen form."},
+  {"item":"tr.a1.03.26","answer":"Geleceğiz.","reason":"Right Turkish, but it is the future, we will come. The gloss is about now. An open item does not count it as a miss."}
+]

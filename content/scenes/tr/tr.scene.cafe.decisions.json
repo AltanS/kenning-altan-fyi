@@ -1,0 +1,5 @@
+[
+  {"item":"tr.scene.cafe.1","answer":"kişi","reason":"Wrong: with biz the word needs the ending -yiz, kişiyiz. The item names this error."},
+  {"item":"tr.scene.cafe.3","answer":"değil","reason":"Wrong: I am not needs the ending, değilim. The item names this error."},
+  {"item":"tr.scene.cafe.6","answer":"gün","reason":"Wrong: the greeting is always in the plural, iyi günler. The item names this error."}
+]

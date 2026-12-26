@@ -221,6 +221,7 @@
       "gloss": {"en": "I like this song.", "de": "Ich mag dieses Lied.", "es": "Me gusta esta canción."},
       "accepted": ["şarkıdan"],
       "wrong": [
+        {"answer": "şarkıyı", "tag": "tr.case.missing-abl"},
         {"answer": "şarkı", "tag": "tr.case.missing-abl"},
         {"answer": "şarkıya", "tag": "tr.case.dat-abl-mix"},
         {"answer": "şarkıda", "tag": "tr.case.loc-for-abl"},

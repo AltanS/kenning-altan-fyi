@@ -121,7 +121,7 @@
       "sentence": "Anna ___.",
       "cue": "okul",
       "gloss": {"en": "Anna is at school.", "de": "Anna ist in der Schule.", "es": "Anna está en la escuela."},
-      "accepted": ["okulda", "okulunda"],
+      "accepted": ["okulda", "okulunda", "okuldadır"],
       "wrong": [
         {"answer": "okul", "tag": "tr.case.missing-loc"},
         {"answer": "okulde", "tag": "tr.harmony.two"},
@@ -133,7 +133,7 @@
       "sentence": "Telefon ___.",
       "cue": "çanta",
       "gloss": {"en": "The phone is in the bag.", "de": "Das Telefon ist in der Tasche.", "es": "El teléfono está en el bolso."},
-      "accepted": ["çantada", "çantanın içinde"],
+      "accepted": ["çantada", "çantanın içinde", "çantadadır"],
       "wrong": [
         {"answer": "çanta", "tag": "tr.case.missing-loc"},
         {"answer": "çantade", "tag": "tr.harmony.two"},
@@ -158,7 +158,7 @@
       "sentence": "Kemal ___.",
       "cue": "İstanbul",
       "gloss": {"en": "Kemal is in Istanbul.", "de": "Kemal ist in Istanbul.", "es": "Kemal está en Estambul."},
-      "accepted": ["İstanbul'da"],
+      "accepted": ["İstanbul'da", "İstanbul'dadır"],
       "wrong": [
         {"answer": "İstanbul'de", "tag": "tr.harmony.two"},
         {"answer": "İstanbul", "tag": "tr.case.missing-loc"},
@@ -207,7 +207,7 @@
       "sentence": "Kedi ___.",
       "cue": "mutfak",
       "gloss": {"en": "The cat is in the kitchen.", "de": "Die Katze ist in der Küche.", "es": "El gato está en la cocina."},
-      "accepted": ["mutfakta"],
+      "accepted": ["mutfakta", "mutfaktadır"],
       "wrong": [
         {"answer": "mutfakda", "tag": "tr.loc.consonant"},
         {"answer": "mutfak", "tag": "tr.case.missing-loc"},
@@ -233,7 +233,7 @@
       "sentence": "Paul ve Emma ___.",
       "cue": "tren",
       "gloss": {"en": "Paul and Emma are on the train.", "de": "Paul und Emma sind im Zug.", "es": "Paul y Emma están en el tren."},
-      "accepted": ["trende", "trendeler"],
+      "accepted": ["trende", "trendeler", "trendedir", "trendedirler"],
       "wrong": [
         {"answer": "trenda", "tag": "tr.harmony.two"},
         {"answer": "tren", "tag": "tr.case.missing-loc"},
@@ -245,7 +245,7 @@
       "sentence": "Bardaklar ___.",
       "cue": "dolap",
       "gloss": {"en": "The glasses are in the cupboard.", "de": "Die Gläser sind im Schrank.", "es": "Los vasos están en el armario."},
-      "accepted": ["dolapta", "dolabın içinde"],
+      "accepted": ["dolapta", "dolabın içinde", "dolaptadır"],
       "wrong": [
         {"answer": "dolapda", "tag": "tr.loc.consonant"},
         {"answer": "dolap", "tag": "tr.case.missing-loc"},

@@ -254,6 +254,7 @@
       "gloss": {"en": "teacher", "de": "Lehrer", "es": "profesor"},
       "accepted": ["öğretmeniz"],
       "wrong": [
+        {"answer": "öğretmenler", "tag": "tr.be.person"},
         {"answer": "öğretmenız", "tag": "tr.harmony.four"},
         {"answer": "öğretmenyiz", "tag": "tr.be.buffer"}
       ]
@@ -274,6 +275,7 @@
       "gloss": {"en": "mother", "de": "Mutter", "es": "madre"},
       "accepted": ["anneyim"],
       "wrong": [
+        {"answer": "annem", "tag": "tr.be.buffer"},
         {"answer": "anneim", "tag": "tr.be.buffer"},
         {"answer": "anneyım", "tag": "tr.harmony.four"}
       ]
@@ -284,6 +286,7 @@
       "gloss": {"en": "friend", "de": "Freund", "es": "amigo"},
       "accepted": ["arkadaşız"],
       "wrong": [
+        {"answer": "arkadaşlar", "tag": "tr.be.person"},
         {"answer": "arkadaşyız", "tag": "tr.be.buffer"},
         {"answer": "arkadaşuz", "tag": "tr.harmony.four"}
       ]
