@@ -1,0 +1,41 @@
+import type { Gloss, Lang } from '#app/lib/lang';
+import type { Cards, Kv, ReviewLog, Rows, Collection } from '#app/lib/store/ports';
+import type { CoursePack } from '#app/lib/tutor/types';
+
+/** The part of the store the planner reads. A `Store` satisfies it. It writes nothing. */
+export interface PlannerStore {
+  rows: {
+    profile: Pick<Collection<Rows['profile']>, 'list'>;
+    items: Pick<Collection<Rows['items']>, 'list'>;
+    favorites: Pick<Collection<Rows['favorites']>, 'list'>;
+    history: Pick<Collection<Rows['history']>, 'get'>;
+  };
+  reviews: Pick<ReviewLog, 'recent' | 'since' | 'forItem'>;
+  cards: Pick<Cards, 'due' | 'upcoming' | 'getMany'>;
+  kv: Pick<Kv, 'get'>;
+}
+
+export interface TopicWord {
+  conceptId: string;
+  topic: string;
+}
+
+export interface BankSentence {
+  id: string;
+  /** In the learned language. Never a machine translation into it. */
+  target: string;
+  gloss: Gloss;
+}
+
+export interface PlannerDeps {
+  store: PlannerStore;
+  buildTime: number;
+  /** null when the course of the language is absent or under its floor. */
+  course: (lang: Lang) => Promise<CoursePack | null>;
+  /** Topic words of the word list, best first. */
+  topicWords: (lang: Lang) => Promise<TopicWord[]>;
+  /** The word of a concept of the word list in this language, null when the list is not there. */
+  lemmaOf: (conceptId: string, lang: Lang) => Promise<string | null>;
+  /** Pairs of the sentence bank that hold this word. */
+  bankSentences: (lang: Lang, lemma: string) => Promise<BankSentence[]>;
+}

@@ -76,7 +76,7 @@ export interface ReviewSession {
  * make every session start with the same word. The seed is the caller's to
  * choose: the route passes a fresh instant, and a test passes a constant.
  */
-function createSeededRandom(seed: number): () => number {
+export function createSeededRandom(seed: number): () => number {
   let state = Math.trunc(seed) >>> 0;
   return () => {
     state = (state + 0x6d2b79f5) >>> 0;

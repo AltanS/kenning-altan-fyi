@@ -1,0 +1,83 @@
+import { lowerCaseFor } from '#app/lib/dictionary/locale-fold';
+import type { Lang } from '#app/lib/lang';
+
+const EN_FULL: readonly (readonly [RegExp, string])[] = [
+  [/\bcan't\b|\bcannot\b/gu, 'can not'],
+  [/\bwon't\b/gu, 'will not'],
+  [/n't\b/gu, ' not'],
+  [/\bi'm\b/gu, 'i am'],
+  [/'re\b/gu, ' are'],
+  [/'ve\b/gu, ' have'],
+  [/'ll\b/gu, ' will'],
+];
+
+/** Everything that is free in every language. German digraphs come later, so base letters can be read first. */
+function clean(text: string, lang: Lang): string {
+  const stripped = text
+    .normalize('NFC')
+    .replace(/[’‘ʼ´`]/gu, "'")
+    .replace(/[„“”"«»]/gu, '')
+    .replace(/[¿¡!?…;:]/gu, ' ')
+    .replace(/[.,](?!\d)/gu, ' ')
+    .replace(/\s+/gu, ' ')
+    .trim();
+  return lowerCaseFor(stripped, lang);
+}
+
+function spellOut(cleaned: string, lang: Lang): string {
+  if (lang === 'de') return cleaned.replaceAll('ä', 'ae').replaceAll('ö', 'oe').replaceAll('ü', 'ue').replaceAll('ß', 'ss');
+  if (lang === 'en') return EN_FULL.reduce((out, [short, full]) => out.replace(short, full), cleaned);
+  return cleaned;
+}
+
+/** Free differences only: Unicode form, spaces, quotes, end marks, case by language, German ae/oe/ue/ss, English short forms. */
+export function normalise(text: string, lang: Lang): string {
+  return spellOut(clean(text, lang), lang);
+}
+
+/** The forms that stop a slip from turning into another real word, ready for `CheckContext.knownForms`. */
+export function toKnownForms(forms: Iterable<string>, lang: Lang): Set<string> {
+  return new Set([...forms].map((form) => normalise(form, lang)));
+}
+
+const BASE_LETTERS = {
+  en: [],
+  de: [['ä', 'a'], ['ö', 'o'], ['ü', 'u']],
+  es: [['ñ', 'n']],
+  tr: [['ı', 'i'], ['ç', 'c'], ['ğ', 'g'], ['ö', 'o'], ['ş', 's'], ['ü', 'u']],
+} as const satisfies Record<Lang, readonly (readonly [string, string])[]>;
+
+/**
+ * The text with each marked letter written as its base letter. It replaces the letter itself and never
+ * a digraph, so German "neue" keeps its "ue" and "neu" does not pass for it.
+ */
+export function baseLetters(text: string, lang: Lang): string {
+  const flat = BASE_LETTERS[lang].reduce<string>((out, [from, to]) => out.replaceAll(from, to), clean(text, lang));
+  return spellOut(flat, lang);
+}
+
+/** Accents, apostrophes, hyphens and spaces. They decide nothing unless the item is strict. Takes normalised text. */
+export function unmarked(text: string, lang: Lang): string {
+  const spelled =
+    lang === 'en'
+      ? text
+          .replace(/\b(do|does|did|is|are|was|were|has|have|had|could|would|should)nt\b/gu, '$1 not')
+          .replace(/\bcant\b/gu, 'can not')
+          .replace(/\bim\b/gu, 'i am')
+      : text;
+  const joined = joinedLetters(spelled);
+  if (lang !== 'es') return joined;
+  return joined.normalize('NFD').replace(/([aeiou])[\u0301\u0308]/gu, '$1').normalize('NFC');
+}
+
+export function joinedLetters(text: string): string {
+  return text.replace(/['\s-]/gu, '');
+}
+
+/** Turkish: a phone with another keyboard writes a first "i" as "I". That capital is read both ways. */
+export function readings(typed: string, lang: Lang): string[] {
+  const plain = normalise(typed, lang);
+  if (lang !== 'tr') return [plain];
+  const dotted = normalise(typed.replace(/(^|\s)I(?=\p{Ll})/gu, '$1İ'), lang);
+  return dotted === plain ? [plain] : [plain, dotted];
+}

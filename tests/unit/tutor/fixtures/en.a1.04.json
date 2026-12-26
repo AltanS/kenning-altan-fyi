@@ -1,0 +1,399 @@
+{
+  "schema": 1,
+  "id": "en.a1.04",
+  "lang": "en",
+  "order": 4,
+  "level": "A1",
+  "title": {"en": "Do you ...? I don't ...", "de": "Do you ...? I don't ..."},
+  "goal": {"en": "Ask about daily life and say what is not so.", "de": "Du fragst nach dem Alltag und sagst, was nicht so ist."},
+  "requires": ["en.a1.01", "en.a1.03"],
+  "rule": {
+    "short": {
+      "en": "Questions and \"not\" need do or does. The verb after it stays plain: Does she work?",
+      "de": "Fragen und Verneinung brauchen do oder does. Das Verb danach bleibt in der Grundform: Does she work?"
+    },
+    "body": {
+      "en": "Most English verbs cannot make a question alone. They need a helper: {do}. It goes before the person: {Do you work here?}\n\nWith he, she and it the helper is {does}: {Does she work here?} The helper has the ending now, so the verb after it stays plain.\n\nTo say no, put {don't} or {doesn't} before the verb: {I don't know.} {He doesn't smoke.}\n\nA question word goes in front of everything: {Where do you live?}\n\nThe verb {be} needs no helper: {Are you tired?} {I'm not tired.}\n\nA short answer uses the helper again: {Yes, I do.} {No, she doesn't.}",
+      "de": "Die meisten englischen Verben können allein keine Frage bilden. Sie brauchen ein Hilfsverb: {do}. Es steht vor der Person: {Do you work here?}\n\nBei he, she und it heißt das Hilfsverb {does}: {Does she work here?} Die Endung steckt jetzt im Hilfsverb, deshalb bleibt das Verb danach in der Grundform.\n\nFür die Verneinung steht {don't} oder {doesn't} vor dem Verb: {I don't know.} {He doesn't smoke.}\n\nEin Fragewort steht ganz vorn: {Where do you live?}\n\nDas Verb {be} braucht kein Hilfsverb: {Are you tired?} {I'm not tired.}\n\nDie kurze Antwort nimmt das Hilfsverb wieder auf: {Yes, I do.} {No, she doesn't.}"
+    },
+    "table": {
+      "head": [
+        {
+          "en": "Person",
+          "de": "Person"
+        },
+        {
+          "en": "Question",
+          "de": "Frage"
+        },
+        {
+          "en": "No",
+          "de": "Verneinung"
+        },
+        {
+          "en": "Short answer",
+          "de": "Kurze Antwort"
+        }
+      ],
+      "rows": [
+        [
+          "I, you, we, they",
+          "Do you work?",
+          "I don't work.",
+          "Yes, I do."
+        ],
+        [
+          "he, she, it",
+          "Does she work?",
+          "She doesn't work.",
+          "No, she doesn't."
+        ]
+      ]
+    },
+    "examples": [
+      {
+        "target": "Do you live near here?",
+        "gloss": {
+          "de": "Wohnst du hier in der Nähe?",
+          "es": "¿Vives cerca de aquí?",
+          "tr": "Buraya yakın mı oturuyorsun?"
+        }
+      },
+      {
+        "target": "What time does the shop open?",
+        "gloss": {
+          "de": "Um wie viel Uhr öffnet der Laden?",
+          "es": "¿A qué hora abre la tienda?",
+          "tr": "Dükkân saat kaçta açılıyor?"
+        }
+      },
+      {
+        "target": "My sister doesn't drink coffee.",
+        "gloss": {
+          "de": "Meine Schwester trinkt keinen Kaffee.",
+          "es": "Mi hermana no bebe café.",
+          "tr": "Kız kardeşim kahve içmiyor."
+        }
+      },
+      {
+        "target": "Do you like tea? Yes, I do.",
+        "gloss": {
+          "de": "Magst du Tee? Ja.",
+          "es": "¿Te gusta el té? Sí.",
+          "tr": "Çay sever misin? Evet."
+        }
+      }
+    ],
+    "contrast": {
+      "de": {
+        "en": "German turns the verb around: \"Wohnst du hier?\" English keeps person and verb in order and puts do or does in front.",
+        "de": "Im Deutschen drehst du das Verb um: \"Wohnst du hier?\" Im Englischen bleibt die Folge Person, Verb, und do oder does steht davor."
+      },
+      "es": {
+        "en": "Spanish asks with the voice alone and says no with one word: \"¿Trabajas aquí? No trabajo aquí.\" English needs do or does both times.",
+        "de": "Im Spanischen reicht für die Frage die Stimme und für die Verneinung ein Wort: \"¿Trabajas aquí? No trabajo aquí.\" Im Englischen steht beide Male do oder does."
+      },
+      "tr": {
+        "en": "Turkish puts the question word \"mu\" and the negative \"-ma-\" at the verb or after it. In English the signal comes before the verb: do, does, don't, doesn't.",
+        "de": "Im Türkischen stehen das Fragewort \"mu\" und die Verneinung \"-ma-\" am Verb oder dahinter. Im Englischen steht das Zeichen vor dem Verb: do, does, don't, doesn't."
+      }
+    }
+  },
+  "tags": [
+    "en.do.missing",
+    "en.do.agree",
+    "en.do.plain-verb",
+    "en.neg.helper",
+    "en.do.with-be",
+    "en.order.question",
+    "en.do.short-answer"
+  ],
+  "vocab": ["meat", "language", "airport", "film", "lesson", "smoke", "understand", "children"],
+  "items": [
+    {
+      "id": "en.a1.04.01", "type": "choose",
+      "sentence": "___ you speak German?",
+      "gloss": {"de": "Sprichst du Deutsch?", "es": "¿Hablas alemán?", "tr": "Almanca konuşuyor musun?"},
+      "accepted": ["Do"],
+      "wrong": [
+        {"answer": "Does", "tag": "en.do.agree"},
+        {"answer": "Are", "tag": "en.do.with-be"}
+      ]
+    },
+    {
+      "id": "en.a1.04.02", "type": "choose",
+      "sentence": "My brother ___ eat meat.",
+      "gloss": {"de": "Mein Bruder isst kein Fleisch.", "es": "Mi hermano no come carne.", "tr": "Erkek kardeşim et yemiyor."},
+      "accepted": ["doesn't"],
+      "wrong": [
+        {"answer": "don't", "tag": "en.do.agree"},
+        {"answer": "not", "tag": "en.neg.helper"},
+        {"answer": "isn't", "tag": "en.do.with-be"}
+      ]
+    },
+    {
+      "id": "en.a1.04.03", "type": "choose",
+      "sentence": "Where ___ your parents live?",
+      "gloss": {"de": "Wo wohnen deine Eltern?", "es": "¿Dónde viven tus padres?", "tr": "Annenle baban nerede yaşıyor?"},
+      "accepted": ["do"],
+      "wrong": [
+        {"answer": "does", "tag": "en.do.agree"},
+        {"answer": "are", "tag": "en.do.with-be"}
+      ]
+    },
+    {
+      "id": "en.a1.04.04", "type": "choose",
+      "sentence": "Does this bus ___ to the airport?",
+      "gloss": {"de": "Fährt dieser Bus zum Flughafen?", "es": "¿Este autobús va al aeropuerto?", "tr": "Bu otobüs havaalanına gidiyor mu?"},
+      "accepted": ["go"],
+      "wrong": [
+        {"answer": "goes", "tag": "en.do.plain-verb"},
+        {"answer": "going", "tag": "en.do.plain-verb"}
+      ]
+    },
+    {
+      "id": "en.a1.04.05", "type": "choose",
+      "sentence": "___ you tired?",
+      "gloss": {"de": "Bist du müde?", "es": "¿Estás cansado?", "tr": "Yorgun musun?"},
+      "accepted": ["Are"],
+      "wrong": [
+        {"answer": "Do", "tag": "en.do.with-be"},
+        {"answer": "Does", "tag": "en.do.with-be"}
+      ]
+    },
+    {
+      "id": "en.a1.04.06", "type": "gap",
+      "sentence": "What time ___ the film start?",
+      "cue": "do",
+      "gloss": {"de": "Um wie viel Uhr fängt der Film an?", "es": "¿A qué hora empieza la película?", "tr": "Film saat kaçta başlıyor?"},
+      "accepted": ["does"],
+      "wrong": [
+        {"answer": "do", "tag": "en.do.agree"},
+        {"answer": "is", "tag": "en.do.with-be"}
+      ]
+    },
+    {
+      "id": "en.a1.04.07", "type": "gap",
+      "sentence": "I ___ like coffee.",
+      "cue": "do, not",
+      "gloss": {"de": "Ich mag keinen Kaffee.", "es": "No me gusta el café.", "tr": "Kahve sevmiyorum."},
+      "accepted": ["don't"],
+      "wrong": [
+        {"answer": "doesn't", "tag": "en.do.agree"},
+        {"answer": "[no|not]", "tag": "en.neg.helper"},
+        {"answer": "[am not|'m not]", "tag": "en.do.with-be"}
+      ]
+    },
+    {
+      "id": "en.a1.04.08", "type": "gap",
+      "sentence": "She ___ have a car.",
+      "cue": "do, not",
+      "gloss": {"de": "Sie hat kein Auto.", "es": "Ella no tiene coche.", "tr": "Onun arabası yok."},
+      "accepted": ["doesn't"],
+      "wrong": [
+        {"answer": "don't", "tag": "en.do.agree"},
+        {"answer": "[no|not]", "tag": "en.neg.helper"},
+        {"answer": "isn't", "tag": "en.do.with-be"}
+      ]
+    },
+    {
+      "id": "en.a1.04.09", "type": "gap",
+      "sentence": "Does your sister ___ here?",
+      "cue": "work",
+      "gloss": {"de": "Arbeitet deine Schwester hier?", "es": "¿Tu hermana trabaja aquí?", "tr": "Kız kardeşin burada çalışıyor mu?"},
+      "accepted": ["work"],
+      "wrong": [
+        {"answer": "[works|working|to work]", "tag": "en.do.plain-verb"}
+      ]
+    },
+    {
+      "id": "en.a1.04.10", "type": "gap",
+      "sentence": "How many languages ___ you speak?",
+      "cue": "do",
+      "gloss": {"de": "Wie viele Sprachen sprichst du?", "es": "¿Cuántos idiomas hablas?", "tr": "Kaç dil konuşuyorsun?"},
+      "accepted": ["do"],
+      "wrong": [
+        {"answer": "does", "tag": "en.do.agree"},
+        {"answer": "are", "tag": "en.do.with-be"}
+      ]
+    },
+    {
+      "id": "en.a1.04.11", "type": "gap",
+      "sentence": "My parents ___ live in London.",
+      "cue": "do, not",
+      "gloss": {"de": "Meine Eltern wohnen nicht in London.", "es": "Mis padres no viven en Londres.", "tr": "Annemle babam Londra'da yaşamıyor."},
+      "accepted": ["don't"],
+      "wrong": [
+        {"answer": "doesn't", "tag": "en.do.agree"},
+        {"answer": "[no|not]", "tag": "en.neg.helper"},
+        {"answer": "aren't", "tag": "en.do.with-be"}
+      ]
+    },
+    {
+      "id": "en.a1.04.12", "type": "gap",
+      "sentence": "The shop doesn't ___ on Sundays.",
+      "cue": "open",
+      "gloss": {"de": "Der Laden öffnet sonntags nicht.", "es": "La tienda no abre los domingos.", "tr": "Dükkân pazar günleri açılmıyor."},
+      "accepted": ["open"],
+      "wrong": [
+        {"answer": "[opens|opening|to open]", "tag": "en.do.plain-verb"}
+      ]
+    },
+    {
+      "id": "en.a1.04.13", "type": "choose",
+      "sentence": "Do you like tea? Yes, I ___.",
+      "gloss": {"de": "Magst du Tee? Ja.", "es": "¿Te gusta el té? Sí.", "tr": "Çay sever misin? Evet."},
+      "accepted": ["do"],
+      "wrong": [
+        {"answer": "like", "tag": "en.do.short-answer"},
+        {"answer": "am", "tag": "en.do.with-be"}
+      ]
+    },
+    {
+      "id": "en.a1.04.14", "type": "gap",
+      "sentence": "Does he smoke? No, he ___.",
+      "cue": "do, not",
+      "gloss": {"de": "Raucht er? Nein.", "es": "¿Él fuma? No.", "tr": "Sigara içiyor mu? Hayır."},
+      "accepted": ["doesn't"],
+      "wrong": [
+        {"answer": "don't", "tag": "en.do.agree"},
+        {"answer": "[not|smokes not]", "tag": "en.neg.helper"},
+        {"answer": "isn't", "tag": "en.do.with-be"}
+      ]
+    },
+    {
+      "id": "en.a1.04.15", "type": "gap",
+      "sentence": "Where ___ your brother work?",
+      "cue": "do",
+      "gloss": {"de": "Wo arbeitet dein Bruder?", "es": "¿Dónde trabaja tu hermano?", "tr": "Erkek kardeşin nerede çalışıyor?"},
+      "accepted": ["does"],
+      "wrong": [
+        {"answer": "do", "tag": "en.do.agree"},
+        {"answer": "is", "tag": "en.do.with-be"}
+      ]
+    },
+    {
+      "id": "en.a1.04.16", "type": "form",
+      "lemma": "work",
+      "slot": "neg.she",
+      "gloss": {"de": "arbeiten", "es": "trabajar", "tr": "çalışmak"},
+      "accepted": ["(she) doesn't work"],
+      "wrong": [
+        {"answer": "(she) don't work", "tag": "en.do.agree"},
+        {"answer": "(she) doesn't works", "tag": "en.do.plain-verb"},
+        {"answer": "(she) [not works|not work|no work|no works|works not]", "tag": "en.neg.helper"},
+        {"answer": "(she) isn't work", "tag": "en.do.with-be"}
+      ]
+    },
+    {
+      "id": "en.a1.04.17", "type": "form",
+      "lemma": "know",
+      "slot": "neg.i",
+      "gloss": {"de": "wissen", "es": "saber", "tr": "bilmek"},
+      "accepted": ["(I) don't know"],
+      "wrong": [
+        {"answer": "(I) doesn't know", "tag": "en.do.agree"},
+        {"answer": "(I) [no know|not know|know not]", "tag": "en.neg.helper"},
+        {"answer": "(I) am not know", "tag": "en.do.with-be"}
+      ]
+    },
+    {
+      "id": "en.a1.04.18", "type": "order",
+      "tokens": ["work", "you", "where", "do"],
+      "gloss": {"de": "Wo arbeitest du?", "es": "¿Dónde trabajas?", "tr": "Nerede çalışıyorsun?"},
+      "accepted": ["Where do you work?"],
+      "wrong": [
+        {"answer": "Where you do work?", "tag": "en.order.question"},
+        {"answer": "Where do work you?", "tag": "en.order.question"}
+      ]
+    },
+    {
+      "id": "en.a1.04.19", "type": "order",
+      "tokens": ["the lesson", "start", "what time", "does"],
+      "gloss": {"de": "Um wie viel Uhr fängt der Unterricht an?", "es": "¿A qué hora empieza la clase?", "tr": "Ders saat kaçta başlıyor?"},
+      "accepted": ["What time does the lesson start?"],
+      "wrong": [
+        {"answer": "What time the lesson does start?", "tag": "en.order.question"},
+        {"answer": "What time does start the lesson?", "tag": "en.order.question"},
+        {"answer": "What time start does the lesson?", "tag": "en.order.question"}
+      ]
+    },
+    {
+      "id": "en.a1.04.20", "type": "order",
+      "tokens": ["football", "your brother", "play", "does"],
+      "gloss": {"de": "Spielt dein Bruder Fußball?", "es": "¿Tu hermano juega al fútbol?", "tr": "Erkek kardeşin futbol oynuyor mu?"},
+      "accepted": ["Does your brother play football?"],
+      "wrong": [
+        {"answer": "Does play your brother football?", "tag": "en.order.question"},
+        {"answer": "Does play football your brother?", "tag": "en.order.question"}
+      ]
+    },
+    {
+      "id": "en.a1.04.21", "type": "translate",
+      "gloss": {"de": "Wo wohnst du?", "es": "¿Dónde vives?", "tr": "Nerede yaşıyorsun?"},
+      "accepted": ["Where do you live?", "Where are you living?"],
+      "wrong": [
+        {"answer": "Where [live you|you live]?", "tag": "en.do.missing"},
+        {"answer": "Where are you live?", "tag": "en.do.with-be"},
+        {"answer": "Where does you live?", "tag": "en.do.agree"},
+        {"answer": "Where you do live?", "tag": "en.order.question"}
+      ]
+    },
+    {
+      "id": "en.a1.04.22", "type": "translate",
+      "gloss": {"de": "Anna arbeitet nicht hier.", "es": "Anna no trabaja aquí.", "tr": "Anna burada çalışmıyor."},
+      "accepted": ["Anna [doesn't work|isn't working] here."],
+      "wrong": [
+        {"answer": "Anna [works not|not works|no works|not work|no work] here.", "tag": "en.neg.helper"},
+        {"answer": "Anna don't work here.", "tag": "en.do.agree"},
+        {"answer": "Anna doesn't works here.", "tag": "en.do.plain-verb"},
+        {"answer": "Anna isn't work here.", "tag": "en.do.with-be"}
+      ]
+    },
+    {
+      "id": "en.a1.04.23", "type": "translate",
+      "gloss": {"de": "Hast du Kinder?", "es": "¿Tienes hijos?", "tr": "Çocuğun var mı?"},
+      "accepted": ["Do you have (any) [children|kids]?", "Have you got (any) [children|kids]?", "Have you any children?", "[Do you have|Have you got] a [child|kid]?"],
+      "wrong": [
+        {"answer": "[Have you|You have] [children|kids]?", "tag": "en.do.missing"},
+        {"answer": "Are you have (any) [children|kids]?", "tag": "en.do.with-be"},
+        {"answer": "Does you have (any) [children|kids]?", "tag": "en.do.agree"}
+      ]
+    },
+    {
+      "id": "en.a1.04.24", "type": "translate",
+      "gloss": {"de": "Ich verstehe dieses Wort nicht.", "es": "No entiendo esta palabra.", "tr": "Bu kelimeyi anlamıyorum."},
+      "accepted": ["I [don't|can't] understand this word."],
+      "wrong": [
+        {"answer": "I [not understand|no understand|understand not] this word.", "tag": "en.neg.helper"},
+        {"answer": "I understand this word not.", "tag": "en.neg.helper"},
+        {"answer": "I doesn't understand this word.", "tag": "en.do.agree"},
+        {"answer": "I'm not understand this word.", "tag": "en.do.with-be"},
+        {"answer": "I don't understands this word.", "tag": "en.do.plain-verb"}
+      ]
+    },
+    {
+      "id": "en.a1.04.25", "type": "translate",
+      "gloss": {"de": "Was macht dein Vater beruflich?", "es": "¿A qué se dedica tu padre?", "tr": "Baban ne iş yapıyor?"},
+      "accepted": ["What does your [father|dad] do[| for a living| for work]?", "[What is|What's] your [father's|dad's] [job|occupation|profession]?"],
+      "wrong": [
+        {"answer": "What your [father|dad] do?", "tag": "en.do.missing"},
+        {"answer": "What do your [father|dad] do?", "tag": "en.do.agree"},
+        {"answer": "What does your [father|dad] does?", "tag": "en.do.plain-verb"},
+        {"answer": "What does do your [father|dad]?", "tag": "en.order.question"}
+      ]
+    },
+    {
+      "id": "en.a1.04.26", "type": "translate",
+      "gloss": {"de": "Fährt dieser Zug nach Berlin?", "es": "¿Este tren va a Berlín?", "tr": "Bu tren Berlin'e gidiyor mu?"},
+      "accepted": ["Does this train go to Berlin?", "Is this train going to Berlin?", "Is this the train to Berlin?"],
+      "wrong": [
+        {"answer": "[Goes this train|This train goes] to Berlin?", "tag": "en.do.missing"},
+        {"answer": "Does this train goes to Berlin?", "tag": "en.do.plain-verb"},
+        {"answer": "Do this train go to Berlin?", "tag": "en.do.agree"},
+        {"answer": "Is this train go to Berlin?", "tag": "en.do.with-be"}
+      ]
+    }
+  ],
+  "checks": ["schema", "keys"]
+}
