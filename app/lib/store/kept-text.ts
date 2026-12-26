@@ -6,7 +6,8 @@
  * place, as with every row. The other one becomes a note of its own that says where it comes from.
  *
  * It goes without a copy only when the writer of the winner had it in front of them (seen.ts), or when the
- * winner holds it. In doubt the copy stays: one too many costs a tap, a lost text cannot be brought back.
+ * winner is the same text with lines added. In doubt the copy stays: one too many costs a tap, a lost text
+ * cannot be brought back.
  *
  * Every device that holds both versions finds this out by itself, and all of them make the same row: its id
  * and its stamp come from the text that lost. So the copy is there once, and deleting it deletes it everywhere.
@@ -56,7 +57,7 @@ export type KeptNote = LiveRow<NoteRow>;
 export function keptText({ collection, winner, loser }: Meeting): KeptNote | null {
   if (!isLive(loser)) return null;
   const text = textOf({ collection, row: loser });
-  if (text.trim() === '' || textOf({ collection, row: winner }).includes(text.trim())) return null;
+  if (text.trim() === '' || isContinued({ text, by: textOf({ collection, row: winner }) })) return null;
   if (hadSeen({ winner, loser })) return null;
   const { lamport, deviceId, updatedAt } = loser;
   return {
@@ -73,6 +74,12 @@ export function keptText({ collection, winner, loser }: Meeting): KeptNote | nul
     dirty: UNSENT,
     seen: {},
   };
+}
+
+/** Only whole lines at an end. "no" also stands in "I do not know", and there it is another thought. */
+function isContinued({ text, by }: { text: string; by: string }): boolean {
+  const [part, whole] = [text.trim(), by.trim()];
+  return whole === part || whole.startsWith(`${part}\n`) || whole.endsWith(`\n${part}`);
 }
 
 function hadSeen({ winner, loser }: Omit<Meeting, 'collection'>): boolean {

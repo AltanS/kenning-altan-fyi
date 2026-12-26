@@ -57,6 +57,7 @@ export const syncUsers = pgTable('sync_users', {
    */
   rowCount: integer('row_count').default(0).notNull(),
   tombstoneCount: integer('tombstone_count').default(0).notNull(),
+  /** The sum of `payload_bytes` of its rows. */
   payloadBytes: bigint('payload_bytes', { mode: 'number' }).default(0).notNull(),
   /** When the old tables were copied into `sync_rows`. NULL means not yet. The copy may safely run again. */
   carriedOverAt: timestamp('carried_over_at', { withTimezone: true }),
@@ -80,6 +81,7 @@ export const syncRows = pgTable(
     rowUpdatedAt: bigint('row_updated_at', { mode: 'number' }).notNull(),
     deleted: boolean('deleted').notNull(),
     payload: jsonb('payload').$type<JsonObject>(),
+    /** Of the JSON text of `payload` and of `seen`, because both take room. */
     payloadBytes: integer('payload_bytes').notNull(),
     /** `s` of the wire format, also on a deleted row. NULL: the device that wrote the row did not say. */
     seen: jsonb('seen').$type<SeenVersions>(),

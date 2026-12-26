@@ -36,8 +36,14 @@ import {
 } from '#app/lib/sync/wire';
 import { rooms, searchHistory, syncBlobs, syncUsers, type SelectSyncUser } from '#drizzle/schema';
 
-/** What a pulled row costs beside its payload. A guess that only has to be large enough. */
+/** What a pulled row costs beside `payload_bytes`. A guess that only has to be large enough. */
 const ROW_OVERHEAD_BYTES = 200;
+
+/**
+ * Where deletes stop. A delete frees the text, but it names one version more in `s`, and for a short text that
+ * is longer. A reader with a full account must still be able to delete, so deletes have as much room again.
+ */
+const DELETE_BYTES = 2 * SYNC_LIMITS.accountBytes;
 
 /** How much of the old tables is worth copying. The old screens showed no more. */
 const LEGACY_LIMITS = { searches: 500, explanations: 500, rooms: 200 } as const;
@@ -77,7 +83,8 @@ async function applyBatch(tx: DictionaryDb, input: PushInput): Promise<PushOutco
 
   const rows = newestOfEach(input.rows);
   const { after, change } = await applyRows(tx, { account, rows });
-  if (outgrowsLimit(account, change)) throw new AccountFullError();
+  const byteLimit = rows.every((row) => row.del) ? DELETE_BYTES : SYNC_LIMITS.accountBytes;
+  if (outgrowsLimit({ account, change, byteLimit })) throw new AccountFullError();
   await forgetOldSearches(tx, { userId: input.userId, rows });
   return { state: 'applied', epoch: account.epoch, before: account.lastSeq, after };
 }
@@ -90,10 +97,10 @@ async function applyBatch(tx: DictionaryDb, input: PushInput): Promise<PushOutco
  * never get below the limit. What a row really changes depends on the row it
  * replaces and on the stamp that wins, and only the write knows both.
  */
-function outgrowsLimit(account: SelectSyncUser, change: Change): boolean {
-  const { accountRows, accountBytes } = SYNC_LIMITS;
+function outgrowsLimit({ account, change, byteLimit }: { account: SelectSyncUser; change: Change; byteLimit: number }): boolean {
+  const { accountRows } = SYNC_LIMITS;
   if (account.rowCount >= accountRows && change.rows > 0) return true;
-  if (account.payloadBytes >= accountBytes && change.bytes > 0) return true;
+  if (account.payloadBytes >= byteLimit && change.bytes > 0) return true;
   // Deleted rows have a limit of their own, or a script could store them forever.
   return account.tombstoneCount >= accountRows && change.tombstones > 0;
 }
@@ -122,7 +129,7 @@ function isNewer(row: WireRow, than: WireRow): boolean {
   return row.l > than.l || (row.l === than.l && row.d > than.d);
 }
 
-/** What a statement did to the account: live rows, deleted rows and payload bytes. */
+/** What a statement did to the account: live rows, deleted rows, and the bytes of `p` and `s`. */
 const changeSchema = z.object({ rows: z.number(), tombstones: z.number(), bytes: z.number() });
 type Change = z.infer<typeof changeSchema>;
 
@@ -187,7 +194,7 @@ async function upsertRows(
       INSERT INTO sync_rows AS cur
         (user_id, collection, row_id, seq, lamport, device_id, row_updated_at, deleted, payload, payload_bytes, seen)
       SELECT ${account.userId}::int, c, id, ${account.lastSeq}::bigint + ord, l, d, u, del, p,
-        coalesce(octet_length(p::text), 0), s
+        coalesce(octet_length(p::text), 0) + coalesce(octet_length(s::text), 0), s
       FROM incoming
       ON CONFLICT (user_id, collection, row_id) DO UPDATE SET
         seq = excluded.seq, lamport = excluded.lamport, device_id = excluded.device_id,
@@ -319,7 +326,7 @@ async function readRows(
     SELECT seq::float8 AS seq, collection AS c, row_id AS id, lamport::float8 AS l, device_id AS d,
       row_updated_at::float8 AS u, deleted AS del, payload AS p, seen AS s
     FROM (
-      SELECT page.*, sum(payload_bytes + coalesce(octet_length(seen::text), 0) + ${ROW_OVERHEAD_BYTES}::int) OVER (ORDER BY seq) AS running,
+      SELECT page.*, sum(payload_bytes + ${ROW_OVERHEAD_BYTES}::int) OVER (ORDER BY seq) AS running,
         row_number() OVER (ORDER BY seq) AS position
       FROM (
         SELECT * FROM sync_rows WHERE user_id = ${userId} AND seq > ${since} ORDER BY seq LIMIT ${limit}
