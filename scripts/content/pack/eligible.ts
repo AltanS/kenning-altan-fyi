@@ -1,0 +1,81 @@
+/**
+ * What may go into a pack: a unit, scene, concept or sentence with no finding, whose checks all ran.
+ * The checks run again at build time, so a file edited after its last check does not slip in.
+ */
+import type { Concept, SentenceRow } from '#app/lib/dictionary/contracts';
+import type { Scene, Unit, UnitCheck } from '#app/lib/tutor/types';
+import type { Corpus, Loaded } from '../load';
+import { passedChecks } from '../results';
+import type { RunResult } from '../run';
+
+export interface Eligible {
+  units: Unit[];
+  scenes: Scene[];
+  concepts: Concept[];
+  sentences: SentenceRow[];
+  /** One line per thing that is left out, with the reason. */
+  left: string[];
+}
+
+export interface EligibleOptions {
+  /** Ship a unit that the blind solve has not passed. For a preview, never for a release. */
+  allowUnsolved: boolean;
+}
+
+function neededChecks(unit: Unit): UnitCheck[] {
+  const tool: UnitCheck = unit.lang === 'tr' ? 'zemberek' : 'languagetool';
+  return ['schema', 'keys', 'forms', 'vocabulary', tool];
+}
+
+function missingChecks(result: RunResult, loaded: Loaded<Unit>, { allowUnsolved }: EligibleOptions): UnitCheck[] {
+  const passed = passedChecks(result, loaded);
+  const missing = neededChecks(loaded.value).filter((check) => !passed.includes(check));
+  // The blind solve costs money and is not repeated here: it counts when `check --blind --write` recorded it.
+  return allowUnsolved || loaded.value.checks.includes('blind2') ? missing : [...missing, 'blind2'];
+}
+
+export function eligible(corpus: Corpus, result: RunResult, options: EligibleOptions): Eligible {
+  const findings = result.outcomes.flatMap((outcome) => outcome.findings);
+  const failedFiles = new Set(findings.map((finding) => finding.file));
+  const failedRows = new Set(findings.map((finding) => `${finding.file} ${finding.id}`));
+  const left: string[] = [];
+
+  const passing = corpus.units.filter((loaded) => {
+    const missing = missingChecks(result, loaded, options);
+    if (missing.length > 0) left.push(`unit ${loaded.value.id}: not passed: ${missing.join(', ')}`);
+    return missing.length === 0;
+  });
+  const units = withRequired(passing.map((loaded) => loaded.value), left);
+  const included = new Set(units.map((unit) => unit.id));
+
+  const scenes = corpus.scenes.flatMap(({ file, value }) => {
+    if (!failedFiles.has(file) && included.has(value.after)) return [value];
+    left.push(`scene ${value.id}: ${failedFiles.has(file) ? 'it has findings' : `unit ${value.after} is not in the pack`}`);
+    return [];
+  });
+
+  const keep = <Row extends { id: string }>(lists: readonly Loaded<Row[]>[], name: string): Row[] => {
+    const all = lists.flatMap(({ file, value }) => value.map((row) => ({ file, row })));
+    const kept = all.filter(({ file, row }) => !failedRows.has(`${file} ${row.id}`)).map(({ row }) => row);
+    if (kept.length < all.length) left.push(`${name}: ${all.length - kept.length} of ${all.length} have findings`);
+    return kept;
+  };
+
+  return { units, scenes, concepts: keep(corpus.concepts, 'word list'), sentences: keep(corpus.sentences, 'sentences'), left };
+}
+
+/** A unit ships only with every unit it requires. */
+function withRequired(units: readonly Unit[], left: string[]): Unit[] {
+  const kept: Unit[] = [];
+  const ids = new Set<string>();
+  for (const unit of units.toSorted((a, b) => a.order - b.order)) {
+    const absent = unit.requires.filter((id) => !ids.has(id));
+    if (absent.length > 0) {
+      left.push(`unit ${unit.id}: it requires ${absent.join(', ')}, which is not in the pack`);
+      continue;
+    }
+    ids.add(unit.id);
+    kept.push(unit);
+  }
+  return kept;
+}

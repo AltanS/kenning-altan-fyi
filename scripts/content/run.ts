@@ -1,16 +1,20 @@
 /** Runs every check over a corpus. Tools come in as ports, so the tests can run without Java. */
 import { LANGS } from '#app/lib/lang';
 import { checkBlind, type BlindConfig } from './checks/blind';
+import { checkConcepts } from './checks/concepts';
 import { checkFormTables, formItemsNeedingTable } from './checks/forms';
 import { checkLanguageTool, languageTool, languageToolSentences, type LanguageTool } from './checks/languagetool';
 import { checkMarks } from './checks/marks';
+import { checkMix } from './checks/mix';
+import { checkSentenceRows, checkSentenceWords } from './checks/sentences';
 import { checkTurkishDrill } from './checks/tr-drill';
 import { checkTurkish } from './checks/turkish';
 import { checkScene, checkUnit, courseForms } from './checks/unit-rules';
 import { checkVocabulary } from './checks/vocabulary';
+import { readCurriculum } from './curriculum';
 import { placedItems, type PlacedItem } from './items';
 import type { Corpus } from './load';
-import { CHECK_NAMES, type CheckName, type CheckOutcome, type Finding, type SkipCause } from './report';
+import { CHECK_NAMES, collector, type CheckName, type CheckOutcome, type Finding, type SkipCause } from './report';
 import { ToolMissing, zemberek, type Morphology } from './zemberek/runner';
 
 export interface Tools {
@@ -37,6 +41,9 @@ export async function runChecks(corpus: Corpus, tools: Tools): Promise<RunResult
   const items = placedItems(corpus);
   checkMarks([...corpus.units, ...corpus.scenes, ...corpus.concepts], findings);
   checkCourse(corpus, findings);
+  checkMixes(corpus, findings);
+  checkConcepts(corpus, findings);
+  checkSentenceRows(corpus, findings);
   checkForms(corpus, items, tools.morphology, findings, skips);
   checkWordList(corpus, findings, skips);
   checkProse(corpus, items, tools.languageTool, findings, skips);
@@ -61,6 +68,17 @@ function checkCourse(corpus: Corpus, findings: Finding[]): void {
   }
 }
 
+function checkMixes(corpus: Corpus, findings: Finding[]): void {
+  const curriculum = readCurriculum();
+  for (const { file, value, isTarget } of corpus.units) {
+    if (!isTarget) continue;
+    const say = collector('schema', file, findings);
+    const plan = curriculum.get(value.id);
+    if (plan === undefined) say(value.id, 'content/CURRICULUM.md has no unit with this id');
+    else checkMix(value, plan, say);
+  }
+}
+
 /** Runs a check that needs a tool, and records a missing tool instead of passing. */
 function withTool(names: readonly CheckName[], skips: Map<CheckName, Skip>, work: () => void): void {
   try {
@@ -73,7 +91,7 @@ function withTool(names: readonly CheckName[], skips: Map<CheckName, Skip>, work
 
 function checkForms(corpus: Corpus, items: PlacedItem[], morphology: Morphology, findings: Finding[], skips: Map<CheckName, Skip>): void {
   checkTurkishDrill(items, findings);
-  const hasTurkish = items.some((placed) => placed.lang === 'tr' && placed.isTarget) || corpus.concepts.some((list) => list.isTarget);
+  const hasTurkish = items.some((placed) => placed.lang === 'tr' && placed.isTarget) || corpus.concepts.some((list) => list.isTarget) || corpus.sentences.some((list) => list.isTarget);
   if (hasTurkish) withTool(['zemberek', 'forms'], skips, () => checkTurkish(corpus, items, morphology, findings));
   if (formItemsNeedingTable(items).length === 0) return;
   if (corpus.concepts.length === 0) {
@@ -89,6 +107,7 @@ function checkWordList(corpus: Corpus, findings: Finding[], skips: Map<CheckName
     return;
   }
   checkVocabulary(corpus, findings);
+  checkSentenceWords(corpus, findings);
 }
 
 function checkProse(corpus: Corpus, items: PlacedItem[], tool: LanguageTool, findings: Finding[], skips: Map<CheckName, Skip>): void {

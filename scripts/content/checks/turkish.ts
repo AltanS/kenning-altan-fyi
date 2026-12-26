@@ -5,10 +5,10 @@
 import type { Lang } from '#app/lib/lang';
 import { plain } from '#app/lib/lang';
 import type { ExerciseItem, FormItem, Unit } from '#app/lib/tutor/types';
-import { normalise } from '../engine';
 import { keysOf, rightSentences, wordsOf, type PlacedItem } from '../items';
 import type { Corpus } from '../load';
 import { collector, type Finding, type Say } from '../report';
+import { formWord, headOfLemma, holds, type Claim } from '../zemberek/claim';
 import { slotMorphemes, isVerbSlot } from '../zemberek/slots';
 import type { Morphology } from '../zemberek/runner';
 
@@ -16,17 +16,6 @@ interface Text {
   file: string;
   id: string;
   text: string;
-}
-
-/** A form that must be the right one: the lemma, one of the morpheme strings, and the key. */
-interface Claim {
-  file: string;
-  id: string;
-  lemma: string;
-  wanted: string[];
-  /** 'case': only the case ending must match, so "işe" and "işime" both count as the dative of iş. */
-  match: 'exact' | 'case';
-  key: string;
 }
 
 const TR: Lang = 'tr';
@@ -41,6 +30,9 @@ function checkWords(corpus: Corpus, items: readonly PlacedItem[], morphology: Mo
   const texts: Text[] = [
     ...items.flatMap(({ file, item }) => rightSentences(item, TR).map((text) => ({ file, id: item.id, text }))),
     ...corpus.units.filter((unit) => unit.isTarget && unit.value.lang === TR).flatMap(({ file, value }) => ruleTexts(file, value)),
+    ...corpus.sentences
+      .filter((list) => list.isTarget)
+      .flatMap(({ file, value }) => value.filter((row) => row.lang === TR).map((row) => ({ file, id: row.id, text: row.text }))),
     ...corpus.concepts.filter((list) => list.isTarget).flatMap(({ file, value }) =>
       value.flatMap((concept) => [
         { file, id: concept.id, text: concept.example.tr },
@@ -107,12 +99,9 @@ function checkForms(corpus: Corpus, items: readonly PlacedItem[], morphology: Mo
       }
     }
   }
-  const analyses = morphology.analyse(claims.map(formWord));
-  const failed = claims.filter((claim) => {
-    const hits = analyses.get(formWord(claim)) ?? [];
-    return !hits.some((hit) => sameLemma(hit.lemma, claim.lemma) && isWanted(claim, hit.morphemes));
-  });
-  const generated = morphology.generate(failed.map((claim) => ({ lemma: claim.lemma, morphemes: fullMorphemes(claim) })));
+  const analyses = morphology.analyse(claims.flatMap((claim) => [formWord(claim), headOfLemma(claim)]));
+  const failed = claims.filter((claim) => !holds(claim, analyses.get(formWord(claim)) ?? [], analyses.get(headOfLemma(claim)) ?? []));
+  const generated = morphology.generate(failed.map((claim) => ({ lemma: headOfLemma(claim), morphemes: fullMorphemes(claim) })));
   for (const [index, claim] of failed.entries()) {
     const right = generated[index] ?? [];
     const hint = right.length > 0 ? `Zemberek builds ${right.join(' or ')}` : 'Zemberek builds no such form';
@@ -121,20 +110,6 @@ function checkForms(corpus: Corpus, items: readonly PlacedItem[], morphology: Mo
   }
 }
 
-/** A key of several words ("geliyor musun") carries the form in its first word. */
-function formWord(claim: Claim): string {
-  return wordsOf(claim.key)[0] ?? '';
-}
-
-function isWanted({ wanted, match }: Claim, morphemes: string): boolean {
-  if (match === 'exact') return wanted.includes(morphemes);
-  return wanted.some((ending) => morphemes.startsWith('Noun,') && morphemes.endsWith(`,${ending}`));
-}
-
 function fullMorphemes({ wanted, match }: Claim): string {
   return match === 'exact' ? (wanted[0] ?? '') : `Noun,A3sg,${wanted[0] ?? ''}`;
-}
-
-function sameLemma(found: string, asked: string): boolean {
-  return normalise(found, TR) === normalise(asked, TR);
 }

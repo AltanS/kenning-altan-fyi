@@ -1,6 +1,7 @@
 /**
- * The one door from the content checks to the engine code. "Every check runs the real engine code, not a
- * copy": when the tutor lands its checker in app/lib/tutor/, point this line at it and delete
- * ./reference-checker.ts.
+ * The one door from the content checks to the app's engine code. "Every check runs the real engine code,
+ * not a copy": what an author proves here is what the learner gets.
  */
-export { checkItem, expand, normalise } from './reference-checker';
+export { checkItem } from '#app/lib/tutor/check/check-item';
+export { expand } from '#app/lib/tutor/check/expand';
+export { normalise, toKnownForms } from '#app/lib/tutor/check/normalise';
