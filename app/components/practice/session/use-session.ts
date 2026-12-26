@@ -138,7 +138,7 @@ export function useSession({ started, content, setup }: SessionInput): Session {
     };
     finish().catch((error) => {
       reportError(error, { operation: 'end-session' });
-      setFacts({ safeNow: 0, tomorrow: 0, hasMore: false });
+      setFacts({ safeNow: 0, tomorrow: { words: 0, rules: 0 }, hasMore: false, hasPage: false });
     });
   }, [entry, lines, started, store, planner, content]);
 

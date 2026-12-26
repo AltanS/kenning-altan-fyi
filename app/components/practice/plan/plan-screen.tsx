@@ -1,13 +1,14 @@
 /** Practice: the plan for today. How much waits, one button, and why each part is there. */
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useNavigate } from 'react-router';
 
 import { Link } from '#app/components/link';
 import { Button } from '#app/components/ui/button';
 import { reportError } from '#app/lib/report-error';
 import { useStore } from '#app/lib/store/use-live';
 import type { LanguageContent } from '../content/language-content';
-import { useLanguageContent } from '../content/use-language-content';
+import { useCourseArrival, useLanguageContent } from '../content/use-language-content';
 import { CourseNotice } from '../course/course-notice';
 import { currentUnit } from '../course/unit-states';
 import { useClockRepair } from '../learner/clock-repair';
@@ -16,10 +17,14 @@ import { startCourse } from '../learner/profile-writes';
 import { useLearner } from '../learner/use-learner';
 import { languageName } from '../text/language-name';
 import { dayText } from '../text/reason-text';
+import { countText } from '../text/count-text';
+import { ContentLoading } from '../ui/content-loading';
 import { RowLink } from '../ui/row-link';
-import { RuledLines } from '../ui/ruled';
 import { Section } from '../ui/section';
+import { FirstDay, firstWay } from './first-day';
 import { LanguageSelect } from './language-select';
+import { LookUpButton } from './look-up-button';
+import { PickLanguage } from './pick-language';
 import { PlanCard, PlanHead, TEXT_LINK } from './plan-card';
 import { planLineTexts } from './plan-lines';
 import type { PlanPage } from './read-plan';
@@ -52,15 +57,6 @@ function StartButton({ page }: { page: PlanPage }) {
   );
 }
 
-function LookUpButton({ isMain }: { isMain: boolean }) {
-  const { t } = useTranslation('practice');
-  return (
-    <Button asChild variant={isMain ? 'default' : 'outline'} className="h-11 px-4">
-      <Link to="/">{t('emptyAction')}</Link>
-    </Button>
-  );
-}
-
 interface Head {
   title: string;
   note: string;
@@ -73,6 +69,7 @@ function useHead({ page }: PageProps): Head {
   const { today, dueTomorrow, next } = page;
   const { state, minutes, day } = today.card;
   const steps = today.full.steps.length;
+  const waiting = dueTomorrow.words + dueTomorrow.rules;
 
   if (state === 'done') {
     const more = (
@@ -82,7 +79,7 @@ function useHead({ page }: PageProps): Head {
     );
     return {
       title: t('doneTitle'),
-      note: dueTomorrow > 0 ? t('doneNext', { count: dueTomorrow }) : '',
+      note: waiting > 0 ? t('doneNext', { count: waiting, what: countText(dueTomorrow, t) }) : '',
       action: steps > 0 ? more : null,
     };
   }
@@ -132,31 +129,11 @@ function TalkSection({ page, setup }: Pick<PageProps, 'page' | 'setup'>) {
   );
 }
 
-/** Before the first word: no numbers and no empty plan, only the two ways in. */
-function FirstDay({ page, onStartCourse }: { page: PlanPage; onStartCourse: () => void }) {
-  const { t } = useTranslation('practice');
-  const hasOffer = page.today.card.courseOffer !== null;
-  return (
-    <section>
-      <h2 className="font-display text-[1.375rem] leading-snug font-semibold tracking-tight">{t('emptyTitle')}</h2>
-      <p className="mt-2 max-w-[46ch] text-muted-foreground">{t(hasOffer ? 'emptyBody' : 'emptyBodyNoCourse')}</p>
-      <div className="mt-5 flex flex-wrap gap-2">
-        <LookUpButton isMain />
-        {hasOffer && (
-          <Button type="button" variant="outline" className="h-11 px-4" onClick={onStartCourse}>
-            {t('emptyCourse')}
-          </Button>
-        )}
-      </div>
-      <RuledLines />
-    </section>
-  );
-}
-
 function Day(props: PageProps & { onReload: () => void }) {
   const { page, content, setup, onReload } = props;
   const { t, i18n } = useTranslation('practice');
   const store = useStore();
+  const navigate = useNavigate();
   const { today, units } = page;
   const { card, full } = today;
   const { title, note, action } = useHead(props);
@@ -172,7 +149,16 @@ function Day(props: PageProps & { onReload: () => void }) {
     }
   };
 
+  /** "Start unit 1" starts it. The plan with one more "Start" on it would only stand in the way. */
+  const startNow = async (): Promise<void> => {
+    await start();
+    await navigate('/practice/session');
+  };
+
   const isEmptyFirst = card.state === 'first' && full.steps.length === 0;
+  const way = firstWay({ course: content.course, hasOffer: offered !== null });
+  // On the first day the button above speaks for a course that is not here yet.
+  const hasCourseSection = !isEmptyFirst || way === 'start' || way === 'own';
   const lines =
     card.state === 'done' ?
       []
@@ -196,7 +182,7 @@ function Day(props: PageProps & { onReload: () => void }) {
   return (
     <>
       {isEmptyFirst ?
-        <FirstDay page={page} onStartCourse={() => void start()} />
+        <FirstDay content={content} way={way} onStartCourse={() => void startNow()} onReload={onReload} />
       : <section className="border-b border-brand-ink pb-5">
           <PlanHead title={title} action={action}>
             {note !== '' && <p>{note}</p>}
@@ -209,7 +195,7 @@ function Day(props: PageProps & { onReload: () => void }) {
           <PlanCard lines={lines} offer={offer} />
         </div>
       )}
-      <CourseSection {...props} onReload={onReload} />
+      {hasCourseSection && <CourseSection {...props} onReload={onReload} />}
       <TalkSection page={page} setup={setup} />
       <p className="mt-8 text-xs text-muted-foreground">{t('storedHere')}</p>
     </>
@@ -218,35 +204,18 @@ function Day(props: PageProps & { onReload: () => void }) {
 
 function PlanOf({ content, setup, onReload }: { content: LanguageContent; setup: LearnerSetup; onReload: () => void }) {
   const page = usePlanPage({ content, profile: setup.profile });
-  return page === null ? <PlanLoading /> : <Day page={page} content={content} setup={setup} onReload={onReload} />;
-}
-
-function PlanLoading() {
-  const { t } = useTranslation('practice');
-  return (
-    <div aria-live="polite">
-      <span className="sr-only">{t('loading')}</span>
-      <RuledLines isLoading />
-    </div>
-  );
-}
-
-function PickLanguage() {
-  const { t } = useTranslation('practice');
-  return (
-    <section>
-      <h2 className="font-display text-[1.375rem] leading-snug font-semibold tracking-tight">{t('pickTitle')}</h2>
-      <p className="mt-2 max-w-[46ch] text-muted-foreground">{t('pickBody')}</p>
-      <RuledLines />
-    </section>
-  );
+  return page === null ?
+      <ContentLoading isPlanning />
+    : <Day page={page} content={content} setup={setup} onReload={onReload} />;
 }
 
 function PlanBody({ setup }: { setup: LearnerSetup }) {
-  const { content, reload } = useLanguageContent(setup.lang);
-  if (setup.lang === null) return <PickLanguage />;
+  const loaded = useLanguageContent(setup.lang);
+  const { content, reload } = loaded;
+  useCourseArrival(loaded);
+  if (setup.lang === null) return <PickLanguage setup={setup} />;
   return content === null ?
-      <PlanLoading />
+      <ContentLoading />
     : <PlanOf key={setup.lang} content={content} setup={setup} onReload={reload} />;
 }
 
@@ -256,11 +225,13 @@ export function PlanScreen() {
   return (
     <div className="mx-auto w-full max-w-[42rem]">
       {setup === null ?
-        <PlanLoading />
+        <ContentLoading />
       : <>
-          <div className="mb-5">
-            <LanguageSelect setup={setup} />
-          </div>
+          {setup.lang !== null && (
+            <div className="mb-5">
+              <LanguageSelect setup={setup} />
+            </div>
+          )}
           <PlanBody setup={setup} />
         </>
       }

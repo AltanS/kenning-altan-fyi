@@ -4,14 +4,17 @@ import { langOfKey } from '#app/lib/tutor/plan/item-key';
 import type { Planner } from '#app/lib/tutor/today/create-planner';
 import { SAFE_STABILITY_DAYS, type Card } from '#app/lib/tutor/types';
 import type { Lang } from '#app/lib/lang';
+import type { WordsAndRules } from '../text/count-text';
 
 export interface EndFacts {
   /** Words that passed two weeks in this session. */
   safeNow: number;
-  /** Words and rules that wait tomorrow. */
-  tomorrow: number;
+  /** What waits tomorrow. */
+  tomorrow: WordsAndRules;
   /** True when a second session today would hold something. */
   hasMore: boolean;
+  /** True when the reader has looked something up. Without that "your page" is an empty page they never saw. */
+  hasPage: boolean;
 }
 
 const isSafeWord = (card: Card | undefined): boolean =>
@@ -29,9 +32,10 @@ const ALL = 100_000;
 export async function countDueBy(
   store: Pick<Store, 'cards'>,
   { day, lang }: { day: number; lang: Lang },
-): Promise<number> {
-  const due = await store.cards.due(day, ALL);
-  return due.filter((card) => langOfKey(card.itemKey) === lang).length;
+): Promise<WordsAndRules> {
+  const due = (await store.cards.due(day, ALL)).filter((card) => langOfKey(card.itemKey) === lang);
+  const words = due.filter((card) => card.kind === 'word').length;
+  return { words, rules: due.length - words };
 }
 
 export interface EndInput {
@@ -65,5 +69,6 @@ export async function endSession({
     safeNow: newlySafe(before, after),
     tomorrow: await countDueBy(store, { day: day + 1, lang }),
     hasMore: next.full.steps.length > 0,
+    hasPage: (await store.rows.history.list()).length > 0,
   };
 }

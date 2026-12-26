@@ -7,6 +7,7 @@ import type { Store } from '#app/lib/store/ports';
 import { useStore } from '#app/lib/store/use-live';
 import { createContentSource, type ContentSource, type ReadBack } from './content-source';
 import { courseOfferOf } from './course-offer';
+import { thisBrowser } from './this-browser';
 
 /** It never starts a download: a translator that is not on the device reads nothing back. */
 const readBack: ReadBack = async ({ text, from, to }) => {
@@ -21,7 +22,12 @@ const made = new WeakMap<Store, ContentSource>();
 function deviceSource(store: Store): ContentSource {
   const known =
     made.get(store) ??
-    createContentSource({ learning: deviceLearning(store), offer: courseOfferOf(getPacks()), readBack });
+    createContentSource({
+      learning: deviceLearning(store),
+      offer: courseOfferOf(getPacks()),
+      device: thisBrowser,
+      readBack,
+    });
   made.set(store, known);
   return known;
 }

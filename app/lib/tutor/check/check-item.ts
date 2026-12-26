@@ -1,5 +1,6 @@
 import { lowerCaseFor } from '#app/lib/dictionary/locale-fold';
 import type { Lang } from '#app/lib/lang';
+import { withoutArticle } from '#app/lib/tutor/check/article';
 import { compare, type CompareOptions } from '#app/lib/tutor/check/compare';
 import { editDistance } from '#app/lib/tutor/check/distance';
 import { expand } from '#app/lib/tutor/check/expand';
@@ -79,6 +80,9 @@ function writtenForms({ item, typed, lang }: { item: ExerciseItem; typed: string
   const joined = mode.stem + text;
   if (lower.startsWith(stem + stem)) return [text.slice(mode.stem.length), text, joined];
   if (lower.startsWith(stem)) return [text, joined];
+  // The stem is printed, so nobody writes an article after it as an ending: "die Tür" after "T" is the whole word.
+  const bare = withoutArticle(text, lang);
+  if (bare !== text && lowerCaseFor(bare, lang).startsWith(stem)) return [bare, joined];
   const spaced = `${mode.stem} ${text}`;
   const isApart = (key: string): boolean => lowerCaseFor(key, lang).startsWith(`${stem} `);
   const variants = (patterns: string[]): string[] => patterns.flatMap((pattern) => expand(pattern, lang));

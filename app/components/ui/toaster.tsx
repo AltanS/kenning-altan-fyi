@@ -1,13 +1,25 @@
+import type { CSSProperties } from 'react';
 import { Toaster as Sonner } from 'sonner';
 import { SirenIcon, CheckIcon, AlertTriangleIcon } from 'lucide-react';
 
 type ToasterProps = React.ComponentProps<typeof Sonner>;
+
+/**
+ * The colours of the app instead of those of sonner. Sonner knows only the theme of the system, and the reader can
+ * choose another one in the app: then a white toast stood on the dark page. These tokens follow the class on `<html>`.
+ */
+const COLOURS: CSSProperties & Record<`--${string}`, string> = {
+  '--normal-bg': 'hsl(var(--popover))',
+  '--normal-text': 'hsl(var(--popover-foreground))',
+  '--normal-border': 'hsl(var(--border))',
+};
 
 const Toaster = ({ theme, ...props }: ToasterProps) => {
   return (
     <Sonner
       theme={theme}
       className="toaster group"
+      style={COLOURS}
       // Both offsets, because sonner switches at 600px and the app's tab bar
       // stays until `md`. The value is set in `app.css`.
       offset={{ bottom: 'var(--toast-offset-bottom)' }}
@@ -19,15 +31,17 @@ const Toaster = ({ theme, ...props }: ToasterProps) => {
       }}
       toastOptions={{
         classNames: {
-          toast:
-            'group toast group-[.toaster]:bg-background group-[.toaster]:text-foreground group-[.toaster]:border-border group-[.toaster]:shadow-lg',
-          description: 'group-[.toast]:text-muted-foreground',
+          // Sonner's own styles stand in no layer, so only `!` wins over them.
+          toast: 'group toast font-sans! text-sm! shadow-lg!',
+          description: 'text-muted-foreground!',
           error: 'border border-destructive/20',
           success: 'border border-success/20',
           warning: 'border border-warning/20',
-          actionButton: 'group-[.toast]:bg-primary group-[.toast]:text-primary-foreground',
-          cancelButton: 'group-[.toast]:bg-muted group-[.toast]:text-muted-foreground',
-          closeButton: 'group-[.toast]:text-muted-foreground bg-background',
+          actionButton: 'h-11! rounded-md! bg-primary! px-4! text-sm! text-primary-foreground!',
+          cancelButton: 'h-11! rounded-md! bg-muted! px-4! text-sm! text-muted-foreground!',
+          // It stays small to look at, and a thumb gets 44 px of it.
+          closeButton:
+            "border-border! bg-background! text-foreground! after:absolute after:-inset-3 after:content-['']",
         },
       }}
       {...props}

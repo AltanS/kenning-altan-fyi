@@ -41,6 +41,14 @@ describe('a written talk', () => {
     assert.deepEqual(said([]), []);
   });
 
+  it('does not take a refusal for the goal', () => {
+    const paying: Scene = { ...scene, lang: 'de', goals: [goal('card', 'mit karte')] };
+    assert.deepEqual(
+      saidGoals({ scene: paying, spoken: ['Ich kann nicht mit Karte bezahlen.'], ticks: new Map() }),
+      [],
+    );
+  });
+
   it('lets the learner tick a goal by hand, and take a tick off', () => {
     assert.deepEqual(said([], [['bill', true]]), ['bill']);
     assert.deepEqual(said(['Biz iki kişiyiz.'], [['two', false]]), []);

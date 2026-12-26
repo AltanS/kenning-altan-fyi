@@ -229,4 +229,32 @@ describe('the end card', () => {
     });
     assert.equal(second.safeNow, 0);
   });
+
+  it('leads to the page only when the reader has written on it', async () => {
+    const store = await storeWith({ source: 'course' });
+    const end = {
+      store,
+      planner: plannerFor(store),
+      lang: 'tr',
+      day: TODAY,
+      countsForDay: true,
+      before: new Map(),
+      itemKeys: [],
+      now: NOW,
+    } as const;
+    assert.equal((await endSession(end)).hasPage, false);
+    await store.rows.history.put({
+      id: 'h1',
+      day: '2026-12-26',
+      at: NOW,
+      query: 'durak',
+      from: 'tr',
+      to: 'en',
+      headwordId: null,
+      translation: 'stop',
+      kind: 'word',
+      answeredBy: 'list',
+    });
+    assert.equal((await endSession(end)).hasPage, true);
+  });
 });

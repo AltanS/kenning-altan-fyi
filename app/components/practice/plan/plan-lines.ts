@@ -7,6 +7,7 @@ import type { TFunction } from 'i18next';
 
 import type { ExplainLang } from '#app/lib/lang';
 import { partOf, type PlanPart, type StepReason, type Today, type Unit } from '#app/lib/tutor/types';
+import { countText, type WordsAndRules } from '../text/count-text';
 
 export interface PlanLineText {
   part: PlanPart;
@@ -35,12 +36,7 @@ const TITLES = { 'bring-back': 'part.bringBack', new: 'part.new', make: 'part.ma
 >;
 const MAX_REASONS = 2;
 
-interface Counts {
-  words: number;
-  rules: number;
-}
-
-function countsOf(part: PlanPart, { today }: PlanLinesInput): Counts {
+function countsOf(part: PlanPart, { today }: PlanLinesInput): WordsAndRules {
   const keys = new Set(today.full.steps.filter((step) => partOf(step) === part).map((step) => step.itemKey));
   const rules = [...keys].filter((key) => key.startsWith('s:')).length;
   return { words: keys.size - rules, rules };
@@ -49,17 +45,15 @@ function countsOf(part: PlanPart, { today }: PlanLinesInput): Counts {
 function detailsOf(part: PlanPart, input: PlanLinesInput): string[] {
   const { t, language, explainIn } = input;
   if (part === 'make') return [t('oneSentence', { language })];
-  const { words, rules } = countsOf(part, input);
+  const counts = countsOf(part, input);
   if (part === 'new') {
     const unit = newUnitOf(input);
     return [
       ...(unit === null ? [] : [unit.title[explainIn]]),
-      ...(words === 0 ? [] : [t('newWords', { count: words })]),
+      ...(counts.words === 0 ? [] : [t('newWords', { count: counts.words })]),
     ];
   }
-  if (words > 0 && rules > 0)
-    return [t('both', { words: t('words', { count: words }), rules: t('rules', { count: rules }) })];
-  return [words > 0 ? t('words', { count: words }) : t('rules', { count: rules })];
+  return [countText(counts, t)];
 }
 
 function newUnitOf({ today, units }: PlanLinesInput): Unit | null {

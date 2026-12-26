@@ -2,25 +2,20 @@ import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '#app/components/ui/select';
-import { LANGS, type Lang } from '#app/lib/lang';
-import { reportError } from '#app/lib/report-error';
-import { useStore } from '#app/lib/store/use-live';
+import { LANGS } from '#app/lib/lang';
 import type { LearnerSetup } from '../learner/learner-setup';
-import { chooseLanguage } from '../learner/profile-writes';
+import { useChooseLanguage } from '../learner/use-choose-language';
 import { languageName } from '../text/language-name';
 
 /** "You are learning Turkish". The choice is kept in the profile and holds on every device. */
 export function LanguageSelect({ setup }: { setup: LearnerSetup }) {
   const { t, i18n } = useTranslation('practice');
-  const store = useStore();
+  const chooseLanguage = useChooseLanguage(setup.explainIn);
   const labelId = useId();
 
   const choose = (value: string): void => {
-    const lang: Lang | undefined = LANGS.find((candidate) => candidate === value);
-    if (lang === undefined) return;
-    chooseLanguage(store, { lang, explainIn: setup.explainIn }).catch((error) =>
-      reportError(error, { operation: 'choose-language' }),
-    );
+    const lang = LANGS.find((candidate) => candidate === value);
+    if (lang !== undefined) chooseLanguage(lang);
   };
 
   return (

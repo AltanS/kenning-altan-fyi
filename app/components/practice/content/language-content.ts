@@ -9,11 +9,17 @@ import { toKnownForms } from '#app/lib/tutor/check/normalise';
 import type { WordFacts } from '#app/lib/tutor/own-words/recall-items';
 import type { BankSentence } from '#app/lib/tutor/today/ports';
 import type { CoursePack, ErrorTag, Unit } from '#app/lib/tutor/types';
+import type { Held } from './course-arrival';
 
 export type CourseState =
   | { state: 'ready'; pack: CoursePack }
-  /** Published, but not on this device. */
-  | { state: 'absent'; bytes: number }
+  /** Not on this device, and why it did not come by itself. A reader who saves data sees what it costs. */
+  | { state: 'absent'; why: 'saving'; bytes: number }
+  | { state: 'absent'; why: Exclude<Held, 'saving'> }
+  /** On its way for longer than a screen waits. `settled` ends with the download, also with a failed one. */
+  | { state: 'arriving'; settled: Promise<void> }
+  /** On this device, but its file cannot be read. A new download is the way out. */
+  | { state: 'unreadable' }
   /** The list of packs did not load, so nobody knows if there is a course. */
   | { state: 'unknown' }
   /** This language has no course that may be shown. */

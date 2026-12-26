@@ -66,7 +66,7 @@ describe('the five states of the day', () => {
     await store.kv.set('lastFinishedDay', TODAY);
     const { page } = await read(store);
     assert.equal(page.today.card.state, 'done');
-    assert.equal(page.dueTomorrow, 3);
+    assert.deepEqual(page.dueTomorrow, { words: 3, rules: 0 });
   });
 
   it('is quiet when nothing is due, and names the real next day', async () => {
