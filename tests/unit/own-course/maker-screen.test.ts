@@ -50,7 +50,7 @@ function runOf(patch: Partial<RunView>): RunView {
   };
 }
 
-const connected: Account = { connected: true, stayConnected: false, limitUsd: 5, leftUsd: 4, endsAt: null };
+const connected: Account = { connected: true, stayConnected: false, limitUsd: 5, leftUsd: 4, endsAt: null, warning: null };
 const signedOut: Account = { connected: false };
 
 const screen = (run: RunView | null, more: { wantsNew?: boolean; isPasting?: boolean; isReady?: boolean } = {}) =>
