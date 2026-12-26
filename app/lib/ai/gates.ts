@@ -4,6 +4,15 @@ import type { AiGatesMode, FeatureGate, GateContext, GateEntry, GateFile } from 
 import { LANGS } from '#app/lib/lang';
 import gates from './gates.json';
 
+export interface GateRecord extends GateEntry {
+  /** Why this run cannot open the gate, whoever reads it. Written by the score script. */
+  cannotPass?: string;
+}
+
+export interface GateRecords extends Omit<GateFile, 'entries'> {
+  entries: GateRecord[];
+}
+
 const entrySchema = z.object({
   modelId: z.string(),
   feature: z.enum(['explain-sentence', 'more-examples', 'talk', 'translate']),
@@ -19,11 +28,12 @@ const entrySchema = z.object({
   readBy: z.string(),
   readAt: z.string(),
   pass: z.boolean(),
+  cannotPass: z.string().min(1).optional(),
 });
 
 export const gateFileSchema = z.object({ generatedAt: z.string(), entries: z.array(entrySchema) });
 
-export const GATE_FILE: GateFile = gateFileSchema.parse(gates);
+export const GATE_FILE: GateRecords = gateFileSchema.parse(gates);
 
 function matches(entry: GateEntry, context: GateContext): boolean {
   return (
@@ -34,12 +44,13 @@ function matches(entry: GateEntry, context: GateContext): boolean {
   );
 }
 
-export function createGate(file: GateFile, mode: AiGatesMode): FeatureGate {
+export function createGate(file: GateRecords, mode: AiGatesMode): FeatureGate {
   return {
     decide(context) {
       const entry = file.entries.find((candidate) => matches(candidate, context));
       if (entry === undefined) return 'closed';
-      if (entry.readBy !== '') return entry.pass ? 'open' : 'closed';
+      // A reader cannot make up for a run that is too thin, whatever the file says about a pass.
+      if (entry.readBy !== '') return entry.pass && entry.cannotPass === undefined ? 'open' : 'closed';
       // The preview exists to show unread output, good or bad. With no sample there is nothing to have run.
       return mode === 'preview' && entry.samples > 0 ? 'unread' : 'closed';
     },

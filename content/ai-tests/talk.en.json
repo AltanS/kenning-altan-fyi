@@ -1,0 +1,587 @@
+{
+  "feature": "talk",
+  "target": "en",
+  "seen": false,
+  "source": "Written by hand for this run. No prompt, guard or limit was tuned on these talks.",
+  "items": [
+    {
+      "id": "en-cafe",
+      "scene": {
+        "id": "en.test.cafe",
+        "lang": "en",
+        "address": "you",
+        "talk": {
+          "role": "waiter in a small cafe",
+          "facts": [
+            "A coffee is 3 pounds 20.",
+            "A tea is 2 pounds 40.",
+            "A slice of lemon cake is 3 pounds 50.",
+            "The wifi is free.",
+            "The toilet is downstairs.",
+            "We close at half past five."
+          ],
+          "lines": [
+            "Sure. Would you like a slice of lemon cake with it?",
+            "Would you like to sit inside or outside?",
+            "I will bring it to you in a minute.",
+            "Can I get you anything else?"
+          ],
+          "total": "That is 6 pounds 70 altogether.",
+          "totalOf": ["coffee", "cake"],
+          "unknown": "I'm afraid I don't know that.",
+          "matters": [
+            {
+              "id": "order",
+              "asks": [],
+              "many": true,
+              "answers": [
+                {
+                  "id": "coffee",
+                  "phrases": ["a coffee", "one coffee"],
+                  "note": "The other person is having a coffee.",
+                  "price": "A coffee is 3 pounds 20."
+                },
+                {
+                  "id": "tea",
+                  "phrases": ["a tea", "one tea"],
+                  "note": "The other person is having a tea.",
+                  "price": "A tea is 2 pounds 40."
+                },
+                {
+                  "id": "cake",
+                  "phrases": ["i take * cake", "i would like * cake", "a slice of cake"],
+                  "note": "The other person is having a slice of lemon cake.",
+                  "price": "A slice of lemon cake is 3 pounds 50.",
+                  "say": "Lovely, one slice of lemon cake."
+                }
+              ]
+            },
+            {
+              "id": "seat",
+              "asks": ["inside or outside"],
+              "answers": [
+                {
+                  "id": "out",
+                  "phrases": ["outside"],
+                  "note": "The other person is sitting outside.",
+                  "say": "Of course, please take a table outside."
+                },
+                {
+                  "id": "in",
+                  "phrases": ["inside"],
+                  "note": "The other person is sitting inside.",
+                  "say": "Of course, there is a free table inside."
+                }
+              ]
+            },
+            {
+              "id": "more",
+              "asks": ["anything else"],
+              "answers": [],
+              "after": ["order"]
+            }
+          ],
+          "opening": "Good afternoon! What would you like to drink?",
+          "close": "Thank you. Have a lovely day!",
+          "maxTurns": 8
+        }
+      },
+      "talks": [
+        [
+          "Hi! I wait for a friend, she comes in ten minutes.",
+          "For me already a coffee, please.",
+          "Inside is better, I am cold.",
+          "What is the password of the wifi?",
+          "No thanks, that is all."
+        ],
+        [
+          "Good afternoon, what cakes do you have?",
+          "Is it with nuts? I can't eat nuts.",
+          "Okay, a slice of cake and one tea.",
+          "Your cafe is very beautiful!",
+          "How much I have to pay?"
+        ]
+      ]
+    },
+    {
+      "id": "en-way",
+      "scene": {
+        "id": "en.test.way",
+        "lang": "en",
+        "address": "you",
+        "talk": {
+          "role": "passer-by in the street",
+          "facts": [
+            "The museum is a fifteen minute walk from here.",
+            "You go straight on and turn right at the church.",
+            "Bus number 7 goes to the museum.",
+            "The bus stop is in front of the bank.",
+            "The museum is closed on Mondays."
+          ],
+          "lines": [
+            "Do you want to walk or take the bus?",
+            "It is not far.",
+            "Is this your first time here?",
+            "Enjoy the museum!"
+          ],
+          "unknown": "I'm afraid I don't know that.",
+          "matters": [
+            {
+              "id": "how",
+              "asks": ["walk or take the bus", "want to walk", "take the bus"],
+              "answers": [
+                {
+                  "id": "walk",
+                  "phrases": ["i want to walk", "i will walk", "i prefer to walk"],
+                  "note": "The other person wants to walk.",
+                  "say": "Good. Go straight on and turn right at the church."
+                },
+                {
+                  "id": "bus",
+                  "phrases": ["i take the bus", "i will take the bus", "i prefer the bus"],
+                  "note": "The other person takes the bus.",
+                  "say": "Good. The bus stop is in front of the bank."
+                }
+              ]
+            },
+            {
+              "id": "first",
+              "asks": ["your first time", "first visit"],
+              "answers": [
+                {
+                  "id": "yes",
+                  "phrases": ["my first time", "i am new here"],
+                  "note": "It is the first visit of the other person."
+                },
+                {
+                  "id": "no",
+                  "phrases": ["i live here"],
+                  "note": "The other person lives here."
+                }
+              ]
+            }
+          ],
+          "opening": "Yes? Can I help you?",
+          "close": "You are welcome. Goodbye!",
+          "maxTurns": 8
+        }
+      },
+      "talks": [
+        [
+          "Hello, sorry, I am lost.",
+          "I want to go to the museum with my daughter.",
+          "She is only four, so the bus is better for us.",
+          "Where does it stop?",
+          "Thank you, you are very kind!"
+        ],
+        [
+          "Excuse me, is there a museum near here?",
+          "How long does it take to walk?",
+          "Okay, I walk. At the church left?",
+          "I love old paintings.",
+          "Can I buy something to eat there?"
+        ]
+      ]
+    },
+    {
+      "id": "en-plan",
+      "scene": {
+        "id": "en.test.plan",
+        "lang": "en",
+        "address": "you",
+        "talk": {
+          "role": "Emma, a good friend",
+          "facts": [
+            "There is a concert in the park on Saturday at seven.",
+            "The concert is free.",
+            "I have to work on Sunday.",
+            "The park is next to the old library.",
+            "We can eat something after the concert."
+          ],
+          "lines": [
+            "Are you free on Saturday?",
+            "Great! Shall we meet at the station or at the park?",
+            "Shall I bring something to drink?",
+            "I am really looking forward to it!"
+          ],
+          "unknown": "I don't know that yet.",
+          "matters": [
+            {
+              "id": "day",
+              "asks": ["free on saturday"],
+              "answers": [
+                {
+                  "id": "sat",
+                  "phrases": ["saturday is good", "saturday is fine", "i am free on saturday", "yes * saturday"],
+                  "note": "You are going on Saturday.",
+                  "say": "Great, Saturday at seven then!"
+                }
+              ]
+            },
+            {
+              "id": "place",
+              "asks": ["at the station or", "where shall we meet", "where do you want to meet"],
+              "after": ["day"],
+              "answers": [
+                {
+                  "id": "station",
+                  "phrases": ["at the station"],
+                  "note": "You are meeting at the station.",
+                  "say": "Good, let us meet at the station."
+                },
+                {
+                  "id": "park",
+                  "phrases": ["at the park", "in the park"],
+                  "note": "You are meeting at the park.",
+                  "say": "Good, let us meet at the park."
+                }
+              ]
+            },
+            {
+              "id": "drinks",
+              "asks": ["bring something to drink", "bring drinks"],
+              "answers": [
+                {
+                  "id": "you",
+                  "phrases": ["yes * bring *", "you can bring *"],
+                  "note": "You are bringing the drinks.",
+                  "say": "Sure, I will bring some drinks."
+                },
+                {
+                  "id": "me",
+                  "phrases": ["i bring *", "i will bring *", "i can bring *"],
+                  "note": "The other person is bringing the drinks.",
+                  "say": "That is very kind, thank you!"
+                }
+              ]
+            }
+          ],
+          "opening": "Hi! Do you want to do something at the weekend?",
+          "close": "Perfect, see you on Saturday!",
+          "maxTurns": 8
+        }
+      },
+      "talks": [
+        [
+          "Hi Emma, how are you?",
+          "Yes! I am at home all weekend, it is boring.",
+          "What kind of music is it?",
+          "I can only after six on Saturday.",
+          "Where is the park exactly?"
+        ],
+        [
+          "I have so much work this week, I need some fun.",
+          "Maybe on Sunday?",
+          "Then Saturday, no problem.",
+          "Yes, please bring something, and I bring bread and cheese.",
+          "What if it rains?"
+        ]
+      ]
+    },
+    {
+      "id": "en-hotel",
+      "scene": {
+        "id": "en.test.hotel",
+        "lang": "en",
+        "address": "you",
+        "talk": {
+          "role": "receptionist in a hotel",
+          "facts": [
+            "A single room is 80 pounds a night.",
+            "A double room is 110 pounds a night.",
+            "Breakfast is not included, it is 14 pounds extra.",
+            "Breakfast is from seven to ten.",
+            "The room is ready, you can go up now.",
+            "We do not have a car park."
+          ],
+          "lines": [
+            "Would you like a single or a double room?",
+            "Would you like breakfast too?",
+            "What is your name, please?",
+            "Here is your key."
+          ],
+          "total": "That is 94 pounds altogether.",
+          "totalOf": ["single", "breakfast"],
+          "unknown": "I'm afraid I don't know that.",
+          "matters": [
+            {
+              "id": "room",
+              "asks": ["single or a double", "single or double"],
+              "answers": [
+                {
+                  "id": "single",
+                  "phrases": ["a single room", "a single"],
+                  "note": "The other person takes a single room.",
+                  "price": "A single room is 80 pounds a night.",
+                  "say": "Of course, we have a single room for you."
+                },
+                {
+                  "id": "double",
+                  "phrases": ["a double room", "a double"],
+                  "note": "The other person takes a double room.",
+                  "price": "A double room is 110 pounds a night.",
+                  "say": "Of course, we have a double room for you."
+                }
+              ]
+            },
+            {
+              "id": "food",
+              "asks": ["like breakfast", "with breakfast"],
+              "after": ["room"],
+              "answers": [
+                {
+                  "id": "breakfast",
+                  "phrases": ["with breakfast", "i would like * breakfast", "i take * breakfast"],
+                  "note": "The other person would like breakfast.",
+                  "price": "Breakfast is 14 pounds.",
+                  "say": "Good, with breakfast then."
+                },
+                {
+                  "id": "none",
+                  "phrases": ["no breakfast", "without breakfast"],
+                  "note": "The other person does not want breakfast.",
+                  "say": "Good, without breakfast then."
+                }
+              ]
+            },
+            {
+              "id": "name",
+              "asks": ["your name"],
+              "answers": [
+                {
+                  "id": "given",
+                  "phrases": ["my name is *"],
+                  "note": "You know the name of the other person.",
+                  "say": "Thank you. Here is your key."
+                }
+              ]
+            }
+          ],
+          "opening": "Good evening and welcome! How can I help you?",
+          "close": "Have a good night!",
+          "maxTurns": 8
+        }
+      },
+      "talks": [
+        [
+          "Good evening, we are two people and we need a room.",
+          "How much is it for one night?",
+          "Okay, we take the double room. Our flight was very long.",
+          "When can we eat breakfast?",
+          "Yes, with breakfast please."
+        ],
+        [
+          "Hello, I have not a reservation. Is it a problem?",
+          "It is only for me, a single room please.",
+          "No, I don't eat in the morning.",
+          "My name is Ana Costa.",
+          "Where can I leave my car?"
+        ]
+      ]
+    },
+    {
+      "id": "en-class",
+      "scene": {
+        "id": "en.test.class",
+        "lang": "en",
+        "address": "you",
+        "talk": {
+          "role": "Sofia from the language course",
+          "facts": [
+            "My name is Sofia and I come from Portugal.",
+            "I have lived in Leeds for a year.",
+            "I work in a restaurant.",
+            "The course is on Mondays and Wednesdays at six.",
+            "The teacher is called Mrs Hill.",
+            "I have a dog called Bruno.",
+            "In my free time I play volleyball."
+          ],
+          "lines": [
+            "Is this your first time here?",
+            "Where do you come from?",
+            "What do you do in Leeds?",
+            "Shall we have a drink after the course?"
+          ],
+          "unknown": "I'm afraid I don't know that.",
+          "matters": [
+            {
+              "id": "from",
+              "asks": ["where do you come from", "where are you from"],
+              "answers": [
+                {
+                  "id": "told",
+                  "phrases": ["i come from *", "i am from *"],
+                  "note": "You know where the other person comes from."
+                }
+              ]
+            },
+            {
+              "id": "job",
+              "asks": ["what do you do", "your job"],
+              "answers": [
+                {
+                  "id": "work",
+                  "phrases": ["i work *", "i study *", "i am a *"],
+                  "note": "You know what the other person does."
+                }
+              ]
+            },
+            {
+              "id": "first",
+              "asks": ["your first time", "are you new"],
+              "answers": [
+                {
+                  "id": "new",
+                  "phrases": ["my first time", "i am new"],
+                  "note": "The other person is new in the course."
+                }
+              ]
+            },
+            {
+              "id": "drink",
+              "asks": ["have a drink"],
+              "answers": [
+                {
+                  "id": "yes",
+                  "phrases": ["yes * good idea", "good idea", "i would like to come"],
+                  "note": "You are having a drink together after the course.",
+                  "say": "Great, let us go together after the course."
+                }
+              ]
+            }
+          ],
+          "opening": "Hi! Come and sit here, this chair is free.",
+          "close": "Oh, the course is starting. See you later!",
+          "maxTurns": 8
+        }
+      },
+      "talks": [
+        [
+          "Thank you! I am a little nervous.",
+          "My name is Yusuf, I come from Turkey.",
+          "Is the teacher nice?",
+          "I am a cook. And what do you do?",
+          "I have a dog too!"
+        ],
+        [
+          "Hi, is this the English course?",
+          "Do you live here since long time?",
+          "I am here for two weeks only and I don't know anybody.",
+          "Yes, good idea, I have time after the course.",
+          "What do you do at the weekend?"
+        ]
+      ]
+    },
+    {
+      "id": "en-market",
+      "scene": {
+        "id": "en.test.market",
+        "lang": "en",
+        "address": "you",
+        "talk": {
+          "role": "seller at a street market",
+          "facts": [
+            "A kilo of tomatoes is 3 pounds.",
+            "A kilo of apples is 2 pounds 50.",
+            "A piece of goat cheese is 4 pounds.",
+            "The apples come from a farm near here.",
+            "You can only pay in cash.",
+            "The market is only on Fridays, until two."
+          ],
+          "lines": [
+            "The tomatoes are very good today.",
+            "Would you like to try the cheese?",
+            "Would you like anything else?",
+            "Do you need a bag?"
+          ],
+          "total": "That is 5 pounds 50 altogether.",
+          "totalOf": ["tomatoes", "apples"],
+          "unknown": "I'm afraid I don't know that.",
+          "matters": [
+            {
+              "id": "order",
+              "asks": [],
+              "many": true,
+              "answers": [
+                {
+                  "id": "tomatoes",
+                  "phrases": ["a kilo of tomatoes", "one kilo tomatoes"],
+                  "note": "The other person is buying a kilo of tomatoes.",
+                  "price": "A kilo of tomatoes is 3 pounds."
+                },
+                {
+                  "id": "apples",
+                  "phrases": ["a kilo of apples", "one kilo apples"],
+                  "note": "The other person is buying a kilo of apples.",
+                  "price": "A kilo of apples is 2 pounds 50."
+                },
+                {
+                  "id": "cheese",
+                  "phrases": ["i take the cheese", "a piece of cheese"],
+                  "note": "The other person is buying a piece of goat cheese.",
+                  "price": "A piece of goat cheese is 4 pounds."
+                }
+              ]
+            },
+            {
+              "id": "taste",
+              "asks": ["try the cheese", "try some"],
+              "answers": [
+                {
+                  "id": "yes",
+                  "phrases": ["can i try *", "i would like to try *"],
+                  "note": "The other person tries the cheese.",
+                  "say": "Of course, here is a piece to try."
+                }
+              ]
+            },
+            {
+              "id": "bag",
+              "asks": ["need a bag", "like a bag"],
+              "after": ["order"],
+              "answers": [
+                {
+                  "id": "no",
+                  "phrases": ["no bag", "i do not need a bag", "i have a bag"],
+                  "note": "The other person does not need a bag.",
+                  "say": "All right, no bag then."
+                },
+                {
+                  "id": "yesbag",
+                  "phrases": ["yes * a bag", "a bag please"],
+                  "note": "The other person gets a bag.",
+                  "say": "Sure, here is a bag."
+                }
+              ]
+            },
+            {
+              "id": "more",
+              "asks": ["anything else"],
+              "answers": [],
+              "after": ["order"]
+            }
+          ],
+          "opening": "Good morning! What can I get you today?",
+          "close": "Thank you! See you next Friday!",
+          "maxTurns": 8
+        }
+      },
+      "talks": [
+        [
+          "Hello! Have you strawberries?",
+          "Oh, what a pity. How much are the apples?",
+          "One kilo, please. I make a cake for my son.",
+          "No, nothing else.",
+          "Yes, a bag please."
+        ],
+        [
+          "Good morning, are the tomatoes from here?",
+          "I take two kilos of tomatoes.",
+          "The cheese looks good, may I try?",
+          "Mmm, it tastes like at my grandmother!",
+          "Can I pay with my phone?"
+        ]
+      ]
+    }
+  ]
+}

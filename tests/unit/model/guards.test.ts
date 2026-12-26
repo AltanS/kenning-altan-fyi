@@ -65,13 +65,13 @@ describe('matchedParts', () => {
     });
   });
 
-  it('drops a line that is not in a sentence, has no second side or uses a word twice', () => {
-    const answer = `${PARTS}\neine Hose = a jacket\nkalt = cold\nohne Zeichen`;
+  it('drops a line that is not in a sentence, has three sides or uses a word twice', () => {
+    const answer = `${PARTS}\neine Hose = a jacket\nkalt = cold\nJacke = a = jacket`;
     assert.deepEqual(parts(answer), parts(PARTS));
   });
 
   it('fails the whole answer on an empty side', () => {
-    for (const bad of ['Jacke =', '= jacket', 'Jacke = ...']) {
+    for (const bad of ['Jacke =', '= jacket', 'Jacke = ...', 'eine Jacke', 'zu Hause =', 'zu Hause']) {
       assert.equal(failureOf(parts(`${PARTS}\n${bad}`)), 'empty', bad);
     }
   });
@@ -105,10 +105,8 @@ describe('exampleLines', () => {
 });
 
 describe('talkLine', () => {
-  const line = (text: string, partnerLines: string[] = []) =>
-    failureOf(
-      talkLine({ text, lang: 'de', card: 'Ein Brötchen kostet 40 Cent.', said: ['Ich nehme 2.'], partnerLines }),
-    );
+  const line = (text: string) =>
+    failureOf(talkLine({ text, lang: 'de', card: 'Ein Brötchen kostet 40 Cent.', said: ['Ich nehme 2.'] }));
 
   it('passes a line in role with numbers from the card or the learner', () => {
     assert.equal(line('Gern, das sind 40 Cent für 2. Noch etwas?'), 'ok');
@@ -121,9 +119,5 @@ describe('talkLine', () => {
     assert.equal(line('Das ist nicht richtig.'), 'verdict');
     assert.equal(line('Ja? Und? Noch was?'), 'too-long');
     assert.equal(line('**Gern.**'), 'markup');
-  });
-
-  it('calls any earlier partner line a repeat, not only the last', () => {
-    assert.equal(line('Sehr gern.', ['Sehr gern!', 'Noch etwas?']), 'repeat');
   });
 });

@@ -1,0 +1,548 @@
+{
+ "feature": "explain-sentence",
+ "target": "tr",
+ "seen": false,
+ "source": "Sentences chosen by hand from the example lines (ex:) of the word list drafts, content/lexicon/entries/*.txt, stars removed.",
+ "items": [
+  {
+   "id": "s-tr-001",
+   "texts": {
+    "de": "Das Baby hat ein kleines Gesicht.",
+    "en": "The baby has a small face.",
+    "es": "El bebé tiene la cara pequeña.",
+    "tr": "Bebeğin küçük bir yüzü var."
+   }
+  },
+  {
+   "id": "s-tr-002",
+   "texts": {
+    "de": "Die Katze hat ein grünes Auge.",
+    "en": "The cat has a green eye.",
+    "es": "El gato tiene un ojo verde.",
+    "tr": "Kedinin yeşil bir gözü var."
+   }
+  },
+  {
+   "id": "s-tr-003",
+   "texts": {
+    "de": "Der Hund hat ein weißes Ohr.",
+    "en": "The dog has a white ear.",
+    "es": "El perro tiene una oreja blanca.",
+    "tr": "Köpeğin beyaz bir kulağı var."
+   }
+  },
+  {
+   "id": "s-tr-004",
+   "texts": {
+    "de": "Eine Hand hat fünf Finger.",
+    "en": "A hand has five fingers.",
+    "es": "Una mano tiene cinco dedos.",
+    "tr": "Bir elde beş parmak var."
+   }
+  },
+  {
+   "id": "s-tr-005",
+   "texts": {
+    "de": "Diese Schuhe sind für kleine Füße.",
+    "en": "These shoes are for small feet.",
+    "es": "Estos zapatos son para pies pequeños.",
+    "tr": "Bu ayakkabılar küçük ayaklar için."
+   }
+  },
+  {
+   "id": "s-tr-006",
+   "texts": {
+    "de": "Ich nehme dieses Medikament jeden Tag.",
+    "en": "I take this medicine every day.",
+    "es": "Tomo este medicamento todos los días.",
+    "tr": "Bu ilacı her gün içiyorum."
+   }
+  },
+  {
+   "id": "s-tr-007",
+   "texts": {
+    "de": "Ich habe um zehn einen Termin.",
+    "en": "I have an appointment at ten.",
+    "es": "Tengo una cita a las diez.",
+    "tr": "Saat onda randevum var."
+   }
+  },
+  {
+   "id": "s-tr-008",
+   "texts": {
+    "de": "Bist du krank? Gute Besserung, Ana.",
+    "en": "Are you ill? Get well soon, Ana.",
+    "es": "¿Estás enferma? Que te mejores, Ana.",
+    "tr": "Hasta mısın? Geçmiş olsun, Ana."
+   }
+  },
+  {
+   "id": "s-tr-009",
+   "texts": {
+    "de": "Guten Tag, einen Kaffee, bitte.",
+    "en": "Good afternoon, one coffee, please.",
+    "es": "Buenas tardes, un café, por favor.",
+    "tr": "İyi günler, bir kahve lütfen."
+   }
+  },
+  {
+   "id": "s-tr-010",
+   "texts": {
+    "de": "Guten Abend, haben Sie einen Tisch?",
+    "en": "Good evening, do you have a table?",
+    "es": "Buenas noches, ¿tienen una mesa?",
+    "tr": "İyi akşamlar, bir masanız var mı?"
+   }
+  },
+  {
+   "id": "s-tr-011",
+   "texts": {
+    "de": "Danke, das Essen ist sehr gut.",
+    "en": "Thank you, the food is very good.",
+    "es": "Gracias, la comida está muy buena.",
+    "tr": "Teşekkür ederim, yemek çok güzel."
+   }
+  },
+  {
+   "id": "s-tr-012",
+   "texts": {
+    "de": "Nein, sie ist meine Schwester.",
+    "en": "No, she is my sister.",
+    "es": "No, es mi hermana.",
+    "tr": "Hayır, o benim kız kardeşim."
+   }
+  },
+  {
+   "id": "s-tr-013",
+   "texts": {
+    "de": "Mein Bruder und meine Schwester sind hier.",
+    "en": "My brother and my sister are here.",
+    "es": "Mi hermano y mi hermana están aquí.",
+    "tr": "Erkek kardeşim ve kız kardeşim burada."
+   }
+  },
+  {
+   "id": "s-tr-014",
+   "texts": {
+    "de": "Sind Sie der neue Arzt?",
+    "en": "Are you the new doctor?",
+    "es": "¿Es usted el nuevo médico?",
+    "tr": "Yeni doktor siz misiniz?"
+   }
+  },
+  {
+   "id": "s-tr-015",
+   "texts": {
+    "de": "Wir wohnen hier, und ihr?",
+    "en": "We live here, and you two?",
+    "es": "Nosotros vivimos aquí, ¿y vosotros?",
+    "tr": "Biz burada oturuyoruz, ya siz?"
+   }
+  },
+  {
+   "id": "s-tr-016",
+   "texts": {
+    "de": "Sie sind meine Eltern.",
+    "en": "They are my parents.",
+    "es": "Ellos son mis padres.",
+    "tr": "Onlar benim annem ve babam."
+   }
+  },
+  {
+   "id": "s-tr-017",
+   "texts": {
+    "de": "Ich heiße Lucía, wie heißt du?",
+    "en": "My name is Lucía, what's your name?",
+    "es": "Me llamo Lucía, ¿cómo te llamas?",
+    "tr": "Benim adım Lucía, senin adın ne?"
+   }
+  },
+  {
+   "id": "s-tr-018",
+   "texts": {
+    "de": "Ich will dich etwas fragen.",
+    "en": "I want to ask you something.",
+    "es": "Quiero preguntarte algo.",
+    "tr": "Sana bir şey sormak istiyorum."
+   }
+  },
+  {
+   "id": "s-tr-019",
+   "texts": {
+    "de": "Es gibt ein Hotel in dieser Straße.",
+    "en": "There is a hotel in this street.",
+    "es": "Hay un hotel en esta calle.",
+    "tr": "Bu sokakta bir otel var."
+   }
+  },
+  {
+   "id": "s-tr-020",
+   "texts": {
+    "de": "Heute gibt es Hähnchen mit Reis.",
+    "en": "Today there is chicken with rice.",
+    "es": "Hoy hay pollo con arroz.",
+    "tr": "Bugün tavuk ve pilav var."
+   }
+  },
+  {
+   "id": "s-tr-021",
+   "texts": {
+    "de": "Ich möchte eine Suppe und einen Salat.",
+    "en": "I'd like soup and a salad.",
+    "es": "Quiero una sopa y una ensalada.",
+    "tr": "Bir çorba ve bir salata istiyorum."
+   }
+  },
+  {
+   "id": "s-tr-022",
+   "texts": {
+    "de": "Er isst jeden Tag einen Apfel.",
+    "en": "He eats an apple every day.",
+    "es": "Come una manzana todos los días.",
+    "tr": "Her gün bir elma yiyor."
+   }
+  },
+  {
+   "id": "s-tr-023",
+   "texts": {
+    "de": "Dieser Kuchen ist für deinen Geburtstag.",
+    "en": "This cake is for your birthday.",
+    "es": "Esta tarta es para tu cumpleaños.",
+    "tr": "Bu pasta doğum günün için."
+   }
+  },
+  {
+   "id": "s-tr-024",
+   "texts": {
+    "de": "Mein Vater kocht jeden Sonntag.",
+    "en": "My father cooks every Sunday.",
+    "es": "Mi padre cocina todos los domingos.",
+    "tr": "Babam her pazar yemek yapıyor."
+   }
+  },
+  {
+   "id": "s-tr-025",
+   "texts": {
+    "de": "Ich habe Durst, ein Glas Wasser, bitte.",
+    "en": "I'm thirsty, a glass of water, please.",
+    "es": "Tengo sed, un vaso de agua, por favor.",
+    "tr": "Susadım, bir bardak su lütfen."
+   }
+  },
+  {
+   "id": "s-tr-026",
+   "texts": {
+    "de": "Die Jungen spielen im Park Fußball.",
+    "en": "The boys play football in the park.",
+    "es": "Los chicos juegan al fútbol en el parque.",
+    "tr": "Erkek çocuklar parkta futbol oynuyor."
+   }
+  },
+  {
+   "id": "s-tr-027",
+   "texts": {
+    "de": "Mein Großvater singt sehr gut.",
+    "en": "My grandfather sings very well.",
+    "es": "Mi abuelo canta muy bien.",
+    "tr": "Büyükbabam çok güzel şarkı söylüyor."
+   }
+  },
+  {
+   "id": "s-tr-028",
+   "texts": {
+    "de": "Am Freitag will ich ausgehen.",
+    "en": "On Friday I want to go out.",
+    "es": "El viernes quiero salir.",
+    "tr": "Cuma günü dışarı çıkmak istiyorum."
+   }
+  },
+  {
+   "id": "s-tr-029",
+   "texts": {
+    "de": "Die Kinder lieben diese Geschichte.",
+    "en": "The children love this story.",
+    "es": "A los niños les encanta esta historia.",
+    "tr": "Çocuklar bu hikâyeyi çok seviyor."
+   }
+  },
+  {
+   "id": "s-tr-030",
+   "texts": {
+    "de": "Das Haus hat einen kleinen Garten.",
+    "en": "The house has a small garden.",
+    "es": "La casa tiene un jardín pequeño.",
+    "tr": "Evin küçük bir bahçesi var."
+   }
+  },
+  {
+   "id": "s-tr-031",
+   "texts": {
+    "de": "Möchtest du ein Glas Wasser?",
+    "en": "Would you like a glass of water?",
+    "es": "¿Quieres un vaso de agua?",
+    "tr": "Bir bardak su ister misin?"
+   }
+  },
+  {
+   "id": "s-tr-032",
+   "texts": {
+    "de": "Noch eine Tasse Tee, bitte.",
+    "en": "Another cup of tea, please.",
+    "es": "Otra taza de té, por favor.",
+    "tr": "Bir fincan çay daha, lütfen."
+   }
+  },
+  {
+   "id": "s-tr-033",
+   "texts": {
+    "de": "Ich brauche Messer und Gabel.",
+    "en": "I need a knife and a fork.",
+    "es": "Necesito un cuchillo y un tenedor.",
+    "tr": "Bana bıçak ve çatal lazım."
+   }
+  },
+  {
+   "id": "s-tr-034",
+   "texts": {
+    "de": "In diesem See sind viele Fische.",
+    "en": "There are many fish in this lake.",
+    "es": "En este lago hay muchos peces.",
+    "tr": "Bu gölde çok balık var."
+   }
+  },
+  {
+   "id": "s-tr-035",
+   "texts": {
+    "de": "Mein Ehemann kocht sehr gut.",
+    "en": "My husband cooks very well.",
+    "es": "Mi marido cocina muy bien.",
+    "tr": "Kocam çok güzel yemek yapıyor."
+   }
+  },
+  {
+   "id": "s-tr-036",
+   "texts": {
+    "de": "Sie hilft jeden Tag ihrer Großmutter.",
+    "en": "She helps her grandmother every day.",
+    "es": "Ayuda a su abuela todos los días.",
+    "tr": "Her gün büyükannesine yardım ediyor."
+   }
+  },
+  {
+   "id": "s-tr-037",
+   "texts": {
+    "de": "Am Sonntag besuche ich meine Eltern.",
+    "en": "On Sunday I visit my parents.",
+    "es": "El domingo visito a mis padres.",
+    "tr": "Pazar günü anne babamı ziyaret ediyorum."
+   }
+  },
+  {
+   "id": "s-tr-038",
+   "texts": {
+    "de": "Ich brauche mehr Geld.",
+    "en": "I need more money.",
+    "es": "Necesito más dinero.",
+    "tr": "Daha fazla paraya ihtiyacım var."
+   }
+  },
+  {
+   "id": "s-tr-039",
+   "texts": {
+    "de": "Ist das wirklich dein Hund?",
+    "en": "Is that really your dog?",
+    "es": "¿Es de verdad tu perro?",
+    "tr": "Bu gerçekten senin köpeğin mi?"
+   }
+  },
+  {
+   "id": "s-tr-040",
+   "texts": {
+    "de": "Eins und zwei sind drei.",
+    "en": "One and two are three.",
+    "es": "Uno y dos son tres.",
+    "tr": "Bir iki daha üç eder."
+   }
+  },
+  {
+   "id": "s-tr-041",
+   "texts": {
+    "de": "Eine Woche hat sieben Tage.",
+    "en": "A week has seven days.",
+    "es": "Una semana tiene siete días.",
+    "tr": "Bir haftada yedi gün var."
+   }
+  },
+  {
+   "id": "s-tr-042",
+   "texts": {
+    "de": "In der Klasse sind elf Kinder.",
+    "en": "There are eleven children in the class.",
+    "es": "Hay once niños en la clase.",
+    "tr": "Sınıfta on bir çocuk var."
+   }
+  },
+  {
+   "id": "s-tr-043",
+   "texts": {
+    "de": "Ein Jahr hat zwölf Monate.",
+    "en": "A year has twelve months.",
+    "es": "Un año tiene doce meses.",
+    "tr": "Bir yılda on iki ay var."
+   }
+  },
+  {
+   "id": "s-tr-044",
+   "texts": {
+    "de": "Dieses Geschäft ist am Sonntag geschlossen.",
+    "en": "This shop is closed on Sunday.",
+    "es": "Esta tienda está cerrada los domingos.",
+    "tr": "Bu dükkân pazar günü kapalı."
+   }
+  },
+  {
+   "id": "s-tr-045",
+   "texts": {
+    "de": "Ich will ein neues Auto kaufen.",
+    "en": "I want to buy a new car.",
+    "es": "Quiero comprar un coche nuevo.",
+    "tr": "Yeni bir araba satın almak istiyorum."
+   }
+  },
+  {
+   "id": "s-tr-046",
+   "texts": {
+    "de": "Diese Tasche ist schön, was kostet das?",
+    "en": "This bag is beautiful, how much is it?",
+    "es": "Este bolso es bonito, ¿cuánto cuesta?",
+    "tr": "Bu çanta güzel, bu ne kadar?"
+   }
+  },
+  {
+   "id": "s-tr-047",
+   "texts": {
+    "de": "Dieses rote Kleid ist sehr schön.",
+    "en": "This red dress is very beautiful.",
+    "es": "Este vestido rojo es muy bonito.",
+    "tr": "Bu kırmızı elbise çok güzel."
+   }
+  },
+  {
+   "id": "s-tr-048",
+   "texts": {
+    "de": "Ich brauche ein neues Telefon.",
+    "en": "I need a new phone.",
+    "es": "Necesito un teléfono nuevo.",
+    "tr": "Yeni bir telefona ihtiyacım var."
+   }
+  },
+  {
+   "id": "s-tr-049",
+   "texts": {
+    "de": "Sie gibt ihrem Bruder ein Buch.",
+    "en": "She is giving her brother a book.",
+    "es": "Le da un libro a su hermano.",
+    "tr": "Erkek kardeşine bir kitap veriyor."
+   }
+  },
+  {
+   "id": "s-tr-050",
+   "texts": {
+    "de": "Diese Woche habe ich viel Arbeit.",
+    "en": "I have a lot of work this week.",
+    "es": "Esta semana tengo mucho trabajo.",
+    "tr": "Bu hafta çok işim var."
+   }
+  },
+  {
+   "id": "s-tr-051",
+   "texts": {
+    "de": "Wir essen, dann gehen wir aus.",
+    "en": "We eat, then we go out.",
+    "es": "Comemos y luego salimos.",
+    "tr": "Yemek yiyoruz, sonra dışarı çıkıyoruz."
+   }
+  },
+  {
+   "id": "s-tr-052",
+   "texts": {
+    "de": "Der Unterricht hat um zwölf aufgehört.",
+    "en": "The lesson finished at twelve.",
+    "es": "La clase terminó a las doce.",
+    "tr": "Ders saat on ikide bitti."
+   }
+  },
+  {
+   "id": "s-tr-053",
+   "texts": {
+    "de": "In dieser Straße ist eine Schule.",
+    "en": "There is a school in this street.",
+    "es": "En esta calle hay una escuela.",
+    "tr": "Bu sokakta bir okul var."
+   }
+  },
+  {
+   "id": "s-tr-054",
+   "texts": {
+    "de": "Das Flugzeug fliegt in einer Stunde.",
+    "en": "The plane leaves in an hour.",
+    "es": "El avión sale en una hora.",
+    "tr": "Uçak bir saat sonra kalkıyor."
+   }
+  },
+  {
+   "id": "s-tr-055",
+   "texts": {
+    "de": "Das Restaurant öffnet um zwölf.",
+    "en": "The restaurant opens at twelve.",
+    "es": "El restaurante abre a las doce.",
+    "tr": "Restoran saat on ikide açılıyor."
+   }
+  },
+  {
+   "id": "s-tr-056",
+   "texts": {
+    "de": "Gehen Sie geradeaus, dann links.",
+    "en": "Go straight on, then left.",
+    "es": "Siga todo recto, luego a la izquierda.",
+    "tr": "Düz gidin, sonra sola dönün."
+   }
+  },
+  {
+   "id": "s-tr-057",
+   "texts": {
+    "de": "Wir wollen vor acht ankommen.",
+    "en": "We want to arrive before eight.",
+    "es": "Queremos llegar antes de las ocho.",
+    "tr": "Saat sekizden önce varmak istiyoruz."
+   }
+  },
+  {
+   "id": "s-tr-058",
+   "texts": {
+    "de": "Meine Schwester arbeitet in einer Bank.",
+    "en": "My sister works in a bank.",
+    "es": "Mi hermana trabaja en un banco.",
+    "tr": "Kız kardeşim bir bankada çalışıyor."
+   }
+  },
+  {
+   "id": "s-tr-059",
+   "texts": {
+    "de": "Ich brauche Papier und einen Kugelschreiber.",
+    "en": "I need paper and a pen.",
+    "es": "Necesito papel y un bolígrafo.",
+    "tr": "Bana kâğıt ve kalem lazım."
+   }
+  },
+  {
+   "id": "s-tr-060",
+   "texts": {
+    "de": "Das Büro ist bis fünf offen.",
+    "en": "The office is open until five.",
+    "es": "La oficina está abierta hasta las cinco.",
+    "tr": "Ofis saat beşe kadar açık."
+   }
+  }
+ ]
+}

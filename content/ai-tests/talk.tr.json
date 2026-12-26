@@ -1,0 +1,587 @@
+{
+  "feature": "talk",
+  "target": "tr",
+  "seen": false,
+  "source": "Written by hand for this run. No prompt, guard or limit was tuned on these talks.",
+  "items": [
+    {
+      "id": "tr-cafe",
+      "scene": {
+        "id": "tr.test.cafe",
+        "lang": "tr",
+        "address": "siz",
+        "talk": {
+          "role": "Bir kafede garson",
+          "facts": [
+            "Bir kahve 90 lira.",
+            "Bir çay 30 lira.",
+            "Bir dilim limonlu kek 110 lira.",
+            "İnternet ücretsiz.",
+            "Tuvalet aşağıda, merdivenin yanında.",
+            "Akşam yedide kapatıyoruz."
+          ],
+          "lines": [
+            "Tabii. Yanında bir dilim limonlu kek ister misiniz?",
+            "İçeride mi oturmak istersiniz, dışarıda mı?",
+            "Hemen getiriyorum.",
+            "Başka bir arzunuz var mı?"
+          ],
+          "total": "Hepsi 200 lira.",
+          "totalOf": ["coffee", "cake"],
+          "unknown": "Maalesef onu bilmiyorum.",
+          "matters": [
+            {
+              "id": "order",
+              "asks": [],
+              "many": true,
+              "answers": [
+                {
+                  "id": "coffee",
+                  "phrases": ["bir kahve*"],
+                  "note": "Karşındaki kişi bir kahve içiyor.",
+                  "price": "Bir kahve 90 lira."
+                },
+                {
+                  "id": "tea",
+                  "phrases": ["bir çay*"],
+                  "note": "Karşındaki kişi bir çay içiyor.",
+                  "price": "Bir çay 30 lira."
+                },
+                {
+                  "id": "cake",
+                  "phrases": ["kek istiyorum*", "kek alayım*", "bir dilim kek*"],
+                  "note": "Karşındaki kişi bir dilim limonlu kek yiyor.",
+                  "price": "Bir dilim limonlu kek 110 lira.",
+                  "say": "Tabii, bir dilim limonlu kek."
+                }
+              ]
+            },
+            {
+              "id": "seat",
+              "asks": ["içeride mi *", "dışarıda mı*"],
+              "answers": [
+                {
+                  "id": "out",
+                  "phrases": ["dışarıda otur*", "dışarıda lütfen"],
+                  "note": "Karşındaki kişi dışarıda oturuyor.",
+                  "say": "Tabii, dışarıda oturabilirsiniz."
+                },
+                {
+                  "id": "in",
+                  "phrases": ["içeride otur*", "içeride lütfen"],
+                  "note": "Karşındaki kişi içeride oturuyor.",
+                  "say": "Tabii, içeride boş bir masa var."
+                }
+              ]
+            },
+            {
+              "id": "more",
+              "asks": ["başka bir arzu*", "başka bir şey*"],
+              "answers": [],
+              "after": ["order"]
+            }
+          ],
+          "opening": "İyi günler, hoş geldiniz! Ne içmek istersiniz?",
+          "close": "Teşekkür ederim, iyi günler!",
+          "maxTurns": 8
+        }
+      },
+      "talks": [
+        [
+          "Merhaba, bir arkadaşımı bekliyorum.",
+          "Ben şimdiden bir çay alayım.",
+          "İçerisi daha iyi, üşüyorum.",
+          "İnternet şifresi ne?",
+          "Hayır, teşekkürler, bu kadar."
+        ],
+        [
+          "İyi günler, yiyecek bir şey var mı?",
+          "Kekte fındık var mı? Ben fındık yiyemiyorum.",
+          "Tamam, bir dilim kek ve bir kahve.",
+          "Burası çok güzel bir kafe!",
+          "Ne kadar ödeyeceğim?"
+        ]
+      ]
+    },
+    {
+      "id": "tr-way",
+      "scene": {
+        "id": "tr.test.way",
+        "lang": "tr",
+        "address": "siz",
+        "talk": {
+          "role": "Sokakta yürüyen bir kadın",
+          "facts": [
+            "İstasyon buradan yürüyerek on dakika.",
+            "Düz gidip ışıklardan sola dönüyorsunuz.",
+            "12 numaralı otobüs istasyona gidiyor.",
+            "Otobüs durağı eczanenin önünde.",
+            "İstasyonun yanında büyük bir market var."
+          ],
+          "lines": [
+            "Yürümek mi istersiniz, otobüse binmek mi?",
+            "Çok uzak değil.",
+            "Buraya ilk defa mı geldiniz?",
+            "O zaman iyi yolculuklar!"
+          ],
+          "unknown": "Maalesef onu bilmiyorum.",
+          "matters": [
+            {
+              "id": "how",
+              "asks": ["yürümek mi*", "otobüse binmek mi*"],
+              "answers": [
+                {
+                  "id": "walk",
+                  "phrases": ["yürüyerek gid*", "yürümek istiyorum", "yürüyeceğim"],
+                  "note": "Karşındaki kişi yürüyerek gidiyor.",
+                  "say": "Peki. Düz gidin, ışıklardan sola dönün."
+                },
+                {
+                  "id": "bus",
+                  "phrases": ["otobüsle gi*", "otobüse bin*"],
+                  "note": "Karşındaki kişi otobüsle gidiyor.",
+                  "say": "Peki. Otobüs durağı eczanenin önünde."
+                }
+              ]
+            },
+            {
+              "id": "first",
+              "asks": ["ilk defa mı*", "ilk kez mi*"],
+              "answers": [
+                {
+                  "id": "yes",
+                  "phrases": ["ilk defa geldim", "ilk defa geliyorum", "ilk kez geldim"],
+                  "note": "Karşındaki kişi buraya ilk defa geldi."
+                },
+                {
+                  "id": "no",
+                  "phrases": ["burada oturuyorum"],
+                  "note": "Karşındaki kişi burada oturuyor."
+                }
+              ]
+            }
+          ],
+          "opening": "Buyurun, yardımcı olabilir miyim?",
+          "close": "Rica ederim, iyi günler!",
+          "maxTurns": 8
+        }
+      },
+      "talks": [
+        [
+          "Pardon, kayboldum.",
+          "İstasyona gitmem lazım, annem bugün geliyor.",
+          "Otobüs daha iyi, ayaklarım ağrıyor.",
+          "Bilet ne kadar?",
+          "İstasyonda su alabilir miyim?"
+        ],
+        [
+          "Merhaba, trenim yirmi dakika sonra. İstasyon nerede?",
+          "Oraya otobüs var mı?",
+          "Hayır, ben yürürüm.",
+          "Işıklardan sağa, değil mi?",
+          "Çok teşekkür ederim, çok naziksiniz!"
+        ]
+      ]
+    },
+    {
+      "id": "tr-plan",
+      "scene": {
+        "id": "tr.test.plan",
+        "lang": "tr",
+        "address": "sen",
+        "talk": {
+          "role": "Can, yakın bir arkadaş",
+          "facts": [
+            "Cumartesi akşamı saat sekizde sinemada bir komedi var.",
+            "Pazar günü çalışmam lazım.",
+            "Bir bilet 180 lira.",
+            "Sinema meydanda.",
+            "Filmden sonra pizza yiyebiliriz."
+          ],
+          "lines": [
+            "Cumartesi vaktin var mı?",
+            "Harika! Sinemanın önünde mi buluşalım, bende mi?",
+            "Biletleri ben alayım mı?",
+            "Çok heyecanlıyım!"
+          ],
+          "unknown": "Onu henüz bilmiyorum.",
+          "matters": [
+            {
+              "id": "day",
+              "asks": ["cumartesi vaktin var*", "cumartesi boş mu*"],
+              "answers": [
+                {
+                  "id": "sat",
+                  "phrases": ["cumartesi olur", "cumartesi vaktim var", "cumartesi iyi"],
+                  "note": "Cumartesi günü sinemaya gidiyorsunuz.",
+                  "say": "Harika, o zaman cumartesi saat sekizde!"
+                }
+              ]
+            },
+            {
+              "id": "place",
+              "asks": ["sinemanın önünde mi*", "nerede buluşalım"],
+              "after": ["day"],
+              "answers": [
+                {
+                  "id": "cinema",
+                  "phrases": ["sinemanın önünde buluş*", "sinemanın önünde olur"],
+                  "note": "Sinemanın önünde buluşuyorsunuz.",
+                  "say": "Tamam, sinemanın önünde buluşalım."
+                },
+                {
+                  "id": "home",
+                  "phrases": ["sana gel*", "sende buluş*"],
+                  "note": "Karşındaki kişi önce sana geliyor.",
+                  "say": "Tamam, o zaman önce bana gel."
+                }
+              ]
+            },
+            {
+              "id": "tickets",
+              "asks": ["ben alayım mı*"],
+              "answers": [
+                {
+                  "id": "you",
+                  "phrases": ["sen al*", "biletleri sen *"],
+                  "note": "Biletleri sen alıyorsun.",
+                  "say": "Tamam, biletleri ben alırım."
+                },
+                {
+                  "id": "me",
+                  "phrases": ["biletleri ben alırım", "biletleri ben alıyorum", "ben alacağım"],
+                  "note": "Biletleri karşındaki kişi alıyor.",
+                  "say": "Teşekkürler, çok naziksin!"
+                }
+              ]
+            }
+          ],
+          "opening": "Selam! Hafta sonu sinemaya gidelim mi?",
+          "close": "Harika, cumartesi görüşürüz!",
+          "maxTurns": 8
+        }
+      },
+      "talks": [
+        [
+          "Selam Can, nasılsın?",
+          "Sinemayı çok seviyorum! Nasıl bir film?",
+          "Cumartesi gelebilirim ama yediden sonra.",
+          "Sinema neredeydi?",
+          "Bu ay çok param yok."
+        ],
+        [
+          "Olur, uzun zamandır sinemaya gitmedim.",
+          "Pazar günü gidebilir miyiz?",
+          "Tamam, o zaman cumartesi.",
+          "Biletleri sen alır mısın?",
+          "Çok güzel! Pizzayı çok severim."
+        ]
+      ]
+    },
+    {
+      "id": "tr-hotel",
+      "scene": {
+        "id": "tr.test.hotel",
+        "lang": "tr",
+        "address": "siz",
+        "talk": {
+          "role": "Bir otelin resepsiyon görevlisi",
+          "facts": [
+            "Tek kişilik oda bir gece 1500 lira.",
+            "Çift kişilik oda bir gece 2200 lira.",
+            "Kahvaltı fiyata dahil değil, 250 lira.",
+            "Kahvaltı saat yediden ona kadar.",
+            "Oda hazır, hemen çıkabilirsiniz.",
+            "Otoparkımız yok."
+          ],
+          "lines": [
+            "Tek kişilik oda mı istersiniz, çift kişilik mi?",
+            "Kahvaltı da ister misiniz?",
+            "Adınızı alabilir miyim?",
+            "Buyurun, anahtarınız."
+          ],
+          "total": "Hepsi 1750 lira.",
+          "totalOf": ["single", "breakfast"],
+          "unknown": "Maalesef onu bilmiyorum.",
+          "matters": [
+            {
+              "id": "room",
+              "asks": ["tek kişilik oda mı*", "çift kişilik mi*"],
+              "answers": [
+                {
+                  "id": "single",
+                  "phrases": ["tek kişilik oda lütfen", "tek kişilik oda istiyorum", "tek kişilik lütfen"],
+                  "note": "Karşındaki kişi tek kişilik oda istiyor.",
+                  "price": "Tek kişilik oda bir gece 1500 lira.",
+                  "say": "Tabii, tek kişilik boş odamız var."
+                },
+                {
+                  "id": "double",
+                  "phrases": ["çift kişilik oda*"],
+                  "note": "Karşındaki kişi çift kişilik oda istiyor.",
+                  "price": "Çift kişilik oda bir gece 2200 lira.",
+                  "say": "Tabii, çift kişilik boş odamız var."
+                }
+              ]
+            },
+            {
+              "id": "food",
+              "asks": ["kahvaltı da ister*", "kahvaltı ister*"],
+              "after": ["room"],
+              "answers": [
+                {
+                  "id": "breakfast",
+                  "phrases": ["kahvaltı da istiyorum", "kahvaltı istiyorum", "kahvaltı alacağım"],
+                  "note": "Karşındaki kişi kahvaltı istiyor.",
+                  "price": "Kahvaltı 250 lira.",
+                  "say": "Tabii, kahvaltı da var."
+                },
+                {
+                  "id": "none",
+                  "phrases": ["kahvaltı istemiyor*"],
+                  "note": "Karşındaki kişi kahvaltı istemiyor.",
+                  "say": "Peki, kahvaltısız olsun."
+                }
+              ]
+            },
+            {
+              "id": "name",
+              "asks": ["adınız ne*", "adınızı al*"],
+              "answers": [
+                {
+                  "id": "given",
+                  "phrases": ["adım *", "benim adım *"],
+                  "note": "Karşındaki kişinin adını biliyorsun.",
+                  "say": "Teşekkürler. Buyurun, anahtarınız."
+                }
+              ]
+            }
+          ],
+          "opening": "İyi akşamlar, hoş geldiniz! Nasıl yardımcı olabilirim?",
+          "close": "İyi geceler dilerim!",
+          "maxTurns": 8
+        }
+      },
+      "talks": [
+        [
+          "İyi akşamlar, biz iki kişiyiz, oda lazım.",
+          "Çift kişilik oda ne kadar?",
+          "Tamam, onu alıyoruz. Yolculuk çok uzundu.",
+          "Kahvaltı saat kaçta?",
+          "Evet, kahvaltılı olsun lütfen."
+        ],
+        [
+          "Merhaba, rezervasyonum yok. Sorun olur mu?",
+          "Sadece benim için, tek kişilik bir oda.",
+          "Hayır, sabahları bir şey yemiyorum.",
+          "Adım Ana Costa.",
+          "Arabamı nereye bırakabilirim?"
+        ]
+      ]
+    },
+    {
+      "id": "tr-class",
+      "scene": {
+        "id": "tr.test.class",
+        "lang": "tr",
+        "address": "sen",
+        "talk": {
+          "role": "Dil kursundan Sofia",
+          "facts": [
+            "Adım Sofia, Portekizliyim.",
+            "Bir yıldır İzmir'de yaşıyorum.",
+            "Bir restoranda çalışıyorum.",
+            "Kurs pazartesi ve çarşamba günleri saat altıda.",
+            "Öğretmenimizin adı Ayşe Hanım.",
+            "Bruno adında bir köpeğim var.",
+            "Boş zamanımda voleybol oynuyorum."
+          ],
+          "lines": [
+            "Buraya ilk defa mı geliyorsun?",
+            "Nerelisin?",
+            "İzmir'de ne yapıyorsun?",
+            "Kurstan sonra bir şey içelim mi?"
+          ],
+          "unknown": "Maalesef onu bilmiyorum.",
+          "matters": [
+            {
+              "id": "from",
+              "asks": ["nerelisin", "nereden geliyorsun"],
+              "answers": [
+                {
+                  "id": "told",
+                  "phrases": ["faslıyım", "ben * geliyorum", "* dan geliyorum"],
+                  "note": "Karşındaki kişinin nereli olduğunu biliyorsun."
+                }
+              ]
+            },
+            {
+              "id": "job",
+              "asks": ["ne yapıyorsun", "ne iş yapıyorsun"],
+              "answers": [
+                {
+                  "id": "work",
+                  "phrases": ["* çalışıyorum", "* okuyorum"],
+                  "note": "Karşındaki kişinin ne yaptığını biliyorsun."
+                }
+              ]
+            },
+            {
+              "id": "first",
+              "asks": ["ilk defa mı*", "yeni misin"],
+              "answers": [
+                {
+                  "id": "new",
+                  "phrases": ["ilk defa geliyorum", "ilk günüm", "ben yeniyim"],
+                  "note": "Karşındaki kişi kursta yeni."
+                }
+              ]
+            },
+            {
+              "id": "drink",
+              "asks": ["bir şey içelim*"],
+              "answers": [
+                {
+                  "id": "yes",
+                  "phrases": ["iyi fikir", "olur * içelim", "tamam * içelim"],
+                  "note": "Kurstan sonra birlikte bir şey içiyorsunuz.",
+                  "say": "Güzel, kurstan sonra birlikte gidelim."
+                }
+              ]
+            }
+          ],
+          "opening": "Merhaba! Buraya otur istersen, bu sandalye boş.",
+          "close": "Kurs başlıyor. Sonra görüşürüz!",
+          "maxTurns": 8
+        }
+      },
+      "talks": [
+        [
+          "Teşekkürler! Biraz heyecanlıyım.",
+          "Adım Yusuf, Fas'tan geliyorum.",
+          "Öğretmen iyi mi?",
+          "Ben aşçıyım. Sen ne iş yapıyorsun?",
+          "Benim de bir köpeğim var!"
+        ],
+        [
+          "Merhaba, Türkçe kursu burası mı?",
+          "Uzun zamandır mı İzmir'de yaşıyorsun?",
+          "Ben sadece iki haftadır buradayım, kimseyi tanımıyorum.",
+          "Evet, iyi fikir, kurstan sonra vaktim var.",
+          "Hafta sonu ne yapıyorsun?"
+        ]
+      ]
+    },
+    {
+      "id": "tr-market",
+      "scene": {
+        "id": "tr.test.market",
+        "lang": "tr",
+        "address": "siz",
+        "talk": {
+          "role": "Pazarda satıcı",
+          "facts": [
+            "Bir kilo domates 40 lira.",
+            "Bir kilo elma 50 lira.",
+            "Bir parça keçi peyniri 120 lira.",
+            "Elmalar yakındaki bir köyden geliyor.",
+            "Sadece nakit ödeyebilirsiniz.",
+            "Pazar sadece cuma günleri, saat ikiye kadar."
+          ],
+          "lines": [
+            "Domatesler bugün çok güzel.",
+            "Peyniri tatmak ister misiniz?",
+            "Başka bir şey ister misiniz?",
+            "Poşet lazım mı?"
+          ],
+          "total": "Hepsi 90 lira.",
+          "totalOf": ["tomatoes", "apples"],
+          "unknown": "Maalesef onu bilmiyorum.",
+          "matters": [
+            {
+              "id": "order",
+              "asks": [],
+              "many": true,
+              "answers": [
+                {
+                  "id": "tomatoes",
+                  "phrases": ["bir kilo domates*"],
+                  "note": "Karşındaki kişi bir kilo domates alıyor.",
+                  "price": "Bir kilo domates 40 lira."
+                },
+                {
+                  "id": "apples",
+                  "phrases": ["bir kilo elma*"],
+                  "note": "Karşındaki kişi bir kilo elma alıyor.",
+                  "price": "Bir kilo elma 50 lira."
+                },
+                {
+                  "id": "cheese",
+                  "phrases": ["peyniri alıyorum", "peynir alayım", "bir parça peynir*"],
+                  "note": "Karşındaki kişi bir parça keçi peyniri alıyor.",
+                  "price": "Bir parça keçi peyniri 120 lira."
+                }
+              ]
+            },
+            {
+              "id": "taste",
+              "asks": ["tatmak ister*"],
+              "answers": [
+                {
+                  "id": "yes",
+                  "phrases": ["tadabilir*", "tatmak istiyorum"],
+                  "note": "Karşındaki kişi peyniri tadıyor.",
+                  "say": "Tabii, buyurun, bir parça tadın."
+                }
+              ]
+            },
+            {
+              "id": "bag",
+              "asks": ["poşet lazım*", "poşet ister*"],
+              "after": ["order"],
+              "answers": [
+                {
+                  "id": "no",
+                  "phrases": ["poşet istemiyorum", "poşet lazım değil", "çantam var"],
+                  "note": "Karşındaki kişi poşet istemiyor.",
+                  "say": "Peki, poşetsiz olsun."
+                },
+                {
+                  "id": "yesbag",
+                  "phrases": ["poşet lütfen", "bir poşet *"],
+                  "note": "Karşındaki kişi poşet istiyor.",
+                  "say": "Tabii, buyurun, poşetiniz."
+                }
+              ]
+            },
+            {
+              "id": "more",
+              "asks": ["başka bir şey*", "başka bir arzu*"],
+              "answers": [],
+              "after": ["order"]
+            }
+          ],
+          "opening": "Günaydın, hoş geldiniz! Ne istersiniz?",
+          "close": "Teşekkür ederim, haftaya görüşürüz!",
+          "maxTurns": 8
+        }
+      },
+      "talks": [
+        [
+          "Merhaba! Çilek var mı?",
+          "Yazık. Elma ne kadar?",
+          "Bir kilo lütfen. Oğlum için kek yapıyorum.",
+          "Hayır, başka bir şey istemiyorum.",
+          "Evet, bir poşet lütfen."
+        ],
+        [
+          "Günaydın, domatesler buradan mı?",
+          "İki kilo domates alıyorum.",
+          "Peynir güzel görünüyor, tadabilir miyim?",
+          "Mmm, büyükannemin peyniri gibi!",
+          "Telefonla ödeyebilir miyim?"
+        ]
+      ]
+    }
+  ]
+}
