@@ -495,7 +495,7 @@ describe('the operator screen is gated', () => {
     assert.ok(ancestors !== null, 'routes/super/explanations.tsx is not registered in app/routes.ts at all');
     assert.deepEqual(
       ancestors,
-      ['routes/_super.tsx'],
+      ['routes/_doc.tsx', 'routes/_super.tsx'],
       `the moderation screen sits under ${ancestors?.join(' > ')}. Only \`_super\` carries the superadmin check.`,
     );
   });

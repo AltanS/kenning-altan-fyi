@@ -33,7 +33,7 @@ describe('activeTabHref', () => {
   });
 
   it('lights Notebook for what the reader has kept', () => {
-    for (const path of ['/history', '/saved', '/notes', '/notes/abc', '/lists', '/lists/abc']) {
+    for (const path of ['/history', '/saved', '/notes', '/notes/abc']) {
       assert.equal(activeTabHref(path), '/history', path);
     }
   });
@@ -51,10 +51,10 @@ describe('activeTabHref', () => {
 });
 
 describe('activeNavigationHref', () => {
-  it('lights the row of a screen that has one, and the longest match wins', () => {
-    assert.equal(activeNavigationHref('/explain'), '/explain');
-    assert.equal(activeNavigationHref('/explanations/abc-123'), '/explanations');
-    assert.equal(activeNavigationHref('/lists/abc'), '/lists');
+  it('lights the row of a screen that has one', () => {
+    assert.equal(activeNavigationHref('/settings'), '/settings');
+    assert.equal(activeNavigationHref('/account'), '/account');
+    assert.equal(activeNavigationHref('/super/llm'), '/super');
   });
 
   it('lights the place of a screen that has no row', () => {

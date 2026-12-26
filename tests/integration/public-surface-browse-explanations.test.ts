@@ -11,7 +11,7 @@
  *   for. So the check is structural first and behavioural second.
  *
  * FOUR LINKS, AND THE LAST ONE IS THE HONESTY CHECK
- *   Link one: each file sits under `routes/_public.tsx` and under no other
+ *   Link one: each file sits under `routes/_public.tsx` in `routes/_doc.tsx` and under no other
  *   layout, asserted by walking the real config rather than by reading it.
  *   Link two: nothing in that chain above the pages themselves could refuse an
  *   anonymous caller, and neither page exports a `middleware`.
@@ -42,6 +42,7 @@ import { closePool, getRawDb, poolInitialized } from '../../drizzle/db';
 import { explanationAuthorship, explanations, users } from '../../drizzle/schema';
 import { authMiddleware } from '../../app/middleware/auth';
 import { SIGN_IN_PATH } from '../../app/lib/auth/paths';
+import * as documentLayoutModule from '../../app/routes/_doc';
 import * as publicLayoutModule from '../../app/routes/_public';
 import * as browseListModule from '../../app/routes/browse.explanations';
 import * as browseDetailModule from '../../app/routes/browse.explanations.$id';
@@ -50,13 +51,17 @@ const DB_HOST = process.env.DB_HOST;
 
 const db = getRawDb();
 
-/** The layout the two pages are expected to sit under, and nothing else. */
+/** The layout of every page that the server writes. It has no gate, and the chain below proves it. */
+const DOCUMENT_LAYOUT_FILE = 'routes/_doc.tsx';
+
+/** The layout the two pages are expected to sit under inside it, and nothing else. */
 const PUBLIC_LAYOUT_FILE = 'routes/_public.tsx';
 
 const BROWSE_ROUTE_FILES = ['routes/browse.explanations.tsx', 'routes/browse.explanations.$id.tsx'];
 
 /** The chain a request walks through, named the way `app/routes.ts` names it. */
 const CHAIN_MODULES = [
+  { file: DOCUMENT_LAYOUT_FILE, module: documentLayoutModule },
   { file: PUBLIC_LAYOUT_FILE, module: publicLayoutModule },
   { file: 'routes/browse.explanations.tsx', module: browseListModule },
   { file: 'routes/browse.explanations.$id.tsx', module: browseDetailModule },
@@ -204,7 +209,7 @@ describe('the public browse pages stay public', () => {
       assert.ok(ancestors !== null, `${file} is not registered in app/routes.ts at all, so nothing serves it.`);
       assert.deepEqual(
         ancestors,
-        [PUBLIC_LAYOUT_FILE],
+        [DOCUMENT_LAYOUT_FILE, PUBLIC_LAYOUT_FILE],
         `${file} sits under ${ancestors?.join(' > ')} rather than under ${PUBLIC_LAYOUT_FILE} alone. Any layout ` +
           'in front of a public browse page can redirect, and a public section a stranger cannot open is not a ' +
           'public section.',

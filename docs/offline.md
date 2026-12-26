@@ -1,66 +1,77 @@
-# Offline shell (`public/sw.js`)
+# The static app and its service worker
 
-## How it works
+Every path in `APP_PATHS` (`app/lib/shell/contract.ts`) is one static document. The
+same bytes go out for every address, language and reader. Everything a screen
+shows comes from the device. All other pages are written by the server.
 
-- `pnpm build` runs `scripts/build-precache.ts` after `react-router build`. It
-  writes `build/client/precache.json`, a list of every hashed file plus the
-  icons, fonts and manifest. It also writes a stamp into `build/client/sw.js`.
-- `routeDiscovery: { mode: 'initial' }` makes the route manifest a hashed file.
-- On install the worker downloads every listed file, then the signed-out
-  `/offline` page. Any failure fails the install and the old worker keeps
-  serving. It also fails if `/offline` loads a file that is not on the list.
-- A navigation waits four seconds for the network (1.5 s while the network is
-  known to be down). On failure it redirects to `/offline?next=<path>`. The
-  `/offline` page itself comes from the cache first, with no network wait.
-- The offline page does not trust `navigator.onLine`. It asks `/api/build` with
-  a 2.5 s limit. If the server answers, it does a full page load of `next`. If
-  not, it navigates client-side, and each screen's own client loader decides
-  what to show. A search then falls back to the device dictionary.
-- A route data (`.data`) request waits 15 s, or 3 s for a minute after a
-  failure. Its network error is what the client loaders read as "offline".
-- Route data (`.data`) and `/api/*` are never cached. Only `/offline` is.
-- `server.ts` serves `sw.js` and `precache.json` with `Cache-Control: no-cache`.
+## The build
 
-## When the session ends
+- `pnpm build` ends with `scripts/after-build.ts`. It moves the document to
+  `build/shell.html`, writes its digest, script hashes and stamp to
+  `build/shell.json`, the list of files to `build/client/precache.json`, and the
+  same facts into `build/client/sw.js`.
+- `precache.json` holds no file over 1 MB and nothing from `/packs`.
+- The server does not start without these files, or when they do not fit together.
+- The server and the worker decide with one rule, `appPathPattern()`, what an app
+  path is.
 
-An ended session pauses sync. It does not remove features or data.
+## The worker
 
-- The signed-in hint (`kenning-signed-in-hint` in localStorage) is
-  `{ userId, pause? }`. Only an explicit sign-out clears it.
-- A 401 on a sync request records `pause: expired`, and a 412 records
-  `pause: other-account`. Either one drops the sync session, and the app sends
-  that request once, not again on every focus, `online` event or local edit.
-- The offline shell stays complete: the sidebar, the tabs, lists, favourites and
-  history all keep working from the device.
-- While the pause is `expired` and the browser is online, a ribbon says
-  "Sync is paused" and links to `/sign-in?next=`. Offline it says nothing.
-- A root answer that names nobody is never read as an expired session, because
-  the cached `/offline` page is signed out on purpose. The pause comes from the
-  server refusing a request.
-- The root `clientLoader` marks its fallback answers `isOfflineFallback: true`.
-  They carry the hint's own id, so they never confirm the hint.
+- An app screen always comes from the cache. The network is not asked.
+- The install is all or nothing. A missing file, a redirect or a document of
+  another build fails it, and the worker of before goes on.
+- A newer worker waits until every tab is closed. Open tabs keep their build.
+- A server page waits four seconds for the network, then the reader lands on
+  `/offline?next=<path>`.
+- Nothing under `/api/`, no route data and no server page is ever kept.
+- A pack in `packs-v1` is answered from there. The worker never writes to it.
 
-## Caches
+| Cache | Holds |
+|-------|-------|
+| `static-v4` | Files with a hash in the name. Old ones go when a worker activates. |
+| `shell-<stamp>` | The document, one per build. |
+| `sw-meta` | The install record: stamp, time, count, the last two lists. |
+| `packs-v1` | Language packs. The app writes it, and only the reader deletes them. |
 
-| Name | Holds |
-|------|-------|
-| `static-v4` | Hashed build files. Old ones are pruned on activate. |
-| `shell-<stamp>` | The `/offline` page, one per build. |
-| `sw-meta` | The install record: stamp, time, count, last two lists. |
+## From one build to the next
+
+- A tab of the build before the static app asks for route data. The server answers
+  with "load the document again", after 1.5 seconds. That build writes to IndexedDB
+  after a tap, and a reload at once loses the write (`request-rules.server.ts`).
+- A start whose scripts do not arrive loads itself again after 1, 3 and then every
+  10 seconds (`start-rescue.ts`).
+- The new store copies the old database `translate-primary` and never changes it.
+- An old address goes to the screen that took over: `APP_REDIRECTS`.
+
+## The policy
+
+- The document has an enforced Content-Security-Policy with the hashes of its own
+  inline scripts. A server page has one with a nonce.
+- A worker takes its policy from its own file, so everything under `/assets` has
+  one too. The engines need `script-src 'self' 'wasm-unsafe-eval'`, `worker-src
+  'self' blob:` and `connect-src 'self'`. None of them needs `'unsafe-eval'`.
+- Every answer has `Document-Isolation-Policy`, also one from the worker. The
+  engines need it for more than one thread.
+
+## Typed text
+
+It lives in the address fragment, `/#q=Haus&from=de&to=tr`, which a browser never
+sends. An old `/?q=Haus` link reaches the server once, on a device without the
+worker. The server does not log it, and the document's `Referrer-Policy` keeps it out
+of every later request.
 
 ## Roll back
 
-Swap in the kill worker and redeploy:
+Swap in the kill worker and deploy again:
 
 ```bash
 cp docs/sw-kill.js build/client/sw.js
 ```
 
-Each device installs it, empties all caches and reloads once. It does not
-unregister itself. The app registers `/sw.js` on every load, so an unregistered
-worker would reinstall and reload forever. Ship the real worker to leave.
+Each device installs it, empties every cache except `packs-*`, and reloads once. It
+does not unregister itself: the app registers `/sw.js` on every load, so it would
+come back and reload for ever. Ship the real worker to leave.
 
 ## Check it
 
-`scripts/offline-check/run.sh` runs seven offline scenarios in Chromium.
-`--only S1,S6` runs some. See its README.
+`scripts/offline-check` still drives the app of before the static document.

@@ -19,15 +19,29 @@
  * the hint goes first and the cookie last. Signing in ends on a new document.
  *
  * IT GATES NOTHING. It picks which rows a menu shows.
+ *
+ * THE CLOCK COMES WITH IT. Every answer of a server carries its time, also a
+ * failed one, and Practice plans its days with it when the clock of the device is
+ * wrong. A kept answer would carry an old time. So the request goes past the
+ * browser's cache, and the service worker leaves `/api/` alone, which a test holds.
  */
 import { z } from 'zod';
 
 import { readSignedInHint, subscribeSignedInHint } from '#app/lib/auth/signed-in-hint';
+import { serverOffsetOf } from '#app/lib/tutor/schedule/clock';
 import { API_PATHS, type MeAnswer } from './contract';
 
-export type MeState = { status: 'unknown' } | { status: 'known'; user: MeAnswer['user'] };
+type Reader = { status: 'unknown' } | { status: 'known'; user: MeAnswer['user'] };
 
-const UNKNOWN: MeState = { status: 'unknown' };
+interface ServerClock {
+  /** The server's time minus the device's. `null` until a server has answered. */
+  serverOffsetMs: number | null;
+}
+
+export type MeState = Reader & ServerClock;
+
+/** Before the first answer. The server and the first render of a page see this too. */
+export const NOTHING_KNOWN: MeState = { status: 'unknown', serverOffsetMs: null };
 
 const meAnswerSchema: z.ZodType<MeAnswer> = z.object({
   user: z
@@ -39,6 +53,8 @@ const meAnswerSchema: z.ZodType<MeAnswer> = z.object({
 /** What the store needs from the page around it, so a test can stand in for all of it. */
 export interface MePorts {
   fetchMe: () => Promise<Response>;
+  /** The clock of the device. */
+  now: () => number;
   /** Calls back when the browser says the network is there again. Returns a stop function. */
   onOnline: (listener: () => void) => () => void;
   /** Calls back when the hint was cleared, which only a sign-out does. Returns a stop function. */
@@ -50,20 +66,31 @@ export interface MeStore {
   getSnapshot: () => MeState;
 }
 
-async function askServer(fetchMe: MePorts['fetchMe']): Promise<MeState> {
+async function readReader(response: Response): Promise<Reader> {
+  if (!response.ok) return { status: 'unknown' };
   try {
-    const response = await fetchMe();
-    if (!response.ok) return UNKNOWN;
     const answer = meAnswerSchema.safeParse(await response.json());
-    return answer.success ? { status: 'known', user: answer.data.user } : UNKNOWN;
+    return answer.success ? { status: 'known', user: answer.data.user } : { status: 'unknown' };
   } catch {
-    // No network, or a body that is not JSON. Neither says anything about the reader.
-    return UNKNOWN;
+    // Not JSON, for example the page of a proxy. It says nothing about the reader.
+    return { status: 'unknown' };
   }
 }
 
-export function createMeStore({ fetchMe, onOnline, onSignedOut }: MePorts): MeStore {
-  let state: MeState = UNKNOWN;
+async function askServer({ fetchMe, now }: Pick<MePorts, 'fetchMe' | 'now'>): Promise<MeState> {
+  try {
+    const response = await fetchMe();
+    // Before the body: reading it takes time, and that time would count as a wrong clock.
+    const serverOffsetMs = serverOffsetOf({ dateHeader: response.headers.get('date'), deviceNow: now() });
+    return { ...(await readReader(response)), serverOffsetMs };
+  } catch {
+    // No network, so no answer and no time.
+    return NOTHING_KNOWN;
+  }
+}
+
+export function createMeStore({ fetchMe, now, onOnline, onSignedOut }: MePorts): MeStore {
+  let state: MeState = NOTHING_KNOWN;
   let hasStarted = false;
   /** Rises with every question and every sign-out, so a slow old answer cannot replace what came after it. */
   let latestQuestion = 0;
@@ -77,13 +104,19 @@ export function createMeStore({ fetchMe, onOnline, onSignedOut }: MePorts): MeSt
   async function ask(): Promise<void> {
     latestQuestion += 1;
     const question = latestQuestion;
-    const answer = await askServer(fetchMe);
-    if (question === latestQuestion && answer.status === 'known') settle(answer);
+    const answer = await askServer({ fetchMe, now });
+    // The time is right whoever is signed in, so it counts even when the rest of the answer does not.
+    const serverOffsetMs = answer.serverOffsetMs ?? state.serverOffsetMs;
+    if (question === latestQuestion && answer.status === 'known') {
+      settle({ ...answer, serverOffsetMs });
+      return;
+    }
+    if (serverOffsetMs !== state.serverOffsetMs) settle({ ...state, serverOffsetMs });
   }
 
   function forget(): void {
     latestQuestion += 1;
-    settle({ status: 'known', user: null });
+    settle({ status: 'known', user: null, serverOffsetMs: state.serverOffsetMs });
   }
 
   /** The two listeners live as long as the page, like the answer itself. */
@@ -123,6 +156,7 @@ function watchSignOut(listener: () => void): () => void {
 /** The one store of the page. */
 export const meStore: MeStore = createMeStore({
   fetchMe: () => fetch(API_PATHS.me, { headers: { Accept: 'application/json' }, cache: 'no-store' }),
+  now: Date.now,
   onOnline: watchConnection,
   onSignedOut: watchSignOut,
 });

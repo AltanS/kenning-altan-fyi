@@ -10,7 +10,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { APP_PATHS, SERVER_SCREENS } from '#app/lib/shell/contract';
+import { APP_PATHS } from '#app/lib/shell/contract';
 import { readAppFile, serverExportsOf, servedRoutes } from './route-tree';
 
 const APP_LAYOUT = 'routes/_app.tsx';
@@ -48,25 +48,5 @@ describe('the root', () => {
     const source = readAppFile('root.tsx');
     assert.ok(!serverExportsOf(source).includes('loader'));
     assert.doesNotMatch(source, /export\s+(?:async\s+)?(?:function|const)\s+clientLoader\b/);
-  });
-});
-
-describe('the screens that wait for their move into the app', () => {
-  const waiting = servedRoutes().filter((route) => SERVER_SCREENS.includes(route.path));
-
-  it('are all served, outside the app', () => {
-    assert.deepEqual(waiting.map((route) => route.path).toSorted(), SERVER_SCREENS.toSorted());
-    assert.deepEqual(waiting.filter((route) => route.layouts.includes(APP_LAYOUT)), []);
-  });
-
-  it('still need a server. One that does not can move now', () => {
-    const ready = waiting.filter((route) => serverExportsOf(readAppFile(route.file)).length === 0).map((route) => route.path);
-
-    assert.deepEqual(
-      ready,
-      [],
-      `${ready.join(', ')} no longer reads a loader. Take the path out of SERVER_SCREENS in app/lib/shell/contract.ts ` +
-        'and move its route under _app in app/routes.ts.',
-    );
   });
 });

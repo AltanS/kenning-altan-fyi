@@ -1,28 +1,17 @@
 /**
- * A signed-out visitor on `/entry/:headwordId` is sent to the sign-in page
- * (M184 spec 03).
+ * A visitor on an old `/entry/:headwordId` address starts no paid work, and the
+ * account gate still tells a stranger from a reader.
  *
- * WHY THIS IS CHECKED EXPLICITLY RATHER THAN ASSUMED
- *   The entry page enqueues enrichment too: it calls the same
- *   `resolveTriggeredPanel` the search screen calls, with the same arguments.
- *   If entry pages had stayed public the hole would simply have moved from
- *   `/?q=<word>` to `/entry/<id>`, and every other case in this milestone would
- *   still be green. The first draft of the spec left this implicit. It is not
- *   implicit here.
+ * WHAT IS LEFT OF THE FIRST CLAIM
+ *   The entry page enqueued enrichment through the same trigger as the search
+ *   screen, so it sat behind `authMiddleware`. It is not served any more: the
+ *   address is an app path that sends the browser to `/`. So the claim is that
+ *   nothing with a server half answers it, read off the real `app/routes.ts`.
  *
- * WHAT IT ACTUALLY DRIVES, AND WHY NOT THE LOADER
- *   The refusal is not in `entry.$headwordId.tsx`. It is `authMiddleware`,
- *   carried by the pathless `_app.gated` layout the route is nested under, and
- *   middleware runs before any loader. Calling the entry loader directly would
- *   therefore prove nothing at all: it would answer happily, exactly as it does
- *   in production AFTER the middleware has admitted the caller.
- *
- *   So the claim is a chain, and both links are checked. Link one: the route is
- *   nested under the gated layout, asserted by walking the real `app/routes.ts`
- *   config rather than by reading it. Link two: that layout's middleware
- *   refuses an anonymous request and admits a real invited session, asserted by
- *   running it. Neither half alone is the claim, and a change that breaks
- *   either one turns this case red.
+ * WHY THE GATE IS STILL RUN HERE
+ *   `authMiddleware` has no route in `app/routes.ts` left, and the unlinked
+ *   screens still name it. Whoever links one again trusts it to refuse a request
+ *   without a session and to admit a real one.
  *
  * ISOLATION
  *   One account and one invite, from the shared fixture, removed in `after()`.
@@ -39,36 +28,20 @@ import type { RouteConfigEntry } from '@react-router/dev/routes';
 import routes from '../../app/routes';
 import { closePool, poolInitialized } from '../../drizzle/db';
 import { authMiddleware } from '../../app/middleware/auth';
+import * as redirects from '../../app/routes/redirects';
 import { SIGN_IN_PATH } from '../../app/lib/auth/paths';
 import { createTestUserSession, type TestUserSession } from '../fixtures/user-session';
 
 const DB_HOST = process.env.DB_HOST;
 
-/** The layout file that carries the gate, and the route that must sit under it. */
-const GATED_LAYOUT_FILE = 'routes/_app.gated.tsx';
 const ENTRY_ROUTE_FILE = 'routes/entry.$headwordId.tsx';
+const ENTRY_ADDRESS = '/entry/:headwordId';
 
 let session: TestUserSession | null = null;
 
-/** One route entry of the real config, as `@react-router/dev/routes` builds it. */
-/**
- * Every descendant file of the first entry with this file, at any depth.
- *
- * It walks the REAL config that `app/routes.ts` exports, in the shape
- * `@react-router/dev/routes` builds, so there is no second description of the
- * routing tree here to fall out of step with the first.
- */
-function filesUnder(entries: readonly RouteConfigEntry[], file: string): string[] {
-  for (const entry of entries) {
-    if (entry.file === file) return collectFiles(entry.children ?? []);
-    const found = filesUnder(entry.children ?? [], file);
-    if (found.length > 0) return found;
-  }
-  return [];
-}
-
-function collectFiles(entries: readonly RouteConfigEntry[]): string[] {
-  return entries.flatMap((entry) => [entry.file, ...collectFiles(entry.children ?? [])]);
+/** Every entry of the real config, at any depth. */
+function flat(entries: readonly RouteConfigEntry[]): RouteConfigEntry[] {
+  return entries.flatMap((entry) => [entry, ...flat(entry.children ?? [])]);
 }
 
 /**
@@ -120,18 +93,21 @@ after(async () => {
   await closePool();
 });
 
-describe('the entry page is gated', () => {
-  it('is nested under the layout that carries the gate', { skip: !DB_HOST ? 'DB_HOST not set' : false }, () => {
-    const gated = filesUnder(routes, GATED_LAYOUT_FILE);
+describe('an old entry address', () => {
+  it('is answered by a redirect in the browser, and the page behind it is served nowhere', { skip: !DB_HOST ? 'DB_HOST not set' : false }, () => {
+    const served = flat(routes);
 
-    assert.ok(
-      gated.includes(ENTRY_ROUTE_FILE),
-      `${ENTRY_ROUTE_FILE} is not nested under ${GATED_LAYOUT_FILE} in app/routes.ts, so it inherits no gate. ` +
-        'It enqueues enrichment through the same shared trigger the search screen uses, so a public entry page ' +
-        `moves the hole rather than closing it. Files currently gated: ${gated.join(', ')}`,
+    assert.deepEqual(
+      served.filter((entry) => entry.file === ENTRY_ROUTE_FILE),
+      [],
+      `${ENTRY_ROUTE_FILE} is served again. It enqueues enrichment, so it needs a gate in front of it.`,
     );
+    assert.deepEqual(served.filter((entry) => entry.path === ENTRY_ADDRESS).map((entry) => entry.file), ['routes/redirects.tsx']);
+    assert.equal('loader' in redirects || 'action' in redirects, false, 'the redirect runs on the server now');
   });
+});
 
+describe('the account gate', () => {
   it('refuses an anonymous request with a redirect to sign in', { skip: !DB_HOST ? 'DB_HOST not set' : false }, async () => {
     const outcome = await runGate(null);
 

@@ -1,5 +1,7 @@
 import { type RouteConfig, route, layout, index } from '@react-router/dev/routes';
 
+import { APP_REDIRECTS } from './lib/shell/contract';
+
 export default [
   // =============================================================================
   // Public Routes (No Auth Required)
@@ -196,24 +198,8 @@ export default [
     // Where the service worker sends a server page that it could not reach.
     route('/offline', 'routes/offline.tsx'),
 
-    // The earlier screens that never had a server loader. They read the device's
-    // own store, and they stay until Practice and Notebook have taken over what
-    // they do. Then `redirects.tsx` answers their paths.
-    route('/lists', 'routes/lists.tsx'),
-    route('/lists/:listId', 'routes/lists.$listId.tsx'),
-    route('/lists/:listId/review', 'routes/lists.$listId.review.tsx'),
-    // The daily nudge's session. The three words it picks come from ANY list,
-    // so there is no list id to hang them off: the entry ids travel in
-    // `?entries=`, and the screen resolves them against the device's own store.
-    route('/review', 'routes/review.tsx'),
-    route('/favourites', 'routes/favourites.tsx'),
-    // Favourites come from the device and the rest of the deck from
-    // `/api/quiz-deck`, so offline it is a shorter deck, not an error.
-    route('/quiz', 'routes/quiz.tsx'),
-
-    // Every other old app path (`APP_REDIRECTS` of the contract).
-    route('/search', 'routes/redirects.tsx'),
-    route('/translate', 'routes/redirects.tsx', { id: 'redirects-translate' }),
+    // Every old app path. One file answers them all, so each needs an id.
+    ...Object.keys(APP_REDIRECTS).map((path) => route(path, 'routes/redirects.tsx', { id: `redirect ${path}` })),
   ]),
 
   // =============================================================================
@@ -236,27 +222,6 @@ export default [
       // Attribution is a licence obligation, so it has to be readable by anybody
       // who can see the data, and that is everybody now.
       route('/attribution', 'routes/attribution.tsx'),
-
-      // TRANSITION, from here to the end of this layout: the old screens that
-      // still read a loader (`SERVER_SCREENS` of the contract). Whoever removes
-      // the loader moves the route up under `_app`.
-      //
-      // `/translate` STAYS OUTSIDE THE GATED BLOCK. Its own loader decides per
-      // request: an empty `q` without an account goes to `/welcome`, any other
-      // `q` to `/sign-in?next=`. Behind the gate a stranger who opens the app
-      // would land on a sign-in form instead of the front door.
-      layout('routes/_app.gated.tsx', { id: '_app_gated' }, [
-        route('/explain', 'routes/explain.tsx'),
-        // What this reader has asked, and one page per question (M198). The rows
-        // live in `explanation_asks`, which carries the reader; the ANSWERS live
-        // in the readerless `explanations` ledger. The gate is doing real work
-        // here: these rows are free text a person typed.
-        route('/explanations', 'routes/explanations.tsx'),
-        route('/explanations/:id', 'routes/explanations.$id.tsx'),
-        route('/entry/:headwordId', 'routes/entry.$headwordId.tsx'),
-        route('/rooms', 'routes/rooms.tsx'),
-        route('/rooms/:id', 'routes/rooms.$id.tsx'),
-      ]),
     ]),
 
     // ── The account doors (M191/03) ──────────────────────────────────────
@@ -276,18 +241,6 @@ export default [
     ]),
 
     layout('routes/_public.tsx', { id: '_public' }, [
-      // The front door (M199). One card: what this product does, then the two
-      // doors. It is in `_public` and not in the app shell on purpose, and that
-      // is the whole change: a stranger used to be handed the sidebar, the
-      // language bar, the mode switch and the input card, and could operate none
-      // of them. This layout has no navigation at all, so there is nothing on
-      // screen here that refuses the reader looking at it.
-      //
-      // ITS LOADER SENDS A SIGNED-IN READER TO `/`. It refuses nobody: it
-      // answers a question the reader has already finished, exactly as
-      // `/sign-in` and `/sign-up` do.
-      route('/welcome', 'routes/welcome.tsx'),
-
       // The three legal documents, all under `/legal/` rather than at the root.
       // One prefix keeps them together in a sitemap, in a footer and in a link
       // somebody pastes into a support thread, and it leaves the root namespace
@@ -300,17 +253,14 @@ export default [
       route('/legal/terms', 'routes/legal/terms.tsx'),
 
       // The public browse section (M200): answered questions anyone may read,
-      // signed in or not. It is in `_public` rather than in the app shell for the
-      // reason `/welcome` is: the shell's sidebar offers lists, favourites and
-      // history, every one of them a dead end for a stranger. The two doors sit
-      // in the page's own body instead.
+      // signed in or not. It is in `_public` and not in the app shell: a stranger who
+      // follows a shared link came to read one answer.
       //
       // ABOVE THE CATCH-ALL, because `route('*')` below matches everything and a
       // route registered after it never runs.
       //
-      // `:id` HERE IS `explanations.id`, a different id space from the private
-      // `/explanations/:id`, which addresses the reader's own ask log. The file
-      // names differ by the `browse.` prefix on purpose.
+      // `:id` HERE IS `explanations.id`. The old `/explanations/:id` was the id of a
+      // reader's own question, a different id space.
       route('/browse/explanations', 'routes/browse.explanations.tsx'),
       route('/browse/explanations/:id', 'routes/browse.explanations.$id.tsx'),
 

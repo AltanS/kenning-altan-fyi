@@ -12,12 +12,19 @@
  * server data. And route data for `root` on any page, because the root route of
  * this build has no loader, so only an older build can ask for it.
  *
- * PURE. `server.ts` writes the headers.
+ * A FORM OF AN OLD TAB GETS IT TOO. The old Settings screen posted to the server,
+ * and no app path has an action any more. The hint shows the reader today's
+ * screen instead of an error page. The form has to be sent again there.
+ *
+ * PURE. `request-rules.server.ts` writes the headers.
  */
 import { isAppPath } from './contract';
 
 /** Single fetch writes the route ids it wants into this parameter. */
 const ROUTES_PARAMETER = '_routes';
+
+/** What React Router sends for route data: a GET for a loader, a POST for an action. */
+const ROUTE_DATA_METHODS: ReadonlySet<string> = new Set(['GET', 'POST']);
 
 /** The route id that only an older build asks for. */
 const OLD_ROOT = 'root';
@@ -56,7 +63,7 @@ export interface RequestAddress {
  * @returns The page's path with its own query, or `null` when the request is not one that gets the hint.
  */
 export function reloadTarget({ method, path, search }: RequestAddress): string | null {
-  if (method !== 'GET') return null;
+  if (!ROUTE_DATA_METHODS.has(method)) return null;
   const page = pageOfDataPath(path);
   if (page === null) return null;
 

@@ -31,6 +31,9 @@
  *   files does not promise that to any module. Zod keeps its settings on this
  *   global, and a test holds the name.
  *
+ *   RESCUE. In the app document only: a start that fails tries again. See
+ *   `start-rescue.ts`.
+ *
  * EVERY PART SURVIVES A BROWSER THAT BLOCKS STORAGE. Reading `localStorage` can
  * throw there, and a thrown error in the first part would lose the other two.
  *
@@ -39,6 +42,7 @@
  */
 import { LANGUAGE_COOKIE, SUPPORTED_LANGUAGES, DEFAULT_LANGUAGE } from '#app/i18n/language-prefs';
 import { STORAGE_KEYS } from './contract';
+import { START_RESCUE } from './start-rescue';
 
 export const HEAD_SCRIPT = `(function () {
   var root = document.documentElement;
@@ -83,7 +87,11 @@ export const HEAD_SCRIPT = `(function () {
     document.cookie = '${LANGUAGE_COOKIE}=' + chosen + '; path=/; max-age=31536000; SameSite=Lax';
     try { localStorage.setItem(${JSON.stringify(STORAGE_KEYS.uiLanguage)}, chosen); } catch (e) {}
   }
-  if (!served) root.lang = chosen;
+  if (!served) {
+    root.lang = chosen;
+    rescueStart();
+  }
+  function rescueStart() {${START_RESCUE}}
 
   window.__zod_globalConfig = { jitless: true };
 

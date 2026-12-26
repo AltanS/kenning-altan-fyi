@@ -7,6 +7,13 @@
     "privacy": "Datenschutz",
     "terms": "Nutzungsbedingungen"
   },
+  "error": {
+    "notFoundTitle": "404",
+    "notFoundBody": "Diese Seite gibt es nicht.",
+    "failedTitle": "Etwas ist schiefgegangen",
+    "failedBody": "Die Seite konnte nicht geladen werden. Versuch es gleich noch einmal.",
+    "back": "Zur Startseite"
+  },
   "meta": {
     "imprintTitle": "Impressum",
     "privacyTitle": "Datenschutzerklärung",

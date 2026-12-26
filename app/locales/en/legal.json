@@ -7,6 +7,13 @@
     "privacy": "Privacy",
     "terms": "Terms"
   },
+  "error": {
+    "notFoundTitle": "404",
+    "notFoundBody": "This page does not exist.",
+    "failedTitle": "Something went wrong",
+    "failedBody": "The page could not be loaded. Try again in a moment.",
+    "back": "Back to the start page"
+  },
   "meta": {
     "imprintTitle": "Imprint",
     "privacyTitle": "Privacy Policy",
