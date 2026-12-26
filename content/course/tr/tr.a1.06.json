@@ -379,5 +379,5 @@
     }
   ],
   "triggers": {"slots": ["abl.sg"], "words": []},
-  "checks": ["schema", "keys", "forms", "zemberek"]
+  "checks": ["schema", "keys", "forms", "vocabulary", "zemberek"]
 }

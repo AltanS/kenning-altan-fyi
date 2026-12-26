@@ -51,7 +51,7 @@
     "tr.past.person",
     "tr.past.present-form"
   ],
-  "vocab": ["yesterday", "start", "finish", "get-up", "early", "buy", "come", "why", "cinema", "glass.drink", "night", "evening"],
+  "vocab": ["yesterday", "start", "finish", "get-up", "early", "buy", "lesson", "why", "cinema", "glass.drink", "night", "evening"],
   "items": [
     {
       "id": "tr.a1.11.01", "type": "choose",

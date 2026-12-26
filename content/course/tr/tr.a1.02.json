@@ -374,5 +374,5 @@
     }
   ],
   "triggers": {"slots": ["be.1sg", "be.2sg", "be.3sg", "be.1pl", "be.2pl", "be.3pl"], "words": ["değil"]},
-  "checks": ["schema", "keys", "forms", "zemberek"]
+  "checks": ["schema", "keys", "forms", "vocabulary", "zemberek"]
 }

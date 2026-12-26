@@ -51,7 +51,7 @@
     "tr.question.missing",
     "tr.question.place"
   ],
-  "vocab": ["what", "who", "where", "live.reside", "do", "look-for", "cold.adj"],
+  "vocab": ["hotel", "what", "who", "where", "live.reside", "do", "look-for", "cold.adj"],
   "items": [
     {
       "id": "tr.a1.07.01", "type": "choose",

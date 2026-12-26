@@ -51,7 +51,7 @@
     "tr.soft.consonant",
     "tr.case.acc-dat-mix"
   ],
-  "vocab": ["look-for", "see", "film", "love", "open.verb", "market", "tomato", "clock", "tree", "know.person", "watch-tv", "apple"],
+  "vocab": ["door", "see", "film", "love", "open.verb", "market", "tomato", "clock", "tree", "know.person", "watch-tv", "apple"],
   "items": [
     {
       "id": "tr.a1.08.01", "type": "choose",
@@ -387,5 +387,5 @@
     }
   ],
   "triggers": {"slots": ["acc.sg"], "words": []},
-  "checks": ["schema", "keys", "forms", "zemberek"]
+  "checks": ["schema", "keys", "forms", "vocabulary", "zemberek"]
 }
