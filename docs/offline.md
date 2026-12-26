@@ -82,7 +82,13 @@ of every later request.
   (`app/lib/store/left-over.ts`): no account takes them over by itself. Each
   account that signs in is asked once. Settings can add, show and delete them.
 - When the account was deleted on another device, `GET /api/me` says so with
-  `goneUserId`, and the words are left over here too.
+  `goneUserId`, and the words are left over here too. The app says so in one row at
+  the top. The mark `kenning-account-gone` keeps it there until the reader closes it,
+  deletes the words, or signs in.
+- An open tab hears that its session has ended (password changed, account deleted)
+  from the sync that a visit starts: the reader comes back to the tab, or opens
+  Settings, the account or the notebook. At most once a minute, never while the tab is
+  hidden, and not at all without a session (`app/lib/sync/scheduler.ts`).
 - What a guest writes who never had an account goes to the first account that
   signs in, without a question.
 - Rows of the old build go to an account only when nobody else can have written

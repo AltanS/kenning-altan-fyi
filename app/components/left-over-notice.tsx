@@ -9,37 +9,40 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Info } from 'lucide-react';
 
+import { countsPhrase } from '#app/components/reader-counts-text';
 import { sayNoPlace } from '#app/components/say-no-place';
 import { RIBBON_CLASSES } from '#app/components/sync-paused-ribbon';
 import { Button } from '#app/components/ui/button';
-import { countWords, useLeftOver } from '#app/hooks/use-left-over';
+import { addUp, useLeftOver } from '#app/hooks/use-left-over';
 import { useSignedInHint } from '#app/hooks/use-signed-in-hint';
 import { reportError } from '#app/lib/report-error';
+import type { ReaderCounts } from '#app/lib/store/reader-counts';
 import { leftOverWords } from '#app/lib/sync/client/left-over-words';
 import { cn } from '#app/lib/utils';
 
 export interface LeftOverNoticeViewProps {
-  /** 0: no word, but notes or lists. */
-  words: number;
+  counts: ReaderCounts;
   hasFailed: boolean;
   isBusy: boolean;
   onAdd: () => void;
   onLeave: () => void;
 }
 
-export function LeftOverNoticeView({ words, hasFailed, isBusy, onAdd, onLeave }: LeftOverNoticeViewProps) {
-  const { t } = useTranslation();
+export function LeftOverNoticeView({ counts, hasFailed, isBusy, onAdd, onLeave }: LeftOverNoticeViewProps) {
+  const { t, i18n } = useTranslation();
+  const { t: tSettings } = useTranslation('settings');
+  const { what, count } = countsPhrase({ counts, t: tSettings, language: i18n.language });
   return (
     <output className={cn(RIBBON_CLASSES, 'flex-wrap py-1.5')}>
       <Info className="h-4 w-4 shrink-0 text-brand-ink" aria-hidden="true" />
       <span className="min-w-0 flex-1 basis-60">
-        {words > 0 ? t('leftOver.ask', { count: words }) : t('leftOver.askOther')} {hasFailed && t('leftOver.failed')}
+        {count > 0 ? t('leftOver.ask', { what, count }) : t('leftOver.askOther')} {hasFailed && t('leftOver.failed')}
       </span>
       <Button type="button" size="sm" variant="outline" className="h-11 shrink-0 sm:h-7" pending={isBusy} onClick={onAdd}>
-        {t('leftOver.add', { count: words })}
+        {t('leftOver.add', { count })}
       </Button>
       <Button type="button" size="sm" variant="outline" className="h-11 shrink-0 sm:h-7" disabled={isBusy} onClick={onLeave}>
-        {t('leftOver.leave', { count: words })}
+        {t('leftOver.leave', { count })}
       </Button>
     </output>
   );
@@ -72,7 +75,7 @@ export function LeftOverNotice() {
 
   return (
     <LeftOverNoticeView
-      words={countWords(asked)}
+      counts={addUp(asked)}
       hasFailed={hasFailed}
       isBusy={isBusy}
       onAdd={() => void run(async () => sayNoPlace(await leftOverWords.add(answer), t))}

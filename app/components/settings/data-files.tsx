@@ -3,6 +3,7 @@ import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
 
 import { runWrite } from '#app/components/notebook/undo-toast';
+import { countParts } from '#app/components/reader-counts-text';
 import { Button } from '#app/components/ui/button';
 import { reportError } from '#app/lib/report-error';
 import { BackupError } from '#app/lib/store/backup';
@@ -16,14 +17,10 @@ export interface DeviceFiles {
 }
 
 /** "2 words, 1 list". Empty when there is nothing to count. */
-function countsText({ words, lists, notes, answers }: ReaderCounts, t: TFunction<'settings'>): string {
-  const parts = [
-    { count: words, text: t('countWords', { count: words }) },
-    { count: lists, text: t('countLists', { count: lists }) },
-    { count: notes, text: t('countNotes', { count: notes }) },
-    { count: answers, text: t('countAnswers', { count: answers }) },
-  ];
-  return parts.flatMap(({ count, text }) => (count > 0 ? [text] : [])).join(', ');
+function countsText(counts: ReaderCounts, t: TFunction<'settings'>): string {
+  return countParts(counts, t)
+    .map(({ text }) => text)
+    .join(', ');
 }
 
 /** Stays on the page and is no toast, because the reader may want to read the numbers twice. */

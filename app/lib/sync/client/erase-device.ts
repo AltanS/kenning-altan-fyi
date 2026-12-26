@@ -13,6 +13,7 @@ import { STORAGE_KEYS } from '#app/lib/shell/contract';
 import { wipeDeviceStore } from '#app/lib/store/app-device';
 import { forgetDatabases } from '#app/lib/store/databases';
 import { clearSyncSession } from '#app/lib/sync/sync-session';
+import { forgetAccountGone } from './gone-account';
 import { withSyncLock } from './lock';
 import { owesSignOut, signOutOrOwe } from './owed-sign-out';
 
@@ -42,6 +43,7 @@ export async function eraseDevice({ wipe = () => wipeDeviceStore(), fetch }: Era
     const keys = Array.from({ length: localStorage.length }, (_none, index) => localStorage.key(index) ?? '');
     for (const key of keys.filter((name) => name.startsWith(OLD_SYNC_KEYS))) localStorage.removeItem(key);
     forgetDatabases();
+    forgetAccountGone();
     clearSignedInHint();
     if (mayHaveCookie) await signOutOrOwe(fetch);
   });
