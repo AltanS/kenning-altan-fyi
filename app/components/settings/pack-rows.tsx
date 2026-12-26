@@ -1,0 +1,196 @@
+import { Check } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+
+import { runWrite } from '#app/components/notebook/undo-toast';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '#app/components/ui/alert-dialog';
+import { Button } from '#app/components/ui/button';
+import { DEFAULT_LANGUAGE, isLanguageCode } from '#app/i18n/language-prefs';
+import type { PackEntry, Packs, PackState } from '#app/lib/packs/manifest';
+import { localizedLanguageName } from '#app/lib/rooms/language-names';
+import { sizeText, packBytes } from './packs-model';
+import { SettingsRow } from './row';
+import { usePacks } from './use-packs';
+
+interface PackActions {
+  onGet: () => void;
+  onStop: () => void;
+  onRemove: () => void;
+}
+
+function useSize() {
+  const { t, i18n } = useTranslation('settings');
+  return (bytes: number) => {
+    const size = sizeText(bytes, i18n.language);
+    return t(`common:${size.key}`, { n: size.n });
+  };
+}
+
+function usePackName() {
+  const { t, i18n } = useTranslation('settings');
+  const uiLanguage = isLanguageCode(i18n.resolvedLanguage) ? i18n.resolvedLanguage : DEFAULT_LANGUAGE;
+  const name = (code: NonNullable<PackEntry['lang']>) => localizedLanguageName({ code, uiLanguage });
+  return (pack: PackEntry) => {
+    if (pack.pair !== undefined) return t('packPair', { pair: t('common:common.languages', { from: name(pack.pair.from), to: name(pack.pair.to) }) });
+    if (pack.kind === 'lexicon') return t('packWords');
+    if (pack.kind === 'course' && pack.lang !== undefined) return t('packCourse', { language: name(pack.lang) });
+    if (pack.kind === 'sentences' && pack.lang !== undefined) return t('packSentences', { language: name(pack.lang) });
+    if (pack.kind === 'engine') return t('packEngine');
+    return pack.id;
+  };
+}
+
+/** A removal frees room and costs a new download, so it asks first. */
+function RemoveButton({ name, size, onConfirm }: { name: string; size: string; onConfirm: () => void }) {
+  const { t } = useTranslation('settings');
+  return (
+    <AlertDialog>
+      <AlertDialogTrigger asChild>
+        <Button type="button" variant="ghost" className="min-h-11" aria-label={t('removeLabel', { name })}>
+          {t('common:common.remove')}
+        </Button>
+      </AlertDialogTrigger>
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogTitle>{t('removeTitle', { name })}</AlertDialogTitle>
+          <AlertDialogDescription>{t('removeBody', { size })}</AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogCancel className="min-h-11">{t('common:common.cancel')}</AlertDialogCancel>
+          <AlertDialogAction asChild>
+            <Button type="button" variant="destructive" className="min-h-11" onClick={onConfirm}>
+              {t('common:common.remove')}
+            </Button>
+          </AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
+  );
+}
+
+function Progress({ label, received, total }: { label: string; received: number; total: number }) {
+  return (
+    <progress
+      aria-label={label}
+      value={received}
+      max={total}
+      className="block h-1.5 w-full appearance-none overflow-hidden rounded-full border-0 bg-accent [&::-moz-progress-bar]:bg-brand-ink [&::-webkit-progress-bar]:bg-accent [&::-webkit-progress-value]:bg-brand-ink"
+    />
+  );
+}
+
+function statusLine({ state, size, t }: { state: PackState; size: (bytes: number) => string; t: ReturnType<typeof useTranslation<'settings'>>['t'] }): string {
+  if (state.state === 'ready') return t('ready');
+  if (state.state === 'absent') return t('notHere');
+  if (state.state === 'other-tab') return t('otherTab');
+  if (state.state === 'downloading') return t('downloading', { done: size(state.received), total: size(state.total) });
+  if (state.state === 'paused') return t('paused', { done: size(state.received), total: size(state.total) });
+  return t(`failed.${state.failure}`);
+}
+
+function PackControls({ pack, name, state, actions }: { pack: PackEntry; name: string; state: PackState; actions: PackActions }) {
+  const { t } = useTranslation('settings');
+  const size = useSize();
+  const total = size(packBytes(pack));
+  if (state.state === 'ready') {
+    return (
+      <div className="flex items-center gap-2">
+        <span className="inline-flex items-center gap-1.5 text-sm tabular-nums">
+          <Check className="size-4" aria-hidden="true" />
+          {total}
+        </span>
+        <RemoveButton name={name} size={total} onConfirm={actions.onRemove} />
+      </div>
+    );
+  }
+  if (state.state === 'downloading') {
+    return (
+      <Button type="button" variant="outline" className="min-h-11" onClick={actions.onStop}>
+        {pack.resumable ? t('pause') : t('common:common.cancel')}
+      </Button>
+    );
+  }
+  if (state.state === 'paused') {
+    return (
+      <div className="flex items-center gap-2">
+        <Button type="button" variant="outline" className="min-h-11" onClick={actions.onGet}>
+          {t('goOn')}
+        </Button>
+        <RemoveButton name={name} size={size(state.received)} onConfirm={actions.onRemove} />
+      </div>
+    );
+  }
+  if (state.state === 'other-tab') return null;
+  return (
+    <Button type="button" variant="outline" className="min-h-11" onClick={actions.onGet}>
+      {state.state === 'failed' ? t('common:common.tryAgain') : t('get', { size: total })}
+    </Button>
+  );
+}
+
+function PackRow({ pack, state, actions }: { pack: PackEntry; state: PackState; actions: PackActions }) {
+  const { t } = useTranslation('settings');
+  const size = useSize();
+  const name = usePackName()(pack);
+  const showsBar = state.state === 'downloading' || state.state === 'paused';
+
+  return (
+    <li className="border-b last:border-b-0">
+      <div className="grid min-h-14 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 py-3">
+        <div className="min-w-0">
+          <div>{name}</div>
+          <div className="text-xs text-muted-foreground tabular-nums" role={state.state === 'failed' ? 'alert' : undefined}>
+            {statusLine({ state, size, t })}
+          </div>
+        </div>
+        <PackControls pack={pack} name={name} state={state} actions={actions} />
+        {showsBar && (
+          <div className="col-span-2 mt-2">
+            <Progress label={name} received={state.received} total={state.total} />
+          </div>
+        )}
+      </div>
+    </li>
+  );
+}
+
+export function PackRows({ packs }: { packs: Packs }) {
+  const { t } = useTranslation('settings');
+  const { list, refresh, download, stop, remove } = usePacks(packs);
+
+  if (list.status === 'loading') return <div className="min-h-14" aria-busy="true" />;
+  if (list.status === 'failed') {
+    return (
+      <SettingsRow label={t('packsFailed')}>
+        <Button type="button" variant="outline" className="min-h-11" onClick={() => void refresh()}>
+          {t('common:common.tryAgain')}
+        </Button>
+      </SettingsRow>
+    );
+  }
+  return (
+    <ul>
+      {list.rows.map(({ pack, state }) => (
+        <PackRow
+          key={pack.id}
+          pack={pack}
+          state={state}
+          actions={{
+            onGet: () => void download(pack.id),
+            onStop: () => stop(pack.id),
+            onRemove: () => void runWrite(() => remove(pack.id), t('writeFailed')),
+          }}
+        />
+      ))}
+    </ul>
+  );
+}

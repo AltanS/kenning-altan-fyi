@@ -66,5 +66,40 @@
   "aiSpeed": "It writes about {{speed}} words a second here.",
   "meaningsHint": "Word meanings and the sentences of the course use this language.",
   "light": "Light",
-  "dark": "Dark"
+  "dark": "Dark",
+  "choose": "Choose",
+  "sizeLabel": "Practice each day",
+  "sizeHint": "Shorter is fine.",
+  "size": {
+    "short": "Short",
+    "normal": "Normal",
+    "long": "Long"
+  },
+  "writeFailed": "That did not work. Please try again.",
+  "packEngine": "Translation engine",
+  "packSentences": "{{language}} sentences",
+  "removeLabel": "Remove {{name}}",
+  "removeTitle": "Remove {{name}}?",
+  "removeBody": "This frees {{size}}. You can get it again.",
+  "pause": "Pause",
+  "goOn": "Go on",
+  "paused": "Stopped at {{done}} of {{total}}",
+  "downloading": "{{done}} of {{total}}",
+  "otherTab": "Another tab is downloading it.",
+  "failed": {
+    "network": "The network stopped the download.",
+    "hash": "The file arrived damaged.",
+    "no-room": "There is not enough room on this device.",
+    "evicted": "The browser removed this file.",
+    "cancelled": "The download was stopped."
+  },
+  "packsFailed": "The list of downloads did not load.",
+  "packsUnavailable": "Downloads are not available in this version yet.",
+  "storageUnknown": "Your browser does not say how long it keeps this data.",
+  "eraseUnsent_one": "{{count}} change is not in your account yet. It will be lost.",
+  "eraseUnsent_other": "{{count}} changes are not in your account yet. They will be lost.",
+  "eraseFailed": "The data was not erased. Close other tabs of Kenning and try again.",
+  "signedInBody": "You are signed in. Your pages, saved words, notes and practice are copied to your account.",
+  "manageAccount": "Manage account",
+  "signOut": "Sign out"
 }

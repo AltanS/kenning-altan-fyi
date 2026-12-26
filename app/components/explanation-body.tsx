@@ -1,9 +1,11 @@
 import { AlertTriangle, ExternalLink } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link } from '#app/components/link';
+import { httpsUrl } from '#app/components/notebook/safe-link';
 import { GeneratedMarker } from '#app/components/translation-pane';
 import type { LanguageCode } from '#app/lib/dictionary/detect-language';
 import type { Explanation, ExplanationTerm } from '#app/lib/llm/explain-schema';
+import { writeFragment } from '#app/lib/shell/contract';
 
 /**
  * The answer document, rendered.
@@ -357,7 +359,7 @@ export function ExplanationBody({ answer, from, to, variant }: ExplanationBodyPr
             {answer.related.map((word) => (
               <li key={word}>
                 <Link
-                  to={`/translate?q=${encodeURIComponent(word)}&from=${from}&to=${to}`}
+                  to={`/${writeFragment({ q: word, from, to })}`}
                   lang={from}
                   className={`inline-flex min-h-11 sm:min-h-8 items-center rounded-full bg-primary/10 px-3 font-mono text-sm text-brand-ink hover:bg-primary/20 ${FOCUS_RING}`}
                 >
@@ -387,13 +389,13 @@ export function ExplanationBody({ answer, from, to, variant }: ExplanationBodyPr
           <ul lang={to} className="flex flex-col gap-1 text-sm">
             {references.map((item) => (
               <li key={`${item.title}::${item.locator}`}>
-                {item.url === undefined ?
+                {httpsUrl(item.url) === null ?
                   <>
                     <span className="font-medium">{item.title}</span>{' '}
                     <span className="text-muted-foreground">{item.locator}</span>
                   </>
                 : <a
-                    href={item.url}
+                    href={httpsUrl(item.url) ?? undefined}
                     target="_blank"
                     rel="noreferrer"
                     className={`underline underline-offset-4 decoration-border hover:decoration-foreground ${FOCUS_RING}`}

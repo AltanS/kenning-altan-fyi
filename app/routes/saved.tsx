@@ -1,6 +1,5 @@
-import { useTranslation } from 'react-i18next';
+import { SavedScreen } from '#app/components/notebook/saved-screen';
 
 export default function SavedRoute() {
-  const { t } = useTranslation('notebook');
-  return <h2 className="font-display text-base font-semibold">{t('saved')}</h2>;
+  return <SavedScreen />;
 }

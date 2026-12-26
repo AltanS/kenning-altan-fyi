@@ -1,6 +1,8 @@
-import { useTranslation } from 'react-i18next';
+import { useParams } from 'react-router';
+
+import { NoteScreen } from '#app/components/notebook/note-screen';
 
 export default function NoteRoute() {
-  const { t } = useTranslation('notebook');
-  return <h2 className="font-display text-base font-semibold">{t('kindExplanation')}</h2>;
+  const { id = '' } = useParams();
+  return <NoteScreen key={id} id={id} />;
 }
