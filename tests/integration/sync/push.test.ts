@@ -9,12 +9,14 @@ import { describe, it } from 'node:test';
 import { and, eq, sql, sum } from 'drizzle-orm';
 
 import type { JsonValue } from '../../../app/lib/json';
+import { OWN_COURSE_BYTES } from '../../../app/lib/own-course/format';
 import { HISTORY_KEEP } from '../../../app/lib/store/ports';
 import { ROW_BYTES, SYNC_LIMITS, type SyncCollection, type WirePayload, type WireRow } from '../../../app/lib/sync/wire';
 import { pushRows } from '../../../app/models/sync-rows.server';
 import * as pullRoute from '../../../app/routes/api.v2.sync.pull';
 import * as pushRoute from '../../../app/routes/api.v2.sync.push';
 import { getRawDb } from '../../../drizzle/db';
+import { aCourse, aCourseRow, courseOfBytes } from '../../unit/own-course/courses';
 import { searchHistory, syncRows, syncUsers, type SelectSyncUser } from '../../../drizzle/schema';
 import type { TestUserSession } from '../../fixtures/user-session';
 import { pullAnswer, pushAnswer, refusal } from './schemas';
@@ -190,6 +192,23 @@ describe('POST /api/v2/sync/push', () => {
     assert.deepEqual(body.rejected, [{ c: 'reviews', id: 'one', reason: 'insert-only' }]);
     const [row] = await stored(reader, 'reviews');
     assert.equal(row?.payload?.rating, 'good');
+  });
+
+  it('stores an own course as it came, and refuses one that is too large or no course', async () => {
+    const reader = await newReader();
+    const wireOf = ({ id, ...p }: ReturnType<typeof aCourseRow>, l = 1) => ({ c: 'documents', id, l, d: 'device-a', u: at, del: false, p });
+    const course = aCourseRow(aCourse(), { from: 'community', version: 1 });
+    assert.deepEqual((await accepted(reader, [wireOf(course)])).rejected, []);
+
+    const { id } = course;
+    const large = await accepted(reader, [wireOf(aCourseRow(courseOfBytes(OWN_COURSE_BYTES + 1)), 2)]);
+    assert.deepEqual(large.rejected, [{ c: 'documents', id, reason: 'too-large' }]);
+    const broken = await accepted(reader, [wireOf({ ...course, body: { kind: 'own-course' } }, 3)]);
+    assert.deepEqual(broken.rejected, [{ c: 'documents', id, reason: 'invalid' }]);
+
+    const { rows } = await pulled(reader);
+    assert.deepEqual(rows.map(({ p }) => p), [wireOf(course).p]);
+    await assertCountersMatch(reader);
   });
 
   it('refuses a bad row by name and stores the rest', async () => {

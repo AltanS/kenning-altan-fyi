@@ -7,6 +7,7 @@ import { z } from 'zod';
 
 import { jsonValueSchema } from '#app/lib/json';
 import { EXPLAIN_LANGS, LANGS } from '#app/lib/lang';
+import { courseOriginSchema, courseRowRefusal } from '#app/lib/own-course/course-row';
 import type { ReviewEvent } from '#app/lib/tutor/types';
 import type { RowCollection, Rows } from './ports';
 import type { AnyRow } from './saved-row';
@@ -67,7 +68,7 @@ export const rowSchemas = {
   }),
   documents: z.looseObject({
     id,
-    kind: z.enum(['explanation', 'room', 'sentence-notes']),
+    kind: z.enum(['explanation', 'room', 'sentence-notes', 'own-course']),
     at: time,
     title: z.string(),
     from: lang.nullable(),
@@ -75,6 +76,7 @@ export const rowSchemas = {
     body: jsonValueSchema.nullable(),
     entryId: z.string().optional(),
     model: z.string().optional(),
+    origin: courseOriginSchema.optional(),
   }),
   profile: z.discriminatedUnion('kind', [
     z.looseObject({
@@ -133,5 +135,5 @@ export const eventSchema = z.discriminatedUnion('kind', [
 
 /** A screen would break on a row that fails here, so such a row must not get into its table. */
 export function isReadableRow({ collection, row }: { collection: RowCollection; row: AnyRow }): boolean {
-  return rowSchemas[collection].safeParse(row).success;
+  return rowSchemas[collection].safeParse(row).success && courseRowRefusal(row) === null;
 }

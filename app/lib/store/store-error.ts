@@ -6,6 +6,14 @@ export type StoreErrorKind =
   | 'duplicate-event'
   /** The rows on this device belong to another account. */
   | 'other-owner'
+  /** The row says that it is an own course, and `ownCourseSchema` does not agree. */
+  | 'course-invalid'
+  /** A course over OWN_COURSE_BYTES. It would not reach the other devices of the reader. */
+  | 'course-too-large'
+  /** The course is here in this version or in a newer one. */
+  | 'course-not-newer'
+  /** There is no such course to replace. */
+  | 'course-missing'
   /** Another open tab still holds a database that Erase has to delete. */
   | 'erase-blocked'
   /** The store was erased. The page has to load again. */

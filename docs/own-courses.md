@@ -16,6 +16,38 @@ The app stays local-first: our server never calls a model and never sees the wis
 9. **Without an account at a provider.** "Copy the prompt" gives the open prompt for any chat, "Paste the answer" takes the JSON back. A file works too. All go through the same checks.
 10. **It says what it is.** Every own course shows which model wrote it, what was checked, and that no person has read it, until one has.
 
+## On the device
+
+| What | Where |
+|---|---|
+| The row: its id, what it says beside the course, and the one check | `app/lib/own-course/course-row.ts` |
+| The port for the screens: list, get, save, replace, remove, parts | `app/lib/own-course/shelf.ts` |
+| One course as a file | `app/lib/own-course/course-file.ts` |
+| Which of two versions wins | `app/lib/store/course-versions.ts` |
+| The key and the run of the maker | `app/lib/store/maker-store.ts`, `maker-keys.ts` |
+
+- The row id is `own-course:<course id>`, so a course that is added twice is one row. Beside the course the row says where it came from (`origin`): `made`, `pasted`, `file`, or `community` with the version that was added.
+- The check runs at every door: a save, a push on the server, a pull, an import file, and a row that an older build has set aside. A save throws `course-invalid` or `course-too-large`. A pull sets the row aside with its text, an import counts it, and the server names it in `rejected`.
+- **The higher `version` wins, not the clock.** Of the same version the later stamp wins. Deleting follows the stamp, like every other row, so a course that was deleted can be added again in an older version. The devices decide this. The server keeps the row with the greater stamp, as it does for all rows. When an old version has replaced a newer one there, the next sync of a device that holds the newer one puts it back.
+- **No copy is kept of the version that loses.** `seen` and `over` work for notes and list items only. When two devices both write version 3 without knowing of each other, one of the two is gone.
+- A learner who changes a course of somebody else has to get a new course id. With the same id, their version 2 and the version 2 of the author are the same number.
+
+### What happens to the answers
+
+- They are in the review log under `own:<course id>:<part id>`. A new version keeps the calendar of every part that it still has. So the id of a part and of an exercise must stay when a course is edited, and an id that was used must not come back for something else.
+- An exercise that the learner has hidden stays hidden in a new version.
+- The plan asks nothing of a part that is gone. The log keeps the answers, and the calendar is there again when the course comes back.
+- An own part is asked only after the learner has opened it once. It never enters a day by itself, and it opens no unit of our courses.
+
+### Still to do in the practice screens
+
+The planner takes the own parts through `ownParts`. Until these are done, no screen passes them:
+
+1. `lib/page/learning.ts`: pass `ownParts: shelf.parts` to `createPlanner`.
+2. `practice/session/start-session.ts`: look for the unit in `[...pack.units, ...(await shelf.parts(lang)).units]`. Do not call `startCourse` for an own part, because it would set the source of the day to our course.
+3. `practice/course/unit-lang.ts`: an own id does not name its language. Take it from the course on the shelf.
+4. `practice/session/end-session.ts`: `countedCards` also counts a rule whose part is gone, so "tomorrow 1 rule" would never come. Count a rule only when its unit is in the course or on the shelf.
+
 ## The community
 
 1. **Sharing is a separate act** with an account, and it shows exactly what will be sent. The wish is never sent. A public name is optional.

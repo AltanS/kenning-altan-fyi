@@ -52,6 +52,9 @@ interface Gathered {
   learner: Learner;
   input: PlanInput;
   cards: ReadonlyMap<string, Card>;
+  /** Of the course, in its order. */
+  courseUnits: Unit[];
+  /** Everything that can be asked: the units of the course, then the parts of the own courses. */
   units: Unit[];
   courseWordList: CourseWord[];
   favorites: readonly FavoriteRow[];
@@ -109,7 +112,9 @@ async function gather({ deps, learner, now }: { deps: PlannerDeps; learner: Lear
   const { lang, today, profile, rows, events } = learner;
   const { store } = deps;
   const pack = lang === null ? null : await deps.course(lang);
-  const units = (pack?.units ?? []).toSorted((a, b) => a.order - b.order);
+  const courseUnits = (pack?.units ?? []).toSorted((a, b) => a.order - b.order);
+  const own = lang === null || deps.ownParts === undefined ? { units: [], tags: [] } : await deps.ownParts(lang);
+  const units = [...courseUnits, ...own.units];
   const isCourse = profile?.source === 'course';
   const topics = lang !== null && isCourse ? await deps.topicWords(lang) : [];
   const [dueAll, upcomingAll, favorites, sessionDay, started = null] = await Promise.all([
@@ -121,24 +126,25 @@ async function gather({ deps, learner, now }: { deps: PlannerDeps; learner: Lear
   ]);
   const skillKeys = lang === null ? [] : units.map((unit) => skillKey(lang, unit.id));
   const todayKeys = events.filter((event) => event.kind === 'answer' && event.day === today).map((event) => event.itemKey);
-  const vocabKeys = lang === null ? [] : courseWords({ lang, topics, units }).flatMap((word) => [word.itemKey, word.itemKey.replace(/:p$/u, ':r')]);
+  const vocabKeys = lang === null ? [] : courseWords({ lang, topics, units: courseUnits }).flatMap((word) => [word.itemKey, word.itemKey.replace(/:p$/u, ':r')]);
   // A meaning left out in one direction is left out in the other, so both are read for every due card.
   const siblingKeys = [...dueAll, ...upcomingAll].flatMap(({ itemKey }) => (itemKey.startsWith('c:') ? [itemKey.replace(/:p$/u, ':r'), itemKey.replace(/:r$/u, ':p')] : []));
   const startedKeys = (started?.rest ?? []).map(({ step, wordKey }) => wordKey ?? step.itemKey);
   const read = await readCards(deps, [...new Set([...startedKeys, ...skillKeys, ...todayKeys, ...vocabKeys, ...siblingKeys, ...rows.flatMap(candidateKeys)])]);
   const cards = new Map([...read, ...dueAll.map((card) => [card.itemKey, card] as const)]);
 
-  const heat = heatByUnit({ events, tags: pack?.tags ?? [], today });
+  const heat = heatByUnit({ events, tags: [...(pack?.tags ?? []), ...own.tags], today });
   const skills = lang === null ? new Map<string, Skill>() : await courseSkills({ lang, units, cards, heat, eventsOf: (itemKey) => store.reviews.forItem(itemKey) });
   const empty = new Set([...skills.values()].filter((skill) => skill.pool.length === 0).map((skill) => skill.itemKey));
-  const order = skillKeys;
+  // Only the course has an order in which units open.
+  const order = skillKeys.slice(0, courseUnits.length);
   const gateCards = await trustedCards({ deps, learner, cards, itemKeys: order });
-  const requires = new Map(units.map((unit, index) => [order[index] ?? '', unit.requires.map((id) => (lang === null ? id : skillKey(lang, id)))]));
-  const startAt = Math.max(0, units.findIndex((unit) => unit.id === profile?.startUnit));
+  const requires = new Map(courseUnits.map((unit, index) => [order[index] ?? '', unit.requires.map((id) => (lang === null ? id : skillKey(lang, id)))]));
+  const startAt = Math.max(0, courseUnits.findIndex((unit) => unit.id === profile?.startUnit));
   const nextSkill = isCourse ? unitGate({ order, requires, cards: gateCards, startAt, empty }) : null;
 
   // Words of the units the learner has met, and of the one that may open now.
-  const openUnits = units.filter((_, index) => cards.has(order[index] ?? '') || order[index] === nextSkill);
+  const openUnits = courseUnits.filter((_, index) => cards.has(order[index] ?? '') || order[index] === nextSkill);
   const courseWordList = lang === null || !isCourse ? [] : courseWords({ lang, topics, units: openUnits });
   const readable = await readableRows({ deps, learner });
   const unreadable = unreadableKeys(rows, (row) => readable.some(({ id }) => id === row.id));
@@ -149,7 +155,7 @@ async function gather({ deps, learner, now }: { deps: PlannerDeps; learner: Lear
   const fromCourse = courseWordList
     .filter((word) => !taught.has(word.conceptId) && !concepts.carded.has(word.conceptId))
     .map((word) => word.itemKey);
-  const own = ownCandidates({ ...owned, concepts });
+  const ownWords = ownCandidates({ ...owned, concepts });
   const isKnownSkill = (card: Card): boolean => card.kind !== 'skill' || skills.has(card.itemKey);
   const ofLang = (card: Card): boolean => langOfKey(card.itemKey) === lang && isKnownSkill(card) && !unreadable.has(card.itemKey);
   const introduced = [...cards.values()].filter((card) => card.firstDay === today && card.status === 'active');
@@ -167,11 +173,11 @@ async function gather({ deps, learner, now }: { deps: PlannerDeps; learner: Lear
       words: introduced.filter((card) => cardKindOf(card.itemKey) === 'word').length,
       units: introduced.filter((card) => cardKindOf(card.itemKey) === 'skill').length,
     },
-    newWords: [...own, ...fromCourse],
+    newWords: [...ownWords, ...fromCourse],
     nextSkill,
     skills,
   };
-  return { learner: { ...learner, rows: readable }, input, cards, units, courseWordList, favorites, isFinishedToday: sessionDay === today, concepts, started };
+  return { learner: { ...learner, rows: readable }, input, cards, courseUnits, units, courseWordList, favorites, isFinishedToday: sessionDay === today, concepts, started };
 }
 
 /** The lemma of a word of the plan: from its row, from its own key, or from the word list. */
@@ -298,11 +304,11 @@ interface Plans {
 }
 
 async function toToday({ deps, gathered, full, short, resumed }: { deps: PlannerDeps; gathered: Gathered } & Plans): Promise<Today> {
-  const { learner, units, isFinishedToday } = gathered;
+  const { learner, courseUnits, isFinishedToday } = gathered;
   const reasons = await Promise.all(full.steps.map((step) => reasonFor({ deps, gathered, step })));
   // A short plan that is the same, or that holds nothing, gets no button.
   const offered = short === null || short.steps.length === 0 || JSON.stringify(short.steps) === JSON.stringify(full.steps) ? null : short;
-  const [first] = units;
+  const [first] = courseUnits;
   const state = dayState({
     hasAnswers: learner.hasAnswers,
     isFinishedToday,

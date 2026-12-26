@@ -8,8 +8,9 @@ export function langOfKey(itemKey: string): Lang | null {
   return isLang(code) ? code : null;
 }
 
+/** Everything behind the language: the id of a part of an own course has colons in it, "own:<course id>:<part id>". */
 export function unitIdOfKey(skillItemKey: string): string {
-  const unitId = skillItemKey.split(':')[2];
-  if (!skillItemKey.startsWith('s:') || unitId === undefined) throw new Error(`Not a skill key: ${skillItemKey}`);
-  return unitId;
+  const [kind, lang, ...unitId] = skillItemKey.split(':');
+  if (kind !== 's' || lang === undefined || unitId.length === 0) throw new Error(`Not a skill key: ${skillItemKey}`);
+  return unitId.join(':');
 }
