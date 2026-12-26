@@ -5,9 +5,7 @@ returns a translation, a plain explanation, and example sentences. You can
 collect terms into learning lists. The front door is public: a signed-out visit
 to `/` lands on `/welcome`, which names the product and offers sign-up and
 sign-in, and a signed-in reader sees a real worked example from the dictionary
-on `/`. The public explanation pages at
-`/browse/explanations` are open as well: answered questions their askers did
-not hide, readable without an account. A typed search, entry pages, lists,
+on `/`. A typed search, entry pages, lists,
 history, review, and voice input all need one. Signup is
 open: create an account with an email address and a password, because every
 explanation the app writes costs the operator a language-model call, and the

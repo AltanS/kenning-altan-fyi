@@ -35,16 +35,10 @@ import type { LanguageCode } from '#app/lib/dictionary/detect-language';
 import { normalizeForLanguage, normalizeQuery } from '#app/lib/dictionary/normalize';
 import type { DictionaryDb } from '#app/lib/dictionary/queries.server';
 import { searchHeadwords } from '#app/lib/dictionary/search.server';
-import {
-  resolveTranslationPanel,
-  resolveTriggeredTranslationPanel,
-  type TranslationPanel,
-} from '#app/lib/translation/panel.server';
-import {
-  resolvePhrasePanel,
-  resolveTriggeredPhrasePanel,
-  type PhrasePanelKey,
-} from '#app/lib/translation/phrase-panel.server';
+import { resolveTranslationPanel, type TranslationPanel } from '#app/lib/translation/panel-read.server';
+import { resolveTriggeredTranslationPanel } from '#app/lib/translation/panel.server';
+import { resolvePhrasePanel, type PhrasePanelKey } from '#app/lib/translation/phrase-panel-read.server';
+import { resolveTriggeredPhrasePanel } from '#app/lib/translation/phrase-panel.server';
 
 /**
  * How long `wait` will hold a request open, in milliseconds.

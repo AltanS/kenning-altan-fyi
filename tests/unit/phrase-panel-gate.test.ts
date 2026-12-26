@@ -114,9 +114,10 @@ mock.module('#app/lib/translation/phrase-enqueue.server', {
   },
 });
 
-const { phraseKeyFromRequest, resolvePhrasePanel, resolveTriggeredPhrasePanel } = await import(
-  '#app/lib/translation/phrase-panel.server'
+const { phraseKeyFromRequest, resolvePhrasePanel } = await import(
+  '#app/lib/translation/phrase-panel-read.server'
 );
+const { resolveTriggeredPhrasePanel } = await import('#app/lib/translation/phrase-panel.server');
 const { MAX_PHRASE_RUNS_PER_DAY, PHRASE_MAX_CHARS } = await import('#app/lib/translation/limits');
 
 // SAFETY: every read this module performs is faked above, so the handle is

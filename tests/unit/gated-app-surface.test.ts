@@ -25,11 +25,8 @@ const OPERATOR_LAYOUT = 'routes/_super.tsx';
 const OPEN_PAGES = [
   // Says "nobody" to a stranger, and shows one reader their own account.
   '/account',
-  // Names the sources of the dictionary, which their licences ask for.
-  '/attribution',
-  // The public list of answers, and one answer.
-  '/browse/explanations',
-  '/browse/explanations/:id',
+  // The questions that were public. Says 410.
+  '/browse/explanations/:id?',
   // The account doors. A reader at one of them has no session yet.
   '/forgot-password',
   '/reset-password',

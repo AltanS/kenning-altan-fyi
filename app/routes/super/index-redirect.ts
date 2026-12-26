@@ -4,8 +4,8 @@ import { redirect } from 'react-router';
  * `/super` lands on `/super/llm`.
  *
  * Three operator screens live under this prefix: `llm` edits the model
- * configuration enrichment reads, `explanations` is the moderation queue for
- * the public browse pages, and `whoami-ip` answers a question you already
+ * configuration enrichment reads, `explanations` is what readers reported on the
+ * public questions of the old app, and `whoami-ip` answers a question you already
  * know you are asking. So the bare prefix is a hop to the first rather than
  * an index listing three links.
  *

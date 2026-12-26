@@ -10,11 +10,9 @@ import { writeFragment } from '#app/lib/shell/contract';
 /**
  * The answer document, rendered.
  *
- * IT LIVES IN ITS OWN FILE BECAUSE TWO SCREENS DRAW IT. The card under the
- * question box on `/explain` and the saved-ask page at `/explanations/:id` show
- * the same five parts in the same order, and a reader who opens a question they
- * asked last week must meet the answer they already read. Two renderings would
- * be two answers to one question inside a milestone.
+ * ONE SCREEN DRAWS IT, the note that an old answer became. It shows the same five
+ * parts in the same order as the old app did, so a reader meets the answer they
+ * already read.
  *
  * THE VARIANT CHANGES THE LEAD SIZE AND THE HEADING LEVEL. Nothing else. Not the
  * order, not which section appears, not a single class on a term or a cell. A
@@ -282,13 +280,9 @@ function TermBlock({
 /**
  * Every reference on this answer, and the empty list an older row has.
  *
- * THE `?? []` IS FOR A DOCUMENT THIS BUILD DID NOT PARSE, not for a field the
- * schema might omit. Every answer that reaches here has been through
- * `explanationSchema`, which defaults the list, so the fallback is unreachable
- * on the paths that exist today. It is here because the poll path in
- * `explain-pane.tsx` adopts a JSON body it does not re-parse, and a reader whose
- * answer arrived by poll must not meet a blank screen if that body ever turns
- * out to predate this field.
+ * THE `?? []` IS FOR A DOCUMENT THIS BUILD DID NOT PARSE. An answer that has been
+ * through `explanationSchema` always has the list, but a row from the old app can
+ * be older than the field, and its reader must not meet a blank screen.
  */
 function referencesOf(answer: Explanation): Explanation['references'] {
   return answer.references ?? [];

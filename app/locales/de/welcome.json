@@ -4,7 +4,6 @@
     "description": "Schlag ein Wort in vier Sprachen nach oder frag, wie sich zwei Wörter unterscheiden."
   },
   "body": "Schlag ein Wort in vier Sprachen nach oder frag, wie sich zwei Wörter unterscheiden.",
-  "createAction": "Konto erstellen",
   "signInAction": "Anmelden",
   "example": {
     "term": "awkward",

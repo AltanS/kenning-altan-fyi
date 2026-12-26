@@ -8,7 +8,6 @@ import { useIsOffline } from '#app/hooks/use-is-offline';
 import type { LanguageCode } from '#app/lib/dictionary/detect-language';
 import type { TranslationPanel, TranslationRefusal, TranslationRow } from '#app/lib/translation/panel.server';
 import { REJECTION_REASONS, type RejectionReason } from '#app/lib/translation/rejection';
-import type { RejectOutcome, RejectRerun } from '#app/routes/api.translation.$headwordId.reject';
 import {
   initialTranslationPaneState,
   isTranslationPaneAwaitingAsk,
@@ -51,6 +50,21 @@ import {
  * "I was polling this": a new search re-seeds this pane from the loader's panel,
  * which reports whatever the run actually did while the reader was away.
  */
+
+/**
+ * What became of the re-run a rejection could buy.
+ *
+ * `queued` work started, `refused` a guard turned it away, `cooldown` the pair
+ * was re-run too recently, `already` this reader had rejected this run before.
+ */
+export type RejectRerun = 'queued' | 'cooldown' | 'already' | 'refused';
+
+/** What this pane reads from `/api/translation/:headwordId/reject`. The route answers `invalid` with a 410 now. */
+export type RejectOutcome =
+  | { state: 'unauthenticated'; messageKey: string }
+  | { state: 'invalid' }
+  | { state: 'no-run' }
+  | { state: 'recorded'; rerun: RejectRerun; panel: TranslationPanel | null };
 
 /** The house recipe for a quiet line inside the answer card. */
 const QUIET_LINE = 'text-sm text-muted-foreground';

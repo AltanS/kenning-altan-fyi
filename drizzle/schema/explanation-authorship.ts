@@ -15,11 +15,9 @@
  * a second reader's row beside the first and leave every later read asking which
  * of them the byline means.
  *
- * THE ROW IS WRITTEN IN THE SAME TRANSACTION AS THE LEDGER ROW IT NAMES, inside
- * `enqueueExplain` and before the job is ever sent. The reason is written out in
- * full at the top of `app/lib/translation/explain-enqueue.server.ts`: that is
- * the last point in the call chain at which the two writes can still be
- * committed together, because everything after it has already left Postgres.
+ * NOTHING WRITES THIS TABLE ANY MORE. The explain route wrote a row in the same
+ * transaction as the ledger row it names, and that route has ended. The rows stay
+ * until the account behind them is deleted.
  *
  * `onDelete: 'cascade'` TWICE, AND BOTH MATTER. Off `explanations`, it is what
  * makes the dedupe path free: `deletePendingExplanation` removes the row a
@@ -29,20 +27,13 @@
  * their bylines with them in the same statement.
  *
  * `listed` DEFAULTS TO TRUE AND `show_name` DEFAULTS TO FALSE, and the two are
- * independent. An explanation is public by its `listed` flag alone, whether or
- * not a name is attached; attaching one is a second, separate choice a reader
- * makes, and it can only be made once they have set a public name in
- * `user_profiles`. The initial `listed` value the write path supplies comes from
- * that same profile row, never from a value a client sent.
+ * independent. An explanation was public by its `listed` flag alone, whether or
+ * not a name was attached. NO PAGE READS EITHER ONE NOW, so neither makes a row
+ * public. A page that publishes again has to ask again: these flags are answers to
+ * the old question.
  *
- * THE INDEX ON `user_id` SERVES A WRITE, NOT A SCREEN. `deleteOwnAuthorshipForKey`
- * puts the reader's own id in the `WHERE` clause when they remove a question,
- * and it is the only statement here that reaches rows by the reader alone; the
- * two per-item setters name the primary key as well. It must never grow a
- * public read: "which explanations did this reader author" is a permanently
- * forbidden query, and `tests/unit/explanation-listing-no-user-filter.test.ts`
- * is the guard that fails the build if a public listing ever filters by a
- * reader.
+ * THE INDEX ON `user_id` MUST NEVER SERVE A PUBLIC READ. "Which explanations did
+ * this reader author" is a permanently forbidden query.
  *
  * EVERY READ OR WRITE GOES THROUGH `getRawDb()`.
  */

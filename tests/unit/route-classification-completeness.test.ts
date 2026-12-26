@@ -5,8 +5,7 @@
  *
  * WHAT THIS PROTECTS, AND WHAT IT DELIBERATELY DOES NOT
  *   It cannot check that a classification is TRUE. Nothing static can: the rule
- *   for `translate.tsx` lives inside a loader and reads the request, and the rule
- *   for `api.v1.transcribe.ts` is three lines of an action. What it CAN do is
+ *   for `api.v1.translate.ts` is two lines of an action. What it CAN do is
  *   make an unclassified route file impossible to ship. The failure mode this
  *   milestone exists to prevent is not a wrong answer, it is a route nobody
  *   asked the question about, which is exactly how `/?q=` stayed open while
@@ -67,8 +66,8 @@ function listRouteFiles(): string[] {
 
 const REMEDY =
   'Add it to ROUTE_CLASSIFICATION in app/lib/route-classification.ts with the mechanism that guards it: ' +
-  "'public', 'landing-loader-split', 'gated-layout', 'gated-inline', 'bearer-token', 'module', 'unrouted', " +
-  "'unlinked' or 'dev-only'. " +
+  "'public', 'landing-loader-split', 'gated-layout', 'gated-inline', 'ended', 'bearer-token', 'module', " +
+  "'unrouted', 'unlinked' or 'dev-only'. " +
   'A route nobody classified is a route nobody decided about, and the last one of those cost this product ' +
   'an open enrichment queue at /?q=.';
 
@@ -82,6 +81,7 @@ const IS_REGISTERED = {
   'landing-loader-split': true,
   'gated-layout': true,
   'gated-inline': true,
+  ended: true,
   'bearer-token': true,
   module: false,
   unrouted: false,
@@ -188,14 +188,27 @@ describe('route classification completeness', () => {
     );
   });
 
-  it('records the two inline-gated spend routes M184 closed', () => {
-    // NAMED EXPLICITLY, because these two are invisible in `app/routes.ts`:
-    // neither sits under a gated layout, and both spend money. A refactor that
-    // quietly reclassified either one as public is the exact regression this
-    // milestone exists to prevent, and a generic completeness check would not
-    // notice it.
-    assert.equal(ROUTE_CLASSIFICATION['api.v1.transcribe.ts'].access, 'gated-inline');
-    assert.equal(ROUTE_CLASSIFICATION['api.enrichment-vote.ts'].access, 'gated-inline');
+  it('calls every route that spent money ended', () => {
+    // NAMED EXPLICITLY. A reader could start paid work at each of these. One that
+    // comes back as anything else has to pass here first.
+    // `no-reader-reaches-a-provider.test.ts` proves the answers.
+    const spent = [
+      'api.enrichment-request.$headwordId.ts',
+      'api.enrichment-vote.ts',
+      'api.explain.retry.ts',
+      'api.explain.ts',
+      'api.rooms.$id.retry.ts',
+      'api.translation-phrase.retry.ts',
+      'api.translation.$headwordId.reject.ts',
+      'api.translation.$headwordId.retry.ts',
+      'api.v1.transcribe.ts',
+      'browse.explanations.tsx',
+    ];
+    const ended = Object.entries(ROUTE_CLASSIFICATION)
+      .filter(([, { access }]) => access === 'ended')
+      .map(([file]) => file);
+
+    assert.deepEqual(ended.toSorted(), spent.toSorted());
   });
 
   it('has translate.tsx public because it has no server half', () => {
@@ -209,7 +222,7 @@ describe('route classification completeness', () => {
     // THE ROWS BEHIND THEM ARE FREE TEXT A PERSON TYPED, and their gate was a
     // layout that is not served any more. Whoever links one again has to choose a
     // live class first, and that choice is where the gate gets thought about.
-    for (const file of ['explanations.tsx', 'explanations.$id.tsx', 'rooms.tsx', 'rooms.$id.tsx', 'explain.tsx']) {
+    for (const file of ['rooms.tsx', 'rooms.$id.tsx']) {
       assert.ok(!PUBLIC_ROUTE_FILES.includes(file), file);
     }
   });

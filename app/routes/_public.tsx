@@ -1,9 +1,23 @@
 import type { ReactNode } from 'react';
-import { Outlet, isRouteErrorResponse, useRouteError } from 'react-router';
+import { Outlet, isRouteErrorResponse, useRouteError, type HeadersArgs, type MetaFunction } from 'react-router';
 import { useTranslation } from 'react-i18next';
 
 import { Link } from '#app/components/link';
 import PublicWrapper from '#app/components/public-wrapper';
+import { documentTitle, metaLanguage } from '#app/i18n/meta-title';
+
+const GONE = 410;
+
+/** A page that throws never gets to its own `meta`, so the title of the 410 is here. */
+export const meta: MetaFunction = ({ matches, error }) => {
+  if (!isRouteErrorResponse(error) || error.status !== GONE) return [];
+  return [{ title: documentTitle(metaLanguage(matches), 'legal:error.goneTitle') }];
+};
+
+/** Passes on what a page threw. Without this the 410 loses its `no-store`. */
+export function headers({ errorHeaders }: HeadersArgs): HeadersInit {
+  return errorHeaders ?? {};
+}
 
 export default function PublicLayout() {
   return <Outlet />;
@@ -36,6 +50,14 @@ export function ErrorBoundary() {
     return (
       <Notice title={t('error.notFoundTitle')}>
         <p className="text-lg text-muted-foreground">{t('error.notFoundBody')}</p>
+      </Notice>
+    );
+  }
+
+  if (isRouteErrorResponse(error) && error.status === GONE) {
+    return (
+      <Notice title={t('error.goneTitle')}>
+        <p className="text-lg text-muted-foreground">{t('error.goneBody')}</p>
       </Notice>
     );
   }

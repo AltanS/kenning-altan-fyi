@@ -20,29 +20,12 @@
  * A question the reader asked on `/explain` is weaker again: it proves
  * curiosity about a topic, not that the reader wants to memorise a word, so
  * it is included but last among the organic sources. The scaffold fills
- * whatever is left, and only when the organic material is thin, see
- * `needsScaffold`.
+ * whatever is left.
  */
 import type { ReviewCard } from '#app/lib/review/session';
 
 /** How many cards one quiz session offers, at most. */
 export const QUIZ_DECK_TARGET_COUNT = 10;
-
-/**
- * Below how many organic candidates a deck asks the scaffold pool (and, if it
- * is thin too, an LLM backfill) to fill the rest.
- *
- * SIX, NOT ZERO. A reader with two saved words and nothing else gets a deck
- * that is mostly borrowed vocabulary, which is still a quiz worth taking; the
- * alternative, refusing until the reader has ten words of their own, would
- * leave a brand new reader with no quiz to try at all.
- */
-export const QUIZ_MIN_ORGANIC_BEFORE_SCAFFOLD = 6;
-
-/** Whether a deck this thin on organic material should be topped up from the scaffold pool. */
-export function needsScaffold(organicCount: number): boolean {
-  return organicCount < QUIZ_MIN_ORGANIC_BEFORE_SCAFFOLD;
-}
 
 /** The four sources one deck is built from, already normalised to `ReviewCard`. */
 export interface QuizDeckSources {

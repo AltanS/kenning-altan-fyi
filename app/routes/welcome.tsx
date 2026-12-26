@@ -7,7 +7,7 @@ import { Link } from '#app/components/link';
 import PublicWrapper from '#app/components/public-wrapper';
 import { buttonVariants } from '#app/components/ui/button';
 import { documentTitle, metaLanguage, metaTitle } from '#app/i18n/meta-title';
-import { SIGN_IN_PATH, SIGN_UP_PATH } from '#app/lib/auth/paths';
+import { SIGN_IN_PATH } from '#app/lib/auth/paths';
 import { cn } from '#app/lib/utils';
 import { resolveUser } from '#app/middleware/auth';
 
@@ -87,16 +87,11 @@ export default function WelcomeRoute() {
             heading said nothing about what the page is for. */}
         <h1 className="font-display text-2xl font-semibold tracking-tight">{t('body')}</h1>
         <DeviceDataKeptNotice />
-        {/* THE BUTTONS ARE 44px TALL AND FULL WIDTH BELOW `sm`. This screen is
-            met on a phone more often than any other in the product, and both
-            of these are thumb targets rather than links inside a paragraph.
-            They become a row at `sm` and up, where a full-width button reads
-            as a banner. */}
+        {/* SIGN-IN ONLY. Sign-up is by invitation, and this page does not know
+            whether it is open. The button is 44px tall and full width below
+            `sm`, because it is a thumb target. */}
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-          <Link to={SIGN_UP_PATH} className={cn(buttonVariants(), 'h-11 w-full sm:w-auto')}>
-            {t('createAction')}
-          </Link>
-          <Link to={SIGN_IN_PATH} className={cn(buttonVariants({ variant: 'outline' }), 'h-11 w-full sm:w-auto')}>
+          <Link to={SIGN_IN_PATH} className={cn(buttonVariants(), 'h-11 w-full sm:w-auto')}>
             {t('signInAction')}
           </Link>
         </div>

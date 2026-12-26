@@ -19,7 +19,7 @@
 import { ENRICHMENT_RETRY_AFTER_MS, ENRICHMENT_SENSE_LIMIT } from '#app/lib/enrichment/limits';
 import type { LanguageCode } from '#app/lib/dictionary/detect-language';
 import type { DictionaryDb } from '#app/lib/dictionary/queries.server';
-import { registry } from '#app/lib/llm/registry.server';
+import { describeConfiguration } from '#app/lib/llm/configuration.server';
 import { getActiveModel } from '#app/models/app-settings.server';
 import {
   latestAttempt,
@@ -320,7 +320,7 @@ export async function resolveEnrichmentPanel(
   // A server with no key can never finish, and skeletons that never resolve are
   // a lie, DESIGN.md rule 3. So the honest answer here is idle with a reason,
   // not a pending panel nobody will ever see complete.
-  if (!registry.describeConfiguration(active).configured) {
+  if (!describeConfiguration(active).configured) {
     return { state: 'idle', reason: 'not-configured', model: active.model, from: params.from, senses: [] };
   }
 

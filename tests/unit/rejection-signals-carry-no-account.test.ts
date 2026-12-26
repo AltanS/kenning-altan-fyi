@@ -50,8 +50,7 @@ describe('the rejection signal', () => {
         assert.ok(
           !name.includes(forbidden),
           `translation_rejection_signals grew a "${column.name}" column. That table is the corpus tally and it ` +
-            'must describe no reader: see its own file header, and app/models/translation-rejections.server.ts ' +
-            'for the table that is allowed to.',
+            'must describe no reader: see its own file header. Its sister table is the one that may.',
         );
       }
     }

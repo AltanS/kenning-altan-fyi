@@ -4,7 +4,6 @@
     "description": "Look up a word in four languages, or ask how two words differ."
   },
   "body": "Look up a word in four languages, or ask how two words differ.",
-  "createAction": "Create account",
   "signInAction": "Sign in",
   "example": {
     "term": "Feierabend",

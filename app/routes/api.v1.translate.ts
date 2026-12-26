@@ -7,11 +7,10 @@
  * makes and a caller who could state the branch could state the wrong one. The
  * answer carries which branch ran, and its shape does not depend on the answer.
  *
- * AUTHENTICATED BY AN API KEY, NOT BY A SESSION. The caller is a script or the
- * CLI, not a fetcher inside a rendered page, so the session-gated routes under
- * `/api/translation*` are the wrong model here. It is a plain `requireApiKey`
- * rather than a superadmin one: translating is the product's own verb, and any
- * legitimate key may ask for it.
+ * ONLY THE OWNER'S KEY GETS AN ANSWER. This is the one address left that can start
+ * a billed run, so an ordinary key is answered with the 410 of every other such
+ * address, and its text is not read. The caller is a script or the CLI, never a
+ * page.
  *
  * IT IS NOT A WAY PAST THE SPEND GUARDS. Every guard the screen applies lives
  * inside `resolveTranslateRequest`, which is the same function the DirectTransport
@@ -24,6 +23,7 @@ import { z } from 'zod';
 import type { Route } from './+types/api.v1.translate';
 import { jsonError, parseJsonBody, requireApiKey } from '#app/lib/api-auth.server';
 import { SERVED_LANGUAGES } from '#app/lib/dictionary/detect-language';
+import { endedAnswer } from '#app/lib/ended-answer.server';
 import { resolveTranslateRequest } from '#app/lib/translation/translate-request.server';
 import { getRawDb } from '#drizzle/db';
 
@@ -55,7 +55,8 @@ export async function action({ request }: Route.ActionArgs): Promise<Response> {
     throw jsonError(405, 'method not allowed');
   }
 
-  await requireApiKey(request);
+  const { apiKey } = await requireApiKey(request);
+  if (!apiKey.isSuperadmin) return endedAnswer();
 
   const body = await parseJsonBody(request, translateBodySchema);
   const answer = await resolveTranslateRequest(getRawDb(), {
