@@ -47,16 +47,18 @@ export interface ExportOptions {
   out: string;
   /** Also the items whose record still holds. */
   all?: boolean;
+  /** Only the units and scenes of one language. */
+  only?: Lang;
 }
 
 /** Returns the number of exercises per task file. */
-export function exportTasks(corpus: Corpus, { out, all = false }: ExportOptions): Map<string, number> {
+export function exportTasks(corpus: Corpus, { out, all = false, only }: ExportOptions): Map<string, number> {
   // Old answers beside new tasks would be read as answers to them.
   if (existsSync(out) && readdirSync(out).length > 0) throw new Error(`${out} is not empty, export into a new folder`);
   const hashes = new Map<string, string>();
   const files = new Map<string, { courseLanguage: Lang; exercises: SolverTask[] }>();
   const owners = targetOwners(corpus).toSorted((a, b) => (a.id < b.id ? -1 : 1));
-  for (const lang of LANGS) {
+  for (const lang of LANGS.filter((candidate) => only === undefined || candidate === only)) {
     const glossLangs = LANGS.filter((other) => other !== lang);
     const tasks = owners.filter((owner) => owner.lang === lang).flatMap((owner) =>
       openItems(corpus, owner, all).map((item) => {

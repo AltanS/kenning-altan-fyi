@@ -1,8 +1,10 @@
 /**
- * Every word of a right sentence is known for its unit (SPEC 5): the word list up to the unit's band,
- * the function words, the unit's and earlier units' new concepts, and the names.
+ * Every word the course shows is known for its unit (SPEC 5): the word list up to the unit's band,
+ * the function words, the unit's and earlier units' new concepts, and the names. Of the accepted answers
+ * only the first counts: the others are what a learner may bring from elsewhere.
  */
-import type { Scene, Unit } from '#app/lib/tutor/types';
+import { plain, type Lang } from '#app/lib/lang';
+import type { ExerciseItem, Scene, Unit } from '#app/lib/tutor/types';
 import { normalise } from '../engine';
 import { rightSentences, wordsOf } from '../items';
 import type { Corpus, Loaded } from '../load';
@@ -21,21 +23,32 @@ function knownFor(corpus: Corpus, unit: Unit): Set<string> {
   return wordSet(texts, unit.lang);
 }
 
+/** What an item shows: its sentence, chips and cue, and the model answer. A form item's answer is proved by 'forms'. */
+function itemTexts(item: ExerciseItem, lang: Lang): string[] {
+  if (item.type === 'form') return [];
+  const [model = ''] = rightSentences(item, lang);
+  if (item.type === 'translate') return [model];
+  if (item.type === 'order') return [model, ...item.tokens];
+  return [model, item.sentence, item.cue ?? ''];
+}
+
 function checkOne(corpus: Corpus, { file, value: unit }: Loaded<Unit>, into: Finding[]): void {
   const say = collector('vocabulary', file, into);
   const known = knownFor(corpus, unit);
-  for (const item of unit.items) {
-    const sentences = item.type === 'form' ? [] : rightSentences(item, unit.lang);
-    const unknown = new Set(sentences.flatMap(wordsOf).filter((word) => !known.has(normalise(word, unit.lang))));
-    if (unknown.size > 0) say(item.id, `not known for this unit: ${[...unknown].join(', ')}`);
-  }
+  const report = (id: string, texts: readonly string[]): void => {
+    const unknown = new Set(texts.flatMap(wordsOf).filter((word) => !known.has(normalise(word, unit.lang))));
+    if (unknown.size > 0) say(id, `not known for this unit: ${[...unknown].join(', ')}`);
+  };
+  for (const item of unit.items) report(item.id, itemTexts(item, unit.lang));
+  const examples = [...unit.rule.examples, ...(unit.rule.mix ?? [])].map((example) => plain(example.target));
+  report('rule', examples);
 }
 
 /** What of a scene is said in the course language. `talk.role` is an order to the model and is never said. */
 function sceneTexts({ turns, talk, lang }: Scene): [string, string][] {
   const spoken = turns.flatMap((turn): [string, string][] => [
     [`turn ${turn.id} partner`, turn.partner],
-    ...(turn.task.type === 'form' ? [] : rightSentences(turn.task, lang).map((text): [string, string] => [turn.task.id, text])),
+    ...itemTexts(turn.task, lang).map((text): [string, string] => [turn.task.id, text]),
   ]);
   if (talk === undefined) return spoken;
   const card = [
