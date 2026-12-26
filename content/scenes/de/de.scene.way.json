@@ -11,14 +11,14 @@
     {
       "id": "ask",
       "say": {"en": "Ask the way to the station.", "de": "Frag nach dem Weg zum Bahnhof."},
-      "phrases": ["wie komme ich zum bahnhof", "wo ist der bahnhof", "ich suche den bahnhof", "ich möchte zum bahnhof", "ich muss zum bahnhof"],
-      "model": "Wie komme ich zum Bahnhof?",
-      "gloss": {"en": "How do I get to the station?", "es": "¿Cómo llego a la estación?", "tr": "İstasyona nasıl giderim?"}
+      "phrases": ["zum bahnhof", "zu dem bahnhof", "wo ist der bahnhof", "suche den bahnhof", "suche ich den bahnhof"],
+      "model": "Wo ist der Bahnhof?",
+      "gloss": {"en": "Where is the station?", "es": "¿Dónde está la estación?", "tr": "İstasyon nerede?"}
     },
     {
       "id": "how",
       "say": {"en": "Say if you want to walk or take the bus.", "de": "Sag, ob du zu Fuß gehen oder den Bus nehmen möchtest."},
-      "phrases": ["zu fuß", "ich nehme * bus", "ich nehme den bus", "welcher bus *", "wo ist die haltestelle", "wo ist die bushaltestelle"],
+      "phrases": ["zu fuß", "nehme * bus", "fahre * bus", "welcher bus *", "wo ist die haltestelle", "wo ist die bushaltestelle"],
       "model": "Ich nehme den Bus.",
       "gloss": {"en": "I am taking the bus.", "es": "Tomo el autobús.", "tr": "Otobüse biniyorum."}
     },
@@ -170,7 +170,9 @@
           {
             "id": "station",
             "phrases": [
-              "zum bahnhof"
+              "zum bahnhof",
+              "zu dem bahnhof",
+              "wo ist der bahnhof"
             ],
             "note": "Die andere Person möchte zum Bahnhof.",
             "say": "Zum Bahnhof? Das ist nicht weit."
@@ -190,7 +192,7 @@
           {
             "id": "walk",
             "phrases": [
-              "zu fuß gehen"
+              "zu fuß"
             ],
             "note": "Die andere Person möchte zu Fuß gehen.",
             "say": "Gut, dann gehen Sie geradeaus und dann links."
@@ -198,8 +200,7 @@
           {
             "id": "by-bus",
             "phrases": [
-              "ich nehme den bus",
-              "ich nehme * bus"
+              "nehme * bus"
             ],
             "note": "Die andere Person nimmt den Bus.",
             "say": "Gut, der Bus Nummer 5 fährt zum Bahnhof."

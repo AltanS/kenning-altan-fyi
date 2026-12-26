@@ -1,4 +1,7 @@
 [
+  {"item":"de.a1.05.08","answer":"einen","reason":"Another meaning: einen Tisch is a table. The gloss says the table in all three languages, and the cue is der."},
+  {"item":"de.a1.05.11","answer":"den","reason":"Wrong: the key is what the sentence is about, not an object, so der stays der after ist."},
+  {"item":"de.a1.05.12","answer":"einen","reason":"Wrong: after ist there is no object, so ein stays ein. Einen is the object form of a der word."},
   {"item":"de.a1.05.18","answer":"habe","reason":"Mistake of the solver: the slot asks for the er form of the present, which is hat. Habe is the ich form."},
   {"item":"de.a1.05.27","answer":"Hier ist der Schlüssel.","reason":"Another meaning: it says where the key is. The gloss says which thing is the key, in all three languages."}
 ]

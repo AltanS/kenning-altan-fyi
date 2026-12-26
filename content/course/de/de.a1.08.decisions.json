@@ -1,0 +1,5 @@
+[
+  {"item":"de.a1.08.02","answer":"gehen.","reason":"Wrong: the verb is einkaufen. The sentence ends in ein, and gehen with ein does not mean to shop."},
+  {"item":"de.a1.08.08","answer":"ankommt","reason":"Wrong: the verb form kommt is in the sentence already, so only an is missing at the end."},
+  {"item":"de.a1.08.10","answer":"zumachen","reason":"Wrong: the verb form macht is in the sentence already, so only zu is missing at the end."}
+]

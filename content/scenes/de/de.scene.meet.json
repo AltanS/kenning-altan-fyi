@@ -18,14 +18,14 @@
     {
       "id": "origin",
       "say": {"en": "Say where you come from or where you live.", "de": "Sag, woher du kommst oder wo du wohnst."},
-      "phrases": ["ich komme aus *", "ich bin aus *", "ich wohne in *", "ich lebe in *"],
+      "phrases": ["komme aus *", "komme * aus *", "bin aus *", "wohne *", "lebe *"],
       "model": "Ich komme aus Spanien.",
       "gloss": {"en": "I come from Spain.", "es": "Soy de España.", "tr": "İspanyalıyım."}
     },
     {
       "id": "languages",
       "say": {"en": "Say which languages you speak.", "de": "Sag, welche Sprachen du sprichst."},
-      "phrases": ["ich spreche *"],
+      "phrases": ["spreche *"],
       "model": "Ich spreche Spanisch und ein bisschen Deutsch.",
       "gloss": {"en": "I speak Spanish and a little German.", "es": "Hablo español y un poco de alemán.", "tr": "İspanyolca ve biraz Almanca konuşuyorum."}
     },
@@ -182,8 +182,8 @@
           {
             "id": "from",
             "phrases": [
-              "ich komme aus *",
-              "ich bin aus *"
+              "komme *",
+              "bin aus *"
             ],
             "note": "Die andere Person hat gesagt, woher sie kommt.",
             "say": "Schön! Ich komme aus Hamburg."
@@ -199,7 +199,7 @@
           {
             "id": "lives",
             "phrases": [
-              "ich wohne *"
+              "wohne *"
             ],
             "note": "Die andere Person hat gesagt, wo sie wohnt.",
             "say": "Schön! Ich wohne in Berlin."
@@ -215,7 +215,7 @@
           {
             "id": "speaks",
             "phrases": [
-              "ich spreche *"
+              "spreche *"
             ],
             "note": "Die andere Person hat gesagt, welche Sprachen sie spricht.",
             "say": "Dein Deutsch ist schon gut!"
@@ -232,7 +232,7 @@
           {
             "id": "works",
             "phrases": [
-              "ich arbeite *"
+              "arbeite *"
             ],
             "note": "Die andere Person hat gesagt, was sie arbeitet.",
             "say": "Das ist interessant!"

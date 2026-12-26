@@ -11,21 +11,21 @@
     {
       "id": "drink",
       "say": {"en": "Order a drink.", "de": "Bestelle ein Getränk."},
-      "phrases": ["ich nehme * kaffee", "ich möchte * kaffee", "einen kaffee", "ich nehme * tee", "ich möchte * tee", "einen tee", "ein wasser"],
+      "phrases": ["nehme * kaffee", "möchte * kaffee", "einen kaffee", "nehme * tee", "möchte * tee", "einen tee", "ein wasser"],
       "model": "Ich nehme einen Tee, bitte.",
       "gloss": {"en": "I will have a tea, please.", "es": "Un té, por favor.", "tr": "Ben bir çay alayım, lütfen."}
     },
     {
       "id": "food",
       "say": {"en": "Order something to eat.", "de": "Bestelle etwas zu essen."},
-      "phrases": ["ich nehme * suppe", "ich möchte * suppe", "ich nehme * kuchen", "ich möchte * kuchen", "ein stück kuchen", "haben sie * suppe", "haben sie * kuchen"],
-      "model": "Ich nehme ein Stück Kuchen, bitte.",
-      "gloss": {"en": "I will have a piece of cake, please.", "es": "Un trozo de tarta, por favor.", "tr": "Ben bir dilim kek alayım, lütfen."}
+      "phrases": ["nehme * suppe", "möchte * suppe", "nehme * kuchen", "möchte * kuchen", "ein stück kuchen", "haben sie suppe", "haben sie * suppe", "haben sie kuchen", "haben sie * kuchen"],
+      "model": "Ich möchte eine Suppe. Dann nehme ich ein Stück Kuchen, bitte.",
+      "gloss": {"en": "I would like a soup. Then I will have a piece of cake, please.", "es": "Quisiera una sopa. Después tomo un trozo de tarta, por favor.", "tr": "Bir çorba istiyorum. Sonra bir dilim kek alayım, lütfen."}
     },
     {
       "id": "bill",
       "say": {"en": "Ask for the bill.", "de": "Bitte um die Rechnung."},
-      "phrases": ["die rechnung", "ich möchte zahlen", "ich möchte bezahlen", "zahlen bitte"],
+      "phrases": ["die rechnung", "möchte zahlen", "möchte * zahlen", "möchte bezahlen", "möchte * bezahlen", "zahlen bitte"],
       "model": "Die Rechnung, bitte.",
       "gloss": {"en": "The bill, please.", "es": "La cuenta, por favor.", "tr": "Hesap lütfen."}
     },
@@ -182,7 +182,7 @@
           {
             "id": "coffee",
             "phrases": [
-              "ich nehme * kaffee",
+              "nehme * kaffee",
               "einen kaffee"
             ],
             "note": "Die andere Person nimmt einen Kaffee.",
@@ -192,7 +192,7 @@
           {
             "id": "tea",
             "phrases": [
-              "ich nehme * tee",
+              "nehme * tee",
               "einen tee"
             ],
             "note": "Die andere Person nimmt einen Tee.",
@@ -203,8 +203,8 @@
             "id": "water",
             "phrases": [
               "ein wasser bitte",
-              "ich nehme * wasser",
-              "ich möchte * wasser"
+              "nehme * wasser",
+              "möchte * wasser"
             ],
             "note": "Die andere Person nimmt ein Wasser.",
             "say": "Ein Wasser, sehr gern.",
@@ -213,7 +213,8 @@
           {
             "id": "soup",
             "phrases": [
-              "ich nehme * suppe"
+              "nehme * suppe",
+              "möchte * suppe"
             ],
             "note": "Die andere Person nimmt eine Suppe.",
             "say": "Eine Suppe, sehr gern.",
@@ -222,7 +223,8 @@
           {
             "id": "cake",
             "phrases": [
-              "ich nehme * kuchen",
+              "nehme * kuchen",
+              "möchte * kuchen",
               "ein stück kuchen bitte"
             ],
             "note": "Die andere Person nimmt ein Stück Kuchen.",
