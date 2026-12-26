@@ -168,7 +168,7 @@ export const ROUTE_CLASSIFICATION = {
   'sign-up.tsx': {
     access: 'public',
     reason:
-      'Account creation, open to anybody since M191. A gate here would be a gate nobody could ever pass. Its loader sends a reader who ALREADY holds a session on to `/account`: it refuses nobody, it answers a finished question.',
+      'Asks for a sign-up link when `SIGN_UP=open`, and says that sign-up is closed otherwise. Both are for people without a session. Its loader sends a reader who ALREADY holds a session on to `/account`: it refuses nobody, it answers a finished question.',
   },
   'sign-in.tsx': {
     access: 'public',
@@ -178,7 +178,7 @@ export const ROUTE_CLASSIFICATION = {
   'verify-email.tsx': {
     access: 'public',
     reason:
-      'Where the confirmation link lands. A reader clicking it has no session by definition, so a gate here would refuse everybody it exists for. The token in the query string is the whole of the proof, and its loader spends it in one statement.',
+      'Where a sign-up link lands. A reader clicking it has no session by definition, so a gate here would refuse everybody it exists for. The token in the query string is the whole of the proof. The loader changes nothing, the post with a password spends it in one statement.',
   },
   'forgot-password.tsx': {
     access: 'public',

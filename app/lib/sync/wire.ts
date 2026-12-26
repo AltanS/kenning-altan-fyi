@@ -120,7 +120,7 @@ export const SYNC_LOCK = 'kenning-sync';
  *   401                                          'expired'         pause, no more requests
  *   412                                          'other-account'   pause, no more requests
  *   409                                          'epoch-changed'   restart from 0, once per cycle
- *   413 { error: 'account-full' }                'account-full'    pull goes on, push stops until the next start
+ *   413 { error: 'account-full' }                'account-full'    pull goes on, push sends only batches of deletes until the next start
  *   413 { error: 'body-too-large' }              'body-too-large'  halve the batch
  *   426                                          'client-too-old'  stop, ask the worker for an update
  *   404, 405, not JSON, or no SYNC_HEADER        'server-too-old'  wait 60 s or more, no pause, rows stay dirty

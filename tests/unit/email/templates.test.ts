@@ -1,5 +1,5 @@
 /**
- * The two mail templates, rendered against the REAL catalogs.
+ * The three mail templates, rendered against the REAL catalogs.
  *
  * The catalogs are read off disk rather than imported, for the same reason
  * `i18n-locales.test.ts` reads them: this test must fail when a translation
@@ -15,6 +15,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
+import { existingAccountTemplate } from '../../../app/emails/existing-account';
 import { verifyEmailTemplate } from '../../../app/emails/verify-email';
 import { resetPasswordTemplate } from '../../../app/emails/reset-password';
 
@@ -76,6 +77,7 @@ describe('mail templates', () => {
 
     const cases = [
       { name: 'verify', namespace: 'email.verify', rendered: verifyEmailTemplate(t, { url: LINK }) },
+      { name: 'existing', namespace: 'email.existing', rendered: existingAccountTemplate(t, { url: LINK }) },
       { name: 'reset', namespace: 'email.reset', rendered: resetPasswordTemplate(t, { url: LINK }) },
     ];
 

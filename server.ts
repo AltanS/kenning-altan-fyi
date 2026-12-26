@@ -10,6 +10,7 @@ import { closePool, poolInitialized } from '#drizzle/db';
 import { reportError } from '#app/lib/report-error.server';
 import { apiJsonMiddleware } from '#app/lib/api-middleware.server';
 import { CONFIG } from '#app/config';
+import { startDailyCleaning } from '#app/middleware/daily-cleaning.server';
 import { CLIENT_IP_HEADER } from '#app/middleware/rate-limit';
 import { canonicalHostRedirect } from '#app/lib/canonical-host';
 import { PACKS_PATH } from '#app/lib/packs/manifest';
@@ -157,6 +158,9 @@ app.use(
 // pg-boss opens its own postgres connection in initializeWorkflows() and does
 // not consult connectWithRetry's retry loop.
 await poolInitialized;
+
+// Forgets old sign-up addresses and counters, now and once a day.
+startDailyCleaning();
 
 // Initialize workflow orchestrator (worker runs separately via worker.ts)
 await initializeWorkflows();
