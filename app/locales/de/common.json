@@ -440,7 +440,7 @@
     "exportButton": "Exportdatei herunterladen",
     "exportEmpty": "Es ist nichts zum Exportieren gespeichert.",
     "signOutTitle": "Abmelden",
-    "signOutBody": "Deine Wörter bleiben auf diesem Gerät. Wenn auch andere es benutzen, lösche sie in den Einstellungen.",
+    "signOutBody": "Deine Wörter bleiben auf diesem Gerät, und neue kommen dazu. Wenn auch andere dieses Gerät benutzen, lösche alles in den Einstellungen.",
     "signOutAction": "Abmelden",
     "deleteTitle": "Konto löschen",
     "deleteBody": "Das löscht das Konto und die Kopie auf unserem Server. Deine Wörter bleiben auf diesem Gerät. Gib zur Bestätigung dein Passwort ein.",
@@ -593,14 +593,7 @@
     "offline": "Offline. Änderungen werden gesendet, sobald du wieder verbunden bist.",
     "genericError": "Etwas ist schiefgelaufen. Versuche es noch einmal.",
     "pausedExpired": "Die Synchronisierung ist pausiert. Alles bleibt auf diesem Gerät.",
-    "pausedExpiredAction": "Melde dich erneut an, um zu synchronisieren",
-    "pausedOtherAccount": "Dieses Gerät enthält Daten eines anderen Kontos. Es wird nicht synchronisiert.",
-    "eraseOtherAccountAction": "Löschen",
-    "eraseOtherAccountTitle": "Daten des anderen Kontos löschen?",
-    "eraseOtherAccountBody": "Dadurch werden die Listen, Favoriten und der Verlauf auf diesem Gerät entfernt. Änderungen, die das andere Konto nie synchronisiert hat, gehen verloren.",
-    "eraseOtherAccountConfirm": "Löschen und synchronisieren",
-    "eraseOtherAccountCancel": "Abbrechen",
-    "eraseOtherAccountBlocked": "Konnte nicht gelöscht werden. Schließe andere Kenning-Tabs und versuche es erneut."
+    "pausedExpiredAction": "Melde dich erneut an, um zu synchronisieren"
   },
   "addToList": {
     "trigger": "In Liste speichern",
@@ -820,5 +813,11 @@
   "update": {
     "bundleReady": "Eine neuere Version dieser Seite steht bereit.",
     "reload": "Neu laden"
+  },
+  "oldWords": {
+    "unread": "Deine früheren Wörter ließen sich nicht lesen. Sie sind noch auf diesem Gerät.",
+    "failedAgain": "Auch dieses Mal hat es nicht geklappt.",
+    "tryAgain": "Noch einmal versuchen",
+    "save": "Als Datei speichern"
   }
 }

@@ -10,17 +10,20 @@ import { jsonValueSchema, type JsonValue } from '#app/lib/json';
 import type { Lang } from '#app/lib/lang';
 import { SYNC_COLLECTIONS, type PullAnswer, type PushAnswer, type SyncCollection, type WireRow } from '#app/lib/sync/wire';
 import type { FoldCard } from '#app/lib/tutor/types';
+import type { Clock } from './clock';
 import type { KenningDb } from './db';
-import { readOwner } from './device';
 import { fillLanguages, headwordsWithoutLanguage } from './item-languages';
+import { holdsText } from './kept-text';
 import { parseKv } from './kv-values';
 import type { OldTables } from './legacy-file';
 import { readOldRows } from './legacy-rows';
 import { mergeRows, mergeServerEvents } from './merge-rows';
 import { addOldRows, tablesOf } from './migrate-legacy';
+import { readOwner } from './owner';
 import type { KvValues, RowCollection } from './ports';
 import { isReadableRow } from './row-schemas';
-import { isLive, ROW_COLLECTIONS, toStoredList, type AnyRow, type SavedRow } from './saved-row';
+import { dateEvents } from './review-log';
+import { datedRow, isLive, REFUSED, ROW_COLLECTIONS, toStoredList, UNSENT, type AnyRow, type SavedRow } from './saved-row';
 import { StoreError } from './store-error';
 import { eventFromWire, eventToWire, rowFromWire, rowToWire, wireKey } from './wire-rows';
 
@@ -28,6 +31,8 @@ export type SyncCursor = KvValues['syncCursor'];
 
 export interface Replica {
   cursor(): Promise<SyncCursor>;
+  /** Once the server has said what time it is: gives the edits their time that this device could only count. */
+  dateEdits(): Promise<void>;
   /** A page of the server and the cursor behind it, in one transaction. */
   applyPage(page: Pick<PullAnswer, 'epoch' | 'rows' | 'cursor'>): Promise<void>;
   /** The next rows to send, as many as fit. */
@@ -54,14 +59,14 @@ export interface BatchOptions {
 
 export interface ReplicaDeps {
   db: KenningDb;
+  clock: Clock;
   fold: FoldCard;
-  now: () => number;
   userId: number;
 }
 
 const START: SyncCursor = { epoch: null, seq: 0 };
 
-export function dexieReplica({ db, fold, now, userId }: ReplicaDeps): Replica {
+export function dexieReplica({ db, clock, fold, userId }: ReplicaDeps): Replica {
   const synced = SYNC_COLLECTIONS.map((name) => db.table(name));
 
   async function assertOwner(): Promise<void> {
@@ -77,14 +82,26 @@ export function dexieReplica({ db, fold, now, userId }: ReplicaDeps): Replica {
 
   return {
     cursor: readCursor,
+    dateEdits: async () => {
+      if (!clock.isConfirmed()) return;
+      await db.transaction('rw', [...synced, db.cards, db.kv], async () => {
+        await assertOwner();
+        for (const collection of ROW_COLLECTIONS) {
+          const table = db.synced(collection);
+          const undated = await table.where('dirty').aboveOrEqual(UNSENT).filter((row) => row.undated !== undefined).toArray();
+          await table.bulkPut(undated.map((row) => datedRow(row, clock)));
+        }
+        await dateEvents({ db, clock, fold });
+      });
+    },
     applyPage: ({ epoch, rows, cursor }) =>
       db.transaction('rw', [...synced, db.cards, db.kv, db.quarantine], async () => {
         await assertOwner();
-        for (const collection of ROW_COLLECTIONS) await applyRows({ db, now, collection, rows });
-        await applyEvents({ db, fold, rows });
+        for (const collection of ROW_COLLECTIONS) await applyRows({ db, clock, collection, rows });
+        await applyEvents({ db, clock, fold, rows });
         await db.kv.put({ key: 'syncCursor', value: { epoch, seq: cursor } });
       }),
-    unsent: (options) => db.transaction('r', synced, () => collectUnsent({ db, ...options })),
+    unsent: (options) => db.transaction('r', synced, async () => collectUnsent({ db, ...options })),
     settle: ({ sent, rejected }) =>
       db.transaction('rw', [...synced, db.kv], async () => {
         await assertOwner();
@@ -102,7 +119,8 @@ export function dexieReplica({ db, fold, now, userId }: ReplicaDeps): Replica {
     restart: () =>
       db.transaction('rw', [...synced, db.kv], async () => {
         await assertOwner();
-        for (const table of synced) await table.toCollection().modify({ dirty: 1 });
+        // Also what the last server refused. The next one may have other limits.
+        for (const table of synced) await table.toCollection().modify({ dirty: UNSENT, refused: undefined });
         await db.kv.put({ key: 'syncCursor', value: START });
       }),
     mergeOldDocument: async ({ version, document }) => {
@@ -113,10 +131,10 @@ export function dexieReplica({ db, fold, now, userId }: ReplicaDeps): Replica {
       const rows = await readOldRows({ tables: tables ?? new Map(), source: 'old-document', deviceId });
       await db.transaction('rw', tablesOf(db), async () => {
         await assertOwner();
-        await addOldRows({ db, now, rows, from: 'old-document' });
+        await addOldRows({ db, clock, rows, from: 'old-document' });
         // Kept, not thrown: a document that nobody can read must not stop the sync for good.
         if (tables === null) await db.quarantine.put({ source: 'old-document', id: String(version), text: JSON.stringify(document) });
-        await fillLanguages({ db, fold, now });
+        await fillLanguages({ db, clock, fold });
         await db.kv.put({ key: 'blobMergedFor', value: { userId, version } });
       });
     },
@@ -124,33 +142,37 @@ export function dexieReplica({ db, fold, now, userId }: ReplicaDeps): Replica {
     fillLanguages: (languages) =>
       db.transaction('rw', tablesOf(db), async () => {
         await assertOwner();
-        await fillLanguages({ db, fold, now, languages });
+        await fillLanguages({ db, clock, fold, languages });
       }),
   };
 }
 
 interface ApplyRows {
   db: KenningDb;
-  now: () => number;
+  clock: Clock;
   collection: RowCollection;
   rows: readonly WireRow[];
 }
 
-async function applyRows({ db, now, collection, rows }: ApplyRows): Promise<void> {
+/** Call it inside a read-write transaction on every synced table and the quarantine. */
+export async function applyRows({ db, clock, collection, rows }: ApplyRows): Promise<void> {
   const incoming = rows.filter((row) => row.c === collection).map((wire) => ({ wire, row: rowFromWire(wire) }));
   const readable = incoming.filter(({ row }) => !isLive(row) || isReadableRow({ collection, row }));
   const unreadable = incoming.filter((each) => !readable.includes(each)).map(({ wire }) => wire);
-  await mergeRows({ db, now, collection, rows: readable.map(({ row }) => row), from: 'server' });
+  await mergeRows({ db, clock, collection, rows: readable.map(({ row }) => row), from: 'server' });
   await setAside(db, unreadable);
 }
 
-async function applyEvents({ db, fold, rows }: { db: KenningDb; fold: FoldCard; rows: readonly WireRow[] }): Promise<void> {
+type ApplyEvents = Omit<ApplyRows, 'collection'> & { fold: FoldCard };
+
+/** The same, with the cards in the transaction too. */
+export async function applyEvents({ db, clock, fold, rows }: ApplyEvents): Promise<void> {
   const incoming = rows.filter((row) => row.c === 'reviews').map((wire) => ({ wire, event: eventFromWire(wire) }));
-  await mergeServerEvents({ db, fold, events: incoming.flatMap(({ event }) => event ?? []) });
+  await mergeServerEvents({ db, clock, fold, events: incoming.flatMap(({ event }) => event ?? []) });
   await setAside(db, incoming.flatMap(({ wire, event }) => (event === null ? [wire] : [])));
 }
 
-/** A row that only a newer build can read. It stays on the server too. */
+/** A row that only a newer build can read. It stays on the server too, and each start tries it again (quarantine.ts). */
 async function setAside(db: KenningDb, rows: readonly WireRow[]): Promise<void> {
   await db.quarantine.bulkPut(rows.map((row) => ({ source: `server:${row.c}`, id: row.id, text: JSON.stringify(row) })));
 }
@@ -179,10 +201,10 @@ interface UnsentOf {
 async function unsentOf({ db, collection, limit, onlyDeletes }: UnsentOf): Promise<WireRow[]> {
   if (collection === 'reviews') {
     if (onlyDeletes) return [];
-    const events = await db.reviews.where('dirty').equals(1).limit(limit).toArray();
+    const events = await db.reviews.where('dirty').equals(UNSENT).limit(limit).toArray();
     return events.map((event) => eventToWire(event));
   }
-  const dirty = db.synced(collection).where('dirty').equals(1);
+  const dirty = db.synced(collection).where('dirty').equals(UNSENT);
   const unsent = onlyDeletes ? dirty.filter((row) => !isLive(row)) : dirty;
   if (collection !== 'history') return (await unsent.limit(limit).toArray()).map((row) => rowToWire({ collection, row }));
   // The server keeps the entries that reached it last, so the oldest ones go first.
@@ -203,16 +225,25 @@ export function bytesOf(row: WireRow): number {
 }
 
 async function settleRow({ db, row, reason }: { db: KenningDb; row: WireRow; reason: string | undefined }): Promise<void> {
-  const refusal = reason === undefined ? {} : { refused: reason };
+  // `undefined` takes a field away, and with it the row out of the index of what the server does not have.
   if (row.c === 'reviews') {
-    await db.reviews.update(row.id, { dirty: undefined, ...refusal });
+    await db.reviews.update(row.id, reason === undefined ? { dirty: undefined } : { dirty: REFUSED, refused: reason });
     return;
   }
-  const table = db.synced(row.c);
+  const { c: collection } = row;
+  const table = db.synced(collection);
   const mine = await table.get(row.id);
   if (mine === undefined || mine.lamport !== row.l || mine.deviceId !== row.d) return;
-  // `undefined` takes the field away, and with it the row out of the index of unsent rows.
-  await table.update(row.id, isLive(mine) ? { dirty: undefined, ...refusal } : { dirty: undefined });
+  await table.update(row.id, (saved) => {
+    delete saved.dirty;
+    // Its stamp is known elsewhere now, so it can no longer change.
+    delete saved.undated;
+    // Only a text is ever compared with what its writer had seen.
+    if (!holdsText(collection) || !isLive(saved)) delete saved.writtenOver;
+    if (reason === undefined || !isLive(saved)) return;
+    saved.dirty = REFUSED;
+    saved.refused = reason;
+  });
 }
 
 const documentSchema = z.object({ payload: z.object({ snapshot: z.record(z.string(), z.array(jsonValueSchema)) }) });

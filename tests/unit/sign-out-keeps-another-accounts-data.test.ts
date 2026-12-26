@@ -1,6 +1,7 @@
 /**
  * Signing out of a device that holds the rows of ANOTHER account: they stay, they stay that account's, and
- * none of them goes to the account that signs out.
+ * none of them goes to the account that signs out. Such a page exists only until the app has opened the
+ * database of the other account (tests/unit/sync/accounts-on-one-device.test.ts).
  *
  * What a sign-out does to the reader's own rows is in tests/unit/store/sign-out-wipe.test.ts.
  */
@@ -17,16 +18,17 @@ const reported: unknown[] = [];
 mock.module('#app/lib/report-error', { namedExports: { reportError: (cause: unknown) => void reported.push(cause) } });
 
 const { clientAction } = await import('#app/routes/sign-out');
-const { confirmSignedInHint, readDeviceAccount, readSignedInHint, replaceSignedInHint, setSyncPause } = await import(
-  '#app/lib/auth/signed-in-hint'
-);
+const { readDeviceAccount, readSignedInHint, replaceSignedInHint, setSyncPause } = await import('#app/lib/auth/signed-in-hint');
 const { getSyncSession, setSyncSession } = await import('#app/lib/sync/sync-session');
 const { appStore } = await import('#app/lib/store/app-store');
+const { openAccount } = await import('#app/lib/sync/client/open-account');
+
+const SIGN_OUT = '/sign-out';
 
 const OWNER = 3;
 const GUEST = 9;
 let server: FakeServer;
-/** Whether the page still had a session when the server action ran. That action throws the redirect, so it has to be last. */
+/** Whether the page still had a session when it told the server. */
 let sessionAtTheEnd: ReturnType<typeof getSyncSession> | 'not run' = 'not run';
 
 beforeEach(async () => {
@@ -35,19 +37,22 @@ beforeEach(async () => {
   sessionAtTheEnd = 'not run';
   server = new FakeServer();
   server.cookieUser = GUEST;
+  server.intercept = ({ path }) => {
+    if (path === SIGN_OUT) sessionAtTheEnd = getSyncSession();
+    return undefined;
+  };
   globalThis.fetch = server.fetch;
   await appStore.device.adopt(OWNER);
   await appStore.rows.lists.put(list('a'));
 });
 
 async function signOut(): Promise<void> {
-  // SAFETY: `clientAction` reads only `serverAction` from its args.
-  await clientAction({
-    serverAction: () => {
-      sessionAtTheEnd = getSyncSession();
-      return Promise.resolve(new Response(null, { status: 302 }));
-    },
-  } as never);
+  await clientAction();
+}
+
+/** The requests that say something about rows. */
+function syncRequests(): number {
+  return server.seen.filter(({ path }) => path !== SIGN_OUT).length;
 }
 
 async function assertStillTheOwners(): Promise<void> {
@@ -57,7 +62,7 @@ async function assertStillTheOwners(): Promise<void> {
   assert.equal(await appStore.device.unsentCount(), 1);
   assert.deepEqual([...server.accounts.keys()], [], 'no row reached any account');
   assert.equal(readSignedInHint(), null);
-  assert.deepEqual(readDeviceAccount()?.userId, OWNER);
+  assert.equal(server.cookieUser, null);
   assert.deepEqual(reported, []);
 }
 
@@ -68,7 +73,8 @@ describe('signing out of a device that holds the rows of another account', () =>
     setSyncSession({ userId: GUEST });
     await signOut();
     await assertStillTheOwners();
-    assert.deepEqual(server.seen, []);
+    assert.equal(readDeviceAccount()?.userId, OWNER);
+    assert.equal(syncRequests(), 0);
   });
 
   it('sends no row when only the last sync finds out', async () => {
@@ -76,7 +82,8 @@ describe('signing out of a device that holds the rows of another account', () =>
     setSyncSession({ userId: OWNER });
     await signOut();
     await assertStillTheOwners();
-    assert.equal(server.seen.length, 1, 'the refused one');
+    assert.equal(readDeviceAccount()?.userId, OWNER);
+    assert.equal(syncRequests(), 1, 'the refused one');
   });
 
   it('sends no row when the hint is wrong too', async () => {
@@ -84,16 +91,17 @@ describe('signing out of a device that holds the rows of another account', () =>
     setSyncSession({ userId: GUEST });
     await signOut();
     await assertStillTheOwners();
-    assert.deepEqual(server.seen, []);
+    assert.equal(syncRequests(), 0);
   });
 
-  it('the next sign-in still finds out whose rows these are', async () => {
-    replaceSignedInHint(OWNER);
+  it('the next sign-in still finds out whose rows these are, whatever the hint says', async () => {
+    const { device } = appStore;
+    replaceSignedInHint(GUEST);
     await signOut();
-    assert.equal(confirmSignedInHint(GUEST), 'other-account');
-    assert.equal(readSignedInHint()?.pause?.reason, 'other-account');
-    await signOut();
-    assert.equal(confirmSignedInHint(OWNER), 'confirmed');
+    assert.equal(await openAccount({ userId: OWNER, device, loadAgain: () => assert.fail('it is the right page') }), 'here');
     assert.deepEqual(readSignedInHint(), { userId: OWNER });
+    await signOut();
+    assert.equal(await openAccount({ userId: GUEST, device, loadAgain: () => undefined }), 'moved');
+    assert.equal(await device.owner(), OWNER);
   });
 });

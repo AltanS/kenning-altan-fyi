@@ -10,9 +10,9 @@ import { afterEach, beforeEach, describe, it, mock } from 'node:test';
 import assert from 'node:assert/strict';
 
 import { list } from './store/fixtures';
-import { settled } from './store/store-contract';
 import { FakePage, installLocalStorage } from './sync/browser';
 import { FakeServer, json } from './sync/fake-server';
+import { quiet, until } from './until';
 
 /** Must stay empty: an ended session is a state, not a fault. */
 const reported: unknown[] = [];
@@ -21,6 +21,7 @@ mock.module('#app/lib/report-error', { namedExports: { reportError: (cause: unkn
 const { AFTER_WRITE_MS, startSyncScheduler } = await import('#app/lib/sync/scheduler');
 const { readSignedInHint, replaceSignedInHint, setSyncPause } = await import('#app/lib/auth/signed-in-hint');
 const { clearSyncSession, getSyncSession, setSyncSession } = await import('#app/lib/sync/sync-session');
+const { getSyncStatus } = await import('#app/lib/sync/client/status');
 const { appStore } = await import('#app/lib/store/app-store');
 
 const page = new FakePage();
@@ -44,17 +45,20 @@ afterEach(() => {
   page.remove();
 });
 
-/** Long enough for a sync that starts at once, and for one after a write. */
-async function wait(): Promise<void> {
-  await new Promise((resolve) => setTimeout(resolve, AFTER_WRITE_MS + 100));
-  await settled();
+/** Long enough for a sync that would start by itself, at once or after a write. */
+function noMore(): Promise<void> {
+  return quiet(AFTER_WRITE_MS + 100);
+}
+
+function untilSynced(row: string): Promise<void> {
+  return until(`the sync of ${row}`, () => server.live(1).includes(row) && !getSyncStatus().isRunning);
 }
 
 async function tryEverything(): Promise<void> {
   page.goOnline();
   page.show();
   await appStore.rows.lists.put(list('a', 'An edit'));
-  await wait();
+  await noMore();
 }
 
 describe('one refused request', () => {
@@ -63,9 +67,8 @@ describe('one refused request', () => {
       server.intercept = () => json({ error: 'refused' }, status);
       setSyncSession({ userId: 1 });
       stop = startSyncScheduler();
-      await wait();
+      await until('the pause', () => getSyncSession() === null && !getSyncStatus().isRunning);
       assert.equal(server.seen.length, 1);
-      assert.equal(getSyncSession(), null);
       assert.deepEqual([readSignedInHint()?.userId, readSignedInHint()?.pause?.reason], [1, reason]);
 
       await tryEverything();
@@ -90,12 +93,11 @@ describe('a write', () => {
   it('goes to the server by itself', async () => {
     setSyncSession({ userId: 1 });
     stop = startSyncScheduler();
-    await wait();
+    await untilSynced('lists/a');
     await appStore.rows.lists.put(list('b'));
-    await wait();
-    assert.ok(server.live(1).includes('lists/b'));
+    await untilSynced('lists/b');
     const requests = server.seen.length;
-    await wait();
+    await noMore();
     assert.equal(server.seen.length, requests, 'and then it is quiet');
     assert.deepEqual(reported, []);
   });

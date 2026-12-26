@@ -1,7 +1,7 @@
 /**
  * The sync server in memory, with the rules of app/models/sync-rows.server.ts that a client can see: one
- * counter per account, the greater stamp wins, reviews are insert-only, the newest history stays.
- * It can lose an answer after the work is done, which is what a train tunnel does.
+ * counter per account, the greater stamp wins, reviews are insert-only, the newest history stays, and every
+ * answer says what time it is. It can lose an answer after the work is done, which is what a train tunnel does.
  */
 import { z } from 'zod';
 
@@ -16,6 +16,7 @@ import {
   type PushRequest,
   type WireRow,
 } from '#app/lib/sync/wire';
+import { NOW } from '../store/fixtures';
 
 type StoredRow = PullAnswer['rows'][number];
 
@@ -44,6 +45,8 @@ export class FakeServer {
   legacy: WireRow[] = [];
   /** At this many live rows the account is full, and at this many deleted ones it takes no more deletes. */
   accountRows = Number.POSITIVE_INFINITY;
+  /** The clock of the server, which goes with every answer. null: an answer without a date. */
+  now: (() => number) | null = () => NOW;
   intercept: Interceptor = () => undefined;
   #epochs = 0;
 
@@ -58,6 +61,7 @@ export class FakeServer {
     if (special instanceof Response) return special;
     const answer = this.#answer({ url, text, body, headers: new Headers(init?.headers) });
     if (special === 'lose-answer') throw new TypeError('The connection was lost');
+    if (this.now !== null && answer.type !== 'opaqueredirect') answer.headers.set('Date', new Date(this.now()).toUTCString());
     return answer;
   };
 
@@ -88,7 +92,7 @@ export class FakeServer {
       const wins = mine === undefined || (row.c !== 'reviews' && (row.l > mine.l || (row.l === mine.l && row.d > mine.d)));
       if (wins) account.rows.set(key, { ...row, seq: account.lastSeq });
     }
-    const history = [...account.rows].filter(([, row]) => row.c === 'history').toSorted(([, a], [, b]) => b.seq - a.seq);
+    const history = [...account.rows].filter(([, row]) => row.c === 'history' && !row.del).toSorted(([, a], [, b]) => b.seq - a.seq);
     for (const [key] of history.slice(HISTORY_KEEP)) account.rows.delete(key);
   }
 

@@ -49,7 +49,7 @@ describe('a sync of this page', () => {
     signIn(9);
     await assert.rejects(syncOnce({ device, fetch: server.fetch }), { failure: 'other-account' });
     assert.deepEqual(server.seen, []);
-    assert.deepEqual([readSignedInHint()?.userId, readSignedInHint()?.pause?.reason], [ME, 'other-account']);
+    assert.equal(readSignedInHint()?.pause?.reason, 'other-account');
     assert.equal(getSyncSession(), null);
     assert.equal(await syncOnce({ device, fetch: server.fetch }), false, 'and it does not try again');
   });

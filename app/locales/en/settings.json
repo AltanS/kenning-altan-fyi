@@ -114,5 +114,20 @@
     "imprint": "Imprint",
     "privacy": "Privacy",
     "terms": "Terms"
-  }
+  },
+  "refusedTooLong_one": "{{count}} entry is too long for your account. It is only on this device. Shorten it, and it is sent.",
+  "refusedTooLong_other": "{{count}} entries are too long for your account. They are only on this device. Shorten them, and they are sent.",
+  "refusedUnreadable_one": "{{count}} entry could not be read by the server. It is only on this device.",
+  "refusedUnreadable_other": "{{count}} entries could not be read by the server. They are only on this device.",
+  "eraseOthers_one": "This also erases the words of the other account on this device.",
+  "eraseOthers_other": "This also erases the words of {{count}} other accounts on this device.",
+  "eraseOthersUnsent_one": "{{count}} change there has not reached its account yet. It will be lost.",
+  "eraseOthersUnsent_other": "{{count}} changes there have not reached their account yet. They will be lost.",
+  "importAdded_one": "{{count}} row was added.",
+  "importAdded_other": "{{count}} rows were added.",
+  "importNewerHere_one": "{{count}} row was newer here and stayed.",
+  "importNewerHere_other": "{{count}} rows were newer here and stayed.",
+  "importUnreadable_one": "{{count}} row could not be read and was left out.",
+  "importUnreadable_other": "{{count}} rows could not be read and were left out.",
+  "importNothingNew": "Everything in this file is already here."
 }

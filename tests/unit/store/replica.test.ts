@@ -15,7 +15,7 @@ import { HISTORY_KEEP, HISTORY_MAX_AGE_DAYS } from '#app/lib/store/ports';
 import type { Replica } from '#app/lib/store/replica';
 import { ROW_BYTES, SYNC_LIMITS, type WireRow } from '#app/lib/sync/wire';
 import { DAY_MS } from '#app/lib/tutor/types';
-import { answer, countingFold, entry, list, listItem, NOW } from './fixtures';
+import { answer, confirmedClock, countingFold, entry, list, listItem, NOW, NOW_S } from './fixtures';
 
 const ALL = { rows: SYNC_LIMITS.pushRows, bytes: SYNC_LIMITS.pushBytesClient };
 const ME = 4;
@@ -30,7 +30,8 @@ let phones = 0;
 async function newPhone(): Promise<Phone> {
   phones += 1;
   const name = `replica-${phones}`;
-  const opened = createDeviceStore({ fold: countingFold, now: () => NOW, name });
+  // Every page comes with the time of the server.
+  const opened = createDeviceStore({ fold: countingFold, clock: confirmedClock(), name });
   await opened.store.device.adopt(ME);
   return { ...opened, name, replica: opened.replicaOf(ME) };
 }
@@ -83,7 +84,7 @@ describe('a page of the server', () => {
     const { store, replica } = phone;
     await store.rows.lists.put(list('b'));
     await sendAll(replica);
-    await replica.applyPage(pageOf([fromServer({ id: 'a', p: named('From the laptop') }), fromServer({ id: 'b', l: 2, p: null })]));
+    await replica.applyPage(pageOf([fromServer({ id: 'a', p: named('From the laptop') }), fromServer({ id: 'b', l: NOW_S + 1, p: null })]));
     assert.deepEqual((await store.rows.lists.list()).map((row) => row.name), ['From the laptop']);
     assert.deepEqual(await replica.cursor(), { epoch: 'e1', seq });
     assert.equal(await store.device.unsentCount(), 0);
@@ -123,7 +124,7 @@ describe('a page of the server', () => {
     const [sent] = await sendAll(replica);
     assert.equal(JSON.stringify(sent).includes('only here'), false);
     const payload = payloadOf(listItem('i1', { note: 'new', local: { translationSnapshot: 'planted' } }));
-    await replica.applyPage(pageOf([fromServer({ c: 'listItems', id: 'i1', l: 5, p: payload })]));
+    await replica.applyPage(pageOf([fromServer({ c: 'listItems', id: 'i1', l: NOW_S + 5, p: payload })]));
     const row = await store.rows.listItems.get('i1');
     assert.equal(row?.note, 'new');
     assert.equal(row?.local?.translationSnapshot, 'only here');
@@ -239,9 +240,12 @@ describe('what goes out', () => {
     await store.rows.lists.put(list('a'));
     await replica.settle({ sent: await replica.unsent(ALL), rejected: [{ c: 'lists', id: 'a', reason: 'too-large' }] });
     assert.equal((await store.rows.lists.get('a'))?.refused, 'too-large');
-    assert.equal(await store.device.unsentCount(), 0);
+    assert.deepEqual(await replica.unsent(ALL), []);
+    assert.equal(await store.device.unsentCount(), 1, 'it is only on this device, and sign-out and Erase say so');
+    assert.deepEqual(await store.device.refusedCount(), { tooLong: 1, unreadable: 0 });
     await store.rows.lists.put(list('a', 'Shorter'));
-    assert.equal(await store.device.unsentCount(), 1);
+    assert.equal((await replica.unsent(ALL)).length, 1);
+    assert.deepEqual(await store.device.refusedCount(), { tooLong: 0, unreadable: 0 });
   });
 
   it('moves the cursor past its own rows only when no other device wrote in between', async () => {

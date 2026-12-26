@@ -15,8 +15,8 @@
  *      The confirm step in `_app.tsx` writes a hint when a live root answer
  *      names a user, and that store change decides again.
  *   2. A pause on the hint: `paused`, with its reason. A pause is lifted only by
- *      the confirm step (the same account signed in again) or by erasing the
- *      other account's data, never by this function.
+ *      the confirm step (the same account signed in again, or the database of
+ *      the other one is open), never by this function.
  *   3. A root answer that names somebody OTHER than the hint's account: `paused`
  *      as `other-account`. This is computed and never written here, so the
  *      first render after a different account signs in already holds sync back,

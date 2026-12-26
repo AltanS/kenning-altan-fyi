@@ -4,7 +4,7 @@
  *
  * TWO LAYOUTS CALL IT, `_app` and `_doc.screens`, the chrome of the pages that a
  * server writes. The doors and the legal pages read nothing local and do not.
- * Both call `useHintConfirmation` of `_app.tsx` first, so a fresh sign-in has
+ * Both call `useHintConfirmation` first, so a fresh sign-in has
  * settled whose data this device holds before the session below is decided.
  *
  * IT COSTS A SIGNED-OUT READER NOTHING. `startSyncScheduler` checks for a sync
@@ -28,7 +28,7 @@
  * here clears the hint: an expired session pauses sync and keeps the data. Only
  * a deliberate sign-out clears it (`app/lib/auth/signed-in-hint.ts`).
  *
- * AN ERASE WITHOUT A NETWORK LEAVES A SIGN-OUT OWED (`owed-sign-out.ts`). It is
+ * A SIGN-OUT WITHOUT A NETWORK IS OWED (`owed-sign-out.ts`). It is
  * settled here, before the reader can sign in again, and no sync runs until then.
  * A page that a server wrote for the old session loads its data again after it.
  *

@@ -26,7 +26,7 @@ export const SERVER_TOO_OLD_MS = 60 * SECOND;
 
 export interface SchedulerDeps {
   sync: (options: { scope: PushScope }) => Promise<boolean>;
-  /** Calls back after each write, with the number of rows that no server has. */
+  /** Calls back after each write, with the number of rows that wait to be sent. A refused row does not wait. */
   watchUnsent: (onCount: (count: number) => void) => () => void;
   askForUpdate: () => void;
   random: () => number;
@@ -34,10 +34,16 @@ export interface SchedulerDeps {
 
 const browser: SchedulerDeps = {
   sync: syncOnce,
-  watchUnsent: (onCount) => appDevice.store.live.watch(() => appDevice.store.device.unsentCount(), onCount),
+  watchUnsent: (onCount) => appDevice.store.live.watch(countWaiting, onCount),
   askForUpdate: () => void askWorkerForUpdate(),
   random: Math.random,
 };
+
+async function countWaiting(): Promise<number> {
+  const { device } = appDevice.store;
+  const [unsent, refused] = await Promise.all([device.unsentCount(), device.refusedCount()]);
+  return unsent - refused.tooLong - refused.unreadable;
+}
 
 /** Returns the function that stops it. */
 export function startSyncScheduler(deps: SchedulerDeps = browser): () => void {

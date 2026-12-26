@@ -139,8 +139,14 @@ export const STORAGE_KEYS = {
   theme: 'theme',
   uiLanguage: 'translate-language',
   persistAsked: 'kenning.persist-storage-asked',
-  /** Epoch ms of the last Erase. The migration ignores older rows of the old database. */
+  /** Epoch ms of the last Erase. From then on the old database is never copied, and it is deleted when it appears again. */
   erasedAt: 'kenning-erased-at',
+  /** Which database belongs to which account, and which one is open (app/lib/store/databases.ts). */
+  databases: 'kenning-databases',
+  /** Set while the cookie of a signed-out reader waits for the network to be taken back (app/lib/sync/client/owed-sign-out.ts). */
+  signOutOwed: 'kenning-sign-out-owed',
+  /** What the server last said about the clock of this device (app/lib/store/clock.ts). */
+  clock: 'kenning-clock',
   /** Which packs and models are on this device. The packs module owns the value (app/lib/packs/ledger.ts). */
   packs: 'kenning.packs',
 } as const;

@@ -4,6 +4,7 @@
  * It can stop at any point and start again. A page and its cursor are saved together, a row stays unsent
  * until the server has said that it has it, and a row that arrives twice changes nothing.
  */
+import type { Lang } from '#app/lib/lang';
 import type { Kv } from '#app/lib/store/ports';
 import type { Replica } from '#app/lib/store/replica';
 import { ROW_BYTES, SYNC_LIMITS, type PushAnswer, type WireRow } from '#app/lib/sync/wire';
@@ -46,6 +47,7 @@ export async function runCycle(deps: CycleDeps): Promise<void> {
 
 function createCycle({ replica, kv, http }: CycleDeps) {
   let hasRestarted = false;
+  let hasDated = false;
 
   /** True when `cause` was a new server store and everything starts over. Once per cycle, or two servers with two answers would keep it going. */
   async function restartsAfter(cause: unknown): Promise<boolean> {
@@ -66,6 +68,9 @@ function createCycle({ replica, kv, http }: CycleDeps) {
         if (await restartsAfter(cause)) continue;
         throw cause;
       }
+      // The answer said what time it is. Before its rows meet the ones here, both must have a time.
+      if (!hasDated) await replica.dateEdits();
+      hasDated = true;
       await replica.applyPage(answer);
       if (!answer.more) return answer.blobVersion;
     }
@@ -142,14 +147,24 @@ async function mergeOldDocument({ userId, replica, kv, http }: CycleDeps, versio
   return true;
 }
 
-/** Words that the server does not know either. Asked once per page load. */
-const asked = new Set<string>();
+/**
+ * What the server said about the language of a word, null when it does not know it either. Asked once per
+ * page load. An older build sends its rows without languages again and again, and each time they are filled
+ * in from here.
+ */
+const answered = new Map<string, Lang | null>();
 
-/** Last, because no edit of the reader waits for it. What it fills in goes out with the next cycle. */
+/** Last, because no edit of the reader waits for it. What it fills in stays on this device: every device asks for itself. */
 async function askLanguages({ replica, http }: CycleDeps): Promise<void> {
-  const ids = (await replica.headwordsWithoutLanguage()).filter((id) => !asked.has(id)).slice(0, LANGUAGE_IDS);
-  if (ids.length === 0) return;
-  const { languages } = await http.headwordLanguages(ids);
-  for (const id of ids) asked.add(id);
-  await replica.fillLanguages(languages);
+  const missing = await replica.headwordsWithoutLanguage();
+  const ids = missing.filter((id) => !answered.has(id)).slice(0, LANGUAGE_IDS);
+  if (ids.length > 0) {
+    const { languages } = await http.headwordLanguages(ids);
+    for (const id of ids) answered.set(id, languages[id] ?? null);
+  }
+  const known = missing.flatMap((id) => {
+    const lang = answered.get(id) ?? null;
+    return lang === null ? [] : [[id, lang] as const];
+  });
+  if (known.length > 0) await replica.fillLanguages(Object.fromEntries(known));
 }

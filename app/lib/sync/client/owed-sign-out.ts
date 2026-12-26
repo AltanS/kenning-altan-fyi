@@ -1,15 +1,17 @@
 /**
- * The sign-out that belongs to Erase. The cookie is out of reach for a script, so only the server can take
- * it back. While it is there, the next page is signed in and brings the copy of the account back.
+ * The sign-out on the server, and the one that is still owed.
  *
- * Without a network the sign-out is OWED. The new, empty store then holds the pause of the Erase, and as long
- * as it is there nothing comes back. Each page tries again when it starts and when the network returns.
+ * The cookie is out of reach for a script, so only the server can take it back. On this device the reader is
+ * signed out at once, with or without a network. Until the server has answered, a mark in localStorage says
+ * that the cookie still has to go. While it is there, this device treats the reader as signed out, whatever
+ * the server says about the cookie, and nothing syncs. Each page tries again when it starts and when the
+ * network returns.
+ *
+ * The mark lies beside the databases, so it also outlives an Erase, which deletes them all.
  */
-import { clearSignedInHint } from '#app/lib/auth/signed-in-hint';
+import { markSignedOut } from '#app/lib/auth/signed-in-hint';
 import { reportError } from '#app/lib/report-error';
 import { STORAGE_KEYS } from '#app/lib/shell/contract';
-import { appDevice, pauseNewStore } from '#app/lib/store/app-device';
-import type { Kv } from '#app/lib/store/ports';
 import { clearSyncSession } from '#app/lib/sync/sync-session';
 import { withSyncLock } from './lock';
 import { isSyncFailed, SyncFailed } from './sync-failed';
@@ -17,57 +19,46 @@ import { isSyncFailed, SyncFailed } from './sync-failed';
 type Fetch = typeof globalThis.fetch;
 
 const SIGN_OUT_PATH = '/sign-out';
-/** The reader waits for this with an empty device in front of them. */
+/** The reader waits for this. */
 const TIMEOUT_MS = 5000;
 
-/** Call it when the databases are gone. It fails neither without a network nor without a store: the data is erased. */
-export async function signOutAfterErase({ erasedAt, fetch }: { erasedAt: number; fetch?: Fetch }): Promise<void> {
+export function owesSignOut(): boolean {
+  try {
+    return (globalThis.localStorage?.getItem(STORAGE_KEYS.signOutOwed) ?? null) !== null;
+  } catch {
+    return false;
+  }
+}
+
+/** Never fails for want of a network. Call it when this device has already let go of the account. */
+export async function signOutOrOwe(fetch?: Fetch): Promise<void> {
+  // Before the request, because the reader can close the tab while it is on its way.
+  mark();
   try {
     await signOutOnServer(fetch);
+    unmark();
   } catch (cause) {
     if (!isSyncFailed(cause)) throw cause;
-    await oweSignOut(erasedAt);
   }
-}
-
-async function oweSignOut(erasedAt: number): Promise<void> {
-  try {
-    await pauseNewStore({ reason: 'signed-out', at: erasedAt });
-  } catch (cause) {
-    reportError(cause, { operation: 'erase-device', step: 'pause' });
-  }
-}
-
-/** The pause carries the time of the last Erase. The one that a plain sign-out leaves does not, and owes nothing. */
-export async function owesSignOut(kv: Kv): Promise<boolean> {
-  const erasedAt = localStorage.getItem(STORAGE_KEYS.erasedAt);
-  // Before the store is opened, because most readers never erased anything.
-  if (erasedAt === null) return false;
-  const pause = await kv.get('syncPause');
-  return pause?.reason === 'signed-out' && pause.at === Number(erasedAt);
 }
 
 /** True when a sign-out was owed and is done now. Throws `SyncFailed` when it is still owed. Call it under the sync lock. */
-export async function payOwedSignOut({ kv, fetch }: { kv: Kv; fetch?: Fetch }): Promise<boolean> {
-  if (!(await owesSignOut(kv))) return false;
+export async function payOwedSignOut(fetch?: Fetch): Promise<boolean> {
+  if (!owesSignOut()) return false;
   await signOutOnServer(fetch);
-  await kv.set('syncPause', null);
-  // Whoever the server has named on this page so far was named by the old cookie.
+  unmark();
+  // A tab of the old build may have taken the old cookie for a sign-in in the meantime.
   clearSyncSession();
-  clearSignedInHint();
+  markSignedOut();
   return true;
 }
 
-export interface OwedSignOutOptions {
-  kv?: Kv;
-  onSignedOut: () => void;
-}
-
 /** Tries now, and again when the network comes back. Returns the function that stops it. */
-export function watchOwedSignOut({ kv = appDevice.store.kv, onSignedOut }: OwedSignOutOptions): () => void {
+export function watchOwedSignOut({ onSignedOut }: { onSignedOut: () => void }): () => void {
   async function settle(): Promise<void> {
+    if (!owesSignOut()) return;
     try {
-      if (await withSyncLock(() => payOwedSignOut({ kv }))) onSignedOut();
+      if (await withSyncLock(() => payOwedSignOut())) onSignedOut();
     } catch (cause) {
       if (!isSyncFailed(cause)) reportError(cause, { operation: 'owed-sign-out' });
     }
@@ -78,6 +69,22 @@ export function watchOwedSignOut({ kv = appDevice.store.kv, onSignedOut }: OwedS
   return () => window.removeEventListener('online', onOnline);
 }
 
+function mark(): void {
+  try {
+    localStorage.setItem(STORAGE_KEYS.signOutOwed, String(Date.now()));
+  } catch (cause) {
+    reportError(cause, { operation: 'sign-out', step: 'mark' });
+  }
+}
+
+function unmark(): void {
+  try {
+    localStorage.removeItem(STORAGE_KEYS.signOutOwed);
+  } catch {
+    // Blocked storage never held one.
+  }
+}
+
 async function signOutOnServer(fetch: Fetch = globalThis.fetch): Promise<void> {
   let answer: Response;
   try {
@@ -85,7 +92,7 @@ async function signOutOnServer(fetch: Fetch = globalThis.fetch): Promise<void> {
       method: 'POST',
       credentials: 'same-origin',
       redirect: 'manual',
-      // It arrives also when the reader closes the tab right after Erase.
+      // It arrives also when the reader closes the tab right after.
       keepalive: true,
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });

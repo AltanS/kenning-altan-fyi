@@ -1,6 +1,8 @@
 /** Export and import as a file that the reader keeps. What is in it is decided by backup.ts. */
 import { appDevice } from './app-device';
-import { isEmptyBackup, parseBackup, readBackup, writeBackup, type BackupSource } from './backup';
+import { isEmptyBackup, parseBackup, readBackup, type BackupSource } from './backup';
+import type { DeviceStore } from './dexie-store';
+import type { ImportResult } from './restore';
 
 export interface ExportOptions {
   source?: BackupSource;
@@ -21,9 +23,16 @@ export async function exportFile({ source = appDevice, now = Date.now, save = do
   await source.store.kv.set('lastExportAt', now());
 }
 
-/** Adds the file to what is here, also a file of the old build. A row with the same id is replaced. */
-export async function importFile(file: Blob, source: BackupSource = appDevice): Promise<void> {
-  await writeBackup({ target: source, file: await parseBackup(await file.text()) });
+/** Adds the file to what is here, also a file of the old build. Of two versions of a row the newer one stays. */
+export async function importFile(file: Blob, target: Pick<DeviceStore, 'importBackup'> = appDevice): Promise<ImportResult> {
+  return target.importBackup(parseBackup(await file.text()));
+}
+
+/** The old database as it is, for a reader whose words did not come over. */
+export async function saveOldWords({ source = appDevice, save = download }: { source?: Pick<DeviceStore, 'oldWords'>; save?: ExportOptions['save'] } = {}): Promise<void> {
+  const text = await source.oldWords.dump();
+  if (text === null) throw new Error('There is no old database any more.');
+  save({ name: 'kenning-earlier-words.json', text });
 }
 
 /** The two for Settings, which takes them as `files`. */

@@ -21,6 +21,9 @@ interface Page {
   answerNext: (answer: () => Promise<Response>) => void;
   goOnline: () => void;
   signOut: () => void;
+  /** The reader has signed out without a network, so the cookie is still there. */
+  oweSignOut: () => void;
+  times: () => (string | null)[];
 }
 
 const ignore = (): void => undefined;
@@ -37,6 +40,8 @@ function openPage(first: () => Promise<Response>): Page {
   let questions = 0;
   let goOnline = ignore;
   let signOut = ignore;
+  let isLeaving = false;
+  const times: (string | null)[] = [];
   const store = createMeStore({
     fetchMe: () => {
       questions += 1;
@@ -51,6 +56,8 @@ function openPage(first: () => Promise<Response>): Page {
       signOut = listener;
       return () => undefined;
     },
+    owesSignOut: () => isLeaving,
+    learnTime: (answer) => void times.push(answer.headers.get('Date')),
   });
   return {
     store,
@@ -61,6 +68,10 @@ function openPage(first: () => Promise<Response>): Page {
     },
     goOnline: () => goOnline(),
     signOut: () => signOut(),
+    oweSignOut: () => {
+      isLeaving = true;
+    },
+    times: () => times,
   };
 }
 
@@ -127,6 +138,25 @@ describe('the me store', () => {
     page.signOut();
     assert.deepEqual(page.store.getSnapshot(), { status: 'known', user: null, serverOffsetMs: null });
     assert.equal(page.questions(), 1);
+  });
+
+  it('knows nobody while the cookie of a reader who has signed out is still there', async () => {
+    const page = openPage(answers(READER));
+    page.oweSignOut();
+    page.store.subscribe(ignore);
+    await page.settled();
+    assert.deepEqual(page.store.getSnapshot(), { status: 'known', user: null, serverOffsetMs: null });
+  });
+
+  it('takes the time from an answer of the app, and not from the page of a proxy', async () => {
+    const Date = 'Sat, 26 Dec 2026 12:00:00 GMT';
+    const page = openPage(() => Promise.resolve(Response.json({ user: 6 }, { headers: { Date: 'Mon, 01 Jan 2024 00:00:00 GMT' } })));
+    page.store.subscribe(ignore);
+    await page.settled();
+    page.answerNext(() => Promise.resolve(Response.json({ user: READER, build: 'abc' }, { headers: { Date } })));
+    page.goOnline();
+    await page.settled();
+    assert.deepEqual(page.times(), [Date]);
   });
 
   it('drops an answer that was asked for before the sign-out', async () => {

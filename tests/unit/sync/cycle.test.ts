@@ -7,7 +7,7 @@ import type { JsonValue } from '#app/lib/json';
 import { KenningDb } from '#app/lib/store/db';
 import { HISTORY_KEEP } from '#app/lib/store/ports';
 import { SYNC_PATHS, type WireRow } from '#app/lib/sync/wire';
-import { answer, entry, list, listItem, NOW } from '../store/fixtures';
+import { answer, entry, list, listItem, NOW, NOW_S } from '../store/fixtures';
 import { FakeServer, json } from './fake-server';
 import { ME, newPhone, type Phone } from './phone';
 
@@ -226,9 +226,11 @@ describe('what the server will not take', () => {
     await phone.sync();
     assert.deepEqual(server.live(ME), ['lists/b']);
     assert.equal((await phone.store.rows.lists.get('a'))?.refused, 'too-large');
-    assert.equal(await phone.store.device.unsentCount(), 0);
+    assert.equal(await phone.store.device.unsentCount(), 1, 'it is on no other device');
+    const pushes = server.count(SYNC_PATHS.push);
+    await phone.sync();
+    assert.equal(server.count(SYNC_PATHS.push), pushes, 'and it is not sent again as it is');
   });
-
 });
 
 describe('a full account', () => {
@@ -258,7 +260,7 @@ describe('a full account', () => {
     await phone.store.rows.lists.put(list('d'));
     await phone.store.reviews.append(answer('e2'));
     await assert.rejects(phone.sync(), { failure: 'account-full' });
-    server.write(ME, [{ c: 'lists', id: 'b', l: 9, d: 'laptop', u: NOW, del: false, p: { name: 'From the laptop', languagePair: '' } }]);
+    server.write(ME, [{ c: 'lists', id: 'b', l: NOW_S + 9, d: 'laptop', u: NOW, del: false, p: { name: 'From the laptop', languagePair: '' } }]);
     await phone.store.rows.lists.remove('a');
     await phone.sync({ scope: 'deletes' });
     assert.deepEqual(server.live(ME), ['lists/b', 'lists/c', 'reviews/e1']);
@@ -289,16 +291,17 @@ describe('an old tab or an old installed app', () => {
     const [phone, laptop] = [await newPhone(server), await newPhone(server)];
     await phone.store.rows.lists.put(list('a', 'New'));
     await phone.sync();
-    const old = { ...stamp, id: 'a', lamport: 3, name: 'Edited on the old app', languagePair: '' };
+    // The old build only counts. The time of its edit says that it is the newer one.
+    const old = { ...stamp, updatedAt: NOW + 60_000, id: 'a', lamport: 3, name: 'Edited on the old app', languagePair: '' };
     server.oldDocument = { blobVersion: 7, payload: documentOf({ lists: [old], listItems: [], notes: [], reviewState: [], favorites: [] }) };
     await phone.sync();
     await phone.sync();
     await laptop.sync();
-    assert.equal((await phone.store.rows.lists.get('a'))?.lamport, 3);
+    assert.equal((await phone.store.rows.lists.get('a'))?.lamport, NOW_S + 60);
     assert.deepEqual(await names(laptop), ['Edited on the old app']);
     assert.equal(server.count(SYNC_PATHS.blobV1), 2, 'once per device');
 
-    const deleted = { ...old, lamport: 4, deleted: true };
+    const deleted = { ...old, updatedAt: NOW + 120_000, lamport: 4, deleted: true };
     server.oldDocument = { blobVersion: 8, payload: documentOf({ lists: [deleted] }) };
     await laptop.sync();
     await phone.sync();
@@ -307,10 +310,10 @@ describe('an old tab or an old installed app', () => {
 
   it('cannot take a newer edit back', async () => {
     const phone = await newPhone(server);
-    for (const name of ['1', '2', '3', '4']) await phone.store.rows.lists.put(list('a', name));
-    server.oldDocument = { blobVersion: 1, payload: documentOf({ lists: [{ ...stamp, id: 'a', lamport: 3, name: 'Old', languagePair: '' }] }) };
+    await phone.store.rows.lists.put(list('a', 'New'));
+    server.oldDocument = { blobVersion: 1, payload: documentOf({ lists: [{ ...stamp, updatedAt: NOW - 60_000, id: 'a', lamport: 30, name: 'Old', languagePair: '' }] }) };
     await phone.sync();
-    assert.deepEqual(await names(phone), ['4']);
+    assert.deepEqual(await names(phone), ['New'], 'also when the old one was edited more often');
   });
 
   it('a document that nobody can read stops nothing, and is kept', async () => {

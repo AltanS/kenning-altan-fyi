@@ -31,6 +31,7 @@ export function AccountSection() {
           <SignOutButton />
         </div>
       )}
+      {hint !== null && <p className="mt-2 text-sm text-muted-foreground">{t('common:account.signOutBody')}</p>}
     </SettingsSection>
   );
 }

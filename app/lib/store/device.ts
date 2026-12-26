@@ -1,14 +1,13 @@
-/** Whose rows these are, how many are unsent, and the one wipe. */
+/** Whose rows these are, how many are only here, and the one wipe. */
 import { reportError } from '#app/lib/report-error';
 import { SYNC_COLLECTIONS } from '#app/lib/sync/wire';
+import { countOthers, countUnsent } from './account-databases';
 import type { KenningDb } from './db';
 import { assertDeletable, deleteDatabase } from './delete-database';
-import { parseOwner } from './kv-values';
+import { OLD_DATABASES } from './legacy-file';
+import { readOwner } from './owner';
 import type { Device } from './ports';
-import { adoptedOwner, forNextAccount, isLive, ROW_COLLECTIONS } from './saved-row';
-
-/** The TinyBase databases of the old build. If one survived Erase, the next start would copy its rows back. */
-const OLD_DATABASES = ['translate-primary', 'translate-outbox'] as const;
+import { adoptedOwner, forNextAccount, isLive, REFUSED, ROW_COLLECTIONS, UNSENT } from './saved-row';
 
 export interface DexieDeviceDeps {
   db: KenningDb;
@@ -26,10 +25,16 @@ export function dexieDevice({ db, alsoErase }: DexieDeviceDeps): Device {
       });
     },
     detach: () => detach(db),
-    unsentCount: async () => {
-      const counts = await Promise.all(SYNC_COLLECTIONS.map((name) => db.table(name).where('dirty').equals(1).count()));
-      return counts.reduce((sum, count) => sum + count, 0);
+    unsentCount: async () => countUnsent(db),
+    refusedCount: async () => {
+      const refused = await Promise.all(
+        SYNC_COLLECTIONS.map((name) => db.table<{ refused?: string }>(name).where('dirty').equals(REFUSED).toArray()),
+      );
+      const reasons = refused.flat().map((row) => row.refused);
+      const tooLong = reasons.filter((reason) => reason === 'too-large').length;
+      return { tooLong, unreadable: reasons.length - tooLong };
     },
+    otherAccounts: async () => countOthers(db.name),
     erase: async () => {
       const others = [...new Set([...OLD_DATABASES, ...(await alsoErase())])].filter((name) => name !== db.name);
       // Every database is tried before one goes, so an Erase that fails has erased nothing. The store is
@@ -47,11 +52,6 @@ export function dexieDevice({ db, alsoErase }: DexieDeviceDeps): Device {
       for (const name of [...others, db.name]) await deleteDatabase(name);
     },
   };
-}
-
-export async function readOwner(db: KenningDb): Promise<number | null> {
-  const record = await db.kv.get('ownerUserId');
-  return parseOwner(record?.value);
 }
 
 async function reopen(db: KenningDb): Promise<void> {
@@ -74,7 +74,7 @@ async function detach(db: KenningDb): Promise<void> {
       await table.bulkPut(rows.filter((row) => isLive(row)).map((row) => forNextAccount(row)));
     }
     await db.reviews.toCollection().modify((event) => {
-      event.dirty = 1;
+      event.dirty = UNSENT;
       delete event.refused;
     });
     // The cursor and the pause belong to the account that is gone. The other sync values name their user.

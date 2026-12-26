@@ -1,0 +1,169 @@
+/**
+ * Nobody loses a text that they wrote. Two devices can write the same note without having seen each other.
+ * One text wins the place, and the other one stays as a note of its own, once, on every device.
+ */
+import { beforeEach, describe, it } from 'node:test';
+import assert from 'node:assert/strict';
+
+import type { NoteRow } from '#app/lib/store/ports';
+import { entry, listItem, NOW } from '../store/fixtures';
+import { FakeServer } from './fake-server';
+import { ME, newPhone, type Phone } from './phone';
+
+let server: FakeServer;
+let phone: Phone;
+let laptop: Phone;
+
+beforeEach(async () => {
+  server = new FakeServer();
+  phone = await newPhone(server);
+  laptop = await newPhone(server);
+});
+
+function note(text: string, fields: Partial<NoteRow> = {}): NoteRow {
+  return { id: 'n1', headwordId: null, text, ...fields };
+}
+
+/** Both devices sync until neither has anything new for the other. */
+async function settle(): Promise<void> {
+  for (const device of [phone, laptop, phone, laptop, phone]) await device.sync();
+}
+
+async function pass(seconds: number): Promise<void> {
+  for (const { time } of [phone, laptop]) time.now += seconds * 1000;
+  server.now = () => phone.time.now;
+}
+
+async function textsOn(device: Phone): Promise<string[]> {
+  return (await device.store.rows.notes.list()).map((row) => row.text).toSorted();
+}
+
+async function assertBoth(texts: string[]): Promise<void> {
+  for (const device of [phone, laptop]) {
+    assert.deepEqual(await textsOn(device), texts.toSorted());
+    assert.equal(await device.store.device.unsentCount(), 0);
+  }
+}
+
+/** One note that both have, and then an edit on each without a network. */
+async function writeApart(): Promise<void> {
+  await phone.store.rows.notes.put(note('Both know this'));
+  await settle();
+  await pass(60);
+  await phone.store.rows.notes.put(note('Written on the train'));
+  await pass(60);
+  await laptop.store.rows.notes.put(note('Written at home'));
+  await settle();
+}
+
+describe('two texts for one note', () => {
+  it('are both there: the newer one in its place, the other one as a note that says where it comes from', async () => {
+    await writeApart();
+    await assertBoth(['Written at home', 'Written on the train']);
+    for (const device of [phone, laptop]) {
+      const rows = await device.store.rows.notes.list();
+      assert.equal(rows.find((row) => row.id === 'n1')?.text, 'Written at home');
+      assert.deepEqual(rows.find((row) => row.id !== 'n1')?.keptFrom, { collection: 'notes', id: 'n1', word: null });
+    }
+    assert.equal(server.live(ME).length, 2, 'and the server has it once, though both devices made it');
+  });
+
+  it('stay so: more syncs make no more copies, and a deleted copy does not come back', async () => {
+    await writeApart();
+    await settle();
+    const copy = (await laptop.store.rows.notes.list()).find((row) => row.keptFrom !== undefined);
+    await laptop.store.rows.notes.remove(copy?.id ?? '');
+    await settle();
+    await assertBoth(['Written at home']);
+  });
+
+  it('make no copy when the second one was written over the first', async () => {
+    await phone.store.rows.notes.put(note('First'));
+    await settle();
+    await pass(60);
+    await laptop.store.rows.notes.put(note('Second'));
+    await settle();
+    await pass(60);
+    await phone.store.rows.notes.put(note('Third'));
+    await phone.store.rows.notes.put(note('Third, a word more'));
+    await settle();
+    await assertBoth(['Third, a word more']);
+  });
+
+  it('make no copy when the newer text holds the other one, or when they are the same', async () => {
+    await phone.store.rows.notes.put(note('Milk'));
+    await pass(60);
+    await laptop.store.rows.notes.put(note('Milk and bread'));
+    await settle();
+    await assertBoth(['Milk and bread']);
+  });
+});
+
+describe('the note of a saved word', () => {
+  it('is kept the same way, with the word it was about', async () => {
+    await phone.store.rows.listItems.put(listItem('i1', { note: 'As in the house of my aunt' }));
+    await pass(60);
+    await laptop.store.rows.listItems.put(listItem('i1', { note: 'Neuter' }));
+    await settle();
+    await assertBoth(['As in the house of my aunt']);
+    const [kept] = await phone.store.rows.notes.list();
+    assert.deepEqual(kept?.keptFrom, { collection: 'listItems', id: 'i1', word: 'Haus' });
+    assert.equal((await phone.store.rows.listItems.get('i1'))?.note, 'Neuter');
+  });
+});
+
+describe('a note that another device deleted', () => {
+  it('stays when it was changed here without a network', async () => {
+    await phone.store.rows.notes.put(note('Both know this'));
+    await settle();
+    await pass(60);
+    await phone.store.rows.notes.put(note('Changed on the train'));
+    await pass(60);
+    await laptop.store.rows.notes.remove('n1');
+    await settle();
+    await assertBoth(['Changed on the train']);
+  });
+
+  it('is gone when nothing was changed', async () => {
+    await phone.store.rows.notes.put(note('Both know this'));
+    await settle();
+    await pass(60);
+    await laptop.store.rows.notes.remove('n1');
+    await settle();
+    await assertBoth([]);
+  });
+});
+
+describe('a note that is too long for the server', () => {
+  it('counts as only here, and stays as a text of its own when a short one from elsewhere takes its place', async () => {
+    const long = 'Ein sehr langer Text. '.repeat(1000);
+    await phone.store.rows.notes.put(note('Short'));
+    await settle();
+    await pass(60);
+    await phone.store.rows.notes.put(note(long));
+    await phone.sync();
+    assert.equal(await phone.store.device.unsentCount(), 1);
+    assert.deepEqual(await phone.store.device.refusedCount(), { tooLong: 1, unreadable: 0 });
+    await pass(60);
+    await laptop.store.rows.notes.put(note('Short, comma.'));
+    for (const device of [laptop, phone, laptop]) await device.sync();
+    assert.deepEqual(await textsOn(phone), [long, 'Short, comma.'].toSorted());
+    assert.deepEqual(await textsOn(laptop), ['Short, comma.']);
+    assert.equal(await phone.store.device.unsentCount(), 1, 'it is still only here, and still said so');
+  });
+});
+
+describe('half an emoji', () => {
+  it('is repaired when it is saved, so the note reaches the account', async () => {
+    await phone.store.rows.notes.put(note('Cut here \ud83d'));
+    await settle();
+    assert.equal(await phone.store.device.unsentCount(), 0);
+    await assertBoth(['Cut here \ufffd']);
+  });
+
+  it('also in a lookup, whose word somebody typed', async () => {
+    await phone.store.rows.history.put({ ...entry('h1', NOW), query: 'a\ud83d' });
+    await settle();
+    assert.equal((await laptop.store.rows.history.get('h1'))?.query, 'a\ufffd');
+  });
+});

@@ -40,6 +40,10 @@ async function tryUpgrade(name: string): Promise<void> {
   });
 }
 
+export async function databaseExists(name: string): Promise<boolean> {
+  return (await versionOf(name)) !== null;
+}
+
 /** null when there is no such database. Asking must not create it, so the upgrade that creates it is rolled back. */
 function versionOf(name: string): Promise<number | null> {
   return new Promise((resolve, reject) => {

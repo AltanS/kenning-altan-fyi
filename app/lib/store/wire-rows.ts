@@ -2,6 +2,7 @@
 import type { JsonObject, JsonValue } from '#app/lib/json';
 import type { SyncCollection, WireRow } from '#app/lib/sync/wire';
 import type { ReviewEvent } from '#app/lib/tutor/types';
+import { holdsText, versionFrom } from './kept-text';
 import type { RowCollection } from './ports';
 import { eventSchema } from './row-schemas';
 import { isLive, type AnyRow, type LiveRow, type SavedEvent, type SavedRow } from './saved-row';
@@ -9,15 +10,20 @@ import { isLive, type AnyRow, type LiveRow, type SavedEvent, type SavedRow } fro
 /**
  * Fields of a saved row that are no content. `local` holds text of a dictionary that the reader imported,
  * and that text never leaves the device (ADR-0013). None of them is believed when it comes from outside.
+ *
+ * `writtenOver` is the exception. A note and a list item carry it to the other devices, because only the writer
+ * knows which version it had seen (kept-text.ts). The server keeps it like any field that it does not know.
  */
-const NO_CONTENT = new Set(['id', 'lamport', 'deviceId', 'updatedAt', 'deleted', 'dirty', 'refused', 'local']);
+const NO_CONTENT = new Set(['id', 'lamport', 'deviceId', 'updatedAt', 'deleted', 'dirty', 'refused', 'local', 'undated', 'writtenOver']);
 /** The device of an event is part of the event. */
 const NO_EVENT_CONTENT = new Set(['id', 'dirty', 'refused']);
 
 export function rowToWire({ collection, row }: { collection: RowCollection; row: SavedRow<AnyRow> }): WireRow {
   const head = { c: collection, id: row.id, l: row.lamport, d: row.deviceId, u: row.updatedAt };
   if (!isLive(row)) return { ...head, del: true, p: null };
-  return { ...head, del: false, p: contentOf(row, NO_CONTENT) };
+  const content = contentOf(row, NO_CONTENT);
+  if (holdsText(collection) && row.writtenOver !== undefined) content.writtenOver = row.writtenOver;
+  return { ...head, del: false, p: content };
 }
 
 /** The log is insert-only, so every event has the same lamport. */
@@ -29,7 +35,9 @@ export function eventToWire(event: SavedEvent): WireRow {
 export function rowFromWire(row: WireRow): SavedRow<AnyRow> {
   const stamp = { id: row.id, lamport: row.l, deviceId: row.d, updatedAt: row.u };
   if (row.del) return { ...stamp, deleted: true };
-  return asLive({ content: row.p, stamp });
+  const live = asLive({ content: row.p, stamp });
+  const writtenOver = versionFrom(row.p.writtenOver);
+  return writtenOver === undefined ? live : { ...live, writtenOver };
 }
 
 /** null for an event that this build cannot read. */

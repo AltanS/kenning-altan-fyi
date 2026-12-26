@@ -1,24 +1,26 @@
 /**
- * Checks the signed-in hint against the account that the server names.
+ * Brings the page to the database of the account that the server names.
  *
- * IT IS THE ONLY PLACE WHERE A SERVER ANSWER WRITES THE HINT. It adopts the first
- * account, clears a pause when the SAME account signs in again, and pauses sync
- * when a DIFFERENT account signs in on a device holding someone else's data. An
- * unknown answer is skipped, because a hint cannot confirm itself.
+ * The first account takes over what is here, and the SAME account goes on with it.
+ * For a DIFFERENT one the page loads again, on that account's own database. An
+ * unknown answer is skipped: nobody has said who is signed in.
  *
  * Both layouts with the app's chrome call it, so signing in on the way to a
  * server page counts too. It has a file of its own because a server page must
- * not load the app layout, and with it the whole store, for one effect.
+ * not load the app layout for one effect.
  */
 import { useEffect } from 'react';
 
-import { confirmSignedInHint } from '#app/lib/auth/signed-in-hint';
+import { reportError } from '#app/lib/report-error';
+import { openAccount } from '#app/lib/sync/client/open-account';
 import { useMe } from './use-me';
 
 export function useHintConfirmation(): void {
   const me = useMe();
   const userId = me.status === 'known' ? (me.user?.id ?? null) : null;
   useEffect(() => {
-    if (userId !== null) confirmSignedInHint(userId);
+    if (userId === null) return;
+    // When it fails, the hint still holds sync back from the wrong account.
+    openAccount({ userId }).catch((cause: unknown) => reportError(cause, { operation: 'open-account' }));
   }, [userId]);
 }

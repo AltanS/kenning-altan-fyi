@@ -2,9 +2,10 @@
  * Who may write and who may clear the signed-in hint.
  *
  * THE RULE THIS HOLDS IN PLACE. The hint names the account whose data a device
- * holds, and it is cleared only when the data is gone (Erase, and the sign-out
- * that it still owes) or belongs to nobody any more (the account was deleted). A sign-out, an expired session, a
- * 401, a 412 and a redirect pause sync and clear nothing. The easiest way to
+ * holds, and it is cleared only when the data is gone (Erase) or belongs to
+ * nobody any more (the account was deleted). A sign-out, also one that the server
+ * hears of later, an expired session, a 401, a 412 and a redirect pause sync and
+ * clear nothing. The easiest way to
  * break that is one innocent `clearSignedInHint()` in a handler that "knows" the
  * session is dead, which brings back the original defect: the offline shell
  * loses its tabs and the next account to sign in merges into the first one's
@@ -63,7 +64,6 @@ describe('who clears the signed-in hint', () => {
     assert.deepEqual(filesImporting('clearSignedInHint'), [
       'app/lib/sync/client/erase-device.ts',
       'app/lib/sync/client/keep-data-without-account.ts',
-      'app/lib/sync/client/owed-sign-out.ts',
     ]);
   });
 
@@ -85,21 +85,14 @@ describe('who clears the signed-in hint', () => {
 });
 
 describe('who writes the signed-in hint', () => {
-  it('only the one confirming hook checks it against a server answer', () => {
-    assert.deepEqual(filesImporting('confirmSignedInHint'), ['app/hooks/use-hint-confirmation.ts']);
+  it('only the module that opens the database of an account names an account in it', () => {
+    assert.deepEqual(filesImporting('confirmSignedInHint'), ['app/lib/sync/client/open-account.ts']);
+    assert.deepEqual(filesImporting('replaceSignedInHint'), ['app/lib/sync/client/open-account.ts']);
   });
 
-  it('only the pause helper sets a pause or marks a sign-out', () => {
+  it('only the pause helper sets a pause, and only a sign-out marks one', () => {
     assert.deepEqual(filesImporting('setSyncPause'), ['app/lib/sync/session-pause.ts']);
-    assert.deepEqual(filesImporting('markSignedOut'), ['app/lib/sync/session-pause.ts']);
-  });
-
-  it('only the sync client corrects it after the store', () => {
-    assert.deepEqual(filesImporting('pauseForOwner'), ['app/lib/sync/client/sync-once.ts']);
-  });
-
-  it('only Erase replaces the hint', () => {
-    assert.deepEqual(filesImporting('replaceSignedInHint'), ['app/lib/sync/client/erase-device.ts']);
+    assert.deepEqual(filesImporting('markSignedOut'), ['app/lib/sync/client/owed-sign-out.ts', 'app/lib/sync/session-pause.ts']);
   });
 
   it('no file outside the hint module writes the storage key by hand', () => {

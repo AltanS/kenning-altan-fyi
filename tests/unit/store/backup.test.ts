@@ -12,31 +12,44 @@ import {
   recordSearch,
   serializeBackup as serializeOldBackup,
 } from '#app/lib/local-store/tinybase';
-import { parseBackup, readBackup, writeBackup, type BackupFile } from '#app/lib/store/backup';
+import { parseBackup, readBackup, type BackupFile } from '#app/lib/store/backup';
 import { exportFile, hasAnythingToExport, importFile } from '#app/lib/store/device-files';
+import { KenningDb } from '#app/lib/store/db';
 import { createDeviceStore, type DeviceStore } from '#app/lib/store/dexie-store';
+import type { ImportResult } from '#app/lib/store/restore';
 import { SYNC_COLLECTIONS } from '#app/lib/sync/wire';
 import { DAY_MS } from '#app/lib/tutor/types';
-import { answer, countingFold, document, entry, learnerItem, list, listItem, NOW } from './fixtures';
+import { answer, confirmedClock, countingFold, document, entry, learnerItem, list, listItem, NOW, NOW_S } from './fixtures';
 import { forgetOldDatabase, inOldTab } from './old-build';
 
 let devices = 0;
 let device: DeviceStore;
+let time = NOW;
 beforeEach(() => {
+  time = NOW;
   device = newDevice();
 });
 
-function newDevice(): DeviceStore {
+function newDevice(name = nextName()): DeviceStore {
+  return createDeviceStore({ fold: countingFold, clock: confirmedClock(() => time), name });
+}
+
+function nextName(): string {
   devices += 1;
-  return createDeviceStore({ fold: countingFold, now: () => NOW, name: `backup-${devices}` });
+  return `backup-${devices}`;
 }
 
 function backupOf(source: DeviceStore): Promise<BackupFile> {
   return readBackup({ source, now: () => NOW });
 }
 
-async function restore({ text, target }: { text: string; target: DeviceStore }): Promise<void> {
-  await writeBackup({ target, file: await parseBackup(text) });
+async function restore({ text, target }: { text: string; target: DeviceStore }): Promise<ImportResult> {
+  return target.importBackup(parseBackup(text));
+}
+
+/** The file of a device, to change it like somebody with a text editor. */
+async function editableFile(source: DeviceStore) {
+  return JSON.parse(JSON.stringify(await backupOf(source)));
 }
 
 async function fill({ store, tallies }: DeviceStore): Promise<void> {
@@ -103,7 +116,7 @@ function failToSave(): never {
   throw new Error('no download');
 }
 
-/** Everything but the stamps, which are new on a new device. */
+/** Everything but the stamps. */
 function contentOf(file: BackupFile) {
   return JSON.parse(JSON.stringify(file.data, (key, value) => (STAMP.has(key) ? undefined : value)));
 }
@@ -112,32 +125,88 @@ const STAMP = new Set(['lamport', 'updatedAt', 'deviceId']);
 describe('an import', () => {
   it('wins over a deletion, on this device and on the others', async () => {
     await device.store.rows.lists.put(list('l1'));
-    const file = await backupOf(device);
+    const text = JSON.stringify(await backupOf(device));
     await device.store.rows.lists.remove('l1');
-    await writeBackup({ target: device, file });
-    assert.equal((await device.store.rows.lists.get('l1'))?.lamport, 3);
+    assert.deepEqual(await restore({ text, target: device }), { added: 1, newerHere: 0, unreadable: 0 });
+    assert.equal((await device.store.rows.lists.get('l1'))?.lamport, NOW_S + 2);
   });
 
-  it('adds no answer twice', async () => {
+  it('never replaces what was written after the file was made, here and on the other devices, and counts it', async () => {
+    await device.store.rows.notes.put({ id: 'n1', headwordId: null, text: 'January' });
+    await device.store.rows.lists.put(list('same'));
+    const text = JSON.stringify(await backupOf(device));
+    time += 150 * DAY_MS;
+    await device.store.rows.notes.put({ id: 'n1', headwordId: null, text: 'June' });
+    assert.deepEqual(await restore({ text, target: device }), { added: 0, newerHere: 1, unreadable: 0 });
+    assert.equal((await device.store.rows.notes.get('n1'))?.text, 'June');
+
+    const other = newDevice();
+    await restore({ text, target: other });
+    assert.equal((await other.store.rows.notes.get('n1'))?.lamport, NOW_S, 'the row keeps its time, so it loses against June everywhere');
+  });
+
+  it('replaces what is older here', async () => {
+    const other = newDevice();
+    await device.store.rows.notes.put({ id: 'n1', headwordId: null, text: 'Older' });
+    time += DAY_MS;
+    await other.store.rows.notes.put({ id: 'n1', headwordId: null, text: 'Newer' });
+    await restore({ text: JSON.stringify(await backupOf(other)), target: device });
+    assert.equal((await device.store.rows.notes.get('n1'))?.text, 'Newer');
+  });
+
+  it('adds nothing twice, also not an answer that stands in the file twice', async () => {
     await device.store.reviews.append(answer('e1'));
-    const file = await backupOf(device);
-    await writeBackup({ target: device, file });
-    assert.equal((await device.store.cards.get('c:house:de:r'))?.reps, 1);
+    const file = await editableFile(device);
+    file.data.reviews.push(answer('e2'), answer('e2'));
+    const text = JSON.stringify(file);
+    assert.equal((await restore({ text, target: device })).added, 1);
+    assert.deepEqual(await restore({ text, target: device }), { added: 0, newerHere: 0, unreadable: 0 });
+    assert.equal((await device.store.cards.get('c:house:de:r'))?.reps, 2);
   });
 
-  it('writes nothing of a file that is broken anywhere', async () => {
+  it('leaves out rows that nobody can read, counts them, and keeps them for the next export', async () => {
     const other = newDevice();
     await fill(other);
-    const file = JSON.parse(JSON.stringify(await backupOf(other)));
+    const file = await editableFile(other);
     file.data.reviews[0].kind = 'something';
-    await assert.rejects(restore({ text: JSON.stringify(file), target: device }));
-    await assert.rejects(restore({ text: '{', target: device }));
+    file.data.history[0].from = 'fr';
+    file.data.notes.push('no row at all');
+    const result = await restore({ text: JSON.stringify(file), target: device });
+    assert.equal(result.unreadable, 3);
+    assert.equal((await device.store.rows.lists.list()).length, 1);
+    assert.equal((await device.store.rows.notes.list()).length, 1);
+    assert.equal((await backupOf(device)).data.unreadable?.length, 3);
+  });
+
+  it('writes nothing at all when it breaks in the middle', async () => {
+    const other = newDevice();
+    await fill(other);
+    const text = JSON.stringify(await backupOf(other));
+    const name = nextName();
+    // The fold runs after the rows are written, inside the same transaction.
+    const breaks = createDeviceStore({ clock: confirmedClock(), name, fold: () => { throw new Error('the tab was closed'); } });
+    await assert.rejects(restore({ text, target: breaks }), /closed/);
+    assert.equal(await hasAnythingToExport(newDevice(name)), false);
+  });
+
+  it('refuses what is no file of this app, and changes nothing', async () => {
+    for (const text of ['{', '{"hello":"world"}', '[]']) await assert.rejects(async () => restore({ text, target: device }));
     assert.equal(await hasAnythingToExport(device), false);
   });
 
+  it('takes no stamp from the far future, which would win over every later edit', async () => {
+    await device.store.rows.lists.put(list('l1'));
+    const file = await editableFile(device);
+    file.data.lists[0].lamport = 2 ** 40;
+    const other = newDevice();
+    await restore({ text: JSON.stringify(file), target: other });
+    time += DAY_MS;
+    assert.equal((await other.store.rows.lists.put(list('l1', 'Tomorrow'))).lamport, NOW_S + DAY_MS / 1000);
+  });
+
   it('refuses a file of a newer build', async () => {
-    const file = JSON.parse(JSON.stringify(await backupOf(device)));
-    await assert.rejects(restore({ text: JSON.stringify({ ...file, schemaVersion: 5 }), target: device }), /version 5/);
+    const text = JSON.stringify({ ...(await editableFile(device)), schemaVersion: 5 });
+    await assert.rejects(async () => restore({ text, target: device }), /version 5/);
   });
 });
 
@@ -169,6 +238,14 @@ describe('a file of the old build', () => {
     assert.equal((await store.cards.get('w:de:Haus:tr:r'))?.reps, 1);
   });
 
+  it('comes in without the rows that nobody can read', async () => {
+    const file = JSON.parse(await oldFile());
+    file.data.history[0].from = 'fr';
+    const { added, unreadable } = await restore({ text: JSON.stringify(file), target: device });
+    assert.deepEqual([added > 0, unreadable], [true, 1]);
+    assert.equal((await device.store.rows.lists.list()).length, 1);
+  });
+
   for (const version of [1, 2]) {
     it(`also as version ${version}, which had fewer tables`, async () => {
       const file = JSON.parse(await oldFile());
@@ -178,4 +255,26 @@ describe('a file of the old build', () => {
       assert.equal((await device.store.rows.listItems.list()).length, 1);
     });
   }
+});
+
+describe('a row that this build could not read', () => {
+  it('is tried again at each start, so an update brings it back', async () => {
+    const name = nextName();
+    const older = newDevice(name);
+    await older.store.rows.lists.list();
+    const db = new KenningDb({ name });
+    // An older build has put these aside. This one can read all but the last.
+    const wire = { c: 'lists', id: 'a', l: NOW_S, d: 'laptop', u: NOW, del: false, p: { name: 'From the server', languagePair: '' } };
+    await db.quarantine.bulkPut([
+      { source: 'server:lists', id: 'a', text: JSON.stringify(wire) },
+      { source: 'legacy:notes', id: 'n', text: JSON.stringify({ id: 'n', headwordId: 'h', text: 'Old', lamport: 2, deviceId: 'old', updatedAt: NOW, deleted: false }) },
+      { source: 'backup:favorites', id: 'f', text: '{"id":"f"}' },
+    ]);
+    db.close();
+    const updated = newDevice(name);
+    assert.deepEqual((await updated.store.rows.lists.list()).map((row) => row.name), ['From the server']);
+    assert.deepEqual((await updated.store.rows.notes.list()).map((row) => row.text), ['Old']);
+    assert.deepEqual((await updated.unreadable()).map((row) => row.id), ['f']);
+    assert.equal(await updated.store.device.unsentCount(), 1, 'the server has the list, and not the note');
+  });
 });
