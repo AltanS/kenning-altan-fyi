@@ -126,23 +126,21 @@
    }
   },
   "de.a1.05.18": {
-   "hash": "fad26e4f345d4704",
+   "hash": "fe0d6c60fe1d3576",
    "solvers": {
-    "claude/sonnet-5-6": [
-     "habe"
-    ],
+    "claude/sonnet-5-6": [],
     "google/gemma-4-e4b": []
    }
   },
   "de.a1.05.19": {
-   "hash": "a694bcaba8b89dae",
+   "hash": "b2cb294ce8e70efb",
    "solvers": {
     "claude/sonnet-5-6": [],
     "google/gemma-4-e4b": []
    }
   },
   "de.a1.05.20": {
-   "hash": "8c4246eed3e678b5",
+   "hash": "a293f931f04e4b87",
    "solvers": {
     "claude/sonnet-5-6": [],
     "google/gemma-4-e4b": []

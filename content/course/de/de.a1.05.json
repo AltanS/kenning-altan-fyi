@@ -238,7 +238,7 @@
       "id": "de.a1.05.18", "type": "form",
       "lemma": "haben",
       "slot": "pres.er",
-      "gloss": {"en": "to have", "es": "tener", "tr": "sahip olmak"},
+      "gloss": {"en": "to have", "es": "tener", "tr": "var (birinin bir şeyi var)"},
       "accepted": ["[hat|er hat|sie hat|es hat]"],
       "wrong": [
         {"answer": "(er) [habt|habe|haben|hast]", "tag": "de.verb.ending"}
@@ -249,7 +249,7 @@
       "id": "de.a1.05.19", "type": "form",
       "lemma": "haben",
       "slot": "pres.du",
-      "gloss": {"en": "to have", "es": "tener", "tr": "sahip olmak"},
+      "gloss": {"en": "to have", "es": "tener", "tr": "var (birinin bir şeyi var)"},
       "accepted": ["(du) hast"],
       "wrong": [
         {"answer": "(du) [habst|hat|habe|haben|habt]", "tag": "de.verb.ending"}
@@ -260,7 +260,7 @@
       "id": "de.a1.05.20", "type": "form",
       "lemma": "haben",
       "slot": "pres.ihr",
-      "gloss": {"en": "to have", "es": "tener", "tr": "sahip olmak"},
+      "gloss": {"en": "to have", "es": "tener", "tr": "var (birinin bir şeyi var)"},
       "accepted": ["(ihr) habt"],
       "wrong": [
         {"answer": "(ihr) [hat|haben|hast|habe]", "tag": "de.verb.ending"}

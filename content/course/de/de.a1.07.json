@@ -199,7 +199,7 @@
       "id": "de.a1.07.15", "type": "form",
       "lemma": "können",
       "slot": "pres.ich",
-      "gloss": {"en": "to be able to, can", "es": "poder, saber", "tr": "yapabilmek"},
+      "gloss": {"en": "to be able to, can", "es": "poder, saber", "tr": "-ebilmek (yapabilmek)"},
       "accepted": ["(ich) kann"],
       "wrong": [
         {"answer": "(ich) [kanne|könne|können|kannst]", "tag": "de.modal.ending"}
