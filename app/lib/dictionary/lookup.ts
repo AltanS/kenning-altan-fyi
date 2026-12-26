@@ -2,7 +2,15 @@
  * Looks one word up in everything this device has: the word list, the reader's own dictionary file, and
  * the translation engine. The answers stand beside each other with their source, they are never merged.
  */
-import type { FormMatch, ListSense, LookUpWord, WordLayer, WordQuery } from '#app/lib/dictionary/contracts';
+import type {
+  Concept,
+  FormMatch,
+  LangNote,
+  ListSense,
+  LookUpWord,
+  WordLayer,
+  WordQuery,
+} from '#app/lib/dictionary/contracts';
 import type { Lexicon, ListForm, ListWord } from '#app/lib/dictionary/lexicon';
 import { markedParts, plain, type Lang } from '#app/lib/lang';
 import { groupBy } from '#app/lib/page/group-by';
@@ -39,17 +47,31 @@ export function glossOf(found: Pick<ListWord, 'concept'>, into: Lang): string {
   return [lemma, ...also].join(', ');
 }
 
+/** What the list says about the word in these languages, and in no other: who learns German reads nothing about Turkish. */
+export function notesOf(
+  { notes }: Pick<Concept, 'notes'>,
+  { about, readIn }: { about: readonly Lang[]; readIn: Lang },
+): LangNote[] {
+  return about.flatMap((lang) => {
+    const text = notes?.[lang]?.[readIn];
+    return text === undefined ? [] : [{ lang, text }];
+  });
+}
+
 interface ShownQuery extends WordQuery {
   hintLang: Lang;
 }
 
 function senseOf({ concept }: ListWord, { lang, into, hintLang }: ShownQuery): ListSense {
-  return {
+  const sense: ListSense = {
     conceptId: concept.id,
     gloss: glossOf({ concept }, into),
     hint: concept.hint?.[hintLang] ?? null,
     example: { target: concept.example[lang], gloss: concept.example[into] },
   };
+  const notes = notesOf(concept, { about: [lang, into], readIn: hintLang });
+  if (notes.length > 0) sense.notes = notes;
+  return sense;
 }
 
 /** One layer per word: "Essen" the noun and "essen" the verb are two, the two meanings of "Schloss" are one. */

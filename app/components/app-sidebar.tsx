@@ -188,12 +188,12 @@ function Logo() {
     <Link
       to="/"
       className={cn(
-        'flex items-center gap-3 px-4 transition-all duration-200 ease-in-out hover:opacity-80',
+        'flex items-center gap-3 px-4 transition-all duration-200 ease-in-out hover:opacity-80 pointer-coarse:min-h-11',
         // The collapsed rail is `--sidebar-width-icon` (3rem) minus the
         // header's own padding, which leaves exactly the 2rem the mark
         // occupies. Any leftover padding or gap here squeezes it, so both
         // collapse to zero and the mark centers.
-        isCollapsed && 'justify-center gap-0 px-0',
+        isCollapsed && 'justify-center gap-0 px-0 pointer-coarse:min-w-11',
       )}
     >
       <KenningMark className="size-8 shrink-0" />
@@ -204,13 +204,21 @@ function Logo() {
   );
 }
 
+/**
+ * A tablet shows this sidebar too, and there a finger needs 44 px. The collapsed rail is 47 px wide inside its
+ * border, so its groups give up their side padding for it.
+ */
+const TOUCH_ROW =
+  'pointer-coarse:h-11 pointer-coarse:group-data-[collapsible=icon]:size-11! pointer-coarse:group-data-[collapsible=icon]:p-3.5!';
+const TOUCH_GROUP = 'pointer-coarse:group-data-[collapsible=icon]:px-px';
+
 /** One sidebar row, shared by the primary group and the footer group. */
 function NavigationRow({ item, isActive }: { item: NavigationItem; isActive: boolean }) {
   const { t } = useTranslation();
 
   return (
     <SidebarMenuItem>
-      <SidebarMenuButton asChild isActive={isActive}>
+      <SidebarMenuButton asChild isActive={isActive} className={TOUCH_ROW}>
         <Link to={item.to}>
           <item.icon />
           <span>{t(item.labelKey)}</span>
@@ -236,7 +244,7 @@ function InstallRow() {
 
   return (
     <SidebarMenuItem>
-      <SidebarMenuButton onClick={offer.install}>
+      <SidebarMenuButton onClick={offer.install} className={TOUCH_ROW}>
         <installNavigationAction.icon />
         <span>{t(installNavigationAction.labelKey)}</span>
       </SidebarMenuButton>
@@ -270,7 +278,7 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
         </div>
       </SidebarHeader>
       <SidebarContent>
-        <SidebarGroup>
+        <SidebarGroup className={TOUCH_GROUP}>
           <SidebarGroupLabel>{t('nav.groupLabel')}</SidebarGroupLabel>
           <SidebarMenu>
             {primaryNavigationItems.map((item) => (
@@ -281,7 +289,7 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
       </SidebarContent>
       {/* Settings and Account are things you set once, not places you go every
           day, so they sit below a rule rather than as two more equal rows. */}
-      <SidebarFooter>
+      <SidebarFooter className={TOUCH_GROUP}>
         <SidebarSeparator className="mx-0" />
         <SidebarMenu>
           {footerItems.map((item) => (
@@ -290,7 +298,8 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
           <InstallRow />
         </SidebarMenu>
       </SidebarFooter>
-      <SidebarRail />
+      {/* It lies over 8 px of every row. A finger has the button in the header for it. */}
+      <SidebarRail className="pointer-coarse:pointer-events-none" />
     </Sidebar>
   );
 }

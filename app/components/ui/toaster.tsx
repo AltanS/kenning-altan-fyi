@@ -43,9 +43,10 @@ const Toaster = ({ theme, ...props }: ToasterProps) => {
           warning: 'border border-warning/20',
           actionButton: 'h-11! rounded-md! bg-primary! px-4! text-sm! text-primary-foreground!',
           cancelButton: 'h-11! rounded-md! bg-muted! px-4! text-sm! text-muted-foreground!',
-          // It stays small to look at, and a thumb gets 44 px of it.
+          // It stays small to look at, and a thumb gets 44 px of it. On a phone the edge of the screen is 9 px to the
+          // left of it, so the area grows to the right.
           closeButton:
-            "border-border! bg-background! text-foreground! after:absolute after:-inset-3 after:content-['']",
+            "border-border! bg-background! text-foreground! after:absolute after:-inset-y-3.5 after:-left-2 after:-right-5 after:content-['']",
         },
       }}
       {...props}

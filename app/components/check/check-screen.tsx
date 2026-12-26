@@ -2,7 +2,7 @@ import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { DEFAULT_LANGUAGE, isLanguageCode } from '#app/i18n/language-prefs';
-import { useLive, useStore } from '#app/lib/store/use-live';
+import { useProfileRows } from '#app/components/settings/use-profile-rows';
 import { ModelSection, StorageSection, VoicesSection } from './device-sections';
 import { readerPair, type Direction } from './pairs';
 import { ReportSection } from './report-section';
@@ -14,11 +14,7 @@ import { useTestRun } from './use-test-run';
 /** null until the profile rows of the device are read. */
 function useReaderPair(): Direction | null {
   const { i18n } = useTranslation('check');
-  const store = useStore();
-  const rows = useLive(
-    useCallback(() => store.rows.profile.list(), [store]),
-    null,
-  );
+  const rows = useProfileRows();
   if (rows === null) return null;
   const uiLanguage = isLanguageCode(i18n.resolvedLanguage) ? i18n.resolvedLanguage : DEFAULT_LANGUAGE;
   // The cookie is only read once the rows are there, which is after the mount.

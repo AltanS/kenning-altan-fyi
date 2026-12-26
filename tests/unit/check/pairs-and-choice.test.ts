@@ -4,20 +4,28 @@ import { describe, it } from 'node:test';
 import { choosePair } from '#app/components/check/choice';
 import { allDirections, readerPair } from '#app/components/check/pairs';
 import type { ProfileRow } from '#app/lib/store/ports';
+import { word } from '../practice/helpers';
 
 describe('readerPair', () => {
   it('goes from the learned language into its meaning language', () => {
     const rows: ProfileRow[] = [{ id: 'me', kind: 'person', activeLang: 'tr', explainIn: 'de', lookupsIn: true }];
 
-    assert.deepEqual(readerPair({ rows, uiLanguage: 'de', cookie: 'translate-pair=en:es' }), { from: 'tr', to: 'de' });
+    assert.deepEqual(readerPair({ rows: { profiles: rows, items: [] }, uiLanguage: 'de', cookie: 'translate-pair=en:es' }), { from: 'tr', to: 'de' });
+  });
+
+  it('takes the language the words were looked up in before one was set, as Practice does', () => {
+    const profiles: ProfileRow[] = [{ id: 'me', kind: 'person', activeLang: 'tr', explainIn: 'en', lookupsIn: true }];
+    const items = [word('ekmek', { glossLang: 'es' })];
+
+    assert.deepEqual(readerPair({ rows: { profiles, items }, uiLanguage: 'en', cookie: '' }), { from: 'tr', to: 'es' });
   });
 
   it('takes the pair of the translator when no language is learned', () => {
-    assert.deepEqual(readerPair({ rows: [], uiLanguage: 'en', cookie: 'translate-pair=tr:es' }), { from: 'tr', to: 'es' });
+    assert.deepEqual(readerPair({ rows: { profiles: [], items: [] }, uiLanguage: 'en', cookie: 'translate-pair=tr:es' }), { from: 'tr', to: 'es' });
   });
 
   it('names a source when the translator is set to detect', () => {
-    assert.deepEqual(readerPair({ rows: [], uiLanguage: 'en', cookie: '' }), { from: 'en', to: 'de' });
+    assert.deepEqual(readerPair({ rows: { profiles: [], items: [] }, uiLanguage: 'en', cookie: '' }), { from: 'en', to: 'de' });
   });
 
   it('lists all twelve directions once', () => {

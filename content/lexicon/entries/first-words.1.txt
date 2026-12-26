@@ -336,6 +336,7 @@ ex: I want to *be* your friend. | Ich will dein Freund *sein*. | Quiero *ser* tu
 en: as verb; var to be; pres.i am; pres.you are; pres.we are; pres.they are
 de: as verb
 es: as verb; near estar
+tr note: In Turkish mostly an ending: {doktorum} | Im Türkischen meist eine Endung: {doktorum} | En turco, casi siempre una terminación: {doktorum} | Türkçede çoğu zaman bir ek: {doktorum}
 
 
 [be.state]
@@ -345,6 +346,7 @@ en: as verb; var to be; pres.i am; pres.you are; pres.we are; pres.they are
 de: as verb
 es: as verb; near ser
 tr: near bulunmak
+tr note: In Turkish mostly an ending: {evdeyim} | Im Türkischen meist eine Endung: {evdeyim} | En turco, casi siempre una terminación: {evdeyim} | Türkçede çoğu zaman bir ek: {evdeyim}
 
 
 [have]
@@ -354,6 +356,7 @@ en: as verb; also have got; near own; var to have; pres.i have; pres.you have; p
 de: as verb; near besitzen
 es: as verb; near haber
 tr: near sahip olmak
+tr note: In Turkish {var} and an ending: {evim var} | Im Türkischen {var} und eine Endung: {evim var} | En turco, {var} y una terminación: {evim var} | Türkçede {var} ve bir ek: {evim var}
 
 
 [can]
@@ -363,6 +366,7 @@ en: also be able to; near may; past could
 de: as verb; near dürfen
 es: as verb; near saber
 tr: also -abilmek; near yapabilmek
+tr note: In Turkish an ending on the verb: {gelebilirim} | Im Türkischen eine Endung am Verb: {gelebilirim} | En turco, una terminación en el verbo: {gelebilirim} | Türkçede fiile gelen bir ek: {gelebilirim}
 
 [must]
 ex: We *must* wait here. | Wir *müssen* hier warten. | *Tenemos que* esperar aquí. | Burada beklemek *zorundayız*.

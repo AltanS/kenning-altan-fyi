@@ -54,7 +54,8 @@ es: near clave, tecla
 - `near`: a possible answer that is not this word. The learner gets a nudge and tries again. Use it for words that a learner of one of the other languages will really type, and for a word that is right only in some contexts: abla is only an older sister, tief is no word for a low table, telefonieren needs mit.
 - `var`: another spelling of the lemma (color, kağıt, rüzgar).
 - Any other key is a slot with a form by hand: `acc.sg Studenten`, `short buen`.
-- `as verb`: this language has a verb where the concept is a phrase or a function word (be-called: heißen, llamarse). The build then makes the verb forms. be, have and can are function words for this reason: Turkish says them with an ending or with var, and a table of olmak would teach "oluyorum" for "I am".
+- `as verb`: this language has a verb where the concept is a phrase or a function word (be-called: heißen, llamarse). The build then makes the verb forms. be, have and can are function words for this reason: Turkish says them with an ending or with var, and a table of olmak would teach "oluyorum" for "I am". Their `tr note` says it to the learner.
+- `tr note: ... | ... | ... | ...`: what only this language does with the meaning, for its learners. It is a line of its own, with four texts in the order of `ex`. A word of the language stands in braces, the same words in all four texts: `In Turkish mostly an ending: {doktorum}`. The app shows it only when one of the languages on the card is this one. So what is true for one language only belongs there and not in the hint, which everybody reads. Every language can have one (`de note`, `es note`, `en note`).
 - `pl -`: nobody counts this noun in this language, or its plural means something else (Brüste, cambios). The build takes the plural away and sets `uncountable`.
 - A line that starts with `#` is a comment.
 

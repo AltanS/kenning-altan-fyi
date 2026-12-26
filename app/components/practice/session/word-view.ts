@@ -5,7 +5,7 @@ import { candidateKeys, recallItems } from '#app/lib/tutor/own-words/recall-item
 import { GAP_MARK, type Card, type GapItem } from '#app/lib/tutor/types';
 import type { LanguageContent } from '../content/language-content';
 import type { LearnerSetup } from '../learner/learner-setup';
-import { rowMeaning } from '../learner/word-meaning';
+import { conceptMeaning, rowMeaning } from '../learner/word-meaning';
 import type { Task, WordContext, WordView } from './task';
 
 export interface WordSources {
@@ -70,9 +70,7 @@ function fromList(itemKey: string, { content, setup }: WordSources): FoundWord |
     itemKey,
     lemma: word.lemma,
     article: facts.article,
-    gloss: { text: concept.words[glossLang].lemma, lang: glossLang },
-    hint: concept.hint?.[glossLang] ?? null,
-    isMachineGuess: false,
+    ...conceptMeaning(concept, { lang: content.lang, glossLang, text: concept.words[glossLang].lemma }),
     key: { lemma: word.lemma, ...facts },
     context:
       at < 0 ? null : (

@@ -1,4 +1,5 @@
 /** What a step of the plan becomes on the page. */
+import type { LangNote } from '#app/lib/dictionary/contracts';
 import type { ExerciseItem, GapItem, RecallKey, SentenceCredit, Step, StepReason, Unit } from '#app/lib/tutor/types';
 import type { ShownGloss } from '../learner/learner-setup';
 
@@ -18,6 +19,8 @@ export interface WordView {
   gloss: ShownGloss | null;
   /** Tells two words with the same meaning apart: "for a door". */
   hint: string | null;
+  /** What the learned language does with the word. It can hold the answer, so only a card that shows the word shows it. */
+  notes?: LangNote[];
   /** The meaning came from the translation engine, and the page says so. */
   isMachineGuess: boolean;
   key: RecallKey;

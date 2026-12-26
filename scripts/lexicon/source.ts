@@ -100,12 +100,16 @@ export interface WordNotes {
   slots: Record<string, string>;
 }
 
+type FourTexts = Concept['example'];
+
 export interface Entry {
   id: string;
   file: string;
   notes: Record<Lang, WordNotes>;
+  /** "tr note: ...": what a learner of this one language should know, for readers of all four. */
+  langNotes: NonNullable<Concept['notes']>;
   /** Four sentences, with the word between stars. */
-  example: Concept['example'];
+  example: FourTexts;
 }
 
 function parseNotes(line: string): WordNotes {
@@ -127,13 +131,35 @@ function parseNotes(line: string): WordNotes {
   return notes;
 }
 
-function parseExample(line: string, id: string): Concept['example'] {
-  const [en, de, es, tr, ...rest] = line.split('|').map((part) => part.trim());
-  if (en === undefined || de === undefined || es === undefined || tr === undefined || rest.length > 0) throw new Error(id + ': an example has four sentences, en | de | es | tr');
-  return { en, de, es, tr };
+/** "en | de | es | tr", or null when one is missing or there are more. */
+function fourTexts(line: string): FourTexts | null {
+  const [en = '', de = '', es = '', tr = '', ...rest] = line.split('|').map((part) => part.trim());
+  return [en, de, es, tr].includes('') || rest.length > 0 ? null : { en, de, es, tr };
 }
 
-/** Blocks start with "[id]". Every other line is "ex:", "en:", "de:", "es:" or "tr:". A line with # is a comment. */
+function parseExample(line: string, id: string): FourTexts {
+  const texts = fourTexts(line);
+  if (texts === null) throw new Error(id + ': an example has four sentences, en | de | es | tr');
+  return texts;
+}
+
+const noteLine = (lang: Lang): string => lang + ' note';
+
+function parseLangNotes(fields: ReadonlyMap<string, string>, id: string): Entry['langNotes'] {
+  const notes: Entry['langNotes'] = {};
+  for (const lang of LANGS) {
+    const line = fields.get(noteLine(lang));
+    if (line === undefined) continue;
+    const texts = fourTexts(line);
+    if (texts === null) throw new Error(id + ': a note has four texts, en | de | es | tr');
+    notes[lang] = texts;
+  }
+  return notes;
+}
+
+const FIELDS: ReadonlySet<string> = new Set(['ex', ...LANGS, ...LANGS.map(noteLine)]);
+
+/** Blocks start with "[id]". Every other line is "ex:", a language ("tr:") or its note ("tr note:"). A line with # is a comment. */
 export function parseEntries(text: string, file: string): Entry[] {
   const blocks = text.replace(/^#.*$/gmu, '').split(/^(?=\[)/mu).filter((block) => block.trim() !== '');
   return blocks.map((block) => {
@@ -141,12 +167,13 @@ export function parseEntries(text: string, file: string): Entry[] {
     const id = /^\[(.+)\]$/u.exec(head)?.[1];
     if (id === undefined) throw new Error(file + ': expected [id], got: ' + head);
     const fields = new Map(lines.map((line) => [line.slice(0, line.indexOf(':')), line.slice(line.indexOf(':') + 1).trim()]));
-    const unknown = [...fields.keys()].find((key) => !['ex', ...LANGS].includes(key));
+    const unknown = [...fields.keys()].find((key) => !FIELDS.has(key));
     if (unknown !== undefined || fields.size !== lines.length) throw new Error(file + ' [' + id + ']: a line is unknown or double');
     return {
       id,
       file,
       notes: { en: parseNotes(fields.get('en') ?? ''), de: parseNotes(fields.get('de') ?? ''), es: parseNotes(fields.get('es') ?? ''), tr: parseNotes(fields.get('tr') ?? '') },
+      langNotes: parseLangNotes(fields, id),
       example: parseExample(fields.get('ex') ?? '', id),
     };
   });

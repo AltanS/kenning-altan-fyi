@@ -640,7 +640,8 @@
   },
   {
     "id": "be", "topic": "first-words", "band": 1, "pos": "function",
-    "hint": {"en":"who or what you are, in Turkish mostly an ending (doktorum)","de":"wer oder was du bist, im Türkischen meist eine Endung (doktorum)","es":"quién eres o cómo eres, en turco casi siempre una terminación (doktorum)","tr":"kim ya da nasıl olduğun, Türkçede çoğu zaman bir ek (doktorum)"},
+    "hint": {"en":"who or what you are","de":"wer oder was du bist","es":"quién eres o cómo eres","tr":"kim ya da nasıl olduğun"},
+    "notes": {"tr":{"en":"In Turkish mostly an ending: {doktorum}","de":"Im Türkischen meist eine Endung: {doktorum}","es":"En turco, casi siempre una terminación: {doktorum}","tr":"Türkçede çoğu zaman bir ek: {doktorum}"}},
     "words": {
       "en": {"lemma":"be","forms":{"pres.she":"is","ing":"be|ing|","past":"was","part":"be|en|","pres.i":"am","pres.you":"|ar|e","pres.we":"|ar|e","pres.they":"|ar|e"},"variants":["to be"]},
       "de": {"lemma":"sein","forms":{"pres.ich":"bin","pres.du":"bist","pres.er":"ist","pres.wir":"sind","pres.ihr":"sei|d|","pres.sie":"sind","part":"|ge|wesen"},"aux":"sein"},
@@ -652,7 +653,8 @@
   },
   {
     "id": "be.state", "topic": "first-words", "band": 1, "pos": "function",
-    "hint": {"en":"in a place, or how you feel now, in Turkish mostly an ending (evdeyim)","de":"an einem Ort, oder wie es dir gerade geht, im Türkischen meist eine Endung (evdeyim)","es":"en un lugar, o cómo te sientes ahora, en turco casi siempre una terminación (evdeyim)","tr":"bir yerde ya da şu anki hâlin, Türkçede çoğu zaman bir ek (evdeyim)"},
+    "hint": {"en":"in a place, or how you feel now","de":"an einem Ort, oder wie es dir gerade geht","es":"en un lugar, o cómo te sientes ahora","tr":"bir yerde ya da şu anki hâlin"},
+    "notes": {"tr":{"en":"In Turkish mostly an ending: {evdeyim}","de":"Im Türkischen meist eine Endung: {evdeyim}","es":"En turco, casi siempre una terminación: {evdeyim}","tr":"Türkçede çoğu zaman bir ek: {evdeyim}"}},
     "words": {
       "en": {"lemma":"be","forms":{"pres.she":"is","ing":"be|ing|","past":"was","part":"be|en|","pres.i":"am","pres.you":"|ar|e","pres.we":"|ar|e","pres.they":"|ar|e"},"variants":["to be"]},
       "de": {"lemma":"sein","forms":{"pres.ich":"bin","pres.du":"bist","pres.er":"ist","pres.wir":"sind","pres.ihr":"sei|d|","pres.sie":"sind","part":"|ge|wesen"},"aux":"sein"},
@@ -665,6 +667,7 @@
   {
     "id": "have", "topic": "first-words", "band": 1, "pos": "function",
     "hint": {"en":"a car or a brother, for example","de":"zum Beispiel ein Auto oder einen Bruder","es":"por ejemplo, un coche o un hermano","tr":"örneğin bir araba ya da bir kardeş"},
+    "notes": {"tr":{"en":"In Turkish {var} and an ending: {evim var}","de":"Im Türkischen {var} und eine Endung: {evim var}","es":"En turco, {var} y una terminación: {evim var}","tr":"Türkçede {var} ve bir ek: {evim var}"}},
     "words": {
       "en": {"lemma":"have","forms":{"pres.she":"ha|s|","ing":"hav|ing|","past":"ha|d|","part":"ha|d|","pres.i":"have","pres.you":"have","pres.we":"have","pres.they":"have"},"also":["have got"],"near":["own"],"variants":["to have"]},
       "de": {"lemma":"haben","forms":{"pres.ich":"hab|e|","pres.du":"ha|st|","pres.er":"ha|t|","pres.wir":"hab|en|","pres.ihr":"hab|t|","pres.sie":"hab|en|","part":"|ge|hab|t|"},"near":["besitzen"],"aux":"haben"},
@@ -676,6 +679,7 @@
   },
   {
     "id": "can", "topic": "first-words", "band": 1, "pos": "function",
+    "notes": {"tr":{"en":"In Turkish an ending on the verb: {gelebilirim}","de":"Im Türkischen eine Endung am Verb: {gelebilirim}","es":"En turco, una terminación en el verbo: {gelebilirim}","tr":"Türkçede fiile gelen bir ek: {gelebilirim}"}},
     "words": {
       "en": {"lemma":"can","forms":{"past":"could"},"also":["be able to"],"near":["may"]},
       "de": {"lemma":"können","forms":{"pres.ich":"k|a|nn","pres.du":"k|a|nn|st|","pres.er":"k|a|nn","pres.wir":"könn|en|","pres.ihr":"könn|t|","pres.sie":"könn|en|","part":"|ge|k|o|nn|t|"},"near":["dürfen"],"aux":"haben"},

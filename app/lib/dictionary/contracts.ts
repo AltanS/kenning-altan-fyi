@@ -61,6 +61,12 @@ export interface Concept {
   pos: PartOfSpeech;
   /** Needed when the word has two common meanings in any of the four languages. */
   hint?: Record<Lang, string>;
+  /**
+   * What only one language does with this meaning: Turkish says "I am" with an ending. The key is that language, the
+   * four texts are for its readers. A word of it stands in {braces}, as in a rule. It is here and not in `Word`,
+   * because an app that does not know the field yet drops it here and would lose the whole concept there.
+   */
+  notes?: Partial<Record<Lang, Record<Lang, string>>>;
   words: Record<Lang, Word>;
   /** Four sentences that mean the same. */
   example: Record<Lang, string>;
@@ -123,10 +129,18 @@ export interface SentencePack {
 /** The four source marks of O1. One component draws them, so that no screen invents a fifth. */
 export type SourceMark = 'list' | 'device' | 'guess' | 'model';
 
+/** A note about the word in one language, in the language the reader reads. Its {cited words} are in `lang`. */
+export interface LangNote {
+  lang: Lang;
+  text: string;
+}
+
 export interface ListSense {
   conceptId: string;
   gloss: string;
   hint: string | null;
+  /** Only about the two languages of the lookup. Left out when there is none. */
+  notes?: LangNote[];
   example: { target: Marked; gloss: string } | null;
 }
 
