@@ -10,6 +10,7 @@ import type { DeviceFiles } from './data-files';
 import { readBrowserStorage, type ReadStorage, type Voices } from './device-facts';
 import { DeviceSection } from './device-section';
 import { LanguagesSection } from './languages-section';
+import { ModelSection } from './model-section';
 import { VoiceSection } from './voice-section';
 
 export interface SettingsScreenProps {
@@ -24,14 +25,17 @@ export interface SettingsScreenProps {
   closed?: ClosedWords | null;
   readStorage?: ReadStorage;
   onErased?: () => void;
+  /** The page is the way back from OpenRouter. */
+  isConnecting?: boolean;
 }
 
-export function SettingsScreen({ packs, voices, files = null, leftOver = null, closed = null, readStorage = readBrowserStorage, onErased }: SettingsScreenProps) {
+export function SettingsScreen({ packs, voices, files = null, leftOver = null, closed = null, readStorage = readBrowserStorage, onErased, isConnecting = false }: SettingsScreenProps) {
   return (
     <div className="mx-auto w-full max-w-2xl">
       <LanguagesSection />
       <DeviceSection packs={packs} readStorage={readStorage} />
       <ModelSettingsSlot />
+      <ModelSection isConnecting={isConnecting} />
       <VoiceSection voices={voices} />
       <DataSection files={files} leftOver={leftOver} closed={closed} onErased={onErased} />
       {/* Renders nothing until the browser has said whether it can install. */}

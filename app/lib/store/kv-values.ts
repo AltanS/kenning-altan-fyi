@@ -43,6 +43,9 @@ const KV_SCHEMAS: KvSchemas = {
   stripOff: z.boolean(),
   sentencesTranslated: z.number(),
   modelOffer: z.enum(['unseen', 'refused', 'accepted']),
+  makerModels: z.object({ advanced: z.string().min(1), fast: z.string().min(1) }),
+  makerLimitUsd: z.number().positive(),
+  makerStay: z.boolean(),
 };
 
 export function parseKv<K extends KvKey>(key: K, value: JsonValue | undefined): KvValues[K] | undefined {

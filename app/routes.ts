@@ -119,10 +119,13 @@ export default [
     route('/practice/course', 'routes/practice.course.tsx'),
     route('/practice/course/:unitId', 'routes/practice.course.$unitId.tsx'),
     route('/practice/talk/:sceneId', 'routes/practice.talk.$sceneId.tsx'),
+    route('/practice/own/new', 'routes/practice.own.new.tsx'),
     route('/saved', 'routes/saved.tsx'),
     route('/notes', 'routes/notes.tsx'),
     route('/notes/:id', 'routes/notes.$id.tsx'),
     route('/settings', 'routes/settings.tsx'),
+    // Where OpenRouter sends the reader back to (app/lib/own-course/connect.ts).
+    route('/settings/connect', 'routes/settings.connect.tsx'),
     route('/check', 'routes/check.tsx'),
     // Where the service worker sends a server page that it could not reach.
     route('/offline', 'routes/offline.tsx'),

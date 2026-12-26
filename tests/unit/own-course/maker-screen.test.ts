@@ -1,0 +1,236 @@
+/** Which screen and which notice the maker's page shows for a run, and the small rules around it. */
+import assert from 'node:assert/strict';
+import { describe, it } from 'node:test';
+
+import { madeCoursePath, newCourseAddress, readNewIntent } from '#app/lib/own-course/addresses';
+import { createConnectReturn, returnPath } from '#app/lib/own-course/connect-return';
+import { startConnect } from '#app/lib/own-course/connect';
+import { guessPrice } from '#app/lib/own-course/estimate';
+import { allowMoreUsd, failedTier, haltOf } from '#app/lib/own-course/halt';
+import { keepMade } from '#app/lib/own-course/keep-made';
+import { screenOf } from '#app/lib/own-course/maker-screen-of';
+import { DEFAULT_LIMIT_USD, DEFAULT_MODELS, isModelId, LIMITS_USD, modelName, sameCompany } from '#app/lib/own-course/model-choice';
+import type { OwnCourse } from '#app/lib/own-course/format';
+import { partState } from '#app/lib/own-course/part-line-of';
+import { MAKER_PROBLEMS } from '#app/lib/own-course/problem';
+import { NOT_STARTED } from '#app/lib/own-course/run';
+import type { Account, RunView } from '#app/lib/own-course/worker/protocol';
+
+function runOf(patch: Partial<RunView>): RunView {
+  return {
+    status: 'planned',
+    wish: { request: 'the gossip tense', lang: 'tr', explainIn: 'en', level: null },
+    models: DEFAULT_MODELS,
+    startedAt: 0,
+    rewrite: null,
+    plan: {
+      answer: 'course',
+      reply: null,
+      choices: null,
+      title: 't',
+      goal: 'g',
+      name: 'n',
+      level: 'A2',
+      assumes: [],
+      parts: [],
+    },
+    reply: null,
+    parts: [],
+    spentUsd: 0,
+    limitUsd: 2,
+    estimateUsd: null,
+    restUsd: null,
+    allowUsd: null,
+    problem: null,
+    course: null,
+    ...patch,
+  };
+}
+
+const connected: Account = { connected: true, stayConnected: false, limitUsd: 5, leftUsd: 4, endsAt: null };
+const signedOut: Account = { connected: false };
+
+const screen = (run: RunView | null, more: { wantsNew?: boolean; isPasting?: boolean; isReady?: boolean } = {}) =>
+  screenOf({ isReady: true, wantsNew: false, isPasting: false, ...more, run });
+
+describe('the screen for a run', () => {
+
+  it('waits until the maker has said what it kept', () => {
+    assert.equal(screen(null, { isReady: false }), 'loading');
+  });
+
+  it('shows the wish, or the paste steps, without a run', () => {
+    assert.equal(screen(null), 'wish');
+    assert.equal(screen(null, { isPasting: true }), 'paste');
+  });
+
+  it('follows the status of the run', () => {
+    const expected = [
+      ['planning', 'planning'],
+      ['question', 'question'],
+      ['refused', 'refused'],
+      ['planned', 'plan'],
+      ['making', 'writing'],
+      ['stopped', 'writing'],
+      ['done', 'saving'],
+    ] as const;
+    for (const [status, name] of expected) assert.equal(screen(runOf({ status })), name, status);
+  });
+
+  it('asks before a paid run is replaced, and not for a question or a no', () => {
+    assert.equal(screen(runOf({ status: 'planned' }), { wantsNew: true }), 'open-run');
+    assert.equal(screen(runOf({ status: 'making' }), { wantsNew: true }), 'open-run');
+    assert.equal(screen(runOf({ status: 'stopped' }), { wantsNew: true }), 'open-run');
+    assert.equal(screen(runOf({ status: 'stopped', plan: null }), { wantsNew: true }), 'wish');
+    assert.equal(screen(runOf({ status: 'question' }), { wantsNew: true }), 'wish');
+    assert.equal(screen(runOf({ status: 'done' }), { wantsNew: true }), 'saving');
+  });
+});
+
+const halt = (problem: RunView['problem'], account: Account = connected, accountProblem: RunView['problem'] = null) =>
+  haltOf({ problem, account, accountProblem });
+
+describe('the notice for a run that stands still', () => {
+
+  it('has one for every problem, but none for a failed part', () => {
+    for (const problem of MAKER_PROBLEMS) {
+      assert.equal(halt(problem) === null, problem === 'part-failed', problem);
+    }
+  });
+
+  it('knows a closed tab with and without a key on the device', () => {
+    assert.equal(halt(null), 'back');
+    assert.equal(halt(null, signedOut), 'gone');
+    assert.equal(halt(null, signedOut, 'network'), 'offline');
+    assert.equal(halt('key-ended', signedOut), 'key');
+  });
+
+  it('tells an empty account from a spent key', () => {
+    assert.equal(halt('no-money'), 'money');
+    assert.equal(halt('no-money', { ...connected, leftUsd: 0 }), 'keyLimit');
+  });
+
+  it('names the checker when the part was written and nothing is solved', () => {
+    const failed = { ...NOT_STARTED, title: 'p', step: 'failed' as const };
+    assert.equal(failedTier({ parts: [{ ...failed, written: 14 }] }), 'fast');
+    assert.equal(failedTier({ parts: [failed] }), 'advanced');
+  });
+
+  it('allows at least something more', () => {
+    assert.equal(allowMoreUsd({ allowUsd: 0.4 }), 0.4);
+    assert.equal(allowMoreUsd({ allowUsd: 0 }), 0.5);
+    assert.equal(allowMoreUsd({ allowUsd: null }), 0.5);
+  });
+
+  it('says "not ready" only for too few good exercises', () => {
+    const part = { ...NOT_STARTED, title: 'p', step: 'failed' as const };
+    assert.equal(partState(part, { status: 'stopped', problem: 'part-failed' }), 'failed');
+    assert.equal(partState(part, { status: 'stopped', problem: null }), 'failed');
+    assert.equal(partState(part, { status: 'stopped', problem: 'network' }), 'notYet');
+    assert.equal(partState({ ...part, step: 'waiting' }, { status: 'making', problem: null }), 'writing');
+  });
+});
+
+function memoryStorage(): Storage {
+  const values = new Map<string, string>();
+  return {
+    get length() {
+      return values.size;
+    },
+    clear: () => values.clear(),
+    key: (index) => [...values.keys()][index] ?? null,
+    getItem: (key) => values.get(key) ?? null,
+    setItem: (key, value) => void values.set(key, value),
+    removeItem: (key) => void values.delete(key),
+  };
+}
+
+describe('the return from OpenRouter', () => {
+  it('takes the code once, out of the address, and sends it once', async () => {
+    const storage = memoryStorage();
+    const address = new URL(await startConnect({ origin: 'https://app.test', stay: true, back: '/practice/own/new', storage }));
+    const state = address.searchParams.get('state') ?? '';
+    const replaced: string[] = [];
+    const returned = createConnectReturn();
+    const input = { address: `https://app.test/settings/connect?code=abc&state=${state}`, replace: (path: string) => void replaced.push(path), storage };
+
+    returned.take(input);
+    returned.take(input);
+    assert.deepEqual(replaced, ['/settings/connect']);
+
+    const sent: unknown[] = [];
+    returned.send((command) => sent.push(command));
+    returned.send((command) => sent.push(command));
+    assert.equal(sent.length, 1);
+    assert.equal(returned.read()?.back, '/practice/own/new');
+  });
+
+  it('leaves another address alone, and sends nothing after a reload', () => {
+    const replaced: string[] = [];
+    const returned = createConnectReturn();
+    returned.take({ address: 'https://app.test/?code=abc', replace: (path) => void replaced.push(path), storage: memoryStorage() });
+    assert.equal(returned.read(), null);
+    returned.take({ address: 'https://app.test/settings/connect', replace: (path) => void replaced.push(path), storage: memoryStorage() });
+    const sent: unknown[] = [];
+    returned.send((command) => sent.push(command));
+    assert.deepEqual(sent, []);
+    assert.equal(returnPath(returned.read()), '/settings#model');
+  });
+});
+
+describe('the choice of models and the limit', () => {
+  it('starts with two companies and a limit from the list', () => {
+    assert.equal(sameCompany(DEFAULT_MODELS), null);
+    assert.ok(LIMITS_USD.some((usd) => usd === DEFAULT_LIMIT_USD));
+  });
+
+  it('says when both come from one company', () => {
+    assert.equal(sameCompany({ advanced: 'google/a', fast: 'google/b' }), 'Google');
+    assert.equal(sameCompany({ advanced: 'acme/a', fast: 'acme/b' }), 'acme');
+  });
+
+  it('names a listed model, and shows the id of another', () => {
+    assert.equal(modelName(DEFAULT_MODELS.fast), 'Gemini 3.8 Flash');
+    assert.equal(modelName('acme/new-1'), 'acme/new-1');
+    assert.ok(isModelId('acme/new-1:free'));
+    assert.ok(!isModelId('new-1'));
+  });
+
+  it('splits a usual course between the two models', () => {
+    const price = guessPrice({ advanced: { prompt: 2e-6, completion: 10e-6 }, fast: { prompt: 1e-6, completion: 4e-6 } });
+    assert.ok(price !== null);
+    assert.ok(Math.abs(price.writerUsd + price.checkerUsd - (price.planUsd + 3 * price.partUsd)) < 1e-12);
+  });
+});
+
+describe('a finished course', () => {
+  // SAFETY: `keepMade` reads the id and the version only, and hands the course on.
+  const course = { id: 'a'.repeat(16), version: 1 } as OwnCourse;
+
+  it('is saved before the run is forgotten, and once', async () => {
+    const steps: string[] = [];
+    const save = async () => void steps.push('save');
+    const discard = () => void steps.push('discard');
+    await Promise.all([keepMade({ course, save, discard }), keepMade({ course, save, discard })]);
+    assert.deepEqual(steps, ['save', 'discard']);
+  });
+
+  it('keeps the run when the save fails, and can be tried again', async () => {
+    let discarded = 0;
+    const discard = () => void (discarded += 1);
+    await assert.rejects(keepMade({ course, save: async () => Promise.reject(new Error('full')), discard }));
+    assert.equal(discarded, 0);
+    await keepMade({ course, save: async () => undefined, discard });
+    assert.equal(discarded, 1);
+  });
+});
+
+describe('the address of a new course', () => {
+  it('carries a looked-up wish in the fragment only', () => {
+    const address = new URL(newCourseAddress({ wish: 'the word istasyon', lang: 'tr' }), 'https://app.test');
+    assert.equal(address.search, '');
+    assert.deepEqual(readNewIntent(address.hash), { wish: 'the word istasyon', lang: 'tr' });
+    assert.equal(readNewIntent(''), null);
+    assert.equal(madeCoursePath('abc'), '/practice/own/abc');
+  });
+});

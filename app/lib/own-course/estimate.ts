@@ -31,6 +31,7 @@ export const STEP_TOKENS = {
 /** About one part in four has a doubt that goes to the advanced model. */
 const RULE_SHARE = 0.25;
 const MOST_PARTS = 4;
+const USUAL_PARTS = 3;
 
 function usual(price: Price, { input, output }: Tokens): number {
   return input * price.prompt + output * price.completion;
@@ -47,13 +48,19 @@ export interface PriceGuess {
   /** After the plan: from one part as usual to four that run long. */
   lowUsd: number;
   highUsd: number;
+  /** A usual course, split between the two models: "about ... a course" in Settings. */
+  writerUsd: number;
+  checkerUsd: number;
 }
 
 export function guessPrice({ advanced, fast }: Prices): PriceGuess | null {
   if (advanced === undefined || fast === undefined) return null;
   const partUsd = usual(advanced, STEP_TOKENS.part) + usual(fast, STEP_TOKENS.solve) + RULE_SHARE * usual(advanced, STEP_TOKENS.rule);
   const long = most(advanced, STEP_TOKENS.part) + most(fast, STEP_TOKENS.solve) + most(advanced, STEP_TOKENS.rule);
-  return { planUsd: usual(advanced, STEP_TOKENS.plan), partUsd, lowUsd: partUsd, highUsd: MOST_PARTS * long };
+  const planUsd = usual(advanced, STEP_TOKENS.plan);
+  const checkerUsd = USUAL_PARTS * usual(fast, STEP_TOKENS.solve);
+  const writerUsd = planUsd + USUAL_PARTS * partUsd - checkerUsd;
+  return { planUsd, partUsd, lowUsd: partUsd, highUsd: MOST_PARTS * long, writerUsd, checkerUsd };
 }
 
 /** What is left to pay: `isWritten` says for each unfinished part whether its text is there already. */

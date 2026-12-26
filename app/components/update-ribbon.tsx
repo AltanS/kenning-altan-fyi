@@ -29,17 +29,22 @@
  * front of the reader and it is resolved by the button next to it: it goes away
  * by itself the moment they take the reload.
  */
+import { useSyncExternalStore } from 'react';
 import { useTranslation } from 'react-i18next';
 import { RefreshCw } from 'lucide-react';
 
 import { useUpdateStatus } from '#app/hooks/use-update-status';
 import { Button } from '#app/components/ui/button';
+import { makerBusy } from '#app/lib/own-course/maker-busy';
 
 export function UpdateRibbon() {
   const { t } = useTranslation();
   const { ribbon, updateNow } = useUpdateStatus();
 
-  if (ribbon === 'none') return null;
+  // While a model writes a course, a reload would take the key and the calls under way with it.
+  const isWriting = useSyncExternalStore(makerBusy.subscribe, makerBusy.read, () => false);
+
+  if (ribbon === 'none' || isWriting) return null;
 
   return (
     <output className="flex min-h-10 w-full shrink-0 items-center gap-2 border-b border-brand-ink/20 bg-primary/10 px-4 text-sm">

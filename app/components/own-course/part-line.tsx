@@ -1,0 +1,107 @@
+/** One ruled part of a run: what is under way, what the check found, and what can be done when it failed. */
+import { useId, useState, type ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Check, ChevronDown, ChevronUp, TriangleAlert } from 'lucide-react';
+
+import { TextButton } from '#app/components/practice/ui/text-link';
+import { ExplainText } from '#app/components/practice/text/explain-text';
+import type { Lang } from '#app/lib/lang';
+import { modelName, type Models } from '#app/lib/own-course/model-choice';
+import type { PartState } from '#app/lib/own-course/part-line-of';
+import type { PartChange } from '#app/lib/own-course/run';
+import type { PartView } from '#app/lib/own-course/worker/protocol';
+import { cn } from '#app/lib/utils';
+import { Dots } from './dots';
+
+const STATE_TEXT = { writing: 'stateWriting', checking: 'stateChecking', ready: 'stateReady', notYet: 'stateNotYet', failed: 'stateFailed' } as const;
+
+function StateMark({ state }: { state: PartState }) {
+  const { t } = useTranslation('own');
+  return (
+    <span className="inline-flex items-center gap-1.5 text-xs whitespace-nowrap text-muted-foreground">
+      {(state === 'writing' || state === 'checking') && <Dots />}
+      {state === 'ready' && <Check aria-hidden="true" className="size-4 text-success" />}
+      {state === 'failed' && <TriangleAlert aria-hidden="true" className="size-4 text-warning" />}
+      {/* Only this speaks, and only when the state changes. */}
+      <span aria-live="polite">{t(STATE_TEXT[state])}</span>
+    </span>
+  );
+}
+
+function useStepLine(part: PartView, state: PartState, models: Models): string | null {
+  const { t } = useTranslation('own');
+  const checker = modelName(models.fast);
+  const writer = modelName(models.advanced);
+  if (state === 'failed') return t('stepFailed');
+  if (state === 'checking') {
+    return part.step === 'ruling'
+      ? t('stepRuling', { count: part.written - part.solved - part.leftOut, model: writer })
+      : t('stepSolving', { count: part.written, model: checker });
+  }
+  if (state !== 'ready') return null;
+  const count = part.written - part.leftOut;
+  const solved =
+    part.solved >= count ? t('stepSolvedAll', { count, model: checker }) : t('stepSolvedSome', { count, solved: part.solved, model: checker });
+  return [
+    solved,
+    part.changed > 0 ? t('stepChanged', { changed: part.changed }) : null,
+    part.leftOut > 0 ? t('stepDropped', { dropped: part.leftOut }) : null,
+  ]
+    .filter((line) => line !== null)
+    .join(' ');
+}
+
+function Changes({ changes, lang }: { changes: readonly PartChange[]; lang: Lang }) {
+  const { t } = useTranslation('own');
+  const [isOpen, setIsOpen] = useState(false);
+  const listId = useId();
+  const Chevron = isOpen ? ChevronUp : ChevronDown;
+  return (
+    <div>
+      <TextButton aria-expanded={isOpen} aria-controls={listId} onClick={() => setIsOpen(!isOpen)}>
+        <Chevron aria-hidden="true" />
+        {t('whatChanged')}
+      </TextButton>
+      <ul id={listId} hidden={!isOpen} className="grid gap-2">
+        {changes.map((change) => (
+          <li key={`${change.key} ${change.given} ${change.reason}`} className="text-sm">
+            {change.given !== null && <span>{t('changedLine', { given: change.given, key: change.key })} </span>}
+            <span className="text-muted-foreground">
+              <ExplainText text={change.reason ?? ''} lang={lang} />
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+export interface PartLineProps {
+  n: number;
+  part: PartView;
+  state: PartState;
+  models: Models;
+  lang: Lang;
+  /** The buttons of a failed part. */
+  children?: ReactNode;
+}
+
+export function PartLine({ n, part, state, models, lang, children }: PartLineProps) {
+  const line = useStepLine(part, state, models);
+  return (
+    <li className="grid grid-cols-[1.75rem_1fr_auto] items-baseline gap-x-3 border-b py-3.5">
+      <span aria-hidden="true" className="text-sm text-muted-foreground tabular-nums">
+        {n}
+      </span>
+      <span className={cn('min-w-0 font-semibold', state === 'notYet' && 'text-muted-foreground')}>{part.title}</span>
+      <StateMark state={state} />
+      {line !== null && <span className="col-start-2 col-end-4 mt-0.5 text-sm text-muted-foreground">{line}</span>}
+      {state === 'ready' && part.changes.length > 0 && (
+        <div className="col-start-2 col-end-4">
+          <Changes changes={part.changes} lang={lang} />
+        </div>
+      )}
+      {state === 'failed' && children !== undefined && <div className="col-start-2 col-end-4 mt-2 flex flex-wrap items-center gap-x-4">{children}</div>}
+    </li>
+  );
+}
