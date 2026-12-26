@@ -213,16 +213,6 @@ export const ROUTE_CLASSIFICATION = {
     reason:
       'The notebook shows one list as a filter. `redirects.tsx` sends the address to `/saved#list=`.',
   },
-  'lists.$listId.review.tsx': {
-    access: 'unlinked',
-    reason:
-      'Practice deals the cards of a list. `redirects.tsx` sends the address to `/practice`.',
-  },
-  'review.tsx': {
-    access: 'unlinked',
-    reason:
-      'Practice deals the words that are due. `redirects.tsx` sends `/review` to `/practice`.',
-  },
   'rooms.tsx': {
     access: 'unlinked',
     reason:
@@ -249,11 +239,6 @@ export const ROUTE_CLASSIFICATION = {
       'The notebook holds the starred words. `redirects.tsx` sends `/favourites` to `/saved`.',
   },
   'history.tsx': { access: 'public', reason: 'A screen of the static app. It reads the device only, so there is nothing to gate.' },
-  'quiz.tsx': {
-    access: 'unlinked',
-    reason:
-      'Practice asks for the words. `redirects.tsx` sends `/quiz` to `/practice`.',
-  },
   'settings.tsx': { access: 'public', reason: 'A screen of the static app. It reads the device only, so there is nothing to gate.' },
 
   // ── The new screens of the local-first app ─────────────────────────────
