@@ -236,6 +236,9 @@ export interface SceneTurn {
   task: ExerciseItem;
 }
 
+/** What a price can count for besides the number of things: "drei Nächte", "für zwei Personen". */
+export type TalkUnit = 'night' | 'person';
+
 /** What the learner says to settle a matter, and what follows from it. Every text is in the language of the scene. */
 export interface TalkAnswer {
   /** Unique in the scene. `SceneTalk.totalOf` points at it. */
@@ -251,6 +254,8 @@ export interface TalkAnswer {
   say?: string;
   /** The price sentence, copied from `facts`. Code says it for a question about the sum when `total` does not fit. */
   price?: string;
+  /** The price counts again for each of these: `['night', 'person']` for "Das Frühstück kostet 12 Euro." */
+  per?: TalkUnit[];
 }
 
 /**
@@ -278,6 +283,11 @@ export interface SceneTalk {
   role: string;
   /** Whole sentences, with final prices and times. The only things the model may state about the scene. */
   facts: string[];
+  /**
+   * What this person knows besides `facts`, 25 to 35 short sentences that the partner can say as they are. With the
+   * plain negatives, "Kartoffeln habe ich heute leider nicht.", because a seller who does not know his stall is odd.
+   */
+  knows?: string[];
   /** 3 to 5 sentences that fit the partner. One of them is used when the guards stop the model twice. */
   lines: string[];
   /** The sentence with the sum. Code says it when the learner asks, because the model must not add up. */

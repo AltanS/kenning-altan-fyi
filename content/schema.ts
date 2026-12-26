@@ -69,7 +69,16 @@ export const unitSchema = z.strictObject({
   readBy: text.optional(),
 }).refine((unit) => !unit.checks.includes('human') || unit.readBy !== undefined, "'human' in checks needs readBy");
 
-const talkAnswerSchema = z.strictObject({ id: text, phrases: z.array(text).min(1), note: text, say: text.optional(), price: text.optional() });
+const talkAnswerSchema = z
+  .strictObject({
+    id: text,
+    phrases: z.array(text).min(1),
+    note: text,
+    say: text.optional(),
+    price: text.optional(),
+    per: z.array(z.enum(['night', 'person'])).min(1).optional(),
+  })
+  .refine((answer) => answer.per === undefined || answer.price !== undefined, "'per' says what the price counts for, so it needs a price");
 const talkMatterSchema = z.strictObject({
   id: text,
   answers: z.array(talkAnswerSchema),
@@ -93,6 +102,7 @@ export const sceneSchema = z.strictObject({
     .strictObject({
       role: text,
       facts: z.array(text).min(1),
+      knows: z.array(text).min(1).optional(),
       lines: z.array(text).min(3).max(5),
       total: text.optional(),
       unknown: text,

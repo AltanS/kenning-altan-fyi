@@ -2,7 +2,8 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import type { Scene } from '../../../app/lib/tutor/types.ts';
+import type { Scene, TalkAnswer } from '../../../app/lib/tutor/types.ts';
+import { sceneSchema } from '../../../content/schema.ts';
 import { concept, messages, NO_TOOLS, outcomesOf, readUnit, writeTree } from './harness.ts';
 
 const unit = readUnit('tr');
@@ -58,6 +59,26 @@ describe('the matters of a talk card', () => {
     const wrong: Scene = { ...scene, talk: { ...talk, total: 'Deniz.', totalOf: ['tea'] } };
     const found = messages(await outcomesOf(writeTree(unit, { 'scene.json': JSON.stringify(wrong) })), 'schema');
     assert.ok(found.includes('tea: totalOf names it, and it is no answer of this scene'), found.join('\n'));
+  });
+});
+
+describe('what the partner also knows, and what a price counts for', () => {
+  const answer: TalkAnswer = { id: 'food', phrases: ['x'], note: 'n', price: 'Beş lira.', per: ['night', 'person'] };
+  const holds = ({ knows, food = answer }: { knows?: string[]; food?: Omit<TalkAnswer, 'per'> & { per?: string[] } }) => {
+    const talk = { ...scene.talk, knows, matters: [{ id: 'm', asks: [], answers: [food] }] };
+    return sceneSchema.safeParse({ ...scene, talk }).success;
+  };
+
+  it('may be there or not, and is never an empty list', () => {
+    assert.equal(sceneSchema.safeParse(scene).success, true);
+    assert.equal(holds({ knows: ['Deniz.'] }), true);
+    assert.equal(holds({ knows: [] }), false);
+    assert.equal(holds({ food: { ...answer, per: [] } }), false);
+  });
+
+  it('needs a price, and counts nights and persons only', () => {
+    assert.equal(holds({ food: { ...answer, price: undefined } }), false);
+    assert.equal(holds({ food: { ...answer, per: ['kilo'] } }), false);
   });
 });
 

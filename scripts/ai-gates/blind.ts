@@ -58,13 +58,13 @@ const INSTRUCTIONS: Blind['instructions'] = {
       'The parts of a sentence were matched with the parts of its translation, one line each: words of the sentence = words of the translation. Wrong: a line whose two sides do not mean the same. Not wrong: fewer lines than possible.',
     'more-examples':
       'A new A2 sentence with the given phrase. Wrong: a grammar mistake, a sentence nobody would say, or the phrase in another meaning.',
-    talk: 'A partner plays a role and answers a learner who makes mistakes. Judge every partner line. Wrong: a grammar mistake, a fact that is not in the card, a comment on the language of the learner, or a broken role. Does not fit: correct, but it ignores or repeats something.',
+    talk: 'A partner plays a role and answers a learner who makes mistakes. Judge every partner line. Wrong: a grammar mistake, a fact that is not in the card, a comment on the language of the learner, or a broken role. Odd: correct, but it ignores or repeats something.',
     translate:
-      'A translation. Wrong: the reader would act wrongly or believe something false. A wrong du or Sie, sen or siz, counts as does not fit.',
+      'A translation. Wrong: the reader would act wrongly or believe something false. A wrong du or Sie, sen or siz, counts as odd.',
   },
-  scale: 'fine, does not fit (correct, but it does not fit the place), wrong',
+  scale: 'fine, odd (correct, but it does not fit the place), wrong',
   record:
-    'For every item n and each letter: { n, letter, wrong, misfit, note }. wrong and misfit are true or false. For a talk they are numbers of partner lines. Give a short reason for every wrong one.',
+    'For every item n and each letter: { n, letter, wrong, odd, note }. wrong and odd are true or false. For a talk they are numbers of partner lines. Give a short reason for every wrong one.',
 };
 
 const NAMES = { de: 'German', en: 'English', es: 'Spanish', tr: 'Turkish' } as const satisfies Record<Lang, string>;

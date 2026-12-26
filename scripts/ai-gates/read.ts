@@ -1,7 +1,12 @@
 /**
- * One static page for a fluent reader: no network, works from a file and on a phone, one output per screen.
+ * Writes the reading page of one feature and language pair, for a fluent person. See read-page.ts.
  *
- *   read.ts --blind blind.json --lang de --out <folder>
+ *   read.ts --blind c/blind.json [d/blind.json] --feature explain-sentence --lang de [--from en] --out <folder>
+ *
+ * --blind takes the export of every run that should be read, their numbers must differ (blind.ts --first). --from is
+ * the source or explanation language, needed for explain-sentence and translate and refused for talk and
+ * more-examples. Outputs that show the same text are one screen, and its verdict counts for each of them. The page
+ * saves verdicts-<name>.json, which score.ts takes with --reader.
  */
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -9,31 +14,84 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { z } from 'zod';
 
+import type { ModelFeature } from '#app/lib/ai/contracts';
 import { LANGS, type Lang } from '#app/lib/lang';
-import { must, parseFlags } from './args';
+import { must, one, parseFlags } from './args';
 import { blindSchema, type Blind } from './blind';
+import { FEATURES } from './items';
+import { JOBS } from './judge';
+import { readerPage } from './read-page';
 
-export interface Screen {
+/** One output of one blind export. The saved file has one answer for each. */
+export interface Place {
   n: number;
   letter: 'A' | 'B';
   /** Only for a talk: which turn the judged partner line answers, from 0. */
   line?: number;
-  help: string;
+}
+
+/** A sentence, its translation and the matched parts as [words of the sentence, words of the translation]. */
+export interface Matched {
+  text: string;
+  translation: string;
+  parts: [string, string][];
+}
+
+export interface Screen {
+  places: Place[];
   given: string;
   output: string;
+  /** Only for explain-sentence, which is shown as the app shows it. */
+  matched?: Matched;
+}
+
+export interface Selection {
+  feature: ModelFeature;
+  lang: Lang;
+  source: Lang | null;
 }
 
 type Item = Blind['items'][number];
 type Turn = Exclude<NonNullable<Item['A']>, string>[number];
+
+const HAS_SOURCE = {
+  'explain-sentence': true,
+  'more-examples': false,
+  talk: false,
+  translate: true,
+} as const satisfies Record<ModelFeature, boolean>;
 
 /** A silent partner leaves only the learner's line in the dialogue. */
 function spoken({ learner, partner }: Turn): string[] {
   return partner === null ? [`Learner: ${learner}`] : [`Learner: ${learner}`, `Partner: ${partner}`];
 }
 
-function screensOfContent(item: Item, letter: 'A' | 'B', help: string): Screen[] {
+/** "German: a sentence" without its label. */
+function unlabelled(line: string, n: number): string {
+  const at = line.indexOf(': ');
+  if (at < 0) throw new Error(`Item ${n} has a line without a language: ${line}`);
+  return line.slice(at + 2);
+}
+
+function partOf(line: string, n: number): [string, string] {
+  const at = line.indexOf(' = ');
+  if (at < 0) throw new Error(`Item ${n} has a part without " = ": ${line}`);
+  return [line.slice(0, at), line.slice(at + 3)];
+}
+
+function matchedOf(n: number, given: string, output: string): Matched {
+  const [text, translation, ...rest] = given.split('\n');
+  if (translation === undefined || rest.length > 0) throw new Error(`Item ${n} needs a sentence and a translation.`);
+  return {
+    text: unlabelled(text, n),
+    translation: unlabelled(translation, n),
+    parts: output.split('\n').map((line) => partOf(line, n)),
+  };
+}
+
+function screensOfContent(item: Item, letter: 'A' | 'B'): Screen[] {
   const content = item[letter];
-  const { n, given } = item;
+  const { n, feature, given } = item;
   if (content === null || content === undefined) return [];
   if (Array.isArray(content)) {
     if (!(given instanceof Object)) throw new Error(`Item ${n} has turns and no card.`);
@@ -42,139 +100,84 @@ function screensOfContent(item: Item, letter: 'A' | 'B', help: string): Screen[]
       if (turn.partner === null) return [];
       const before = content.slice(0, line).flatMap((earlier) => spoken(earlier));
       const dialogue = [`Partner: ${given.opening}`, ...before, `Learner: ${turn.learner}`];
-      return [{ n, letter, line, help, given: [...card, ...dialogue].join('\n'), output: turn.partner }];
+      return [{ places: [{ n, letter, line }], given: [...card, ...dialogue].join('\n'), output: turn.partner }];
     });
   }
   if (given instanceof Object) throw new Error(`Item ${n} has a card and no turns.`);
-  return [{ n, letter, help, given, output: content }];
+  const screen = { places: [{ n, letter }], given, output: content };
+  if (feature !== 'explain-sentence') return [screen];
+  return [{ ...screen, matched: matchedOf(n, given, content) }];
+}
+
+function assertOwnNumbers(blinds: readonly Blind[]): void {
+  const seen = new Set<number>();
+  for (const { n } of blinds.flatMap((blind) => blind.items)) {
+    if (seen.has(n)) throw new Error(`Two blind files have an item ${n}. Export again with blind.ts --first.`);
+    seen.add(n);
+  }
+}
+
+/** Equal screens become one with all places. Screens of one "given" stand together, in the order of the export. */
+function merged(screens: readonly Screen[]): Screen[] {
+  const groups = new Map<string, Map<string, Screen>>();
+  for (const screen of screens) {
+    const group = groups.get(screen.given) ?? new Map<string, Screen>();
+    groups.set(screen.given, group);
+    const known = group.get(screen.output);
+    if (known === undefined) {
+      group.set(screen.output, screen);
+      continue;
+    }
+    // The screens are made by this run of screensOf, so nobody else holds them.
+    known.places.push(...screen.places);
+  }
+  return [...groups.values()].flatMap((group) => Array.from(group.values()));
 }
 
 /** A refused output has nothing to judge and gets no screen. */
-export function screensOf(blind: Blind, lang: Lang): Screen[] {
-  return blind.items
-    .filter((item) => item.target === lang)
-    .flatMap((item) => {
-      const help = blind.instructions.features[item.feature] ?? '';
-      return (['A', 'B'] as const).flatMap((letter) => screensOfContent(item, letter, help));
-    });
+export function screensOf(blinds: readonly Blind[], { feature, lang, source }: Selection): Screen[] {
+  assertOwnNumbers(blinds);
+  const screens = blinds
+    .flatMap((blind) => blind.items)
+    .filter((item) => item.feature === feature && item.target === lang && item.source === source)
+    .flatMap((item) => (['A', 'B'] as const).flatMap((letter) => screensOfContent(item, letter)));
+  return merged(screens);
 }
 
-/** JSON inside a script tag: without "<" no text can end the tag or open another. */
-export function embed(json: string): string {
-  return json.replace(/</g, '\\u003c');
+/** "parts-de-from-en", the name of the page and of the file it saves. */
+export function pageName({ feature, lang, source }: Selection): string {
+  return [JOBS[feature], lang, ...(source === null ? [] : ['from', source])].join('-');
 }
 
-export function readerPage(opts: { screens: readonly Screen[]; lang: Lang; id: string }): string {
-  const data = embed(JSON.stringify({ screens: opts.screens, lang: opts.lang, store: `kenning-read-${opts.id}` }));
-  return `<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Reading, ${opts.lang}</title>
-<style>
-body { font: 17px/1.45 system-ui, sans-serif; max-width: 40rem; margin: 0 auto; padding: 1rem; color: #111; background: #fff; }
-pre { font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; border: 1px solid #999; padding: .75rem; }
-#output { border: 2px solid #111; font-size: 1.15rem; }
-button { font: inherit; padding: .75rem 1rem; border: 1px solid #111; background: #fff; color: #111; }
-button[aria-pressed="true"] { background: #111; color: #fff; }
-.row { display: flex; flex-wrap: wrap; gap: .5rem; margin: .75rem 0; }
-input, textarea { font: inherit; width: 100%; box-sizing: border-box; padding: .5rem; border: 1px solid #111; }
-progress { width: 100%; }
-p.help { color: #444; font-size: .95rem; }
-</style>
-</head>
-<body>
-<label>Your name<input id="reader" autocomplete="name"></label>
-<p id="count"></p><progress id="bar" value="0"></progress>
-<p class="help" id="help"></p>
-<pre id="given"></pre>
-<pre id="output"></pre>
-<div class="row">
-<button data-verdict="fine">1 fine</button>
-<button data-verdict="misfit">2 does not fit</button>
-<button data-verdict="wrong">3 wrong</button>
-</div>
-<label>Note<textarea id="note" rows="2"></textarea></label>
-<div class="row"><button id="back">Back</button><button id="next">Next</button><button id="save">Save the file</button></div>
-<script type="application/json" id="data">${data}</script>
-<script>
-const { screens, lang, store } = JSON.parse(document.getElementById('data').textContent);
-const element = (id) => document.getElementById(id);
-const kept = JSON.parse(localStorage.getItem(store) || '{"reader":"","at":0,"answers":{}}');
-const keyOf = (screen) => [screen.n, screen.letter, screen.line ?? ''].join(':');
-const keep = () => localStorage.setItem(store, JSON.stringify(kept));
-function show() {
-  const screen = screens[kept.at];
-  if (!screen) { element('given').textContent = 'No outputs for this language.'; return; }
-  const answer = kept.answers[keyOf(screen)];
-  element('help').textContent = screen.help;
-  element('given').textContent = screen.given;
-  element('output').textContent = screen.output;
-  element('note').value = answer?.note ?? '';
-  const done = screens.filter((other) => kept.answers[keyOf(other)]?.verdict).length;
-  element('count').textContent = (kept.at + 1) + ' of ' + screens.length + ', ' + done + ' judged';
-  element('bar').max = screens.length;
-  element('bar').value = done;
-  for (const button of document.querySelectorAll('[data-verdict]')) button.setAttribute('aria-pressed', String(button.dataset.verdict === answer?.verdict));
-}
-function move(step) { kept.at = Math.min(screens.length - 1, Math.max(0, kept.at + step)); keep(); show(); window.scrollTo(0, 0); }
-function judge(verdict) {
-  const screen = screens[kept.at];
-  if (!screen) return;
-  kept.answers[keyOf(screen)] = { verdict, note: element('note').value };
-  move(1);
-}
-element('note').addEventListener('input', () => {
-  const answer = screens[kept.at] && kept.answers[keyOf(screens[kept.at])];
-  const screen = screens[kept.at];
-  if (!screen) return;
-  kept.answers[keyOf(screen)] = { verdict: answer?.verdict ?? null, note: element('note').value };
-  keep();
-});
-element('reader').value = kept.reader;
-element('reader').addEventListener('input', () => { kept.reader = element('reader').value; keep(); });
-for (const button of document.querySelectorAll('[data-verdict]')) button.addEventListener('click', () => judge(button.dataset.verdict));
-element('back').addEventListener('click', () => move(-1));
-element('next').addEventListener('click', () => move(1));
-document.addEventListener('keydown', (event) => {
-  if (event.target.matches('input, textarea')) return;
-  const verdict = { 1: 'fine', 2: 'misfit', 3: 'wrong' }[event.key];
-  if (verdict) judge(verdict);
-});
-element('save').addEventListener('click', () => {
-  if (!kept.reader.trim()) { alert('Write your name first.'); return; }
-  const answers = screens.flatMap((screen) => {
-    const answer = kept.answers[keyOf(screen)];
-    if (!answer?.verdict) return [];
-    const { n, letter, line } = screen;
-    return [{ n, letter, line, verdict: answer.verdict, note: answer.note }];
-  });
-  const file = { reader: kept.reader.trim(), readAt: new Date().toISOString().slice(0, 10), lang, answers };
-  const link = document.createElement('a');
-  link.href = URL.createObjectURL(new Blob([JSON.stringify(file, null, 1)], { type: 'application/json' }));
-  link.download = 'reader-' + lang + '.json';
-  link.click();
-  URL.revokeObjectURL(link.href);
-});
-show();
-</script>
-</body>
-</html>
-`;
+export function selectionOf(flags: Map<string, string[]>): Selection {
+  const feature = z.enum(FEATURES).parse(must(flags, 'feature'));
+  const lang = z.enum(LANGS).parse(must(flags, 'lang'));
+  const from = one(flags, 'from');
+  if (HAS_SOURCE[feature] && from === undefined) throw new Error(`--from is needed for ${feature}.`);
+  if (!HAS_SOURCE[feature] && from !== undefined) throw new Error(`--from does not go with ${feature}.`);
+  return { feature, lang, source: from === undefined ? null : z.enum(LANGS).parse(from) };
 }
 
 function write(argv: readonly string[]): void {
-  const flags = parseFlags(argv, ['blind', 'lang', 'out']);
-  const text = readFileSync(must(flags, 'blind'), 'utf8');
-  const lang = z.enum(LANGS).parse(must(flags, 'lang'));
+  const flags = parseFlags(argv, ['blind', 'feature', 'lang', 'from', 'out']);
+  const paths = flags.get('blind') ?? [];
+  if (paths.length === 0) throw new Error('--blind is needed.');
+  const texts = paths.map((path) => readFileSync(path, 'utf8'));
+  const blinds = texts.map((text) => blindSchema.parse(JSON.parse(text)));
+  const selection = selectionOf(flags);
   const out = must(flags, 'out');
-  const screens = screensOf(blindSchema.parse(JSON.parse(text)), lang);
-  // Another blind file has other numbers, so its answers are kept apart.
-  const id = createHash('sha256').update(text).update(lang).digest('hex').slice(0, 16);
+  const screens = screensOf(blinds, selection);
+  const name = pageName(selection);
+  if (screens.length === 0) throw new Error(`No outputs for ${name} in these blind files.`);
+  // Other blind files have other numbers, so their answers are kept apart.
+  const id = createHash('sha256')
+    .update(JSON.stringify([texts, selection]))
+    .digest('hex')
+    .slice(0, 16);
+  const help = blinds.map((blind) => blind.instructions.features[selection.feature]).find((text) => text !== undefined);
   mkdirSync(out, { recursive: true });
-  const path = join(out, `read-${lang}.html`);
-  writeFileSync(path, readerPage({ screens, lang, id }));
+  const path = join(out, `read-${name}.html`);
+  writeFileSync(path, readerPage({ ...selection, screens, name, id, help: help ?? '' }));
   console.log(`${screens.length} screens in ${path}`);
 }
 
