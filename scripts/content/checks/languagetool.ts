@@ -133,6 +133,9 @@ function checkLanguage(list: readonly Sentence[], codes: readonly string[], name
   // with the same word" only means that the sentences were checked in one file.
   const inAll = first
     .filter((match) => match.issueType !== 'style')
+    // A coherency rule compares spellings across the whole text ("yogurt" here, "yoghurt" there). These are
+    // unrelated sentences, and both spellings are right.
+    .filter((match) => !match.rule.endsWith('_COHERENCY'))
     .filter((match) => others.every((matches) => matches.some((other) => other.offset === match.offset)));
   const reported = new Set<string>();
   for (const match of inAll) {

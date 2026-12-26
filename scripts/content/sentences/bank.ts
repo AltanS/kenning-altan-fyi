@@ -13,7 +13,9 @@ import { topicProblem } from './topics';
 export const ISO3 = { en: 'eng', de: 'deu', tr: 'tur', es: 'spa' } as const satisfies Record<Lang, string>;
 
 /** Enough sentences of one concept to vary a gap, few enough to keep the pack small. */
-export const PER_CONCEPT = 5;
+export const PER_CONCEPT = 8;
+/** The size of one bank file. The app loads it whole. */
+export const MAX_BYTES = 1_200_000;
 
 type Licence = 'CC BY 2.0 FR' | 'CC0 1.0';
 
@@ -42,6 +44,7 @@ export interface BankInput {
   names: readonly string[];
   exports: Exports;
   perConcept?: number;
+  maxBytes?: number;
 }
 
 interface Candidate {
@@ -140,21 +143,39 @@ function compareSentences(a: { id: string; text: string }, b: { id: string; text
   return a.text.length - b.text.length || Number(a.id) - Number(b.id);
 }
 
+/** The file as it is written: one row to a line. */
+export function bankFile(rows: readonly SentenceRow[]): string {
+  return rows.map((row) => `${JSON.stringify(row)}\n`).join('');
+}
+
+/**
+ * Breadth first over the rows, shortest first: every concept gets its first sentence before any gets its
+ * second, up to perConcept each or until the file is full. A row also counts for its other concepts, so a
+ * frequent word ("I", "is") ends up in far more rows than that.
+ */
+function choose(sorted: readonly SentenceRow[], { perConcept, maxBytes }: { perConcept: number; maxBytes: number }): SentenceRow[] {
+  const used = new Map<string, number>();
+  const taken = new Set<SentenceRow>();
+  let bytes = 0;
+  for (let level = 0; level < perConcept; level += 1) {
+    for (const row of sorted) {
+      if (taken.has(row) || row.concepts.every((id) => (used.get(id) ?? 0) > level)) continue;
+      bytes += Buffer.byteLength(bankFile([row]));
+      if (bytes > maxBytes) return sorted.filter((other) => taken.has(other));
+      taken.add(row);
+      for (const id of row.concepts) used.set(id, (used.get(id) ?? 0) + 1);
+    }
+  }
+  return sorted.filter((row) => taken.has(row));
+}
+
 export async function buildBank(input: BankInput): Promise<SentenceRow[]> {
-  const { lang, exports, perConcept = PER_CONCEPT } = input;
+  const { lang, exports, perConcept = PER_CONCEPT, maxBytes = MAX_BYTES } = input;
   const all = await candidates(input);
   const pairs = await pairsOf(new Set(all.map((candidate) => candidate.id)), lang, exports);
-  const used = new Map<string, number>();
-  const chosen = all
-    .filter((candidate) => pairs.has(candidate.id))
-    .toSorted(compareSentences)
-    .filter((candidate) => {
-      if (candidate.concepts.every((id) => (used.get(id) ?? 0) >= perConcept)) return false;
-      for (const id of candidate.concepts) used.set(id, (used.get(id) ?? 0) + 1);
-      return true;
-    });
-  const free = await cc0Among(new Set(chosen.map((candidate) => candidate.id)), lang, exports);
-  return chosen.map(({ id, text, author, concepts }) => ({
+  const sorted = all.filter((candidate) => pairs.has(candidate.id)).toSorted(compareSentences);
+  const free = await cc0Among(new Set(sorted.map((candidate) => candidate.id)), lang, exports);
+  const rows = sorted.map(({ id, text, author, concepts }): SentenceRow => ({
     id,
     lang,
     text,
@@ -163,4 +184,5 @@ export async function buildBank(input: BankInput): Promise<SentenceRow[]> {
     concepts,
     pairs: (pairs.get(id) ?? []).map((origin) => ({ lang: origin.lang, id: origin.id, text: origin.text, author: origin.author, licence: origin.licence })),
   }));
+  return choose(rows, { perConcept, maxBytes });
 }
