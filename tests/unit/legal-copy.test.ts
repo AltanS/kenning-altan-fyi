@@ -12,7 +12,8 @@
  *      required and each search went to the server. Both were true sentences
  *      for months, so an old branch or an old translation brings them back
  *      easily. The other way round is as wrong: a sentence that says an account
- *      changes nothing.
+ *      changes nothing. The public questions and the old AI routes are part of
+ *      this: they ended in the same month.
  *   3. Nothing commercial, and no promise of encryption. Payment was scrapped on
  *      2026-09-01, and M191/04 deleted every sentence that said the server could
  *      not read the personal data, because it can.
@@ -52,7 +53,9 @@ const REQUIRED_CLAIMS: readonly Claim[] = [
   { claim: 'the text a reader types is part of that copy', pattern: /includes the text you type/i },
   { claim: 'words from before the sign-in are copied too', pattern: /before you signed in is copied/i },
   { claim: 'signing out leaves the words on the device', pattern: /signing out does not delete/i },
-  { claim: 'the next account takes over what a deleted account left', pattern: /next account that signs in/i },
+  { claim: 'the next account is asked about what a deleted account left', pattern: /next account that signs in[^.]*is asked/i },
+  { claim: 'an old tab can still store something', pattern: /tab that still runs the old app can still store/i },
+  { claim: 'nothing is published any more', pattern: /nothing new is published/i },
   { claim: 'the access log holds the IP address', pattern: /access log: your ip address/i },
   { claim: 'an old link sends its word', pattern: /old app can hold a word in the address/i },
   { claim: 'the legal bases are named', pattern: /art\. 6\(1\)\(f\) gdpr[^]*art\. 6\(1\)\(b\) gdpr/i },
@@ -72,7 +75,9 @@ const REQUIRED_GERMAN_CLAIMS: readonly Claim[] = [
   { claim: 'the synced copy is readable by the operator', pattern: /lesbares JSON\. Wir können diese Daten lesen/i },
   { claim: 'the text a reader types is part of that copy', pattern: /Dazu gehört der Text, den Sie eingeben/i },
   { claim: 'signing out leaves the words on the device', pattern: /Beim Abmelden werden Ihre Wörter nicht vom Gerät gelöscht/i },
-  { claim: 'the next account takes over what a deleted account left', pattern: /das nächste Konto/i },
+  { claim: 'the next account is asked about what a deleted account left', pattern: /das nächste Konto[^.]*wird gefragt/i },
+  { claim: 'an old tab can still store something', pattern: /Tab, in dem noch die alte App läuft, kann dort weiterhin/i },
+  { claim: 'nothing is published any more', pattern: /nichts Neues veröffentlicht/i },
   { claim: 'an old link sends its word', pattern: /alten App können ein Wort in der Adresse/i },
   { claim: 'the legal bases are named', pattern: /Buchst\. f DSGVO[^]*Buchst\. b DSGVO/i },
   { claim: 'no person checked the course', pattern: /Kein Mensch hat sie geprüft/i },
@@ -83,7 +88,7 @@ const FORBIDDEN = /stripe|subscription|refund|pricing|paid plan|encrypt|verschl�
 
 /** What was true of the old app and is false now, in either language. */
 const OUTDATED =
-  /account is required|needs? a free account|signing out clears|as plaintext|Konto ist erforderlich|kostenloses Konto|Abmelden entfernt|im Klartext an/i;
+  /account is required|needs? a free account|signing out clears|as plaintext|vote on public questions|still answers the interfaces|Konto ist erforderlich|kostenloses Konto|Abmelden entfernt|im Klartext an|über öffentliche Fragen abstimmen|beantwortet die Schnittstellen/i;
 
 /** German legal copy says Sie. */
 const INFORMAL_GERMAN = /(?<!\p{L})(du|dich|dir|dein\p{L}*|versuch|schreibe)(?!\p{L})/iu;
@@ -152,6 +157,8 @@ describe('legal copy', () => {
     assert.ok(!FORBIDDEN.test('the service is free of charge'));
     assert.ok(OUTDATED.test('An account is required. You can open the home page without one.'));
     assert.ok(OUTDATED.test('Ein Konto ist erforderlich.'));
+    assert.ok(OUTDATED.test('You can vote on public questions and report them.'));
+    assert.ok(OUTDATED.test('Sie können über öffentliche Fragen abstimmen.'));
     assert.ok(INFORMAL_GERMAN.test('Was du eingibst, erreicht unseren Server.'));
     assert.ok(!INFORMAL_GERMAN.test('Das Individuum und die Direktion.'));
     assert.equal(claimsOfAPersonsCheck('A person has checked every course. No person has checked it.').length, 1);
