@@ -20,9 +20,6 @@ importers:
       '@fontsource-variable/victor-mono':
         specifier: ^5.2.8
         version: 5.3.0
-      '@litert-lm/core':
-        specifier: 0.21.0
-        version: 0.21.0
       '@paralleldrive/cuid2':
         specifier: ^2.3.1
         version: 2.3.1
@@ -86,9 +83,6 @@ importers:
       '@sprqvntrs/workflows':
         specifier: ^0.2.5
         version: 0.2.5(drizzle-orm@0.39.3(@types/pg@8.23.1)(pg@8.23.0))(pg@8.23.0)
-      '@wllama/wllama':
-        specifier: 4.1.0
-        version: 4.1.0
       bcryptjs:
         specifier: ^3.0.3
         version: 3.0.3
@@ -186,6 +180,9 @@ importers:
         specifier: ^4.1.13
         version: 4.4.3
     devDependencies:
+      '@litert-lm/core':
+        specifier: 0.21.0
+        version: 0.21.0
       '@oxlint/plugins':
         specifier: 1.78.0
         version: 1.78.0
@@ -219,6 +216,9 @@ importers:
       '@types/react-dom':
         specifier: 19.2.3
         version: 19.2.3(@types/react@19.2.18)
+      '@wllama/wllama':
+        specifier: 4.1.0
+        version: 4.1.0
       concurrently:
         specifier: ^9.2.1
         version: 9.2.4
