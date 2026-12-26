@@ -35,7 +35,6 @@
       ],
       "de": [
         "Wie viel Uhr ist es?",
-        "Wieviel Uhr ist es?",
         "Wie viel Uhr haben wir?",
         "Können Sie mir sagen, wie spät es ist?",
         "Kannst du mir sagen, wie spät es ist?"
@@ -73,7 +72,7 @@
       ],
       "es": [
         {
-          "text": "¿Qué día de la semana es hoy?"
+          "text": "¿Qué día es hoy?"
         }
       ],
       "tr": [
@@ -96,7 +95,8 @@
       ],
       "es": [
         "¿Hoy qué día de la semana es?",
-        "¿En qué día de la semana estamos?"
+        "¿En qué día de la semana estamos?",
+        "¿Qué día de la semana es hoy?"
       ],
       "tr": [
         "Bugün haftanın hangi günü?",
@@ -163,12 +163,57 @@
     "texts": {
       "en": [
         {
-          "text": "What time does it start?"
+          "text": "When does it start?"
         }
       ],
       "de": [
         {
           "text": "Wann fängt es an?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Cuándo empieza?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Ne zaman başlıyor?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "When does it begin?",
+        "When is it starting?"
+      ],
+      "de": [
+        "Wann geht es los?",
+        "Wann beginnt es?",
+        "Wann geht's los?"
+      ],
+      "es": [
+        "¿Cuándo comienza?",
+        "¿Y cuándo empieza?"
+      ],
+      "tr": [
+        "Ne zaman başlayacak?",
+        "Ne zaman başlar?"
+      ]
+    }
+  },
+  {
+    "id": "time.what-time-does-it-start",
+    "topic": "time",
+    "texts": {
+      "en": [
+        {
+          "text": "What time does it start?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Um wie viel Uhr fängt es an?"
         }
       ],
       "es": [
@@ -184,28 +229,20 @@
     },
     "also": {
       "en": [
-        "When does it start?",
-        "When does it begin?",
         "What time does it begin?",
         "What time is it starting?"
       ],
       "de": [
-        "Um wie viel Uhr fängt es an?",
-        "Wann geht es los?",
-        "Wann beginnt es?",
-        "Wann geht's los?",
-        "Um wie viel Uhr beginnt es?"
+        "Um wie viel Uhr beginnt es?",
+        "Um wie viel Uhr geht es los?"
       ],
       "es": [
-        "¿Cuándo empieza?",
         "¿A qué hora comienza?",
-        "¿Cuándo comienza?"
+        "¿Y a qué hora empieza?"
       ],
       "tr": [
         "Kaçta başlıyor?",
-        "Ne zaman başlıyor?",
-        "Saat kaçta başlayacak?",
-        "Ne zaman başlayacak?"
+        "Saat kaçta başlayacak?"
       ]
     }
   },
@@ -287,30 +324,65 @@
     },
     "also": {
       "en": [
-        "When shall we meet?",
         "What time should we meet?",
-        "When should we meet?",
-        "What time are we meeting?",
-        "When are we meeting?"
+        "What time are we meeting?"
       ],
       "de": [
-        "Wann treffen wir uns?",
-        "Wann sollen wir uns treffen?",
         "Um wie viel Uhr sollen wir uns treffen?",
-        "Wann wollen wir uns treffen?"
+        "Um wie viel Uhr wollen wir uns treffen?"
       ],
       "es": [
-        "¿Cuándo quedamos?",
         "¿A qué hora nos vemos?",
-        "¿Cuándo nos vemos?",
         "¿A qué hora nos encontramos?"
       ],
       "tr": [
         "Kaçta buluşalım?",
-        "Ne zaman buluşalım?",
         "Saat kaçta buluşuyoruz?",
-        "Ne zaman buluşuyoruz?",
         "Kaçta buluşuyoruz?"
+      ]
+    }
+  },
+  {
+    "id": "time.when-shall-we-meet",
+    "topic": "time",
+    "texts": {
+      "en": [
+        {
+          "text": "When shall we meet?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Wann treffen wir uns?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Cuándo quedamos?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Ne zaman buluşalım?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "When should we meet?",
+        "When are we meeting?"
+      ],
+      "de": [
+        "Wann sollen wir uns treffen?",
+        "Wann wollen wir uns treffen?"
+      ],
+      "es": [
+        "¿Cuándo nos vemos?",
+        "¿Cuándo nos encontramos?"
+      ],
+      "tr": [
+        "Ne zaman buluşuyoruz?",
+        "Ne zaman buluşacağız?"
       ]
     }
   },
@@ -320,7 +392,7 @@
     "texts": {
       "en": [
         {
-          "text": "Is tomorrow okay for you?"
+          "text": "Does tomorrow work for you?"
         }
       ],
       "de": [
@@ -358,9 +430,7 @@
       "en": [
         "Does tomorrow suit you?",
         "Is tomorrow good for you?",
-        "Does tomorrow work for you?",
-        "Would tomorrow suit you?",
-        "Is tomorrow OK for you?"
+        "Would tomorrow suit you?"
       ],
       "de": [
         "Passt dir morgen?",
@@ -631,9 +701,7 @@
       ],
       "es": [
         "Voy con prisa.",
-        "Tengo apuro.",
-        "Estoy apurado.",
-        "Estoy apurada."
+        "Llevo prisa."
       ],
       "tr": [
         "Benim acelem var.",
@@ -803,8 +871,7 @@
       "en": [
         "When are you coming back?",
         "When will you come back?",
-        "When are you back?",
-        "What time will you be back?"
+        "When are you back?"
       ],
       "de": [
         "Wann bist du wieder da?",
@@ -814,18 +881,15 @@
         "Wann sind Sie zurück?"
       ],
       "es": [
-        "¿A qué hora vuelves?",
         "¿Cuándo volverás?",
         "¿Cuándo regresas?",
-        "¿Cuándo volvéis?",
-        "¿A qué hora vas a volver?"
+        "¿Cuándo volvéis?"
       ],
       "tr": [
         "Ne zaman dönüyorsun?",
         "Ne zaman dönüyorsunuz?",
         "Ne zaman geri döneceksin?",
-        "Ne zaman geri geleceksin?",
-        "Kaçta döneceksin?"
+        "Ne zaman geri geleceksin?"
       ]
     }
   },
@@ -871,33 +935,23 @@
     },
     "also": {
       "en": [
-        "What time are you coming?",
         "When will you come?",
         "When will you be here?",
-        "When will you get here?",
-        "What time will you be here?"
+        "When will you get here?"
       ],
       "de": [
-        "Um wie viel Uhr kommst du?",
         "Wann bist du da?",
         "Wann sind Sie da?",
-        "Wann kommst du denn?",
-        "Um wie viel Uhr kommen Sie?"
+        "Wann kommst du denn?"
       ],
       "es": [
-        "¿A qué hora vienes?",
         "¿Cuándo vas a venir?",
         "¿Cuándo venís?",
-        "¿Cuándo llegas?",
-        "¿A qué hora llegas?"
+        "¿Cuándo llegas?"
       ],
       "tr": [
         "Ne zaman geleceksin?",
-        "Ne zaman geleceksiniz?",
-        "Kaçta geliyorsun?",
-        "Saat kaçta geliyorsun?",
-        "Kaçta geleceksin?",
-        "Saat kaçta geleceksiniz?"
+        "Ne zaman geleceksiniz?"
       ]
     }
   },
@@ -1098,7 +1152,6 @@
       "en": [
         "When is your birthday?",
         "What date is your birthday?",
-        "What day is your birthday?",
         "When do you have your birthday?"
       ],
       "de": [
@@ -1108,9 +1161,7 @@
       ],
       "es": [
         "¿Cuándo cumples años?",
-        "¿Cuándo cumple años usted?",
-        "¿Qué día es tu cumpleaños?",
-        "¿Qué día cumples años?"
+        "¿Cuándo cumple años usted?"
       ],
       "tr": [
         "Senin doğum günün ne zaman?",

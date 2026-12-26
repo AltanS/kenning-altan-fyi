@@ -262,7 +262,7 @@
       ],
       "de": [
         {
-          "text": "Es gab einen Unfall."
+          "text": "Es ist ein Unfall passiert."
         }
       ],
       "es": [
@@ -279,17 +279,13 @@
     "also": {
       "en": [
         "There has been an accident.",
-        "There was an accident.",
         "An accident has happened."
       ],
       "de": [
-        "Hier gab es einen Unfall.",
         "Es hat einen Unfall gegeben.",
-        "Es ist ein Unfall passiert.",
         "Hier ist ein Unfall passiert."
       ],
       "es": [
-        "Hubo un accidente.",
         "Ha ocurrido un accidente.",
         "Aquí ha habido un accidente."
       ],
@@ -328,7 +324,7 @@
     "also": {
       "en": [
         "There is a fire!",
-        "Something's on fire!"
+        "Fire, fire!"
       ],
       "de": [
         "Hier brennt es!",
@@ -358,7 +354,7 @@
       ],
       "de": [
         {
-          "text": "Gibt es hier einen Arzt?"
+          "text": "Ist hier ein Arzt?"
         }
       ],
       "es": [
@@ -375,18 +371,15 @@
     "also": {
       "en": [
         "Is anyone here a doctor?",
-        "Is there a doctor around?",
         "Is anybody here a doctor?"
       ],
       "de": [
-        "Ist hier ein Arzt?",
         "Ist hier irgendwo ein Arzt?",
-        "Ist jemand hier Arzt?"
+        "Ist hier jemand Arzt?"
       ],
       "es": [
         "¿Hay un médico aquí?",
-        "¿Hay algún médico?",
-        "¿Hay un médico por aquí?"
+        "¿Hay algún médico?"
       ],
       "tr": [
         "Burada bir doktor var mı?",
@@ -430,8 +423,7 @@
       "de": [
         "Ich kriege schlecht Luft.",
         "Ich kann schlecht atmen.",
-        "Ich habe Probleme beim Atmen.",
-        "Ich bekomme kaum Luft."
+        "Ich habe Probleme beim Atmen."
       ],
       "es": [
         "Respiro con dificultad.",
@@ -523,25 +515,19 @@
     "also": {
       "en": [
         "I need to see a doctor.",
-        "I have to see a doctor.",
-        "I need to go to the doctor."
+        "I need a doctor, please."
       ],
       "de": [
-        "Ich muss zum Arzt.",
         "Ich brauche ärztliche Hilfe.",
-        "Ich muss zu einem Arzt."
+        "Ich brauche bitte einen Arzt."
       ],
       "es": [
         "Necesito ver a un médico.",
-        "Tengo que ir al médico.",
-        "Necesito ir al médico."
+        "Necesito un doctor."
       ],
       "tr": [
         "Bana doktor lazım.",
-        "Doktora gitmem lazım.",
-        "Doktora görünmem lazım.",
-        "Bir doktora ihtiyacım var.",
-        "Doktora gitmem gerekiyor."
+        "Bir doktora ihtiyacım var."
       ]
     }
   },
@@ -804,8 +790,9 @@
         "Me duele la barriga.",
         "Tengo dolor de barriga.",
         "Tengo dolor de tripa.",
-        "Me duele el vientre.",
-        "Me duele la panza."
+        "Me duele la panza.",
+        "Me duele el estómago.",
+        "Tengo dolor de estómago."
       ],
       "tr": [
         "Benim karnım ağrıyor.",
@@ -902,8 +889,7 @@
         "Ich habe Halsweh."
       ],
       "es": [
-        "Tengo dolor de garganta.",
-        "Tengo la garganta irritada."
+        "Tengo dolor de garganta."
       ],
       "tr": [
         "Benim boğazım ağrıyor.",
@@ -965,7 +951,7 @@
     "texts": {
       "en": [
         {
-          "text": "I have a temperature."
+          "text": "I have a fever."
         }
       ],
       "de": [
@@ -987,21 +973,19 @@
     "also": {
       "en": [
         "I've got a temperature.",
-        "I have a fever.",
         "I've got a fever.",
-        "I'm running a temperature."
+        "I'm running a temperature.",
+        "I have a temperature."
       ],
       "de": [
-        "Ich hab Fieber.",
-        "Ich habe erhöhte Temperatur."
+        "Ich hab Fieber."
       ],
       "es": [
         "Yo tengo fiebre.",
-        "Me ha subido la fiebre."
+        "Estoy con fiebre."
       ],
       "tr": [
-        "Benim ateşim var.",
-        "Ateşim çıktı."
+        "Benim ateşim var."
       ]
     }
   },
@@ -1145,7 +1129,9 @@
       "es": [
         "Todo me da vueltas.",
         "Me da vueltas todo.",
-        "La cabeza me da vueltas."
+        "La cabeza me da vueltas.",
+        "Estoy mareado.",
+        "Estoy mareada."
       ],
       "tr": [
         "Benim başım dönüyor.",
@@ -1558,7 +1544,6 @@
     "also": {
       "en": [
         "I feel better.",
-        "I'm better now.",
         "I feel better now.",
         "I'm feeling better now."
       ],
@@ -1611,24 +1596,18 @@
     },
     "also": {
       "en": [
-        "I can't get to sleep.",
-        "I can't fall asleep.",
         "I'm not able to sleep."
       ],
       "de": [
-        "Ich kann nicht einschlafen.",
         "Ich kriege kein Auge zu."
       ],
       "es": [
         "No consigo dormir.",
-        "No me puedo dormir.",
-        "No logro dormir.",
-        "No consigo dormirme."
+        "No logro dormir."
       ],
       "tr": [
         "Ben uyuyamıyorum.",
-        "Bir türlü uyuyamıyorum.",
-        "Uyku tutmuyor."
+        "Bir türlü uyuyamıyorum."
       ]
     }
   },
@@ -1849,8 +1828,7 @@
         "Where is the nearest pharmacy?",
         "Where's the nearest chemist's?",
         "Where is the nearest chemist?",
-        "Where's the closest pharmacy?",
-        "Where is the nearest drugstore?"
+        "Where's the closest pharmacy?"
       ],
       "de": [
         "Wo ist hier die nächste Apotheke?",
@@ -1865,6 +1843,99 @@
         "En yakın eczane ne tarafta?",
         "Buraya en yakın eczane nerede?",
         "En yakındaki eczane nerede?"
+      ]
+    }
+  },
+  {
+    "id": "pharmacy.where",
+    "topic": "body",
+    "texts": {
+      "en": [
+        {
+          "text": "Where's the pharmacy?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Wo ist die Apotheke?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Dónde está la farmacia?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Eczane nerede?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Where is the pharmacy?",
+        "Where's the chemist's?",
+        "Where is the chemist's?"
+      ],
+      "de": [
+        "Wo ist hier die Apotheke?",
+        "Wo finde ich die Apotheke?"
+      ],
+      "es": [
+        "¿Dónde queda la farmacia?"
+      ],
+      "tr": [
+        "Eczane ne tarafta?"
+      ]
+    }
+  },
+  {
+    "id": "pharmacy.near-here",
+    "topic": "body",
+    "texts": {
+      "en": [
+        {
+          "text": "Is there a pharmacy near here?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Gibt es hier in der Nähe eine Apotheke?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Hay una farmacia por aquí cerca?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Yakınlarda bir eczane var mı?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Is there a pharmacy nearby?",
+        "Is there a pharmacy around here?",
+        "Is there a chemist's near here?"
+      ],
+      "de": [
+        "Gibt es in der Nähe eine Apotheke?",
+        "Gibt es hier eine Apotheke in der Nähe?",
+        "Ist hier in der Nähe eine Apotheke?"
+      ],
+      "es": [
+        "¿Hay alguna farmacia por aquí cerca?",
+        "¿Hay una farmacia cerca?",
+        "¿Hay alguna farmacia cerca?",
+        "¿Hay una farmacia cerca de aquí?"
+      ],
+      "tr": [
+        "Yakınlarda eczane var mı?",
+        "Buralarda bir eczane var mı?",
+        "Buralarda eczane var mı?",
+        "Buraya yakın bir eczane var mı?"
       ]
     }
   },
@@ -1912,6 +1983,49 @@
         "En yakın hastane ne tarafta?",
         "Buraya en yakın hastane nerede?",
         "En yakındaki hastane nerede?"
+      ]
+    }
+  },
+  {
+    "id": "pharmacy.hospital",
+    "topic": "body",
+    "texts": {
+      "en": [
+        {
+          "text": "Where's the hospital?"
+        }
+      ],
+      "de": [
+        {
+          "text": "Wo ist das Krankenhaus?"
+        }
+      ],
+      "es": [
+        {
+          "text": "¿Dónde está el hospital?"
+        }
+      ],
+      "tr": [
+        {
+          "text": "Hastane nerede?"
+        }
+      ]
+    },
+    "also": {
+      "en": [
+        "Where is the hospital?",
+        "Excuse me, where's the hospital?"
+      ],
+      "de": [
+        "Wo ist hier das Krankenhaus?",
+        "Wo finde ich das Krankenhaus?"
+      ],
+      "es": [
+        "¿Dónde queda el hospital?"
+      ],
+      "tr": [
+        "Hastane ne tarafta?",
+        "Affedersiniz, hastane nerede?"
       ]
     }
   },
