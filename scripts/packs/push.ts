@@ -1,10 +1,11 @@
 /**
  * Copies a built pack folder to a folder on another machine, over ssh.
  *
- *   pnpm exec tsx scripts/packs/push.ts --from <folder> --to <user@host>:<absolute path> [--go] [--delete]
+ *   pnpm exec tsx scripts/packs/push.ts --from <folder> --to <user@host>:<absolute path> [--go] [--delete] [--without <id,id>]
  *
  * Without --go it only looks and says what it would do. --delete also removes published files that neither the new
- * manifest nor the one before it names. --reserve-gb (default 5) is the free space that other apps on that machine keep.
+ * manifest nor the one before it names. --without leaves packs out of the manifest there, such as the language models
+ * (6.8 GB) while no gate for them is open. --reserve-gb (default 5) is the free space that other apps on that machine keep.
  *
  * A file arrives under a ".part" name, is compared by sha256 there, and is renamed only then. manifest.json comes last,
  * so a reader never sees a manifest that names a file which is not there. A cut transfer goes on where it stopped.
@@ -69,6 +70,8 @@ export interface PushOptions {
   go: boolean;
   deleteOld: boolean;
   reserveBytes: number;
+  /** Ids of packs that the target does not get. */
+  without?: readonly string[];
   report: (line: string) => void;
 }
 
@@ -96,6 +99,16 @@ function filesOf(manifest: PackManifest): LocalFile[] {
   const unsafe = files.find((file) => !SAFE_NAME.test(file.name));
   if (unsafe !== undefined) throw new Error(`The manifest names a file that is not allowed: ${unsafe.name}`);
   return [...new Map(files.map((file) => [file.name, file])).values()];
+}
+
+/** The manifest without some packs. A wrong id, or a pack that another one needs, is an error and not a guess. */
+function leaveOut(manifest: PackManifest, without: readonly string[]): PackManifest {
+  const unknown = without.filter((id) => !manifest.packs.some((pack) => pack.id === id));
+  if (unknown.length > 0) throw new Error(`There is no pack with this id: ${unknown.join(', ')}`);
+  const packs = manifest.packs.filter((pack) => !without.includes(pack.id));
+  const broken = packs.filter((pack) => pack.requires.some((id) => without.includes(id)));
+  if (broken.length > 0) throw new Error(`These packs need one that is left out: ${broken.map((pack) => pack.id).join(', ')}`);
+  return { ...manifest, packs };
 }
 
 function readRemoteManifest(text: string, name: string): PackManifest {
@@ -184,10 +197,12 @@ export async function pushPacks(options: PushOptions): Promise<PushResult> {
   if (!posix.isAbsolute(dir) || posix.normalize(dir) === '/')
     throw new Error(`The target folder must be an absolute path and not the root: ${dir}`);
 
-  const text = await readFile(join(options.from, MANIFEST), 'utf8');
+  const whole = await readFile(join(options.from, MANIFEST), 'utf8');
   const local = await checkFolder(options.from);
   if (local.problems.length > 0) throw new Error(`The folder is not good: ${local.problems.join(', ')}`);
-  const manifest = readRemoteManifest(text, MANIFEST);
+  const { without = [] } = options;
+  const manifest = leaveOut(readRemoteManifest(whole, MANIFEST), without);
+  const text = without.length === 0 ? whole : JSON.stringify(manifest);
   const files = filesOf(manifest);
 
   const there = await listRemote(remote, dir);
@@ -260,6 +275,7 @@ async function main(): Promise<void> {
       to: { type: 'string' },
       go: { type: 'boolean', default: false },
       delete: { type: 'boolean', default: false },
+      without: { type: 'string', default: '' },
       ssh: { type: 'string', default: 'ssh' },
       'reserve-gb': { type: 'string', default: '5' },
     },
@@ -277,6 +293,7 @@ async function main(): Promise<void> {
     go: values.go,
     deleteOld: values.delete,
     reserveBytes: reserve * 1e9,
+    without: values.without.split(',').filter(Boolean),
     report: (line) => console.log(`[packs] ${line}`),
   });
 }

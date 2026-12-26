@@ -60,7 +60,7 @@ describe('scripts/packs/push.ts', () => {
     await writeFile(join(from, 'manifest.json'), JSON.stringify(manifest));
   }
 
-  const push = (changes: { go?: boolean; deleteOld?: boolean; reserveBytes?: number } = {}) =>
+  const push = (changes: { go?: boolean; deleteOld?: boolean; reserveBytes?: number; without?: string[] } = {}) =>
     pushPacks({ from, remote, dir, go: true, deleteOld: false, reserveBytes: 0, report: () => {}, ...changes });
   const there = async (): Promise<string[]> =>
     existsSync(dir) ? (await readdir(dir, { recursive: true })).toSorted() : [];
@@ -97,6 +97,24 @@ describe('scripts/packs/push.ts', () => {
     assert.equal(moves.length, 3);
     assert.match(moves.at(-1) ?? '', /manifest\.json'$/);
     assert.deepEqual((await push()).sent, []);
+  });
+
+  it('leaves packs out of the folder and of the manifest there', async () => {
+    const result = await push({ without: ['lm.0123abcd/loader.js'] });
+    assert.deepEqual(result.sent, ['a.11111111.model', 'manifest.json']);
+    const manifest = JSON.parse(await readFile(join(dir, 'manifest.json'), 'utf8'));
+    assert.deepEqual(manifest.packs.map((pack: { id: string }) => pack.id), ['a.11111111.model']);
+    assert.deepEqual((await push({ without: ['lm.0123abcd/loader.js'] })).sent, [], 'a second run sends nothing');
+    await assert.rejects(push({ without: ['lm'] }), /no pack with this id: lm/);
+  });
+
+  it('leaves out no pack that another one needs', async () => {
+    const path = join(from, 'manifest.json');
+    const manifest = JSON.parse(await readFile(path, 'utf8'));
+    manifest.packs[0].requires = ['lm.0123abcd/loader.js'];
+    await writeFile(path, JSON.stringify(manifest));
+    await assert.rejects(push({ without: ['lm.0123abcd/loader.js'] }), /need one that is left out: a\.11111111\.model/);
+    assert.equal(existsSync(dir), false);
   });
 
   it('goes on where a cut transfer stopped', async () => {
