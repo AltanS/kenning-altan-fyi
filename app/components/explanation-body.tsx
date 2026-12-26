@@ -78,8 +78,8 @@ function SectionHeading({ variant, children }: { variant: ExplanationBodyVariant
  *
  * IT IS FILTERED HERE RATHER THAN DROPPED AT THE SCHEMA. `neutral` is a true
  * answer, and a schema that refused it would fail the whole run over a field
- * nobody needed. The stored document keeps it, `explain.register.neutral` keeps
- * its locale key, and only the rendering declines to draw it.
+ * nobody needed. The stored document keeps it, and only the rendering declines
+ * to draw it, so the copy has no text for it.
  */
 function hasNotableRegister(
   register: ExplanationTerm['register'],

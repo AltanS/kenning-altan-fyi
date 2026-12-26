@@ -1,5 +1,4 @@
 {
-  "goal": "Dein Ziel",
   "phrases": "Was du sagen kannst",
   "useLine": "Diesen Satz verwenden",
   "mark": "Die KI auf dem Gerät übernimmt die andere Rolle. Sie kann merkwürdige Dinge sagen. Sie prüft deine Sprache nicht.",
@@ -19,7 +18,6 @@
   "said": "hast du gesagt",
   "written": "Dieses Gespräch ist vorgegeben. {{name}} antwortet mit festen Sätzen.",
   "back": "Zurück zum Üben",
-  "next": "Weiter",
   "notFoundTitle": "Dieses Gespräch gibt es hier nicht.",
   "notFoundBody": "Es gehört zu einem Kurs, der nicht auf diesem Gerät ist.",
   "scriptLabel": "Das Gespräch bis hierher",

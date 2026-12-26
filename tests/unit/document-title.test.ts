@@ -36,9 +36,9 @@ describe('documentTitle', () => {
   it('leads with the page name, because a tab truncates from the right', () => {
     // Two tabs are told apart by the half that survives truncation, so the
     // page name has to be the half that comes first.
-    const title = documentTitle('en', 'history.metaTitle');
+    const title = documentTitle('en', 'lists.metaTitle');
     assert.ok(
-      title.indexOf(metaTitle('en', 'history.metaTitle')) < title.indexOf(APP_NAME),
+      title.indexOf(metaTitle('en', 'lists.metaTitle')) < title.indexOf(APP_NAME),
       `page name should precede the product name, got: ${title}`,
     );
   });

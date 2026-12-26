@@ -9,7 +9,6 @@
   "swap": "Swap the two languages",
   "fieldLabel": "Text to translate",
   "placeholder": "Type a word or a sentence",
-  "clear": "Clear the text",
   "submit": "Translate",
   "submitFirst": "Download and translate",
   "submitting": "Translating...",
