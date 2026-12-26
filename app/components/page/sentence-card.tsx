@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { ModelOfferSlot } from '#app/components/model/model-offer-slot';
 import { SecondAnswerSlot } from '#app/components/model/second-answer-slot';
 import { SentenceNotesSlot } from '#app/components/model/sentence-notes-slot';
+import { AlsoListed } from '#app/components/page/also-listed';
 import { AnswerCard } from '#app/components/page/answer-card';
 import { BetterAnswerOffer } from '#app/components/page/better-answer';
 import { CopyButton, ListenButton } from '#app/components/page/icon-button';
@@ -66,7 +67,12 @@ export function SentenceCard({ request, answer, entryId, studied, better, onImpr
       {!isTargetStudied && (
         <StudyLine key={text} text={text} lang={from} into={to} gloss={answer.text} entryId={entryId} size="small" />
       )}
-      {answer.written !== null && <WrittenMark />}
+      {answer.written !== null && (
+        <>
+          <WrittenMark />
+          <AlsoListed request={request} entryId={entryId} studied={studied} />
+        </>
+      )}
       <PivotLine answer={answer} to={to} />
       {better !== null && <BetterAnswerOffer direction={{ from, to }} better={better} onImprove={onImprove} />}
       {/* A sentence of the phrasebook needs no second opinion. */}
