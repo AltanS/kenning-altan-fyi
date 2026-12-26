@@ -18,11 +18,13 @@ export const APP_SCREENS = [
   '/practice/course',
   '/practice/course/:unitId',
   '/practice/talk/:sceneId',
+  '/practice/own/new',
   '/history',
   '/saved',
   '/notes',
   '/notes/:id',
   '/settings',
+  '/settings/connect',
   '/check',
   '/offline',
 ] as const;
