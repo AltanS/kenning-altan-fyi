@@ -61,7 +61,7 @@ export function InstallCard({ offer }: { offer: InstallOffer }): ReactElement | 
       {offer.kind === 'installed' && <p className="mt-4 text-sm">{t('settings.installedNote')}</p>}
       {offer.kind === 'ready' && (
         <div className="mt-4">
-          <Button type="button" onClick={offer.install}>
+          <Button type="button" className="h-11" onClick={offer.install}>
             <Download className="size-4" aria-hidden="true" />
             {t('settings.installAction')}
           </Button>
@@ -71,6 +71,7 @@ export function InstallCard({ offer }: { offer: InstallOffer }): ReactElement | 
         <div className="mt-4">
           <Button
             type="button"
+            className="h-11"
             aria-expanded={stepsOpen}
             aria-controls="install-manual-steps"
             onClick={() => setStepsOpen((open) => !open)}

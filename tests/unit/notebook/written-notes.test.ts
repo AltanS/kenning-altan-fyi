@@ -1,9 +1,10 @@
-/** The notes that have no other place to stand, and how long a note may be. */
+/** The Notes tab: every note of the reader and the way to where it stands. And how long a note may be. */
 import { beforeEach, describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { deleteNote, looseNotes } from '#app/components/notebook/loose-notes';
 import { noteLength } from '#app/components/notebook/note-length';
+import { deleteNote, writtenNotes, type WrittenNote } from '#app/components/notebook/written-notes';
+import { entryAddress } from '#app/lib/page/fragment';
 import { createMemoryStore } from '#app/lib/store/memory';
 import { NOTE_CHARS } from '#app/lib/store/note-limit';
 import type { NoteRow, Store } from '#app/lib/store/ports';
@@ -19,41 +20,66 @@ async function write(fields: Partial<NoteRow>): Promise<void> {
   await store.rows.notes.put({ id: 'n1', headwordId: null, text: 'Mine', ...fields });
 }
 
-describe('the notes without a place', () => {
-  it('do not show a note that stands on its lookup', async () => {
-    await store.rows.history.put(entry('h1', NOW));
+const shown = async (): Promise<Pick<WrittenNote, 'text' | 'word' | 'place'>[]> =>
+  (await writtenNotes(store)).map(({ text, word, place }) => ({ text, word, place }));
+
+describe('the notes of the reader', () => {
+  it('stand there with their lookup and the way back to it', async () => {
+    const lookup = { ...entry('h1', NOW), query: 'Wie geht’s?' };
+    await store.rows.history.put(lookup);
     await write({ entryId: 'h1' });
-    assert.deepEqual(await looseNotes(store), []);
+    assert.deepEqual(await shown(), [{ text: 'Mine', word: 'Wie geht’s?', place: entryAddress(lookup) }]);
   });
 
-  it('show it when the lookup is gone, because it was old or deleted', async () => {
+  it('stay when the lookup is gone, because it was old or the pages were cleared', async () => {
     await store.rows.history.put(entry('h1', NOW));
     await write({ entryId: 'h1' });
     await store.rows.history.remove('h1');
-    assert.deepEqual(await looseNotes(store), [{ id: 'n1', text: 'Mine', at: NOW, word: null, isKept: false }]);
+    assert.deepEqual(await writtenNotes(store), [
+      { id: 'n1', text: 'Mine', at: NOW, word: null, isKept: false, place: null, rows: { notes: ['n1'], listItems: [] } },
+    ]);
+  });
+
+  it('show the note of a word on two lists once, and the other text of a third list too', async () => {
+    await store.rows.listItems.put(listItem('i1', { note: 'with a garden' }));
+    await store.rows.listItems.put(listItem('i2', { listId: 'l2', note: 'with a garden' }));
+    await store.rows.listItems.put(listItem('i3', { listId: 'l3', note: 'with a door' }));
+    assert.deepEqual(await shown(), [
+      { text: 'with a garden', word: 'Haus', place: '/saved' },
+      { text: 'with a door', word: 'Haus', place: '/saved' },
+    ]);
   });
 
   it('show a note of the old app with its word, when a saved word still knows it', async () => {
     await store.rows.listItems.put(listItem('i1', { headwordId: 'hw1', lemma: 'Haus' }));
     await write({ headwordId: 'hw1' });
     await write({ id: 'n2', headwordId: 'unknown' });
-    assert.deepEqual((await looseNotes(store)).map((note) => note.word), ['Haus', null]);
+    assert.deepEqual((await shown()).map((note) => note.word), ['Haus', null]);
   });
 
-  it('show a text that was kept, also when its lookup is there', async () => {
+  it('show a text that was kept with no place, also when its lookup is there', async () => {
     await store.rows.history.put(entry('h1', NOW));
     await write({ entryId: 'h1', keptFrom: { collection: 'notes', id: 'n0', word: null } });
-    const [note] = await looseNotes(store);
-    assert.deepEqual([note?.isKept, note?.word], [true, 'h1']);
+    const [note] = await writtenNotes(store);
+    assert.deepEqual([note?.isKept, note?.word, note?.place], [true, 'h1', null]);
   });
 
   it('can be deleted, and the delete can be taken back', async () => {
     await write({ keptFrom: { collection: 'listItems', id: 'i1', word: 'Haus' } });
-    const before = await looseNotes(store);
-    const undo = await deleteNote({ store, id: 'n1' });
-    assert.deepEqual(await looseNotes(store), []);
+    const before = await writtenNotes(store);
+    const undo = await deleteNote({ store, note: before[0]! });
+    assert.deepEqual(await writtenNotes(store), []);
     await undo();
-    assert.deepEqual(await looseNotes(store), before);
+    assert.deepEqual(await writtenNotes(store), before);
+  });
+
+  it('can be deleted on every list at once, and the word stays on them', async () => {
+    await store.rows.listItems.put(listItem('i1', { note: 'with a garden' }));
+    await store.rows.listItems.put(listItem('i2', { listId: 'l2', note: 'with a garden' }));
+    const undo = await deleteNote({ store, note: (await writtenNotes(store))[0]! });
+    assert.deepEqual([await writtenNotes(store), (await store.rows.listItems.list()).length], [[], 2]);
+    await undo();
+    assert.deepEqual((await store.rows.listItems.list()).map((item) => item.note), ['with a garden', 'with a garden']);
   });
 });
 

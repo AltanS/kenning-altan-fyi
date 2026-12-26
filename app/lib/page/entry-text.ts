@@ -1,6 +1,6 @@
 import { lowerCaseFor } from '#app/lib/dictionary/locale-fold';
 import type { Lang } from '#app/lib/lang';
-import type { EntryRow, NoteRow } from '#app/lib/store/ports';
+import type { EntryRow } from '#app/lib/store/ports';
 
 /** The answer of an entry, also when it came from the reader's own dictionary file. */
 export function answerOf({ translation, local }: Pick<EntryRow, 'translation' | 'local'>): string | null {
@@ -16,20 +16,22 @@ function holds(text: string, needle: string, lang: Lang): boolean {
   return lowerCaseFor(text.normalize('NFC'), lang).includes(lowerCaseFor(needle.normalize('NFC'), lang));
 }
 
-/** Finds in both texts, each by the rules of its own language, so a Turkish "I" finds "ı". */
+export interface EntrySearch {
+  search: string;
+  /** The reader's own line on the entry. */
+  note: string | null;
+}
+
+/**
+ * Finds in both texts, each by the rules of its own language, so a Turkish "I" finds "ı". A note can be in either.
+ */
 export function matchesEntry(
   entry: Pick<EntryRow, 'query' | 'from' | 'to' | 'translation' | 'local'>,
-  search: string,
+  { search, note }: EntrySearch,
 ): boolean {
   const needle = search.trim();
-  return needle === '' || holds(entry.query, needle, entry.from) || holds(answerOf(entry) ?? '', needle, entry.to);
-}
-
-/** One note per entry, so writing it again changes the same row on every device. */
-export function entryNoteId(entryId: string): string {
-  return `n:${entryId}`;
-}
-
-export function entryNote(entryId: string, text: string): NoteRow {
-  return { id: entryNoteId(entryId), headwordId: null, text, entryId };
+  if (needle === '' || holds(entry.query, needle, entry.from) || holds(answerOf(entry) ?? '', needle, entry.to)) {
+    return true;
+  }
+  return note !== null && [entry.from, entry.to].some((lang) => holds(note, needle, lang));
 }

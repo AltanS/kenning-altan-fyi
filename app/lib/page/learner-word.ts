@@ -4,7 +4,7 @@
  * It can stand on either side of the arrow. Who looks up "bill" to say it in Turkish learns "hesap".
  */
 import type { WordAnswer, WordLayer } from '#app/lib/dictionary/contracts';
-import type { Lexicon } from '#app/lib/dictionary/lexicon';
+import { listKey, type Lexicon } from '#app/lib/dictionary/lexicon';
 import { lowerCaseFor } from '#app/lib/dictionary/locale-fold';
 import { glossOf } from '#app/lib/dictionary/lookup';
 import type { Lang } from '#app/lib/lang';
@@ -37,6 +37,21 @@ export function listMeanings(answer: WordAnswer) {
 }
 
 export type ListMeaning = ReturnType<typeof listMeanings>[number];
+
+/** What the reader's own file and the engine add to the word list. A word that stands above already is not said again. */
+export function addedLayers(answer: WordAnswer) {
+  const { into } = answer;
+  const said = new Set(
+    listMeanings(answer).flatMap(({ gloss }) => gloss.split(', ').map((word) => listKey(word, into))),
+  );
+  const own = layerOf(answer, 'device');
+  const translations = own?.translations.filter((word) => !said.has(listKey(word, into))) ?? [];
+  const device = own === null || translations.length === 0 ? null : { ...own, translations };
+  for (const word of translations) said.add(listKey(word, into));
+  const engine = layerOf(answer, 'guess');
+  const guess = engine === null || said.has(listKey(engine.text, into)) ? null : engine;
+  return { device, guess };
+}
 
 /** The capital at the start of a sentence is not part of the word. In German it can be, so there it stays. */
 export function withoutSentenceCapital(word: string, { lang, isFirst }: { lang: Lang; isFirst: boolean }): string {

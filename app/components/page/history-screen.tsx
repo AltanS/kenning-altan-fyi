@@ -14,6 +14,7 @@ import { Input } from '#app/components/ui/input';
 import { Label } from '#app/components/ui/label';
 import { Switch } from '#app/components/ui/switch';
 import { byDay, newestDays, otherDays } from '#app/lib/page/days';
+import { notesByEntry } from '#app/lib/page/entry-notes';
 import { matchesEntry } from '#app/lib/page/entry-text';
 import { writeFragment } from '#app/lib/shell/contract';
 import { localDay } from '#app/lib/store/entry-id';
@@ -63,14 +64,21 @@ export function HistoryScreen() {
   const [most, setMost] = useState(STEP);
   const kept = useLive(
     useCallback(async () => {
-      const [entries, me] = await Promise.all([store.rows.history.list(), store.rows.profile.get('me')]);
-      return { entries, active: me?.kind === 'person' ? me.activeLang : null };
+      const [entries, notes, me] = await Promise.all([
+        store.rows.history.list(),
+        store.rows.notes.list(),
+        store.rows.profile.get('me'),
+      ]);
+      return { entries, notes: notesByEntry(notes), active: me?.kind === 'person' ? me.activeLang : null };
     }, [store]),
     null,
   );
   const entries = kept?.entries;
   const others = useMemo(() => otherDays(entries ?? []), [entries]);
-  const found = useMemo(() => byDay((entries ?? []).filter((entry) => matchesEntry(entry, search))), [entries, search]);
+  const found = useMemo(() => {
+    const noteOf = (id: string): string | null => kept?.notes.get(id) ?? null;
+    return byDay((kept?.entries ?? []).filter((entry) => matchesEntry(entry, { search, note: noteOf(entry.id) })));
+  }, [kept, search]);
 
   if (kept === null) return <div className="mx-auto w-full max-w-2xl" aria-busy="true" />;
   if (kept.entries.length === 0) {
@@ -120,6 +128,7 @@ export function HistoryScreen() {
         <DayList
           days={days}
           others={others}
+          notes={kept.notes}
           today={localDay(Date.now())}
           ui={ui}
           active={kept.active}

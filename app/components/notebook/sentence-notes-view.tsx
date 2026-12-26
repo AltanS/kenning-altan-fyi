@@ -12,10 +12,10 @@ export function SentenceNotesView({ notes }: { notes: SentenceNotesBody }) {
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <p lang={notes.lang} className="font-mono text-lg wrap-anywhere">
+        <p lang={notes.lang} className="font-mono text-lg whitespace-pre-line wrap-anywhere">
           {notes.sentence}
         </p>
-        <p lang={notes.translationLang} className="text-muted-foreground">
+        <p lang={notes.translationLang} className="whitespace-pre-line text-muted-foreground">
           {notes.translation}
         </p>
       </div>

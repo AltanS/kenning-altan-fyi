@@ -89,6 +89,12 @@ function inAllDirections(texts: Record<Lang, string>): [string, Lang, Lang, 'wor
   );
 }
 
+describe('the word list as it ships', () => {
+  it('gives "please" first for "bitte"', () => {
+    assert.equal(lexicon.words('bitte', 'de')[0]?.concept.id, 'please');
+  });
+});
+
 describe('the phrasebook that ships', () => {
   it('is read as a whole', () => {
     assert.ok(pack.phrases.length >= 400, `${pack.phrases.length} phrases`);

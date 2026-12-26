@@ -4,7 +4,7 @@ import { GuessOffer } from '#app/components/page/guess-offer';
 import { DeviceLayer, GuessLayer, ListLayer } from '#app/components/page/word-layers';
 import type { WordAnswer } from '#app/lib/dictionary/contracts';
 import { listKey } from '#app/lib/dictionary/lexicon';
-import { layerOf } from '#app/lib/page/learner-word';
+import { addedLayers } from '#app/lib/page/learner-word';
 
 export interface AnswerLayersProps {
   answer: WordAnswer;
@@ -17,8 +17,7 @@ export function AnswerLayers({ answer, onArrived }: AnswerLayersProps) {
   const { t } = useTranslation('word');
   const { surface, layers, lang, into, forms } = answer;
   const list = layers.filter((layer) => layer.source === 'list');
-  const device = layerOf(answer, 'device');
-  const guess = layerOf(answer, 'guess');
+  const { device, guess } = addedLayers(answer);
   const isListed = list.some((layer) => listKey(layer.lemma, lang) === listKey(surface, lang));
   return (
     <>

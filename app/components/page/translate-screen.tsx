@@ -23,6 +23,7 @@ import type { EngineStatus } from '#app/lib/ai/contracts';
 import type { Lexicon } from '#app/lib/dictionary/lexicon';
 import type { Lang } from '#app/lib/lang';
 import { byDay, newestDays, otherDays } from '#app/lib/page/days';
+import { notesByEntry } from '#app/lib/page/entry-notes';
 import { hashOf, readAddress } from '#app/lib/page/fragment';
 import { directionOf, firstPair, type Pair } from '#app/lib/page/pair';
 import { arrivingLexicon, readPatiently } from '#app/lib/page/read-patiently';
@@ -48,25 +49,29 @@ interface Kept {
   pair: Pair;
   active: Lang | null;
   entries: EntryRow[];
+  /** The reader's own line on each entry that has one. */
+  notes: ReadonlyMap<string, string>;
 }
 
 /** What the store holds for this screen, null until the first read. On the first start of a device that is known without one. */
 function useKept(ui: Lang): Kept | null {
   const store = useStore();
   const [atStart] = useState<Kept | null>(() =>
-    isFirstStart() ? { pair: firstPair(ui), active: null, entries: [] } : null,
+    isFirstStart() ? { pair: firstPair(ui), active: null, entries: [], notes: new Map() } : null,
   );
   return useLive(
     useCallback(async () => {
-      const [from, to, me, entries] = await Promise.all([
+      const [from, to, me, entries, notes] = await Promise.all([
         store.kv.get('sourceLanguage'),
         store.kv.get('targetLanguage'),
         store.rows.profile.get('me'),
         store.rows.history.list(),
+        store.rows.notes.list(),
       ]);
       const first = firstPair(ui);
       const pair = from === undefined || to === undefined || from === to ? first : { from, to };
-      return { pair, active: me?.kind === 'person' ? me.activeLang : null, entries };
+      const active = me?.kind === 'person' ? me.activeLang : null;
+      return { pair, active, entries, notes: notesByEntry(notes) };
     }, [store, ui]),
     atStart,
   );
@@ -78,14 +83,21 @@ function entryIdOf(state: RunState): string | null {
 
 function WrittenPage({ kept, shownId, ui }: { kept: Kept; shownId: string | null; ui: Lang }) {
   const { t } = useTranslation('translate');
-  const { entries, active } = kept;
+  const { entries, notes, active } = kept;
   // The entry that is open above is not written twice on one screen.
   const days = newestDays(byDay(entries.filter((entry) => entry.id !== shownId)), SHOWN);
   if (days.length === 0) return <p className="border-t py-3 text-sm text-muted-foreground">{t('emptyPage')}</p>;
   // Each day brings its own room above, so the gap of the column is taken back.
   return (
     <div className="-mt-4">
-      <DayList days={days} others={otherDays(entries)} today={localDay(Date.now())} ui={ui} active={active} />
+      <DayList
+        days={days}
+        others={otherDays(entries)}
+        notes={notes}
+        today={localDay(Date.now())}
+        ui={ui}
+        active={active}
+      />
       <Link
         to="/history"
         className="mt-4 inline-flex min-h-11 items-center text-sm underline underline-offset-4 hover:no-underline"

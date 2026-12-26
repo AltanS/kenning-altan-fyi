@@ -154,6 +154,19 @@ function perLanguage<T>(make: (lang: Lang) => T): (lang: Lang) => T {
   };
 }
 
+/** The word was found by its other name: "bitte" for "gern geschehen". */
+function isOtherName({ headword, word }: ListWord): boolean {
+  return headword !== word.lemma;
+}
+
+/**
+ * "bitte" is "please" before it is "you're welcome" or "here you are": a word that is called like this comes before
+ * one that only can be, and a common word before a rare one.
+ */
+function likelyFirst(found: readonly ListWord[]): ListWord[] {
+  return found.toSorted((a, b) => Number(isOtherName(a)) - Number(isOtherName(b)) || a.concept.band - b.concept.band);
+}
+
 /** "Essen" is the noun and "essen" the verb: the word with the same capitals comes first. */
 function sameCaseFirst(found: readonly ListWord[], text: string): ListWord[] {
   const written = text.normalize('NFC').replaceAll(OUTER_MARKS, '');
@@ -171,7 +184,8 @@ export function createLexicon(pack: LexiconPack): Lexicon {
     const key = listKey(text, lang);
     if (key === '') return [];
     const { exact, folded } = wordsOf(lang);
-    return sameCaseFirst(exact.get(key) ?? folded.get(foldForSearch(key, lang)) ?? [], text);
+    const found = exact.get(key) ?? folded.get(foldForSearch(key, lang)) ?? [];
+    return sameCaseFirst(likelyFirst(found), text);
   }
 
   function exactPhrase(text: string, lang: Lang): Phrase | null {
@@ -201,7 +215,8 @@ export function createLexicon(pack: LexiconPack): Lexicon {
     forms(text, lang) {
       const key = listKey(text, lang);
       // The dictionary form has no ending to explain, also where a table repeats it.
-      return (formsOf(lang).get(key) ?? []).filter((form) => listKey(form.word.lemma, lang) !== key);
+      const found = (formsOf(lang).get(key) ?? []).filter((form) => listKey(form.word.lemma, lang) !== key);
+      return found.toSorted((a, b) => a.concept.band - b.concept.band);
     },
     phrase: (text, lang) => exactPhrase(text, lang) ?? barePhrase(text, lang),
     phraseLangs(text) {

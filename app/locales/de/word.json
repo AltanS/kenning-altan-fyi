@@ -4,7 +4,7 @@
   "sourceDevice": "WikDict",
   "sourceDeviceHint": "Die Wörterbuchdatei, die du hinzugefügt hast. Sie bleibt auf diesem Gerät.",
   "sourceGuess": "Maschinelle Vermutung",
-  "sourceGuessHint": "Ein einzelnes Wort gibt dem Übersetzer keinen Kontext. Das kann die falsche Bedeutung sein.",
+  "sourceGuessHint": "Von einem Programm übersetzt, ohne einen Satz dazu. Die Bedeutung kann falsch sein.",
   "sourceAi": "KI auf dem Gerät",
   "save": "{{word}} speichern",
   "saved": "{{word}} ist gespeichert. Tippe darauf, um es zu entfernen.",

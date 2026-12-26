@@ -5,13 +5,14 @@ import { AnswerCard } from '#app/components/page/answer-card';
 import { CopyButton, ListenButton } from '#app/components/page/icon-button';
 import { PracticeFoot } from '#app/components/page/practice-foot';
 import { OwnSource } from '#app/components/page/source-mark';
+import { StandingNote } from '#app/components/page/standing-note';
 import { StarButton } from '#app/components/page/star-button';
 import { useAttempt } from '#app/components/page/use-attempt';
 import { useLexicon } from '#app/components/page/use-lexicon';
 import { DeviceLayer, Forms, GuessLayer, Senses } from '#app/components/page/word-layers';
 import type { ListSense, WordAnswer } from '#app/lib/dictionary/contracts';
 import { plain, type Lang } from '#app/lib/lang';
-import { headOf, layerOf, learnerWord, listMeanings, type LearnerWord } from '#app/lib/page/learner-word';
+import { addedLayers, headOf, layerOf, learnerWord, listMeanings, type LearnerWord } from '#app/lib/page/learner-word';
 import { pickMeaning } from '#app/lib/page/record';
 import { useStore } from '#app/lib/store/use-live';
 
@@ -80,8 +81,7 @@ export function WordCard({ answer, word: first, entryId, studied }: WordCardProp
   const word = picked === null ? first : learnerWord({ answer, studied, conceptId: picked, lexicon: lexicon ?? null });
   const list = layerOf(answer, 'list');
   const meanings = listMeanings(answer);
-  const device = layerOf(answer, 'device');
-  const guess = layerOf(answer, 'guess');
+  const { device, guess } = addedLayers(answer);
   const head = list === null ? surface : headOf(list);
   const details = list === null ? [] : [t(`word:pos.${list.pos}`)];
   const copied =
@@ -133,6 +133,7 @@ export function WordCard({ answer, word: first, entryId, studied }: WordCardProp
       )}
       {device !== null && <DeviceLayer layer={device} into={into} className="mt-4 border-t pt-4" />}
       {guess !== null && <GuessLayer layer={guess} into={into} isMarkFirst className="mt-4 border-t pt-4" />}
+      <StandingNote entryId={entryId} />
       {word !== null && <PracticeFoot word={word} className="mt-4" />}
     </AnswerCard>
   );

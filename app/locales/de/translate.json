@@ -53,5 +53,8 @@
   "betterFailed": "Das hat nicht geklappt. Die Übersetzung oben bleibt.",
   "betterOffline": "Gerade gibt es kein Netz. Die Übersetzung oben bleibt.",
   "forFriend": "Zu Freunden und Kindern",
-  "forStranger": "Zu Fremden, höflich"
+  "forStranger": "Zu Fremden, höflich",
+  "deleteEntry": "Diesen Eintrag löschen",
+  "entryDeleted": "Eintrag gelöscht.",
+  "entryAndNoteDeleted": "Eintrag und Notiz gelöscht."
 }

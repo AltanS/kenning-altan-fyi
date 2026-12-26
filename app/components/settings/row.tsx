@@ -64,7 +64,7 @@ export function SelectRow<V extends string>({
         </SelectTrigger>
         <SelectContent>
           {options.map((option) => (
-            <SelectItem key={option.value} value={option.value}>
+            <SelectItem key={option.value} value={option.value} className="min-h-11">
               {option.label}
             </SelectItem>
           ))}
@@ -78,7 +78,7 @@ export function SwitchRow({ label, hint, checked, onChange }: { label: string; h
   const labelId = useId();
   return (
     <SettingsRow label={label} hint={hint} labelId={labelId}>
-      <Switch aria-labelledby={labelId} checked={checked} onCheckedChange={onChange} className="relative after:absolute after:-inset-3" />
+      <Switch aria-labelledby={labelId} checked={checked} onCheckedChange={onChange} className="relative after:absolute after:-inset-3.5" />
     </SettingsRow>
   );
 }

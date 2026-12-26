@@ -10,6 +10,7 @@ import { CopyButton, ListenButton } from '#app/components/page/icon-button';
 import { PivotLine } from '#app/components/page/pivot-line';
 import { RuleLinks } from '#app/components/page/rule-links';
 import { OwnSource } from '#app/components/page/source-mark';
+import { StandingNote } from '#app/components/page/standing-note';
 import { StudyLine } from '#app/components/page/study-line';
 import { ForWhom } from '#app/components/page/written-line';
 import type { PhraseText } from '#app/lib/dictionary/contracts';
@@ -59,7 +60,7 @@ export function SentenceCard({ request, answer, entryId, studied, better, onImpr
           )}
           {isTargetStudied ?
             <StudyLine text={translation} lang={to} into={from} gloss={text} entryId={entryId} />
-          : <p lang={to} className="pt-1.5 pb-2 text-xl font-medium wrap-anywhere">
+          : <p lang={to} className="pt-1.5 pb-2 text-xl font-medium whitespace-pre-line wrap-anywhere">
               {translation}
             </p>
           }
@@ -86,6 +87,7 @@ export function SentenceCard({ request, answer, entryId, studied, better, onImpr
         entryId={entryId}
       />
       <RuleLinks text={studiedText} lang={studied} />
+      <StandingNote entryId={entryId} />
       <ModelOfferSlot />
     </AnswerCard>
   );
