@@ -1,0 +1,174 @@
+{
+ "items": {
+  "tr.a1.05.01": {
+   "hash": "08f2af258298f484",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.05.02": {
+   "hash": "e1a072d8327ebab2",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.05.03": {
+   "hash": "57410a7b182cf0e3",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.05.04": {
+   "hash": "ad134c6fd1246c5b",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.05.05": {
+   "hash": "d42f8db85872f466",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.05.06": {
+   "hash": "b8e360d815741b91",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.05.07": {
+   "hash": "18f3a47229a86b7d",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.05.08": {
+   "hash": "d1c964de5f1db3da",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.05.09": {
+   "hash": "46ea7c2d0be996ee",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.05.10": {
+   "hash": "3feb4dc8635560c1",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.05.11": {
+   "hash": "fe455e534be2b6d6",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.05.12": {
+   "hash": "b5f6b244051eb416",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.05.13": {
+   "hash": "936b1963d96022b7",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.05.14": {
+   "hash": "684986f290a09e6b",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.05.15": {
+   "hash": "12b2c00da7e9af43",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.05.29": {
+   "hash": "0f7d8fd926cfa7fc",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.05.17": {
+   "hash": "da04f29138448940",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.05.18": {
+   "hash": "df5585ca4c2af577",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.05.19": {
+   "hash": "8b8c5ff5e5a3234b",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.05.20": {
+   "hash": "8f316e49dfb194c0",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.05.21": {
+   "hash": "c2ca593afc6968d5",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.05.22": {
+   "hash": "18456b8edf254fda",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.05.23": {
+   "hash": "48a175b8b2d74f6b",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.05.24": {
+   "hash": "060703b7f872f5f5",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.05.25": {
+   "hash": "ceb39c2fc0b99aae",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.05.26": {
+   "hash": "65ec582d58cab3f8",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.05.27": {
+   "hash": "27bc642f7796d1a7",
+   "solvers": {
+    "claude/opus-5-6": [
+     "Otobüse bindik."
+    ]
+   }
+  },
+  "tr.a1.05.28": {
+   "hash": "97c2b2541025524b",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  }
+ }
+}

@@ -259,6 +259,50 @@
       ]
     },
     {
+      "id": "tr.a1.07.28", "type": "form",
+      "lemma": "gelmek", "slot": "question.2sg",
+      "gloss": {"en": "to come", "de": "kommen", "es": "venir"},
+      "accepted": ["geliyor musun"],
+      "wrong": [
+        {"answer": "geliyormusun", "tag": "tr.question.joined"},
+        {"answer": "geliyorsun mu", "tag": "tr.question.person-order"},
+        {"answer": "geliyor misin", "tag": "tr.harmony.four"}
+      ]
+    },
+    {
+      "id": "tr.a1.07.29", "type": "form",
+      "lemma": "yorgun", "slot": "question.2pl",
+      "gloss": {"en": "tired", "de": "müde", "es": "cansado"},
+      "accepted": ["yorgun musunuz"],
+      "wrong": [
+        {"answer": "yorgunmusunuz", "tag": "tr.question.joined"},
+        {"answer": "yorgunsunuz mu", "tag": "tr.question.person-order"},
+        {"answer": "yorgun misiniz", "tag": "tr.harmony.four"}
+      ]
+    },
+    {
+      "id": "tr.a1.07.30", "type": "form",
+      "lemma": "çalışmak", "slot": "question.3sg",
+      "gloss": {"en": "to work", "de": "arbeiten", "es": "trabajar"},
+      "accepted": ["çalışıyor mu"],
+      "wrong": [
+        {"answer": "çalışıyormu", "tag": "tr.question.joined"},
+        {"answer": "çalışıyor mı", "tag": "tr.harmony.four"},
+        {"answer": "çalışıyor", "tag": "tr.question.missing"}
+      ]
+    },
+    {
+      "id": "tr.a1.07.31", "type": "form",
+      "lemma": "hasta", "slot": "question.2sg",
+      "gloss": {"en": "ill", "de": "krank", "es": "enfermo"},
+      "accepted": ["hasta mısın"],
+      "wrong": [
+        {"answer": "hastamısın", "tag": "tr.question.joined"},
+        {"answer": "hastasın mı", "tag": "tr.question.person-order"},
+        {"answer": "hasta musun", "tag": "tr.harmony.four"}
+      ]
+    },
+    {
       "id": "tr.a1.07.18", "type": "order",
       "tokens": ["musun", "bugün", "çalışıyor"],
       "gloss": {"en": "Are you working today?", "de": "Arbeitest du heute?", "es": "¿Trabajas hoy?"},
@@ -313,7 +357,7 @@
     {
       "id": "tr.a1.07.23", "type": "translate",
       "gloss": {"en": "What are you doing?", "de": "Was machst du gerade?", "es": "¿Qué estás haciendo?"},
-      "accepted": ["(Sen) ne yapıyorsun?", "(Siz) ne yapıyorsunuz?", "(Sen) şimdi ne yapıyorsun?", "(Sen) şu anda ne yapıyorsun?"],
+      "accepted": ["(Sen) ne yapıyorsun?", "(Siz) ne yapıyorsunuz?", "(Sen) [şimdi|şu an|şu anda] ne yapıyorsun?", "(Siz) [şimdi|şu an|şu anda] ne yapıyorsunuz?"],
       "wrong": [
         {"answer": "(Sen) ne yapıyor musun?", "tag": "tr.question.with-question-word"},
         {"answer": "(Siz) ne yapıyor musunuz?", "tag": "tr.question.with-question-word"},
@@ -362,6 +406,6 @@
       ]
     }
   ],
-  "triggers": {"slots": [], "words": ["mi", "mı", "mu", "mü", "ne", "kim", "nerede", "nereye", "nereden"]},
-  "checks": ["schema", "keys", "forms", "zemberek"]
+  "triggers": {"slots": ["question.1sg", "question.2sg", "question.3sg", "question.1pl", "question.2pl", "question.3pl"], "words": ["mi", "mı", "mu", "mü", "ne", "kim", "nerede", "nereye", "nereden"]},
+  "checks": ["schema", "keys", "forms", "vocabulary", "zemberek"]
 }

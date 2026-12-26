@@ -381,5 +381,5 @@
     }
   ],
   "triggers": {"slots": ["loc.sg"], "words": ["var", "yok"]},
-  "checks": ["schema", "keys", "forms", "zemberek"]
+  "checks": ["schema", "keys", "forms", "vocabulary", "zemberek"]
 }

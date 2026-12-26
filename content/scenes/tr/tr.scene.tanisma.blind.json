@@ -1,0 +1,46 @@
+{
+ "items": {
+  "tr.scene.tanisma.1": {
+   "hash": "c1d1db7c58120948",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.scene.tanisma.2": {
+   "hash": "f56254abe5ce9200",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.scene.tanisma.3": {
+   "hash": "c7ae7cd8b6d986df",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.scene.tanisma.4": {
+   "hash": "bf4dde594d1cefd7",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.scene.tanisma.5": {
+   "hash": "8a0c64e42690d903",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.scene.tanisma.6": {
+   "hash": "d9f9f82c034d5bb5",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.scene.tanisma.7": {
+   "hash": "add2a21523a5849a",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  }
+ }
+}

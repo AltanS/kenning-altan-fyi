@@ -9,7 +9,7 @@
   "partner": {"name": "Zeynep", "who": {"en": "another guest", "de": "ein anderer Gast"}, "address": "sen"},
   "goals": [
     {"id": "name", "say": {"en": "Say your name.", "de": "Sag, wie du heißt."}, "phrases": ["adım *", "ismim *", "ben alex"], "model": "Benim adım Alex.", "gloss": {"en": "My name is Alex.", "de": "Ich heiße Alex.", "es": "Me llamo Alex."}},
-    {"id": "from", "say": {"en": "Say where you come from.", "de": "Sag, woher du kommst."}, "phrases": ["* geliyorum"], "model": "Berlin'den geliyorum.", "gloss": {"en": "I come from Berlin.", "de": "Ich komme aus Berlin.", "es": "Vengo de Berlín."}},
+    {"id": "from", "say": {"en": "Say where you come from.", "de": "Sag, woher du kommst."}, "phrases": ["berlinliyim", "almanyalıyım", "almanım", "* geliyorum"], "model": "Berlinliyim.", "gloss": {"en": "I am from Berlin.", "de": "Ich komme aus Berlin.", "es": "Soy de Berlín."}},
     {"id": "live", "say": {"en": "Ask where she lives.", "de": "Frag, wo sie wohnt."}, "phrases": ["nerede oturuyorsun", "nerede yaşıyorsun"], "model": "Sen nerede oturuyorsun?", "gloss": {"en": "Where do you live?", "de": "Wo wohnst du?", "es": "¿Dónde vives?"}},
     {"id": "siblings", "say": {"en": "Say if you have brothers or sisters.", "de": "Sag, ob du Geschwister hast."}, "phrases": ["kardeşim var", "kardeşim yok"], "model": "Hayır, kardeşim yok.", "gloss": {"en": "No, I have no brothers or sisters.", "de": "Nein, ich habe keine Geschwister.", "es": "No, no tengo hermanos."}},
     {"id": "job", "say": {"en": "Say what your job is.", "de": "Sag, was du beruflich machst."}, "phrases": ["öğretmenim", "öğrenciyim"], "model": "Ben öğretmenim.", "gloss": {"en": "I am a teacher.", "de": "Ich bin Lehrer.", "es": "Soy profesor."}}
@@ -35,21 +35,19 @@
     },
     {
       "id": "2",
-      "partner": "Ben de memnun oldum! Nereden geliyorsun?",
-      "gloss": {"en": "Nice to meet you too! Where do you come from?", "de": "Freut mich auch! Woher kommst du?", "es": "¡Igualmente! ¿De dónde vienes?"},
+      "partner": "Ben de memnun oldum! Nerelisin?",
+      "gloss": {"en": "Nice to meet you too! Where are you from?", "de": "Freut mich auch! Woher kommst du?", "es": "¡Igualmente! ¿De dónde eres?"},
       "goal": "from",
       "task": {
-        "id": "tr.scene.tanisma.2", "type": "gap",
-        "sentence": "___ geliyorum.",
-        "cue": "Berlin",
-        "gloss": {"en": "I come from Berlin.", "de": "Ich komme aus Berlin.", "es": "Vengo de Berlín."},
-        "accepted": ["Berlin'den"],
+        "id": "tr.scene.tanisma.2", "type": "translate",
+        "gloss": {"en": "I am from Berlin.", "de": "Ich komme aus Berlin.", "es": "Soy de Berlín."},
+        "accepted": ["(Ben) Berlinliyim.", "(Ben) Berlin'denim.", "(Ben) Berlin'den geliyorum."],
         "wrong": [
-          {"answer": "Berlin'de", "tag": "tr.case.loc-for-abl"},
-          {"answer": "Berlin'e", "tag": "tr.case.dat-abl-mix"},
-          {"answer": "Berlin'dan", "tag": "tr.harmony.two"},
-          {"answer": "Berlin", "tag": "tr.case.missing-abl"}
-        ]
+          {"answer": "(Ben) Berlinli.", "tag": "tr.be.person"},
+          {"answer": "(Ben) Berlinliim.", "tag": "tr.be.buffer"},
+          {"answer": "(Ben) Berlin'de geliyorum.", "tag": "tr.case.loc-for-abl"}
+        ],
+        "why": {"en": "Nerelisin asks where someone is from. The answer is the place with -li, -lı, -lu or -lü, then the ending for I: Berlinli, Berlinliyim.", "de": "Nerelisin fragt, woher jemand stammt. Die Antwort ist der Ort mit -li, -lı, -lu oder -lü, dann die Endung für ich: Berlinli, Berlinliyim."}
       }
     },
     {
@@ -155,7 +153,7 @@
     "unknown": "Onu bilmiyorum.",
     "matters": [
       {"id":"name","asks":["adın ne","ismin ne"],"answers":[{"id":"name.said","phrases":["adım *"],"note":"Karşındaki kişi adını söyledi.","say":"Memnun oldum!"}]},
-      {"id":"origin","asks":["nereden geliyorsun","nerelisin"],"answers":[{"id":"origin.said","phrases":["* geliyorum"],"note":"Karşındaki kişi nereden geldiğini söyledi.","say":"Ne güzel! Türkçen çok iyi."}]},
+      {"id":"origin","asks":["nerelisin","nereden geliyorsun"],"answers":[{"id":"origin.said","phrases":["berlinliyim","* geliyorum"],"note":"Karşındaki kişi nereli olduğunu söyledi.","say":"Ne güzel! Türkçen çok iyi."}]},
       {"id":"siblings","asks":["kardeşin var mı"],"answers":[{"id":"siblings.yes","phrases":["kardeşim var"],"note":"Karşındaki kişinin kardeşi var.","say":"Ne güzel! Benim kardeşim yok."},{"id":"siblings.no","phrases":["kardeşim yok"],"note":"Karşındaki kişinin kardeşi yok.","say":"Benim de kardeşim yok."}]},
       {"id":"job","asks":["ne iş yapıyorsun"],"answers":[{"id":"teacher","phrases":["öğretmenim"],"note":"Karşındaki kişi öğretmen.","say":"Ben de öğretmenim!"}]}
     ],

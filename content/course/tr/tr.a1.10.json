@@ -195,7 +195,7 @@
       "sentence": "Lena'nın ___ İspanya'da.",
       "cue": "kardeş",
       "gloss": {"en": "Lena's brother is in Spain.", "de": "Lenas Bruder ist in Spanien.", "es": "El hermano de Lena está en España."},
-      "accepted": ["kardeşi"],
+      "accepted": ["kardeşi", "erkek kardeşi"],
       "wrong": [
         {"answer": "kardeş", "tag": "tr.gen.poss-missing"},
         {"answer": "kardeşsi", "tag": "tr.poss.buffer"},
@@ -378,5 +378,5 @@
     }
   ],
   "triggers": {"slots": ["gen.sg"], "words": ["kimin"]},
-  "checks": ["schema", "keys", "forms", "zemberek"]
+  "checks": ["schema", "keys", "forms", "vocabulary", "zemberek"]
 }

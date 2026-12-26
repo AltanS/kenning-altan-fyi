@@ -345,7 +345,7 @@
     },
     {
       "id": "tr.a1.05.27", "type": "translate",
-      "gloss": {"en": "We are getting on the bus.", "de": "Wir steigen in den Bus ein.", "es": "Subimos al autobús."},
+      "gloss": {"en": "We are getting on the bus.", "de": "Wir steigen in den Bus ein.", "es": "Estamos subiendo al autobús."},
       "accepted": ["(Biz) otobüse biniyoruz."],
       "wrong": [
         {"answer": "(Biz) otobüste biniyoruz.", "tag": "tr.case.loc-for-dat"},

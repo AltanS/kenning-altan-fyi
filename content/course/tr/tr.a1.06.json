@@ -147,9 +147,9 @@
     },
     {
       "id": "tr.a1.06.09", "type": "gap",
-      "sentence": "Zeynep ___ geliyor.",
+      "sentence": "Zeynep şimdi ___ geliyor.",
       "cue": "İzmir",
-      "gloss": {"en": "Zeynep is coming from İzmir.", "de": "Zeynep kommt gerade aus Izmir.", "es": "Zeynep viene ahora de Esmirna."},
+      "gloss": {"en": "Zeynep is coming from İzmir now.", "de": "Zeynep kommt jetzt aus Izmir.", "es": "Zeynep viene ahora de Esmirna."},
       "accepted": ["İzmir'den"],
       "wrong": [
         {"answer": "İzmir'de", "tag": "tr.case.loc-for-abl"},

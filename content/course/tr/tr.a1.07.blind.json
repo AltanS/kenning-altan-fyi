@@ -1,0 +1,168 @@
+{
+ "items": {
+  "tr.a1.07.01": {
+   "hash": "2042c4965b8ad3d2",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.07.02": {
+   "hash": "f8333622b212e9f7",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.07.03": {
+   "hash": "558e11be644c66a9",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.07.04": {
+   "hash": "c4eef32fb3468e6a",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.07.05": {
+   "hash": "1f101bff388a7ec9",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.07.06": {
+   "hash": "ed9f04915ad391b5",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.07.07": {
+   "hash": "086d97afaeac8f8e",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.07.08": {
+   "hash": "8a683b276a3dba0d",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.07.09": {
+   "hash": "db1d77cb883ee69f",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.07.10": {
+   "hash": "76755fb491053628",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.07.11": {
+   "hash": "86328f244f749d10",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.07.12": {
+   "hash": "99e1c17c609bfcf1",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.07.13": {
+   "hash": "5a89014be29d2e2e",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.07.14": {
+   "hash": "cb1f73fe4e4072a3",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.07.15": {
+   "hash": "cfd73583418b9ee5",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.07.16": {
+   "hash": "dc52b2aa40562a00",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.07.17": {
+   "hash": "fdb3b51630e1bf3b",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.07.18": {
+   "hash": "da4fa50a627be4a2",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.07.19": {
+   "hash": "b744835f01947803",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.07.20": {
+   "hash": "6465ce74eac797d4",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.07.21": {
+   "hash": "0895a5c6b48b7b4d",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.07.22": {
+   "hash": "0261955a08eb2e2c",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.07.23": {
+   "hash": "d0a98e8911437517",
+   "solvers": {
+    "claude/opus-5-6": [
+     "Şu an ne yapıyorsun?"
+    ]
+   }
+  },
+  "tr.a1.07.24": {
+   "hash": "4256a2b6dc16470f",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.07.25": {
+   "hash": "5b9feb72ac97e43c",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.07.26": {
+   "hash": "3d6b1d3e3c3dc933",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  },
+  "tr.a1.07.27": {
+   "hash": "d046ddd82455dddc",
+   "solvers": {
+    "claude/opus-5-6": []
+   }
+  }
+ }
+}

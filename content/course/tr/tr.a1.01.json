@@ -169,10 +169,10 @@
     },
     {
       "id": "tr.a1.01.12", "type": "gap",
-      "sentence": "Bir hafta yedi ___.",
+      "sentence": "Bir haftada yedi ___ var.",
       "cue": "gün",
-      "gloss": {"en": "A week has seven days.", "de": "Eine Woche hat sieben Tage.", "es": "Una semana tiene siete días."},
-      "accepted": ["gün", "gündür"],
+      "gloss": {"en": "There are seven days in a week.", "de": "Eine Woche hat sieben Tage.", "es": "Una semana tiene siete días."},
+      "accepted": ["gün"],
       "wrong": [
         {"answer": "günler", "tag": "tr.plural.after-number"},
         {"answer": "günlar", "tag": "tr.plural.after-number"}
@@ -356,5 +356,5 @@
     }
   ],
   "triggers": {"slots": ["pl"], "words": []},
-  "checks": ["schema", "keys", "forms", "zemberek"]
+  "checks": ["schema", "keys", "forms", "vocabulary", "zemberek"]
 }
