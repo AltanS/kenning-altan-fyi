@@ -22,5 +22,14 @@
   "micNone": "Dieser Browser bietet keine Spracherkennung auf dem Gerät. Die Mikrofontaste auf deiner Tastatur funktioniert im Textfeld.",
   "practiceError": "Diese Übung konnte nicht angezeigt werden. Sie wird übersprungen und bleibt zum Üben erhalten.",
   "updateBody": "Deine Seite bleibt, wie sie ist.",
-  "syncBody": "Deine Daten sind sicher auf diesem Gerät."
+  "syncBody": "Deine Daten sind sicher auf diesem Gerät.",
+  "packFailedUnsized": "Der Download von {{pair}} wurde unterbrochen.",
+  "fullUnsized": "Auf diesem Gerät ist nicht genug Platz.",
+  "evictedTitle": "Dein Browser hat {{pair}} entfernt.",
+  "evictedBody": "Das macht er, wenn der Platz knapp wird. Dein Satz ist noch da. Lade das Paar noch einmal, dann geht es weiter.",
+  "memoryTitle": "Dieses Gerät hat zu wenig Speicher frei.",
+  "memoryBody": "Dein Text ist noch da. Schließe andere Tabs und versuche es noch einmal.",
+  "engineTitle": "Das wurde nicht übersetzt.",
+  "engineBody": "Dein Text ist noch da. Versuche es noch einmal.",
+  "notSaved": "Das wurde nicht gespeichert. Versuche es noch einmal."
 }

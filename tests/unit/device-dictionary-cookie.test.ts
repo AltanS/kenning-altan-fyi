@@ -9,8 +9,8 @@
  * dictionary can exist for, and the loader would hold a paid model call back for
  * nobody. So most cases below are refusals.
  *
- * THE WRITER IS HELD TO ITS OWN PARSER. The value a browser writes has to be one
- * the server reads back unchanged, so the round trip is asserted, not assumed.
+ * NOTHING WRITES THE LIST ANY MORE. The server runs no search, so it needs no list.
+ * The writer only takes away what an older version of the app left in a browser.
  */
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
@@ -67,7 +67,10 @@ describe('serializeDeviceDictionaryPairs', () => {
   });
 
   it('writes the same value whatever order the files were imported in', () => {
-    assert.equal(serializeDeviceDictionaryPairs(['tr-en', 'es-de', 'en-de']), serializeDeviceDictionaryPairs(['en-de', 'tr-en', 'es-de']));
+    assert.equal(
+      serializeDeviceDictionaryPairs(['tr-en', 'es-de', 'en-de']),
+      serializeDeviceDictionaryPairs(['en-de', 'tr-en', 'es-de']),
+    );
   });
 
   it('drops repeats and anything that is not a served direction', () => {
@@ -124,16 +127,11 @@ describe('parseDeviceDictionaryCookie', () => {
 });
 
 describe('writeDeviceDictionaryCookie', () => {
-  it('writes a year-long, site-wide, same-site cookie', () => {
+  it('names no dictionary and removes the cookie of an older version', () => {
     const raw = withDocument(() => writeDeviceDictionaryCookie(['en-de', 'de-en']));
 
-    assert.equal(raw, `${DEVICE_DICTIONARY_COOKIE}=de-en,en-de; Path=/; Max-Age=31536000; SameSite=Lax`);
-  });
-
-  it('writes a value the server reads back unchanged', () => {
-    const raw = withDocument(() => writeDeviceDictionaryCookie(['tr-en', 'en-tr', 'es-de']));
-
-    assert.deepEqual([...parseDeviceDictionaryCookie(raw.split(';')[0] ?? '')].toSorted(), ['en-tr', 'es-de', 'tr-en']);
+    assert.equal(raw, `${DEVICE_DICTIONARY_COOKIE}=; Path=/; Max-Age=0; SameSite=Lax`);
+    assert.equal(parseDeviceDictionaryCookie(raw.split(';')[0] ?? '').size, 0);
   });
 
   it('is a no-op where there is no document', () => {

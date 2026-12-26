@@ -204,16 +204,20 @@ describe('a hit reaches nothing but the card', () => {
   /**
    * The only files that may name the device dictionary: its engine, its two screens,
    * the hit card, and the offline planner's door. The door returns routing facts and
-   * no entry; the next block pins that.
+   * no entry; the next block pins that. And the two files that read one entry for the
+   * translate page. What that page writes of it stays in the part of a row that never
+   * syncs, which tests/unit/page/record.test.ts and translate-run.test.ts hold.
    */
   const ALLOWED = new Set([
     'app/components/device-dictionary-hit.tsx',
     'app/components/personal/device-dictionary-card.tsx',
     'app/components/search-panes.tsx',
     'app/lib/offline/plan-on-device.ts',
+    'app/lib/page/device-entry.ts',
+    'app/lib/page/device-services.ts',
   ]);
 
-  it('is imported by no file outside the engine, the settings card, the hit card, the search screen and the offline planner', () => {
+  it('is imported by no file outside the engine, the settings card, the hit card, the search screens and the offline planner', () => {
     const files = sourceFiles('app').filter((file) => !file.startsWith('app/lib/local-dictionary/'));
     assert.ok(files.length > 100, 'the walk must find the app, or this case proves nothing');
     const importing = files.filter((file) =>
@@ -230,11 +234,7 @@ describe('a hit reaches nothing but the card', () => {
     assert.deepEqual(users, ['app/components/search-panes.tsx']);
   });
 
-  it('the history recorder is given no device value, in the route or anywhere', () => {
-    const route = readFileSync(join(ROOT, 'app/routes/translate.tsx'), 'utf8');
-    const element = /<RecordSearch[\s\S]*?\/>/.exec(route)?.[0] ?? '';
-    assert.ok(element.length > 0, 'the route no longer renders <RecordSearch>');
-    assert.doesNotMatch(element, DEVICE_DICTIONARY_NAMES);
+  it('the recorder of the server history knows of no device value', () => {
     const recorder = readFileSync(join(ROOT, 'app/components/personal/record-search.tsx'), 'utf8');
     assert.doesNotMatch(recorder, DEVICE_DICTIONARY_NAMES);
   });

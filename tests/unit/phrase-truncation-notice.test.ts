@@ -32,7 +32,6 @@ import { PHRASE_TOKEN_LIMIT } from '../../app/lib/dictionary/search.server';
 
 const REPO_ROOT = fileURLToPath(new URL('../../', import.meta.url));
 
-const ROUTE_SOURCE = readFileSync(join(REPO_ROOT, 'app/routes/translate.tsx'), 'utf8');
 /**
  * The surface, as text, and it is a SECOND file since M186.
  *
@@ -101,15 +100,6 @@ describe('the cap is reachable from a text area, and the shortfall is countable'
 });
 
 describe('the shortfall reaches the reader', () => {
-  it('the loader counts typed words against looked-up words', () => {
-    assert.match(
-      ROUTE_SOURCE,
-      /phraseWordsOmitted = \w+\.tokens\.length - phrase\.tokens\.length/,
-      'the loader no longer derives the omitted count from what searchPhrase looked at. A ' +
-        'count taken from the constant instead goes wrong the day the constant moves.',
-    );
-  });
-
   it('the output pane renders the notice, and only when something was omitted', () => {
     assert.match(
       PANES_SOURCE,
@@ -120,14 +110,13 @@ describe('the shortfall reaches the reader', () => {
     assert.match(
       PANES_SOURCE,
       new RegExp(`t\\('search\\.${NOTICE_KEY}'`),
-      'the pane does not render the truncation notice, so a paragraph is answered in part ' +
-        'and presented in full.',
+      'the pane does not render the truncation notice, so a paragraph is answered in part and presented in full.',
     );
   });
 
-  it('never hardcodes the sentence in the route', () => {
+  it('never hardcodes the sentence in the component', () => {
     assert.doesNotMatch(
-      ROUTE_SOURCE + PANES_SOURCE,
+      PANES_SOURCE,
       /Only the first/,
       'the notice is written in English in the route rather than in the locale catalogs, so ' +
         'a German reader gets an English warning.',

@@ -26,7 +26,6 @@
   "copyFailed": "Das ist nicht in der Zwischenablage gelandet. Wähle den Text aus und kopiere ihn manuell.",
   "wordsGroup": "Ein Wort in diesem Satz nachschlagen",
   "viaEnglish": "Der Zwischenschritt über Englisch",
-  "viaEnglishBody": "Für dieses Paar gibt es kein direktes Paket. Der Satz wird zuerst ins Englische übersetzt: {{text}}",
   "ruleHere": "Eine Regel in diesem Satz",
   "today": "Heute",
   "yesterday": "Gestern",
@@ -36,5 +35,21 @@
   "yourNote": "Deine Notiz",
   "addNote": "Notiz hinzufügen",
   "noteSaved": "Notiz gespeichert.",
-  "answer": "Übersetzung"
+  "answer": "Übersetzung",
+  "downloadedPercent": "{{n}} Prozent",
+  "metered": "Dein Gerät meldet eine begrenzte Verbindung. Der Download zählt dazu.",
+  "needsTap": "{{pair}} ist noch nicht auf diesem Gerät. Der Knopf oben lädt es.",
+  "otherTab": "Ein anderer Kenning-Tab lädt dieses Paar gerade. Danach geht es hier weiter.",
+  "weakPair": "In dieser Richtung ist die Übersetzung schwächer. Prüfe einen Text, auf den es ankommt.",
+  "register": "Englisch hat nur ein Wort für {{informal}} und {{formal}}. Prüfe, welche Anrede in diesem Satz steht.",
+  "moreDays": "Ältere Tage zeigen",
+  "example": {
+    "source": "Wo ist die nächste Haltestelle?"
+  },
+  "betterGet": "Bessere Übersetzung holen",
+  "betterGetSize": "Bessere Übersetzung holen, {{size}}",
+  "betterGetting": "Wird geholt",
+  "betterAgain": "Sie ist noch nicht bereit. Tippe noch einmal.",
+  "betterFailed": "Das hat nicht geklappt. Die Übersetzung oben bleibt.",
+  "betterOffline": "Gerade gibt es kein Netzwerk. Die Übersetzung oben bleibt."
 }

@@ -1,0 +1,98 @@
+import { X } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+
+import { AnswerLayers } from '#app/components/page/answer-layers';
+import { IconButton, ListenButton } from '#app/components/page/icon-button';
+import { PracticeFoot } from '#app/components/page/practice-foot';
+import { StarButton } from '#app/components/page/star-button';
+import type { WordAnswer } from '#app/lib/dictionary/contracts';
+import type { Lang } from '#app/lib/lang';
+import { headOf, learnerWord, layerOf, type LearnerWord } from '#app/lib/page/learner-word';
+import { learnWord, takesLookups, type WordContext } from '#app/lib/page/record';
+import { usePageServices } from '#app/lib/page/services';
+import { reportError } from '#app/lib/report-error';
+import { useStore } from '#app/lib/store/use-live';
+
+export interface WordNoteProps {
+  id: string;
+  /** The word as it stands in the sentence. */
+  surface: string;
+  isFirst: boolean;
+  lang: Lang;
+  into: Lang;
+  sentence: string;
+  sentenceGloss: string | null;
+  entryId: string | null;
+  /** False for the example of a first visit: nobody looked that sentence up. */
+  goesIntoPractice: boolean;
+  onClose: () => void;
+}
+
+interface Found {
+  answer: WordAnswer;
+  word: LearnerWord | null;
+}
+
+/** Looks the word up when the note opens, and writes the one row that brings it back. */
+function useOpenedWord(props: WordNoteProps): Found | null {
+  const { surface, isFirst, lang, into, sentence, sentenceGloss, entryId, goesIntoPractice } = props;
+  const store = useStore();
+  const { lookUp, lexicon } = usePageServices();
+  const [found, setFound] = useState<Found | null>(null);
+
+  useEffect(() => {
+    let isOpen = true;
+    const open = async (): Promise<void> => {
+      const [answer, list] = await Promise.all([lookUp({ surface, lang, into }), lexicon()]);
+      const word = learnerWord({ answer, studied: lang, conceptId: null, lexicon: list, isFirst });
+      if (!isOpen) return;
+      setFound({ answer, word });
+      if (!goesIntoPractice || word === null || !(await takesLookups(store))) return;
+      const context: WordContext = { sentence, gloss: sentenceGloss, form: surface };
+      await learnWord(store, { word, source: 'opened', entryId, context, now: Date.now() });
+    };
+    open().catch((cause: Error) => reportError(cause, { operation: 'open-word' }));
+    return () => {
+      isOpen = false;
+    };
+  }, [store, lookUp, lexicon, surface, isFirst, lang, into, sentence, sentenceGloss, entryId, goesIntoPractice]);
+
+  return found;
+}
+
+/** The note under the line. It is not a sheet, so the sentence stays readable and the next word is one tap away. */
+export function WordNote(props: WordNoteProps) {
+  const { id, surface, lang, sentence, sentenceGloss, entryId, onClose } = props;
+  const { t } = useTranslation('word');
+  const found = useOpenedWord(props);
+  const list = found === null ? null : layerOf(found.answer, 'list');
+  const head = list === null ? (found?.word?.lemma ?? surface) : headOf(list);
+  return (
+    <section
+      id={id}
+      aria-label={head}
+      aria-busy={found === null}
+      className="mt-1 mb-4 rounded-lg bg-muted p-4 text-base dark:**:border-foreground/20 motion-safe:animate-in motion-safe:duration-200 motion-safe:fade-in motion-safe:slide-in-from-top-1.5"
+    >
+      <div className="-mt-1.5 -mr-2 flex items-start gap-1">
+        <p className="min-w-0 flex-1 pt-1.5">
+          <b lang={lang} className="mr-2 font-mono text-xl font-semibold tracking-tight break-words">
+            {head}
+          </b>
+          {list !== null && <span className="text-sm text-muted-foreground">{t(`pos.${list.pos}`)}</span>}
+        </p>
+        {found?.word && (
+          <StarButton word={found.word} entryId={entryId} context={{ sentence, gloss: sentenceGloss, form: surface }} />
+        )}
+        <ListenButton text={surface} lang={lang} />
+        <IconButton aria-label={t('closeNote', { word: head })} onClick={onClose}>
+          <X className="size-4.5" aria-hidden="true" />
+        </IconButton>
+      </div>
+      {found === null && <p className="mt-2 text-sm text-muted-foreground">{t('lookingUp')}</p>}
+      {found !== null && <AnswerLayers answer={found.answer} />}
+      {found?.word && <PracticeFoot word={found.word} />}
+    </section>
+  );
+}

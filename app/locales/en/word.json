@@ -21,5 +21,76 @@
   "notInList": "{{word}} is not in the word list yet.",
   "fullEntry": "Open the full entry",
   "meaningPick": "Which meaning do you want to practise?",
-  "closeNote": "Close the note on {{word}}"
+  "closeNote": "Close the note on {{word}}",
+  "comesBackToday": "Comes back today",
+  "formNotInTable": "This exact form, {{word}}, is not in our table.",
+  "formTwo": "This form can be more than one thing.",
+  "formOther": "a form of {{word}}",
+  "lookingUp": "Looking it up",
+  "nothingFound": "Nothing on this device knows this word yet.",
+  "pos": {
+    "noun": "noun",
+    "verb": "verb",
+    "adj": "adjective",
+    "adv": "adverb",
+    "phrase": "phrase",
+    "function": "function word"
+  },
+  "slot": {
+    "tr": {
+      "pl": "plural",
+      "acc_sg": "the one you mean (accusative)",
+      "dat_sg": "to a place or a person (dative)",
+      "loc_sg": "in, on or at (locative)",
+      "abl_sg": "from or out of (ablative)",
+      "gen_sg": "of it, whose (genitive)",
+      "poss_1sg": "my",
+      "poss_2sg": "your, one person",
+      "poss_3sg": "his, her or its",
+      "inf": "the dictionary form"
+    },
+    "de": {
+      "pl": "plural",
+      "acc_sg": "accusative",
+      "dat_sg": "dative",
+      "dat_pl": "dative plural",
+      "part": "participle, with haben or sein"
+    },
+    "es": {
+      "pl": "plural",
+      "f": "feminine",
+      "f_pl": "feminine plural",
+      "acc_sg": "as the object",
+      "dat_sg": "to or for somebody",
+      "part": "participle, with haber",
+      "ger": "the -ing form (gerundio)",
+      "short": "the short form before a noun"
+    },
+    "en": {
+      "pl": "plural",
+      "acc_sg": "as the object",
+      "ing": "the -ing form",
+      "past": "past",
+      "part": "past participle",
+      "comp": "the comparative",
+      "sup": "the superlative"
+    }
+  },
+  "tense": {
+    "tr": {
+      "yor": "present",
+      "neg_yor": "present, with not",
+      "past": "past"
+    },
+    "de": {
+      "pres": "present"
+    },
+    "es": {
+      "pres": "present",
+      "indef": "past, finished (indefinido)"
+    },
+    "en": {
+      "pres": "present"
+    }
+  }
 }

@@ -18,9 +18,8 @@
  *        limit, no budget check and no enqueue, and an undeferred one still does.
  *        Asserting only the mapping would pass on a loader that chose right and
  *        then called both anyway.
- *     3. The wiring. `translate.tsx` calls `resolveTriggeredPanel` ONLY inside the
- *        gate's `trigger` thunk. The loader needs a database to run, so this reads
- *        its source with comments stripped.
+ *     3. The wiring is gone with the loader of the translate page. That a search there
+ *        starts no paid work is held by tests/unit/page/routes.test.ts.
  *     4. The route and the entry page. The new POST route is the only other
  *        caller of the triggering resolver among the screens' own files, and the
  *        entry page is not deferred.
@@ -379,28 +378,6 @@ function readCode(path: string): string {
     .map((line) => (/['"`]/.test(line.split('//')[0] ?? '') ? line : (line.split('//')[0] ?? '')))
     .join('\n');
 }
-
-describe('the loader wires the enrichment gate in, and only through the gate', () => {
-  const LOADER = readCode('../../app/routes/translate.tsx');
-
-  it('calls resolveTriggeredPanel exactly once, inside the gate trigger thunk', () => {
-    const calls_ = [...LOADER.matchAll(/\bresolveTriggeredPanel\(/g)];
-    assert.equal(calls_.length, 1, 'the loader calls resolveTriggeredPanel outside the gate, or not at all');
-    assert.match(
-      LOADER,
-      /resolveWordEnrichmentPanel\(\{\s*isDeferred: deviceDictionary,[\s\S]*?trigger: \(\) =>\s*resolveTriggeredPanel\(\{/,
-    );
-  });
-
-  it('reads the cache through the read-only resolver and names no enqueue of its own', () => {
-    assert.match(LOADER, /read: \(\) =>\s*resolveEnrichmentPanel\(db, \{/);
-    assert.doesNotMatch(LOADER, /enqueueEnrichment/);
-  });
-
-  it('is deferred by the flag the loader returns, not by a second reading of the cookie', () => {
-    assert.equal([...LOADER.matchAll(/isDeviceDictionaryDirection\(/g)].length, 1);
-  });
-});
 
 describe('the entry page is not deferred', () => {
   const ENTRY = readCode('../../app/routes/entry.$headwordId.tsx');
