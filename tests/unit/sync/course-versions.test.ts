@@ -7,6 +7,7 @@ import { beforeEach, describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 
 import type { OwnCourse } from '#app/lib/own-course/format';
+import { createShelf } from '#app/lib/own-course/shelf';
 import { parseBackup, readBackup } from '#app/lib/store/backup';
 import { createDeviceStore } from '#app/lib/store/dexie-store';
 import { SYNC_PATHS } from '#app/lib/sync/wire';
@@ -36,9 +37,12 @@ beforeEach(async () => {
 
 const version = (number: number, more: Partial<OwnCourse> = {}): OwnCourse => aCourse({ version: number, goal: `Version ${number}`, ...more });
 
+/** As the screens do it, so each version says what it was made from. */
 async function save({ store }: Phone, course: OwnCourse): Promise<void> {
   time.now += HOUR;
-  await store.rows.documents.put(aCourseRow(course));
+  const shelf = createShelf({ store, now: () => time.now });
+  if ((await shelf.get(COURSE_ID)) === null) return void (await shelf.save({ course, origin: { from: 'made' } }));
+  await shelf.replace({ course });
 }
 
 async function remove({ store }: Phone): Promise<void> {
@@ -119,7 +123,7 @@ describe('two versions of one course', () => {
 
   it('an older one is not even written over a newer one that is here', async () => {
     await save(phone, version(3));
-    await assert.rejects(save(phone, version(2)), { kind: 'course-not-newer' });
+    await assert.rejects(phone.store.rows.documents.put(aCourseRow(version(2))), { kind: 'course-not-newer' });
     assert.equal(await goalOn(phone), 'Version 3');
   });
 });
@@ -165,6 +169,7 @@ describe('two versions meet on one device', () => {
   });
 
   it('the older one of a new file stays out, and the reader is told', async () => {
+    await save(phone, version(2));
     await save(phone, version(3));
     time.now += 2 * HOUR;
     const result = await phone.importBackup(parseBackup(await fileWith(version(2), time.now - HOUR)));

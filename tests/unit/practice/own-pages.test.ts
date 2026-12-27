@@ -7,6 +7,7 @@ import { openRunOf, savedRunOf, type RunSaid } from '#app/components/practice/ow
 import { readOwnCoursePage } from '#app/components/practice/own/use-own-course';
 import { readShelfRows } from '#app/components/practice/own/use-shelf-rows';
 import { sessionReducer } from '#app/components/practice/session/session-state';
+import { copyOf } from '#app/lib/own-course/copy';
 import { courseRowId } from '#app/lib/own-course/course-row';
 import { NOT_STARTED } from '#app/lib/own-course/run';
 import { createShelf, type Shelf } from '#app/lib/own-course/shelf';
@@ -96,6 +97,38 @@ const saidBy = (patch: Partial<RunSaid>): RunSaid => ({
   parts: [],
   rewrite: null,
   ...patch,
+});
+
+describe('a course that is here twice', () => {
+  const other = aCourse({ parts: [aPart('p1')] });
+  const copyId = copyOf(other).id;
+  const originalOn = async (id: string) => {
+    const page = await readOwnCoursePage(store, id);
+    return page.state === 'here' ? page.original : page.state;
+  };
+
+  it('says which one is the copy, on its page and in the list, as long as the other one is here', async () => {
+    await save();
+    await shelf.save({ course: other, origin: { from: 'file' } });
+    assert.deepEqual([await originalOn(COURSE_ID), await originalOn(copyId)], [null, COURSE_ID]);
+    const copies = async () => (await readShelfRows(store, 'tr')).filter((row) => row.isCopy).map(({ id }) => id);
+    assert.deepEqual(await copies(), [copyId]);
+    await shelf.remove(COURSE_ID);
+    assert.equal(await originalOn(copyId), null);
+    assert.deepEqual(await copies(), []);
+  });
+
+  it('keeps the answers of the learner with the one that has the place', async () => {
+    await save();
+    await finish(store, await openPart());
+    await shelf.save({ course: other, origin: { from: 'file' } });
+    const states = async (id: string) => {
+      const page = await readOwnCoursePage(store, id);
+      return page.state === 'here' ? page.rows.map(({ state }) => state) : page.state;
+    };
+    assert.deepEqual(await states(COURSE_ID), ['now', 'later']);
+    assert.deepEqual(await states(copyId), ['start']);
+  });
 });
 
 describe('the course that is being written', () => {

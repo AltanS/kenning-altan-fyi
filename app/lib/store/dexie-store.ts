@@ -70,8 +70,11 @@ export interface DeviceStore {
  */
 export function createDeviceStore(deps: StoreDeps): DeviceStore {
   const { fold, alsoErase = async () => [], oldBuild, now = Date.now, clock = unconfirmedClock(now), name, onClosed } = deps;
-  const oldWords = createOldWords(async (opened) => {
-    if (oldBuild !== undefined) await migrateOldDatabase({ db: opened, clock, fold, oldBuild });
+  const oldWords = createOldWords({
+    copy: async (opened) => {
+      if (oldBuild !== undefined) await migrateOldDatabase({ db: opened, clock, fold, oldBuild });
+    },
+    db: () => db,
   });
   const beforeUse = async (opened: KenningDb): Promise<void> => {
     // When it fails, the old database is as it was, and the next start tries again. Until then the reader
@@ -107,7 +110,7 @@ export function createDeviceStore(deps: StoreDeps): DeviceStore {
         await removeArrived({ from, clock, fold, userId, arrived });
         return { noPlace: arrived.noPlace.size };
       }),
-    oldWords: oldWords.forReader(() => db),
+    oldWords: oldWords.forReader,
     replicaOf: (userId) => dexieReplica({ db, clock, fold, userId }),
   };
 }

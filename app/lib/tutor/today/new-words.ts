@@ -4,7 +4,7 @@ import type { Lang } from '#app/lib/lang';
 import { candidateKeys, recallItems } from '#app/lib/tutor/own-words/recall-items';
 import type { ConceptStates } from '#app/lib/tutor/today/concepts';
 import type { TopicWord } from '#app/lib/tutor/today/ports';
-import { conceptKey, DAY_MS, learningDay, type Card, type Unit } from '#app/lib/tutor/types';
+import { conceptKey, learningDay, type Card, type Unit } from '#app/lib/tutor/types';
 
 export function isStarred(row: LearnerItem, favorites: readonly FavoriteRow[]): boolean {
   return favorites.some((favorite) => favorite.lemma === row.lemma && (favorite.from === row.lang || favorite.to === row.lang));
@@ -50,7 +50,8 @@ function rankOf({ row, favorites, lookupsIn, now, cards, roundStart = null }: Ra
   // A line of the tutor was taken by a tap on it, which is no lookup.
   if (!lookupsIn && row.source !== 'tutor') return null;
   const isLookup = row.source === 'looked-up' || row.source === 'opened';
-  return isLookup && now - row.lastLookupAt > CANDIDATE_MAX_AGE_DAYS * DAY_MS ? null : rank;
+  // In learning days, so that no word leaves the plan in the middle of one.
+  return isLookup && learningDay(now) - learningDay(row.lastLookupAt) > CANDIDATE_MAX_AGE_DAYS ? null : rank;
 }
 
 /** The meanings the learner's own words stand for. A row that dropped out leaves its course word free. */

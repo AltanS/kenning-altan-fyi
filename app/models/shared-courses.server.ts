@@ -348,6 +348,7 @@ export async function listPublicCourses(db: Database, { lang, level, explainIn, 
       sharedBy: sharedCourses.publicName,
       readBy: sharedCourses.readBy,
       rough: sharedCourses.rough,
+      contentHash: sharedCourses.contentHash,
       day: sql`to_char(${sharedCourses.decidedAt} at time zone 'UTC', 'YYYY-MM-DD')`,
     })
     .from(sharedCourses)

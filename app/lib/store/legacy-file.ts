@@ -7,6 +7,7 @@ import { z } from 'zod';
 
 import { jsonValueSchema, type JsonValue } from '#app/lib/json';
 import { ASIDE, type QuarantinedRow } from './db';
+import { isKnownMissing } from './listed-databases';
 import { shortHash } from './short-hash';
 import { withinTime } from './within-time';
 
@@ -35,14 +36,26 @@ const withKey = z.object({ k: z.string() });
 
 const TIMEOUT_MS = 5000;
 
+/** The browser is busy, or another tab is in the way. Nothing says yet that the old words cannot be read. */
+export class OldDatabaseLateError extends Error {
+  /** Settles when the browser answers after all. */
+  readonly answer: Promise<unknown>;
+
+  constructor(answer: Promise<unknown>) {
+    super('The old database did not open in time.');
+    this.name = 'OldDatabaseLateError';
+    this.answer = answer;
+  }
+}
+
 /** null when there is no old database, or one that never got a row. TinyBase creates it empty at its first start. */
 export function readOldDatabase(name = OLD_DATABASE): Promise<OldContent | null> {
   // Every other call of the store waits for this one. An Erase that another tab blocks can hold it up.
-  return withinTime({ ms: TIMEOUT_MS, work: read(name), late });
+  return inTime(read(name));
 }
 
-function late(): Error {
-  return new Error('The old database did not open in time.');
+function inTime<T>(work: Promise<T>): Promise<T> {
+  return withinTime({ ms: TIMEOUT_MS, work, late: () => new OldDatabaseLateError(work) });
 }
 
 async function read(name: string): Promise<OldContent | null> {
@@ -69,12 +82,16 @@ function textsOf(table: z.infer<typeof tableRecord>['v']): OldText[] {
 
 /** The whole old database as text, for a reader who wants to keep it. null when there is none. */
 export async function dumpOldDatabase(name = OLD_DATABASE): Promise<string | null> {
-  const records = await withinTime({ ms: TIMEOUT_MS, work: recordsOf(name), late });
+  const records = await inTime(recordsOf(name));
   return records === null ? null : JSON.stringify(Object.fromEntries(records));
 }
 
 /** Every record of every table of the database. null when there is no such database. */
-function recordsOf(name: string): Promise<Map<string, unknown[]> | null> {
+async function recordsOf(name: string): Promise<Map<string, unknown[]> | null> {
+  return (await isKnownMissing(name)) ? null : openedRecords(name);
+}
+
+function openedRecords(name: string): Promise<Map<string, unknown[]> | null> {
   return new Promise((resolve, reject) => {
     const request = indexedDB.open(name);
     let isMissing = false;
@@ -148,7 +165,7 @@ export interface TakeOut {
 
 /** Takes rows out. It is one transaction, so a row that an old tab writes at the same moment stays. */
 export function takeOutOldRows({ isErased, name = OLD_DATABASE }: TakeOut): Promise<void> {
-  return withinTime({ ms: TIMEOUT_MS, work: rewriteTables({ name, isErased }), late });
+  return inTime(rewriteTables({ name, isErased }));
 }
 
 function rewriteTables({ name, isErased }: Required<TakeOut>): Promise<void> {

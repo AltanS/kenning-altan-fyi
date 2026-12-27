@@ -54,6 +54,11 @@ describe('one course from the community', () => {
     }
   });
 
+  it('says that a newer app wrote it, instead of calling it broken', async () => {
+    const newer = Object.assign({}, asJson(course), { schema: 2, songs: [] });
+    assert.deepEqual(await clientFor({ body: answerFor(newer) }).get(course.id), { ok: false, problem: 'newer-app' });
+  });
+
   it('is refused under another id than the one asked for, so it cannot replace a course here', async () => {
     const answer = await clientFor({ body: answerFor(asJson(course)) }).get('bbbbbbbbbbbbbbbb');
     assert.deepEqual(answer, { ok: false, problem: 'bad-course' });
