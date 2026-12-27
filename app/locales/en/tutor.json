@@ -1,5 +1,111 @@
 {
   "where": {
-    "on-device": "This runs on your device. Nothing you write leaves it."
+    "on-device": "This runs on your device. Nothing you write leaves it.",
+    "in-browser": "This runs in your browser's own model. Nothing you write leaves this device.",
+    "on-computer": "Kenning sends what you write only to {{name}} on this computer.",
+    "on-network": "Kenning sends what you write only to {{name}} in your home network.",
+    "to-address": "What you write here goes to {{name}}. We cannot tell where that computer stands.",
+    "to-provider": "What you write here goes to {{name}}, with the words it needs from your notebook. It does not go to us."
+  },
+  "went": {
+    "on-device": "Written on your device. What you wrote did not leave it.",
+    "in-browser": "Written by your browser's own model. What you wrote did not leave the device.",
+    "on-computer": "What you wrote went only to {{name}} on your computer.",
+    "on-network": "What you wrote went only to {{name}} in your home network.",
+    "to-address": "What you wrote went to {{name}}.",
+    "to-provider": "What you wrote went to {{name}}."
+  },
+  "mark": {
+    "device": "On this device.",
+    "browser": "Built into this browser.",
+    "computer": "In {{name}} on this computer.",
+    "network": "In your home network.",
+    "address": "At {{host}}.",
+    "cloud": "At {{provider}}."
+  },
+  "info": {
+    "answers": {
+      "read": "Read by {{name}} for {{language}}: {{wrong}} of {{samples}} answers had a mistake.",
+      "judged": "Two AI judges read {{samples}} {{language}} answers and found {{wrong}} wrong. No person has read them.",
+      "odd": "Of {{samples}} {{language}} answers in our test, {{wrong}} had a mistake and {{misfit}} did not fit.",
+      "untested": "We have not tested its answers in {{language}}.",
+      "weak": "Weak here. Of {{samples}} {{language}} answers in our test, {{wrong}} had a mistake and {{misfit}} did not fit."
+    },
+    "lines": {
+      "read": "Read by {{name}} for {{language}}: {{wrong}} of {{samples}} lines had a mistake.",
+      "judged": "Two AI judges read {{samples}} {{language}} lines and found {{wrong}} wrong. No person has read them.",
+      "odd": "Of {{samples}} {{language}} lines in our test, {{wrong}} had a mistake and {{misfit}} sounded odd.",
+      "untested": "We have not tested its talks in {{language}}.",
+      "weak": "Weak in a talk. Of {{samples}} {{language}} lines in our test, {{wrong}} had a mistake and {{misfit}} sounded odd."
+    },
+    "suggestions": {
+      "read": "Read by {{name}} for {{language}}: {{wrong}} of {{samples}} suggestions had a mistake.",
+      "judged": "Two AI judges read {{samples}} {{language}} suggestions and found {{wrong}} wrong. No person has read them.",
+      "odd": "Of {{samples}} {{language}} suggestions in our test, {{wrong}} had a mistake and {{misfit}} were not needed.",
+      "untested": "We have not tested its suggestions in {{language}}.",
+      "weak": "Weak here. Of {{samples}} {{language}} suggestions in our test, {{wrong}} had a mistake and {{misfit}} were not needed."
+    }
+  },
+  "problem": {
+    "refused": "The model gave no answer that we can show. What stands above still holds.",
+    "offline": "This device has no connection. Your question stays here.",
+    "key": "{{provider}} does not accept the key any more.",
+    "noFunds": "Your account at {{provider}} has no credit left.",
+    "busy": "{{name}} has too much to do right now. Try again in a minute.",
+    "unreachable": "{{name}} does not answer. Is it running?",
+    "gone": "{{provider}} does not have this model any more.",
+    "declined": "{{model}} did not want to answer this. Ask it in another way.",
+    "tooLong": "This is too long for {{model}}. Ask about a shorter part.",
+    "stopped": "The model stopped in the middle. Your page is not touched.",
+    "settings": "Open Settings",
+    "again": "Try again"
+  },
+  "ask": {
+    "word": "Ask about this word",
+    "sentence": "Ask about this sentence",
+    "rule": "Ask about this rule",
+    "labelWord": "Your question about {{word}}",
+    "labelSentence": "Your question about this sentence",
+    "labelRule": "Your question about this rule",
+    "send": "Ask",
+    "close": "Close",
+    "openWord": "What should I know about this word?",
+    "openSentence": "What should I know about this sentence?",
+    "openRule": "Where do people go wrong with this rule?",
+    "left_one": "{{count}} character left",
+    "left_other": "{{count}} characters left",
+    "writing": "The answer is being written.",
+    "stop": "Stop",
+    "keep": "Keep",
+    "kept": "Kept in your notebook.",
+    "open": "Open it",
+    "notRight": "Not right",
+    "off": "Taken off the page.",
+    "undo": "Undo",
+    "more": "Ask something else",
+    "written": "What the word list knows",
+    "none": "A model can answer your own questions here.",
+    "noneAction": "See how",
+    "noneClose": "Not now",
+    "loading": "The model is on its way, {{done}} of {{size}}. Your question waits here."
+  },
+  "page": {
+    "kindAnswer": "Answer of a model",
+    "kindTalk": "Talk",
+    "kindBetter": "Another way to say it",
+    "about": "About",
+    "lookUp": "Look up {{word}}",
+    "secondAction": "Translate it with {{model}} too",
+    "secondWriting": "{{model}} is translating.",
+    "secondSame": "{{model}} gives the same translation.",
+    "byDevice": "Written by {{model}} on a learner's device on {{day}}.",
+    "byDeviceFile": "The file says it was written by {{model}} on a learner's device on {{day}}.",
+    "byProvider": "Written by {{model}} at {{provider}} on {{day}}.",
+    "byProviderFile": "The file says it was written by {{model}} at {{provider}} on {{day}}.",
+    "solvedDevice": "{{model}} on a device solved {{solved}} of {{total}} exercises without seeing the answers.",
+    "solvedProvider": "{{model}} at {{provider}} solved {{solved}} of {{total}} exercises without seeing the answers.",
+    "solvedSelf": "The same model solved {{solved}} of {{total}} exercises without seeing the answers. It misses its own mistakes more often.",
+    "listBy": "Written by {{model}}",
+    "listByDevice": "Written by {{model}} on a learner's device"
   }
 }
