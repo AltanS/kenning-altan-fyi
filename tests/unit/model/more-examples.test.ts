@@ -1,14 +1,6 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import type {
-  EngineReason,
-  EngineStatus,
-  GateContext,
-  GateDecision,
-  GenerateRequest,
-  GenerateResult,
-  LanguageModel,
-} from '#app/lib/ai/contracts';
+import type { EngineReason, EngineStatus, GenerateRequest, GenerateResult, LanguageModel } from '#app/lib/ai/contracts';
 import { createMoreExamples, type Phrase } from '#app/lib/ai/features/more-examples';
 import { ModelError } from '#app/lib/ai/lm/errors';
 
@@ -44,40 +36,24 @@ const PHRASE: Phrase = { text: 'warten auf', meaning: 'to wait for', pattern: /w
 const ANSWER = 'Ich warte auf den Bus.\nWarte auf mich!';
 const REQUEST = { lang: 'de', phrase: PHRASE, own: 'Wir warten auf den Zug.' } as const;
 
-function feature(script: Script = { text: ANSWER }, decision: GateDecision = 'open') {
+function feature(script: Script = { text: ANSWER }) {
   const { model, asked } = fakeModel(script);
-  const contexts: GateContext[] = [];
-  const more = createMoreExamples({
-    model: async () => model,
-    gate: {
-      decide(context) {
-        contexts.push(context);
-        return decision;
-      },
-    },
-  });
-  return { more, asked, contexts };
+  return { more: createMoreExamples({ model: async () => model }), asked };
 }
 
 describe('more examples, open', () => {
-  it('asks the gate with no source language', async () => {
-    const { more, contexts } = feature();
-    assert.deepEqual(await more.open('de'), { unread: false });
-    assert.deepEqual(contexts, [{ modelId: 'fake@1', feature: 'more-examples', target: 'de', source: null }]);
+  it('is there for a model that nobody has tested, and says that nobody has read it', async () => {
+    assert.deepEqual(await feature().more.open('de'), { unread: true });
+    assert.deepEqual(await feature().more.open('es'), { unread: true });
   });
 
-  it('says unread in the staging preview', async () => {
-    assert.deepEqual(await feature({}, 'unread').more.open('es'), { unread: true });
-  });
-
-  it('shows no control with a closed gate, no model or wrong files', async () => {
-    assert.equal(await feature({}, 'closed').more.open('de'), null);
-    const none = createMoreExamples({ model: async () => null, gate: { decide: () => 'open' } });
+  it('shows no control with no model or wrong files', async () => {
+    const none = createMoreExamples({ model: async () => null });
     assert.equal(await none.open('de'), null);
     assert.equal(await feature({ state: 'failed', reason: 'evicted' }).more.open('de'), null);
   });
 
-  it('keeps Turkish closed even with an open gate', async () => {
+  it('has no prompt for Turkish', async () => {
     const { more, asked } = feature();
     assert.equal(await more.open('tr'), null);
     assert.deepEqual(await more.examples({ ...REQUEST, lang: 'tr' }), { state: 'absent' });
@@ -91,7 +67,7 @@ describe('more examples, sentences', () => {
     assert.deepEqual(await more.examples(REQUEST), {
       state: 'ok',
       modelId: 'fake@1',
-      unread: false,
+      unread: true,
       value: [
         { kind: 'example', words: ['warten auf'], text: 'Ich warte auf den Bus.' },
         { kind: 'example', words: ['warten auf'], text: 'Warte auf mich!' },
@@ -126,8 +102,8 @@ describe('more examples, sentences', () => {
     assert.deepEqual(answer.state === 'ok' && answer.value.map((note) => note.text), ['Ich warte auf den Bus.']);
   });
 
-  it('is absent with a closed gate, and tells stopped from another tab', async () => {
-    assert.deepEqual(await feature({}, 'closed').more.examples(REQUEST), { state: 'absent' });
+  it('is absent without the files of the model, and tells stopped from another tab', async () => {
+    assert.deepEqual(await feature({ state: 'needs-download' }).more.examples(REQUEST), { state: 'absent' });
     assert.deepEqual(await feature({ finish: 'abort' }).more.examples(REQUEST), { state: 'stopped' });
     const elsewhere = feature({ failure: new ModelError('other-tab', 'held') }).more;
     assert.deepEqual(await elsewhere.examples(REQUEST), { state: 'other-tab' });

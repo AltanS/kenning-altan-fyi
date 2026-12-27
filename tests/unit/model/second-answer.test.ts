@@ -1,14 +1,6 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import type {
-  EngineStatus,
-  FeatureGate,
-  GateContext,
-  GateDecision,
-  GenerateResult,
-  LanguageModel,
-  SecondRequest,
-} from '#app/lib/ai/contracts';
+import type { EngineStatus, GenerateResult, LanguageModel, SecondRequest } from '#app/lib/ai/contracts';
 import { createSecondAnswer, type SecondAnswerDeps } from '#app/lib/ai/features/translate';
 import { ModelError, type ModelRequest } from '#app/lib/ai/lm/client';
 
@@ -19,15 +11,13 @@ const GOOD = 'Dişçi randevumu Perşembe gününe erteledim.';
 const request: SecondRequest = { text: SOURCE, first: FIRST, from: 'de', to: 'tr' };
 
 interface Kit {
-  decision?: GateDecision;
   status?: EngineStatus;
   answer?: (call: ModelRequest) => Partial<GenerateResult> | Error;
   deps?: Partial<SecondAnswerDeps>;
 }
 
-function kit({ decision = 'open', status = { state: 'ready' }, answer = () => ({ text: GOOD }), deps = {} }: Kit = {}) {
+function kit({ status = { state: 'ready' }, answer = () => ({ text: GOOD }), deps = {} }: Kit = {}) {
   const calls: ModelRequest[] = [];
-  const asked: GateContext[] = [];
   const model: LanguageModel = {
     modelId: 'm@1',
     runtime: 'litert',
@@ -41,31 +31,23 @@ function kit({ decision = 'open', status = { state: 'ready' }, answer = () => ({
       return { text: '', finish: 'stop', stats: { ttftMs: 0, tokens: 0, tps: 0 }, ...out };
     },
   };
-  const gate: FeatureGate = {
-    decide(context) {
-      asked.push(context);
-      return decision;
-    },
-  };
   const second = createSecondAnswer({
     model: async () => model,
-    gate,
     choice: async () => ({ first: ['bergamot'], second: 'model', weak: [] }),
     now: () => 0,
     ...deps,
   });
-  return { second, calls, asked };
+  return { second, calls };
 }
 
 describe('the second answer', () => {
-  it('is a marked second translation', async () => {
-    const { second, calls, asked } = kit();
+  it('is a marked second translation that nobody has read', async () => {
+    const { second, calls } = kit();
     assert.deepEqual(await second(request), {
       state: 'ok',
-      unread: false,
+      unread: true,
       result: { text: GOOD, engine: 'model', role: 'second', weak: false, pivot: null, registerUnknown: false, ms: 0 },
     });
-    assert.deepEqual(asked, [{ modelId: 'm@1', feature: 'translate', target: 'tr', source: 'de' }]);
     const [call] = calls;
     assert.equal(call?.background, true);
     assert.equal(call.temperature, 0);
@@ -84,18 +66,12 @@ describe('the second answer', () => {
     assert.match(calls[0]?.messages[0]?.content ?? '', /^Translate from Turkish to German\./);
   });
 
-  it('says unread in the preview', async () => {
-    const answer = await kit({ decision: 'unread' }).second(request);
-    assert.equal(answer.state === 'ok' && answer.unread, true);
-  });
-
   const absent: [string, Kit, Partial<SecondRequest>][] = [
     ['the same language', {}, { to: 'de' }],
     ['a pair with no prompt', {}, { to: 'en' }],
     ['no choice', { deps: { choice: async () => null } }, {}],
     ['no second engine', { deps: { choice: async () => ({ first: [], second: null, weak: [] }) } }, {}],
     ['no model', { deps: { model: async () => null } }, {}],
-    ['a closed gate', { decision: 'closed' }, {}],
     ['a model to download', { status: { state: 'needs-download' } }, {}],
     ['a model in another tab', { status: { state: 'failed', reason: 'other-tab' } }, {}],
     ['a model that broke', { answer: () => new ModelError(null, 'crash') }, {}],
