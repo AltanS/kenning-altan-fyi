@@ -58,7 +58,7 @@ const exchange = (noteId: string | null, question: string | null = 'Why?'): Exch
   question,
   mark: markOf(SONNET),
   sentences: ['One.'],
-  unitIds: [],
+  sources: [],
   noteId,
 });
 const answered = (noteId: string | null, question?: string | null): AskStep => ({
