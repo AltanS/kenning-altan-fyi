@@ -1,20 +1,24 @@
-/** The test items of the gate run, content/ai-tests/<feature>.<target>.json (DESIGN.md 11.2). Written by hand. */
+/** The test items of the uses that a run on the device measures, content/ai-tests/<feature>.<target>.json. Written by hand. */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { z } from 'zod';
 
-import type { ModelFeature } from '#app/lib/ai/contracts';
+import type { TutorMove } from '#app/lib/ai/tutor/ask-table';
 import { LANGS, type Lang } from '#app/lib/lang';
 import { talkSceneSchema } from './talk-scene';
 
 export const ITEMS_DIR = join(import.meta.dirname, '../../content/ai-tests');
 
-export const FEATURES = [
-  'explain-sentence',
-  'more-examples',
-  'talk',
-  'translate',
-] as const satisfies readonly ModelFeature[];
+/** The names of the item files. They are older than the tutor and stay, because the kept runs hold them. */
+export const FEATURES = ['explain-sentence', 'more-examples', 'talk', 'translate'] as const;
+export type TestedFeature = (typeof FEATURES)[number];
+
+export const MOVE_OF = {
+  'explain-sentence': 'sentence-parts',
+  'more-examples': 'more-examples',
+  talk: 'talk-scene',
+  translate: 'second-translation',
+} as const satisfies Record<TestedFeature, TutorMove>;
 
 const text = z.string().min(1);
 const lang = z.enum(LANGS);
@@ -49,18 +53,18 @@ const SOURCES = {
   'more-examples': { de: [null], en: [null], es: [null], tr: [null] },
   talk: { de: [null], en: [null], es: [null], tr: [null] },
   translate: { de: ['tr'], en: [], es: [], tr: ['de'] },
-} as const satisfies Record<ModelFeature, Record<Lang, readonly (Lang | null)[]>>;
+} as const satisfies Record<TestedFeature, Record<Lang, readonly (Lang | null)[]>>;
 
-export function sourcesOf(feature: ModelFeature, target: Lang): readonly (Lang | null)[] {
+export function sourcesOf(feature: TestedFeature, target: Lang): readonly (Lang | null)[] {
   return SOURCES[feature][target];
 }
 
-export function itemFilePath(feature: ModelFeature, target: Lang, dir = ITEMS_DIR): string {
+export function itemFilePath(feature: TestedFeature, target: Lang, dir = ITEMS_DIR): string {
   return join(dir, `${feature}.${target}.json`);
 }
 
 /** Throws when the file says another feature or target than its name, or holds one id twice. */
-export function parseItemFile(json: string, expected: { feature: ModelFeature; target: Lang }): ItemFile {
+export function parseItemFile(json: string, expected: { feature: TestedFeature; target: Lang }): ItemFile {
   const file = itemFileSchema.parse(JSON.parse(json));
   if (file.feature !== expected.feature || file.target !== expected.target) {
     throw new Error(`Items of ${expected.feature}.${expected.target} say ${file.feature}.${file.target}.`);
@@ -70,12 +74,12 @@ export function parseItemFile(json: string, expected: { feature: ModelFeature; t
   return file;
 }
 
-export function loadItems(feature: ModelFeature, target: Lang, dir = ITEMS_DIR): ItemFile {
+export function loadItems(feature: TestedFeature, target: Lang, dir = ITEMS_DIR): ItemFile {
   return parseItemFile(readFileSync(itemFilePath(feature, target, dir), 'utf8'), { feature, target });
 }
 
 /** Every item file that is there, narrowed by the two filters. */
-export function listItemFiles(filter: { feature?: ModelFeature; target?: Lang; dir?: string }): ItemFile[] {
+export function listItemFiles(filter: { feature?: TestedFeature; target?: Lang; dir?: string }): ItemFile[] {
   const dir = filter.dir ?? ITEMS_DIR;
   if (!existsSync(dir)) throw new Error(`No items folder at ${dir}.`);
   const names = new Set(readdirSync(dir));

@@ -14,7 +14,7 @@ export interface PartsRequest {
 }
 
 export interface ExplainSentence {
-  /** null: no control on the screen (closed gate, no model, a pair without a prompt). */
+  /** null: no control on the screen (no model, a pair without a prompt). */
   open(pair: { lang: Lang; translationLang: Lang }): Promise<{ unread: boolean } | null>;
   parts(request: PartsRequest): Promise<FeatureAnswer<SentenceNote[]>>;
 }
@@ -117,20 +117,19 @@ function noteOf(line: string): SentenceNote {
 }
 
 export function createExplainSentence(deps: FeatureDeps): ExplainSentence {
-  const openFor = (lang: Lang, translationLang: Lang) =>
-    openModel(deps, { feature: 'explain-sentence', target: lang, source: translationLang });
+  const openFor = (lang: Lang) => openModel(deps, { move: 'sentence-parts', lang });
 
   return {
     async open({ lang, translationLang }) {
       if (!EXAMPLES.has(pairKey(lang, translationLang))) return null;
-      const opened = await openFor(lang, translationLang);
+      const opened = await openFor(lang);
       return opened === null ? null : { unread: opened.unread };
     },
     async parts(request) {
       const { sentence, lang, translation, translationLang, signal } = request;
       const example = EXAMPLES.get(pairKey(lang, translationLang));
       if (example === undefined) return { state: 'absent' };
-      const opened = await openFor(lang, translationLang);
+      const opened = await openFor(lang);
       if (opened === null) return { state: 'absent' };
       if (sentence.length > MAX_SENTENCE) return { state: 'refused', failure: 'too-long' };
       signal?.throwIfAborted();

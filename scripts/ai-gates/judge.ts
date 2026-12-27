@@ -11,11 +11,10 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { z } from 'zod';
 
-import type { ModelFeature } from '#app/lib/ai/contracts';
 import { LANGS, type Lang } from '#app/lib/lang';
 import { must, parseFlags } from './args';
 import { blindSchema, type Blind } from './blind';
-import { FEATURES } from './items';
+import { FEATURES, type TestedFeature } from './items';
 
 const MAX_ROWS = 250;
 
@@ -61,7 +60,7 @@ export const JOBS = {
   'more-examples': 'examples',
   talk: 'talk',
   translate: 'translate',
-} as const satisfies Record<ModelFeature, string>;
+} as const satisfies Record<TestedFeature, string>;
 
 export const NAMES = { de: 'German', en: 'English', es: 'Spanish', tr: 'Turkish' } as const satisfies Record<
   Lang,

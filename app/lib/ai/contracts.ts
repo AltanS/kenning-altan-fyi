@@ -5,7 +5,7 @@
  * Base: F1 section 3.5. Changes:
  *   1. No structured output. No feature depends on JSON from a model (bench: 20 of 36 tool calls).
  *   2. TranslationResult gains `registerUnknown`, EngineStatus gains `bytesReverse` (O6).
- *   3. The model may give a SECOND, labelled translation where a gate allows it (ruling L2-18).
+ *   3. The model may give a SECOND, labelled translation (ruling L2-18).
  *      The first answer always comes from a translation engine.
  *   4. Speech is output only. No microphone in this round.
  *   5. Engine ids name a role, not a product, so another engine changes data and no type.
@@ -13,9 +13,8 @@
  *   6. Tier 'd': a laptop without WebGPU that runs the model on processor threads.
  *   7. The second answer says why it is not there (SecondAnswer). A result knows its role and if it is weak.
  *   8. 'why' is no model feature. The sentence is written when the course is built and ships in ItemBase.why.
- *   9. A gate counts wrong and misfit outputs, and it closes when the prompt or the test items change.
- *  10. The gate answers with three values, because the staging build may show output that no reader has checked.
- *  11. A sentence note is a matched part or a new example. The kept note holds the translation it was matched with.
+ *   9. A sentence note is a matched part or a new example. The kept note holds the translation it was matched with.
+ *  10. The gates are gone (ruling R4). What our tests say about a model is information: app/lib/ai/tutor/results.ts.
  *
  * The values of the engine table are in design/F2/FINAL.md section 4.
  */
@@ -155,12 +154,12 @@ export interface SecondRequest extends TranslationRequest {
 
 /** The screen draws each case in another way, so none of them is null. */
 export type SecondAnswer =
-  /** `unread`: true only in the staging preview. The screen adds "Not checked by a fluent reader yet". */
+  /** `unread`: no fluent person has read what this model writes here. The screen says so. */
   | { state: 'ok'; result: TranslationResult; unread: boolean }
   | { state: 'same' }
   /** The guard stopped the text. The first answer stays alone. */
   | { state: 'refused'; failure: GuardFailure }
-  /** Closed gate, no model on the device, or the model is open in another tab. */
+  /** No model on the device, or the model is open in another tab. */
   | { state: 'absent' };
 
 /** What the screens call. It chooses engines from the EngineTable and from what is on the device. */
@@ -210,7 +209,7 @@ export interface GenerateResult {
 
 /** Plain text in, plain text out. One tab holds the model, under the Web Lock LM_LOCK. */
 export interface LanguageModel {
-  /** File name and the first 8 characters of its sha256, for example "gemma-4-E4B-it-web@3904d826". It keys the gate file. */
+  /** File name and the first 8 characters of its sha256, for example "gemma-4-E4B-it-web@3904d826". It keys the test results. */
   readonly modelId: string;
   /** 'litert' on tier 'c', 'wllama' on tier 'd'. They load different files of the same model. */
   readonly runtime: 'litert' | 'wllama';
@@ -222,80 +221,6 @@ export interface LanguageModel {
 }
 
 export const LM_LOCK = 'kenning-lm';
-
-// ───────────────────────── gates ─────────────────────────
-
-/**
- * What a model may do. A feature that the gate does not allow is absent, not greyed out.
- * No feature gives a verdict, a correction, a key, a rating or a write to the learner model (L1-3, L2-20).
- * 'explain-sentence' matches the parts of a sentence with the parts of its translation. 'more-examples' writes two
- * new sentences with one phrase. The screen "Explain this sentence" uses both, and each one has its own gate.
- */
-export type ModelFeature = 'explain-sentence' | 'more-examples' | 'talk' | 'translate';
-
-export interface GateContext {
-  modelId: string;
-  feature: ModelFeature;
-  /** The language the model writes about or in. */
-  target: Lang;
-  /**
-   * 'translate': the language it translates from. 'explain-sentence': the language of the translation, any of the
-   * other three. null for 'more-examples' and 'talk'. No feature writes prose in the explanation language.
-   */
-  source: Lang | null;
-}
-
-/**
- * AI_GATES in the environment of the BUILD (ruling L3-12). It is compiled in, so a running server cannot change it.
- * 'enforced' is the default and the only value of a production build. Any other text than "preview" means 'enforced'.
- * 'preview' is for staging: an entry with no reader opens as 'unread'.
- */
-export type AiGatesMode = 'enforced' | 'preview';
-
-/**
- * 'open': a named reader has read the outputs and the entry passes.
- * 'unread': staging only. Every answer carries "Not checked by a fluent reader yet".
- * 'closed': no control on the screen. A person read it and it failed, nobody read it, or there is no entry.
- */
-export type GateDecision = 'open' | 'unread' | 'closed';
-
-export interface FeatureGate {
-  decide(context: GateContext): GateDecision;
-}
-
-/**
- * One measured result for one model file. The script computes `pass` (design/O5/DESIGN.md 11.1): a named reader,
- * at most 1 wrong in 60 samples or 3 in 100, and at most 10% misfit.
- */
-export interface GateEntry {
-  modelId: string;
-  feature: ModelFeature;
-  target: Lang;
-  source: Lang | null;
-  tier: DeviceTier;
-  samples: number;
-  /** Neither wrong nor misfit. */
-  clean: number;
-  /** False, ungrammatical, or out of the role. */
-  wrong: number;
-  /** Correct, but it does not fit the place. */
-  misfit: number;
-  /** sha256 of the prompt, the guards and the limits. A test computes it again, so a changed prompt closes the gate. */
-  promptHash: string;
-  /** sha256 of the test items. */
-  itemsHash: string;
-  /** The person fluent in `target` who read the outputs. Empty means no reader, and then `pass` must be false. */
-  readBy: string;
-  /** Date of the reading, YYYY-MM-DD. Empty while `readBy` is empty. */
-  readAt: string;
-  pass: boolean;
-}
-
-/** app/lib/ai/gates.json. Written by the gate run, never by hand. */
-export interface GateFile {
-  generatedAt: string;
-  entries: GateEntry[];
-}
 
 // ───────────────────────── model output ─────────────────────────
 

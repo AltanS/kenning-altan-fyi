@@ -27,7 +27,15 @@ export const requestSchema = z.discriminatedUnion('kind', [
 
 export type PageRequest = z.input<typeof requestSchema>;
 
-export const rawSchema = z.strictObject({ text, finish: text, ms: z.number(), tokens: z.number() });
+export const rawSchema = z.strictObject({
+  text,
+  finish: text,
+  ms: z.number(),
+  tokens: z.number(),
+  /** Time to the first word and words per second, where the runtime measures them. */
+  ttftMs: z.number().optional(),
+  tps: z.number().optional(),
+});
 export type Raw = z.infer<typeof rawSchema>;
 
 export const replySchema = z.strictObject({

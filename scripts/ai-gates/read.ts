@@ -14,11 +14,10 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { z } from 'zod';
 
-import type { ModelFeature } from '#app/lib/ai/contracts';
 import { LANGS, type Lang } from '#app/lib/lang';
 import { must, one, parseFlags } from './args';
 import { blindSchema, type Blind } from './blind';
-import { FEATURES } from './items';
+import { FEATURES, type TestedFeature } from './items';
 import { JOBS } from './judge';
 import { readerPage } from './read-page';
 
@@ -46,7 +45,7 @@ export interface Screen {
 }
 
 export interface Selection {
-  feature: ModelFeature;
+  feature: TestedFeature;
   lang: Lang;
   source: Lang | null;
 }
@@ -59,7 +58,7 @@ const HAS_SOURCE = {
   'more-examples': false,
   talk: false,
   translate: true,
-} as const satisfies Record<ModelFeature, boolean>;
+} as const satisfies Record<TestedFeature, boolean>;
 
 /** A silent partner leaves only the learner's line in the dialogue. */
 function spoken({ learner, partner }: Turn): string[] {

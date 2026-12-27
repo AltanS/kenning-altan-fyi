@@ -1,31 +1,30 @@
 /**
- * Computes the entries of the gate file (DESIGN.md 11.1). The file is written whole, so give it every run that
- * should have an entry.
+ * Counts what judges and readers said about a run, and writes the test results that the app shows as information. The
+ * results of other models and other ways of testing stay in the file.
  *
- *   score.ts --runs run-c.jsonl ... [--key key.json ... --reader verdicts-*.json ...]
- *            [--judges score-*.json ... --settled third/score-*.json ...] [--without talk ...] [--openable yes]
- *            --out app/lib/ai/gates.json
+ *   score.ts --runs run-c.jsonl ... --key key.json ... --judges score-*.json ... [--settled third/score-*.json ...]
+ *            [--reader verdicts-*.json ...] [--without talk ...] [--out app/lib/ai/tutor/results.json]
  *
  * --key takes the key of every blind export that was answered. Their numbers must differ (blind.ts --first).
  * --judges takes the score files of judge.ts, --settled those of the judge who decided where the others differ.
  * --reader takes the files that the reading page of read.ts saves. One counts only for the entry of its own feature,
  * target and source. A reader or a judge who says odd counts as misfit.
- * Judges count wrong and misfit outputs, they never set readBy or pass. What they fail no reader can open.
- * --openable yes leaves out what no reader can open any more. Without an entry a feature is closed everywhere.
+ * Only a person sets readBy. A run that nobody has judged to the end gives no result.
  */
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { z } from 'zod';
 
-import { gateFileSchema, type GateRecord, type GateRecords } from '#app/lib/ai/gates';
-import { LANGS } from '#app/lib/lang';
-import { must, one, parseFlags } from './args';
+import { isWithinLimits, rowOf, type TestResult } from '#app/lib/ai/tutor/ask-table';
+import { LANGS, type Lang } from '#app/lib/lang';
+import { one, parseFlags } from './args';
 import { keySchema, type Key } from './blind';
 import { REPO_HASHES, computedOnce, isCurrent, type Hashes } from './hash';
-import { FEATURES, loadItems } from './items';
+import { FEATURES, MOVE_OF, type TestedFeature } from './items';
 import { VERDICTS, rowName, scoreFileSchema, type ScoreFile } from './judge';
 import { readRunLines, type RunLine } from './lines';
 import { outputsOf, runKey, type Output } from './outputs';
+import { keepResults, RESULTS_FILE } from './results-file';
 
 export const readerSchema = z.strictObject({
   reader: z.string().min(1),
@@ -47,52 +46,8 @@ export const readerSchema = z.strictObject({
 });
 export type ReaderFile = z.infer<typeof readerSchema>;
 
-const MIN_SAMPLES = 60;
-/** From this many samples the share counts, below it one wrong output is the limit. */
-const SHARE_FROM = 100;
-const WRONG_PERCENT = 3;
-const MISFIT_PERCENT = 10;
-const NOT_SHOWN_PERCENT = 10;
-const FRESH = { parts: 2, of: 3, words: 'two thirds' } as const;
 /** One judge alone can miss a fault, or see one that is not there. */
 const MIN_JUDGES = 2;
-
-export interface Counts {
-  samples: number;
-  asked: number;
-  notShown: number;
-  wrong: number;
-  misfit: number;
-  /** Asked outputs of items that no prompt was tuned on. */
-  fresh: number;
-}
-
-/** What the run alone rules out, so that no reading of it can lead to a pass. */
-export function cannotPassOf({ samples, asked, notShown, fresh }: Counts): string | undefined {
-  const reasons = [
-    notShown * 100 > asked * NOT_SHOWN_PERCENT && `${notShown} of ${asked} refused, the limit is ${NOT_SHOWN_PERCENT}%`,
-    samples < MIN_SAMPLES && `${samples} outputs to read, ${MIN_SAMPLES} are needed`,
-    fresh * FRESH.of < asked * FRESH.parts &&
-      `${fresh} of ${asked} on items that no prompt was tuned on, ${FRESH.words} are needed`,
-  ].filter((reason) => reason !== false);
-  return reasons.length === 0 ? undefined : reasons.join('; ');
-}
-
-/** The rules of DESIGN.md 11.1 without the reader, who is asked about in `entryOf`. Whole numbers, no rounding. */
-export function meetsRules(counts: Counts): boolean {
-  return cannotPassOf(counts) === undefined && hasFewFaults(counts);
-}
-
-/** A person's reading may close what the judges passed. It may not open what they failed. */
-function failedByJudges(counts: Pick<Counts, 'samples' | 'wrong' | 'misfit'>): string | undefined {
-  if (hasFewFaults(counts)) return undefined;
-  return `the judges found ${counts.wrong} wrong and ${counts.misfit} misfit of ${counts.samples}`;
-}
-
-function hasFewFaults({ samples, wrong, misfit }: Pick<Counts, 'samples' | 'wrong' | 'misfit'>): boolean {
-  const allowedWrong = samples < SHARE_FROM ? 1 : Math.floor((samples * WRONG_PERCENT) / 100);
-  return wrong <= allowedWrong && misfit * 100 <= samples * MISFIT_PERCENT;
-}
 
 interface Faults {
   wrong: number;
@@ -212,10 +167,18 @@ function countsOfJudges(outputs: readonly Output[], judged: Judgements, settled:
   };
 }
 
-export interface Row {
-  entry: GateRecord;
+export interface Row extends Faults {
+  modelId: string;
+  tier: 'c' | 'd';
+  feature: TestedFeature;
+  target: Lang;
+  source: Lang | null;
+  samples: number;
   /** false: neither a reader nor enough judges have seen every output, so no count of faults means anything. */
   isJudged: boolean;
+  judges: string[];
+  readBy: string;
+  readAt: string;
   /** Outputs on which the judges differ and that nobody has settled. */
   differ: number;
   asked: number;
@@ -223,16 +186,31 @@ export interface Row {
   medianMs: number;
 }
 
-/** false: the run or its judges have already ruled it out, so a fluent person need not read it. */
-export function canOpen({ entry }: Pick<Row, 'entry'>): boolean {
-  return entry.cannotPass === undefined;
+/** null: there is nothing honest to say about this run yet. */
+export function resultOf(row: Row, hashes: Hashes): TestResult | null {
+  const { modelId, feature, target, source, samples, wrong, misfit, judges, readBy, readAt, isJudged } = row;
+  if (!isJudged) return null;
+  return {
+    family: rowOf(modelId, 'device').family,
+    modelId,
+    via: 'device',
+    move: MOVE_OF[feature],
+    lang: target,
+    source,
+    samples,
+    wrong,
+    misfit,
+    askHash: hashes.prompt(feature),
+    itemsHash: hashes.items(feature, target),
+    judges,
+    readBy,
+    readAt,
+  };
 }
 
 export interface ScoreInput {
   lines: readonly RunLine[];
   hashes: Hashes;
-  /** false: the item file is known or the item was used to tune a prompt. */
-  isFresh: (output: Output) => boolean;
   key?: Pick<Key, 'items'>;
   readers?: readonly ReaderFile[];
   judges?: readonly ScoreFile[];
@@ -276,64 +254,36 @@ function countsOfVerdicts(
   return { wrong, misfit, isComplete: judged === sum(outputs, (output) => output.samples) };
 }
 
-function entryOf(outputs: readonly Output[], input: ScoreInput): Row {
+function rowOfOutputs(outputs: readonly Output[], input: ScoreInput): Row {
   const [{ run, feature, target, source }] = outputs;
-  const { key = { items: {} }, readers = [], judges = [], settled = [], hashes } = input;
-  const samples = sum(outputs, (output) => output.samples);
-  const asked = sum(outputs, (output) => output.asked);
+  const { key = { items: {} }, readers = [], judges = [], settled = [] } = input;
   // Only a person who read this feature in this pair counts, and only one who has judged every output.
   const own = readers.filter(
     (reader) => reader.feature === feature && reader.lang === target && reader.source === source,
   );
+  const samples = sum(outputs, (output) => output.samples);
   const read = countsOfVerdicts(outputs, readVerdicts(key, own));
   const isRead = own.length > 0 && samples > 0 && read.isComplete;
   const judged = countsOfJudges(outputs, judgements(key, judges), judgements(key, settled));
-  const isJudged = isRead || judged.isComplete;
   // Half a judging would make the rest look clean.
-  const { wrong, misfit } =
-    isRead ? read
-    : judged.isComplete ? judged
-    : { wrong: 0, misfit: 0 };
-  const counts: Counts = {
-    samples,
-    asked,
-    notShown: sum(outputs, (output) => output.notShown),
-    wrong,
-    misfit,
-    fresh: sum(outputs, (output) => (input.isFresh(output) ? output.asked : 0)),
-  };
-  const cannotPass =
-    [cannotPassOf(counts), judged.isComplete ? failedByJudges({ samples, ...judged }) : undefined]
-      .filter((reason) => reason !== undefined)
-      .join('; ') || undefined;
-  const entry: GateRecord = {
+  const counted = [...(isRead ? [read] : []), ...(judged.isComplete ? [judged] : [])];
+  const readDates = own.map((reader) => reader.readAt).toSorted();
+  return {
     modelId: run.modelId,
+    tier: run.tier,
     feature,
     target,
     source,
-    tier: run.tier,
     samples,
-    clean: isJudged ? samples - wrong - misfit : 0,
-    wrong,
-    misfit,
-    promptHash: hashes.prompt(feature),
-    itemsHash: hashes.items(feature, target),
+    // A person may find more than the judges, and does not make good what they found.
+    wrong: Math.max(0, ...counted.map(({ wrong }) => wrong)),
+    misfit: Math.max(0, ...counted.map(({ misfit }) => misfit)),
+    isJudged: counted.length > 0,
+    judges: judged.isComplete ? [...new Set([...judges, ...settled].map(({ judge }) => judge))].toSorted() : own.map(({ reader }) => reader),
     readBy: isRead ? own.map((reader) => reader.reader).join(', ') : '',
-    readAt:
-      isRead ?
-        (own
-          .map((reader) => reader.readAt)
-          .toSorted()
-          .at(-1) ?? '')
-      : '',
-    pass: isRead && cannotPass === undefined && meetsRules(counts),
-  };
-  if (cannotPass !== undefined) entry.cannotPass = cannotPass;
-  return {
-    entry,
-    isJudged,
+    readAt: isRead ? (readDates.at(-1) ?? '') : '',
     differ: judged.differ,
-    asked,
+    asked: sum(outputs, (output) => output.asked),
     refused: refusedByReason(outputs),
     medianMs: median(outputs.flatMap((output) => output.ms)),
   };
@@ -355,7 +305,7 @@ export function score(input: ScoreInput): Score {
     groups.set(name, group);
     group.push(output);
   }
-  const rows = [...groups.keys()].toSorted().map((name) => entryOf(groups.get(name) ?? [], input));
+  const rows = [...groups.keys()].toSorted().map((name) => rowOfOutputs(groups.get(name) ?? [], input));
   return { rows, stale: input.lines.length - current.length };
 }
 
@@ -371,22 +321,17 @@ export function table(rows: readonly Row[]): string {
     'wrong',
     'misfit',
     'differ',
-    'pass',
-    'cannot pass',
+    'limits',
   ];
-  const body = rows.map(({ entry, isJudged, differ, asked, refused, medianMs }) => [
-    entry.feature,
-    entry.source === null ? entry.target : `${entry.target}<${entry.source}`,
-    entry.tier,
+  const body = rows.map(({ isJudged, differ, asked, refused, medianMs, ...row }) => [
+    row.feature,
+    row.source === null ? row.target : `${row.target}<${row.source}`,
+    row.tier,
     String(asked),
-    String(entry.samples),
+    String(row.samples),
     [...refused].map(([reason, count]) => `${reason} ${count}`).join(', ') || '-',
     String(medianMs),
-    isJudged ? String(entry.wrong) : '-',
-    isJudged ? String(entry.misfit) : '-',
-    isJudged ? String(differ) : '-',
-    entry.pass ? 'yes' : 'no',
-    entry.cannotPass ?? '-',
+    ...(isJudged ? [String(row.wrong), String(row.misfit), String(differ), isWithinLimits(row) ? 'within' : 'over'] : ['-', '-', '-', '-']),
   ]);
   const all = [head, ...body];
   const widths = head.map((_, column) => Math.max(...all.map((row) => row[column].length)));
@@ -400,20 +345,12 @@ export function table(rows: readonly Row[]): string {
     .join('\n');
 }
 
-function freshness(output: Output): boolean {
-  const file = loadItems(output.feature, output.target);
-  if (file.seen) return false;
-  if (file.feature !== 'more-examples') return true;
-  return file.items.find((item) => item.id === output.itemId)?.tuned !== true;
-}
-
 const readJson = (path: string) => JSON.parse(readFileSync(path, 'utf8'));
 
 function write(argv: readonly string[]): void {
-  const flags = parseFlags(argv, ['runs', 'key', 'reader', 'judges', 'settled', 'without', 'openable', 'out']);
+  const flags = parseFlags(argv, ['runs', 'key', 'reader', 'judges', 'settled', 'without', 'out']);
   const without = z.array(z.enum(FEATURES)).parse(flags.get('without') ?? []);
-  const onlyOpenable = z.literal('yes').optional().parse(one(flags, 'openable')) === 'yes';
-  const out = must(flags, 'out');
+  const out = one(flags, 'out') ?? RESULTS_FILE;
   const keys = (flags.get('key') ?? []).map((path) => keySchema.parse(readJson(path)));
   const readers = (flags.get('reader') ?? []).map((path) => readerSchema.parse(readJson(path)));
   const scoresOf = (flag: string) => (flags.get(flag) ?? []).map((path) => scoreFileSchema.parse(readJson(path)));
@@ -422,20 +359,12 @@ function write(argv: readonly string[]): void {
   if (keys.length === 0 && readers.length + judges.length + settled.length > 0) throw new Error('Answers need --key.');
   const lines = (flags.get('runs') ?? []).flatMap(readRunLines).filter((line) => !without.includes(line.feature));
   if (lines.length === 0) throw new Error('No run lines. Give --runs.');
-  const { rows, stale } = score({
-    lines,
-    hashes: computedOnce(REPO_HASHES),
-    isFresh: freshness,
-    key: joinKeys(keys),
-    readers,
-    judges,
-    settled,
-  });
-  const kept = onlyOpenable ? rows.filter(canOpen) : rows;
-  const file: GateRecords = { generatedAt: new Date().toISOString(), entries: kept.map((row) => row.entry) };
-  writeFileSync(out, `${JSON.stringify(gateFileSchema.parse(file), null, 2)}\n`);
+  const hashes = computedOnce(REPO_HASHES);
+  const { rows, stale } = score({ lines, hashes, key: joinKeys(keys), readers, judges, settled });
+  const results = rows.map((row) => resultOf(row, hashes)).filter((result) => result !== null);
+  keepResults(results, out);
   console.log(table(rows));
-  if (onlyOpenable) console.log(`${kept.length} of ${rows.length} rows can still open and have an entry.`);
+  console.log(`${results.length} of ${rows.length} rows are judged to the end and stand in ${out}.`);
   if (stale > 0) console.log(`${stale} lines are of an older prompt or older items and were left out.`);
 }
 

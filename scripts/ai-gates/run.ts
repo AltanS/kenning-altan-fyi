@@ -8,7 +8,8 @@
  *   3. judges (optional, any model reads blind.json and writes [{ n, letter, wrong, misfit, note }]), or
  *      read.ts --blind blind.json --lang de --out <folder>, a page a fluent person reads, which saves reader-de.json.
  *   4. score.ts --runs run-c.jsonl --key key.json --reader reader-de.json [--judges j1.json j2.json]
- *      [--without talk] --out app/lib/ai/gates.json
+ *      [--without talk]
+ *      writes app/lib/ai/tutor/results.json. It keeps the results of other models and other ways of testing.
  *
  * Each script runs with: node --import tsx scripts/ai-gates/<name>.ts
  * Tier c needs WebGPU, tier d a laptop without it. --packs is a folder with manifest.json and the pack files.
@@ -22,7 +23,7 @@ import { z } from 'zod';
 import { LANGS } from '#app/lib/lang';
 import { must, one, parseFlags } from './args';
 import { launchChrome, type Page } from './chrome';
-import { itemsHash, promptHash, type Hashes } from './hash';
+import { computedOnce, REPO_HASHES } from './hash';
 import { FEATURES, listItemFiles } from './items';
 import { appendRunLine, doneKeys, openRunFile } from './lines';
 import { replySchema } from './page/protocol';
@@ -61,20 +62,6 @@ export function parseRunOptions(argv: readonly string[]): z.infer<typeof options
   });
 }
 
-/** Read once: a file edited while the run goes on would tie old answers to new code. */
-function fixedHashes(): Hashes {
-  const seen = new Map<string, string>();
-  const once = (key: string, make: () => string) => {
-    const value = seen.get(key) ?? make();
-    seen.set(key, value);
-    return value;
-  };
-  return {
-    prompt: (feature) => once(feature, () => promptHash(feature)),
-    items: (feature, target) => once(`${feature}.${target}`, () => itemsHash(feature, target)),
-  };
-}
-
 function askOn(page: Page): Ask {
   return async (request) => {
     const answer = await page.evaluate(`window.gateCall(${JSON.stringify(JSON.stringify(request))})`);
@@ -88,7 +75,8 @@ async function run(argv: readonly string[]): Promise<void> {
   const packs = resolve(options.packs);
   mkdirSync(out, { recursive: true });
 
-  const hashes = fixedHashes();
+  // Read once: a file edited while the run goes on would tie old answers to new code.
+  const hashes = computedOnce(REPO_HASHES);
   const files = listItemFiles({ feature: options.feature, target: options.target });
   const jobs = planJobs(files, options.limit);
   if (jobs.length === 0) throw new Error('No items match these filters.');

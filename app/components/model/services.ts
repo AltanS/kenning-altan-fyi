@@ -5,9 +5,8 @@
 import { createContext, useContext } from 'react';
 
 import { detectCapability } from '#app/lib/ai/capability';
-import type { DetectCapability, FeatureGate, LanguageModel, Translator } from '#app/lib/ai/contracts';
+import type { DetectCapability, LanguageModel, Translator } from '#app/lib/ai/contracts';
 import {
-  featureGate,
   getExplainSentence,
   getLanguageModel,
   getMoreExamples,
@@ -28,7 +27,6 @@ export interface ModelServices {
   getTranslator: () => Translator;
   getLanguageModel: () => Promise<LanguageModel | null>;
   getPacks: () => DevicePacks;
-  featureGate: FeatureGate;
   getExplainSentence: () => ExplainSentence;
   getMoreExamples: () => MoreExamples;
   openTalk: OpenTalk;
@@ -42,11 +40,10 @@ export const browserModelServices: ModelServices = {
   getTranslator,
   getLanguageModel,
   getPacks,
-  featureGate,
   getExplainSentence,
   getMoreExamples,
   openTalk,
-  canSecond: createCanSecond({ model: getLanguageModel, gate: featureGate, capability: detectCapability }),
+  canSecond: createCanSecond({ model: getLanguageModel, capability: detectCapability }),
   detectCapability,
   readConcepts: () => readConcepts({ packs: getPacks(), read: (url) => readPackFile(url) }),
 };

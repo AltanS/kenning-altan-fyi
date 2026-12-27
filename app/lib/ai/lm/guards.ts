@@ -6,8 +6,8 @@ import type { Lang } from '#app/lib/lang';
 const fail = (failure: GuardFailure): GuardResult => ({ ok: false, failure });
 const pass = (text: string): GuardResult => ({ ok: true, text });
 
-const THINK_TAGS = /<\/?think>|<\|?channel\|?>/i;
-const MARKS = /[*_#[\]<>{}|]|https?:|\p{Extended_Pictographic}/u;
+export const THINK_TAGS = /<\/?think>|<\|?channel\|?>/i;
+export const MARKS = /[*_#[\]<>{}|]|https?:|\p{Extended_Pictographic}/u;
 /** A heading, a bullet, or a label in front of the answer. */
 const NOTES = /^\s*(\*\*|#|[-*]\s)|(?<!\p{L})(Übersetzung|Çeviri|Translation|Note|Hinweis|Not)\s*:/mu;
 
@@ -46,7 +46,7 @@ const MIN_RATIO = 0.35;
 const MAX_RATIO = 2.6;
 const LANGUAGE_MARGIN = 3;
 
-function hasWrongLength(source: string, text: string): boolean {
+export function hasWrongLength(source: string, text: string): boolean {
   if (source.length < SHORT_SOURCE) return text.length > SHORT_LIMIT;
   const ratio = text.length / source.length;
   return ratio < MIN_RATIO || ratio > MAX_RATIO;
