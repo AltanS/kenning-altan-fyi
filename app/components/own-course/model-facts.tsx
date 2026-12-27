@@ -47,7 +47,7 @@ export function ModelFacts({ models, chosen, size }: ModelFactsProps) {
         <p>
           <ModelLabel id={chosen.fast.model} name={models.facts.fast?.info?.name} />
         </p>
-        <p className="text-muted-foreground">{isOneModel(models) ? t('ai:role.sameModel') : t('checksHint')}</p>
+        <p className="text-muted-foreground">{isOneModel(models) ? t('ai:role.sameModel') : `${t('checksHint')} ${t('checksRead')}`}</p>
       </Fact>
       <Fact term={t('price')}>{priceText()}</Fact>
     </Facts>

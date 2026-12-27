@@ -10,10 +10,10 @@ import { EXERCISES_ASKED } from './prompts';
 /** What a learner gets with OpenRouter and no other choice (docs/own-courses.md, decision 2). Only a default. */
 export const OPENROUTER_DEFAULTS = { advanced: 'anthropic/claude-sonnet-5.6', fast: 'google/gemini-3.8-flash' } as const;
 
-export type MakerStepKind = 'plan' | 'part' | 'solve' | 'wrong' | 'rule';
+export type MakerStepKind = 'plan' | 'part' | 'solve' | 'wrong' | 'read' | 'rule';
 
 /** As today: the wrong answers are read with little thought, which found more and cost a tenth. */
-export const MAKER_THINKING = { plan: 'medium', part: 'medium', solve: 'medium', wrong: 'low', rule: 'medium' } as const satisfies Record<MakerStepKind, Thinking>;
+export const MAKER_THINKING = { plan: 'medium', part: 'medium', solve: 'medium', wrong: 'low', read: 'medium', rule: 'medium' } as const satisfies Record<MakerStepKind, Thinking>;
 
 /** What differs for a small writer, besides the exercises that it is asked for (`EXERCISES_ASKED`): most run on one computer, which writes one text at a time. */
 export const WRITER_FORM = {
@@ -26,7 +26,7 @@ export const WRITER_FORM = {
  * Room for the thinking and the answer. Most answers of the real runs need a half of it. More room for the few that
  * need it all would be paid by a model that never ends: it fills what it gets. The limit of a course reserves this much.
  */
-const MAX_TOKENS = { plan: 8000, part: 32_000, solve: 8000, rule: 16_000, wrong: 6000 } as const satisfies Record<MakerStepKind, number>;
+const MAX_TOKENS = { plan: 8000, part: 32_000, solve: 8000, rule: 16_000, wrong: 6000, read: 8000 } as const satisfies Record<MakerStepKind, number>;
 
 /** A small writer is asked for fewer exercises, and its window is small too. Whole thousands. */
 export function maxTokensOf(kind: MakerStepKind, writer: ModelClass): number {

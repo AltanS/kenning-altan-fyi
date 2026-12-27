@@ -19,7 +19,8 @@ const OWN_COURSE_FORM = 1;
 export const OWN_COURSE_PARTS = 4;
 export const ITEMS_PER_PART = { min: 8, max: 16 } as const;
 export const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'] as const;
-export const CHECKS = ['code', 'solved', 'wrong-answers'] as const;
+/** 'read': a reader has read every sentence that no solving reads: the card, the dialogue and each answer in its sentence. */
+export const CHECKS = ['code', 'solved', 'wrong-answers', 'read'] as const;
 export type OwnCheck = (typeof CHECKS)[number];
 
 /**
@@ -67,6 +68,9 @@ export const ownItemSchema = z
   ])
   .refine((item) => written(item.answers) <= VARIANTS.answers, { path: ['answers'], message: `more than ${VARIANTS.answers} answers written out` })
   .refine((item) => written(notAnswers(item)) <= VARIANTS.wrong, { path: ['wrong'], message: `more than ${VARIANTS.wrong} wrong and other answers written out` });
+
+/** A text of the card or the dialogue in the course language, as a ruling may put it right. */
+export const ownTextSchema = own(160);
 
 const example = z.strictObject({ target: own(200), meaning: text(200) });
 const side = z.strictObject({ target: own(160), meaning: text(160), says: text(200) });

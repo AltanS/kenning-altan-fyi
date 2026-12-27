@@ -65,7 +65,7 @@ const parts = await Promise.all(plan.parts.map(async (_, index) => {
       return faults.length === 0 ? [] : [{ id, item, found: faults.join('. ') }];
     });
     if (doubts.length === 0) { open = []; break; }
-    const { rulings } = await ask(`rule ${index + 1}.${round}`, advanced, rulingDraft, rulingPrompt({ wish, part, doubts }), 'medium');
+    const { rulings } = await ask(`rule ${index + 1}.${round}`, advanced, rulingDraft, rulingPrompt({ wish, part, doubts, texts: [] }), 'medium');
     open = [];
     for (const doubt of doubts) {
       const ruling = rulings.find((entry) => entry.id === doubt.id);

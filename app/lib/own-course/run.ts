@@ -13,14 +13,18 @@ import type { ModelClass } from '#app/lib/ai/tutor/ask-table';
 import { EXPLAIN_LANGS, LANGS } from '#app/lib/lang';
 import { expand } from '#app/lib/tutor/check/expand';
 import { normalise } from '#app/lib/tutor/check/normalise';
-import { buildCourse, formatFaults, itemFaults, mistakeId, newItemId, toOwnDialogue, toOwnItem, toOwnPart, withCleanIds } from './assemble';
+import { buildCourse, cleanItem, formatFaults, itemFaults, mistakeId, newItemId, toOwnDialogue, toOwnItem, toOwnPart } from './assemble';
 import { doubtsOf, fullSentence, isNamedWrong, isPlainMiss, isSolved, toExercise } from './check';
-import { jsonAskOf, partDraft, planAnswer, rulingDraft, solverDraft, wrongCheckDraft, type ItemDraft, type PlanDraft } from './draft';
-import { CHECKS, ITEMS_PER_PART, LEVELS, OWN_COURSE_PARTS, ownCourseSchema, writerSchema, type OwnCheck, type OwnCourse, type OwnItem, type OwnPart, type Writer } from './format';
+import { jsonAskOf, partDraft, planAnswer, readingDraft, rulingDraft, solverDraft, wrongCheckDraft, type ItemDraft, type PartDraft, type PlanDraft, type ReadingDraft, type RulingDraft } from './draft';
+import { formCheck, namesIn } from './forms/form-check';
+import type { KnownWord } from './forms/known-words';
+import type { FormDoubt } from './forms/turkish';
+import { CHECKS, ITEMS_PER_PART, LEVELS, OWN_COURSE_PARTS, ownCourseSchema, ownTextSchema, writerSchema, type OwnCheck, type OwnCourse, type OwnItem, type OwnPart, type Writer } from './format';
 import { askWayOf, MAKER_THINKING, makerAnswerOf, WRITER_FORM, type AskWay, type MakerAnswer, type MakerStepKind } from './maker-port';
 import { refName, type MakerPort, type ModelFacts } from './model-facts';
 import type { RunProblem } from './problem';
-import { partPrompt, planPrompt, PROMPT_VERSION, rulingPrompt, solverPrompt, solverTask, wrongCheckPrompt, type Doubt, type Prompt, type WrongTask } from './prompts';
+import { partPrompt, planPrompt, PROMPT_VERSION, readingPrompt, rulingPrompt, solverPrompt, solverTask, wrongCheckPrompt, type Doubt, type Prompt, type WrongTask } from './prompts';
+import { findingsOf, linesOf, NOTHING_FOUND, readItemOf, withTexts, type Findings, type ReadLine, type TextDoubt } from './reading';
 import { withNewPart, type Rewritten } from './rewrite';
 import { joinWriters, writerOf } from './writers';
 
@@ -78,6 +82,8 @@ export interface PartChange {
   key: string;
   reason: string | null;
   isLeftOut: boolean;
+  /** A text of the rule card or the dialogue and not an exercise: `key` is how it was, `given` how it is now. */
+  isText: boolean;
 }
 
 export interface PartProgress {
@@ -155,7 +161,7 @@ const ATTEMPTS = 2;
 /** A part that keeps too few exercises is written once more. */
 const PART_VERSIONS = 2;
 const ROUNDS = 2;
-const TIER_OF = { plan: 'advanced', part: 'advanced', rule: 'advanced', solve: 'fast', wrong: 'fast' } as const satisfies Record<MakerStepKind, MakerTier>;
+const TIER_OF = { plan: 'advanced', part: 'advanced', rule: 'advanced', solve: 'fast', wrong: 'fast', read: 'fast' } as const satisfies Record<MakerStepKind, MakerTier>;
 
 function readAnswer<Schema extends z.ZodType>(schema: Schema, text: string): z.infer<Schema> | null {
   try {
@@ -201,13 +207,16 @@ export function nextWay(kind: MakerStepKind, { state, facts }: { state: MakerSta
   return askWayOf(kind, { cls: facts.cls, caps: facts.info.caps, cuts: state.cuts[cutName(kind, state.models[TIER_OF[kind]])] ?? 0 });
 }
 
+/** What code suspects in the texts of one round, by the text. */
+const formDoubtsSchema = z.record(z.string(), z.array(z.strictObject({ word: z.string(), right: z.string() })));
+
 type Solution = z.infer<typeof solverDraft>['solved'][number];
 /** What was found against exercises, by their id: nothing. */
 const NO_HITS: ReadonlyMap<string, string[]> = new Map();
 
 /** True for a step of the fast tier. */
 function isFast(step: string): boolean {
-  return /^(?:solve|wrong):/u.test(step);
+  return /^(?:solve|wrong|read):/u.test(step);
 }
 
 /** The provider would not take the question as it was put. Nothing was worked on, so nothing was paid. */
@@ -231,11 +240,12 @@ function systemFor(prompt: Prompt, { info, json }: { info: NonNullable<ModelFact
   return isAddedByPort ? prompt.system : systemWithSchema(prompt.system, json);
 }
 
-/** The exercises that somebody solved are counted, so one part is enough for "solved". Of the wrong answers a course says one thing, so it needs all parts. */
+/** The exercises that somebody solved are counted, so one part is enough for "solved". Of every other check a course says one thing, so it needs all parts. */
 function checksOf(made: readonly MadePart[]): OwnCheck[] {
-  const isRead = made.every(({ checks }) => checks.includes('wrong-answers'));
-  const isSolvedBlind = made.some(({ checks }) => checks.includes('solved'));
-  return CHECKS.filter((name) => name === 'code' || (name === 'solved' ? isSolvedBlind : isRead));
+  return CHECKS.filter((name) => {
+    const ran = ({ checks }: MadePart): boolean => checks.includes(name);
+    return name === 'solved' ? made.some(ran) : made.every(ran);
+  });
 }
 
 function keyOf(item: ItemDraft): string {
@@ -353,6 +363,37 @@ export function createRun(state: MakerState, ports: RunPorts, { isSavedOnly = fa
     }
   }
 
+  let listed: Promise<KnownWord[]> | null = null;
+
+  /** The word list, asked for once. Without it code knows the words of the part and no others. */
+  function wordList(): Promise<KnownWord[]> {
+    listed ??= ports.words(wish.lang).then((words) => words ?? []);
+    return listed;
+  }
+
+  /**
+   * What code suspects in these lines, by their text. It is kept like an answer: the word list can come to the device in
+   * the middle of a run, and a run that is read again must find the same.
+   */
+  async function suspectedForms({ step, lines, part }: { step: string; lines: readonly ReadLine[]; part: PartDraft }): Promise<ReadonlyMap<string, FormDoubt[]>> {
+    const saved = state.answers[step];
+    const known = saved === undefined ? null : readAnswer(formDoubtsSchema, saved);
+    if (known !== null) return new Map(Object.entries(known));
+    if (isSavedOnly) throw new MakerStop('stopped');
+    const { examples, mixUp, table } = part.rule;
+    const doubtsIn = formCheck({
+      names: namesIn(JSON.stringify(part)),
+      lang: wish.lang,
+      listed: await wordList(),
+      lemmas: [...part.items.map((item) => ('hint' in item ? (item.hint ?? '') : '')), ...part.words.map(({ word }) => word)],
+      barred: [...examples.map(({ target }) => target), mixUp?.one.target ?? '', mixUp?.other.target ?? '', ...(table?.rows ?? []).flat(), ...(part.dialogue?.lines ?? []).map(({ text }) => text)],
+    });
+    const found = new Map(lines.map(({ text }) => [text, doubtsIn(text)] as const).filter(([, doubts]) => doubts.length > 0));
+    state.answers[step] = JSON.stringify(Object.fromEntries(found));
+    await ports.save(state);
+    return found;
+  }
+
   async function plan(): Promise<PlanDraft> {
     const { size } = state;
     return withinSize(await call({ step: 'plan', kind: 'plan', schema: planAnswer, prompt: (writer) => planPrompt(wish, { writer, size }) }), size);
@@ -380,7 +421,7 @@ export function createRun(state: MakerState, ports: RunPorts, { isSavedOnly = fa
     });
     const mistakes = draft.mistakes.map((mistake) => mistakeId(mistake.id));
     const items = new Map<string, ItemDraft>(
-      draft.items.map((item, place) => [`${index + 1}.${String(place + 1).padStart(2, '0')}`, withCleanIds(item)]),
+      draft.items.map((item, place) => [`${index + 1}.${String(place + 1).padStart(2, '0')}`, cleanItem(item)]),
     );
     const solved = new Set<string>();
     const changed = new Set<string>();
@@ -400,7 +441,7 @@ export function createRun(state: MakerState, ports: RunPorts, { isSavedOnly = fa
     const checks: OwnCheck[] = ['code'];
 
     const note = (id: string, item: ItemDraft, reason: string | null, isLeftOut: boolean): void => {
-      changes.set(id, { given: given.get(id) ?? null, key: keyOf(item), reason, isLeftOut });
+      changes.set(id, { given: given.get(id) ?? null, key: keyOf(item), reason, isLeftOut, isText: false });
     };
 
     function leaveOut(id: string, reason: string | null): void {
@@ -427,6 +468,46 @@ export function createRun(state: MakerState, ports: RunPorts, { isSavedOnly = fa
       isUnfinished ||= weakest.length > spare;
     }
 
+    /** What stands on the card and in the dialogue, by the text that the writer wrote, where a ruling put it right. */
+    const ruledTexts = new Map<string, string>();
+
+    /** The lines that a reader marks. Without an answer of the reader, none, and the part says so. */
+    async function markedLines(lines: readonly ReadLine[]): Promise<ReadingDraft['wrong']> {
+      const step = `read:${name}`;
+      const reading = await check({ step, kind: 'read', schema: readingDraft, prompt: () => readingPrompt({ wish, lines }) });
+      isUnfinished ||= reading === null;
+      if (reading === null) return [];
+      steps.push(step);
+      checks.push('read');
+      return reading.wrong;
+    }
+
+    /** What code and a reader find in the texts that no solving reads. The card is read once, and what is written anew only by code. */
+    async function readTexts(open: readonly string[], round: number): Promise<Findings> {
+      const sound = open.flatMap((id) => {
+        const item = items.get(id);
+        // An answer that the file refuses can stand for thousands of sentences.
+        return item === undefined || formatFaults(item).length > 0 ? [] : [readItemOf(id, item)];
+      });
+      const lines = linesOf({ card: round === 1 ? draft : null, items: sound, lang: wish.lang });
+      const forms = await suspectedForms({ step: `code:${name}.${round}`, lines, part: draft });
+      return findingsOf({ lines, forms, marked: round === 1 ? await markedLines(lines) : [] });
+    }
+
+    /** Puts the texts of the card and the dialogue right, as they were ruled. */
+    function applyTexts(texts: readonly TextDoubt[], ruled: RulingDraft['texts']): void {
+      for (const { n, text } of texts) {
+        const ruling = ruled.find((entry) => entry.n === n);
+        const right = ruling?.right?.trim() ?? null;
+        // Not ruled on, or with a text that the file refuses: what was found against it still stands.
+        const isOpen = ruling === undefined || (right !== null && !ownTextSchema.safeParse(right).success);
+        isUnfinished ||= isOpen;
+        if (isOpen || right === null || right === text) continue;
+        ruledTexts.set(text, right);
+        changes.set(`text ${n}`, { given: right.replaceAll('|', ''), key: text.replaceAll('|', ''), reason: ruling.because, isLeftOut: false, isText: true });
+      }
+    }
+
     /** The named wrong answers that a third reader says people do say, by the id of the exercise. */
     async function readWrongAnswers(open: readonly string[]): Promise<ReadonlyMap<string, string[]>> {
       const tasks: WrongTask[] = open.flatMap((id) => {
@@ -446,12 +527,12 @@ export function createRun(state: MakerState, ports: RunPorts, { isSavedOnly = fa
       steps.push(step);
       checks.push('wrong-answers');
       const hits = new Map<string, string[]>();
-      for (const { id, answer, differs } of reading.said) {
+      for (const { id, answer, differs, isStandard } of reading.said) {
         const item = items.get(id);
         if (item === undefined || !open.includes(id)) continue;
         // Only what the course really calls a mistake: a reader may return another text.
         if (!isNamedWrong({ exercise: toExercise({ id, item, explainIn: wish.explainIn }), answers: [answer], lang: wish.lang })) continue;
-        hits.set(id, [...(hits.get(id) ?? []), `a third reader says that people do say "${answer}": ${differs}`]);
+        hits.set(id, [...(hits.get(id) ?? []), `a third reader says that people do say "${answer}"${isStandard ? '' : ', and that no grammar of the standard has it'}: ${differs}`]);
       }
       return hits;
     }
@@ -490,21 +571,26 @@ export function createRun(state: MakerState, ports: RunPorts, { isSavedOnly = fa
     }
 
     /** Asks the second reader and returns what speaks against each exercise. Without its answer, what code and the third reader found. */
-    async function solve(open: readonly string[], round: number): Promise<{ doubts: Doubt[]; isSolvedBlind: boolean }> {
+    async function solve(open: readonly string[], round: number): Promise<{ doubts: Doubt[]; texts: TextDoubt[]; isSolvedBlind: boolean }> {
       tell('solving');
       const tasks = open.flatMap((id) => {
         const item = items.get(id);
         return item === undefined ? [] : [solverTask(id, item)];
       });
       const step = `solve:${name}.${round}`;
-      // The first round also reads the wrong answers and looks for what code can suspect.
-      const [solving, reading] = await Promise.allSettled([
+      // The first round also reads the wrong answers and every other text, and looks for what code can suspect.
+      const [solving, reading, texts] = await Promise.allSettled([
         check({ step, kind: 'solve', schema: solverDraft, prompt: () => solverPrompt({ wish, tasks }) }),
         round === 1 ? readWrongAnswers(open) : NO_HITS,
+        readTexts(open, round),
       ]);
       // Both have ended, so that no answer arrives after the run has said it stopped.
       if (solving.status === 'rejected') throw solving.reason;
       if (reading.status === 'rejected') throw reading.reason;
+      if (texts.status === 'rejected') throw texts.reason;
+      // Nobody rules after the last round. A form that is only suspected does not take an exercise out, so the part says it.
+      isUnfinished ||= round > ROUNDS && texts.value.items.size > 0;
+      const read = round > ROUNDS ? NOTHING_FOUND : texts.value;
       const solutions = solving.value;
       if (solutions !== null) {
         steps.push(step);
@@ -518,15 +604,15 @@ export function createRun(state: MakerState, ports: RunPorts, { isSavedOnly = fa
         // With an answer of the second reader, `hear` counts this.
         if (solutions === null && third.length > 0) contested.add(id);
         const heard = solutions === null ? [] : hear({ id, item, solution: solutions.solved.find((entry) => entry.id === id), third });
-        const found = [...codeFaults(id, item), ...heard, ...third, ...(suspected.get(id) ?? [])];
+        const found = [...codeFaults(id, item), ...heard, ...third, ...(read.items.get(id) ?? []), ...(suspected.get(id) ?? [])];
         return found.length === 0 ? [] : [{ id, item, found: found.join('. ') }];
       });
-      return { doubts, isSolvedBlind: solutions !== null };
+      return { doubts, texts: read.texts, isSolvedBlind: solutions !== null };
     }
 
     let open = [...items.keys()];
     for (let round = 1; round <= ROUNDS && open.length > 0; round += 1) {
-      const { doubts: found, isSolvedBlind } = await solve(open, round);
+      const { doubts: found, texts, isSolvedBlind } = await solve(open, round);
       if (!isSolvedBlind && round > 1) {
         leaveOpen(open);
         open = [];
@@ -537,16 +623,18 @@ export function createRun(state: MakerState, ports: RunPorts, { isSavedOnly = fa
       for (const { id } of found.filter((doubt) => twice.has(doubt.id))) leaveOut(id, null);
       const doubts = found.filter((doubt) => !twice.has(doubt.id));
       open = [];
-      if (doubts.length === 0) break;
+      if (doubts.length === 0 && texts.length === 0) break;
 
       tell('ruling');
       const step = `rule:${name}.${round}`;
-      const ruled = await check({ step, kind: 'rule', schema: rulingDraft, prompt: () => rulingPrompt({ wish, part: draft, doubts }) });
+      const ruled = await check({ step, kind: 'rule', schema: rulingDraft, prompt: () => rulingPrompt({ wish, part: draft, doubts, texts }) });
       if (ruled === null) {
+        isUnfinished ||= texts.length > 0;
         leaveOpen(doubts.map(({ id }) => id));
         break;
       }
       steps.push(step);
+      applyTexts(texts, ruled.texts);
       for (const { id, item } of doubts) {
         const ruling = ruled.rulings.find((entry) => entry.id === id);
         if (ruling?.ruling === 'keep') {
@@ -561,7 +649,7 @@ export function createRun(state: MakerState, ports: RunPorts, { isSavedOnly = fa
           continue;
         }
         note(id, item, because, false);
-        items.set(id, withCleanIds(replacement));
+        items.set(id, cleanItem(replacement));
         changed.add(id);
         open.push(id);
       }
@@ -585,7 +673,8 @@ export function createRun(state: MakerState, ports: RunPorts, { isSavedOnly = fa
     tell('solving');
     if (kept.length < ITEMS_PER_PART.min) return null;
     const planned = course.parts[index];
-    const part = toOwnPart({ number: index + 1, title: planned?.title ?? '', goal: planned?.goal ?? '', draft, items: kept });
+    const ruled = withTexts(draft, ruledTexts);
+    const part = toOwnPart({ number: index + 1, title: planned?.title ?? '', goal: planned?.goal ?? '', draft: ruled, items: kept });
     if (part === null) return null;
     const modelsOf = (kind: (step: string) => boolean): Writer[] =>
       steps.filter(kind).flatMap((step) => (state.writers[step] === undefined ? [] : [state.writers[step]]));
@@ -597,7 +686,7 @@ export function createRun(state: MakerState, ports: RunPorts, { isSavedOnly = fa
       solvedBlind: inPart(solved),
       changed: inPart(changed),
       keptAgainst: inPart(keptAgainst),
-      dialogue: toOwnDialogue(draft.dialogue),
+      dialogue: toOwnDialogue(ruled.dialogue),
       dropped: draft.items.length - part.items.length,
       advanced: modelsOf((step) => !isFast(step)),
       fast: modelsOf(isFast),
@@ -727,7 +816,7 @@ async function settleAll<Value>(works: readonly (() => Promise<Value>)[], { atOn
 /** Drops the answers of the parts that failed, so that "try again" writes them anew. What they cost stays counted. */
 export function forgetFailedParts(state: MakerState): void {
   const names = new Set(state.failedParts.map((index) => String(index + 1)));
-  const isOfOthers = (step: string): boolean => !names.has(/^(?:part|solve|wrong|rule):(\d+)\./u.exec(step)?.[1] ?? '');
+  const isOfOthers = (step: string): boolean => !names.has(/^(?:part|solve|wrong|read|code|rule):(\d+)\./u.exec(step)?.[1] ?? '');
   state.failedParts = [];
   state.answers = Object.fromEntries(Object.entries(state.answers).filter(([step]) => isOfOthers(step)));
   state.openChecks = state.openChecks.filter(isOfOthers);

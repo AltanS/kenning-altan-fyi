@@ -43,8 +43,8 @@ export const pageModels = {
   },
 };
 
-/** What the page answers to the maker with. It reads the model layer anew for every question. */
-export const makerPort: MakerPort = {
+/** What the page answers to the maker with, besides the word list. It reads the model layer anew for every question. */
+export const makerPort: Omit<MakerPort, 'words'> = {
   ask: (ref, request) => current.port.ask(ref, request),
   about: async (ref) => factsAbout({ ...current, ref, classes: (await appStore.kv.get('aiClass')) ?? {} }),
 };

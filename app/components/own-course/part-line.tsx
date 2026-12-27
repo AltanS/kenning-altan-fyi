@@ -28,14 +28,21 @@ function StateMark({ state }: { state: PartState }) {
   );
 }
 
+/** What the ruling is about. Every exercise can be solved, and a form in it or on the card is doubted all the same. */
+function useRulingLine(part: PartView, writer: string): string {
+  const { t } = useTranslation('own');
+  const count = part.written - part.solved - part.leftOut;
+  return count > 0 ? t('stepRuling', { count, model: writer }) : t('stepRulingForms', { model: writer });
+}
+
 function useStepLine(part: PartView, state: PartState, models: MakerModels): string | null {
   const { t } = useTranslation('own');
   const checker = modelName(models.fast.model);
-  const writer = modelName(models.advanced.model);
+  const ruling = useRulingLine(part, modelName(models.advanced.model));
   if (state === 'failed') return t('stepFailed');
   if (state === 'checking') {
     return part.step === 'ruling'
-      ? t('stepRuling', { count: part.written - part.solved - part.leftOut, model: writer })
+      ? ruling
       : t('stepSolving', { count: part.written, model: checker });
   }
   if (state !== 'ready') return null;
@@ -64,7 +71,9 @@ function Changes({ changes, lang }: { changes: readonly PartChange[]; lang: Lang
       <ul id={listId} hidden={!isOpen} className="grid gap-2">
         {changes.map((change) => (
           <li key={`${change.key} ${change.given} ${change.reason}`} className="text-sm">
-            {change.given !== null && <span>{t('changedLine', { given: change.given, key: change.key })} </span>}
+            {change.given !== null && (
+              <span>{change.isText ? t('changedText', { was: change.key, now: change.given }) : t('changedLine', { given: change.given, key: change.key })} </span>
+            )}
             <span className="text-muted-foreground">
               <ExplainText text={change.reason ?? ''} lang={lang} />
             </span>

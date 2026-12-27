@@ -34,6 +34,8 @@ const TWO_PARTS: Script = {
   'solve:2.2.1': thinSolutions(),
   'wrong:2.1': { said: [] },
   'wrong:2.2': { said: [] },
+  'read:2.1': { wrong: [] },
+  'read:2.2': { wrong: [] },
 };
 
 function thinSolutions() {
@@ -126,8 +128,8 @@ describe('the maker', () => {
 
     await maker.handle({ type: 'go', limitUsd: 2, models: { advanced: FAKE_MODELS.middle.ref, fast: FAKE_MODELS.middle.ref } });
 
-    assert.deepEqual(asked, ['plan', 'part:1.1', 'solve:1.1.1', 'wrong:1.1']);
-    assert.deepEqual(port.asked.map(({ cls }) => cls), ['capable', 'middle', 'middle', 'middle']);
+    assert.deepEqual(asked, ['plan', 'part:1.1', 'solve:1.1.1', 'wrong:1.1', 'read:1.1']);
+    assert.deepEqual(port.asked.map(({ cls }) => cls), ['capable', 'middle', 'middle', 'middle', 'middle']);
     assert.equal(run()?.course?.madeBy.advanced.model, 'claude-sonnet-5-6, google/gemini-3.8-flash');
   });
 
@@ -161,7 +163,7 @@ describe('the maker', () => {
     await first.maker.handle({ type: 'go' });
     const course = first.run()?.course;
     assert.ok(course);
-    const second = setUp({ script: { 'part:1.1': PART, 'solve:1.1.1': solutions(() => ['oturuyor']), 'wrong:1.1': { said: [] } } });
+    const second = setUp({ script: { 'part:1.1': PART, 'solve:1.1.1': solutions(() => ['oturuyor']), 'wrong:1.1': { said: [] }, 'read:1.1': { wrong: [] } } });
     await second.maker.handle({ type: 'open', database: 'test' });
 
     await second.maker.handle({ type: 'rewrite', course, partId: 'p1', note: 'too easy', models: MODELS, limitUsd: 1 });
@@ -171,7 +173,7 @@ describe('the maker', () => {
     assert.equal(again?.version, 2);
     const before = new Set(course.parts[0]?.items.map((item) => item.id));
     assert.ok(again?.parts[0]?.items.every((item) => !before.has(item.id)));
-    assert.deepEqual(second.asked, ['part:1.1', 'solve:1.1.1', 'wrong:1.1']);
+    assert.deepEqual(second.asked, ['part:1.1', 'solve:1.1.1', 'wrong:1.1', 'read:1.1']);
     assert.doesNotMatch(JSON.stringify(again), /too easy/u);
   });
 

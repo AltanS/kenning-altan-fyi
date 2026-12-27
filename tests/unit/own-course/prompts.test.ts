@@ -8,17 +8,18 @@ import { describe, it } from 'node:test';
 import { z } from 'zod';
 
 import { MODEL_CLASSES } from '#app/lib/ai/tutor/ask-table';
-import { jsonAskOf, partDraft, planDraft, rulingDraft, solverDraft, wrongCheckDraft } from '#app/lib/own-course/draft';
+import { jsonAskOf, partDraft, planDraft, readingDraft, rulingDraft, solverDraft, wrongCheckDraft } from '#app/lib/own-course/draft';
 import { MAKER_THINKING, WRITER_FORM } from '#app/lib/own-course/maker-port';
-import { partPrompt, planPrompt, PROMPT_VERSION, rulingPrompt, solverPrompt, wholePrompt, wrongCheckPrompt, type CourseWish } from '#app/lib/own-course/prompts';
+import { partPrompt, planPrompt, PROMPT_VERSION, readingPrompt, rulingPrompt, solverPrompt, wholePrompt, wrongCheckPrompt, type CourseWish } from '#app/lib/own-course/prompts';
+import { SHELVES } from '#app/lib/own-course/reading';
 import { ITEMS_PER_PART } from '#app/lib/own-course/format';
 import { LANGS } from '#app/lib/lang';
 import { PART, PLAN } from './fixtures';
 
-const DRAFTS = [planDraft, partDraft, solverDraft, wrongCheckDraft, rulingDraft];
+const DRAFTS = [planDraft, partDraft, solverDraft, wrongCheckDraft, readingDraft, rulingDraft];
 
 /** When the hash changes: raise PROMPT_VERSION in prompts.ts, then write both here. */
-const PINNED = { version: 5, hash: 'ODWTIpHpX4lj0ss8rZ0psGML--5Kg-dCekHjZYFuzt4' };
+const PINNED = { version: 6, hash: 'jo4LeyI4NOnsYTcrMUN0ipd2e0rLob5BRsOdpx9pAkc' };
 
 function everyText(): string {
   const prompts = LANGS.flatMap((lang) =>
@@ -29,7 +30,7 @@ function everyText(): string {
         planPrompt(wish, { writer, size: 'lesson' }),
         partPrompt({ wish, plan: PLAN, index: 0, writer, note: 'a note' }),
       ]);
-      const checked = [solverPrompt({ wish, tasks: [] }), wrongCheckPrompt({ wish, tasks: [] }), rulingPrompt({ wish, part: PART, doubts: [] })];
+      const checked = [solverPrompt({ wish, tasks: [] }), wrongCheckPrompt({ wish, tasks: [] }), readingPrompt({ wish, lines: SHELVES.map((shelf, n) => ({ n, shelf, text: 'a line' })) }), rulingPrompt({ wish, part: PART, doubts: [], texts: [] })];
       return { written, checked, whole: wholePrompt({ ...wish, level: null }) };
     }),
   );

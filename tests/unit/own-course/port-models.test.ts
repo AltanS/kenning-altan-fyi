@@ -55,6 +55,15 @@ describe('the port of the maker', () => {
     assert.equal(await maker.about({ connectionId: 'gone', model: 'm' }), null);
   });
 
+  it('brings the word list of the language that was asked for, and null while it is not here', async () => {
+    const word = { kind: 'noun', lemma: 'ev', also: [], article: null, gender: null, forms: ['ev|ler|'] } as const;
+    const { ask, about } = makerPortOver(createFakeModelPort([]));
+    const maker = linked({ ask, about, words: async (lang) => (lang === 'tr' ? [{ ...word, also: [], forms: [...word.forms] }] : null) });
+
+    assert.deepEqual((await maker.words('tr'))?.map(({ lemma }) => lemma), ['ev']);
+    assert.equal(await maker.words('de'), null);
+  });
+
   it('stops a question in the router, also one that was stopped before it began', async () => {
     const { maker } = overFake(never);
     const controller = new AbortController();
@@ -69,13 +78,14 @@ describe('the port of the maker', () => {
   it('answers also when the page has a mistake, and says that the question may have been paid', async () => {
     const reports: string[] = [];
     setErrorReporter((cause) => reports.push(String(cause)));
-    const maker = linked({ ask: broken, about: broken });
+    const maker = linked({ ask: broken, about: broken, words: broken });
 
     const answer = await maker.ask(ref, REQUEST);
 
     assert.deepEqual([answer.ok, !answer.ok && answer.problem, !answer.ok && answer.mayHaveRun], [false, 'failed', true]);
     assert.equal(await maker.about(ref), null);
-    assert.equal(reports.length, 2);
+    assert.equal(await maker.words('tr'), null);
+    assert.equal(reports.length, 3);
   });
 
   it('ends every question when the page lets go of the maker', async () => {
@@ -88,6 +98,7 @@ describe('the port of the maker', () => {
           return never();
         },
         about: never,
+        words: never,
       });
       void maker.ask(ref, REQUEST);
     });

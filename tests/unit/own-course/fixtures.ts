@@ -1,6 +1,6 @@
 /** A small course as models would write it, and models that answer by the name of the step. */
 import type { ConnectionState, ConnectionView, ModelPort, Roles } from '#app/lib/ai/model/port';
-import type { ItemDraft, PartDraft, PlanDraft } from '#app/lib/own-course/draft';
+import type { ItemDraft, PartDraft, PlanDraft, ReadingDraft } from '#app/lib/own-course/draft';
 import { factsAbout, type MakerPort, type PageModels } from '#app/lib/own-course/model-facts';
 import type { CourseWish } from '#app/lib/own-course/prompts';
 import type { MakerModels, MakerState, RunPorts } from '#app/lib/own-course/run';
@@ -93,7 +93,7 @@ export function newState(overrides: Partial<MakerState> = {}): MakerState {
   };
 }
 
-type Step = PlanDraft | PartDraft | ReturnType<typeof solutions> | { rulings: unknown[] } | { said: unknown[] };
+type Step = PlanDraft | PartDraft | ReturnType<typeof solutions> | { rulings: unknown[]; texts?: unknown[] } | { said: unknown[] } | { wrong: ReadingDraft['wrong'] };
 type Reply = Step | FakeReply;
 /** What each step answers. A reply of the fake port stands for a problem, a step with no value fails the test. A list is read in turn, and its last one stays. */
 export type Script = Record<string, Reply | readonly Reply[]>;
@@ -106,6 +106,8 @@ function isInTurn(replies: Script[string]): replies is readonly Reply[] {
 }
 
 function replyOf(step: Reply): FakeReply {
+  // Most tests rule on exercises and say nothing about the card.
+  if ('rulings' in step) return { text: JSON.stringify({ texts: [], ...step }) };
   return 'problem' in step || 'text' in step ? step : { text: JSON.stringify(step) };
 }
 
@@ -123,7 +125,7 @@ export function connectionsWith(roles: Partial<Roles> = {}, states: Record<strin
 
 /** The page's end of the maker's port, as the app has it, over a fake router. */
 export function makerPortOver(port: ModelPort): MakerPort {
-  return { ask: port.ask, about: (ref) => factsAbout({ port, connections: connectionsWith(), classes: {}, ref }) };
+  return { ask: port.ask, about: (ref) => factsAbout({ port, connections: connectionsWith(), classes: {}, ref }), words: async () => null };
 }
 
 /** `asked` holds the names of the steps in the order of their questions. */
@@ -156,4 +158,5 @@ export function fakePorts(script: Script, more: Partial<RunPorts> = {}) {
 }
 
 export const NOTHING_SAID = { said: [] };
-export const HAPPY = { plan: PLAN, 'part:1.1': PART, 'solve:1.1.1': solutions(() => ['oturuyor']), 'wrong:1.1': NOTHING_SAID } satisfies Script;
+export const NOTHING_WRONG = { wrong: [] };
+export const HAPPY = { plan: PLAN, 'part:1.1': PART, 'solve:1.1.1': solutions(() => ['oturuyor']), 'wrong:1.1': NOTHING_SAID, 'read:1.1': NOTHING_WRONG } satisfies Script;

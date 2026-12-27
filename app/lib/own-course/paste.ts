@@ -4,7 +4,7 @@
  */
 import { z } from 'zod';
 
-import { buildCourse, itemFaults, mistakeId, newItemId, toOwnDialogue, toOwnItem, toOwnPart, withCleanIds } from './assemble';
+import { buildCourse, cleanItem, itemFaults, mistakeId, newItemId, toOwnDialogue, toOwnItem, toOwnPart } from './assemble';
 import { itemDraft, partDraft, planDraft } from './draft';
 import type { OwnCourse, OwnPart } from './format';
 import { PROMPT_VERSION, type CourseWish } from './prompts';
@@ -88,7 +88,7 @@ export function readPasted(text: string, { wish, courseId, day }: { wish: Pick<C
   let dropped = 0;
   for (const [index, draft] of found.parts.slice(0, 4).entries()) {
     const mistakes = draft.mistakes.map((mistake) => mistakeId(mistake.id));
-    const written = draft.items.flatMap((item) => (item === null ? [] : [withCleanIds(item)]));
+    const written = draft.items.flatMap((item) => (item === null ? [] : [cleanItem(item)]));
     const kept = written.flatMap((item, place) => {
       const id = `${index + 1}.${String(place + 1).padStart(2, '0')}`;
       return itemFaults({ id, item, wish, mistakes }).length === 0 ? [toOwnItem(newItemId(`${courseId}:${id}`), item)] : [];

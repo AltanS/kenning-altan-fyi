@@ -1,8 +1,8 @@
 /**
  * The prompts of an own course. They are open: the app shows them, and a reader can take them to any other model.
  *
- * Five jobs, two tiers. ADVANCED plans, writes and rules on doubts. FAST solves the exercises without the key and
- * reads the wrong answers.
+ * Six jobs, two tiers. ADVANCED plans, writes and rules on doubts. FAST solves the exercises without the key, reads
+ * the wrong answers, and reads every sentence that no solving reads.
  * The solver should come from another vendor than the writer: the same model makes the same mistake twice.
  *
  * Raise PROMPT_VERSION with every change of a text here or in `draft.ts`: a test compares them. It is stored in the course.
@@ -12,8 +12,9 @@ import { z } from 'zod';
 import type { ModelClass } from '#app/lib/ai/tutor/ask-table';
 import type { ExplainLang, Lang } from '#app/lib/lang';
 import { wholeDraft, type ItemDraft, type PartDraft, type PlanDraft } from './draft';
+import { SHELVES, type ReadLine, type Shelf, type TextDoubt } from './reading';
 
-export const PROMPT_VERSION = 5;
+export const PROMPT_VERSION = 6;
 
 const NAME = { en: 'English', de: 'German', tr: 'Turkish', es: 'Spanish' } as const satisfies Record<Lang, string>;
 const ADDRESS = { en: 'Say "you".', de: 'Say "du". Write plain German as people speak it, no translated English.' } as const satisfies Record<ExplainLang, string>;
@@ -23,7 +24,15 @@ const KEYS = {
   en: 'British and American words. Short and long forms (it is, it\'s). The continuous form when the meaning allows it.',
   de: 'Both word orders with a time word first. du, ihr and Sie when the meaning does not decide.',
   es: 'With and without the pronoun. Both places of lo, la, se. tú, usted, vosotros and ustedes when the meaning does not decide. Every simple past also as a perfect when the meaning allows it.',
-  tr: 'With and without the pronoun. Every natural word order. o is he, she and it, so use a name when it matters. bir or none. The question particle is a word of its own.',
+  tr: 'With and without the pronoun. Every natural word order. o is he, she and it, so use a name when it matters. bir or none. The question particle is a word of its own, and "to be" and the person stand behind it: evde miymiş, geliyor muydu, gelebilir misin, but geldi mi, gelmiş mi. An object without an ending stands right before the verb: hiç piyano çalamam. Away from the verb it has one: yemeği kim yaptı.',
+} as const satisfies Record<Lang, string>;
+
+/** Where models slip in each language. A reader that is told where to look finds more. */
+const LOOK_AT = {
+  en: 'the -s of he and she, a and an, "do" in questions, the forms of irregular verbs, the place of adverbs, apostrophes.',
+  de: 'the gender of every noun, the case after each verb and preposition, the endings of adjectives, the place of the verb, haben or sein, capitals of nouns, ss and ß.',
+  es: 'the gender and number of every article and adjective, written accents, ser and estar, the place of lo, la and se, the forms of irregular verbs, the mood after que.',
+  tr: 'every vowel of every ending after the vowel before it (yüzebilir, koşabilir), d or t in an ending, the letter between two vowels (okuyacak), the vowel before -yor (gelemiyorum), the case that each verb takes, the question particle: a word of its own, with "to be" and the person behind it (evde miymiş, gelebilir misin, but geldi mi), an object without an ending that does not stand right before the verb.',
 } as const satisfies Record<Lang, string>;
 
 /** How many exercises of each type a part is asked for. The other two rows say what a part without word order does. */
@@ -105,12 +114,12 @@ HOW TO WRITE EXERCISES
 - When you accept a second form in one exercise, accept it in every exercise where it fits.
 - In an answer "(x)" is optional and "[a|b]" is a choice: "(Ben) eve gidiyorum.", "Bu [çok|biraz] pahalı." A bar stands only inside square brackets. No other marks.
 - An answer is one of three kinds. Keep them apart.
-  "answers": right here.
+  "answers": right here, and right in standard written ${course}.
   "wrong": a fluent speaker would not say it in this situation. It is a mistake that learners really make: the ending of another form, the word order of their own language, the form of the part before. Never letters changed at random. The mistake that you name is the reason why this answer is wrong: read its text after the answer and see that it explains it.
   "other": right ${course} that a fluent speaker could also say here, with another shade, or right but not the form of this part. It is never counted as a mistake. One sentence says what it says differently. At most 2 in one exercise, and only what a learner is likely to write. Never a form that is not correct ${course}.
   Test every wrong answer: do people say this in this situation, even if not often? Then it is not wrong. Move it to "other", or change the situation so that nobody would say it.
 - If the rule says when to use a form, the learner must have to decide. So in some exercises the other form is the right answer. Do not make up a contrast that ${course} does not have.
-- A gap is written ___ and stands for whole words. The hint is the base word of the answer and nothing else. It never holds the answer, a list to pick from or an instruction. When the answer has no base word, the hint is null and the exercise is a "choose".
+- A gap is written ___ and stands for whole words. Its answers are written as inside the sentence: a small letter where the sentence has one, and no mark at the end. The hint is the base word of the answer and nothing else. It never holds the answer, a list to pick from or an instruction. When the answer has no base word, the hint is null and the exercise is a "choose".
 - "choose" has one right option and 2 or 3 wrong ones. In a "choose", "other" is empty: change the situation until nobody would say the other form there.
 - "order" has 5 to 7 chips, written as inside the sentence: lower case except names${lang === 'de' ? ' and nouns' : ''}, no final mark. Either the order is the lesson, or the chips hold two forms of the part and the learner must put each in its place. The answers are whole sentences with a capital and the final mark.`;
 }
@@ -220,8 +229,31 @@ export function wrongCheckPrompt({ wish, tasks }: { wish: Pick<CourseWish, 'lang
 For each exercise you get candidate answers. A candidate fills ___ in the sentence, or it is the whole sentence.
 The course says that every candidate is a mistake. Find the ones that are not: a fluent speaker could say exactly this, for this meaning, in this situation. A form that people really use every day in this situation counts, also when a grammar book prefers another one.
 Do not guess what the course wants to teach. Judge the language as people use it, as it is written: a wrong letter or vowel, or two words written as one, is a mistake even when it sounds the same.
-Return only the candidates that a fluent speaker could say, each with one sentence: what it says differently from the most usual answer, or "the same". If there is none, return an empty list.`,
+Return only the candidates that a fluent speaker could say, each with one sentence: what it says differently from the most usual answer, or "the same". Say for each whether a grammar of standard ${course} has this form, or whether people only say it. If there is none, return an empty list.`,
     user: JSON.stringify(tasks, null, 1),
+  };
+}
+
+const SHELF_TITLE = {
+  rule: 'FROM THE RULE',
+  table: 'FROM THE TABLE OF FORMS',
+  words: 'FROM THE LIST OF WORDS',
+  exercises: 'FROM THE EXERCISES, WITH THEIR ANSWERS',
+  dialogue: 'THE DIALOGUE, LINE BY LINE',
+} as const satisfies Record<Shelf, string>;
+
+/** Is each text right that a learner takes for the language itself? The solver sees none of them. */
+export function readingPrompt({ wish, lines }: { wish: Pick<CourseWish, 'lang' | 'explainIn'>; lines: readonly Pick<ReadLine, 'n' | 'shelf' | 'text'>[] }): Prompt {
+  const course = NAME[wish.lang];
+  const shelves = SHELVES.map((shelf) => ({ title: SHELF_TITLE[shelf], lines: lines.filter((line) => line.shelf === shelf) })).filter((shelf) => shelf.lines.length > 0);
+  return {
+    system: `You proofread a ${course} course before learners get it. ${course} is your first language, and you know its standard grammar and its spelling. Below are the ${course} texts of one part, each with its number. No teacher will read them after you.
+Read every line, word by word and ending by ending. Mark a line when something in it is wrong in standard written ${course}: a letter, an accent, an ending, a form, a word in the wrong case or gender, two words written as one, or an order of words that the language does not have. A form that people only say and that no grammar has is wrong here too.
+Look closely at ${LOOK_AT[wish.lang]}
+The same wrong form can stand in many lines. Then mark every one of them. A form is not right because the course repeats it.
+Do not mark: a style that you would not choose, a word order that is rare but right, a short answer without a verb, everyday words, a missing capital at the start or a missing mark at the end, a text in ${NAME[wish.explainIn]}.
+For each marked line write what is wrong in one short sentence in ${NAME[wish.explainIn]}, and the whole line as it has to be. If every line is right, return an empty list.`,
+    user: shelves.map(({ title, lines: own }) => `${title}\n${own.map(({ n, text }) => `${n}. ${text}`).join('\n')}`).join('\n\n'),
   };
 }
 
@@ -232,19 +264,41 @@ export interface Doubt {
   found: string;
 }
 
-export function rulingPrompt({ wish, part, doubts }: { wish: CourseWish; part: PartDraft; doubts: readonly Doubt[] }): Prompt {
+export interface RulingTask {
+  wish: CourseWish;
+  part: PartDraft;
+  doubts: readonly Doubt[];
+  /** Texts of the card and the dialogue that somebody spoke against. */
+  texts: readonly TextDoubt[];
+}
+
+export function rulingPrompt({ wish, part, doubts, texts }: RulingTask): Prompt {
+  const course = NAME[wish.lang];
   return {
     system: `${writerRules(wish)}
 
 YOUR TASK NOW
-You wrote the exercises below. A second reader solved them without the key, and a program checked them. For each one you see what they found. Rule on each exercise.
-- The other answer is also right, with the same sense: "replace", with that answer in "answers".
-- The other answer is right ${NAME[wish.lang]} here, but with another shade or not the form of this part: "replace", with that answer under "other" and one sentence on what it says differently. If it stood under "wrong", take it out there.
+You wrote the exercises and the texts below. A second reader solved the exercises without the key, another one read every sentence, and a program checked the forms. For each one you see what they found. Rule on each.
+
+THE STANDARD
+A learner takes every answer that you accept for correct ${course}. So an answer goes into "answers" or "other" only when a grammar of standard ${course} has this form and a newspaper would print it. That people say it, or that a reader tells you that people say it, is no reason. Name the rule of the grammar to yourself first. If you cannot, do not accept it.
+
+EXERCISES, one entry in "rulings" for each
+- The other answer is also right by that standard, with the same sense: "replace", with that answer in "answers".
+- The other answer is right by that standard, but with another shade or not the form of this part: "replace", with that answer under "other" and one sentence on what it says differently. If it stood under "wrong", take it out there.
+- People may say the other answer, but the standard does not have it: accept it nowhere. If it stands under "wrong" and the text of its mistake is true of it, "keep". Else take it out of "wrong", and write in no explanation that people say it.
 - The other answer is wrong: "keep". But if a fluent reader could be led there by an unclear meaning, "replace" with a clearer situation.
-- The program found a fault: "replace" it without the fault.
+- A reader or the program calls a form in it wrong: look at that word letter by letter and ending by ending. If it is wrong, "replace" with the right form in every place of the exercise. If it is right, "keep".
+- The program found another fault: "replace" it without the fault.
 - It cannot be saved: "drop".
-When you replace, keep the sentence and what it tests, and change as little as you can. Do not defend your text. A learner cannot ask you what you meant.`,
-    user: `Rule of this part: ${part.rule.short}\nMistakes: ${JSON.stringify(part.mistakes)}\n\n${JSON.stringify(doubts, null, 1)}`,
+When you replace, keep the sentence and what it tests, and change as little as you can.
+
+TEXTS OF THE CARD AND THE DIALOGUE, one entry in "texts" for each
+- A form in it is wrong: write the whole text as it has to be, with the same sense and its bars around the same part.
+- It is right: null.
+
+The program knows rules and no exceptions, so it can be wrong about a loan word or a name. A reader can be wrong too. Do not defend your text, and do not change what is right. A learner cannot ask you what you meant.`,
+    user: `Rule of this part: ${part.rule.short}\nMistakes: ${JSON.stringify(part.mistakes)}\n\nExercises:\n${JSON.stringify(doubts, null, 1)}\n\nTexts of the card and the dialogue:\n${JSON.stringify(texts, null, 1)}`,
   };
 }
 

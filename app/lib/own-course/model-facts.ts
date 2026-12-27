@@ -1,7 +1,9 @@
 /** What the maker has to know about a model that it asks: who is behind it, what it costs and how it is asked. */
 import { rowOf, type ModelClass } from '#app/lib/ai/tutor/ask-table';
 import { FREE_PRICE, type Connections, type ModelInfo, type ModelPort, type ModelRef, type Place, type Price, type ProviderId } from '#app/lib/ai/model/port';
+import type { Lang } from '#app/lib/lang';
 import type { KvValues } from '#app/lib/store/ports';
+import type { KnownWord } from './forms/known-words';
 
 export interface ModelFacts {
   /** null: the connection is there and does not have this model. */
@@ -16,6 +18,8 @@ export interface MakerPort {
   ask: ModelPort['ask'];
   /** null: the connection is gone. */
   about: (ref: ModelRef) => Promise<ModelFacts | null>;
+  /** The word list of this device in one language. null while it is not here: then code knows fewer words, and nothing waits. */
+  words: (lang: Lang) => Promise<KnownWord[] | null>;
 }
 
 /** The name of a model in a map, and under `aiProbes` and `aiClass` of the device. */

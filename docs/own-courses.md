@@ -6,7 +6,7 @@ The app stays local-first: our server never calls a model and never sees the wis
 ## Decisions
 
 1. **Any model of the learner.** The app knows connections: a provider in the cloud, a server on the learner's own computer or in their home network, the model file on the device, and the model of the browser. Any of them can write a course and any can check one. We pay nothing and see nothing. OpenRouter is one provider among others. It is suggested first because it has a sign-in that needs no key to copy.
-2. **Two roles in Settings.** *Advanced* plans, writes and rules on doubts. *Fast* solves every exercise without the key. Each is a connection and a model, and the two can be at different places. When only one role is set, that model does both, and the screen says that the second reader is the writer. The two should come from different companies, and the screen says so when they do not. Suggested at OpenRouter: advanced `anthropic/claude-sonnet-5.6`, fast `google/gemini-3.8-flash`.
+2. **Two roles in Settings.** *Advanced* plans, writes and rules on doubts. *Fast* solves every exercise without the key and reads every other sentence for wrong forms. Each is a connection and a model, and the two can be at different places. When only one role is set, that model does both, and the screen says that the second reader is the writer. The two should come from different companies, and the screen says so when they do not. Suggested at OpenRouter: advanced `anthropic/claude-sonnet-5.6`, fast `google/gemini-3.8-flash`.
 3. **The maker holds no key and has no network.** It runs in a worker of its own, whose file gets `default-src 'none'; script-src 'self'`. With `open` the page hands it one MessagePort, and each question goes through that port to the router of the page, and from there to the gate of the connection. A gate holds one key and reaches one address (`gate-rpc.ts`). The maker reads texts that a model wrote, so this way a text cannot make it send anything.
 4. **Keys** are the matter of the gates: `app/lib/store/key-store.ts`. "Stay connected on this device" is on at first, with one honest sentence, for every provider. A key never syncs, is never in an export or a log, and goes on Disconnect, Erase and sign-out. A sign-out also stops every gate, so a key that is only in memory goes too.
 5. **The page knows the money, the maker counts it.** The maker asks for the facts of a model over the same port: provider, place, class, window, price. A model at home is free. A model whose price nobody knows counts with a dear one, so that the limit still holds.
@@ -109,7 +109,9 @@ The class of a model comes from the ask table, or from the learner. A small writ
 | Write | advanced, one call per part, at the same time (a small writer: one after the other) | plan, number of the part | `partDraft` | code repairs lone bars and braces, and checks each exercise (`check.ts`) |
 | Solve | fast | exercises without the key | `solverDraft` | code compares with the key |
 | Wrong answers | fast, little thought, first round only | exercises and the named wrong answers, without their labels | `wrongCheckDraft` | every answer that "people do say" is a doubt |
-| Rule | advanced, only when there are doubts | exercise, what was found | `rulingDraft` | at most 2 rounds |
+| Read | fast, one call per part, at the same time as the first solving | every text in the course language that no solving reads, one per line with a number | `readingDraft` | every marked line is a doubt |
+| Forms | code, each round, for nothing | the same lines, and what was written anew | `forms/` | every form that is probably wrong is a doubt |
+| Rule | advanced, only when there are doubts | exercise or text of the card, what was found | `rulingDraft` | at most 2 rounds |
 
 What makes a doubt or a fault:
 
@@ -117,6 +119,21 @@ What makes a doubt or a fault:
 - **Doubt from code:** the same full sentence twice, or one that is an example of the rule; a hint of more than one word, or one that gives the answer; an order exercise with 3 pieces; a capital that shows which piece comes first.
 - **Doubt from the solver:** its first answer is not accepted, any answer of it hits a named wrong answer, or, in a "gap" or "choose", any answer of it would be a plain miss.
 - **Doubt from the third reader:** a named wrong answer that people do say.
+- **Doubt about a form:** from the reading, or from code. It can be about an exercise, or about a text of the card, the word list or the dialogue.
+
+**What the reading reads** (`reading.ts`): the examples, the forms in braces, the mix-up pair, the table, the word list, the "before" lines, the dialogue, and every accepted and every "other" answer in its sentence. The same text in several places is one line. The wrong answers are left out, because they are meant to be wrong.
+
+**What code knows about forms** (`app/lib/own-course/forms/`), from rules and from our word list on the device:
+
+- Turkish: the vowels of the endings, d or t, the letter between two vowels, k and ğ, the vowel before -yor, the question particle and its place ("evde miymiş", "gelebilir misin"), "de" and "da".
+- German and Spanish: an article that does not fit the gender of a noun in the word list.
+- All: a capital in the middle of a sentence on a word that is no name.
+
+Loan words ("saatler", "alkoller") and names break these rules. So a finding of code is only "probably wrong". It goes to the ruling and never takes anything out: when nobody rules on it, the text stays and the course names the part. On our own 20,000 sentences, which people wrote, code finds fault with about 1 in 2000 (`forms.test.ts`). What it found is saved like an answer, because the word list can come to the device in the middle of a run.
+
+**What code puts right without asking** (`cleanItem` in `assemble.ts`), because there is only one way: a space before a mark, a second mark behind a gap, braces around a sentence of the card.
+
+**The standard.** People say more than a grammar has, and a learner takes every accepted answer for correct. So the ruling accepts an answer only when a grammar of the standard language has the form. The third reader says of each answer whether that is so. A form that people only say is not accepted, and no text says that people say it.
 
 The writer rules: keep, replace or drop. After round 2, what code faults is dropped. A "gap" or "choose" that a reader contested twice is dropped too. "keep" is the writer against the second reader alone, so these are counted in `checked.keptAgainst`.
 
@@ -133,8 +150,9 @@ Thinking counts against the same room as the answer, and some models think for l
 | Solve, first round | It stays as code accepts it, and the course names it: "The second look at part 2 did not finish." |
 | Rule, or Solve after a ruling | The exercises in doubt go, as after a finished check, while 8 are left. When all of them can go, everything that stays was checked and nothing is said. Else the others stay, and the course names the part |
 | Wrong answers | It stays, and the course does not claim this check |
+| Read, or no ruling on a text of the card | It stays, the course names the part, and without the reading it does not claim this check |
 
-The named parts are in `checked.unfinished`, and writing such a part again takes its mark away. `checked.checks` holds "solved" when at least one part was solved, because the number beside it tells how many exercises, and "wrong-answers" only when they were read in every part. A plan or a part that is cut twice stops the run, and "Go on" asks in a further way.
+The named parts are in `checked.unfinished`, and writing such a part again takes its mark away. `checked.checks` holds "solved" when at least one part was solved, because the number beside it tells how many exercises, and "wrong-answers" and "read" only when that was done in every part. A plan or a part that is cut twice stops the run, and "Go on" asks in a further way.
 
 ## What the checks prove, and what they do not
 
@@ -142,15 +160,17 @@ The named parts are in `checked.unfinished`, and writing such a part again takes
 
 **The second reader shows:** a fast model that did not see the key answered `solvedBlind` of the exercises with an accepted answer. The practice screens say "solved once" only when that is every exercise. It is one model, once, and not two models of different families.
 
+**The reading shows:** the same fast model has read every other sentence once and marked what it held to be wrong. It is as good as that model is in that language.
+
 **Planted errors: the second reader found 55 of 55.** Read this next to the other number: **of 53 right answers beyond the first in the gaps, it named 16 (30 percent).** The planted fault swaps the right answer and a wrong one, and most wrong answers are no words, so any reader finds that. The fault that real courses have is a second right answer that the key lacks. The solver has about one chance in three to show it.
 
 **No check proves:**
 
 - that a fluent person would say every sentence,
-- that the rule card is true, or agrees with the answers. No reader reads the card, the mistake texts, the word list or the dialogue,
+- that the rule card is true, or agrees with the answers. The reading looks at the forms on the card and not at what the explanations say,
 - that a hint or a meaning does not give the answer away in a way that code cannot see,
 - that a part teaches enough,
-- anything about an exercise that the writer replaced, as far as the third reader goes: it reads the first round only. So a wrong form can hide in a new `other`, where it is taught as language,
+- anything about an exercise that the writer replaced, as far as the third reader and the reading go: they see the first round only. After that only the solving and the code look at it. So a wrong form can hide in a new `other`, where it is taught as language,
 - not yet checked at all: a part with fewer than 14 exercises, or types out of order.
 
 ## Measured (2026-12-26)

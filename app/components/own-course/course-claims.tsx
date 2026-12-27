@@ -44,6 +44,7 @@ export function CourseClaims({ course, isMadeHere, readBy, rough }: CourseClaims
       t('noSecondModel')
     : solvedWords({ writer, solver, solved: checked.solvedBlind, total: courseCounts(course).items }, t),
     checked.checks.includes('wrong-answers') ? t('checkedWrong') : null,
+    checked.checks.includes('read') ? t('checkedRead') : null,
     checked.changed > 0 ? t('stepChanged', { changed: checked.changed }) : null,
     checked.keptAgainst > 0 ? t('keptAgainst', { count: checked.keptAgainst }) : null,
     unfinished.length > 0 ? t('unfinished', { count: unfinished.length, parts: new Intl.ListFormat(i18n.language).format(unfinished) }) : null,

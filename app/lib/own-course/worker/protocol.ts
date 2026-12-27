@@ -4,7 +4,9 @@
  */
 import type { WireAsk } from '#app/lib/ai/model/gate-rpc';
 import type { AskResult, ModelRef } from '#app/lib/ai/model/port';
+import type { Lang } from '#app/lib/lang';
 import type { PlanDraft } from '../draft';
+import type { KnownWord } from '../forms/known-words';
 import type { OwnCourse } from '../format';
 import type { ModelFacts } from '../model-facts';
 import type { RunProblem } from '../problem';
@@ -40,9 +42,13 @@ export type MakerCommand =
 export type PortCall =
   | { type: 'ask'; id: number; ref: ModelRef; request: WireAsk }
   | { type: 'abort'; id: number }
-  | { type: 'about'; id: number; ref: ModelRef };
+  | { type: 'about'; id: number; ref: ModelRef }
+  | { type: 'words'; id: number; lang: Lang };
 
-export type PortReply = { type: 'answer'; id: number; result: AskResult } | { type: 'about'; id: number; facts: ModelFacts | null };
+export type PortReply =
+  | { type: 'answer'; id: number; result: AskResult }
+  | { type: 'about'; id: number; facts: ModelFacts | null }
+  | { type: 'words'; id: number; words: KnownWord[] | null };
 
 export type RunStatus =
   | 'planning'

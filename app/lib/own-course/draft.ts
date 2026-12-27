@@ -2,7 +2,8 @@
  * What a model writes for an own course, step by step. The app turns it into the stored file of `format.ts`.
  *
  * These shapes go to the provider as strict JSON schemas. So every field is required, "nothing" is null, and
- * no rule stands in the schema that some provider refuses, such as a minimum length: `check.ts` holds those.
+ * no rule stands in the schema that some provider refuses, such as a minimum length: `check.ts` holds those. `z.int()`
+ * is such a rule too, because zod writes its smallest and largest number.
  * A plain union and not a discriminated one: zod writes that as `oneOf`, and Anthropic refuses `oneOf`.
  * The descriptions are part of the prompt. A model reads them next to the field.
  */
@@ -104,6 +105,17 @@ export const solverDraft = z.strictObject({
   ),
 });
 
+/** What the reader of all sentences marks. The reason comes first: a model that has named the fault writes the right form more often. */
+export const readingDraft = z.strictObject({
+  wrong: z.array(
+    z.strictObject({
+      n: z.number().describe('The number of the line.'),
+      why: said('What is wrong in it, one short sentence.'),
+      right: said('The whole line as it has to be, without its number.'),
+    }),
+  ),
+});
+
 export const rulingDraft = z.strictObject({
   rulings: z.array(
     z.strictObject({
@@ -112,7 +124,14 @@ export const rulingDraft = z.strictObject({
       because: said('One sentence.'),
       item: itemDraft.nullable().describe('The whole new exercise for "replace", else null.'),
     }),
-  ),
+  ).describe('One for each exercise that you were given. Empty when there was none.'),
+  texts: z.array(
+    z.strictObject({
+      n: z.number().describe('The number of the text.'),
+      because: said('One sentence.'),
+      right: z.string().nullable().describe('The whole text as it has to be, with its bars. null: it is right as it stands.'),
+    }),
+  ).describe('One for each text of the card and the dialogue that you were given. Empty when there was none.'),
 });
 
 export const wrongCheckDraft = z.strictObject({
@@ -121,6 +140,7 @@ export const wrongCheckDraft = z.strictObject({
       id: z.string(),
       answer: said('The candidate, exactly as it was given.'),
       differs: said('What it says differently from the most usual answer, one sentence, or "the same".'),
+      isStandard: z.boolean().describe('true: a grammar of the standard language has this form. false: people only say it.'),
     }),
   ),
 });
@@ -141,3 +161,4 @@ export type PartDraft = z.infer<typeof partDraft>;
 export type ItemDraft = z.infer<typeof itemDraft>;
 export type SolverDraft = z.infer<typeof solverDraft>;
 export type RulingDraft = z.infer<typeof rulingDraft>;
+export type ReadingDraft = z.infer<typeof readingDraft>;

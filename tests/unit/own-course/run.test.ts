@@ -6,11 +6,11 @@ import { NO_USAGE, type AskResult } from '#app/lib/ai/model/port';
 import { maxTokensOf } from '#app/lib/own-course/maker-port';
 import { createRun, forgetFailedParts, makerStateSchema, MakerStop } from '#app/lib/own-course/run';
 import { FAKE_MODELS } from '../../support/fake-model-port';
-import { DEVICE_ONLY, DEVICE_READS, fakePorts, HAPPY, MODELS, newState, PART, PLAN, solutions, type Script } from './fixtures';
+import { DEVICE_ONLY, DEVICE_READS, fakePorts, HAPPY, MODELS, newState, NOTHING_WRONG, PART, PLAN, solutions, type Script } from './fixtures';
 
 const stoppedWith = (problem: string) => (cause: Error) => cause instanceof MakerStop && cause.problem === problem;
 
-const CHECKS = ['code', 'solved', 'wrong-answers'];
+const CHECKS = ['code', 'solved', 'wrong-answers', 'read'];
 /** The first exercise as one to translate, which a second doubt does not drop by itself. */
 const translation = {
   type: 'translate' as const,
@@ -31,7 +31,7 @@ describe('the run of a course', () => {
 
     const course = await createRun(state, ports).make();
 
-    assert.deepEqual(asked, ['plan', 'part:1.1', 'solve:1.1.1', 'wrong:1.1']);
+    assert.deepEqual(asked, ['plan', 'part:1.1', 'solve:1.1.1', 'wrong:1.1', 'read:1.1']);
     assert.equal(ownCourseSchema.parse(course).parts[0]?.items.length, 10);
     assert.deepEqual(course.checked, { solvedBlind: 10, changed: 0, dropped: 0, checks: CHECKS, keptAgainst: 0, unfinished: [] });
     assert.ok(state.spentUsd > 0 && state.spentUsd < 0.1);
@@ -51,7 +51,7 @@ describe('the run of a course', () => {
     const second = fakePorts(HAPPY);
     await createRun(kept, second.ports).make();
 
-    assert.deepEqual(second.asked, ['solve:1.1.1', 'wrong:1.1']);
+    assert.deepEqual(second.asked, ['solve:1.1.1', 'wrong:1.1', 'read:1.1']);
   });
 
   it('doubts an exercise when any answer of the solver is a named wrong one', async () => {
@@ -129,7 +129,7 @@ describe('the run of a course', () => {
     let told = '';
     const { ports, asked } = fakePorts({
       ...HAPPY,
-      'wrong:1.1': { said: [{ id: '1.01', answer: 'oturuyorum', differs: 'the same' }] },
+      'wrong:1.1': { said: [{ id: '1.01', answer: 'oturuyorum', differs: 'the same', isStandard: true }] },
       'rule:1.1.1': { rulings: [{ id: '1.01', ruling: 'drop', because: 'two answers', item: null }] },
     });
     const { ask } = ports;
@@ -148,7 +148,7 @@ describe('the run of a course', () => {
     const thin = { ...PART, items: PART.items.slice(0, 5) };
     const five = solutions(() => ['oturuyor'], 5);
     const nothing = { said: [] };
-    const script = { plan: PLAN, 'part:1.1': thin, 'solve:1.1.1': five, 'wrong:1.1': nothing, 'part:1.2': thin, 'solve:1.2.1': five, 'wrong:1.2': nothing };
+    const script = { plan: PLAN, 'part:1.1': thin, 'solve:1.1.1': five, 'wrong:1.1': nothing, 'read:1.1': NOTHING_WRONG, 'part:1.2': thin, 'solve:1.2.1': five, 'wrong:1.2': nothing, 'read:1.2': NOTHING_WRONG };
     const state = newState();
     const { ports, asked } = fakePorts(script);
 
@@ -237,6 +237,7 @@ const TWO: Script = {
   'part:2.1': PART,
   'solve:2.1.1': { solved: PART.items.map((_item, index) => ({ id: `2.${String(index + 1).padStart(2, '0')}`, answers: ['oturuyor'], remark: null })) },
   'wrong:2.1': { said: [] },
+  'read:2.1': NOTHING_WRONG,
 };
 
 const LOST = { problem: 'unreachable', mayHaveRun: true } as const;
@@ -284,7 +285,7 @@ describe('two models at two places', () => {
     const course = await createRun(state, ports).make();
 
     const placeOf = (purpose: string) => port.asked.find(({ request }) => request.purpose === purpose)?.ref.connectionId;
-    assert.deepEqual(['plan', 'part:1.1', 'solve:1.1.1', 'wrong:1.1'].map(placeOf), ['fake-anthropic', 'fake-anthropic', 'fake-device', 'fake-device']);
+    assert.deepEqual(['plan', 'part:1.1', 'solve:1.1.1', 'wrong:1.1', 'read:1.1'].map(placeOf), ['fake-anthropic', 'fake-anthropic', 'fake-device', 'fake-device', 'fake-device']);
     assert.equal(course.madeBy.advanced.via, 'anthropic');
     assert.equal(course.madeBy.fast?.via, 'device');
     const writerOnly = newState();
