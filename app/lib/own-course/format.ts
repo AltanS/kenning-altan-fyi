@@ -13,6 +13,8 @@ import { countVariants } from '#app/lib/tutor/check/expand';
 export const OWN_COURSE_KIND = 'own-course';
 /** Under the 64 KB of one synced row, with room for the row around it. */
 export const OWN_COURSE_BYTES = 60_000;
+/** The `schema` that this app writes and reads. A newer app may write a higher one. */
+const OWN_COURSE_FORM = 1;
 export const OWN_COURSE_PARTS = 4;
 export const ITEMS_PER_PART = { min: 8, max: 16 } as const;
 export const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'] as const;
@@ -98,7 +100,7 @@ const variantsOf = (parts: readonly z.infer<typeof ownPartSchema>[]): number =>
 
 export const ownCourseSchema = z
   .strictObject({
-    schema: z.literal(1),
+    schema: z.literal(OWN_COURSE_FORM),
     kind: z.literal(OWN_COURSE_KIND),
     /** Random, made once. Every answer of the learner points at it, so an edit keeps it. */
     id: courseId,
@@ -151,6 +153,14 @@ export const ownCourseSchema = z
   .refine((course) => isUnique(course.parts.flatMap((part) => part.items.map((item) => item.id))), 'two exercises have one id')
   .refine((course) => isUnique(course.parts.flatMap((part) => part.mistakes.map((mistake) => mistake.id))), 'two mistakes have one id')
   .refine((course) => variantsOf(course.parts) <= VARIANTS.course, `more than ${VARIANTS.course} answers written out`);
+
+/** What every form of a course has, whatever a newer app adds or takes away. */
+export const newerCourseSchema = z.object({
+  schema: z.int().gt(OWN_COURSE_FORM),
+  kind: z.literal(OWN_COURSE_KIND),
+  id: courseId,
+  version: z.int().min(1),
+});
 
 export type OwnCourse = z.infer<typeof ownCourseSchema>;
 export type OwnPart = z.infer<typeof ownPartSchema>;

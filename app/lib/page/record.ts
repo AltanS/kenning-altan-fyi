@@ -23,6 +23,7 @@ import {
   type Stored,
 } from '#app/lib/store/ports';
 import { candidateKeys, isPractisable } from '#app/lib/tutor/own-words/recall-items';
+import { learningDay } from '#app/lib/tutor/types';
 
 export interface Asked extends Direction {
   text: string;
@@ -124,7 +125,7 @@ export async function takesLookups(store: Store): Promise<boolean> {
   return me?.kind === 'person' ? (me satisfies PersonProfile).lookupsIn : true;
 }
 
-/** One row per word and meaning language. The same word on another day counts one more. */
+/** One row per word and meaning language. The same word on another learning day counts one more. */
 export async function learnWord(
   store: Store,
   { word, source, entryId: entry, context, now }: LearnInput,
@@ -132,7 +133,7 @@ export async function learnWord(
   if (!isPractisable(word.lemma)) return null;
   const id = learnerItemId(word);
   const known = await store.rows.items.get(id);
-  const isNewDay = known === null || localDay(known.lastLookupAt) !== localDay(now);
+  const isNewDay = known === null || learningDay(known.lastLookupAt) !== learningDay(now);
   // A meaning the reader picked or wrote before stays, whatever the list puts first.
   const keepsMeaning = known !== null && (known.glossSource === 'own' || known.conceptId !== null);
   const meaning = keepsMeaning ? known : word;

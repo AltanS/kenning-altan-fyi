@@ -16,7 +16,7 @@ import { readFileSync } from 'node:fs';
 
 import { PACKS_CACHE } from '#app/lib/packs/manifest';
 import { APP_PATHS, ISOLATION_HEADER } from '#app/lib/shell/contract';
-import { describeShell } from '#app/lib/shell/shell-file';
+import { describeShell, doorDocument } from '#app/lib/shell/shell-file';
 import { fillServiceWorker } from '../../scripts/build-precache';
 import { newCaches, ORIGIN, runWorker, type SandboxOptions, type WorkerSandbox } from './shell/service-worker-sandbox';
 
@@ -26,7 +26,7 @@ const WORKER_SOURCE = readRepoFile('public/sw.js');
 const HTML = '<!DOCTYPE html><script>start()</script>';
 const ASSETS = ['/assets/a-1.js', '/icons/icon-192.png'];
 const SHELL = describeShell({ html: HTML, files: ASSETS });
-const SOURCE = fillServiceWorker({ source: WORKER_SOURCE, shell: SHELL });
+const SOURCE = fillServiceWorker({ source: WORKER_SOURCE, shell: SHELL, doorDocument: doorDocument('/assets/gate.worker-1.js') });
 const STATIC_CACHE = 'static-v4';
 
 /** A server that has this build, and answers every other address with its own name. */

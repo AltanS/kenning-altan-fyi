@@ -102,6 +102,8 @@ export const courseCardSchema = z.object({
   sharedBy,
   readBy,
   rough,
+  /** Says whether the reader has this very content, see `contentHash` of app/lib/own-course/copy.ts. */
+  contentHash: z.string(),
   /** When this version became public. */
   day,
 });

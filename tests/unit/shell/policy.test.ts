@@ -40,6 +40,10 @@ describe('the policy of the shell', () => {
     assert.deepEqual(policy.get('worker-src'), ["'self'", 'blob:']);
   });
 
+  it('frames our own documents only, which is the door to a model at home', () => {
+    assert.deepEqual(policy.get('frame-src'), ["'self'"]);
+  });
+
   it('cannot be framed, rebased or made to post elsewhere', () => {
     assert.deepEqual(policy.get('frame-ancestors'), ["'none'"]);
     assert.deepEqual(policy.get('base-uri'), ["'none'"]);

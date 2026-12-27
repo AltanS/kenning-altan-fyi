@@ -3,7 +3,10 @@
  *
  * THE NEWER VERSION WINS, NOT THE NEWER STAMP. A course counts its versions itself, so two devices that hold two
  * of them know which one is newer, whatever their clocks say. The stamp only decides between two rows of the same
- * version, and against a deletion, as it does for every other row.
+ * version, and against a deletion, as it does for every other row. What loses is kept beside it (kept-course.ts).
+ *
+ * Before the version comes the form (`schema`). A newer app wrote the newer one, and an app that does not know it
+ * must never put an old form in its place.
  *
  * The server knows nothing of this and keeps the greater stamp. So the device that finds the newer version under
  * the older stamp raises that stamp and sends the row again.
@@ -16,13 +19,14 @@ import { isNewer, type StampRef } from './ports';
 import { isLive, mergedRow, takenOver, UNSENT, type AnyRow, type LiveRow, type Merge, type SavedRow } from './saved-row';
 import { StoreError } from './store-error';
 
-const versionSchema = z.object({ kind: z.literal(OWN_COURSE_KIND), body: z.object({ version: z.int() }) }).transform(({ body }) => body.version);
+const versionSchema = z.object({ kind: z.literal(OWN_COURSE_KIND), body: z.object({ schema: z.int(), version: z.int() }) }).transform(({ body }) => body);
 
 /** Above 0: `row` is the newer version of a course. 0: the stamp decides, as for every row that is no course. */
 export function versionLead(row: SavedRow<CourseRowFields>, other: SavedRow<CourseRowFields>): number {
   if (!isLive(row) || !isLive(other)) return 0;
   const [mine, theirs] = [row, other].map((each) => versionSchema.safeParse(each).data);
-  return mine === undefined || theirs === undefined ? 0 : mine - theirs;
+  if (mine === undefined || theirs === undefined) return 0;
+  return mine.schema === theirs.schema ? mine.version - theirs.version : mine.schema - theirs.schema;
 }
 
 /** Which of two rows with one id is the newer one. */

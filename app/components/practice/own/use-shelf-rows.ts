@@ -1,11 +1,11 @@
 import { useCallback } from 'react';
 
 import type { ExplainLang, Lang } from '#app/lib/lang';
-import { createShelf } from '#app/lib/own-course/shelf';
+import { createShelf, type NewerCourse } from '#app/lib/own-course/shelf';
 import type { Store } from '#app/lib/store/ports';
 import { useLive, useStore } from '#app/lib/store/use-live';
 import { currentUnit } from '../course/unit-states';
-import { readPartRows } from './use-own-course';
+import { readOriginal, readPartRows } from './use-own-course';
 
 /** One own course in the list of Practice. */
 export interface ShelfRow {
@@ -13,6 +13,8 @@ export interface ShelfRow {
   title: string;
   lang: Lang;
   explainIn: ExplainLang;
+  /** The course that it is a copy of is here too. */
+  isCopy: boolean;
   /** The part where the learner is, from 1. */
   n: number;
   total: number;
@@ -29,18 +31,26 @@ export async function readShelfRows(store: Store, lang: Lang | null): Promise<Sh
       .map(async (own): Promise<ShelfRow> => {
         const { id, title, lang: learned, explainIn, parts } = own.course;
         const current = currentUnit(await readPartRows(store, own));
-        return { id, title, lang: learned, explainIn, n: current?.n ?? parts.length, total: parts.length };
+        const isCopy = (await readOriginal(store, own)) !== null;
+        return { id, title, lang: learned, explainIn, isCopy, n: current?.n ?? parts.length, total: parts.length };
       }),
   );
   return [...rows.filter((row) => row.lang === lang), ...rows.filter((row) => row.lang !== lang)];
 }
 
-const NONE: ShelfRow[] = [];
+export interface ShelfRows {
+  rows: ShelfRow[];
+  /** They need a newer version of the app. */
+  newerApp: NewerCourse[];
+}
 
-export function useShelfRows(lang: Lang | null): ShelfRow[] {
+const NONE: ShelfRows = { rows: [], newerApp: [] };
+
+export function useShelfRows(lang: Lang | null): ShelfRows {
   const store = useStore();
-  return useLive(
-    useCallback(() => readShelfRows(store, lang), [store, lang]),
-    NONE,
-  );
+  const read = useCallback(async (): Promise<ShelfRows> => {
+    const { newerApp } = await createShelf({ store }).list();
+    return { rows: await readShelfRows(store, lang), newerApp };
+  }, [store, lang]);
+  return useLive(read, NONE);
 }

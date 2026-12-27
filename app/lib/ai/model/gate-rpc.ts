@@ -13,9 +13,8 @@
  *     /door?to=http://192.168.1.10:11434
  * A door takes no key, so no key is ever outside a worker.
  *
- * Base: research/providers-2026-12.md sections 6 and 7. Everything in "policy" below is pure and has no import,
- * because the service worker holds a copy of it (design/F4 2.5). tests/unit/shell/gate-policy.test.ts runs one
- * table of targets against this file, against the header of the server and against the worker's copy.
+ * Base: research/providers-2026-12.md sections 6 and 7. tests/unit/shell/gate-policy.test.ts runs one list of targets
+ * against this file, against the header of the server and against the service worker.
  */
 import type { AccountFacts, AiProblem, AskRequest, AskResult, KeyCheck, ProviderId } from './port';
 
@@ -41,71 +40,80 @@ export type FixedTarget = keyof typeof FIXED_TARGETS;
  */
 export type GateTarget = FixedTarget | `loopback:${number}` | `https://${string}` | `http://${string}`;
 
-const PORT = /^[1-9]\d{1,4}$/;
-/** Lower case letters, digits, dots and hyphens. No "*", no space, no quote, no ";" and no ",": each would change a policy. */
-const HOST = /^(?=.{1,253}$)[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)*$/;
-const PRIVATE_V4 = /^(?:10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|172\.(?:1[6-9]|2\d|3[01])\.\d+\.\d+|169\.254\.\d+\.\d+|100\.(?:6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.\d+\.\d+)$/;
-const PRIVATE_NAME = /^[a-z0-9-]+$|\.(?:local|lan|home\.arpa|internal)$/;
+/**
+ * ONE TABLE, TWO READERS. A row is the pattern of a whole target, and what a policy may then reach ("$1" is the
+ * first group). public/sw.js gets the rows as text (RULES_FOR_SERVICE_WORKER) and reads them with the same two
+ * calls, so the two cannot say different things about a target.
+ */
+export type TargetRule = readonly [pattern: string, sources: string];
+
+/** Lower case letters, digits and hyphens. No "*", no space, no quote, no ";" and no ",": each would change a policy. */
+const LABEL = '[a-z0-9](?:[a-z0-9-]*[a-z0-9])?';
+const HOST = `${LABEL}(?:\\.${LABEL})*`;
+/** 10 to 65535. */
+const PORT = '(?:[1-9]\\d{1,3}|[1-5]\\d{4}|6[0-4]\\d{3}|65[0-4]\\d{2}|655[0-2]\\d|6553[0-5])';
 const LOOPBACK_HOSTS = ['localhost', '127.0.0.1'];
+/** Stands before a host: it is not loopback, which has a target of its own, and it is no longer than a name can be. */
+const AHEAD = '(?!(?:localhost|127\\.0\\.0\\.1)(?::|$))(?=[^:]{1,253}(?::|$))';
+const BYTE = '\\d{1,3}';
+const PRIVATE_V4 = `(?:10\\.${BYTE}|192\\.168|172\\.(?:1[6-9]|2\\d|3[01])|169\\.254|100\\.(?:6[4-9]|[7-9]\\d|1[01]\\d|12[0-7]))\\.${BYTE}\\.${BYTE}`;
+/** A name of one label, or a name that only a home network resolves. */
+const PRIVATE_NAME = `${LABEL}|(?:${LABEL}\\.)+(?:local|lan|home\\.arpa|internal)`;
 
-function portOk(port: string): boolean {
-  return PORT.test(port) && Number(port) <= 65_535;
+const LOOPBACK_RULE: TargetRule = [`^loopback:(${PORT})$`, LOOPBACK_HOSTS.map((host) => `http://${host}:$1`).join(' ')];
+
+const GATE_RULES: readonly TargetRule[] = [
+  ...Object.entries(FIXED_TARGETS).map(([name, origin]): TargetRule => [`^${name}$`, origin]),
+  LOOPBACK_RULE,
+  [`^(https://${AHEAD}${HOST}(?::${PORT})?)$`, '$1'],
+];
+
+/**
+ * Plain http to a private host, or a loopback target. A door for loopback is a second way to the question of the
+ * browser about local servers. Chrome 156 and 159 and Firefox 154 show it for a gate too (docs/browser-checks.md).
+ */
+const DOOR_RULES: readonly TargetRule[] = [LOOPBACK_RULE, [`^(http://${AHEAD}(?:${PRIVATE_V4}|${PRIVATE_NAME})(?::${PORT})?)$`, '$1']];
+
+function sourcesOf(rules: readonly TargetRule[], target: string): string | null {
+  const rule = rules.find(([pattern]) => new RegExp(pattern).test(target));
+  return rule === undefined ? null : target.replace(new RegExp(rule[0]), rule[1]);
 }
 
-/** "host" or "host:port" in the only spelling a policy may carry. null for anything else. */
-function hostAndPort(rest: string): { host: string; port: string | null } | null {
-  const [host = '', port, ...more] = rest.split(':');
-  if (more.length > 0 || !HOST.test(host)) return null;
-  if (port !== undefined && !portOk(port)) return null;
-  return { host, port: port ?? null };
-}
+/** Stands in a policy for the sources of a target. */
+const SOURCES = '{sources}';
+/** It loads no engine, so it gets no WebAssembly and no blob worker. */
+const GATE_POLICY = `default-src 'none'; script-src 'self'; connect-src ${SOURCES}`;
+/** It may be framed by our own pages only. */
+const DOOR_POLICY = `${GATE_POLICY}; frame-ancestors 'self'; base-uri 'none'; form-action 'none'`;
 
-/** A private IPv4 address, a name of one label, or a name that only a home network resolves. */
-export function isPrivateHost(host: string): boolean {
-  if (LOOPBACK_HOSTS.includes(host)) return false;
-  return PRIVATE_V4.test(host) || (!/^\d+(?:\.\d+){3}$/.test(host) && PRIVATE_NAME.test(host));
-}
-
-function isFixedTarget(target: string): target is FixedTarget {
-  return Object.hasOwn(FIXED_TARGETS, target);
+function policyOf({ policy, rules, target }: { policy: string; rules: readonly TargetRule[]; target: string }): string | null {
+  const sources = sourcesOf(rules, target);
+  return sources === null ? null : policy.replace(SOURCES, sources);
 }
 
 /** The connect-src sources of a gate. null: no gate may be started with this target. */
 export function gateSources(target: string): string[] | null {
-  if (isFixedTarget(target)) return [FIXED_TARGETS[target]];
-  if (target.startsWith('loopback:')) {
-    const port = target.slice('loopback:'.length);
-    return portOk(port) ? LOOPBACK_HOSTS.map((host) => 'http://' + host + ':' + port) : null;
-  }
-  if (!target.startsWith('https://')) return null;
-  const parsed = hostAndPort(target.slice('https://'.length));
-  if (parsed === null || LOOPBACK_HOSTS.includes(parsed.host)) return null;
-  return [target];
+  return sourcesOf(GATE_RULES, target)?.split(' ') ?? null;
 }
 
-/**
- * The connect-src sources of a door: plain http to a private host, or a loopback target. A door for loopback
- * exists for one thing: the browser shows its question about the local network to a page for certain, and to a
- * worker perhaps (design/F4 2.3). The gate does the work afterwards.
- */
+/** The connect-src sources of a door. */
 export function doorSources(target: string): string[] | null {
-  if (target.startsWith('loopback:')) return gateSources(target);
-  if (!target.startsWith('http://')) return null;
-  const parsed = hostAndPort(target.slice('http://'.length));
-  return parsed !== null && isPrivateHost(parsed.host) ? [target] : null;
+  return sourcesOf(DOOR_RULES, target)?.split(' ') ?? null;
 }
 
-/** The whole policy of the worker file. It loads no engine, so it gets no WebAssembly and no blob worker. */
+/** The whole policy of the worker file. */
 export function gatePolicy(target: string): string | null {
-  const sources = gateSources(target);
-  return sources === null ? null : ["default-src 'none'", "script-src 'self'", 'connect-src ' + sources.join(' ')].join('; ');
+  return policyOf({ policy: GATE_POLICY, rules: GATE_RULES, target });
 }
 
-/** The whole policy of the door document. It may be framed by our own pages only. */
+/** The whole policy of the door document. */
 export function doorPolicy(target: string): string | null {
-  const sources = doorSources(target);
-  if (sources === null) return null;
-  return ["default-src 'none'", "script-src 'self'", 'connect-src ' + sources.join(' '), "frame-ancestors 'self'", "base-uri 'none'", "form-action 'none'"].join('; ');
+  return policyOf({ policy: DOOR_POLICY, rules: DOOR_RULES, target });
+}
+
+/** A private IPv4 address, a name of one label, or a name that only a home network resolves. */
+export function isPrivateHost(host: string): boolean {
+  return new RegExp(`^${AHEAD}(?:${PRIVATE_V4}|${PRIVATE_NAME})$`).test(host);
 }
 
 /** The course maker asks nothing of any network. It reaches models through a port to the page. */
@@ -115,6 +123,19 @@ export const GATE_PARAM = 'to';
 export const DOOR_PATH = '/door';
 /** The name of the built file of app/lib/ai/model/gate.worker.ts. */
 export const GATE_FILE = /(?:^|[/\\])gate\.worker-[\w-]+\.js$/;
+
+/** The first message of a door to its page. The port for everything else comes with it. */
+export const DOOR_READY = 'door-ready';
+
+/** What public/sw.js needs of this file. scripts/after-build.ts writes it there, because the worker imports nothing. */
+export const RULES_FOR_SERVICE_WORKER = {
+  param: GATE_PARAM,
+  file: GATE_FILE.source,
+  doorPath: DOOR_PATH,
+  slot: SOURCES,
+  gate: { rules: GATE_RULES, policy: GATE_POLICY },
+  door: { rules: DOOR_RULES, policy: DOOR_POLICY },
+};
 
 /** Whether a gate or a door may be started with this text. */
 export function isGateTarget(text: string): text is GateTarget {
@@ -131,7 +152,7 @@ export function gateTargetOf(url: { protocol: string; hostname: string; port: st
   if (protocol === 'https:') return gateSources(origin) === null ? { refused: 'bad-host' } : asTarget(origin, 'gate');
   if (protocol !== 'http:') return { refused: 'not-http' };
   if (LOOPBACK_HOSTS.includes(hostname)) return asTarget('loopback:' + (port === '' ? '80' : port), 'gate');
-  if (!HOST.test(hostname)) return { refused: 'bad-host' };
+  if (!new RegExp(`^${HOST}$`).test(hostname)) return { refused: 'bad-host' };
   return isPrivateHost(hostname) ? asTarget(origin, 'door') : { refused: 'public-http' };
 }
 
@@ -165,6 +186,12 @@ export type GateCommand =
 
 /** A door takes these only. It is started without a key and there is no command that gives it one. */
 export type DoorCommand = Extract<GateCommand, { type: 'open' | 'check' | 'ask' | 'abort' }>;
+
+const DOOR_COMMANDS: readonly GateCommand['type'][] = ['open', 'check', 'ask', 'abort'] satisfies readonly DoorCommand['type'][];
+
+export function isDoorCommand(command: GateCommand): command is DoorCommand {
+  return DOOR_COMMANDS.includes(command.type);
+}
 
 export interface GateState {
   hasKey: boolean;

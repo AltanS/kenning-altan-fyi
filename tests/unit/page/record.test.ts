@@ -108,6 +108,18 @@ describe('a word opened in a sentence', () => {
     assert.equal(item.addedAt, MONDAY);
   });
 
+  it('counts by the learning day, which ends at 04:00 and not at midnight', async () => {
+    const store = pageStore({ now: MONDAY });
+    const { lookUp } = fakeServices();
+    const word = wordFrom(await lookUp({ surface: 'durak', lang: 'tr', into: 'en' }), 'tr');
+    const lookupsAt = async (...time: [day: number, hour: number, minute: number]): Promise<number> => {
+      await learnWord(store, { word, source: 'opened', entryId: null, context: null, now: new Date(2026, 11, ...time).getTime() });
+      return (await onlyItem(store)).lookups;
+    };
+    assert.deepEqual([await lookupsAt(14, 23, 30), await lookupsAt(15, 0, 10), await lookupsAt(15, 3, 59)], [1, 1, 1], 'one evening');
+    assert.deepEqual([await lookupsAt(15, 4, 0), await lookupsAt(15, 23, 0)], [2, 2]);
+  });
+
   it('keeps a word of the guess without the capital of the sentence, except in German', async () => {
     const { lookUp } = fakeServices({ script: { status: { state: 'ready' }, translate: () => ({ text: 'guess' }) } });
     const lemma = async (surface: string, lang: Lang) =>
