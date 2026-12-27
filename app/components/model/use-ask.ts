@@ -16,6 +16,7 @@ import { reportError } from '#app/lib/report-error';
 import { useStore } from '#app/lib/store/use-live';
 import type { Arrival } from './ask-waiting';
 import { createAskRun, moveOf, type AskAnchor, type AskRun, type AskRunDeps, type AskState } from './ask-run';
+import { holdQuestion, takeQuestion } from './held-question';
 import { useTutorServices } from './tutor-services';
 
 export interface Ask {
@@ -78,6 +79,17 @@ export function useAsk(anchor: AskAnchor, kept?: Map<string, AskRun>): Ask {
 
   useModelNews(run, state.step, coming !== null);
   useEffect(() => () => run.end(), [run]);
+  useEffect(() => {
+    const words = takeQuestion(run.anchor);
+    if (words !== null) run.resume(words).catch(fault);
+  }, [run]);
+  // The sheet can lead to a sign-in on another page, and the typed words go along. A closed sheet leaves nothing behind.
+  const held = state.step === 'held' ? state.question : null;
+  useEffect(() => {
+    if (sheet !== 'open') return;
+    holdQuestion(run.anchor, held);
+    return () => holdQuestion(run.anchor, null);
+  }, [run, sheet, held]);
   useEffect(() => {
     if (state.step === 'held' && arrival.read() === null) setSheet('open');
   }, [state.step, arrival]);
