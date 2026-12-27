@@ -91,7 +91,10 @@ export function createTutor(deps: TutorDeps): Tutor {
     const { lang, explainIn, level } = card;
     // The week has its topics already. Every other question is grounded in the rules and forms that fit it.
     const ground = anchor.kind === 'week' ? NO_GROUND : await groundQuestion(deps, { anchor, question: asked, explainIn });
-    const lines = [...card.lines, ...ground.lines.map(({ text, weight }) => ({ kind: 'rule' as const, text, weight }))];
+    // A small model talks about whatever it is told, so a question gets nothing about the learner but the level.
+    const isOwnCardOnly = style.cls === 'small' && anchor.kind !== 'week';
+    const about = isOwnCardOnly ? card.lines.filter(({ kind }) => kind === 'anchor' || kind === 'level') : card.lines;
+    const lines = [...about, ...ground.lines.map(({ text, weight }) => ({ kind: 'rule' as const, text, weight }))];
     const facts = packContext({ ...card, lines }, style.contextTokens);
     const prompt = promptFor(anchor, { style, lang, explainIn, level, facts, hasRule: ground.hasRule, question: asked, history: historyOf(before, { kind: anchor.kind, style }) });
     // "Is it el or la?": an answer may quote a form that the learner asked about.

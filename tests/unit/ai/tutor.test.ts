@@ -275,6 +275,37 @@ describe('the rules and forms behind an answer', () => {
   });
 });
 
+describe('a small model', () => {
+  const HOUSE = { kind: 'word', lang: 'tr', lemma: 'ev', itemId: null, conceptId: null } as const;
+  const FIVE = 'One is here. Two is here. Three is here. Four is here. Five is here.';
+
+  it('is told the level and nothing else about the learner, where a bigger one gets the words and the misses', async () => {
+    const sentTo = async (cls: 'small' | 'middle'): Promise<string> => {
+      const store = await withMisses(await storeWith({ source: 'course', words: [word('su', { gloss: 'water' })] }));
+      const { tutor, port } = await tutorWith({ cls, store, script: [{ text: 'Yes.' }] });
+      await tutor.ask(HOUSE, { question: null });
+      return port.asked[0]?.request.messages.at(-1)?.content ?? '';
+    };
+    const small = await sentTo('small');
+    assert.match(small, /Level A1/u);
+    assert.doesNotMatch(small, /Words of the learner|Often missed|Now learning/u);
+    assert.match(await sentTo('middle'), /Words of the learner/u);
+  });
+
+  it('ends after its third sentence, on the page and in the value, with one more beside an example', async () => {
+    const example = 'One is here. Say “eve gidiyorum ben” so. Three is here. Four is here. Five is here.';
+    const { tutor } = await tutorWith({ cls: 'small', script: [{ text: FIVE }, { text: FIVE }, { text: example }] });
+    const onPage: string[] = [];
+    const streamed = await tutor.ask(HOUSE, { question: null, onSentence: (sentence) => onPage.push(sentence) });
+    assert.equal(streamed.state === 'ok' && streamed.value, 'One is here. Two is here. Three is here.');
+    assert.equal(onPage.length, 3);
+    const whole = await tutor.ask(HOUSE, { question: null });
+    assert.equal(whole.state === 'ok' && whole.value, 'One is here. Two is here. Three is here.');
+    const four = await tutor.ask(HOUSE, { question: null });
+    assert.equal(four.state === 'ok' && four.value, 'One is here. Say {eve gidiyorum ben} so. Three is here. Four is here.');
+  });
+});
+
 describe('the week', () => {
   it('has a lesson from three misses, with the exercises of the tag', async () => {
     const store = await withMisses(await storeWith());
