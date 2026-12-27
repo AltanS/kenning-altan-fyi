@@ -443,7 +443,8 @@ export const DIALECTS: readonly Dialect[] = [
   { ...CHAT, provider: 'mistral', place: 'cloud', baseUrl: 'https://api.mistral.ai/v1', auth: 'bearer', maxTokensField: 'max_tokens', effortField: 'reasoning_effort', warning: null },
   { ...LOCAL, provider: 'ollama', baseUrl: 'http://localhost:11434/v1', effortField: 'reasoning_effort', warning: 'needs-origin-setting' },
   { ...LOCAL, provider: 'lmstudio', baseUrl: 'http://localhost:1234/v1', warning: 'needs-cors-switch' },
-  { ...LOCAL, provider: 'llamacpp', baseUrl: 'http://localhost:9931/v1', warning: null },
+  // Without the field a thinking model of llama.cpp writes for minutes and comes back empty (measured 2026-12-27).
+  { ...LOCAL, provider: 'llamacpp', baseUrl: 'http://localhost:9931/v1', effortField: 'reasoning_effort', warning: null },
   { ...LOCAL, provider: 'jan', baseUrl: 'http://localhost:1337/v1', warning: null },
   { ...LOCAL, provider: 'vllm', baseUrl: 'http://localhost:8000/v1', maxTokensField: 'max_completion_tokens', warning: 'needs-origin-setting' },
   { ...CHAT, provider: 'custom', place: 'address', baseUrl: null, auth: 'bearer-if-key', maxTokensField: 'max_tokens', effortField: null, warning: null },

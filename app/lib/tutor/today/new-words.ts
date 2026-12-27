@@ -47,7 +47,8 @@ function rankOf({ row, favorites, lookupsIn, now, cards, roundStart = null }: Ra
   if (isStarred(row, favorites)) return 0;
   const rank = atStart(row, roundStart).lookups >= 2 ? 1 : 2;
   if (hasOwnCard(row, cards)) return rank;
-  if (!lookupsIn) return null;
+  // A line of the tutor was taken by a tap on it, which is no lookup.
+  if (!lookupsIn && row.source !== 'tutor') return null;
   const isLookup = row.source === 'looked-up' || row.source === 'opened';
   // In learning days, so that no word leaves the plan in the middle of one.
   return isLookup && learningDay(now) - learningDay(row.lastLookupAt) > CANDIDATE_MAX_AGE_DAYS ? null : rank;

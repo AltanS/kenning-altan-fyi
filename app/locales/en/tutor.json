@@ -9,5 +9,65 @@
   },
   "practice": {
     "small": "A small model often fails at a course. Parts that do not pass the checks are left out. It costs no money. On this device it takes about {{minutes}} minutes."
+  },
+  "went": {
+    "on-device": "Written on your device. What you wrote did not leave it.",
+    "in-browser": "Written by your browser's own model. What you wrote did not leave the device.",
+    "on-computer": "What you wrote went only to {{name}} on your computer.",
+    "on-network": "What you wrote went only to {{name}} in your home network.",
+    "to-address": "What you wrote went to {{name}}.",
+    "to-provider": "What you wrote went to {{name}}."
+  },
+  "mark": {
+    "device": "On this device.",
+    "browser": "Built into this browser.",
+    "computer": "In {{name}} on this computer.",
+    "network": "In your home network.",
+    "address": "At {{host}}.",
+    "cloud": "At {{provider}}."
+  },
+  "info": {
+    "answers": {
+      "read": "Read by {{name}} for {{language}}: {{wrong}} of {{samples}} answers had a mistake.",
+      "judged": "Two AI judges read {{samples}} {{language}} answers and found {{wrong}} wrong. No person has read them.",
+      "odd": "Of {{samples}} {{language}} answers in our test, {{wrong}} had a mistake and {{misfit}} did not fit.",
+      "untested": "We have not tested its answers in {{language}}.",
+      "weak": "Weak here. Of {{samples}} {{language}} answers in our test, {{wrong}} had a mistake and {{misfit}} did not fit."
+    },
+    "lines": {
+      "read": "Read by {{name}} for {{language}}: {{wrong}} of {{samples}} lines had a mistake.",
+      "judged": "Two AI judges read {{samples}} {{language}} lines and found {{wrong}} wrong. No person has read them.",
+      "odd": "Of {{samples}} {{language}} lines in our test, {{wrong}} had a mistake and {{misfit}} sounded odd.",
+      "untested": "We have not tested its talks in {{language}}.",
+      "weak": "Weak in a talk. Of {{samples}} {{language}} lines in our test, {{wrong}} had a mistake and {{misfit}} sounded odd."
+    },
+    "suggestions": {
+      "read": "Read by {{name}} for {{language}}: {{wrong}} of {{samples}} suggestions had a mistake.",
+      "judged": "Two AI judges read {{samples}} {{language}} suggestions and found {{wrong}} wrong. No person has read them.",
+      "odd": "Of {{samples}} {{language}} suggestions in our test, {{wrong}} had a mistake and {{misfit}} were not needed.",
+      "untested": "We have not tested its suggestions in {{language}}.",
+      "weak": "Weak here. Of {{samples}} {{language}} suggestions in our test, {{wrong}} had a mistake and {{misfit}} were not needed."
+    },
+    "talk": "In a talk, {{wrong}} of 100 lines were wrong and {{misfit}} odd.",
+    "none": "Not tested by us."
+  },
+  "problem": {
+    "refused": "The model gave no answer that we can show. What stands above still holds.",
+    "offline": "This device has no connection. Your question stays here.",
+    "key": "{{provider}} does not accept the key any more.",
+    "noFunds": "Your account at {{provider}} has no credit left.",
+    "busy": "{{name}} has too much to do right now. Try again in a minute.",
+    "unreachable": "{{name}} does not answer. Is it running?",
+    "gone": "{{provider}} does not have this model any more.",
+    "declined": "{{model}} did not want to answer this. Ask it in another way.",
+    "tooLong": "This is too long for {{model}}. Ask about a shorter part.",
+    "stopped": "The model stopped in the middle. Your page is not touched.",
+    "settings": "Open Settings",
+    "again": "Try again"
+  },
+  "wish": {
+    "rule": "Practise this rule: {{title}}",
+    "miss": "I made a mistake with this rule and want to practise it: {{title}}",
+    "week": "Practise what was hard this week: {{title}}"
   }
 }
