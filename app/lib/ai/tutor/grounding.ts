@@ -24,6 +24,13 @@ const STOP_NOTE_WORDS = new Set(
   ),
 );
 
+/** Question-framing words skipped only when matching against the learner's explanation language. */
+const STOP_EXPLAIN_WORDS = new Set(
+  'what why when where which how who with about from into yes no right wrong correct word sentence rule mean means use write ask answer difference between wie warum wann wo welche welcher welches wer mit auf von in ja nein richtig falsch wort satz regel bedeutet heißt heisst benutze benutzen verwende verwenden schreibe schreiben frage fragen antworte antworten unterschied zwischen'.split(
+    ' ',
+  ),
+);
+
 export type GroundedAnchor = Exclude<TutorAnchor, { kind: 'scene' | 'free' | 'week' }>;
 
 export interface GroundLine {
@@ -79,7 +86,8 @@ function secondaryWordKeys({ asked, lang, explainIn, lexicon, ownConceptId }: { 
   const tokens = targetWordsOf(asked)
     .split(/[^\p{L}]+/u)
     .filter((token) => token.length > 1 && !STOP_NOTE_WORDS.has(token.toLocaleLowerCase('en')));
-  const found = [...tokens.map((token) => conceptOfWord(lexicon, token, lang)), ...tokens.map((token) => conceptOfWord(lexicon, token, explainIn))];
+  const explainTokens = tokens.filter((token) => !STOP_EXPLAIN_WORDS.has(token.toLocaleLowerCase('en')));
+  const found = [...tokens.map((token) => conceptOfWord(lexicon, token, lang)), ...explainTokens.map((token) => conceptOfWord(lexicon, token, explainIn))];
   const ids = [...new Set(found.flatMap((concept) => (concept === null || concept.id === ownConceptId ? [] : [concept.id])))];
   return ids.map((id) => 'word:' + id);
 }

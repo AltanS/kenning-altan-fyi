@@ -4,7 +4,7 @@
  *
  *   node --import tsx scripts/tutor-bench/grounded-lines.ts <out.jsonl>
  */
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import type { AskRequest, ModelPort } from '#app/lib/ai/model/port';
@@ -14,8 +14,8 @@ import { createTutor } from '#app/lib/ai/tutor/tutor';
 import { LANGS, type Lang } from '#app/lib/lang';
 import { z } from 'zod';
 import { createMemoryStore } from '#app/lib/store/memory';
-import { tagSchema, unitSchema } from '../../content/schema';
-import { skillKey, type Unit } from '#app/lib/tutor/types';
+import { tagSchema, teacherNotesSchema, unitSchema } from '../../content/schema';
+import { skillKey, type TeacherNotesMap, type Unit } from '#app/lib/tutor/types';
 import { repoLexicon } from '../ai-gates/repo-lexicon';
 import { GROUNDED } from './grounded-questions';
 import { QUESTIONS } from './moves-questions';
@@ -29,15 +29,27 @@ const unitsOf = (lang: Lang): Unit[] =>
     .filter((name) => UNIT_FILE.test(name))
     .map((name) => unitSchema.parse(jsonOf('course/' + lang + '/' + name)));
 
+function loadTeacherNotes(dir: string | undefined, lang: Lang): TeacherNotesMap | null {
+  const path = join(dir ?? join(ROOT, 'teacher-notes'), lang + '.json');
+  if (!existsSync(path)) return null;
+  return teacherNotesSchema.parse(z.json().parse(JSON.parse(readFileSync(path, 'utf8'))));
+}
+
 /** A miss needs its exercise. It is put into the unit as one more gap, which is all that the card reads of it. */
-function contentOf(lang: Lang): TutorContent {
+function contentOf(lang: Lang, notesDir?: string): TutorContent {
   const extra = GROUNDED[lang].misses.map(([index, unit]) => ({ unit, id: 'bench.' + index, sentence: QUESTIONS[lang].misses[index]?.[0] ?? '' }));
   const units = unitsOf(lang).map((unit): Unit => {
     const own = extra.filter((one) => unit.order === one.unit).map((one) => ({ id: one.id, type: 'gap' as const, gloss: {}, sentence: one.sentence, cue: '', accepted: [], wrong: [] }));
     return Object.assign({}, unit, { items: [...unit.items, ...own] });
   });
   const tags = z.array(tagSchema).parse(jsonOf('course/' + lang + '/tags.json'));
-  return { units: async () => ({ units, tags }), scenes: async () => [], lexicon: async () => repoLexicon() };
+  const notes = loadTeacherNotes(notesDir, lang);
+  return {
+    units: async () => ({ units, tags }),
+    scenes: async () => [],
+    lexicon: async () => repoLexicon(),
+    teacherNotes: async () => notes,
+  };
 }
 
 const MODEL: TutorModel = { ref: { connectionId: 'here', model: 'gemma-4-E4B-it' }, provider: 'device', place: 'device', name: null, maker: null, label: 'Gemma 4 E4B', cls: 'small', family: 'gemma-4-e4b' };
@@ -79,7 +91,7 @@ function questionsOf(lang: Lang): Question[] {
 }
 
 /** The first request of the move. A guard would ask a second time, so later ones are dropped. */
-async function requestOf(lang: Lang, { anchor, question }: Question): Promise<AskRequest> {
+async function requestOf(lang: Lang, { anchor, question }: Question, notesDir?: string): Promise<AskRequest> {
   let kept: AskRequest | null = null;
   const port: ModelPort = {
     ask: async (_ref, request) => {
@@ -92,7 +104,7 @@ async function requestOf(lang: Lang, { anchor, question }: Question): Promise<As
   await store.rows.profile.put({ id: 'me', kind: 'person', activeLang: lang, explainIn: QUESTIONS[lang].explainIn, lookupsIn: true });
   const tutor = createTutor({
     store,
-    content: contentOf(lang),
+    content: contentOf(lang, notesDir),
     port,
     check: () => null,
     info: ({ family }) => ({ standing: 'untested', family, lang, samples: null, wrong: null, misfit: null, readBy: null }),
@@ -107,12 +119,12 @@ async function requestOf(lang: Lang, { anchor, question }: Question): Promise<As
 }
 
 async function main(): Promise<void> {
-  const out = process.argv[2];
+  const [out, notesDir] = process.argv.slice(2);
   if (out === undefined) throw new Error('It needs a file to write.');
   const lines: string[] = [];
   for (const lang of LANGS) {
     for (const [index, one] of questionsOf(lang).entries()) {
-      const { purpose, system, messages, maxTokens, temperature } = await requestOf(lang, one);
+      const { purpose, system, messages, maxTokens, temperature } = await requestOf(lang, one, notesDir);
       const move = purpose.replace('tutor:', '');
       lines.push(JSON.stringify({ id: [move, lang, index].join(' '), move, lang, explainIn: QUESTIONS[lang].explainIn, asked: one.asked, question: one.question, anchor: one.anchor, system, messages, maxTokens, temperature }));
     }
