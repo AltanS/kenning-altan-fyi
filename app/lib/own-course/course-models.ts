@@ -139,9 +139,9 @@ export function wishRouteOf({ advanced, fast }: MakerModels, connections: readon
       for (const name of readersOf(connection, ref)) away.add(name);
       continue;
     }
-    const line = whereOf({ place: connection.place, name: connectionName(connection) });
+    const line = whereOf({ place: connection.place, name: connectionName(connection), maker: null });
     farthest = Math.max(farthest, HOME_KEYS.indexOf(line.key));
-    if (line.name !== null) home.add(line.name);
+    for (const name of line.names) home.add(name);
   }
   if (away.size > 0) return { way: 'away', names: [...away] };
   const key = HOME_KEYS[farthest];
