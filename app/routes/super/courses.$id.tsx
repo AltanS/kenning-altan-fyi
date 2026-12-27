@@ -10,6 +10,7 @@ import { requireSuperadmin } from '#app/middleware/auth';
 import { closeReports } from '#app/models/course-reports.server';
 import { readCourseUnderReview } from '#app/models/course-review.server';
 import { markRough, publishCourse, refuseCourse, takeDownCourse, type DecisionOutcome } from '#app/models/shared-courses.server';
+import { tellAuthor } from '#app/services/course-mail.server';
 import { getRawDb } from '#drizzle/db';
 
 export const handle = {
@@ -67,6 +68,7 @@ export async function action({ request, params }: Route.ActionArgs) {
   if (submission.status !== 'success') return { intent: null, error: 'Nothing was changed. The form could not be read.' };
 
   const outcome = await carryOut({ decision: submission.value, courseId, decidedBy });
+  if (outcome === 'done') await tellAuthorOf(submission.value, courseId);
   return { intent: submission.value.intent, error: ANSWERS[outcome] };
 }
 
@@ -80,6 +82,18 @@ function readCourseId(sent: string): string {
   const id = courseIdSchema.safeParse(sent);
   if (!id.success) throw new Response('Not Found', { status: 404 });
   return id.data;
+}
+
+const MAILED = {
+  [INTENT.PUBLISH]: 'public',
+  [INTENT.REFUSE]: 'refused',
+  [INTENT.TAKE_DOWN]: 'takenDown',
+} as const;
+
+/** The mark for rough words and a closed report are no decision about the course, so they send nothing. */
+async function tellAuthorOf(sent: SentDecision, courseId: string): Promise<void> {
+  if (sent.intent === INTENT.ROUGH || sent.intent === INTENT.REPORT_DONE) return;
+  await tellAuthor({ courseId, version: sent.version, decision: MAILED[sent.intent] });
 }
 
 interface Order {

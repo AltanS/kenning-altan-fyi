@@ -86,6 +86,7 @@ export default function SuperCourses({ loaderData }: Route.ComponentProps) {
           <Line key={pathOf(line)} to={pathOf(line)} title={line.title} aside={`since ${dayInWords(line.day)}`}>
             {languageName(line.lang, 'en')}, {line.level}, explained in {languageName(line.explainIn, 'en')}.{' '}
             {isPublic(line.courseId) ? `Version ${line.version} of a public course.` : 'New course.'}
+            {line.changedDay !== null && ` Changed ${dayInWords(line.changedDay)}, after it was sent.`}
           </Line>
         ))}
       </Lines>

@@ -13,6 +13,7 @@
  */
 import { and, count, desc, eq, inArray, ne, sql, type SQL } from 'drizzle-orm';
 
+import type { LanguageCode } from '#app/i18n/language-prefs';
 import type { DictionaryDb } from '#app/lib/dictionary/queries.server';
 import type { OwnCourse } from '#app/lib/own-course/format';
 import {
@@ -50,6 +51,8 @@ export interface SharedCourseInput {
   contentHash: string;
   /** The id of the licence that the author ticked in this request. */
   licence: string;
+  /** The language of the app of the author, or `null` when the request did not say. */
+  uiLang: LanguageCode | null;
 }
 
 export type ShareOutcome =
@@ -137,9 +140,13 @@ async function countOtherWaiting(tx: DictionaryDb, { userId, course }: SharedCou
   return row?.waiting ?? 0;
 }
 
-async function putInQueue(tx: DictionaryDb, { userId, course, publicName, bytes, contentHash, licence, rough }: SharedCourseInput & { rough: boolean }): Promise<void> {
+async function putInQueue(tx: DictionaryDb, input: SharedCourseInput & { rough: boolean }): Promise<void> {
+  const { userId, course, publicName, bytes, contentHash, licence, uiLang, rough } = input;
   // Nobody but its author has seen it, so nothing points at it.
-  await tx.delete(sharedCourses).where(and(eq(sharedCourses.courseId, course.id), eq(sharedCourses.state, 'waiting')));
+  const [replaced] = await tx
+    .delete(sharedCourses)
+    .where(and(eq(sharedCourses.courseId, course.id), eq(sharedCourses.state, 'waiting')))
+    .returning({ sharedAt: sharedCourses.sharedAt });
 
   const { lang, level, explainIn, title, goal } = course;
   const now = new Date();
@@ -159,7 +166,10 @@ async function putInQueue(tx: DictionaryDb, { userId, course, publicName, bytes,
     contentHash,
     state: 'waiting' as const,
     reason: null,
-    sharedAt: now,
+    // The place in the queue of the owner stays with the course.
+    sharedAt: replaced?.sharedAt ?? now,
+    changedAt: replaced === undefined ? null : now,
+    uiLang,
     decidedAt: null,
     decidedBy: null,
     readBy: null,
@@ -360,4 +370,18 @@ export async function readPublicCourse(db: DictionaryDb, courseId: string): Prom
   const { body: course, publicName: sharedBy, readBy, rough, licence } = row;
   if (course === null) throw new Error(`The public course ${courseId} has no body`);
   return { course, sharedBy, readBy, rough, day: sinceDay(row), licence };
+}
+
+export interface QueueCounts {
+  waiting: number;
+  openReports: number;
+}
+
+/** What waits for the owner, for the navigation of `/super`. */
+export async function countQueue(db: DictionaryDb): Promise<QueueCounts> {
+  const [waiting, open] = await Promise.all([
+    db.select({ total: count() }).from(sharedCourses).where(eq(sharedCourses.state, 'waiting')),
+    db.select({ total: count() }).from(courseReports).where(eq(courseReports.state, 'open')),
+  ]);
+  return { waiting: waiting[0]?.total ?? 0, openReports: open[0]?.total ?? 0 };
 }

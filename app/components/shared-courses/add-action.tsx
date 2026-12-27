@@ -6,6 +6,9 @@ import { toast } from 'sonner';
 
 import { Link } from '#app/components/link';
 import { Button } from '#app/components/ui/button';
+import { useEffectiveUserId } from '#app/hooks/use-effective-user-id';
+import { originOfOwn, type CourseOrigin } from '#app/lib/own-course/course-row';
+import { coursesClient } from '#app/lib/shared-courses/client';
 import type { OwnCourse } from '#app/lib/own-course/format';
 import type { Shelf, ShelfCourse } from '#app/lib/own-course/shelf';
 import { exerciseChanges, hereOf } from '#app/lib/shared-courses/course-facts';
@@ -14,9 +17,20 @@ import { reportError } from '#app/lib/report-error';
 import { useShelf } from './hooks';
 import { MAIN_BUTTON } from './parts';
 
-/** Puts the course on the shelf, or in the place of the older one here. A course here from elsewhere keeps its origin. */
-export async function takeCourse({ shelf, course, here }: { shelf: Shelf; course: OwnCourse; here: ShelfCourse | null }): Promise<void> {
-  const origin = { from: 'community', version: course.version } as const;
+export interface Taking {
+  shelf: Shelf;
+  course: OwnCourse;
+  here: ShelfCourse | null;
+  /** The account that reads this shared it itself. */
+  isOwn: boolean;
+}
+
+/**
+ * Puts the course on the shelf, or in the place of the older one here. A course here from elsewhere keeps its origin.
+ * A course that the reader shared comes back as their own, so they can go on with it.
+ */
+export async function takeCourse({ shelf, course, here, isOwn }: Taking): Promise<void> {
+  const origin: CourseOrigin = isOwn ? originOfOwn(course) : { from: 'community', version: course.version };
   if (here === null) {
     await shelf.save({ course, origin });
     return;
@@ -24,16 +38,25 @@ export async function takeCourse({ shelf, course, here }: { shelf: Shelf; course
   await shelf.replace({ course, ...(here.origin.from === 'community' && { origin }) });
 }
 
+/** Throws when the server cannot say: a course of the reader's own must not be saved as one of somebody else. */
+async function isSharedBy(userId: number, courseId: string): Promise<boolean> {
+  const answer = await coursesClient.mine({ userId });
+  if (!answer.ok) throw new Error(`Could not ask whose course this is: ${answer.problem}`);
+  return answer.value.some(({ id }) => id === courseId);
+}
+
 export function AddAction({ course, here }: { course: OwnCourse; here: ShelfCourse | null }) {
   const { t } = useTranslation('shared');
   const shelf = useShelf();
+  const userId = useEffectiveUserId();
   const [isBusy, setIsBusy] = useState(false);
   const standing = hereOf({ local: here?.course.version ?? null, offered: course.version });
 
   async function take(): Promise<void> {
     setIsBusy(true);
     try {
-      await takeCourse({ shelf, course, here });
+      const isOwn = userId !== null && (await isSharedBy(userId, course.id));
+      await takeCourse({ shelf, course, here, isOwn });
       toast(t('added'));
     } catch (cause) {
       reportError(cause, { operation: 'shared-course', step: 'add' });

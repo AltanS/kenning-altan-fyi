@@ -11,7 +11,12 @@ export function ShareStateText({ state }: { state: ShareState }) {
     case 'none':
       return <p className={quiet}>{t('shareHint')}</p>;
     case 'waiting':
-      return <p className={quiet}>{t('shareWaiting', { day: dayOf(state.day) })}</p>;
+      return (
+        <p className={quiet}>
+          {t('shareWaiting', { day: dayOf(state.day) })}
+          {state.isNewerHere && <span className="mt-1 block">{t('shareReplaceHint')}</span>}
+        </p>
+      );
     case 'public':
       return (
         <p className={quiet}>
@@ -21,7 +26,12 @@ export function ShareStateText({ state }: { state: ShareState }) {
     case 'changed':
       return <p className={quiet}>{t('shareChanged', { n: state.version })}</p>;
     case 'new-waiting':
-      return <p className={quiet}>{t('shareNewWaiting', { next: state.next, n: state.version })}</p>;
+      return (
+        <p className={quiet}>
+          {t('shareNewWaiting', { next: state.next, n: state.version })}
+          {state.isNewerHere && <span className="mt-1 block">{t('shareReplaceHint')}</span>}
+        </p>
+      );
     case 'withdrawn':
       return <p className={quiet}>{t('shareGone', { day: dayOf(state.day) })}</p>;
     case 'refused':

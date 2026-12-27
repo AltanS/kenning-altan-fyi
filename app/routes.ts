@@ -136,6 +136,7 @@ export default [
     route('/practice/own/:id/dialogue', 'routes/practice.own.$id.dialogue.tsx'),
     route('/practice/own/:id/:part', 'routes/practice.own.$id.$part.tsx'),
     route('/practice/shared', 'routes/practice.shared.tsx'),
+    route('/practice/shared/mine', 'routes/practice.shared.mine.tsx'),
     route('/practice/shared/:id', 'routes/practice.shared.$id.tsx'),
     route('/saved', 'routes/saved.tsx'),
     route('/notes', 'routes/notes.tsx'),
