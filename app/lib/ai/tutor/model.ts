@@ -1,4 +1,5 @@
 /** Which model the tutor has on this device. It reads values and the list of the port, and asks no model. */
+import { modelName } from '#app/lib/ai/model/names';
 import type { Connection, ModelPort } from '#app/lib/ai/model/port';
 import { rowOf } from '#app/lib/ai/tutor/ask-table';
 import type { TutorModel } from '#app/lib/ai/tutor/contracts';
@@ -35,15 +36,20 @@ const MAKERS = new Map([
   ['cohere', 'Cohere'],
 ]);
 
-/** Whom the words go to, as the sentence over the field names it. null where they stay on the device. */
-export function whomOf({ place, provider, baseUrl, label }: Connection, model: string): string | null {
-  if (place === 'device' || place === 'browser') return null;
+export interface Whom {
+  name: string | null;
+  maker: string | null;
+}
+
+/** Whom the words go to, as the sentence over the field names it. Nobody where they stay on the device. */
+export function whomOf({ place, provider, baseUrl, label }: Connection, model: string): Whom {
+  if (place === 'device' || place === 'browser') return { name: null, maker: null };
   // A typed address is its host: what stands behind it is not known.
   if (provider === 'custom' || provider === 'device' || provider === 'browser' || place === 'home-network' || place === 'address') {
-    return baseUrl === null ? label : new URL(baseUrl).host;
+    return { name: baseUrl === null ? label : new URL(baseUrl).host, maker: null };
   }
   const maker = provider === 'openrouter' ? MAKERS.get(model.split('/')[0] ?? '') : undefined;
-  return maker === undefined ? PROVIDER_NAMES[provider] : PROVIDER_NAMES[provider] + ' and ' + maker;
+  return { name: PROVIDER_NAMES[provider], maker: maker ?? null };
 }
 
 export async function readTutorModel({ kv, port }: TutorModelDeps): Promise<TutorModel | null> {
@@ -56,5 +62,5 @@ export async function readTutorModel({ kv, port }: TutorModelDeps): Promise<Tuto
   const { place, provider } = connection;
   const row = rowOf(ref.model, place);
   const chosen = (await kv.get('aiClass'))?.[ref.connectionId + ' ' + ref.model];
-  return { ref, provider, place, name: whomOf(connection, ref.model), label: info?.name ?? ref.model, cls: chosen ?? row.cls, family: row.family };
+  return { ref, provider, place, ...whomOf(connection, ref.model), label: modelName({ ref, place, info }), cls: chosen ?? row.cls, family: row.family };
 }
