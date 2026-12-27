@@ -16,7 +16,7 @@ import { TalkRun } from './talk-run';
 import { useTalkPage } from './use-talk-page';
 
 /** Somebody has opened the address, or taken the model away. The list of talks leads to the same sheet. */
-function NeedsModel({ onChosen }: { onChosen: () => void }) {
+function NeedsModel() {
   const { t } = useTranslation('tutor');
   const { FirstModelSheet } = useTutorServices();
   const [isOpen, setOpen] = useState(false);
@@ -26,13 +26,7 @@ function NeedsModel({ onChosen }: { onChosen: () => void }) {
       <Button type="button" className="mt-5 h-11 px-4" onClick={() => setOpen(true)}>
         {t('ask.noneAction')}
       </Button>
-      <FirstModelSheet
-        isOpen={isOpen}
-        onClose={() => {
-          setOpen(false);
-          onChosen();
-        }}
-      />
+      <FirstModelSheet isOpen={isOpen} onClose={() => setOpen(false)} />
     </>
   );
 }
@@ -41,17 +35,17 @@ function FreeTalk({ lang, explainIn }: { lang: Lang; explainIn: ExplainLang }) {
   const { t, i18n } = useTranslation(['tutor', 'talk']);
   const { tutor } = useTutorServices();
   const page = useTalkPage((anchor) => anchor.kind === 'free' && anchor.lang === lang);
-  const { model, talk, isRead } = page;
+  const { model, talk } = page;
   const topic = talk?.anchor.kind === 'free' ? talk.anchor.topic : null;
-  const isReady = model !== undefined && isRead;
+  const isReady = model !== undefined && talk !== undefined;
   return (
     <>
       <PageTitle backTo="/practice" backLabel={t('talk:back')} writtenIn={topic === null ? undefined : null}>
         {topic ?? t('tutor:talk.free')}
       </PageTitle>
       {!isReady && <RuledLines />}
-      {isReady && model === null && <NeedsModel onChosen={() => void page.readAgain()} />}
-      {isReady && model !== null && talk === null && (
+      {isReady && talk === null && model === null && <NeedsModel />}
+      {isReady && talk === null && model !== null && (
         <FreeStart
           language={languageName(lang, i18n.language)}
           who={whoOf(model)}
@@ -59,19 +53,16 @@ function FreeTalk({ lang, explainIn }: { lang: Lang; explainIn: ExplainLang }) {
           onStart={(chosen) => page.start({ kind: 'free', lang, topic: chosen })}
         />
       )}
-      {isReady && model !== null && talk !== null && (
+      {isReady && talk !== null && (
         <TalkRun
           key={talk.round}
           anchor={talk.anchor}
           draft={talk.draft}
-          model={model}
+          model={talk.model}
           scene={null}
           explainIn={explainIn}
           onAgain={() => page.start(talk.anchor)}
-          onNoModel={() => {
-            page.leave();
-            void page.readAgain();
-          }}
+          onNoModel={page.leave}
         />
       )}
     </>

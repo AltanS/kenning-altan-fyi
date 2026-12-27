@@ -2,7 +2,8 @@
 import type { TFunction } from 'i18next';
 
 import type { ExplainLang } from '#app/lib/lang';
-import type { ItemOrigin, StepReason, Unit } from '#app/lib/tutor/types';
+import type { ItemOrigin, Unit } from '#app/lib/tutor/types';
+import type { LineReason } from '../session/task';
 import { dayLabel, dayNumber } from './day-label';
 
 export interface ReasonContext {
@@ -52,17 +53,19 @@ const courseText = ({ ownTitle, t }: ReasonContext): string =>
   ownTitle === null ? t('reason.course') : t('reason.own', { title: ownTitle });
 
 /** A model wrote an own course, so each of its lines names the course, also when there is another reason for the line. */
-export function reasonText(reason: StepReason, context: ReasonContext): string {
+export function reasonText(reason: LineReason, context: ReasonContext): string {
   const text = plainReason(reason, context);
   const { ownTitle } = context;
   return ownTitle === null || text === courseText(context) ? text : `${text}. ${courseText(context)}`;
 }
 
-function plainReason(reason: StepReason, context: ReasonContext): string {
+function plainReason(reason: LineReason, context: ReasonContext): string {
   const { t, units, explainIn } = context;
   switch (reason.kind) {
     case 'due':
       return t('reason.due');
+    case 'week':
+      return t('tutor:practice.reason');
     case 'missed':
       return t('reason.missed', { day: pastDayText(reason.day, { ...context, isPhrase: true }) });
     case 'origin':

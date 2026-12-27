@@ -12,7 +12,7 @@ import type { ExplainLang } from '#app/lib/lang';
 import type { Scene } from '#app/lib/tutor/types';
 import { languageName } from '../text/language-name';
 import { Suggestions } from './suggestions';
-import { KeepTalk, TalkEnd } from './talk-end';
+import { KeepTalk, TALK_LINK, TalkEnd } from './talk-end';
 import { GoalsAfter, TalkGoals } from './talk-goals';
 import { TalkLineForm } from './talk-line-form';
 import { TalkProblem } from './talk-problem';
@@ -79,9 +79,9 @@ export function TalkRun({ anchor, draft, model, scene, explainIn, children, onAg
         <Button type="button" variant="outline" className="h-11 px-4" onClick={onAgain}>
           {t('talk:again')}
         </Button>
-        <Button asChild variant="link" className="h-11 px-2 font-normal">
-          <Link to="/practice">{t('talk:backToPractice')}</Link>
-        </Button>
+        <Link to="/practice" className={TALK_LINK}>
+          {t('talk:backToPractice')}
+        </Link>
       </Suggestions>
     );
   }
@@ -89,11 +89,13 @@ export function TalkRun({ anchor, draft, model, scene, explainIn, children, onAg
   return (
     <>
       {children}
-      <ModelLine
-        who={who}
-        info={tutor.infoOf({ family, cls, move: scene === null ? 'talk-free' : 'talk-scene', lang })}
-        group="lines"
-      />
+      {!isEnded && (
+        <ModelLine
+          who={who}
+          info={tutor.infoOf({ family, cls, move: scene === null ? 'talk-free' : 'talk-scene', lang })}
+          group="lines"
+        />
+      )}
       {scene !== null && !isEnded && count > 0 && (
         <TalkGoals
           scene={scene}

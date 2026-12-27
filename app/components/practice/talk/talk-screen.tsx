@@ -46,13 +46,29 @@ function SceneTalk({ scene, content, setup }: SceneViewProps) {
   const { tutor } = useTutorServices();
   const { id: sceneId, lang } = scene;
   const page = useTalkPage((anchor) => anchor.kind === 'scene' && anchor.sceneId === sceneId);
-  const { model, talk, isRead } = page;
+  const { model, talk } = page;
   const [isWritten, setWritten] = useState(false);
   const [round, setRound] = useState(0);
   const { explainIn } = setup;
   const setting = <p className="mt-3 max-w-[60ch] text-[1.0625rem]">{scene.setting[explainIn]}</p>;
 
-  if (model === undefined || !isRead) {
+  if (talk instanceof Object) {
+    return (
+      <TalkRun
+        key={talk.round}
+        anchor={talk.anchor}
+        draft={talk.draft}
+        model={talk.model}
+        scene={scene}
+        explainIn={explainIn}
+        onAgain={() => page.start(talk.anchor)}
+        onNoModel={page.leave}
+      >
+        {setting}
+      </TalkRun>
+    );
+  }
+  if (model === undefined || talk === undefined) {
     return (
       <>
         {setting}
@@ -60,10 +76,10 @@ function SceneTalk({ scene, content, setup }: SceneViewProps) {
       </>
     );
   }
-  if (model === null || isWritten) {
-    return (
-      <>
-        {setting}
+  return (
+    <>
+      {setting}
+      {model === null || isWritten ?
         <SceneDialogue
           key={round}
           scene={scene}
@@ -71,14 +87,7 @@ function SceneTalk({ scene, content, setup }: SceneViewProps) {
           setup={setup}
           onAgain={() => setRound((count) => count + 1)}
         />
-      </>
-    );
-  }
-  if (talk === null) {
-    return (
-      <>
-        {setting}
-        <SceneStart
+      : <SceneStart
           partner={scene.partner.name}
           language={languageName(lang, i18n.language)}
           who={whoOf(model)}
@@ -86,22 +95,8 @@ function SceneTalk({ scene, content, setup }: SceneViewProps) {
           onStart={() => page.start({ kind: 'scene', lang, sceneId })}
           onWritten={() => setWritten(true)}
         />
-      </>
-    );
-  }
-  return (
-    <TalkRun
-      key={talk.round}
-      anchor={talk.anchor}
-      draft={talk.draft}
-      model={model}
-      scene={scene}
-      explainIn={explainIn}
-      onAgain={() => page.start(talk.anchor)}
-      onNoModel={() => setWritten(true)}
-    >
-      {setting}
-    </TalkRun>
+      }
+    </>
   );
 }
 

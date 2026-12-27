@@ -44,6 +44,12 @@ export function TalkLineForm(props: TalkLineFormProps) {
     onSend();
   }
 
+  function getFile(): void {
+    speak.getFile();
+    // The button goes away with the tap, and the learner can write until the file is there.
+    fieldRef.current?.focus();
+  }
+
   return (
     <form onSubmit={send} className="mt-6 scroll-mb-4 border-t pt-3">
       <PlaceLine who={who} />
@@ -97,7 +103,7 @@ export function TalkLineForm(props: TalkLineFormProps) {
         </Button>
       </div>
       <div aria-live="polite" className={speak.state === 'quiet' ? undefined : 'mt-2 text-sm'}>
-        <SpeakNote speak={speak} language={language} />
+        <SpeakNote state={speak.state} language={language} onGetFile={getFile} />
       </div>
       <div className="mt-1 flex items-center justify-between gap-4 text-xs text-muted-foreground tabular-nums">
         <p>{t('talk:turn', turn)}</p>

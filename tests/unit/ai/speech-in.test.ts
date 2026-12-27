@@ -9,8 +9,15 @@ type PackOptions = Parameters<NonNullable<RecognitionApi['available']>>[0];
 type EventFields = { error: string } | { results: { transcript: string }[][] };
 type PackState = 'available' | 'downloadable' | 'downloading' | 'unavailable';
 
+interface BrowserOptions {
+  pack?: PackState;
+  installs?: boolean;
+  /** false: Chrome after a silence. It never says that it has ended. */
+  endsOnStop?: boolean;
+}
+
 /** A browser that hears what the test says. */
-function fakeBrowser({ pack = 'available', installs = true }: { pack?: PackState; installs?: boolean } = {}) {
+function fakeBrowser({ pack = 'available', installs = true, endsOnStop = true }: BrowserOptions = {}) {
   const asked: PackOptions[] = [];
   const started: { lang: string; processLocally?: boolean }[] = [];
   const events = new EventTarget();
@@ -34,7 +41,7 @@ function fakeBrowser({ pack = 'available', installs = true }: { pack?: PackState
       started.push({ lang: this.lang, processLocally: this.processLocally });
     }
     stop(): void {
-      emit('end');
+      if (endsOnStop) emit('end');
     }
     addEventListener(...[name, listener]: Listeners): void {
       // SAFETY: every event comes from `emit`, and the tests hand it the fields that this name has.
@@ -98,6 +105,21 @@ describe('speaking into a field', () => {
     assert.equal(await heard, 'Nächstes Wochenende fahre ich');
     assert.deepEqual(partial, ['Nächstes', 'Nächstes Wochenende fahre ich']);
     assert.deepEqual(started, [{ lang: 'de-DE', processLocally: true }]);
+  });
+
+  it('ends after the tap on Stop too when the browser does not end by itself', async (t) => {
+    t.mock.timers.enable({ apis: ['setTimeout'] });
+    const { Api, hears } = fakeBrowser({ endsOnStop: false });
+    const stop = new AbortController();
+    const partial: string[] = [];
+    const heard = speechWith(Api).listen('de', { signal: stop.signal, onPartial: (text) => partial.push(text) });
+    hears('Ich habe');
+    stop.abort();
+    hears('Ich habe Zeit');
+    t.mock.timers.tick(1000);
+    assert.equal(await heard, 'Ich habe Zeit');
+    hears('too late for the field');
+    assert.deepEqual(partial, ['Ich habe', 'Ich habe Zeit']);
   });
 
   it('takes silence as nothing, and a refused microphone as a refusal', async () => {

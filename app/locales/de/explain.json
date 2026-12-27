@@ -15,7 +15,6 @@
   "offerNo": "Nein, danke",
   "secondLabel": "Eine zweite Übersetzung",
   "talkTitle": "Gespräch mit {{name}}",
-  "talkBody": "Du schreibst deine eigenen Sätze. Die KI auf dem Gerät spielt {{name}}. Sie kann merkwürdige Dinge sagen, und sie prüft deine Sprache nicht.",
   "talkStart": "Gespräch beginnen",
   "talkWritten": "Lieber den vorgegebenen Dialog machen",
   "talkLoading": "Das Modell wird gestartet...",
