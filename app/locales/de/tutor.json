@@ -44,7 +44,9 @@
       "odd": "Of {{samples}} {{language}} suggestions in our test, {{wrong}} had a mistake and {{misfit}} were not needed.",
       "untested": "We have not tested its suggestions in {{language}}.",
       "weak": "Weak here. Of {{samples}} {{language}} suggestions in our test, {{wrong}} had a mistake and {{misfit}} were not needed."
-    }
+    },
+    "talk": "In a talk, {{wrong}} of 100 lines were wrong and {{misfit}} odd.",
+    "none": "Not tested by us."
   },
   "problem": {
     "refused": "The model gave no answer that we can show. What stands above still holds.",
@@ -190,5 +192,10 @@
     "listBy": "Written by {{model}}",
     "listByDevice": "Written by {{model}} on a learner's device",
     "listByChat": "Written in a chat with a model"
+  },
+  "wish": {
+    "rule": "Practise this rule: {{title}}",
+    "miss": "I made a mistake with this rule and want to practise it: {{title}}",
+    "week": "Practise what was hard this week: {{title}}"
   }
 }
