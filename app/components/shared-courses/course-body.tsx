@@ -16,7 +16,7 @@ const LEVEL_KEYS = { A1: 'own:levelA1', A2: 'own:levelA2', B1: 'own:levelB1', B2
 export function CourseBody({ found }: { found: PublicCourse }) {
   const { t, i18n } = useTranslation(['shared', 'own']);
   const { course, day, licence } = found;
-  const licenceName = licence.toLowerCase().startsWith('cc0') || licence === COURSE_LICENCE?.id ? t('licenceName') : licence;
+  const licenceName = licence === COURSE_LICENCE.id ? t('licenceName') : licence;
   const tags: [string, ReactNode][] = course.tags.length > 0 ? [[t('own:tags'), course.tags.join(', ')]] : [];
   const facts: [string, ReactNode][] = [
     [t('filterLevel'), t(LEVEL_KEYS[course.level])],

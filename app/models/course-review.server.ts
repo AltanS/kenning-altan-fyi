@@ -27,6 +27,8 @@ export interface ReviewLine {
   explainIn: SelectSharedCourse['explainIn'];
   publicName: string | null;
   day: string;
+  /** The day on which a newer version took the place of the waiting one, or `null`. */
+  changedDay: string | null;
 }
 
 export interface ReportLine {
@@ -61,9 +63,9 @@ export async function readReview(db: Database): Promise<Review> {
 }
 
 function readLines(db: Database, state: CourseState) {
-  const { courseId, version, title, lang, level, explainIn, publicName, sharedAt, decidedAt, updatedAt } = sharedCourses;
+  const { courseId, version, title, lang, level, explainIn, publicName, sharedAt, decidedAt, updatedAt, changedAt } = sharedCourses;
   return db
-    .select({ courseId, version, title, lang, level, explainIn, publicName, state: sharedCourses.state, sharedAt, decidedAt, updatedAt })
+    .select({ courseId, version, title, lang, level, explainIn, publicName, state: sharedCourses.state, sharedAt, decidedAt, updatedAt, changedAt })
     .from(sharedCourses)
     .where(eq(sharedCourses.state, state))
     .limit(LINES_SHOWN)
@@ -72,7 +74,12 @@ function readLines(db: Database, state: CourseState) {
 
 function asLine(row: Awaited<ReturnType<typeof readLines>>[number]): ReviewLine {
   const { courseId, version, title, lang, level, explainIn, publicName } = row;
-  return { courseId, version, title, lang, level, explainIn, publicName, day: sinceDay(row) };
+  return { courseId, version, title, lang, level, explainIn, publicName, day: sinceDay(row), changedDay: changedDayOf(row) };
+}
+
+/** Only a waiting version says it: after the decision the owner has read what there is. */
+function changedDayOf({ state, changedAt }: Pick<SelectSharedCourse, 'state' | 'changedAt'>): string | null {
+  return state === 'waiting' && changedAt !== null ? changedAt.toISOString().slice(0, 10) : null;
 }
 
 async function readOpenReports(db: Database, courseId?: string): Promise<ReportLine[]> {
@@ -102,6 +109,7 @@ export interface CourseUnderReview {
   state: CourseState;
   title: string;
   day: string;
+  changedDay: string | null;
   /** `null` once the author took it back. */
   course: OwnCourse | null;
   /** What the checker of today says, not what it said when the course came in. */
@@ -150,6 +158,7 @@ export async function readCourseUnderReview(db: Database, { courseId, version }:
     state,
     title,
     day: sinceDay(row),
+    changedDay: changedDayOf(row),
     course,
     check,
     bytes,

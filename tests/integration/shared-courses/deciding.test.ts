@@ -4,7 +4,6 @@
 import {
   decide,
   isPublic,
-  LICENCE,
   mine,
   newOperator,
   newReader,
@@ -27,7 +26,7 @@ import { describe, it } from 'node:test';
 
 import { eq } from 'drizzle-orm';
 
-import { publicCourseSchema } from '../../../app/lib/shared-courses/contract';
+import { COURSE_LICENCE, publicCourseSchema } from '../../../app/lib/shared-courses/contract';
 import { publishCourse, refuseCourse, takeBackCourse } from '../../../app/models/shared-courses.server';
 import { getRawDb } from '../../../drizzle/db';
 import { courseReports, users } from '../../../drizzle/schema';
@@ -81,12 +80,13 @@ describe('the pages of the owner', () => {
       state: 'waiting',
       title: course.title,
       day: today(),
+      changedDay: null,
       check: { total: 8, faults: [] },
       bytes: Buffer.byteLength(JSON.stringify(course)),
       rough: false,
       publicName: null,
       reason: null,
-      licence: LICENCE.id,
+      licence: COURSE_LICENCE.id,
       publicVersion: null,
       news: null,
       author: { public: 1, refused: 1, takenDown: 0, accountSince: today() },
@@ -117,7 +117,7 @@ describe('a decision', () => {
     const operator = await newOperator();
     const { author, course } = await waitingCourse();
     await publish(operator, course);
-    assert.deepEqual(await shownCourse(course.id), { course, sharedBy: null, readBy: null, rough: false, day: today(), licence: LICENCE.id });
+    assert.deepEqual(await shownCourse(course.id), { course, sharedBy: null, readBy: null, rough: false, day: today(), licence: COURSE_LICENCE.id });
     assert.deepEqual(await statesOf(author, course.id), ['v1 public']);
     const [row] = await rowsOf(course.id);
     assert.equal(row?.decidedBy, operator.userId);

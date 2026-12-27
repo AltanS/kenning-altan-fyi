@@ -170,7 +170,7 @@
   "deleteTitle": "Delete this course?",
   "deleteBody": "It goes from all your devices, and nothing of it comes up in practice any more. If you want to keep a copy, save it as a file first.",
   "deleteMade": "It goes from all your devices, and nothing of it comes up in practice any more. To write it again costs money again. If you want to keep a copy, save it as a file first.",
-  "deleteShared": "If you have shared it, it stays public. Take it back first if you do not want that.",
+  "deleteShared": "If you have shared it, it stays public. You can take it back at any time under My shared courses.",
   "keep": "Keep it",
   "deleted": "The course is deleted.",
   "deleteFailed": "The course could not be deleted. Try again.",

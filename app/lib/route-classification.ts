@@ -143,6 +143,7 @@ export const ROUTE_CLASSIFICATION = {
   'practice.own.$id.$part.tsx': { access: 'public', reason: 'A screen of the static app. It reads the device only, so there is nothing to gate.' },
   'settings.connect.tsx': { access: 'public', reason: 'A screen of the static app, the way back from OpenRouter. It reads the device only.' },
   'practice.shared.tsx': { access: 'public', reason: 'A screen of the static app. It asks the public list of shared courses, which needs no account.' },
+  'practice.shared.mine.tsx': { access: 'public', reason: 'A screen of the static app. It asks the server for what the signed-in account shared, and that endpoint checks the session itself.' },
   'practice.shared.$id.tsx': { access: 'public', reason: 'A screen of the static app. It asks for one public course, which needs no account.' },
   'saved.tsx': { access: 'public', reason: 'A screen of the static app. It reads the device only, so there is nothing to gate.' },
   'notes.tsx': { access: 'public', reason: 'A screen of the static app. It reads the device only, so there is nothing to gate.' },

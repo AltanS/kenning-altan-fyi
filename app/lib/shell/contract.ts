@@ -16,6 +16,7 @@ export const APP_SCREENS = [
   '/practice',
   '/practice/session',
   '/practice/shared',
+  '/practice/shared/mine',
   '/practice/shared/:id',
   '/practice/course',
   '/practice/course/:unitId',

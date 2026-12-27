@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { H1, H2, P } from '#app/components/typography';
 import PublicWrapper from '#app/components/public-wrapper';
 import { documentTitle, metaLanguage } from '#app/i18n/meta-title';
-import { COURSE_LICENCE, COURSE_LIMITS } from '#app/lib/shared-courses/contract';
+import { COURSE_LIMITS } from '#app/lib/shared-courses/contract';
 import { LEGAL_LAST_UPDATED, formatLegalDate } from './last-updated';
 import { LegalPageLinks } from './page-links';
 import { OPERATOR } from './operator';
@@ -100,12 +100,7 @@ export const meta: MetaFunction = ({ matches }) => [
  */
 const ANALYTICS_ENABLED = true;
 
-/**
- * SHARING HAS ONE SWITCH, and it is the one of the server: `COURSE_LICENCE`. While
- * it is null nobody can share, so the page says that and nothing else about it.
- * Reading and reporting work without it, so their paragraphs always stand here.
- */
-export function PrivacyContent({ isSharingOpen = COURSE_LICENCE !== null }: { isSharingOpen?: boolean }) {
+export function PrivacyContent() {
   const { t, i18n } = useTranslation('legal');
 
   return (
@@ -235,24 +230,18 @@ export function PrivacyContent({ isSharingOpen = COURSE_LICENCE !== null }: { is
         <P className="mt-4">{t('privacy.s12Body1')}</P>
         <P className="mt-4">{t('privacy.s12Body2')}</P>
         <P className="mt-4">{t('privacy.s12Body3', { limit: COURSE_LIMITS.reportsPerHour })}</P>
-        {isSharingOpen ? (
-          <>
-            <P className="mt-4">{t('privacy.s12Share1')}</P>
-            <ul className="mt-4">
-              <li>{t('privacy.s12ShareItem1')}</li>
-              <li>{t('privacy.s12ShareItem2')}</li>
-              <li>{t('privacy.s12ShareItem3')}</li>
-              <li>{t('privacy.s12ShareItem4')}</li>
-              <li>{t('privacy.s12ShareItem5')}</li>
-            </ul>
-            <P className="mt-4">{t('privacy.s12Share2')}</P>
-            <P className="mt-4">{t('privacy.s12Share3')}</P>
-            <P className="mt-4">{t('privacy.s12Share4')}</P>
-            <P className="mt-4">{t('privacy.s12Share5')}</P>
-          </>
-        ) : (
-          <P className="mt-4">{t('privacy.s12Closed')}</P>
-        )}
+        <P className="mt-4">{t('privacy.s12Share1')}</P>
+        <ul className="mt-4">
+          <li>{t('privacy.s12ShareItem1')}</li>
+          <li>{t('privacy.s12ShareItem2')}</li>
+          <li>{t('privacy.s12ShareItem3')}</li>
+          <li>{t('privacy.s12ShareItem4')}</li>
+          <li>{t('privacy.s12ShareItem5')}</li>
+        </ul>
+        <P className="mt-4">{t('privacy.s12Share2')}</P>
+        <P className="mt-4">{t('privacy.s12Share3')}</P>
+        <P className="mt-4">{t('privacy.s12Share4')}</P>
+        <P className="mt-4">{t('privacy.s12Share5')}</P>
       </section>
 
       <section className="mb-8">
@@ -276,7 +265,7 @@ export function PrivacyContent({ isSharingOpen = COURSE_LICENCE !== null }: { is
           <li>{t('privacy.s14Item4')}</li>
           <li>{t('privacy.s14Item5')}</li>
           <li>{t('privacy.s14Item6')}</li>
-          {isSharingOpen && <li>{t('privacy.s14ItemShared')}</li>}
+          <li>{t('privacy.s14ItemShared')}</li>
           {ANALYTICS_ENABLED && <li>{t('privacy.s14Item7')}</li>}
         </ul>
         <P className="mt-4">{t('privacy.s14Body2')}</P>

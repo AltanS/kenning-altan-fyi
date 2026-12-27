@@ -13,6 +13,7 @@
  */
 import { and, count, desc, eq, inArray, ne, sql, type SQL } from 'drizzle-orm';
 
+import type { LanguageCode } from '#app/i18n/language-prefs';
 import type { Database } from '#drizzle/database';
 import type { OwnCourse } from '#app/lib/own-course/format';
 import {
@@ -50,10 +51,13 @@ export interface SharedCourseInput {
   contentHash: string;
   /** The id of the licence that the author ticked in this request. */
   licence: string;
+  /** The language of the app of the author, or `null` when the request did not say. */
+  uiLang: LanguageCode | null;
 }
 
 export type ShareOutcome =
-  | { taken: true; state: ShareAnswer['state'] }
+  /** `isFirstWaiting`: nothing waited before, so the owner has not been told that something does. */
+  | { taken: true; state: ShareAnswer['state']; isFirstWaiting: boolean }
   | { taken: false; error: Extract<ShareRefusal, 'id-taken' | 'same-content' | 'old-version' | 'name-taken' | 'too-many-waiting'> };
 
 /**
@@ -73,7 +77,7 @@ export function shareCourse(db: Database, input: SharedCourseInput): Promise<Sha
     if (versions.some((row) => row.userId !== userId)) return refused('id-taken');
 
     const same = versions.find((row) => row.version === course.version && row.contentHash === contentHash);
-    if (same?.state === 'waiting' || same?.state === 'public') return { taken: true, state: same.state };
+    if (same?.state === 'waiting' || same?.state === 'public') return { taken: true, state: same.state, isFirstWaiting: false };
     if (await isContentKnown(tx, { userId, contentHash })) return refused('same-content');
 
     const [newest] = versions;
@@ -83,8 +87,9 @@ export function shareCourse(db: Database, input: SharedCourseInput): Promise<Sha
     if ((await countOtherWaiting(tx, input)) >= COURSE_LIMITS.waiting) return refused('too-many-waiting');
 
     // What the owner marked in the last version stays marked until the owner takes the mark off.
+    const isFirstWaiting = !(await isAnyWaiting(tx));
     await putInQueue(tx, { ...input, rough: course.rough || newest?.rough === true });
-    return { taken: true, state: 'waiting' };
+    return { taken: true, state: 'waiting', isFirstWaiting };
   });
 }
 
@@ -121,6 +126,11 @@ async function isNameOfAnother(tx: Database, { userId, publicName }: SharedCours
   return other !== undefined;
 }
 
+async function isAnyWaiting(tx: Database): Promise<boolean> {
+  const [one] = await tx.select({ courseId: sharedCourses.courseId }).from(sharedCourses).where(eq(sharedCourses.state, 'waiting')).limit(1);
+  return one !== undefined;
+}
+
 /** A waiting version of the same course does not count, because the new one takes its place. */
 async function countOtherWaiting(tx: Database, { userId, course }: SharedCourseInput): Promise<number> {
   const [row] = await tx
@@ -130,9 +140,13 @@ async function countOtherWaiting(tx: Database, { userId, course }: SharedCourseI
   return row?.waiting ?? 0;
 }
 
-async function putInQueue(tx: Database, { userId, course, publicName, bytes, contentHash, licence, rough }: SharedCourseInput & { rough: boolean }): Promise<void> {
+async function putInQueue(tx: Database, input: SharedCourseInput & { rough: boolean }): Promise<void> {
+  const { userId, course, publicName, bytes, contentHash, licence, uiLang, rough } = input;
   // Nobody but its author has seen it, so nothing points at it.
-  await tx.delete(sharedCourses).where(and(eq(sharedCourses.courseId, course.id), eq(sharedCourses.state, 'waiting')));
+  const [replaced] = await tx
+    .delete(sharedCourses)
+    .where(and(eq(sharedCourses.courseId, course.id), eq(sharedCourses.state, 'waiting')))
+    .returning({ sharedAt: sharedCourses.sharedAt });
 
   const { lang, level, explainIn, title, goal } = course;
   const now = new Date();
@@ -152,7 +166,10 @@ async function putInQueue(tx: Database, { userId, course, publicName, bytes, con
     contentHash,
     state: 'waiting' as const,
     reason: null,
-    sharedAt: now,
+    // The place in the queue of the owner stays with the course.
+    sharedAt: replaced?.sharedAt ?? now,
+    changedAt: replaced === undefined ? null : now,
+    uiLang,
     decidedAt: null,
     decidedBy: null,
     readBy: null,
@@ -353,4 +370,18 @@ export async function readPublicCourse(db: Database, courseId: string): Promise<
   const { body: course, publicName: sharedBy, readBy, rough, licence } = row;
   if (course === null) throw new Error(`The public course ${courseId} has no body`);
   return { course, sharedBy, readBy, rough, day: sinceDay(row), licence };
+}
+
+export interface QueueCounts {
+  waiting: number;
+  openReports: number;
+}
+
+/** What waits for the owner, for the navigation of `/super`. */
+export async function countQueue(db: Database): Promise<QueueCounts> {
+  const [waiting, open] = await Promise.all([
+    db.select({ total: count() }).from(sharedCourses).where(eq(sharedCourses.state, 'waiting')),
+    db.select({ total: count() }).from(courseReports).where(eq(courseReports.state, 'open')),
+  ]);
+  return { waiting: waiting[0]?.total ?? 0, openReports: open[0]?.total ?? 0 };
 }

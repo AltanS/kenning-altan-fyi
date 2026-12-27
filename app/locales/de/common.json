@@ -200,7 +200,10 @@
     "choosePasswordTitle": "Wähle ein Passwort",
     "choosePasswordBody": "Damit meldest du dich auf deinen anderen Geräten an.",
     "askWhoInvited": "Noch kein Passwort? Bitte die Person, die dich eingeladen hat, um einen neuen Link.",
-    "askForNewLink": "Neuen Link anfordern"
+    "askForNewLink": "Neuen Link anfordern",
+    "sharedTitle": "Geteilte Kurse",
+    "sharedBody": "Sieh nach, was du geteilt hast und welchen Status es hat, oder ziehe es zurück.",
+    "sharedOpen": "Meine geteilten Kurse"
   },
   "offline": {
     "metaTitle": "Offline",
@@ -245,6 +248,25 @@
       "body": "Für dieses Konto soll das Passwort zurückgesetzt werden. Lege jetzt ein neues Passwort fest.",
       "action": "Öffne diesen Link:",
       "ignore": "Wenn du das nicht angefordert hast, ignoriere diese Nachricht. Dein Passwort bleibt unverändert.",
+      "signoff": "Vielen Dank."
+    },
+    "coursePublic": {
+      "subject": "Dein Kurs ist öffentlich",
+      "body": "Wir haben deinen Kurs \"{{title}}\" veröffentlicht. Andere können ihn jetzt finden und hinzufügen."
+    },
+    "courseRefused": {
+      "subject": "Dein Kurs wurde nicht veröffentlicht",
+      "body": "Wir haben deinen Kurs \"{{title}}\" geprüft und nicht veröffentlicht."
+    },
+    "courseTakenDown": {
+      "subject": "Wir haben deinen Kurs offline genommen",
+      "body": "Wir haben deinen Kurs \"{{title}}\" offline genommen. Andere können ihn nicht mehr finden. Kopien, die sie hinzugefügt haben, bleiben bei ihnen."
+    },
+    "courseDecision": {
+      "greeting": "Hallo,",
+      "reason": "Unser Grund:",
+      "object": "Wenn du nicht einverstanden bist, schreibe an {{address}}. Du kannst auch den Rechtsweg beschreiten.",
+      "action": "Deine geteilten Kurse:",
       "signoff": "Vielen Dank."
     }
   },

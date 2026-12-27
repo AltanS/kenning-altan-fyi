@@ -21,7 +21,6 @@ const SHARE_KEYS = {
   'other-account': 'shareOtherAccount',
   outdated: 'shareOutdated',
   'too-fast': 'shareTooFast',
-  'not-open-yet': 'shareNotOpen',
   'other-licence': 'shareOtherLicence',
   'invalid-name': 'shareBadName',
   'name-taken': 'shareNameTaken',

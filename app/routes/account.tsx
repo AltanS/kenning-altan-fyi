@@ -44,6 +44,7 @@ import { CONFIG } from '#app/config';
 import { documentTitle, metaLanguage } from '#app/i18n/meta-title';
 import { requestT } from '#app/i18n/request-t';
 import { SIGN_IN_PATH, SIGN_UP_PATH } from '#app/lib/auth/paths';
+import { MINE_PATH } from '#app/lib/shared-courses/paths';
 import { reportError } from '#app/lib/report-error';
 import type { SignUpMode } from '#app/lib/shell/contract';
 import { sayFarewell, type Farewell } from '#app/lib/shell/farewell';
@@ -189,6 +190,12 @@ export default function AccountRoute({ loaderData, actionData }: Route.Component
 
       <AccountSection title={t('account.changePasswordTitle')} body={t('account.changePasswordBody')}>
         <ChangePasswordForm result={actionData?.status === 'delete-wrong-password' ? undefined : actionData} isPending={isChangingPassword} />
+      </AccountSection>
+
+      <AccountSection title={t('account.sharedTitle')} body={t('account.sharedBody')}>
+        <Link to={MINE_PATH} className={buttonVariants({ variant: 'outline', className: AUTH_BUTTON_CLASSES })}>
+          {t('account.sharedOpen')}
+        </Link>
       </AccountSection>
 
       {/* The export draws its own heading and frame, and Settings shows the same one. */}

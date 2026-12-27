@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
 import { ownCourseSchema } from '#app/lib/own-course/format';
-import { COURSE_LICENCE, courseIdSchema, courseQuerySchema, reportRequestSchema, type CourseLicence } from '#app/lib/shared-courses/contract';
+import { COURSE_LICENCE, courseIdSchema, courseQuerySchema, reportRequestSchema } from '#app/lib/shared-courses/contract';
 import { sampleCourse } from '../../fixtures/own-course';
 
 describe('the contract of the shared courses', () => {
@@ -21,11 +21,10 @@ describe('the contract of the shared courses', () => {
     }
   });
 
-  it('opens the community with a licence that has an id and both texts, or not at all', () => {
-    const licence: CourseLicence | null = COURSE_LICENCE;
-    if (licence === null) return;
-    assert.match(licence.id, /^\S+$/);
-    for (const text of Object.values(licence.text)) assert.notEqual(text.trim(), '');
+  it('opens the community under CC0, with a text and a deed in each language', () => {
+    assert.equal(COURSE_LICENCE.id, 'cc0-1.0');
+    for (const text of Object.values(COURSE_LICENCE.text)) assert.match(text, /CC0 1\.0 Universal/);
+    for (const [language, deed] of Object.entries(COURSE_LICENCE.deed)) assert.equal(deed, `https://creativecommons.org/publicdomain/zero/1.0/deed.${language}`);
   });
 
   it('takes the unseen characters out of a report, and keeps the line breaks', () => {
