@@ -1,8 +1,7 @@
-/** The names of providers and models as a learner reads them. Names are the same in every language. */
-import type { Connection, ModelInfo, ModelRef, Place, ProviderId } from '#app/lib/ai/model/port';
+/** The names of connections as a learner reads them, the same in every language. Models: app/lib/ai/model/names.ts. */
+import type { Connection, Place, ProviderId } from '#app/lib/ai/model/port';
 import { rowOf } from '#app/lib/ai/tutor/ask-table';
 import type { Lang } from '#app/lib/lang';
-import { SHORT_LIST } from '#app/lib/own-course/model-choice';
 
 /** null: the device and the browser have words of the interface, and a typed address has its host. */
 const PROVIDER_NAMES = {
@@ -37,35 +36,6 @@ export function providerName(provider: ProviderId): string {
 
 /** The languages of the model that Chrome brings, out of the four of this app (research/providers-2026-12.md section 8). */
 export const BROWSER_LANGS: readonly Lang[] = ['en', 'es', 'de'];
-
-const DEVICE_FAMILIES: ReadonlyMap<string, string> = new Map([
-  ['gemma-4-e2b', 'Gemma 4 E2B'],
-  ['gemma-4-e4b', 'Gemma 4 E4B'],
-  ['gemma-4-12b', 'Gemma 4 12B'],
-]);
-
-export function deviceModelName(family: string): string {
-  const name = DEVICE_FAMILIES.get(family);
-  if (name === undefined) throw new Error('No name for the model file of ' + family);
-  return name;
-}
-
-/** "anthropic/claude-sonnet-5.6" and "claude-sonnet-5-6" are one model at two providers. */
-export function plainId(id: string): string {
-  return (id.toLowerCase().split('/').at(-1) ?? id).replaceAll('.', '-');
-}
-
-const KNOWN: ReadonlyMap<string, string> = new Map(
-  [...SHORT_LIST.advanced, ...SHORT_LIST.fast].map(({ id, name }) => [plainId(id), name]),
-);
-
-/** Our own name, else the one of the provider, else the id. */
-export function modelName({ ref, place, info }: { ref: Pick<ModelRef, 'model'>; place: Place; info: Pick<ModelInfo, 'name'> | null }): string {
-  if (place === 'device') return deviceModelName(rowOf(ref.model, place).family);
-  const known = KNOWN.get(plainId(ref.model));
-  // OpenRouter writes "Anthropic: Claude Haiku 5.5".
-  return known ?? info?.name?.replace(/^[^:]{1,40}: /u, '') ?? ref.model;
-}
 
 const MAKERS: readonly [start: string, name: string][] = [
   ['claude', 'Claude'],

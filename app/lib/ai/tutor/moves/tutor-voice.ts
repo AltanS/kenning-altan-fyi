@@ -8,7 +8,23 @@ export interface VoiceInput extends AskInput {
   standing: string;
 }
 
-function rulesFor({ style, lang, explainIn, level }: AskInput): string[] {
+/**
+ * A small model states grammar from memory with confidence and is often wrong, so it gets the rules and forms from
+ * code and leans on them. It is not forbidden what it knows: measured, a model that may use the facts only says
+ * "I do not know" to common knowledge and reads a beginner's rule more strictly than it is meant.
+ */
+function groundedRules({ hasRule, lang }: AskInput): string[] {
+  const target = LANGUAGE_NAMES[lang];
+  const card = 'A rule card in the facts is the simple version for beginners. Use it where it answers the question, leave it out where it does not, and never make it stricter than it is.';
+  return [
+    'The facts are correct. Also answer from what you know for certain about ' + target + ', the facts need not say it.',
+    'Do not invent a rule, a form or a meaning. If you are not sure, say that you are not sure.',
+    ...(hasRule ? [card] : []),
+  ];
+}
+
+function rulesFor(input: AskInput): string[] {
+  const { style, lang, explainIn, level } = input;
   const target = LANGUAGE_NAMES[lang];
   const explain = LANGUAGE_NAMES[explainIn];
   const short = [
@@ -16,13 +32,13 @@ function rulesFor({ style, lang, explainIn, level }: AskInput): string[] {
     'Write your answer in ' + explain + '. ' + target + ' appears only as quoted words and short examples.',
     'Plain text without lists, headings or markdown. No greeting, no praise, no offer to help further.',
     'Put every ' + target + ' word, ending or example in double quotes, and nothing else.',
-    'The facts are correct. Also answer from what you know for certain about ' + target + ', the facts need not say it.',
-    'Do not invent a rule, a form or a meaning. If you are not sure, say that you are not sure.',
     'The learner does not see the facts as a text, so never speak of "the facts".',
   ];
-  if (isShort(style)) return [...short, 'At most 3 short sentences.'];
+  if (isShort(style)) return [...short, ...groundedRules(input), 'At most 3 short sentences.'];
   return [
     ...short,
+    'The facts are correct. Also answer from what you know for certain about ' + target + ', the facts need not say it.',
+    'Do not invent a rule, a form or a meaning. If you are not sure, say that you are not sure.',
     'Answer the question first, in the first sentence. At most 5 sentences, at most 90 words.',
     'After each ' + target + ' example give its meaning in ' + explain + ' in brackets, without quotes.',
     'Use only ' + target + ' that a native speaker would say. A simple example that is certainly right is better than a clever one.',

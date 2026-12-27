@@ -13,7 +13,7 @@ import {
   AlertDialogTitle,
 } from '#app/components/ui/alert-dialog';
 import type { DeviceModel } from '#app/lib/ai/lm/device-models';
-import { deviceModelName } from './ai-names';
+import { deviceModelName } from '#app/lib/ai/model/names';
 import { RadioRow } from './ai-parts';
 import { useAiText } from './use-ai-text';
 

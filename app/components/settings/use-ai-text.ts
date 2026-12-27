@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 
 import { useMoney, formatDay } from '#app/components/own-course/use-format';
 import { dayText } from '#app/components/practice/text/reason-text';
+import { modelName } from '#app/lib/ai/model/names';
 import type { Connection, ModelInfo, ModelRef, Place, Role } from '#app/lib/ai/model/port';
 import { rowOf, type ModelClass } from '#app/lib/ai/tutor/ask-table';
 import type { Tutor } from '#app/lib/ai/tutor/contracts';
@@ -10,7 +11,7 @@ import type { Lang } from '#app/lib/lang';
 import { localizedLanguageName } from '#app/lib/rooms/language-names';
 import { learningDay } from '#app/lib/tutor/types';
 import type { StateContext, Words } from './ai-connection-state';
-import { BROWSER_LANGS, connectionName, modelName } from './ai-names';
+import { BROWSER_LANGS, connectionName } from './ai-names';
 import { modelPrice } from './ai-prices';
 
 type Named = Pick<Connection, 'provider' | 'baseUrl' | 'label' | 'place'>;

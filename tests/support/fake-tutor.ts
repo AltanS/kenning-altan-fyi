@@ -28,7 +28,8 @@ export const FAKE_TUTOR_MODEL: TutorModel = {
   ref: FAKE_MODELS.middle.ref,
   provider: 'openrouter',
   place: 'cloud',
-  name: 'OpenRouter and Google',
+  name: 'OpenRouter',
+  maker: 'Google',
   label: 'Gemini 3.8 Flash',
   cls: 'middle',
   family: 'gemini-flash',
@@ -37,6 +38,7 @@ export const FAKE_TUTOR_MODEL: TutorModel = {
 export const FAKE_MARK: ModelMark = {
   model: FAKE_TUTOR_MODEL.ref.model,
   name: FAKE_TUTOR_MODEL.name,
+  maker: FAKE_TUTOR_MODEL.maker,
   provider: FAKE_TUTOR_MODEL.provider,
   place: FAKE_TUTOR_MODEL.place,
   family: FAKE_TUTOR_MODEL.family,

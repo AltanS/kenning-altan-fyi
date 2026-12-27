@@ -4,9 +4,10 @@ import { describe, it } from 'node:test';
 
 import { deviceRows } from '#app/components/settings/ai-device-model';
 import { mayBeCapable, modelOptions, othersOf, type ListedModel } from '#app/components/settings/ai-models';
-import { connectionName, modelName } from '#app/components/settings/ai-names';
+import { connectionName } from '#app/components/settings/ai-names';
 import { courseHint, firstChoice, placeChoices, type PlaceChoice } from '#app/components/settings/ai-places';
 import { modelPrice } from '#app/components/settings/ai-prices';
+import { modelName } from '#app/lib/ai/model/names';
 import type { ConnectionView, Role } from '#app/lib/ai/model/port';
 import { fakeInfoOf, fileModel } from '../../support/fake-ai-services';
 import { fakeInfo, fakeView, NO_ROLES } from '../../support/fake-connections';

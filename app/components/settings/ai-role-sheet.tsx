@@ -5,6 +5,7 @@ import { Plus } from 'lucide-react';
 
 import { deviceConnection } from '#app/components/model/device-files';
 import { TextButton } from '#app/components/practice/ui/text-link';
+import { modelName } from '#app/lib/ai/model/names';
 import type { Connection, ConnectionView, Role } from '#app/lib/ai/model/port';
 import { reportError } from '#app/lib/report-error';
 import { useStore } from '#app/lib/store/use-live';
@@ -14,7 +15,6 @@ import { StateButtons, useConnectionActs, type ConnectionSteps } from './ai-conn
 import { stateLine } from './ai-connection-state';
 import { ModelList, PickHead, TypedModel, isKnownId } from './ai-model-list';
 import { mayBeCapable, modelKey, modelOptions, type ListedModel, type ModelOption } from './ai-models';
-import { modelName } from './ai-names';
 import { Done, RadioRow, Warn, WideButton } from './ai-parts';
 import { courseHint, firstChoice, placeChoices, type PlaceChoice } from './ai-places';
 import type { AiServices } from './ai-services';

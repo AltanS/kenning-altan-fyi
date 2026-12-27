@@ -1,8 +1,9 @@
 /** "Where does it run?": what the sheet of a role offers as places, and the models that stand there already. Pure. */
 import { modelIdOf } from '#app/lib/ai/lm/device-models';
+import { plainId } from '#app/lib/ai/model/names';
 import type { ConnectionView, ModelRef, Role, Roles } from '#app/lib/ai/model/port';
 import type { DeviceRow } from './ai-device-model';
-import { plainId, sharedFamily } from './ai-names';
+import { sharedFamily } from './ai-names';
 import type { ListedModel, ModelOption } from './ai-models';
 
 export interface PlaceChoice {

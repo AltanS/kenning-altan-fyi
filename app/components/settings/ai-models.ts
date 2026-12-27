@@ -1,10 +1,10 @@
 /** Which models the sheet of a role shows, and in what order. */
+import { modelName, plainId } from '#app/lib/ai/model/names';
 import type { Connection, ModelInfo, Role } from '#app/lib/ai/model/port';
 import { rowOf } from '#app/lib/ai/tutor/ask-table';
 import type { Tutor } from '#app/lib/ai/tutor/contracts';
 import type { Lang } from '#app/lib/lang';
 import { SHORT_LIST } from '#app/lib/own-course/model-choice';
-import { modelName, plainId } from './ai-names';
 
 /** What the sheet needs of a model. The files of this device have no list of a provider, and they fit in here too. */
 export type ListedModel = Pick<ModelInfo, 'id' | 'name' | 'price' | 'priceFrom'>;

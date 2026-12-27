@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { QuietButton } from '#app/components/model/quiet-button';
+import { modelName } from '#app/lib/ai/model/names';
 import type { ModelInfo, ModelRef } from '#app/lib/ai/model/port';
 import type { Tutor } from '#app/lib/ai/tutor/contracts';
 import type { DeviceModel } from '#app/lib/ai/lm/device-models';
@@ -10,7 +11,7 @@ import type { Lang } from '#app/lib/lang';
 import { useMoney } from '#app/components/own-course/use-format';
 import { cn } from '#app/lib/utils';
 import type { FirstWay } from './ai-first-ways';
-import { connectionName, modelName } from './ai-names';
+import { connectionName } from './ai-names';
 import { StepRow, WideButton } from './ai-parts';
 import { modelPrice } from './ai-prices';
 import { per100, useAiText } from './use-ai-text';
