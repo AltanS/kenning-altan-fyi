@@ -81,6 +81,7 @@ const PROBLEM_KEYS = {
   'permission-denied': 'tutor:problem.unreachable',
   opaque: 'tutor:problem.refused',
   'not-supported': 'tutor:problem.unreachable',
+  'no-language': 'tutor:problem.noLanguage',
   'other-tab': 'tutor:problem.stopped',
   'not-installed': 'tutor:problem.gone',
   'device-failed': 'tutor:problem.stopped',
@@ -88,7 +89,7 @@ const PROBLEM_KEYS = {
   failed: 'tutor:problem.stopped',
 } as const satisfies Record<AiProblem, string>;
 
-const SETTINGS_PROBLEMS = new Set<AiProblem>(['not-connected', 'needs-key', 'key-rejected', 'no-funds', 'model-not-found', 'permission-needed', 'permission-denied', 'not-installed']);
+const SETTINGS_PROBLEMS = new Set<AiProblem>(['not-connected', 'needs-key', 'key-rejected', 'no-funds', 'model-not-found', 'permission-needed', 'permission-denied', 'no-language', 'not-installed']);
 const FINAL_PROBLEMS = new Set<AiProblem>(['refused', 'too-long', 'not-supported']);
 
 export function problemLineOf(problem: AiProblem): ProblemLine {

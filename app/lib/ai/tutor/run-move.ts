@@ -32,9 +32,14 @@ export function markOf({ model, move, lang, info }: { model: TutorModel; move: T
   return { model: label, name, maker, provider, place, family, cls, standing: info({ family, cls, move, lang }).standing };
 }
 
-/** The same request for every move, so that no move forgets the thinking or the limit of its row. */
-export function requestOf({ move, style, prompt }: Pick<MoveRun, 'move' | 'style' | 'prompt'>) {
-  return { purpose: 'tutor:' + move, system: prompt.system, messages: prompt.messages, maxTokens: style.maxTokens, thinking: style.thinking };
+interface MoveRequest extends Pick<MoveRun, 'move' | 'style' | 'prompt'> {
+  /** Every language that the model has to read or write. */
+  langs: readonly Lang[];
+}
+
+/** The same request for every move, so that no move forgets the thinking, the limit of its row or its languages. */
+export function requestOf({ move, style, prompt, langs }: MoveRequest) {
+  return { purpose: 'tutor:' + move, system: prompt.system, messages: prompt.messages, maxTokens: style.maxTokens, thinking: style.thinking, langs };
 }
 
 interface Attempt {
@@ -78,7 +83,7 @@ async function attemptOnce(deps: MoveDeps, run: MoveRun, { ref, temperature }: A
     }
   };
 
-  const result = await deps.port.ask(ref, { ...requestOf(run), temperature, signal, onDelta: onSentence === undefined ? undefined : onDelta });
+  const result = await deps.port.ask(ref, { ...requestOf({ ...run, langs: [lang, run.explainIn] }), temperature, signal, onDelta: onSentence === undefined ? undefined : onDelta });
   if (failure === null && !result.ok) return { state: 'problem', problem: result.problem };
   if (failure === null && result.ok) {
     const rest = [...segmenter.segment(result.text.slice(seen))].map(({ segment }) => segment);

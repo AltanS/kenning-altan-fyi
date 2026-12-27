@@ -100,6 +100,8 @@ export function problemLine(connection: Named, problem: AiProblem): StateLine {
       return notSupportedLine(connection);
     case 'other-tab':
       return warning({ key: 'explain:otherTab' }, ['check', 'disconnect']);
+    case 'no-language':
+      return warning({ key: 'state.noLanguage' }, ['disconnect']);
     case 'refused':
     case 'cut-off':
     case 'unreadable':

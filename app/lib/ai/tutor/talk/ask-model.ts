@@ -21,12 +21,14 @@ export interface AskMove {
   model: TutorModel;
   move: TutorMove;
   style: Pick<AskStyle, 'thinking'>;
+  /** What the learner writes in and what comes back. A model that lacks one of them is not asked. */
+  langs: readonly Lang[];
 }
 
 export type MoveRequest = Pick<AskRequest, 'system' | 'messages' | 'maxTokens' | 'temperature' | 'json' | 'signal'>;
 
-export async function askMove({ port, model, move, style }: AskMove, request: MoveRequest): Promise<LineAnswer> {
-  const answer = await port.ask(model.ref, { ...request, purpose: 'tutor:' + move, thinking: style.thinking });
+export async function askMove({ port, model, move, style, langs }: AskMove, request: MoveRequest): Promise<LineAnswer> {
+  const answer = await port.ask(model.ref, { ...request, purpose: 'tutor:' + move, thinking: style.thinking, langs });
   return answer.ok ? { ok: true, text: answer.text, finish: answer.finish } : { ok: false, problem: answer.problem };
 }
 

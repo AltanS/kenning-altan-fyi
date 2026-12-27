@@ -47,6 +47,8 @@ export interface ModelList {
 }
 
 export interface WireProtocol {
+  /** The ways of asking for JSON that this protocol has, the best first. The last one is always "none". */
+  levels: readonly SchemaLevel[];
   bodyOf: (writing: Writing) => JsonObject;
   /** null: this is not an answer of this protocol. */
   readPiece: (data: string) => Piece | null;

@@ -35,6 +35,13 @@
     "browserBody": "Has a small model built in. It knows {{languages}}.",
     "add": "Add a connection"
   },
+  "browser": {
+    "getBody": "Can get a small model of its own, for all websites. That is a download of several gigabytes. It knows {{languages}}.",
+    "get": "Download it",
+    "loading": "The browser downloads its model, {{percent}}. This can take a while.",
+    "failed": "The download stopped. Look if this device has a connection and enough free space, then try again.",
+    "lacks": "It does not know {{language}}, the language that you learn."
+  },
   "state": {
     "unchecked": "Last checked {{day}}.",
     "checking": "Checking.",
@@ -56,7 +63,8 @@
     "noAnswer": "{{name}} gives no answer right now. Check again in a minute.",
     "opaque": "{{provider}} refused this and does not tell a browser why. Often there is no credit left, or the key may not use this model.",
     "failed": "The check did not work. Check again in a minute.",
-    "notSupported": "This browser cannot use this connection."
+    "notSupported": "This browser cannot use this connection.",
+    "noLanguage": "This model is not made for this language."
   },
   "action": {
     "check": "Check",

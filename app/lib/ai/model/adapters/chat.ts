@@ -5,7 +5,7 @@
 import { z } from 'zod';
 
 import { jsonValueSchema, type JsonObject } from '#app/lib/json';
-import type { AskRequest, Dialect, Effort, ProviderId, SchemaLevel } from '../port';
+import { SCHEMA_LADDER, type AskRequest, type Dialect, type Effort, type ProviderId, type SchemaLevel } from '../port';
 import { complaintInside } from '../problems';
 import { isJsonObject, readJson, schemaName } from '../schema';
 import { readChatModels } from './chat-models';
@@ -126,4 +126,4 @@ function readPiece(data: string): Piece | null {
   };
 }
 
-export const CHAT_COMPLETIONS: WireProtocol = { bodyOf, readPiece, readModels: readChatModels };
+export const CHAT_COMPLETIONS: WireProtocol = { levels: SCHEMA_LADDER, bodyOf, readPiece, readModels: readChatModels };

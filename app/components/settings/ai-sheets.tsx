@@ -165,7 +165,7 @@ function FirstStep({ ai, state, device, values, hasQuestion, steps, isLeaving, s
   const have = ways.find((way) => way.kind === 'have');
   const infos = useModelInfos(ai.info, have === undefined ? [] : [have.ref]);
   const { close, push } = steps;
-  const hasPlace = placeChoices({ connections: state.connections, rows: device.rows, hasBrowserModel: device.browser.hasModel }).length > 0;
+  const hasPlace = placeChoices({ connections: state.connections, rows: device.rows, hasBrowserModel: device.browser.langs.length > 0 }).length > 0;
   return (
     <FirstWays
       ways={ways}

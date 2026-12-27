@@ -70,7 +70,7 @@ export function createTalk(deps: TalkDeps): Pick<Tutor, 'openTalk' | 'secondLook
     const { lang } = anchor;
     const style = rowFor(move, model);
     const card = await readCard(anchor, now());
-    const ask: AskLine = (request) => askMove({ port, model, move, style }, request);
+    const ask: AskLine = (request) => askMove({ port, model, move, style, langs: [lang] }, request);
     const partner = await partnerFor(deps, { anchor, card, style, ask, lines: goOn?.lines ?? [] });
     if (partner === null) return null;
     // A model on this computer has to be loaded and to read the scene. Anywhere else the request would only cost.

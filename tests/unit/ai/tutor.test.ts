@@ -5,6 +5,7 @@ import { describe, it } from 'node:test';
 import type { Scene } from '#app/lib/tutor/types';
 import { LETTERS_PER_TOKEN, packContext, type Suggestion, type TutorAnchor, type TutorModel } from '#app/lib/ai/tutor/contracts';
 import type { CheckText } from '#app/lib/ai/tutor/check';
+import { checkText } from '#app/lib/ai/tutor/guards';
 import type { TutorContent } from '#app/lib/ai/tutor/content';
 import { createTutorNotes, readTutorNote } from '#app/lib/ai/tutor/notes';
 import { createPracticeDoor } from '#app/lib/ai/tutor/practice-door';
@@ -131,6 +132,15 @@ describe('the model voice', () => {
     }
   });
 
+  it('says in which languages each question is, because not every model knows them all', async () => {
+    const { tutor, port } = await tutorWith({ script: () => ({ text: 'A first sentence.' }) });
+    for (const anchor of ANCHORS) await tutor.ask(anchor, { question: null });
+    await tutor.sentenceParts({ ...ANCHORS[1], translation: 'Ich gehe nach Hause.', translationLang: 'de' });
+    await tutor.moreExamples(ANCHORS[0], { phrase: 'ev' });
+    await tutor.secondTranslation({ text: 'Guten Tag', from: 'de', to: 'es', first: 'Buenas' });
+    assert.deepEqual(port.asked.map(({ request }) => request.langs), [...ANCHORS.map(() => ['tr', 'en']), ['tr', 'de'], ['tr'], ['de', 'es']]);
+  });
+
   it('answers a miss that was recorded against a word, which has no rule card', async () => {
     const { tutor, port } = await tutorWith({ script: [{ text: 'A sentence.' }] });
     const missedWord = { ...MISS, itemKey: 'c:and:tr:p', errorTag: null };
@@ -158,6 +168,15 @@ describe('the model voice', () => {
     const answer = await tutor.ask(MISS, { question: null, onSentence: () => {} });
     assert.equal(answer.state, 'ok');
     assert.deepEqual(port.asked.map((ask) => ask.request.temperature), [0.3, 0.6]);
+  });
+
+  it('lets an answer quote the form that the learner asked about, and no form that nobody named', async () => {
+    const text = 'It takes "eve", not "evi".';
+    const { tutor } = await tutorWith({ cls: 'small', check: checkText, script: () => ({ text }) });
+    const house = { kind: 'word', lang: 'tr', lemma: 'ev', itemId: null, conceptId: null } as const;
+    const known = await tutor.ask(house, { question: 'Is it eve or evi?' });
+    assert.equal(known.state === 'ok' && known.value, 'It takes {eve}, not {evi}.');
+    assert.deepEqual(await tutor.ask(house, { question: null }), { state: 'refused', failure: 'unknown-form' });
   });
 
   it('gives back the problem of the port, keeps the typed text inside its tag, and sends the turns before', async () => {

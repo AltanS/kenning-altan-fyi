@@ -1,8 +1,9 @@
 /** Everything that the AI section needs, for a device of the test's choice. No browser, no disk and no download behind it. */
+import { createBrowserDownload } from '#app/components/model/browser-download';
 import { createModelDownload, type ModelDownload } from '#app/components/model/model-download';
 import { takeInUse } from '#app/components/model/device-files';
 import type { AiBrowser } from '#app/components/settings/ai-browser';
-import type { AiServices } from '#app/components/settings/ai-services';
+import type { AiServices, AiServicesInput } from '#app/components/settings/ai-services';
 import type { Capability } from '#app/lib/ai/contracts';
 import { DEVICE_MODELS, modelIdOf } from '#app/lib/ai/lm/device-models';
 import type { ModelInfo, ModelRef } from '#app/lib/ai/model/port';
@@ -23,6 +24,11 @@ const COMPUTER: Capability = {
   persisted: true,
 };
 
+const NO_BROWSER_MODEL: AiServicesInput['browserModel'] = {
+  status: () => Promise.resolve({ state: 'unavailable' }),
+  download: () => Promise.reject(new Error('This browser brings no model.')),
+};
+
 /** The devices that the drawn screens show. */
 export const FAKE_DEVICES = {
   computer: COMPUTER,
@@ -31,8 +37,8 @@ export const FAKE_DEVICES = {
   oldPhone: { ...COMPUTER, tier: 'a', reason: 'phone', webgpu: false, mobile: true, memoryGB: 4 },
 } as const satisfies Record<string, Capability>;
 
-export const CHROME: AiBrowser = { reachesThisComputer: true, reachesHomeNetwork: true, hasModel: false };
-export const SAFARI: AiBrowser = { reachesThisComputer: false, reachesHomeNetwork: false, hasModel: false };
+export const CHROME: AiBrowser = { reachesThisComputer: true, reachesHomeNetwork: true, langs: [] };
+export const SAFARI: AiBrowser = { reachesThisComputer: false, reachesHomeNetwork: false, langs: [] };
 
 // ───────────────────────── the model files ─────────────────────────
 
@@ -142,12 +148,13 @@ export interface FakeAiInput {
   packs?: FakePacks;
   capability?: Capability;
   browser?: AiBrowser;
+  browserModel?: AiServicesInput['browserModel'];
   info?: (ref: ModelRef) => ModelInfo | null;
   path?: string;
 }
 
 export function createFakeAiServices(input: FakeAiInput = {}): FakeAiServices {
-  const { connections = createFakeConnections(), packs = createFakePacks(), capability = COMPUTER, browser = CHROME, info = () => null, path = '/translate#en-tr/school' } = input;
+  const { connections = createFakeConnections(), packs = createFakePacks(), capability = COMPUTER, browser = CHROME, browserModel = NO_BROWSER_MODEL, info = () => null, path = '/translate#en-tr/school' } = input;
   const left: string[] = [];
   return {
     connections,
@@ -160,6 +167,7 @@ export function createFakeAiServices(input: FakeAiInput = {}): FakeAiServices {
     stopDeviceModel: async () => undefined,
     detectCapability: async () => capability,
     readBrowser: async () => browser,
+    browserDownload: createBrowserDownload({ browserModel, connections }),
     startSignIn: async ({ connectionId }) => 'https://openrouter.ai/auth?for=' + connectionId,
     signInReturn: { read: () => null, finish: () => undefined },
     here: () => ({ origin: 'https://kenning.altan.fyi', path }),

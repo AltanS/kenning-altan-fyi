@@ -21,6 +21,11 @@ export interface Complaint {
 // ───────────────────────── reading ─────────────────────────
 
 const wordSchema = z.union([z.string(), z.number()]).nullish().catch(null);
+/** Google sends a list. Anthropic sends one object, and its word is finer than the type of the error. */
+const detailsSchema = z.union([
+  z.array(z.object({ reason: wordSchema, retryDelay: z.string().nullish().catch(null) })),
+  z.object({ error_code: wordSchema }).transform(({ error_code: reason }) => [{ reason, retryDelay: null }]),
+]);
 const partSchema = z.object({
   code: wordSchema,
   type: wordSchema,
@@ -28,10 +33,10 @@ const partSchema = z.object({
   param: wordSchema,
   message: z.string().nullish().catch(null),
   metadata: z.object({ error_type: wordSchema }).nullish().catch(null),
-  details: z.array(z.object({ reason: wordSchema, retryDelay: z.string().nullish().catch(null) })).nullish().catch(null),
+  details: detailsSchema.nullish().catch(null),
 });
 const detailSchema = z.union([z.string(), z.array(z.object({ msg: z.string().nullish().catch(null), loc: z.array(wordSchema).nullish().catch(null) }))]);
-/** OpenAI, OpenRouter, Google and llama.cpp use "error". Mistral uses "detail", or the fields at the root as old vLLM does. */
+/** OpenAI, Anthropic, OpenRouter, Google and llama.cpp use "error". Mistral uses "detail", or the fields at the root as old vLLM does. */
 const bodySchema = partSchema.extend({
   error: z.union([z.string(), partSchema]).nullish().catch(null),
   detail: detailSchema.nullish().catch(null),
@@ -40,8 +45,9 @@ const bodySchema = partSchema.extend({
 type ErrorPart = z.infer<typeof partSchema>;
 type ErrorDetail = z.infer<typeof detailSchema>;
 
+/** The finest word first: the first one that is known names the problem. */
 function codesOf(part: ErrorPart): (string | number | null | undefined)[] {
-  return [part.code, part.type, part.status, part.param, part.metadata?.error_type, ...(part.details ?? []).map((one) => one.reason)];
+  return [...(part.details ?? []).map((one) => one.reason), part.code, part.type, part.status, part.param, part.metadata?.error_type];
 }
 
 function wordsOf(detail: ErrorDetail): string {
@@ -113,6 +119,9 @@ const BY_CODE: ReadonlyMap<string, AiProblem> = new Map<string, AiProblem>([
   ['billing_error', 'no-funds'],
   ['billing_hard_limit_reached', 'no-funds'],
   ['token_limit_exceeded', 'no-funds'],
+  // Anthropic: the limit that the learner or the contract has set. Its type says "rate limit", and no wait helps.
+  ['enforced_spend_limit_reached', 'no-funds'],
+  ['contract_spend_limit_reached', 'no-funds'],
   ['context_length_exceeded', 'too-long'],
   ['exceed_context_size_error', 'too-long'],
   ['string_too_long', 'too-long'],
@@ -120,6 +129,7 @@ const BY_CODE: ReadonlyMap<string, AiProblem> = new Map<string, AiProblem>([
   ['request_too_large', 'too-long'],
   ['max_tokens_exceeded', 'cut-off'],
   ['model_not_found', 'model-not-found'],
+  ['not_found_error', 'model-not-found'],
   ['invalid_model', 'model-not-found'],
   ['content_policy_violation', 'refused'],
   ['refusal', 'refused'],
@@ -133,6 +143,8 @@ const BY_CODE: ReadonlyMap<string, AiProblem> = new Map<string, AiProblem>([
 const ABOUT_KEY = /api[ _-]?key|authorization|credential/iu;
 /** Not "quota" and not "billing": Google writes both into a plain rate limit. */
 const ABOUT_FUNDS = /credit balance|insufficient (?:credit|balance|fund)|out of credits|usage limits|spend(?:ing)? (?:limit|cap)/iu;
+/** The key is good. An organisation at Anthropic can shut out every web page, and says so with the status of a bad key. */
+const SHUTS_OUT_PAGES = /CORS requests are not allowed/iu;
 const ABOUT_LENGTH = /context (?:length|size|window)|maximum context|input token count|prompt is too long|too many tokens/iu;
 const NO_SUCH_MODEL = /\bmodel\b.*(?:not (?:found|exist|a valid|available|supported)|does not exist|unknown|no longer)|(?:invalid|unknown|no such) model|not a valid model/iu;
 
@@ -149,6 +161,7 @@ function ofBadRequest(text: string): AiProblem {
 export function problemOf({ status, codes, text, retryAfterMs }: Complaint, dialect: Dialect): AiProblem {
   // With a Retry-After, 402 means too much is in flight and not that the money is gone.
   if (status === 402) return retryAfterMs === null ? 'no-funds' : 'rate-limited';
+  if (status === 401 && SHUTS_OUT_PAGES.test(text)) return 'not-supported';
   const named = codes.map((code) => BY_CODE.get(code)).find((problem) => problem !== undefined);
   if (named !== undefined) return named;
   if (status === 401) return 'key-rejected';

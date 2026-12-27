@@ -146,6 +146,7 @@
   "haltDeviceBody": "Was fertig ist, bleibt erhalten. Schließe andere Tabs und Programme und mach dann weiter.",
   "haltNoModel": "{{provider}} hat {{model}} nicht mehr.",
   "haltNoModelBody": "Nimm ein anderes Modell. Alles Fertige bleibt erhalten.",
+  "haltNoLanguage": "{{model}} ist nicht für die Sprache dieses Kurses ausgelegt.",
   "haltFailed": "Das Schreiben hat diesmal nicht geklappt.",
   "haltFailedBody": "Alles Fertige bleibt erhalten. Versuche es noch mal oder nimm ein anderes Modell.",
   "goOn": "Weitermachen",

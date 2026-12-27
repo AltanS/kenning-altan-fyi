@@ -77,5 +77,7 @@ function priceOf({ place, listed, bundled }: KnownModel): Pick<ModelInfo, 'price
 }
 
 export function infoOf(known: KnownModel): ModelInfo {
-  return { id: known.id, name: known.listed?.name ?? known.bundled?.name ?? null, caps: capsOf(known), capsFrom: capsSource(known), ...priceOf(known) };
+  const { langs } = known.dialect;
+  const info: ModelInfo = { id: known.id, name: known.listed?.name ?? known.bundled?.name ?? null, caps: capsOf(known), capsFrom: capsSource(known), ...priceOf(known) };
+  return langs === undefined ? info : { ...info, langs };
 }

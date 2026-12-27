@@ -22,6 +22,7 @@ export type HaltKind =
   | 'key'
   | 'busy'
   | 'noModel'
+  | 'noLanguage'
   | 'window'
   | 'otherTab'
   | 'notHere'
@@ -57,6 +58,7 @@ export const HALTS = {
   key: { icon: 'warning', title: 'haltKey', body: ['haltKeyBody'], actions: ['connect', 'go'], canFinish: false },
   busy: { icon: 'warning', title: 'haltModel', body: ['haltModelBody'], actions: ['go', 'otherModel'], canFinish: false },
   noModel: { icon: 'warning', title: 'haltNoModel', body: ['haltNoModelBody'], actions: ['otherModel'], canFinish: false },
+  noLanguage: { icon: 'warning', title: 'haltNoLanguage', body: ['haltNoModelBody'], actions: ['otherModel'], canFinish: false },
   window: { icon: 'warning', title: 'haltWindow', body: ['haltWindowBody'], actions: ['otherModel', 'go'], canFinish: true },
   otherTab: { icon: 'warning', title: 'haltOtherTab', body: ['haltOtherTabBody'], actions: ['go'], canFinish: true },
   notHere: { icon: 'warning', title: 'haltNotHere', body: ['haltNotHereBody'], actions: ['settings', 'go'], canFinish: true },
@@ -75,6 +77,7 @@ const HALT_OF = {
   'rate-limited': 'busy',
   overloaded: 'busy',
   'model-not-found': 'noModel',
+  'no-language': 'noLanguage',
   'too-long': 'window',
   offline: 'offline',
   unreachable: 'unreachable',

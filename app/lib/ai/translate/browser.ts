@@ -1,8 +1,8 @@
 /** The adapter for Chrome's own Translator (design 6.2). Main thread only. */
+import { builtInStatus, makeBuiltIn } from '#app/lib/ai/built-in';
 import type { EngineStatus, TranslationEngine } from '#app/lib/ai/contracts';
 import { pairKey, type Lang, type PairKey } from '#app/lib/lang';
 import { abortable } from './abortable';
-import { EngineError } from './engine-error';
 import { runPieces, sentenceCache, type SentenceCache } from './run-pieces';
 
 export interface BrowserEngineEnv {
@@ -19,42 +19,26 @@ export function browserTranslatorEnv(): BrowserEngineEnv {
   };
 }
 
-const RETRIES = 2;
-const RETRY_DELAY_MS = 300;
-
 export function createBrowserEngine(env: BrowserEngineEnv): TranslationEngine {
   const cache = env.cache ?? sentenceCache;
   const held = new Map<PairKey, ChromeTranslatorObject>();
   const preparing = new Map<PairKey, number>();
 
-  /** Calls `create` before the first await: Chrome only downloads inside the tap. */
   async function create(
     api: ChromeTranslatorApi,
-    wanted: { from: Lang; to: Lang; onProgress?: (progress: number) => void },
-    attempt = 0,
+    { from, to, onProgress }: { from: Lang; to: Lang; onProgress?: (progress: number) => void },
   ): Promise<ChromeTranslatorObject> {
-    const { from, to, onProgress } = wanted;
     const key = pairKey(from, to);
-    try {
-      const made = await api.create({
-        sourceLanguage: from,
-        targetLanguage: to,
-        monitor: (monitor) =>
-          monitor.addEventListener('downloadprogress', ({ loaded }) => {
-            if (preparing.has(key)) preparing.set(key, loaded);
-            onProgress?.(loaded);
-          }),
-      });
-      held.set(key, made);
-      return made;
-    } catch (error) {
-      if (!(error instanceof Error)) throw error;
-      if (error.name === 'NotAllowedError') throw new EngineError('needs-tap', { cause: error });
-      // Chrome can still be loading its list of languages at the first call.
-      if (error.name !== 'NotSupportedError' || attempt >= RETRIES) throw error;
-      await env.wait(RETRY_DELAY_MS);
-      return create(api, wanted, attempt + 1);
-    }
+    const made = await makeBuiltIn({
+      make: (monitor) => api.create({ sourceLanguage: from, targetLanguage: to, monitor }),
+      onProgress: (progress) => {
+        if (preparing.has(key)) preparing.set(key, progress);
+        onProgress?.(progress);
+      },
+      wait: env.wait,
+    });
+    held.set(key, made);
+    return made;
   }
 
   async function status(from: Lang, to: Lang): Promise<EngineStatus> {
@@ -64,12 +48,7 @@ export function createBrowserEngine(env: BrowserEngineEnv): TranslationEngine {
     if (held.has(key)) return { state: 'ready' };
     const progress = preparing.get(key);
     if (progress !== undefined) return { state: 'downloading', progress };
-    // A browser that cannot even answer has no engine for us.
-    const availability = await api
-      .availability({ sourceLanguage: from, targetLanguage: to })
-      .catch(() => 'unavailable' as const);
-    if (availability === 'unavailable') return { state: 'unavailable' };
-    return { state: availability === 'available' ? 'ready' : 'needs-download' };
+    return builtInStatus(api.availability({ sourceLanguage: from, targetLanguage: to }));
   }
 
   async function obtain(from: Lang, to: Lang): Promise<ChromeTranslatorObject> {

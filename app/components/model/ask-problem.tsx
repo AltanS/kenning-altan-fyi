@@ -42,6 +42,7 @@ const PROBLEMS = {
   'not-supported': { text: 'ask.notSupported', ways: ['settings'] },
   'other-tab': { text: 'explain:otherTab', ways: ['again'] },
   'not-installed': { text: 'ask.notInstalled', ways: ['settings'] },
+  'no-language': { text: 'problem.noLanguage', ways: ['settings'] },
   'device-failed': STOPPED,
   failed: STOPPED,
 } as const satisfies Record<ShownProblem, ProblemRow>;

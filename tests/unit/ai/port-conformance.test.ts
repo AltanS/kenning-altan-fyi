@@ -11,6 +11,7 @@ import { placeOf } from '#app/lib/ai/model/place';
 import { dialectOf, isLocal, THINKING_ROOM, type AiProblem, type AskRequest, type AskResult, type ModelInfo, type ProviderId, type SchemaLevel } from '#app/lib/ai/model/port';
 import type { Surroundings } from '#app/lib/ai/model/surroundings';
 import { FAKE_USAGE, JSON_SAID, modelOf, SAID, THOUGHT, type CaseName } from '../../support/fake-providers/cases';
+import { createFakeProvider } from '../../support/fake-providers/any';
 import { createFakeChat } from '../../support/fake-providers/chat';
 import { serveFake } from '../../support/fake-providers/serve';
 import { ALL_VISIBLE, asFetch, GOOD_KEY, type FakeProvider, type Visibility } from '../../support/fake-providers/fake';
@@ -44,7 +45,7 @@ interface BenchInput {
 
 function benchOf({ provider, sees = ALL_VISIBLE, key = GOOD_KEY, around = {}, send }: BenchInput): Bench {
   const dialect = dialectOf(provider);
-  const fake = createFakeChat(provider);
+  const fake = createFakeProvider(provider);
   const waits: number[] = [];
   let clock = 0;
   const surroundings: Surroundings = {
@@ -118,6 +119,13 @@ const EXPECTED_CLOUD = {
   'fails-before-words': { text: SAID, questions: 2, waits: [2000] },
 } as const satisfies Partial<Record<CaseName, Expected>>;
 
+/** Messages has a schema or nothing, and it never gets a temperature. */
+const EXPECTED_MESSAGES = {
+  'json-only': { json: true, text: JSON_SAID, level: 'none', questions: 2 },
+  'no-json': { json: true, text: JSON_SAID, level: 'none', questions: 2 },
+  'no-temperature': { text: SAID, temperature: 0.2 },
+} as const satisfies Partial<Record<CaseName, Expected>>;
+
 function checkResult(result: AskResult, expected: Expected): void {
   if (expected.problem !== undefined) {
     assert.ok(!result.ok, 'it answered');
@@ -131,13 +139,14 @@ function checkResult(result: AskResult, expected: Expected): void {
   assert.equal(result.schemaLevel, expected.level ?? null);
 }
 
-const CHAT_PROVIDERS = ['openrouter', 'openai', 'google', 'mistral', 'ollama', 'llamacpp', 'custom'] as const satisfies readonly ProviderId[];
+const PROVIDERS = ['openrouter', 'anthropic', 'openai', 'google', 'mistral', 'ollama', 'llamacpp', 'custom'] as const satisfies readonly ProviderId[];
 
-for (const provider of CHAT_PROVIDERS) {
+for (const provider of PROVIDERS) {
   const isFree = isLocal(dialectOf(provider).place);
+  const own = dialectOf(provider).protocol === 'anthropic-messages' ? EXPECTED_MESSAGES : null;
   // Where no field says how much to think, there is none to refuse.
   const noEffort: Expected = { text: SAID, questions: dialectOf(provider).effortField === null ? 1 : 2 };
-  const table: [string, Expected][] = Object.entries({ ...EXPECTED, 'no-effort': noEffort, ...(isFree ? null : EXPECTED_CLOUD) });
+  const table: [string, Expected][] = Object.entries({ ...EXPECTED, 'no-effort': noEffort, ...(isFree ? null : EXPECTED_CLOUD), ...own });
   describe('the adapter for ' + provider, () => {
     for (const [name, expected] of table) {
       for (const isStream of [false, true]) {
@@ -384,7 +393,7 @@ describe('the check of a connection', () => {
   });
 
   it('refuses a bad key everywhere, also where the list is open or the status is 400', async () => {
-    for (const provider of ['openrouter', 'openai', 'google', 'mistral'] as const) {
+    for (const provider of ['openrouter', 'anthropic', 'openai', 'google', 'mistral'] as const) {
       assert.deepEqual(await checkOf({ provider, key: 'wrong' }), { ok: false, problem: 'key-rejected' }, provider);
       assert.deepEqual(await checkOf({ provider, key: null }), { ok: false, problem: 'needs-key' }, provider);
     }
@@ -395,6 +404,17 @@ describe('the check of a connection', () => {
     assert.ok(google.ok);
     assert.equal(google.models[0]?.id, 'case:plain');
     assert.equal(google.models.some(({ id }) => id.includes('embed')), false);
+  });
+
+  it('names every model so that a question with this name is answered', async () => {
+    for (const provider of PROVIDERS) {
+      const { adapter } = benchOf({ provider });
+      const check = await adapter.check();
+      const plain = check.ok ? check.models.find(({ id }) => id.includes('plain')) : undefined;
+      assert.ok(plain !== undefined, provider);
+      const result = await adapter.ask({ info: plain, request: PLAIN });
+      assert.equal(result.ok && result.text, SAID, provider);
+    }
   });
 
   it('knows a file of llama.cpp by its name and not by its path', async () => {
