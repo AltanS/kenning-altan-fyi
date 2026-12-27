@@ -138,7 +138,7 @@ export function createBergamotCore(ports: BergamotPorts): BergamotCore {
         outputs.push(translateStep(engine, model, middle === undefined ? text : withClock24(middle)));
       }
       const via = outputs.length > 1 ? (outputs[0] ?? null) : null;
-      return { id, ok: true, text: outputs.at(-1) ?? text, via };
+      return { id, ok: true, text: outputs.at(-1) ?? text, via, heapBytes: engine.module.HEAP8.byteLength };
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
       return { id, ok: false, message, reason: error instanceof EngineError ? error.reason : null };

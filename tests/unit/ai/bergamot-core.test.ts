@@ -51,6 +51,7 @@ function fakeEngine() {
     },
     VectorString: Texts,
     VectorResponseOptions: List,
+    HEAP8: new Int8Array(64),
   };
   const ports: BergamotPorts = {
     load: (options) => {
@@ -72,15 +73,15 @@ function step(from: Lang, to: Lang): DirectionFiles {
   return { direction: pairKey(from, to), from, to, model: 'm', lex: 'l', vocab: 'v' };
 }
 
-function job(route: DirectionFiles[], maxDirections = 2): BergamotRequest {
-  return { id: 1, wasmUrl: 'w', maxDirections, route, text: 'x' };
+function job(route: DirectionFiles[]): BergamotRequest {
+  return { id: 1, wasmUrl: 'w', maxBytes: 1, route, text: 'x' };
 }
 
 describe('Bergamot core', () => {
   it('translates through two directions and gives the middle step', async () => {
     const core = createBergamotCore(fakeEngine().ports);
     const reply = await core.answer(job([step('de', 'en'), step('en', 'tr')]));
-    assert.deepEqual(reply, { id: 1, ok: true, text: 'en-tr[de-en[x]]', via: 'de-en[x]' });
+    assert.deepEqual(reply, { id: 1, ok: true, text: 'en-tr[de-en[x]]', via: 'de-en[x]', heapBytes: 64 });
   });
 
   it('loads every direction of a route before the first translation, and no model after it', async () => {

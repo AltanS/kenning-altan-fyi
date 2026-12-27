@@ -21,6 +21,12 @@ export interface Timers {
 
 export const IDLE_MS = 5 * 60_000;
 
+/**
+ * What a route that never ran is expected to take, a little above the largest one that was measured: 206 million
+ * bytes for one direction and 304 for two.
+ */
+const GUESSED_BYTES = { one: 210_000_000, two: 310_000_000 };
+
 export interface Translated {
   text: string;
   via: string | null;
@@ -40,11 +46,14 @@ function released(): Error {
 
 interface Held {
   worker: BergamotWorker;
-  directions: number;
+  /** The guess until the first reply, then what the worker said. */
+  bytes: number;
 }
 
 interface Call {
   id: number;
+  route: string;
+  maxBytes: number;
   worker: BergamotWorker;
   answer: Deferred<Translated>;
 }
@@ -58,6 +67,8 @@ export function createBergamotClient({
 }): BergamotClient {
   /** By route, in order of last use, the oldest first. */
   const held = new Map<string, Held>();
+  /** The last size of each route. It stays when the worker is ended. */
+  const sizes = new Map<string, number>();
   let call: Call | null = null;
   let tail: Promise<unknown> = Promise.resolve();
   let cancelIdle: (() => void) | null = null;
@@ -92,8 +103,25 @@ export function createBergamotClient({
       end(worker, reply.reason === null ? new EngineBroke(reply.message) : new EngineError(reply.reason));
       return;
     }
+    sizes.set(call.route, reply.heapBytes);
+    const own = held.get(call.route);
+    if (own !== undefined) own.bytes = reply.heapBytes;
+    // It can be larger than was guessed, so others may have to go now.
+    makeRoom(call.maxBytes, worker);
     call.answer.resolve({ text: reply.text, via: reply.via });
     call = null;
+  }
+
+  /** Ends workers, the oldest first, until the rest fits. `kept` stays, even when it alone is over the limit. */
+  function makeRoom(maxBytes: number, kept: BergamotWorker | null): void {
+    let total = 0;
+    for (const { bytes } of held.values()) total += bytes;
+    for (const { worker, bytes } of held.values()) {
+      if (total <= maxBytes) return;
+      if (worker === kept) continue;
+      total -= bytes;
+      end(worker, released());
+    }
   }
 
   function start(): BergamotWorker {
@@ -103,31 +131,26 @@ export function createBergamotClient({
     return made;
   }
 
-  /** The worker of this route. Others are ended, the oldest first, until the directions of all fit. */
-  function workerFor({ route, maxDirections }: BergamotJob): BergamotWorker {
-    const key = route.map((files) => files.direction).join(' ');
+  /** The worker of this route. A new one gets its room before it starts. */
+  function workerFor(key: string, { route, maxBytes }: BergamotJob): BergamotWorker {
     const known = held.get(key);
     if (known !== undefined) {
       held.delete(key);
       held.set(key, known);
       return known.worker;
     }
-    let directions = route.length;
-    for (const entry of held.values()) directions += entry.directions;
-    for (const entry of held.values()) {
-      if (directions <= maxDirections) break;
-      directions -= entry.directions;
-      end(entry.worker, released());
-    }
+    const bytes = sizes.get(key) ?? (route.length === 1 ? GUESSED_BYTES.one : GUESSED_BYTES.two);
+    makeRoom(maxBytes - bytes, null);
     const worker = start();
-    held.set(key, { worker, directions: route.length });
+    held.set(key, { worker, bytes });
     return worker;
   }
 
   function attempt(job: BergamotJob): Promise<Translated> {
-    const worker = workerFor(job);
+    const route = job.route.map((files) => files.direction).join(' ');
+    const worker = workerFor(route, job);
     lastId += 1;
-    call = { id: lastId, worker, answer: deferred<Translated>() };
+    call = { id: lastId, route, maxBytes: job.maxBytes, worker, answer: deferred<Translated>() };
     const { promise } = call.answer;
     worker.postMessage({ ...job, id: lastId }, []);
     return promise;
