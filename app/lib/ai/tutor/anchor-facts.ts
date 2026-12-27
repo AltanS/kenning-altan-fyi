@@ -5,7 +5,6 @@ import type { TutorReading } from '#app/lib/ai/tutor/content';
 import type { TutorAnchor, WeekLesson } from '#app/lib/ai/tutor/contracts';
 import { unmarked } from '#app/lib/ai/tutor/marked-text';
 import { plain, type ExplainLang, type Lang } from '#app/lib/lang';
-import { rulesInLine } from '#app/lib/page/rules-in-line';
 import type { LearnerItem } from '#app/lib/store/ports';
 import { unitIdOfKey } from '#app/lib/tutor/plan/item-key';
 import type { ErrorTag, ExerciseItem, Unit } from '#app/lib/tutor/types';
@@ -57,33 +56,24 @@ async function wordLines(reading: TutorReading, anchor: AnchorOf<'word'>): Promi
     const explain = await reading.store.rows.profile.list().then((rows) => rows.find((profile) => profile.kind === 'person')?.explainIn ?? 'en');
     if (meaning === '') lines.push('Meaning: ' + concept.words[explain].lemma);
     lines.push('Part of speech: ' + concept.pos);
-    const forms = Object.entries(concept.words[anchor.lang].forms).map(([slot, form]) => slot + ' ' + plain(form));
-    if (forms.length > 0) lines.push('Forms: ' + forms.join('; '));
     lines.push('Example: ' + concept.example[anchor.lang]);
   }
   if (row?.context) lines.push('The learner opened it in: ' + row.context);
   return lines;
 }
 
-async function sentenceLines({ content }: TutorReading, anchor: AnchorOf<'sentence'>, explainIn: ExplainLang): Promise<string[]> {
-  const [lexicon, { units }] = await Promise.all([content.lexicon(), content.units(anchor.lang)]);
-  const rules = lexicon === null ? [] : rulesInLine({ text: anchor.text, lang: anchor.lang, lexicon, units });
-  return [
-    'Sentence: ' + anchor.text,
-    'Translation (' + anchor.translationLang + '): ' + anchor.translation,
-    ...rules.map((unit) => 'Rule in it, ' + unit.title[explainIn] + ': ' + unit.rule.short[explainIn]),
-  ];
+function sentenceLines(anchor: AnchorOf<'sentence'>): string[] {
+  return ['Sentence: ' + anchor.text, 'Translation (' + anchor.translationLang + '): ' + anchor.translation];
 }
 
 async function ruleLines({ content }: TutorReading, anchor: AnchorOf<'rule'>, explainIn: ExplainLang): Promise<string[]> {
   const { units } = await content.units(anchor.lang);
   const unit = units.find(({ id }) => id === anchor.unitId);
   if (unit === undefined) return [];
-  const { short, body, examples } = unit.rule;
+  // The sentence, the table and the text of the rule come with the grounding, which every question about it has.
   return [
-    'Rule, ' + unit.title[explainIn] + ': ' + short[explainIn],
-    'The rule card says: ' + body[explainIn],
-    ...examples.map(({ target, gloss }) => 'Example: ' + plain(target) + (gloss[explainIn] === undefined ? '' : ' = ' + gloss[explainIn])),
+    'The learner reads the rule card "' + unit.title[explainIn] + '".',
+    ...unit.rule.examples.map(({ target, gloss }) => 'Example: ' + plain(target) + (gloss[explainIn] === undefined ? '' : ' = ' + gloss[explainIn])),
   ];
 }
 
@@ -126,7 +116,7 @@ async function linesOfAnchor({ reading, anchor, explainIn, week }: AnchorFactsIn
     case 'word':
       return wordLines(reading, anchor);
     case 'sentence':
-      return sentenceLines(reading, anchor, explainIn);
+      return sentenceLines(anchor);
     case 'rule':
       return ruleLines(reading, anchor, explainIn);
     case 'miss':

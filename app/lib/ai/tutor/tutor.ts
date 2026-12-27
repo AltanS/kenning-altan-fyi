@@ -5,6 +5,8 @@
 import type { ChatMessage } from '#app/lib/ai/contracts';
 import { styleOf, type AskStyle, type TutorMove } from '#app/lib/ai/tutor/ask-table';
 import type { TutorReading } from '#app/lib/ai/tutor/content';
+import { groundQuestion, type Grounding } from '#app/lib/ai/tutor/grounding';
+import { STANDING_QUESTIONS } from '#app/lib/ai/tutor/moves/standing';
 import { packContext, type AskOptions, type LearnerCard, type Tutor, type TutorAnchor, type TutorModel } from '#app/lib/ai/tutor/contracts';
 import { createCourseWish, type WishText } from '#app/lib/ai/tutor/course-wish';
 import { bracesToQuotes } from '#app/lib/ai/tutor/marked-text';
@@ -13,7 +15,7 @@ import { askRule } from '#app/lib/ai/tutor/moves/ask-rule';
 import { askSentence } from '#app/lib/ai/tutor/moves/ask-sentence';
 import { askWord } from '#app/lib/ai/tutor/moves/ask-word';
 import { explainMiss } from '#app/lib/ai/tutor/moves/explain-miss';
-import type { AskInput, Prompt } from '#app/lib/ai/tutor/moves/move';
+import { isShort, type AskInput, type Prompt } from '#app/lib/ai/tutor/moves/move';
 import { weekLesson } from '#app/lib/ai/tutor/moves/week-lesson';
 import { createExamples, createSecondTranslation, createSentenceParts } from '#app/lib/ai/tutor/note-moves';
 import { phrasePattern } from '#app/lib/ai/tutor/phrase-pattern';
@@ -31,6 +33,7 @@ export interface TutorDeps extends TutorReading, MoveDeps {
 
 /** The field of a question takes this much. */
 export const MOST_QUESTION_LETTERS = 300;
+const NO_GROUND: Grounding = { lines: [], hasRule: false };
 
 type AskAnchor = Parameters<Tutor['ask']>[0];
 
@@ -57,26 +60,27 @@ function promptFor(anchor: AskAnchor, input: AskInput): Prompt {
   }
 }
 
-/** The questions and answers about one thing, while this object lives. Nothing of it is stored. */
-function createHistory() {
-  const kept = new Map<string, ChatMessage[]>();
-  return {
-    of: (anchor: TutorAnchor, style: AskStyle): ChatMessage[] => (style.historyTurns === 0 ? [] : (kept.get(JSON.stringify(anchor)) ?? []).slice(-2 * style.historyTurns)),
-    add: (anchor: TutorAnchor, turn: readonly ChatMessage[]): void => {
-      const key = JSON.stringify(anchor);
-      kept.set(key, [...(kept.get(key) ?? []), ...turn]);
-    },
-  };
+/** An earlier answer is there to be understood, not to be repeated, so its start is enough. */
+const MOST_BEFORE_LETTERS = { short: 300, long: 800 } as const;
+const MOST_BEFORE = 2;
+
+function historyOf(before: NonNullable<AskOptions['before']>, { kind, style }: { kind: AskAnchor['kind']; style: AskStyle }): ChatMessage[] {
+  const turns = Math.min(MOST_BEFORE, style.historyTurns);
+  const most = MOST_BEFORE_LETTERS[isShort(style) ? 'short' : 'long'];
+  if (turns === 0) return [];
+  return before.slice(-turns).flatMap(({ question, answer }): ChatMessage[] => [
+    { role: 'user', content: (question ?? STANDING_QUESTIONS[kind]).slice(0, MOST_QUESTION_LETTERS) },
+    { role: 'assistant', content: bracesToQuotes(answer).slice(0, most) },
+  ]);
 }
 
 export function createTutor(deps: TutorDeps): Tutor {
   const now = deps.now ?? Date.now;
   const week = createReadWeek(deps);
   const readCard = createReadLearnerCard({ ...deps, readWeek: week });
-  const history = createHistory();
   const levelOfAnchor = async (anchor: TutorAnchor): Promise<LearnerCard['level']> => (await readCard(anchor, now())).level;
 
-  async function ask(anchor: AskAnchor, { question, onSentence, signal }: AskOptions) {
+  async function ask(anchor: AskAnchor, { question, before = [], onSentence, signal }: AskOptions) {
     const asked = question?.trim() || null;
     if (asked !== null && asked.length > MOST_QUESTION_LETTERS) throw new Error('A question has at most ' + MOST_QUESTION_LETTERS + ' characters.');
     const model = await deps.model();
@@ -85,12 +89,15 @@ export function createTutor(deps: TutorDeps): Tutor {
     const style = styleOf(move, { model: model.ref.model, place: model.place, override: model.cls });
     const card = await readCard(anchor, now());
     const { lang, explainIn, level } = card;
-    const facts = packContext(card, style.contextTokens);
-    const prompt = promptFor(anchor, { style, lang, explainIn, level, facts, question: asked, history: history.of(anchor, style) });
+    // The week has its topics already. Every other question is grounded in the rules and forms that fit it.
+    const ground = anchor.kind === 'week' ? NO_GROUND : await groundQuestion(deps, { anchor, question: asked, explainIn });
+    const lines = [...card.lines, ...ground.lines.map(({ text, weight }) => ({ kind: 'rule' as const, text, weight }))];
+    const facts = packContext({ ...card, lines }, style.contextTokens);
+    const prompt = promptFor(anchor, { style, lang, explainIn, level, facts, hasRule: ground.hasRule, question: asked, history: historyOf(before, { kind: anchor.kind, style }) });
     const answer = await runMove(deps, { move, model, style, prompt, lang, explainIn, facts, onSentence, signal });
-    // The facts are left out of the history: every question brings them again.
-    if (answer.state === 'ok') history.add(anchor, [{ role: 'user', content: asked ?? 'What should I know about this?' }, { role: 'assistant', content: bracesToQuotes(answer.value) }]);
-    return answer;
+    if (answer.state !== 'ok') return answer;
+    const told = ground.lines.flatMap(({ text, unitId }) => (unitId !== null && facts.includes(text) ? [unitId] : []));
+    return { ...answer, sources: [...new Set(told)].map((unitId) => ({ unitId })) };
   }
 
   const parts = createSentenceParts(deps);
