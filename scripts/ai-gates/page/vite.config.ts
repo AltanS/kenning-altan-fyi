@@ -1,4 +1,4 @@
-/** The gate page, built apart from the app. run.ts gives the output folder. */
+/** The page of the device run, built apart from the app. run.ts gives the output folder. */
 import { join } from 'node:path';
 import { defineConfig } from 'vite';
 

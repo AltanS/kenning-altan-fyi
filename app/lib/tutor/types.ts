@@ -291,7 +291,7 @@ export interface TalkMatter {
 
 /**
  * The scene card of a talk with the model. Every text is in the language of the scene.
- * Any language may have one. The 'talk' gate decides if it is used, the content does not.
+ * Any language may have one. It is used when the learner has a model.
  */
 export interface SceneTalk {
   /** Who the model plays, as the prompt needs it: "Verkäuferin in einer Bäckerei". */

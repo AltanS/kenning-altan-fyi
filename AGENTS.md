@@ -27,7 +27,7 @@ pnpm drizzle:migrate    # Apply schema migrations
 ## Architecture & Invariants
 
 - **Local-first (`ADR-0015`):** The device owns the data and does the translating. A screen under `app/routes/_app.tsx` is part of one static document: no `loader`, no `action`, no request for what it shows (enforced by unit tests). The server serves files, accounts, row sync, shared courses, the legal pages and `/super`.
-- **No model on the server:** No server code may call a language model, hold a key for one, or load a job queue (`tests/unit/no-text-reaches-a-provider.test.ts`). The one part that talks to a provider is the course maker on the device, with the learner's own account (`docs/own-courses.md`). A model on the device stands behind gates (`docs/ai-gates.md`).
+- **No model on the server:** No server code may call a language model, hold a key for one, or load a job queue (`tests/unit/no-text-reaches-a-provider.test.ts`). The one part that talks to a provider is the course maker on the device, with the learner's own account (`docs/own-courses.md`). A learner may use any model, and a test result only informs (`docs/ai-models.md`).
 - **Never log what somebody typed:** no search text, no note, no synced payload, no link with a query string, and never an account beside any of them.
 - **The store (`app/lib/store/`):** Dexie is imported only there. Every other module uses the ports in `ports.ts`. The newest edit of a row wins, by lamport and then by device id. The app never deletes data of the reader by itself.
 - **Sync (`app/lib/sync/`):** `wire.ts` is the contract. Every `/api/v2/` route that needs an account runs its checks in `app/middleware/sync/serve.ts`, in a fixed order. A `401` or `412` pauses sync and deletes nothing on the device.
@@ -50,6 +50,6 @@ pnpm drizzle:migrate    # Apply schema migrations
 - ADRs: [.adr/README.md](.adr/README.md)
 - Offline architecture: [docs/offline.md](docs/offline.md)
 - Own and shared courses: [docs/own-courses.md](docs/own-courses.md)
-- Models on the device: [docs/ai-gates.md](docs/ai-gates.md)
+- What our tests say about each model: [docs/ai-models.md](docs/ai-models.md)
 - Course content: [content/SPEC.md](content/SPEC.md), [content/STYLE.md](content/STYLE.md)
 - Language/framework/CLI rules: `.claude/cli.md`, `.claude/typescript-rules.md`, `.claude/react-rules.md`, `.claude/react-router-rules.md`

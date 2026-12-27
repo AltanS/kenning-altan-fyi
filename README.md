@@ -85,8 +85,9 @@ pnpm cli content build --out <packs>                                  # word lis
 PACKS_DIR=<packs> pnpm dev
 ```
 
-The language models are about 7 GB. The app offers them only where a gate is open,
-see [docs/ai-gates.md](docs/ai-gates.md), so most installations do not need them.
+The language models are about 7 GB. The app offers a model on the device only where its
+pack is in the manifest, so an installation without them still has every other model:
+see [docs/ai-models.md](docs/ai-models.md).
 `--only <pack id>` takes a single pack, and the ids are in `scripts/packs/pins.json`.
 `scripts/packs/push.ts` copies a folder to a server, and `--without <id,id>` leaves
 packs out. `GET /api/ready` says whether every file of the manifest is there.

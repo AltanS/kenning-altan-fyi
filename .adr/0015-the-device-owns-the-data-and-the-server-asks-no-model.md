@@ -26,8 +26,9 @@ Four things were wrong with that:
 1. **The device owns the data.** Words, notes, lists, pages and answers live in
    IndexedDB, through Dexie (`app/lib/store`). Every screen reads from there.
 2. **The device translates.** The translator of the browser answers first where there
-   is one, then an engine from our packs (`app/lib/ai/engine-table.ts`). A model on
-   the device stands behind gates (`docs/ai-gates.md`).
+   is one, then an engine from our packs (`app/lib/ai/engine-table.ts`). A language
+   model is the learner's choice, and the app says what our tests found about it
+   (`docs/ai-models.md`).
 3. **The server asks no language model,** holds no key for one and has no job queue.
    `tests/unit/no-text-reaches-a-provider.test.ts` fails when a provider or a queue
    comes back. A learner can bring an account of their own at a provider, and then

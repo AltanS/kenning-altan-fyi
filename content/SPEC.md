@@ -168,9 +168,9 @@ interface Word {
 
 ## 8. Scenes: guided dialogue
 
-One file serves two paths. **Scripted**: code plays the partner, and the learner solves one task per turn. It works for all four languages and on every phone, with no model. **Talk**: the gated model plays the partner. It gets `talk` and the goals, and it gives no verdict (rulings 1 to 4).
+One file serves two paths. **Scripted**: code plays the partner, and the learner solves one task per turn. It works for all four languages and on every phone, with no model. **Talk**: a model that the learner chose plays the partner. It gets `talk` and the goals, and it gives no verdict (rulings 1 to 4).
 
-F1 section 6.3 puts scripted dialogues out of this round and ties scenes to a passed `talk` gate. I ask to change that. Ruling 7 says that a phone must be complete with no model, and ruling 4 leaves Turkish without a model. Without the scripted path, Turkish learners and phone users get no dialogue at all.
+The scripted path stays although a learner can bring a model now: ruling 7 says that a phone must be complete with no model. Without it, a learner with no model gets no dialogue at all.
 
 ```ts
 interface Scene {
@@ -180,7 +180,7 @@ interface Scene {
   partner: { name: string; who: Both; address: 'du' | 'Sie' | 'tú' | 'usted' | 'sen' | 'siz' | 'you' };
   goals: { id: string; say: Both; phrases: string[]; model: string; gloss: Gloss }[];   // 3 to 5
   turns: { id: string; partner: string; gloss: Gloss; goal?: string; task: ExerciseItem }[]; // 5 to 8
-  // The scene card for the model. Every language may have one, the 'talk' gate decides if it is used. See SceneTalk in app/lib/tutor/types.ts.
+  // The scene card for the model. Every language may have one. It is used when the learner has a model. See SceneTalk in app/lib/tutor/types.ts.
   talk?: { role: string; facts: string[]; lines: string[]; total?: string; unknown: string; opening: string; close: string; maxTurns: number };
 }
 ```

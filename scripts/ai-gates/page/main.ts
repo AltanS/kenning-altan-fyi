@@ -1,4 +1,4 @@
-/** The page of the gate run: the app's own model modules behind one function that run.ts calls. */
+/** The page of the device run: the app's own model modules behind one function that run.ts calls. */
 import { detectCapability } from '#app/lib/ai/capability';
 import type { LanguageModel } from '#app/lib/ai/contracts';
 import { getLanguageModel, getPacks } from '#app/lib/ai/device';

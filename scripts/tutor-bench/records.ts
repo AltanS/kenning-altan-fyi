@@ -30,10 +30,18 @@ const recordSchema = z.strictObject({
   failure: z.string().nullable(),
   turns: z.array(turnSchema).optional(),
   raw: z.array(rawSchema),
+  askHash: z.string().optional(),
+  itemsHash: z.string().optional(),
 });
+
+/** Another way of asking, or other items, is another question. */
+const madeKey = (row: Pick<BenchRecord, 'askHash' | 'itemsHash'>) =>
+  [row.askHash ?? '-', row.itemsHash ?? '-'].join('|');
 
 export const recordKey = (row: Pick<BenchRecord, 'set' | 'feature' | 'target' | 'source' | 'itemId'>) =>
   [row.set, row.feature, row.target, row.source ?? '-', row.itemId].join('|');
+
+type RecordName = Parameters<typeof recordKey>[0] & Parameters<typeof madeKey>[0];
 
 const fileOf = (dir: string, model: string, way: string) =>
   join(dir, 'runs', `${model.replaceAll('/', '_')}__${way}.jsonl`);
@@ -57,11 +65,12 @@ export function allRecords(dir: string): BenchRecord[] {
 export function openRecords(dir: string, model: string, way: string) {
   mkdirSync(join(dir, 'runs'), { recursive: true });
   const path = fileOf(dir, model, way);
-  const done = new Set(readRecords(path).map(recordKey));
+  const nameOf = (row: RecordName) => recordKey(row) + '|' + madeKey(row);
+  const done = new Set(readRecords(path).map(nameOf));
   return {
-    has: (key: string) => done.has(key),
+    has: (row: RecordName) => done.has(nameOf(row)),
     add(row: BenchRecord) {
-      done.add(recordKey(row));
+      done.add(nameOf(row));
       appendFileSync(path, `${JSON.stringify(row)}\n`);
     },
   };

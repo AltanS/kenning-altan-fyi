@@ -6,15 +6,6 @@ import { normalise } from '#app/lib/tutor/check/normalise';
 import { LANGS } from '#app/lib/lang';
 import { keyedAs, pairsOf, readLearnerLines, talksOf } from '../../../scripts/tutor-bench/learner-lines';
 
-/**
- * Their key says the same with other marks, so they test nothing. A changed file makes every result of its language old,
- * so they are replaced together with the next run of the bench.
- */
-const TEST_NOTHING = new Set([
-  "I've been learning English for two years.",
-  'Köpekten korkuyor musunuz ben korkuyorum.',
-]);
-
 describe('the learner lines', () => {
   for (const lang of LANGS) {
     const file = readLearnerLines(lang);
@@ -38,7 +29,7 @@ describe('the learner lines', () => {
         keys.map(plain).includes(plain(line)),
       );
       assert.deepEqual(
-        same.map(([line]) => line).filter((line) => !TEST_NOTHING.has(line)),
+        same.map(([line]) => line),
         [],
       );
     });

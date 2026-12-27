@@ -25,7 +25,7 @@ export const MODEL_PACKS = {
   wllama: { model: 'lm-gemma-4-e4b-gguf', engine: 'engine-wllama', wasmEnding: '.wasm' },
 } as const satisfies Record<ModelRuntime, { model: string; engine: string; wasmEnding: string }>;
 
-/** The gate file is keyed on this, and a screen needs it before the download. A test holds it to the pack names. */
+/** The test results are keyed on this, and a screen needs it before the download. A test holds it to the pack names. */
 export const MODEL_IDS = {
   litert: 'gemma-4-E4B-it-web@3904d826',
   wllama: 'gemma-4-E4B-it-qat-UD-Q4_K_XL@df0fd4ee',
@@ -159,7 +159,7 @@ export function createLanguageModel(deps: LanguageModelDeps): LanguageModel {
     if (modelUrl === undefined || wasmUrl === undefined) {
       throw new ModelError(null, 'The model is not on this device.');
     }
-    // Another file under the same id would be judged by the gate entries of the old one.
+    // Another file under the same id would get the test results of the old one.
     if (modelIdOf(modelUrl) !== MODEL_IDS[runtime]) {
       throw new ModelError('hash', `The model file ${modelUrl} is not ${MODEL_IDS[runtime]}.`);
     }
