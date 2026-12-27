@@ -8,6 +8,9 @@
  */
 import { z } from 'zod';
 
+import type { JsonAsk } from '#app/lib/ai/model/port';
+import { portableSchema, schemaName } from '#app/lib/ai/model/schema';
+
 const said = (text: string) => z.string().describe(text);
 
 export const wrongDraft = z.strictObject({
@@ -77,7 +80,7 @@ export const partDraft = z.strictObject({
   }),
   mistakes: z.array(z.strictObject({ id: said('Short, lower case, with hyphens.'), say: said('The rule behind the mistake in one or two sentences. It is shown after this wrong answer.') })).describe('3 to 6 mistakes that learners really make here.'),
   words: z.array(z.strictObject({ word: said('Dictionary form, nouns with their article if the language has one.'), meaning: z.string() })).describe('Words in the exercises that a learner of this level may not know, up to 12.'),
-  items: z.array(itemDraft).describe('14 exercises.'),
+  items: z.array(itemDraft).describe('The exercises, as many as the task asks for.'),
   dialogue: z
     .strictObject({
       title: z.string(),
@@ -118,6 +121,11 @@ export const wrongCheckDraft = z.strictObject({
     }),
   ),
 });
+
+/** The schema of one step as a question carries it. */
+export function jsonAskOf(step: string, draft: z.ZodType): JsonAsk {
+  return { name: schemaName(step), schema: portableSchema(draft) };
+}
 
 /** A whole course in one answer, for a reader who pastes the prompt into a chat of their own. */
 export const wholeDraft = planDraft.pick({ title: true, goal: true, name: true, level: true, assumes: true, notHere: true, tags: true, rough: true }).extend({

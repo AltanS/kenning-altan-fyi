@@ -1,10 +1,12 @@
 /**
  * What the models of our short list cost on 2026-12-26, in dollars per token, from the open price list of OpenRouter.
  *
- * NOTHING IS ASKED OF OPENROUTER BEFORE THE LEARNER CONNECTS. Until then the guess comes from these numbers, and a model
- * that is not here has no price. With a key the maker reads the prices of today.
+ * For the price of a course before the learner has connected a model, and for the old screens of Settings. A run counts
+ * with the price of the model layer (`ModelInfo`).
  */
-import type { Price } from './estimate';
+import type { Price } from '#app/lib/ai/model/port';
+import { guessPrice } from './estimate';
+import { DEFAULT_MODELS } from './model-choice';
 
 const MILLION = 1_000_000;
 
@@ -15,3 +17,10 @@ export const LISTED_PRICES: ReadonlyMap<string, Price> = new Map([
   ['google/gemini-3.8-flash', { prompt: 0.825 / MILLION, completion: 4.125 / MILLION }],
   ['mistralai/mistral-5-flash', { prompt: 0.084 / MILLION, completion: 0.24 / MILLION }],
 ]);
+
+/** What a usual course costs at OpenRouter with the two models that we suggest. */
+export function suggestedCourseUsd(): number | null {
+  const { advanced, fast } = DEFAULT_MODELS;
+  const price = guessPrice({ advanced: LISTED_PRICES.get(advanced), fast: LISTED_PRICES.get(fast) }, 'course');
+  return price === null ? null : price.writerUsd + price.checkerUsd;
+}

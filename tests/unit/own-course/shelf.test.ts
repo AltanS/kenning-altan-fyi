@@ -39,7 +39,7 @@ describe('the shelf', () => {
       { title: 'Where something is', version: 1, parts: 2, origin: made, addedAt: NOW },
     ]);
     const { id, lang, explainIn, level, madeBy } = courses[1] ?? {};
-    assert.deepEqual({ id, lang, explainIn, level, madeBy: madeBy?.advanced }, { id: COURSE_ID, lang: 'tr', explainIn: 'en', level: 'A1', madeBy: 'a/writer' });
+    assert.deepEqual({ id, lang, explainIn, level, madeBy: madeBy?.advanced.model }, { id: COURSE_ID, lang: 'tr', explainIn: 'en', level: 'A1', madeBy: 'a/writer' });
   });
 
   it('gives a course back as it was saved, and null for one that is not here', async () => {

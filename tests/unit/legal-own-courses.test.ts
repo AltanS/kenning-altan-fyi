@@ -1,6 +1,6 @@
 /**
- * What the legal pages say about courses that a learner lets a model write, and
- * about courses that learners share.
+ * What the legal pages say about the language models of a learner, and about
+ * courses that learners share.
  *
  * TWO THINGS CAN GO WRONG WITHOUT A SOUND. The code changes and the sentence
  * stays: so the numbers, the companies and the reasons are compared with the code
@@ -16,9 +16,12 @@ import { createRoutesStub } from 'react-router';
 import { getTableConfig } from 'drizzle-orm/pg-core';
 import { createInstance } from 'i18next';
 
+import { createWireAdapter } from '#app/lib/ai/model/adapters/wire';
+import { startingCaps } from '#app/lib/ai/model/caps';
+import { dialectOf, DIALECTS } from '#app/lib/ai/model/port';
+import { BROWSER_SURROUNDINGS } from '#app/lib/ai/model/surroundings';
 import type { ExplainLang } from '#app/lib/lang';
 import { SHORT_LIST } from '#app/lib/own-course/model-choice';
-import { createOpenRouter } from '#app/lib/own-course/worker/openrouter';
 import { COURSE_LICENCE, COURSE_LIMITS } from '#app/lib/shared-courses/contract';
 import { DECISION_REASON_IDS } from '#app/lib/shared-courses/decision';
 import de from '#app/locales/de/legal.json';
@@ -117,19 +120,27 @@ describe('what the legal pages say about sharing', () => {
 interface Claim {
   claim: string;
   en: RegExp;
-  de: RegExp;
+  /** null while the German file still has the English sentence. Such a claim is counted as open, never as passed. */
+  de: RegExp | null;
 }
 
 /** What stands on the privacy page. */
 const PRIVACY_CLAIMS: readonly Claim[] = [
-  { claim: 'our server sees neither the wish nor the key', en: /sees neither your wish nor your key/, de: /sieht weder Ihren Wunsch noch Ihren Schlüssel/ },
-  { claim: 'the contract is with OpenRouter', en: /with OpenRouter, not with us/, de: /mit OpenRouter, nicht mit uns/ },
-  { claim: 'OpenRouter sees the IP address', en: /your key, your IP address/, de: /Ihren Schlüssel, Ihre IP-Adresse/ },
-  { claim: 'OpenRouter passes the texts on', en: /passes these texts on to the company whose model you chose/, de: /gibt diese Texte an die Firma weiter/ },
-  { claim: 'nothing goes to OpenRouter before the learner connects', en: /Before you connect, nothing goes to OpenRouter/, de: /Bevor Sie eine Verbindung herstellen, wird nichts an OpenRouter übermittelt/ },
-  { claim: 'a stored key can be read by a harmful script', en: /harmful script or extension could then read it/, de: /schädliches Skript oder eine Erweiterung könnte ihn dann lesen/ },
-  { claim: 'signing out deletes the key', en: /Signing out always deletes the key/, de: /löscht das Abmelden immer/ },
-  { claim: 'the key lives on at OpenRouter', en: /At OpenRouter the key stays valid until/, de: /Bei OpenRouter bleibt der Schlüssel gültig, bis/ },
+  { claim: 'our server sees neither the text nor the key', en: /sees neither what you write nor your key/, de: null },
+  { claim: 'a model on the device sends nothing', en: /run on your device, and what you write to them does not leave it/, de: null },
+  { claim: 'a model at home gets the text, and nobody else', en: /straight to the program that runs there.*neither to us nor to a provider/, de: null },
+  { claim: 'the contract is with the provider', en: /contract is with the provider, not with us/, de: null },
+  { claim: 'a provider sees the IP address', en: /your key, your IP address/, de: null },
+  { claim: 'the tutor sends what the learner writes, and facts about their learning', en: /your question, the word, sentence, or rule.*your level, the lessons you are at, up to 12 of your words.*last 14 days/, de: null },
+  { claim: 'a talk is sent line by line', en: /each line that you write/, de: null },
+  { claim: 'a wish is sent as it was typed', en: /your wish as you typed it/, de: null },
+  { claim: 'a provider can pass the texts on', en: /can pass your texts on to the company that runs the model/, de: null },
+  { claim: 'nothing goes to a provider before the learner connects', en: /Before you connect a provider, nothing goes to it/, de: null },
+  { claim: 'our access log can name the provider or the learner\'s own server', en: /can name your provider or your own server/, de: null },
+  { claim: 'a stored key can be read by a harmful script', en: /harmful script or extension could then read them/, de: null },
+  { claim: 'signing out deletes the keys', en: /Signing out always deletes the keys/, de: null },
+  { claim: 'the key lives on at the provider', en: /At the provider the key stays valid until/, de: null },
+  { claim: 'speech is recognised on the device or not at all', en: /Your voice does not leave the device, and the app stores no recording/, de: null },
   { claim: 'a course is copied with an account', en: /the courses that you made or added, and your answers/, de: /die Kurse, die Sie erstellt oder hinzugefügt haben, sowie Ihre Antworten/ },
   { claim: 'the address of an opened course is in the access log', en: /address of a course that you open stands in the access log together with your IP address/, de: /Adresse eines Kurses, den Sie öffnen, steht aber zusammen mit Ihrer IP-Adresse im Zugriffsprotokoll/ },
   { claim: 'a report names nobody', en: /The form sends no name, no email address, and no account/, de: /Das Formular sendet keinen Namen, keine E-Mail-Adresse und kein Konto/ },
@@ -137,23 +148,33 @@ const PRIVACY_CLAIMS: readonly Claim[] = [
 ];
 
 const TERMS_CLAIMS: readonly Claim[] = [
-  { claim: 'a course of a learner can be wrong', en: /can contain wrong rules and wrong answers/, de: /kann falsche Regeln und falsche Antworten enthalten/ },
-  { claim: 'the learner pays OpenRouter', en: /You pay OpenRouter for the models/, de: /Für die Modelle bezahlen Sie OpenRouter/ },
+  { claim: 'a course of a learner can be wrong', en: /can contain wrong rules and wrong answers/, de: null },
+  { claim: 'the learner pays the provider', en: /You pay the provider for its models/, de: null },
+  { claim: 'the limit of a course does not hold for the tutor', en: /This limit does not hold for the tutor/, de: null },
+  { claim: 'an answer of the tutor can be wrong', en: /What a model writes can be wrong/, de: null },
   { claim: 'we do not vouch for the language of others', en: /do not vouch for the language/, de: /Für die Sprache stehen wir nicht ein/ },
   { claim: 'a notice gets an answer', en: /confirm that we have it\. We tell you what we decide/, de: /bestätigen dann, dass wir Ihre Nachricht haben\. Wir teilen Ihnen mit, was wir entscheiden/ },
   { claim: 'the contact point has its articles', en: /Articles 11 and 12 of the EU Digital Services Act \(Regulation \(EU\) 2022\/2065\)/, de: /Art\. 11 und 12 des Gesetzes über digitale Dienste der EU \(Verordnung \(EU\) 2022\/2065\)/ },
 ];
 
-describe('what the pages say about courses of learners', () => {
+const SURROUNDINGS = { ...BROWSER_SURROUNDINGS, isOnline: () => true, permission: () => Promise.resolve('unknown' as const) };
+
+const CLOUD_NAMES = { anthropic: 'Anthropic', google: 'Google', mistral: 'Mistral', openai: 'OpenAI', openrouter: 'OpenRouter' };
+
+function checkClaims({ page, name, claims, language }: { page: string; name: string; claims: readonly Claim[]; language: ExplainLang }): void {
+  for (const { claim, [language]: pattern } of claims) {
+    const title = `${name}, ${language}: ${claim}`;
+    if (pattern === null) it.todo(title);
+    if (pattern !== null) it(title, () => assert.match(page, pattern));
+  }
+}
+
+describe('what the pages say about models and courses of learners', () => {
   for (const language of LANGUAGES) {
     const privacyPage = privacyIn(language);
     const termsPage = termsIn(language);
-    for (const claim of PRIVACY_CLAIMS) {
-      it(`privacy, ${language}: ${claim.claim}`, () => assert.match(privacyPage, claim[language]));
-    }
-    for (const claim of TERMS_CLAIMS) {
-      it(`terms, ${language}: ${claim.claim}`, () => assert.match(termsPage, claim[language]));
-    }
+    checkClaims({ page: privacyPage, name: 'privacy', claims: PRIVACY_CLAIMS, language });
+    checkClaims({ page: termsPage, name: 'terms', claims: TERMS_CLAIMS, language });
 
     it(`fills every place, and gives the address for notices: ${language}`, () => {
       assert.doesNotMatch(privacyPage + termsPage, /\{\{|privacy\.s\d|terms\.s\d/);
@@ -162,11 +183,23 @@ describe('what the pages say about courses of learners', () => {
     });
   }
 
-  it('names the companies of the models that we suggest', () => {
-    const companies = { anthropic: 'Anthropic', openai: 'OpenAI', google: 'Google', mistralai: 'Mistral' };
-    const suggested = new Set([...SHORT_LIST.advanced, ...SHORT_LIST.fast].map(({ id }) => id.split('/')[0]));
-    assert.deepEqual(suggested, new Set(Object.keys(companies)));
-    for (const name of Object.values(companies)) for (const { privacy } of [en, de]) assert.ok(privacy.s11Body3.includes(name), name);
+  it('name the providers as examples, and never one of them alone', () => {
+    const names = Object.values(CLOUD_NAMES);
+    // The old app is over: its two companies are a fact and no choice of the learner.
+    const old = /old app|alten? App/;
+    for (const { privacy, terms } of [en, de]) {
+      const sentences = Object.values({ ...privacy, ...terms }).flatMap((text) => text.split(/(?<=[.:]) /u));
+      const named = sentences.filter((sentence) => !old.test(sentence)).map((sentence) => names.filter((name) => sentence.includes(name)));
+      assert.deepEqual(named.filter((found) => found.length === 1), []);
+      assert.ok(named.some((found) => found.length === names.length), 'the example list has all of them');
+    }
+  });
+
+  it('knows every provider that the app offers', () => {
+    const offered = DIALECTS.filter(({ place }) => place === 'cloud').map(({ provider }) => provider);
+    assert.deepEqual(offered.toSorted(), Object.keys(CLOUD_NAMES).toSorted());
+    const suggested = [...SHORT_LIST.advanced, ...SHORT_LIST.fast].map(({ id }) => id.split('/')[0] ?? '');
+    for (const company of suggested) assert.ok(company.replace('mistralai', 'mistral') in CLOUD_NAMES, company);
   });
 });
 
@@ -191,30 +224,30 @@ function endOf({ foreignKeys }: Table, column: string): string | undefined {
 
 /** Each sentence of the pages is true only while the code is as it is here. Whoever has to change a line reads the page. */
 describe('the code behind the sentences', () => {
-  it('asks OpenRouter for providers that collect nothing, and for the prices without a key', async () => {
+  it('asks the one provider that lets us ask for it for companies that collect nothing', async () => {
     const sent: RequestInit[] = [];
-    const router = createOpenRouter(async (_address, init) => {
-      sent.push(init ?? {});
-      return new Response('{}');
+    const dialect = dialectOf('openrouter');
+    const adapter = createWireAdapter({
+      send: async (_address, init) => {
+        sent.push(init ?? {});
+        return new Response('{}');
+      },
+      dialect,
+      place: dialect.place,
+      baseUrl: dialect.baseUrl ?? '',
+      readKey: () => 'sk-test',
+      surroundings: SURROUNDINGS,
     });
-    const prompt = { system: 's', user: 'u' };
-    await router.ask(
-      { step: 'plan', model: 'a/writer', schema: { type: 'object' }, prompt, effort: 'medium', maxTokens: 1 },
-      { key: 'sk-test', signal: new AbortController().signal },
-    );
-    await router.prices();
+    const info = { id: 'a/writer', name: null, caps: startingCaps(dialect), capsFrom: 'default', price: null, priceFrom: 'unknown' } as const;
+    await adapter.ask({ info, request: { purpose: 'test', system: 's', messages: [{ role: 'user', content: 'u' }], maxTokens: 1, thinking: 'off' } });
 
-    const [question, prices] = sent;
-    assert.match(String(question?.body), /"data_collection":"deny"/);
-    assert.equal(question?.credentials, 'omit');
-    assert.equal(prices?.credentials, 'omit');
-    assert.equal(prices?.headers, undefined);
-    assert.equal(prices?.body, undefined);
+    assert.match(String(sent[0]?.body), /"data_collection":"deny"/);
+    assert.equal(sent[0]?.credentials, 'omit');
   });
 
-  it('forgets the key at sign-out before it looks at what happens to the words', () => {
+  it('forgets the keys at sign-out before it looks at what happens to the words', () => {
     const [, action = ''] = read('app/routes/sign-out.tsx').split('export async function clientAction');
-    const forgets = action.indexOf('await forgetKey()');
+    const forgets = action.indexOf('await forgetKeys()');
     assert.ok(forgets > 0);
     assert.ok(forgets < action.indexOf('deletion.success ?'));
   });

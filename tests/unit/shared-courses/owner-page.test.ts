@@ -80,7 +80,15 @@ function leavesOf(value: JsonValue, path: string[] = []): Leaf[] {
 }
 
 /** Names that only the code reads. What they stand for is on the page: a place, a sentence, the version, the address. */
-const NAMES = new Set(['schema', 'kind', 'id', 'parts.id', 'parts.items.id', 'parts.mistakes.id', 'parts.items.wrong.mistake']);
+const NAMES = new Set([
+  'schema',
+  'kind',
+  'id',
+  'parts.id',
+  'parts.items.id',
+  'parts.mistakes.id',
+  'parts.items.wrong.mistake',
+]);
 
 /** What the page says instead of the value. A field that is no text must stand here, or the case below fails. */
 const IN_OTHER_WORDS: ReadonlyMap<string, string> = new Map([
@@ -89,6 +97,8 @@ const IN_OTHER_WORDS: ReadonlyMap<string, string> = new Map([
   ['explainIn en', 'explained in English'],
   ['rough true', 'The author says that it has some.'],
   ['from.version 41', 'version 41'],
+  ['madeBy.advanced.via openrouter', 'vendor/writer (OpenRouter)'],
+  ['madeBy.fast.via openrouter', 'other/reader (OpenRouter)'],
   ['madeBy.how paste', 'Pasted from a chat'],
   ['madeBy.promptVersion 42', 'prompt 42'],
   ['madeBy.day 2026-11-05', '5 November 2026'],

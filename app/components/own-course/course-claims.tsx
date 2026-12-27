@@ -9,7 +9,6 @@ import type { OwnCourse } from '#app/lib/own-course/format';
 import { solvedWords, writtenWords } from '#app/components/shared-courses/writer-words';
 import { courseCounts } from '#app/lib/shared-courses/course-facts';
 import { formatDay } from '#app/lib/shared-courses/format-day';
-import { writerSchema } from '#app/lib/shared-courses/writer';
 
 export interface CourseClaimsProps {
   course: OwnCourse;
@@ -28,8 +27,8 @@ export function CourseClaims({ course, isMadeHere, readBy, rough }: CourseClaims
   const { t, i18n } = useTranslation(['own', 'tutor']);
   const { madeBy, checked, lang } = course;
   const day = formatDay(madeBy.day, { uiLanguage: i18n.language, withYear: true });
-  const writer = writerSchema.parse(madeBy.advanced);
-  const solver = madeBy.fast === null || !checked.checks.includes('solved') ? null : writerSchema.parse(madeBy.fast);
+  const writer = madeBy.advanced;
+  const solver = checked.checks.includes('solved') ? madeBy.fast : null;
 
   const sentences = [
     // A pasted answer, a file and a course by others can claim any model, so that is called a claim.

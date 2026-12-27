@@ -5,8 +5,8 @@ import { setTimeout as pause } from 'node:timers/promises';
 
 import { linkGate, type GatedConnection } from '#app/lib/ai/model/gate-link';
 import type { GateHostPorts } from '#app/lib/ai/model/gate-host';
-import type { AskRequest, AskResult } from '#app/lib/ai/model/port';
-import { answered, ASK, channelTo, fakeAdapter, GOOD_CHECK, memoryKeys, unanswered } from './gate-fakes';
+import type { AskResult } from '#app/lib/ai/model/port';
+import { answered, ASK, channelTo, fakeAdapter, GOOD_CHECK, infoOf, memoryKeys, unanswered } from './gate-fakes';
 
 const CONNECTION: GatedConnection = { id: 'c1', provider: 'openrouter', baseUrl: 'https://openrouter.ai/api/v1', target: 'openrouter' };
 const { stream: _stream, ...REQUEST } = ASK;
@@ -18,7 +18,7 @@ function link(ports: Partial<GateHostPorts> = {}) {
 
 /** Never answers, until it is stopped. */
 const waiting = fakeAdapter({
-  ask: (_model, { signal }: AskRequest) => new Promise<AskResult>((resolve) => signal?.addEventListener('abort', () => resolve(unanswered('stopped')))),
+  ask: ({ request: { signal } }) => new Promise<AskResult>((resolve) => signal?.addEventListener('abort', () => resolve(unanswered('stopped')))),
 });
 
 describe('the link to a gate', () => {
@@ -26,22 +26,22 @@ describe('the link to a gate', () => {
     const { gate, channels } = link();
     assert.deepEqual([gate.state(), channels.length], [null, 0]);
     assert.deepEqual(await gate.giveKey('sk-1', { stay: false }), GOOD_CHECK);
-    assert.deepEqual(await gate.ask('m', REQUEST), answered('Guten Tag'));
+    assert.deepEqual(await gate.ask(infoOf('m'), REQUEST), answered('Guten Tag'));
     assert.equal(channels.length, 1);
     assert.equal(gate.state()?.hasKey, true);
   });
 
   it('gives each answer to the one who asked, and streams to it', async () => {
     const echo = fakeAdapter({
-      ask: async (model, { onDelta }) => {
-        await pause(model === 'slow' ? 10 : 1);
-        onDelta?.(model);
-        return answered(model);
+      ask: async ({ info: { id }, request: { onDelta } }) => {
+        await pause(id === 'slow' ? 10 : 1);
+        onDelta?.(id);
+        return answered(id);
       },
     });
     const { gate } = link({ keysIn: () => memoryKeys({ c1: 'sk' }).store, makeAdapter: echo.makeAdapter });
     const heard: string[] = [];
-    const answers = await Promise.all([gate.ask('slow', { ...REQUEST, onDelta: (text) => heard.push(text) }), gate.ask('quick', REQUEST)]);
+    const answers = await Promise.all([gate.ask(infoOf('slow'), { ...REQUEST, onDelta: (text) => heard.push(text) }), gate.ask(infoOf('quick'), REQUEST)]);
     assert.deepEqual(answers, [answered('slow'), answered('quick')]);
     assert.deepEqual(heard, ['slow']);
   });
@@ -49,16 +49,16 @@ describe('the link to a gate', () => {
   it('stops a question with the signal of the caller', async () => {
     const { gate } = link({ keysIn: () => memoryKeys({ c1: 'sk' }).store, makeAdapter: waiting.makeAdapter });
     const controller = new AbortController();
-    const answer = gate.ask('m', { ...REQUEST, signal: controller.signal });
+    const answer = gate.ask(infoOf('m'), { ...REQUEST, signal: controller.signal });
     await pause(5);
     controller.abort();
     assert.deepEqual(await answer, unanswered('stopped'));
-    assert.deepEqual(await gate.ask('m', { ...REQUEST, signal: controller.signal }), unanswered('stopped'));
+    assert.deepEqual(await gate.ask(infoOf('m'), { ...REQUEST, signal: controller.signal }), unanswered('stopped'));
   });
 
   it('answers whoever waits when the gate breaks, and starts a new one for the next call', async () => {
     const { gate, channels } = link({ keysIn: () => memoryKeys({ c1: 'sk' }).store, makeAdapter: waiting.makeAdapter });
-    const answer = gate.ask('m', REQUEST);
+    const answer = gate.ask(infoOf('m'), REQUEST);
     await pause(5);
     channels[0]?.break();
     assert.deepEqual(await answer, { ...unanswered('failed'), mayHaveRun: true });

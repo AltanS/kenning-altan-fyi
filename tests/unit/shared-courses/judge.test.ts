@@ -172,7 +172,7 @@ describe('a shared course', () => {
   it('is the same course under another id, version, day and model', async () => {
     const course = sampleCourse();
     const hash = await hashOf(course);
-    const renamed = { ...course, id: sampleCourse().id, version: 7, madeBy: { ...course.madeBy, advanced: 'else', day: '2027-01-01' }, checked: { ...course.checked, changed: 5 } };
+    const renamed = { ...course, id: sampleCourse().id, version: 7, madeBy: { ...course.madeBy, advanced: { via: null, model: 'else' }, day: '2027-01-01' }, checked: { ...course.checked, changed: 5 } };
     assert.equal(await hashOf(renamed), hash);
     assert.equal(await hashOf({ ...course, title: `  ${course.title} ` }), hash);
     assert.notEqual(await hashOf({ ...course, goal: 'Say where things are.' }), hash);

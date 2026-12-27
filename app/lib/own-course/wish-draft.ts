@@ -1,6 +1,6 @@
 /**
  * The wish as far as the learner has typed it. It lives as long as the tab, so it is still there after the
- * sign-in at OpenRouter, after a look at Settings and after a reload.
+ * sign-in at a provider, after a look at Settings and after a reload.
  */
 import { z } from 'zod';
 
@@ -15,13 +15,15 @@ const draftSchema = z.object({
   lang: z.enum(LANGS).nullable(),
   explainIn: z.enum(EXPLAIN_LANGS).nullable(),
   level: z.enum(LEVELS).nullable(),
+  /** null: nobody asked for a length, so it is a whole course. */
+  size: z.enum(['course', 'lesson']).nullable().default(null),
   /** The learner is on the way without an account: copy the prompt, paste the answer. */
   isPasting: z.boolean(),
 });
 
 export type WishDraft = z.infer<typeof draftSchema>;
 
-export const EMPTY_DRAFT: WishDraft = { request: '', lang: null, explainIn: null, level: null, isPasting: false };
+export const EMPTY_DRAFT: WishDraft = { request: '', lang: null, explainIn: null, level: null, size: null, isPasting: false };
 
 let draft: WishDraft | null = null;
 const listeners = new Set<() => void>();
