@@ -4,7 +4,7 @@
  * the page.
  *
  * Every `metaTitle` key in the catalogs names the PAGE and only the page, so
- * before `documentTitle` existed the whole app served titles like `Lists` and
+ * before `documentTitle` existed the whole app served titles like `Settings` and
  * `Übersetzen` with the product name nowhere in the document. That is not a
  * typecheck failure and not a render failure, so nothing caught it: the page
  * was correct, it was just anonymous.
@@ -29,16 +29,16 @@ import { documentTitle, metaTitle } from '../../app/i18n/meta-title';
 
 describe('documentTitle', () => {
   it('puts the product name after the page name', () => {
-    const pageName = metaTitle('en', 'lists.metaTitle');
-    assert.equal(documentTitle('en', 'lists.metaTitle'), `${pageName} · ${APP_NAME}`);
+    const pageName = metaTitle('en', 'settings.metaTitle');
+    assert.equal(documentTitle('en', 'settings.metaTitle'), `${pageName} · ${APP_NAME}`);
   });
 
   it('leads with the page name, because a tab truncates from the right', () => {
     // Two tabs are told apart by the half that survives truncation, so the
     // page name has to be the half that comes first.
-    const title = documentTitle('en', 'lists.metaTitle');
+    const title = documentTitle('en', 'settings.metaTitle');
     assert.ok(
-      title.indexOf(metaTitle('en', 'lists.metaTitle')) < title.indexOf(APP_NAME),
+      title.indexOf(metaTitle('en', 'settings.metaTitle')) < title.indexOf(APP_NAME),
       `page name should precede the product name, got: ${title}`,
     );
   });
@@ -46,15 +46,15 @@ describe('documentTitle', () => {
   it('does not translate the product name', () => {
     // APP_NAME is a proper noun. A German title still ends in the same word.
     assert.ok(
-      documentTitle('de', 'lists.metaTitle').endsWith(`· ${APP_NAME}`),
-      `German title should end in the untranslated product name, got: ${documentTitle('de', 'lists.metaTitle')}`,
+      documentTitle('de', 'settings.metaTitle').endsWith(`· ${APP_NAME}`),
+      `German title should end in the untranslated product name, got: ${documentTitle('de', 'settings.metaTitle')}`,
     );
   });
 
   it('still translates the page name itself', () => {
     // Otherwise the suffix could be hiding a title that stopped translating.
-    assert.notEqual(metaTitle('de', 'lists.metaTitle'), metaTitle('en', 'lists.metaTitle'));
-    assert.notEqual(documentTitle('de', 'lists.metaTitle'), documentTitle('en', 'lists.metaTitle'));
+    assert.notEqual(metaTitle('de', 'settings.metaTitle'), metaTitle('en', 'settings.metaTitle'));
+    assert.notEqual(documentTitle('de', 'settings.metaTitle'), documentTitle('en', 'settings.metaTitle'));
   });
 
   it('carries the brand across namespaces, not just `common`', () => {

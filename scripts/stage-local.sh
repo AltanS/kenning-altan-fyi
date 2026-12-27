@@ -3,19 +3,13 @@
 # Bring up a complete local instance of kenning.altan.fyi, from nothing.
 #
 # WHAT "COMPLETE" MEANS HERE, AND WHY IT TAKES A SCRIPT
-#   Three separate things have to be true before this app answers a single
-#   query, and each one used to be a paragraph of a README that somebody had to
-#   read and follow by hand:
+#   Two things have to be true before somebody can sign in:
 #
-#     1. the schema exists          -> drizzle migrations
-#     2. the dictionary has rows    -> the checked-in seed dump
-#     3. an account exists AND its email is verified -> drizzle/seed.ts
+#     1. the schema exists                            -> drizzle migrations
+#     2. an account exists AND its email is verified  -> drizzle/seed.ts
 #
-#   Miss the third and the app looks broken rather than empty. The main screen
-#   is gated: any non-empty query redirects a signed-out visitor to /sign-in,
-#   and the ordinary way to verify an address is to click a link in a mailed
-#   message, which no laptop with no mail transport can do. So a developer who
-#   ran only the migrations gets a working sign-in page and nothing behind it.
+#   The app itself runs without an account. But a new account is made with a
+#   link in a mail, and a laptop with no mail transport cannot get one.
 #
 # WHERE THE DATABASE IS
 #   The workspace's shared Postgres container, from ~/projects/docker-compose.yml,
@@ -24,8 +18,8 @@
 #   tear down. It checks that the container is running and says how to start it.
 #
 # IT IS SAFE TO RUN TWICE. Every step is idempotent: the migrations skip what
-# is applied, the dictionary restore truncates before it loads, and the account
-# seed updates the row it finds. Re-run it whenever the local database drifts.
+# is applied, and the account seed updates the rows it finds. Re-run it
+# whenever the local database drifts.
 #
 # Usage: scripts/stage-local.sh [--fresh]
 #   --fresh  drop and recreate the database first, for a true clean slate.
@@ -65,11 +59,7 @@ DB_PORT="${DB_PORT:-5433}"
 DB_USER="${DB_USER:-postgres}"
 DB_NAME="${DB_NAME:-translate_altan_fyi}"
 DB_PASSWORD="${DB_PASSWORD:-postgres}"
-CONTAINER="${DICTIONARY_PG_CONTAINER:-projects-postgres-1}"
-
-# The newest dump in the repo root, rather than a pinned filename: the seed is
-# re-cut from time to time and a hardcoded date rots the moment it is.
-SEED_DUMP="${SEED_DUMP:-$(ls -1t dictionary-seed-*.dump 2>/dev/null | head -1)}"
+CONTAINER="${PG_CONTAINER:-projects-postgres-1}"
 
 step() { printf '\n\033[1m==> %s\033[0m\n' "$1"; }
 
@@ -87,10 +77,6 @@ psql_postgres() {
   docker exec -e PGPASSWORD="$DB_PASSWORD" "$CONTAINER" \
     psql -v ON_ERROR_STOP=1 --username="$DB_USER" --dbname=postgres "$@"
 }
-psql_app() {
-  docker exec -e PGPASSWORD="$DB_PASSWORD" "$CONTAINER" \
-    psql -v ON_ERROR_STOP=1 --username="$DB_USER" --dbname="$DB_NAME" "$@"
-}
 
 # ---------------------------------------------------------------------------
 step "the database"
@@ -102,8 +88,8 @@ if [ "$FRESH" = "1" ]; then
     read -r CONFIRM
     if [ "$CONFIRM" != "$DB_NAME" ]; then echo "  not confirmed, nothing dropped" >&2; exit 1; fi
   fi
-  # Sessions are terminated first: DROP DATABASE fails while a dev server or a
-  # worker still holds a pooled connection, and both are ordinary to have open.
+  # Sessions are terminated first: DROP DATABASE fails while a dev
+  # server still holds a pooled connection, which is ordinary to have open.
   psql_postgres -c "SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = '$DB_NAME' AND pid <> pg_backend_pid();" >/dev/null
   psql_postgres -c "DROP DATABASE IF EXISTS $DB_NAME;"
 fi
@@ -121,33 +107,9 @@ step "schema migrations"
 toolbox run -c ts-dev env $TB_ENV pnpm drizzle:migrate
 
 # ---------------------------------------------------------------------------
-step "the dictionary"
-# ---------------------------------------------------------------------------
-# Counted rather than assumed. A migrated database is not an empty one here:
-# migration 0007 seeds one `sources` row, so "did the restore run" cannot be
-# answered by asking whether the table has anything in it. Headwords can.
-HEADWORDS=$(psql_app -tAc "SELECT count(*) FROM headwords;" | tr -d '[:space:]')
-if [ "$HEADWORDS" -gt 0 ]; then
-  echo "  $HEADWORDS headwords already loaded, skipping the restore"
-  echo "  (delete them, or pass --fresh, to reload from the dump)"
-elif [ -z "$SEED_DUMP" ]; then
-  echo "  no dictionary-seed-*.dump in the repo root, skipping" >&2
-  echo "  the app will run, but every lookup will find nothing." >&2
-else
-  echo "  restoring $SEED_DUMP"
-  DB_HOST="$DB_HOST" DB_PORT="$DB_PORT" DB_USER="$DB_USER" DB_NAME="$DB_NAME" \
-    DB_PASSWORD="$DB_PASSWORD" scripts/dictionary-restore.sh --truncate-first "$SEED_DUMP"
-fi
-
-# ---------------------------------------------------------------------------
-step "the developer account"
+step "the developer accounts"
 # ---------------------------------------------------------------------------
 # shellcheck disable=SC2086
 toolbox run -c ts-dev env $TB_ENV pnpm drizzle:seed
-
-# ---------------------------------------------------------------------------
-step "what is loaded"
-# ---------------------------------------------------------------------------
-psql_app -c "SELECT language_code AS lang, count(*) AS headwords FROM headwords GROUP BY 1 ORDER BY 2 DESC;"
 
 printf '\n\033[1mReady.\033[0m Start the app with:\n\n    toolbox run -c ts-dev pnpm dev\n\n'

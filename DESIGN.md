@@ -44,9 +44,7 @@ build.
 
 1. **Neutrals carry everything, the amber carries the action.** Almost every
    element is a pure neutral. Reserve the amber for elements that need user focus: the
-   primary button, the active nav item, the focus ring, links, and the single
-   hero card on a screen where one exists. Not every screen has one: the
-   translator surface in section 3 deliberately has no brand wash at all.
+   primary button and a pressed control. No screen has a hero card.
 2. **The word is the subject.** Treat a search result as writing, not as a data
    row. Format text with care: set a readable line width, add generous line
    spacing, and maintain clear contrast between the translation, the
@@ -61,10 +59,10 @@ build.
 5. **Soft but dense.** Combine generous corner curves, subtle shadows, and
    compact data density.
 6. **A control that names the data must name the data that was USED.** Where the
-   server resolves, repairs or detects a value, the control shows the resolved
+   app resolves, repairs or detects a value, the control shows the resolved
    value, never the one the reader asked for. The language bar rendered the
-   requested target `Deutsch` over results the server had already redirected
-   into English, and every result link on the same page said `to=en`. Nothing on
+   requested target `Deutsch` over results that were already in English, and
+   every result link on the same page said `to=en`. Nothing on
    screen looked broken, which is what makes this class of bug expensive. If a
    label and a query can be taken from two different values, they eventually
    will be, so take both from one.
@@ -139,8 +137,7 @@ changed the text colour now change the underline instead. Any NEW link follows
 the same rule: underline at rest, or a shape the reader can see without hue.
 
 **The mark's coral is no longer a token.** `--brand-2` had one job, the middle
-stop of `.surface-brand`, and a monochrome palette has no room for a second hue
-in a wash. The three washes are amber only. The mark still draws its coral card
+stop of a wash, and a monochrome palette has no room for a second hue in a wash. The mark still draws its coral card
 as a literal in `kenning-mark.tsx`, because a mark is artwork and never reads a
 UI token, so the logo is unchanged.
 
@@ -177,33 +174,20 @@ distinguished by hue alone, and never put a `--warning` fill next to a
 `--primary` one.
 
 **`--brand-1` is not a second primary.** It is the drawn amber at full strength
-and it has one job: the stops of the three washes below. It carries no text, no
-control, no state and no meaning, which is why full strength is safe: every wash
-puts it under 0.22 alpha, where contrast does not apply. `--brand-1` and
+and it has one job: the stops of the wash below. It carries no text, no control,
+no state and no meaning, which is why full strength is safe: the wash puts it
+under 0.15 alpha, where contrast does not apply. `--brand-1` and
 `--primary` hold the same value today and are still separate tokens. One is a
 wash, the other is a control surface, and a future control-contrast fix must not
-repaint the washes with it.
+repaint the wash with it.
 
-**Brand discipline.** Every neutral in the app is untinted. Limit saturated
-brand surfaces strictly. Only three utilities in `app.css` apply one.
-Each uses an `hsl(var(--brand-1) / ...)` gradient, never a raw literal value:
+**Brand discipline.** Every neutral in the app is untinted. There is one saturated
+surface, `.surface-brand-soft` in `app.css`: a gradient over
+`hsl(var(--brand-1) / ...)`, paired with `border-dashed`. Only the offline screen
+uses it. Cards, rows and inputs use `bg-card` and never take a brand fill, and
+there is no hero card on any screen.
 
-- `.surface-brand` styles the ONE hero card on a screen. Use it once per screen,
-  never twice. It is amber at three alphas, so it reads as tinted paper.
-- `.surface-brand-soft` styles empty-state panels, paired with `border-dashed`.
-- `.brand-glow` styles backdrops behind hero elements only.
-
-Other components use `bg-card`. Standard cards, list rows, and inputs never take
-a brand fill.
-
-**One hero per screen, named:** The translator screen uses no hero at all, and
-carries no `.surface-brand` element: its two cards match each other, which
-section 3 explains. The Lists view uses its empty state panel, and once lists
-exist, it uses no hero either. History also uses no hero. Placing a second
-`.surface-brand` on any screen is a bug.
-
-**Where the brand shows up outside a hero**, use only these token-based
-treatments:
+**Where the brand shows up otherwise**, use only these token-based treatments:
 
 | Surface                          | Treatment                                                                            |
 | -------------------------------- | ------------------------------------------------------------------------------------ |
@@ -225,62 +209,21 @@ through the M186 blue repalette and was only caught when this palette landed.
 
 ## 3. Surfaces
 
-Build all UI from these five surfaces. To introduce a sixth surface, define it
-here first.
+Build all UI from these surfaces. To introduce another one, define it here first.
 
-**Translator surface.** The `/translate` screen, which the index `/` also
-renders. It replaced the old search hero card, and the three rules below are the
-whole recipe. Read them before changing anything on this screen.
+**Translate page.** One column at every width, `mx-auto max-w-2xl`: the language
+bar, the input card, the answer, and below them the page of the day. There is no
+second column at any breakpoint. A two-column grid stood here once. It left half of
+a desktop first visit empty, and it asked the language bar to line its edges up with
+a grid the bar was not a cell of.
 
-*One column, at every width.* The language bar, then the input card, then the
-answer card, stacked, all exactly the same width inside `mx-auto max-w-2xl`.
-There is no second column at any breakpoint. A two-column grid stood here until
-the relayout and it must not come back. It left half of a desktop first visit
-empty, and it asked the language bar to line its edges up with a grid the bar
-was not a cell of, which is not a thing a layout can do.
+*The input card* is `rounded-2xl border bg-card p-5`. The focus ring goes around the
+card and not around the field in it.
 
-*The two cards are identical.* Both are `rounded-2xl border p-5`, and neither
-carries a brand wash. The input card used to carry `.surface-brand` while the
-answer card did not, which on a phone made a question and its answer read as two
-different kinds of object. They match on purpose, so the pair reads as one
-control and the reply it produced. This screen has no `.surface-brand` element
-at all, and it is not a hero.
-
-*The language bar is a three-cell grid,* `grid-cols-[1fr_auto_1fr]`: source
-select, swap button, target select, with each select at `w-full`. It is not a
-flex row, and `flex-wrap` is banned here. A wrapping flex row made the two
-halves equal only by coincidence, sat each select 14px out of line with the card
-beneath it, and dropped the target select onto its own line as the viewport
-narrowed. A grid makes the halves equal by construction and can never wrap.
-
-Both selects and the swap button carry a 44px minimum tap height, and the submit
-button is full width below `sm`. This screen is used one-handed on a phone more
-than anywhere else in the product.
-
-**Entry card** (a word or phrase and its translation). Use `rounded-lg border
-bg-card shadow-sm` and `hover:shadow-md hover:border-primary/40 transition-all
-duration-200`. Arrange child elements in this order: the source term in
-`font-mono text-lg font-semibold tracking-tight`, the translation at `text-base`
-and also in `font-mono`, the explanation at `text-sm text-muted-foreground` in
-the sans face, and the examples. The term and its translation are the only
-monospaced text on the card. See section 4. Place sense
-chips directly below the title. Render them as a row of `rounded-full
-bg-primary/10 px-2 py-0.5 text-xs text-brand-ink` pills, one per word meaning. A
-chip acts as both a filter and a label, so always explain the sense elsewhere on
-the card too.
-
-**List row.** This surface represents a saved word inside a list. Apply `flex
-items-center gap-3 rounded-lg px-3 py-2`. Render the term with `text-sm
-font-medium` and the translation with `text-sm text-muted-foreground truncate`.
-Both stay in `font-sans`: the monospaced treatment in section 4 is for the word
-being looked at, not for every row that names one.
-Apply the row hover tokens from the table above. Separate rows using their hover
-states and hairline borders. Never use a left border accent.
-
-**History row.** Use the same base structure as a list row. Add a right-aligned
-relative timestamp with `text-xs text-muted-foreground tabular-nums`. History
-lists are chronological and repeat often. Keep them visual-light: omit the card
-container and shadow, and render simple rows on the page.
+*The language bar is a three-cell grid:* source, swap button, target. It is not a
+flex row, and `flex-wrap` is banned here. A grid can never wrap, and its cells keep
+their place while a label changes. Selects, swap button and submit button are 44px
+high, because this page is used with one hand on a phone.
 
 **Page entry.** A looked-up text on the translate page and in the notebook. It
 is a ruled row, not a card: `border-t`, no radius, no fill, at least 56px high.
@@ -294,8 +237,8 @@ a pressed control: `bg-primary text-primary-foreground`. One word is open per
 line. The word note below is `bg-muted rounded-lg p-4` without a border.
 
 *Two rules are stricter on Translate, Practice and Notebook.* There is no
-`.surface-brand` and no `.surface-brand-soft` anywhere, and an empty state is
-three ruled lines instead of a dashed panel. Block headings are sentence case at
+`.surface-brand-soft` anywhere, and an empty state is three ruled lines instead of
+a dashed panel. Block headings are sentence case at
 14px semibold, not the 11px capitals of section 2, because a heading here often
 holds a date or a rule name.
 
@@ -305,32 +248,29 @@ holds a date or a rule name.
 
 - **Body font: Inter Variable (`font-sans`) on `<body>`.** Inter serves as the
   voice for UI text and prose.
-- **`font-mono` for technical strings**: device and model ids, workflow ids,
-  phonetic transcriptions, and code blocks. Victor Mono Variable is the face.
+- **`font-mono` for technical strings**: device and model ids, phonetic
+  transcriptions, and code blocks. Victor Mono Variable is the face.
 - **`font-mono` for the word under examination, and for its translation.** This
   is a separate rule from the technical-string one above, and it is scoped
-  narrowly. It applies to the term and its translation in: the Entry card
-  (`search-results.tsx`), `SearchResults`, `PhraseResults`, `DidYouMean`'s
-  suggestion, and the translation chips in the generated-notes panel, which the
-  entry page and the search screen's output pane both render. It does NOT apply
-  to list rows or history rows, which stay in `font-sans`: a saved row is a
-  place in a collection, and the mono face is reserved for the word being looked
-  at right now. It also does not apply to a gloss, an explanation, a usage note
-  or an example sentence, which are prose ABOUT a word rather than the word.
+  narrowly: the line under study, the opened word with its meanings, and the
+  exercises. It does NOT apply to closed rows of the notebook, which stay in
+  `font-sans`: a saved row is a place in a collection, and the mono face is
+  reserved for the word being looked at right now. It also does not apply to a
+  gloss, an explanation, a usage note or an example sentence, which are prose
+  ABOUT a word rather than the word.
 - **Ink line.** An answer the reader writes stands on a 2px ink rule in
   `font-mono`, without a box.
 - **The display face never sets text in a learned language.** The shipped
   Bricolage subset has no ş, ğ or İ, so a Turkish word would fall back in the
   middle of a line. Such text is `font-mono` or `font-sans`, and it carries
   `lang`.
-- **Topic rooms: only the headword is monospaced.** The term in the learned
-  language, with its article, takes `font-mono`. Translations, notes, rule titles
+- **Notes from an old topic room: only the headword is monospaced.** The term in
+  the learned language, with its article, takes `font-mono`. Translations, notes, rule titles
   and every other line the room writes in the explanation language stay in
   `font-sans`. Sentences, examples and their translations are at least
   `text-base`.
 - **Display face: Bricolage Grotesque (`font-display`)**, self-hosted in
-  `public/fonts/`. Use it for the wordmark, page titles, and card titles. This
-  adds brand character to views past the hero card. It is a grotesque, not a
+  `public/fonts/`. Use it for the wordmark, page titles, and card titles. It is a grotesque, not a
   serif: the display serif this product used to carry is the face openplate
   carries in the same role, and a display sans over monospaced headwords reads
   as a tool rather than as a storybook. **Never on a live figure.** The shipped
@@ -360,7 +300,7 @@ holds a date or a rule name.
 
 - Corner radii: Use `rounded-md` for buttons, inputs, and thumbnails. Use
   `rounded-lg` for cards and dialogs as the default curve. Use `rounded-xl` for
-  feature tiles and `rounded-2xl` for the translator cards. Use `rounded-full`
+  feature tiles and `rounded-2xl` for the input card of the translate page. Use `rounded-full`
   for pills, chips, and status dots.
 - **`--radius` is `0.75rem`, and the whole ladder derives from it.** It was
   `0.5rem` until the Kenning mark landed: the mark is a stack of generously
@@ -381,14 +321,12 @@ holds a date or a rule name.
 - Interactive-card hover recipe: Apply `transition-all duration-200
   hover:shadow-md hover:border-brand-ink/40`. Omit `dark:` prefixes because the
   tokens adapt to the active theme automatically.
-- Page container: Use `mx-auto max-w-3xl px-4 sm:px-6`. The translator surface
+- Page container: Use `mx-auto max-w-3xl px-4 sm:px-6`. The translate page
   is narrower still at `max-w-2xl`, see section 3. Keep the single-column layout
   narrow. Full-width translation text is hard to read.
 - Single column is the default and the burden of proof sits on a second one. A
   screen here holds a short question and a short answer, so a second column
-  mostly buys empty space plus a second set of edges to keep aligned. The
-  translator carried a `md:grid-cols-2` grid and gained nothing from it but the
-  misalignment described in section 3.
+  mostly buys empty space plus a second set of edges to keep aligned.
 - Vertical rhythm: Use `space-y-6` between page sections, `space-y-4` inside
   cards, and `gap-2` between form labels and inputs.
 
@@ -399,10 +337,10 @@ holds a date or a rule name.
 The wrapper in `app/components/app-wrapper.tsx` renders both responsive layouts.
 Its header carries one control on the right at every breakpoint, the avatar menu
 (`app/components/avatar-menu.tsx`): an avatar circle alone below `sm`, with a
-short label beside it from `sm` up. An account is required for every search since
-M184, so the shell shows the door rather than hiding it. The two doors are
-`/sign-up` and `/sign-in`; sync is a consequence of holding an account and is
-never presented as something a reader sets up.
+short label beside it from `sm` up. The app works without an account, so
+nothing in the shell asks for one. The two doors are `/sign-up` and `/sign-in`.
+Sync is a consequence of holding an account and is never presented as something a
+reader sets up.
 
 **The menu holds the account and the device, never a copy of the navigation.**
 Top to bottom: the reader's address, or a line saying nobody is signed in; the
@@ -415,17 +353,15 @@ used to sit bare in the header, where it took most of a 390px phone's header row
 and crowded the screen title; a fixed-width trigger is what removed that, and
 the `max-w-[40%]` cap that used to contain it is gone with it.
 
-Since M191 an account is created with an email address and a password rather
-than a passphrase-derived identity. `/sign-up` and `/sign-in` are plain forms:
-address and password, nothing revealed and nothing to write down. A reader who
+An account is an address and a password. `/sign-up` asks for the address, and the
+password is chosen behind the mailed link. `/sign-in` is a plain form. A reader who
 forgets their password uses `/forgot-password` to request a mailed reset link;
 no screen in this flow shows a secret the app cannot show again.
 
-- **Mobile:** A fixed bottom tab bar (`app/components/bottom-nav.tsx`) carries
-  five tabs, in this order: Translate, Explain, Lists, Favourites and History.
-  A left-side slide-out drawer holds the full site map, Explanations and Quiz
-  included, plus Settings and Account. Each tab label is truncated with an
-  ellipsis rather than allowed to widen its tab, so five fit at 360px.
+- **Mobile:** A fixed bottom tab bar (`app/components/bottom-nav.tsx`) carries the
+  three places: Translate, Practice and Notebook. A left-side slide-out drawer holds
+  the full site map with Settings and Account. A practice session and a talk are
+  full pages, and there the bar is gone.
 - **Desktop (`md` and up):** A collapsible sidebar
   (`app/components/app-sidebar.tsx`) displays the full site map, placing
   configuration options below a divider rule.
@@ -434,18 +370,11 @@ All three navigation views read from ONE catalog exported by `app-sidebar.tsx`.
 Update labels and paths in that single file. This shared source prevents routing
 mismatches between menus.
 
-The bottom bar provides five equal, flat tabs. The raised center button from
-openplate was removed because this app has no single primary action that users
-tap repeatedly.
+The bottom bar has three equal, flat tabs and no raised button in the middle.
 
-**A signed-out reader gets the footer group and nothing else.** Every primary
-destination is behind the account gate, so offering the rows would put six
-links on screen that all end at `/sign-in`. `visiblePrimaryNavigationItems`
-drops them from the sidebar and the drawer, `BottomNav` renders nothing at all,
-and `AppWrapper` drops the bottom padding that reserves room for the bar. The
-flag on the catalog entry, `requiresAccount`, describes the destination and
-gates nothing: `accountMiddleware` is still the only thing that refuses
-anybody.
+**A signed-out reader gets the same navigation.** The three places work on what is on
+the device. Only the row to `/super` depends on the account, and it is left out of the
+page for everybody who is not a superadmin.
 
 ---
 
@@ -454,8 +383,8 @@ anybody.
 - **Pending buttons:** Every active submit button disables itself and renders
   `Loader2` with `animate-spin` and status copy ("Searching...", "Saving...").
   Never swap text without an indicator.
-- **Long operations** (such as language model calls for explanations): Display
-  phased status copy based on elapsed time. Avoid multi-second delays without
+- **Long operations** (a download, or a model on the device): Say what is going on
+  and how far it is. Avoid multi-second delays without
   feedback.
 - **Toasts** (sonner, mounted once in `root.tsx`): Show a success notification
   for every data change. Support theme changes dynamically without hardcoding
@@ -495,7 +424,7 @@ true.** Apply these priority rules:
    unfamiliar words. Focus copy on the WORD or the DATA, not the user. Avoid
    streak guilt and warnings like "you haven't studied since...".
 2. **Never claim more than is true.** State clearly when a dictionary lacks an
-   entry. Disclose when translations come from a model instead of a curated
+   entry. Say when a translation is a guess of an engine and not an entry of a
    dictionary. Write honest messages with warmth, not false comfort.
 3. **Sentence case, ordinary words.** Use sentence case for button text. Avoid
    technical terms like "instance", "invalid", or "payload" in user-facing
@@ -517,8 +446,7 @@ true.** Apply these priority rules:
 
 - No em dashes. See section 0.
 - No thick left border accents. See section 0.
-- No new accent colors. Use brand washes sparingly via the three `app.css`
-  utilities in the locations listed in section 2. Never hardcode color values in
+- No new accent colors, and no brand wash outside the place named in section 2. Never hardcode color values in
   components.
 - No raw Tailwind palette utilities in app code, such as `text-sky-*`,
   `bg-blue-*`, or `bg-zinc-*`. Reference brand and neutral values through design
@@ -528,12 +456,10 @@ true.** Apply these priority rules:
   triggering element.
 - No Google Fonts and no CDN assets. Self-host all resources.
 - No custom card or badge utility combinations when an existing recipe applies.
-- No second `.surface-brand` on a screen that already uses one, and none at all
-  on the translator surface.
-- No two-column layout on the translator surface, at any breakpoint. See
-  section 3.
+- No hero card, and no two-column layout on the translate page, at any breakpoint.
+  See section 3.
 - No `flex-wrap` on a row whose cells have to line up with something below
   them. Use a grid, so the alignment is a property of the layout rather than of
   the current viewport width.
 - No label, chip or select rendered from the value the reader REQUESTED when the
-  server resolved a different one. See principle 6.
+  app resolved a different one. See principle 6.

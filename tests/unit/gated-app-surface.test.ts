@@ -8,15 +8,13 @@
  *
  * WHAT IT GUARDS NOW
  *   The app paths are one static file with nobody's data in it:
- *   `shell/app-routes.test.ts` holds that they have no server half. The old
- *   screens behind the account gate are not served any more. So every page that
- *   still has a server half is on the short list below, with its reason. A new one
- *   fails here until somebody has thought about who may open it.
+ *   `shell/app-routes.test.ts` holds that they have no server half. So every page
+ *   that has one is on the short list below, with its reason. A new one fails here
+ *   until somebody has thought about who may open it.
  */
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { ROUTE_CLASSIFICATION } from '../../app/lib/route-classification';
 import { readAppFile, serverExportsOf, servedRoutes } from './shell/route-tree';
 
 const OPERATOR_LAYOUT = 'routes/_super.tsx';
@@ -46,16 +44,6 @@ describe('the pages that anybody can open', () => {
   it('have a server half only where somebody decided so', () => {
     const open = pagesWithServerHalf.filter(({ layouts }) => !layouts.includes(OPERATOR_LAYOUT)).map(({ path }) => path);
     assert.deepEqual(open.toSorted(), OPEN_PAGES.toSorted());
-  });
-
-  it('are not the old screens, whose gate was a layout that is gone too', () => {
-    const served = new Set(pages.flatMap(({ file, layouts }) => [file, ...layouts]));
-    const unlinked = Object.entries(ROUTE_CLASSIFICATION)
-      .filter(([, { access }]) => access === 'unlinked')
-      .map(([file]) => `routes/${file}`);
-
-    assert.ok(unlinked.includes('routes/_app.gated.tsx'), 'the list of old screens is empty or wrong');
-    assert.deepEqual(unlinked.filter((file) => served.has(file)), []);
   });
 });
 

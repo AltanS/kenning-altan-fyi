@@ -27,7 +27,6 @@
     "app/vendor/bergamot/**",
     "build/**",
     "drizzle/migrations/**",
-    "scripts/offline-check/**",
     "tools/oxlint/anti-slop/**",
     "variants/self-hosted/**",
     "variants/supabase/**"
@@ -69,9 +68,7 @@
         "**/app/**/*.tsx",
         "**/cli/**/*.ts",
         "**/drizzle/**/*.ts",
-        "**/init.ts",
-        "**/server.ts",
-        "**/worker.ts"
+        "**/server.ts"
       ],
       "rules": {
         "no-restricted-imports": [

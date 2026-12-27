@@ -1,35 +1,26 @@
-/**
- * What the history and favourites rows call a language.
- *
- * A reviewer saw "fr to English" on a row, a raw code where "Deutsch" and
- * "Türkçe" should have been. French is not a served language, so no row written
- * by this build can carry it, and the lookup falls back to the code for a row an
- * older build stored. Every language the dictionary DOES serve has to resolve to
- * its own name, or the same raw code would appear for a real language the day it
- * is added to `SERVED_LANGUAGES` without a name.
- */
+/** Every served language has a name of its own, and a name in the language of the reader. */
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { SERVED_LANGUAGES } from '#app/lib/dictionary/detect-language';
-import { languageName } from '#app/components/personal/saved-word-row';
+import { LANGUAGE_CHOICES, languageName, nativeName } from '#app/lib/dictionary/languages';
+import { LANGS } from '#app/lib/lang';
 
-describe('languageName', () => {
-  it('names every served language, and never by its raw code', () => {
-    for (const code of SERVED_LANGUAGES) {
-      const name = languageName(code);
-      assert.notEqual(name, code);
-      assert.notEqual(name.trim(), '');
+describe('the name of a language', () => {
+  it('is never its code', () => {
+    for (const lang of LANGS) {
+      for (const name of [nativeName(lang), languageName(lang, 'en'), languageName(lang, 'de')]) {
+        assert.notEqual(name, lang);
+        assert.notEqual(name.trim(), '');
+      }
     }
   });
 
-  it('names a language in its own language', () => {
-    assert.equal(languageName('de'), 'Deutsch');
-    assert.equal(languageName('tr'), 'Türkçe');
-    assert.equal(languageName('es'), 'Español');
+  it('is in that language itself in the language bar, which lists each one once', () => {
+    assert.deepEqual(LANGUAGE_CHOICES.map(({ lang }) => lang), [...LANGS]);
+    assert.deepEqual(LANGUAGE_CHOICES.map(({ name }) => name), ['English', 'Deutsch', 'Türkçe', 'Español']);
   });
 
-  it('falls back to the code for a language this build does not serve', () => {
-    assert.equal(languageName('fr'), 'fr');
+  it('is what the reader calls it everywhere else', () => {
+    assert.deepEqual([languageName('tr', 'en'), languageName('tr', 'de')], ['Turkish', 'Türkisch']);
   });
 });

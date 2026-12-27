@@ -1,34 +1,10 @@
 /**
- * The shape an explanation must have, and the two things only a refinement can
- * check.
- *
- * WHAT THIS FILE HOLDS IN PLACE
- *   `explanationSchema` is handed to `registry.complete`, so it is the ONLY
- *   thing standing between a model's answer and a stored `ok` row. Two of its
- *   rules are structural rather than per-field, and neither is expressible as a
- *   column type or a field validator:
- *
- *   A CONTRAST ROW IS AS WIDE AS THE HEADER. `byTerm` is one cell per term, in
- *   the order `terms` is in. A row with the wrong number of cells renders a
- *   table whose body does not line up with its head, and nothing downstream can
- *   repair it: no field says which term a missing cell belonged to. The parse
- *   has to refuse it, so the run ends `failed` and the reader gets a retry
- *   button rather than a crooked table.
- *
- *   A COMPARISON NEEDS TWO THINGS TO COMPARE. One term with a contrast row is a
- *   single-column table, which is a list wearing a table's clothes.
- *
- *   And the CEILINGS. A model that ignored the prompt and wrote a two page
- *   answer must fail the parse rather than land an `ok` row nobody can read on a
- *   phone: a silent trim would report success while showing the reader a
- *   different answer than the one that was paid for.
- *
- * NOTHING HERE TOUCHES A DATABASE OR A PROVIDER. The schema is a pure value.
+ * Which answers of the old app the notebook can read, and which file of answers it refuses to draw.
  */
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { EXPLAIN_REGISTERS, explanationSchema } from '../../app/lib/llm/explain-schema.ts';
+import { EXPLAIN_REGISTERS, explanationSchema } from '#app/lib/explanations/schema';
 
 /** One example pair, the smallest a term will accept. */
 const example = { text: 'Ich kenne ihn gut.', translation: 'Onu iyi tanırım.' };
@@ -152,20 +128,8 @@ describe('the ceilings, which are refusals rather than trims', () => {
 });
 
 /**
- * Where to read more.
- *
- * THE DEFAULT IS THE LOAD-BEARING CASE, AND IT IS THE FIRST ONE BELOW. Every row
- * written under prompt v1 is stored with no `references` key, and
- * `app/models/explanations.server.ts` re-parses that document with THIS schema on
- * every read. A required field would turn every answer this installation has
- * already paid for into a row that "does not decode", the resolver would read
- * that as "nothing is coming", and the feature would quietly re-run and re-charge
- * for questions it had already answered.
- *
- * THE URL IS THE ONE FIELD WITH A FORMAT, and the reason it is checked here is
- * that nothing downstream can. The card renders it as an anchor, and a browser
- * will happily make an anchor out of "duden.de/wissen" that goes to a path on
- * this site. So a value that is not an absolute URL has to fail the run.
+ * The first answers have no `references` at all, and must stay readable. A value that is no absolute address must
+ * fail: the browser would make a link out of "duden.de/wissen" that leads to a path of this site.
  */
 describe('where to read more', () => {
   /** One well-formed reference with no url, which is the ordinary case. */

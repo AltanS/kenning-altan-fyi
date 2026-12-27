@@ -13,15 +13,9 @@
  * executed by anything. This test makes that assumption enforceable instead of
  * a comment nobody reads.
  *
- * WHY THE ACCEPTED PRECONDITION WAS WIDENED
- *   The guard originally recognised only `TEST_API_KEY`, because every
- *   integration case was a CLI case talking to a live HTTP server. The first
- *   DB-backed case (`dictionary-schema.test.ts`) needs a database and neither
- *   an API key nor a server. Gating it on `TEST_API_KEY` alone would have named
- *   a precondition it does not actually have, so the guard now accepts either
- *   token. The invariant is unchanged: every case must still self-skip on a
- *   missing environment precondition. What widened is the set of preconditions,
- *   not the requirement to declare one.
+ * THE ACCEPTED PRECONDITIONS
+ *   `TEST_API_KEY` for a CLI case that talks to a live server, `DB_HOST` for a
+ *   case that needs a database and neither a key nor a server.
  *
  *   `WIKDICT_PROBE` is the third. `local-dictionary-real-file.test.ts` reads a
  *   20 MB WikDict file that the repository does not carry, so its precondition is

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
 import { httpsUrl } from '../../../app/components/notebook/safe-link.ts';
-import { explanationSchema } from '../../../app/lib/llm/explain-schema.ts';
+import { explanationSchema } from '#app/lib/explanations/schema';
 
 describe('httpsUrl', () => {
   it('refuses a javascript: address, which the answer schema lets through', () => {

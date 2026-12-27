@@ -35,14 +35,9 @@ const CONNECTS =
   /\bfetch\(|\bsendBeacon\b|\bXMLHttpRequest\b|\bWebSocket\b|\bEventSource\b|\buseFetcher\b|\buseSubmit\b|<Form\b/;
 
 /**
- * A cookie travels with every request. The language of the interface and the two languages of the old search bar
- * are language codes, and the third file only takes an old cookie away.
+ * A cookie travels with every request. The language of the interface is a language code.
  */
-const COOKIE_FILES = [
-  'app/i18n/language-prefs.ts',
-  'app/lib/dictionary/device-dictionary-cookie.ts',
-  'app/lib/dictionary/language-pair.ts',
-];
+const COOKIE_FILES = ['app/i18n/language-prefs.ts'];
 
 const read = (path: string): string => readFileSync(join(ROOT, path), 'utf8');
 
@@ -90,7 +85,7 @@ describe('the routes of the page', () => {
     assert.deepEqual(connecting, []);
   });
 
-  it('reach no module that writes a cookie, except those for a language code', () => {
+  it('reach no module that writes a cookie, except the one for the language code', () => {
     const files = [...reachable(ROUTES)].filter((path) => /\bdocument\.cookie\s*=/.test(withoutComments(read(path))));
     assert.deepEqual(files.toSorted(), COOKIE_FILES);
   });

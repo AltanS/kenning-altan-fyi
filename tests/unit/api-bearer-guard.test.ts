@@ -1,31 +1,24 @@
-/**
- * The bearer guard must let a recording of an old tab through.
- *
- * `app/lib/api-middleware.server.ts` answers 401 to every `/api/v1/*` request
- * without an `Authorization: Bearer` header, before the router runs. The caller of
- * `/api/v1/transcribe` is a browser, which has no key. On 2026-09-02 a stage check
- * found the guard refusing every recording while the tests of the route were
- * green, because they never pass through Express. The route has ended since, and
- * its 410 must get past the guard for the same reason.
- */
+/** Which `/api/v1/*` requests the guard in front of the router refuses for want of a key. */
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
 import { requiresBearerToken } from '#app/lib/api-middleware.server';
+import { ENDED_ROUTES } from '#app/lib/ended-routes';
 
 describe('the api/v1 bearer guard', () => {
-  it('does not ask a recording for a token it cannot have', () => {
-    assert.equal(requiresBearerToken('/api/v1/transcribe'), false);
+  it('lets everybody hear that an address has ended, with a key or without', () => {
+    const ended = ENDED_ROUTES.map(({ path }) => path).filter((path) => path.startsWith('/api/v1/'));
+    assert.ok(ended.includes('/api/v1/transcribe'), 'the browser of an old tab has no key to send');
+    assert.deepEqual(ended.filter(requiresBearerToken), []);
   });
 
-  it('still demands a token everywhere else under /api/v1/', () => {
-    assert.equal(requiresBearerToken('/api/v1/translate'), true, 'the guard must still hold for API clients');
-    assert.equal(requiresBearerToken('/api/v1/api-keys'), true);
-    assert.equal(requiresBearerToken('/api/v1/admin/db/tables'), true);
+  it('asks for a key everywhere else under /api/v1/', () => {
+    for (const path of ['/api/v1/api-keys', '/api/v1/admin/db/tables', '/api/v1/translate/more', '/api/v1/new']) {
+      assert.equal(requiresBearerToken(path), true, path);
+    }
   });
 
-  it('leaves the session-authenticated routes alone, as it did before', () => {
-    assert.equal(requiresBearerToken('/api/v1/auth/login'), false);
-    assert.equal(requiresBearerToken('/api/v1/sync/blob'), false);
+  it('leaves the synced document to the session, and every other address alone', () => {
+    for (const path of ['/api/v1/sync/blob', '/api/v2/sync/push', '/practice']) assert.equal(requiresBearerToken(path), false, path);
   });
 });

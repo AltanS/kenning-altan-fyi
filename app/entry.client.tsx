@@ -15,9 +15,13 @@ import { loadLanguage } from '#app/i18n/load-language';
 import { connectReturn } from '#app/lib/own-course/connect-return';
 import { DocumentInfoProvider } from '#app/lib/shell/document-info';
 import { addressWithFragment } from '#app/lib/shell/old-address';
+import { forgetOldCookies } from '#app/lib/shell/old-cookies';
 import { readDocumentInfo } from '#app/lib/shell/read-document-info';
 import { loadRouteFiles } from '#app/lib/shell/route-files';
 import { reportFailedStart } from '#app/lib/shell/start-rescue';
+
+// A build has the file of the gate only when something that is not dropped names it. This can go when a screen starts one.
+export { gateFile } from '#app/lib/ai/model/gate-file';
 
 // The code of the sign-in at OpenRouter leaves the address before anything else reads it.
 connectReturn.take({ address: window.location.href, replace: (path) => window.history.replaceState(window.history.state, '', path) });
@@ -26,6 +30,7 @@ const info = readDocumentInfo(document.documentElement);
 
 const rewritten = info.world === 'app' ? addressWithFragment(window.location) : null;
 if (rewritten !== null) window.history.replaceState(null, '', rewritten);
+forgetOldCookies();
 
 try {
   await Promise.all([loadLanguage(info), info.world === 'app' ? loadRouteFiles(window.location.pathname) : null]);

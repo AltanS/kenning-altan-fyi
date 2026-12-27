@@ -353,7 +353,7 @@ describe('the device dictionary never leaves the device', () => {
       'card-state.ts',
       'device-dictionary-store.ts',
       'device-storage.ts',
-      'offline-search.ts',
+      'pair-key.ts',
       'sqlite-table-reader.ts',
       'wikdict-downloads.ts',
       'wikdict.ts',
@@ -364,7 +364,7 @@ describe('the device dictionary never leaves the device', () => {
     const source = readFileSync(join(ENGINE_DIR, name), 'utf8');
 
     it(`${name} imports nothing that reaches a server, the sync blob or a model`, () => {
-      const forbidden = /tinybase|local-store|\/sync|drizzle|\.server|react-router|\/llm|\/prompts|\/workflows|\/models|\/services/u;
+      const forbidden = /\/store\/|\/sync|drizzle|\.server|react-router|\/llm|\/models|\/services/u;
       for (const specifier of specifiersOf(source)) {
         assert.equal(forbidden.test(specifier), false, `${name} imports "${specifier}"`);
       }
@@ -377,7 +377,7 @@ describe('the device dictionary never leaves the device', () => {
   }
 
   it('is imported by no server-side module', () => {
-    const serverRoots = ['app/models', 'app/workflows', 'app/services', 'cli', 'drizzle'];
+    const serverRoots = ['app/models', 'app/services', 'cli', 'drizzle'];
     const listed = (dir: string): string[] =>
       readdirSync(join(ROOT, dir), { recursive: true, encoding: 'utf8' })
         .filter((entry) => entry.endsWith('.ts') || entry.endsWith('.tsx'))

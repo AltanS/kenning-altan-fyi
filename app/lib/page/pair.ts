@@ -1,5 +1,4 @@
 /** The two languages of the box, and which one of them the reader studies. */
-import { partnerLanguage } from '#app/lib/dictionary/language-pair';
 import type { Lang } from '#app/lib/lang';
 
 export interface Pair {
@@ -10,6 +9,11 @@ export interface Pair {
 export interface Direction {
   from: Lang;
   to: Lang;
+}
+
+/** The other side when both sides are the same language. */
+export function partnerLanguage(language: Lang): Lang {
+  return language === 'en' ? 'de' : 'en';
 }
 
 /** For a first visit: from the language of the interface into Turkish, as the example under the box. */

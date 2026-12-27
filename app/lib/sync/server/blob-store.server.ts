@@ -1,20 +1,14 @@
 /**
- * The server side of the sync blob: read the user's document, or write a new
- * version under a compare-and-swap.
+ * The one document that a tab of the old app syncs: read it, or write a new version under a compare-and-swap.
  *
- * THE COMPARE-AND-SWAP IS THE WHOLE POINT OF THIS FILE, and it is one
- * statement. A push carries the `baseVersion` the device last agreed with; the
- * write is an `INSERT ... ON CONFLICT (user_id) DO UPDATE ... WHERE
- * sync_blobs.blob_version = baseVersion`, so two devices racing off the same
- * base can both pass a read and only one can update a row. Zero rows updated
- * means the caller lost the race, which is reported as the CURRENT version so
- * the device can pull, merge and try again.
+ * WHY IT IS STILL HERE. The new app reads the document once per version and merges it into its rows
+ * (`sync/client/cycle.ts`). And an old tab that is still open pushes its last changes, at the latest at the
+ * sign-out, and then deletes its own database whether the push worked or not. Without this route the words of
+ * that tab would be gone. It goes with `sync_blobs`.
  *
- * The logic is what `app/lib/e2ee/push-handler.ts` and `pull-handler.ts` held
- * until M191, with the crypto fields removed: there is no `envelopeVersion` and
- * no ciphertext, and the payload is ordinary JSON the server may read.
- *
- * `.server.ts` because it imports the connection pool.
+ * THE COMPARE-AND-SWAP IS ONE STATEMENT. A push carries the version the device last agreed with, and
+ * `ON CONFLICT ... WHERE blob_version = baseVersion` lets one of two devices win. No row updated means that the
+ * caller lost, and it gets the current version, so it can pull, merge and try again.
  */
 import { eq, sql } from 'drizzle-orm';
 
@@ -25,9 +19,7 @@ import { syncBlobs } from '#drizzle/schema';
 /**
  * The largest document this service will store, in bytes of its JSON encoding.
  *
- * Two mebibytes. Measured against the local store's own growth, a heavy reader
- * reaches this in years rather than months, and the cliff has to be visible in
- * one place rather than discovered as an opaque database error.
+ * Two mebibytes, which a heavy reader of the old app reached in years.
  */
 export const MAX_BLOB_BYTES = 2 * 1024 * 1024;
 
@@ -106,19 +98,4 @@ export async function putBlobIfVersionMatches(input: {
   // the real current version so the caller can merge against it.
   const current = await readBlob(input.userId);
   return { status: 'conflict', currentVersion: current?.blobVersion ?? 0 };
-}
-
-/**
- * The size of the user's stored document, for the account screen.
- *
- * @param userId whose document to measure.
- * @returns the byte count, or `null` when there is no document.
- */
-export async function readBlobSizeBytes(userId: number): Promise<number | null> {
-  const [row] = await getRawDb()
-    .select({ sizeBytes: syncBlobs.sizeBytes })
-    .from(syncBlobs)
-    .where(eq(syncBlobs.userId, userId))
-    .limit(1);
-  return row?.sizeBytes ?? null;
 }

@@ -1,16 +1,9 @@
 /**
- * Shared API authentication helpers for REST API routes.
+ * The key check of the REST API routes. The token is an API key (`pnpm cli api-key create`).
  *
- * All API routes use Bearer token auth. The token is an API key issued by the
- * system (`pnpm cli api-key create`, or POST /api/v1/api-keys).
+ * A KEY BELONGS TO NOBODY. It has one flag, `isSuperadmin`, and every route that is left asks for it.
  *
- * A KEY BELONGS TO NOBODY. It used to carry an organization and a creating
- * user, and superadmin was a join through that user; the organizations and the
- * users went with the ts-factory-stack scaffolding in M189. What is left is one
- * flat credential and one question about it, `isSuperadmin`, answered by a
- * column on the key itself.
- *
- * verifyApiKey does NOT filter revoked keys — this module checks revocation.
+ * verifyApiKey does NOT filter revoked keys: this module checks revocation.
  */
 
 import { z } from 'zod';
@@ -62,22 +55,7 @@ async function authenticate(request: Request): Promise<ApiKeyAuth> {
   return { apiKey };
 }
 
-/**
- * Verify Bearer token, check revocation, update lastUsedAt.
- * Returns the key record.
- */
-export async function requireApiKey(request: Request): Promise<ApiKeyAuth> {
-  return authenticate(request);
-}
-
-/**
- * The same, plus the key's own `isSuperadmin` flag.
- *
- * NO JOIN. The flag is a column on the key, so this costs the one lookup
- * `requireApiKey` already did. It used to follow `api_keys.created_by` into
- * `users` for a second query, which is one reason that table outlived its
- * purpose. Throws 403 if the key is valid but not a superadmin key.
- */
+/** Throws 401 without a known key, and 403 for a revoked key or one that is not a superadmin key. */
 export async function requireSuperadminApiKey(request: Request): Promise<ApiKeyAuth> {
   const auth = await authenticate(request);
 

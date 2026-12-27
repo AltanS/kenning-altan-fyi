@@ -2,21 +2,24 @@ import { createRequestHandler } from '@react-router/express';
 import 'dotenv/config';
 import express from 'express';
 import compression from 'compression';
+import { readFileSync } from 'node:fs';
 import { resolve as resolvePath } from 'node:path';
 import { createServerLogger } from '@sprqvntrs/logger/server';
 import { createHttpLogger } from '@sprqvntrs/logger/http';
-import { initializeWorkflows, stopOrchestrator } from '#app/services/workflows.server';
-import { closePool, poolInitialized } from '#drizzle/db';
+import { closePool, getRawDb, poolInitialized } from '#drizzle/db';
 import { reportError } from '#app/lib/report-error.server';
 import { apiJsonMiddleware } from '#app/lib/api-middleware.server';
 import { CONFIG } from '#app/config';
 import { startDailyCleaning } from '#app/middleware/daily-cleaning.server';
+import { DOOR_PATH } from '#app/lib/ai/model/gate-rpc';
+import { endOldJobs } from '#app/models/old-jobs.server';
 import { CLIENT_IP_HEADER } from '#app/middleware/rate-limit';
 import { canonicalHostRedirect } from '#app/lib/canonical-host';
 import { PACKS_PATH } from '#app/lib/packs/manifest';
 import { dropTrailingSlash, guideOldTabs, isolate, logWithoutQuery } from '#app/lib/shell/request-rules.server';
 import { servePacks } from '#app/lib/shell/serve-packs.server';
-import { readBuiltShell, serveAssets, serveShell } from '#app/lib/shell/serve-shell.server';
+import { readBuiltShell, serveAssets, serveDoor, serveShell } from '#app/lib/shell/serve-shell.server';
+import { doorDocument } from '#app/lib/shell/shell-file';
 
 const { logger, logServerStart, logShutdown, logServerClosed } = createServerLogger({
   serviceName: 'translate-altan-fyi',
@@ -108,18 +111,20 @@ app.use(compression());
 app.use(dropTrailingSlash);
 
 if (viteDevServer) {
+  app.get(DOOR_PATH, serveDoor(doorDocument('/app/lib/ai/model/gate.worker.ts')));
   app.use(viteDevServer.middlewares);
 } else {
   // THE APP. Every app path gets the same bytes, and nothing about the reader is
   // read or written. While developing React Router renders that document.
   app.use(serveShell(readBuiltShell('build')));
   app.use('/assets', serveAssets('build'));
+  app.get(DOOR_PATH, serveDoor(readFileSync('build/door.html', 'utf8')));
 }
 app.use(guideOldTabs);
 
 const httpLogger = createHttpLogger({
   logger,
-  excludePaths: ['/healthcheck', '/__manifest', '/bullboard'],
+  excludePaths: ['/healthcheck', '/__manifest'],
   excludeExtensions: ['.ts', '.tsx', '.css', '.js', '.json', '.data', '.ico', '.png', '.svg'],
 });
 
@@ -148,18 +153,15 @@ app.use(
   }),
 );
 
-// Wait for the DB pool's retry-backed init to finish before starting pg-boss —
-// pg-boss opens its own postgres connection in initializeWorkflows() and does
-// not consult connectWithRetry's retry loop.
+// The first connection, with its retries. A server that cannot reach its database does not start.
 await poolInitialized;
+
+// Before anybody can ask for a page: what the old app still had to send to a model is not sent any more.
+await endOldJobs(getRawDb());
 
 // Forgets old sign-up addresses and counters, now and once a day.
 startDailyCleaning();
 
-// Initialize workflow orchestrator (worker runs separately via worker.ts)
-await initializeWorkflows();
-
-// handle SSR requests
 app.all('*', remixHandler);
 
 // The dev server must not be reachable from the network. Set HOST, e.g. HOST=$(tailscale ip -4), to open it to the tailnet on purpose.
@@ -211,15 +213,12 @@ async function gracefulShutdown(signal: string) {
     }, CONNECTION_DRAIN_TIMEOUT_MS);
     drainTimer.unref();
 
-    // 2. Stop orchestrator (pg-boss holds its own DB connection)
-    await stopOrchestrator();
-
-    // 3. Close Vite dev server in development
+    // 2. Close Vite dev server in development
     if (viteDevServer) {
       await viteDevServer.close();
     }
 
-    // 4. Close database pool (also clears stats interval)
+    // 3. Close database pool (also clears stats interval)
     await closePool();
 
     clearTimeout(drainTimer);

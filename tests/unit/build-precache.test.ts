@@ -16,7 +16,7 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-import { describeShell } from '#app/lib/shell/shell-file';
+import { describeShell, doorDocument } from '#app/lib/shell/shell-file';
 import { choosePrecachedFiles, fillServiceWorker, MAX_PRECACHED_BYTES, type BuiltFile } from '../../scripts/build-precache';
 
 const built = (path: string, bytes = 1000): BuiltFile => ({ path, bytes });
@@ -75,17 +75,18 @@ describe('choosePrecachedFiles', () => {
 
 describe('fillServiceWorker', () => {
   const shell = describeShell({ html: '<script>start()</script>', files: ['/assets/a.js'] });
+  const door = doorDocument('/assets/gate.worker-1.js');
 
   it('writes this build into the real worker, and leaves no placeholder', () => {
     const source = readFileSync(new URL('../../public/sw.js', import.meta.url), 'utf8');
-    const filled = fillServiceWorker({ source, shell });
+    const filled = fillServiceWorker({ source, shell, doorDocument: door });
     assert.ok(!filled.includes('__BUILD__'));
     assert.ok(filled.includes(shell.stamp));
     assert.ok(filled.includes(shell.sha256));
   });
 
   it('fails loudly when the placeholder is missing or appears twice', () => {
-    assert.throws(() => fillServiceWorker({ source: 'const BUILD = {};', shell }), /once/);
-    assert.throws(() => fillServiceWorker({ source: "'__BUILD__' '__BUILD__'", shell }), /once/);
+    assert.throws(() => fillServiceWorker({ source: 'const BUILD = {};', shell, doorDocument: door }), /once/);
+    assert.throws(() => fillServiceWorker({ source: "'__BUILD__' '__BUILD__'", shell, doorDocument: door }), /once/);
   });
 });

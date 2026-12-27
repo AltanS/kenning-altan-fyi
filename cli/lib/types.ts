@@ -16,19 +16,3 @@ export interface PaginationInfo {
   limit: number;
   offset: number;
 }
-
-export interface ListOptions {
-  format: OutputFormat;
-  limit?: number;
-  offset?: number;
-}
-
-export interface GlobalOptions {
-  color: boolean;
-  verbose: boolean;
-  quiet: boolean;
-}
-
-// Workflow status types
-export type WorkflowStatus = 'pending' | 'running' | 'completed' | 'failed' | 'cancelled';
-export type OperationStatus = 'pending' | 'running' | 'completed' | 'failed' | 'skipped';

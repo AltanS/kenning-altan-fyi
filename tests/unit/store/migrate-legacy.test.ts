@@ -2,24 +2,8 @@
 import 'fake-indexeddb/auto';
 import { beforeEach, describe, it, type TestContext } from 'node:test';
 import assert from 'node:assert/strict';
+import { z } from 'zod';
 
-import {
-  clearHistory,
-  deleteLocalListItem,
-  exportBackup,
-  listHistory,
-  markNudgeShown,
-  migrateEnvelopeForward,
-  parseBackupEnvelope,
-  putFavorite,
-  putLocalList,
-  putLocalListItem,
-  putLocalNote,
-  putLocalReviewState,
-  recordSearch,
-  serializeBackup,
-  setLanguagePair,
-} from '#app/lib/local-store/tinybase';
 import { accountDatabase, LEFT_OVER_DATABASE } from '#app/lib/store/databases';
 import { KenningDb } from '#app/lib/store/db';
 import { createDeviceStore, type DeviceStore } from '#app/lib/store/dexie-store';
@@ -28,9 +12,22 @@ import { OLD_DATABASE } from '#app/lib/store/legacy-file';
 import type { OldBuild } from '#app/lib/store/migrate-legacy';
 import type { Stamp } from '#app/lib/store/ports';
 import { DAY_MS } from '#app/lib/tutor/types';
-import { action as endedSearchHistory } from '#app/routes/api.search-history';
+import { action as endedAction } from '#app/routes/api.ended';
 import { countingFold, NOW, NOW_S } from './fixtures';
-import { dumpOldDatabase, forgetOldDatabase, inOldTab, opened } from './old-build';
+import {
+  clearHistory,
+  dumpOldDatabase,
+  exportOldFile,
+  fillOldBuild,
+  forgetOldDatabase,
+  inOldTab,
+  listHistory,
+  opened,
+  putLocalList,
+  putLocalListItem,
+  putLocalNote,
+  putLocalReviewState,
+} from './old-build';
 
 let devices = 0;
 let name = '';
@@ -57,7 +54,6 @@ function start({ now = NOW } = {}): DeviceStore {
   });
 }
 
-const clock = { now: () => NOW - DAY_MS };
 const word = { headwordId: 'hw1', senseId: null, lemma: 'Haus', translationSnapshot: 'ev' };
 
 function stampOf({ id, lamport, deviceId, updatedAt }: { id: string } & Omit<Stamp, 'deleted'>) {
@@ -69,32 +65,20 @@ function datedStampOf(row: Parameters<typeof stampOf>[0]) {
   return { ...stampOf(row), lamport: Math.floor(row.updatedAt / 1000) };
 }
 
-/** A bit of everything, as the old screens wrote it. */
-async function fillOldBuild(): Promise<void> {
-  await inOldTab(async ({ store }) => {
-    const options = { store, ...clock };
-    await putLocalList({ id: 'l1', name: 'Kurs', languagePair: '' }, options);
-    await putLocalList({ id: 'l1', name: 'Kurs B1', languagePair: '' }, options);
-    await putLocalListItem({ id: 'i1', listId: 'l1', note: '', ...word }, options);
-    await putLocalListItem({ id: 'i2', listId: 'l1', note: '', ...word, lemma: 'Baum' }, options);
-    await deleteLocalListItem('i2', options);
-    await putLocalNote({ id: 'n1', headwordId: 'hw1', text: 'Merken' }, options);
-    await putFavorite({ ...word, from: 'de', to: 'tr' }, options);
-    await putLocalReviewState({ id: 'i1', gotItCount: 0, stillLearningCount: 2, lastReviewedAt: NOW - DAY_MS }, options);
-    await recordSearch({ query: 'Haus', from: 'de', to: 'tr', headwordId: 'hw1', translation: 'ev' }, options);
-    await setLanguagePair({ source: 'detect', target: 'tr' }, { store });
-    await markNudgeShown('2026-12-25', { store });
-  });
-}
+const stampSchema = z.object({ id: z.string(), lamport: z.number(), deviceId: z.string(), updatedAt: z.number() });
+const stampsSchema = z.array(stampSchema);
+const oldFileSchema = z.object({
+  data: z.object({ lists: stampsSchema, notes: stampsSchema, favorites: stampsSchema, reviewState: stampsSchema }),
+});
 
 describe('the first start of the new build', () => {
   it('brings every row with its id, its device and its time', async () => {
     await fillOldBuild();
     let saved = '';
-    await inOldTab(async ({ store }) => {
-      saved = serializeBackup(await exportBackup({ store }));
+    await inOldTab(({ store }) => {
+      saved = exportOldFile({ store });
     });
-    const { data } = migrateEnvelopeForward(parseBackupEnvelope(saved));
+    const { data } = oldFileSchema.parse(JSON.parse(saved));
 
     const { store, tallies } = start();
     assert.deepEqual((await store.rows.lists.list()).map(stampOf), data.lists.map(datedStampOf));
@@ -166,9 +150,9 @@ describe('the first start of the new build', () => {
 
   it('sets a broken row aside with its text, and takes the rest', async () => {
     await fillOldBuild();
-    await inOldTab(async ({ store }) => {
-      store.setCell('lists', 'broken', 'entity', '{"id":"broken","name":');
-      store.setCell('notes', 'n9', 'entity', JSON.stringify({ id: 'other', text: 'x' }));
+    await inOldTab(({ store }) => {
+      store.table('lists').set('broken', '{"id":"broken","name":');
+      store.table('notes').set('n9', JSON.stringify({ id: 'other', text: 'x' }));
     });
     const device = start();
     assert.equal((await device.store.rows.lists.list()).length, 1);
@@ -201,8 +185,8 @@ describe('an edit in an old tab that is still open', () => {
     await fillOldBuild();
     const { store } = start({ now: NOW - 60_000 });
     for (const text of ['One', 'Two', 'Three']) await store.rows.notes.put({ id: 'n1', headwordId: 'hw1', text });
-    await inOldTab(async ({ store: old }) => {
-      await putLocalNote({ id: 'n1', headwordId: 'hw1', text: 'Later, in the old tab' }, { store: old, now: () => NOW });
+    await inOldTab(({ store: old }) => {
+      putLocalNote({ id: 'n1', headwordId: 'hw1', text: 'Later, in the old tab' }, { store: old, now: () => NOW });
     });
     const after = start();
     assert.equal((await after.store.rows.notes.get('n1'))?.text, 'Later, in the old tab');
@@ -213,10 +197,10 @@ describe('an edit in an old tab that is still open', () => {
 
 describe('the flashcard results of the old build', () => {
   it('become one practice answer when the list says which languages it is in', async () => {
-    await inOldTab(async ({ store }) => {
-      await putLocalList({ id: 'l1', name: 'Kurs', languagePair: 'de-tr' }, { store });
-      await putLocalListItem({ id: 'i1', listId: 'l1', note: '', ...word }, { store });
-      await putLocalReviewState({ id: 'i1', gotItCount: 1, stillLearningCount: 2, lastReviewedAt: NOW - DAY_MS }, { store });
+    await inOldTab(({ store }) => {
+      putLocalList({ id: 'l1', name: 'Kurs', languagePair: 'de-tr' }, { store });
+      putLocalListItem({ id: 'i1', listId: 'l1', note: '', ...word }, { store });
+      putLocalReviewState({ id: 'i1', gotItCount: 1, stillLearningCount: 2, lastReviewedAt: NOW - DAY_MS }, { store });
     });
     const { store } = start();
     const card = await store.cards.get('w:de:Haus:tr:r');
@@ -245,9 +229,9 @@ describe('later starts', () => {
     await first.store.rows.favorites.remove('hw1::::tr');
     const [search] = await first.store.rows.history.list();
     await first.store.rows.history.remove(search?.id ?? '');
-    await inOldTab(async ({ store }) => {
-      await putLocalList({ id: 'l1', name: 'Renamed in the old tab', languagePair: '' }, { store });
-      await putLocalList({ id: 'l2', name: 'Made in the old tab', languagePair: '' }, { store });
+    await inOldTab(({ store }) => {
+      putLocalList({ id: 'l1', name: 'Renamed in the old tab', languagePair: '' }, { store });
+      putLocalList({ id: 'l2', name: 'Made in the old tab', languagePair: '' }, { store });
     });
     const { store } = start();
     assert.deepEqual((await store.rows.lists.list()).map((row) => row.name), ['Renamed in the old tab', 'Made in the old tab']);
@@ -267,9 +251,9 @@ describe('later starts', () => {
   it('an old search log that was emptied empties nothing here', async () => {
     await fillOldBuild();
     await start().store.rows.lists.list();
-    await inOldTab(async ({ store }) => {
-      await clearHistory({ store });
-      assert.deepEqual(await listHistory({ store }), []);
+    await inOldTab(({ store }) => {
+      clearHistory({ store });
+      assert.deepEqual(listHistory({ store }), []);
     });
     assert.equal((await start().store.rows.history.list()).length, 1);
   });
@@ -277,11 +261,11 @@ describe('later starts', () => {
 
 /** What the old build did with its list at a start: `migrate-local-history.tsx`, line for line. */
 async function handOver(answer: Response): Promise<void> {
-  await inOldTab(async ({ store }) => {
-    const entries = await listHistory({ store });
+  await inOldTab(({ store }) => {
+    const entries = listHistory({ store });
     if (entries.length === 0) return;
     if (!answer.ok) return;
-    await clearHistory({ store });
+    clearHistory({ store });
   });
 }
 
@@ -289,7 +273,7 @@ describe('a list of searches that an old tab hands to the server', () => {
   it('stays in the browser when the address says that it has ended, and comes over at the next start', async () => {
     await fillOldBuild();
     const before = await dumpOldDatabase();
-    await handOver(endedSearchHistory());
+    await handOver(endedAction({ pattern: '/api/search-history' }));
     assert.equal(await dumpOldDatabase(), before);
     assert.deepEqual((await start().store.rows.history.list()).map((row) => row.query), ['Haus']);
   });
@@ -312,8 +296,8 @@ async function listsBeside(): Promise<string[]> {
 }
 
 async function inOldTabList(listName: string, at = NOW): Promise<void> {
-  await inOldTab(async ({ store }) => {
-    await putLocalList({ id: listName, name: listName, languagePair: '' }, { store, now: () => at });
+  await inOldTab(({ store }) => {
+    putLocalList({ id: listName, name: listName, languagePair: '' }, { store, now: () => at });
   });
 }
 

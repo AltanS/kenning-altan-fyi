@@ -117,7 +117,7 @@ const payloadSchemas = {
     pivot: z.string().nullable().optional(),
   }),
   documents: z.object({
-    kind: z.enum(['explanation', 'room', 'sentence-notes', 'own-course']),
+    kind: z.enum(['explanation', 'room', 'sentence-notes', 'own-course', 'tutor-note']),
     at: z.number(),
     title: z.string(),
     from: lang.nullable(),
@@ -137,7 +137,7 @@ const payloadSchemas = {
     gloss: z.string(),
     glossSource: z.enum(['list', 'device', 'guess', 'own']),
     conceptId: z.string().nullable(),
-    source: z.enum(['looked-up', 'opened', 'starred', 'list', 'room']),
+    source: z.enum(['looked-up', 'opened', 'starred', 'list', 'room', 'tutor']),
     entryId: z.string().nullable(),
     context: z.string().nullable(),
     contextGloss: z.string().nullable(),

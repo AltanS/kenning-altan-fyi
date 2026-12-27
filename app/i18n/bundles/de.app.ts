@@ -13,6 +13,8 @@ import settings from '../../locales/de/settings.json';
 import check from '../../locales/de/check.json';
 import own from '../../locales/de/own.json';
 import shared from '../../locales/de/shared.json';
+import ai from '../../locales/de/ai.json';
+import tutor from '../../locales/de/tutor.json';
 import type { AppCatalogs } from '../namespaces';
 
-export default { common, translate, word, states, practice, session, course, talk, explain, notebook, settings, check, own, shared } satisfies AppCatalogs;
+export default { common, translate, word, states, practice, session, course, talk, explain, notebook, settings, check, own, shared, ai, tutor } satisfies AppCatalogs;

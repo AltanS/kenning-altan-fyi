@@ -19,7 +19,7 @@
 import { and, desc, eq, inArray, sql } from 'drizzle-orm';
 import { z } from 'zod';
 
-import type { DictionaryDb } from '#app/lib/dictionary/queries.server';
+import type { Database } from '#drizzle/database';
 import type { JsonObject } from '#app/lib/json';
 import { isLang } from '#app/lib/lang';
 import { entryId, utcDay } from '#app/lib/store/entry-id';
@@ -64,7 +64,7 @@ export type PushOutcome =
 class AccountFullError extends Error {}
 
 /** Applies one batch, whole or not at all. A row that lost against a newer one is not an error. */
-export async function pushRows(db: DictionaryDb, input: PushInput): Promise<PushOutcome> {
+export async function pushRows(db: Database, input: PushInput): Promise<PushOutcome> {
   try {
     return await db.transaction((tx) => applyBatch(tx, input));
   } catch (cause) {
@@ -73,7 +73,7 @@ export async function pushRows(db: DictionaryDb, input: PushInput): Promise<Push
   }
 }
 
-async function applyBatch(tx: DictionaryDb, input: PushInput): Promise<PushOutcome> {
+async function applyBatch(tx: Database, input: PushInput): Promise<PushOutcome> {
   const account = await lockAccount(tx, input.userId);
   // Committed, not rolled back: the epoch in this answer may be one this very
   // transaction created, and a device must not be told a name that is gone.
@@ -106,7 +106,7 @@ function outgrowsLimit({ account, change, byteLimit }: { account: SelectSyncUser
 }
 
 /** Reads and locks the account row, and creates it for an account that has never synced. */
-async function lockAccount(tx: DictionaryDb, userId: number): Promise<SelectSyncUser> {
+async function lockAccount(tx: Database, userId: number): Promise<SelectSyncUser> {
   await tx.insert(syncUsers).values({ userId }).onConflictDoNothing();
   const [account] = await tx.select().from(syncUsers).where(eq(syncUsers.userId, userId)).for('update');
   if (account === undefined) throw new Error('The sync account row is missing right after it was created');
@@ -142,7 +142,7 @@ const NO_CHANGE = { rows: 0, tombstones: 0, bytes: 0 } satisfies Change;
  * gap is harmless. A number given out twice would not be.
  */
 async function applyRows(
-  tx: DictionaryDb,
+  tx: Database,
   { account, rows }: { account: SelectSyncUser; rows: readonly WireRow[] },
 ): Promise<{ after: number; change: Change }> {
   if (rows.length === 0) return { after: account.lastSeq, change: NO_CHANGE };
@@ -177,7 +177,7 @@ async function applyRows(
  * phone could name different winners, and the two copies would never agree.
  */
 async function upsertRows(
-  tx: DictionaryDb,
+  tx: Database,
   { account, rows }: { account: SelectSyncUser; rows: readonly WireRow[] },
 ): Promise<Change> {
   const batch = JSON.stringify(rows.map((row, index) => ({ ...row, ord: index + 1 })));
@@ -220,7 +220,7 @@ async function upsertRows(
  * Only living ones count, and only living ones go. A deleted lookup is what tells the other devices to
  * delete it too. Without it a phone that was away for a month would keep showing it.
  */
-async function pruneHistory(tx: DictionaryDb, userId: number): Promise<Change> {
+async function pruneHistory(tx: Database, userId: number): Promise<Change> {
   const result = await tx.execute(sql`
     WITH gone AS (
       DELETE FROM sync_rows
@@ -241,7 +241,7 @@ async function pruneHistory(tx: DictionaryDb, userId: number): Promise<Change> {
  * Without it "deleted" would be true on the page and false in the database.
  */
 async function forgetOldSearches(
-  tx: DictionaryDb,
+  tx: Database,
   { userId, rows }: { userId: number; rows: readonly WireRow[] },
 ): Promise<void> {
   const deleted = new Set(rows.filter((row) => row.c === 'history' && row.del).map((row) => row.id));
@@ -271,11 +271,11 @@ export interface PullInput {
 export type PullOutcome = { state: 'page'; page: PullAnswer } | { state: 'epoch-changed'; epoch: string | null };
 
 /** The next page of rows after `since`, in the order they were committed. */
-export async function pullRows(db: DictionaryDb, input: PullInput): Promise<PullOutcome> {
+export async function pullRows(db: Database, input: PullInput): Promise<PullOutcome> {
   return db.transaction((tx) => readPage(tx, input), { isolationLevel: 'repeatable read', accessMode: 'read only' });
 }
 
-async function readPage(tx: DictionaryDb, input: PullInput): Promise<PullOutcome> {
+async function readPage(tx: Database, input: PullInput): Promise<PullOutcome> {
   const { userId, since, epoch } = input;
   const [account] = await tx.select().from(syncUsers).where(eq(syncUsers.userId, userId));
   const [blob] = await tx
@@ -319,7 +319,7 @@ const storedRowSchema = z.discriminatedUnion('del', [
 
 /** At least one row whatever its size, else a cursor could never pass it. */
 async function readRows(
-  tx: DictionaryDb,
+  tx: Database,
   { userId, since, limit, maxBytes }: PullInput,
 ): Promise<PullAnswer['rows']> {
   const result = await tx.execute(sql`
@@ -347,10 +347,10 @@ function onWire({ s, ...row }: z.infer<typeof storedRowSchema>): PullAnswer['row
  * Copies what the old server tables hold for this reader, once.
  *
  * The stamp `(0, 'legacy')` loses against every write of a device, so it is safe
- * whatever the device did first. The old tables stay as they are, because an
- * open tab with the old build still reads them.
+ * whatever the device did first. The old tables stay as they are: they are the
+ * way back to the old version, and a copy that went wrong can be made again.
  */
-export async function carryOver(db: DictionaryDb, userId: number): Promise<CarryOverAnswer> {
+export async function carryOver(db: Database, userId: number): Promise<CarryOverAnswer> {
   return db.transaction(async (tx) => {
     const account = await lockAccount(tx, userId);
     if (account.carriedOverAt !== null) return { state: 'already', rows: 0 };
@@ -377,7 +377,7 @@ export async function carryOver(db: DictionaryDb, userId: number): Promise<Carry
  * twice. A new epoch makes all of them start again from zero and send what they
  * have, which also brings back what was written after the backup.
  */
-export async function rotateEpochs(db: DictionaryDb): Promise<number> {
+export async function rotateEpochs(db: Database): Promise<number> {
   const rotated = await db
     .update(syncUsers)
     .set({ epoch: sql`gen_random_uuid()`, updatedAt: sql`now()` })
@@ -385,7 +385,7 @@ export async function rotateEpochs(db: DictionaryDb): Promise<number> {
   return rotated.length;
 }
 
-async function oldSearches(tx: DictionaryDb, userId: number): Promise<WireRow[]> {
+async function oldSearches(tx: Database, userId: number): Promise<WireRow[]> {
   const old = await tx
     .select()
     .from(searchHistory)
@@ -416,7 +416,7 @@ const oldExplanationSchema = z.object({
   answer: z.json(),
 });
 
-async function oldExplanations(tx: DictionaryDb, userId: number): Promise<WireRow[]> {
+async function oldExplanations(tx: Database, userId: number): Promise<WireRow[]> {
   const result = await tx.execute(sql`
     SELECT a.id, a.question, a.from_language AS "from", a.to_language AS "to", e.answer,
       round(extract(epoch FROM a.asked_at) * 1000)::float8 AS at
@@ -443,7 +443,7 @@ async function oldExplanations(tx: DictionaryDb, userId: number): Promise<WireRo
   });
 }
 
-async function oldRooms(tx: DictionaryDb, userId: number): Promise<WireRow[]> {
+async function oldRooms(tx: Database, userId: number): Promise<WireRow[]> {
   const old = await tx
     .select()
     .from(rooms)
