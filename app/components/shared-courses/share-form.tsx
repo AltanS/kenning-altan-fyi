@@ -13,7 +13,7 @@ import { Button } from '#app/components/ui/button';
 import { Input } from '#app/components/ui/input';
 import { parsePublicName, PUBLIC_NAME_MAX_CHARS } from '#app/lib/authorship/public-name';
 import type { OwnCourse } from '#app/lib/own-course/format';
-import type { CourseLicence } from '#app/lib/shared-courses/contract';
+import { COURSE_LICENCE } from '#app/lib/shared-courses/contract';
 import { courseCounts } from '#app/lib/shared-courses/course-facts';
 import { sendCourse, type SendOutcome } from '#app/lib/shared-courses/send-course';
 import { MAIN_BUTTON, Ruled, RuledItem } from './parts';
@@ -23,12 +23,11 @@ import { ShareError } from './share-error';
 export interface ShareFormProps {
   course: OwnCourse;
   userId: number;
-  licence: CourseLicence;
   lastName: string | null;
   onSent: () => void;
 }
 
-export function ShareForm({ course, userId, licence, lastName, onSent }: ShareFormProps) {
+export function ShareForm({ course, userId, lastName, onSent }: ShareFormProps) {
   const { t, i18n } = useTranslation('shared');
   const [name, setName] = useState(lastName ?? '');
   const [hasAgreed, setHasAgreed] = useState(false);
@@ -41,7 +40,7 @@ export function ShareForm({ course, userId, licence, lastName, onSent }: ShareFo
   async function send(): Promise<void> {
     setIsBusy(true);
     setOutcome(null);
-    const sent = await sendCourse({ userId, course, licenceId: licence.id, name, parseName: parsePublicName });
+    const sent = await sendCourse({ userId, course, licenceId: COURSE_LICENCE.id, name, parseName: parsePublicName });
     setIsBusy(false);
     if (sent.kind === 'waiting') {
       onSent();
@@ -80,7 +79,11 @@ export function ShareForm({ course, userId, licence, lastName, onSent }: ShareFo
           {t('shareNameHint')}
         </p>
       </div>
-      <Yes isChecked={hasAgreed} onChange={setHasAgreed} text={licence.text[toExplainLang(i18n.language)]} />
+      <Yes isChecked={hasAgreed} onChange={setHasAgreed} text={COURSE_LICENCE.text[toExplainLang(i18n.language)]} />
+      {/* Outside the label, or a tap on it would tick the box. */}
+      <a href={COURSE_LICENCE.deed[toExplainLang(i18n.language)]} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center text-sm underline underline-offset-4 hover:no-underline">
+        {t('shareDeed')}
+      </a>
       <Yes isChecked={isOwnWork} onChange={setIsOwnWork} text={t('shareOwnWork')} />
       {outcome !== null && (
         <p className="mt-4 grid grid-cols-[1.25rem_1fr] gap-x-2 text-sm" role="alert">

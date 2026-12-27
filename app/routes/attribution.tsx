@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next';
 import type { MetaFunction } from 'react-router';
 
 import { documentTitle, metaLanguage, metaTitle } from '#app/i18n/meta-title';
-import { COURSE_LICENCE } from '#app/lib/shared-courses/contract';
 import { SOURCE_CREDITS, type SourceCredit } from '#app/lib/source-credits';
 
 /**
@@ -71,13 +70,13 @@ function SourceCard({ source: { id, credits, licences, websites } }: { source: S
 }
 
 /** Who writes the courses of the learners. No credit of ours fits: each of them says its writer and its licence itself. */
-export function LearnerCourses({ isSharingOpen }: { isSharingOpen: boolean }) {
+export function LearnerCourses() {
   const { t } = useTranslation('legal');
   return (
     <section id="learnerCourses" className="scroll-mt-24 rounded-lg border bg-card p-4 shadow-sm">
       <h2 className="font-display text-base font-semibold">{t('sources.learnerCourses.title')}</h2>
       <p className="mt-1 text-sm text-muted-foreground">{t('sources.learnerCourses.body')}</p>
-      {isSharingOpen && <p className="mt-1 text-sm text-muted-foreground">{t('sources.learnerCourses.shared')}</p>}
+      <p className="mt-1 text-sm text-muted-foreground">{t('sources.learnerCourses.shared')}</p>
     </section>
   );
 }
@@ -95,7 +94,7 @@ export default function AttributionRoute() {
         {SOURCE_CREDITS.map((source) => (
           <SourceCard key={source.id} source={source} />
         ))}
-        <LearnerCourses isSharingOpen={COURSE_LICENCE !== null} />
+        <LearnerCourses />
       </div>
     </div>
   );

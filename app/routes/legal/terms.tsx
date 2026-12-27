@@ -6,7 +6,7 @@ import { H1, H2, P } from '#app/components/typography';
 import PublicWrapper from '#app/components/public-wrapper';
 import { toExplainLang } from '#app/components/practice/learner/learner-setup';
 import { documentTitle, metaLanguage } from '#app/i18n/meta-title';
-import { COURSE_LICENCE, type CourseLicence } from '#app/lib/shared-courses/contract';
+import { COURSE_LICENCE } from '#app/lib/shared-courses/contract';
 import { LEGAL_LAST_UPDATED, formatLegalDate } from './last-updated';
 import { OPERATOR } from './operator';
 import { LegalPageLinks } from './page-links';
@@ -44,8 +44,8 @@ import { LegalPageLinks } from './page-links';
  * SECTION 8 IS WHAT THE DIGITAL SERVICES ACT ASKS OF A SMALL HOST, Regulation (EU)
  * 2022/2065: the contact point (Articles 11 and 12), the rules for what others
  * write and how we apply them (14), the way to send a notice (16) and the reason
- * behind a decision (17). Its rules on sharing stand there only while somebody can
- * share, and the licence is quoted from `COURSE_LICENCE`, never named here. The
+ * behind a decision (17). The licence on sharing is quoted
+ * from `COURSE_LICENCE`, never typed here. The
  * reasons for a refusal are in `app/lib/shared-courses/decision.ts`.
  *
  * The party is the legal person in `operator.ts`, named on the imprint page and
@@ -55,8 +55,7 @@ export const meta: MetaFunction = ({ matches }) => [
   { title: documentTitle(metaLanguage(matches), 'legal:meta.termsTitle') },
 ];
 
-/** `licence` is an input so that a test can read the page of the day on which sharing opens. */
-export function TermsContent({ licence = COURSE_LICENCE }: { licence?: CourseLicence | null }) {
+export function TermsContent() {
   const { t, i18n } = useTranslation('legal');
 
   return (
@@ -119,24 +118,23 @@ export function TermsContent({ licence = COURSE_LICENCE }: { licence?: CourseLic
       <section className="mb-8">
         <H2 variant="sectionHeader">{t('terms.s8Heading')}</H2>
         <P className="mt-4">{t('terms.s8Body1')}</P>
-        {licence === null ? (
-          <P className="mt-4">{t('terms.s8Closed')}</P>
-        ) : (
-          <>
-            <P className="mt-4">{t('terms.s8Share1')}</P>
-            <ul className="mt-4">
-              <li>{t('terms.s8ShareItem1')}</li>
-              <li>{t('terms.s8ShareItem2')}</li>
-              <li>{t('terms.s8ShareItem3')}</li>
-              <li>{t('terms.s8ShareItem4')}</li>
-            </ul>
-            <P className="mt-4">{t('terms.s8Share2')}</P>
-            <blockquote>{licence.text[toExplainLang(i18n.language)]}</blockquote>
-            <P className="mt-4">{t('terms.s8Share3')}</P>
-            <P className="mt-4">{t('terms.s8Share4')}</P>
-            <P className="mt-4">{t('terms.s8Share5')}</P>
-          </>
-        )}
+        <P className="mt-4">{t('terms.s8Share1')}</P>
+        <ul className="mt-4">
+          <li>{t('terms.s8ShareItem1')}</li>
+          <li>{t('terms.s8ShareItem2')}</li>
+          <li>{t('terms.s8ShareItem3')}</li>
+          <li>{t('terms.s8ShareItem4')}</li>
+        </ul>
+        <P className="mt-4">{t('terms.s8Share2')}</P>
+        <blockquote>{COURSE_LICENCE.text[toExplainLang(i18n.language)]}</blockquote>
+        <P className="mt-4">
+          <a href={COURSE_LICENCE.deed[toExplainLang(i18n.language)]} target="_blank" rel="noreferrer">
+            {t('terms.s8Deed')}
+          </a>
+        </P>
+        <P className="mt-4">{t('terms.s8Share3')}</P>
+        <P className="mt-4">{t('terms.s8Share4')}</P>
+        <P className="mt-4">{t('terms.s8Share5')}</P>
         <P className="mt-4">{t('terms.s8Report1')}</P>
         <P className="mt-4">{t('terms.s8Report2')}</P>
         <P className="mt-4">{t('terms.s8Contact1')}</P>

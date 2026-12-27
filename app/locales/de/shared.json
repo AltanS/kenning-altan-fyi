@@ -79,7 +79,6 @@
   "shareNameHint": "Er steht neben dem Kurs. Lass das Feld leer, wenn du keinen Namen angeben willst. Deine Mailadresse wird nie gezeigt.",
   "shareBack": "Du kannst ihn jederzeit zurückziehen. Kopien, die andere hinzugefügt haben, bleiben bei ihnen.",
   "shareSend": "An uns senden",
-  "shareNotOpen": "Teilen ist noch nicht freigeschaltet. Dein Kurs bleibt auf deinem Gerät.",
   "shareAccount": "Zum Teilen brauchst du ein Konto, damit du den Kurs später ändern oder zurückziehen kannst.",
   "shareAccountNew": "Konto erstellen",
   "shareAccountIn": "Anmelden",
@@ -115,6 +114,7 @@
   "shareUnknown": "Wir konnten nicht nachfragen, ob er geteilt ist.",
   "takeBackDecided": "Es gibt nichts mehr zurückzuziehen. Er wurde abgelehnt oder entfernt.",
   "takeBackFailed": "Nicht zurückgezogen. Versuch es noch einmal, wenn du eine Verbindung hast.",
+  "shareDeed": "CC0 1.0 Universal auf creativecommons.org lesen",
   "shareOwnWork": "Ich habe das mit der App erstellt oder selbst geschrieben. Nichts stammt aus Büchern oder von Websites.",
   "shareObject": "Du kannst per E-Mail widersprechen. Die Adresse steht im Impressum."
 }

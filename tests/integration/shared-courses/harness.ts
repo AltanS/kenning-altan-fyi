@@ -13,9 +13,8 @@ import { RouterContextProvider } from 'react-router';
 import { z } from 'zod';
 
 import type { OwnCourse } from '../../../app/lib/own-course/format';
-import { ownSharedCoursesSchema, shareAnswerSchema, shareRefusalSchema, type CourseLicence, type OwnSharedCourse } from '../../../app/lib/shared-courses/contract';
+import { COURSE_LICENCE, ownSharedCoursesSchema, shareAnswerSchema, shareRefusalSchema, type OwnSharedCourse } from '../../../app/lib/shared-courses/contract';
 import { CLIENT_IP_HEADER, resetRateLimits } from '../../../app/middleware/rate-limit';
-import { serveShare } from '../../../app/middleware/shared-courses/share';
 import * as listRoute from '../../../app/routes/api.v2.courses';
 import * as courseRoute from '../../../app/routes/api.v2.courses.$id';
 import * as reportRoute from '../../../app/routes/api.v2.courses.$id.report';
@@ -24,6 +23,7 @@ import * as mineRoute from '../../../app/routes/api.v2.courses.mine';
 import * as shareRoute from '../../../app/routes/api.v2.courses.share';
 import * as superList from '../../../app/routes/super/courses';
 import * as superCourse from '../../../app/routes/super/courses.$id';
+import { createMemoryTransport, setTransportForTests } from '../../../app/services/email.server';
 import { getRawDb } from '../../../drizzle/db';
 import { sharedCourses, users, type SelectSharedCourse } from '../../../drizzle/schema';
 import type { TestUserSession } from '../../fixtures/user-session';
@@ -33,16 +33,11 @@ export type Reader = TestUserSession;
 
 beforeEach(() => resetRateLimits());
 
-/** A licence of these tests, so that they do not depend on whether the community is open today. */
-export const LICENCE: CourseLicence = { id: 'test-1', text: { en: 'Anyone may use it.', de: 'Alle dürfen es nutzen.' } };
+/** Every mail that a request of these tests sent. */
+export const mails = createMemoryTransport();
+setTransportForTests(mails);
 
-/** The share route on the day after the licence was decided. */
-const openShareRoute = {
-  loader: ({ request }: { request: Request }) => serveShare({ request, licence: LICENCE }),
-  action: ({ request }: { request: Request }) => serveShare({ request, licence: LICENCE }),
-};
-
-export const routes = { listRoute, courseRoute, reportRoute, takeBackRoute, mineRoute, shareRoute, openShareRoute };
+export const routes = { listRoute, courseRoute, reportRoute, takeBackRoute, mineRoute, shareRoute };
 
 /** Somebody who may decide. */
 export async function newOperator(): Promise<Reader> {
@@ -61,8 +56,8 @@ interface Shared {
 /** Sends a course in the way of the app, or any other value in its place. */
 export async function share(reader: Reader, course: OwnCourse | z.core.util.JSONType, publicName: string | null = null): Promise<Shared> {
   resetRateLimits();
-  const body = JSON.stringify({ course, publicName, licence: LICENCE.id });
-  const response = await send(openShareRoute, { path: '/api/v2/courses/share', reader, body });
+  const body = JSON.stringify({ course, publicName, licence: COURSE_LICENCE.id });
+  const response = await send(shareRoute, { path: '/api/v2/courses/share', reader, body });
   const { status, body: answer } = await read(response, z.union([shareAnswerSchema, shareRefusalSchema]));
   return 'error' in answer ? { status, said: answer.error, faults: answer.faults?.length ?? 0 } : { status, said: answer.state, faults: 0 };
 }
