@@ -1,9 +1,7 @@
-/** The decisions about the model's files that the Settings rows and the offer line share. */
+/** What the offer line needs to know about the model's files. */
 import { MODEL_PACKS, type ModelRuntime } from '#app/lib/ai/lm/client';
-import type { PackFailure, PackManifest, PackState } from '#app/lib/packs/manifest';
+import type { PackManifest } from '#app/lib/packs/manifest';
 import type { KvValues } from '#app/lib/store/ports';
-
-export const MODEL_MEMORY = { litert: '4 GB', wllama: '7 GB' } as const satisfies Record<ModelRuntime, string>;
 
 /** Bytes of the model pack and of what it requires. null when the list has no such pack. */
 export function modelBytes(manifest: PackManifest, runtime: ModelRuntime): number | null {
@@ -11,29 +9,6 @@ export function modelBytes(manifest: PackManifest, runtime: ModelRuntime): numbe
   if (model === undefined) return null;
   const required = manifest.packs.filter((pack) => model.requires.includes(pack.id));
   return [model, ...required].flatMap((pack) => pack.files).reduce((sum, file) => sum + file.bytes, 0);
-}
-
-const FAILURE_KEYS = {
-  network: 'settingsNetwork',
-  hash: 'settingsDamaged',
-  'no-room': 'settingsNoRoom',
-  evicted: 'settingsEvicted',
-} as const satisfies Record<Exclude<PackFailure, 'cancelled'>, string>;
-
-export type ModelRow =
-  | { kind: 'get'; problem: (typeof FAILURE_KEYS)[keyof typeof FAILURE_KEYS] | null }
-  | { kind: 'downloading' | 'paused'; done: number; total: number }
-  | { kind: 'ready' }
-  | { kind: 'other-tab' };
-
-export function modelRow(state: PackState): ModelRow {
-  if (state.state === 'ready') return { kind: 'ready' };
-  if (state.state === 'other-tab') return { kind: 'other-tab' };
-  if (state.state === 'absent') return { kind: 'get', problem: null };
-  if (state.state === 'failed') {
-    return { kind: 'get', problem: state.failure === 'cancelled' ? null : FAILURE_KEYS[state.failure] };
-  }
-  return { kind: state.state, done: state.received, total: state.total };
 }
 
 /** Sentences a reader translates before the offer line shows. */

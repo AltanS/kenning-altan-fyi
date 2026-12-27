@@ -1,10 +1,10 @@
-/** The decisions of the model slots: what is offered, what is kept free, what a size and a pack state read as. */
+/** The decisions of the model slots: what is offered, what is kept free, and what a size reads as. */
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
 import { anyOpen, createCanSecond } from '#app/components/model/gate-rules';
 import { readConcepts } from '#app/components/model/lexicon';
-import { modelBytes, modelRow, shouldOffer } from '#app/components/model/model-pack';
+import { modelBytes, shouldOffer } from '#app/components/model/model-pack';
 import { gigabytes } from '#app/components/model/size-text';
 import type { EngineStatus, GateEntry, LanguageModel } from '#app/lib/ai/contracts';
 import { createGate } from '#app/lib/ai/gates';
@@ -119,16 +119,6 @@ describe('sizes', () => {
     };
     assert.equal(modelBytes(manifest, 'litert'), 107);
     assert.equal(modelBytes(manifest, 'wllama'), null);
-  });
-
-  it('gives each pack state its own row, and each failure its own sentence', () => {
-    assert.deepEqual(modelRow({ state: 'absent' }), { kind: 'get', problem: null });
-    assert.deepEqual(modelRow({ state: 'failed', failure: 'hash', received: 0 }), {
-      kind: 'get',
-      problem: 'settingsDamaged',
-    });
-    assert.deepEqual(modelRow({ state: 'failed', failure: 'cancelled', received: 0 }), { kind: 'get', problem: null });
-    assert.deepEqual(modelRow({ state: 'paused', received: 1, total: 2 }), { kind: 'paused', done: 1, total: 2 });
   });
 });
 

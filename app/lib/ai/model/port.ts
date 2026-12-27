@@ -88,13 +88,15 @@ export type Role = 'tutor' | 'fast' | 'advanced';
 export type Roles = Record<Role, ModelRef | null>;
 
 /**
- * What a screen shows for one connection. 'unchecked' until the first check.
+ * What a screen shows for one connection.
+ * 'unchecked': not since the page was opened. `since`: when the last check was, ms since 1970. null: never, or not known.
+ * 'ready': `models` is how many models the last check has listed. 0: it answers, and nobody has read the list yet.
  * 'needs-key': the key was only in memory and the tab is new, or the provider ended the key.
  */
 export type ConnectionState =
-  | { state: 'unchecked' }
+  | { state: 'unchecked'; since: number | null }
   | { state: 'checking' }
-  | { state: 'ready'; account: AccountFacts | null; isKeyKept: boolean }
+  | { state: 'ready'; account: AccountFacts | null; isKeyKept: boolean; models: number }
   | { state: 'needs-key' }
   | { state: 'problem'; problem: AiProblem };
 
@@ -383,6 +385,10 @@ export interface ConnectionDraft {
 
 /** What Settings and the first-use sheets call. Page side. It never returns a key. */
 export interface Connections {
+  /**
+   * The connections that the learner made. The device and the browser are here too when they can answer on this device,
+   * with one entry each at most: so an entry of theirs does not say that the learner has done anything.
+   */
   list(): Promise<ConnectionView[]>;
   /** Throws for an address that no gate may reach (see gateTargetOf in gate-rpc.ts). */
   add(draft: ConnectionDraft): Promise<ConnectionView>;
@@ -396,6 +402,7 @@ export interface Connections {
   test(ref: ModelRef): Promise<Probe>;
   /** Forgets the key, in memory and on the device, and every role that used the connection. */
   remove(connectionId: string): Promise<void>;
+  /** Writes `aiStay`, and keeps or forgets the keys that are there. */
   setStay(stay: boolean): Promise<void>;
   roles(): Promise<Roles>;
   setRole(role: Role, ref: ModelRef | null): Promise<void>;

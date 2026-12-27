@@ -15,6 +15,15 @@ import { useLocation } from 'react-router';
 
 import { browserView, stayAt } from '#app/lib/shell/stay-at';
 
+/** Sections that had another name once. A link that somebody kept still leads there. */
+const OLD_NAMES: ReadonlyMap<string, string> = new Map([['model', 'ai']]);
+
+/** The id of the section that the end of an address names, or null. */
+export function sectionIdOf(hash: string): string | null {
+  const name = hash.replace(/^#/u, '');
+  return name === '' ? null : (OLD_NAMES.get(name) ?? name);
+}
+
 /** Where the reader left an entry of the history, by its key. */
 const leftAt = new Map<string, number>();
 
@@ -23,8 +32,8 @@ export function useSectionLink(): void {
   const hasTakenOver = useRef(false);
 
   const begin = useEffectEvent(() => {
-    const id = hash.slice(1);
-    if (id === '') return;
+    const id = sectionIdOf(hash);
+    if (id === null) return;
     const y = leftAt.get(key);
     let isFocused = false;
     hasTakenOver.current = false;
