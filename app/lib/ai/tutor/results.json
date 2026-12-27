@@ -9,7 +9,7 @@
     "samples": 60,
     "wrong": 2,
     "misfit": 4,
-    "askHash": "4d9a8feebfb906d76fa1156ec9f2c0d677278985bbef57938352e9db839fa060",
+    "askHash": "5e7cb8210ad182a366d33fdd379b85cb3398a77dd1c8505cd33906bc9d9210e3",
     "itemsHash": "f6118d890f120fbf89237067de7ca2db664ae10dd725d29b78e5b5da0a5b9672",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -28,7 +28,7 @@
     "samples": 60,
     "wrong": 4,
     "misfit": 1,
-    "askHash": "4d9a8feebfb906d76fa1156ec9f2c0d677278985bbef57938352e9db839fa060",
+    "askHash": "5e7cb8210ad182a366d33fdd379b85cb3398a77dd1c8505cd33906bc9d9210e3",
     "itemsHash": "3d566db4f116934bab9300e4ec17ee0f0e4fea914efa2aa2e675c5fe9c4cf338",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -47,7 +47,7 @@
     "samples": 60,
     "wrong": 1,
     "misfit": 2,
-    "askHash": "4d9a8feebfb906d76fa1156ec9f2c0d677278985bbef57938352e9db839fa060",
+    "askHash": "5e7cb8210ad182a366d33fdd379b85cb3398a77dd1c8505cd33906bc9d9210e3",
     "itemsHash": "1173cfb8cf4e7d29592eabe0b3a260fc0c4c133ae7e0f2369df80793d66fc96d",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -66,7 +66,7 @@
     "samples": 60,
     "wrong": 2,
     "misfit": 3,
-    "askHash": "4d9a8feebfb906d76fa1156ec9f2c0d677278985bbef57938352e9db839fa060",
+    "askHash": "5e7cb8210ad182a366d33fdd379b85cb3398a77dd1c8505cd33906bc9d9210e3",
     "itemsHash": "5a9670bff386b518c1fd43e01188963237c5e1dc4dd8c9706671b48f4024f7aa",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -85,7 +85,7 @@
     "samples": 60,
     "wrong": 1,
     "misfit": 0,
-    "askHash": "d796b5ee420857615f91a8db8285e1e0df71b2e10a181fc7f4ceafd1de94951e",
+    "askHash": "4f4b3c216aee43f127fb84dfbd07d290cebe98f949abf124743853869144c15e",
     "itemsHash": "f6118d890f120fbf89237067de7ca2db664ae10dd725d29b78e5b5da0a5b9672",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -104,7 +104,7 @@
     "samples": 60,
     "wrong": 1,
     "misfit": 0,
-    "askHash": "d796b5ee420857615f91a8db8285e1e0df71b2e10a181fc7f4ceafd1de94951e",
+    "askHash": "4f4b3c216aee43f127fb84dfbd07d290cebe98f949abf124743853869144c15e",
     "itemsHash": "3d566db4f116934bab9300e4ec17ee0f0e4fea914efa2aa2e675c5fe9c4cf338",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -123,7 +123,7 @@
     "samples": 60,
     "wrong": 1,
     "misfit": 1,
-    "askHash": "d796b5ee420857615f91a8db8285e1e0df71b2e10a181fc7f4ceafd1de94951e",
+    "askHash": "4f4b3c216aee43f127fb84dfbd07d290cebe98f949abf124743853869144c15e",
     "itemsHash": "1173cfb8cf4e7d29592eabe0b3a260fc0c4c133ae7e0f2369df80793d66fc96d",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -142,7 +142,7 @@
     "samples": 60,
     "wrong": 2,
     "misfit": 0,
-    "askHash": "d796b5ee420857615f91a8db8285e1e0df71b2e10a181fc7f4ceafd1de94951e",
+    "askHash": "4f4b3c216aee43f127fb84dfbd07d290cebe98f949abf124743853869144c15e",
     "itemsHash": "5a9670bff386b518c1fd43e01188963237c5e1dc4dd8c9706671b48f4024f7aa",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -161,7 +161,7 @@
     "samples": 155,
     "wrong": 4,
     "misfit": 22,
-    "askHash": "0910a5f9abe29792024ec07d373f858b441eb42d66524bdeea2c28f56c5c2243",
+    "askHash": "ddad744d6d5fbe71488becd0fb660f516fe1d1df7fb8bdfb8ea9228e83211454",
     "itemsHash": "2413bf4322beab901c139703971db391cc73e2b3b7adac153cac6b4ff5b1e2fd",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -180,7 +180,7 @@
     "samples": 156,
     "wrong": 8,
     "misfit": 16,
-    "askHash": "0910a5f9abe29792024ec07d373f858b441eb42d66524bdeea2c28f56c5c2243",
+    "askHash": "ddad744d6d5fbe71488becd0fb660f516fe1d1df7fb8bdfb8ea9228e83211454",
     "itemsHash": "fb590d491f5135344262c07cf8884ad7734a71eac50cb2a595c9d039ac9fe66d",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -199,7 +199,7 @@
     "samples": 156,
     "wrong": 6,
     "misfit": 25,
-    "askHash": "0910a5f9abe29792024ec07d373f858b441eb42d66524bdeea2c28f56c5c2243",
+    "askHash": "ddad744d6d5fbe71488becd0fb660f516fe1d1df7fb8bdfb8ea9228e83211454",
     "itemsHash": "497e8675cbf69419adfe359462ca503905daba9b8cfd574ff75c88eaf20c2dc7",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -218,7 +218,7 @@
     "samples": 154,
     "wrong": 5,
     "misfit": 21,
-    "askHash": "0910a5f9abe29792024ec07d373f858b441eb42d66524bdeea2c28f56c5c2243",
+    "askHash": "ddad744d6d5fbe71488becd0fb660f516fe1d1df7fb8bdfb8ea9228e83211454",
     "itemsHash": "51a7d8e9216d323e92acd0335f8c5ad8ad91745698bebeec6c454a4b78b8be7b",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -237,7 +237,7 @@
     "samples": 60,
     "wrong": 3,
     "misfit": 4,
-    "askHash": "4d9a8feebfb906d76fa1156ec9f2c0d677278985bbef57938352e9db839fa060",
+    "askHash": "5e7cb8210ad182a366d33fdd379b85cb3398a77dd1c8505cd33906bc9d9210e3",
     "itemsHash": "f6118d890f120fbf89237067de7ca2db664ae10dd725d29b78e5b5da0a5b9672",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -256,7 +256,7 @@
     "samples": 60,
     "wrong": 5,
     "misfit": 1,
-    "askHash": "4d9a8feebfb906d76fa1156ec9f2c0d677278985bbef57938352e9db839fa060",
+    "askHash": "5e7cb8210ad182a366d33fdd379b85cb3398a77dd1c8505cd33906bc9d9210e3",
     "itemsHash": "3d566db4f116934bab9300e4ec17ee0f0e4fea914efa2aa2e675c5fe9c4cf338",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -275,7 +275,7 @@
     "samples": 60,
     "wrong": 1,
     "misfit": 2,
-    "askHash": "4d9a8feebfb906d76fa1156ec9f2c0d677278985bbef57938352e9db839fa060",
+    "askHash": "5e7cb8210ad182a366d33fdd379b85cb3398a77dd1c8505cd33906bc9d9210e3",
     "itemsHash": "1173cfb8cf4e7d29592eabe0b3a260fc0c4c133ae7e0f2369df80793d66fc96d",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -294,7 +294,7 @@
     "samples": 60,
     "wrong": 9,
     "misfit": 2,
-    "askHash": "4d9a8feebfb906d76fa1156ec9f2c0d677278985bbef57938352e9db839fa060",
+    "askHash": "5e7cb8210ad182a366d33fdd379b85cb3398a77dd1c8505cd33906bc9d9210e3",
     "itemsHash": "5a9670bff386b518c1fd43e01188963237c5e1dc4dd8c9706671b48f4024f7aa",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -313,7 +313,7 @@
     "samples": 60,
     "wrong": 2,
     "misfit": 0,
-    "askHash": "d796b5ee420857615f91a8db8285e1e0df71b2e10a181fc7f4ceafd1de94951e",
+    "askHash": "4f4b3c216aee43f127fb84dfbd07d290cebe98f949abf124743853869144c15e",
     "itemsHash": "f6118d890f120fbf89237067de7ca2db664ae10dd725d29b78e5b5da0a5b9672",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -332,7 +332,7 @@
     "samples": 60,
     "wrong": 4,
     "misfit": 0,
-    "askHash": "d796b5ee420857615f91a8db8285e1e0df71b2e10a181fc7f4ceafd1de94951e",
+    "askHash": "4f4b3c216aee43f127fb84dfbd07d290cebe98f949abf124743853869144c15e",
     "itemsHash": "3d566db4f116934bab9300e4ec17ee0f0e4fea914efa2aa2e675c5fe9c4cf338",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -351,7 +351,7 @@
     "samples": 60,
     "wrong": 3,
     "misfit": 0,
-    "askHash": "d796b5ee420857615f91a8db8285e1e0df71b2e10a181fc7f4ceafd1de94951e",
+    "askHash": "4f4b3c216aee43f127fb84dfbd07d290cebe98f949abf124743853869144c15e",
     "itemsHash": "1173cfb8cf4e7d29592eabe0b3a260fc0c4c133ae7e0f2369df80793d66fc96d",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -370,7 +370,7 @@
     "samples": 60,
     "wrong": 4,
     "misfit": 0,
-    "askHash": "d796b5ee420857615f91a8db8285e1e0df71b2e10a181fc7f4ceafd1de94951e",
+    "askHash": "4f4b3c216aee43f127fb84dfbd07d290cebe98f949abf124743853869144c15e",
     "itemsHash": "5a9670bff386b518c1fd43e01188963237c5e1dc4dd8c9706671b48f4024f7aa",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -617,7 +617,7 @@
     "samples": 30,
     "wrong": 5,
     "misfit": 2,
-    "askHash": "4d9a8feebfb906d76fa1156ec9f2c0d677278985bbef57938352e9db839fa060",
+    "askHash": "5e7cb8210ad182a366d33fdd379b85cb3398a77dd1c8505cd33906bc9d9210e3",
     "itemsHash": "f6118d890f120fbf89237067de7ca2db664ae10dd725d29b78e5b5da0a5b9672",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -636,7 +636,7 @@
     "samples": 30,
     "wrong": 2,
     "misfit": 1,
-    "askHash": "4d9a8feebfb906d76fa1156ec9f2c0d677278985bbef57938352e9db839fa060",
+    "askHash": "5e7cb8210ad182a366d33fdd379b85cb3398a77dd1c8505cd33906bc9d9210e3",
     "itemsHash": "f6118d890f120fbf89237067de7ca2db664ae10dd725d29b78e5b5da0a5b9672",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -655,7 +655,7 @@
     "samples": 30,
     "wrong": 6,
     "misfit": 1,
-    "askHash": "4d9a8feebfb906d76fa1156ec9f2c0d677278985bbef57938352e9db839fa060",
+    "askHash": "5e7cb8210ad182a366d33fdd379b85cb3398a77dd1c8505cd33906bc9d9210e3",
     "itemsHash": "3d566db4f116934bab9300e4ec17ee0f0e4fea914efa2aa2e675c5fe9c4cf338",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -674,7 +674,7 @@
     "samples": 30,
     "wrong": 1,
     "misfit": 1,
-    "askHash": "4d9a8feebfb906d76fa1156ec9f2c0d677278985bbef57938352e9db839fa060",
+    "askHash": "5e7cb8210ad182a366d33fdd379b85cb3398a77dd1c8505cd33906bc9d9210e3",
     "itemsHash": "3d566db4f116934bab9300e4ec17ee0f0e4fea914efa2aa2e675c5fe9c4cf338",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -693,7 +693,7 @@
     "samples": 30,
     "wrong": 2,
     "misfit": 1,
-    "askHash": "4d9a8feebfb906d76fa1156ec9f2c0d677278985bbef57938352e9db839fa060",
+    "askHash": "5e7cb8210ad182a366d33fdd379b85cb3398a77dd1c8505cd33906bc9d9210e3",
     "itemsHash": "1173cfb8cf4e7d29592eabe0b3a260fc0c4c133ae7e0f2369df80793d66fc96d",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -712,7 +712,7 @@
     "samples": 30,
     "wrong": 1,
     "misfit": 1,
-    "askHash": "4d9a8feebfb906d76fa1156ec9f2c0d677278985bbef57938352e9db839fa060",
+    "askHash": "5e7cb8210ad182a366d33fdd379b85cb3398a77dd1c8505cd33906bc9d9210e3",
     "itemsHash": "1173cfb8cf4e7d29592eabe0b3a260fc0c4c133ae7e0f2369df80793d66fc96d",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -731,7 +731,7 @@
     "samples": 30,
     "wrong": 7,
     "misfit": 4,
-    "askHash": "4d9a8feebfb906d76fa1156ec9f2c0d677278985bbef57938352e9db839fa060",
+    "askHash": "5e7cb8210ad182a366d33fdd379b85cb3398a77dd1c8505cd33906bc9d9210e3",
     "itemsHash": "5a9670bff386b518c1fd43e01188963237c5e1dc4dd8c9706671b48f4024f7aa",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -750,7 +750,7 @@
     "samples": 30,
     "wrong": 5,
     "misfit": 2,
-    "askHash": "4d9a8feebfb906d76fa1156ec9f2c0d677278985bbef57938352e9db839fa060",
+    "askHash": "5e7cb8210ad182a366d33fdd379b85cb3398a77dd1c8505cd33906bc9d9210e3",
     "itemsHash": "5a9670bff386b518c1fd43e01188963237c5e1dc4dd8c9706671b48f4024f7aa",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -769,7 +769,7 @@
     "samples": 30,
     "wrong": 2,
     "misfit": 0,
-    "askHash": "d796b5ee420857615f91a8db8285e1e0df71b2e10a181fc7f4ceafd1de94951e",
+    "askHash": "4f4b3c216aee43f127fb84dfbd07d290cebe98f949abf124743853869144c15e",
     "itemsHash": "f6118d890f120fbf89237067de7ca2db664ae10dd725d29b78e5b5da0a5b9672",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -788,7 +788,7 @@
     "samples": 30,
     "wrong": 2,
     "misfit": 0,
-    "askHash": "d796b5ee420857615f91a8db8285e1e0df71b2e10a181fc7f4ceafd1de94951e",
+    "askHash": "4f4b3c216aee43f127fb84dfbd07d290cebe98f949abf124743853869144c15e",
     "itemsHash": "f6118d890f120fbf89237067de7ca2db664ae10dd725d29b78e5b5da0a5b9672",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -807,7 +807,7 @@
     "samples": 30,
     "wrong": 1,
     "misfit": 1,
-    "askHash": "d796b5ee420857615f91a8db8285e1e0df71b2e10a181fc7f4ceafd1de94951e",
+    "askHash": "4f4b3c216aee43f127fb84dfbd07d290cebe98f949abf124743853869144c15e",
     "itemsHash": "3d566db4f116934bab9300e4ec17ee0f0e4fea914efa2aa2e675c5fe9c4cf338",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -826,7 +826,7 @@
     "samples": 30,
     "wrong": 2,
     "misfit": 0,
-    "askHash": "d796b5ee420857615f91a8db8285e1e0df71b2e10a181fc7f4ceafd1de94951e",
+    "askHash": "4f4b3c216aee43f127fb84dfbd07d290cebe98f949abf124743853869144c15e",
     "itemsHash": "3d566db4f116934bab9300e4ec17ee0f0e4fea914efa2aa2e675c5fe9c4cf338",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -845,7 +845,7 @@
     "samples": 30,
     "wrong": 3,
     "misfit": 1,
-    "askHash": "d796b5ee420857615f91a8db8285e1e0df71b2e10a181fc7f4ceafd1de94951e",
+    "askHash": "4f4b3c216aee43f127fb84dfbd07d290cebe98f949abf124743853869144c15e",
     "itemsHash": "1173cfb8cf4e7d29592eabe0b3a260fc0c4c133ae7e0f2369df80793d66fc96d",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -864,7 +864,7 @@
     "samples": 30,
     "wrong": 2,
     "misfit": 0,
-    "askHash": "d796b5ee420857615f91a8db8285e1e0df71b2e10a181fc7f4ceafd1de94951e",
+    "askHash": "4f4b3c216aee43f127fb84dfbd07d290cebe98f949abf124743853869144c15e",
     "itemsHash": "1173cfb8cf4e7d29592eabe0b3a260fc0c4c133ae7e0f2369df80793d66fc96d",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -883,7 +883,7 @@
     "samples": 30,
     "wrong": 2,
     "misfit": 1,
-    "askHash": "d796b5ee420857615f91a8db8285e1e0df71b2e10a181fc7f4ceafd1de94951e",
+    "askHash": "4f4b3c216aee43f127fb84dfbd07d290cebe98f949abf124743853869144c15e",
     "itemsHash": "5a9670bff386b518c1fd43e01188963237c5e1dc4dd8c9706671b48f4024f7aa",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -902,7 +902,7 @@
     "samples": 30,
     "wrong": 1,
     "misfit": 0,
-    "askHash": "d796b5ee420857615f91a8db8285e1e0df71b2e10a181fc7f4ceafd1de94951e",
+    "askHash": "4f4b3c216aee43f127fb84dfbd07d290cebe98f949abf124743853869144c15e",
     "itemsHash": "5a9670bff386b518c1fd43e01188963237c5e1dc4dd8c9706671b48f4024f7aa",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -921,7 +921,7 @@
     "samples": 154,
     "wrong": 22,
     "misfit": 53,
-    "askHash": "cbd11ff08adb0628680070a99df2a2421bf811417c9fa0e51469ac208b9195cb",
+    "askHash": "15cef476e3029db7ab771faeee5402da1df378fbdee2bf2904f338ca135951c3",
     "itemsHash": "2413bf4322beab901c139703971db391cc73e2b3b7adac153cac6b4ff5b1e2fd",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -940,7 +940,7 @@
     "samples": 155,
     "wrong": 16,
     "misfit": 37,
-    "askHash": "cbd11ff08adb0628680070a99df2a2421bf811417c9fa0e51469ac208b9195cb",
+    "askHash": "15cef476e3029db7ab771faeee5402da1df378fbdee2bf2904f338ca135951c3",
     "itemsHash": "2413bf4322beab901c139703971db391cc73e2b3b7adac153cac6b4ff5b1e2fd",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -959,7 +959,7 @@
     "samples": 155,
     "wrong": 18,
     "misfit": 37,
-    "askHash": "cbd11ff08adb0628680070a99df2a2421bf811417c9fa0e51469ac208b9195cb",
+    "askHash": "15cef476e3029db7ab771faeee5402da1df378fbdee2bf2904f338ca135951c3",
     "itemsHash": "fb590d491f5135344262c07cf8884ad7734a71eac50cb2a595c9d039ac9fe66d",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -978,7 +978,7 @@
     "samples": 154,
     "wrong": 13,
     "misfit": 31,
-    "askHash": "cbd11ff08adb0628680070a99df2a2421bf811417c9fa0e51469ac208b9195cb",
+    "askHash": "15cef476e3029db7ab771faeee5402da1df378fbdee2bf2904f338ca135951c3",
     "itemsHash": "fb590d491f5135344262c07cf8884ad7734a71eac50cb2a595c9d039ac9fe66d",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -997,7 +997,7 @@
     "samples": 155,
     "wrong": 23,
     "misfit": 47,
-    "askHash": "cbd11ff08adb0628680070a99df2a2421bf811417c9fa0e51469ac208b9195cb",
+    "askHash": "15cef476e3029db7ab771faeee5402da1df378fbdee2bf2904f338ca135951c3",
     "itemsHash": "497e8675cbf69419adfe359462ca503905daba9b8cfd574ff75c88eaf20c2dc7",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -1016,7 +1016,7 @@
     "samples": 155,
     "wrong": 14,
     "misfit": 44,
-    "askHash": "cbd11ff08adb0628680070a99df2a2421bf811417c9fa0e51469ac208b9195cb",
+    "askHash": "15cef476e3029db7ab771faeee5402da1df378fbdee2bf2904f338ca135951c3",
     "itemsHash": "497e8675cbf69419adfe359462ca503905daba9b8cfd574ff75c88eaf20c2dc7",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -1035,7 +1035,7 @@
     "samples": 156,
     "wrong": 24,
     "misfit": 41,
-    "askHash": "cbd11ff08adb0628680070a99df2a2421bf811417c9fa0e51469ac208b9195cb",
+    "askHash": "15cef476e3029db7ab771faeee5402da1df378fbdee2bf2904f338ca135951c3",
     "itemsHash": "51a7d8e9216d323e92acd0335f8c5ad8ad91745698bebeec6c454a4b78b8be7b",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -1054,7 +1054,7 @@
     "samples": 154,
     "wrong": 9,
     "misfit": 37,
-    "askHash": "cbd11ff08adb0628680070a99df2a2421bf811417c9fa0e51469ac208b9195cb",
+    "askHash": "15cef476e3029db7ab771faeee5402da1df378fbdee2bf2904f338ca135951c3",
     "itemsHash": "51a7d8e9216d323e92acd0335f8c5ad8ad91745698bebeec6c454a4b78b8be7b",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -1073,7 +1073,7 @@
     "samples": 30,
     "wrong": 0,
     "misfit": 2,
-    "askHash": "98e185c5768c0066e31972b002f5084ce79013a238958ce6bf19003c5e1d2969",
+    "askHash": "8e3e9e0d557b86af2c4cfb14a8b4fa41546290b364851e029d003e6ff2b816c5",
     "itemsHash": "f6118d890f120fbf89237067de7ca2db664ae10dd725d29b78e5b5da0a5b9672",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -1092,7 +1092,7 @@
     "samples": 30,
     "wrong": 1,
     "misfit": 1,
-    "askHash": "98e185c5768c0066e31972b002f5084ce79013a238958ce6bf19003c5e1d2969",
+    "askHash": "8e3e9e0d557b86af2c4cfb14a8b4fa41546290b364851e029d003e6ff2b816c5",
     "itemsHash": "f6118d890f120fbf89237067de7ca2db664ae10dd725d29b78e5b5da0a5b9672",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -1111,7 +1111,7 @@
     "samples": 30,
     "wrong": 2,
     "misfit": 1,
-    "askHash": "98e185c5768c0066e31972b002f5084ce79013a238958ce6bf19003c5e1d2969",
+    "askHash": "8e3e9e0d557b86af2c4cfb14a8b4fa41546290b364851e029d003e6ff2b816c5",
     "itemsHash": "3d566db4f116934bab9300e4ec17ee0f0e4fea914efa2aa2e675c5fe9c4cf338",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -1130,7 +1130,7 @@
     "samples": 30,
     "wrong": 1,
     "misfit": 1,
-    "askHash": "98e185c5768c0066e31972b002f5084ce79013a238958ce6bf19003c5e1d2969",
+    "askHash": "8e3e9e0d557b86af2c4cfb14a8b4fa41546290b364851e029d003e6ff2b816c5",
     "itemsHash": "3d566db4f116934bab9300e4ec17ee0f0e4fea914efa2aa2e675c5fe9c4cf338",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -1149,7 +1149,7 @@
     "samples": 30,
     "wrong": 3,
     "misfit": 1,
-    "askHash": "98e185c5768c0066e31972b002f5084ce79013a238958ce6bf19003c5e1d2969",
+    "askHash": "8e3e9e0d557b86af2c4cfb14a8b4fa41546290b364851e029d003e6ff2b816c5",
     "itemsHash": "1173cfb8cf4e7d29592eabe0b3a260fc0c4c133ae7e0f2369df80793d66fc96d",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -1168,7 +1168,7 @@
     "samples": 30,
     "wrong": 4,
     "misfit": 1,
-    "askHash": "98e185c5768c0066e31972b002f5084ce79013a238958ce6bf19003c5e1d2969",
+    "askHash": "8e3e9e0d557b86af2c4cfb14a8b4fa41546290b364851e029d003e6ff2b816c5",
     "itemsHash": "1173cfb8cf4e7d29592eabe0b3a260fc0c4c133ae7e0f2369df80793d66fc96d",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -1187,7 +1187,7 @@
     "samples": 30,
     "wrong": 5,
     "misfit": 3,
-    "askHash": "98e185c5768c0066e31972b002f5084ce79013a238958ce6bf19003c5e1d2969",
+    "askHash": "8e3e9e0d557b86af2c4cfb14a8b4fa41546290b364851e029d003e6ff2b816c5",
     "itemsHash": "5a9670bff386b518c1fd43e01188963237c5e1dc4dd8c9706671b48f4024f7aa",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -1206,7 +1206,7 @@
     "samples": 30,
     "wrong": 5,
     "misfit": 3,
-    "askHash": "98e185c5768c0066e31972b002f5084ce79013a238958ce6bf19003c5e1d2969",
+    "askHash": "8e3e9e0d557b86af2c4cfb14a8b4fa41546290b364851e029d003e6ff2b816c5",
     "itemsHash": "5a9670bff386b518c1fd43e01188963237c5e1dc4dd8c9706671b48f4024f7aa",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -1225,7 +1225,7 @@
     "samples": 30,
     "wrong": 2,
     "misfit": 2,
-    "askHash": "547e8ca5cd9c1bb0a84b613c5b0fd33da55f3db1cc4ff0702287da18999dc267",
+    "askHash": "ad4ac5eb28eb67bd7a404b302bec6639e19010348defdbd1ccec3a489c79749c",
     "itemsHash": "f6118d890f120fbf89237067de7ca2db664ae10dd725d29b78e5b5da0a5b9672",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -1244,7 +1244,7 @@
     "samples": 30,
     "wrong": 2,
     "misfit": 1,
-    "askHash": "547e8ca5cd9c1bb0a84b613c5b0fd33da55f3db1cc4ff0702287da18999dc267",
+    "askHash": "ad4ac5eb28eb67bd7a404b302bec6639e19010348defdbd1ccec3a489c79749c",
     "itemsHash": "f6118d890f120fbf89237067de7ca2db664ae10dd725d29b78e5b5da0a5b9672",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -1263,7 +1263,7 @@
     "samples": 30,
     "wrong": 1,
     "misfit": 1,
-    "askHash": "547e8ca5cd9c1bb0a84b613c5b0fd33da55f3db1cc4ff0702287da18999dc267",
+    "askHash": "ad4ac5eb28eb67bd7a404b302bec6639e19010348defdbd1ccec3a489c79749c",
     "itemsHash": "3d566db4f116934bab9300e4ec17ee0f0e4fea914efa2aa2e675c5fe9c4cf338",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -1282,7 +1282,7 @@
     "samples": 30,
     "wrong": 3,
     "misfit": 1,
-    "askHash": "547e8ca5cd9c1bb0a84b613c5b0fd33da55f3db1cc4ff0702287da18999dc267",
+    "askHash": "ad4ac5eb28eb67bd7a404b302bec6639e19010348defdbd1ccec3a489c79749c",
     "itemsHash": "3d566db4f116934bab9300e4ec17ee0f0e4fea914efa2aa2e675c5fe9c4cf338",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -1301,7 +1301,7 @@
     "samples": 30,
     "wrong": 2,
     "misfit": 2,
-    "askHash": "547e8ca5cd9c1bb0a84b613c5b0fd33da55f3db1cc4ff0702287da18999dc267",
+    "askHash": "ad4ac5eb28eb67bd7a404b302bec6639e19010348defdbd1ccec3a489c79749c",
     "itemsHash": "1173cfb8cf4e7d29592eabe0b3a260fc0c4c133ae7e0f2369df80793d66fc96d",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -1320,7 +1320,7 @@
     "samples": 30,
     "wrong": 2,
     "misfit": 1,
-    "askHash": "547e8ca5cd9c1bb0a84b613c5b0fd33da55f3db1cc4ff0702287da18999dc267",
+    "askHash": "ad4ac5eb28eb67bd7a404b302bec6639e19010348defdbd1ccec3a489c79749c",
     "itemsHash": "1173cfb8cf4e7d29592eabe0b3a260fc0c4c133ae7e0f2369df80793d66fc96d",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -1339,7 +1339,7 @@
     "samples": 30,
     "wrong": 9,
     "misfit": 1,
-    "askHash": "547e8ca5cd9c1bb0a84b613c5b0fd33da55f3db1cc4ff0702287da18999dc267",
+    "askHash": "ad4ac5eb28eb67bd7a404b302bec6639e19010348defdbd1ccec3a489c79749c",
     "itemsHash": "5a9670bff386b518c1fd43e01188963237c5e1dc4dd8c9706671b48f4024f7aa",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -1358,7 +1358,7 @@
     "samples": 30,
     "wrong": 8,
     "misfit": 2,
-    "askHash": "547e8ca5cd9c1bb0a84b613c5b0fd33da55f3db1cc4ff0702287da18999dc267",
+    "askHash": "ad4ac5eb28eb67bd7a404b302bec6639e19010348defdbd1ccec3a489c79749c",
     "itemsHash": "5a9670bff386b518c1fd43e01188963237c5e1dc4dd8c9706671b48f4024f7aa",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -1529,7 +1529,7 @@
     "samples": 60,
     "wrong": 3,
     "misfit": 3,
-    "askHash": "4d9a8feebfb906d76fa1156ec9f2c0d677278985bbef57938352e9db839fa060",
+    "askHash": "5e7cb8210ad182a366d33fdd379b85cb3398a77dd1c8505cd33906bc9d9210e3",
     "itemsHash": "f6118d890f120fbf89237067de7ca2db664ae10dd725d29b78e5b5da0a5b9672",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -1548,7 +1548,7 @@
     "samples": 60,
     "wrong": 4,
     "misfit": 3,
-    "askHash": "4d9a8feebfb906d76fa1156ec9f2c0d677278985bbef57938352e9db839fa060",
+    "askHash": "5e7cb8210ad182a366d33fdd379b85cb3398a77dd1c8505cd33906bc9d9210e3",
     "itemsHash": "3d566db4f116934bab9300e4ec17ee0f0e4fea914efa2aa2e675c5fe9c4cf338",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -1567,7 +1567,7 @@
     "samples": 60,
     "wrong": 5,
     "misfit": 1,
-    "askHash": "4d9a8feebfb906d76fa1156ec9f2c0d677278985bbef57938352e9db839fa060",
+    "askHash": "5e7cb8210ad182a366d33fdd379b85cb3398a77dd1c8505cd33906bc9d9210e3",
     "itemsHash": "1173cfb8cf4e7d29592eabe0b3a260fc0c4c133ae7e0f2369df80793d66fc96d",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -1586,7 +1586,7 @@
     "samples": 60,
     "wrong": 7,
     "misfit": 3,
-    "askHash": "4d9a8feebfb906d76fa1156ec9f2c0d677278985bbef57938352e9db839fa060",
+    "askHash": "5e7cb8210ad182a366d33fdd379b85cb3398a77dd1c8505cd33906bc9d9210e3",
     "itemsHash": "5a9670bff386b518c1fd43e01188963237c5e1dc4dd8c9706671b48f4024f7aa",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -1605,7 +1605,7 @@
     "samples": 60,
     "wrong": 4,
     "misfit": 0,
-    "askHash": "d796b5ee420857615f91a8db8285e1e0df71b2e10a181fc7f4ceafd1de94951e",
+    "askHash": "4f4b3c216aee43f127fb84dfbd07d290cebe98f949abf124743853869144c15e",
     "itemsHash": "f6118d890f120fbf89237067de7ca2db664ae10dd725d29b78e5b5da0a5b9672",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -1624,7 +1624,7 @@
     "samples": 60,
     "wrong": 5,
     "misfit": 0,
-    "askHash": "d796b5ee420857615f91a8db8285e1e0df71b2e10a181fc7f4ceafd1de94951e",
+    "askHash": "4f4b3c216aee43f127fb84dfbd07d290cebe98f949abf124743853869144c15e",
     "itemsHash": "3d566db4f116934bab9300e4ec17ee0f0e4fea914efa2aa2e675c5fe9c4cf338",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -1643,7 +1643,7 @@
     "samples": 60,
     "wrong": 5,
     "misfit": 0,
-    "askHash": "d796b5ee420857615f91a8db8285e1e0df71b2e10a181fc7f4ceafd1de94951e",
+    "askHash": "4f4b3c216aee43f127fb84dfbd07d290cebe98f949abf124743853869144c15e",
     "itemsHash": "1173cfb8cf4e7d29592eabe0b3a260fc0c4c133ae7e0f2369df80793d66fc96d",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -1662,7 +1662,7 @@
     "samples": 60,
     "wrong": 6,
     "misfit": 1,
-    "askHash": "d796b5ee420857615f91a8db8285e1e0df71b2e10a181fc7f4ceafd1de94951e",
+    "askHash": "4f4b3c216aee43f127fb84dfbd07d290cebe98f949abf124743853869144c15e",
     "itemsHash": "5a9670bff386b518c1fd43e01188963237c5e1dc4dd8c9706671b48f4024f7aa",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -1681,7 +1681,7 @@
     "samples": 60,
     "wrong": 3,
     "misfit": 3,
-    "askHash": "98e185c5768c0066e31972b002f5084ce79013a238958ce6bf19003c5e1d2969",
+    "askHash": "8e3e9e0d557b86af2c4cfb14a8b4fa41546290b364851e029d003e6ff2b816c5",
     "itemsHash": "f6118d890f120fbf89237067de7ca2db664ae10dd725d29b78e5b5da0a5b9672",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -1700,7 +1700,7 @@
     "samples": 60,
     "wrong": 3,
     "misfit": 1,
-    "askHash": "98e185c5768c0066e31972b002f5084ce79013a238958ce6bf19003c5e1d2969",
+    "askHash": "8e3e9e0d557b86af2c4cfb14a8b4fa41546290b364851e029d003e6ff2b816c5",
     "itemsHash": "3d566db4f116934bab9300e4ec17ee0f0e4fea914efa2aa2e675c5fe9c4cf338",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -1719,7 +1719,7 @@
     "samples": 60,
     "wrong": 6,
     "misfit": 0,
-    "askHash": "98e185c5768c0066e31972b002f5084ce79013a238958ce6bf19003c5e1d2969",
+    "askHash": "8e3e9e0d557b86af2c4cfb14a8b4fa41546290b364851e029d003e6ff2b816c5",
     "itemsHash": "1173cfb8cf4e7d29592eabe0b3a260fc0c4c133ae7e0f2369df80793d66fc96d",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -1738,7 +1738,7 @@
     "samples": 60,
     "wrong": 11,
     "misfit": 5,
-    "askHash": "98e185c5768c0066e31972b002f5084ce79013a238958ce6bf19003c5e1d2969",
+    "askHash": "8e3e9e0d557b86af2c4cfb14a8b4fa41546290b364851e029d003e6ff2b816c5",
     "itemsHash": "5a9670bff386b518c1fd43e01188963237c5e1dc4dd8c9706671b48f4024f7aa",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -1757,7 +1757,7 @@
     "samples": 60,
     "wrong": 4,
     "misfit": 1,
-    "askHash": "547e8ca5cd9c1bb0a84b613c5b0fd33da55f3db1cc4ff0702287da18999dc267",
+    "askHash": "ad4ac5eb28eb67bd7a404b302bec6639e19010348defdbd1ccec3a489c79749c",
     "itemsHash": "f6118d890f120fbf89237067de7ca2db664ae10dd725d29b78e5b5da0a5b9672",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -1776,7 +1776,7 @@
     "samples": 60,
     "wrong": 4,
     "misfit": 2,
-    "askHash": "547e8ca5cd9c1bb0a84b613c5b0fd33da55f3db1cc4ff0702287da18999dc267",
+    "askHash": "ad4ac5eb28eb67bd7a404b302bec6639e19010348defdbd1ccec3a489c79749c",
     "itemsHash": "3d566db4f116934bab9300e4ec17ee0f0e4fea914efa2aa2e675c5fe9c4cf338",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -1795,7 +1795,7 @@
     "samples": 60,
     "wrong": 4,
     "misfit": 2,
-    "askHash": "547e8ca5cd9c1bb0a84b613c5b0fd33da55f3db1cc4ff0702287da18999dc267",
+    "askHash": "ad4ac5eb28eb67bd7a404b302bec6639e19010348defdbd1ccec3a489c79749c",
     "itemsHash": "1173cfb8cf4e7d29592eabe0b3a260fc0c4c133ae7e0f2369df80793d66fc96d",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -1814,7 +1814,7 @@
     "samples": 60,
     "wrong": 15,
     "misfit": 1,
-    "askHash": "547e8ca5cd9c1bb0a84b613c5b0fd33da55f3db1cc4ff0702287da18999dc267",
+    "askHash": "ad4ac5eb28eb67bd7a404b302bec6639e19010348defdbd1ccec3a489c79749c",
     "itemsHash": "5a9670bff386b518c1fd43e01188963237c5e1dc4dd8c9706671b48f4024f7aa",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -1909,7 +1909,7 @@
     "samples": 60,
     "wrong": 8,
     "misfit": 3,
-    "askHash": "4d9a8feebfb906d76fa1156ec9f2c0d677278985bbef57938352e9db839fa060",
+    "askHash": "5e7cb8210ad182a366d33fdd379b85cb3398a77dd1c8505cd33906bc9d9210e3",
     "itemsHash": "f6118d890f120fbf89237067de7ca2db664ae10dd725d29b78e5b5da0a5b9672",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -1928,7 +1928,7 @@
     "samples": 60,
     "wrong": 7,
     "misfit": 3,
-    "askHash": "4d9a8feebfb906d76fa1156ec9f2c0d677278985bbef57938352e9db839fa060",
+    "askHash": "5e7cb8210ad182a366d33fdd379b85cb3398a77dd1c8505cd33906bc9d9210e3",
     "itemsHash": "3d566db4f116934bab9300e4ec17ee0f0e4fea914efa2aa2e675c5fe9c4cf338",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -1947,7 +1947,7 @@
     "samples": 60,
     "wrong": 3,
     "misfit": 1,
-    "askHash": "4d9a8feebfb906d76fa1156ec9f2c0d677278985bbef57938352e9db839fa060",
+    "askHash": "5e7cb8210ad182a366d33fdd379b85cb3398a77dd1c8505cd33906bc9d9210e3",
     "itemsHash": "1173cfb8cf4e7d29592eabe0b3a260fc0c4c133ae7e0f2369df80793d66fc96d",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -1966,7 +1966,7 @@
     "samples": 60,
     "wrong": 8,
     "misfit": 3,
-    "askHash": "4d9a8feebfb906d76fa1156ec9f2c0d677278985bbef57938352e9db839fa060",
+    "askHash": "5e7cb8210ad182a366d33fdd379b85cb3398a77dd1c8505cd33906bc9d9210e3",
     "itemsHash": "5a9670bff386b518c1fd43e01188963237c5e1dc4dd8c9706671b48f4024f7aa",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -1985,7 +1985,7 @@
     "samples": 60,
     "wrong": 4,
     "misfit": 0,
-    "askHash": "d796b5ee420857615f91a8db8285e1e0df71b2e10a181fc7f4ceafd1de94951e",
+    "askHash": "4f4b3c216aee43f127fb84dfbd07d290cebe98f949abf124743853869144c15e",
     "itemsHash": "f6118d890f120fbf89237067de7ca2db664ae10dd725d29b78e5b5da0a5b9672",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -2004,7 +2004,7 @@
     "samples": 60,
     "wrong": 6,
     "misfit": 1,
-    "askHash": "d796b5ee420857615f91a8db8285e1e0df71b2e10a181fc7f4ceafd1de94951e",
+    "askHash": "4f4b3c216aee43f127fb84dfbd07d290cebe98f949abf124743853869144c15e",
     "itemsHash": "3d566db4f116934bab9300e4ec17ee0f0e4fea914efa2aa2e675c5fe9c4cf338",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -2023,7 +2023,7 @@
     "samples": 60,
     "wrong": 9,
     "misfit": 0,
-    "askHash": "d796b5ee420857615f91a8db8285e1e0df71b2e10a181fc7f4ceafd1de94951e",
+    "askHash": "4f4b3c216aee43f127fb84dfbd07d290cebe98f949abf124743853869144c15e",
     "itemsHash": "1173cfb8cf4e7d29592eabe0b3a260fc0c4c133ae7e0f2369df80793d66fc96d",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -2042,7 +2042,7 @@
     "samples": 60,
     "wrong": 9,
     "misfit": 0,
-    "askHash": "d796b5ee420857615f91a8db8285e1e0df71b2e10a181fc7f4ceafd1de94951e",
+    "askHash": "4f4b3c216aee43f127fb84dfbd07d290cebe98f949abf124743853869144c15e",
     "itemsHash": "5a9670bff386b518c1fd43e01188963237c5e1dc4dd8c9706671b48f4024f7aa",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -2061,7 +2061,7 @@
     "samples": 156,
     "wrong": 19,
     "misfit": 42,
-    "askHash": "cbd11ff08adb0628680070a99df2a2421bf811417c9fa0e51469ac208b9195cb",
+    "askHash": "15cef476e3029db7ab771faeee5402da1df378fbdee2bf2904f338ca135951c3",
     "itemsHash": "2413bf4322beab901c139703971db391cc73e2b3b7adac153cac6b4ff5b1e2fd",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -2080,7 +2080,7 @@
     "samples": 154,
     "wrong": 18,
     "misfit": 36,
-    "askHash": "cbd11ff08adb0628680070a99df2a2421bf811417c9fa0e51469ac208b9195cb",
+    "askHash": "15cef476e3029db7ab771faeee5402da1df378fbdee2bf2904f338ca135951c3",
     "itemsHash": "fb590d491f5135344262c07cf8884ad7734a71eac50cb2a595c9d039ac9fe66d",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -2099,7 +2099,7 @@
     "samples": 154,
     "wrong": 19,
     "misfit": 47,
-    "askHash": "cbd11ff08adb0628680070a99df2a2421bf811417c9fa0e51469ac208b9195cb",
+    "askHash": "15cef476e3029db7ab771faeee5402da1df378fbdee2bf2904f338ca135951c3",
     "itemsHash": "497e8675cbf69419adfe359462ca503905daba9b8cfd574ff75c88eaf20c2dc7",
     "judges": [
       "anthropic/claude-opus-5.6",
@@ -2118,7 +2118,7 @@
     "samples": 156,
     "wrong": 26,
     "misfit": 44,
-    "askHash": "cbd11ff08adb0628680070a99df2a2421bf811417c9fa0e51469ac208b9195cb",
+    "askHash": "15cef476e3029db7ab771faeee5402da1df378fbdee2bf2904f338ca135951c3",
     "itemsHash": "51a7d8e9216d323e92acd0335f8c5ad8ad91745698bebeec6c454a4b78b8be7b",
     "judges": [
       "anthropic/claude-opus-5.6",

@@ -9,7 +9,7 @@ const PROVIDER = 'openrouter';
 /** The way of asking follows the class of the model, as in the app. */
 export function tutorModelOf({ id }: EndpointModel): TutorModel {
   const { family, cls } = rowOf(id, 'cloud');
-  return { ref: { connectionId: 'bench', model: id }, provider: PROVIDER, place: 'cloud', name: 'OpenRouter', label: id, cls, family };
+  return { ref: { connectionId: 'bench', model: id }, provider: PROVIDER, place: 'cloud', name: 'OpenRouter', maker: null, label: id, cls, family };
 }
 
 /** 'off' is the weakest value that the model takes. */

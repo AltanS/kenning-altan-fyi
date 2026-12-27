@@ -5,6 +5,7 @@
 import type { TalkLine } from '#app/lib/ai/contracts';
 import { isLocal, type ModelPort } from '#app/lib/ai/model/port';
 import type { AskStyle } from '#app/lib/ai/tutor/ask-table';
+import type { TutorContent } from '#app/lib/ai/tutor/content';
 import {
   packContext,
   type LearnerCard,
@@ -16,13 +17,11 @@ import {
   type TutorModel,
   type TutorTalk,
 } from '#app/lib/ai/tutor/contracts';
-import type { Lang } from '#app/lib/lang';
 import { askMove, markOf, rowFor } from './ask-model';
 import { createGuidedPartner } from './guided';
 import { lookAgain } from './look-again';
 import type { AskLine, Partner } from './partner';
 import { createFreePartner, createPlainScene } from './plain';
-import type { TalkScene } from './scene';
 import { suggest } from './suggest';
 
 export interface TalkDeps {
@@ -30,8 +29,7 @@ export interface TalkDeps {
   /** The model of the learner for the tutor. null: none is set. */
   model: () => Promise<TutorModel | null>;
   readCard: ReadLearnerCard;
-  /** From the course pack. null: the pack has no such scene. */
-  sceneOf: (scene: { lang: Lang; sceneId: string }) => Promise<TalkScene | null>;
+  content: Pick<TutorContent, 'scenes'>;
   now?: () => number;
 }
 
@@ -56,8 +54,8 @@ async function partnerFor(deps: TalkDeps, { anchor, card, style, ask, lines }: P
     const topic = anchor.topic?.trim() || null;
     return createFreePartner({ ask, style, lines, lang: anchor.lang, level, topic, facts: ownWords(card, style) });
   }
-  const scene = await deps.sceneOf(anchor);
-  if (scene === null) return null;
+  const scene = (await deps.content.scenes(anchor.lang)).find(({ id }) => id === anchor.sceneId);
+  if (scene === undefined) return null;
   return style.way === 'guided' ? createGuidedPartner({ ask, scene, style, lines }) : createPlainScene({ ask, scene, style, lines, level });
 }
 

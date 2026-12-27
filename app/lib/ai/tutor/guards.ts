@@ -8,6 +8,7 @@ import { hasWrongLength, MARKS, THINK_TAGS, wordsOf } from '#app/lib/ai/lm/guard
 import type { GuardName, TutorMove } from '#app/lib/ai/tutor/ask-table';
 import { MIN_SHARED_WORDS } from '#app/lib/ai/tutor/contracts';
 import type { ExplainLang, Lang } from '#app/lib/lang';
+import type { CheckText } from './check';
 import { normalise } from '#app/lib/tutor/check/normalise';
 
 /** The text and what a guard needs besides it. A guard whose part is missing throws: its row asked for too much. */
@@ -198,6 +199,9 @@ export interface ProseToCheck {
 export function checkProse({ move, guards, text, explainIn, facts }: ProseToCheck): GuardName | null {
   return firstFailure(guards, { text, lang: explainIn, isProse: true, maxWords: MAX_WORDS[move], known: facts });
 }
+
+/** The guards as createTutor takes them. Every one looks at the whole text so far, so the newest sentence is in it. */
+export const checkText: CheckText = (input) => checkProse(input);
 
 const OUTER_QUOTES = /^["“„«](.*)["”“»]$/su;
 

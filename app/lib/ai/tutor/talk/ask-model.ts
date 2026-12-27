@@ -7,8 +7,8 @@ import type { Lang } from '#app/lib/lang';
 import type { LineAnswer } from './partner';
 
 export function markOf({ model, move, lang }: { model: TutorModel; move: TutorMove; lang: Lang }): ModelMark {
-  const { ref, name, provider, place, family, cls } = model;
-  return { model: ref.model, name, provider, place, family, cls, standing: infoOf({ family, cls, move, lang }).standing };
+  const { label, name, maker, provider, place, family, cls } = model;
+  return { model: label, name, maker, provider, place, family, cls, standing: infoOf({ family, cls, move, lang }).standing };
 }
 
 /** The row for this model. Its class is handed in, because the learner may have chosen another one in Settings. */

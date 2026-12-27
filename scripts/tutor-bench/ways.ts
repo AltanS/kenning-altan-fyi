@@ -12,8 +12,8 @@ const plain =
     createPlainScene({ ...input, style, lines: [], level: 'A2' });
 
 /** undefined: the way of the gate page. */
-export const TALKS: Record<Way, PartnerFor | undefined> = {
+export const TALKS = {
   A: undefined,
   B: plain(ASK_TABLE['talk-scene'].capable),
   C: plain(ASK_TABLE['talk-scene'].middle),
-};
+} satisfies Record<Way, PartnerFor | undefined>;

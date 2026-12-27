@@ -24,17 +24,9 @@ export interface InfoAsked {
 function pooled(results: readonly TestResult[]): TestResult[] {
   const [first, ...rest] = results;
   if (first === undefined) return [];
-  const all = rest.reduce(
-    (sum, next) => ({
-      ...sum,
-      samples: sum.samples + next.samples,
-      wrong: sum.wrong + next.wrong,
-      misfit: sum.misfit + next.misfit,
-      readBy: sum.readBy === '' ? '' : next.readBy,
-    }),
-    first,
-  );
-  return [all];
+  const sum = (count: 'samples' | 'wrong' | 'misfit'): number => results.reduce((total, result) => total + result[count], 0);
+  const isReadByPerson = rest.every(({ readBy }) => readBy !== '');
+  return [{ ...first, samples: sum('samples'), wrong: sum('wrong'), misfit: sum('misfit'), readBy: isReadByPerson ? first.readBy : '' }];
 }
 
 export function infoIn(results: readonly TestResult[], { family, cls, move, lang }: InfoAsked): InfoLine {

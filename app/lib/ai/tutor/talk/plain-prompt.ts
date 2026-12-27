@@ -3,7 +3,7 @@
  * the one of the bench (scripts/tutor-bench), and only the level changes in it, so the numbers of the bench stand for
  * the app.
  */
-import { LANGUAGE_NAMES, tagged } from '#app/lib/ai/tutor/moves/move';
+import { LANGUAGE_NAMES } from '#app/lib/ai/tutor/moves/move';
 import type { TutorLevel } from '#app/lib/ai/tutor/contracts';
 import type { Lang } from '#app/lib/lang';
 import type { Address, SceneTalk } from '#app/lib/tutor/types';

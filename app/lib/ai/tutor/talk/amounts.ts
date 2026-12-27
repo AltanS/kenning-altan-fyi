@@ -2,8 +2,8 @@
 
 /** "3", "2 Euro 50", "3.20". */
 const AMOUNT = /(\d+)(?:[.,:](\d{2})(?!\d)|\s+(?:euros?|pounds?|dollars?|lira)\s+(\d{2})(?!\d))?/giu;
-/** Nobody in a scene of ours orders more than six of a thing. */
-const MOST_TIMES = 6;
+/** Half of an amount, and up to six of a thing: nobody in a scene of ours orders more. */
+const FACTORS = [0.5, 1, 2, 3, 4, 5, 6];
 
 function centsIn(text: string): number[] {
   return [...text.matchAll(AMOUNT)].map(([, whole, small, after]) => Number(whole) * 100 + Number(small ?? after ?? 0));
@@ -20,8 +20,7 @@ const written = (cents: number): string => {
  */
 export function sumsOf(texts: readonly string[]): string {
   const known = [...new Set(texts.flatMap(centsIn))];
-  const times = Array.from({ length: MOST_TIMES }, (_, index) => index + 1);
-  const single = [...new Set(known.flatMap((cents) => [cents / 2, ...times.map((count) => cents * count)]))].filter(Number.isInteger);
+  const single = [...new Set(known.flatMap((cents) => FACTORS.map((factor) => cents * factor)))].filter(Number.isInteger);
   const pairs = single.flatMap((one) => single.map((other) => one + other));
   return [...new Set([...single, ...pairs])].map(written).join(' ');
 }

@@ -40,7 +40,7 @@ const thinking = z.enum(['off', 'low', 'medium']).optional().parse(one(flags, 't
 const ledger = openLedger(out, budget);
 
 interface Asked {
-  id: string;
+  key: string;
   make: () => Promise<AfterRecord>;
 }
 
@@ -61,7 +61,7 @@ const headOf = (model: TutorModel, lang: Lang, move: AfterRecord['move']): Head 
 function suggestJobs({ port, model, lang }: { port: ModelPort; model: TutorModel; lang: Lang }): Asked[] {
   const head = headOf(model, lang, 'corrections');
   return talksOf(readLearnerLines(lang)).map(({ id, lines }) => ({
-    id,
+    key: `corrections|${lang}|${id}`,
     make: async () => {
       const answer = await suggest({ port, model, lang, explainIn: explainInOf(lang), level: LEVEL, lines });
       const failure = answer.state === 'refused' ? answer.failure : null;
@@ -76,7 +76,7 @@ function lookJobs({ port, model, lang }: { port: ModelPort; model: TutorModel; l
   const head = headOf(model, lang, 'second-look');
   const card: LearnerCard = { lang, explainIn: explainInOf(lang), level: LEVEL, lines: [{ kind: 'anchor', text: TASK, weight: 100 }] };
   return pairsOf(readLearnerLines(lang)).map(({ id, typed, right }) => ({
-    id,
+    key: `second-look|${lang}|${id}`,
     make: async () => {
       const anchor = { kind: 'miss' as const, lang, itemKey: id, exerciseId: id, typed, right, errorTag: null };
       const answer = await lookAgain({ port, model, card, anchor });
@@ -91,10 +91,10 @@ async function runModel(endpoint: EndpointModel): Promise<void> {
   const model = tutorModelOf(endpoint);
   const port = createEndpointPort({ model: endpoint, dir: out, ledger, thinking });
   const records = openAfterRecords(out, endpoint.id);
-  const jobs = LANGS.flatMap((lang) => [
-    ...suggestJobs({ port, model, lang }).map((job) => ({ ...job, key: `corrections|${lang}|${job.id}` })),
-    ...lookJobs({ port, model, lang }).map((job) => ({ ...job, key: `second-look|${lang}|${job.id}` })),
-  ]).filter(({ key }) => !records.has(key));
+  const jobs = LANGS.flatMap((lang) => {
+    const asked = { port, model, lang };
+    return suggestJobs(asked).concat(lookJobs(asked));
+  }).filter(({ key }) => !records.has(key));
   let failed = 0;
   await pool(jobs, width, async ({ key, make }) => {
     // A model that does not work is dropped, and does not cost a call for every item.

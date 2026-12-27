@@ -67,6 +67,8 @@ const EXAMPLES = {
 /** The whole answer for a sentence that is good as it is. */
 const NOTHING = 'OK';
 
+const question = (before: string, text: string): string => (before === '' ? '' : tagged('before', [before]) + '\n') + tagged('sentence', [text]);
+
 /**
  * For a small model: one sentence for each question, and one line as the answer. It is not asked for a reason: the
  * reasons of the small ones were false in four of ten cases, while nine of ten of their sentences were good.
@@ -74,7 +76,6 @@ const NOTHING = 'OK';
 export function askOneSentence({ lang, level }: Pick<CorrectionsInput, 'lang' | 'level'>, said: Pick<Said, 'text' | 'before'>): Prompt {
   const language = LANGUAGE_NAMES[lang];
   const { good, other, better } = EXAMPLES[lang];
-  const question = (before: string, text: string): string => (before === '' ? '' : tagged('before', [before]) + '\n') + tagged('sentence', [text]);
   return {
     system: `A person who is learning ${language} at level ${level} said a sentence in a talk. Is the sentence correct ${language}?
 If it is correct, or if you are not sure, answer with one word: ${NOTHING}
