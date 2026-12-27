@@ -14,7 +14,7 @@
  *   3. It writes no word entry by itself. The one way from model text to practice is PracticeDoor, and that takes
  *      a LearnerConsent, which only a tap makes.
  */
-import type { TalkLine } from '#app/lib/ai/contracts';
+import type { SecondRequest, SentenceNote, TalkLine } from '#app/lib/ai/contracts';
 import type { ExplainLang, Lang } from '#app/lib/lang';
 import type { GuardName, InfoLine, ModelClass, Standing, TutorMove } from './ask-table';
 import type { AiProblem, ModelRef, Place, ProviderId } from '#app/lib/ai/model/port';
@@ -274,6 +274,12 @@ export interface Tutor {
   written(anchor: TutorAnchor): Promise<TutorBlock[]>;
   /** The model voice for a word, a sentence, a rule, a miss or the week. */
   ask(anchor: Exclude<TutorAnchor, { kind: 'scene' | 'free' }>, options: AskOptions): Promise<TutorAnswer<string>>;
+  /** The parts of a sentence matched with the parts of its translation, for every pair. [] when no part passed. */
+  sentenceParts(anchor: Extract<TutorAnchor, { kind: 'sentence' }>, signal?: AbortSignal): Promise<TutorAnswer<SentenceNote[]>>;
+  /** Two new sentences with one phrase of the learned language. */
+  moreExamples(anchor: Extract<TutorAnchor, { kind: 'word' | 'sentence' }>, asked: { phrase: string; signal?: AbortSignal }): Promise<TutorAnswer<SentenceNote[]>>;
+  /** A second translation beside the one of the engine. It never replaces it. 'isSame': the model found the same words. */
+  secondTranslation(request: SecondRequest): Promise<TutorAnswer<{ text: string; isSame: boolean }>>;
   /** "Could mine be right too?" The value is a note for the learner. The verdict of the checker stands. */
   secondLook(anchor: Extract<TutorAnchor, { kind: 'miss' }>, signal?: AbortSignal): Promise<TutorAnswer<{ couldBeRight: boolean; note: string }>>;
   /**
