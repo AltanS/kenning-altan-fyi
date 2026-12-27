@@ -37,10 +37,8 @@ const TALK_BUILDER = {
  * guard is another way of asking, and a repaired one makes no run of last week untrue.
  */
 const COUNTED = [`${TUTOR}/moves/`, `${TUTOR}/talk/`, `${FEATURES}/`];
-/** About which model it is and what its results say. */
-const LEFT_OUT = new Set([`${FEATURES}/feature.ts`]);
 
-const isCounted = (path: string): boolean => COUNTED.some((folder) => path.startsWith(folder)) && !LEFT_OUT.has(path);
+const isCounted = (path: string): boolean => COUNTED.some((folder) => path.startsWith(folder));
 
 /** Paths are relative to the repository, so a test can hand in changed sources. */
 export interface Sources {

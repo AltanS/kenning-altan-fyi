@@ -45,7 +45,7 @@ type Stopped = 'stopped' | 'other-tab';
 const stopOf = (error: ModelError): Stopped => (error.reason === 'other-tab' ? 'other-tab' : 'stopped');
 
 /** One request. Whatever ends the model is an answer, every other error is ours. */
-async function generated(model: LanguageModel, request: ModelRequest): Promise<{ ok: true; text: string; finish: 'stop' | 'length' } | { ok: false; problem: Stopped }> {
+export async function generated(model: LanguageModel, request: ModelRequest): Promise<{ ok: true; text: string; finish: 'stop' | 'length' } | { ok: false; problem: Stopped }> {
   try {
     const { text, finish } = await model.generate(request);
     return finish === 'abort' ? { ok: false, problem: 'stopped' } : { ok: true, text, finish };

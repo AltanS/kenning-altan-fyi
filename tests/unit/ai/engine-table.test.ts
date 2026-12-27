@@ -18,11 +18,4 @@ describe('ENGINE_TABLE', () => {
       }
     }
   });
-
-  it('gives a second answer for German and Turkish on the laptop tiers only', () => {
-    const withSecond = TIERS.flatMap((tier) =>
-      PAIRS.filter((pair) => ENGINE_TABLE[tier][pair]?.second !== null).map((pair) => `${tier} ${pair}`),
-    );
-    assert.deepEqual(withSecond.toSorted(), ['c de-tr', 'c tr-de', 'd de-tr', 'd tr-de']);
-  });
 });

@@ -1,7 +1,6 @@
 /** Which phrase of a sentence is worth two more examples. The word list decides, never the model. */
 import { lowerCaseFor } from '#app/lib/dictionary/locale-fold';
 import type { Concept, Word } from '#app/lib/dictionary/contracts';
-import type { Phrase } from '#app/lib/ai/features/more-examples';
 import { plain, type Lang } from '#app/lib/lang';
 
 /** What may stand before a word in the list: an article, or "to" before an English verb. */
@@ -13,6 +12,13 @@ const LEADING = {
 } as const satisfies Record<Lang, RegExp>;
 
 const MIN_LETTERS = 3;
+
+export interface Phrase {
+  text: string;
+  meaning: string;
+  /** Finds any form of the phrase in a sentence. No g flag. */
+  pattern: RegExp;
+}
 
 function wordsOf(text: string, lang: Lang): string[] {
   const lowered = lowerCaseFor(text.normalize('NFC'), lang).replaceAll('’', "'");

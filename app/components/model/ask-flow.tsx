@@ -1,14 +1,12 @@
 /** Everything that can stand in the open box of a question. The box and the row above it are of the screen. */
 import { useTranslation } from 'react-i18next';
 
-import { UnitRow } from '#app/components/page/unit-link';
-import { useUnitTitle } from '#app/components/page/use-unit-title';
-import type { Lang } from '#app/lib/lang';
 import { AskField } from './ask-field';
 import { AskNotice, AskProblem } from './ask-problem';
 import type { AskAnchor } from './ask-run';
 import { ModelOnItsWay, NoModelLine } from './ask-waiting';
 import { AskWord } from './ask-word';
+import { CardLinks } from './card-links';
 import { DoneLinks, KeptLinks, ModelAnswer, Question, WritingLinks } from './model-answer';
 import { whoOf } from './model-line';
 import { QuietButton } from './quiet-button';
@@ -64,23 +62,8 @@ function WrittenAlone({ ask }: { ask: Ask }) {
   );
 }
 
-/** Our own card is the more reliable part, above all beside a small model, so the row says whose card it is. */
-function CardLink({ unitId, lang }: { unitId: string; lang: Lang }) {
-  const { t } = useTranslation('tutor');
-  const title = useUnitTitle(lang, unitId);
-  return title === null ? null : <UnitRow unitId={unitId} title={t('ask.fromCard', { title })} />;
-}
-
-/** The rule cards that the model was told about, once each. */
 function Sources({ unitIds, anchor }: { unitIds: readonly string[]; anchor: AskAnchor }) {
-  if (!hasLinks(anchor) || unitIds.length === 0) return null;
-  return (
-    <div className="mt-2 empty:hidden">
-      {[...new Set(unitIds)].map((unitId) => (
-        <CardLink key={unitId} unitId={unitId} lang={anchor.lang} />
-      ))}
-    </div>
-  );
+  return hasLinks(anchor) && <CardLinks unitIds={unitIds} lang={anchor.lang} />;
 }
 
 /** The answers that the learner went on from. They stay where they stood, and the next question comes under them. */

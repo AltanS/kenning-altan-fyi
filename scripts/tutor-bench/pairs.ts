@@ -3,10 +3,9 @@
  * The app asks only between German and Turkish, so these rows say what a model could do, not what the app does.
  */
 import type { LanguageModel } from '#app/lib/ai/contracts';
-import { generateText } from '#app/lib/ai/features/feature';
 import { checkTranslation } from '#app/lib/ai/lm/guards';
 import type { Lang } from '#app/lib/lang';
-import { plain, type Outcome } from '../ai-gates/handle';
+import { generated, plain, type Outcome } from '../ai-gates/handle';
 import type { PageRequest } from '../ai-gates/page/protocol';
 
 const NAMES = { de: 'German', en: 'English', es: 'Spanish', tr: 'Turkish' } as const satisfies Record<Lang, string>;
@@ -20,7 +19,7 @@ export async function translateOtherPair(
   model: LanguageModel,
   { text, from, to }: { text: string; from: Lang; to: Lang },
 ): Promise<Outcome> {
-  const answer = await generateText(model, {
+  const answer = await generated(model, {
     system: `You are a professional translator between ${NAMES[from]} and ${NAMES[to]}. Keep the meaning exactly, including negation, who does what, time and quantities. Keep the register. Translate idioms and fixed phrases with the natural equivalent in the target language, never word for word.`,
     messages: [
       {
@@ -31,7 +30,7 @@ export async function translateOtherPair(
     maxTokens: Math.min(MAX_TOKENS, Math.ceil(text.length / 2) + SPARE_TOKENS),
     temperature: 0,
   });
-  if (answer.state !== 'text') return plain(answer.state);
+  if (!answer.ok) return plain(answer.problem);
   if (answer.finish === 'length') return { ...plain('refused'), failure: 'too-long' };
   const checked = checkTranslation({ source: text, text: answer.text, to });
   return checked.ok ? { ...plain('ok'), shown: checked.text } : { ...plain('refused'), failure: checked.failure };
