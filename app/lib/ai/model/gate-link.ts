@@ -3,7 +3,7 @@
  * How a gate is started is in gate-channel.ts, so that this file runs in a test.
  */
 import type { GateCommand, GateEvent, GateState, GateTarget } from './gate-rpc';
-import { NO_USAGE, type AskRequest, type AskResult, type Connection, type KeyCheck } from './port';
+import { NO_USAGE, type AskRequest, type AskResult, type Connection, type KeyCheck, type ModelInfo } from './port';
 
 export interface GateChannel {
   post: (command: GateCommand) => void;
@@ -30,7 +30,7 @@ export interface GateLink {
   forget: () => Promise<void>;
   /** Also what makes the browser ask its question about local servers. Call it in a tap. */
   check: () => Promise<KeyCheck>;
-  ask: (model: string, request: AskRequest) => Promise<AskResult>;
+  ask: (info: ModelInfo, request: AskRequest) => Promise<AskResult>;
   /** A key that is only in memory goes with it. */
   stop: () => void;
 }
@@ -130,7 +130,7 @@ export function linkGate({ connection, database, openChannel }: GateLinkOptions)
     });
   }
 
-  function ask(model: string, { onDelta, signal, ...rest }: AskRequest): Promise<AskResult> {
+  function ask(info: ModelInfo, { onDelta, signal, ...rest }: AskRequest): Promise<AskResult> {
     if (signal?.aborted) return Promise.resolve(STOPPED);
     const id = (lastId += 1);
     return new Promise((resolve) => {
@@ -144,7 +144,7 @@ export function linkGate({ connection, database, openChannel }: GateLinkOptions)
         },
       });
       signal?.addEventListener('abort', abort);
-      open().post({ type: 'ask', id, model, request: { ...rest, stream: onDelta !== undefined } });
+      open().post({ type: 'ask', id, info, request: { ...rest, stream: onDelta !== undefined } });
     });
   }
 
