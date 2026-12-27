@@ -87,13 +87,13 @@ function nameOf({ id, name, display_name: displayName }: ListedModel): string | 
 function infoOf(model: ListedModel, { dialect, place }: ModelList): ModelInfo {
   const price = priceOf(model);
   const caps = capsOf(model, dialect);
-  const saysCaps = Boolean(model.supported_parameters) || caps.contextTokens !== null;
   return {
     // Google lists "models/gemini-x" and takes "gemini-x", the name that every other list has.
     id: model.id.replace(/^models\//u, ''),
     name: nameOf(model),
     caps,
-    capsFrom: saysCaps ? 'provider' : 'default',
+    // The others tell the sizes at most, and not how a model takes a question.
+    capsFrom: model.supported_parameters ? 'provider' : 'default',
     price: isLocal(place) ? null : price,
     priceFrom: priceSource({ place, price }),
   };

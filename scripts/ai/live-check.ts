@@ -12,8 +12,9 @@
 import { z } from 'zod';
 
 import { createWireAdapter, type WireAdapter } from '#app/lib/ai/model/adapters/wire';
-import { startingCaps } from '#app/lib/ai/model/caps';
-import { dialectOf, isLocal, priceForLimit, PROVIDER_IDS, THINKING_ROOM, type AskRequest, type AskResult, type Dialect, type Effort, type ModelInfo, type Price, type ProviderId } from '#app/lib/ai/model/port';
+import { infoOf } from '#app/lib/ai/model/model-info';
+import { dialectOf, isLocal, priceForLimit, PROVIDER_IDS, THINKING_ROOM, type AskRequest, type AskResult, type Dialect, type ModelInfo, type ProviderId } from '#app/lib/ai/model/port';
+import { bundledModel } from '#app/lib/ai/model/prices';
 import { portableSchema, readJson } from '#app/lib/ai/model/schema';
 import { BROWSER_SURROUNDINGS, type Surroundings } from '#app/lib/ai/model/surroundings';
 
@@ -22,18 +23,13 @@ const LIMIT_USD = 0.05;
 interface Cheap {
   key: string | undefined;
   model: string;
-  /** What models.dev says about it. The lists of these providers do not. */
-  effort: readonly Effort[];
-  price: Price | null;
 }
 
-const perMillion = (prompt: number, completion: number): Price => ({ prompt: prompt / 1e6, completion: completion / 1e6 });
-
 const CLOUD: ReadonlyMap<ProviderId, Cheap> = new Map<ProviderId, Cheap>([
-  ['openrouter', { key: process.env['OPENROUTER_API_KEY'], model: 'google/gemini-3.8-flash', effort: [], price: null }],
-  ['openai', { key: process.env['OPENAI_API_KEY'], model: 'gpt-6-luna', effort: ['none', 'low', 'medium', 'high'], price: perMillion(0.1, 0.5) }],
-  ['google', { key: process.env['GEMINI_API_KEY'] ?? process.env['GOOGLE_API_KEY'], model: 'gemini-3.5-flash-lite', effort: ['minimal', 'low', 'medium', 'high'], price: perMillion(0.3, 2.5) }],
-  ['mistral', { key: process.env['MISTRAL_API_KEY'], model: 'mistral-5-flash', effort: ['low', 'high'], price: perMillion(0.21, 0.6) }],
+  ['openrouter', { key: process.env['OPENROUTER_API_KEY'], model: 'google/gemini-3.8-flash' }],
+  ['openai', { key: process.env['OPENAI_API_KEY'], model: 'gpt-6-luna' }],
+  ['google', { key: process.env['GEMINI_API_KEY'] ?? process.env['GOOGLE_API_KEY'], model: 'gemini-3.5-flash-lite' }],
+  ['mistral', { key: process.env['MISTRAL_API_KEY'], model: 'mistral-5-flash' }],
 ]);
 
 const SURROUNDINGS: Surroundings = { ...BROWSER_SURROUNDINGS, isOnline: () => true, permission: () => Promise.resolve('unknown') };
@@ -49,6 +45,8 @@ const QUESTIONS: readonly AskRequest[] = [
   { ...WORD, purpose: 'strict JSON', thinking: 'off' },
   { ...PLAIN, purpose: 'cut at the limit', thinking: 'off', maxTokens: 5, messages: [{ role: 'user', content: 'Write three sentences about rain.' }] },
 ];
+/** Long enough that a model which writes at once and a parser which waits look different. */
+const LONG_STREAM: AskRequest = { ...PLAIN, purpose: 'a longer text', thinking: 'off', maxTokens: 400, system: 'You help a learner of German.', messages: [{ role: 'user', content: 'Write ten short German sentences about rain, each on its own line.' }] };
 
 const say = (line: string): void => console.info(line);
 
@@ -70,27 +68,44 @@ function createPurse(info: ModelInfo): (request: AskRequest) => boolean {
   };
 }
 
+let eventsOfAnswer = 0;
+
+/** fetch, and it counts the events of each answer as they arrive. */
+const sendAndCount: typeof fetch = async (input, init) => {
+  const response = await fetch(input, init);
+  eventsOfAnswer = 0;
+  const decoder = new TextDecoder();
+  const counted = response.body?.pipeThrough(
+    new TransformStream<Uint8Array, Uint8Array>({
+      transform(chunk, controller) {
+        eventsOfAnswer += decoder.decode(chunk, { stream: true }).split('data:').length - 1;
+        controller.enqueue(chunk);
+      },
+    }),
+  );
+  return new Response(counted ?? null, { status: response.status, headers: response.headers });
+};
+
 async function askAll(adapter: WireAdapter, info: ModelInfo): Promise<void> {
   const mayPay = createPurse(info);
   for (const request of QUESTIONS) {
     if (!mayPay(request)) return say(`  ${request.purpose}: not asked, it could pass ${LIMIT_USD} dollars`);
     say(`  ${request.purpose}: ${lineOf(await adapter.ask({ info, request }))}`);
   }
-  for (const request of [QUESTIONS[0], QUESTIONS[2]]) {
+  for (const request of [QUESTIONS[0], QUESTIONS[2], LONG_STREAM]) {
     if (request === undefined || !mayPay(request)) return say('  stream: not asked, the limit');
     const pieces: string[] = [];
     const result = await adapter.ask({ info, request: { ...request, onDelta: (words) => pieces.push(words) } });
-    say(`  stream of "${request.purpose}": ${pieces.length} pieces, the same text: ${result.ok && pieces.join('').includes(result.text)}; ${lineOf(result)}`);
+    say(`  stream of "${request.purpose}": ${pieces.length} pieces out of ${eventsOfAnswer} events, the same text: ${result.ok && pieces.join('').includes(result.text)}; ${lineOf(result)}`);
   }
   const unknown = await adapter.ask({ info: { ...info, id: 'no-such-model-0' }, request: { ...PLAIN, purpose: 'unknown model', thinking: 'off' } });
   say('  an unknown model: ' + lineOf(unknown));
 }
 
-function infoFor({ model, effort, price }: Pick<Cheap, 'model' | 'effort' | 'price'>, { models, dialect }: { models: readonly ModelInfo[]; dialect: Dialect }): ModelInfo {
-  const listed = models.find((one) => one.id === model);
-  const known: ModelInfo = listed ?? { id: model, name: null, caps: startingCaps(dialect), capsFrom: 'default', price: null, priceFrom: 'unknown' };
-  if (known.price !== null || known.priceFrom === 'free' || price === null) return known;
-  return { ...known, caps: { ...known.caps, effort }, capsFrom: 'bundled', price, priceFrom: 'bundled' };
+/** As the app puts it together. */
+function infoFor(id: string, { models, dialect }: { models: readonly ModelInfo[]; dialect: Dialect }): ModelInfo {
+  const { provider, place } = dialect;
+  return infoOf({ id, dialect, place, listed: models.find((one) => one.id === id) ?? null, bundled: bundledModel({ provider, id }), probe: null });
 }
 
 async function checkProvider(provider: ProviderId, wish: string | undefined): Promise<void> {
@@ -101,7 +116,7 @@ async function checkProvider(provider: ProviderId, wish: string | undefined): Pr
   say(`\n${provider} ${baseUrl ?? ''}`);
   if (baseUrl === null) return say('  no address');
   if (cheap !== undefined && !cheap.key) return say('  no key in the environment');
-  const adapter = createWireAdapter({ send: fetch, dialect, place: dialect.place, baseUrl, readKey: () => cheap?.key ?? null, surroundings: SURROUNDINGS });
+  const adapter = createWireAdapter({ send: sendAndCount, dialect, place: dialect.place, baseUrl, readKey: () => cheap?.key ?? null, surroundings: SURROUNDINGS });
 
   const check = await adapter.check();
   if (!check.ok) return say('  the list of models: PROBLEM ' + check.problem);
@@ -109,7 +124,7 @@ async function checkProvider(provider: ProviderId, wish: string | undefined): Pr
   if (check.account !== null) say(`  the account: a limit ${check.account.limitUsd === null ? 'is not set' : 'is set'}, an end ${check.account.endsAt === null ? 'is not set' : 'is set'}`);
   const chosen = model || cheap?.model || check.models[0]?.id;
   if (chosen === undefined) return say('  no model');
-  const info = infoFor({ model: chosen, effort: cheap?.effort ?? [], price: cheap?.price ?? null }, { models: check.models, dialect });
+  const info = infoFor(chosen, { models: check.models, dialect });
   say(`  ${info.id}: ${JSON.stringify(info.caps)}, price from ${info.priceFrom}`);
   await askAll(adapter, info);
   if (isLocal(dialect.place)) return;
