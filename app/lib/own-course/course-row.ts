@@ -18,6 +18,13 @@ export const courseOriginSchema = z.discriminatedUnion('from', [
   z.object({ from: z.literal('community'), version: z.int().min(1) }),
 ]) satisfies z.ZodType<CourseOrigin>;
 
+const ORIGINS = { run: 'made', paste: 'pasted', file: 'file' } as const satisfies Record<OwnCourse['madeBy']['how'], CourseOrigin['from']>;
+
+/** Where a course of the learner's own came from, as the course says it. */
+export function originOfOwn({ madeBy }: Pick<OwnCourse, 'madeBy'>): CourseOrigin {
+  return { from: ORIGINS[madeBy.how] };
+}
+
 /** The same course has the same row on every device, so adding it twice makes one row. */
 export function courseRowId(courseId: string): string {
   return `${OWN_COURSE_KIND}:${courseId}`;

@@ -14,14 +14,21 @@ import { useLive } from '#app/lib/store/use-live';
 import { coursesClient, type Problem } from '#app/lib/shared-courses/client';
 import type { CourseList, CourseQuery } from '#app/lib/shared-courses/contract';
 import { ALL, readFilters, withFilter, type LearnerDefaults } from '#app/lib/shared-courses/list-filters';
-import { MAKE_PATH } from '#app/lib/own-course/addresses';
+import { MAKE_PATH, madeCoursePath } from '#app/lib/own-course/addresses';
+import type { ShelfEntry } from '#app/lib/own-course/shelf';
+import { MINE_PATH } from '#app/lib/shared-courses/paths';
+import { standingsOf, type CardStanding, type Standing } from '#app/lib/shared-courses/standing';
+import { useEffectiveUserId } from '#app/hooks/use-effective-user-id';
 import { useRequest, useShelf } from './hooks';
 import { FiltersBar, type FilterName } from './list-filters-bar';
 import { ListRow } from './list-row';
 import { Notice } from './parts';
 
+const NONE: CardStanding[] = [];
+
 export function ListScreen() {
   const { t } = useTranslation('shared');
+  const userId = useEffectiveUserId();
   const learner = useLearner();
   return (
     <div className="mx-auto w-full max-w-[42rem]">
@@ -29,6 +36,11 @@ export function ListScreen() {
         {t('title')}
       </PageTitle>
       <p className="mt-3 max-w-[60ch] text-sm text-muted-foreground">{t('intro')}</p>
+      {userId !== null && (
+        <Link to={MINE_PATH} className="inline-flex min-h-11 items-center text-sm underline underline-offset-4 hover:no-underline">
+          {t('mineTitle')}
+        </Link>
+      )}
       {learner === null ? <ContentLoading /> : <Catalogue learner={learner} />}
     </div>
   );
@@ -66,8 +78,13 @@ function Results({ list, query, onSet }: { list: CourseList; query: CourseQuery;
   const { t } = useTranslation('shared');
   const shelf = useShelf();
   const here = useLive(useCallback(() => shelf.list(), [shelf]), null);
-  if (list.courses.length === 0 && list.page === 1) return <Empty query={query} onAllLanguages={() => onSet('lang', ALL)} />;
-  const versionOf = (id: string): number | null => here?.courses.find((course) => course.id === id)?.version ?? null;
+  const standings = useLive(useCallback(() => standingsOf(shelf, list.courses), [shelf, list.courses]), NONE);
+  if (list.courses.length === 0 && list.page === 1) {
+    if (here === null) return <ContentLoading />;
+    const own = here.courses.filter(({ origin }) => origin.from !== 'community');
+    return <Empty query={query} own={own} onAllLanguages={() => onSet('lang', ALL)} />;
+  }
+  const kindOf = (id: string): Standing['kind'] => standings.find((standing) => standing.id === id)?.kind ?? 'absent';
   return (
     <section className="mt-7">
       <h3 className="mb-2 text-sm font-semibold">
@@ -75,7 +92,7 @@ function Results({ list, query, onSet }: { list: CourseList; query: CourseQuery;
       </h3>
       <ul className="border-t">
         {list.courses.map((card) => (
-          <ListRow key={card.id} card={card} localVersion={versionOf(card.id)} />
+          <ListRow key={card.id} card={card} standing={kindOf(card.id)} />
         ))}
       </ul>
       {list.pages > 1 && (
@@ -93,16 +110,27 @@ function Results({ list, query, onSet }: { list: CourseList; query: CourseQuery;
   );
 }
 
-function Empty({ query, onAllLanguages }: { query: CourseQuery; onAllLanguages: () => void }) {
+interface EmptyProps {
+  query: CourseQuery;
+  /** The courses on this device that the reader may share. */
+  own: readonly ShelfEntry[];
+  onAllLanguages: () => void;
+}
+
+/** One way on: share what is there, or make something first. */
+function Empty({ query, own, onAllLanguages }: EmptyProps) {
   const { t, i18n } = useTranslation('shared');
   const title = query.lang === undefined ? t('emptyAll') : t('emptyTitle', { language: languageName(query.lang, i18n.language) });
+  const [first] = own;
+  const way =
+    first === undefined ? { to: MAKE_PATH, label: t('make') } : { to: own.length === 1 ? madeCoursePath(first.id) : '/practice', label: t('emptyShare') };
   return (
     <div className="mt-8">
       <output className="block text-[1.375rem] leading-snug font-semibold tracking-tight">{title}</output>
       <p className="mt-1 text-muted-foreground">{t('emptyBody')}</p>
       <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
         <Button asChild className="h-11 flex-1 px-5 whitespace-normal sm:flex-none">
-          <Link to={MAKE_PATH}>{t('make')}</Link>
+          <Link to={way.to}>{way.label}</Link>
         </Button>
         {query.lang !== undefined && <TextButton onClick={onAllLanguages}>{t('emptyFilter')}</TextButton>}
       </div>

@@ -6,6 +6,8 @@ import { toast } from 'sonner';
 
 import { Link } from '#app/components/link';
 import { Button } from '#app/components/ui/button';
+import { useEffectiveUserId } from '#app/hooks/use-effective-user-id';
+import { coursesClient } from '#app/lib/shared-courses/client';
 import type { OwnCourse } from '#app/lib/own-course/format';
 import { exerciseChanges } from '#app/lib/shared-courses/course-facts';
 import { takeCourse, type Standing } from '#app/lib/shared-courses/standing';
@@ -14,16 +16,25 @@ import { reportError } from '#app/lib/report-error';
 import { useShelf } from './hooks';
 import { MAIN_BUTTON } from './parts';
 
+/** Throws when the server cannot say: a course of the reader's own must not be saved as one of somebody else. */
+async function isSharedBy(userId: number, courseId: string): Promise<boolean> {
+  const answer = await coursesClient.mine({ userId });
+  if (!answer.ok) throw new Error(`Could not ask whose course this is: ${answer.problem}`);
+  return answer.value.some(({ id }) => id === courseId);
+}
+
 export function AddAction({ course, standing }: { course: OwnCourse; standing: Standing }) {
   const { t } = useTranslation('shared');
   const shelf = useShelf();
+  const userId = useEffectiveUserId();
   const [isBusy, setIsBusy] = useState(false);
   const isNew = standing.kind === 'absent' || standing.kind === 'other';
 
   async function take(): Promise<void> {
     setIsBusy(true);
     try {
-      const saved = await takeCourse({ shelf, course, standing });
+      const isOwn = userId !== null && (await isSharedBy(userId, course.id));
+      const saved = await takeCourse({ shelf, course, standing, isOwn });
       toast(t(saved === 'added-as-copy' ? 'addedCopy' : 'added'));
     } catch (cause) {
       reportError(cause, { operation: 'shared-course', step: 'add' });

@@ -7,19 +7,17 @@
 import { appStore } from '#app/lib/store/app-store';
 import { isSameValue } from '#app/lib/store/same-value';
 import { fitCourse, withOwnMistakeIds } from './assemble';
-import type { CourseOrigin } from './course-row';
+import { originOfOwn } from './course-row';
 import type { OwnCourse, OwnPart } from './format';
 import { createShelf, type Shelf } from './shelf';
 
 export type SaveMade = (course: OwnCourse) => Promise<void>;
 
-const ORIGINS = { run: 'made', paste: 'pasted', file: 'file' } as const satisfies Record<OwnCourse['madeBy']['how'], CourseOrigin['from']>;
-
 export function createSaveMade(shelf: Pick<Shelf, 'get' | 'save' | 'replace'>): SaveMade {
   return async (course) => {
     const here = await shelf.get(course.id);
     if (here === null) {
-      await shelf.save({ course, origin: { from: ORIGINS[course.madeBy.how] } });
+      await shelf.save({ course, origin: originOfOwn(course) });
       return;
     }
     // Also for a course by hand: it still comes from where it came from.

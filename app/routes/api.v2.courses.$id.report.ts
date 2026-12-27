@@ -12,6 +12,7 @@ import { clientNetwork, spendRequest } from '#app/middleware/rate-limit';
 import { freshJson, servePublic } from '#app/middleware/serve-public';
 import { readJsonBody } from '#app/middleware/sync/read-json';
 import { reportCourse } from '#app/models/course-reports.server';
+import { OWNER_NOTICES, tellOwner } from '#app/services/owner-notice.server';
 import { getRawDb } from '#drizzle/db';
 
 const HOUR_MS = 60 * 60 * 1000;
@@ -53,6 +54,9 @@ async function report(request: Request, sentId: string | undefined): Promise<Res
     case 'unknown-exercise':
       return freshJson({ error: 'invalid-body' }, { status: 400 });
     case 'stored':
+      return freshJson({ received: true });
+    case 'stored-first':
+      await tellOwner(OWNER_NOTICES.report);
       return freshJson({ received: true });
   }
 }

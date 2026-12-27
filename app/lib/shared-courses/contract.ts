@@ -16,13 +16,22 @@ export interface CourseLicence {
   id: string;
   /** What the author agrees to, word for word. */
   text: Both;
+  /** The licence's own page at creativecommons.org, shown beside the text. */
+  deed: Both;
 }
 
-/**
- * The licence of the community, and the switch that opens it. While it is `null` nobody can share a course, and
- * the server answers `not-open-yet`. Reading, reporting, taking back and the page of the owner work without it.
- */
-export const COURSE_LICENCE: CourseLicence | null = null;
+/** The licence of the community. CC0, so a course can be passed on and changed by anybody without a name to carry. */
+export const COURSE_LICENCE: CourseLicence = {
+  id: 'cc0-1.0',
+  text: {
+    en: 'I made this course with the app or wrote it. I give it to everybody, for any use, under CC0 1.0 Universal. I cannot take this back for copies that others already have, and nobody has to name me.',
+    de: 'Ich habe diesen Kurs mit der App erstellt oder geschrieben. Ich stelle ihn jedem für jede beliebige Nutzung unter CC0 1.0 Universal zur Verfügung. Für Kopien, die andere bereits haben, kann ich dies nicht widerrufen, und niemand muss mich nennen.',
+  },
+  deed: {
+    en: 'https://creativecommons.org/publicdomain/zero/1.0/deed.en',
+    de: 'https://creativecommons.org/publicdomain/zero/1.0/deed.de',
+  },
+};
 
 /**
  * Where one version of a shared course stands. Only `public` is ever shown to anybody but its author.
@@ -93,6 +102,8 @@ export const courseCardSchema = z.object({
   sharedBy,
   readBy,
   rough,
+  /** Says whether the reader has this very content, see `contentHash` of app/lib/own-course/copy.ts. */
+  contentHash: z.string(),
   /** When this version became public. */
   day,
 });
@@ -167,8 +178,6 @@ export type CourseFault = z.infer<typeof courseFaultSchema>;
 
 /** Why a course was not taken, as `error`, beside the refusals that every endpoint with a session has. */
 export const SHARE_REFUSALS = [
-  /** 403. `COURSE_LICENCE` is `null`. */
-  'not-open-yet',
   /** 409. The author agreed to another licence than the one of today, because the app is older than the server. */
   'other-licence',
   /** 400, with `faults`. */

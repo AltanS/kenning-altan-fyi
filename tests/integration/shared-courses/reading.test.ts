@@ -10,6 +10,9 @@ import { desc, eq } from 'drizzle-orm';
 import { RouterContextProvider } from 'react-router';
 
 import { COURSE_LIMITS, courseListSchema } from '../../../app/lib/shared-courses/contract';
+import { contentHash } from '../../../app/lib/own-course/copy';
+import { readCourse } from '../../../app/lib/own-course/course-row';
+import { ownCourseSchema } from '../../../app/lib/own-course/format';
 import { getRawDb } from '../../../drizzle/db';
 import { courseReports, sharedCourses } from '../../../drizzle/schema';
 import { newId, sampleCourse } from '../../fixtures/own-course';
@@ -45,9 +48,18 @@ describe('the public list', () => {
         sharedBy: 'Marta',
         readBy: null,
         rough: true,
+        contentHash: contentHash(ownCourseSchema.parse(course)),
         day: today(),
       },
     ]);
+  });
+
+  it('carries the hash that a device finds for the course that it gets, so the two can be compared', async () => {
+    const { course } = await publicCourse({ level: 'B1' });
+    const card = (await list('?level=B1')).courses.find(({ id }) => id === course.id);
+    const got = readCourse((await (await openPage(`/api/v2/courses/${course.id}`)).json()).course);
+    assert.ok(got.ok);
+    assert.equal(card?.contentHash, contentHash(got.course));
   });
 
   it('filters, has pages, and begins with the newest', async () => {

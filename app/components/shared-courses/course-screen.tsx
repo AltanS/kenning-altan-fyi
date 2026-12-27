@@ -7,6 +7,7 @@ import { ContentLoading } from '#app/components/practice/ui/content-loading';
 import { TextButton } from '#app/components/practice/ui/text-link';
 import { Button } from '#app/components/ui/button';
 import { useIsOffline } from '#app/hooks/use-is-offline';
+import { markOf } from '#app/lib/own-course/copy';
 import type { OwnCourse } from '#app/lib/own-course/format';
 import type { ShelfCourse } from '#app/lib/own-course/shelf';
 import { coursesClient, type CourseProblem } from '#app/lib/shared-courses/client';
@@ -34,7 +35,7 @@ function useLocalCourse({ courseId, offered }: { courseId: string; offered: OwnC
   const read = useCallback(async (): Promise<Local> => {
     try {
       const found = await shelf.get(courseId);
-      return { isReadable: true, found, standing: offered === null ? null : await standingOf(shelf, offered) };
+      return { isReadable: true, found, standing: offered === null ? null : await standingOf(shelf, markOf(offered)) };
     } catch (cause) {
       if (cause instanceof StoreError && cause.kind === 'course-newer-app') return { isReadable: false };
       throw cause;

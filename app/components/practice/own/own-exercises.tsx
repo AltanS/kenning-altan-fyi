@@ -1,4 +1,4 @@
-import { useCallback, useId, useState } from 'react';
+import { useCallback, useId, useMemo, useState } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
@@ -65,7 +65,8 @@ export function OwnExercises({ own, part, unit }: OwnExercisesProps) {
     );
   };
 
-  const reportOf = (item: OwnItem) => <ReportButton course={asShared(course)} exercise={item} />;
+  const shared = useMemo(() => asShared(course), [course]);
+  const reportOf = (item: OwnItem) => <ReportButton course={shared} exercise={item} />;
   const slots = isByOthers(own) ? { below: reportOf } : { aside: takeOutOf };
 
   return (

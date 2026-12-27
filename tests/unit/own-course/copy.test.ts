@@ -2,17 +2,30 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { asShared, contentName, copyOf, isSameCourse } from '#app/lib/own-course/copy';
+import { asShared, contentHash, contentName, copyId, copyOf, isSameCourse, markOf } from '#app/lib/own-course/copy';
 import { readCourse } from '#app/lib/own-course/course-row';
 import { OWN_COURSE_BYTES, type OwnCourse } from '#app/lib/own-course/format';
 import { aCourse, COURSE_ID, courseOfBytes } from './courses';
 
 const fromFile = (course: OwnCourse): OwnCourse => ({ ...course, madeBy: { ...course.madeBy, how: 'file' } });
+/** The hash of this course before the device knew it. The rows of the server keep theirs. */
+const STORED_HASH = 'UjB3gNGIBGuNl4maQRKqCaRUzRHYFYlGm-XW_CRsFMA';
 
 describe('the same course', () => {
   it('is the same by what a learner reads, whatever its number is and however it got here', () => {
     assert.ok(isSameCourse(aCourse(), fromFile(aCourse({ version: 7 }))));
     assert.equal(contentName(aCourse()), contentName(fromFile(aCourse({ version: 7 }))));
+  });
+
+  it('is the same when only who wrote it and what was checked differ', () => {
+    const { madeBy, checked } = aCourse();
+    const again = aCourse({ madeBy: { ...madeBy, advanced: 'c/other', day: '2027-01-01' }, checked: { ...checked, changed: checked.changed + 3 } });
+    assert.ok(isSameCourse(aCourse(), again));
+    assert.equal(contentHash(again), contentHash(aCourse()));
+  });
+
+  it('has the hash that the server has stored for it', () => {
+    assert.equal(contentHash(aCourse({ version: 9 })), STORED_HASH);
   });
 
   it('is another one after a single changed text', () => {
@@ -30,6 +43,7 @@ describe('the copy of a course', () => {
     assert.notEqual(copy.id, COURSE_ID);
     assert.deepEqual([copy.version, copy.from], [1, { id: COURSE_ID, version: 3 }]);
     assert.ok(isSameCourse(copy, course));
+    assert.equal(copy.id, copyId(markOf(course)));
   });
 
   it('has the same id on every device, and another one for another content or number', () => {
