@@ -44,6 +44,7 @@ const CHECK_WORDS = {
   code: 'code read every exercise',
   solved: 'a second model solved them',
   'wrong-answers': 'a model read the wrong answers',
+  read: 'a model read every other sentence',
 } as const satisfies Record<OwnCourse['checked']['checks'][number], string>;
 
 function Origin({ course: { madeBy, checked, from } }: { course: OwnCourse }) {

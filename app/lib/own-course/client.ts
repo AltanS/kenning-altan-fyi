@@ -7,6 +7,7 @@ import { isStillWaiting, startsWaiting } from './go-pending';
 import { makerBusy } from './maker-busy';
 import { makerPort } from './page-models';
 import { wishDraft } from './wish-draft';
+import { wordsHere } from './word-list';
 import { answerOverPort } from './worker/port-models';
 import type { MakerCommand, MakerEvent, RunView } from './worker/protocol';
 
@@ -39,7 +40,7 @@ function start(): Worker {
     set({ run: data.run, isRunKnown: true, isGoPending: isStillWaiting(snapshot.isGoPending, data.run) });
   });
   const { port1, port2 } = new MessageChannel();
-  closePort = answerOverPort(port1, makerPort);
+  closePort = answerOverPort(port1, { ...makerPort, words: wordsHere });
   worker.postMessage({ type: 'open', database: OPEN_DATABASE } satisfies MakerCommand, [port2]);
   return worker;
 }

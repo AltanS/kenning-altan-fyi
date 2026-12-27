@@ -50,7 +50,7 @@ const DONE = 'course';
 async function neverAsked(): Promise<never> {
   throw new Error('A replay asks nothing.');
 }
-const NOBODY: MakerPort = { ask: neverAsked, about: neverAsked };
+const NOBODY: MakerPort = { ask: neverAsked, about: neverAsked, words: neverAsked };
 
 /** Why a run stands still. */
 type Halted = Pick<RunView, 'problem' | 'problemAt' | 'isLost'>;
@@ -241,7 +241,7 @@ export function createMaker({ models, store: openStore, emit, wait, now, random,
   /** Runs one step of the current state and says how it ended. */
   async function work(current: MakerState, step: 'plan' | 'make'): Promise<void> {
     await learnBoth(current.models);
-    const run = createRun(current, portsFor(current, { ask, about }));
+    const run = createRun(current, portsFor(current, { ask, about, words: models.words }));
     try {
       if (step === 'make') {
         await keepCourse(current, await run.make());

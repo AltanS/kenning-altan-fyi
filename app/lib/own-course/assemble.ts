@@ -27,11 +27,28 @@ export function mistakeId(id: string): string {
   return clean === '' ? 'mistake' : clean;
 }
 
-/** The exercise with the ids of its mistakes in their stored form. */
-export function withCleanIds(item: ItemDraft): ItemDraft {
+/** No language of the app has a space before these. Three dots are left alone: they can stand for a word. */
+const withoutSpaceBeforeMark = (text: string): string => text.replaceAll(/ +(?=[,!?]|\.(?!\.))/gu, '');
+
+const withoutEndMark = (text: string): string => text.replace(/[.!?…\s]+$/u, '');
+
+/** The answers of a gap without their own mark at the end, when the sentence goes on with one. Else a learner reads "musun??". */
+function withOneMark(item: ItemDraft): ItemDraft {
+  if (item.type !== 'gap' && item.type !== 'choose') return item;
+  const sentence = withoutSpaceBeforeMark(item.sentence);
+  if (!/___[.!?…]/u.test(sentence)) return { ...item, sentence };
+  const wrong = item.wrong.map(({ answer, mistake }) => ({ answer: withoutEndMark(answer), mistake }));
+  const other = item.other.map(({ answer, says }) => ({ answer: withoutEndMark(answer), says }));
+  if (item.type === 'choose') return { ...item, sentence, answer: withoutEndMark(item.answer), wrong, other };
+  return { ...item, sentence, answers: item.answers.map(withoutEndMark), wrong, other };
+}
+
+/** What code can put right in an exercise without asking: the ids of its mistakes, and spaces and marks. */
+export function cleanItem(item: ItemDraft): ItemDraft {
   const wrong = item.wrong.map(({ answer, mistake }) => ({ answer, mistake: mistakeId(mistake) }));
+  const before = item.before === null ? null : { ...item.before, text: withoutSpaceBeforeMark(item.before.text) };
   // A third "other" is not worth a ruling.
-  return { ...item, wrong, other: item.other.slice(0, 2) };
+  return withOneMark({ ...item, before, wrong, other: item.other.slice(0, 2) });
 }
 
 const ID_LETTERS = 'abcdefghijklmnopqrstuvwxyz0123456789';
@@ -101,13 +118,16 @@ export function withSoundMarks(text: string): string {
   return isClosed ? paired : paired.replaceAll(/[{}]/gu, '');
 }
 
+/** A text that is in the course language from end to end needs no braces, and the screen would show them. */
+const withoutBraces = (text: string): string => withSoundMarks(text.replaceAll(/[{}]/gu, ''));
+
 function soundRule({ short, body, table, examples, mixUp }: PartDraft['rule']): PartDraft['rule'] {
-  const side = ({ target, meaning, says }: NonNullable<PartDraft['rule']['mixUp']>['one']) => ({ target: withSoundMarks(target), meaning, says: withSoundMarks(says) });
+  const side = ({ target, meaning, says }: NonNullable<PartDraft['rule']['mixUp']>['one']) => ({ target: withoutBraces(target), meaning, says: withSoundMarks(says) });
   return {
     short: withSoundMarks(short),
     body: withSoundMarks(body),
     table: table === null ? null : { head: table.head.map(withSoundMarks), rows: table.rows.map((row) => row.map(withSoundMarks)) },
-    examples: examples.map(({ target, meaning }) => ({ target: withSoundMarks(target), meaning })),
+    examples: examples.map(({ target, meaning }) => ({ target: withoutBraces(target), meaning })),
     mixUp: mixUp === null ? null : { one: side(mixUp.one), other: side(mixUp.other) },
   };
 }
@@ -148,7 +168,7 @@ export function toOwnPart({ number, title, goal, draft, items }: PartInput): Own
 /** null when there is none, or when it does not fit the file. */
 export function toOwnDialogue(dialogue: PartDraft['dialogue']): OwnCourse['dialogue'] {
   if (dialogue === null) return null;
-  const sound = { ...dialogue, lines: dialogue.lines.map((line) => Object.assign({}, line, { text: withSoundMarks(line.text) })) };
+  const sound = { ...dialogue, lines: dialogue.lines.map((line) => Object.assign({}, line, { text: withoutBraces(line.text) })) };
   return fits(ownDialogueSchema, sound) ? sound : null;
 }
 

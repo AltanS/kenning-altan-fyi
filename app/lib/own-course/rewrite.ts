@@ -1,7 +1,7 @@
 /** Writing one part of a saved course again. Its id stays, its exercises are new, and the course counts one up. */
 import { fitCourse, withOwnMistakeIds } from './assemble';
 import type { PlanDraft } from './draft';
-import type { OwnCheck, OwnCourse, OwnPart, Writer } from './format';
+import { CHECKS, type OwnCheck, type OwnCourse, type OwnPart, type Writer } from './format';
 import { joinWriters } from './writers';
 
 /** The course as the plan that the writer of a part reads. */
@@ -58,7 +58,12 @@ export function withNewPart(course: OwnCourse, index: number, rewritten: Rewritt
       changed: course.checked.changed + changed,
       dropped: course.checked.dropped + dropped,
       keptAgainst: course.checked.keptAgainst + keptAgainst,
-      checks: [...new Set([...course.checked.checks, ...checks])],
+      checks: CHECKS.filter((name) => {
+        const isNew = checks.includes(name);
+        const isOfOthers = course.parts.length > 1 && course.checked.checks.includes(name);
+        // One solved part is enough for "solved". Of every other check a course says one thing for all its parts.
+        return name === 'solved' ? isNew || isOfOthers : isNew && (isOfOthers || course.parts.length === 1);
+      }),
       unfinished: [...course.checked.unfinished.filter((id) => id !== old.id), ...(isUnfinished ? [old.id] : [])],
     },
   });

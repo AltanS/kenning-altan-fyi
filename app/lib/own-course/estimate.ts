@@ -21,6 +21,7 @@ export const STEP_TOKENS = {
   /** All rounds of one part together, as for the ruling. */
   solve: { input: 3200, output: 2000 },
   wrong: { input: 1500, output: 1000 },
+  read: { input: 1600, output: 1900 },
   /** Nearly every part has a doubt that goes to the advanced model. */
   rule: { input: 11_000, output: 4500 },
 } as const satisfies Record<string, Tokens>;
@@ -35,9 +36,16 @@ function usual(price: Price, { input, output }: Tokens): number {
   return input * price.prompt + output * price.completion;
 }
 
-/** Both readers of one part, and the ruling on what they doubt. */
+/** What the second model does for one part. */
+const READING = [STEP_TOKENS.solve, STEP_TOKENS.wrong, STEP_TOKENS.read] as const;
+
+function readersUsd(fast: Price): number {
+  return READING.reduce((sum, tokens) => sum + usual(fast, tokens), 0);
+}
+
+/** The readers of one part, and the ruling on what they doubt. */
 function checkUsd({ advanced, fast }: { advanced: Price; fast: Price }): number {
-  return usual(fast, STEP_TOKENS.solve) + usual(fast, STEP_TOKENS.wrong) + usual(advanced, STEP_TOKENS.rule);
+  return readersUsd(fast) + usual(advanced, STEP_TOKENS.rule);
 }
 
 export interface PriceGuess {
@@ -56,7 +64,7 @@ export function guessPrice({ advanced, fast }: Prices, size: MakerSize): PriceGu
   const partUsd = usual(advanced, STEP_TOKENS.part) + checkUsd({ advanced, fast });
   const planUsd = usual(advanced, STEP_TOKENS.plan);
   const restUsd = PARTS[size] * partUsd;
-  const checkerUsd = PARTS[size] * (usual(fast, STEP_TOKENS.solve) + usual(fast, STEP_TOKENS.wrong));
+  const checkerUsd = PARTS[size] * readersUsd(fast);
   return { planUsd, partUsd, restUsd, writerUsd: planUsd + restUsd - checkerUsd, checkerUsd };
 }
 
@@ -88,7 +96,7 @@ export interface TimeInput {
 export function guessMinutes({ speeds: { advanced, fast }, parts, writer }: TimeInput): number | null {
   if (!advanced || !fast) return null;
   const written = STEP_TOKENS.plan.output + parts * (shareOfPart(writer) * STEP_TOKENS.part.output + STEP_TOKENS.rule.output);
-  const read = parts * (STEP_TOKENS.solve.output + STEP_TOKENS.wrong.output);
+  const read = parts * READING.reduce((sum, { output }) => sum + output, 0);
   return Math.max(1, Math.round((written / advanced + read / fast) / 60));
 }
 

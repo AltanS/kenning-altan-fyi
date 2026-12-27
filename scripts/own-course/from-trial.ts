@@ -8,7 +8,7 @@ import { basename, join } from 'node:path';
 import { z } from 'zod';
 
 import { EXPLAIN_LANGS, LANGS } from '#app/lib/lang';
-import { buildCourse, itemFaults, mistakeId, newItemId, toOwnDialogue, toOwnItem, toOwnPart, withCleanIds } from '#app/lib/own-course/assemble';
+import { buildCourse, cleanItem, itemFaults, mistakeId, newItemId, toOwnDialogue, toOwnItem, toOwnPart } from '#app/lib/own-course/assemble';
 import { itemDraft, partDraft, planDraft, type ItemDraft } from '#app/lib/own-course/draft';
 import type { OwnPart, Writer } from '#app/lib/own-course/format';
 import { joinWriters, writerOf } from '#app/lib/own-course/writers';
@@ -35,7 +35,7 @@ const titles = z.object({ plan: z.object({ parts: z.array(z.object({ title: z.st
 
 /** The trials knew no third kind of option, so a "choose" keeps none. */
 function trimmed(item: ItemDraft): ItemDraft {
-  return withCleanIds(item.type === 'choose' ? { ...item, other: [] } : item);
+  return cleanItem(item.type === 'choose' ? { ...item, other: [] } : item);
 }
 
 mkdirSync(out, { recursive: true });

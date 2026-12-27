@@ -7,7 +7,7 @@ import { describe, it } from 'node:test';
 
 import { askWayOf, maxTokensOf } from '#app/lib/own-course/maker-port';
 import { createRun, forgetFailedParts, MakerStop, type PartProgress, type RunPorts } from '#app/lib/own-course/run';
-import { CUT, fakePorts, HAPPY, NOTHING_SAID, newState, PART, PLAN, solutions, type Script } from './fixtures';
+import { CUT, fakePorts, HAPPY, NOTHING_SAID, NOTHING_WRONG, newState, PART, PLAN, solutions, type Script } from './fixtures';
 
 const stoppedWith = (problem: string) => (cause: Error) => cause instanceof MakerStop && cause.problem === problem;
 
@@ -68,7 +68,7 @@ describe('an answer that was cut', () => {
     const tries = port.asked.filter(({ request }) => request.purpose === 'solve:1.1.1').map(({ request }) => [request.thinking, request.maxTokens]);
     const room = maxTokensOf('solve', 'middle');
     assert.deepEqual(tries, [['medium', room], ['low', 2 * room]]);
-    assert.deepEqual([asked.length, course.checked.solvedBlind, course.checked.unfinished], [5, 10, []]);
+    assert.deepEqual([asked.length, course.checked.solvedBlind, course.checked.unfinished], [6, 10, []]);
     const usual = newState();
     await createRun(usual, fakePorts(HAPPY).ports).make();
     assert.ok(state.spentUsd > usual.spentUsd);
@@ -135,12 +135,12 @@ describe('a check that cannot be finished', () => {
 
     assert.equal(asked.filter((step) => step === 'solve:1.1.1').length, 2);
     assert.equal(course.parts[0]?.items.length, 10);
-    assert.deepEqual(course.checked, { solvedBlind: 0, changed: 0, dropped: 0, checks: ['code', 'wrong-answers'], keptAgainst: 0, unfinished: ['p1'] });
+    assert.deepEqual(course.checked, { solvedBlind: 0, changed: 0, dropped: 0, checks: ['code', 'wrong-answers', 'read'], keptAgainst: 0, unfinished: ['p1'] });
     assert.deepEqual([progress?.step, progress?.isUnfinished], ['done', true]);
   });
 
   it('says that no second model read it when no answer of that model came', async () => {
-    const { course } = await madeWith({ 'solve:1.1.1': CUT, 'wrong:1.1': CUT });
+    const { course } = await madeWith({ 'solve:1.1.1': CUT, 'wrong:1.1': CUT, 'read:1.1': CUT });
 
     assert.deepEqual([course.madeBy.fast, course.checked.checks], [null, ['code']]);
   });
@@ -170,7 +170,13 @@ describe('a check that cannot be finished', () => {
   it('is not claimed when the wrong answers were not read in every part', async () => {
     const { course } = await madeWith({ 'wrong:1.1': { problem: 'refused' } });
 
-    assert.deepEqual([course.checked.checks, course.checked.unfinished], [['code', 'solved'], []]);
+    assert.deepEqual([course.checked.checks, course.checked.unfinished], [['code', 'solved', 'read'], []]);
+  });
+
+  it('is not claimed when nobody read the other sentences, and the part says so', async () => {
+    const { course } = await madeWith({ 'read:1.1': CUT });
+
+    assert.deepEqual([course.checked.checks, course.checked.unfinished], [['code', 'solved', 'wrong-answers'], ['p1']]);
   });
 
   it('is asked for no more, also after a closed tab', async () => {
@@ -201,10 +207,10 @@ describe('a check that cannot be finished', () => {
 describe('two parts of which one was not checked to the end', () => {
   const second = { ...PLAN.parts[0], title: 'Away', goal: 'Say where you go.', teaches: '-e', leavesOut: 'the rest', scene: 'Outside.' };
   const solvedTwo = { solved: PART.items.map((_item, index) => ({ id: `2.${String(index + 1).padStart(2, '0')}`, answers: ['oturuyor'], remark: null })) };
-  const TWO: Script = { ...HAPPY, plan: { ...PLAN, parts: [...PLAN.parts, second] }, 'part:2.1': PART, 'solve:2.1.1': solvedTwo, 'wrong:2.1': NOTHING_SAID };
+  const TWO: Script = { ...HAPPY, plan: { ...PLAN, parts: [...PLAN.parts, second] }, 'part:2.1': PART, 'solve:2.1.1': solvedTwo, 'wrong:2.1': NOTHING_SAID, 'read:2.1': NOTHING_WRONG };
 
   it('names that part, counts the other one, and claims what holds for both', async () => {
-    const { ports } = fakePorts({ ...TWO, 'solve:2.1.1': CUT, 'wrong:2.1': CUT });
+    const { ports } = fakePorts({ ...TWO, 'solve:2.1.1': CUT, 'wrong:2.1': CUT, 'read:2.1': CUT });
 
     const { checked } = await createRun(newState(), ports).make();
 

@@ -4,6 +4,7 @@
  */
 import { NO_USAGE, type AskResult } from '#app/lib/ai/model/port';
 import { reportError } from '#app/lib/report-error';
+import type { KnownWord } from '../forms/known-words';
 import type { MakerPort, ModelFacts } from '../model-facts';
 import type { PortCall, PortReply } from './protocol';
 
@@ -11,6 +12,7 @@ import type { PortCall, PortReply } from './protocol';
 export function askOverPort(port: MessagePort): MakerPort {
   const asks = new Map<number, (result: AskResult) => void>();
   const abouts = new Map<number, (facts: ModelFacts | null) => void>();
+  const lists = new Map<number, (words: KnownWord[] | null) => void>();
   let lastId = 0;
 
   const post = (call: PortCall): void => port.postMessage(call, []);
@@ -19,6 +21,11 @@ export function askOverPort(port: MessagePort): MakerPort {
     if (data.type === 'about') {
       abouts.get(data.id)?.(data.facts);
       abouts.delete(data.id);
+      return;
+    }
+    if (data.type === 'words') {
+      lists.get(data.id)?.(data.words);
+      lists.delete(data.id);
       return;
     }
     asks.get(data.id)?.(data.result);
@@ -45,6 +52,12 @@ export function askOverPort(port: MessagePort): MakerPort {
         const id = (lastId += 1);
         abouts.set(id, resolve);
         post({ type: 'about', id, ref });
+      }),
+    words: (lang) =>
+      new Promise((resolve) => {
+        const id = (lastId += 1);
+        lists.set(id, resolve);
+        post({ type: 'words', id, lang });
       }),
   };
 }
@@ -80,9 +93,20 @@ export function answerOverPort(port: MessagePort, models: MakerPort): () => void
     }
   }
 
+  /** Without the list the maker checks fewer words, so a list that cannot be read stops nothing. */
+  async function words({ id, lang }: Extract<PortCall, { type: 'words' }>): Promise<void> {
+    try {
+      post({ type: 'words', id, words: await models.words(lang) });
+    } catch (cause) {
+      reportError(cause, { scope: 'own-course', step: 'words' });
+      post({ type: 'words', id, words: null });
+    }
+  }
+
   port.addEventListener('message', ({ data }: MessageEvent<PortCall>) => {
     if (data.type === 'ask') void ask(data);
     if (data.type === 'about') void about(data);
+    if (data.type === 'words') void words(data);
     if (data.type === 'abort') running.get(data.id)?.abort();
   });
   port.start();

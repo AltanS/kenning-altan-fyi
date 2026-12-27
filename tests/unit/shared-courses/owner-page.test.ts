@@ -110,6 +110,7 @@ const IN_OTHER_WORDS: ReadonlyMap<string, string> = new Map([
   ['checked.checks code', 'code read every exercise'],
   ['checked.checks solved', 'a second model solved them'],
   ['checked.checks wrong-answers', 'a model read the wrong answers'],
+  ['checked.checks read', 'a model read every other sentence'],
   ['parts.items.type choose', 'Choose the word that fits'],
   ['parts.items.type gap', 'Write the missing word'],
   ['parts.items.type order', 'Put the words in order'],
