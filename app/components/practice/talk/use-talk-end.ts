@@ -27,7 +27,10 @@ export interface TalkEndActions {
 }
 
 /** The first line of a talk is the partner's, so its mark says who played them. */
-function bodyOf(talk: TutorTalk, { anchor, suggestions }: { anchor: TalkAnchor; suggestions: Suggestion[] }): TutorNoteBody {
+function bodyOf(
+  talk: TutorTalk,
+  { anchor, suggestions }: { anchor: TalkAnchor; suggestions: Suggestion[] },
+): TutorNoteBody {
   const lines: TalkLine[] = [...talk.lines()];
   const blocks = [{ kind: 'model', text: lines[0]?.text ?? talk.opening, mark: talk.mark } as const];
   return { schema: 1, anchor, question: null, blocks, talk: { lines, suggestions } };
@@ -35,7 +38,7 @@ function bodyOf(talk: TutorTalk, { anchor, suggestions }: { anchor: TalkAnchor; 
 
 /** What the learner may do with a talk that is over. Each of these runs from a tap and from nothing else. */
 export function useTalkEnd({ talk, anchor }: { talk: TutorTalk | null; anchor: TalkAnchor }): TalkEndActions {
-  const { t } = useTranslation('tutor');
+  const { t } = useTranslation('settings');
   const { notes, door } = useTutorServices();
   const [better, setBetter] = useState<Better>(null);
   const [kept, setKept] = useState<{ id: string; hasSuggestions: boolean } | null>(null);
@@ -44,7 +47,7 @@ export function useTalkEnd({ talk, anchor }: { talk: TutorTalk | null; anchor: T
 
   function sayNotKept(cause: Error, operation: string): void {
     reportError(cause, { operation });
-    toast.error(t('talk.notKept'));
+    toast.error(t('writeFailed'));
   }
 
   async function ask(from: TutorTalk): Promise<void> {

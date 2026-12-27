@@ -28,13 +28,23 @@ export function SuggestionText({ suggestion, lang }: SuggestionTextProps) {
       <p className="text-xs text-muted-foreground">{t('talk.said')}</p>
       <p className="text-lg wrap-anywhere">
         <Target lang={lang}>
-          <InkedParts parts={inkChanges(said, changed.map(({ from }) => from))} />
+          <InkedParts
+            parts={inkChanges(
+              said,
+              changed.map(({ from }) => from),
+            )}
+          />
         </Target>
       </p>
       <p className="mt-3 text-xs text-muted-foreground">{t('talk.other')}</p>
       <p className="text-lg wrap-anywhere">
         <Target lang={lang}>
-          <InkedParts parts={inkChanges(better, changed.map(({ to }) => to))} />
+          <InkedParts
+            parts={inkChanges(
+              better,
+              changed.map(({ to }) => to),
+            )}
+          />
         </Target>
       </p>
       {note !== null && (

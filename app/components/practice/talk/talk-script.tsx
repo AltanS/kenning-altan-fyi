@@ -5,25 +5,20 @@ import { useTranslation } from 'react-i18next';
 import type { Lang } from '#app/lib/lang';
 import type { TalkEntry } from './talk-state';
 
+type Partner = Pick<TalkScriptProps, 'partner' | 'playedBy'>;
+
 /** The name of the other person, with the sign of a model beside it. */
-function PartnerName({ name }: { name: string }) {
-  const { t } = useTranslation('word');
+function PartnerName({ partner, playedBy }: Partner) {
   return (
     <p className="flex items-center gap-1.5 text-xs font-semibold">
-      <span className="min-w-0 wrap-anywhere">{name}</span>
+      <span className="min-w-0 wrap-anywhere">{partner}</span>
       <Cpu className="size-3.5 shrink-0" aria-hidden="true" />
-      <span className="sr-only">{t('sourceAi')}</span>
+      {playedBy !== partner && <span className="sr-only"> ({playedBy})</span>}
     </p>
   );
 }
 
-interface ScriptEntryProps {
-  entry: TalkEntry;
-  partner: string;
-  lang: Lang;
-}
-
-function ScriptEntry({ entry, partner, lang }: ScriptEntryProps) {
+function ScriptEntry({ entry, partner, playedBy, lang }: Partner & { entry: TalkEntry; lang: Lang }) {
   const { t } = useTranslation(['talk', 'explain']);
   switch (entry.kind) {
     case 'aside': {
@@ -45,7 +40,7 @@ function ScriptEntry({ entry, partner, lang }: ScriptEntryProps) {
     case 'partner':
       return (
         <>
-          <PartnerName name={partner} />
+          <PartnerName partner={partner} playedBy={playedBy} />
           <p lang={lang} className="text-lg wrap-anywhere">
             {entry.text}
           </p>
@@ -58,22 +53,24 @@ export interface TalkScriptProps {
   entries: readonly TalkEntry[];
   /** The name in the scene, or the name of the model in a free talk. */
   partner: string;
+  /** The name of the model. Said aloud beside the name of a person in a scene. */
+  playedBy: string;
   lang: Lang;
   isWaiting?: boolean;
 }
 
-export function TalkScript({ entries, partner, lang, isWaiting = false }: TalkScriptProps) {
+export function TalkScript({ entries, partner, playedBy, lang, isWaiting = false }: TalkScriptProps) {
   const { t } = useTranslation('talk');
   return (
     <ol aria-label={t('scriptLabel')} aria-live="polite" className="space-y-4">
       {entries.map((entry) => (
         <li key={entry.id}>
-          <ScriptEntry entry={entry} partner={partner} lang={lang} />
+          <ScriptEntry entry={entry} partner={partner} playedBy={playedBy} lang={lang} />
         </li>
       ))}
       {isWaiting && (
         <li>
-          <PartnerName name={partner} />
+          <PartnerName partner={partner} playedBy={playedBy} />
           <p className="text-sm text-muted-foreground">{t('writing')}</p>
         </li>
       )}

@@ -20,9 +20,7 @@ export function SceneStart({ partner, language, who, info, onStart, onWritten }:
   const { t } = useTranslation(['tutor', 'explain']);
   return (
     <section className="mt-6">
-      <h3 className="font-display text-lg font-semibold tracking-tight">
-        {t('explain:talkTitle', { name: partner })}
-      </h3>
+      <h3 className="font-display text-lg font-semibold tracking-tight">{t('explain:talkTitle', { name: partner })}</h3>
       <p className="mt-1 max-w-[60ch] text-sm text-muted-foreground">
         {t('tutor:talk.with', { model: who.model })} {t('tutor:talk.startBody', { language })}
       </p>

@@ -81,7 +81,13 @@ function replied(state: TalkState, { reply, used }: Extract<TalkAction, { type: 
   const rest = { ...state, isWaiting: false, used };
   if (reply.state !== 'ok' && NEEDS_OTHER_WORDS.has(reply.problem)) {
     // The line that waits is always the last one.
-    return { ...rest, problem: reply.problem, entries: state.entries.slice(0, -1), line: state.pending ?? '', pending: null };
+    return {
+      ...rest,
+      problem: reply.problem,
+      entries: state.entries.slice(0, -1),
+      line: state.pending ?? '',
+      pending: null,
+    };
   }
   if (reply.state !== 'ok') return { ...rest, problem: reply.problem };
   const { line, aside, ended } = reply.turn;

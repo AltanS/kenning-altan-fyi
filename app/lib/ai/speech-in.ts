@@ -38,7 +38,10 @@ export interface Recognition {
   interimResults: boolean;
   start(): void;
   stop(): void;
-  addEventListener<Name extends keyof RecognitionEvents>(name: Name, listener: (event: RecognitionEvents[Name]) => void): void;
+  addEventListener<Name extends keyof RecognitionEvents>(
+    name: Name,
+    listener: (event: RecognitionEvents[Name]) => void,
+  ): void;
 }
 
 export interface RecognitionApi {

@@ -146,8 +146,7 @@
     "speakNothing": "Nothing was heard. Try again, or write.",
     "speakDenied": "This site may not use the microphone, because you said no once. You can write.",
     "speakGetting": "Your browser is getting the file.",
-    "speakGetFailed": "The file did not come. Try again, or write.",
-    "notKept": "That could not be kept. It is still on this page."
+    "speakGetFailed": "The file did not come. Try again, or write."
   },
   "week": {
     "line_one": "This week: {{count}} thing to look at again",

@@ -61,7 +61,10 @@ export function useSpeak({ lang, line, onHeard }: UseSpeakOptions): Speak {
     const before = line.trim() === '' ? '' : `${line.trim()} `;
     setState('listening');
     try {
-      const text = await speechIn.listen(lang, { signal: controller.signal, onPartial: (heard) => onHeard(before + heard) });
+      const text = await speechIn.listen(lang, {
+        signal: controller.signal,
+        onPartial: (heard) => onHeard(before + heard),
+      });
       if (text !== '') onHeard(before + text);
       setState(text === '' ? 'nothing' : 'heard');
     } catch (cause) {

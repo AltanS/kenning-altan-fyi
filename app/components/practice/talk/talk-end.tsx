@@ -113,7 +113,9 @@ export function TalkEnd({ count, language, who, hasTalk, actions, onAgain, child
       >
         {t('tutor:talk.lines', { count, language })}
       </h3>
-      {hasTalk && actions.keptId === null && <p className="mt-2 max-w-[60ch] text-sm text-muted-foreground">{t('tutor:talk.gone')}</p>}
+      {hasTalk && actions.keptId === null && (
+        <p className="mt-2 max-w-[60ch] text-sm text-muted-foreground">{t('tutor:talk.gone')}</p>
+      )}
       <div className="mt-5 flex flex-wrap items-center gap-2">
         {hasTalk && (
           <>

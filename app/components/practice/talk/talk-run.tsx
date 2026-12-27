@@ -107,7 +107,13 @@ export function TalkRun({ anchor, draft, model, scene, explainIn, children, onAg
       )}
       {count > 0 && (
         <div className="mt-6">
-          <TalkScript entries={entries} partner={partner} lang={lang} isWaiting={state.isWaiting} />
+          <TalkScript
+            entries={entries}
+            partner={partner}
+            playedBy={who.model}
+            lang={lang}
+            isWaiting={state.isWaiting}
+          />
         </div>
       )}
       <div ref={bottomRef} className="scroll-mb-4">

@@ -5,22 +5,24 @@ import { describe, it } from 'node:test';
 import { createSpeechIn, SpeechInError, type Recognition, type RecognitionApi } from '#app/lib/ai/speech-in';
 
 type Listeners = Parameters<Recognition['addEventListener']>;
+type PackOptions = Parameters<NonNullable<RecognitionApi['available']>>[0];
+type EventFields = { error: string } | { results: { transcript: string }[][] };
 type PackState = 'available' | 'downloadable' | 'downloading' | 'unavailable';
 
 /** A browser that hears what the test says. */
 function fakeBrowser({ pack = 'available', installs = true }: { pack?: PackState; installs?: boolean } = {}) {
-  const asked: object[] = [];
+  const asked: PackOptions[] = [];
   const started: { lang: string; processLocally?: boolean }[] = [];
   const events = new EventTarget();
-  const emit = (name: string, fields: object = {}): void => {
+  const emit = (name: string, fields?: EventFields): void => {
     events.dispatchEvent(Object.assign(new Event(name), fields));
   };
   class Fake {
-    static available = async (options: object): Promise<PackState> => {
+    static available = async (options: PackOptions): Promise<PackState> => {
       asked.push(options);
       return pack;
     };
-    static install = async (options: object): Promise<boolean> => {
+    static install = async (options: PackOptions): Promise<boolean> => {
       asked.push(options);
       return installs;
     };
@@ -35,12 +37,14 @@ function fakeBrowser({ pack = 'available', installs = true }: { pack?: PackState
       emit('end');
     }
     addEventListener(...[name, listener]: Listeners): void {
-      // The fields of each event are the ones that the test hands to `emit`.
+      // SAFETY: every event comes from `emit`, and the tests hand it the fields that this name has.
       events.addEventListener(name, listener as EventListener);
     }
   }
   const hears = (...pieces: string[]) => emit('result', { results: pieces.map((transcript) => [{ transcript }]) });
-  return { Api: Fake as RecognitionApi, asked, started, emit, hears };
+  // SAFETY: it has every member of the port. Only the two generics of the listener do not line up.
+  const Api = Fake as RecognitionApi;
+  return { Api, asked, started, emit, hears };
 }
 
 const speechWith = (Api: RecognitionApi | undefined) => createSpeechIn(() => Api);
@@ -70,6 +74,7 @@ describe('speaking into a field', () => {
       }
       stop(): void {}
     }
+    // SAFETY: a browser like that is what this test is about: no `available` and no `processLocally`.
     const speech = speechWith(ServerOnly as RecognitionApi);
     assert.equal(await speech.status('de'), 'no');
     await assert.rejects(speech.listen('de', { signal: new AbortController().signal }), SpeechInError);
