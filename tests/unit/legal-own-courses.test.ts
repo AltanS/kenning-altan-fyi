@@ -4,8 +4,7 @@
  *
  * TWO THINGS CAN GO WRONG WITHOUT A SOUND. The code changes and the sentence
  * stays: so the numbers, the companies and the reasons are compared with the code
- * here. And the switch is turned: `COURSE_LICENCE` opens sharing, so both states
- * of the pages are read here, the closed one of today and the open one of later.
+ * here. And the licence stands in one place, `COURSE_LICENCE`, which the pages quote.
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -20,7 +19,7 @@ import { createInstance } from 'i18next';
 import type { ExplainLang } from '#app/lib/lang';
 import { SHORT_LIST } from '#app/lib/own-course/model-choice';
 import { createOpenRouter } from '#app/lib/own-course/worker/openrouter';
-import { COURSE_LICENCE, COURSE_LIMITS, type CourseLicence } from '#app/lib/shared-courses/contract';
+import { COURSE_LICENCE, COURSE_LIMITS } from '#app/lib/shared-courses/contract';
 import { DECISION_REASON_IDS } from '#app/lib/shared-courses/decision';
 import de from '#app/locales/de/legal.json';
 import en from '#app/locales/en/legal.json';
@@ -32,7 +31,6 @@ import { courseReports, sharedCourses } from '#drizzle/schema/shared-courses';
 
 const LANGUAGES = ['en', 'de'] as const satisfies readonly ExplainLang[];
 const COPY = { en, de };
-const LICENCE: CourseLicence = { id: 'test-1', text: { en: 'I give it away for the test.', de: 'Ich verschenke es im Test.' } };
 
 const shared = getTableConfig(sharedCourses);
 const reports = getTableConfig(courseReports);
@@ -54,8 +52,8 @@ function pageIn(language: ExplainLang, element: ReactElement): string {
     .replaceAll('&#x27;', "'");
 }
 
-const privacyIn = (language: ExplainLang, isSharingOpen: boolean): string => pageIn(language, createElement(PrivacyContent, { isSharingOpen }));
-const termsIn = (language: ExplainLang, licence: CourseLicence | null): string => pageIn(language, createElement(TermsContent, { licence }));
+const privacyIn = (language: ExplainLang): string => pageIn(language, createElement(PrivacyContent));
+const termsIn = (language: ExplainLang): string => pageIn(language, createElement(TermsContent));
 
 function textsNamed(texts: Record<string, string>, name: RegExp): string[] {
   return Object.entries(texts).flatMap(([key, text]) => (name.test(key) ? [text] : []));
@@ -64,8 +62,6 @@ function textsNamed(texts: Record<string, string>, name: RegExp): string[] {
 interface SharingTexts {
   privacy: string[];
   terms: string[];
-  /** What stands in their place while nobody can share. */
-  closed: string[];
 }
 
 /** The texts that belong to sharing, by the name of their key. */
@@ -74,44 +70,27 @@ function sharingTexts(language: ExplainLang): SharingTexts {
   return {
     privacy: textsNamed(privacy, /^s\d+(?:Share|ItemShared)/),
     terms: textsNamed(terms, /^s\d+Share/),
-    closed: [privacy.s12Closed, terms.s8Closed],
   };
 }
 
-describe('the legal pages while nobody can share a course', () => {
-  for (const language of LANGUAGES) {
-    it(`say so, and nothing else about sharing: ${language}`, () => {
-      const pages = `${privacyIn(language, false)} ${termsIn(language, null)}`;
-      const { privacy, terms, closed } = sharingTexts(language);
-      assert.ok(privacy.length >= 10 && terms.length >= 9, 'the search finds almost no text about sharing');
-      assert.deepEqual([...privacy, ...terms].filter((text) => pages.includes(text)), []);
-      assert.deepEqual(closed.filter((text) => !pages.includes(text)), []);
-    });
-  }
-
-  it('follow the switch of the server by themselves', () => {
-    const today = pageIn('en', createElement(PrivacyContent, {})) + pageIn('en', createElement(TermsContent, {}));
-    assert.equal(today.includes(en.terms.s8Closed), COURSE_LICENCE === null);
-    assert.equal(today.includes(en.terms.s8Share1), COURSE_LICENCE !== null);
-  });
-});
-
-describe('the legal pages once sharing is open', () => {
+describe('what the legal pages say about sharing', () => {
   for (const language of LANGUAGES) {
     it(`say all of it, with the licence word for word: ${language}`, () => {
-      const privacyPage = privacyIn(language, true);
-      const termsPage = termsIn(language, LICENCE);
-      const { privacy, terms, closed } = sharingTexts(language);
+      const privacyPage = privacyIn(language);
+      const termsPage = termsIn(language);
+      const { privacy, terms } = sharingTexts(language);
+      assert.ok(privacy.length >= 10 && terms.length >= 9, 'the search finds almost no text about sharing');
       assert.deepEqual(privacy.filter((text) => !privacyPage.includes(text)), []);
       assert.deepEqual(terms.filter((text) => !termsPage.includes(text)), []);
-      assert.deepEqual(closed.filter((text) => `${privacyPage} ${termsPage}`.includes(text)), []);
-      assert.ok(termsPage.includes(LICENCE.text[language]));
+      assert.ok(termsPage.includes(COURSE_LICENCE.text[language]));
     });
 
-    it(`name no licence themselves, because the owner chooses it: ${language}`, () => {
+    it(`leave the licence to the constant that they quote: ${language}`, () => {
       const { privacy, terms } = sharingTexts(language);
+      // The label of the link to the deed is the one text that has to name it.
+      const prose = terms.filter((text) => text !== COPY[language].terms.s8Deed);
       const sources = Object.values(COPY[language].sources.learnerCourses);
-      assert.doesNotMatch([...privacy, ...terms, ...sources].join(' '), /CC0|CC BY|Creative Commons|public domain|gemeinfrei|\bMIT\b/);
+      assert.doesNotMatch([...privacy, ...prose, ...sources].join(' '), /CC0|CC BY|Creative Commons|public domain|gemeinfrei|\bMIT\b/);
     });
   }
 
@@ -129,11 +108,9 @@ describe('the legal pages once sharing is open', () => {
   });
 
   it('say on the sources page that each shared course has its licence', () => {
-    const open = pageIn('en', createElement(LearnerCourses, { isSharingOpen: true }));
-    const closed = pageIn('en', createElement(LearnerCourses, { isSharingOpen: false }));
-    assert.ok(open.includes(en.sources.learnerCourses.shared));
-    assert.ok(!closed.includes(en.sources.learnerCourses.shared));
-    assert.ok(closed.includes(en.sources.learnerCourses.body));
+    const page = pageIn('en', createElement(LearnerCourses));
+    assert.ok(page.includes(en.sources.learnerCourses.shared));
+    assert.ok(page.includes(en.sources.learnerCourses.body));
   });
 });
 
@@ -143,7 +120,7 @@ interface Claim {
   de: RegExp;
 }
 
-/** What stands on the privacy page whether sharing is open or not. */
+/** What stands on the privacy page. */
 const PRIVACY_CLAIMS: readonly Claim[] = [
   { claim: 'our server sees neither the wish nor the key', en: /sees neither your wish nor your key/, de: /sieht weder Ihren Wunsch noch Ihren Schlüssel/ },
   { claim: 'the contract is with OpenRouter', en: /with OpenRouter, not with us/, de: /mit OpenRouter, nicht mit uns/ },
@@ -169,8 +146,8 @@ const TERMS_CLAIMS: readonly Claim[] = [
 
 describe('what the pages say about courses of learners', () => {
   for (const language of LANGUAGES) {
-    const privacyPage = privacyIn(language, false);
-    const termsPage = termsIn(language, null);
+    const privacyPage = privacyIn(language);
+    const termsPage = termsIn(language);
     for (const claim of PRIVACY_CLAIMS) {
       it(`privacy, ${language}: ${claim.claim}`, () => assert.match(privacyPage, claim[language]));
     }

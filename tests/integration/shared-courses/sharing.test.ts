@@ -1,28 +1,22 @@
 /**
  * Giving a course to the community, and taking it back.
  */
-import { isPublic, LICENCE, mine, newOperator, newReader, publish, routes, rowsOf, share, shareOk, statesOf, takeBack, today, type Reader } from './harness';
+import { isPublic, mine, newOperator, newReader, publish, routes, rowsOf, share, shareOk, statesOf, takeBack, today, type Reader } from './harness';
 
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
 import { COURSE_LICENCE, COURSE_LIMITS } from '../../../app/lib/shared-courses/contract';
-import { serveShare } from '../../../app/middleware/shared-courses/share';
 import { getRawDb } from '../../../drizzle/db';
 import { sharedCourses } from '../../../drizzle/schema';
 import { newId, sampleCourse, sampleItem, samplePart } from '../../fixtures/own-course';
 import { read, send } from '../sync/harness';
 import { refusal } from '../sync/schemas';
 
-/** The headers of a request that the sync guard lets through. */
-function signedIn(reader: Reader) {
-  return { Cookie: reader.cookie, 'X-Kenning-Sync': '2', 'X-Kenning-Expected-User': String(reader.userId) };
-}
-
 /** Straight to the route, because `share` empties the limiter first. */
 async function shareNonsense(reader: Reader): Promise<number> {
-  const json = { course: 'x', publicName: null, licence: LICENCE.id };
-  return (await send(routes.openShareRoute, { path: '/api/v2/courses/share', reader, json })).status;
+  const json = { course: 'x', publicName: null, licence: COURSE_LICENCE.id };
+  return (await send(routes.shareRoute, { path: '/api/v2/courses/share', reader, json })).status;
 }
 
 interface PostgresError {
@@ -48,35 +42,27 @@ describe('sharing a course', () => {
     const [row] = await rowsOf(course.id);
     assert.equal(row?.userId, author.userId);
     assert.equal(row.readBy, null);
-    assert.equal(row.licence, LICENCE.id);
+    assert.equal(row.licence, COURSE_LICENCE.id);
     assert.ok(Date.now() - row.licenceAgreedAt.getTime() < 60_000);
   });
 
   it('needs a licence, and the one of today', async () => {
     const reader = await newReader();
     const course = sampleCourse();
-    const path = '/api/v2/courses/share';
-    const said = async (route: typeof routes.shareRoute | typeof routes.openShareRoute, licence: string | null) => {
-      const response = await send(route, { path, reader, json: { course, publicName: null, licence } });
+    const said = async (licence: string | null) => {
+      const response = await send(routes.shareRoute, { path: '/api/v2/courses/share', reader, json: { course, publicName: null, licence } });
       return { status: response.status, body: await response.json() };
     };
-    const answer = await said(routes.openShareRoute, 'cc-by-1');
-    assert.deepEqual(answer, { status: 409, body: { error: 'other-licence' } });
-    assert.equal((await said(routes.openShareRoute, null)).status, 400);
-
-    const closed = await serveShare({ request: new Request(`https://kenning.test${path}`, { method: 'POST', headers: signedIn(reader), body: '{' }), licence: null });
-    assert.deepEqual([closed.status, await closed.json()], [403, { error: 'not-open-yet' }]);
-    // The real route says what the constant says.
-    assert.equal((await said(routes.shareRoute, LICENCE.id)).status, COURSE_LICENCE === null ? 403 : 409);
+    assert.deepEqual(await said('cc-by-1'), { status: 409, body: { error: 'other-licence' } });
+    assert.equal((await said(null)).status, 400);
     assert.deepEqual(await mine(reader), []);
   });
 
   it('refuses in the order of the sync endpoints', async () => {
     const [reader, other] = await Promise.all([newReader(), newReader()]);
-    const { mineRoute, openShareRoute, shareRoute, takeBackRoute } = routes;
+    const { mineRoute, shareRoute, takeBackRoute } = routes;
     const asked = [
       { route: shareRoute, path: '/api/v2/courses/share', method: 'POST', wrongMethod: 'GET' },
-      { route: openShareRoute, path: '/api/v2/courses/share', method: 'POST', wrongMethod: 'GET' },
       { route: mineRoute, path: '/api/v2/courses/mine', method: 'GET', wrongMethod: 'POST' },
       { route: takeBackRoute, path: '/api/v2/courses/abcdefgh12345678/take-back', method: 'POST', wrongMethod: 'GET' },
     ] as const;
@@ -114,12 +100,12 @@ describe('sharing a course', () => {
     }
     assert.deepEqual(await share(reader, { ...good, parts: [manyItems] }), { status: 413, said: 'course-too-large', faults: 0 });
 
-    const raw = async (body: string) => (await send(routes.openShareRoute, { path: '/api/v2/courses/share', reader, body })).status;
+    const raw = async (body: string) => (await send(routes.shareRoute, { path: '/api/v2/courses/share', reader, body })).status;
     const brackets = 25_000;
     assert.equal(await raw('{'), 400);
-    assert.equal(await raw(`{"course":${'['.repeat(brackets)}${']'.repeat(brackets)},"publicName":null,"licence":"test-1"}`), 400);
-    assert.equal(await raw(JSON.stringify({ course: good, publicName: null, licence: LICENCE.id, userId: 1 })), 400);
-    assert.equal(await raw(JSON.stringify({ course: good, licence: LICENCE.id })), 400);
+    assert.equal(await raw(`{"course":${'['.repeat(brackets)}${']'.repeat(brackets)},"publicName":null,"licence":"${COURSE_LICENCE.id}"}`), 400);
+    assert.equal(await raw(JSON.stringify({ course: good, publicName: null, licence: COURSE_LICENCE.id, userId: 1 })), 400);
+    assert.equal(await raw(JSON.stringify({ course: good, licence: COURSE_LICENCE.id })), 400);
     assert.deepEqual(await mine(reader), []);
   });
 

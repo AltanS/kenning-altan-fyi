@@ -16,7 +16,6 @@ import {
 import { Button } from '#app/components/ui/button';
 import { createShelf, type ShelfCourse } from '#app/lib/own-course/shelf';
 import { reportError } from '#app/lib/report-error';
-import { COURSE_LICENCE } from '#app/lib/shared-courses/contract';
 import { useStore } from '#app/lib/store/use-live';
 import { CourseRow, ROW_BUTTON } from './course-row';
 
@@ -50,7 +49,7 @@ export function DeleteCourse({ own: { course, origin } }: { own: ShelfCourse }) 
             <AlertDialogTitle>{t('deleteTitle')}</AlertDialogTitle>
             <AlertDialogDescription>
               {t(origin.from === 'made' ? 'deleteMade' : 'deleteBody')}
-              {COURSE_LICENCE !== null && origin.from !== 'community' && ` ${t('deleteShared')}`}
+              {origin.from !== 'community' && ` ${t('deleteShared')}`}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

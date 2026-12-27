@@ -79,7 +79,6 @@
   "shareNameHint": "It stands beside the course. Leave it empty to give no name. Your mail address is never shown.",
   "shareBack": "You can take it back at any time. Copies that people have added stay with them.",
   "shareSend": "Send it to us",
-  "shareNotOpen": "Sharing is not open yet. Your course stays on your device.",
   "shareAccount": "Sharing needs an account, so that you can change the course later or take it back.",
   "shareAccountNew": "Create an account",
   "shareAccountIn": "Sign in",
@@ -115,6 +114,7 @@
   "shareUnknown": "We could not ask whether it is shared.",
   "takeBackDecided": "Nothing is left to take back. It was refused or taken down.",
   "takeBackFailed": "Not taken back. Please try again when you have a connection.",
+  "shareDeed": "Read CC0 1.0 Universal at creativecommons.org",
   "shareOwnWork": "I made this with the app or wrote it myself. No part is copied from a book or a site.",
   "shareObject": "You can object by mail, the address is in the imprint."
 }

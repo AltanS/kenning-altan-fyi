@@ -27,7 +27,7 @@ export interface NewReport {
  * `not-found` is the answer for every other course, so a report is no way to ask what is waiting. It is also the
  * answer for an old version once nothing of the course is public any more.
  */
-export async function reportCourse(db: DictionaryDb, report: NewReport): Promise<'stored' | 'not-found' | 'unknown-exercise'> {
+export async function reportCourse(db: DictionaryDb, report: NewReport): Promise<'stored' | 'stored-first' | 'not-found' | 'unknown-exercise'> {
   const readable = await db
     .select({ version: sharedCourses.version, state: sharedCourses.state, body: sharedCourses.body })
     .from(sharedCourses)
@@ -43,8 +43,10 @@ export async function reportCourse(db: DictionaryDb, report: NewReport): Promise
   // The owner has more than enough to look at. The person who reports needs no other answer for that.
   if ((open?.reports ?? 0) >= COURSE_LIMITS.openReports) return 'stored';
 
+  const [anyOpen] = await db.select({ id: courseReports.id }).from(courseReports).where(eq(courseReports.state, 'open')).limit(1);
   await db.insert(courseReports).values(report);
-  return 'stored';
+  // `stored-first`: no report was open, so the owner has not been told that one is.
+  return anyOpen === undefined ? 'stored-first' : 'stored';
 }
 
 function hasExercise({ parts }: OwnCourse, exerciseId: string): boolean {

@@ -53,7 +53,8 @@ export interface SharedCourseInput {
 }
 
 export type ShareOutcome =
-  | { taken: true; state: ShareAnswer['state'] }
+  /** `isFirstWaiting`: nothing waited before, so the owner has not been told that something does. */
+  | { taken: true; state: ShareAnswer['state']; isFirstWaiting: boolean }
   | { taken: false; error: Extract<ShareRefusal, 'id-taken' | 'same-content' | 'old-version' | 'name-taken' | 'too-many-waiting'> };
 
 /**
@@ -73,7 +74,7 @@ export function shareCourse(db: DictionaryDb, input: SharedCourseInput): Promise
     if (versions.some((row) => row.userId !== userId)) return refused('id-taken');
 
     const same = versions.find((row) => row.version === course.version && row.contentHash === contentHash);
-    if (same?.state === 'waiting' || same?.state === 'public') return { taken: true, state: same.state };
+    if (same?.state === 'waiting' || same?.state === 'public') return { taken: true, state: same.state, isFirstWaiting: false };
     if (await isContentKnown(tx, { userId, contentHash })) return refused('same-content');
 
     const [newest] = versions;
@@ -83,8 +84,9 @@ export function shareCourse(db: DictionaryDb, input: SharedCourseInput): Promise
     if ((await countOtherWaiting(tx, input)) >= COURSE_LIMITS.waiting) return refused('too-many-waiting');
 
     // What the owner marked in the last version stays marked until the owner takes the mark off.
+    const isFirstWaiting = !(await isAnyWaiting(tx));
     await putInQueue(tx, { ...input, rough: course.rough || newest?.rough === true });
-    return { taken: true, state: 'waiting' };
+    return { taken: true, state: 'waiting', isFirstWaiting };
   });
 }
 
@@ -119,6 +121,11 @@ async function isNameOfAnother(tx: DictionaryDb, { userId, publicName }: SharedC
     )
     .limit(1);
   return other !== undefined;
+}
+
+async function isAnyWaiting(tx: DictionaryDb): Promise<boolean> {
+  const [one] = await tx.select({ courseId: sharedCourses.courseId }).from(sharedCourses).where(eq(sharedCourses.state, 'waiting')).limit(1);
+  return one !== undefined;
 }
 
 /** A waiting version of the same course does not count, because the new one takes its place. */
