@@ -1,0 +1,101 @@
+/** One question of a written move: ask, check sentence by sentence, try once more, and mark what may be shown. */
+import type { ModelPort, ModelRef } from '#app/lib/ai/model/port';
+import type { AskStyle, GuardName, Standing, TutorMove } from '#app/lib/ai/tutor/ask-table';
+import type { CheckText } from '#app/lib/ai/tutor/check';
+import type { ModelMark, TutorAnswer, TutorModel } from '#app/lib/ai/tutor/contracts';
+import type { Prompt } from '#app/lib/ai/tutor/moves/move';
+import type { ExplainLang, Lang } from '#app/lib/lang';
+
+export interface MoveDeps {
+  port: ModelPort;
+  check: CheckText;
+  /** From the test results, for the mark under the answer. */
+  standing: (input: { move: TutorMove; family: string; lang: Lang }) => Standing;
+}
+
+export interface MoveRun {
+  move: TutorMove;
+  model: TutorModel;
+  style: AskStyle;
+  prompt: Prompt;
+  lang: Lang;
+  explainIn: ExplainLang;
+  facts: readonly string[];
+  onSentence?: (text: string) => void;
+  signal?: AbortSignal;
+}
+
+export function markOf({ model, move, lang, standing }: { model: TutorModel; move: TutorMove; lang: Lang; standing: MoveDeps['standing'] }): ModelMark {
+  const { ref, provider, place, family, cls } = model;
+  return { model: ref.model, provider, place, family, cls, standing: standing({ move, family, lang }) };
+}
+
+/** The same request for every move, so that no move forgets the thinking or the limit of its row. */
+export function requestOf({ move, style, prompt }: Pick<MoveRun, 'move' | 'style' | 'prompt'>) {
+  return { purpose: 'tutor:' + move, system: prompt.system, messages: prompt.messages, maxTokens: style.maxTokens, thinking: style.thinking };
+}
+
+interface Attempt {
+  ref: ModelRef;
+  temperature: number;
+}
+
+type Outcome = TutorAnswer<string> | { state: 'retry'; failure: GuardName };
+
+async function attemptOnce(deps: MoveDeps, run: MoveRun, { ref, temperature }: Attempt): Promise<Outcome> {
+  const { lang, move, style, onSentence } = run;
+  const { check } = deps;
+  const segmenter = new Intl.Segmenter(lang === run.explainIn ? lang : run.explainIn, { granularity: 'sentence' });
+  const stop = new AbortController();
+  const signal = run.signal === undefined ? stop.signal : AbortSignal.any([run.signal, stop.signal]);
+  let streamed = '';
+  let seen = 0;
+  let shown = '';
+  let failure: GuardName | null = null;
+
+  const show = (sentence: string): void => {
+    const text = shown + sentence;
+    failure ??= check({ move, guards: style.guards, text: text.trim(), sentence: sentence.trim(), lang, explainIn: run.explainIn, facts: run.facts });
+    if (failure !== null) return stop.abort();
+    shown = text;
+    if (sentence.trim() !== '') onSentence?.(sentence.trim());
+  };
+  /** Every sentence but the last one is whole: the last can still grow. */
+  const onDelta = (chunk: string): void => {
+    streamed += chunk;
+    const whole = [...segmenter.segment(streamed.slice(seen))].slice(0, -1);
+    for (const { segment } of whole) {
+      if (failure !== null) return;
+      seen += segment.length;
+      show(segment);
+    }
+  };
+
+  const result = await deps.port.ask(ref, { ...requestOf(run), temperature, signal, onDelta: onSentence === undefined ? undefined : onDelta });
+  if (failure === null && !result.ok) return { state: 'problem', problem: result.problem };
+  if (failure === null && result.ok) {
+    const rest = [...segmenter.segment(result.text.slice(seen))].map(({ segment }) => segment);
+    // A text that was cut at the limit ends in half a sentence, and half a sentence can say the opposite.
+    for (const sentence of result.finish === 'length' ? rest.slice(0, -1) : rest) {
+      if (failure !== null) break;
+      show(sentence);
+    }
+    if (failure === null && shown.trim() === '') return result.finish === 'length' ? { state: 'problem', problem: 'cut-off' } : { state: 'retry', failure: 'empty' };
+  }
+  if (failure === null) return { state: 'ok', value: shown.trim(), mark: markOf({ model: run.model, move, lang, standing: deps.standing }) };
+  // Once a sentence stands on the page, a second answer would contradict it.
+  return onSentence !== undefined && shown !== '' ? { state: 'refused', failure } : { state: 'retry', failure };
+}
+
+export async function runMove(deps: MoveDeps, run: MoveRun): Promise<TutorAnswer<string>> {
+  const { style, model } = run;
+  if (!style.offered) return { state: 'not-offered', cls: model.cls };
+  const temperatures = style.againTemperature === null ? [style.temperature] : [style.temperature, style.againTemperature];
+  let failure: GuardName = 'empty';
+  for (const temperature of temperatures) {
+    const outcome = await attemptOnce(deps, run, { ref: model.ref, temperature });
+    if (outcome.state !== 'retry') return outcome;
+    failure = outcome.failure;
+  }
+  return { state: 'refused', failure };
+}
