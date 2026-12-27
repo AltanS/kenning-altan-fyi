@@ -1,55 +1,50 @@
-/** What the page and the worker of the maker say to each other. The key only ever goes IN. */
+/**
+ * What the page and the worker of the maker say to each other. No key ever comes here: the worker asks its models
+ * over the port that comes with "open", and the other end of it is the router of the page.
+ */
+import type { WireAsk } from '#app/lib/ai/model/gate-rpc';
+import type { AskResult, ModelRef } from '#app/lib/ai/model/port';
 import type { PlanDraft } from '../draft';
-import type { PriceGuess } from '../estimate';
 import type { OwnCourse } from '../format';
-import type { MakerProblem } from '../problem';
+import type { ModelFacts } from '../model-facts';
+import type { RunProblem } from '../problem';
 import type { CourseWish } from '../prompts';
-import type { MakerState, PartProgress } from '../run';
+import type { MakerModels, MakerSize, PartProgress } from '../run';
+
+export type { Account } from '../old-account';
 
 /** The worker refuses a longer wish, note or answer, and a higher limit, whatever a screen lets through. */
 export const WISH_MAX = 300;
 export const LIMIT_MAX_USD = 5;
 
 export type MakerCommand =
-  /** First of all. `database` is the open database of the reader, where the run and a kept key lie. */
+  /** First of all, with one MessagePort (`PortCall`). `database` is the open database of the reader, where the run lies. */
   | { type: 'open'; database: string }
-  | { type: 'connect'; code: string; verifier: string; stay: boolean }
-  | { type: 'paste-key'; key: string; stay: boolean }
-  | { type: 'stay'; stay: boolean }
-  | { type: 'disconnect' }
-  /** Ask again what is left on the key. */
-  | { type: 'refresh' }
   /** A new course: makes the plan and forgets the run of before. */
-  | { type: 'plan'; wish: CourseWish; models: MakerState['models']; limitUsd: number }
+  | { type: 'plan'; wish: CourseWish; models: MakerModels; limitUsd: number; size: MakerSize }
   /**
    * Write the planned course, or go on with a run that stopped. A failed part is written anew. A new limit or new
    * models count from the next step, also while it writes. Saved answers stay.
    */
-  | { type: 'go'; limitUsd?: number; models?: MakerState['models'] }
+  | { type: 'go'; limitUsd?: number; models?: MakerModels }
   /** Make the course of the parts that are ready, and write no more. */
   | { type: 'finish' }
   /**
    * Write one part of a saved course again. Replaces the run, as "plan" does. The course of the answer has
    * `version` + 1. `note` is what the learner found wrong.
    */
-  | { type: 'rewrite'; course: OwnCourse; partId: string; note: string | null; models: MakerState['models']; limitUsd: number }
-  /** What a course costs with these models. Needs no account. */
-  | { type: 'price'; models: MakerState['models'] }
+  | { type: 'rewrite'; course: OwnCourse; partId: string; note: string | null; models: MakerModels; limitUsd: number }
   | { type: 'stop' }
   /** Forget the run, also a finished one. Save the course first. */
   | { type: 'discard' };
 
-export type Account =
-  | { connected: false }
-  | {
-      connected: true;
-      stayConnected: boolean;
-      limitUsd: number | null;
-      leftUsd: number | null;
-      endsAt: string | null;
-      /** 'no-limit': the key can spend all of the account, so it is never kept on the device. */
-      warning: 'no-limit' | null;
-    };
+/** From the worker to the page, over the port of "open". */
+export type PortCall =
+  | { type: 'ask'; id: number; ref: ModelRef; request: WireAsk }
+  | { type: 'abort'; id: number }
+  | { type: 'about'; id: number; ref: ModelRef };
+
+export type PortReply = { type: 'answer'; id: number; result: AskResult } | { type: 'about'; id: number; facts: ModelFacts | null };
 
 export type RunStatus =
   | 'planning'
@@ -69,7 +64,8 @@ export type PartView = PartProgress & { title: string };
 export interface RunView {
   status: RunStatus;
   wish: CourseWish;
-  models: MakerState['models'];
+  models: MakerModels;
+  size: MakerSize;
   /** When it began, ms since 1970. */
   startedAt: number;
   /** Set when the run writes one part of a saved course again. */
@@ -81,16 +77,20 @@ export interface RunView {
   parts: PartView[];
   spentUsd: number;
   limitUsd: number;
+  /** Neither of its models costs money, so the limit never stops it. */
+  isFree: boolean;
   /** Guesses, null when a price is unknown: the whole course, and what is left to pay. */
   estimateUsd: number | null;
   restUsd: number | null;
   /** What the limit has to grow by so that the rest can be written. 0 when it fits. */
   allowUsd: number | null;
-  problem: MakerProblem | null;
+  problem: RunProblem | null;
+  /** The model that the problem is about. */
+  problemAt: ModelRef | null;
+  /** The last question got no answer and was perhaps paid. It is asked again only when the learner says so. */
+  isLost: boolean;
   course: OwnCourse | null;
 }
 
-export type MakerEvent =
-  | { type: 'account'; account: Account; problem: MakerProblem | null }
-  | { type: 'run'; run: RunView | null }
-  | { type: 'price'; models: MakerState['models']; price: PriceGuess | null };
+/** null: the maker has no run. */
+export type MakerEvent = { type: 'run'; run: RunView | null };

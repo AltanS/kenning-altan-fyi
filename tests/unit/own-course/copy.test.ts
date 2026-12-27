@@ -19,7 +19,7 @@ describe('the same course', () => {
 
   it('is the same when only who wrote it and what was checked differ', () => {
     const { madeBy, checked } = aCourse();
-    const again = aCourse({ madeBy: { ...madeBy, advanced: 'c/other', day: '2027-01-01' }, checked: { ...checked, changed: checked.changed + 3 } });
+    const again = aCourse({ madeBy: { ...madeBy, advanced: { via: 'ollama', model: 'c/other' }, day: '2027-01-01' }, checked: { ...checked, changed: checked.changed + 3 } });
     assert.ok(isSameCourse(aCourse(), again));
     assert.equal(contentHash(again), contentHash(aCourse()));
   });

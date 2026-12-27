@@ -1,7 +1,8 @@
 /** Writing one part of a saved course again. Its id stays, its exercises are new, and the course counts one up. */
 import { fitCourse, withOwnMistakeIds } from './assemble';
 import type { PlanDraft } from './draft';
-import type { OwnCourse, OwnPart } from './format';
+import type { OwnCourse, OwnPart, Writer } from './format';
+import { joinWriters } from './writers';
 
 /** The course as the plan that the writer of a part reads. */
 export function planOf(course: OwnCourse): PlanDraft {
@@ -22,13 +23,6 @@ export function planOf(course: OwnCourse): PlanDraft {
   };
 }
 
-/** Model names as the file takes them: each once, in at most 100 letters. */
-export function joinNames(names: readonly string[]): string {
-  const unique = [...new Set(names.flatMap((name) => name.split(', ')))];
-  while (unique.length > 1 && unique.join(', ').length > 100) unique.pop();
-  return unique.join(', ').slice(0, 100);
-}
-
 export interface Rewritten {
   part: OwnPart;
   solvedBlind: number;
@@ -37,8 +31,8 @@ export interface Rewritten {
   keptAgainst: number;
   /** Only the last part writes one. */
   dialogue: OwnCourse['dialogue'];
-  advanced: readonly string[];
-  fast: readonly string[];
+  advanced: readonly Writer[];
+  fast: readonly Writer[];
 }
 
 export function withNewPart(course: OwnCourse, index: number, rewritten: Rewritten): OwnCourse | null {
@@ -52,8 +46,8 @@ export function withNewPart(course: OwnCourse, index: number, rewritten: Rewritt
     dialogue: dialogue ?? course.dialogue,
     madeBy: {
       ...course.madeBy,
-      advanced: joinNames([course.madeBy.advanced, ...advanced]),
-      fast: joinNames([...(course.madeBy.fast === null ? [] : [course.madeBy.fast]), ...fast]) || null,
+      advanced: joinWriters([course.madeBy.advanced, ...advanced]) ?? course.madeBy.advanced,
+      fast: joinWriters([...(course.madeBy.fast === null ? [] : [course.madeBy.fast]), ...fast]),
     },
     checked: {
       // The file does not say which part the count came from, so it takes off the most that the old one can have had.

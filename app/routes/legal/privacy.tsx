@@ -13,8 +13,8 @@ import { OPERATOR } from './operator';
  * The privacy policy, and the one page where a vague sentence is a liability.
  *
  * THE DEVICE COMES FIRST. A reader without an account sends no text that they
- * type, except a wish for a course to OpenRouter and a report about a shared
- * course to us. So the page starts with what stays on the device, then says what
+ * type, except what they write to a language model that they have connected, and
+ * a report about a shared course to us. So the page starts with what stays on the device, then says what
  * every visit sends, then what an account copies to the server. That copy is readable,
  * and section 7 says so, including the sentence about not writing into a note
  * what you would not want the operator to see.
@@ -24,7 +24,8 @@ import { OPERATOR } from './operator';
  *   - section 3, the data: the collections in `app/lib/sync/wire.ts`, the limits
  *     in `app/lib/store/history-limit.ts` and `app/lib/store/ports.ts`. The order of
  *     the translators: `app/lib/ai/engine-table.ts`. Only voices of the device:
- *     `app/lib/ai/speech.ts`. The files: `scripts/content/pack/build.ts` and
+ *     `app/lib/ai/speech.ts`. The microphone, only on the device: `SpeechIn` in
+ *     `app/lib/ai/tutor/contracts.ts`. The files: `scripts/content/pack/build.ts` and
  *     `scripts/packs/pins.json`. Erase: `app/lib/sync/client/erase-device.ts`.
  *   - section 4, what each visit sends: `app/lib/shell/me-store.ts`,
  *     `app/lib/update-store.ts` and `app/lib/packs/client.ts`. The log of the app,
@@ -54,14 +55,18 @@ import { OPERATOR } from './operator';
  *   - section 10: `tests/unit/no-text-reaches-a-provider.test.ts` holds that the server has no
  *     client of a model, and `app/models/old-jobs.server.ts` closes the jobs. The
  *     label is `olderAnswer` in `app/components/notebook/note-screen.tsx`.
- *   - section 11, OpenRouter: what is sent, `app/lib/own-course/prompts.ts` and
- *     `worker/openrouter.ts` beside it. Before a key is there the prices come from
- *     `listed-prices.ts`, and `loadPrices` in `worker/maker.ts` asks nothing. The
- *     sign-in: `connect.ts`. The key and the wish: `worker/maker.ts`,
- *     `app/lib/store/maker-store.ts`, `letGo` in `app/lib/store/left-over.ts` and
- *     `forgetMaker` in `client.ts`. Only the worker may reach OpenRouter, and it
- *     cannot reach us: `app/lib/shell/policy.ts`. The company, the age and what it
- *     passes on are from openrouter.ai/terms and /privacy, read on 2026-12-26.
+ *   - section 11, the models of the learner. THE PAGE NAMES NO SINGLE PROVIDER: the
+ *     learner chooses one, so the names are examples and stand together. Whom the
+ *     app can reach: `DIALECTS` in `app/lib/ai/model/port.ts` and `gate-rpc.ts`
+ *     beside it, which also says why a request can name the provider. What a provider
+ *     gets: `app/lib/ai/tutor/learner-card.ts` (14 days, 12 words), the prompts in
+ *     `moves/` beside it, and `app/lib/own-course/prompts.ts`. "Asks for companies
+ *     that do not collect": `body` of OpenRouter in `DIALECTS`. The sign-in:
+ *     `app/lib/ai/model/sign-in.ts`. The keys: `app/lib/store/key-store.ts` and
+ *     `tests/unit/ai/gate-secrets.test.ts`. The course and the talk under way:
+ *     `HIDDEN_KV` in `app/lib/store/maker-keys.ts`. Prices before a connection:
+ *     `app/lib/own-course/listed-prices.ts`. The age is from the terms of OpenRouter
+ *     and Google, read in December 2026.
  *   - section 12, reading and reports: `app/lib/shared-courses/transport.ts`,
  *     `app/routes/api.v2.courses.$id.report.ts` and
  *     `app/models/course-reports.server.ts`. Sharing:
@@ -209,12 +214,16 @@ export function PrivacyContent() {
       <section className="mb-8">
         <H2 variant="sectionHeader">{t('privacy.s11Heading')}</H2>
         <P className="mt-4">{t('privacy.s11Body1')}</P>
+        <P className="mt-4">{t('privacy.s11Local1')}</P>
+        <P className="mt-4">{t('privacy.s11Local2')}</P>
+        <P className="mt-4">{t('privacy.s11Provider')}</P>
         <P className="mt-4">{t('privacy.s11Body2')}</P>
         <ul className="mt-4">
           <li>{t('privacy.s11Item1')}</li>
           <li>{t('privacy.s11Item2')}</li>
           <li>{t('privacy.s11Item3')}</li>
           <li>{t('privacy.s11Item4')}</li>
+          <li>{t('privacy.s11Item5')}</li>
         </ul>
         <P className="mt-4">{t('privacy.s11Body3')}</P>
         <P className="mt-4">{t('privacy.s11Body4')}</P>

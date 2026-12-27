@@ -16,7 +16,7 @@
  * Base: research/providers-2026-12.md sections 6 and 7. tests/unit/shell/gate-policy.test.ts runs one list of targets
  * against this file, against the header of the server and against the service worker.
  */
-import type { AccountFacts, AiProblem, AskRequest, AskResult, KeyCheck, ProviderId } from './port';
+import type { AccountFacts, AiProblem, AskRequest, AskResult, KeyCheck, ModelInfo, ProviderId } from './port';
 
 // ───────────────────────── targets ─────────────────────────
 
@@ -181,7 +181,8 @@ export type GateCommand =
   /** Forget the key, in memory and on the device. */
   | { type: 'forget' }
   | { type: 'check'; id: number }
-  | { type: 'ask'; id: number; model: string; request: WireAsk }
+  /** 'info' and not only the id: how to ask follows from the caps of the model, and what it cost from its price. */
+  | { type: 'ask'; id: number; info: ModelInfo; request: WireAsk }
   | { type: 'abort'; id: number };
 
 /** A door takes these only. It is started without a key and there is no command that gives it one. */

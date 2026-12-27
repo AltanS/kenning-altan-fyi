@@ -25,6 +25,12 @@ const { readDeviceAccount, readSignedInHint, replaceSignedInHint } = await impor
 const { owesSignOut, payOwedSignOut } = await import('#app/lib/sync/client/owed-sign-out');
 const { getSyncSession, setSyncSession } = await import('#app/lib/sync/sync-session');
 const { appStore } = await import('#app/lib/store/app-store');
+const { OPEN_DATABASE } = await import('#app/lib/store/app-device');
+const { KenningDb } = await import('#app/lib/store/db');
+const { keyStore } = await import('#app/lib/store/key-store');
+const { KEY_PREFIX } = await import('#app/lib/ai/model/gate-rpc');
+const { linkGate } = await import('#app/lib/ai/model/gate-link');
+const { channelTo, fakeAdapter, GOOD_CHECK } = await import('../ai/gate-fakes');
 
 const ME = 4;
 let server: FakeServer;
@@ -114,5 +120,60 @@ describe('sign-out', () => {
     assert.ok(server.live(ME).includes(`lists/edit-${edits}`));
     assert.equal(await appStore.device.unsentCount(), 0);
     assert.equal((await appStore.kv.get('syncPause')) ?? null, null);
+  });
+});
+
+describe('the keys to the models of the learner', () => {
+  const keysIn = (database: string) => keyStore({ database, target: 'openrouter' });
+
+  async function keptKeys(): Promise<number> {
+    const db = new KenningDb({ name: OPEN_DATABASE });
+    try {
+      return await db.kv.where('key').startsWith(KEY_PREFIX).count();
+    } finally {
+      db.close();
+    }
+  }
+
+  /** A gate that keeps its key on this device, as "Stay connected" does. */
+  function openGate() {
+    const { makeAdapter, keys } = fakeAdapter();
+    const { openChannel, channels } = channelTo({ keysIn, makeAdapter });
+    const connection = { id: 'c1', provider: 'openrouter', baseUrl: 'https://openrouter.ai/api/v1', target: 'openrouter' } as const;
+    return { gate: linkGate({ connection, database: OPEN_DATABASE, openChannel }), channels, keys };
+  }
+
+  it('go with a sign-out, also the key of a connection that nobody knows any more, and the words stay', async () => {
+    const { gate } = openGate();
+    assert.deepEqual(await gate.giveKey('planted-key-0123456789', { stay: true }), GOOD_CHECK);
+    await keysIn(OPEN_DATABASE).write('lost', 'planted-key-0123456789');
+    assert.equal(await keptKeys(), 2);
+
+    await signOut();
+
+    assert.equal(await keptKeys(), 0);
+    await assertNothingLost();
+  });
+
+  it('go out of the memory of every gate too, so that none can write its key back', async () => {
+    const { gate, channels, keys } = openGate();
+    await gate.giveKey('planted-key-0123456789', { stay: false });
+    assert.deepEqual(keys, ['planted-key-0123456789']);
+
+    await signOut();
+
+    assert.deepEqual([channels.map((channel) => channel.isStopped()), gate.state()], [[true], null]);
+    await gate.check();
+    assert.equal(keys.at(-1), null, 'the next gate has a key');
+    assert.equal(await keptKeys(), 0);
+  });
+
+  it('go also when there is no network', async () => {
+    await openGate().gate.giveKey('planted-key-0123456789', { stay: true });
+    server.intercept = () => 'no-network';
+
+    await signOut();
+
+    assert.equal(await keptKeys(), 0);
   });
 });

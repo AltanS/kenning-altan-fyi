@@ -57,6 +57,15 @@ describe('the sources page', () => {
     assert.deepEqual(loaded.toSorted(), named.toSorted());
   });
 
+  it('names the list of model prices with its notice', () => {
+    const { source, notice } = z.object({ source: z.string(), notice: z.string() }).parse(JSON.parse(read('app/lib/ai/model/prices.json')));
+    const { websites, credits } = sourceOf('modelPrices');
+
+    assert.ok(source.startsWith(websites[0] ?? '-'));
+    assert.ok(notice.startsWith(licenceNames('modelPrices')[0] ?? '-'));
+    assert.ok(notice.includes((credits[0] ?? '-').split(', ')[1] ?? '-'));
+  });
+
   it('names the dictionary file that a reader could add in the old app', () => {
     assert.ok(sourceOf('oldApp').credits.some((credit) => credit.includes(WIKDICT_SOURCE_NAME)));
     assert.ok(licenceNames('oldApp').includes(WIKDICT_LICENCE));

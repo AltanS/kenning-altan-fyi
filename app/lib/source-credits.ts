@@ -11,7 +11,7 @@
  */
 export interface SourceCredit {
   /** The anchor on the page, and the name of its text in `legal.json`. */
-  id: 'content' | 'sentences' | 'translator' | 'fonts' | 'oldApp';
+  id: 'content' | 'sentences' | 'translator' | 'fonts' | 'modelPrices' | 'oldApp';
   credits: readonly string[];
   licences: readonly { name: string; url: string }[];
   websites: readonly string[];
@@ -51,6 +51,12 @@ export const SOURCE_CREDITS: readonly SourceCredit[] = [
       'https://github.com/rubjo/victor-mono-font',
       'https://github.com/ateliertriay/bricolage',
     ],
+  },
+  {
+    id: 'modelPrices',
+    credits: ['models.dev, Copyright (c) 2025 models.dev'],
+    licences: [{ name: 'MIT', url: 'https://github.com/sst/models.dev/blob/dev/LICENSE' }],
+    websites: ['https://models.dev/'],
   },
   {
     id: 'oldApp',

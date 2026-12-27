@@ -7,20 +7,27 @@
  */
 import { z } from 'zod';
 
+import { priceForLimit, type AskRequest, type ModelRef } from '#app/lib/ai/model/port';
+import type { ModelClass } from '#app/lib/ai/tutor/ask-table';
 import { EXPLAIN_LANGS, LANGS } from '#app/lib/lang';
 import { expand } from '#app/lib/tutor/check/expand';
 import { normalise } from '#app/lib/tutor/check/normalise';
 import { buildCourse, formatFaults, itemFaults, mistakeId, newItemId, toOwnDialogue, toOwnItem, toOwnPart, withCleanIds } from './assemble';
 import { doubtsOf, fullSentence, isNamedWrong, isPlainMiss, isSolved, toExercise } from './check';
-import { partDraft, planDraft, rulingDraft, solverDraft, wrongCheckDraft, type ItemDraft, type PlanDraft } from './draft';
-import { ITEMS_PER_PART, LEVELS, OWN_COURSE_PARTS, ownCourseSchema, type OwnCourse, type OwnItem, type OwnPart } from './format';
-import type { Price } from './estimate';
-import type { MakerProblem } from './problem';
-import { partPrompt, planPrompt, PROMPT_VERSION, rulingPrompt, solverPrompt, solverTask, wrongCheckPrompt, type Doubt, type Prompt, type WrongTask } from './prompts';
-import { joinNames, withNewPart, type Rewritten } from './rewrite';
+import { jsonAskOf, partDraft, planDraft, rulingDraft, solverDraft, wrongCheckDraft, type ItemDraft, type PlanDraft } from './draft';
+import { ITEMS_PER_PART, LEVELS, OWN_COURSE_PARTS, ownCourseSchema, writerSchema, type OwnCourse, type OwnItem, type OwnPart, type Writer } from './format';
+import { MAKER_THINKING, makerAnswerOf, WRITER_FORM, type MakerStepKind } from './maker-port';
+import type { MakerPort, ModelFacts } from './model-facts';
+import type { RunProblem } from './problem';
+import { EXERCISES_ASKED, partPrompt, planPrompt, PROMPT_VERSION, rulingPrompt, solverPrompt, solverTask, wrongCheckPrompt, type Doubt, type Prompt, type WrongTask } from './prompts';
+import { withNewPart, type Rewritten } from './rewrite';
+import { joinWriters, writerOf } from './writers';
+
+const modelRefSchema = z.object({ connectionId: z.string().min(1), model: z.string().min(1) });
 
 export const makerStateSchema = z.object({
-  version: z.literal(1),
+  /** 1 was a run with the OpenRouter key inside the maker. Course mode had not been released, so it counts as none. */
+  version: z.literal(2),
   courseId: z.string(),
   day: z.string(),
   /** When the run began, ms since 1970. */
@@ -32,7 +39,9 @@ export const makerStateSchema = z.object({
     level: z.enum(LEVELS).nullable(),
     asked: z.object({ question: z.string(), answer: z.string() }).nullable().optional(),
   }),
-  models: z.object({ advanced: z.string().min(1), fast: z.string().min(1) }),
+  /** 'lesson': one part, for the tutor. */
+  size: z.enum(['course', 'lesson']),
+  models: z.object({ advanced: modelRefSchema, fast: modelRefSchema }),
   limitUsd: z.number(),
   spentUsd: z.number(),
   /** The learner has seen the plan and said go. */
@@ -44,28 +53,15 @@ export const makerStateSchema = z.object({
   /** The JSON text of each answer, by the name of its step. */
   answers: z.record(z.string(), z.string()),
   /** The model that gave each answer. A learner may change the models in the middle of a run. */
-  writers: z.record(z.string(), z.string()).default({}),
+  writers: z.record(z.string(), writerSchema).default({}),
 });
 
 export type MakerState = z.infer<typeof makerStateSchema>;
 
-export type Tier = keyof MakerState['models'];
-
-export type { Price };
-
-export interface AskInput {
-  step: string;
-  model: string;
-  schema: z.core.JSONSchema.BaseSchema;
-  prompt: Prompt;
-  effort: 'low' | 'medium';
-  maxTokens: number;
-}
-
-export type Answer =
-  | { ok: true; text: string; usd: number }
-  /** `retryAfterMs` null: asking again makes no sense. */
-  | { ok: false; problem: MakerProblem; usd: number; retryAfterMs: number | null };
+/** The two models of a run: one writes, the other reads what it wrote. */
+export type MakerModels = MakerState['models'];
+export type MakerTier = keyof MakerModels;
+export type MakerSize = MakerState['size'];
 
 export type PartStep = 'waiting' | 'writing' | 'solving' | 'ruling' | 'done' | 'failed';
 
@@ -101,30 +97,47 @@ export interface RunOptions {
   isSavedOnly?: boolean;
 }
 
-export interface RunPorts {
-  ask: (input: AskInput) => Promise<Answer>;
+export interface RunPorts extends MakerPort {
   save: (state: MakerState) => Promise<void>;
   wait: (ms: number) => Promise<void>;
-  priceOf: (model: string) => Price;
   /** True after "Stop": no new call starts. A call that is on its way is paid, so its answer is kept. */
   isStopped: () => boolean;
   onPart: (index: number, progress: PartProgress) => void;
   onSpent: () => void;
 }
 
+/** What a stop is about, besides its problem. */
+interface StopDetails {
+  /** The model that did not answer. null: it is not about a model. */
+  at?: ModelRef | null;
+  /** The question went out and no answer came back, so it may have been paid. Only a tap of the learner asks again. */
+  isLost?: boolean;
+}
+
 export class MakerStop extends Error {
-  constructor(readonly problem: MakerProblem) {
+  readonly at: ModelRef | null;
+  readonly isLost: boolean;
+
+  constructor(
+    readonly problem: RunProblem,
+    { at = null, isLost = false }: StopDetails = {},
+  ) {
     super(problem);
     this.name = 'MakerStop';
+    this.at = at;
+    this.isLost = isLost;
   }
 }
 
+/** These are about one part or one answer. After any other one the next question would only fail too, or be paid for nothing. */
+const ONLY_THIS_PART: ReadonlySet<RunProblem> = new Set<RunProblem>(['limit', 'part-failed', 'refused', 'cut-off', 'unreadable', 'too-long']);
+
 interface CallInput<Schema extends z.ZodType> {
   step: string;
-  tier: Tier;
+  kind: MakerStepKind;
   schema: Schema;
-  prompt: Prompt;
-  maxTokens: number;
+  /** By the class of the model that is asked: the learner may change it between two tries. */
+  prompt: (cls: ModelClass) => Prompt;
 }
 
 /** About three letters of these texts make one token. Too many tokens here only stops a run earlier. */
@@ -134,7 +147,15 @@ const ATTEMPTS = 2;
 const PART_VERSIONS = 2;
 const ROUNDS = 2;
 /** About twice the largest answer of the real runs. The limit of a course reserves this much for each call. */
-export const MAX_TOKENS = { plan: 6000, part: 24_000, solve: 8000, rule: 8000, wrong: 6000 };
+const MAX_TOKENS = { plan: 6000, part: 24_000, solve: 8000, rule: 8000, wrong: 6000 } as const satisfies Record<MakerStepKind, number>;
+
+/** A small writer is asked for fewer exercises, and its window is small too. Whole thousands. */
+export function maxTokensOf(kind: MakerStepKind, writer: ModelClass): number {
+  if (kind !== 'part') return MAX_TOKENS[kind];
+  return Math.ceil((MAX_TOKENS.part * EXERCISES_ASKED[writer].all) / EXERCISES_ASKED.capable.all / 1000) * 1000;
+}
+
+const TIER_OF = { plan: 'advanced', part: 'advanced', rule: 'advanced', solve: 'fast', wrong: 'fast' } as const satisfies Record<MakerStepKind, MakerTier>;
 
 function readAnswer<Schema extends z.ZodType>(schema: Schema, text: string): z.infer<Schema> | null {
   try {
@@ -153,6 +174,8 @@ function createBudget(state: MakerState) {
   return {
     /** False when the call could pass the limit even alone. */
     async reserve(worst: number): Promise<boolean> {
+      // A free model, also in a run that has paid up to its limit before.
+      if (worst === 0) return true;
       while (state.spentUsd + reserved + worst > state.limitUsd) {
         if (reserved === 0) return false;
         await new Promise<void>((resolve) => waiting.push(resolve));
@@ -174,6 +197,15 @@ function isFast(step: string): boolean {
   return /^(?:solve|wrong):/u.test(step);
 }
 
+/**
+ * The port puts the schema into the words itself wherever no field carries it. That leaves a small model whose
+ * provider holds it to the schema: it writes better JSON when it has read the schema too.
+ */
+function wordsFor(prompt: Prompt, { cls, info, schema }: { cls: ModelClass; info: NonNullable<ModelFacts['info']>; schema: AskRequest['json'] }): string {
+  if (!WRITER_FORM[cls].schemaInPrompt || info.caps.schema !== 'strict' || info.priceFrom === 'free') return prompt.system;
+  return `${prompt.system}\n\nThe answer has to fit this JSON schema:\n${JSON.stringify(schema?.schema)}`;
+}
+
 function keyOf(item: ItemDraft): string {
   return item.type === 'choose' ? item.answer : (item.answers[0] ?? '');
 }
@@ -182,24 +214,51 @@ export function createRun(state: MakerState, ports: RunPorts, { isSavedOnly = fa
   const budget = createBudget(state);
   const { wish } = state;
   const lastOf = new Map<number, PartProgress>();
+  /** The first stop that is about the whole run. No new question starts after it. */
+  let halted: MakerStop | null = null;
 
-  async function attempt<Schema extends z.ZodType>({ step, tier, schema, prompt, maxTokens }: CallInput<Schema>) {
+  /** Says that a stop is about the whole run, where it is. */
+  function halt(stop: MakerStop): MakerStop {
+    if (stop.isLost || !ONLY_THIS_PART.has(stop.problem)) halted ??= stop;
+    return stop;
+  }
+
+  /** Asks one question, inside the limit. */
+  async function attempt<Schema extends z.ZodType>({ step, kind, schema, prompt }: CallInput<Schema>) {
     if (isSavedOnly || ports.isStopped()) throw new MakerStop('stopped');
-    const model = state.models[tier];
-    const price = ports.priceOf(model);
-    const jsonSchema = z.toJSONSchema(schema);
-    const letters = prompt.system.length + prompt.user.length + JSON.stringify(jsonSchema).length;
+    if (halted !== null) throw halted;
+    const ref = state.models[TIER_OF[kind]];
+    const facts = await ports.about(ref);
+    if (facts === null) throw halt(new MakerStop('not-connected', { at: ref }));
+    const { info, cls, provider } = facts;
+    if (info === null) throw halt(new MakerStop('model-not-found', { at: ref }));
+
+    const json = jsonAskOf(step, schema);
+    const words = prompt(cls);
+    const system = wordsFor(words, { cls, info, schema: json });
+    const maxTokens = maxTokensOf(kind, cls);
+    const price = priceForLimit(info);
+    const letters = system.length + words.user.length + JSON.stringify(json.schema).length;
     const worst = (letters / LETTERS_PER_TOKEN) * price.prompt + maxTokens * price.completion;
     if (!(await budget.reserve(worst))) throw new MakerStop('limit');
     try {
-      // "Stop" may have come while this call waited for room under the limit.
+      // "Stop" may have come while this call waited for room under the limit, or another part may have failed.
       if (ports.isStopped()) throw new MakerStop('stopped');
-      // The wrong answers are read with little thought: it finds more that people do say, at a tenth of the price.
-      const effort = step.startsWith('wrong:') ? 'low' : 'medium';
-      const answer = await ports.ask({ step, model, schema: jsonSchema, prompt, effort, maxTokens });
+      if (halted !== null) throw halted;
+      const result = await ports.ask(ref, {
+        purpose: step,
+        system,
+        messages: [{ role: 'user', content: words.user }],
+        maxTokens,
+        thinking: MAKER_THINKING[kind],
+        json,
+        // A tap in the tutor goes first when both use the model of this device.
+        background: true,
+      });
+      const answer = makerAnswerOf(result, { price, reservedUsd: worst });
       state.spentUsd += answer.usd;
       ports.onSpent();
-      return { ...answer, model };
+      return { answer, ref, writer: writerOf({ provider, model: ref.model }), isLost: !result.ok && result.mayHaveRun };
     } finally {
       budget.release(worst);
     }
@@ -210,24 +269,28 @@ export function createRun(state: MakerState, ports: RunPorts, { isSavedOnly = fa
     const known = saved === undefined ? null : readAnswer(input.schema, saved);
     if (known !== null) return known;
 
-    for (let tries = 1; ; tries += 1) {
-      const answer = await attempt(input);
+    let failed = new MakerStop('failed');
+    for (let tries = 1; tries <= ATTEMPTS; tries += 1) {
+      const { answer, ref, writer, isLost } = await attempt(input);
       const read = answer.ok ? readAnswer(input.schema, answer.text) : null;
       if (answer.ok && read !== null) {
         state.answers[input.step] = answer.text;
-        state.writers[input.step] = answer.model;
+        state.writers[input.step] = writer;
       }
       // Also after a failed call: what it cost must not be forgotten.
       await ports.save(state);
       if (read !== null) return read;
+      failed = new MakerStop(answer.ok ? 'unreadable' : answer.problem, { at: ref, isLost });
       const retryAfterMs = answer.ok ? 0 : answer.retryAfterMs;
-      if (retryAfterMs === null || tries >= ATTEMPTS) throw new MakerStop(answer.ok ? 'unreadable' : answer.problem);
-      await ports.wait(retryAfterMs);
+      if (retryAfterMs === null) break;
+      if (tries < ATTEMPTS) await ports.wait(retryAfterMs);
     }
+    throw halt(failed);
   }
 
-  function plan(): Promise<PlanDraft> {
-    return call({ step: 'plan', tier: 'advanced', schema: planDraft, prompt: planPrompt(wish), maxTokens: MAX_TOKENS.plan });
+  async function plan(): Promise<PlanDraft> {
+    const { size } = state;
+    return withinSize(await call({ step: 'plan', kind: 'plan', schema: planDraft, prompt: (writer) => planPrompt(wish, { writer, size }) }), size);
   }
 
   /** One writing of one part, with its rounds of checks. null when too little of it is left. */
@@ -246,10 +309,9 @@ export function createRun(state: MakerState, ports: RunPorts, { isSavedOnly = fa
     const steps = [`part:${name}`];
     const draft = await call({
       step: `part:${name}`,
-      tier: 'advanced',
+      kind: 'part',
       schema: partDraft,
-      prompt: partPrompt({ wish, plan: course, index, note: rewrite?.note }),
-      maxTokens: MAX_TOKENS.part,
+      prompt: (writer) => partPrompt({ wish, plan: course, index, writer, note: rewrite?.note }),
     });
     const mistakes = draft.mistakes.map((mistake) => mistakeId(mistake.id));
     const items = new Map<string, ItemDraft>(
@@ -280,7 +342,7 @@ export function createRun(state: MakerState, ports: RunPorts, { isSavedOnly = fa
       });
       if (tasks.length === 0) return new Map();
       const step = `wrong:${name}`;
-      const { said } = await call({ step, tier: 'fast', schema: wrongCheckDraft, prompt: wrongCheckPrompt({ wish, tasks }), maxTokens: MAX_TOKENS.wrong });
+      const { said } = await call({ step, kind: 'wrong', schema: wrongCheckDraft, prompt: () => wrongCheckPrompt({ wish, tasks }) });
       steps.push(step);
       const hits = new Map<string, string[]>();
       for (const { id, answer, differs } of said) {
@@ -316,7 +378,7 @@ export function createRun(state: MakerState, ports: RunPorts, { isSavedOnly = fa
       const step = `solve:${name}.${round}`;
       // The first round also reads the wrong answers and looks for what code can suspect.
       const [solving, reading] = await Promise.allSettled([
-        call({ step, tier: 'fast', schema: solverDraft, prompt: solverPrompt({ wish, tasks }), maxTokens: MAX_TOKENS.solve }),
+        call({ step, kind: 'solve', schema: solverDraft, prompt: () => solverPrompt({ wish, tasks }) }),
         round === 1 ? readWrongAnswers(open) : Promise.resolve(new Map<string, string[]>()),
       ]);
       // Both have ended, so that no answer arrives after the run has said it stopped.
@@ -374,7 +436,7 @@ export function createRun(state: MakerState, ports: RunPorts, { isSavedOnly = fa
 
       tell('ruling');
       const step = `rule:${name}.${round}`;
-      const { rulings } = await call({ step, tier: 'advanced', schema: rulingDraft, prompt: rulingPrompt({ wish, part: draft, doubts }), maxTokens: MAX_TOKENS.rule });
+      const { rulings } = await call({ step, kind: 'rule', schema: rulingDraft, prompt: () => rulingPrompt({ wish, part: draft, doubts }) });
       steps.push(step);
       for (const { id, item } of doubts) {
         const ruling = rulings.find((entry) => entry.id === id);
@@ -421,7 +483,7 @@ export function createRun(state: MakerState, ports: RunPorts, { isSavedOnly = fa
     const planned = course.parts[index];
     const part = toOwnPart({ number: index + 1, title: planned?.title ?? '', goal: planned?.goal ?? '', draft, items: kept });
     if (part === null) return null;
-    const modelsOf = (kind: (step: string) => boolean): string[] =>
+    const modelsOf = (kind: (step: string) => boolean): Writer[] =>
       steps.filter(kind).flatMap((step) => (state.writers[step] === undefined ? [] : [state.writers[step]]));
     const stored = new Set(part.items.map((item) => item.id));
     const inPart = (places: ReadonlySet<string>): number => [...places].filter((place) => items.has(place) && stored.has(storedId(place))).length;
@@ -460,10 +522,17 @@ export function createRun(state: MakerState, ports: RunPorts, { isSavedOnly = fa
   }
 
   async function makeParts(course: PlanDraft) {
-    const all = course.parts.slice(0, OWN_COURSE_PARTS).map((_part, index) => index);
+    const all = course.parts.map((_part, index) => index);
     const rewritten = state.rewrite === null ? null : state.rewrite.course.parts.findIndex((part) => part.id === state.rewrite?.partId);
-    // Every part ends before this does, so that no answer arrives after the run has said it stopped.
-    return Promise.allSettled((rewritten === null ? all : [rewritten]).map((index) => makePart(course, index)));
+    const works = (rewritten === null ? all : [rewritten]).map((index) => () => makePart(course, index));
+    return settleAll(works, { atOnce: await partsAtOnce() });
+  }
+
+  async function partsAtOnce(): Promise<number> {
+    if (isSavedOnly) return OWN_COURSE_PARTS;
+    const facts = await ports.about(state.models.advanced);
+    // Without its connection every part stops at its first question.
+    return facts === null ? 1 : WRITER_FORM[facts.cls].partsAtOnce;
   }
 
   function assemble(course: PlanDraft, made: readonly MadePart[]): OwnCourse {
@@ -471,6 +540,8 @@ export function createRun(state: MakerState, ports: RunPorts, { isSavedOnly = fa
     const [first] = made;
     const { rewrite } = state;
     const planner = state.writers.plan === undefined ? [] : [state.writers.plan];
+    const advanced = joinWriters([...planner, ...made.flatMap((result) => result.advanced)]);
+    if (advanced === null) throw new Error('A made part names nobody who wrote it.');
     const built =
       rewrite !== null && first !== undefined
         ? withNewPart(rewrite.course, first.index, first)
@@ -483,8 +554,8 @@ export function createRun(state: MakerState, ports: RunPorts, { isSavedOnly = fa
             dialogue: made.findLast((result) => result.dialogue !== null)?.dialogue ?? null,
             madeBy: {
               how: 'run',
-              advanced: joinNames([...planner, ...made.flatMap((result) => result.advanced)]),
-              fast: joinNames(made.flatMap((result) => result.fast)) || null,
+              advanced,
+              fast: joinWriters(made.flatMap((result) => result.fast)),
               promptVersion: PROMPT_VERSION,
             },
             checked: {
@@ -505,12 +576,13 @@ export function createRun(state: MakerState, ports: RunPorts, { isSavedOnly = fa
     return course;
   }
 
-  /** All parts at the same time, then the course. Throws the MakerStop of the first part that failed. */
+  /** All parts, then the course. Throws what stopped the run, else the MakerStop of the first part that failed. */
   async function make(): Promise<OwnCourse> {
     const course = await coursePlan();
     const ended = await makeParts(course);
-    const failed = ended.find((result) => result.status === 'rejected');
-    if (failed !== undefined) throw failed.reason;
+    const causes = ended.flatMap((result) => (result.status === 'rejected' ? [result.reason] : []));
+    const isOnlyThePart = (cause: Error): boolean => cause instanceof MakerStop && cause.problem === 'part-failed';
+    if (causes.length > 0) throw causes.find((cause) => !isOnlyThePart(cause)) ?? causes[0];
     return assemble(course, ended.flatMap((result) => (result.status === 'fulfilled' ? [result.value] : [])));
   }
 
@@ -523,6 +595,26 @@ export function createRun(state: MakerState, ports: RunPorts, { isSavedOnly = fa
   }
 
   return { plan, make, ready };
+}
+
+/** The plan with as many parts as the learner asked for: a model may plan more. */
+export function withinSize(plan: PlanDraft, size: MakerSize): PlanDraft {
+  return { ...plan, parts: plan.parts.slice(0, size === 'lesson' ? 1 : OWN_COURSE_PARTS) };
+}
+
+/** Like `Promise.allSettled`: every work ends before this does, so that no answer arrives after the run has said it stopped. */
+async function settleAll<Value>(works: readonly (() => Promise<Value>)[], { atOnce }: { atOnce: number }): Promise<PromiseSettledResult<Value>[]> {
+  const results: PromiseSettledResult<Value>[] = [];
+  const waiting = works.entries();
+  const workOn = async (): Promise<void> => {
+    // All of them take from the same row.
+    for (const [index, work] of waiting) {
+      const [result] = await Promise.allSettled([work()]);
+      results[index] = result;
+    }
+  };
+  await Promise.all(Array.from({ length: atOnce }, workOn));
+  return results;
 }
 
 /** Drops the answers of the parts that failed, so that "try again" writes them anew. What they cost stays counted. */

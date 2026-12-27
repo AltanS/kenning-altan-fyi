@@ -5,19 +5,20 @@ The app stays local-first: our server never calls a model and never sees the wis
 
 ## Decisions
 
-1. **The learner's own model account.** The device talks to OpenRouter directly, with the learner's account. We pay nothing and see nothing.
-2. **Two tiers in Settings.** *Advanced* plans, writes and rules on doubts. *Fast* solves every exercise without the key. Each is a model id: a short list to pick from, or any id typed in. The two should come from different vendors, and the screen says so when they do not. Defaults: advanced `anthropic/claude-sonnet-5.6`, fast `google/gemini-3.8-flash`.
-3. **Connect, no key to copy.** OpenRouter's sign-in with PKCE, with a spending limit (5 dollars) and an end (30 days) prefilled. The code comes back to `/settings/connect`. Pasting a key works too.
-4. **The key lives in memory.** OpenRouter's docs say that an app must not store such a key in the browser, because every script of the page could read it. So the default is: it is gone when the tab closes. "Stay connected on this device" is a choice, off at first, with one honest sentence. The key never syncs, is never in an export or a log, and goes on Disconnect, Erase and sign-out.
-5. **Only one worker may leave the house.** The page keeps `connect-src 'self'`. The course maker runs in a worker of its own, whose file has its own policy with `connect-src https://openrouter.ai`. No other script gets that.
-6. **No finished step is paid twice.** A call that is on its way when the tab closes is lost, and paid. The plan is shown first and costs 3 to 4 cents. The learner sees an estimate, may change the wish, then says go. Every finished step is saved on the device at once, so a closed tab goes on where it was. A limit per course (2 dollars) stops the run.
+1. **Any model of the learner.** The app knows connections: a provider in the cloud, a server on the learner's own computer or in their home network, the model file on the device, and the model of the browser. Any of them can write a course and any can check one. We pay nothing and see nothing. OpenRouter is one provider among others. It is suggested first because it has a sign-in that needs no key to copy.
+2. **Two roles in Settings.** *Advanced* plans, writes and rules on doubts. *Fast* solves every exercise without the key. Each is a connection and a model, and the two can be at different places. When only one role is set, that model does both, and the screen says that the second reader is the writer. The two should come from different companies, and the screen says so when they do not. Suggested at OpenRouter: advanced `anthropic/claude-sonnet-5.6`, fast `google/gemini-3.8-flash`.
+3. **The maker holds no key and has no network.** It runs in a worker of its own, whose file gets `default-src 'none'; script-src 'self'`. With `open` the page hands it one MessagePort, and each question goes through that port to the router of the page, and from there to the gate of the connection. A gate holds one key and reaches one address (`gate-rpc.ts`). The maker reads texts that a model wrote, so this way a text cannot make it send anything.
+4. **Keys** are the matter of the gates: `app/lib/store/key-store.ts`. "Stay connected on this device" is on at first, with one honest sentence, for every provider. A key never syncs, is never in an export or a log, and goes on Disconnect, Erase and sign-out. A sign-out also stops every gate, so a key that is only in memory goes too.
+5. **The page knows the money, the maker counts it.** The maker asks for the facts of a model over the same port: provider, place, class, window, price. A model at home is free. A model whose price nobody knows counts with a dear one, so that the limit still holds.
+6. **No finished step is paid twice.** The plan is shown first and costs 3 to 4 cents with the suggested models. The learner sees an estimate, may change the wish, then says go. Every finished step is saved on the device at once, so a closed tab goes on where it was. A limit per course (2 dollars) stops the run. A question that got no answer may have run and been paid: it counts with its highest price, the run stops, and it is asked again only when the learner says "Go on".
 7. **One course is one row.** It is stored as a `documents` row of kind `own-course`, at most 60 KB. Sync, export, import and delete come from the store that exists.
 8. **The same lesson screens.** An adapter reads a part as a `Unit`. So the rule card, the exercises, the checker and the review calendar are those of our own courses. New: a line for the situation above an exercise, and the dialogue.
 9. **Without an account at a provider.** "Copy the prompt" gives the open prompt for any chat, "Paste the answer" takes the JSON back. A file works too. All go through the same code checks. The prompt asks for 1 or 2 parts, because a chat that writes 4 at once writes them badly. No second reader sees a pasted course, and it says so.
 10. **It says what it is.** Every own course shows which model wrote it, what was checked, and that no person has checked the language. A file or a pasted course can claim any model, so "the file says" stands before the name.
-11. **The worker checks its own commands.** A wish has at most 300 characters and a limit is at most 5 dollars, whatever a screen sends. A key without a spending limit works, with a warning, and is never kept on the device.
+11. **The worker checks its own commands.** A wish has at most 300 characters and a limit is at most 5 dollars, whatever a screen sends. One run at a time over all tabs, by the Web Lock `own-course-run`.
 12. **The models refuse two kinds of wish:** one that is not about the language, and one where the course would help to hurt, cheat or harass somebody. The plan offers the nearest course that is fine.
-13. **The hash of the prompts is pinned.** A test fails when a prompt or a description in a schema changes and `PROMPT_VERSION` does not. The version is stored in every course.
+13. **The hash of the prompts is pinned.** A test fails when a prompt, a description in a schema, or the form for a class of writer changes and `PROMPT_VERSION` does not. The version is stored in every course.
+14. **A course names who wrote it and where.** `madeBy.advanced` and `madeBy.fast` hold the provider and the model (`writers.ts`). An address that somebody typed is only ever `custom`: a host can name a person. A run that went on with another model names both.
 
 ## The format
 
@@ -40,7 +41,7 @@ The app stays local-first: our server never calls a model and never sees the wis
 | One course as a file | `app/lib/own-course/course-file.ts` |
 | Which of two versions wins | `app/lib/store/course-versions.ts` |
 | What becomes a copy, and what the copy is | `app/lib/store/kept-course.ts`, `app/lib/own-course/copy.ts` |
-| The key and the run of the maker | `app/lib/store/maker-store.ts`, `maker-keys.ts` |
+| The run of the maker | `app/lib/store/maker-store.ts`, `maker-keys.ts` |
 
 - The row id is `own-course:<course id>`, so a course that is added twice is one row. Beside the course the row says where it came from (`origin`): `made`, `pasted`, `file`, or `community` with the version that was added.
 - The check runs at every door: a save, a push on the server, a pull, an import file, and a row that an older build has set aside. A save throws `course-invalid` or `course-too-large`. A pull sets the row aside with its text, an import counts it, and the server names it in `rejected`.
@@ -75,12 +76,36 @@ The app stays local-first: our server never calls a model and never sees the wis
 8. **Licence:** CC0 1.0 Universal, chosen for the first release. Whoever shares says yes to it in one sentence (`COURSE_LICENCE`): everybody may use the course for anything, nobody has to name the author, and copies that others have cannot be called back. Each version stores the id `cc0-1.0`. The owner of the server gets one mail when the first course waits or the first report comes in, and none while that queue stays filled. The author gets a mail when a course is published, refused or taken down, in the language of their app, and sees the same under My shared courses (`/practice/shared/mine`), which also lists courses the device no longer holds. A newer version sent while one waits takes its place in the queue. The owner area shows the number of waiting courses and open reports.
 9. **On the shelf:** the same id and version with other content is a copy, with a new id and a `from` that names the old one. A course of a higher `schema` than the build knows is kept as it is, and the screen says that it needs a newer version of the app. An own course that comes back from the public list is an own one again (`made`, `pasted` or `file`), also when it comes in as a copy. Everything else about it is in "On the device".
 
+## How the maker asks
+
+| What | Where |
+|---|---|
+| The run: a list of answers saved by the name of the step, and the budget | `app/lib/own-course/run.ts` |
+| What the maker needs of a model, and the form per class of writer | `model-facts.ts`, `maker-port.ts` |
+| Both ends of the port | `worker/port-models.ts` |
+| The model layer of the page, given once at the start of the app | `page-models.ts` |
+| What the screens say about the two models | `course-models.ts` |
+| Why a run stands still, and what the learner can do | `problem.ts`, `halt.ts` |
+
+- **"Stop"** ends a call that costs nothing at once. A call that costs money goes on to its end, because it is paid either way, and its answer is saved.
+- **Each stop has one notice** with one thing to do (`HALTS`). A new problem of the model layer does not compile until it has one.
+- **A short lesson** (`size: 'lesson'`) is one part. The tutor asks for it with a wish that code has written. The learner sees that wish in the form and can change it. No model starts a run.
+
+### A course that a small model writes
+
+The class of a model comes from the ask table, or from the learner. A small writer is asked in another form, `WRITER_FORM.small`: 11 exercises in a part and not 14, one part at a time, less room for the answer. The schema of a part, the checks by code and the second reader are the same. So a part that does not pass is left out, as with every writer.
+
+- Before "go" the screen says that a small model often fails at a course, and how long it takes. The minutes come from the speed that the test of the model has measured. Without a measured speed the screen names no time.
+- It costs no money, so the limit never stops it. The form of a run bounds it: 4 parts, 2 writings, 2 rounds, 2 tries.
+- The engine of the device waits while the tab is hidden, so the screen asks to keep the page in sight.
+- **The window.** A part needs about 20,000 tokens of room with a small writer and more with others (`windowTokens` in `estimate.ts`). Ollama and others cut a longer text without a word, and we cannot read their window, so the screen tells the learner the number. Where the window is known and too small, it says that this model cannot write a course.
+
 ## The steps of one course
 
 | Step | Tier | Input | Output | Then |
 |---|---|---|---|---|
 | Plan | advanced | wish, language, level | `planDraft` | the learner says go, or changes the wish |
-| Write | advanced, one call per part, at the same time | plan, number of the part | `partDraft` | code repairs lone bars and braces, and checks each exercise (`check.ts`) |
+| Write | advanced, one call per part, at the same time (a small writer: one after the other) | plan, number of the part | `partDraft` | code repairs lone bars and braces, and checks each exercise (`check.ts`) |
 | Solve | fast | exercises without the key | `solverDraft` | code compares with the key |
 | Wrong answers | fast, little thought, first round only | exercises and the named wrong answers, without their labels | `wrongCheckDraft` | every answer that "people do say" is a doubt |
 | Rule | advanced, only when there are doubts | exercise, what was found | `rulingDraft` | at most 2 rounds |
@@ -122,6 +147,8 @@ Prompt version 3, writer Sonnet 5.6, both readers Gemini 3.8 Flash:
 | the gossip tense (Turkish) | A2 | $0.54 | 2 min | 42 in 3 parts | 41 | 1 |
 | doch, mal, ja, halt (German) | B1 | $0.84 | 3 min | 54 in 4 parts, 2 dropped | 46 | 8 |
 | por and para (Spanish) | A2 | $0.50 | 2 min | 42 in 3 parts | 42 | 0 |
+
+Version 4 says the same words to a writer that is not small.
 
 The check of the wrong answers costs under 1 cent for a course with little thought (0.5, 0.8 and 0.4 cents), and 2 to 8 cents with medium thought, which the gossip and the por and para run still used. With little thought it found more that people do say (14 against 4).
 

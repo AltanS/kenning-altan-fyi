@@ -2,13 +2,18 @@
 import { setTimeout as pause } from 'node:timers/promises';
 
 import type { GateChannel, OpenChannel } from '#app/lib/ai/model/gate-link';
-import { createGateHost, type Adapter, type GateHostPorts, type MakeAdapter } from '#app/lib/ai/model/gate-host';
+import { createWireAdapter, type WireAdapter } from '#app/lib/ai/model/adapters/wire';
+import { createGateHost, type GateHostPorts, type MakeAdapter } from '#app/lib/ai/model/gate-host';
 import type { GateCommand, GateEvent, GateState, WireAsk } from '#app/lib/ai/model/gate-rpc';
-import { NO_USAGE, type AiProblem, type AskResult, type KeyCheck } from '#app/lib/ai/model/port';
+import { defaultCaps, dialectOf, NO_USAGE, type AiProblem, type AskResult, type KeyCheck, type ModelInfo } from '#app/lib/ai/model/port';
 import type { KeyStore } from '#app/lib/store/key-store';
 
 export const GOOD_CHECK: KeyCheck = { ok: true, models: [], account: { limitUsd: 5, leftUsd: 4, endsAt: null } };
 export const ASK: WireAsk = { purpose: 'test', system: 'system', messages: [{ role: 'user', content: 'Hallo' }], maxTokens: 10, thinking: 'off', stream: false };
+
+export function infoOf(id: string): ModelInfo {
+  return { id, name: null, caps: defaultCaps(dialectOf('openai')), capsFrom: 'default', price: null, priceFrom: 'unknown' };
+}
 
 export function answered(text: string): AskResult {
   return { ok: true, text, finish: 'stop', usage: NO_USAGE, schemaLevel: null, model: 'm', ms: { first: 1, total: 2 } };
@@ -18,15 +23,29 @@ export function unanswered(problem: AiProblem): Extract<AskResult, { ok: false }
   return { ok: false, problem, usage: NO_USAGE, retryAfterMs: null, mayHaveRun: false };
 }
 
-/** An adapter that answers what a test wants, and remembers with which key it was made. */
-export function fakeAdapter(answers: Partial<Adapter> = {}) {
+/** An adapter that answers what a test wants, and remembers the key of each call. */
+export function fakeAdapter({ check = () => Promise.resolve(GOOD_CHECK), ask = () => Promise.resolve(answered('Guten Tag')) }: Partial<WireAdapter> = {}) {
   const keys: (string | null)[] = [];
-  const makeAdapter: MakeAdapter = ({ key }) => {
-    keys.push(key);
-    return { check: () => Promise.resolve(GOOD_CHECK), ask: () => Promise.resolve(answered('Guten Tag')), ...answers };
-  };
+  const makeAdapter: MakeAdapter = ({ readKey }) => ({
+    check: () => {
+      keys.push(readKey());
+      return check();
+    },
+    ask: (question) => {
+      keys.push(readKey());
+      return ask(question);
+    },
+  });
   return { makeAdapter, keys };
 }
+
+/** The real adapter. Node has no `navigator.onLine`, so a cloud needs a browser that a test makes. */
+export const inTheCloud: MakeAdapter = (input) =>
+  createWireAdapter({
+    ...input,
+    place: 'cloud',
+    surroundings: { isOnline: () => true, permission: () => Promise.resolve('unknown'), now: () => 0, sleep: () => Promise.resolve(), random: () => 0 },
+  });
 
 export function memoryKeys(kept: Record<string, string> = {}) {
   const held = new Map(Object.entries(kept));
@@ -90,7 +109,7 @@ export function openHost(ports: Partial<GateHostPorts> = {}, open: Extract<GateC
     },
     ask(request: Partial<WireAsk> = {}): Asked {
       const id = (lastId += 1);
-      run({ type: 'ask', id, model: 'm', request: { ...ASK, ...request } });
+      run({ type: 'ask', id, info: infoOf('m'), request: { ...ASK, ...request } });
       return { id, answer: until(() => events.flatMap((event) => (event.type === 'answer' && event.id === id ? [event.result] : []))[0]) };
     },
   };

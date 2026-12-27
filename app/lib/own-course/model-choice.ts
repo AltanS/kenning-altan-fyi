@@ -2,9 +2,13 @@
  * The two models a course is written with, and the most that one course may cost. The choice is kept on the
  * device. The short list holds only models that were tried (docs/own-courses.md).
  */
-import type { MakerState } from './run';
+import { companyOf } from './model-names';
 
-export type Models = MakerState['models'];
+/** Two ids as OpenRouter writes them. For the old screens of Settings: a run names each model with its connection. */
+export interface Models {
+  advanced: string;
+  fast: string;
+}
 export type Tier = keyof Models;
 
 export interface ModelOption {
@@ -33,23 +37,7 @@ export const DEFAULT_LIMIT_USD = 2;
 /** What we suggest that a new key may spend, as `startConnect` asks for it. */
 export const KEY_LIMIT_USD = 5;
 
-const NAMES: ReadonlyMap<string, string> = new Map([...SHORT_LIST.advanced, ...SHORT_LIST.fast].map(({ id, name }) => [id, name]));
-
-/** The name from our list, else null: the screen then shows the id in the mono face. */
-export function knownName(id: string): string | null {
-  return NAMES.get(id) ?? null;
-}
-
-export function modelName(id: string): string {
-  return knownName(id) ?? id;
-}
-
-const COMPANIES: ReadonlyMap<string, string> = new Map([
-  ['anthropic', 'Anthropic'],
-  ['openai', 'OpenAI'],
-  ['google', 'Google'],
-  ['mistralai', 'Mistral'],
-]);
+export { knownName } from './model-names';
 
 function vendorOf(id: string): string {
   return id.split('/')[0] ?? id;
@@ -59,7 +47,7 @@ function vendorOf(id: string): string {
 export function sameCompany({ advanced, fast }: Models): string | null {
   const vendor = vendorOf(advanced);
   if (vendor !== vendorOf(fast)) return null;
-  return COMPANIES.get(vendor) ?? vendor;
+  return companyOf(advanced) ?? vendor;
 }
 
 /** An id as OpenRouter writes it: "vendor/model". */
