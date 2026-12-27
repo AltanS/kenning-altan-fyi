@@ -16,7 +16,7 @@
  */
 import type { TalkLine } from '#app/lib/ai/contracts';
 import type { ExplainLang, Lang } from '#app/lib/lang';
-import type { GuardName, ModelClass, Standing } from './ask-table';
+import type { GuardName, InfoLine, ModelClass, Standing, TutorMove } from './ask-table';
 import type { AiProblem, ModelRef, Place, ProviderId } from '#app/lib/ai/model/port';
 
 // ───────────────────────── where the tutor is asked ─────────────────────────
@@ -84,6 +84,8 @@ export function packContext(card: LearnerCard, budgetTokens: number): string[] {
 /** Who wrote a model text. Shown with every one of them, in the page and in a kept note. */
 export interface ModelMark {
   model: string;
+  /** Whom the words went to, as whereOf names it: "OpenRouter", "Ollama", "ai.example.org". null for 'device' and 'browser'. */
+  name: string | null;
   provider: ProviderId;
   place: Place;
   family: string;
@@ -92,9 +94,24 @@ export interface ModelMark {
   standing: Standing;
 }
 
+/**
+ * HOW A TEXT OF THE TUTOR IS WRITTEN, for both voices and for the sentences of 'onSentence'. Words of the learned
+ * language stand in braces, and the part to look at between bars: "{okul|lar|} plural". It is the notation of the rule
+ * cards. A model does not write it: code turns the quoted words of its answer into braces before anything leaves the
+ * tutor, and drops lone braces and bars. A text without braces is drawn as it is.
+ */
 export type TutorBlock =
-  /** The written voice. 'from' names the source that the screen can link to. */
-  | { kind: 'written'; from: 'word-list' | 'rule-card' | 'error-tag' | 'item-why' | 'sentence-bank' | 'course'; text: string }
+  /**
+   * The written voice. 'from' names the source that the screen can link to. The forms of a word are one block per row,
+   * and such a block begins with one form in braces. Any other block is a paragraph.
+   */
+  | {
+      kind: 'written';
+      from: 'word-list' | 'rule-card' | 'error-tag' | 'item-why' | 'sentence-bank' | 'course';
+      text: string;
+      /** The unit whose rule card this is about, for the link. null where there is none. */
+      unitId: string | null;
+    }
   | { kind: 'model'; text: string; mark: ModelMark };
 
 /** What a move answers. The screen draws each case in another way, and none of them is an empty place. */
@@ -112,6 +129,8 @@ export interface TutorModel {
   ref: ModelRef;
   provider: ProviderId;
   place: Place;
+  /** As in ModelMark. */
+  name: string | null;
   /** The name the learner gave or we know: "Gemma 4 E4B", "Claude Sonnet 5.6". */
   label: string;
   cls: ModelClass;
@@ -128,7 +147,7 @@ export interface WhereLine {
 }
 
 /** The one plain sentence about where the words go (ruling R3). A pure function of the place, so no screen can write its own. */
-export function whereOf(model: Pick<TutorModel, 'place'> & { name: string }): WhereLine {
+export function whereOf(model: Pick<TutorModel, 'place' | 'name'>): WhereLine {
   switch (model.place) {
     case 'device':
       return { key: 'where.on-device', name: null };
@@ -249,14 +268,20 @@ export interface AskOptions {
 export interface Tutor {
   /** null: no model is set, or its connection is gone. It loads nothing and asks nothing. */
   model(): Promise<TutorModel | null>;
+  /** What we know about a model from our tests, for the line under it. Also for the mark of a kept note. */
+  infoOf(asked: { family: string; cls: ModelClass; move: TutorMove; lang: Lang }): InfoLine;
   /** The written voice for an anchor. Always answers, on every device, with no network. May be empty for 'free'. */
   written(anchor: TutorAnchor): Promise<TutorBlock[]>;
   /** The model voice for a word, a sentence, a rule, a miss or the week. */
   ask(anchor: Exclude<TutorAnchor, { kind: 'scene' | 'free' }>, options: AskOptions): Promise<TutorAnswer<string>>;
   /** "Could mine be right too?" The value is a note for the learner. The verdict of the checker stands. */
   secondLook(anchor: Extract<TutorAnchor, { kind: 'miss' }>, signal?: AbortSignal): Promise<TutorAnswer<{ couldBeRight: boolean; note: string }>>;
-  /** null: no model. A scene then keeps its written dialogue, and a free talk is not offered. */
-  openTalk(anchor: Extract<TutorAnchor, { kind: 'scene' | 'free' }>): Promise<TutorTalk | null>;
+  /**
+   * null: no model. A scene then keeps its written dialogue, and a free talk is not offered.
+   * 'lines': the talk of a TutorDraft goes on after a reload. lines() then starts with them, usedGoals() counts them,
+   * they count against maxTurns, and nothing is asked again for them.
+   */
+  openTalk(anchor: Extract<TutorAnchor, { kind: 'scene' | 'free' }>, goOn?: { lines: readonly TalkLine[] }): Promise<TutorTalk | null>;
   week: ReadWeek;
   /** The wish for the course maker, built by code from an anchor: language, level and the name of the rule. */
   courseWish(anchor: Extract<TutorAnchor, { kind: 'rule' | 'miss' | 'week' }>): Promise<{ request: string; lang: Lang; explainIn: ExplainLang; level: TutorLevel } | null>;
@@ -289,6 +314,19 @@ export interface TutorDraft {
 }
 
 export const TUTOR_DRAFT_KEY = 'tutorDraft';
+
+/** The one talk that is under way on this device. Owner: PRACTICE (app/lib/store/talk-draft.ts). */
+export interface TalkDrafts {
+  read(): Promise<TutorDraft | null>;
+  write(draft: TutorDraft): Promise<void>;
+  clear(): Promise<void>;
+}
+
+/** The kept answers and talks. Called by the handlers of "Keep" and of its undo, and by nothing else. Owner: TUTOR. */
+export interface TutorNotes {
+  keep(body: TutorNoteBody): Promise<{ id: string }>;
+  remove(id: string): Promise<void>;
+}
 
 // ───────────────────────── speech in ─────────────────────────
 
