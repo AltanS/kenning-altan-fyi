@@ -2,7 +2,8 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import type { TestResult } from '#app/lib/ai/tutor/ask-table';
+import { askHashKey } from '#app/lib/ai/tutor/ask-hash-key';
+import { MODEL_ROWS, type TestResult } from '#app/lib/ai/tutor/ask-table';
 import { resultsSchema } from '#app/lib/ai/tutor/results-schema';
 import { allAskHashes, REPO_DIR } from './hash';
 
@@ -24,7 +25,16 @@ export function readResults(path = RESULTS_FILE): TestResult[] {
   return existsSync(path) ? resultsSchema.parse(JSON.parse(readFileSync(path, 'utf8'))) : [];
 }
 
+/** A family with fields of its own for a move is asked in its own way, so the way of its class is not today's for it. */
+function isOfOwnWay({ family, move, askHash }: TestResult, hashes: Readonly<Record<string, string>>): boolean {
+  const cls = MODEL_ROWS.find((row) => row.family === family)?.cls;
+  const own = cls === undefined ? undefined : hashes[askHashKey({ move, cls }, family)];
+  return own === undefined || askHash === own;
+}
+
 export function keepResults(made: readonly TestResult[], path = RESULTS_FILE): void {
-  const results = joinedResults({ before: readResults(path), made, hashes: new Set(Object.values(allAskHashes())) });
+  const hashes = allAskHashes();
+  const joined = joinedResults({ before: readResults(path), made, hashes: new Set(Object.values(hashes)) });
+  const results = joined.filter((result) => isOfOwnWay(result, hashes));
   writeFileSync(path, `${JSON.stringify(resultsSchema.parse(results), null, 2)}\n`);
 }
