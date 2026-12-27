@@ -42,6 +42,8 @@ function writePolicy({ inlineScripts, isAnalyticsEnabled }: PolicyParts): string
     'connect-src': ["'self'", ...analytics],
     'media-src': ["'self'", 'blob:'],
     'worker-src': ["'self'", 'blob:'],
+    // The door to a model in the home network (app/lib/ai/model/door.ts).
+    'frame-src': ["'self'"],
     'manifest-src': ["'self'"],
     'object-src': ["'none'"],
     'base-uri': ["'none'"],
@@ -73,7 +75,13 @@ export const MAKER_POLICY = ["default-src 'none'", "script-src 'self'", 'connect
 /** The name of the built file of app/lib/own-course/worker/own-course-maker.worker.ts. */
 const MAKER_FILE = /(?:^|[/\\])own-course-maker\.worker-[\w-]+\.js$/;
 
-/** The policy of one built file under `/assets`. */
+/**
+ * A gate file that is asked for without a target, as the service worker does when it keeps the file. Nobody starts
+ * it like that, and a worker that came without any policy could reach everything.
+ */
+export const CLOSED_POLICY = "default-src 'none'";
+
+/** The policy of one built file under `/assets`. A gate is not among them: gate-rpc.ts writes its policy. */
 export function assetPolicy(path: string): string {
   return MAKER_FILE.test(path) ? MAKER_POLICY : WORKER_POLICY;
 }

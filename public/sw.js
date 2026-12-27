@@ -18,7 +18,11 @@
 //      the old one. Then the browser tries again at the next start.
 //   4. A server page needs the server. When it does not answer in four seconds,
 //      the reader lands on the app's offline screen, which knows the way back.
-//   5. Language packs and models are the reader's own downloads, and the app keeps
+//   5. A gate, the worker that talks to the reader's own model, and a door, its hidden
+//      frame, get a policy that is written at each start from `?to=` in their address
+//      (app/lib/ai/model/gate-rpc.ts). No policy, no answer. What goes to the model
+//      goes to another origin, so this worker never sees it.
+//   6. Language packs and models are the reader's own downloads, and the app keeps
 //      them. This worker only reads that cache, because an engine loads its parts
 //      itself and has to find them with no network. It never writes to it and never
 //      deletes a cache named `packs-`.
@@ -37,6 +41,8 @@ const SHELL_CACHE = `shell-${BUILD.stamp}`;
 const META_CACHE = 'sw-meta';
 
 const APP_PATHS = new RegExp(BUILD.appPaths);
+const GATES = BUILD.gates;
+const GATE_FILE = new RegExp(GATES.file);
 const SHELL_PATH = '/';
 const OFFLINE_PATH = '/offline';
 const MANIFEST_PATH = '/precache.json';
@@ -228,8 +234,17 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
+  if (url.pathname === GATES.doorPath) {
+    event.respondWith(answerDoor(url));
+    return;
+  }
   if (request.mode === 'navigate') {
     event.respondWith(APP_PATHS.test(url.pathname) ? answerAppScreen(request) : answerServerPage(url, request));
+    return;
+  }
+  // Without a target it is a file like any other, and the server gave it a policy that reaches nothing.
+  if (GATE_FILE.test(url.pathname) && url.search !== '') {
+    event.respondWith(answerGate(url));
     return;
   }
   if (isBuildFile(url)) {
@@ -334,10 +349,36 @@ async function fetchWithin(request, ms) {
   }
 }
 
+/** @param request A request, or the path of a file. */
 async function answerBuildFile(request) {
   const cache = await caches.open(STATIC_CACHE);
   const kept = await cache.match(request, { ignoreVary: true });
   return kept === undefined ? fetch(request) : withIsolation(kept);
+}
+
+/** The whole policy for what stands behind `?to=`, or null when nothing may start with it. */
+function policyFor({ rules, policy }, url) {
+  const target = url.searchParams.get(GATES.param) ?? '';
+  const rule = rules.find(([pattern]) => new RegExp(pattern).test(target));
+  if (rule === undefined) return null;
+  return policy.replace(GATES.slot, target.replace(new RegExp(rule[0]), rule[1]));
+}
+
+function answerUnderPolicy({ body, type, policy }) {
+  if (policy === null) return withIsolation(new Response(null, { status: 400 }));
+  const headers = { 'Content-Type': type, 'Cache-Control': 'no-store', [GATES.policyHeader]: policy };
+  return withIsolation(new Response(body, { headers }));
+}
+
+async function answerDoor(url) {
+  return answerUnderPolicy({ body: GATES.doorDocument, type: 'text/html; charset=utf-8', policy: policyFor(GATES.door, url) });
+}
+
+/** The kept file is found by its path. Its own headers are left behind: they were written for no target. */
+async function answerGate(url) {
+  const file = await answerBuildFile(url.pathname);
+  if (!file.ok) return file;
+  return answerUnderPolicy({ body: file.body, type: 'text/javascript; charset=utf-8', policy: policyFor(GATES.gate, url) });
 }
 
 /** The reader's own copy of a pack file, else the network. Never stored here: the app decides what stays. */

@@ -5,7 +5,7 @@
  */
 import { z } from 'zod';
 
-import type { JsonValue } from '#app/lib/json';
+import type { JsonObject, JsonValue } from '#app/lib/json';
 import { HISTORY_KEEP } from '#app/lib/store/ports';
 import {
   EXPECTED_USER_HEADER,
@@ -34,6 +34,21 @@ export interface Seen {
 }
 
 export type Interceptor = (request: Seen) => Response | 'lose-answer' | 'no-network' | undefined;
+
+/** Postgres gives the fields of a payload back in an order of its own: the short names first. */
+function asJsonb(row: StoredRow): StoredRow {
+  return row.del ? row : { ...row, p: jsonbObject(row.p) };
+}
+
+function jsonbObject(value: JsonObject): JsonObject {
+  const fields = Object.entries(value).toSorted(([a], [b]) => a.length - b.length || (a < b ? -1 : 1));
+  return Object.fromEntries(fields.map(([key, child]) => [key, jsonbValue(child)]));
+}
+
+function jsonbValue(value: JsonValue): JsonValue {
+  if (Array.isArray(value)) return value.map((each) => jsonbValue(each));
+  return value instanceof Object ? jsonbObject(value) : value;
+}
 
 export class FakeServer {
   readonly accounts = new Map<number, Account>();
@@ -90,7 +105,7 @@ export class FakeServer {
       const key = `${row.c}/${row.id}`;
       const mine = account.rows.get(key);
       const wins = mine === undefined || (row.c !== 'reviews' && (row.l > mine.l || (row.l === mine.l && row.d > mine.d)));
-      if (wins) account.rows.set(key, { ...row, seq: account.lastSeq });
+      if (wins) account.rows.set(key, asJsonb({ ...row, seq: account.lastSeq }));
     }
     const history = [...account.rows].filter(([, row]) => row.c === 'history' && !row.del).toSorted(([, a], [, b]) => b.seq - a.seq);
     for (const [key] of history.slice(HISTORY_KEEP)) account.rows.delete(key);

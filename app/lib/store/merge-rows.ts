@@ -7,11 +7,12 @@ import type { Clock } from './clock';
 import { mergedCourse } from './course-versions';
 import type { KenningDb } from './db';
 import { pruneHistory } from './history-limit';
+import { keptCourse } from './kept-course';
 import { keepTexts, keptText, textOf, type KeptNote } from './kept-text';
 import type { RowCollection } from './ports';
 import { refoldCard } from './review-log';
 import { isSameValue } from './same-value';
-import { takenOver, toEvent, UNSENT, type AnyRow, type Merge, type RowSource, type SavedRow } from './saved-row';
+import { takenOver, toEvent, UNSENT, type AnyRow, type LiveRow, type Merge, type RowSource, type SavedRow } from './saved-row';
 
 export interface MergeRows {
   db: KenningDb;
@@ -30,18 +31,26 @@ export async function mergeRows({ db, clock, collection, rows, from }: MergeRows
 
   const changed = new Map<string, SavedRow<AnyRow>>();
   const kept: KeptNote[] = [];
+  const copies: LiveRow<AnyRow>[] = [];
   for (const incoming of rows) {
     const current = byId.get(incoming.id);
     const meeting = { incoming, current, from };
     const next = isOtherText({ ...meeting, collection }) ? takenOver(meeting) : mergedCourse(meeting);
     const winner = next ?? current ?? incoming;
-    kept.push(...[current, incoming].flatMap((loser) => (loser === undefined ? [] : (keptText({ collection, winner, loser }) ?? []))));
+    for (const loser of [current, incoming].filter((row) => row !== undefined)) {
+      const text = keptText({ collection, winner, loser });
+      if (text !== null) kept.push(text);
+      const copy = keptCourse({ winner, loser });
+      if (copy !== null) copies.push(copy);
+    }
     if (next === null) continue;
     byId.set(next.id, next);
     changed.set(next.id, next);
   }
   await table.bulkPut([...changed.values()]);
   await keepTexts(db, kept);
+  // Like every other row, because the copy can be here already, also a changed or a deleted one.
+  await mergeRows({ db, clock, collection, rows: copies, from: from === 'left-over' ? from : 'copy' });
   // In this transaction, so that an entry beyond the limit never shows and is not asked for again. What the
   // reader takes in asks for its place before it gets here (history-limit.ts).
   if (collection === 'history' && from !== 'left-over') await pruneHistory(db.rows('history'), clock);

@@ -7,6 +7,7 @@
  * trial upgrade that is always rolled back shows that a delete would run now. A trial that comes too late
  * changes nothing.
  */
+import { isKnownMissing } from './listed-databases';
 import { StoreError } from './store-error';
 import { withinTime } from './within-time';
 
@@ -44,8 +45,13 @@ export async function databaseExists(name: string): Promise<boolean> {
   return (await versionOf(name)) !== null;
 }
 
-/** null when there is no such database. Asking must not create it, so the upgrade that creates it is rolled back. */
-function versionOf(name: string): Promise<number | null> {
+/** null when there is no such database. */
+async function versionOf(name: string): Promise<number | null> {
+  return (await isKnownMissing(name)) ? null : openedVersion(name);
+}
+
+/** Asking must not create the database, so the upgrade that creates it is rolled back. */
+function openedVersion(name: string): Promise<number | null> {
   return new Promise((resolve, reject) => {
     const request = indexedDB.open(name);
     let isMissing = false;

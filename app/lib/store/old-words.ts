@@ -4,7 +4,7 @@
  */
 import { reportError } from '#app/lib/report-error';
 import type { KenningDb } from './db';
-import { dumpOldDatabase } from './legacy-file';
+import { dumpOldDatabase, OldDatabaseLateError } from './legacy-file';
 
 export interface OldWords {
   hasFailed(): boolean;
@@ -16,7 +16,13 @@ export interface OldWords {
   dump(): Promise<string | null>;
 }
 
-export function createOldWords(copy: (db: KenningDb) => Promise<void>) {
+export interface OldWordsDeps {
+  copy: (db: KenningDb) => Promise<void>;
+  /** The store of the page, once it is open. */
+  db: () => KenningDb;
+}
+
+export function createOldWords({ copy, db }: OldWordsDeps) {
   let hasFailed = false;
   const listeners = new Set<() => void>();
 
@@ -24,6 +30,21 @@ export function createOldWords(copy: (db: KenningDb) => Promise<void>) {
     if (failed === hasFailed) return;
     hasFailed = failed;
     for (const listener of listeners) listener();
+  }
+
+  async function copyAgain(): Promise<void> {
+    await copy(db());
+    settle(false);
+  }
+
+  /** The browser was only slow. So the words come in without the reader, and the shell says no longer that they are missing. */
+  async function copyWhenAnswered({ answer }: OldDatabaseLateError): Promise<void> {
+    try {
+      await answer;
+      await copyAgain();
+    } catch (cause) {
+      reportError(cause, { scope: 'store-migration' });
+    }
   }
 
   return {
@@ -35,9 +56,10 @@ export function createOldWords(copy: (db: KenningDb) => Promise<void>) {
       } catch (cause) {
         reportError(cause, { scope: 'store-migration' });
         settle(true);
+        if (cause instanceof OldDatabaseLateError) void copyWhenAnswered(cause);
       }
     },
-    forReader: (db: () => KenningDb): OldWords => ({
+    forReader: {
       hasFailed: () => hasFailed,
       subscribe: (onChange) => {
         listeners.add(onChange);
@@ -45,11 +67,8 @@ export function createOldWords(copy: (db: KenningDb) => Promise<void>) {
           listeners.delete(onChange);
         };
       },
-      copyAgain: async () => {
-        await copy(db());
-        settle(false);
-      },
+      copyAgain,
       dump: () => dumpOldDatabase(),
-    }),
+    } satisfies OldWords,
   };
 }

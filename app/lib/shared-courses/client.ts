@@ -5,7 +5,6 @@
 import { z } from 'zod';
 
 import { jsonValueSchema, type JsonValue } from '#app/lib/json';
-import type { OwnCourse } from '#app/lib/own-course/format';
 import {
   COURSES_PATH,
   courseListSchema,
@@ -25,14 +24,14 @@ import {
   type ShareRefusal,
   type ShareRequest,
 } from './contract';
-import { readSharedCourse } from './device-check';
+import { readSharedCourse, type SharedRefusal } from './device-check';
 import { send, type Fetch, type Problem, type Reply } from './transport';
 
 export type { Problem } from './transport';
 
 export type Answer<Value, Why = Problem> = { ok: true; value: Value } | { ok: false; problem: Why };
-/** `bad-course`: a course came, and it must not be put on the shelf. */
-export type CourseProblem = Problem | 'bad-course';
+/** The last two: a course came, and this device does not take it. */
+export type CourseProblem = Problem | SharedRefusal;
 export type ShareAnswerOrNot =
   | { ok: true; value: ShareAnswer }
   | { ok: false; problem: Problem | ShareRefusal; faults: CourseFault[] };
@@ -71,9 +70,10 @@ const pathOf = (courseId: string, action = ''): string => `${COURSES_PATH}/${enc
 function courseIn(reply: Reply, courseId: string): Answer<PublicCourse, CourseProblem> {
   const answer = parsed(reply, courseAnswerSchema);
   if (!answer.ok) return answer;
-  const course: OwnCourse | null = readSharedCourse(answer.value.course);
-  if (course === null || course.id !== courseId) return { ok: false, problem: 'bad-course' };
-  return { ok: true, value: { ...answer.value, course } };
+  const read = readSharedCourse(answer.value.course);
+  if (!read.ok) return read;
+  if (read.course.id !== courseId) return { ok: false, problem: 'bad-course' };
+  return { ok: true, value: { ...answer.value, course: read.course } };
 }
 
 function sharedIn(reply: Reply): ShareAnswerOrNot {

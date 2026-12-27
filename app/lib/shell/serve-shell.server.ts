@@ -10,10 +10,11 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import express, { type RequestHandler } from 'express';
+import express, { type Request, type RequestHandler } from 'express';
 
+import { doorPolicy, GATE_FILE, GATE_PARAM, gatePolicy } from '#app/lib/ai/model/gate-rpc';
 import { isAppPath } from './contract';
-import { assetPolicy, POLICY_HEADER, shellPolicy } from './policy';
+import { assetPolicy, CLOSED_POLICY, POLICY_HEADER, shellPolicy } from './policy';
 import { shellFileSchema } from './shell-file';
 
 export interface BuiltShell {
@@ -52,17 +53,50 @@ export function serveShell({ html, policy, etag }: BuiltShell): RequestHandler {
   };
 }
 
+/** What stands behind `?to=`. null: there is none. Two of them would be a riddle, so the first one counts, as in sw.js. */
+function targetOf(req: Request): string | null {
+  return new URL(req.originalUrl, 'http://localhost').searchParams.get(GATE_PARAM);
+}
+
 /**
  * The scripts, styles and pictures of a build. Each name holds a hash of its
- * content, so a browser never has to ask again.
+ * content, so a browser never has to ask again. A gate is the exception: its
+ * policy belongs to its address, and a kept answer would keep the old one.
  */
 export function serveAssets(buildDirectory: string): RequestHandler {
-  return express.static(join(buildDirectory, 'client/assets'), {
+  const files = express.static(join(buildDirectory, 'client/assets'), {
     immutable: true,
     maxAge: '1y',
     // Some of the scripts are workers, and a worker takes its policy from its own file.
     setHeaders: (res, path) => {
-      res.setHeader(POLICY_HEADER, assetPolicy(path));
+      if (!GATE_FILE.test(path)) {
+        res.setHeader(POLICY_HEADER, assetPolicy(path));
+        return;
+      }
+      res.setHeader(POLICY_HEADER, gatePolicy(targetOf(res.req) ?? '') ?? CLOSED_POLICY);
+      res.setHeader('Cache-Control', 'no-store');
     },
   });
+  return (req, res, next) => {
+    const target = GATE_FILE.test(req.path) ? targetOf(req) : null;
+    if (target !== null && gatePolicy(target) === null) {
+      res.status(400).end();
+      return;
+    }
+    files(req, res, next);
+  };
+}
+
+/** The document of a door, with the policy that its address asks for. An address that no door may reach gets no document. */
+export function serveDoor(html: string): RequestHandler {
+  return (req, res) => {
+    const policy = doorPolicy(targetOf(req) ?? '');
+    if (policy === null) {
+      res.status(400).end();
+      return;
+    }
+    res.setHeader('Cache-Control', 'no-store');
+    res.setHeader(POLICY_HEADER, policy);
+    res.type('html').send(html);
+  };
 }

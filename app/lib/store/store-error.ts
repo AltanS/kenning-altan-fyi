@@ -14,6 +14,8 @@ export type StoreErrorKind =
   | 'course-not-newer'
   /** There is no such course to replace. */
   | 'course-missing'
+  /** A newer version of the app wrote the course that is here. It stays, and this build cannot read it. */
+  | 'course-newer-app'
   /** Another open tab still holds a database that Erase has to delete. */
   | 'erase-blocked'
   /** The store was erased. The page has to load again. */

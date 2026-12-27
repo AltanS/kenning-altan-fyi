@@ -2,6 +2,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 
+import { contentName, copyOf } from '#app/lib/own-course/copy';
 import { OWN_COURSE_BYTES } from '#app/lib/own-course/format';
 import type { DocumentRow } from '#app/lib/store/ports';
 import { ROW_BYTES } from '#app/lib/sync/wire';
@@ -37,6 +38,19 @@ describe('a pushed own course', () => {
     assert.equal(reasonOf({ ...good, title: 'Another title' }), 'invalid');
     const { origin: _origin, ...withoutOrigin } = good;
     assert.equal(reasonOf(withoutOrigin), 'invalid');
+  });
+
+  it('is taken as a copy of the largest course too, with everything that it was made from', () => {
+    const copy = aCourseRow(copyOf(courseOfBytes(OWN_COURSE_BYTES)), { from: 'community', version: 1 });
+    assert.equal(reasonOf({ ...copy, before: Array.from({ length: 40 }, () => contentName(aCourse())) }), null);
+  });
+
+  it('is taken when a newer app wrote it, as long as it stands under its own id', () => {
+    const newer = { ...good, body: { ...aCourse(), schema: 2, songs: ['one'] }, origin: { from: 'a place of next year' } };
+    assert.equal(reasonOf(newer), null);
+    assert.equal(reasonOf({ ...newer, id: 'own-course:zzzzzzzzzzzzzzzz' }), 'invalid');
+    // A place that nobody knows is only the business of a newer app.
+    assert.equal(reasonOf({ ...good, origin: newer.origin }), 'invalid');
   });
 
   it('is one kind of document among others, which are taken as before', () => {

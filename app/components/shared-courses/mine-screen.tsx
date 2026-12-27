@@ -81,7 +81,7 @@ function Mine({ userId }: { userId: number }) {
   return (
     <ul className="mt-6 border-t">
       {courses.map((course) => (
-        <MineRow key={course.id} course={course} userId={userId} isHere={here.courses.some(({ id }) => id === course.id)} onTaken={reload} />
+        <MineRow key={course.id} course={course} userId={userId} isHere={[...here.courses, ...here.newerApp].some(({ id }) => id === course.id)} onTaken={reload} />
       ))}
     </ul>
   );

@@ -10,6 +10,9 @@ import assert from 'node:assert/strict';
 import { HISTORY_KEEP, HISTORY_MAX_AGE_DAYS, type NoteRow, type Store } from '#app/lib/store/ports';
 import { DAY_MS, NEVER, type FoldCard } from '#app/lib/tutor/types';
 import type { Clock } from '#app/lib/store/clock';
+import { contentName } from '#app/lib/own-course/copy';
+import { ownCourseSchema } from '#app/lib/own-course/format';
+import { aCourse, aCourseRow } from '../own-course/courses';
 import { until } from '../until';
 import { answer, confirmedClock, countingFold, document, entry, learnerItem, list, listItem, NOW, NOW_S, voidOf } from './fixtures';
 
@@ -27,6 +30,11 @@ export type OpenEmpty = (deps: ContractDeps) => Store;
 /** A note of the reader, the same one each time. */
 function note(text: string): NoteRow {
   return { id: 'n', headwordId: null, text };
+}
+
+/** The second version of a course, made from its first one. */
+function next(goal: string) {
+  return { ...aCourseRow(aCourse({ version: 2, goal })), before: [contentName(aCourse())] };
 }
 
 export function describeStoreContract(name: string, openEmpty: OpenEmpty): void {
@@ -193,6 +201,24 @@ export function describeStoreContract(name: string, openEmpty: OpenEmpty): void 
         await store.rows.listItems.put(listItem('i', { note: 'As it was', listId: 'l2' }));
         await store.rows.listItems.put(listItem('i', { note: 'Changed' }), { over });
         assert.deepEqual(await texts(), []);
+      });
+    });
+
+    describe('an own course that two tabs write under one number', () => {
+      const goals = async () => (await store.rows.documents.list()).map(({ body }) => ownCourseSchema.parse(body)).map(({ goal, from }) => [goal, from?.version]);
+
+      it('is there twice, the first one as a copy', async () => {
+        await store.rows.documents.put(aCourseRow(aCourse()));
+        await store.rows.documents.put(next('Of the first tab'));
+        await store.rows.documents.put(next('Of the second tab'));
+        assert.deepEqual((await goals()).toSorted(), [['Of the first tab', 2], ['Of the second tab', undefined]]);
+      });
+
+      it('is there once when the second tab says the same', async () => {
+        await store.rows.documents.put(aCourseRow(aCourse()));
+        await store.rows.documents.put(next('Of both'));
+        await store.rows.documents.put(next('Of both'));
+        assert.deepEqual(await goals(), [['Of both', undefined]]);
       });
     });
 

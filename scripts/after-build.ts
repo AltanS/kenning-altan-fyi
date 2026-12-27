@@ -9,13 +9,15 @@
  *                               the route with its policy
  *   build/shell.json            its digest, the hashes of its inline scripts, the
  *                               app paths and the stamp of the build
+ *   build/door.html             the document of a door, also outside: its policy depends on
+ *                               its address
  *   build/client/precache.json  the files the service worker keeps
  *   build/client/sw.js          gets the same facts written in
  */
 import { existsSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join, resolve, sep } from 'node:path';
 
-import { describeShell, type ShellFile } from '#app/lib/shell/shell-file';
+import { describeShell, doorDocument, gateFileOf, type ShellFile } from '#app/lib/shell/shell-file';
 import {
   choosePrecachedFiles,
   fillServiceWorker,
@@ -60,7 +62,9 @@ for (const { path, bytes } of tooLarge) {
 }
 
 const shell = describeShell({ html, files: assets });
-writeFileSync(workerPath, fillServiceWorker({ source: workerSource, shell }), 'utf8');
+const door = doorDocument(gateFileOf(assets));
+writeFileSync(join(BUILD_DIRECTORY, 'door.html'), door, 'utf8');
+writeFileSync(workerPath, fillServiceWorker({ source: workerSource, shell, doorDocument: door }), 'utf8');
 writeJson(join(CLIENT_DIRECTORY, 'precache.json'), { version: 1, stamp: shell.stamp, assets } satisfies PrecacheManifest);
 writeJson(join(BUILD_DIRECTORY, 'shell.json'), shell);
 writeFileSync(join(BUILD_DIRECTORY, 'shell.html'), html, 'utf8');

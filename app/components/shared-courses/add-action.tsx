@@ -7,36 +7,14 @@ import { toast } from 'sonner';
 import { Link } from '#app/components/link';
 import { Button } from '#app/components/ui/button';
 import { useEffectiveUserId } from '#app/hooks/use-effective-user-id';
-import { originOfOwn, type CourseOrigin } from '#app/lib/own-course/course-row';
 import { coursesClient } from '#app/lib/shared-courses/client';
 import type { OwnCourse } from '#app/lib/own-course/format';
-import type { Shelf, ShelfCourse } from '#app/lib/own-course/shelf';
-import { exerciseChanges, hereOf } from '#app/lib/shared-courses/course-facts';
+import { exerciseChanges } from '#app/lib/shared-courses/course-facts';
+import { takeCourse, type Standing } from '#app/lib/shared-courses/standing';
 import { madeCoursePath } from '#app/lib/own-course/addresses';
 import { reportError } from '#app/lib/report-error';
 import { useShelf } from './hooks';
 import { MAIN_BUTTON } from './parts';
-
-export interface Taking {
-  shelf: Shelf;
-  course: OwnCourse;
-  here: ShelfCourse | null;
-  /** The account that reads this shared it itself. */
-  isOwn: boolean;
-}
-
-/**
- * Puts the course on the shelf, or in the place of the older one here. A course here from elsewhere keeps its origin.
- * A course that the reader shared comes back as their own, so they can go on with it.
- */
-export async function takeCourse({ shelf, course, here, isOwn }: Taking): Promise<void> {
-  const origin: CourseOrigin = isOwn ? originOfOwn(course) : { from: 'community', version: course.version };
-  if (here === null) {
-    await shelf.save({ course, origin });
-    return;
-  }
-  await shelf.replace({ course, ...(here.origin.from === 'community' && { origin }) });
-}
 
 /** Throws when the server cannot say: a course of the reader's own must not be saved as one of somebody else. */
 async function isSharedBy(userId: number, courseId: string): Promise<boolean> {
@@ -45,19 +23,19 @@ async function isSharedBy(userId: number, courseId: string): Promise<boolean> {
   return answer.value.some(({ id }) => id === courseId);
 }
 
-export function AddAction({ course, here }: { course: OwnCourse; here: ShelfCourse | null }) {
+export function AddAction({ course, standing }: { course: OwnCourse; standing: Standing }) {
   const { t } = useTranslation('shared');
   const shelf = useShelf();
   const userId = useEffectiveUserId();
   const [isBusy, setIsBusy] = useState(false);
-  const standing = hereOf({ local: here?.course.version ?? null, offered: course.version });
+  const isNew = standing.kind === 'absent' || standing.kind === 'other';
 
   async function take(): Promise<void> {
     setIsBusy(true);
     try {
       const isOwn = userId !== null && (await isSharedBy(userId, course.id));
-      await takeCourse({ shelf, course, here, isOwn });
-      toast(t('added'));
+      const saved = await takeCourse({ shelf, course, standing, isOwn });
+      toast(t(saved === 'added-as-copy' ? 'addedCopy' : 'added'));
     } catch (cause) {
       reportError(cause, { operation: 'shared-course', step: 'add' });
       toast(t('addFailed'));
@@ -67,26 +45,27 @@ export function AddAction({ course, here }: { course: OwnCourse; here: ShelfCour
   }
 
   const open = (
-    <Link to={madeCoursePath(course.id)}>{t('open')}</Link>
+    <Link to={madeCoursePath(standing.kind === 'here' ? standing.id : course.id)}>{t('open')}</Link>
   );
   return (
     <div className="mt-5 border-b border-foreground pb-6">
-      {standing === 'older' && here !== null && (
+      {standing.kind === 'older' && (
         <div className="mb-4 grid grid-cols-[1.25rem_1fr] gap-x-3 border-y py-3.5">
           <RefreshCw aria-hidden="true" className="mt-0.5 size-4" />
           <div className="text-sm">
             <p className="font-semibold">{t('updateTitle')}</p>
-            <p className="mt-1 text-muted-foreground">{t('updateBody', { ...exerciseChanges({ from: here.course, to: course }) })}</p>
+            <p className="mt-1 text-muted-foreground">{t('updateBody', { ...exerciseChanges({ from: standing.local.course, to: course }) })}</p>
           </div>
         </div>
       )}
+      {standing.kind === 'other' && <p className="mb-4 max-w-[60ch] text-sm">{t('otherHere')}</p>}
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-        {standing === 'absent' && (
+        {isNew && (
           <Button className={MAIN_BUTTON} pending={isBusy} onClick={() => void take()}>
             {t('add')}
           </Button>
         )}
-        {standing === 'older' && (
+        {standing.kind === 'older' && (
           <>
             <Button className={MAIN_BUTTON} pending={isBusy} onClick={() => void take()}>
               {t('updateTake')}
@@ -96,7 +75,7 @@ export function AddAction({ course, here }: { course: OwnCourse; here: ShelfCour
             </Button>
           </>
         )}
-        {standing === 'same' && (
+        {standing.kind === 'here' && (
           <>
             <Button asChild className="h-11 flex-1 sm:flex-none sm:px-5">
               {open}
@@ -107,7 +86,7 @@ export function AddAction({ course, here }: { course: OwnCourse; here: ShelfCour
             </span>
           </>
         )}
-        {standing === 'absent' && <p className="text-sm text-muted-foreground">{t('privacy')}</p>}
+        {isNew && <p className="text-sm text-muted-foreground">{t('privacy')}</p>}
       </div>
     </div>
   );

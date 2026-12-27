@@ -17,11 +17,14 @@ import { ALL, readFilters, withFilter, type LearnerDefaults } from '#app/lib/sha
 import { MAKE_PATH, madeCoursePath } from '#app/lib/own-course/addresses';
 import type { ShelfEntry } from '#app/lib/own-course/shelf';
 import { MINE_PATH } from '#app/lib/shared-courses/paths';
+import { standingsOf, type CardStanding, type Standing } from '#app/lib/shared-courses/standing';
 import { useEffectiveUserId } from '#app/hooks/use-effective-user-id';
 import { useRequest, useShelf } from './hooks';
 import { FiltersBar, type FilterName } from './list-filters-bar';
 import { ListRow } from './list-row';
 import { Notice } from './parts';
+
+const NONE: CardStanding[] = [];
 
 export function ListScreen() {
   const { t } = useTranslation('shared');
@@ -75,12 +78,13 @@ function Results({ list, query, onSet }: { list: CourseList; query: CourseQuery;
   const { t } = useTranslation('shared');
   const shelf = useShelf();
   const here = useLive(useCallback(() => shelf.list(), [shelf]), null);
+  const standings = useLive(useCallback(() => standingsOf(shelf, list.courses), [shelf, list.courses]), NONE);
   if (list.courses.length === 0 && list.page === 1) {
     if (here === null) return <ContentLoading />;
     const own = here.courses.filter(({ origin }) => origin.from !== 'community');
     return <Empty query={query} own={own} onAllLanguages={() => onSet('lang', ALL)} />;
   }
-  const versionOf = (id: string): number | null => here?.courses.find((course) => course.id === id)?.version ?? null;
+  const kindOf = (id: string): Standing['kind'] => standings.find((standing) => standing.id === id)?.kind ?? 'absent';
   return (
     <section className="mt-7">
       <h3 className="mb-2 text-sm font-semibold">
@@ -88,7 +92,7 @@ function Results({ list, query, onSet }: { list: CourseList; query: CourseQuery;
       </h3>
       <ul className="border-t">
         {list.courses.map((card) => (
-          <ListRow key={card.id} card={card} localVersion={versionOf(card.id)} />
+          <ListRow key={card.id} card={card} standing={kindOf(card.id)} />
         ))}
       </ul>
       {list.pages > 1 && (
