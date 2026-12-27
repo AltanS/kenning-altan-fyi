@@ -5,10 +5,12 @@ import type { LanguageContent } from '#app/components/practice/content/language-
 import { startCourse } from '#app/components/practice/learner/profile-writes';
 import { planLineTexts, type PlanLineText } from '#app/components/practice/plan/plan-lines';
 import { readPlan, type PlanPage } from '#app/components/practice/plan/read-plan';
+import { endSession } from '#app/components/practice/session/end-session';
 import { SLOT } from '#app/components/practice/text/fill';
 import { planHeadline } from '#app/components/practice/text/plan-headline';
+import { practiceStates, readPractice } from '#app/lib/page/practice-mark';
 import type { Store } from '#app/lib/store/ports';
-import { skillKey, type StepReason } from '#app/lib/tutor/types';
+import { skillKey, type StepReason, type Today } from '#app/lib/tutor/types';
 import { answer } from '../tutor/events';
 import { content, copy, NOW, plannerFor, storeWith, TODAY, unit, word, wordKeyOf } from './helpers';
 
@@ -69,15 +71,7 @@ describe('the five states of the day', () => {
   });
 
   it('is done after the finished plan, and counts tomorrow', async () => {
-    const store = await withDueWords();
-    for (const lemma of LEMMAS)
-      await store.reviews.append(
-        answer({ id: `again-${lemma}`, itemKey: wordKeyOf(lemma), day: TODAY, rating: 'again' }),
-      );
-    // A finished plan has had the second try of each miss too.
-    for (const lemma of LEMMAS)
-      await store.reviews.append(answer({ id: `second-${lemma}`, itemKey: wordKeyOf(lemma), day: TODAY, retry: true }));
-    const { page } = await read(store);
+    const { page } = await read(await missedDay());
     assert.equal(page.today.card.state, 'done');
     assert.deepEqual(page.dueTomorrow, { words: 3, rules: 0 });
   });
@@ -89,6 +83,76 @@ describe('the five states of the day', () => {
     const { page } = await read(store);
     assert.equal(page.today.card.state, 'quiet');
     assert.deepEqual(page.next, { day: card?.dueDay, hasWords: true });
+  });
+});
+
+/** Every due word was missed once and then known. */
+async function missedDay(): Promise<Store> {
+  const store = await withDueWords();
+  for (const lemma of LEMMAS)
+    await store.reviews.append(
+      answer({ id: `again-${lemma}`, itemKey: wordKeyOf(lemma), day: TODAY, rating: 'again' }),
+    );
+  // A finished plan has had the second try of each miss too.
+  for (const lemma of LEMMAS)
+    await store.reviews.append(answer({ id: `second-${lemma}`, itemKey: wordKeyOf(lemma), day: TODAY, retry: true }));
+  return store;
+}
+
+/** The words that Saved calls "Comes back tomorrow". */
+async function savedForTomorrow(store: Store): Promise<number> {
+  const rows = await store.rows.items.list();
+  const { planToday } = plannerFor(store);
+  const states = await practiceStates({ rows, cards: await readPractice(store, rows), planToday, now: NOW });
+  return [...states.values()].filter((state) => state.state === 'in' && state.inDays === 1).length;
+}
+
+describe('what Practice says about tomorrow', () => {
+  /** The day is done, and four words were looked up after it. */
+  async function doneWithNewWords(): Promise<Store> {
+    const store = await missedDay();
+    for (const lemma of ['nehir', 'ekmek', 'su', 'ev'])
+      await store.rows.items.put(word(lemma, { addedAt: NOW, lastLookupAt: NOW }));
+    return store;
+  }
+
+  it('counts the new words of tomorrow too, as many as Saved names', async () => {
+    const store = await doneWithNewWords();
+    const { page } = await read(store);
+    assert.equal(page.today.card.state, 'done');
+    assert.equal(await savedForTomorrow(store), 7);
+    assert.deepEqual(page.dueTomorrow, { words: 7, rules: 0 });
+  });
+
+  it('is the same at the end of the session', async () => {
+    const store = await doneWithNewWords();
+    const planner = plannerFor(store);
+    const { tomorrow } = await endSession({ store, planner, before: new Map(), itemKeys: [], now: NOW });
+    assert.deepEqual(tomorrow, (await read(store)).page.dueTomorrow);
+  });
+
+  it('leaves out what today still holds, as Saved does, when the end comes before the day is done', async () => {
+    const store = await storeWith({ words: LEMMAS.map((lemma) => word(lemma)) });
+    const planner = plannerFor(store);
+    assert.equal((await planner.planToday(NOW)).full.steps.length > 0, true);
+    const { tomorrow } = await endSession({ store, planner, before: new Map(), itemKeys: [], now: NOW });
+    assert.equal(await savedForTomorrow(store), 0);
+    assert.deepEqual(tomorrow, { words: 0, rules: 0 });
+  });
+
+  it('is the next day on a quiet day when only new words wait for it', async () => {
+    const store = await withDueWords();
+    const { today } = (await read(store)).page;
+    const quiet: Today = { ...today, card: { ...today.card, state: 'quiet' }, full: { ...today.full, steps: [] } };
+    const step = { kind: 'meet-word', itemKey: wordKeyOf('nehir') } as const;
+    const withNew: Today = { ...today, full: { ...today.full, steps: [step] } };
+    const nextOn = async (tomorrow: Today) => {
+      const planner = { planToday: async (at: number) => (at === NOW ? quiet : tomorrow) };
+      const page = await readPlan(store, { planner, content: content(), profile: null, glossLang: 'en', now: NOW });
+      return page.next;
+    };
+    assert.deepEqual(await nextOn(withNew), { day: TODAY + 1, hasWords: true });
+    assert.equal(await nextOn(quiet), null);
   });
 });
 

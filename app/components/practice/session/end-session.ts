@@ -1,11 +1,8 @@
 /** The two facts of the end card, and the mark that the day is done. */
 import type { Store } from '#app/lib/store/ports';
-import { langOfKey } from '#app/lib/tutor/plan/item-key';
 import type { Planner } from '#app/lib/tutor/today/create-planner';
 import { SAFE_STABILITY_DAYS, type Card } from '#app/lib/tutor/types';
-import type { LanguageContent } from '../content/language-content';
-import type { LearnerSetup } from '../learner/learner-setup';
-import { waitingKeys } from '../learner/word-meaning';
+import { readTomorrow } from '../plan/tomorrow';
 import type { WordsAndRules } from '../text/count-text';
 
 export interface EndFacts {
@@ -28,36 +25,9 @@ export function newlySafe(before: ReadonlyMap<string, Card>, after: ReadonlyMap<
   ).length;
 }
 
-const ALL = 100_000;
-
-export interface DueInput {
-  content: LanguageContent;
-  glossLang: LearnerSetup['glossLang'];
-}
-
-/** True for the cards of this language that can be asked now. */
-export async function countedCards(
-  store: Pick<Store, 'rows'>,
-  { content, glossLang }: DueInput,
-): Promise<(card: Card) => boolean> {
-  const waiting = waitingKeys(await store.rows.items.list(), { content, glossLang });
-  return ({ itemKey }) => langOfKey(itemKey) === content.lang && !waiting.has(itemKey);
-}
-
-/** Cards of this language that are due by `day`. */
-export async function countDueBy(
-  store: Pick<Store, 'cards' | 'rows'>,
-  { day, ...input }: DueInput & { day: number },
-): Promise<WordsAndRules> {
-  const due = (await store.cards.due(day, ALL)).filter(await countedCards(store, input));
-  const words = due.filter((card) => card.kind === 'word').length;
-  return { words, rules: due.length - words };
-}
-
-export interface EndInput extends DueInput {
+export interface EndInput {
   store: Store;
   planner: Pick<Planner, 'planToday'>;
-  day: number;
   /** The cards as they were when the session started. */
   before: ReadonlyMap<string, Card>;
   /** What was answered in the session. */
@@ -65,23 +35,14 @@ export interface EndInput extends DueInput {
   now: number;
 }
 
-export async function endSession({
-  store,
-  planner,
-  content,
-  glossLang,
-  day,
-  before,
-  itemKeys,
-  now,
-}: EndInput): Promise<EndFacts> {
+export async function endSession({ store, planner, before, itemKeys, now }: EndInput): Promise<EndFacts> {
   const cards = await store.cards.getMany([...new Set(itemKeys)]);
   const after = new Map(cards.flatMap((card) => (card === null ? [] : [[card.itemKey, card] as const])));
-  const next = await planner.planToday(now);
+  const today = await planner.planToday(now);
   return {
     safeNow: newlySafe(before, after),
-    tomorrow: await countDueBy(store, { day: day + 1, content, glossLang }),
-    hasMore: next.full.steps.length > 0,
+    tomorrow: await readTomorrow(planner, { today, now }),
+    hasMore: today.full.steps.length > 0,
     hasPage: (await store.rows.history.list()).length > 0,
   };
 }

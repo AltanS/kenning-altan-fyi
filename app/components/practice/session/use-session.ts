@@ -134,9 +134,6 @@ export function useSession({ started, content, setup }: SessionInput): Session {
         await endSession({
           store,
           planner,
-          content,
-          glossLang: setup.glossLang,
-          day: started.day,
           before: started.cards,
           itemKeys,
           now: readClock().now,

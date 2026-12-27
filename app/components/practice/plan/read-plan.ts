@@ -1,13 +1,15 @@
 /** Everything the page for today shows, read from the store in one go. */
 import type { Store } from '#app/lib/store/ports';
+import { langOfKey } from '#app/lib/tutor/plan/item-key';
 import type { Planner } from '#app/lib/tutor/today/create-planner';
 import { skillKey, type Card, type Scene, type Today } from '#app/lib/tutor/types';
 import { coursePackOf, type LanguageContent } from '../content/language-content';
 import { unitStates, type UnitRow } from '../course/unit-states';
 import type { LearnerSetup } from '../learner/learner-setup';
-import { countDueBy, countedCards } from '../session/end-session';
+import { waitingKeys } from '../learner/word-meaning';
 import { lemmaOfKey } from '../session/word-view';
 import type { WordsAndRules } from '../text/count-text';
+import { readTomorrow } from './tomorrow';
 
 /** The next day on which something comes back. */
 export interface NextDue {
@@ -21,6 +23,7 @@ export interface PlanPage {
   units: UnitRow[];
   /** Scenes whose unit the learner has met. */
   scenes: Scene[];
+  /** What the plan of tomorrow holds, its new words too. */
   dueTomorrow: WordsAndRules;
   next: NextDue | null;
   /** The words that are new today, by name. Empty when one of them was met already: then its name is an answer. */
@@ -37,11 +40,30 @@ export interface ReadPlanInput {
 
 const LOOK_AHEAD_DAYS = 365;
 
-function nextDue(cards: readonly Card[]): NextDue | null {
-  const own = cards.toSorted((a, b) => a.dueDay - b.dueDay);
-  const [first] = own;
-  if (first === undefined) return null;
-  return { day: first.dueDay, hasWords: own.some((card) => card.dueDay === first.dueDay && card.kind === 'word') };
+/** True for the cards of this language that can be asked now. */
+async function countedCards(
+  store: Pick<Store, 'rows'>,
+  { content, glossLang }: Pick<ReadPlanInput, 'content' | 'glossLang'>,
+): Promise<(card: Card) => boolean> {
+  const waiting = waitingKeys(await store.rows.items.list(), { content, glossLang });
+  return ({ itemKey }) => langOfKey(itemKey) === content.lang && !waiting.has(itemKey);
+}
+
+interface NextInput {
+  /** What the plan of tomorrow holds. */
+  tomorrow: WordsAndRules;
+  today: number;
+  /** The cards that can be asked, by any day. */
+  cards: readonly Card[];
+}
+
+/** Tomorrow when its plan holds something, also when that is a new word without a card. Else the next card. */
+function nextDue({ tomorrow, today, cards }: NextInput): NextDue | null {
+  if (tomorrow.words + tomorrow.rules > 0) return { day: today + 1, hasWords: tomorrow.words > 0 };
+  const later = cards.filter((card) => card.dueDay > today + 1);
+  if (later.length === 0) return null;
+  const day = Math.min(...later.map((card) => card.dueDay));
+  return { day, hasWords: later.some((card) => card.dueDay === day && card.kind === 'word') };
 }
 
 /** The cards of the units, for the course list. */
@@ -81,7 +103,7 @@ export async function readPlan(
   const [units, upcoming, dueTomorrow, isCounted, newWords] = await Promise.all([
     readUnits(store, { content, profile }),
     store.cards.upcoming(day + 1, day + LOOK_AHEAD_DAYS),
-    countDueBy(store, { day: day + 1, content, glossLang }),
+    readTomorrow(planner, { today, now }),
     countedCards(store, { content, glossLang }),
     readNewWords(store, { today, content, glossLang }),
   ]);
@@ -93,7 +115,7 @@ export async function readPlan(
     units,
     scenes: (coursePackOf(content)?.scenes ?? []).filter((scene) => met.has(scene.after)),
     dueTomorrow,
-    next: nextDue(upcoming.filter(isCounted)),
+    next: nextDue({ tomorrow: dueTomorrow, today: day, cards: upcoming.filter(isCounted) }),
     newWords,
   };
 }

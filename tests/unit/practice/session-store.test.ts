@@ -139,9 +139,6 @@ describe('a session of one unit', () => {
     await endSession({
       store,
       planner: plannerFor(store),
-      content: content(),
-      glossLang: 'en',
-      day: TODAY,
       before: started.cards,
       itemKeys: [],
       now: NOW,
@@ -220,9 +217,6 @@ describe('the end card', () => {
     const facts = await endSession({
       store,
       planner: plannerFor(store),
-      content: content(),
-      glossLang: 'en',
-      day: TODAY,
       before: started.cards,
       itemKeys: [itemKey, wordKeyOf('kitap')],
       now: NOW,
@@ -235,9 +229,6 @@ describe('the end card', () => {
     const second = await endSession({
       store,
       planner: plannerFor(store),
-      content: content(),
-      glossLang: 'en',
-      day: TODAY,
       before: after,
       itemKeys: [itemKey],
       now: NOW,
@@ -250,9 +241,6 @@ describe('the end card', () => {
     const end = {
       store,
       planner: plannerFor(store),
-      content: content(),
-      glossLang: 'en',
-      day: TODAY,
       before: new Map(),
       itemKeys: [],
       now: NOW,
