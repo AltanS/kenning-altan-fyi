@@ -10,7 +10,7 @@ import { sentenceParts, type PartsInput } from '#app/lib/ai/tutor/moves/sentence
 import { markOf, requestOf, type MoveDeps } from '#app/lib/ai/tutor/run-move';
 import type { Lang } from '#app/lib/lang';
 
-export interface NoteMoveDeps extends Pick<MoveDeps, 'port' | 'standing'> {
+export interface NoteMoveDeps extends Pick<MoveDeps, 'port' | 'info'> {
   model: () => Promise<TutorModel | null>;
 }
 
@@ -49,7 +49,7 @@ export function createSentenceParts(deps: NoteMoveDeps) {
       const [words = '', text = ''] = line.split(' = ');
       return { kind: 'part', words: [words], text };
     });
-    return { state: 'ok', value, mark: markOf({ model, move: 'sentence-parts', lang, standing: deps.standing }) };
+    return { state: 'ok', value, mark: markOf({ model, move: 'sentence-parts', lang, info: deps.info }) };
   };
 }
 
@@ -74,6 +74,6 @@ export function createExamples(deps: NoteMoveDeps) {
     const checked = exampleLines({ answer: answer.text, lang, phrase: phrase.pattern, own });
     if (!checked.ok) return { state: 'refused', failure: checked.failure };
     const value = checked.text.split('\n').map((text): SentenceNote => ({ kind: 'example', words: [phrase.text], text }));
-    return { state: 'ok', value, mark: markOf({ model, move: 'more-examples', lang, standing: deps.standing }) };
+    return { state: 'ok', value, mark: markOf({ model, move: 'more-examples', lang, info: deps.info }) };
   };
 }

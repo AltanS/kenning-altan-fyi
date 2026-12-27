@@ -5,8 +5,9 @@ import { describe, it } from 'node:test';
 import { LETTERS_PER_TOKEN, packContext, type Suggestion, type TutorAnchor, type TutorModel } from '#app/lib/ai/tutor/contracts';
 import type { CheckText } from '#app/lib/ai/tutor/check';
 import type { TutorContent } from '#app/lib/ai/tutor/content';
-import { keepTutorNote, readTutorNote } from '#app/lib/ai/tutor/notes';
+import { createTutorNotes, readTutorNote } from '#app/lib/ai/tutor/notes';
 import { createPracticeDoor } from '#app/lib/ai/tutor/practice-door';
+import { whomOf } from '#app/lib/ai/tutor/model';
 import { createTutor } from '#app/lib/ai/tutor/tutor';
 import { createReadLearnerCard } from '#app/lib/ai/tutor/learner-card';
 import { createReadWeek } from '#app/lib/ai/tutor/week';
@@ -24,7 +25,7 @@ const MISS = { kind: 'miss', lang: 'tr', itemKey: skillKey('tr', UNIT.id), exerc
 
 const modelOf = (cls: keyof typeof FAKE_MODELS): TutorModel => {
   const { ref, connection } = FAKE_MODELS[cls];
-  return { ref, provider: connection.provider, place: connection.place, label: ref.model, cls, family: cls };
+  return { ref, provider: connection.provider, place: connection.place, name: connection.label, label: ref.model, cls, family: cls };
 };
 
 function miss(n: number, more: Partial<AnswerEvent> = {}): AnswerEvent {
@@ -66,7 +67,8 @@ async function tutorWith({ script = [], cls = 'middle', check = () => null, stor
     content: CONTENT,
     port,
     check,
-    standing: () => 'untested',
+    info: ({ family, lang }) => ({ standing: 'untested', family, lang, samples: null, wrong: null, misfit: null, readBy: null }),
+    slotText: ({ key }) => key,
     model: async () => modelOf(cls),
     talk: { secondLook: async () => ({ state: 'no-model' }), openTalk: async () => null },
     wishText: ({ key, values }) => key + ' ' + values.title,
@@ -93,8 +95,8 @@ describe('what the tutor knows', () => {
 describe('the written voice', () => {
   it('answers a rule and a miss with no model', async () => {
     const { tutor, port } = await tutorWith();
-    assert.deepEqual((await tutor.written({ kind: 'rule', lang: 'tr', unitId: UNIT.id })).map((block) => block.text), ['The goal takes -e or -a.', 'Where to? Dative.', 'eve = home']);
-    assert.deepEqual(await tutor.written(MISS), [{ kind: 'written', from: 'error-tag', text: TAG.say.en }]);
+    assert.deepEqual((await tutor.written({ kind: 'rule', lang: 'tr', unitId: UNIT.id })).map((block) => block.text), ['The goal takes -e or -a.', 'Where to? Dative.', '{ev|e|} = home']);
+    assert.deepEqual(await tutor.written(MISS), [{ kind: 'written', from: 'error-tag', text: TAG.say.en, unitId: UNIT.id }]);
     assert.deepEqual(await tutor.written({ kind: 'free', lang: 'tr', topic: null }), []);
     assert.equal(port.asked.length, 0);
   });
@@ -160,9 +162,27 @@ describe('the model voice', () => {
     await assert.rejects(tutor.ask(MISS, { question: 'x'.repeat(301) }), /300/u);
   });
 
+  it('puts the quoted words in braces and drops signs of the model, on the page and in the value', async () => {
+    const { tutor, port } = await tutorWith({ script: [{ text: 'Say “eve” and "ev|de|" here. It\'s {not} a meaning ("home").' }, { text: 'Again.' }] });
+    const answer = await tutor.ask(MISS, { question: null });
+    assert.equal(answer.state === 'ok' && answer.value, 'Say {eve} and {evde} here. It\'s not a meaning ("home").');
+    await tutor.ask(MISS, { question: null });
+    assert.match(port.asked[1]?.request.messages[1]?.content ?? '', /^Say "eve" and "evde" here/u);
+  });
+
   it('writes a wish for the maker from the rule of the screen', async () => {
     const { tutor } = await tutorWith();
     assert.deepEqual(await tutor.courseWish(MISS), { request: 'tutor:wish.miss Unit title 1', lang: 'tr', explainIn: 'en', level: 'A1' });
+  });
+});
+
+describe('whom the words go to', () => {
+  it('names the provider, the maker behind OpenRouter, a typed host, and nobody for the device', () => {
+    const { middle, small } = FAKE_MODELS;
+    assert.equal(whomOf(middle.connection, 'anthropic/claude-sonnet-5.6'), 'OpenRouter and Anthropic');
+    assert.equal(whomOf(middle.connection, 'some-model'), 'OpenRouter');
+    assert.equal(whomOf({ ...middle.connection, provider: 'custom', place: 'address', baseUrl: 'https://ai.example.org/v1' }, 'x'), 'ai.example.org');
+    assert.equal(whomOf(small.connection, small.ref.model), null);
   });
 });
 
@@ -220,9 +240,14 @@ describe('the one way into practice', () => {
 describe('a kept note', () => {
   it('is one document of kind tutor-note, without what the learner typed', async () => {
     const store = await storeWith();
-    const row = await keepTutorNote(store, { body: { schema: 1, anchor: MISS, question: null, blocks: [], talk: null }, title: 'eve', explainIn: 'en', now: NOW });
+    const notes = createTutorNotes({ store, now: () => NOW });
+    const { id } = await notes.keep({ schema: 1, anchor: MISS, question: null, blocks: [], talk: null });
+    const row = await store.rows.documents.get(id);
+    assert.ok(row);
     assert.equal(row.kind, 'tutor-note');
     assert.doesNotMatch(JSON.stringify(row), /MY-TYPED-ANSWER/u);
     assert.equal(readTutorNote(row)?.anchor.kind, 'miss');
+    await notes.remove(id);
+    assert.equal(await store.rows.documents.get(id), null);
   });
 });

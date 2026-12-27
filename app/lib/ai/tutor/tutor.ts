@@ -7,6 +7,7 @@ import { styleOf, type AskStyle, type TutorMove } from '#app/lib/ai/tutor/ask-ta
 import type { TutorReading } from '#app/lib/ai/tutor/content';
 import { packContext, type AskOptions, type LearnerCard, type Tutor, type TutorAnchor, type TutorModel } from '#app/lib/ai/tutor/contracts';
 import { createCourseWish, type WishText } from '#app/lib/ai/tutor/course-wish';
+import { bracesToQuotes } from '#app/lib/ai/tutor/marked-text';
 import { createReadLearnerCard } from '#app/lib/ai/tutor/learner-card';
 import { askRule } from '#app/lib/ai/tutor/moves/ask-rule';
 import { askSentence } from '#app/lib/ai/tutor/moves/ask-sentence';
@@ -16,12 +17,13 @@ import type { AskInput, Prompt } from '#app/lib/ai/tutor/moves/move';
 import { weekLesson } from '#app/lib/ai/tutor/moves/week-lesson';
 import { runMove, type MoveDeps } from '#app/lib/ai/tutor/run-move';
 import { createReadWeek } from '#app/lib/ai/tutor/week';
-import { createWritten } from '#app/lib/ai/tutor/written';
+import { createWritten, type WrittenDeps } from '#app/lib/ai/tutor/written';
 
 export interface TutorDeps extends TutorReading, MoveDeps {
   model: () => Promise<TutorModel | null>;
   talk: Pick<Tutor, 'secondLook' | 'openTalk'>;
   wishText: (wish: WishText) => string;
+  slotText: WrittenDeps['slotText'];
   now?: () => number;
 }
 
@@ -85,12 +87,13 @@ export function createTutor(deps: TutorDeps): Tutor {
     const prompt = promptFor(anchor, { style, lang, explainIn, level, facts, question: asked, history: history.of(anchor, style) });
     const answer = await runMove(deps, { move, model, style, prompt, lang, explainIn, facts, onSentence, signal });
     // The facts are left out of the history: every question brings them again.
-    if (answer.state === 'ok') history.add(anchor, [{ role: 'user', content: asked ?? 'What should I know about this?' }, { role: 'assistant', content: answer.value }]);
+    if (answer.state === 'ok') history.add(anchor, [{ role: 'user', content: asked ?? 'What should I know about this?' }, { role: 'assistant', content: bracesToQuotes(answer.value) }]);
     return answer;
   }
 
   return {
     model: deps.model,
+    infoOf: deps.info,
     written: createWritten({ ...deps, readWeek: week, now }),
     ask,
     secondLook: deps.talk.secondLook,

@@ -1,8 +1,9 @@
 /** One question of a written move: ask, check sentence by sentence, try once more, and mark what may be shown. */
 import type { ModelPort, ModelRef } from '#app/lib/ai/model/port';
-import type { AskStyle, GuardName, Standing, TutorMove } from '#app/lib/ai/tutor/ask-table';
+import type { AskStyle, GuardName, TutorMove } from '#app/lib/ai/tutor/ask-table';
 import type { CheckText } from '#app/lib/ai/tutor/check';
-import type { ModelMark, TutorAnswer, TutorModel } from '#app/lib/ai/tutor/contracts';
+import type { ModelMark, Tutor, TutorAnswer, TutorModel } from '#app/lib/ai/tutor/contracts';
+import { quotedToBraces, unmarked } from '#app/lib/ai/tutor/marked-text';
 import type { Prompt } from '#app/lib/ai/tutor/moves/move';
 import type { ExplainLang, Lang } from '#app/lib/lang';
 
@@ -10,7 +11,7 @@ export interface MoveDeps {
   port: ModelPort;
   check: CheckText;
   /** From the test results, for the mark under the answer. */
-  standing: (input: { move: TutorMove; family: string; lang: Lang }) => Standing;
+  info: Tutor['infoOf'];
 }
 
 export interface MoveRun {
@@ -25,9 +26,9 @@ export interface MoveRun {
   signal?: AbortSignal;
 }
 
-export function markOf({ model, move, lang, standing }: { model: TutorModel; move: TutorMove; lang: Lang; standing: MoveDeps['standing'] }): ModelMark {
-  const { ref, provider, place, family, cls } = model;
-  return { model: ref.model, provider, place, family, cls, standing: standing({ move, family, lang }) };
+export function markOf({ model, move, lang, info }: { model: TutorModel; move: TutorMove; lang: Lang; info: MoveDeps['info'] }): ModelMark {
+  const { ref, name, provider, place, family, cls } = model;
+  return { model: ref.model, name, provider, place, family, cls, standing: info({ family, cls, move, lang }).standing };
 }
 
 /** The same request for every move, so that no move forgets the thinking or the limit of its row. */
@@ -51,14 +52,19 @@ async function attemptOnce(deps: MoveDeps, run: MoveRun, { ref, temperature }: A
   let streamed = '';
   let seen = 0;
   let shown = '';
+  let marked = '';
   let failure: GuardName | null = null;
 
   const show = (sentence: string): void => {
-    const text = shown + sentence;
-    failure ??= check({ move, guards: style.guards, text: text.trim(), sentence: sentence.trim(), lang, explainIn: run.explainIn, facts: run.facts });
+    // The guards read what the model wrote, without signs of ours, and before our braces would look like markup.
+    const plainSentence = unmarked(sentence);
+    const text = shown + plainSentence;
+    failure ??= check({ move, guards: style.guards, text: text.trim(), sentence: plainSentence.trim(), lang, explainIn: run.explainIn, facts: run.facts });
     if (failure !== null) return stop.abort();
     shown = text;
-    if (sentence.trim() !== '') onSentence?.(sentence.trim());
+    const written = quotedToBraces(plainSentence);
+    marked += written;
+    if (written.trim() !== '') onSentence?.(written.trim());
   };
   /** Every sentence but the last one is whole: the last can still grow. */
   const onDelta = (chunk: string): void => {
@@ -82,7 +88,7 @@ async function attemptOnce(deps: MoveDeps, run: MoveRun, { ref, temperature }: A
     }
     if (failure === null && shown.trim() === '') return result.finish === 'length' ? { state: 'problem', problem: 'cut-off' } : { state: 'retry', failure: 'empty' };
   }
-  if (failure === null) return { state: 'ok', value: shown.trim(), mark: markOf({ model: run.model, move, lang, standing: deps.standing }) };
+  if (failure === null) return { state: 'ok', value: marked.trim(), mark: markOf({ model: run.model, move, lang, info: deps.info }) };
   // Once a sentence stands on the page, a second answer would contradict it.
   return onSentence !== undefined && shown !== '' ? { state: 'refused', failure } : { state: 'retry', failure };
 }

@@ -1,9 +1,10 @@
 /** What the learner chose to keep: one document row per answer or talk. Nothing is kept without that tap. */
 import { z } from 'zod';
 
-import type { TutorNoteBody } from '#app/lib/ai/tutor/contracts';
+import type { TutorNoteBody, TutorNotes } from '#app/lib/ai/tutor/contracts';
 import { PROVIDER_IDS, PLACES } from '#app/lib/ai/model/port';
-import { LANGS, type ExplainLang } from '#app/lib/lang';
+import { readExplainLang } from '#app/lib/ai/tutor/content';
+import { LANGS } from '#app/lib/lang';
 import type { DocumentRow, Store } from '#app/lib/store/ports';
 
 const MOST_BYTES = 60_000;
@@ -23,6 +24,7 @@ const anchor = z.discriminatedUnion('kind', [
 
 const mark = z.object({
   model: z.string(),
+  name: z.string().nullable(),
   provider: z.enum(PROVIDER_IDS),
   place: z.enum(PLACES),
   family: z.string(),
@@ -36,7 +38,7 @@ const tutorNoteSchema: z.ZodType<TutorNoteBody> = z.object({
   question: z.string().nullable(),
   blocks: z.array(
     z.discriminatedUnion('kind', [
-      z.object({ kind: z.literal('written'), from: z.enum(['word-list', 'rule-card', 'error-tag', 'item-why', 'sentence-bank', 'course']), text: z.string() }),
+      z.object({ kind: z.literal('written'), from: z.enum(['word-list', 'rule-card', 'error-tag', 'item-why', 'sentence-bank', 'course']), text: z.string(), unitId: z.string().nullable() }),
       z.object({ kind: z.literal('model'), text: z.string(), mark }),
     ]),
   ),
@@ -57,31 +59,49 @@ const tutorNoteSchema: z.ZodType<TutorNoteBody> = z.object({
     .nullable(),
 });
 
-export interface KeepNoteInput {
-  /** The anchor may still carry what the learner typed: it is left out here. */
-  body: TutorNoteBody;
-  /** What the list of notes shows. */
-  title: string;
-  explainIn: ExplainLang;
-  now: number;
+/** What the list of notes shows: the question, else the thing that was asked about. */
+function titleOf({ question, anchor: about }: TutorNoteBody): string {
+  if (question !== null) return question;
+  switch (about.kind) {
+    case 'word':
+      return about.lemma;
+    case 'sentence':
+      return about.text;
+    case 'miss':
+      return about.right;
+    case 'free':
+      return about.topic ?? '';
+    case 'rule':
+    case 'scene':
+    case 'week':
+      return '';
+  }
 }
 
-export async function keepTutorNote(store: Pick<Store, 'rows'>, { body, title, explainIn, now }: KeepNoteInput): Promise<DocumentRow> {
-  const kept = tutorNoteSchema.parse(body);
-  const json = JSON.stringify(kept);
-  if (new TextEncoder().encode(json).length > MOST_BYTES) throw new Error('This is too long to keep as a note.');
-  const model = kept.blocks.find((block) => block.kind === 'model')?.mark.model;
-  const row: DocumentRow = {
-    id: crypto.randomUUID(),
-    kind: 'tutor-note',
-    at: now,
-    title,
-    from: kept.anchor.lang,
-    to: explainIn,
-    body: z.json().parse(JSON.parse(json)),
+export function createTutorNotes({ store, now = Date.now }: { store: Pick<Store, 'rows'>; now?: () => number }): TutorNotes {
+  return {
+    // The body may still carry what the learner typed: the schema drops it.
+    async keep(body) {
+      const kept = tutorNoteSchema.parse(body);
+      const json = JSON.stringify(kept);
+      if (new TextEncoder().encode(json).length > MOST_BYTES) throw new Error('This is too long to keep as a note.');
+      const model = kept.blocks.find((block) => block.kind === 'model')?.mark.model;
+      const row: DocumentRow = {
+        id: crypto.randomUUID(),
+        kind: 'tutor-note',
+        at: now(),
+        title: titleOf(kept),
+        from: kept.anchor.lang,
+        to: await readExplainLang(store),
+        body: z.json().parse(JSON.parse(json)),
+      };
+      if (model !== undefined) row.model = model;
+      return { id: (await store.rows.documents.put(row)).id };
+    },
+    async remove(id) {
+      await store.rows.documents.remove(id);
+    },
   };
-  if (model !== undefined) row.model = model;
-  return store.rows.documents.put(row);
 }
 
 /** null: a row of another kind, or a form that this build cannot read. */

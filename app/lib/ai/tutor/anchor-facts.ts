@@ -3,6 +3,7 @@ import type { Concept } from '#app/lib/dictionary/contracts';
 import type { Lexicon } from '#app/lib/dictionary/lexicon';
 import type { TutorReading } from '#app/lib/ai/tutor/content';
 import type { TutorAnchor, WeekLesson } from '#app/lib/ai/tutor/contracts';
+import { unmarked } from '#app/lib/ai/tutor/marked-text';
 import { plain, type ExplainLang, type Lang } from '#app/lib/lang';
 import { rulesInLine } from '#app/lib/page/rules-in-line';
 import type { LearnerItem } from '#app/lib/store/ports';
@@ -24,10 +25,10 @@ export async function wordOfAnchor({ store, content }: TutorReading, anchor: Anc
   return { concept, row, lexicon };
 }
 
-/** "das Schloss", and the forms with their slots, as the word list has them. */
-export function wordParts(concept: Concept, lang: Lang) {
-  const { article, lemma, forms } = concept.words[lang];
-  return { head: article === undefined ? lemma : article + ' ' + lemma, forms: Object.entries(forms).map(([slot, form]) => slot + ' ' + plain(form)) };
+/** "das Schloss": a noun stands with its article where the language has one. */
+export function headOfWord(concept: Concept, lang: Lang): string {
+  const { article, lemma } = concept.words[lang];
+  return article === undefined ? lemma : article + ' ' + lemma;
 }
 
 export interface MissFacts {
@@ -49,14 +50,14 @@ const sentenceOf = (item: ExerciseItem | null): string | null => (item !== null 
 
 async function wordLines(reading: TutorReading, anchor: AnchorOf<'word'>): Promise<string[]> {
   const { concept, row } = await wordOfAnchor(reading, anchor);
-  const lines = ['Word: ' + (concept === null ? anchor.lemma : wordParts(concept, anchor.lang).head)];
+  const lines = ['Word: ' + (concept === null ? anchor.lemma : headOfWord(concept, anchor.lang))];
   const meaning = row?.gloss || (concept === null || row === null ? '' : concept.words[row.glossLang].lemma);
   if (meaning !== '') lines.push('Meaning: ' + meaning);
   if (concept !== null) {
     const explain = await reading.store.rows.profile.list().then((rows) => rows.find((profile) => profile.kind === 'person')?.explainIn ?? 'en');
     if (meaning === '') lines.push('Meaning: ' + concept.words[explain].lemma);
     lines.push('Part of speech: ' + concept.pos);
-    const { forms } = wordParts(concept, anchor.lang);
+    const forms = Object.entries(concept.words[anchor.lang].forms).map(([slot, form]) => slot + ' ' + plain(form));
     if (forms.length > 0) lines.push('Forms: ' + forms.join('; '));
     lines.push('Example: ' + concept.example[anchor.lang]);
   }
@@ -115,7 +116,12 @@ export interface AnchorFactsInput {
   week: () => Promise<WeekLesson | null>;
 }
 
-export async function anchorLines({ reading, anchor, explainIn, week }: AnchorFactsInput): Promise<string[]> {
+/** Rule texts carry the notation of the cards, which a model is not to copy. */
+export async function anchorLines(input: AnchorFactsInput): Promise<string[]> {
+  return (await linesOfAnchor(input)).map(unmarked);
+}
+
+async function linesOfAnchor({ reading, anchor, explainIn, week }: AnchorFactsInput): Promise<string[]> {
   switch (anchor.kind) {
     case 'word':
       return wordLines(reading, anchor);

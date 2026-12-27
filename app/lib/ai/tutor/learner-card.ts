@@ -6,6 +6,7 @@ import { anchorLines } from '#app/lib/ai/tutor/anchor-facts';
 import type { TutorReading } from '#app/lib/ai/tutor/content';
 import type { ContextLine, ReadLearnerCard, ReadWeek, TutorLevel } from '#app/lib/ai/tutor/contracts';
 import { readExplainLang } from '#app/lib/ai/tutor/content';
+import { unmarked } from '#app/lib/ai/tutor/marked-text';
 import type { Lang } from '#app/lib/lang';
 import type { LearnerItem } from '#app/lib/store/ports';
 import { candidateKeys } from '#app/lib/tutor/own-words/recall-items';
@@ -73,7 +74,7 @@ export function createReadLearnerCard(deps: LearnerCardDeps): ReadLearnerCard {
     const misses = tagCounts(events, lang)
       .flatMap(([id, count]) => {
         const tag = tags.find((candidate) => candidate.id === id);
-        return tag === undefined ? [] : ['Often missed (' + count + ' times): ' + tag.say[explainIn]];
+        return tag === undefined ? [] : ['Often missed (' + count + ' times): ' + unmarked(tag.say[explainIn])];
       })
       .slice(0, MOST_TAGS);
     const words = wordsOf({ rows: items, due, now, lang });
