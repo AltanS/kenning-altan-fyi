@@ -64,6 +64,9 @@ export const planDraft = z.strictObject({
   ).describe('1 to 4 parts. Each one teaches one thing and builds on the ones before.'),
 });
 
+/** A course without parts and a "no" without a reason are no answer that a screen could show, so they are asked for again. */
+export const planAnswer = planDraft.refine((plan) => (plan.answer === 'course' ? plan.parts.length > 0 : Boolean(plan.reply?.trim())), 'the answer does not fit the rest of the plan');
+
 export const partDraft = z.strictObject({
   rule: z.strictObject({
     short: said('The rule in one sentence, 110 characters or fewer.'),

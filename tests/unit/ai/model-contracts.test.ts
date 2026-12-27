@@ -139,9 +139,9 @@ describe('the model files of a device', () => {
 describe('what one call of the course maker counts for', () => {
   const PRICE = { prompt: 1e-6, completion: 2e-6 };
 
-  it('is paid for a cut answer, which is asked once more', () => {
+  it('is paid for a cut answer, which the run still reads', () => {
     const cut: AskResult = { ok: true, text: '{', finish: 'length', usage: { inputTokens: 1000, outputTokens: 2000, usd: null, usdFrom: 'computed' }, schemaLevel: 'strict', model: 'm', ms: { first: 1, total: 2 } };
-    assert.deepEqual(makerAnswerOf(cut, { price: PRICE, reservedUsd: 1 }), { ok: false, problem: 'cut-off', usd: 0.005, retryAfterMs: 0 });
+    assert.deepEqual(makerAnswerOf(cut, { price: PRICE, reservedUsd: 1 }), { ok: true, text: '{', usd: 0.005, isUsdExact: false, isCut: true });
   });
 
   it('is the worst case for a lost call, which waits for the learner', () => {

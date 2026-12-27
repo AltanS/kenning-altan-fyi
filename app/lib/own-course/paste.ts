@@ -106,7 +106,7 @@ export function readPasted(text: string, { wish, courseId, day }: { wish: Pick<C
     parts,
     dialogue: found.parts.map((draft) => toOwnDialogue(draft.dialogue)).findLast((dialogue) => dialogue !== null) ?? null,
     madeBy: { advanced: PASTED_WRITER, fast: null, how: 'paste', promptVersion: PROMPT_VERSION },
-    checked: { solvedBlind: 0, changed: 0, dropped, checks: ['code'], keptAgainst: 0 },
+    checked: { solvedBlind: 0, changed: 0, dropped, checks: ['code'], keptAgainst: 0, unfinished: [] },
   });
   return course === null ? { ok: false, problem: 'unreadable' } : { ok: true, course };
 }

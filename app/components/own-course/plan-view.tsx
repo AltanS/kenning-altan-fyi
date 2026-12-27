@@ -8,7 +8,7 @@ import { Link } from '#app/components/link';
 import { Button } from '#app/components/ui/button';
 import { MODELS_PATH } from '#app/lib/own-course/addresses';
 import { isFree, pricesOf, smallWriterOf, type CourseModels } from '#app/lib/own-course/course-models';
-import { guessMinutes, guessRest } from '#app/lib/own-course/estimate';
+import { guessMinutes, guessRest, longUsd } from '#app/lib/own-course/estimate';
 import { EXERCISES_ASKED } from '#app/lib/own-course/prompts';
 import type { RunView } from '#app/lib/own-course/worker/protocol';
 import { BUTTON, MAIN_BUTTON } from './buttons';
@@ -34,9 +34,13 @@ export function PlanView({ run, models, onWrite, onChange, onDelete }: PlanViewP
   const writer = models.facts.advanced?.cls ?? 'capable';
   const facts = { count: planned.length, items: planned.length * EXERCISES_ASKED[writer].all };
   const minutes = guessMinutes({ speeds: models.speeds, parts: planned.length, writer });
+  const rest = guessRest(pricesOf(models), planned.map(() => ({ isWritten: false })));
 
   function factsText(): string {
-    if (!isFree(models)) return t('planFacts', { ...facts, spent: money(run.spentUsd) });
+    if (!isFree(models)) {
+      const paid = t('planFacts', { ...facts, spent: money(run.spentUsd) });
+      return rest === null ? paid : `${paid} ${t('planLong', { price: money(longUsd(rest, run.limitUsd)) })}`;
+    }
     const free = t('planFactsFree', facts);
     // The note about a small model says the rest.
     if (smallWriterOf(models, planned.length)?.minutes) return free;
@@ -45,7 +49,6 @@ export function PlanView({ run, models, onWrite, onChange, onDelete }: PlanViewP
 
   function writeText(): string {
     if (isFree(models)) return t('writeItFree');
-    const rest = guessRest(pricesOf(models), planned.map(() => ({ isWritten: false })));
     return rest === null ? t('goOn') : t('writeIt', { price: money(rest) });
   }
 

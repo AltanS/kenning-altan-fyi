@@ -18,7 +18,7 @@ import { PART, PLAN } from './fixtures';
 const DRAFTS = [planDraft, partDraft, solverDraft, wrongCheckDraft, rulingDraft];
 
 /** When the hash changes: raise PROMPT_VERSION in prompts.ts, then write both here. */
-const PINNED = { version: 4, hash: 'S0JNTu7rp6vuAjA5zaRxhf6Iz7WE9FiYuiPVe8yHRPo' };
+const PINNED = { version: 5, hash: 'ODWTIpHpX4lj0ss8rZ0psGML--5Kg-dCekHjZYFuzt4' };
 
 function everyText(): string {
   const prompts = LANGS.flatMap((lang) =>

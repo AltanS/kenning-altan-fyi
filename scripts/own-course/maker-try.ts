@@ -3,31 +3,32 @@
  * models straight behind their adapter (adapter-models.ts).
  * It spends money: about one course per run, plus one cheap call for the pasted way. Usage:
  *   OPENROUTER_API_KEY=... node --import tsx scripts/own-course/maker-try.ts <out.json> <lang> "<wish>"
- * ADVANCED and FAST name the models, SIZE=lesson asks for one part, PASTE=<model> tries the pasted way too, and
- * REWRITE="what was wrong" writes the first part of the finished course once more, with that note.
+ * ADVANCED and FAST name the models, SIZE=lesson asks for one part, LEVEL and EXPLAIN are of the wish, PASTE=<model>
+ * tries the pasted way too, and REWRITE="what was wrong" writes the first part of the finished course once more, with
+ * that note. Each step is kept in <out.json>.run, so the same command goes on after a break and pays nothing twice.
  */
-import { writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 
 import { z } from 'zod';
 
-import { isLang } from '#app/lib/lang';
+import { EXPLAIN_LANGS, isLang } from '#app/lib/lang';
 import { newCourseId } from '#app/lib/own-course/assemble';
 import { LEVELS } from '#app/lib/own-course/format';
 import { pastePrompt, readPasted } from '#app/lib/own-course/paste';
-import type { MakerState } from '#app/lib/own-course/run';
+import { makerStateSchema, type MakerState } from '#app/lib/own-course/run';
 import { createMaker, type MakerStore } from '#app/lib/own-course/worker/maker';
 import type { MakerEvent, RunView } from '#app/lib/own-course/worker/protocol';
 import { createAdapterModels, refOf } from './adapter-models';
 
 const [out = '', lang = '', request = ''] = process.argv.slice(2);
 if (!isLang(lang) || request === '') throw new Error('see the usage at the top of the file');
-const { ADVANCED = 'openrouter:anthropic/claude-sonnet-5.6', FAST = 'openrouter:google/gemini-3.8-flash', LEVEL = 'A2', PASTE, REWRITE, SIZE } = process.env;
-const wish = { request, lang, explainIn: 'en', level: z.enum(LEVELS).parse(LEVEL) } as const;
+const { ADVANCED = 'openrouter:anthropic/claude-sonnet-5.6', FAST = 'openrouter:google/gemini-3.8-flash', LEVEL = 'A2', EXPLAIN = 'en', PASTE, REWRITE, SIZE } = process.env;
+const wish = { request, lang, explainIn: z.enum(EXPLAIN_LANGS).parse(EXPLAIN), level: z.enum(LEVELS).parse(LEVEL) };
 const models = { advanced: refOf(ADVANCED), fast: refOf(FAST) };
 const started = Date.now();
 const seconds = (): number => Math.round((Date.now() - started) / 1000);
 /** What each call cost, by the name of its step. */
-const calls: { step: string; model: string; usd: number | null; from: string; level: string | null; problem: string | null }[] = [];
+const calls: { step: string; model: string; usd: number | null; from: string; level: string | null; problem: string | null; finish: string | null; input: number | null; output: number | null; letters: number; seconds: number | null }[] = [];
 const port = createAdapterModels({
   onAnswer: ({ purpose, ref, result }) =>
     void calls.push({
@@ -37,15 +38,24 @@ const port = createAdapterModels({
       from: result.usage.usdFrom,
       level: result.ok ? result.schemaLevel : null,
       problem: result.ok ? null : result.problem,
+      finish: result.ok ? result.finish : null,
+      input: result.usage.inputTokens,
+      output: result.usage.outputTokens,
+      letters: result.ok ? result.text.length : 0,
+      seconds: result.ok ? Math.round(result.ms.total / 1000) : null,
     }),
 });
 
-let kept: MakerState | null = null;
+const halfWay = `${out}.run`;
+let kept: MakerState | null = existsSync(halfWay) ? makerStateSchema.parse(JSON.parse(readFileSync(halfWay, 'utf8'))) : null;
 let view: RunView | null = null;
 let seen = '';
 const store: MakerStore = {
   readRun: async () => kept,
-  writeRun: async (state) => void (kept = structuredClone(state)),
+  writeRun: async (state) => {
+    kept = structuredClone(state);
+    writeFileSync(halfWay, JSON.stringify(kept));
+  },
 };
 const maker = createMaker({
   models: port,
@@ -63,11 +73,17 @@ const maker = createMaker({
 });
 
 await maker.handle({ type: 'open', database: 'memory' });
-await maker.handle({ type: 'plan', wish, models, limitUsd: 1.5, size: SIZE === 'lesson' ? 'lesson' : 'course' });
-await maker.handle({ type: 'go' });
-
+if (kept === null) await maker.handle({ type: 'plan', wish, models, limitUsd: 1.5, size: SIZE === 'lesson' ? 'lesson' : 'course' });
 /** The callback of the maker sets the view, which the type checker cannot see at the top level. */
 const shown = (): RunView | null => view;
+const asked = shown();
+if (asked?.status === 'question') {
+  const [answer = ''] = asked.plan?.choices ?? [];
+  console.log(`it asked "${asked.reply}", and the answer is "${answer}"`);
+  await maker.handle({ type: 'plan', wish: { ...wish, asked: { question: asked.reply ?? '', answer } }, models, limitUsd: 1.5, size: asked.size });
+}
+await maker.handle({ type: 'go' });
+
 const made = shown()?.course ?? null;
 if (REWRITE !== undefined && made !== null) {
   await maker.handle({ type: 'rewrite', course: made, partId: 'p1', note: REWRITE, models, limitUsd: 1 });

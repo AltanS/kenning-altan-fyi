@@ -20,6 +20,7 @@ export const OWN_COURSE_PARTS = 4;
 export const ITEMS_PER_PART = { min: 8, max: 16 } as const;
 export const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'] as const;
 export const CHECKS = ['code', 'solved', 'wrong-answers'] as const;
+export type OwnCheck = (typeof CHECKS)[number];
 
 /**
  * Answers written out. A pattern such as "[a|b] [c|d]" stands for many, and the checker compares every one with
@@ -154,6 +155,8 @@ export const ownCourseSchema = z
       checks: z.array(z.enum(CHECKS)).max(CHECKS.length),
       /** Exercises that the writer kept although the second reader answered otherwise. */
       keptAgainst: z.int().min(0),
+      /** Ids of the parts that hold exercises whose check did not finish. */
+      unfinished: z.array(id).max(OWN_COURSE_PARTS).default([]),
     }),
   })
   .refine((course) => course.explainIn !== course.lang, 'the explanation language is the course language')

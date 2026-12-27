@@ -106,6 +106,7 @@ const IN_OTHER_WORDS: ReadonlyMap<string, string> = new Map([
   ['checked.changed 44', '44 changed'],
   ['checked.dropped 45', '45 left out'],
   ['checked.keptAgainst 46', '46 kept against the second model'],
+  ['checked.unfinished p2', 'The second look did not finish in: p2.'],
   ['checked.checks code', 'code read every exercise'],
   ['checked.checks solved', 'a second model solved them'],
   ['checked.checks wrong-answers', 'a model read the wrong answers'],

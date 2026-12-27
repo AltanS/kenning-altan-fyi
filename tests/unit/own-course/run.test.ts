@@ -3,6 +3,7 @@ import { describe, it } from 'node:test';
 
 import { ownCourseSchema } from '#app/lib/own-course/format';
 import { NO_USAGE, type AskResult } from '#app/lib/ai/model/port';
+import { maxTokensOf } from '#app/lib/own-course/maker-port';
 import { createRun, forgetFailedParts, makerStateSchema, MakerStop } from '#app/lib/own-course/run';
 import { FAKE_MODELS } from '../../support/fake-model-port';
 import { DEVICE_ONLY, DEVICE_READS, fakePorts, HAPPY, MODELS, newState, PART, PLAN, solutions, type Script } from './fixtures';
@@ -32,7 +33,7 @@ describe('the run of a course', () => {
 
     assert.deepEqual(asked, ['plan', 'part:1.1', 'solve:1.1.1', 'wrong:1.1']);
     assert.equal(ownCourseSchema.parse(course).parts[0]?.items.length, 10);
-    assert.deepEqual(course.checked, { solvedBlind: 10, changed: 0, dropped: 0, checks: CHECKS, keptAgainst: 0 });
+    assert.deepEqual(course.checked, { solvedBlind: 10, changed: 0, dropped: 0, checks: CHECKS, keptAgainst: 0, unfinished: [] });
     assert.ok(state.spentUsd > 0 && state.spentUsd < 0.1);
     assert.deepEqual(course.madeBy.advanced, { via: 'anthropic', model: 'claude-sonnet-5-6' });
     assert.deepEqual(course.madeBy.fast, { via: 'openrouter', model: 'google/gemini-3.8-flash' });
@@ -67,6 +68,16 @@ describe('the run of a course', () => {
     assert.equal(course.parts[0]?.items.length, 9);
   });
 
+  it('leaves out a mistake that says nothing and that no exercise names', async () => {
+    const [person] = PART.mistakes;
+    const unnamed = { id: 'word-order', say: 'The verb stands at the end.' };
+    const { ports } = fakePorts({ ...HAPPY, 'part:1.1': { ...PART, mistakes: [person, unnamed, { id: 'x', say: 'x' }] } });
+
+    const course = await createRun(newState(), ports).make();
+
+    assert.deepEqual(course.parts[0]?.mistakes, [person, unnamed]);
+  });
+
   it('solves what the last round wrote anew, and leaves it out when it is not solved', async () => {
     const written = { ...PART, items: [translation, ...PART.items.slice(1)] };
     const replaced = (round: string) => ({ rulings: [{ id: '1.01', ruling: 'replace', because: round, item: translation }] });
@@ -84,7 +95,7 @@ describe('the run of a course', () => {
 
     assert.equal(asked.at(-1), 'solve:1.1.3');
     assert.equal(course.parts[0]?.items.length, 9);
-    assert.deepEqual(course.checked, { solvedBlind: 9, changed: 0, dropped: 1, checks: CHECKS, keptAgainst: 0 });
+    assert.deepEqual(course.checked, { solvedBlind: 9, changed: 0, dropped: 1, checks: CHECKS, keptAgainst: 0, unfinished: [] });
   });
 
   it('drops a gap that is contested twice, without a second ruling', async () => {
@@ -238,8 +249,8 @@ describe('a question that got no answer', () => {
     await assert.rejects(createRun(state, ports).make(), (cause: Error) => cause instanceof MakerStop && cause.isLost && cause.problem === 'unreachable');
 
     assert.deepEqual(asked, ['plan', 'part:1.1']);
-    // The writer costs 15 dollars for a million tokens, and a part may have 24,000 of them.
-    assert.ok(state.spentUsd > 0.36);
+    // The writer costs 15 dollars for a million tokens, and a part may have 32,000 of them.
+    assert.ok(state.spentUsd > 0.48);
     assert.equal(saved.at(-1)?.spentUsd, state.spentUsd);
   });
 
@@ -325,7 +336,7 @@ describe('a model that costs nothing', () => {
     assert.equal(most, 1);
     const writes = port.asked.find(({ request }) => request.purpose === 'part:1.1');
     assert.match(writes?.request.system ?? '', /: 11 exercises/u);
-    assert.ok((writes?.request.maxTokens ?? 0) < 24_000);
+    assert.ok((writes?.request.maxTokens ?? 0) < maxTokensOf('part', 'capable'));
   });
 });
 

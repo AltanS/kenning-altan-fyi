@@ -89,7 +89,7 @@ for (const [number, file] of files.entries()) {
     parts,
     dialogue: trial.parts.map((part) => toOwnDialogue(part.dialogue)).findLast((dialogue) => dialogue !== null) ?? null,
     madeBy: { advanced, fast: joinWriters(writersOf(true)), how: 'run', promptVersion: 1 },
-    checked: { ...counts, checks: ['code', 'solved'] },
+    checked: { ...counts, checks: ['code', 'solved'], unfinished: [] },
   });
   if (course === null) {
     console.log(name, 'does not fit the file');
