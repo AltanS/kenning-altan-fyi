@@ -7,6 +7,7 @@ import { newCourseId } from '../assemble';
 import { planDraft, type PlanDraft } from '../draft';
 import { guessPrice, guessRest, STEP_TOKENS, type Prices } from '../estimate';
 import { ownCourseSchema, type OwnCourse } from '../format';
+import { maxTokensOf } from '../maker-port';
 import { knownPrice, refName, type MakerPort, type ModelFacts } from '../model-facts';
 import { PROMPT_VERSION } from '../prompts';
 import { planOf } from '../rewrite';
@@ -14,7 +15,7 @@ import {
   createRun,
   forgetFailedParts,
   MakerStop,
-  maxTokensOf,
+  nextWay,
   NOT_STARTED,
   withinSize,
   type MakerModels,
@@ -127,6 +128,12 @@ export function createMaker({ models, store: openStore, emit, wait, now, random,
     return rewrite === null ? all : all.filter(({ index }) => rewrite.course.parts[index]?.id === rewrite.partId);
   }
 
+  function roomOfPart(current: MakerState): number {
+    const writer = facts.get(refName(current.models.advanced));
+    if (!writer?.info) return maxTokensOf('part', writer?.cls ?? 'capable');
+    return nextWay('part', { state: current, facts: { cls: writer.cls, info: writer.info } }).maxTokens;
+  }
+
   /** What is left to pay, and by how much the limit must grow for it: the guess plus one largest call. */
   function moneyOf(current: MakerState): Pick<RunView, 'estimateUsd' | 'restUsd' | 'allowUsd'> {
     const chosen = pricesOf(current.models);
@@ -138,8 +145,7 @@ export function createMaker({ models, store: openStore, emit, wait, now, random,
         isWritten: !current.failedParts.includes(index) && Object.keys(current.answers).some((step) => step.startsWith(`part:${index + 1}.`)),
       }));
     const rest = guessRest(chosen, unfinished);
-    const writer = facts.get(refName(current.models.advanced))?.cls ?? 'capable';
-    const largest = chosen.advanced === undefined ? null : STEP_TOKENS.part.input * chosen.advanced.prompt + maxTokensOf('part', writer) * chosen.advanced.completion;
+    const largest = chosen.advanced === undefined ? null : STEP_TOKENS.part.input * chosen.advanced.prompt + roomOfPart(current) * chosen.advanced.completion;
     const missing = rest === null || largest === null || rest === 0 ? 0 : current.spentUsd + rest + largest - current.limitUsd;
     return {
       estimateUsd: guess === null || listed.length === 0 ? null : guess.planUsd + listed.length * guess.partUsd,
@@ -286,6 +292,8 @@ export function createMaker({ models, store: openStore, emit, wait, now, random,
       rewrite: null,
       answers: {},
       writers: {},
+      cuts: {},
+      openChecks: [],
     };
   }
 

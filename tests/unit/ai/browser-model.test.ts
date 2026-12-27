@@ -3,11 +3,15 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
 import { createBrowserModel } from '#app/lib/ai/model/adapters/browser';
+import type { Desk } from '#app/lib/ai/model/desks';
+import { keepConnections } from '#app/lib/ai/model/kept-connections';
 import { infoOf } from '#app/lib/ai/model/model-info';
+import { createModelLayer } from '#app/lib/ai/model/model-layer';
 import { dialectOf, type AskRequest, type AskResult, type Connection, type ModelInfo } from '#app/lib/ai/model/port';
 import { createRouter } from '#app/lib/ai/model/router';
 import { problemLineOf } from '#app/lib/ai/tutor/copy-keys';
 import { EngineError } from '#app/lib/ai/translate/engine-error';
+import { createMemoryStore } from '#app/lib/store/memory';
 import { createFakeLanguageModel, type FakeLanguageModelInput } from '../../support/fake-language-model';
 
 const NANO: ModelInfo = infoOf({ id: 'gemini-nano', dialect: dialectOf('browser'), place: 'browser', listed: null, bundled: null, probe: null });
@@ -208,5 +212,46 @@ describe('Turkish, which this model does not know', () => {
     const { fake, model } = setup();
     assert.equal(problemOf(await model.ask(NANO, { ...REQUEST, langs: ['tr', 'en'] })), 'no-language');
     assert.equal(fake.sessions.length, 0);
+  });
+});
+
+describe('the browser among the connections', () => {
+  function layerWith(input: FakeLanguageModelInput) {
+    const { fake, model } = setup(input);
+    const store = createMemoryStore();
+    const none: Desk = { check: () => Promise.resolve({ ok: false, problem: 'not-supported' }), ask: () => Promise.reject(new Error('Nobody asks this one.')) };
+    const layer = createModelLayer({
+      kept: keepConnections(store.kv),
+      live: store.live,
+      linkGate: () => assert.fail('A model of the browser needs no gate.'),
+      engines: { device: none, browser: model },
+      permission: () => Promise.resolve('unknown'),
+      findBundled: () => null,
+      now: () => 1000,
+      newId: () => 'new',
+    });
+    return { ...layer, fake, model };
+  }
+
+  it('is there as soon as its model can answer, and a list starts no download', async () => {
+    const { connections, fake, model } = layerWith({ availability: 'downloadable', isTapped: true });
+    assert.deepEqual(await connections.list(), []);
+    assert.deepEqual([fake.availability, fake.sessions.length], ['downloadable', 0]);
+    await model.download(['en', 'es', 'de']);
+    const [browser, ...others] = await connections.list();
+    assert.deepEqual([browser?.id, browser?.status, others], ['browser', { state: 'ready', account: null, isKeyKept: false, models: 1 }, []]);
+  });
+
+  it('answers as the tutor in a language that it knows, and says no to another one', async () => {
+    const { connections, port, fake } = layerWith({});
+    const ref = { connectionId: 'browser', model: 'gemini-nano' };
+    await connections.setRole('tutor', ref);
+    assert.deepEqual((await connections.roles()).tutor, ref);
+    assert.equal(problemOf(await port.ask(ref, REQUEST)), null);
+    assert.equal(problemOf(await port.ask(ref, { ...REQUEST, langs: ['tr', 'en'] })), 'no-language');
+    assert.equal(fake.sessions.length, 1);
+    // Chrome takes the model away when the disk is full.
+    fake.availability = 'downloadable';
+    assert.equal(problemOf(await port.ask(ref, REQUEST)), 'not-installed');
   });
 });

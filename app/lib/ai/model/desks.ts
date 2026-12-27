@@ -12,7 +12,10 @@ export interface Desk {
   ask: (info: ModelInfo, request: AskRequest) => Promise<AskResult>;
 }
 
-/** The engines of this page. They have no key and no address, so no gate. */
+/**
+ * The engines of this page. They have no key and no address, so no gate. Their `check` is read for every list of
+ * connections and before every question: it asks nobody, starts nothing, and is `ok` only when a model can answer now.
+ */
 export interface PageEngines {
   device: Desk;
   browser: Desk;

@@ -5,7 +5,7 @@
  *
  * Without --go it only looks and says what it would do. --delete also removes published files that neither the new
  * manifest nor the one before it names. --without leaves packs out of the manifest there, such as the language models
- * (6.8 GB) while no gate for them is open. --reserve-gb (default 5) is the free space that other apps on that machine keep.
+ * (6.8 GB): the app then offers no model on the device. --reserve-gb (default 5) is the free space that other apps on that machine keep.
  *
  * A file arrives under a ".part" name, is compared by sha256 there, and is renamed only then. manifest.json comes last,
  * so a reader never sees a manifest that names a file which is not there. A cut transfer goes on where it stopped.

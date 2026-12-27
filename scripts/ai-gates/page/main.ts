@@ -1,36 +1,34 @@
-/** The page of the gate run: the app's own model modules behind one function that run.ts calls. */
+/** The page of the device run: the app's own model modules behind one function that run.ts calls. */
 import { detectCapability } from '#app/lib/ai/capability';
 import type { LanguageModel } from '#app/lib/ai/contracts';
-import { getLanguageModel, getPacks } from '#app/lib/ai/device';
-import { MODEL_PACKS } from '#app/lib/ai/lm/client';
+import { getDeviceEngine, getPacks } from '#app/lib/ai/device';
+import { DEVICE_MODELS, offersFor, type DeviceModel } from '#app/lib/ai/lm/device-models';
 import { createHandler, plain, recording, type Outcome } from '../handle';
 import { replySchema, requestSchema, type Raw } from './protocol';
 
 const recorded: Raw[] = [];
 
-async function recordingModel(): Promise<LanguageModel | null> {
-  const model = await getLanguageModel();
-  return model === null ? null : recording(model, recorded);
+/** The file that this device is offered first. */
+async function offeredFile(): Promise<DeviceModel> {
+  const offer = offersFor(await detectCapability()).find(({ kind }) => kind === 'first');
+  const file = DEVICE_MODELS.find(({ packId }) => packId === offer?.packId);
+  if (file === undefined) throw new Error('This browser has no model: the tier is not c or d.');
+  return file;
 }
+
+const recordingModel = async (): Promise<LanguageModel> => recording(getDeviceEngine().of(await offeredFile()), recorded);
 
 const features = createHandler({ model: recordingModel });
 
-async function requireModel(): Promise<LanguageModel> {
-  const model = await getLanguageModel();
-  if (model === null) throw new Error('This browser has no model: the tier is not c or d.');
-  return model;
-}
-
 async function loadModel(): Promise<Outcome> {
-  const model = await requireModel();
+  const model = getDeviceEngine().of(await offeredFile());
   await model.load();
   return { ...plain('ok'), modelId: model.modelId };
 }
 
 async function prepare(): Promise<Outcome> {
-  const { runtime } = await requireModel();
-  const names = MODEL_PACKS[runtime];
-  for (const id of [names.engine, names.model]) {
+  const { enginePackId, packId } = await offeredFile();
+  for (const id of [enginePackId, packId]) {
     let shown = -1;
     await getPacks().download(id, {
       onProgress: (received, total) => {

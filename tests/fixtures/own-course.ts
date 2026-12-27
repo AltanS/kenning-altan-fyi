@@ -77,7 +77,7 @@ export function sampleCourse(over: Partial<OwnCourse> = {}): OwnCourse {
       ],
     },
     madeBy: { advanced: { via: 'openrouter', model: 'vendor/writer' }, fast: { via: 'openrouter', model: 'other/reader' }, how: 'run', promptVersion: 1, day: '2026-12-26' },
-    checked: { solvedBlind: 8, changed: 0, dropped: 0, checks: ['code', 'solved'], keptAgainst: 0 },
+    checked: { solvedBlind: 8, changed: 0, dropped: 0, checks: ['code', 'solved'], keptAgainst: 0, unfinished: [] },
     ...over,
   };
 }
@@ -144,6 +144,6 @@ export function fullCourse(): OwnCourse {
     from: { id: 'abcdefgh12345678', version: 41 },
     parts: [{ ...part, rule: { ...part.rule, mixUp: side }, items: [...part.items, choose, order, translate] }, second],
     madeBy: { advanced: { via: 'openrouter', model: 'vendor/writer' }, fast: { via: 'openrouter', model: 'other/reader' }, how: 'paste', promptVersion: 42, day: '2026-11-05' },
-    checked: { solvedBlind: 43, changed: 44, dropped: 45, checks: ['code', 'solved', 'wrong-answers'], keptAgainst: 46 },
+    checked: { solvedBlind: 43, changed: 44, dropped: 45, checks: ['code', 'solved', 'wrong-answers'], keptAgainst: 46, unfinished: ['p2'] },
   });
 }

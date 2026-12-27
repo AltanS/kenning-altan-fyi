@@ -1,5 +1,5 @@
 /**
- * The gate run (DESIGN.md 11). In order:
+ * The device run (DESIGN.md 11): what the model on the device gets right. In order:
  *
  *   1. run.ts --packs <folder> --tier c|d --out <folder> [--feature x] [--target y] [--limit n] [--port n]
  *      asks the on-device model every test item and writes <out>/run-<tier>.jsonl. A stopped run goes on.

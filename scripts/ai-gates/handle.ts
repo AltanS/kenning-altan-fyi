@@ -1,6 +1,6 @@
 /**
- * The moves of the tutor behind one function that takes a PageRequest. The gate page runs it on the model of the
- * device, and the tutor bench runs it in node on a model behind an endpoint: same way of asking, same items.
+ * The moves of the tutor behind one function that takes a PageRequest. The page of the device run asks the model of the
+ * device, and the tutor bench asks a model behind an endpoint in node: same way of asking, same items.
  */
 import type { LanguageModel } from '#app/lib/ai/contracts';
 import type { ModelRequest } from '#app/lib/ai/lm/client';
@@ -45,7 +45,7 @@ type Stopped = 'stopped' | 'other-tab';
 const stopOf = (error: ModelError): Stopped => (error.reason === 'other-tab' ? 'other-tab' : 'stopped');
 
 /** One request. Whatever ends the model is an answer, every other error is ours. */
-export async function generated(model: LanguageModel, request: ModelRequest): Promise<{ ok: true; text: string; finish: 'stop' | 'length' } | { ok: false; problem: Stopped }> {
+async function generated(model: LanguageModel, request: ModelRequest): Promise<{ ok: true; text: string; finish: 'stop' | 'length' } | { ok: false; problem: Stopped }> {
   try {
     const { text, finish } = await model.generate(request);
     return finish === 'abort' ? { ok: false, problem: 'stopped' } : { ok: true, text, finish };

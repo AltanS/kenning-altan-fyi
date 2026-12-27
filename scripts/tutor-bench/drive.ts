@@ -24,6 +24,9 @@ export interface BenchRecord {
   turns?: BenchTurn[];
   /** Every request to the model, with its times. */
   raw: Raw[];
+  /** For a use beside a sentence: the way of asking and the item file of that day. */
+  askHash?: string;
+  itemsHash?: string;
 }
 
 export interface BenchTurn {

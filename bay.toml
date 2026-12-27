@@ -27,8 +27,8 @@ PACKS_DIR = "/packs"
 
 # Engines, models, word lists and courses. scripts/packs/push.ts fills it: about 140 MB with
 # --without lm-gemma-4-e4b-web,lm-gemma-4-e4b-gguf,engine-litert,engine-wllama, about 7 GB with them. They are
-# needed only when app/lib/ai/gates.ts opens a gate in production. It can be built
-# again, so it is not in the backup.
+# needed for the model on the device: the app offers a file only when the manifest there names it.
+# It can be built again, so it is not in the backup.
 [[mounts]]
 path = "/packs"
 volume = "packs"

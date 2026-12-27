@@ -2,11 +2,9 @@
 import { Wllama, type ChatCompletionMessage } from '@wllama/wllama';
 import type { GenerateResult } from '#app/lib/ai/contracts';
 import { ModelError } from '#app/lib/ai/lm/errors';
-import type { ClientMessage, GenerateJob, ModelFiles, WorkerMessage } from '#app/lib/ai/lm/protocol';
+import type { ClientMessage, GenerateJob, LoadJob, WorkerMessage } from '#app/lib/ai/lm/protocol';
 import { serveModel, takeModelLock } from '#app/lib/ai/lm/worker-host';
 import { fileNameOf, servePacksFromCache } from '#app/lib/packs/read';
-
-const CONTEXT_TOKENS = 2048;
 
 // The runtime fetches its own wasm, and that must work offline.
 servePacksFromCache(self);
@@ -16,17 +14,17 @@ const quiet = () => {};
 
 let wllama: Wllama | null = null;
 
-async function load(files: ModelFiles): Promise<void> {
+async function load({ wasmUrl, modelUrl, contextTokens }: LoadJob): Promise<void> {
   const runtime = new Wllama(
-    { default: files.wasmUrl },
+    { default: wasmUrl },
     { logger: { debug: quiet, log: quiet, warn: quiet, error: quiet } },
   );
   // Without this an older browser fetches a fallback runtime from a CDN.
   runtime.setCompat(null);
   // Opening through the cache manager takes 2.8 to 6.4 s, the same file as a plain Blob takes 10 s.
-  const model = await runtime.cacheManager.open(fileNameOf(files.modelUrl));
+  const model = await runtime.cacheManager.open(fileNameOf(modelUrl));
   if (model === null) throw new ModelError('evicted', 'The model file is not on this device.');
-  await runtime.loadModel([model], { n_ctx: CONTEXT_TOKENS, n_parallel: 1, n_gpu_layers: 0, warmup: false });
+  await runtime.loadModel([model], { n_ctx: contextTokens, n_parallel: 1, n_gpu_layers: 0, warmup: false });
   // One thread is too slow to be of any use.
   if (!runtime.isMultithread()) throw new ModelError('not-isolated', 'The runtime has one thread only.');
   wllama = runtime;
@@ -44,6 +42,7 @@ async function generate(
   let ttftMs = 0;
   let tokens = 0;
   let tps = 0;
+  let inputTokens = 0;
   let isFull = false;
   try {
     const stream = await wllama.createChatCompletion({
@@ -63,6 +62,7 @@ async function generate(
       if (chunk.timings) {
         tokens = chunk.timings.predicted_n;
         tps = chunk.timings.predicted_per_second;
+        inputTokens = chunk.timings.prompt_n + chunk.timings.cache_n;
       }
       const delta = choice?.delta.content;
       if (!delta) continue;
@@ -74,7 +74,7 @@ async function generate(
     // The runtime frees its slot before it throws, so it is ready for the next request here.
     if (!signal.aborted) throw error;
   }
-  const stats = { ttftMs, tokens, tps };
+  const stats = { ttftMs, tokens, tps, inputTokens };
   if (signal.aborted) return { text, finish: 'abort', stats };
   return { text, finish: isFull || tokens >= job.maxTokens ? 'length' : 'stop', stats };
 }

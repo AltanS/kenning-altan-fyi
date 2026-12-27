@@ -1,9 +1,10 @@
 /**
- * The blind judges of the other uses: "explain this sentence", more examples and translation. The outputs of all
- * models for one item stand together, without names, in random order.
+ * The blind judges of the uses beside a sentence: its parts, more examples and the second translation. The outputs of
+ * all models for one item stand together, without names, in random order.
  *
- *   node --env-file=<.env> --import tsx scripts/tutor-bench/judge-other.ts --out <folder> [--width n]
- *     [--budget dollars]
+ *   node --import tsx scripts/tutor-bench/judge-page.ts --out <folder> [--width n] [--budget dollars]
+ *
+ * The key is read from OPENROUTER_API_KEY. A text that was read is never paid for again.
  */
 import { appendFileSync, mkdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -12,11 +13,10 @@ import { z } from 'zod';
 import type { Lang } from '#app/lib/lang';
 import { must, one, parseFlags } from '../ai-gates/args';
 import { seededRandom } from '../ai-gates/blind';
-import type { Job } from '../ai-gates/runner';
 import { pool } from './drive';
 import { createEndpointModel, openLedger } from './endpoint';
-import { otherJobs } from './jobs';
-import { allRecords, recordKey } from './records';
+import type { PageJob } from './jobs';
+import { pageAnswers, type PageText } from './page-texts';
 import { JUDGES, judgedPath, readVerdicts, type Verdict } from './verdicts';
 
 const ITEMS_PER_REQUEST = 8;
@@ -37,7 +37,7 @@ const KINDS = {
     'Each output is a new sentence that shows the given phrase in use, for level A2. wrong: a grammar mistake, a sentence nobody would say, the phrase missing or in another meaning.',
   translate:
     'Each output is a translation. wrong: the reader would act wrongly or believe something false, or a grammar mistake hides the meaning. odd: the wrong form of address (du or Sie, sen or siz), or wording no fluent person would choose.',
-} satisfies Record<Exclude<Job['feature'], 'talk'>, string>;
+} satisfies Record<PageJob['feature'], string>;
 
 const ANSWER = `Answer with JSON only: {"checked":<number of outputs you read>,"flagged":[{"id":"<output id>","verdict":"odd"|"wrong","note":"<at most 8 words>"}]}
 "flagged" holds every output that is not fine. All other outputs count as fine.`;
@@ -56,28 +56,22 @@ function answerOf(text: string): z.infer<typeof answerSchema> | null {
   }
 }
 
-interface Output {
-  ref: string;
-  text: string;
-}
-
 interface Item {
-  feature: keyof typeof KINDS;
+  feature: PageJob['feature'];
   target: Lang;
   source: Lang | null;
   given: string;
-  outputs: Output[];
+  outputs: PageText[];
 }
 
 const flags = parseFlags(process.argv.slice(2), ['out', 'width', 'budget']);
 const out = resolve(must(flags, 'out'));
 const width = z.coerce.number().int().positive().default(8).parse(one(flags, 'width'));
-const budget = z.coerce.number().positive().default(58).parse(one(flags, 'budget'));
+const budget = z.coerce.number().positive().default(8).parse(one(flags, 'budget'));
 const ledger = openLedger(out, budget);
 mkdirSync(join(out, 'judged'), { recursive: true });
 
-function givenOf(job: Job): string {
-  if (job.feature === 'talk') throw new Error('A talk is judged by judge.ts.');
+function givenOf(job: PageJob): string {
   if (job.feature === 'more-examples') {
     return `Phrase: ${job.item.phrase} (${job.item.meaning[job.target === 'en' ? 'de' : 'en']})`;
   }
@@ -86,31 +80,25 @@ function givenOf(job: Job): string {
   return `${NAMES[job.target]}: ${job.item.texts[job.target]}\n${NAMES[job.source]}: ${job.item.texts[job.source]}`;
 }
 
-/** Every item with the outputs of all models. A refused one has no text to judge. */
-function itemsOf(): Item[] {
-  const jobs = new Map(
-    otherJobs().map((job) => [
-      recordKey({ set: 'single', feature: job.feature, target: job.target, source: job.source, itemId: job.item.id }),
-      job,
-    ]),
-  );
+/** Every item with what the models wrote for it. A text that two of them wrote stands there once. */
+function itemsOf(done: ReadonlySet<string>): Item[] {
   const items = new Map<string, Item>();
-  for (const row of allRecords(out)) {
-    if (row.set !== 'single' || row.feature === 'talk' || row.shown === null) continue;
-    const job = jobs.get(recordKey(row));
-    if (job === undefined || job.feature === 'talk') throw new Error(`No item for ${recordKey(row)}.`);
-    const texts = job.feature === 'more-examples' ? row.shown.split('\n') : [row.shown.replaceAll('\n', ' / ')];
-    const item = items.get(recordKey(row)) ?? {
+  for (const { job, texts } of pageAnswers(out)) {
+    const key = [job.feature, job.target, job.source ?? '-', job.item.id].join('|');
+    const item = items.get(key) ?? {
       feature: job.feature,
       target: job.target,
       source: job.source,
       given: givenOf(job),
       outputs: [],
     };
-    item.outputs.push(...texts.map((text, at) => ({ ref: `${row.model}|${row.way}|${recordKey(row)}|${at}`, text })));
-    items.set(recordKey(row), item);
+    const known = new Set(item.outputs.map(({ ref }) => ref));
+    item.outputs.push(
+      ...new Map(texts.filter(({ ref }) => !known.has(ref) && !done.has(ref)).map((text) => [text.ref, text])).values(),
+    );
+    items.set(key, item);
   }
-  return [...items.values()];
+  return [...items.values()].filter(({ outputs }) => outputs.length > 0);
 }
 
 /** Requests of one feature and pair each. */
@@ -132,9 +120,7 @@ async function judgeAll(judge: string): Promise<void> {
   const path = judgedPath(out, 'other', judge);
   const done = new Set(readVerdicts(path).map((verdict) => verdict.ref));
   const random = seededRandom(SEED);
-  const open = itemsOf()
-    .map((item) => Object.assign(item, { outputs: item.outputs.filter((output) => !done.has(output.ref)) }))
-    .filter((item) => item.outputs.length > 0);
+  const open = itemsOf(done);
   let failed = 0;
   const batches = batchesOf(open);
   await pool(batches, width, async (items) => {
@@ -177,7 +163,9 @@ async function judgeAll(judge: string): Promise<void> {
     });
     appendFileSync(path, verdicts.map((verdict) => `${JSON.stringify(verdict)}\n`).join(''));
   });
-  console.log(`${judge} other: ${batches.length} requests, ${failed} failed, ${ledger.spent().toFixed(2)} dollars`);
+  console.log(
+    `${judge}: ${open.flatMap(({ outputs }) => outputs).length} texts in ${batches.length} requests, ${failed} failed, ${ledger.spent().toFixed(2)} dollars`,
+  );
 }
 
 await Promise.all(JUDGES.map(judgeAll));

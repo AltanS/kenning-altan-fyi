@@ -28,7 +28,7 @@ import {
 import { readJson, systemWithSchema, withoutFence } from '../schema';
 import { readEvents } from '../sse';
 import type { Surroundings } from '../surroundings';
-import { createThoughtFilter, withoutThoughts } from '../thoughts';
+import { createThoughtFilter, wasOnlyThinking, withoutThoughts } from '../thoughts';
 import { CHAT_COMPLETIONS } from './chat';
 import { MESSAGES } from './messages';
 import { effortFor, isTooLong, lighter, limitOf, mostLetters, type Plan, type Question, type Way } from './plan';
@@ -274,11 +274,16 @@ export function createWireAdapter({ send, dialect, place, baseUrl, readKey, surr
     if (!hasEnd && heard.words === '') return failure('failed', { usage });
 
     const text = withoutThoughts(shown);
+    const isFull = heard.finish === 'length' || isCut;
+    if (wasOnlyThinking({ text, isFull: isFull || heard.isThinking, outputTokens: usage.outputTokens })) {
+      // Without a price the caller has to count with the worst case.
+      return failure('cut-off', { usage, mayHaveRun: usage.usd === null });
+    }
     const total = surroundings.now() - startedAt;
     return {
       ok: true,
       text: request.json === undefined ? text : withoutFence(text),
-      finish: heard.finish === 'length' || isCut ? 'length' : 'stop',
+      finish: isFull ? 'length' : 'stop',
       usage,
       schemaLevel: way.plan.level,
       model: heard.model ?? info.id,

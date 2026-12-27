@@ -1,7 +1,7 @@
 /** Writing one part of a saved course again. Its id stays, its exercises are new, and the course counts one up. */
 import { fitCourse, withOwnMistakeIds } from './assemble';
 import type { PlanDraft } from './draft';
-import type { OwnCourse, OwnPart, Writer } from './format';
+import type { OwnCheck, OwnCourse, OwnPart, Writer } from './format';
 import { joinWriters } from './writers';
 
 /** The course as the plan that the writer of a part reads. */
@@ -33,10 +33,13 @@ export interface Rewritten {
   dialogue: OwnCourse['dialogue'];
   advanced: readonly Writer[];
   fast: readonly Writer[];
+  /** The checks that ran to their end in this part. */
+  checks: readonly OwnCheck[];
+  isUnfinished: boolean;
 }
 
 export function withNewPart(course: OwnCourse, index: number, rewritten: Rewritten): OwnCourse | null {
-  const { part, solvedBlind, changed, dropped, keptAgainst, dialogue, advanced, fast } = rewritten;
+  const { part, solvedBlind, changed, dropped, keptAgainst, dialogue, advanced, fast, checks, isUnfinished } = rewritten;
   const old = course.parts[index];
   if (old === undefined) return null;
   return fitCourse({
@@ -55,7 +58,8 @@ export function withNewPart(course: OwnCourse, index: number, rewritten: Rewritt
       changed: course.checked.changed + changed,
       dropped: course.checked.dropped + dropped,
       keptAgainst: course.checked.keptAgainst + keptAgainst,
-      checks: [...new Set([...course.checked.checks, 'code' as const, 'solved' as const, 'wrong-answers' as const])],
+      checks: [...new Set([...course.checked.checks, ...checks])],
+      unfinished: [...course.checked.unfinished.filter((id) => id !== old.id), ...(isUnfinished ? [old.id] : [])],
     },
   });
 }

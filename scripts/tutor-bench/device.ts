@@ -32,7 +32,7 @@ const WEBGPU_FLAGS = [
   '--enable-gpu',
 ];
 
-/** What the bench page takes besides the requests of the gate page. */
+/** What the bench page takes besides the requests of the device run. */
 type BenchRequest =
   { kind: 'bench-load'; file: string; bytes: number; engine: string } | { kind: 'bench-way'; way: Way };
 

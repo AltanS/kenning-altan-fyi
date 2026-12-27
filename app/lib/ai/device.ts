@@ -6,9 +6,9 @@
  * the server.
  */
 import { detectCapability } from '#app/lib/ai/capability';
-import type { LanguageModel, Speech, Translator } from '#app/lib/ai/contracts';
+import type { Speech, Translator } from '#app/lib/ai/contracts';
 import { ENGINE_TABLE } from '#app/lib/ai/engine-table';
-import { createLanguageModel } from '#app/lib/ai/lm/client';
+import { createDeviceEngine, type DeviceEngine } from '#app/lib/ai/lm/client';
 import { createSpeech } from '#app/lib/ai/speech';
 import { createBergamotEngine, spawnBergamotWorker } from '#app/lib/ai/translate/bergamot';
 import { browserTranslatorEnv, createBrowserEngine } from '#app/lib/ai/translate/browser';
@@ -30,13 +30,13 @@ export const getPacks: () => DevicePacks = once(() => createPacks(browserPacksEn
 const spawnLitert = () => new Worker(new URL('./lm/litert.worker.ts', import.meta.url));
 const spawnWllama = () => new Worker(new URL('./lm/wllama.worker.ts', import.meta.url), { type: 'module' });
 
-/** The language model of this device, null on the tiers that have none. It loads nothing. */
-export const getLanguageModel: () => Promise<LanguageModel | null> = once(async () => {
-  const { tier } = await detectCapability();
-  if (tier === 'c') return createLanguageModel({ packs: getPacks(), runtime: 'litert', spawn: spawnLitert });
-  if (tier === 'd') return createLanguageModel({ packs: getPacks(), runtime: 'wllama', spawn: spawnWllama });
-  return null;
-});
+/**
+ * Every model file of this device, one of them in memory. It loads nothing by itself. The tutor and the course maker do
+ * not ask it: they ask the ModelPort, where the learner has chosen the file.
+ */
+export const getDeviceEngine: () => DeviceEngine = once(() =>
+  createDeviceEngine({ packs: getPacks(), spawn: { litert: spawnLitert, wllama: spawnWllama } }),
+);
 
 export const getTranslator: () => Translator = once(() =>
   createTranslator({

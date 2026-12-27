@@ -116,6 +116,12 @@ function fits<Value>(schema: { safeParse: (value: Value) => { success: boolean }
   return schema.safeParse(value).success;
 }
 
+/** Some models fill the list with a mistake that says "x" and that no exercise names. The card shows the list. */
+function isMistakeSaid({ id, say }: PartDraft['mistakes'][number], items: readonly OwnItem[]): boolean {
+  const isNamed = items.some((item) => item.wrong.some(({ mistake }) => mistake === mistakeId(id)));
+  return isNamed || say.trim().split(/\s+/u).length > 2;
+}
+
 /** null when the part cannot be stored: too few exercises, or a rule that does not fit the file. */
 export function toOwnPart({ number, title, goal, draft, items }: PartInput): OwnPart | null {
   const rule = soundRule(draft.rule);
@@ -131,7 +137,7 @@ export function toOwnPart({ number, title, goal, draft, items }: PartInput): Own
       examples: rule.examples.slice(0, 6),
       mixUp: fits(ownMixUpSchema, rule.mixUp) ? rule.mixUp : null,
     },
-    mistakes: draft.mistakes.slice(0, 8).map(({ id, say }) => ({ id: mistakeId(id), say: withSoundMarks(say.slice(0, 400)) })),
+    mistakes: draft.mistakes.filter((mistake) => isMistakeSaid(mistake, items)).slice(0, 8).map(({ id, say }) => ({ id: mistakeId(id), say: withSoundMarks(say.slice(0, 400)) })),
     words: draft.words.filter((word) => fits(ownWordSchema, word)).slice(0, 16),
     items: items.slice(0, ITEMS_PER_PART.max),
   };

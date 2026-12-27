@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Link } from '#app/components/link';
 import { MODELS_PATH } from '#app/lib/own-course/addresses';
 import { connectionName, connectionOf, isFree, isOneModel, pricesOf, type CourseModels } from '#app/lib/own-course/course-models';
-import { guessPrice } from '#app/lib/own-course/estimate';
+import { guessPrice, longUsd } from '#app/lib/own-course/estimate';
 import type { MakerModels, MakerSize } from '#app/lib/own-course/run';
 import { Fact, Facts } from './facts';
 import { ModelLabel } from './model-label';
@@ -24,7 +24,9 @@ export function ModelFacts({ models, chosen, size }: ModelFactsProps) {
     if (isFree(models)) return t('priceFree');
     const prices = pricesOf(models);
     const price = guessPrice(prices, size);
-    if (price !== null) return t('priceWish', { plan: money(price.planUsd), low: money(price.lowUsd), high: money(price.highUsd) });
+    if (price !== null) {
+      return t('priceWish', { plan: money(price.planUsd), rest: money(price.restUsd), long: money(longUsd(price.restUsd, models.limitUsd)) });
+    }
     const connection = connectionOf(prices.advanced === undefined ? chosen.advanced : chosen.fast, models.connections);
     return t('priceUnknown', { provider: connection === null ? '' : connectionName(connection), limit: money(models.limitUsd) });
   }

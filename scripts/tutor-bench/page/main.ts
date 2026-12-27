@@ -3,6 +3,7 @@
  * device.ts calls. The production client takes only the pinned file, so this page speaks to the worker itself.
  */
 import type { LanguageModel } from '#app/lib/ai/contracts';
+import { DEVICE_RULES } from '#app/lib/ai/lm/device-models';
 import { ModelError } from '#app/lib/ai/lm/errors';
 import { createSession, type Session } from '#app/lib/ai/lm/session';
 import { OPFS_FOLDER } from '#app/lib/packs/read';
@@ -67,7 +68,8 @@ async function load(file: string, bytes: number, engine: string): Promise<Outcom
   await keep(file, bytes);
   const worker = new Worker(new URL('../../../app/lib/ai/lm/litert.worker.ts', import.meta.url));
   const opened = createSession(worker, (error) => console.log(`broken: ${error.message}`));
-  await opened.load({ wasmUrl: `/packs/${engine}/${ENGINE}`, modelUrl: `/packs/${file}` }, () => {});
+  const urls = { wasmUrl: `/packs/${engine}/${ENGINE}`, modelUrl: `/packs/${file}` };
+  await opened.load({ ...urls, contextTokens: DEVICE_RULES.shortTokens }, () => {});
   session = opened;
   return plain('ok');
 }

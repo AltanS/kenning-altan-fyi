@@ -11,7 +11,7 @@ const plain =
   (input) =>
     createPlainScene({ ...input, style, lines: [], level: 'A2' });
 
-/** undefined: the way of the gate page. */
+/** undefined: the way of the device run. */
 export const TALKS = {
   A: undefined,
   B: plain(ASK_TABLE['talk-scene'].capable),

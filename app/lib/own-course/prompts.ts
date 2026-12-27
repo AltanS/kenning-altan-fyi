@@ -13,7 +13,7 @@ import type { ModelClass } from '#app/lib/ai/tutor/ask-table';
 import type { ExplainLang, Lang } from '#app/lib/lang';
 import { wholeDraft, type ItemDraft, type PartDraft, type PlanDraft } from './draft';
 
-export const PROMPT_VERSION = 4;
+export const PROMPT_VERSION = 5;
 
 const NAME = { en: 'English', de: 'German', tr: 'Turkish', es: 'Spanish' } as const satisfies Record<Lang, string>;
 const ADDRESS = { en: 'Say "you".', de: 'Say "du". Write plain German as people speak it, no translated English.' } as const satisfies Record<ExplainLang, string>;
@@ -44,7 +44,7 @@ interface Exercises {
 const FULL_PART: Exercises = { all: 14, choose: 4, gap: 6, order: 2, translate: 2, fixedChoose: 8, fixedGap: 2, otherForm: 4, withBefore: 5 };
 
 /**
- * A small writer is asked for eleven: a part is made of eight (`WRITER_FORM`), and the checks take some away. Asked
+ * A small writer is asked for eleven: a part needs eight (`ITEMS_PER_PART`), and the checks take some away. Asked
  * for eight, one bad exercise would cost the whole part.
  */
 const SMALL_PART: Exercises = { all: 11, choose: 4, gap: 4, order: 1, translate: 2, fixedChoose: 6, fixedGap: 2, otherForm: 3, withBefore: 4 };
