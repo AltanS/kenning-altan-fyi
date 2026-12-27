@@ -317,6 +317,8 @@ export interface TutorNoteBody {
   anchor: Exclude<TutorAnchor, { kind: 'miss' }> | { kind: 'miss'; lang: Lang; itemKey: string; exerciseId: string; right: string };
   question: string | null;
   blocks: TutorBlock[];
+  /** The rule cards that the model was told about, as in TutorAnswer. Notes from before this field have none. */
+  sources?: readonly { unitId: string }[];
   /** Only for a talk. */
   talk: { lines: TalkLine[]; suggestions: Suggestion[] } | null;
 }

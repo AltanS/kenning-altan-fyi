@@ -6,7 +6,7 @@ import type { TutorAnchor, WeekLesson } from '#app/lib/ai/tutor/contracts';
 import { unmarked } from '#app/lib/ai/tutor/marked-text';
 import { plain, type ExplainLang, type Lang } from '#app/lib/lang';
 import type { LearnerItem } from '#app/lib/store/ports';
-import { unitIdOfKey } from '#app/lib/tutor/plan/item-key';
+import { recordedUnitId } from '#app/lib/tutor/plan/item-key';
 import type { ErrorTag, ExerciseItem, Unit } from '#app/lib/tutor/types';
 
 export type AnchorOf<Kind extends TutorAnchor['kind']> = Extract<TutorAnchor, { kind: Kind }>;
@@ -39,8 +39,8 @@ export interface MissFacts {
 export async function missFacts({ content }: Pick<TutorReading, 'content'>, anchor: AnchorOf<'miss'>): Promise<MissFacts> {
   const { units, tags } = await content.units(anchor.lang);
   const tag = tags.find(({ id }) => id === anchor.errorTag) ?? null;
-  // A miss of a word card has no unit of its own. The tag of the miss says where its rule is at home.
-  const unitId = tag?.unit ?? unitIdOfKey(anchor.itemKey);
+  // The tag of the miss says where its rule is at home. A sentence with a word of the learner is recorded against the word.
+  const unitId = tag?.unit ?? recordedUnitId(anchor.itemKey);
   const item = units.flatMap((unit) => unit.items).find(({ id }) => id === anchor.exerciseId) ?? null;
   return { unit: units.find(({ id }) => id === unitId) ?? null, tag, item };
 }

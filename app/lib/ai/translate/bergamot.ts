@@ -178,7 +178,6 @@ export function createBergamotEngine(env: BergamotEngineEnv): TranslationEngine 
       return {
         text: result.text,
         engine: 'bergamot',
-        role: 'first',
         weak: false,
         pivot: result.pivot === null ? null : { via: 'en', text: result.pivot },
         registerUnknown: result.pivot !== null && ADDRESSES_A_PERSON.test(result.pivot),

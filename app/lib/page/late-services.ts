@@ -27,7 +27,6 @@ export function latePageServices(load: () => Promise<PageServices>): PageService
       status: async (...asked) => (await real()).translator.status(...asked),
       prepare: async (...asked) => (await real()).translator.prepare(...asked),
       translate: async (...asked) => (await real()).translator.translate(...asked),
-      second: async (...asked) => (await real()).translator.second(...asked),
     },
     speech: {
       localVoices: async (...asked) => (await real()).speech.localVoices(...asked),

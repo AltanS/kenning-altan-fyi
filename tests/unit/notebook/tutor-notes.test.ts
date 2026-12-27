@@ -6,7 +6,7 @@ import { createElement } from 'react';
 import { TutorServicesContext } from '#app/components/model/tutor-services';
 import { deleteDocument } from '#app/components/notebook/delete-document';
 import { NoteKind } from '#app/components/notebook/note-kind';
-import { noteHead, parseNoteBody, type NoteDocumentRow } from '#app/components/notebook/notes-model';
+import { cardsOf, noteHead, parseNoteBody, type NoteDocumentRow } from '#app/components/notebook/notes-model';
 import { SentenceNotesView } from '#app/components/notebook/sentence-notes-view';
 import { TutorNoteView } from '#app/components/notebook/tutor-note-view';
 import type { TutorContent } from '#app/lib/ai/tutor/content';
@@ -141,6 +141,37 @@ describe('the page of a kept note', () => {
     assert.equal(parseNoteBody(row).kind, 'tutor-note');
     assert.equal(parseNoteBody({ ...row, body: { schema: 2 } }).kind, 'unreadable');
     assert.equal(noteHead({ ...row, body: { schema: 2 } }).title, ANSWER.question);
+  });
+});
+
+describe('the rule cards behind a kept answer', () => {
+  const RULE = { kind: 'rule', lang: 'tr', unitId: UNIT.id } as const;
+  const sources = [{ unitId: 'tr.a1.05' }, { unitId: UNIT.id }, { unitId: 'tr.a1.05' }];
+
+  it('are kept with it, and each is named once', async () => {
+    const body = parseNoteBody(await keptRow({ ...ANSWER, sources }));
+    assert.ok(body.kind === 'tutor-note');
+    assert.deepEqual(body.note.sources, sources);
+    assert.deepEqual(cardsOf(body.note), ['tr.a1.05', UNIT.id]);
+  });
+
+  it('are none in a note from before, which reads as it always did', async () => {
+    const row = await keptRow(ANSWER);
+    assert.doesNotMatch(JSON.stringify(row.body), /sources/);
+    const body = parseNoteBody(row);
+    assert.ok(body.kind === 'tutor-note');
+    assert.deepEqual(cardsOf(body.note), []);
+    assert.match(said(page(body.note)), /^It can be both\. /);
+  });
+
+  it('leave out the one that the question was asked at, because "About" leads there', () => {
+    assert.deepEqual(cardsOf({ ...ANSWER, anchor: RULE, sources }), ['tr.a1.05']);
+    assert.match(draw(page({ ...ANSWER, anchor: RULE })), new RegExp(`href="/practice/course/${UNIT.id}"`));
+  });
+
+  it('lead to the part of an own course when the rule is from there', () => {
+    const own = { ...RULE, unitId: 'own:c1:p2' };
+    assert.match(draw(page({ ...ANSWER, anchor: own })), /href="\/practice\/own\/c1\/p2"/);
   });
 });
 

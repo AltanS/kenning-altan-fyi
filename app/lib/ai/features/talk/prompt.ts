@@ -3,12 +3,10 @@
  * the runtime keeps it in its cache. A note stands behind the last line of the learner and is gone from the next
  * request.
  */
-import type { ChatMessage } from '#app/lib/ai/contracts';
-import type { TalkCard, TalkState } from '#app/lib/ai/features/talk/state';
+import type { ChatMessage, TalkLine } from '#app/lib/ai/contracts';
+import type { TalkCard } from '#app/lib/ai/features/talk/state';
 import type { Lang } from '#app/lib/lang';
 import type { Address } from '#app/lib/tutor/types';
-
-export const TALK_LIMITS = { maxTokens: 40, temperature: 0.3, againTemperature: 0.7, historyTurns: 12 } as const;
 
 const ADDRESS = {
   Sie: ' Du sagst "Sie".',
@@ -106,7 +104,7 @@ const NOTE = {
   },
 } satisfies Record<Lang, NoteWords>;
 
-const START = {
+export const START = {
   de: '(Das Gespräch beginnt.)',
   en: '(The conversation starts.)',
   es: '(Empieza la conversación.)',
@@ -139,20 +137,30 @@ export function noteText({ lang, isReaction, near, refused }: NoteParts): string
   return parts.join(' ');
 }
 
-/** The lines so far, the last one with the note. The start turn and the opening always stay, so the cache holds. */
-export function messagesOf(opts: { card: TalkCard; state: TalkState; note: string }): ChatMessage[] {
-  const { card, state, note } = opts;
-  const [opening, ...later] = state.lines;
-  const recent = later.slice(-(2 * TALK_LIMITS.historyTurns + 1));
+export interface TalkSoFar {
+  lang: Lang;
+  /** The opening of the partner first. */
+  lines: readonly TalkLine[];
+  /** Behind the last line of the learner, each one in brackets. They are gone from the next request. */
+  notes: readonly string[];
+  /** Older lines of the learner than these are left out. */
+  historyTurns: number;
+}
+
+/** The lines so far, the last one with its notes. The start turn and the opening always stay, so the cache holds. */
+export function messagesOf({ lang, lines, notes, historyTurns }: TalkSoFar): ChatMessage[] {
+  const [opening, ...later] = lines;
+  const recent = later.slice(-(2 * historyTurns + 1));
   // A partner line without the learner's line before it would put two model turns in a row.
   const shown = recent[0]?.who === 'partner' ? recent.slice(1) : recent;
   const last = shown.length - 1;
   return [
-    { role: 'user', content: START[card.lang] },
-    { role: 'assistant', content: opening?.text ?? card.opening },
+    { role: 'user', content: START[lang] },
+    ...(opening === undefined ? [] : [{ role: 'assistant', content: opening.text } as const]),
     ...shown.map(({ who, text }, index): ChatMessage => {
       if (who === 'partner') return { role: 'assistant', content: text };
-      return { role: 'user', content: index === last && note !== '' ? `${text}\n\n(${note})` : text };
+      const behind = index === last && notes.length > 0 ? `\n\n${notes.map((note) => `(${note})`).join(' ')}` : '';
+      return { role: 'user', content: text + behind };
     }),
   ];
 }

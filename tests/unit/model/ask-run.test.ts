@@ -163,6 +163,12 @@ describe('without a model', () => {
     assert.deepEqual(asked, ['Why?']);
   });
 
+  it('puts the words back into the field after a sign-in, and sends nothing by itself', async () => {
+    const { run, asked } = start({ answers: [says('One.')] });
+    await run.resume('Why?');
+    assert.deepEqual([at(run, 'field').draft, asked], ['Why?', []]);
+  });
+
   it('gives the question back when the learner chose nobody', async () => {
     const { run, now } = start({ model: null });
     await run.ask('Why?');
@@ -314,9 +320,18 @@ describe('what the learner does with an answer', () => {
         anchor: OKUL,
         question: 'Why?',
         blocks: [{ kind: 'model', text: 'One.\nTwo.', mark: markOf(SONNET) }],
+        sources: [],
         talk: null,
       },
     ]);
+  });
+
+  it('keeps the rule cards that the model was told about', async () => {
+    const sources = [{ unitId: 'tr.a1.02' }, { unitId: 'tr.a1.05' }];
+    const { run, kept } = start({ answers: [fails({ state: 'ok', value: 'One.', mark: markOf(SONNET), sources })] });
+    await run.ask('Why?');
+    await run.keep(at(run, 'answer').id);
+    assert.deepEqual(kept[0]?.sources, sources);
   });
 
   it('says so when the store cannot write, and can be tried again', async () => {

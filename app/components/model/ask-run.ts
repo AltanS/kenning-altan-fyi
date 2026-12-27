@@ -64,6 +64,8 @@ export interface AskRun {
   subscribe: (listener: () => void) => () => void;
   /** The field, or the written voice where there is no model. */
   open: () => Promise<void>;
+  /** The field with the words of a learner who comes back from a sign-in. They read where it goes, and send it. */
+  resume: (words: string) => Promise<void>;
   /** Back to the answer that the learner went on from. Without one the box closes. */
   close: () => void;
   write: (draft: string) => void;
@@ -175,6 +177,11 @@ export function createAskRun({ anchor, tutor, notes, arrival, onFault }: AskRunD
     if (signal.aborted) return;
     if (model === null) return show({ step: 'none', written });
     showField(model, draft);
+  }
+
+  async function resume(words: string): Promise<void> {
+    draft = words;
+    await open();
   }
 
   function showAnswer(answer: Omit<Exchange, 'id' | 'noteId'>): void {
@@ -291,6 +298,7 @@ export function createAskRun({ anchor, tutor, notes, arrival, onFault }: AskRunD
         anchor: keptAnchor(anchor),
         question: kept.question,
         blocks: [{ kind: 'model', text: kept.sentences.join('\n'), mark: kept.mark }],
+        sources: kept.unitIds.map((unitId) => ({ unitId })),
         talk: null,
       });
       markKept(id, noteId);
@@ -355,6 +363,7 @@ export function createAskRun({ anchor, tutor, notes, arrival, onFault }: AskRunD
       return () => listeners.delete(listener);
     },
     open,
+    resume,
     close,
     write: (words) => {
       if (state.step !== 'field') return;

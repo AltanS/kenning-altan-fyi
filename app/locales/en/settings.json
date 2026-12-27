@@ -148,6 +148,5 @@
   "takenOverOther": "Your entries on this device now belong to your account.",
   "neverSent_one": "{{count}} change was never sent. Nobody can get it back.",
   "neverSent_other": "{{count}} changes were never sent. Nobody can get them back.",
-  "model": "Your model",
-  "modelId": "Id of the model at OpenRouter"
+  "model": "Your model"
 }

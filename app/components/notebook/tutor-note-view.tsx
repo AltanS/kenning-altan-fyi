@@ -5,17 +5,20 @@ import { useTranslation } from 'react-i18next';
 
 import { Link } from '#app/components/link';
 import { AskWord } from '#app/components/model/ask-word';
+import { CardLinks } from '#app/components/model/card-links';
 import { TutorText } from '#app/components/model/model-answer';
 import { ModelLine, WentLine, type InfoGroup } from '#app/components/model/model-line';
 import { useTutorServices } from '#app/components/model/tutor-services';
 import { isWritten, WrittenVoice } from '#app/components/model/written-voice';
+import { DevicePageServices } from '#app/components/page/device-page-services';
+import { rulePath } from '#app/components/practice/own/paths';
 import { SuggestionText } from '#app/components/practice/talk/suggestions';
 import { TalkScript } from '#app/components/practice/talk/talk-script';
 import type { TutorMove } from '#app/lib/ai/tutor/ask-table';
 import type { AnchorKind, ModelMark, TutorNoteBody } from '#app/lib/ai/tutor/contracts';
 import type { Lang } from '#app/lib/lang';
 import { writeFragment } from '#app/lib/shell/contract';
-import { onlySuggestion } from './notes-model';
+import { cardsOf, onlySuggestion } from './notes-model';
 
 /** The numbers of our tests are per move, and a note keeps the thing that it is about. */
 const MOVES = {
@@ -74,7 +77,7 @@ function aboutOf({ anchor, question }: TutorNoteBody, explain: Lang, openRule: s
         </AboutLink>
       );
     case 'rule':
-      return <AboutLink to={'/practice/course/' + encodeURIComponent(anchor.unitId)}>{openRule}</AboutLink>;
+      return <AboutLink to={rulePath(anchor.unitId)}>{openRule}</AboutLink>;
     case 'miss':
       return question === null ? null : <p lang={anchor.lang} className="py-2.5 text-sm">{anchor.right}</p>;
     case 'week':
@@ -100,6 +103,7 @@ function AnswerNote({ note, explain }: TutorNoteProps) {
   const { anchor, blocks } = note;
   const { lang } = anchor;
   const written = blocks.filter(isWritten);
+  const cards = cardsOf(note);
   return (
     <div>
       <div lang={explain} className="grid gap-4">
@@ -114,6 +118,12 @@ function AnswerNote({ note, explain }: TutorNoteProps) {
             ),
         )}
       </div>
+      {/* Only a note with a card asks for the course of this device. */}
+      {cards.length > 0 && (
+        <DevicePageServices>
+          <CardLinks unitIds={cards} lang={lang} />
+        </DevicePageServices>
+      )}
       <About note={note} explain={explain} />
     </div>
   );
