@@ -33,7 +33,8 @@ export function effortFor(thinking: Thinking, efforts: readonly Effort[]): Effor
   return nearest ?? null;
 }
 
-function inputTokensOf({ system, messages, json }: AskRequest): number {
+/** A guess, and nobody has counted it for our four languages yet. */
+export function inputTokensOf({ system, messages, json }: AskRequest): number {
   const schema = json === undefined ? 0 : JSON.stringify(json.schema).length;
   const letters = messages.reduce((sum, message) => sum + message.content.length, system.length + schema);
   return Math.ceil(letters / LETTERS_PER_TOKEN);
@@ -50,6 +51,7 @@ const KNOWS_THINKING: ReadonlySet<ModelInfo['capsFrom']> = new Set(['provider', 
 /** Whether the model may think although it was told not to. Thinking counts against the limit, so it then gets room. */
 export function mayThinkAnyway({ info, request }: Question, { dialect, effort, plan }: Way): boolean {
   if (request.thinking !== 'off') return false;
+  if (info.caps.alwaysThinks === true) return true;
   if (effort !== null) return effort !== 'none';
   return dialect.effortField === null || plan.without.includes('effort') || !KNOWS_THINKING.has(info.capsFrom);
 }

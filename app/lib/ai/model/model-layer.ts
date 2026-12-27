@@ -2,19 +2,21 @@
  * The model layer of one page: the port that the tutor and the course maker ask, and the connections that Settings
  * works with. page-layer.ts makes it in a real browser, a test makes it with gates and engines of its own.
  */
-import type { Kv, Live } from '#app/lib/store/ports';
+import type { Live } from '#app/lib/store/ports';
 import { createConnections } from './connections';
 import { createDesks, type DesksDeps } from './desks';
 import type { GateState } from './gate-rpc';
-import { keepConnections } from './kept-connections';
+import type { KeptConnections } from './kept-connections';
 import { createModelInfos, type FindBundled } from './model-infos';
+import { createOwnEngines } from './own-engines';
 import type { AskResult, Connection, Connections, ModelPort } from './port';
 import { createRouter } from './router';
 import { createStatuses, isAboutTheConnection, stateOf } from './statuses';
 import type { Surroundings } from './surroundings';
 
 export interface ModelLayerDeps extends Pick<DesksDeps, 'linkGate' | 'engines'> {
-  kv: Kv;
+  /** Only one per page, because it makes its changes one after the other. */
+  kept: KeptConnections;
   live: Live;
   permission: Surroundings['permission'];
   findBundled: FindBundled;
@@ -29,14 +31,14 @@ export interface ModelLayer {
   close: () => void;
 }
 
-export function createModelLayer({ kv, live, linkGate, engines, permission, findBundled, now, newId }: ModelLayerDeps): ModelLayer {
+export function createModelLayer({ kept, live, linkGate, engines, permission, findBundled, now, newId }: ModelLayerDeps): ModelLayer {
   const listeners = new Set<() => void>();
-  const kept = keepConnections(kv);
   const statuses = createStatuses(() => {
     for (const listener of listeners) listener();
   });
   const desks = createDesks({ linkGate, engines, onGateState });
-  const infos = createModelInfos({ readProbes: kept.probes, findBundled });
+  const ownEngines = createOwnEngines({ kept, desks });
+  const infos = createModelInfos({ readProbes: kept.probes, checkHere: (connection) => desks.of(connection).check(), findBundled });
 
   /** A gate that crashed has lost a key that was only in memory, so what the last check said is over. */
   function onGateState(connectionId: string, state: GateState | null): void {
@@ -71,11 +73,11 @@ export function createModelLayer({ kv, live, linkGate, engines, permission, find
     return connections;
   }
 
-  const find = async (connectionId: string): Promise<Connection | null> => (await list()).find(({ id }) => id === connectionId) ?? null;
+  const find = async (connectionId: string): Promise<Connection | null> => (await list()).find(({ id }) => id === connectionId) ?? ownEngines.find(connectionId);
 
   return {
     port: createRouter({ find, desks, infos, onResult }),
-    connections: createConnections({ kept, list, find, desks, infos, statuses, onResult, listeners, live, permission, now, newId }),
+    connections: createConnections({ kept, list, find, ownEngines, desks, infos, statuses, onResult, listeners, live, permission, now, newId }),
     close: () => {
       for (const id of desks.open()) desks.close(id);
     },

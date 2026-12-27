@@ -11,19 +11,18 @@ import {
   type Message,
 } from '@litert-lm/core';
 import type { GenerateResult } from '#app/lib/ai/contracts';
-import type { ClientMessage, GenerateJob, ModelFiles, WorkerMessage } from '#app/lib/ai/lm/protocol';
+import type { ClientMessage, GenerateJob, LoadJob, WorkerMessage } from '#app/lib/ai/lm/protocol';
 import { serveModel, takeModelLock, type LoadEvents } from '#app/lib/ai/lm/worker-host';
 import { openBigFile } from '#app/lib/packs/read';
 
-const CONTEXT_TOKENS = 2048;
-/**
- * The limit of a conversation is fixed when it is made, and a clone keeps it. Every request of one feature has its
- * own maxTokens, so the conversation gets room for all of them and the loop below stops at the asked number.
- */
-const CONVERSATION_TOKENS = 400;
 const PROGRESS_STEP_BYTES = 64e6;
 
 let engine: Engine | null = null;
+/**
+ * The limit of a conversation is fixed when it is made, and a clone keeps it. Every request has its own maxTokens, so
+ * the conversation gets the whole window and the loop below stops at the asked number.
+ */
+let windowTokens = 0;
 /** The fixed prompt, prefilled once. The original runs and the clone is kept: a base cannot be cloned twice. */
 let base: { key: string; conversation: Conversation } | null = null;
 /** The live conversation of a talk, with the history it has seen. */
@@ -41,7 +40,7 @@ function configOf(job: GenerateJob, history: GenerateJob['messages'], prefill: b
         { type: SamplerType.TOP_P, p: 0.95, k: 64, temperature: job.temperature, seed: 1 }
       : { type: SamplerType.TOP_K, k: 1, temperature: 0 },
     thinkingConfig: { enableThinking: false },
-    sessionConfig: { maxOutputTokens: Math.max(job.maxTokens, CONVERSATION_TOKENS) },
+    sessionConfig: { maxOutputTokens: windowTokens },
     prefillPrefaceOnInit: prefill,
   };
 }
@@ -122,7 +121,9 @@ async function generate(
 
   const info = await conversation.getBenchmarkInfo().catch(() => null);
   const count = info?.lastDecodeTokenCount ?? tokens;
-  const stats = { ttftMs, tokens: count, tps: info?.lastDecodeTokensPerSecond ?? 0 };
+  // null after a cancel: the conversation then has no count any more.
+  const all = await conversation.getTokenCount().catch(() => null);
+  const stats = { ttftMs, tokens: count, tps: info?.lastDecodeTokensPerSecond ?? 0, ...(all === null ? null : { inputTokens: Math.max(0, all - count) }) };
   if (count >= job.maxTokens) isFull = true;
   // A cancelled conversation cannot be used again, so only a talk turn that ran to its end is kept.
   const isReusable = !signal.aborted && !isFull && job.messages.length > 1;
@@ -147,11 +148,12 @@ function reportReads(file: File, onProgress: (progress: number) => void): void {
   };
 }
 
-async function load(files: ModelFiles, events: LoadEvents): Promise<void> {
-  await loadLiteRtLm(files.wasmUrl);
-  const model = await openBigFile(files.modelUrl);
+async function load({ wasmUrl, modelUrl, contextTokens }: LoadJob, events: LoadEvents): Promise<void> {
+  await loadLiteRtLm(wasmUrl);
+  const model = await openBigFile(modelUrl);
   reportReads(model, events.progress);
-  engine = await Engine.create({ model, maxNumTokens: CONTEXT_TOKENS, benchmarkEnabled: true, modelCache: false });
+  windowTokens = contextTokens;
+  engine = await Engine.create({ model, maxNumTokens: contextTokens, benchmarkEnabled: true, modelCache: false });
   // The device is private in the type and the runtime has no event of its own for losing it.
   engine['webGpuDevice']?.lost.then((info: { message: string }) => events.deviceLost(info.message)).catch(() => {});
 }

@@ -61,6 +61,11 @@ describe('the test of a model', () => {
     assert.deepEqual([cut.schema, cut.problem], [null, 'cut-off']);
   });
 
+  it('learns from an answer that was only thinking', async () => {
+    const { found } = await probe({ problem: 'cut-off' });
+    assert.deepEqual([found.problem, found.streams, found.thinkingOff], ['cut-off', true, false]);
+  });
+
   it('stops at the first problem', async () => {
     const { found, asked } = await probe({ problem: 'no-funds' });
     assert.deepEqual([found.problem, found.schema, asked.length], ['no-funds', null, 1]);

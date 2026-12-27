@@ -133,6 +133,11 @@ export interface ModelCaps {
   /** null: not known. The adapter then asks nothing in advance and reads 'too-long' from the answer. */
   contextTokens: number | null;
   maxOutputTokens: number | null;
+  /**
+   * true: it thinks even when it is told not to, so every question needs room on top. false: a list or a test says
+   * that it can stop. Left out: nobody knows.
+   */
+  alwaysThinks?: boolean;
 }
 
 /** Dollars per token. */

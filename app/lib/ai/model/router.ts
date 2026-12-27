@@ -20,13 +20,18 @@ function refused(problem: AiProblem): AskResult {
 }
 
 export function createRouter({ find, desks, infos, onResult }: RouterDeps): ModelPort {
+  /** Only an engine of this page can lack a model, see ModelInfos. When it has none at all, it knows the reason. */
+  async function whyMissing(connection: Connection): Promise<AiProblem> {
+    const check = await desks.of(connection).check();
+    return check.ok ? 'not-installed' : check.problem;
+  }
+
   return {
     async ask(ref, request) {
       const connection = await find(ref.connectionId);
       if (connection === null) return refused('not-connected');
       const info = await infos.of(connection, ref.model);
-      // Only a file of this device can be unknown, see ModelInfos.
-      if (info === null) return refused('not-installed');
+      if (info === null) return refused(await whyMissing(connection));
       const result = await desks.of(connection).ask(info, request);
       onResult(connection.id, result);
       return result;

@@ -58,6 +58,10 @@ export const CASES = {
   'no-json': { ...CASE, takes: 'none', acts: [JSON_ANSWER] },
   'code-fence': { ...CASE, acts: [{ ...JSON_ANSWER, text: ['```json\n', JSON_SAID, '\n```'] }] },
   cut: answering({ finish: 'length' }),
+  /** It thinks until its room is used up, and has said nothing by then. */
+  'only-thinks': answering({ finish: 'length', thinks: 'apart', text: [] }),
+  /** The same at a server that calls it an ordinary end. */
+  'only-thinks-and-stops': answering({ thinks: 'apart', text: [] }),
   refusal: answering({ finish: 'refusal', text: [] }),
   bill: answering({ usage: 'bill' }),
   'no-numbers': answering({ usage: 'none' }),

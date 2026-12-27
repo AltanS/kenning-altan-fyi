@@ -8,7 +8,7 @@ import { createModelDownload, type ModelDownload } from '#app/components/model/m
 import { takeInUse } from '#app/components/model/device-files';
 import { detectCapability } from '#app/lib/ai/capability';
 import type { DetectCapability } from '#app/lib/ai/contracts';
-import { getLanguageModel, getPacks } from '#app/lib/ai/device';
+import { getDeviceEngine, getPacks } from '#app/lib/ai/device';
 import type { Connections, ModelPort } from '#app/lib/ai/model/port';
 import { signInReturn, startSignIn } from '#app/lib/ai/model/sign-in';
 import type { Tutor } from '#app/lib/ai/tutor/contracts';
@@ -42,7 +42,7 @@ export function createAiServices({ connections, info, infoOf }: Pick<AiServices,
     infoOf,
     getPacks,
     download: createModelDownload({ getPacks, onHere: (model) => takeInUse({ connections, packs: getPacks() }, model) }),
-    stopDeviceModel: async () => (await getLanguageModel())?.unload(),
+    stopDeviceModel: () => getDeviceEngine().unload(),
     detectCapability,
     readBrowser: readAiBrowser,
     startSignIn,

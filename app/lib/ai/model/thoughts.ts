@@ -52,6 +52,18 @@ export function createThoughtFilter(): ThoughtFilter {
   };
 }
 
+/** An end mark, and at some servers a space before it, count as tokens too. */
+const END_TOKENS = 5;
+
+/**
+ * Whether an answer with no words was paid for all the same: the model has thought until its room was used up. That
+ * is a cut answer and not an empty one, and asking again in the same way would end the same way.
+ */
+export function wasOnlyThinking({ text, isFull, outputTokens }: { text: string; isFull: boolean; outputTokens: number | null }): boolean {
+  if (text.trim() !== '') return false;
+  return isFull || (outputTokens ?? 0) > END_TOKENS;
+}
+
 /** Some templates write the opening mark into the question, so only the closing one comes back. */
 export function withoutThoughts(text: string): string {
   const end = text.lastIndexOf(CLOSE);

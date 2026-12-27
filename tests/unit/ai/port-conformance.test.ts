@@ -96,6 +96,8 @@ const EXPECTED = {
   'no-json': { json: true, text: JSON_SAID, level: 'none', questions: 3 },
   'code-fence': { json: true, text: JSON_SAID, level: 'strict' },
   cut: { text: SAID, finish: 'length' },
+  'only-thinks': { problem: 'cut-off' },
+  'only-thinks-and-stops': { problem: 'cut-off' },
   refusal: { problem: 'refused' },
   bill: { text: SAID },
   'no-numbers': { text: SAID },
@@ -178,6 +180,19 @@ describe('the bill of an answer', () => {
   it('is unknown without numbers, and nothing at a local place', async () => {
     assert.deepEqual(await usageOf('openai', 'no-numbers'), { inputTokens: null, outputTokens: null, usd: null, usdFrom: 'unknown' });
     assert.deepEqual(await usageOf('ollama', 'plain'), { inputTokens, outputTokens, usd: 0, usdFrom: 'free' });
+  });
+});
+
+describe('an answer that was only thinking', () => {
+  it('is on the bill, and counts with the worst case where nobody says what it cost', async () => {
+    const ask = async (price: ModelInfo['price']) => {
+      const { adapter, info } = benchOf({ provider: 'openai' });
+      const result = await adapter.ask({ info: { ...info('only-thinks'), price }, request: PLAIN });
+      assert.ok(!result.ok);
+      return [result.problem, result.usage.outputTokens, result.mayHaveRun];
+    };
+    assert.deepEqual(await ask(PRICE), ['cut-off', FAKE_USAGE.outputTokens, false]);
+    assert.deepEqual(await ask(null), ['cut-off', FAKE_USAGE.outputTokens, true]);
   });
 });
 
@@ -307,6 +322,8 @@ describe('what is sent', () => {
     assert.equal(await limitWith({ effort: ['low'], maxOutputTokens: 800 }), 800);
     assert.equal(await limitWith({ effort: [] }), 500);
     assert.equal(await limitWith({ effort: [] }, 'custom'), 500 + THINKING_ROOM);
+    // A test on this device has seen that it thinks all the same.
+    assert.equal(await limitWith({ effort: ['none', 'low'], alwaysThinks: true }), 500 + THINKING_ROOM);
   });
 
   it('gives the room to the thinking only: the words end at the limit of the caller, as a stream and as a whole', async () => {
@@ -359,7 +376,7 @@ describe('the check of a connection', () => {
     assert.deepEqual(check.models[0], {
       id: 'case:plain',
       name: 'Fake: case:plain',
-      caps: { schema: 'strict', effort: ['low', 'medium', 'high'], canStream: true, canStreamWithSchema: true, contextTokens: 90_000, maxOutputTokens: 8000 },
+      caps: { schema: 'strict', effort: ['low', 'medium', 'high'], canStream: true, canStreamWithSchema: true, alwaysThinks: true, contextTokens: 90_000, maxOutputTokens: 8000 },
       capsFrom: 'provider',
       price: { prompt: 0.000001, completion: 0.000004 },
       priceFrom: 'provider',
