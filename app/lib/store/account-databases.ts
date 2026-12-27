@@ -4,16 +4,18 @@ import { accountDatabase, isAccountDatabase, isStoreDatabase, LEFT_OVER_DATABASE
 import { KenningDb } from './db';
 import { databaseExists } from './delete-database';
 import { emptyDatabase, letGo, markLeft, readRemains, type Remains } from './left-over';
+import { listDatabases } from './listed-databases';
 import { isLeftOver, readOwner } from './owner';
 import { STORE_NAME } from './ports';
 import { adoptedOwner, compareIds, UNSENT } from './saved-row';
 
 /** Every database of the store in this browser. */
 export async function storeDatabases(): Promise<string[]> {
-  // Missing in old browsers. The register then names those that it knows.
-  const listed = (await globalThis.indexedDB?.databases?.()) ?? [];
+  const listed = await listDatabases();
+  if (listed !== null) return [...listed].filter((name) => isStoreDatabase(name));
+  // An old browser. The register names those that it knows.
   const { open, owners } = readDatabases();
-  const names = new Set([...listed.map(({ name }) => name ?? ''), STORE_NAME, LEFT_OVER_DATABASE, open, ...Object.keys(owners)]);
+  const names = new Set([STORE_NAME, LEFT_OVER_DATABASE, open, ...Object.keys(owners)]);
   const found: string[] = [];
   for (const name of names) {
     if (isStoreDatabase(name) && (await databaseExists(name))) found.push(name);

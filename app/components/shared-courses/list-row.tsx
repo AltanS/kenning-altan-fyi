@@ -4,13 +4,14 @@ import { useTranslation } from 'react-i18next';
 import { Link } from '#app/components/link';
 import { ExplainText } from '#app/components/practice/text/explain-text';
 import type { CourseCard } from '#app/lib/shared-courses/contract';
-import { hereOf } from '#app/lib/shared-courses/course-facts';
 import { sharedCoursePath } from '#app/lib/shared-courses/paths';
+import type { Standing } from '#app/lib/shared-courses/standing';
 
-/** One course of the list. `localVersion` is the version on this device, or null. */
-export function ListRow({ card, localVersion }: { card: CourseCard; localVersion: number | null }) {
+const STANDING_KEYS = { here: 'here', older: 'newVersion', other: 'otherContent' } as const;
+
+/** One course of the list. `standing` says what of it is on this device. */
+export function ListRow({ card, standing }: { card: CourseCard; standing: Standing['kind'] }) {
   const { t } = useTranslation(['shared', 'own']);
-  const here = hereOf({ local: localVersion, offered: card.version });
   const size = t('size', { count: card.parts, level: card.level, items: card.exercises });
   const by = card.sharedBy === null ? t('noName') : t('by', { name: card.sharedBy });
   return (
@@ -19,7 +20,7 @@ export function ListRow({ card, localVersion }: { card: CourseCard; localVersion
       <Link to={sharedCoursePath(card.id)} className="group block rounded-sm py-3.5 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50">
         <span className="flex items-baseline justify-between gap-3">
           <span className="min-w-0 font-semibold break-words underline underline-offset-4 group-hover:no-underline">{card.title}</span>
-          {here !== 'absent' && <span className="shrink-0 text-xs text-muted-foreground">{t(here === 'older' ? 'newVersion' : 'here')}</span>}
+          {standing !== 'absent' && <span className="shrink-0 text-xs text-muted-foreground">{t(STANDING_KEYS[standing])}</span>}
         </span>
         <span className="mt-0.5 block text-sm break-words">
           <ExplainText text={card.goal} lang={card.lang} />

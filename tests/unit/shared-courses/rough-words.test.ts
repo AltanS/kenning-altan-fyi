@@ -10,6 +10,7 @@ import { createRoutesStub } from 'react-router';
 import { CourseClaims } from '#app/components/own-course/course-claims';
 import { ListRow } from '#app/components/shared-courses/list-row';
 import { CATALOGS } from '#app/i18n/catalogs';
+import { contentHash } from '#app/lib/own-course/copy';
 import type { CourseCard } from '#app/lib/shared-courses/contract';
 import { sampleCourse } from '../../fixtures/own-course';
 
@@ -24,12 +25,12 @@ async function drawn(element: ReactElement, lng: 'en' | 'de' = 'en'): Promise<st
 
 function card(rough: boolean): CourseCard {
   const { id, version, lang, level, title, goal, explainIn } = course;
-  return { id, version, lang, level, title, goal, explainIn, parts: 1, exercises: 8, sharedBy: null, readBy: null, rough, day: '2026-12-26' };
+  return { id, version, lang, level, title, goal, explainIn, parts: 1, exercises: 8, sharedBy: null, readBy: null, rough, contentHash: contentHash(course), day: '2026-12-26' };
 }
 
 describe('rough words', () => {
   it('stand in the list, in the language of the reader', async () => {
-    const row = (rough: boolean) => createElement(ListRow, { card: card(rough), localVersion: null });
+    const row = (rough: boolean) => createElement(ListRow, { card: card(rough), standing: 'absent' });
     assert.ok((await drawn(row(true))).includes('Has rough words.'));
     assert.ok((await drawn(row(true), 'de')).includes('Enthält derbe Wörter.'));
     assert.ok(!(await drawn(row(false))).includes('rough'));

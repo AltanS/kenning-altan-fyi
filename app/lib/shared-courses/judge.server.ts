@@ -6,11 +6,11 @@
  * `ownCourseSchema` counts the answers written out before anything is checked. A course at all limits still takes
  * seconds, so other requests get their turn between two answers.
  */
-import { createHash } from 'node:crypto';
 import { setImmediate as othersFirst } from 'node:timers/promises';
 
 import type { JsonValue } from '#app/lib/json';
 import { faultSteps, toExercise } from '#app/lib/own-course/check';
+import { contentHash } from '#app/lib/own-course/copy';
 import type { ItemDraft } from '#app/lib/own-course/draft';
 import { OWN_COURSE_BYTES, ownCourseSchema, type OwnCourse, type OwnItem, type OwnPart } from '#app/lib/own-course/format';
 import { COURSE_LIMITS, type CourseFault } from '#app/lib/shared-courses/contract';
@@ -91,11 +91,4 @@ function toDraft(item: OwnItem): ItemDraft {
   const [answer = ''] = item.answers;
   const { type, sentence, hint, before, situation, meaning, wrong, other, why } = item;
   return { type, sentence, hint, before, situation, meaning, wrong, other, why, answer };
-}
-
-/** The same for the same course under another id, from another day or by another model. */
-function contentHash({ lang, explainIn, level, title, goal, name, assumes, tags, notHere, rough, parts, dialogue }: OwnCourse): string {
-  return createHash('sha256')
-    .update(JSON.stringify([lang, explainIn, level, title, goal, name, assumes, tags, notHere, rough, parts, dialogue]))
-    .digest('base64url');
 }

@@ -12,6 +12,7 @@ import type { Clock } from './clock';
 import { assertCourseFits } from './course-versions';
 import type { KenningDb } from './db';
 import { pruneHistory } from './history-limit';
+import { keptCourse } from './kept-course';
 import { holdsText, keepTexts, keptText, seenBefore } from './kept-text';
 import { parseKv } from './kv-values';
 import type { Collection, RowCollection, Rows, Store, WriteOptions } from './ports';
@@ -154,6 +155,9 @@ async function keepLoser<C extends RowCollection>({ db, name, winner, loser }: R
   if (loser === undefined) return;
   const kept = keptText({ collection: name, winner, loser });
   if (kept !== null) await keepTexts(db, [kept]);
+  const table = db.rows(name);
+  const copy = keptCourse({ winner, loser });
+  if (copy !== null && (await table.get(copy.id)) === undefined) await table.put(copy);
 }
 
 /** The device id never changes, so reading it before the transaction is safe and keeps `kv` out of the lock. */

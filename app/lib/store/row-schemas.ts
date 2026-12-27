@@ -7,7 +7,7 @@ import { z } from 'zod';
 
 import { jsonValueSchema } from '#app/lib/json';
 import { EXPLAIN_LANGS, LANGS } from '#app/lib/lang';
-import { courseOriginSchema, courseRowRefusal } from '#app/lib/own-course/course-row';
+import { courseRowRefusal } from '#app/lib/own-course/course-row';
 import type { ReviewEvent } from '#app/lib/tutor/types';
 import type { RowCollection, Rows } from './ports';
 import type { AnyRow } from './saved-row';
@@ -76,7 +76,9 @@ export const rowSchemas = {
     body: jsonValueSchema.nullable(),
     entryId: z.string().optional(),
     model: z.string().optional(),
-    origin: courseOriginSchema.optional(),
+    // What it says is judged with the course, because a newer app can know places that this one does not.
+    origin: z.record(z.string(), jsonValueSchema).optional(),
+    before: z.array(z.string()).optional(),
   }),
   profile: z.discriminatedUnion('kind', [
     z.looseObject({

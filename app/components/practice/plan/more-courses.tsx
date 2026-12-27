@@ -47,16 +47,22 @@ export function openRunText({ state, ready }: OpenRun, t: TFunction<'own'>): str
 /** `lang` is the language of the page. A course in another one says so. */
 export function MoreCourses({ lang }: { lang: Lang | null }) {
   const { t, i18n } = useTranslation('own');
-  const rows = useShelfRows(lang);
+  const { rows, newerApp } = useShelfRows(lang);
   const run = useOpenRun();
   return (
     <Section title={t('more')}>
       {rows.map((row) => (
         <RowLink key={row.id} to={ownCoursePath(row.id)} title={<span lang={row.explainIn}>{row.title}</span>}>
           <span className="tabular-nums">
+            {row.isCopy && `${t('copy')}. `}
             {row.lang !== lang && `${languageName(row.lang, i18n.language)}. `}
             {t('partOf', { n: row.n, total: row.total })}
           </span>
+        </RowLink>
+      ))}
+      {newerApp.map(({ id, title, explainIn }) => (
+        <RowLink key={id} to={ownCoursePath(id)} title={<span lang={explainIn ?? undefined}>{title}</span>}>
+          {t('needsNewerApp')}
         </RowLink>
       ))}
       {run !== null && (
