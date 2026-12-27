@@ -2,9 +2,7 @@
  * The two models a course is written with, and the most that one course may cost. The choice is kept on the
  * device. The short list holds only models that were tried (docs/own-courses.md).
  */
-import { companyOf } from './model-names';
-
-/** Two ids as OpenRouter writes them. For the old screens of Settings: a run names each model with its connection. */
+/** Two ids as OpenRouter writes them. A run names each model with its connection. */
 export interface Models {
   advanced: string;
   fast: string;
@@ -34,23 +32,5 @@ export const DEFAULT_MODELS: Models = { advanced: SHORT_LIST.advanced[0].id, fas
 export const LIMITS_USD = [1, 2, 5] as const;
 export const DEFAULT_LIMIT_USD = 2;
 
-/** What we suggest that a new key may spend, as `startConnect` asks for it. */
+/** What we suggest that a new key may spend, as `startSignIn` asks for it. */
 export const KEY_LIMIT_USD = 5;
-
-export { knownName } from './model-names';
-
-function vendorOf(id: string): string {
-  return id.split('/')[0] ?? id;
-}
-
-/** The company both models come from, or null when they come from two. */
-export function sameCompany({ advanced, fast }: Models): string | null {
-  const vendor = vendorOf(advanced);
-  if (vendor !== vendorOf(fast)) return null;
-  return companyOf(advanced) ?? vendor;
-}
-
-/** An id as OpenRouter writes it: "vendor/model". */
-export function isModelId(text: string): boolean {
-  return /^[\w.-]+\/[\w.:-]+$/u.test(text);
-}

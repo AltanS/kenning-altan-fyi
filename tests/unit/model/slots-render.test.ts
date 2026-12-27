@@ -11,9 +11,6 @@ import { createInstance } from 'i18next';
 
 import { ModelOfferSlot } from '#app/components/model/model-offer-slot';
 import { ModelOfferView } from '#app/components/model/model-offer-view';
-import { ModelSettingsSlot } from '#app/components/model/model-settings-slot';
-import { ModelSettingsView } from '#app/components/model/model-settings-view';
-import type { ModelRow } from '#app/components/model/model-pack';
 import { SceneTalkSlot } from '#app/components/model/scene-talk-slot';
 import { SecondAnswerSlot } from '#app/components/model/second-answer-slot';
 import { SecondAnswerView } from '#app/components/model/second-answer-view';
@@ -169,7 +166,6 @@ describe('a slot on the server', () => {
         entryId: 'h:1',
       }),
       createElement(ModelOfferSlot),
-      createElement(ModelSettingsSlot),
     ];
     for (const slot of slots) assert.equal(render(slot), '');
   });
@@ -181,35 +177,7 @@ describe('a slot on the server', () => {
   });
 });
 
-describe('settings and offer', () => {
-  const settings = (row: ModelRow) =>
-    render(
-      createElement(ModelSettingsView, {
-        runtime: 'wllama',
-        bytes: 4_220_000_000,
-        freeBytes: null,
-        row,
-        onDownload: () => {},
-        onPause: () => {},
-        onRemove: () => {},
-      }),
-    );
-
-  it('names the size, the memory and what the pack is doing', () => {
-    const markup = settings({ kind: 'paused', done: 1_000_000_000, total: 4_220_000_000 });
-    assert.ok(markup.includes('id="ai"'));
-    assert.ok(markup.includes('4.22 GB'));
-    assert.ok(markup.includes('7 GB'));
-    assert.ok(markup.includes('Paused at 1.00 GB of 4.22 GB'));
-    assert.ok(!markup.includes('Your browser reports'));
-  });
-
-  it('lets a half download be removed, but not a running one', () => {
-    const half = { done: 1_000_000_000, total: 4_220_000_000 };
-    assert.ok(settings({ kind: 'paused', ...half }).includes(enExplain.settingsRemove));
-    assert.ok(!settings({ kind: 'downloading', ...half }).includes(enExplain.settingsRemove));
-  });
-
+describe('the offer line', () => {
   it('offers with the size and a link to the settings', () => {
     const Stub = createRoutesStub([
       { path: '/', Component: () => createElement(ModelOfferView, { size: '4.22 GB', onRefuse: () => {} }) },

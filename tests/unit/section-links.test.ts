@@ -5,6 +5,8 @@ import { it } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 
+import { sectionIdOf } from '#app/hooks/use-section-link';
+
 const APP = fileURLToPath(new URL('../../app/', import.meta.url));
 
 function sources(): string[] {
@@ -18,8 +20,14 @@ function found(pattern: RegExp): string[] {
 }
 
 it('every link into Settings leads to a section', () => {
-  const links = found(/\/settings#([\w-]+)/g);
+  const links = found(/\/settings#([\w-]+)/g).map((name) => sectionIdOf('#' + name) ?? '');
   const sections = found(/<SettingsSection id="([\w-]+)"/g);
   assert.ok(links.includes('data') && links.includes('ai'), links.join(', '));
   assert.deepEqual(links.filter((id) => !sections.includes(id)), []);
+});
+
+it('an old name of a section still leads there', () => {
+  assert.equal(sectionIdOf('#model'), 'ai');
+  assert.equal(sectionIdOf('#data'), 'data');
+  assert.equal(sectionIdOf(''), null);
 });

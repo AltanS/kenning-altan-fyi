@@ -11,8 +11,6 @@ import type { RunProblem } from '../problem';
 import type { CourseWish } from '../prompts';
 import type { MakerModels, MakerSize, PartProgress } from '../run';
 
-export type { Account } from '../old-account';
-
 /** The worker refuses a longer wish, note or answer, and a higher limit, whatever a screen lets through. */
 export const WISH_MAX = 300;
 export const LIMIT_MAX_USD = 5;
