@@ -106,7 +106,7 @@ function casesOf(move: Move, lang: Lang, set: QuestionSet): Case[] {
         })),
       ];
     case 'second-translation':
-      return pairsOf(lang).map(([to, text]) => ({ asked: to + ': ' + text, build: () => secondTranslation({ text, from: lang, to }) }));
+      return pairsOf(lang).map(([to, text]) => ({ asked: to + ': ' + text, build: () => secondTranslation({ text, from: lang, to, facts: null }) }));
     case 'more-examples':
       return set.words.map(([text, meaning]) => ({
         asked: text + ' (' + meaning + ')',

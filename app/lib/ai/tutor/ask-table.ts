@@ -94,7 +94,10 @@ export interface AskStyle {
   againTemperature: number | null;
   /** Lines of the learner that stay in the prompt. */
   historyTurns: number;
-  /** The most that the learner card may take, in tokens (design/F4 4.3). */
+  /**
+   * The most that the facts may take, in tokens (design/F4 4.3): the learner card, and in a second translation the lines
+   * of the word list. 0: none.
+   */
   contextTokens: number;
   thinking: Thinking;
   guards: readonly GuardName[];
@@ -178,12 +181,12 @@ export const ASK_TABLE = {
     capable: BIG['sentence-parts'],
   },
   'more-examples': {
-    small: { ...BASE, format: 'lines', instructions: 'target', maxTokens: 80, temperature: 0.5, contextTokens: 100, guards: [...HARM, 'not-in-sentence', 'repeat'] },
+    small: { ...BASE, format: 'lines', instructions: 'target', maxTokens: 80, temperature: 0.2, againTemperature: 0.6, contextTokens: 100, guards: [...HARM, 'not-in-sentence', 'repeat'] },
     middle: BIG['more-examples'],
     capable: BIG['more-examples'],
   },
   'second-translation': {
-    small: { ...BASE, maxTokens: 200, temperature: 0, contextTokens: 0, guards: [...HARM, 'length-ratio', 'new-number'] },
+    small: { ...BASE, maxTokens: 200, temperature: 0, contextTokens: 200, guards: [...HARM, 'length-ratio', 'new-number'] },
     middle: BIG['second-translation'],
     capable: BIG['second-translation'],
   },

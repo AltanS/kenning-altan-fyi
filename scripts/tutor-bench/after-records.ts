@@ -4,6 +4,9 @@ import { join } from 'node:path';
 import { z } from 'zod';
 
 import { LANGS } from '#app/lib/lang';
+import { hashOfStyle } from '../ai-gates/hash';
+import { learnerLinesHash } from './learner-lines';
+import { styleOfModel } from './models';
 
 const head = {
   model: z.string(),
@@ -33,7 +36,11 @@ export type AfterRecord = z.infer<typeof afterRecordSchema>;
 
 const folderOf = (dir: string): string => join(dir, 'after');
 
-const keyOf = ({ move, lang, id }: AfterRecord): string => `${move}|${lang}|${id}`;
+type RecordName = Pick<AfterRecord, 'move' | 'lang' | 'id' | 'askHash' | 'itemsHash'>;
+
+/** Another way of asking, or other items, is another question. */
+const keyOf = ({ move, lang, id, askHash, itemsHash }: RecordName): string =>
+  [move, lang, id, askHash, itemsHash].join('|');
 
 function readFile(path: string): AfterRecord[] {
   if (!existsSync(path)) return [];
@@ -43,7 +50,7 @@ function readFile(path: string): AfterRecord[] {
     .map((line) => afterRecordSchema.parse(JSON.parse(line)));
 }
 
-export function readAfterRecords(dir: string): AfterRecord[] {
+function allAfterRecords(dir: string): AfterRecord[] {
   const folder = folderOf(dir);
   if (!existsSync(folder)) return [];
   return readdirSync(folder)
@@ -51,12 +58,27 @@ export function readAfterRecords(dir: string): AfterRecord[] {
     .flatMap((name) => readFile(join(folder, name)));
 }
 
+/** The answers of the way of asking and the items of today. The older ones stay in the folder. */
+export function readAfterRecords(dir: string): AfterRecord[] {
+  const known = new Map<string, string>();
+  const hashOf = ({ model, move }: AfterRecord): string => {
+    const key = model + '|' + move;
+    const hash = known.get(key) ?? hashOfStyle({ move, style: styleOfModel(move, model) });
+    known.set(key, hash);
+    return hash;
+  };
+  const items = new Map(LANGS.map((lang) => [lang, learnerLinesHash(lang)]));
+  return allAfterRecords(dir).filter(
+    (record) => record.askHash === hashOf(record) && record.itemsHash === items.get(record.lang),
+  );
+}
+
 export function openAfterRecords(dir: string, model: string) {
   mkdirSync(folderOf(dir), { recursive: true });
   const path = join(folderOf(dir), `${model.replaceAll('/', '_')}.jsonl`);
   const done = new Set(readFile(path).map(keyOf));
   return {
-    has: (key: string) => done.has(key),
+    has: (name: RecordName) => done.has(keyOf(name)),
     add(record: AfterRecord) {
       done.add(keyOf(record));
       appendFileSync(path, `${JSON.stringify(record)}\n`);

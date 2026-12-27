@@ -230,6 +230,18 @@
       "title": "Translator",
       "body": "If your browser has no translator of its own, Kenning translates with Bergamot and its language files. Both come from Mozilla and run on your device. The website below has the source code."
     },
+    "deviceModel": {
+      "title": "Language model on your device",
+      "body": "You can download a model in Settings, and it then runs on your device. Google made Gemma 4. The LiteRT community and Unsloth made the files for browsers. Kenning gives you these files without a change."
+    },
+    "litert": {
+      "title": "Program for a model on the graphics chip",
+      "body": "LiteRT-LM runs the language model in your browser, on the graphics chip."
+    },
+    "wllama": {
+      "title": "Program for a model on the processor",
+      "body": "If the browser cannot use the graphics chip, wllama runs the language model on the processor. It is made with llama.cpp."
+    },
     "fonts": {
       "title": "Fonts",
       "body": "Kenning loads these fonts from its own server."

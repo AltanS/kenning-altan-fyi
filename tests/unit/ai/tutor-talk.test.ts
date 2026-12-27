@@ -124,6 +124,8 @@ describe('a talk through the tutor', () => {
   });
 });
 
+const rightAnd = (isSame: boolean) => () => ({ text: JSON.stringify({ note: 'Both take “-e”.', isCorrect: true, isSame }) });
+
 describe('could mine be right too', () => {
   it('asks a small model about the word in its sentence, in two short questions, and code writes the note', async () => {
     const { tutor, port } = await tutorWith('small', () => ({ text: 'Eve gidiyorum.' }));
@@ -132,9 +134,23 @@ describe('could mine be right too', () => {
     assert.equal(port.asked.length, 1);
 
     const right = await tutorWith('small', ({ request }) => ({ text: request.system.startsWith('Two sentences') ? 'YES' : 'OK' }));
-    const same = await right.tutor.secondLook({ ...MISS, typed: 'Evime' });
-    assert.deepEqual(same.state === 'ok' && same.value, { couldBeRight: true, note: '{Evime gidiyorum.} = {Eve gidiyorum.}' });
+    const same = await right.tutor.secondLook({ ...MISS, typed: 'Okula' });
+    assert.deepEqual(same.state === 'ok' && same.value, { couldBeRight: true, note: '{Okula gidiyorum.} = {Eve gidiyorum.}' });
     assert.equal(right.port.asked.length, 2);
+    // Only an ending is different, and code called it a miss.
+    assert.deepEqual(await right.tutor.secondLook({ ...MISS, typed: 'Evime' }), { state: 'refused', failure: 'against-verdict' });
+  });
+
+  it('does not show a form of a small model that stands in neither answer', async () => {
+    const { tutor } = await tutorWith('small', () => ({ text: 'Evden gidiyorum.' }));
+    assert.deepEqual(await tutor.secondLook(MISS), { state: 'refused', failure: 'unknown-form' });
+  });
+
+  it('takes the yes of a middle model without its reason, and the no with it', async () => {
+    const yes = await (await tutorWith('middle', rightAnd(true))).tutor.secondLook({ ...MISS, typed: 'Okula' });
+    assert.deepEqual(yes.state === 'ok' && yes.value, { couldBeRight: true, note: '{Okula gidiyorum.} = {Eve gidiyorum.}' });
+    const no = await (await tutorWith('middle', rightAnd(false))).tutor.secondLook({ ...MISS, typed: 'Okula' });
+    assert.deepEqual(no.state === 'ok' && no.value, { couldBeRight: false, note: 'Both take {-e}.' });
   });
 
   it('asks a bigger model once, and stays quiet about an answer that it cannot read', async () => {

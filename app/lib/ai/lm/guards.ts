@@ -11,6 +11,8 @@ export const MARKS = /[*_#[\]<>{}|]|https?:|\p{Extended_Pictographic}/u;
 /** A heading, a bullet, or a label in front of the answer. */
 const NOTES = /^\s*(\*\*|#|[-*]\s)|(?<!\p{L})(Übersetzung|Çeviri|Translation|Note|Hinweis|Not)\s*:/mu;
 
+const TWO_VERSIONS = /\s\/\s/u;
+
 function linesOf(text: string): string[] {
   return text
     .split('\n')
@@ -52,13 +54,24 @@ export function hasWrongLength(source: string, text: string): boolean {
   return ratio < MIN_RATIO || ratio > MAX_RATIO;
 }
 
+/**
+ * "Çok işim var. *(or: ...)*" and "**çok** soğuk": a small model writes a second version, a remark or stars around a
+ * translation that is good. What stands in brackets or stars and is not in the source goes, and the rest is checked.
+ */
+function withoutAdditions(text: string, source: string): string {
+  const bare = source.includes('(') ? text : text.replaceAll(/\s*\*{0,2}\([^()]*\)\*{0,2}/gu, '');
+  return (source.includes('*') ? bare : bare.replaceAll('*', '')).trim();
+}
+
 export function checkTranslation({ source, text, to }: { source: string; text: string; to: Lang }): GuardResult {
-  const out = text.trim();
   const from = source.trim();
+  const out = withoutAdditions(text, from);
   if (out === '') return fail('empty');
   if (THINK_TAGS.test(out) && !THINK_TAGS.test(from)) return fail('think-tags');
   const hasNewBreak = out.includes('\n\n') && !from.includes('\n');
-  if (hasNewBreak || (NOTES.test(out) && !NOTES.test(from))) return fail('markup');
+  // "Yeni doktor musunuz? / Yeni doktor musun?": two versions, and nobody says which one is meant.
+  const isNew = (sign: RegExp): boolean => sign.test(out) && !sign.test(from);
+  if (hasNewBreak || isNew(NOTES) || isNew(TWO_VERSIONS)) return fail('markup');
   if (hasWrongLength(from, out)) return fail('length-ratio');
   const digits = (value: string) =>
     numbersIn(value)

@@ -1,9 +1,15 @@
 /** Which answers a run still needs, and how one of them is made. No browser here, the page is a function. */
+import { ASK_TABLE } from '#app/lib/ai/tutor/ask-table';
+import { translationFacts } from '#app/lib/ai/tutor/moves/second-translation';
 import type { Lang } from '#app/lib/lang';
 import type { Hashes } from './hash';
 import { sourcesOf, type ItemFile } from './items';
 import { lineKey, type RunLine, type RunTurn } from './lines';
 import type { PageReply, PageRequest } from './page/protocol';
+import { repoLexicon } from './repo-lexicon';
+
+/** The only row with room for them. A model of another row is asked without, see page-moves.ts. */
+const FACT_TOKENS = ASK_TABLE['second-translation'].small.contextTokens;
 
 export type Ask = (request: PageRequest) => Promise<PageReply>;
 
@@ -96,7 +102,11 @@ function requestOf(job: Exclude<Job, { feature: 'talk' }>): PageRequest {
     };
   }
   if (source === null) throw new Error(`${job.feature} needs a source language.`);
-  if (job.feature === 'translate') return { kind: 'translate', text: job.item.text, from: source, to: target };
+  if (job.feature === 'translate') {
+    const text = { text: job.item.text, from: source, to: target };
+    const facts = translationFacts({ ...text, lexicon: repoLexicon(), mostTokens: FACT_TOKENS });
+    return { kind: 'translate', ...text, facts };
+  }
   return {
     kind: 'sentence',
     sentence: job.item.texts[target],

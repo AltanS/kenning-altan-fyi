@@ -1,7 +1,7 @@
 /**
  * Turns the judged runs of the bench into the test results that the app shows. The results of other runs stay.
  *
- *   node --import tsx scripts/tutor-bench/results.ts [--talks <folder of run.ts>] [--after <folder of after-talk.ts>]
+ *   node --import tsx scripts/tutor-bench/results.ts [--talks <folders of run.ts>] [--after <folder of after-talk.ts>]
  *     [--page <folder of run.ts --set other>]
  *
  * A run counts when the ask table asks its model in that way today. A line that both judges read is a sample, and the
@@ -13,7 +13,7 @@ import { resolve } from 'node:path';
 import type { TalkLine } from '#app/lib/ai/contracts';
 import { isWithinLimits, type AskStyle, type TestResult } from '#app/lib/ai/tutor/ask-table';
 import { knownInScene, plainFailure } from '#app/lib/ai/tutor/talk/plain';
-import { one, parseFlags } from '../ai-gates/args';
+import { parseFlags } from '../ai-gates/args';
 import { hashOfStyle, itemsHash } from '../ai-gates/hash';
 import { MOVE_OF } from '../ai-gates/items';
 import type { Lang } from '#app/lib/lang';
@@ -216,8 +216,7 @@ const ofPair = (sample: Sample): string =>
 
 const flags = parseFlags(process.argv.slice(2), ['talks', 'after', 'page']);
 const samplesOf = (name: string, read: (dir: string) => Sample[]): Sample[] => {
-  const dir = one(flags, name);
-  return dir === undefined ? [] : read(resolve(dir));
+  return (flags.get(name) ?? []).flatMap((dir) => read(resolve(dir)));
 };
 const samples = [
   ...samplesOf('talks', talkSamples),

@@ -35,9 +35,17 @@ describe('checkTranslation', () => {
     assert.equal(translation('Der Zug kommt um 15 Uhr an.', 'Tren saat 16 gibi geliyor.'), 'new-number');
     assert.equal(translation(SOURCE, 'Ich habe den Termin auf Donnerstag verlegt, weil es so ist.'), 'wrong-language');
     assert.equal(translation(SOURCE, `Çeviri: ${GOOD}`), 'markup');
-    assert.equal(translation(SOURCE, `**${GOOD}**`), 'markup');
+    assert.equal(translation(SOURCE, `${GOOD} / Randevumu erteledim.`), 'markup');
     assert.equal(translation(SOURCE, `${GOOD}\n\nNot: resmi.`), 'markup');
     assert.equal(translation(SOURCE, `<think></think>${GOOD}`), 'think-tags');
+  });
+
+  it('takes off the stars and the remark that a small model adds, and leaves those of the source', () => {
+    for (const added of [`**${GOOD}**`, `${GOOD} *(or: Randevumu erteledim.)*`, `${GOOD} (polite)`]) {
+      assert.deepEqual(checkTranslation({ source: SOURCE, text: added, to: 'tr' }), { ok: true, text: GOOD }, added);
+    }
+    const starred = 'Randevumu *(dişçi)* erteledim.';
+    assert.deepEqual(checkTranslation({ source: 'Ich habe den Termin *(Zahnarzt)* verschoben.', text: starred, to: 'tr' }), { ok: true, text: starred });
   });
 
   it('allows what the source has too', () => {

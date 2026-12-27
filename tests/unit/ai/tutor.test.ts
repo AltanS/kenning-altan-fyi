@@ -222,7 +222,7 @@ describe('the moves beside a sentence', () => {
   });
 
   it('keeps the examples that hold the phrase', async () => {
-    const { tutor } = await tutorWith({ script: [{ text: 'Bu ev çok büyük.\nBugün hava güzel.' }] });
+    const { tutor } = await tutorWith({ script: ({ request }) => ({ text: request.system.startsWith('Write two') ? 'Bu ev çok büyük.\nBugün hava güzel.' : 'OK' }) });
     const answer = await tutor.moreExamples(ANCHOR, { phrase: 'ev' });
     assert.deepEqual(answer.state === 'ok' && answer.value.map((note) => note.text), ['Bu ev çok büyük.']);
   });

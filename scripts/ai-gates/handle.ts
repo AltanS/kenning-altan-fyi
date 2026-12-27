@@ -5,7 +5,8 @@
 import type { LanguageModel } from '#app/lib/ai/contracts';
 import type { ModelRequest } from '#app/lib/ai/lm/client';
 import { ModelError } from '#app/lib/ai/lm/errors';
-import { ASK_TABLE } from '#app/lib/ai/tutor/ask-table';
+import { ASK_TABLE, styleOf } from '#app/lib/ai/tutor/ask-table';
+import { findExamples } from '#app/lib/ai/tutor/moves/more-examples';
 import { createGuidedPartner } from '#app/lib/ai/tutor/talk/guided';
 import type { AskLine, Partner } from '#app/lib/ai/tutor/talk/partner';
 import type { TalkScene } from '#app/lib/ai/tutor/talk/scene';
@@ -59,12 +60,15 @@ export type PartnerFor = (input: { ask: AskLine; scene: TalkScene }) => Partner 
 
 const guided: PartnerFor = (input) => createGuidedPartner({ ...input, style: ASK_TABLE['talk-scene'].small, lines: [] });
 
-function questionOf(request: Exclude<FeatureRequest, { kind: 'talk-open' | 'talk-say' }>): PageQuestion {
+type ExamplesRequest = Extract<FeatureRequest, { kind: 'examples' }>;
+
+/** Every test item is written for this level. */
+const LEVEL = 'A2';
+
+function questionOf(request: Exclude<FeatureRequest, { kind: 'talk-open' | 'talk-say' | 'examples' }>): PageQuestion {
   switch (request.kind) {
     case 'sentence':
       return { ...request, move: 'sentence-parts' };
-    case 'examples':
-      return { ...request, move: 'more-examples' };
     case 'translate':
       return { ...request, move: 'second-translation' };
   }
@@ -87,6 +91,22 @@ export function createHandler({ model, partnerFor = guided }: HandlerDeps) {
     if (!reply.ok) return plain(reply.problem);
     const checked = checkedAnswer(question, reply);
     return checked.ok ? { ...plain('ok'), shown: checked.text } : { ...plain('refused'), failure: checked.failure };
+  }
+
+  async function examples({ lang, phrase, meaning, pattern, own }: ExamplesRequest): Promise<Outcome> {
+    const opened = await model();
+    if (opened === null) return plain('absent');
+    const found = await findExamples({
+      style: styleOf('more-examples', { model: opened.modelId, place: 'device' }),
+      lang,
+      level: LEVEL,
+      phrase: { text: phrase, meaning },
+      pattern: new RegExp(pattern, 'iu'),
+      own,
+      ask: (request) => generated(opened, request),
+    });
+    if (found.ok) return { ...plain('ok'), shown: found.lines.join('\n') };
+    return 'problem' in found ? plain(found.problem) : { ...plain('refused'), failure: found.failure };
   }
 
   async function openTalk({ address, ...card }: Extract<FeatureRequest, { kind: 'talk-open' }>['scene']): Promise<Outcome> {
@@ -118,6 +138,8 @@ export function createHandler({ model, partnerFor = guided }: HandlerDeps) {
         return openTalk(request.scene);
       case 'talk-say':
         return sayTalk(request.text);
+      case 'examples':
+        return examples(request);
       default:
         return answer(questionOf(request));
     }

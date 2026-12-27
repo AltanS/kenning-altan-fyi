@@ -7,7 +7,6 @@
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { createLexicon } from '#app/lib/dictionary/lexicon';
 import type { AskRequest, ModelPort } from '#app/lib/ai/model/port';
 import type { TutorAnchor, TutorModel } from '#app/lib/ai/tutor/contracts';
 import type { TutorContent } from '#app/lib/ai/tutor/content';
@@ -15,21 +14,15 @@ import { createTutor } from '#app/lib/ai/tutor/tutor';
 import { LANGS, type Lang } from '#app/lib/lang';
 import { z } from 'zod';
 import { createMemoryStore } from '#app/lib/store/memory';
-import { conceptSchema, tagSchema, unitSchema } from '../../content/schema';
+import { tagSchema, unitSchema } from '../../content/schema';
 import { skillKey, type Unit } from '#app/lib/tutor/types';
+import { repoLexicon } from '../ai-gates/repo-lexicon';
 import { GROUNDED } from './grounded-questions';
 import { QUESTIONS } from './moves-questions';
 
 const ROOT = join(import.meta.dirname, '..', '..', 'content');
 const jsonOf = (path: string) => z.json().parse(JSON.parse(readFileSync(join(ROOT, path), 'utf8')));
 const UNIT_FILE = /\.a\d\.\d\d\.json$/u;
-
-const lexicon = createLexicon({
-  schema: 1,
-  version: 'bench',
-  phrases: [],
-  concepts: readdirSync(join(ROOT, 'lexicon/concepts')).flatMap((name) => z.array(conceptSchema).parse(jsonOf('lexicon/concepts/' + name))),
-});
 
 const unitsOf = (lang: Lang): Unit[] =>
   readdirSync(join(ROOT, 'course', lang))
@@ -44,7 +37,7 @@ function contentOf(lang: Lang): TutorContent {
     return Object.assign({}, unit, { items: [...unit.items, ...own] });
   });
   const tags = z.array(tagSchema).parse(jsonOf('course/' + lang + '/tags.json'));
-  return { units: async () => ({ units, tags }), scenes: async () => [], lexicon: async () => lexicon };
+  return { units: async () => ({ units, tags }), scenes: async () => [], lexicon: async () => repoLexicon() };
 }
 
 const MODEL: TutorModel = { ref: { connectionId: 'here', model: 'gemma-4-E4B-it' }, provider: 'device', place: 'device', name: null, maker: null, label: 'Gemma 4 E4B', cls: 'small', family: 'gemma-4-e4b' };

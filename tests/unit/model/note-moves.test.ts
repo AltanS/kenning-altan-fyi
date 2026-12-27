@@ -10,14 +10,22 @@ import {
 } from '#app/lib/ai/tutor/note-moves';
 import { infoOf } from '#app/lib/ai/tutor/results';
 import type { SecondRequest } from '#app/lib/ai/contracts';
+import { LETTERS_PER_TOKEN, type TutorModel } from '#app/lib/ai/tutor/contracts';
+import { translationFacts } from '#app/lib/ai/tutor/moves/second-translation';
+import type { Lexicon } from '#app/lib/dictionary/lexicon';
+import { repoLexicon } from '../../../scripts/ai-gates/repo-lexicon';
 import { createFakeModelPort, FAKE_MODELS, type FakeScript } from '../../support/fake-model-port';
 import { GEMMA } from './small-tutor';
 
 const ON_DEVICE = { ...GEMMA, ref: FAKE_MODELS.small.ref };
+const MIDDLE: TutorModel = { ...GEMMA, place: 'cloud', cls: 'middle', ref: FAKE_MODELS.middle.ref };
 
-function moves(script: FakeScript) {
+function moves(
+  script: FakeScript,
+  { model = ON_DEVICE, lexicon = null }: { model?: TutorModel; lexicon?: Lexicon | null } = {},
+) {
   const port = createFakeModelPort(script);
-  const deps = { port, info: infoOf, model: async () => ON_DEVICE };
+  const deps = { port, info: infoOf, model: async () => model, content: { lexicon: async () => lexicon } };
   return {
     asked: port.asked,
     parts: createSentenceParts(deps),
@@ -93,7 +101,11 @@ describe('more sentences with a phrase', () => {
   };
 
   it('are asked for with the wording of the blind test, at A2 for a small model, one note for each', async () => {
-    const { examples, asked } = moves([{ text: 'Ich warte auf den Bus.\nWarte auf mich!' }]);
+    const { examples, asked } = moves([
+      { text: 'Ich warte auf den Bus.\nWarte auf mich!' },
+      { text: 'OK' },
+      { text: 'Warte auf mich.' },
+    ]);
     const answer = await examples(REQUEST);
     assert.deepEqual(answer.state === 'ok' && answer.value, [
       { kind: 'example', words: ['warten auf'], text: 'Ich warte auf den Bus.' },
@@ -110,14 +122,54 @@ describe('more sentences with a phrase', () => {
   });
 
   it('are refused when they only repeat the sentence of the reader', async () => {
-    const { examples } = moves([{ text: REQUEST.own }]);
+    const { examples } = moves(() => ({ text: REQUEST.own }));
     assert.deepEqual(await examples(REQUEST), { state: 'refused', failure: 'repeat' });
   });
 
   it('lose the sentence that the token limit cut', async () => {
-    const { examples } = moves([{ text: 'Ich warte auf den Bus.\nWartest du auf', finish: 'length' }]);
+    const { examples } = moves([{ text: 'Ich warte auf den Bus.\nWartest du auf', finish: 'length' }], {
+      model: MIDDLE,
+    });
     const answer = await examples(REQUEST);
     assert.deepEqual(answer.state === 'ok' && answer.value.map(({ text }) => text), ['Ich warte auf den Bus.']);
+  });
+
+  it('are read once more by a small model, which writes others for those that it would mend', async () => {
+    const first = { text: 'Ich warte auf dem Bus.\nWarte auf mich!' };
+    const again = { text: 'Warte auf mich!\nWartest du auf Anna?' };
+    const { examples, asked } = moves([
+      first,
+      { text: 'Ich warte auf den Bus.' },
+      { text: 'OK' },
+      again,
+      { text: 'OK' },
+    ]);
+    const answer = await examples(REQUEST);
+    assert.deepEqual(answer.state === 'ok' && answer.value.map(({ text }) => text), [
+      'Warte auf mich!',
+      'Wartest du auf Anna?',
+    ]);
+    assert.deepEqual(
+      asked.map(({ request }) => request.temperature),
+      [0.2, 0, 0, 0.6, 0],
+    );
+  });
+
+  it('are refused when the small model would mend each of them', async () => {
+    const { examples } = moves(({ request }) => ({
+      text: request.system.startsWith('Write two') ? 'Ich warte auf dem Bus.' : 'Ich warte auf den Bus.',
+    }));
+    assert.deepEqual(await examples(REQUEST), { state: 'refused', failure: 'empty' });
+  });
+
+  it('say which case a Turkish verb goes with', async () => {
+    const phrase = { text: 'telefon etmek', meaning: 'to call', pattern: /telefon et/iu };
+    const { examples, asked } = moves([{ text: 'Anneme telefon ettim.\nBana telefon et!' }], { model: MIDDLE });
+    await examples({ ...REQUEST, lang: 'tr', phrase });
+    assert.equal(
+      asked[0]?.request.messages.at(-1)?.content,
+      'Phrase: telefon etmek (to call)\nUsed as: birine telefon etmek',
+    );
   });
 });
 
@@ -142,12 +194,41 @@ describe('a second translation', () => {
       /between German and Turkish\. Keep the meaning exactly.*German du is Turkish sen/,
     );
     assert.equal(
-      there?.messages[0]?.content,
+      there?.messages.at(-1)?.content,
       `Translate from German to Turkish. Reply with the translation only.\n\n${REQUEST.text}`,
     );
     assert.equal(there?.temperature, 0);
     assert.match(here?.system ?? '', /between Turkish and German\. .*German du is Turkish sen/);
     assert.match(here?.messages[0]?.content ?? '', /^Translate from Turkish to German\./);
+  });
+
+  it('comes with three examples and the words of the list for a small model, and with neither for a bigger one', async () => {
+    const answers: FakeScript = [{ text: 'Kulağın ağrıyor mu?' }, { text: 'Kulağın ağrıyor mu?' }];
+    const request = { ...REQUEST, text: 'Does your ear hurt?', from: 'en' } as const;
+    const small = moves(answers, { lexicon: repoLexicon() });
+    await small.second(request);
+    const messages = small.asked[0]?.request.messages ?? [];
+    assert.equal(messages.length, 7);
+    assert.equal(messages[1]?.content, 'Komşumun eski bir arabası var.');
+    assert.match(
+      messages.at(-1)?.content ?? '',
+      /\n\nFrom the dictionary: .*ear = kulak \(kulağın, kulağı, kulağa\).*\n\nDoes your ear hurt\?$/,
+    );
+
+    const middle = moves(answers, { lexicon: repoLexicon(), model: MIDDLE });
+    await middle.second(request);
+    assert.equal(middle.asked[0]?.request.messages.length, 1);
+    assert.doesNotMatch(middle.asked[0]?.request.messages[0]?.content ?? '', /dictionary/);
+  });
+
+  it('leaves out the common words of a long text and never one half of a line', () => {
+    const lexicon = repoLexicon();
+    const text = 'The ear and the house and the dog and the water and the doctor and the kitchen are big.';
+    const all = translationFacts({ text, from: 'en', to: 'tr', lexicon, mostTokens: 500 }).words;
+    const some = translationFacts({ text, from: 'en', to: 'tr', lexicon, mostTokens: 30 }).words;
+    assert.ok(some.length > 0 && some.length < all.length);
+    assert.ok(some.every((line) => all.includes(line)));
+    assert.ok(some.join('').length <= 30 * LETTERS_PER_TOKEN);
   });
 
   it('is refused by the guard and at the token limit', async () => {

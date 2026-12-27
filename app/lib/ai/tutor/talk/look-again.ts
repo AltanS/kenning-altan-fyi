@@ -10,13 +10,16 @@ import type { Prompt } from '#app/lib/ai/tutor/moves/move';
 import {
   askIfCorrect,
   askIfSame,
+  differInOneEnding,
   inItsSentence,
+  isFromTheAnswers,
   readIfSame,
   readSecondLook,
   secondLook,
   SECOND_LOOK_JSON,
   type SecondLook,
   type SecondLookInput,
+  type TwoAnswers,
 } from '#app/lib/ai/tutor/moves/second-look';
 import type { Lang } from '#app/lib/lang';
 import { askWhole, formatFor, markOf, rowFor, type MoveRequest } from './ask-model';
@@ -35,6 +38,7 @@ export interface LookAgainInput {
 type Read = { state: 'read'; value: SecondLook } | Extract<TutorAnswer<never>, { state: 'refused' | 'problem' }>;
 
 interface Reading extends SecondLookInput {
+  cls: TutorModel['cls'];
   guards: AskStyle['guards'];
   ask: (prompt: Prompt, json?: MoveRequest['json']) => ReturnType<typeof askWhole>;
 }
@@ -42,19 +46,26 @@ interface Reading extends SecondLookInput {
 const UNREADABLE = { state: 'problem', problem: 'unreadable' } as const satisfies Read;
 const refused = (failure: GuardName): Read => ({ state: 'refused', failure });
 
-async function inOneQuestion({ ask, guards, ...input }: Reading): Promise<Read> {
+const inBraces = (text: string): string => '{' + text + '}';
+
+const areEqual = ({ typed, right }: TwoAnswers): string => inBraces(typed) + ' = ' + inBraces(right);
+
+async function inOneQuestion({ ask, cls, guards, ...input }: Reading): Promise<Read> {
   const answer = await ask(secondLook(input), SECOND_LOOK_JSON);
   if (!answer.ok) return { state: 'problem', problem: answer.problem };
   const read = readSecondLook(answer.text);
   if (read === null) return UNREADABLE;
   const { explainIn, facts, typed, right } = input;
+  // The yes of this class can be trusted, and its reasons for it were false in 2 to 9 of 100.
+  if (read.couldBeRight && cls === 'middle') {
+    const answers = { typed: inItsSentence(typed, facts), right: inItsSentence(right, facts) };
+    return { state: 'read', value: { couldBeRight: true, note: areEqual(answers) } };
+  }
   const text = starsToQuotes(oneLine(read.note));
   const failure = checkProse({ move: MOVE, guards, text, explainIn, facts: [...facts, typed, right] });
   if (failure !== null) return refused(failure);
   return { state: 'read', value: { couldBeRight: read.couldBeRight, note: quotedToBraces(text) } };
 }
-
-const inBraces = (text: string): string => '{' + text + '}';
 
 /** "{der} → {dem}", or both sentences where more than two places differ. */
 function sideBySide({ from, to, sign, lang }: { from: string; to: string; sign: '→' | '≠'; lang: Lang }): string {
@@ -78,13 +89,16 @@ async function inTwoQuestions({ ask, guards, ...input }: Reading): Promise<Read>
     const text = oneLine(better.replaceAll(/[*_`{}|]/gu, ''));
     const failure = firstFailure(guards, { ...said, text });
     if (failure !== null) return refused(failure);
+    if (!isFromTheAnswers(text, { typed, right })) return refused('unknown-form');
     return { state: 'read', value: { couldBeRight: false, note: sideBySide({ from: typed, to: text, sign: '→', lang }) } };
   }
   const second = await ask(askIfSame(input));
   if (!second.ok) return { state: 'problem', problem: second.problem };
   const isSame = readIfSame(second.text);
   if (isSame === null) return UNREADABLE;
-  const note = isSame ? inBraces(typed) + ' = ' + inBraces(right) : sideBySide({ from: typed, to: right, sign: '≠', lang });
+  // Code called it a miss, and nothing but an ending is different.
+  if (isSame && differInOneEnding({ typed, right })) return refused('against-verdict');
+  const note = isSame ? areEqual({ typed, right }) : sideBySide({ from: typed, to: right, sign: '≠', lang });
   return { state: 'read', value: { couldBeRight: isSame, note } };
 }
 
@@ -99,7 +113,7 @@ export async function lookAgain({ port, model, card, anchor, signal }: LookAgain
   for (const temperature of triesOf(style)) {
     const ask: Reading['ask'] = (prompt, json) =>
       askWhole({ port, model, move: MOVE, style }, { ...prompt, maxTokens: style.maxTokens, temperature, json, signal });
-    const answer = await read({ ...input, guards: style.guards, ask });
+    const answer = await read({ ...input, cls: model.cls, guards: style.guards, ask });
     if (answer.state === 'problem') return answer;
     if (answer.state === 'read') return { state: 'ok', value: answer.value, mark: markOf({ model, move: MOVE, lang }) };
     failure = answer.failure;

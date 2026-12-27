@@ -6,6 +6,7 @@ import { z } from 'zod';
 
 import type { JsonAsk } from '#app/lib/ai/model/port';
 import type { TutorLevel } from '#app/lib/ai/tutor/contracts';
+import { wordsOf } from '#app/lib/ai/lm/guards';
 import type { ExplainLang, Lang } from '#app/lib/lang';
 import { GAP_MARK } from '#app/lib/tutor/types';
 import { askOneSentence } from './corrections';
@@ -206,6 +207,42 @@ ${CONTENT_ONLY}`,
       { role: 'user', content: questionOf(input) },
     ],
   };
+}
+
+/** What the learner wrote and the known answer, each in its sentence. */
+export interface TwoAnswers {
+  typed: string;
+  right: string;
+}
+
+/**
+ * A new sentence of a small model is believed where every word of it stands in one of the two answers. In Turkish 17 of
+ * the 20 others were false: it "mended" a right answer, or a wrong one into another wrong one.
+ */
+export function isFromTheAnswers(better: string, { typed, right }: TwoAnswers): boolean {
+  const known = new Set([typed, right].flatMap(wordsOf));
+  return wordsOf(better).every((word) => known.has(word));
+}
+
+/** Two letters that are the same make a stem, and at most three behind them an ending: "yedi" and "yedide". */
+const LEAST_STEM = 2;
+const MOST_ENDING = 3;
+
+function hasOtherEnding(from: string, to: string): boolean {
+  const differsAt = [...from].findIndex((letter, at) => letter !== to[at]);
+  const stem = differsAt === -1 ? from.length : differsAt;
+  return stem >= LEAST_STEM && Math.max(from.length, to.length) - stem <= MOST_ENDING;
+}
+
+/**
+ * The two answers are the same but for the ending of one word. That is nearly always the fault itself, and a small model
+ * does not see it: of 17 such answers that it called right, 15 were wrong.
+ */
+export function differInOneEnding({ typed, right }: TwoAnswers): boolean {
+  const [from, to] = [wordsOf(typed), wordsOf(right)];
+  if (from.length !== to.length) return false;
+  const [first, ...others] = from.flatMap((word, at) => (word === to[at] ? [] : [{ from: word, to: to[at] ?? '' }]));
+  return first !== undefined && others.length === 0 && hasOtherEnding(first.from, first.to);
 }
 
 /** null: neither of the two words. */
