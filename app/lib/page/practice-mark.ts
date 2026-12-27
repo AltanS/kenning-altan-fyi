@@ -3,7 +3,8 @@
  *
  * THE PLAN SAYS IT, NOT THE CLOCK. What the plan of today holds is in today's practice, also a word that was looked
  * up a minute ago: Practice counts it already. A card that is due on a later day comes back on that day. For all
- * others the plan of tomorrow is asked, and a word that has no place there either waits for its turn.
+ * others the plan of tomorrow is asked, and a word that has no place there either waits for its turn. A card that is
+ * due tomorrow is one of them once today is done. Before that the plan of tomorrow still holds the work of today.
  *
  * Leaving out is a mark in the review log, so every device of the reader sees it, and taking back cancels
  * the mark. The row of the word does not change.
@@ -74,13 +75,15 @@ export async function practiceStates({
     };
   });
   const heldToday = words.every(({ isOut }) => isOut) ? NONE : await wordsOn(planToday, now);
-  const isOpen = words.some(({ isOut, isOn, laterIn }) => !isOut && !isOn(heldToday) && laterIn === null);
+  const isDone = heldToday.size === 0;
+  const asksTomorrow = (laterIn: number | null): boolean => laterIn === null || (laterIn === 1 && isDone);
+  const isOpen = words.some(({ isOut, isOn, laterIn }) => !isOut && !isOn(heldToday) && asksTomorrow(laterIn));
   const heldTomorrow = isOpen ? await wordsOn(planToday, now + DAY_MS) : NONE;
 
   const stateOf = ({ isOut, isOn, laterIn }: (typeof words)[number]): PracticeState => {
     if (isOut) return { state: 'out' };
     if (isOn(heldToday)) return { state: 'in', inDays: 0 };
-    if (laterIn !== null) return { state: 'in', inDays: laterIn };
+    if (laterIn !== null && !asksTomorrow(laterIn)) return { state: 'in', inDays: laterIn };
     return isOn(heldTomorrow) ? { state: 'in', inDays: 1 } : { state: 'waiting' };
   };
   return new Map(words.map((word) => [word.id, stateOf(word)]));

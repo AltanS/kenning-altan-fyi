@@ -52,7 +52,7 @@ async function stopAfterMeeting(store: Store, lemmas: readonly string[], at: num
   }
 }
 
-async function answer(store: Store, lemma: string, at: number): Promise<void> {
+async function answer(store: Store, lemma: string, at: number, rating: 'good' | 'again' = 'good'): Promise<void> {
   const itemKey = wordKey({ lang: 'tr', lemma, glossLang: 'en', direction: 'r' });
   await store.reviews.append({
     kind: 'answer',
@@ -63,12 +63,23 @@ async function answer(store: Store, lemma: string, at: number): Promise<void> {
     deviceId: 'd',
     exercise: 'recall',
     exerciseId: null,
-    rating: 'good',
+    rating,
     verdict: 'not-checked',
     hintUsed: false,
     retry: false,
     ms: 1000,
   });
+}
+
+/** Learns words that are all due on one day, and gives the day before that one. */
+async function dueInOneGo(store: Store, count: number): Promise<number> {
+  for (let index = 0; index < count; index += 1) {
+    await lookUp(store, `sonra${index}`, MONDAY - DAY);
+    await answer(store, `sonra${index}`, MONDAY);
+  }
+  const [card] = await store.cards.getMany([wordKey({ lang: 'tr', lemma: 'sonra0', glossLang: 'en', direction: 'r' })]);
+  assert.ok(card);
+  return MONDAY + (card.dueDay - learningDay(MONDAY) - 1) * DAY;
 }
 
 describe('a word without a card', () => {
@@ -218,6 +229,31 @@ describe('a word with a card', () => {
     const states = Object.values(await statesOf(store, now));
     assert.ok(full.steps.length > 0 && full.steps.length < lemmas.length);
     assert.equal(states.filter((state) => isDeepStrictEqual(state, TODAY)).length, full.steps.length);
+  });
+
+  it('comes back tomorrow only as far as the plan of tomorrow has room, once today asks nothing', async () => {
+    const store = pageStore({ now: MONDAY });
+    const eve = await dueInOneGo(store, 40);
+    const { full } = await plannerOf(store).planToday(eve + DAY);
+    const states = Object.values(await statesOf(store, eve));
+    assert.ok(full.steps.length > 0 && full.steps.length < 40);
+    assert.equal(states.filter((state) => isDeepStrictEqual(state, TOMORROW)).length, full.steps.length);
+    assert.equal(states.filter((state) => state?.state === 'waiting').length, 40 - full.steps.length);
+  });
+
+  it('comes back tomorrow while today is open: the work of today takes no room from tomorrow', async () => {
+    const store = pageStore({ now: MONDAY });
+    const eve = await dueInOneGo(store, 12);
+    // Missed yesterday, so they are asked today, and until then they go first in every plan.
+    for (let index = 0; index < 12; index += 1) {
+      await lookUp(store, `simdi${index}`, MONDAY - DAY);
+      await answer(store, `simdi${index}`, eve - DAY, 'again');
+    }
+    const states = await statesOf(store, eve);
+    for (let index = 0; index < 12; index += 1) {
+      assert.deepEqual(states[`simdi${index}`], TODAY);
+      assert.deepEqual(states[`sonra${index}`], TOMORROW);
+    }
   });
 
   it('is out after "Leave it out", and back in the queue after taking it back', async () => {
