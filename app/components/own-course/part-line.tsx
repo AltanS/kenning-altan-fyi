@@ -40,12 +40,11 @@ function useStepLine(part: PartView, state: PartState, models: MakerModels): str
   }
   if (state !== 'ready') return null;
   const count = part.written - part.leftOut;
-  const solved =
-    part.solved >= count ? t('stepSolvedAll', { count, model: checker }) : t('stepSolvedSome', { count, solved: part.solved, model: checker });
   return [
-    solved,
+    part.solved >= count ? t('stepSolvedAll', { count, model: checker }) : t('stepSolvedSome', { count, solved: part.solved, model: checker }),
     part.changed > 0 ? t('stepChanged', { changed: part.changed }) : null,
     part.leftOut > 0 ? t('stepDropped', { dropped: part.leftOut }) : null,
+    part.isUnfinished ? t('stepUnfinished') : null,
   ]
     .filter((line) => line !== null)
     .join(' ');

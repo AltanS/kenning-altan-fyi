@@ -23,9 +23,15 @@ export interface CourseClaimsProps {
   rough: boolean;
 }
 
+/** The places of the parts that hold exercises whose check did not finish, as the learner counts them. */
+function unfinishedParts({ parts, checked }: OwnCourse): string[] {
+  return parts.flatMap(({ id }, at) => (checked.unfinished.includes(id) ? [String(at + 1)] : []));
+}
+
 export function CourseClaims({ course, isMadeHere, readBy, rough }: CourseClaimsProps) {
   const { t, i18n } = useTranslation('own');
   const { madeBy, checked, lang } = course;
+  const unfinished = unfinishedParts(course);
   const day = formatDay(madeBy.day, { uiLanguage: i18n.language, withYear: true });
   /** A pasted answer, a file and a course by others can claim any model, so that is called a claim. */
   function writtenSentence(): string {
@@ -43,6 +49,7 @@ export function CourseClaims({ course, isMadeHere, readBy, rough }: CourseClaims
     checked.checks.includes('wrong-answers') ? t('checkedWrong') : null,
     checked.changed > 0 ? t('stepChanged', { changed: checked.changed }) : null,
     checked.keptAgainst > 0 ? t('keptAgainst', { count: checked.keptAgainst }) : null,
+    unfinished.length > 0 ? t('unfinished', { count: unfinished.length, parts: new Intl.ListFormat(i18n.language).format(unfinished) }) : null,
     readBy === null ? t('readByNobody') : null,
     readBy ? t('readBy', { name: readBy, language: languageName(lang, i18n.language) }) : null,
     rough ? t('rough') : null,

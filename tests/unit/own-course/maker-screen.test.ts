@@ -5,7 +5,7 @@ import { describe, it } from 'node:test';
 import { madeCoursePath, newCourseAddress, readNewIntent } from '#app/lib/own-course/addresses';
 import { createConnectReturn, returnPath } from '#app/lib/own-course/connect-return';
 import { startConnect } from '#app/lib/own-course/connect';
-import { guessPrice } from '#app/lib/own-course/estimate';
+import { guessPrice, longUsd } from '#app/lib/own-course/estimate';
 import { allowMoreUsd, HALTS, haltOf, type HaltInput } from '#app/lib/own-course/halt';
 import { keepMade } from '#app/lib/own-course/keep-made';
 import { screenOf } from '#app/lib/own-course/maker-screen-of';
@@ -204,6 +204,8 @@ describe('the return from OpenRouter', () => {
   });
 });
 
+const perMillion = (prompt: number, completion: number) => ({ prompt: prompt / 1e6, completion: completion / 1e6 });
+
 describe('the choice of models and the limit', () => {
   it('starts with two companies and a limit from the list', () => {
     assert.equal(sameCompany(DEFAULT_MODELS), null);
@@ -227,6 +229,26 @@ describe('the choice of models and the limit', () => {
     assert.ok(price !== null);
     assert.ok(Math.abs(price.writerUsd + price.checkerUsd - (price.planUsd + 3 * price.partUsd)) < 1e-12);
     assert.equal(guessPrice({ advanced: { prompt: 2e-6, completion: 10e-6 }, fast: undefined }, 'course'), null, 'an unknown price is not 0');
+  });
+
+  it('says what a model that thinks for long can cost, and never more than the limit', () => {
+    assert.ok(Math.abs(longUsd(0.1, 2) - 0.3) < 1e-12);
+    assert.equal(longUsd(1, 2), 2);
+  });
+
+  it('is near what real runs cost: the middle for one lesson, and three times that for the longest of them', () => {
+    // Dollars after the plan, runs of 2026-12-27: Sonnet 5.6 with Gemini (3 parts), DeepSeek V4 Pro, Qwen 3.8 27B, Kimi K3.2 Flash.
+    const runs = [
+      { advanced: perMillion(2, 10), fast: perMillion(0.75, 3.75), size: 'course', real: 0.5355 },
+      { advanced: perMillion(0.89, 1.51), fast: perMillion(0.05, 0.24), size: 'lesson', real: 0.0663 },
+      { advanced: perMillion(0.04, 1.5), fast: perMillion(0.04, 1.5), size: 'lesson', real: 0.0913 },
+      { advanced: perMillion(0.3, 1.2), fast: perMillion(0.3, 1.2), size: 'lesson', real: 0.0132 },
+    ] as const;
+    for (const { advanced, fast, size, real } of runs) {
+      const rest = guessPrice({ advanced, fast }, size)?.restUsd ?? 0;
+      assert.ok(real <= longUsd(rest, 2), `${real} is more than three times ${rest}`);
+      assert.ok(real >= rest / 3, `${real} is less than a third of ${rest}`);
+    }
   });
 });
 

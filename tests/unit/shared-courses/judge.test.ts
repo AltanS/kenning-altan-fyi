@@ -61,7 +61,7 @@ function pattern(seed: string, choices: number): string {
 
 describe('a shared course', () => {
   it('is taken when it is good, and is stored as it was sent', async () => {
-    const course = sampleCourse({ checked: { solvedBlind: 8, changed: 1, dropped: 2, checks: ['code'], keptAgainst: 0 } });
+    const course = sampleCourse({ checked: { solvedBlind: 8, changed: 1, dropped: 2, checks: ['code'], keptAgainst: 0, unfinished: [] } });
     const judged = await judgeCourse(sent(course));
     assert.ok(judged.ok);
     assert.deepEqual(judged.course, course);

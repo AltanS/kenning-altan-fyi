@@ -58,7 +58,7 @@ function Origin({ course: { madeBy, checked, from } }: { course: OwnCourse }) {
         The file says: {checked.checks.length === 0 ? 'nothing was checked' : checked.checks.map((check) => CHECK_WORDS[check]).join(', ')}.
         <span className="block text-muted-foreground">
           {checked.solvedBlind} solved without the answers, {checked.changed} changed, {checked.dropped} left out, {checked.keptAgainst} kept against the
-          second model.
+          second model.{checked.unfinished.length > 0 && ` The second look did not finish in: ${checked.unfinished.join(', ')}.`}
         </span>
       </Fact>
       {from !== null && (

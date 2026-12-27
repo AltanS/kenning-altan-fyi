@@ -87,6 +87,7 @@ The app stays local-first: our server never calls a model and never sees the wis
 | What the screens say about the two models | `course-models.ts` |
 | Why a run stands still, and what the learner can do | `problem.ts`, `halt.ts` |
 
+- **The schema always stands in the words too.** Many providers hold a model to the schema and never show it to the model. It then fills fields whose names it has not read about: asked for a plan (2026-12-27), GLM 5.3, GLM 5.3 Flash and Qwen 3.8 27B said "refuse" or "ask" and wrote the whole plan under it in 4 of 11 tries, and in none of 11 with the schema in the words. It costs under a cent for a course.
 - **"Stop"** ends a call that costs nothing at once. A call that costs money goes on to its end, because it is paid either way, and its answer is saved.
 - **Each stop has one notice** with one thing to do (`HALTS`). A new problem of the model layer does not compile until it has one.
 - **A short lesson** (`size: 'lesson'`) is one part. The tutor asks for it with a wish that code has written. The learner sees that wish in the form and can change it. No model starts a run.
@@ -120,6 +121,20 @@ What makes a doubt or a fault:
 The writer rules: keep, replace or drop. After round 2, what code faults is dropped. A "gap" or "choose" that a reader contested twice is dropped too. "keep" is the writer against the second reader alone, so these are counted in `checked.keptAgainst`.
 
 A part with fewer than 8 exercises is written once more, then the course says that the part failed and offers to try it again.
+
+### When an answer is cut
+
+Thinking counts against the same room as the answer, and some models think for longer than they write. So each question has a second try, and it is put in another way (`askWayOf` in `maker-port.ts`): less thinking where `caps.effort` knows a weaker value, and twice the room, but never more than `caps.maxOutputTokens`. A third try, after "Go on", thinks still less. A list can name a value that the model does not take: then nothing was paid, and the question goes out again at once with the usual thinking. The run remembers it per model and kind of question (`cuts`), so the next part does not pay for the same cut. An answer that is whole and is followed by blanks up to the limit is taken.
+
+**A finished text is never lost because a check of it did not finish.** A check that is cut or unreadable twice, refused or too long is given up (`openChecks`). It is not asked again, also not after a closed tab, because each try is paid.
+
+| What did not finish | What becomes of the part |
+|---|---|
+| Solve, first round | It stays as code accepts it, and the course names it: "The second look at part 2 did not finish." |
+| Rule, or Solve after a ruling | The exercises in doubt go, as after a finished check, while 8 are left. When all of them can go, everything that stays was checked and nothing is said. Else the others stay, and the course names the part |
+| Wrong answers | It stays, and the course does not claim this check |
+
+The named parts are in `checked.unfinished`, and writing such a part again takes its mark away. `checked.checks` holds "solved" when at least one part was solved, because the number beside it tells how many exercises, and "wrong-answers" only when they were read in every part. A plan or a part that is cut twice stops the run, and "Go on" asks in a further way.
 
 ## What the checks prove, and what they do not
 

@@ -87,15 +87,25 @@ export function newState(overrides: Partial<MakerState> = {}): MakerState {
     rewrite: null,
     answers: {},
     writers: {},
+    cuts: {},
+    openChecks: [],
     ...overrides,
   };
 }
 
 type Step = PlanDraft | PartDraft | ReturnType<typeof solutions> | { rulings: unknown[] } | { said: unknown[] };
-/** What each step answers. A reply of the fake port stands for a problem, a step with no value fails the test. */
-export type Script = Record<string, Step | FakeReply>;
+type Reply = Step | FakeReply;
+/** What each step answers. A reply of the fake port stands for a problem, a step with no value fails the test. A list is read in turn, and its last one stays. */
+export type Script = Record<string, Reply | readonly Reply[]>;
 
-function replyOf(step: Step | FakeReply): FakeReply {
+/** An answer that filled its room before it was whole. */
+export const CUT: FakeReply = { text: '{"solved": [{"id": "1.0', finish: 'length' };
+
+function isInTurn(replies: Script[string]): replies is readonly Reply[] {
+  return Array.isArray(replies);
+}
+
+function replyOf(step: Reply): FakeReply {
   return 'problem' in step || 'text' in step ? step : { text: JSON.stringify(step) };
 }
 
@@ -121,7 +131,9 @@ export function scripted(script: Script) {
   const asked: string[] = [];
   const port = createFakeModelPort(({ request: { purpose } }) => {
     asked.push(purpose);
-    const step = script[purpose];
+    const replies = script[purpose] ?? [];
+    const times = asked.filter((step) => step === purpose).length;
+    const step = isInTurn(replies) ? (replies[times - 1] ?? replies.at(-1)) : replies;
     if (step === undefined) throw new Error(`no answer for ${purpose}`);
     return replyOf(step);
   });
