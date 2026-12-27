@@ -94,7 +94,9 @@ export function createTutor(deps: TutorDeps): Tutor {
     const lines = [...card.lines, ...ground.lines.map(({ text, weight }) => ({ kind: 'rule' as const, text, weight }))];
     const facts = packContext({ ...card, lines }, style.contextTokens);
     const prompt = promptFor(anchor, { style, lang, explainIn, level, facts, hasRule: ground.hasRule, question: asked, history: historyOf(before, { kind: anchor.kind, style }) });
-    const answer = await runMove(deps, { move, model, style, prompt, lang, explainIn, facts, onSentence, signal });
+    // "Is it el or la?": an answer may quote a form that the learner asked about.
+    const known = asked === null ? facts : [...facts, asked];
+    const answer = await runMove(deps, { move, model, style, prompt, lang, explainIn, facts: known, onSentence, signal });
     if (answer.state !== 'ok') return answer;
     const told = ground.lines.flatMap(({ text, unitId }) => (unitId !== null && facts.includes(text) ? [unitId] : []));
     return { ...answer, sources: [...new Set(told)].map((unitId) => ({ unitId })) };

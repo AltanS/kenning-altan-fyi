@@ -88,6 +88,14 @@ Each check ran twice where it says "both ways": once with the policy from
    Chrome starts the download without a tap when the page had one at any time
    before. So the adapter itself asks whether a tap is going on.
 
+   Then the way of a learner, with real clicks in the production build: "Choose a
+   model" in Settings, "This browser", "Download it", 13 minutes with progress, and
+   the browser was the tutor. It answered questions about a German and a Spanish
+   word. For a Turkish word the app said that this model is not made for the
+   language, and led to Settings. The model also made mistakes: it called words in
+   "-chen" masculine. A guard stopped that answer, because "-chen" was no form that
+   it had been told.
+
 A key that was kept in one gate was there in the next one for the same address,
 was not given to a gate for another address, and was gone after `forget`.
 
