@@ -230,6 +230,18 @@
       "title": "Übersetzer",
       "body": "Hat Ihr Browser keinen eigenen Übersetzer, übersetzt Kenning mit Bergamot und dessen Sprachdateien. Beides stammt von Mozilla und läuft auf Ihrem Gerät. Den Quellcode finden Sie auf der Website unten."
     },
+    "deviceModel": {
+      "title": "Sprachmodell auf Ihrem Gerät",
+      "body": "In den Einstellungen können Sie ein Modell herunterladen, das dann auf Ihrem Gerät läuft. Gemma 4 stammt von Google. Die Dateien für Browser haben die LiteRT-Community und Unsloth erstellt. Kenning gibt Ihnen diese Dateien unverändert weiter."
+    },
+    "litert": {
+      "title": "Programm für ein Modell auf dem Grafikchip",
+      "body": "LiteRT-LM führt das Sprachmodell in Ihrem Browser aus, und zwar auf dem Grafikchip."
+    },
+    "wllama": {
+      "title": "Programm für ein Modell auf dem Prozessor",
+      "body": "Kann der Browser den Grafikchip nicht nutzen, führt wllama das Sprachmodell auf dem Prozessor aus. Es baut auf llama.cpp auf."
+    },
     "fonts": {
       "title": "Schriften",
       "body": "Kenning lädt diese Schriften vom eigenen Server."

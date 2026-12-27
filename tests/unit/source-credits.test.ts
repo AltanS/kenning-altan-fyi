@@ -10,6 +10,7 @@ import { readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
 import { z } from 'zod';
 
+import { DEVICE_MODELS } from '#app/lib/ai/lm/device-models';
 import { WIKDICT_LICENCE, WIKDICT_SOURCE_NAME } from '#app/lib/local-dictionary/device-dictionary-store';
 import { SOURCE_CREDITS, type SourceCredit } from '#app/lib/source-credits';
 import de from '#app/locales/de/legal.json';
@@ -25,12 +26,25 @@ function sourceOf(id: SourceCredit['id']): SourceCredit {
 
 const licenceNames = (id: SourceCredit['id']): string[] => sourceOf(id).licences.map(({ name }) => name);
 
-const pinsSchema = z.object({ packs: z.array(z.object({ licence: z.string(), attribution: z.string() })) });
+const pinsSchema = z.object({
+  packs: z.array(
+    z.object({ id: z.string(), licence: z.string(), attribution: z.string(), files: z.array(z.object({ origin: z.string() })) }),
+  ),
+});
+
+const pins = () => pinsSchema.parse(JSON.parse(read('scripts/packs/pins.json'))).packs;
+
+function packOf(id: string): ReturnType<typeof pins>[number] {
+  const pack = pins().find((candidate) => candidate.id === id);
+  assert.ok(pack, `no pack "${id}"`);
+  return pack;
+}
+
+const repositoryOf = (origin: string): string => origin.split('/resolve/')[0] ?? '';
 
 describe('the sources page', () => {
   it('names the engine and the models as their packs do', () => {
-    const { packs } = pinsSchema.parse(JSON.parse(read('scripts/packs/pins.json')));
-    const translators = packs.filter(({ attribution }) => attribution.startsWith('Mozilla'));
+    const translators = pins().filter(({ attribution }) => attribution.startsWith('Mozilla'));
 
     assert.ok(translators.length > 1);
     assert.deepEqual(new Set(translators.map(({ attribution }) => attribution)), new Set(sourceOf('translator').credits));
@@ -76,9 +90,34 @@ describe('the sources page', () => {
     assert.match(de.sources.content.body, /KI-Modelle.*kein Mensch/);
   });
 
-  it('does not name a model that no reader can open', () => {
-    // The language model on the device waits for a gate that only a person can
-    // open. Whoever opens one adds the model here.
-    assert.doesNotMatch(JSON.stringify([SOURCE_CREDITS, en.sources]), /gemma|qwen|litert|wllama/i);
+  it('names every model that a reader can have on the device, and none that waits', () => {
+    const packs = DEVICE_MODELS.filter(({ standing }) => standing !== 'waiting').map(({ packId }) => packOf(packId));
+    const { credits, websites } = sourceOf('deviceModel');
+
+    assert.ok(packs.length > 0);
+    assert.deepEqual(packs.map(({ attribution }) => attribution).toSorted(), [...credits].toSorted());
+    assert.deepEqual([...new Set(packs.map(({ licence }) => licence))], licenceNames('deviceModel'));
+    assert.deepEqual(new Set(packs.flatMap(({ files }) => files.map(({ origin }) => repositoryOf(origin)))), new Set(websites));
+  });
+
+  it('names every engine that such a model needs, with its version', () => {
+    const engines = new Set(DEVICE_MODELS.map(({ enginePackId }) => enginePackId));
+    assert.deepEqual(engines, new Set(['engine-litert', 'engine-wllama']));
+
+    assert.deepEqual([packOf('engine-litert').attribution], sourceOf('litert').credits);
+    assert.deepEqual([packOf('engine-litert').licence], licenceNames('litert'));
+
+    const [wllama, llamaCpp] = sourceOf('wllama').credits;
+    const [name = '-', notice = '-'] = (wllama ?? '').split(', ');
+    assert.ok(packOf('engine-wllama').attribution.startsWith(name));
+    assert.ok(read('node_modules/@wllama/wllama/LICENCE').includes(notice));
+    assert.match(llamaCpp ?? '', /^llama\.cpp, Copyright \(c\) [\d-]+ The ggml authors$/);
+    assert.deepEqual([packOf('engine-wllama').licence], licenceNames('wllama'));
+  });
+
+  it('has its text in both languages', () => {
+    for (const { id } of SOURCE_CREDITS) {
+      for (const { sources } of [en, de]) assert.ok(sources[id].title !== '' && sources[id].body !== '', id);
+    }
   });
 });

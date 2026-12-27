@@ -40,7 +40,7 @@ const thinking = z.enum(['off', 'low', 'medium']).optional().parse(one(flags, 't
 const ledger = openLedger(out, budget);
 
 interface Asked {
-  key: string;
+  name: Pick<AfterRecord, 'move' | 'lang' | 'id' | 'askHash' | 'itemsHash'>;
   make: () => Promise<AfterRecord>;
 }
 
@@ -61,7 +61,7 @@ const headOf = (model: TutorModel, lang: Lang, move: AfterRecord['move']): Head 
 function suggestJobs({ port, model, lang }: { port: ModelPort; model: TutorModel; lang: Lang }): Asked[] {
   const head = headOf(model, lang, 'corrections');
   return talksOf(readLearnerLines(lang)).map(({ id, lines }) => ({
-    key: `corrections|${lang}|${id}`,
+    name: { ...head, move: 'corrections', id },
     make: async () => {
       const answer = await suggest({ port, model, lang, explainIn: explainInOf(lang), level: LEVEL, lines });
       const failure = answer.state === 'refused' ? answer.failure : null;
@@ -76,7 +76,7 @@ function lookJobs({ port, model, lang }: { port: ModelPort; model: TutorModel; l
   const head = headOf(model, lang, 'second-look');
   const card: LearnerCard = { lang, explainIn: explainInOf(lang), level: LEVEL, lines: [{ kind: 'anchor', text: TASK, weight: 100 }] };
   return pairsOf(readLearnerLines(lang)).map(({ id, typed, right }) => ({
-    key: `second-look|${lang}|${id}`,
+    name: { ...head, move: 'second-look', id },
     make: async () => {
       const anchor = { kind: 'miss' as const, lang, itemKey: id, exerciseId: id, typed, right, errorTag: null };
       const answer = await lookAgain({ port, model, card, anchor });
@@ -94,16 +94,16 @@ async function runModel(endpoint: EndpointModel): Promise<void> {
   const jobs = LANGS.flatMap((lang) => {
     const asked = { port, model, lang };
     return suggestJobs(asked).concat(lookJobs(asked));
-  }).filter(({ key }) => !records.has(key));
+  }).filter(({ name }) => !records.has(name));
   let failed = 0;
-  await pool(jobs, width, async ({ key, make }) => {
+  await pool(jobs, width, async ({ name, make }) => {
     // A model that does not work is dropped, and does not cost a call for every item.
     if (failed >= MAX_FAILED) return;
     try {
       records.add(await make());
     } catch (error) {
       failed += 1;
-      console.error(`${endpoint.id} ${key}: ${error instanceof Error ? error.message : String(error)}`);
+      console.error(`${endpoint.id} ${name.move} ${name.lang} ${name.id}: ${error instanceof Error ? error.message : String(error)}`);
     }
   });
   console.log(`${endpoint.id}: ${jobs.length} asked, ${failed} failed, ${ledger.spent().toFixed(2)} dollars`);

@@ -20,7 +20,17 @@ export const requestSchema = z.discriminatedUnion('kind', [
     translationLang: lang,
   }),
   z.strictObject({ kind: z.literal('examples'), lang, phrase: text, meaning: text, pattern: text, own: text }),
-  z.strictObject({ kind: z.literal('translate'), text, from: lang, to: lang }),
+  z.strictObject({
+    kind: z.literal('translate'),
+    text,
+    from: lang,
+    to: lang,
+    /** The lines of the word list. The page has no list, so they come with the question. */
+    facts: z.strictObject({
+      words: z.array(text).readonly(),
+      inExamples: z.array(z.array(text).readonly()).readonly(),
+    }),
+  }),
   z.strictObject({ kind: z.literal('talk-open'), scene: talkSceneSchema }),
   z.strictObject({ kind: z.literal('talk-say'), text }),
 ]);

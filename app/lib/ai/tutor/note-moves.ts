@@ -1,12 +1,13 @@
 /** The moves that answer beside a sentence: its parts, two more examples, and a second translation. */
 import type { SecondRequest, SentenceNote } from '#app/lib/ai/contracts';
 import { hasMisleadingPart } from '#app/lib/ai/features/explain-sentence/check-parts';
-import { checkTranslation, exampleLines, matchedParts } from '#app/lib/ai/lm/guards';
+import { checkTranslation, matchedParts } from '#app/lib/ai/lm/guards';
 import { styleOf, type TutorMove } from '#app/lib/ai/tutor/ask-table';
+import type { TutorContent } from '#app/lib/ai/tutor/content';
 import type { TutorAnswer, TutorLevel, TutorModel } from '#app/lib/ai/tutor/contracts';
-import { moreExamples } from '#app/lib/ai/tutor/moves/more-examples';
+import { findExamples } from '#app/lib/ai/tutor/moves/more-examples';
 import type { Prompt } from '#app/lib/ai/tutor/moves/move';
-import { secondTranslation } from '#app/lib/ai/tutor/moves/second-translation';
+import { secondTranslation, translationFacts } from '#app/lib/ai/tutor/moves/second-translation';
 import { sentenceParts, type PartsInput } from '#app/lib/ai/tutor/moves/sentence-parts';
 import { markOf, requestOf, type MoveDeps } from '#app/lib/ai/tutor/run-move';
 import type { Lang } from '#app/lib/lang';
@@ -71,12 +72,18 @@ export function createExamples(deps: NoteMoveDeps) {
     const model = await deps.model();
     if (model === null) return { state: 'no-model' };
     const style = styleOf('more-examples', { model: model.ref.model, place: model.place, override: model.cls });
-    const prompt = moreExamples({ style, lang, level, phrase });
-    const answer = await askLines(deps, { model, move: 'more-examples', langs: [lang], prompt, signal });
-    if (!answer.ok) return { state: 'problem', problem: answer.problem };
-    const checked = exampleLines({ answer: answer.text, lang, phrase: phrase.pattern, own });
-    if (!checked.ok) return { state: 'refused', failure: checked.failure };
-    const value = checked.text.split('\n').map((text): SentenceNote => ({ kind: 'example', words: [phrase.text], text }));
+    const found = await findExamples({
+      style,
+      lang,
+      level,
+      phrase,
+      pattern: phrase.pattern,
+      own,
+      ask: ({ maxTokens, temperature, ...prompt }) =>
+        deps.port.ask(model.ref, { ...requestOf({ move: 'more-examples', style, prompt, langs: [lang] }), maxTokens, temperature, signal }),
+    });
+    if (!found.ok) return 'problem' in found ? { state: 'problem', problem: found.problem } : { state: 'refused', failure: found.failure };
+    const value = found.lines.map((text): SentenceNote => ({ kind: 'example', words: [phrase.text], text }));
     return { state: 'ok', value, mark: markOf({ model, move: 'more-examples', lang, info: deps.info }) };
   };
 }
@@ -97,11 +104,17 @@ function comparable(text: string, lang: Lang): string {
     .toLocaleLowerCase(lang);
 }
 
-export function createSecondTranslation(deps: NoteMoveDeps) {
+export interface SecondTranslationDeps extends NoteMoveDeps {
+  content: Pick<TutorContent, 'lexicon'>;
+}
+
+export function createSecondTranslation(deps: SecondTranslationDeps) {
   return async ({ text, from, to, first, signal, onPart }: SecondRequest): Promise<TutorAnswer<{ text: string; isSame: boolean }>> => {
     const model = await deps.model();
     if (model === null) return { state: 'no-model' };
     const style = styleOf('second-translation', { model: model.ref.model, place: model.place, override: model.cls });
+    const mostTokens = style.contextTokens;
+    const lexicon = mostTokens === 0 ? null : await deps.content.lexicon();
     // A long text goes paragraph by paragraph, and the separators stay as they were.
     const pieces = text.length > PARAGRAPH_ABOVE ? text.split(/(\n+)/u) : [text];
     let translated = '';
@@ -110,7 +123,8 @@ export function createSecondTranslation(deps: NoteMoveDeps) {
         translated += piece;
         continue;
       }
-      const prompt = secondTranslation({ text: piece, from, to });
+      const facts = mostTokens === 0 ? null : translationFacts({ text: piece, from, to, lexicon, mostTokens });
+      const prompt = secondTranslation({ text: piece, from, to, facts });
       const request = requestOf({ move: 'second-translation', style, prompt, langs: [from, to] });
       const maxTokens = Math.max(request.maxTokens, Math.ceil(piece.length / 2) + SPARE_TOKENS);
       const result = await deps.port.ask(model.ref, { ...request, maxTokens, temperature: style.temperature, signal });

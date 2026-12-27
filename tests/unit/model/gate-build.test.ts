@@ -30,7 +30,13 @@ function page(states: PageReply['state'][]) {
   return { ask, asked };
 }
 
-const request: PageRequest = { kind: 'translate', text: 'x', from: 'de', to: 'tr' };
+const request: PageRequest = {
+  kind: 'translate',
+  text: 'x',
+  from: 'de',
+  to: 'tr',
+  facts: { words: [], inExamples: [] },
+};
 
 describe('a run', () => {
   it('loads a stopped model once more and asks again', async () => {

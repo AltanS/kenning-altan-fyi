@@ -4,26 +4,22 @@
  */
 import type { GuardResult } from '#app/lib/ai/contracts';
 import { hasMisleadingPart } from '#app/lib/ai/features/explain-sentence/check-parts';
-import { checkTranslation, exampleLines, matchedParts } from '#app/lib/ai/lm/guards';
+import { checkTranslation, matchedParts } from '#app/lib/ai/lm/guards';
 import type { Place } from '#app/lib/ai/model/port';
 import { styleOf, type AskStyle, type TutorMove } from '#app/lib/ai/tutor/ask-table';
-import { moreExamples } from '#app/lib/ai/tutor/moves/more-examples';
 import type { Prompt } from '#app/lib/ai/tutor/moves/move';
-import { secondTranslation } from '#app/lib/ai/tutor/moves/second-translation';
+import { secondTranslation, type TranslationFacts } from '#app/lib/ai/tutor/moves/second-translation';
 import { sentenceParts } from '#app/lib/ai/tutor/moves/sentence-parts';
 import type { Lang } from '#app/lib/lang';
 
 export const PAGE_MOVES = ['sentence-parts', 'more-examples', 'second-translation'] as const satisfies readonly TutorMove[];
 export type PageMove = (typeof PAGE_MOVES)[number];
 
+/** The two that are one question and one answer. More examples can take several, see findExamples(). */
 export type PageQuestion =
   | { move: 'sentence-parts'; sentence: string; lang: Lang; translation: string; translationLang: Lang }
-  /** 'pattern' finds any form of the phrase: a regular expression source for the flags "iu". */
-  | { move: 'more-examples'; lang: Lang; phrase: string; meaning: string; pattern: string; own: string }
-  | { move: 'second-translation'; text: string; from: Lang; to: Lang };
+  | { move: 'second-translation'; text: string; from: Lang; to: Lang; facts: TranslationFacts };
 
-/** Every test item is written for this level. */
-const LEVEL = 'A2';
 /** A long text needs more room than the row gives. */
 const SPARE_TOKENS = 40;
 
@@ -34,12 +30,8 @@ function promptOf(question: PageQuestion, style: AskStyle): Prompt {
       if (prompt === null) throw new Error(`No worked example for ${question.lang} and ${question.translationLang}.`);
       return prompt;
     }
-    case 'more-examples': {
-      const { lang, phrase, meaning } = question;
-      return moreExamples({ style, lang, level: LEVEL, phrase: { text: phrase, meaning } });
-    }
     case 'second-translation':
-      return secondTranslation(question);
+      return secondTranslation({ ...question, facts: style.contextTokens === 0 ? null : question.facts });
   }
 }
 
@@ -60,8 +52,6 @@ export function checkedAnswer(question: PageQuestion, answer: { text: string; fi
       if (!checked.ok || !hasMisleadingPart({ ...question, lines: checked.text })) return checked;
       return { ok: false, failure: 'not-in-sentence' };
     }
-    case 'more-examples':
-      return exampleLines({ answer: wholeLines(answer), lang: question.lang, phrase: new RegExp(question.pattern, 'iu'), own: question.own });
     case 'second-translation':
       if (answer.finish === 'length') return { ok: false, failure: 'too-long' };
       return checkTranslation({ source: question.text, text: answer.text, to: question.to });
