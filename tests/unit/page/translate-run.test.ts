@@ -261,6 +261,20 @@ describe('the download', () => {
     });
   }
 
+  it('does not say the download stopped when the files are here and the engine did not start', async (test) => {
+    setErrorReporter(() => undefined);
+    test.after(() => setErrorReporter(null));
+    const script: EngineScript = { status: NEEDS };
+    script.prepare = async (onProgress) => {
+      onProgress(1);
+      script.status = { state: 'ready' };
+      throw new Error('memory access out of bounds');
+    };
+    const { run, end } = setUp({ script });
+    run.submit(BILL, NEEDS);
+    assert.equal(reasonOf(await end()), 'engine');
+  });
+
   it('asks for one more tap when the browser wants a tap of its own', async () => {
     const script: EngineScript = {
       status: NEEDS,

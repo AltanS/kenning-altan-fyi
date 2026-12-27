@@ -211,6 +211,8 @@ export function createTranslateRun(deps: RunDeps): TranslateRun {
   /** What a download that ended badly leaves behind. An error without a reason of its own leaves it in the status. */
   async function reasonAfterFailure({ from, to }: PageRequest): Promise<StopReason> {
     const after = await translator.status(from, to);
+    // The files are all here, so the download did not stop: the engine did not start.
+    if (after.state === 'ready') return 'engine';
     if (after.reason !== undefined) return after.reason;
     return isOnline() ? 'network' : 'offline';
   }

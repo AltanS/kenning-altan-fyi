@@ -1,9 +1,14 @@
 /**
- * The work inside the Bergamot worker, with the engine and the files passed in. It loads what a job needs and
- * keeps at most a few directions, because each one costs about 100 MB.
+ * The work inside the Bergamot worker, with the engine and the files passed in. A worker serves one route: it loads
+ * the models of its directions before the first translation and never loads or deletes one after that.
+ *
+ * A model that is loaded into memory which a translation has used already can end a later translation with
+ * "memory access out of bounds". This is a fault inside the engine build. It was measured and not read in its code:
+ * 15 of 18,000 jobs failed when the second model of a route was loaded after the first one had translated, and none
+ * when both were loaded first. So the client gives another route a new worker, whose memory nothing has used.
  */
 import type { BergamotModule, BergamotOptions, TranslationModel } from '#app/vendor/bergamot/bergamot-translator.js';
-import type { PairKey } from '#app/lib/lang';
+import { PackFileMissing } from '#app/lib/packs/read';
 import { withClock24 } from './clock';
 import { EngineError } from './engine-error';
 import type { BergamotReply, BergamotRequest, DirectionFiles } from './bergamot-protocol';
@@ -40,6 +45,11 @@ interface Engine {
   service: InstanceType<BergamotModule['BlockingService']>;
 }
 
+interface Loaded extends Engine {
+  /** In the order of the route. */
+  models: TranslationModel[];
+}
+
 function translateStep({ module, service }: Engine, model: TranslationModel, text: string): string {
   const texts = new module.VectorString();
   const options = new module.VectorResponseOptions();
@@ -61,28 +71,28 @@ export interface BergamotCore {
 }
 
 export function createBergamotCore(ports: BergamotPorts): BergamotCore {
-  let engine: Promise<Engine> | null = null;
-  /** In order of last use, the oldest first. */
-  const models = new Map<PairKey, TranslationModel>();
+  let loaded: { route: string; ready: Promise<Loaded> } | null = null;
   let queue: Promise<BergamotReply | null> = Promise.resolve(null);
 
   async function readPack(url: string): Promise<ArrayBuffer> {
     try {
       return await ports.readFile(url);
     } catch (error) {
-      throw new EngineError('evicted', { cause: error });
+      // Only a file that is not there is gone. Any other failure to read it is not mended by a new download.
+      if (error instanceof PackFileMissing) throw new EngineError('evicted', { cause: error });
+      throw error;
     }
   }
 
   async function start(wasmUrl: string): Promise<Engine> {
     const wasmBinary = await readPack(wasmUrl);
     const module = await new Promise<BergamotModule>((resolve, reject) => {
-      const loaded: BergamotModule = ports.load({
+      const made: BergamotModule = ports.load({
         INITIAL_MEMORY,
         wasmBinary,
         print: () => undefined,
         onAbort: (reason) => reject(new Error(`The engine stopped: ${reason}`)),
-        onRuntimeInitialized: () => queueMicrotask(() => resolve(loaded)),
+        onRuntimeInitialized: () => queueMicrotask(() => resolve(made)),
         // We send one sentence, so the engine must not split it again.
         getOrCreateSentenceSegmenter: () => ({ segment: (text) => [{ segment: text }] }),
       });
@@ -90,51 +100,45 @@ export function createBergamotCore(ports: BergamotPorts): BergamotCore {
     return { module, service: new module.BlockingService({ cacheSize: 0 }) };
   }
 
-  async function loadModel(
-    { module }: Engine,
-    files: DirectionFiles,
-    maxDirections: number,
-  ): Promise<TranslationModel> {
-    const known = models.get(files.direction);
-    if (known !== undefined) {
-      models.delete(files.direction);
-      models.set(files.direction, known);
-      return known;
-    }
-    // Delete before loading, so the peak of memory stays low.
-    for (const [direction, model] of models) {
-      if (models.size < maxDirections) break;
-      model.delete();
-      models.delete(direction);
-    }
-    const [model, lex, vocab] = await Promise.all(
-      (['model', 'lex', 'vocab'] as const).map(async (part) => {
-        const bytes = await readPack(files[part]);
-        const memory = new module.AlignedMemory(bytes.byteLength, ALIGNMENT[part]);
-        memory.getByteArrayView().set(new Uint8Array(bytes));
-        return memory;
-      }),
-    );
-    if (model === undefined || lex === undefined || vocab === undefined) throw new Error('A model file is missing');
+  async function loadModel({ module }: Engine, files: DirectionFiles): Promise<TranslationModel> {
+    const [modelBytes, lexBytes, vocabBytes] = await Promise.all([
+      readPack(files.model),
+      readPack(files.lex),
+      readPack(files.vocab),
+    ]);
+    // Allocated after all three are read, so the same files always lie the same way in the memory of the engine.
+    const place = (bytes: ArrayBuffer, alignment: number) => {
+      const memory = new module.AlignedMemory(bytes.byteLength, alignment);
+      memory.getByteArrayView().set(new Uint8Array(bytes));
+      return memory;
+    };
+    const model = place(modelBytes, ALIGNMENT.model);
+    const lex = place(lexBytes, ALIGNMENT.lex);
     const vocabularies = new module.AlignedMemoryList();
-    vocabularies.push_back(vocab);
-    const made = new module.TranslationModel(files.from, files.to, MODEL_CONFIG, model, lex, vocabularies, null);
-    models.set(files.direction, made);
-    return made;
+    vocabularies.push_back(place(vocabBytes, ALIGNMENT.vocab));
+    return new module.TranslationModel(files.from, files.to, MODEL_CONFIG, model, lex, vocabularies, null);
   }
 
-  async function run({ id, wasmUrl, maxDirections, route, text }: BergamotRequest): Promise<BergamotReply> {
+  async function load(wasmUrl: string, route: DirectionFiles[]): Promise<Loaded> {
+    const engine = await start(wasmUrl);
+    const models: TranslationModel[] = [];
+    for (const files of route) models.push(await loadModel(engine, files));
+    return { ...engine, models };
+  }
+
+  async function run({ id, wasmUrl, route, text }: BergamotRequest): Promise<BergamotReply> {
     try {
-      engine ??= start(wasmUrl);
-      const ready = await engine;
+      const asked = route.map((files) => files.direction).join(' ');
+      loaded ??= { route: asked, ready: load(wasmUrl, route) };
+      if (loaded.route !== asked) throw new Error(`This worker translates ${loaded.route}, not ${asked}`);
+      const engine = await loaded.ready;
       const outputs: string[] = [];
-      for (const files of route) {
-        const model = await loadModel(ready, files, maxDirections);
+      for (const model of engine.models) {
         const middle = outputs.at(-1);
-        outputs.push(translateStep(ready, model, middle === undefined ? text : withClock24(middle)));
+        outputs.push(translateStep(engine, model, middle === undefined ? text : withClock24(middle)));
       }
       const via = outputs.length > 1 ? (outputs[0] ?? null) : null;
-      return { id, ok: true, text: outputs.at(-1) ?? text, via };
+      return { id, ok: true, text: outputs.at(-1) ?? text, via, heapBytes: engine.module.HEAP8.byteLength };
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
       return { id, ok: false, message, reason: error instanceof EngineError ? error.reason : null };
@@ -142,7 +146,7 @@ export function createBergamotCore(ports: BergamotPorts): BergamotCore {
   }
 
   return {
-    // One job at a time: two loads side by side would pass the limit.
+    // One job at a time: the engine does one translation at once.
     answer(request) {
       const reply = queue.then(() => run(request));
       queue = reply;

@@ -22,6 +22,8 @@ declare module '#app/vendor/bergamot/bergamot-translator.js' {
   export type TranslationModel = EmbindObject;
 
   export interface BergamotModule {
+    /** The whole memory of the engine. It only grows. */
+    HEAP8: Int8Array;
     AlignedMemory: new (bytes: number, alignment: number) => AlignedMemory;
     AlignedMemoryList: new () => EmbindVector<AlignedMemory>;
     TranslationModel: new (
