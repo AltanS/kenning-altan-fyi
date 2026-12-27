@@ -148,6 +148,5 @@
   "takenOverOther": "Deine Einträge auf diesem Gerät gehören jetzt zu deinem Konto.",
   "neverSent_one": "{{count}} Änderung wurde nie gesendet. Niemand kann sie wiederherstellen.",
   "neverSent_other": "{{count}} Änderungen wurden nie gesendet. Niemand kann sie wiederherstellen.",
-  "model": "Dein Modell",
-  "modelId": "Modell-ID bei OpenRouter"
+  "model": "Dein Modell"
 }

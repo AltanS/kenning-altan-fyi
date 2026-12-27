@@ -41,7 +41,7 @@ async function check(item: Item): Promise<string> {
     generate: async () => ({ text: item.answer, finish: 'stop', stats: { ttftMs: 1, tokens: 1, tps: 1 } }),
     unload: async () => {},
   };
-  const explain = createExplainSentence({ model: async () => model, gate: { decide: () => 'open' } });
+  const explain = createExplainSentence({ model: async () => model });
   const answer = await explain.parts(item);
   if (answer.state === 'refused') return answer.failure;
   return answer.state;

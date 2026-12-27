@@ -1,14 +1,6 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import type {
-  EngineReason,
-  EngineStatus,
-  GateContext,
-  GateDecision,
-  GenerateRequest,
-  GenerateResult,
-  LanguageModel,
-} from '#app/lib/ai/contracts';
+import type { EngineReason, EngineStatus, GenerateRequest, GenerateResult, LanguageModel } from '#app/lib/ai/contracts';
 import { createExplainSentence, type PartsRequest } from '#app/lib/ai/features/explain-sentence';
 import { ModelError } from '#app/lib/ai/lm/errors';
 import { LANGS } from '#app/lib/lang';
@@ -50,35 +42,18 @@ const REQUEST: PartsRequest = {
   translationLang: 'en',
 };
 
-function feature(script: Script = { text: ANSWER }, decision: GateDecision = 'open') {
+function feature(script: Script = { text: ANSWER }) {
   const { model, asked } = fakeModel(script);
-  const contexts: GateContext[] = [];
-  const explain = createExplainSentence({
-    model: async () => model,
-    gate: {
-      decide(context) {
-        contexts.push(context);
-        return decision;
-      },
-    },
-  });
-  return { explain, asked, contexts };
+  return { explain: createExplainSentence({ model: async () => model }), asked };
 }
 
 describe('explain sentence, open', () => {
-  it('asks the gate about the language of the sentence and of the translation', async () => {
-    const { explain, contexts } = feature();
-    assert.deepEqual(await explain.open(REQUEST), { unread: false });
-    assert.deepEqual(contexts, [{ modelId: 'fake@1', feature: 'explain-sentence', target: 'de', source: 'en' }]);
+  it('is there for a model that nobody has tested, and says that nobody has read it', async () => {
+    assert.deepEqual(await feature().explain.open(REQUEST), { unread: true });
   });
 
-  it('says unread in the staging preview', async () => {
-    assert.deepEqual(await feature({}, 'unread').explain.open(REQUEST), { unread: true });
-  });
-
-  it('shows no control with a closed gate, no model, wrong files or a pair without a prompt', async () => {
-    assert.equal(await feature({}, 'closed').explain.open(REQUEST), null);
-    const none = createExplainSentence({ model: async () => null, gate: { decide: () => 'open' } });
+  it('shows no control with no model, wrong files or a pair without a prompt', async () => {
+    const none = createExplainSentence({ model: async () => null });
     assert.equal(await none.open(REQUEST), null);
     assert.equal(await feature({ state: 'failed', reason: 'hash' }).explain.open(REQUEST), null);
     assert.equal(await feature({ state: 'needs-download' }).explain.open(REQUEST), null);
@@ -103,7 +78,7 @@ describe('explain sentence, parts', () => {
     assert.deepEqual(answer, {
       state: 'ok',
       modelId: 'fake@1',
-      unread: false,
+      unread: true,
       value: [
         { kind: 'part', words: ['Mir ist kalt'], text: 'I am cold' },
         { kind: 'part', words: ['ich ziehe ... an'], text: 'I am putting on' },
@@ -165,8 +140,8 @@ describe('explain sentence, parts', () => {
     assert.deepEqual(answer, { state: 'refused', failure: 'empty' });
   });
 
-  it('is absent with a closed gate and asks nothing', async () => {
-    const { explain, asked } = feature({ text: ANSWER }, 'closed');
+  it('is absent without the files of the model and asks nothing', async () => {
+    const { explain, asked } = feature({ state: 'needs-download' });
     assert.deepEqual(await explain.parts(REQUEST), { state: 'absent' });
     assert.equal(asked.length, 0);
   });

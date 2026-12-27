@@ -163,6 +163,12 @@ describe('without a model', () => {
     assert.deepEqual(asked, ['Why?']);
   });
 
+  it('puts the words back into the field after a sign-in, and sends nothing by itself', async () => {
+    const { run, asked } = start({ answers: [says('One.')] });
+    await run.resume('Why?');
+    assert.deepEqual([at(run, 'field').draft, asked], ['Why?', []]);
+  });
+
   it('gives the question back when the learner chose nobody', async () => {
     const { run, now } = start({ model: null });
     await run.ask('Why?');

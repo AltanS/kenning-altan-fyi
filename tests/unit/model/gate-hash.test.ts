@@ -1,154 +1,180 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 
-import type { GateEntry, ModelFeature } from '#app/lib/ai/contracts';
-import { GATE_FILE } from '#app/lib/ai/gates';
+import { ASK_TABLE, type AskStyle, type TestResult } from '#app/lib/ai/tutor/ask-table';
 import { LANGS } from '#app/lib/lang';
+import { ASK_HASHES_FILE, askHashesText } from '../../../scripts/ai-gates/ask-hashes';
 import {
-  dropStale,
+  hashOfStyle,
   isCurrent,
   itemsHashOf,
-  promptHash,
   REPO_HASHES,
   type Hashes,
+  type Sources,
 } from '../../../scripts/ai-gates/hash';
-import { FEATURES, listItemFiles, parseItemFile } from '../../../scripts/ai-gates/items';
+import { FEATURES, listItemFiles, parseItemFile, type TestedFeature } from '../../../scripts/ai-gates/items';
+import { joinedResults, keepResults, readResults } from '../../../scripts/ai-gates/results-file';
 
-const FEATURE = 'app/lib/ai/features/explain-sentence.ts';
+const BUILDER = 'app/lib/ai/tutor/moves/corrections.ts';
+const HELPER = 'app/lib/ai/tutor/moves/json-answer.ts';
 const GUARDS = 'app/lib/ai/lm/guards.ts';
-
-const LITERT = 'app/lib/ai/lm/litert.worker.ts';
-const PACKAGE = 'package.json';
-const SETUP = [
-  [LITERT, 'const SEED = 1;\nexport const run = () => SEED;'],
-  ['app/lib/ai/lm/wllama.worker.ts', 'export const threads = 4;'],
-  ['app/lib/ai/lm/protocol.ts', 'export interface Job {\n  id: number;\n}\nexport const CONTEXT_TOKENS = 4096;'],
-  [PACKAGE, '{"dependencies":{"@litert-lm/core":"1.0.0","@wllama/wllama":"2.0.0","react":"3.0.0"}}'],
-] as const;
+const GUIDED = 'app/lib/ai/tutor/talk/guided.ts';
+const PLAIN = 'app/lib/ai/tutor/talk/plain-prompt.ts';
 
 const CODE = new Map<string, string>([
-  ...SETUP,
   [
-    FEATURE,
-    "const PROMPT = 'Match the parts.';\nconst MAX_TOKENS = 110;\nexport const ask = () => [PROMPT, MAX_TOKENS];\n",
+    BUILDER,
+    `import { check } from '#app/lib/ai/lm/guards';
+import type { Lang } from '#app/lib/lang';
+import { curly } from './json-answer';
+export interface Asked {
+  lang: Lang;
+}
+const PROMPT = 'Say it in another way.';
+const SHORTEST = 3;
+export const ask = (text: string) => (check(text) ? [curly(PROMPT), SHORTEST] : []);
+`,
   ],
-  [GUARDS, 'export function check(text: string) {\n  return text.length > 0;\n}\n'],
+  [HELPER, 'export const curly = (text: string) => text;\n'],
+  [GUARDS, 'export const check = (text: string) => text.length > 0;\n'],
+  [GUIDED, "export const system = 'Code leads.';\n"],
+  [PLAIN, "export const system = 'The model leads.';\n"],
 ]);
 
-const sources = (files: ReadonlyMap<string, string>) => ({
-  read: (path: string) => {
-    const code = files.get(path);
-    assert.ok(code !== undefined, path);
-    return code;
-  },
-  list: (folder: string) =>
-    [...files.keys()].filter((path) => path.startsWith(`${folder}/`)).map((path) => path.slice(folder.length + 1)),
-});
-
-const changed = (path: string, from: string, to: string) => {
-  const code = CODE.get(path) ?? '';
-  assert.ok(code.includes(from));
-  return new Map([...CODE, [path, code.replace(from, to)]]);
-};
-
-const ITEMS = '{"feature":"translate","items":[{"id":"a","text":"Hallo"}]}';
-
-const hashesFor = (files: ReadonlyMap<string, string>, items: string): Hashes => ({
-  prompt: (feature) => promptHash(feature, sources(files)),
-  items: () => itemsHashOf(items),
-});
-
-function entry(hashes: Hashes): GateEntry {
+function sources(files: ReadonlyMap<string, string>): Sources {
   return {
-    modelId: 'm@1',
-    feature: 'explain-sentence',
-    target: 'de',
-    source: 'en',
-    tier: 'c',
-    samples: 60,
-    clean: 60,
-    wrong: 0,
-    misfit: 0,
-    promptHash: hashes.prompt('explain-sentence'),
-    itemsHash: hashes.items('explain-sentence', 'de'),
-    readBy: '',
-    readAt: '',
-    pass: false,
+    read(path) {
+      const code = files.get(path);
+      assert.ok(code !== undefined, path);
+      return code;
+    },
+    has: (path) => files.has(path),
   };
 }
 
-const left = (files: ReadonlyMap<string, string>, items = ITEMS) =>
-  dropStale({ generatedAt: '', entries: [entry(hashesFor(CODE, ITEMS))] }, hashesFor(files, items)).entries.length;
+function changed(path: string, [from, to]: readonly [string, string]): Map<string, string> {
+  const code = CODE.get(path) ?? '';
+  assert.ok(code.includes(from), from);
+  return new Map([...CODE, [path, code.replace(from, to)]]);
+}
 
-describe('dropStale', () => {
-  it('keeps an entry whose code and items are the same', () => {
-    assert.equal(left(CODE), 1);
+const STYLE: AskStyle = ASK_TABLE.corrections.small;
+const hashOf = (files: ReadonlyMap<string, string>, style = STYLE): string =>
+  hashOfStyle({ move: 'corrections', style }, sources(files));
+
+describe('the fingerprint of a way of asking', () => {
+  it('stays after a comment, the formatter, another type or another order of the fields', () => {
+    const before = hashOf(CODE);
+    const same = [
+      ['const SHORTEST', '// The limit.\n/** Words. */\nconst SHORTEST'],
+      ["'Say it in another way.';", '(\n  "Say it in another way."\n);'],
+      ['  lang: Lang;', '  lang: Lang | null;'],
+      ['export interface', 'export type A = 1;\nexport interface'],
+    ] as const;
+    for (const change of same) assert.equal(hashOf(changed(BUILDER, change)), before, change[1]);
+    const { guards, offered, ...rest } = STYLE;
+    assert.equal(hashOf(CODE, { ...rest, offered, guards }), before);
   });
 
-  it('removes it after a changed prompt, guard, limit or item', () => {
-    assert.equal(left(changed(FEATURE, 'Match the parts.', 'Match all parts.')), 0);
-    assert.equal(left(changed(GUARDS, '> 0', '> 1')), 0);
-    assert.equal(left(changed(FEATURE, '110', '111')), 0);
-    assert.equal(left(CODE, ITEMS.replace('Hallo', 'Hallo!')), 0);
+  it('is another one after a change of the prompt, of what it takes from another builder, or of the row', () => {
+    const before = hashOf(CODE);
+    assert.notEqual(hashOf(changed(BUILDER, ['in another way', 'better'])), before);
+    assert.notEqual(hashOf(changed(BUILDER, ['SHORTEST = 3', 'SHORTEST = 4'])), before);
+    assert.notEqual(hashOf(changed(HELPER, ['=> text', '=> text.trim()'])), before);
+    assert.notEqual(hashOf(CODE, { ...STYLE, temperature: STYLE.temperature + 0.1 }), before);
+    assert.notEqual(hashOf(CODE, { ...STYLE, guards: STYLE.guards.slice(1) }), before);
   });
 
-  it('removes it after another setup of the model', () => {
-    assert.equal(left(changed(LITERT, 'SEED = 1', 'SEED = 2')), 0);
-    assert.equal(left(changed('app/lib/ai/lm/wllama.worker.ts', '4', '8')), 0);
-    assert.equal(left(changed('app/lib/ai/lm/protocol.ts', '4096', '2048')), 0);
-    assert.equal(left(changed(PACKAGE, '1.0.0', '1.0.1')), 0);
-    assert.equal(left(changed(PACKAGE, '2.0.0', '2.0.1')), 0);
+  it('knows a guard by its name in the row, so a repaired guard makes no run old', () => {
+    assert.equal(hashOf(changed(GUARDS, ['> 0', '> 1'])), hashOf(CODE));
   });
 
-  it('keeps it after another type and after another version of an unrelated library', () => {
-    assert.equal(left(changed('app/lib/ai/lm/protocol.ts', 'id: number;', 'id: string;')), 1);
+  it('is of the way that the row of a talk names, and of no other', () => {
+    const talk = (files: ReadonlyMap<string, string>, way: 'guided' | 'plain') =>
+      hashOfStyle({ move: 'talk-scene', style: { ...ASK_TABLE['talk-scene'].small, way } }, sources(files));
+    const other = changed(PLAIN, ['The model leads.', 'You lead.']);
+    assert.equal(talk(other, 'guided'), talk(CODE, 'guided'));
+    assert.notEqual(talk(other, 'plain'), talk(CODE, 'plain'));
+  });
+
+  it('is refused for a file that is not there', () => {
+    assert.throws(() => hashOf(new Map([...CODE].filter(([path]) => path !== HELPER))), /no such file/);
+    assert.throws(() => hashOf(new Map([[BUILDER, 'const = 1;']])), /does not parse/);
+  });
+});
+
+const hashes = (prompt: string, items: string): Hashes => ({ prompt: () => prompt, items: () => itemsHashOf(items) });
+
+describe('a line of a run', () => {
+  const ITEMS = '{"feature":"translate","items":[{"id":"a","text":"Hallo"}]}';
+  const made = { feature: 'translate', target: 'de', promptHash: 'p', itemsHash: itemsHashOf(ITEMS) } as const;
+
+  it('counts for the same way of asking and the same items, in whatever order their fields stand', () => {
+    assert.equal(isCurrent(made, hashes('p', ITEMS)), true);
     assert.equal(
-      left(changed('app/lib/ai/lm/protocol.ts', 'export interface', 'export type A = 1;\nexport interface')),
-      1,
+      isCurrent(made, hashes('p', '{ "items": [ { "text": "Hallo", "id": "a" } ], "feature": "translate" }')),
+      true,
     );
-    assert.equal(left(changed(PACKAGE, '3.0.0', '3.0.1')), 1);
-  });
-
-  it('keeps it after a comment, the formatter or another key order', () => {
-    assert.equal(left(changed(FEATURE, 'const MAX_TOKENS', '// The limit.\n/** Tokens. */\nconst MAX_TOKENS')), 1);
-    const formatted = changed(FEATURE, "'Match the parts.';", '(\n  "Match the parts."\n);');
-    assert.equal(left(formatted), 1);
-    assert.equal(left(CODE, '{ "items": [ { "text": "Hallo", "id": "a" } ], "feature": "translate" }'), 1);
+    assert.equal(isCurrent(made, hashes('q', ITEMS)), false);
+    assert.equal(isCurrent(made, hashes('p', ITEMS.replace('Hallo', 'Hallo!'))), false);
   });
 });
 
-describe('the talk prompt', () => {
-  const setup = new Map<string, string>(SETUP);
-  const files = new Map<string, string>([
-    ['app/lib/ai/features/talk.ts', 'export const a = 1;'],
-    ['app/lib/ai/features/talk/prompt.ts', 'export const b = 2;'],
-    [GUARDS, 'export const c = 3;'],
-    ['app/lib/tutor/check/phrase.ts', 'export const d = 4;'],
-    ['app/lib/tutor/check/normalise.ts', 'export const e = 5;'],
-    ['app/lib/ai/translate/segment.ts', 'export const f = 6;'],
-  ]);
+const TODAY = REPO_HASHES.prompt('translate');
+const result = (over: Partial<TestResult> = {}): TestResult => ({
+  family: 'gemma-4-e4b',
+  modelId: 'gemma-4-E4B-it-web@3904d826',
+  via: 'device',
+  move: 'second-translation',
+  lang: 'tr',
+  source: 'de',
+  samples: 60,
+  wrong: 1,
+  misfit: 2,
+  askHash: TODAY,
+  itemsHash: itemsHashOf('{}'),
+  judges: ['a', 'b'],
+  readBy: '',
+  readAt: '',
+  ...over,
+});
 
-  it('covers every part of the talk, the guards and the phrase matcher', () => {
-    const before = promptHash('talk', sources(new Map([...setup, ...files])));
-    for (const path of files.keys()) {
-      const other = new Map([...setup, ...files, [path, 'export const z = 0;']]);
-      assert.notEqual(promptHash('talk', sources(other)), before, path);
+describe('the file of results', () => {
+  it('takes a new result in place of the old one of the same run, and keeps the other runs', () => {
+    const joined = joinedResults({
+      before: [result({ wrong: 9 }), result({ source: 'en' }), result({ modelId: 'gemma4:e4b', via: 'ollama' })],
+      made: [result()],
+      hashes: new Set([TODAY]),
+    });
+    assert.deepEqual(joined.map(({ modelId, source, wrong }) => [modelId, source, wrong]).toSorted(), [
+      ['gemma-4-E4B-it-web@3904d826', 'de', 1],
+      ['gemma-4-E4B-it-web@3904d826', 'en', 1],
+      ['gemma4:e4b', 'de', 1],
+    ]);
+  });
+
+  it('drops what no way of asking of today has made', () => {
+    assert.deepEqual(
+      joinedResults({ before: [result({ askHash: 'f'.repeat(64) })], made: [], hashes: new Set([TODAY]) }),
+      [],
+    );
+  });
+
+  it('is written so that it can be read again, and refuses a count that cannot be', () => {
+    const folder = mkdtempSync(join(tmpdir(), 'kenning-results-'));
+    const path = join(folder, 'results.json');
+    try {
+      assert.deepEqual(readResults(path), []);
+      keepResults([result()], path);
+      assert.deepEqual(readResults(path), [result()]);
+      assert.throws(() => keepResults([result({ wrong: 59 })], path), /more faults than samples/);
+      assert.deepEqual(readResults(path), [result()]);
+    } finally {
+      rmSync(folder, { recursive: true, force: true });
     }
-  });
-});
-
-describe('the folder of a feature', () => {
-  const checks = 'app/lib/ai/features/explain-sentence/check-parts.ts';
-  const files = new Map([
-    ...CODE,
-    ['app/lib/ai/features/translate.ts', 'export const a = 1;'],
-    [checks, 'export const b = 2;'],
-  ]);
-
-  it('belongs to the hash of that feature and of no other', () => {
-    const other = new Map([...files, [checks, 'export const b = 3;']]);
-    assert.notEqual(promptHash('explain-sentence', sources(other)), promptHash('explain-sentence', sources(files)));
-    assert.equal(promptHash('translate', sources(other)), promptHash('translate', sources(files)));
   });
 });
 
@@ -156,21 +182,17 @@ const json = (items: string) => `{"feature":"translate","target":"de","seen":tru
 
 describe('the committed files', () => {
   it('have a hash for each feature', () => {
-    for (const feature of FEATURES) assert.match(REPO_HASHES.prompt(feature), /^sha256:/, feature);
+    for (const feature of FEATURES) assert.match(REPO_HASHES.prompt(feature), /^[0-9a-f]{64}$/, feature);
   });
 
-  it('has only entries of the current code and items', () => {
-    for (const made of GATE_FILE.entries) {
-      assert.ok(
-        isCurrent(made, REPO_HASHES),
-        `The entry ${made.feature} ${made.target} ${made.modelId} is of older code or items. ` +
-          'Run the gate again, or take the entry out of app/lib/ai/gates.json.',
-      );
-    }
+  it('have the fingerprints of the code of today', () => {
+    const why =
+      'A row of the ask table or a prompt has changed. Run "node --import tsx scripts/ai-gates/ask-hashes.ts", then look which results still count.';
+    assert.equal(readFileSync(ASK_HASHES_FILE, 'utf8'), askHashesText(), why);
   });
 
   const files = listItemFiles({});
-  const count = (feature: ModelFeature) => files.filter((file) => file.feature === feature);
+  const count = (feature: TestedFeature) => files.filter((file) => file.feature === feature);
 
   // A refused answer is not read, so 60 answers to read need more than 60 sentences.
   it('has 72 fresh sentences per open language, and two files share at most half of them', () => {

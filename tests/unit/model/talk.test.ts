@@ -1,6 +1,6 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import type { GateDecision, GenerateRequest, GenerateResult, LanguageModel } from '#app/lib/ai/contracts';
+import type { GenerateRequest, GenerateResult, LanguageModel } from '#app/lib/ai/contracts';
 import { createOpenTalk, type TalkReply, type TalkScene, type TalkSession } from '#app/lib/ai/features/talk';
 import { ModelError } from '#app/lib/ai/lm/errors';
 import { cardOf, type FixtureCard } from './talk-helpers';
@@ -51,7 +51,7 @@ function sceneOf(card: FixtureCard): TalkScene {
 
 async function session(answers: Scripted[], card: FixtureCard = bakery) {
   const { model, asked } = fakeModel(answers);
-  const open = createOpenTalk({ model: async () => model, gate: { decide: () => 'open' } });
+  const open = createOpenTalk({ model: async () => model });
   const talk = await open(sceneOf(card));
   assert.ok(talk);
   return { talk, asked };
@@ -75,15 +75,14 @@ const HOURS_FACT = 'Wir haben bis 18 Uhr geöffnet.';
 
 describe('talk session, open', () => {
   const { model } = fakeModel([]);
-  const open = (decision: GateDecision) =>
-    createOpenTalk({ model: async () => model, gate: { decide: () => decision } });
+  const open = createOpenTalk({ model: async () => model });
 
-  it('is null with a closed gate', async () => {
-    assert.equal(await open('closed')(sceneOf(bakery)), null);
+  it('is there for a model that nobody has tested, and says that nobody has read it', async () => {
+    assert.equal((await open(sceneOf(bakery)))?.unread, true);
   });
 
   it('is null without a model', async () => {
-    const none = createOpenTalk({ model: async () => null, gate: { decide: () => 'open' } });
+    const none = createOpenTalk({ model: async () => null });
     assert.equal(await none(sceneOf(bakery)), null);
   });
 
@@ -91,8 +90,8 @@ describe('talk session, open', () => {
     const scene = sceneOf(bakery);
     assert.ok(scene.talk);
     const { matters: _, ...talk } = scene.talk;
-    assert.equal(await open('open')({ ...scene, talk }), null);
-    assert.equal(await open('open')({ ...scene, talk: undefined }), null);
+    assert.equal(await open({ ...scene, talk }), null);
+    assert.equal(await open({ ...scene, talk: undefined }), null);
   });
 });
 
@@ -329,7 +328,7 @@ describe('talk session, the warm-up', () => {
         return new Promise<GenerateResult>(() => {});
       },
     };
-    const talk = await createOpenTalk({ model: async () => slow, gate: { decide: () => 'open' } })(sceneOf(bakery));
+    const talk = await createOpenTalk({ model: async () => slow })(sceneOf(bakery));
     assert.ok(talk);
     assert.equal(await talk.prepare(new AbortController().signal), 'ready');
     assert.equal(await talk.prepare(new AbortController().signal), 'ready');

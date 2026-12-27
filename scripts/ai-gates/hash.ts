@@ -9,7 +9,15 @@ import { parseSync } from 'vite';
 import { z } from 'zod';
 
 import { askHashKey } from '#app/lib/ai/tutor/ask-hash-key';
-import { ASK_TABLE, MODEL_CLASSES, MODEL_ROWS, TUTOR_MOVES, type AskStyle, type ModelClass, type TutorMove } from '#app/lib/ai/tutor/ask-table';
+import {
+  ASK_TABLE,
+  MODEL_CLASSES,
+  MODEL_ROWS,
+  TUTOR_MOVES,
+  type AskStyle,
+  type ModelClass,
+  type TutorMove,
+} from '#app/lib/ai/tutor/ask-table';
 import type { Lang } from '#app/lib/lang';
 import { ITEMS_DIR, itemFilePath, MOVE_OF, type TestedFeature } from './items';
 
@@ -23,13 +31,6 @@ const TALK_BUILDER = {
   guided: { 'talk-scene': `${TUTOR}/talk/guided.ts`, 'talk-free': `${TUTOR}/talk/guided.ts` },
   plain: { 'talk-scene': `${TUTOR}/talk/plain-prompt.ts`, 'talk-free': `${TUTOR}/talk/free-prompt.ts` },
 } as const;
-
-/** The three uses that were there before the tutor, until each one has its builder in moves/. */
-const BEFORE: ReadonlyMap<TutorMove, string> = new Map([
-  ['sentence-parts', `${FEATURES}/explain-sentence.ts`],
-  ['more-examples', `${FEATURES}/more-examples.ts`],
-  ['second-translation', `${FEATURES}/translate.ts`],
-] as const);
 
 /**
  * Only the builders and what they take from each other. The guards of a row are hashed by name with the row: a new
@@ -54,10 +55,9 @@ export function repoSources(root = REPO_DIR): Sources {
   };
 }
 
-function builderOf({ move, style }: { move: TutorMove; style: AskStyle }, sources: Sources): string[] {
-  if (style.way !== null && (move === 'talk-scene' || move === 'talk-free')) return [TALK_BUILDER[style.way][move]];
-  const known = [`${TUTOR}/moves/${move}.ts`, BEFORE.get(move)].filter((path) => path !== undefined);
-  return known.filter((path) => sources.has(path)).slice(0, 1);
+function builderOf({ move, style }: { move: TutorMove; style: AskStyle }): string {
+  if (style.way !== null && (move === 'talk-scene' || move === 'talk-free')) return TALK_BUILDER[style.way][move];
+  return `${TUTOR}/moves/${move}.ts`;
 }
 
 /** Where a node stands and how a value was typed say nothing about what the code does. */
@@ -70,7 +70,10 @@ const silent = z.union([
   z.looseObject({ importKind: z.literal('type') }),
   z.looseObject({ exportKind: z.literal('type') }),
 ]);
-const typeOnly = z.union([z.looseObject({ importKind: z.literal('type') }), z.looseObject({ exportKind: z.literal('type') })]);
+const typeOnly = z.union([
+  z.looseObject({ importKind: z.literal('type') }),
+  z.looseObject({ exportKind: z.literal('type') }),
+]);
 
 const fromFile = z.looseObject({
   type: z.enum(['ImportDeclaration', 'ExportNamedDeclaration', 'ExportAllDeclaration']),
@@ -113,15 +116,17 @@ function baseOf(from: string, name: string): string | null {
 function resolved(from: string, name: string, sources: Sources): string | null {
   const base = baseOf(from, name);
   if (base === null || base.endsWith('.json')) return null;
-  const path = [base, `${base}.ts`, `${base}/index.ts`].find((candidate) => candidate.endsWith('.ts') && sources.has(candidate));
+  const path = [base, `${base}.ts`, `${base}/index.ts`].find(
+    (candidate) => candidate.endsWith('.ts') && sources.has(candidate),
+  );
   if (path === undefined) throw new Error(`${from} imports ${name}, and there is no such file.`);
   return isCounted(path) ? path : null;
 }
 
-/** The files behind the entries, over every import that runs. */
-function filesBehind(entries: readonly string[], sources: Sources): Map<string, string> {
+/** The builder and the files behind it, over every import that runs. */
+function filesBehind(builder: string, sources: Sources): Map<string, string> {
   const found = new Map<string, string>();
-  const open = [...entries];
+  const open = [builder];
   for (const path of open) {
     if (found.has(path)) continue;
     const { syntax, imports } = parse(path, sources.read(path));
@@ -148,7 +153,7 @@ export function sha256(text: string): string {
 }
 
 export function hashOfStyle(asked: { move: TutorMove; style: AskStyle }, sources: Sources = repoSources()): string {
-  const files = filesBehind(builderOf(asked, sources), sources);
+  const files = filesBehind(builderOf(asked), sources);
   const texts = [...files].toSorted(([a], [b]) => (a < b ? -1 : 1)).map(([path, syntax]) => `${path}\n${syntax}`);
   return sha256([stableText(JSON.stringify(asked.style)), ...texts].join('\n'));
 }
@@ -156,13 +161,20 @@ export function hashOfStyle(asked: { move: TutorMove; style: AskStyle }, sources
 /** The content of app/lib/ai/tutor/ask-hashes.json. */
 export function allAskHashes(sources: Sources = repoSources()): Record<string, string> {
   const classes = TUTOR_MOVES.flatMap((move) =>
-    MODEL_CLASSES.map((cls) => [askHashKey({ move, cls }), hashOfStyle({ move, style: ASK_TABLE[move][cls] }, sources)] as const),
+    MODEL_CLASSES.map(
+      (cls) => [askHashKey({ move, cls }), hashOfStyle({ move, style: ASK_TABLE[move][cls] }, sources)] as const,
+    ),
   );
   const families = MODEL_ROWS.flatMap(({ family, cls, asks = {} }) =>
     TUTOR_MOVES.flatMap((move) => {
       const own = asks[move];
       if (own === undefined) return [];
-      return [[askHashKey({ move, cls }, family), hashOfStyle({ move, style: { ...ASK_TABLE[move][cls], ...own } }, sources)] as const];
+      return [
+        [
+          askHashKey({ move, cls }, family),
+          hashOfStyle({ move, style: { ...ASK_TABLE[move][cls], ...own } }, sources),
+        ] as const,
+      ];
     }),
   );
   return Object.fromEntries([...classes, ...families]);
