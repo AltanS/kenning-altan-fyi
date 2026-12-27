@@ -21,7 +21,13 @@ const WEEK_DAYS = 7;
 /** More than any learner has due. */
 const ALL_DUE = 100_000;
 
-const ADDRESS = { de: ' Say du.', es: ' Say tú.', tr: ' Say sen.', en: '' } as const satisfies Record<Lang, string>;
+/** For examples only. Said shorter, a model puts the word into its own explanation: "so sen add -de". */
+const ADDRESS = {
+  de: ' An example that speaks to a person uses "du".',
+  es: ' An example that speaks to a person is informal, and leaves out "tú" as a native speaker does.',
+  tr: ' An example that speaks to a person is informal, and leaves out "sen" as a native speaker does.',
+  en: '',
+} as const satisfies Record<Lang, string>;
 const LEVELS = { A1: 'A1', A2: 'A2', B1: 'B1', B2: 'B1', C1: 'B1' } as const satisfies Record<Unit['level'], TutorLevel>;
 
 /** The highest unit that the learner has begun. A learner who began none is at the start. */

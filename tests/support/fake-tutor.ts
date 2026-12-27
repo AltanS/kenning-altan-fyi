@@ -7,7 +7,7 @@
  *
  * `tutor.calls` holds every call, the oldest first. A part that is left out answers as a tutor with a model would.
  */
-import type { TalkLine } from '#app/lib/ai/contracts';
+import type { SentenceNote, TalkLine } from '#app/lib/ai/contracts';
 import type { AiProblem } from '#app/lib/ai/model/port';
 import type { GuardName, InfoLine, ModelClass } from '#app/lib/ai/tutor/ask-table';
 import type {
@@ -68,6 +68,9 @@ export interface FakeTutorState {
   /** Sentences that reach `onSentence`. Left out: those of the value of an 'ok' answer, and none for the others. */
   sentences?: readonly string[];
   secondLook: TutorAnswer<{ couldBeRight: boolean; note: string }>;
+  sentenceParts: TutorAnswer<SentenceNote[]>;
+  moreExamples: TutorAnswer<SentenceNote[]>;
+  secondTranslation: TutorAnswer<{ text: string; isSame: boolean }>;
   talk: FakeTalk;
   week: WeekLesson | null;
   courseWish: Awaited<ReturnType<Tutor['courseWish']>>;
@@ -95,6 +98,9 @@ const DEFAULTS: FakeTutorState = {
   ask: fakeOk('A first sentence. A second one.'),
   secondLook: fakeOk({ couldBeRight: false, note: 'The case is another one here.' }),
   talk: {},
+  sentenceParts: fakeOk<SentenceNote[]>([{ kind: 'part', words: ['Eve'], text: 'home' }]),
+  moreExamples: fakeOk<SentenceNote[]>([{ kind: 'example', words: ['ev'], text: 'Ev büyük.' }]),
+  secondTranslation: fakeOk({ text: 'I am going home.', isSame: false }),
   week: null,
   courseWish: null,
   info: { standing: 'untested', family: FAKE_TUTOR_MODEL.family, lang: 'tr', samples: null, wrong: null, misfit: null, readBy: null },
@@ -154,6 +160,18 @@ export function createFakeTutor(start: Partial<FakeTutorState> = {}): FakeTutor 
       const answer = answerOf(state.ask);
       for (const sentence of state.sentences ?? sentencesOf(answer)) onSentence?.(sentence);
       return answer;
+    },
+    async sentenceParts(anchor) {
+      calls.push({ name: 'sentenceParts', anchor });
+      return answerOf(state.sentenceParts);
+    },
+    async moreExamples(anchor, { phrase }) {
+      calls.push({ name: 'moreExamples', anchor, question: phrase });
+      return answerOf(state.moreExamples);
+    },
+    async secondTranslation({ text }) {
+      calls.push({ name: 'secondTranslation', question: text });
+      return answerOf(state.secondTranslation);
     },
     async secondLook(anchor) {
       calls.push({ name: 'secondLook', anchor });

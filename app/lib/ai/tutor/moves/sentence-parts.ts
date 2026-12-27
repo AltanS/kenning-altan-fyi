@@ -1,6 +1,7 @@
 /**
  * "Explain this sentence": the model matches the parts of a sentence with the parts of its translation.
- * The wording is the one of the blind test, so app/lib/ai/features/explain-sentence.ts takes it from here.
+ * The wording is the one of the blind test. app/lib/ai/features/explain-sentence.ts keeps its own copy until it goes,
+ * because the gate entries of the device model are bound to the text of that file.
  */
 import type { ChatMessage } from '#app/lib/ai/contracts';
 import { pairKey, type Lang, type PairKey } from '#app/lib/lang';
@@ -67,6 +68,34 @@ export const PART_EXAMPLES: ReadonlyMap<PairKey, Example> = new Map<PairKey, Exa
     {
       user: 'German: Mir ist kalt, ich ziehe meine Jacke an.\nTurkish: Üşüyorum, ceketimi giyiyorum.',
       answer: 'Mir ist kalt = Üşüyorum\nich ziehe ... an = giyiyorum\nmeine Jacke = ceketimi',
+    },
+  ],
+  [
+    'de-es',
+    {
+      user: 'German: Mir ist kalt, ich ziehe eine Jacke an.\nSpanish: Tengo frío, me pongo una chaqueta.',
+      answer: 'Mir ist kalt = Tengo frío\nich ziehe ... an = me pongo\neine Jacke = una chaqueta',
+    },
+  ],
+  [
+    'en-es',
+    {
+      user: 'English: I am hungry, let us eat.\nSpanish: Tengo hambre, vamos a comer.',
+      answer: 'I am hungry = Tengo hambre\nlet us eat = vamos a comer',
+    },
+  ],
+  [
+    'es-tr',
+    {
+      user: 'Spanish: Tengo frío, me pongo mi chaqueta.\nTurkish: Üşüyorum, ceketimi giyiyorum.',
+      answer: 'Tengo frío = Üşüyorum\nme pongo = giyiyorum\nmi chaqueta = ceketimi',
+    },
+  ],
+  [
+    'tr-es',
+    {
+      user: 'Turkish: Üşüyorum, ceketimi giyiyorum.\nSpanish: Tengo frío, me pongo mi chaqueta.',
+      answer: 'Üşüyorum = Tengo frío\nceketimi = mi chaqueta\ngiyiyorum = me pongo',
     },
   ],
   // The tr-en example turned around, with the parts in the order of the English sentence.

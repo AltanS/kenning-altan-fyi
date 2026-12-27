@@ -27,8 +27,9 @@ export interface MoveRun {
 }
 
 export function markOf({ model, move, lang, info }: { model: TutorModel; move: TutorMove; lang: Lang; info: MoveDeps['info'] }): ModelMark {
-  const { ref, name, provider, place, family, cls } = model;
-  return { model: ref.model, name, provider, place, family, cls, standing: info({ family, cls, move, lang }).standing };
+  const { label, name, provider, place, family, cls } = model;
+  // The screens draw 'model' as it stands, and a kept note says it for as long as it is kept: so the name, not the id.
+  return { model: label, name, provider, place, family, cls, standing: info({ family, cls, move, lang }).standing };
 }
 
 /** The same request for every move, so that no move forgets the thinking or the limit of its row. */

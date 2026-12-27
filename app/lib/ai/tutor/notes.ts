@@ -22,7 +22,8 @@ const anchor = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('week'), lang, week: z.number() }),
 ]);
 
-const mark = z.object({
+/** The mark of an answer, as a row keeps it. The kept notes on a sentence read it too. */
+export const modelMarkSchema = z.object({
   model: z.string(),
   name: z.string().nullable(),
   provider: z.enum(PROVIDER_IDS),
@@ -39,7 +40,7 @@ const tutorNoteSchema: z.ZodType<TutorNoteBody> = z.object({
   blocks: z.array(
     z.discriminatedUnion('kind', [
       z.object({ kind: z.literal('written'), from: z.enum(['word-list', 'rule-card', 'error-tag', 'item-why', 'sentence-bank', 'course']), text: z.string(), unitId: z.string().nullable() }),
-      z.object({ kind: z.literal('model'), text: z.string(), mark }),
+      z.object({ kind: z.literal('model'), text: z.string(), mark: modelMarkSchema }),
     ]),
   ),
   talk: z

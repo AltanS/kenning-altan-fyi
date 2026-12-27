@@ -8,7 +8,7 @@ export function askWord(input: AskInput): Prompt {
     standing: 'What should I know about this word?',
     task: [
       'The question is about the word in the facts.',
-      'If two words are easy to mix up here, say the difference with one example each.',
+      'Only if learners really confuse this word with another one, say the difference. Else do not bring up other words.',
     ],
   });
 }

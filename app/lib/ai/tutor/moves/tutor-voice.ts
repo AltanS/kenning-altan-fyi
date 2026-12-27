@@ -16,7 +16,9 @@ function rulesFor({ style, lang, explainIn, level }: AskInput): string[] {
     'Write your answer in ' + explain + '. ' + target + ' appears only as quoted words and short examples.',
     'Plain text without lists, headings or markdown. No greeting, no praise, no offer to help further.',
     'Put every ' + target + ' word, ending or example in double quotes, and nothing else.',
-    'The facts are correct. Do not invent a rule, a form or a meaning. If you are not sure, say that you are not sure.',
+    'The facts are correct. Also answer from what you know for certain about ' + target + ', the facts need not say it.',
+    'Do not invent a rule, a form or a meaning. If you are not sure, say that you are not sure.',
+    'The learner does not see the facts as a text, so never speak of "the facts".',
   ];
   if (isShort(style)) return [...short, 'At most 3 short sentences.'];
   return [

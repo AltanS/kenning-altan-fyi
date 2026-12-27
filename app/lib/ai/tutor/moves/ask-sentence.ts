@@ -9,7 +9,7 @@ export function askSentence(input: AskInput): Prompt {
     task: [
       'The question is about the sentence in the facts.',
       'Explain with the words of that sentence. Quote the part you talk about exactly as it stands there.',
-      'The translation in the facts can be free or wrong. If it says something else than the sentence, say so.',
+      'The translation can be free or wrong. If it says something else than the sentence, say so.',
     ],
   });
 }

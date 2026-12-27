@@ -10,6 +10,8 @@ import { createPracticeDoor } from '#app/lib/ai/tutor/practice-door';
 import { whomOf } from '#app/lib/ai/tutor/model';
 import { createTutor } from '#app/lib/ai/tutor/tutor';
 import { createReadLearnerCard } from '#app/lib/ai/tutor/learner-card';
+import { sentenceParts } from '#app/lib/ai/tutor/moves/sentence-parts';
+import { LANGS } from '#app/lib/lang';
 import { createReadWeek } from '#app/lib/ai/tutor/week';
 import { learnerItemId, type Store } from '#app/lib/store/ports';
 import { skillKey, type AnswerEvent } from '#app/lib/tutor/types';
@@ -183,6 +185,42 @@ describe('whom the words go to', () => {
     assert.equal(whomOf(middle.connection, 'some-model'), 'OpenRouter');
     assert.equal(whomOf({ ...middle.connection, provider: 'custom', place: 'address', baseUrl: 'https://ai.example.org/v1' }, 'x'), 'ai.example.org');
     assert.equal(whomOf(small.connection, small.ref.model), null);
+  });
+});
+
+describe('the moves beside a sentence', () => {
+  it('has a worked example for every pair of the four languages', () => {
+    for (const lang of LANGS) {
+      for (const translationLang of LANGS.filter((other) => other !== lang)) {
+        assert.ok(sentenceParts({ sentence: 'a', lang, translation: 'b', translationLang }), lang + '-' + translationLang);
+      }
+    }
+  });
+
+  const ANCHOR = { kind: 'sentence', lang: 'tr', text: 'Eve gidiyorum.', translation: 'I am going home.', translationLang: 'en', entryId: null } as const;
+
+  it('gives the matched parts for all classes, and an empty list when none passes', async () => {
+    for (const cls of ['small', 'middle', 'capable'] as const) {
+      const { tutor } = await tutorWith({ cls, script: [{ text: 'Eve = home\ngidiyorum = I am going' }, { text: 'nothing = here\nat = all' }] });
+      const found = await tutor.sentenceParts(ANCHOR);
+      assert.equal(found.state === 'ok' && found.value.length, 2, cls);
+      const none = await tutor.sentenceParts(ANCHOR);
+      assert.deepEqual(none.state === 'ok' && none.value, [], cls);
+    }
+  });
+
+  it('keeps the examples that hold the phrase', async () => {
+    const { tutor } = await tutorWith({ script: [{ text: 'Bu ev çok büyük.\nBugün hava güzel.' }] });
+    const answer = await tutor.moreExamples(ANCHOR, { phrase: 'ev' });
+    assert.deepEqual(answer.state === 'ok' && answer.value.map((note) => note.text), ['Bu ev çok büyük.']);
+  });
+
+  it('translates a second time and says when the words are the same', async () => {
+    const { tutor } = await tutorWith({ script: [{ text: 'I am going home' }, { problem: 'no-funds' }] });
+    const request = { text: 'Eve gidiyorum.', from: 'tr', to: 'en', first: 'I am going home.' } as const;
+    const answer = await tutor.secondTranslation(request);
+    assert.deepEqual(answer.state === 'ok' && answer.value, { text: 'I am going home', isSame: true });
+    assert.deepEqual(await tutor.secondTranslation(request), { state: 'problem', problem: 'no-funds' });
   });
 });
 

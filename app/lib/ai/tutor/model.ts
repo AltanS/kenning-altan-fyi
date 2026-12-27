@@ -50,10 +50,11 @@ export async function readTutorModel({ kv, port }: TutorModelDeps): Promise<Tuto
   const ref = (await kv.get('aiRoles'))?.tutor ?? null;
   if (ref === null) return null;
   const connection = (await kv.get('aiConnections'))?.find(({ id }) => id === ref.connectionId);
-  const info = connection === undefined ? null : await port.info(ref);
-  if (connection === undefined || info === null) return null;
+  if (connection === undefined) return null;
+  // Only the name comes from the list. A model file that is still on its way is in no list, and it is still the tutor.
+  const info = await port.info(ref);
   const { place, provider } = connection;
   const row = rowOf(ref.model, place);
   const chosen = (await kv.get('aiClass'))?.[ref.connectionId + ' ' + ref.model];
-  return { ref, provider, place, name: whomOf(connection, ref.model), label: info.name ?? ref.model, cls: chosen ?? row.cls, family: row.family };
+  return { ref, provider, place, name: whomOf(connection, ref.model), label: info?.name ?? ref.model, cls: chosen ?? row.cls, family: row.family };
 }

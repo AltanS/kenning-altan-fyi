@@ -53,7 +53,7 @@ export function moreExamples({ style, lang, level, phrase }: ExamplesInput): Pro
     messages: [
       { role: 'user', content: worked.phrase },
       { role: 'assistant', content: worked.answer },
-      { role: 'user', content: `Phrase: ${phrase.text} (${phrase.meaning})` },
+      { role: 'user', content: 'Phrase: ' + phrase.text + (phrase.meaning === '' ? '' : ' (' + phrase.meaning + ')') },
     ],
   };
 }

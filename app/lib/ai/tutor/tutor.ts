@@ -15,6 +15,8 @@ import { askWord } from '#app/lib/ai/tutor/moves/ask-word';
 import { explainMiss } from '#app/lib/ai/tutor/moves/explain-miss';
 import type { AskInput, Prompt } from '#app/lib/ai/tutor/moves/move';
 import { weekLesson } from '#app/lib/ai/tutor/moves/week-lesson';
+import { createExamples, createSecondTranslation, createSentenceParts } from '#app/lib/ai/tutor/note-moves';
+import { phrasePattern } from '#app/lib/ai/tutor/phrase-pattern';
 import { runMove, type MoveDeps } from '#app/lib/ai/tutor/run-move';
 import { createReadWeek } from '#app/lib/ai/tutor/week';
 import { createWritten, type WrittenDeps } from '#app/lib/ai/tutor/written';
@@ -91,8 +93,24 @@ export function createTutor(deps: TutorDeps): Tutor {
     return answer;
   }
 
+  const parts = createSentenceParts(deps);
+  const examples = createExamples(deps);
+
+  const moreExamples: Tutor['moreExamples'] = async (anchor, { phrase, signal }) => {
+    const { lang } = anchor;
+    const [card, lexicon, rows] = await Promise.all([readCard(anchor, now()), deps.content.lexicon(), deps.store.rows.items.list()]);
+    const meaningLang = anchor.kind === 'sentence' ? anchor.translationLang : card.explainIn;
+    const meaning = lexicon?.words(phrase, lang)[0]?.concept.words[meaningLang].lemma ?? '';
+    const own = anchor.kind === 'sentence' ? anchor.text : (rows.find(({ id }) => id === anchor.itemId)?.context ?? '');
+    const pattern = phrasePattern({ phrase, lang, lexicon });
+    return examples({ lang, level: card.level, phrase: { text: phrase, meaning, pattern }, own, signal });
+  };
+
   return {
     model: deps.model,
+    sentenceParts: ({ text, lang, translation, translationLang }, signal) => parts({ sentence: text, lang, translation, translationLang, signal }),
+    moreExamples,
+    secondTranslation: createSecondTranslation(deps),
     infoOf: deps.info,
     written: createWritten({ ...deps, readWeek: week, now }),
     ask,
