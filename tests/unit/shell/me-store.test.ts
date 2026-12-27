@@ -11,7 +11,7 @@ import assert from 'node:assert/strict';
 
 import { createMeStore, type MeStore } from '#app/lib/shell/me-store';
 
-const READER = { id: 6, email: 'reader@example.test', name: null, isAdmin: false };
+const READER = { id: 6, email: 'reader@example.test', isAdmin: false };
 
 interface Page {
   store: MeStore;

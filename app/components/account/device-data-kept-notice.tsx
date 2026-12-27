@@ -2,7 +2,7 @@
  * One sentence on the account doors: the lists on this device are still here.
  *
  * WHY IT EXISTS. A reader who signed out, or whose session ended, lands on
- * `/sign-in` or `/welcome`, and a sign-in screen with nothing else on it reads
+ * `/sign-in`, and a sign-in screen with nothing else on it reads
  * like a wall: are my lists gone? They are not. Neither of the two removes
  * anything, only Erase does, and after an Erase this notice is absent.
  *

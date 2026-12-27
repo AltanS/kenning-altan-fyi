@@ -17,8 +17,6 @@ import { CONFIG } from '#app/config';
 import { SERVER_BUILD } from '#app/lib/build-info.server';
 import type { MeAnswer } from '#app/lib/shell/contract';
 import { readGoneUserId, readUserForDisplay } from '#app/middleware/auth';
-import { getUserProfile } from '#app/models/user-profiles.server';
-import { getRawDb } from '#drizzle/db';
 
 export async function loader({ request }: LoaderFunctionArgs): Promise<Response> {
   const user = await readMe(request);
@@ -35,6 +33,5 @@ export async function loader({ request }: LoaderFunctionArgs): Promise<Response>
 async function readMe(request: Request): Promise<MeAnswer['user']> {
   const user = await readUserForDisplay(request);
   if (user === null) return null;
-  const profile = await getUserProfile(getRawDb(), user.id);
-  return { id: user.id, email: user.email, name: profile.publicName, isAdmin: user.isSuperadmin };
+  return { id: user.id, email: user.email, isAdmin: user.isSuperadmin };
 }

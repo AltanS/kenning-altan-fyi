@@ -1,31 +1,13 @@
-/**
- * The public-name fold and the one check on its shape.
- *
- * PURE, LIKE THE MODULE UNDER TEST. No database, no request, no clock, every
- * case here is arithmetic on a string.
- */
+/** The one check on the shape of a public name. */
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 
 import { APP_NAME } from '../../app/lib/app-name.ts';
 import {
-  foldPublicName,
   parsePublicName,
   PUBLIC_NAME_MAX_CHARS,
   PUBLIC_NAME_MIN_CHARS,
 } from '../../app/lib/authorship/public-name.ts';
-
-describe('the public-name fold', () => {
-  it('trims and lower-cases, mirroring normalizeEmail', () => {
-    assert.equal(foldPublicName('  Reader Name '), 'reader name');
-  });
-
-  it('folds two names differing only in case to the same value', () => {
-    assert.equal(foldPublicName('Käthe'), foldPublicName('KÄTHE'.toLowerCase()));
-    assert.equal(foldPublicName('Reader'), foldPublicName('READER'));
-    assert.equal(foldPublicName('Reader'), foldPublicName('reader'));
-  });
-});
 
 describe('the length boundary', () => {
   it('refuses one character under the floor, after trimming', () => {
@@ -76,16 +58,6 @@ describe('the character set', () => {
   it('refuses a control character', () => {
     assert.equal(parsePublicName('Reader\nName'), null);
     assert.equal(parsePublicName('Reader\tName'), null);
-  });
-});
-
-describe('folding preserves diacritics, and only normalizes case', () => {
-  it('folds a name and its shouted form to one key', () => {
-    assert.equal(foldPublicName('Jörg'), foldPublicName('JÖRG'));
-  });
-
-  it('does NOT fold a diacritic and its ASCII transliteration to one key', () => {
-    assert.notEqual(foldPublicName('Jörg'), foldPublicName('Joerg'));
   });
 });
 

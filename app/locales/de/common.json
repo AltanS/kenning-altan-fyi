@@ -32,51 +32,7 @@
   "search": {
     "metaDescription": "Übersetze Wörter und kurze Ausdrücke, mit Bedeutungen und Beispielen."
   },
-  "lists": {
-    "metaTitle": "Listen",
-    "metaDescription": "Wörter, die du zum Lernen speicherst, landen hier.",
-    "emptyTitle": "Noch keine Listen",
-    "emptyBody": "Listen werden in deinem Konto und auf diesem Gerät gespeichert. So hast du sie auch auf deinen anderen Geräten und kannst sie offline nutzen.",
-    "title": "Vokabellisten",
-    "createLabel": "Listenname",
-    "createPlaceholder": "Reisewortschatz",
-    "createSubmit": "Liste erstellen",
-    "renameLabel": "Neuer Listenname",
-    "renameSubmit": "Namen speichern",
-    "renameTrigger": "Umbenennen",
-    "renameCancel": "Abbrechen",
-    "deleteTrigger": "Löschen",
-    "deleteTitle": "Liste löschen",
-    "deleteBody": "Die Wörter in dieser Liste werden mitgelöscht. Das lässt sich nicht rückgängig machen.",
-    "deleteConfirm": "Liste löschen",
-    "deleteCancel": "Abbrechen",
-    "openList": "{{name}} öffnen",
-    "detailEmptyTitle": "Keine Wörter in dieser Liste",
-    "detailEmptyBody": "Öffne den Eintrag eines Worts und füge es dort hinzu.",
-    "detailNotFound": "Diese Liste wurde auf diesem Gerät nicht gefunden.",
-    "detailBack": "Alle Listen",
-    "removeItem": "Wort entfernen",
-    "itemNoteLabel": "Deine Notiz",
-    "createPending": "Liste wird erstellt...",
-    "renamePending": "Liste wird umbenannt...",
-    "deletePending": "Liste wird gelöscht...",
-    "createdToast": "Liste {{name}} erstellt.",
-    "renamedToast": "In {{name}} umbenannt.",
-    "deletedToast": "Liste gelöscht.",
-    "removedItemToast": "Wort aus der Liste entfernt.",
-    "removeItemPending": "Wort wird entfernt...",
-    "itemCount_one": "{{count}} Wort",
-    "itemCount_other": "{{count}} Wörter",
-    "actionsLabel": "Aktionen für {{name}}",
-    "itemActionsLabel": "Aktionen für {{term}}",
-    "openTrigger": "Öffnen",
-    "removeItemTitle": "Dieses Wort entfernen?",
-    "removeItemBody": "Es wird auf allen Geräten aus dieser Liste entfernt.",
-    "removeItemConfirm": "Wort entfernen"
-  },
   "rooms": {
-    "listsCardTitle": "Themenräume",
-    "listsCardBody": "Hol dir die Wörter und Sätze für ein Thema.",
     "tabsLabel": "Raumbereiche",
     "tabWords": "Wörter",
     "tabSentences": "Sätze",
@@ -89,16 +45,6 @@
     "copiedToast": "Kopiert.",
     "copyFailed": "Kopieren fehlgeschlagen. Markiere stattdessen den Text."
   },
-  "review": {
-    "start": "Karten wiederholen",
-    "noTranslation": "Für dieses Wort gibt es noch keine Übersetzung."
-  },
-  "nudge": {
-    "title": "Tägliche Wiederholung",
-    "body": "Hier sind {{count}} gespeicherte Wörter aus deinen Listen, die du heute wiederholen kannst.",
-    "start": "Wörter üben",
-    "dismiss": "Für heute ausblenden"
-  },
   "history": {
     "metaDescription": "Eine Übersicht der Wörter, die du nachschlägst."
   },
@@ -106,7 +52,6 @@
     "metaTitle": "Einstellungen",
     "metaDescription": "Passe die App-Sprache und das Farbschema an.",
     "languageTitle": "App-Sprache",
-    "languageFieldLabel": "App-Sprache",
     "installTitle": "App installieren",
     "installBody": "Installiere die App auf diesem Gerät. Sie öffnet sich dann über den Startbildschirm und startet ohne Browserleiste.",
     "installAction": "Installieren",
@@ -241,11 +186,6 @@
     "deleteTitle": "Konto löschen",
     "deleteBody": "Das löscht das Konto und die Kopie auf unserem Server. Deine Wörter bleiben auf diesem Gerät, wenn du sie nicht mitlöschst. Gib zur Bestätigung dein Passwort ein.",
     "deleteSubmit": "Konto löschen",
-    "passwordStrength": {
-      "weak": "Schwach",
-      "fair": "Mittel",
-      "strong": "Stark"
-    },
     "menuLabel": "Kontomenü",
     "signedOutLabel": "Nicht angemeldet",
     "deviceDataKept": "Deine Listen und gespeicherten Wörter bleiben auf diesem Gerät. Melde dich an, um sie wieder zu synchronisieren.",
@@ -331,21 +271,7 @@
     }
   },
   "favourites": {
-    "metaTitle": "Gespeicherte Wörter",
-    "metaDescription": "Wörter, die du beim Übersetzen gespeichert hast.",
-    "rowSummary": "{{term}} → {{answer}}",
-    "pair": "{{from}} nach {{to}}",
-    "repeat": "Erneut nach {{term}} suchen",
-    "removeTrigger": "Entfernen",
-    "removeTitle": "Dieses Wort entfernen?",
-    "removeBody": "Es wird auf all deinen Geräten aus dieser Liste entfernt.",
-    "removeConfirm": "Entfernen",
-    "removePending": "Wird entfernt...",
-    "removeCancel": "Abbrechen",
-    "removedToast": "Entfernt.",
-    "emptyTitle": "Hier landen deine gespeicherten Wörter.",
-    "emptyBody": "Tippe bei einer Antwort auf den Stern, um sie zu speichern.",
-    "actionsLabel": "Aktionen für {{term}}"
+    "removeCancel": "Abbrechen"
   },
   "explain": {
     "atAGlanceLabel": "Auf einen Blick",

@@ -17,7 +17,7 @@ Skip it for routine local choices — naming a function, picking between two equ
 
 1. Copy `0000-template.md` to the next zero-padded number — `NNNN-kebab-case-title.md`.
 2. Fill in: **Status** (Proposed / Accepted), **Context**, **Decision**, **Consequences**.
-3. Add the ADR to the index below, in [AGENTS.md](../AGENTS.md#index), and in the [README](../README.md#architecture-decisions).
+3. Add the ADR to the index below and to the one in the [README](../README.md#architecture-decisions).
 
 ## Keeping them current
 
@@ -51,14 +51,11 @@ gets an edit.
 |---|-------|--------|
 | [0001](0001-cli-wraps-the-api.md) | CLI wraps the API | Accepted |
 | [0002](0002-data-migrations.md) | Data migrations alongside schema migrations | Accepted |
-| [0003](0003-app-enforced-multi-tenancy.md) | App-enforced multi-tenancy (no RLS) | Superseded by 0010 |
 | [0004](0004-custom-server-is-the-production-entry.md) | The custom `server.ts` is the production entrypoint | Accepted |
 | [0005](0005-oxlint-and-anti-slop-are-the-lint-gate.md) | oxlint + anti-slop is the lint gate | Accepted |
 | [0007](0007-one-linter-and-typescript-7.md) | One linter (oxlint), and TypeScript 7 | Accepted |
-| [0008](0008-e2ee-sync-copied-not-extracted.md) | The E2EE sync code is copied from openplate-sync, not shared | Superseded by 0011 |
-| [0009](0009-invite-only-accounts.md) | Invite-only accounts, bootstrapped by a one-shot token | Superseded by 0011 |
-| [0010](0010-drop-the-inherited-tenancy.md) | Drop the inherited tenancy, org and CMS surfaces | Accepted |
-| [0011](0011-plain-accounts-replace-the-encrypted-layer.md) | Plain accounts replace the encrypted layer | Accepted |
-| [0012](0012-quiz-scaffold-is-not-dictionary-data.md) | The quiz scaffold is a shared pool, not dictionary data, and dedupes on a database row, not a pg-boss policy | Accepted |
+| [0010](0010-drop-the-inherited-tenancy.md) | No tenancy, no organizations, no CMS | Accepted |
+| [0011](0011-plain-accounts-replace-the-encrypted-layer.md) | Plain accounts, and a copy that the server can read | Accepted |
 | [0013](0013-the-device-dictionary-is-imported-by-the-reader-and-never-reaches-the-server.md) | The device dictionary is imported by the reader and never reaches the server | Accepted |
-| [0014](0014-the-installed-app-boots-offline-from-a-precached-build.md) | The installed app boots offline from a precached build, and search falls back to the device dictionary | Accepted |
+| [0014](0014-the-installed-app-boots-offline-from-a-precached-build.md) | The app is one static document that the service worker keeps | Accepted |
+| [0015](0015-the-device-owns-the-data-and-the-server-asks-no-model.md) | The device owns the data, and the server asks no model | Accepted |

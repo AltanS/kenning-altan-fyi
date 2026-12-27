@@ -42,7 +42,7 @@ import bcrypt from 'bcryptjs';
 import { and, eq, exists, isNotNull, isNull, sql } from 'drizzle-orm';
 
 import { getRawDb } from '#drizzle/db';
-import { users, userTokens, type SelectUser } from '#drizzle/schema';
+import { appSettings, appSettingsAudit, users, userTokens, type SelectUser } from '#drizzle/schema';
 import { CONFIG } from '#app/config';
 import { existingAccountTemplate } from '#app/emails/existing-account';
 import { getServerT } from '#app/emails/i18n.server';
@@ -283,19 +283,19 @@ export async function changePassword(input: {
  * keyboard is the owner, which is the question that matters on a phone somebody
  * left unlocked on a table.
  *
- * THE DELETE ITSELF IS ONE STATEMENT, and that is the erasure guarantee:
- * `user_tokens`, `sync_blobs`, `user_profiles`, `explanation_asks`,
- * `explanation_authorship`, `explanation_votes`, `explanation_reports` and
- * `shared_courses` with its `course_reports` all cascade off `users`, so there
- * is no cleanup job to forget to run and no window in which an orphaned document
- * survives its owner. A public course is gone from the caches of others five
- * minutes later. Because an
- * explanation with no authorship row is never listed, the answers this
- * reader's own questions opened leave the public browse pages in that same
- * statement, while the text itself stays in the shared ledger naming nobody.
- * `explanation_moderation.hidden_by_user_id` is `set null` rather than a
- * cascade, deliberately: deleting the operator who hid something must not
- * un-hide it.
+ * EVERY TABLE WITH A ROW OF THIS PERSON POINTS AT `users`, and the database
+ * deletes those rows in the same statement. So there is no cleanup job to forget,
+ * and no window in which a row outlives its owner. That holds for the tables of
+ * the old app too. `account-deletion.test.ts` fails for a new table that it does
+ * not know.
+ *
+ * TWO OLD TABLES NAME THE OWNER IN PLAIN COLUMNS, who changed a setting of the old
+ * app. No constraint reaches those, so they are emptied here, in the same
+ * transaction.
+ *
+ * WHAT STAYS NAMES NOBODY. The questions and sentences that the old app put into
+ * its shared record stay there without a link to an account, as the privacy page
+ * says. A public course is gone from the caches of others five minutes later.
  *
  * @param input.userId the signed-in user.
  * @param input.password the current password, as typed.
@@ -305,7 +305,12 @@ export async function deleteAccount(input: { userId: number; password: string })
   const user = await getRawDb().query.users.findFirst({ where: eq(users.id, input.userId) });
   if (!user || !(await bcrypt.compare(input.password, user.passwordHash))) return { status: 'wrong-password' };
 
-  await getRawDb().delete(users).where(eq(users.id, input.userId));
+  await getRawDb().transaction(async (tx) => {
+    const actor = String(input.userId);
+    await tx.update(appSettings).set({ updatedBy: null }).where(eq(appSettings.updatedBy, actor));
+    await tx.update(appSettingsAudit).set({ actorUserId: null, actorEmail: null }).where(eq(appSettingsAudit.actorUserId, actor));
+    await tx.delete(users).where(eq(users.id, input.userId));
+  });
   return { status: 'ok' };
 }
 

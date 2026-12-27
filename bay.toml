@@ -4,7 +4,7 @@ port = 3000
 health = "/healthcheck"
 memory = "768m"
 zero_downtime = true
-secrets = ["SESSION_SECRET", "PIGEON_API_KEY", "OPENROUTER_API_KEY"]
+secrets = ["SESSION_SECRET", "PIGEON_API_KEY"]
 
 [needs.pigeon]
 env = "PIGEON_BASE_URL"
@@ -23,7 +23,6 @@ APP_URL = "https://kenning.altan.fyi"
 SIGN_UP = "invite"
 TRUST_PROXY = "1"
 EMAIL_FROM = "no-reply@kenning.altan.fyi"
-OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
 PACKS_DIR = "/packs"
 
 # Engines, models, word lists and courses. scripts/packs/push.ts fills it: about 140 MB with

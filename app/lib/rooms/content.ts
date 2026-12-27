@@ -1,13 +1,8 @@
 /**
- * The room document as it is stored in `rooms.content` and drawn on screen: the
- * items both reviewers accepted, each under the id it was reviewed with.
+ * A room of the old app: words, sentences and rules on one topic. Nothing makes new ones. They live on in the
+ * notebook of the reader who has them.
  *
- * NO CEILINGS HERE, ON PURPOSE. The column is re-parsed with this schema on
- * every read. A limit added later must not turn an already paid room into a row
- * that does not decode. The limits belong to `llm-schema.ts`, which guards the
- * write.
- *
- * NO SERVER IMPORTS BELONG HERE. The room screen parses the polled body with it.
+ * NO LIMITS HERE, ON PURPOSE. A limit would turn a room that somebody has into one that cannot be read.
  */
 
 import { z } from 'zod';

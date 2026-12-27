@@ -14,8 +14,7 @@
  * no entry simply shows no size.
  */
 
-import { SERVED_LANGUAGES, type LanguageCode } from '#app/lib/dictionary/detect-language';
-import { deviceDictionaryPairKey } from '#app/lib/dictionary/device-dictionary-cookie';
+import { LANGS, pairKey, type Lang } from '#app/lib/lang';
 
 /** Where WikDict publishes its SQLite pair files, format version 2. */
 const WIKDICT_SQLITE_BASE_URL = 'https://download.wikdict.com/dictionaries/sqlite/2/';
@@ -46,8 +45,8 @@ const APPROXIMATE_MEGABYTES = {
 export interface WikdictDownload {
   /** The directed pair key, such as `en-de`. */
   pair: string;
-  from: LanguageCode;
-  to: LanguageCode;
+  from: Lang;
+  to: Lang;
   /** The address of the file on the upstream host. */
   url: string;
   /** Rounded size, or `null` when this build does not know it. */
@@ -71,9 +70,9 @@ function findApproximateMegabytes(pair: string): number | null {
  * @returns Twelve entries for the four served languages.
  */
 export function listWikdictDownloads(): WikdictDownload[] {
-  return SERVED_LANGUAGES.flatMap((from) =>
-    SERVED_LANGUAGES.filter((to) => to !== from).map((to) => {
-      const pair = deviceDictionaryPairKey(from, to);
+  return LANGS.flatMap((from) =>
+    LANGS.filter((to) => to !== from).map((to) => {
+      const pair = pairKey(from, to);
       return { pair, from, to, url: `${WIKDICT_SQLITE_BASE_URL}${pair}.sqlite3`, megabytes: findApproximateMegabytes(pair) };
     }),
   );

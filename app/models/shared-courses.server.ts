@@ -14,7 +14,7 @@
 import { and, count, desc, eq, inArray, ne, sql, type SQL } from 'drizzle-orm';
 
 import type { LanguageCode } from '#app/i18n/language-prefs';
-import type { DictionaryDb } from '#app/lib/dictionary/queries.server';
+import type { Database } from '#drizzle/database';
 import type { OwnCourse } from '#app/lib/own-course/format';
 import {
   AUTHOR_STATES,
@@ -36,7 +36,7 @@ const SHARED_COURSES_LOCK = 7_266_311;
 /** The list of one author is short by nature. This is for the one who makes it long. */
 const OWN_COURSES_SHOWN = 200;
 
-function inLine<Result>(db: DictionaryDb, write: (tx: DictionaryDb) => Promise<Result>): Promise<Result> {
+function inLine<Result>(db: Database, write: (tx: Database) => Promise<Result>): Promise<Result> {
   return db.transaction(async (tx) => {
     await tx.execute(sql`select pg_advisory_xact_lock(${SHARED_COURSES_LOCK})`);
     return write(tx);
@@ -66,7 +66,7 @@ export type ShareOutcome =
  * SENDING THE SAME VERSION TWICE IS NOT AN ERROR while it waits or is public: the answer to the first request can
  * get lost, and the second one then says what the first one said.
  */
-export function shareCourse(db: DictionaryDb, input: SharedCourseInput): Promise<ShareOutcome> {
+export function shareCourse(db: Database, input: SharedCourseInput): Promise<ShareOutcome> {
   return inLine(db, async (tx) => {
     const { userId, course, contentHash } = input;
     const versions = await tx
@@ -101,7 +101,7 @@ function refused(error: Extract<ShareOutcome, { taken: false }>['error']): Share
  * Whether this content was here before. What was refused or taken down stays refused, whoever sends it. What an
  * author took back may come again from the author and from nobody else.
  */
-async function isContentKnown(tx: DictionaryDb, { userId, contentHash }: { userId: number; contentHash: string }): Promise<boolean> {
+async function isContentKnown(tx: Database, { userId, contentHash }: { userId: number; contentHash: string }): Promise<boolean> {
   const rows = await tx
     .select({ userId: sharedCourses.userId, state: sharedCourses.state })
     .from(sharedCourses)
@@ -110,7 +110,7 @@ async function isContentKnown(tx: DictionaryDb, { userId, contentHash }: { userI
 }
 
 /** A learner who trusts a name must not get the course of somebody else. */
-async function isNameOfAnother(tx: DictionaryDb, { userId, publicName }: SharedCourseInput): Promise<boolean> {
+async function isNameOfAnother(tx: Database, { userId, publicName }: SharedCourseInput): Promise<boolean> {
   if (publicName === null) return false;
   const [other] = await tx
     .select({ userId: sharedCourses.userId })
@@ -126,13 +126,13 @@ async function isNameOfAnother(tx: DictionaryDb, { userId, publicName }: SharedC
   return other !== undefined;
 }
 
-async function isAnyWaiting(tx: DictionaryDb): Promise<boolean> {
+async function isAnyWaiting(tx: Database): Promise<boolean> {
   const [one] = await tx.select({ courseId: sharedCourses.courseId }).from(sharedCourses).where(eq(sharedCourses.state, 'waiting')).limit(1);
   return one !== undefined;
 }
 
 /** A waiting version of the same course does not count, because the new one takes its place. */
-async function countOtherWaiting(tx: DictionaryDb, { userId, course }: SharedCourseInput): Promise<number> {
+async function countOtherWaiting(tx: Database, { userId, course }: SharedCourseInput): Promise<number> {
   const [row] = await tx
     .select({ waiting: count() })
     .from(sharedCourses)
@@ -140,7 +140,7 @@ async function countOtherWaiting(tx: DictionaryDb, { userId, course }: SharedCou
   return row?.waiting ?? 0;
 }
 
-async function putInQueue(tx: DictionaryDb, input: SharedCourseInput & { rough: boolean }): Promise<void> {
+async function putInQueue(tx: Database, input: SharedCourseInput & { rough: boolean }): Promise<void> {
   const { userId, course, publicName, bytes, contentHash, licence, uiLang, rough } = input;
   // Nobody but its author has seen it, so nothing points at it.
   const [replaced] = await tx
@@ -183,7 +183,7 @@ async function putInQueue(tx: DictionaryDb, input: SharedCourseInput & { rough: 
 }
 
 /** Everything that an author sent in, newest first. */
-export async function listOwnCourses(db: DictionaryDb, userId: number): Promise<OwnSharedCourse[]> {
+export async function listOwnCourses(db: Database, userId: number): Promise<OwnSharedCourse[]> {
   const rows = await db
     .select()
     .from(sharedCourses)
@@ -217,7 +217,7 @@ function dayOf(moment: Date): string {
  * `not-found` is also the answer for a course of somebody else, so nobody learns that an id exists.
  * `already-decided` means that nothing of it is public or waiting, because it was refused or taken down.
  */
-export function takeBackCourse(db: DictionaryDb, { userId, courseId }: { userId: number; courseId: string }): Promise<'withdrawn' | 'not-found' | 'already-decided'> {
+export function takeBackCourse(db: Database, { userId, courseId }: { userId: number; courseId: string }): Promise<'withdrawn' | 'not-found' | 'already-decided'> {
   return inLine(db, async (tx) => {
     const isOwn = and(eq(sharedCourses.courseId, courseId), eq(sharedCourses.userId, userId));
     const versions = await tx.select({ state: sharedCourses.state }).from(sharedCourses).where(isOwn);
@@ -252,7 +252,7 @@ export type DecisionOutcome = 'done' | 'too-late';
  * `read_by` STAYS NULL. The owner looks for abuse and does not vouch for the language, so nobody may say here that a
  * person has read the course.
  */
-export function publishCourse(db: DictionaryDb, decision: Decision): Promise<DecisionOutcome> {
+export function publishCourse(db: Database, decision: Decision): Promise<DecisionOutcome> {
   return inLine(db, async (tx) => {
     const [waiting] = await tx.select({ version: sharedCourses.version }).from(sharedCourses).where(isVersion(decision, 'waiting'));
     if (waiting === undefined) return 'too-late';
@@ -266,12 +266,12 @@ export function publishCourse(db: DictionaryDb, decision: Decision): Promise<Dec
 }
 
 /** Refuses a waiting version. A public one of the same course stays. */
-export function refuseCourse(db: DictionaryDb, { reason, ...decision }: Decision & { reason: string }): Promise<DecisionOutcome> {
+export function refuseCourse(db: Database, { reason, ...decision }: Decision & { reason: string }): Promise<DecisionOutcome> {
   return inLine(db, (tx) => decide(tx, { decision, from: 'waiting', to: 'refused', reason }));
 }
 
 /** Takes a public version away. A waiting one of the same course stays in the queue. */
-export function takeDownCourse(db: DictionaryDb, { reason, ...decision }: Decision & { reason: string }): Promise<DecisionOutcome> {
+export function takeDownCourse(db: Database, { reason, ...decision }: Decision & { reason: string }): Promise<DecisionOutcome> {
   return inLine(db, async (tx) => {
     const outcome = await decide(tx, { decision, from: 'public', to: 'taken-down', reason });
     if (outcome === 'done') await closeReportsOf(tx, decision.courseId);
@@ -283,7 +283,7 @@ export function takeDownCourse(db: DictionaryDb, { reason, ...decision }: Decisi
  * Says whether learners read "Has rough words" at this version. The owner can add the mark to a course and take their
  * own mark off again, but not deny what the author says.
  */
-export function markRough(db: DictionaryDb, { courseId, version, rough }: Omit<Decision, 'decidedBy'> & { rough: boolean }): Promise<DecisionOutcome> {
+export function markRough(db: Database, { courseId, version, rough }: Omit<Decision, 'decidedBy'> & { rough: boolean }): Promise<DecisionOutcome> {
   return inLine(db, async (tx) => {
     const marked = await tx
       .update(sharedCourses)
@@ -301,7 +301,7 @@ interface Step {
   reason: string | null;
 }
 
-async function decide(tx: DictionaryDb, { decision, from, to, reason }: Step): Promise<DecisionOutcome> {
+async function decide(tx: Database, { decision, from, to, reason }: Step): Promise<DecisionOutcome> {
   const now = new Date();
   const decided = await tx
     .update(sharedCourses)
@@ -316,7 +316,7 @@ function isVersion({ courseId, version }: Decision, state: CourseState): SQL | u
 }
 
 /** Nobody can read the course any more, so nothing is left to do about them. */
-async function closeReportsOf(tx: DictionaryDb, courseId: string): Promise<void> {
+async function closeReportsOf(tx: Database, courseId: string): Promise<void> {
   await tx
     .update(courseReports)
     .set({ state: 'done', doneAt: new Date() })
@@ -324,7 +324,7 @@ async function closeReportsOf(tx: DictionaryDb, courseId: string): Promise<void>
 }
 
 /** One page of the public list, newest first. */
-export async function listPublicCourses(db: DictionaryDb, { lang, level, explainIn, page }: CourseQuery): Promise<CourseList> {
+export async function listPublicCourses(db: Database, { lang, level, explainIn, page }: CourseQuery): Promise<CourseList> {
   const isWanted = and(
     eq(sharedCourses.state, 'public'),
     lang === undefined ? undefined : eq(sharedCourses.lang, lang),
@@ -361,7 +361,7 @@ export async function listPublicCourses(db: DictionaryDb, { lang, level, explain
 }
 
 /** The public version of a course, or `null`. No other version is ever given out here. */
-export async function readPublicCourse(db: DictionaryDb, courseId: string): Promise<PublicCourse | null> {
+export async function readPublicCourse(db: Database, courseId: string): Promise<PublicCourse | null> {
   const [row] = await db
     .select()
     .from(sharedCourses)
@@ -378,7 +378,7 @@ export interface QueueCounts {
 }
 
 /** What waits for the owner, for the navigation of `/super`. */
-export async function countQueue(db: DictionaryDb): Promise<QueueCounts> {
+export async function countQueue(db: Database): Promise<QueueCounts> {
   const [waiting, open] = await Promise.all([
     db.select({ total: count() }).from(sharedCourses).where(eq(sharedCourses.state, 'waiting')),
     db.select({ total: count() }).from(courseReports).where(eq(courseReports.state, 'open')),

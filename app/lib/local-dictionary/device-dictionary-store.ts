@@ -4,13 +4,12 @@
  *
  * WHERE THE BYTES LIVE, AND WHERE THEY MUST NOT. A device dictionary is the
  * reader's own copy of a share-alike word list, kept in the browser's own
- * IndexedDB database `kenning-device-dictionary`. It is deliberately NOT in
- * TinyBase. TinyBase is the app's local store and it SYNCS to the server inside
- * a blob capped at 2 MiB (`app/lib/local-store/blob-schema.ts`); a dictionary of
- * a hundred thousand words in there would break the cap, and would also hand the
- * server a data set the whole milestone exists to keep off it. Nothing in this
- * file imports TinyBase, a route, a model or `fetch`, and
- * `tests/unit/local-dictionary-store.test.ts` fails the build if that changes.
+ * IndexedDB database `kenning-device-dictionary`. It is deliberately NOT in the
+ * app's own store, which syncs to the server: that would hand the server a data
+ * set the whole feature exists to keep off it. Nothing in this file imports the
+ * store, a route, a model or `fetch`, and
+ * `tests/unit/device-dictionary-never-reaches-server.test.ts` fails the build if
+ * that changes.
  *
  * LOGIC OVER A SMALL INTERFACE. IndexedDB does not exist in Node, and the
  * repository has no fake of it and may not gain one. So the behaviour that can
@@ -22,8 +21,7 @@
  *
  * AN INTERRUPTED IMPORT MUST NOT LOOK FINISHED. A dictionary is written in
  * batches, and a tab can close between any two of them. The meta record is what
- * the settings screen lists and what the cookie advertises, so it is written
- * LAST, after the final batch. A half-written dictionary therefore has entries
+ * the settings screen lists, so it is written LAST, after the final batch. A half-written dictionary therefore has entries
  * and no meta: it is not listed, the lookup refuses it, and importing the same
  * pair again clears whatever was left before it starts.
  *
@@ -31,14 +29,13 @@
  * `normalizeForLanguage`. A lookup reads the reader's text with `normalizeQuery`,
  * which is `normalizeForLanguage` after the cleaning a search box needs (quotes
  * they pasted, a question mark they typed). The two meet at the same key for
- * every single word, and they are the same functions the server search uses.
+ * every single word.
  */
 
 import { z } from 'zod';
-import { PAIR_LANGUAGES } from '#app/lib/dictionary/language-pair';
-import { parseDeviceDictionaryPairKey } from '#app/lib/dictionary/device-dictionary-cookie';
+import { LANGS, type Lang } from '#app/lib/lang';
 import { normalizeQuery } from '#app/lib/dictionary/normalize';
-import type { LanguageCode } from '#app/lib/dictionary/detect-language';
+import { parsePairKey } from './pair-key';
 
 /** What the label on a WikDict hit says the data is. */
 export const WIKDICT_SOURCE_NAME = 'WikDict';
@@ -77,8 +74,8 @@ export interface DeviceDictionaryEntry {
 export interface DictionaryMeta {
   /** The directed pair key, such as `en-de`. */
   pair: string;
-  from: LanguageCode;
-  to: LanguageCode;
+  from: Lang;
+  to: Lang;
   entryCount: number;
   /** Epoch milliseconds when the import finished. */
   importedAt: number;
@@ -141,7 +138,7 @@ export interface ImportDictionaryOptions {
 export interface LookupDeviceEntryOptions {
   pair: string;
   /** The language the query is written in. */
-  from: LanguageCode;
+  from: Lang;
   /** The text as typed. It is normalised here. */
   query: string;
 }
@@ -169,7 +166,7 @@ export interface DeviceDictionaryHit {
  */
 export async function importDictionary(storage: DictionaryStorage, options: ImportDictionaryOptions): Promise<DictionaryMeta> {
   const { pair, entries, source, onProgress } = options;
-  const direction = parseDeviceDictionaryPairKey(pair);
+  const direction = parsePairKey(pair);
   if (direction === null) {
     throw new Error(`"${pair}" is not a pair of two different served languages`);
   }
@@ -255,8 +252,8 @@ const entrySchema = z.object({
 /** The meta record as stored. */
 const metaSchema = z.object({
   pair: z.string(),
-  from: z.enum(PAIR_LANGUAGES),
-  to: z.enum(PAIR_LANGUAGES),
+  from: z.enum(LANGS),
+  to: z.enum(LANGS),
   entryCount: z.number().int().nonnegative(),
   importedAt: z.number(),
   sourceName: z.string(),

@@ -3,15 +3,6 @@ import 'fake-indexeddb/auto';
 import { beforeEach, describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 
-import {
-  exportBackup as exportOldBackup,
-  putFavorite,
-  putLocalList,
-  putLocalListItem,
-  putLocalReviewState,
-  recordSearch,
-  serializeBackup as serializeOldBackup,
-} from '#app/lib/local-store/tinybase';
 import { BackupError, parseBackup, readBackup, type BackupFile } from '#app/lib/store/backup';
 import { exportFile, hasAnythingToExport, importFile } from '#app/lib/store/device-files';
 import { KenningDb } from '#app/lib/store/db';
@@ -21,7 +12,16 @@ import type { ImportResult } from '#app/lib/store/restore';
 import { SYNC_COLLECTIONS } from '#app/lib/sync/wire';
 import { DAY_MS } from '#app/lib/tutor/types';
 import { answer, confirmedClock, countingFold, document, entry, learnerItem, list, listItem, NOW, NOW_S } from './fixtures';
-import { forgetOldDatabase, inOldTab } from './old-build';
+import {
+  exportOldFile,
+  forgetOldDatabase,
+  inOldTab,
+  putFavorite,
+  putLocalList,
+  putLocalListItem,
+  putLocalReviewState,
+  recordSearch,
+} from './old-build';
 
 let devices = 0;
 let device: DeviceStore;
@@ -261,14 +261,14 @@ describe('a file of the old build', () => {
   async function oldFile(): Promise<string> {
     await forgetOldDatabase();
     let text = '';
-    await inOldTab(async ({ store }) => {
+    await inOldTab(({ store }) => {
       const options = { store, now: () => NOW - DAY_MS };
-      await putLocalList({ id: 'l1', name: 'Kurs', languagePair: 'de-tr' }, options);
-      await putLocalListItem({ id: 'i1', listId: 'l1', note: '', ...word }, options);
-      await putFavorite({ ...word, from: 'de', to: 'tr' }, options);
-      await putLocalReviewState({ id: 'i1', gotItCount: 1, stillLearningCount: 0, lastReviewedAt: NOW - DAY_MS }, options);
-      await recordSearch({ query: 'Haus', from: 'de', to: 'tr', headwordId: 'hw1', translation: 'ev' }, options);
-      text = serializeOldBackup(await exportOldBackup({ store }));
+      putLocalList({ id: 'l1', name: 'Kurs', languagePair: 'de-tr' }, options);
+      putLocalListItem({ id: 'i1', listId: 'l1', note: '', ...word }, options);
+      putFavorite({ ...word, from: 'de', to: 'tr' }, options);
+      putLocalReviewState({ id: 'i1', gotItCount: 1, stillLearningCount: 0, lastReviewedAt: NOW - DAY_MS }, options);
+      recordSearch({ query: 'Haus', from: 'de', to: 'tr', headwordId: 'hw1', translation: 'ev' }, options);
+      text = exportOldFile({ store });
     });
     return text;
   }

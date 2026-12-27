@@ -1,7 +1,7 @@
 /**
  * The install entry in the navigation.
  *
- * There is no DOM library in this repo (see `account-ui.test.ts`), so what is
+ * There is no DOM library in this repo, so what is
  * checked here is the catalog contract the rows read: one entry, in the catalog
  * file, labelled with the sentence the settings card already uses, and not a
  * destination.

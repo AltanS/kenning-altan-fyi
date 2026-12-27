@@ -1,0 +1,180 @@
+{
+  "version": 2,
+  "stores": {
+    "t": {
+      "keyPath": "k",
+      "records": [
+        {
+          "k": "favorites",
+          "v": {
+            "hw1::::tr": {
+              "entity": "{\"headwordId\":\"hw1\",\"senseId\":null,\"lemma\":\"Haus\",\"translationSnapshot\":\"ev\",\"from\":\"de\",\"to\":\"tr\",\"id\":\"hw1::::tr\",\"lamport\":1,\"deviceId\":\"6988b31e-24df-4ade-805e-cd80e2733f1b\",\"updatedAt\":1798200000000,\"deleted\":false}"
+            }
+          }
+        },
+        {
+          "k": "history",
+          "v": {
+            "752a9228-5fab-4432-bb00-2979927fb78e": {
+              "entity": "{\"query\":\"Haus\",\"from\":\"de\",\"to\":\"tr\",\"headwordId\":\"hw1\",\"translation\":\"ev\",\"id\":\"752a9228-5fab-4432-bb00-2979927fb78e\",\"at\":1798200000000}"
+            }
+          }
+        },
+        {
+          "k": "listItems",
+          "v": {
+            "i1": {
+              "entity": "{\"id\":\"i1\",\"listId\":\"l1\",\"note\":\"\",\"headwordId\":\"hw1\",\"senseId\":null,\"lemma\":\"Haus\",\"translationSnapshot\":\"ev\",\"lamport\":1,\"deviceId\":\"6988b31e-24df-4ade-805e-cd80e2733f1b\",\"updatedAt\":1798200000000,\"deleted\":false}"
+            },
+            "i2": {
+              "entity": "{\"id\":\"i2\",\"listId\":\"l1\",\"note\":\"\",\"headwordId\":\"hw1\",\"senseId\":null,\"lemma\":\"Baum\",\"translationSnapshot\":\"ev\",\"lamport\":2,\"deviceId\":\"6988b31e-24df-4ade-805e-cd80e2733f1b\",\"updatedAt\":1798200000000,\"deleted\":true}"
+            }
+          }
+        },
+        {
+          "k": "lists",
+          "v": {
+            "l1": {
+              "entity": "{\"id\":\"l1\",\"name\":\"Kurs B1\",\"languagePair\":\"\",\"lamport\":2,\"deviceId\":\"6988b31e-24df-4ade-805e-cd80e2733f1b\",\"updatedAt\":1798200000000,\"deleted\":false}"
+            }
+          }
+        },
+        {
+          "k": "notes",
+          "v": {
+            "n1": {
+              "entity": "{\"id\":\"n1\",\"headwordId\":\"hw1\",\"text\":\"Merken\",\"lamport\":1,\"deviceId\":\"6988b31e-24df-4ade-805e-cd80e2733f1b\",\"updatedAt\":1798200000000,\"deleted\":false}"
+            }
+          }
+        },
+        {
+          "k": "reviewState",
+          "v": {
+            "i1": {
+              "entity": "{\"id\":\"i1\",\"gotItCount\":0,\"stillLearningCount\":2,\"lastReviewedAt\":1798200000000,\"lamport\":1,\"deviceId\":\"6988b31e-24df-4ade-805e-cd80e2733f1b\",\"updatedAt\":1798200000000,\"deleted\":false}"
+            }
+          }
+        }
+      ]
+    },
+    "v": {
+      "keyPath": "k",
+      "records": [
+        {
+          "k": "deviceId",
+          "v": "6988b31e-24df-4ade-805e-cd80e2733f1b"
+        },
+        {
+          "k": "nudgeShownOn",
+          "v": "2026-12-25"
+        },
+        {
+          "k": "schemaVersion",
+          "v": 3
+        },
+        {
+          "k": "sourceLanguage",
+          "v": "detect"
+        },
+        {
+          "k": "targetLanguage",
+          "v": "tr"
+        }
+      ]
+    }
+  },
+  "backup": {
+    "schemaVersion": 3,
+    "exportedAt": "2026-12-26T12:00:00.000Z",
+    "data": {
+      "lists": [
+        {
+          "id": "l1",
+          "name": "Kurs B1",
+          "languagePair": "",
+          "lamport": 2,
+          "deviceId": "6988b31e-24df-4ade-805e-cd80e2733f1b",
+          "updatedAt": 1798200000000,
+          "deleted": false
+        }
+      ],
+      "listItems": [
+        {
+          "id": "i1",
+          "listId": "l1",
+          "note": "",
+          "headwordId": "hw1",
+          "senseId": null,
+          "lemma": "Haus",
+          "translationSnapshot": "ev",
+          "lamport": 1,
+          "deviceId": "6988b31e-24df-4ade-805e-cd80e2733f1b",
+          "updatedAt": 1798200000000,
+          "deleted": false
+        },
+        {
+          "id": "i2",
+          "listId": "l1",
+          "note": "",
+          "headwordId": "hw1",
+          "senseId": null,
+          "lemma": "Baum",
+          "translationSnapshot": "ev",
+          "lamport": 2,
+          "deviceId": "6988b31e-24df-4ade-805e-cd80e2733f1b",
+          "updatedAt": 1798200000000,
+          "deleted": true
+        }
+      ],
+      "notes": [
+        {
+          "id": "n1",
+          "headwordId": "hw1",
+          "text": "Merken",
+          "lamport": 1,
+          "deviceId": "6988b31e-24df-4ade-805e-cd80e2733f1b",
+          "updatedAt": 1798200000000,
+          "deleted": false
+        }
+      ],
+      "reviewState": [
+        {
+          "id": "i1",
+          "gotItCount": 0,
+          "stillLearningCount": 2,
+          "lastReviewedAt": 1798200000000,
+          "lamport": 1,
+          "deviceId": "6988b31e-24df-4ade-805e-cd80e2733f1b",
+          "updatedAt": 1798200000000,
+          "deleted": false
+        }
+      ],
+      "favorites": [
+        {
+          "headwordId": "hw1",
+          "senseId": null,
+          "lemma": "Haus",
+          "translationSnapshot": "ev",
+          "from": "de",
+          "to": "tr",
+          "id": "hw1::::tr",
+          "lamport": 1,
+          "deviceId": "6988b31e-24df-4ade-805e-cd80e2733f1b",
+          "updatedAt": 1798200000000,
+          "deleted": false
+        }
+      ],
+      "history": [
+        {
+          "query": "Haus",
+          "from": "de",
+          "to": "tr",
+          "headwordId": "hw1",
+          "translation": "ev",
+          "id": "752a9228-5fab-4432-bb00-2979927fb78e",
+          "at": 1798200000000
+        }
+      ]
+    }
+  }
+}
