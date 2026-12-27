@@ -51,7 +51,7 @@ export function aCourse(fields: Partial<OwnCourse> = {}): OwnCourse {
     from: null,
     parts: [aPart('p1')],
     dialogue: null,
-    madeBy: { advanced: 'a/writer', fast: 'b/solver', how: 'run', promptVersion: 1, day: '2026-12-26' },
+    madeBy: { advanced: { via: 'openrouter', model: 'a/writer' }, fast: { via: 'openrouter', model: 'b/solver' }, how: 'run', promptVersion: 1, day: '2026-12-26' },
     checked: { solvedBlind: 8, changed: 0, dropped: 0, checks: ['code', 'solved'], keptAgainst: 0 },
     ...fields,
   });

@@ -6,52 +6,59 @@ import { useTranslation } from 'react-i18next';
 import { TextButton } from '#app/components/practice/ui/text-link';
 import { PlanHead } from '#app/components/practice/plan/plan-card';
 import { Button } from '#app/components/ui/button';
-import { MAKE_PATH } from '#app/lib/own-course/addresses';
-import { maker, type MakerSnapshot } from '#app/lib/own-course/client';
+import { maker } from '#app/lib/own-course/client';
+import {
+  connectionOf,
+  isFree,
+  leftUsdOf,
+  pricesOf,
+  staysConnected,
+  usesDeviceEngine,
+  type CourseModels,
+} from '#app/lib/own-course/course-models';
+import { guessPrice } from '#app/lib/own-course/estimate';
 import { haltOf } from '#app/lib/own-course/halt';
 import { partState, readyParts } from '#app/lib/own-course/part-line-of';
-import type { Account, RunView } from '#app/lib/own-course/worker/protocol';
+import type { RunView } from '#app/lib/own-course/worker/protocol';
 import { BUTTON } from './buttons';
 import { HaltNotice } from './halt-notice';
 import { Notice } from './notice';
 import { PartLine } from './part-line';
-import type { ModelChoice } from './use-choice';
-import { useConnect } from './use-connect';
 import { formatDuration, useMoney } from './use-format';
-import { useMaker, usePrice } from './use-maker';
+import { useRun } from './use-maker';
 import { useElapsed, useWakeLock, useWhenOnline } from './use-writing';
-import { AccountFault } from './account-fault';
 import { WishLine } from './wish-line';
 
 const finish = (): void => maker.send({ type: 'finish' });
 
 export interface WritingViewProps {
   run: RunView;
-  account: Account;
-  accountProblem: MakerSnapshot['accountProblem'];
-  choice: ModelChoice;
+  /** What the device uses now. It counts from the next step. */
+  models: CourseModels;
   onChange: () => void;
 }
 
-export function WritingView({ run, account, accountProblem, choice, onChange }: WritingViewProps) {
+export function WritingView({ run, models, onChange }: WritingViewProps) {
   const { t } = useTranslation('own');
   const money = useMoney();
-  const price = usePrice(run.models);
-  const { connect, failed } = useConnect({ back: MAKE_PATH, stay: choice.stay });
-  const { isGoPending } = useMaker();
+  const { isGoPending } = useRun();
   const isWriting = run.status === 'making';
   const elapsed = useElapsed(`${run.startedAt}`, isWriting);
-  const halt = isWriting ? null : haltOf({ problem: run.problem, account, accountProblem });
+  const asked = connectionOf(run.problemAt ?? run.models.advanced, models.connections);
+  const halt = isWriting ? null : haltOf({ ...run, reach: models.reach, place: asked?.place ?? null, leftUsd: leftUsdOf(asked) });
+  const isReady = models.reach === 'ready';
+  const partUsd = isFree(models) ? undefined : guessPrice(pricesOf(models), run.size)?.partUsd;
   const ready = readyParts(run);
   const total = run.parts.length;
 
+  const chosen = models.chosen ?? run.models;
   const go = useCallback(
-    (limitUsd = Math.max(run.limitUsd, choice.limitUsd)) => maker.send({ type: 'go', models: choice.models, limitUsd }),
-    [run.limitUsd, choice.limitUsd, choice.models],
+    (limitUsd = Math.max(run.limitUsd, models.limitUsd)) => maker.send({ type: 'go', models: chosen, limitUsd }),
+    [run.limitUsd, models.limitUsd, chosen],
   );
   const goOn = useCallback(() => go(), [go]);
   useWakeLock(isWriting);
-  useWhenOnline(halt === 'offline' && account.connected, goOn);
+  useWhenOnline(halt === 'offline', goOn);
 
   return (
     <>
@@ -72,7 +79,9 @@ export function WritingView({ run, account, accountProblem, choice, onChange }: 
             >
               {elapsed !== null && (
                 <p className="max-w-[44ch] text-sm">
-                  {t('writingFacts', { time: formatDuration(elapsed), spent: money(run.spentUsd), limit: money(run.limitUsd) })}
+                  {run.isFree
+                    ? t('writingFactsFree', { time: formatDuration(elapsed) })
+                    : t('writingFacts', { time: formatDuration(elapsed), spent: money(run.spentUsd), limit: money(run.limitUsd) })}
                 </p>
               )}
             </PlanHead>
@@ -96,23 +105,21 @@ export function WritingView({ run, account, accountProblem, choice, onChange }: 
           <HaltNotice
             kind={halt}
             run={run}
-            models={choice.models}
+            models={models}
             ready={ready}
             onGo={goOn}
             onAllow={(usd) => go(run.limitUsd + usd)}
-            onConnect={connect}
             onFinish={finish}
           />
-          <AccountFault problem={failed} />
         </div>
       )}
       <ol>
         {run.parts.map((part, index) => (
           <PartLine key={part.title} n={index + 1} part={part} state={partState(part, run)} models={run.models} lang={run.wish.lang}>
-            {account.connected && !isGoPending && (
+            {isReady && !isGoPending && (
               <>
                 <Button type="button" variant="outline" className={BUTTON} onClick={goOn}>
-                  {price ? `${t('againAction')}, ${money(price.partUsd)}` : t('againAction')}
+                  {partUsd === undefined ? t('againAction') : `${t('againAction')}, ${money(partUsd)}`}
                 </Button>
                 {ready > 0 && run.rewrite === null && <TextButton onClick={finish}>{t('finishWith', { count: ready })}</TextButton>}
               </>
@@ -122,8 +129,8 @@ export function WritingView({ run, account, accountProblem, choice, onChange }: 
       </ol>
       {isWriting && (
         <div className="mt-4 grid max-w-[60ch] gap-1 text-sm">
-          <p>{t('keepOpen')}</p>
-          <p className="text-muted-foreground">{account.connected && account.stayConnected ? t('closeStay') : t('closeMemory')}</p>
+          <p>{t(usesDeviceEngine(run.models, models.connections) ? 'keepInSight' : 'keepOpen')}</p>
+          <p className="text-muted-foreground">{t(staysConnected(run.models, models.connections) ? 'closeStay' : 'closeMemory')}</p>
         </div>
       )}
       {total === 0 && (

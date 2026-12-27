@@ -10,7 +10,8 @@ import { z } from 'zod';
 import { EXPLAIN_LANGS, LANGS } from '#app/lib/lang';
 import { buildCourse, itemFaults, mistakeId, newItemId, toOwnDialogue, toOwnItem, toOwnPart, withCleanIds } from '#app/lib/own-course/assemble';
 import { itemDraft, partDraft, planDraft, type ItemDraft } from '#app/lib/own-course/draft';
-import type { OwnPart } from '#app/lib/own-course/format';
+import type { OwnPart, Writer } from '#app/lib/own-course/format';
+import { joinWriters, writerOf } from '#app/lib/own-course/writers';
 
 const [out = '', ...files] = process.argv.slice(2);
 if (out === '' || files.length === 0) throw new Error('see the usage at the top of the file');
@@ -76,7 +77,10 @@ for (const [number, file] of files.entries()) {
     counts.dropped += Math.max(0, draft.first.length - part.items.length);
     parts.push(part);
   }
-  const modelsOf = (isSolver: boolean): string => [...new Set(trial.calls.filter((call) => call.step.startsWith('solve') === isSolver).map((call) => call.model))].join(', ');
+  const writersOf = (isSolver: boolean): Writer[] =>
+    trial.calls.filter((call) => call.step.startsWith('solve') === isSolver).map(({ model }) => writerOf({ provider: 'openrouter', model }));
+  const advanced = joinWriters(writersOf(false));
+  if (advanced === null) throw new Error(`${name} does not say which model wrote it.`);
   const course = buildCourse({
     courseId,
     day: '2026-12-26',
@@ -84,7 +88,7 @@ for (const [number, file] of files.entries()) {
     head: { ...trial.plan, tags: [], rough: false },
     parts,
     dialogue: trial.parts.map((part) => toOwnDialogue(part.dialogue)).findLast((dialogue) => dialogue !== null) ?? null,
-    madeBy: { advanced: modelsOf(false), fast: modelsOf(true), how: 'run', promptVersion: 1 },
+    madeBy: { advanced, fast: joinWriters(writersOf(true)), how: 'run', promptVersion: 1 },
     checked: { ...counts, checks: ['code', 'solved'] },
   });
   if (course === null) {

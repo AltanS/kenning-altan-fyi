@@ -20,6 +20,7 @@ import { parseKv } from './kv-values';
 import { removeArrived, takeIn } from './left-over';
 import { migrateOldDatabase, type OldBuild } from './migrate-legacy';
 import { createOldWords, type OldWords } from './old-words';
+import { forgetOldAiValues } from './old-ai-values';
 import type { Kv, Live, OpenStore, Store } from './ports';
 import { readAgain } from './quarantine';
 import { dexieReplica, type Replica } from './replica';
@@ -84,6 +85,12 @@ export function createDeviceStore(deps: StoreDeps): DeviceStore {
       await readAgain({ db: opened, clock, fold });
     } catch (cause) {
       reportError(cause, { scope: 'store-quarantine' });
+    }
+    try {
+      await forgetOldAiValues(opened);
+    } catch (cause) {
+      // The words must open all the same, and the next start tries again.
+      reportError(cause, { scope: 'store-old-ai-values' });
     }
   };
   const db = new KenningDb({ name, onClosed, beforeUse });

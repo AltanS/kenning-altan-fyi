@@ -80,7 +80,18 @@ function leavesOf(value: JsonValue, path: string[] = []): Leaf[] {
 }
 
 /** Names that only the code reads. What they stand for is on the page: a place, a sentence, the version, the address. */
-const NAMES = new Set(['schema', 'kind', 'id', 'parts.id', 'parts.items.id', 'parts.mistakes.id', 'parts.items.wrong.mistake']);
+const NAMES = new Set([
+  'schema',
+  'kind',
+  'id',
+  'parts.id',
+  'parts.items.id',
+  'parts.mistakes.id',
+  'parts.items.wrong.mistake',
+  // Where the two models ran. These two leave this list when the page names the provider beside the model.
+  'madeBy.advanced.via',
+  'madeBy.fast.via',
+]);
 
 /** What the page says instead of the value. A field that is no text must stand here, or the case below fails. */
 const IN_OTHER_WORDS: ReadonlyMap<string, string> = new Map([

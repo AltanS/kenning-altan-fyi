@@ -1,7 +1,6 @@
 /**
- * What only the course maker keeps, in the values of this device: the run that is under way, and the key of the
- * reader's model account when they chose "Stay connected". hidden-kv.ts says who can never see them. In a database
- * that is left over nothing is kept, so there a run lives only as long as its tab.
+ * What only the course maker keeps, in the values of this device: the run that is under way. hidden-kv.ts says who
+ * can never see it. In a database that is left over nothing is kept, so there a run lives only as long as its tab.
  */
 import { makerStateSchema, type MakerState } from '#app/lib/own-course/run';
 import type { MakerStore } from '#app/lib/own-course/worker/maker';
@@ -11,8 +10,6 @@ import { MAKER_KEYS } from './maker-keys';
 export function makerStore(database: string): MakerStore {
   const { read, write } = hiddenKv(database);
   return {
-    readKey: () => read(MAKER_KEYS.key),
-    writeKey: (key) => write(MAKER_KEYS.key, key),
     readRun: async () => {
       const text = await read(MAKER_KEYS.run);
       return text === null ? null : readRun(text);

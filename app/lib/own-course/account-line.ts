@@ -1,5 +1,5 @@
 /** The line under the account. The provider may leave out any number, and a sentence names only what it has. */
-import type { Account } from './worker/protocol';
+import type { Account } from './old-account';
 
 type Connected = Extract<Account, { connected: true }>;
 
