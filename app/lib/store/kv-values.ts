@@ -7,6 +7,8 @@
  */
 import { z } from 'zod';
 
+import { isGateTarget } from '#app/lib/ai/model/gate-rpc';
+import { AI_PROBLEMS, PLACES, PROTOCOLS, PROVIDER_IDS, SCHEMA_LADDER } from '#app/lib/ai/model/port';
 import type { JsonValue } from '#app/lib/json';
 import { LANGS } from '#app/lib/lang';
 import type { KvValues } from './ports';
@@ -19,6 +21,40 @@ export interface KvRecord {
 }
 
 type KvSchemas = { readonly [K in KvKey]: z.ZodType<KvValues[K]> };
+
+const gateTarget = z
+  .union([
+    z.enum(['openrouter', 'anthropic', 'openai', 'google', 'mistral']),
+    z.templateLiteral(['loopback:', z.number()]),
+    z.templateLiteral(['https://', z.string()]),
+    z.templateLiteral(['http://', z.string()]),
+  ])
+  .refine((target) => isGateTarget(target));
+
+const connection = z.object({
+  id: z.string().min(1),
+  provider: z.enum(PROVIDER_IDS),
+  protocol: z.enum(PROTOCOLS),
+  place: z.enum(PLACES),
+  baseUrl: z.string().nullable(),
+  target: gateTarget.nullable(),
+  label: z.string(),
+  addedAt: z.number(),
+});
+
+const modelRef = z.object({ connectionId: z.string().min(1), model: z.string().min(1) });
+
+const probe = z.object({
+  at: z.number(),
+  schema: z.enum(SCHEMA_LADDER).nullable(),
+  streams: z.boolean(),
+  thinkingOff: z.boolean(),
+  firstMs: z.number().nullable(),
+  tokensPerSecond: z.number().nullable(),
+  problem: z.enum(AI_PROBLEMS).nullable(),
+});
+
+const offer = z.enum(['unseen', 'refused', 'accepted']);
 
 const KV_SCHEMAS: KvSchemas = {
   deviceId: z.string().min(1),
@@ -40,7 +76,16 @@ const KV_SCHEMAS: KvSchemas = {
   stripOff: z.boolean(),
   sentencesTranslated: z.number(),
   wordTapped: z.boolean(),
-  modelOffer: z.enum(['unseen', 'refused', 'accepted']),
+  aiConnections: z.array(connection),
+  aiRoles: z.object({ tutor: modelRef.nullable(), fast: modelRef.nullable(), advanced: modelRef.nullable() }),
+  aiStay: z.boolean(),
+  aiCourseLimitUsd: z.number().positive(),
+  aiProbes: z.record(z.string(), probe),
+  aiClass: z.record(z.string(), z.enum(['small', 'middle', 'capable'])),
+  aiDeviceModel: z.object({ chosen: z.string().nullable(), failed: z.array(z.string()) }),
+  tutorOffer: offer,
+  weekLessonClosed: z.number(),
+  modelOffer: offer,
   makerModels: z.object({ advanced: z.string().min(1), fast: z.string().min(1) }),
   makerLimitUsd: z.number().positive(),
   makerStay: z.boolean(),
