@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 
-import { HAS_SECOND_ANSWER } from '#app/lib/ai/in-build';
 import type { Lang } from '#app/lib/lang';
 import { reportError } from '#app/lib/report-error';
 import { useAbortable, useAfter } from './hooks';
@@ -60,7 +59,6 @@ function SecondAnswer({ text, from, to, first }: SecondAnswerSlotProps) {
 
 /** The labelled second translation under the first answer. */
 export function SecondAnswerSlot(props: SecondAnswerSlotProps) {
-  if (!HAS_SECOND_ANSWER) return null;
   // New words are a new question: the old run ends and nothing of its answer stays.
   return <SecondAnswer key={JSON.stringify([props.from, props.to, props.text, props.first])} {...props} />;
 }

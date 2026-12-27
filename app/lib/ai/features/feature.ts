@@ -1,23 +1,24 @@
-/** What every model feature does the same way: may it run here, and what can go wrong while it runs. */
-import type {
-  EngineReason,
-  FeatureGate,
-  GateContext,
-  GenerateResult,
-  GuardFailure,
-  LanguageModel,
-} from '#app/lib/ai/contracts';
+/** What every model feature does the same way: is a model here, and what can go wrong while it runs. */
+import type { EngineReason, GenerateResult, GuardFailure, LanguageModel } from '#app/lib/ai/contracts';
 import type { ModelRequest } from '#app/lib/ai/lm/client';
 import { ModelError } from '#app/lib/ai/lm/errors';
+import { rowOf, type TutorMove } from '#app/lib/ai/tutor/ask-table';
+import { infoOf } from '#app/lib/ai/tutor/results';
+import type { Lang } from '#app/lib/lang';
 
 export interface FeatureDeps {
   model: () => Promise<LanguageModel | null>;
-  gate: FeatureGate;
+}
+
+/** What the model is asked for, and the language it writes in or about. */
+export interface Use {
+  move: TutorMove;
+  lang: Lang;
 }
 
 export interface OpenModel {
   model: LanguageModel;
-  /** Staging only: the screen adds "Not checked by a fluent reader yet". */
+  /** No fluent person has read what this model writes here. The screen says so. */
   unread: boolean;
 }
 
@@ -30,21 +31,24 @@ export type FeatureAnswer<Value> =
   | { state: 'stopped' }
   /** Another tab holds the model. */
   | { state: 'other-tab' }
-  /** Closed gate or no model on this device: no control at all. */
+  /** No model on this device: no control at all. */
   | { state: 'absent' };
 
 /** The files are not here. Every other failure is one of the runtime, and a new tap may try again. */
 const FILES_MISSING = new Set<EngineReason>(['network', 'hash', 'no-room', 'evicted']);
 
+export function isUnread(modelId: string, { move, lang }: Use): boolean {
+  const { family, cls } = rowOf(modelId, 'device');
+  return infoOf({ family, cls, move, lang }).standing !== 'read';
+}
+
 /** null: the screen shows no control. It starts no download and loads nothing. */
-export async function openModel(deps: FeatureDeps, context: Omit<GateContext, 'modelId'>): Promise<OpenModel | null> {
+export async function openModel(deps: FeatureDeps, use: Use): Promise<OpenModel | null> {
   const model = await deps.model();
   if (model === null) return null;
-  const decision = deps.gate.decide({ ...context, modelId: model.modelId });
-  if (decision === 'closed') return null;
   const { state, reason } = await model.status();
   const canTry = state === 'ready' || (state === 'failed' && (reason === undefined || !FILES_MISSING.has(reason)));
-  return canTry ? { model, unread: decision === 'unread' } : null;
+  return canTry ? { model, unread: isUnread(model.modelId, use) } : null;
 }
 
 export type Generated =

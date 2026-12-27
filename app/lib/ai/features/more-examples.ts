@@ -32,8 +32,7 @@ interface Prompt {
 }
 
 /**
- * The wording of the blind test (DESIGN.md 10.1). Turkish has no prompt on purpose: a ruling keeps new Turkish
- * sentences closed, whatever a gate file says.
+ * The wording of the blind test (DESIGN.md 10.1). Turkish has no prompt on this path. The tutor asks for all four.
  */
 const PROMPTS = new Map<Lang, Prompt>([
   [
@@ -77,7 +76,7 @@ function systemPrompt({ language, rule }: Prompt): string {
 const withoutCutLine = (answer: string) => answer.split('\n').slice(0, -1).join('\n');
 
 export function createMoreExamples(deps: FeatureDeps): MoreExamples {
-  const openFor = (lang: Lang) => openModel(deps, { feature: 'more-examples', target: lang, source: null });
+  const openFor = (lang: Lang) => openModel(deps, { move: 'more-examples', lang });
 
   return {
     async open(lang) {

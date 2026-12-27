@@ -1,84 +1,135 @@
 /**
- * What a gate entry is tied to: the code that makes the prompt and checks the answer, and the test items.
- * The code is hashed as its syntax tree, so a comment or the formatter closes no gate.
+ * What a test result is tied to: the way of asking, and the test items. The code is hashed as its syntax tree, so a
+ * comment or the formatter makes no result old.
  */
 import { createHash } from 'node:crypto';
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { existsSync, readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 import { parseSync } from 'vite';
 import { z } from 'zod';
 
-import type { GateEntry, GateFile, ModelFeature } from '#app/lib/ai/contracts';
+import { askHashKey } from '#app/lib/ai/tutor/ask-hash-key';
+import { ASK_TABLE, MODEL_CLASSES, MODEL_ROWS, TUTOR_MOVES, type AskStyle, type ModelClass, type TutorMove } from '#app/lib/ai/tutor/ask-table';
 import type { Lang } from '#app/lib/lang';
-import { ITEMS_DIR, itemFilePath } from './items';
+import { ITEMS_DIR, itemFilePath, MOVE_OF, type TestedFeature } from './items';
 
 export const REPO_DIR = join(import.meta.dirname, '../..');
-const FEATURES_DIR = 'app/lib/ai/features';
-const GUARDS_FILE = 'app/lib/ai/lm/guards.ts';
-/** The same model gives other texts with another context size, another cache or another version of its library. */
-const SETUP_FILES = ['app/lib/ai/lm/litert.worker.ts', 'app/lib/ai/lm/wllama.worker.ts', 'app/lib/ai/lm/protocol.ts'];
-const PACKAGE_FILE = 'package.json';
-/** A talk also cuts lines into sentences and reads them with the phrase matcher of the exercises. */
-const TALK_FILES = [
-  'app/lib/ai/translate/segment.ts',
-  'app/lib/tutor/check/normalise.ts',
-  'app/lib/tutor/check/phrase.ts',
-];
 
-const LIBRARIES = ['@litert-lm/core', '@wllama/wllama'];
-const versions = z.record(z.string(), z.string()).default({});
-const packageFile = z.object({ dependencies: versions, devDependencies: versions });
+const TUTOR = 'app/lib/ai/tutor';
+const FEATURES = 'app/lib/ai/features';
 
-function libraryVersions(sources: Sources): string[] {
-  const { dependencies, devDependencies } = packageFile.parse(JSON.parse(sources.read(PACKAGE_FILE)));
-  const all = new Map(Object.entries({ ...devDependencies, ...dependencies }));
-  return LIBRARIES.map((name) => {
-    const version = all.get(name);
-    if (version === undefined) throw new Error(`${PACKAGE_FILE} has no ${name}.`);
-    return `${name}@${version}`;
-  });
-}
+/** The files that build what the model reads in a talk. Which one it is depends on the way of its row. */
+const TALK_BUILDER = {
+  guided: { 'talk-scene': `${TUTOR}/talk/guided.ts`, 'talk-free': `${TUTOR}/talk/guided.ts` },
+  plain: { 'talk-scene': `${TUTOR}/talk/plain-prompt.ts`, 'talk-free': `${TUTOR}/talk/free-prompt.ts` },
+} as const;
+
+/** The three uses that were there before the tutor, until each one has its builder in moves/. */
+const BEFORE: ReadonlyMap<TutorMove, string> = new Map([
+  ['sentence-parts', `${FEATURES}/explain-sentence.ts`],
+  ['more-examples', `${FEATURES}/more-examples.ts`],
+  ['second-translation', `${FEATURES}/translate.ts`],
+] as const);
+
+/**
+ * Only the builders and what they take from each other. The guards of a row are hashed by name with the row: a new
+ * guard is another way of asking, and a repaired one makes no run of last week untrue.
+ */
+const COUNTED = [`${TUTOR}/moves/`, `${TUTOR}/talk/`, `${FEATURES}/`];
+/** About which model it is and what its results say. */
+const LEFT_OUT = new Set([`${FEATURES}/feature.ts`]);
+
+const isCounted = (path: string): boolean => COUNTED.some((folder) => path.startsWith(folder)) && !LEFT_OUT.has(path);
 
 /** Paths are relative to the repository, so a test can hand in changed sources. */
 export interface Sources {
   read(path: string): string;
-  /** The files directly in a folder, empty when there is no folder. */
-  list(folder: string): string[];
+  has(path: string): boolean;
 }
 
 export function repoSources(root = REPO_DIR): Sources {
   return {
     read: (path) => readFileSync(join(root, path), 'utf8'),
-    list: (folder) => (existsSync(join(root, folder)) ? readdirSync(join(root, folder)) : []),
+    has: (path) => existsSync(join(root, path)),
   };
 }
 
-function promptFiles(feature: ModelFeature, sources: Sources): string[] {
-  const folder = `${FEATURES_DIR}/${feature}`;
-  const parts = sources.list(folder).map((name) => `${folder}/${name}`);
-  const shared = [GUARDS_FILE, ...SETUP_FILES, ...(feature === 'talk' ? TALK_FILES : [])];
-  return [`${folder}.ts`, ...parts.filter((path) => path.endsWith('.ts')).toSorted(), ...shared];
+function builderOf({ move, style }: { move: TutorMove; style: AskStyle }, sources: Sources): string[] {
+  if (style.way !== null && (move === 'talk-scene' || move === 'talk-free')) return [TALK_BUILDER[style.way][move]];
+  const known = [`${TUTOR}/moves/${move}.ts`, BEFORE.get(move)].filter((path) => path !== undefined);
+  return known.filter((path) => sources.has(path)).slice(0, 1);
 }
 
 /** Where a node stands and how a value was typed say nothing about what the code does. */
 const LAYOUT_KEYS = new Set(['start', 'end', 'loc', 'range', 'raw', 'comments']);
 
-/** Types are gone before the code runs. */
-const typeOnly = z.union([
+/** Types are gone before the code runs, and a file that moved asks nothing else. */
+const silent = z.union([
+  z.looseObject({ type: z.literal('ImportDeclaration') }),
   z.looseObject({ type: z.enum(['TSInterfaceDeclaration', 'TSTypeAliasDeclaration']) }),
   z.looseObject({ importKind: z.literal('type') }),
   z.looseObject({ exportKind: z.literal('type') }),
 ]);
+const typeOnly = z.union([z.looseObject({ importKind: z.literal('type') }), z.looseObject({ exportKind: z.literal('type') })]);
 
-function syntaxOf(path: string, code: string): string {
+const fromFile = z.looseObject({
+  type: z.enum(['ImportDeclaration', 'ExportNamedDeclaration', 'ExportAllDeclaration']),
+  source: z.looseObject({ value: z.string() }),
+  specifiers: z.array(z.unknown()).optional(),
+});
+
+interface Parsed {
+  syntax: string;
+  /** What the file takes from other files when it runs. */
+  imports: string[];
+}
+
+function parse(path: string, code: string): Parsed {
   const { program, errors } = parseSync(path, code, { preserveParens: false });
   if (errors.length > 0) throw new Error(`${path} does not parse: ${errors[0]?.message}`);
-  return JSON.stringify(program, (key, value) => {
+  const syntax = JSON.stringify(program, (key, value) => {
     if (LAYOUT_KEYS.has(key)) return undefined;
-    if (Array.isArray(value)) return value.filter((node) => !typeOnly.safeParse(node).success);
+    if (Array.isArray(value)) return value.filter((node) => !silent.safeParse(node).success);
     // JSON has no bigint.
     return Object(value) instanceof BigInt ? `${value}n` : value;
   });
+  const imports = program.body.flatMap((node) => {
+    const read = fromFile.safeParse(node).data;
+    if (read === undefined || typeOnly.safeParse(node).success) return [];
+    const names = read.specifiers ?? [];
+    const isOnlyTypes = names.length > 0 && names.every((name) => typeOnly.safeParse(name).success);
+    return isOnlyTypes ? [] : [read.source.value];
+  });
+  return { syntax, imports };
+}
+
+/** null: a library. */
+function baseOf(from: string, name: string): string | null {
+  if (name.startsWith('#app/')) return name.replace('#app/', 'app/');
+  return name.startsWith('.') ? join(dirname(from), name) : null;
+}
+
+/** null: a library, or data and no code, or nothing that builds a prompt. */
+function resolved(from: string, name: string, sources: Sources): string | null {
+  const base = baseOf(from, name);
+  if (base === null || base.endsWith('.json')) return null;
+  const path = [base, `${base}.ts`, `${base}/index.ts`].find((candidate) => candidate.endsWith('.ts') && sources.has(candidate));
+  if (path === undefined) throw new Error(`${from} imports ${name}, and there is no such file.`);
+  return isCounted(path) ? path : null;
+}
+
+/** The files behind the entries, over every import that runs. */
+function filesBehind(entries: readonly string[], sources: Sources): Map<string, string> {
+  const found = new Map<string, string>();
+  const open = [...entries];
+  for (const path of open) {
+    if (found.has(path)) continue;
+    const { syntax, imports } = parse(path, sources.read(path));
+    found.set(path, stableText(syntax));
+    // The loop also visits what is added while it runs.
+    open.push(...imports.map((name) => resolved(path, name, sources)).filter((next) => next !== null));
+  }
+  return found;
 }
 
 /** One text for one value, whatever the order of the keys was. */
@@ -92,32 +143,49 @@ function stableText(json: string): string {
   );
 }
 
-function sha256(text: string): string {
-  return `sha256:${createHash('sha256').update(text).digest('hex')}`;
+export function sha256(text: string): string {
+  return createHash('sha256').update(text).digest('hex');
 }
 
-export function promptHash(feature: ModelFeature, sources: Sources = repoSources()): string {
-  const parts = promptFiles(feature, sources).map(
-    (path) => `${path}\n${stableText(syntaxOf(path, sources.read(path)))}`,
+export function hashOfStyle(asked: { move: TutorMove; style: AskStyle }, sources: Sources = repoSources()): string {
+  const files = filesBehind(builderOf(asked, sources), sources);
+  const texts = [...files].toSorted(([a], [b]) => (a < b ? -1 : 1)).map(([path, syntax]) => `${path}\n${syntax}`);
+  return sha256([stableText(JSON.stringify(asked.style)), ...texts].join('\n'));
+}
+
+/** The content of app/lib/ai/tutor/ask-hashes.json. */
+export function allAskHashes(sources: Sources = repoSources()): Record<string, string> {
+  const classes = TUTOR_MOVES.flatMap((move) =>
+    MODEL_CLASSES.map((cls) => [askHashKey({ move, cls }), hashOfStyle({ move, style: ASK_TABLE[move][cls] }, sources)] as const),
   );
-  return sha256([...parts, ...libraryVersions(sources)].join('\n'));
+  const families = MODEL_ROWS.flatMap(({ family, cls, asks = {} }) =>
+    TUTOR_MOVES.flatMap((move) => {
+      const own = asks[move];
+      if (own === undefined) return [];
+      return [[askHashKey({ move, cls }, family), hashOfStyle({ move, style: { ...ASK_TABLE[move][cls], ...own } }, sources)] as const];
+    }),
+  );
+  return Object.fromEntries([...classes, ...families]);
 }
 
 export function itemsHashOf(json: string): string {
   return sha256(stableText(json));
 }
 
-export function itemsHash(feature: ModelFeature, target: Lang, dir = ITEMS_DIR): string {
+export function itemsHash(feature: TestedFeature, target: Lang, dir = ITEMS_DIR): string {
   return itemsHashOf(readFileSync(itemFilePath(feature, target, dir), 'utf8'));
 }
 
 export interface Hashes {
-  prompt(feature: ModelFeature): string;
-  items(feature: ModelFeature, target: Lang): string;
+  prompt(feature: TestedFeature): string;
+  items(feature: TestedFeature, target: Lang): string;
 }
 
+/** The model on the device is of the smallest class, and that is how it is asked. */
+const DEVICE_CLASS: ModelClass = 'small';
+
 export const REPO_HASHES: Hashes = {
-  prompt: (feature) => promptHash(feature),
+  prompt: (feature) => hashOfStyle({ move: MOVE_OF[feature], style: ASK_TABLE[MOVE_OF[feature]][DEVICE_CLASS] }),
   items: (feature, target) => itemsHash(feature, target),
 };
 
@@ -135,16 +203,14 @@ export function computedOnce(hashes: Hashes): Hashes {
   };
 }
 
-/** A gate entry, or a line of a run: both say what they were made with. */
-export type Made = Pick<GateEntry, 'feature' | 'target' | 'promptHash' | 'itemsHash'>;
-
-export function isCurrent(entry: Made, hashes: Hashes): boolean {
-  return (
-    entry.promptHash === hashes.prompt(entry.feature) && entry.itemsHash === hashes.items(entry.feature, entry.target)
-  );
+/** A line of a run says what it was made with. */
+export interface Made {
+  feature: TestedFeature;
+  target: Lang;
+  promptHash: string;
+  itemsHash: string;
 }
 
-/** The gate file without the entries whose prompt or items changed since their run. */
-export function dropStale(file: GateFile, hashes: Hashes): GateFile {
-  return { ...file, entries: file.entries.filter((entry) => isCurrent(entry, hashes)) };
+export function isCurrent(made: Made, hashes: Hashes): boolean {
+  return made.promptHash === hashes.prompt(made.feature) && made.itemsHash === hashes.items(made.feature, made.target);
 }

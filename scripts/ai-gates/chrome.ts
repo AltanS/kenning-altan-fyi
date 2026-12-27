@@ -34,6 +34,8 @@ export interface Page {
 
 export interface Chrome {
   page: Page;
+  /** The process of the browser. Its children hold the rest of its memory. */
+  pid: number;
   close(): Promise<void>;
 }
 
@@ -168,7 +170,7 @@ export async function launchChrome(opts: {
     }, 'page');
     const page = await connect(address, opts.log);
     await until(async () => ((await page.evaluate('document.title')) === 'ready' ? true : null), 'ready page');
-    return { page, close: () => stop(child) };
+    return { page, pid: child.pid ?? 0, close: () => stop(child) };
   } catch (error) {
     await stop(child);
     throw error;

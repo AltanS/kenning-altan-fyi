@@ -1,7 +1,6 @@
 import { useEffect, useEffectEvent, useState, type ReactNode } from 'react';
 
 import type { TalkSession } from '#app/lib/ai/features/talk';
-import { HAS_TALK } from '#app/lib/ai/in-build';
 import { reportError } from '#app/lib/report-error';
 import type { Scene } from '#app/lib/tutor/types';
 import { useModelServices } from './services';
@@ -9,7 +8,7 @@ import { TalkRun } from './talk-run';
 
 export interface SceneTalkSlotProps {
   scene: Scene;
-  /** The written dialogue. It shows whenever the model may not or cannot play the partner. */
+  /** The written dialogue. It shows whenever no model can play the partner. */
   children: ReactNode;
 }
 
@@ -45,8 +44,7 @@ function SceneTalk({ scene, children }: SceneTalkSlotProps) {
   );
 }
 
-/** The place where the model may play the partner of a scene. */
+/** The place where a model plays the partner of a scene. */
 export function SceneTalkSlot(props: SceneTalkSlotProps): ReactNode {
-  if (!HAS_TALK) return props.children;
   return <SceneTalk key={props.scene.id} {...props} />;
 }

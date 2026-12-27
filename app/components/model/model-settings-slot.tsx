@@ -8,7 +8,6 @@ import type { DevicePacks } from '#app/lib/packs/client';
 import type { PackState } from '#app/lib/packs/manifest';
 import { reportError } from '#app/lib/report-error';
 import { useStore } from '#app/lib/store/use-live';
-import { anyOpen } from './gate-rules';
 import { modelBytes, modelRow } from './model-pack';
 import { ModelSettingsView } from './model-settings-view';
 import { useModelServices, type ModelServices } from './services';
@@ -24,10 +23,10 @@ interface Found {
   freeBytes: number | null;
 }
 
-/** null: no section at all, on a device with no model tier or with no open gate. */
+/** null: no section at all, on a device with no model tier. */
 async function findModel(services: ModelServices): Promise<Found | null> {
   const model = await services.getLanguageModel();
-  if (model === null || !anyOpen(services.featureGate, model.modelId)) return null;
+  if (model === null) return null;
   const packs = services.getPacks();
   const manifest = await packs.listed();
   const bytes = manifest === null ? null : modelBytes(manifest, model.runtime);

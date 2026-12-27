@@ -4,7 +4,6 @@ import { useTranslation } from 'react-i18next';
 import { MODEL_PACKS } from '#app/lib/ai/lm/client';
 import { reportError } from '#app/lib/report-error';
 import { useStore } from '#app/lib/store/use-live';
-import { anyOpen } from './gate-rules';
 import { ModelOfferView } from './model-offer-view';
 import { modelBytes, shouldOffer } from './model-pack';
 import { useModelServices } from './services';
@@ -40,14 +39,14 @@ function Offer({ bytes }: { bytes: number }) {
 
 /** The one line that offers the model on a laptop that can run it. */
 export function ModelOfferSlot() {
-  const { getLanguageModel, getPacks, featureGate } = useModelServices();
+  const { getLanguageModel, getPacks } = useModelServices();
   const [bytes, setBytes] = useState<number | null>(null);
 
   useEffect(() => {
     let isCurrent = true;
     async function find(): Promise<number | null> {
       const model = await getLanguageModel();
-      if (model === null || !anyOpen(featureGate, model.modelId)) return null;
+      if (model === null) return null;
       const packs = getPacks();
       if ((await packs.installed(MODEL_PACKS[model.runtime].model)) !== null) return null;
       const manifest = await packs.listed();
@@ -59,7 +58,7 @@ export function ModelOfferSlot() {
     return () => {
       isCurrent = false;
     };
-  }, [getLanguageModel, getPacks, featureGate]);
+  }, [getLanguageModel, getPacks]);
 
   return bytes === null ? null : <Offer bytes={bytes} />;
 }

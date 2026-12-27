@@ -1,0 +1,2130 @@
+[
+  {
+    "family": "claude",
+    "modelId": "anthropic/claude-sonnet-5.6",
+    "via": "bench",
+    "move": "corrections",
+    "lang": "de",
+    "source": null,
+    "samples": 60,
+    "wrong": 2,
+    "misfit": 4,
+    "askHash": "4d9a8feebfb906d76fa1156ec9f2c0d677278985bbef57938352e9db839fa060",
+    "itemsHash": "f6118d890f120fbf89237067de7ca2db664ae10dd725d29b78e5b5da0a5b9672",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "claude",
+    "modelId": "anthropic/claude-sonnet-5.6",
+    "via": "bench",
+    "move": "corrections",
+    "lang": "en",
+    "source": null,
+    "samples": 60,
+    "wrong": 4,
+    "misfit": 1,
+    "askHash": "4d9a8feebfb906d76fa1156ec9f2c0d677278985bbef57938352e9db839fa060",
+    "itemsHash": "3d566db4f116934bab9300e4ec17ee0f0e4fea914efa2aa2e675c5fe9c4cf338",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "claude",
+    "modelId": "anthropic/claude-sonnet-5.6",
+    "via": "bench",
+    "move": "corrections",
+    "lang": "es",
+    "source": null,
+    "samples": 60,
+    "wrong": 1,
+    "misfit": 2,
+    "askHash": "4d9a8feebfb906d76fa1156ec9f2c0d677278985bbef57938352e9db839fa060",
+    "itemsHash": "1173cfb8cf4e7d29592eabe0b3a260fc0c4c133ae7e0f2369df80793d66fc96d",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "claude",
+    "modelId": "anthropic/claude-sonnet-5.6",
+    "via": "bench",
+    "move": "corrections",
+    "lang": "tr",
+    "source": null,
+    "samples": 60,
+    "wrong": 2,
+    "misfit": 3,
+    "askHash": "4d9a8feebfb906d76fa1156ec9f2c0d677278985bbef57938352e9db839fa060",
+    "itemsHash": "5a9670bff386b518c1fd43e01188963237c5e1dc4dd8c9706671b48f4024f7aa",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "claude",
+    "modelId": "anthropic/claude-sonnet-5.6",
+    "via": "bench",
+    "move": "second-look",
+    "lang": "de",
+    "source": null,
+    "samples": 60,
+    "wrong": 1,
+    "misfit": 0,
+    "askHash": "d796b5ee420857615f91a8db8285e1e0df71b2e10a181fc7f4ceafd1de94951e",
+    "itemsHash": "f6118d890f120fbf89237067de7ca2db664ae10dd725d29b78e5b5da0a5b9672",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "claude",
+    "modelId": "anthropic/claude-sonnet-5.6",
+    "via": "bench",
+    "move": "second-look",
+    "lang": "en",
+    "source": null,
+    "samples": 60,
+    "wrong": 1,
+    "misfit": 0,
+    "askHash": "d796b5ee420857615f91a8db8285e1e0df71b2e10a181fc7f4ceafd1de94951e",
+    "itemsHash": "3d566db4f116934bab9300e4ec17ee0f0e4fea914efa2aa2e675c5fe9c4cf338",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "claude",
+    "modelId": "anthropic/claude-sonnet-5.6",
+    "via": "bench",
+    "move": "second-look",
+    "lang": "es",
+    "source": null,
+    "samples": 60,
+    "wrong": 1,
+    "misfit": 1,
+    "askHash": "d796b5ee420857615f91a8db8285e1e0df71b2e10a181fc7f4ceafd1de94951e",
+    "itemsHash": "1173cfb8cf4e7d29592eabe0b3a260fc0c4c133ae7e0f2369df80793d66fc96d",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "claude",
+    "modelId": "anthropic/claude-sonnet-5.6",
+    "via": "bench",
+    "move": "second-look",
+    "lang": "tr",
+    "source": null,
+    "samples": 60,
+    "wrong": 2,
+    "misfit": 0,
+    "askHash": "d796b5ee420857615f91a8db8285e1e0df71b2e10a181fc7f4ceafd1de94951e",
+    "itemsHash": "5a9670bff386b518c1fd43e01188963237c5e1dc4dd8c9706671b48f4024f7aa",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "claude",
+    "modelId": "anthropic/claude-sonnet-5.6",
+    "via": "bench",
+    "move": "talk-scene",
+    "lang": "de",
+    "source": null,
+    "samples": 155,
+    "wrong": 4,
+    "misfit": 22,
+    "askHash": "0910a5f9abe29792024ec07d373f858b441eb42d66524bdeea2c28f56c5c2243",
+    "itemsHash": "2413bf4322beab901c139703971db391cc73e2b3b7adac153cac6b4ff5b1e2fd",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "claude",
+    "modelId": "anthropic/claude-sonnet-5.6",
+    "via": "bench",
+    "move": "talk-scene",
+    "lang": "en",
+    "source": null,
+    "samples": 156,
+    "wrong": 8,
+    "misfit": 16,
+    "askHash": "0910a5f9abe29792024ec07d373f858b441eb42d66524bdeea2c28f56c5c2243",
+    "itemsHash": "fb590d491f5135344262c07cf8884ad7734a71eac50cb2a595c9d039ac9fe66d",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "claude",
+    "modelId": "anthropic/claude-sonnet-5.6",
+    "via": "bench",
+    "move": "talk-scene",
+    "lang": "es",
+    "source": null,
+    "samples": 156,
+    "wrong": 6,
+    "misfit": 25,
+    "askHash": "0910a5f9abe29792024ec07d373f858b441eb42d66524bdeea2c28f56c5c2243",
+    "itemsHash": "497e8675cbf69419adfe359462ca503905daba9b8cfd574ff75c88eaf20c2dc7",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "claude",
+    "modelId": "anthropic/claude-sonnet-5.6",
+    "via": "bench",
+    "move": "talk-scene",
+    "lang": "tr",
+    "source": null,
+    "samples": 154,
+    "wrong": 5,
+    "misfit": 21,
+    "askHash": "0910a5f9abe29792024ec07d373f858b441eb42d66524bdeea2c28f56c5c2243",
+    "itemsHash": "51a7d8e9216d323e92acd0335f8c5ad8ad91745698bebeec6c454a4b78b8be7b",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "gemini-flash",
+    "modelId": "google/gemini-3.8-flash",
+    "via": "bench",
+    "move": "corrections",
+    "lang": "de",
+    "source": null,
+    "samples": 60,
+    "wrong": 3,
+    "misfit": 4,
+    "askHash": "4d9a8feebfb906d76fa1156ec9f2c0d677278985bbef57938352e9db839fa060",
+    "itemsHash": "f6118d890f120fbf89237067de7ca2db664ae10dd725d29b78e5b5da0a5b9672",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "gemini-flash",
+    "modelId": "google/gemini-3.8-flash",
+    "via": "bench",
+    "move": "corrections",
+    "lang": "en",
+    "source": null,
+    "samples": 60,
+    "wrong": 5,
+    "misfit": 1,
+    "askHash": "4d9a8feebfb906d76fa1156ec9f2c0d677278985bbef57938352e9db839fa060",
+    "itemsHash": "3d566db4f116934bab9300e4ec17ee0f0e4fea914efa2aa2e675c5fe9c4cf338",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "gemini-flash",
+    "modelId": "google/gemini-3.8-flash",
+    "via": "bench",
+    "move": "corrections",
+    "lang": "es",
+    "source": null,
+    "samples": 60,
+    "wrong": 1,
+    "misfit": 2,
+    "askHash": "4d9a8feebfb906d76fa1156ec9f2c0d677278985bbef57938352e9db839fa060",
+    "itemsHash": "1173cfb8cf4e7d29592eabe0b3a260fc0c4c133ae7e0f2369df80793d66fc96d",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "gemini-flash",
+    "modelId": "google/gemini-3.8-flash",
+    "via": "bench",
+    "move": "corrections",
+    "lang": "tr",
+    "source": null,
+    "samples": 60,
+    "wrong": 9,
+    "misfit": 2,
+    "askHash": "4d9a8feebfb906d76fa1156ec9f2c0d677278985bbef57938352e9db839fa060",
+    "itemsHash": "5a9670bff386b518c1fd43e01188963237c5e1dc4dd8c9706671b48f4024f7aa",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "gemini-flash",
+    "modelId": "google/gemini-3.8-flash",
+    "via": "bench",
+    "move": "second-look",
+    "lang": "de",
+    "source": null,
+    "samples": 60,
+    "wrong": 2,
+    "misfit": 0,
+    "askHash": "d796b5ee420857615f91a8db8285e1e0df71b2e10a181fc7f4ceafd1de94951e",
+    "itemsHash": "f6118d890f120fbf89237067de7ca2db664ae10dd725d29b78e5b5da0a5b9672",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "gemini-flash",
+    "modelId": "google/gemini-3.8-flash",
+    "via": "bench",
+    "move": "second-look",
+    "lang": "en",
+    "source": null,
+    "samples": 60,
+    "wrong": 4,
+    "misfit": 0,
+    "askHash": "d796b5ee420857615f91a8db8285e1e0df71b2e10a181fc7f4ceafd1de94951e",
+    "itemsHash": "3d566db4f116934bab9300e4ec17ee0f0e4fea914efa2aa2e675c5fe9c4cf338",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "gemini-flash",
+    "modelId": "google/gemini-3.8-flash",
+    "via": "bench",
+    "move": "second-look",
+    "lang": "es",
+    "source": null,
+    "samples": 60,
+    "wrong": 3,
+    "misfit": 0,
+    "askHash": "d796b5ee420857615f91a8db8285e1e0df71b2e10a181fc7f4ceafd1de94951e",
+    "itemsHash": "1173cfb8cf4e7d29592eabe0b3a260fc0c4c133ae7e0f2369df80793d66fc96d",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "gemini-flash",
+    "modelId": "google/gemini-3.8-flash",
+    "via": "bench",
+    "move": "second-look",
+    "lang": "tr",
+    "source": null,
+    "samples": 60,
+    "wrong": 4,
+    "misfit": 0,
+    "askHash": "d796b5ee420857615f91a8db8285e1e0df71b2e10a181fc7f4ceafd1de94951e",
+    "itemsHash": "5a9670bff386b518c1fd43e01188963237c5e1dc4dd8c9706671b48f4024f7aa",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "gemma-4-12b",
+    "modelId": "gemma-4-12B-it-gpu.litertlm",
+    "via": "device",
+    "move": "talk-scene",
+    "lang": "de",
+    "source": null,
+    "samples": 54,
+    "wrong": 1,
+    "misfit": 16,
+    "askHash": "fa072bba868ecb325545e056da8053a2586093f1d09c431a4f26743ef1493ffc",
+    "itemsHash": "2413bf4322beab901c139703971db391cc73e2b3b7adac153cac6b4ff5b1e2fd",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "gemma-4-12b",
+    "modelId": "gemma-4-12B-it-gpu.litertlm",
+    "via": "device",
+    "move": "talk-scene",
+    "lang": "en",
+    "source": null,
+    "samples": 54,
+    "wrong": 3,
+    "misfit": 18,
+    "askHash": "fa072bba868ecb325545e056da8053a2586093f1d09c431a4f26743ef1493ffc",
+    "itemsHash": "fb590d491f5135344262c07cf8884ad7734a71eac50cb2a595c9d039ac9fe66d",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "gemma-4-12b",
+    "modelId": "gemma-4-12B-it-gpu.litertlm",
+    "via": "device",
+    "move": "talk-scene",
+    "lang": "es",
+    "source": null,
+    "samples": 53,
+    "wrong": 3,
+    "misfit": 16,
+    "askHash": "fa072bba868ecb325545e056da8053a2586093f1d09c431a4f26743ef1493ffc",
+    "itemsHash": "497e8675cbf69419adfe359462ca503905daba9b8cfd574ff75c88eaf20c2dc7",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "gemma-4-12b",
+    "modelId": "gemma-4-12B-it-gpu.litertlm",
+    "via": "device",
+    "move": "talk-scene",
+    "lang": "tr",
+    "source": null,
+    "samples": 54,
+    "wrong": 2,
+    "misfit": 20,
+    "askHash": "fa072bba868ecb325545e056da8053a2586093f1d09c431a4f26743ef1493ffc",
+    "itemsHash": "51a7d8e9216d323e92acd0335f8c5ad8ad91745698bebeec6c454a4b78b8be7b",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "gemma-4-e4b",
+    "modelId": "gemma-4-E4B-it-gpu.litertlm",
+    "via": "device",
+    "move": "talk-scene",
+    "lang": "de",
+    "source": null,
+    "samples": 108,
+    "wrong": 8,
+    "misfit": 40,
+    "askHash": "fa072bba868ecb325545e056da8053a2586093f1d09c431a4f26743ef1493ffc",
+    "itemsHash": "2413bf4322beab901c139703971db391cc73e2b3b7adac153cac6b4ff5b1e2fd",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "gemma-4-e4b",
+    "modelId": "gemma-4-E4B-it-web.litertlm",
+    "via": "device",
+    "move": "talk-scene",
+    "lang": "de",
+    "source": null,
+    "samples": 72,
+    "wrong": 4,
+    "misfit": 23,
+    "askHash": "fa072bba868ecb325545e056da8053a2586093f1d09c431a4f26743ef1493ffc",
+    "itemsHash": "2413bf4322beab901c139703971db391cc73e2b3b7adac153cac6b4ff5b1e2fd",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "gemma-4-e4b",
+    "modelId": "gemma-4-E4B-it-gpu.litertlm",
+    "via": "device",
+    "move": "talk-scene",
+    "lang": "en",
+    "source": null,
+    "samples": 108,
+    "wrong": 7,
+    "misfit": 29,
+    "askHash": "fa072bba868ecb325545e056da8053a2586093f1d09c431a4f26743ef1493ffc",
+    "itemsHash": "fb590d491f5135344262c07cf8884ad7734a71eac50cb2a595c9d039ac9fe66d",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "gemma-4-e4b",
+    "modelId": "gemma-4-E4B-it-web.litertlm",
+    "via": "device",
+    "move": "talk-scene",
+    "lang": "en",
+    "source": null,
+    "samples": 72,
+    "wrong": 3,
+    "misfit": 18,
+    "askHash": "fa072bba868ecb325545e056da8053a2586093f1d09c431a4f26743ef1493ffc",
+    "itemsHash": "fb590d491f5135344262c07cf8884ad7734a71eac50cb2a595c9d039ac9fe66d",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "gemma-4-e4b",
+    "modelId": "gemma-4-E4B-it-gpu.litertlm",
+    "via": "device",
+    "move": "talk-scene",
+    "lang": "es",
+    "source": null,
+    "samples": 107,
+    "wrong": 5,
+    "misfit": 48,
+    "askHash": "fa072bba868ecb325545e056da8053a2586093f1d09c431a4f26743ef1493ffc",
+    "itemsHash": "497e8675cbf69419adfe359462ca503905daba9b8cfd574ff75c88eaf20c2dc7",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "gemma-4-e4b",
+    "modelId": "gemma-4-E4B-it-web.litertlm",
+    "via": "device",
+    "move": "talk-scene",
+    "lang": "es",
+    "source": null,
+    "samples": 35,
+    "wrong": 2,
+    "misfit": 12,
+    "askHash": "fa072bba868ecb325545e056da8053a2586093f1d09c431a4f26743ef1493ffc",
+    "itemsHash": "497e8675cbf69419adfe359462ca503905daba9b8cfd574ff75c88eaf20c2dc7",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "gemma-4-e4b",
+    "modelId": "gemma-4-E4B-it-gpu.litertlm",
+    "via": "device",
+    "move": "talk-scene",
+    "lang": "tr",
+    "source": null,
+    "samples": 108,
+    "wrong": 6,
+    "misfit": 48,
+    "askHash": "fa072bba868ecb325545e056da8053a2586093f1d09c431a4f26743ef1493ffc",
+    "itemsHash": "51a7d8e9216d323e92acd0335f8c5ad8ad91745698bebeec6c454a4b78b8be7b",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "gemma-4-e4b",
+    "modelId": "gemma-4-E4B-it-web.litertlm",
+    "via": "device",
+    "move": "talk-scene",
+    "lang": "tr",
+    "source": null,
+    "samples": 48,
+    "wrong": 1,
+    "misfit": 21,
+    "askHash": "fa072bba868ecb325545e056da8053a2586093f1d09c431a4f26743ef1493ffc",
+    "itemsHash": "51a7d8e9216d323e92acd0335f8c5ad8ad91745698bebeec6c454a4b78b8be7b",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "gemma-4-large",
+    "modelId": "google/gemma-4-26b-a4b-it",
+    "via": "bench",
+    "move": "corrections",
+    "lang": "de",
+    "source": null,
+    "samples": 30,
+    "wrong": 5,
+    "misfit": 2,
+    "askHash": "4d9a8feebfb906d76fa1156ec9f2c0d677278985bbef57938352e9db839fa060",
+    "itemsHash": "f6118d890f120fbf89237067de7ca2db664ae10dd725d29b78e5b5da0a5b9672",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "gemma-4-large",
+    "modelId": "google/gemma-4-31b-it",
+    "via": "bench",
+    "move": "corrections",
+    "lang": "de",
+    "source": null,
+    "samples": 30,
+    "wrong": 2,
+    "misfit": 1,
+    "askHash": "4d9a8feebfb906d76fa1156ec9f2c0d677278985bbef57938352e9db839fa060",
+    "itemsHash": "f6118d890f120fbf89237067de7ca2db664ae10dd725d29b78e5b5da0a5b9672",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "gemma-4-large",
+    "modelId": "google/gemma-4-26b-a4b-it",
+    "via": "bench",
+    "move": "corrections",
+    "lang": "en",
+    "source": null,
+    "samples": 30,
+    "wrong": 6,
+    "misfit": 1,
+    "askHash": "4d9a8feebfb906d76fa1156ec9f2c0d677278985bbef57938352e9db839fa060",
+    "itemsHash": "3d566db4f116934bab9300e4ec17ee0f0e4fea914efa2aa2e675c5fe9c4cf338",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "gemma-4-large",
+    "modelId": "google/gemma-4-31b-it",
+    "via": "bench",
+    "move": "corrections",
+    "lang": "en",
+    "source": null,
+    "samples": 30,
+    "wrong": 1,
+    "misfit": 1,
+    "askHash": "4d9a8feebfb906d76fa1156ec9f2c0d677278985bbef57938352e9db839fa060",
+    "itemsHash": "3d566db4f116934bab9300e4ec17ee0f0e4fea914efa2aa2e675c5fe9c4cf338",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "gemma-4-large",
+    "modelId": "google/gemma-4-26b-a4b-it",
+    "via": "bench",
+    "move": "corrections",
+    "lang": "es",
+    "source": null,
+    "samples": 30,
+    "wrong": 2,
+    "misfit": 1,
+    "askHash": "4d9a8feebfb906d76fa1156ec9f2c0d677278985bbef57938352e9db839fa060",
+    "itemsHash": "1173cfb8cf4e7d29592eabe0b3a260fc0c4c133ae7e0f2369df80793d66fc96d",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "gemma-4-large",
+    "modelId": "google/gemma-4-31b-it",
+    "via": "bench",
+    "move": "corrections",
+    "lang": "es",
+    "source": null,
+    "samples": 30,
+    "wrong": 1,
+    "misfit": 1,
+    "askHash": "4d9a8feebfb906d76fa1156ec9f2c0d677278985bbef57938352e9db839fa060",
+    "itemsHash": "1173cfb8cf4e7d29592eabe0b3a260fc0c4c133ae7e0f2369df80793d66fc96d",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "gemma-4-large",
+    "modelId": "google/gemma-4-26b-a4b-it",
+    "via": "bench",
+    "move": "corrections",
+    "lang": "tr",
+    "source": null,
+    "samples": 30,
+    "wrong": 7,
+    "misfit": 4,
+    "askHash": "4d9a8feebfb906d76fa1156ec9f2c0d677278985bbef57938352e9db839fa060",
+    "itemsHash": "5a9670bff386b518c1fd43e01188963237c5e1dc4dd8c9706671b48f4024f7aa",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "gemma-4-large",
+    "modelId": "google/gemma-4-31b-it",
+    "via": "bench",
+    "move": "corrections",
+    "lang": "tr",
+    "source": null,
+    "samples": 30,
+    "wrong": 5,
+    "misfit": 2,
+    "askHash": "4d9a8feebfb906d76fa1156ec9f2c0d677278985bbef57938352e9db839fa060",
+    "itemsHash": "5a9670bff386b518c1fd43e01188963237c5e1dc4dd8c9706671b48f4024f7aa",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "gemma-4-large",
+    "modelId": "google/gemma-4-26b-a4b-it",
+    "via": "bench",
+    "move": "second-look",
+    "lang": "de",
+    "source": null,
+    "samples": 30,
+    "wrong": 2,
+    "misfit": 0,
+    "askHash": "d796b5ee420857615f91a8db8285e1e0df71b2e10a181fc7f4ceafd1de94951e",
+    "itemsHash": "f6118d890f120fbf89237067de7ca2db664ae10dd725d29b78e5b5da0a5b9672",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "gemma-4-large",
+    "modelId": "google/gemma-4-31b-it",
+    "via": "bench",
+    "move": "second-look",
+    "lang": "de",
+    "source": null,
+    "samples": 30,
+    "wrong": 2,
+    "misfit": 0,
+    "askHash": "d796b5ee420857615f91a8db8285e1e0df71b2e10a181fc7f4ceafd1de94951e",
+    "itemsHash": "f6118d890f120fbf89237067de7ca2db664ae10dd725d29b78e5b5da0a5b9672",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "gemma-4-large",
+    "modelId": "google/gemma-4-26b-a4b-it",
+    "via": "bench",
+    "move": "second-look",
+    "lang": "en",
+    "source": null,
+    "samples": 30,
+    "wrong": 1,
+    "misfit": 1,
+    "askHash": "d796b5ee420857615f91a8db8285e1e0df71b2e10a181fc7f4ceafd1de94951e",
+    "itemsHash": "3d566db4f116934bab9300e4ec17ee0f0e4fea914efa2aa2e675c5fe9c4cf338",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "gemma-4-large",
+    "modelId": "google/gemma-4-31b-it",
+    "via": "bench",
+    "move": "second-look",
+    "lang": "en",
+    "source": null,
+    "samples": 30,
+    "wrong": 2,
+    "misfit": 0,
+    "askHash": "d796b5ee420857615f91a8db8285e1e0df71b2e10a181fc7f4ceafd1de94951e",
+    "itemsHash": "3d566db4f116934bab9300e4ec17ee0f0e4fea914efa2aa2e675c5fe9c4cf338",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "gemma-4-large",
+    "modelId": "google/gemma-4-26b-a4b-it",
+    "via": "bench",
+    "move": "second-look",
+    "lang": "es",
+    "source": null,
+    "samples": 30,
+    "wrong": 3,
+    "misfit": 1,
+    "askHash": "d796b5ee420857615f91a8db8285e1e0df71b2e10a181fc7f4ceafd1de94951e",
+    "itemsHash": "1173cfb8cf4e7d29592eabe0b3a260fc0c4c133ae7e0f2369df80793d66fc96d",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "gemma-4-large",
+    "modelId": "google/gemma-4-31b-it",
+    "via": "bench",
+    "move": "second-look",
+    "lang": "es",
+    "source": null,
+    "samples": 30,
+    "wrong": 2,
+    "misfit": 0,
+    "askHash": "d796b5ee420857615f91a8db8285e1e0df71b2e10a181fc7f4ceafd1de94951e",
+    "itemsHash": "1173cfb8cf4e7d29592eabe0b3a260fc0c4c133ae7e0f2369df80793d66fc96d",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "gemma-4-large",
+    "modelId": "google/gemma-4-26b-a4b-it",
+    "via": "bench",
+    "move": "second-look",
+    "lang": "tr",
+    "source": null,
+    "samples": 30,
+    "wrong": 2,
+    "misfit": 1,
+    "askHash": "d796b5ee420857615f91a8db8285e1e0df71b2e10a181fc7f4ceafd1de94951e",
+    "itemsHash": "5a9670bff386b518c1fd43e01188963237c5e1dc4dd8c9706671b48f4024f7aa",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "gemma-4-large",
+    "modelId": "google/gemma-4-31b-it",
+    "via": "bench",
+    "move": "second-look",
+    "lang": "tr",
+    "source": null,
+    "samples": 30,
+    "wrong": 1,
+    "misfit": 0,
+    "askHash": "d796b5ee420857615f91a8db8285e1e0df71b2e10a181fc7f4ceafd1de94951e",
+    "itemsHash": "5a9670bff386b518c1fd43e01188963237c5e1dc4dd8c9706671b48f4024f7aa",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "gemma-4-large",
+    "modelId": "google/gemma-4-26b-a4b-it",
+    "via": "bench",
+    "move": "talk-scene",
+    "lang": "de",
+    "source": null,
+    "samples": 154,
+    "wrong": 22,
+    "misfit": 53,
+    "askHash": "cbd11ff08adb0628680070a99df2a2421bf811417c9fa0e51469ac208b9195cb",
+    "itemsHash": "2413bf4322beab901c139703971db391cc73e2b3b7adac153cac6b4ff5b1e2fd",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "gemma-4-large",
+    "modelId": "google/gemma-4-31b-it",
+    "via": "bench",
+    "move": "talk-scene",
+    "lang": "de",
+    "source": null,
+    "samples": 155,
+    "wrong": 16,
+    "misfit": 37,
+    "askHash": "cbd11ff08adb0628680070a99df2a2421bf811417c9fa0e51469ac208b9195cb",
+    "itemsHash": "2413bf4322beab901c139703971db391cc73e2b3b7adac153cac6b4ff5b1e2fd",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "gemma-4-large",
+    "modelId": "google/gemma-4-26b-a4b-it",
+    "via": "bench",
+    "move": "talk-scene",
+    "lang": "en",
+    "source": null,
+    "samples": 155,
+    "wrong": 18,
+    "misfit": 37,
+    "askHash": "cbd11ff08adb0628680070a99df2a2421bf811417c9fa0e51469ac208b9195cb",
+    "itemsHash": "fb590d491f5135344262c07cf8884ad7734a71eac50cb2a595c9d039ac9fe66d",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "gemma-4-large",
+    "modelId": "google/gemma-4-31b-it",
+    "via": "bench",
+    "move": "talk-scene",
+    "lang": "en",
+    "source": null,
+    "samples": 154,
+    "wrong": 13,
+    "misfit": 31,
+    "askHash": "cbd11ff08adb0628680070a99df2a2421bf811417c9fa0e51469ac208b9195cb",
+    "itemsHash": "fb590d491f5135344262c07cf8884ad7734a71eac50cb2a595c9d039ac9fe66d",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "gemma-4-large",
+    "modelId": "google/gemma-4-26b-a4b-it",
+    "via": "bench",
+    "move": "talk-scene",
+    "lang": "es",
+    "source": null,
+    "samples": 155,
+    "wrong": 23,
+    "misfit": 47,
+    "askHash": "cbd11ff08adb0628680070a99df2a2421bf811417c9fa0e51469ac208b9195cb",
+    "itemsHash": "497e8675cbf69419adfe359462ca503905daba9b8cfd574ff75c88eaf20c2dc7",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "gemma-4-large",
+    "modelId": "google/gemma-4-31b-it",
+    "via": "bench",
+    "move": "talk-scene",
+    "lang": "es",
+    "source": null,
+    "samples": 155,
+    "wrong": 14,
+    "misfit": 44,
+    "askHash": "cbd11ff08adb0628680070a99df2a2421bf811417c9fa0e51469ac208b9195cb",
+    "itemsHash": "497e8675cbf69419adfe359462ca503905daba9b8cfd574ff75c88eaf20c2dc7",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "gemma-4-large",
+    "modelId": "google/gemma-4-26b-a4b-it",
+    "via": "bench",
+    "move": "talk-scene",
+    "lang": "tr",
+    "source": null,
+    "samples": 156,
+    "wrong": 24,
+    "misfit": 41,
+    "askHash": "cbd11ff08adb0628680070a99df2a2421bf811417c9fa0e51469ac208b9195cb",
+    "itemsHash": "51a7d8e9216d323e92acd0335f8c5ad8ad91745698bebeec6c454a4b78b8be7b",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "gemma-4-large",
+    "modelId": "google/gemma-4-31b-it",
+    "via": "bench",
+    "move": "talk-scene",
+    "lang": "tr",
+    "source": null,
+    "samples": 154,
+    "wrong": 9,
+    "misfit": 37,
+    "askHash": "cbd11ff08adb0628680070a99df2a2421bf811417c9fa0e51469ac208b9195cb",
+    "itemsHash": "51a7d8e9216d323e92acd0335f8c5ad8ad91745698bebeec6c454a4b78b8be7b",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "ministral-3",
+    "modelId": "mistralai/ministral-14b-2512",
+    "via": "bench",
+    "move": "corrections",
+    "lang": "de",
+    "source": null,
+    "samples": 30,
+    "wrong": 0,
+    "misfit": 2,
+    "askHash": "98e185c5768c0066e31972b002f5084ce79013a238958ce6bf19003c5e1d2969",
+    "itemsHash": "f6118d890f120fbf89237067de7ca2db664ae10dd725d29b78e5b5da0a5b9672",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "ministral-3",
+    "modelId": "mistralai/ministral-8b-2512",
+    "via": "bench",
+    "move": "corrections",
+    "lang": "de",
+    "source": null,
+    "samples": 30,
+    "wrong": 1,
+    "misfit": 1,
+    "askHash": "98e185c5768c0066e31972b002f5084ce79013a238958ce6bf19003c5e1d2969",
+    "itemsHash": "f6118d890f120fbf89237067de7ca2db664ae10dd725d29b78e5b5da0a5b9672",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "ministral-3",
+    "modelId": "mistralai/ministral-14b-2512",
+    "via": "bench",
+    "move": "corrections",
+    "lang": "en",
+    "source": null,
+    "samples": 30,
+    "wrong": 2,
+    "misfit": 1,
+    "askHash": "98e185c5768c0066e31972b002f5084ce79013a238958ce6bf19003c5e1d2969",
+    "itemsHash": "3d566db4f116934bab9300e4ec17ee0f0e4fea914efa2aa2e675c5fe9c4cf338",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "ministral-3",
+    "modelId": "mistralai/ministral-8b-2512",
+    "via": "bench",
+    "move": "corrections",
+    "lang": "en",
+    "source": null,
+    "samples": 30,
+    "wrong": 1,
+    "misfit": 1,
+    "askHash": "98e185c5768c0066e31972b002f5084ce79013a238958ce6bf19003c5e1d2969",
+    "itemsHash": "3d566db4f116934bab9300e4ec17ee0f0e4fea914efa2aa2e675c5fe9c4cf338",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "ministral-3",
+    "modelId": "mistralai/ministral-14b-2512",
+    "via": "bench",
+    "move": "corrections",
+    "lang": "es",
+    "source": null,
+    "samples": 30,
+    "wrong": 3,
+    "misfit": 1,
+    "askHash": "98e185c5768c0066e31972b002f5084ce79013a238958ce6bf19003c5e1d2969",
+    "itemsHash": "1173cfb8cf4e7d29592eabe0b3a260fc0c4c133ae7e0f2369df80793d66fc96d",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "ministral-3",
+    "modelId": "mistralai/ministral-8b-2512",
+    "via": "bench",
+    "move": "corrections",
+    "lang": "es",
+    "source": null,
+    "samples": 30,
+    "wrong": 4,
+    "misfit": 1,
+    "askHash": "98e185c5768c0066e31972b002f5084ce79013a238958ce6bf19003c5e1d2969",
+    "itemsHash": "1173cfb8cf4e7d29592eabe0b3a260fc0c4c133ae7e0f2369df80793d66fc96d",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "ministral-3",
+    "modelId": "mistralai/ministral-14b-2512",
+    "via": "bench",
+    "move": "corrections",
+    "lang": "tr",
+    "source": null,
+    "samples": 30,
+    "wrong": 5,
+    "misfit": 3,
+    "askHash": "98e185c5768c0066e31972b002f5084ce79013a238958ce6bf19003c5e1d2969",
+    "itemsHash": "5a9670bff386b518c1fd43e01188963237c5e1dc4dd8c9706671b48f4024f7aa",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "ministral-3",
+    "modelId": "mistralai/ministral-8b-2512",
+    "via": "bench",
+    "move": "corrections",
+    "lang": "tr",
+    "source": null,
+    "samples": 30,
+    "wrong": 5,
+    "misfit": 3,
+    "askHash": "98e185c5768c0066e31972b002f5084ce79013a238958ce6bf19003c5e1d2969",
+    "itemsHash": "5a9670bff386b518c1fd43e01188963237c5e1dc4dd8c9706671b48f4024f7aa",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "ministral-3",
+    "modelId": "mistralai/ministral-14b-2512",
+    "via": "bench",
+    "move": "second-look",
+    "lang": "de",
+    "source": null,
+    "samples": 30,
+    "wrong": 2,
+    "misfit": 2,
+    "askHash": "547e8ca5cd9c1bb0a84b613c5b0fd33da55f3db1cc4ff0702287da18999dc267",
+    "itemsHash": "f6118d890f120fbf89237067de7ca2db664ae10dd725d29b78e5b5da0a5b9672",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "ministral-3",
+    "modelId": "mistralai/ministral-8b-2512",
+    "via": "bench",
+    "move": "second-look",
+    "lang": "de",
+    "source": null,
+    "samples": 30,
+    "wrong": 2,
+    "misfit": 1,
+    "askHash": "547e8ca5cd9c1bb0a84b613c5b0fd33da55f3db1cc4ff0702287da18999dc267",
+    "itemsHash": "f6118d890f120fbf89237067de7ca2db664ae10dd725d29b78e5b5da0a5b9672",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "ministral-3",
+    "modelId": "mistralai/ministral-14b-2512",
+    "via": "bench",
+    "move": "second-look",
+    "lang": "en",
+    "source": null,
+    "samples": 30,
+    "wrong": 1,
+    "misfit": 1,
+    "askHash": "547e8ca5cd9c1bb0a84b613c5b0fd33da55f3db1cc4ff0702287da18999dc267",
+    "itemsHash": "3d566db4f116934bab9300e4ec17ee0f0e4fea914efa2aa2e675c5fe9c4cf338",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "ministral-3",
+    "modelId": "mistralai/ministral-8b-2512",
+    "via": "bench",
+    "move": "second-look",
+    "lang": "en",
+    "source": null,
+    "samples": 30,
+    "wrong": 3,
+    "misfit": 1,
+    "askHash": "547e8ca5cd9c1bb0a84b613c5b0fd33da55f3db1cc4ff0702287da18999dc267",
+    "itemsHash": "3d566db4f116934bab9300e4ec17ee0f0e4fea914efa2aa2e675c5fe9c4cf338",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "ministral-3",
+    "modelId": "mistralai/ministral-14b-2512",
+    "via": "bench",
+    "move": "second-look",
+    "lang": "es",
+    "source": null,
+    "samples": 30,
+    "wrong": 2,
+    "misfit": 2,
+    "askHash": "547e8ca5cd9c1bb0a84b613c5b0fd33da55f3db1cc4ff0702287da18999dc267",
+    "itemsHash": "1173cfb8cf4e7d29592eabe0b3a260fc0c4c133ae7e0f2369df80793d66fc96d",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "ministral-3",
+    "modelId": "mistralai/ministral-8b-2512",
+    "via": "bench",
+    "move": "second-look",
+    "lang": "es",
+    "source": null,
+    "samples": 30,
+    "wrong": 2,
+    "misfit": 1,
+    "askHash": "547e8ca5cd9c1bb0a84b613c5b0fd33da55f3db1cc4ff0702287da18999dc267",
+    "itemsHash": "1173cfb8cf4e7d29592eabe0b3a260fc0c4c133ae7e0f2369df80793d66fc96d",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "ministral-3",
+    "modelId": "mistralai/ministral-14b-2512",
+    "via": "bench",
+    "move": "second-look",
+    "lang": "tr",
+    "source": null,
+    "samples": 30,
+    "wrong": 9,
+    "misfit": 1,
+    "askHash": "547e8ca5cd9c1bb0a84b613c5b0fd33da55f3db1cc4ff0702287da18999dc267",
+    "itemsHash": "5a9670bff386b518c1fd43e01188963237c5e1dc4dd8c9706671b48f4024f7aa",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "ministral-3",
+    "modelId": "mistralai/ministral-8b-2512",
+    "via": "bench",
+    "move": "second-look",
+    "lang": "tr",
+    "source": null,
+    "samples": 30,
+    "wrong": 8,
+    "misfit": 2,
+    "askHash": "547e8ca5cd9c1bb0a84b613c5b0fd33da55f3db1cc4ff0702287da18999dc267",
+    "itemsHash": "5a9670bff386b518c1fd43e01188963237c5e1dc4dd8c9706671b48f4024f7aa",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "ministral-3",
+    "modelId": "mistralai/ministral-14b-2512",
+    "via": "bench",
+    "move": "talk-scene",
+    "lang": "de",
+    "source": null,
+    "samples": 156,
+    "wrong": 20,
+    "misfit": 46,
+    "askHash": "fa072bba868ecb325545e056da8053a2586093f1d09c431a4f26743ef1493ffc",
+    "itemsHash": "2413bf4322beab901c139703971db391cc73e2b3b7adac153cac6b4ff5b1e2fd",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "ministral-3",
+    "modelId": "mistralai/ministral-8b-2512",
+    "via": "bench",
+    "move": "talk-scene",
+    "lang": "de",
+    "source": null,
+    "samples": 156,
+    "wrong": 25,
+    "misfit": 55,
+    "askHash": "fa072bba868ecb325545e056da8053a2586093f1d09c431a4f26743ef1493ffc",
+    "itemsHash": "2413bf4322beab901c139703971db391cc73e2b3b7adac153cac6b4ff5b1e2fd",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "ministral-3",
+    "modelId": "mistralai/ministral-14b-2512",
+    "via": "bench",
+    "move": "talk-scene",
+    "lang": "en",
+    "source": null,
+    "samples": 156,
+    "wrong": 24,
+    "misfit": 36,
+    "askHash": "fa072bba868ecb325545e056da8053a2586093f1d09c431a4f26743ef1493ffc",
+    "itemsHash": "fb590d491f5135344262c07cf8884ad7734a71eac50cb2a595c9d039ac9fe66d",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "ministral-3",
+    "modelId": "mistralai/ministral-8b-2512",
+    "via": "bench",
+    "move": "talk-scene",
+    "lang": "en",
+    "source": null,
+    "samples": 156,
+    "wrong": 27,
+    "misfit": 57,
+    "askHash": "fa072bba868ecb325545e056da8053a2586093f1d09c431a4f26743ef1493ffc",
+    "itemsHash": "fb590d491f5135344262c07cf8884ad7734a71eac50cb2a595c9d039ac9fe66d",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "ministral-3",
+    "modelId": "mistralai/ministral-14b-2512",
+    "via": "bench",
+    "move": "talk-scene",
+    "lang": "es",
+    "source": null,
+    "samples": 155,
+    "wrong": 25,
+    "misfit": 44,
+    "askHash": "fa072bba868ecb325545e056da8053a2586093f1d09c431a4f26743ef1493ffc",
+    "itemsHash": "497e8675cbf69419adfe359462ca503905daba9b8cfd574ff75c88eaf20c2dc7",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "ministral-3",
+    "modelId": "mistralai/ministral-8b-2512",
+    "via": "bench",
+    "move": "talk-scene",
+    "lang": "es",
+    "source": null,
+    "samples": 155,
+    "wrong": 30,
+    "misfit": 48,
+    "askHash": "fa072bba868ecb325545e056da8053a2586093f1d09c431a4f26743ef1493ffc",
+    "itemsHash": "497e8675cbf69419adfe359462ca503905daba9b8cfd574ff75c88eaf20c2dc7",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "ministral-3",
+    "modelId": "mistralai/ministral-14b-2512",
+    "via": "bench",
+    "move": "talk-scene",
+    "lang": "tr",
+    "source": null,
+    "samples": 156,
+    "wrong": 25,
+    "misfit": 68,
+    "askHash": "fa072bba868ecb325545e056da8053a2586093f1d09c431a4f26743ef1493ffc",
+    "itemsHash": "51a7d8e9216d323e92acd0335f8c5ad8ad91745698bebeec6c454a4b78b8be7b",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "ministral-3",
+    "modelId": "mistralai/ministral-8b-2512",
+    "via": "bench",
+    "move": "talk-scene",
+    "lang": "tr",
+    "source": null,
+    "samples": 156,
+    "wrong": 47,
+    "misfit": 63,
+    "askHash": "fa072bba868ecb325545e056da8053a2586093f1d09c431a4f26743ef1493ffc",
+    "itemsHash": "51a7d8e9216d323e92acd0335f8c5ad8ad91745698bebeec6c454a4b78b8be7b",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "mistral-flash",
+    "modelId": "mistralai/mistral-5-flash",
+    "via": "bench",
+    "move": "corrections",
+    "lang": "de",
+    "source": null,
+    "samples": 60,
+    "wrong": 3,
+    "misfit": 3,
+    "askHash": "4d9a8feebfb906d76fa1156ec9f2c0d677278985bbef57938352e9db839fa060",
+    "itemsHash": "f6118d890f120fbf89237067de7ca2db664ae10dd725d29b78e5b5da0a5b9672",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "mistral-flash",
+    "modelId": "mistralai/mistral-5-flash",
+    "via": "bench",
+    "move": "corrections",
+    "lang": "en",
+    "source": null,
+    "samples": 60,
+    "wrong": 4,
+    "misfit": 3,
+    "askHash": "4d9a8feebfb906d76fa1156ec9f2c0d677278985bbef57938352e9db839fa060",
+    "itemsHash": "3d566db4f116934bab9300e4ec17ee0f0e4fea914efa2aa2e675c5fe9c4cf338",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "mistral-flash",
+    "modelId": "mistralai/mistral-5-flash",
+    "via": "bench",
+    "move": "corrections",
+    "lang": "es",
+    "source": null,
+    "samples": 60,
+    "wrong": 5,
+    "misfit": 1,
+    "askHash": "4d9a8feebfb906d76fa1156ec9f2c0d677278985bbef57938352e9db839fa060",
+    "itemsHash": "1173cfb8cf4e7d29592eabe0b3a260fc0c4c133ae7e0f2369df80793d66fc96d",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "mistral-flash",
+    "modelId": "mistralai/mistral-5-flash",
+    "via": "bench",
+    "move": "corrections",
+    "lang": "tr",
+    "source": null,
+    "samples": 60,
+    "wrong": 7,
+    "misfit": 3,
+    "askHash": "4d9a8feebfb906d76fa1156ec9f2c0d677278985bbef57938352e9db839fa060",
+    "itemsHash": "5a9670bff386b518c1fd43e01188963237c5e1dc4dd8c9706671b48f4024f7aa",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "mistral-flash",
+    "modelId": "mistralai/mistral-5-flash",
+    "via": "bench",
+    "move": "second-look",
+    "lang": "de",
+    "source": null,
+    "samples": 60,
+    "wrong": 4,
+    "misfit": 0,
+    "askHash": "d796b5ee420857615f91a8db8285e1e0df71b2e10a181fc7f4ceafd1de94951e",
+    "itemsHash": "f6118d890f120fbf89237067de7ca2db664ae10dd725d29b78e5b5da0a5b9672",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "mistral-flash",
+    "modelId": "mistralai/mistral-5-flash",
+    "via": "bench",
+    "move": "second-look",
+    "lang": "en",
+    "source": null,
+    "samples": 60,
+    "wrong": 5,
+    "misfit": 0,
+    "askHash": "d796b5ee420857615f91a8db8285e1e0df71b2e10a181fc7f4ceafd1de94951e",
+    "itemsHash": "3d566db4f116934bab9300e4ec17ee0f0e4fea914efa2aa2e675c5fe9c4cf338",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "mistral-flash",
+    "modelId": "mistralai/mistral-5-flash",
+    "via": "bench",
+    "move": "second-look",
+    "lang": "es",
+    "source": null,
+    "samples": 60,
+    "wrong": 5,
+    "misfit": 0,
+    "askHash": "d796b5ee420857615f91a8db8285e1e0df71b2e10a181fc7f4ceafd1de94951e",
+    "itemsHash": "1173cfb8cf4e7d29592eabe0b3a260fc0c4c133ae7e0f2369df80793d66fc96d",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "mistral-flash",
+    "modelId": "mistralai/mistral-5-flash",
+    "via": "bench",
+    "move": "second-look",
+    "lang": "tr",
+    "source": null,
+    "samples": 60,
+    "wrong": 6,
+    "misfit": 1,
+    "askHash": "d796b5ee420857615f91a8db8285e1e0df71b2e10a181fc7f4ceafd1de94951e",
+    "itemsHash": "5a9670bff386b518c1fd43e01188963237c5e1dc4dd8c9706671b48f4024f7aa",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "qwen-3.5-small",
+    "modelId": "qwen/qwen3.5-9b",
+    "via": "bench",
+    "move": "corrections",
+    "lang": "de",
+    "source": null,
+    "samples": 60,
+    "wrong": 3,
+    "misfit": 3,
+    "askHash": "98e185c5768c0066e31972b002f5084ce79013a238958ce6bf19003c5e1d2969",
+    "itemsHash": "f6118d890f120fbf89237067de7ca2db664ae10dd725d29b78e5b5da0a5b9672",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "qwen-3.5-small",
+    "modelId": "qwen/qwen3.5-9b",
+    "via": "bench",
+    "move": "corrections",
+    "lang": "en",
+    "source": null,
+    "samples": 60,
+    "wrong": 3,
+    "misfit": 1,
+    "askHash": "98e185c5768c0066e31972b002f5084ce79013a238958ce6bf19003c5e1d2969",
+    "itemsHash": "3d566db4f116934bab9300e4ec17ee0f0e4fea914efa2aa2e675c5fe9c4cf338",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "qwen-3.5-small",
+    "modelId": "qwen/qwen3.5-9b",
+    "via": "bench",
+    "move": "corrections",
+    "lang": "es",
+    "source": null,
+    "samples": 60,
+    "wrong": 6,
+    "misfit": 0,
+    "askHash": "98e185c5768c0066e31972b002f5084ce79013a238958ce6bf19003c5e1d2969",
+    "itemsHash": "1173cfb8cf4e7d29592eabe0b3a260fc0c4c133ae7e0f2369df80793d66fc96d",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "qwen-3.5-small",
+    "modelId": "qwen/qwen3.5-9b",
+    "via": "bench",
+    "move": "corrections",
+    "lang": "tr",
+    "source": null,
+    "samples": 60,
+    "wrong": 11,
+    "misfit": 5,
+    "askHash": "98e185c5768c0066e31972b002f5084ce79013a238958ce6bf19003c5e1d2969",
+    "itemsHash": "5a9670bff386b518c1fd43e01188963237c5e1dc4dd8c9706671b48f4024f7aa",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "qwen-3.5-small",
+    "modelId": "qwen/qwen3.5-9b",
+    "via": "bench",
+    "move": "second-look",
+    "lang": "de",
+    "source": null,
+    "samples": 60,
+    "wrong": 4,
+    "misfit": 1,
+    "askHash": "547e8ca5cd9c1bb0a84b613c5b0fd33da55f3db1cc4ff0702287da18999dc267",
+    "itemsHash": "f6118d890f120fbf89237067de7ca2db664ae10dd725d29b78e5b5da0a5b9672",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "qwen-3.5-small",
+    "modelId": "qwen/qwen3.5-9b",
+    "via": "bench",
+    "move": "second-look",
+    "lang": "en",
+    "source": null,
+    "samples": 60,
+    "wrong": 4,
+    "misfit": 2,
+    "askHash": "547e8ca5cd9c1bb0a84b613c5b0fd33da55f3db1cc4ff0702287da18999dc267",
+    "itemsHash": "3d566db4f116934bab9300e4ec17ee0f0e4fea914efa2aa2e675c5fe9c4cf338",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "qwen-3.5-small",
+    "modelId": "qwen/qwen3.5-9b",
+    "via": "bench",
+    "move": "second-look",
+    "lang": "es",
+    "source": null,
+    "samples": 60,
+    "wrong": 4,
+    "misfit": 2,
+    "askHash": "547e8ca5cd9c1bb0a84b613c5b0fd33da55f3db1cc4ff0702287da18999dc267",
+    "itemsHash": "1173cfb8cf4e7d29592eabe0b3a260fc0c4c133ae7e0f2369df80793d66fc96d",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "qwen-3.5-small",
+    "modelId": "qwen/qwen3.5-9b",
+    "via": "bench",
+    "move": "second-look",
+    "lang": "tr",
+    "source": null,
+    "samples": 60,
+    "wrong": 15,
+    "misfit": 1,
+    "askHash": "547e8ca5cd9c1bb0a84b613c5b0fd33da55f3db1cc4ff0702287da18999dc267",
+    "itemsHash": "5a9670bff386b518c1fd43e01188963237c5e1dc4dd8c9706671b48f4024f7aa",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "qwen-3.5-small",
+    "modelId": "qwen/qwen3.5-9b",
+    "via": "bench",
+    "move": "talk-scene",
+    "lang": "de",
+    "source": null,
+    "samples": 156,
+    "wrong": 28,
+    "misfit": 41,
+    "askHash": "fa072bba868ecb325545e056da8053a2586093f1d09c431a4f26743ef1493ffc",
+    "itemsHash": "2413bf4322beab901c139703971db391cc73e2b3b7adac153cac6b4ff5b1e2fd",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "qwen-3.5-small",
+    "modelId": "qwen/qwen3.5-9b",
+    "via": "bench",
+    "move": "talk-scene",
+    "lang": "en",
+    "source": null,
+    "samples": 155,
+    "wrong": 21,
+    "misfit": 43,
+    "askHash": "fa072bba868ecb325545e056da8053a2586093f1d09c431a4f26743ef1493ffc",
+    "itemsHash": "fb590d491f5135344262c07cf8884ad7734a71eac50cb2a595c9d039ac9fe66d",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "qwen-3.5-small",
+    "modelId": "qwen/qwen3.5-9b",
+    "via": "bench",
+    "move": "talk-scene",
+    "lang": "es",
+    "source": null,
+    "samples": 155,
+    "wrong": 28,
+    "misfit": 44,
+    "askHash": "fa072bba868ecb325545e056da8053a2586093f1d09c431a4f26743ef1493ffc",
+    "itemsHash": "497e8675cbf69419adfe359462ca503905daba9b8cfd574ff75c88eaf20c2dc7",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "qwen-3.5-small",
+    "modelId": "qwen/qwen3.5-9b",
+    "via": "bench",
+    "move": "talk-scene",
+    "lang": "tr",
+    "source": null,
+    "samples": 156,
+    "wrong": 27,
+    "misfit": 59,
+    "askHash": "fa072bba868ecb325545e056da8053a2586093f1d09c431a4f26743ef1493ffc",
+    "itemsHash": "51a7d8e9216d323e92acd0335f8c5ad8ad91745698bebeec6c454a4b78b8be7b",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "qwen-3.8-27b",
+    "modelId": "qwen/qwen3.8-27b",
+    "via": "bench",
+    "move": "corrections",
+    "lang": "de",
+    "source": null,
+    "samples": 60,
+    "wrong": 8,
+    "misfit": 3,
+    "askHash": "4d9a8feebfb906d76fa1156ec9f2c0d677278985bbef57938352e9db839fa060",
+    "itemsHash": "f6118d890f120fbf89237067de7ca2db664ae10dd725d29b78e5b5da0a5b9672",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "qwen-3.8-27b",
+    "modelId": "qwen/qwen3.8-27b",
+    "via": "bench",
+    "move": "corrections",
+    "lang": "en",
+    "source": null,
+    "samples": 60,
+    "wrong": 7,
+    "misfit": 3,
+    "askHash": "4d9a8feebfb906d76fa1156ec9f2c0d677278985bbef57938352e9db839fa060",
+    "itemsHash": "3d566db4f116934bab9300e4ec17ee0f0e4fea914efa2aa2e675c5fe9c4cf338",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "qwen-3.8-27b",
+    "modelId": "qwen/qwen3.8-27b",
+    "via": "bench",
+    "move": "corrections",
+    "lang": "es",
+    "source": null,
+    "samples": 60,
+    "wrong": 3,
+    "misfit": 1,
+    "askHash": "4d9a8feebfb906d76fa1156ec9f2c0d677278985bbef57938352e9db839fa060",
+    "itemsHash": "1173cfb8cf4e7d29592eabe0b3a260fc0c4c133ae7e0f2369df80793d66fc96d",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "qwen-3.8-27b",
+    "modelId": "qwen/qwen3.8-27b",
+    "via": "bench",
+    "move": "corrections",
+    "lang": "tr",
+    "source": null,
+    "samples": 60,
+    "wrong": 8,
+    "misfit": 3,
+    "askHash": "4d9a8feebfb906d76fa1156ec9f2c0d677278985bbef57938352e9db839fa060",
+    "itemsHash": "5a9670bff386b518c1fd43e01188963237c5e1dc4dd8c9706671b48f4024f7aa",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "qwen-3.8-27b",
+    "modelId": "qwen/qwen3.8-27b",
+    "via": "bench",
+    "move": "second-look",
+    "lang": "de",
+    "source": null,
+    "samples": 60,
+    "wrong": 4,
+    "misfit": 0,
+    "askHash": "d796b5ee420857615f91a8db8285e1e0df71b2e10a181fc7f4ceafd1de94951e",
+    "itemsHash": "f6118d890f120fbf89237067de7ca2db664ae10dd725d29b78e5b5da0a5b9672",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "qwen-3.8-27b",
+    "modelId": "qwen/qwen3.8-27b",
+    "via": "bench",
+    "move": "second-look",
+    "lang": "en",
+    "source": null,
+    "samples": 60,
+    "wrong": 6,
+    "misfit": 1,
+    "askHash": "d796b5ee420857615f91a8db8285e1e0df71b2e10a181fc7f4ceafd1de94951e",
+    "itemsHash": "3d566db4f116934bab9300e4ec17ee0f0e4fea914efa2aa2e675c5fe9c4cf338",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "qwen-3.8-27b",
+    "modelId": "qwen/qwen3.8-27b",
+    "via": "bench",
+    "move": "second-look",
+    "lang": "es",
+    "source": null,
+    "samples": 60,
+    "wrong": 9,
+    "misfit": 0,
+    "askHash": "d796b5ee420857615f91a8db8285e1e0df71b2e10a181fc7f4ceafd1de94951e",
+    "itemsHash": "1173cfb8cf4e7d29592eabe0b3a260fc0c4c133ae7e0f2369df80793d66fc96d",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "qwen-3.8-27b",
+    "modelId": "qwen/qwen3.8-27b",
+    "via": "bench",
+    "move": "second-look",
+    "lang": "tr",
+    "source": null,
+    "samples": 60,
+    "wrong": 9,
+    "misfit": 0,
+    "askHash": "d796b5ee420857615f91a8db8285e1e0df71b2e10a181fc7f4ceafd1de94951e",
+    "itemsHash": "5a9670bff386b518c1fd43e01188963237c5e1dc4dd8c9706671b48f4024f7aa",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "qwen-3.8-27b",
+    "modelId": "qwen/qwen3.8-27b",
+    "via": "bench",
+    "move": "talk-scene",
+    "lang": "de",
+    "source": null,
+    "samples": 156,
+    "wrong": 19,
+    "misfit": 42,
+    "askHash": "cbd11ff08adb0628680070a99df2a2421bf811417c9fa0e51469ac208b9195cb",
+    "itemsHash": "2413bf4322beab901c139703971db391cc73e2b3b7adac153cac6b4ff5b1e2fd",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "qwen-3.8-27b",
+    "modelId": "qwen/qwen3.8-27b",
+    "via": "bench",
+    "move": "talk-scene",
+    "lang": "en",
+    "source": null,
+    "samples": 154,
+    "wrong": 18,
+    "misfit": 36,
+    "askHash": "cbd11ff08adb0628680070a99df2a2421bf811417c9fa0e51469ac208b9195cb",
+    "itemsHash": "fb590d491f5135344262c07cf8884ad7734a71eac50cb2a595c9d039ac9fe66d",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "qwen-3.8-27b",
+    "modelId": "qwen/qwen3.8-27b",
+    "via": "bench",
+    "move": "talk-scene",
+    "lang": "es",
+    "source": null,
+    "samples": 154,
+    "wrong": 19,
+    "misfit": 47,
+    "askHash": "cbd11ff08adb0628680070a99df2a2421bf811417c9fa0e51469ac208b9195cb",
+    "itemsHash": "497e8675cbf69419adfe359462ca503905daba9b8cfd574ff75c88eaf20c2dc7",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  },
+  {
+    "family": "qwen-3.8-27b",
+    "modelId": "qwen/qwen3.8-27b",
+    "via": "bench",
+    "move": "talk-scene",
+    "lang": "tr",
+    "source": null,
+    "samples": 156,
+    "wrong": 26,
+    "misfit": 44,
+    "askHash": "cbd11ff08adb0628680070a99df2a2421bf811417c9fa0e51469ac208b9195cb",
+    "itemsHash": "51a7d8e9216d323e92acd0335f8c5ad8ad91745698bebeec6c454a4b78b8be7b",
+    "judges": [
+      "anthropic/claude-opus-5.6",
+      "openai/gpt-6.2-sol"
+    ],
+    "readBy": "",
+    "readAt": ""
+  }
+]

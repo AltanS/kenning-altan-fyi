@@ -1,6 +1,6 @@
 /** The lines of a run as the outputs that a reader judges and the score counts. */
-import type { ModelFeature } from '#app/lib/ai/contracts';
 import type { Lang } from '#app/lib/lang';
+import type { TestedFeature } from './items';
 import { lineKey, type RunLine, type RunTurn } from './lines';
 
 export interface DialogueTurn {
@@ -13,7 +13,7 @@ export interface Output {
   /** The same for two runs, so their outputs stand side by side. */
   id: string;
   run: { modelId: string; tier: 'c' | 'd' };
-  feature: ModelFeature;
+  feature: TestedFeature;
   target: Lang;
   source: Lang | null;
   itemId: string;
