@@ -23,6 +23,14 @@ export function dayText(
   return isPhrase ? t('day.on', { day: label.text }) : label.text;
 }
 
+/**
+ * The day of something that has happened. A page has a new day at midnight and practice at four, and another device
+ * can be ahead. So a day after today is still today: nothing has happened tomorrow.
+ */
+function pastDayText(day: number, options: Parameters<typeof dayText>[1]): string {
+  return dayText(Math.min(day, options.today), options);
+}
+
 export function topicText(topic: string, t: TFunction<'practice'>): string {
   return t(`topic.${topic}`, { defaultValue: topic });
 }
@@ -33,7 +41,9 @@ function originText({ origin, lookups }: { origin: ItemOrigin; lookups: number }
   if (origin.kind !== 'page') return t(`reason.${origin.kind}`);
   if (lookups > 1) return t('reason.lookups', { count: lookups });
   const day = origin.day === null ? null : dayNumber(origin.day);
-  return day === null ? t('reason.pageOnly') : t('reason.page', { day: dayText(day, { ...context, isPhrase: false }) });
+  return day === null ?
+      t('reason.pageOnly')
+    : t('reason.page', { day: pastDayText(day, { ...context, isPhrase: false }) });
 }
 
 export function reasonText(reason: StepReason, context: ReasonContext): string {
@@ -42,7 +52,7 @@ export function reasonText(reason: StepReason, context: ReasonContext): string {
     case 'due':
       return t('reason.due');
     case 'missed':
-      return t('reason.missed', { day: dayText(reason.day, { ...context, isPhrase: true }) });
+      return t('reason.missed', { day: pastDayText(reason.day, { ...context, isPhrase: true }) });
     case 'origin':
       return originText(reason, context);
     case 'rule':

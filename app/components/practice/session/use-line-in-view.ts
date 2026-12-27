@@ -4,6 +4,16 @@ import { scrollFor } from './line-scroll';
 
 /** A keyboard takes much more than this from the screen, the address bar of a browser much less. */
 const KEYBOARD_MIN = 120;
+/** Between the button that goes on and the end of the screen. */
+const NEXT_ROOM = 16;
+
+type Moment = 'new' | 'grown' | 'answered';
+
+/** An answer hands the focus to "Go on", and what has the focus must be in sight. */
+function nextBottomOf(line: Element): number | null {
+  const next = document.activeElement;
+  return next !== null && line.contains(next) ? next.getBoundingClientRect().bottom + NEXT_ROOM : null;
+}
 
 export interface LineInView {
   /** Changes with every new line. */
@@ -22,31 +32,40 @@ export interface LineRefs {
   barRef: RefObject<HTMLElement | null>;
 }
 
-/** Moves the page only when the line cannot be seen whole. */
+/** Moves the page only when the line cannot be seen whole. After an answer "Go on" is always in sight. */
 export function useLineInView({ lineId, isFirst, hasLead = false, isAnswered }: LineInView): LineRefs {
   const lineRef = useRef<HTMLElement>(null);
   const barRef = useRef<HTMLElement>(null);
 
-  const show = useCallback((element: Element | null, isNew: boolean): void => {
+  const show = useCallback((element: Element | null, moment: Moment): void => {
     if (element === null) return;
     const { top, bottom } = element.getBoundingClientRect();
     const room = Number.parseFloat(getComputedStyle(element).scrollMarginBottom);
     const line = { top, bottom: bottom + room };
     const bar = barRef.current?.getBoundingClientRect() ?? { top: 0, height: 0 };
     const view = globalThis.visualViewport;
-    const viewBottom = view === null ? globalThis.innerHeight : view.offsetTop + view.height;
-    const by = scrollFor({ line, bar, scrolled: globalThis.scrollY, viewBottom, isNew });
+    const seen = view === null ? globalThis.innerHeight : view.offsetTop + view.height;
+    const isAnswer = moment === 'answered';
+    const by = scrollFor({
+      line,
+      bar,
+      scrolled: globalThis.scrollY,
+      // The field has given the focus away, so the keyboard is about to close.
+      viewBottom: isAnswer ? Math.max(seen, document.documentElement.clientHeight) : seen,
+      isNew: moment === 'new',
+      nextBottom: isAnswer ? nextBottomOf(element) : null,
+    });
     if (by === 0) return;
     const isStill = matchMedia('(prefers-reduced-motion: reduce)').matches;
     globalThis.scrollBy({ top: by, behavior: isStill ? 'auto' : 'smooth' });
   }, []);
 
   useEffect(() => {
-    if (!isFirst) show(lineRef.current, !hasLead);
+    if (!isFirst) show(lineRef.current, hasLead ? 'grown' : 'new');
   }, [lineId, isFirst, hasLead, show]);
 
   useEffect(() => {
-    if (isAnswered) show(lineRef.current, false);
+    if (isAnswered) show(lineRef.current, 'answered');
   }, [isAnswered, show]);
 
   // The keyboard comes after the line. It covers half of a phone, and the browser only looks after the field and not
@@ -61,7 +80,7 @@ export function useLineInView({ lineId, isFirst, hasLead = false, isAnswered }: 
       tallest = Math.max(tallest, heightNow());
       const isKeyboard = heightNow() < tallest - KEYBOARD_MIN;
       const form = document.activeElement?.closest('form') ?? null;
-      if (isKeyboard && lineRef.current?.contains(form) === true) show(form, false);
+      if (isKeyboard && lineRef.current?.contains(form) === true) show(form, 'grown');
     };
     view.addEventListener('resize', onResize);
     return () => view.removeEventListener('resize', onResize);

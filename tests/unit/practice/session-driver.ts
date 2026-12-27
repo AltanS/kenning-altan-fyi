@@ -98,9 +98,6 @@ export async function finish(
   return endSession({
     store,
     planner: plannerFor(store, from),
-    content: from,
-    glossLang: 'en',
-    day: started.day,
     before: started.cards,
     itemKeys: [],
     now,

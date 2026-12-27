@@ -192,14 +192,15 @@ describe('a word without a meaning in the language of the learner', () => {
       task.kind === 'flip' || task.kind === 'recall' ? [task.word.lemma] : [],
     );
     assert.deepEqual(lemmas, ['ekmek']);
-    const page = await readPlan(store, {
-      planner: plannerFor(store, content),
-      content,
-      profile: null,
-      glossLang: 'en',
-      now: NOW,
-    });
-    assert.equal(page.today.full.steps.length, queue.length);
+    const planner = plannerFor(store, content);
+    const read = () => readPlan(store, { planner, content, profile: null, glossLang: 'en', now: NOW });
+    const { steps } = (await read()).today.full;
+    assert.equal(steps.length, queue.length);
+    const itemKey = steps[0]?.itemKey ?? '';
+    await store.reviews.append(answer({ id: 'miss', itemKey, day: TODAY, rating: 'again' }));
+    await store.reviews.append(answer({ id: 'second', itemKey, day: TODAY, retry: true }));
+    const page = await read();
+    assert.equal(page.today.card.state, 'done');
     assert.equal(page.dueTomorrow.words, 1);
   });
 

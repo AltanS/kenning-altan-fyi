@@ -14,12 +14,15 @@ function moved({
   height,
   isNew = true,
   view = VIEW,
+  goOn = null,
 }: {
   scrolled: number;
   top: number;
   height: number;
   isNew?: boolean;
   view?: number;
+  /** From the start of the line to the lower edge of "Go on". */
+  goOn?: number | null;
 }) {
   const by = scrollFor({
     line: { top: top - scrolled, bottom: top + height - scrolled },
@@ -27,9 +30,17 @@ function moved({
     scrolled,
     viewBottom: view,
     isNew,
+    nextBottom: goOn === null ? null : top + goOn - scrolled,
   });
   const at = scrolled + by;
-  return { by, at, lineTop: top - at, lineBottom: top + height - at, barBottom: Math.max(0, HEAD - at) + BAR };
+  return {
+    by,
+    at,
+    goOnBottom: top + (goOn ?? 0) - at,
+    lineTop: top - at,
+    lineBottom: top + height - at,
+    barBottom: Math.max(0, HEAD - at) + BAR,
+  };
 }
 
 describe('the page while the session goes on', () => {
@@ -76,5 +87,47 @@ describe('the page while the session goes on', () => {
         }
       }
     }
+  });
+});
+
+describe('"Go on" after an answer', () => {
+  const SMALL = 640;
+  /** Where the page starts: the head of the app and the bar are above the first line. */
+  const FIRST = HEAD + BAR;
+
+  it('comes into view when four options push it below a small screen, and the picked option stays', () => {
+    // From the walk: the line starts under the bar, the second option ends 205 px into it, "Go on" 641 px.
+    const { goOnBottom, lineTop, barBottom } = moved({
+      scrolled: HEAD,
+      top: FIRST,
+      height: 740,
+      isNew: false,
+      view: SMALL,
+      goOn: 641,
+    });
+    assert.equal(goOnBottom, SMALL);
+    assert.ok(lineTop + 153 >= barBottom, 'the second option is hidden');
+  });
+
+  it('is in view wherever the line is, and nothing moves further than that needs', () => {
+    for (const view of [SMALL, VIEW]) {
+      for (const top of [FIRST, 300, 900]) {
+        for (const goOn of [200, 480, 641, 1100]) {
+          for (const scrolled of [0, 29, 90, 400, 900]) {
+            const place = { scrolled, top, height: goOn + 200, isNew: false, view };
+            const { at, goOnBottom, lineTop, barBottom } = moved({ ...place, goOn });
+            const where = JSON.stringify({ view, top, goOn, scrolled });
+            assert.ok(goOnBottom <= view, `${where}: "Go on" is below the screen`);
+            assert.ok(lineTop >= barBottom || goOnBottom === view, `${where}: more was hidden than needed`);
+            assert.ok(at === 0 || at === scrolled || at >= HEAD, `${where}: the head is cut`);
+          }
+        }
+      }
+    }
+  });
+
+  it('changes nothing while the exercise is asked', () => {
+    const place = { scrolled: 0, top: FIRST, height: 900, isNew: false, view: SMALL };
+    assert.equal(moved(place).lineTop, BAR);
   });
 });

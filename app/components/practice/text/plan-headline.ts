@@ -5,8 +5,8 @@
 import type { TFunction } from 'i18next';
 
 import { langOfKey } from '#app/lib/tutor/plan/item-key';
-import { partOf, type Today } from '#app/lib/tutor/types';
-import { countSteps, countText } from './count-text';
+import type { Today } from '#app/lib/tutor/types';
+import { countPlan, countText } from './count-text';
 import { languageName } from './language-name';
 
 export interface PlanHeadline {
@@ -23,9 +23,8 @@ export interface PlanHeadlineInput {
 
 /** The sentence at the end is only named when it is all that is left. */
 function titleOf({ today, uiLanguage, t }: PlanHeadlineInput): string {
-  const { steps } = today.full;
-  const counts = countSteps(steps.filter((step) => partOf(step) !== 'make'));
-  const lang = langOfKey(steps[0]?.itemKey ?? '');
+  const counts = countPlan(today.full);
+  const lang = langOfKey(today.full.steps[0]?.itemKey ?? '');
   const isOnlySentence = counts.words + counts.rules === 0;
   return isOnlySentence && lang !== null ?
       t('oneSentence', { language: languageName(lang, uiLanguage) })
