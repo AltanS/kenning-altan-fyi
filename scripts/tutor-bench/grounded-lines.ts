@@ -121,7 +121,7 @@ async function main(): Promise<void> {
     for (const [index, one] of questionsOf(lang).entries()) {
       const { purpose, system, messages, maxTokens, temperature } = await requestOf(lang, one);
       const move = purpose.replace('tutor:', '');
-      lines.push(JSON.stringify({ id: [move, lang, index].join(' '), move, lang, explainIn: QUESTIONS[lang].explainIn, asked: one.asked, question: one.question, system, messages, maxTokens, temperature }));
+      lines.push(JSON.stringify({ id: [move, lang, index].join(' '), move, lang, explainIn: QUESTIONS[lang].explainIn, asked: one.asked, question: one.question, anchor: one.anchor, system, messages, maxTokens, temperature }));
     }
   }
   writeFileSync(out, lines.join('\n') + '\n');
