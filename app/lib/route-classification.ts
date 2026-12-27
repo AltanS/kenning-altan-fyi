@@ -226,6 +226,7 @@ export const ROUTE_CLASSIFICATION = {
   'practice.session.tsx': { access: 'public', reason: 'A screen of the static app. It reads the device only, so there is nothing to gate.' },
   'practice.course.tsx': { access: 'public', reason: 'A screen of the static app. It reads the device only, so there is nothing to gate.' },
   'practice.course.$unitId.tsx': { access: 'public', reason: 'A screen of the static app. It reads the device only, so there is nothing to gate.' },
+  'practice.talk.free.tsx': { access: 'public', reason: 'A screen of the static app. It talks to the model that the learner chose, never to our server.' },
   'practice.talk.$sceneId.tsx': { access: 'public', reason: 'A screen of the static app. It reads the device only, so there is nothing to gate.' },
   'practice.own.new.tsx': { access: 'public', reason: 'A screen of the static app. It reads the device and talks to the account the learner brought, never to our server.' },
   'practice.own.$id.tsx': { access: 'public', reason: 'A screen of the static app. It reads the device only, so there is nothing to gate.' },

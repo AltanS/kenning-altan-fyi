@@ -130,6 +130,7 @@ export default [
     route('/practice/session', 'routes/practice.session.tsx'),
     route('/practice/course', 'routes/practice.course.tsx'),
     route('/practice/course/:unitId', 'routes/practice.course.$unitId.tsx'),
+    route('/practice/talk/free', 'routes/practice.talk.free.tsx'),
     route('/practice/talk/:sceneId', 'routes/practice.talk.$sceneId.tsx'),
     route('/practice/own/new', 'routes/practice.own.new.tsx'),
     route('/practice/own/:id', 'routes/practice.own.$id.tsx'),
