@@ -16,6 +16,7 @@ export const SONNET: TutorModel = {
   provider: 'anthropic',
   place: 'cloud',
   name: 'Anthropic',
+  maker: null,
   label: 'Claude Sonnet 5.6',
   cls: 'capable',
   family: 'claude',
@@ -26,13 +27,14 @@ export const GEMMA: TutorModel = {
   provider: 'device',
   place: 'device',
   name: null,
+  maker: null,
   label: 'Gemma 4 E4B',
   cls: 'small',
   family: 'gemma-4-e4b',
 };
 
-export function markOf({ label, name, provider, place, family, cls }: TutorModel): ModelMark {
-  return { model: label, name, provider, place, family, cls, standing: 'untested' };
+export function markOf({ label, name, maker, provider, place, family, cls }: TutorModel): ModelMark {
+  return { model: label, name, maker, provider, place, family, cls, standing: 'untested' };
 }
 
 export const okAnswer = (value: string, model = SONNET): TutorAnswer<string> => ({
@@ -59,6 +61,8 @@ const nobodyAsks = (): Promise<never> => Promise.reject(new Error('This test doe
 
 export function smallTutor({ model = SONNET, written = [], answers = [] }: SmallTutorOptions = {}) {
   const asked: (string | null)[] = [];
+  /** What the model was told of the questions before, for each question. */
+  const told: AskOptions['before'][] = [];
   const kept: TutorNoteBody[] = [];
   const now: Now = { model, arrival: null, isStoreBroken: false };
   const tutor: Tutor = {
@@ -68,6 +72,7 @@ export function smallTutor({ model = SONNET, written = [], answers = [] }: Small
     ask: (_anchor, options) => {
       const answer = answers[Math.min(asked.length, answers.length - 1)];
       asked.push(options.question);
+      told.push(options.before);
       return answer === undefined ? nobodyAsks() : answer(options);
     },
     sentenceParts: nobodyAsks,
@@ -99,5 +104,5 @@ export function smallTutor({ model = SONNET, written = [], answers = [] }: Small
     },
     FirstModelSheet: () => null,
   };
-  return { services, asked, kept, now };
+  return { services, asked, told, kept, now };
 }

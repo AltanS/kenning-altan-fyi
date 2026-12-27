@@ -15,13 +15,37 @@ import { draw, said } from './draw';
 
 const nothing = (): void => undefined;
 
-const SONNET: ModelWho = { model: 'Claude Sonnet 5.6', name: 'Anthropic', provider: 'anthropic', place: 'cloud' };
-const ROUTED: ModelWho = { ...SONNET, name: 'OpenRouter and Anthropic', provider: 'openrouter' };
-const DEVICE: ModelWho = { model: 'Gemma 4 E4B', name: null, provider: 'device', place: 'device' };
-const BROWSER: ModelWho = { model: 'Gemini Nano', name: null, provider: 'browser', place: 'browser' };
-const OLLAMA: ModelWho = { model: 'gemma4:12b-it-qat', name: 'Ollama', provider: 'ollama', place: 'this-computer' };
-const HOME: ModelWho = { model: 'Gemma 4 31B', name: '192.168.1.10', provider: 'custom', place: 'home-network' };
-const HOST: ModelWho = { model: 'qwen3.8-27b', name: 'ai.example.org', provider: 'custom', place: 'address' };
+const SONNET: ModelWho = {
+  model: 'Claude Sonnet 5.6',
+  name: 'Anthropic',
+  maker: null,
+  provider: 'anthropic',
+  place: 'cloud',
+};
+const ROUTED: ModelWho = { ...SONNET, name: 'OpenRouter', maker: 'Anthropic', provider: 'openrouter' };
+const DEVICE: ModelWho = { model: 'Gemma 4 E4B', name: null, maker: null, provider: 'device', place: 'device' };
+const BROWSER: ModelWho = { model: 'Gemini Nano', name: null, maker: null, provider: 'browser', place: 'browser' };
+const OLLAMA: ModelWho = {
+  model: 'gemma4:12b-it-qat',
+  name: 'Ollama',
+  maker: null,
+  provider: 'ollama',
+  place: 'this-computer',
+};
+const HOME: ModelWho = {
+  model: 'Gemma 4 31B',
+  name: '192.168.1.10',
+  maker: null,
+  provider: 'custom',
+  place: 'home-network',
+};
+const HOST: ModelWho = {
+  model: 'qwen3.8-27b',
+  name: 'ai.example.org',
+  maker: null,
+  provider: 'custom',
+  place: 'address',
+};
 
 const UNTESTED: InfoLine = {
   standing: 'untested',

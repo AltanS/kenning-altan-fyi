@@ -27,8 +27,8 @@ export interface Ask {
   arrival: Arrival | null;
   pause: () => void;
   goOn: () => void;
-  /** Keeps the answer as a note, and says so when that fails. */
-  keep: () => void;
+  /** Keeps an answer on the screen as a note, and says so when that fails. */
+  keep: (id: number) => void;
   /** Takes the answer off the page, with the way back in a toast. */
   drop: () => void;
   /** "Who should answer your questions?" It also opens by itself for a question that has nobody to go to. */
@@ -89,8 +89,8 @@ export function useAsk(anchor: AskAnchor, kept?: Map<string, AskRun>): Ask {
     arrival: coming,
     pause: arrival.pause,
     goOn: arrival.goOn,
-    keep: () => {
-      run.keep().catch((cause: unknown) => {
+    keep: (id) => {
+      run.keep(id).catch((cause: unknown) => {
         reportError(cause, { operation: 'tutor-keep' });
         toast.error(t('settings:writeFailed'));
       });

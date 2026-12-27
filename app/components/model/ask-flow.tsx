@@ -1,6 +1,9 @@
 /** Everything that can stand in the open box of a question. The box and the row above it are of the screen. */
 import { useTranslation } from 'react-i18next';
 
+import { UnitRow } from '#app/components/page/unit-link';
+import { useUnitTitle } from '#app/components/page/use-unit-title';
+import type { Lang } from '#app/lib/lang';
 import { AskField } from './ask-field';
 import { AskNotice, AskProblem } from './ask-problem';
 import type { AskAnchor } from './ask-run';
@@ -61,15 +64,68 @@ function WrittenAlone({ ask }: { ask: Ask }) {
   );
 }
 
+/** Our own card is the more reliable part, above all beside a small model, so the row says whose card it is. */
+function CardLink({ unitId, lang }: { unitId: string; lang: Lang }) {
+  const { t } = useTranslation('tutor');
+  const title = useUnitTitle(lang, unitId);
+  return title === null ? null : <UnitRow unitId={unitId} title={t('ask.fromCard', { title })} />;
+}
+
+/** The rule cards that the model was told about, once each. */
+function Sources({ unitIds, anchor }: { unitIds: readonly string[]; anchor: AskAnchor }) {
+  if (!hasLinks(anchor) || unitIds.length === 0) return null;
+  return (
+    <div className="mt-2 empty:hidden">
+      {[...new Set(unitIds)].map((unitId) => (
+        <CardLink key={unitId} unitId={unitId} lang={anchor.lang} />
+      ))}
+    </div>
+  );
+}
+
+/** The answers that the learner went on from. They stay where they stood, and the next question comes under them. */
+function Earlier({ ask, titleOf }: { ask: Ask; titleOf: (question: string | null) => string | undefined }) {
+  const { t } = useTranslation('tutor');
+  const { anchor } = ask.run;
+  return ask.state.before.map(({ id, question, sentences, mark, unitIds, noteId }) => (
+    <div key={id} className="mb-4 border-b pb-2">
+      <ModelAnswer
+        lang={anchor.lang}
+        question={titleOf(question)}
+        sentences={sentences}
+        who={mark}
+        info={ask.infoOf(mark)}
+        links={
+          noteId === null ?
+            <QuietButton onClick={() => ask.keep(id)}>{t('ask.keep')}</QuietButton>
+          : <KeptLinks noteId={noteId} />
+        }
+        sources={<Sources unitIds={unitIds} anchor={anchor} />}
+      />
+    </div>
+  ));
+}
+
 export function AskFlow({ ask }: { ask: Ask }) {
+  const { t } = useTranslation('tutor');
+  const standing = STANDING[ask.run.anchor.kind];
+  // A question that was a button has its own words there, and needs no title here.
+  const titleOf = (question: string | null): string | undefined =>
+    question ?? (standing === null ? undefined : t(standing));
+  return (
+    <>
+      <Earlier ask={ask} titleOf={titleOf} />
+      <Now ask={ask} titleOf={titleOf} />
+    </>
+  );
+}
+
+function Now({ ask, titleOf }: { ask: Ask; titleOf: (question: string | null) => string | undefined }) {
   const { t } = useTranslation('tutor');
   const { run, state, arrival } = ask;
   const { anchor } = run;
   const standing = STANDING[anchor.kind];
   const more = standing === null ? undefined : () => void run.more();
-  // A question that was a button has its own words there, and needs no title here.
-  const titleOf = (question: string | null): string | undefined =>
-    question ?? (standing === null ? undefined : t(standing));
   const title = (question: string | null) => {
     const text = titleOf(question);
     return text !== undefined && <Question>{text}</Question>;
@@ -127,9 +183,10 @@ export function AskFlow({ ask }: { ask: Ask }) {
           info={ask.infoOf(state.mark)}
           links={
             state.noteId === null ?
-              <DoneLinks onKeep={ask.keep} onDrop={ask.drop} onMore={more} />
+              <DoneLinks onKeep={() => ask.keep(state.id)} onDrop={ask.drop} onMore={more} />
             : <KeptLinks noteId={state.noteId} onMore={more} />
           }
+          sources={<Sources unitIds={state.unitIds} anchor={anchor} />}
         />
       );
     case 'refused':

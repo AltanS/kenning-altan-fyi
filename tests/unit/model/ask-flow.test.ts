@@ -4,7 +4,7 @@ import { describe, it } from 'node:test';
 import { createElement } from 'react';
 
 import { AskFlow } from '#app/components/model/ask-flow';
-import { createAskRun, type AskAnchor, type AskRun, type AskState } from '#app/components/model/ask-run';
+import { createAskRun, type AskAnchor, type AskRun, type AskStep, type Exchange } from '#app/components/model/ask-run';
 import { AskSlot } from '#app/components/model/ask-slot';
 import type { Arrival } from '#app/components/model/ask-waiting';
 import { TutorServicesContext } from '#app/components/model/tutor-services';
@@ -29,14 +29,18 @@ const MISS: AskAnchor = {
 const PLURAL = { kind: 'written', from: 'word-list', text: '{okul|lar|} plural', unitId: null } as const;
 
 function flow(
-  state: AskState,
-  { anchor = WORD, arrival = null }: { anchor?: AskAnchor; arrival?: Arrival | null } = {},
+  step: AskStep,
+  {
+    anchor = WORD,
+    arrival = null,
+    before = [],
+  }: { anchor?: AskAnchor; arrival?: Arrival | null; before?: Exchange[] } = {},
 ) {
   const { services } = smallTutor();
   const { tutor, notes } = services;
   const ask: Ask = {
     run: createAskRun({ anchor, tutor, notes, arrival: services.arrival, onFault: nothing }),
-    state,
+    state: { ...step, before },
     infoOf: ({ family, cls }) => tutor.infoOf({ family, cls, move: 'ask-word', lang: anchor.lang }),
     arrival,
     pause: nothing,
@@ -49,12 +53,17 @@ function flow(
   return createElement(StoreProvider, { value: createMemoryStore() }, createElement(AskFlow, { ask }));
 }
 
-const answered = (noteId: string | null, question: string | null = 'Why?'): AskState => ({
-  step: 'answer',
+const exchange = (noteId: string | null, question: string | null = 'Why?'): Exchange => ({
+  id: 1,
   question,
   mark: markOf(SONNET),
   sentences: ['One.'],
+  unitIds: [],
   noteId,
+});
+const answered = (noteId: string | null, question?: string | null): AskStep => ({
+  step: 'answer',
+  ...exchange(noteId, question),
 });
 
 describe('the box of a question', () => {
@@ -78,6 +87,17 @@ describe('the box of a question', () => {
   it('offers to keep, and then leads to the note', () => {
     assert.match(said(flow(answered(null))), /Keep Not right Ask something else$/);
     assert.match(said(flow(answered('n1'))), /Kept in your notebook\. Open it Ask something else$/);
+  });
+
+  it('leaves the answer above the field of the next question, still to be kept', () => {
+    const field: AskStep = { step: 'field', model: SONNET, draft: '' };
+    const text = said(flow(field, { before: [exchange(null)] }));
+    assert.match(
+      text,
+      /^Why\? One\. Claude Sonnet 5\.6.* Keep What you write here goes to Anthropic.* Your question about okul/,
+    );
+    assert.doesNotMatch(text, /Not right|Ask something else/);
+    assert.match(said(flow(field, { before: [exchange('n1')] })), /Kept in your notebook\. Open it What you write/);
   });
 
   it('answers without a model from the word list, and says that there could be one', () => {

@@ -50,8 +50,8 @@ describe('kept notes', () => {
   });
 
   it('marks only a sentence title with a language', () => {
-    assert.equal(noteHead({ kind: 'sentence-notes', title: 'x', from: 'de', body: null }).titleLang, 'de');
-    assert.equal(noteHead({ kind: 'explanation', title: 'x', from: 'de', body: null }).titleLang, null);
+    assert.equal(noteHead({ kind: 'sentence-notes', title: 'x', from: 'de', to: 'en', body: null }).titleLang, 'de');
+    assert.equal(noteHead({ kind: 'explanation', title: 'x', from: 'de', to: 'en', body: null }).titleLang, null);
   });
 
   it('writes the day before the month in English', () => {
