@@ -211,7 +211,7 @@
     "body": "You choose once. You can change it in Settings at any time.",
     "device": "A model on this device",
     "deviceBody": "Free. One download of {{size}}. Nothing you write leaves this device.",
-    "deviceGood": "Good for questions about words, sentences and rules.",
+    "deviceGood": "Answers questions about words, sentences and rules using our course notes. On hard grammar questions, about 15 in 100 still had a mistake in our test.",
     "deviceWeak": "Weaker in a free talk: of 100 lines in our test, {{wrong}} had a mistake and {{misfit}} sounded odd.",
     "deviceGet": "Download {{size}}",
     "account": "An account at OpenRouter",

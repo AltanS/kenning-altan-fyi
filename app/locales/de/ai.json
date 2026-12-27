@@ -211,7 +211,7 @@
     "body": "Du wählst einmal. In den Einstellungen kannst du es jederzeit ändern.",
     "device": "Ein Modell auf diesem Gerät",
     "deviceBody": "Kostenlos. Ein Download von {{size}}. Was du schreibst, bleibt auf diesem Gerät.",
-    "deviceGood": "Gut für Fragen zu Wörtern, Sätzen und Regeln.",
+    "deviceGood": "Beantwortet Fragen zu Wörtern, Sätzen und Regeln mit unseren Kursnotizen. Bei schwierigen Grammatikfragen hatten in unserem Test etwa 15 von 100 noch einen Fehler.",
     "deviceWeak": "Im freien Gespräch schwächer: Von 100 Sätzen in unserem Test hatten {{wrong}} einen Fehler, und {{misfit}} klangen seltsam.",
     "deviceGet": "{{size}} herunterladen",
     "account": "Ein Konto bei OpenRouter",

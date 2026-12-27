@@ -24,13 +24,6 @@ const STOP_NOTE_WORDS = new Set(
   ),
 );
 
-/** Question-framing words skipped only when matching against the learner's explanation language. */
-const STOP_EXPLAIN_WORDS = new Set(
-  'what why when where which how who with about from into yes no right wrong correct word sentence rule mean means use write ask answer difference between wie warum wann wo welche welcher welches wer mit auf von in ja nein richtig falsch wort satz regel bedeutet heißt heisst benutze benutzen verwende verwenden schreibe schreiben frage fragen antworte antworten unterschied zwischen'.split(
-    ' ',
-  ),
-);
-
 export type GroundedAnchor = Exclude<TutorAnchor, { kind: 'scene' | 'free' | 'week' }>;
 
 export interface GroundLine {
@@ -78,16 +71,20 @@ async function subjectOf(reading: TutorReading, anchor: GroundedAnchor, explainI
 }
 
 function conceptOfWord(lexicon: Lexicon, word: string, lang: Lang): Concept | null {
-  return lexicon.words(word, lang)[0]?.concept ?? lexicon.forms(word, lang)[0]?.concept ?? null;
+  const direct = lexicon.words(word, lang)[0]?.concept ?? null;
+  if (direct !== null) return direct;
+  const inflected = lexicon.forms(word, lang)[0]?.concept ?? null;
+  // In German, lowercase function words like "wegen" must not match capitalized noun forms like "Wegen" (der Weg).
+  if (inflected !== null && lang === 'de' && inflected.pos === 'noun' && word[0] === word[0]?.toLocaleLowerCase('de')) return null;
+  return inflected;
 }
 
-function secondaryWordKeys({ asked, lang, explainIn, lexicon, ownConceptId }: { asked: string; lang: Lang; explainIn: ExplainLang; lexicon: Lexicon | null; ownConceptId: string | null }): string[] {
-  if (lexicon === null || asked === '') return [];
-  const tokens = targetWordsOf(asked)
+function secondaryWordKeys({ text, lang, lexicon, ownConceptId }: { text: string; lang: Lang; lexicon: Lexicon | null; ownConceptId: string | null }): string[] {
+  if (lexicon === null || text === '') return [];
+  const tokens = targetWordsOf(text)
     .split(/[^\p{L}]+/u)
     .filter((token) => token.length > 1 && !STOP_NOTE_WORDS.has(token.toLocaleLowerCase('en')));
-  const explainTokens = tokens.filter((token) => !STOP_EXPLAIN_WORDS.has(token.toLocaleLowerCase('en')));
-  const found = [...tokens.map((token) => conceptOfWord(lexicon, token, lang)), ...explainTokens.map((token) => conceptOfWord(lexicon, token, explainIn))];
+  const found = tokens.map((token) => conceptOfWord(lexicon, token, lang));
   const ids = [...new Set(found.flatMap((concept) => (concept === null || concept.id === ownConceptId ? [] : [concept.id])))];
   return ids.map((id) => 'word:' + id);
 }
@@ -147,7 +144,11 @@ export async function groundQuestion(reading: TutorReading, { anchor, question, 
   };
   const notes = [...(inQuestion?.notes ?? []), ...(onScreen?.notes ?? [])];
   const forms = [...new Set([...notes, ...subject.own, ...(inQuestion?.tables ?? [])])];
-  const otherKeys = secondaryWordKeys({ asked, lang, explainIn, lexicon, ownConceptId: subject.ownConceptId });
+  const hasUnitNote = found[0] !== undefined && notesMap?.['unit:' + found[0].id]?.[explainIn] !== undefined;
+  // On a rule question with its own unit note, skip unrelated noun notes from example sentences.
+  // On a miss (empty question), look up the right answer word alongside the unit note.
+  const secondaryText = anchor.kind === 'rule' && hasUnitNote ? '' : anchor.kind === 'miss' ? anchor.right : asked;
+  const otherKeys = secondaryWordKeys({ text: secondaryText, lang, lexicon, ownConceptId: subject.ownConceptId });
   const teacherLines = teacherNoteLines({ notesMap, explainIn, ownConceptId: subject.ownConceptId, unit: found[0], otherKeys });
   return {
     lines: [...found.flatMap(linesOf), ...forms.map((text): GroundLine => ({ text, weight: WEIGHT.forms, unitId: null })), ...teacherLines],

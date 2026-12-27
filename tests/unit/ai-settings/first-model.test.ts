@@ -37,9 +37,9 @@ describe('the first model', () => {
   it('is a download on a computer, with what our test found', () => {
     const { ways, text, buttons } = sheet({ capability: FAKE_DEVICES.computer });
     assert.deepEqual(ways, ['device', 'account', 'own']);
-    assert.match(text, /Free\. One download of 3\.0 GB\. Nothing you write leaves this device\./u);
+    assert.match(text, /Free\. One download of 3\.4 GB\. Nothing you write leaves this device\./u);
     assert.match(text, /of 100 lines in our test, 5 had a mistake and 34 sounded odd/u);
-    assert.deepEqual([buttons[0], buttons[1], buttons.at(-1)], ['Download 3.0 GB', 'Sign in at OpenRouter', 'Not now']);
+    assert.deepEqual([buttons[0], buttons[1], buttons.at(-1)], ['Download 3.4 GB', 'Sign in at OpenRouter', 'Not now']);
     assert.match(text, /Your question stays on the page\./u);
   });
 

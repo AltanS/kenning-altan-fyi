@@ -45,6 +45,7 @@ export const SOURCE_CREDITS: readonly SourceCredit[] = [
     // own page for Gemma 4 has the same licence: https://ai.google.dev/gemma/docs/gemma_4_license
     id: 'deviceModel',
     credits: [
+      'Google, Gemma 4 E4B, build for graphics chips by the LiteRT community',
       'Google, Gemma 4 E4B, web build by the LiteRT community',
       'Google, Gemma 4 12B, build for graphics chips by the LiteRT community',
       'Google, Gemma 4 E2B, build for graphics chips by the LiteRT community',

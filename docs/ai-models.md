@@ -174,6 +174,31 @@ node --import tsx scripts/tutor-bench/results.ts --after <folder> --page <folder
 
 A changed prompt, row or guard has another hash, and its old results no longer count. `scripts/ai-gates/ask-hashes.ts` says which.
 
+## Grounded questions with teacher's notes, 2026-12-27
+
+To lower errors from small on-device models on grammar and word questions, we added 4,092 audited teacher's notes (all 48 course units plus all 1,011 lexicon concepts across English, German, Turkish and Spanish; 48,787 claims checked by independent reviewers, 3,175 inaccurate or misleading claims removed before export into `content/teacher-notes/`).
+
+On 120 hard trick questions (30 per language: words, sentences, rules and exercise misses), Gemma 4 E4B (`-gpu`) on a Radeon 780M (WebGPU, median 3.22 s/answer), two blind judges (mean of both judges):
+
+| Run | All (120) | en (30) | de (30) | tr (30) | es (30) |
+|---|---|---|---|---|---|
+| E4B without notes (`-web` baseline, wrong / misleading / fine) | 21.7 / 34.2 / 44.2% | - | - | - | - |
+| E4B (`-gpu`) with teacher's notes (wrong / misleading / fine) | 15.0 / 29.2 / 55.8% | 11.7 / 23.3 / 65.0% | 20.0 / 26.7 / 53.3% | 23.3 / 33.3 / 43.3% | 5.0 / 33.3 / 61.7% |
+
+Both judges agreed on 16/120 wrong answers (13.3%).
+
+## Device model windows and memory, 2026-12-27
+
+Measured in Chrome with WebGPU on Radeon 780M using `windows.mts` and `layer.mts` (testing retrieval of facts at start and middle of full-window prompts, plus abort, queue, multi-tab lock, unload and removal):
+
+| Pack | Measured max window | Peak graphics memory | Status |
+|---|---|---|---|
+| `lm-gemma-4-e4b-gpu` | 32,768 tokens (29,421 input tokens, 14 to 25 tps) | 3.82 GB | `current` (replaced `-web`) |
+| `lm-gemma-4-e4b-web` | 24,576 tokens (22,145 input tokens; broke at 32,768) | 3.30 GB | `retired` (next: `-gpu`) |
+| `lm-gemma-4-12b-gpu` | 32,768 tokens (29,425 input tokens, 10 to 11 tps) | 8.47 GB | `current` |
+
+Unloading a WebGPU model returned graphics memory to 0.02 GB above baseline.
+
 ## The model on the device, 2026-12-26
 
 Gemma 4 E4B, tier c on the graphics chip (WebGPU, 2.97 GB), tier d on the processor (4.22 GB). Nothing that a person types leaves the device. "Passed" and "failed" are the words of that time, when a use that failed was left out. The limits were those above and one more: at most 10 in 100 not shown at all.

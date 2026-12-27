@@ -10,8 +10,9 @@
  * model cards named in research/local-tutor-2026-12.md. A null is a number that nobody has measured here yet.
  * The build fails while a row that is offered has a null hash (tests/unit/packs/device-models.test.ts).
  *
- * THE PIN OF E4B HAS NOT MOVED. The bench compares the '-gpu' file with the '-web' file. Until it has a result the
- * new file is 'waiting'. Moving the pin is a change of 'standing' in two rows, and the offers follow.
+ * THE PIN OF E4B MOVED TO '-gpu' (2026-12-27): measured on Radeon 780M, '-gpu' passed every window up to 32,768
+ * tokens (29,421 input tokens, peak 3.82 GB graphics memory) while '-web' broke at 32,768 (passed up to 24,576,
+ * peak 3.30 GB). '-gpu' also scored higher on grounded questions and has full talk-scene bench coverage.
  */
 import type { Capability } from '#app/lib/ai/contracts';
 import type { ModelClass } from '#app/lib/ai/tutor/ask-table';
@@ -38,8 +39,7 @@ export interface DeviceModel {
   /**
    * The longest window that the file may be opened with. The question and the answer share it. A course needs about
    * 20,000 tokens for one part (windowTokens in own-course/estimate.ts).
-   * NOT MEASURED YET: 4,096 stands in every row until a longer window has answered from its first line here. Until then
-   * the maker says that these models are too small for a course.
+   * Rows without a long-window measurement here stay at 4,096 so the maker does not try a course on them.
    */
   mostTokens: number;
   /**
@@ -56,6 +56,7 @@ const GB = 1_000_000_000;
 
 export const DEVICE_MODELS: readonly DeviceModel[] = [
   {
+    // Measured 2026-12-27 on Radeon 780M: passed 4,096 / 16,384 / 24,576 / 32,768 tokens; peak 3.82 GB graphics memory.
     packId: 'lm-gemma-4-e4b-gpu',
     enginePackId: 'engine-litert',
     file: 'gemma-4-E4B-it-gpu.litertlm',
@@ -64,12 +65,12 @@ export const DEVICE_MODELS: readonly DeviceModel[] = [
     family: 'gemma-4-e4b',
     cls: 'small',
     bytes: 3_357_796_980,
-    memoryBytes: null,
-    mostTokens: 4096,
-    standing: 'waiting',
+    memoryBytes: 3_820_000_000,
+    mostTokens: 32_768,
+    standing: 'current',
   },
   {
-    // The file the app pins today. Measured 2026-12-27 on the Radeon 780M: 2.75 GB graphics memory at the peak.
+    // Replaced by lm-gemma-4-e4b-gpu. Measured 2026-12-27 on Radeon 780M: passed up to 24,576 tokens (3.30 GB peak), broke at 32,768.
     packId: 'lm-gemma-4-e4b-web',
     enginePackId: 'engine-litert',
     file: 'gemma-4-E4B-it-web.litertlm',
@@ -78,9 +79,10 @@ export const DEVICE_MODELS: readonly DeviceModel[] = [
     family: 'gemma-4-e4b',
     cls: 'small',
     bytes: 2_969_059_328,
-    memoryBytes: 2_745_167_872,
-    mostTokens: 4096,
-    standing: 'current',
+    memoryBytes: 3_300_000_000,
+    mostTokens: 24_576,
+    standing: 'retired',
+    next: 'lm-gemma-4-e4b-gpu',
   },
   {
     packId: 'lm-gemma-4-e4b-gguf',
@@ -96,7 +98,7 @@ export const DEVICE_MODELS: readonly DeviceModel[] = [
     standing: 'current',
   },
   {
-    // About 7.7 GB of graphics memory, from the model card. Not measured here.
+    // Measured 2026-12-27 on Radeon 780M: passed 4,096 / 16,384 / 24,576 / 32,768 tokens (29,425 input tokens); peak 8.47 GB graphics memory.
     packId: 'lm-gemma-4-12b-gpu',
     enginePackId: 'engine-litert',
     file: 'gemma-4-12B-it-gpu.litertlm',
@@ -105,8 +107,8 @@ export const DEVICE_MODELS: readonly DeviceModel[] = [
     family: 'gemma-4-12b',
     cls: 'small',
     bytes: 6_410_108_448,
-    memoryBytes: 7_700_000_000,
-    mostTokens: 4096,
+    memoryBytes: 8_470_000_000,
+    mostTokens: 32_768,
     standing: 'current',
   },
   {

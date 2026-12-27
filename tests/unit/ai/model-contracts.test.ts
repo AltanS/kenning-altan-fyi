@@ -120,8 +120,8 @@ describe('the way of asking', () => {
 
 describe('the model files of a device', () => {
   it('are offered by what the device can run', () => {
-    assert.deepEqual(offersOf('c', 32), ['lm-gemma-4-e4b-web first', 'lm-gemma-4-12b-gpu bigger']);
-    assert.deepEqual(offersOf('c', 16), ['lm-gemma-4-e4b-web first', 'lm-gemma-4-12b-gpu try']);
+    assert.deepEqual(offersOf('c', 32), ['lm-gemma-4-e4b-gpu first', 'lm-gemma-4-12b-gpu bigger']);
+    assert.deepEqual(offersOf('c', 16), ['lm-gemma-4-e4b-gpu first', 'lm-gemma-4-12b-gpu try']);
     assert.deepEqual(offersOf('d', 16), ['lm-gemma-4-e4b-gguf first']);
     assert.deepEqual(offersOf('b', 8), ['lm-gemma-4-e2b-gpu try']);
     assert.deepEqual(offersOf('a', 8), []);

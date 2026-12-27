@@ -42,7 +42,7 @@ describe('the table of model files', () => {
 
   it('offers the file first that our tests ran on', () => {
     const memoryGB = 16;
-    assert.equal(offersFor({ tier: 'c', memoryGB })[0]?.packId, 'lm-gemma-4-e4b-web');
+    assert.equal(offersFor({ tier: 'c', memoryGB })[0]?.packId, 'lm-gemma-4-e4b-gpu');
     assert.equal(offersFor({ tier: 'd', memoryGB })[0]?.packId, 'lm-gemma-4-e4b-gguf');
   });
 });

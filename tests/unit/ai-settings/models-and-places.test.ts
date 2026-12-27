@@ -12,7 +12,7 @@ import type { ConnectionView, Role } from '#app/lib/ai/model/port';
 import { fakeInfoOf, fileModel } from '../../support/fake-ai-services';
 import { fakeInfo, fakeView, NO_ROLES } from '../../support/fake-connections';
 
-const E4B = 'lm-gemma-4-e4b-web';
+const E4B = 'lm-gemma-4-e4b-gpu';
 const CLAUDE = ['claude-haiku-5-5', 'claude-opus-5-6', 'claude-sonnet-5-6'];
 const listed = (ids: readonly string[]): ListedModel[] => ids.map((id) => fakeInfo(id));
 

@@ -300,6 +300,34 @@ describe('the rules and forms behind an answer', () => {
     assert.match(port.asked[0]?.request.system ?? '', /teacher's note in the facts is verified/u);
   });
 
+  it('ignores explanation-language meta-words when picking secondary teacher notes', async () => {
+    const port = createFakeModelPort([{ text: 'It takes -e.' }]);
+    const held = await storeWith({ source: 'course', words: [word('ev', { gloss: 'house' })] });
+    const tutor = createTutor({
+      store: held,
+      content: {
+        ...CONTENT,
+        teacherNotes: async () => ({
+          ['unit:' + UNIT.id]: { en: 'Teacher\'s note on the rule "Dative":\nWhy: Use -e after front vowels.' },
+          'word:house': { en: 'Teacher\'s note on "ev":\nUse: House or home.' },
+        }),
+      },
+      port,
+      check: () => null,
+      info: ({ family, lang }) => ({ standing: 'untested', family, lang, samples: null, wrong: null, misfit: null, readBy: null }),
+      slotText: ({ key }) => key,
+      model: async () => modelOf('small'),
+      talk: { secondLook: async () => ({ state: 'no-model' }), openTalk: async () => null },
+      wishText: ({ key, values }) => key + ' ' + values.title,
+      now: () => NOW,
+    });
+    // Question contains English "house" in explainIn; on a rule with its own unit note, word:house must not be injected.
+    await tutor.ask(RULE, { question: 'How do I put house in dative?' });
+    const sent = port.asked[0]?.request.messages.at(-1)?.content ?? '';
+    assert.match(sent, /Teacher's note on the rule/u);
+    assert.doesNotMatch(sent, /Teacher's note on "ev"/u);
+  });
+
   it('speaks of no rule card when none fits, and names no source', async () => {
     const { tutor, port } = await tutorWith({ cls: 'small', script: [{ text: 'It is a house.' }] });
     const answer = await tutor.ask({ kind: 'word', lang: 'tr', lemma: 'ev', itemId: null, conceptId: null }, { question: 'Who said it first?' });

@@ -15,7 +15,8 @@ import { createFakePacks, FAKE_DEVICES, fileModel } from '../../support/fake-ai-
 import { createFakeConnections, fakeView } from '../../support/fake-connections';
 import { buttonsOf, render, textOf } from './render';
 
-const E4B = 'lm-gemma-4-e4b-web';
+const E4B = 'lm-gemma-4-e4b-gpu';
+const OLD_E4B = 'lm-gemma-4-e4b-web';
 const B12 = 'lm-gemma-4-12b-gpu';
 const E2B = 'lm-gemma-4-e2b-gpu';
 const READY: PackState = { state: 'ready', version: '1' };
@@ -84,7 +85,7 @@ describe('a row of a model file on the screen', () => {
 
   it('names the file and its size', () => {
     const here = drawn({ kind: 'here', model: modelOf(E4B), newer: null });
-    assert.match(here.text, /^This device Gemma 4 E4B, 3\.0 GB\./u);
+    assert.match(here.text, /^This device Gemma 4 E4B, 3\.4 GB\./u);
     assert.deepEqual(here.buttons, ['Remove']);
   });
 
@@ -117,7 +118,7 @@ describe('a row of a model file on the screen', () => {
   });
 
   it('offers the file that follows an old one', () => {
-    const old = drawn({ kind: 'here', model: modelOf(E4B), newer: modelOf('lm-gemma-4-e4b-gpu') });
+    const old = drawn({ kind: 'here', model: modelOf(OLD_E4B), newer: modelOf(E4B) });
     assert.match(old.text, /3\.4 GB/u);
     assert.equal(old.buttons.length, 2);
   });
