@@ -20,6 +20,8 @@ export interface AskInput {
   facts: readonly string[];
   /** A rule of the course stands in the facts. */
   hasRule: boolean;
+  /** Verified teacher's notes stand in the facts. */
+  hasTeacherNote?: boolean;
   /** null: the standing question of the move. */
   question: string | null;
   /** Earlier questions and answers about the same thing, oldest first. */

@@ -169,6 +169,7 @@ export const sentenceSchema = z.strictObject({
 /** Function words and names that are known without a concept, see SPEC 5. */
 export const functionWordsSchema = z.partialRecord(langSchema, z.array(text));
 export const namesSchema = z.array(text);
+export const teacherNotesSchema = z.record(z.string(), z.strictObject({ en: text.optional(), de: text.optional() }));
 
 export type FunctionWords = Partial<Record<Lang, string[]>>;
 

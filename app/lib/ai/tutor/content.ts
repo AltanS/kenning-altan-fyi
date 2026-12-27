@@ -3,7 +3,7 @@ import type { Lexicon } from '#app/lib/dictionary/lexicon';
 import type { ExplainLang, Lang } from '#app/lib/lang';
 import type { PersonProfile, Stored } from '#app/lib/store/ports';
 import type { PlannerStore } from '#app/lib/tutor/today/ports';
-import type { ErrorTag, Scene, Unit } from '#app/lib/tutor/types';
+import type { ErrorTag, Scene, TeacherNotesMap, Unit } from '#app/lib/tutor/types';
 
 export type TutorStore = Pick<PlannerStore, 'rows' | 'reviews' | 'cards'>;
 
@@ -14,6 +14,8 @@ export interface TutorContent {
   scenes: (lang: Lang) => Promise<readonly Scene[]>;
   /** null while the word list is not on this device. */
   lexicon: () => Promise<Lexicon | null>;
+  /** Verified teacher's notes of the course pack, keyed by "word:<conceptId>" or "unit:<unitId>". */
+  teacherNotes?: (lang: Lang) => Promise<TeacherNotesMap | null>;
 }
 
 export interface TutorReading {

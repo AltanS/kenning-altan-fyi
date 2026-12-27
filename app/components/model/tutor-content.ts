@@ -16,5 +16,6 @@ export function createTutorContent({ store, course, lexicon }: TutorContentInput
     },
     scenes: async (lang) => (await course(lang))?.scenes ?? [],
     lexicon,
+    teacherNotes: async (lang) => (await course(lang))?.teacherNotes ?? null,
   };
 }

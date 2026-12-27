@@ -33,7 +33,7 @@ export interface TutorDeps extends TutorReading, MoveDeps {
 
 /** The field of a question takes this much. */
 export const MOST_QUESTION_LETTERS = 300;
-const NO_GROUND: Grounding = { lines: [], hasRule: false };
+const NO_GROUND: Grounding = { lines: [], hasRule: false, hasTeacherNote: false };
 
 type AskAnchor = Parameters<Tutor['ask']>[0];
 
@@ -96,7 +96,7 @@ export function createTutor(deps: TutorDeps): Tutor {
     const about = isOwnCardOnly ? card.lines.filter(({ kind }) => kind === 'anchor' || kind === 'level') : card.lines;
     const lines = [...about, ...ground.lines.map(({ text, weight }) => ({ kind: 'rule' as const, text, weight }))];
     const facts = packContext({ ...card, lines }, style.contextTokens);
-    const prompt = promptFor(anchor, { style, lang, explainIn, level, facts, hasRule: ground.hasRule, question: asked, history: historyOf(before, { kind: anchor.kind, style }) });
+    const prompt = promptFor(anchor, { style, lang, explainIn, level, facts, hasRule: ground.hasRule, hasTeacherNote: ground.hasTeacherNote, question: asked, history: historyOf(before, { kind: anchor.kind, style }) });
     // "Is it el or la?": an answer may quote a form that the learner asked about.
     const known = asked === null ? facts : [...facts, asked];
     const answer = await runMove(deps, { move, model, style, prompt, lang, explainIn, facts: known, onSentence, signal });

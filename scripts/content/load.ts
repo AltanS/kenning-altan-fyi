@@ -7,12 +7,12 @@ import { readdirSync, readFileSync, statSync, existsSync } from 'node:fs';
 import { basename, dirname, join, resolve, sep } from 'node:path';
 import { z } from 'zod';
 
-import { LANGS, type Lang } from '#app/lib/lang';
+import { isLang, LANGS, type Lang } from '#app/lib/lang';
 import type { JsonValue } from '#app/lib/json';
-import type { ErrorTag, Scene, Unit } from '#app/lib/tutor/types';
+import type { ErrorTag, Scene, TeacherNotesMap, Unit } from '#app/lib/tutor/types';
 import type { Concept, Phrase, SentenceRow } from '#app/lib/dictionary/contracts';
 import {
-  conceptSchema, functionWordsSchema, namesSchema, phraseSchema, sceneSchema, sentenceSchema, tagFileSchema, unitSchema,
+  conceptSchema, functionWordsSchema, namesSchema, phraseSchema, sceneSchema, sentenceSchema, tagFileSchema, teacherNotesSchema, unitSchema,
   type FunctionWords,
 } from '../../content/schema';
 import { decisionsSchema, recordSchema, type BlindRecord, type Decision } from './blind/record';
@@ -35,6 +35,7 @@ export interface Corpus {
   /** The phrasebook, content/phrases/<topic>.json. */
   phrases: Loaded<Phrase[]>[];
   tags: Map<Lang, ErrorTag[]>;
+  teacherNotes: Map<Lang, TeacherNotesMap>;
   functionWords: FunctionWords;
   names: string[];
   /** The blind solve records and the authors' decisions, by unit or scene id. */
@@ -47,7 +48,7 @@ export function loadCorpus(path: string): Corpus {
   const target = resolve(path);
   if (!existsSync(target)) throw new Error(`No such file or directory: ${path}`);
   const corpus: Corpus = {
-    units: [], scenes: [], concepts: [], sentences: [], phrases: [], tags: new Map(), functionWords: {}, names: [], findings: [],
+    units: [], scenes: [], concepts: [], sentences: [], phrases: [], tags: new Map(), teacherNotes: new Map(), functionWords: {}, names: [], findings: [],
     records: new Map(), decisions: new Map(),
   };
   const isFile = statSync(target).isFile();
@@ -100,6 +101,11 @@ function readOne(corpus: Corpus, file: string, isTarget: boolean): void {
   }
   const loaded = { file, json, isTarget };
   // By folder, not by shape: a broken phrase must not be read as a broken concept.
+  if (basename(dirname(file)) === 'teacher-notes') {
+    const lang = name.replace(/\.json$/u, '');
+    if (!isLang(lang)) return fail(corpus, file, '', `unknown teacher-notes language: ${lang}`);
+    return readInto(corpus, file, teacherNotesSchema, json, (value) => corpus.teacherNotes.set(lang, value));
+  }
   if (basename(dirname(file)) === 'phrases') {
     return readInto(corpus, file, z.array(phraseSchema), json, (value) => corpus.phrases.push({ ...loaded, value }));
   }

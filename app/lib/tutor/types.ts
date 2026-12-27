@@ -19,7 +19,7 @@
  *   9. `why` of an item is written when the course is built and read by a person (L3-9). No model writes it at run time.
  * The content zod schema (content/schema.ts) must infer exactly these types.
  */
-import type { Both, Gloss, Lang, Marked } from '#app/lib/lang';
+import type { Both, ExplainLang, Gloss, Lang, Marked } from '#app/lib/lang';
 
 // ───────────────────────── verdicts ─────────────────────────
 
@@ -333,6 +333,9 @@ export interface Scene {
   talk?: SceneTalk;
 }
 
+/** Verified teacher's notes per word ("word:<conceptId>") or unit ("unit:<unitId>"), in each explanation language. */
+export type TeacherNotesMap = Record<string, Partial<Record<ExplainLang, string>>>;
+
 /** The content of one course pack file. */
 export interface CoursePack {
   schema: 1;
@@ -341,6 +344,7 @@ export interface CoursePack {
   units: Unit[];
   tags: ErrorTag[];
   scenes: Scene[];
+  teacherNotes?: TeacherNotesMap;
 }
 
 // ───────────────────────── the log and the cards ─────────────────────────

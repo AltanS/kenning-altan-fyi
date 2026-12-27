@@ -278,6 +278,28 @@ describe('the rules and forms behind an answer', () => {
     assert.deepEqual(answer.state === 'ok' && answer.sources, [{ unitId: UNIT.id }]);
   });
 
+  it('includes a verified teacher note for a rule when present, and adds the teacher-note rule to the prompt', async () => {
+    const port = createFakeModelPort([{ text: 'It takes "-e" for front vowels.' }]);
+    const held = await storeWith({ source: 'course', words: [word('ev', { gloss: 'house' })] });
+    const noteText = 'Teacher\'s note on the rule "Dative":\nWhy: Turkish uses -e after front vowels and -a after back vowels.';
+    const tutor = createTutor({
+      store: held,
+      content: { ...CONTENT, teacherNotes: async () => ({ ['unit:' + UNIT.id]: { en: noteText } }) },
+      port,
+      check: () => null,
+      info: ({ family, lang }) => ({ standing: 'untested', family, lang, samples: null, wrong: null, misfit: null, readBy: null }),
+      slotText: ({ key }) => key,
+      model: async () => modelOf('small'),
+      talk: { secondLook: async () => ({ state: 'no-model' }), openTalk: async () => null },
+      wishText: ({ key, values }) => key + ' ' + values.title,
+      now: () => NOW,
+    });
+    const answer = await tutor.ask(RULE, { question: 'Why -e?' });
+    assert.equal(answer.state, 'ok');
+    assert.match(port.asked[0]?.request.messages.at(-1)?.content ?? '', /Teacher's note on the rule/u);
+    assert.match(port.asked[0]?.request.system ?? '', /teacher's note in the facts is verified/u);
+  });
+
   it('speaks of no rule card when none fits, and names no source', async () => {
     const { tutor, port } = await tutorWith({ cls: 'small', script: [{ text: 'It is a house.' }] });
     const answer = await tutor.ask({ kind: 'word', lang: 'tr', lemma: 'ev', itemId: null, conceptId: null }, { question: 'Who said it first?' });

@@ -14,7 +14,7 @@ import { readPackFile } from '#app/lib/packs/read';
 import { reportError } from '#app/lib/report-error';
 import type { BankSentence, PlannerDeps, TopicWord } from '#app/lib/tutor/today/ports';
 import type { CoursePack } from '#app/lib/tutor/types';
-import { conceptSchema, phraseSchema, sceneSchema, tagSchema, unitSchema } from '../../../content/schema';
+import { conceptSchema, phraseSchema, sceneSchema, tagSchema, teacherNotesSchema, unitSchema } from '../../../content/schema';
 
 const langSchema = z.enum(LANGS);
 
@@ -35,6 +35,7 @@ const courseSchema = z.object({
   units: z.array(unitSchema),
   tags: z.array(tagSchema),
   scenes: z.array(sceneSchema),
+  teacherNotes: teacherNotesSchema.optional(),
 });
 
 const bankSchema = z.object({

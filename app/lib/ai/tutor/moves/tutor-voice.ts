@@ -13,18 +13,22 @@ export interface VoiceInput extends AskInput {
  * code and leans on them. It is not forbidden what it knows: measured, a model that may use the facts only says
  * "I do not know" to common knowledge and reads a beginner's rule more strictly than it is meant.
  */
-function groundedRules({ hasRule, lang }: AskInput): string[] {
+const TEACHER_NOTE_RULE =
+  "A teacher's note in the facts is verified. Use it when it answers the question, in plain words. If a note is about a different word or rule, ignore it. Never mention notes or facts to the learner.";
+
+function groundedRules({ hasRule, hasTeacherNote, lang }: AskInput): string[] {
   const target = LANGUAGE_NAMES[lang];
   const card = 'A rule card in the facts is the simple version for beginners. Use it where it answers the question, leave it out where it does not, and never make it stricter than it is.';
   return [
     'The facts are correct. Also answer from what you know for certain about ' + target + ', the facts need not say it.',
     'Do not invent a rule, a form or a meaning. If you are not sure, say that you are not sure.',
     ...(hasRule ? [card] : []),
+    ...(hasTeacherNote === true ? [TEACHER_NOTE_RULE] : []),
   ];
 }
 
 function rulesFor(input: AskInput): string[] {
-  const { style, lang, explainIn, level } = input;
+  const { style, lang, explainIn, level, hasTeacherNote } = input;
   const target = LANGUAGE_NAMES[lang];
   const explain = LANGUAGE_NAMES[explainIn];
   const short = [
@@ -39,6 +43,7 @@ function rulesFor(input: AskInput): string[] {
     ...short,
     'The facts are correct. Also answer from what you know for certain about ' + target + ', the facts need not say it.',
     'Do not invent a rule, a form or a meaning. If you are not sure, say that you are not sure.',
+    ...(hasTeacherNote === true ? [TEACHER_NOTE_RULE] : []),
     'Answer the question first, in the first sentence. At most 5 sentences, at most 90 words.',
     'After each ' + target + ' example give its meaning in ' + explain + ' in brackets, without quotes.',
     'Use only ' + target + ' that a native speaker would say. A simple example that is certainly right is better than a clever one.',

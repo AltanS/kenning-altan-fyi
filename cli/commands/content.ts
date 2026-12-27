@@ -217,7 +217,7 @@ async function build(path: string, flags: BuildFlags): Promise<void> {
   const broken = result.outcomes.filter((outcome) => outcome.status === 'not-run' && outcome.cause === 'missing-tool');
   if (broken.length > 0) throw new Error(`cannot build, a check cannot run: ${broken.map((outcome) => outcome.check).join(', ')}`);
   const content = eligible(corpus, result, { allowUnsolved: flags.allowUnsolved === true });
-  const built = buildContentPacks(content, corpus.tags);
+  const built = buildContentPacks(content, corpus.tags, corpus.teacherNotes);
   writeContentPacks(out, built, new Date());
   const lines = built.files.map((file) => `built    ${file.entry.id} ${file.entry.version}, ${file.entry.files[0]?.bytes ?? 0} bytes`);
   console.log([...content.left.map((line) => `left out ${line}`), ...built.withheld.map((line) => `no pack  ${line}`), ...lines].join('\n'));
