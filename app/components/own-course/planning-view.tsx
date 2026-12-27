@@ -8,7 +8,14 @@ import { WishLine } from './wish-line';
 
 const BARS = ['w-3/5', 'w-2/5', 'w-1/2'];
 
-export function PlanningView({ request, onCancel }: { request: string; onCancel: () => void }) {
+export interface PlanningViewProps {
+  request: string;
+  /** Such a model runs at home, and nobody knows how long it takes. */
+  isFree: boolean;
+  onCancel: () => void;
+}
+
+export function PlanningView({ request, isFree, onCancel }: PlanningViewProps) {
   const { t } = useTranslation('own');
   return (
     <>
@@ -16,7 +23,7 @@ export function PlanningView({ request, onCancel }: { request: string; onCancel:
       <output className="mt-6 block">
         <p className="flex items-center gap-3 text-sm text-muted-foreground">
           <Dots />
-          {t('planning')}
+          {t(isFree ? 'planningSlow' : 'planning')}
         </p>
         <div aria-hidden="true" className="mt-2 motion-safe:animate-pulse">
           {BARS.map((width) => (

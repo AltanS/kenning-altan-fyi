@@ -43,6 +43,24 @@ export function modelName(id: string): string {
   return knownName(id) ?? id;
 }
 
+/** OpenRouter passes a question on to the company of the model. By the first word of its ids. */
+const COMPANIES: ReadonlyMap<string, string> = new Map([
+  ['anthropic', 'Anthropic'],
+  ['openai', 'OpenAI'],
+  ['google', 'Google'],
+  ['mistralai', 'Mistral'],
+  ['meta-llama', 'Meta'],
+  ['qwen', 'Alibaba'],
+  ['deepseek', 'DeepSeek'],
+  ['x-ai', 'xAI'],
+  ['cohere', 'Cohere'],
+]);
+
+/** null: the id names no company, or one that we do not know. */
+export function companyOf(id: string): string | null {
+  return COMPANIES.get(id.split('/')[0] ?? '') ?? null;
+}
+
 const PROVIDER_NAMES = {
   device: null,
   browser: null,

@@ -1,8 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { createOpenRouter } from '#app/lib/own-course/worker/openrouter';
-import type { AskInput } from '#app/lib/own-course/run';
+import { createOpenRouter, type AskInput } from '#app/lib/own-course/worker/openrouter';
 
 const INPUT: AskInput = { step: 'part:1.1', model: 'a/writer', schema: { type: 'object' }, prompt: { system: 's', user: 'u' }, effort: 'medium', maxTokens: 100 };
 const OPTIONS = { key: 'sk-test', signal: new AbortController().signal };

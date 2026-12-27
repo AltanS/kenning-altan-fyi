@@ -60,6 +60,14 @@ export interface GateLinkOptions {
   openChannel: OpenChannel;
 }
 
+/** What closes each gate that is open in this page. */
+const openGates = new Set<() => void>();
+
+/** For sign-out: every key that is only in memory goes, and no gate is left that could write one back. */
+export function stopGates(): void {
+  for (const stop of openGates) stop();
+}
+
 /** One gate for one connection. It starts at the first call that needs it, and again after a crash. */
 export function linkGate({ connection, database, openChannel }: GateLinkOptions): GateLink {
   const { id: connectionId, provider, baseUrl, target } = connection;
@@ -98,13 +106,19 @@ export function linkGate({ connection, database, openChannel }: GateLinkOptions)
   function close(answer: Unanswered): void {
     channel?.stop();
     channel = null;
+    openGates.delete(stop);
     for (const { onAnswer } of asks.values()) onAnswer(answer);
     for (const onResult of checks.values()) onResult({ ok: false, problem: answer.problem });
     set(null);
   }
 
+  function stop(): void {
+    close(STOPPED);
+  }
+
   function open(): GateChannel {
     if (channel !== null) return channel;
+    openGates.add(stop);
     // A gate that was closed can still have something on its way. It is not about the gate of now.
     const mine: GateChannel = openChannel(target, {
       onEvent: (event) => {
@@ -180,6 +194,6 @@ export function linkGate({ connection, database, openChannel }: GateLinkOptions)
       }),
     check,
     ask,
-    stop: () => close(STOPPED),
+    stop,
   };
 }

@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 
 import { ExplainText } from '#app/components/practice/text/explain-text';
 import { Button } from '#app/components/ui/button';
-import { modelName } from '#app/lib/own-course/model-choice';
+import { modelName } from '#app/lib/own-course/model-names';
 import type { RunView } from '#app/lib/own-course/worker/protocol';
 import { BUTTON, MAIN_BUTTON } from './buttons';
 import { InkTextarea } from './ink-textarea';
@@ -19,7 +19,7 @@ function Reply({ run, title }: { run: RunView; title: string }) {
       <p className="mt-2 max-w-[60ch] text-lg leading-snug">
         <ExplainText text={run.reply ?? ''} lang={run.wish.lang} />
       </p>
-      <p className="mt-1 text-xs text-muted-foreground">{t('modelSays', { model: modelName(run.models.advanced) })}</p>
+      <p className="mt-1 text-xs text-muted-foreground">{t('modelSays', { model: modelName(run.models.advanced.model) })}</p>
     </div>
   );
 }
@@ -61,7 +61,7 @@ export function QuestionView({ run, onAnswer, onChange }: { run: RunView; onAnsw
           {t('changeWish')}
         </Button>
       </div>
-      <SpentLittle spentUsd={run.spentUsd} />
+      <SpentLittle run={run} />
     </>
   );
 }
@@ -77,7 +77,7 @@ export function RefusedView({ run, onChange }: { run: RunView; onChange: () => v
           {t('changeWish')}
         </Button>
       </div>
-      <SpentLittle spentUsd={run.spentUsd} />
+      <SpentLittle run={run} />
     </>
   );
 }

@@ -1,13 +1,25 @@
 /**
- * What the maker says to openrouter.ai and reads from it. Only the worker of the maker imports this: its file
- * alone may reach that host.
- *
- * No answer leaves here as text of the provider. A failure is a MakerProblem.
+ * What the first build of the maker said to openrouter.ai and read from it. THE APP DOES NOT USE IT: the maker asks
+ * through the model layer. scripts/own-course/maker-try.ts does, until the chat adapter of app/lib/ai/model/adapters/
+ * is there. Then this file goes, and listed-prices.ts with the old screens of Settings.
  */
 import { z } from 'zod';
 
-import type { Answer, AskInput, Price } from '../run';
-import type { MakerProblem } from '../problem';
+import type { Price } from '#app/lib/ai/model/port';
+import type { Prompt } from '../prompts';
+
+type Problem = 'network' | 'key-ended' | 'no-money' | 'busy' | 'model-unavailable' | 'refused' | 'unreadable' | 'stopped';
+
+export interface AskInput {
+  step: string;
+  model: string;
+  schema: z.core.JSONSchema.BaseSchema;
+  prompt: Prompt;
+  effort: 'low' | 'medium';
+  maxTokens: number;
+}
+
+export type Answer = { ok: true; text: string; usd: number } | { ok: false; problem: Problem; usd: number; retryAfterMs: number | null };
 
 const API = 'https://openrouter.ai/api/v1';
 /** The longest wait that a `Retry-After` gets. */
@@ -43,10 +55,10 @@ export interface KeyInfo {
   endsAt: string | null;
 }
 
-export type KeyAnswer = { ok: true; info: KeyInfo } | { ok: false; problem: MakerProblem };
+export type KeyAnswer = { ok: true; info: KeyInfo } | { ok: false; problem: Problem };
 
 interface Failure {
-  problem: MakerProblem;
+  problem: Problem;
   retryAfterMs: number | null;
 }
 
