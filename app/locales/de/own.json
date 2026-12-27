@@ -170,7 +170,7 @@
   "deleteTitle": "Diesen Kurs löschen?",
   "deleteBody": "Er wird von allen deinen Geräten gelöscht und kommt nicht mehr beim Üben vor. Wenn du eine Kopie behalten willst, speichere ihn vorher als Datei.",
   "deleteMade": "Er wird von allen deinen Geräten gelöscht und kommt nicht mehr beim Üben vor. Ihn neu schreiben zu lassen kostet wieder Geld. Wenn du eine Kopie behalten willst, speichere ihn vorher als Datei.",
-  "deleteShared": "Wenn du ihn geteilt hast, bleibt er öffentlich. Ziehe ihn zuerst zurück, wenn du das nicht möchtest.",
+  "deleteShared": "Wenn du ihn geteilt hast, bleibt er öffentlich. Du kannst ihn jederzeit unter Meine geteilten Kurse zurückziehen.",
   "keep": "Behalten",
   "deleted": "Der Kurs ist gelöscht.",
   "deleteFailed": "Der Kurs konnte nicht gelöscht werden. Versuch es noch einmal.",

@@ -3,10 +3,11 @@ import type { OwnSharedCourse } from './contract';
 
 export type ShareState =
   | { kind: 'none' }
-  | { kind: 'waiting'; day: string }
+  /** `isNewerHere`: this device has a newer version than the one that waits, which can take its place. */
+  | { kind: 'waiting'; day: string; isNewerHere: boolean }
   | { kind: 'public'; day: string; name: string | null }
   | { kind: 'changed'; version: number }
-  | { kind: 'new-waiting'; next: number; version: number }
+  | { kind: 'new-waiting'; next: number; version: number; isNewerHere: boolean }
   | { kind: 'refused'; reason: string | null }
   | { kind: 'withdrawn'; day: string }
   | { kind: 'taken-down'; day: string; reason: string | null };
@@ -21,7 +22,9 @@ export function sheetViewOf({ isOpen, userId, meStatus }: { isOpen: boolean; use
 }
 
 /** The send button of the row, when there is something to send. */
-export function sendActionOf({ kind }: ShareState): 'share' | 'again' | 'new' | null {
+export function sendActionOf(state: ShareState): 'share' | 'again' | 'new' | 'newer' | null {
+  if (state.kind === 'waiting' || state.kind === 'new-waiting') return state.isNewerHere ? 'newer' : null;
+  const { kind } = state;
   if (kind === 'none') return 'share';
   if (kind === 'changed') return 'new';
   return kind === 'refused' || kind === 'withdrawn' || kind === 'taken-down' ? 'again' : null;
@@ -51,9 +54,10 @@ function stateOf(own: readonly OwnSharedCourse[], localVersion: number): ShareSt
   const published = own.find((entry) => entry.state === 'public');
   const waiting = own.find((entry) => entry.state === 'waiting');
   if (waiting !== undefined) {
+    const isNewerHere = localVersion > waiting.version;
     return published === undefined ?
-        { kind: 'waiting', day: waiting.day }
-      : { kind: 'new-waiting', next: waiting.version, version: published.version };
+        { kind: 'waiting', day: waiting.day, isNewerHere }
+      : { kind: 'new-waiting', next: waiting.version, version: published.version, isNewerHere };
   }
   if (newest.state === 'refused') return { kind: 'refused', reason: newest.reason };
   if (published !== undefined) {

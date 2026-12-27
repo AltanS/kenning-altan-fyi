@@ -7,6 +7,7 @@
  */
 import { z } from 'zod';
 
+import { parseLanguageCookie } from '#app/i18n/language-prefs';
 import { parsePublicName } from '#app/lib/authorship/public-name';
 import type { JsonValue } from '#app/lib/json';
 import { OWN_COURSE_BYTES } from '#app/lib/own-course/format';
@@ -68,7 +69,7 @@ async function share(request: Request, caller: SyncCaller): Promise<Response> {
   if (!judged.ok) return refuse(judged.error, { faults: judged.faults });
 
   const { course, bytes, contentHash } = judged;
-  const outcome = await shareCourse(getRawDb(), { userId, course, publicName, bytes, contentHash, licence: COURSE_LICENCE.id });
+  const outcome = await shareCourse(getRawDb(), { userId, course, publicName, bytes, contentHash, licence: COURSE_LICENCE.id, uiLang: parseLanguageCookie(request.headers.get('cookie')) });
   if (!outcome.taken) return refuse(outcome.error);
   if (outcome.isFirstWaiting) await tellOwner(OWNER_NOTICES.waiting);
   return syncJson({ id: course.id, version: course.version, state: outcome.state } satisfies ShareAnswer);

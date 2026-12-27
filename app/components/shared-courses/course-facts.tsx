@@ -146,13 +146,14 @@ function recordInWords({ public: published, refused, takenDown, accountSince }: 
 }
 
 export function CourseFacts({ found, isBusy }: { found: CourseUnderReview; isBusy: boolean }) {
-  const { course, publicName, version, state, day, publicVersion, check, bytes, author, reason, licence } = found;
+  const { course, publicName, version, state, day, changedDay, publicVersion, check, bytes, author, reason, licence } = found;
   return (
     <dl className="mt-4 border-t">
       {course !== null && <FactsOfFile course={course} publicName={publicName} />}
       <Fact name="Version">
         {version}, {STATE_WORDS[state]} since {dayInWords(day)}
         {publicVersion !== null && `. Others see version ${publicVersion}.`}
+        {changedDay !== null && <span className="block">The author changed it on {dayInWords(changedDay)}, after it was sent.</span>}
       </Fact>
       {reason !== null && (
         <Fact name="Reason">
