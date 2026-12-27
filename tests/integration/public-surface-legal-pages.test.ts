@@ -20,7 +20,7 @@
  *   at all, and the assertion says exactly that. If a legal page ever needs
  *   one, this case is where somebody has to come and prove it serves a request
  *   with no cookie, instead of quietly shipping a page nobody can open.
- *   `_doc` has one, for the language and the toast, so it is run here.
+ *   `_doc` has one, for the language, so it is run here.
  *   Link three: both assertions above would also pass on an instance whose
  *   account gate did nothing, so the gate is run against an anonymous request
  *   and must refuse it. Without that, a green run here would prove only that
@@ -161,7 +161,7 @@ describe('the legal documents stay public', () => {
     assert.equal('middleware' in documentLayoutModule, false, `${DOCUMENT_LAYOUT_FILE} has a server middleware now. Run it here too.`);
 
     const request = new Request('https://kenning.altan.fyi/legal/imprint');
-    const answer = await documentLayoutModule.loader({
+    const answer = documentLayoutModule.loader({
       request,
       url: new URL(request.url),
       params: {},
@@ -170,7 +170,7 @@ describe('the legal documents stay public', () => {
     });
 
     // A refusal is a thrown redirect, so reaching this line is most of the claim.
-    assert.deepEqual(answer.data, { language: 'en', toast: null });
+    assert.deepEqual(answer, { language: 'en' });
   });
 
   it('is checked against a gate that is actually live', { skip: !DB_HOST ? 'DB_HOST not set' : false }, async () => {

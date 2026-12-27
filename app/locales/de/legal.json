@@ -101,7 +101,6 @@
     "s11Item1": "Ein Cookie mit der Sprache der Oberfläche. Es wird bei Ihrem ersten Besuch gesetzt und gilt ein Jahr.",
     "s11Item2": "Ein Sitzungscookie, wenn Sie sich anmelden. Es hält Sie angemeldet und läuft spätestens 400 Tage nach Ihrem letzten Besuch ab.",
     "s11Item3": "Ein Cookie, das sich 7 Tage lang merkt, ob die Seitenleiste offen ist. Es wird gesetzt, wenn Sie die Seitenleiste öffnen oder schließen.",
-    "s11Item4": "Ein Cookie, das Ihnen nach einer Passwortänderung eine einzelne Meldung zeigt.",
     "s11Body2": "Der Speicher Ihres Browsers ist kein Cookie und wird nicht mit Anfragen übertragen. Kenning nutzt ihn für die Daten aus Abschnitt 3, für die Dateien der App, der Sprachen und der Kurse, damit sie ohne Verbindung funktionieren, und für einige Einstellungen. Dazu gehören das Farbschema, die Sprache der Oberfläche, welche Pakete Sie heruntergeladen haben, die Nummern der Konten, die in diesem Browser genutzt wurden, und der Unterschied zwischen Ihrer Uhr und der Uhr unseres Servers.",
     "s12Heading": "12. Speicherort und Speicherdauer Ihrer Daten",
     "s12Body1": "Unsere Server werden von Hetzner in Deutschland innerhalb der Europäischen Union gehostet. Jede Nacht sichern wir die Datenbank bei Amazon S3 in Frankfurt. Eine Sicherung bewahren wir 7 Tage auf, und eine gelöschte Sicherung kann dort noch bis zu zwei Tage länger liegen.",

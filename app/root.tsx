@@ -22,8 +22,7 @@ import { Matomo, MatomoRouteTracker } from '#app/components/site/matomo';
  * A loader here would put server data into every document, and the app document
  * is one static file that a build writes with no request and no database. What a
  * document has to know about itself comes from `document-info.ts`, who is signed
- * in comes from `GET /api/me` after the first paint, and a toast from a server
- * action comes from `_doc.tsx`.
+ * in comes from `GET /api/me` after the first paint.
  */
 
 // The two variable body faces are self-hosted through fontsource, so the app

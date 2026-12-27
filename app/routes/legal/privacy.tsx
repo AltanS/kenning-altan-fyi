@@ -54,8 +54,7 @@ import { OPERATOR } from './operator';
  *     key gets past. `tests/unit/no-reader-reaches-a-provider.test.ts` holds it. The
  *     label is `olderAnswer` in `app/components/notebook/note-screen.tsx`.
  *   - section 11: `app/lib/shell/head-script.ts`, `app/lib/auth/session-renewal.ts`,
- *     `app/components/ui/sidebar.tsx`, `app/utils/toast.server.ts` and
- *     `STORAGE_KEYS` in `app/lib/shell/contract.ts`.
+ *     `app/components/ui/sidebar.tsx` and `STORAGE_KEYS` in `app/lib/shell/contract.ts`.
  *
  * NOT IN THIS REPO: the access log and its 15 days, CrowdSec, the backups, and
  * Matomo, which showed shortened addresses and visits of two years ago on 2026-12-26.
@@ -198,7 +197,6 @@ export function PrivacyContent() {
           <li>{t('privacy.s11Item1')}</li>
           <li>{t('privacy.s11Item2')}</li>
           <li>{t('privacy.s11Item3')}</li>
-          <li>{t('privacy.s11Item4')}</li>
         </ul>
         <P className="mt-4">{t('privacy.s11Body2')}</P>
       </section>
