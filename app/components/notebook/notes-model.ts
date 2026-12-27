@@ -67,6 +67,12 @@ export function onlySuggestion({ talk }: TutorNoteBody): Suggestion | null {
   return talk.suggestions[0] ?? null;
 }
 
+/** The rule cards behind an answer, once each. The card that the question was asked at has its own link on the page. */
+export function cardsOf({ anchor, sources = [] }: TutorNoteBody): string[] {
+  const asked = anchor.kind === 'rule' ? anchor.unitId : null;
+  return [...new Set(sources.map(({ unitId }) => unitId))].filter((unitId) => unitId !== asked);
+}
+
 /** What stands over a note and in the list. */
 export interface NoteHead {
   kindKey: string;

@@ -19,7 +19,7 @@ function input(changes: Partial<TestInput> = {}): Faked {
       prepare: async () => void calls.push('prepare'),
       translate: async ({ text }) => {
         calls.push(text);
-        return { text: text.toUpperCase(), engine: 'bergamot', role: 'first', weak: false, pivot: null, registerUnknown: false, ms: 5 };
+        return { text: text.toUpperCase(), engine: 'bergamot', weak: false, pivot: null, registerUnknown: false, ms: 5 };
       },
     },
     from: 'de',
@@ -54,7 +54,6 @@ describe('runTest', () => {
         translate: async ({ text }) => ({
           text,
           engine: 'bergamot',
-          role: 'first',
           weak: false,
           pivot: null,
           registerUnknown: false,
@@ -117,7 +116,6 @@ describe('runPairTest', () => {
           translator: {
             ...working,
             status: async () => ({ state: 'ready' }),
-            second: async () => ({ state: 'absent' }),
             prepare: async () => {
               seen.push(withBrowser ? 'with browser' : 'without browser');
               if (withBrowser) throw prepareError;

@@ -8,8 +8,6 @@ import type {
   EngineOffer,
   EngineStatus,
   EngineTable,
-  SecondAnswer,
-  SecondRequest,
   TranslationEngine,
   TranslationEngineId,
   TranslationResult,
@@ -22,7 +20,6 @@ export interface TranslatorDeps {
   engines: { browser: TranslationEngine; bergamot: TranslationEngine };
   table: EngineTable;
   tier: () => Promise<DeviceTier>;
-  second: (request: SecondRequest) => Promise<SecondAnswer>;
 }
 
 /** No engine is ready. The screen shows what is missing and offers prepare(). */
@@ -141,7 +138,7 @@ export function createTranslator(deps: TranslatorDeps): Translator {
     async translate(request): Promise<TranslationResult> {
       const { text, from, to, signal } = request;
       if (from === to) {
-        return { text, engine: 'browser', role: 'first', weak: false, pivot: null, registerUnknown: false, ms: 0 };
+        return { text, engine: 'browser', weak: false, pivot: null, registerUnknown: false, ms: 0 };
       }
       const choice = await choiceFor(from, to);
       const answers: EngineAnswer[] = [];
@@ -160,7 +157,7 @@ export function createTranslator(deps: TranslatorDeps): Translator {
           const result = await engineFor(id).translate(request);
           // Never an answer: a screen would keep it as one.
           if (isEcho(text, result.text)) throw new Error('The engine gave the text back');
-          const answered: TranslationResult = { ...result, role: 'first', weak: choice.weak.includes(id) };
+          const answered: TranslationResult = { ...result, weak: choice.weak.includes(id) };
           return offer === undefined ? answered : { ...answered, offer };
         } catch (error) {
           signal?.throwIfAborted();
@@ -172,10 +169,6 @@ export function createTranslator(deps: TranslatorDeps): Translator {
       const failure = failures.at(-1);
       if (failure !== undefined) throw failure;
       throw new TranslatorNotReady(bestStatus(answers));
-    },
-    async second(request) {
-      if (request.from === request.to) return { state: 'absent' };
-      return deps.second(request);
     },
   };
 }

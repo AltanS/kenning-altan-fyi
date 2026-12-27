@@ -57,7 +57,6 @@ export function createTestTranslator({ withBrowser }: { withBrowser: boolean }):
     engines: { browser, bergamot },
     table: ENGINE_TABLE,
     tier: async () => (await detectCapability()).tier,
-    second: async () => ({ state: 'absent' }),
   });
   return {
     translator,

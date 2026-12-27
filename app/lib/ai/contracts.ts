@@ -11,7 +11,7 @@
  *   5. Engine ids name a role, not a product, so another engine changes data and no type.
  * Changes after the engine round (design/O5/DESIGN.md, rulings L3-8 to L3-12):
  *   6. Tier 'd': a laptop without WebGPU that runs the model on processor threads.
- *   7. The second answer says why it is not there (SecondAnswer). A result knows its role and if it is weak.
+ *   7. A result knows if its engine is weak. The second answer is a move of the tutor (secondTranslation).
  *   8. 'why' is no model feature. The sentence is written when the course is built and ships in ItemBase.why.
  *   9. A sentence note is a matched part or a new example. The kept note holds the translation it was matched with.
  *  10. The gates are gone (ruling R4). What our tests say about a model is information: app/lib/ai/tutor/results.ts.
@@ -72,7 +72,7 @@ export type DetectCapability = () => Promise<Capability>;
 /**
  * 'browser': the browser's own Translator API. 'bergamot': our CPU engine, through English for a non-English pair.
  * 'direct': a model made for one pair with no middle step. No engine of this kind ships in this release (L3-11).
- * 'model': the language model, used only for a second answer.
+ * 'model': the language model. It gives no first answer, and older rows may name it.
  */
 export type TranslationEngineId = 'browser' | 'bergamot' | 'direct' | 'model';
 
@@ -126,8 +126,6 @@ export interface TranslationResult {
   offer?: EngineOffer;
   text: string;
   engine: TranslationEngineId;
-  /** 'second' carries the mark "On-device AI". A screen never guesses this from the engine id. */
-  role: 'first' | 'second';
   /** This engine is known to be weak for this pair (EngineChoice.weak), and the screen says so. */
   weak: boolean;
   /** The English middle step of a pivot answer. Shown by default for a pivot pair (ruling L2-8). */
@@ -148,34 +146,21 @@ export interface TranslationEngine {
 }
 
 export interface SecondRequest extends TranslationRequest {
-  /** The text of the first answer. A second answer with the same words comes back as 'same'. */
+  /** The text of the first answer. The tutor says when its own has the same words. */
   first: string;
 }
-
-/** The screen draws each case in another way, so none of them is null. */
-export type SecondAnswer =
-  /** `unread`: no fluent person has read what this model writes here. The screen says so. */
-  | { state: 'ok'; result: TranslationResult; unread: boolean }
-  | { state: 'same' }
-  /** The guard stopped the text. The first answer stays alone. */
-  | { state: 'refused'; failure: GuardFailure }
-  /** No model on the device, or the model is open in another tab. */
-  | { state: 'absent' };
 
 /** What the screens call. It chooses engines from the EngineTable and from what is on the device. */
 export interface Translator {
   status(from: Lang, to: Lang): Promise<EngineStatus>;
   prepare(from: Lang, to: Lang, opts?: { signal?: AbortSignal; onProgress?: (progress: number) => void }): Promise<void>;
-  /** The first answer. Always a translation engine, never the language model. */
+  /** Always a translation engine, never the language model. */
   translate(request: TranslationRequest): Promise<TranslationResult>;
-  /** A second answer from the language model. It never replaces the first one. */
-  second(request: SecondRequest): Promise<SecondAnswer>;
 }
 
-/** Engines to try in order for the first answer, and the engine of the second answer. */
+/** Engines to try in order. */
 export interface EngineChoice {
   first: TranslationEngineId[];
-  second: 'model' | null;
   /** Engines of `first` that are known to be weak for this pair. */
   weak: TranslationEngineId[];
 }

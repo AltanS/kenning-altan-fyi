@@ -1,7 +1,6 @@
 /**
  * "Explain this sentence": the model matches the parts of a sentence with the parts of its translation.
- * The wording is the one of the blind test. app/lib/ai/features/explain-sentence.ts keeps its own copy until it goes,
- * because the gate entries of the device model are bound to the text of that file.
+ * The wording is the one of the blind test.
  */
 import type { ChatMessage } from '#app/lib/ai/contracts';
 import { pairKey, type Lang, type PairKey } from '#app/lib/lang';
