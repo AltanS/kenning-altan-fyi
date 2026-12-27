@@ -1,6 +1,6 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { findPhrase } from '#app/lib/ai/features/find-phrase';
+import { findPhrase, phrasePattern } from '#app/lib/ai/features/find-phrase';
 import type { Concept, PartOfSpeech, Word } from '#app/lib/dictionary/contracts';
 import type { Lang } from '#app/lib/lang';
 
@@ -83,6 +83,25 @@ describe('findPhrase, choice', () => {
     assert.equal(find([common, rare], sentence)?.text, 'Zahnarzt');
     const other = concept({ lang: 'de', band: 3, word: word('allem') });
     assert.equal(find([other, rare], sentence)?.text, 'Zahnarzt');
+  });
+});
+
+const unlisted = (phrase: string, lang: Lang) => phrasePattern({ phrase, lang, lexicon: null });
+
+describe('phrasePattern without the word list', () => {
+  it('takes the word as written and no longer word that starts like it', () => {
+    assert.match('Mein Haus.', unlisted('das Haus', 'de'));
+    assert.doesNotMatch('Die Hausaufgabe.', unlisted('das Haus', 'de'));
+  });
+
+  it('pairs i with İ and ı with I in Turkish', () => {
+    assert.match('İyi günler.', unlisted('iyi', 'tr'));
+    assert.match('IŞIK yandı.', unlisted('ışık', 'tr'));
+    assert.doesNotMatch('Iyi.', unlisted('ışık', 'tr'));
+  });
+
+  it('refuses a phrase without a word', () => {
+    assert.throws(() => unlisted('...', 'de'), /needs a word/u);
   });
 });
 

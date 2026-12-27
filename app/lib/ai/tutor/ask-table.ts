@@ -206,7 +206,8 @@ export const MODEL_ROWS: readonly ModelRow[] = [
   { pattern: 'gemma-?4[-:]?e2b', family: 'gemma-4-e2b', cls: 'small' },
   { pattern: 'gemma-?4[-:]?e4b', family: 'gemma-4-e4b', cls: 'small' },
   { pattern: 'gemma-?4[-:]?12b', family: 'gemma-4-12b', cls: 'small' },
-  { pattern: 'gemma-?4[-:]?(?:26b|31b)', family: 'gemma-4-large', cls: 'middle' },
+  // With thinking on, its first try runs out of room before the answer (measured).
+  { pattern: 'gemma-?4[-:]?(?:26b|31b)', family: 'gemma-4-large', cls: 'middle', asks: { 'second-look': { thinking: 'off' }, corrections: { thinking: 'off' } } },
   { pattern: 'qwen3\\.5[-:]?(?:2b|4b|9b)', family: 'qwen-3.5-small', cls: 'small' },
   { pattern: 'qwen3\\.8[-:]?27b', family: 'qwen-3.8-27b', cls: 'middle' },
   { pattern: 'ministral', family: 'ministral-3', cls: 'small' },
