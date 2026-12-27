@@ -1,5 +1,6 @@
 import { useCallback } from 'react';
 
+import { courseRowId } from '#app/lib/own-course/course-row';
 import { createShelf, type ShelfCourse } from '#app/lib/own-course/shelf';
 import { toUnit } from '#app/lib/own-course/to-unit';
 import type { Store } from '#app/lib/store/ports';
@@ -9,7 +10,8 @@ import { skillKey } from '#app/lib/tutor/types';
 import { unitStates, type UnitRow } from '../course/unit-states';
 
 export type OwnCoursePage =
-  | { state: 'here'; own: ShelfCourse; rows: UnitRow[] }
+  /** `original`: the course that this one is a copy of, when it is here too. */
+  | { state: 'here'; own: ShelfCourse; rows: UnitRow[]; original: string | null }
   | { state: 'gone' }
   /** A newer version of the app wrote it. The course stays on this device. */
   | { state: 'unreadable' };
@@ -32,15 +34,23 @@ export async function readPartRows(
   }));
 }
 
+/** null for a course that is no copy, and when the other one is gone: then there is nothing to tell apart. */
+export async function readOriginal({ rows }: Pick<Store, 'rows'>, { course }: Pick<ShelfCourse, 'course'>): Promise<string | null> {
+  if (course.from === null) return null;
+  const row = await rows.documents.get(courseRowId(course.from.id));
+  return row === null ? null : course.from.id;
+}
+
 export async function readOwnCoursePage(store: Store, courseId: string): Promise<OwnCoursePage> {
   let own: ShelfCourse | null;
   try {
     own = await createShelf({ store }).get(courseId);
   } catch (cause) {
-    if (cause instanceof StoreError && cause.kind === 'course-invalid') return { state: 'unreadable' };
+    if (cause instanceof StoreError && cause.kind === 'course-newer-app') return { state: 'unreadable' };
     throw cause;
   }
-  return own === null ? { state: 'gone' } : { state: 'here', own, rows: await readPartRows(store, own) };
+  if (own === null) return { state: 'gone' };
+  return { state: 'here', own, rows: await readPartRows(store, own), original: await readOriginal(store, own) };
 }
 
 /** null while the store answers for the first time. */

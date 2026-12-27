@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 
 import { ReadExercises } from '#app/components/own-course/course-reader';
 import { exercisePlaces } from '#app/components/own-course/exercise-places';
+import { asShared } from '#app/lib/own-course/copy';
 import type { OwnItem, OwnPart } from '#app/lib/own-course/format';
 import type { ShelfCourse } from '#app/lib/own-course/shelf';
 import { reportError } from '#app/lib/report-error';
@@ -64,7 +65,7 @@ export function OwnExercises({ own, part, unit }: OwnExercisesProps) {
     );
   };
 
-  const reportOf = (item: OwnItem) => <ReportButton course={course} exercise={item} />;
+  const reportOf = (item: OwnItem) => <ReportButton course={asShared(course)} exercise={item} />;
   const slots = isByOthers(own) ? { below: reportOf } : { aside: takeOutOf };
 
   return (

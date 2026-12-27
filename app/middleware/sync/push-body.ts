@@ -17,7 +17,7 @@ import { z } from 'zod';
 
 import type { JsonObject, JsonValue } from '#app/lib/json';
 import { EXPLAIN_LANGS, LANGS } from '#app/lib/lang';
-import { courseOriginSchema, courseRowRefusal } from '#app/lib/own-course/course-row';
+import { courseRowRefusal } from '#app/lib/own-course/course-row';
 import {
   ROW_BYTES,
   SYNC_COLLECTIONS,
@@ -45,6 +45,9 @@ const day = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 
 /** Any JSON. It came out of `JSON.parse`, so only its absence can be wrong. */
 const anyJson = z.custom<JsonValue>((value) => value !== undefined);
+
+/** A JSON object: not null, not a list, not a bare value. */
+const jsonObject = z.custom<JsonObject>((value) => value instanceof Object && !Array.isArray(value));
 
 const event = { itemKey: z.string(), at: z.number(), day: z.number(), deviceId: z.string() };
 
@@ -122,7 +125,9 @@ const payloadSchemas = {
     body: anyJson.nullable(),
     entryId: z.string().optional(),
     model: z.string().optional(),
-    origin: courseOriginSchema.optional(),
+    // What it says is judged with the course (courseRowRefusal), because a newer app can know other places.
+    origin: jsonObject.optional(),
+    before: z.array(z.string()).optional(),
   }),
   profile: z.discriminatedUnion('kind', [languageProfile, personProfile]),
   items: z.object({
@@ -172,9 +177,6 @@ const envelopeSchema = z.object({
 
 export type PushEnvelope = z.infer<typeof envelopeSchema>;
 type SentRow = PushEnvelope['rows'][number];
-
-/** A JSON object: not null, not a list, not a bare value. */
-const jsonObject = z.custom<JsonObject>((value) => value instanceof Object && !Array.isArray(value));
 
 const deviceId = z.string().min(1).max(SYNC_LIMITS.deviceIdChars);
 const lamport = z.int().min(0).max(SYNC_LIMITS.lamportMax);

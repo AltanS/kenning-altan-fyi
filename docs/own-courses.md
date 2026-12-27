@@ -39,12 +39,20 @@ The app stays local-first: our server never calls a model and never sees the wis
 | The port for the screens: list, get, save, replace, remove, parts | `app/lib/own-course/shelf.ts` |
 | One course as a file | `app/lib/own-course/course-file.ts` |
 | Which of two versions wins | `app/lib/store/course-versions.ts` |
+| What becomes a copy, and what the copy is | `app/lib/store/kept-course.ts`, `app/lib/own-course/copy.ts` |
 | The key and the run of the maker | `app/lib/store/maker-store.ts`, `maker-keys.ts` |
 
 - The row id is `own-course:<course id>`, so a course that is added twice is one row. Beside the course the row says where it came from (`origin`): `made`, `pasted`, `file`, or `community` with the version that was added.
 - The check runs at every door: a save, a push on the server, a pull, an import file, and a row that an older build has set aside. A save throws `course-invalid` or `course-too-large`. A pull sets the row aside with its text, an import counts it, and the server names it in `rejected`.
 - **The higher `version` wins, not the clock.** Of the same version the later stamp wins. Deleting follows the stamp, like every other row, so a course that was deleted can be added again in an older version. The devices decide this. The server keeps the row with the greater stamp, as it does for all rows. When an old version has replaced a newer one there, the next sync of a device that holds the newer one puts it back.
-- **No copy is kept of the version that loses.** `seen` and `over` work for notes and list items only. When two devices both write version 3 without knowing of each other, one of the two is gone.
+- **The version that loses is kept as a copy.** Two devices can both write version 3 without knowing of each other. One keeps the place and the answers. The other one becomes a course of its own, with a new id, version 1, and a `from` that names the old id and version. The new id is made out of the old one and the content, and the stamp is the one of the row that lost. So every device makes the same copy, once, and a copy that was deleted stays deleted.
+  - No copy is made when nothing is lost: both say the same (`version`, `from` and `madeBy.how` do not count), the winner was made from the loser, or the loser is an older version that stands in the community as it is.
+  - "Made from" is the field `before` of the row: the names of the contents that this version was made from, the newest first, at most 40. `shelf.replace` writes it. Past the 40, or without the field, a copy is made. One too many can be deleted, a lost course cannot be brought back.
+  - It works at every door: two devices that sync, two tabs, an export file, one course as a file, the community, and what is left over from another account. A pasted course always has a new id. When a file or the community has the same number, the course that is here keeps the place, and the one that comes in is the copy.
+  - The learner is told: a file and the community say it at once, the list in Practice says "Copy", and the page of the copy leads to the other one and says that the answers until now count there. The copy starts with an empty calendar.
+  - The list of the community knows only numbers, so it says "On this device" also when the same version here has other content. The page of the course says it right.
+  - `from` does not count for the 60 KB, so the copy of the largest course still fits. Sharing counts it.
+- **A course of a newer app** (a higher `schema` with a valid id and version) is kept, synced, exported and imported as it is, and nothing of it is judged but its id. It wins over every version in an older form, whatever the numbers and the stamps say, and nothing older is written over it. The screens say that the course needs a newer version of Kenning. This build cannot make a copy of such a course, the newer app on the devices that wrote it can. So a new form has to go on writing `before`, and a new kind of `origin` needs a higher `schema`.
 - A learner who changes a course of somebody else has to get a new course id. With the same id, their version 2 and the version 2 of the author are the same number.
 
 ### What happens to the answers
@@ -65,7 +73,7 @@ The app stays local-first: our server never calls a model and never sees the wis
 6. **Anyone can report** a course or one exercise, also without an account. The owner sees reports on the same page as the waiting courses.
 7. **The author can take it back** at any time. Copies on devices stay. When an account is deleted, its shared courses go too.
 8. **Licence:** open, a question for the owner. The review recommends CC0.
-9. **On the shelf:** the same id and version with other content is a copy, with a new id and a `from` that names the old one. A course of a higher `schema` than the build knows is kept as it is, and the screen says "update the app".
+9. **On the shelf:** the same id and version with other content is a copy, with a new id and a `from` that names the old one. A course of a higher `schema` than the build knows is kept as it is, and the screen says that it needs a newer version of the app. Both are described in "On the device".
 
 ## The steps of one course
 

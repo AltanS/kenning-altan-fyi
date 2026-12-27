@@ -10,6 +10,7 @@ import { reportError } from '#app/lib/report-error';
 import { DAY_MS, type Card, type FoldCard, type ReviewEvent } from '#app/lib/tutor/types';
 import { unconfirmedClock, type Clock } from './clock';
 import { assertCourseFits } from './course-versions';
+import { keptCourse } from './kept-course';
 import { keptText, seenBefore } from './kept-text';
 import { parseKv, parseOwner, type KvKey } from './kv-values';
 import {
@@ -196,8 +197,12 @@ interface Replaced<C extends RowCollection> {
 }
 
 function keepLoser<C extends RowCollection>({ memory, name, winner, loser }: Replaced<C>): void {
-  const kept = loser === undefined ? null : keptText({ collection: name, winner, loser });
+  if (loser === undefined) return;
+  const kept = keptText({ collection: name, winner, loser });
   if (kept !== null && !memory.tables.notes.has(kept.id)) memory.tables.notes.set(kept.id, kept);
+  const table: Tables[C] = memory.tables[name];
+  const copy = keptCourse({ winner, loser });
+  if (copy !== null && !table.has(copy.id)) table.set(copy.id, copy);
 }
 
 /** Pruned entries leave no tombstone: they are old, the reader did not delete them. */

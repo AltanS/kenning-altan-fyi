@@ -17,12 +17,14 @@ const ORIGINS = { run: 'made', paste: 'pasted', file: 'file' } as const satisfie
 
 export function createSaveMade(shelf: Pick<Shelf, 'get' | 'save' | 'replace'>): SaveMade {
   return async (course) => {
-    const saved = await shelf.save({ course, origin: { from: ORIGINS[course.madeBy.how] } });
-    if (saved === 'added') return;
-    // Also for a course by hand: it still comes from where it came from.
-    if (saved === 'older-version-here') return shelf.replace({ course });
     const here = await shelf.get(course.id);
-    const joined = here === null ? null : withNewParts(here.course, course);
+    if (here === null) {
+      await shelf.save({ course, origin: { from: ORIGINS[course.madeBy.how] } });
+      return;
+    }
+    // Also for a course by hand: it still comes from where it came from.
+    if (here.course.version < course.version) return shelf.replace({ course });
+    const joined = withNewParts(here.course, course);
     if (joined !== null) await shelf.replace({ course: joined });
   };
 }

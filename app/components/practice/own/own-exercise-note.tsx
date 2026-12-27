@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
 
+import { asShared } from '#app/lib/own-course/copy';
 import type { ShelfCourse } from '#app/lib/own-course/shelf';
 import { ownPartOf } from '#app/lib/tutor/plan/item-key';
 import { TextButton } from '../ui/text-link';
@@ -26,7 +27,7 @@ export function OwnExerciseNote({ own, task, hide }: OwnExerciseNoteProps) {
   const part = course.parts.find(({ id }) => id === partId);
   const exercise = part?.items.find(({ id }) => id === itemId);
   if (part === undefined || exercise === undefined) return null;
-  if (isByOthers(own)) return <ReportButton course={course} exercise={exercise} />;
+  if (isByOthers(own)) return <ReportButton course={asShared(course)} exercise={exercise} />;
   return (
     <TextButton onClick={() => void takeOut({ courseId: course.id, partId: part.id, itemId }, hide())}>
       {t('exerciseWrong')}

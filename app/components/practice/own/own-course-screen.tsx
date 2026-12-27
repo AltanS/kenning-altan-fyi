@@ -5,6 +5,7 @@ import { late } from '#app/components/late';
 import { Link } from '#app/components/link';
 import { CourseClaims } from '#app/components/own-course/course-claims';
 import { Button } from '#app/components/ui/button';
+import { asShared } from '#app/lib/own-course/copy';
 import { toCourseFile } from '#app/lib/own-course/course-file';
 import type { ShelfCourse } from '#app/lib/own-course/shelf';
 import { sharedCoursePath } from '#app/lib/shared-courses/paths';
@@ -18,7 +19,7 @@ import { CourseRow, ROW_BUTTON } from './course-row';
 import { DeleteCourse } from './delete-course';
 import { CourseIsNotHere } from './no-course';
 import { isByOthers } from './own-courses';
-import { ownDialoguePath } from './paths';
+import { ownCoursePath, ownDialoguePath } from './paths';
 import { ReportButton } from './report-exercise';
 import { saveFile } from './save-file';
 import { useOwnCourse } from './use-own-course';
@@ -72,14 +73,29 @@ function ThisCourse({ own }: { own: ShelfCourse }) {
         </CourseRow>
         <DeleteCourse own={own} />
       </div>
-      {isByOthers(own) && <ReportButton className="mt-3" course={course} exercise={null} />}
+      {isByOthers(own) && <ReportButton className="mt-3" course={asShared(course)} exercise={null} />}
     </Section>
   );
 }
 
-function CoursePage({ own, rows }: { own: ShelfCourse; rows: readonly UnitRow[] }) {
+const LINK = 'mt-1 inline-flex min-h-11 items-center text-sm underline underline-offset-4 hover:no-underline';
+
+/** Without this line a learner finds one course twice, and an empty calendar in the one that was opened. */
+function CopyNote({ original }: { original: string }) {
+  const { t } = useTranslation('own');
+  return (
+    <div className="mt-5 border-y py-3.5 text-sm">
+      <p className="max-w-[60ch]">{t('copyBody')}</p>
+      <Link to={ownCoursePath(original)} className={LINK}>
+        {t('copyOther')}
+      </Link>
+    </div>
+  );
+}
+
+function CoursePage({ own, rows, original }: { own: ShelfCourse; rows: readonly UnitRow[]; original: string | null }) {
   const { t } = useTranslation(['course', 'own']);
-  const { id, title, goal, lang, explainIn, rough } = own.course;
+  const { title, goal, lang, explainIn, rough } = own.course;
   const isMadeHere = own.origin.from === 'made' || own.origin.from === 'pasted';
   return (
     <>
@@ -92,13 +108,11 @@ function CoursePage({ own, rows }: { own: ShelfCourse; rows: readonly UnitRow[] 
       <CourseClaims course={own.course} isMadeHere={isMadeHere} readBy={isMadeHere ? null : undefined} rough={rough} />
       {/* A tap, and no question to the server from here: nobody is told which courses a learner opens. */}
       {isByOthers(own) && (
-        <Link
-          to={sharedCoursePath(id)}
-          className="mt-1 inline-flex min-h-11 items-center text-sm underline underline-offset-4 hover:no-underline"
-        >
+        <Link to={sharedCoursePath(asShared(own.course).id)} className={LINK}>
           {t('own:lookForNew')}
         </Link>
       )}
+      {original !== null && <CopyNote original={original} />}
       <Parts own={own} rows={rows} />
       <Talk own={own} />
       <ThisCourse own={own} />
@@ -111,7 +125,7 @@ export function OwnCourseScreen({ courseId }: { courseId: string }) {
   return (
     <div className="mx-auto w-full max-w-[42rem]">
       {page?.state === 'here' ?
-        <CoursePage own={page.own} rows={page.rows} />
+        <CoursePage own={page.own} rows={page.rows} original={page.original} />
       : <CourseIsNotHere page={page} />}
     </div>
   );

@@ -60,17 +60,17 @@ function word(lemma: string, more: Partial<LearnerItem> = {}): LearnerItem {
 const entry: EntryRow = { id: 'h:1', day: '2026-12-25', at: NOW - DAY_MS, query: 'Der Hund schläft.', from: 'de', to: 'en', headwordId: null, translation: 'The dog sleeps.' };
 const opened = word('Hund', { entryId: entry.id, context: 'Der Hund schläft.', contextGloss: 'The dog sleeps.' });
 
-async function plan(content: FakeContent, more: Partial<PlannerDeps> = {}) {
+async function plan(content: FakeContent, { now = NOW, ...more }: Partial<PlannerDeps> & { now?: number } = {}) {
   const planner = createPlanner({
     store: fakeStore({ ...content, profile: content.profile ?? [person, profile('own')] }),
-    buildTime: NOW - DAY_MS,
+    buildTime: now - DAY_MS,
     course: async () => pack,
     topicWords: async () => [{ conceptId: 'first.yes', topic: 'first words' }],
     lemmaOf: async () => null,
     bankSentences: async () => [],
     ...more,
   });
-  return { planner, today: await planner.planToday(NOW) };
+  return { planner, today: await planner.planToday(now) };
 }
 
 const keysOf = (today: Today): string[] => today.full.steps.map((step) => step.itemKey);
@@ -112,6 +112,14 @@ describe('plan of today, own words only', () => {
     const favorite = { id: 'f', headwordId: null, senseId: null, lemma: 'Alt', translationSnapshot: '', from: 'de', to: 'en' } as const;
     assert.ok(keysOf((await plan({ items: [old], favorites: [favorite] })).today).length > 0);
     assert.deepEqual(keysOf((await plan({ items: [word('Neu')], profile: [{ ...person, lookupsIn: false }, profile('own')] })).today), []);
+  });
+
+  it('drops an old lookup between two learning days, and never in the middle of one', async () => {
+    const early = word('Früh', { lastLookupAt: new Date(2026, 10, 25, 4, 30).getTime() });
+    const isPlanned = async (...time: [day: number, hour: number, minute: number]): Promise<boolean> =>
+      keysOf((await plan({ items: [early] }, { now: new Date(2026, 11, ...time).getTime() })).today).length > 0;
+    assert.deepEqual([await isPlanned(25, 4, 0), await isPlanned(25, 12, 0), await isPlanned(26, 3, 59)], [true, true, true], 'the 30th day after it');
+    assert.equal(await isPlanned(26, 4, 0), false);
   });
 
   it('never plans a word that was left out', async () => {

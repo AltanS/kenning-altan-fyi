@@ -9,12 +9,13 @@ import { readCourse } from '#app/lib/own-course/course-row';
 import type { ItemDraft } from '#app/lib/own-course/draft';
 import type { OwnCourse, OwnItem, OwnPart } from '#app/lib/own-course/format';
 
-/** The course, or null when it must not be put on the shelf. */
-export function readSharedCourse(sent: JsonValue): OwnCourse | null {
+/** `bad-course`: it must not be put on the shelf. `newer-app`: only a newer version of the app can read it. */
+export type SharedRefusal = 'bad-course' | 'newer-app';
+
+export function readSharedCourse(sent: JsonValue): { ok: true; course: OwnCourse } | { ok: false; problem: SharedRefusal } {
   const read = readCourse(sent);
-  if (!read.ok) return null;
-  const { course } = read;
-  return passesExercises(course) ? course : null;
+  if (read.ok) return passesExercises(read.course) ? read : { ok: false, problem: 'bad-course' };
+  return { ok: false, problem: read.refusal === 'newer-app' ? 'newer-app' : 'bad-course' };
 }
 
 function passesExercises({ parts, lang, explainIn }: OwnCourse): boolean {

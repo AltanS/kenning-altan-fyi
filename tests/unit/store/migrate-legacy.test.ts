@@ -1,6 +1,6 @@
 /** The rows of the old build come over, every one of them, at every start, and the old database stays as it is. */
 import 'fake-indexeddb/auto';
-import { beforeEach, describe, it } from 'node:test';
+import { beforeEach, describe, it, type TestContext } from 'node:test';
 import assert from 'node:assert/strict';
 
 import {
@@ -438,6 +438,67 @@ describe('whose rows they are', () => {
     await beside.store.rows.lists.remove('Of whom');
     await page().store.rows.lists.list();
     assert.deepEqual(await listsBeside(), [], 'a row that was copied is not copied again');
+  });
+});
+
+/** What waits its turn. Making a database is an upgrade, and the browser lets one page at a time do that. */
+function upgradesAsked(context: TestContext): string[] {
+  const asked: string[] = [];
+  const open = indexedDB.open.bind(indexedDB);
+  context.mock.method(indexedDB, 'open', (database: string, version?: number) => {
+    const request = open(database, version);
+    request.addEventListener('upgradeneeded', () => asked.push(database));
+    return request;
+  });
+  return asked;
+}
+
+describe('many pages that start at the same time', () => {
+  it('never make the old database only to see that there is none', async (context) => {
+    await start().store.rows.lists.list();
+    const asked = upgradesAsked(context);
+    const pages = Array.from({ length: 30 }, () => start());
+    await Promise.all(pages.map(({ store }) => store.rows.lists.list()));
+    assert.deepEqual(asked, [], 'each would wait for all the others, and after five seconds say that words are missing');
+    assert.equal(pages.some(({ oldWords }) => oldWords.hasFailed()), false);
+  });
+
+  it('do not make one to see whether other accounts have words here either', async (context) => {
+    account = { userId: 4, pause: null };
+    await inOldTabList('Of the account');
+    const asked = upgradesAsked(context);
+    assert.equal((await start().store.rows.lists.list()).length, 1);
+    assert.deepEqual(asked, [name]);
+  });
+
+  it('copy the old words when the old database answers late, and then say no longer that they are missing', { timeout: 20_000 }, async (context) => {
+    await inOldTabList('Slow');
+    const errors = context.mock.method(console, 'error', () => undefined);
+    const tab = await opened(indexedDB.open(OLD_DATABASE));
+    // It waits for the tab, and every page that asks later waits for it.
+    const upgrade = indexedDB.open(OLD_DATABASE, tab.version + 1);
+    context.mock.timers.enable({ apis: ['setTimeout'] });
+    const { store, oldWords } = start();
+    const heard: boolean[] = [];
+    const hasCome = new Promise<void>((resolve) => {
+      oldWords.subscribe(() => {
+        heard.push(oldWords.hasFailed());
+        if (!oldWords.hasFailed()) resolve();
+      });
+    });
+
+    const lists = store.rows.lists.list();
+    for (let turn = 0; turn < 50; turn += 1) await new Promise((resolve) => setImmediate(resolve));
+    context.mock.timers.tick(5000);
+    assert.deepEqual(await lists, [], 'the page does not wait for ever');
+    assert.deepEqual(heard, [true]);
+    assert.equal(errors.mock.callCount(), 1);
+
+    upgrade.addEventListener('success', () => upgrade.result.close());
+    tab.close();
+    await hasCome;
+    assert.deepEqual((await store.rows.lists.list()).map((row) => row.name), ['Slow']);
+    assert.deepEqual(heard, [true, false]);
   });
 });
 

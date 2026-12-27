@@ -24,11 +24,12 @@ import { fillLanguages } from './item-languages';
 import { holdsText, keepTexts, keptText, type KeptNote } from './kept-text';
 import { parseKv } from './kv-values';
 import type { OldText } from './legacy-file';
-import { addEvents } from './merge-rows';
+import { isSameCourseRow, keptCourse } from './kept-course';
+import { addEvents, mergeRows } from './merge-rows';
 import { tablesOf } from './old-rows';
 import type { RowCollection } from './ports';
 import { isPossible, isPossibleEvent } from './possible-time';
-import { countForReader, wordOf, wordsOf, type ReaderCounts, type RowOf } from './reader-counts';
+import { countForReader, isCourse, wordOf, wordsOf, type ReaderCounts, type RowOf } from './reader-counts';
 import { eventSchema, isReadableRow } from './row-schemas';
 import { isSameValue } from './same-value';
 import {
@@ -171,9 +172,13 @@ export async function writeFileRows({ db, clock, fold, file }: WriteFileRows): P
   const taken: RowOf[] = [];
   const stayed: RowOf[] = [];
   const kept: KeptNote[] = [];
+  const copies: LiveRow<AnyRow>[] = [];
   let newerHere = 0;
   let noPlace = 0;
-  for (const [collection, incoming] of file.rows) {
+
+  /** Returns the courses that get no place of their own, as copies. */
+  const take = async (collection: RowCollection, incoming: readonly LiveRow<AnyRow>[]): Promise<LiveRow<AnyRow>[]> => {
+    const beside: LiveRow<AnyRow>[] = [];
     const table = db.synced(collection);
     const newest = newestOfEach(incoming);
     const mine = await table.bulkGet(newest.map((row) => row.id));
@@ -189,6 +194,10 @@ export async function writeFileRows({ db, clock, fold, file }: WriteFileRows): P
         continue;
       }
       const verdict = judge({ collection, row, current, edit });
+      if (verdict.kind === 'beside') {
+        beside.push(verdict.row);
+        continue;
+      }
       if (verdict.kind === 'newer-here') newerHere += 1;
       if (verdict.kind !== 'take') {
         stayed.push({ collection, row });
@@ -196,12 +205,23 @@ export async function writeFileRows({ db, clock, fold, file }: WriteFileRows): P
       }
       taken.push({ collection, row });
       written.push(verdict.row);
-      const text = current === undefined ? null : keptText({ collection, winner: verdict.row, loser: current });
+      if (current === undefined) continue;
+      const text = keptText({ collection, winner: verdict.row, loser: current });
       if (text !== null) kept.push(text);
+      const copy = keptCourse({ winner: verdict.row, loser: current });
+      if (copy !== null) copies.push(copy);
     }
     await table.bulkPut(written);
+    return beside;
+  };
+
+  for (const [collection, incoming] of file.rows) {
+    const beside = await take(collection, incoming);
+    // A copy is new here, or the reader has it already, so it is judged like every row of the file.
+    if (beside.length > 0) await take(collection, beside);
   }
   await keepTexts(db, kept);
+  await mergeRows({ db, clock, collection: 'documents', rows: copies, from: 'copy' });
   // The log is insert-only, so an answer that is here already stays as it is.
   const fresh = await addEvents({ db, clock, fold, events: file.reviews });
   await addTallies({ db, tallies: file.tallies });
@@ -229,12 +249,16 @@ function newestOfEach(rows: readonly LiveRow<AnyRow>[]): LiveRow<AnyRow>[] {
   const newest = new Map<string, LiveRow<AnyRow>>();
   for (const row of rows) {
     const seen = newest.get(row.id);
-    if (seen === undefined || isNewerRow(row, seen)) newest.set(row.id, row);
+    const [winner, loser] = seen === undefined || isNewerRow(row, seen) ? [row, seen] : [seen, row];
+    newest.set(winner.id, winner);
+    const copy = loser === undefined ? null : keptCourse({ winner, loser });
+    if (copy !== null && !newest.has(copy.id)) newest.set(copy.id, copy);
   }
   return [...newest.values()];
 }
 
-type Verdict = { kind: 'take'; row: LiveRow<AnyRow> } | { kind: 'same' } | { kind: 'newer-here' };
+/** 'beside': a course that comes in as a copy, because the one here keeps its place. */
+type Verdict = { kind: 'take' | 'beside'; row: LiveRow<AnyRow> } | { kind: 'same' } | { kind: 'newer-here' };
 
 interface Judge {
   collection: RowCollection;
@@ -250,10 +274,18 @@ function judge({ collection, row, current, edit }: Judge): Verdict {
   if (current === undefined) return { kind: 'take', row: fromFile };
   if (!isLive(current)) return { kind: 'take', row: editedRow({ row: contentOf(row), current, edit, seen }) };
   if (isSameValue(new Map(Object.entries(contentOf(row)).toSorted()), new Map(Object.entries(contentOf(current)).toSorted()))) return { kind: 'same' };
+  if (isCourse(row) && versionLead(row, current) <= 0) return judgeCourse({ row, current });
   if (!isNewerRow(row, current)) return { kind: 'newer-here' };
   // A newer version of a course can stand in the file under an older stamp. It has to win on the server too.
   if (versionLead(row, current) > 0) return { kind: 'take', row: editedRow({ row: contentOf(row), current, edit, seen }) };
   return { kind: 'take', row: current.local === undefined ? fromFile : { ...fromFile, local: current.local } };
+}
+
+/** The file has no newer version than this device, so the course here stays where it is, whatever the stamps say. */
+function judgeCourse({ row, current }: { row: LiveRow<AnyRow>; current: LiveRow<AnyRow> }): Verdict {
+  const copy = keptCourse({ winner: current, loser: row });
+  if (copy !== null) return { kind: 'beside', row: copy };
+  return isSameCourseRow(row, current) ? { kind: 'same' } : { kind: 'newer-here' };
 }
 
 /** The row without its stamp and without the text that never leaves this device. */

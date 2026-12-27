@@ -12,7 +12,7 @@
  * Dexie is imported only inside app/lib/store/. Every other module sees these ports.
  * Tests use the in-memory implementation app/lib/store/memory.ts, which the store owner ships with the real one.
  */
-import type { JsonValue } from '#app/lib/json';
+import type { JsonObject, JsonValue } from '#app/lib/json';
 import type { DeviceTier, TranslationEngineId } from '#app/lib/ai/contracts';
 import type { ExplainLang, Lang } from '#app/lib/lang';
 import type { CourseOrigin } from '#app/lib/own-course/course-row';
@@ -164,8 +164,13 @@ export interface DocumentRow {
    * null: a question without an answer.
    */
   body: JsonValue | null;
-  /** On an own course, and only there. The screens use app/lib/own-course/shelf.ts and never write such a row themselves. */
-  origin?: CourseOrigin;
+  /**
+   * On an own course, and only there: a `CourseOrigin`, or on a course of a newer app what that app knows. The
+   * screens use app/lib/own-course/shelf.ts and never write such a row themselves.
+   */
+  origin?: CourseOrigin | JsonObject;
+  /** On an own course: the names of the contents that this version was made from (own-course/copy.ts), the newest first. */
+  before?: string[];
   entryId?: string;
   /** The model id, on text that a model wrote. */
   model?: string;
