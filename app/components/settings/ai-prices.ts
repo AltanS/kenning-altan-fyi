@@ -17,7 +17,7 @@ export type ModelPrice =
 
 function usdFor(role: Role, price: Price): number {
   if (role === 'tutor') return QUESTIONS * (QUESTION_TOKENS.input * price.prompt + QUESTION_TOKENS.output * price.completion);
-  const guess = guessPrice({ advanced: price, fast: price });
+  const guess = guessPrice({ advanced: price, fast: price }, 'course');
   if (guess === null) throw new Error('A price gave no guess.');
   return role === 'advanced' ? guess.writerUsd : guess.checkerUsd;
 }

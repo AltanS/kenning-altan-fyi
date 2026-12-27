@@ -6,9 +6,9 @@ import { Check, ChevronDown, ChevronUp, TriangleAlert } from 'lucide-react';
 import { TextButton } from '#app/components/practice/ui/text-link';
 import { ExplainText } from '#app/components/practice/text/explain-text';
 import type { Lang } from '#app/lib/lang';
-import { modelName, type Models } from '#app/lib/own-course/model-choice';
+import { modelName } from '#app/lib/own-course/model-names';
 import type { PartState } from '#app/lib/own-course/part-line-of';
-import type { PartChange } from '#app/lib/own-course/run';
+import type { MakerModels, PartChange } from '#app/lib/own-course/run';
 import type { PartView } from '#app/lib/own-course/worker/protocol';
 import { cn } from '#app/lib/utils';
 import { Dots } from './dots';
@@ -28,10 +28,10 @@ function StateMark({ state }: { state: PartState }) {
   );
 }
 
-function useStepLine(part: PartView, state: PartState, models: Models): string | null {
+function useStepLine(part: PartView, state: PartState, models: MakerModels): string | null {
   const { t } = useTranslation('own');
-  const checker = modelName(models.fast);
-  const writer = modelName(models.advanced);
+  const checker = modelName(models.fast.model);
+  const writer = modelName(models.advanced.model);
   if (state === 'failed') return t('stepFailed');
   if (state === 'checking') {
     return part.step === 'ruling'
@@ -80,7 +80,7 @@ export interface PartLineProps {
   n: number;
   part: PartView;
   state: PartState;
-  models: Models;
+  models: MakerModels;
   lang: Lang;
   /** The buttons of a failed part. */
   children?: ReactNode;

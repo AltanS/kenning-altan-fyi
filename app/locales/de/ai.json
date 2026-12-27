@@ -221,5 +221,6 @@
   "signIn": {
     "failed": "The sign-in at OpenRouter did not work. Nothing was changed. Try it again.",
     "offline": "Signing in needs a connection to the internet."
-  }
+  },
+  "offline": "This device has no network. Try again when it is back."
 }

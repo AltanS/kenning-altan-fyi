@@ -149,14 +149,5 @@
   "neverSent_one": "{{count}} change was never sent. Nobody can get it back.",
   "neverSent_other": "{{count}} changes were never sent. Nobody can get them back.",
   "model": "Your model",
-  "modelConnect": "Connect OpenRouter",
-  "modelFailed": "OpenRouter did not connect. Nothing was changed. Please try again.",
-  "modelOffline": "Connecting needs a connection to the internet.",
-  "modelConnected": "Connected. {{left}} of {{limit}} left, until {{day}}.",
-  "modelId": "Id of the model at OpenRouter",
-  "modelConnectedNoEnd": "Connected. {{left}} of {{limit}} left.",
-  "modelConnectedPlain": "Connected.",
-  "modelNoLimit": "This key has no limit.",
-  "modelNoLimitBody": "It can spend all the money in your account. The app stops at {{limit}} for one course. The key is not kept on this device.",
-  "modelNoLimitFix": "A new connection makes a key with a limit."
+  "modelId": "Id of the model at OpenRouter"
 }

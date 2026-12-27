@@ -8,6 +8,7 @@ import { buildCourse, itemFaults, mistakeId, newItemId, toOwnDialogue, toOwnItem
 import { itemDraft, partDraft, planDraft } from './draft';
 import type { OwnCourse, OwnPart } from './format';
 import { PROMPT_VERSION, type CourseWish } from './prompts';
+import { PASTED_WRITER } from './writers';
 
 export { wholePrompt as pastePrompt } from './prompts';
 
@@ -104,7 +105,7 @@ export function readPasted(text: string, { wish, courseId, day }: { wish: Pick<C
     head: found,
     parts,
     dialogue: found.parts.map((draft) => toOwnDialogue(draft.dialogue)).findLast((dialogue) => dialogue !== null) ?? null,
-    madeBy: { advanced: 'pasted answer', fast: null, how: 'paste', promptVersion: PROMPT_VERSION },
+    madeBy: { advanced: PASTED_WRITER, fast: null, how: 'paste', promptVersion: PROMPT_VERSION },
     checked: { solvedBlind: 0, changed: 0, dropped, checks: ['code'], keptAgainst: 0 },
   });
   return course === null ? { ok: false, problem: 'unreadable' } : { ok: true, course };

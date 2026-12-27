@@ -39,7 +39,7 @@ export interface RoleSheetProps {
 }
 
 export function RoleSheet(props: RoleSheetProps) {
-  const { role, state, device, values, lists, fresh, onAdd } = props;
+  const { role, state, device, lists, fresh, onAdd } = props;
   const { t } = useTranslation('ai');
   const text = useAiText();
   const [picked, setPicked] = useState<string | null>(null);
@@ -54,12 +54,7 @@ export function RoleSheet(props: RoleSheetProps) {
   const linesOf = ({ key, connection, files }: PlaceChoice): string[] => {
     if (files !== null) return files.map(({ id }) => modelName({ ref: { model: id }, place: 'device', info: null }));
     if (key === 'browser' || connection === null) return [text.browserBody()];
-    const line = stateLine(connection, {
-      ...text.state,
-      modelCount: lists.of(connection.id)?.length ?? null,
-      checkedOn: text.checkedOn(values.testedAt(connection.id)),
-    });
-    return [text.words(line.words)];
+    return [text.words(stateLine(connection, text.state).words)];
   };
 
   return (
@@ -118,7 +113,7 @@ function PlaceModels(props: RoleSheetProps & { place: PlaceChoice }) {
 function PlaceFault({ ai, lists, steps, connection }: RoleSheetProps & { connection: ConnectionView }) {
   const text = useAiText();
   const { busy, act } = useConnectionActs({ connections: ai.connections, lists, connection, testModel: null, steps });
-  const { actions } = stateLine(connection, { ...text.state, modelCount: null, checkedOn: null });
+  const { actions } = stateLine(connection, text.state);
   const own = actions.filter((action) => action !== 'disconnect' && action !== 'test');
   return (
     <div className="mt-3 flex flex-wrap items-center gap-x-5">

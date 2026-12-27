@@ -21,7 +21,7 @@ export interface RewriteRowProps {
 export function RewriteRow(props: RewriteRowProps) {
   const { t, i18n } = useTranslation('own');
   const [isOpen, setIsOpen] = useState(false);
-  /** Nobody asks for a price before the dialog opens, because the answer comes from OpenRouter. */
+  /** Nobody asks for a price before the dialog opens, because a provider answers it. */
   const [priceUsd, setPriceUsd] = useState<number | null>(null);
   const hint = priceUsd === null ? t('againHint') : t('againHintPrice', { price: formatUsd(priceUsd, i18n.language) });
   return (

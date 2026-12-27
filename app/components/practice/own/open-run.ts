@@ -56,7 +56,7 @@ export function savedRunOf(state: MakerState): OpenRun {
 
 /** Says what there is now and with every change. It never starts the worker of the maker: a list is no reason for one. */
 export function watchOpenRun(show: (run: OpenRun | null) => void): () => void {
-  if (maker.snapshot().account !== null) {
+  if (maker.snapshot().isRunKnown) {
     const showNow = (): void => {
       const { run } = maker.snapshot();
       show(run === null ? null : openRunOf(run));

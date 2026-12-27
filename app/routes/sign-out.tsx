@@ -18,10 +18,13 @@ import { z } from 'zod';
 
 import type { Route } from './+types/sign-out';
 import { syncNow } from '#app/components/account/sync-client';
-import { forgetMaker } from '#app/lib/own-course/client';
+import { stopGates } from '#app/lib/ai/model/gate-link';
+import { stopMaker } from '#app/lib/own-course/client';
 import { reportError } from '#app/lib/report-error';
 import { sayFarewell, type Farewell } from '#app/lib/shell/farewell';
 import { readDocumentInfo } from '#app/lib/shell/read-document-info';
+import { OPEN_DATABASE } from '#app/lib/store/app-device';
+import { forgetAllKeys } from '#app/lib/store/key-store';
 import { deleteWordsHere } from '#app/lib/sync/client/keep-data-without-account';
 import { signOutOrOwe } from '#app/lib/sync/client/owed-sign-out';
 import { isSyncFailed } from '#app/lib/sync/client/sync-failed';
@@ -57,8 +60,8 @@ export async function clientAction(args?: Pick<Route.ClientActionArgs, 'request'
   await Promise.race([sendLastEdits(), after(LAST_SYNC_MS)]);
   // Ends the sync above too, when it is still on its way.
   await pauseSync('signed-out');
-  // The one thing that sign-out does delete: the key to the reader's model account.
-  await forgetKey();
+  // The one thing that sign-out does delete: the keys to the models of the reader.
+  await forgetKeys();
   // Before the server hears of it, so that a lost network holds nothing back.
   const farewell = deletion.success ? await deleteWords(deletion.data) : 'signed-out';
   // It posts to `action` above by itself, because `serverAction` fails without a network.
@@ -85,11 +88,14 @@ function after(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-async function forgetKey(): Promise<void> {
+/** The course that is being made stops first, then the gates: one that still ran could write its key back. */
+async function forgetKeys(): Promise<void> {
+  stopMaker();
+  stopGates();
   try {
-    await forgetMaker();
+    await forgetAllKeys(OPEN_DATABASE);
   } catch (cause) {
-    reportError(cause, { operation: 'sign-out', step: 'forget-model-key' });
+    reportError(cause, { operation: 'sign-out', step: 'forget-model-keys' });
   }
 }
 

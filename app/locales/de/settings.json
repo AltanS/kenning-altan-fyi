@@ -149,14 +149,5 @@
   "neverSent_one": "{{count}} Änderung wurde nie gesendet. Niemand kann sie wiederherstellen.",
   "neverSent_other": "{{count}} Änderungen wurden nie gesendet. Niemand kann sie wiederherstellen.",
   "model": "Dein Modell",
-  "modelConnect": "OpenRouter verbinden",
-  "modelFailed": "Die Verbindung mit OpenRouter hat nicht geklappt. Es wurde nichts geändert. Bitte versuche es noch einmal.",
-  "modelOffline": "Zum Verbinden brauchst du eine Internetverbindung.",
-  "modelConnected": "Verbunden. Noch {{left}} von {{limit}}, bis zum {{day}}.",
-  "modelId": "Modell-ID bei OpenRouter",
-  "modelConnectedNoEnd": "Verbunden. Noch {{left}} von {{limit}} übrig.",
-  "modelConnectedPlain": "Verbunden.",
-  "modelNoLimit": "Dieser Schlüssel hat kein Limit.",
-  "modelNoLimitBody": "Er kann das gesamte Guthaben auf deinem Konto verbrauchen. Die App stoppt bei {{limit}} für einen Kurs. Der Schlüssel wird nicht auf diesem Gerät gespeichert.",
-  "modelNoLimitFix": "Eine neue Verbindung erstellt einen Schlüssel mit einem Limit."
+  "modelId": "Modell-ID bei OpenRouter"
 }

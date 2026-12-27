@@ -1,5 +1,5 @@
 /** Every state of a connection as one sentence and what can be done about it. Pure, so that one table tests them all. */
-import type { AccountFacts, AiProblem, Connection, ConnectionState } from '#app/lib/ai/model/port';
+import type { AiProblem, Connection, ConnectionState } from '#app/lib/ai/model/port';
 import { connectionName, providerName } from './ai-names';
 
 export type RowAction = 'check' | 'test' | 'disconnect' | 'typeKey' | 'signIn' | 'pay' | 'allow' | 'setting';
@@ -20,10 +20,8 @@ export interface StateLine {
 }
 
 export interface StateContext {
-  /** null: the list has not been read since the page was opened. */
-  modelCount: number | null;
-  /** "on Tuesday". null: we do not know when. */
-  checkedOn: string | null;
+  /** "on Tuesday" */
+  checkedOn: (at: number) => string;
   money: (usd: number) => string;
   /** "26 January" */
   day: (iso: string) => string;
@@ -37,9 +35,11 @@ const warning = (words: Words, actions: readonly RowAction[], how?: Words): Stat
 /** Where a key comes back from. */
 const again = ({ provider }: Named): RowAction => (provider === 'openrouter' ? 'signIn' : 'typeKey');
 
-function readyLine(connection: Named, account: AccountFacts | null, { modelCount, money, day }: StateContext): StateLine {
+type Ready = Extract<ConnectionState, { state: 'ready' }>;
+
+function readyLine(connection: Named, { account, models }: Ready, { money, day }: StateContext): StateLine {
   const actions: RowAction[] = ['test', 'disconnect'];
-  const works: Words = modelCount === null ? { key: 'state.ready' } : { key: 'state.works', values: { count: modelCount } };
+  const works: Words = { key: 'state.works', values: { count: models } };
   if (account === null) return calm(works, actions);
   const { limitUsd, leftUsd, endsAt } = account;
   if (limitUsd === null) return warning({ key: 'state.noLimit' }, [again(connection), ...actions]);
@@ -115,14 +115,14 @@ export function stateLine(connection: Named & { status: ConnectionState }, conte
   const { status } = connection;
   switch (status.state) {
     case 'unchecked': {
-      const { checkedOn } = context;
-      const words = checkedOn === null ? { key: 'state.notChecked' } : { key: 'state.unchecked', values: { day: checkedOn } };
+      const { since } = status;
+      const words = since === null ? { key: 'state.notChecked' } : { key: 'state.unchecked', values: { day: context.checkedOn(since) } };
       return calm(words, ['check', 'disconnect']);
     }
     case 'checking':
       return calm({ key: 'state.checking' }, []);
     case 'ready':
-      return readyLine(connection, status.account, context);
+      return readyLine(connection, status, context);
     case 'needs-key':
       return problemLine(connection, 'needs-key');
     case 'problem':

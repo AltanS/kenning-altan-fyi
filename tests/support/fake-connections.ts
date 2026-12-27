@@ -3,7 +3,8 @@
  *
  * EVERY STATE CAN BE SET, with `set` for one that is there and with `checks` for what the next check says. It does
  * what the real ones promise and nothing more: a key goes in and never comes out in an answer, `remove` empties the
- * roles, and every change calls the listeners.
+ * roles, and every change calls the listeners. `connections` is what `list` gives: whether the device or the browser
+ * can answer is for the test to say.
  */
 import { gateTargetOf } from '#app/lib/ai/model/gate-rpc';
 import {
@@ -22,6 +23,7 @@ import {
   type Role,
   type Roles,
 } from '#app/lib/ai/model/port';
+import type { Kv } from '#app/lib/store/ports';
 
 export const NO_ROLES: Roles = { tutor: null, fast: null, advanced: null };
 
@@ -49,7 +51,7 @@ function placeOf(provider: ProviderId, baseUrl: string | null): Place {
 }
 
 /** A connection in the state that a test wants to see. */
-export function fakeView({ provider, status = { state: 'unchecked' }, baseUrl = null, id = 'fake-' + provider }: FakeViewInput): ConnectionView {
+export function fakeView({ provider, status = { state: 'unchecked', since: null }, baseUrl = null, id = 'fake-' + provider }: FakeViewInput): ConnectionView {
   const dialect = dialectOf(provider);
   const address = baseUrl ?? dialect.baseUrl;
   return { id, provider, protocol: dialect.protocol, place: placeOf(provider, address), baseUrl: address, target: null, label: provider, addedAt: 0, status };
@@ -68,8 +70,8 @@ export interface FakeConnectionsInput {
   checks?: Partial<Record<ProviderId, KeyCheck>>;
   probe?: Probe;
   permission?: 'granted' | 'denied';
-  /** The real ones keep `aiStay` in the store. */
-  onStay?: (stay: boolean) => Promise<void>;
+  /** Where `setStay` writes `aiStay`. Left out: only `calls` tells of it. */
+  kv?: Pick<Kv, 'set'>;
 }
 
 export interface FakeConnections extends Connections {
@@ -81,15 +83,18 @@ export interface FakeConnections extends Connections {
   keyOf: (connectionId: string) => string | null;
 }
 
+/** The list has at most one of each. */
+const ONE_ENTRY: ReadonlySet<ProviderId> = new Set(['device', 'browser']);
+
 const ONE_MODEL: KeyCheck = { ok: true, models: [fakeInfo('some-model')], account: null };
 
 function stateAfter(check: KeyCheck, isKeyKept: boolean): ConnectionState {
-  if (check.ok) return { state: 'ready', account: check.account, isKeyKept };
+  if (check.ok) return { state: 'ready', account: check.account, isKeyKept, models: check.models.length };
   return check.problem === 'needs-key' ? { state: 'needs-key' } : { state: 'problem', problem: check.problem };
 }
 
 export function createFakeConnections(input: FakeConnectionsInput = {}): FakeConnections {
-  const { probe = GOOD_PROBE, permission = 'granted', onStay } = input;
+  const { probe = GOOD_PROBE, permission = 'granted', kv } = input;
   let views = [...(input.connections ?? [])];
   let roles: Roles = { ...NO_ROLES, ...input.roles };
   const checks = new Map<ProviderId, KeyCheck>();
@@ -128,6 +133,8 @@ export function createFakeConnections(input: FakeConnectionsInput = {}): FakeCon
     list: async () => views,
     async add(draft: ConnectionDraft) {
       calls.push({ name: 'add', about: draft.provider });
+      const own = views.find(({ provider }) => provider === draft.provider && ONE_ENTRY.has(provider));
+      if (own !== undefined) return own;
       const view = fakeView({ ...draft, id: draft.provider + '-' + String(calls.length) });
       views = [...views, view];
       changed();
@@ -169,7 +176,7 @@ export function createFakeConnections(input: FakeConnectionsInput = {}): FakeCon
     },
     async setStay(stay) {
       calls.push({ name: 'setStay', about: String(stay) });
-      await onStay?.(stay);
+      await kv?.set('aiStay', stay);
     },
     roles: async () => roles,
     async setRole(role, ref) {

@@ -6,8 +6,8 @@ import { useTranslation } from 'react-i18next';
 
 import { languageName } from '#app/components/practice/text/language-name';
 import type { OwnCourse } from '#app/lib/own-course/format';
-import { modelName } from '#app/lib/own-course/model-choice';
-import { courseCounts, PASTED_MODEL } from '#app/lib/shared-courses/course-facts';
+import { isPasted, shownWriter } from '#app/lib/own-course/writers';
+import { courseCounts } from '#app/lib/shared-courses/course-facts';
 import { formatDay } from '#app/lib/shared-courses/format-day';
 
 export interface CourseClaimsProps {
@@ -30,8 +30,8 @@ export function CourseClaims({ course, isMadeHere, readBy, rough }: CourseClaims
   /** A pasted answer, a file and a course by others can claim any model, so that is called a claim. */
   function writtenSentence(): string {
     const isClaim = !isMadeHere || madeBy.how !== 'run';
-    if (madeBy.advanced === PASTED_MODEL) return t(isClaim ? 'writtenByChatFile' : 'writtenByChat', { day });
-    return t(isClaim ? 'writtenByFile' : 'writtenBy', { model: modelName(madeBy.advanced), day });
+    if (isPasted(madeBy.advanced)) return t(isClaim ? 'writtenByChatFile' : 'writtenByChat', { day });
+    return t(isClaim ? 'writtenByFile' : 'writtenBy', { model: shownWriter(madeBy.advanced).model, day });
   }
 
   const sentences = [
@@ -39,7 +39,7 @@ export function CourseClaims({ course, isMadeHere, readBy, rough }: CourseClaims
     checked.checks.includes('code') ? t('checkedByCode') : null,
     madeBy.fast === null || !checked.checks.includes('solved') ?
       t('noSecondModel')
-    : t('solvedBy', { model: modelName(madeBy.fast), solved: checked.solvedBlind, total: courseCounts(course).items }),
+    : t('solvedBy', { model: shownWriter(madeBy.fast).model, solved: checked.solvedBlind, total: courseCounts(course).items }),
     checked.checks.includes('wrong-answers') ? t('checkedWrong') : null,
     checked.changed > 0 ? t('stepChanged', { changed: checked.changed }) : null,
     checked.keptAgainst > 0 ? t('keptAgainst', { count: checked.keptAgainst }) : null,

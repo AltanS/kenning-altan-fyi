@@ -8,7 +8,8 @@ import { waitingQuestion } from '#app/components/model/waiting-question';
 import { deviceRows } from '#app/components/settings/ai-device-model';
 import { FirstWays, type FirstWaysProps } from '#app/components/settings/ai-first';
 import { firstWays } from '#app/components/settings/ai-first-ways';
-import { AiSection } from '#app/components/settings/ai-section';
+import { AiSection, isNothingHere } from '#app/components/settings/ai-section';
+import type { AiState } from '#app/components/settings/use-ai-state';
 import type { Capability } from '#app/lib/ai/contracts';
 import { DEVICE_MODELS, offersFor } from '#app/lib/ai/lm/device-models';
 import type { ConnectionState, ConnectionView, Roles } from '#app/lib/ai/model/port';
@@ -51,7 +52,7 @@ describe('the first model', () => {
   });
 
   it('is one tap for a learner who makes courses already', () => {
-    const connection = fakeView({ provider: 'openrouter', status: { state: 'ready', account: null, isKeyKept: true } });
+    const connection = fakeView({ provider: 'openrouter', status: { state: 'ready', account: null, isKeyKept: true, models: 1 } });
     const roles = { ...NO_ROLES, advanced: { connectionId: connection.id, model: 'anthropic/claude-sonnet-5.6' } };
     const learner = { capability: FAKE_DEVICES.computer, connections: [connection], roles };
     const known = sheet(learner, { haveInfo: fakeInfo('anthropic/claude-sonnet-5.6', { price: { prompt: 3e-6, completion: 1.5e-5 }, priceFrom: 'provider' }) });
@@ -73,6 +74,21 @@ describe('the first model', () => {
 
   it('does not speak of a question in Settings', () => {
     assert.doesNotMatch(sheet({ capability: FAKE_DEVICES.computer }, { hasQuestion: false }).text, /Your question/u);
+  });
+});
+
+const isEmpty = ({ connections = [], roles = NO_ROLES }: Partial<AiState>) => isNothingHere({ state: { connections, roles }, device: { rows: [] } });
+
+describe('the section of a learner who has done nothing yet', () => {
+  const browser = fakeView({ provider: 'browser' });
+
+  it('is one button, also where the browser brings a model', () => {
+    assert.equal(isEmpty({ connections: [browser] }), true);
+  });
+
+  it('shows the roles as soon as one of them uses that model, or a connection is made', () => {
+    assert.equal(isEmpty({ connections: [browser], roles: { ...NO_ROLES, tutor: { connectionId: browser.id, model: 'm' } } }), false);
+    assert.equal(isEmpty({ connections: [fakeView({ provider: 'mistral' })] }), false);
   });
 });
 

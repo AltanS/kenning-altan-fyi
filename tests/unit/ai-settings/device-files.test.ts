@@ -239,4 +239,12 @@ describe('a file that has arrived or goes', () => {
     assert.deepEqual(await connections.list(), []);
     assert.equal((await connections.roles()).tutor, null);
   });
+
+  it('leaves no role behind, although the device is not listed any more without a file', async () => {
+    const connections = createFakeConnections({ connections: [device], roles: { tutor: at(E4B) } });
+    const packs = createFakePacks({ here: [E4B] });
+    const list = async () => ((await packs.state(E4B)).state === 'absent' ? [] : connections.list());
+    await removeFile({ connections: { ...connections, list }, packs }, modelOf(E4B));
+    assert.equal((await connections.roles()).tutor, null);
+  });
 });

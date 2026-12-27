@@ -3,25 +3,18 @@
  * around the request tells them apart.
  */
 import type { GateTarget } from './gate-rpc';
-import type { AiProblem } from './port';
-
-/** The question of Chrome and Firefox: may this site reach programs on this computer, or devices in this network. */
-export type NetworkPermission = 'loopback-network' | 'local-network';
+import { placeOf } from './place';
+import { isLocal, type AiProblem } from './port';
+import { BROWSER_SURROUNDINGS, type Surroundings } from './surroundings';
 
 declare global {
-  interface Permissions {
-    query(descriptor: { name: NetworkPermission }): Promise<PermissionStatus>;
-  }
   interface RequestInit {
     /** Chrome 142 and later. It says that a name stands for an address in this network, so plain http is allowed to it. */
     targetAddressSpace?: 'local';
   }
 }
 
-export interface NoAnswerFacts {
-  isOnline: () => boolean;
-  /** null: this browser has no such permission. */
-  permission: (name: NetworkPermission) => Promise<PermissionState | null>;
+export interface NoAnswerFacts extends Pick<Surroundings, 'isOnline' | 'permission'> {
   /** Whether this browser lets a page reach plain http in the home network. */
   canReachPlainHttp: () => boolean;
 }
@@ -32,25 +25,17 @@ export interface NoAnswerFacts {
  * closed the question, and the same tap on "Check" is right for both.
  */
 export async function whyNoAnswer(target: GateTarget, facts: NoAnswerFacts): Promise<AiProblem> {
-  if (target.startsWith('http://') && !facts.canReachPlainHttp()) return 'not-supported';
-  const isLoopback = target.startsWith('loopback:');
-  const isTyped = target.includes('://');
-  if (!isLoopback && !target.startsWith('http://') && !facts.isOnline()) return 'offline';
-  if (!isLoopback && !isTyped) return 'unreachable';
-  const permission = await facts.permission(isLoopback ? 'loopback-network' : 'local-network');
+  const place = placeOf(target);
+  if (place === 'home-network' && !facts.canReachPlainHttp()) return 'not-supported';
+  if (!isLocal(place) && !facts.isOnline()) return 'offline';
+  // A typed https address can stand at home too, and then it needs the same permission.
+  const permission = await facts.permission(place === 'address' ? 'home-network' : place);
   return permission === 'denied' ? 'permission-denied' : 'unreachable';
 }
 
 /** What this browser says. */
 export const browserFacts: NoAnswerFacts = {
-  isOnline: () => navigator.onLine,
-  permission: async (name) => {
-    try {
-      return (await navigator.permissions.query({ name })).state;
-    } catch {
-      return null;
-    }
-  },
+  ...BROWSER_SURROUNDINGS,
   canReachPlainHttp: () => {
     let isRead = false;
     const init = {

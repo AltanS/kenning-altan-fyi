@@ -4,31 +4,51 @@ import { useTranslation } from 'react-i18next';
 import { ExplainText } from '#app/components/practice/text/explain-text';
 import { Section } from '#app/components/practice/ui/section';
 import { TextButton } from '#app/components/practice/ui/text-link';
+import { Link } from '#app/components/link';
 import { Button } from '#app/components/ui/button';
+import { MODELS_PATH } from '#app/lib/own-course/addresses';
+import { isFree, pricesOf, smallWriterOf, type CourseModels } from '#app/lib/own-course/course-models';
+import { guessMinutes, guessRest } from '#app/lib/own-course/estimate';
+import { EXERCISES_ASKED } from '#app/lib/own-course/prompts';
 import type { RunView } from '#app/lib/own-course/worker/protocol';
 import { BUTTON, MAIN_BUTTON } from './buttons';
+import { ModelNotes } from './model-notes';
 import { useMoney } from './use-format';
 import { WishLine } from './wish-line';
 
-/** A part is written with 14 exercises (app/lib/own-course/prompts.ts). */
-const ITEMS_ASKED = 14;
-
 export interface PlanViewProps {
   run: RunView;
-  /** Without a key the button connects first. */
-  isConnected: boolean;
+  /** The ones that will write it. They can be others than the ones that planned it. */
+  models: CourseModels;
   onWrite: () => void;
-  onConnect: () => void;
   onChange: () => void;
   onDelete: () => void;
 }
 
-export function PlanView({ run, isConnected, onWrite, onConnect, onChange, onDelete }: PlanViewProps) {
-  const { t } = useTranslation(['own', 'settings']);
+export function PlanView({ run, models, onWrite, onChange, onDelete }: PlanViewProps) {
+  const { t } = useTranslation('own');
   const money = useMoney();
   const { plan, wish, parts } = run;
   if (plan === null) return null;
   const planned = plan.parts.slice(0, parts.length);
+  const writer = models.facts.advanced?.cls ?? 'capable';
+  const facts = { count: planned.length, items: planned.length * EXERCISES_ASKED[writer].all };
+  const minutes = guessMinutes({ speeds: models.speeds, parts: planned.length, writer });
+
+  function factsText(): string {
+    if (!isFree(models)) return t('planFacts', { ...facts, spent: money(run.spentUsd) });
+    const free = t('planFactsFree', facts);
+    // The note about a small model says the rest.
+    if (smallWriterOf(models, planned.length)?.minutes) return free;
+    return [free, t('priceFree'), ...(minutes === null ? [] : [t('takes', { count: minutes })])].join(' ');
+  }
+
+  function writeText(): string {
+    if (isFree(models)) return t('writeItFree');
+    const rest = guessRest(pricesOf(models), planned.map(() => ({ isWritten: false })));
+    return rest === null ? t('goOn') : t('writeIt', { price: money(rest) });
+  }
+
   return (
     <>
       <WishLine text={wish.request} />
@@ -60,16 +80,17 @@ export function PlanView({ run, isConnected, onWrite, onConnect, onChange, onDel
         )}
       </Section>
       <p className="mt-4 text-sm tabular-nums">
-        {t('planFacts', { count: planned.length, items: planned.length * ITEMS_ASKED, spent: money(run.spentUsd) })}
+        {factsText()}
       </p>
+      {models.reach === 'ready' && <ModelNotes models={models} parts={planned.length} />}
       <div className="mt-4 flex flex-wrap gap-2">
-        {isConnected ? (
+        {models.reach === 'ready' ? (
           <Button type="button" className={MAIN_BUTTON} onClick={onWrite}>
-            {run.restUsd === null ? t('goOn') : t('writeIt', { price: money(run.restUsd) })}
+            {writeText()}
           </Button>
         ) : (
-          <Button type="button" className={MAIN_BUTTON} onClick={onConnect}>
-            {t('settings:modelConnect')}
+          <Button asChild className={MAIN_BUTTON}>
+            <Link to={MODELS_PATH}>{t(models.reach === 'needs-key' ? 'connectAgain' : 'connectModel')}</Link>
           </Button>
         )}
         <Button type="button" variant="outline" className={BUTTON} onClick={onChange}>

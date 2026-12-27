@@ -1,7 +1,10 @@
 /** A small course as models would write it, and models that answer by the name of the step. */
+import type { ConnectionState, ConnectionView, ModelPort, Roles } from '#app/lib/ai/model/port';
 import type { ItemDraft, PartDraft, PlanDraft } from '#app/lib/own-course/draft';
+import { factsAbout, type MakerPort, type PageModels } from '#app/lib/own-course/model-facts';
 import type { CourseWish } from '#app/lib/own-course/prompts';
-import type { Answer, AskInput, MakerState, RunPorts } from '#app/lib/own-course/run';
+import type { MakerModels, MakerState, RunPorts } from '#app/lib/own-course/run';
+import { createFakeModelPort, FAKE_MODELS, type FakeReply } from '../../support/fake-model-port';
 
 export const WISH: CourseWish = { request: 'the ending -de', lang: 'tr', explainIn: 'en', level: 'A1' };
 
@@ -61,14 +64,22 @@ export const solutions = (answers: (id: string) => string[], count = PART.items.
   }),
 });
 
+/** A dear model writes, a cheaper one of another company reads. */
+export const MODELS: MakerModels = { advanced: FAKE_MODELS.capable.ref, fast: FAKE_MODELS.middle.ref };
+/** The model file of the device reads. */
+export const DEVICE_READS: MakerModels = { advanced: FAKE_MODELS.capable.ref, fast: FAKE_MODELS.small.ref };
+/** The model file of the device does both. */
+export const DEVICE_ONLY: MakerModels = { advanced: FAKE_MODELS.small.ref, fast: FAKE_MODELS.small.ref };
+
 export function newState(overrides: Partial<MakerState> = {}): MakerState {
   return {
-    version: 1,
+    version: 2,
     courseId: 'abcdefgh12345678',
     day: '2026-12-26',
     startedAt: 0,
     wish: WISH,
-    models: { advanced: 'a/writer', fast: 'b/solver' },
+    size: 'course',
+    models: MODELS,
     limitUsd: 2,
     spentUsd: 0,
     approved: true,
@@ -80,27 +91,57 @@ export function newState(overrides: Partial<MakerState> = {}): MakerState {
   };
 }
 
-/** Each step answers with its value, at one cent. A step with no value fails the test. */
-export function fakePorts(script: Record<string, PlanDraft | PartDraft | ReturnType<typeof solutions> | { rulings: unknown[] } | { said: unknown[] }>, more: Partial<RunPorts> = {}) {
+type Step = PlanDraft | PartDraft | ReturnType<typeof solutions> | { rulings: unknown[] } | { said: unknown[] };
+/** What each step answers. A reply of the fake port stands for a problem, a step with no value fails the test. */
+export type Script = Record<string, Step | FakeReply>;
+
+function replyOf(step: Step | FakeReply): FakeReply {
+  return 'problem' in step || 'text' in step ? step : { text: JSON.stringify(step) };
+}
+
+const READY: ConnectionState = { state: 'ready', account: null, isKeyKept: true, models: 1 };
+
+/** One connection for each fake model, and the roles as a test sets them. */
+export function connectionsWith(roles: Partial<Roles> = {}, states: Record<string, ConnectionState> = {}): PageModels['connections'] {
+  const views = Object.values(FAKE_MODELS).map(({ connection }): ConnectionView => Object.assign(structuredClone(connection), { status: states[connection.provider] ?? READY }));
+  return {
+    list: async () => views,
+    roles: async () => ({ tutor: null, fast: null, advanced: null, ...roles }),
+    subscribe: () => () => undefined,
+  };
+}
+
+/** The page's end of the maker's port, as the app has it, over a fake router. */
+export function makerPortOver(port: ModelPort): MakerPort {
+  return { ask: port.ask, about: (ref) => factsAbout({ port, connections: connectionsWith(), classes: {}, ref }) };
+}
+
+/** `asked` holds the names of the steps in the order of their questions. */
+export function scripted(script: Script) {
   const asked: string[] = [];
+  const port = createFakeModelPort(({ request: { purpose } }) => {
+    asked.push(purpose);
+    const step = script[purpose];
+    if (step === undefined) throw new Error(`no answer for ${purpose}`);
+    return replyOf(step);
+  });
+  return { port, asked };
+}
+
+export function fakePorts(script: Script, more: Partial<RunPorts> = {}) {
+  const { port, asked } = scripted(script);
   const saved: MakerState[] = [];
   const ports: RunPorts = {
-    async ask({ step }: AskInput): Promise<Answer> {
-      asked.push(step);
-      const value = script[step];
-      if (value === undefined) throw new Error(`no answer for ${step}`);
-      return { ok: true, usd: 0.01, text: JSON.stringify(value) };
-    },
+    ...makerPortOver(port),
     save: async (state) => void saved.push(structuredClone(state)),
     wait: async () => undefined,
-    priceOf: () => ({ prompt: 1e-6, completion: 10e-6 }),
     isStopped: () => false,
     onPart: () => undefined,
     onSpent: () => undefined,
     ...more,
   };
-  return { ports, asked, saved };
+  return { ports, port, asked, saved };
 }
 
 export const NOTHING_SAID = { said: [] };
-export const HAPPY = { plan: PLAN, 'part:1.1': PART, 'solve:1.1.1': solutions(() => ['oturuyor']), 'wrong:1.1': NOTHING_SAID };
+export const HAPPY = { plan: PLAN, 'part:1.1': PART, 'solve:1.1.1': solutions(() => ['oturuyor']), 'wrong:1.1': NOTHING_SAID } satisfies Script;

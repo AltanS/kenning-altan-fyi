@@ -88,13 +88,15 @@ export type Role = 'tutor' | 'fast' | 'advanced';
 export type Roles = Record<Role, ModelRef | null>;
 
 /**
- * What a screen shows for one connection. 'unchecked' until the first check.
+ * What a screen shows for one connection.
+ * 'unchecked': not since the page was opened. `since`: when the last check was, ms since 1970. null: never, or not known.
+ * 'ready': `models` is how many models the check has listed.
  * 'needs-key': the key was only in memory and the tab is new, or the provider ended the key.
  */
 export type ConnectionState =
-  | { state: 'unchecked' }
+  | { state: 'unchecked'; since: number | null }
   | { state: 'checking' }
-  | { state: 'ready'; account: AccountFacts | null; isKeyKept: boolean }
+  | { state: 'ready'; account: AccountFacts | null; isKeyKept: boolean; models: number }
   | { state: 'needs-key' }
   | { state: 'problem'; problem: AiProblem };
 
@@ -383,6 +385,10 @@ export interface ConnectionDraft {
 
 /** What Settings and the first-use sheets call. Page side. It never returns a key. */
 export interface Connections {
+  /**
+   * The connections that the learner made. The device and the browser are here too when they can answer on this device,
+   * with one entry each at most: so an entry of theirs does not say that the learner has done anything.
+   */
   list(): Promise<ConnectionView[]>;
   /** Throws for an address that no gate may reach (see gateTargetOf in gate-rpc.ts). */
   add(draft: ConnectionDraft): Promise<ConnectionView>;
@@ -396,6 +402,7 @@ export interface Connections {
   test(ref: ModelRef): Promise<Probe>;
   /** Forgets the key, in memory and on the device, and every role that used the connection. */
   remove(connectionId: string): Promise<void>;
+  /** Writes `aiStay`, and keeps or forgets the keys that are there. */
   setStay(stay: boolean): Promise<void>;
   roles(): Promise<Roles>;
   setRole(role: Role, ref: ModelRef | null): Promise<void>;
@@ -443,7 +450,8 @@ export const DIALECTS: readonly Dialect[] = [
   { ...CHAT, provider: 'mistral', place: 'cloud', baseUrl: 'https://api.mistral.ai/v1', auth: 'bearer', maxTokensField: 'max_tokens', effortField: 'reasoning_effort', warning: null },
   { ...LOCAL, provider: 'ollama', baseUrl: 'http://localhost:11434/v1', effortField: 'reasoning_effort', warning: 'needs-origin-setting' },
   { ...LOCAL, provider: 'lmstudio', baseUrl: 'http://localhost:1234/v1', warning: 'needs-cors-switch' },
-  { ...LOCAL, provider: 'llamacpp', baseUrl: 'http://localhost:9931/v1', warning: null },
+  // Without the field a thinking model of llama.cpp writes for minutes and comes back empty (measured 2026-12-27).
+  { ...LOCAL, provider: 'llamacpp', baseUrl: 'http://localhost:9931/v1', effortField: 'reasoning_effort', warning: null },
   { ...LOCAL, provider: 'jan', baseUrl: 'http://localhost:1337/v1', warning: null },
   { ...LOCAL, provider: 'vllm', baseUrl: 'http://localhost:8000/v1', maxTokensField: 'max_completion_tokens', warning: 'needs-origin-setting' },
   { ...CHAT, provider: 'custom', place: 'address', baseUrl: null, auth: 'bearer-if-key', maxTokensField: 'max_tokens', effortField: null, warning: null },

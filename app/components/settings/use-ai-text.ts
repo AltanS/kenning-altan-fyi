@@ -40,9 +40,8 @@ export interface AiText {
   browserBody: () => string;
   /** "Fast model, Advanced model" */
   roles: (roles: readonly Role[]) => string;
-  state: Pick<StateContext, 'money' | 'day'>;
-  /** "on Tuesday" */
-  checkedOn: (at: number | null) => string | null;
+  /** What the sentence about a connection needs. */
+  state: StateContext;
 }
 
 const ROLE_KEYS = { tutor: 'role.tutor', fast: 'role.fast', advanced: 'role.advanced' } as const satisfies Record<Role, string>;
@@ -112,11 +111,13 @@ export function useAiText(): AiText {
       return t('connections.browserBody', { languages: list.format(names) });
     },
     roles: (roles) => roles.map((role) => t(ROLE_KEYS[role])).join(', '),
-    state: { money, day: (iso) => formatDay(new Date(iso), language) },
-    checkedOn: (at) => {
-      if (at === null) return null;
-      const today = learningDay(Date.now());
-      return dayText(Math.min(learningDay(at), today), { isPhrase: true, today, uiLanguage: language, t: tPractice });
+    state: {
+      money,
+      day: (iso) => formatDay(new Date(iso), language),
+      checkedOn: (at) => {
+        const today = learningDay(Date.now());
+        return dayText(Math.min(learningDay(at), today), { isPhrase: true, today, uiLanguage: language, t: tPractice });
+      },
     },
   };
 }

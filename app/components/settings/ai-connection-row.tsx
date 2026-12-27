@@ -56,9 +56,6 @@ interface StateButtonsProps {
 }
 
 export interface ConnectionRowViewProps extends Omit<StateButtonsProps, 'actions'> {
-  modelCount: number | null;
-  /** When a test of a model here ran last. */
-  testedAt: number | null;
   outcome: TestOutcome | null;
 }
 
@@ -106,9 +103,9 @@ export function StateButtons({ connection, actions, busy, onAct }: StateButtonsP
   });
 }
 
-export function ConnectionRowView({ connection, modelCount, testedAt, outcome, busy, onAct }: ConnectionRowViewProps) {
+export function ConnectionRowView({ connection, outcome, busy, onAct }: ConnectionRowViewProps) {
   const text = useAiText();
-  const line = stateLine(connection, { ...text.state, modelCount, checkedOn: text.checkedOn(testedAt) });
+  const line = stateLine(connection, text.state);
   return (
     <RowView
       name={text.connection(connection)}
@@ -208,11 +205,9 @@ export function useConnectionActs({ connections, lists, connection, testModel, s
   return { busy, outcome, act };
 }
 
-export function ConnectionRow({ testedAt, ...input }: ActsInput & { testedAt: number | null }) {
-  const { connection, lists } = input;
+export function ConnectionRow(input: ActsInput) {
   const { busy, outcome, act } = useConnectionActs(input);
-  const modelCount = lists.of(connection.id)?.length ?? null;
-  return <ConnectionRowView connection={connection} modelCount={modelCount} testedAt={testedAt} outcome={outcome} busy={busy} onAct={act} />;
+  return <ConnectionRowView connection={input.connection} outcome={outcome} busy={busy} onAct={act} />;
 }
 
 /** One small question to one model. A model that cannot hold a form still answers a learner. */

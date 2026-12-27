@@ -8,22 +8,22 @@ import { AddAddress } from '#app/components/settings/ai-add-address';
 import { connectWithKey } from '#app/components/settings/ai-connect';
 import { ConnectionRowView, runTest, type ConnectionRowViewProps } from '#app/components/settings/ai-connection-row';
 import { disconnectWords, rolesOf } from '#app/components/settings/ai-disconnect-dialog';
-import type { AiProblem, ConnectionState, ConnectionView } from '#app/lib/ai/model/port';
+import type { AccountFacts, AiProblem, ConnectionState, ConnectionView } from '#app/lib/ai/model/port';
 import { CHROME } from '../../support/fake-ai-services';
 import { createFakeConnections, fakeView, GOOD_PROBE, NO_ROLES } from '../../support/fake-connections';
 import { buttonsOf, render, textOf } from './render';
 
-type Shown = Partial<Pick<ConnectionRowViewProps, 'modelCount' | 'testedAt' | 'outcome' | 'busy'>>;
+type Shown = Partial<Pick<ConnectionRowViewProps, 'outcome' | 'busy'>>;
 
 const outcomeOf = (probe: typeof GOOD_PROBE) => runTest(createFakeConnections({ probe }), { connectionId: 'a', model: 'm' });
 
 function row(connection: ConnectionView, shown: Shown = {}) {
-  const { modelCount = null, testedAt = null, outcome = null, busy = null } = shown;
-  const html = render(createElement(ConnectionRowView, { connection, modelCount, testedAt, outcome, busy, onAct: () => {} }));
+  const { outcome = null, busy = null } = shown;
+  const html = render(createElement(ConnectionRowView, { connection, outcome, busy, onAct: () => {} }));
   return { text: textOf(html), buttons: buttonsOf(html) };
 }
 
-const ready = (account: Extract<ConnectionState, { state: 'ready' }>['account'] = null): ConnectionState => ({ state: 'ready', account, isKeyKept: true });
+const ready = ({ account = null, models = 14 }: { account?: AccountFacts | null; models?: number } = {}): ConnectionState => ({ state: 'ready', account, isKeyKept: true, models });
 const problem = (kind: AiProblem): ConnectionState => ({ state: 'problem', problem: kind });
 
 const AT_HOME = 'http://192.168.1.10:8080/v1';
@@ -31,26 +31,22 @@ const HERE = 'http://localhost:11434/v1';
 
 describe('a connection that works', () => {
   it('says how many models it has, and what a test costs', () => {
-    const { text, buttons } = row(fakeView({ provider: 'ollama', baseUrl: HERE, status: ready() }), { modelCount: 14 });
+    const { text, buttons } = row(fakeView({ provider: 'ollama', baseUrl: HERE, status: ready() }));
     assert.match(text, /^Ollama Works\. 14 models\. A test asks one short question\./u);
     assert.deepEqual(buttons, ['Test', 'Disconnect']);
-    assert.match(row(fakeView({ provider: 'mistral', status: ready() }), { modelCount: 1 }).text, /Works\. 1 model\./u);
-  });
-
-  it('does not make up a number while the list has not been read', () => {
-    assert.doesNotMatch(row(fakeView({ provider: 'mistral', status: ready() })).text, /\d/u);
+    assert.match(row(fakeView({ provider: 'mistral', status: ready({ models: 1 }) })).text, /Works\. 1 model\./u);
   });
 
   it('shows what is left of the money, and until when', () => {
-    const money = { limitUsd: 5, leftUsd: 4.12, endsAt: '2027-01-26T12:00:00Z' };
-    const withEnd = row(fakeView({ provider: 'openrouter', status: ready(money) }));
+    const account = { limitUsd: 5, leftUsd: 4.12, endsAt: '2027-01-26T12:00:00Z' };
+    const withEnd = row(fakeView({ provider: 'openrouter', status: ready({ account }) }));
     assert.match(withEnd.text, /\$4\.12 left of \$5\.00, until 26 January\./u);
     assert.doesNotMatch(withEnd.text, /A test asks/u);
-    assert.match(row(fakeView({ provider: 'openrouter', status: ready({ ...money, endsAt: null }) })).text, /\$4\.12 left of \$5\.00\./u);
+    assert.match(row(fakeView({ provider: 'openrouter', status: ready({ account: { ...account, endsAt: null } }) })).text, /\$4\.12 left of \$5\.00\./u);
   });
 
   it('warns about a key without a limit and offers to make a new one', () => {
-    const { text, buttons } = row(fakeView({ provider: 'openrouter', status: ready({ limitUsd: null, leftUsd: null, endsAt: null }) }));
+    const { text, buttons } = row(fakeView({ provider: 'openrouter', status: ready({ account: { limitUsd: null, leftUsd: null, endsAt: null } }) }));
     assert.match(text, /This key has no limit/u);
     assert.deepEqual(buttons, ['Sign in again', 'Test', 'Disconnect']);
   });
@@ -71,11 +67,10 @@ describe('a connection that works', () => {
 
 describe('a connection that is not checked', () => {
   it('names the last day, or says that there was none', () => {
-    const connection = fakeView({ provider: 'anthropic' });
-    const checked = row(connection, { testedAt: Date.now() });
+    const checked = row(fakeView({ provider: 'anthropic', status: { state: 'unchecked', since: Date.now() } }));
     assert.match(checked.text, /Last checked today\./u);
     assert.deepEqual(checked.buttons, ['Check', 'Disconnect']);
-    assert.match(row(connection).text, /Not checked/u);
+    assert.match(row(fakeView({ provider: 'anthropic' })).text, /Not checked/u);
   });
 
   it('offers nothing while the check runs', () => {
@@ -191,7 +186,7 @@ describe('a key', () => {
     const { connection } = await connectWithKey(connections, { provider: 'anthropic', key: KEY, stay: true });
     assert.equal(connections.keyOf(connection.id), KEY);
     const views = await connections.list();
-    const shown = views.map((view) => render(createElement(ConnectionRowView, { connection: view, modelCount: 1, testedAt: null, outcome: null, busy: null, onAct: () => {} })));
+    const shown = views.map((view) => render(createElement(ConnectionRowView, { connection: view, outcome: null, busy: null, onAct: () => {} })));
     for (const said of [JSON.stringify(views), JSON.stringify(connections.calls), ...shown]) assert.ok(!said.includes(KEY));
   });
 });

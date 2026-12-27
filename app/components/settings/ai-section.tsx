@@ -19,8 +19,8 @@ import { RoleRow } from './ai-role-row';
 import type { AiServices } from './ai-services';
 import { AiSheets, useSignIn, type AiView } from './ai-sheets';
 import { SelectRow, SettingsSection, SwitchRow } from './row';
-import { useAiDevice } from './use-ai-device';
-import { useAiState, useModelInfos, useModelLists } from './use-ai-state';
+import { useAiDevice, type AiDevice } from './use-ai-device';
+import { useAiState, useModelInfos, useModelLists, type AiState } from './use-ai-state';
 import { useAiText } from './use-ai-text';
 import { useAiValues, useSave } from './use-ai-values';
 import { stepAgain, useSteps, type Steps } from './use-steps';
@@ -43,9 +43,13 @@ function Loaded({ ai }: { ai: AiServices }) {
   return <Body ai={ai} state={state} device={device} values={values} lists={lists} />;
 }
 
-/** Nothing is connected and no file is here: then the section is one paragraph and one button. */
-export function isNothingHere({ state, device }: Pick<AiView, 'state' | 'device'>): boolean {
-  return state.connections.length === 0 && device.rows.every(({ kind }) => kind === 'offer');
+/**
+ * The learner has made no connection, has no file and uses nothing: then the section is one paragraph and one button.
+ * The browser can stand in the list without any of that.
+ */
+export function isNothingHere({ state, device }: { state: AiState; device: Pick<AiDevice, 'rows'> }): boolean {
+  const isUnused = ROLES.every((role) => state.roles[role] === null);
+  return isUnused && elsewhere(state.connections).length === 0 && device.rows.every(({ kind }) => kind === 'offer');
 }
 
 function Body(view: AiView) {
@@ -122,7 +126,6 @@ function Something({ steps, onDisconnect, ...view }: AiView & { steps: Steps; on
             lists={lists}
             connection={connection}
             testModel={testModel(view, connection)}
-            testedAt={values.testedAt(connection.id)}
             steps={actions}
           />
         ))}

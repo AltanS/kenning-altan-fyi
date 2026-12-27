@@ -50,16 +50,21 @@ async function isOnDisk({ packs }: Files, { packId }: DeviceModel): Promise<bool
 }
 
 /** The other file takes over its roles. With the last file the connection goes too. */
-export async function removeFile({ connections, packs }: Files, model: DeviceModel): Promise<void> {
-  // The model goes first: an engine that is still needed cannot be removed.
-  await packs.remove(model.packId);
-  const others: DeviceModel[] = [];
-  for (const row of DEVICE_MODELS) if (row !== model && (await isOnDisk({ connections, packs }, row))) others.push(row);
-  if (!others.some(({ enginePackId }) => enginePackId === model.enginePackId)) await packs.remove(model.enginePackId);
-
+async function leaveFile(connections: Connections, { model, others }: { model: DeviceModel; others: readonly DeviceModel[] }): Promise<void> {
   const connection = (await connections.list()).find(({ provider }) => provider === 'device');
   if (connection === undefined) return;
+  const { id: connectionId } = connection;
   const left = pickInstalled({ installed: others.map(({ packId }) => packId), chosen: null, failed: [] });
-  if (left === null) return connections.remove(connection.id);
-  await moveRoles({ connections, from: { connectionId: connection.id, ids: [idOf(model)] }, next: { connectionId: connection.id, model: idOf(left) } });
+  if (left === null) return connections.remove(connectionId);
+  await moveRoles({ connections, from: { connectionId, ids: [idOf(model)] }, next: { connectionId, model: idOf(left) } });
+}
+
+export async function removeFile({ connections, packs }: Files, model: DeviceModel): Promise<void> {
+  const others: DeviceModel[] = [];
+  for (const row of DEVICE_MODELS) if (row !== model && (await isOnDisk({ connections, packs }, row))) others.push(row);
+  // The roles go first: without its last file the device is not in the list any more, and they would stay behind.
+  await leaveFile(connections, { model, others });
+  // The model before its engine: an engine that is still needed cannot be removed.
+  await packs.remove(model.packId);
+  if (!others.some(({ enginePackId }) => enginePackId === model.enginePackId)) await packs.remove(model.enginePackId);
 }
