@@ -7,6 +7,7 @@
  */
 import { z } from 'zod';
 
+import { PROVIDER_IDS } from '#app/lib/ai/model/port';
 import { EXPLAIN_LANGS, LANGS } from '#app/lib/lang';
 import { countVariants } from '#app/lib/tutor/check/expand';
 
@@ -78,6 +79,12 @@ export const ownDialogueSchema = z
   .strictObject({ title: text(80), setting: text(240), lines: z.array(z.strictObject({ who: text(40), text: own(200), meaning: text(200) })).min(2).max(14) })
   .nullable();
 
+/**
+ * One model that worked on a course, or several. `via` is where it ran. null: more than one place, or a pasted answer,
+ * where the name is only a claim. No address stands here: a server that the learner typed is 'custom'.
+ */
+export const writerSchema = z.strictObject({ via: z.enum(PROVIDER_IDS).nullable(), model: text(100) });
+
 export const ownPartSchema = z.strictObject({
   id,
   title: text(80),
@@ -130,8 +137,9 @@ export const ownCourseSchema = z
      * `how`: a run of this app, an answer pasted from a chat, or a file. Only "run" on this device is more than a claim.
      */
     madeBy: z.strictObject({
-      advanced: text(100),
-      fast: text(100).nullable(),
+      advanced: writerSchema,
+      /** null: no second reader saw it. */
+      fast: writerSchema.nullable(),
       how: z.enum(['run', 'paste', 'file']),
       promptVersion: z.int().min(0),
       day: z.iso.date(),
@@ -163,5 +171,6 @@ export const newerCourseSchema = z.object({
 });
 
 export type OwnCourse = z.infer<typeof ownCourseSchema>;
+export type Writer = z.infer<typeof writerSchema>;
 export type OwnPart = z.infer<typeof ownPartSchema>;
 export type OwnItem = z.infer<typeof ownItemSchema>;

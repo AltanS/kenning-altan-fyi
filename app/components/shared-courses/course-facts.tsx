@@ -49,7 +49,7 @@ function Origin({ course: { madeBy, checked, from } }: { course: OwnCourse }) {
   return (
     <>
       <Fact name="Models">
-        The file says: {madeBy.advanced}, {madeBy.fast ?? 'no second model'}.
+        The file says: {madeBy.advanced.model}, {madeBy.fast?.model ?? 'no second model'}.
         <span className="block text-muted-foreground">
           {HOW_WORDS[madeBy.how]}, {dayInWords(madeBy.day)}, prompt {madeBy.promptVersion}.
         </span>
