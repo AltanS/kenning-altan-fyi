@@ -3,13 +3,10 @@ import { Cpu } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { QuietButton } from './quiet-button';
+import type { ModelArrival } from './tutor-services';
 
 /** The model file that is being downloaded. */
-export interface Arrival {
-  doneBytes: number;
-  totalBytes: number;
-  isPaused: boolean;
-}
+export type Arrival = NonNullable<ReturnType<ModelArrival['read']>>;
 
 const GB = 1_000_000_000;
 

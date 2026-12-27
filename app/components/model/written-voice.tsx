@@ -19,11 +19,18 @@ export function formRow(text: string): { form: string; says: string } | null {
   return form === undefined || says === undefined ? null : { form, says };
 }
 
-export function WrittenVoice({ blocks, lang }: { blocks: readonly WrittenBlock[]; lang: Lang }) {
+export interface WrittenVoiceProps {
+  blocks: readonly WrittenBlock[];
+  lang: Lang;
+  /** The rows that lead to a rule card. Not on the card itself. They need the page services of Translate and Saved. */
+  hasLinks: boolean;
+}
+
+export function WrittenVoice({ blocks, lang, hasLinks }: WrittenVoiceProps) {
   const { t } = useTranslation('tutor');
   const rows = blocks.flatMap((block) => formRow(block.text) ?? []);
   const texts = blocks.filter((block) => formRow(block.text) === null).map((block) => block.text);
-  const units = [...new Set(blocks.flatMap((block) => block.unitId ?? []))];
+  const units = hasLinks ? [...new Set(blocks.flatMap((block) => block.unitId ?? []))] : [];
   return (
     <div>
       {blocks.some((block) => block.from === 'word-list') && (
