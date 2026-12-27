@@ -44,7 +44,7 @@ function contentOf(lang: Lang): TutorContent {
     return Object.assign({}, unit, { items: [...unit.items, ...own] });
   });
   const tags = z.array(tagSchema).parse(jsonOf('course/' + lang + '/tags.json'));
-  return { units: async () => ({ units, tags }), lexicon: async () => lexicon };
+  return { units: async () => ({ units, tags }), scenes: async () => [], lexicon: async () => lexicon };
 }
 
 const MODEL: TutorModel = { ref: { connectionId: 'here', model: 'gemma-4-E4B-it' }, provider: 'device', place: 'device', name: null, maker: null, label: 'Gemma 4 E4B', cls: 'small', family: 'gemma-4-e4b' };

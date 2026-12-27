@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
+import type { Scene } from '#app/lib/tutor/types';
 import { LETTERS_PER_TOKEN, packContext, type Suggestion, type TutorAnchor, type TutorModel } from '#app/lib/ai/tutor/contracts';
 import type { CheckText } from '#app/lib/ai/tutor/check';
 import type { TutorContent } from '#app/lib/ai/tutor/content';
@@ -22,7 +23,7 @@ const UNIT = unit(1, {
   rule: { short: { en: 'The goal takes -e or -a.', de: 'Das Ziel nimmt -e oder -a.' }, body: { en: 'Where to? Dative.', de: 'Wohin? Dativ.' }, examples: [{ target: 'ev|e|', gloss: { en: 'home', de: 'nach Hause' } }], contrast: {} },
 });
 const TAG = { id: 'tr.dat', unit: UNIT.id, say: { en: 'Going somewhere takes the dative.', de: 'Wohin man geht, steht im Dativ.' } };
-const CONTENT: TutorContent = { units: async () => ({ units: [UNIT], tags: [TAG] }), lexicon: async () => null };
+const CONTENT: TutorContent = { units: async () => ({ units: [UNIT], tags: [TAG] }), scenes: async () => [], lexicon: async () => null };
 const MISS = { kind: 'miss', lang: 'tr', itemKey: skillKey('tr', UNIT.id), exerciseId: UNIT.id + '.1', typed: 'MY-TYPED-ANSWER', right: 'eve', errorTag: TAG.id } as const;
 
 const modelOf = (cls: keyof typeof FAKE_MODELS): TutorModel => {
@@ -298,10 +299,25 @@ describe('the one way into practice', () => {
   });
 });
 
+const CAFE: Scene = { schema: 1, id: 'cafe', lang: 'tr', level: 'A1', after: UNIT.id, title: { en: 'At the café', de: 'Im Café' }, setting: { en: 'x', de: 'x' }, partner: { name: 'Ali', who: { en: 'x', de: 'x' }, address: 'sen' }, goals: [], turns: [] };
+
 describe('a kept note', () => {
+  it('is named by its rule, by its scene and by the rules of its week', async () => {
+    const store = await storeWith();
+    const notes = createTutorNotes({ store, content: { ...CONTENT, scenes: async () => [CAFE] }, now: () => NOW });
+    const titleOf = async (about: TutorAnchor, unitId: string | null) => {
+      const blocks = [{ kind: 'written' as const, from: 'rule-card' as const, text: 'x', unitId }];
+      const { id } = await notes.keep({ schema: 1, anchor: about, question: null, blocks, talk: null });
+      return (await store.rows.documents.get(id))?.title;
+    };
+    assert.equal(await titleOf({ kind: 'rule', lang: 'tr', unitId: UNIT.id }, null), 'Unit title 1');
+    assert.equal(await titleOf({ kind: 'scene', lang: 'tr', sceneId: 'cafe' }, null), 'At the café');
+    assert.equal(await titleOf({ kind: 'week', lang: 'tr', week: 1 }, UNIT.id), 'Unit title 1');
+  });
+
   it('is one document of kind tutor-note, without what the learner typed', async () => {
     const store = await storeWith();
-    const notes = createTutorNotes({ store, now: () => NOW });
+    const notes = createTutorNotes({ store, content: CONTENT, now: () => NOW });
     const { id } = await notes.keep({ schema: 1, anchor: MISS, question: null, blocks: [], talk: null });
     const row = await store.rows.documents.get(id);
     assert.ok(row);

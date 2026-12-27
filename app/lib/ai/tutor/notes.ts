@@ -3,8 +3,8 @@ import { z } from 'zod';
 
 import type { TutorNoteBody, TutorNotes } from '#app/lib/ai/tutor/contracts';
 import { PROVIDER_IDS, PLACES } from '#app/lib/ai/model/port';
-import { readExplainLang } from '#app/lib/ai/tutor/content';
-import { LANGS } from '#app/lib/lang';
+import { readExplainLang, type TutorContent } from '#app/lib/ai/tutor/content';
+import { LANGS, type ExplainLang } from '#app/lib/lang';
 import type { DocumentRow, Store } from '#app/lib/store/ports';
 
 const MOST_BYTES = 60_000;
@@ -62,8 +62,12 @@ const tutorNoteSchema: z.ZodType<TutorNoteBody> = z.object({
 });
 
 /** What the list of notes shows: the question, else the thing that was asked about. */
-function titleOf({ question, anchor: about }: TutorNoteBody): string {
+async function titleOf({ question, anchor: about, blocks }: TutorNoteBody, { content, explainIn }: { content: TutorContent; explainIn: ExplainLang }): Promise<string> {
   if (question !== null) return question;
+  const unitTitles = async (ids: readonly string[]): Promise<string> => {
+    const { units } = await content.units(about.lang);
+    return [...new Set(ids)].flatMap((id) => units.find((unit) => unit.id === id)?.title[explainIn] ?? []).join(', ');
+  };
   switch (about.kind) {
     case 'word':
       return about.lemma;
@@ -74,13 +78,17 @@ function titleOf({ question, anchor: about }: TutorNoteBody): string {
     case 'free':
       return about.topic ?? '';
     case 'rule':
+      return unitTitles([about.unitId]);
     case 'scene':
+      // A pack that is gone from the device leaves no name, and the list shows the kind of the note.
+      return (await content.scenes(about.lang)).find(({ id }) => id === about.sceneId)?.title[explainIn] ?? '';
+    // A week is named by the rules that its written part was about.
     case 'week':
-      return '';
+      return unitTitles(blocks.flatMap((block) => (block.kind === 'written' && block.unitId !== null ? [block.unitId] : [])));
   }
 }
 
-export function createTutorNotes({ store, now = Date.now }: { store: Pick<Store, 'rows'>; now?: () => number }): TutorNotes {
+export function createTutorNotes({ store, content, now = Date.now }: { store: Pick<Store, 'rows'>; content: TutorContent; now?: () => number }): TutorNotes {
   return {
     // The body may still carry what the learner typed: the schema drops it.
     async keep(body) {
@@ -88,13 +96,14 @@ export function createTutorNotes({ store, now = Date.now }: { store: Pick<Store,
       const json = JSON.stringify(kept);
       if (new TextEncoder().encode(json).length > MOST_BYTES) throw new Error('This is too long to keep as a note.');
       const model = kept.blocks.find((block) => block.kind === 'model')?.mark.model;
+      const explainIn = await readExplainLang(store);
       const row: DocumentRow = {
         id: crypto.randomUUID(),
         kind: 'tutor-note',
         at: now(),
-        title: titleOf(kept),
+        title: await titleOf(kept, { content, explainIn }),
         from: kept.anchor.lang,
-        to: await readExplainLang(store),
+        to: explainIn,
         body: z.json().parse(JSON.parse(json)),
       };
       if (model !== undefined) row.model = model;
