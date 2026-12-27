@@ -216,6 +216,21 @@ describe('a model without its connection', () => {
   }
 });
 
+describe('a sheet that was closed without a repair', () => {
+  it('leaves the question in the field and never asks for the sheet a second time', async () => {
+    const { run, asked } = start({ answers: [fails({ state: 'no-model' })] });
+    await run.ask('Why?');
+    const steps: string[] = [];
+    run.subscribe(() => steps.push(run.read().step));
+    await run.sheetClosed();
+    // The screen opens the sheet for every 'held', so there must be none.
+    assert.deepEqual(steps, ['writing', 'closed']);
+    assert.equal(asked.length, 2);
+    await run.open();
+    assert.equal(at(run, 'field').draft, 'Why?');
+  });
+});
+
 describe('a question that got no answer', () => {
   it('leaves the written voice alone when no answer passed the guards', async () => {
     const { run } = start({ answers: [fails({ state: 'refused', failure: 'against-verdict' })] });
