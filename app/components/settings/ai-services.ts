@@ -1,8 +1,8 @@
 /**
  * What the AI section and the sheet of the first model work with. A test hands in fakes.
  *
- * THE APP MAKES IT ONCE, where it makes the services of the tutor (app/components/model/tutor-services.ts), and gives
- * it to SettingsPage and to createFirstModelSheet. `download` is also the `arrival` of TutorServices.
+ * THE APP MAKES IT ONCE, where it makes the services of the tutor (app/components/model/start-ai.ts), and gives it to
+ * SettingsPage (app-ai.ts) and to createFirstModelSheet. `download` is also the `arrival` of TutorServices.
  */
 import { createModelDownload, type ModelDownload } from '#app/components/model/model-download';
 import { takeInUse } from '#app/components/model/device-files';

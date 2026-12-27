@@ -131,6 +131,14 @@ describe('the model voice', () => {
     }
   });
 
+  it('answers a miss that was recorded against a word, which has no rule card', async () => {
+    const { tutor, port } = await tutorWith({ script: [{ text: 'A sentence.' }] });
+    const missedWord = { ...MISS, itemKey: 'c:and:tr:p', errorTag: null };
+    assert.equal((await tutor.ask(missedWord, { question: null })).state, 'ok');
+    assert.doesNotMatch(port.asked[0]?.request.messages.at(-1)?.content ?? '', /The rule behind this mistake/u);
+    assert.deepEqual(await tutor.written(missedWord), []);
+  });
+
   it('shows whole sentences only, each one after its guards', async () => {
     const shown: string[] = [];
     const { tutor } = await tutorWith({
@@ -255,6 +263,13 @@ describe('the week', () => {
     assert.equal(lesson?.lang, 'tr');
     assert.deepEqual(lesson?.topics.map(({ unitId, errorTag, misses }) => ({ unitId, errorTag, misses })), [{ unitId: UNIT.id, errorTag: TAG.id, misses: 3 }]);
     assert.equal(lesson?.topics[0]?.exerciseIds.length, 3);
+  });
+
+  it('has a lesson when words were missed too, and a word is no topic of it', async () => {
+    const store = await withMisses(await storeWith());
+    await store.reviews.append(miss(4, { itemKey: 'c:and:tr:p', errorTag: undefined }));
+    const lesson = await createReadWeek({ store, content: CONTENT })(NOW);
+    assert.deepEqual(lesson?.topics.map(({ unitId, misses }) => ({ unitId, misses })), [{ unitId: UNIT.id, misses: 3 }]);
   });
 
   it('has none for two misses', async () => {
