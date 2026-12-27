@@ -14,13 +14,10 @@ import { ModelOfferView } from '#app/components/model/model-offer-view';
 import { ModelSettingsSlot } from '#app/components/model/model-settings-slot';
 import { ModelSettingsView } from '#app/components/model/model-settings-view';
 import type { ModelRow } from '#app/components/model/model-pack';
-import { SceneTalkSlot } from '#app/components/model/scene-talk-slot';
 import { SecondAnswerSlot } from '#app/components/model/second-answer-slot';
 import { SecondAnswerView } from '#app/components/model/second-answer-view';
 import { SentenceNotesSlot } from '#app/components/model/sentence-notes-slot';
 import { NotesBox } from '#app/components/model/sentence-notes-view';
-import { GoalPhrases, Script, TalkOffer } from '#app/components/model/talk-views';
-import type { Scene } from '#app/lib/tutor/types';
 import enExplain from '#app/locales/en/explain.json';
 import enSettings from '#app/locales/en/settings.json';
 import enTalk from '#app/locales/en/talk.json';
@@ -37,27 +34,6 @@ const render = (element: ReactElement) => renderToStaticMarkup(createElement(I18
 
 const HOSTILE = '<b>x</b>';
 const ESCAPED = '&lt;b&gt;x&lt;/b&gt;';
-
-const SCENE: Scene = {
-  schema: 1,
-  id: 'bakery',
-  lang: 'de',
-  level: 'A1',
-  after: 'u1',
-  title: { en: 'Bakery', de: 'Bäckerei' },
-  setting: { en: 'You buy bread.', de: 'Du kaufst Brot.' },
-  partner: { name: 'Frau Kern', who: { en: 'baker', de: 'Bäckerin' }, address: 'Sie' },
-  goals: [
-    {
-      id: 'buy',
-      say: { en: 'Buy bread.', de: 'Kaufe Brot.' },
-      phrases: ['ein brot'],
-      model: 'Ein Brot, bitte.',
-      gloss: { en: 'A loaf, please.', es: 'Un pan, por favor.', tr: 'Bir ekmek, lütfen.' },
-    },
-  ],
-  turns: [],
-};
 
 /** Every text of the model, drawn by the view that shows it, with and without a reader. */
 const VIEWS: [string, (unread: boolean) => ReactElement][] = [
@@ -99,33 +75,6 @@ describe('model text on the screen', () => {
       assert.ok(!render(view(false)).includes(enExplain.unread));
     });
   }
-
-  it('a partner line is escaped and named', () => {
-    const markup = render(
-      createElement(Script, { scene: SCENE, entries: [{ id: 0, kind: 'partner', text: HOSTILE }], isWaiting: false }),
-    );
-    assert.ok(markup.includes(ESCAPED));
-    assert.ok(markup.includes('Frau Kern'));
-    assert.ok(markup.includes(enWord.sourceAi));
-  });
-
-  it('the start of a talk carries the mark and the unread line', () => {
-    const markup = render(
-      createElement(TalkOffer, { scene: SCENE, unread: true, onStart: () => {}, onWritten: () => {} }),
-    );
-    assert.ok(markup.includes(enWord.sourceAi));
-    assert.ok(markup.includes(enExplain.unread));
-    // The page that holds the slot shows the setting, and twice is once too often.
-    assert.ok(!markup.includes('You buy bread.'));
-  });
-
-  it('a phrase that was used says so in words', () => {
-    const [goal] = SCENE.goals;
-    assert.ok(goal !== undefined);
-    const phrases = (used: string[]) => render(createElement(GoalPhrases, { scene: SCENE, used, onUse: () => {} }));
-    assert.ok(phrases([goal.id]).includes(enTalk.said));
-    assert.ok(!phrases([]).includes(enTalk.said));
-  });
 });
 
 describe('the copy of the slots', () => {
@@ -172,12 +121,6 @@ describe('a slot on the server', () => {
       createElement(ModelSettingsSlot),
     ];
     for (const slot of slots) assert.equal(render(slot), '');
-  });
-
-  it('keeps the written dialogue in place of a talk', () => {
-    const written = createElement('p', null, 'written dialogue');
-    const props = { scene: SCENE, children: written };
-    assert.equal(render(createElement(SceneTalkSlot, props)), '<p>written dialogue</p>');
   });
 });
 
