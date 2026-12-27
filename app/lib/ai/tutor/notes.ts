@@ -44,6 +44,7 @@ const tutorNoteSchema: z.ZodType<TutorNoteBody> = z.object({
       z.object({ kind: z.literal('model'), text: z.string(), mark: modelMarkSchema }),
     ]),
   ),
+  sources: z.array(z.object({ unitId: z.string() })).optional(),
   talk: z
     .object({
       lines: z.array(z.object({ who: z.enum(['partner', 'learner']), text: z.string() })),
