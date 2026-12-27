@@ -188,6 +188,7 @@
     "solvedProvider": "{{model}} at {{provider}} solved {{solved}} of {{total}} exercises without seeing the answers.",
     "solvedSelf": "The same model solved {{solved}} of {{total}} exercises without seeing the answers. It misses its own mistakes more often.",
     "listBy": "Written by {{model}}",
-    "listByDevice": "Written by {{model}} on a learner's device"
+    "listByDevice": "Written by {{model}} on a learner's device",
+    "listByChat": "Written in a chat with a model"
   }
 }

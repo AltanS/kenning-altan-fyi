@@ -7,6 +7,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { I18nextProvider, initReactI18next } from 'react-i18next';
 import { MemoryRouter } from 'react-router';
 
+import { TutorServicesContext } from '#app/components/model/tutor-services';
 import { WordCard } from '#app/components/page/word-card';
 import type { LexiconPack, WordLayer } from '#app/lib/dictionary/contracts';
 import { createLexicon } from '#app/lib/dictionary/lexicon';
@@ -16,8 +17,10 @@ import { learnerWord } from '#app/lib/page/learner-word';
 import { PageServicesProvider } from '#app/lib/page/services';
 import { StoreProvider } from '#app/lib/store/use-live';
 import common from '#app/locales/en/common.json';
+import tutor from '#app/locales/en/tutor.json';
 import translate from '#app/locales/en/translate.json';
 import word from '#app/locales/en/word.json';
+import { smallTutor } from '../model/small-tutor';
 import { concept, fakeServices, MONDAY, pageStore } from './fixtures';
 
 const PACK: LexiconPack = {
@@ -69,11 +72,12 @@ async function card({ surface, lang, into, studied = 'tr', guess, device }: Aske
   const i18n = createInstance();
   void i18n.use(initReactI18next).init({
     lng: 'en',
-    resources: { en: { common, translate, word } },
+    resources: { en: { common, translate, tutor, word } },
     interpolation: { escapeValue: false },
   });
   const drawn = createElement(WordCard, { answer, lexicon, word: learnt, entryId: 'e1', studied });
-  const inServices = createElement(PageServicesProvider, { value: services }, drawn);
+  const withTutor = createElement(TutorServicesContext, { value: smallTutor().services }, drawn);
+  const inServices = createElement(PageServicesProvider, { value: services }, withTutor);
   const inStore = createElement(StoreProvider, { value: pageStore({ now: MONDAY }) }, inServices);
   const page = createElement(MemoryRouter, null, createElement(I18nextProvider, { i18n }, inStore));
   return renderToStaticMarkup(page)
@@ -108,6 +112,13 @@ describe('the answer to one word', () => {
   it('does not take a text with a comma apart', async () => {
     const text = await card({ surface: 'bir dakika', lang: 'tr', into: 'en' });
     assert.match(text, /^one moment, please \[Copy one moment, please\] bir dakika, /);
+  });
+});
+
+describe('the way to a question', () => {
+  it('stands last, also under a word that is not in the list', async () => {
+    assert.match(await card({ surface: 'station', lang: 'en', into: 'tr' }), / Ask about this word$/);
+    assert.match(await card({ surface: 'zzz', lang: 'tr', into: 'en', guess: 'x' }), / Ask about this word$/);
   });
 });
 

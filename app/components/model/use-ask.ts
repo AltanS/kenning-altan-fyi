@@ -15,7 +15,7 @@ import type { ModelMark, TutorModel } from '#app/lib/ai/tutor/contracts';
 import { reportError } from '#app/lib/report-error';
 import { useStore } from '#app/lib/store/use-live';
 import type { Arrival } from './ask-waiting';
-import { createAskRun, moveOf, type AskAnchor, type AskRun, type AskState } from './ask-run';
+import { createAskRun, moveOf, type AskAnchor, type AskRun, type AskRunDeps, type AskState } from './ask-run';
 import { useTutorServices } from './tutor-services';
 
 export interface Ask {
@@ -50,10 +50,27 @@ function useModelNews(run: AskRun, step: AskState['step'], isArriving: boolean):
   }, [kv, live, run, isWaiting, isArriving]);
 }
 
-export function useAsk(anchor: AskAnchor): Ask {
+/** The run of this place from before, or a new one that is remembered. */
+function rememberedRun(kept: Map<string, AskRun>, deps: AskRunDeps): AskRun {
+  const key = JSON.stringify(deps.anchor);
+  const before = kept.get(key);
+  if (before !== undefined) return before;
+  const run = createAskRun(deps);
+  kept.set(key, run);
+  return run;
+}
+
+/**
+ * 'kept' is for a text that stands on its page without a tap: with it, the learner who comes back finds the same run,
+ * and no model is asked, or paid, a second time. A run that was left while it was writing is still in 'writing'.
+ */
+export function useAsk(anchor: AskAnchor, kept?: Map<string, AskRun>): Ask {
   const { t } = useTranslation(['tutor', 'settings']);
   const { tutor, notes, arrival, FirstModelSheet } = useTutorServices();
-  const [run] = useState(() => createAskRun({ anchor, tutor, notes, arrival, onFault: fault }));
+  const [run] = useState(() => {
+    const deps = { anchor, tutor, notes, arrival, onFault: fault };
+    return kept === undefined ? createAskRun(deps) : rememberedRun(kept, deps);
+  });
   const state = useSyncExternalStore(run.subscribe, run.read, run.read);
   const coming = useSyncExternalStore(arrival.subscribe, arrival.read, arrival.read);
   /** The sheet is drawn from the first time it opens, so that a closed one can still slide away. */

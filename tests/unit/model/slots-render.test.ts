@@ -14,10 +14,6 @@ import { ModelOfferView } from '#app/components/model/model-offer-view';
 import { ModelSettingsSlot } from '#app/components/model/model-settings-slot';
 import { ModelSettingsView } from '#app/components/model/model-settings-view';
 import type { ModelRow } from '#app/components/model/model-pack';
-import { SecondAnswerSlot } from '#app/components/model/second-answer-slot';
-import { SecondAnswerView } from '#app/components/model/second-answer-view';
-import { SentenceNotesSlot } from '#app/components/model/sentence-notes-slot';
-import { NotesBox } from '#app/components/model/sentence-notes-view';
 import enExplain from '#app/locales/en/explain.json';
 import enSettings from '#app/locales/en/settings.json';
 import enTalk from '#app/locales/en/talk.json';
@@ -26,56 +22,11 @@ import enWord from '#app/locales/en/word.json';
 const i18n = createInstance();
 void i18n.use(initReactI18next).init({
   lng: 'en',
-  resources: { en: { explain: enExplain, settings: enSettings, talk: enTalk, word: enWord } },
+  resources: { en: { explain: enExplain, settings: enSettings, talk: enTalk } },
   interpolation: { escapeValue: false },
 });
 
 const render = (element: ReactElement) => renderToStaticMarkup(createElement(I18nextProvider, { i18n }, element));
-
-const HOSTILE = '<b>x</b>';
-const ESCAPED = '&lt;b&gt;x&lt;/b&gt;';
-
-/** Every text of the model, drawn by the view that shows it, with and without a reader. */
-const VIEWS: [string, (unread: boolean) => ReactElement][] = [
-  [
-    'second answer',
-    (unread) =>
-      createElement(SecondAnswerView, {
-        state: { kind: 'ok', text: HOSTILE, unread },
-        to: 'tr',
-        isWaitingShown: false,
-        onAsk: () => {},
-      }),
-  ],
-  [
-    'sentence notes',
-    (unread) =>
-      createElement(NotesBox, {
-        lang: 'de',
-        translationLang: 'en',
-        unread,
-        parts: [{ kind: 'part', words: ['eine Jacke'], text: HOSTILE }],
-        examples: { phrase: 'Jacke', sentences: ['Die Jacke ist neu.'], unread },
-        isWriting: false,
-        isKept: false,
-        onKeep: () => {},
-        onHide: () => {},
-      }),
-  ],
-];
-
-describe('model text on the screen', () => {
-  for (const [name, view] of VIEWS) {
-    it(name + ' is escaped and carries the mark, with the unread line only when unread', () => {
-      const unread = render(view(true));
-      assert.ok(unread.includes(ESCAPED), unread);
-      assert.ok(!unread.includes(HOSTILE));
-      assert.ok(unread.includes(enWord.sourceAi));
-      assert.ok(unread.includes(enExplain.unread));
-      assert.ok(!render(view(false)).includes(enExplain.unread));
-    });
-  }
-});
 
 describe('the copy of the slots', () => {
   const folder = join(import.meta.dirname, '../../../app/components/model');
@@ -108,18 +59,7 @@ describe('the copy of the slots', () => {
 
 describe('a slot on the server', () => {
   it('draws nothing before it knows that the feature is open', () => {
-    const slots = [
-      createElement(SecondAnswerSlot, { text: 'Hallo', from: 'de', to: 'tr', first: 'Merhaba' }),
-      createElement(SentenceNotesSlot, {
-        sentence: 'Hallo.',
-        lang: 'de',
-        translation: 'Hello.',
-        translationLang: 'en',
-        entryId: 'h:1',
-      }),
-      createElement(ModelOfferSlot),
-      createElement(ModelSettingsSlot),
-    ];
+    const slots = [createElement(ModelOfferSlot), createElement(ModelSettingsSlot)];
     for (const slot of slots) assert.equal(render(slot), '');
   });
 });

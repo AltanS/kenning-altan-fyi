@@ -4,11 +4,11 @@ import { describe, it } from 'node:test';
 import { createElement } from 'react';
 
 import { AskFlow } from '#app/components/model/ask-flow';
-import { createAskRun, type AskAnchor, type AskState } from '#app/components/model/ask-run';
+import { createAskRun, type AskAnchor, type AskRun, type AskState } from '#app/components/model/ask-run';
 import { AskSlot } from '#app/components/model/ask-slot';
 import type { Arrival } from '#app/components/model/ask-waiting';
 import { TutorServicesContext } from '#app/components/model/tutor-services';
-import type { Ask } from '#app/components/model/use-ask';
+import { useAsk, type Ask } from '#app/components/model/use-ask';
 import { isOfferDue } from '#app/components/model/use-tutor-offer';
 import { createMemoryStore } from '#app/lib/store/memory';
 import { StoreProvider } from '#app/lib/store/use-live';
@@ -120,14 +120,47 @@ describe('the row under a card', () => {
   });
 });
 
+/** One visit to a page. Leaving it is not seen here: a server runs no effects. */
+function visit(kept: Map<string, AskRun> | undefined, anchor: AskAnchor): AskRun {
+  const runs: AskRun[] = [];
+  function Page() {
+    runs.push(useAsk(anchor, kept).run);
+    return null;
+  }
+  const { services } = smallTutor();
+  draw(
+    createElement(
+      StoreProvider,
+      { value: createMemoryStore() },
+      createElement(TutorServicesContext, { value: services }, createElement(Page)),
+    ),
+  );
+  const [run] = runs;
+  assert.ok(run !== undefined);
+  return run;
+}
+
+describe('a text that stands without a tap', () => {
+  it('is the same run at the next visit, and another one for another week', () => {
+    const kept = new Map<string, AskRun>();
+    const week = { kind: 'week', lang: 'tr', week: 12 } as const;
+    const first = visit(kept, week);
+    assert.equal(visit(kept, { ...week }), first);
+    assert.notEqual(visit(kept, { ...week, week: 13 }), first);
+  });
+
+  it('is a new run where nobody asked to keep it', () => {
+    assert.notEqual(visit(undefined, WORD), visit(undefined, WORD));
+  });
+});
+
 describe('the line that offers a model unasked', () => {
   it('waits for five sentences, and never comes after an answer', () => {
-    const facts = { hasModel: false, translated: 5, offer: undefined };
+    const facts = { translated: 5, offer: undefined };
     assert.equal(isOfferDue(facts), true);
     assert.equal(isOfferDue({ ...facts, offer: 'unseen' }), true);
     assert.equal(isOfferDue({ ...facts, translated: 4 }), false);
     assert.equal(isOfferDue({ ...facts, translated: undefined }), false);
-    assert.equal(isOfferDue({ ...facts, hasModel: true }), false);
     assert.equal(isOfferDue({ ...facts, offer: 'refused' }), false);
     assert.equal(isOfferDue({ ...facts, offer: 'accepted' }), false);
   });

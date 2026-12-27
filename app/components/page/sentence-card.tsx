@@ -1,8 +1,7 @@
 import { useTranslation } from 'react-i18next';
 
-import { ModelOfferSlot } from '#app/components/model/model-offer-slot';
-import { SecondAnswerSlot } from '#app/components/model/second-answer-slot';
-import { SentenceNotesSlot } from '#app/components/model/sentence-notes-slot';
+import { AskSlot } from '#app/components/model/ask-slot';
+import { SentenceHelp } from '#app/components/model/sentence-help';
 import { AlsoListed } from '#app/components/page/also-listed';
 import { AnswerCard } from '#app/components/page/answer-card';
 import { BetterAnswerOffer } from '#app/components/page/better-answer';
@@ -41,8 +40,12 @@ export function SentenceCard({ request, answer, entryId, studied, hasTapHint, be
   // there is nothing to choose, and "To a friend or a child" is wrong above "Will you marry me?".
   const isPaired = lines.length > 1;
   const studiedText = isTargetStudied ? lines.map((line) => line.text).join(' ') : text;
-  const first =
-    isTargetStudied ? { text: answer.text, gloss: text, into: from } : { text, gloss: answer.text, into: to };
+  const about = { kind: 'sentence', lang: studied, entryId } as const;
+  /** What a model is asked about: the sentence of the language that the reader learns. */
+  const anchor =
+    isTargetStudied ?
+      { ...about, text: answer.text, translation: text, translationLang: from }
+    : { ...about, text, translation: answer.text, translationLang: to };
   const actionsFor = (translation: string) => (
     <>
       <ListenButton text={translation} lang={to} />
@@ -81,17 +84,10 @@ export function SentenceCard({ request, answer, entryId, studied, hasTapHint, be
       <PivotLine answer={answer} to={to} />
       {better !== null && <BetterAnswerOffer direction={{ from, to }} better={better} onImprove={onImprove} />}
       {/* A sentence of the phrasebook needs no second opinion. */}
-      {answer.written === null && <SecondAnswerSlot text={text} from={from} to={to} first={answer.text} />}
-      <SentenceNotesSlot
-        sentence={first.text}
-        lang={studied}
-        translation={first.gloss}
-        translationLang={first.into}
-        entryId={entryId}
-      />
+      <SentenceHelp anchor={anchor} second={answer.written === null ? { text, from, to, first: answer.text } : null} />
       <RuleLinks text={studiedText} lang={studied} />
       <StandingNote entryId={entryId} />
-      <ModelOfferSlot />
+      <AskSlot anchor={anchor} />
     </AnswerCard>
   );
 }
