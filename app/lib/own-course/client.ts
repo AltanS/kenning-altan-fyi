@@ -5,7 +5,6 @@
 import { OPEN_DATABASE } from '#app/lib/store/app-device';
 import { isStillWaiting, startsWaiting } from './go-pending';
 import { makerBusy } from './maker-busy';
-import type { OldAccountCommand } from './old-account';
 import { makerPort } from './page-models';
 import { wishDraft } from './wish-draft';
 import { answerOverPort } from './worker/port-models';
@@ -47,10 +46,7 @@ function start(): Worker {
 
 /** For `useSyncExternalStore`: `subscribe` starts the worker. */
 export const maker = {
-  send(command: Exclude<MakerCommand, { type: 'open' }> | OldAccountCommand): void {
-    if (command.type === 'connect' || command.type === 'paste-key' || command.type === 'stay' || command.type === 'disconnect') {
-      throw new Error('The maker holds no key any more.');
-    }
+  send(command: Exclude<MakerCommand, { type: 'open' }>): void {
     start().postMessage(command, []);
     if (startsWaiting(command, snapshot.run)) set({ ...snapshot, isGoPending: true });
   },

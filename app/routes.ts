@@ -98,7 +98,7 @@ export default [
     route('/notes', 'routes/notes.tsx'),
     route('/notes/:id', 'routes/notes.$id.tsx'),
     route('/settings', 'routes/settings.tsx'),
-    // Where OpenRouter sends the reader back to (app/lib/own-course/connect.ts).
+    // Where OpenRouter sends the reader back to (app/lib/ai/model/sign-in.ts).
     route('/settings/connect', 'routes/settings.connect.tsx'),
     route('/check', 'routes/check.tsx'),
     // Where the service worker sends a server page that it could not reach.

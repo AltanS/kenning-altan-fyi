@@ -71,13 +71,13 @@ describe('a connection', () => {
   it('is checked with its key, and then answers', async () => {
     const page = openPage();
     const { id, status, label, target } = await page.connections.add({ provider: 'openrouter' });
-    assert.deepEqual([status, label, target], [{ state: 'unchecked' }, 'OpenRouter', 'openrouter']);
+    assert.deepEqual([status, label, target], [{ state: 'unchecked', since: null }, 'OpenRouter', 'openrouter']);
     assert.equal(page.channels.length, 0, 'a gate started before anybody needed it');
 
     const check = await page.connections.giveKey(id, GOOD_KEY, { stay: true });
     assert.ok(check.ok);
     assert.ok(check.models.some((model) => model.id === MODEL));
-    assert.deepEqual(await statusOf(page), { state: 'ready', account: { limitUsd: 5, leftUsd: 4.5, endsAt: '2027-01-26T00:00:00Z' }, isKeyKept: true });
+    assert.deepEqual(await statusOf(page), { state: 'ready', account: { limitUsd: 5, leftUsd: 4.5, endsAt: '2027-01-26T00:00:00Z' }, isKeyKept: true, models: check.models.length });
 
     const result = await page.port.ask({ connectionId: id, model: MODEL }, REQUEST);
     assert.ok(result.ok);
@@ -105,9 +105,11 @@ describe('a connection', () => {
     const first = openPage();
     const ref = await connected(first);
     const second = openPage({ store: first.store, held: first.held });
-    assert.deepEqual(await statusOf(second), { state: 'unchecked' });
+    assert.deepEqual(await statusOf(second), { state: 'unchecked', since: null });
     assert.equal(await problemOf(second, ref), null);
-    assert.equal((await statusOf(second))?.state, 'ready');
+    const answered = await statusOf(second);
+    assert.ok(answered?.state === 'ready');
+    assert.equal(answered.models, 0, 'an answer has listed no models');
 
     await second.connections.setStay(false);
     const third = openPage({ store: first.store, held: first.held });
@@ -130,17 +132,25 @@ describe('a connection', () => {
     assert.equal(await problemOf(page, { ...ref, model: modelOf('no-funds') }), 'no-funds');
     assert.deepEqual(await statusOf(page), { state: 'problem', problem: 'no-funds' });
     assert.equal(await problemOf(page, ref), null);
-    assert.equal((await statusOf(page))?.state, 'ready');
+    const again = await statusOf(page);
+    assert.ok(again?.state === 'ready' && again.models > 0, 'the number of the last check is lost');
     // One unknown model says nothing about the connection.
     assert.equal(await problemOf(page, { ...ref, model: modelOf('unknown-model') }), 'model-not-found');
     assert.equal((await statusOf(page))?.state, 'ready');
   });
 
-  it('is unchecked after its gate crashed', async () => {
+  it('is unchecked after its gate crashed, and says when it was checked', async () => {
     const page = openPage();
     await connected(page);
     page.channels[0]?.break();
-    assert.deepEqual(await statusOf(page), { state: 'unchecked' });
+    assert.deepEqual(await statusOf(page), { state: 'unchecked', since: 1000 });
+  });
+
+  it('says in the next page when one of its models was tested', async () => {
+    const first = openPage();
+    await first.connections.test(await connected(first));
+    const second = openPage({ store: first.store, held: first.held, deps: { now: () => 2000 } });
+    assert.deepEqual(await statusOf(second), { state: 'unchecked', since: 1000 });
   });
 
   it('is made once for one address', async () => {
