@@ -1,6 +1,6 @@
 /**
- * Owns the Bergamot worker: starts it at the first call, ends it when it failed, was released or was not used for
- * some time. The next call starts a new one.
+ * Owns the Bergamot workers, one for each route that is in use: a worker never changes its route, see
+ * bergamot-core.ts. It ends them when they failed, were released or were not used for some time.
  */
 import { deferred, type Deferred } from './deferred';
 import { EngineError } from './engine-error';
@@ -31,6 +31,24 @@ export interface BergamotClient {
   release(): void;
 }
 
+/** The engine broke, not the files: a new worker can do the same job. */
+class EngineBroke extends Error {}
+
+function released(): Error {
+  return new Error('The translation worker was released');
+}
+
+interface Held {
+  worker: BergamotWorker;
+  directions: number;
+}
+
+interface Call {
+  id: number;
+  worker: BergamotWorker;
+  answer: Deferred<Translated>;
+}
+
 export function createBergamotClient({
   spawn,
   timers,
@@ -38,59 +56,111 @@ export function createBergamotClient({
   spawn: () => BergamotWorker;
   timers: Timers;
 }): BergamotClient {
-  let worker: BergamotWorker | null = null;
+  /** By route, in order of last use, the oldest first. */
+  const held = new Map<string, Held>();
+  let call: Call | null = null;
+  let tail: Promise<unknown> = Promise.resolve();
   let cancelIdle: (() => void) | null = null;
   let lastId = 0;
-  const waiting = new Map<number, Deferred<Translated>>();
+  let open = 0;
+  /** Counts the releases. A job from before a release is not started after it. */
+  let releases = 0;
 
-  function end(error: Error): void {
-    cancelIdle?.();
-    cancelIdle = null;
-    worker?.terminate();
-    worker = null;
-    for (const call of waiting.values()) call.reject(error);
-    waiting.clear();
+  function end(worker: BergamotWorker, error: Error): void {
+    worker.terminate();
+    for (const [route, entry] of held) if (entry.worker === worker) held.delete(route);
+    if (call?.worker !== worker) return;
+    call.answer.reject(error);
+    call = null;
+  }
+
+  function endAll(error: Error): void {
+    for (const { worker } of held.values()) end(worker, error);
   }
 
   function release(): void {
-    end(new Error('The translation worker was released'));
+    cancelIdle?.();
+    cancelIdle = null;
+    releases += 1;
+    endAll(released());
   }
 
-  function receive(reply: BergamotReply): void {
-    const call = waiting.get(reply.id);
-    if (call === undefined) return;
+  function receive(worker: BergamotWorker, reply: BergamotReply): void {
+    if (call === null || call.worker !== worker || call.id !== reply.id) return;
     if (!reply.ok) {
       // A failed engine can be left broken, so it is not used again.
-      end(reply.reason === null ? new Error(reply.message) : new EngineError(reply.reason));
+      end(worker, reply.reason === null ? new EngineBroke(reply.message) : new EngineError(reply.reason));
       return;
     }
-    waiting.delete(reply.id);
-    if (waiting.size === 0) cancelIdle = timers.after(IDLE_MS, release);
-    call.resolve({ text: reply.text, via: reply.via });
+    call.answer.resolve({ text: reply.text, via: reply.via });
+    call = null;
   }
 
   function start(): BergamotWorker {
     const made = spawn();
-    // A late event of a worker that was ended must not hit its successor.
-    made.addEventListener('message', ({ data }) => {
-      if (made === worker) receive(data);
-    });
-    made.addEventListener('error', () => {
-      if (made === worker) end(new Error('The translation worker stopped'));
-    });
+    made.addEventListener('message', ({ data }) => receive(made, data));
+    made.addEventListener('error', () => end(made, new EngineBroke('The translation worker stopped')));
     return made;
   }
 
+  /** The worker of this route. Others are ended, the oldest first, until the directions of all fit. */
+  function workerFor({ route, maxDirections }: BergamotJob): BergamotWorker {
+    const key = route.map((files) => files.direction).join(' ');
+    const known = held.get(key);
+    if (known !== undefined) {
+      held.delete(key);
+      held.set(key, known);
+      return known.worker;
+    }
+    let directions = route.length;
+    for (const entry of held.values()) directions += entry.directions;
+    for (const entry of held.values()) {
+      if (directions <= maxDirections) break;
+      directions -= entry.directions;
+      end(entry.worker, released());
+    }
+    const worker = start();
+    held.set(key, { worker, directions: route.length });
+    return worker;
+  }
+
+  function attempt(job: BergamotJob): Promise<Translated> {
+    const worker = workerFor(job);
+    lastId += 1;
+    call = { id: lastId, worker, answer: deferred<Translated>() };
+    const { promise } = call.answer;
+    worker.postMessage({ ...job, id: lastId }, []);
+    return promise;
+  }
+
+  /** One more try in a new worker, never a third. A translation changes nothing, so doing it again is safe. */
+  async function answer(job: BergamotJob, born: number): Promise<Translated> {
+    if (born !== releases) throw released();
+    try {
+      return await attempt(job);
+    } catch (error) {
+      if (!(error instanceof EngineBroke) || born !== releases) throw error;
+      // Short memory can be what broke it, so the second try runs with no other worker beside it.
+      endAll(released());
+      return attempt(job);
+    }
+  }
+
+  function afterJob(): void {
+    open -= 1;
+    if (open === 0 && held.size > 0) cancelIdle = timers.after(IDLE_MS, release);
+  }
+
   return {
+    // One job at a time: two loads side by side would pass the limit of memory.
     run(job) {
       cancelIdle?.();
       cancelIdle = null;
-      worker ??= start();
-      lastId += 1;
-      const call = deferred<Translated>();
-      waiting.set(lastId, call);
-      worker.postMessage({ ...job, id: lastId }, []);
-      return call.promise;
+      open += 1;
+      const born = releases;
+      const reply = tail.then(() => answer(job, born));
+      tail = reply.then(afterJob, afterJob);
+      return reply;
     },
     release,
   };

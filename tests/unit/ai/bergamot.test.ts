@@ -5,6 +5,7 @@ import { createBergamotEngine, type BergamotEngineEnv } from '#app/lib/ai/transl
 import { IDLE_MS } from '#app/lib/ai/translate/bergamot-client';
 import { EngineError } from '#app/lib/ai/translate/engine-error';
 import { createSentenceCache } from '#app/lib/ai/translate/run-pieces';
+import type { Lang } from '#app/lib/lang';
 import type { PackState } from '#app/lib/packs/manifest';
 import { echo, fakePacks, fakeTimers, fakeWorkers, settle } from './support';
 
@@ -138,18 +139,59 @@ describe('Bergamot translate', () => {
     assert.equal(workers.spawned[0]?.requests.length, 1);
   });
 
-  it('rejects the running call when the worker crashes and starts a new one next time', async () => {
+  it('tries a job once more in a new worker when the engine breaks', async () => {
+    let calls = 0;
+    const workers = fakeWorkers((request) => {
+      calls += 1;
+      return calls === 1 ? { id: request.id, ok: false, message: 'memory access out of bounds', reason: null } : echo(request);
+    });
+    const { engine } = setup({ ready: DE_TR }, { spawn: workers.spawn });
+    assert.equal((await engine.translate({ text: 'Hallo.', from: 'de', to: 'tr' })).text, 'tr(Hallo.)');
+    assert.deepEqual(
+      workers.spawned.map((worker) => [worker.terminated, worker.requests.length]),
+      [[true, 1], [false, 1]],
+    );
+  });
+
+  it('gives up after the second try, and starts anew next time', async () => {
     let silent = true;
     const workers = fakeWorkers((request) => (silent ? null : echo(request)));
     const { engine } = setup({ ready: DE_TR }, { spawn: workers.spawn });
     const run = engine.translate({ text: 'Hallo.', from: 'de', to: 'tr' });
+    const failed = assert.rejects(run, /worker stopped/u);
     await settle();
     workers.spawned[0]?.crash();
-    await assert.rejects(run, /worker stopped/u);
+    await settle();
+    workers.spawned[1]?.crash();
+    await failed;
+    assert.equal(workers.spawned.length, 2);
     silent = false;
     assert.equal((await engine.translate({ text: 'Hallo.', from: 'de', to: 'tr' })).text, 'tr(Hallo.)');
-    assert.equal(workers.spawned.length, 2);
-    assert.equal(workers.spawned[0]?.terminated, true);
+    assert.equal(workers.spawned.length, 3);
+  });
+
+  it('does not try again when a file is gone', async () => {
+    const workers = fakeWorkers(({ id }) => ({ id, ok: false, message: 'gone', reason: 'evicted' }));
+    const { engine } = setup({ ready: DE_TR }, { spawn: workers.spawn });
+    await assert.rejects(engine.translate({ text: 'Hallo.', from: 'de', to: 'tr' }), new EngineError('evicted'));
+    assert.equal(workers.spawned.length, 1);
+  });
+
+  it('gives each route a worker of its own and keeps them up to the number of directions', async () => {
+    const { engine, workers } = setup({ ready: [...DE_TR, 'mt-tr-en', 'mt-en-de'] }, { mobile: async () => true });
+    const say = (from: Lang, to: Lang, text: string) => engine.translate({ text, from, to });
+    const state = () => workers.spawned.map((worker) => (worker.terminated ? 'ended' : 'live'));
+
+    await say('de', 'en', 'Eins.');
+    await say('en', 'tr', 'Zwei.');
+    await say('de', 'en', 'Drei.');
+    assert.deepEqual(state(), ['live', 'live']);
+
+    await say('tr', 'en', 'Vier.');
+    assert.deepEqual(state(), ['live', 'ended', 'live']);
+
+    await say('tr', 'de', 'Fünf.');
+    assert.deepEqual(state(), ['ended', 'ended', 'ended', 'live']);
   });
 
   it('ends the worker after five minutes without a call', async () => {
