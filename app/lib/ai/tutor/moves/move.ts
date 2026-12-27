@@ -18,6 +18,8 @@ export interface AskInput {
   level: TutorLevel;
   /** The lines of the learner card that fit the budget. */
   facts: readonly string[];
+  /** A rule of the course stands in the facts. */
+  hasRule: boolean;
   /** null: the standing question of the move. */
   question: string | null;
   /** Earlier questions and answers about the same thing, oldest first. */
@@ -31,4 +33,4 @@ export function tagged(tag: string, lines: readonly string[]): string {
 }
 
 /** A model of the size 'small' loses the end of a long list of rules, so it gets the short one. */
-export const isShort = (style: AskStyle): boolean => style.contextTokens <= 500;
+export const isShort = (style: AskStyle): boolean => style.maxTokens <= 160;

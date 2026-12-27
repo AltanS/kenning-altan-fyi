@@ -26,6 +26,7 @@ const anchor = z.discriminatedUnion('kind', [
 export const modelMarkSchema = z.object({
   model: z.string(),
   name: z.string().nullable(),
+  maker: z.string().nullable(),
   provider: z.enum(PROVIDER_IDS),
   place: z.enum(PLACES),
   family: z.string(),

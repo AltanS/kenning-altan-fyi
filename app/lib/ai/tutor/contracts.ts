@@ -86,6 +86,8 @@ export interface ModelMark {
   model: string;
   /** Whom the words went to, as whereOf names it: "OpenRouter", "Ollama", "ai.example.org". null for 'device' and 'browser'. */
   name: string | null;
+  /** Who made the model, where the provider passes the words on to them: "Anthropic" at OpenRouter. Else null. */
+  maker: string | null;
   provider: ProviderId;
   place: Place;
   family: string;
@@ -116,7 +118,8 @@ export type TutorBlock =
 
 /** What a move answers. The screen draws each case in another way, and none of them is an empty place. */
 export type TutorAnswer<Value> =
-  | { state: 'ok'; value: Value; mark: ModelMark }
+  /** 'sources': the units of the course that the model was told about, for a link to each rule card. Only from 'ask'. */
+  | { state: 'ok'; value: Value; mark: ModelMark; sources?: readonly { unitId: string }[] }
   /** A guard stopped the text, also at the second try. The written voice stays alone. */
   | { state: 'refused'; failure: GuardName }
   | { state: 'problem'; problem: AiProblem }
@@ -131,6 +134,7 @@ export interface TutorModel {
   place: Place;
   /** As in ModelMark. */
   name: string | null;
+  maker: string | null;
   /** The name the learner gave or we know: "Gemma 4 E4B", "Claude Sonnet 5.6". */
   label: string;
   cls: ModelClass;
@@ -142,25 +146,29 @@ export type WhereKey = 'where.on-device' | 'where.in-browser' | 'where.on-comput
 
 export interface WhereLine {
   key: WhereKey;
-  /** The provider or the host. null where the sentence names nobody. */
-  name: string | null;
+  /**
+   * The provider or the host, and the maker behind it. Empty where the sentence names nobody. The screen joins them
+   * with Intl.ListFormat in the language of the interface and passes the result as "name".
+   */
+  names: string[];
 }
 
 /** The one plain sentence about where the words go (ruling R3). A pure function of the place, so no screen can write its own. */
-export function whereOf(model: Pick<TutorModel, 'place' | 'name'>): WhereLine {
+export function whereOf(model: Pick<TutorModel, 'place' | 'name' | 'maker'>): WhereLine {
+  const names = [model.name, model.maker].filter((name) => name !== null);
   switch (model.place) {
     case 'device':
-      return { key: 'where.on-device', name: null };
+      return { key: 'where.on-device', names: [] };
     case 'browser':
-      return { key: 'where.in-browser', name: null };
+      return { key: 'where.in-browser', names: [] };
     case 'this-computer':
-      return { key: 'where.on-computer', name: model.name };
+      return { key: 'where.on-computer', names };
     case 'home-network':
-      return { key: 'where.on-network', name: model.name };
+      return { key: 'where.on-network', names };
     case 'address':
-      return { key: 'where.to-address', name: model.name };
+      return { key: 'where.to-address', names };
     case 'cloud':
-      return { key: 'where.to-provider', name: model.name };
+      return { key: 'where.to-provider', names };
   }
 }
 
@@ -260,6 +268,11 @@ export type ReadWeek = (now: number) => Promise<WeekLesson | null>;
 export interface AskOptions {
   /** null: the standing question of the anchor ("What should I know about this word?"). At most 300 characters. */
   question: string | null;
+  /**
+   * Earlier questions and answers about this anchor, oldest first. The screen holds them. The last two are sent, cut
+   * to the budget, so that a follow-up is understood. A null question is the standing one.
+   */
+  before?: readonly { question: string | null; answer: string }[];
   /** Called with every whole sentence that passed the guards. Nothing reaches the screen before that. */
   onSentence?: (text: string) => void;
   signal?: AbortSignal;

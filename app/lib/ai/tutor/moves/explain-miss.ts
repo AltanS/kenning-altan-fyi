@@ -1,6 +1,7 @@
 /** "Explain it another way". Code has given the verdict, and the model may not speak against it. */
 import { LANGUAGE_NAMES, tagged, type AskInput, type Prompt } from './move';
 import { tutorPrompt } from './tutor-voice';
+import { STANDING_QUESTIONS } from './standing';
 
 export interface MissInput extends AskInput {
   /** What the learner typed. It comes from the screen of that moment and is never stored. */
@@ -10,7 +11,7 @@ export interface MissInput extends AskInput {
 export function explainMiss(input: MissInput): Prompt {
   const prompt = tutorPrompt({
     ...input,
-    standing: 'Explain the rule behind this in other words.',
+    standing: STANDING_QUESTIONS.miss,
     task: [
       'The learner answered a ' + LANGUAGE_NAMES[input.lang] + ' exercise, and the app marked the answer as wrong. That is settled.',
       'Never say that the answer of the learner is right, correct, also possible or acceptable.',
