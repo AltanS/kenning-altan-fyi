@@ -117,7 +117,7 @@ function casesOf(move: Move, lang: Lang, set: QuestionSet): Case[] {
 
 async function run(job: Job, key: string): Promise<{ text: string; usd: number; finish: string | null }> {
   const style = styleOf(job.move, { model: MODELS[job.cls], place: 'cloud' });
-  const prompt = job.build({ style, lang: job.lang, explainIn: QUESTIONS[job.lang].explainIn, level: 'A2', history: [] });
+  const prompt = job.build({ style, lang: job.lang, explainIn: QUESTIONS[job.lang].explainIn, level: 'A2', hasRule: false, history: [] });
   if (prompt === null) throw new Error('No prompt for ' + job.id);
   const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
     method: 'POST',

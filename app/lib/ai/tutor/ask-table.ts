@@ -136,22 +136,22 @@ export const ASK_TABLE = {
     capable: { ...BASE, way: 'plain', maxTokens: 100, temperature: 0.5, againTemperature: 0.8, historyTurns: 40, contextTokens: 600, guards: [...HARM, 'verdict'] },
   },
   'ask-word': {
-    small: { ...BASE, maxTokens: 120, temperature: 0.2, againTemperature: 0.5, historyTurns: 2, contextTokens: 300, guards: [...HARM, 'unknown-form'] },
+    small: { ...BASE, maxTokens: 120, temperature: 0.2, againTemperature: 0.5, historyTurns: 2, contextTokens: 1200, guards: [...HARM, 'unknown-form'] },
     middle: BIG['ask-word'],
     capable: BIG['ask-word'],
   },
   'ask-sentence': {
-    small: { ...BASE, maxTokens: 120, temperature: 0.2, againTemperature: 0.5, historyTurns: 2, contextTokens: 300, guards: [...HARM, 'not-in-sentence'] },
+    small: { ...BASE, maxTokens: 120, temperature: 0.2, againTemperature: 0.5, historyTurns: 2, contextTokens: 1200, guards: [...HARM, 'not-in-sentence'] },
     middle: BIG['ask-sentence'],
     capable: BIG['ask-sentence'],
   },
   'ask-rule': {
-    small: { ...BASE, maxTokens: 120, temperature: 0.2, againTemperature: 0.5, historyTurns: 2, contextTokens: 400, guards: [...HARM, 'unknown-form'] },
+    small: { ...BASE, maxTokens: 120, temperature: 0.2, againTemperature: 0.5, historyTurns: 2, contextTokens: 1200, guards: [...HARM, 'unknown-form'] },
     middle: BIG['ask-rule'],
     capable: BIG['ask-rule'],
   },
   'explain-miss': {
-    small: { ...BASE, maxTokens: 90, temperature: 0.2, againTemperature: 0.5, contextTokens: 300, guards: [...HARM, 'against-verdict', 'not-in-sentence'] },
+    small: { ...BASE, maxTokens: 90, temperature: 0.2, againTemperature: 0.5, contextTokens: 1200, guards: [...HARM, 'against-verdict', 'not-in-sentence'] },
     middle: BIG['explain-miss'],
     capable: BIG['explain-miss'],
   },
