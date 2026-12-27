@@ -36,11 +36,11 @@
     "add": "Verbindung hinzufügen"
   },
   "browser": {
-    "getBody": "Can get a small model of its own, for all websites. That is a download of several gigabytes. It knows {{languages}}.",
-    "get": "Download it",
-    "loading": "The browser downloads its model, {{percent}}. This can take a while.",
-    "failed": "The download stopped. Look if this device has a connection and enough free space, then try again.",
-    "lacks": "It does not know {{language}}, the language that you learn."
+    "getBody": "Kann ein eigenes kleines Modell bekommen, für alle Websites. Das ist ein Download von mehreren Gigabyte. Es kann {{languages}}.",
+    "get": "Laden",
+    "loading": "Der Browser lädt sein Modell, {{percent}}. Das kann eine Weile dauern.",
+    "failed": "Der Download wurde unterbrochen. Sieh nach, ob dieses Gerät eine Verbindung und genug freien Speicher hat, und versuche es dann noch einmal.",
+    "lacks": "Es kann kein {{language}}, und das lernst du."
   },
   "state": {
     "unchecked": "Zuletzt geprüft: {{day}}.",
@@ -64,7 +64,7 @@
     "opaque": "{{provider}} hat das abgelehnt und sagt dem Browser nicht, warum. Oft ist kein Guthaben mehr da, oder der Schlüssel darf dieses Modell nicht nutzen.",
     "failed": "Die Prüfung hat nicht geklappt. Prüfe in einer Minute noch einmal.",
     "notSupported": "Dieser Browser kann diese Verbindung nicht nutzen.",
-    "noLanguage": "This model is not made for this language."
+    "noLanguage": "Dieses Modell ist nicht für diese Sprache gemacht."
   },
   "action": {
     "check": "Prüfen",
