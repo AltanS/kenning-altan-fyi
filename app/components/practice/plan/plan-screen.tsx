@@ -1,7 +1,7 @@
 /** Practice: the plan for today. How much waits, one button, and why each part is there. */
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router';
+import { useNavigate, useSearchParams } from 'react-router';
 
 import { Link } from '#app/components/link';
 import { Button } from '#app/components/ui/button';
@@ -23,6 +23,12 @@ import { countText } from '../text/count-text';
 import { ContentLoading } from '../ui/content-loading';
 import { RowLink } from '../ui/row-link';
 import { Section } from '../ui/section';
+import { FreeTalkRow } from '../talk/free-talk-row';
+import { isWeek } from '../week/paths';
+import { useWeek } from '../week/use-week';
+import { WeekLine } from '../week/week-line';
+import { WeekStartScreen } from '../week/week-start-screen';
+import type { WeekPage } from '../week/week-topics';
 import { FirstDay, firstWay } from './first-day';
 import { LanguageSelect } from './language-select';
 import { LookUpButton } from './look-up-button';
@@ -129,7 +135,6 @@ function CourseSection({ page, content, setup, onReload, isOffered }: CourseSect
 
 function TalkSection({ page, setup }: Pick<PageProps, 'page' | 'setup'>) {
   const { t } = useTranslation('practice');
-  if (page.scenes.length === 0) return null;
   return (
     <Section title={t('talkHeading')}>
       {page.scenes.map((scene) => (
@@ -137,12 +142,13 @@ function TalkSection({ page, setup }: Pick<PageProps, 'page' | 'setup'>) {
           {t('talkBody')}
         </RowLink>
       ))}
+      <FreeTalkRow />
     </Section>
   );
 }
 
-function Day(props: PageProps & { onReload: () => void }) {
-  const { page, content, setup, onReload } = props;
+function Day(props: PageProps & { week: WeekPage | null; onReload: () => void }) {
+  const { page, week, content, setup, onReload } = props;
   const { t, i18n } = useTranslation('practice');
   const store = useStore();
   const navigate = useNavigate();
@@ -206,13 +212,15 @@ function Day(props: PageProps & { onReload: () => void }) {
           {aside !== '' && <p className="mt-3 text-sm">{aside}</p>}
         </section>
       }
+      {week !== null && !week.isClosed && <WeekLine key={week.week} week={week} />}
       {hasPlan && (
         <div className="mt-6">
           <PlanCard lines={lines} lang={lang} offer={offer} />
         </div>
       )}
       {hasCourseSection && <CourseSection {...props} isOffered={hasPlan && offer !== null} />}
-      <TalkSection page={page} setup={setup} />
+      {/* On an empty first day there is one thing to do, and it is not a talk. */}
+      {(!isEmptyFirst || page.scenes.length > 0) && <TalkSection page={page} setup={setup} />}
       <MoreCourses lang={lang} />
       <p className="mt-8 text-xs text-muted-foreground">{t(storedNote(hint))}</p>
     </>
@@ -221,9 +229,11 @@ function Day(props: PageProps & { onReload: () => void }) {
 
 function PlanOf({ content, setup, onReload }: { content: LanguageContent; setup: LearnerSetup; onReload: () => void }) {
   const page = usePlanPage({ content, profile: setup.profile, glossLang: setup.glossLang });
-  return page === null ?
+  const week = useWeek(content, page);
+  // Both at once, so that the line of the week does not push the plan down.
+  return page === null || week === undefined ?
       <ContentLoading isPlanning />
-    : <Day page={page} content={content} setup={setup} onReload={onReload} />;
+    : <Day page={page} week={week} content={content} setup={setup} onReload={onReload} />;
 }
 
 function PlanBody({ setup }: { setup: LearnerSetup }) {
@@ -243,8 +253,7 @@ function PlanBody({ setup }: { setup: LearnerSetup }) {
     : <PlanOf key={setup.lang} content={content} setup={setup} onReload={reload} />;
 }
 
-export function PlanScreen() {
-  useClockRepair();
+function TodayScreen() {
   const setup = useLearner();
   return (
     <div className="mx-auto w-full max-w-[42rem]">
@@ -261,4 +270,10 @@ export function PlanScreen() {
       }
     </div>
   );
+}
+
+export function PlanScreen() {
+  useClockRepair();
+  const [search] = useSearchParams();
+  return isWeek(search) ? <WeekStartScreen /> : <TodayScreen />;
 }

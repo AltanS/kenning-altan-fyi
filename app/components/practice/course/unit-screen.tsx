@@ -10,6 +10,7 @@ import { coursePackOf, type LanguageContent } from '../content/language-content'
 import { useCourseArrival, useLanguageContent } from '../content/use-language-content';
 import { setupFor, type LearnerSetup } from '../learner/learner-setup';
 import { useLearner } from '../learner/use-learner';
+import { RuleTutor } from '../tutor/rule-tutor';
 import { ContentLoading } from '../ui/content-loading';
 import { PageTitle } from '../ui/page-title';
 import { RuledLines } from '../ui/ruled';
@@ -52,6 +53,7 @@ function RuleCard({
         setup={setup}
         ownWords={<OwnWordsTable rows={rows} lang={content.lang} />}
       />
+      <RuleTutor key={unit.id} unitId={unit.id} lang={content.lang} />
       <div className="mt-8 flex flex-wrap gap-2">
         <Button asChild className="h-11 px-4">
           <Link to={`/practice/session?unit=${unit.id}`}>{t('practiseThis')}</Link>

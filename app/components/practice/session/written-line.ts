@@ -29,7 +29,7 @@ export function wordWithArticle({ article, lemma }: Pick<WordView, 'article' | '
 
 /** The model answer of a task: what stands on the page after a miss. */
 export function rightAnswerOf(task: Task, lang: Lang): string {
-  if (task.kind === 'rule') return '';
+  if (task.kind === 'rule' || task.kind === 'topic') return '';
   if (task.kind !== 'exercise') return wordWithArticle(task.word);
   const [first = ''] = task.item.accepted;
   return expand(first, lang)[0] ?? first;
@@ -68,7 +68,7 @@ export interface LineInput {
 /** null for a rule or a new word: they are read, not written. */
 export function writtenLine({ id, task, answer, status, setup }: LineInput): WrittenLine | null {
   const itemKey = recordKeyOf(task);
-  if (itemKey === null || task.kind === 'rule') return null;
+  if (itemKey === null || task.kind === 'rule' || task.kind === 'topic') return null;
   const own = task.kind === 'exercise' ? pickGloss(task.item.gloss, setup) : task.word.gloss;
   const authors = authorsOf(task, { glossLang: own?.lang ?? null, isAnswered: true });
   return { id, itemKey, parts: partsOf(task, answer), gloss: own ?? task.word?.gloss ?? null, status, authors };
