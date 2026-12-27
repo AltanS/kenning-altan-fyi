@@ -1,6 +1,9 @@
 /** What /saved shows, computed from the store's rows. No store access, no writes. */
 import type { Lang } from '#app/lib/lang';
-import { favoriteId, learnerItemId, type FavoriteRow, type ListItemRow, type NoteRow, type Stored } from '#app/lib/store/ports';
+import { learnerItemId, type FavoriteRow, type ListItemRow, type NoteRow, type Stored } from '#app/lib/store/ports';
+import { wordIdentity, wordNoteId, type WordOfRow } from '#app/lib/store/word-note-id';
+
+export { wordNoteId, wordOfNoteId } from '#app/lib/store/word-note-id';
 
 export interface SavedWord {
   key: string;
@@ -27,35 +30,9 @@ export function savedAt(row: { addedAt?: number; updatedAt: number }): number {
 export type ListFilter = { kind: 'all' } | { kind: 'starred' } | { kind: 'list'; listId: string };
 export type SortOrder = 'newest' | 'az';
 
-function wordIdentity(row: { lemma: string; from: Lang | null; to: Lang | null }): string {
-  return [row.from ?? '?', row.to ?? '?', row.lemma].join('\u0000');
-}
-
 /** An imported dictionary's text is kept in `local` and the plain field is empty. */
 function meaningOf(row: { translationSnapshot: string; local?: { translationSnapshot?: string } }): string {
   return row.translationSnapshot || (row.local?.translationSnapshot ?? '');
-}
-
-type WordOfRow = Pick<SavedWord, 'lemma' | 'from' | 'to'>;
-
-const WORD_NOTE = 'n:';
-
-/** The server takes no longer id. */
-const ID_CHARS = 200;
-
-/**
- * One note per word and direction, so writing it again changes the same row on every device. It belongs to the
- * word and not to its star: it stays when the word moves to a list, and it is there again after a new star.
- */
-export function wordNoteId({ lemma, from, to }: WordOfRow): string | null {
-  if (from === null || to === null) return null;
-  const id = `${WORD_NOTE}${favoriteId({ lemma, from, to })}`;
-  return id.length > ID_CHARS ? null : id;
-}
-
-/** The word of such a note, read from its id: the row of the word can be gone. null for every other note. */
-export function wordOfNoteId(id: string): string | null {
-  return /^n:f:[a-z]{2}:[a-z]{2}:(?<lemma>.+)$/su.exec(id)?.groups?.lemma ?? null;
 }
 
 /** One entry per word and direction of translation, whether it is starred, listed or both. */

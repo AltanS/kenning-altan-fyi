@@ -24,12 +24,13 @@
  * reader says otherwise, and then they are in no account.
  */
 import { useState, type ReactNode } from 'react';
-import { Form, redirect, useNavigation, type MetaFunction } from 'react-router';
+import { data, redirect, useNavigation, type MetaFunction } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { z } from 'zod';
 
 import type { Route } from './+types/account';
-import { AUTH_BUTTON_CLASSES, AuthField, AuthNotice, AuthRowLink, AuthSheet } from '#app/components/account/auth-card';
+import { AUTH_BUTTON_CLASSES, AuthRowLink, AuthSheet } from '#app/components/account/auth-card';
+import { ChangePasswordForm, type PasswordResult } from '#app/components/account/change-password-form';
 import { ChoiceBox } from '#app/components/account/choice-box';
 import { ExportDataButton } from '#app/components/account/export-data-button';
 import { SignOutButton } from '#app/components/account/sign-out';
@@ -40,35 +41,31 @@ import { Input } from '#app/components/ui/input';
 import { Label } from '#app/components/ui/label';
 import { Link } from '#app/components/link';
 import { CONFIG } from '#app/config';
-import i18n from '#app/i18n/i18n';
 import { documentTitle, metaLanguage } from '#app/i18n/meta-title';
 import { requestT } from '#app/i18n/request-t';
-import { MIN_PASSWORD_LENGTH } from '#app/lib/auth/password-rule';
 import { SIGN_IN_PATH, SIGN_UP_PATH } from '#app/lib/auth/paths';
 import { reportError } from '#app/lib/report-error';
 import type { SignUpMode } from '#app/lib/shell/contract';
-import { withToast } from '#app/lib/shell/late-toast';
+import { sayFarewell, type Farewell } from '#app/lib/shell/farewell';
 import { deleteDataOfAccount, keepDataWithoutAccount } from '#app/lib/sync/client/keep-data-without-account';
 import { changePassword, deleteAccount } from '#app/services/auth.server';
 import { resolveUser } from '#app/middleware/auth';
-import { redirectWithToast } from '#app/utils/toast.server';
 
 export const meta: MetaFunction = ({ matches }) => [{ title: documentTitle(metaLanguage(matches), 'account.metaTitle') }];
 
-/** What a post to this screen can report. Each member carries one literal, so each narrows on its own. */
-type AccountResult =
-  | { status: 'wrong-password' }
-  | { status: 'invalid-password' }
-  | { status: 'password-mismatch' }
-  /**
-   * The delete form's refusal, and it is shaped for a FETCHER rather than for
-   * this screen's `actionData`. `ConfirmAction` submits the deletion through
-   * `useFetcher` and reads `{ success, error }` back, so the sentence is
-   * resolved on the server, in the reader's own language, and rendered inside
-   * the dialog they are still looking at. It keeps a `status` so every member
-   * of this union answers `.status`.
-   */
-  | { status: 'delete-wrong-password'; success: false; error: string };
+/**
+ * The delete form's refusal, and it is shaped for a FETCHER rather than for
+ * this screen's `actionData`. `ConfirmAction` submits the deletion through
+ * `useFetcher` and reads `{ success, error }` back, so the sentence is
+ * resolved on the server, in the reader's own language, and rendered inside
+ * the dialog they are still looking at. It keeps a `status` so every answer of
+ * this screen has one.
+ */
+interface DeletionRefused {
+  status: 'delete-wrong-password';
+  success: false;
+  error: string;
+}
 
 /** Where the action sends the reader when it deleted the account, and for no other reason. The client action relies on it. */
 const ACCOUNT_DELETED_PATH = '/';
@@ -86,7 +83,7 @@ export async function loader({ request }: Route.LoaderArgs): Promise<AccountData
   return { userId: user?.id ?? null, email: user?.email ?? null, mode: CONFIG.signUp.mode };
 }
 
-export async function action({ request }: Route.ActionArgs): Promise<Response | AccountResult> {
+export async function action({ request }: Route.ActionArgs) {
   const user = await resolveUser(request);
   if (user === null) throw redirect(SIGN_IN_PATH);
 
@@ -95,7 +92,7 @@ export async function action({ request }: Route.ActionArgs): Promise<Response | 
   if (String(form.get('intent') ?? '') === 'delete') {
     const removed = await deleteAccount({ userId: user.id, password: String(form.get('deleteCurrent') ?? '') });
     if (removed.status === 'wrong-password') {
-      return { status: 'delete-wrong-password', success: false, error: requestT(request)('account.wrongPassword') };
+      return { status: 'delete-wrong-password', success: false, error: requestT(request)('account.wrongPassword') } satisfies DeletionRefused;
     }
     // The account is gone, so the cookie names nobody. `/sign-out` would be
     // the tidier destination, but it needs a session to sync one last time and
@@ -104,7 +101,7 @@ export async function action({ request }: Route.ActionArgs): Promise<Response | 
   }
 
   const next = String(form.get('next') ?? '');
-  if (next !== String(form.get('nextConfirm') ?? '')) return { status: 'password-mismatch' };
+  if (next !== String(form.get('nextConfirm') ?? '')) return { status: 'password-mismatch' } satisfies PasswordResult;
 
   const result = await changePassword({
     userId: user.id,
@@ -112,21 +109,17 @@ export async function action({ request }: Route.ActionArgs): Promise<Response | 
     next,
     request,
   });
-  if (result.status !== 'ok') return { status: result.status };
+  if (result.status !== 'ok') return { status: result.status } satisfies PasswordResult;
 
-  // THE CONFIRMATION IS A TOAST, NOT A QUERY FLAG. `?changed=1` said so in the
+  // THE CONFIRMATION IS DATA, NOT A QUERY FLAG. `?changed=1` said so in the
   // URL, which meant the sentence survived a reload, a share and a bookmark: a
   // reader who came back to that address a week later was told their password
-  // had just changed. The flash cookie says it once, to the tab that asked.
+  // had just changed. As data it stands in the form, on this page only.
   //
   // The fresh cookie is what keeps THIS tab signed in: the change moved the
   // session epoch, so every older cookie, this request's included, is refused
-  // from now on. Both cookies ride the same response.
-  return redirectWithToast(
-    '/account',
-    { description: requestT(request)('account.passwordChangedToast'), type: 'success' },
-    { headers: { 'Set-Cookie': result.setCookie } },
-  );
+  // from now on.
+  return data({ status: 'password-changed' } satisfies PasswordResult, { headers: { 'Set-Cookie': result.setCookie } });
 }
 
 /** What the delete form says to this device. The server reads the password and the session, and none of this. */
@@ -152,7 +145,8 @@ export async function clientAction({ request, serverAction }: Route.ClientAction
   try {
     return await serverAction();
   } catch (cause) {
-    if (deletion.success && saysAccountDeleted(cause)) await releaseDevice(deletion.data);
+    // The way from here into the app is a new document, and the message waits for it.
+    if (deletion.success && saysAccountDeleted(cause)) sayFarewell({ farewell: await releaseDevice(deletion.data), isNewDocument: true });
     throw cause;
   }
 }
@@ -161,15 +155,17 @@ function saysAccountDeleted(cause: unknown): boolean {
   return cause instanceof Response && cause.headers.get('Location') === ACCOUNT_DELETED_PATH;
 }
 
-async function releaseDevice({ userId, words }: Deletion): Promise<void> {
+/** Answers what the reader is told about it on the next page. */
+async function releaseDevice({ userId, words }: Deletion): Promise<Farewell> {
   try {
     if (words === 'keep') await keepDataWithoutAccount({ userId });
     if (words === 'delete') await deleteDataOfAccount({ userId });
+    return words === 'delete' ? 'account-deleted-with-words' : 'account-deleted';
   } catch (cause) {
     // The account is gone all the same, so the page goes on. The next one finds out from the server that these
     // words belong to nobody (use-hint-confirmation.ts).
     reportError(cause, { operation: 'delete-account', step: 'release-device' });
-    if (words === 'delete') withToast((toast) => toast.error(i18n.t('account.deleteWordsFailed'), { duration: Infinity }));
+    return words === 'delete' ? 'account-deleted-words-still-here' : 'account-deleted';
   }
 }
 
@@ -192,35 +188,7 @@ export default function AccountRoute({ loaderData, actionData }: Route.Component
       <AccountSection title={email} body={t('account.signedInBody')} />
 
       <AccountSection title={t('account.changePasswordTitle')} body={t('account.changePasswordBody')}>
-        <Form method="post" className="flex flex-col gap-5">
-          <AuthField
-            name="current"
-            label={t('account.currentPasswordLabel')}
-            type="password"
-            autoComplete="current-password"
-          />
-          <AuthField
-            name="next"
-            label={t('account.newPasswordLabel')}
-            type="password"
-            autoComplete="new-password"
-            hint={t('account.passwordHint')}
-          />
-          <AuthField
-            name="nextConfirm"
-            label={t('account.passwordConfirmLabel')}
-            type="password"
-            autoComplete="new-password"
-          />
-          {actionData?.status === 'password-mismatch' && <AuthNotice>{t('account.passwordMismatch')}</AuthNotice>}
-          {actionData?.status === 'wrong-password' && <AuthNotice>{t('account.wrongPassword')}</AuthNotice>}
-          {actionData?.status === 'invalid-password' && (
-            <AuthNotice>{t('account.passwordTooShort', { min: MIN_PASSWORD_LENGTH })}</AuthNotice>
-          )}
-          <Button type="submit" className={AUTH_BUTTON_CLASSES} pending={isChangingPassword}>
-            {isChangingPassword ? t('account.changingPassword') : t('account.changePasswordSubmit')}
-          </Button>
-        </Form>
+        <ChangePasswordForm result={actionData?.status === 'delete-wrong-password' ? undefined : actionData} isPending={isChangingPassword} />
       </AccountSection>
 
       {/* The export draws its own heading and frame, and Settings shows the same one. */}

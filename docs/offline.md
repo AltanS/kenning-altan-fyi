@@ -85,6 +85,10 @@ of every later request.
   `goneUserId`, and the words are left over here too. The app says so in one row at
   the top. The mark `kenning-account-gone` keeps it there until the reader closes it,
   deletes the words, or signs in.
+- A reader who signs out or deletes the account hears that it is done, and what became
+  of the words here (`app/lib/shell/farewell.ts`). When the page ends with it, the
+  message waits under `kenning.farewell` in `sessionStorage`, and the next app page of
+  that tab says it once.
 - An open tab hears that its session has ended (password changed, account deleted)
   from the sync that a visit starts: the reader comes back to the tab, or opens
   Settings, the account or the notebook. At most once a minute, never while the tab is

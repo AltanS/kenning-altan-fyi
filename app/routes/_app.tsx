@@ -22,6 +22,7 @@ import AppWrapper from '#app/components/app-wrapper';
 import { useAccountSync } from '#app/hooks/use-account-sync';
 import { useHintConfirmation } from '#app/hooks/use-hint-confirmation';
 import { appStore } from '#app/lib/shell/app-store';
+import { sayWaitingFarewell } from '#app/lib/shell/farewell';
 import { announceFirstText } from '#app/lib/shell/late-part';
 import { markAppStarted } from '#app/lib/shell/start-rescue';
 import { stayInWorld } from '#app/lib/shell/world-guard';
@@ -50,6 +51,7 @@ export default function AppLayout() {
   useEffect(() => {
     markAppStarted();
     announceFirstText();
+    sayWaitingFarewell();
   }, []);
   return (
     <StoreProvider value={appStore}>
