@@ -3,11 +3,13 @@ import { z } from 'zod';
 
 import type { ReviewEvent } from '#app/lib/tutor/types';
 import type { RowCollection } from './ports';
+import { rowSchemas } from './row-schemas';
+import { wordIdentity, wordNoteId } from './word-note-id';
 
 export interface ReaderCounts {
   words: number;
   lists: number;
-  /** Notes, and texts that the reader kept as one. */
+  /** What stands on the Notes page: notes, and texts that the reader kept as one. */
   notes: number;
   answers: number;
 }
@@ -42,12 +44,36 @@ export function wordsOf(rows: readonly RowOf[]): Set<string> {
   return new Set(withoutTwins(rows).flatMap(({ row }) => wordOf(row) ?? []));
 }
 
+const listNoteSchema = rowSchemas.listItems.pick({ lemma: true, from: true, to: true, note: true });
+const ownNoteSchema = rowSchemas.notes.pick({ text: true });
+
+/**
+ * One entry of the Notes page. A note can be a row of its own, or stand in the row of a word in a list, and the
+ * same text about the same word is one note. Null for a row that is none.
+ */
+function noteOf({ collection, row }: RowOf): string | null {
+  if (collection === 'documents') return `${collection} ${row.id}`;
+  if (collection === 'notes') return noteKey({ place: row.id, text: ownNoteSchema.safeParse(row).data?.text ?? '' });
+  if (collection !== 'listItems') return null;
+  const word = listNoteSchema.safeParse(row).data;
+  if (word === undefined || word.note === '') return null;
+  return noteKey({ place: wordNoteId(word) ?? wordIdentity(word), text: word.note });
+}
+
+function noteKey({ place, text }: { place: string; text: string }): string {
+  return JSON.stringify([place, text]);
+}
+
+export function countNotes(rows: readonly RowOf[]): number {
+  return new Set(rows.flatMap((row) => noteOf(row) ?? [])).size;
+}
+
 export function countForReader({ rows, events }: { rows: readonly RowOf[]; events: readonly ReviewEvent[] }): ReaderCounts {
   const numberOf = (wanted: RowCollection): number => rows.filter(({ collection }) => collection === wanted).length;
   return {
     words: wordsOf(rows).size,
     lists: numberOf('lists'),
-    notes: numberOf('notes') + numberOf('documents'),
+    notes: countNotes(rows),
     answers: new Set(events.filter((event) => event.kind === 'answer').map((event) => event.id)).size,
   };
 }

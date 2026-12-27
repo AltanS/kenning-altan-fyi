@@ -4,6 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { useEffectiveUserId, useReaderState, type ReaderState } from '#app/hooks/use-effective-user-id';
 import { addUp, useLeftOver } from '#app/hooks/use-left-over';
 import { useDeviceAccount } from '#app/hooks/use-signed-in-hint';
+import type { Store } from '#app/lib/store/ports';
+import { countNotes } from '#app/lib/store/reader-counts';
 import { useLive, useStore } from '#app/lib/store/use-live';
 import type { ClosedWords } from '#app/lib/sync/client/closed-words';
 import type { LeftOverWords } from '#app/lib/sync/client/left-over-words';
@@ -32,6 +34,31 @@ export function DeviceCounts({ lookups, saved, notes, answers }: DeviceCountsPro
   return [t('countLookups', { count: lookups }), t('countSaved', { count: saved }), t('countNotes', { count: notes }), t('countAnswers', { count: answers })].join(', ');
 }
 
+/** What the store of this page holds. */
+export async function countHere(store: Store): Promise<{ counts: DeviceCountsProps; isEmpty: boolean }> {
+  const [history, favorites, listItems, documents, notes, events, lists] = await Promise.all([
+    store.rows.history.list(),
+    store.rows.favorites.list(),
+    store.rows.listItems.list(),
+    store.rows.documents.list(),
+    store.rows.notes.list(),
+    store.reviews.since(0),
+    store.rows.lists.list(),
+  ]);
+  const saved = new Set([...favorites, ...listItems].map((row) => [row.from, row.to, row.lemma].join('\u0000')));
+  const counts = {
+    lookups: history.length,
+    saved: saved.size,
+    notes: countNotes([
+      ...documents.map((row) => ({ collection: 'documents', row }) as const),
+      ...notes.map((row) => ({ collection: 'notes', row }) as const),
+      ...listItems.map((row) => ({ collection: 'listItems', row }) as const),
+    ]),
+    answers: events.filter((event) => event.kind === 'answer').length,
+  };
+  return { counts, isEmpty: [history, saved, documents, notes, events, lists].every((rows) => [...rows].length === 0) };
+}
+
 const WHERE = { 'signed-in': 'privacySignedIn', 'signed-out': 'privacySignedOut', guest: 'privacy' } as const satisfies Record<ReaderState, string>;
 
 /** Where the words of the reader go. */
@@ -55,25 +82,7 @@ export function DataSection({ files, leftOver = null, closed = null, onErased = 
   const deviceUserId = useDeviceAccount()?.userId ?? null;
   const found = useLeftOver(leftOver);
   const here = useLive(
-    useCallback(async () => {
-      const [history, favorites, listItems, documents, notes, events, lists] = await Promise.all([
-        store.rows.history.list(),
-        store.rows.favorites.list(),
-        store.rows.listItems.list(),
-        store.rows.documents.list(),
-        store.rows.notes.list(),
-        store.reviews.since(0),
-        store.rows.lists.list(),
-      ]);
-      const saved = new Set([...favorites, ...listItems].map((row) => [row.from, row.to, row.lemma].join('\u0000')));
-      const counts = {
-        lookups: history.length,
-        saved: saved.size,
-        notes: documents.length + notes.length,
-        answers: events.filter((event) => event.kind === 'answer').length,
-      };
-      return { counts, isEmpty: [history, saved, documents, notes, events, lists].every((rows) => [...rows].length === 0) };
-    }, [store]),
+    useCallback(() => countHere(store), [store]),
     null,
   );
   const refused = useLive(

@@ -137,6 +137,8 @@
   "signOutDeleteHint": "Wenn auch andere diesen Browser benutzen.",
   "signOutSureTitle": "Löschen, was nur hier ist?",
   "signOutSureYes": "Löschen und abmelden",
+  "signedOutKept": "Du bist abgemeldet. Deine Wörter sind weiterhin in diesem Browser.",
+  "signedOutDeleted": "Du bist abgemeldet. Deine Wörter wurden aus diesem Browser gelöscht. Was in deinem Konto ist, bleibt dort.",
   "signOutStillHere": "Du bist abgemeldet, aber deine Wörter sind noch in diesem Browser. Du kannst sie hier unter „Deine Daten“ löschen.",
   "guestWords": "Die Wörter auf diesem Gerät kommen in dein Konto, wenn du dich anmeldest.",
   "takenOver_one": "{{what}} von diesem Gerät gehört jetzt zu deinem Konto.",
