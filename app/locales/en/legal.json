@@ -234,6 +234,10 @@
       "title": "Fonts",
       "body": "Kenning loads these fonts from its own server."
     },
+    "modelPrices": {
+      "title": "Prices of AI models",
+      "body": "What Kenning says about the price and the size of an AI model comes from this open list, until the provider tells it. It is a copy that ships with the app, so a price can be out of date."
+    },
     "oldApp": {
       "title": "Words from the old app",
       "body": "Words, explanations, and rooms from the old app keep their text. The old dictionary used Wikidata. Language models wrote some of its entries, all explanations, and all rooms, and no person checked them. If you added a dictionary file in the old app, it comes from WikDict."
