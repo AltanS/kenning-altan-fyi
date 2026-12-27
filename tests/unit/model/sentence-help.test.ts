@@ -191,6 +191,8 @@ describe('the second translation', () => {
     assert.equal(said(drawn({ kind: 'same' })), 'Claude Sonnet 5.6 gives the same translation.');
     assert.match(said(drawn({ kind: 'refused' })), /The model gave no answer that we can show\./);
     assert.match(said(drawn({ kind: 'problem', problem: 'too-long' })), /^This is too long for Claude Sonnet 5\.6\./);
+    // Nobody typed a question here that could stay.
+    assert.equal(said(drawn({ kind: 'problem', problem: 'offline' })), 'This device has no connection. Try again');
   });
 
   it('names the model under its text, in the language of the text and never as markup', () => {

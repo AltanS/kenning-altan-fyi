@@ -102,7 +102,13 @@ export function SecondTranslation({ second, model, to }: SecondTranslationProps)
     case 'problem':
       return (
         <div className="mt-3 border-t pt-3">
-          <AskProblem problem={shownProblem(state.problem)} who={whoOf(model)} onAgain={ask} onClose={close} />
+          <AskProblem
+            problem={shownProblem(state.problem)}
+            who={whoOf(model)}
+            onAgain={ask}
+            onClose={close}
+            hasWords={false}
+          />
         </div>
       );
     case 'ok': {

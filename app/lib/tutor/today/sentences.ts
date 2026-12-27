@@ -29,7 +29,8 @@ export function bankTask({ sentence, recordKey }: { sentence: BankSentence; reco
 function ownTask({ word, entry, glossLang }: { word: PlanWord; entry: EntryRow | null; glossLang: Lang }): ResolvedExercise | null {
   const { row, itemKey } = word;
   const sentence = row?.context?.trim() ?? '';
-  if (row === null || entry === null || entry.from !== row.lang || row.glossLang !== glossLang || sentence === '') return null;
+  // A sentence of a model is never the key of a closed exercise. It is asked as an open gap only.
+  if (row === null || row.source === 'tutor' || entry === null || entry.from !== row.lang || row.glossLang !== glossLang || sentence === '') return null;
   if (sentence.split(/\s+/u).length > MAX_WORDS || PATTERN.test(sentence)) return null;
   const meaning = row.contextGloss ?? entry.translation;
   if (meaning === null) return null;

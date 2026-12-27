@@ -47,7 +47,7 @@ export function AskField({ label, standing, who, value, onChange, onAsk, onStand
   }
 
   return (
-    <form onSubmit={ask}>
+    <form onSubmit={ask} data-asks="">
       <PlaceLine who={who} id={`${id}-place`} />
       <label htmlFor={id} className="mt-3 block text-sm font-semibold wrap-anywhere">
         {label}

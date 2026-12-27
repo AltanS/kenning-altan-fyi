@@ -116,6 +116,8 @@ export function createAskRun({ anchor, tutor, notes, arrival, onFault }: AskRunD
   let isKeeping = false;
   /** The model that turned out to have no connection. It is not asked again by itself, or it would never end. */
   let deaf: TutorModel | null = null;
+  /** The learner has just left the sheet, so a question that still has nobody must not open it again. */
+  let isAfterSheet = false;
 
   function show(next: AskState): void {
     state = next;
@@ -188,7 +190,10 @@ export function createAskRun({ anchor, tutor, notes, arrival, onFault }: AskRunD
     problem: ShownProblem | 'not-connected' | 'stopped',
   ): void {
     const isComing = problem === 'not-installed' && arrival.read() !== null;
-    if (problem === 'not-connected') deaf = model;
+    if (problem === 'not-connected') {
+      deaf = model;
+      if (isAfterSheet && arrival.read() === null) return close();
+    }
     if (problem === 'not-connected' || isComing) return show({ step: 'held', question });
     show({ step: 'problem', question, model, problem: problem === 'stopped' ? 'failed' : problem });
   }
@@ -284,7 +289,12 @@ export function createAskRun({ anchor, tutor, notes, arrival, onFault }: AskRunD
   async function sheetClosed(): Promise<void> {
     // The learner may have repaired the connection there, so the same model is worth one more question.
     deaf = null;
-    await modelsChanged();
+    isAfterSheet = true;
+    try {
+      await modelsChanged();
+    } finally {
+      isAfterSheet = false;
+    }
     // Nobody was chosen and nothing is on its way. The words wait in the field for the next time.
     if (state.step === 'held' && arrival.read() === null) close();
   }

@@ -55,7 +55,7 @@ export function NotesBox(props: NotesBoxProps) {
           </ul>
         </div>
       )}
-      {isWriting && <output className="mt-2 block text-sm text-muted-foreground">{t('writing')}</output>}
+      {isWriting && <output className="mt-2 mb-3 block text-sm text-muted-foreground">{t('writing')}</output>}
       {by !== null && <ModelLine who={by.mark} info={by.info} />}
       {!isWriting && (
         <div className="mt-1 flex flex-wrap items-center gap-x-5">

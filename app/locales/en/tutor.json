@@ -44,7 +44,9 @@
       "odd": "Of {{samples}} {{language}} suggestions in our test, {{wrong}} had a mistake and {{misfit}} were not needed.",
       "untested": "We have not tested its suggestions in {{language}}.",
       "weak": "Weak here. Of {{samples}} {{language}} suggestions in our test, {{wrong}} had a mistake and {{misfit}} were not needed."
-    }
+    },
+    "talk": "In a talk, {{wrong}} of 100 lines were wrong and {{misfit}} odd.",
+    "none": "Not tested by us."
   },
   "problem": {
     "refused": "The model gave no answer that we can show. What stands above still holds.",
@@ -94,7 +96,8 @@
     "notSupported": "This browser does not let a web page reach {{name}}.",
     "noReason": "{{name}} refused the question and does not say why. Often the credit or a limit is used up.",
     "notInstalled": "{{model}} is not on this device any more.",
-    "pay": "Open {{provider}}"
+    "pay": "Open {{provider}}",
+    "offline": "This device has no connection."
   },
   "miss": {
     "explain": "Explain it another way",
@@ -190,5 +193,10 @@
     "listBy": "Written by {{model}}",
     "listByDevice": "Written by {{model}} on a learner's device",
     "listByChat": "Written in a chat with a model"
+  },
+  "wish": {
+    "rule": "Practise this rule: {{title}}",
+    "miss": "I made a mistake with this rule and want to practise it: {{title}}",
+    "week": "Practise what was hard this week: {{title}}"
   }
 }
