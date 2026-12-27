@@ -109,7 +109,7 @@ export async function suggest(input: SuggestInput): Promise<TutorAnswer<Suggesti
   const mark = markOf({ model, move: 'corrections', lang });
   const sentences = sentencesToRead(lines, { lang, historyTurns: style.historyTurns });
   if (sentences.length === 0) return { state: 'ok', value: [], mark };
-  const asking: Asking = { ...input, sentences, reading: { style, lang, explainIn }, ask: { port, model, move: 'corrections', style } };
+  const asking: Asking = { ...input, sentences, reading: { style, lang, explainIn }, ask: { port, model, move: 'corrections', style, langs: [lang, explainIn] } };
   const found = (await formatFor({ port, model }, style)) === 'json' ? await askAtOnce(asking) : await askOneByOne(asking);
   if (found.state === 'problem') return found;
 

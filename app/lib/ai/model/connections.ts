@@ -9,6 +9,7 @@ import type { KeptConnections } from './kept-connections';
 import { modelKey } from './model-info';
 import type { ModelInfos } from './model-infos';
 import { connectionFrom } from './new-connection';
+import { ownEngineOf, type OwnEngines } from './own-engines';
 import { dialectOf, type AskResult, type Connection, type Connections, type ConnectionState, type ConnectionView, type KeyCheck, type ModelRef } from './port';
 import { probeModel } from './probe';
 import { stateOf, type Statuses } from './statuses';
@@ -19,6 +20,7 @@ export interface ConnectionsDeps {
   /** The rows of now. */
   list: () => Promise<Connection[]>;
   find: (connectionId: string) => Promise<Connection | null>;
+  ownEngines: OwnEngines;
   desks: Desks;
   infos: ModelInfos;
   statuses: Statuses;
@@ -65,7 +67,7 @@ function untilNotKept(gate: GateLink): Promise<void> {
 }
 
 export function createConnections(deps: ConnectionsDeps): Connections {
-  const { kept, list, find, desks, infos, statuses, onResult, listeners, live, permission, now, newId } = deps;
+  const { kept, list, find, ownEngines, desks, infos, statuses, onResult, listeners, live, permission, now, newId } = deps;
   let stopWatching: (() => void) | null = null;
   /** When a check of this page has worked last. */
   const checkedAt = new Map<string, number>();
@@ -121,7 +123,7 @@ export function createConnections(deps: ConnectionsDeps): Connections {
 
   async function test(ref: ModelRef): ReturnType<Connections['test']> {
     const connection = await theOne(ref.connectionId);
-    const info = infos.untested(connection, ref.model);
+    const info = await infos.untested(connection, ref.model);
     if (info === null) throw new Error('No model ' + ref.model);
     const probe = await probeModel({
       at: now(),
@@ -131,8 +133,9 @@ export function createConnections(deps: ConnectionsDeps): Connections {
         return result;
       },
     });
-    // A test that broke off does not take away what an earlier one found.
-    if (probe.problem === null) await kept.keepProbe(ref, probe);
+    // A test that broke off does not take away what an earlier one found. One that was cut has found something: this
+    // model thinks whatever it is told.
+    if (probe.problem === null || probe.problem === 'cut-off') await kept.keepProbe(ref, probe);
     return probe;
   }
 
@@ -154,10 +157,11 @@ export function createConnections(deps: ConnectionsDeps): Connections {
   return {
     async list() {
       const [connections, values] = await Promise.all([list(), readKept()]);
-      return connections.map((connection) => viewOf(connection, values));
+      const others = connections.filter(({ provider }) => ownEngineOf(provider) === null);
+      return [...others.map((connection) => viewOf(connection, values)), ...(await ownEngines.views())];
     },
     async add(draft) {
-      return viewOf(await kept.add(connectionFrom(draft, { id: newId(), addedAt: now() })), await readKept());
+      return viewOf(await kept.add(connectionFrom(draft, { id: ownEngineOf(draft.provider) ?? newId(), addedAt: now() })), await readKept());
     },
     async giveKey(connectionId, key, opts) {
       const connection = await theOne(connectionId);
@@ -193,13 +197,14 @@ export function createConnections(deps: ConnectionsDeps): Connections {
     },
     roles: kept.roles,
     async setRole(role, ref) {
-      if (ref !== null) await theOne(ref.connectionId);
+      // An engine of this page is kept from here on, although nobody has added it.
+      if (ref !== null) await kept.add(await theOne(ref.connectionId));
       await kept.setRole(role, ref);
     },
     subscribe(listener) {
       listeners.add(listener);
       // Another tab can change the rows too.
-      stopWatching ??= live.watch(() => Promise.all([kept.list(), kept.roles(), kept.stay(), kept.probes()]), tell);
+      stopWatching ??= live.watch(() => Promise.all([kept.list(), kept.roles(), kept.stay(), kept.probes(), kept.stoppedFiles()]), tell);
       return () => {
         listeners.delete(listener);
         if (listeners.size > 0) return;

@@ -50,7 +50,8 @@ export async function probeModel({ ask, at }: { ask: (request: AskRequest) => Pr
   const streamed = await ask({ ...TEXT, onDelta: () => { pieces += 1; } });
   // Some servers answer, but not as a stream.
   const text = !streamed.ok && streamed.problem === 'failed' ? await ask(TEXT) : streamed;
-  if (!text.ok) return { at, schema: null, streams: false, thinkingOff: false, firstMs: null, tokensPerSecond: null, problem: text.problem };
+  // 'cut-off' is an answer too: the model has only thought. So it took the stream, and it cannot stop thinking.
+  if (!text.ok) return { at, schema: null, streams: text.problem === 'cut-off' && streamed === text, thinkingOff: false, firstMs: null, tokensPerSecond: null, problem: text.problem };
 
   const seen = { at, streams: streamed.ok, thinkingOff: !hasThought(text), firstMs: Math.round(text.ms.first), tokensPerSecond: speedOf(text, pieces) };
   const json = await ask(JSON_WORD);

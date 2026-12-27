@@ -37,10 +37,23 @@ function effortsLeft(efforts: readonly Effort[], probe: Probe | null): readonly 
   return probe?.thinkingOff === false ? efforts.filter((effort) => effort !== 'none') : efforts;
 }
 
-function capsOf({ dialect, listed, bundled, probe }: KnownModel): ModelCaps {
+/** null: nobody says. A list that names the values of a model and has no "none" among them says yes. */
+function alwaysThinks({ listed, bundled, probe }: KnownModel): boolean | null {
+  if (probe !== null) return !probe.thinkingOff;
+  if (listed?.capsFrom === 'provider' && listed.caps.alwaysThinks !== undefined) return listed.caps.alwaysThinks;
+  if (bundled === null) return null;
+  // It thinks, and the list does not know how to tell it to stop.
+  if (bundled.effort === null) return true;
+  return bundled.effort.length > 0 && !bundled.effort.includes('none');
+}
+
+function capsOf(known: KnownModel): ModelCaps {
+  const { dialect, listed, bundled, probe } = known;
   const start = startingCaps(dialect);
   const told = listed?.capsFrom === 'provider' ? listed.caps : null;
+  const thinks = alwaysThinks(known);
   return {
+    ...(thinks === null ? null : { alwaysThinks: thinks }),
     schema: probe?.schema ?? told?.schema ?? bundled?.schema ?? start.schema,
     effort: effortsLeft(told?.effort ?? bundled?.effort ?? start.effort, probe),
     canStream: probe?.streams ?? start.canStream,
@@ -64,5 +77,7 @@ function priceOf({ place, listed, bundled }: KnownModel): Pick<ModelInfo, 'price
 }
 
 export function infoOf(known: KnownModel): ModelInfo {
-  return { id: known.id, name: known.listed?.name ?? known.bundled?.name ?? null, caps: capsOf(known), capsFrom: capsSource(known), ...priceOf(known) };
+  const { langs } = known.dialect;
+  const info: ModelInfo = { id: known.id, name: known.listed?.name ?? known.bundled?.name ?? null, caps: capsOf(known), capsFrom: capsSource(known), ...priceOf(known) };
+  return langs === undefined ? info : { ...info, langs };
 }

@@ -62,6 +62,7 @@
     "unreachable": "{{name}} antwortet nicht. Läuft es?",
     "gone": "{{provider}} hat dieses Modell nicht mehr.",
     "declined": "{{model}} wollte darauf nicht antworten. Frag es anders.",
+    "noLanguage": "Das Modell dieses Browsers ist nicht für diese Sprache ausgelegt. Wähle in den Einstellungen ein anderes.",
     "tooLong": "Das ist zu lang für {{model}}. Frag nach einem kürzeren Teil.",
     "stopped": "Das Modell hat mittendrin aufgehört. Deine Seite ist unverändert.",
     "settings": "Einstellungen öffnen",

@@ -15,7 +15,7 @@ Target: the local production build behind a TLS front at `https://kenning.test`.
 Every provider and every home server was a small server on this machine. Chrome
 was told with `--host-resolver-rules` which names lead there, and with
 `--ip-address-space-overrides` which ports count as public, home network or this
-computer. No real provider was asked, and the keys were invented.
+computer. No real provider was asked by the browser, and the keys were invented.
 
 Each check ran twice where it says "both ways": once with the policy from
 `server.ts`, once with the policy from `public/sw.js` while our server was gone.
@@ -64,9 +64,37 @@ Each check ran twice where it says "both ways": once with the policy from
    `needs-key`, because these four had none. A gate with a wrong key said
    `key-rejected`, forgot it, and sent nothing until it got the good one.
 
-   One thing does not hold yet: the adapter reads the list of models for at most
-   8 seconds. A learner who thinks longer than that about the question of the
-   browser reads `unreachable`. After "Allow" the next check works.
+   A learner may take their time with the question of the browser. "Allow" after
+   11 seconds gave the list of models.
+
+7. **The adapter for Anthropic.** `api.anthropic.com` led to the fake Messages
+   server of `tests/support/fake-providers/run.ts`. Through the whole layer:
+   connection, gate, key, question. A wrong key gave `key-rejected`, the good one
+   the whole list of models. A question was answered, streamed in three pieces and
+   gave strict JSON. "Stop" ended one within 1 ms. An empty account, an unknown
+   model and a text that is too long each gave their own problem. The only headers
+   of ours were the key, the version and the one that lets a page in. The same
+   adapter was also run from Node against real Claude models, at the address of
+   OpenRouter that answers this protocol (`scripts/ai/live-check.ts`).
+
+8. **The model of the browser, for real.** Gemini Nano in Chrome 159, on the
+   processor graphics of this workstation. A question before the download gave
+   `not-installed` and downloaded nothing. A tap started the download, with
+   progress, and `abort` stopped it. Once the model was there it answered in 2 to
+   8 seconds, streamed, gave JSON that fits its schema, stopped 1 ms after the
+   signal, and was cut at the limit. Two questions at once ran one after the
+   other. A Turkish question gave `no-language` and never reached the model.
+
+   Chrome starts the download without a tap when the page had one at any time
+   before. So the adapter itself asks whether a tap is going on.
+
+   Then the way of a learner, with real clicks in the production build: "Choose a
+   model" in Settings, "This browser", "Download it", 13 minutes with progress, and
+   the browser was the tutor. It answered questions about a German and a Spanish
+   word. For a Turkish word the app said that this model is not made for the
+   language, and led to Settings. The model also made mistakes: it called words in
+   "-chen" masculine. A guard stopped that answer, because "-chen" was no form that
+   it had been told.
 
 A key that was kept in one gate was there in the next one for the same address,
 was not given to a gate for another address, and was gone after `forget`.
@@ -74,6 +102,7 @@ was not given to a gate for another address, and was gone after `forget`.
 Not checked, and why:
 
 - **Safari.** Not available on this workstation.
+- **The model of Edge.** Not available either. The adapter only knows its name.
 - **A real home network, and a real address of a private network such as
   100.64.0.0/10.** Both were stood in for by the override above.
 - **A door in Firefox to plain http in the home network.** Firefox refuses it as

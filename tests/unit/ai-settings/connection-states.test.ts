@@ -106,6 +106,7 @@ const AT_A_PROVIDER = {
   unreadable: ['The check did not work.', ['Check', 'Disconnect']],
   'too-long': ['The check did not work.', ['Check', 'Disconnect']],
   'not-installed': ['The check did not work.', ['Check', 'Disconnect']],
+  'no-language': ['This model is not made for this language.', ['Disconnect']],
   'device-failed': ['The check did not work.', ['Check', 'Disconnect']],
   stopped: ['The check did not work.', ['Check', 'Disconnect']],
   failed: ['The check did not work.', ['Check', 'Disconnect']],
@@ -114,7 +115,7 @@ const AT_A_PROVIDER = {
 const ALL_PROBLEMS = [
   'not-connected', 'needs-key', 'key-rejected', 'no-funds', 'rate-limited', 'overloaded', 'model-not-found', 'offline', 'unreachable',
   'permission-needed', 'permission-denied', 'opaque', 'not-supported', 'other-tab', 'refused', 'cut-off', 'unreadable', 'too-long',
-  'not-installed', 'device-failed', 'stopped', 'failed',
+  'not-installed', 'no-language', 'device-failed', 'stopped', 'failed',
 ] as const satisfies readonly (keyof typeof AT_A_PROVIDER)[];
 
 describe('a connection with a problem', () => {

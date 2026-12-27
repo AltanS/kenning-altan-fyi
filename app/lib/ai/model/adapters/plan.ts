@@ -1,6 +1,6 @@
 /** How a question is put: how much to think, how many tokens, and what to leave out after a refusal. Pure. */
 import { mayLackSchemas, refusedField, type Complaint, type OptionalField } from '../problems';
-import { SCHEMA_LADDER, THINKING_ROOM, type AiProblem, type AskRequest, type Dialect, type Effort, type ModelInfo, type SchemaLevel, type Thinking } from '../port';
+import { THINKING_ROOM, type AiProblem, type AskRequest, type Dialect, type Effort, type ModelInfo, type SchemaLevel, type Thinking } from '../port';
 
 export interface Question {
   /** The model with what is known about it. The way of asking follows from its caps, the cost from its price. */
@@ -33,7 +33,8 @@ export function effortFor(thinking: Thinking, efforts: readonly Effort[]): Effor
   return nearest ?? null;
 }
 
-function inputTokensOf({ system, messages, json }: AskRequest): number {
+/** A guess, and nobody has counted it for our four languages yet. */
+export function inputTokensOf({ system, messages, json }: AskRequest): number {
   const schema = json === undefined ? 0 : JSON.stringify(json.schema).length;
   const letters = messages.reduce((sum, message) => sum + message.content.length, system.length + schema);
   return Math.ceil(letters / LETTERS_PER_TOKEN);
@@ -50,6 +51,7 @@ const KNOWS_THINKING: ReadonlySet<ModelInfo['capsFrom']> = new Set(['provider', 
 /** Whether the model may think although it was told not to. Thinking counts against the limit, so it then gets room. */
 export function mayThinkAnyway({ info, request }: Question, { dialect, effort, plan }: Way): boolean {
   if (request.thinking !== 'off') return false;
+  if (info.caps.alwaysThinks === true) return true;
   if (effort !== null) return effort !== 'none';
   return dialect.effortField === null || plan.without.includes('effort') || !KNOWS_THINKING.has(info.capsFrom);
 }
@@ -59,7 +61,7 @@ export function mayThinkAnyway({ info, request }: Question, { dialect, effort, p
  * the words that the learner sees and ends the answer here. Generous: no answer that fits the limit is this long, in
  * any of our languages.
  */
-const MOST_LETTERS_PER_TOKEN = 6;
+export const MOST_LETTERS_PER_TOKEN = 6;
 
 export function mostLetters(question: Question, way: Way): number {
   return mayThinkAnyway(question, way) ? question.request.maxTokens * MOST_LETTERS_PER_TOKEN : Infinity;
@@ -74,11 +76,19 @@ export function limitOf(question: Question, way: Way): number {
   return Math.max(1, Math.min(request.maxTokens + room, maxOutputTokens ?? Infinity, left));
 }
 
+export interface Refused {
+  complaint: Complaint;
+  problem: AiProblem;
+  dialect: Dialect;
+  /** The ways of asking for JSON that the protocol has. */
+  levels: readonly SchemaLevel[];
+}
+
 /** The same question in a way that costs one refused field less, or null when nothing is left to leave out. */
-export function lighter(plan: Plan, { complaint, problem, dialect }: { complaint: Complaint; problem: AiProblem; dialect: Dialect }): Plan | null {
+export function lighter(plan: Plan, { complaint, problem, dialect, levels }: Refused): Plan | null {
   const field = refusedField(complaint);
   if (field !== null && !plan.without.includes(field)) return { ...plan, without: [...plan.without, field] };
   if (plan.level === null || !mayLackSchemas(complaint, { provider: dialect.provider, problem })) return null;
-  const level = SCHEMA_LADDER[SCHEMA_LADDER.indexOf(plan.level) + 1];
+  const level = levels[levels.indexOf(plan.level) + 1];
   return level === undefined ? null : { ...plan, level };
 }

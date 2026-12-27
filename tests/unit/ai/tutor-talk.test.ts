@@ -114,6 +114,18 @@ describe('a talk through the tutor', () => {
     assert.equal(again.lines().length, 3);
   });
 
+  it('says in which languages each question is, because not every model knows them all', async () => {
+    const { tutor, port } = await tutorWith('small', (ask) => ({ text: purposeOf(ask) === 'tutor:second-look' ? 'Eve' : 'Sehr gern.' }));
+    const talk = await tutor.openTalk(SCENE);
+    assert.ok(talk);
+    await talk.prepare();
+    await talk.say('Ich möchten einen Kaffee.');
+    await talk.corrections();
+    await tutor.secondLook(MISS);
+    const seen = new Map(port.asked.map((ask) => [purposeOf(ask), ask.request.langs]));
+    assert.deepEqual([...seen], [['tutor:talk-scene', ['de']], ['tutor:corrections', ['de', 'en']], ['tutor:second-look', ['tr', 'en']]]);
+  });
+
   it('keeps the talk where it was after a problem, and gives null for a scene that is not there', async () => {
     const { tutor } = await tutorWith('capable', () => ({ problem: 'offline' }));
     const talk = await tutor.openTalk(SCENE);

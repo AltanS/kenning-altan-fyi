@@ -20,8 +20,8 @@ import { createTutorParts } from './tutor-parts';
 import type { TutorServices } from './tutor-services';
 
 export function startAi(): TutorServices {
-  const { port, connections } = startModels();
-  const ai = createAiServices({ connections, info: port.info, infoOf });
+  const { port, connections, browserModel } = startModels();
+  const ai = createAiServices({ connections, info: port.info, infoOf, browserModel });
   appAi.give(ai);
 
   const { course, lexicon, translator } = devicePageServices(appStore);

@@ -28,8 +28,9 @@ import {
 import { readJson, systemWithSchema, withoutFence } from '../schema';
 import { readEvents } from '../sse';
 import type { Surroundings } from '../surroundings';
-import { createThoughtFilter, withoutThoughts } from '../thoughts';
+import { createThoughtFilter, wasOnlyThinking, withoutThoughts } from '../thoughts';
 import { CHAT_COMPLETIONS } from './chat';
+import { MESSAGES } from './messages';
 import { effortFor, isTooLong, lighter, limitOf, mostLetters, type Plan, type Question, type Way } from './plan';
 import { NOTHING, type Piece, type WireProtocol } from './protocol';
 
@@ -68,6 +69,7 @@ const LIST_WAIT_MS = 8000;
 
 function protocolOf(dialect: Dialect): WireProtocol {
   if (dialect.protocol === 'chat-completions') return CHAT_COMPLETIONS;
+  if (dialect.protocol === 'anthropic-messages') return MESSAGES;
   throw new Error('No adapter for ' + dialect.protocol);
 }
 
@@ -272,11 +274,16 @@ export function createWireAdapter({ send, dialect, place, baseUrl, readKey, surr
     if (!hasEnd && heard.words === '') return failure('failed', { usage });
 
     const text = withoutThoughts(shown);
+    const isFull = heard.finish === 'length' || isCut;
+    if (wasOnlyThinking({ text, isFull: isFull || heard.isThinking, outputTokens: usage.outputTokens })) {
+      // Without a price the caller has to count with the worst case.
+      return failure('cut-off', { usage, mayHaveRun: usage.usd === null });
+    }
     const total = surroundings.now() - startedAt;
     return {
       ok: true,
       text: request.json === undefined ? text : withoutFence(text),
-      finish: heard.finish === 'length' || isCut ? 'length' : 'stop',
+      finish: isFull ? 'length' : 'stop',
       usage,
       schemaLevel: way.plan.level,
       model: heard.model ?? info.id,
@@ -332,7 +339,7 @@ export function createWireAdapter({ send, dialect, place, baseUrl, readKey, surr
     async function inTheBestWay(): Promise<AskResult> {
       let { result, complaint } = await once(listened, plan);
       for (let way = 2; way <= MOST_WAYS && !result.ok && complaint !== null; way += 1) {
-        const next = lighter(plan, { complaint, problem: result.problem, dialect });
+        const next = lighter(plan, { complaint, problem: result.problem, dialect, levels: protocol.levels });
         if (next === null) return result;
         plan = next;
         ({ result, complaint } = await once(listened, plan));

@@ -16,6 +16,7 @@
  */
 import type { ChatMessage } from '#app/lib/ai/contracts';
 import type { JsonObject } from '#app/lib/json';
+import type { Lang } from '#app/lib/lang';
 import type { GateTarget } from './gate-rpc';
 
 // ───────────────────────── where a model runs ─────────────────────────
@@ -133,6 +134,11 @@ export interface ModelCaps {
   /** null: not known. The adapter then asks nothing in advance and reads 'too-long' from the answer. */
   contextTokens: number | null;
   maxOutputTokens: number | null;
+  /**
+   * true: it thinks even when it is told not to, so every question needs room on top. false: a list or a test says
+   * that it can stop. Left out: nobody knows.
+   */
+  alwaysThinks?: boolean;
 }
 
 /** Dollars per token. */
@@ -157,6 +163,8 @@ export interface ModelInfo {
   capsFrom: 'probe' | 'provider' | 'bundled' | 'default';
   price: Price | null;
   priceFrom: PriceSource;
+  /** Set: it knows these languages and no other. Left out: nothing says so. */
+  langs?: readonly Lang[];
 }
 
 /** For a model whose price is unknown, the limit of a course counts with this. Dear on purpose. */
@@ -216,6 +224,8 @@ export interface AskRequest {
   /** Left out: the default of the provider. Several reasoning models refuse any value. */
   temperature?: number;
   thinking: Thinking;
+  /** The languages of the question and of its answer. A model that lacks one is not asked ('no-language'). */
+  langs?: readonly Lang[];
   /** Set: the answer is one JSON object. The adapter walks SCHEMA_LADDER and says in the result where it ended. */
   json?: JsonAsk;
   /** Set: the answer streams. Text only, never thinking. With 'json' it streams only where the model can. */
@@ -295,6 +305,8 @@ export const AI_PROBLEMS = [
   'opaque',
   /** This browser cannot use this kind of connection (Safari and a local http server). */
   'not-supported',
+  /** The model does not know a language of this question, so nothing was asked. */
+  'no-language',
   /** The device model is open in another tab. */
   'other-tab',
   /** The device model is not on this device. */
@@ -422,6 +434,7 @@ export interface Dialect {
   auth: 'bearer' | 'x-api-key' | 'bearer-if-key' | 'none';
   /** Sent with every request. Ollama and Jan allow only Authorization and Content-Type. */
   headers: Readonly<Record<string, string>>;
+  /** With the question that gets the whole list: Anthropic gives 20 names at a time, and 1000 when it is asked for them. */
   modelsPath: string | null;
   askPath: string | null;
   maxTokensField: 'max_tokens' | 'max_completion_tokens' | null;
@@ -435,6 +448,8 @@ export interface Dialect {
   badKeyStatus: readonly number[];
   /** A line that the connect sheet shows before the key field. */
   warning: 'eea-paid-only' | 'needs-origin-setting' | 'needs-cors-switch' | 'languages-en-es-de' | null;
+  /** Set: every model there knows these languages of ours and no other. */
+  langs?: readonly Lang[];
 }
 
 const CHAT = { protocol: 'chat-completions', modelsPath: '/models', askPath: '/chat/completions', schemaField: 'response_format', headers: {}, body: {}, errorsReadable: true, badKeyStatus: [] } as const;
@@ -442,9 +457,9 @@ const LOCAL = { ...CHAT, place: 'this-computer', auth: 'bearer-if-key', maxToken
 
 export const DIALECTS: readonly Dialect[] = [
   { provider: 'device', protocol: 'device-engine', place: 'device', baseUrl: null, auth: 'none', headers: {}, modelsPath: null, askPath: null, maxTokensField: null, effortField: null, schemaField: null, body: {}, errorsReadable: true, badKeyStatus: [], warning: null },
-  { provider: 'browser', protocol: 'prompt-api', place: 'browser', baseUrl: null, auth: 'none', headers: {}, modelsPath: null, askPath: null, maxTokensField: null, effortField: null, schemaField: 'responseConstraint', body: {}, errorsReadable: true, badKeyStatus: [], warning: 'languages-en-es-de' },
+  { provider: 'browser', protocol: 'prompt-api', place: 'browser', baseUrl: null, auth: 'none', headers: {}, modelsPath: null, askPath: null, maxTokensField: null, effortField: null, schemaField: 'responseConstraint', body: {}, errorsReadable: true, badKeyStatus: [], warning: 'languages-en-es-de', langs: ['en', 'es', 'de'] },
   { ...CHAT, provider: 'openrouter', place: 'cloud', baseUrl: 'https://openrouter.ai/api/v1', auth: 'bearer', maxTokensField: 'max_tokens', effortField: 'reasoning.effort', body: { provider: { data_collection: 'deny' } }, warning: null },
-  { provider: 'anthropic', protocol: 'anthropic-messages', place: 'cloud', baseUrl: 'https://api.anthropic.com/v1', auth: 'x-api-key', headers: { 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' }, modelsPath: '/models', askPath: '/messages', maxTokensField: 'max_tokens', effortField: 'output_config.effort', schemaField: 'output_config.format', body: {}, errorsReadable: true, badKeyStatus: [], warning: null },
+  { provider: 'anthropic', protocol: 'anthropic-messages', place: 'cloud', baseUrl: 'https://api.anthropic.com/v1', auth: 'x-api-key', headers: { 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' }, modelsPath: '/models?limit=1000', askPath: '/messages', maxTokensField: 'max_tokens', effortField: 'output_config.effort', schemaField: 'output_config.format', body: {}, errorsReadable: true, badKeyStatus: [], warning: null },
   { ...CHAT, provider: 'openai', place: 'cloud', baseUrl: 'https://api.openai.com/v1', auth: 'bearer', maxTokensField: 'max_completion_tokens', effortField: 'reasoning_effort', errorsReadable: false, warning: null },
   { ...CHAT, provider: 'google', place: 'cloud', baseUrl: 'https://generativelanguage.googleapis.com/v1beta/openai', auth: 'bearer', maxTokensField: 'max_completion_tokens', effortField: 'reasoning_effort', badKeyStatus: [400], warning: 'eea-paid-only' },
   { ...CHAT, provider: 'mistral', place: 'cloud', baseUrl: 'https://api.mistral.ai/v1', auth: 'bearer', maxTokensField: 'max_tokens', effortField: 'reasoning_effort', warning: null },

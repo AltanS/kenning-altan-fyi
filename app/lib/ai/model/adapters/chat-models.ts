@@ -59,6 +59,13 @@ function effortsOf({ reasoning, supported_parameters: parameters }: ListedModel)
   return reasoning?.mandatory === false ? ['none', 'low', 'medium', 'high'] : [];
 }
 
+/** Without a list of values a model that takes "reasoning" can still say that it must. */
+function alwaysThinks(model: ListedModel): boolean {
+  if (model.reasoning?.mandatory === true) return true;
+  const efforts = effortsOf(model);
+  return efforts.length > 0 && !efforts.includes('none');
+}
+
 function capsOf(model: ListedModel, dialect: Dialect): ModelCaps {
   const parameters = model.supported_parameters;
   const known = startingCaps(dialect);
@@ -67,7 +74,7 @@ function capsOf(model: ListedModel, dialect: Dialect): ModelCaps {
     maxOutputTokens: model.top_provider?.max_completion_tokens ?? model.max_completion_tokens ?? null,
   };
   if (!parameters) return { ...known, ...sizes };
-  return { ...known, ...sizes, schema: schemaOf(parameters), effort: effortsOf(model) };
+  return { ...known, ...sizes, schema: schemaOf(parameters), effort: effortsOf(model), alwaysThinks: alwaysThinks(model) };
 }
 
 /** Below zero: the price follows the model that a router picks, so nobody knows it before. */

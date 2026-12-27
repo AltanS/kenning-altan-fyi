@@ -1,8 +1,9 @@
 /** Stand-ins behind the ports of the model client: a worker that runs the real host, packs, time and the page. */
 import { setImmediate } from 'node:timers/promises';
 import type { GenerateResult } from '#app/lib/ai/contracts';
-import { createLanguageModel, type Clock, type LanguageModelDeps, type PageVisibility } from '#app/lib/ai/lm/client';
-import type { ClientMessage, GenerateJob, ModelFiles, WorkerMessage } from '#app/lib/ai/lm/protocol';
+import { createDeviceEngine, type Clock, type DeviceEngineDeps, type PageVisibility } from '#app/lib/ai/lm/client';
+import { DEVICE_MODELS, modelIdOf, type DeviceModel } from '#app/lib/ai/lm/device-models';
+import type { ClientMessage, GenerateJob, LoadJob, WorkerMessage } from '#app/lib/ai/lm/protocol';
 import type { LmWorker } from '#app/lib/ai/lm/session';
 import { serveModel, type LoadEvents } from '#app/lib/ai/lm/worker-host';
 import type { DevicePacks } from '#app/lib/packs/client';
@@ -17,6 +18,8 @@ export interface FakeJob {
   job: GenerateJob;
   token(chunk: string): void;
   finish(text: string): void;
+  /** The whole result, for an end that is not an ordinary one. */
+  end(result: GenerateResult): void;
   fail(error: Error): void;
 }
 
@@ -31,7 +34,7 @@ export class FakeWorker implements LmWorker {
   isTerminated = false;
   readonly posted: ClientMessage[] = [];
   readonly jobs: FakeJob[] = [];
-  files: ModelFiles | null = null;
+  loaded: LoadJob | null = null;
   events: LoadEvents | null = null;
   private readonly listeners = new Map<'message' | 'error', Listener>();
   private readonly handle: (message: ClientMessage) => void;
@@ -41,8 +44,8 @@ export class FakeWorker implements LmWorker {
       takeLock: async () => options.isLockFree,
       post: (data) => this.emit('message', data),
       runtime: {
-        load: async (files, events) => {
-          this.files = files;
+        load: async (job, events) => {
+          this.loaded = job;
           this.events = events;
           events.progress(0.5);
           if (options.loadError) throw options.loadError;
@@ -59,6 +62,7 @@ export class FakeWorker implements LmWorker {
                 onToken(chunk);
               },
               finish: (end) => resolve({ text: end, finish: 'stop', stats }),
+              end: resolve,
               fail: reject,
             });
           }),
@@ -127,6 +131,18 @@ export function fakePage() {
   };
 }
 
+/** The row of a pack, as the app has it. */
+export function fileOfPack(packId: string): DeviceModel {
+  const found = DEVICE_MODELS.find((file) => file.packId === packId);
+  if (found === undefined) throw new Error('no file ' + packId);
+  return found;
+}
+
+/** The address of a model file: its name, its hash and its ending. */
+export function urlOf({ file, sha256 }: Pick<DeviceModel, 'file' | 'sha256'>): string {
+  return '/packs/' + (modelIdOf({ file, sha256 }) ?? '').replace('@', '.') + '.' + (file.split('.').at(-1) ?? '');
+}
+
 function entry(id: string, urls: string[]): PackEntry {
   const files = urls.map((url) => ({ url, bytes: 100, sha256: 'x' }));
   return { id, kind: 'lm', version: '1', files, requires: [], resumable: true, licence: 'x', attribution: 'x' };
@@ -138,8 +154,7 @@ export const ENTRIES: PackEntry[] = [
     '/packs/litert-lm.aaaaaaaa/litertlm_wasm_internal.js',
   ]),
   entry('engine-wllama', ['/packs/wllama.bbbbbbbb.wasm']),
-  entry('lm-gemma-4-e4b-web', ['/packs/gemma-4-E4B-it-web.3904d826.litertlm']),
-  entry('lm-gemma-4-e4b-gguf', ['/packs/gemma-4-E4B-it-qat-UD-Q4_K_XL.df0fd4ee.gguf']),
+  ...DEVICE_MODELS.map((file) => entry(file.packId, [urlOf(file)])),
 ];
 
 export function fakePacks(states: Record<string, PackState> = {}, entries: PackEntry[] = ENTRIES): DevicePacks {
@@ -159,22 +174,25 @@ function mustNotCall(call: string): never {
   throw new Error(`the model client must not call ${call}`);
 }
 
-export function setup(deps: Partial<LanguageModelDeps> = {}) {
+/** The file that most tests ask. */
+export const E4B = fileOfPack('lm-gemma-4-e4b-web');
+
+export function setup({ file = E4B, ...deps }: Partial<DeviceEngineDeps> & { file?: DeviceModel } = {}) {
   const workers: FakeWorker[] = [];
   const options: FakeOptions = { isLockFree: true, loadError: null };
   const time = fakeClock();
   const view = fakePage();
-  const model = createLanguageModel({
+  const spawn = () => {
+    const worker = new FakeWorker({ ...options });
+    workers.push(worker);
+    return worker;
+  };
+  const engine = createDeviceEngine({
     packs: fakePacks(),
-    runtime: 'litert',
-    spawn: () => {
-      const worker = new FakeWorker({ ...options });
-      workers.push(worker);
-      return worker;
-    },
+    spawn: { litert: spawn, wllama: spawn },
     clock: time.clock,
     page: view.page,
     ...deps,
   });
-  return { model, workers, options, time, view };
+  return { engine, model: engine.of(file), workers, options, time, view };
 }

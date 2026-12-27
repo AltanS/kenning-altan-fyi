@@ -20,15 +20,15 @@ const MAX_SENTENCE = 200;
 interface Lines {
   model: TutorModel;
   move: TutorMove;
-  lang: Lang;
+  langs: readonly Lang[];
   prompt: Prompt;
   signal?: AbortSignal;
 }
 
 /** The answer in whole lines: the one that the limit cut in the middle is left out. */
-async function askLines(deps: NoteMoveDeps, { model, move, prompt, signal }: Lines) {
+async function askLines(deps: NoteMoveDeps, { model, move, langs, prompt, signal }: Lines) {
   const style = styleOf(move, { model: model.ref.model, place: model.place, override: model.cls });
-  const result = await deps.port.ask(model.ref, { ...requestOf({ move, style, prompt }), temperature: style.temperature, signal });
+  const result = await deps.port.ask(model.ref, { ...requestOf({ move, style, prompt, langs }), temperature: style.temperature, signal });
   if (!result.ok) return result;
   return { ok: true as const, text: result.finish === 'length' ? result.text.split('\n').slice(0, -1).join('\n') : result.text };
 }
@@ -41,7 +41,7 @@ export function createSentenceParts(deps: NoteMoveDeps) {
     if (prompt === null) throw new Error('A sentence and its translation are in two languages.');
     const { sentence, translation, lang, translationLang, signal } = input;
     if (sentence.length > MAX_SENTENCE) return { state: 'refused', failure: 'too-long' };
-    const answer = await askLines(deps, { model, move: 'sentence-parts', lang, prompt, signal });
+    const answer = await askLines(deps, { model, move: 'sentence-parts', langs: [lang, translationLang], prompt, signal });
     if (!answer.ok) return { state: 'problem', problem: answer.problem };
     const checked = matchedParts({ answer: answer.text, sentence, translation });
     const none = { state: 'ok', value: [], mark: markOf({ model, move: 'sentence-parts', lang, info: deps.info }) } as const;
@@ -72,7 +72,7 @@ export function createExamples(deps: NoteMoveDeps) {
     if (model === null) return { state: 'no-model' };
     const style = styleOf('more-examples', { model: model.ref.model, place: model.place, override: model.cls });
     const prompt = moreExamples({ style, lang, level, phrase });
-    const answer = await askLines(deps, { model, move: 'more-examples', lang, prompt, signal });
+    const answer = await askLines(deps, { model, move: 'more-examples', langs: [lang], prompt, signal });
     if (!answer.ok) return { state: 'problem', problem: answer.problem };
     const checked = exampleLines({ answer: answer.text, lang, phrase: phrase.pattern, own });
     if (!checked.ok) return { state: 'refused', failure: checked.failure };
@@ -111,7 +111,7 @@ export function createSecondTranslation(deps: NoteMoveDeps) {
         continue;
       }
       const prompt = secondTranslation({ text: piece, from, to });
-      const request = requestOf({ move: 'second-translation', style, prompt });
+      const request = requestOf({ move: 'second-translation', style, prompt, langs: [from, to] });
       const maxTokens = Math.max(request.maxTokens, Math.ceil(piece.length / 2) + SPARE_TOKENS);
       const result = await deps.port.ask(model.ref, { ...request, maxTokens, temperature: style.temperature, signal });
       if (!result.ok) return { state: 'problem', problem: result.problem };

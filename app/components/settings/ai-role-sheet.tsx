@@ -1,5 +1,5 @@
 /** The sheet of a role: first the place, then the model. */
-import { useEffect, useEffectEvent, useState } from 'react';
+import { useEffect, useEffectEvent, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Plus } from 'lucide-react';
 
@@ -11,6 +11,8 @@ import { reportError } from '#app/lib/report-error';
 import { useStore } from '#app/lib/store/use-live';
 import { cn } from '#app/lib/utils';
 import { keepChosenFile, keepClass } from './ai-connect';
+import { browserState } from './ai-browser';
+import { BrowserGet, BrowserLacks } from './ai-browser-row';
 import { StateButtons, useConnectionActs, type ConnectionSteps } from './ai-connection-row';
 import { stateLine } from './ai-connection-state';
 import { ModelList, PickHead, TypedModel, isKnownId } from './ai-model-list';
@@ -39,12 +41,12 @@ export interface RoleSheetProps {
 }
 
 export function RoleSheet(props: RoleSheetProps) {
-  const { role, state, device, lists, fresh, onAdd } = props;
+  const { ai, role, state, device, values, lists, fresh, onAdd } = props;
   const { t } = useTranslation('ai');
   const text = useAiText();
   const [picked, setPicked] = useState<string | null>(null);
   const current = state.roles[role];
-  const places = placeChoices({ connections: state.connections, rows: device.rows, hasBrowserModel: device.browser.hasModel });
+  const places = placeChoices({ connections: state.connections, rows: device.rows, hasBrowserModel: device.browser.langs.length > 0 });
   const start = fresh ?? current?.connectionId ?? null;
   const place = places.find(({ key }) => key === picked) ?? places.find(({ connection }) => connection?.id === start) ?? places[0] ?? null;
 
@@ -53,8 +55,20 @@ export function RoleSheet(props: RoleSheetProps) {
 
   const linesOf = ({ key, connection, files }: PlaceChoice): string[] => {
     if (files !== null) return files.map(({ id }) => modelName({ ref: { model: id }, place: 'device', info: null }));
-    if (key === 'browser' || connection === null) return [text.browserBody()];
+    if (key === 'browser' || connection === null) return [text.browser(browserState({ isHere: connection !== null, load: null }), device.browser.langs)];
     return [text.words(stateLine(connection, text.state).words)];
+  };
+
+  const modelsAt = (one: PlaceChoice): ReactNode => {
+    const { key, connection } = one;
+    const models = <PlaceModels key={key} {...props} place={one} />;
+    if (key !== 'browser') return models;
+    return (
+      <>
+        <BrowserLacks device={device} values={values} />
+        {connection === null ? <BrowserGet ai={ai} device={device} values={values} /> : models}
+      </>
+    );
   };
 
   return (
@@ -72,7 +86,7 @@ export function RoleSheet(props: RoleSheetProps) {
         <Plus aria-hidden="true" />
         {t('connections.add')}
       </TextButton>
-      {place !== null && <PlaceModels key={place.key} {...props} place={place} />}
+      {place !== null && modelsAt(place)}
     </>
   );
 }
@@ -84,19 +98,17 @@ function titleOf({ key, connection }: PlaceChoice, text: ReturnType<typeof useAi
 }
 
 function PlaceModels(props: RoleSheetProps & { place: PlaceChoice }) {
-  const { ai, lists, place, onDone } = props;
+  const { lists, place, onDone } = props;
   const { t } = useTranslation('ai');
   const [isReading, setIsReading] = useState(false);
   const { connection, files } = place;
   const models: readonly ListedModel[] | null = files ?? (connection === null ? null : lists.of(connection.id));
 
   const read = useEffectEvent(async (): Promise<void> => {
-    if (models !== null) return;
+    if (models !== null || connection === null) return;
     setIsReading(true);
     try {
-      // The browser gets its connection here, at its first use.
-      const { id } = connection ?? (await ai.connections.add({ provider: 'browser' }));
-      await lists.check(id);
+      await lists.check(connection.id);
     } catch (cause) {
       reportError(cause, { operation: 'read-models' });
     }

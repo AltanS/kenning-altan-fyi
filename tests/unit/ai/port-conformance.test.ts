@@ -11,6 +11,7 @@ import { placeOf } from '#app/lib/ai/model/place';
 import { dialectOf, isLocal, THINKING_ROOM, type AiProblem, type AskRequest, type AskResult, type ModelInfo, type ProviderId, type SchemaLevel } from '#app/lib/ai/model/port';
 import type { Surroundings } from '#app/lib/ai/model/surroundings';
 import { FAKE_USAGE, JSON_SAID, modelOf, SAID, THOUGHT, type CaseName } from '../../support/fake-providers/cases';
+import { createFakeProvider } from '../../support/fake-providers/any';
 import { createFakeChat } from '../../support/fake-providers/chat';
 import { serveFake } from '../../support/fake-providers/serve';
 import { ALL_VISIBLE, asFetch, GOOD_KEY, type FakeProvider, type Visibility } from '../../support/fake-providers/fake';
@@ -44,7 +45,7 @@ interface BenchInput {
 
 function benchOf({ provider, sees = ALL_VISIBLE, key = GOOD_KEY, around = {}, send }: BenchInput): Bench {
   const dialect = dialectOf(provider);
-  const fake = createFakeChat(provider);
+  const fake = createFakeProvider(provider);
   const waits: number[] = [];
   let clock = 0;
   const surroundings: Surroundings = {
@@ -96,6 +97,8 @@ const EXPECTED = {
   'no-json': { json: true, text: JSON_SAID, level: 'none', questions: 3 },
   'code-fence': { json: true, text: JSON_SAID, level: 'strict' },
   cut: { text: SAID, finish: 'length' },
+  'only-thinks': { problem: 'cut-off' },
+  'only-thinks-and-stops': { problem: 'cut-off' },
   refusal: { problem: 'refused' },
   bill: { text: SAID },
   'no-numbers': { text: SAID },
@@ -116,6 +119,13 @@ const EXPECTED_CLOUD = {
   'fails-before-words': { text: SAID, questions: 2, waits: [2000] },
 } as const satisfies Partial<Record<CaseName, Expected>>;
 
+/** Messages has a schema or nothing, and it never gets a temperature. */
+const EXPECTED_MESSAGES = {
+  'json-only': { json: true, text: JSON_SAID, level: 'none', questions: 2 },
+  'no-json': { json: true, text: JSON_SAID, level: 'none', questions: 2 },
+  'no-temperature': { text: SAID, temperature: 0.2 },
+} as const satisfies Partial<Record<CaseName, Expected>>;
+
 function checkResult(result: AskResult, expected: Expected): void {
   if (expected.problem !== undefined) {
     assert.ok(!result.ok, 'it answered');
@@ -129,13 +139,14 @@ function checkResult(result: AskResult, expected: Expected): void {
   assert.equal(result.schemaLevel, expected.level ?? null);
 }
 
-const CHAT_PROVIDERS = ['openrouter', 'openai', 'google', 'mistral', 'ollama', 'llamacpp', 'custom'] as const satisfies readonly ProviderId[];
+const PROVIDERS = ['openrouter', 'anthropic', 'openai', 'google', 'mistral', 'ollama', 'llamacpp', 'custom'] as const satisfies readonly ProviderId[];
 
-for (const provider of CHAT_PROVIDERS) {
+for (const provider of PROVIDERS) {
   const isFree = isLocal(dialectOf(provider).place);
+  const own = dialectOf(provider).protocol === 'anthropic-messages' ? EXPECTED_MESSAGES : null;
   // Where no field says how much to think, there is none to refuse.
   const noEffort: Expected = { text: SAID, questions: dialectOf(provider).effortField === null ? 1 : 2 };
-  const table: [string, Expected][] = Object.entries({ ...EXPECTED, 'no-effort': noEffort, ...(isFree ? null : EXPECTED_CLOUD) });
+  const table: [string, Expected][] = Object.entries({ ...EXPECTED, 'no-effort': noEffort, ...(isFree ? null : EXPECTED_CLOUD), ...own });
   describe('the adapter for ' + provider, () => {
     for (const [name, expected] of table) {
       for (const isStream of [false, true]) {
@@ -178,6 +189,19 @@ describe('the bill of an answer', () => {
   it('is unknown without numbers, and nothing at a local place', async () => {
     assert.deepEqual(await usageOf('openai', 'no-numbers'), { inputTokens: null, outputTokens: null, usd: null, usdFrom: 'unknown' });
     assert.deepEqual(await usageOf('ollama', 'plain'), { inputTokens, outputTokens, usd: 0, usdFrom: 'free' });
+  });
+});
+
+describe('an answer that was only thinking', () => {
+  it('is on the bill, and counts with the worst case where nobody says what it cost', async () => {
+    const ask = async (price: ModelInfo['price']) => {
+      const { adapter, info } = benchOf({ provider: 'openai' });
+      const result = await adapter.ask({ info: { ...info('only-thinks'), price }, request: PLAIN });
+      assert.ok(!result.ok);
+      return [result.problem, result.usage.outputTokens, result.mayHaveRun];
+    };
+    assert.deepEqual(await ask(PRICE), ['cut-off', FAKE_USAGE.outputTokens, false]);
+    assert.deepEqual(await ask(null), ['cut-off', FAKE_USAGE.outputTokens, true]);
   });
 });
 
@@ -307,6 +331,8 @@ describe('what is sent', () => {
     assert.equal(await limitWith({ effort: ['low'], maxOutputTokens: 800 }), 800);
     assert.equal(await limitWith({ effort: [] }), 500);
     assert.equal(await limitWith({ effort: [] }, 'custom'), 500 + THINKING_ROOM);
+    // A test on this device has seen that it thinks all the same.
+    assert.equal(await limitWith({ effort: ['none', 'low'], alwaysThinks: true }), 500 + THINKING_ROOM);
   });
 
   it('gives the room to the thinking only: the words end at the limit of the caller, as a stream and as a whole', async () => {
@@ -359,7 +385,7 @@ describe('the check of a connection', () => {
     assert.deepEqual(check.models[0], {
       id: 'case:plain',
       name: 'Fake: case:plain',
-      caps: { schema: 'strict', effort: ['low', 'medium', 'high'], canStream: true, canStreamWithSchema: true, contextTokens: 90_000, maxOutputTokens: 8000 },
+      caps: { schema: 'strict', effort: ['low', 'medium', 'high'], canStream: true, canStreamWithSchema: true, alwaysThinks: true, contextTokens: 90_000, maxOutputTokens: 8000 },
       capsFrom: 'provider',
       price: { prompt: 0.000001, completion: 0.000004 },
       priceFrom: 'provider',
@@ -367,7 +393,7 @@ describe('the check of a connection', () => {
   });
 
   it('refuses a bad key everywhere, also where the list is open or the status is 400', async () => {
-    for (const provider of ['openrouter', 'openai', 'google', 'mistral'] as const) {
+    for (const provider of ['openrouter', 'anthropic', 'openai', 'google', 'mistral'] as const) {
       assert.deepEqual(await checkOf({ provider, key: 'wrong' }), { ok: false, problem: 'key-rejected' }, provider);
       assert.deepEqual(await checkOf({ provider, key: null }), { ok: false, problem: 'needs-key' }, provider);
     }
@@ -378,6 +404,17 @@ describe('the check of a connection', () => {
     assert.ok(google.ok);
     assert.equal(google.models[0]?.id, 'case:plain');
     assert.equal(google.models.some(({ id }) => id.includes('embed')), false);
+  });
+
+  it('names every model so that a question with this name is answered', async () => {
+    for (const provider of PROVIDERS) {
+      const { adapter } = benchOf({ provider });
+      const check = await adapter.check();
+      const plain = check.ok ? check.models.find(({ id }) => id.includes('plain')) : undefined;
+      assert.ok(plain !== undefined, provider);
+      const result = await adapter.ask({ info: plain, request: PLAIN });
+      assert.equal(result.ok && result.text, SAID, provider);
+    }
   });
 
   it('knows a file of llama.cpp by its name and not by its path', async () => {

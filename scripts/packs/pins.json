@@ -324,6 +324,60 @@
           "origin": "https://huggingface.co/litert-community/gemma-4-E4B-it-litert-lm/resolve/b36a48015f01c40eb6f973fc4dd3b7e67d1f734e/gemma-4-E4B-it-web.litertlm"
         }
       ]
+    },
+    {
+      "id": "lm-gemma-4-e4b-gpu",
+      "kind": "lm",
+      "runtime": "litert",
+      "requires": ["engine-litert"],
+      "resumable": true,
+      "licence": "Apache-2.0",
+      "attribution": "Google, Gemma 4 E4B, build for graphics chips by the LiteRT community",
+      "files": [
+        {
+          "source": "gemma-4-E4B-it-gpu.litertlm",
+          "publish": "gemma-4-E4B-it-gpu.{hash}.litertlm",
+          "bytes": 3357796980,
+          "sha256": "06ae3ca30bb4d7f98b4a34444cf67d31ce822d71af91de7ad5b3f808d4508e2a",
+          "origin": "https://huggingface.co/litert-community/gemma-4-E4B-it-litert-lm/resolve/b36a48015f01c40eb6f973fc4dd3b7e67d1f734e/gemma-4-E4B-it-gpu.litertlm"
+        }
+      ]
+    },
+    {
+      "id": "lm-gemma-4-12b-gpu",
+      "kind": "lm",
+      "runtime": "litert",
+      "requires": ["engine-litert"],
+      "resumable": true,
+      "licence": "Apache-2.0",
+      "attribution": "Google, Gemma 4 12B, build for graphics chips by the LiteRT community",
+      "files": [
+        {
+          "source": "gemma-4-12B-it-gpu.litertlm",
+          "publish": "gemma-4-12B-it-gpu.{hash}.litertlm",
+          "bytes": 6410108448,
+          "sha256": "c5906aebced63602be5e2681b7df34a44eee222c9143fd7d296a6aa75967cf7d",
+          "origin": "https://huggingface.co/litert-community/gemma-4-12B-it-litert-lm/resolve/605165c0f60f56592983fdf2a4a46af608ff37a0/gemma-4-12B-it-gpu.litertlm"
+        }
+      ]
+    },
+    {
+      "id": "lm-gemma-4-e2b-gpu",
+      "kind": "lm",
+      "runtime": "litert",
+      "requires": ["engine-litert"],
+      "resumable": true,
+      "licence": "Apache-2.0",
+      "attribution": "Google, Gemma 4 E2B, build for graphics chips by the LiteRT community",
+      "files": [
+        {
+          "source": "gemma-4-E2B-it-gpu.litertlm",
+          "publish": "gemma-4-E2B-it-gpu.{hash}.litertlm",
+          "bytes": 2386877044,
+          "sha256": "3128b3d7ac7f261fce24d69fb25f1c6138be9abda54f54d6693c759564121396",
+          "origin": "https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm/resolve/c6a1202a829ddd234650c1adaebfa7215c935c8b/gemma-4-E2B-it-gpu.litertlm"
+        }
+      ]
     }
   ]
 }

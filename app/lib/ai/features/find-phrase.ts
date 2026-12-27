@@ -1,6 +1,7 @@
 /** Which phrase of a sentence is worth two more examples. The word list decides, never the model. */
 import { lowerCaseFor } from '#app/lib/dictionary/locale-fold';
 import type { Concept, Word } from '#app/lib/dictionary/contracts';
+import type { Lexicon } from '#app/lib/dictionary/lexicon';
 import { plain, type Lang } from '#app/lib/lang';
 
 /** What may stand before a word in the list: an article, or "to" before an English verb. */
@@ -86,6 +87,17 @@ function foundIn({ concept, sentence, lang }: { concept: Concept; sentence: stri
   if (!forms.some((form) => standsIn(form, sentence))) return null;
   const isSeveralWords = concept.pos === 'phrase' || bare.includes(' ');
   return { concept, forms, isSeveralWords, length: bare.length };
+}
+
+/**
+ * Finds a phrase of the learner in another sentence, so that an example which lost it is not shown. A listed word
+ * brings its forms. An unlisted one is found as written: a looser match takes "Hausaufgabe" for "Haus".
+ */
+export function phrasePattern({ phrase, lang, lexicon }: { phrase: string; lang: Lang; lexicon: Lexicon | null }): RegExp {
+  const listed = lexicon?.words(phrase, lang)[0]?.concept.words[lang];
+  const forms = formsOf(listed ?? { lemma: phrase, forms: {} }, lang);
+  if (forms.length === 0) throw new Error('A phrase needs a word.');
+  return patternOf(forms, lang);
 }
 
 /** The longest fixed phrase of the word list in the sentence, else its rarest content word. null when the list knows none. */

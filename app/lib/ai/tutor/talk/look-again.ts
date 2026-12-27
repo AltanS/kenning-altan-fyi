@@ -98,7 +98,7 @@ export async function lookAgain({ port, model, card, anchor, signal }: LookAgain
   let failure: GuardName = 'empty';
   for (const temperature of triesOf(style)) {
     const ask: Reading['ask'] = (prompt, json) =>
-      askWhole({ port, model, move: MOVE, style }, { ...prompt, maxTokens: style.maxTokens, temperature, json, signal });
+      askWhole({ port, model, move: MOVE, style, langs: [lang, explainIn] }, { ...prompt, maxTokens: style.maxTokens, temperature, json, signal });
     const answer = await read({ ...input, guards: style.guards, ask });
     if (answer.state === 'problem') return answer;
     if (answer.state === 'read') return { state: 'ok', value: answer.value, mark: markOf({ model, move: MOVE, lang }) };

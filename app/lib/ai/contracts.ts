@@ -189,7 +189,8 @@ export interface GenerateResult {
   text: string;
   /** 'length' comes from the token count, because the LiteRT runtime reports a normal stop at the limit too. */
   finish: 'stop' | 'length' | 'abort';
-  stats: { ttftMs: number; tokens: number; tps: number };
+  /** `inputTokens` counts the whole question, with everything that was kept from the one before. Left out: not counted. */
+  stats: { ttftMs: number; tokens: number; tps: number; inputTokens?: number };
 }
 
 /** Plain text in, plain text out. One tab holds the model, under the Web Lock LM_LOCK. */

@@ -6,6 +6,8 @@
  *   OPENROUTER_API_KEY=... GEMINI_API_KEY=... OPENAI_API_KEY=... MISTRAL_API_KEY=... \
  *     node --import tsx scripts/ai/live-check.ts                 every provider that has a key
  *   node --import tsx scripts/ai/live-check.ts google=gemini-3.8-flash openrouter
+ *   node --import tsx scripts/ai/live-check.ts openrouter-messages=anthropic/claude-sonnet-5.6
+ *                                                                the adapter for Anthropic, with a key of OpenRouter
  *   node --import tsx scripts/ai/live-check.ts ollama llamacpp   the servers on this computer
  *   node --import tsx scripts/ai/live-check.ts llamacpp=@http://127.0.0.1:8080/v1
  */
@@ -27,9 +29,32 @@ interface Cheap {
 
 const CLOUD: ReadonlyMap<ProviderId, Cheap> = new Map<ProviderId, Cheap>([
   ['openrouter', { key: process.env['OPENROUTER_API_KEY'], model: 'google/gemini-3.8-flash' }],
+  ['anthropic', { key: process.env['ANTHROPIC_API_KEY'], model: 'claude-haiku-5-5' }],
   ['openai', { key: process.env['OPENAI_API_KEY'], model: 'gpt-6-luna' }],
   ['google', { key: process.env['GEMINI_API_KEY'] ?? process.env['GOOGLE_API_KEY'], model: 'gemini-3.5-flash-lite' }],
   ['mistral', { key: process.env['MISTRAL_API_KEY'], model: 'mistral-5-flash' }],
+]);
+
+interface Row {
+  dialect: Dialect;
+  cheap: Cheap | undefined;
+  /** Whose rows of our bundled list name its models. */
+  listedAs: ProviderId;
+}
+
+/**
+ * OpenRouter answers the protocol of Anthropic too. So that adapter can be tried on real models without a key of
+ * Anthropic, and only there: the app asks OpenRouter in chat completions.
+ */
+const MESSAGES_AT_OPENROUTER: Row = {
+  dialect: { ...dialectOf('anthropic'), baseUrl: dialectOf('openrouter').baseUrl, auth: 'bearer', body: { provider: { only: ['anthropic'], data_collection: 'deny' } } },
+  cheap: { key: process.env['OPENROUTER_API_KEY'], model: 'anthropic/claude-haiku-5.5' },
+  listedAs: 'openrouter',
+};
+
+const ROWS: ReadonlyMap<string, Row> = new Map<string, Row>([
+  ...PROVIDER_IDS.map((provider) => [provider, { dialect: dialectOf(provider), cheap: CLOUD.get(provider), listedAs: provider }] as const),
+  ['openrouter-messages', MESSAGES_AT_OPENROUTER],
 ]);
 
 const SURROUNDINGS: Surroundings = { ...BROWSER_SURROUNDINGS, isOnline: () => true, permission: () => Promise.resolve('unknown') };
@@ -103,17 +128,18 @@ async function askAll(adapter: WireAdapter, info: ModelInfo): Promise<void> {
 }
 
 /** As the app puts it together. */
-function infoFor(id: string, { models, dialect }: { models: readonly ModelInfo[]; dialect: Dialect }): ModelInfo {
-  const { provider, place } = dialect;
-  return infoOf({ id, dialect, place, listed: models.find((one) => one.id === id) ?? null, bundled: bundledModel({ provider, id }), probe: null });
+function infoFor(id: string, { models, row }: { models: readonly ModelInfo[]; row: Row }): ModelInfo {
+  const { dialect, listedAs: provider } = row;
+  return infoOf({ id, dialect, place: dialect.place, listed: models.find((one) => one.id === id) ?? null, bundled: bundledModel({ provider, id }), probe: null });
 }
 
-async function checkProvider(provider: ProviderId, wish: string | undefined): Promise<void> {
-  const dialect = dialectOf(provider);
-  const cheap = CLOUD.get(provider);
+async function checkRow(name: string, wish: string | undefined): Promise<void> {
+  const row = ROWS.get(name);
+  if (row === undefined) throw new Error('No provider is called ' + name);
+  const { dialect, cheap } = row;
   const [model, address] = (wish ?? '').split('@');
   const baseUrl = address ?? dialect.baseUrl;
-  say(`\n${provider} ${baseUrl ?? ''}`);
+  say(`\n${name} ${baseUrl ?? ''}`);
   if (baseUrl === null) return say('  no address');
   if (cheap !== undefined && !cheap.key) return say('  no key in the environment');
   const adapter = createWireAdapter({ send: sendAndCount, dialect, place: dialect.place, baseUrl, readKey: () => cheap?.key ?? null, surroundings: SURROUNDINGS });
@@ -124,20 +150,18 @@ async function checkProvider(provider: ProviderId, wish: string | undefined): Pr
   if (check.account !== null) say(`  the account: a limit ${check.account.limitUsd === null ? 'is not set' : 'is set'}, an end ${check.account.endsAt === null ? 'is not set' : 'is set'}`);
   const chosen = model || cheap?.model || check.models[0]?.id;
   if (chosen === undefined) return say('  no model');
-  const info = infoFor(chosen, { models: check.models, dialect });
+  const info = infoFor(chosen, { models: check.models, row });
   say(`  ${info.id}: ${JSON.stringify(info.caps)}, price from ${info.priceFrom}`);
   await askAll(adapter, info);
   if (isLocal(dialect.place)) return;
   const stranger = createWireAdapter({ send: fetch, dialect, place: dialect.place, baseUrl, readKey: () => 'not-a-key', surroundings: SURROUNDINGS });
-  const refused = await stranger.check();
-  say('  a bad key: ' + (refused.ok ? 'TAKEN' : refused.problem));
+  const [list, answer] = [await stranger.check(), await stranger.ask({ info, request: { ...PLAIN, purpose: 'bad key', thinking: 'off' } })];
+  say(`  a bad key: the list says ${list.ok ? 'nothing, it is open' : list.problem}, a question says ${answer.ok ? 'NOTHING' : answer.problem}`);
 }
 
 const wishes = process.argv.slice(2);
-const wanted = wishes.length === 0 ? [...CLOUD.keys()].map(String) : wishes;
+const wanted = wishes.length === 0 ? [...CLOUD.keys(), 'openrouter-messages'] : wishes;
 for (const wish of wanted) {
-  const [name, ...rest] = wish.split('=');
-  const provider = PROVIDER_IDS.find((id) => id === name);
-  if (provider === undefined) throw new Error('No provider is called ' + name);
-  await checkProvider(provider, rest.length === 0 ? undefined : rest.join('='));
+  const [name = '', ...rest] = wish.split('=');
+  await checkRow(name, rest.length === 0 ? undefined : rest.join('='));
 }

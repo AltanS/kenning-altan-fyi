@@ -10,6 +10,11 @@ export interface ModelFiles {
   modelUrl: string;
 }
 
+export interface LoadJob extends ModelFiles {
+  /** The window: how many tokens the question and its answer may have together. It is fixed until the worker ends. */
+  contextTokens: number;
+}
+
 export interface GenerateJob {
   system: string;
   messages: ChatMessage[];
@@ -18,7 +23,7 @@ export interface GenerateJob {
 }
 
 export type ClientMessage =
-  | { type: 'load'; id: number; files: ModelFiles }
+  | { type: 'load'; id: number; job: LoadJob }
   | { type: 'generate'; id: number; job: GenerateJob }
   /** `id` is the id of the request to stop. */
   | { type: 'abort'; id: number };

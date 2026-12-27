@@ -1,11 +1,10 @@
 /**
  * F4 CONTRACT 5 of 7.
- * Owner after the fan-out: LAYER. It takes the place of MODEL_PACKS and MODEL_IDS of client.ts and
- * MODEL_MEMORY of app/components/model/model-pack.ts.
+ * Owner after the fan-out: LAYER. client.ts loads any row of it.
  *
- * WHICH FILE RUNS ON WHICH DEVICE IS DATA. A new file of a model is a new row with a new id, so its test results
- * start at "not tested" (ask-table.ts), and the old row turns 'retired': it runs where it is, and nobody is
- * offered it any more.
+ * WHICH FILE RUNS ON WHICH DEVICE IS DATA. A new file of a model is a new row with a new id, and the old row turns
+ * 'retired': it runs where it is, and nobody is offered it any more. What our tests say goes by 'family'
+ * (tutor/results.ts), so a new file waits until the bench has asked it too.
  *
  * Sizes and hashes: scripts/packs/pins.json, the files in bench/tutor/device-packs (read 2026-12-27), and the
  * model cards named in research/local-tutor-2026-12.md. A null is a number that nobody has measured here yet.
@@ -37,6 +36,13 @@ export interface DeviceModel {
   /** What a loaded model takes: graphics memory for 'litert', memory of the tab for 'wllama'. null: not measured. */
   memoryBytes: number | null;
   /**
+   * The longest window that the file may be opened with. The question and the answer share it. A course needs about
+   * 20,000 tokens for one part (windowTokens in own-course/estimate.ts).
+   * NOT MEASURED YET: 4,096 stands in every row until a longer window has answered from its first line here. Until then
+   * the maker says that these models are too small for a course.
+   */
+  mostTokens: number;
+  /**
    * 'current': offered. 'retired': runs where it is on the device, is not offered, and Settings offers the row
    * that follows it. 'try': offered only behind the words "not tested on this kind of device".
    * 'waiting': a new file that the bench has not passed yet. Nobody is offered it.
@@ -59,6 +65,7 @@ export const DEVICE_MODELS: readonly DeviceModel[] = [
     cls: 'small',
     bytes: 3_357_796_980,
     memoryBytes: null,
+    mostTokens: 4096,
     standing: 'waiting',
   },
   {
@@ -72,6 +79,7 @@ export const DEVICE_MODELS: readonly DeviceModel[] = [
     cls: 'small',
     bytes: 2_969_059_328,
     memoryBytes: 2_745_167_872,
+    mostTokens: 4096,
     standing: 'current',
   },
   {
@@ -84,6 +92,7 @@ export const DEVICE_MODELS: readonly DeviceModel[] = [
     cls: 'small',
     bytes: 4_215_695_776,
     memoryBytes: 7 * GB,
+    mostTokens: 4096,
     standing: 'current',
   },
   {
@@ -97,6 +106,7 @@ export const DEVICE_MODELS: readonly DeviceModel[] = [
     cls: 'small',
     bytes: 6_410_108_448,
     memoryBytes: 7_700_000_000,
+    mostTokens: 4096,
     standing: 'current',
   },
   {
@@ -110,6 +120,7 @@ export const DEVICE_MODELS: readonly DeviceModel[] = [
     cls: 'small',
     bytes: 2_386_877_044,
     memoryBytes: null,
+    mostTokens: 4096,
     standing: 'try',
   },
 ];
@@ -174,9 +185,30 @@ export const DEVICE_RULES = {
   idleMs: 5 * 60_000,
   talkIdleMs: 15 * 60_000,
   hiddenMs: 60_000,
+  /**
+   * The window of a question and a talk. A longer question opens the file again with all that it carries, which takes
+   * as long as the first start, and the long window then stays until the model goes out of memory.
+   */
+  shortTokens: 4096,
   /** Failed loads or crashes within ten minutes after which a file stays off on this device until a tap. */
   failuresToStop: 2,
 } as const;
+
+/** The row of a model id. null: no file of ours has it. */
+export function fileOf(modelId: string): DeviceModel | null {
+  return DEVICE_MODELS.find((model) => modelIdOf(model) === modelId) ?? null;
+}
+
+/** Whether this device has what the engine of the file needs. The file itself may still be too much for it. */
+export function canRun({ runtime }: Pick<DeviceModel, 'runtime'>, { webgpu, isolated }: Pick<Capability, 'webgpu' | 'isolated'>): boolean {
+  return runtime === 'litert' ? webgpu : isolated;
+}
+
+/** The window for a question and its answer together: the short one where they fit into it, else all that the file carries. */
+export function windowFor(tokens: number, mostTokens: number): number {
+  const { shortTokens } = DEVICE_RULES;
+  return tokens <= shortTokens ? Math.min(shortTokens, mostTokens) : mostTokens;
+}
 
 /**
  * Which installed file the device uses: the one the learner chose, else the biggest that has not failed here.

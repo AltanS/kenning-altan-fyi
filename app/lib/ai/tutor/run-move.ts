@@ -32,9 +32,26 @@ export function markOf({ model, move, lang, info }: { model: TutorModel; move: T
   return { model: label, name, maker, provider, place, family, cls, standing: info({ family, cls, move, lang }).standing };
 }
 
-/** The same request for every move, so that no move forgets the thinking or the limit of its row. */
-export function requestOf({ move, style, prompt }: Pick<MoveRun, 'move' | 'style' | 'prompt'>) {
-  return { purpose: 'tutor:' + move, system: prompt.system, messages: prompt.messages, maxTokens: style.maxTokens, thinking: style.thinking };
+interface MoveRequest extends Pick<MoveRun, 'move' | 'style' | 'prompt'> {
+  /** Every language that the model has to read or write. */
+  langs: readonly Lang[];
+}
+
+/** The same request for every move, so that no move forgets the thinking, the limit of its row or its languages. */
+export function requestOf({ move, style, prompt, langs }: MoveRequest) {
+  return { purpose: 'tutor:' + move, system: prompt.system, messages: prompt.messages, maxTokens: style.maxTokens, thinking: style.thinking, langs };
+}
+
+/** The moves whose prompt asks a small model for three short sentences. It does not keep to that, so code does. */
+const SHORT_ANSWERS: ReadonlySet<TutorMove> = new Set(['ask-word', 'ask-sentence', 'ask-rule', 'explain-miss', 'week-lesson']);
+const MOST_SENTENCES = 3;
+/** A quoted line of three words or more. An answer that gives one has room for one sentence more. */
+const EXAMPLE = /\{[^{}\s]+(?:\s+[^{}\s]+){2,}\}/u;
+
+/** True when the answer has all the sentences that it may have. 'marked' has the quoted words in braces. */
+function isFull({ move, model }: Pick<MoveRun, 'move' | 'model'>, { sentences, marked }: { sentences: number; marked: string }): boolean {
+  if (model.cls !== 'small' || !SHORT_ANSWERS.has(move)) return false;
+  return sentences >= (EXAMPLE.test(marked) ? MOST_SENTENCES + 1 : MOST_SENTENCES);
 }
 
 interface Attempt {
@@ -55,8 +72,11 @@ async function attemptOnce(deps: MoveDeps, run: MoveRun, { ref, temperature }: A
   let shown = '';
   let marked = '';
   let failure: GuardName | null = null;
+  let sentences = 0;
+  let full = false;
 
   const show = (sentence: string): void => {
+    if (full) return;
     // The guards read what the model wrote, without signs of ours, and before our braces would look like markup.
     const plainSentence = unmarked(sentence);
     const text = shown + plainSentence;
@@ -65,21 +85,26 @@ async function attemptOnce(deps: MoveDeps, run: MoveRun, { ref, temperature }: A
     shown = text;
     const written = quotedToBraces(plainSentence);
     marked += written;
-    if (written.trim() !== '') onSentence?.(written.trim());
+    if (written.trim() === '') return;
+    onSentence?.(written.trim());
+    sentences += 1;
+    full = isFull(run, { sentences, marked });
+    if (full) stop.abort();
   };
   /** Every sentence but the last one is whole: the last can still grow. */
   const onDelta = (chunk: string): void => {
     streamed += chunk;
     const whole = [...segmenter.segment(streamed.slice(seen))].slice(0, -1);
     for (const { segment } of whole) {
-      if (failure !== null) return;
+      if (failure !== null || full) return;
       seen += segment.length;
       show(segment);
     }
   };
 
-  const result = await deps.port.ask(ref, { ...requestOf(run), temperature, signal, onDelta: onSentence === undefined ? undefined : onDelta });
-  if (failure === null && !result.ok) return { state: 'problem', problem: result.problem };
+  const result = await deps.port.ask(ref, { ...requestOf({ ...run, langs: [lang, run.explainIn] }), temperature, signal, onDelta: onSentence === undefined ? undefined : onDelta });
+  // A full answer ends the stream itself, so its "stopped" is no problem.
+  if (failure === null && !full && !result.ok) return { state: 'problem', problem: result.problem };
   if (failure === null && result.ok) {
     const rest = [...segmenter.segment(result.text.slice(seen))].map(({ segment }) => segment);
     // A text that was cut at the limit ends in half a sentence, and half a sentence can say the opposite.
