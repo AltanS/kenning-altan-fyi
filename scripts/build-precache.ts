@@ -9,8 +9,10 @@
  *
  * Every function here is pure. The disk is `after-build.ts`'s business.
  */
+import { RULES_FOR_SERVICE_WORKER } from '#app/lib/ai/model/gate-rpc';
 import { PACKS_CACHE, PACKS_PATH } from '#app/lib/packs/manifest';
 import { ISOLATION_HEADER } from '#app/lib/shell/contract';
+import { POLICY_HEADER } from '#app/lib/shell/policy';
 import type { ShellFile } from '#app/lib/shell/shell-file';
 
 /** The one literal in `public/sw.js` that the build replaces. It appears there once, in quotes. */
@@ -70,12 +72,13 @@ export function choosePrecachedFiles(files: readonly BuiltFile[]): PrecacheChoic
  * without them would never differ between two builds, so no device would ever
  * install the next one, and nothing on the screen would say so.
  */
-export function fillServiceWorker({ source, shell }: { source: string; shell: ShellFile }): string {
+export function fillServiceWorker({ source, shell, doorDocument }: { source: string; shell: ShellFile; doorDocument: string }): string {
   const parts = source.split(BUILD_PLACEHOLDER);
   if (parts.length !== 2) {
     throw new Error(`sw.js must contain ${BUILD_PLACEHOLDER} exactly once, found ${parts.length - 1}.`);
   }
   const { stamp, sha256, appPaths } = shell;
   const packs = { path: PACKS_PATH, manifest: `${PACKS_PATH}manifest.json`, cache: PACKS_CACHE };
-  return parts.join(JSON.stringify({ stamp, sha256, appPaths, packs, isolationHeader: ISOLATION_HEADER }));
+  const gates = { ...RULES_FOR_SERVICE_WORKER, policyHeader: POLICY_HEADER, doorDocument };
+  return parts.join(JSON.stringify({ stamp, sha256, appPaths, packs, isolationHeader: ISOLATION_HEADER, gates }));
 }

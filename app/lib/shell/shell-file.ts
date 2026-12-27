@@ -13,6 +13,7 @@ import { createHash } from 'node:crypto';
 
 import { z } from 'zod';
 
+import { GATE_FILE } from '#app/lib/ai/model/gate-rpc';
 import { appPathPattern } from './contract';
 import { POLICY_HEADER, shellPolicy } from './policy';
 
@@ -43,6 +44,18 @@ function hexDigest(text: string): string {
 /** The `'sha256-...'` source of one inline script, as a policy header takes it. */
 export function scriptHash(source: string): string {
   return `'sha256-${createHash('sha256').update(source, 'utf8').digest('base64')}'`;
+}
+
+/** The file of the gate among the files of a build. Without it no model but the one on this device could answer. */
+export function gateFileOf(files: readonly string[]): string {
+  const [file, ...more] = files.filter((path) => GATE_FILE.test(path));
+  if (file === undefined || more.length > 0) throw new Error(`The build has ${more.length === 0 ? 'no' : 'more than one'} file for the gate.`);
+  return file;
+}
+
+/** The document of a door (app/lib/ai/model/door.ts). It is one script, the file of the gate, in a frame that nobody sees. */
+export function doorDocument(script: string): string {
+  return `<!doctype html><html lang="en"><meta charset="utf-8"><title>Kenning</title><script type="module" src="${script}"></script></html>\n`;
 }
 
 /**
