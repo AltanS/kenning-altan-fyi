@@ -25,7 +25,7 @@ export function useTutorModel(): ModelOfTutor {
     let isCurrent = true;
     tutor
       .model()
-      .then((next) => isCurrent && setModel(next))
+      .then((found) => isCurrent && setModel(found))
       .catch((cause: Error) => {
         reportError(cause, { operation: 'tutor-model' });
         // The page works without a model, so it goes on as if there were none.

@@ -12,6 +12,8 @@ export type TalkReply = { state: 'ok'; turn: TalkTurn } | { state: 'problem'; pr
 export interface TalkState {
   phase: 'preparing' | 'talking' | 'ended';
   entries: TalkEntry[];
+  /** What stands in the field. */
+  line: string;
   /** Lines of the learner that the partner answered. An aside does not count. */
   turns: number;
   isWaiting: boolean;
@@ -25,13 +27,22 @@ export interface TalkState {
 export type TalkAction =
   | { type: 'prepare' }
   | { type: 'prepared'; result: 'ready' | AiProblem; opening: string; used: string[] }
-  | { type: 'send'; text: string }
+  | { type: 'write'; line: string }
+  | { type: 'send' }
   | { type: 'retry' }
   | { type: 'replied'; reply: TalkReply; used: string[] }
   | { type: 'finish' };
 
-/** The lines that have their answer, and the one that was still waiting for it when the page was closed. */
-export function splitDraft(lines: readonly TalkLine[]): { answered: TalkLine[]; pending: string | null } {
+/** Another try with the same words would end the same way, so the line goes back into the field. */
+export const NEEDS_OTHER_WORDS: ReadonlySet<AiProblem> = new Set(['refused', 'too-long']);
+
+export interface DraftLines {
+  answered: TalkLine[];
+  /** The line that was still waiting for its answer when the page was closed. */
+  pending: string | null;
+}
+
+export function splitDraft(lines: readonly TalkLine[]): DraftLines {
   const last = lines.at(-1);
   if (last?.who !== 'learner') return { answered: [...lines], pending: null };
   return { answered: lines.slice(0, -1), pending: last.text };
@@ -43,6 +54,7 @@ export function firstState(lines: readonly TalkLine[]): TalkState {
   return {
     phase: 'preparing',
     entries: lines.map(({ who, text }, id) => ({ id, kind: who, text })),
+    line: '',
     turns: answered.filter(({ who }) => who === 'learner').length,
     isWaiting: false,
     pending,
@@ -67,6 +79,10 @@ function prepared(state: TalkState, { result, opening, used }: Extract<TalkActio
 function replied(state: TalkState, { reply, used }: Extract<TalkAction, { type: 'replied' }>): TalkState {
   if (!state.isWaiting) return state;
   const rest = { ...state, isWaiting: false, used };
+  if (reply.state !== 'ok' && NEEDS_OTHER_WORDS.has(reply.problem)) {
+    // The line that waits is always the last one.
+    return { ...rest, problem: reply.problem, entries: state.entries.slice(0, -1), line: state.pending ?? '', pending: null };
+  }
   if (reply.state !== 'ok') return { ...rest, problem: reply.problem };
   const { line, aside, ended } = reply.turn;
   const withAside = aside === null ? state.entries : withEntry(state.entries, { kind: 'aside', aside });
@@ -79,18 +95,33 @@ function replied(state: TalkState, { reply, used }: Extract<TalkAction, { type: 
   };
 }
 
+/**
+ * What the draft of a talk holds after an answer. null: there is nothing to keep, because the talk is over or no line
+ * of the learner is in it. 'as-it-is': the line still waits for its answer, and so does the one in the draft.
+ */
+export function draftAfter(reply: TalkReply, lines: readonly TalkLine[]): readonly TalkLine[] | 'as-it-is' | null {
+  if (reply.state === 'problem' && !NEEDS_OTHER_WORDS.has(reply.problem)) return 'as-it-is';
+  if (reply.state === 'ok' && reply.turn.ended) return null;
+  return lines.some(({ who }) => who === 'learner') ? lines : null;
+}
+
+export function canSend({ phase, isWaiting, pending, line }: TalkState): boolean {
+  return phase === 'talking' && !isWaiting && pending === null && line.trim() !== '';
+}
+
 export function talkReducer(state: TalkState, action: TalkAction): TalkState {
   switch (action.type) {
     case 'prepare':
       return state.phase === 'preparing' ? { ...state, problem: null } : state;
     case 'prepared':
       return prepared(state, action);
+    case 'write':
+      return { ...state, line: action.line };
     case 'send': {
-      const text = action.text.trim();
-      const isFree = state.phase === 'talking' && !state.isWaiting && state.pending === null;
-      if (!isFree || text === '') return state;
+      const text = state.line.trim();
+      if (!canSend(state)) return state;
       const entries = withEntry(state.entries, { kind: 'learner', text });
-      return { ...state, entries, pending: text, isWaiting: true, problem: null };
+      return { ...state, entries, line: '', pending: text, isWaiting: true, problem: null };
     }
     case 'retry':
       if (state.phase !== 'talking' || state.isWaiting || state.pending === null) return state;
