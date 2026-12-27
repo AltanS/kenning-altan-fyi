@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { AskSlot } from '#app/components/model/ask-slot';
 import { AnswerCard } from '#app/components/page/answer-card';
 import { PracticeFoot } from '#app/components/page/practice-foot';
 import { StandingNote } from '#app/components/page/standing-note';
@@ -11,6 +12,7 @@ import type { Lexicon } from '#app/lib/dictionary/lexicon';
 import type { Lang } from '#app/lib/lang';
 import { learnerWord, type LearnerWord } from '#app/lib/page/learner-word';
 import { pickMeaning } from '#app/lib/page/record';
+import { learnerItemId } from '#app/lib/store/ports';
 import { useStore } from '#app/lib/store/use-live';
 
 export interface WordCardProps {
@@ -20,6 +22,15 @@ export interface WordCardProps {
   word: LearnerWord | null;
   entryId: string;
   studied: Lang;
+}
+
+/** What a question is about: the word that the reader learns here, else the one that they looked up. */
+function askedWord(answer: WordAnswer, word: LearnerWord | null) {
+  if (word === null) {
+    return { kind: 'word', lang: answer.lang, lemma: answer.surface, itemId: null, conceptId: null } as const;
+  }
+  const { lang, lemma, conceptId } = word;
+  return { kind: 'word', lang, lemma, itemId: learnerItemId(word), conceptId } as const;
 }
 
 /** The answer to one word, and when it comes back. */
@@ -53,6 +64,7 @@ export function WordCard({ answer, lexicon, word: first, entryId, studied }: Wor
       </div>
       <StandingNote entryId={entryId} />
       {word !== null && <PracticeFoot word={word} className="mt-4" />}
+      <AskSlot anchor={askedWord(answer, word)} />
     </AnswerCard>
   );
 }

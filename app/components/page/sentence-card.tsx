@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 
-import { ModelOfferSlot } from '#app/components/model/model-offer-slot';
+import { AskSlot } from '#app/components/model/ask-slot';
 import { SecondAnswerSlot } from '#app/components/model/second-answer-slot';
 import { SentenceNotesSlot } from '#app/components/model/sentence-notes-slot';
 import { AlsoListed } from '#app/components/page/also-listed';
@@ -91,7 +91,16 @@ export function SentenceCard({ request, answer, entryId, studied, hasTapHint, be
       />
       <RuleLinks text={studiedText} lang={studied} />
       <StandingNote entryId={entryId} />
-      <ModelOfferSlot />
+      <AskSlot
+        anchor={{
+          kind: 'sentence',
+          lang: studied,
+          text: first.text,
+          translation: first.gloss,
+          translationLang: first.into,
+          entryId,
+        }}
+      />
     </AnswerCard>
   );
 }

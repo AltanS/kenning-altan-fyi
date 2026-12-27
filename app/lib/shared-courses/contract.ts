@@ -8,6 +8,7 @@ import { z } from 'zod';
 
 import { EXPLAIN_LANGS, LANGS, type Both } from '#app/lib/lang';
 import { LEVELS, ownCourseSchema } from '#app/lib/own-course/format';
+import { writerSchema } from './writer';
 
 export const COURSES_PATH = '/api/v2/courses';
 
@@ -102,6 +103,8 @@ export const courseCardSchema = z.object({
   sharedBy,
   readBy,
   rough,
+  /** The model that wrote it, as the file says. */
+  writer: writerSchema,
   /** Says whether the reader has this very content, see `contentHash` of app/lib/own-course/copy.ts. */
   contentHash: z.string(),
   /** When this version became public. */

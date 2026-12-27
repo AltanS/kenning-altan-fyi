@@ -11,6 +11,7 @@ import { RouterContextProvider } from 'react-router';
 
 import { COURSE_LIMITS, courseListSchema } from '../../../app/lib/shared-courses/contract';
 import { contentHash } from '../../../app/lib/own-course/copy';
+import { writerSchema } from '../../../app/lib/shared-courses/writer';
 import { readCourse } from '../../../app/lib/own-course/course-row';
 import { ownCourseSchema } from '../../../app/lib/own-course/format';
 import { getRawDb } from '../../../drizzle/db';
@@ -48,6 +49,7 @@ describe('the public list', () => {
         sharedBy: 'Marta',
         readBy: null,
         rough: true,
+        writer: writerSchema.parse(ownCourseSchema.parse(course).madeBy.advanced),
         contentHash: contentHash(ownCourseSchema.parse(course)),
         day: today(),
       },
