@@ -3,15 +3,15 @@ import { useTranslation } from 'react-i18next';
 import { StudyLine } from '#app/components/page/study-line';
 import type { Lang } from '#app/lib/lang';
 
-/** What the app is, in one line, for somebody who never used it. */
-export function FirstHeading() {
+/** What the app is, in one line, for somebody who has written nothing yet, and where their words go. */
+export function FirstHeading({ isSignedIn }: { isSignedIn: boolean }) {
   const { t } = useTranslation('translate');
   return (
     <div className="py-1">
       <h2 className="font-display text-[1.75rem] leading-[1.15] font-semibold tracking-[-0.02em]">
         {t('firstHeading')}
       </h2>
-      <p className="mt-2 text-muted-foreground">{t('firstBody')}</p>
+      <p className="mt-2 text-muted-foreground">{t(isSignedIn ? 'firstBodySignedIn' : 'firstBody')}</p>
     </div>
   );
 }

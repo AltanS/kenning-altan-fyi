@@ -19,6 +19,7 @@ import { useLexicon } from '#app/components/page/use-lexicon';
 import { useReadyPhrases } from '#app/components/page/use-ready-phrases';
 import { useCalmState, useTranslateRun } from '#app/components/page/use-translate-run';
 import { useExplainLang } from '#app/components/page/use-unit-title';
+import { useSignedInHint } from '#app/hooks/use-signed-in-hint';
 import type { EngineStatus } from '#app/lib/ai/contracts';
 import type { Lexicon } from '#app/lib/dictionary/lexicon';
 import type { Lang } from '#app/lib/lang';
@@ -222,10 +223,13 @@ function Page({ kept, ui, list }: PageProps) {
   const busy = state.step === 'working' || state.step === 'getting' ? state.step : null;
   const spoken = spokenAnswer(drawn);
   const isFirst = kept.entries.length === 0;
+  // The hint and not the answer of the server: nothing that this page loads may open a connection.
+  const hint = useSignedInHint();
+  const isSignedIn = hint !== null && hint.pause === undefined;
   const isQuiet = drawn.step === 'idle';
   return (
     <div className="mx-auto flex w-full max-w-2xl flex-col gap-4">
-      {isFirst && isQuiet && <FirstHeading />}
+      {isFirst && isQuiet && <FirstHeading isSignedIn={isSignedIn} />}
       <TranslateBox
         text={text}
         pair={pair}

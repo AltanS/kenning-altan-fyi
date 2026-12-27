@@ -17,7 +17,8 @@ import { EngineError } from '#app/lib/ai/translate/engine-error';
 import type { LookUpWord, PhraseText, WordAnswer } from '#app/lib/dictionary/contracts';
 import type { Lexicon } from '#app/lib/dictionary/lexicon';
 import { wantsTap, type GetOutcome } from '#app/lib/page/get-pair';
-import { learnerWord, listMeanings, type LearnerWord } from '#app/lib/page/learner-word';
+import { learnerWord, type LearnerWord } from '#app/lib/page/learner-word';
+import { markedMeaning } from '#app/lib/page/marked-meaning';
 import { studiedSide } from '#app/lib/page/pair';
 import {
   improveSentence,
@@ -168,20 +169,14 @@ export function createTranslateRun(deps: RunDeps): TranslateRun {
       showIf(signal, { step: 'stopped', request, reason: 'engine', progress: 0, bytes: null });
       return;
     }
-    const picked = known === null ? null : await pickedBefore(answer, studied);
-    const word = learnerWord({ answer, studied, conceptId: picked, lexicon: list });
-    const entry = known ?? (await recordWordEntry(store, request, answer, now()));
+    const marked = await markedMeaning(store, { answer, studied });
+    if (signal.aborted) return;
+    const word = learnerWord({ answer, studied, conceptId: marked, lexicon: list });
+    const entry = known ?? (await recordWordEntry(store, { asked: request, answer, marked, now: now() }));
     if (known === null && word !== null && (await takesLookups(store))) {
       await learnWord(store, { word, source: 'looked-up', entryId: entry.id, context: null, now: now() });
     }
     showIf(signal, { step: 'word', request, answer, lexicon: list, word, entryId: entry.id });
-  }
-
-  /** The meaning the reader chose when they looked this word up. */
-  async function pickedBefore(answer: WordAnswer, studied: Lang): Promise<string | null> {
-    const concepts = new Set(listMeanings(answer).map((meaning) => meaning.conceptId));
-    const rows = await store.rows.items.where('lang', studied);
-    return rows.find((row) => row.conceptId !== null && concepts.has(row.conceptId))?.conceptId ?? null;
   }
 
   async function answerSentence(request: PageRequest, signal: AbortSignal): Promise<void> {

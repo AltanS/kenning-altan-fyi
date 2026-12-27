@@ -88,7 +88,8 @@ const samples = {
   listItems: { ...word, listId: 'list-1', note: '', from: 'de', to: null },
   notes: { headwordId: null, text: 'Grüße, naïve, 日本語, 👋🏽' },
   favorites: { ...word, from: 'de', to: 'en' },
-  history: { day: '2026-12-01', at, query: 'Haus', from: 'de', to: 'en', headwordId: null, translation: 'house' },
+  // A marked meaning stands in headwordId, and it is a concept id of the word list.
+  history: { day: '2026-12-01', at, query: 'Haus', from: 'de', to: 'en', headwordId: 'house-building', translation: 'house' },
   documents: { kind: 'room', at, title: 'Bakery', from: 'de', to: 'en', body: { words: [{ term: 'Brot' }] } },
   profile: { kind: 'person', activeLang: 'de', explainIn: 'en', lookupsIn: false },
   items: {

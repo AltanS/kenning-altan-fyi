@@ -8,6 +8,7 @@ import type { WordAnswer } from '#app/lib/dictionary/contracts';
 import type { Lexicon } from '#app/lib/dictionary/lexicon';
 import type { Lang } from '#app/lib/lang';
 import { learnerWord, type LearnerWord } from '#app/lib/page/learner-word';
+import { markedMeaning } from '#app/lib/page/marked-meaning';
 import { learnWord, takesLookups } from '#app/lib/page/record';
 import { usePageServices } from '#app/lib/page/services';
 import { reportError } from '#app/lib/report-error';
@@ -38,7 +39,8 @@ function useFoundWord({ surface, lang, into, studied, entryId, isLookup }: OpenW
     let isOpen = true;
     const read = async (): Promise<void> => {
       const [answer, list] = await Promise.all([lookUp({ surface, lang, into }), lexicon()]);
-      const word = learnerWord({ answer, studied, conceptId: null, lexicon: list });
+      const marked = await markedMeaning(store, { answer, studied });
+      const word = learnerWord({ answer, studied, conceptId: marked, lexicon: list });
       if (!isOpen) return;
       setFound({ answer, lexicon: list, word });
       if (!isLookup || word === null || !(await takesLookups(store))) return;
