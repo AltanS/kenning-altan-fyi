@@ -41,13 +41,13 @@ async function ask<Schema extends z.ZodType>(step: string, model: string, schema
   return schema.parse(JSON.parse(content.replace(/^\s*```(?:json)?|```\s*$/g, '')));
 }
 
-const plan = await ask('plan', advanced, planDraft, planPrompt(wish), 'medium');
+const plan = await ask('plan', advanced, planDraft, planPrompt(wish, { writer: 'capable', size: 'course' }), 'medium');
 if (plan.answer !== 'course') {
   writeFileSync(out, JSON.stringify({ wish, plan, calls }, null, 1));
   process.exit(0);
 }
 const parts = await Promise.all(plan.parts.map(async (_, index) => {
-  const part = await ask(`part ${index + 1}`, advanced, partDraft, partPrompt({ wish, plan, index }), 'medium');
+  const part = await ask(`part ${index + 1}`, advanced, partDraft, partPrompt({ wish, plan, index, writer: 'capable' }), 'medium');
   const mistakes = part.mistakes.map((mistake) => mistake.id);
   const items = new Map<string, ItemDraft>(part.items.map((item, place) => [`${index + 1}.${String(place + 1).padStart(2, '0')}`, item]));
   const log: { id: string; round: number; found: string; ruling: string; because: string }[] = [];

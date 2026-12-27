@@ -54,20 +54,19 @@ function Body() {
   const draft = useSyncExternalStore(wishDraft.subscribe, wishDraft.read, () => EMPTY_DRAFT);
   const navigate = useNavigate();
   const { hash } = useLocation();
-  const intent = readNewIntent(hash);
-  const brought = intent?.wish ?? null;
-  const broughtLang = intent?.lang ?? null;
-  const broughtSize = intent?.size ?? null;
+  const wantsNew = readNewIntent(hash) !== null;
 
-  // A looked-up word brings its wish in the address. It moves into the field once.
+  // A looked-up word, or the tutor, brings a wish in the address. It moves into the field once.
   useEffect(() => {
-    if (brought === null) return;
-    wishDraft.change({ request: brought, lang: broughtLang, explainIn: null, size: broughtSize, isPasting: false });
+    const intent = readNewIntent(hash);
+    if (intent === null || intent.wish === null) return;
+    const { wish, ...rest } = intent;
+    wishDraft.change({ ...rest, request: wish, isPasting: false });
     void navigate(`${MAKE_PATH}#new=1`, { replace: true });
-  }, [brought, broughtLang, broughtSize, navigate]);
+  }, [hash, navigate]);
 
   if (setup === null || models === null) return <ContentLoading />;
-  const screen = screenOf({ isReady: isRunKnown, run, wantsNew: intent !== null, isPasting: draft.isPasting && models.reach !== 'ready' });
+  const screen = screenOf({ isReady: isRunKnown, run, wantsNew, isPasting: draft.isPasting && models.reach !== 'ready' });
   const dropIntent = (): void => void navigate(MAKE_PATH, { replace: true });
 
   if (screen === 'wish') return <WishForm draft={draft} setup={setup} models={models} onSent={dropIntent} />;

@@ -9,7 +9,7 @@
 import { z } from 'zod';
 
 import type { JsonAsk } from '#app/lib/ai/model/port';
-import { jsonValueSchema } from '#app/lib/json';
+import { portableSchema, schemaName } from '#app/lib/ai/model/schema';
 
 const said = (text: string) => z.string().describe(text);
 
@@ -122,12 +122,9 @@ export const wrongCheckDraft = z.strictObject({
   ),
 });
 
-const askedSchema = z.object({ type: z.literal('object') }).catchall(jsonValueSchema);
-
-/** The schema of one step as a question carries it. `$schema` stays out: not every provider takes it. */
+/** The schema of one step as a question carries it. */
 export function jsonAskOf(step: string, draft: z.ZodType): JsonAsk {
-  const { $schema: _dialect, ...schema } = askedSchema.parse(z.toJSONSchema(draft));
-  return { name: step.replaceAll(/\W/gu, '_'), schema: { ...schema, type: 'object' } };
+  return { name: schemaName(step), schema: portableSchema(draft) };
 }
 
 /** A whole course in one answer, for a reader who pastes the prompt into a chat of their own. */
