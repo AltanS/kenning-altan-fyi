@@ -198,6 +198,8 @@ export function CurrentLine({ session, entry, started, setup: learner }: Current
             : {
                 anchor: miss,
                 who,
+                content,
+                setup: learner,
                 canLook: shown.errorTag === null && shown.letters === null,
                 onTakeOut: takeOut ?? remove,
               }

@@ -24,7 +24,7 @@ export interface AfterAnswerProps {
   /** The last line for an exercise of an own course. It stands there after a right answer too. */
   ownNote?: ReactNode;
   /** After a miss, when a model is there to explain it. */
-  tutor?: Pick<AfterMissProps, 'anchor' | 'who' | 'canLook' | 'onTakeOut'>;
+  tutor?: Pick<AfterMissProps, 'anchor' | 'who' | 'content' | 'setup' | 'canLook' | 'onTakeOut'>;
 }
 
 export function AfterAnswer({

@@ -13,7 +13,10 @@ import { PlaceLine, type ModelWho } from '#app/components/model/model-line';
 import { QuietButton } from '#app/components/model/quiet-button';
 import { useAsk, type Ask } from '#app/components/model/use-ask';
 import { Button } from '#app/components/ui/button';
+import type { LanguageContent } from '../content/language-content';
+import type { LearnerSetup } from '../learner/learner-setup';
 import { TextButton } from '../ui/text-link';
+import { RuleSources } from './rule-sources';
 import { SecondLookBox } from './second-look';
 import { useSecondLook, type MissAnchor, type SecondLook } from './use-second-look';
 
@@ -35,6 +38,9 @@ export interface AfterMissProps {
   /** One answer for the life of the component: give it a key. */
   anchor: MissAnchor;
   who: ModelWho;
+  /** For the way to the rule cards that the model was told about. */
+  content: LanguageContent;
+  setup: LearnerSetup;
   /** Our rule has no name for this miss, so the answer may be a good one that we did not think of. */
   canLook: boolean;
   /** Takes the exercise out of practice, or out of the course of the learner. */
@@ -45,7 +51,8 @@ export interface AfterMissProps {
   children?: ReactNode;
 }
 
-export function AfterMiss({ anchor, who, canLook, onTakeOut, hide, children }: AfterMissProps) {
+export function AfterMiss(props: AfterMissProps) {
+  const { anchor, who, content, setup, canLook, onTakeOut, hide, children } = props;
   const { t } = useTranslation('tutor');
   const ask = useAsk(anchor);
   const root = useKeptFocus(ask);
@@ -83,6 +90,7 @@ export function AfterMiss({ anchor, who, canLook, onTakeOut, hide, children }: A
       {isTold && (
         <section aria-label={t('miss.explain')} className="mt-3 border-t pt-4">
           <AskFlow ask={ask} />
+          {ask.state.step === 'answer' && <RuleSources unitIds={ask.state.unitIds} content={content} setup={setup} />}
         </section>
       )}
       <div className="flex flex-wrap items-center gap-x-6 empty:hidden">
