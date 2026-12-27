@@ -1,5 +1,5 @@
 /**
- * translate-altan-fyi CLI, the body.
+ * The CLI, the body.
  *
  * This module is deliberately NOT the entrypoint. `cli/index.ts` is, and it
  * exists only so that `CLI_MODE` and `LOG_LEVEL` are set before this module,
@@ -19,11 +19,6 @@ import { registerAccountCommands } from './commands/account';
 import { registerDbCommands } from './commands/db';
 import { registerApiKeyCommands } from './commands/api-key';
 import { registerDataMigrationCommands } from './commands/data-migration/run';
-import { registerImportCommands } from './commands/import/index';
-import { registerDictionaryCommands } from './commands/dictionary';
-import { registerTranslationCommands } from './commands/translation';
-import { registerTranslateCommand } from './commands/translate';
-import { registerQuizCommands } from './commands/quiz';
 import { registerContentCommands } from './commands/content';
 import { registerInviteCommand } from './commands/invite';
 
@@ -55,7 +50,7 @@ async function main(): Promise<void> {
 
   program
     .name('translate-cli')
-    .description('translate-altan-fyi CLI, manage accounts, the dictionary, API keys and the database')
+    .description('Kenning on the command line: accounts, invites, API keys, the database and the course content')
     .version('1.0.0')
     .enablePositionalOptions()
     .option('--no-color', 'Disable colored output')
@@ -89,11 +84,6 @@ async function main(): Promise<void> {
   registerDbCommands(program);
   registerApiKeyCommands(program);
   registerDataMigrationCommands(program);
-  registerImportCommands(program);
-  registerDictionaryCommands(program);
-  registerTranslationCommands(program);
-  registerTranslateCommand(program);
-  registerQuizCommands(program);
   registerContentCommands(program);
   registerInviteCommand(program);
 
@@ -129,8 +119,8 @@ export async function runCli(): Promise<void> {
   } finally {
     // Must be closePool(), not pool.end(). In production the pool also starts a
     // stats timer, which pool.end() leaves running, so the CLI never exits.
-    // scripts/start.sh then parks on this process forever and never reaches
-    // `exec pnpm start`, so the server never listens and the container 502s.
+    // scripts/start.sh then parks on this process forever and never starts the
+    // server, so the container answers 502.
     await closePool();
   }
 }

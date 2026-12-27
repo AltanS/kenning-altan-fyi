@@ -3,7 +3,7 @@ import { z } from 'zod';
 
 import type { SentenceNotesBody } from '#app/lib/ai/contracts';
 import { LANGS } from '#app/lib/lang';
-import { explanationSchema, type Explanation } from '#app/lib/llm/explain-schema';
+import { explanationSchema, type Explanation } from '#app/lib/explanations/schema';
 import { roomContentSchema, type RoomContent } from '#app/lib/rooms/content';
 import type { DocumentRow } from '#app/lib/store/ports';
 

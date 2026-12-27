@@ -18,17 +18,11 @@
  * WHAT THE FILE IS FALSIFIABLE BY
  *   Replace the Turkish `caseLocale` in `app/lib/dictionary/locale-fold.ts` with
  *   a plain `toLowerCase`, or drop the `ı` to `i` fold, and the rows named
- *   "tr: ..." go red. That run is recorded in `docs/falsification.md` under
- *   "M173/04". A matrix that cannot go red is a matrix nobody should trust.
+ *   "tr: ..." go red.
  */
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { foldForSearch, lowerCaseFor, isFoldLanguage } from '../../app/lib/dictionary/locale-fold';
-// The two ends of the drift the whole design exists to prevent. `queryPath` is
-// what `search.server.ts` imports; `importPath` is what the importers import,
-// through `cli/lib/importers/normalize.ts`. They must be one function.
-import { normalizeForLanguage as queryPath } from '../../app/lib/dictionary/normalize';
-import { normalizeForLanguage as importPath } from '../../cli/lib/importers/normalize';
+import { foldForSearch, lowerCaseFor } from '../../app/lib/dictionary/locale-fold';
 
 /** The v1 served languages. Every one of them needs at least one row below. */
 const LANGUAGES = ['en', 'de', 'tr', 'es'] as const;
@@ -39,7 +33,7 @@ type FoldRow = {
   readonly language: string;
   /** Written forms that must all reach `key`. */
   readonly inputs: readonly string[];
-  /** The search key `headwords.lemma_normalized` holds for this word. */
+  /** The key under which this word is stored and looked up. */
   readonly key: string;
 };
 
@@ -172,13 +166,12 @@ describe('foldForSearch, per language', () => {
     const covered = new Set(FOLD_ROWS.map((row) => row.language));
     for (const language of LANGUAGES) {
       assert.ok(covered.has(language), `no fold row covers ${language}`);
-      assert.ok(isFoldLanguage(language), `${language} has no rules in locale-fold.ts`);
     }
   });
 
   it('is idempotent, so a folded form is its own search key', () => {
-    // `headwords.lemma_normalized` is compared with a plain `=`. Re-folding a
-    // stored form must therefore be a no-op, or a re-import would move rows.
+    // Keys are compared letter by letter, so folding a stored key again must
+    // change nothing.
     for (const row of FOLD_ROWS) {
       assert.equal(
         foldForSearch(row.key, row.language),
@@ -211,37 +204,8 @@ describe('lowerCaseFor, which is the DISPLAY answer and not the search key', () 
   });
 });
 
-describe('the import path and the query path are one function', () => {
-  // THE INVARIANT THE DESIGN EXISTS FOR. `headwords.lemma_normalized` is written
-  // by the importers and compared by the search with a plain `=`. Two functions
-  // that agree today are the failure this asserts against: nothing would raise
-  // when they stopped agreeing, and rows would simply stop being found.
-  for (const row of FOLD_ROWS) {
-    it(`${row.name}: both paths produce the same stored form`, () => {
-      for (const input of row.inputs) {
-        const stored = importPath(input, row.language);
-        const queried = queryPath(input, row.language);
-        assert.equal(
-          stored,
-          queried,
-          `${row.name}: the importer stores "${stored}" for "${input}" while the search ` +
-            `looks up "${queried}". Every row of this word is unreachable.`,
-        );
-        assert.equal(stored, row.key);
-      }
-    });
-  }
-
-  it('is literally the same function reference', () => {
-    // Stronger than agreeing on the rows above: `cli/lib/importers/normalize.ts`
-    // is a re-export, and this fails the moment it becomes a copy.
-    assert.equal(importPath, queryPath);
-  });
-});
-
 describe('an unserved language', () => {
   it('throws rather than folding by English rules', () => {
-    assert.ok(!isFoldLanguage('fr'));
     assert.throws(() => foldForSearch('œuf', 'fr'), /No case and fold rules for language "fr"/);
     assert.throws(() => lowerCaseFor('ŒUF', 'fr'), /No case and fold rules for language "fr"/);
   });

@@ -92,13 +92,13 @@
      into `--foreground`. See DESIGN.md section 2. */
   --color-brand-ink: hsl(var(--brand-ink));
 
-  /* The drawn amber at full strength, for the three washes in
+  /* The drawn amber at full strength, for the wash in
      `@layer components`. It is not a second primary: it carries no text, no
-     control and no state, and every wash puts it under 0.22 alpha, where
+     control and no state, and the wash puts it under 0.15 alpha, where
      contrast does not apply.
 
      THE MARK'S CORAL IS NO LONGER A TOKEN. It had one job, the middle stop of
-     `.surface-brand`, and the monochrome palette took that job away. The mark
+     a wash, and the monochrome palette took that job away. The mark
      still draws its coral card, as a literal in `kenning-mark.tsx`, because a
      mark is artwork and never reads a UI token. See DESIGN.md section 2. */
   --color-brand-1: hsl(var(--brand-1));
@@ -374,38 +374,14 @@
 
 @layer components {
   /*
-   * The three branded surface treatments. All are pure gradients over whatever
-   * background the element already has, expressed through the two drawn-hue
-   * tokens. Both themes get the treatment, because both tokens are themed.
+   * The one branded surface: a gradient over whatever background the element
+   * already has. Both themes get it, because its token is themed.
    */
 
-  /* Hero card wash: brightest at the top-left corner, fading across the card.
-     A flat fill reads as a muddy panel. A directional wash gives the card a
-     light source. Exactly one per screen.
-
-     THE WASH IS AMBER ONLY. It ran amber into the mark's coral until the
-     palette went monochrome, and a second hue in a wash is the one place a
-     mono theme leaks. Alpha stays low, so the card reads as tinted paper
-     rather than as a coloured panel. */
-  .surface-brand {
-    background-image: linear-gradient(
-      140deg,
-      hsl(var(--brand-1) / 0.22) 0%,
-      hsl(var(--brand-1) / 0.08) 48%,
-      hsl(var(--brand-1) / 0.02) 100%
-    );
-  }
-
-  /* Quieter sibling for secondary branded panels, such as an empty state.
-     Same direction, roughly a third of the strength. */
+  /* A quiet panel, such as the offline screen. The wash is amber only: a second
+     hue in a wash is the one place a mono theme leaks. */
   .surface-brand-soft {
     background-image: linear-gradient(140deg, hsl(var(--brand-1) / 0.14) 0%, hsl(var(--brand-1) / 0.02) 70%);
-  }
-
-  /* A soft elliptical brand glow behind a hero composition, so the page has
-     depth behind the wordmark. */
-  .brand-glow {
-    background-image: radial-gradient(60% 55% at 50% 38%, hsl(var(--brand-1) / 0.26) 0%, transparent 72%);
   }
 }
 

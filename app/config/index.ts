@@ -52,10 +52,7 @@ export const CONFIG = {
    * Application Environment
    */
   app: {
-    nodeEnv: optionalEnv('NODE_ENV', 'development'),
-    isDevelopment: process.env.NODE_ENV !== 'production',
     isProduction: process.env.NODE_ENV === 'production',
-    isTest: process.env.NODE_ENV === 'test',
     url: optionalEnv('APP_URL', 'http://localhost:3000'),
   },
 
@@ -64,7 +61,6 @@ export const CONFIG = {
    */
   server: {
     port: optionalIntEnv('PORT', 3000),
-    hmrPort: optionalIntEnv('HMR_PORT', 24678),
     /**
      * Express `trust proxy` setting. Required behind a reverse proxy (Traefik)
      * so `request.url`'s host/proto reflect X-Forwarded-* headers — React
@@ -163,20 +159,6 @@ export const CONFIG = {
    */
   packs: {
     dir: optionalEnv('PACKS_DIR', 'packs'),
-  },
-
-  /**
-   * Logging Configuration
-   */
-  logging: {
-    level: optionalEnv('LOG_LEVEL', 'info'),
-  },
-
-  /**
-   * Feature Flags
-   */
-  features: {
-    debugMode: optionalBoolEnv('DEBUG_MODE', false),
   },
 } as const;
 

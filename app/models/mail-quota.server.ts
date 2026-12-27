@@ -22,8 +22,8 @@
  */
 import { and, lt, notLike, sql } from 'drizzle-orm';
 
-import { counterKey } from '#app/lib/abuse/rate-limit.server';
-import type { DictionaryDb } from '#app/lib/dictionary/queries.server';
+import { counterKey } from '#app/lib/abuse/counter-key.server';
+import type { Database } from '#drizzle/database';
 import { abuseCounters } from '#drizzle/schema';
 
 const HOUR_MS = 3_600_000;
@@ -67,7 +67,7 @@ export interface SignUpMailInput {
 }
 
 /** Takes one sign-up mail out of every budget it touches. `null` means it may go out. */
-export function takeSignUpMail(db: DictionaryDb, input: SignUpMailInput): Promise<MailRefusal | null> {
+export function takeSignUpMail(db: Database, input: SignUpMailInput): Promise<MailRefusal | null> {
   const { email, network, form, at } = input;
   const { addressPerDay, addressInTotal, networkPerHour, allPerDay } = MAIL_LIMITS.signUp;
   const day = floorTo(at, DAY_MS);
@@ -86,7 +86,7 @@ export function takeSignUpMail(db: DictionaryDb, input: SignUpMailInput): Promis
 }
 
 /** Takes one reset mail. Its budgets are apart from sign-up, so a flood there locks nobody out here. */
-export function takeResetMail(db: DictionaryDb, input: { email: string; at: Date }): Promise<MailRefusal | null> {
+export function takeResetMail(db: Database, input: { email: string; at: Date }): Promise<MailRefusal | null> {
   const { addressPerDay, allPerDay } = MAIL_LIMITS.reset;
   const day = floorTo(input.at, DAY_MS);
   return takeAll(db, [
@@ -96,7 +96,7 @@ export function takeResetMail(db: DictionaryDb, input: { email: string; at: Date
 }
 
 /** Whether this is the first time today that sign-up ran out of mails. The log line is written once a day. */
-export function isFirstCapOfDay(db: DictionaryDb, at: Date): Promise<boolean> {
+export function isFirstCapOfDay(db: Database, at: Date): Promise<boolean> {
   return take(db, { key: 'signup-cap-reached', windowStart: floorTo(at, DAY_MS), limit: 1 });
 }
 
@@ -104,7 +104,7 @@ export function isFirstCapOfDay(db: DictionaryDb, at: Date): Promise<boolean> {
 export type FormRefusal = 'trap' | 'token';
 
 /** Counts a refused form, so that a week of numbers can say what kind of robots come. */
-export async function countFormRefusal(db: DictionaryDb, input: { kind: FormRefusal; at: Date }): Promise<void> {
+export async function countFormRefusal(db: Database, input: { kind: FormRefusal; at: Date }): Promise<void> {
   await db
     .insert(abuseCounters)
     .values({ key: `signup-refused-${input.kind}`, windowStart: floorTo(input.at, DAY_MS), count: 1 })
@@ -120,14 +120,14 @@ export async function countFormRefusal(db: DictionaryDb, input: { kind: FormRefu
  * THE TOTAL PER ADDRESS STAYS. It is what makes "three in total" true. It holds
  * a keyed hash and a small number, never the address.
  */
-export async function forgetOldCounters(db: DictionaryDb, at: Date): Promise<void> {
+export async function forgetOldCounters(db: Database, at: Date): Promise<void> {
   const oldest = new Date(at.getTime() - COUNTERS_KEPT_DAYS * DAY_MS);
   await db
     .delete(abuseCounters)
     .where(and(lt(abuseCounters.windowStart, oldest), notLike(abuseCounters.key, `${TOTAL_PREFIX}%`)));
 }
 
-async function takeAll(db: DictionaryDb, counters: readonly Counter[]): Promise<MailRefusal | null> {
+async function takeAll(db: Database, counters: readonly Counter[]): Promise<MailRefusal | null> {
   try {
     await db.transaction(async (tx) => {
       for (const counter of counters) {
@@ -142,7 +142,7 @@ async function takeAll(db: DictionaryDb, counters: readonly Counter[]): Promise<
 }
 
 /** One statement. No row back means that the counter is full. */
-async function take(db: DictionaryDb, { key, windowStart, limit }: Omit<Counter, 'refusal'>): Promise<boolean> {
+async function take(db: Database, { key, windowStart, limit }: Omit<Counter, 'refusal'>): Promise<boolean> {
   const taken = await db
     .insert(abuseCounters)
     .values({ key, windowStart, count: 1 })

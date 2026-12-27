@@ -6,8 +6,7 @@
  * - `HttpTransport` issues authenticated `fetch` calls to `/api/v1/...`.
  *   Used when `--remote=<url>` or `--prod` is set on the command line.
  * - `DirectTransport` dispatches in-process to handlers registered against
- *   a path+method table. Used by default (no `--remote`) and during the
- *   incremental migration of commands from direct-DB to HTTP.
+ *   a path+method table. Used by default (no `--remote`).
  *
  * Every call names the schema its response must satisfy. The transport is the
  * single I/O boundary where a wire payload (HTTP JSON) or an in-process domain
@@ -241,23 +240,12 @@ function compileRoutePattern(pattern: string) {
   return { regex: new RegExp(`^${regexSrc}$`), paramNames };
 }
 
-/**
- * Read a query param that routes treat as single-valued. Repeated params keep
- * their first occurrence, matching Express' `req.query` conventions.
- */
-export function singleQueryParam(query: DirectQuery, key: string): string | undefined {
-  const value = query[key];
-  return Array.isArray(value) ? value[0] : value;
-}
-
 export class DirectTransport implements CliTransport {
   private readonly routes: CompiledRoute[] = [];
 
   /**
    * Register a route that this transport will dispatch to. Patterns use
-   * Express-style `:param` placeholders. Subsequent M1 specs add their
-   * route registrations next to the corresponding HTTP routes so the
-   * two surfaces stay in sync.
+   * Express-style `:param` placeholders.
    */
   register(method: CliTransportMethod, pattern: string, handler: DirectHandler): void {
     const { regex, paramNames } = compileRoutePattern(pattern);

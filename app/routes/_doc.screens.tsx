@@ -1,7 +1,6 @@
 /**
- * The app's chrome around the pages that a server still writes: the account, the
- * sources, and the old screens under `_app.gated` until each one has lost its
- * loader and moves to `_app`.
+ * The app's chrome around the pages that a server still writes: the account and
+ * the sources.
  *
  * To the reader they look like every other screen, so they keep the sidebar, the
  * tabs and the ribbons, and the device stays in step with the account here too.

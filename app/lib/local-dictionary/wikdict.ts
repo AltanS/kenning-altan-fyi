@@ -31,10 +31,10 @@
  */
 
 import { z } from 'zod';
-import type { LanguageCode } from '#app/lib/dictionary/detect-language';
-import { isPairLanguage } from '#app/lib/dictionary/language-pair';
+import type { Lang } from '#app/lib/lang';
 import { normalizeForLanguage } from '#app/lib/dictionary/normalize';
 import type { DeviceDictionaryEntry } from './device-dictionary-store';
+import { parsePairKey, type DictionaryDirection } from './pair-key';
 import { readTableRows, SqliteFormatError, type SqliteValue } from './sqlite-table-reader';
 
 /** The table WikDict's reader-facing word list lives in. */
@@ -46,8 +46,8 @@ const REQUIRED_COLUMNS = 4;
 /** The three characters that separate words inside `trans_list`. */
 const TRANSLATION_SEPARATOR = ' | ';
 
-/** A WikDict file name: two lowercase codes, a hyphen, `.sqlite3` or `.sqlite`. */
-const FILE_NAME_PATTERN = /^(?<from>[a-z]{2})-(?<to>[a-z]{2})\.sqlite3?$/u;
+/** The end of a WikDict file name. What stands before it is the key of the pair. */
+const FILE_ENDING = /\.sqlite3?$/u;
 
 /** A column that must hold text to be usable: a non-empty string. */
 const textSchema = z.string().min(1);
@@ -55,16 +55,10 @@ const textSchema = z.string().min(1);
 /** A score that is not a number (NULL, text) ranks as 0 instead of failing the row. */
 const scoreSchema = z.number().catch(0);
 
-/** The direction a WikDict file answers. */
-export interface WikdictPair {
-  from: LanguageCode;
-  to: LanguageCode;
-}
-
 /** What {@link buildWikdictIndex} needs besides the bytes. */
 export interface BuildWikdictIndexOptions {
   /** The language of the written forms, which decides how a key is folded. */
-  from: LanguageCode;
+  from: Lang;
 }
 
 /** One usable row, before rows with the same key are merged. */
@@ -85,13 +79,9 @@ interface RowCandidate {
  * @param name The file name, such as `en-de.sqlite3`. A path is not a name.
  * @returns The direction, or `null` when the name is not a usable WikDict pair.
  */
-export function parseWikdictFileName(name: string): WikdictPair | null {
-  const groups = FILE_NAME_PATTERN.exec(name)?.groups;
-  if (groups === undefined) return null;
-  const { from, to } = groups;
-  if (!isPairLanguage(from) || !isPairLanguage(to)) return null;
-  if (from === to) return null;
-  return { from, to };
+export function parseWikdictFileName(name: string): DictionaryDirection | null {
+  if (!FILE_ENDING.test(name)) return null;
+  return parsePairKey(name.replace(FILE_ENDING, ''));
 }
 
 /**
@@ -115,7 +105,7 @@ function splitTranslations(list: string): string[] {
  * @param from The language of the written form, which decides how its key is folded.
  * @returns The candidate and its normalised key, or `null` for a skipped row.
  */
-function readCandidate(row: SqliteValue[], from: LanguageCode): { key: string; candidate: RowCandidate } | null {
+function readCandidate(row: SqliteValue[], from: Lang): { key: string; candidate: RowCandidate } | null {
   const written = textSchema.safeParse(row[0]);
   const list = textSchema.safeParse(row[1]);
   if (!written.success || !list.success) return null;

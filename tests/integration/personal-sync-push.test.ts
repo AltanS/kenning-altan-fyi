@@ -22,9 +22,8 @@
  * given: it drops insignificant whitespace, keeps the last of any duplicate
  * key, and returns object keys in its own order, shortest first. Asserting the
  * literal bytes would therefore fail on a document that survived perfectly. It
- * is also safe to ignore that order here, because nothing downstream reads it:
- * `parseEnvelope` decodes with a schema, and `payloadsEqual` compares its own
- * canonical form (`snapshot-sync.ts`). What the sorted encoding still catches
+ * is also safe to ignore that order here, because nothing downstream reads it.
+ * What the sorted encoding still catches
  * is every difference that matters, a changed value, a changed TYPE, a dropped
  * key or an added one.
  *
@@ -51,8 +50,8 @@ const DB_HOST = process.env.DB_HOST;
 const createdUserIds: number[] = [];
 
 /**
- * A document with one of everything JSON can carry, framed the way
- * `build-envelope.ts` frames it.
+ * A document with one of everything JSON can carry, framed the way the old app
+ * frames it.
  *
  * The odd values are deliberate: a nested object, an empty array, an explicit
  * null, a negative integer, a float, a non-ASCII string and a string that looks

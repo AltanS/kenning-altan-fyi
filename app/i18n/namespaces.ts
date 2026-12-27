@@ -7,22 +7,17 @@
  * THE NAMES COME FROM THE SHELL CONTRACT, so a namespace the contract lists and
  * a bundle forgets is a compile error.
  */
-import { NAMESPACES as SHELL_NAMESPACES } from '../lib/shell/contract';
+import { NAMESPACES } from '../lib/shell/contract';
+
+export { NAMESPACES };
 
 /** A translation catalog: nested objects bottoming out in strings. */
 export type Catalog = { readonly [key: string]: string | Catalog };
 
-/**
- * Every registered namespace. `welcome` is not in the contract, because
- * `/welcome` is a redirect to `/` now. Its copy stays registered as long as the
- * unlinked `routes/welcome.tsx` that reads it is in the tree.
- */
-export const NAMESPACES = [...SHELL_NAMESPACES, 'welcome'] as const;
-
 export type Namespace = (typeof NAMESPACES)[number];
 
-/** The namespaces of server pages only. The legal texts are long, and no app screen shows them. */
-export const DOCUMENT_NAMESPACES = ['legal', 'welcome'] as const satisfies readonly Namespace[];
+/** The namespace of server pages only. The legal texts are long, and no app screen shows them. */
+export const DOCUMENT_NAMESPACES = ['legal'] as const satisfies readonly Namespace[];
 
 export type DocumentNamespace = (typeof DOCUMENT_NAMESPACES)[number];
 

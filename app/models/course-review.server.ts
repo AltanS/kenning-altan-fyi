@@ -7,7 +7,7 @@
  */
 import { and, asc, count, desc, eq } from 'drizzle-orm';
 
-import type { DictionaryDb } from '#app/lib/dictionary/queries.server';
+import type { Database } from '#drizzle/database';
 import type { OwnCourse } from '#app/lib/own-course/format';
 import type { CourseState, ReportReason } from '#app/lib/shared-courses/contract';
 import { checkExercises, type ExerciseCheck } from '#app/lib/shared-courses/judge.server';
@@ -27,6 +27,8 @@ export interface ReviewLine {
   explainIn: SelectSharedCourse['explainIn'];
   publicName: string | null;
   day: string;
+  /** The day on which a newer version took the place of the waiting one, or `null`. */
+  changedDay: string | null;
 }
 
 export interface ReportLine {
@@ -51,7 +53,7 @@ export interface Review {
   published: ReviewLine[];
 }
 
-export async function readReview(db: DictionaryDb): Promise<Review> {
+export async function readReview(db: Database): Promise<Review> {
   const [waiting, reports, published] = await Promise.all([
     readLines(db, 'waiting').orderBy(asc(sharedCourses.sharedAt), sharedCourses.courseId),
     readOpenReports(db),
@@ -60,10 +62,10 @@ export async function readReview(db: DictionaryDb): Promise<Review> {
   return { waiting: waiting.map(asLine), reports, published: published.map(asLine) };
 }
 
-function readLines(db: DictionaryDb, state: CourseState) {
-  const { courseId, version, title, lang, level, explainIn, publicName, sharedAt, decidedAt, updatedAt } = sharedCourses;
+function readLines(db: Database, state: CourseState) {
+  const { courseId, version, title, lang, level, explainIn, publicName, sharedAt, decidedAt, updatedAt, changedAt } = sharedCourses;
   return db
-    .select({ courseId, version, title, lang, level, explainIn, publicName, state: sharedCourses.state, sharedAt, decidedAt, updatedAt })
+    .select({ courseId, version, title, lang, level, explainIn, publicName, state: sharedCourses.state, sharedAt, decidedAt, updatedAt, changedAt })
     .from(sharedCourses)
     .where(eq(sharedCourses.state, state))
     .limit(LINES_SHOWN)
@@ -72,10 +74,15 @@ function readLines(db: DictionaryDb, state: CourseState) {
 
 function asLine(row: Awaited<ReturnType<typeof readLines>>[number]): ReviewLine {
   const { courseId, version, title, lang, level, explainIn, publicName } = row;
-  return { courseId, version, title, lang, level, explainIn, publicName, day: sinceDay(row) };
+  return { courseId, version, title, lang, level, explainIn, publicName, day: sinceDay(row), changedDay: changedDayOf(row) };
 }
 
-async function readOpenReports(db: DictionaryDb, courseId?: string): Promise<ReportLine[]> {
+/** Only a waiting version says it: after the decision the owner has read what there is. */
+function changedDayOf({ state, changedAt }: Pick<SelectSharedCourse, 'state' | 'changedAt'>): string | null {
+  return state === 'waiting' && changedAt !== null ? changedAt.toISOString().slice(0, 10) : null;
+}
+
+async function readOpenReports(db: Database, courseId?: string): Promise<ReportLine[]> {
   const rows = await db
     .select({
       id: courseReports.id,
@@ -102,6 +109,7 @@ export interface CourseUnderReview {
   state: CourseState;
   title: string;
   day: string;
+  changedDay: string | null;
   /** `null` once the author took it back. */
   course: OwnCourse | null;
   /** What the checker of today says, not what it said when the course came in. */
@@ -129,7 +137,7 @@ export interface AuthorRecord {
 }
 
 /** One version of a course. Without a number it is the one that waits, else the public one, else the newest. */
-export async function readCourseUnderReview(db: DictionaryDb, { courseId, version }: { courseId: string; version: number | null }): Promise<CourseUnderReview | null> {
+export async function readCourseUnderReview(db: Database, { courseId, version }: { courseId: string; version: number | null }): Promise<CourseUnderReview | null> {
   const versions = await db.select().from(sharedCourses).where(eq(sharedCourses.courseId, courseId)).orderBy(desc(sharedCourses.version));
   const inState = (state: CourseState) => versions.find((row) => row.state === state);
   const row = version === null ? (inState('waiting') ?? inState('public') ?? versions[0]) : versions.find((entry) => entry.version === version);
@@ -150,6 +158,7 @@ export async function readCourseUnderReview(db: DictionaryDb, { courseId, versio
     state,
     title,
     day: sinceDay(row),
+    changedDay: changedDayOf(row),
     course,
     check,
     bytes,
@@ -164,7 +173,7 @@ export async function readCourseUnderReview(db: DictionaryDb, { courseId, versio
   };
 }
 
-async function readAuthor(db: DictionaryDb, userId: number): Promise<AuthorRecord> {
+async function readAuthor(db: Database, userId: number): Promise<AuthorRecord> {
   const counted = await db
     .select({ state: sharedCourses.state, versions: count() })
     .from(sharedCourses)

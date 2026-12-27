@@ -159,8 +159,8 @@ const namespaces = readdirSync(join(REPO_ROOT, LOCALES_DIRECTORY, REFERENCE_LOCA
  * The size the reference catalog of a LARGE namespace has to clear, so that a
  * discovery which read nothing cannot pass every assertion below.
  *
- * IT IS NOT APPLIED TO EVERY NAMESPACE. `welcome` is one screen, a sentence
- * and two buttons, and a floor of twenty would be a test demanding that copy
+ * IT IS NOT APPLIED TO EVERY NAMESPACE. `states` is a few
+ * sentences, and a floor of twenty would be a test demanding that copy
  * be padded. The floor's job is to prove the READER works, and two catalogs
  * over it prove that; every namespace, including the small one, still has to
  * be non-empty.

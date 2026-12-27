@@ -18,7 +18,7 @@ import { and, eq, gt, isNotNull, isNull, lt } from 'drizzle-orm';
 
 import type { LanguageCode } from '#app/i18n/language-prefs';
 import { expiryFor, generateToken, hashToken } from '#app/lib/auth/tokens';
-import type { DictionaryDb } from '#app/lib/dictionary/queries.server';
+import type { Database } from '#drizzle/database';
 import { signupRequests, users } from '#drizzle/schema';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -34,7 +34,7 @@ export interface SignUpLink {
 }
 
 export async function createSignUpRequest(
-  db: DictionaryDb,
+  db: Database,
   { email, language, at }: { email: string; language: LanguageCode; at: Date },
 ): Promise<SignUpLink> {
   const token = generateToken();
@@ -47,13 +47,13 @@ export async function createSignUpRequest(
   return { id: created.id, token, expiresAt };
 }
 
-export async function markMailed(db: DictionaryDb, { id, at }: { id: string; at: Date }): Promise<void> {
+export async function markMailed(db: Database, { id, at }: { id: string; at: Date }): Promise<void> {
   await db.update(signupRequests).set({ mailedAt: at }).where(eq(signupRequests.id, id));
 }
 
 /** The address behind a link that can still be used, else `null`. */
 export async function readSignUpRequest(
-  db: DictionaryDb,
+  db: Database,
   { token, at }: { token: string; at: Date },
 ): Promise<string | null> {
   const [request] = await db
@@ -76,7 +76,7 @@ class AddressTakenError extends Error {}
  * @returns the id of the user, or `null` for a link that is used, expired, unknown or overtaken.
  */
 export async function confirmSignUp(
-  db: DictionaryDb,
+  db: Database,
   { token, passwordHash, at }: { token: string; passwordHash: string; at: Date },
 ): Promise<number | null> {
   try {
@@ -104,7 +104,7 @@ export async function confirmSignUp(
 }
 
 /** Forgets the address of a link a week after its end, and the whole request some weeks later. */
-export async function forgetOldRequests(db: DictionaryDb, at: Date): Promise<void> {
+export async function forgetOldRequests(db: Database, at: Date): Promise<void> {
   await db.delete(signupRequests).where(lt(signupRequests.expiresAt, daysBefore(at, REQUEST_KEPT_DAYS)));
   await db
     .update(signupRequests)

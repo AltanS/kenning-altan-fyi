@@ -32,6 +32,7 @@ const found: CourseUnderReview = {
   version: 3,
   state: 'waiting',
   day: '2026-12-26',
+  changedDay: null,
   check: { total: 11, faults: [{ at: 'ex0002', says: 'it is wrong' }] },
   bytes: 34_500,
   rough: true,

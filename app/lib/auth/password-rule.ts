@@ -3,9 +3,7 @@
  *
  * ONE RULE, ON PURPOSE. Composition rules (a digit, a symbol, a capital) push
  * people towards `Password1!` rather than towards length, and length is the
- * only thing that measurably helps. `app/lib/auth/password-strength.ts` gives
- * the reader advice on top of this floor and never blocks: a meter that refuses
- * is a meter people work around.
+ * only thing that measurably helps.
  *
  * Pure: no database, no request, no clock. Unit tested.
  */

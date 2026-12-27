@@ -33,7 +33,6 @@ function emptyCatalogs(): LanguageCatalogs {
     ai: {},
     tutor: {},
     legal: {},
-    welcome: {},
   };
 }
 

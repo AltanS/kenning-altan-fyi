@@ -8,7 +8,7 @@ import { describe, it } from 'node:test';
 import { coursePackOf, type LanguageContent } from '#app/components/practice/content/language-content';
 import { currentEntry } from '#app/components/practice/session/session-state';
 import { learnWord } from '#app/lib/page/record';
-import { createSeededRandom } from '#app/lib/review/session';
+import { createSeededRandom } from '#app/lib/tutor/plan/random';
 import { createMemoryStore } from '#app/lib/store/memory';
 import type { Store } from '#app/lib/store/ports';
 import { foldCard } from '#app/lib/tutor/schedule/fold';

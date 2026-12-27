@@ -31,7 +31,7 @@
  * accept a name the importer would then reject.
  */
 
-import { deviceDictionaryPairKey } from '#app/lib/dictionary/device-dictionary-cookie';
+import { pairKey } from '#app/lib/lang';
 import { parseWikdictFileName } from './wikdict';
 
 /** Why an import ended without a dictionary. */
@@ -86,7 +86,7 @@ function chooseFile(state: DeviceDictionaryCardState, fileName: string): DeviceD
   if (isImportBusy(state)) return state;
   const direction = parseWikdictFileName(fileName);
   if (direction === null) return { phase: 'failed', reason: 'file-name' };
-  return { phase: 'reading', pair: deviceDictionaryPairKey(direction.from, direction.to) };
+  return { phase: 'reading', pair: pairKey(direction.from, direction.to) };
 }
 
 /**

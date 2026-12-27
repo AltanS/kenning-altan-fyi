@@ -5,7 +5,6 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 
 import { replaceSignedInHint } from '#app/lib/auth/signed-in-hint';
-import { putLocalList } from '#app/lib/local-store/tinybase';
 import { STORAGE_KEYS } from '#app/lib/shell/contract';
 import { appStore } from '#app/lib/store/app-store';
 import { LEFT_OVER_DATABASE, noteOwner, readDatabases } from '#app/lib/store/databases';
@@ -14,7 +13,7 @@ import { StoreError } from '#app/lib/store/store-error';
 import { eraseDevice } from '#app/lib/sync/client/erase-device';
 import { getSyncSession, setSyncSession } from '#app/lib/sync/sync-session';
 import { countingFold, list } from '../store/fixtures';
-import { inOldTab, opened } from '../store/old-build';
+import { inOldTab, opened, putLocalList } from '../store/old-build';
 import { installLocalStorage } from './browser';
 import { FakeServer } from './fake-server';
 
@@ -40,8 +39,8 @@ describe('Erase of the page', () => {
   it('leaves no database of this app, and nothing that names the reader', async () => {
     values.set('translate.sync.state.4', '{}');
     values.set(STORAGE_KEYS.theme, 'dark');
-    await inOldTab(async ({ store }) => {
-      await putLocalList({ id: 'old', name: 'Old list', languagePair: '' }, { store });
+    await inOldTab(({ store }) => {
+      putLocalList({ id: 'old', name: 'Old list', languagePair: '' }, { store });
     });
     const other = createDeviceStore({ fold: countingFold, name: 'kenning-account-9' });
     await other.store.rows.lists.put(list('b'));

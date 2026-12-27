@@ -70,7 +70,7 @@ function ancestorsOf(entries: readonly RouteConfigEntry[], file: string): string
  * returns nothing at all.
  */
 async function runGateAnonymously(): Promise<'admitted' | Response> {
-  const request = new Request('https://kenning.altan.fyi/history');
+  const request = new Request('https://kenning.altan.fyi/super/courses');
   const middleware: MiddlewareFunction = authMiddleware;
   try {
     await middleware(
@@ -78,7 +78,7 @@ async function runGateAnonymously(): Promise<'admitted' | Response> {
         request,
         url: new URL(request.url),
         params: {},
-        pattern: '/history',
+        pattern: '/super/courses',
         context: new RouterContextProvider(),
       },
       async () => new Response(null),
@@ -94,10 +94,7 @@ async function runGateAnonymously(): Promise<'admitted' | Response> {
 }
 
 after(async () => {
-  // THE POOL FINISHES OPENING BEFORE IT IS CLOSED. `drizzle/db.ts` kicks off
-  // `ensureHostIndexes` behind `poolInitialized` at import time, and a short
-  // test file can reach `closePool()` first, which turns a passing run into
-  // "Cannot use a pool after calling end on the pool" reported as a failure.
+  // The pool finishes opening before it is closed, or a short file fails with "Cannot use a pool after calling end".
   await poolInitialized;
   await closePool();
 });

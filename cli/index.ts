@@ -1,12 +1,11 @@
 #!/usr/bin/env node
 /**
- * translate-altan-fyi CLI entrypoint.
+ * The CLI entrypoint.
  *
  * Usage:
  *   pnpm cli --help
- *   pnpm cli user list
- *   pnpm cli workflow list --status=failed
- *   TRANSLATE_API_KEY=<key> pnpm cli --remote=http://localhost:3000 api-key list --org=default
+ *   pnpm cli invite
+ *   TRANSLATE_API_KEY=<key> pnpm cli --remote=http://localhost:3000 api-key list
  *
  * This file is a launcher and nothing else. It sets two environment variables,
  * then loads the real body through a DYNAMIC import. The dynamic form is the

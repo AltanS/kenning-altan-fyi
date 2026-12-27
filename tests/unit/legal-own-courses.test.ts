@@ -177,7 +177,7 @@ const LISTED_OF_REPORTS = 'id course_id version exercise_id reason text state re
 /** "rough" is part of what we decide: the mark "Has rough words". */
 const LISTED_OF_COURSES = [
   'course_id version user_id public_name lang level explain_in title goal body bytes rough licence licence_agreed_at',
-  'content_hash state reason shared_at decided_at decided_by read_by updated_at',
+  'content_hash state reason shared_at decided_at decided_by read_by updated_at ui_lang changed_at',
 ].flatMap((line) => line.split(' '));
 
 function unlisted({ columns }: Table, listed: readonly string[]): string[] {

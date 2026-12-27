@@ -46,12 +46,8 @@
  *   characters Unicode happens to decompose. `ç`, `ğ` and `ş` DO decompose;
  *   `ı` and `ß` do not. That is not a distinction anyone should have to carry.
  *
- * WHERE THIS IS CALLED FROM
- *   Nowhere directly, except `normalize.ts`. `normalizeForLanguage` is the one
- *   function that writes `headwords.lemma_normalized` on import and folds the
- *   query at search time, and it delegates here. Keeping the delegation
- *   one-way is what stops a second folding implementation from appearing next
- *   to a call site.
+ * ONE IMPLEMENTATION. The word list, the answer check and the device dictionaries
+ * all come here, so a word is stored and looked up by the same rule.
  */
 
 /** Combining marks, which is what an accent decomposes into under NFD. */
@@ -138,7 +134,7 @@ const FOLD_RULES = {
 type FoldLanguage = keyof typeof FOLD_RULES;
 
 /** Whether a language code has fold rules, and can therefore be folded at all. */
-export function isFoldLanguage(languageCode: string): languageCode is FoldLanguage {
+function isFoldLanguage(languageCode: string): languageCode is FoldLanguage {
   return Object.hasOwn(FOLD_RULES, languageCode);
 }
 
@@ -171,13 +167,11 @@ export function lowerCaseFor(value: string, languageCode: string): string {
  * The search key of a written form: lowercased in its own language, then folded
  * onto the letters a reader without that language's keyboard can type.
  *
- * Whitespace and punctuation are NOT this function's business. `normalizeLemma`
- * and `normalizeForLanguage` in `normalize.ts` own those, so that the shape of
- * a stored lemma is decided in one place.
+ * Whitespace and punctuation are NOT this function's business, see `normalize.ts`.
  *
  * @param value A written word form, in any case and with any diacritics.
  * @param languageCode The language the form is read as. Must have fold rules.
- * @returns The folded form both the import and the query compare on.
+ * @returns The folded form that a stored word and a typed one are compared on.
  */
 export function foldForSearch(value: string, languageCode: string): string {
   const rule = ruleFor(languageCode);

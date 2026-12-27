@@ -22,7 +22,7 @@ export function headers({ errorHeaders }: HeadersArgs): HeadersInit {
 
 /** A report from a page that was open before. The old page says that the report was not sent. */
 export function action(): Response {
-  return endedAnswer({ success: false });
+  return endedAnswer({ fields: { success: false } });
 }
 
 export default function EndedPage() {

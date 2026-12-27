@@ -12,13 +12,13 @@ import { useEffectiveUserId } from '#app/hooks/use-effective-user-id';
 import type { ShelfCourse } from '#app/lib/own-course/shelf';
 import { coursesClient, type TakeBackProblem } from '#app/lib/shared-courses/client';
 import { takeBackProblemKey } from '#app/lib/shared-courses/messages';
-import { sharedCoursePath } from '#app/lib/shared-courses/paths';
+import { MINE_PATH, sharedCoursePath } from '#app/lib/shared-courses/paths';
 import { sendActionOf, shareStandingOf, type ShareStanding } from '#app/lib/shared-courses/share-state';
 import { useRequest } from './hooks';
 import { ShareSheet } from './share-sheet';
 import { ShareReason, ShareStateText } from './share-state-text';
 
-const SEND_KEYS = { share: 'shareAction', again: 'shareAgain', new: 'shareNewSend' } as const;
+const SEND_KEYS = { share: 'shareAction', again: 'shareAgain', new: 'shareNewSend', newer: 'shareReplace' } as const;
 const NOT_SHARED: ShareStanding = { state: { kind: 'none' }, canTakeBack: false, lastName: null };
 
 export function ShareRow({ shelfCourse }: { shelfCourse: ShelfCourse }) {
@@ -69,6 +69,11 @@ export function ShareRow({ shelfCourse }: { shelfCourse: ShelfCourse }) {
       {(standing?.state.kind === 'public' || standing?.state.kind === 'changed') && (
         <Link to={sharedCoursePath(courseId)} className="inline-flex min-h-11 items-center text-sm underline underline-offset-4">
           {t('sharePublicOpen')}
+        </Link>
+      )}
+      {value?.ok === true && value.value.length > 0 && (
+        <Link to={MINE_PATH} className="flex min-h-11 w-fit items-center text-sm underline underline-offset-4">
+          {t('mineTitle')}
         </Link>
       )}
       {problem !== null && (

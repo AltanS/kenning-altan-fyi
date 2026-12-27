@@ -48,12 +48,11 @@ import { OPERATOR } from './operator';
  *     `app/routes/api.me.ts`, which needs the cookie of the deleted account.
  *   - section 9, the old app: `carryOver` in `app/models/sync-rows.server.ts`, the
  *     public pages that answer 410 in `app/routes/browse.explanations.tsx`, the
- *     tables `explanation-asks`, `explanation-authorship`, `explanation-reports`,
- *     `votes`, `rooms` and `user-profiles` in `drizzle/schema/`. What an old tab
- *     can still store: the block for old builds in `app/routes.ts`.
- *   - section 10: `app/lib/ended-answer.server.ts`, the ended block in
- *     `app/routes.ts`, and `app/routes/api.v1.translate.ts`, which only the owner's
- *     key gets past. `tests/unit/no-reader-reaches-a-provider.test.ts` holds it. The
+ *     tables of `drizzle/schema/old-app/`. What an old tab can still store:
+ *     `app/routes/api.v1.sync.blob.ts`. That nothing else answers it:
+ *     `app/lib/ended-routes.ts`.
+ *   - section 10: `tests/unit/no-text-reaches-a-provider.test.ts` holds that the server has no
+ *     client of a model, and `app/models/old-jobs.server.ts` closes the jobs. The
  *     label is `olderAnswer` in `app/components/notebook/note-screen.tsx`.
  *   - section 11, OpenRouter: what is sent, `app/lib/own-course/prompts.ts` and
  *     `worker/openrouter.ts` beside it. Before a key is there the prices come from
