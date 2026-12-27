@@ -1,5 +1,5 @@
 /** The field of a question. A line on the page and no box, because the question is written into the page. */
-import { useEffect, useId, useRef, type FormEvent } from 'react';
+import { useEffect, useId, useRef, type FormEvent, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { Button } from '#app/components/ui/button';
@@ -14,7 +14,7 @@ const COUNTED = 40;
 
 export interface AskFieldProps {
   /** "Your question about okul" */
-  label: string;
+  label: ReactNode;
   /** The question for somebody who has none, offered while the field is empty. */
   standing: string;
   who: ModelWho;

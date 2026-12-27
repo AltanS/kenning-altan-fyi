@@ -48,8 +48,8 @@ export function ModelOnItsWay({ arrival, onPause, onGoOn, onClose }: ModelOnItsW
   );
 }
 
-/** One quiet line under a written answer. After "Not now" it never comes back. */
-export function NoModelLine({ onSee, onRefuse }: { onSee: () => void; onRefuse: () => void }) {
+/** One quiet line under a written answer. After "Not now" it never comes back unasked. */
+export function NoModelLine({ onSee, onRefuse }: { onSee: () => void; onRefuse?: () => void }) {
   const { t } = useTranslation('tutor');
   return (
     <div className="mt-3 flex flex-wrap items-center gap-x-5 border-t pt-1">
@@ -58,7 +58,7 @@ export function NoModelLine({ onSee, onRefuse }: { onSee: () => void; onRefuse: 
         {t('ask.none')}
       </p>
       <QuietButton onClick={onSee}>{t('ask.noneAction')}</QuietButton>
-      <QuietButton onClick={onRefuse}>{t('ask.noneClose')}</QuietButton>
+      {onRefuse !== undefined && <QuietButton onClick={onRefuse}>{t('ask.noneClose')}</QuietButton>}
     </div>
   );
 }
