@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 
+import { useTutorServices } from '#app/components/model/tutor-services';
 import { reportError } from '#app/lib/report-error';
 import { useStore } from '#app/lib/store/use-live';
 import { useContentSource } from '../content/content-context';
@@ -23,6 +24,7 @@ export interface StartProps {
 export function useStartedSession(props: StartProps): StartState {
   const store = useStore();
   const { planner } = useContentSource();
+  const { tutor } = useTutorServices();
   const [input] = useState(props);
   const [state, setState] = useState<StartState>({ state: 'loading' });
 
@@ -30,7 +32,8 @@ export function useStartedSession(props: StartProps): StartState {
     let isCurrent = true;
     const open = async (): Promise<StartState> => {
       try {
-        return { state: 'ready', started: await startSession({ store, planner, ...input, clock: readClock() }) };
+        const deps = { store, planner, readWeek: tutor.week, clock: readClock() };
+        return { state: 'ready', started: await startSession({ ...deps, ...input }) };
       } catch (error) {
         reportError(error, { operation: 'start-session' });
         return { state: 'failed' };
@@ -44,7 +47,7 @@ export function useStartedSession(props: StartProps): StartState {
     return () => {
       isCurrent = false;
     };
-  }, [store, planner, input]);
+  }, [store, planner, tutor, input]);
 
   return state;
 }

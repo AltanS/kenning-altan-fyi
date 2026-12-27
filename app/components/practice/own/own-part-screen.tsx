@@ -11,6 +11,7 @@ import type { Unit } from '#app/lib/tutor/types';
 import { RuleBody } from '../course/rule-body';
 import type { LearnerSetup } from '../learner/learner-setup';
 import { useLearner } from '../learner/use-learner';
+import { RuleTutor } from '../tutor/rule-tutor';
 import { PageTitle } from '../ui/page-title';
 import { RuledLines } from '../ui/ruled';
 import { CourseIsNotHere, NoCourse } from './no-course';
@@ -41,6 +42,7 @@ function PartPage({ own, part, unit, n, setup }: PartPageProps) {
         {part.title}
       </p>
       <RuleBody unit={unit} lang={lang} setup={setupForCourse(setup, own)} />
+      <RuleTutor key={unit.id} unitId={unit.id} lang={lang} />
       <div className="mt-8 flex flex-wrap gap-2">
         <Button asChild className="h-11 px-4 max-sm:flex-1">
           <Link to={practisePath(unit.id)}>{t('course:practiseThis')}</Link>

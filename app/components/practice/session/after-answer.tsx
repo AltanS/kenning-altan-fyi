@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 
 import { Button } from '#app/components/ui/button';
 import type { Lang } from '#app/lib/lang';
+import { AfterMiss, type AfterMissProps } from '../tutor/after-miss';
 import { TextButton } from '../ui/text-link';
 import { ActionRow, MAIN_ACTION } from './exercise/actions';
 import type { Shown } from './session-state';
@@ -22,13 +23,30 @@ export interface AfterAnswerProps {
   onRemove?: () => void;
   /** The last line for an exercise of an own course. It stands there after a right answer too. */
   ownNote?: ReactNode;
+  /** After a miss, when a model is there to explain it. */
+  tutor?: Pick<AfterMissProps, 'anchor' | 'who' | 'canLook' | 'onTakeOut'>;
 }
 
-export function AfterAnswer({ shown, task, lang, onNext, onJudge, onRedo, onRemove, ownNote }: AfterAnswerProps) {
+export function AfterAnswer({
+  shown,
+  task,
+  lang,
+  onNext,
+  onJudge,
+  onRedo,
+  onRemove,
+  ownNote,
+  tutor,
+}: AfterAnswerProps) {
   const { t } = useTranslation('session');
   const mainRef = useRef<HTMLButtonElement>(null);
   const { kind, feedback } = shown;
   const isMiss = kind === 'miss' || kind === 'revealed';
+
+  const removeButton =
+    kind === 'right' || onRemove === undefined ?
+      null
+    : <TextButton onClick={onRemove}>{t(task.kind === 'exercise' ? 'hide' : 'leaveOut')}</TextButton>;
 
   useEffect(() => {
     mainRef.current?.focus({ preventScroll: true });
@@ -62,12 +80,18 @@ export function AfterAnswer({ shown, task, lang, onNext, onJudge, onRedo, onRemo
       {isMiss && isTyped(task) && (
         <WriteOnce answer={feedback.right} lang={lang} onDone={() => mainRef.current?.focus()} />
       )}
-      <div className="flex flex-wrap gap-x-6 empty:hidden">
-        {kind !== 'right' && onRemove !== undefined && (
-          <TextButton onClick={onRemove}>{t(task.kind === 'exercise' ? 'hide' : 'leaveOut')}</TextButton>
-        )}
-        {ownNote}
-      </div>
+      {/* In a course of the learner's own the note takes the exercise out, and no other button does. */}
+      {tutor !== undefined && (
+        <AfterMiss {...tutor} hide={removeButton ?? ownNote}>
+          {removeButton !== null && ownNote}
+        </AfterMiss>
+      )}
+      {tutor === undefined && (
+        <div className="flex flex-wrap gap-x-6 empty:hidden">
+          {removeButton}
+          {ownNote}
+        </div>
+      )}
     </div>
   );
 }

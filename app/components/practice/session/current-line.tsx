@@ -4,19 +4,26 @@ import { toast } from 'sonner';
 import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
 
+import { whoOf } from '#app/components/model/model-line';
+import type { Lang } from '#app/lib/lang';
 import { resolveAnswerMode } from '#app/lib/tutor/exercise/answer-mode';
 import { unitsOf, type LanguageContent } from '../content/language-content';
 import { pickGloss, type LearnerSetup } from '../learner/learner-setup';
 import { isByOthers, ownCourseOf, setupForCourse } from '../own/own-courses';
-import { OwnExerciseNote } from '../own/own-exercise-note';
+import { OwnExerciseNote, useOwnTakeOut } from '../own/own-exercise-note';
 import { languageName } from '../text/language-name';
 import { reasonText } from '../text/reason-text';
 import { SentenceAuthors } from '../text/sentence-authors';
+import { UncheckedLook } from '../tutor/after-miss';
+import type { MissAnchor } from '../tutor/use-second-look';
+import { useTutorModel } from '../tutor/use-tutor-model';
 import { TextButton } from '../ui/text-link';
+import { TopicStep } from '../week/topic-step';
 import { AfterAnswer } from './after-answer';
 import { ExerciseView } from './exercise/exercise-view';
 import { SituationLine } from './exercise/situation-line';
 import { RuleStep } from './rule-step';
+import type { Shown } from './session-state';
 import type { StartedSession } from './start-session';
 import { unitOf, type Entry, type Task } from './task';
 import type { Session } from './use-session';
@@ -31,6 +38,7 @@ function kindText(
   { language, isStemPrinted, t }: { language: string; isStemPrinted: boolean; t: TFunction<'session'> },
 ): string {
   if (task.kind === 'rule') return t(task.form === 'full' ? 'ruleNew' : 'ruleRecap');
+  if (task.kind === 'topic') return t('tutor:week.title');
   if (task.kind !== 'exercise') return t(task.kind);
   if (task.item.type === 'translate') return t('translate', { language });
   if (task.item.type === 'choose' && isGapAll(task.item.sentence)) return t('chooseSentence');
@@ -59,13 +67,23 @@ function LineHead({
   const context = { today, uiLanguage: i18n.language, explainIn: setup.explainIn, units: unitsOf(content), ownTitle };
   // A rule of our course needs no word about where it is from. One of an own course says which course it is.
   const isPlain = reason === null || (task.kind === 'rule' && ownTitle === null);
-  const from = isPlain ? null : reasonText(reason, { ...context, t: tPractice });
+  const why = isPlain ? null : reasonText(reason, { ...context, t: tPractice });
+  const from = task.kind === 'topic' ? t('tutor:week.step', { n: task.n, total: task.total }) : why;
   return (
     <p className="flex flex-wrap items-baseline gap-x-2">
       <span className="text-sm font-semibold">{isRepeat ? `${t('again')}: ${kind}` : kind}</span>
       {from !== null && <span className="text-[0.8125rem] text-muted-foreground">{from}</span>}
     </p>
   );
+}
+
+/** What the tutor is asked about. null for a word card, and after "Show me", when there is no answer to speak of. */
+function missOf({ task, shown, lang }: { task: Task; shown: Shown | null; lang: Lang }): MissAnchor | null {
+  if (task.kind !== 'exercise' || shown === null || shown.feedback.given === '') return null;
+  if (shown.kind !== 'miss' && shown.kind !== 'not-checked') return null;
+  const { given, right } = shown.feedback;
+  const { recordKey: itemKey, item } = task;
+  return { kind: 'miss', lang, itemKey, exerciseId: item.id, typed: given, right, errorTag: shown.errorTag };
 }
 
 export interface CurrentLineProps {
@@ -85,6 +103,9 @@ export function CurrentLine({ session, entry, started, setup: learner }: Current
   const own = ownCourseOf(content.own, unitOf(task));
   const setup = setupForCourse(learner, own);
 
+  // Read with the line and not with its verdict, so that nothing moves under the answer.
+  const { model } = useTutorModel();
+  const takeOut = useOwnTakeOut({ own, task, hide: act.hideExercise });
   const isUnchecked = shown?.kind === 'not-checked' && task.kind === 'exercise';
   const readBack = useReadBack({ text: isUnchecked ? shown.feedback.given : null, from: lang, to: setup.glossLang });
 
@@ -102,6 +123,14 @@ export function CurrentLine({ session, entry, started, setup: learner }: Current
       <>
         {head}
         <RuleStep unit={task.unit} form={task.form} lang={lang} setup={setup} onNext={act.goOn} />
+      </>
+    );
+  }
+  if (task.kind === 'topic') {
+    return (
+      <>
+        {head}
+        <TopicStep unit={task.unit} lang={lang} setup={setup} onNext={act.goOn} />
       </>
     );
   }
@@ -123,9 +152,11 @@ export function CurrentLine({ session, entry, started, setup: learner }: Current
   }
 
   const isAnswered = shown !== null;
+  const miss = missOf({ task, shown, lang });
+  const who = model instanceof Object ? whoOf(model) : null;
   const gloss = task.kind === 'exercise' ? pickGloss(task.item.gloss, setup) : null;
   const ownNote =
-    own === null || task.kind !== 'exercise' ? null : <OwnExerciseNote own={own} task={task} hide={act.hideExercise} />;
+    own === null || task.kind !== 'exercise' ? null : <OwnExerciseNote own={own} task={task} onTakeOut={takeOut} />;
   // In a course of the learner's own a wrong exercise is taken out, so hiding it needs no line of its own.
   const canHide = own === null || isByOthers(own);
   return (
@@ -148,6 +179,7 @@ export function CurrentLine({ session, entry, started, setup: learner }: Current
         {shown !== null && (
           <VerdictNote shown={shown} task={task} content={content} setup={setup} readBack={readBack} />
         )}
+        {miss !== null && who !== null && shown?.kind === 'not-checked' && <UncheckedLook anchor={miss} who={who} />}
       </div>
       <SentenceAuthors authors={authorsOf(task, { glossLang: gloss?.lang ?? null, isAnswered })} className="mt-1" />
       {shown !== null && (
@@ -160,6 +192,16 @@ export function CurrentLine({ session, entry, started, setup: learner }: Current
           onRedo={act.redo}
           onRemove={canHide ? remove : undefined}
           ownNote={ownNote}
+          tutor={
+            miss === null || who === null || shown.kind !== 'miss' ?
+              undefined
+            : {
+                anchor: miss,
+                who,
+                canLook: shown.errorTag === null && shown.letters === null,
+                onTakeOut: takeOut ?? remove,
+              }
+          }
         />
       )}
     </>
