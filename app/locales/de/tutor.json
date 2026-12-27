@@ -1,5 +1,14 @@
 {
   "where": {
-    "on-device": "This runs on your device. Nothing you write leaves it."
+    "on-device": "This runs on your device. Nothing you write leaves it.",
+    "to-address": "What you write here goes to {{name}}. We cannot tell where that computer stands."
+  },
+  "info": {
+    "talk": "In a talk, {{wrong}} of 100 lines were wrong and {{misfit}} odd.",
+    "none": "Not tested by us."
+  },
+  "problem": {
+    "busy": "{{name}} has too much to do right now. Try again in a minute.",
+    "gone": "{{provider}} does not have this model any more."
   }
 }

@@ -12,7 +12,7 @@ import { hydrateRoot } from 'react-dom/client';
 import { HydratedRouter } from 'react-router/dom';
 
 import { loadLanguage } from '#app/i18n/load-language';
-import { connectReturn } from '#app/lib/own-course/connect-return';
+import { signInReturn } from '#app/lib/ai/model/sign-in';
 import { DocumentInfoProvider } from '#app/lib/shell/document-info';
 import { addressWithFragment } from '#app/lib/shell/old-address';
 import { forgetOldCookies } from '#app/lib/shell/old-cookies';
@@ -24,7 +24,7 @@ import { reportFailedStart } from '#app/lib/shell/start-rescue';
 export { gateFile } from '#app/lib/ai/model/gate-file';
 
 // The code of the sign-in at OpenRouter leaves the address before anything else reads it.
-connectReturn.take({ address: window.location.href, replace: (path) => window.history.replaceState(window.history.state, '', path) });
+signInReturn.take({ address: window.location.href, replace: (path) => window.history.replaceState(window.history.state, '', path) });
 
 const info = readDocumentInfo(document.documentElement);
 
