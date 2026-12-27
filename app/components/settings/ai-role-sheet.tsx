@@ -12,7 +12,7 @@ import { useStore } from '#app/lib/store/use-live';
 import { cn } from '#app/lib/utils';
 import { keepChosenFile, keepClass } from './ai-connect';
 import { browserState } from './ai-browser';
-import { BrowserGet, BrowserLacks, useBrowserLoad } from './ai-browser-row';
+import { BrowserGet, BrowserLacks } from './ai-browser-row';
 import { StateButtons, useConnectionActs, type ConnectionSteps } from './ai-connection-row';
 import { stateLine } from './ai-connection-state';
 import { ModelList, PickHead, TypedModel, isKnownId } from './ai-model-list';
@@ -44,7 +44,6 @@ export function RoleSheet(props: RoleSheetProps) {
   const { ai, role, state, device, values, lists, fresh, onAdd } = props;
   const { t } = useTranslation('ai');
   const text = useAiText();
-  const load = useBrowserLoad(ai);
   const [picked, setPicked] = useState<string | null>(null);
   const current = state.roles[role];
   const places = placeChoices({ connections: state.connections, rows: device.rows, hasBrowserModel: device.browser.langs.length > 0 });
@@ -56,7 +55,7 @@ export function RoleSheet(props: RoleSheetProps) {
 
   const linesOf = ({ key, connection, files }: PlaceChoice): string[] => {
     if (files !== null) return files.map(({ id }) => modelName({ ref: { model: id }, place: 'device', info: null }));
-    if (key === 'browser' || connection === null) return [text.browser(browserState({ isHere: connection !== null, load }), device.browser.langs)];
+    if (key === 'browser' || connection === null) return [text.browser(browserState({ isHere: connection !== null, load: null }), device.browser.langs)];
     return [text.words(stateLine(connection, text.state).words)];
   };
 

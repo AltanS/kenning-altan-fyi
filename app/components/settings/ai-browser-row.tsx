@@ -81,11 +81,19 @@ export function BrowserLacks({ device, values }: Pick<BrowserPartProps, 'device'
   );
 }
 
-/** In the sheet of a role, where the models would stand. The sentence about it stands in the list above. */
+/** In the sheet of a role, where the models would stand. What the model is stands in the list above. */
 export function BrowserGet(props: Omit<BrowserPartProps, 'isHere'>) {
   const { t } = useTranslation('ai');
+  const text = useAiText();
   const { state, onGet } = useBrowserPart({ ...props, isHere: false });
-  if (state.kind === 'loading') return <Bar done={state.progress} total={1} label={t('connections.browser')} />;
+  if (state.kind === 'loading') {
+    return (
+      <div className="mt-4">
+        <p className="text-sm">{text.browser(state, props.device.browser.langs)}</p>
+        <Bar done={state.progress} total={1} label={t('connections.browser')} />
+      </div>
+    );
+  }
   return (
     <>
       {state.kind === 'offer' && state.hasFailed && <Failed />}
