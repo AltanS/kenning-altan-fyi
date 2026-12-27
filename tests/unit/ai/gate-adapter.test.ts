@@ -11,6 +11,7 @@ import type { GateHostPorts } from '#app/lib/ai/model/gate-host';
 import type { GateTarget } from '#app/lib/ai/model/gate-rpc';
 import type { AskResult, ModelInfo, PortableSchema, ProviderId } from '#app/lib/ai/model/port';
 import { FAKE_USAGE, JSON_SAID, modelOf, SAID, type CaseName } from '../../support/fake-providers/cases';
+import { createFakeProvider } from '../../support/fake-providers/any';
 import { createFakeChat } from '../../support/fake-providers/chat';
 import { GOOD_KEY } from '../../support/fake-providers/fake';
 import { ASK, channelTo, infoOf, inTheCloud, memoryKeys, unanswered } from './gate-fakes';
@@ -35,7 +36,7 @@ interface Setting {
 
 /** Ollama on this computer, when nothing else is said. */
 function connect({ provider = 'ollama', target = 'loopback:11434', baseUrl = 'http://localhost:11434/v1', ports = {} }: Setting = {}) {
-  const fake = createFakeChat(provider);
+  const fake = createFakeProvider(provider);
   const { openChannel } = channelTo({
     makeAdapter: adapterFor(target),
     send: (input, init) => fake.answer(new Request(input, init)),
@@ -44,7 +45,12 @@ function connect({ provider = 'ollama', target = 'loopback:11434', baseUrl = 'ht
   return { fake, gate: linkGate({ connection: { id: 'c1', provider, baseUrl, target }, database: 'db', openChannel }) };
 }
 
+const ANTHROPIC: Setting = { provider: 'anthropic', target: 'anthropic', baseUrl: 'https://api.anthropic.com/v1', ports: { makeAdapter: inTheCloud } };
 const OPENAI: Setting = { provider: 'openai', target: 'openai', baseUrl: 'https://api.openai.com/v1', ports: { makeAdapter: inTheCloud } };
+
+const noAdapter = (): never => {
+  throw new Error('No adapter');
+};
 
 describe('a gate with the real adapter', () => {
   it('answers, streams, and gives strict JSON', async () => {
@@ -112,9 +118,23 @@ describe('a gate with the real adapter', () => {
     assert.equal(textOf(await gate.ask(modelFor('plain'), REQUEST)), SAID);
   });
 
+  it('speaks the protocol of Anthropic: checks the key, streams, and gives strict JSON', async () => {
+    const { gate, fake } = connect(ANTHROPIC);
+    assert.deepEqual(await gate.giveKey('wrong-key', { stay: false }), { ok: false, problem: 'key-rejected' });
+    const check = await gate.giveKey(GOOD_KEY, { stay: false });
+    assert.equal(check.ok && check.models.length > 20, true);
+
+    const heard: string[] = [];
+    assert.equal(textOf(await gate.ask(modelFor('plain'), { ...REQUEST, onDelta: (text) => heard.push(text) })), SAID);
+    assert.equal(heard.join(''), SAID);
+    const word = await gate.ask(modelFor('strict-json'), { ...REQUEST, json: { name: 'word', schema: WORD } });
+    assert.deepEqual([textOf(word), word.ok && word.schemaLevel], [JSON_SAID, 'strict']);
+    assert.equal(fake.asked.at(-1)?.headers.get('x-api-key'), GOOD_KEY);
+  });
+
   it('sends nothing where no adapter speaks the protocol, and can still forget the key', async () => {
     const { held, store } = memoryKeys({ c1: 'sk' });
-    const { gate, fake } = connect({ provider: 'anthropic', target: 'anthropic', baseUrl: 'https://api.anthropic.com/v1', ports: { keysIn: () => store } });
+    const { gate, fake } = connect({ ...ANTHROPIC, ports: { keysIn: () => store, makeAdapter: noAdapter } });
     assert.deepEqual(await gate.check(), { ok: false, problem: 'failed' });
     assert.equal(textOf(await gate.ask(modelFor('plain'), REQUEST)), 'failed');
     assert.equal(fake.asked.length, 0);

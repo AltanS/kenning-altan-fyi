@@ -60,6 +60,7 @@
     "unreachable": "{{name}} does not answer. Is it running?",
     "gone": "{{provider}} does not have this model any more.",
     "declined": "{{model}} did not want to answer this. Ask it in another way.",
+    "noLanguage": "Das Modell dieses Browsers ist nicht für diese Sprache ausgelegt. Wähle in den Einstellungen ein anderes.",
     "tooLong": "This is too long for {{model}}. Ask about a shorter part.",
     "stopped": "The model stopped in the middle. Your page is not touched.",
     "settings": "Open Settings",

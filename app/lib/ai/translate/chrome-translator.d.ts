@@ -7,6 +7,8 @@ interface ChromeTranslatorPair {
   targetLanguage: string;
 }
 
+type ChromeAvailability = 'unavailable' | 'downloadable' | 'downloading' | 'available';
+
 interface ChromeDownloadMonitor {
   addEventListener(type: 'downloadprogress', listener: (event: { loaded: number }) => void): void;
 }
@@ -17,7 +19,7 @@ interface ChromeTranslatorObject {
 }
 
 interface ChromeTranslatorApi {
-  availability(pair: ChromeTranslatorPair): Promise<'unavailable' | 'downloadable' | 'downloading' | 'available'>;
+  availability(pair: ChromeTranslatorPair): Promise<ChromeAvailability>;
   create(
     options: ChromeTranslatorPair & { monitor?: (monitor: ChromeDownloadMonitor) => void },
   ): Promise<ChromeTranslatorObject>;

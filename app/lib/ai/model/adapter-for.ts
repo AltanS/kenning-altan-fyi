@@ -6,10 +6,10 @@ import { placeOf } from './place';
 import type { Protocol } from './port';
 import { BROWSER_SURROUNDINGS } from './surroundings';
 
-/** null: no gate speaks it. THE MESSAGES ADAPTER OF LAYER TAKES THE PLACE OF THE FIRST null, and nothing else changes. */
+/** null: no gate speaks it. */
 const ADAPTERS = {
   'chat-completions': createWireAdapter,
-  'anthropic-messages': null,
+  'anthropic-messages': createWireAdapter,
   // Models of this device and of the browser. They need no network, so no gate.
   'device-engine': null,
   'prompt-api': null,

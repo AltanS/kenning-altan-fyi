@@ -131,6 +131,15 @@ describe('the model voice', () => {
     }
   });
 
+  it('says in which languages each question is, because not every model knows them all', async () => {
+    const { tutor, port } = await tutorWith({ script: () => ({ text: 'A first sentence.' }) });
+    for (const anchor of ANCHORS) await tutor.ask(anchor, { question: null });
+    await tutor.sentenceParts({ ...ANCHORS[1], translation: 'Ich gehe nach Hause.', translationLang: 'de' });
+    await tutor.moreExamples(ANCHORS[0], { phrase: 'ev' });
+    await tutor.secondTranslation({ text: 'Guten Tag', from: 'de', to: 'es', first: 'Buenas' });
+    assert.deepEqual(port.asked.map(({ request }) => request.langs), [...ANCHORS.map(() => ['tr', 'en']), ['tr', 'de'], ['tr'], ['de', 'es']]);
+  });
+
   it('shows whole sentences only, each one after its guards', async () => {
     const shown: string[] = [];
     const { tutor } = await tutorWith({

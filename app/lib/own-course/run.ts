@@ -251,6 +251,7 @@ export function createRun(state: MakerState, ports: RunPorts, { isSavedOnly = fa
         messages: [{ role: 'user', content: words.user }],
         maxTokens,
         thinking: MAKER_THINKING[kind],
+        langs: [state.wish.lang, state.wish.explainIn],
         json,
         // A tap in the tutor goes first when both use the model of this device.
         background: true,

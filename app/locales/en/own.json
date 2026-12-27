@@ -144,6 +144,7 @@
   "haltDeviceBody": "Everything that is ready is kept. Close other tabs and programs, then go on.",
   "haltNoModel": "{{provider}} does not have {{model}} any more.",
   "haltNoModelBody": "Take another model. Everything that is ready is kept.",
+  "haltNoLanguage": "{{model}} is not made for the language of this course.",
   "haltFailed": "The writing did not work out this time.",
   "haltFailedBody": "Everything that is ready is kept. Go on, or take another model.",
   "goOn": "Go on",
