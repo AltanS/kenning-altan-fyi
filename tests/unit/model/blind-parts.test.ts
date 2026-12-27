@@ -99,7 +99,7 @@ describe('matched parts on real model answers', () => {
   });
 
   it('cannot see every wrong pairing: 40B passes, although the judges called it wrong', async () => {
-    // A guard knows where words stand, not what they mean. Only a gate with a reader covers this.
+    // A guard knows where words stand, not what they mean. Only a reader covers this.
     assert.equal(await check(itemOf('40B')), 'ok');
   });
 });

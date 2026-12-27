@@ -1,6 +1,6 @@
 /**
- * The moves of the tutor behind one function that takes a PageRequest. The gate page runs it on the model of the
- * device, and the tutor bench runs it in node on a model behind an endpoint: same way of asking, same items.
+ * The moves of the tutor behind one function that takes a PageRequest. The page of the device run asks the model of the
+ * device, and the tutor bench asks a model behind an endpoint in node: same way of asking, same items.
  */
 import type { LanguageModel } from '#app/lib/ai/contracts';
 import type { ModelRequest } from '#app/lib/ai/lm/client';

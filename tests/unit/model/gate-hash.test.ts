@@ -220,7 +220,7 @@ describe('the committed files', () => {
         if (item.own !== undefined) assert.match(item.own, pattern, item.id);
       }
     }
-    assert.equal(count('more-examples').length, 3);
+    assert.equal(count('more-examples').length, LANGS.length);
   });
 
   it('marks the known translation items as seen', () => {

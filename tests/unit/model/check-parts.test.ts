@@ -5,7 +5,7 @@ import { hasMisleadingPart } from '#app/lib/ai/features/explain-sentence/check-p
 import { LANGS, type Lang } from '#app/lib/lang';
 import { z } from 'zod';
 
-/** Sentences of content/ai-tests and lines of a gate run, unless a comment says otherwise. */
+/** Sentences of content/ai-tests and lines of a device run, unless a comment says otherwise. */
 type Row = readonly [pair: `${Lang}-${Lang}`, sentence: string, translation: string, lines: string];
 
 function isRefused([pair, sentence, translation, lines]: Row): boolean {

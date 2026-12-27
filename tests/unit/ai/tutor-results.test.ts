@@ -8,6 +8,7 @@ import { infoIn, infoOf, type InfoAsked } from '#app/lib/ai/tutor/results';
 import resultsFile from '#app/lib/ai/tutor/results.json';
 import { resultsSchema } from '#app/lib/ai/tutor/results-schema';
 import { itemsHash } from '../../../scripts/ai-gates/hash';
+import { listItemFiles } from '../../../scripts/ai-gates/items';
 import { readResults } from '../../../scripts/ai-gates/results-file';
 import { learnerLinesHash } from '../../../scripts/tutor-bench/learner-lines';
 
@@ -96,7 +97,7 @@ describe('what the app says about a tested model', () => {
     assert.equal(standing(...parts, run({ source: 'en', askHash: 'c'.repeat(64), wrong: 60 })), 'read');
   });
 
-  it('is that the talk of the second round on the device was weak (docs/ai-gates.md)', () => {
+  it('is that the talk of the second round on the device was weak (docs/ai-models.md)', () => {
     const round = [
       ['de', 216, 7, 66],
       ['en', 216, 9, 52],
@@ -108,9 +109,27 @@ describe('what the app says about a tested model', () => {
   });
 });
 
-/** The fingerprint of the test items of today. */
-const itemsOf = ({ move, lang }: TestResult): string =>
-  move === 'talk-scene' ? itemsHash('talk', lang) : learnerLinesHash(lang);
+/** The fingerprints of the test items of today. scripts/ai-gates has translations of its own for two languages. */
+function itemsOf({ move, lang }: TestResult): string[] {
+  switch (move) {
+    case 'talk-scene':
+      return [itemsHash('talk', lang)];
+    case 'sentence-parts':
+      return [itemsHash('explain-sentence', lang)];
+    case 'more-examples':
+      return [itemsHash('more-examples', lang)];
+    case 'second-translation':
+      return [
+        itemsHash('explain-sentence', lang),
+        ...listItemFiles({ feature: 'translate', target: lang }).map(() => itemsHash('translate', lang)),
+      ];
+    case 'corrections':
+    case 'second-look':
+      return [learnerLinesHash(lang)];
+    default:
+      throw new Error('No script tests ' + move);
+  }
+}
 
 describe('the results that the app carries', () => {
   const results = resultsSchema.parse(resultsFile);
@@ -125,7 +144,7 @@ describe('the results that the app carries', () => {
         askHashOf({ family, cls, move: result.move }),
         name + ': run the bench again, then results.ts',
       );
-      assert.equal(result.itemsHash, itemsOf(result), name + ': other items');
+      assert.ok(itemsOf(result).includes(result.itemsHash), name + ': other items');
       assert.ok(result.judges.length >= 2, name);
     }
   });

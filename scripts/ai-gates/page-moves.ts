@@ -1,6 +1,6 @@
 /**
  * The three moves that answer beside a sentence, asked as the tutor asks them: the builder and the row of the ask
- * table, then the guards. The gate page and the bench both measure this.
+ * table, then the guards. The device run and the bench both measure this.
  */
 import type { GuardResult } from '#app/lib/ai/contracts';
 import { hasMisleadingPart } from '#app/lib/ai/features/explain-sentence/check-parts';

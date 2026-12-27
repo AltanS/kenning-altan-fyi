@@ -5,11 +5,11 @@
  * THE WAY OF ASKING IS DATA. A model has a class, a move of the tutor has one AskStyle per class, and a family of
  * models may differ in single fields. A result of the bench changes a row here and no code.
  *
- * TEST RESULTS ARE INFORMATION (ruling R4). They replace app/lib/ai/gates.json and its "closed means no control".
+ * TEST RESULTS ARE INFORMATION (ruling R4). Until F4 a failed test meant "no control".
  * A result gives one honest line under the model and takes nothing away: every class gets every move (ruling L4-1).
  *
  * Base: app/lib/ai/features/talk/prompt.ts (way 'guided', TALK_LIMITS), scripts/tutor-bench/plain-talk.ts
- * (way 'plain', PLAIN_LIMITS), docs/ai-gates.md (the limits), and the interim numbers of the talk bench of
+ * (way 'plain', PLAIN_LIMITS), docs/ai-models.md (the limits), and the interim numbers of the talk bench of
  * 2026-12-27 (bench/tutor/tally.tsv, whole talks, mean of two blind judges, wrong % / odd %):
  *   claude-sonnet-5.6   A 5.7 / 21.2   B 2.9 / 12.6      -> 'capable': way B
  *   gemini-3.8-flash    A 2.1 / 30.6   B 8.8 / 11.7      -> 'middle': way B halves the odd lines and adds
@@ -243,7 +243,7 @@ export function styleOf(move: TutorMove, opts: { model: string; place: Place; ov
 // ───────────────────────── test results ─────────────────────────
 
 /**
- * One measured run of one family on one move in one language. Written by the gate run (scripts/ai-gates) and
+ * One measured run of one family on one move in one language. Written by the device run (scripts/ai-gates) and
  * by the bench, never by hand. app/lib/ai/tutor/results.json holds the list.
  */
 export interface TestResult {

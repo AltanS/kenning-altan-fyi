@@ -17,7 +17,7 @@ function languageLines(corpus: Corpus, lang: Lang): string[] {
     `${lang}: ${corpus.tags.get(lang)?.length ?? 0} tags`,
     verdict('course', [unitShortfall(units)]),
     verdict('sentences', [sentenceShortfall(concepts, rows, lang)]),
-    // Scenes never hide a course, and the floor counts only for a language whose talk gate has passed.
+    // Scenes never hide a course. The floor is what the talk needs.
     `  scenes    ${scenes} of ${FLOOR.scenes} for talk (${TARGET.scenes} planned)`,
   ];
   return head.concat(units.map((unit) => `    ${unit.id}  ${unit.items.length} items  [${unit.checks.join(', ')}]  ${unit.title.en}`));

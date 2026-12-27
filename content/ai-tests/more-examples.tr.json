@@ -1,0 +1,296 @@
+{
+  "feature": "more-examples",
+  "target": "tr",
+  "seen": false,
+  "source": "Written by hand on 2026-12-27, before a model was asked. No phrase stands in the prompt.",
+  "items": [
+    {
+      "id": "mx2-tr-01",
+      "phrase": "kahvaltı yapmak",
+      "meaning": {
+        "en": "to have breakfast"
+      },
+      "pattern": "kahvaltı"
+    },
+    {
+      "id": "mx2-tr-02",
+      "phrase": "erken kalkmak",
+      "meaning": {
+        "en": "to get up early"
+      },
+      "pattern": "erken.*kalk"
+    },
+    {
+      "id": "mx2-tr-03",
+      "phrase": "uyanmak",
+      "meaning": {
+        "en": "to wake up"
+      },
+      "pattern": "uyan"
+    },
+    {
+      "id": "mx2-tr-04",
+      "phrase": "duş almak",
+      "meaning": {
+        "en": "to have a shower"
+      },
+      "pattern": "(?<!\\p{L})duş"
+    },
+    {
+      "id": "mx2-tr-05",
+      "phrase": "ders çalışmak",
+      "meaning": {
+        "en": "to study"
+      },
+      "pattern": "ders.*çalış"
+    },
+    {
+      "id": "mx2-tr-06",
+      "phrase": "yardım etmek",
+      "meaning": {
+        "en": "to help"
+      },
+      "pattern": "yardım"
+    },
+    {
+      "id": "mx2-tr-07",
+      "phrase": "beklemek",
+      "meaning": {
+        "en": "to wait for"
+      },
+      "pattern": "(?<!\\p{L})bekl"
+    },
+    {
+      "id": "mx2-tr-08",
+      "phrase": "telefon etmek",
+      "meaning": {
+        "en": "to call (on the phone)"
+      },
+      "pattern": "telefon.*(et|ed)"
+    },
+    {
+      "id": "mx2-tr-09",
+      "phrase": "ihtiyacı olmak",
+      "meaning": {
+        "en": "to need"
+      },
+      "pattern": "[İi]htiyac"
+    },
+    {
+      "id": "mx2-tr-10",
+      "phrase": "hoşuna gitmek",
+      "meaning": {
+        "en": "to like, to please"
+      },
+      "pattern": "hoş\\p{L}*.*(git|gid)"
+    },
+    {
+      "id": "mx2-tr-11",
+      "phrase": "merak etmek",
+      "meaning": {
+        "en": "to wonder, to be curious about"
+      },
+      "pattern": "merak"
+    },
+    {
+      "id": "mx2-tr-12",
+      "phrase": "unutmak",
+      "meaning": {
+        "en": "to forget"
+      },
+      "pattern": "unut"
+    },
+    {
+      "id": "mx2-tr-13",
+      "phrase": "hatırlamak",
+      "meaning": {
+        "en": "to remember"
+      },
+      "pattern": "hatırl"
+    },
+    {
+      "id": "mx2-tr-14",
+      "phrase": "geç kalmak",
+      "meaning": {
+        "en": "to be late"
+      },
+      "pattern": "(?<!\\p{L})geç.*kal"
+    },
+    {
+      "id": "mx2-tr-15",
+      "phrase": "acele etmek",
+      "meaning": {
+        "en": "to hurry up"
+      },
+      "pattern": "acele"
+    },
+    {
+      "id": "mx2-tr-16",
+      "phrase": "başı ağrımak",
+      "meaning": {
+        "en": "to have a headache"
+      },
+      "pattern": "(?<!\\p{L})baş\\p{L}*.*ağrı"
+    },
+    {
+      "id": "mx2-tr-17",
+      "phrase": "hasta olmak",
+      "meaning": {
+        "en": "to be ill"
+      },
+      "pattern": "(?<!\\p{L})hasta(?!ne)"
+    },
+    {
+      "id": "mx2-tr-18",
+      "phrase": "acıkmak",
+      "meaning": {
+        "en": "to get hungry"
+      },
+      "pattern": "acık"
+    },
+    {
+      "id": "mx2-tr-19",
+      "phrase": "susamak",
+      "meaning": {
+        "en": "to be thirsty"
+      },
+      "pattern": "(?<!\\p{L})sus[au]"
+    },
+    {
+      "id": "mx2-tr-20",
+      "phrase": "haklı olmak",
+      "meaning": {
+        "en": "to be right"
+      },
+      "pattern": "haklı"
+    },
+    {
+      "id": "mx2-tr-21",
+      "phrase": "evli olmak",
+      "meaning": {
+        "en": "to be married"
+      },
+      "pattern": "(?<!\\p{L})evli"
+    },
+    {
+      "id": "mx2-tr-22",
+      "phrase": "yorgun",
+      "meaning": {
+        "en": "tired"
+      },
+      "pattern": "yorgun"
+    },
+    {
+      "id": "mx2-tr-23",
+      "phrase": "yürüyerek gitmek",
+      "meaning": {
+        "en": "to go on foot"
+      },
+      "pattern": "yürüyerek"
+    },
+    {
+      "id": "mx2-tr-24",
+      "phrase": "trenle gitmek",
+      "meaning": {
+        "en": "to go by train"
+      },
+      "pattern": "trenle|tren ile"
+    },
+    {
+      "id": "mx2-tr-25",
+      "phrase": "otobüsü kaçırmak",
+      "meaning": {
+        "en": "to miss the bus"
+      },
+      "pattern": "otobüs\\p{L}*.*kaçır"
+    },
+    {
+      "id": "mx2-tr-26",
+      "phrase": "yanında",
+      "meaning": {
+        "en": "next to"
+      },
+      "pattern": "(?<!\\p{L})yan\\p{L}*da(?!\\p{L})"
+    },
+    {
+      "id": "mx2-tr-27",
+      "phrase": "yemekten önce",
+      "meaning": {
+        "en": "before the meal"
+      },
+      "pattern": "yeme[kğ]\\p{L}*.*önce"
+    },
+    {
+      "id": "mx2-tr-28",
+      "phrase": "haftada bir",
+      "meaning": {
+        "en": "once a week"
+      },
+      "pattern": "haftada bir"
+    },
+    {
+      "id": "mx2-tr-29",
+      "phrase": "her sabah",
+      "meaning": {
+        "en": "every morning"
+      },
+      "pattern": "her sabah"
+    },
+    {
+      "id": "mx2-tr-30",
+      "phrase": "dünden beri",
+      "meaning": {
+        "en": "since yesterday"
+      },
+      "pattern": "dünden beri"
+    },
+    {
+      "id": "mx2-tr-31",
+      "phrase": "çok pahalı",
+      "meaning": {
+        "en": "too expensive"
+      },
+      "pattern": "çok pahalı"
+    },
+    {
+      "id": "mx2-tr-32",
+      "phrase": "biraz",
+      "meaning": {
+        "en": "a little"
+      },
+      "pattern": "biraz"
+    },
+    {
+      "id": "mx2-tr-33",
+      "phrase": "bazen",
+      "meaning": {
+        "en": "sometimes"
+      },
+      "pattern": "bazen"
+    },
+    {
+      "id": "mx2-tr-34",
+      "phrase": "taşınmak",
+      "meaning": {
+        "en": "to move to another flat"
+      },
+      "pattern": "taşın"
+    },
+    {
+      "id": "mx2-tr-35",
+      "phrase": "tanışmak",
+      "meaning": {
+        "en": "to get to know somebody"
+      },
+      "pattern": "tanış"
+    },
+    {
+      "id": "mx2-tr-36",
+      "phrase": "ödünç almak",
+      "meaning": {
+        "en": "to borrow"
+      },
+      "pattern": "ödünç"
+    }
+  ]
+}

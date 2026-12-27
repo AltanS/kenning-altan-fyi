@@ -1,5 +1,5 @@
 /**
- * The tutor bench on the models behind the endpoint. The same talk code and items as the gate run.
+ * The tutor bench on the models behind the endpoint. The same talk code and items as the device run.
  *
  *   node --env-file=<.env> --import tsx scripts/tutor-bench/run.ts --out <folder> --set single|talks|other
  *     [--model id ...] [--way A B] [--lines n] [--width n] [--budget dollars]
