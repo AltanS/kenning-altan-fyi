@@ -1,8 +1,8 @@
 /**
  * What the models of our short list cost on 2026-12-26, in dollars per token, from the open price list of OpenRouter.
  *
- * For the price of a course before the learner has connected a model, and for the old screens of Settings. A run counts
- * with the price of the model layer (`ModelInfo`).
+ * For the price of a course before the learner has connected a model. A run counts with the price of the model layer
+ * (`ModelInfo`).
  */
 import type { Price } from '#app/lib/ai/model/port';
 import { guessPrice } from './estimate';

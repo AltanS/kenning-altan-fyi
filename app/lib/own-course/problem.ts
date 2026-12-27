@@ -13,8 +13,3 @@ export const RUN_PROBLEMS = [
 ] as const;
 
 export type RunProblem = (typeof RUN_PROBLEMS)[number];
-
-/**
- * What the screens settings/model-*.tsx compare with. It goes with them.
- */
-export type MakerProblem = RunProblem | 'key-ended';

@@ -2,7 +2,7 @@
 import { LANGS, type Lang } from '#app/lib/lang';
 import type { PackEntry, PackManifest, PackState } from '#app/lib/packs/manifest';
 
-/** The language model has its own block (ModelSettingsSlot): its pack and its runtimes are not listed here. */
+/** The language model has its own rows (ai-device-rows.tsx): its pack and its runtimes are not listed here. */
 export function listedPacks(manifest: PackManifest): PackEntry[] {
   return manifest.packs.filter((pack) => pack.kind !== 'lm' && pack.runtime === undefined);
 }

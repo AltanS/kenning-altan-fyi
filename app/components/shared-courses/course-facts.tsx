@@ -13,6 +13,7 @@ import { inPlace } from '../own-course/in-place';
 import { ExplainText } from '../practice/text/explain-text';
 import { TextButton } from '../practice/ui/text-link';
 import { ExerciseLink } from './exercise-link';
+import { plainWriter } from './writer-words';
 
 function Fact({ name, children }: { name: string; children: ReactNode }) {
   return (
@@ -49,7 +50,7 @@ function Origin({ course: { madeBy, checked, from } }: { course: OwnCourse }) {
   return (
     <>
       <Fact name="Models">
-        The file says: {madeBy.advanced.model}, {madeBy.fast?.model ?? 'no second model'}.
+        The file says: {plainWriter(madeBy.advanced)}, {madeBy.fast === null ? 'no second model' : plainWriter(madeBy.fast)}.
         <span className="block text-muted-foreground">
           {HOW_WORDS[madeBy.how]}, {dayInWords(madeBy.day)}, prompt {madeBy.promptVersion}.
         </span>

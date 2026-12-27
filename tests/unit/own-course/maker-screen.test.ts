@@ -3,17 +3,14 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
 import { madeCoursePath, newCourseAddress, readNewIntent } from '#app/lib/own-course/addresses';
-import { createConnectReturn, returnPath } from '#app/lib/own-course/connect-return';
-import { startConnect } from '#app/lib/own-course/connect';
 import { guessPrice, longUsd } from '#app/lib/own-course/estimate';
 import { allowMoreUsd, HALTS, haltOf, type HaltInput } from '#app/lib/own-course/halt';
 import { keepMade } from '#app/lib/own-course/keep-made';
 import { screenOf } from '#app/lib/own-course/maker-screen-of';
-import { accountLine } from '#app/lib/own-course/account-line';
 import { isStillWaiting, startsWaiting } from '#app/lib/own-course/go-pending';
-import { DEFAULT_LIMIT_USD, DEFAULT_MODELS, isModelId, LIMITS_USD, sameCompany } from '#app/lib/own-course/model-choice';
+import { DEFAULT_LIMIT_USD, DEFAULT_MODELS, LIMITS_USD } from '#app/lib/own-course/model-choice';
 import type { OwnCourse } from '#app/lib/own-course/format';
-import { modelName } from '#app/lib/own-course/model-names';
+import { companyOf, modelName } from '#app/lib/own-course/model-names';
 import { partState } from '#app/lib/own-course/part-line-of';
 import { RUN_PROBLEMS } from '#app/lib/own-course/problem';
 import { NOT_STARTED } from '#app/lib/own-course/run';
@@ -157,71 +154,17 @@ describe('the notice for a run that stands still', () => {
   });
 });
 
-function memoryStorage(): Storage {
-  const values = new Map<string, string>();
-  return {
-    get length() {
-      return values.size;
-    },
-    clear: () => values.clear(),
-    key: (index) => [...values.keys()][index] ?? null,
-    getItem: (key) => values.get(key) ?? null,
-    setItem: (key, value) => void values.set(key, value),
-    removeItem: (key) => void values.delete(key),
-  };
-}
-
-describe('the return from OpenRouter', () => {
-  it('takes the code once, out of the address, and sends it once', async () => {
-    const storage = memoryStorage();
-    const address = new URL(await startConnect({ origin: 'https://app.test', stay: true, back: '/practice/own/new', storage }));
-    const state = address.searchParams.get('state') ?? '';
-    const replaced: string[] = [];
-    const returned = createConnectReturn();
-    const input = { address: `https://app.test/settings/connect?code=abc&state=${state}`, replace: (path: string) => void replaced.push(path), storage };
-
-    returned.take(input);
-    returned.take(input);
-    assert.deepEqual(replaced, ['/settings/connect']);
-
-    const sent: unknown[] = [];
-    returned.send((command) => sent.push(command));
-    returned.send((command) => sent.push(command));
-    assert.equal(sent.length, 1);
-    assert.equal(returned.read()?.back, '/practice/own/new');
-  });
-
-  it('leaves another address alone, and sends nothing after a reload', () => {
-    const replaced: string[] = [];
-    const returned = createConnectReturn();
-    returned.take({ address: 'https://app.test/?code=abc', replace: (path) => void replaced.push(path), storage: memoryStorage() });
-    assert.equal(returned.read(), null);
-    returned.take({ address: 'https://app.test/settings/connect', replace: (path) => void replaced.push(path), storage: memoryStorage() });
-    const sent: unknown[] = [];
-    returned.send((command) => sent.push(command));
-    assert.deepEqual(sent, []);
-    assert.equal(returnPath(returned.read()), '/settings#model');
-  });
-});
-
 const perMillion = (prompt: number, completion: number) => ({ prompt: prompt / 1e6, completion: completion / 1e6 });
 
 describe('the choice of models and the limit', () => {
   it('starts with two companies and a limit from the list', () => {
-    assert.equal(sameCompany(DEFAULT_MODELS), null);
+    assert.notEqual(companyOf(DEFAULT_MODELS.advanced), companyOf(DEFAULT_MODELS.fast));
     assert.ok(LIMITS_USD.some((usd) => usd === DEFAULT_LIMIT_USD));
-  });
-
-  it('says when both come from one company', () => {
-    assert.equal(sameCompany({ advanced: 'google/a', fast: 'google/b' }), 'Google');
-    assert.equal(sameCompany({ advanced: 'acme/a', fast: 'acme/b' }), 'acme');
   });
 
   it('names a listed model, and shows the id of another', () => {
     assert.equal(modelName(DEFAULT_MODELS.fast), 'Gemini 3.8 Flash');
     assert.equal(modelName('acme/new-1'), 'acme/new-1');
-    assert.ok(isModelId('acme/new-1:free'));
-    assert.ok(!isModelId('new-1'));
   });
 
   it('splits a usual course between the two models', () => {
@@ -309,14 +252,5 @@ describe('"Go on" right after "Stop"', () => {
     assert.ok(!isStillWaiting(true, { status: 'done', problem: null }));
     assert.ok(!isStillWaiting(true, null));
     assert.ok(!isStillWaiting(false, stopped));
-  });
-});
-
-describe('the line of the account in the old settings', () => {
-  it('never makes a sentence with a missing number', () => {
-    assert.equal(accountLine({ leftUsd: null, limitUsd: null, endsAt: '2027-01-01T00:00:00Z' }).key, 'modelConnectedPlain');
-    assert.equal(accountLine({ leftUsd: 4, limitUsd: null, endsAt: null }).key, 'modelConnectedPlain');
-    assert.equal(accountLine({ leftUsd: 4, limitUsd: 5, endsAt: null }).key, 'modelConnectedNoEnd');
-    assert.equal(accountLine({ leftUsd: 4, limitUsd: 5, endsAt: '2027-01-01T00:00:00Z' }).key, 'modelConnected');
   });
 });

@@ -33,7 +33,15 @@ const start = (
   request: SessionRequest = plan,
   { clock = unconfirmed, from = content() }: StartOptions = {},
 ): Promise<StartedSession> =>
-  startSession({ store, planner: plannerFor(store, from), content: from, setup, request, clock });
+  startSession({
+    store,
+    planner: plannerFor(store, from),
+    content: from,
+    setup,
+    request,
+    clock,
+    readWeek: async () => null,
+  });
 const place = { day: TODAY, deviceId: 'phone', now: NOW };
 const words = ['durak', 'kitap', 'pencere', 'okul', 'ev'].map((lemma) => word(lemma));
 

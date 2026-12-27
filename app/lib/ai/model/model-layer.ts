@@ -43,7 +43,7 @@ export function createModelLayer({ kv, live, linkGate, engines, permission, find
     const before = statuses.of(connectionId);
     if (before?.state !== 'ready') return;
     if (state === null) {
-      statuses.set(connectionId, { state: 'unchecked' });
+      statuses.set(connectionId, null);
       return;
     }
     if (state.isKept !== before.isKeyKept) statuses.set(connectionId, { ...before, isKeyKept: state.isKept });
@@ -59,7 +59,8 @@ export function createModelLayer({ kv, live, linkGate, engines, permission, find
     }
     if (before?.state === 'ready') return;
     const gate = desks.stateOf(connectionId);
-    statuses.set(connectionId, { state: 'ready', account: gate?.account ?? null, isKeyKept: gate?.isKept ?? false });
+    // An answer lists no models, so the number is the one of the last check.
+    statuses.set(connectionId, { state: 'ready', account: gate?.account ?? null, isKeyKept: gate?.isKept ?? false, models: infos.countOf(connectionId) });
   }
 
   /** The rows of now. A gate whose connection was removed in another tab ends here. */

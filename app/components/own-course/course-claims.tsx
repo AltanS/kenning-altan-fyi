@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 
 import { languageName } from '#app/components/practice/text/language-name';
 import type { OwnCourse } from '#app/lib/own-course/format';
-import { isPasted, shownWriter } from '#app/lib/own-course/writers';
+import { solvedWords, writtenWords } from '#app/components/shared-courses/writer-words';
 import { courseCounts } from '#app/lib/shared-courses/course-facts';
 import { formatDay } from '#app/lib/shared-courses/format-day';
 
@@ -29,23 +29,20 @@ function unfinishedParts({ parts, checked }: OwnCourse): string[] {
 }
 
 export function CourseClaims({ course, isMadeHere, readBy, rough }: CourseClaimsProps) {
-  const { t, i18n } = useTranslation('own');
+  const { t, i18n } = useTranslation(['own', 'tutor']);
   const { madeBy, checked, lang } = course;
   const unfinished = unfinishedParts(course);
   const day = formatDay(madeBy.day, { uiLanguage: i18n.language, withYear: true });
-  /** A pasted answer, a file and a course by others can claim any model, so that is called a claim. */
-  function writtenSentence(): string {
-    const isClaim = !isMadeHere || madeBy.how !== 'run';
-    if (isPasted(madeBy.advanced)) return t(isClaim ? 'writtenByChatFile' : 'writtenByChat', { day });
-    return t(isClaim ? 'writtenByFile' : 'writtenBy', { model: shownWriter(madeBy.advanced).model, day });
-  }
+  const writer = madeBy.advanced;
+  const solver = checked.checks.includes('solved') ? madeBy.fast : null;
 
   const sentences = [
-    writtenSentence(),
+    // A pasted answer, a file and a course by others can claim any model, so that is called a claim.
+    writtenWords({ writer, day, isClaim: !isMadeHere || madeBy.how !== 'run' }, t),
     checked.checks.includes('code') ? t('checkedByCode') : null,
-    madeBy.fast === null || !checked.checks.includes('solved') ?
+    solver === null ?
       t('noSecondModel')
-    : t('solvedBy', { model: shownWriter(madeBy.fast).model, solved: checked.solvedBlind, total: courseCounts(course).items }),
+    : solvedWords({ writer, solver, solved: checked.solvedBlind, total: courseCounts(course).items }, t),
     checked.checks.includes('wrong-answers') ? t('checkedWrong') : null,
     checked.changed > 0 ? t('stepChanged', { changed: checked.changed }) : null,
     checked.keptAgainst > 0 ? t('keptAgainst', { count: checked.keptAgainst }) : null,

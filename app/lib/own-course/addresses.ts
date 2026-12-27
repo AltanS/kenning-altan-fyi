@@ -9,7 +9,7 @@ import { LEVELS } from './format';
 
 export const MAKE_PATH = '/practice/own/new';
 /** Where a learner connects a model and chooses which one does what. */
-export const MODELS_PATH = '/settings#model';
+export const MODELS_PATH = '/settings#ai';
 
 export function madeCoursePath(courseId: string): string {
   return `/practice/own/${courseId}`;

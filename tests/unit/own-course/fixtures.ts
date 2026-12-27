@@ -109,7 +109,7 @@ function replyOf(step: Reply): FakeReply {
   return 'problem' in step || 'text' in step ? step : { text: JSON.stringify(step) };
 }
 
-const READY: ConnectionState = { state: 'ready', account: null, isKeyKept: true };
+const READY: ConnectionState = { state: 'ready', account: null, isKeyKept: true, models: 1 };
 
 /** One connection for each fake model, and the roles as a test sets them. */
 export function connectionsWith(roles: Partial<Roles> = {}, states: Record<string, ConnectionState> = {}): PageModels['connections'] {

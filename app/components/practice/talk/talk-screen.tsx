@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { Link } from '#app/components/link';
-import { SceneTalkSlot } from '#app/components/model/scene-talk-slot';
+import { whoOf } from '#app/components/model/model-line';
+import { useTutorServices } from '#app/components/model/tutor-services';
 import { Button } from '#app/components/ui/button';
 import { LANGS, type Lang } from '#app/lib/lang';
 import type { Scene } from '#app/lib/tutor/types';
@@ -11,10 +12,14 @@ import { useCourseArrival, useLanguageContent } from '../content/use-language-co
 import { CourseNotice } from '../course/course-notice';
 import { setupFor, type LearnerSetup } from '../learner/learner-setup';
 import { useLearner } from '../learner/use-learner';
+import { languageName } from '../text/language-name';
 import { ContentLoading } from '../ui/content-loading';
 import { PageTitle } from '../ui/page-title';
 import { RuledLines } from '../ui/ruled';
 import { SceneDialogue } from './scene-dialogue';
+import { SceneStart } from './scene-start';
+import { TalkRun } from './talk-run';
+import { useTalkPage } from './use-talk-page';
 
 function NoScene() {
   const { t } = useTranslation('talk');
@@ -29,17 +34,52 @@ function NoScene() {
   );
 }
 
-function SceneView({ scene, content, setup }: { scene: Scene; content: LanguageContent; setup: LearnerSetup }) {
-  const { t } = useTranslation('talk');
+interface SceneViewProps {
+  scene: Scene;
+  content: LanguageContent;
+  setup: LearnerSetup;
+}
+
+/** A scene has a written dialogue, and with a model a talk. The learner chooses, unless a talk is under way. */
+function SceneTalk({ scene, content, setup }: SceneViewProps) {
+  const { i18n } = useTranslation();
+  const { tutor } = useTutorServices();
+  const { id: sceneId, lang } = scene;
+  const page = useTalkPage((anchor) => anchor.kind === 'scene' && anchor.sceneId === sceneId);
+  const { model, talk } = page;
+  const [isWritten, setWritten] = useState(false);
   const [round, setRound] = useState(0);
   const { explainIn } = setup;
+  const setting = <p className="mt-3 max-w-[60ch] text-[1.0625rem]">{scene.setting[explainIn]}</p>;
+
+  if (talk instanceof Object) {
+    return (
+      <TalkRun
+        key={talk.round}
+        anchor={talk.anchor}
+        draft={talk.draft}
+        model={talk.model}
+        scene={scene}
+        explainIn={explainIn}
+        onAgain={() => page.start(talk.anchor)}
+        onNoModel={page.leave}
+      >
+        {setting}
+      </TalkRun>
+    );
+  }
+  if (model === undefined || talk === undefined) {
+    return (
+      <>
+        {setting}
+        <RuledLines />
+      </>
+    );
+  }
   return (
     <>
-      <PageTitle backTo="/practice" backLabel={t('back')}>
-        {scene.title[explainIn]}
-      </PageTitle>
-      <p className="mt-3 max-w-[60ch] text-[1.0625rem]">{scene.setting[explainIn]}</p>
-      <SceneTalkSlot scene={scene}>
+      {setting}
+      {model === null || isWritten ?
         <SceneDialogue
           key={round}
           scene={scene}
@@ -47,7 +87,27 @@ function SceneView({ scene, content, setup }: { scene: Scene; content: LanguageC
           setup={setup}
           onAgain={() => setRound((count) => count + 1)}
         />
-      </SceneTalkSlot>
+      : <SceneStart
+          partner={scene.partner.name}
+          language={languageName(lang, i18n.language)}
+          who={whoOf(model)}
+          info={tutor.infoOf({ family: model.family, cls: model.cls, move: 'talk-scene', lang })}
+          onStart={() => page.start({ kind: 'scene', lang, sceneId })}
+          onWritten={() => setWritten(true)}
+        />
+      }
+    </>
+  );
+}
+
+function SceneView(props: SceneViewProps) {
+  const { t } = useTranslation('talk');
+  return (
+    <>
+      <PageTitle backTo="/practice" backLabel={t('back')}>
+        {props.scene.title[props.setup.explainIn]}
+      </PageTitle>
+      <SceneTalk {...props} />
     </>
   );
 }

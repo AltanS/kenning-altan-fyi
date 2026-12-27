@@ -25,7 +25,7 @@ async function drawn(element: ReactElement, lng: 'en' | 'de' = 'en'): Promise<st
 
 function card(rough: boolean): CourseCard {
   const { id, version, lang, level, title, goal, explainIn } = course;
-  return { id, version, lang, level, title, goal, explainIn, parts: 1, exercises: 8, sharedBy: null, readBy: null, rough, contentHash: contentHash(course), day: '2026-12-26' };
+  return { id, version, lang, level, title, goal, explainIn, parts: 1, exercises: 8, sharedBy: null, readBy: null, rough, writer: { via: 'anthropic', model: 'a/writer' }, contentHash: contentHash(course), day: '2026-12-26' };
 }
 
 describe('rough words', () => {

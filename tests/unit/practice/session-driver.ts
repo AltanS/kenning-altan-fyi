@@ -13,7 +13,8 @@ import {
   type SessionState,
 } from '#app/components/practice/session/session-state';
 import { startSession, type SessionRequest, type StartedSession } from '#app/components/practice/session/start-session';
-import type { Entry } from '#app/components/practice/session/task';
+import { recordKeyOf, type Entry } from '#app/components/practice/session/task';
+import type { WeekLesson } from '#app/lib/ai/tutor/contracts';
 import type { Store } from '#app/lib/store/ports';
 import { content, NOW, plannerFor } from './helpers';
 
@@ -26,6 +27,8 @@ export interface OpenOptions {
   from?: LanguageContent;
   now?: number;
   request?: SessionRequest;
+  /** What the tutor says about the last seven days. */
+  week?: WeekLesson | null;
 }
 
 const PLAN: SessionRequest = { kind: 'plan', isShort: false };
@@ -33,7 +36,7 @@ const PLAN: SessionRequest = { kind: 'plan', isShort: false };
 /** As after a reload: what the page knows comes from the store. */
 export async function openPage(
   store: Store,
-  { from = content(), now = NOW, request = PLAN }: OpenOptions = {},
+  { from = content(), now = NOW, request = PLAN, week = null }: OpenOptions = {},
 ): Promise<OpenPage> {
   const [profiles, items] = await Promise.all([store.rows.profile.list(), store.rows.items.list()]);
   const setup = learnerSetup({ profiles, items, uiLanguage: 'en' });
@@ -44,6 +47,7 @@ export async function openPage(
     setup,
     request,
     clock: { now, isConfirmed: true },
+    readWeek: async () => week,
   });
   return { started, state: openSession(started) };
 }
@@ -55,7 +59,7 @@ export async function planPage(
   return readPlan(store, { planner: plannerFor(store, from), content: from, profile: null, glossLang: 'en', now });
 }
 
-export const hasAnswer = ({ task }: Entry): boolean => task.kind !== 'meet' && task.kind !== 'rule';
+export const hasAnswer = ({ task }: Entry): boolean => recordKeyOf(task) !== null;
 
 /** No two lines are done in the same millisecond. */
 let ticks = 0;

@@ -17,6 +17,8 @@ export interface ModelInfos {
   of: (connection: Connection, model: string) => Promise<ModelInfo | null>;
   /** The same, as if nobody had tested it: a new test starts from the best way of asking. */
   untested: (connection: Connection, model: string) => ModelInfo | null;
+  /** How many models the last check on this page has listed. 0: there was none. */
+  countOf: (connectionId: string) => number;
   forget: (connectionId: string) => void;
 }
 
@@ -38,6 +40,7 @@ export function createModelInfos({ readProbes, findBundled }: ModelInfosDeps): M
     },
     of: async (connection, model) => describe(connection, { model, probes: await readProbes() }),
     untested: (connection, model) => describe(connection, { model, probes: {} }),
+    countOf: (connectionId) => lists.get(connectionId)?.length ?? 0,
     forget: (connectionId) => void lists.delete(connectionId),
   };
 }

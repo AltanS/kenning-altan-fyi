@@ -109,13 +109,14 @@ async function session(store: Store, content: LanguageContent): Promise<StartedS
     setup,
     request: { kind: 'plan', isShort: false },
     clock: { now: NOW, isConfirmed: true },
+    readWeek: async () => null,
   });
 }
 
 /** The languages in which a task says what something means. */
 function meaningLangs(task: Task, glossLang: Lang): (Lang | 'none')[] {
   if (task.kind === 'exercise') return [pickGloss(task.item.gloss, { glossLang })?.lang ?? 'none'];
-  return task.kind === 'rule' ? [] : [task.word.gloss?.lang ?? 'none'];
+  return task.kind === 'rule' || task.kind === 'topic' ? [] : [task.word.gloss?.lang ?? 'none'];
 }
 
 describe('the content', () => {

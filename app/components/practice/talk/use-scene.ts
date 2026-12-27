@@ -60,6 +60,7 @@ export function useScene({
           feedback: checked.feedback,
           isArticleUnchecked: checked.isArticleUnchecked,
           letters: checked.letters,
+          errorTag: null,
           eventId: null,
         },
       });

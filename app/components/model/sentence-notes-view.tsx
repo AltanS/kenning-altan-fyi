@@ -1,70 +1,42 @@
-import { Cpu } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
-import { Button } from '#app/components/ui/button';
 import type { SentenceNote } from '#app/lib/ai/contracts';
+import type { InfoLine } from '#app/lib/ai/tutor/ask-table';
+import type { ModelMark } from '#app/lib/ai/tutor/contracts';
 import type { Lang } from '#app/lib/lang';
-import { MarkedModel } from './model-mark';
-import { QuietButton } from './quiet-button';
+import { DoneLinks, KeptLinks } from './model-answer';
+import { ModelLine } from './model-line';
 import type { Examples } from './sentence-notes-run';
-
-export function ExplainButton({ onExplain }: { onExplain: () => void }) {
-  const { t } = useTranslation('explain');
-  return (
-    <Button type="button" variant="outline" className="min-h-11" onClick={onExplain}>
-      <Cpu aria-hidden="true" />
-      {t('action')}
-    </Button>
-  );
-}
-
-export type NotesFailure = 'refused' | 'stopped' | 'other-tab';
-
-export function NotesProblem({ failure, onRetry }: { failure: NotesFailure; onRetry: () => void }) {
-  const { t } = useTranslation('explain');
-  if (failure === 'refused') return <p className="border-t pt-4 text-sm text-muted-foreground">{t('noNotes')}</p>;
-  return (
-    <div className="border-t pt-4">
-      <output className="block text-sm text-muted-foreground">
-        {failure === 'stopped' ? t('stopped') : t('otherTab')}
-      </output>
-      <QuietButton onClick={onRetry}>{t('tryAgain')}</QuietButton>
-    </div>
-  );
-}
 
 export interface NotesBoxProps {
   lang: Lang;
   translationLang: Lang;
-  unread: boolean;
+  /** null until the first part is there. */
+  by: { mark: ModelMark; info: InfoLine } | null;
   /** The parts that have appeared so far. */
   parts: SentenceNote[];
   examples: Examples | null;
   /** The model is still at work. */
   isWriting: boolean;
-  isKept: boolean;
+  noteId: string | null;
   onKeep: () => void;
-  onHide: () => void;
+  onDrop: () => void;
 }
 
 export function NotesBox(props: NotesBoxProps) {
-  const { lang, translationLang, unread, parts, examples, isWriting, isKept, onKeep, onHide } = props;
+  const { lang, translationLang, by, parts, examples, isWriting, noteId, onKeep, onDrop } = props;
   const { t } = useTranslation('explain');
   return (
-    <section className="border-t pt-4">
-      <header className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="text-base font-semibold">{t('heading')}</h3>
-        <MarkedModel unread={unread} />
-      </header>
-      {isWriting && <output className="block mt-2 text-sm text-muted-foreground">{t('writing')}</output>}
+    <section className="mt-3 border-t pt-4">
+      <h3 className="text-base font-semibold">{t('heading')}</h3>
       {parts.length > 0 && (
         <ol aria-label={t('parts')} className="mt-2 divide-y">
           {parts.map((note) => (
             <li key={note.words.join(' ') + note.text} className="py-3">
-              <p lang={lang} className="font-mono text-lg font-semibold">
+              <p lang={lang} className="font-mono text-lg font-semibold wrap-anywhere">
                 {note.words.join(' ')}
               </p>
-              <p lang={translationLang} className="mt-1">
+              <p lang={translationLang} className="mt-1 wrap-anywhere">
                 {note.text}
               </p>
             </li>
@@ -76,21 +48,20 @@ export function NotesBox(props: NotesBoxProps) {
           <h4 className="text-sm font-semibold">{t('examples', { phrase: examples.phrase })}</h4>
           <ul className="divide-y">
             {examples.sentences.map((sentence) => (
-              <li key={sentence} lang={lang} className="py-3 font-mono">
+              <li key={sentence} lang={lang} className="py-3 font-mono wrap-anywhere">
                 {sentence}
               </li>
             ))}
           </ul>
         </div>
       )}
+      {isWriting && <output className="mt-2 mb-3 block text-sm text-muted-foreground">{t('writing')}</output>}
+      {by !== null && <ModelLine who={by.mark} info={by.info} />}
       {!isWriting && (
-        <div className="mt-2">
-          <p className="text-xs text-muted-foreground">{t('foot')}</p>
-          <div className="flex flex-wrap items-center gap-x-5">
-            {isKept && <output className="flex min-h-11 items-center text-sm">{t('kept')}</output>}
-            {!isKept && <QuietButton onClick={onKeep}>{t('keep')}</QuietButton>}
-            <QuietButton onClick={onHide}>{t('hide')}</QuietButton>
-          </div>
+        <div className="mt-1 flex flex-wrap items-center gap-x-5">
+          {noteId === null ?
+            <DoneLinks onKeep={onKeep} onDrop={onDrop} />
+          : <KeptLinks noteId={noteId} />}
         </div>
       )}
     </section>
