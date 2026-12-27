@@ -30,7 +30,7 @@ const { KenningDb } = await import('#app/lib/store/db');
 const { keyStore } = await import('#app/lib/store/key-store');
 const { KEY_PREFIX } = await import('#app/lib/ai/model/gate-rpc');
 const { linkGate } = await import('#app/lib/ai/model/gate-link');
-const { channelTo, GOOD_CHECK } = await import('../ai/gate-fakes');
+const { channelTo, fakeAdapter, GOOD_CHECK } = await import('../ai/gate-fakes');
 
 const ME = 4;
 let server: FakeServer;
@@ -137,9 +137,10 @@ describe('the keys to the models of the learner', () => {
 
   /** A gate that keeps its key on this device, as "Stay connected" does. */
   function openGate() {
-    const { openChannel, channels } = channelTo({ keysIn });
+    const { makeAdapter, keys } = fakeAdapter();
+    const { openChannel, channels } = channelTo({ keysIn, makeAdapter });
     const connection = { id: 'c1', provider: 'openrouter', baseUrl: 'https://openrouter.ai/api/v1', target: 'openrouter' } as const;
-    return { gate: linkGate({ connection, database: OPEN_DATABASE, openChannel }), channels };
+    return { gate: linkGate({ connection, database: OPEN_DATABASE, openChannel }), channels, keys };
   }
 
   it('go with a sign-out, also the key of a connection that nobody knows any more, and the words stay', async () => {
@@ -155,13 +156,15 @@ describe('the keys to the models of the learner', () => {
   });
 
   it('go out of the memory of every gate too, so that none can write its key back', async () => {
-    const { gate, channels } = openGate();
+    const { gate, channels, keys } = openGate();
     await gate.giveKey('planted-key-0123456789', { stay: false });
+    assert.deepEqual(keys, ['planted-key-0123456789']);
 
     await signOut();
 
     assert.deepEqual([channels.map((channel) => channel.isStopped()), gate.state()], [[true], null]);
-    assert.deepEqual(await gate.check(), { ok: false, problem: 'needs-key' });
+    await gate.check();
+    assert.equal(keys.at(-1), null, 'the next gate has a key');
     assert.equal(await keptKeys(), 0);
   });
 

@@ -1,17 +1,32 @@
-# What the model on the device may do
+# What we know about the models of the tutor
 
-Kenning can load a language model (Gemma 4 E4B) into the browser. It is not a server model: nothing that a person types leaves the device. A small model makes mistakes that a learner cannot see, so every use of it stands behind a gate, per language pair and per tier. Tier c runs on the graphics chip (WebGPU, 2.97 GB), tier d on the processor (4.22 GB).
+A learner chooses the model: a file on the device, the model of the browser, a server at home, or a provider with their own account. We cannot test them all, and a model makes mistakes that a learner cannot see. So the app says what our tests found, in one line under the model, and takes nothing away.
 
-A gate opens in production only when both steps are done:
+**A test result is information and closes nothing.** Until December 2026 it was a gate: a use that failed was not in the build, and one that passed waited for a person who signed. Now every use is offered with every model, and the line under it is the honest part.
 
-1. Two judges who do not know the origin read at least 60 outputs. At most 3 in 100 may be wrong (below 100 outputs: at most one), at most 10 in 100 odd, at most 10 in 100 not shown at all. A verdict of one judge is enough to count.
-2. A named person who speaks the language reads the page of outputs and signs in `app/lib/ai/gates.json` (`readBy`). A person can close a pair that the judges passed. A person cannot open one that they failed.
+| Standing | What the line says |
+|---|---|
+| `read` | who read the answers in this language, and how many were wrong |
+| `judged` | that two AI judges read them, how many were wrong, and that no person has read them |
+| `weak` | "Weak here", with the numbers |
+| `untested` | that we have not tested it in this language |
 
-The judges are language models. They agree with each other, and that is consistency, not truth. This is why step 2 exists.
+The limits of `judged` are those of the old gate (`TEST_LIMITS`). Two judges who do not know the origin read at least 60 outputs. At most 3 in 100 may be wrong (below 100 outputs: at most one), at most 10 in 100 odd. A verdict of one judge is enough to count. The judges are language models. They agree with each other, and that is consistency, not truth.
 
-## State on 2026-12-26
+**The way of asking is data.** `ASK_TABLE` in `app/lib/ai/tutor/ask-table.ts` has a row for every use and every class of model: small, middle, capable. `MODEL_ROWS` puts a family of models into a class. A model that no row knows is small on the learner's own hardware and middle anywhere else, and the learner can say otherwise. A result counts only for the way of asking that was tested, so a new row starts at `untested`.
 
-No gate is open, so production offers no model and no download. A build with `AI_GATES=preview` shows the pairs that passed step 1. Never set it in production.
+**What code holds, whatever a test says:**
+
+1. No model writes the review calendar.
+2. No model gives a verdict on an answer. The checker does.
+3. No text of a model becomes a word in practice without a tap of the learner.
+4. The guards that stop real harm stay for every class: an empty text, markup, thoughts, the wrong language, a text that is too long.
+
+**Course mode has no such line.** A course has checks of its own, and its page says which ones were made and which model wrote it (`docs/own-courses.md`). A small model gets a warning before it writes one.
+
+## The model on the device, 2026-12-26
+
+Gemma 4 E4B, tier c on the graphics chip (WebGPU, 2.97 GB), tier d on the processor (4.22 GB). Nothing that a person types leaves the device. "Passed" and "failed" are the words of the old gate. It had the limits above and one more: at most 10 in 100 not shown at all.
 
 | Use | Tier c | Tier d |
 |---|---|---|
@@ -24,9 +39,7 @@ No gate is open, so production offers no model and no download. A build with `AI
 | Second translation | failed | not tried |
 | Free talk | failed twice, see below | failed twice |
 
-What failed is not in the build (`app/lib/ai/in-build.ts`, a test ties it to `gates.json`).
-
-## The talk, two rounds: closed and out of the build
+## The talk, the first two rounds
 
 E4B on both tiers (c is WebGPU, d is the processor), two Opus judges, blind. No fluent person has read the lines. 
 
@@ -68,4 +81,4 @@ Prices and settled things were hardly named. The sum is not proved by this round
 
 ### What would have to be different for a third try
 
-The faults are choices of words, not missing facts: 33 to 37 facts in place of 5 to 7 did not bring the odd lines under 10%, and most of what is odd is a true or harmless sentence in the wrong place. No guard can see that. So the model has to be another one: a bigger one on the device, or E4B tuned on talks of this kind that fluent people wrote or corrected in all four languages. Neither has been tried. A bigger one costs memory and time, and on the processor E4B already needs about 2 seconds for a turn and 17 for its first one on a new card. A tuned one needs such talks, a check of the licence and a model file of our own to host. Test that model alone first, on about 100 new learner lines with two blind judges, before anybody writes code around it. And the model is not all of it: the card needs several goodbyes and replies that fit the moment, and "we have none" in place of "I do not know" for the role's own goods. The limits and the named fluent reader stay as they are.
+The faults are choices of words, not missing facts: 33 to 37 facts in place of 5 to 7 did not bring the odd lines under 10%, and most of what is odd is a true or harmless sentence in the wrong place. No guard can see that. So the model has to be another one: a bigger one on the device, or E4B tuned on talks of this kind that fluent people wrote or corrected in all four languages. Neither has been tried. A bigger one costs memory and time, and on the processor E4B already needs about 2 seconds for a turn and 17 for its first one on a new card. A tuned one needs such talks, a check of the licence and a model file of our own to host. Test that model alone first, on about 100 new learner lines with two blind judges, before anybody writes code around it. And the model is not all of it: the card needs several goodbyes and replies that fit the moment, and "we have none" in place of "I do not know" for the role's own goods. The limits stay as they are.

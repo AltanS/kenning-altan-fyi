@@ -226,6 +226,7 @@ describe('the choice of models and the limit', () => {
     const price = guessPrice({ advanced: { prompt: 2e-6, completion: 10e-6 }, fast: { prompt: 1e-6, completion: 4e-6 } }, 'course');
     assert.ok(price !== null);
     assert.ok(Math.abs(price.writerUsd + price.checkerUsd - (price.planUsd + 3 * price.partUsd)) < 1e-12);
+    assert.equal(guessPrice({ advanced: { prompt: 2e-6, completion: 10e-6 }, fast: undefined }, 'course'), null, 'an unknown price is not 0');
   });
 });
 

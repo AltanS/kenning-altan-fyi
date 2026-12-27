@@ -40,7 +40,24 @@ function thinSolutions() {
   return { solved: [1, 2, 3].map((place) => ({ id: `2.0${place}`, answers: ['oturuyor'], remark: null })) };
 }
 
-function setUp(device = memory(), script: Script = HAPPY) {
+type Lock = (work: () => Promise<void>) => Promise<void>;
+
+/** One Web Lock over two tabs. */
+function sharedLock(): Lock {
+  let last: Promise<void> = Promise.resolve();
+  return (work) => {
+    last = last.then(work);
+    return last;
+  };
+}
+
+interface SetUp {
+  device?: ReturnType<typeof memory>;
+  script?: Script;
+  lock?: Lock;
+}
+
+function setUp({ device = memory(), script = HAPPY, lock = (work) => work() }: SetUp = {}) {
   const runs: (RunView | null)[] = [];
   const { port, asked } = scripted(script);
   const models = makerPortOver(port);
@@ -51,7 +68,7 @@ function setUp(device = memory(), script: Script = HAPPY) {
     wait: async () => undefined,
     now: () => Date.UTC(2026, 11, 26),
     random: () => 0.5,
-    lock: (work) => work(),
+    lock,
   });
   return { maker, runs, asked, port, models, run: () => runs.at(-1) ?? null, kept: device.kept, device };
 }
@@ -63,7 +80,7 @@ interface Planned {
 }
 
 async function planned({ script = HAPPY, limitUsd = 2, models = MODELS }: Planned = {}) {
-  const setup = setUp(memory(), script);
+  const setup = setUp({ script });
   await setup.maker.handle({ type: 'open', database: 'test' });
   await setup.maker.handle({ type: 'plan', wish: WISH, models, limitUsd, size: 'course' });
   return setup;
@@ -92,7 +109,7 @@ describe('the maker', () => {
 
   it('finds the run again after the tab closed, with its prices', async () => {
     const first = await planned();
-    const second = setUp(first.device);
+    const second = setUp({ device: first.device });
 
     await second.maker.handle({ type: 'open', database: 'test' });
 
@@ -131,7 +148,7 @@ describe('the maker', () => {
   it('tells the progress of each part again after the tab closed', async () => {
     const first = await planned({ script: TWO_PARTS });
     await first.maker.handle({ type: 'go' });
-    const second = setUp(first.device, TWO_PARTS);
+    const second = setUp({ device: first.device, script: TWO_PARTS });
 
     await second.maker.handle({ type: 'open', database: 'test' });
 
@@ -144,7 +161,7 @@ describe('the maker', () => {
     await first.maker.handle({ type: 'go' });
     const course = first.run()?.course;
     assert.ok(course);
-    const second = setUp(memory(), { 'part:1.1': PART, 'solve:1.1.1': solutions(() => ['oturuyor']), 'wrong:1.1': { said: [] } });
+    const second = setUp({ script: { 'part:1.1': PART, 'solve:1.1.1': solutions(() => ['oturuyor']), 'wrong:1.1': { said: [] } } });
     await second.maker.handle({ type: 'open', database: 'test' });
 
     await second.maker.handle({ type: 'rewrite', course, partId: 'p1', note: 'too easy', models: MODELS, limitUsd: 1 });
@@ -173,6 +190,31 @@ describe('the maker', () => {
 
     assert.equal(run(), null);
     assert.equal(kept.run, null);
+  });
+});
+
+describe('two tabs', () => {
+  it('ask their models one after the other, and never at the same time', async () => {
+    const lock = sharedLock();
+    const tabs = [setUp({ lock }), setUp({ lock })];
+    let running = 0;
+    let most = 0;
+    for (const { models, maker } of tabs) {
+      const { ask } = models;
+      models.ask = async (ref, request) => {
+        running += 1;
+        most = Math.max(most, running);
+        await new Promise((resolve) => setTimeout(resolve, 2));
+        running -= 1;
+        return ask(ref, request);
+      };
+      await maker.handle({ type: 'open', database: 'test' });
+    }
+
+    await Promise.all(tabs.map(({ maker }) => maker.handle({ type: 'plan', wish: WISH, models: MODELS, limitUsd: 2, size: 'course' })));
+
+    assert.equal(most, 1);
+    assert.deepEqual(tabs.map(({ asked }) => asked), [['plan'], ['plan']]);
   });
 });
 

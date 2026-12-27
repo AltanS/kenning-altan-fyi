@@ -36,10 +36,12 @@ try {
   const kept = await page.evaluate(async (path) => (await caches.match(path))?.headers.get('content-security-policy') ?? null, `/assets/${maker[0]}`);
   check('the kept copy of the maker has its policy', kept === "default-src 'none'; script-src 'self'", kept);
   const others = await page.evaluate(
-    async (paths) => Promise.all(paths.map(async (path) => (await caches.match(path))?.headers.get('content-security-policy') ?? '')),
-    files.filter((name) => /\.worker-/u.test(name) && name !== maker[0]).map((name) => `/assets/${name}`),
+    async (names) => Promise.all(names.map(async (name) => [name, (await caches.match(`/assets/${name}`))?.headers.get('content-security-policy') ?? ''])),
+    files.filter((name) => /\.worker-/u.test(name) && name !== maker[0]),
   );
-  check('no other worker may leave', others.length > 0 && others.every((policy) => policy.includes("connect-src 'self'") && !policy.includes('openrouter')), `${others.length} workers`);
+  // The gate alone goes out, and only with a target in its address. The kept file has none.
+  const leaves = others.filter(([name, policy]) => (name.startsWith('gate.worker-') ? !policy.startsWith("default-src 'none'") || policy.includes('connect-src') : !/connect-src 'self'(?:;|$)/u.test(policy)));
+  check('no other worker may leave', others.length > 0 && leaves.length === 0, leaves.length === 0 ? `${others.length} workers` : JSON.stringify(leaves));
 
   const fromMaker = await page.evaluate(
     (path) =>
