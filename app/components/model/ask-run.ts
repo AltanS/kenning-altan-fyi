@@ -27,7 +27,7 @@ export interface Exchange {
   mark: ModelMark;
   sentences: readonly string[];
   /** The rule cards that the model was told about. */
-  sources: readonly { unitId: string }[];
+  unitIds: readonly string[];
   /** Once it is kept. */
   noteId: string | null;
 }
@@ -197,8 +197,8 @@ export function createAskRun({ anchor, tutor, notes, arrival, onFault }: AskRunD
     if (signal.aborted) return;
     switch (answer.state) {
       case 'ok': {
-        const { mark, value, sources = [] } = answer;
-        return showAnswer({ question, mark, sentences: finalSentences(shown, value), sources });
+        const unitIds = (answer.sources ?? []).map(({ unitId }) => unitId);
+        return showAnswer({ question, mark: answer.mark, sentences: finalSentences(shown, answer.value), unitIds });
       }
       case 'no-model':
         return showProblem(question, model, 'not-connected');
@@ -259,7 +259,7 @@ export function createAskRun({ anchor, tutor, notes, arrival, onFault }: AskRunD
     const { label, name, maker, provider, place, family, cls } = model;
     const { standing } = tutor.infoOf({ family, cls, move: moveOf(anchor), lang: anchor.lang });
     const mark = { model: label, name, maker, provider, place, family, cls, standing };
-    showAnswer({ question, mark, sentences, sources: [] });
+    showAnswer({ question, mark, sentences, unitIds: [] });
   }
 
   async function more(): Promise<void> {

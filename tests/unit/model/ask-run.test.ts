@@ -436,6 +436,6 @@ describe('a question that goes on from an answer', () => {
     const sources = [{ unitId: 'tr.a1.03' }];
     const { run } = start({ answers: [fails({ state: 'ok', value: 'One.', mark: markOf(SONNET), sources })] });
     await run.ask('Why?');
-    assert.deepEqual(at(run, 'answer').sources, sources);
+    assert.deepEqual(at(run, 'answer').unitIds, ['tr.a1.03']);
   });
 });

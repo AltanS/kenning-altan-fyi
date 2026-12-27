@@ -6,7 +6,7 @@ import { useUnitTitle } from '#app/components/page/use-unit-title';
 import type { Lang } from '#app/lib/lang';
 import { AskField } from './ask-field';
 import { AskNotice, AskProblem } from './ask-problem';
-import type { AskAnchor, Exchange } from './ask-run';
+import type { AskAnchor } from './ask-run';
 import { ModelOnItsWay, NoModelLine } from './ask-waiting';
 import { AskWord } from './ask-word';
 import { DoneLinks, KeptLinks, ModelAnswer, Question, WritingLinks } from './model-answer';
@@ -71,12 +71,12 @@ function CardLink({ unitId, lang }: { unitId: string; lang: Lang }) {
   return title === null ? null : <UnitRow unitId={unitId} title={t('ask.fromCard', { title })} />;
 }
 
-/** The rule cards that the model was told about. The screens of Practice draw them themselves, from their own course. */
-function Sources({ sources, anchor }: { sources: Exchange['sources']; anchor: AskAnchor }) {
-  if (!hasLinks(anchor) || sources.length === 0) return null;
+/** The rule cards that the model was told about, once each. */
+function Sources({ unitIds, anchor }: { unitIds: readonly string[]; anchor: AskAnchor }) {
+  if (!hasLinks(anchor) || unitIds.length === 0) return null;
   return (
     <div className="mt-2 empty:hidden">
-      {sources.map(({ unitId }) => (
+      {[...new Set(unitIds)].map((unitId) => (
         <CardLink key={unitId} unitId={unitId} lang={anchor.lang} />
       ))}
     </div>
@@ -87,7 +87,7 @@ function Sources({ sources, anchor }: { sources: Exchange['sources']; anchor: As
 function Earlier({ ask, titleOf }: { ask: Ask; titleOf: (question: string | null) => string | undefined }) {
   const { t } = useTranslation('tutor');
   const { anchor } = ask.run;
-  return ask.state.before.map(({ id, question, sentences, mark, sources, noteId }) => (
+  return ask.state.before.map(({ id, question, sentences, mark, unitIds, noteId }) => (
     <div key={id} className="mb-4 border-b pb-2">
       <ModelAnswer
         lang={anchor.lang}
@@ -100,7 +100,7 @@ function Earlier({ ask, titleOf }: { ask: Ask; titleOf: (question: string | null
             <QuietButton onClick={() => ask.keep(id)}>{t('ask.keep')}</QuietButton>
           : <KeptLinks noteId={noteId} />
         }
-        sources={<Sources sources={sources} anchor={anchor} />}
+        sources={<Sources unitIds={unitIds} anchor={anchor} />}
       />
     </div>
   ));
@@ -186,7 +186,7 @@ function Now({ ask, titleOf }: { ask: Ask; titleOf: (question: string | null) =>
               <DoneLinks onKeep={() => ask.keep(state.id)} onDrop={ask.drop} onMore={more} />
             : <KeptLinks noteId={state.noteId} onMore={more} />
           }
-          sources={<Sources sources={state.sources} anchor={anchor} />}
+          sources={<Sources unitIds={state.unitIds} anchor={anchor} />}
         />
       );
     case 'refused':
