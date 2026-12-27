@@ -1,7 +1,7 @@
 /** One worker from start to end: it matches answers to requests. Ending it ends every request it holds. */
 import type { GenerateResult } from '#app/lib/ai/contracts';
 import { ModelError } from '#app/lib/ai/lm/errors';
-import type { ClientMessage, GenerateJob, ModelFiles, WorkerMessage } from '#app/lib/ai/lm/protocol';
+import type { ClientMessage, GenerateJob, LoadJob, WorkerMessage } from '#app/lib/ai/lm/protocol';
 
 /** The parts of a Worker that are used here, so a test can stand in for it. */
 export interface LmWorker {
@@ -13,7 +13,7 @@ export interface LmWorker {
 }
 
 export interface Session {
-  load(files: ModelFiles, onProgress: (progress: number) => void): Promise<void>;
+  load(job: LoadJob, onProgress: (progress: number) => void): Promise<void>;
   generate(job: GenerateJob, onToken: (chunk: string) => void): { done: Promise<GenerateResult>; abort: () => void };
   end(error: ModelError): void;
 }
@@ -87,9 +87,9 @@ export function createSession(worker: LmWorker, onBroken: (error: ModelError) =>
   }
 
   return {
-    async load(files, onProgress) {
+    async load(job, onProgress) {
       nextId += 1;
-      await call({ type: 'load', id: nextId, files }, { progress: onProgress, token: ignore });
+      await call({ type: 'load', id: nextId, job }, { progress: onProgress, token: ignore });
     },
     generate(job, onToken) {
       nextId += 1;

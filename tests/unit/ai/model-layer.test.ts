@@ -7,16 +7,20 @@ import { describe, it } from 'node:test';
 import { setTimeout as pause } from 'node:timers/promises';
 
 import type { Desk } from '#app/lib/ai/model/desks';
+import { startingCaps } from '#app/lib/ai/model/caps';
 import { linkGate } from '#app/lib/ai/model/gate-link';
 import type { GateHostPorts } from '#app/lib/ai/model/gate-host';
+import { keepConnections } from '#app/lib/ai/model/kept-connections';
 import { createModelLayer, type ModelLayerDeps } from '#app/lib/ai/model/model-layer';
-import { NO_USAGE, type AiProblem, type AskRequest, type ModelRef } from '#app/lib/ai/model/port';
+import { dialectOf, NO_USAGE, type AiProblem, type AskRequest, type ModelRef } from '#app/lib/ai/model/port';
 import { bundledModel } from '#app/lib/ai/model/prices';
+import { keepStoppedFiles } from '#app/lib/ai/model/stopped-files';
 import { createMemoryStore } from '#app/lib/store/memory';
 import type { Store } from '#app/lib/store/ports';
 import { modelOf, SAID } from '../../support/fake-providers/cases';
 import { createFakeChat } from '../../support/fake-providers/chat';
 import { asFetch, GOOD_KEY } from '../../support/fake-providers/fake';
+import { fakePacks } from '../model/fakes';
 import { channelTo, inTheCloud, memoryKeys } from './gate-fakes';
 
 const REQUEST: AskRequest = { purpose: 'test', system: 'You help.', messages: [{ role: 'user', content: 'Hallo' }], maxTokens: 500, thinking: 'off' };
@@ -40,7 +44,7 @@ function openPage({ store = createMemoryStore(), held = memoryKeys(), ports = {}
   const { openChannel, channels } = channelTo({ makeAdapter: inTheCloud, keysIn: () => held.store, send: asFetch(fake), ...ports });
   let lastId = 0;
   const layer = createModelLayer({
-    kv: store.kv,
+    kept: keepConnections(store.kv),
     live: store.live,
     linkGate: (connection) => linkGate({ connection, database: 'db', openChannel }),
     engines: { device: silent, browser: silent },
@@ -225,6 +229,93 @@ describe('the roles', () => {
     await page.connections.setRole('tutor', null);
     await pause(5);
     assert.equal(calls, after);
+  });
+});
+
+const FILE = 'gemma-4-E4B-it-web@3904d826';
+const OTHER_FILE = 'gemma-4-12B-it-gpu@c5906aeb';
+
+/** An engine of this page. 'models' is read at every call, so a test can take one away. */
+function engineWith(models: string[]): Desk {
+  const caps = startingCaps(dialectOf('device'));
+  return {
+    check: () => Promise.resolve(models.length === 0 ? { ok: false, problem: 'not-installed' } : { ok: true, account: null, models: models.map((id) => ({ id, name: 'Local', caps, capsFrom: 'default', price: null, priceFrom: 'free' })) }),
+    ask: ({ id }) => Promise.resolve({ ok: true, text: 'from ' + id, finish: 'stop', usage: { ...NO_USAGE, usd: 0, usdFrom: 'free' }, schemaLevel: null, model: id, ms: { first: 1, total: 2 } }),
+  };
+}
+
+describe('the engines of this page', () => {
+  it('are in the list while they can answer, and nobody has to add them', async () => {
+    const models = [FILE];
+    const page = openPage({ deps: { engines: { device: engineWith(models), browser: silent } } });
+    const seen = async () => (await page.connections.list()).map(({ id, provider, status }) => [id, provider, status]);
+    assert.deepEqual(await seen(), [['device', 'device', { state: 'ready', account: null, isKeyKept: false, models: 1 }]]);
+    models.push(OTHER_FILE);
+    assert.deepEqual(await seen(), [['device', 'device', { state: 'ready', account: null, isKeyKept: false, models: 2 }]]);
+    models.length = 0;
+    assert.deepEqual(await seen(), []);
+  });
+
+  it('answer in the next page too, without a check before', async () => {
+    const engines = { device: engineWith([FILE]), browser: silent };
+    const first = openPage({ deps: { engines } });
+    const { id } = await first.connections.add({ provider: 'device' });
+    const ref = { connectionId: id, model: FILE };
+    await first.connections.setRole('tutor', ref);
+    const second = openPage({ store: first.store, deps: { engines } });
+    const result = await second.port.ask(ref, REQUEST);
+    assert.equal(result.ok && result.text, 'from ' + FILE);
+    assert.equal((await second.port.info(ref))?.priceFrom, 'free');
+    assert.equal(second.channels.length, 0, 'a gate started for a model of this device');
+  });
+
+  it('are kept as soon as a role uses them, because the tutor reads the kept connections', async () => {
+    const page = openPage({ deps: { engines: { device: engineWith([FILE]), browser: silent } } });
+    const [device] = await page.connections.list();
+    assert.equal(await page.store.kv.get('aiConnections'), undefined);
+    await page.connections.setRole('tutor', { connectionId: device?.id ?? '', model: FILE });
+    assert.deepEqual((await page.store.kv.get('aiConnections'))?.map(({ id, provider }) => [id, provider]), [['device', 'device']]);
+    assert.equal((await page.connections.list()).length, 1);
+  });
+
+  it('say why they do not answer', async () => {
+    const ref = { connectionId: 'device', model: FILE };
+    assert.equal(await problemOf(openPage(), ref), 'not-installed');
+    const stopped: Desk = { ...silent, check: () => Promise.resolve({ ok: false, problem: 'device-failed' }) };
+    assert.equal(await problemOf(openPage({ deps: { engines: { device: stopped, browser: silent } } }), ref), 'device-failed');
+    // Another file is here, and not this one.
+    assert.equal(await problemOf(openPage({ deps: { engines: { device: engineWith([OTHER_FILE]), browser: silent } } }), ref), 'not-installed');
+  });
+});
+
+describe('a model file that broke twice', () => {
+  const LAPTOP = { tier: 'c', reason: 'laptop', webgpu: true, mobile: false, browserTranslator: false, isolated: false, cores: 16, memoryGB: 32, freeBytes: null, persisted: true } as const;
+
+  it('stays off, and its roles go to the other file', async () => {
+    const { kv } = createMemoryStore();
+    const kept = keepConnections(kv);
+    await kept.setRole('tutor', { connectionId: 'device', model: OTHER_FILE });
+    await kept.setRole('advanced', { connectionId: 'cloud', model: 'big' });
+    const stopped = keepStoppedFiles({ kept, packs: fakePacks(), capability: async () => LAPTOP });
+    await stopped.add('lm-gemma-4-12b-gpu');
+    assert.deepEqual(await stopped.list(), ['lm-gemma-4-12b-gpu']);
+    const roles = await kept.roles();
+    assert.equal(roles.tutor?.connectionId, 'device');
+    assert.notEqual(roles.tutor?.model, OTHER_FILE);
+    assert.deepEqual([roles.fast, roles.advanced], [null, { connectionId: 'cloud', model: 'big' }]);
+  });
+
+  it('keeps its roles when there is no other file', async () => {
+    const { kv } = createMemoryStore();
+    const kept = keepConnections(kv);
+    const ref = { connectionId: 'device', model: FILE };
+    await kept.setRole('tutor', ref);
+    await kv.set('aiDeviceModel', { chosen: 'lm-gemma-4-e4b-web', failed: [] });
+    const all = fakePacks();
+    const packs = { installed: async (id: string) => (id === 'lm-gemma-4-e4b-web' ? all.installed(id) : null) };
+    await keepStoppedFiles({ kept, packs, capability: async () => LAPTOP }).add('lm-gemma-4-e4b-web');
+    assert.deepEqual((await kept.roles()).tutor, ref);
+    assert.deepEqual(await kv.get('aiDeviceModel'), { chosen: 'lm-gemma-4-e4b-web', failed: ['lm-gemma-4-e4b-web'] });
   });
 });
 

@@ -42,6 +42,19 @@ describe('what is known about a model', () => {
     assert.deepEqual(about({ bundled, probe: { ...probe, thinkingOff: false } }).caps.effort, ['high']);
   });
 
+  it('says whether the model can stop thinking, as far as anybody knows', () => {
+    const thinks = (known: Partial<KnownModel>) => about(known).caps.alwaysThinks;
+    assert.equal(thinks({}), undefined);
+    assert.equal(thinks({ bundled }), false);
+    assert.equal(thinks({ bundled: { ...bundled, effort: [] } }), false);
+    assert.equal(thinks({ bundled: { ...bundled, effort: ['low', 'high'] } }), true);
+    // It thinks, and the list has no value to stop it with.
+    assert.equal(thinks({ bundled: { ...bundled, effort: null } }), true);
+    assert.equal(thinks({ bundled, listed: { ...listed, capsFrom: 'provider', caps: { ...listed.caps, alwaysThinks: true } } }), true);
+    assert.equal(thinks({ bundled, probe: { ...probe, thinkingOff: false } }), true);
+    assert.equal(thinks({ bundled: { ...bundled, effort: ['low'] }, probe }), false);
+  });
+
   it('is free at a local place, whatever a list says', () => {
     const info = about({ dialect: dialectOf('ollama'), place: 'this-computer', bundled });
     assert.deepEqual([info.price, info.priceFrom], [null, 'free']);

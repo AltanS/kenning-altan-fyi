@@ -4,7 +4,7 @@
  */
 import { LM_LOCK, type GenerateResult } from '#app/lib/ai/contracts';
 import { ModelError } from '#app/lib/ai/lm/errors';
-import type { ClientMessage, GenerateJob, ModelFiles, WorkerMessage } from '#app/lib/ai/lm/protocol';
+import type { ClientMessage, GenerateJob, LoadJob, WorkerMessage } from '#app/lib/ai/lm/protocol';
 import { PackFileMissing } from '#app/lib/packs/read';
 
 export interface LoadEvents {
@@ -13,7 +13,7 @@ export interface LoadEvents {
 }
 
 export interface LmRuntime {
-  load(files: ModelFiles, events: LoadEvents): Promise<void>;
+  load(job: LoadJob, events: LoadEvents): Promise<void>;
   /** Resolves only when the runtime is free again, also after an abort. */
   generate(job: GenerateJob, onToken: (chunk: string) => void, signal: AbortSignal): Promise<GenerateResult>;
 }
@@ -25,16 +25,19 @@ export interface WorkerPorts {
   post: (message: WorkerMessage) => void;
 }
 
+/** The browser needs a moment to free the lock of a worker that this tab has just ended for another file. */
+const LOCK_WAIT_MS = 2000;
+
 /** The lock stays until the worker ends, so ending the worker is the only release there is. */
 export function takeModelLock(locks: LockManager): Promise<boolean> {
   return new Promise((resolve, reject) => {
+    const signal = AbortSignal.timeout(LOCK_WAIT_MS);
     locks
-      .request(LM_LOCK, { ifAvailable: true }, (lock) => {
-        resolve(lock !== null);
-        if (lock === null) return Promise.resolve();
+      .request(LM_LOCK, { signal }, () => {
+        resolve(true);
         return new Promise<never>(() => {});
       })
-      .catch(reject);
+      .catch((error: Error) => (signal.aborted ? resolve(false) : reject(error)));
   });
 }
 
@@ -53,9 +56,9 @@ export function serveModel({ runtime, takeLock, post }: WorkerPorts): (message: 
   const running = new Map<number, AbortController>();
   let queue = Promise.resolve();
 
-  async function load(id: number, files: ModelFiles): Promise<void> {
+  async function load(id: number, job: LoadJob): Promise<void> {
     if (!(await takeLock())) throw new ModelError('other-tab', 'The model is open in another tab.');
-    await runtime.load(files, {
+    await runtime.load(job, {
       progress: (progress) => post({ type: 'progress', id, progress }),
       deviceLost: (message) => post({ type: 'device-lost', message }),
     });
@@ -89,7 +92,7 @@ export function serveModel({ runtime, takeLock, post }: WorkerPorts): (message: 
       return;
     }
     if (message.type === 'load') {
-      enqueue(message.id, () => load(message.id, message.files));
+      enqueue(message.id, () => load(message.id, message.job));
       return;
     }
     const controller = new AbortController();

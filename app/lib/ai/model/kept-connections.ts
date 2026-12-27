@@ -17,6 +17,11 @@ export interface KeptConnections {
   keepProbe: (ref: ModelRef, probe: Probe) => Promise<void>;
   stay: () => Promise<boolean>;
   setStay: (stay: boolean) => Promise<void>;
+  /** The pack ids of the model files that broke twice on this device. */
+  stoppedFiles: () => Promise<readonly string[]>;
+  stopFile: (packId: string) => Promise<void>;
+  /** Every role of one model file goes to another one. */
+  moveRoles: (models: { from: string; to: string }) => Promise<void>;
 }
 
 export function keepConnections(kv: Kv): KeptConnections {
@@ -35,6 +40,8 @@ export function keepConnections(kv: Kv): KeptConnections {
   const list = async (): Promise<Connection[]> => (await kv.get('aiConnections')) ?? [];
   const roles = async (): Promise<Roles> => (await kv.get('aiRoles')) ?? NO_ROLES;
   const probes = async (): Promise<KvValues['aiProbes']> => (await kv.get('aiProbes')) ?? {};
+
+  const deviceModel = async (): Promise<KvValues['aiDeviceModel']> => (await kv.get('aiDeviceModel')) ?? { chosen: null, failed: [] };
 
   async function dropRoles(connectionId: string): Promise<void> {
     const left = (ref: ModelRef | null): ModelRef | null => (ref?.connectionId === connectionId ? null : ref);
@@ -71,5 +78,17 @@ export function keepConnections(kv: Kv): KeptConnections {
     keepProbe: (ref, probe) => inTurn(async () => kv.set('aiProbes', { ...(await probes()), [modelKey(ref)]: probe })),
     stay: async () => (await kv.get('aiStay')) ?? true,
     setStay: (stay) => inTurn(() => kv.set('aiStay', stay)),
+    stoppedFiles: async () => (await deviceModel()).failed,
+    stopFile: (packId) =>
+      inTurn(async () => {
+        const { chosen, failed } = await deviceModel();
+        await kv.set('aiDeviceModel', { chosen, failed: [...new Set([...failed, packId])] });
+      }),
+    moveRoles: ({ from, to }) =>
+      inTurn(async () => {
+        const moved = (ref: ModelRef | null): ModelRef | null => (ref?.model === from ? { ...ref, model: to } : ref);
+        const { tutor, fast, advanced } = await roles();
+        await kv.set('aiRoles', { tutor: moved(tutor), fast: moved(fast), advanced: moved(advanced) });
+      }),
   };
 }
