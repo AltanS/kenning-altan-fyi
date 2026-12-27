@@ -55,7 +55,7 @@ export function AfterAnswer({
   return (
     <div>
       {kind === 'not-checked' && <p className="mt-5 font-semibold">{t('judge')}</p>}
-      <ActionRow>
+      <ActionRow className={kind === 'not-checked' ? 'mt-3' : undefined}>
         {kind === 'not-checked' ?
           <>
             <Button ref={mainRef} type="button" className={MAIN_ACTION} onClick={() => onJudge(true)}>

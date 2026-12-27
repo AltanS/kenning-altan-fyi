@@ -80,7 +80,10 @@ export function weekEntries({ topics }: Pick<Week, 'topics'>): Entry[] {
   });
 }
 
-export type WeekFacts = Record<'count' | 'minutes', number>;
+export interface WeekFacts {
+  count: number;
+  minutes: number;
+}
 
 export function weekFacts({ topics }: Pick<Week, 'topics'>): WeekFacts {
   const steps = topics.flatMap((topic) =>

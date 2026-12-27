@@ -5,6 +5,7 @@ import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
 
 import { whoOf } from '#app/components/model/model-line';
+import { useLiveModel } from '#app/components/model/use-live-model';
 import type { Lang } from '#app/lib/lang';
 import { resolveAnswerMode } from '#app/lib/tutor/exercise/answer-mode';
 import { unitsOf, type LanguageContent } from '../content/language-content';
@@ -16,7 +17,6 @@ import { reasonText } from '../text/reason-text';
 import { SentenceAuthors } from '../text/sentence-authors';
 import { UncheckedLook } from '../tutor/after-miss';
 import type { MissAnchor } from '../tutor/use-second-look';
-import { useTutorModel } from '../tutor/use-tutor-model';
 import { TextButton } from '../ui/text-link';
 import { TopicStep } from '../week/topic-step';
 import { AfterAnswer } from './after-answer';
@@ -104,7 +104,7 @@ export function CurrentLine({ session, entry, started, setup: learner }: Current
   const setup = setupForCourse(learner, own);
 
   // Read with the line and not with its verdict, so that nothing moves under the answer.
-  const { model } = useTutorModel();
+  const model = useLiveModel();
   const takeOut = useOwnTakeOut({ own, task, hide: act.hideExercise });
   const isUnchecked = shown?.kind === 'not-checked' && task.kind === 'exercise';
   const readBack = useReadBack({ text: isUnchecked ? shown.feedback.given : null, from: lang, to: setup.glossLang });

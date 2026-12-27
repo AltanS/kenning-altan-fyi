@@ -3,10 +3,11 @@ import { Lightbulb } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { Button } from '#app/components/ui/button';
+import { cn } from '#app/lib/utils';
 
 /** The buttons of a line. They stand under it and never stick to the screen: there they would lie over the letter keys. */
-export function ActionRow({ children }: { children: ReactNode }) {
-  return <div className="mt-7 flex flex-wrap gap-2 pb-2">{children}</div>;
+export function ActionRow({ className, children }: { className?: string; children: ReactNode }) {
+  return <div className={cn('mt-7 flex flex-wrap gap-2 pb-2', className)}>{children}</div>;
 }
 
 /** The one filled button of a line. It takes the free width on a phone. The margin keeps it out from under the bar. */

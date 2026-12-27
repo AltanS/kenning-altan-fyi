@@ -7,11 +7,9 @@ import { Button } from '#app/components/ui/button';
 import type { Lang } from '#app/lib/lang';
 import { reportError } from '#app/lib/report-error';
 import { useStore } from '#app/lib/store/use-live';
-import { cn } from '#app/lib/utils';
 import type { LanguageContent } from '../content/language-content';
 import type { LearnerSetup } from '../learner/learner-setup';
 import { ownCourseOf, setupForCourse } from '../own/own-courses';
-import { titleFace } from '../own/title-face';
 import type { WrittenLine } from '../session/written-line';
 import { useMakeCourse } from '../tutor/use-make-course';
 import { Section } from '../ui/section';
@@ -31,7 +29,7 @@ function ResultList({ results, content, setup }: ResultListProps) {
         const { explainIn } = setupForCourse(setup, ownCourseOf(content.own, unit));
         return (
           <li key={unit.id} className="flex items-baseline justify-between gap-4 border-b py-3.5">
-            <span lang={explainIn} className={cn('min-w-0 font-semibold', titleFace(unit.id))}>
+            <span lang={explainIn} className="min-w-0 font-semibold">
               {unit.title[explainIn]}
             </span>
             <span className="shrink-0 text-sm text-muted-foreground tabular-nums">

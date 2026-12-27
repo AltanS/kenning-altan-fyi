@@ -11,7 +11,8 @@ import { Button } from '#app/components/ui/button';
 import { shownProblem } from './talk-problem';
 import type { Better, TalkEndActions } from './use-talk-end';
 
-const LINK = 'inline-flex min-h-11 items-center text-sm text-brand-ink underline underline-offset-4 hover:no-underline';
+export const TALK_LINK =
+  'inline-flex min-h-11 items-center text-sm text-brand-ink underline underline-offset-4 hover:no-underline';
 
 /** "Keep the talk", and in its place the way to the note. */
 export function KeepTalk({ actions }: { actions: Pick<TalkEndActions, 'keptId' | 'keepTalk'> }) {
@@ -30,7 +31,7 @@ export function KeepTalk({ actions }: { actions: Pick<TalkEndActions, 'keptId' |
         <Check aria-hidden="true" className="size-4 text-success" />
         {t('talk.kept')}
       </output>
-      <Link to={`/notes/${encodeURIComponent(keptId)}`} className={LINK}>
+      <Link to={`/notes/${encodeURIComponent(keptId)}`} className={TALK_LINK}>
         {t('ask.open')}
       </Link>
     </span>

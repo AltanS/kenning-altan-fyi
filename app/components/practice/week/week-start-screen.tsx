@@ -3,15 +3,13 @@ import { useTranslation } from 'react-i18next';
 import { Navigate } from 'react-router';
 
 import { Link } from '#app/components/link';
+import { useLiveModel } from '#app/components/model/use-live-model';
 import { Button } from '#app/components/ui/button';
-import { cn } from '#app/lib/utils';
 import type { LanguageContent } from '../content/language-content';
 import { useLanguageContent } from '../content/use-language-content';
 import type { LearnerSetup } from '../learner/learner-setup';
 import { useLearner } from '../learner/use-learner';
 import { ownCourseOf, setupForCourse } from '../own/own-courses';
-import { titleFace } from '../own/title-face';
-import { useTutorModel } from '../tutor/use-tutor-model';
 import { ContentLoading } from '../ui/content-loading';
 import { PageTitle } from '../ui/page-title';
 import { WEEK_SESSION_PATH } from './paths';
@@ -29,6 +27,7 @@ interface WeekStartProps {
 function WeekStart({ page, content, setup, hasModel }: WeekStartProps) {
   const { t } = useTranslation(['tutor', 'talk']);
   const { topics, week, own } = page;
+  const { count, minutes } = weekFacts(page);
   return (
     <>
       <PageTitle backTo="/practice" backLabel={t('talk:back')}>
@@ -42,7 +41,7 @@ function WeekStart({ page, content, setup, hasModel }: WeekStartProps) {
             <li key={unit.id} className="grid grid-cols-[1.75rem_1fr] border-b py-3.5">
               <span className="text-sm leading-6 text-muted-foreground tabular-nums">{index + 1}</span>
               <div className="min-w-0">
-                <p lang={explainIn} className={cn('font-semibold', titleFace(unit.id))}>
+                <p lang={explainIn} className="font-semibold">
                   {unit.title[explainIn]}
                 </p>
                 <p className="mt-0.5 text-sm text-muted-foreground">{t('week.missed', { count: misses })}</p>
@@ -56,7 +55,7 @@ function WeekStart({ page, content, setup, hasModel }: WeekStartProps) {
         <Button asChild className="h-11 min-w-36 px-4 max-sm:w-full">
           <Link to={WEEK_SESSION_PATH}>{t('week.start')}</Link>
         </Button>
-        <span className="text-sm text-muted-foreground tabular-nums">{t('week.facts', weekFacts(page))}</span>
+        <span className="text-sm text-muted-foreground tabular-nums">{t('week.facts', { count, minutes })}</span>
       </div>
     </>
   );
@@ -64,7 +63,7 @@ function WeekStart({ page, content, setup, hasModel }: WeekStartProps) {
 
 function WeekIn({ content, setup }: { content: LanguageContent; setup: LearnerSetup }) {
   const page = useWeek(content, null);
-  const { model } = useTutorModel();
+  const model = useLiveModel();
   if (page === undefined || model === undefined) return <ContentLoading />;
   // An old address, or a week without enough misses.
   if (page === null) return <Navigate to="/practice" replace />;

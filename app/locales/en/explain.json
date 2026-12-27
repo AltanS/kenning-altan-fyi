@@ -15,7 +15,6 @@
   "offerNo": "No, thank you",
   "secondLabel": "A second translation",
   "talkTitle": "Talk with {{name}}",
-  "talkBody": "You write your own lines. On-device AI plays {{name}}. It can say odd things, and it does not check your language.",
   "talkStart": "Start the talk",
   "talkWritten": "Do the written dialogue instead",
   "talkLoading": "Starting the model...",
