@@ -9,17 +9,16 @@ import 'fake-indexeddb/auto';
 import { beforeEach, describe, it, mock } from 'node:test';
 import assert from 'node:assert/strict';
 
+import type { Goodbye } from '#app/lib/shell/farewell';
 import { list } from './fixtures';
-import { installLocalStorage } from '../sync/browser';
+import { installDocument, installLocalStorage } from '../sync/browser';
 import { FakeServer } from '../sync/fake-server';
 
 mock.module('#app/services/session.server', { namedExports: { destroyUserSession: () => Promise.resolve('cookie=') } });
 const reported: unknown[] = [];
 mock.module('#app/lib/report-error', { namedExports: { reportError: (cause: unknown) => void reported.push(cause) } });
-const toasts: string[] = [];
-mock.module('#app/lib/shell/late-toast', {
-  namedExports: { withToast: (show: (toast: { error: (text: string) => void }) => void) => show({ error: (text) => void toasts.push(text) }) },
-});
+const farewells: Goodbye[] = [];
+mock.module('#app/lib/shell/farewell', { namedExports: { sayFarewell: (goodbye: Goodbye) => void farewells.push(goodbye) } });
 
 const { clientAction } = await import('#app/routes/sign-out');
 const { needsSecondYes } = await import('#app/components/account/sign-out');
@@ -40,7 +39,8 @@ beforeEach(async () => {
   server = new FakeServer();
   globalThis.fetch = server.fetch;
   reported.length = 0;
-  toasts.length = 0;
+  farewells.length = 0;
+  installDocument('app');
   replaceSignedInHint(ME);
   setSyncSession({ userId: ME });
   await emptyDatabaseOf(OPEN_DATABASE);
@@ -66,7 +66,8 @@ describe('a sign-out with the box', () => {
     assert.equal(await lists(), 0);
     assert.deepEqual(server.live(ME), ['lists/a']);
     assert.deepEqual([await store.device.owner(), readDeviceAccount(), server.cookieUser], [null, null, null]);
-    assert.deepEqual([reported, toasts], [[], []]);
+    assert.deepEqual(reported, []);
+    assert.deepEqual(farewells, [{ farewell: 'signed-out-words-deleted', isNewDocument: true }]);
   });
 
   it('deletes them at once without a network, and the cookie goes later', async () => {
@@ -81,7 +82,14 @@ describe('a sign-out with the box', () => {
     assert.deepEqual(await signOut(box(0)), { to: '/settings#data', isNewDocument: false });
     assert.equal(await lists(), 1);
     assert.deepEqual([readSignedInHint(), readDeviceAccount()?.userId], [null, ME], 'the reader is signed out all the same');
-    assert.equal(toasts.length, 1);
+    assert.deepEqual(farewells, [{ farewell: 'signed-out-words-still-here', isNewDocument: false }]);
+  });
+
+  it('leads there from the account page too, with a new document, because the router drops the section on that way', async () => {
+    installDocument('server');
+    server.intercept = () => 'no-network';
+    assert.deepEqual(await signOut(box(0)), { to: '/settings#data', isNewDocument: true });
+    assert.deepEqual(farewells, [{ farewell: 'signed-out-words-still-here', isNewDocument: true }]);
   });
 
   it('does not touch the words of somebody else that the page still shows', async () => {
@@ -103,8 +111,15 @@ describe('a sign-out that deletes nothing', () => {
       assert.deepEqual(await signOut(fields), { to: '/', isNewDocument: false });
       assert.equal(await lists(), 1);
       assert.equal(readDeviceAccount()?.userId, ME);
+      assert.deepEqual(farewells, [{ farewell: 'signed-out', isNewDocument: false }]);
     });
   }
+
+  it('says so on the next page when it started on the account page', async () => {
+    installDocument('server');
+    assert.deepEqual(await signOut({ words: 'keep' }), { to: '/', isNewDocument: true });
+    assert.deepEqual(farewells, [{ farewell: 'signed-out', isNewDocument: true }]);
+  });
 });
 
 describe('the second question', () => {

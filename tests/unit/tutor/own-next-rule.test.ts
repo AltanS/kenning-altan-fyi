@@ -6,10 +6,10 @@ import type { OwnCourse } from '#app/lib/own-course/format';
 import { ownUnitId, toUnit } from '#app/lib/own-course/to-unit';
 import type { LanguageProfile, PersonProfile } from '#app/lib/store/ports';
 import { createPlanner } from '#app/lib/tutor/today/create-planner';
-import { settingsOf } from '#app/lib/tutor/today/started-plan';
+import { passRef } from '#app/lib/tutor/today/day-facts';
 import { DAY_MS, learningDay, skillKey, type CoursePack, type ReviewEvent, type Today, type Unit } from '#app/lib/tutor/types';
 import { aCourse, aPart, COURSE_ID } from '../own-course/courses';
-import { answer } from './events';
+import { answer, mark } from './events';
 import { fakeStore } from './store-fake';
 
 const NOW = Date.UTC(2026, 11, 26, 12);
@@ -135,6 +135,7 @@ describe('one new rule a day', () => {
     const begun = answer({ id: 't', itemKey: ownKey('p1'), day: TODAY, at: NOW - 1000 });
     const today = await planOf({ source: 'course', events: [...practised(ourKey(1), 4, 1), begun], courses: [] });
     assert.ok(today.full.steps.every((step) => step.itemKey !== ownKey('p1')), 'nothing is asked of a course that is gone');
+    assert.deepEqual(newRules(today), [], 'and no second new rule comes in its place');
   });
 
   it('is the same on a second device after the first answers of the day', async () => {
@@ -146,19 +147,18 @@ describe('one new rule a day', () => {
   });
 });
 
-describe('a started plan and a new version of the course', () => {
-  it('goes on without the exercise that was taken out', async () => {
+describe('a plan that was begun, and a new version of the course', () => {
+  it('goes on without the exercise that was taken out, and with another one of the part', async () => {
     const events = practised(ownKey('p1'), 4, 1);
     const [first, ...others] = (await planOf({ events })).full.steps;
     assert.ok(first?.kind === 'rule');
     const [out] = others.flatMap((step) => (step.kind === 'exercise' ? [step.exerciseId] : []));
     assert.ok(out !== undefined);
-    const rest = others.map((step) => ({ step, isRepeat: false, wordKey: null }));
-    const startedPlan = { day: TODAY, lang: 'tr' as const, settings: settingsOf(profile('own')), mode: 'normal' as const, done: 1, rest };
+    const read = mark({ id: 'read', itemKey: first.itemKey, day: TODAY, kind: 'void', ref: passRef('rule') });
     const itemId = out.split(':').at(-1);
     const parts = gossip.parts.map((part) => ({ ...part, items: part.items.filter((item) => item.id !== itemId) }));
     const planner = createPlanner({
-      store: fakeStore({ events, profile: [person, profile('own')], kv: { startedPlan } }),
+      store: fakeStore({ events: [...events, read], profile: [person, profile('own')] }),
       buildTime: NOW - DAY_MS,
       course: async () => pack,
       ownParts: async () => {
@@ -171,6 +171,7 @@ describe('a started plan and a new version of the course', () => {
     });
     const today = await planner.planToday(NOW);
     assert.equal(today.resumed?.done, 1);
-    assert.equal(today.full.steps.length, others.length - 1);
+    assert.ok(today.full.steps.every((step) => step.kind !== 'exercise' || step.exerciseId !== out));
+    assert.equal(today.full.steps.length, others.length);
   });
 });

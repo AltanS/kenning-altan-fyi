@@ -13,7 +13,6 @@ import type { LanguageProfile, PersonProfile, Store } from '#app/lib/store/ports
 import { unitIdOfKey } from '#app/lib/tutor/plan/item-key';
 import { foldCard } from '#app/lib/tutor/schedule/fold';
 import { createPlanner } from '#app/lib/tutor/today/create-planner';
-import { settingsOf } from '#app/lib/tutor/today/started-plan';
 import { DAY_MS, learningDay, OWN_SENTENCES, skillKey, type AnswerEvent, type CoursePack, type Today } from '#app/lib/tutor/types';
 import { NOW } from '../store/fixtures';
 import { answer } from '../tutor/events';
@@ -176,9 +175,9 @@ describe('a course that is removed', () => {
   it('ends the plan that the learner had started with it, and the rest of the day is planned new', async () => {
     await shelf.save({ course: withParts(1, 'p1', 'p2'), origin: { from: 'made' } });
     await answered(answerTo('p1', { daysAgo: 9 }));
-    const { full } = await planToday();
-    const rest = full.steps.map((step) => ({ step, isRepeat: false, wordKey: null }));
-    await store.kv.set('startedPlan', { day: TODAY, lang: 'tr', settings: settingsOf(profile), mode: full.mode, done: 1, rest });
+    const [first] = (await planToday()).full.steps;
+    assert.ok(first?.kind === 'exercise');
+    await answered(answerTo('p1', { daysAgo: 0, exerciseId: first.exerciseId }));
     assert.deepEqual((await planToday()).resumed?.done, 1);
 
     await shelf.remove(COURSE_ID);

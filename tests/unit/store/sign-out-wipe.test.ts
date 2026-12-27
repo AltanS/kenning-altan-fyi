@@ -13,7 +13,7 @@ import { beforeEach, describe, it, mock } from 'node:test';
 import assert from 'node:assert/strict';
 
 import { list } from './fixtures';
-import { installLocalStorage } from '../sync/browser';
+import { installDocument, installLocalStorage } from '../sync/browser';
 import { FakeServer, json, type Interceptor } from '../sync/fake-server';
 
 mock.module('#app/services/session.server', { namedExports: { destroyUserSession: () => Promise.resolve('cookie=') } });
@@ -32,6 +32,7 @@ let edits = 0;
 
 beforeEach(async () => {
   installLocalStorage();
+  installDocument('app');
   server = new FakeServer();
   globalThis.fetch = server.fetch;
   reported.length = 0;

@@ -1,5 +1,5 @@
 /** Which packs Settings lists, and what each state shows. */
-import type { Lang } from '#app/lib/lang';
+import { LANGS, type Lang } from '#app/lib/lang';
 import type { PackEntry, PackManifest, PackState } from '#app/lib/packs/manifest';
 
 /** The language model has its own block (ModelSettingsSlot): its pack and its runtimes are not listed here. */
@@ -14,14 +14,30 @@ export interface ReaderLanguages {
   own: Lang;
 }
 
-function isOwn(pack: PackEntry, { learning, own }: ReaderLanguages): boolean {
-  if (pack.pair !== undefined) {
-    const { from, to } = pack.pair;
-    if (learning === null) return from === own || to === own;
-    return (from === learning && to === own) || (from === own && to === learning);
-  }
-  if (pack.lang !== undefined) return pack.lang === learning;
+type Pair = NonNullable<PackEntry['pair']>;
+
+function isOwnPair({ from, to }: Pair, { learning, own }: ReaderLanguages): boolean {
+  if (learning === null) return from === own || to === own;
+  return (from === learning && to === own) || (from === own && to === learning);
+}
+
+function isOwn(pack: PackEntry, reader: ReaderLanguages): boolean {
+  if (pack.pair !== undefined) return isOwnPair(pack.pair, reader);
+  if (pack.lang !== undefined) return pack.lang === reader.learning;
   return true;
+}
+
+/** Every translation pack goes to English or comes from it. */
+const PAIRS: Pair[] = LANGS.filter((lang) => lang !== 'en').flatMap((lang) => [
+  { from: lang, to: 'en' },
+  { from: 'en', to: lang },
+]);
+
+/** How many rows the reader's own list will have, before the manifest is there. Right for a full manifest and nothing on the device. */
+export function usualRows(reader: ReaderLanguages): number {
+  const pairs = PAIRS.filter((pair) => isOwnPair(pair, reader)).length;
+  // The words and the engine. A learned language brings its course and its sentences.
+  return pairs + (reader.learning === null ? 2 : 4);
 }
 
 /** The order a reader thinks in: their pairs, from the learned language first, then words, course, sentences and the engine. */

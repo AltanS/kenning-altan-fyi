@@ -76,10 +76,20 @@ export function fakePacks(options: { ready?: string[]; states?: Map<string, Pack
 
 type Answer = (request: BergamotRequest) => BergamotReply | null;
 
+/** What one engine takes for a direction, in millions of bytes, as measured with the real files. */
+const HEAP_MB = new Map([['tr-en', 136], ['en-tr', 134], ['de-en', 206], ['es-en', 205], ['en-de', 205], ['en-es', 205]]);
+
+/** The measured size for a direction next to English, and the largest measured one for two. */
+export function heapOf(route: BergamotRequest['route']): number {
+  const [first] = route;
+  return (route.length > 1 ? 304 : (HEAP_MB.get(first?.direction ?? '') ?? 205)) * 1_000_000;
+}
+
 /** Answers with the target language around the text, and an English middle step for two directions. */
 export const echo: Answer = ({ id, route, text }) => ({
   id,
   ok: true,
+  heapBytes: heapOf(route),
   text: `${route.at(-1)?.to}(${text})`,
   via: route.length > 1 ? `en(${text})` : null,
 });

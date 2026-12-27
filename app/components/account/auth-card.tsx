@@ -15,7 +15,7 @@
  * why the file has no `useTranslation` call anywhere in it.
  */
 import type { ReactNode } from 'react';
-import { ArrowRight, TriangleAlert } from 'lucide-react';
+import { ArrowRight, Check, TriangleAlert } from 'lucide-react';
 
 import { Link } from '#app/components/link';
 import { H1, H2 } from '#app/components/typography';
@@ -145,5 +145,15 @@ export function AuthNotice({ children }: { children: ReactNode }) {
       <TriangleAlert className="mt-0.5 size-4 shrink-0 text-warning" aria-hidden="true" />
       <span className="min-w-0 flex-1">{children}</span>
     </p>
+  );
+}
+
+/** The other end of a submit: it worked. An `<output>`, so a screen reader says it without breaking in. */
+export function AuthConfirmation({ children }: { children: ReactNode }) {
+  return (
+    <output className="flex gap-3 rounded-lg border p-4 text-sm">
+      <Check className="mt-0.5 size-4 shrink-0 text-success" aria-hidden="true" />
+      <span className="min-w-0 flex-1">{children}</span>
+    </output>
   );
 }

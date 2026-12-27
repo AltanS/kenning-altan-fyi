@@ -1,4 +1,6 @@
 /** The events a session writes. None of them holds what the learner typed. */
+import type { Lang } from '#app/lib/lang';
+import { passRef, roundKey } from '#app/lib/tutor/today/day-facts';
 import { rateAnswer } from '#app/lib/tutor/schedule/rate';
 import type { AnswerEvent, MarkEvent, Rating, Verdict } from '#app/lib/tutor/types';
 import { recordKeyOf, type Entry } from './task';
@@ -54,4 +56,25 @@ export function markEvent(
   { day, deviceId, now }: EventPlace,
 ): MarkEvent {
   return { kind, id: crypto.randomUUID(), itemKey, ref, at: now, day, deviceId };
+}
+
+interface LineInput {
+  entry: Entry;
+  lang: Lang;
+  /** True for the first line of a short session. */
+  startsShort: boolean;
+  /** True for the first line of a round after the day was done. */
+  startsMore: boolean;
+}
+
+/**
+ * What a session writes besides answers, so that the other device sees the same day: that a card without a question
+ * was read, and, with the first line of a round, what kind of round it is.
+ */
+export function passEvents({ entry, lang, startsShort, startsMore }: LineInput, place: EventPlace): MarkEvent[] {
+  const pass = (ref: string, itemKey: string): MarkEvent => markEvent({ kind: 'void', itemKey, ref }, place);
+  const round = [...(startsMore ? [pass(passRef('more'), roundKey(lang))] : []), ...(startsShort ? [pass(passRef('short'), roundKey(lang))] : [])];
+  const { task, step } = entry;
+  if (step === null || (task.kind !== 'meet' && task.kind !== 'rule')) return round;
+  return [...round, pass(passRef(task.kind === 'meet' ? 'meet-word' : 'rule'), step.itemKey)];
 }

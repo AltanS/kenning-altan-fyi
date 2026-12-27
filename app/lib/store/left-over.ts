@@ -18,7 +18,7 @@ import { MAKER_KEYS } from './maker-keys';
 import { addEvents, mergeRows } from './merge-rows';
 import { readOwner } from './owner';
 import type { RowCollection, StampRef } from './ports';
-import { wordOf } from './reader-counts';
+import { countForReader, type ReaderCounts } from './reader-counts';
 import { fileTablesOf } from './restore';
 import { refoldCard } from './review-log';
 import {
@@ -28,7 +28,6 @@ import {
   ROW_COLLECTIONS,
   secondsOf,
   toEvent,
-  toStoredList,
   UNSENT,
   type AnyRow,
   type LiveRow,
@@ -62,34 +61,27 @@ export async function letGo(db: KenningDb): Promise<void> {
 }
 
 /** What the reader is told about a database that is left over. */
-export interface Remains {
-  /** Different words that were looked up, saved or practised. */
-  words: number;
-  /** False also when there is no word: notes and lists can stand alone. */
+export interface Remains extends ReaderCounts {
+  /** False also when nothing is counted: practice can hold more than answers. */
   isEmpty: boolean;
   leftBy: readonly number[];
 }
 
+/** Every device has a profile, and it is nothing that somebody would miss. */
+const MISSED = ROW_COLLECTIONS.filter((name) => name !== 'profile');
+
 export async function readRemains(db: KenningDb): Promise<Remains> {
-  const [history, favorites, listItems, items, lists, notes, documents, answers, record] = await Promise.all([
-    db.rows('history').toArray(),
-    db.rows('favorites').toArray(),
-    db.rows('listItems').toArray(),
-    db.rows('items').toArray(),
-    db.rows('lists').toArray(),
-    db.rows('notes').toArray(),
-    db.rows('documents').toArray(),
-    db.reviews.count(),
+  const [events, record, ...tables] = await Promise.all([
+    db.reviews.toArray(),
     db.kv.get('leftOver'),
+    ...MISSED.map(async (collection) => (await db.synced(collection).toArray()).filter((row) => isLive(row)).map((row) => ({ collection, row }))),
   ]);
-  const pages = toStoredList(history);
-  const pageIds = new Set(pages.map(({ id }) => id));
-  // "Haus" on a page and "ev" in practice are one word to the reader, who typed only one.
-  const alone = toStoredList(items).filter(({ entryId }) => entryId === null || !pageIds.has(entryId));
-  const rows = [...pages, ...toStoredList(favorites), ...toStoredList(listItems), ...alone];
-  const words = new Set(rows.map((row) => wordOf(row))).size;
-  const others = toStoredList(lists).length + toStoredList(notes).length + toStoredList(documents).length + answers;
-  return { words, isEmpty: words + others === 0, leftBy: parseKv('leftOver', record?.value)?.leftBy ?? [] };
+  const rows = tables.flat();
+  return {
+    ...countForReader({ rows, events }),
+    isEmpty: rows.length + events.length === 0,
+    leftBy: parseKv('leftOver', record?.value)?.leftBy ?? [],
+  };
 }
 
 /** This account was asked, and leaves them. It is not asked again. */

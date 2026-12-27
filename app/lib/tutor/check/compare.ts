@@ -1,6 +1,7 @@
 import type { Lang } from '#app/lib/lang';
 import { baseLetters, hasTurkishKeyboard, isAllCapitals, joinedLetters, normalise, readings, unmarked } from '#app/lib/tutor/check/normalise';
 import { spellDigits } from '#app/lib/tutor/check/numbers';
+import { stemLength } from '#app/lib/tutor/check/stem';
 import { isSwappedEi } from '#app/lib/tutor/check/spelling';
 import { isFingerSlip, isOneTypo } from '#app/lib/tutor/check/typo';
 import { isWrongPair } from '#app/lib/tutor/check/word-pairs';
@@ -14,28 +15,37 @@ export interface CompareOptions {
   /** For a whole sentence: only a slip of the fingers passes, else the answer is "not sure". */
   onlyFingerSlips?: boolean;
   knownForms: ReadonlySet<string>;
+  /** The dictionary form behind the key, and the test for one. They say where a word's ending begins, see stem.ts. */
+  base?: string | null;
+  isBaseForm?: (word: string) => boolean;
 }
 
 export interface Match {
   slip: Slip | null;
 }
 
+interface LeftOff {
+  letter: string;
+  /** Its place in the word without apostrophes and hyphens. */
+  at: number;
+}
+
 /**
  * The marked letters that were left off, when that is all that differs. null for any other difference,
  * a mark that was added included: "u" for "ü" is a keyboard, "ü" for "u" is another word.
  */
-function leftOffMarks({ word, raw, lang }: { word: string; raw: string; lang: Lang }): string[] | null {
+function leftOffMarks({ word, raw, lang }: { word: string; raw: string; lang: Lang }): LeftOff[] | null {
   const typed = unmarked(word, lang);
   const base = unmarked(baseLetters(raw, lang), lang);
   const full = unmarked(normalise(raw, lang), lang);
   if (typed.length !== full.length || full.length !== base.length) return typed === base ? [] : null;
-  const leftOff: string[] = [];
+  const leftOff: LeftOff[] = [];
   for (const [index, letter] of [...typed].entries()) {
     const want = full[index] ?? '';
     // A first "ı" for "i" is the capital "I" of another keyboard, written small.
     if (letter === want || (index === 0 && lang === 'tr' && letter === 'ı' && want === 'i')) continue;
     if (letter !== base[index]) return null;
-    leftOff.push(want);
+    leftOff.push({ letter: want, at: index });
   }
   return leftOff;
 }
@@ -44,9 +54,29 @@ function leftOffMarks({ word, raw, lang }: { word: string; raw: string; lang: La
  * True when the learner had the key for a mark that is missing: a Turkish keyboard has them all, and a
  * typed "ö", "ü" or "ç" proves that letter.
  */
-function couldType({ letter, typed, lang }: { letter: string; typed: string; lang: Lang }): boolean {
+export function couldType({ letter, typed, lang }: { letter: string; typed: string; lang: Lang }): boolean {
   if (lang !== 'tr') return false;
   return hasTurkishKeyboard(typed) || ('öüç'.includes(letter) && typed.toLocaleLowerCase('tr').includes(letter));
+}
+
+interface MarksInput {
+  word: string;
+  raw: string;
+  typed: string;
+  leftOff: readonly LeftOff[];
+  options: CompareOptions;
+}
+
+/**
+ * Whether the marks that a word lacks are a matter of spelling. Where the learner had no key they always are. With
+ * the key they are inside the stem, unless the bare form is another word, and in an ending they are the grammar.
+ */
+function isSpellingOnly({ word, raw, typed, leftOff, options }: MarksInput): boolean {
+  const { lang, base = null, isBaseForm, knownForms } = options;
+  const proven = leftOff.filter(({ letter }) => couldType({ letter, typed, lang }));
+  if (proven.length === 0) return true;
+  const stem = stemLength({ word: raw, base, isBaseForm, lang });
+  return !knownForms.has(word) && proven.every(({ at }) => at < stem);
 }
 
 interface WordsInput {
@@ -71,7 +101,8 @@ function compareWords({ typed, given, key, options }: WordsInput): Match | null 
   const marks = pairs.map(({ word, raw }) => leftOffMarks({ word, raw, lang }));
   // A left-off mark is judged before the word list: that the bare form is a word too makes it no miss.
   if (marks.every((leftOff) => leftOff !== null)) {
-    return marks.flat().some((letter) => couldType({ letter, typed, lang })) ? null : { slip: 'letter' };
+    const isSpelling = pairs.every(({ word, raw }, index) => isSpellingOnly({ word, raw, typed, leftOff: marks[index] ?? [], options }));
+    return isSpelling ? { slip: 'letter' } : null;
   }
   // A typo that makes another real word is no typo.
   if (pairs.some(({ word }) => knownForms.has(word))) return null;

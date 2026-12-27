@@ -5,18 +5,19 @@ import { toast } from 'sonner';
 import { Link } from '#app/components/link';
 import { TextButton } from '#app/components/page/text-button';
 import { useAttempt } from '#app/components/page/use-attempt';
+import { planHeadline } from '#app/components/practice/text/plan-headline';
 import { Button } from '#app/components/ui/button';
 import { usePageServices } from '#app/lib/page/services';
-import { readStripFacts, stripOf, type Strip } from '#app/lib/page/strip';
+import { readStripFacts, stripOf } from '#app/lib/page/strip';
 import { reportError } from '#app/lib/report-error';
 import { useLive, useStore } from '#app/lib/store/use-live';
-import { learningDay } from '#app/lib/tutor/types';
+import { learningDay, type Today } from '#app/lib/tutor/types';
 
-/** The strip for now. The plan is made again when a word, an answer or a setting changes. */
-function useStrip(): Strip | null {
+/** The plan for the strip, null for no strip. It is made again when a word, an answer or a setting changes. */
+function useStrip(): Today | null {
   const store = useStore();
   const { planToday } = usePageServices();
-  const [strip, setStrip] = useState<Strip | null>(null);
+  const [strip, setStrip] = useState<Today | null>(null);
   const known = useLive(
     useCallback(() => readStripFacts(store, learningDay(Date.now())), [store]),
     null,
@@ -40,28 +41,37 @@ function useStrip(): Strip | null {
   return strip;
 }
 
-/** One line that says practice is ready. No streak and no red number: "Not today" is a full answer. */
+/** The buttons go under the text when both do not fit in one line. They are never pushed off the screen. */
+export function StripRow({ today, onHide }: { today: Today; onHide: () => void }) {
+  const { t, i18n } = useTranslation('practice');
+  const { title, minutes } = planHeadline({ today, uiLanguage: i18n.language, t });
+  return (
+    <div className="flex flex-wrap items-center gap-x-3 border-y border-brand-ink py-3">
+      <p className="min-w-0 grow">
+        <b className="text-[1.0625rem] font-semibold tabular-nums">{title}</b>{' '}
+        <span className="text-sm text-muted-foreground">{minutes}</span>
+      </p>
+      <div className="ml-auto flex items-center gap-x-3">
+        <TextButton onClick={onHide}>{t('notToday')}</TextButton>
+        <Button asChild variant="outline" className="h-11 px-4">
+          <Link to="/practice/session">{t('start')}</Link>
+        </Button>
+      </div>
+    </div>
+  );
+}
+
+/** Says what practice holds today. No streak and no red number: "Not today" is a full answer. */
 export function PracticeStrip() {
   const { t } = useTranslation('practice');
   const store = useStore();
   const attempt = useAttempt();
-  const strip = useStrip();
-  if (strip === null) return null;
+  const today = useStrip();
+  if (today === null) return null;
 
   const hide = async (): Promise<void> => {
     await store.kv.set('stripHiddenDay', learningDay(Date.now()));
     toast(t('notTodayToast'));
   };
-  return (
-    <div className="flex flex-wrap items-center gap-x-3 border-y border-brand-ink py-3">
-      <p className="min-w-0 flex-1">
-        <b className="text-[1.0625rem] font-semibold tabular-nums">{t('readyCount', { count: strip.steps })}</b>{' '}
-        <span className="text-sm text-muted-foreground">{t('about', { count: strip.minutes })}</span>
-      </p>
-      <TextButton onClick={() => attempt('hide-strip', hide)}>{t('notToday')}</TextButton>
-      <Button asChild variant="outline" className="h-11 px-4">
-        <Link to="/practice/session">{t('start')}</Link>
-      </Button>
-    </div>
-  );
+  return <StripRow today={today} onHide={() => attempt('hide-strip', hide)} />;
 }

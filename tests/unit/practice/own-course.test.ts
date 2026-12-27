@@ -10,6 +10,8 @@ import { planLineTexts } from '#app/components/practice/plan/plan-lines';
 import type { PlanPage } from '#app/components/practice/plan/read-plan';
 import type { EndFacts } from '#app/components/practice/session/end-session';
 import { setupForTask, type ExerciseTask } from '#app/components/practice/session/task';
+import { countSteps } from '#app/components/practice/text/count-text';
+import { planHeadline } from '#app/components/practice/text/plan-headline';
 import { reasonText } from '#app/components/practice/text/reason-text';
 import { ITEMS_PER_PART, type OwnCourse } from '#app/lib/own-course/format';
 import { createShelf, type Shelf } from '#app/lib/own-course/shelf';
@@ -55,6 +57,7 @@ const exercisesOf = ({ state }: OpenPage): ExerciseTask[] =>
 const newLineOf = (page: PlanPage) =>
   planLineTexts({
     today: page.today,
+    newWords: page.newWords,
     units: page.own.units,
     own: page.own,
     explainIn: 'en',
@@ -76,6 +79,22 @@ describe('a part of an own course', () => {
     const { today } = await planPage(store, { now: TOMORROW });
     const due = today.full.steps.filter((step) => partOf(step) === 'bring-back');
     assert.deepEqual([...new Set(due.map(({ itemKey }) => itemKey))], [skillKey('tr', P1)]);
+  });
+
+  it('is one rule in the headline of the plan, however many exercises it has', async () => {
+    await practiseWithMiss();
+    const { today } = await planPage(store, { now: TOMORROW });
+    assert.ok(today.full.steps.length > 1);
+    assert.equal(planHeadline({ today, uiLanguage: 'en', t: copy('practice') }).title, '1 rule');
+  });
+
+  it('is counted by its whole name, also when that looks like the direction of a word', () => {
+    const steps = ['p', 'r'].map((partId) => ({
+      kind: 'rule' as const,
+      itemKey: skillKey('tr', ownUnitId(COURSE_ID, partId)),
+      form: 'full' as const,
+    }));
+    assert.deepEqual(countSteps(steps), { words: 0, rules: 2 });
   });
 
   it('does not count when the course was deleted', async () => {

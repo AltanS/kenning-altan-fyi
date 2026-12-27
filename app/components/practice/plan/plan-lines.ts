@@ -1,20 +1,23 @@
 /**
  * The lines of the plan card, in words. The planner merges reasons of one kind, so every sentence here
  * holds for the whole group: no weekday, no single word. No due word is ever named, because reading the
- * answers first would spoil the recall.
+ * answers first would spoil the recall. A new word is named, because the learner meets it before it is asked.
  */
 import type { TFunction } from 'i18next';
 
 import type { ExplainLang } from '#app/lib/lang';
 import { partOf, type PlanPart, type StepReason, type Today, type Unit } from '#app/lib/tutor/types';
 import { ownCourseOf, type OwnCourses } from '../own/own-courses';
-import { countText, type WordsAndRules } from '../text/count-text';
+import { countSteps, countText } from '../text/count-text';
+import { SLOT } from '../text/fill';
 
 export interface PlanLineText {
   part: PlanPart;
   title: string;
   /** What is in it: "4 words and 1 rule". */
   details: string[];
+  /** "2 new words: istasyon, hesap", with the SLOT where the names stand. They are in the learned language. */
+  named: { text: string; names: string } | null;
   /** Why it is there, one or two short sentences. */
   why: string[];
   /** The unit whose rule is new today, for "Read the rule first". */
@@ -23,6 +26,8 @@ export interface PlanLineText {
 
 export interface PlanLinesInput {
   today: Pick<Today, 'card' | 'full'>;
+  /** The new words by name. Empty when one of them was met already. */
+  newWords: readonly string[];
   /** Of our course, and the parts of the own courses. */
   units: readonly Unit[];
   own: OwnCourses;
@@ -38,25 +43,27 @@ const TITLES = { 'bring-back': 'part.bringBack', new: 'part.new', make: 'part.ma
   string
 >;
 const MAX_REASONS = 2;
-
-function countsOf(part: PlanPart, { today }: PlanLinesInput): WordsAndRules {
-  const keys = new Set(today.full.steps.filter((step) => partOf(step) === part).map((step) => step.itemKey));
-  const rules = [...keys].filter((key) => key.startsWith('s:')).length;
-  return { words: keys.size - rules, rules };
-}
+/** More names than this would be a list to read and not a line. */
+const MAX_NAMES = 5;
 
 function detailsOf(part: PlanPart, input: PlanLinesInput): string[] {
-  const { t, language, explainIn } = input;
+  const { t, language, explainIn, today } = input;
   if (part === 'make') return [t('oneSentence', { language })];
-  const counts = countsOf(part, input);
+  const counts = countSteps(today.full.steps.filter((step) => partOf(step) === part));
   if (part === 'new') {
     const unit = newUnitOf(input);
+    const isCounted = counts.words > 0 && namedOf(input) === null;
     return [
       ...(unit === null ? [] : [unit.title[explainIn]]),
-      ...(counts.words === 0 ? [] : [t('newWords', { count: counts.words })]),
+      ...(isCounted ? [t('newWords', { count: counts.words })] : []),
     ];
   }
   return [countText(counts, t)];
+}
+
+function namedOf({ newWords, t }: PlanLinesInput): PlanLineText['named'] {
+  if (newWords.length === 0 || newWords.length > MAX_NAMES) return null;
+  return { text: t('newWordsNamed', { count: newWords.length, words: SLOT }), names: newWords.join(', ') };
 }
 
 function newUnitOf({ today, units }: PlanLinesInput): Unit | null {
@@ -73,13 +80,14 @@ function ownWhy(unitId: string, { own, t }: PlanLinesInput): string | null {
   return course === undefined ? null : t('why.own', { title: course.title.replace(CLOSING, '') });
 }
 
-function whyText(reason: StepReason, input: PlanLinesInput & { steps: number }): string {
-  const { steps, units, explainIn, t } = input;
+/** `things` counts words and rules, because one rule with three exercises is one thing that was hard. */
+function whyText(reason: StepReason, input: PlanLinesInput & { things: number }): string {
+  const { things, units, explainIn, t } = input;
   switch (reason.kind) {
     case 'due':
       return t('why.due');
     case 'missed':
-      return steps === 1 ? t('why.missedOne') : t('why.missed');
+      return things === 1 ? t('why.missedOne') : t('why.missed');
     case 'origin':
       return t(`why.${reason.origin.kind}`);
     case 'rule':
@@ -99,12 +107,13 @@ function whyText(reason: StepReason, input: PlanLinesInput & { steps: number }):
 export function planLineTexts(input: PlanLinesInput): PlanLineText[] {
   const { parts } = input.today.card;
   return PARTS.filter((part) => parts[part].steps > 0).map((part) => {
-    const { steps, reasons } = parts[part];
-    const why = reasons.map((reason) => whyText(reason, { ...input, steps }));
+    const { words, rules } = countSteps(input.today.full.steps.filter((step) => partOf(step) === part));
+    const why = parts[part].reasons.map((reason) => whyText(reason, { ...input, things: words + rules }));
     return {
       part,
       title: input.t(TITLES[part]),
       details: detailsOf(part, input),
+      named: part === 'new' ? namedOf(input) : null,
       why: [...new Set(why)].slice(0, MAX_REASONS),
       newUnit: part === 'new' ? newUnitOf(input) : null,
     };

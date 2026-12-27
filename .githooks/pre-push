@@ -66,8 +66,11 @@ if [ -f /run/.containerenv ] || [ -f /.dockerenv ]; then
   run() { CI=true "$@"; }
 elif command -v toolbox >/dev/null 2>&1; then
   run() { toolbox run -c ts-dev env CI=true "$@"; }
+elif command -v node >/dev/null 2>&1 && command -v pnpm >/dev/null 2>&1; then
+  # A host with its own Node, such as the NixOS workstation. The same four checks.
+  run() { CI=true "$@"; }
 else
-  echo "✖ pre-push: no ts-dev toolbox and not inside a container — cannot run the gate."
+  echo "✖ pre-push: no ts-dev toolbox, no Node with pnpm, and not inside a container — cannot run the gate."
   echo "  Install the toolbox, or bypass once with: SKIP_TESTS=1 git push"
   exit 1
 fi

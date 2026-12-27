@@ -200,7 +200,8 @@ describe('day states and the short plan', () => {
     assert.equal(await state({ items, events: [earlier] }), 'ready');
     const other = answer({ id: 'b', itemKey: 'w:de:Z:en:r', day: TODAY, at: NOW });
     assert.equal(await state({ items, events: [earlier, other] }), 'started');
-    assert.equal(await state({ items, events: [earlier, other], kv: { lastFinishedDay: TODAY } }), 'done');
+    const answered = answer({ id: 'd', itemKey, day: TODAY, at: NOW });
+    assert.equal(await state({ items: [], events: [earlier, answered] }), 'done');
     assert.equal(await state({ events: [answer({ id: 'c', itemKey, day: TODAY })] }), 'quiet');
   });
 

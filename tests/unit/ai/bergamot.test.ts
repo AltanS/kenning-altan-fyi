@@ -1,11 +1,14 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
+import { z } from 'zod';
 
 import { createBergamotEngine, type BergamotEngineEnv } from '#app/lib/ai/translate/bergamot';
 import { IDLE_MS } from '#app/lib/ai/translate/bergamot-client';
 import { EngineError } from '#app/lib/ai/translate/engine-error';
 import { createSentenceCache } from '#app/lib/ai/translate/run-pieces';
+import { LANGS } from '#app/lib/lang';
 import type { PackState } from '#app/lib/packs/manifest';
+import type { BergamotRequest } from '#app/lib/ai/translate/bergamot-protocol';
 import { echo, fakePacks, fakeTimers, fakeWorkers, settle } from './support';
 
 const DE_TR = ['engine-bergamot', 'mt-de-en', 'mt-en-tr'];
@@ -97,16 +100,16 @@ describe('Bergamot translate', () => {
     );
     assert.equal(request?.route[0]?.lex, '/packs/de-en.lex.gz');
     assert.equal(request?.wasmUrl, '/packs/bergamot.wasm');
-    assert.equal(request?.maxDirections, 4);
+    assert.equal(request?.maxBytes, 700_000_000);
   });
 
-  it('uses one direction next to English and keeps two directions on a phone', async () => {
+  it('uses one direction next to English and takes less memory on a phone', async () => {
     const { engine, workers } = setup({ ready: DE_TR }, { mobile: async () => true });
     const result = await engine.translate({ text: 'Hallo.', from: 'de', to: 'en' });
     assert.equal(result.pivot, null);
     assert.equal(result.registerUnknown, false);
     assert.equal(workers.spawned[0]?.requests[0]?.route.length, 1);
-    assert.equal(workers.spawned[0]?.requests[0]?.maxDirections, 2);
+    assert.equal(workers.spawned[0]?.requests[0]?.maxBytes, 310_000_000);
   });
 
   it('marks the register as unknown when the English step addresses a person', async () => {
@@ -138,18 +141,42 @@ describe('Bergamot translate', () => {
     assert.equal(workers.spawned[0]?.requests.length, 1);
   });
 
-  it('rejects the running call when the worker crashes and starts a new one next time', async () => {
+  it('tries a job once more in a new worker when the engine breaks', async () => {
+    let calls = 0;
+    const workers = fakeWorkers((request) => {
+      calls += 1;
+      return calls === 1 ? { id: request.id, ok: false, message: 'memory access out of bounds', reason: null } : echo(request);
+    });
+    const { engine } = setup({ ready: DE_TR }, { spawn: workers.spawn });
+    assert.equal((await engine.translate({ text: 'Hallo.', from: 'de', to: 'tr' })).text, 'tr(Hallo.)');
+    assert.deepEqual(
+      workers.spawned.map((worker) => [worker.terminated, worker.requests.length]),
+      [[true, 1], [false, 1]],
+    );
+  });
+
+  it('gives up after the second try, and starts anew next time', async () => {
     let silent = true;
     const workers = fakeWorkers((request) => (silent ? null : echo(request)));
     const { engine } = setup({ ready: DE_TR }, { spawn: workers.spawn });
     const run = engine.translate({ text: 'Hallo.', from: 'de', to: 'tr' });
+    const failed = assert.rejects(run, /worker stopped/u);
     await settle();
     workers.spawned[0]?.crash();
-    await assert.rejects(run, /worker stopped/u);
+    await settle();
+    workers.spawned[1]?.crash();
+    await failed;
+    assert.equal(workers.spawned.length, 2);
     silent = false;
     assert.equal((await engine.translate({ text: 'Hallo.', from: 'de', to: 'tr' })).text, 'tr(Hallo.)');
-    assert.equal(workers.spawned.length, 2);
-    assert.equal(workers.spawned[0]?.terminated, true);
+    assert.equal(workers.spawned.length, 3);
+  });
+
+  it('does not try again when a file is gone', async () => {
+    const workers = fakeWorkers(({ id }) => ({ id, ok: false, message: 'gone', reason: 'evicted' }));
+    const { engine } = setup({ ready: DE_TR }, { spawn: workers.spawn });
+    await assert.rejects(engine.translate({ text: 'Hallo.', from: 'de', to: 'tr' }), new EngineError('evicted'));
+    assert.equal(workers.spawned.length, 1);
   });
 
   it('ends the worker after five minutes without a call', async () => {
@@ -171,5 +198,98 @@ describe('Bergamot translate', () => {
       await settle();
       assert.equal(workers.spawned[0]?.terminated, mobile);
     }
+  });
+});
+
+/** tr to en turns out larger at its third sentence than it was before. */
+function grown(request: BergamotRequest) {
+  const reply = echo(request);
+  const isGrown = request.route[0]?.direction === 'tr-en' && request.text === 'Satz 3.';
+  return reply?.ok && isGrown ? { ...reply, heapBytes: 200_000_000 } : reply;
+}
+
+/** Every worker is larger than the limit of a phone. */
+function huge(request: BergamotRequest) {
+  const reply = echo(request);
+  return reply?.ok ? { ...reply, heapBytes: 900_000_000 } : reply;
+}
+
+describe('the memory of the Bergamot workers', () => {
+  const PACKS = ['engine-bergamot', 'mt-de-en', 'mt-en-de', 'mt-tr-en', 'mt-en-tr', 'mt-es-en'];
+
+  function device(mobile: boolean, answer = echo) {
+    const workers = fakeWorkers(answer);
+    const { engine } = setup({ ready: PACKS }, { mobile: async () => mobile, spawn: workers.spawn });
+    let asked = 0;
+    // A new text each time, so the cache answers none of them.
+    const say = (pair: string) => {
+      const [from, to] = z.tuple([z.enum(LANGS), z.enum(LANGS)]).parse(pair.split('-'));
+      asked += 1;
+      return engine.translate({ text: `Satz ${asked}.`, from, to });
+    };
+    const live = () =>
+      workers.spawned
+        .filter((worker) => !worker.terminated)
+        .map((worker) => worker.requests[0]?.route.map((step) => step.direction).join(' '));
+    return { workers, say, live };
+  }
+
+  it('keeps en to tr and tr to en side by side on a phone, once it knows their size', async () => {
+    const { workers, say, live } = device(true);
+    for (const pair of ['en-tr', 'tr-en', 'en-tr']) await say(pair);
+    const started = workers.spawned.length;
+    for (const pair of ['tr-en', 'en-tr', 'tr-en']) await say(pair);
+    assert.deepEqual(live().toSorted(), ['en-tr', 'tr-en']);
+    assert.equal(workers.spawned.length, started);
+  });
+
+  it('keeps only one of de to en and en to de on a phone', async () => {
+    const { say, live } = device(true);
+    for (const pair of ['de-en', 'en-de', 'de-en']) await say(pair);
+    assert.deepEqual(live(), ['de-en']);
+  });
+
+  it('keeps a route of two directions alone on a phone', async () => {
+    const { say, live } = device(true);
+    for (const pair of ['en-tr', 'de-tr']) await say(pair);
+    assert.deepEqual(live(), ['de-en en-tr']);
+    await say('en-tr');
+    assert.deepEqual(live(), ['en-tr']);
+  });
+
+  it('keeps three routes of one direction on a laptop', async () => {
+    const { say, live } = device(false);
+    for (const pair of ['de-en', 'en-de', 'es-en']) await say(pair);
+    assert.deepEqual(live(), ['de-en', 'en-de', 'es-en']);
+    await say('en-tr');
+    assert.deepEqual(live(), ['en-de', 'es-en', 'en-tr']);
+  });
+
+  it('ends older workers when one turns out larger than it was guessed to be', async () => {
+    const { say, live } = device(true, grown);
+    for (const pair of ['en-tr', 'tr-en']) await say(pair);
+    await say('tr-en');
+    assert.deepEqual(live(), ['tr-en']);
+  });
+
+  it('starts a worker that is larger than the limit all by itself', async () => {
+    const { workers, say, live } = device(true, huge);
+    await say('en-tr');
+    await say('en-tr');
+    assert.deepEqual(live(), ['en-tr']);
+    assert.equal(workers.spawned.length, 1);
+  });
+
+  it('runs the second try with no other worker beside it', async () => {
+    let isBroken = false;
+    const { say, live } = device(false, (request) => {
+      if (!isBroken || request.route[0]?.direction !== 'en-de') return echo(request);
+      isBroken = false;
+      return { id: request.id, ok: false, message: 'memory access out of bounds', reason: null };
+    });
+    for (const pair of ['de-en', 'en-de']) await say(pair);
+    isBroken = true;
+    await say('en-de');
+    assert.deepEqual(live(), ['en-de']);
   });
 });

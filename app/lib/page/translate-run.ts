@@ -17,7 +17,8 @@ import { EngineError } from '#app/lib/ai/translate/engine-error';
 import type { LookUpWord, PhraseText, WordAnswer } from '#app/lib/dictionary/contracts';
 import type { Lexicon } from '#app/lib/dictionary/lexicon';
 import { wantsTap, type GetOutcome } from '#app/lib/page/get-pair';
-import { learnerWord, listMeanings, type LearnerWord } from '#app/lib/page/learner-word';
+import { learnerWord, type LearnerWord } from '#app/lib/page/learner-word';
+import { markedMeaning } from '#app/lib/page/marked-meaning';
 import { studiedSide } from '#app/lib/page/pair';
 import {
   improveSentence,
@@ -66,7 +67,15 @@ export type RunState =
   | { step: 'getting'; request: PageRequest; progress: number; bytes: number | null; isElsewhere: boolean }
   | { step: 'stopped'; request: PageRequest; reason: StopReason; progress: number; bytes: number | null }
   | { step: 'sentence'; request: PageRequest; answer: SentenceAnswer; entryId: string; better: BetterAnswer | null }
-  | { step: 'word'; request: PageRequest; answer: WordAnswer; word: LearnerWord | null; entryId: string };
+  | {
+      step: 'word';
+      request: PageRequest;
+      answer: WordAnswer;
+      /** The word list that gave the answer. */
+      lexicon: Lexicon | null;
+      word: LearnerWord | null;
+      entryId: string;
+    };
 
 export interface RunDeps {
   store: Store;
@@ -160,20 +169,14 @@ export function createTranslateRun(deps: RunDeps): TranslateRun {
       showIf(signal, { step: 'stopped', request, reason: 'engine', progress: 0, bytes: null });
       return;
     }
-    const picked = known === null ? null : await pickedBefore(answer, studied);
-    const word = learnerWord({ answer, studied, conceptId: picked, lexicon: list });
-    const entry = known ?? (await recordWordEntry(store, request, answer, now()));
+    const marked = await markedMeaning(store, { answer, studied });
+    if (signal.aborted) return;
+    const word = learnerWord({ answer, studied, conceptId: marked, lexicon: list });
+    const entry = known ?? (await recordWordEntry(store, { asked: request, answer, marked, now: now() }));
     if (known === null && word !== null && (await takesLookups(store))) {
       await learnWord(store, { word, source: 'looked-up', entryId: entry.id, context: null, now: now() });
     }
-    showIf(signal, { step: 'word', request, answer, word, entryId: entry.id });
-  }
-
-  /** The meaning the reader chose when they looked this word up. */
-  async function pickedBefore(answer: WordAnswer, studied: Lang): Promise<string | null> {
-    const concepts = new Set(listMeanings(answer).map((meaning) => meaning.conceptId));
-    const rows = await store.rows.items.where('lang', studied);
-    return rows.find((row) => row.conceptId !== null && concepts.has(row.conceptId))?.conceptId ?? null;
+    showIf(signal, { step: 'word', request, answer, lexicon: list, word, entryId: entry.id });
   }
 
   async function answerSentence(request: PageRequest, signal: AbortSignal): Promise<void> {
@@ -208,6 +211,8 @@ export function createTranslateRun(deps: RunDeps): TranslateRun {
   /** What a download that ended badly leaves behind. An error without a reason of its own leaves it in the status. */
   async function reasonAfterFailure({ from, to }: PageRequest): Promise<StopReason> {
     const after = await translator.status(from, to);
+    // The files are all here, so the download did not stop: the engine did not start.
+    if (after.state === 'ready') return 'engine';
     if (after.reason !== undefined) return after.reason;
     return isOnline() ? 'network' : 'offline';
   }

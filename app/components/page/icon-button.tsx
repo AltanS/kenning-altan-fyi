@@ -16,6 +16,14 @@ export function IconButton({ className, ...props }: ComponentProps<typeof Button
   return <Button type="button" variant="ghost" size="icon" className={cn('size-11', className)} {...props} />;
 }
 
+/** A label names what its button acts on. Of a long text the start is enough. */
+const NAMED = 60;
+
+function nameOf(text: string): string {
+  const letters = Array.from(text.replaceAll(/\s+/gu, ' ').trim());
+  return letters.length <= NAMED ? letters.join('') : `${letters.slice(0, NAMED).join('').trimEnd()}...`;
+}
+
 export function CopyButton({ text }: { text: string }) {
   const { t } = useTranslation('translate');
   const copy = async (): Promise<void> => {
@@ -26,7 +34,7 @@ export function CopyButton({ text }: { text: string }) {
     toast.error(t('copyFailed'));
   };
   return (
-    <IconButton aria-label={t('copy')} onClick={() => void copy()}>
+    <IconButton aria-label={t('copy', { text: nameOf(text) })} onClick={() => void copy()}>
       <Copy className="size-4.5" aria-hidden="true" />
     </IconButton>
   );
@@ -65,7 +73,7 @@ export function ListenButton({ text, lang }: { text: string; lang: Lang }) {
     );
   }
   return (
-    <IconButton aria-label={t('listen')} onClick={() => void speak()}>
+    <IconButton aria-label={t('listen', { text: nameOf(text) })} onClick={() => void speak()}>
       <Volume2 className="size-4.5" aria-hidden="true" />
     </IconButton>
   );

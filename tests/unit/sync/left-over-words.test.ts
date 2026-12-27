@@ -18,7 +18,7 @@ import { deleteDataOfAccount, keepDataWithoutAccount } from '#app/lib/sync/clien
 import { createLeftOverWords, type LeftOverWords } from '#app/lib/sync/client/left-over-words';
 import { syncOnce } from '#app/lib/sync/client/sync-once';
 import { getSyncSession, setSyncSession } from '#app/lib/sync/sync-session';
-import { answer, entry, list, NOW, NOW_S } from '../store/fixtures';
+import { answer, entry, list, listItem, NOW, NOW_S } from '../store/fixtures';
 import { inOldTab } from '../store/old-build';
 import type { FakeServer } from './fake-server';
 import { names, newPage, newSharedDevice, openOn, type SharedDevice } from './shared-device';
@@ -93,7 +93,15 @@ describe('the words of an account that was deleted', () => {
     await syncOnce({ device: ben, fetch: server.fetch });
     assert.deepEqual(server.live(BEN), []);
     assert.deepEqual(readSignedInHint(), { userId: BEN }, 'and nothing holds the sync of the account back');
-    assert.deepEqual(await wordsOn(ben).find(), [{ name: STORE_NAME, isOpen: false, words: 2, isEmpty: false, leftBy: [] }]);
+    assert.deepEqual(await wordsOn(ben).find(), [
+      { name: STORE_NAME, isOpen: false, words: 2, lists: 1, notes: 0, courses: 0, answers: 1, isEmpty: false, leftBy: [] },
+    ]);
+  });
+
+  it('are counted with a note that stands on a word in a list', async () => {
+    const page = await annaDeletesHerAccount();
+    await page.store.rows.listItems.put(listItem('i1', { lemma: 'istasyon', note: 'where the train stops' }));
+    assert.deepEqual((await wordsOn(await signInAs(BEN)).find()).map(({ words, notes }) => [words, notes]), [[3, 1]]);
   });
 
   it('do not go to it through a sync that was waiting for the sign-in', async () => {

@@ -16,7 +16,6 @@ import type { JsonValue } from '#app/lib/json';
 import type { DeviceTier, TranslationEngineId } from '#app/lib/ai/contracts';
 import type { ExplainLang, Lang } from '#app/lib/lang';
 import type { CourseOrigin } from '#app/lib/own-course/course-row';
-import type { StartedPlan } from '#app/lib/tutor/today/started-plan';
 import type { Card, FoldCard, ReviewEvent, Size } from '#app/lib/tutor/types';
 
 // ───────────────────────── stamps ─────────────────────────
@@ -132,7 +131,7 @@ export interface EntryRow {
   query: string;
   from: Lang;
   to: Lang;
-  /** A server headword id on rows from the old app, else null. */
+  /** The meaning the reader has marked, a concept id of the word list. A server headword id on rows from the old app, else null. */
   headwordId: string | null;
   /** The answer as it read. null while there is none. Never text from an imported dictionary. */
   translation: string | null;
@@ -338,16 +337,13 @@ export interface KvValues {
   lastExportAt: number;
   nudgeShownOn: string;
   tier: DeviceTier;
-  /** The learning day on which a session was last finished. */
-  lastFinishedDay: number;
-  /** What is left of today's practice. */
-  startedPlan: StartedPlan;
   /** The learning day on which the reader tapped "Not today" on the practice strip. */
   stripHiddenDay: number;
   /** "Show practice on the translate page" in Settings is off. */
   stripOff: boolean;
   /** Sentences translated on this device. The model offer line shows after five (ruling L2-11). */
   sentencesTranslated: number;
+  wordTapped: boolean;
   modelOffer: 'unseen' | 'refused' | 'accepted';
   /** The two models that write the learner's own courses (app/lib/own-course/model-choice.ts). */
   makerModels: { advanced: string; fast: string };

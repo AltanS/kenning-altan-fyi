@@ -28,10 +28,10 @@ export interface Learner {
   /** True for an answer dated after tomorrow: a clock ran ahead, or this one runs behind. */
   isAhead: (event: ReviewEvent) => boolean;
   events: ReviewEvent[];
+  /** Every answer that was read, oldest first. */
+  answers: AnswerEvent[];
   /** The answers of today that count, in this language and from any device. */
   answered: AnswerEvent[];
-  /** What the log said before the first of them. */
-  before: Pick<Learner, 'last' | 'hasAnswers' | 'events'>;
 }
 
 export async function readLearner({ store, now, buildTime }: { store: PlannerStore; now: number; buildTime: number }): Promise<Learner> {
@@ -51,7 +51,6 @@ export async function readLearner({ store, now, buildTime }: { store: PlannerSto
   const today = resolveToday({ now, buildTime, lastEventDay: last?.day ?? null });
   const ofLang = events.filter((event) => langOfKey(event.itemKey) === lang);
   const isOfToday = (event: ReviewEvent): boolean => event.kind === 'answer' && event.day === today && langOfKey(event.itemKey) === lang;
-  const earlier = answers.filter((event) => !isOfToday(event));
   const profile = profiles.find((row): row is Stored<LanguageProfile> => row.kind === 'language' && row.id === lang) ?? null;
   return {
     lang,
@@ -64,7 +63,7 @@ export async function readLearner({ store, now, buildTime }: { store: PlannerSto
     hasAnswers: answers.length > 0,
     isAhead,
     events: ofLang,
+    answers,
     answered: answers.filter(isOfToday),
-    before: { last: earlier.findLast((event) => !isAhead(event)) ?? null, hasAnswers: earlier.length > 0, events: ofLang.filter((event) => !isOfToday(event)) },
   };
 }

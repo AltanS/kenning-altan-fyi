@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 
 import { ItemActionsMenu } from '#app/components/item-actions-menu';
 import { Link } from '#app/components/link';
+import { PracticeWhen } from '#app/components/page/practice-when';
 import { Button } from '#app/components/ui/button';
 import { writeFragment } from '#app/lib/shell/contract';
 import type { PracticeState } from '#app/lib/page/practice-mark';
@@ -26,16 +27,6 @@ export interface SavedWordEntryProps {
   onRemoveFromList: (listId: string) => void;
   onDelete: () => void;
   onNote: (place: NotePlace, note: string) => void;
-}
-
-/** The same states as under a word on the page, in fewer words. */
-function StatusText({ status }: { status: PracticeState | null }) {
-  const { t } = useTranslation('notebook');
-  if (status === null) return null;
-  if (status.state === 'out') return <>{t('notPractised')}</>;
-  if (status.state === 'waiting') return <>{t('waiting')}</>;
-  if (status.inDays === 0) return <>{t('dueToday')}</>;
-  return <>{status.inDays === 1 ? t('tomorrow') : t('inPractice', { days: status.inDays })}</>;
 }
 
 /** One ruled row: the word, when it comes back, its meaning, the star and the menu. */
@@ -63,7 +54,7 @@ export function SavedWordEntry(props: SavedWordEntryProps) {
             {word.lemma}
           </Link>
           <span className="shrink-0 text-xs text-muted-foreground tabular-nums">
-            <StatusText status={status} />
+            {status !== null && <PracticeWhen now={status} />}
           </span>
         </div>
         {/* The covered and the shown meaning take the same height, so uncovering moves nothing. */}

@@ -9,14 +9,17 @@ import assert from 'node:assert/strict';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { I18nextProvider, initReactI18next } from 'react-i18next';
 import { createInstance } from 'i18next';
+import { MemoryRouter } from 'react-router';
 
 import { NoteForm } from '#app/components/notebook/note-form';
+import { AccountGoneNotice, AccountGoneNoticeView } from '#app/components/account-gone-notice';
 import { LeftOverNotice, LeftOverNoticeView } from '#app/components/left-over-notice';
 import { OldWordsNotice, OldWordsNoticeView } from '#app/components/old-words-notice';
 import { ClosedWordsRow, ClosedWordsView } from '#app/components/settings/closed-words';
 import { failureOf, ImportFailed, ImportOutcome } from '#app/components/settings/data-files';
 import { LeftOverRow } from '#app/components/settings/left-over-words';
 import { DeviceCounts } from '#app/components/settings/data-section';
+import { LossLines } from '#app/components/settings/erase-button';
 import { RefusedRows } from '#app/components/settings/only-here';
 import { BackupError } from '#app/lib/store/backup';
 import { NOTE_CHARS } from '#app/lib/store/note-limit';
@@ -128,7 +131,9 @@ describe('the words of the old app that could not be read', () => {
 const nothing = () => undefined;
 
 describe('words that are in no account', () => {
-  const notice = { words: 14, hasFailed: false, isBusy: false, onAdd: nothing, onLeave: nothing };
+  const none = { words: 0, lists: 0, notes: 0, courses: 0, answers: 0 };
+  const notice = { counts: { ...none, words: 14 }, hasFailed: false, isBusy: false, onAdd: nothing, onLeave: nothing };
+  const asked = (counts: Partial<typeof none>, lng?: 'en' | 'de') => sentences(createElement(LeftOverNoticeView, { ...notice, counts: { ...none, ...counts } }), lng);
 
   it('are one question with two answers', () => {
     assert.deepEqual(sentences(createElement(LeftOverNoticeView, notice)), [
@@ -141,15 +146,24 @@ describe('words that are in no account', () => {
       'Übernehmen',
       'Nicht übernehmen',
     ]);
-    assert.deepEqual(sentences(createElement(LeftOverNoticeView, { ...notice, words: 1 })), [
-      '1 word on this device is not in an account. Add it to this account? ',
-      'Add it',
-      'Leave it',
-    ]);
+    assert.deepEqual(asked({ words: 1 }), ['1 word on this device is not in an account. Add it to this account? ', 'Add it', 'Leave it']);
   });
 
-  it('have no number when there is no word, only a note or a list', () => {
-    assert.match(markup(createElement(LeftOverNoticeView, { ...notice, words: 0 })), /Some entries on this device/);
+  it('are counted with everything that is there beside them, each in its own number, and never as zero', () => {
+    assert.deepEqual(asked({ words: 1, answers: 24 }), [
+      '1 word and 24 practice answers on this device are not in an account. Add them to this account? ',
+      'Add them',
+      'Leave them',
+    ]);
+    assert.equal(asked({ words: 1, answers: 1 })[0], '1 word and 1 practice answer on this device are not in an account. Add them to this account? ');
+    assert.equal(asked({ words: 2, notes: 1, answers: 24 })[0], '2 words, 1 note and 24 practice answers on this device are not in an account. Add them to this account? ');
+    assert.equal(asked({ lists: 1 })[0], '1 list on this device is not in an account. Add it to this account? ');
+    assert.equal(asked({ words: 1, answers: 24 }, 'de')[0], '1 Wort und 24 Antworten beim Üben auf diesem Gerät gehören zu keinem Konto. In dieses Konto übernehmen? ');
+    assert.equal(asked({ answers: 1 }, 'de')[0], '1 Antwort beim Üben auf diesem Gerät gehört zu keinem Konto. In dieses Konto übernehmen? ');
+  });
+
+  it('have no number when nothing of it can be counted', () => {
+    assert.match(asked({})[0] ?? '', /^Some entries on this device/);
   });
 
   it('are still there when it did not work, and the question says so', () => {
@@ -161,7 +175,7 @@ describe('words that are in no account', () => {
   });
 
   const words = { add: async () => ({ noPlace: 0 }), remove: async () => undefined, show: nothing };
-  const closed = { name: 'kenning', words: 2, isEmpty: false, leftBy: [9], isOpen: false };
+  const closed = { ...none, name: 'kenning', words: 2, isEmpty: false, leftBy: [9], isOpen: false };
   const row = (props: { userId: number | null; isOpen?: boolean }) =>
     sentences(createElement(LeftOverRow, { found: [{ ...closed, isOpen: props.isOpen ?? false }], words, userId: props.userId }));
 
@@ -170,6 +184,49 @@ describe('words that are in no account', () => {
     assert.deepEqual(row({ userId: 9 }), [here, 'Add them to this account', 'Delete them']);
     assert.deepEqual(row({ userId: null }), [here, 'Show them', 'Delete them']);
     assert.deepEqual(row({ userId: null, isOpen: true }), [here, 'Delete them'], 'the page shows them already');
+  });
+
+  it('are added up over all places where some are left', () => {
+    const found = [{ ...closed, words: 1, answers: 20 }, { ...closed, name: 'kenning-left-over', words: 0, answers: 4 }];
+    const [here] = sentences(createElement(LeftOverRow, { found, words, userId: null }));
+    assert.equal(here, '1 word and 24 practice answers on this device are not in an account.');
+  });
+
+  it('are named with their answers before an Erase, and not at all when there are none', () => {
+    const losses = { unsent: 0, refused: { tooLong: 0, unreadable: 0 }, others: { count: 0, unsent: 0 } };
+    const lines = (leftOver: typeof none, lng?: 'en' | 'de') => sentences(createElement(LossLines, { losses, leftOver }), lng);
+    assert.deepEqual(lines({ ...none, words: 1, answers: 24 }), ['This also erases 1 word and 24 practice answers on this device that are not in an account.']);
+    assert.deepEqual(lines({ ...none, words: 1 }), ['This also erases 1 word on this device that is not in an account.']);
+    assert.deepEqual(lines({ ...none, answers: 24 }, 'de'), ['Das löscht auch, was auf diesem Gerät zu keinem Konto gehört: 24 Antworten beim Üben.']);
+    assert.deepEqual(lines({ ...none, lists: 1 }, 'de'), ['Das löscht auch, was auf diesem Gerät zu keinem Konto gehört: 1 Liste.']);
+    assert.deepEqual(lines({ ...none, courses: 1 }), ['This also erases 1 course on this device that is not in an account.']);
+    assert.deepEqual(lines(none), []);
+  });
+});
+
+describe('an account that was deleted on another device', () => {
+  const on = (path: string) => createElement(MemoryRouter, { initialEntries: [path] }, createElement(AccountGoneNoticeView, { onClose: nothing }));
+  const view = on('/');
+
+  it('is one calm row that says what is gone, what is still here and what to do, with a way to close it', () => {
+    const [said, ...controls] = sentences(view);
+    assert.match(said ?? '', /^Your account was deleted\. Everything on this device is still here/);
+    assert.deepEqual(controls, ['Open Settings', 'Close']);
+    assert.ok(markup(view).startsWith('<output'));
+    assert.match(sentences(view, 'de')[0] ?? '', /^Dein Konto wurde gelöscht\./);
+    assert.equal(sentences(view, 'de').at(-1), 'Schließen');
+  });
+
+  it('leads to the words that are left, and to the buttons for them', () => {
+    assert.ok(markup(view).includes('href="/settings#data"'));
+  });
+
+  it('does not lead to Settings from there', () => {
+    assert.deepEqual(sentences(on('/settings')).slice(1), ['Close']);
+  });
+
+  it('is not mentioned when it did not happen', () => {
+    assert.equal(markup(createElement(MemoryRouter, null, createElement(AccountGoneNotice))), '');
   });
 });
 

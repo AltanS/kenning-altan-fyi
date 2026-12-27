@@ -183,13 +183,14 @@ export function EntryRow({ entry, note, otherDay, today, ui, active, isCovered =
             actions={{
               before: (
                 <>
+                  {/* A word has its buttons beside it, in the part above. */}
                   {!isWord && (
                     <ListenButton
                       text={studied === entry.to ? (answer ?? entry.query) : entry.query}
                       lang={studied === entry.to && answer !== null ? entry.to : entry.from}
                     />
                   )}
-                  {answer !== null && <CopyButton text={answer} />}
+                  {!isWord && answer !== null && <CopyButton text={answer} />}
                 </>
               ),
               after: (

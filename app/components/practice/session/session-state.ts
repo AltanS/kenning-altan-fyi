@@ -3,7 +3,9 @@
  * and what still comes. It writes nothing. The hook around it records the answers.
  */
 import { REPLAY_MAX } from '#app/lib/tutor/plan/budget';
+import { anotherExercise } from '#app/lib/tutor/today/resume-plan';
 import type { Card, ExerciseItem, Feedback, NudgeReason } from '#app/lib/tutor/types';
+import type { LetterSlip } from './letter-slip';
 import { recordKeyOf, type Entry, type ExerciseTask, type Task } from './task';
 import type { WrittenLine } from './written-line';
 
@@ -14,9 +16,14 @@ export interface Shown {
   feedback: Feedback;
   /** The word was right and its article could not be checked. */
   isArticleUnchecked: boolean;
+  /** A slip in the spelling, said letter by letter in the place of the rule. */
+  letters: LetterSlip | null;
   /** null while an unchecked answer waits for the learner's own judgement. */
   eventId: string | null;
 }
+
+/** After "Show me" nothing is said about what the learner wrote. */
+export const REVEALED = { kind: 'revealed', isArticleUnchecked: false, letters: null } as const;
 
 export interface SessionState {
   queue: Entry[];
@@ -29,6 +36,8 @@ export interface SessionState {
   hidden: ReadonlySet<string>;
   /** Exercises that were answered today, before this session. None of them comes back as "another sentence". */
   asked: ReadonlySet<string>;
+  /** Second tries that were answered today, before this session. They count against the cap. */
+  replayed: number;
   isHinted: boolean;
   nudge: NudgeReason | null;
   /** One nudge per answer. The second time the same answer counts. */
@@ -52,6 +61,7 @@ export interface SessionStart {
   cards: ReadonlyMap<string, Card>;
   hidden: ReadonlySet<string>;
   asked: ReadonlySet<string>;
+  replayed?: number;
 }
 
 /** An empty field is no try. An answer that is right, but not the one asked for, may be followed by a near one. */
@@ -60,7 +70,7 @@ const countsAsNudge = (reason: NudgeReason): boolean => !(reason instanceof Obje
 const FRESH = { isHinted: false, nudge: null, isNudged: false, shown: null } as const;
 
 export function openSession(start: SessionStart): SessionState {
-  return { ...start, index: 0, attempt: 0, ...FRESH };
+  return { ...start, replayed: start.replayed ?? 0, index: 0, attempt: 0, ...FRESH };
 }
 
 export function currentEntry(state: SessionState): Entry | null {
@@ -71,8 +81,7 @@ export function currentEntry(state: SessionState): Entry | null {
 function otherExercise(task: ExerciseTask, state: SessionState): ExerciseItem | null {
   const inQueue = state.queue.flatMap(({ task: other }) => (other.kind === 'exercise' ? [other.item.id] : []));
   const used = new Set([...state.asked, ...inQueue]);
-  const free = (task.unit?.items ?? []).filter((item) => !used.has(item.id) && !state.hidden.has(item.id));
-  return free.find((item) => item.type === task.item.type) ?? free.find((item) => item.type !== 'translate') ?? null;
+  return anotherExercise({ item: task.item, items: task.unit?.items ?? [], used: new Set([...used, ...state.hidden]) });
 }
 
 /** What comes back at the end: the same rule with another sentence, or the same word. */
@@ -86,7 +95,7 @@ function repeatOf(entry: Entry, state: SessionState): Entry {
 
 function queueAfter(state: SessionState, comesBack: boolean): Entry[] {
   const entry = currentEntry(state);
-  const repeats = state.queue.filter((other) => other.isRepeat).length;
+  const repeats = state.replayed + state.queue.filter((other) => other.isRepeat).length;
   if (entry === null || !comesBack || entry.isRepeat || repeats >= REPLAY_MAX) return state.queue;
   return [...state.queue, repeatOf(entry, state)];
 }

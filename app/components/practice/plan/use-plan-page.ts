@@ -24,15 +24,13 @@ async function ownCourseVersions({ documents }: Store['rows']) {
  * Everything a plan is made of, only to notice that it changed. The planner may ask the packs too, and a live
  * query that waits for anything but the store no longer sees what it reads after that. So the plan is made outside.
  */
-async function planInputs({ rows, reviews, cards, kv }: Store) {
+async function planInputs({ rows, reviews, cards }: Store) {
   return Promise.all([
     rows.profile.list(),
     rows.items.list(),
     rows.favorites.list(),
     reviews.recent(NEWEST),
     cards.upcoming(0, Number.MAX_SAFE_INTEGER),
-    kv.get('lastFinishedDay'),
-    kv.get('startedPlan'),
     ownCourseVersions(rows),
   ]);
 }

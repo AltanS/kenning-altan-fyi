@@ -7,6 +7,7 @@
 import { findLeftOver, leaveDatabase, type LeftOver } from '#app/lib/store/account-databases';
 import { appDevice, OPEN_DATABASE } from '#app/lib/store/app-device';
 import type { DeviceStore } from '#app/lib/store/dexie-store';
+import { forgetAccountGone } from './gone-account';
 import { emptyForGood, openLeftOver } from './keep-data-without-account';
 
 /** The databases that the reader was told about. */
@@ -62,7 +63,11 @@ export function createLeftOverWords({ device, open, loadAgain }: LeftOverWordsDe
       return { noPlace };
     },
     leave: ({ names, userId }) => settle(names, (name) => leaveDatabase({ name, userId })),
-    remove: (names) => settle(names, (name) => emptyForGood(name)),
+    remove: async (names) => {
+      await settle(names, (name) => emptyForGood(name));
+      // It says that everything is still here.
+      forgetAccountGone();
+    },
     show: (name) => {
       if (!openLeftOver(name)) throw new Error('The browser did not keep the name of the database.');
       loadAgain();

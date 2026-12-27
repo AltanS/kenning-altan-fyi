@@ -24,7 +24,10 @@
   "almost": "Fast. Man schreibt es {{answer}}.",
   "wrote": "Du hast {{given}} geschrieben.",
   "here": "Hier heißt es {{answer}}.",
-  "writeOnce": "Schreib es einmal, dann bleibt es auf der Seite.",
+  "letterOther": "Dieses Wort schreibt man mit {{right}}, nicht mit {{given}}.",
+  "letterMissing": "Hier fehlt der Buchstabe {{right}}.",
+  "letterExtra": "Der Buchstabe {{given}} ist zu viel.",
+  "writeOnce": "Wenn du magst, schreib es noch einmal, bevor es weitergeht.",
   "writtenRight": "Richtig. So schreibt man es.",
   "ruleLink": "Die Regel: {{title}}",
   "slip": "Das war ein Versehen, noch einmal",
@@ -171,5 +174,7 @@
   "situation": "Situation:",
   "exerciseWrong": "Diese Übung ist fehlerhaft",
   "takenOut": "Aus dem Kurs entfernt.",
-  "takeOutLast": "Ein Teil braucht {{min}} Übungen. Diese Übung ist beim Training ausgeblendet. Lass den Teil neu schreiben, um sie zu ersetzen."
+  "takeOutLast": "Ein Teil braucht {{min}} Übungen. Diese Übung ist beim Training ausgeblendet. Lass den Teil neu schreiben, um sie zu ersetzen.",
+  "optionRight": "Diese Antwort ist richtig.",
+  "optionWrong": "Das hast du gewählt. Es ist nicht richtig."
 }

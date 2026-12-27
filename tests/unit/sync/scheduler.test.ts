@@ -9,7 +9,7 @@ import { FakePage } from './browser';
 const reported: unknown[] = [];
 mock.module('#app/lib/report-error', { namedExports: { reportError: (cause: unknown) => void reported.push(cause) } });
 
-const { AFTER_WRITE_MAX_MS, AFTER_WRITE_MS, BETWEEN_VISITS_MS, FIRST_RETRY_MS, LAST_RETRY_MS, SERVER_TOO_OLD_MS, startSyncScheduler } =
+const { AFTER_WRITE_MAX_MS, AFTER_WRITE_MS, BETWEEN_VISITS_MS, countAsVisit, FIRST_RETRY_MS, LAST_RETRY_MS, SERVER_TOO_OLD_MS, startSyncScheduler } =
   await import('#app/lib/sync/scheduler');
 const { SyncFailed } = await import('#app/lib/sync/client/sync-failed');
 const { clearSyncSession, setSyncSession } = await import('#app/lib/sync/sync-session');
@@ -131,6 +131,44 @@ describe('a page syncs', () => {
     assert.equal(syncs.length, 2);
   });
 
+  const visits = {
+    'comes back to the tab': () => page.show(),
+    'comes back from another window': () => page.focus(),
+    'opens a screen that shows the account or its words': () => countAsVisit(),
+  } satisfies Record<string, () => void>;
+  for (const [name, visit] of Object.entries(visits)) {
+    it(`when the reader ${name}, at most once a minute`, async () => {
+      assert.equal(BETWEEN_VISITS_MS, 60_000);
+      await start();
+      await pass(BETWEEN_VISITS_MS - 1);
+      visit();
+      await settle();
+      assert.equal(syncs.length, 1, 'too early');
+      await pass(1);
+      for (let time = 0; time < 5; time += 1) visit();
+      await settle();
+      assert.equal(syncs.length, 2);
+    });
+
+    it(`not when the reader ${name} and nobody is signed in`, async () => {
+      await start({ signedIn: false });
+      await pass(BETWEEN_VISITS_MS);
+      visit();
+      await settle();
+      assert.equal(syncs.length, 0);
+    });
+  }
+
+  it('not for a visit while the tab is hidden', async () => {
+    await start();
+    page.show('hidden');
+    await pass(BETWEEN_VISITS_MS);
+    page.focus();
+    countAsVisit();
+    await settle();
+    assert.equal(syncs.length, 1);
+  });
+
   it('one at a time, and once more when something came up meanwhile', async () => {
     const open: ((value: boolean) => void)[] = [];
     let runs = 0;
@@ -163,7 +201,10 @@ describe('a page syncs', () => {
     onUnsent(1);
     stop();
     page.goOnline();
-    await pass(AFTER_WRITE_MAX_MS);
+    await pass(BETWEEN_VISITS_MS);
+    page.focus();
+    countAsVisit();
+    await settle();
     assert.equal(syncs.length, 1);
     assert.equal(isWatching, false);
   });

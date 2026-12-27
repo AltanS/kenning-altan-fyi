@@ -39,10 +39,16 @@ function isNearMiss({ item, typed, keys, lang, knownForms }: { item: ExerciseIte
   return !knownForms.has(given) && keys.some((key) => isOneTypo({ typed: given, key: normalise(key, lang) }));
 }
 
+/** The dictionary form that the item prints. An open gap has none that its answer must share. */
+function baseOf(item: ExerciseItem): string | null {
+  if (item.type === 'form') return item.lemma;
+  return item.type === 'gap' && item.open !== true ? (item.cue ?? null) : null;
+}
+
 /** One reading of the answer. The order matters: exact key, named wrong answer, tolerated slip, then the rest. */
-function checkWritten(item: ExerciseItem, typed: string, { lang, knownForms, nudged }: CheckContext): CheckResult {
+function checkWritten(item: ExerciseItem, typed: string, { lang, knownForms, nudged, isBaseForm, base }: CheckContext): CheckResult {
   if (normalise(typed, lang) === '') return { kind: 'nudge', reason: 'empty' };
-  const options: CompareOptions = { lang, knownForms, strict: item.strict === true, allowTypo: item.type === 'translate' && lang !== 'tr', onlyFingerSlips: true };
+  const options: CompareOptions = { lang, knownForms, strict: item.strict === true, allowTypo: item.type === 'translate' && lang !== 'tr', onlyFingerSlips: true, isBaseForm, base: baseOf(item) ?? base ?? null };
   const keys = item.accepted.flatMap((pattern) => expand(pattern, lang));
   const hits = keys.flatMap((key) => {
     const match = compare({ typed, key, options });

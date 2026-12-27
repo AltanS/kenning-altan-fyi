@@ -69,7 +69,7 @@ function RunningSession({ started, setup, onMore }: RunningProps) {
   const byHand = isOwnPart ? 'part' : 'unit';
   const practised = started.countsForDay ? 'day' : byHand;
   /** Lines of today's plan from before it was stopped. */
-  const done = started.place?.done ?? 0;
+  const done = started.done;
   const { lineRef, barRef } = useLineInView({
     lineId,
     isFirst: isOver || (lines.length === 0 && index === 0),

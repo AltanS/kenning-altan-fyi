@@ -8,9 +8,8 @@ import { readClock } from '../learner/clock';
 import type { LearnerSetup } from '../learner/learner-setup';
 import { checkAnswer, revealAnswer, type AnswerTask } from './check-answer';
 import { endSession, type EndFacts } from './end-session';
-import { planToKeep } from './keep-plan';
-import { answerEvent, markEvent } from './review-events';
-import { currentEntry, openSession, sessionReducer, type SessionState } from './session-state';
+import { answerEvent, markEvent, passEvents } from './review-events';
+import { currentEntry, openSession, REVEALED, sessionReducer, type SessionState } from './session-state';
 import type { StartedSession } from './start-session';
 import { recordKeyOf, setupForTask, type Entry } from './task';
 import { rightAnswerOf, writtenLine, type LineStatus } from './written-line';
@@ -49,7 +48,6 @@ export interface SessionInput {
 
 const MISS: Verdict = { kind: 'miss', errorTag: null };
 const RIGHT: Verdict = { kind: 'correct', slip: null };
-
 function toAnswerTask(entry: Entry): AnswerTask {
   const { task } = entry;
   if (task.kind !== 'exercise' && task.kind !== 'recall')
@@ -74,7 +72,8 @@ export function useSession({ started, setup }: SessionInput): Session {
   const writes = useRef<Promise<void>>(Promise.resolve());
   const askedAt = useRef(0);
   const isEnding = useRef(false);
-  const keptPlan = useRef<string | null>(null);
+  /** The marks of the round go with its first line. */
+  const owed = useRef({ startsShort: started.startsShort, startsMore: started.startsMore });
   const entry = currentEntry(state);
   const { index, attempt, shown, lines } = state;
 
@@ -96,32 +95,19 @@ export function useSession({ started, setup }: SessionInput): Session {
     writes.current = writes.current.then(write);
   };
 
-  /** Writes down where the learner is, after the answers that led there. */
-  useEffect(() => {
-    if (started.place === null) return;
-    const plan = planToKeep(state, started.place);
-    const text = JSON.stringify(plan);
-    // To open the page is not to start the plan: until the first line is done it may still change.
-    const isUntouched = plan.done === started.place.done && state.queue === started.queue;
-    if (text === keptPlan.current || (keptPlan.current === null && isUntouched)) return;
-    keptPlan.current = text;
-    const keep = async (): Promise<void> => {
-      try {
-        await store.kv.set('startedPlan', plan);
-      } catch (error) {
-        reportError(error, { operation: 'keep-plan' });
-      }
-    };
-    writes.current = writes.current.then(keep);
-  }, [state, started, store]);
-
   const place = () => ({ day: started.day, deviceId: started.deviceId, now: readClock().now });
 
+  /** What the log needs besides answers. It answers the time of the line, so that both carry the same. */
+  const markLine = (done: Entry): ReturnType<typeof place> => {
+    const at = place();
+    for (const event of passEvents({ entry: done, lang: content.lang, ...owed.current }, at)) record(event);
+    owed.current = { startsShort: false, startsMore: false };
+    return at;
+  };
+
   const recordAnswer = (answered: Entry, verdict: Verdict, self: Rating | null): string => {
-    const event = answerEvent(
-      { entry: answered, verdict, isHinted: state.isHinted, self, askedAt: askedAt.current },
-      place(),
-    );
+    const at = markLine(answered);
+    const event = answerEvent({ entry: answered, verdict, isHinted: state.isHinted, self, askedAt: askedAt.current }, at);
     record(event);
     return event.id;
   };
@@ -153,10 +139,6 @@ export function useSession({ started, setup }: SessionInput): Session {
         await endSession({
           store,
           planner,
-          content,
-          glossLang: setup.glossLang,
-          day: started.day,
-          countsForDay: started.countsForDay,
           before: started.cards,
           itemKeys,
           now: readClock().now,
@@ -188,8 +170,8 @@ export function useSession({ started, setup }: SessionInput): Session {
       if (entry === null || shown !== null) return;
       const checked = checkAnswer(toAnswerTask(entry), { typed, isNudged: state.isNudged }, sourcesFor(entry));
       if (checked.kind === 'nudge') return dispatch({ type: 'nudge', reason: checked.reason });
-      const { verdict, feedback, isArticleUnchecked } = checked;
-      const shownNow = { feedback, isArticleUnchecked };
+      const { verdict, feedback, isArticleUnchecked, letters } = checked;
+      const shownNow = { feedback, isArticleUnchecked, letters };
       if (verdict.kind === 'not-checked')
         return dispatch({ type: 'verdict', shown: { ...shownNow, kind: 'not-checked', eventId: null } });
       const eventId = recordAnswer(entry, verdict, null);
@@ -201,7 +183,7 @@ export function useSession({ started, setup }: SessionInput): Session {
       if (entry === null || shown !== null) return;
       const feedback = revealAnswer(toAnswerTask(entry), sourcesFor(entry));
       const eventId = recordAnswer(entry, MISS, null);
-      dispatch({ type: 'verdict', shown: { kind: 'revealed', feedback, isArticleUnchecked: false, eventId } });
+      dispatch({ type: 'verdict', shown: { ...REVEALED, feedback, eventId } });
     },
     judge: (isRight) => {
       if (entry === null || shown?.kind !== 'not-checked') return;
@@ -215,7 +197,10 @@ export function useSession({ started, setup }: SessionInput): Session {
     },
     goOn: () => {
       if (entry === null) return;
-      if (shown === null) return dispatch({ type: 'advance', line: null, comesBack: false });
+      if (shown === null) {
+        markLine(entry);
+        return dispatch({ type: 'advance', line: null, comesBack: false });
+      }
       const isRight = shown.kind === 'right';
       advance(entry, { id: shown.eventId ?? entry.id, status: isRight ? 'right' : 'missed', comesBack: !isRight });
     },

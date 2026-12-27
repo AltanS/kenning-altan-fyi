@@ -1,6 +1,7 @@
 import type { MetaFunction } from 'react-router';
 
 import { SettingsPage } from '#app/components/settings/settings-page';
+import { useSectionLink } from '#app/hooks/use-section-link';
 import { documentTitle, metaLanguage, metaTitle } from '#app/i18n/meta-title';
 
 export const meta: MetaFunction = ({ matches }) => {
@@ -12,5 +13,6 @@ export const meta: MetaFunction = ({ matches }) => {
 };
 
 export default function SettingsRoute() {
+  useSectionLink();
   return <SettingsPage />;
 }

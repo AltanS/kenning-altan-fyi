@@ -9,6 +9,7 @@
 import type { TranslationResult } from '#app/lib/ai/contracts';
 import type { WordAnswer } from '#app/lib/dictionary/contracts';
 import { layerOf, listMeanings, type LearnerWord } from '#app/lib/page/learner-word';
+import { keepMark } from '#app/lib/page/marked-meaning';
 import type { Direction } from '#app/lib/page/pair';
 import { entryId, localDay } from '#app/lib/store/entry-id';
 import {
@@ -21,7 +22,7 @@ import {
   type Store,
   type Stored,
 } from '#app/lib/store/ports';
-import { isPractisable } from '#app/lib/tutor/own-words/recall-items';
+import { candidateKeys, isPractisable } from '#app/lib/tutor/own-words/recall-items';
 
 export interface Asked extends Direction {
   text: string;
@@ -82,8 +83,22 @@ function answerFields(answer: WordAnswer): Pick<EntryRow, 'translation' | 'answe
   return guess === null ? { translation: null } : { translation: guess.text, answeredBy: guess.engine };
 }
 
-export async function recordWordEntry(store: Store, asked: Asked, answer: WordAnswer, now: number): Promise<EntryRow> {
-  const entry: EntryRow = { ...(await newEntry(asked, now)), kind: 'word', ...answerFields(answer) };
+export interface WordEntryInput {
+  asked: Asked;
+  answer: WordAnswer;
+  /** The meaning that the reader has marked for this word before. */
+  marked: string | null;
+  now: number;
+}
+
+export async function recordWordEntry(store: Store, input: WordEntryInput): Promise<EntryRow> {
+  const { asked, answer, marked, now } = input;
+  const entry: EntryRow = {
+    ...(await newEntry(asked, now)),
+    kind: 'word',
+    headwordId: marked,
+    ...answerFields(answer),
+  };
   await store.rows.history.put(entry);
   return entry;
 }
@@ -142,11 +157,46 @@ export async function learnWord(
   return store.rows.items.put(row);
 }
 
-/** The reader picks another meaning. The word stays the same row, so it does not count as another lookup. */
-export async function pickMeaning(store: Store, word: LearnerWord): Promise<void> {
-  const known = await store.rows.items.get(learnerItemId(word));
-  if (known === null) return;
-  await store.rows.items.put({ ...known, gloss: word.gloss, glossSource: word.glossSource, conceptId: word.conceptId });
+export interface PickInput {
+  word: LearnerWord;
+  /** The word of the meaning that stood there until now. */
+  before: LearnerWord | null;
+  entryId: string;
+  now: number;
+}
+
+/** Only the lookup of this entry has put it into practice, and the reader has done nothing with it. */
+async function isUntouched(store: Store, row: LearnerItem, entry: string): Promise<boolean> {
+  if (row.source !== 'looked-up' || row.entryId !== entry || row.lookups > 1) return false;
+  const star = favoriteId({ lemma: row.lemma, from: row.lang, to: row.glossLang });
+  const logs = await Promise.all(candidateKeys(row).map((itemKey) => store.reviews.forItem(itemKey)));
+  return logs.flat().length === 0 && (await store.rows.favorites.get(star)) === null;
+}
+
+/**
+ * The reader picks another meaning. "yüz" is the face and a hundred: that is one word, so its row stays and nothing
+ * is counted again. "light" is "ışık" and "hafif": those are two, so the picked one goes into practice, and the one
+ * that the lookup had put there goes. The entry keeps the mark, for the next lookup.
+ */
+export async function pickMeaning(store: Store, { word, before, entryId: entry, now }: PickInput): Promise<void> {
+  await keepMark(store, entry, word.conceptId);
+  const id = learnerItemId(word);
+  const known = await store.rows.items.get(id);
+  if (known !== null) {
+    await store.rows.items.put({
+      ...known,
+      gloss: word.gloss,
+      glossSource: word.glossSource,
+      conceptId: word.conceptId,
+    });
+  }
+  const isIn =
+    known !== null ||
+    ((await takesLookups(store)) &&
+      (await learnWord(store, { word, source: 'looked-up', entryId: entry, context: null, now })) !== null);
+  if (!isIn || before === null || learnerItemId(before) === id) return;
+  const left = await store.rows.items.get(learnerItemId(before));
+  if (left !== null && (await isUntouched(store, left, entry))) await store.rows.items.remove(left.id);
 }
 
 /** Stars or unstars. The row for practice stays when a star goes: it has its own "Leave it out". */

@@ -18,10 +18,10 @@ import { z } from 'zod';
 
 import type { Route } from './+types/sign-out';
 import { syncNow } from '#app/components/account/sync-client';
-import i18n from '#app/i18n/i18n';
 import { forgetMaker } from '#app/lib/own-course/client';
 import { reportError } from '#app/lib/report-error';
-import { withToast } from '#app/lib/shell/late-toast';
+import { sayFarewell, type Farewell } from '#app/lib/shell/farewell';
+import { readDocumentInfo } from '#app/lib/shell/read-document-info';
 import { deleteWordsHere } from '#app/lib/sync/client/keep-data-without-account';
 import { signOutOrOwe } from '#app/lib/sync/client/owed-sign-out';
 import { isSyncFailed } from '#app/lib/sync/client/sync-failed';
@@ -60,22 +60,24 @@ export async function clientAction(args?: Pick<Route.ClientActionArgs, 'request'
   // The one thing that sign-out does delete: the key to the reader's model account.
   await forgetKey();
   // Before the server hears of it, so that a lost network holds nothing back.
-  const words = deletion.success ? await deleteWords(deletion.data) : 'kept';
+  const farewell = deletion.success ? await deleteWords(deletion.data) : 'signed-out';
   // It posts to `action` above by itself, because `serverAction` fails without a network.
   await Promise.race([signOutOrOwe(), after(SIGN_OUT_MS)]);
-  // A new document, because this one can still hold the words in its memory.
-  if (words === 'deleted') return redirectDocument('/');
-  return redirect(words === 'kept' ? '/' : '/settings#data');
+  // A new document, because this one can still hold the words in its memory. And from /account every way into the
+  // app is one, where the router would drop the section (`world-guard.ts`).
+  const isNewDocument = farewell === 'signed-out-words-deleted' || readDocumentInfo(document.documentElement).world === 'server';
+  sayFarewell({ farewell, isNewDocument });
+  const to = farewell === 'signed-out-words-still-here' ? '/settings#data' : '/';
+  return isNewDocument ? redirectDocument(to) : redirect(to);
 }
 
-async function deleteWords({ userId, mayLose }: Deletion): Promise<'deleted' | 'still-here'> {
+async function deleteWords({ userId, mayLose }: Deletion): Promise<Farewell> {
   try {
     await deleteWordsHere({ userId, mayLose });
-    return 'deleted';
+    return 'signed-out-words-deleted';
   } catch (cause) {
     reportError(cause, { operation: 'sign-out', step: 'delete-words' });
-    withToast((toast) => toast.error(i18n.t('settings:signOutStillHere'), { duration: Infinity }));
-    return 'still-here';
+    return 'signed-out-words-still-here';
   }
 }
 

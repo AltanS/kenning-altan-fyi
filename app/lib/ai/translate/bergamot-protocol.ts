@@ -14,7 +14,8 @@ export interface DirectionFiles {
 
 export interface BergamotJob {
   wasmUrl: string;
-  maxDirections: number;
+  /** How much memory the engines of all workers may hold together. */
+  maxBytes: number;
   /** One direction, or two with English in the middle. */
   route: DirectionFiles[];
   text: string;
@@ -25,5 +26,5 @@ export interface BergamotRequest extends BergamotJob {
 }
 
 export type BergamotReply =
-  | { id: number; ok: true; text: string; via: string | null }
+  | { id: number; ok: true; text: string; via: string | null; heapBytes: number }
   | { id: number; ok: false; message: string; reason: EngineReason | null };

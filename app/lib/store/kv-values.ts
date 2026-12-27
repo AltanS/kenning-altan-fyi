@@ -9,7 +9,6 @@ import { z } from 'zod';
 
 import type { JsonValue } from '#app/lib/json';
 import { LANGS } from '#app/lib/lang';
-import { StartedPlanSchema } from '#app/lib/tutor/today/started-plan';
 import type { KvValues } from './ports';
 
 export type KvKey = keyof KvValues;
@@ -37,11 +36,10 @@ const KV_SCHEMAS: KvSchemas = {
   lastExportAt: z.number(),
   nudgeShownOn: z.string(),
   tier: z.enum(['a', 'b', 'c', 'd']),
-  lastFinishedDay: z.number(),
-  startedPlan: StartedPlanSchema,
   stripHiddenDay: z.number(),
   stripOff: z.boolean(),
   sentencesTranslated: z.number(),
+  wordTapped: z.boolean(),
   modelOffer: z.enum(['unseen', 'refused', 'accepted']),
   makerModels: z.object({ advanced: z.string().min(1), fast: z.string().min(1) }),
   makerLimitUsd: z.number().positive(),

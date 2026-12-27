@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { PracticeWhen } from '#app/components/page/practice-when';
 import { TextButton } from '#app/components/page/text-button';
 import { useAttempt } from '#app/components/page/use-attempt';
 import { usePracticeStates } from '#app/components/page/use-practice-states';
@@ -10,7 +11,7 @@ import { learnerItemId } from '#app/lib/store/ports';
 import { useStore } from '#app/lib/store/use-live';
 import { cn } from '#app/lib/utils';
 
-/** "Comes back tomorrow, Leave it out". Nothing at all for a word that is not in practice: the line must be true. */
+/** "In today's practice, Leave it out". Nothing at all for a word that is not in practice: the line must be true. */
 export function PracticeFoot({ word, className }: { word: LearnerWord; className?: string }) {
   const { t } = useTranslation('word');
   const store = useStore();
@@ -26,14 +27,6 @@ export function PracticeFoot({ word, className }: { word: LearnerWord; className
     setIsWriting(true);
     await (isOut ? takeBack : leaveOut)(store, row, Date.now()).finally(() => setIsWriting(false));
   };
-  const when = (): string => {
-    if (now === null) return '';
-    if (now.state === 'out') return t('leftOut');
-    if (now.state === 'waiting') return t('waiting');
-    if (now.inDays === 0) return t('comesBackToday');
-    return now.inDays === 1 ? t('comesBack') : t('comesBackIn', { days: now.inDays });
-  };
-
   return (
     <div
       className={cn(
@@ -42,7 +35,7 @@ export function PracticeFoot({ word, className }: { word: LearnerWord; className
         className,
       )}
     >
-      <output>{when()}</output>
+      <output>{now !== null && <PracticeWhen now={now} />}</output>
       <TextButton disabled={isWriting} onClick={() => attempt('leave-out', change)}>
         {t(isOut ? 'takeIn' : 'leaveOut')}
       </TextButton>

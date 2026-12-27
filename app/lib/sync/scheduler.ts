@@ -1,6 +1,10 @@
 /**
- * When this page syncs: at the start, after a sign-in, when the network comes back, when the reader comes
- * back to the tab, and shortly after a write. With nobody signed in it does nothing at all.
+ * When this page syncs: at the start, after a sign-in, when the network comes back, at a visit, and shortly
+ * after a write. With nobody signed in it does nothing at all.
+ *
+ * A VISIT is the reader who comes back to the tab, or opens a screen that shows the account or its words. The
+ * session may have ended in the meantime, because the password was changed or the account was deleted on
+ * another device. A tab that nobody writes in would never hear of it.
  *
  * Every tab runs this. The Web Lock in `syncOnce` lets one of them sync at a time, and a row that one tab
  * has sent is no longer unsent in the others.
@@ -18,7 +22,7 @@ const SECOND = 1000;
 export const AFTER_WRITE_MS = 1.5 * SECOND;
 /** After the first unsent write, also while the writing goes on. */
 export const AFTER_WRITE_MAX_MS = 10 * SECOND;
-export const BETWEEN_VISITS_MS = 30 * SECOND;
+export const BETWEEN_VISITS_MS = 60 * SECOND;
 export const FIRST_RETRY_MS = 5 * SECOND;
 export const LAST_RETRY_MS = 300 * SECOND;
 /** A deploy is on its way, and the old server still answers. */
@@ -45,20 +49,33 @@ async function countWaiting(): Promise<number> {
   return unsent - refused.tooLong - refused.unreadable;
 }
 
+/** What a visit does on this page. null while no scheduler runs. */
+let visit: (() => void) | null = null;
+
+/** The reader has opened a screen that shows the account or its words. */
+export function countAsVisit(): void {
+  visit?.();
+}
+
 /** Returns the function that stops it. */
 export function startSyncScheduler(deps: SchedulerDeps = browser): () => void {
   if (globalThis.window === undefined) return () => undefined;
   const scheduler = createScheduler(deps);
-  const onVisible = (): void => {
+  const onVisit = (): void => {
     if (document.visibilityState === 'visible') scheduler.onVisit();
   };
+  visit = onVisit;
   window.addEventListener('online', scheduler.onOnline);
-  document.addEventListener('visibilitychange', onVisible);
+  // Two windows side by side are both visible all the time.
+  window.addEventListener('focus', onVisit);
+  document.addEventListener('visibilitychange', onVisit);
   setSyncSessionListener(scheduler.onSession);
   scheduler.onSession();
   return () => {
     window.removeEventListener('online', scheduler.onOnline);
-    document.removeEventListener('visibilitychange', onVisible);
+    window.removeEventListener('focus', onVisit);
+    document.removeEventListener('visibilitychange', onVisit);
+    visit = null;
     setSyncSessionListener(null);
     scheduler.stop();
   };

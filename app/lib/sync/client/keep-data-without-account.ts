@@ -25,14 +25,17 @@ export interface GoneAccount {
   open?: string;
 }
 
-/** Changes nothing when this device holds nothing of the account, so it may run again. */
-export function keepDataWithoutAccount(account: GoneAccount): Promise<void> {
+/**
+ * Changes nothing when this device holds nothing of the account, so it may run again. True when the words were
+ * the account's until now.
+ */
+export function keepDataWithoutAccount(account: GoneAccount): Promise<boolean> {
   return endAccount({ ...account, end: letGoOf });
 }
 
 /** Throws when the browser does not delete. The words are still there then. */
-export function deleteDataOfAccount(account: GoneAccount): Promise<void> {
-  return endAccount({ ...account, end: emptyForGood });
+export async function deleteDataOfAccount(account: GoneAccount): Promise<void> {
+  await endAccount({ ...account, end: emptyForGood });
 }
 
 export interface WordsHere extends GoneAccount {
@@ -45,8 +48,8 @@ export interface WordsHere extends GoneAccount {
  * after it. Throws when the browser does not delete, and when more would be lost than the reader knows of. The
  * words are still there then.
  */
-export function deleteWordsHere({ mayLose, open = OPEN_DATABASE, ...account }: WordsHere): Promise<void> {
-  return endAccount({
+export async function deleteWordsHere({ mayLose, open = OPEN_DATABASE, ...account }: WordsHere): Promise<void> {
+  await endAccount({
     ...account,
     open,
     end: async (name) => {
@@ -59,15 +62,18 @@ export function deleteWordsHere({ mayLose, open = OPEN_DATABASE, ...account }: W
   });
 }
 
-async function endAccount({ userId, device = appDevice.store.device, open = OPEN_DATABASE, end }: GoneAccount & { end: (name: string) => Promise<void> }): Promise<void> {
+/** False when this device holds nothing of the account. */
+async function endAccount({ userId, device = appDevice.store.device, open = OPEN_DATABASE, end }: GoneAccount & { end: (name: string) => Promise<void> }): Promise<boolean> {
   clearSyncSession();
-  await withSyncLock(async () => {
+  const isHere = await withSyncLock(async () => {
     const name = (await isOf({ userId, device })) ? open : await findDatabaseOf({ userId, except: open });
-    if (name === null) return;
+    if (name === null) return false;
     await end(name);
     noteOwner({ name, userId: null });
+    return true;
   });
   if (readDeviceAccount()?.userId === userId) clearSignedInHint();
+  return isHere;
 }
 
 async function isOf({ userId, device }: Required<Pick<GoneAccount, 'userId' | 'device'>>): Promise<boolean> {

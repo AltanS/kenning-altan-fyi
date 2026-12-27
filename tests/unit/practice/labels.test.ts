@@ -9,8 +9,10 @@ import { quote, SLOT } from '#app/components/practice/text/fill';
 import { reasonText } from '#app/components/practice/text/reason-text';
 import { slotName } from '#app/components/practice/text/slot-label';
 import { LANGS, type Lang } from '#app/lib/lang';
+import { localDay } from '#app/lib/store/entry-id';
 import { foldCard } from '#app/lib/tutor/schedule/fold';
 import { loadCorpus } from '../../../scripts/content/load';
+import { learningDay, type StepReason } from '#app/lib/tutor/types';
 import { answer } from '../tutor/events';
 import { copy, TODAY, unit } from './helpers';
 
@@ -49,11 +51,14 @@ const TIMES = {
 } as const;
 
 const dayAt = (distance: number) => dayLabel({ day: TODAY + distance, today: TODAY, uiLanguage: 'en' });
-const fromPage = (day: string | null, lookups: number) =>
-  reasonText(
-    { kind: 'origin', origin: { kind: 'page', entryId: null, day }, lookups },
-    { today: TODAY, uiLanguage: 'en', explainIn: 'en', units: [unit(1)], ownTitle: null, t: copy('practice') },
-  );
+const reasonOn = (reason: StepReason, { today = TODAY, lng = 'en' }: { today?: number; lng?: 'en' | 'de' } = {}) =>
+  reasonText(reason, { today, uiLanguage: lng, explainIn: lng, units: [unit(1)], ownTitle: null, t: copy('practice', lng) });
+const page = (day: string | null, lookups = 1): StepReason => ({
+  kind: 'origin',
+  origin: { kind: 'page', entryId: null, day },
+  lookups,
+});
+const fromPage = (day: string | null, lookups: number) => reasonOn(page(day, lookups));
 
 describe('the name of a form', () => {
   it('asks a question for a Turkish case and never shows the slot id', () => {
@@ -127,6 +132,27 @@ describe('why a word is on the page', () => {
     assert.equal(fromPage('2026-12-25', 1), 'From your page, yesterday');
     assert.equal(fromPage('2026-12-25', 3), 'Looked up on 3 days');
     assert.equal(fromPage(null, 1), 'From your page');
+  });
+
+  it('never names a later day: the page has a new day at midnight, and practice at four', () => {
+    for (const minutes of [0, 6, 90, 239, 240, 600, 1439]) {
+      const at = Date.UTC(2026, 11, 27, 0, minutes);
+      const today = learningDay(at, 0);
+      const texts = (['en', 'de'] as const).map((lng) => reasonOn(page(localDay(at, 0)), { today, lng }));
+      assert.deepEqual(texts, ['From your page, today', 'Von deiner Seite, heute'], `minute ${minutes}`);
+    }
+  });
+
+  it('calls the evening before today until four, and yesterday after that', () => {
+    const texts = [3, 4].map((hour) =>
+      reasonOn(page('2026-12-26'), { today: learningDay(Date.UTC(2026, 11, 27, hour), 0) }),
+    );
+    assert.deepEqual(texts, ['From your page, today', 'From your page, yesterday']);
+  });
+
+  it('names no later day for a miss from a device whose clock is ahead', () => {
+    assert.equal(reasonOn({ kind: 'missed', day: TODAY + 1 }), 'Was hard today');
+    assert.equal(reasonOn({ kind: 'missed', day: TODAY - 1 }), 'Was hard yesterday');
   });
 });
 

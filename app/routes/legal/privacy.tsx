@@ -69,8 +69,7 @@ import { OPERATOR } from './operator';
  *     `drizzle/schema/shared-courses.ts`, `app/models/shared-courses.server.ts` and
  *     `app/models/course-review.server.ts`.
  *   - section 13: `app/lib/shell/head-script.ts`, `app/lib/auth/session-renewal.ts`,
- *     `app/components/ui/sidebar.tsx`, `app/utils/toast.server.ts` and
- *     `STORAGE_KEYS` in `app/lib/shell/contract.ts`.
+ *     `app/components/ui/sidebar.tsx` and `STORAGE_KEYS` in `app/lib/shell/contract.ts`.
  *
  * NOT IN THIS REPO: the access log and its 15 days, CrowdSec, the backups, and
  * Matomo, which showed shortened addresses and visits of two years ago on 2026-12-26.
@@ -264,7 +263,6 @@ export function PrivacyContent({ isSharingOpen = COURSE_LICENCE !== null }: { is
           <li>{t('privacy.s13Item1')}</li>
           <li>{t('privacy.s13Item2')}</li>
           <li>{t('privacy.s13Item3')}</li>
-          <li>{t('privacy.s13Item4')}</li>
         </ul>
         <P className="mt-4">{t('privacy.s13Body2')}</P>
       </section>

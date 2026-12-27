@@ -3,7 +3,7 @@ import { describe, it } from 'node:test';
 
 import { learnerSetup } from '../../../app/components/practice/learner/learner-setup.ts';
 import { glossChoices, languageProfile, readerProfile } from '../../../app/components/settings/profile-model.ts';
-import { arrangePacks, listedPacks, sizeText } from '../../../app/components/settings/packs-model.ts';
+import { arrangePacks, listedPacks, sizeText, usualRows } from '../../../app/components/settings/packs-model.ts';
 import type { Lang } from '../../../app/lib/lang.ts';
 import type { PackEntry, PackState } from '../../../app/lib/packs/manifest.ts';
 import type { LanguageProfile, PersonProfile, ProfileRow } from '../../../app/lib/store/ports.ts';
@@ -67,6 +67,29 @@ describe('settings models', () => {
 function ids(list: { pack: PackEntry }[]): string[] {
   return list.map((row) => row.pack.id);
 }
+
+describe('the room that is kept for the list of packs', () => {
+  const others = ['de', 'tr', 'es'] as const;
+  const translation = (from: Lang, to: Lang): PackEntry => ({ ...pack(`${from}-${to}`, 'mt'), pair: { from, to } });
+  const ofLanguage = (kind: PackEntry['kind'], lang: Lang): PackEntry => ({ ...pack(`${kind}-${lang}`, kind), lang });
+  const full = [
+    pack('engine', 'engine'),
+    pack('words', 'lexicon'),
+    ...others.flatMap((lang) => [translation(lang, 'en'), translation('en', lang)]),
+    ...(['en', ...others] as const).flatMap((lang) => [ofLanguage('course', lang), ofLanguage('sentences', lang)]),
+  ];
+
+  it('is as long as the list that arrives, for every reader', () => {
+    const rows = full.map((entry) => ({ pack: entry, state: { state: 'absent' } as const }));
+    for (const learning of [null, 'en', ...others] as const) {
+      for (const own of ['en', ...others] as const) {
+        if (own === learning) continue;
+        const reader = { learning, own };
+        assert.equal(usualRows(reader), arrangePacks(rows, reader).main.length, `${learning} ${own}`);
+      }
+    }
+  });
+});
 
 describe('the order of the packs', () => {
   const mt = (from: Lang, to: Lang, state: PackState = { state: 'absent' }) => ({ pack: { ...pack(`${from}-${to}`, 'mt'), pair: { from, to } }, state });

@@ -29,8 +29,12 @@ export interface BergamotEngineEnv {
   onHidden?: (listener: () => void) => void;
 }
 
-/** Four directions use 465 MB, too much for a phone (design 6.3). */
-const MAX_DIRECTIONS = { mobile: 2, laptop: 4 };
+/**
+ * How much memory the engines may hold together. A phone ends a page that holds much, and then the reader loses more
+ * than the second or so that loading a direction again takes. One direction takes 134 to 206 million bytes and a
+ * route of two takes 261 to 304 (measured). So every route fits on a phone, and en to tr stays beside tr to en.
+ */
+const MAX_BYTES = { mobile: 310_000_000, laptop: 700_000_000 };
 
 const TEST_SENTENCES = { en: 'Hello.', de: 'Hallo.', tr: 'Merhaba.', es: 'Hola.' } satisfies Record<Lang, string>;
 
@@ -92,8 +96,8 @@ export function createBergamotEngine(env: BergamotEngineEnv): TranslationEngine 
         };
       }),
     );
-    const maxDirections = (await mobile()) ? MAX_DIRECTIONS.mobile : MAX_DIRECTIONS.laptop;
-    return { wasmUrl: fileUrl(engineFiles, '.wasm'), maxDirections, route };
+    const maxBytes = (await mobile()) ? MAX_BYTES.mobile : MAX_BYTES.laptop;
+    return { wasmUrl: fileUrl(engineFiles, '.wasm'), maxBytes, route };
   }
 
   async function download(

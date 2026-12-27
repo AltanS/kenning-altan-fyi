@@ -4,7 +4,6 @@ import { Check, Pencil } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import type { Lang } from '#app/lib/lang';
-import { cn } from '#app/lib/utils';
 import { Fill, quote, SLOT } from '../text/fill';
 import { InkedText, Target } from '../text/target-text';
 import { InkField } from './exercise/ink-field';
@@ -57,11 +56,8 @@ export function WriteOnce({ answer, lang, onDone }: WriteOnceProps) {
   const noteId = useId();
   const isWritten = result?.kind === 'right';
 
-  /** "Go on" sticks to the end of the screen, so the browser takes what lies behind it for visible. Hence the margins. */
-  const reveal = (): void => formRef.current?.scrollIntoView({ block: 'nearest' });
-
   useEffect(() => {
-    if (result !== null) reveal();
+    if (result !== null) formRef.current?.scrollIntoView({ block: 'nearest' });
   }, [result]);
 
   const submit = (event: FormEvent): void => {
@@ -78,7 +74,7 @@ export function WriteOnce({ answer, lang, onDone }: WriteOnceProps) {
       ref={formRef}
       noValidate
       onSubmit={submit}
-      className="mt-5 scroll-mt-16 scroll-mb-24 rounded-lg bg-muted p-4 [&_input]:scroll-mt-28 [&_input]:scroll-mb-48"
+      className="mt-3 scroll-mt-16 scroll-mb-4 rounded-lg bg-muted p-4 [&_input]:scroll-mt-28 [&_input]:scroll-mb-32"
     >
       <p id={noteId} aria-live="polite" className="text-sm">
         <WriteOnceNote result={result} lang={lang} />
@@ -92,10 +88,7 @@ export function WriteOnce({ answer, lang, onDone }: WriteOnceProps) {
         fieldRef={fieldRef}
         describedBy={noteId}
       />
-      {/* It keeps its place, so that "Go on" does not move away from the finger. */}
-      <div className={cn(isWritten && 'invisible')}>
-        <LetterKeys lang={lang} fieldRef={fieldRef} onChange={setText} />
-      </div>
+      {!isWritten && <LetterKeys lang={lang} fieldRef={fieldRef} onChange={setText} />}
     </form>
   );
 }

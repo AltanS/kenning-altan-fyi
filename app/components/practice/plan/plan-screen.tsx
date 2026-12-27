@@ -17,6 +17,7 @@ import type { LearnerSetup } from '../learner/learner-setup';
 import { startCourse } from '../learner/profile-writes';
 import { useLearner } from '../learner/use-learner';
 import { languageName } from '../text/language-name';
+import { planHeadline } from '../text/plan-headline';
 import { dayText } from '../text/reason-text';
 import { countText } from '../text/count-text';
 import { ContentLoading } from '../ui/content-loading';
@@ -70,7 +71,7 @@ interface Head {
 function useHead({ page }: PageProps): Head {
   const { t, i18n } = useTranslation('practice');
   const { today, dueTomorrow, next } = page;
-  const { state, minutes, day } = today.card;
+  const { state, day } = today.card;
   const steps = today.full.steps.length;
   const waiting = dueTomorrow.words + dueTomorrow.rules;
 
@@ -95,23 +96,31 @@ function useHead({ page }: PageProps): Head {
         });
     return { title: t('nothingDueTitle'), note, action: <LookUpButton isMain={false} /> };
   }
-  return {
-    title: t('steps', { count: steps }),
-    note: t('minutes', { count: minutes }),
-    action: <StartButton page={page} />,
-  };
+  const { title, minutes } = planHeadline({ today, uiLanguage: i18n.language, t });
+  return { title, note: minutes, action: <StartButton page={page} /> };
 }
 
-function CourseSection({ page, content, setup, onReload }: PageProps & { onReload: () => void }) {
+interface CourseSectionProps extends PageProps {
+  onReload: () => void;
+  /** The plan offers to start with the first unit, so its name stands there and not here a second time. */
+  isOffered: boolean;
+}
+
+function CourseSection({ page, content, setup, onReload, isOffered }: CourseSectionProps) {
   const { t } = useTranslation('practice');
   const { units } = page;
   const current = currentUnit(units);
+  const title = isOffered ? undefined : current?.unit.title[setup.explainIn];
   return (
     <Section title={t('courseHeading')}>
       {content.course.state !== 'ready' && <CourseNotice content={content} onReload={onReload} />}
       {content.course.state === 'ready' && (
-        <RowLink to="/practice/course" title={current?.unit.title[setup.explainIn] ?? t('courseDone')}>
-          <span className="tabular-nums">{t('courseAt', { n: current?.n ?? units.length, total: units.length })}</span>
+        <RowLink to="/practice/course" title={title ?? t('courseDone')}>
+          <span className="tabular-nums">
+            {isOffered ?
+              t('unitCount', { count: units.length })
+            : t('courseAt', { n: current?.n ?? units.length, total: units.length })}
+          </span>
         </RowLink>
       )}
     </Section>
@@ -168,6 +177,7 @@ function Day(props: PageProps & { onReload: () => void }) {
       []
     : planLineTexts({
         today,
+        newWords: page.newWords,
         units: [...units.map(({ unit }) => unit), ...page.own.units],
         own: page.own,
         explainIn: setup.explainIn,
@@ -176,6 +186,7 @@ function Day(props: PageProps & { onReload: () => void }) {
       });
   const offer =
     offered === null || card.state === 'done' ? null : { title: offered.title[setup.explainIn], onStart: start };
+  const hasPlan = !isEmptyFirst && (lines.length > 0 || offer !== null);
   const aside = {
     first: full.steps.length > 0 ? t('firstLine') : '',
     started: t('startedLine'),
@@ -195,12 +206,12 @@ function Day(props: PageProps & { onReload: () => void }) {
           {aside !== '' && <p className="mt-3 text-sm">{aside}</p>}
         </section>
       }
-      {!isEmptyFirst && (lines.length > 0 || offer !== null) && (
+      {hasPlan && (
         <div className="mt-6">
-          <PlanCard lines={lines} offer={offer} />
+          <PlanCard lines={lines} lang={lang} offer={offer} />
         </div>
       )}
-      {hasCourseSection && <CourseSection {...props} onReload={onReload} />}
+      {hasCourseSection && <CourseSection {...props} isOffered={hasPlan && offer !== null} />}
       <TalkSection page={page} setup={setup} />
       <MoreCourses lang={lang} />
       <p className="mt-8 text-xs text-muted-foreground">{t(storedNote(hint))}</p>

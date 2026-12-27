@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef } from 'react';
-import { Check } from 'lucide-react';
+import { Check, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { Button } from '#app/components/ui/button';
@@ -29,23 +29,41 @@ export interface ChooseExerciseProps {
 const OPTION =
   'flex min-h-13 items-center gap-3 rounded-lg border bg-background px-4 py-2 text-left font-mono text-lg outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50';
 
-function optionClasses({
-  isAnswered,
-  isKey,
-  isPicked,
-}: {
-  isAnswered: boolean;
-  isKey: boolean;
-  isPicked: boolean;
-}): string {
-  if (!isAnswered) return cn(OPTION, 'hover:border-brand-ink/40 hover:bg-primary/5');
-  if (isKey)
-    return cn(
-      OPTION,
-      'border-brand-ink font-semibold ring-1 ring-brand-ink ring-inset',
-      isPicked && 'bg-primary text-primary-foreground',
-    );
-  return cn(OPTION, isPicked ? 'border-transparent bg-primary text-primary-foreground' : 'opacity-45');
+/** What an option is once the answer is in. 'rest' was neither right nor picked. */
+type OptionState = 'open' | 'right' | 'wrong' | 'rest';
+
+/** No gold after the check: gold is the button to press next. */
+const LOOKS = {
+  open: 'hover:border-brand-ink/40 hover:bg-primary/5',
+  right: 'border-success bg-success/10 font-semibold ring-1 ring-success ring-inset',
+  wrong: 'border-destructive bg-destructive/10',
+  rest: 'text-muted-foreground',
+} as const satisfies Record<OptionState, string>;
+
+function optionState(
+  option: string,
+  { picked, rightAnswer }: Pick<ChooseExerciseProps, 'picked' | 'rightAnswer'>,
+): OptionState {
+  if (picked === null) return 'open';
+  if (option === rightAnswer) return 'right';
+  return option === picked ? 'wrong' : 'rest';
+}
+
+/** The mark of an option, and the same in words for who does not see it. */
+function OptionMark({ state }: { state: OptionState }) {
+  const { t, i18n } = useTranslation('session');
+  if (state === 'open' || state === 'rest') return null;
+  const isRight = state === 'right';
+  return (
+    <>
+      <span lang={i18n.language} className="sr-only">
+        {t(isRight ? 'optionRight' : 'optionWrong')}
+      </span>
+      {isRight ?
+        <Check aria-hidden="true" className="size-5 shrink-0 text-success" />
+      : <X aria-hidden="true" className="size-5 shrink-0 text-destructive" />}
+    </>
+  );
 }
 
 /** One sentence with a blank and two to four words for it, or two to four whole sentences. A tap is the answer. */
@@ -98,26 +116,26 @@ export function ChooseExercise({
         aria-label={t(isSentence ? 'chooseSentence' : 'choose')}
         className={cn('mt-4 grid gap-2', !isSentence && (options.length === 4 ? 'sm:grid-cols-2' : 'sm:grid-cols-3'))}
       >
-        {options.map((option, index) => (
-          <button
-            key={option}
-            ref={index === 0 ? firstRef : undefined}
-            type="button"
-            lang={lang}
-            disabled={isAnswered}
-            onClick={() => onPick(option)}
-            className={optionClasses({ isAnswered, isKey: option === rightAnswer, isPicked: option === picked })}
-          >
-            <kbd
-              aria-hidden="true"
-              className="min-w-2.5 font-sans text-xs font-medium text-muted-foreground in-[.bg-primary]:text-inherit"
+        {options.map((option, index) => {
+          const state = optionState(option, { picked, rightAnswer });
+          return (
+            <button
+              key={option}
+              ref={index === 0 ? firstRef : undefined}
+              type="button"
+              lang={lang}
+              disabled={isAnswered}
+              onClick={() => onPick(option)}
+              className={cn(OPTION, LOOKS[state])}
             >
-              {index + 1}
-            </kbd>
-            <span className="min-w-0 flex-1 wrap-anywhere">{option}</span>
-            {isAnswered && option === rightAnswer && <Check aria-hidden="true" className="size-4 shrink-0" />}
-          </button>
-        ))}
+              <kbd aria-hidden="true" className="min-w-2.5 font-sans text-xs font-medium text-muted-foreground">
+                {index + 1}
+              </kbd>
+              <span className="min-w-0 flex-1 wrap-anywhere">{option}</span>
+              <OptionMark state={state} />
+            </button>
+          );
+        })}
       </fieldset>
       {!isAnswered && (
         <ActionRow>

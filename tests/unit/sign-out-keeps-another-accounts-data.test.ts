@@ -10,7 +10,7 @@ import { beforeEach, describe, it, mock } from 'node:test';
 import assert from 'node:assert/strict';
 
 import { list } from './store/fixtures';
-import { installLocalStorage } from './sync/browser';
+import { installDocument, installLocalStorage } from './sync/browser';
 import { FakeServer } from './sync/fake-server';
 
 mock.module('#app/services/session.server', { namedExports: { destroyUserSession: () => Promise.resolve('cookie=') } });
@@ -33,6 +33,7 @@ let sessionAtTheEnd: ReturnType<typeof getSyncSession> | 'not run' = 'not run';
 
 beforeEach(async () => {
   installLocalStorage();
+  installDocument('app');
   reported.length = 0;
   sessionAtTheEnd = 'not run';
   server = new FakeServer();

@@ -132,7 +132,6 @@
     "s13Item1": "A cookie with the language of the interface. It is set on your first visit and lasts one year.",
     "s13Item2": "A session cookie, if you sign in. It keeps you signed in and expires 400 days after your last visit at the latest.",
     "s13Item3": "A cookie that remembers whether the side bar is open, for 7 days. It is set when you open or close the side bar.",
-    "s13Item4": "A cookie that shows you one message after you change your password.",
     "s13Body2": "Your browser's own storage is not a cookie and is not sent with a request. Kenning uses it for the data in section 3, for the files of the app, the languages, and the courses, so that they work without a connection, and for a few settings. The settings include the colour theme, the interface language, which packs you downloaded, the models and the limit that you chose for new courses, the account numbers that were used in this browser, and the difference between your clock and the clock of our server. The wish that you are typing stays there until you close the tab. The key for OpenRouter is there only if you chose this (section 11).",
     "s14Heading": "14. Where your data is and how long we keep it",
     "s14Body1": "Our servers are hosted by Hetzner in Germany, inside the European Union. Every night we back up the database to Amazon S3 in Frankfurt, Germany. We keep a backup for 7 days, and a deleted backup can stay there for up to two more days.",

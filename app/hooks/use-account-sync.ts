@@ -34,15 +34,21 @@
  *
  * AN ANSWER THAT NAMES NOBODY PAUSES SYNC TOO. No request would be refused then,
  * because none starts without a name, so `useHintConfirmation` writes the pause.
+ *
+ * A SESSION CAN END WHILE THE PAGE IS OPEN. Opening Settings, the account or the
+ * notebook asks the server like coming back to the tab does (`scheduler.ts`), and
+ * the refusal draws the ribbon. A page that a server wrote for the ended session
+ * loads its data again then too, or `/account` would go on naming the reader.
  */
-import { useEffect } from 'react';
-import { useRevalidator } from 'react-router';
+import { useEffect, useRef } from 'react';
+import { useLocation, useRevalidator } from 'react-router';
 
 import { useIsOffline } from '#app/hooks/use-is-offline';
 import { useMe } from '#app/hooks/use-me';
 import { useSignedInHint } from '#app/hooks/use-signed-in-hint';
+import { showsAccount } from '#app/lib/sync/account-screens';
 import { watchOwedSignOut } from '#app/lib/sync/client/owed-sign-out';
-import { startSyncScheduler } from '#app/lib/sync/scheduler';
+import { countAsVisit, startSyncScheduler } from '#app/lib/sync/scheduler';
 import { decideSyncSession } from '#app/lib/sync/sync-decision';
 import { clearSyncSession, getSyncSession, setSyncSession } from '#app/lib/sync/sync-session';
 
@@ -54,10 +60,23 @@ export function useAccountSync(): void {
   const decision = decideSyncSession({ rootUserId, isOnline, hint });
   const syncUserId = decision.kind === 'sync' ? decision.userId : null;
 
+  const hasEnded = hint?.pause?.reason === 'expired';
+  const wasOpen = useRef(false);
+
   const { revalidate } = useRevalidator();
+  const { pathname } = useLocation();
 
   useEffect(() => watchOwedSignOut({ onSignedOut: () => void revalidate() }), [revalidate]);
   useEffect(() => startSyncScheduler(), []);
+  // After the scheduler, so that it is there on the first screen.
+  useEffect(() => {
+    if (showsAccount(pathname)) countAsVisit();
+  }, [pathname]);
+
+  useEffect(() => {
+    if (hasEnded && wasOpen.current) void revalidate();
+    wasOpen.current = hint !== null && !hasEnded;
+  }, [hint, hasEnded, revalidate]);
 
   useEffect(() => {
     if (syncUserId === null) {

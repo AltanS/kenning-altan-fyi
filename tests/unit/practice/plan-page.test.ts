@@ -5,8 +5,12 @@ import type { LanguageContent } from '#app/components/practice/content/language-
 import { startCourse } from '#app/components/practice/learner/profile-writes';
 import { planLineTexts, type PlanLineText } from '#app/components/practice/plan/plan-lines';
 import { readPlan, type PlanPage } from '#app/components/practice/plan/read-plan';
+import { endSession } from '#app/components/practice/session/end-session';
+import { SLOT } from '#app/components/practice/text/fill';
+import { planHeadline } from '#app/components/practice/text/plan-headline';
+import { practiceStates, readPractice } from '#app/lib/page/practice-mark';
 import type { Store } from '#app/lib/store/ports';
-import { skillKey, type StepReason } from '#app/lib/tutor/types';
+import { skillKey, type StepReason, type Today } from '#app/lib/tutor/types';
 import { answer } from '../tutor/events';
 import { content, copy, NOW, plannerFor, storeWith, TODAY, unit, word, wordKeyOf } from './helpers';
 
@@ -16,7 +20,7 @@ const words = LEMMAS.map((lemma) => word(lemma));
 async function read(
   store: Store,
   from: LanguageContent = content(),
-): Promise<{ page: PlanPage; lines: PlanLineText[] }> {
+): Promise<{ page: PlanPage; lines: PlanLineText[]; title: string }> {
   const row = await store.rows.profile.get('tr');
   const profile = row?.kind === 'language' ? row : null;
   const page = await readPlan(store, {
@@ -27,16 +31,12 @@ async function read(
     now: NOW,
   });
   const units = page.units.map((state) => state.unit);
+  const { today, newWords } = page;
+  const t = copy('practice');
   return {
     page,
-    lines: planLineTexts({
-      today: page.today,
-      units,
-      own: page.own,
-      explainIn: 'en',
-      language: 'Turkish',
-      t: copy('practice'),
-    }),
+    lines: planLineTexts({ today, newWords, units, own: page.own, explainIn: 'en', language: 'Turkish', t }),
+    title: planHeadline({ today, uiLanguage: 'en', t }).title,
   };
 }
 
@@ -71,13 +71,7 @@ describe('the five states of the day', () => {
   });
 
   it('is done after the finished plan, and counts tomorrow', async () => {
-    const store = await withDueWords();
-    for (const lemma of LEMMAS)
-      await store.reviews.append(
-        answer({ id: `again-${lemma}`, itemKey: wordKeyOf(lemma), day: TODAY, rating: 'again' }),
-      );
-    await store.kv.set('lastFinishedDay', TODAY);
-    const { page } = await read(store);
+    const { page } = await read(await missedDay());
     assert.equal(page.today.card.state, 'done');
     assert.deepEqual(page.dueTomorrow, { words: 3, rules: 0 });
   });
@@ -92,10 +86,80 @@ describe('the five states of the day', () => {
   });
 });
 
+/** Every due word was missed once and then known. */
+async function missedDay(): Promise<Store> {
+  const store = await withDueWords();
+  for (const lemma of LEMMAS)
+    await store.reviews.append(
+      answer({ id: `again-${lemma}`, itemKey: wordKeyOf(lemma), day: TODAY, rating: 'again' }),
+    );
+  // A finished plan has had the second try of each miss too.
+  for (const lemma of LEMMAS)
+    await store.reviews.append(answer({ id: `second-${lemma}`, itemKey: wordKeyOf(lemma), day: TODAY, retry: true }));
+  return store;
+}
+
+/** The words that Saved calls "Comes back tomorrow". */
+async function savedForTomorrow(store: Store): Promise<number> {
+  const rows = await store.rows.items.list();
+  const { planToday } = plannerFor(store);
+  const states = await practiceStates({ rows, cards: await readPractice(store, rows), planToday, now: NOW });
+  return [...states.values()].filter((state) => state.state === 'in' && state.inDays === 1).length;
+}
+
+describe('what Practice says about tomorrow', () => {
+  /** The day is done, and four words were looked up after it. */
+  async function doneWithNewWords(): Promise<Store> {
+    const store = await missedDay();
+    for (const lemma of ['nehir', 'ekmek', 'su', 'ev'])
+      await store.rows.items.put(word(lemma, { addedAt: NOW, lastLookupAt: NOW }));
+    return store;
+  }
+
+  it('counts the new words of tomorrow too, as many as Saved names', async () => {
+    const store = await doneWithNewWords();
+    const { page } = await read(store);
+    assert.equal(page.today.card.state, 'done');
+    assert.equal(await savedForTomorrow(store), 7);
+    assert.deepEqual(page.dueTomorrow, { words: 7, rules: 0 });
+  });
+
+  it('is the same at the end of the session', async () => {
+    const store = await doneWithNewWords();
+    const planner = plannerFor(store);
+    const { tomorrow } = await endSession({ store, planner, before: new Map(), itemKeys: [], now: NOW });
+    assert.deepEqual(tomorrow, (await read(store)).page.dueTomorrow);
+  });
+
+  it('leaves out what today still holds, as Saved does, when the end comes before the day is done', async () => {
+    const store = await storeWith({ words: LEMMAS.map((lemma) => word(lemma)) });
+    const planner = plannerFor(store);
+    assert.equal((await planner.planToday(NOW)).full.steps.length > 0, true);
+    const { tomorrow } = await endSession({ store, planner, before: new Map(), itemKeys: [], now: NOW });
+    assert.equal(await savedForTomorrow(store), 0);
+    assert.deepEqual(tomorrow, { words: 0, rules: 0 });
+  });
+
+  it('is the next day on a quiet day when only new words wait for it', async () => {
+    const store = await withDueWords();
+    const { today } = (await read(store)).page;
+    const quiet: Today = { ...today, card: { ...today.card, state: 'quiet' }, full: { ...today.full, steps: [] } };
+    const step = { kind: 'meet-word', itemKey: wordKeyOf('nehir') } as const;
+    const withNew: Today = { ...today, full: { ...today.full, steps: [step] } };
+    const nextOn = async (tomorrow: Today) => {
+      const planner = { planToday: async (at: number) => (at === NOW ? quiet : tomorrow) };
+      const page = await readPlan(store, { planner, content: content(), profile: null, glossLang: 'en', now: NOW });
+      return page.next;
+    };
+    assert.deepEqual(await nextOn(withNew), { day: TODAY + 1, hasWords: true });
+    assert.equal(await nextOn(quiet), null);
+  });
+});
+
 describe('the lines of the plan', () => {
   it('never name a due word or its meaning', async () => {
     const { lines } = await read(await withDueWords('course'));
-    const said = JSON.stringify(lines.map(({ title, details, why }) => ({ title, details, why })));
+    const said = JSON.stringify(lines.map(({ title, details, named, why }) => ({ title, details, named, why })));
     assert.ok(lines.some((line) => line.part === 'bring-back'));
     for (const { lemma, gloss } of words) {
       assert.ok(!said.includes(lemma), `${lemma} is on the card`);
@@ -116,6 +180,38 @@ describe('the lines of the plan', () => {
     );
     const { lines } = await read(store);
     assert.deepEqual(lines[0]?.details, ['3 words and 1 rule']);
+  });
+
+  it('name the new words, so that the learner knows what waits', async () => {
+    const { lines } = await read(await storeWith({ words: [word('istasyon'), word('hesap')] }));
+    const line = lines.find(({ part }) => part === 'new');
+    assert.equal(line?.named?.text, `2 new words: ${SLOT}`);
+    assert.deepEqual(line?.named?.names.split(', ').toSorted(), ['hesap', 'istasyon']);
+    assert.deepEqual(line?.details, []);
+  });
+
+  it('count the new words as soon as one was met, because then its name is the answer', async () => {
+    const store = await storeWith({ words: [word('istasyon'), word('hesap')] });
+    const { page, lines } = await read(store);
+    const met = page.today.full.steps.filter((step) => step.kind === 'first-recall');
+    assert.equal(met.length, 2);
+    const [first] = met;
+    const steps = page.today.full.steps.filter((step) => step.kind !== 'meet-word' || step.itemKey !== first?.itemKey);
+    const rest = { ...page.today, full: { ...page.today.full, steps } };
+    const planner = { planToday: async () => rest };
+    const next = await readPlan(store, { planner, content: content(), profile: null, glossLang: 'en', now: NOW });
+    assert.deepEqual(next.newWords, []);
+    const [line] = planLineTexts({
+      today: rest,
+      newWords: next.newWords,
+      units: [],
+      own: next.own,
+      explainIn: 'en',
+      language: 'Turkish',
+      t: copy('practice'),
+    });
+    assert.deepEqual([line?.named, line?.details], [null, ['2 new words']]);
+    assert.notEqual(lines[0]?.named, null);
   });
 
   it('say every reason of the engine in both languages', async () => {
@@ -143,6 +239,7 @@ describe('the lines of the plan', () => {
         };
         const [line] = planLineTexts({
           today,
+          newWords: [],
           units: [unit(1)],
           own: page.own,
           explainIn: lng,
@@ -153,6 +250,53 @@ describe('the lines of the plan', () => {
         assert.match(why, /^\p{Lu}.*\.$/u, `${lng} ${JSON.stringify(reason)}`);
       }
     }
+  });
+
+  it('say "it" of one rule with three exercises, and "some" of two things', async () => {
+    const { page } = await read(await withDueWords());
+    const { card, full } = page.today;
+    const whyOf = (itemKeys: readonly string[]): string | undefined => {
+      const steps = itemKeys.map((itemKey) => ({ kind: 'exercise', itemKey, exerciseId: 'x', why: 'due' }) as const);
+      const part = { ...card.parts['bring-back'], steps: steps.length, reasons: [{ kind: 'missed', day: TODAY - 1 } as const] };
+      const today = { full: { ...full, steps }, card: { ...card, parts: { ...card.parts, 'bring-back': part } } };
+      const [line] = planLineTexts({ today, newWords: [], units: [], own: page.own, explainIn: 'en', language: 'Turkish', t: copy('practice') });
+      return line?.why[0];
+    };
+    const [first, second] = [skillKey('tr', 'tr.a1.01'), skillKey('tr', 'tr.a1.02')];
+    assert.equal(whyOf([first, first, first]), 'It was hard last time.');
+    assert.equal(whyOf([first, second]), 'Some were hard last time.');
+  });
+});
+
+describe('the headline', () => {
+  it('counts words and not the steps they take', async () => {
+    const { page, title } = await read(await storeWith({ words: [word('istasyon'), word('hesap')] }));
+    assert.equal(page.today.full.steps.length, 4);
+    assert.equal(title, '2 words');
+  });
+
+  it('counts a rule once, with all its exercises, and leaves out the sentence at the end', async () => {
+    const store = await storeWith({ source: 'course', words });
+    const { page, title } = await read(store);
+    assert.ok(page.today.full.steps.length > 6);
+    assert.equal(title, '3 words and 1 rule');
+  });
+
+  it('counts a word once that is asked in both directions', async () => {
+    const { page } = await read(await withDueWords());
+    const steps = ['w:tr:durak:en:r', 'w:tr:durak:en:p'].map((itemKey) => ({ kind: 'review-word' as const, itemKey }));
+    const today = { ...page.today, full: { ...page.today.full, steps } };
+    assert.equal(planHeadline({ today, uiLanguage: 'en', t: copy('practice') }).title, '1 word');
+  });
+
+  it('names the sentence when that is all', async () => {
+    const { page } = await read(await withDueWords());
+    const step = { kind: 'exercise', itemKey: 's:tr:tr.a1.01', exerciseId: 'x', why: 'production' } as const;
+    const today = { ...page.today, full: { ...page.today.full, steps: [step] } };
+    const titles = (['en', 'de'] as const).map(
+      (lng) => planHeadline({ today, uiLanguage: lng, t: copy('practice', lng) }).title,
+    );
+    assert.deepEqual(titles, ['One sentence into Turkish', 'Ein Satz auf Türkisch']);
   });
 });
 

@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react';
 
 import { reportError } from '#app/lib/report-error';
 import type { LeftOver } from '#app/lib/store/account-databases';
+import type { ReaderCounts } from '#app/lib/store/reader-counts';
 import type { LeftOverWords } from '#app/lib/sync/client/left-over-words';
 
 /** null: nothing is read, because nobody would see it. */
@@ -35,7 +36,15 @@ export function useLeftOver(words: Pick<LeftOverWords, 'find' | 'subscribe'> | n
   return found;
 }
 
-/** How many words it is about. 0: there are only notes, lists or answers. */
-export function countWords(leftOver: readonly LeftOver[]): number {
-  return leftOver.reduce((sum, { words }) => sum + words, 0);
+/** What it is about. All zero when nothing of it can be counted. */
+export function addUp(leftOver: readonly LeftOver[]): ReaderCounts {
+  const total: ReaderCounts = { words: 0, lists: 0, notes: 0, courses: 0, answers: 0 };
+  for (const { words, lists, notes, courses, answers } of leftOver) {
+    total.words += words;
+    total.lists += lists;
+    total.notes += notes;
+    total.courses += courses;
+    total.answers += answers;
+  }
+  return total;
 }

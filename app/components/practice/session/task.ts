@@ -80,6 +80,9 @@ export function setupForTask<Setup extends Pick<LearnerSetup, 'glossLang'>>(
 ): Setup {
   return setupForCourse(setup, ownCourseOf(content.own, unitOf(task)));
 }
+/** The learner writes the answer with the keyboard, letter by letter. */
+export const isTyped = (task: Task): boolean =>
+  task.kind === 'recall' || (task.kind === 'exercise' && task.item.type !== 'choose' && task.item.type !== 'order');
 
 /** A gap in the learner's own sentence, built from the row and not from a pack. */
 export function isOwnGap(task: Task): task is ExerciseTask & { item: GapItem } {
