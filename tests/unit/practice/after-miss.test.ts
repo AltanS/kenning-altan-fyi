@@ -5,7 +5,10 @@ import { createElement, type ReactElement } from 'react';
 
 import { whoOf } from '#app/components/model/model-line';
 import { TutorServicesContext } from '#app/components/model/tutor-services';
+import type { LanguageContent } from '#app/components/practice/content/language-content';
+import { learnerSetup } from '#app/components/practice/learner/learner-setup';
 import { AfterMiss, UncheckedLook, type AfterMissProps } from '#app/components/practice/tutor/after-miss';
+import { RuleSources } from '#app/components/practice/tutor/rule-sources';
 import { SecondLookBox } from '#app/components/practice/tutor/second-look';
 import { lookOf, type Look, type MissAnchor } from '#app/components/practice/tutor/use-second-look';
 import { StoreProvider } from '#app/lib/store/use-live';
@@ -13,7 +16,7 @@ import { createMemoryStore } from '#app/lib/store/memory';
 import { foldCard } from '#app/lib/tutor/schedule/fold';
 import { draw, said } from '../model/draw';
 import { GEMMA, markOf, smallTutor, SONNET } from '../model/small-tutor';
-import { NOW } from './helpers';
+import { content, language, NOW, person } from './helpers';
 
 const nothing = (): void => undefined;
 const store = createMemoryStore({ fold: foldCard, now: () => NOW });
@@ -32,6 +35,8 @@ const anchor: MissAnchor = {
   errorTag: null,
 };
 const who = whoOf(SONNET);
+const course = content();
+const setup = learnerSetup({ profiles: [person, language('course')], items: [], uiLanguage: 'en' });
 const note = '{Ich gehe zum Supermarkt} is good German too.';
 
 const afterMiss = (more: Partial<AfterMissProps> = {}): string =>
@@ -40,6 +45,8 @@ const afterMiss = (more: Partial<AfterMissProps> = {}): string =>
       createElement(AfterMiss, {
         anchor,
         who,
+        content: course,
+        setup,
         canLook: true,
         onTakeOut: nothing,
         hide: createElement('button', null, 'Hide this exercise'),
@@ -70,6 +77,23 @@ describe('after a miss', () => {
   it('says before the first tap where the answer goes', () => {
     assert.match(afterMiss(), /What you write here goes to Anthropic/u);
     assert.match(afterMiss({ who: whoOf(GEMMA) }), /runs on your device/u);
+  });
+});
+
+describe('our rule card under a note of the model', () => {
+  const cards = (unitIds: readonly string[], from: LanguageContent = course): string =>
+    said(inApp(createElement(RuleSources, { unitIds, content: from, setup })));
+
+  it('says whose card it is, in the order of the course and once each', () => {
+    assert.equal(
+      cards(['tr.a1.03', 'tr.a1.01', 'tr.a1.03']),
+      'From our card: Unit title 1 From our card: Unit title 3',
+    );
+  });
+
+  it('is nothing for an answer without a rule, or with one that is not on this device', () => {
+    assert.equal(cards([]), '');
+    assert.equal(cards(['tr.b1.99']), '');
   });
 });
 

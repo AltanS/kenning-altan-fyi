@@ -1,4 +1,6 @@
-/** Our own rule cards under a note of a model: what it was told, and the part of the two that a person can rely on. */
+/** Our own rule cards under a note of a model. They are the more reliable part, above all beside a small model. */
+import { useTranslation } from 'react-i18next';
+
 import { unitsOf, type LanguageContent } from '../content/language-content';
 import type { LearnerSetup } from '../learner/learner-setup';
 import { ownCourseOf, setupForCourse } from '../own/own-courses';
@@ -11,6 +13,7 @@ export interface RuleSourcesProps {
 }
 
 export function RuleSources({ unitIds, content, setup }: RuleSourcesProps) {
+  const { t } = useTranslation('tutor');
   const told = new Set(unitIds);
   const units = unitsOf(content).filter(({ id }) => told.has(id));
   if (units.length === 0) return null;
@@ -18,7 +21,12 @@ export function RuleSources({ unitIds, content, setup }: RuleSourcesProps) {
     <ul>
       {units.map((unit) => (
         <li key={unit.id}>
-          <RuleLink unit={unit} lang={content.lang} setup={setupForCourse(setup, ownCourseOf(content.own, unit))} />
+          <RuleLink
+            unit={unit}
+            lang={content.lang}
+            setup={setupForCourse(setup, ownCourseOf(content.own, unit))}
+            label={(title) => t('ask.fromCard', { title })}
+          />
         </li>
       ))}
     </ul>

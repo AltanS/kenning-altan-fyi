@@ -12,8 +12,16 @@ import type { LearnerSetup } from '../learner/learner-setup';
 import { titleFace } from '../own/title-face';
 import { TextButton } from '../ui/text-link';
 
+export interface RuleLinkProps {
+  unit: Unit;
+  lang: Lang;
+  setup: LearnerSetup;
+  /** What the button says. Without it: "The rule: ...". */
+  label?: (title: string) => string;
+}
+
 /** Opens in place: leaving the page here would lose the exercise that waits at the end. */
-export function RuleLink({ unit, lang, setup }: { unit: Unit; lang: Lang; setup: LearnerSetup }) {
+export function RuleLink({ unit, lang, setup, label }: RuleLinkProps) {
   const { t } = useTranslation('session');
   const [isOpen, setIsOpen] = useState(false);
   const title = unit.title[setup.explainIn];
@@ -21,7 +29,7 @@ export function RuleLink({ unit, lang, setup }: { unit: Unit; lang: Lang; setup:
     <>
       <TextButton onClick={() => setIsOpen(true)}>
         <ScrollText aria-hidden="true" />
-        {t('ruleLink', { title })}
+        {label === undefined ? t('ruleLink', { title }) : label(title)}
       </TextButton>
       <Sheet open={isOpen} onOpenChange={setIsOpen}>
         <SheetContent side="right" className="w-full gap-0 overflow-y-auto sm:max-w-lg">
