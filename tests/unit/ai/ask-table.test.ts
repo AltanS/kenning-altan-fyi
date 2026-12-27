@@ -13,7 +13,7 @@ const hashOf = (value: typeof ASK_TABLE | typeof MODEL_ROWS): string => createHa
 describe('the table of the ways of asking', () => {
   it('is the table that was measured', () => {
     assert.equal(hashOf(ASK_TABLE), '46d9ee3612eea2fb801852bf4b629529587f58f0a201ca9398f929c714244363');
-    assert.equal(hashOf(MODEL_ROWS), 'd5e3d0edab826c1eda6565f574625018d75f44f786a8d87a4504dbd19236a784');
+    assert.equal(hashOf(MODEL_ROWS), '909ed2a107bb7f8ade9b14a7a4184f8e9124e3556bb2e3558bbfc01c48a21aba');
   });
 
   it('offers every move to every class, with room for an answer', () => {

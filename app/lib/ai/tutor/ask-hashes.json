@@ -34,5 +34,7 @@
   "more-examples capable": "4d53f3d4fbb7202936e9e091e70ae640780c3ee51660ed086b6fe6bf2d53baf4",
   "second-translation small": "9ce1c04c2df88e171f210d5204d7d8ebe96bcdd831712edb4f50971dc8a566ca",
   "second-translation middle": "f88cdbf54da447c2c1057e79e8c3162af4371b04e2d64173389789af0c037cf2",
-  "second-translation capable": "f88cdbf54da447c2c1057e79e8c3162af4371b04e2d64173389789af0c037cf2"
+  "second-translation capable": "f88cdbf54da447c2c1057e79e8c3162af4371b04e2d64173389789af0c037cf2",
+  "second-look middle gemma-4-large": "b1a2578cc6bf931d1cb156a44d260fa2e18a45b5379975643438af4d3ec6eb6e",
+  "corrections middle gemma-4-large": "68e02936d3343fc17fa4e56e8c8bf79c6205e0a04d74571476b10e58743d3d54"
 }

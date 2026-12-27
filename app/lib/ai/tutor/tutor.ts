@@ -5,6 +5,7 @@
 import type { ChatMessage } from '#app/lib/ai/contracts';
 import { styleOf, type AskStyle, type TutorMove } from '#app/lib/ai/tutor/ask-table';
 import type { TutorReading } from '#app/lib/ai/tutor/content';
+import { phrasePattern } from '#app/lib/ai/features/find-phrase';
 import { groundQuestion, type Grounding } from '#app/lib/ai/tutor/grounding';
 import { STANDING_QUESTIONS } from '#app/lib/ai/tutor/moves/standing';
 import { packContext, type AskOptions, type LearnerCard, type Tutor, type TutorAnchor, type TutorModel } from '#app/lib/ai/tutor/contracts';
@@ -18,7 +19,6 @@ import { explainMiss } from '#app/lib/ai/tutor/moves/explain-miss';
 import { isShort, type AskInput, type Prompt } from '#app/lib/ai/tutor/moves/move';
 import { weekLesson } from '#app/lib/ai/tutor/moves/week-lesson';
 import { createExamples, createSecondTranslation, createSentenceParts } from '#app/lib/ai/tutor/note-moves';
-import { phrasePattern } from '#app/lib/ai/tutor/phrase-pattern';
 import { runMove, type MoveDeps } from '#app/lib/ai/tutor/run-move';
 import { createReadWeek } from '#app/lib/ai/tutor/week';
 import { createWritten, type WrittenDeps } from '#app/lib/ai/tutor/written';
