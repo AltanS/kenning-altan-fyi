@@ -1,16 +1,8 @@
 /**
- * Express middleware that makes `/api/v1/*` behave like a JSON API even on
- * the failure paths.
+ * Express middleware that keeps `/api/v1/*` a JSON API on the way to a refusal too.
  *
- * Without this, React Router's session-based auth would respond to an
- * unauthenticated request with a 302 redirect to `/login` and HTML, which
- * is the wrong shape for CLI / agent / third-party clients. We short-circuit
- * those requests with a JSON 401 before they ever reach the SSR handler.
- *
- * The middleware does NOT verify the API key — it only ensures a
- * well-formed `Authorization: Bearer <token>` header is present and lets
- * the request through. Actual key verification happens inside route
- * handlers (added in M1 spec 02+) so individual routes can scope keys.
+ * It asks for a well-formed `Authorization: Bearer <token>` header and answers 401 in JSON without one. It does
+ * NOT check the key: every route does that itself, so each can say what kind of key it wants.
  *
  * See `.adr/0001-cli-wraps-the-api.md`.
  */
@@ -18,36 +10,15 @@
 import type { NextFunction, Request, Response } from 'express';
 import { z } from 'zod';
 
+import { ENDED_ROUTES } from '#app/lib/ended-routes';
+
 const API_V1_PREFIX = '/api/v1/';
 
-/**
- * The `/api/v1/*` paths this middleware must NOT touch, because they are
- * authenticated by the SESSION COOKIE rather than by a bearer API key.
- *
- * THIS LIST IS LOAD-BEARING, NOT AN OPTIMIZATION. Without it the guard below
- * answers `401` to every request under these prefixes before the route ever
- * runs — including `POST /api/v1/auth/login`, whose entire purpose is to be
- * callable without a credential. A signed-out browser could then never sign
- * in, and the failure would look like a broken login form rather than a
- * middleware match.
- *
- * The exempted routes are not unauthenticated. They resolve an opaque access
- * token out of the httpOnly session cookie
- * (`app/middleware/auth.ts`'s `resolveUser`) and answer their own `401` in the
- * same JSON envelope this middleware uses. What they do not carry is an
- * `Authorization` header, which is the only thing this guard knows how to
- * check.
- */
-const SESSION_AUTH_PREFIXES = ['/api/v1/auth/', '/api/v1/sync/'] as const;
+/** The session cookie is the credential here. The route answers its own 401, in the same shape. */
+const SESSION_AUTH_PREFIX = '/api/v1/sync/';
 
-/**
- * The `/api/v1/*` paths that carry NO credential at all.
- *
- * `/api/v1/transcribe` took recordings from a browser, which has no key to send.
- * It has ended and answers 410. An old tab understands that answer, and it must
- * get it instead of a 401 that asks for a key.
- */
-const CREDENTIAL_FREE_PREFIXES = ['/api/v1/transcribe'] as const;
+/** What has ended says so to everybody. A 401 would send somebody looking for a key that does not help. */
+const ENDED_PATHS: ReadonlySet<string> = new Set(ENDED_ROUTES.map(({ path }) => path));
 
 /** A well-formed `Authorization: Bearer <token>` header. */
 const bearerHeaderSchema = z.string().regex(/^Bearer\s+\S+/i);
@@ -55,18 +26,13 @@ const bearerHeaderSchema = z.string().regex(/^Bearer\s+\S+/i);
 /**
  * Whether a path is one this guard demands a bearer token for.
  *
- * A PURE FUNCTION, SO IT CAN BE TESTED WITHOUT EXPRESS. The decision is the
- * whole of the guard's policy, and a test that had to fake a request and a
- * response object would be testing the fakes as much as the rule. Everything
- * below it is plumbing.
+ * Pure, so that the whole policy can be tested without Express.
  *
  * @param path the request path, as Express reports it.
  */
 export function requiresBearerToken(path: string): boolean {
   if (!path.startsWith(API_V1_PREFIX)) return false;
-  if (SESSION_AUTH_PREFIXES.some((prefix) => path.startsWith(prefix))) return false;
-  if (CREDENTIAL_FREE_PREFIXES.some((prefix) => path.startsWith(prefix))) return false;
-  return true;
+  return !path.startsWith(SESSION_AUTH_PREFIX) && !ENDED_PATHS.has(path);
 }
 
 export function apiJsonMiddleware(req: Request, res: Response, next: NextFunction): void {
@@ -76,7 +42,7 @@ export function apiJsonMiddleware(req: Request, res: Response, next: NextFunctio
   }
   if (!bearerHeaderSchema.safeParse(req.headers.authorization).success) {
     res.status(401).json({
-      error: 'unauthorized: missing or invalid Authorization header — provide "Authorization: Bearer <api-key>"',
+      error: 'unauthorized: missing or invalid Authorization header, provide "Authorization: Bearer <api-key>"',
     });
     return;
   }

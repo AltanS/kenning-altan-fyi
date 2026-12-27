@@ -1,5 +1,4 @@
 allowBuilds:
-  '@openrouter/sdk': true
   esbuild: true
 
 # Restrict optional native deps to the build/deploy target arch. Migrated here
@@ -32,5 +31,4 @@ minimumReleaseAgeExclude:
   - '@react-router/dev@8.5.2'
   - '@react-router/express@8.5.2'
   - '@react-router/node@8.5.2'
-  - '@react-router/serve@8.5.2'
   - '@sprqvntrs/*'

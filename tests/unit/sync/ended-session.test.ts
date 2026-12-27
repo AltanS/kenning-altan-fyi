@@ -23,7 +23,7 @@ import { FakePage, installLocalStorage } from './browser';
 import { FakeServer, json } from './fake-server';
 
 const ME = 4;
-const READER = { id: ME, email: 'reader@example.test', name: null, isAdmin: false };
+const READER = { id: ME, email: 'reader@example.test', isAdmin: false };
 const knows = (user: typeof READER | null): MeState => ({ status: 'known', user, signUp: null });
 const NOBODY = { isKnown: true, userId: null, goneUserId: null };
 

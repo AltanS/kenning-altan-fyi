@@ -20,7 +20,7 @@
   "newVersion": "New version",
   "emptyTitle": "No course for {{language}} is here yet.",
   "emptyAll": "No course like this is here yet.",
-  "emptyBody": "Yours can be the first.",
+  "emptyBody": "Courses that learners share appear here, once we have looked at them. Yours can be the first.",
   "emptyFilter": "Show all languages",
   "make": "Make a course",
   "offline": "This list needs a connection. The courses you have added work without one.",
@@ -116,5 +116,13 @@
   "takeBackFailed": "Not taken back. Please try again when you have a connection.",
   "shareDeed": "Read CC0 1.0 Universal at creativecommons.org",
   "shareOwnWork": "I made this with the app or wrote it myself. No part is copied from a book or a site.",
-  "shareObject": "You can object by mail, the address is in the imprint."
+  "shareObject": "You can object by mail, the address is in the imprint.",
+  "shareReplace": "Send the newer version",
+  "shareReplaceHint": "This device has a newer version. It can take the place of the waiting one, and keeps its place in the queue.",
+  "mineTitle": "My shared courses",
+  "mineVersion": "Version {{n}}",
+  "mineEmpty": "You have shared nothing yet.",
+  "mineEmptyWay": "Open your courses",
+  "mineBring": "Bring it back to this device",
+  "emptyShare": "Share one of yours"
 }

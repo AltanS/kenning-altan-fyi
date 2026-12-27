@@ -9,7 +9,6 @@ import { beforeEach, describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 
 import { readDeviceAccount, readSignedInHint } from '#app/lib/auth/signed-in-hint';
-import { putLocalList } from '#app/lib/local-store/tinybase';
 import { STORAGE_KEYS } from '#app/lib/shell/contract';
 import { accountDatabase, LEFT_OVER_DATABASE, readDatabases } from '#app/lib/store/databases';
 import type { DeviceStore } from '#app/lib/store/dexie-store';
@@ -19,7 +18,7 @@ import { createLeftOverWords, type LeftOverWords } from '#app/lib/sync/client/le
 import { syncOnce } from '#app/lib/sync/client/sync-once';
 import { getSyncSession, setSyncSession } from '#app/lib/sync/sync-session';
 import { answer, entry, list, listItem, NOW, NOW_S } from '../store/fixtures';
-import { inOldTab } from '../store/old-build';
+import { inOldTab, putLocalList } from '../store/old-build';
 import type { FakeServer } from './fake-server';
 import { names, newPage, newSharedDevice, openOn, type SharedDevice } from './shared-device';
 
@@ -47,7 +46,7 @@ function wordsOn(device: DeviceStore, loadAgain = (): void => undefined): LeftOv
 }
 
 async function writeInOldTab(name: string): Promise<void> {
-  await inOldTab(async ({ store }) => void (await putLocalList({ id: name, name, languagePair: '' }, { store })));
+  await inOldTab(({ store }) => putLocalList({ id: name, name, languagePair: '' }, { store }));
 }
 
 /** The names of the databases that this account would be asked about. */
@@ -295,7 +294,7 @@ describe('a tab of the old build that stays open on a shared device', () => {
 
 describe('deleting what is left over', () => {
   it('leaves the words of the account alone, and an old tab brings nothing back', async () => {
-    await inOldTab(async ({ store }) => void (await putLocalList({ id: 'old', name: 'Old list', languagePair: '' }, { store })));
+    await inOldTab(({ store }) => putLocalList({ id: 'old', name: 'Old list', languagePair: '' }, { store }));
     await annaDeletesHerAccount();
     const ben = await signInAs(BEN);
     await ben.store.rows.lists.put(list('b', 'Of Ben'));
@@ -338,7 +337,7 @@ describe('"Also delete my words on this device"', () => {
   });
 
   it('takes the words of the old build with it when they were of this account', async () => {
-    await inOldTab(async ({ store }) => void (await putLocalList({ id: 'old', name: 'Old list', languagePair: '' }, { store })));
+    await inOldTab(({ store }) => putLocalList({ id: 'old', name: 'Old list', languagePair: '' }, { store }));
     const anna = await signInAs(ANNA);
     assert.deepEqual(await names(anna), ['Old list']);
     await deleteDataOfAccount({ userId: ANNA, ...ofPage(anna) });

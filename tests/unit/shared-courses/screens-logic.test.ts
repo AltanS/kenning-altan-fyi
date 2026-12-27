@@ -28,6 +28,8 @@ describe('where a course stands in the community', () => {
       { versions: [entry('public', 1)], local: 1, kind: 'public', send: null, back: true },
       { versions: [entry('public', 1)], local: 2, kind: 'changed', send: 'new', back: true },
       { versions: [entry('public', 1), entry('waiting', 2)], local: 2, kind: 'new-waiting', send: null, back: true },
+      { versions: [entry('waiting', 1)], local: 2, kind: 'waiting', send: 'newer', back: true },
+      { versions: [entry('public', 1), entry('waiting', 2)], local: 3, kind: 'new-waiting', send: 'newer', back: true },
       { versions: [entry('refused', 1, { reason: 'Why.' })], local: 1, kind: 'refused', send: 'again', back: false },
       { versions: [entry('public', 1), entry('refused', 2)], local: 2, kind: 'refused', send: 'again', back: true },
       { versions: [entry('withdrawn', 1)], local: 1, kind: 'withdrawn', send: 'again', back: false },

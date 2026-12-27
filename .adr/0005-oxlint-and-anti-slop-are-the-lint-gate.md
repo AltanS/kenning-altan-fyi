@@ -94,8 +94,8 @@ publish it as one — it is distributed to be copied.
 `no-runtime-typeof` and `no-unknown-parameters` leave no other way to handle an
 external value, every I/O boundary must decode into a named domain type. That is
 why `cli/lib/schemas.ts` (drizzle-zod row schemas), the schema-per-call
-`transport.get(path, schema, params)`, `parseJsonBody(request, schema)`, and
-`workflowOrgId(context)` exist in the shapes they do. Removing this ADR would
+`transport.get(path, schema, params)` and `parseJsonBody(request, schema)` exist
+in the shapes they do. Removing this ADR would
 not just relax a linter; it would strand that architecture without its
 justification.
 

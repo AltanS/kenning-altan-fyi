@@ -14,7 +14,7 @@ import { LEFT_OVER_DATABASE } from './databases';
 import { ASIDE, type KenningDb, type QuarantinedRow, type Tally } from './db';
 import { withPlace } from './history-limit';
 import { parseKv, type KvKey } from './kv-values';
-import { MAKER_KEYS } from './maker-keys';
+import { HIDDEN_KV } from './maker-keys';
 import { addEvents, mergeRows } from './merge-rows';
 import { readOwner } from './owner';
 import type { RowCollection, StampRef } from './ports';
@@ -53,8 +53,10 @@ export async function letGo(db: KenningDb): Promise<void> {
       delete event.refused;
     });
     // The cursor and the pause belong to the account that is gone. The other sync values name their user.
-    // The key and the wish of its reader are for nobody else (maker-store.ts).
-    await db.kv.bulkDelete(['ownerUserId', 'syncCursor', 'syncPause', ...Object.values(MAKER_KEYS)]);
+    await db.kv.bulkDelete(['ownerUserId', 'syncCursor', 'syncPause']);
+    // The keys, the wish and the talk of its reader are for nobody else.
+    await db.kv.bulkDelete([HIDDEN_KV.makerRun, HIDDEN_KV.tutorDraft, HIDDEN_KV.oldKey]);
+    await db.kv.where('key').startsWith(HIDDEN_KV.keyPrefix).delete();
     await db.kv.put({ key: 'leftOver', value: { leftBy: [] } });
     await db.kv.put({ key: 'wasLeft', value: true });
   });

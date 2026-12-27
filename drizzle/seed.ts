@@ -11,24 +11,15 @@
  *   - `user@example.com`, an ordinary account, for testing what a signed-in
  *     reader who is NOT an operator sees.
  *
- * Nothing else is seeded, on purpose:
- *
- *   - every OTHER user signs themselves up and confirms an address by
- *     clicking a mailed link, so a seeded row for anyone but these two fixed
- *     accounts would be an account nobody can prove they own;
- *   - the DICTIONARY is imported, not invented. It has its own restore path,
- *     `scripts/dictionary-restore.sh` against the checked-in
- *     `dictionary-seed-2026-09-02.dump`, and this script must never touch a
- *     dictionary table.
+ * Nothing else is seeded: a row for anyone but these two fixed accounts would
+ * be an account nobody can prove they own.
  *
  * ── Why sign-up is otherwise a dead end on a laptop ────────────────────────
  *
- * The app's main screen is gated: any non-empty query redirects to
- * `/sign-in` unless an account row exists with a verified email
- * (`users.email_verified_at`). A normal sign-up mails a confirmation link,
- * and a local dev box has no mail transport to receive it on. This script is
- * the escape hatch: it writes the rows `/sign-up` would eventually produce,
- * with `emailVerifiedAt` already set.
+ * An account exists only once a mailed link was opened, and a local dev box has
+ * no mail transport to receive it on. This script is the escape hatch: it writes
+ * the rows `/sign-up` would eventually produce, with `emailVerifiedAt` already
+ * set.
  *
  * ── Idempotent, not "run-once" ─────────────────────────────────────────────
  *
@@ -186,7 +177,6 @@ async function main(): Promise<void> {
       console.log(`  ${result.wasReset ? 'reset' : 'created'}: ${result.email} / ${SEED_PASSWORD}`);
     }
     console.log(`  sign in: http://localhost:${SEED_PORT}/sign-in`);
-    console.log('Dictionary rows are not seeded here. Restore them with scripts/dictionary-restore.sh.');
   } finally {
     await closePool();
   }

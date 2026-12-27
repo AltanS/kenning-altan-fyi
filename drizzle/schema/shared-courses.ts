@@ -61,6 +61,10 @@ export const sharedCourses = pgTable(
      * decision. It is never taken from the body, where the author could write any name.
      */
     readBy: text('read_by'),
+    /** The language in which the author read the app when they sent it. The mail with the decision is in it. */
+    uiLang: text('ui_lang'),
+    /** When a newer version took the place of one that was still waiting. The owner reads it; the place is kept. */
+    changedAt: timestamp('changed_at', { withTimezone: true }),
     updatedAt: timestamp('updated_at', { withTimezone: true }).defaultNow().notNull(),
   },
   (table) => [

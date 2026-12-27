@@ -21,7 +21,7 @@ node_modules
 # The importers never download; they take a `--file` path into here.
 .data/
 
-# Dictionary seed dumps produced by scripts/dictionary-dump.sh.
+# Database dumps.
 *.dump
 *.dump.md5
 

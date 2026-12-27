@@ -14,6 +14,8 @@
  */
 import type { JsonValue } from '#app/lib/json';
 import type { DeviceTier, TranslationEngineId } from '#app/lib/ai/contracts';
+import type { Connection, Probe, Roles } from '#app/lib/ai/model/port';
+import type { ModelClass } from '#app/lib/ai/tutor/ask-table';
 import type { ExplainLang, Lang } from '#app/lib/lang';
 import type { CourseOrigin } from '#app/lib/own-course/course-row';
 import type { Card, FoldCard, ReviewEvent, Size } from '#app/lib/tutor/types';
@@ -148,9 +150,9 @@ export interface EntryRow {
 export const HISTORY_KEEP = 2000;
 export const HISTORY_MAX_AGE_DAYS = 365;
 
-export type DocumentKind = 'explanation' | 'room' | 'sentence-notes' | 'own-course';
+export type DocumentKind = 'explanation' | 'room' | 'sentence-notes' | 'own-course' | 'tutor-note';
 
-/** Old explanations and the old room (copied by the server), sentence notes that the reader kept, and own courses. */
+/** Old explanations and the old room (copied by the server), what the reader kept of sentence notes and of the tutor, and own courses. */
 export interface DocumentRow {
   /** "legacy:explanation:<ask id>", "legacy:room:<room id>", "own-course:<course id>", or a new random id. */
   id: string;
@@ -161,6 +163,7 @@ export interface DocumentRow {
   to: Lang | null;
   /**
    * explanation: the old answer JSON. room: RoomContent. sentence-notes: SentenceNotesBody. own-course: OwnCourse.
+   * tutor-note: TutorNoteBody (app/lib/ai/tutor/contracts.ts).
    * null: a question without an answer.
    */
   body: JsonValue | null;
@@ -220,8 +223,11 @@ export interface LearnerItem {
   glossSource: 'list' | 'device' | 'guess' | 'own';
   /** Set when word and meaning match a concept of the word list. Then the card key is conceptKey(), so "Schloss, castle" and "Schloss, lock" are two cards. */
   conceptId: string | null;
-  /** How it first came in. A star is read from `favorites` at plan time. */
-  source: 'looked-up' | 'opened' | 'starred' | 'list' | 'room';
+  /**
+   * How it first came in. A star is read from `favorites` at plan time. 'tutor': the learner tapped "Practise this"
+   * on a line of the tutor (PracticeDoor in app/lib/ai/tutor/contracts.ts).
+   */
+  source: 'looked-up' | 'opened' | 'starred' | 'list' | 'room' | 'tutor';
   /** The page entry it came from: "From your page, Tuesday". */
   entryId: string | null;
   /** The sentence the word was opened in. It becomes the gap exercise of the card. It syncs only with the learner's own rows. */
@@ -316,8 +322,30 @@ export type UseLive = <T>(query: () => Promise<T>, initial: T) => T;
 
 export type PauseReason = 'expired' | 'other-account' | 'signed-out';
 
+/** The values of the model layer (F4 CONTRACT 7 of 7). None of them holds a key: keys are not values at all (HIDDEN_KV in maker-keys.ts). */
+export interface AiKvValues {
+  /** The connections of this device. */
+  aiConnections: Connection[];
+  /** Which model does what. Absent until the learner or a first use sets one. */
+  aiRoles: Roles;
+  /** "Stay connected on this device". Absent means true (ruling R8). */
+  aiStay: boolean;
+  /** The most that one own course may cost, in dollars. Takes the place of `makerLimitUsd`. */
+  aiCourseLimitUsd: number;
+  /** What "Test" found, by "connectionId model". */
+  aiProbes: Record<string, Probe>;
+  /** The class that the learner chose for a model, by "connectionId model". */
+  aiClass: Record<string, ModelClass>;
+  /** The model file that the learner chose on this device, and the packs that failed here twice. */
+  aiDeviceModel: { chosen: string | null; failed: string[] };
+  /** The one offer line of the tutor. Takes the place of `modelOffer`. */
+  tutorOffer: 'unseen' | 'refused' | 'accepted';
+  /** The learning week whose lesson line the learner has closed. */
+  weekLessonClosed: number;
+}
+
 /** Device-only values. None of them syncs. Theme and UI language are NOT here: they live in localStorage. */
-export interface KvValues {
+export interface KvValues extends AiKvValues {
   deviceId: string;
   ownerUserId: number | null;
   /** Set when the words here are left over (app/lib/store/left-over.ts). `leftBy`: the accounts whose reader has chosen to leave them. */
@@ -344,6 +372,7 @@ export interface KvValues {
   /** Sentences translated on this device. The model offer line shows after five (ruling L2-11). */
   sentencesTranslated: number;
   wordTapped: boolean;
+  /** This one and the three below go with the code that reads them, and forgetOldAiValues() deletes them (old-ai-values.ts). */
   modelOffer: 'unseen' | 'refused' | 'accepted';
   /** The two models that write the learner's own courses (app/lib/own-course/model-choice.ts). */
   makerModels: { advanced: string; fast: string };

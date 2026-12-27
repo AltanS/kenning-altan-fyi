@@ -17,7 +17,6 @@ import { z } from 'zod';
 
 import { LANGS } from '../../../app/lib/lang';
 import { CONFIG } from '../../../app/config';
-import { setPublicName } from '../../../app/models/user-profiles.server';
 import * as meRoute from '../../../app/routes/api.me';
 import * as readyRoute from '../../../app/routes/api.ready';
 import * as languagesRoute from '../../../app/routes/api.v2.headwords.languages';
@@ -79,13 +78,12 @@ describe('GET /api/me', () => {
   it('names the reader, and nobody without a session', async () => {
     const reader = await newReader();
     const { userId: id, email, cookie } = reader;
-    assert.deepEqual((await askMe(cookie)).user, { id, email, name: null, isAdmin: false });
+    assert.deepEqual((await askMe(cookie)).user, { id, email, isAdmin: false });
     assert.equal((await askMe()).user, null);
     assert.equal((await askMe(`${cookie}x`)).user, null, 'a cookie that was changed on the way');
 
-    await setPublicName(getRawDb(), { userId: id, publicName: 'Reader' });
     await getRawDb().update(users).set({ isSuperadmin: true }).where(eq(users.id, id));
-    assert.deepEqual((await askMe(cookie)).user, { id, email, name: 'Reader', isAdmin: true });
+    assert.deepEqual((await askMe(cookie)).user, { id, email, isAdmin: true });
   });
 
   it('says that an account is gone only when it is, and only to a browser that was signed in to it', async () => {

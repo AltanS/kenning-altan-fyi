@@ -20,7 +20,7 @@ const APP = fileURLToPath(new URL('../../app/', import.meta.url));
  * them counts as unused, so keep them few and as long as possible. A plain key needs no line here.
  */
 const BUILT_KEYS = [
-  ...['theme.', 'explain.register.', 'account.passwordStrength.'].map((start) => `common:${start}`),
+  ...['theme.', 'explain.register.'].map((start) => `common:${start}`),
   ...['model.why.', 'storage.kept.', 'storage.answer.', 'test.failed.', 'translator.', 'pack.', 'reason.'].map(
     (start) => `check:${start}`,
   ),

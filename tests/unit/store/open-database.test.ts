@@ -7,17 +7,16 @@ import 'fake-indexeddb/auto';
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { putLocalList } from '#app/lib/local-store/tinybase';
 import { STORAGE_KEYS } from '#app/lib/shell/contract';
 import { FakePage, installLocalStorage } from '../sync/browser';
-import { inOldTab } from './old-build';
+import { inOldTab, putLocalList } from './old-build';
 
 const BEN = 9;
 const values = installLocalStorage();
 values.set(STORAGE_KEYS.databases, JSON.stringify({ open: 'kenning-account-9', owners: { kenning: 4, 'kenning-account-9': BEN } }));
 values.set('kenning-signed-in-hint', JSON.stringify({ userId: BEN }));
-await inOldTab(async ({ store }) => {
-  await putLocalList({ id: 'l1', name: 'Of Anna', languagePair: '' }, { store });
+await inOldTab(({ store }) => {
+  putLocalList({ id: 'l1', name: 'Of Anna', languagePair: '' }, { store });
 });
 const page = new FakePage();
 page.install();

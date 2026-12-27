@@ -3,12 +3,12 @@
 ## Commands & Quality Gate
 
 ```bash
-pnpm dev                # Web (server.ts) + pg-boss worker (worker.ts); needs docker compose up
+pnpm dev                # The server (server.ts) with Vite; needs a Postgres (docker compose up)
 pnpm lint               # oxlint + anti-slop (--max-warnings 0); pnpm lint:fix for auto-fixes
 pnpm typecheck          # react-router typegen && tsc (never run tsc without --noEmit)
 pnpm test:unit          # Unit tests (tests/unit/**/*.test.ts)
-pnpm test:integration   # Self-skips unless TEST_API_KEY is set and server listens on :3456
-pnpm build              # Production React Router build + precache manifest (scripts/build-precache.ts)
+pnpm test:integration   # Needs PG_URL (it makes its own databases) and DB_* of a migrated one; see README, Tests
+pnpm build              # Production build + static document, file list and sw.js (scripts/after-build.ts)
 pnpm cli                # Management CLI (use --prod with TRANSLATE_PROD_URL + TRANSLATE_API_KEY)
 pnpm drizzle:generate   # Generate schema migration (drizzle/migrations/)
 pnpm drizzle:migrate    # Apply schema migrations
@@ -16,7 +16,7 @@ pnpm drizzle:migrate    # Apply schema migrations
 
 - **No cloud CI.** `.githooks/pre-push` is the only test gate (`lint -> typecheck -> test:unit -> build`, run inside the `ts-dev` toolbox if not already in a container). Install hooks once per clone via `pnpm install` (`prepare`) or `make hooks` in the workspace root. Bypass only deliberately: `SKIP_TESTS=1 git push`.
 - **Registry pin:** `.npmrc` pins `@sprqvntrs` to `https://registry.npmjs.org/` so installs need no GitHub token.
-- **Production container (`scripts/start.sh`, `bay.toml`):** Runs `drizzle:migrate`, `cli data-migration run`, then both `worker.ts` (320 MB old-space cap) and `server.ts` (256 MB old-space cap) under `node --import tsx` inside a 768 MB container. Raise heap caps and `bay.toml` `memory` together.
+- **Production container (`scripts/start.sh`, `bay.toml`):** Runs the schema migrations, `cli data-migration run`, then `server.ts` as the one process, with a 384 MB old-space cap in a 768 MB container. Change the cap and `bay.toml` `memory` together.
 
 ## Linting & UI Guardrails
 
@@ -26,26 +26,30 @@ pnpm drizzle:migrate    # Apply schema migrations
 
 ## Architecture & Invariants
 
-- **API-first (`ADR-0001`):** Non-bootstrap features land across four layers: `app/models/<resource>.server.ts` -> `app/routes/api.v1.<resource>.ts` (use `requireApiKey` / `requireSuperadminApiKey` / `parseJsonBody` / `jsonError` from `#app/lib/api-auth.server`, `paginatedJson` from `#app/lib/pagination.server`) -> `cli/lib/direct-transport-handlers.ts` (single file for all local CLI handlers) -> `cli/commands/<resource>.ts` (use `transport` + `isHttpTransport`). Hide credential columns with `Omit<Select*, ...>` + explicit Drizzle projections (see `app/models/api-keys.server.ts`). Bootstrap-only direct-DB exceptions: `api-key create`, `db check/migrate/reset`.
-- **Data migrations (`ADR-0002`):** Put backfills and bulk fix-ups in `drizzle/data-migrations/migrations/<YYYY-MM-DD>-<slug>.ts` (tracked in `data_migrations`, auto-run on deploy).
-- **Auth & routes (`ADR-0010`, `ADR-0011`):**
-  - `/` and `/translate` share `app/routes/translate.tsx`. Because `/` sits outside `app/routes/_app.gated.tsx`, the account gate MUST live inside the shared loader keyed on the request (never path-keyed).
+- **Local-first (`ADR-0015`):** The device owns the data and does the translating. A screen under `app/routes/_app.tsx` is part of one static document: no `loader`, no `action`, no request for what it shows (enforced by unit tests). The server serves files, accounts, row sync, shared courses, the legal pages and `/super`.
+- **No model on the server:** No server code may call a language model, hold a key for one, or load a job queue (`tests/unit/no-text-reaches-a-provider.test.ts`). The one part that talks to a provider is the course maker on the device, with the learner's own account (`docs/own-courses.md`). A model on the device stands behind gates (`docs/ai-gates.md`).
+- **Never log what somebody typed:** no search text, no note, no synced payload, no link with a query string, and never an account beside any of them.
+- **The store (`app/lib/store/`):** Dexie is imported only there. Every other module uses the ports in `ports.ts`. The newest edit of a row wins, by lamport and then by device id. The app never deletes data of the reader by itself.
+- **Sync (`app/lib/sync/`):** `wire.ts` is the contract. Every `/api/v2/` route that needs an account runs its checks in `app/middleware/sync/serve.ts`, in a fixed order. A `401` or `412` pauses sync and deletes nothing on the device.
+- **Offline (`ADR-0014`, `docs/offline.md`):** The service worker keeps the document and the files of one build, never an answer or a server page.
+- **Auth & routes (`ADR-0011`):**
   - Every file under `app/routes/` MUST be classified in `app/lib/route-classification.ts` (enforced by unit test).
-  - `app/services/auth.server.ts` must never expose email-enumeration differences; `user_tokens` must be consumed in one atomic `UPDATE ... RETURNING`; `users.password_changed_at` is the session epoch.
-  - Production requires `SESSION_SECRET`, `PIGEON_API_KEY`, and `PIGEON_BASE_URL` (dev falls back to console mail). `/super/*` is double-fenced (`bay.toml` `locked = ["/super"]` + `users.is_superadmin`).
+  - `app/services/auth.server.ts` must never show whether an address is on file. A link is spent in one atomic `UPDATE ... RETURNING`. `users.password_changed_at` is the session epoch.
+  - Only the exact word `SIGN_UP=open` opens sign-up. Otherwise `pnpm cli invite <address>` prints a link.
+  - Production requires `APP_URL`, `SESSION_SECRET`, `PIGEON_API_KEY`, and `PIGEON_BASE_URL` (development prints mails to the console). `/super/*` is double-fenced (`bay.toml` `locked = ["/super"]` + `users.is_superadmin`).
   - `server.ts` strips incoming `x-client-ip` and writes it from `req.ip` (via `TRUST_PROXY`); `app/middleware/rate-limit.ts` trusts only `x-client-ip`.
-- **Sync & offline (`ADR-0014`):** Sync (`app/lib/sync/`) sends `X-Kenning-Expected-User` (`412` on mismatch), pauses via `app/lib/auth/signed-in-hint.ts` on `401`/`412`/account mismatch, and ONLY sign-out wipes the local store (enforced by unit test). Keep `search_history` out of the TinyBase sync blob (2 MiB cap). Service worker (`public/sw.js`) precaches build assets and `/offline` only, never answers or page HTML.
-- **LLM & domain boundaries:**
-  - Active default model is `google/gemini-3.8-flash` (`DEFAULT_ACTIVE_MODEL`, overridden by DB `llm.active` setting). Never pass `reasoningEffort` to `registry.complete` (OpenRouter rejects `none` for 3.8-flash).
-  - Never use Zod `.max()` on room LLM schema arrays (causes Gemini 400 "too many states"); use `atMost` in `app/lib/rooms/llm-schema.ts`.
-  - `phrase_translations`, `explanations`, and `quiz_scaffold_cards` are NOT dictionary data: never write them into `headwords`/`senses`/`translations`, and never truncate over-length phrase or room inputs (refuse instead).
-  - `app/lib/local-dictionary/` must NEVER be imported by `.server` modules, models, workflows, API routes, or CLI (enforced by unit test). Never log or send device-dictionary hits, offline lookups, search queries, or `(user, topic)` pairs.
-  - No route a reader can reach may load the provider client or the job queue. Only `/api/v1/translate` (superadmin key) and `/super/llm` do (enforced by `tests/unit/no-reader-reaches-a-provider.test.ts`).
-  - The authorship of an explanation is private: no public read may ask which explanations one reader wrote.
+- **A row of a person** names the account in a `user_id` that points at `users` and cascades. `tests/integration/account-deletion.test.ts` fails for a column that it does not know, so add a new one there.
+- **CLI (`ADR-0001`):** What works on a running installation is an endpoint under `app/routes/api.v1.*` first (`requireSuperadminApiKey`, `parseJsonBody`, `jsonError` from `#app/lib/api-auth.server`), then a handler in `cli/lib/direct-transport-handlers.ts`, then a command that uses `transport`. The ADR lists the commands that open the database directly. Hide credential columns with `Omit<Select*, ...>` + explicit Drizzle projections (see `app/models/api-keys.server.ts`).
+- **Data migrations (`ADR-0002`):** Put backfills and bulk fix-ups in `drizzle/data-migrations/migrations/<YYYY-MM-DD>-<slug>.ts` (tracked in `data_migrations`, auto-run on deploy).
+- **The device dictionary (`ADR-0013`):** `app/lib/local-dictionary/` must NEVER be imported by `.server` modules, models, API routes, or the CLI (enforced by unit test). Its hits are shown and go nowhere else.
+- **What is left of the old app:** The tables in `drizzle/schema/old-app/` stay for one release, as the way back. Only the carry-over of old words, the deletion of an account and `app/models/old-jobs.server.ts` may touch them. `app/lib/ended-routes.ts` holds the answers for tabs that still run the old build.
 
 ## Reference Docs
 
 - Design system: [DESIGN.md](DESIGN.md)
 - ADRs: [.adr/README.md](.adr/README.md)
 - Offline architecture: [docs/offline.md](docs/offline.md)
-- Language/framework/CLI rules: `.claude/cli.md`, `.claude/typescript-rules.md`, `.claude/react-rules.md`, `.claude/react-router-rules.md`, `.claude/conform-to-react.md`, `.claude/workflows.md`
+- Own and shared courses: [docs/own-courses.md](docs/own-courses.md)
+- Models on the device: [docs/ai-gates.md](docs/ai-gates.md)
+- Course content: [content/SPEC.md](content/SPEC.md), [content/STYLE.md](content/STYLE.md)
+- Language/framework/CLI rules: `.claude/cli.md`, `.claude/typescript-rules.md`, `.claude/react-rules.md`, `.claude/react-router-rules.md`

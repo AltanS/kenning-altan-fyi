@@ -3,8 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { GeneratedMarker } from '#app/components/generated-marker';
 import { Link } from '#app/components/link';
 import { httpsUrl } from '#app/components/notebook/safe-link';
-import type { LanguageCode } from '#app/lib/dictionary/detect-language';
-import type { Explanation, ExplanationTerm } from '#app/lib/llm/explain-schema';
+import type { Lang } from '#app/lib/lang';
+import type { Explanation, ExplanationTerm } from '#app/lib/explanations/schema';
 import { writeFragment } from '#app/lib/shell/contract';
 
 /**
@@ -34,9 +34,9 @@ export type ExplanationBodyVariant = 'card' | 'page';
 export interface ExplanationBodyProps {
   answer: Explanation;
   /** The language the terms are in. It sets `lang` on every word so a screen reader says them properly. */
-  from: LanguageCode;
+  from: Lang;
   /** The language the prose is in, and the target the "also look up" links carry. */
-  to: LanguageCode;
+  to: Lang;
   variant: ExplanationBodyVariant;
 }
 
@@ -98,7 +98,7 @@ function hasNotableRegister(
  * the card the whole answer is a scroll away anyway, so the chips stay plain
  * text rather than becoming controls that barely move the page.
  */
-function GlanceRow({ answer, from, variant }: { answer: Explanation; from: LanguageCode; variant: ExplanationBodyVariant }) {
+function GlanceRow({ answer, from, variant }: { answer: Explanation; from: Lang; variant: ExplanationBodyVariant }) {
   const { t } = useTranslation();
   const chip = 'font-mono text-sm rounded-full bg-primary/10 px-2.5 py-1 text-brand-ink';
 
@@ -141,8 +141,8 @@ function ContrastTable({
   variant,
 }: {
   answer: Explanation;
-  from: LanguageCode;
-  to: LanguageCode;
+  from: Lang;
+  to: Lang;
   variant: ExplanationBodyVariant;
 }) {
   const { t } = useTranslation();
@@ -238,8 +238,8 @@ function TermBlock({
 }: {
   term: ExplanationTerm;
   index: number;
-  from: LanguageCode;
-  to: LanguageCode;
+  from: Lang;
+  to: Lang;
 }) {
   const { t } = useTranslation();
 

@@ -12,8 +12,8 @@
  * language itself would have to reach for the i18next singleton, which is one
  * process-wide instance and would serve one reader's language to the next
  * (the same trap `app/i18n/meta-title.ts` documents). `getServerT` in
- * `./i18n.server.ts` builds a `t` from a language code for callers, such as a
- * background job, that have nothing else.
+ * `./i18n.server.ts` builds a `t` from a language code for callers that have
+ * nothing else.
  *
  * The parameter is typed as the single call this file makes, which i18next's
  * own `TFunction` satisfies, so a route passes its `t` straight in and a test

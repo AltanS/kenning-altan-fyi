@@ -6,7 +6,7 @@
  */
 import { and, count, eq, inArray } from 'drizzle-orm';
 
-import type { DictionaryDb } from '#app/lib/dictionary/queries.server';
+import type { Database } from '#drizzle/database';
 import type { OwnCourse } from '#app/lib/own-course/format';
 import { COURSE_LIMITS, type ReportReason } from '#app/lib/shared-courses/contract';
 import { courseReports, sharedCourses } from '#drizzle/schema';
@@ -27,7 +27,7 @@ export interface NewReport {
  * `not-found` is the answer for every other course, so a report is no way to ask what is waiting. It is also the
  * answer for an old version once nothing of the course is public any more.
  */
-export async function reportCourse(db: DictionaryDb, report: NewReport): Promise<'stored' | 'stored-first' | 'not-found' | 'unknown-exercise'> {
+export async function reportCourse(db: Database, report: NewReport): Promise<'stored' | 'stored-first' | 'not-found' | 'unknown-exercise'> {
   const readable = await db
     .select({ version: sharedCourses.version, state: sharedCourses.state, body: sharedCourses.body })
     .from(sharedCourses)
@@ -54,7 +54,7 @@ function hasExercise({ parts }: OwnCourse, exerciseId: string): boolean {
 }
 
 /** The owner has looked at them. A second click changes nothing. */
-export async function closeReports(db: DictionaryDb, { courseId, reportIds }: { courseId: string; reportIds: string[] }): Promise<void> {
+export async function closeReports(db: Database, { courseId, reportIds }: { courseId: string; reportIds: string[] }): Promise<void> {
   await db
     .update(courseReports)
     .set({ state: 'done', doneAt: new Date() })

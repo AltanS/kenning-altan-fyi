@@ -80,6 +80,7 @@ describe('the pages of the owner', () => {
       state: 'waiting',
       title: course.title,
       day: today(),
+      changedDay: null,
       check: { total: 8, faults: [] },
       bytes: Buffer.byteLength(JSON.stringify(course)),
       rough: false,

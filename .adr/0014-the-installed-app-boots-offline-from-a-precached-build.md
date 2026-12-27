@@ -1,116 +1,57 @@
-# 0014: The installed app boots offline from a precached build, and search falls back to the device dictionary
+# 0014: The app is one static document that the service worker keeps
 
 - **Status:** Accepted
-- **Date:** 2026-10-09
-- **Deciders:** operator (the goal), implementing agents (the design, reviewed by an Opus pass and a counsel pass)
+- **Date:** 2026-10-09, rewritten 2026-12-27
+- **Deciders:** operator (the goal), implementing agents (the design)
 
 ## Context
 
-The installed app never got past its splash screen in airplane mode, and the
-device dictionary (ADR-0013) could not be used offline. A browser harness
-(`scripts/offline-check/`) measured the causes on the old code:
+The installed app never got past its splash screen in airplane mode. A harness in a
+real browser measured why: a navigation waited for a dead network without a limit, the
+worker had no JavaScript of the build, and every page needed the server, because it was
+written there for one reader.
 
-- `networkFirst` waited for the network with no limit, so a hung connection left
-  a navigation pending for good.
-- The install-time precache ran signed out, gated pages redirected and were
-  dropped, and no JavaScript chunk was cached. The `/offline` page painted and
-  never hydrated.
-- Every URL with a query string, including the real search URL, skipped the
-  worker. Client navigation to a route never visited failed on the lazy route
-  manifest request.
-- A search is a server loader, so the device dictionary lookup, which runs in
-  the browser, only ran after a server page had rendered.
+The first answer kept the server pages and added a precached `/offline` screen beside
+them. It worked, and it left two apps: one with a network and one without. Since the
+data lives on the device ([ADR-0015](0015-the-device-owns-the-data-and-the-server-asks-no-model.md)),
+no page of the app needs a server at all.
 
 ## Decision
 
-1. **Precache the build, not pages.** `scripts/build-precache.ts` lists every
-   hashed file after `react-router build` and stamps `sw.js`. Install is all or
-   nothing. Only `/offline` HTML is ever cached. `routeDiscovery` is `initial`,
-   so the route manifest is a hashed file in that list.
-2. **Navigations never hang.** A navigation waits 4 s (1.5 s while the network
-   is known to be down), then the worker redirects to `/offline?next=<path>`.
-   The offline page checks the server with a short probe and not
-   `navigator.onLine`, which stays true on a dead network. Reachable means a
-   full page load. Unreachable means a client navigation.
-3. **Route data is never cached.** It gets a timeout, and a failure is a
-   `TypeError` the client loaders read as offline. This keeps the rule that a
-   cached answer would look live.
-4. **Search has a client loader.** `translate.tsx` wraps its server loader. On an
-   unreachable server it returns routing facts only, never a dictionary hit. The
-   search screen's existing device lookup shows the hit. Nothing offline is
-   written to history, favourites, sync or any request, and nothing asks the
-   AI. Phrases say they need a connection.
-5. **No auto-revalidation on `online`.** It would replay an offline search to the
-   server.
-6. **A display-only signed-in hint** (`{ userId }` in localStorage) lets the
-   navigation render offline. It gates nothing and is cleared on sign-out and
-   on a 401. *(Amended on 2026-10-09: it is cleared on sign-out only, and it now
-   also carries a sync pause. See the amendment below.)*
+1. **Every app path is the same static document,** for every address, language and
+   reader (`APP_PATHS`). The build writes it once. No route under it may have a
+   `loader` or an `action`.
+2. **The worker keeps the document and the files of one build.** An app screen always
+   comes from the cache, and the network is not asked. The install is all or nothing.
+3. **The worker keeps no answer.** No server page, no route data, nothing under `/api/`.
+   A cached answer would look live.
+4. **A server page waits four seconds,** then the reader lands on `/offline?next=<path>`,
+   which knows the way back.
+5. **The signed-in hint draws the shell and may only hold sync back.** It is
+   `{ userId, pause? }` in localStorage, and it is no credential. A 401 or another account
+   pauses sync and never deletes anything on the device. Requests of the sync name the
+   account they expect, and the server answers 412 when the cookie names another one.
 
-## Amendment (2026-10-09): decision 6, an expired session pauses sync
-
-**What was wrong.** A 401 was meant to clear the hint, but the scheduler called
-the sync cycle directly and never reached the code that did it. The session
-stayed installed, so every focus, `online` and local edit sent the same refused
-request again and logged it. Clearing the hint on a 401 would also have been
-the wrong fix: it takes the sidebar and the tabs away from a reader whose lists
-are still on the device. And the local store had no owner, so a different
-account signing in merged the first account's data into its own document.
-
-**The hint now holds `{ userId, pause? }`.** `userId` is the account whose data
-this device's store holds. `pause` is `{ reason: 'expired' | 'other-account', at }`.
-Old `{ userId }` values still parse. It is still display-only, and it may only
-WITHHOLD sync.
-
-**Decision 6 becomes:**
-
-- The hint is cleared by **sign-out only**. A 401, a 412 and a redirect never
-  clear it and never wipe the device.
-- A 401 (`expired`) or a 412 (`other-account`) on a sync request pauses sync
-  through `pauseSyncOnAuthFailure`: the session is dropped, the pause is
-  recorded, and the refused request is not sent again on any trigger.
-- Sync requests carry `X-Kenning-Expected-User`. The blob route answers
-  `412 account-mismatch` before any read or write when the cookie names someone
-  else. No header means no check.
-- `decideSyncSession` is the one function that weighs the live root answer, the
-  connectivity flag and the hint. A root answer that names nobody is not read as
-  an expired session, because the cached `/offline` page is signed out on
-  purpose. The root `clientLoader` marks its fallback answers
-  `isOfflineFallback: true`, and a fallback answer never confirms the hint.
-- Signing in as the same account removes the pause. Signing in as a different
-  one pauses sync as `other-account`, and the ribbon offers to erase the other
-  account's data on this device, behind a confirmation.
-- Sign-out while the pause is `other-account` skips the final sync and the wipe.
-
-**Consequence.** An ended session keeps the offline shell and all the data. The
-cost is a hint that can briefly name an account that is no longer signed in,
-which is harmless because nothing is authorised from it.
+[docs/offline.md](../docs/offline.md) describes how it works today, with the steps to
+roll back.
 
 ## Alternatives Considered
 
-- **Cache page HTML (stale-while-revalidate).** Embedded loader data (toast,
-  email, recent searches) would be replayed as live data.
-- **Serve the cached offline page at the original URL and rewrite the URL with
-  an inline script.** It depends on running before hydration. The redirect is
-  simpler to reason about.
-- **Host the offline search inside `/offline`.** Smaller, but it duplicates the
-  search screen and leaves `/?q=` broken offline.
-- **Ship the served corpus (CC0 and CC-BY rows) as an offline pack.** Much more
-  work. Offline search is the reader's own device dictionary only.
+- **Keep the HTML of pages that were visited.** Data that was written into the page, such
+  as a message or an address, would be shown again as if it were new.
+- **Stale while revalidate for the document.** The document of one build with the files of
+  another paints and then cannot start.
+- **Workbox.** The rules above are few, and the hard part is the change from one build to
+  the next, which it does not decide for us.
 
 ## Consequences
 
-- The first install downloads about 2 MB. A later install downloads only the
-  files it does not hold, and keeps one older generation for open tabs.
-- A device with no imported dictionary can open the app offline and use lists,
-  favourites and the quiz, but a search shows only "import a dictionary".
-- `public/sw.js` is no longer unit-testable as a whole. Text tests guard its
-  rules, and `scripts/offline-check/run.sh` is the acceptance test.
-- A bad worker can strand installed apps. `docs/sw-kill.js` is the rollback.
-- Open: the installed iOS app keeps its own storage, so the dictionary must be
-  imported inside the installed app. The settings Offline row says so.
+- A start costs no request. A new build shows after the next load of the page.
+- `public/sw.js` cannot be unit tested as a whole. Tests read its text and its rules.
+- A bad worker can strand installed apps. `docs/sw-kill.js` is the way out.
+- The installed app on iOS keeps storage of its own. What was imported in the browser is
+  not there.
 
 ## References
 
-- `docs/offline.md`, `scripts/offline-check/README.md`.
-- ADR-0013 (the device dictionary stays on the device).
+- `docs/offline.md`, `app/lib/shell/contract.ts`, `scripts/after-build.ts`.

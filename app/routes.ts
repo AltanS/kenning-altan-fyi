@@ -1,5 +1,6 @@
 import { type RouteConfig, route, layout, index } from '@react-router/dev/routes';
 
+import { ENDED_ROUTES } from './lib/ended-routes';
 import { APP_REDIRECTS } from './lib/shell/contract';
 
 export default [
@@ -13,22 +14,6 @@ export default [
   // =============================================================================
   route('/api/v1/api-keys', 'routes/api.v1.api-keys.ts'),
   route('/api/v1/api-keys/:id', 'routes/api.v1.api-keys.$id.ts'),
-  // The `workflows`, `users`, `orgs`, `data-sources` and `metric-events`
-  // endpoints stood here until M189 (ADR-0010). The workflow TABLES live on,
-  // because enrichment writes them and the CLI reads them; the REST surface
-  // over them had no caller at all.
-
-  // One word or one sentence, over the API (M195/03). SUPERADMIN ONLY: it may
-  // start a billed run, and an ordinary key gets a 410.
-  route('/api/v1/translate', 'routes/api.v1.translate.ts'),
-  // The operator's complaint queue, the rows `/super/llm` renders. Superadmin
-  // only: a score is an operator's instrument here, never public data.
-  route('/api/v1/translation-votes', 'routes/api.v1.translation-votes.ts'),
-  // The quiz scaffold pool's delete-by-pair escape hatch (M203/04, ADR-0012).
-  // Superadmin only, the same tier as revoking an API key: it removes shared,
-  // model-written content every reader of the pair sees.
-  route('/api/v1/quiz-scaffold', 'routes/api.v1.quiz-scaffold.ts'),
-
   // DB admin endpoints (superadmin only)
   route('/api/v1/admin/db/check', 'routes/api.v1.admin.db.check.ts'),
   route('/api/v1/admin/db/pool', 'routes/api.v1.admin.db.pool.ts'),
@@ -39,11 +24,8 @@ export default [
   // =============================================================================
   // The synced personal document (M191)
   // =============================================================================
-  // One resource route, no UI. Sign-up, sign-in and the two mailed links are
-  // ordinary page routes with server actions now: the browser derives nothing
-  // and posts a form, so there is no client-side ceremony for a JSON endpoint
-  // to serve. The endpoints that served it, `/api/v1/auth/*` and
-  // `/api/v1/sync/key-records`, went with the encrypted layer.
+  // THE OLD FORMAT, AND STILL IN USE. The new app reads it to bring the words of an old build over, and a tab
+  // that still runs that build writes its last changes here. The rows of version 2 are below.
   route('/api/v1/sync/blob', 'routes/api.v1.sync.blob.ts'),
 
   // What build this server is running. PUBLIC and unauthenticated, like
@@ -66,7 +48,6 @@ export default [
   // =============================================================================
   // Every one of them runs the same checks first, in `app/middleware/sync/serve.ts`:
   // method, protocol version, session, expected account, request limit.
-  // `/api/v1/sync/blob` above stays for the app builds that still use it.
   route('/api/v2/sync/push', 'routes/api.v2.sync.push.ts'),
   route('/api/v2/sync/pull', 'routes/api.v2.sync.pull.ts'),
   route('/api/v2/sync/carry-over', 'routes/api.v2.sync.carry-over.ts'),
@@ -85,36 +66,10 @@ export default [
   route('/api/v2/courses/:id/take-back', 'routes/api.v2.courses.$id.take-back.ts'),
 
   // =============================================================================
-  // For tabs that still run an old build: they read, they store and start nothing
+  // What has ended
   // =============================================================================
-  // Where a cached answer stands. Public and read only.
-  route('/api/enrichment/:headwordId', 'routes/api.enrichment.$headwordId.ts'),
-  route('/api/translation/:headwordId', 'routes/api.translation.$headwordId.ts'),
-  // A sentence and a room belong to a reader, so these two need the session.
-  route('/api/translation-phrase', 'routes/api.translation-phrase.ts'),
-  route('/api/rooms/:id', 'routes/api.rooms.$id.ts'),
-  // The cards that are there already. It orders no new ones.
-  route('/api/quiz-deck', 'routes/api.quiz-deck.ts'),
-
-  // =============================================================================
-  // Ended: they started a billed run, sent a text or a voice to a provider, or
-  // stored searches and votes that nobody reads any more
-  // =============================================================================
-  // Each answers 410 to everybody and imports nothing but that answer. The body
-  // has the shape its old screen reads, so an old tab says that it did not work
-  // and keeps what it shows. `no-reader-reaches-a-provider.test.ts` holds both.
-  route('/api/v1/transcribe', 'routes/api.v1.transcribe.ts'),
-  route('/api/explain', 'routes/api.explain.ts'),
-  route('/api/explain/retry', 'routes/api.explain.retry.ts'),
-  route('/api/enrichment-vote', 'routes/api.enrichment-vote.ts'),
-  route('/api/enrichment-request/:headwordId', 'routes/api.enrichment-request.$headwordId.ts'),
-  route('/api/translation/:headwordId/retry', 'routes/api.translation.$headwordId.retry.ts'),
-  route('/api/translation/:headwordId/reject', 'routes/api.translation.$headwordId.reject.ts'),
-  route('/api/translation-phrase/retry', 'routes/api.translation-phrase.retry.ts'),
-  route('/api/rooms/:id/retry', 'routes/api.rooms.$id.retry.ts'),
-  route('/api/translation-vote', 'routes/api.translation-vote.ts'),
-  route('/api/explanation-vote', 'routes/api.explanation-vote.ts'),
-  route('/api/search-history', 'routes/api.search-history.ts'),
+  // One file answers them all. The id is the name the route had in the old build.
+  ...ENDED_ROUTES.map(({ id, path }) => route(path, 'routes/api.ended.ts', { id })),
 
   // =============================================================================
   // The app: one static document, everything runs in the browser
@@ -130,12 +85,14 @@ export default [
     route('/practice/session', 'routes/practice.session.tsx'),
     route('/practice/course', 'routes/practice.course.tsx'),
     route('/practice/course/:unitId', 'routes/practice.course.$unitId.tsx'),
+    route('/practice/talk/free', 'routes/practice.talk.free.tsx'),
     route('/practice/talk/:sceneId', 'routes/practice.talk.$sceneId.tsx'),
     route('/practice/own/new', 'routes/practice.own.new.tsx'),
     route('/practice/own/:id', 'routes/practice.own.$id.tsx'),
     route('/practice/own/:id/dialogue', 'routes/practice.own.$id.dialogue.tsx'),
     route('/practice/own/:id/:part', 'routes/practice.own.$id.$part.tsx'),
     route('/practice/shared', 'routes/practice.shared.tsx'),
+    route('/practice/shared/mine', 'routes/practice.shared.mine.tsx'),
     route('/practice/shared/:id', 'routes/practice.shared.$id.tsx'),
     route('/saved', 'routes/saved.tsx'),
     route('/notes', 'routes/notes.tsx'),
@@ -210,22 +167,12 @@ export default [
     ]),
 
     // =============================================================================
-    // Superadmin Routes (operator screens, no organization anywhere)
+    // Superadmin Routes (operator screens)
     // =============================================================================
-    // A TOP-LEVEL LAYOUT SINCE M189. It used to nest under `_auth.tsx`, which
-    // demanded a linked `users` row on top of the account session; that file and
-    // the whole org surface below it are gone, so `_super.tsx` now carries the
-    // account resolution and the superadmin check itself.
+    // The layout resolves the account and asks for the superadmin flag.
     layout('routes/_super.tsx', { id: '_super' }, [
-      // `/super` is a hop, not a screen. The screens are below, and a bare
-      // `/super` redirects to `/super/llm` rather than answering a 404.
+      // `/super` is a hop, not a screen: it redirects to `/super/courses`.
       route('/super', 'routes/super/index-redirect.ts'),
-      // The model configuration enrichment reads out of `app_settings`.
-      route('/super/llm', 'routes/super/llm.tsx'),
-      // What readers reported on the public pages while there were some (M200), and
-      // what was taken down. A hide is written against the question's own cache
-      // key, so the ledger row itself is never touched.
-      route('/super/explanations', 'routes/super/explanations.tsx'),
       // The courses that wait for a yes, and what people reported. Both files ask
       // for the superadmin once more, on their own.
       route('/super/courses', 'routes/super/courses.tsx'),

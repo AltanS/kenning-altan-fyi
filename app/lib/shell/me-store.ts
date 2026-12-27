@@ -53,7 +53,7 @@ export const NOTHING_KNOWN: MeState = { status: 'unknown', signUp: null };
 
 const meAnswerSchema = z.object({
   user: z
-    .object({ id: z.number().int().positive(), email: z.string(), name: z.string().nullable(), isAdmin: z.boolean() })
+    .object({ id: z.number().int().positive(), email: z.string(), isAdmin: z.boolean() })
     .nullable(),
   goneUserId: z.number().int().positive().optional(),
   build: z.string(),

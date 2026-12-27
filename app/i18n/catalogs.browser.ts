@@ -30,8 +30,9 @@ function emptyCatalogs(): LanguageCatalogs {
     check: {},
     own: {},
     shared: {},
+    ai: {},
+    tutor: {},
     legal: {},
-    welcome: {},
   };
 }
 

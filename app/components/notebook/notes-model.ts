@@ -3,7 +3,7 @@ import { z } from 'zod';
 
 import type { SentenceNotesBody } from '#app/lib/ai/contracts';
 import { LANGS } from '#app/lib/lang';
-import { explanationSchema, type Explanation } from '#app/lib/llm/explain-schema';
+import { explanationSchema, type Explanation } from '#app/lib/explanations/schema';
 import { roomContentSchema, type RoomContent } from '#app/lib/rooms/content';
 import type { DocumentRow } from '#app/lib/store/ports';
 
@@ -16,11 +16,14 @@ const sentenceNotesSchema: z.ZodType<SentenceNotesBody> = z.object({
   modelId: z.string(),
 });
 
-/** Own courses are documents too, and stand on a shelf of their own (app/lib/own-course/shelf.ts). */
-export type NoteDocumentRow = DocumentRow & { kind: Exclude<DocumentRow['kind'], 'own-course'> };
+/**
+ * Own courses are documents too, and stand on a shelf of their own (app/lib/own-course/shelf.ts). A note of the
+ * tutor has no view here yet, and nothing writes one yet.
+ */
+export type NoteDocumentRow = DocumentRow & { kind: Exclude<DocumentRow['kind'], 'own-course' | 'tutor-note'> };
 
 export function isNoteDocument<T extends DocumentRow>(doc: T): doc is T & NoteDocumentRow {
-  return doc.kind !== 'own-course';
+  return doc.kind !== 'own-course' && doc.kind !== 'tutor-note';
 }
 
 export type NoteBody =

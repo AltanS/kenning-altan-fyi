@@ -16,9 +16,11 @@ export const APP_SCREENS = [
   '/practice',
   '/practice/session',
   '/practice/shared',
+  '/practice/shared/mine',
   '/practice/shared/:id',
   '/practice/course',
   '/practice/course/:unitId',
+  '/practice/talk/free',
   '/practice/talk/:sceneId',
   '/practice/own/new',
   '/practice/own/:id',
@@ -164,7 +166,7 @@ export const STORAGE_KEYS = {
 
 /** GET /api/me, no-store. A network error means "unknown", never "signed out". */
 export interface MeAnswer {
-  user: { id: number; email: string; name: string | null; isAdmin: boolean } | null;
+  user: { id: number; email: string; isAdmin: boolean } | null;
   /**
    * The account that the cookie names and that does not exist any more. Absent for every other reason to be
    * signed out. The device then lets go of the words of that account and keeps them.
@@ -211,5 +213,5 @@ export type SignUpMode = 'open' | 'invite';
  * Locale namespaces, with the names of design/O1/copy.en.json. O1's `nav` and `common` keys go into the
  * existing common.json, which only the lead edits. Each other namespace has one owner (SLICES.md).
  */
-export const NAMESPACES = ['common', 'legal', 'translate', 'word', 'states', 'practice', 'session', 'course', 'talk', 'explain', 'notebook', 'settings', 'check', 'own', 'shared'] as const;
+export const NAMESPACES = ['common', 'legal', 'translate', 'word', 'states', 'practice', 'session', 'course', 'talk', 'explain', 'notebook', 'settings', 'check', 'own', 'shared', 'ai', 'tutor'] as const;
 export type Namespace = (typeof NAMESPACES)[number];

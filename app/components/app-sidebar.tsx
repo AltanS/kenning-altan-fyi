@@ -85,7 +85,7 @@ export const navigationItems: NavigationItem[] = [
   // go every day.
   { labelKey: 'nav.attribution', to: '/attribution', icon: ScrollText, group: 'footer' },
   // The operator link, last in the catalog and last in the footer group.
-  // `/super` itself is a redirect to `/super/llm` (`routes/super/index-redirect.ts`),
+  // `/super` itself is a redirect to `/super/courses` (`routes/super/index-redirect.ts`),
   // never a 404, and `superadminMiddleware` re-checks the flag on every
   // request this link can lead to.
   { labelKey: 'nav.admin', to: '/super', icon: ShieldCheck, group: 'footer', requiresSuperadmin: true },

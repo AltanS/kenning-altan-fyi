@@ -1,11 +1,11 @@
 # Restore the database from a backup
 
-This page is for the whole app database. The dictionary alone has its own steps
-in the README, under "Restore".
+This page is for the whole app database. The packs are not in it, they are built
+again, see the README under "Packs".
 
 ## The steps
 
-1. Stop the app. The web process and the worker must not write while you restore.
+1. Stop the app. It must not write while you restore.
 2. Restore the backup into the database. Use `--single-transaction`, then compare
    row counts. `pg_restore` can report success when no row was loaded.
 3. Give every account a new epoch. `DB_*` must point at the restored database:

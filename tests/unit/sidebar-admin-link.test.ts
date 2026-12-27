@@ -1,7 +1,7 @@
 /**
  * The `/super` sidebar row: shown only when `isSuperadmin` is true.
  *
- * There is no DOM library in this repo (see `account-ui.test.ts`), so this
+ * There is no DOM library in this repo, so this
  * tests the pure filter both the sidebar and the mobile drawer call rather
  * than a rendered tree. `AppSidebar` and `NavDrawer` (`app-wrapper.tsx`) both
  * pass `visibleFooterNavigationItems` the same `isSuperadmin` boolean the root

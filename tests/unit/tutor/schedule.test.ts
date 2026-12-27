@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
 
-import { shuffleWithSeed } from '#app/lib/review/session';
+import { createSeededRandom, shuffled } from '#app/lib/tutor/plan/random';
 import { repairFutureEvents, resolveToday } from '#app/lib/tutor/schedule/clock';
 import { foldCard, foldDay } from '#app/lib/tutor/schedule/fold';
 import { rateAnswer } from '#app/lib/tutor/schedule/rate';
@@ -70,7 +70,7 @@ describe('fold', () => {
 
   it('gives the same card for any arrival order, and after two devices merge', () => {
     const expected = foldCard(WORD, history);
-    for (let seed = 1; seed <= 200; seed += 1) assert.deepEqual(foldCard(WORD, shuffleWithSeed(history, seed)), expected);
+    for (let seed = 1; seed <= 200; seed += 1) assert.deepEqual(foldCard(WORD, shuffled(history, createSeededRandom(seed))), expected);
     assert.deepEqual(foldCard(WORD, [...history, ...history]), expected);
   });
 
