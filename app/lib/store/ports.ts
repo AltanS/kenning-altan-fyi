@@ -130,7 +130,7 @@ export interface EntryRow {
   query: string;
   from: Lang;
   to: Lang;
-  /** A server headword id on rows from the old app, else null. */
+  /** The meaning the reader has marked, a concept id of the word list. A server headword id on rows from the old app, else null. */
   headwordId: string | null;
   /** The answer as it read. null while there is none. Never text from an imported dictionary. */
   translation: string | null;

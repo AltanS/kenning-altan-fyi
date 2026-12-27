@@ -9,6 +9,7 @@
 import type { TranslationResult } from '#app/lib/ai/contracts';
 import type { WordAnswer } from '#app/lib/dictionary/contracts';
 import { layerOf, listMeanings, type LearnerWord } from '#app/lib/page/learner-word';
+import { keepMark } from '#app/lib/page/marked-meaning';
 import type { Direction } from '#app/lib/page/pair';
 import { entryId, localDay } from '#app/lib/store/entry-id';
 import {
@@ -82,8 +83,22 @@ function answerFields(answer: WordAnswer): Pick<EntryRow, 'translation' | 'answe
   return guess === null ? { translation: null } : { translation: guess.text, answeredBy: guess.engine };
 }
 
-export async function recordWordEntry(store: Store, asked: Asked, answer: WordAnswer, now: number): Promise<EntryRow> {
-  const entry: EntryRow = { ...(await newEntry(asked, now)), kind: 'word', ...answerFields(answer) };
+export interface WordEntryInput {
+  asked: Asked;
+  answer: WordAnswer;
+  /** The meaning that the reader has marked for this word before. */
+  marked: string | null;
+  now: number;
+}
+
+export async function recordWordEntry(store: Store, input: WordEntryInput): Promise<EntryRow> {
+  const { asked, answer, marked, now } = input;
+  const entry: EntryRow = {
+    ...(await newEntry(asked, now)),
+    kind: 'word',
+    headwordId: marked,
+    ...answerFields(answer),
+  };
   await store.rows.history.put(entry);
   return entry;
 }
@@ -161,9 +176,10 @@ async function isUntouched(store: Store, row: LearnerItem, entry: string): Promi
 /**
  * The reader picks another meaning. "yüz" is the face and a hundred: that is one word, so its row stays and nothing
  * is counted again. "light" is "ışık" and "hafif": those are two, so the picked one goes into practice, and the one
- * that the lookup had put there goes.
+ * that the lookup had put there goes. The entry keeps the mark, for the next lookup.
  */
 export async function pickMeaning(store: Store, { word, before, entryId: entry, now }: PickInput): Promise<void> {
+  await keepMark(store, entry, word.conceptId);
   const id = learnerItemId(word);
   const known = await store.rows.items.get(id);
   if (known !== null) {
