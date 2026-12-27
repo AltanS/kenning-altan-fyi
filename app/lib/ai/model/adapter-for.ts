@@ -1,19 +1,26 @@
-/** Stands in until the adapters of LAYER are merged (app/lib/ai/model/adapters/). It can check a connection and nothing else. */
+/** Which adapter speaks for a connection. The only place in a gate that knows more than one protocol. */
+import { createWireAdapter, type WireAdapter, type WireInput } from './adapters/wire';
 import type { MakeAdapter } from './gate-host';
-import { NO_USAGE } from './port';
+import type { GateTarget } from './gate-rpc';
+import { placeOf } from './place';
+import type { Protocol } from './port';
+import { BROWSER_SURROUNDINGS } from './surroundings';
 
-export const adapterFor: MakeAdapter = ({ dialect, baseUrl, key, send }) => ({
-  check: async (signal) => {
-    const headers = new Headers(dialect.headers);
-    if (key !== null && dialect.auth === 'x-api-key') headers.set('x-api-key', key);
-    if (key !== null && dialect.auth !== 'x-api-key') headers.set('Authorization', `Bearer ${key}`);
-    try {
-      const { status } = await send(`${baseUrl}${dialect.modelsPath ?? ''}`, { headers, signal });
-      if (status === 401) return { ok: false, problem: 'key-rejected' };
-      return status === 200 ? { ok: true, models: [], account: null } : { ok: false, problem: 'failed' };
-    } catch {
-      return { ok: false, problem: signal.aborted ? 'stopped' : 'unreachable' };
-    }
-  },
-  ask: () => Promise.resolve({ ok: false, problem: 'failed', usage: NO_USAGE, retryAfterMs: null, mayHaveRun: false }),
-});
+/** null: no gate speaks it. THE MESSAGES ADAPTER OF LAYER TAKES THE PLACE OF THE FIRST null, and nothing else changes. */
+const ADAPTERS = {
+  'chat-completions': createWireAdapter,
+  'anthropic-messages': null,
+  // Models of this device and of the browser. They need no network, so no gate.
+  'device-engine': null,
+  'prompt-api': null,
+} satisfies Record<Protocol, ((input: WireInput) => WireAdapter) | null>;
+
+/** The adapters of the gate, or the door, that was started with this target. */
+export function adapterFor(target: GateTarget): MakeAdapter {
+  return (input) => {
+    const { protocol } = input.dialect;
+    const create = ADAPTERS[protocol];
+    if (create === null) throw new Error(`No adapter for ${protocol}`);
+    return create({ ...input, place: placeOf(target), surroundings: BROWSER_SURROUNDINGS });
+  };
+}

@@ -6,19 +6,17 @@ import { OpenCourseFile } from '#app/components/practice/own/open-course-file';
 import { TextButton } from '#app/components/practice/ui/text-link';
 import { Button } from '#app/components/ui/button';
 import { maker } from '#app/lib/own-course/client';
-import { MAKE_PATH } from '#app/lib/own-course/addresses';
+import type { CourseModels } from '#app/lib/own-course/course-models';
+import { usualParts } from '#app/lib/own-course/estimate';
 import { wishDraft, type WishDraft } from '#app/lib/own-course/wish-draft';
-import type { Account } from '#app/lib/own-course/worker/protocol';
-import type { MakerProblem } from '#app/lib/own-course/problem';
 import type { LearnerSetup } from '#app/components/practice/learner/learner-setup';
 import { MAIN_BUTTON } from './buttons';
 import { InkTextarea } from './ink-textarea';
 import { ModelFacts } from './model-facts';
-import type { ModelChoice } from './use-choice';
-import { useConnect } from './use-connect';
-import { usePrice } from './use-maker';
+import { ModelNotes } from './model-notes';
 import { WhoWrites } from './who-writes';
 import { faultOf, WISH_MAX, wishFrom, type WishFault } from './wish';
+import { WishGoes } from './wish-goes';
 import { WishRows } from './wish-rows';
 
 const EXAMPLES = ['exampleTr1', 'exampleTr2', 'exampleTr3'] as const;
@@ -26,20 +24,18 @@ const EXAMPLES = ['exampleTr1', 'exampleTr2', 'exampleTr3'] as const;
 export interface WishFormProps {
   draft: WishDraft;
   setup: LearnerSetup;
-  account: Account;
-  accountProblem: MakerProblem | null;
-  choice: ModelChoice;
+  models: CourseModels;
   /** Called when the wish has gone to the model. */
   onSent: () => void;
 }
 
-export function WishForm({ draft, setup, account, accountProblem, choice, onSent }: WishFormProps) {
+export function WishForm({ draft, setup, models, onSent }: WishFormProps) {
   const { t } = useTranslation('own');
   const fieldId = useId();
-  const price = usePrice(choice.models);
-  const { connect, failed, isLeaving } = useConnect({ back: MAKE_PATH, stay: choice.stay });
   const [fault, setFault] = useState<WishFault | null>(null);
   const wish = wishFrom(draft, setup);
+  const size = draft.size ?? 'course';
+  const chosen = models.reach === 'ready' ? models.chosen : null;
 
   /** True when the wish can go. */
   function check(): boolean {
@@ -49,8 +45,8 @@ export function WishForm({ draft, setup, account, accountProblem, choice, onSent
   }
 
   function plan(): void {
-    if (!account.connected || !check()) return;
-    maker.send({ type: 'plan', wish, models: choice.models, limitUsd: choice.limitUsd });
+    if (chosen === null || !check()) return;
+    maker.send({ type: 'plan', wish, models: chosen, limitUsd: models.limitUsd, size });
     onSent();
   }
 
@@ -87,26 +83,24 @@ export function WishForm({ draft, setup, account, accountProblem, choice, onSent
           ))}
         </div>
       )}
-      <WishRows wish={wish} />
-      {account.connected ? (
+      <WishRows wish={wish} size={draft.size} />
+      {chosen !== null ? (
         <>
-          <ModelFacts choice={choice} price={price} />
+          <ModelFacts models={models} chosen={chosen} size={size} />
+          <ModelNotes models={models} parts={usualParts(size)} />
           <div className="mt-5 flex flex-wrap gap-2">
             <Button type="button" className={MAIN_BUTTON} onClick={plan}>
               {t('planIt')}
             </Button>
           </div>
-          <p className="mt-3 max-w-[60ch] text-xs text-muted-foreground">{t('wishGoes')}</p>
+          <WishGoes chosen={chosen} connections={models.connections} />
           <div className="mt-3">
             <OpenCourseFile />
           </div>
         </>
       ) : (
         <WhoWrites
-          price={price}
-          problem={failed ?? accountProblem}
-          isLeaving={isLeaving}
-          onConnect={connect}
+          isKeyGone={models.reach === 'needs-key'}
           onPaste={() => {
             if (check()) wishDraft.change({ isPasting: true });
           }}

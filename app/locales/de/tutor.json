@@ -7,6 +7,9 @@
     "to-address": "What you write here goes to {{name}}. We cannot tell where that computer stands.",
     "to-provider": "What you write here goes to {{name}}, with the words it needs from your notebook. It does not go to us."
   },
+  "practice": {
+    "small": "A small model often fails at a course. Parts that do not pass the checks are left out. It costs no money. On this device it takes about {{minutes}} minutes."
+  },
   "went": {
     "on-device": "Written on your device. What you wrote did not leave it.",
     "in-browser": "Written by your browser's own model. What you wrote did not leave the device.",

@@ -3,7 +3,7 @@
  * How a gate is started is in gate-channel.ts, so that this file runs in a test.
  */
 import type { GateCommand, GateEvent, GateState, GateTarget } from './gate-rpc';
-import { NO_USAGE, type AskRequest, type AskResult, type Connection, type KeyCheck } from './port';
+import { NO_USAGE, type AskRequest, type AskResult, type Connection, type KeyCheck, type ModelInfo } from './port';
 
 export interface GateChannel {
   post: (command: GateCommand) => void;
@@ -30,7 +30,7 @@ export interface GateLink {
   forget: () => Promise<void>;
   /** Also what makes the browser ask its question about local servers. Call it in a tap. */
   check: () => Promise<KeyCheck>;
-  ask: (model: string, request: AskRequest) => Promise<AskResult>;
+  ask: (info: ModelInfo, request: AskRequest) => Promise<AskResult>;
   /** A key that is only in memory goes with it. */
   stop: () => void;
 }
@@ -58,6 +58,14 @@ export interface GateLinkOptions {
   database: string;
   /** `openGate` of gate-channel.ts, or a fake. */
   openChannel: OpenChannel;
+}
+
+/** What closes each gate that is open in this page. */
+const openGates = new Set<() => void>();
+
+/** For sign-out: every key that is only in memory goes, and no gate is left that could write one back. */
+export function stopGates(): void {
+  for (const stop of openGates) stop();
 }
 
 /** One gate for one connection. It starts at the first call that needs it, and again after a crash. */
@@ -98,13 +106,19 @@ export function linkGate({ connection, database, openChannel }: GateLinkOptions)
   function close(answer: Unanswered): void {
     channel?.stop();
     channel = null;
+    openGates.delete(stop);
     for (const { onAnswer } of asks.values()) onAnswer(answer);
     for (const onResult of checks.values()) onResult({ ok: false, problem: answer.problem });
     set(null);
   }
 
+  function stop(): void {
+    close(STOPPED);
+  }
+
   function open(): GateChannel {
     if (channel !== null) return channel;
+    openGates.add(stop);
     // A gate that was closed can still have something on its way. It is not about the gate of now.
     const mine: GateChannel = openChannel(target, {
       onEvent: (event) => {
@@ -130,7 +144,7 @@ export function linkGate({ connection, database, openChannel }: GateLinkOptions)
     });
   }
 
-  function ask(model: string, { onDelta, signal, ...rest }: AskRequest): Promise<AskResult> {
+  function ask(info: ModelInfo, { onDelta, signal, ...rest }: AskRequest): Promise<AskResult> {
     if (signal?.aborted) return Promise.resolve(STOPPED);
     const id = (lastId += 1);
     return new Promise((resolve) => {
@@ -144,7 +158,7 @@ export function linkGate({ connection, database, openChannel }: GateLinkOptions)
         },
       });
       signal?.addEventListener('abort', abort);
-      open().post({ type: 'ask', id, model, request: { ...rest, stream: onDelta !== undefined } });
+      open().post({ type: 'ask', id, info, request: { ...rest, stream: onDelta !== undefined } });
     });
   }
 
@@ -180,6 +194,6 @@ export function linkGate({ connection, database, openChannel }: GateLinkOptions)
       }),
     check,
     ask,
-    stop: () => close(STOPPED),
+    stop,
   };
 }

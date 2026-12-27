@@ -4,9 +4,9 @@ import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
 
 import { Link } from '#app/components/link';
-import { useChoice, type ModelChoice } from '#app/components/own-course/use-choice';
+import { useCourseModels } from '#app/components/own-course/use-course-models';
 import { formatUsd } from '#app/components/own-course/use-format';
-import { useMaker, usePrice } from '#app/components/own-course/use-maker';
+import { useRun } from '#app/components/own-course/use-maker';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -19,34 +19,36 @@ import {
 } from '#app/components/ui/alert-dialog';
 import { Button } from '#app/components/ui/button';
 import { Textarea } from '#app/components/ui/textarea';
-import { MAKE_PATH } from '#app/lib/own-course/addresses';
+import { MAKE_PATH, MODELS_PATH } from '#app/lib/own-course/addresses';
 import { maker } from '#app/lib/own-course/client';
+import { isFree, pricesOf, type CourseModels } from '#app/lib/own-course/course-models';
+import { guessPrice } from '#app/lib/own-course/estimate';
 import type { RewriteRowProps } from './rewrite-row';
 
 const NOTE_MAX = 300;
 
 interface ContentProps extends RewriteRowProps {
-  choice: ModelChoice;
+  models: CourseModels;
   onPrice: (usd: number | null) => void;
 }
 
 /** The hooks of the maker start its worker, so they stand inside the open dialog. */
-function RewriteContent({ course, partId, n, choice, onPrice }: ContentProps) {
+function RewriteContent({ course, partId, n, models, onPrice }: ContentProps) {
   const { t, i18n } = useTranslation('own');
   const navigate = useNavigate();
   const noteId = useId();
   const [note, setNote] = useState('');
-  const { account, run, isRunKnown } = useMaker();
-  const price = usePrice(choice.models);
-  const partUsd = price?.partUsd ?? null;
-  const isConnected = account?.connected === true;
+  const { run, isRunKnown } = useRun();
+  const isCostless = isFree(models);
+  const partUsd = isCostless ? null : (guessPrice(pricesOf(models), 'course')?.partUsd ?? null);
+  const chosen = models.reach === 'ready' ? models.chosen : null;
 
   useEffect(() => onPrice(partUsd), [partUsd, onPrice]);
 
   const writeAgain = (): void => {
-    const { models, limitUsd } = choice;
+    if (chosen === null) return;
     const said = note.trim();
-    maker.send({ type: 'rewrite', course, partId, note: said === '' ? null : said, models, limitUsd });
+    maker.send({ type: 'rewrite', course, partId, note: said === '' ? null : said, models: chosen, limitUsd: models.limitUsd });
     void navigate(MAKE_PATH);
   };
 
@@ -55,6 +57,7 @@ function RewriteContent({ course, partId, n, choice, onPrice }: ContentProps) {
       <AlertDialogHeader>
         <AlertDialogTitle>{t('againTitle', { n })}</AlertDialogTitle>
         <AlertDialogDescription>
+          {isCostless && `${t('priceFree')} `}
           {partUsd !== null && `${t('againPrice', { price: formatUsd(partUsd, i18n.language) })} `}
           {t('againBody')}
         </AlertDialogDescription>
@@ -64,8 +67,8 @@ function RewriteContent({ course, partId, n, choice, onPrice }: ContentProps) {
           {t('againOpenRun', { title: run.plan?.title ?? run.wish.request })}
         </p>
       )}
-      {account !== null && !isConnected && <p className="text-sm max-sm:text-center">{t('againConnect')}</p>}
-      {isConnected && (
+      {chosen === null && <p className="text-sm max-sm:text-center">{t('againConnect')}</p>}
+      {chosen !== null && (
         <div>
           <label htmlFor={noteId} className="mb-1.5 block text-sm">
             {t('againWhat')}
@@ -75,12 +78,12 @@ function RewriteContent({ course, partId, n, choice, onPrice }: ContentProps) {
       )}
       <AlertDialogFooter>
         <AlertDialogCancel className="h-11">{t('againNot')}</AlertDialogCancel>
-        {account === null || isConnected ?
-          <AlertDialogAction className="h-11" disabled={!isConnected || !isRunKnown} onClick={writeAgain}>
+        {chosen !== null ?
+          <AlertDialogAction className="h-11" disabled={!isRunKnown} onClick={writeAgain}>
             {t('againAction')}
           </AlertDialogAction>
         : <Button asChild className="h-11">
-            <Link to="/settings#model">{t('againSettings')}</Link>
+            <Link to={MODELS_PATH}>{t('againSettings')}</Link>
           </Button>
         }
       </AlertDialogFooter>
@@ -95,10 +98,10 @@ export interface RewriteDialogProps extends RewriteRowProps {
 }
 
 export function RewriteDialog({ isOpen, onOpenChange, ...props }: RewriteDialogProps) {
-  const choice = useChoice();
+  const models = useCourseModels();
   return (
-    <AlertDialog open={isOpen && choice !== null} onOpenChange={onOpenChange}>
-      <AlertDialogContent>{choice !== null && <RewriteContent {...props} choice={choice} />}</AlertDialogContent>
+    <AlertDialog open={isOpen && models !== null} onOpenChange={onOpenChange}>
+      <AlertDialogContent>{models !== null && <RewriteContent {...props} models={models} />}</AlertDialogContent>
     </AlertDialog>
   );
 }

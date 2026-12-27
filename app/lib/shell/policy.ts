@@ -17,6 +17,7 @@
  * that is no worker ignores it. A worker that an engine makes from a blob takes
  * the policy of the worker that made it.
  */
+import { MAKER_POLICY } from '#app/lib/ai/model/gate-rpc';
 
 export const POLICY_HEADER = 'Content-Security-Policy';
 
@@ -66,12 +67,6 @@ export const WORKER_POLICY = [
   "worker-src 'self' blob:",
 ].join('; ');
 
-/**
- * The one worker that may leave the house: the course maker talks to the reader's model account, and to nothing
- * else, also not to us. It loads no engine, so it gets no WebAssembly either.
- */
-export const MAKER_POLICY = ["default-src 'none'", "script-src 'self'", 'connect-src https://openrouter.ai'].join('; ');
-
 /** The name of the built file of app/lib/own-course/worker/own-course-maker.worker.ts. */
 const MAKER_FILE = /(?:^|[/\\])own-course-maker\.worker-[\w-]+\.js$/;
 
@@ -81,7 +76,7 @@ const MAKER_FILE = /(?:^|[/\\])own-course-maker\.worker-[\w-]+\.js$/;
  */
 export const CLOSED_POLICY = "default-src 'none'";
 
-/** The policy of one built file under `/assets`. A gate is not among them: gate-rpc.ts writes its policy. */
+/** The policy of one built file under `/assets`. The course maker reaches no network at all. A gate is not among them: gate-rpc.ts writes its policy. */
 export function assetPolicy(path: string): string {
   return MAKER_FILE.test(path) ? MAKER_POLICY : WORKER_POLICY;
 }

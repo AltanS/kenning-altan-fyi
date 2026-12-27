@@ -54,6 +54,20 @@ Each check ran twice where it says "both ways": once with the policy from
    question for the home network, and works after "Allow", with a key.
    Firefox 154 asks for a gate and for a door too, and works after "Allow".
 
+6. **Real questions through a gate and a door.** With the chat adapter, and the
+   fake providers of `tests/support/fake-providers/run.ts` on this computer. Both
+   ways, with the policy of the page on, through a gate for a loopback port, a
+   door for a loopback port, and a door for `192.168.77.10` and for `nas`. Each
+   one answered a question, streamed an answer in three pieces, gave strict JSON,
+   stopped a question that was still waiting within 2 ms, and answered the next
+   one after that. A server that refuses because it wants a key gives
+   `needs-key`, because these four had none. A gate with a wrong key said
+   `key-rejected`, forgot it, and sent nothing until it got the good one.
+
+   One thing does not hold yet: the adapter reads the list of models for at most
+   8 seconds. A learner who thinks longer than that about the question of the
+   browser reads `unreachable`. After "Allow" the next check works.
+
 A key that was kept in one gate was there in the next one for the same address,
 was not given to a gate for another address, and was gone after `forget`.
 

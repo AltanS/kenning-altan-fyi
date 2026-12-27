@@ -8,17 +8,12 @@
 import type { KeyStore } from '#app/lib/store/key-store';
 import type { GateCommand, GateEvent, GateState } from './gate-rpc';
 import { isDoorCommand } from './gate-rpc';
-import { dialectOf, NO_USAGE, type AiProblem, type AskRequest, type AskResult, type Dialect, type KeyCheck } from './port';
+import type { WireAdapter, WireInput } from './adapters/wire';
+import { dialectOf, NO_USAGE, type AiProblem, type AskResult, type KeyCheck } from './port';
 import { exchangeCode } from './sign-in';
 
-/** One protocol, spoken to one address. app/lib/ai/model/adapters/ has them. */
-export interface Adapter {
-  /** 'unreachable' for every request that got no answer. The host finds out why. */
-  check: (signal: AbortSignal) => Promise<KeyCheck>;
-  ask: (model: string, request: AskRequest) => Promise<AskResult>;
-}
-
-export type MakeAdapter = (input: { dialect: Dialect; baseUrl: string; key: string | null; send: typeof fetch }) => Adapter;
+/** adapter-for.ts knows the rest: where the target stands, and what this browser says. */
+export type MakeAdapter = (input: Pick<WireInput, 'dialect' | 'baseUrl' | 'readKey' | 'send'>) => WireAdapter;
 
 export interface GateHostPorts {
   emit: (event: GateEvent) => void;
@@ -31,15 +26,18 @@ export interface GateHostPorts {
 
 interface Opened {
   connectionId: string;
-  dialect: Dialect;
-  baseUrl: string;
   keys: KeyStore | null;
 }
+
+/** An adapter reads the same facts, but not all of them, so the host asks once more (no-answer.ts). */
+const NO_ANSWER: ReadonlySet<AiProblem> = new Set(['unreachable', 'permission-needed', 'permission-denied']);
 
 const FAILED: Extract<AskResult, { ok: false }> = { ok: false, problem: 'failed', usage: NO_USAGE, retryAfterMs: null, mayHaveRun: true };
 
 export function createGateHost({ emit, keysIn, makeAdapter, send, whyNoAnswer }: GateHostPorts): (command: GateCommand) => void {
   let opened: Opened | null = null;
+  /** One for the whole life of the gate, because it counts how many questions run at once. */
+  let adapter: WireAdapter | null = null;
   let key: string | null = null;
   /** The provider has taken this key. A key that nobody has tried is never written to the device. */
   let isProven = false;
@@ -48,8 +46,8 @@ export function createGateHost({ emit, keysIn, makeAdapter, send, whyNoAnswer }:
   let lastTurn: Promise<void> = Promise.resolve();
   const running = new Map<number, AbortController>();
 
-  /** No Referer, no cookies and no copy in a cache, whatever an adapter forgets. */
-  const quietly: typeof fetch = (input, init) => send(input, { ...init, referrerPolicy: 'no-referrer', credentials: 'omit', cache: 'no-store' });
+  /** No Referer, no cookies, no copy in a cache and no second address, whatever an adapter forgets. */
+  const quietly: typeof fetch = (input, init) => send(input, { ...init, referrerPolicy: 'no-referrer', credentials: 'omit', cache: 'no-store', redirect: 'error' });
 
   function say(change: Partial<GateState>): void {
     state = { ...state, ...change, hasKey: key !== null };
@@ -59,6 +57,11 @@ export function createGateHost({ emit, keysIn, makeAdapter, send, whyNoAnswer }:
   function theOpened(): Opened {
     if (opened === null) throw new Error('The first command is "open".');
     return opened;
+  }
+
+  function theAdapter(): WireAdapter {
+    if (adapter === null) throw new Error('This gate has no adapter.');
+    return adapter;
   }
 
   /** What changes the key runs one after the other, and every question waits for it. */
@@ -90,11 +93,13 @@ export function createGateHost({ emit, keysIn, makeAdapter, send, whyNoAnswer }:
 
   async function openWith({ database, connectionId, provider, baseUrl }: Extract<GateCommand, { type: 'open' }>): Promise<void> {
     const keys = keysIn?.(database) ?? null;
-    opened = { connectionId, dialect: dialectOf(provider), baseUrl, keys };
+    opened = { connectionId, keys };
     key = (await keys?.read(connectionId)) ?? null;
     isProven = key !== null;
     wantsToStay = key !== null;
     say({ isKept: key !== null });
+    // Last, so that a key can be forgotten also where no adapter speaks the protocol.
+    adapter = makeAdapter({ dialect: dialectOf(provider), baseUrl, readKey: () => key, send: quietly });
   }
 
   async function exchange({ code, verifier, stay }: Extract<GateCommand, { type: 'exchange' }>): Promise<void> {
@@ -115,18 +120,8 @@ export function createGateHost({ emit, keysIn, makeAdapter, send, whyNoAnswer }:
     say({ isKept: false });
   }
 
-  function adapterWith(used: string | null): Adapter {
-    const { dialect, baseUrl } = theOpened();
-    return makeAdapter({ dialect, baseUrl, key: used, send: quietly });
-  }
-
-  function lacksKey(): boolean {
-    const { auth } = theOpened().dialect;
-    return key === null && (auth === 'bearer' || auth === 'x-api-key');
-  }
-
   async function nameOf(problem: AiProblem, used: string | null): Promise<AiProblem> {
-    if (problem === 'unreachable') return whyNoAnswer();
+    if (NO_ANSWER.has(problem)) return whyNoAnswer();
     // A local server that wants a key, and nobody has given one.
     return problem === 'key-rejected' && used === null ? 'needs-key' : problem;
   }
@@ -138,10 +133,9 @@ export function createGateHost({ emit, keysIn, makeAdapter, send, whyNoAnswer }:
     });
   }
 
-  async function checkNow(signal: AbortSignal): Promise<KeyCheck> {
-    if (lacksKey()) return { ok: false, problem: 'needs-key' };
+  async function checkNow(): Promise<KeyCheck> {
     const used = key;
-    const result = await adapterWith(used).check(signal);
+    const result = await theAdapter().check();
     if (!result.ok) {
       const problem = await nameOf(result.problem, used);
       await dropIfRejected(problem, used);
@@ -157,12 +151,11 @@ export function createGateHost({ emit, keysIn, makeAdapter, send, whyNoAnswer }:
     return result;
   }
 
-  async function askNow({ id, model, request }: Extract<GateCommand, { type: 'ask' }>, signal: AbortSignal): Promise<AskResult> {
-    if (lacksKey()) return { ...FAILED, problem: 'needs-key', mayHaveRun: false };
+  async function askNow({ id, info, request }: Extract<GateCommand, { type: 'ask' }>, signal: AbortSignal): Promise<AskResult> {
     const used = key;
     const { stream, ...rest } = request;
     const onDelta = stream ? (text: string) => emit({ type: 'delta', id, text }) : undefined;
-    const result = await adapterWith(used).ask(model, { ...rest, signal, onDelta });
+    const result = await theAdapter().ask({ info, request: { ...rest, signal, onDelta } });
     if (result.ok) return result;
     const problem = await nameOf(result.problem, used);
     await dropIfRejected(problem, used);

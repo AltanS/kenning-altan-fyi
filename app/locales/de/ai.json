@@ -1,3 +1,9 @@
 {
-  "offline": "This device has no network. Try again when it is back."
+  "offline": "This device has no network. Try again when it is back.",
+  "role": {
+    "sameModel": "One model does both. So the one who checks a course is the one who wrote it, and it misses more mistakes."
+  },
+  "state": {
+    "noLimit": "This key has no limit, so it can spend all the money in your account. Sign in again and give it one."
+  }
 }

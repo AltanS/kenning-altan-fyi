@@ -10,6 +10,17 @@ export function useMoney(): (usd: number) => string {
   return (usd) => formatUsd(usd, i18n.language);
 }
 
+export function useCount(): (count: number) => string {
+  const { i18n } = useTranslation();
+  return (count) => new Intl.NumberFormat(i18n.language).format(count);
+}
+
+/** "OpenRouter and Anthropic". */
+export function useList(): (names: readonly string[]) => string {
+  const { i18n } = useTranslation();
+  return (names) => new Intl.ListFormat(i18n.language, { type: 'conjunction' }).format(names);
+}
+
 /** "25 January". English as the British write it, the day first. */
 export function formatDay(day: Date, language: string): string {
   return new Intl.DateTimeFormat(language === 'en' ? 'en-GB' : language, { day: 'numeric', month: 'long' }).format(day);

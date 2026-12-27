@@ -7,7 +7,6 @@ import { OWN_COURSE_BYTES, type OwnCourse } from '#app/lib/own-course/format';
 import type { CourseState } from '#app/lib/shared-courses/contract';
 import { dayInWords } from '#app/lib/shared-courses/day-in-words';
 import { INTENT, MAY_OBJECT } from '#app/lib/shared-courses/decision';
-import { writerSchema } from '#app/lib/shared-courses/writer';
 import type { AuthorRecord, CourseUnderReview } from '#app/models/course-review.server';
 import { exercisePlaces, type ExercisePlaces } from '../own-course/exercise-places';
 import { inPlace } from '../own-course/in-place';
@@ -51,8 +50,7 @@ function Origin({ course: { madeBy, checked, from } }: { course: OwnCourse }) {
   return (
     <>
       <Fact name="Models">
-        The file says: {plainWriter(writerSchema.parse(madeBy.advanced))},{' '}
-        {madeBy.fast === null ? 'no second model' : plainWriter(writerSchema.parse(madeBy.fast))}.
+        The file says: {plainWriter(madeBy.advanced)}, {madeBy.fast === null ? 'no second model' : plainWriter(madeBy.fast)}.
         <span className="block text-muted-foreground">
           {HOW_WORDS[madeBy.how]}, {dayInWords(madeBy.day)}, prompt {madeBy.promptVersion}.
         </span>

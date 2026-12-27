@@ -172,7 +172,8 @@ describe('what the tutor knows and says', () => {
   });
 
   it('names who gets the words, and nobody for a model of the device', () => {
-    assert.deepEqual(whereOf({ place: 'cloud', name: 'Anthropic' }), { key: 'where.to-provider', name: 'Anthropic' });
-    assert.deepEqual(whereOf({ place: 'device', name: 'x' }), { key: 'where.on-device', name: null });
+    assert.deepEqual(whereOf({ place: 'cloud', name: 'OpenRouter', maker: 'Anthropic' }), { key: 'where.to-provider', names: ['OpenRouter', 'Anthropic'] });
+    assert.deepEqual(whereOf({ place: 'cloud', name: 'Anthropic', maker: null }), { key: 'where.to-provider', names: ['Anthropic'] });
+    assert.deepEqual(whereOf({ place: 'device', name: 'x', maker: null }), { key: 'where.on-device', names: [] });
   });
 });

@@ -6,20 +6,22 @@ import { createInstance } from 'i18next';
 import { listedWords, plainWriter, solvedWords, writtenWords } from '#app/components/shared-courses/writer-words';
 import { CATALOGS } from '#app/i18n/catalogs';
 import { PROVIDER_IDS } from '#app/lib/ai/model/port';
-import { isOnDevice, writerSchema, type CourseWriter } from '#app/lib/shared-courses/writer';
+import type { Writer } from '#app/lib/own-course/format';
+import { PASTED_WRITER } from '#app/lib/own-course/writers';
+import { listedWriterSchema } from '#app/lib/shared-courses/writer';
 
 const i18n = createInstance();
 await i18n.init({ lng: 'en', resources: CATALOGS, defaultNS: 'own', interpolation: { escapeValue: false } });
 const t = i18n.getFixedT('en', ['own', 'tutor']);
 
-const SONNET: CourseWriter = { via: 'anthropic', model: 'anthropic/claude-sonnet-5.6' };
-const FLASH: CourseWriter = { via: 'openrouter', model: 'google/gemini-3.8-flash' };
-const LOCAL: CourseWriter = { via: 'device', model: 'Gemma 4 E4B' };
-const PASTED: CourseWriter = { via: null, model: 'pasted answer' };
-const SEVERAL: CourseWriter = { via: null, model: 'one, two' };
-const OWN_SERVER: CourseWriter = { via: 'custom', model: 'qwen3.8-27b' };
+const SONNET: Writer = { via: 'anthropic', model: 'anthropic/claude-sonnet-5.6' };
+const FLASH: Writer = { via: 'openrouter', model: 'google/gemini-3.8-flash' };
+const LOCAL: Writer = { via: 'device', model: 'Gemma 4 E4B' };
+const OLLAMA: Writer = { via: 'ollama', model: 'qwen3.5:9b' };
+const SEVERAL: Writer = { via: null, model: 'one, two' };
+const OWN_SERVER: Writer = { via: 'custom', model: 'qwen3.8-27b' };
 
-const written = (writer: CourseWriter, isClaim = false): string =>
+const written = (writer: Writer, isClaim = false): string =>
   writtenWords({ writer, day: '26 December 2026', isClaim }, t);
 
 describe('who wrote a course', () => {
@@ -28,12 +30,13 @@ describe('who wrote a course', () => {
     assert.equal(written(SONNET, true), 'The file says it was written by Claude Sonnet 5.6 at Anthropic on 26 December 2026.');
     assert.equal(written(LOCAL), "Written by Gemma 4 E4B on a learner's device on 26 December 2026.");
     assert.match(written(LOCAL, true), /^The file says .* on a learner's device/);
+    assert.match(written(OLLAMA), /^Written by Qwen 3\.5 9B on a learner's device/);
   });
 
   it('has no place where nobody can name one', () => {
     assert.equal(written(SEVERAL), 'Written by one, two on 26 December 2026.');
-    assert.equal(written(OWN_SERVER), 'Written by qwen3.8-27b on 26 December 2026.');
-    assert.equal(written(PASTED, true), 'The file says it was written in a chat on 26 December 2026.');
+    assert.equal(written(OWN_SERVER), 'Written by Qwen 3.8 27B on 26 December 2026.');
+    assert.equal(written(PASTED_WRITER, true), 'The file says it was written in a chat on 26 December 2026.');
   });
 
   it('has a whole sentence for every provider', () => {
@@ -48,7 +51,7 @@ describe('who wrote a course', () => {
   it('stands in the list as one short line', () => {
     assert.equal(listedWords(SONNET, t), 'Written by Claude Sonnet 5.6');
     assert.equal(listedWords(LOCAL, t), "Written by Gemma 4 E4B on a learner's device");
-    assert.equal(listedWords(PASTED, t), 'Written in a chat with a model');
+    assert.equal(listedWords(PASTED_WRITER, t), 'Written in a chat with a model');
   });
 
   it('is an id for the owner of the server', () => {
@@ -59,7 +62,7 @@ describe('who wrote a course', () => {
 });
 
 describe('who solved it', () => {
-  const solved = (writer: CourseWriter, solver: CourseWriter): string =>
+  const solved = (writer: Writer, solver: Writer): string =>
     solvedWords({ writer, solver, solved: 38, total: 41 }, t);
 
   it('is the second model and its place', () => {
@@ -79,11 +82,7 @@ describe('who solved it', () => {
 
 describe('what the server says about the writer', () => {
   it('does not break the list when it names a provider that this app does not know', () => {
-    assert.deepEqual(writerSchema.parse({ via: 'someone-new', model: 'm' }), { via: null, model: 'm' });
-    assert.ok(!isOnDevice({ via: null, model: 'm' }));
-  });
-
-  it('reads the first form too, which was the name alone', () => {
-    assert.deepEqual(writerSchema.parse('vendor/writer'), { via: 'openrouter', model: 'vendor/writer' });
+    const writer = listedWriterSchema.parse({ via: 'someone-new', model: 'm' });
+    assert.equal(listedWords(writer, t), 'Written by m');
   });
 });

@@ -55,6 +55,3 @@ export function exerciseChanges({ from, to }: { from: OwnCourse; to: OwnCourse }
     removed: before.size - kept.length,
   };
 }
-
-/** A course that came by copy and paste names no model. */
-export const PASTED_MODEL = 'pasted answer';

@@ -3,7 +3,8 @@ import { createHash } from 'node:crypto';
 import { describe, it } from 'node:test';
 
 import { finishConnect, startConnect } from '#app/lib/own-course/connect';
-import { assetPolicy, MAKER_POLICY, WORKER_POLICY } from '#app/lib/shell/policy';
+import { MAKER_POLICY } from '#app/lib/ai/model/gate-rpc';
+import { assetPolicy, WORKER_POLICY } from '#app/lib/shell/policy';
 
 function tabStorage(): Storage {
   const values = new Map<string, string>();
@@ -68,12 +69,12 @@ describe('the sign-in with PKCE', () => {
 });
 
 describe('the policy of the built files', () => {
-  it('lets the maker, and no other file, reach openrouter.ai', () => {
+  it('gives the maker, and no other file, no network at all', () => {
     assert.equal(assetPolicy('/x/build/client/assets/own-course-maker.worker-Ab_1-x.js'), MAKER_POLICY);
     for (const other of ['packs.worker-abc.js', 'my-own-course-maker.worker-abc.js', 'own-course-maker-abc.js']) {
       assert.equal(assetPolicy(`/x/assets/${other}`), WORKER_POLICY);
     }
-    assert.match(MAKER_POLICY, /connect-src https:\/\/openrouter\.ai$/u);
-    assert.doesNotMatch(WORKER_POLICY, /openrouter/u);
+    assert.equal(MAKER_POLICY, "default-src 'none'; script-src 'self'");
+    assert.match(WORKER_POLICY, /connect-src 'self'/u);
   });
 });

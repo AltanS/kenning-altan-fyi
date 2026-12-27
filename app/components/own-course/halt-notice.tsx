@@ -1,92 +1,142 @@
 /** Why the writing stands still, as `HALTS` says it, with its buttons. */
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router';
 import { ExternalLink, RotateCcw, Square, TriangleAlert, WifiOff, type LucideIcon } from 'lucide-react';
 
+import { Link } from '#app/components/link';
 import { TextButton } from '#app/components/practice/ui/text-link';
 import { Button } from '#app/components/ui/button';
-import { allowMoreUsd, failedTier, HALTS, type Halt, type HaltAction, type HaltKind } from '#app/lib/own-course/halt';
-import { modelName, type Models } from '#app/lib/own-course/model-choice';
+import { MODELS_PATH } from '#app/lib/own-course/addresses';
+import { connectionName, connectionOf, fundsPage, isFree, type CourseModels } from '#app/lib/own-course/course-models';
+import { windowTokens } from '#app/lib/own-course/estimate';
+import { allowMoreUsd, HALTS, type Halt, type HaltAction, type HaltKind } from '#app/lib/own-course/halt';
+import { isSameModel } from '#app/lib/own-course/model-facts';
+import { modelName } from '#app/lib/own-course/model-names';
 import type { RunView } from '#app/lib/own-course/worker/protocol';
 import { BUTTON } from './buttons';
 import { Notice } from './notice';
-import { useMoney } from './use-format';
-
-const CREDITS = 'https://openrouter.ai/credits';
+import { useCount, useMoney } from './use-format';
 
 const ICONS = { square: Square, rotate: RotateCcw, offline: WifiOff, warning: TriangleAlert } satisfies Record<Halt['icon'], LucideIcon>;
 
-export interface HaltNoticeProps {
-  kind: HaltKind;
-  run: RunView;
-  /** The models the device uses now. They count from the next step. */
-  models: Models;
-  /** 0 hides "Finish with". */
-  ready: number;
-  onGo: () => void;
-  onAllow: (usd: number) => void;
-  onConnect: () => void;
-  onFinish: () => void;
+/** 'page': a page of this app. 'web': one of a provider. */
+type Way = { way: 'click'; onClick: () => void } | { way: 'page'; to: string } | { way: 'web'; href: string };
+
+interface Choice {
+  label: string;
+  does: Way;
 }
 
-export function HaltNotice({ kind, run, models, ready, onGo, onAllow, onConnect, onFinish }: HaltNoticeProps) {
-  const { t } = useTranslation('own');
-  const money = useMoney();
-  const navigate = useNavigate();
-  const halt: Halt = HALTS[kind];
-  const tier = failedTier(run);
-  const isOtherModel = models.advanced !== run.models.advanced || models.fast !== run.models.fast;
-  const more = allowMoreUsd(run);
-  const rest = run.restUsd === null ? null : money(run.restUsd);
-  const values = { model: modelName(run.models[tier]), limit: money(run.limitUsd), price: rest ?? '' };
-  // A line that names the price of the rest is left out when nobody knows it.
-  const body = halt.body.filter((key) => rest !== null || (key !== 'haltKept' && key !== 'haltLimitBody')).map((key) => t(key, values));
-  // Another model was chosen in Settings, so going on is worth a try again.
-  const actions: readonly HaltAction[] = isOtherModel && !halt.actions.includes('go') && halt.actions.includes('otherModel') ? ['go', ...halt.actions] : halt.actions;
-
-  function button(action: HaltAction, variant: 'default' | 'outline') {
-    const onClick = {
-      goFor: onGo,
-      go: onGo,
-      connect: onConnect,
-      allow: () => onAllow(more),
-      otherModel: () => void navigate('/settings#model'),
-      openRouter: () => undefined,
-    }[action];
-    const label = {
-      goFor: rest === null ? t('goOn') : t('goOnFor', { price: rest }),
-      go: t('goOn'),
-      connect: t('connectAgain'),
-      allow: t('haltLimitAction', { price: money(more) }),
-      otherModel: t('otherModel'),
-      openRouter: t('haltMoneyAction'),
-    }[action];
-    if (action === 'openRouter') {
+function HaltButton({ choice: { label, does }, variant }: { choice: Choice; variant: 'default' | 'outline' }) {
+  switch (does.way) {
+    case 'click':
       return (
-        <Button key={action} asChild variant={variant} className={BUTTON}>
-          <a href={CREDITS} target="_blank" rel="noreferrer">
+        <Button type="button" variant={variant} className={BUTTON} onClick={does.onClick}>
+          {label}
+        </Button>
+      );
+    case 'page':
+      return (
+        <Button asChild variant={variant} className={BUTTON}>
+          <Link to={does.to}>{label}</Link>
+        </Button>
+      );
+    case 'web':
+      return (
+        <Button asChild variant={variant} className={BUTTON}>
+          <a href={does.href} target="_blank" rel="noreferrer">
             <ExternalLink aria-hidden="true" />
             {label}
           </a>
         </Button>
       );
+  }
+}
+
+export interface HaltNoticeProps {
+  kind: HaltKind;
+  run: RunView;
+  /** What the device uses now. It counts from the next step. */
+  models: CourseModels;
+  /** 0 hides "Finish with". */
+  ready: number;
+  onGo: () => void;
+  onAllow: (usd: number) => void;
+  onFinish: () => void;
+}
+
+export function HaltNotice({ kind, run, models, ready, onGo, onAllow, onFinish }: HaltNoticeProps) {
+  const { t } = useTranslation('own');
+  const money = useMoney();
+  const count = useCount();
+  const halt: Halt = HALTS[kind];
+  const ref = run.problemAt ?? run.models.advanced;
+  const connection = connectionOf(ref, models.connections);
+  const { chosen } = models;
+  const isOtherModel = chosen !== null && !(isSameModel(chosen.advanced, run.models.advanced) && isSameModel(chosen.fast, run.models.fast));
+  const isFreeNow = chosen === null ? run.isFree : isFree(models);
+  // The guess of the run is about the models of the run.
+  const rest = run.restUsd === null || isOtherModel || isFreeNow ? null : money(run.restUsd);
+  const more = allowMoreUsd(run);
+  const funds = connection === null ? null : fundsPage(connection);
+  const values = {
+    model: modelName(ref.model),
+    provider: connection === null ? modelName(ref.model) : connectionName(connection),
+    limit: money(run.limitUsd),
+    price: rest ?? '',
+    tokens: count(windowTokens(models.facts.advanced?.cls ?? 'capable')),
+  };
+
+  /** No sentence names a price that nobody knows, or one where nothing costs money. */
+  function lineOf(key: string): string | null {
+    if (key === 'haltKept' && rest === null) return t('haltKeptPlain');
+    if (key === 'haltLimitBody' && rest === null) return null;
+    if (key === 'haltPaidAgain' && isFreeNow) return null;
+    if (key === 'haltLostBody' && isFreeNow) return t('haltLostBodyFree');
+    return t(key, values);
+  }
+
+  function choiceOf(action: HaltAction): Choice | null {
+    switch (action) {
+      case 'goFor':
+        return { label: rest === null ? t('goOn') : t('goOnFor', { price: rest }), does: { way: 'click', onClick: onGo } };
+      case 'go':
+        return { label: t('goOn'), does: { way: 'click', onClick: onGo } };
+      case 'allow':
+        return { label: t('haltLimitAction', { price: money(more) }), does: { way: 'click', onClick: () => onAllow(more) } };
+      case 'connect':
+        return { label: t('connectAgain'), does: { way: 'page', to: MODELS_PATH } };
+      case 'otherModel':
+        return { label: t('otherModel'), does: { way: 'page', to: MODELS_PATH } };
+      case 'settings':
+        return { label: t('againSettings'), does: { way: 'page', to: MODELS_PATH } };
+      case 'funds':
+        return funds === null ? null : { label: t('haltMoneyAction', values), does: { way: 'web', href: funds } };
     }
+  }
+
+  // Another model was chosen in Settings, so going on is worth a try again.
+  const isTryWorth = isOtherModel && models.reach === 'ready' && !halt.actions.includes('go') && halt.actions.includes('otherModel');
+  const actions: readonly HaltAction[] = isTryWorth ? ['go', ...halt.actions] : halt.actions;
+  const choices = actions.map(choiceOf).filter((choice) => choice !== null);
+  const hasFinish = halt.canFinish && ready > 0 && run.rewrite === null;
+  const body = halt.body.map(lineOf).filter((line) => line !== null);
+
+  function buttons(): ReactNode {
+    if (choices.length === 0 && !hasFinish) return undefined;
     return (
-      <Button key={action} type="button" variant={variant} className={BUTTON} onClick={onClick}>
-        {label}
-      </Button>
+      <>
+        {choices.map((choice, index) => (
+          <HaltButton key={choice.label} choice={choice} variant={index === 0 ? 'default' : 'outline'} />
+        ))}
+        {hasFinish && <TextButton onClick={onFinish}>{t('finishWith', { count: ready })}</TextButton>}
+      </>
     );
   }
 
-  const hasFinish = halt.canFinish && ready > 0 && run.rewrite === null;
   return (
     <Notice icon={ICONS[halt.icon]} title={t(halt.title, values)} body={body} isWarning={halt.icon === 'warning'}>
-      {actions.length === 0 && !hasFinish ? undefined : (
-        <>
-          {actions.map((action, index) => button(action, index === 0 ? 'default' : 'outline'))}
-          {hasFinish && <TextButton onClick={onFinish}>{t('finishWith', { count: ready })}</TextButton>}
-        </>
-      )}
+      {buttons()}
     </Notice>
   );
 }
