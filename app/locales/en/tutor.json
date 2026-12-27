@@ -96,7 +96,8 @@
     "notSupported": "This browser does not let a web page reach {{name}}.",
     "noReason": "{{name}} refused the question and does not say why. Often the credit or a limit is used up.",
     "notInstalled": "{{model}} is not on this device any more.",
-    "pay": "Open {{provider}}"
+    "pay": "Open {{provider}}",
+    "offline": "This device has no connection."
   },
   "miss": {
     "explain": "Explain it another way",

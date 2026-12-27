@@ -57,7 +57,13 @@ function Notes({ notes, anchor, model }: NotesProps) {
     case 'problem':
       return (
         <div className="mt-3 border-t pt-3">
-          <AskProblem problem={shownProblem(state.problem)} who={whoOf(model)} onAgain={explain} onClose={close} />
+          <AskProblem
+            problem={shownProblem(state.problem)}
+            who={whoOf(model)}
+            onAgain={explain}
+            onClose={close}
+            hasWords={false}
+          />
         </div>
       );
     case 'shown': {
@@ -108,8 +114,8 @@ export function Help({ anchor, second: request, model }: SentenceHelpProps & { m
               </QuietButton>
             )}
           </div>
-          {/* A tap sends the sentence. So the place stands here as long as there is something to tap. */}
-          <div className="mt-1.5">
+          {/* A tap sends the sentence, so the place stands here too. The open field below says it for the whole card. */}
+          <div className="mt-1.5 mb-3 in-[section:has([data-asks])]:hidden">
             <PlaceLine who={whoOf(model)} />
           </div>
         </div>

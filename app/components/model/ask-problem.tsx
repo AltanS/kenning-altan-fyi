@@ -74,12 +74,15 @@ export interface AskProblemProps {
   onClose: () => void;
   /** Left out where there is no field for another question. */
   onMore?: () => void;
+  /** false after a button that asks by itself: there are no words that could stay. */
+  hasWords?: boolean;
 }
 
-export function AskProblem({ problem, who, onAgain, onClose, onMore }: AskProblemProps) {
+export function AskProblem({ problem, who, onAgain, onClose, onMore, hasWords = true }: AskProblemProps) {
   const { t } = useTranslation('tutor');
   const row: ProblemRow = PROBLEMS[problem];
   const name = placeName(who);
+  const text = problem === 'offline' && !hasWords ? 'ask.offline' : row.text;
   const page = ACCOUNT_PAGES.get(who.provider);
   const wayOn = (way: Way): ReactNode => {
     switch (way) {
@@ -106,7 +109,7 @@ export function AskProblem({ problem, who, onAgain, onClose, onMore }: AskProble
     }
   };
   return (
-    <AskNotice text={t(row.text, { name, provider: name, model: who.model })}>
+    <AskNotice text={t(text, { name, provider: name, model: who.model })}>
       {row.ways.map((way) => (
         <span key={way} className="contents">
           {wayOn(way)}

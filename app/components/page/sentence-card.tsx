@@ -74,7 +74,7 @@ export function SentenceCard({ request, answer, entryId, studied, hasTapHint, be
       {!isTargetStudied && (
         <StudyLine key={text} text={text} lang={from} into={to} gloss={answer.text} entryId={entryId} size="small" />
       )}
-      {hasTapHint && <p className="pt-1 text-sm text-muted-foreground">{t('tapHint')}</p>}
+      {hasTapHint && <p className="pt-1 pb-2 text-sm text-muted-foreground">{t('tapHint')}</p>}
       {answer.written !== null && (
         <>
           <OwnSource isPhrase className="mt-3" />

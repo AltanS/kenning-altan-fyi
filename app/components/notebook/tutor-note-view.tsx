@@ -132,7 +132,7 @@ function TalkNote({ note, talk, mark }: { note: TutorNoteBody; talk: NonNullable
           <h3 className="pb-2 text-sm font-semibold">{t('talk.from', { model: mark.model })}</h3>
           <ol className="border-t">
             {talk.suggestions.map((suggestion) => (
-              <li key={suggestion.id} className="border-b py-4">
+              <li key={suggestion.id} className="border-b py-4 last:border-b-0">
                 <SuggestionText suggestion={suggestion} lang={lang} />
               </li>
             ))}
