@@ -10,8 +10,9 @@ import type { Tutor } from '#app/lib/ai/tutor/contracts';
 import type { Lang } from '#app/lib/lang';
 import { localizedLanguageName } from '#app/lib/rooms/language-names';
 import { learningDay } from '#app/lib/tutor/types';
+import type { BrowserState } from './ai-browser';
 import type { StateContext, Words } from './ai-connection-state';
-import { BROWSER_LANGS, connectionName } from './ai-names';
+import { connectionName } from './ai-names';
 import { modelPrice } from './ai-prices';
 
 type Named = Pick<Connection, 'provider' | 'baseUrl' | 'label' | 'place'>;
@@ -38,7 +39,8 @@ export interface AiText {
   /** The honest line of a tutor: what our test of a talk has shown. */
   tested: (asked: TestedModel) => string;
   price: (role: Role, asked: { model: Priced; connection: Named }) => string;
-  browserBody: () => string;
+  /** The model that the browser brings, and the languages that it knows. */
+  browser: (state: BrowserState, langs: readonly Lang[]) => string;
   /** "Fast model, Advanced model" */
   roles: (roles: readonly Role[]) => string;
   /** What the sentence about a connection needs. */
@@ -106,10 +108,11 @@ export function useAiText(): AiText {
           return t('role.price', { price: money(price.usd) });
       }
     },
-    browserBody: () => {
-      const names = BROWSER_LANGS.map((code) => localizedLanguageName({ code, uiLanguage: language }));
-      const list = new Intl.ListFormat(language === 'en' ? 'en-GB' : language, { type: 'conjunction' });
-      return t('connections.browserBody', { languages: list.format(names) });
+    browser: (state, langs) => {
+      if (state.kind === 'loading') return t('browser.loading', { percent: new Intl.NumberFormat(language, { style: 'percent' }).format(state.progress) });
+      const names = langs.map((code) => localizedLanguageName({ code, uiLanguage: language }));
+      const languages = new Intl.ListFormat(language === 'en' ? 'en-GB' : language, { type: 'conjunction' }).format(names);
+      return t(state.kind === 'offer' ? 'browser.getBody' : 'connections.browserBody', { languages });
     },
     roles: (roles) => roles.map((role) => t(ROLE_KEYS[role])).join(', '),
     state: {

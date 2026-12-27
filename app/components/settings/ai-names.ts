@@ -2,7 +2,6 @@
 import type { Connection, Place, ProviderId } from '#app/lib/ai/model/port';
 import { PROVIDER_NAMES } from '#app/lib/ai/model/provider-names';
 import { rowOf } from '#app/lib/ai/tutor/ask-table';
-import type { Lang } from '#app/lib/lang';
 
 /** "OpenRouter", "Ollama", "ai.example.org". The screens have their own words for the device and the browser. */
 export function connectionName({ provider, baseUrl, label, place }: Pick<Connection, 'provider' | 'baseUrl' | 'label' | 'place'>): string {
@@ -17,9 +16,6 @@ export function connectionName({ provider, baseUrl, label, place }: Pick<Connect
 export function providerName(provider: ProviderId): string {
   return PROVIDER_NAMES[provider] ?? provider;
 }
-
-/** The languages of the model that Chrome brings, out of the four of this app (research/providers-2026-12.md section 8). */
-export const BROWSER_LANGS: readonly Lang[] = ['en', 'es', 'de'];
 
 const MAKERS: readonly [start: string, name: string][] = [
   ['claude', 'Claude'],

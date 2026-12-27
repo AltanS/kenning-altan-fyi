@@ -9,7 +9,8 @@ import { Button } from '#app/components/ui/button';
 import type { ConnectionView, ModelInfo, Role } from '#app/lib/ai/model/port';
 import { LIMITS_USD } from '#app/lib/own-course/model-choice';
 import { useStore } from '#app/lib/store/use-live';
-import { ConnectionRow, RowView, type ConnectionSteps } from './ai-connection-row';
+import { BrowserRow, useBrowserLoad } from './ai-browser-row';
+import { ConnectionRow, type ConnectionSteps } from './ai-connection-row';
 import { DeviceRows } from './ai-device-rows';
 import { DisconnectDialog } from './ai-disconnect-dialog';
 import { modelKey, modelOptions } from './ai-models';
@@ -57,9 +58,11 @@ function Body(view: AiView) {
   const save = useSave();
   const [leaving, setLeaving] = useState<ConnectionView | null>(null);
   const { connections } = view.ai;
+  // A model on its way has its bar in the list, also when nothing else is there yet.
+  const load = useBrowserLoad(view.ai);
   return (
     <>
-      {isNothingHere(view) ? <Nothing {...view} steps={steps} /> : <Something {...view} steps={steps} onDisconnect={setLeaving} />}
+      {isNothingHere(view) && load === null ? <Nothing {...view} steps={steps} /> : <Something {...view} steps={steps} onDisconnect={setLeaving} />}
       <AiSheets {...view} steps={steps} hasQuestion={false} onDisconnect={setLeaving} />
       <DisconnectDialog
         connection={leaving}
@@ -97,7 +100,6 @@ function Something({ steps, onDisconnect, ...view }: AiView & { steps: Steps; on
   const { ai, state, device, values, lists } = view;
   const { t } = useTranslation('ai');
   const { kv } = useStore();
-  const text = useAiText();
   const save = useSave();
   const money = useMoney();
   const { signIn } = useSignIn({ ai, stay: values.stay, forTutor: false });
@@ -118,7 +120,7 @@ function Something({ steps, onDisconnect, ...view }: AiView & { steps: Steps; on
       <SubHeading>{t('connections.title')}</SubHeading>
       <ul className="border-t">
         <DeviceRows ai={ai} device={device} />
-        {(browser !== undefined || device.browser.hasModel) && <RowView name={t('connections.browser')} state={text.browserBody()} />}
+        {(browser !== undefined || device.browser.langs.length > 0) && <BrowserRow ai={ai} device={device} values={values} isHere={browser !== undefined} />}
         {elsewhere(state.connections).map((connection) => (
           <ConnectionRow
             key={connection.id}

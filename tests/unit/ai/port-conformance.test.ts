@@ -389,6 +389,17 @@ describe('the check of a connection', () => {
     assert.equal(google.models.some(({ id }) => id.includes('embed')), false);
   });
 
+  it('names every model so that a question with this name is answered', async () => {
+    for (const provider of PROVIDERS) {
+      const { adapter } = benchOf({ provider });
+      const check = await adapter.check();
+      const plain = check.ok ? check.models.find(({ id }) => id.includes('plain')) : undefined;
+      assert.ok(plain !== undefined, provider);
+      const result = await adapter.ask({ info: plain, request: PLAIN });
+      assert.equal(result.ok && result.text, SAID, provider);
+    }
+  });
+
   it('knows a file of llama.cpp by its name and not by its path', async () => {
     const check = await checkOf({ provider: 'llamacpp', key: null });
     assert.ok(check.ok);

@@ -152,6 +152,14 @@ function wholeOf(provider: ProviderId, question: AskedQuestion, answer: FakeAnsw
   return new Response(inPieces(pieces, { breaks: answer.end === 'breaks' }), { headers: { 'Content-Type': 'application/json' } });
 }
 
+/** llama.cpp calls a model by the path of its file, in its list and in a question. */
+const GGUF = { start: '/home/someone/', end: '.gguf' } as const;
+
+function caseIn(provider: ProviderId, model: string): string {
+  if (provider !== 'llamacpp' || !model.startsWith(GGUF.start) || !model.endsWith(GGUF.end)) return model;
+  return model.slice(GGUF.start.length, -GGUF.end.length);
+}
+
 /** What a list says about each model. OpenRouter says the most, Mistral the window, the others the name. */
 function listed(provider: ProviderId, id: string): JsonObject {
   if (provider === 'openrouter') {
@@ -167,7 +175,7 @@ function listed(provider: ProviderId, id: string): JsonObject {
   }
   if (provider === 'mistral') return { id, name: id, max_context_length: 100_000, capabilities: { completion_chat: !id.includes('embed') } };
   if (provider === 'google') return { id: 'models/' + id, object: 'model', owned_by: 'google' };
-  if (provider === 'llamacpp') return { id: '/home/someone/' + id.replace('case:', '') + '.gguf', object: 'model', meta: { n_ctx: 8192 } };
+  if (provider === 'llamacpp') return { id: GGUF.start + id.replace('case:', '') + GGUF.end, object: 'model', meta: { n_ctx: 8192 } };
   return { id, object: 'model' };
 }
 
@@ -188,7 +196,7 @@ export function createFakeChat(provider: ProviderId): FakeProvider {
     const question = read.data;
     const broken = ruleBroken(provider, question);
     if (broken !== null) return wrong(broken);
-    const scene = caseOf(question.model);
+    const scene = caseOf(caseIn(provider, question.model));
     if (scene === null) return inTrouble({ trouble: 'unknown-model', retryAfterS: null });
     const field = refusedIn(question, scene.refuses);
     if (field !== null) return wrong({ status: 400, code: 'unsupported_parameter', message: `Unsupported parameter: '${field}' is not supported with this model.` });
