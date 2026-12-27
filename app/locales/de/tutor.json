@@ -87,7 +87,14 @@
     "none": "A model can answer your own questions here.",
     "noneAction": "See how",
     "noneClose": "Not now",
-    "loading": "The model is on its way, {{done}} of {{size}}. Your question waits here."
+    "loading": "The model is on its way, {{done}} of {{size}}. Your question waits here.",
+    "loadingBar": "The download of the model",
+    "needsKey": "The key was not kept on this device.",
+    "notAllowed": "Your browser does not let this site reach {{name}} yet. Settings shows what to do.",
+    "notSupported": "This browser does not let a web page reach {{name}}.",
+    "noReason": "{{name}} refused the question and does not say why. Often the credit or a limit is used up.",
+    "notInstalled": "{{model}} is not on this device any more.",
+    "pay": "Open {{provider}}"
   },
   "page": {
     "kindAnswer": "Answer of a model",
