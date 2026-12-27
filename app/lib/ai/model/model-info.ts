@@ -54,6 +54,7 @@ function capsOf(known: KnownModel): ModelCaps {
   const thinks = alwaysThinks(known);
   return {
     ...(thinks === null ? null : { alwaysThinks: thinks }),
+    ...(told?.takesTemperature === false ? { takesTemperature: false } : null),
     schema: probe?.schema ?? told?.schema ?? bundled?.schema ?? start.schema,
     effort: effortsLeft(told?.effort ?? bundled?.effort ?? start.effort, probe),
     canStream: probe?.streams ?? start.canStream,

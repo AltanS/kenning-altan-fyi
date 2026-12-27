@@ -160,6 +160,17 @@ describe('the model voice', () => {
     assert.deepEqual(answer, { state: 'refused', failure: 'against-verdict' });
   });
 
+  it('keeps a parenthetical translation attached to its example sentence while streaming', async () => {
+    const shown: string[] = [];
+    const text = 'For example, "Das Schloss ist alt." (The castle is old.). It is neuter.';
+    const { tutor } = await tutorWith({
+      script: () => ({ text, chunks: ['For example, "Das Schloss ist alt." ', '(', 'The castle is old.', '). ', 'It is neuter.'] }),
+    });
+    const answer = await tutor.ask(MISS, { question: null, onSentence: (sentence) => shown.push(sentence) });
+    assert.equal(answer.state, 'ok');
+    assert.deepEqual(shown, ['For example, {Das Schloss ist alt.} (The castle is old.).', 'It is neuter.']);
+  });
+
   it('asks once more when a guard stopped the text before anything was shown', async () => {
     const { tutor, port } = await tutorWith({
       script: [{ text: 'Yours is right.' }, { text: 'The goal takes the dative.' }],

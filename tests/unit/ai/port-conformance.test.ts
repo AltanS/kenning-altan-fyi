@@ -5,11 +5,14 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
+import { z } from 'zod';
+
 import { createWireAdapter, type WireAdapter } from '#app/lib/ai/model/adapters/wire';
 import { startingCaps } from '#app/lib/ai/model/caps';
 import { placeOf } from '#app/lib/ai/model/place';
 import { dialectOf, isLocal, THINKING_ROOM, type AiProblem, type AskRequest, type AskResult, type ModelInfo, type ProviderId, type SchemaLevel } from '#app/lib/ai/model/port';
 import type { Surroundings } from '#app/lib/ai/model/surroundings';
+import { jsonValueSchema, type JsonObject } from '#app/lib/json';
 import { FAKE_USAGE, JSON_SAID, modelOf, SAID, THOUGHT, type CaseName } from '../../support/fake-providers/cases';
 import { createFakeProvider } from '../../support/fake-providers/any';
 import { createFakeChat } from '../../support/fake-providers/chat';
@@ -315,6 +318,35 @@ describe('what is sent', () => {
     assert.deepEqual((await sent('openrouter')).body['provider'], { data_collection: 'deny' });
     assert.deepEqual((await sent('openrouter', { name: 'strict-json', request: JSON_REQUEST })).body['provider'], { data_collection: 'deny', require_parameters: true });
     assert.deepEqual((await sent('openrouter', { name: 'json-only', request: JSON_REQUEST })).body['provider'], { data_collection: 'deny' });
+  });
+
+  it('drops temperature and keeps strict schema when OpenRouter returns 404 for require_parameters with temperature', async () => {
+    const calls: JsonObject[] = [];
+    const send: typeof fetch = (_input, init) => {
+      const body = z.record(z.string(), jsonValueSchema).parse(JSON.parse(String(init?.body ?? '{}')));
+      calls.push(body);
+      if (body['temperature'] !== undefined) {
+        return Promise.resolve(Response.json({ error: { code: 404, message: 'No endpoints found that can handle the requested parameters.' } }, { status: 404 }));
+      }
+      return Promise.resolve(Response.json({ choices: [{ message: { content: JSON_SAID }, finish_reason: 'stop' }] }));
+    };
+    const { adapter, info } = benchOf({ provider: 'openrouter', send });
+    const result = await adapter.ask({ info: info('strict-json'), request: { ...JSON_REQUEST, temperature: 0 } });
+    assert.ok(result.ok);
+    assert.equal(result.schemaLevel, 'strict');
+    assert.equal(calls.length, 2);
+    assert.equal(calls[0]?.['temperature'], 0);
+    assert.equal(calls[1]?.['temperature'], undefined);
+    assert.deepEqual(calls[1]?.['provider'], { data_collection: 'deny', require_parameters: true });
+
+    // When the provider list already reports takesTemperature: false, temperature is omitted on the first try.
+    calls.length = 0;
+    const model = info('strict-json');
+    const direct = await adapter.ask({ info: { ...model, caps: { ...model.caps, takesTemperature: false } }, request: { ...JSON_REQUEST, temperature: 0 } });
+    assert.ok(direct.ok);
+    assert.equal(direct.schemaLevel, 'strict');
+    assert.equal(calls.length, 1);
+    assert.equal(calls[0]?.['temperature'], undefined);
   });
 
   it('puts the schema into the text where the model would not see it', async () => {

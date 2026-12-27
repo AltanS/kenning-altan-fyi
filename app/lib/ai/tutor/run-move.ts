@@ -54,6 +54,35 @@ function isFull({ move, model }: Pick<MoveRun, 'move' | 'model'>, { sentences, m
   return sentences >= (EXAMPLE.test(marked) ? MOST_SENTENCES + 1 : MOST_SENTENCES);
 }
 
+/** A parenthetical gloss ("... (The castle is old.).") or trailing mark stays with the sentence before it. */
+const ATTACHED = /^\s*(?:\(|[)\]."”’»!?]+(?:\s|$))/u;
+
+function parenDelta(text: string): number {
+  let delta = 0;
+  for (const ch of text) {
+    if (ch === '(') delta += 1;
+    if (ch === ')') delta -= 1;
+  }
+  return delta;
+}
+
+/** Splits into sentences while keeping parenthetical translations and trailing marks attached to their sentence. */
+export function sentencesOfText(text: string, segmenter: Intl.Segmenter): string[] {
+  const parts: string[] = [];
+  let open = 0;
+  for (const { segment } of segmenter.segment(text)) {
+    const last = parts.length - 1;
+    if (last >= 0 && (open > 0 || ATTACHED.test(segment))) {
+      parts[last] = (parts[last] ?? '') + segment;
+      open = Math.max(0, open + parenDelta(segment));
+      continue;
+    }
+    parts.push(segment);
+    open = Math.max(0, open + parenDelta(segment));
+  }
+  return parts;
+}
+
 interface Attempt {
   ref: ModelRef;
   temperature: number;
@@ -94,8 +123,8 @@ async function attemptOnce(deps: MoveDeps, run: MoveRun, { ref, temperature }: A
   /** Every sentence but the last one is whole: the last can still grow. */
   const onDelta = (chunk: string): void => {
     streamed += chunk;
-    const whole = [...segmenter.segment(streamed.slice(seen))].slice(0, -1);
-    for (const { segment } of whole) {
+    const whole = sentencesOfText(streamed.slice(seen), segmenter).slice(0, -1);
+    for (const segment of whole) {
       if (failure !== null || full) return;
       seen += segment.length;
       show(segment);
@@ -106,7 +135,7 @@ async function attemptOnce(deps: MoveDeps, run: MoveRun, { ref, temperature }: A
   // A full answer ends the stream itself, so its "stopped" is no problem.
   if (failure === null && !full && !result.ok) return { state: 'problem', problem: result.problem };
   if (failure === null && result.ok) {
-    const rest = [...segmenter.segment(result.text.slice(seen))].map(({ segment }) => segment);
+    const rest = sentencesOfText(result.text.slice(seen), segmenter);
     // A text that was cut at the limit ends in half a sentence, and half a sentence can say the opposite.
     for (const sentence of result.finish === 'length' ? rest.slice(0, -1) : rest) {
       if (failure !== null) break;

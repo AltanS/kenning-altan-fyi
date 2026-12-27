@@ -82,12 +82,18 @@ export interface Refused {
   dialect: Dialect;
   /** The ways of asking for JSON that the protocol has. */
   levels: readonly SchemaLevel[];
+  /** true: this try sent temperature, which OpenRouter's require_parameters can refuse with a bare 404. */
+  hadTemperature?: boolean;
 }
 
 /** The same question in a way that costs one refused field less, or null when nothing is left to leave out. */
-export function lighter(plan: Plan, { complaint, problem, dialect, levels }: Refused): Plan | null {
+export function lighter(plan: Plan, { complaint, problem, dialect, levels, hadTemperature = false }: Refused): Plan | null {
   const field = refusedField(complaint);
   if (field !== null && !plan.without.includes(field)) return { ...plan, without: [...plan.without, field] };
+  // OpenRouter with require_parameters: true returns 404 without naming a field when the model rejects temperature.
+  if (dialect.provider === 'openrouter' && plan.level === 'strict' && complaint.status === 404 && hadTemperature && !plan.without.includes('temperature')) {
+    return { ...plan, without: [...plan.without, 'temperature'] };
+  }
   if (plan.level === null || !mayLackSchemas(complaint, { provider: dialect.provider, problem })) return null;
   const level = levels[levels.indexOf(plan.level) + 1];
   return level === undefined ? null : { ...plan, level };

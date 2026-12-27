@@ -85,10 +85,6 @@ const KV_SCHEMAS: KvSchemas = {
   aiDeviceModel: z.object({ chosen: z.string().nullable(), failed: z.array(z.string()) }),
   tutorOffer: offer,
   weekLessonClosed: z.number(),
-  modelOffer: offer,
-  makerModels: z.object({ advanced: z.string().min(1), fast: z.string().min(1) }),
-  makerLimitUsd: z.number().positive(),
-  makerStay: z.boolean(),
 };
 
 export function parseKv<K extends KvKey>(key: K, value: JsonValue | undefined): KvValues[K] | undefined {

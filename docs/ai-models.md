@@ -31,30 +31,30 @@ Nine models behind OpenRouter, asked with the code, the prompts and the guards o
 | Use | Class | en | de | tr | es |
 |---|---|---|---|---|---|
 | Another way to say it | capable | 5/1 | 3/6 | 4/5 | 3/3 |
-| Another way to say it | middle | 10/4 | 9/5 | 14/7 | 6/2 |
+| Another way to say it | middle | 10/4 | 9/5 | 16/8 | 7/3 |
 | Another way to say it | small | 5/2 | 5/4 | 17/8 | 8/1 |
-| Could mine be right too? | capable | 1/0 | 1/0 | 4/0 | 3/1 |
-| Could mine be right too? | middle | 8/1 | 6/0 | 9/1 | 9/1 |
-| Could mine be right too? | small | 6/3 | 8/3 | 26/4 | 8/3 |
+| Could mine be right too? | capable | 3/0 | 1/0 | 4/0 | 3/1 |
+| Could mine be right too? | middle | 6/1 | 5/0 | 9/0 | 8/1 |
+| Could mine be right too? | small | 4/2 | 7/3 | 10/3 | 3/3 |
 | The parts of a sentence | capable | 4/0 | 2/2 | 13/4 | 3/1 |
 | The parts of a sentence | middle | 2/1 | 4/3 | 12/5 | 4/4 |
 | The parts of a sentence | small | 6/7 | 4/7 | 15/11 | 5/6 |
-| More examples | capable | 1/3 | 0/0 | 1/0 | 0/0 |
+| More examples | capable | 1/3 | 0/0 | 1/3 | 0/0 |
 | More examples | middle | 2/5 | 2/5 | 3/4 | 2/3 |
-| More examples | small | 5/9 | 4/12 | 16/20 | 6/8 |
+| More examples | small | 4/11 | 7/11 | 12/14 | 4/7 |
 | The second translation | capable | 0/1 | 0/3 | 4/3 | 0/0 |
 | The second translation | middle | 1/1 | 1/5 | 4/7 | 1/2 |
-| The second translation | small | 7/4 | 19/8 | 27/17 | 7/12 |
+| The second translation | small | 1/3 | 7/6 | 6/20 | 2/4 |
 | A line of a talk | capable | 5/10 | 3/14 | 3/14 | 4/16 |
-| A line of a talk | middle | 11/22 | 12/28 | 13/26 | 12/30 |
-| A line of a talk | small | 13/28 | 13/32 | 17/42 | 15/32 |
+| A line of a talk | middle | 9/24 | 10/29 | 11/27 | 11/28 |
+| A line of a talk | small | 13/29 | 13/33 | 17/41 | 15/32 |
 
-Capable is Claude Sonnet 5.6. Middle is Gemini 3.8 Flash, Gemma 4 26B and 31B, Mistral 5 Flash and Qwen 3.8 27B. Small is Ministral 3 8B and 14B and Qwen 3.5 9B. In the talk the middle class is without Gemini and Mistral 5, and the small one has Gemma 4 E4B on the device too.
+Capable is Claude Sonnet 5.6. Middle is Gemini 3.8 Flash, Gemma 4 26B and 31B, Mistral 5 Flash and Qwen 3.8 27B. Small is Ministral 3 8B and 14B and Qwen 3.5 9B. In the talk the small class has Gemma 4 E4B (gpu) on the device too.
 
 **What it says:**
 
 - **Turkish is the weak language of every class,** most of all in the parts of a sentence. 12 to 15 in 100 are wrong there, for the capable model too.
-- **More examples and the second translation are the good ones:** at most 4 in 100 wrong from the middle class up. The small models get one in four translations into Turkish wrong, and one in five into German.
+- **More examples and the second translation are the good ones:** at most 4 in 100 wrong from the middle class up. On the tuned items, small-model prompts brought Turkish wrong rates down from 26 to 10 (second look), 27 to 6 (second translation), and 16 to 12 (more examples). On an unseen holdout set of 120 items (3 small models, blind judged), gains were smaller and still real: second translation into German fell from 29.8% to 12.0% wrong (31/104 to 12.5/104), second translation into Turkish from 28.7% to 21.5% (41/143 to 30.5/142), and Turkish more examples from 22.3% to 18.9% (47.5/213 to 40/212).
 - **The two moves after a talk are the hard ones.** In the middle class the reason is the weak part: 4 to 9 in 100 reasons are wrong, depending on the judge, and 3 to 4 in 100 of the new lines. A small model is not asked for a reason, so it looks better there than it is: about 8 in 100 of its new lines are wrong.
 - **The talk is over the limits for every model that was measured,** and more often because a line is odd than because it is wrong.
 
@@ -68,7 +68,7 @@ Counts, not percent: wrong/odd of the outputs that were read. Bold is within the
 |---|---|---|---|---|---|
 | capable | Claude Sonnet 5.6 | 4/1 of 77 | 2/4 of 70 | 3/4 of 74 | 2/2 of 69 |
 | middle | Gemini 3.8 Flash | 7/2 of 75 | 4/4 of 73 | 8/4 of 78 | 4/2 of 80 |
-| middle | Gemma 4 26B and 31B | 9/3 of 82 | 7/3 of 62 | 15/8 of 82 | 3/2 of 68 |
+| middle | Gemma 4 26B and 31B | 9/3 of 77 | 9/4 of 69 | 21/11 of 84 | 8/3 of 67 |
 | middle | Mistral 5 Flash | 5/3 of 68 | 3/3 of 60 | 8/5 of 71 | 5/1 of 60 |
 | middle | Qwen 3.8 27B | 8/4 of 67 | 8/3 of 60 | 11/3 of 68 | 3/1 of 60 |
 | small | Ministral 3 8B and 14B | 6/2 of 98 | 4/3 of 90 | 12/6 of 73 | 8/2 of 96 |
@@ -90,13 +90,13 @@ Code knows the right answer for the 90 lines. No model but the small ones change
 
 | Class | Models | en | de | tr | es |
 |---|---|---|---|---|---|
-| capable | Claude Sonnet 5.6 | **1/0 of 73** | **1/0 of 73** | 3/0 of 70 | 2/1 of 71 |
-| middle | Gemini 3.8 Flash | 4/0 of 71 | 3/0 of 75 | 4/0 of 75 | 4/0 of 74 |
-| middle | Gemma 4 26B and 31B | 6/1 of 80 | 4/1 of 72 | 5/1 of 81 | 6/3 of 75 |
-| middle | Mistral 5 Flash | 7/0 of 65 | 5/0 of 62 | 7/1 of 65 | 5/0 of 63 |
-| middle | Qwen 3.8 27B | 7/1 of 68 | 4/0 of 63 | 9/0 of 65 | 10/0 of 66 |
-| small | Ministral 3 8B and 14B | 6/2 of 86 | 6/4 of 84 | 23/5 of 90 | 9/3 of 90 |
-| small | Qwen 3.5 9B | 4/2 of 71 | 7/1 of 73 | 19/1 of 74 | 4/2 of 74 |
+| capable | Claude Sonnet 5.6 | 2/0 of 75 | **1/0 of 73** | 3/0 of 70 | 2/1 of 71 |
+| middle | Gemini 3.8 Flash | 3/0 of 67 | 3/0 of 69 | 4/0 of 70 | 3/0 of 69 |
+| middle | Gemma 4 26B and 31B | 6/0 of 67 | 3/0 of 63 | 6/0 of 61 | 6/2 of 61 |
+| middle | Mistral 5 Flash | 3/0 of 63 | 2/0 of 60 | 5/1 of 60 | 3/0 of 60 |
+| middle | Qwen 3.8 27B | 5/2 of 66 | 4/0 of 62 | 7/0 of 60 | 7/0 of 63 |
+| small | Ministral 3 8B and 14B | 5/2 of 102 | 6/5 of 104 | 13/5 of 98 | 5/4 of 106 |
+| small | Qwen 3.5 9B | 2/2 of 71 | 6/1 of 74 | 3/0 of 62 | **1/2 of 73** |
 
 Code knows the answer here too. No model of the capable and the middle class said yes to more than one wrong answer in a language. Ministral did so for 25 of 80 in Turkish. Most of what the judges call wrong is the sentence of explanation, 3 to 10 in 100 in the middle class. In the first tries 30 to 60 in 100 of the explanations of small models were false, so for the small class code writes that sentence, and the model only says yes or no.
 
@@ -118,42 +118,40 @@ When the model matches words that are not in the sentence, or nothing at all, a 
 
 | Class | Models | en | de | tr | es |
 |---|---|---|---|---|---|
-| capable | Claude Sonnet 5.6 | **1/2 of 71** | **0/0 of 72** | **1/0 of 72** | **0/0 of 72** |
-| middle | Gemini 3.8 Flash | 3/2 of 72 | **1/3 of 72** | 2/2 of 72 | **1/2 of 71** |
-| middle | Gemma 4 26B and 31B | 2/4 of 72 | 2/2 of 72 | 2/3 of 72 | **0/4 of 71** |
-| middle | Mistral 5 Flash | **0/4 of 72** | **0/2 of 72** | **0/1 of 72** | **1/1 of 71** |
-| middle | Qwen 3.8 27B | **1/4 of 72** | 2/7 of 72 | 6/5 of 72 | 3/2 of 72 |
-| small | Ministral 3 8B and 14B | 5/8 of 70 | 3/10 of 69 | 11/18 of 72 | 3/7 of 72 |
-| small | Qwen 3.5 9B | 2/5 of 72 | 3/7 of 72 | 12/10 of 71 | 5/5 of 72 |
+| capable | Claude Sonnet 5.6 | **1/2 of 71** | **0/0 of 72** | **1/2 of 72** | **0/0 of 72** |
+| middle | Gemini 3.8 Flash | 3/2 of 72 | **1/3 of 72** | **1/1 of 72** | **1/2 of 71** |
+| middle | Gemma 4 26B and 31B | 2/4 of 72 | 2/2 of 72 | 3/3 of 72 | **0/4 of 71** |
+| middle | Mistral 5 Flash | **0/4 of 72** | **0/2 of 72** | 2/2 of 72 | **1/1 of 71** |
+| middle | Qwen 3.8 27B | **1/4 of 72** | 2/7 of 72 | 4/5 of 72 | 3/2 of 72 |
+| small | Ministral 3 8B and 14B | 5/10 of 72 | 7/9 of 71 | 12/14 of 72 | 2/6 of 72 |
+| small | Qwen 3.5 9B | **1/6 of 72** | 3/7 of 70 | 5/5 of 67 | 3/4 of 69 |
 
 **The second translation** (`second-translation`). 72 sentences into each language, 24 from each of the other three.
 
 | Class | Models | en | de | tr | es |
 |---|---|---|---|---|---|
 | capable | Claude Sonnet 5.6 | **0/1 of 72** | **0/2 of 72** | 3/2 of 72 | **0/0 of 72** |
-| middle | Gemini 3.8 Flash | **0/1 of 70** | **0/4 of 70** | 2/2 of 71 | **1/1 of 71** |
+| middle | Gemini 3.8 Flash | **0/0 of 69** | **0/4 of 70** | 2/2 of 71 | **1/1 of 71** |
 | middle | Gemma 4 26B and 31B | **1/0 of 72** | 2/3 of 72 | 4/6 of 72 | **1/3 of 72** |
 | middle | Mistral 5 Flash | **0/2 of 72** | **0/4 of 72** | **1/2 of 72** | **1/1 of 72** |
 | middle | Qwen 3.8 27B | **1/0 of 72** | 2/2 of 72 | 5/9 of 72 | **1/2 of 72** |
-| small | Ministral 3 8B and 14B | 7/3 of 68 | 17/5 of 66 | 26/11 of 65 | 9/10 of 72 |
-| small | Qwen 3.5 9B | 3/3 of 72 | 9/6 of 71 | 11/12 of 72 | **1/7 of 72** |
+| small | Ministral 3 8B and 14B | **1/2 of 72** | 7/4 of 71 | 4/16 of 71 | **1/4 of 72** |
+| small | Qwen 3.5 9B | **0/2 of 72** | 3/5 of 71 | 4/13 of 72 | 2/2 of 72 |
 
 **A line of a talk** (`talk-scene`). Single turns and whole talks in the scenes of the app.
 
 | Class | Models | en | de | tr | es |
 |---|---|---|---|---|---|
 | capable | Claude Sonnet 5.6 | 8/16 of 156 | 4/22 of 155 | 5/21 of 154 | 6/25 of 156 |
-| middle | Gemini 3.8 Flash | not tested | not tested | not tested | not tested |
+| middle | Gemini 3.8 Flash | 15/38 of 154 | 12/44 of 156 | 17/43 of 154 | 15/35 of 154 |
 | middle | Gemma 4 26B and 31B | 31/68 of 309 | 38/90 of 309 | 33/78 of 310 | 37/91 of 310 |
-| middle | Mistral 5 Flash | not tested | not tested | not tested | not tested |
+| middle | Mistral 5 Flash | 3/46 of 154 | 5/46 of 156 | 11/44 of 151 | 13/40 of 154 |
 | middle | Qwen 3.8 27B | 18/36 of 154 | 19/42 of 156 | 26/44 of 156 | 19/47 of 154 |
 | small | Ministral 3 8B and 14B | 51/93 of 312 | 45/101 of 312 | 72/131 of 312 | 55/92 of 310 |
 | small | Qwen 3.5 9B | 21/43 of 155 | 28/41 of 156 | 27/59 of 156 | 28/44 of 155 |
-| small | Gemma 4 E4B on the device | 10/47 of 180 | 12/63 of 180 | 7/69 of 156 | 7/60 of 142 |
+| small | Gemma 4 E4B (gpu) on the device | 9/44 of 156 | 10/62 of 156 | 7/64 of 151 | 8/61 of 155 |
 
-Gemma 4 12B on the device had 54 lines per language, too few for the app: 3/18, 1/16, 2/20 and 3/16.
-
-Gemini and Mistral 5 were asked in two older ways only, so the app says `untested` for them. With the free way of the bigger models, and without the facts of the card said again, Gemini had 9 wrong and 12 odd in 100 lines of whole talks, Mistral 6 and 16.
+Gemma 4 E4B (`-web` build) on the device had 3/18 of 72 (en), 4/23 of 72 (de), 1/21 of 48 (tr), and 2/12 of 35 (es). Gemma 4 12B on the device had 54 lines per language, too few for the app: 3/18, 1/16, 2/20 and 3/16.
 
 ### What is not measured
 

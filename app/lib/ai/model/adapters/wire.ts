@@ -225,7 +225,7 @@ export function createWireAdapter({ send, dialect, place, baseUrl, readKey, surr
       system: needsWords && request.json !== undefined ? systemWithSchema(request.system, request.json) : request.system,
       effort,
       maxTokens: limitOf({ info, request }, way),
-      temperature: plan.without.includes('temperature') ? null : (request.temperature ?? null),
+      temperature: plan.without.includes('temperature') || info.caps.takesTemperature === false ? null : (request.temperature ?? null),
       isStream,
       asksUsage: !plan.without.includes('usage'),
     });
@@ -339,7 +339,8 @@ export function createWireAdapter({ send, dialect, place, baseUrl, readKey, surr
     async function inTheBestWay(): Promise<AskResult> {
       let { result, complaint } = await once(listened, plan);
       for (let way = 2; way <= MOST_WAYS && !result.ok && complaint !== null; way += 1) {
-        const next = lighter(plan, { complaint, problem: result.problem, dialect, levels: protocol.levels });
+        const hadTemperature = !plan.without.includes('temperature') && info.caps.takesTemperature !== false && request.temperature !== undefined;
+        const next = lighter(plan, { complaint, problem: result.problem, dialect, levels: protocol.levels, hadTemperature });
         if (next === null) return result;
         plan = next;
         ({ result, complaint } = await once(listened, plan));

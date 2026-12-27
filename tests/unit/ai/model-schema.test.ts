@@ -83,6 +83,15 @@ describe('the meaning of an error', () => {
     assert.equal(refusedField(complaintIn({ error: { message: 'reasoning' } }, 500)), null);
   });
 
+  it('reads OpenRouter error.metadata.raw for both upstream JSON and plain text', () => {
+    const rawJson = JSON.stringify({ error: { type: 'invalid_request_error', message: 'temperature is not supported' } });
+    const c1 = complaintIn({ error: { code: 400, message: 'Provider returned error', metadata: { raw: rawJson } } }, 400);
+    assert.equal(refusedField(c1), 'temperature');
+    const rawFunds = JSON.stringify({ error: { code: 'credit_balance_exhausted', message: 'No balance' } });
+    assert.equal(read('openrouter', { status: 400, body: { error: { code: 400, message: 'Provider returned error', metadata: { raw: rawFunds } } } }).problem, 'no-funds');
+    assert.equal(read('openrouter', { status: 400, body: { error: { code: 400, message: 'Provider returned error', metadata: { raw: 'context length exceeded' } } } }).problem, 'too-long');
+  });
+
   it('may be the schema only where that is possible', () => {
     assert.deepEqual([maySchema('custom', 422), maySchema('openrouter', 503), maySchema('google', 503), maySchema('custom', 500)], [true, true, false, false]);
   });

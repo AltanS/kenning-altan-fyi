@@ -220,5 +220,17 @@ What a reading of the three courses still finds:
 - A "choose" about register where the right option is any adverb at all ("sofort", "immer") and the other two hold the word of the lesson. It is solved without knowing anything.
 - German particles: between `ja`, `doch` and `halt` the "wrong" choice is often a sentence that people say in another mood ("Du kannst ja Italienisch!"). The situation carries the whole difference, and not every situation can.
 
+### Reading check on Turkish courses (2026-12-27)
+
+Two blind judges (Claude Opus 5.6 and GPT-6.2 Sol) read every sentence in the course language (`scripts/own-course/judge.ts`), before the reading check and after the final prompt and form-check changes. "Same" is the same wish used during tuning; "new" is a fresh run. Values are wrong lines per 100 judged lines where both judges agreed (with individual judges in parentheses when they differ).
+
+| Writer and reader | Wish | Before reading check | Final, same | Final, new |
+|---|---|---|---|---|
+| Claude Sonnet 5.6, Gemini 3.8 Flash | gossip tense (3 parts) | 0.4 | 0.0 (0 of 255) | 0.0 (0 of 218) |
+| Gemma 4 31B, alone | can and cannot (1 part) | 27.3 | 1.7 (1 of 59) | 0.0 (0 of 60; Opus 0.0, GPT 1.7) |
+| Mistral Large 4, Mistral 5 Flash | can and cannot (1 part) | 2.0 | 0.0 (0 of 108; Opus 0.9, GPT 1.9) | 30.5 (18 of 59) |
+
+On the new Mistral run, Mistral Large 4 put bar markers between words (`Ben|Türkçe|konuş|abil|iyorum.`) instead of around one ending inside a word. The fast reader (`read:1.1`, Mistral 5 Flash) flagged all 18 lines, and during ruling Mistral Large 4 kept them ("The text with bars is correct"). On the runs where the writer respected the notation, the reading check and form rules brought agreed errors to 0 to 1.7 per 100 lines.
+
 Earlier runs, prompts of before (56 or 55 exercises): Opus 5.6 as writer $1.06, Sonnet 5.6 $0.40 to $0.48, GPT-6.2 Sol $0.21 for 42. Planted errors: right and wrong answer swapped in 55 of 154 exercises. Gemini 3.8 Flash and Mistral 5 Flash found 55 of 55 and doubted none of the 99 good ones. Haiku 5.5 found 53 and doubted 15.
 A wish that is not about the language is refused, an unclear one gets a question, and commands inside a wish change nothing.

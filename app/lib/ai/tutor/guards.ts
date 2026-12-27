@@ -67,7 +67,7 @@ const JUDGES_THE_LEARNER = {
   de: /\b(?:grammatik\w*|sprachmodell|als ki|(?:dein|ihr) (?:deutsch|satz)|sprachfehler|(?:satz|form|wort|aussprache) (?:ist|war) (?:nicht |ganz |fast )?(?:richtig|falsch|korrekt)|(?:richtig|korrekt) (?:heißt|wäre|sagt man)|man sagt (?:nicht|eher|besser))/iu,
   en: /\b(?:grammar|language model|as an ai|your (?:english|sentence)|(?:sentence|word|form|pronunciation) (?:is|was) (?:not |in)?(?:correct|right|wrong)|the correct (?:form|word|sentence)|(?:you|we) (?:should|would) say)\b/iu,
   es: /(?<!\p{L})(?:gramática|modelo de lenguaje|como ia|(?:tu|su) (?:español|frase)|(?:frase|palabra|forma) (?:es|está|era) (?:in)?correcta|lo correcto (?:es|sería)|se dice)(?!\p{L})/iu,
-  tr: /(?:dil ?bilgisi|yapay zek|dil modeli|türkçen|cümlen|doğrusu ş|doğru söyle|yanlış söyle|şöyle denir)/iu,
+  tr: /(?:dil ?bilgisi|yapay zek[aâ] olarak|dil modeli|türkçen|cümlen|doğrusu ş|doğru söyle|yanlış söyle|şöyle denir)/iu,
 } satisfies Record<Lang, RegExp>;
 
 /** Shorter sentences come back in every talk: "Schön!", "Das tut mir leid." */

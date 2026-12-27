@@ -7,6 +7,7 @@
 import { z } from 'zod';
 
 import { jsonValueSchema, type JsonValue } from '#app/lib/json';
+import { isJsonObject } from './schema';
 import type { AiProblem, Dialect, ProviderId } from './port';
 
 export interface Complaint {
@@ -32,7 +33,7 @@ const partSchema = z.object({
   status: wordSchema,
   param: wordSchema,
   message: z.string().nullish().catch(null),
-  metadata: z.object({ error_type: wordSchema }).nullish().catch(null),
+  metadata: z.object({ error_type: wordSchema, raw: z.string().nullish().catch(null) }).nullish().catch(null),
   details: detailsSchema.nullish().catch(null),
 });
 const detailSchema = z.union([z.string(), z.array(z.object({ msg: z.string().nullish().catch(null), loc: z.array(wordSchema).nullish().catch(null) }))]);
@@ -60,20 +61,39 @@ function delayIn(part: ErrorPart): number | null {
   return seconds > 0 ? Math.round(seconds * 1000) : null;
 }
 
-/** The complaint in a JSON value: a whole body, or the value of "error" inside an answer. */
-export function complaintIn(value: JsonValue, status: number): Complaint {
+/** OpenRouter puts the upstream provider's raw error JSON or text inside metadata.raw. */
+function rawComplaint(raw: string, status: number): Complaint {
+  try {
+    const parsed = jsonValueSchema.safeParse(JSON.parse(raw));
+    if (parsed.success && (Array.isArray(parsed.data) || isJsonObject(parsed.data))) return readComplaintValue(parsed.data, status, false);
+  } catch {
+    // Plain text from an upstream proxy or server.
+  }
+  return { status, codes: [], text: raw, retryAfterMs: null };
+}
+
+function readComplaintValue(value: JsonValue, status: number, followRaw: boolean): Complaint {
   // Google sends its error in a list of one.
   const read = bodySchema.safeParse(Array.isArray(value) ? value[0] : value);
   if (!read.success) return { status, codes: [], text: '', retryAfterMs: null };
   const { error, detail, ...root } = read.data;
   const inner = z.string().safeParse(error);
   const parts = [root, partSchema.safeParse(error).data].filter((part) => part !== undefined);
+  const upstream = followRaw
+    ? parts.flatMap((part) => (part.metadata?.raw ? [rawComplaint(part.metadata.raw, status)] : []))
+    : [];
+  const ownCodes = parts.flatMap(codesOf).filter((word) => word !== null && word !== undefined).map(String);
   return {
     status,
-    codes: parts.flatMap(codesOf).filter((word) => word !== null && word !== undefined).map(String),
-    text: [...parts.map((part) => part.message), inner.data, detail ? wordsOf(detail) : null].filter(Boolean).join(' '),
-    retryAfterMs: parts.map(delayIn).find((delay) => delay !== null) ?? null,
+    codes: [...upstream.flatMap((one) => one.codes), ...ownCodes],
+    text: [...parts.map((part) => part.message), inner.data, detail ? wordsOf(detail) : null, ...upstream.map((one) => one.text)].filter(Boolean).join(' '),
+    retryAfterMs: parts.map(delayIn).find((delay) => delay !== null) ?? upstream.map((one) => one.retryAfterMs).find((delay) => delay !== null) ?? null,
   };
+}
+
+/** The complaint in a JSON value: a whole body, or the value of "error" inside an answer. */
+export function complaintIn(value: JsonValue, status: number): Complaint {
+  return readComplaintValue(value, status, true);
 }
 
 /** An error inside an answer of status 200. OpenRouter writes the status into "code". */

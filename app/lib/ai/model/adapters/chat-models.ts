@@ -74,7 +74,14 @@ function capsOf(model: ListedModel, dialect: Dialect): ModelCaps {
     maxOutputTokens: model.top_provider?.max_completion_tokens ?? model.max_completion_tokens ?? null,
   };
   if (!parameters) return { ...known, ...sizes };
-  return { ...known, ...sizes, schema: schemaOf(parameters), effort: effortsOf(model), alwaysThinks: alwaysThinks(model) };
+  return {
+    ...known,
+    ...sizes,
+    schema: schemaOf(parameters),
+    effort: effortsOf(model),
+    alwaysThinks: alwaysThinks(model),
+    ...(parameters.includes('temperature') ? null : { takesTemperature: false }),
+  };
 }
 
 /** Below zero: the price follows the model that a router picks, so nobody knows it before. */

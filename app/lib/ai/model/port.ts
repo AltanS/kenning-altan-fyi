@@ -139,6 +139,8 @@ export interface ModelCaps {
    * that it can stop. Left out: nobody knows.
    */
   alwaysThinks?: boolean;
+  /** false: the provider's model list says this model does not take a temperature parameter. Left out: allowed or unknown. */
+  takesTemperature?: boolean;
 }
 
 /** Dollars per token. */

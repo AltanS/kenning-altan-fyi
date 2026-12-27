@@ -46,12 +46,14 @@ const TEXTS: Texts[] = [
       { lang: 'en', text: 'Your sentence is correct.' },
       { lang: 'es', text: 'Su frase es correcta.' },
       { lang: 'tr', text: 'Cümlen güzel ama biraz kısa.' },
+      { lang: 'tr', text: 'Bir yapay zeka olarak bunu söyleyemem.' },
     ],
     [
       { text: 'Das ist genau richtig für Sie.' },
       { lang: 'en', text: 'That was a big mistake at work.' },
       { lang: 'es', text: 'Esa es la calle correcta.' },
       { lang: 'tr', text: 'Evet, doğru yol bu.' },
+      { lang: 'tr', text: 'Ben bir yapay zekayım, burada seninle sohbet ediyorum.' },
     ],
   ],
   [

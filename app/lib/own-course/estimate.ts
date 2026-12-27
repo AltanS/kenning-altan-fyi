@@ -23,7 +23,7 @@ export const STEP_TOKENS = {
   wrong: { input: 1500, output: 1000 },
   read: { input: 1600, output: 1900 },
   /** Nearly every part has a doubt that goes to the advanced model. */
-  rule: { input: 11_000, output: 4500 },
+  rule: { input: 14_600, output: 2400 },
 } as const satisfies Record<string, Tokens>;
 
 /** The dearest of the real runs cost 4.7 times the middle: it thought for long, and its first part did not pass. */

@@ -169,7 +169,9 @@ function listed(provider: ProviderId, id: string): JsonObject {
       context_length: 100_000,
       top_provider: { context_length: 90_000, max_completion_tokens: 8000 },
       pricing: { prompt: '0.000001', completion: '0.000004' },
-      supported_parameters: ['max_tokens', 'reasoning', 'response_format', 'structured_outputs'],
+      supported_parameters: id === 'case:no-temperature'
+        ? ['max_tokens', 'reasoning', 'response_format', 'structured_outputs']
+        : ['max_tokens', 'reasoning', 'response_format', 'structured_outputs', 'temperature'],
       reasoning: { mandatory: true, supported_efforts: ['max', 'high', 'medium', 'low'] },
     };
   }

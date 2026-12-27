@@ -377,14 +377,6 @@ export interface KvValues extends AiKvValues {
   /** Sentences translated on this device. The model offer line shows after five (ruling L2-11). */
   sentencesTranslated: number;
   wordTapped: boolean;
-  /** This one and the three below go with the code that reads them, and forgetOldAiValues() deletes them (old-ai-values.ts). */
-  modelOffer: 'unseen' | 'refused' | 'accepted';
-  /** The two models that write the learner's own courses (app/lib/own-course/model-choice.ts). */
-  makerModels: { advanced: string; fast: string };
-  /** The most that one own course may cost, in dollars. */
-  makerLimitUsd: number;
-  /** "Stay connected on this device", as chosen before an account is connected. */
-  makerStay: boolean;
 }
 
 export interface Kv {
