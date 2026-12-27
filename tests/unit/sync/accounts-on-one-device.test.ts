@@ -8,7 +8,6 @@ import { beforeEach, describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 
 import { readSignedInHint } from '#app/lib/auth/signed-in-hint';
-import { putLocalNote } from '#app/lib/local-store/tinybase';
 import { setErrorReporter } from '#app/lib/report-error';
 import { STORAGE_KEYS } from '#app/lib/shell/contract';
 import { accountDatabase, readDatabases } from '#app/lib/store/databases';
@@ -17,7 +16,7 @@ import { openAccount } from '#app/lib/sync/client/open-account';
 import { syncOnce } from '#app/lib/sync/client/sync-once';
 import { setSyncSession } from '#app/lib/sync/sync-session';
 import { list, NOW } from '../store/fixtures';
-import { inOldTab } from '../store/old-build';
+import { inOldTab, putLocalNote } from '../store/old-build';
 import type { FakeServer } from './fake-server';
 import { names, newPage, newSharedDevice, type SharedDevice } from './shared-device';
 
@@ -113,8 +112,8 @@ describe('a second account', () => {
     await annaWasHere();
     server.cookieUser = BEN;
     await visit();
-    await inOldTab(async ({ store }) => {
-      await putLocalNote({ id: 'n1', headwordId: 'hw', text: 'A private note of Anna' }, { store, now: () => NOW + 60_000 });
+    await inOldTab(({ store }) => {
+      putLocalNote({ id: 'n1', headwordId: 'hw', text: 'A private note of Anna' }, { store, now: () => NOW + 60_000 });
     });
     const page = await visit();
     assert.deepEqual(await page.store.rows.notes.list(), []);

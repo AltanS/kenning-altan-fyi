@@ -22,7 +22,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { SERVED_LANGUAGES } from '#app/lib/dictionary/detect-language';
+import { LANGS } from '#app/lib/lang';
 import {
   IDLE_CARD_STATE,
   isImportBusy,
@@ -198,7 +198,7 @@ describe('the download links', () => {
   const downloads = listWikdictDownloads();
 
   it('lists one file for every ordered pair of two different served languages', () => {
-    const expected = SERVED_LANGUAGES.flatMap((from) => SERVED_LANGUAGES.filter((to) => to !== from).map((to) => `${from}-${to}`));
+    const expected = LANGS.flatMap((from) => LANGS.filter((to) => to !== from).map((to) => `${from}-${to}`));
     assert.equal(downloads.length, 12);
     assert.deepEqual(downloads.map((download) => download.pair), expected);
   });
@@ -238,7 +238,7 @@ describe('the card never carries the reader file out', () => {
     assert.equal(outbound.test(cardCode), false);
   });
 
-  it('touches the browser only through the store and the cookie helper', () => {
+  it('touches the browser only through the store', () => {
     assert.equal(/\bindexedDB\b|document\./u.test(cardCode), false);
   });
 

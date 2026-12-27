@@ -2,7 +2,7 @@
  * A learner whose true memory is the FSRS curve, ported from design/O3/ref/simulate.ts.
  * It tests the load of the planner, not learning.
  */
-import { createSeededRandom } from '#app/lib/review/session';
+import { createSeededRandom } from '#app/lib/tutor/plan/random';
 import { costOf } from '#app/lib/tutor/plan/budget';
 import { planSession } from '#app/lib/tutor/plan/plan-session';
 import { unitGate } from '#app/lib/tutor/plan/unit-gate';

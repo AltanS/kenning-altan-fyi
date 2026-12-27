@@ -4,8 +4,6 @@
  *
  * The four languages, the two explanation languages, and the one way to mark the inked part of
  * target-language text. Every other contract imports from here.
- * app/lib/dictionary/detect-language.ts keeps its names (SERVED_LANGUAGES, LanguageCode) as
- * re-exports of these, so old imports keep working.
  */
 
 /** The served languages, in the order the language bar lists them today. */

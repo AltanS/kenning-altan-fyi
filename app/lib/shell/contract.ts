@@ -164,7 +164,7 @@ export const STORAGE_KEYS = {
 
 /** GET /api/me, no-store. A network error means "unknown", never "signed out". */
 export interface MeAnswer {
-  user: { id: number; email: string; name: string | null; isAdmin: boolean } | null;
+  user: { id: number; email: string; isAdmin: boolean } | null;
   /**
    * The account that the cookie names and that does not exist any more. Absent for every other reason to be
    * signed out. The device then lets go of the words of that account and keeps them.

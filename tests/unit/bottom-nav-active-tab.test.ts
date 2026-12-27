@@ -54,7 +54,7 @@ describe('activeNavigationHref', () => {
   it('lights the row of a screen that has one', () => {
     assert.equal(activeNavigationHref('/settings'), '/settings');
     assert.equal(activeNavigationHref('/account'), '/account');
-    assert.equal(activeNavigationHref('/super/llm'), '/super');
+    assert.equal(activeNavigationHref('/super/courses'), '/super');
   });
 
   it('lights the place of a screen that has no row', () => {

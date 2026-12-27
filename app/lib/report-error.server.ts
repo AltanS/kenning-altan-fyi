@@ -7,10 +7,7 @@ export function reportErrorOnServer(cause: unknown, context?: ErrorContext): voi
   logger.error('unhandled error', { ...context, error: normalized });
 }
 
-/**
- * The one name server entrypoints import, so `server.ts` and `worker.ts` do not have to
- * know that the server flavour is spelled differently.
- */
+/** The name that `server.ts` imports, so it does not have to know that the server flavour is spelled differently. */
 export const reportError = reportErrorOnServer;
 
 // Deliberate import side effect: any module graph that reaches this file upgrades the

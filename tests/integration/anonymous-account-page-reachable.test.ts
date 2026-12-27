@@ -37,7 +37,7 @@ import { loader as accountLoader } from '../../app/routes/account';
 
 const DB_HOST = process.env.DB_HOST;
 
-const GATED_LAYOUT_FILE = 'routes/_app.gated.tsx';
+const GATED_LAYOUT_FILE = 'routes/_super.tsx';
 
 /** The three files an invited person has to reach before they have an account. */
 const FRONT_DOOR_FILES = ['routes/account.tsx', 'routes/sign-up.tsx', 'routes/sign-in.tsx'];
@@ -63,10 +63,7 @@ function collectFiles(entries: readonly RouteConfigEntry[]): string[] {
 }
 
 after(async () => {
-  // THE POOL FINISHES OPENING BEFORE IT IS CLOSED. `drizzle/db.ts` kicks off
-  // `ensureHostIndexes` behind `poolInitialized` at import time, and a short
-  // test file can reach `closePool()` first, which turns a passing run into
-  // "Cannot use a pool after calling end on the pool" reported as a failure.
+  // The pool finishes opening before it is closed, or a short file fails with "Cannot use a pool after calling end".
   await poolInitialized;
   await closePool();
 });
@@ -74,6 +71,7 @@ after(async () => {
 describe('the front door stays open', () => {
   it('keeps the account and sync screens out of the gated layout', { skip: !DB_HOST ? 'DB_HOST not set' : false }, () => {
     const gated = filesUnder(routes, GATED_LAYOUT_FILE);
+    assert.ok(gated.length > 0, `${GATED_LAYOUT_FILE} gates nothing, so this case would prove nothing`);
     const shut = FRONT_DOOR_FILES.filter((file) => gated.includes(file));
 
     assert.deepEqual(

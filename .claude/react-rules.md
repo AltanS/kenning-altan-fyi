@@ -189,29 +189,6 @@ const handleSubmit = () => {
 - Easier to debug and maintain
 - Each condition is self-contained and clear
 
-## Form State Persistence
-
-Persist user input in sessionStorage for **create/entry forms** to prevent data loss on accidental refresh.
-
-### Rules
-
-- **Persist** create forms (new article, new user, invite) — not edit forms (server data is authoritative)
-- **Never persist** passwords, tokens, or secrets
-- **Clear on success** — call `useClearForm(formId)` when the form action redirects
-- **Scope by org** for tenant forms — use `create-article:{orgSlug}` format
-
-### Quick Reference
-
-```typescript
-import { useFormField } from '#app/hooks/use-form-field';
-import { useClearForm } from '#app/utils/form-storage';
-
-const [value, setValue] = useFormField('form-id', 'field', '');
-const clearForm = useClearForm('form-id');
-```
-
-See [.claude/skills/form-persistence/SKILL.md](skills/form-persistence/SKILL.md) for full patterns (Pattern A for uncontrolled forms, Pattern B for Conform forms).
-
 ## Modal State Management with Search Params
 
 Use descriptive search parameters and the `open` parameter pattern for modal state management.

@@ -1,34 +1,26 @@
 /**
- * Guard: no byte of the device dictionary may reach the server (ADR-0013, M208).
+ * Guard: no byte of the device dictionary may reach the server (ADR-0013).
  *
  * THE RULE, IN ONE LINE. The reader loads a WikDict file into their own device.
- * That data is CC BY-SA, which `SERVED_LICENCES` deliberately excludes, so the
- * only thing that keeps the product clear of a share-alike duty is that the
- * server never fetches, stores, proxies or serves any of it. This file is the
- * single named tripwire for that rule. `local-dictionary-store.test.ts` and
- * `page/record.test.ts` hold narrower checks on the same ground, and a short
- * overlap with them is fine: this is the one a reviewer is pointed at.
+ * That data is CC BY-SA, so the only thing that keeps the product clear of a
+ * share-alike duty is that the server never fetches, stores, proxies or serves any
+ * of it. This file is the single named tripwire for that rule.
+ * `local-dictionary-store.test.ts` and `page/record.test.ts` hold narrower checks on
+ * the same ground, and a short overlap with them is fine.
  *
  * EVERY FAILURE NAMES THE RULE. If one of these fails, fix the code that
  * crossed the line. Do not loosen the test to make the build green.
  *
- * NINE CHECKS.
+ * SIX CHECKS.
  *   1. No server-side file imports anything under `app/lib/local-dictionary/`.
  *   2. Nothing under `app/lib/local-dictionary/` imports a server module, the
- *      database, TinyBase, Dexie or a synced store (both stores sync to the server).
+ *      database, Dexie or the synced store.
  *   3. Outside that directory, only an explicit list of files may import it.
- *   4. The module that writes a reader's words and searches, and the local store,
- *      never name the device dictionary, so a hit cannot be handed to them.
- *   5. No route reads the `device-dict` cookie itself. Routes ask the gate
- *      module, which answers yes or no for one direction.
- *   6. `package.json` gains no SQLite package, and Dexie stays out of the engine
- *      (check 2). Dexie is the learner's own store since the local-first round, so
- *      its name alone is no longer the tripwire. An import of it here is.
- *   7. The directory opens no network connection and writes no cookie.
- *   8. `SERVED_LICENCES` is still exactly the three licences.
- *   9. Offline search hands the route ROUTING FACTS only: the plan and the
- *      loader data name no entry, no translation and no written form, and the
- *      route itself never touches the lookup.
+ *   4. The module that writes a reader's words and searches, and the store, never
+ *      name the device dictionary, so a hit cannot be handed to them.
+ *   5. `package.json` gains no SQLite package. Dexie is the learner's own store, so
+ *      only an import of it here is a sign (check 2).
+ *   6. The directory opens no network connection and writes no cookie.
  *
  * IT READS SOURCE TEXT, NOT BEHAVIOUR. Imports are read after comments are
  * stripped, so a comment that names a path (this file's own header does) cannot
@@ -38,8 +30,6 @@
  * IT PROVES ITSELF FIRST. Every scanned set must hold files, or a path typo
  * would let an empty list pass every loop below. The detectors also run over
  * synthetic source that must trip them and source that must not.
- *
- * NO DATABASE. This reads files.
  */
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
@@ -48,8 +38,6 @@ import { posix } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { z } from 'zod';
 
-import { SERVED_LICENCES } from '#app/lib/dictionary/licences';
-
 const REPO_ROOT = fileURLToPath(new URL('../../', import.meta.url));
 
 /** Appended to every failure message, so the next person fixes the code and not the test. */
@@ -57,21 +45,9 @@ const RULE = 'the device dictionary must never reach the server (ADR-0013); fix 
 
 const ENGINE_DIRECTORY = 'app/lib/local-dictionary';
 
-/**
- * The files outside the engine directory that may import it.
- *
- * The settings card, the planner of offline search, and the two modules of the page
- * that ask the file for a word.
- *
- * `app/lib/offline/plan-on-device.ts` joined on 2026-10-09 with offline search.
- * It is the one door the search route's client loader uses to PICK A DIRECTION
- * from the dictionaries on the device, and it returns routing facts only (see
- * the next test file in this directory, which pins that). The route itself is
- * deliberately not on this list.
- */
+/** The files outside the engine directory that may import it: the settings card, and what asks the file for a word. */
 const ENGINE_IMPORTERS = new Set([
   'app/components/personal/device-dictionary-card.tsx',
-  'app/lib/offline/plan-on-device.ts',
   'app/lib/page/device-entry.ts',
   'app/lib/page/device-services.ts',
 ]);
@@ -83,13 +59,12 @@ const HIT_FREE_MODULES = ['app/lib/page/record.ts'] as const;
 const FORBIDDEN_PACKAGE = /sqlite|sql\.js|better-sqlite|wa-sqlite|idb(-keyval)?$/;
 
 /** Module specifiers the engine directory may not import, beyond the `.server` suffix. */
-const FORBIDDEN_ENGINE_PREFIXES = ['#drizzle', 'drizzle-orm', 'tinybase', 'dexie'] as const;
+const FORBIDDEN_ENGINE_PREFIXES = ['#drizzle', 'drizzle-orm', 'dexie'] as const;
 
-/** The old local store syncs in a blob, the new store syncs by rows. The engine may touch neither. */
-const LOCAL_STORE_DIRECTORY = 'app/lib/local-store';
-const SYNCED_DIRECTORIES = [LOCAL_STORE_DIRECTORY, 'app/lib/store', 'app/lib/sync'] as const;
+/** The rows of the store go to the server. The engine may touch neither. */
+const SYNCED_DIRECTORIES = ['app/lib/store', 'app/lib/sync'] as const;
 
-/** What opens a connection or writes a cookie. The cookie writer lives outside the engine directory. */
+/** What opens a connection or writes a cookie, which the browser sends along with every request. */
 const OUTBOUND_TOKENS = ['XMLHttpRequest', 'sendBeacon', 'WebSocket', 'document.cookie'] as const;
 const FETCH_CALL = /\bfetch\s*\(/;
 
@@ -168,7 +143,7 @@ function importsInto(source: string, importer: string, directory: string): strin
   );
 }
 
-/** The specifiers the engine directory may not import: a `.server` module, the database, TinyBase, the local store. */
+/** The specifiers the engine directory may not import: a `.server` module, the database, Dexie, the store. */
 function forbiddenEngineImports(source: string, importer: string): string[] {
   return specifiersOf(source).filter((specifier) => {
     if (/\.server(\.[cm]?[jt]sx?)?$/.test(specifier)) return true;
@@ -199,7 +174,7 @@ const API_ROUTE_NAME = /^app\/routes\/(?:.*\/)?api\.[^/]*$/;
 function serverSideFiles(): string[] {
   const appFiles = sourceFilesUnder('app');
   const byName = appFiles.filter((file) => SERVER_FILE_NAME.test(file) || API_ROUTE_NAME.test(file));
-  const byDirectory = ['app/models', 'app/workflows', 'app/services', 'cli', 'drizzle'].flatMap((directory) =>
+  const byDirectory = ['app/models', 'app/services', 'cli', 'drizzle'].flatMap((directory) =>
     sourceFilesUnder(directory),
   );
   return [...new Set([...byName, ...byDirectory, 'server.ts'])].toSorted();
@@ -238,17 +213,15 @@ describe('the detectors', () => {
     assert.equal(namesDeviceDictionary(COMMENT_ONLY), false);
   });
 
-  it('flags a server module, the database, TinyBase and the local store inside the engine', () => {
+  it('flags a server module, the database, Dexie and the store inside the engine', () => {
     const importer = `${ENGINE_DIRECTORY}/wikdict.ts`;
     const bad = [
       `import { db } from '#app/models/thing.server';`,
       `import { db } from '#drizzle/db';`,
       `import { eq } from 'drizzle-orm/pg-core';`,
-      `import { createStore } from 'tinybase';`,
-      `import { getStore } from '#app/lib/local-store/store';`,
-      `import { getStore } from '../local-store/favorites';`,
       `import Dexie from 'dexie';`,
       `import type { Store } from '#app/lib/store/ports';`,
+      `import { createDeviceStore } from '../store/dexie-store';`,
       `import { pushRows } from '../sync/client/push';`,
     ];
     for (const source of bad) {
@@ -278,13 +251,12 @@ describe('the device dictionary never reaches the server', () => {
   const engineFiles = sourceFilesUnder(ENGINE_DIRECTORY);
   const serverFiles = serverSideFiles();
   const appFiles = sourceFilesUnder('app');
-  const routeFiles = sourceFilesUnder('app/routes');
-  const localStoreFiles = SYNCED_DIRECTORIES.flatMap((directory) => sourceFilesUnder(directory));
+  const storeFiles = SYNCED_DIRECTORIES.flatMap((directory) => sourceFilesUnder(directory));
 
   it('found every set of files it claims to scan', () => {
     assert.ok(
       engineFiles.length > 0,
-      `walked no files under ${ENGINE_DIRECTORY}, so checks 2 and 7 would pass over nothing.\n${RULE}`,
+      `walked no files under ${ENGINE_DIRECTORY}, so checks 2 and 6 would pass over nothing.\n${RULE}`,
     );
     assert.ok(
       serverFiles.length > 20,
@@ -292,18 +264,13 @@ describe('the device dictionary never reaches the server', () => {
     );
     assert.ok(
       serverFiles.some((file) => file.startsWith('app/models/')) &&
-        serverFiles.some((file) => file.startsWith('app/workflows/')) &&
         serverFiles.some((file) => file.startsWith('cli/')) &&
         serverFiles.some((file) => API_ROUTE_NAME.test(file)) &&
         serverFiles.some((file) => SERVER_FILE_NAME.test(file)),
-      `the server-side walk is missing one of models, workflows, cli, api routes or .server files.\n${RULE}`,
+      `the server-side walk is missing one of models, cli, api routes or .server files.\n${RULE}`,
     );
     assert.ok(appFiles.length > 100, `walked ${appFiles.length} files under app, expected well over 100.\n${RULE}`);
-    assert.ok(routeFiles.length > 0, `walked no files under app/routes, so check 5 would pass over nothing.\n${RULE}`);
-    assert.ok(
-      localStoreFiles.length > 0,
-      `walked no files under ${LOCAL_STORE_DIRECTORY}, so check 4 would pass over nothing.\n${RULE}`,
-    );
+    assert.ok(storeFiles.length > 0, `walked no files of the store, so check 4 would pass over nothing.\n${RULE}`);
     for (const file of [...HIT_FREE_MODULES, ...ENGINE_IMPORTERS]) {
       assert.ok(existsSync(`${REPO_ROOT}${file}`), `${file} does not exist. A rename must be noticed here.\n${RULE}`);
     }
@@ -332,12 +299,12 @@ describe('the device dictionary never reaches the server', () => {
 
   // Check 2.
   for (const file of engineFiles) {
-    it(`${file} imports no server module, database, TinyBase or local store`, () => {
+    it(`${file} imports no server module, database, Dexie or store`, () => {
       const offenders = forbiddenEngineImports(read(file), file);
       assert.deepEqual(
         offenders,
         [],
-        `${file} imports ${offenders.join(', ')}. TinyBase syncs to the server and the others reach it directly.\n${RULE}`,
+        `${file} imports ${offenders.join(', ')}. The store syncs to the server and the others reach it directly.\n${RULE}`,
       );
     });
   }
@@ -371,27 +338,16 @@ describe('the device dictionary never reaches the server', () => {
     });
   }
 
-  it('is named by no file of a synced store', () => {
-    const offenders = localStoreFiles.filter((file) => namesDeviceDictionary(read(file)));
+  it('is named by no file of the store', () => {
+    const offenders = storeFiles.filter((file) => namesDeviceDictionary(read(file)));
     assert.deepEqual(
       offenders,
       [],
-      `${offenders.join(', ')} names the device dictionary. Every store syncs to the server.\n${RULE}`,
+      `${offenders.join(', ')} names the device dictionary. The store syncs to the server.\n${RULE}`,
     );
   });
 
   // Check 5.
-  it('is gated by routes through the gate module, never by reading the cookie', () => {
-    const offenders = routeFiles.filter((file) => read(file).includes('parseDeviceDictionaryCookie'));
-    assert.deepEqual(
-      offenders,
-      [],
-      `${offenders.join(', ')} reads the device-dict cookie itself. A route calls isDeviceDictionaryDirection from ` +
-        `app/lib/translation/device-dictionary-gate.ts, which answers for one direction and exposes no list.\n${RULE}`,
-    );
-  });
-
-  // Check 6.
   it('adds no SQLite package to package.json', () => {
     const manifest = z
       .object({
@@ -418,63 +374,15 @@ describe('the device dictionary never reaches the server', () => {
     );
   });
 
-  // Check 7.
+  // Check 6.
   for (const file of engineFiles) {
     it(`${file} opens no connection and writes no cookie`, () => {
       const hits = outboundCalls(read(file));
       assert.deepEqual(
         hits,
         [],
-        `${file} uses ${hits.join(', ')}. The cookie writer lives in app/lib/dictionary/device-dictionary-cookie.ts, ` +
-          `outside this directory, on purpose.\n${RULE}`,
+        `${file} uses ${hits.join(', ')}.\n${RULE}`,
       );
     });
   }
-
-  // Check 9.
-  describe('offline search hands the route routing facts, never an entry', () => {
-    /** The names by which a dictionary entry or a hit is carried. */
-    const ENTRY_NAMES = /\bDeviceDictionaryEntry\b|\bDeviceDictionaryHit\b|\btranslations\b|\bwritten\b|\blookupDeviceEntry\b/;
-
-    /** The interface block named `name` in `source`, comments removed, or an empty string. */
-    function interfaceBlock(source: string, name: string): string {
-      const pattern = new RegExp(`export interface ${name} \\{[\\s\\S]*?\\n\\}`);
-      return pattern.exec(stripComments(source))?.[0] ?? '';
-    }
-
-    it('the loader data shape names no entry field', () => {
-      const view = interfaceBlock(read('app/lib/offline/offline-view.ts'), 'OfflineView');
-      const info = interfaceBlock(read('app/lib/offline/offline-view.ts'), 'OfflineDictionaryInfo');
-      assert.ok(view.length > 0 && info.length > 0, `the offline view interfaces moved, so this check would pass over nothing.\n${RULE}`);
-      assert.doesNotMatch(view + info, ENTRY_NAMES, `the offline loader data can carry an entry.\n${RULE}`);
-    });
-
-    it('the plan the planner returns names no entry field', () => {
-      const plan = interfaceBlock(read('app/lib/local-dictionary/offline-search.ts'), 'OfflineSearchPlan');
-      assert.ok(plan.length > 0, `OfflineSearchPlan moved, so this check would pass over nothing.\n${RULE}`);
-      assert.doesNotMatch(plan, ENTRY_NAMES, `the offline plan can carry an entry.\n${RULE}`);
-    });
-
-    it('the planner drops what it reads: no hit is stored, returned or logged', () => {
-      const code = stripComments(read('app/lib/local-dictionary/offline-search.ts'));
-      // The one lookup, whose result is compared with null and discarded.
-      assert.equal([...code.matchAll(/lookupDeviceEntry\(/g)].length, 1, `the planner reads the store from more than one place.\n${RULE}`);
-      assert.match(code, /if \(hit !== null\) return \{ from: candidate\.from, to: candidate\.to, detected: true \};/);
-    });
-
-    it('the door reports a failure without the query', () => {
-      const code = stripComments(read('app/lib/offline/plan-on-device.ts'));
-      assert.match(code, /reportError\(cause, \{ stage: 'plan-offline-search' \}\);/);
-    });
-  });
-
-  // Check 8.
-  it('leaves SERVED_LICENCES as exactly the three licences', () => {
-    assert.deepEqual(
-      [...SERVED_LICENCES],
-      ['CC0-1.0', 'CC-BY-2.0-FR', 'CC-BY-4.0'],
-      `the served licence list changed. The device dictionary is not a way around it, and changing it is a legal ` +
-        `decision for the operator.\n${RULE}`,
-    );
-  });
 });

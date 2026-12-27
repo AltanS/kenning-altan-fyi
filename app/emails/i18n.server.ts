@@ -2,8 +2,8 @@
  * i18n.server.ts, a request-safe `t` for code that has only a language code.
  *
  * The mail templates take a translator, not a language. A route already has
- * one from `useTranslation` or from its loader, but a background job, a CLI
- * command or a queued send has nothing but the code it stored, and the obvious
+ * one from `useTranslation` or from its loader, but a CLI command or a mail that
+ * goes out after the answer has nothing but a language code, and the obvious
  * shortcut for those callers, importing the app's i18next singleton and
  * calling `i18next.changeLanguage(lng)`, is a real bug on the server: that
  * instance is one process-wide object shared by every in-flight request, so

@@ -31,7 +31,6 @@ function emptyCatalogs(): LanguageCatalogs {
     own: {},
     shared: {},
     legal: {},
-    welcome: {},
   };
 }
 

@@ -5,12 +5,12 @@ import compression from 'compression';
 import { resolve as resolvePath } from 'node:path';
 import { createServerLogger } from '@sprqvntrs/logger/server';
 import { createHttpLogger } from '@sprqvntrs/logger/http';
-import { initializeWorkflows, stopOrchestrator } from '#app/services/workflows.server';
-import { closePool, poolInitialized } from '#drizzle/db';
+import { closePool, getRawDb, poolInitialized } from '#drizzle/db';
 import { reportError } from '#app/lib/report-error.server';
 import { apiJsonMiddleware } from '#app/lib/api-middleware.server';
 import { CONFIG } from '#app/config';
 import { startDailyCleaning } from '#app/middleware/daily-cleaning.server';
+import { endOldJobs } from '#app/models/old-jobs.server';
 import { CLIENT_IP_HEADER } from '#app/middleware/rate-limit';
 import { canonicalHostRedirect } from '#app/lib/canonical-host';
 import { PACKS_PATH } from '#app/lib/packs/manifest';
@@ -119,7 +119,7 @@ app.use(guideOldTabs);
 
 const httpLogger = createHttpLogger({
   logger,
-  excludePaths: ['/healthcheck', '/__manifest', '/bullboard'],
+  excludePaths: ['/healthcheck', '/__manifest'],
   excludeExtensions: ['.ts', '.tsx', '.css', '.js', '.json', '.data', '.ico', '.png', '.svg'],
 });
 
@@ -148,18 +148,15 @@ app.use(
   }),
 );
 
-// Wait for the DB pool's retry-backed init to finish before starting pg-boss —
-// pg-boss opens its own postgres connection in initializeWorkflows() and does
-// not consult connectWithRetry's retry loop.
+// The first connection, with its retries. A server that cannot reach its database does not start.
 await poolInitialized;
+
+// Before anybody can ask for a page: what the old app still had to send to a model is not sent any more.
+await endOldJobs(getRawDb());
 
 // Forgets old sign-up addresses and counters, now and once a day.
 startDailyCleaning();
 
-// Initialize workflow orchestrator (worker runs separately via worker.ts)
-await initializeWorkflows();
-
-// handle SSR requests
 app.all('*', remixHandler);
 
 // The dev server must not be reachable from the network. Set HOST, e.g. HOST=$(tailscale ip -4), to open it to the tailnet on purpose.
@@ -211,15 +208,12 @@ async function gracefulShutdown(signal: string) {
     }, CONNECTION_DRAIN_TIMEOUT_MS);
     drainTimer.unref();
 
-    // 2. Stop orchestrator (pg-boss holds its own DB connection)
-    await stopOrchestrator();
-
-    // 3. Close Vite dev server in development
+    // 2. Close Vite dev server in development
     if (viteDevServer) {
       await viteDevServer.close();
     }
 
-    // 4. Close database pool (also clears stats interval)
+    // 3. Close database pool (also clears stats interval)
     await closePool();
 
     clearTimeout(drainTimer);

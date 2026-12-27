@@ -133,4 +133,7 @@ last Erase that is imported into that build goes again with the new one.
 
 ## Check it
 
-`scripts/offline-check` still drives the app of before the static document.
+- `tests/unit/shell/` and `tests/unit/service-worker-exclusions.test.ts` run the rules of
+  the worker, the build and the document with a network and caches made for the test.
+- Airplane mode in a real browser is a check by hand: install the app from a production
+  build, close it, switch the network off, open it again and translate a word.

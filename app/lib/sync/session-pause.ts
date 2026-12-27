@@ -13,7 +13,6 @@ import { markSignedOut, readSignedInHint, setSyncPause } from '#app/lib/auth/sig
 import { reportError } from '#app/lib/report-error';
 import { appDevice } from '#app/lib/store/app-device';
 import type { Kv, PauseReason } from '#app/lib/store/ports';
-import { isSyncRequestError } from '#app/lib/sync/sync-error';
 import { clearSyncSession } from '#app/lib/sync/sync-session';
 
 export async function pauseSync(reason: PauseReason, kv: Kv = appDevice.store.kv): Promise<void> {
@@ -49,17 +48,4 @@ function writeHint(reason: PauseReason): void {
   // The data here is not of the account whose session just ended, so "expired" would say too little.
   if (reason === 'expired' && readSignedInHint()?.pause?.reason === 'other-account') return;
   setSyncPause(reason);
-}
-
-/**
- * The same for an error of the old sync client.
- *
- * @returns `true` when the failure was about who is asking, and has been handled.
- */
-export function pauseSyncOnAuthFailure(cause: unknown): boolean {
-  if (!isSyncRequestError(cause)) return false;
-  if (cause.kind !== 'unauthorized' && cause.kind !== 'account-mismatch') return false;
-  clearSyncSession();
-  writeHint(cause.kind === 'unauthorized' ? 'expired' : 'other-account');
-  return true;
 }

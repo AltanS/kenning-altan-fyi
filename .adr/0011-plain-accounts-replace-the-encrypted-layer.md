@@ -1,185 +1,88 @@
-# 0011: Plain accounts replace the encrypted layer
+# 0011: Plain accounts, and a copy that the server can read
 
 - **Status:** Accepted
-- **Date:** 2026-09-04
+- **Date:** 2026-09-04, rewritten 2026-12-27
 - **Deciders:** operator
 
 ## Context
 
-The account layer this app carried until now was copied from `openplate-sync`
-under [ADR-0008](0008-e2ee-sync-copied-not-extracted.md): a handle instead of
-an address, a passphrase run through Argon2id in the browser, a data-encryption
-key wrapped so the server never held it, and a recovery code as the one way
-back in if the passphrase was lost. That bar exists because openplate protects
-a food diary, a kind of health record. This app is a dictionary. Nothing a
-reader stores here needs to be unreadable by the server that stores it, and the
-bar was never chosen for this product, it arrived with the clone.
+The first account layer of this app was copied from `openplate-sync`. It had a random
+sign-in name in place of an address, a passphrase that went through Argon2id in the
+browser, a key that the server never held, and a recovery code as the only way back
+in. That bar protects a food diary, which is health data. This app holds vocabulary,
+and the bar was never chosen for it. It came with the clone.
 
-The price was paid by the one real user. They had a random sign-in name instead
-of an address, and no password to forget because there was no password, only a
-passphrase with no reset path. The operator said what was needed on
-2026-09-04: "a plain user signup/super admin flow, I want to be able to reset
-my password."
+The one real reader paid for it: no address, no name they had chosen, and no way to
+reset a forgotten passphrase. The operator said on 2026-09-04: "a plain user
+signup/super admin flow, I want to be able to reset my password."
 
-Everything the plain version needs, address, password hash, a mailed link, a
-superadmin flag, is plumbing `selfhostedworld-com` and `ts-factory-stack`
-already carry. This is a copy of a proven pattern, not new design, the same way
-ADR-0008 copied a proven pattern for the layer it replaces.
-
-**The search log was carved out of this, and the carve-out did not survive**
-(amended 2026-09-07). When the encrypted layer went, one thing was kept back on
-the old bar: the search history stayed device-only, with no endpoint and no
-column, so that the server could not be said to know what anybody looked up.
-The claim was never true in the way it sounded. The search loader receives every
-word typed, because it queries the shared corpus with it; what the carve-out
-actually reduced was RETENTION, not disclosure. What it cost was the whole point
-of a history: a word looked up on a laptop was missing from the phone, and a
-cleared browser profile took the log with it. The operator settled it on
-2026-09-07: "what's the security concern when learning a new language? the
-privacy aspect is kinda weak for this type of app. it should be about UX." A
-dictionary log is ordinary vocabulary, the erasure path already exists in the
-`ON DELETE cascade` every other personal table uses, and the UX gap was real. So
-the log moved to the server, under the same account and the same deletion, and
-this ADR carries the decision rather than a new record beside it.
+An invite system with a table and a bootstrap token came the day before, and went with
+the encrypted layer. Sign-up was open after that. It is closed by default now, see
+below.
 
 ## Decision
 
-Replace the encrypted account model with a plain one.
+**An account is an address and a password.** `users` holds the address (stored trimmed
+and in lower case, unique), a bcrypt hash, when the address was confirmed, when the
+password changed and whether it is a superadmin. No name, no roles.
 
-**Tables.** `users` holds `id`, `email` (unique, stored lower-cased and
-trimmed), `password_hash` (bcryptjs, cost 10), `email_verified_at`,
-`password_changed_at`, `is_superadmin`, `created_at`, `updated_at`. No roles, no
-display name, no invites, no bootstrap token, no login-attempt table.
-`user_tokens` holds `id`, `user_id`, `kind` (`verify` or `reset`), `token_hash`
-(SHA-256 hex of 32 random bytes), `expires_at`, `used_at`, `created_at`. A
-mailed link is spent by a single `UPDATE ... WHERE token_hash = ... AND
-used_at IS NULL AND expires_at > now() RETURNING user_id`, never a read then a
-write, so two clicks on one link cannot both succeed.
+**There is no account before the link.** Asking for one writes a row in
+`signup_requests`: the address and the digest of a link that lives for one day. The
+account is made by whoever opens the link and chooses a password there. An address
+that is never confirmed is forgotten a week after its link has ended.
 
-**Session.** A React Router cookie session holds `{ userId, issuedAt }` and
-nothing else. No bearer tokens, no refresh tokens, no device list. The auth
-middleware re-reads the user row on every request and drops the session when
-the user is gone, unverified, or when `password_changed_at` is newer than the
-cookie's `issuedAt`. That column is the session epoch: a password change
-signs out every other device with no session table to sweep, because the
-comparison alone does the work.
+**`SIGN_UP` decides who may ask.** Only the exact word `open` opens the form. With
+anything else the page says that sign-up is closed, and `pnpm cli invite <address>`
+prints a link. A misspelled value therefore closes and never opens.
 
-**Tokens.** Both the verification link and the reset link are single-use and
-expire. Neither is minted for an address that does not need one, and neither
-signup, sign-in, nor forgot-password says which half of a credential was
-wrong, or whether the address is on file at all. That answer is uniform by
-construction in `app/services/auth.server.ts`, not by convention in a screen.
+**A link is spent in one statement.** `UPDATE ... WHERE token_hash = ... AND used_at IS
+NULL AND expires_at > now() RETURNING user_id`, never a read and then a write. Two
+clicks on one link cannot both succeed.
 
-**Sync.** `sync_blobs` keeps its compare-and-set version, `blob_version`, but
-the column is `payload jsonb` instead of `ciphertext bytea`. The sync API
-authenticates with the session cookie on same-origin fetches, the same as
-every other app screen. `sync_key_records`, the table that held the wrapped
-per-device key material, is gone with the keys it wrapped.
+**No answer says whether an address is on file.** Sign-in answers the same for an
+unknown address, a wrong password and an unconfirmed row, and it always runs the hash
+comparison. Asking for a link answers before it looks. This is decided in
+`app/services/auth.server.ts` and not in a screen.
 
-**Search history is a server table, not a device-only log** (amended
-2026-09-07). `search_history` holds one row per distinct search per user, keyed
-`(user_id, query, from_language, to_language)`, capped at 500 rows and 90 days
-on every write, and cascaded away with the user. It is NOT in the sync blob: a
-log that grows with every query typed does not belong in a document that is
-rewritten whole under a compare-and-swap and capped at 2 MiB. The screens read
-it through their own loaders; one session-authenticated endpoint,
-`POST/DELETE /api/search-history`, writes and clears it.
+**A password change ends every other session.** The cookie holds `{ userId, issuedAt }`.
+The auth middleware reads the user on every request and drops a cookie that is older
+than `users.password_changed_at`. There is no table of sessions to sweep.
 
-**Signup is open.** There is no invite and no bootstrap token. A verification
-mail is required before the first sign-in.
+**The synced copy is readable.** `sync_rows` holds one plain JSON payload per row. Whoever runs the
+database can read it. The privacy page says so.
 
-**Mail.** `@sprqvntrs/pigeon`, sent over plain `fetch` against the same wire
-contract `selfhostedworld-com` uses, with a console fallback in development
-(`app/services/email.server.ts`). From `no-reply@kenning.altan.fyi`.
-Templates are plain text, in English and German through i18n keys, written by
-wordsmith.
+**Mail goes through a small HTTP client** (`app/services/email.server.ts`), and to the
+console in development. It is sent in the web process, after the answer to the reader.
 
-**Superadmin.** `users.is_superadmin`, granted with `pnpm cli account
-grant-superadmin <email>`, the same direct-DB bootstrap exception
-[ADR-0001](0001-cli-wraps-the-api.md) already carves out for the first API
-key. `/super` stays gated two ways: the Bay `vpn_routes` entry restricts it to
-the operator's tailnet, and the superadmin session check is the second,
-independent layer.
+**Superadmin is a flag** that `pnpm cli account grant-superadmin <address>` sets in the
+database. On the hosted installation `/super` is also closed to everybody outside the
+private network of the operator.
+
+## Alternatives Considered
+
+- **Keep the encrypted layer and add a reset.** A reset that brings the data back needs a
+  key that the server can use. Then the server can read it, and the layer only looks as
+  if it could not.
+- **A sign-in link by mail and no password.** Every sign-in would depend on a mail that
+  arrives, on a phone that may be offline a minute later.
 
 ## Consequences
 
-**The server can now read the sync blob.** It is ordinary JSON in
-`sync_blobs.payload`, readable by any query against that table. That was true
-by construction under the old model and it is the central trade this ADR
-makes.
-
-**And the server can now read the search log**, as ordinary rows rather than as
-a payload, since the 2026-09-07 amendment above. Two things follow that a
-reader of this record should not have to discover from the schema. Deleting an
-account deletes the log in the same statement, because the foreign key
-cascades, so there is no sweep to forget. And nothing may log a query: the model
-and the endpoint that hold an account id and a typed word in one scope write no
-log line at any level, because a debug line pairing a reader with a word is a
-search log whatever it is called.
-
-**Mail is now a hard dependency.** Signup, forgotten-password, and losing
-access to the mailbox on file all now depend on a working mail transport.
-Production refuses to boot without `PIGEON_API_KEY` and `PIGEON_BASE_URL`
-rather than send silently to nowhere.
-
-**What was deleted.** `app/lib/e2ee/`, its tests, and its routes; `PROTOCOL.md`;
-the `accounts`, `account_tokens`, `sync_key_records`, and `invites` tables; and
-`SERVER_SECRET` and `ACCOUNT_BOOTSTRAP_TOKEN`. Production held zero accounts
-and stage held one throwaway account, so the migration drops the old tables
-outright rather than converting a row that could not be converted, since there
-was no key on the server side to decrypt what an old row held.
-
-**The migration ran as three separate `drizzle generate` runs, applied in
-order.** The first created `users` and `user_tokens`. The second changed
-`sync_blobs`: dropped its foreign key to `accounts`, added `user_id` and
-`payload jsonb not null`, and dropped `ciphertext` and `envelope_version`.
-`enrichment_votes` also held a foreign key to `accounts`, so it had to be
-repointed at `users` in the same run, which is why the two-table change could
-not be folded into the first run or the third. Before that run applied, the
-one throwaway row in `sync_blobs` on stage was deleted by hand: a `NOT NULL`
-column cannot be added to a table that already has rows without either a
-default or a backfill, and a payload has no honest default. The third run
-dropped `accounts`, `account_tokens`, `sync_key_records`, and `invites`, once
-nothing referenced them.
-
-## Not now
-
-These are accepted gaps, not oversights, and a review by four advisors before
-this ADR was written returned "proceed with adjustments" from all four.
-
-- **The sync blob is no longer encrypted at rest.** A database dump exposes a
-  reader's lists, notes and study progress, and, since the 2026-09-07
-  amendment, their search log in `search_history` beside it. This is the
-  central trade above, stated again because it is the one a future reader is
-  most likely to ask about.
-- **One blob per user, with a Lamport merge and compare-and-set, and no
-  per-device rows or conflict UI.** Two devices pushing at once resolve
-  through the same merge the old model used; there is nowhere to see or
-  choose between two conflicting edits, there is only the merged result.
-- **Mail is sent inline, with a resend button, rather than queued through
-  pg-boss.** A signup or reset request waits on the mail send finishing.
-- **Open signup relies on the anonymous daily budget in
-  `drizzle/schema/abuse.ts`, not on an email blocklist.** Nothing stops an
-  address, disposable or otherwise, from getting an account; what is bounded
-  is spend, by an hourly, peppered, anonymous counter.
-- **The in-memory rate limiter resets on every deploy.** It runs as a
-  process-local map in `app/middleware/rate-limit.ts` because this app runs as
-  one container. It slows a script down; it does not survive a restart, and it
-  is not meant to.
+- A dump of the database shows what readers with an account have saved, noted and looked
+  up. This is the price of the decision. A reader who does not want it uses the app
+  without an account, and then nothing leaves the device.
+- Deleting an account deletes its rows in the same statement, because every table of a
+  person points at `users` and cascades. `tests/integration/account-deletion.test.ts`
+  fails for a column that it does not know.
+- No log line may hold what somebody typed, and none may hold it beside an account.
+- Sign-up and reset depend on a mail service. `invite` prints its link, so it does not.
+- The limits per minute are in the memory of the process and end with a deploy. The
+  limits on mails per day are in `abuse_counters`, under a peppered hash.
 
 ## References
 
-- [ADR-0008](0008-e2ee-sync-copied-not-extracted.md), superseded by this
-  record, the decision this one replaces.
-- [ADR-0009](0009-invite-only-accounts.md), superseded by this record, the
-  invite gate this ADR removes.
-- [ADR-0001](0001-cli-wraps-the-api.md), the direct-DB bootstrap exception
-  `account grant-superadmin` extends.
-- `.tracker/M191-trl-plain-accounts/00-README.md`, the decision list this ADR
-  transcribes into prose.
-- `app/services/auth.server.ts`, `drizzle/schema/users.ts`,
-  `drizzle/schema/sync.ts`, `app/services/email.server.ts`.
-- `drizzle/schema/search-history.ts`, `app/models/search-history.server.ts`,
-  `app/routes/api.search-history.ts`, and
-  `app/lib/local-store/BLOB-CONTENTS.md`, which records what is in the synced
-  document and what is not.
+- [ADR-0001](0001-cli-wraps-the-api.md), why the CLI opens the database for accounts.
+- [ADR-0015](0015-the-device-owns-the-data-and-the-server-asks-no-model.md), what an
+  account adds to an app that works without one.
+- `drizzle/schema/users.ts`, `drizzle/schema/signup-requests.ts`,
+  `drizzle/schema/sync-v2.ts`.

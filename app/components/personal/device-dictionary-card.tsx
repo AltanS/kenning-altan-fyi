@@ -17,10 +17,8 @@ import { Button } from '#app/components/ui/button';
 import { Input } from '#app/components/ui/input';
 import { OfflineReadiness } from '#app/components/personal/offline-readiness';
 import { Label } from '#app/components/ui/label';
-import {
-  deviceDictionaryPairKey,
-} from '#app/lib/dictionary/device-dictionary-cookie';
-import { LANGUAGE_NAMES } from '#app/lib/dictionary/language-pair';
+import { nativeName } from '#app/lib/dictionary/languages';
+import { pairKey } from '#app/lib/lang';
 import {
   IDLE_CARD_STATE,
   isImportBusy,
@@ -131,7 +129,7 @@ function withEventLoopYield(storage: DictionaryStorage): DictionaryStorage {
 }
 
 /**
- * Read what this device holds. It stays here: no cookie tells the server any more.
+ * Read what this device holds. The server is not told.
  *
  * @returns The listing. It never rejects: a failure is reported and returned as `unavailable`.
  */
@@ -196,7 +194,7 @@ async function importWikdictFile(file: File, dispatch: CardDispatch): Promise<Di
   dispatch({ type: 'file-chosen', fileName: file.name });
   const direction = parseWikdictFileName(file.name);
   if (direction === null) return null;
-  const pair = deviceDictionaryPairKey(direction.from, direction.to);
+  const pair = pairKey(direction.from, direction.to);
 
   const bytes = await attemptStep('unreadable', dispatch, async () => new Uint8Array(await file.arrayBuffer()));
   if (bytes === null) return null;
@@ -230,8 +228,7 @@ async function importWikdictFile(file: File, dispatch: CardDispatch): Promise<Di
 /**
  * The "Device dictionary" card on `/settings` (M208).
  *
- * THE CARD IS THE ONLY WRITER of the device dictionary store and of the
- * `device-dict` cookie. A reader chooses a WikDict file they downloaded
+ * THE CARD IS THE ONLY WRITER of the device dictionary store. A reader chooses a WikDict file they downloaded
  * themself, the app indexes it in this tab and keeps it in IndexedDB, and the
  * list below the sentence is what this device holds. Nothing here is sent to
  * the server: there is no fetch, no form and no loader read, and the download
@@ -322,8 +319,8 @@ export function DeviceDictionaryCard() {
                 <div className="min-w-0">
                   <p className="text-sm font-medium">
                     {t('settings.deviceDictionary.pairLabel', {
-                      from: LANGUAGE_NAMES[meta.from],
-                      to: LANGUAGE_NAMES[meta.to],
+                      from: nativeName(meta.from),
+                      to: nativeName(meta.to),
                     })}{' '}
                     <span className="font-mono text-xs font-normal text-muted-foreground">{meta.pair}</span>
                   </p>
@@ -382,8 +379,8 @@ export function DeviceDictionaryCard() {
             <li key={download.pair}>
               <a href={download.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
                 {t('settings.deviceDictionary.pairLabel', {
-                  from: LANGUAGE_NAMES[download.from],
-                  to: LANGUAGE_NAMES[download.to],
+                  from: nativeName(download.from),
+                  to: nativeName(download.to),
                 })}
                 <span className="sr-only"> ({t('settings.deviceDictionary.downloadNewTab')})</span>
               </a>

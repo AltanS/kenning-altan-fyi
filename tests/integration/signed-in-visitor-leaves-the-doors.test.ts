@@ -84,10 +84,7 @@ before(async () => {
 
 after(async () => {
   await session?.dispose();
-  // THE POOL FINISHES OPENING BEFORE IT IS CLOSED. `drizzle/db.ts` kicks off
-  // `ensureHostIndexes` behind `poolInitialized` at import time, and a short
-  // test file can reach `closePool()` first, which turns a passing run into
-  // "Cannot use a pool after calling end on the pool" reported as a failure.
+  // The pool finishes opening before it is closed, or a short file fails with "Cannot use a pool after calling end".
   await poolInitialized;
   await closePool();
 });
