@@ -114,12 +114,12 @@ async function readableRows({ deps, learner }: { deps: PlannerDeps; learner: Lea
 const isWordKey = (itemKey: string): boolean => cardKindOf(itemKey) === 'word';
 
 /**
- * Words that came too late for the plan: they were looked up after its first line was done, or they came with a
+ * Words that came too late for the plan: they are new since its first line was done, or they came with a
  * course that was started after it. Without this a finished day would open again with every word looked up.
  */
 function lateWords({ learner, until, rows, courseWordList }: { learner: Learner; until: number | null; rows: readonly LearnerItem[]; courseWordList: readonly CourseWord[] }): Set<string> {
   if (until === null) return new Set();
-  const late = rows.filter(({ lastLookupAt }) => lastLookupAt > until).flatMap(candidateKeys);
+  const late = rows.filter(({ addedAt }) => addedAt > until).flatMap(candidateKeys);
   const isLateCourse = learner.profile !== null && learner.profile.updatedAt > until;
   return new Set(isLateCourse ? [...late, ...courseWordList.map(({ itemKey }) => itemKey)] : late);
 }
@@ -210,7 +210,7 @@ async function gather({ deps, learner: found, now, open = [], isMore = false }: 
   const courseWordList = lang === null || !isCourse ? [] : courseWords({ lang, topics, units: openUnits });
   const readable = await readableRows({ deps, learner });
   const unreadable = unreadableKeys(rows, (row) => readable.some(({ id }) => id === row.id));
-  const owned = { rows: readable, favorites, lookupsIn: learner.lookupsIn, now, cards };
+  const owned = { rows: readable, favorites, lookupsIn: learner.lookupsIn, now, cards, roundStart: until };
   const taught = ownConcepts(owned);
   const concepts = conceptStates({ rows, cards, lang });
   const isKept = (card: Card): boolean => !concepts.leftOut.has(concepts.conceptOf(card.itemKey) ?? '');

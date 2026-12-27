@@ -7,11 +7,12 @@ import { describe, it } from 'node:test';
 
 import { coursePackOf, type LanguageContent } from '#app/components/practice/content/language-content';
 import { currentEntry } from '#app/components/practice/session/session-state';
+import { learnWord } from '#app/lib/page/record';
 import { createSeededRandom } from '#app/lib/review/session';
 import { createMemoryStore } from '#app/lib/store/memory';
 import type { Store } from '#app/lib/store/ports';
 import { foldCard } from '#app/lib/tutor/schedule/fold';
-import { NOW, person, plannerFor, word } from './helpers';
+import { NOW, person, plannerFor } from './helpers';
 import { concepts, realContent } from './real-content';
 import { left, openPage, solve, type OpenPage } from './session-driver';
 
@@ -26,18 +27,19 @@ interface World {
   content: LanguageContent;
   random: () => number;
   now: number;
-  words: number;
 }
 
+/** A new word, or one time in four one that was looked up before. */
 async function lookUp(world: World): Promise<void> {
-  world.words += 1;
-  const lemma = concepts[Math.floor(world.random() * concepts.length)]?.words.de?.lemma ?? 'Haus';
-  const row = word(lemma, { addedAt: world.now, lastLookupAt: world.now, lookups: world.random() < 0.3 ? 2 : 1 });
-  await world.store.rows.items.put({ ...row, id: `de:${lemma}`, lang: 'de', conceptId: null, glossLang: 'en' });
+  const known = await world.store.rows.items.list();
+  const again = world.random() < 0.25 ? known[Math.floor(world.random() * known.length)] : undefined;
+  const lemma = again?.lemma ?? concepts[Math.floor(world.random() * concepts.length)]?.words.de?.lemma ?? 'Haus';
+  const asked = { lang: 'de', lemma, glossLang: 'en', gloss: lemma, glossSource: 'guess', conceptId: null } as const;
+  await learnWord(world.store, { word: asked, source: 'looked-up', entryId: null, context: null, now: world.now });
 }
 
 async function begin(run: number): Promise<World> {
-  const world: World = { content: realContent('de'), random: createSeededRandom(run), now: NOW, words: 0, store: createMemoryStore({ fold: foldCard, now: () => world.now }) };
+  const world: World = { content: realContent('de'), random: createSeededRandom(run), now: NOW, store: createMemoryStore({ fold: foldCard, now: () => world.now }) };
   await world.store.kv.set('deviceId', 'phone');
   await world.store.rows.profile.put({ ...person, activeLang: 'de' });
   if (run % 3 !== 0) await world.store.rows.profile.put({ id: 'de', kind: 'language', glossLang: 'en', size: 'normal', source: 'course', startUnit: 'de.a1.01' });
@@ -84,6 +86,12 @@ async function walkRound(world: World, { isStarted }: { isStarted: boolean }): P
       if (reloads && world.random() < 0.3) page = await openPage(world.store, { from: world.content, now: world.now });
     }
     if (currentEntry(page.state) === null) break;
+    // A word looked up in the middle of a round, after its first line.
+    if (line > 0 && world.random() < 0.08) {
+      // The driver dates its events a tick each after the clock, so this is well past the last of them.
+      world.now += 100_000;
+      await lookUp(world);
+    }
     page = await step(world, page);
   }
   tally.days += 1;

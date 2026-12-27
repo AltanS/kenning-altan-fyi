@@ -101,26 +101,68 @@ describe('a word without a card', () => {
     assert.deepEqual((await statesOf(store, now + HOUR)).yol, TOMORROW);
   });
 
-  it('waits when the day has no room for it, and the newest words go first', async () => {
+  it('waits when the day has no room for it, and within a day the word that came first stays first', async () => {
     const store = pageStore({ now: MONDAY });
     for (const [index, lemma] of ['bir', 'iki', 'üç', 'dört', 'beş'].entries())
       await lookUp(store, lemma, MONDAY + index);
     assert.deepEqual(await statesOf(store, MONDAY + HOUR), {
-      bir: { state: 'waiting' },
-      iki: { state: 'waiting' },
+      bir: TODAY,
+      iki: TODAY,
       üç: TODAY,
-      dört: TODAY,
-      beş: TODAY,
+      dört: { state: 'waiting' },
+      beş: { state: 'waiting' },
     });
+  });
+
+  it('gives way to the words of a newer day', async () => {
+    const now = MONDAY + DAY;
+    const store = pageStore({ now });
+    for (const [index, lemma] of ['bir', 'iki', 'üç'].entries()) await lookUp(store, lemma, MONDAY + index);
+    for (const [index, lemma] of ['dört', 'beş'].entries()) await lookUp(store, lemma, now + index);
+    const states = await statesOf(store, now + HOUR);
+    assert.deepEqual([states.dört, states.beş, states.bir], [TODAY, TODAY, TODAY]);
+    assert.deepEqual([states.iki, states.üç], [{ state: 'waiting' }, { state: 'waiting' }]);
+  });
+
+  it('keeps its place when it is looked up again the same day, also after the practice has begun', async () => {
+    const store = pageStore({ now: MONDAY });
+    for (const [index, lemma] of ['bir', 'iki', 'üç', 'dört'].entries()) await lookUp(store, lemma, MONDAY + index);
+    await lookUp(store, 'üç', MONDAY + HOUR);
+    assert.deepEqual((await statesOf(store, MONDAY + HOUR)).üç, TODAY);
+    await stopAfterMeeting(store, ['bir'], MONDAY + 2 * HOUR);
+    await lookUp(store, 'iki', MONDAY + 3 * HOUR);
+    const states = await statesOf(store, MONDAY + 3 * HOUR);
+    assert.deepEqual([states.bir, states.iki, states.üç, states.dört], [TODAY, TODAY, TODAY, { state: 'waiting' }]);
+  });
+
+  it('of an earlier day keeps its place when it is looked up again after the practice has begun', async () => {
+    const now = MONDAY + DAY;
+    const store = pageStore({ now });
+    for (const [index, lemma] of ['bir', 'iki', 'üç', 'dört'].entries()) await lookUp(store, lemma, MONDAY + index);
+    await stopAfterMeeting(store, ['bir'], now);
+    for (const lemma of ['iki', 'dört']) await lookUp(store, lemma, now + HOUR);
+    const states = await statesOf(store, now + HOUR);
+    assert.deepEqual([states.bir, states.iki, states.üç], [TODAY, TODAY, TODAY]);
+    // A second lookup takes its turn with the next plan, not in the middle of the one that runs.
+    assert.deepEqual(states.dört, TOMORROW);
+  });
+
+  it('goes to the front with a second lookup on another day', async () => {
+    const now = MONDAY + DAY;
+    const store = pageStore({ now });
+    for (const [index, lemma] of ['bir', 'iki', 'üç', 'dört'].entries()) await lookUp(store, lemma, MONDAY + index);
+    await lookUp(store, 'dört', now);
+    const states = await statesOf(store, now);
+    assert.deepEqual([states.dört, states.üç], [TODAY, { state: 'waiting' }]);
   });
 
   it('goes to the front with a star', async () => {
     const store = pageStore({ now: MONDAY });
     for (const [index, lemma] of ['bir', 'iki', 'üç', 'dört'].entries()) await lookUp(store, lemma, MONDAY + index);
-    await toggleStar(store, { word: word('bir'), entryId: null, context: null, now: MONDAY + HOUR });
+    await toggleStar(store, { word: word('dört'), entryId: null, context: null, now: MONDAY + HOUR });
     const states = await statesOf(store, MONDAY + HOUR);
-    assert.deepEqual(states.bir, TODAY);
-    assert.deepEqual(states.iki, { state: 'waiting' });
+    assert.deepEqual(states.dört, TODAY);
+    assert.deepEqual(states.üç, { state: 'waiting' });
   });
 
   it('comes back today when it is from an earlier day and the plan of today holds it', async () => {
