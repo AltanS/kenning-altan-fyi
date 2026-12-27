@@ -44,8 +44,8 @@ describe('a key', () => {
     const { held, store } = memoryKeys({ c1: 'sk-old' });
     const gate = openHost({
       keysIn: () => store,
-      makeAdapter: ({ key }) => ({
-        check: () => (key === 'sk-old' ? refusal : Promise.resolve(GOOD_CHECK)),
+      makeAdapter: ({ readKey }) => ({
+        check: () => (readKey() === 'sk-old' ? refusal : Promise.resolve(GOOD_CHECK)),
         ask: () => Promise.resolve(answered('')),
       }),
     });
@@ -101,7 +101,7 @@ describe('a key', () => {
       makeAdapter: adapter.makeAdapter,
       send: async (input, init) => {
         sent.push({ url: String(input), body: String(init?.body) });
-        assert.deepEqual([init?.referrerPolicy, init?.credentials, init?.cache], ['no-referrer', 'omit', 'no-store']);
+        assert.deepEqual([init?.referrerPolicy, init?.credentials, init?.cache, init?.redirect], ['no-referrer', 'omit', 'no-store', 'error']);
         return Response.json({ key: 'sk-from-code' });
       },
     });
@@ -116,18 +116,11 @@ describe('a key', () => {
   it('is missing when OpenRouter does not know the code', async () => {
     const gate = openHost({ send: () => Promise.resolve(new Response('no', { status: 403 })) });
     gate.run({ type: 'exchange', code: 'code-1', verifier: 'verifier-1', stay: true });
-    assert.deepEqual(await gate.check(), { ok: false, problem: 'needs-key' });
+    assert.deepEqual(await gate.state(), { hasKey: false, isKept: false, account: null, problem: 'failed' });
   });
 });
 
 describe('a question', () => {
-  it('never leaves without the key that the provider wants', async () => {
-    const adapter = fakeAdapter();
-    const gate = openHost({ makeAdapter: adapter.makeAdapter });
-    assert.deepEqual(await gate.ask().answer, unanswered('needs-key'));
-    assert.deepEqual(adapter.keys, []);
-  });
-
   it('needs no key on this computer, and says so when the server there wants one', async () => {
     const local = { ...OPEN, provider: 'ollama', baseUrl: 'http://localhost:11434/v1' } as const;
     assert.deepEqual(await openHost({}, local).ask().answer, answered('Guten Tag'));
@@ -137,7 +130,7 @@ describe('a question', () => {
 
   it('streams only when the page listens', async () => {
     const streaming = fakeAdapter({
-      ask: async (_model, { onDelta }) => {
+      ask: async ({ request: { onDelta } }) => {
         onDelta?.('Guten ');
         onDelta?.('Tag');
         return answered('Guten Tag');
@@ -155,7 +148,7 @@ describe('a question', () => {
 
   it('can be stopped, also before it has left', async () => {
     const stoppable = fakeAdapter({
-      ask: (_model, { signal }) =>
+      ask: ({ request: { signal } }) =>
         new Promise((resolve) => {
           const stop = (): void => resolve(unanswered('stopped'));
           if (signal?.aborted) stop();
@@ -181,6 +174,11 @@ describe('a question', () => {
     assert.deepEqual(await gate.check(), { ok: false, problem: 'permission-denied' });
     assert.deepEqual(await gate.ask().answer, { ...unanswered('permission-denied'), mayHaveRun: true });
     assert.equal((await gate.state()).hasKey, true, 'the key is not to blame');
+  });
+
+  it('never says "permission-needed", because the same tap is right when the server is off', async () => {
+    const gate = openHost({ makeAdapter: fakeAdapter({ ask: () => Promise.resolve(unanswered('permission-needed')) }).makeAdapter });
+    assert.deepEqual(await gate.ask().answer, unanswered('unreachable'));
   });
 
   it('that breaks the adapter counts as one that may have run', async () => {

@@ -11,7 +11,8 @@ import assert from 'node:assert/strict';
 import { inspect } from 'node:util';
 
 import { linkGate, type GatedConnection } from '#app/lib/ai/model/gate-link';
-import type { Adapter } from '#app/lib/ai/model/gate-host';
+import type { WireAdapter } from '#app/lib/ai/model/adapters/wire';
+import type { MakeAdapter } from '#app/lib/ai/model/gate-host';
 import { KEY_PREFIX, keyName, type GateTarget } from '#app/lib/ai/model/gate-rpc';
 import { setErrorReporter } from '#app/lib/report-error';
 import { KenningDb } from '#app/lib/store/db';
@@ -24,7 +25,7 @@ import { SYNC_PATHS } from '#app/lib/sync/wire';
 import { FakeServer } from '../sync/fake-server';
 import { ME, newDevice, newPhone, type Phone } from '../sync/phone';
 import { confirmedClock, countingFold, list, NOW } from '../store/fixtures';
-import { ASK, channelTo, fakeAdapter, GOOD_CHECK, unanswered } from './gate-fakes';
+import { ASK, channelTo, fakeAdapter, GOOD_CHECK, infoOf, inTheCloud, unanswered } from './gate-fakes';
 
 const KEY = 'planted-key-0123456789';
 const VERIFIER = 'planted-verifier-987654';
@@ -73,12 +74,12 @@ function assertNothingPlanted(text: string): void {
 }
 
 /** The gate of this phone, with its key store in the real database. */
-function openGate(answers: Partial<Adapter> = {}) {
-  const { openChannel, channels } = channelTo({
-    keysIn: (database) => kept(database),
-    makeAdapter: fakeAdapter(answers).makeAdapter,
-    send: () => Promise.resolve(Response.json({ key: KEY })),
-  });
+function openGate(answers: Partial<WireAdapter> = {}) {
+  return openGateWith({ makeAdapter: fakeAdapter(answers).makeAdapter, send: () => Promise.resolve(Response.json({ key: KEY })) });
+}
+
+function openGateWith({ makeAdapter, send }: { makeAdapter: MakeAdapter; send: typeof fetch }) {
+  const { openChannel, channels } = channelTo({ keysIn: (database) => kept(database), makeAdapter, send });
   const gate = linkGate({ connection: CONNECTION, database: phone.name, openChannel });
   return { gate, events: () => channels.flatMap(({ events }) => events) };
 }
@@ -99,7 +100,7 @@ describe('a key', () => {
   it('goes in through every command and comes out in no event', async () => {
     const { gate, events } = openGate();
     await gate.giveKey(KEY, { stay: true });
-    await gate.ask('m', { ...REQUEST, onDelta: () => {} });
+    await gate.ask(infoOf('m'), { ...REQUEST, onDelta: () => {} });
     gate.setStay(false);
     gate.setStay(true);
     await gate.finishSignIn({ code: CODE, verifier: VERIFIER }, { stay: true });
@@ -114,8 +115,27 @@ describe('a key', () => {
     const broken = () => Promise.reject(new Error(`header "Bearer ${KEY}" is not allowed`));
     const { gate, events } = openGate({ check: broken, ask: broken });
     assert.deepEqual(await gate.giveKey(KEY, { stay: true }), { ok: false, problem: 'failed' });
-    assert.deepEqual(await gate.ask('m', REQUEST), { ...unanswered('failed'), mayHaveRun: true });
+    assert.deepEqual(await gate.ask(infoOf('m'), REQUEST), { ...unanswered('failed'), mayHaveRun: true });
     assertNothingPlanted(JSON.stringify(events()));
+  });
+
+  it('is in no event when the provider writes it back', async () => {
+    const quoted = JSON.stringify({ error: { message: `Incorrect key: ${KEY}`, code: KEY, metadata: { raw: KEY } } });
+    for (const status of [200, 400, 401, 402, 403, 404, 429, 500]) {
+      const sent: string[] = [];
+      const { gate, events } = openGateWith({
+        makeAdapter: inTheCloud,
+        send: (_input, init) => {
+          sent.push(new Headers(init?.headers).get('Authorization') ?? '');
+          return Promise.resolve(new Response(quoted, { status, statusText: KEY, headers: { 'Content-Type': 'application/json' } }));
+        },
+      });
+      assert.equal((await gate.giveKey(KEY, { stay: true })).ok, false, String(status));
+      assert.equal((await gate.ask(infoOf('m'), REQUEST)).ok, false, String(status));
+      assert.ok(sent.includes(`Bearer ${KEY}`), String(status));
+      assertNothingPlanted(JSON.stringify(events()));
+      gate.stop();
+    }
   });
 
   it('is in no export file', async () => {
@@ -164,7 +184,7 @@ describe('a key', () => {
     await gate.giveKey(KEY, { stay: true });
     await gate.forget();
     assertNothingPlanted(await everythingIn(phone.name));
-    assert.deepEqual(await gate.check(), { ok: false, problem: 'needs-key' });
+    assert.equal(gate.state()?.hasKey, false);
   });
 
   it('is gone after a sign-out, together with the key of a connection that nobody knows any more', async () => {

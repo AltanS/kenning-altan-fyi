@@ -21,7 +21,7 @@ function startGate(target: GateTarget): void {
   const run = createGateHost({
     emit: (event: GateEvent) => self.postMessage(event, { transfer: [] }),
     keysIn: (database) => keyStore({ database, target }),
-    makeAdapter: adapterFor,
+    makeAdapter: adapterFor(target),
     send: (input, init) => fetch(input, init),
     whyNoAnswer: () => whyNoAnswer(target, browserFacts),
   });
