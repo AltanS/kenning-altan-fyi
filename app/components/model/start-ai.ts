@@ -6,12 +6,13 @@
  */
 import { createAiServices } from '#app/components/settings/ai-services';
 import { appAi } from '#app/components/settings/app-ai';
+import { createSpeechIn } from '#app/lib/ai/speech-in';
 import { infoOf } from '#app/lib/ai/tutor/results';
 import { devicePageServices } from '#app/lib/page/device-services';
 import { startModels } from '#app/lib/shell/start-models';
 import { OPEN_DATABASE } from '#app/lib/store/app-device';
 import { appStore } from '#app/lib/store/app-store';
-import { COMING_PARTS } from './coming-parts';
+import { talkDrafts } from '#app/lib/store/talk-draft';
 import { explainCopy } from './explain-copy';
 import { createFirstModelSheet } from './first-model-sheet';
 import { createTutorContent } from './tutor-content';
@@ -26,13 +27,17 @@ export function startAi(): TutorServices {
   const { course, lexicon, translator } = devicePageServices(appStore);
   const parts = createTutorParts({
     store: appStore,
-    database: OPEN_DATABASE,
     port,
     content: createTutorContent({ store: appStore, course, lexicon }),
     translate: async (asked) => (await translator.translate(asked)).text,
     copy: explainCopy,
-    coming: COMING_PARTS,
     now: Date.now,
   });
-  return { ...parts, arrival: ai.download, FirstModelSheet: createFirstModelSheet(ai) };
+  return {
+    ...parts,
+    drafts: talkDrafts(OPEN_DATABASE),
+    speechIn: createSpeechIn(),
+    arrival: ai.download,
+    FirstModelSheet: createFirstModelSheet(ai),
+  };
 }

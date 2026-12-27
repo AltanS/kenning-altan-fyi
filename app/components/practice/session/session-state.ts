@@ -18,12 +18,14 @@ export interface Shown {
   isArticleUnchecked: boolean;
   /** A slip in the spelling, said letter by letter in the place of the rule. */
   letters: LetterSlip | null;
+  /** The name of the miss. null when our rules have none for it, and when it was no miss. */
+  errorTag: string | null;
   /** null while an unchecked answer waits for the learner's own judgement. */
   eventId: string | null;
 }
 
 /** After "Show me" nothing is said about what the learner wrote. */
-export const REVEALED = { kind: 'revealed', isArticleUnchecked: false, letters: null } as const;
+export const REVEALED = { kind: 'revealed', isArticleUnchecked: false, letters: null, errorTag: null } as const;
 
 export interface SessionState {
   queue: Entry[];

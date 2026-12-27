@@ -7,7 +7,6 @@ import { afterEach, beforeEach, describe, it } from 'node:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 
-import { COMING_PARTS } from '#app/components/model/coming-parts';
 import { lateTutor } from '#app/components/model/late-tutor';
 import { TutorProvider } from '#app/components/model/tutor-provider';
 import { useTutorServices, type ModelArrival, type TutorServices } from '#app/components/model/tutor-services';
@@ -36,8 +35,8 @@ function realServices() {
     tutor,
     notes: { keep: async () => ({ id: 'note-1' }), remove: async (id) => void kept.push(id) },
     door: async () => ({ state: 'no-gap' }),
-    drafts: COMING_PARTS.talkDrafts('kenning'),
-    speechIn: { ...COMING_PARTS.createSpeechIn(), status: async () => 'ready' },
+    drafts: { read: async () => null, write: async () => undefined, clear: async () => undefined },
+    speechIn: { status: async () => 'ready', prepare: async () => undefined, listen: async () => '' },
     arrival,
     FirstModelSheet: Nothing,
   };

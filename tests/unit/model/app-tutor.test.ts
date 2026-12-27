@@ -2,7 +2,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { COMING_PARTS } from '#app/components/model/coming-parts';
 import { explainCopy, type ExplainCopy } from '#app/components/model/explain-copy';
 import { createTutorContent } from '#app/components/model/tutor-content';
 import { createTutorParts } from '#app/components/model/tutor-parts';
@@ -47,12 +46,10 @@ async function partsWith({ store, script = [], copy = explainCopy }: Setup = {})
   const port = createFakeModelPort(script);
   const parts = createTutorParts({
     store: held,
-    database: 'kenning',
     port,
     content: createTutorContent({ store: held, course: courseOf, lexicon: noList }),
     translate: async ({ text }) => 'meaning of ' + text,
     copy,
-    coming: COMING_PARTS,
     now: () => NOW,
   });
   return { ...parts, port, store: held };

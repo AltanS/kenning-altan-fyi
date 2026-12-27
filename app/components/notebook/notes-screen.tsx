@@ -6,24 +6,26 @@ import { Link } from '#app/components/link';
 import { useLive, useStore } from '#app/lib/store/use-live';
 import { EmptyPage } from './empty-page';
 import { NotebookViews } from './notebook-views';
-import { isNoteDocument, NOTE_KIND_KEYS, noteDay, titleLang, type NoteDocumentRow } from './notes-model';
+import { NoteKind } from './note-kind';
+import { isNoteDocument, noteHead, type NoteDocumentRow } from './notes-model';
 import { runUndoable } from './undo-toast';
 import { WrittenNoteEntry } from './written-note-entry';
 import { deleteNote, writtenNotes, type WrittenNote } from './written-notes';
 
 function DocumentEntry({ doc }: { doc: NoteDocumentRow }) {
-  const { t, i18n } = useTranslation('notebook');
+  const { t } = useTranslation('notebook');
+  const head = noteHead(doc);
   return (
     <Link
       to={`/notes/${encodeURIComponent(doc.id)}`}
       className="group flex min-h-14 items-center gap-4 py-3 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
     >
       <span className="min-w-0 flex-1">
-        <span lang={titleLang(doc)} className="block font-semibold wrap-anywhere group-hover:underline group-hover:underline-offset-4">
-          {doc.title}
+        <span lang={head.titleLang ?? undefined} className="block font-semibold wrap-anywhere group-hover:underline group-hover:underline-offset-4">
+          {head.title === '' ? t('noteUnreadable') : head.title}
         </span>
         <span className="block text-xs text-muted-foreground">
-          {t(NOTE_KIND_KEYS[doc.kind])}, {noteDay(doc.at, i18n.language)}
+          <NoteKind head={head} at={doc.at} />
         </span>
       </span>
       <ChevronRight className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />

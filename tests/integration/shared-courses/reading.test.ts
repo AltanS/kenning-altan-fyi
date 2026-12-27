@@ -48,6 +48,7 @@ describe('the public list', () => {
         sharedBy: 'Marta',
         readBy: null,
         rough: true,
+        writer: { via: 'openrouter', model: 'vendor/writer' },
         contentHash: contentHash(ownCourseSchema.parse(course)),
         day: today(),
       },
