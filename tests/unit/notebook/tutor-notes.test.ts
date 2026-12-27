@@ -9,14 +9,22 @@ import { NoteKind } from '#app/components/notebook/note-kind';
 import { noteHead, parseNoteBody, type NoteDocumentRow } from '#app/components/notebook/notes-model';
 import { SentenceNotesView } from '#app/components/notebook/sentence-notes-view';
 import { TutorNoteView } from '#app/components/notebook/tutor-note-view';
+import type { TutorContent } from '#app/lib/ai/tutor/content';
 import type { TutorNoteBody } from '#app/lib/ai/tutor/contracts';
 import { createTutorNotes } from '#app/lib/ai/tutor/notes';
 import type { JsonValue } from '#app/lib/json';
 import { createMemoryStore } from '#app/lib/store/memory';
 import { draw, said } from '../model/draw';
 import { GEMMA, markOf, smallTutor, SONNET } from '../model/small-tutor';
+import { unit } from '../practice/helpers';
 
 const AT = Date.UTC(2026, 11, 26, 12);
+const UNIT = unit(1);
+const CONTENT: TutorContent = {
+  units: async () => ({ units: [UNIT], tags: [] }),
+  scenes: async () => [],
+  lexicon: async () => null,
+};
 const MARK = markOf(SONNET);
 const SUGGESTION = {
   id: 's1',
@@ -54,7 +62,7 @@ const BETTER: TutorNoteBody = {
 /** The row as the tutor writes it, so that this test breaks when the two sides do not agree. */
 async function keptRow(body: TutorNoteBody): Promise<NoteDocumentRow> {
   const store = createMemoryStore();
-  const { id } = await createTutorNotes({ store, now: () => AT }).keep(body);
+  const { id } = await createTutorNotes({ store, content: CONTENT, now: () => AT }).keep(body);
   const row = await store.rows.documents.get(id);
   assert.ok(row !== null);
   return { ...row, kind: 'tutor-note' };
@@ -87,6 +95,11 @@ describe('a kept note in the list', () => {
   it('marks a word that is its own title with its language', async () => {
     const { title, lang } = await listed({ ...ANSWER, question: null });
     assert.deepEqual([title, lang], ['okul', 'tr']);
+  });
+
+  it('names a rule in the language that it is explained in', async () => {
+    const rule = await listed({ ...ANSWER, anchor: { kind: 'rule', lang: 'tr', unitId: UNIT.id }, question: null });
+    assert.deepEqual([rule.title, rule.lang], [UNIT.title.en, 'en']);
   });
 
   it('never stands there without a title', async () => {
@@ -162,7 +175,7 @@ describe('the notes on a sentence', () => {
 describe('deleting a kept note', () => {
   it('takes the row away, and the way back brings the same one', async () => {
     const store = createMemoryStore();
-    const { id } = await createTutorNotes({ store }).keep(ANSWER);
+    const { id } = await createTutorNotes({ store, content: CONTENT }).keep(ANSWER);
     const doc = await store.rows.documents.get(id);
     assert.ok(doc !== null);
     const undo = await deleteDocument({ store, doc });

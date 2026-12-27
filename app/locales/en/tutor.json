@@ -89,6 +89,7 @@
     "undo": "Undo",
     "more": "Ask something else",
     "written": "What the word list knows",
+    "fromCard": "From our card: {{title}}",
     "none": "A model can answer your own questions here.",
     "noneAction": "See how",
     "noneClose": "Not now",

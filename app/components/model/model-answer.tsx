@@ -20,6 +20,8 @@ export interface ModelAnswerProps {
   info: InfoLine;
   /** Above the mark, below the text. */
   children?: ReactNode;
+  /** Below the mark: what the model did not write. */
+  sources?: ReactNode;
   /** The row of links: WritingLinks, DoneLinks or KeptLinks. */
   links: ReactNode;
   isWriting?: boolean;
@@ -43,7 +45,7 @@ export function TutorText({ sentences, lang }: { sentences: readonly string[]; l
 }
 
 export function ModelAnswer(props: ModelAnswerProps) {
-  const { lang, question, sentences, who, info, children, links, isWriting = false } = props;
+  const { lang, question, sentences, who, info, children, sources, links, isWriting = false } = props;
   const { t } = useTranslation('tutor');
   return (
     <div>
@@ -55,6 +57,7 @@ export function ModelAnswer(props: ModelAnswerProps) {
       </div>
       {children}
       <ModelLine who={who} info={info} />
+      {sources}
       <div className="mt-1 flex flex-wrap items-center gap-x-5">{links}</div>
     </div>
   );

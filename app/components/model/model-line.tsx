@@ -10,13 +10,13 @@ import { languageName } from '#app/components/practice/text/language-name';
 import type { Place } from '#app/lib/ai/model/port';
 import { isWithinLimits, type InfoLine } from '#app/lib/ai/tutor/ask-table';
 import { whereOf, type ModelMark, type TutorModel } from '#app/lib/ai/tutor/contracts';
-import { providerName } from './provider-name';
+import { providerName } from '#app/lib/own-course/model-names';
 
 /** The part of a mark that a sentence names. */
-export type ModelWho = Pick<ModelMark, 'model' | 'name' | 'provider' | 'place'>;
+export type ModelWho = Pick<ModelMark, 'model' | 'name' | 'maker' | 'provider' | 'place'>;
 
-export function whoOf({ label, name, provider, place }: TutorModel): ModelWho {
-  return { model: label, name, provider, place };
+export function whoOf({ label, name, maker, provider, place }: TutorModel): ModelWho {
+  return { model: label, name, maker, provider, place };
 }
 
 /** The one a sentence speaks of: "Ollama does not answer." A typed address without a name speaks as its model. */
@@ -107,13 +107,18 @@ export function ModelLine({ who, info, group = 'answers' }: ModelLineProps) {
   );
 }
 
+/** "OpenRouter and Anthropic", in the language of the interface. */
+function namesText(who: ModelWho, language: string): string {
+  const { names } = whereOf({ ...who, name: who.name ?? placeName(who) });
+  return new Intl.ListFormat(language, { type: 'conjunction' }).format(names);
+}
+
 /** Where the words will go. It stands above every field that a model reads. */
 export function PlaceLine({ who, id }: { who: ModelWho; id?: string }) {
-  const { t } = useTranslation('tutor');
-  const { key, name } = whereOf({ place: who.place, name: who.name ?? placeName(who) });
+  const { t, i18n } = useTranslation('tutor');
   return (
     <p id={id} className="max-w-[60ch] text-xs text-muted-foreground">
-      {t(key, { name })}
+      {t(whereOf(who).key, { name: namesText(who, i18n.language) })}
     </p>
   );
 }
@@ -129,10 +134,10 @@ const WENT_KEYS = {
 
 /** Where the words went, for a text that was kept. */
 export function WentLine({ who }: { who: ModelWho }) {
-  const { t } = useTranslation('tutor');
+  const { t, i18n } = useTranslation('tutor');
   return (
     <p className="mt-2 text-xs text-muted-foreground">
-      {t(WENT_KEYS[who.place], { name: who.name ?? placeName(who) })}
+      {t(WENT_KEYS[who.place], { name: namesText(who, i18n.language) })}
     </p>
   );
 }

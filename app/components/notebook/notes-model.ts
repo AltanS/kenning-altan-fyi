@@ -77,7 +77,7 @@ export interface NoteHead {
   titleLang: Lang | null;
 }
 
-export function noteHead(doc: Pick<NoteDocumentRow, 'kind' | 'title' | 'from' | 'body'>): NoteHead {
+export function noteHead(doc: Pick<NoteDocumentRow, 'kind' | 'title' | 'from' | 'to' | 'body'>): NoteHead {
   const { kind, title, from } = doc;
   if (kind !== 'tutor-note') {
     // A sentence note is titled with the sentence itself.
@@ -88,14 +88,26 @@ export function noteHead(doc: Pick<NoteDocumentRow, 'kind' | 'title' | 'from' | 
   const { lang } = note.anchor;
   const suggestion = onlySuggestion(note);
   if (suggestion !== null) return { kindKey: 'tutor:page.kindBetter', talkLang: null, title: suggestion.better, titleLang: lang };
-  const about = title === '' ? { title: firstLine(note), titleLang: note.talk === null ? null : lang } : { title, titleLang: isLearned(note) ? lang : null };
+  const about = title === '' ? { title: firstLine(note), titleLang: note.talk === null ? null : lang } : { title, titleLang: titleLang(note, doc.to) };
   if (note.talk === null) return { kindKey: 'tutor:page.kindAnswer', talkLang: null, ...about };
   return { kindKey: 'tutor:page.kindTalk', talkLang: lang, ...about };
 }
 
-/** Without a question the row is titled with the word, the sentence or the right answer itself. */
-function isLearned({ question, anchor }: TutorNoteBody): boolean {
-  return question === null && (anchor.kind === 'word' || anchor.kind === 'sentence' || anchor.kind === 'miss');
+/** Without a question the row is titled with the thing itself, or with its name in the course, which is explained in 'to'. */
+function titleLang({ question, anchor }: TutorNoteBody, to: Lang | null): Lang | null {
+  if (question !== null) return null;
+  switch (anchor.kind) {
+    case 'word':
+    case 'sentence':
+    case 'miss':
+      return anchor.lang;
+    case 'rule':
+    case 'scene':
+    case 'week':
+      return to;
+    case 'free':
+      return null;
+  }
 }
 
 function firstLine({ blocks, talk }: TutorNoteBody): string {

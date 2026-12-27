@@ -115,11 +115,11 @@ describe('where the words go', () => {
   it('sends nothing when the place is another one than the field said', async () => {
     const { run, now, asked } = start({ answers: [says('One.')] });
     await run.open();
-    now.model = { ...SONNET, name: 'OpenRouter and Anthropic', provider: 'openrouter' };
+    now.model = { ...SONNET, name: 'OpenRouter', maker: 'Anthropic', provider: 'openrouter' };
     await run.ask('Why?');
     assert.deepEqual(asked, []);
     const { model, draft } = at(run, 'field');
-    assert.equal(model.name, 'OpenRouter and Anthropic');
+    assert.equal(model.name, 'OpenRouter');
     assert.equal(draft, 'Why?');
     await run.ask('Why?');
     assert.deepEqual(asked, ['Why?']);
@@ -304,8 +304,9 @@ describe('what the learner does with an answer', () => {
   it('keeps it as a note, once', async () => {
     const { run, kept } = start({ answers: [says('One.', 'Two.')] });
     await run.ask('Why?');
-    await Promise.all([run.keep(), run.keep()]);
-    await run.keep();
+    const { id } = at(run, 'answer');
+    await Promise.all([run.keep(id), run.keep(id)]);
+    await run.keep(id);
     assert.equal(at(run, 'answer').noteId, 'note-1');
     assert.deepEqual(kept, [
       {
@@ -321,10 +322,11 @@ describe('what the learner does with an answer', () => {
   it('says so when the store cannot write, and can be tried again', async () => {
     const { run, now } = start({ answers: [says('One.')] });
     await run.ask('Why?');
+    const { id } = at(run, 'answer');
     now.isStoreBroken = true;
-    await assert.rejects(run.keep());
+    await assert.rejects(run.keep(id));
     now.isStoreBroken = false;
-    await run.keep();
+    await run.keep(id);
     assert.equal(at(run, 'answer').noteId, 'note-1');
   });
 
@@ -340,7 +342,7 @@ describe('what the learner does with an answer', () => {
     };
     const { run, kept } = start({ answers: [says('One.')] }, miss);
     await run.ask(null);
-    await run.keep();
+    await run.keep(at(run, 'answer').id);
     assert.doesNotMatch(JSON.stringify(kept), /in der Küche|case/);
     assert.match(JSON.stringify(kept), /in die Küche/);
   });
@@ -352,5 +354,88 @@ describe('what the learner does with an answer', () => {
     at(run, 'closed');
     undo();
     assert.deepEqual(at(run, 'answer').sentences, ['One.']);
+  });
+});
+
+const texts = (run: AskRun): string[] => run.read().before.map(({ sentences }) => sentences.join(' '));
+
+describe('a question that goes on from an answer', () => {
+  it('leaves the answer above the field, and tells the model what was said', async () => {
+    const { run, told } = start({ answers: [says('One.', 'Two.'), says('Three.')] });
+    await run.ask(null);
+    await run.more();
+    at(run, 'field');
+    assert.deepEqual(texts(run), ['One. Two.']);
+    await run.ask('And then?');
+    assert.deepEqual(told, [[], [{ question: null, answer: 'One. Two.' }]]);
+    assert.deepEqual([texts(run), at(run, 'answer').sentences], [['One. Two.'], ['Three.']]);
+  });
+
+  it('keeps no more than the two answers that are sent', async () => {
+    const { run, told } = start({ answers: [says('1'), says('2'), says('3'), says('4')] });
+    for (const question of ['a', 'b', 'c', 'd']) {
+      await run.ask(question);
+      await run.more();
+    }
+    assert.deepEqual(
+      told.at(-1)?.map(({ answer }) => answer),
+      ['2', '3'],
+    );
+    assert.deepEqual(texts(run), ['3', '4']);
+  });
+
+  it('never carries an answer to a place where it was not written', async () => {
+    const onDevice = fails({ state: 'ok', value: 'Private.', mark: markOf(GEMMA) });
+    const { run, now, told } = start({ model: GEMMA, answers: [onDevice, says('One.'), says('Two.')] });
+    await run.ask('Why?');
+    await run.more();
+    now.model = SONNET;
+    await run.modelsChanged();
+    await run.ask('And then?');
+    assert.deepEqual(told.at(-1), []);
+    // The same provider passes the words on to another maker now.
+    now.model = { ...SONNET, maker: 'Google' };
+    await run.more();
+    await run.ask('And now?');
+    assert.deepEqual(told.at(-1), []);
+    assert.deepEqual(texts(run), ['Private.', 'One.']);
+  });
+
+  it('goes back to the answer when the field is closed or the next answer was not right', async () => {
+    const { run } = start({ answers: [says('One.'), says('Two.')] });
+    await run.ask('Why?');
+    await run.more();
+    run.close();
+    assert.deepEqual([at(run, 'answer').sentences, texts(run)], [['One.'], []]);
+    await run.more();
+    await run.ask('And then?');
+    const undo = run.drop();
+    assert.deepEqual(at(run, 'answer').sentences, ['One.']);
+    undo();
+    assert.deepEqual([at(run, 'answer').sentences, texts(run)], [['Two.'], ['One.']]);
+  });
+
+  it('can still keep the answer above the field, also when the note is written late', async () => {
+    const { run, kept } = start({ answers: [says('One.'), says('Two.')] });
+    await run.ask('Why?');
+    const { id } = at(run, 'answer');
+    await Promise.all([run.keep(id), run.more()]);
+    assert.deepEqual(
+      run.read().before.map(({ noteId }) => noteId),
+      ['note-1'],
+    );
+    await run.ask('And then?');
+    await run.keep(at(run, 'answer').id);
+    assert.deepEqual(
+      kept.map(({ question }) => question),
+      ['Why?', 'And then?'],
+    );
+  });
+
+  it('knows the rule cards that the model was told about', async () => {
+    const sources = [{ unitId: 'tr.a1.03' }];
+    const { run } = start({ answers: [fails({ state: 'ok', value: 'One.', mark: markOf(SONNET), sources })] });
+    await run.ask('Why?');
+    assert.deepEqual(at(run, 'answer').unitIds, ['tr.a1.03']);
   });
 });
