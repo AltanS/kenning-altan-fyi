@@ -30,7 +30,7 @@ export function answerEvent(
 ): AnswerEvent {
   const { task } = entry;
   const itemKey = recordKeyOf(task);
-  if (itemKey === null || task.kind === 'rule' || task.kind === 'meet')
+  if (itemKey === null || task.kind === 'rule' || task.kind === 'topic' || task.kind === 'meet')
     throw new Error(`A ${task.kind} step has no answer`);
   const event: AnswerEvent = {
     kind: 'answer',
@@ -73,7 +73,10 @@ interface LineInput {
  */
 export function passEvents({ entry, lang, startsShort, startsMore }: LineInput, place: EventPlace): MarkEvent[] {
   const pass = (ref: string, itemKey: string): MarkEvent => markEvent({ kind: 'void', itemKey, ref }, place);
-  const round = [...(startsMore ? [pass(passRef('more'), roundKey(lang))] : []), ...(startsShort ? [pass(passRef('short'), roundKey(lang))] : [])];
+  const round = [
+    ...(startsMore ? [pass(passRef('more'), roundKey(lang))] : []),
+    ...(startsShort ? [pass(passRef('short'), roundKey(lang))] : []),
+  ];
   const { task, step } = entry;
   if (step === null || (task.kind !== 'meet' && task.kind !== 'rule')) return round;
   return [...round, pass(passRef(task.kind === 'meet' ? 'meet-word' : 'rule'), step.itemKey)];

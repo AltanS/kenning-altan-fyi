@@ -93,7 +93,7 @@ const AT = {
 } as const satisfies Record<string, Pick<ConnectionView, 'provider' | 'place' | 'baseUrl' | 'label'>>;
 
 const views = Object.entries(AT).map(([id, view]): ConnectionView =>
-  Object.assign(structuredClone(FAKE_MODELS.middle.connection), view, { id, status: { state: 'ready', account: null, isKeyKept: false } as const }),
+  Object.assign(structuredClone(FAKE_MODELS.middle.connection), view, { id, status: { state: 'ready', account: null, isKeyKept: false, models: 1 } as const }),
 );
 
 const routeOf = (advanced: string, fast: string, model = 'm') => wishRouteOf({ advanced: { connectionId: advanced, model }, fast: { connectionId: fast, model } }, views);
@@ -139,12 +139,12 @@ describe('the window of the writer', () => {
 
 describe('what a closed tab ends', () => {
   const connections = async (states: Record<string, ConnectionState>) => (await read({ roles: MODELS, states })).connections;
-  const memoryOnly: ConnectionState = { state: 'ready', account: { limitUsd: null, leftUsd: 0, endsAt: null }, isKeyKept: false };
+  const memoryOnly: ConnectionState = { state: 'ready', account: { limitUsd: null, leftUsd: 0, endsAt: null }, isKeyKept: false, models: 1 };
 
   it('is the connection whose key is not kept, and never a model at home', async () => {
     assert.equal(staysConnected(MODELS, await connections({})), true);
     assert.equal(staysConnected(MODELS, await connections({ anthropic: memoryOnly })), false);
-    assert.equal(staysConnected(DEVICE_ONLY, await connections({ device: { state: 'unchecked' } })), true);
+    assert.equal(staysConnected(DEVICE_ONLY, await connections({ device: { state: 'unchecked', since: null } })), true);
   });
 
   it('says a key without a limit, and what is left on one', async () => {

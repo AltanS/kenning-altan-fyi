@@ -31,6 +31,8 @@ export interface WordView {
 
 export type Task =
   | { kind: 'rule'; unit: Unit; form: 'full' | 'recap' }
+  /** In the lesson of the week: the rule in short, before its exercises. */
+  | { kind: 'topic'; unit: Unit; n: number; total: number }
   | { kind: 'meet'; word: WordView }
   /** See the word, think of the meaning, turn the card, judge yourself. */
   | { kind: 'flip'; word: WordView }
@@ -52,13 +54,16 @@ export type Task =
 export type ExerciseTask = Extract<Task, { kind: 'exercise' }>;
 export type WordTask = Extract<Task, { kind: 'recall' }>;
 
+/** Why a line is on the page. The lesson of the week is no part of a plan, so the planner knows no reason for it. */
+export type LineReason = StepReason | { kind: 'week' };
+
 /** One line of the page that is still to be written. */
 export interface Entry {
   id: string;
   task: Task;
-  /** The step of the plan that the line stands for. null in a talk, which has no plan. */
+  /** The step of the plan that the line stands for. null in a talk and in the lesson of the week, which have no plan. */
   step: Step | null;
-  reason: StepReason | null;
+  reason: LineReason | null;
   /** The repeat of a miss. It is recorded, and the schedule ignores it. */
   isRepeat: boolean;
 }
@@ -70,7 +75,7 @@ export function recordKeyOf(task: Task): string | null {
 }
 
 export function unitOf(task: Task): Unit | null {
-  return task.kind === 'exercise' || task.kind === 'rule' ? task.unit : null;
+  return task.kind === 'exercise' || task.kind === 'rule' || task.kind === 'topic' ? task.unit : null;
 }
 
 /** The languages one line is read in. A line of an own course is read in the language of that course. */

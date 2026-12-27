@@ -20,9 +20,6 @@ import { readDocumentInfo } from '#app/lib/shell/read-document-info';
 import { loadRouteFiles } from '#app/lib/shell/route-files';
 import { reportFailedStart } from '#app/lib/shell/start-rescue';
 
-// A build has the file of the gate only when something that is not dropped names it. This can go when a screen starts one.
-export { gateFile } from '#app/lib/ai/model/gate-file';
-
 // The code of the sign-in at OpenRouter leaves the address before anything else reads it.
 signInReturn.take({ address: window.location.href, replace: (path) => window.history.replaceState(window.history.state, '', path) });
 

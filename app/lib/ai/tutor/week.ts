@@ -2,7 +2,7 @@
 import type { TutorReading } from '#app/lib/ai/tutor/content';
 import { WEEK, type ReadWeek, type WeekTopic } from '#app/lib/ai/tutor/contracts';
 import { activeLangOf } from '#app/lib/tutor/own-words/active-lang';
-import { langOfKey, unitIdOfKey } from '#app/lib/tutor/plan/item-key';
+import { langOfKey, recordedUnitId } from '#app/lib/tutor/plan/item-key';
 import { liveEvents } from '#app/lib/tutor/schedule/fold';
 import { poolOf } from '#app/lib/tutor/today/skills';
 import { DAY_MS, learningDay, skillKey, type AnswerEvent, type ExerciseItem, type Unit } from '#app/lib/tutor/types';
@@ -17,7 +17,7 @@ interface Missed {
 function missedUnits({ answers, units, home }: { answers: readonly AnswerEvent[]; units: readonly Unit[]; home: ReadonlyMap<string, string> }): Missed[] {
   const found = new Map<string, Missed>();
   for (const { itemKey, errorTag } of answers) {
-    const unitId = (errorTag === undefined ? undefined : home.get(errorTag)) ?? unitIdOfKey(itemKey);
+    const unitId = (errorTag === undefined ? undefined : home.get(errorTag)) ?? recordedUnitId(itemKey);
     const unit = units.find(({ id }) => id === unitId);
     if (unit === undefined) continue;
     const entry = found.get(unit.id) ?? { unit, misses: 0, tags: new Map<string, number>() };

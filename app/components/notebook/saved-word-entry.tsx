@@ -1,9 +1,11 @@
-import { FolderInput, FolderMinus, NotebookPen, Star, Trash2 } from 'lucide-react';
+import { FolderInput, FolderMinus, NotebookPen, PencilLine, Star, Trash2 } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { ItemActionsMenu } from '#app/components/item-actions-menu';
 import { Link } from '#app/components/link';
+import { AskBox } from '#app/components/model/ask-slot';
+import { isHeldFor } from '#app/components/model/held-question';
 import { PracticeWhen } from '#app/components/page/practice-when';
 import { Button } from '#app/components/ui/button';
 import { writeFragment } from '#app/lib/shell/contract';
@@ -11,7 +13,7 @@ import type { PracticeState } from '#app/lib/page/practice-mark';
 import type { ListRow } from '#app/lib/store/ports';
 import { cn } from '#app/lib/utils';
 import { NoteForm } from './note-form';
-import { notePlace, notesOf, type NotePlace, type SavedWord } from './saved-model';
+import { notePlace, notesOf, practisedAs, type NotePlace, type SavedWord } from './saved-model';
 
 export interface SavedWordEntryProps {
   word: SavedWord;
@@ -32,10 +34,19 @@ export interface SavedWordEntryProps {
 /** One ruled row: the word, when it comes back, its meaning, the star and the menu. */
 export function SavedWordEntry(props: SavedWordEntryProps) {
   const { word, status, lists, listId, isCovered, onReveal, onStar, onMove, onRemoveFromList, onDelete, onNote } = props;
-  const { t } = useTranslation('notebook');
+  const { t } = useTranslation(['notebook', 'tutor']);
   const canStar = word.favorite !== null || (word.from !== null && word.to !== null);
   /** The note as it was when its field was opened. The row can change while the reader writes. */
   const [editing, setEditing] = useState<NotePlace | null>(null);
+  const anchor =
+    word.from === null
+      ? null
+      : ({ kind: 'word', lang: word.from, lemma: word.lemma, itemId: practisedAs(word), conceptId: null } as const);
+  /**
+   * How often "Ask about this word" was tapped. 0: the box was never open, and nothing of it is drawn. A question that
+   * comes back from a sign-in opens it by itself.
+   */
+  const [asks, setAsks] = useState(() => (anchor !== null && isHeldFor(anchor) ? 1 : 0));
   const notes = notesOf(word, listId);
   const editable = notePlace(word, listId);
   // The text goes into the fragment, which a browser never sends.
@@ -114,6 +125,15 @@ export function SavedWordEntry(props: SavedWordEntryProps) {
                 icon: FolderMinus,
                 onSelect: () => onRemoveFromList(listId),
               },
+          anchor === null
+            ? null
+            : {
+                kind: 'button',
+                key: 'ask',
+                label: t('tutor:ask.word'),
+                icon: PencilLine,
+                onSelect: () => setAsks(asks + 1),
+              },
           editable === null
             ? null
             : {
@@ -137,6 +157,7 @@ export function SavedWordEntry(props: SavedWordEntryProps) {
           }}
         />
       )}
+      {asks > 0 && anchor !== null && <AskBox anchor={anchor} taps={asks} className="min-w-0 basis-full pb-4" />}
     </li>
   );
 }

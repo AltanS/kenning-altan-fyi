@@ -1,26 +1,20 @@
 /** What stands under a line after the answer: both forms and the one rule behind them. No verdict on the learner. */
-import { useState } from 'react';
 import type { TFunction } from 'i18next';
-import { Check, Pencil, ScrollText } from 'lucide-react';
+import { Check, Pencil } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '#app/components/ui/sheet';
-import { Button } from '#app/components/ui/button';
 import type { ExplainLang, Lang } from '#app/lib/lang';
 import { ownPartOf } from '#app/lib/tutor/plan/item-key';
 import type { Feedback, Unit } from '#app/lib/tutor/types';
-import { cn } from '#app/lib/utils';
 import type { LanguageContent } from '../content/language-content';
-import { RuleBody } from '../course/rule-body';
 import type { LearnerSetup } from '../learner/learner-setup';
-import { titleFace } from '../own/title-face';
 import { ExplainText } from '../text/explain-text';
 import { Fill, quote, SLOT } from '../text/fill';
 import { DiffText, InkedText, Target } from '../text/target-text';
-import { TextButton } from '../ui/text-link';
 import { FormRows } from './form-rows';
 import { formTable, type FormRow } from './form-table';
 import type { LetterSlip } from './letter-slip';
+import { RuleLink } from './rule-link';
 import type { Shown } from './session-state';
 import { unitOf, type Task } from './task';
 
@@ -123,35 +117,6 @@ function rowsOf(task: Task, right: string, content: LanguageContent): { lemma: s
   return lemma === undefined ? null : (
       { lemma, rows: formTable({ word: content.wordOf(lemma), slot: null, answer: right }) }
     );
-}
-
-/** Opens in place: leaving the page here would lose the exercise that waits at the end. */
-function RuleLink({ unit, lang, setup }: { unit: Unit; lang: Lang; setup: LearnerSetup }) {
-  const { t } = useTranslation('session');
-  const [isOpen, setIsOpen] = useState(false);
-  const title = unit.title[setup.explainIn];
-  return (
-    <>
-      <TextButton onClick={() => setIsOpen(true)}>
-        <ScrollText aria-hidden="true" />
-        {t('ruleLink', { title })}
-      </TextButton>
-      <Sheet open={isOpen} onOpenChange={setIsOpen}>
-        <SheetContent side="right" className="w-full gap-0 overflow-y-auto sm:max-w-lg">
-          <SheetHeader className="pr-12">
-            <SheetTitle className={cn('text-xl', titleFace(unit.id))}>{title}</SheetTitle>
-            <SheetDescription className="sr-only">{unit.goal[setup.explainIn]}</SheetDescription>
-          </SheetHeader>
-          <div className="px-4 pb-6">
-            <RuleBody unit={unit} lang={lang} setup={setup} />
-            <Button type="button" variant="outline" className="mt-6 h-11 w-full" onClick={() => setIsOpen(false)}>
-              {t('closeRule')}
-            </Button>
-          </div>
-        </SheetContent>
-      </Sheet>
-    </>
-  );
 }
 
 function Compare({

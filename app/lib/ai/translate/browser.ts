@@ -120,7 +120,6 @@ export function createBrowserEngine(env: BrowserEngineEnv): TranslationEngine {
       return {
         text: result.text,
         engine: 'browser',
-        role: 'first',
         weak: false,
         pivot: null,
         registerUnknown: false,

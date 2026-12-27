@@ -8,13 +8,18 @@ import { useLearner } from '../learner/use-learner';
 import { useUnitLang } from '../own/use-unit-lang';
 import { ContentLoading } from '../ui/content-loading';
 import { RuledLines } from '../ui/ruled';
+import { isWeek } from '../week/paths';
 import { NothingHere } from './end-card';
 import { SessionBar } from './session-bar';
 import { SessionPage } from './session-page';
 import type { SessionRequest } from './start-session';
 
-/** `?unit=` practises one unit, `?plan=short` is "Only 3 minutes today", and without either it is the plan. */
+/**
+ * `?unit=` practises one unit, `?week` is the lesson of the week, `?plan=short` is "Only 3 minutes today", and
+ * without any of them it is the plan.
+ */
 export function sessionRequest(search: URLSearchParams): SessionRequest {
+  if (isWeek(search)) return { kind: 'week' };
   const unitId = search.get('unit');
   if (unitId !== null && unitId !== '') return { kind: 'unit', unitId };
   return { kind: 'plan', isShort: search.get('plan') === 'short' };

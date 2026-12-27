@@ -89,7 +89,7 @@ describe('the page of a session', () => {
     const answered = run(
       start([ruleEntry(0)]),
       { type: 'hint' },
-      { type: 'verdict', shown: { kind: 'miss', feedback, isArticleUnchecked: false, letters: null, eventId: 'e' } },
+      { type: 'verdict', shown: { kind: 'miss', feedback, isArticleUnchecked: false, letters: null, errorTag: null, eventId: 'e' } },
     );
     const again = run(answered, { type: 'redo' });
     assert.equal(currentEntry(again)?.id, '0');

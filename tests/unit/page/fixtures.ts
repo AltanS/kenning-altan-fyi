@@ -331,7 +331,6 @@ export function fakeTranslator(script: EngineScript): FakeTranslator {
       return {
         text: '',
         engine: 'bergamot',
-        role: 'first',
         weak: false,
         pivot: null,
         registerUnknown: false,
@@ -339,7 +338,6 @@ export function fakeTranslator(script: EngineScript): FakeTranslator {
         ...made,
       };
     },
-    second: async () => ({ state: 'absent' }),
   };
 }
 

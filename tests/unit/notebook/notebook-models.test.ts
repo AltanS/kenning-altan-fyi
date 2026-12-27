@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { noteDay, parseNoteBody, titleLang } from '../../../app/components/notebook/notes-model.ts';
+import { noteDay, noteHead, parseNoteBody } from '../../../app/components/notebook/notes-model.ts';
 import { matchesQuery, practisedAs, selectWords, type SavedWord } from '../../../app/components/notebook/saved-model.ts';
 import { learnerItemId } from '../../../app/lib/store/ports.ts';
 
@@ -50,8 +50,8 @@ describe('kept notes', () => {
   });
 
   it('marks only a sentence title with a language', () => {
-    assert.equal(titleLang({ kind: 'sentence-notes', from: 'de' }), 'de');
-    assert.equal(titleLang({ kind: 'explanation', from: 'de' }), undefined);
+    assert.equal(noteHead({ kind: 'sentence-notes', title: 'x', from: 'de', to: 'en', body: null }).titleLang, 'de');
+    assert.equal(noteHead({ kind: 'explanation', title: 'x', from: 'de', to: 'en', body: null }).titleLang, null);
   });
 
   it('writes the day before the month in English', () => {

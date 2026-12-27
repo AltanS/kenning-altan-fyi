@@ -21,7 +21,7 @@ function tabStorage(): Storage {
 
 async function started(back = '/practice/own/new') {
   const storage = tabStorage();
-  const address = new URL(await startSignIn({ connectionId: 'c1', origin: 'https://kenning.test', stay: true, back, draft: 'the wish', storage }));
+  const address = new URL(await startSignIn({ connectionId: 'connection-one', origin: 'https://kenning.test', stay: true, back, draft: 'the wish', storage }));
   const replaced: string[] = [];
   const from = (query: string) => ({ address: `https://kenning.test/settings/connect?${query}`, replace: (path: string) => void replaced.push(path), storage });
   return { storage, address, replaced, from };
@@ -41,13 +41,13 @@ describe('the sign-in with PKCE', () => {
   it('sends nothing that names this app or what the learner typed', async () => {
     const { address } = await started();
     const said = [...address.searchParams].filter(([name]) => name !== 'callback_url').map(([, value]) => value);
-    assert.doesNotMatch(said.join(' '), /kenning|wish|c1/iu);
+    assert.doesNotMatch(said.join(' '), /kenning|wish|connection-one/iu);
   });
 
   it('takes the code out of the address at once and forgets the verifier', async () => {
     const { address, from, replaced, storage } = await started();
     const { answer } = readSignIn(from(`code=abc&state=${address.searchParams.get('state')}`));
-    assert.deepEqual([answer?.code, answer?.connectionId], ['abc', 'c1']);
+    assert.deepEqual([answer?.code, answer?.connectionId], ['abc', 'connection-one']);
     assert.deepEqual(replaced, ['/settings/connect']);
     assert.equal(storage.length, 0);
   });

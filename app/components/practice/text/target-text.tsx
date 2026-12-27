@@ -15,15 +15,19 @@ export function Target({ lang, className, children }: { lang: Lang; className?: 
 
 const INK = 'font-bold underline decoration-2 underline-offset-4';
 
-/** "okul|a|" with the ending in ink. */
-export function InkedText({ text }: { text: Marked }) {
-  return placeParts(markedParts(text)).map(({ at, part }) =>
+export function InkedParts({ parts }: { parts: readonly MarkedPart[] }) {
+  return placeParts(parts).map(({ at, part }) =>
     part.inked ?
       <b key={at} className={INK}>
         {part.text}
       </b>
     : part.text,
   );
+}
+
+/** "okul|a|" with the ending in ink. */
+export function InkedText({ text }: { text: Marked }) {
+  return <InkedParts parts={markedParts(text)} />;
 }
 
 /** The answer, with the words that differ from what the learner wrote in ink. */

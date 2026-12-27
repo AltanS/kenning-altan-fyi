@@ -120,27 +120,26 @@ describe('what the legal pages say about sharing', () => {
 interface Claim {
   claim: string;
   en: RegExp;
-  /** null while the German file still has the English sentence. Such a claim is counted as open, never as passed. */
-  de: RegExp | null;
+  de: RegExp;
 }
 
 /** What stands on the privacy page. */
 const PRIVACY_CLAIMS: readonly Claim[] = [
-  { claim: 'our server sees neither the text nor the key', en: /sees neither what you write nor your key/, de: null },
-  { claim: 'a model on the device sends nothing', en: /run on your device, and what you write to them does not leave it/, de: null },
-  { claim: 'a model at home gets the text, and nobody else', en: /straight to the program that runs there.*neither to us nor to a provider/, de: null },
-  { claim: 'the contract is with the provider', en: /contract is with the provider, not with us/, de: null },
-  { claim: 'a provider sees the IP address', en: /your key, your IP address/, de: null },
-  { claim: 'the tutor sends what the learner writes, and facts about their learning', en: /your question, the word, sentence, or rule.*your level, the lessons you are at, up to 12 of your words.*last 14 days/, de: null },
-  { claim: 'a talk is sent line by line', en: /each line that you write/, de: null },
-  { claim: 'a wish is sent as it was typed', en: /your wish as you typed it/, de: null },
-  { claim: 'a provider can pass the texts on', en: /can pass your texts on to the company that runs the model/, de: null },
-  { claim: 'nothing goes to a provider before the learner connects', en: /Before you connect a provider, nothing goes to it/, de: null },
-  { claim: 'our access log can name the provider or the learner\'s own server', en: /can name your provider or your own server/, de: null },
-  { claim: 'a stored key can be read by a harmful script', en: /harmful script or extension could then read them/, de: null },
-  { claim: 'signing out deletes the keys', en: /Signing out always deletes the keys/, de: null },
-  { claim: 'the key lives on at the provider', en: /At the provider the key stays valid until/, de: null },
-  { claim: 'speech is recognised on the device or not at all', en: /Your voice does not leave the device, and the app stores no recording/, de: null },
+  { claim: 'our server sees neither the text nor the key', en: /sees neither what you write nor your key/, de: /er sieht weder das, was Sie schreiben, noch Ihren Schlüssel/ },
+  { claim: 'a model on the device sends nothing', en: /run on your device, and what you write to them does not leave it/, de: /laufen auf Ihrem Gerät, und was Sie ihnen schreiben, verlässt es nicht/ },
+  { claim: 'a model at home gets the text, and nobody else', en: /straight to the program that runs there.*neither to us nor to a provider/, de: /direkt an das Programm, das dort läuft.*weder zu uns noch zu einem Anbieter/ },
+  { claim: 'the contract is with the provider', en: /contract is with the provider, not with us/, de: /Vertrag besteht mit dem Anbieter, nicht mit uns/ },
+  { claim: 'a provider sees the IP address', en: /your key, your IP address/, de: /Ihren Schlüssel, Ihre IP-Adresse/ },
+  { claim: 'the tutor sends what the learner writes, and facts about their learning', en: /your question, the word, sentence, or rule.*your level, the lessons you are at, up to 12 of your words.*last 14 days/, de: /Ihre Frage, das Wort, den Satz oder die Regel.*Ihr Niveau, die Lektionen, bei denen Sie sind, bis zu 12 Ihrer Wörter.*letzten 14 Tagen/ },
+  { claim: 'a talk is sent line by line', en: /each line that you write/, de: /jede Zeile, die Sie schreiben/ },
+  { claim: 'a wish is sent as it was typed', en: /your wish as you typed it/, de: /Ihren Wunsch, wie Sie ihn eingegeben haben/ },
+  { claim: 'a provider can pass the texts on', en: /can pass your texts on to the company that runs the model/, de: /kann Ihre Texte an das Unternehmen weitergeben, das das von Ihnen gewählte Modell betreibt/ },
+  { claim: 'nothing goes to a provider before the learner connects', en: /Before you connect a provider, nothing goes to it/, de: /Bevor Sie einen Anbieter verbinden, gelangt nichts zu ihm/ },
+  { claim: 'our access log can name the provider or the learner\'s own server', en: /can name your provider or your own server/, de: /Ihren Anbieter oder Ihren eigenen Server nennen/ },
+  { claim: 'a stored key can be read by a harmful script', en: /harmful script or extension could then read them/, de: /schädliches Skript oder eine schädliche Erweiterung könnte sie dann auslesen/ },
+  { claim: 'signing out deletes the keys', en: /Signing out always deletes the keys/, de: /Beim Abmelden werden die Schlüssel zu Ihren Sprachmodellen immer aus diesem Browser gelöscht/ },
+  { claim: 'the key lives on at the provider', en: /At the provider the key stays valid until/, de: /Beim Anbieter bleibt der Schlüssel gültig, bis/ },
+  { claim: 'speech is recognised on the device or not at all', en: /Your voice does not leave the device, and the app stores no recording/, de: /Ihre Stimme verlässt das Gerät nicht, und die App speichert keine Aufnahme/ },
   { claim: 'a course is copied with an account', en: /the courses that you made or added, and your answers/, de: /die Kurse, die Sie erstellt oder hinzugefügt haben, sowie Ihre Antworten/ },
   { claim: 'the address of an opened course is in the access log', en: /address of a course that you open stands in the access log together with your IP address/, de: /Adresse eines Kurses, den Sie öffnen, steht aber zusammen mit Ihrer IP-Adresse im Zugriffsprotokoll/ },
   { claim: 'a report names nobody', en: /The form sends no name, no email address, and no account/, de: /Das Formular sendet keinen Namen, keine E-Mail-Adresse und kein Konto/ },
@@ -148,10 +147,10 @@ const PRIVACY_CLAIMS: readonly Claim[] = [
 ];
 
 const TERMS_CLAIMS: readonly Claim[] = [
-  { claim: 'a course of a learner can be wrong', en: /can contain wrong rules and wrong answers/, de: null },
-  { claim: 'the learner pays the provider', en: /You pay the provider for its models/, de: null },
-  { claim: 'the limit of a course does not hold for the tutor', en: /This limit does not hold for the tutor/, de: null },
-  { claim: 'an answer of the tutor can be wrong', en: /What a model writes can be wrong/, de: null },
+  { claim: 'a course of a learner can be wrong', en: /can contain wrong rules and wrong answers/, de: /kann falsche Regeln und falsche Antworten enthalten/ },
+  { claim: 'the learner pays the provider', en: /You pay the provider for its models/, de: /Sie bezahlen den Anbieter für seine Modelle/ },
+  { claim: 'the limit of a course does not hold for the tutor', en: /This limit does not hold for the tutor/, de: /Dieses Limit gilt nicht für den Tutor/ },
+  { claim: 'an answer of the tutor can be wrong', en: /What a model writes can be wrong/, de: /Was ein Modell schreibt, kann falsch sein/ },
   { claim: 'we do not vouch for the language of others', en: /do not vouch for the language/, de: /Für die Sprache stehen wir nicht ein/ },
   { claim: 'a notice gets an answer', en: /confirm that we have it\. We tell you what we decide/, de: /bestätigen dann, dass wir Ihre Nachricht haben\. Wir teilen Ihnen mit, was wir entscheiden/ },
   { claim: 'the contact point has its articles', en: /Articles 11 and 12 of the EU Digital Services Act \(Regulation \(EU\) 2022\/2065\)/, de: /Art\. 11 und 12 des Gesetzes über digitale Dienste der EU \(Verordnung \(EU\) 2022\/2065\)/ },
@@ -163,9 +162,7 @@ const CLOUD_NAMES = { anthropic: 'Anthropic', google: 'Google', mistral: 'Mistra
 
 function checkClaims({ page, name, claims, language }: { page: string; name: string; claims: readonly Claim[]; language: ExplainLang }): void {
   for (const { claim, [language]: pattern } of claims) {
-    const title = `${name}, ${language}: ${claim}`;
-    if (pattern === null) it.todo(title);
-    if (pattern !== null) it(title, () => assert.match(page, pattern));
+    it(`${name}, ${language}: ${claim}`, () => assert.match(page, pattern));
   }
 }
 

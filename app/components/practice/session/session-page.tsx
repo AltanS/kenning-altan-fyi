@@ -20,6 +20,7 @@ import type { LanguageContent } from '../content/language-content';
 import type { LearnerSetup } from '../learner/learner-setup';
 import { RuledLines } from '../ui/ruled';
 import { Section } from '../ui/section';
+import { WeekEnd } from '../week/week-end';
 import { CurrentLine } from './current-line';
 import { EndCard, NothingHere, SessionFailed } from './end-card';
 import { SessionBar } from './session-bar';
@@ -63,6 +64,7 @@ function RunningSession({ started, setup, onMore }: RunningProps) {
   const [isAsking, setIsAsking] = useState(false);
   const { state, entry, facts, isUnsaved } = session;
   const { queue, index, lines, cards, attempt } = state;
+  const { week } = started;
   const lineId = entry === null ? 'end' : `${entry.id}:${attempt}`;
   const isOver = entry === null;
   const isOwnPart = queue.some(({ task }) => ownPartOf(unitOf(task)?.id ?? '') !== null);
@@ -111,9 +113,18 @@ function RunningSession({ started, setup, onMore }: RunningProps) {
           {entry !== null && <CurrentLine session={session} entry={entry} started={started} setup={setup} />}
           {isOver && queue.length === 0 && <NothingHere />}
           {isOver && queue.length > 0 && facts === null && <RuledLines />}
-          {isOver && facts !== null && <EndCard facts={facts} practised={practised} onMore={onMore} />}
+          {isOver && facts !== null && week === null && <EndCard facts={facts} practised={practised} onMore={onMore} />}
+          {isOver && facts !== null && week !== null && (
+            <WeekEnd
+              week={week}
+              lines={lines.slice(started.lines.length)}
+              lang={started.content.lang}
+              content={started.content}
+              setup={setup}
+            />
+          )}
         </section>
-        {isOver && lines.length > 0 && <Section title={t('endPage')}>{written}</Section>}
+        {isOver && lines.length > 0 && week === null && <Section title={t('endPage')}>{written}</Section>}
       </div>
       <StopDialog isOpen={isAsking} onClose={() => setIsAsking(false)} onStop={leave} />
     </>

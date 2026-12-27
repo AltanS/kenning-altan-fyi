@@ -2,10 +2,11 @@
  * The connections of this device, as Settings and the first-use sheets use them. The page side: a key passes through to
  * its gate and is kept in no variable here, and nothing that comes back can hold one.
  */
-import type { Live } from '#app/lib/store/ports';
+import type { KvValues, Live } from '#app/lib/store/ports';
 import type { Desks } from './desks';
 import type { GateLink } from './gate-link';
 import type { KeptConnections } from './kept-connections';
+import { modelKey } from './model-info';
 import type { ModelInfos } from './model-infos';
 import { connectionFrom } from './new-connection';
 import { dialectOf, type AskResult, type Connection, type Connections, type ConnectionState, type ConnectionView, type KeyCheck, type ModelRef } from './port';
@@ -34,6 +35,19 @@ function needsKey({ provider }: Connection): boolean {
   return auth === 'bearer' || auth === 'x-api-key';
 }
 
+/** What the device keeps beside the connections and says something about their state. */
+interface Kept {
+  stay: boolean;
+  probes: KvValues['aiProbes'];
+}
+
+/** A test asks the connection too, and its day is kept. null: no model of it was ever tested. */
+function lastTestOf(connectionId: string, probes: Kept['probes']): number | null {
+  const start = modelKey({ connectionId, model: '' });
+  const times = Object.entries(probes).flatMap(([key, { at }]) => (key.startsWith(start) ? [at] : []));
+  return times.length === 0 ? null : Math.max(...times);
+}
+
 /** Resolves when no key is on the device any more. Subscribe before the command goes out. */
 function untilNotKept(gate: GateLink): Promise<void> {
   return new Promise((resolve, reject) => {
@@ -53,6 +67,8 @@ function untilNotKept(gate: GateLink): Promise<void> {
 export function createConnections(deps: ConnectionsDeps): Connections {
   const { kept, list, find, desks, infos, statuses, onResult, listeners, live, permission, now, newId } = deps;
   let stopWatching: (() => void) | null = null;
+  /** When a check of this page has worked last. */
+  const checkedAt = new Map<string, number>();
 
   async function theOne(connectionId: string): Promise<Connection> {
     const connection = await find(connectionId);
@@ -67,13 +83,19 @@ export function createConnections(deps: ConnectionsDeps): Connections {
   }
 
   /** What to say about a connection that this page has not used yet. No gate is started for it. */
-  function unusedState(connection: Connection, stay: boolean): ConnectionState {
-    const hasKey = desks.stateOf(connection.id)?.hasKey ?? stay;
-    return needsKey(connection) && !hasKey ? { state: 'needs-key' } : { state: 'unchecked' };
+  function unusedState(connection: Connection, { stay, probes }: Kept): ConnectionState {
+    const { id } = connection;
+    const hasKey = desks.stateOf(id)?.hasKey ?? stay;
+    return needsKey(connection) && !hasKey ? { state: 'needs-key' } : { state: 'unchecked', since: checkedAt.get(id) ?? lastTestOf(id, probes) };
   }
 
-  function viewOf(connection: Connection, stay: boolean): ConnectionView {
-    return { ...connection, status: statuses.of(connection.id) ?? unusedState(connection, stay) };
+  const readKept = async (): Promise<Kept> => {
+    const [stay, probes] = await Promise.all([kept.stay(), kept.probes()]);
+    return { stay, probes };
+  };
+
+  function viewOf(connection: Connection, values: Kept): ConnectionView {
+    return { ...connection, status: statuses.of(connection.id) ?? unusedState(connection, values) };
   }
 
   async function checked(connection: Connection, read: () => Promise<KeyCheck>): Promise<KeyCheck> {
@@ -86,10 +108,11 @@ export function createConnections(deps: ConnectionsDeps): Connections {
         return check;
       }
       const models = await infos.keep(connection, check.models);
-      statuses.set(id, { state: 'ready', account: check.account, isKeyKept: desks.stateOf(id)?.isKept ?? false });
+      checkedAt.set(id, now());
+      statuses.set(id, { state: 'ready', account: check.account, isKeyKept: desks.stateOf(id)?.isKept ?? false, models: models.length });
       return { ...check, models };
     } catch (cause) {
-      statuses.set(id, { state: 'unchecked' });
+      statuses.set(id, null);
       throw cause;
     }
   }
@@ -130,11 +153,11 @@ export function createConnections(deps: ConnectionsDeps): Connections {
 
   return {
     async list() {
-      const [connections, stay] = await Promise.all([list(), kept.stay()]);
-      return connections.map((connection) => viewOf(connection, stay));
+      const [connections, values] = await Promise.all([list(), readKept()]);
+      return connections.map((connection) => viewOf(connection, values));
     },
     async add(draft) {
-      return viewOf(await kept.add(connectionFrom(draft, { id: newId(), addedAt: now() })), await kept.stay());
+      return viewOf(await kept.add(connectionFrom(draft, { id: newId(), addedAt: now() })), await readKept());
     },
     async giveKey(connectionId, key, opts) {
       const connection = await theOne(connectionId);
@@ -161,6 +184,7 @@ export function createConnections(deps: ConnectionsDeps): Connections {
       desks.close(connectionId);
       infos.forget(connectionId);
       statuses.forget(connectionId);
+      checkedAt.delete(connectionId);
       tell();
     },
     async setStay(stay) {

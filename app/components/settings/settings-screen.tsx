@@ -1,16 +1,16 @@
 import { InstallApp } from '#app/components/install-app';
-import { ModelSettingsSlot } from '#app/components/model/model-settings-slot';
 import type { Packs } from '#app/lib/packs/manifest';
 import type { ClosedWords } from '#app/lib/sync/client/closed-words';
 import type { LeftOverWords } from '#app/lib/sync/client/left-over-words';
 import { AboutSection } from './about-section';
 import { AccountSection } from './account-section';
+import { AiSection } from './ai-section';
+import type { AiServices } from './ai-services';
 import { DataSection } from './data-section';
 import type { DeviceFiles } from './data-files';
 import { readBrowserStorage, type ReadStorage, type Voices } from './device-facts';
 import { DeviceSection } from './device-section';
 import { LanguagesSection } from './languages-section';
-import { ModelSection } from './model-section';
 import { VoiceSection } from './voice-section';
 
 export interface SettingsScreenProps {
@@ -25,17 +25,16 @@ export interface SettingsScreenProps {
   closed?: ClosedWords | null;
   readStorage?: ReadStorage;
   onErased?: () => void;
-  /** The page is the way back from OpenRouter. */
-  isConnecting?: boolean;
+  /** The model layer. null until the start of the app has given it. */
+  ai?: AiServices | null;
 }
 
-export function SettingsScreen({ packs, voices, files = null, leftOver = null, closed = null, readStorage = readBrowserStorage, onErased, isConnecting = false }: SettingsScreenProps) {
+export function SettingsScreen({ packs, voices, files = null, leftOver = null, closed = null, readStorage = readBrowserStorage, onErased, ai = null }: SettingsScreenProps) {
   return (
     <div className="mx-auto w-full max-w-2xl">
       <LanguagesSection />
       <DeviceSection packs={packs} readStorage={readStorage} />
-      <ModelSettingsSlot />
-      <ModelSection isConnecting={isConnecting} />
+      <AiSection ai={ai} />
       <VoiceSection voices={voices} />
       <DataSection files={files} leftOver={leftOver} closed={closed} onErased={onErased} />
       {/* Renders nothing until the browser has said whether it can install. */}

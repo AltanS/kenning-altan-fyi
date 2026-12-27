@@ -107,7 +107,10 @@ export function useSession({ started, setup }: SessionInput): Session {
 
   const recordAnswer = (answered: Entry, verdict: Verdict, self: Rating | null): string => {
     const at = markLine(answered);
-    const event = answerEvent({ entry: answered, verdict, isHinted: state.isHinted, self, askedAt: askedAt.current }, at);
+    const event = answerEvent(
+      { entry: answered, verdict, isHinted: state.isHinted, self, askedAt: askedAt.current },
+      at,
+    );
     record(event);
     return event.id;
   };
@@ -171,7 +174,8 @@ export function useSession({ started, setup }: SessionInput): Session {
       const checked = checkAnswer(toAnswerTask(entry), { typed, isNudged: state.isNudged }, sourcesFor(entry));
       if (checked.kind === 'nudge') return dispatch({ type: 'nudge', reason: checked.reason });
       const { verdict, feedback, isArticleUnchecked, letters } = checked;
-      const shownNow = { feedback, isArticleUnchecked, letters };
+      const errorTag = verdict.kind === 'miss' ? verdict.errorTag : null;
+      const shownNow = { feedback, isArticleUnchecked, letters, errorTag };
       if (verdict.kind === 'not-checked')
         return dispatch({ type: 'verdict', shown: { ...shownNow, kind: 'not-checked', eventId: null } });
       const eventId = recordAnswer(entry, verdict, null);

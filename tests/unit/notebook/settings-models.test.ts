@@ -53,7 +53,7 @@ describe('settings models', () => {
     assert.equal(readerProfile({ profiles: [], items: [word('ekmek')], uiLanguage: 'en' }).person.activeLang, null);
   });
 
-  it('leaves the model and its runtimes to the model slot', () => {
+  it('leaves the model and its runtimes to the AI section', () => {
     const packs = [pack('mt', 'mt'), pack('lm', 'lm'), { ...pack('rt', 'engine'), runtime: 'wllama' as const }];
     assert.deepEqual(listedPacks({ manifestVersion: 1, generatedAt: '', packs }).map((entry) => entry.id), ['mt']);
   });

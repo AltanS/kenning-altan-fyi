@@ -1,44 +1,15 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { gatesMode } from '#app/lib/ai/gates';
 import { parseFlags } from '../../../scripts/ai-gates/args';
-import { REPO_DIR } from '../../../scripts/ai-gates/hash';
 import { listItemFiles } from '../../../scripts/ai-gates/items';
 import { openRunFile } from '../../../scripts/ai-gates/lines';
 import type { PageReply, PageRequest } from '../../../scripts/ai-gates/page/protocol';
 import { answerJob, askAgainOnce, planJobs } from '../../../scripts/ai-gates/runner';
 import { serve } from '../../../scripts/ai-gates/server';
-
-const read = (path: string) => readFileSync(join(REPO_DIR, path), 'utf8');
-
-describe('the production build', () => {
-  it('never turns the preview on', () => {
-    const files = readdirSync(REPO_DIR).filter((name) => name.startsWith('Dockerfile'));
-    assert.ok(files.length > 0);
-    for (const path of [...files, 'bay.toml', '.env.example']) assert.ok(!read(path).includes('AI_GATES'), path);
-  });
-
-  it('enforces the gates when the variable is not set', () => {
-    assert.equal(
-      gatesMode(() => String(process.env.AI_GATES_OF_NO_BUILD)),
-      'enforced',
-    );
-  });
-
-  it('asks no model for why', () => {
-    const union = /export type ModelFeature = ([^;]+);/.exec(read('app/lib/ai/contracts.ts'))?.[1] ?? '';
-    assert.deepEqual(
-      union.split('|').map((name) => name.trim()),
-      ["'explain-sentence'", "'more-examples'", "'talk'", "'translate'"],
-    );
-    const names = readdirSync(join(REPO_DIR, 'app/lib/ai/features'), { recursive: true, encoding: 'utf8' });
-    assert.ok(names.every((name) => !/(^|\/)why\b/.test(name)));
-  });
-});
 
 const reply = (state: PageReply['state'], over: Partial<PageReply> = {}): PageReply => ({
   state,

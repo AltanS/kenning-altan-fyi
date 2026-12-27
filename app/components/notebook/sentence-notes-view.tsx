@@ -1,10 +1,11 @@
 import { Cpu } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
-import type { SentenceNotesBody } from '#app/lib/ai/contracts';
+import type { MarkedNotesBody } from '#app/components/model/sentence-notes-run';
+import { NoteMark } from './tutor-note-view';
 
 /** A sentence note the reader kept. The model wrote the notes, so it says so. */
-export function SentenceNotesView({ notes }: { notes: SentenceNotesBody }) {
+export function SentenceNotesView({ notes }: { notes: MarkedNotesBody }) {
   const { t } = useTranslation('notebook');
   const parts = notes.notes.filter((note) => note.kind === 'part');
   const examples = notes.notes.filter((note) => note.kind === 'example');
@@ -53,10 +54,17 @@ export function SentenceNotesView({ notes }: { notes: SentenceNotesBody }) {
           </ul>
         </section>
       )}
-      <p className="flex items-center gap-2 text-xs text-muted-foreground">
-        <Cpu className="size-4 shrink-0" aria-hidden="true" />
-        {t('writtenOnDevice')}
-      </p>
+      {notes.mark === undefined && (
+        <p className="flex items-center gap-2 text-xs text-muted-foreground">
+          <Cpu className="size-4 shrink-0" aria-hidden="true" />
+          {t('writtenOnDevice')}
+        </p>
+      )}
+      {notes.mark !== undefined && (
+        <div>
+          <NoteMark mark={notes.mark} move="sentence-parts" group="answers" lang={notes.lang} />
+        </div>
+      )}
     </div>
   );
 }

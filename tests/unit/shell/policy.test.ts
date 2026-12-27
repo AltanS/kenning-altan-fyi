@@ -9,7 +9,8 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { documentPolicy, shellPolicy } from '#app/lib/shell/policy';
+import { MAKER_POLICY } from '#app/lib/ai/model/gate-rpc';
+import { assetPolicy, documentPolicy, shellPolicy, WORKER_POLICY } from '#app/lib/shell/policy';
 
 const ANALYTICS = 'https://matomo.sprqvntrs.com';
 
@@ -49,6 +50,17 @@ describe('the policy of the shell', () => {
     assert.deepEqual(policy.get('base-uri'), ["'none'"]);
     assert.deepEqual(policy.get('form-action'), ["'self'"]);
     assert.deepEqual(policy.get('object-src'), ["'none'"]);
+  });
+});
+
+describe('the policy of the built files', () => {
+  it('gives the maker, and no other file, no network at all', () => {
+    assert.equal(assetPolicy('/x/build/client/assets/own-course-maker.worker-Ab_1-x.js'), MAKER_POLICY);
+    for (const other of ['packs.worker-abc.js', 'my-own-course-maker.worker-abc.js', 'own-course-maker-abc.js']) {
+      assert.equal(assetPolicy(`/x/assets/${other}`), WORKER_POLICY);
+    }
+    assert.equal(MAKER_POLICY, "default-src 'none'; script-src 'self'");
+    assert.match(WORKER_POLICY, /connect-src 'self'/u);
   });
 });
 

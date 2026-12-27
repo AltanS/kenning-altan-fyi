@@ -2,16 +2,14 @@
  * Which engine translates which pair on which tier (design/F2/FINAL.md section 4).
  * The browser engine answers first where it exists, then Bergamot.
  * Bergamot is weak for every pair that goes through English, and for English to Turkish (a tiny model).
- * The model gives a second answer for German and Turkish only, the one pair where it was measured.
  */
 import type { EngineChoice, EngineTable } from '#app/lib/ai/contracts';
 import type { PairKey } from '#app/lib/lang';
 
-const GOOD: EngineChoice = { first: ['browser', 'bergamot'], second: null, weak: [] };
-const WEAK: EngineChoice = { first: ['browser', 'bergamot'], second: null, weak: ['bergamot'] };
-const WITH_SECOND: EngineChoice = { first: ['browser', 'bergamot'], second: 'model', weak: ['bergamot'] };
+const GOOD: EngineChoice = { first: ['browser', 'bergamot'], weak: [] };
+const WEAK: EngineChoice = { first: ['browser', 'bergamot'], weak: ['bergamot'] };
 
-const NO_MODEL = {
+const EVERY_TIER = {
   'de-en': GOOD,
   'en-de': GOOD,
   'en-es': GOOD,
@@ -26,8 +24,4 @@ const NO_MODEL = {
   'tr-es': WEAK,
 } satisfies Partial<Record<PairKey, EngineChoice>>;
 
-const MODEL = { ...NO_MODEL, 'de-tr': WITH_SECOND, 'tr-de': WITH_SECOND } satisfies Partial<
-  Record<PairKey, EngineChoice>
->;
-
-export const ENGINE_TABLE: EngineTable = { a: NO_MODEL, b: NO_MODEL, c: MODEL, d: MODEL };
+export const ENGINE_TABLE: EngineTable = { a: EVERY_TIER, b: EVERY_TIER, c: EVERY_TIER, d: EVERY_TIER };

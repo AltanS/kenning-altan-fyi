@@ -1,7 +1,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 
-import type { EngineStatus, SecondAnswer, TranslationEngine, TranslationResult } from '#app/lib/ai/contracts';
+import type { EngineStatus, TranslationEngine, TranslationResult } from '#app/lib/ai/contracts';
 import { ENGINE_TABLE } from '#app/lib/ai/engine-table';
 import { createBrowserEngine } from '#app/lib/ai/translate/browser';
 import { EngineError } from '#app/lib/ai/translate/engine-error';
@@ -25,13 +25,11 @@ function fakeEngine(id: 'browser' | 'bergamot', log: string[], behaviour: Behavi
     async translate(): Promise<TranslationResult> {
       log.push(`${id} translate`);
       const text = behaviour.translate === undefined ? id : await behaviour.translate();
-      return { text, engine: id, role: 'first', weak: false, pivot: null, registerUnknown: false, ms: 1 };
+      return { text, engine: id, weak: false, pivot: null, registerUnknown: false, ms: 1 };
     },
     async release() {},
   };
 }
-
-const SAME: SecondAnswer = { state: 'same' };
 
 function setup(browser: Behaviour = {}, bergamot: Behaviour = {}) {
   const log: string[] = [];
@@ -39,7 +37,6 @@ function setup(browser: Behaviour = {}, bergamot: Behaviour = {}) {
     engines: { browser: fakeEngine('browser', log, browser), bergamot: fakeEngine('bergamot', log, bergamot) },
     table: ENGINE_TABLE,
     tier: async () => 'a',
-    second: async () => SAME,
   });
   return { translator, log };
 }
@@ -51,7 +48,7 @@ describe('translate', () => {
     assert.equal((await setup().translator.translate({ text: 'a', from: 'de', to: 'tr' })).weak, false);
     const second = setup({ status: { state: 'needs-download' } });
     const result = await second.translator.translate({ text: 'a', from: 'de', to: 'tr' });
-    assert.deepEqual([result.engine, result.weak, result.role], ['bergamot', true, 'first']);
+    assert.deepEqual([result.engine, result.weak], ['bergamot', true]);
     assert.deepEqual(second.log, ['bergamot translate']);
   });
 
@@ -96,8 +93,6 @@ describe('translate', () => {
   it('returns the same text for the same language without an engine', async () => {
     const { translator, log } = setup();
     assert.equal((await translator.translate({ text: 'a', from: 'de', to: 'de' })).text, 'a');
-    assert.deepEqual(await translator.second({ text: 'a', from: 'de', to: 'de', first: 'a' }), { state: 'absent' });
-    assert.deepEqual(await translator.second({ text: 'a', from: 'de', to: 'tr', first: 'a' }), SAME);
     assert.deepEqual(log, []);
   });
 });
@@ -188,7 +183,6 @@ describe('prepare', () => {
       },
       table: ENGINE_TABLE,
       tier: async () => 'a',
-      second: async () => SAME,
     });
     await translator.status('de', 'en');
     const done = translator.prepare('de', 'en');
