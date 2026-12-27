@@ -26,7 +26,7 @@ export const WRITER_FORM = {
  * Room for the thinking and the answer. Most answers of the real runs need a half of it. More room for the few that
  * need it all would be paid by a model that never ends: it fills what it gets. The limit of a course reserves this much.
  */
-const MAX_TOKENS = { plan: 8000, part: 32_000, solve: 8000, rule: 12_000, wrong: 6000 } as const satisfies Record<MakerStepKind, number>;
+const MAX_TOKENS = { plan: 8000, part: 32_000, solve: 8000, rule: 16_000, wrong: 6000 } as const satisfies Record<MakerStepKind, number>;
 
 /** A small writer is asked for fewer exercises, and its window is small too. Whole thousands. */
 export function maxTokensOf(kind: MakerStepKind, writer: ModelClass): number {

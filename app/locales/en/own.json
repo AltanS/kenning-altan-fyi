@@ -65,7 +65,7 @@
   "assumes": "You should know this before",
   "planFacts_one": "{{count}} part, about {{items}} exercises, mostly 1 to 4 minutes. The plan has cost {{spent}}.",
   "planFacts_other": "{{count}} parts, about {{items}} exercises, mostly 1 to 4 minutes. The plan has cost {{spent}}.",
-  "planLong": "A model that thinks for a long time can need 10 minutes and cost {{price}}.",
+  "planLong": "A model that thinks for a long time can need more than 10 minutes and cost {{price}}.",
   "planFactsFree_one": "{{count}} part, about {{items}} exercises.",
   "planFactsFree_other": "{{count}} parts, about {{items}} exercises.",
   "takes_one": "It takes about {{count}} minute.",

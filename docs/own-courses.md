@@ -94,7 +94,7 @@ The app stays local-first: our server never calls a model and never sees the wis
 
 ### A course that a small model writes
 
-The class of a model comes from the ask table, or from the learner. A small writer is asked in another form, `WRITER_FORM.small`: 11 exercises in a part and not 14, one part at a time, less room for the answer. The schema of a part, the checks by code and the second reader are the same. So a part that does not pass is left out, as with every writer.
+The class of a model comes from the ask table, or from the learner. A small writer is asked for less: 11 exercises in a part and not 14 (`EXERCISES_ASKED`), one part at a time (`WRITER_FORM`), less room for the answer. The schema of a part, the checks by code and the second reader are the same. So a part that does not pass is left out, as with every writer.
 
 - Before "go" the screen says that a small model often fails at a course, and how long it takes. The minutes come from the speed that the test of the model has measured. Without a measured speed the screen names no time.
 - It costs no money, so the limit never stops it. The form of a run bounds it: 4 parts, 2 writings, 2 rounds, 2 tries.
@@ -163,7 +163,34 @@ Prompt version 3, writer Sonnet 5.6, both readers Gemini 3.8 Flash:
 | doch, mal, ja, halt (German) | B1 | $0.84 | 3 min | 54 in 4 parts, 2 dropped | 46 | 8 |
 | por and para (Spanish) | A2 | $0.50 | 2 min | 42 in 3 parts | 42 | 0 |
 
-Version 4 says the same words to a writer that is not small.
+Versions 4 and 5 say the same words to a writer that is not small. Version 5 adds the schema to them.
+
+### One lesson by eleven other models (2026-12-27)
+
+One lesson each through OpenRouter, prompt version 5, both readers the fast model. The schema was held by the provider ("strict") in every step, except by Haiku for the part and the ruling ("json"). "Guess" is what the screen says before the start, plan and lesson together.
+
+| Writer and reader | Wish | Done | Time | Cost | Guess | Exercises | Solved blind |
+|---|---|---|---|---|---|---|---|
+| Kimi K3.2 Flash, alone | present perfect (English) | yes | 42 s | $0.014 | $0.035 | 14 | 14 |
+| Gemma 4 31B, alone | halt, eben, doch, mal (German) | yes | 2 min | $0.008 | $0.004 | 14 | 13, 1 kept against the reader |
+| Qwen 3.8 27B, alone | por and para (Spanish) | yes, one ruling cut | 2 min | $0.097 | $0.035 | 13 | 13 |
+| DeepSeek V4 Pro, V4.1 Flash | por and para (Spanish) | yes, one check cut | 3 min | $0.080 | $0.048 | 14 | 14 |
+| Claude Haiku 5.5, alone | present perfect (English) | yes, the part cut once | 4 min | $0.030 | $0.014 | 15 | 15 |
+| GLM 5.3, GLM 5.3 Flash | can and cannot (Turkish) | yes | 4 min | $0.051 | $0.049 | 12 | 10, 2 kept against the reader |
+| Mistral Large 4, Mistral 5 Flash | can and cannot (Turkish) | yes, the part cut once | 10 min | $0.153 | $0.056 | 12 | 12 |
+| Qwen 3.8 Max, Mistral 5 Flash | halt, eben, doch, mal (German) | yes, one ruling cut, and the first part did not pass | 22 min | $0.665 | $0.158 | 11 | 11 |
+
+Qwen Max ran twice. In the first run its ruling was cut at 8000 and at 16,000 tokens, and the lesson came out with 8 exercises and the note that the second look did not finish. After these runs the room for a part went from 24,000 to 32,000 tokens and for a ruling from 8000 to 16,000: Mistral Large and Qwen Max need 24,000 to 32,000 for a part, and Qwen Max 12,500 for a ruling.
+
+How long a model thinks is its own. The same lesson took 3000 tokens of Kimi and 40,000 of Haiku. So the screen says the middle, and that a model that thinks for a long time can cost five times as much, but never more than the limit.
+
+What a reading of all eight lessons finds:
+
+- The first answer of every exercise is right.
+- Mistral Large in Turkish has two faults that no check saw: "gelemeyorum" stands among the right answers, where "gelemiyorum" is meant, and its talk says "yüzabilir" against its own rule. No reader looks at the right answers after the first, or at a talk.
+- What a writer adds after a doubt is the weak place. Qwen 27B teaches that "some speakers use por for deadlines", and GLM says the same of "tutabilirsin mi?". Both are wrong.
+- Gemma calls "Schau doch hier" a mistake, and people say it.
+- The lessons of Kimi, DeepSeek and Haiku are sound. So is that of Qwen Max, for eight times the price of DeepSeek.
 
 The check of the wrong answers costs under 1 cent for a course with little thought (0.5, 0.8 and 0.4 cents), and 2 to 8 cents with medium thought, which the gossip and the por and para run still used. With little thought it found more that people do say (14 against 4).
 

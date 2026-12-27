@@ -1,5 +1,5 @@
 /**
- * What a course costs and how long it takes, from what 14 real runs with 11 writers used (2026-12-26 and 27): the middle of
+ * What a course costs and how long it takes, from what 16 real runs with 10 writers used (2026-12-26 and 27): the middle of
  * each step. A guess and no promise: how long a model thinks is its own, so the same lesson took 3,000 tokens of one
  * writer and 40,000 of another. A model whose price is unknown gives null and never 0.
  */
@@ -25,8 +25,8 @@ export const STEP_TOKENS = {
   rule: { input: 11_000, output: 4500 },
 } as const satisfies Record<string, Tokens>;
 
-/** A model that thinks for a long time costs up to three times the middle. None of the runs that ended cost more. */
-const LONG_THINKER = 3;
+/** The dearest of the real runs cost 4.7 times the middle: it thought for long, and its first part did not pass. */
+const LONG_THINKER = 5;
 /** One part with its thinking, for a window. A model at home mostly writes without much of it. */
 const PART_WINDOW = { input: 7500, output: 15_500 } as const satisfies Tokens;
 const PARTS = { course: 3, lesson: 1 } as const satisfies Record<MakerSize, number>;

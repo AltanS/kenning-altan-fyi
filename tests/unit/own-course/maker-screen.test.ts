@@ -175,21 +175,22 @@ describe('the choice of models and the limit', () => {
   });
 
   it('says what a model that thinks for long can cost, and never more than the limit', () => {
-    assert.ok(Math.abs(longUsd(0.1, 2) - 0.3) < 1e-12);
+    assert.ok(Math.abs(longUsd(0.1, 2) - 0.5) < 1e-12);
     assert.equal(longUsd(1, 2), 2);
   });
 
-  it('is near what real runs cost: the middle for one lesson, and three times that for the longest of them', () => {
-    // Dollars after the plan, runs of 2026-12-27: Sonnet 5.6 with Gemini (3 parts), DeepSeek V4 Pro, Qwen 3.8 27B, Kimi K3.2 Flash.
+  it('is near what real runs cost, and its longest is more than the dearest of them', () => {
+    // Dollars after the plan, runs of 2026-12-27: Sonnet 5.6 with Gemini (3 parts), DeepSeek V4 Pro, Qwen 3.8 27B, Kimi K3.2 Flash, Qwen 3.8 Max.
     const runs = [
       { advanced: perMillion(2, 10), fast: perMillion(0.75, 3.75), size: 'course', real: 0.5355 },
       { advanced: perMillion(0.89, 1.51), fast: perMillion(0.05, 0.24), size: 'lesson', real: 0.0663 },
       { advanced: perMillion(0.04, 1.5), fast: perMillion(0.04, 1.5), size: 'lesson', real: 0.0913 },
       { advanced: perMillion(0.3, 1.2), fast: perMillion(0.3, 1.2), size: 'lesson', real: 0.0132 },
+      { advanced: perMillion(2, 6), fast: perMillion(0.1, 0.3), size: 'lesson', real: 0.6415 },
     ] as const;
     for (const { advanced, fast, size, real } of runs) {
       const rest = guessPrice({ advanced, fast }, size)?.restUsd ?? 0;
-      assert.ok(real <= longUsd(rest, 2), `${real} is more than three times ${rest}`);
+      assert.ok(real <= longUsd(rest, 2), `${real} is more than the longest for ${rest}`);
       assert.ok(real >= rest / 3, `${real} is less than a third of ${rest}`);
     }
   });

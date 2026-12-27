@@ -68,6 +68,16 @@ describe('the run of a course', () => {
     assert.equal(course.parts[0]?.items.length, 9);
   });
 
+  it('leaves out a mistake that says nothing and that no exercise names', async () => {
+    const [person] = PART.mistakes;
+    const unnamed = { id: 'word-order', say: 'The verb stands at the end.' };
+    const { ports } = fakePorts({ ...HAPPY, 'part:1.1': { ...PART, mistakes: [person, unnamed, { id: 'x', say: 'x' }] } });
+
+    const course = await createRun(newState(), ports).make();
+
+    assert.deepEqual(course.parts[0]?.mistakes, [person, unnamed]);
+  });
+
   it('solves what the last round wrote anew, and leaves it out when it is not solved', async () => {
     const written = { ...PART, items: [translation, ...PART.items.slice(1)] };
     const replaced = (round: string) => ({ rulings: [{ id: '1.01', ruling: 'replace', because: round, item: translation }] });
