@@ -1,58 +1,19 @@
 /** The page of the gate run: the app's own model modules behind one function that run.ts calls. */
 import { detectCapability } from '#app/lib/ai/capability';
-import type { FeatureGate, LanguageModel, SentenceNote } from '#app/lib/ai/contracts';
+import type { LanguageModel } from '#app/lib/ai/contracts';
 import { getLanguageModel, getPacks } from '#app/lib/ai/device';
-import { createExplainSentence } from '#app/lib/ai/features/explain-sentence';
-import type { FeatureAnswer } from '#app/lib/ai/features/feature';
-import { createMoreExamples } from '#app/lib/ai/features/more-examples';
-import { createOpenTalk, type TalkScene, type TalkSession } from '#app/lib/ai/features/talk';
-import { createSecondAnswer } from '#app/lib/ai/features/translate';
 import { MODEL_PACKS } from '#app/lib/ai/lm/client';
-import { replySchema, requestSchema, type PageReply, type Raw } from './protocol';
+import { createHandler, plain, recording, type Outcome } from '../handle';
+import { replySchema, requestSchema, type Raw } from './protocol';
 
 const recorded: Raw[] = [];
 
-/** The same model, with every raw answer written down before a guard reads it. */
 async function recordingModel(): Promise<LanguageModel | null> {
   const model = await getLanguageModel();
-  if (model === null) return null;
-  return {
-    modelId: model.modelId,
-    runtime: model.runtime,
-    status: () => model.status(),
-    load: (opts) => model.load(opts),
-    unload: () => model.unload(),
-    async generate(request) {
-      const started = performance.now();
-      const result = await model.generate(request);
-      const ms = Math.round(performance.now() - started);
-      recorded.push({ text: result.text, finish: result.finish, ms, tokens: result.stats.tokens });
-      return result;
-    },
-  };
+  return model === null ? null : recording(model, recorded);
 }
 
-/** Every answer is shown to the blind reader, so no entry of the gate file decides anything here. */
-const unread: FeatureGate = { decide: () => 'unread' };
-const deps = { model: recordingModel, gate: unread };
-const explain = createExplainSentence(deps);
-const examples = createMoreExamples(deps);
-const openTalk = createOpenTalk(deps);
-const second = createSecondAnswer({
-  ...deps,
-  choice: async () => ({ first: ['bergamot'], second: 'model', weak: [] }),
-});
-let talk: TalkSession | null = null;
-
-type Outcome = Pick<PageReply, 'state' | 'shown' | 'failure' | 'modelId' | 'tier' | 'turn'>;
-
-const plain = (state: Outcome['state']): Outcome => ({ state, shown: null, failure: null });
-
-function fromNotes(answer: FeatureAnswer<SentenceNote[]>, render: (note: SentenceNote) => string): Outcome {
-  if (answer.state === 'refused') return { ...plain('refused'), failure: answer.failure };
-  if (answer.state !== 'ok') return plain(answer.state);
-  return { ...plain('ok'), shown: answer.value.map(render).join('\n') };
-}
+const features = createHandler({ model: recordingModel });
 
 async function requireModel(): Promise<LanguageModel> {
   const model = await getLanguageModel();
@@ -83,13 +44,6 @@ async function prepare(): Promise<Outcome> {
   return loadModel();
 }
 
-async function talkSay(text: string): Promise<Outcome> {
-  if (talk === null) throw new Error('No talk is open.');
-  const reply = await talk.say(text);
-  if (reply.state !== 'ok') return plain(reply.state);
-  return { ...plain('ok'), turn: reply.turn };
-}
-
 async function handle(input: string): Promise<Outcome> {
   const request = requestSchema.parse(JSON.parse(input));
   switch (request.kind) {
@@ -99,30 +53,8 @@ async function handle(input: string): Promise<Outcome> {
       return prepare();
     case 'load':
       return loadModel();
-    case 'sentence':
-      return fromNotes(await explain.parts(request), (note) => `${note.words.join(' ... ')} = ${note.text}`);
-    case 'examples': {
-      const phrase = { text: request.phrase, meaning: request.meaning, pattern: new RegExp(request.pattern, 'iu') };
-      const answer = await examples.examples({ lang: request.lang, phrase, own: request.own });
-      return fromNotes(answer, (note) => note.text);
-    }
-    case 'translate': {
-      const answer = await second({ text: request.text, from: request.from, to: request.to, first: '' });
-      if (answer.state === 'ok') return { ...plain('ok'), shown: answer.result.text };
-      if (answer.state === 'refused') return { ...plain('refused'), failure: answer.failure };
-      // 'same' cannot happen with an empty first answer.
-      return plain('absent');
-    }
-    case 'talk-open': {
-      const { address, ...card } = request.scene;
-      const scene: TalkScene = { ...card, partner: { address }, goals: [] };
-      talk = await openTalk(scene);
-      if (talk === null) return plain('absent');
-      const ready = await talk.prepare();
-      return plain(ready === 'ready' ? 'ok' : ready);
-    }
-    case 'talk-say':
-      return talkSay(request.text);
+    default:
+      return features(request);
   }
 }
 

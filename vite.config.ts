@@ -160,8 +160,6 @@ export default defineConfig(({ mode }) => {
     plugins: [oneLanguagePlugin(), tailwindcss(), reactRouter(), chunks.plugin, buildInfoFilePlugin(stamp)],
     define: {
       __KENNING_BUILD__: JSON.stringify(stamp.build),
-      // The raw value. `app/lib/ai/gates.ts` reads it, and there everything but "preview" means enforced.
-      __KENNING_AI_GATES__: JSON.stringify(env.AI_GATES ?? ''),
     },
     /**
      * EVERY WEB WORKER IS ONE FILE WITHOUT IMPORTS. A browser runs such a file as

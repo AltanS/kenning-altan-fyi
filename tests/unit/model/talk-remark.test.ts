@@ -38,7 +38,7 @@ describe('a remark that has nothing to do with the scene', () => {
   it('reaches the model as a note behind its line that asks for a reaction and nothing else', () => {
     const learner = 'Ich bin heute sehr müde.';
     const note = noteText({ lang: 'de', isReaction: true, near: [], refused: null });
-    const last = messagesOf({ card: bakery, state: heard(bakery, learner), note }).at(-1);
+    const last = messagesOf({ lang: 'de', lines: heard(bakery, learner).lines, notes: [note], historyTurns: 12 }).at(-1);
     assert.equal(
       last?.content,
       `${learner}\n\n(Reagiere nur auf diesen Satz, kurz und freundlich. Sag nichts aus der Liste.)`,

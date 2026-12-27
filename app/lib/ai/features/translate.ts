@@ -2,7 +2,8 @@
  * The second translation, from the language model, next to the first one and never in its place. It runs only on
  * what is already on the device: it starts no download.
  */
-import type { EngineChoice, FeatureGate, LanguageModel, SecondAnswer, SecondRequest } from '#app/lib/ai/contracts';
+import type { EngineChoice, LanguageModel, SecondAnswer, SecondRequest } from '#app/lib/ai/contracts';
+import { isUnread } from '#app/lib/ai/features/feature';
 import { checkTranslation } from '#app/lib/ai/lm/guards';
 import type { ModelRequest } from '#app/lib/ai/lm/client';
 import { ModelError } from '#app/lib/ai/lm/errors';
@@ -53,7 +54,6 @@ function comparable(text: string, lang: Lang): string {
 
 export interface SecondAnswerDeps {
   model: () => Promise<LanguageModel | null>;
-  gate: FeatureGate;
   choice: (from: Lang, to: Lang) => Promise<EngineChoice | null>;
   now?: () => number;
 }
@@ -112,8 +112,6 @@ export function createSecondAnswer(deps: SecondAnswerDeps): (request: SecondRequ
     if (choice?.second !== 'model') return { state: 'absent' };
     const model = await deps.model();
     if (model === null) return { state: 'absent' };
-    const decision = deps.gate.decide({ modelId: model.modelId, feature: 'translate', target: to, source: from });
-    if (decision === 'closed') return { state: 'absent' };
     const status = await model.status();
     if (status.state !== 'ready') return { state: 'absent' };
     request.signal?.throwIfAborted();
@@ -132,7 +130,7 @@ export function createSecondAnswer(deps: SecondAnswerDeps): (request: SecondRequ
     if (comparable(piece.text, to) === comparable(request.first, to)) return { state: 'same' };
     return {
       state: 'ok',
-      unread: decision === 'unread',
+      unread: isUnread(model.modelId, { move: 'second-translation', lang: to }),
       result: {
         text: piece.text,
         engine: 'model',
