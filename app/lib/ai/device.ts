@@ -8,16 +8,11 @@
 import { detectCapability } from '#app/lib/ai/capability';
 import type { LanguageModel, Speech, Translator } from '#app/lib/ai/contracts';
 import { ENGINE_TABLE } from '#app/lib/ai/engine-table';
-import { createExplainSentence, type ExplainSentence } from '#app/lib/ai/features/explain-sentence';
-import { createMoreExamples, type MoreExamples } from '#app/lib/ai/features/more-examples';
-import { createOpenTalk, type OpenTalk } from '#app/lib/ai/features/talk';
-import { createSecondAnswer } from '#app/lib/ai/features/translate';
 import { createLanguageModel } from '#app/lib/ai/lm/client';
 import { createSpeech } from '#app/lib/ai/speech';
 import { createBergamotEngine, spawnBergamotWorker } from '#app/lib/ai/translate/bergamot';
 import { browserTranslatorEnv, createBrowserEngine } from '#app/lib/ai/translate/browser';
 import { createTranslator } from '#app/lib/ai/translate/translator';
-import { pairKey } from '#app/lib/lang';
 import { browserPacksEnv, createPacks, type DevicePacks } from '#app/lib/packs/client';
 
 function once<Value>(make: () => Value): () => Value {
@@ -55,10 +50,6 @@ export const getTranslator: () => Translator = once(() =>
     },
     table: ENGINE_TABLE,
     tier: async () => (await detectCapability()).tier,
-    second: createSecondAnswer({
-      model: getLanguageModel,
-      choice: async (from, to) => ENGINE_TABLE[(await detectCapability()).tier][pairKey(from, to)] ?? null,
-    }),
   }),
 );
 
@@ -66,11 +57,3 @@ export const getTranslator: () => Translator = once(() =>
 export const getSpeech: () => Speech | null = once(() =>
   'speechSynthesis' in globalThis ? createSpeech(speechSynthesis, SpeechSynthesisUtterance) : null,
 );
-
-export const getExplainSentence: () => ExplainSentence = once(() => createExplainSentence({ model: getLanguageModel }));
-
-const getOpenTalk: () => OpenTalk = once(() => createOpenTalk({ model: getLanguageModel }));
-
-export const openTalk: OpenTalk = (scene) => getOpenTalk()(scene);
-
-export const getMoreExamples: () => MoreExamples = once(() => createMoreExamples({ model: getLanguageModel }));

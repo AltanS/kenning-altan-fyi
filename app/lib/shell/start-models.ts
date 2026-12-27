@@ -1,6 +1,6 @@
 /**
- * The model layer of this page. The start of the app calls `startModels` once and hands the answer to the services of
- * the tutor and of Settings. Course mode reads its models without a component, so it gets them here.
+ * The model layer of this page. app/components/model/start-ai.ts calls `startModels` once and hands the answer to the
+ * services of the tutor and of Settings. Course mode reads its models without a component, so it gets them here.
  *
  * It starts no gate, asks nobody and reads only the values of this device.
  */

@@ -320,9 +320,18 @@ describe('what the learner does with an answer', () => {
         anchor: OKUL,
         question: 'Why?',
         blocks: [{ kind: 'model', text: 'One.\nTwo.', mark: markOf(SONNET) }],
+        sources: [],
         talk: null,
       },
     ]);
+  });
+
+  it('keeps the rule cards that the model was told about', async () => {
+    const sources = [{ unitId: 'tr.a1.02' }, { unitId: 'tr.a1.05' }];
+    const { run, kept } = start({ answers: [fails({ state: 'ok', value: 'One.', mark: markOf(SONNET), sources })] });
+    await run.ask('Why?');
+    await run.keep(at(run, 'answer').id);
+    assert.deepEqual(kept[0]?.sources, sources);
   });
 
   it('says so when the store cannot write, and can be tried again', async () => {

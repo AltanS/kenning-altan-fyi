@@ -298,6 +298,7 @@ export function createAskRun({ anchor, tutor, notes, arrival, onFault }: AskRunD
         anchor: keptAnchor(anchor),
         question: kept.question,
         blocks: [{ kind: 'model', text: kept.sentences.join('\n'), mark: kept.mark }],
+        sources: kept.unitIds.map((unitId) => ({ unitId })),
         talk: null,
       });
       markKept(id, noteId);

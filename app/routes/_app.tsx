@@ -19,6 +19,7 @@ import { Outlet } from 'react-router';
 
 import { AppFrame } from '#app/components/app-frame';
 import AppWrapper from '#app/components/app-wrapper';
+import { TutorProvider } from '#app/components/model/tutor-provider';
 import { useAccountSync } from '#app/hooks/use-account-sync';
 import { useHintConfirmation } from '#app/hooks/use-hint-confirmation';
 import { appStore } from '#app/lib/shell/app-store';
@@ -55,9 +56,11 @@ export default function AppLayout() {
   }, []);
   return (
     <StoreProvider value={appStore}>
-      <AppWrapper>
-        <Outlet />
-      </AppWrapper>
+      <TutorProvider>
+        <AppWrapper>
+          <Outlet />
+        </AppWrapper>
+      </TutorProvider>
     </StoreProvider>
   );
 }
