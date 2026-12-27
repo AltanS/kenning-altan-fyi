@@ -16,7 +16,7 @@ export function startDoor(target: GateTarget): void {
   const run = createGateHost({
     emit: (event: GateEvent) => port1.postMessage(event),
     keysIn: null,
-    makeAdapter: adapterFor,
+    makeAdapter: adapterFor(target),
     send: (input, init) => fetch(input, { ...init, ...atHome }),
     whyNoAnswer: () => whyNoAnswer(target, browserFacts),
   });
