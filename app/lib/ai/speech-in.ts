@@ -65,6 +65,12 @@ export class SpeechInError extends Error {
 
 const TAGS = { de: 'de-DE', en: 'en-US', es: 'es-ES', tr: 'tr-TR' } as const satisfies Record<Lang, string>;
 
+/**
+ * So long the browser may still read the last words after stop(). Chrome 156 never says "end" when it heard nothing,
+ * and does not take abort() after stop(), so the wait is ours. The microphone is closed by then.
+ */
+const LAST_WORDS_MS = 1000;
+
 const optionsFor = (lang: Lang): PackOptions => ({ langs: [TAGS[lang]], processLocally: true });
 
 const DENIED: ReadonlySet<string> = new Set(['not-allowed', 'service-not-allowed']);
@@ -106,8 +112,21 @@ export function createSpeechIn(readApi: () => RecognitionApi | undefined = brows
 
       return new Promise((resolve, reject) => {
         let heard = '';
-        const stop = (): void => recognition.stop();
+        let isOver = false;
+        let lastWords: ReturnType<typeof setTimeout> | undefined;
+        const finish = (): void => {
+          isOver = true;
+          signal.removeEventListener('abort', stop);
+          clearTimeout(lastWords);
+          resolve(heard);
+        };
+        function stop(): void {
+          recognition.stop();
+          lastWords = setTimeout(finish, LAST_WORDS_MS);
+        }
         recognition.addEventListener('result', (event) => {
+          // The field belongs to the learner again.
+          if (isOver) return;
           heard = textOf(event);
           onPartial?.(heard);
         });
@@ -115,10 +134,7 @@ export function createSpeechIn(readApi: () => RecognitionApi | undefined = brows
           if (HARMLESS.has(error)) return;
           reject(new SpeechInError(DENIED.has(error) ? 'denied' : 'failed'));
         });
-        recognition.addEventListener('end', () => {
-          signal.removeEventListener('abort', stop);
-          resolve(heard);
-        });
+        recognition.addEventListener('end', finish);
         signal.addEventListener('abort', stop, { once: true });
         recognition.start();
       });
