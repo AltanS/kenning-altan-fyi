@@ -27,7 +27,8 @@ declare global {
 
 function permissionNameOf(place: Place): NetworkPermissionName | null {
   if (place === 'this-computer') return 'loopback-network';
-  return place === 'home-network' ? 'local-network' : null;
+  // An https name that somebody typed can lead to a computer at home, and nobody sees that before it answers.
+  return place === 'home-network' || place === 'address' ? 'local-network' : null;
 }
 
 export const BROWSER_SURROUNDINGS: Surroundings = {

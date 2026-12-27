@@ -37,6 +37,11 @@ describe('a connection that works', () => {
     assert.match(row(fakeView({ provider: 'mistral', status: ready({ models: 1 }) })).text, /Works\. 1 model\./u);
   });
 
+  it('says no number after an answer, which lists no models', () => {
+    const { text } = row(fakeView({ provider: 'mistral', status: ready({ models: 0 }) }));
+    assert.match(text, /^Mistral Works\. A test asks/u);
+  });
+
   it('shows what is left of the money, and until when', () => {
     const account = { limitUsd: 5, leftUsd: 4.12, endsAt: '2027-01-26T12:00:00Z' };
     const withEnd = row(fakeView({ provider: 'openrouter', status: ready({ account }) }));

@@ -14,7 +14,7 @@ export interface Plan {
   without: readonly OptionalField[];
 }
 
-interface Way {
+export interface Way {
   dialect: Dialect;
   /** null: no such field is sent. */
   effort: Effort | null;
@@ -44,16 +44,32 @@ export function isTooLong(question: Question): boolean {
   return contextTokens !== null && inputTokensOf(question.request) >= contextTokens;
 }
 
-/** Whether the model may think although it was told not to. */
-function mayThinkAnyway(info: ModelInfo, { dialect, effort, plan }: Way): boolean {
+/** Only a list, ours or the one of the provider, can say that a model does not think at all. */
+const KNOWS_THINKING: ReadonlySet<ModelInfo['capsFrom']> = new Set(['provider', 'bundled']);
+
+/** Whether the model may think although it was told not to. Thinking counts against the limit, so it then gets room. */
+export function mayThinkAnyway({ info, request }: Question, { dialect, effort, plan }: Way): boolean {
+  if (request.thinking !== 'off') return false;
   if (effort !== null) return effort !== 'none';
-  return dialect.effortField === null || plan.without.includes('effort') || info.capsFrom === 'default';
+  return dialect.effortField === null || plan.without.includes('effort') || !KNOWS_THINKING.has(info.capsFrom);
 }
 
-/** The most tokens to ask for: with room for thinking that nobody can switch off, and never more than the model takes. */
-export function limitOf({ info, request }: Question, way: Way): number {
+/**
+ * The room is for thinking, and a model that has thought enough would fill the rest with words. So the adapter counts
+ * the words that the learner sees and ends the answer here. Generous: no answer that fits the limit is this long, in
+ * any of our languages.
+ */
+const MOST_LETTERS_PER_TOKEN = 6;
+
+export function mostLetters(question: Question, way: Way): number {
+  return mayThinkAnyway(question, way) ? question.request.maxTokens * MOST_LETTERS_PER_TOKEN : Infinity;
+}
+
+/** The most tokens to ask for, and never more than the model takes. */
+export function limitOf(question: Question, way: Way): number {
+  const { info, request } = question;
   const { contextTokens, maxOutputTokens } = info.caps;
-  const room = request.thinking === 'off' && mayThinkAnyway(info, way) ? THINKING_ROOM : 0;
+  const room = mayThinkAnyway(question, way) ? THINKING_ROOM : 0;
   const left = contextTokens === null ? Infinity : contextTokens - inputTokensOf(request);
   return Math.max(1, Math.min(request.maxTokens + room, maxOutputTokens ?? Infinity, left));
 }

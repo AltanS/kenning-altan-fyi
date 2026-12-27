@@ -234,6 +234,10 @@
       "title": "Schriften",
       "body": "Kenning lädt diese Schriften vom eigenen Server."
     },
+    "modelPrices": {
+      "title": "Prices of AI models",
+      "body": "What Kenning says about the price and the size of an AI model comes from this open list, until the provider tells it. It is a copy that ships with the app, so a price can be out of date."
+    },
     "oldApp": {
       "title": "Wörter aus der alten App",
       "body": "Wörter, Erklärungen und Räume aus der alten App behalten ihren Text. Das alte Wörterbuch nutzte Wikidata. Einige seiner Einträge und alle Erklärungen und Räume haben Sprachmodelle geschrieben, und kein Mensch hat sie geprüft. Wenn Sie in der alten App eine Wörterbuchdatei hinzugefügt haben, stammt sie von WikDict."

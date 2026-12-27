@@ -1,26 +1,10 @@
 /** The names of connections as a learner reads them, the same in every language. Models: app/lib/ai/model/names.ts. */
 import type { Connection, Place, ProviderId } from '#app/lib/ai/model/port';
+import { PROVIDER_NAMES } from '#app/lib/ai/model/provider-names';
 import { rowOf } from '#app/lib/ai/tutor/ask-table';
 import type { Lang } from '#app/lib/lang';
 
-/** null: the device and the browser have words of the interface, and a typed address has its host. */
-const PROVIDER_NAMES = {
-  device: null,
-  browser: null,
-  ollama: 'Ollama',
-  lmstudio: 'LM Studio',
-  llamacpp: 'llama.cpp',
-  jan: 'Jan',
-  vllm: 'vLLM',
-  openrouter: 'OpenRouter',
-  anthropic: 'Anthropic',
-  openai: 'OpenAI',
-  google: 'Google',
-  mistral: 'Mistral',
-  custom: null,
-} as const satisfies Record<ProviderId, string | null>;
-
-/** "OpenRouter", "Ollama", "ai.example.org". The label where there is neither, which only the device and the browser have. */
+/** "OpenRouter", "Ollama", "ai.example.org". The screens have their own words for the device and the browser. */
 export function connectionName({ provider, baseUrl, label, place }: Pick<Connection, 'provider' | 'baseUrl' | 'label' | 'place'>): string {
   const name = PROVIDER_NAMES[provider];
   if (name !== null) return name;

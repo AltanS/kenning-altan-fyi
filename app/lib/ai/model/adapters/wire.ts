@@ -30,7 +30,7 @@ import { readEvents } from '../sse';
 import type { Surroundings } from '../surroundings';
 import { createThoughtFilter, withoutThoughts } from '../thoughts';
 import { CHAT_COMPLETIONS } from './chat';
-import { effortFor, isTooLong, lighter, limitOf, type Plan, type Question } from './plan';
+import { effortFor, isTooLong, lighter, limitOf, mostLetters, type Plan, type Question, type Way } from './plan';
 import { NOTHING, type Piece, type WireProtocol } from './protocol';
 
 export interface WireInput {
@@ -173,13 +173,19 @@ export function createWireAdapter({ send, dialect, place, baseUrl, readKey, surr
     if (signal?.aborted === true) return 'stopped';
     if (isOffline()) return 'offline';
     const permission = await surroundings.permission(place);
-    if (permission === 'prompt') return 'permission-needed';
+    // At a typed address nobody knows whether the browser had a question at all.
+    if (permission === 'prompt' && isFree) return 'permission-needed';
     if (permission === 'denied') return 'permission-denied';
     return 'unreachable';
   }
 
+  /** null: none. While the browser asks the learner the request waits, and a limit would answer before they do. */
+  async function limitOfRead(): Promise<AbortSignal | null> {
+    return (await surroundings.permission(place)) === 'prompt' ? null : AbortSignal.timeout(LIST_WAIT_MS);
+  }
+
   async function read(path: string): Promise<Reading> {
-    const signal = AbortSignal.timeout(LIST_WAIT_MS);
+    const signal = await limitOfRead();
     try {
       const response = await reach(path, { headers: headersWithKey(), signal });
       if (response.ok) return { ok: true, text: await textOf(response) };
@@ -201,8 +207,12 @@ export function createWireAdapter({ send, dialect, place, baseUrl, readKey, surr
     return failure(dialect.errorsReadable ? 'unreachable' : 'opaque', { mayHaveRun: true });
   }
 
-  function post({ info, request }: Question, { plan, isStream }: { plan: Plan; isStream: boolean }): Promise<Response> {
-    const effort = plan.without.includes('effort') ? null : effortFor(request.thinking, info.caps.effort);
+  function wayOf({ info, request }: Question, plan: Plan): Way {
+    return { dialect, plan, effort: plan.without.includes('effort') ? null : effortFor(request.thinking, info.caps.effort) };
+  }
+
+  function post({ info, request }: Question, { way, isStream }: { way: Way; isStream: boolean }): Promise<Response> {
+    const { plan, effort } = way;
     // A local server holds the model to the schema by a grammar and does not show it the schema.
     const needsWords = request.json !== undefined && (plan.level !== 'strict' || isFree);
     const body = protocol.bodyOf({
@@ -212,7 +222,7 @@ export function createWireAdapter({ send, dialect, place, baseUrl, readKey, surr
       level: plan.level,
       system: needsWords && request.json !== undefined ? systemWithSchema(request.system, request.json) : request.system,
       effort,
-      maxTokens: limitOf({ info, request }, { dialect, effort, plan }),
+      maxTokens: limitOf({ info, request }, way),
       temperature: plan.without.includes('temperature') ? null : (request.temperature ?? null),
       isStream,
       asksUsage: !plan.without.includes('usage'),
@@ -222,13 +232,18 @@ export function createWireAdapter({ send, dialect, place, baseUrl, readKey, surr
     return reach(askPath ?? '', { method: 'POST', headers, body: JSON.stringify(body), signal: request.signal ?? null });
   }
 
-  async function listen({ info, request }: Question, { response, plan, startedAt }: { response: Response; plan: Plan; startedAt: number }): Promise<AskResult> {
+  async function listen(question: Question, { response, way, startedAt }: { response: Response; way: Way; startedAt: number }): Promise<AskResult> {
+    const { info, request } = question;
+    const most = mostLetters(question, way);
     const filter = createThoughtFilter();
     let heard: Piece = NOTHING;
     let firstAt: number | null = null;
     let shown = '';
+    let isCut = false;
 
-    function show(words: string): void {
+    function show(all: string): void {
+      const words = all.slice(0, most - shown.length);
+      isCut ||= words.length < all.length;
       if (words === '') return;
       firstAt ??= surroundings.now();
       shown += words;
@@ -240,7 +255,7 @@ export function createWireAdapter({ send, dialect, place, baseUrl, readKey, surr
       if (piece === null) return failure('failed', { mayHaveRun: !isFree });
       heard = added(heard, piece);
       show(filter.push(piece.words));
-      if (piece.isEnd || piece.complaint !== null) break;
+      if (piece.isEnd || piece.complaint !== null || isCut) break;
     }
     show(filter.end());
 
@@ -251,7 +266,7 @@ export function createWireAdapter({ send, dialect, place, baseUrl, readKey, surr
       return failure(problem, { usage, retryAfterMs: hasWorked ? null : (heard.complaint?.retryAfterMs ?? null), mayHaveRun: hasWorked && !isFree });
     }
     if (heard.finish === 'refused') return failure('refused', { usage });
-    const hasEnd = heard.finish !== null || heard.isEnd;
+    const hasEnd = heard.finish !== null || heard.isEnd || isCut;
     if (!hasEnd && isStreamed(response)) throw new LostAnswer('The answer has no end.');
     // A body of status 200 that is no answer at all.
     if (!hasEnd && heard.words === '') return failure('failed', { usage });
@@ -261,9 +276,9 @@ export function createWireAdapter({ send, dialect, place, baseUrl, readKey, surr
     return {
       ok: true,
       text: request.json === undefined ? text : withoutFence(text),
-      finish: heard.finish === 'length' ? 'length' : 'stop',
+      finish: heard.finish === 'length' || isCut ? 'length' : 'stop',
       usage,
-      schemaLevel: plan.level,
+      schemaLevel: way.plan.level,
       model: heard.model ?? info.id,
       ms: { first: firstAt === null ? total : firstAt - startedAt, total },
     };
@@ -271,13 +286,16 @@ export function createWireAdapter({ send, dialect, place, baseUrl, readKey, surr
 
   async function once(question: Question, plan: Plan): Promise<Try> {
     const { info, request } = question;
-    const isStream = request.onDelta !== undefined && info.caps.canStream && (request.json === undefined || info.caps.canStreamWithSchema);
+    const way = wayOf(question, plan);
+    // Also where nobody listens, when there is room for thinking: only a stream can be ended once the words are enough.
+    const wantsStream = request.onDelta !== undefined || mostLetters(question, way) < Infinity;
+    const isStream = wantsStream && info.caps.canStream && (request.json === undefined || info.caps.canStreamWithSchema);
     const startedAt = surroundings.now();
     try {
-      const response = await post(question, { plan, isStream }).catch((error: Error) => {
+      const response = await post(question, { way, isStream }).catch((error: Error) => {
         throw new LostAnswer('No answer came.', { cause: error });
       });
-      if (response.ok) return { result: await listen(question, { response, plan, startedAt }), complaint: null };
+      if (response.ok) return { result: await listen(question, { response, way, startedAt }), complaint: null };
       const complaint = await readComplaint(response);
       return { result: failure(problemOf(complaint, dialect), { retryAfterMs: complaint.retryAfterMs }), complaint };
     } catch (error) {

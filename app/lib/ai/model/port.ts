@@ -90,7 +90,7 @@ export type Roles = Record<Role, ModelRef | null>;
 /**
  * What a screen shows for one connection.
  * 'unchecked': not since the page was opened. `since`: when the last check was, ms since 1970. null: never, or not known.
- * 'ready': `models` is how many models the check has listed.
+ * 'ready': `models` is how many models the last check has listed. 0: it answers, and nobody has read the list yet.
  * 'needs-key': the key was only in memory and the tab is new, or the provider ended the key.
  */
 export type ConnectionState =

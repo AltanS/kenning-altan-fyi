@@ -39,7 +39,8 @@ type Ready = Extract<ConnectionState, { state: 'ready' }>;
 
 function readyLine(connection: Named, { account, models }: Ready, { money, day }: StateContext): StateLine {
   const actions: RowAction[] = ['test', 'disconnect'];
-  const works: Words = { key: 'state.works', values: { count: models } };
+  // An answer to a question says that it works, and not how many models there are.
+  const works: Words = models === 0 ? { key: 'state.ready' } : { key: 'state.works', values: { count: models } };
   if (account === null) return calm(works, actions);
   const { limitUsd, leftUsd, endsAt } = account;
   if (limitUsd === null) return warning({ key: 'state.noLimit' }, [again(connection), ...actions]);
