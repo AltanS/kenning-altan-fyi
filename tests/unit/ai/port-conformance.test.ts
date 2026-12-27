@@ -223,6 +223,8 @@ describe('a question that loses its answer', () => {
     assert.deepEqual(await problemAt({ provider: 'openrouter', around: { isOnline: () => false } }), { problem: 'offline', mayHaveRun: false });
     assert.deepEqual(await problemAt({ provider: 'ollama', around: { permission: () => Promise.resolve('prompt') } }), { problem: 'permission-needed', mayHaveRun: false });
     assert.deepEqual(await problemAt({ provider: 'ollama', around: { permission: () => Promise.resolve('denied') } }), { problem: 'permission-denied', mayHaveRun: false });
+    // At a typed address the permission says "prompt" also when the host is a public one, so it explains nothing.
+    assert.deepEqual(await problemAt({ provider: 'custom', around: { permission: () => Promise.resolve('prompt') } }), { problem: 'unreachable', mayHaveRun: true });
     // A computer without the internet still reaches the server on it.
     const local = benchOf({ provider: 'ollama', around: { isOnline: () => false } });
     assert.equal((await local.adapter.ask({ info: local.info('plain'), request: PLAIN })).ok, true);
@@ -307,6 +309,24 @@ describe('what is sent', () => {
     assert.equal(await limitWith({ effort: [] }, 'custom'), 500 + THINKING_ROOM);
   });
 
+  it('gives the room to the thinking only: the words end at the limit of the caller, as a stream and as a whole', async () => {
+    const answerWith = async ({ effort, maxTokens, onDelta }: { effort: ModelInfo['caps']['effort']; maxTokens: number; onDelta?: (words: string) => void }) => {
+      const { adapter, fake, info } = benchOf({ provider: 'openrouter' });
+      const model = info('plain');
+      const result = await adapter.ask({ info: { ...model, caps: { ...model.caps, effort } }, request: { ...PLAIN, maxTokens, onDelta } });
+      assert.ok(result.ok);
+      return { text: result.text, finish: result.finish, isStream: lastBody(fake)['stream'] === true, usd: result.usage.usdFrom };
+    };
+    // Two tokens are twelve letters at most. Nobody listens, and it still streams, because only a stream can be ended.
+    assert.deepEqual(await answerWith({ effort: ['low'], maxTokens: 2 }), { text: SAID.slice(0, 12), finish: 'length', isStream: true, usd: 'unknown' });
+    const pieces: string[] = [];
+    await answerWith({ effort: ['low'], maxTokens: 2, onDelta: (words) => pieces.push(words) });
+    assert.equal(pieces.join(''), SAID.slice(0, 12));
+    assert.equal((await answerWith({ effort: ['low'], maxTokens: 500 })).text, SAID);
+    // Where thinking is off, the provider keeps to the limit, and there is a bill for the whole answer.
+    assert.deepEqual(await answerWith({ effort: ['none', 'low'], maxTokens: 2 }), { text: SAID, finish: 'stop', isStream: false, usd: 'computed' });
+  });
+
   it('is nothing when the text cannot fit', async () => {
     const { adapter, fake, info } = benchOf({ provider: 'openrouter' });
     const model = info('plain');
@@ -366,6 +386,20 @@ describe('the check of a connection', () => {
     assert.equal(check.models[0]?.name, 'plain');
     assert.equal(check.models[0]?.caps.contextTokens, 8192);
     assert.equal(check.models[0]?.priceFrom, 'free');
+  });
+
+  it('waits as long as the learner reads the question of the browser, and else no longer than it has to', async () => {
+    const limitWith = async (provider: ProviderId, state: 'prompt' | 'granted') => {
+      let signal: AbortSignal | null | undefined;
+      const send: typeof fetch = (_input, init) => {
+        signal = init?.signal;
+        return Promise.resolve(Response.json({ data: [] }));
+      };
+      await checkOf({ provider, send, around: { permission: () => Promise.resolve(state) } });
+      return signal ?? null;
+    };
+    assert.deepEqual([await limitWith('ollama', 'prompt'), await limitWith('custom', 'prompt')], [null, null]);
+    assert.ok((await limitWith('ollama', 'granted')) !== null);
   });
 
   it('says unreachable for an address where nothing speaks this protocol', async () => {
