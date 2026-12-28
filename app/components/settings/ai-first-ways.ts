@@ -1,6 +1,7 @@
 /** Which ways lead a learner without a tutor to their first answer, the best one first. Pure. */
 import { DEVICE_MODELS, type DeviceModel } from '#app/lib/ai/lm/device-models';
 import type { ConnectionView, ModelRef } from '#app/lib/ai/model/port';
+import { isPrimaryCloud } from './ai-connection-state';
 import type { AiState } from './use-ai-state';
 import type { AiDevice } from './use-ai-device';
 
@@ -8,6 +9,7 @@ export type FirstWay =
   /** An account that writes courses already: one tap. */
   | { kind: 'have'; ref: ModelRef; connection: ConnectionView }
   | { kind: 'device'; model: DeviceModel }
+  /** An account at OpenRouter or at Mistral. */
   | { kind: 'account' }
   | { kind: 'own' };
 
@@ -31,7 +33,8 @@ function deviceWay({ rows }: Pick<AiDevice, 'rows'>): FirstWay[] {
 
 export function firstWays(state: AiState, device: Pick<AiDevice, 'rows'>): FirstWay[] {
   const have = haveWay(state);
-  const isSignedIn = state.connections.some((one) => one.provider === 'openrouter' && !isBroken(one));
-  const account: FirstWay[] = isSignedIn ? [] : [{ kind: 'account' }];
+  // The models of an account that is there already are behind "own", so nobody needs a second one.
+  const hasAccount = state.connections.some((one) => isPrimaryCloud(one) && !isBroken(one));
+  const account: FirstWay[] = hasAccount ? [] : [{ kind: 'account' }];
   return [...have, ...deviceWay(device), ...(have.length > 0 ? [] : account), { kind: 'own' }];
 }

@@ -9,11 +9,11 @@ import type { Tutor } from '#app/lib/ai/tutor/contracts';
 import type { DeviceModel } from '#app/lib/ai/lm/device-models';
 import type { Lang } from '#app/lib/lang';
 import { useMoney } from '#app/components/own-course/use-format';
-import { cn } from '#app/lib/utils';
 import type { FirstWay } from './ai-first-ways';
 import { connectionName } from './ai-names';
-import { StepRow, WideButton } from './ai-parts';
+import { StepRow, WayCard, WideButton } from './ai-parts';
 import { modelPrice } from './ai-prices';
+import { ProviderWays } from './ai-provider-ways';
 import { per100, useAiText } from './use-ai-text';
 
 export interface FirstWaysProps {
@@ -29,26 +29,13 @@ export interface FirstWaysProps {
   onUse: (ref: ModelRef) => void;
   onDownload: (model: DeviceModel) => void;
   onSignIn: () => void;
+  onMistral: () => void;
   onOwn: () => void;
   onClose: () => void;
 }
 
-function Way({ title, lines, isMain, children }: { title: string; lines: readonly string[]; isMain: boolean; children: ReactNode }) {
-  return (
-    <section className={cn('mt-3 rounded-xl border bg-card p-4 shadow-xs', isMain && 'border-border-strong')}>
-      <p className="font-semibold">{title}</p>
-      {lines.map((line, at) => (
-        <p key={line} className={cn('mt-1 text-sm', at > 0 && 'text-muted-foreground')}>
-          {line}
-        </p>
-      ))}
-      <div className="mt-3">{children}</div>
-    </section>
-  );
-}
-
 export function FirstWays(props: FirstWaysProps) {
-  const { ways, haveInfo, lang, infoOf, isLeaving, hasQuestion, onUse, onDownload, onSignIn, onOwn, onClose } = props;
+  const { ways, haveInfo, lang, infoOf, isLeaving, hasQuestion, onUse, onDownload, onSignIn, onMistral, onOwn, onClose } = props;
   const { t } = useTranslation('ai');
   const text = useAiText();
   const money = useMoney();
@@ -72,40 +59,34 @@ export function FirstWays(props: FirstWaysProps) {
     switch (way.kind) {
       case 'have':
         return (
-          <Way key={way.kind} title={t('first.have', { provider: connectionName(way.connection) })} lines={[haveBody(way)]} isMain={isMain}>
+          <WayCard key={way.kind} title={t('first.have', { provider: connectionName(way.connection) })} lines={[haveBody(way)]} isMain={isMain}>
             <WideButton variant={variant} onClick={() => onUse(way.ref)}>
               {t('first.haveGet')}
             </WideButton>
-          </Way>
+          </WayCard>
         );
       case 'device': {
         const size = text.size(way.model.bytes);
         const lines = [t('first.deviceBody', { size }), t('first.deviceGood') + ' ' + weakness(way.model)];
         return (
-          <Way key={way.kind} title={t('first.device')} lines={lines} isMain={isMain}>
+          <WayCard key={way.kind} title={t('first.device')} lines={lines} isMain={isMain}>
             <WideButton variant={variant} onClick={() => onDownload(way.model)}>
               {t('first.deviceGet', { size })}
             </WideButton>
-          </Way>
+          </WayCard>
         );
       }
       case 'account':
-        return (
-          <Way key={way.kind} title={t('first.account')} lines={[t('first.accountBody')]} isMain={isMain}>
-            <WideButton variant={variant} pending={isLeaving} onClick={onSignIn}>
-              {t('first.accountGet')}
-            </WideButton>
-          </Way>
-        );
+        return <ProviderWays key={way.kind} isMain={isMain} isLeaving={isLeaving} onSignIn={onSignIn} onMistral={onMistral} />;
       case 'own':
-        return <StepRow key={way.kind} title={t('first.own')} note={t('first.ownBody')} onOpen={onOwn} />;
+        return <StepRow key={way.kind} className="mt-0" title={t('first.own')} note={t('first.ownBody')} onOpen={onOwn} />;
     }
   };
 
   return (
     <>
       <p className="-mt-2 mb-4 text-sm text-muted-foreground">{t('first.body')}</p>
-      {ways.map(draw)}
+      <div className="grid gap-3">{ways.map(draw)}</div>
       <div className="mt-3 flex flex-wrap items-center gap-x-5">
         <QuietButton onClick={onClose}>{t('first.notNow')}</QuietButton>
         {hasQuestion && <span className="text-xs text-muted-foreground">{t('first.stays')}</span>}

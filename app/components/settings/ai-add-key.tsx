@@ -75,13 +75,15 @@ export interface AddKeyProps {
   stay: boolean;
   /** The connection that needs its key again. */
   again: ConnectionView | null;
+  /** Left out: the one of `again`, else the first of the list. */
+  initialProvider?: KeyProvider;
   onBack: (() => void) | null;
   onConnected: (connected: Connected) => void;
 }
 
-export function AddKey({ connections, stay, again, onBack, onConnected }: AddKeyProps) {
+export function AddKey({ connections, stay, again, initialProvider, onBack, onConnected }: AddKeyProps) {
   const { t } = useTranslation('ai');
-  const [provider, setProvider] = useState<KeyProvider>(() => (again === null ? null : keyProvider(again)) ?? 'anthropic');
+  const [provider, setProvider] = useState<KeyProvider>(() => initialProvider ?? (again === null ? null : keyProvider(again)) ?? 'mistral');
   const { attempt, run, reset } = useAttempt(onConnected);
   const field = useRef<HTMLInputElement>(null);
   const fieldId = useId();

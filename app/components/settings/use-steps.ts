@@ -3,7 +3,7 @@ import { useState } from 'react';
 
 import { ROLES } from '#app/components/model/device-files';
 import type { ConnectionView, Role, Roles } from '#app/lib/ai/model/port';
-import { keyProvider } from './ai-connection-state';
+import { keyProvider, type KeyProvider } from './ai-connection-state';
 
 export type AiStep =
   /** "Who should answer your questions?" */
@@ -12,7 +12,8 @@ export type AiStep =
   | { at: 'role'; role: Role; fresh: string | null }
   | { at: 'ways' }
   /** `again`: a connection that is there and needs its key, its setting or its address once more. */
-  | { at: 'key'; again: ConnectionView | null }
+  /** `initialProvider`: whose key the form asks for at first. */
+  | { at: 'key'; again: ConnectionView | null; initialProvider?: KeyProvider }
   | { at: 'local'; again: ConnectionView | null }
   | { at: 'address'; again: ConnectionView | null };
 
@@ -21,8 +22,8 @@ export interface Steps {
   /** The last one stays while the sheet goes away. null: nothing was opened yet. */
   step: AiStep | null;
   stack: readonly AiStep[];
-  /** Starts at this step. */
-  open: (step: AiStep) => void;
+  /** Starts at the last of these steps. The ones before it are behind its "All ways". */
+  open: (...steps: AiStep[]) => void;
   /** Goes on to this step, and opens the sheet when it is closed. */
   push: (step: AiStep) => void;
   /** null: nothing is behind this step. */
@@ -41,12 +42,15 @@ export function useSteps(): Steps {
     isOpen,
     stack,
     step: stack.at(-1) ?? null,
-    open: (step) => show([step]),
+    open: (...steps) => show(steps),
     push: (step) => show(isOpen ? [...stack, step] : [step]),
     back: stack.length > 1 ? () => setStack(stack.slice(0, -1)) : null,
     close: () => setIsOpen(false),
   };
 }
+
+/** Straight to the form for a key of Mistral. */
+export const MISTRAL_KEY: AiStep = { at: 'key', again: null, initialProvider: 'mistral' };
 
 /** The step in which a connection gets what it lacks. */
 export function stepAgain(connection: ConnectionView): AiStep {

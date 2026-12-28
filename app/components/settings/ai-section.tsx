@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Plus } from 'lucide-react';
 
 import { ROLES } from '#app/components/model/device-files';
+import { QuietButton } from '#app/components/model/quiet-button';
 import { useMoney } from '#app/components/own-course/use-format';
 import { Button } from '#app/components/ui/button';
 import type { ConnectionView, ModelInfo, Role } from '#app/lib/ai/model/port';
@@ -15,6 +16,7 @@ import { DeviceRows } from './ai-device-rows';
 import { DisconnectDialog } from './ai-disconnect-dialog';
 import { modelKey, modelOptions } from './ai-models';
 import { elsewhere } from './ai-places';
+import { ProviderWays } from './ai-provider-ways';
 import { RoleRow } from './ai-role-row';
 import type { AiServices } from './ai-services';
 import { AiSheets, useSignIn, type AiView } from './ai-sheets';
@@ -23,7 +25,7 @@ import { useAiDevice, type AiDevice } from './use-ai-device';
 import { useAiState, useModelInfos, useModelLists, type AiState } from './use-ai-state';
 import { useAiText } from './use-ai-text';
 import { useAiValues, useSave } from './use-ai-values';
-import { stepAgain, useSteps, type Steps } from './use-steps';
+import { MISTRAL_KEY, stepAgain, useSteps, type Steps } from './use-steps';
 
 export function AiSection({ ai }: { ai: AiServices | null }) {
   const { t } = useTranslation('ai');
@@ -44,7 +46,7 @@ function Loaded({ ai }: { ai: AiServices }) {
 }
 
 /**
- * The learner has made no connection, has no file and uses nothing: then the section is one paragraph and one button.
+ * The learner has made no connection, has no file and uses nothing: then the section is one paragraph and the ways to a model.
  * The browser can stand in the list without any of that.
  */
 export function isNothingHere({ state, device }: { state: AiState; device: Pick<AiDevice, 'rows'> }): boolean {
@@ -59,9 +61,17 @@ function Body(view: AiView) {
   const { connections } = view.ai;
   // A model on its way has its bar in the list, also when nothing else is there yet.
   const load = useBrowserLoad(view.ai);
+  // The card says that the model will answer questions, so whoever begins there has come for a tutor too.
+  const { isLeaving, signIn } = useSignIn({ ai: view.ai, stay: view.values.stay, forTutor: true });
+  // The connection is in the list before the page is left. Its button stays until then, and says that something happens.
+  const isEmpty = isLeaving || (isNothingHere(view) && load === null);
   return (
     <>
-      {isNothingHere(view) && load === null ? <Nothing {...view} steps={steps} /> : <Something {...view} steps={steps} onDisconnect={setLeaving} />}
+      {isEmpty ? (
+        <Nothing ai={view.ai} device={view.device} steps={steps} isLeaving={isLeaving} onSignIn={() => void signIn()} />
+      ) : (
+        <Something {...view} steps={steps} onDisconnect={setLeaving} />
+      )}
       <AiSheets {...view} steps={steps} hasQuestion={false} onDisconnect={setLeaving} />
       <DisconnectDialog
         connection={leaving}
@@ -76,17 +86,25 @@ function Body(view: AiView) {
   );
 }
 
-function Nothing({ ai, device, steps }: AiView & { steps: Steps }) {
+export interface NothingProps extends Pick<AiView, 'ai' | 'device'> {
+  steps: Pick<Steps, 'open'>;
+  isLeaving: boolean;
+  onSignIn: () => void;
+}
+
+/** Behind the form for a key stands the sheet with all ways, so "back" leads there. */
+export function Nothing({ ai, device, steps, isLeaving, onSignIn }: NothingProps) {
   const { t } = useTranslation('ai');
   // The sheet offers a computer its file. A phone gets one only as a try, and that stands here.
   const tries = device.rows.filter((row) => row.kind === 'offer' && row.offer === 'try-phone');
   return (
     <SettingsGroup>
       <div className="py-4">
-        <p className="max-w-[60ch] text-sm">{t('none')}</p>
-        <Button type="button" className="mt-4 h-11 px-4" onClick={() => steps.open({ at: 'first' })}>
-          {t('noneAction')}
-        </Button>
+        <p className="mb-4 max-w-[60ch] text-sm">{t('none')}</p>
+        <ProviderWays isMain isWide isLeaving={isLeaving} onSignIn={onSignIn} onMistral={() => steps.open({ at: 'first' }, MISTRAL_KEY)} />
+        <QuietButton className="mt-2 h-auto min-h-11 max-w-full py-2 text-left whitespace-normal" onClick={() => steps.open({ at: 'first' })}>
+          {t('noneMore')}
+        </QuietButton>
       </div>
       {tries.length > 0 && (
         <ul>

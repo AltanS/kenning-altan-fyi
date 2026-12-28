@@ -49,6 +49,21 @@ export function BackRow({ label, onBack }: { label?: string; onBack: () => void 
   );
 }
 
+/** One way to a model, with the button that takes it. Cards beside each other have their buttons on one line. */
+export function WayCard({ title, lines, isMain, children }: { title: string; lines: readonly string[]; isMain: boolean; children: ReactNode }) {
+  return (
+    <section className={cn('flex flex-col rounded-xl border bg-card p-4 shadow-xs', isMain && 'border-border-strong')}>
+      <p className="font-semibold">{title}</p>
+      {lines.map((line, at) => (
+        <p key={line} className={cn('mt-1 text-sm', at > 0 && 'text-muted-foreground')}>
+          {line}
+        </p>
+      ))}
+      <div className="mt-auto pt-3">{children}</div>
+    </section>
+  );
+}
+
 /** A card that opens the next step. It is no link. */
 export function StepRow({ title, note, className, onOpen }: { title: string; note: string; className?: string; onOpen: () => void }) {
   return (

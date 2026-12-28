@@ -17,7 +17,7 @@ import { useMoney } from './use-format';
 const WAY_BUTTON = 'h-11 w-full px-4 sm:max-lg:w-48';
 
 /** In the narrow column of a wide screen the button stands below, as on a phone. */
-function Way({ icon: Icon, title, body, children }: { icon: LucideIcon; title: string; body: string | null; children: ReactNode }) {
+function Way({ icon: Icon, title, body, children }: { icon: LucideIcon; title: string; body: string; children: ReactNode }) {
   return (
     <div className="grid gap-x-6 gap-y-3 p-4 sm:max-lg:grid-cols-[1fr_auto] sm:max-lg:items-center">
       <div className="flex min-w-0 gap-3">
@@ -26,7 +26,7 @@ function Way({ icon: Icon, title, body, children }: { icon: LucideIcon; title: s
         </span>
         <div className="min-w-0">
           <h3 className="font-semibold">{title}</h3>
-          {body !== null && <p className="mt-0.5 text-sm text-muted-foreground tabular-nums">{body}</p>}
+          <p className="mt-0.5 text-sm text-muted-foreground tabular-nums">{body}</p>
         </div>
       </div>
       {children}
@@ -44,11 +44,12 @@ export function WhoWrites({ isKeyGone, onPaste }: WhoWritesProps) {
   const { t } = useTranslation('own');
   const money = useMoney();
   const courseUsd = suggestedCourseUsd();
+  const price = courseUsd === null ? '' : ' ' + t('wayAccountPrice', { price: money(courseUsd) });
   return (
     <>
       <Panel title={t('waysTitle')} note={t('waysBody')}>
         <div className="divide-y">
-          <Way icon={Sparkles} title={t('wayAccount')} body={courseUsd === null ? null : t('wayAccountBody', { price: money(courseUsd) })}>
+          <Way icon={Sparkles} title={t('wayAccount')} body={t('wayAccountBody') + price}>
             <Button asChild className={WAY_BUTTON}>
               <Link to={MODELS_PATH}>{t(isKeyGone ? 'connectAgain' : 'connectModel')}</Link>
             </Button>

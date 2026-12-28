@@ -1,5 +1,6 @@
 /** Every state of a connection as one sentence and what can be done about it. Pure, so that one table tests them all. */
 import type { AiProblem, Connection, ConnectionState } from '#app/lib/ai/model/port';
+import { explainLangOf } from '#app/lib/page/app-lang';
 import { connectionName, providerName } from './ai-names';
 
 export type RowAction = 'check' | 'test' | 'disconnect' | 'typeKey' | 'signIn' | 'pay' | 'allow' | 'setting';
@@ -153,7 +154,23 @@ export const PAY_ADDRESSES = {
   mistral: 'https://console.mistral.ai',
 } as const satisfies Record<KeyProvider, string>;
 
-export const KEY_PROVIDERS: readonly KeyProvider[] = ['anthropic', 'openai', 'google', 'mistral', 'openrouter'];
+/** The two that we suggest first. A browser reaches both by itself, so neither needs an account at Kenning. */
+export type PrimaryProvider = Extract<KeyProvider, 'openrouter' | 'mistral'>;
+
+/**
+ * Which of the two stands first. Mistral runs its models in the EU, and a reader of German is more likely to look for
+ * that. The language of the app says nothing about where somebody lives, so this is an order and no promise.
+ */
+export function primaryCloudProviders(uiLanguage: string): readonly PrimaryProvider[] {
+  return explainLangOf(uiLanguage) === 'de' ? ['mistral', 'openrouter'] : ['openrouter', 'mistral'];
+}
+
+export function isPrimaryCloud({ provider }: Pick<Connection, 'provider'>): boolean {
+  return provider === 'openrouter' || provider === 'mistral';
+}
+
+/** As the list of the key form shows them. */
+export const KEY_PROVIDERS: readonly KeyProvider[] = ['mistral', 'openrouter', 'anthropic', 'openai', 'google'];
 
 export function keyProvider(connection: Pick<Connection, 'provider'>): KeyProvider | null {
   return KEY_PROVIDERS.find((provider) => provider === connection.provider) ?? null;

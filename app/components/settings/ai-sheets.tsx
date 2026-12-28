@@ -9,7 +9,7 @@ import { AddAddress } from './ai-add-address';
 import { AddKey } from './ai-add-key';
 import { AddLocal } from './ai-add-local';
 import { AddWays } from './ai-add';
-import { leaveForSignIn, setFirstRoles, type Connected } from './ai-connect';
+import { firstModelsOf, leaveForSignIn, setFirstRoles, type Connected } from './ai-connect';
 import type { ConnectionSteps } from './ai-connection-row';
 import { FirstWays } from './ai-first';
 import { firstWays } from './ai-first-ways';
@@ -21,13 +21,13 @@ import type { AiServices } from './ai-services';
 import type { AiDevice } from './use-ai-device';
 import { useModelInfos, type AiState, type ModelLists } from './use-ai-state';
 import { useSave, type AiValues } from './use-ai-values';
-import { isForTutor, roleFor, stepAgain, type AiStep, type Steps } from './use-steps';
+import { isForTutor, MISTRAL_KEY, roleFor, stepAgain, type AiStep, type Steps } from './use-steps';
 import { modelKey } from './ai-models';
 
 const TITLES = {
   first: 'first.title',
   ways: 'add.title',
-  key: 'add.key',
+  key: 'key.title',
   local: 'add.local',
   address: 'add.address',
 } as const satisfies Record<Exclude<AiStep['at'], 'role'>, string>;
@@ -110,12 +110,14 @@ function StepBody({ step, steps, hasQuestion, onDisconnect, ...view }: AiSheetsP
     onDisconnect,
   };
 
-  async function goOn({ connection, check }: Connected): Promise<void> {
+  async function goOn(connected: Connected): Promise<void> {
+    const { connection, check } = connected;
     lists.keep(connection.id, check);
     // It was only repaired. Its roles are what they were.
     const [begin] = stack;
     if (begin !== undefined && 'again' in begin && begin.again !== null) return close();
-    if (connection.provider === 'openrouter') await setFirstRoles(connections, { connectionId: connection.id, isForTutor: forTutor });
+    const models = firstModelsOf(connected);
+    if (models !== null) await setFirstRoles(connections, { connectionId: connection.id, isForTutor: forTutor, models });
     const roles = await connections.roles();
     const role = roleFor(stack, roles);
     if (role === null || (stack.length > 0 && roles[role]?.connectionId === connection.id)) return close();
@@ -134,12 +136,22 @@ function StepBody({ step, steps, hasQuestion, onDisconnect, ...view }: AiSheetsP
           isPhone={device.isPhone}
           isLeaving={isLeaving}
           onSignIn={() => void signIn()}
+          onMistral={() => push(MISTRAL_KEY)}
           onOpen={(at) => push({ at, again: null })}
           onBack={back}
         />
       );
     case 'key':
-      return <AddKey connections={connections} stay={stay} again={step.again} onBack={back} onConnected={onConnected} />;
+      return (
+        <AddKey
+          connections={connections}
+          stay={stay}
+          again={step.again}
+          initialProvider={step.initialProvider}
+          onBack={back}
+          onConnected={onConnected}
+        />
+      );
     case 'local':
       return (
         <AddLocal
@@ -185,6 +197,7 @@ function FirstStep({ ai, state, device, values, hasQuestion, steps, isLeaving, s
         close();
       }}
       onSignIn={() => void signIn()}
+      onMistral={() => push(MISTRAL_KEY)}
       onOwn={() => push(hasPlace ? { at: 'role', role: 'tutor', fresh: null } : { at: 'ways' })}
       onClose={close}
     />

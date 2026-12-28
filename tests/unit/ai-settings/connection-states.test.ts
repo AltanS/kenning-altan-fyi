@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { createElement } from 'react';
 
-import { AddKey } from '#app/components/settings/ai-add-key';
+import { AddKey, type AddKeyProps } from '#app/components/settings/ai-add-key';
 import { AddAddress } from '#app/components/settings/ai-add-address';
 import { connectWithKey } from '#app/components/settings/ai-connect';
 import { ConnectionRowView, runTest, type ConnectionRowViewProps } from '#app/components/settings/ai-connection-row';
@@ -169,6 +169,9 @@ describe('disconnecting', () => {
   });
 });
 
+const form = (more: Partial<AddKeyProps>): string =>
+  textOf(render(createElement(AddKey, { connections: createFakeConnections(), stay: true, again: null, onBack: null, onConnected: () => {}, ...more })));
+
 describe('a key', () => {
   const KEY = 'marked-key-for-this-test';
 
@@ -185,6 +188,12 @@ describe('a key', () => {
       assert.doesNotMatch(fields.join(''), /\svalue=/u);
       assert.match(fields.join(''), /autoComplete="off"/iu);
     }
+  });
+
+  it('is one of Mistral at first, one of whom the learner tapped, or one of the connection that lost it', () => {
+    assert.match(form({}), /Your key from Mistral.*console\.mistral\.ai/u);
+    assert.match(form({ initialProvider: 'openai' }), /Your key from OpenAI/u);
+    assert.match(form({ again: fakeView({ provider: 'anthropic' }) }), /Your key from Anthropic/u);
   });
 
   it('stands in nothing that a screen reads after it was given', async () => {
