@@ -54,7 +54,7 @@ export function BrowserRowView({ state, device, onGet }: Drawn) {
   const name = t('connections.browser');
   switch (state.kind) {
     case 'here':
-      return <RowView name={name} state={text.browser(state, langs)} />;
+      return <RowView name={name} state={text.browser(state, langs)} isReady />;
     case 'loading':
       return <RowView name={name} state={text.browser(state, langs)} more={<Bar done={state.progress} total={1} label={name} />} />;
     case 'offer':

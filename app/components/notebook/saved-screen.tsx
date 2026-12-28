@@ -5,12 +5,12 @@ import { useLocation, useNavigate } from 'react-router';
 import { Link } from '#app/components/link';
 import { usePracticeStates, type PracticeRow } from '#app/components/page/use-practice-states';
 import { Button } from '#app/components/ui/button';
-import { Input } from '#app/components/ui/input';
 import { Label } from '#app/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '#app/components/ui/select';
 import { Switch } from '#app/components/ui/switch';
 import { writeFragment } from '#app/lib/shell/contract';
 import { useLive, useStore } from '#app/lib/store/use-live';
+import { cn } from '#app/lib/utils';
 import { EmptyPage } from './empty-page';
 import { filterFragment, readFilterFragment } from './list-address';
 import { ListBar } from './list-bar';
@@ -19,6 +19,7 @@ import { NotebookViews } from './notebook-views';
 import { createList, deleteList, deleteWord, moveToList, removeFromList, renameList, toggleStar, writeNote } from './saved-actions';
 import { practisedAs, selectWords, type ListFilter, type SavedWord, type SortOrder } from './saved-model';
 import { SavedWordEntry } from './saved-word-entry';
+import { SearchField } from './search-field';
 import { runUndoable, runWrite } from './undo-toast';
 
 /** Covering is a way of reading, not a test: it keeps nothing and writes no review event. */
@@ -95,16 +96,7 @@ export function SavedScreen() {
         </EmptyPage>
       ) : (
         <>
-          <Input
-            type="search"
-            className="min-h-11"
-            aria-label={t('find')}
-            placeholder={t('find')}
-            value={query}
-            autoComplete="off"
-            spellCheck={false}
-            onChange={(event) => setQuery(event.target.value)}
-          />
+          <SearchField value={query} onSearch={setQuery} />
           <ListBar
             lists={lists}
             filter={filter}
@@ -133,7 +125,7 @@ export function SavedScreen() {
               </SelectContent>
             </Select>
           </div>
-          <ul className="border-t">
+          <ul className={cn(shown.length > 0 && 'border-t')}>
             {shown.map((word) => (
               <SavedWordEntry
                 key={word.key}
@@ -155,12 +147,12 @@ export function SavedScreen() {
               />
             ))}
           </ul>
-          {shown.length === 0 && query.trim() === '' && <p className="text-muted-foreground">{t('listEmpty')}</p>}
+          {shown.length === 0 && query.trim() === '' && <p className="text-sm text-muted-foreground">{t('listEmpty')}</p>}
           {shown.length === 0 && query.trim() !== '' && (
             <div>
-              <p>{t('noMatchTitle', { query: query.trim() })}</p>
+              <p className="wrap-anywhere">{t('noMatchTitle', { query: query.trim() })}</p>
               {/* The text goes into the fragment, which a browser never sends. */}
-              <Link className="inline-flex min-h-11 items-center underline underline-offset-4" to={`/${writeFragment({ q: query.trim(), from: 'detect', to: null })}`}>
+              <Link className="inline-flex min-h-11 items-center text-sm underline underline-offset-4 hover:no-underline" to={`/${writeFragment({ q: query.trim(), from: 'detect', to: null })}`}>
                 {t('noMatchAction')}
               </Link>
             </div>

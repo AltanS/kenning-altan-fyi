@@ -33,10 +33,10 @@ export function KeySteps({ provider }: { provider: KeyProvider }) {
   const { t } = useTranslation('ai');
   const host = PROVIDER_HOSTS[provider];
   return (
-    <details open className="group mt-1">
+    <details open className="group mt-4 rounded-lg border px-3 shadow-sm">
       <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-1.5 text-sm underline underline-offset-4 [&::-webkit-details-marker]:hidden">
         {t('key.where')}
-        <ChevronDown aria-hidden="true" className="size-4 group-open:rotate-180" />
+        <ChevronDown aria-hidden="true" className="size-4 transition-transform group-open:rotate-180 motion-reduce:transition-none" />
       </summary>
       <ol className="grid gap-2 text-sm">
         {STEPS[provider].map((step, at) => (
@@ -135,7 +135,7 @@ export function AddKey({ connections, stay, again, onBack, onConnected }: AddKey
       </div>
       <p className="mt-2 text-xs text-muted-foreground">{t('key.goes', { provider: name })}</p>
       <KeySteps provider={provider} />
-      <p className="mt-3 border-t pt-3 text-sm">{t('key.limit', { provider: name })}</p>
+      <p className="mt-4 text-sm">{t('key.limit', { provider: name })}</p>
       <WideButton type="submit" className="mt-4" pending={attempt.at === 'busy'}>
         {t('key.use')}
       </WideButton>

@@ -14,12 +14,11 @@ import { ConnectionRow, type ConnectionSteps } from './ai-connection-row';
 import { DeviceRows } from './ai-device-rows';
 import { DisconnectDialog } from './ai-disconnect-dialog';
 import { modelKey, modelOptions } from './ai-models';
-import { SubHeading } from './ai-parts';
 import { elsewhere } from './ai-places';
 import { RoleRow } from './ai-role-row';
 import type { AiServices } from './ai-services';
 import { AiSheets, useSignIn, type AiView } from './ai-sheets';
-import { SelectRow, SettingsSection, SwitchRow } from './row';
+import { SelectRow, SettingsGroup, SettingsSection, SwitchRow } from './row';
 import { useAiDevice, type AiDevice } from './use-ai-device';
 import { useAiState, useModelInfos, useModelLists, type AiState } from './use-ai-state';
 import { useAiText } from './use-ai-text';
@@ -82,17 +81,19 @@ function Nothing({ ai, device, steps }: AiView & { steps: Steps }) {
   // The sheet offers a computer its file. A phone gets one only as a try, and that stands here.
   const tries = device.rows.filter((row) => row.kind === 'offer' && row.offer === 'try-phone');
   return (
-    <>
-      <p className="mt-1 max-w-[60ch] text-sm text-muted-foreground">{t('none')}</p>
-      <Button type="button" className="mt-4 h-11 px-4" onClick={() => steps.open({ at: 'first' })}>
-        {t('noneAction')}
-      </Button>
+    <SettingsGroup>
+      <div className="py-4">
+        <p className="max-w-[60ch] text-sm">{t('none')}</p>
+        <Button type="button" className="mt-4 h-11 px-4" onClick={() => steps.open({ at: 'first' })}>
+          {t('noneAction')}
+        </Button>
+      </div>
       {tries.length > 0 && (
-        <ul className="mt-6 border-t">
+        <ul>
           <DeviceRows ai={ai} device={{ ...device, rows: tries }} />
         </ul>
       )}
-    </>
+    </SettingsGroup>
   );
 }
 
@@ -104,6 +105,8 @@ function Something({ steps, onDisconnect, ...view }: AiView & { steps: Steps; on
   const money = useMoney();
   const { signIn } = useSignIn({ ai, stay: values.stay, forTutor: false });
   const browser = state.connections.find(({ provider }) => provider === 'browser');
+  const hasBrowser = browser !== undefined || device.browser.langs.length > 0;
+  const connected = elsewhere(state.connections);
   const { limitUsd, stay } = values;
   const limits = LIMITS_USD.some((limit) => limit === limitUsd) ? LIMITS_USD : [...LIMITS_USD, limitUsd].toSorted((a, b) => a - b);
 
@@ -116,36 +119,50 @@ function Something({ steps, onDisconnect, ...view }: AiView & { steps: Steps; on
 
   return (
     <>
-      <RoleRows {...view} onOpen={(role) => steps.open({ at: 'role', role, fresh: null })} />
-      <SubHeading>{t('connections.title')}</SubHeading>
-      <ul className="border-t">
-        <DeviceRows ai={ai} device={device} />
-        {(browser !== undefined || device.browser.langs.length > 0) && <BrowserRow ai={ai} device={device} values={values} isHere={browser !== undefined} />}
-        {elsewhere(state.connections).map((connection) => (
-          <ConnectionRow
-            key={connection.id}
-            connections={ai.connections}
-            lists={lists}
-            connection={connection}
-            testModel={testModel(view, connection)}
-            steps={actions}
-          />
-        ))}
-      </ul>
-      <div className="mt-3 border-b pb-4">
-        <Button type="button" variant="outline" className="h-11 px-4" onClick={() => steps.open({ at: 'ways' })}>
-          <Plus aria-hidden="true" />
-          {t('connections.add')}
-        </Button>
-      </div>
-      <SelectRow
-        label={t('limit')}
-        hint={t('limitHint')}
-        value={String(limitUsd)}
-        options={limits.map((limit) => ({ value: String(limit), label: money(limit) }))}
-        onChange={(limit) => void save(() => kv.set('aiCourseLimitUsd', Number(limit)))}
-      />
-      <SwitchRow label={t('stay')} hint={t('stayHint')} checked={stay} onChange={(next) => void save(() => ai.connections.setStay(next))} />
+      <SettingsGroup title={t('groups.roles')}>
+        <RoleRows {...view} onOpen={(role) => steps.open({ at: 'role', role, fresh: null })} />
+      </SettingsGroup>
+      {(device.rows.length > 0 || hasBrowser) && (
+        <SettingsGroup title={t('groups.device')} hint={t('groups.deviceHint')}>
+          <ul>
+            <DeviceRows ai={ai} device={device} />
+            {hasBrowser && <BrowserRow ai={ai} device={device} values={values} isHere={browser !== undefined} />}
+          </ul>
+        </SettingsGroup>
+      )}
+      <SettingsGroup title={t('connections.title')} hint={t('groups.connectionsHint')}>
+        {connected.length > 0 && (
+          <ul>
+            {connected.map((connection) => (
+              <ConnectionRow
+                key={connection.id}
+                connections={ai.connections}
+                lists={lists}
+                connection={connection}
+                testModel={testModel(view, connection)}
+                steps={actions}
+              />
+            ))}
+          </ul>
+        )}
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 py-3">
+          {connected.length === 0 && <p className="grow text-sm text-muted-foreground">{t('groups.connectionsNone')}</p>}
+          <Button type="button" variant="outline" className="h-11 px-4" onClick={() => steps.open({ at: 'ways' })}>
+            <Plus aria-hidden="true" />
+            {t('connections.add')}
+          </Button>
+        </div>
+      </SettingsGroup>
+      <SettingsGroup title={t('groups.costs')}>
+        <SelectRow
+          label={t('limit')}
+          hint={t('limitHint')}
+          value={String(limitUsd)}
+          options={limits.map((limit) => ({ value: String(limit), label: money(limit) }))}
+          onChange={(limit) => void save(() => kv.set('aiCourseLimitUsd', Number(limit)))}
+        />
+        <SwitchRow label={t('stay')} hint={t('stayHint')} checked={stay} onChange={(next) => void save(() => ai.connections.setStay(next))} />
+      </SettingsGroup>
     </>
   );
 }
@@ -157,24 +174,20 @@ function RoleRows({ ai, state, values, onOpen }: AiView & { onOpen: (role: Role)
     ai.info,
     ROLES.flatMap((role) => roles[role] ?? []),
   );
-  return (
-    <div className="mt-3 border-t">
-      {ROLES.map((role) => {
-        const ref = roles[role];
-        const connection = connections.find(({ id }) => id === ref?.connectionId);
-        if (ref === null || connection === undefined) return <RoleRow key={role} role={role} model={null} line={null} onOpen={() => onOpen(role)} />;
-        const { connectionId, model } = ref;
-        const { place } = connection;
-        const info = infos.get(modelKey(connectionId, model)) ?? null;
-        const price = (known: Pick<ModelInfo, 'price' | 'priceFrom'>): string => text.price(role, { model: known, connection });
-        const course = info === null ? null : price(info);
-        const tested = text.tested({ model, place, cls: values.classOf(connectionId, model), lang: values.lang, infoOf: ai.infoOf });
-        return (
-          <RoleRow key={role} role={role} model={text.placed({ ref, connection, info })} line={role === 'tutor' ? tested : course} onOpen={() => onOpen(role)} />
-        );
-      })}
-    </div>
-  );
+  return ROLES.map((role) => {
+    const ref = roles[role];
+    const connection = connections.find(({ id }) => id === ref?.connectionId);
+    if (ref === null || connection === undefined) return <RoleRow key={role} role={role} model={null} line={null} onOpen={() => onOpen(role)} />;
+    const { connectionId, model } = ref;
+    const { place } = connection;
+    const info = infos.get(modelKey(connectionId, model)) ?? null;
+    const price = (known: Pick<ModelInfo, 'price' | 'priceFrom'>): string => text.price(role, { model: known, connection });
+    const course = info === null ? null : price(info);
+    const tested = text.tested({ model, place, cls: values.classOf(connectionId, model), lang: values.lang, infoOf: ai.infoOf });
+    return (
+      <RoleRow key={role} role={role} model={text.placed({ ref, connection, info })} line={role === 'tutor' ? tested : course} onOpen={() => onOpen(role)} />
+    );
+  });
 }
 
 /** A test asks a model that the learner uses, else one that we know. */

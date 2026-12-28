@@ -53,7 +53,7 @@ export function SavedWordEntry(props: SavedWordEntryProps) {
   const lookup = `/${writeFragment({ q: word.lemma, from: word.from ?? 'detect', to: word.to })}`;
 
   return (
-    <li className="flex flex-wrap items-center gap-x-1 border-b">
+    <li className="flex flex-wrap items-start gap-x-1 border-b">
       {/* The word and its cover are two places to tap, 44 px each, and neither lies on the other. */}
       <div className="min-w-0 flex-1 pt-4 pb-3">
         <div className="flex items-baseline justify-between gap-3">
@@ -93,10 +93,11 @@ export function SavedWordEntry(props: SavedWordEntryProps) {
           </p>
         ))}
       </div>
+      {/* The buttons stand beside the word, however long the note below it is. */}
       <Button
         type="button"
         variant="ghost"
-        className="size-11 shrink-0"
+        className="mt-1.5 size-11 shrink-0"
         disabled={!canStar}
         aria-pressed={word.favorite !== null}
         aria-label={t('star', { word: word.lemma })}
@@ -105,6 +106,7 @@ export function SavedWordEntry(props: SavedWordEntryProps) {
         <Star className={cn('size-[1.125rem]', word.favorite !== null && 'fill-current')} aria-hidden="true" />
       </Button>
       <ItemActionsMenu
+        className="mt-1.5 sm:mt-3"
         label={t('actionsFor', { word: word.lemma })}
         actions={[
           ...lists

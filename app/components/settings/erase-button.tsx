@@ -97,7 +97,7 @@ export function EraseButton({ onErased, leftOver = null }: EraseButtonProps) {
   return (
     <AlertDialog open={open} onOpenChange={(next) => void handleOpen(next)}>
       <AlertDialogTrigger asChild>
-        <Button type="button" variant="ghost" className="min-h-11">
+        <Button type="button" variant="ghost" className="-ml-3 min-h-11">
           <Trash2 aria-hidden="true" />
           {t('erase')}
         </Button>

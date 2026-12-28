@@ -31,10 +31,6 @@ export function Done({ children, className }: { children: ReactNode; className?:
   );
 }
 
-export function SubHeading({ children }: { children: ReactNode }) {
-  return <h3 className="mt-6 mb-1 text-sm font-semibold">{children}</h3>;
-}
-
 /** The one button that ends a step of a sheet. */
 export function WideButton({ className, ...props }: ComponentProps<typeof Button>) {
   return <Button type="button" className={cn('h-11 w-full px-4', className)} {...props} />;
@@ -82,7 +78,7 @@ export function RadioRow({ group, title, lines, isOn, onPick }: RadioRowProps) {
     <label className="grid min-h-11 cursor-pointer grid-cols-[1.25rem_1fr] gap-x-2.5 border-b py-3">
       <input type="radio" name={group} checked={isOn} onChange={onPick} className="mt-0.75 size-4.5 accent-primary" />
       <span className="min-w-0">
-        <span className="block wrap-anywhere">{title}</span>
+        <span className={cn('block wrap-anywhere', isOn && 'font-medium')}>{title}</span>
         {lines.map((line) => (
           <span key={line} className="block text-xs text-muted-foreground">
             {line}

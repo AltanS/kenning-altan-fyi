@@ -10,7 +10,7 @@ import { useStorageFacts, type ReadStorage } from './device-facts';
 import { PackRows, PacksPlace } from './pack-rows';
 import { sizeText, type ReaderLanguages } from './packs-model';
 import { readerProfile } from './profile-model';
-import { SettingsRow, SettingsSection } from './row';
+import { SettingsGroup, SettingsRow, SettingsSection } from './row';
 import { useProfileRows } from './use-profile-rows';
 
 /** The imported dictionary keeps its own card. It opens under its row, so the section stays short. */
@@ -25,7 +25,7 @@ function DictionaryRow() {
         </Button>
       </SettingsRow>
       {isOpen && (
-        <div className="py-3">
+        <div className="py-4">
           <DeviceDictionaryCard />
         </div>
       )}
@@ -60,16 +60,19 @@ export function DeviceSection({ packs, readStorage }: { packs: Packs | null; rea
   const { t } = useTranslation(['settings', 'check']);
   const reader = useReaderLanguages();
   return (
-    <SettingsSection id="device" title={t('device')}>
-      <p className="mt-1 text-sm text-muted-foreground">{t('deviceBody')}</p>
-      {packs === null || !reader.isKnown ? <PacksPlace reader={reader} /> : <PackRows packs={packs} reader={reader} />}
-      <DictionaryRow />
-      <StorageRow readStorage={readStorage} />
-      <SettingsRow label={t('check:title')} hint={t('check:intro')}>
-        <Button asChild variant="outline" className="min-h-11">
-          <Link to="/check">{t('openCheck')}</Link>
-        </Button>
-      </SettingsRow>
+    <SettingsSection id="device" title={t('device')} hint={t('deviceBody')}>
+      <SettingsGroup>
+        {packs === null || !reader.isKnown ? <PacksPlace reader={reader} /> : <PackRows packs={packs} reader={reader} />}
+        <DictionaryRow />
+      </SettingsGroup>
+      <SettingsGroup>
+        <StorageRow readStorage={readStorage} />
+        <SettingsRow label={t('check:title')} hint={t('check:intro')}>
+          <Button asChild variant="outline" className="min-h-11">
+            <Link to="/check">{t('openCheck')}</Link>
+          </Button>
+        </SettingsRow>
+      </SettingsGroup>
     </SettingsSection>
   );
 }

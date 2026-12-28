@@ -1,4 +1,5 @@
 /** Why a question got no answer, in the words of the tutor, and at most two ways on. */
+import { TriangleAlert } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -59,10 +60,13 @@ const ACCOUNT_PAGES = new Map<ProviderId, string>([
 const LINK = 'inline-flex min-h-11 items-center text-sm text-brand-ink underline underline-offset-4 hover:no-underline';
 
 /** A sentence instead of an answer, with its links. It is said aloud, because the learner waits for it. */
-export function AskNotice({ text, children }: { text: string; children?: ReactNode }) {
+export function AskNotice({ text, isWarning = false, children }: { text: string; isWarning?: boolean; children?: ReactNode }) {
   return (
     <div>
-      <output className="block max-w-[60ch] text-sm">{text}</output>
+      <output className="flex max-w-[60ch] items-start gap-2 text-sm">
+        {isWarning && <TriangleAlert className="mt-0.5 size-4 shrink-0 text-warning" aria-hidden="true" />}
+        <span className="min-w-0">{text}</span>
+      </output>
       <div className="flex flex-wrap items-center gap-x-5">{children}</div>
     </div>
   );
@@ -110,7 +114,7 @@ export function AskProblem({ problem, who, onAgain, onClose, onMore, hasWords = 
     }
   };
   return (
-    <AskNotice text={t(text, { name, provider: name, model: who.model })}>
+    <AskNotice text={t(text, { name, provider: name, model: who.model })} isWarning>
       {row.ways.map((way) => (
         <span key={way} className="contents">
           {wayOn(way)}

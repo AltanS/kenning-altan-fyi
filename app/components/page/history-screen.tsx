@@ -5,12 +5,12 @@ import { useTranslation } from 'react-i18next';
 import { Link } from '#app/components/link';
 import { EmptyPage } from '#app/components/notebook/empty-page';
 import { NotebookViews } from '#app/components/notebook/notebook-views';
+import { SearchField } from '#app/components/notebook/search-field';
 import { ClearPages } from '#app/components/page/clear-pages';
 import { DayList } from '#app/components/page/day-list';
 import { useAttempt } from '#app/components/page/use-attempt';
 import { useExplainLang } from '#app/components/page/use-unit-title';
 import { Button } from '#app/components/ui/button';
-import { Input } from '#app/components/ui/input';
 import { Label } from '#app/components/ui/label';
 import { Switch } from '#app/components/ui/switch';
 import { byDay, newestDays, otherDays } from '#app/lib/page/days';
@@ -102,16 +102,7 @@ export function HistoryScreen() {
     <div className="mx-auto flex w-full max-w-2xl flex-col gap-4">
       <NotebookViews current="byDay" />
       <div>
-        <Input
-          type="search"
-          className="min-h-11"
-          aria-label={t('find')}
-          placeholder={t('find')}
-          value={search}
-          autoComplete="off"
-          spellCheck={false}
-          onChange={(event) => setSearch(event.target.value)}
-        />
+        <SearchField value={search} onSearch={setSearch} />
         <div className="mt-2 flex min-h-11 items-center gap-3">
           <Switch
             id={coverId}

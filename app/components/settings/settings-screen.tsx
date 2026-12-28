@@ -31,14 +31,14 @@ export interface SettingsScreenProps {
 
 export function SettingsScreen({ packs, voices, files = null, leftOver = null, closed = null, readStorage = readBrowserStorage, onErased, ai = null }: SettingsScreenProps) {
   return (
-    <div className="mx-auto w-full max-w-2xl">
+    <div className="mx-auto w-full max-w-2xl pb-6">
       <LanguagesSection />
       <DeviceSection packs={packs} readStorage={readStorage} />
       <AiSection ai={ai} />
       <VoiceSection voices={voices} />
       <DataSection files={files} leftOver={leftOver} closed={closed} onErased={onErased} />
       {/* Renders nothing until the browser has said whether it can install. */}
-      <div className="py-2">
+      <div className="mt-9 empty:hidden">
         <InstallApp />
       </div>
       <AccountSection />

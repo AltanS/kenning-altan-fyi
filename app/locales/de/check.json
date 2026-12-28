@@ -8,7 +8,12 @@
     "title": "Übersetzer",
     "yours": "{{pair}}, dein Sprachpaar",
     "others": "Alle anderen Sprachpaare",
-    "throughEnglish": "Er übersetzt zuerst ins Englische."
+    "throughEnglish": "Er übersetzt zuerst ins Englische.",
+    "state": {
+      "ready": "Bereit",
+      "get": "Nicht geladen",
+      "none": "Nicht möglich"
+    }
   },
   "translator": {
     "browser": "Der Übersetzer deines Browsers",

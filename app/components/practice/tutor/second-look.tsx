@@ -4,7 +4,7 @@ import { Equal, EqualNot } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { AskNotice, AskProblem } from '#app/components/model/ask-problem';
-import { TutorText } from '#app/components/model/model-answer';
+import { StillWriting, TutorText } from '#app/components/model/model-answer';
 import { ModelLine, type ModelWho } from '#app/components/model/model-line';
 import { QuietButton } from '#app/components/model/quiet-button';
 import { useTutorServices } from '#app/components/model/tutor-services';
@@ -55,8 +55,12 @@ export function SecondLookBox({ second, who, lang, ifYes, ifNo }: SecondLookBoxP
   const { look, ask, close } = second;
   if (look.step === 'closed' || look.step === 'no-model') return null;
   return (
-    <section aria-label={t('miss.maybe')} aria-live="polite" className="mt-3 border-t pt-4">
-      {look.step === 'reading' && <p className="text-sm text-muted-foreground">{t('miss.reading')}</p>}
+    <section aria-label={t('miss.maybe')} aria-live="polite" className="mt-4 border-t border-brand-ink pt-4">
+      {look.step === 'reading' && (
+        <p>
+          <StillWriting>{t('miss.reading')}</StillWriting>
+        </p>
+      )}
       {look.step === 'answer' && (
         <LookAnswer {...look} lang={lang}>
           {look.couldBeRight ? ifYes : ifNo}

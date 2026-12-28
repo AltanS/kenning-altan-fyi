@@ -1,7 +1,8 @@
 import { useTranslation } from 'react-i18next';
 
-import { SettingsSection } from '#app/components/settings/row';
+import { SettingsGroup, SettingsSection } from '#app/components/settings/row';
 import { Button } from '#app/components/ui/button';
+import { isInstalled } from './choice';
 import type { PairRow } from './engines';
 import { useLabels } from './labels';
 import { isSameDirection, type Direction } from './pairs';
@@ -42,17 +43,12 @@ function Sentences({ run }: { run: TestRun }) {
           <p lang={run.from} className="text-muted-foreground">
             {sentence.source}
           </p>
-          <span className="row-span-2 self-center tabular-nums">{t('test.ms', { ms: labels.number(sentence.ms) })}</span>
+          <span className="row-span-2 self-center font-medium tabular-nums">{t('test.ms', { ms: labels.number(sentence.ms) })}</span>
           <p lang={run.to}>{sentence.text}</p>
         </li>
       ))}
     </ol>
   );
-}
-
-/** Whether a translator for the pair answers without getting anything first. */
-function isInstalled(row: PairRow | undefined): boolean {
-  return row !== undefined && (row.reason === 'browser-ready' || row.pack === 'here');
 }
 
 export interface TestSectionProps {
@@ -68,8 +64,7 @@ export function TestSection({ pair, pairs, run, onStart }: TestSectionProps) {
   const isBusy = run?.phase === 'preparing' || run?.phase === 'running';
   const row = pair === null ? undefined : pairs?.find((candidate) => isSameDirection(candidate, pair));
   return (
-    <SettingsSection id="test" title={t('test.title')}>
-      {pair !== null && <p className="mt-1 text-sm text-muted-foreground">{t('test.body', { pair: labels.pair(pair) })}</p>}
+    <SettingsSection id="test" title={t('test.title')} hint={pair === null ? undefined : t('test.body', { pair: labels.pair(pair) })}>
       {row?.packBytes !== null && row?.packBytes !== undefined && (
         <p className="mt-1 text-sm text-muted-foreground">{t('test.download', { size: labels.size(row.packBytes) })}</p>
       )}
@@ -77,23 +72,27 @@ export function TestSection({ pair, pairs, run, onStart }: TestSectionProps) {
         type="button"
         className="mt-3 min-h-11"
         disabled={pair === null || pairs === undefined || isBusy}
-        onClick={() => pair !== null && onStart({ ...pair, getReady: !isInstalled(row) })}
+        onClick={() => pair !== null && onStart({ ...pair, getReady: row === undefined || !isInstalled(row) })}
       >
         {t('test.button')}
       </Button>
-      <div className="mt-2 text-sm" aria-live="polite">
+      <div className="mt-3 max-w-[60ch] text-sm tabular-nums empty:hidden" aria-live="polite">
         {run?.browserRefused === true && <p>{t('test.browserRefused')}</p>}
         {run !== null && <RunStatus run={run} />}
       </div>
       {run?.phase === 'done' && run.sentences.some((sentence) => sentence.offer !== null) && (
-        <div className="mb-2 text-sm">
+        <div className="mt-3 text-sm">
           <p>{t('test.offer')}</p>
           <Button type="button" variant="outline" className="mt-2 min-h-11" onClick={() => onStart({ from: run.from, to: run.to, getReady: true })}>
             {t('test.getBetter')}
           </Button>
         </div>
       )}
-      {run !== null && <Sentences run={run} />}
+      {run !== null && run.sentences.length > 0 && (
+        <SettingsGroup>
+          <Sentences run={run} />
+        </SettingsGroup>
+      )}
     </SettingsSection>
   );
 }

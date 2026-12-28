@@ -5,7 +5,6 @@ import { useTranslation } from 'react-i18next';
 import { Button } from '#app/components/ui/button';
 import type { ModelWho } from './model-line';
 import { PlaceLine } from './model-line';
-import { QuietButton } from './quiet-button';
 
 /** The tutor takes no longer question (AskOptions). */
 export const QUESTION_LENGTH = 300;
@@ -49,7 +48,7 @@ export function AskField({ label, standing, who, value, onChange, onAsk, onStand
   return (
     <form onSubmit={ask} data-asks="">
       <PlaceLine who={who} id={`${id}-place`} />
-      <label htmlFor={id} className="mt-3 block text-sm font-semibold wrap-anywhere">
+      <label htmlFor={id} className="mt-4 block font-semibold wrap-anywhere">
         {label}
       </label>
       <textarea
@@ -80,9 +79,14 @@ export function AskField({ label, standing, who, value, onChange, onAsk, onStand
         </p>
       </div>
       {isEmpty && (
-        <QuietButton className="mt-1" onClick={onStanding}>
+        <Button
+          type="button"
+          variant="outline"
+          className="mt-3 h-auto min-h-11 max-w-full rounded-full px-4 py-2 text-left font-normal whitespace-normal"
+          onClick={onStanding}
+        >
           {standing}
-        </QuietButton>
+        </Button>
       )}
     </form>
   );

@@ -34,18 +34,19 @@ export function ReportSection({ facts, run }: { facts: DeviceFacts; run: TestRun
       })
     : '';
   return (
-    <SettingsSection id="report" title={t('report.title')}>
-      <p className="mt-1 mb-3 text-sm text-muted-foreground">{t('report.body')}</p>
-      <CopyTextButton
-        text={text}
-        variant="outline"
-        label={t('report.copy')}
-        copiedLabel={t('report.copied')}
-        successMessage={t('report.copied')}
-        errorMessage={t('report.failed')}
-      >
-        {t('report.copy')}
-      </CopyTextButton>
+    <SettingsSection id="report" title={t('report.title')} hint={t('report.body')}>
+      <div className="mt-3">
+        <CopyTextButton
+          text={text}
+          variant="outline"
+          label={t('report.copy')}
+          copiedLabel={t('report.copied')}
+          successMessage={t('report.copied')}
+          errorMessage={t('report.failed')}
+        >
+          {t('report.copy')}
+        </CopyTextButton>
+      </div>
     </SettingsSection>
   );
 }

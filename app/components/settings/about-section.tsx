@@ -10,7 +10,7 @@ export function AboutSection() {
   const { t } = useTranslation('settings');
   return (
     <SettingsSection id="sources" title={t('links.title')}>
-      <ul className="mt-2 flex flex-wrap gap-x-6 text-sm">
+      <ul className="mt-1 flex flex-wrap gap-x-6 text-sm">
         <li>
           <Link to="/legal/imprint" className={LINK}>
             {t('links.imprint')}

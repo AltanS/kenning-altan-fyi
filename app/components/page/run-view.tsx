@@ -32,7 +32,7 @@ function NeedsTap({ request }: { request: PageRequest }) {
   const pair = usePairName(request);
   return (
     <div>
-      <p className="flex gap-3 rounded-lg border p-4 text-sm">
+      <p className="flex gap-3 rounded-lg border bg-card p-4 text-sm shadow-sm">
         <Languages className="size-5 shrink-0" aria-hidden="true" />
         {t('needsTap', { pair })}
       </p>
@@ -58,7 +58,7 @@ export function RunView({ state, ui, active, hasTapped, onAgain, onCancel, onImp
       );
     case 'working':
       return (
-        <div className="rounded-2xl border bg-card px-5 pt-1 pb-5">
+        <div className="rounded-2xl border bg-card px-5 pt-1 pb-5 shadow-sm">
           <WaitingLines label={t('submitting')} />
         </div>
       );

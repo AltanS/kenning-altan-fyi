@@ -30,7 +30,7 @@ export function PackProgress({ request, progress, bytes, isElsewhere, onCancel }
     });
   };
   return (
-    <section className="rounded-2xl border bg-card p-5 text-card-foreground">
+    <section className="rounded-2xl border bg-card p-5 text-card-foreground shadow-sm">
       <p className="font-semibold">{t('downloading', { pair })}</p>
       <progress
         max={100}

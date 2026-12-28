@@ -9,6 +9,7 @@ import type { Lang } from '#app/lib/lang';
 import { reportError } from '#app/lib/report-error';
 import { AskNotice, AskProblem } from './ask-problem';
 import { useAbortable } from './hooks';
+import { StillWriting } from './model-answer';
 import { ModelLine, whoOf } from './model-line';
 import { useTutorServices } from './tutor-services';
 
@@ -85,8 +86,8 @@ export function SecondTranslation({ second, model, to }: SecondTranslationProps)
       return null;
     case 'writing':
       return (
-        <output className="mt-3 block min-h-14 border-t pt-3 text-sm text-muted-foreground">
-          {t('page.secondWriting', { model: model.label })}
+        <output className="mt-3 block min-h-14 border-t pt-3">
+          <StillWriting>{t('page.secondWriting', { model: model.label })}</StillWriting>
         </output>
       );
     case 'same':
@@ -116,7 +117,7 @@ export function SecondTranslation({ second, model, to }: SecondTranslationProps)
       return (
         <div className="mt-3 border-t pt-3">
           <p className="text-sm font-semibold">{t('explain:secondLabel')}</p>
-          <p lang={to} className="mt-1 whitespace-pre-line wrap-anywhere">
+          <p lang={to} className="mt-1 text-lg whitespace-pre-line wrap-anywhere">
             {state.text}
           </p>
           <ModelLine who={state.mark} info={tutor.infoOf({ family, cls, move: 'second-translation', lang: to })} />

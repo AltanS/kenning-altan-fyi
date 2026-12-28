@@ -8,7 +8,12 @@
     "title": "Translators",
     "yours": "{{pair}}, your pair",
     "others": "All other pairs",
-    "throughEnglish": "It translates into English first."
+    "throughEnglish": "It translates into English first.",
+    "state": {
+      "ready": "Ready",
+      "get": "Not loaded",
+      "none": "Not possible"
+    }
   },
   "translator": {
     "browser": "Your browser’s own translator",

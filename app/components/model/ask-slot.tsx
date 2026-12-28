@@ -49,7 +49,7 @@ export interface AskSlotProps {
   boxClassName?: string;
 }
 
-function AskPlace({ anchor, rowClassName = 'mt-1 border-t pt-1', boxClassName = 'mt-3 border-t pt-4' }: AskSlotProps) {
+function AskPlace({ anchor, rowClassName = 'mt-1 border-t pt-1', boxClassName = 'mt-4 border-t border-brand-ink pt-4' }: AskSlotProps) {
   const { t } = useTranslation('tutor');
   const ask = useAsk(anchor);
   const root = useKeptFocus(ask);

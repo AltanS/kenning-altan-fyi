@@ -88,7 +88,7 @@ export function AfterMiss(props: AfterMissProps) {
         </div>
       )}
       {isTold && (
-        <section aria-label={t('miss.explain')} className="mt-3 border-t pt-4">
+        <section aria-label={t('miss.explain')} className="mt-4 border-t border-brand-ink pt-4">
           <AskFlow ask={ask} />
           {ask.state.step === 'answer' && <RuleSources unitIds={ask.state.unitIds} content={content} setup={setup} />}
         </section>

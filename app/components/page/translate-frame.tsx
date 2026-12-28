@@ -42,7 +42,7 @@ export function TranslateFrame({ textOf }: TranslateFrameProps) {
           <span className="size-11 rounded-md border bg-background shadow-xs dark:bg-input/30" />
           <PickFrame />
         </div>
-        <div className="rounded-2xl border bg-card p-5 text-card-foreground">
+        <div className="rounded-2xl border bg-card p-5 text-card-foreground shadow-sm">
           <p className="min-h-[3.6rem] text-lg leading-relaxed text-muted-foreground">
             {textOf('translate.placeholder')}
           </p>

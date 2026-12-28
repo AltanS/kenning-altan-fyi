@@ -85,7 +85,7 @@ describe('a row of a model file on the screen', () => {
 
   it('names the file and its size', () => {
     const here = drawn({ kind: 'here', model: modelOf(E4B), newer: null });
-    assert.match(here.text, /^This device Gemma 4 E4B, 3\.4 GB\./u);
+    assert.match(here.text, /^Gemma 4 E4B Ready, 3\.4 GB\./u);
     assert.deepEqual(here.buttons, ['Remove']);
   });
 

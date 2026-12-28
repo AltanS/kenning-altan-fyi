@@ -50,7 +50,7 @@ export function LeftOverRow({ found, words, userId }: LeftOverRowProps) {
   }
 
   return (
-    <div className="mt-4 border-y py-3">
+    <div className="py-4">
       <p className="text-sm">{count > 0 ? t('leftOver.here', { what, count }) : t('leftOver.hereOther')}</p>
       {hasFailed && (
         <p role="alert" className="mt-1 text-sm text-destructive">

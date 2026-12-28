@@ -37,8 +37,8 @@ function Way({ title, lines, isMain, children }: { title: string; lines: readonl
   return (
     <section className={cn('border-t py-4', isMain && 'border-brand-ink')}>
       <p className="font-semibold">{title}</p>
-      {lines.map((line) => (
-        <p key={line} className="mt-1 text-sm">
+      {lines.map((line, at) => (
+        <p key={line} className={cn('mt-1 text-sm', at > 0 && 'text-muted-foreground')}>
           {line}
         </p>
       ))}

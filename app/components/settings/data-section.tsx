@@ -14,7 +14,7 @@ import { DataFileButtons, type DeviceFiles } from './data-files';
 import { EraseButton } from './erase-button';
 import { LeftOverRow } from './left-over-words';
 import { RefusedRows } from './only-here';
-import { SettingsSection } from './row';
+import { SettingsGroup, SettingsSection } from './row';
 import { SignedOutWords } from './signed-out-words';
 
 function leaveErasedPage(): void {
@@ -103,16 +103,22 @@ export function DataSection({ files, leftOver = null, closed = null, onErased = 
 
   return (
     <SettingsSection id="data" title={t('data')}>
-      <p className="mt-2 min-h-5 text-sm tabular-nums">{here !== null && <DeviceCounts {...here.counts} />}</p>
-      {refused !== null && <RefusedRows refused={refused} />}
-      <WhereWordsGo reader={reader} />
-      {here?.isEmpty === false && reader === 'signed-out' && deviceUserId !== null && <SignedOutWords userId={deviceUserId} onDeleted={onErased} />}
-      {leftOver !== null && found.length > 0 && <LeftOverRow found={found} words={leftOver} userId={userId} />}
-      {closed !== null && <ClosedWordsRow words={closed} isAnother={reader === 'signed-out'} />}
-      <div className="mt-4 flex flex-wrap gap-2">
-        <DataFileButtons files={files} />
-        <EraseButton onErased={onErased} leftOver={addUp(found.filter(({ isOpen }) => !isOpen))} />
-      </div>
+      <SettingsGroup>
+        <div className="py-4">
+          <p className="min-h-5 text-sm tabular-nums">{here !== null && <DeviceCounts {...here.counts} />}</p>
+          {refused !== null && <RefusedRows refused={refused} />}
+          <WhereWordsGo reader={reader} />
+        </div>
+        {here?.isEmpty === false && reader === 'signed-out' && deviceUserId !== null && <SignedOutWords userId={deviceUserId} onDeleted={onErased} />}
+        {leftOver !== null && found.length > 0 && <LeftOverRow found={found} words={leftOver} userId={userId} />}
+        {closed !== null && <ClosedWordsRow words={closed} isAnother={reader === 'signed-out'} />}
+        <div className="flex flex-wrap gap-2 py-4">
+          <DataFileButtons files={files} />
+        </div>
+        <div className="py-2">
+          <EraseButton onErased={onErased} leftOver={addUp(found.filter(({ isOpen }) => !isOpen))} />
+        </div>
+      </SettingsGroup>
     </SettingsSection>
   );
 }

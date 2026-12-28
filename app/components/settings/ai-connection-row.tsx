@@ -1,6 +1,7 @@
 /** One connection: a name, one sentence, and what can be done about it. */
 import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Check } from 'lucide-react';
 import { toast } from 'sonner';
 
 import { QuietButton } from '#app/components/model/quiet-button';
@@ -16,19 +17,38 @@ export interface RowViewProps {
   name: string;
   state: string;
   isWarning?: boolean;
+  /** It is here and it works. */
+  isReady?: boolean;
   /** Under the sentence. */
   more?: ReactNode;
   /** The buttons. false: there is nothing to do. */
   children?: ReactNode;
 }
 
-export function RowView({ name, state, isWarning = false, more, children }: RowViewProps) {
+/** Three states that can be told apart at a glance: a tick, a sign, or plain words. */
+function StateText({ state, isWarning = false, isReady = false }: Pick<RowViewProps, 'state' | 'isWarning' | 'isReady'>) {
+  if (isWarning) return <Warn>{state}</Warn>;
+  if (!isReady) return <p className="text-muted-foreground">{state}</p>;
   return (
-    <li className="border-b py-3 last:border-b-0">
-      <div className="wrap-anywhere">{name}</div>
-      <div className="mt-0.5 text-sm">{isWarning ? <Warn>{state}</Warn> : <p className="text-muted-foreground">{state}</p>}</div>
-      {more}
-      {children !== undefined && children !== false && <div className="flex flex-wrap items-center gap-x-5">{children}</div>}
+    <p className="flex items-start gap-2 text-muted-foreground">
+      <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-success" />
+      <span className="min-w-0">{state}</span>
+    </p>
+  );
+}
+
+/** On a wide screen the buttons stand on the right, where every other row of Settings has its control. */
+export function RowView({ name, state, isWarning, isReady, more, children }: RowViewProps) {
+  return (
+    <li className="grid gap-x-6 border-b py-3 last:border-b-0 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
+      <div className="min-w-0">
+        <div className="font-medium wrap-anywhere">{name}</div>
+        <div className="mt-0.5 text-sm tabular-nums">
+          <StateText state={state} isWarning={isWarning} isReady={isReady} />
+        </div>
+        {more}
+      </div>
+      {children !== undefined && children !== false && <div className="-mb-2 flex flex-wrap items-center gap-x-5 sm:mb-0 sm:justify-end">{children}</div>}
     </li>
   );
 }
@@ -111,6 +131,7 @@ export function ConnectionRowView({ connection, outcome, busy, onAct }: Connecti
       name={text.connection(connection)}
       state={text.words(line.words)}
       isWarning={line.isWarning}
+      isReady={connection.status.state === 'ready'}
       more={
         <>
           {line.how !== undefined && <p className="mt-1 pl-6 text-sm text-muted-foreground">{text.words(line.how)}</p>}

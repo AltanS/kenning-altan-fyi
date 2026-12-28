@@ -1,4 +1,4 @@
-import { Check, ChevronRight } from 'lucide-react';
+import { Check, ChevronRight, TriangleAlert } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { runWrite } from '#app/components/notebook/undo-toast';
@@ -18,6 +18,7 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '#app/compon
 import { DEFAULT_LANGUAGE, isLanguageCode } from '#app/i18n/language-prefs';
 import type { PackEntry, Packs, PackState } from '#app/lib/packs/manifest';
 import { localizedLanguageName } from '#app/lib/rooms/language-names';
+import { cn } from '#app/lib/utils';
 import { arrangePacks, packBytes, sizeText, usualRows, type ReaderLanguages } from './packs-model';
 import { SettingsRow } from './row';
 import { usePacks, type PackRowState } from './use-packs';
@@ -56,7 +57,7 @@ function RemoveButton({ name, size, onConfirm }: { name: string; size: string; o
   return (
     <AlertDialog>
       <AlertDialogTrigger asChild>
-        <Button type="button" variant="ghost" className="min-h-11" aria-label={t('removeLabel', { name })}>
+        <Button type="button" variant="ghost" className="-mr-2.5 min-h-11 px-2.5" aria-label={t('removeLabel', { name })}>
           {t('common:common.remove')}
         </Button>
       </AlertDialogTrigger>
@@ -89,8 +90,15 @@ function Progress({ label, received, total }: { label: string; received: number;
   );
 }
 
-function statusLine({ state, size, t }: { state: PackState; size: (bytes: number) => string; t: ReturnType<typeof useTranslation<'settings'>>['t'] }): string {
-  if (state.state === 'ready') return t('ready');
+interface StatusInput {
+  pack: PackEntry;
+  state: PackState;
+  size: (bytes: number) => string;
+  t: ReturnType<typeof useTranslation<'settings'>>['t'];
+}
+
+function statusLine({ pack, state, size, t }: StatusInput): string {
+  if (state.state === 'ready') return t('readySize', { size: size(packBytes(pack)) });
   if (state.state === 'absent') return t('notHere');
   if (state.state === 'other-tab') return t('otherTab');
   if (state.state === 'downloading') return t('downloading', { done: size(state.received), total: size(state.total) });
@@ -102,17 +110,7 @@ function PackControls({ pack, name, state, actions }: { pack: PackEntry; name: s
   const { t } = useTranslation('settings');
   const size = useSize();
   const total = size(packBytes(pack));
-  if (state.state === 'ready') {
-    return (
-      <div className="flex items-center gap-2">
-        <span className="inline-flex items-center gap-1.5 text-sm tabular-nums">
-          <Check className="size-4" aria-hidden="true" />
-          {total}
-        </span>
-        <RemoveButton name={name} size={total} onConfirm={actions.onRemove} />
-      </div>
-    );
-  }
+  if (state.state === 'ready') return <RemoveButton name={name} size={total} onConfirm={actions.onRemove} />;
   if (state.state === 'downloading') {
     return (
       <Button type="button" variant="outline" className="min-h-11" onClick={actions.onStop}>
@@ -143,22 +141,28 @@ function PackRow({ pack, state, actions }: { pack: PackEntry; state: PackState; 
   const size = useSize();
   const name = usePackName()(pack);
   const showsBar = state.state === 'downloading' || state.state === 'paused';
+  // Two buttons, or one beside a long sentence, leave no room for the name on a phone.
+  const isStacked = state.state === 'paused' || state.state === 'failed';
 
   return (
     <li className="border-b last:border-b-0">
       <div className="grid min-h-14 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 py-3">
-        <div className="min-w-0">
-          <div>{name}</div>
-          <div className="text-xs text-muted-foreground tabular-nums" role={state.state === 'failed' ? 'alert' : undefined}>
-            {statusLine({ state, size, t })}
+        <div className={cn('min-w-0', isStacked && 'col-span-2 sm:col-span-1')}>
+          <div className="wrap-break-word hyphens-auto">{name}</div>
+          <div className="flex items-start gap-1.5 text-xs text-muted-foreground tabular-nums" role={state.state === 'failed' ? 'alert' : undefined}>
+            {state.state === 'ready' && <Check className="mt-px size-3.5 shrink-0 text-success" aria-hidden="true" />}
+            {state.state === 'failed' && <TriangleAlert className="mt-px size-3.5 shrink-0 text-warning" aria-hidden="true" />}
+            <span className="min-w-0">{statusLine({ pack, state, size, t })}</span>
           </div>
         </div>
-        <PackControls pack={pack} name={name} state={state} actions={actions} />
         {showsBar && (
-          <div className="col-span-2 mt-2">
+          <div className="col-span-2 mt-2 sm:row-start-2">
             <Progress label={name} received={state.received} total={state.total} />
           </div>
         )}
+        <div className={cn(isStacked && 'col-span-2 mt-3 sm:col-span-1 sm:col-start-2 sm:row-start-1 sm:mt-0', state.state === 'downloading' && 'col-start-2 row-start-1')}>
+          <PackControls pack={pack} name={name} state={state} actions={actions} />
+        </div>
       </div>
     </li>
   );
@@ -171,7 +175,7 @@ export function PacksPlace({ reader }: { reader: ReaderLanguages }) {
       {Array.from({ length: usualRows(reader) }, (_, row) => (
         <div key={row} className="h-17.25 border-b" />
       ))}
-      <div className="h-11 border-b" />
+      <div className="h-11" />
     </div>
   );
 }
@@ -207,7 +211,7 @@ export function PackRows({ packs, reader }: { packs: Packs; reader: ReaderLangua
     <>
       <ul>{main.map(toRow)}</ul>
       {more.length > 0 && (
-        <Collapsible className="border-b">
+        <Collapsible>
           <CollapsibleTrigger className="group flex min-h-11 w-full items-center gap-2 rounded-sm text-sm underline-offset-4 outline-none hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50">
             <ChevronRight className="size-4 transition-transform group-data-[state=open]:rotate-90 motion-reduce:transition-none" aria-hidden="true" />
             {t('moreLanguages')}

@@ -49,3 +49,8 @@ export function choosePair(statuses: PairStatuses): PairChoice {
   const pack = packPresence(statuses.bergamot);
   return { ...pick(statuses), pack, packBytes: pack === 'missing' ? (statuses.bergamot.bytes ?? null) : null };
 }
+
+/** Whether a translator for the pair answers without getting anything first. */
+export function isInstalled({ reason, pack }: Pick<PairChoice, 'reason' | 'pack'>): boolean {
+  return reason === 'browser-ready' || pack === 'here';
+}

@@ -1,5 +1,5 @@
 /** One question and its answer, written into the page. No bubble, no box, and nothing moves while a model writes. */
-import { Check } from 'lucide-react';
+import { Check, PencilLine } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -31,10 +31,20 @@ export function Question({ children }: { children: ReactNode }) {
   return <p className="max-w-[60ch] font-semibold wrap-anywhere">{children}</p>;
 }
 
+/** It says that more is coming, and it does not move: the eye is on the sentences above it. */
+export function StillWriting({ children }: { children: ReactNode }) {
+  return (
+    <span className="flex items-center gap-2 text-sm text-muted-foreground">
+      <PencilLine className="size-4 shrink-0" aria-hidden="true" />
+      <span className="min-w-0">{children}</span>
+    </span>
+  );
+}
+
 /** Sentences of the tutor with the words of the learned language in bold. */
 export function TutorText({ sentences, lang }: { sentences: readonly string[]; lang: Lang }) {
   return (
-    <div className="grid max-w-[60ch] gap-2">
+    <div className="grid max-w-[60ch] gap-2.5 leading-relaxed">
       {sentences.map((sentence) => (
         <p key={sentence} className="wrap-anywhere">
           <ExplainText text={plain(sentence)} lang={lang} />
@@ -51,9 +61,13 @@ export function ModelAnswer(props: ModelAnswerProps) {
     <div>
       {question !== undefined && <Question>{question}</Question>}
       {/* A screen reader hears each sentence once, when it is there. */}
-      <div aria-live="polite" className={question === undefined ? undefined : 'mt-1.5'}>
+      <div aria-live="polite" className={question === undefined ? undefined : 'mt-2'}>
         <TutorText sentences={sentences} lang={lang} />
-        {isWriting && <p className="mt-2 text-sm text-muted-foreground">{t('ask.writing')}</p>}
+        {isWriting && (
+          <p className="mt-3">
+            <StillWriting>{t('ask.writing')}</StillWriting>
+          </p>
+        )}
       </div>
       {children}
       <ModelLine who={who} info={info} />

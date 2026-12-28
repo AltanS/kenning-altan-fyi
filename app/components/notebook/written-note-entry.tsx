@@ -29,7 +29,7 @@ export function WrittenNoteEntry({ note, onDelete }: { note: WrittenNote; onDele
         )}
         {note.isKept && <p className="text-xs text-muted-foreground">{t('noteKept')}</p>}
       </div>
-      <Button type="button" variant="ghost" size="icon" className="size-11 shrink-0" aria-label={t('deleteNote')} onClick={onDelete}>
+      <Button type="button" variant="ghost" size="icon" className="-mt-2.5 -mr-3.5 size-11 shrink-0 text-muted-foreground hover:text-foreground" aria-label={t('deleteNote')} onClick={onDelete}>
         <Trash2 aria-hidden="true" />
       </Button>
     </div>

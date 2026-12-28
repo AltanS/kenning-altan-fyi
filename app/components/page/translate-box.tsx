@@ -75,7 +75,7 @@ export function TranslateBox(props: TranslateBoxProps) {
       }}
     >
       <PageLanguageBar pair={pair} detected={detected} ui={ui} onChange={onPair} />
-      <div className="rounded-2xl border bg-card p-5 text-card-foreground has-[textarea:focus-visible]:border-ring has-[textarea:focus-visible]:ring-[3px] has-[textarea:focus-visible]:ring-ring/50">
+      <div className="rounded-2xl border bg-card p-5 text-card-foreground shadow-sm has-[textarea:focus-visible]:border-ring has-[textarea:focus-visible]:ring-[3px] has-[textarea:focus-visible]:ring-ring/50">
         <textarea
           ref={field}
           id={id}

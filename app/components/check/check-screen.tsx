@@ -43,8 +43,8 @@ export function CheckScreen() {
   const pair = useReaderPair();
 
   return (
-    <div className="mx-auto w-full max-w-2xl">
-      <p className="mb-4 text-sm text-muted-foreground">{t('intro')}</p>
+    <div className="mx-auto w-full max-w-2xl pb-6">
+      <p className="mb-5 text-sm text-muted-foreground">{t('intro')}</p>
       <TestSection pair={pair} pairs={facts.pairs} run={run} onStart={start} />
       <TranslatorsSection pair={pair} pairs={facts.pairs} />
       <ModelSection capability={facts.capability} />

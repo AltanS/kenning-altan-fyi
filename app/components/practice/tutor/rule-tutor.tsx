@@ -37,7 +37,7 @@ export function RuleTutor({ unitId, lang }: RuleTutorProps) {
           {make}
         </div>
       : <>
-          <section aria-label={t('ask.rule')} className="border-y py-4">
+          <section aria-label={t('ask.rule')} className="border-y border-t-brand-ink py-4">
             <AskFlow ask={ask} />
           </section>
           <div className="border-b py-1">{make}</div>

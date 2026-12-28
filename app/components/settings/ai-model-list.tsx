@@ -8,7 +8,7 @@ import { othersOf, type ListedModel, type ModelOption } from './ai-models';
 import { RadioRow } from './ai-parts';
 
 export function PickHead({ children }: { children: string }) {
-  return <p className="mt-6 mb-2 text-sm font-semibold">{children}</p>;
+  return <p className="mt-6 mb-2 text-sm font-semibold first:mt-0">{children}</p>;
 }
 
 export interface ModelListProps {

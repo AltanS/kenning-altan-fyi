@@ -26,11 +26,11 @@ export interface DeviceRowActions {
 }
 
 const OFFER_COPY = {
-  first: { title: 'connections.device', body: 'connections.deviceBody', note: null },
-  bigger: { title: 'device.bigger', body: 'device.biggerBody', note: null },
-  'try-memory': { title: 'device.tryTitle', body: 'device.biggerBody', note: 'device.tryMemory' },
-  'try-phone': { title: 'device.tryTitle', body: 'connections.deviceBody', note: 'device.tryPhone' },
-} as const satisfies Record<OfferKind, { title: string; body: string; note: string | null }>;
+  first: { body: 'device.offer', note: null },
+  bigger: { body: 'device.biggerBody', note: null },
+  'try-memory': { body: 'device.biggerBody', note: 'device.tryMemory' },
+  'try-phone': { body: 'device.offer', note: 'device.tryPhone' },
+} as const satisfies Record<OfferKind, { body: string; note: string | null }>;
 
 type RowOf<K extends DeviceRow['kind']> = Extract<DeviceRow, { kind: K }>;
 
@@ -55,10 +55,10 @@ function ArrivingRow({ row, onPause, onGoOn, onRemove }: { row: RowOf<'arriving'
 function OfferRow({ row, onGet }: { row: RowOf<'offer'> } & Pick<DeviceRowActions, 'onGet'>) {
   const { t } = useTranslation('ai');
   const text = useAiText();
-  const { title, body, note } = OFFER_COPY[row.offer];
+  const { body, note } = OFFER_COPY[row.offer];
   const size = text.size(row.model.bytes);
   return (
-    <RowView name={t(title)} state={t(body, { model: deviceModelName(row.model.family), size })} more={note !== null && <p className="mt-1 text-sm">{t(note)}</p>}>
+    <RowView name={deviceModelName(row.model.family)} state={t(body, { size })} more={note !== null && <p className="mt-1 text-sm">{t(note)}</p>}>
       <QuietButton onClick={() => onGet(row.model)}>{t('action.get', { size })}</QuietButton>
     </RowView>
   );
@@ -70,8 +70,9 @@ function HereRow({ row, onGet, onRemove }: { row: RowOf<'here'> } & Pick<DeviceR
   const { model, newer } = row;
   return (
     <RowView
-      name={t('connections.device')}
-      state={t('connections.deviceBody', { model: deviceModelName(model.family), size: text.size(model.bytes) })}
+      name={deviceModelName(model.family)}
+      state={t('device.ready', { size: text.size(model.bytes) })}
+      isReady
       more={newer !== null && <p className="mt-1 text-sm">{t('device.newer', { size: text.size(newer.bytes) }) + ' ' + t('device.replaces')}</p>}
     >
       {newer !== null && <QuietButton onClick={() => onGet(newer)}>{t('device.newerGet')}</QuietButton>}
@@ -99,6 +100,12 @@ export function DeviceRowView({ row, ...actions }: { row: DeviceRow } & DeviceRo
         </RowView>
       );
   }
+}
+
+/** The rows to draw. The row of an old file has the button for the new one, so the new one gets no second row. */
+function withoutRepeats(rows: readonly DeviceRow[]): DeviceRow[] {
+  const inARow = new Set(rows.flatMap((row) => (row.kind === 'here' && row.newer !== null ? [row.newer.packId] : [])));
+  return rows.filter((row) => row.kind !== 'offer' || !inARow.has(row.model.packId));
 }
 
 type Question = { kind: 'remove'; model: DeviceModel } | { kind: 'goes'; wanted: DeviceModel };
@@ -129,7 +136,7 @@ export function DeviceRows({ ai, device }: { ai: AiServices; device: AiDevice })
 
   return (
     <>
-      {rows.map((row) => (
+      {withoutRepeats(rows).map((row) => (
         <DeviceRowView
           key={row.model.packId}
           row={row}

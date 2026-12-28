@@ -57,11 +57,11 @@ export function SignedOutWords({ userId, onDeleted, remove = deleteWordsHere }: 
   }
 
   return (
-    <div className="mt-4 border-y py-3">
+    <div className="py-4">
       <p className="text-sm">{t('openWords')}</p>
       <AlertDialog open={open} onOpenChange={(next) => void handleOpen(next)}>
         <AlertDialogTrigger asChild>
-          <Button type="button" variant="ghost" className="mt-2 min-h-11">
+          <Button type="button" variant="outline" className="mt-3 min-h-11">
             {t('openWordsRemove')}
           </Button>
         </AlertDialogTrigger>

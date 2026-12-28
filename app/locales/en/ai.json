@@ -6,6 +6,14 @@
   "limitHint": "The writing stops there and asks you.",
   "stay": "Stay connected on this device",
   "stayHint": "Your keys are kept in this browser, so you stay connected. A script that runs in this page could read them. Switch this off and a key is gone when you close the tab.",
+  "groups": {
+    "roles": "Which model does what",
+    "device": "Models on this device",
+    "deviceHint": "Free. What you write stays on this device.",
+    "connectionsHint": "Your accounts and servers. What you ask goes there.",
+    "connectionsNone": "Nothing is connected yet.",
+    "costs": "Costs and keys"
+  },
   "role": {
     "tutor": "The tutor",
     "tutorHint": "Answers your questions and talks with you.",
@@ -30,7 +38,6 @@
   "connections": {
     "title": "Connections",
     "device": "This device",
-    "deviceBody": "{{model}}, {{size}}.",
     "browser": "This browser",
     "browserBody": "Has a small model built in. It knows {{languages}}.",
     "add": "Add a connection"
@@ -93,9 +100,7 @@
     "roles": "These have no model then: {{roles}}."
   },
   "device": {
-    "bigger": "A bigger one",
-    "biggerBody": "{{model}}, {{size}}. It writes better, and it is slower.",
-    "tryTitle": "Try it",
+    "biggerBody": "A download of {{size}}. It writes better, and it is slower.",
     "tryMemory": "It needs about 8 GB of graphics memory. We cannot measure yours. If it does not start, the app goes back to the small one.",
     "tryPhone": "Not tested on phones. It can be slow, and it can close the tab.",
     "newer": "A newer file of this model is ready, {{size}}.",
@@ -106,7 +111,9 @@
     "goesAction": "Remove it and get {{model}}",
     "stopped": "This model stopped twice, so the app does not start it any more.",
     "startAgain": "Start it once more",
-    "replaces": "The old file goes when the new one is here."
+    "replaces": "The old file goes when the new one is here.",
+    "ready": "Ready, {{size}}.",
+    "offer": "A download of {{size}}."
   },
   "add": {
     "title": "Add a connection",

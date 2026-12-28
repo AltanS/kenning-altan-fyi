@@ -102,7 +102,7 @@ export function ClosedWordsView({
   }
 
   return (
-    <div className="mt-4 border-y py-3">
+    <div className="py-4">
       <p className="text-sm">{isAnother ? t('settings:otherClosedWords') : t('closedWords.here')}</p>
       {hasFailed && (
         <p role="alert" className="mt-1 text-sm text-destructive">
@@ -111,7 +111,7 @@ export function ClosedWordsView({
       )}
       <AlertDialog open={open} onOpenChange={(next) => void handleOpen(next)}>
         <AlertDialogTrigger asChild>
-          <Button type="button" variant="ghost" className="mt-2 min-h-11" disabled={isBusy}>
+          <Button type="button" variant="outline" className="mt-3 min-h-11" disabled={isBusy}>
             {t('closedWords.remove')}
           </Button>
         </AlertDialogTrigger>

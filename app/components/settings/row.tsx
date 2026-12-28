@@ -2,17 +2,30 @@ import { useId, type ReactNode } from 'react';
 
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '#app/components/ui/select';
 import { Switch } from '#app/components/ui/switch';
+import { cn } from '#app/lib/utils';
 
 /** A link like `/settings#data` leads here and puts the focus on the heading (`use-section-link.ts`). */
-export function SettingsSection({ id, title, children }: { id?: string; title: string; children: ReactNode }) {
+export function SettingsSection({ id, title, hint, children }: { id?: string; title: string; hint?: string; children: ReactNode }) {
   const headingId = useId();
   return (
-    <section id={id} aria-labelledby={headingId} className="border-t py-6 first:border-t-0 first:pt-2">
+    <section id={id} aria-labelledby={headingId} className="pt-9 first-of-type:pt-1">
       <h2 id={headingId} tabIndex={-1} className="font-display text-lg font-semibold tracking-tight outline-none">
         {title}
       </h2>
+      {hint !== undefined && <p className="mt-0.5 max-w-[60ch] text-sm text-muted-foreground">{hint}</p>}
       {children}
     </section>
+  );
+}
+
+/** One surface with its rows. Where a section has more than one, a title says what each is about. */
+export function SettingsGroup({ title, hint, children }: { title?: string; hint?: string; children: ReactNode }) {
+  return (
+    <div className={title === undefined ? 'mt-3' : 'mt-6 first-of-type:mt-4'}>
+      {title !== undefined && <h3 className="text-sm font-semibold">{title}</h3>}
+      {hint !== undefined && <p className="mt-0.5 max-w-[60ch] text-xs text-muted-foreground">{hint}</p>}
+      <div className={cn('divide-y rounded-lg border bg-card px-4 shadow-sm', title !== undefined && 'mt-2')}>{children}</div>
+    </div>
   );
 }
 
@@ -21,7 +34,9 @@ export function SettingsRow({ label, hint, labelId, children }: { label: ReactNo
   return (
     <div className="grid min-h-14 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 border-b py-3 last:border-b-0">
       <div className="min-w-0">
-        <div id={labelId}>{label}</div>
+        <div id={labelId} className="wrap-break-word hyphens-auto">
+          {label}
+        </div>
         {hint !== undefined && <div className="text-xs text-muted-foreground">{hint}</div>}
       </div>
       <div className="flex justify-end">{children}</div>
@@ -60,7 +75,7 @@ export function SelectRow<V extends string>({
           if (option !== undefined) onChange(option.value);
         }}
       >
-        <SelectTrigger aria-labelledby={labelId} className="min-h-11 w-36">
+        <SelectTrigger aria-labelledby={labelId} className="min-h-11 w-32 sm:w-44">
           <SelectValue placeholder={placeholder} />
         </SelectTrigger>
         <SelectContent>

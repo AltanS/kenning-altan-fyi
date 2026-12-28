@@ -1,11 +1,19 @@
 {
-  "title": "AI",
+  "title": "KI",
   "none": "Die Wortliste, die Regeln und die Übungen funktionieren ohne KI. Mit einem Sprachmodell bekommst du einen Tutor, der deine eigenen Fragen beantwortet, und du kannst Kurse erstellen.",
   "noneAction": "Modell wählen",
   "limit": "Limit für einen Kurs",
   "limitHint": "Dort hält das Schreiben an und fragt dich.",
   "stay": "Auf diesem Gerät verbunden bleiben",
   "stayHint": "Deine Schlüssel bleiben in diesem Browser, damit du verbunden bleibst. Ein Skript, das auf dieser Seite läuft, könnte sie lesen. Wenn du das ausschaltest, ist ein Schlüssel weg, sobald du den Tab schließt.",
+  "groups": {
+    "roles": "Welches Modell was macht",
+    "device": "Modelle auf diesem Gerät",
+    "deviceHint": "Kostenlos. Was du schreibst, bleibt auf diesem Gerät.",
+    "connectionsHint": "Deine Konten und Server. Was du fragst, geht dorthin.",
+    "connectionsNone": "Noch nichts verbunden.",
+    "costs": "Kosten und Schlüssel"
+  },
   "role": {
     "tutor": "Der Tutor",
     "tutorHint": "Beantwortet deine Fragen und führt Gespräche mit dir.",
@@ -30,7 +38,6 @@
   "connections": {
     "title": "Verbindungen",
     "device": "Dieses Gerät",
-    "deviceBody": "{{model}}, {{size}}.",
     "browser": "Dieser Browser",
     "browserBody": "Hat ein kleines Modell eingebaut. Es kann {{languages}}.",
     "add": "Verbindung hinzufügen"
@@ -93,9 +100,7 @@
     "roles": "Dann ist hier kein Modell mehr gewählt: {{roles}}."
   },
   "device": {
-    "bigger": "Ein größeres",
-    "biggerBody": "{{model}}, {{size}}. Es schreibt besser und ist langsamer.",
-    "tryTitle": "Ausprobieren",
+    "biggerBody": "Ein Download von {{size}}. Es schreibt besser und ist langsamer.",
     "tryMemory": "Es braucht etwa 8 GB Grafikspeicher. Wie viel du hast, können wir nicht messen. Startet es nicht, nimmt die App wieder das kleine.",
     "tryPhone": "Auf Handys nicht getestet. Es kann langsam sein, und der Tab kann sich dabei schließen.",
     "newer": "Es gibt eine neuere Datei dieses Modells, {{size}}.",
@@ -106,7 +111,9 @@
     "goesAction": "Entfernen und {{model}} laden",
     "stopped": "Dieses Modell ist zweimal abgestürzt, deshalb startet die App es nicht mehr.",
     "startAgain": "Noch einmal starten",
-    "replaces": "Die alte Datei wird gelöscht, wenn die neue da ist."
+    "replaces": "Die alte Datei wird gelöscht, wenn die neue da ist.",
+    "ready": "Bereit, {{size}}.",
+    "offer": "Ein Download von {{size}}."
   },
   "add": {
     "title": "Verbindung hinzufügen",
