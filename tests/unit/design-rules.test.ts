@@ -42,6 +42,13 @@ const CSS_DECLARATION = /border-left(?:-width)?\s*:\s*(\d+(?:\.\d+)?)px/g;
 /** Written as an escape on purpose, so this file does not trip its own rule. */
 const EM_DASH = '\u2014';
 
+/** A rounded element (`rounded-sm`, `rounded-lg`, `rounded-t-md`, etc.) paired with a single-side border on the same line. */
+const ROUNDED_ONE_SIDE_BORDER =
+  /(?:rounded-(?:sm|md|lg|xl|2xl|3xl|full|[blrt]-)[^\n"']*border-[blrt](?:-|\b)|border-[blrt](?:-|\b)[^\n"']*rounded-(?:sm|md|lg|xl|2xl|3xl|full|[blrt]-))/;
+
+/** Hard 3D bottom-lip shadow (`shadow-[0_2px_0_...]` or `0 2px 0`). */
+const HARD_LIP_SHADOW = /(?:shadow-\[0_[2-9]px_0_|box-shadow\s*:\s*0\s+[2-9]px\s+0\b)/;
+
 function walk(directory: string, extensions: readonly string[]): string[] {
   const found: string[] = [];
   for (const entry of readdirSync(directory, { withFileTypes: true })) {
@@ -86,6 +93,30 @@ function findEmDashes(source: string): { line: number; text: string }[] {
   for (let index = 0; index < lines.length; index += 1) {
     const line = lines[index] ?? '';
     if (!line.includes(EM_DASH)) continue;
+    hits.push({ line: index + 1, text: line.trim() });
+  }
+  return hits;
+}
+
+/** Lines pairing a rounded corner utility with a single-side border utility. */
+function findRoundedSingleSideBorders(source: string): { line: number; text: string }[] {
+  const hits: { line: number; text: string }[] = [];
+  const lines = source.split('\n');
+  for (let index = 0; index < lines.length; index += 1) {
+    const line = lines[index] ?? '';
+    if (!ROUNDED_ONE_SIDE_BORDER.test(line)) continue;
+    hits.push({ line: index + 1, text: line.trim() });
+  }
+  return hits;
+}
+
+/** Lines using a 3D bottom-lip keycap shadow. */
+function findHardLipShadows(source: string): { line: number; text: string }[] {
+  const hits: { line: number; text: string }[] = [];
+  const lines = source.split('\n');
+  for (let index = 0; index < lines.length; index += 1) {
+    const line = lines[index] ?? '';
+    if (!HARD_LIP_SHADOW.test(line)) continue;
     hits.push({ line: index + 1, text: line.trim() });
   }
   return hits;
@@ -149,5 +180,24 @@ describe('design rules', () => {
   it('uses no em dash in app/**/*.tsx and cli/**/*.ts', () => {
     const hits = scan([...appTsx, ...cliTs], findEmDashes);
     assert.deepEqual(hits, [], report('Never use em dashes in copy, use a comma instead.', hits));
+  });
+
+  it('uses no single-side border on a rounded element in app/**/*.tsx', () => {
+    assert.equal(findRoundedSingleSideBorders('<div className="rounded-md border-b-2" />').length, 1);
+    assert.equal(findRoundedSingleSideBorders('<div className="rounded-none border-b-2" />').length, 0);
+    assert.equal(findRoundedSingleSideBorders('<div className="rounded-lg border-2 border-dashed" />').length, 0);
+    const hits = scan(appTsx, findRoundedSingleSideBorders);
+    assert.deepEqual(
+      hits,
+      [],
+      report('Never combine rounded corners with a single-side border; use a uniform four-sided border.', hits),
+    );
+  });
+
+  it('uses no 3D bottom-lip shadow in app/**/*.{css,tsx}', () => {
+    assert.equal(findHardLipShadows('<button className="rounded-lg shadow-[0_2px_0_#ccc]" />').length, 1);
+    assert.equal(findHardLipShadows('<button className="rounded-lg shadow-sm" />').length, 0);
+    const hits = scan([...appCss, ...appTsx], findHardLipShadows);
+    assert.deepEqual(hits, [], report('Never use a hard 3D bottom-lip shadow; use a soft shadow token.', hits));
   });
 });

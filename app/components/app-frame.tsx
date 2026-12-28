@@ -38,7 +38,10 @@ export function AppFrame() {
           <KenningMark className="size-8 shrink-0" />
           <span className="font-display text-lg font-semibold">{APP_NAME}</span>
         </div>
-        <div className="flex flex-col gap-1 px-2 pt-10">
+        <div className="px-2 pt-3">
+          <div className="h-[132px] rounded-xl border bg-card/60" />
+        </div>
+        <div className="flex flex-col gap-1 px-2 pt-4">
           {primaryNavigationItems.map((item) => (
             <span key={item.to} className="flex h-8 items-center gap-2 p-2 text-sm">
               <item.icon className="size-4 shrink-0" />

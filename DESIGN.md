@@ -233,19 +233,17 @@ holds a date or a rule name.
 - Shadows: Use `shadow-sm` at rest, `hover:shadow-md` on interactive cards, and
   `shadow-lg` on overlays. Never apply heavier shadows to elements at rest.
 - **Shadows are neutral black at low alpha.** The `--shadow-*` scale is
-  redefined in `@theme` over `hsl(0 0% 8%)`. It was tinted `hsl(28 40% 12%)`
-  while the surfaces were warm cream; on a pure white page a tinted shadow reads
-  as a stain. Alpha does all the work. Use the `shadow-*` utilities as normal,
-  they pick this up for free. Never write a raw `box-shadow`.
+  redefined in `@theme` over `hsl(0 0% 8%)`. Use the `shadow-*` utilities as
+  normal, they pick this up for free. Never write a raw `box-shadow` or a
+  hard bottom-lip shadow (`shadow-[0_2px_0_...]`).
 - Interactive-card hover recipe: Apply `transition-all duration-200
-  hover:shadow-md hover:border-brand-ink/40`. Omit `dark:` prefixes because the
-  tokens adapt to the active theme automatically.
-- Page container: Use `mx-auto max-w-3xl px-4 sm:px-6`. The translate page
-  is narrower still at `max-w-2xl`, see section 3. Keep the single-column layout
-  narrow. Full-width translation text is hard to read.
-- Single column is the default and the burden of proof sits on a second one. A
-  screen here holds a short question and a short answer, so a second column
-  mostly buys empty space plus a second set of edges to keep aligned.
+  hover:shadow-md hover:border-target-border`. Omit `dark:` prefixes because
+  the tokens adapt to the active theme automatically.
+- Page containers: Use `mx-auto w-full max-w-6xl` for primary desktop
+  workspaces (Translate side-by-side panes, Practice Session stage + rail,
+  Practice Hub dashboard, Shared Courses grid) and `max-w-5xl` for Settings,
+  Notebook, Own Courses, and Device Check. Collapse cleanly to one column on
+  390 px phones.
 - Vertical rhythm: Use `space-y-6` between page sections, `space-y-4` inside
   cards, and `gap-2` between form labels and inputs.
 
@@ -375,8 +373,10 @@ true.** Apply these priority rules:
   triggering element.
 - No Google Fonts and no CDN assets. Self-host all resources.
 - No custom card or badge utility combinations when an existing recipe applies.
-- No hero card, and no two-column layout on the translate page, at any breakpoint.
-  See section 3.
+- No single-side border accents (`border-b-*`, `border-l-*`, `border-t-*`,
+  `border-r-*`) on any rounded element (`rounded-*`), and no 3D bottom-lip
+  keycap shadows. Every rounded element carries a uniform border on all four
+  sides plus a soft shadow.
 - No `flex-wrap` on a row whose cells have to line up with something below
   them. Use a grid, so the alignment is a property of the layout rather than of
   the current viewport width.
