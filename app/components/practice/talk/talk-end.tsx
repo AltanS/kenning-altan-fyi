@@ -106,7 +106,7 @@ export function TalkEnd({ count, language, who, hasTalk, actions, onAgain, child
     headRef.current?.scrollIntoView({ block: 'center' });
   }, []);
   return (
-    <section className="mt-6 border-t border-brand-ink pt-5">
+    <section className="mt-6 border-t pt-6">
       <h3
         ref={headRef}
         tabIndex={-1}

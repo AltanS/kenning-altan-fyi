@@ -13,7 +13,8 @@ export function Target({ lang, className, children }: { lang: Lang; className?: 
   );
 }
 
-const INK = 'font-bold underline decoration-2 underline-offset-4';
+/** The part to look at. The dotted line says it to who does not see the blue. */
+const INK = 'font-bold text-target underline decoration-dotted decoration-2 underline-offset-4';
 
 export function InkedParts({ parts }: { parts: readonly MarkedPart[] }) {
   return placeParts(parts).map(({ at, part }) =>

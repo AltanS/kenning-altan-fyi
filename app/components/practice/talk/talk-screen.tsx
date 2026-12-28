@@ -7,6 +7,7 @@ import { useTutorServices } from '#app/components/model/tutor-services';
 import { Button } from '#app/components/ui/button';
 import { LANGS, type Lang } from '#app/lib/lang';
 import type { Scene } from '#app/lib/tutor/types';
+import { cn } from '#app/lib/utils';
 import { coursePackOf, type LanguageContent } from '../content/language-content';
 import { useCourseArrival, useLanguageContent } from '../content/use-language-content';
 import { CourseNotice } from '../course/course-notice';
@@ -15,22 +16,25 @@ import { useLearner } from '../learner/use-learner';
 import { languageName } from '../text/language-name';
 import { ContentLoading } from '../ui/content-loading';
 import { PageTitle } from '../ui/page-title';
+import { FOCAL_PANEL, WIDE_PAGE } from '../ui/panel';
 import { RuledLines } from '../ui/ruled';
 import { SceneDialogue } from './scene-dialogue';
 import { SceneStart } from './scene-start';
+import { GoalsAhead } from './talk-goals';
+import { SceneCard, TalkLayout } from './talk-layout';
 import { TalkRun } from './talk-run';
 import { useTalkPage } from './use-talk-page';
 
 function NoScene() {
   const { t } = useTranslation('talk');
   return (
-    <>
+    <div className={cn(FOCAL_PANEL, 'max-w-3xl')}>
       <h2 className="font-display text-[1.375rem] font-semibold tracking-tight">{t('notFoundTitle')}</h2>
       <p className="mt-2 text-muted-foreground">{t('notFoundBody')}</p>
       <Button asChild variant="outline" className="mt-5 h-11 px-4">
         <Link to="/practice">{t('backToPractice')}</Link>
       </Button>
-    </>
+    </div>
   );
 }
 
@@ -50,7 +54,6 @@ function SceneTalk({ scene, content, setup }: SceneViewProps) {
   const [isWritten, setWritten] = useState(false);
   const [round, setRound] = useState(0);
   const { explainIn } = setup;
-  const setting = <p className="mt-3 max-w-[60ch] text-[1.0625rem]">{scene.setting[explainIn]}</p>;
 
   if (talk instanceof Object) {
     return (
@@ -63,30 +66,32 @@ function SceneTalk({ scene, content, setup }: SceneViewProps) {
         explainIn={explainIn}
         onAgain={() => page.start(talk.anchor)}
         onNoModel={page.leave}
-      >
-        {setting}
-      </TalkRun>
+      />
     );
   }
-  if (model === undefined || talk === undefined) {
+  const isLoading = model === undefined || talk === undefined;
+  if (!isLoading && (model === null || isWritten)) {
     return (
-      <>
-        {setting}
-        <RuledLines />
-      </>
+      <SceneDialogue
+        key={round}
+        scene={scene}
+        content={content}
+        setup={setup}
+        onAgain={() => setRound((count) => count + 1)}
+      />
     );
   }
   return (
-    <>
-      {setting}
-      {model === null || isWritten ?
-        <SceneDialogue
-          key={round}
-          scene={scene}
-          content={content}
-          setup={setup}
-          onAgain={() => setRound((count) => count + 1)}
-        />
+    <TalkLayout
+      rail={
+        <>
+          <SceneCard setting={scene.setting[explainIn]} />
+          <GoalsAhead scene={scene} explainIn={explainIn} />
+        </>
+      }
+    >
+      {isLoading || model === null ?
+        <RuledLines />
       : <SceneStart
           partner={scene.partner.name}
           language={languageName(lang, i18n.language)}
@@ -96,7 +101,7 @@ function SceneTalk({ scene, content, setup }: SceneViewProps) {
           onWritten={() => setWritten(true)}
         />
       }
-    </>
+    </TalkLayout>
   );
 }
 
@@ -129,7 +134,7 @@ export function TalkScreen({ sceneId }: { sceneId: string }) {
   // The id of a scene starts with its language, as the id of a unit does.
   const lang = LANGS.find((candidate) => sceneId.startsWith(`${candidate}.`)) ?? setup?.lang ?? null;
   return (
-    <div className="mx-auto w-full max-w-[42rem]">
+    <div className={WIDE_PAGE}>
       {setup === null && <RuledLines />}
       {setup !== null &&
         (lang === null ? <NoScene /> : <SceneOf key={sceneId} sceneId={sceneId} lang={lang} setup={setup} />)}

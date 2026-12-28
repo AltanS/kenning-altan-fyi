@@ -12,28 +12,30 @@ export function FormRows({ rows, lemma, lang }: { rows: readonly FormRow[]; lemm
   const { t } = useTranslation('session');
   if (rows.length === 0) return null;
   return (
-    <table className="mt-3 w-full border-collapse text-[0.9375rem]">
-      <caption className="pb-1.5 text-left text-xs text-muted-foreground">
-        <Fill text={t('formsOf', { word: SLOT })}>
-          <Target lang={lang}>{lemma}</Target>
-        </Fill>
-      </caption>
-      <tbody>
-        {rows.map(({ slot, form, isAsked }) => (
-          <tr
-            key={slot ?? 'base'}
-            aria-current={isAsked ? 'true' : undefined}
-            className={cn('border-y', isAsked && 'bg-muted font-semibold')}
-          >
-            <td className="px-2 py-2">
-              <Target lang={lang}>
-                <InkedText text={form} />
-              </Target>
-            </td>
-            <td className="px-2 py-2">{slot === null ? t('slot.inf') : <SlotTitle slot={slot} lang={lang} />}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
+    <div className="mt-3 overflow-hidden rounded-lg border bg-card">
+      <table className="w-full border-collapse text-[0.9375rem]">
+        <caption className="border-b px-3 py-2 text-left text-xs font-semibold text-muted-foreground">
+          <Fill text={t('formsOf', { word: SLOT })}>
+            <Target lang={lang}>{lemma}</Target>
+          </Fill>
+        </caption>
+        <tbody>
+          {rows.map(({ slot, form, isAsked }) => (
+            <tr
+              key={slot ?? 'base'}
+              aria-current={isAsked ? 'true' : undefined}
+              className={cn('not-first:border-t', isAsked && 'bg-target-subtle font-semibold')}
+            >
+              <td className="px-3 py-2">
+                <Target lang={lang}>
+                  <InkedText text={form} />
+                </Target>
+              </td>
+              <td className="px-3 py-2">{slot === null ? t('slot.inf') : <SlotTitle slot={slot} lang={lang} />}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }

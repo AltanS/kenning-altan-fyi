@@ -49,7 +49,7 @@ describe('the word that is written once', () => {
 
   it('says nothing about an empty field', () => {
     assert.equal(check('  '), null);
-    assert.equal(said(''), 'Optional: write it once more, and it is easier to remember.');
+    assert.equal(said(''), 'Write it once more, and it is easier to remember.');
   });
 });
 

@@ -1,4 +1,5 @@
 /** Before the first answer: the way in, and what waits behind it. */
+import { ArrowRight, BookOpen, Languages, PenLine } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { Button } from '#app/components/ui/button';
@@ -6,27 +7,33 @@ import type { CourseState, LanguageContent } from '../content/language-content';
 import { getWayOf } from '../course/course-notice';
 import { GetCourse } from '../course/get-course';
 import { languageName } from '../text/language-name';
-import { Section } from '../ui/section';
+import { FOCAL_PANEL, Panel } from '../ui/panel';
+import { LanguagePill } from './language-pill';
 import { LookUpButton } from './look-up-button';
 
 /** The parts of the first plan, in the order in which they come. */
-const PARTS = ['words', 'rule', 'exercises'] as const;
+const PARTS = [
+  { part: 'words', icon: Languages },
+  { part: 'rule', icon: BookOpen },
+  { part: 'exercises', icon: PenLine },
+] as const;
 
-function FirstSession() {
+export function FirstSession() {
   const { t } = useTranslation('practice');
   return (
-    <Section title={t('firstSession.heading')}>
-      <ol className="border-t">
-        {PARTS.map((part, index) => (
-          <li key={part} className="grid grid-cols-[1.5rem_1fr] border-b py-3">
-            <span aria-hidden="true" className="text-sm leading-6 font-medium text-muted-foreground tabular-nums">
-              {index + 1}
+    <Panel title={t('firstSession.heading')}>
+      <ol className="grid gap-2.5">
+        {PARTS.map(({ part, icon: Icon }, index) => (
+          <li key={part} className="flex items-start gap-3 rounded-xl border bg-surface-subtle p-4">
+            <span className="flex items-center gap-2 text-sm font-semibold text-target tabular-nums">
+              <span aria-hidden="true">{index + 1}</span>
+              <Icon aria-hidden="true" className="size-4.5" />
             </span>
-            {t(`firstSession.${part}`)}
+            <span className="min-w-0 text-[0.9375rem] leading-snug">{t(`firstSession.${part}`)}</span>
           </li>
         ))}
       </ol>
-    </Section>
+    </Panel>
   );
 }
 
@@ -59,23 +66,29 @@ export function FirstDay({ content: { course, lang }, way, onStartCourse, onRelo
   const { t, i18n } = useTranslation('practice');
   const getWay = course.state === 'absent' || course.state === 'unreadable' ? getWayOf(course) : null;
   return (
-    <>
-      <section>
-        <h2 className="font-display text-[1.375rem] leading-snug font-semibold tracking-tight">{t(COPY[way].title)}</h2>
-        <p className="mt-2 max-w-[46ch] text-muted-foreground">
-          {t(COPY[way].body, { language: languageName(lang, i18n.language) })}
-        </p>
-        <div className="mt-5 flex flex-wrap gap-2">
-          {(way === 'start' || way === 'arriving') && (
-            <Button type="button" className="h-11 px-4" pending={way === 'arriving'} onClick={onStartCourse}>
-              {t('emptyCourse')}
-            </Button>
-          )}
-          {getWay !== null && <GetCourse lang={lang} way={getWay} isMain onReady={onReload} />}
-          <LookUpButton isMain={way === 'own'} />
-        </div>
-      </section>
-      {way !== 'own' && <FirstSession />}
-    </>
+    <section className={FOCAL_PANEL}>
+      <LanguagePill lang={lang} />
+      <h2 className="mt-3.5 font-display text-[1.75rem] leading-tight font-semibold tracking-tight text-balance sm:text-4xl">
+        {t(COPY[way].title)}
+      </h2>
+      <p className="mt-2 max-w-[46ch] text-lg text-muted-foreground">
+        {t(COPY[way].body, { language: languageName(lang, i18n.language) })}
+      </p>
+      <div className="mt-6 flex flex-wrap gap-2.5">
+        {(way === 'start' || way === 'arriving') && (
+          <Button
+            type="button"
+            className="h-12 px-5 text-base max-sm:w-full"
+            pending={way === 'arriving'}
+            onClick={onStartCourse}
+          >
+            {t('emptyCourse')}
+            {way === 'start' && <ArrowRight aria-hidden="true" />}
+          </Button>
+        )}
+        {getWay !== null && <GetCourse lang={lang} way={getWay} isMain onReady={onReload} />}
+        <LookUpButton isMain={way === 'own'} />
+      </div>
+    </section>
   );
 }

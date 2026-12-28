@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Button } from '#app/components/ui/button';
 import type { Lang } from '#app/lib/lang';
 import { reportError } from '#app/lib/report-error';
+import { cn } from '#app/lib/utils';
 import { useContentSource } from '../content/content-context';
 
 type Download = { state: 'idle' } | { state: 'running'; percent: number } | { state: 'failed' };
@@ -62,12 +63,12 @@ export function GetCourse({ lang, way, isMain, onReady }: GetCourseProps) {
   };
 
   return (
-    <div>
+    <div className={cn(isMain && 'max-sm:w-full')}>
       <Button
         type="button"
         variant={isMain ? 'default' : 'outline'}
         pending={download.state === 'running'}
-        className="h-11 px-4 tabular-nums"
+        className={cn('tabular-nums', isMain ? 'h-12 px-5 text-base max-sm:w-full' : 'h-11 px-4')}
         onClick={() => void start()}
       >
         {download.state === 'running' ? t('gettingCourse', { percent: download.percent }) : label}

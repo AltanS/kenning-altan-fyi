@@ -7,6 +7,8 @@ import { PlaceLine, type ModelWho } from '#app/components/model/model-line';
 import { QuietButton } from '#app/components/model/quiet-button';
 import { Button } from '#app/components/ui/button';
 import type { Lang } from '#app/lib/lang';
+import { cn } from '#app/lib/utils';
+import { TONE_BOX } from '../ui/tones';
 import { SpeakNote } from './speak-note';
 import { useSpeak } from './use-speak';
 
@@ -51,10 +53,10 @@ export function TalkLineForm(props: TalkLineFormProps) {
   }
 
   return (
-    <form onSubmit={send} className="mt-6 scroll-mb-4 border-t pt-3">
+    <form onSubmit={send} className="mt-6 scroll-mb-4 border-t pt-4">
       <PlaceLine who={who} />
-      <div className="mt-2 flex items-end gap-2">
-        <label className="block min-w-0 flex-1 text-sm font-semibold">
+      <div className={cn('mt-3 flex flex-wrap items-end gap-2 rounded-xl p-3.5 sm:p-5', TONE_BOX.target)}>
+        <label className="block min-w-0 flex-1 text-sm font-semibold text-target max-sm:basis-full">
           {t('talk:inputLabel', { language })}
           <textarea
             ref={fieldRef}
@@ -76,7 +78,7 @@ export function TalkLineForm(props: TalkLineFormProps) {
               event.preventDefault();
               send();
             }}
-            className="mt-1.5 block field-sizing-content min-h-11 w-full min-w-0 resize-none rounded-md border border-input bg-transparent px-3 py-2 font-mono text-base font-normal shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 dark:bg-input/30"
+            className="mt-1.5 block field-sizing-content min-h-11 w-full min-w-0 resize-none rounded-lg border border-target bg-card px-3 py-2 font-mono text-base font-medium text-foreground shadow-xs outline-none focus-visible:ring-[3px] focus-visible:ring-target/25"
           />
         </label>
         {speak.canSpeak && (
@@ -98,7 +100,7 @@ export function TalkLineForm(props: TalkLineFormProps) {
             : <Mic aria-hidden="true" className="size-4.5" />}
           </Button>
         )}
-        <Button type="submit" className="h-11 px-4" disabled={isWaiting || isListening}>
+        <Button type="submit" className="h-11 px-4 max-sm:w-full" disabled={isWaiting || isListening}>
           {t('talk:send')}
         </Button>
       </div>

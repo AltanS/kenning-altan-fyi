@@ -1,10 +1,12 @@
 /** What was hard in the last seven days, before the exercises for it. */
+import { ArrowRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Navigate } from 'react-router';
 
 import { Link } from '#app/components/link';
 import { useLiveModel } from '#app/components/model/use-live-model';
 import { Button } from '#app/components/ui/button';
+import { cn } from '#app/lib/utils';
 import type { LanguageContent } from '../content/language-content';
 import { useLanguageContent } from '../content/use-language-content';
 import type { LearnerSetup } from '../learner/learner-setup';
@@ -12,6 +14,7 @@ import { useLearner } from '../learner/use-learner';
 import { ownCourseOf, setupForCourse } from '../own/own-courses';
 import { ContentLoading } from '../ui/content-loading';
 import { PageTitle } from '../ui/page-title';
+import { FOCAL_PANEL } from '../ui/panel';
 import { WEEK_SESSION_PATH } from './paths';
 import { useWeek } from './use-week';
 import { weekFacts, type WeekPage } from './week-topics';
@@ -33,29 +36,36 @@ function WeekStart({ page, content, setup, hasModel }: WeekStartProps) {
       <PageTitle backTo="/practice" backLabel={t('talk:back')}>
         {t('week.title')}
       </PageTitle>
-      <p className="mt-3 max-w-[60ch] text-[1.0625rem]">{t('week.body')}</p>
-      <ol className="mt-5 border-t">
-        {topics.map(({ unit, misses }, index) => {
-          const { explainIn } = setupForCourse(setup, ownCourseOf(own, unit));
-          return (
-            <li key={unit.id} className="grid grid-cols-[1.75rem_1fr] border-b py-3.5">
-              <span className="text-sm leading-6 text-muted-foreground tabular-nums">{index + 1}</span>
-              <div className="min-w-0">
-                <p lang={explainIn} className="font-semibold">
-                  {unit.title[explainIn]}
-                </p>
-                <p className="mt-0.5 text-sm text-muted-foreground">{t('week.missed', { count: misses })}</p>
-              </div>
-            </li>
-          );
-        })}
-      </ol>
-      {hasModel && <WeekText week={week} lang={content.lang} />}
-      <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
-        <Button asChild className="h-11 min-w-36 px-4 max-sm:w-full">
-          <Link to={WEEK_SESSION_PATH}>{t('week.start')}</Link>
-        </Button>
-        <span className="text-sm text-muted-foreground tabular-nums">{t('week.facts', { count, minutes })}</span>
+      <div className={cn(FOCAL_PANEL, 'mt-4')}>
+        <p className="max-w-[60ch] text-lg leading-snug font-semibold">{t('week.body')}</p>
+        <ol className="mt-5 grid gap-2.5">
+          {topics.map(({ unit, misses }, index) => {
+            const { explainIn } = setupForCourse(setup, ownCourseOf(own, unit));
+            return (
+              <li key={unit.id} className="flex items-start gap-3.5 rounded-xl border bg-surface-subtle p-4">
+                <span className="grid size-8 shrink-0 place-items-center rounded-lg border border-target-border bg-target-subtle text-sm font-semibold text-target tabular-nums">
+                  {index + 1}
+                </span>
+                <div className="min-w-0">
+                  <p lang={explainIn} className="font-semibold">
+                    {unit.title[explainIn]}
+                  </p>
+                  <p className="mt-0.5 text-sm text-muted-foreground">{t('week.missed', { count: misses })}</p>
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+        {hasModel && <WeekText week={week} lang={content.lang} />}
+        <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2">
+          <Button asChild className="h-12 min-w-36 px-5 text-base max-sm:w-full">
+            <Link to={WEEK_SESSION_PATH}>
+              {t('week.start')}
+              <ArrowRight aria-hidden="true" />
+            </Link>
+          </Button>
+          <span className="text-sm text-muted-foreground tabular-nums">{t('week.facts', { count, minutes })}</span>
+        </div>
       </div>
     </>
   );
@@ -79,7 +89,7 @@ function WeekOf({ setup }: { setup: LearnerSetup }) {
 export function WeekStartScreen() {
   const setup = useLearner();
   return (
-    <div className="mx-auto w-full max-w-[42rem]">
+    <div className="mx-auto w-full max-w-3xl">
       {setup === null ?
         <ContentLoading />
       : <WeekOf setup={setup} />}

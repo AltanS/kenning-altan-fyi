@@ -34,10 +34,14 @@ export function CourseNotice({ content, onReload }: CourseNoticeProps) {
   const language = languageName(lang, i18n.language);
   if (course.state === 'ready') return null;
   if (course.state === 'none')
-    return <p className="border-y py-3.5 text-sm text-muted-foreground">{t('courseNone', { language })}</p>;
+    return (
+      <p className="rounded-xl border bg-surface-subtle p-4 text-sm text-muted-foreground">
+        {t('courseNone', { language })}
+      </p>
+    );
   if (course.state === 'unknown') {
     return (
-      <div className="border-y py-3.5 text-sm">
+      <div className="rounded-xl border bg-surface-subtle p-4 text-sm">
         <p className="text-muted-foreground">
           {t('courseUnknown')} {t('noPackBody')}
         </p>
@@ -48,7 +52,7 @@ export function CourseNotice({ content, onReload }: CourseNoticeProps) {
   const { fact, reason } = COPY[course.state === 'absent' ? course.why : course.state];
   const way = getWayOf(course);
   return (
-    <div className="grid gap-3 border-y py-3.5">
+    <div className="grid gap-3 rounded-xl border bg-surface-subtle p-4">
       <div>
         <p>{t(fact, { language })}</p>
         <p className="text-sm text-muted-foreground">{t(reason)}</p>

@@ -7,9 +7,11 @@ import { whoOf } from '#app/components/model/model-line';
 import { useTutorServices } from '#app/components/model/tutor-services';
 import { Button } from '#app/components/ui/button';
 import type { ExplainLang, Lang } from '#app/lib/lang';
+import { cn } from '#app/lib/utils';
 import { useLearner } from '../learner/use-learner';
 import { languageName } from '../text/language-name';
 import { PageTitle } from '../ui/page-title';
+import { FOCAL_PANEL } from '../ui/panel';
 import { RuledLines } from '../ui/ruled';
 import { FreeStart } from './free-start';
 import { TalkRun } from './talk-run';
@@ -21,13 +23,13 @@ function NeedsModel() {
   const { FirstModelSheet } = useTutorServices();
   const [isOpen, setOpen] = useState(false);
   return (
-    <>
-      <p className="mt-3 max-w-[60ch] text-[1.0625rem]">{t('talk.freeNeeds')}</p>
+    <div className={cn(FOCAL_PANEL, 'mt-4')}>
+      <p className="max-w-[60ch] text-lg leading-snug font-semibold">{t('talk.freeNeeds')}</p>
       <Button type="button" className="mt-5 h-11 px-4" onClick={() => setOpen(true)}>
         {t('ask.noneAction')}
       </Button>
       <FirstModelSheet isOpen={isOpen} onClose={() => setOpen(false)} />
-    </>
+    </div>
   );
 }
 
@@ -46,12 +48,14 @@ function FreeTalk({ lang, explainIn }: { lang: Lang; explainIn: ExplainLang }) {
       {!isReady && <RuledLines />}
       {isReady && talk === null && model === null && <NeedsModel />}
       {isReady && talk === null && model !== null && (
-        <FreeStart
-          language={languageName(lang, i18n.language)}
-          who={whoOf(model)}
-          info={tutor.infoOf({ family: model.family, cls: model.cls, move: 'talk-free', lang })}
-          onStart={(chosen) => page.start({ kind: 'free', lang, topic: chosen })}
-        />
+        <div className={cn(FOCAL_PANEL, 'mt-4')}>
+          <FreeStart
+            language={languageName(lang, i18n.language)}
+            who={whoOf(model)}
+            info={tutor.infoOf({ family: model.family, cls: model.cls, move: 'talk-free', lang })}
+            onStart={(chosen) => page.start({ kind: 'free', lang, topic: chosen })}
+          />
+        </div>
       )}
       {isReady && talk !== null && (
         <TalkRun
@@ -74,7 +78,7 @@ export function FreeTalkScreen() {
   // Practice asks for the language first.
   if (setup !== null && setup.lang === null) return <Navigate to="/practice" replace />;
   return (
-    <div className="mx-auto w-full max-w-[42rem]">
+    <div className="mx-auto w-full max-w-3xl">
       {setup === null && <RuledLines />}
       {setup !== null && setup.lang !== null && (
         <FreeTalk key={setup.lang} lang={setup.lang} explainIn={setup.explainIn} />

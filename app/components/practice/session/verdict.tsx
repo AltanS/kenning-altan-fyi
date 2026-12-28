@@ -1,16 +1,19 @@
 /** What stands under a line after the answer: both forms and the one rule behind them. No verdict on the learner. */
+import type { ReactNode } from 'react';
 import type { TFunction } from 'i18next';
-import { Check, Pencil } from 'lucide-react';
+import { CircleCheck, CircleHelp, CircleX, Eye, type LucideIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import type { ExplainLang, Lang } from '#app/lib/lang';
 import { ownPartOf } from '#app/lib/tutor/plan/item-key';
 import type { Feedback, Unit } from '#app/lib/tutor/types';
+import { cn } from '#app/lib/utils';
 import type { LanguageContent } from '../content/language-content';
 import type { LearnerSetup } from '../learner/learner-setup';
 import { ExplainText } from '../text/explain-text';
 import { Fill, quote, SLOT } from '../text/fill';
 import { DiffText, InkedText, Target } from '../text/target-text';
+import { TONE_BOX, TONE_INK, type Tone } from '../ui/tones';
 import { FormRows } from './form-rows';
 import { formTable, type FormRow } from './form-table';
 import type { LetterSlip } from './letter-slip';
@@ -18,9 +21,33 @@ import { RuleLink } from './rule-link';
 import type { Shown } from './session-state';
 import { unitOf, type Task } from './task';
 
-const HEAD = 'flex items-start gap-2.5 text-lg leading-snug font-semibold';
-
 const isOwnUnit = (unit: Unit | null): boolean => unit !== null && ownPartOf(unit.id) !== null;
+
+interface Look {
+  tone: Tone;
+  icon: LucideIcon;
+}
+
+/** Asking for the answer is no miss, so it wears the colour of a hint. Beside an unchecked answer nothing says a verdict. */
+const LOOKS = {
+  right: { tone: 'success', icon: CircleCheck },
+  miss: { tone: 'miss', icon: CircleX },
+  revealed: { tone: 'hint', icon: Eye },
+  'not-checked': { tone: 'neutral', icon: CircleHelp },
+} as const satisfies Record<Shown['kind'], Look>;
+
+/** The box of a verdict: its sign at the left, and everything that belongs to it in one column beside the sign. */
+function VerdictBox({ kind, children }: { kind: Shown['kind']; children: ReactNode }) {
+  const { tone, icon: Icon } = LOOKS[kind];
+  return (
+    <div className={cn('flex items-start gap-3 rounded-xl p-4 shadow-xs', TONE_BOX[tone])}>
+      <Icon aria-hidden="true" className={cn('mt-0.5 size-5.5 shrink-0', TONE_INK[tone])} />
+      <div className="min-w-0 flex-1">{children}</div>
+    </div>
+  );
+}
+
+const HEAD = 'text-lg leading-snug font-semibold wrap-anywhere';
 
 function RightHead({ shown, lang }: { shown: Shown; lang: Lang }) {
   const { t } = useTranslation('session');
@@ -29,17 +56,14 @@ function RightHead({ shown, lang }: { shown: Shown; lang: Lang }) {
   return (
     <>
       <p className={HEAD}>
-        <Check aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-success" />
-        <span>
-          {feedback.frame === 'right' ?
-            t('right')
-          : <Fill text={almost.text}>
-              <Target lang={lang}>
-                <InkedText text={almost.answer} />
-              </Target>
-            </Fill>
-          }
-        </span>
+        {feedback.frame === 'right' ?
+          t('right')
+        : <Fill text={almost.text}>
+            <Target lang={lang}>
+              <InkedText text={almost.answer} />
+            </Target>
+          </Fill>
+        }
       </p>
       {letters !== null && <Sentences texts={letterTexts(letters, t)} lang={lang} />}
       {isArticleUnchecked && <p className="mt-2 max-w-[60ch]">{t('articleUnknown')}</p>}
@@ -68,35 +92,35 @@ function letterTexts({ letters }: LetterSlip, t: TFunction<'session'>): string[]
   return [...new Set(texts)];
 }
 
-/** "You wrote okulda.", and in larger type below it "Here it is okula." After "Show me" only the second line. */
-function MissHead({ shown, isChosen, lang }: { shown: Shown; isChosen: boolean; lang: Lang }) {
+/** "You wrote okulda." quietly, and below it the right form in a box of its own. After "Show me" only the right form. */
+function MissHead({ shown, task, lang }: { shown: Shown; task: Task; lang: Lang }) {
   const { t } = useTranslation('session');
   const { feedback, letters } = shown;
+  const isChosen = task.kind === 'exercise' && task.item.type === 'choose';
   const given = quote(t(isChosen ? 'chose' : 'wrote', { given: SLOT }), feedback.given);
-  const right = quote(t('here', { answer: SLOT }), letters?.right ?? feedback.right);
   const isWholeWord = feedback.diff.length <= 1 || feedback.given === '';
+  const right = letters?.right ?? feedback.right;
   return (
-    <p className={HEAD}>
-      <Pencil aria-hidden="true" className="mt-0.5 size-5 shrink-0" />
-      <span className="min-w-0 wrap-anywhere">
-        {feedback.given !== '' && (
-          <span className="mb-0.5 block text-base font-normal text-muted-foreground">
-            <Fill text={given.text}>
-              <Target lang={lang}>{given.answer}</Target>
-            </Fill>
-          </span>
-        )}
-        <span className="block">
-          <Fill text={right.text}>
-            <Target lang={lang}>
-              {letters === null && !isWholeWord ?
-                <DiffText parts={feedback.diff} />
-              : <InkedText text={right.answer} />}
-            </Target>
+    <>
+      {feedback.given !== '' && (
+        <p className="mb-1.5 text-muted-foreground wrap-anywhere">
+          <Fill text={given.text}>
+            <Target lang={lang}>{given.answer}</Target>
           </Fill>
-        </span>
-      </span>
-    </p>
+        </p>
+      )}
+      <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
+        <span className="font-semibold">{t(/\s/u.test(right) ? 'rightAnswer' : 'rightForm')}</span>{' '}
+        <Target
+          lang={lang}
+          className="rounded-md border border-border-strong bg-card px-2.5 py-1 text-lg leading-snug font-bold wrap-anywhere shadow-xs"
+        >
+          {letters === null && !isWholeWord ?
+            <DiffText parts={feedback.diff} />
+          : <InkedText text={right} />}
+        </Target>
+      </p>
+    </>
   );
 }
 
@@ -129,18 +153,18 @@ function Compare({
   readBack: { text: string; lang: ExplainLang | Lang } | null;
 }) {
   const { t } = useTranslation('session');
-  const term = 'text-xs text-muted-foreground';
+  const term = 'text-xs font-semibold text-muted-foreground';
   return (
-    <dl className="mt-3 grid gap-3">
+    <dl className="mt-3 grid gap-3 rounded-lg border bg-card p-3.5">
       <div>
         <dt className={term}>{t('yours')}</dt>
-        <dd className="text-lg">
+        <dd className="text-lg wrap-anywhere">
           <Target lang={lang}>{feedback.given}</Target>
         </dd>
       </div>
       <div>
         <dt className={term}>{t('written')}</dt>
-        <dd className="text-lg">
+        <dd className="text-lg wrap-anywhere">
           <Target lang={lang}>
             <DiffText parts={feedback.diff} />
           </Target>
@@ -149,7 +173,7 @@ function Compare({
       {readBack !== null && (
         <div>
           <dt className={term}>{t('readsAs')}</dt>
-          <dd lang={readBack.lang} className="text-lg">
+          <dd lang={readBack.lang} className="text-lg wrap-anywhere">
             {readBack.text}
           </dd>
         </div>
@@ -172,7 +196,13 @@ export function VerdictNote({ shown, task, content, setup, readBack }: VerdictPr
   const { lang } = content;
   const { feedback, kind } = shown;
   const unit = unitOf(task);
-  if (kind === 'right') return <RightHead shown={shown} lang={lang} />;
+  if (kind === 'right') {
+    return (
+      <VerdictBox kind={kind}>
+        <RightHead shown={shown} lang={lang} />
+      </VerdictBox>
+    );
+  }
 
   // The note of an item explains its key. Beside an unchecked answer it would read as a verdict.
   // In an own course it was written for a miss that has no name, so a named one is enough alone.
@@ -184,16 +214,13 @@ export function VerdictNote({ shown, task, content, setup, readBack }: VerdictPr
   const forms = hasForms ? rowsOf(task, feedback.right, content) : null;
   const article = articleOf(task, feedback);
   return (
-    <>
+    <VerdictBox kind={kind}>
       {kind === 'not-checked' ?
-        <p className={HEAD}>
-          <Pencil aria-hidden="true" className="mt-0.5 size-5 shrink-0" />
-          {t('notChecked')}
-        </p>
-      : <MissHead shown={shown} isChosen={task.kind === 'exercise' && task.item.type === 'choose'} lang={lang} />}
-      {kind === 'not-checked' && (
-        <p className="mt-2 max-w-[60ch]">{t(isSentence ? 'notCheckedBody' : 'notCheckedWord')}</p>
-      )}
+        <>
+          <p className={HEAD}>{t('notChecked')}</p>
+          <p className="mt-1 max-w-[60ch]">{t(isSentence ? 'notCheckedBody' : 'notCheckedWord')}</p>
+        </>
+      : <MissHead shown={shown} task={task} lang={lang} />}
       <Sentences texts={why} lang={lang} />
       {article !== null && (
         <p className="mt-2 max-w-[60ch]">
@@ -207,6 +234,6 @@ export function VerdictNote({ shown, task, content, setup, readBack }: VerdictPr
       {kind === 'not-checked' && <Compare feedback={feedback} lang={lang} readBack={readBack} />}
       {unit !== null && feedback.linkToRule && <RuleLink unit={unit} lang={lang} setup={setup} />}
       {forms !== null && <FormRows rows={forms.rows} lemma={forms.lemma} lang={lang} />}
-    </>
+    </VerdictBox>
   );
 }

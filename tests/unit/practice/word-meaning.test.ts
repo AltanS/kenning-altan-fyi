@@ -107,7 +107,7 @@ describe('a note about the learned language', () => {
         setup,
         isHinted: false,
         nudge: null,
-        isAnswered: false,
+        outcome: null,
         settled: null,
         onCheck: nothing,
         onHint: nothing,

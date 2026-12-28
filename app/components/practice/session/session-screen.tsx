@@ -7,6 +7,7 @@ import { setupFor, type LearnerSetup } from '../learner/learner-setup';
 import { useLearner } from '../learner/use-learner';
 import { useUnitLang } from '../own/use-unit-lang';
 import { ContentLoading } from '../ui/content-loading';
+import { FOCAL_PANEL } from '../ui/panel';
 import { RuledLines } from '../ui/ruled';
 import { isWeek } from '../week/paths';
 import { NothingHere } from './end-card';
@@ -32,9 +33,11 @@ function SessionIn({ lang, setup }: { lang: Lang | null; setup: LearnerSetup }) 
   if (lang === null) {
     return (
       <>
-        <SessionBar done={0} total={0} onStop={null} />
-        <div className="mx-auto w-full max-w-[44rem] pt-6">
-          <NothingHere />
+        <SessionBar segments={[]} onStop={null} />
+        <div className="mx-auto w-full max-w-3xl pt-6">
+          <div className={FOCAL_PANEL}>
+            <NothingHere />
+          </div>
         </div>
       </>
     );

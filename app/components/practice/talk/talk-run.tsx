@@ -1,5 +1,5 @@
 /** A talk with a model, from its first line to what can be done with it afterwards. */
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { Link } from '#app/components/link';
@@ -10,10 +10,13 @@ import { Button } from '#app/components/ui/button';
 import type { TutorDraft, TutorModel } from '#app/lib/ai/tutor/contracts';
 import type { ExplainLang } from '#app/lib/lang';
 import type { Scene } from '#app/lib/tutor/types';
+import { cn } from '#app/lib/utils';
 import { languageName } from '../text/language-name';
+import { FOCAL_PANEL } from '../ui/panel';
 import { Suggestions } from './suggestions';
 import { KeepTalk, TALK_LINK, TalkEnd } from './talk-end';
 import { GoalsAfter, TalkGoals } from './talk-goals';
+import { SceneCard, TalkLayout } from './talk-layout';
 import { TalkLineForm } from './talk-line-form';
 import { TalkProblem } from './talk-problem';
 import { TalkScript } from './talk-script';
@@ -29,13 +32,11 @@ export interface TalkRunProps {
   /** null in a free talk: the model is the partner, and there are no goals. */
   scene: Scene | null;
   explainIn: ExplainLang;
-  /** The setting of a scene. */
-  children?: ReactNode;
   onAgain: () => void;
   onNoModel: () => void;
 }
 
-export function TalkRun({ anchor, draft, model, scene, explainIn, children, onAgain, onNoModel }: TalkRunProps) {
+export function TalkRun({ anchor, draft, model, scene, explainIn, onAgain, onNoModel }: TalkRunProps) {
   const { t, i18n } = useTranslation(['tutor', 'talk', 'explain']);
   const { tutor } = useTutorServices();
   const { state, talk, write, send, goOn, finish } = useTalk({ anchor, draft, onNoModel });
@@ -86,41 +87,21 @@ export function TalkRun({ anchor, draft, model, scene, explainIn, children, onAg
     );
   }
 
-  return (
+  const modelLine = !isEnded && (
+    <ModelLine
+      who={who}
+      info={tutor.infoOf({ family, cls, move: scene === null ? 'talk-free' : 'talk-scene', lang })}
+      group="lines"
+    />
+  );
+  const body = (
     <>
-      {children}
-      {!isEnded && (
-        <ModelLine
-          who={who}
-          info={tutor.infoOf({ family, cls, move: scene === null ? 'talk-free' : 'talk-scene', lang })}
-          group="lines"
-        />
-      )}
-      {scene !== null && !isEnded && count > 0 && (
-        <TalkGoals
-          scene={scene}
-          used={used}
-          explainIn={explainIn}
-          onUse={(line) => {
-            write(line);
-            fieldRef.current?.focus();
-          }}
-        />
-      )}
       {count > 0 && (
-        <div className="mt-6">
-          <TalkScript
-            entries={entries}
-            partner={partner}
-            playedBy={who.model}
-            lang={lang}
-            isWaiting={state.isWaiting}
-          />
-        </div>
+        <TalkScript entries={entries} partner={partner} playedBy={who.model} lang={lang} isWaiting={state.isWaiting} />
       )}
       <div ref={bottomRef} className="scroll-mb-4">
         {phase === 'preparing' && problem === null && (
-          <output className="mt-6 block text-sm text-muted-foreground">{t('explain:talkLoading')}</output>
+          <output className="block text-sm text-muted-foreground">{t('explain:talkLoading')}</output>
         )}
         {problem !== null && !needsOtherWords && (
           <TalkProblem problem={problem} who={who} hasLines={count > 0} onGoOn={goOn} onFinish={finish} />
@@ -158,5 +139,35 @@ export function TalkRun({ anchor, draft, model, scene, explainIn, children, onAg
         </TalkEnd>
       )}
     </>
+  );
+  if (scene === null) {
+    return (
+      <div className={cn(FOCAL_PANEL, 'mt-4')}>
+        {modelLine !== false && <div className="mb-5">{modelLine}</div>}
+        {body}
+      </div>
+    );
+  }
+  return (
+    <TalkLayout
+      rail={
+        <>
+          <SceneCard setting={scene.setting[explainIn]}>{modelLine}</SceneCard>
+          {!isEnded && count > 0 && (
+            <TalkGoals
+              scene={scene}
+              used={used}
+              explainIn={explainIn}
+              onUse={(line) => {
+                write(line);
+                fieldRef.current?.focus();
+              }}
+            />
+          )}
+        </>
+      }
+    >
+      {body}
+    </TalkLayout>
   );
 }

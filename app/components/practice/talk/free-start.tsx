@@ -1,5 +1,6 @@
 /** Before a free talk: one field for the topic, four ideas, and what the test of this model says. */
 import { useId, useState, type FormEvent } from 'react';
+import { Check, MessagesSquare } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { ModelLine, PlaceLine, type ModelWho } from '#app/components/model/model-line';
@@ -33,7 +34,7 @@ export function FreeStart({ language, who, info, onStart }: FreeStartProps) {
 
   return (
     <form onSubmit={start}>
-      <p className="mt-3 max-w-[60ch] text-[1.0625rem]">{t('tutor:talk.startBody', { language })}</p>
+      <p className="max-w-[60ch] text-lg leading-snug font-semibold">{t('tutor:talk.startBody', { language })}</p>
       <ModelLine who={who} info={info} group="lines" />
       <div className="mt-6 border-t pt-4">
         <PlaceLine who={who} id={`${id}-place`} />
@@ -61,17 +62,21 @@ export function FreeStart({ language, who, info, onStart }: FreeStartProps) {
                 aria-pressed={isOn}
                 onClick={() => setTopic(isOn ? '' : idea)}
                 className={cn(
-                  'inline-flex min-h-11 cursor-pointer items-center rounded-full border px-3.5 text-sm outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50',
-                  isOn ? 'border-brand-ink bg-accent' : 'hover:border-brand-ink/40 hover:bg-primary/5',
+                  'inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full border px-3.5 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50',
+                  isOn ?
+                    'border-target bg-target-subtle font-semibold text-target'
+                  : 'border-border-strong bg-card hover:border-target hover:text-target',
                 )}
               >
+                {isOn && <Check aria-hidden="true" className="size-4" />}
                 {idea}
               </button>
             );
           })}
         </div>
       </div>
-      <Button type="submit" className="mt-6 h-11 px-4">
+      <Button type="submit" className="mt-6 h-12 px-5 text-base max-sm:w-full">
+        <MessagesSquare aria-hidden="true" />
         {t('explain:talkStart')}
       </Button>
     </form>

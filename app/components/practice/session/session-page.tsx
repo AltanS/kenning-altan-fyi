@@ -1,4 +1,4 @@
-/** The session: one page that fills downward. The exercise is its last line, and at the end the result is its first. */
+/** The session: the exercise in its card, and beside it the rule and what is solved. At the end the result takes its place. */
 import { useEffect, useState } from 'react';
 import { TriangleAlert } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -18,12 +18,16 @@ import { ownPartOf } from '#app/lib/tutor/plan/item-key';
 import { cn } from '#app/lib/utils';
 import type { LanguageContent } from '../content/language-content';
 import type { LearnerSetup } from '../learner/learner-setup';
+import { ownCourseOf, setupForCourse } from '../own/own-courses';
+import { FOCAL_PANEL, Panel, WIDE_PAGE } from '../ui/panel';
 import { RuledLines } from '../ui/ruled';
-import { Section } from '../ui/section';
 import { WeekEnd } from '../week/week-end';
 import { CurrentLine } from './current-line';
 import { EndCard, NothingHere, SessionFailed } from './end-card';
+import { progressSegments } from './progress-segments';
+import { railUnit } from './rail-unit';
 import { SessionBar } from './session-bar';
+import { RuleCard, SolvedCard } from './session-rail';
 import type { SessionRequest, StartedSession } from './start-session';
 import { unitOf } from './task';
 import { useLineInView } from './use-line-in-view';
@@ -51,6 +55,9 @@ function StopDialog({ isOpen, onClose, onStop }: { isOpen: boolean; onClose: () 
   );
 }
 
+/** The exercise at the left and what goes with it at the right. On a phone it is one column. */
+const SPLIT = 'grid grid-cols-[minmax(0,1fr)] items-start gap-6 lg:grid-cols-[minmax(0,1.45fr)_minmax(290px,0.85fr)]';
+
 interface RunningProps {
   started: StartedSession;
   setup: LearnerSetup;
@@ -70,11 +77,12 @@ function RunningSession({ started, setup, onMore }: RunningProps) {
   const isOwnPart = queue.some(({ task }) => ownPartOf(unitOf(task)?.id ?? '') !== null);
   const byHand = isOwnPart ? 'part' : 'unit';
   const practised = started.countsForDay ? 'day' : byHand;
-  /** Lines of today's plan from before it was stopped. */
-  const done = started.done;
+  /** What was answered in this visit. */
+  const written = lines.slice(started.lines.length);
+  const unit = railUnit(state);
   const { lineRef, barRef } = useLineInView({
     lineId,
-    isFirst: isOver || (lines.length === 0 && index === 0),
+    isFirst: isOver || (index === 0 && attempt === 0),
     isAnswered: state.shown !== null,
   });
   // The end stands over the whole list, at the top of the page.
@@ -82,49 +90,83 @@ function RunningSession({ started, setup, onMore }: RunningProps) {
     if (isOver) globalThis.scrollTo({ top: 0 });
   }, [isOver]);
 
+  /** Beside the exercise, and at the end over the full width. The end of the week has its own list, an empty page none. */
+  const hasRail = !isOver || (lines.length > 0 && week === null);
+
   const leave = (): void => void navigate('/practice');
-  const written = (
+  const solved = (
     <WrittenLines
       lines={lines}
       cards={cards}
       today={started.day}
       lang={started.content.lang}
-      firstNew={isOver ? lines.length : started.lines.length}
+      newestId={written.at(-1)?.id ?? null}
       isFinal={facts !== null}
     />
   );
-  const isAnswered = lines.length > started.lines.length || state.shown !== null;
+  const isAnswered = written.length > 0 || state.shown !== null;
   const stop = (): void => (isAnswered ? setIsAsking(true) : leave());
 
   return (
     <>
-      <SessionBar barRef={barRef} done={done + index} total={done + queue.length} onStop={isOver ? null : stop} />
-      {/* useLineInView moves the page. The browser, with its own idea of what to hold on to, would move it once more. */}
-      <div className={cn('mx-auto w-full max-w-[44rem] [overflow-anchor:none]', isOver ? 'pb-8' : 'pb-[40vh]')}>
+      <SessionBar
+        barRef={barRef}
+        segments={progressSegments({ before: started.done, queue, index, written })}
+        onStop={isOver ? null : stop}
+      />
+      {/*
+       * useLineInView moves the page. The browser, with its own idea of what to hold on to, would move it once more.
+       * The room at the end of a phone lets the line move above the keyboard.
+       */}
+      <div className={cn(WIDE_PAGE, '[overflow-anchor:none]', isOver ? 'pb-8' : 'pb-[40vh] lg:pb-8')}>
         <h1 className="sr-only">{t('back')}</h1>
-        {!isOver && written}
-        <section ref={lineRef} key={lineId} className="pt-6">
-          {isUnsaved && (
-            <p role="alert" className="mb-4 flex items-start gap-2 text-sm">
-              <TriangleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
-              {t('unsaved')}
-            </p>
+        <div className={cn(hasRail ? !isOver && SPLIT : 'mx-auto max-w-3xl')}>
+          <section ref={lineRef} key={lineId} className="min-w-0 pt-5 md:pt-6">
+            <div className={FOCAL_PANEL}>
+              {isUnsaved && (
+                <p
+                  role="alert"
+                  className="mb-4 flex items-start gap-2.5 rounded-xl border border-dashed border-miss-border bg-miss-subtle p-3.5 text-sm"
+                >
+                  <TriangleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-miss" />
+                  {t('unsaved')}
+                </p>
+              )}
+              {entry !== null && <CurrentLine session={session} entry={entry} started={started} setup={setup} />}
+              {isOver && queue.length === 0 && <NothingHere />}
+              {isOver && queue.length > 0 && facts === null && <RuledLines />}
+              {isOver && facts !== null && week === null && (
+                <EndCard facts={facts} practised={practised} onMore={onMore} />
+              )}
+              {isOver && facts !== null && week !== null && (
+                <WeekEnd
+                  week={week}
+                  lines={written}
+                  lang={started.content.lang}
+                  content={started.content}
+                  setup={setup}
+                />
+              )}
+            </div>
+          </section>
+          {hasRail && (
+            <aside className={cn('grid min-w-0 grid-cols-[minmax(0,1fr)] gap-4', isOver ? 'pt-4 md:pt-6' : 'lg:pt-6')}>
+              {unit !== null && (
+                <RuleCard
+                  unit={unit}
+                  lang={started.content.lang}
+                  setup={setupForCourse(setup, ownCourseOf(started.content.own, unit))}
+                />
+              )}
+              {isOver ?
+                <Panel title={t('endPage')}>{solved}</Panel>
+              : <SolvedCard count={lines.length} hasEarlier={started.lines.length > 0}>
+                  {solved}
+                </SolvedCard>
+              }
+            </aside>
           )}
-          {entry !== null && <CurrentLine session={session} entry={entry} started={started} setup={setup} />}
-          {isOver && queue.length === 0 && <NothingHere />}
-          {isOver && queue.length > 0 && facts === null && <RuledLines />}
-          {isOver && facts !== null && week === null && <EndCard facts={facts} practised={practised} onMore={onMore} />}
-          {isOver && facts !== null && week !== null && (
-            <WeekEnd
-              week={week}
-              lines={lines.slice(started.lines.length)}
-              lang={started.content.lang}
-              content={started.content}
-              setup={setup}
-            />
-          )}
-        </section>
-        {isOver && lines.length > 0 && week === null && <Section title={t('endPage')}>{written}</Section>}
+        </div>
       </div>
       <StopDialog isOpen={isAsking} onClose={() => setIsAsking(false)} onStop={leave} />
     </>
@@ -144,14 +186,16 @@ export function SessionPage({ request, content, setup, onAgain }: SessionPagePro
   const start = useStartedSession({ request, content, setup });
   if (start.state === 'ready') return <RunningSession started={start.started} setup={setup} onMore={onAgain} />;
   return (
-    <div className="mx-auto w-full max-w-[44rem]">
-      {start.state === 'failed' && <SessionFailed onRetry={onAgain} />}
-      {start.state === 'loading' && (
-        <div aria-live="polite">
-          <span className="sr-only">{t('loading')}</span>
-          <RuledLines />
-        </div>
-      )}
+    <div className="mx-auto w-full max-w-3xl">
+      <div className={FOCAL_PANEL}>
+        {start.state === 'failed' && <SessionFailed onRetry={onAgain} />}
+        {start.state === 'loading' && (
+          <div aria-live="polite">
+            <span className="sr-only">{t('loading')}</span>
+            <RuledLines />
+          </div>
+        )}
+      </div>
     </div>
   );
 }

@@ -1,6 +1,6 @@
 /** What the learner can do under a verdict: go on, take a slip back, write it once, take the exercise out. */
 import { useEffect, useRef, type ReactNode } from 'react';
-import { Undo2 } from 'lucide-react';
+import { ArrowRight, Check, RotateCcw, Undo2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { Button } from '#app/components/ui/button';
@@ -56,19 +56,22 @@ export function AfterAnswer({
 
   return (
     <div>
-      {kind === 'not-checked' && <p className="mt-5 font-semibold">{t('judge')}</p>}
+      {kind === 'not-checked' && <p className="mt-4 font-semibold">{t('judge')}</p>}
       <ActionRow className={kind === 'not-checked' ? 'mt-3' : undefined}>
         {kind === 'not-checked' ?
           <>
             <Button ref={mainRef} type="button" className={MAIN_ACTION} onClick={() => onJudge(true)}>
+              <Check aria-hidden="true" />
               {t('judgeYes')}
             </Button>
             <Button type="button" variant="outline" className="h-11" onClick={() => onJudge(false)}>
+              <RotateCcw aria-hidden="true" />
               {t('judgeNo')}
             </Button>
           </>
         : <Button ref={mainRef} type="button" className={MAIN_ACTION} onClick={onNext}>
             {t('next')}
+            <ArrowRight aria-hidden="true" />
           </Button>
         }
         {kind !== 'revealed' && kind !== 'right' && feedback.given !== '' && (
@@ -89,7 +92,7 @@ export function AfterAnswer({
         </AfterMiss>
       )}
       {tutor === undefined && (
-        <div className="flex flex-wrap gap-x-6 empty:hidden">
+        <div className="mt-2 flex flex-wrap gap-x-6 empty:hidden">
           {removeButton}
           {ownNote}
         </div>

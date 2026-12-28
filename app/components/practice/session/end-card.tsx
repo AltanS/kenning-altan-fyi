@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { ArrowRight, CircleCheck, RotateCcw } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { Link } from '#app/components/link';
@@ -35,15 +36,18 @@ export function EndCard({ facts, practised, onMore }: EndCardProps) {
   ].filter((text) => text !== '');
   return (
     <div>
-      <h2
-        ref={headRef}
-        tabIndex={-1}
-        className="font-display text-[1.75rem] leading-tight font-semibold tracking-tight outline-none"
-      >
-        {t(TITLES[practised])}
-      </h2>
+      <div className="flex items-start gap-3">
+        <CircleCheck aria-hidden="true" className="mt-1 size-7 shrink-0 text-success" />
+        <h2
+          ref={headRef}
+          tabIndex={-1}
+          className="min-w-0 font-display text-[1.75rem] leading-tight font-semibold tracking-tight outline-none"
+        >
+          {t(TITLES[practised])}
+        </h2>
+      </div>
       {sentences.length > 0 && (
-        <div className="mt-3 grid max-w-[60ch] gap-1 tabular-nums">
+        <div className="mt-4 grid gap-1.5 rounded-xl border bg-surface-subtle p-4 tabular-nums">
           {sentences.map((sentence) => (
             <p key={sentence}>{sentence}</p>
           ))}
@@ -51,7 +55,10 @@ export function EndCard({ facts, practised, onMore }: EndCardProps) {
       )}
       <div className="mt-6 flex flex-wrap gap-2">
         <Button asChild className="h-11 px-4 max-sm:flex-1">
-          <Link to={isToPage ? '/' : '/practice'}>{t(isToPage ? 'toPage' : 'toPractice')}</Link>
+          <Link to={isToPage ? '/' : '/practice'}>
+            {t(isToPage ? 'toPage' : 'toPractice')}
+            <ArrowRight aria-hidden="true" />
+          </Link>
         </Button>
         {hasMore && (
           <Button type="button" variant="outline" className="h-11 px-4 max-sm:flex-1" onClick={onMore}>
@@ -83,6 +90,7 @@ export function SessionFailed({ onRetry }: { onRetry: () => void }) {
       <h2 className="font-display text-[1.375rem] font-semibold tracking-tight">{t('failedTitle')}</h2>
       <p className="mt-2 max-w-[46ch] text-muted-foreground">{t('failedBody')}</p>
       <TextButton className="mt-3" onClick={onRetry}>
+        <RotateCcw aria-hidden="true" />
         {t('retry')}
       </TextButton>
     </div>

@@ -1,4 +1,4 @@
-import { ChevronRight } from 'lucide-react';
+import { ChevronRight, Languages } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { LANGS } from '#app/lib/lang';
@@ -12,18 +12,21 @@ export function PickLanguage({ setup }: { setup: LearnerSetup }) {
   const choose = useChooseLanguage(setup.explainIn);
   return (
     <section>
-      <h2 className="font-display text-[1.375rem] leading-snug font-semibold tracking-tight">{t('pickTitle')}</h2>
-      <p className="mt-2 max-w-[46ch] text-muted-foreground">{t('pickBody')}</p>
-      <ul className="mt-5 border-t">
+      <h2 className="font-display text-[1.75rem] leading-tight font-semibold tracking-tight text-balance sm:text-4xl">
+        {t('pickTitle')}
+      </h2>
+      <p className="mt-2 max-w-[46ch] text-lg text-muted-foreground">{t('pickBody')}</p>
+      <ul className="mt-6 grid gap-3 sm:grid-cols-2">
         {LANGS.map((lang) => (
-          <li key={lang} className="border-b">
+          <li key={lang}>
             <button
               type="button"
               onClick={() => choose(lang)}
-              className="group flex min-h-13 w-full items-center justify-between rounded-sm text-left font-semibold outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+              className="group flex min-h-16 w-full cursor-pointer items-center gap-3 rounded-xl border border-border-strong bg-surface-subtle px-4 text-left text-lg font-semibold shadow-xs outline-none hover:border-target hover:bg-target-subtle hover:text-target focus-visible:ring-[3px] focus-visible:ring-ring/50"
             >
-              <span className="underline-offset-4 group-hover:underline">{languageName(lang, i18n.language)}</span>
-              <ChevronRight aria-hidden="true" className="size-4" />
+              <Languages aria-hidden="true" className="size-5 shrink-0 text-target" />
+              <span className="min-w-0 flex-1">{languageName(lang, i18n.language)}</span>
+              <ChevronRight aria-hidden="true" className="size-4.5 shrink-0" />
             </button>
           </li>
         ))}

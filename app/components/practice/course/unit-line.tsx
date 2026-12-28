@@ -24,7 +24,7 @@ export interface UnitLineProps {
   explainIn: LearnerSetup['explainIn'];
 }
 
-/** One unit of a course, ours or an own one. The unit where the learner is has the buttons. */
+/** One part of an own course, as a row of a list. The part where the learner is has the buttons. */
 export function UnitLine({ row, lang, explainIn }: UnitLineProps) {
   const { t } = useTranslation('course');
   const { t: tPractice } = useTranslation('practice');
@@ -35,8 +35,8 @@ export function UnitLine({ row, lang, explainIn }: UnitLineProps) {
   return (
     <li
       className={cn(
-        'group relative grid grid-cols-[2rem_1fr_auto] items-baseline gap-x-2 border-b py-3.5',
-        isCurrent && '-mt-px border-y border-y-brand-ink py-4',
+        'group relative grid grid-cols-[2rem_1fr_auto] items-baseline gap-x-2 border-b px-3 py-3.5',
+        isCurrent && 'bg-target-subtle py-4',
       )}
     >
       <span aria-hidden="true" className="text-sm text-muted-foreground tabular-nums">
@@ -48,7 +48,9 @@ export function UnitLine({ row, lang, explainIn }: UnitLineProps) {
         className={cn(
           'min-w-0 font-semibold underline-offset-4',
           // A row that is one link says so with its arrow. The unit of now has buttons, so its title is a link of its own.
-          isCurrent ? 'col-start-2 col-end-4 underline hover:no-underline' : 'group-hover:underline after:absolute after:inset-0',
+          isCurrent ?
+            'col-start-2 col-end-4 underline hover:no-underline'
+          : 'group-hover:underline after:absolute after:inset-0',
           isLater && 'text-muted-foreground',
         )}
       >
@@ -57,7 +59,7 @@ export function UnitLine({ row, lang, explainIn }: UnitLineProps) {
       <span
         className={cn(
           'flex items-center gap-2 text-xs text-muted-foreground',
-          isCurrent && 'col-start-2 col-end-4 row-start-1 mb-0.5 font-semibold text-foreground',
+          isCurrent && 'col-start-2 col-end-4 row-start-1 mb-0.5 font-semibold text-target',
         )}
       >
         {stateText(row, t)}

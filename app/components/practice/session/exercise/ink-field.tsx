@@ -5,6 +5,7 @@ import type { Lang } from '#app/lib/lang';
 import { cn } from '#app/lib/utils';
 import { languageName } from '../../text/language-name';
 import type { Field } from './letter-keys';
+import type { Outcome } from './outcome';
 
 /** 'gap' stands inside a sentence, 'line' is one line of the page, 'text' grows with a sentence, 'spare' is not asked for. */
 export type InkKind = 'gap' | 'line' | 'text' | 'spare';
@@ -14,7 +15,8 @@ export interface InkFieldProps {
   lang: Lang;
   value: string;
   onChange: (text: string) => void;
-  isLocked: boolean;
+  /** null while the learner writes. After that the field is locked and shows how it went. */
+  outcome: Outcome | null;
   fieldRef: RefObject<Field | null>;
   /** Id of the line that says why the answer was not taken. */
   describedBy?: string;
@@ -27,22 +29,39 @@ function submitOnEnter(event: KeyboardEvent<HTMLTextAreaElement>): void {
   event.currentTarget.form?.requestSubmit();
 }
 
-/** Once the answer is in, the line fades and the field takes no wash: nobody shall try to write there. */
-const INK =
-  'rounded-none border-b-2 border-brand-ink bg-transparent font-mono font-semibold outline-none placeholder:font-sans placeholder:text-base placeholder:font-normal placeholder:text-muted-foreground read-only:border-brand-ink/40 focus:rounded-t-md focus:bg-muted read-only:focus:bg-transparent';
+const BLANK =
+  'rounded-lg border-2 px-3 py-1 font-mono font-semibold shadow-xs outline-none placeholder:font-sans placeholder:text-base placeholder:font-normal placeholder:text-muted-foreground';
+
+/** A dashed line on all four sides is a blank to fill. It closes while the learner writes. */
+const OPEN = 'border-dashed border-target bg-card text-target focus:border-solid focus:ring-2 focus:ring-target/25';
+
+/** The spare field is the same blank in a quieter ink: nobody has to fill it. */
+const OPEN_SPARE =
+  'border-dashed border-border-strong bg-card text-foreground focus:border-solid focus:border-target focus:ring-2 focus:ring-target/25';
+
+/** The line and the strike say it too, for who does not see the colour. */
+const LOCKED = {
+  right: 'border-solid border-success bg-success-subtle text-success',
+  miss: 'border-dashed border-miss bg-miss-subtle text-miss line-through',
+  quiet: 'border-solid border-border-strong bg-card text-foreground',
+} as const satisfies Record<Outcome, string>;
 
 const ONE_LINE = {
-  gap: 'field-sizing-content h-10 max-w-full min-w-18',
-  line: 'mt-3 block h-13 w-full text-[1.375rem]',
-  spare: 'mt-1 block h-11 w-full border-brand-ink/40 text-lg focus:border-brand-ink',
+  gap: 'mx-0.5 field-sizing-content h-11 max-w-full min-w-28 text-xl',
+  line: 'mt-4 block h-14 w-full text-xl',
+  spare: 'mt-3 block h-11 w-full text-lg',
 } as const satisfies Record<Exclude<InkKind, 'text'>, string>;
 
-/** A field that looks like the line one writes on. The ink line under it is the field at rest and with focus. */
-export function InkField({ kind, lang, value, onChange, isLocked, fieldRef, describedBy }: InkFieldProps) {
+function lookOf(kind: InkKind, outcome: Outcome | null): string {
+  if (outcome !== null) return LOCKED[outcome];
+  return kind === 'spare' ? OPEN_SPARE : OPEN;
+}
+
+/** The blank that the learner fills. */
+export function InkField({ kind, lang, value, onChange, outcome, fieldRef, describedBy }: InkFieldProps) {
   const { t, i18n } = useTranslation('session');
-  const label = t('yourAnswer', { language: languageName(lang, i18n.language) });
-  // A gap has its sentence around it, and the spare line has its invitation above it.
-  const hasCue = !isLocked && (kind === 'line' || kind === 'text');
+  const isLocked = outcome !== null;
+  const look = lookOf(kind, outcome);
   const shared = {
     lang,
     value,
@@ -52,8 +71,9 @@ export function InkField({ kind, lang, value, onChange, isLocked, fieldRef, desc
     autoCorrect: 'off',
     spellCheck: false,
     enterKeyHint: 'go',
-    placeholder: hasCue ? label : undefined,
-    'aria-label': label,
+    // The spare field has its invitation above it.
+    placeholder: isLocked || kind === 'spare' ? undefined : t('typeHere'),
+    'aria-label': t('yourAnswer', { language: languageName(lang, i18n.language) }),
     'aria-describedby': describedBy,
   } as const;
 
@@ -68,8 +88,9 @@ export function InkField({ kind, lang, value, onChange, isLocked, fieldRef, desc
         onChange={(event) => onChange(event.target.value)}
         onKeyDown={submitOnEnter}
         className={cn(
-          INK,
-          'mt-3 block field-sizing-content min-h-13 w-full resize-none px-1 py-1.5 text-[1.375rem] leading-[1.6]',
+          BLANK,
+          look,
+          'mt-4 block field-sizing-content min-h-14 w-full resize-none py-2.5 text-xl leading-[1.6]',
         )}
       />
     );
@@ -83,7 +104,7 @@ export function InkField({ kind, lang, value, onChange, isLocked, fieldRef, desc
       }}
       type="text"
       onChange={(event) => onChange(event.target.value)}
-      className={cn(INK, 'px-1 py-0.5', ONE_LINE[kind])}
+      className={cn(BLANK, look, ONE_LINE[kind])}
     />
   );
 }

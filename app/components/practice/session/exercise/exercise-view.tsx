@@ -6,6 +6,7 @@ import type { Shown } from '../session-state';
 import { rightAnswerOf } from '../written-line';
 import { ChooseExercise } from './choose-exercise';
 import { OrderExercise } from './order-exercise';
+import { outcomeOf } from './outcome';
 import { TypedExercise } from './typed-exercise';
 
 export interface ExerciseViewProps {
@@ -46,7 +47,7 @@ export function ExerciseView({
   onReveal,
 }: ExerciseViewProps) {
   const item = task.kind === 'exercise' ? task.item : null;
-  const isAnswered = shown !== null;
+  const outcome = outcomeOf(shown);
   if (item?.type === 'choose') {
     const picked = shown === null ? null : shown.feedback.given;
     return (
@@ -71,7 +72,7 @@ export function ExerciseView({
         setup={setup}
         isHinted={isHinted}
         nudge={nudge}
-        isAnswered={isAnswered}
+        outcome={outcome}
         onCheck={onCheck}
         onHint={onHint}
         onReveal={onReveal}
@@ -85,7 +86,7 @@ export function ExerciseView({
       setup={setup}
       isHinted={isHinted}
       nudge={nudge}
-      isAnswered={isAnswered}
+      outcome={outcome}
       settled={settledText({ shown, task })}
       onCheck={onCheck}
       onHint={onHint}

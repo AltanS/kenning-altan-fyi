@@ -23,7 +23,7 @@ import { RuleStep } from './rule-step';
 import type { Shown } from './session-state';
 import type { StartedSession } from './start-session';
 import { unitOf, type Entry, type Task } from './task';
-import { taskText } from './task-text';
+import { TaskHead } from './task-head';
 import type { Session } from './use-session';
 import { useReadBack } from './use-read-back';
 import { VerdictNote } from './verdict';
@@ -44,20 +44,13 @@ function LineHead({
   const { t, i18n } = useTranslation('session');
   const { t: tPractice } = useTranslation('practice');
   const { task, reason, isRepeat } = entry;
-  const { lang } = content;
-  const kind = taskText(task, { lang, uiLanguage: i18n.language, t });
   const ownTitle = ownCourseOf(content.own, unitOf(task))?.course.title ?? null;
   const context = { today, uiLanguage: i18n.language, explainIn: setup.explainIn, units: unitsOf(content), ownTitle };
   // A rule of our course needs no word about where it is from. One of an own course says which course it is.
   const isPlain = reason === null || (task.kind === 'rule' && ownTitle === null);
   const why = isPlain ? null : reasonText(reason, { ...context, t: tPractice });
   const from = task.kind === 'topic' ? t('tutor:week.step', { n: task.n, total: task.total }) : why;
-  return (
-    <p className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
-      <span className="font-semibold">{isRepeat ? `${t('again')}: ${kind}` : kind}</span>
-      {from !== null && <span className="text-[0.8125rem] text-muted-foreground tabular-nums">{from}</span>}
-    </p>
-  );
+  return <TaskHead task={task} lang={content.lang} isRepeat={isRepeat} from={from} />;
 }
 
 /** What the tutor is asked about. null for a word card, and after "Show me", when there is no answer to speak of. */
@@ -162,7 +155,7 @@ export function CurrentLine({ session, entry, started, setup: learner }: Current
         onHint={act.hint}
         onReveal={act.reveal}
       />
-      <div aria-live="polite" className={isAnswered ? 'mt-5 border-t pt-4' : undefined}>
+      <div aria-live="polite" className={isAnswered ? 'mt-4' : undefined}>
         {shown !== null && (
           <VerdictNote shown={shown} task={task} content={content} setup={setup} readBack={readBack} />
         )}

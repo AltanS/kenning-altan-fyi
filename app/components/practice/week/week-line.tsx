@@ -1,12 +1,14 @@
-/** Once a week, one line in the plan: what was hard in the last seven days. */
+/** Once a week, one card beside the plan: what was hard in the last seven days. */
 import { useRef, useState } from 'react';
-import { CalendarDays, X } from 'lucide-react';
+import { ArrowRight, CalendarDays, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { Link } from '#app/components/link';
 import { Button } from '#app/components/ui/button';
 import { reportError } from '#app/lib/report-error';
 import { useStore } from '#app/lib/store/use-live';
+import { cn } from '#app/lib/utils';
+import { PANEL } from '../ui/panel';
 import { WEEK_PATH } from './paths';
 import type { Week } from './week-topics';
 
@@ -26,23 +28,30 @@ export function WeekLine({ week }: { week: Week }) {
   return (
     <div ref={placeRef} tabIndex={-1} className="outline-none">
       {!isClosed && (
-        <div className="flex items-center gap-2 border-b py-1">
-          <Link to={WEEK_PATH} className="group flex min-h-11 min-w-0 flex-1 items-center gap-2.5">
-            <CalendarDays aria-hidden="true" className="size-4 shrink-0" />
-            <span className="min-w-0 underline underline-offset-4 group-hover:no-underline">
-              {t('week.line', { count: week.topics.length })}
-            </span>
-          </Link>
-          <Button
-            type="button"
-            variant="ghost"
-            className="-mr-3 size-11 px-0"
-            aria-label={t('week.close')}
-            onClick={close}
-          >
-            <X aria-hidden="true" />
+        <section className={cn(PANEL, 'sm:p-5')}>
+          <div className="flex items-start gap-2.5">
+            <CalendarDays aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-target" />
+            <h2 className="min-w-0 flex-1 font-display text-lg leading-snug font-semibold tracking-tight">
+              {t('week.title')}
+            </h2>
+            <Button
+              type="button"
+              variant="ghost"
+              className="-mt-2.5 -mr-2.5 size-11 px-0"
+              aria-label={t('week.close')}
+              onClick={close}
+            >
+              <X aria-hidden="true" />
+            </Button>
+          </div>
+          <p className="text-sm text-muted-foreground tabular-nums">{t('week.line', { count: week.topics.length })}</p>
+          <Button asChild variant="outline" className="mt-3 h-11 w-full">
+            <Link to={WEEK_PATH}>
+              {t('week.start')}
+              <ArrowRight aria-hidden="true" />
+            </Link>
           </Button>
-        </div>
+        </section>
       )}
     </div>
   );

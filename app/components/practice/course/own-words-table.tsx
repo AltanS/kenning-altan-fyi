@@ -21,33 +21,35 @@ export function OwnWordsTable({ rows, lang }: { rows: readonly OwnWordRow[]; lan
   return (
     <Section title={t('yourWords')}>
       <p className="mb-2 text-sm text-muted-foreground">{t('yourWordsBody')}</p>
-      <table className="w-full border-collapse border-t text-[0.9375rem]">
-        <thead className="sr-only">
-          <tr>
-            <th scope="col">{t('ownWord')}</th>
-            <th scope="col">{t('ownForm')}</th>
-            <th scope="col">{t('ownMeaning')}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map(({ id, lemma, form, gloss, change }) => (
-            <tr key={id} className="border-b align-baseline">
-              <td className="py-2 pr-2">
-                <Target lang={lang}>{lemma}</Target>
-              </td>
-              <td className="px-2 py-2">
-                <Target lang={lang}>
-                  <InkedText text={form} />
-                </Target>
-              </td>
-              <td className="py-2 pl-2">
-                <span lang={gloss.lang}>{gloss.text}</span>
-                {change !== null && <ChangeNote change={change} />}
-              </td>
+      <div className="overflow-x-auto rounded-xl border bg-card">
+        <table className="w-full border-collapse text-[0.9375rem]">
+          <thead className="sr-only">
+            <tr>
+              <th scope="col">{t('ownWord')}</th>
+              <th scope="col">{t('ownForm')}</th>
+              <th scope="col">{t('ownMeaning')}</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {rows.map(({ id, lemma, form, gloss, change }) => (
+              <tr key={id} className="align-baseline not-first:border-t">
+                <td className="px-3 py-2.5">
+                  <Target lang={lang}>{lemma}</Target>
+                </td>
+                <td className="px-3 py-2.5">
+                  <Target lang={lang}>
+                    <InkedText text={form} />
+                  </Target>
+                </td>
+                <td className="px-3 py-2.5">
+                  <span lang={gloss.lang}>{gloss.text}</span>
+                  {change !== null && <ChangeNote change={change} />}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </Section>
   );
 }

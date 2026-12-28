@@ -52,7 +52,14 @@ const TIMES = {
 
 const dayAt = (distance: number) => dayLabel({ day: TODAY + distance, today: TODAY, uiLanguage: 'en' });
 const reasonOn = (reason: StepReason, { today = TODAY, lng = 'en' }: { today?: number; lng?: 'en' | 'de' } = {}) =>
-  reasonText(reason, { today, uiLanguage: lng, explainIn: lng, units: [unit(1)], ownTitle: null, t: copy('practice', lng) });
+  reasonText(reason, {
+    today,
+    uiLanguage: lng,
+    explainIn: lng,
+    units: [unit(1)],
+    ownTitle: null,
+    t: copy('practice', lng),
+  });
 const page = (day: string | null, lookups = 1): StepReason => ({
   kind: 'origin',
   origin: { kind: 'page', entryId: null, day },
@@ -171,26 +178,26 @@ describe('what stands beside a solved line', () => {
 
   it('names no day while the session runs, because the next answer to the same rule can move it', () => {
     for (const ratings of [['good'], ['good', 'good'], ['good', 'again']] as const)
-      assert.deepEqual(note('right', [...ratings], false), { icon: 'check', text: 'right' });
-    assert.deepEqual(note('missed', ['again'], false), { icon: 'again', text: 'comes again' });
-    assert.match(note('right', ['good'])?.text ?? '', /^back /u);
+      assert.deepEqual(note('right', [...ratings], false), { icon: 'check', text: 'Right' });
+    assert.deepEqual(note('missed', ['again'], false), { icon: 'again', text: 'Retry' });
+    assert.match(note('right', ['good'])?.text ?? '', /^Back /u);
   });
 
   it('says how the answer went also before its card is written', () => {
     const line = { status: 'right' } as const;
     const running = lineNote({ line, card: undefined, today: TODAY, isFinal: false, t: copy('session') });
-    assert.equal(running?.text, 'right');
+    assert.equal(running?.text, 'Right');
   });
 
   it('never puts the tick on a missed line, also when one miss does not reset the rule', () => {
     const missed = note('missed', ['again', 'good', 'good']);
     assert.equal(missed?.icon, 'again');
-    assert.match(missed?.text ?? '', /^back/u);
+    assert.match(missed?.text ?? '', /^Back/u);
     assert.equal(note('right', ['again', 'good', 'good'])?.icon, 'check');
   });
 
   it('says that the learner judged it', () => {
-    assert.equal(note('judged', ['good'])?.text, 'you judged it');
+    assert.equal(note('judged', ['good'])?.text, 'You judged it');
   });
 
   it('promises nothing while the card is not known', () => {

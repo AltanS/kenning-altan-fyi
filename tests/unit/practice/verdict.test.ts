@@ -31,7 +31,14 @@ function read({ cue, right, typed, lng = 'en' }: { cue: string; right: string; t
   const checked = checkAnswer(task, { typed, isNudged: true }, { content: content(), setup });
   assert.ok(checked.kind === 'verdict' && checked.verdict.kind !== 'not-checked', typed);
   const { verdict, feedback, isArticleUnchecked, letters } = checked;
-  const shown = { kind: verdict.kind === 'miss' ? 'miss' : 'right', feedback, isArticleUnchecked, letters, errorTag: null, eventId: 'e' } as const;
+  const shown = {
+    kind: verdict.kind === 'miss' ? 'miss' : 'right',
+    feedback,
+    isArticleUnchecked,
+    letters,
+    errorTag: null,
+    eventId: 'e',
+  } as const;
   const view = createElement(VerdictNote, { shown, task, content: content(), setup, readBack: null });
   const html = renderToStaticMarkup(createElement(I18nextProvider, { i18n: i18n.cloneInstance({ lng }) }, view));
   return { html, text: html.replace(/<[^>]+>/gu, '') };
@@ -61,7 +68,7 @@ describe('the lesson after a miss', () => {
 
   it('is the rule of the unit when the ending is another one', () => {
     const { text } = read({ cue: 'ev', right: 'eve', typed: 'evi' });
-    assert.match(text, /Here it is eve\.The goal takes .*The rule: Unit title 1$/u);
+    assert.match(text, /You wrote evi\.Correct form: eveThe goal takes .*The rule: Unit title 1$/u);
     assert.doesNotMatch(text, /written with/u);
   });
 });

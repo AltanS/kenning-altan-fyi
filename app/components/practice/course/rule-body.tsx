@@ -11,9 +11,10 @@ import { ExplainParagraphs, ExplainText } from '../text/explain-text';
 import { languageName } from '../text/language-name';
 import { InkedText, Target } from '../text/target-text';
 import { Section } from '../ui/section';
+import { RuleBox } from './rule-box';
 import { tableParts } from './table-parts';
 
-const CELL = 'px-2 py-2 text-left align-baseline first:pl-0 last:pr-0';
+const CELL = 'px-3 py-2.5 text-left align-baseline';
 /** From this many columns on, a table of a phone is set tighter: a cut last column reads like another word. */
 const WIDE = 4;
 
@@ -27,18 +28,18 @@ interface TableProps {
 
 function Table({ table, columns, lang, explainIn }: TableProps) {
   const isWide = table.head.length >= WIDE;
-  const cellClass = cn(CELL, isWide && 'max-sm:px-1');
+  const cellClass = cn(CELL, isWide && 'max-sm:px-1.5');
   return (
-    <div className="mt-4 overflow-x-auto">
+    <div className="mt-4 overflow-x-auto rounded-xl border bg-card">
       <table className={cn('w-full border-collapse text-[0.9375rem]', isWide && 'max-sm:text-[0.8125rem]')}>
         <thead>
-          <tr className="border-b border-brand-ink">
+          <tr className="bg-surface-subtle">
             {columns.map((column) => (
               <th
                 key={column}
                 scope="col"
                 lang={explainIn}
-                className={cn(cellClass, 'text-xs font-medium text-muted-foreground')}
+                className={cn(cellClass, 'text-xs font-semibold text-muted-foreground')}
               >
                 <ExplainText text={table.head[column]?.[explainIn] ?? ''} lang={lang} />
               </th>
@@ -47,7 +48,7 @@ function Table({ table, columns, lang, explainIn }: TableProps) {
         </thead>
         <tbody>
           {table.rows.map((cells) => (
-            <tr key={cells.join('/')} className="border-b">
+            <tr key={cells.join('/')} className="border-t">
               {columns.map((column) => (
                 <td key={column} className={cellClass}>
                   <Target lang={lang}>
@@ -101,22 +102,21 @@ export function RuleBody({ unit, lang, setup, ownWords }: RuleBodyProps) {
   const isStacked = ownPartOf(unit.id) !== null;
   return (
     <div>
-      <p lang={explainIn} className="text-[1.375rem] leading-snug font-semibold tracking-tight text-balance">
-        <ExplainText text={rule.short[explainIn]} lang={lang} />
-      </p>
-      <div lang={explainIn} className="mt-3 grid max-w-[60ch] gap-3">
-        <ExplainParagraphs text={rule.body[explainIn]} lang={lang} />
-      </div>
+      <RuleBox className="sm:p-5">
+        <p lang={explainIn} className="text-xl leading-snug font-semibold tracking-tight text-balance">
+          <ExplainText text={rule.short[explainIn]} lang={lang} />
+        </p>
+        <div lang={explainIn} className="mt-3 grid max-w-[60ch] gap-3">
+          <ExplainParagraphs text={rule.body[explainIn]} lang={lang} />
+        </div>
+      </RuleBox>
       {rule.table !== undefined && <FittingTable table={rule.table} lang={lang} explainIn={explainIn} />}
       {mix.length > 0 && (
         <Section title={t('confused')}>
-          <div className={cn('grid gap-x-6 border-y', isStacked ? 'sm:grid-cols-2 sm:py-4' : 'grid-cols-2 py-4')}>
+          <div className={cn('grid gap-3', isStacked ? 'sm:grid-cols-2' : 'grid-cols-2')}>
             {mix.map(({ entry: { target, says }, meaning }) => (
-              <div
-                key={plain(target)}
-                className={cn(isStacked && 'py-4 not-first:border-t sm:py-0 sm:not-first:border-t-0')}
-              >
-                <p lang={lang} className="font-mono text-xl">
+              <div key={plain(target)} className="min-w-0 rounded-xl border bg-surface-subtle p-4">
+                <p lang={lang} className="font-mono text-xl font-medium wrap-anywhere">
                   <InkedText text={target} />
                 </p>
                 <p lang={meaning.lang} className="mt-1 text-sm">
@@ -140,10 +140,10 @@ export function RuleBody({ unit, lang, setup, ownWords }: RuleBodyProps) {
       {ownWords}
       {examples.length > 0 && (
         <Section title={t('examples')}>
-          <ul className="border-t">
+          <ul className="grid gap-2">
             {examples.map(({ entry: { target }, meaning }) => (
-              <li key={target} className="border-b py-3">
-                <p lang={lang} className="text-lg">
+              <li key={target} className="rounded-lg border bg-surface-subtle px-4 py-3">
+                <p lang={lang} className="font-mono text-lg wrap-anywhere">
                   <InkedText text={target} />
                 </p>
                 <p lang={meaning.lang} className="text-sm text-muted-foreground">

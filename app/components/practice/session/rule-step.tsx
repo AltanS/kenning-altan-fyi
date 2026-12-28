@@ -1,10 +1,12 @@
 import { useEffect, useRef } from 'react';
+import { Check } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { Button } from '#app/components/ui/button';
 import type { Lang } from '#app/lib/lang';
 import type { Unit } from '#app/lib/tutor/types';
 import { RuleBody } from '../course/rule-body';
+import { RuleBox } from '../course/rule-box';
 import type { LearnerSetup } from '../learner/learner-setup';
 import { ExplainText } from '../text/explain-text';
 import { ActionRow, MAIN_ACTION } from './exercise/actions';
@@ -40,18 +42,21 @@ export function RuleStep({
         ref={headRef}
         tabIndex={-1}
         lang={explainIn}
-        className="mt-2 mb-3 text-xl font-semibold tracking-tight outline-none"
+        className="mt-5 mb-4 text-2xl leading-tight font-bold tracking-tight text-balance outline-none"
       >
         {unit.title[explainIn]}
       </h2>
       {form === 'full' ?
         <RuleBody unit={unit} lang={lang} setup={setup} />
-      : <p className="text-lg leading-snug">
-          <ExplainText text={unit.rule.short[explainIn]} lang={lang} />
-        </p>
+      : <RuleBox>
+          <p lang={explainIn} className="text-lg leading-snug font-semibold">
+            <ExplainText text={unit.rule.short[explainIn]} lang={lang} />
+          </p>
+        </RuleBox>
       }
       <ActionRow>
         <Button ref={nextRef} type="button" className={MAIN_ACTION} onClick={onNext}>
+          <Check aria-hidden="true" />
           {t('gotIt')}
         </Button>
       </ActionRow>

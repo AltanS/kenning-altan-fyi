@@ -5,6 +5,7 @@
 import type { TFunction } from 'i18next';
 
 import type { Card } from '#app/lib/tutor/types';
+import type { Tone } from '../ui/tones';
 import type { LineStatus, WrittenLine } from './written-line';
 
 export type StatusIcon = 'check' | 'again' | 'pencil' | 'none';
@@ -29,6 +30,14 @@ const RUNNING = {
   judged: { icon: 'pencil', key: 'endSelf' },
   repeat: { icon: 'again', key: 'lineRepeat' },
 } as const satisfies Record<LineStatus, { icon: StatusIcon; key: string }>;
+
+/** The colour and the line of the pill. A miss keeps its dashes at the end, beside the day it comes back. */
+export const LINE_TONES = {
+  right: 'success',
+  missed: 'miss',
+  judged: 'neutral',
+  repeat: 'neutral',
+} as const satisfies Record<LineStatus, Tone>;
 
 /** null at the end for a card that is not known, for example after an answer that could not be saved. */
 export function lineNote({ line, card, today, isFinal, t }: LineNoteInput): LineNote | null {

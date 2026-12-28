@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Button } from '#app/components/ui/button';
 import type { Lang } from '#app/lib/lang';
 import type { Unit } from '#app/lib/tutor/types';
+import { RuleBox } from '../course/rule-box';
 import { withMeaning, type LearnerSetup } from '../learner/learner-setup';
 import { ActionRow, MAIN_ACTION } from '../session/exercise/actions';
 import { RuleLink } from '../session/rule-link';
@@ -29,18 +30,20 @@ export function TopicStep({ unit, lang, setup, onNext }: TopicStepProps) {
   }, []);
   return (
     <div>
-      <h2 lang={explainIn} className="mt-3 text-sm text-muted-foreground">
-        {unit.title[explainIn]}
-      </h2>
-      <p lang={explainIn} className="mt-1 text-[1.375rem] leading-snug font-semibold tracking-tight text-balance">
-        <ExplainText text={unit.rule.short[explainIn]} lang={lang} />
-      </p>
-      <ul className="mt-5 border-t">
+      <RuleBox className="mt-5 sm:p-5">
+        <h2 lang={explainIn} className="text-sm font-semibold text-hint">
+          {unit.title[explainIn]}
+        </h2>
+        <p lang={explainIn} className="mt-1.5 text-xl leading-snug font-semibold tracking-tight text-balance">
+          <ExplainText text={unit.rule.short[explainIn]} lang={lang} />
+        </p>
+      </RuleBox>
+      <ul className="mt-4 grid gap-2">
         {withMeaning(unit.rule.examples, setup)
           .slice(0, EXAMPLES)
           .map(({ entry: { target }, meaning }) => (
-            <li key={target} className="border-b py-3">
-              <p lang={lang} className="text-lg">
+            <li key={target} className="rounded-lg border bg-surface-subtle px-4 py-3">
+              <p lang={lang} className="font-mono text-lg wrap-anywhere">
                 <InkedText text={target} />
               </p>
               <p lang={meaning.lang} className="text-sm text-muted-foreground">

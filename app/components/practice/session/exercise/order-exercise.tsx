@@ -3,13 +3,16 @@ import { useTranslation } from 'react-i18next';
 
 import type { Lang } from '#app/lib/lang';
 import type { NudgeReason, OrderItem } from '#app/lib/tutor/types';
+import { cn } from '#app/lib/utils';
 import { pickGloss, type LearnerSetup } from '../../learner/learner-setup';
 import type { AnswerTask } from '../check-answer';
 import { AnswerActions } from './actions';
+import { AnswerStage } from './answer-stage';
 import { HintLine } from './hint-line';
 import { hintText } from './hint-text';
 import { NudgeText } from './nudge-text';
-import { Question } from './typed-exercise';
+import type { Outcome } from './outcome';
+import { SentencePrompt } from './prompt-block';
 
 export interface OrderExerciseProps {
   task: AnswerTask;
@@ -18,14 +21,24 @@ export interface OrderExerciseProps {
   setup: LearnerSetup;
   isHinted: boolean;
   nudge: NudgeReason | null;
-  isAnswered: boolean;
+  /** null while the learner places words. */
+  outcome: Outcome | null;
   onCheck: (typed: string) => void;
   onHint: () => void;
   onReveal: () => void;
 }
 
 const TOKEN =
-  'min-h-11 rounded-md border bg-background px-3.5 font-mono text-lg outline-none hover:bg-accent focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:hover:bg-background';
+  'min-h-11 cursor-pointer rounded-lg border border-border-strong bg-card px-3.5 font-mono text-lg font-medium shadow-xs outline-none hover:border-target hover:text-target focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-default disabled:hover:border-border-strong disabled:hover:text-foreground';
+
+/** The line is one large blank: dashed while words are missing, and closed once it is full. */
+const LINE = {
+  open: 'border-dashed border-target bg-card',
+  full: 'border-solid border-target bg-card',
+  right: 'border-solid border-success bg-success-subtle',
+  miss: 'border-dashed border-miss bg-miss-subtle',
+  quiet: 'border-solid border-border-strong bg-card',
+} as const satisfies Record<Outcome | 'open' | 'full', string>;
 
 /** Tap the words into a line. A tap on a word in the line takes it back. The same word can occur twice, so places are counted. */
 export function OrderExercise({
@@ -35,7 +48,7 @@ export function OrderExercise({
   setup,
   isHinted,
   nudge,
-  isAnswered,
+  outcome,
   onCheck,
   onHint,
   onReveal,
@@ -47,6 +60,7 @@ export function OrderExercise({
   const noteId = useId();
   const bank = item.tokens.map((_, index) => index).filter((index) => !line.includes(index));
   const isFull = bank.length === 0;
+  const isAnswered = outcome !== null;
 
   useEffect(() => {
     tokens.current.get(0)?.focus({ preventScroll: true });
@@ -87,21 +101,24 @@ export function OrderExercise({
 
   return (
     <form noValidate onSubmit={submit}>
-      <Question gloss={pickGloss(item.gloss, setup)} isLarge={false} />
-      <fieldset
-        aria-label={t('lineLabel')}
-        className="mt-4 flex min-h-14 flex-wrap items-end gap-1.5 border-b-2 border-brand-ink pb-1.5"
-      >
-        {line.length === 0 && !isAnswered && (
-          <span className="self-center px-1 text-muted-foreground">{t('orderCue')}</span>
-        )}
-        {line.map(token)}
-      </fieldset>
-      {!isAnswered && (
-        <fieldset aria-label={t('bankLabel')} className="mt-4 flex min-h-11 flex-wrap gap-2">
-          {bank.map(token)}
+      <SentencePrompt gloss={pickGloss(item.gloss, setup)} />
+      <AnswerStage lang={lang}>
+        <fieldset
+          aria-label={t('lineLabel')}
+          className={cn(
+            'mt-4 flex min-h-16 flex-wrap items-center gap-1.5 rounded-lg border-2 p-2 shadow-xs',
+            LINE[outcome ?? (isFull ? 'full' : 'open')],
+          )}
+        >
+          {line.length === 0 && !isAnswered && <span className="px-1.5 text-muted-foreground">{t('orderCue')}</span>}
+          {line.map(token)}
         </fieldset>
-      )}
+        {!isAnswered && (
+          <fieldset aria-label={t('bankLabel')} className="mt-4 flex min-h-11 flex-wrap gap-2">
+            {bank.map(token)}
+          </fieldset>
+        )}
+      </AnswerStage>
       <div id={noteId} aria-live="polite">
         {!isAnswered && isHinted && (
           <HintLine text={hintText(task, { lang, explainIn: setup.explainIn, t })} lang={lang} />

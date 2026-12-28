@@ -6,6 +6,7 @@ import type { ModelWho } from '#app/components/model/model-line';
 import { QuietButton } from '#app/components/model/quiet-button';
 import { Button } from '#app/components/ui/button';
 import type { AiProblem } from '#app/lib/ai/model/port';
+import { cn } from '#app/lib/utils';
 
 /** Nothing that the learner could put right: the same step is simply tried again. */
 const STOPS: ReadonlySet<AiProblem> = new Set(['stopped', 'failed', 'device-failed', 'cut-off', 'unreadable']);
@@ -42,7 +43,7 @@ export function TalkProblem({ problem, who, hasLines, onGoOn, onFinish }: TalkPr
     );
   }
   return (
-    <div className="mt-6 border-t pt-4">
+    <div className={cn(hasLines && 'mt-6 border-t pt-4')}>
       <AskProblem problem={shownProblem(problem)} who={who} onAgain={onGoOn} onClose={onFinish} />
       {hasLines && finish}
     </div>

@@ -11,8 +11,9 @@ import { pickGloss, type LearnerSetup } from '../../learner/learner-setup';
 import { languageName } from '../../text/language-name';
 import { isGapAll, splitGap } from '../word-view';
 import { ActionRow } from './actions';
+import { AnswerStage } from './answer-stage';
 import { CueLine } from './cue-line';
-import { Question } from './typed-exercise';
+import { SentencePrompt } from './prompt-block';
 import { useNumberKeys } from './use-number-keys';
 
 export interface ChooseExerciseProps {
@@ -28,17 +29,17 @@ export interface ChooseExerciseProps {
 }
 
 const OPTION =
-  'flex min-h-13 items-center gap-3 rounded-lg border bg-background px-4 py-2 text-left font-mono text-lg outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50';
+  'flex min-h-13 items-center gap-3 rounded-xl border-2 px-4 py-2 text-left font-mono text-lg shadow-xs outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50';
 
 /** What an option is once the answer is in. 'rest' was neither right nor picked. */
 type OptionState = 'open' | 'right' | 'wrong' | 'rest';
 
-/** No gold after the check: gold is the button to press next. */
+/** No gold after the check: gold is the button to press next. The wrong pick has a dashed line beside its colour. */
 const LOOKS = {
-  open: 'hover:border-brand-ink/40 hover:bg-primary/5',
-  right: 'border-success bg-success/10 font-semibold ring-1 ring-success ring-inset',
-  wrong: 'border-destructive bg-destructive/10',
-  rest: 'text-muted-foreground',
+  open: 'cursor-pointer border-border-strong bg-card font-medium hover:border-target hover:text-target',
+  right: 'border-success bg-success-subtle font-semibold text-success',
+  wrong: 'border-dashed border-miss bg-miss-subtle text-miss',
+  rest: 'border-border bg-card text-muted-foreground',
 } as const satisfies Record<OptionState, string>;
 
 function optionState(
@@ -62,19 +63,25 @@ function OptionMark({ state }: { state: OptionState }) {
       </span>
       {isRight ?
         <Check aria-hidden="true" className="size-5 shrink-0 text-success" />
-      : <X aria-hidden="true" className="size-5 shrink-0 text-destructive" />}
+      : <X aria-hidden="true" className="size-5 shrink-0 text-miss" />}
     </>
   );
 }
 
 /** The blank of the sentence, and in its place the right answer once one was picked. */
 function Blank({ answer }: { answer: string | null }) {
-  if (answer !== null) return <b className="border-b-2 border-brand-ink/50 px-1 font-mono font-semibold">{answer}</b>;
+  if (answer !== null) {
+    return (
+      <b className="mx-0.5 rounded-lg border-2 border-success bg-success-subtle box-decoration-clone px-2.5 py-1 font-semibold text-success">
+        {answer}
+      </b>
+    );
+  }
   return (
     <>
       <span
         aria-hidden="true"
-        className="inline-block h-7 min-w-18 border-b-2 border-brand-ink/50 align-baseline"
+        className="mx-0.5 inline-block h-10 min-w-24 rounded-lg border-2 border-dashed border-target bg-card align-middle shadow-xs"
       />
       <span className="sr-only">...</span>
     </>
@@ -114,43 +121,53 @@ export function ChooseExercise({
 
   return (
     <div>
-      <Question gloss={pickGloss(item.gloss, setup)} isLarge={false} />
-      {!isSentence && (
-        <p lang={lang} className="mt-2 text-[1.375rem] leading-[2.75rem]">
-          {before}
-          <Blank answer={isAnswered ? rightAnswer : null} />
-          {after}
-        </p>
-      )}
-      {item.cue !== undefined && !isSentence && <CueLine cue={item.cue} lang={lang} />}
-      <fieldset
-        aria-label={t(isSentence ? 'chooseSentence' : 'choose', { language: languageName(lang, i18n.language) })}
-        className={cn('mt-4 grid gap-2', !isSentence && (options.length === 4 ? 'sm:grid-cols-2' : 'sm:grid-cols-3'))}
-      >
-        {options.map((option, index) => {
-          const state = optionState(option, { picked, rightAnswer });
-          return (
-            <button
-              key={option}
-              ref={index === 0 ? firstRef : undefined}
-              type="button"
-              lang={lang}
-              disabled={isAnswered}
-              onClick={() => onPick(option)}
-              className={cn(OPTION, LOOKS[state])}
-            >
-              <kbd aria-hidden="true" className="min-w-2.5 font-sans text-xs font-medium text-muted-foreground">
-                {index + 1}
-              </kbd>
-              <span className="min-w-0 flex-1 wrap-anywhere">{option}</span>
-              <OptionMark state={state} />
-            </button>
-          );
-        })}
-      </fieldset>
+      <SentencePrompt gloss={pickGloss(item.gloss, setup)} />
+      <AnswerStage lang={lang} cue={isAnswered ? undefined : <span className="max-md:hidden">{t('chooseCue')}</span>}>
+        {!isSentence && (
+          <p
+            lang={lang}
+            className="mt-3 font-mono text-xl leading-[3.25rem] font-medium wrap-anywhere sm:text-[1.375rem]"
+          >
+            {before}
+            <Blank answer={isAnswered ? rightAnswer : null} />
+            {after}
+          </p>
+        )}
+        {item.cue !== undefined && !isSentence && <CueLine cue={item.cue} lang={lang} />}
+        <fieldset
+          aria-label={t(isSentence ? 'chooseSentence' : 'choose', { language: languageName(lang, i18n.language) })}
+          className={cn('mt-4 grid gap-2.5', !isSentence && options.length % 2 === 0 && 'sm:grid-cols-2')}
+        >
+          {options.map((option, index) => {
+            const state = optionState(option, { picked, rightAnswer });
+            return (
+              <button
+                key={option}
+                ref={index === 0 ? firstRef : undefined}
+                type="button"
+                lang={lang}
+                disabled={isAnswered}
+                onClick={() => onPick(option)}
+                className={cn(OPTION, LOOKS[state])}
+              >
+                <kbd
+                  aria-hidden="true"
+                  className="grid size-6 shrink-0 place-items-center rounded-md border bg-surface-subtle font-sans text-xs font-semibold text-muted-foreground max-md:hidden"
+                >
+                  {index + 1}
+                </kbd>
+                <span className={cn('min-w-0 flex-1 wrap-anywhere', state === 'wrong' && 'line-through')}>
+                  {option}
+                </span>
+                <OptionMark state={state} />
+              </button>
+            );
+          })}
+        </fieldset>
+      </AnswerStage>
       {!isAnswered && (
         <ActionRow>
-          <Button type="button" variant="ghost" onClick={onReveal} className="-ml-4 h-11">
+          <Button type="button" variant="ghost" onClick={onReveal} className="h-11">
             {t('show')}
           </Button>
         </ActionRow>

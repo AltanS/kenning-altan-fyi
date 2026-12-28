@@ -1,14 +1,15 @@
 /**
  * After a miss: the learner writes the answer once and is told how it went. They can go on without it, so it stands in
- * a box of its own with a quieter line than the one that was asked for.
+ * a dotted box of its own, with a quieter blank than the one that was asked for.
  */
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
-import { Check, Pencil } from 'lucide-react';
+import { Check, Pencil, PenLine } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import type { Lang } from '#app/lib/lang';
 import { Fill, quote, SLOT } from '../text/fill';
 import { InkedText, Target } from '../text/target-text';
+import { Pill } from '../ui/pill';
 import { InkField } from './exercise/ink-field';
 import { LetterKeys, type Field } from './exercise/letter-keys';
 import { checkWritten, type WrittenOnce } from './written-once';
@@ -52,6 +53,7 @@ export interface WriteOnceProps {
 }
 
 export function WriteOnce({ answer, lang, onDone }: WriteOnceProps) {
+  const { t } = useTranslation('session');
   const [text, setText] = useState('');
   const [result, setResult] = useState<WrittenOnce | null>(null);
   const formRef = useRef<HTMLFormElement>(null);
@@ -77,9 +79,12 @@ export function WriteOnce({ answer, lang, onDone }: WriteOnceProps) {
       ref={formRef}
       noValidate
       onSubmit={submit}
-      className="mt-6 mb-2 scroll-mt-16 scroll-mb-4 rounded-lg border bg-card p-4 shadow-sm [&_input]:scroll-mt-28 [&_input]:scroll-mb-32"
+      className="mt-5 scroll-mt-16 scroll-mb-4 rounded-xl border border-dotted border-border-strong bg-surface-subtle p-3.5 sm:p-4 [&_input]:scroll-mt-28 [&_input]:scroll-mb-32"
     >
-      <p id={noteId} aria-live="polite" className="text-sm">
+      <Pill tone="neutral" icon={PenLine} className="border-dotted border-border-strong bg-card">
+        {t('optional')}
+      </Pill>
+      <p id={noteId} aria-live="polite" className="mt-2 text-sm">
         <WriteOnceNote result={result} lang={lang} />
       </p>
       <InkField
@@ -87,11 +92,11 @@ export function WriteOnce({ answer, lang, onDone }: WriteOnceProps) {
         lang={lang}
         value={text}
         onChange={setText}
-        isLocked={isWritten}
+        outcome={isWritten ? 'right' : null}
         fieldRef={fieldRef}
         describedBy={noteId}
       />
-      {!isWritten && <LetterKeys lang={lang} fieldRef={fieldRef} />}
+      {!isWritten && <LetterKeys lang={lang} fieldRef={fieldRef} className="mt-3" />}
     </form>
   );
 }

@@ -1,6 +1,8 @@
 {
   "heading": "{{language}} course",
+  "level": "Level {{level}}",
   "stateDone": "In your practice",
+  "current": "Current",
   "stateNow": "You are here",
   "stateLater": "After unit {{n}}",
   "machineChecked": "Checked by two models and a grammar tool. No fluent reader has read this course yet.",

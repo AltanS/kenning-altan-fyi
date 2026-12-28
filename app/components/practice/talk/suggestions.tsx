@@ -9,8 +9,10 @@ import { Button } from '#app/components/ui/button';
 import type { InfoLine } from '#app/lib/ai/tutor/ask-table';
 import type { Suggestion } from '#app/lib/ai/tutor/contracts';
 import { plain, type Lang } from '#app/lib/lang';
+import { cn } from '#app/lib/utils';
 import { ExplainText } from '../text/explain-text';
 import { InkedParts, Target } from '../text/target-text';
+import { FOCAL_PANEL } from '../ui/panel';
 import { inkChanges, practiceWord } from './changed-words';
 import type { TalkEndActions } from './use-talk-end';
 
@@ -87,7 +89,7 @@ function SuggestionRow({ suggestion, lang, actions }: SuggestionRowProps) {
   };
   const isOpen = state === 'open' || state === 'busy';
   return (
-    <li className="border-b py-4">
+    <li className="min-w-0 rounded-xl border bg-surface-subtle p-4">
       <SuggestionText suggestion={suggestion} lang={lang} />
       <div aria-live="polite">
         {!isOpen && (
@@ -138,17 +140,17 @@ export function Suggestions({ suggestions, lang, who, info, actions, children }:
     headRef.current?.scrollIntoView({ block: 'start' });
   }, []);
   return (
-    <section className="mt-5">
+    <section className={cn(FOCAL_PANEL, 'mt-4')}>
       <h3
         ref={headRef}
         tabIndex={-1}
-        className="scroll-mt-20 text-lg leading-snug font-semibold tracking-tight outline-none"
+        className="scroll-mt-20 text-2xl leading-tight font-semibold tracking-tight outline-none"
       >
         {t('talk.from', { model: who.model })}
       </h3>
-      <p className="mt-1 max-w-[60ch] text-sm text-muted-foreground">{t('talk.fromBody')}</p>
+      <p className="mt-2 max-w-[60ch] text-muted-foreground">{t('talk.fromBody')}</p>
       {isWeak && (
-        <p className="mt-3 flex items-start gap-2 border-y py-3 text-sm">
+        <p className="mt-4 flex items-start gap-2 rounded-xl border bg-surface-subtle p-4 text-sm">
           <TriangleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-warning" />
           <span className="min-w-0">
             <InfoText info={info} group="suggestions" />
@@ -156,7 +158,7 @@ export function Suggestions({ suggestions, lang, who, info, actions, children }:
         </p>
       )}
       {!isWeak && <ModelLine who={who} info={info} group="suggestions" />}
-      <ol className={isWeak ? undefined : 'mt-4 border-t'}>
+      <ol className="mt-5 grid grid-cols-[minmax(0,1fr)] gap-3 md:grid-cols-2">
         {suggestions.map((suggestion) => (
           <SuggestionRow key={suggestion.id} suggestion={suggestion} lang={lang} actions={actions} />
         ))}

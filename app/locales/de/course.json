@@ -1,6 +1,8 @@
 {
   "heading": "{{language}}-Kurs",
+  "level": "Niveau {{level}}",
   "stateDone": "In deinen Übungen",
+  "current": "Aktuell",
   "stateNow": "Du bist hier",
   "stateLater": "Nach Einheit {{n}}",
   "machineChecked": "Von zwei Modellen und einem Grammatikprogramm geprüft. Noch hat niemand den Kurs gelesen, der die Sprache fließend spricht.",

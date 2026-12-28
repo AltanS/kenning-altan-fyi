@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Lightbulb } from 'lucide-react';
+import { Check, Lightbulb } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { Button } from '#app/components/ui/button';
@@ -7,7 +7,7 @@ import { cn } from '#app/lib/utils';
 
 /** The buttons of a line. They stand under it and never stick to the screen: there they would lie over the letter keys. */
 export function ActionRow({ className, children }: { className?: string; children: ReactNode }) {
-  return <div className={cn('mt-7 flex flex-wrap gap-2 pb-2', className)}>{children}</div>;
+  return <div className={cn('mt-5 flex flex-wrap gap-2', className)}>{children}</div>;
 }
 
 /** The one filled button of a line. It takes the free width on a phone. The margin keeps it out from under the bar. */
@@ -26,13 +26,14 @@ export function AnswerActions({ canCheck, isHinted, onHint, onReveal }: AnswerAc
   return (
     <ActionRow>
       <Button type="submit" disabled={!canCheck} className={MAIN_ACTION}>
+        <Check aria-hidden="true" />
         {t('check')}
       </Button>
       <Button type="button" variant="outline" disabled={isHinted} onClick={onHint} className="h-11">
         <Lightbulb aria-hidden="true" />
         {t('hint')}
       </Button>
-      <Button type="button" variant="ghost" onClick={onReveal} className="h-11">
+      <Button type="button" variant="ghost" onClick={onReveal} className="h-11 max-sm:w-full">
         {t('show')}
       </Button>
     </ActionRow>

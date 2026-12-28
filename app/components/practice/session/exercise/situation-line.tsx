@@ -1,3 +1,4 @@
+import { MessageCircle } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import type { ExplainLang, Lang } from '#app/lib/lang';
@@ -38,16 +39,19 @@ export function SituationLine({ item: { before, situation }, lang, explainIn }: 
   const { t } = useTranslation('session');
   if (before === undefined && situation === undefined) return null;
   return (
-    <div className="mt-3 grid gap-2 border-y py-2.5">
-      {before !== undefined && <Said before={before} lang={lang} explainIn={explainIn} />}
-      {situation !== undefined && (
-        <p className="text-[0.9375rem]">
-          <span className="text-muted-foreground">{t('situation')}</span>{' '}
-          <span lang={explainIn}>
-            <ExplainText text={situation[explainIn]} lang={lang} />
-          </span>
-        </p>
-      )}
+    <div className="mt-5 flex items-start gap-3 rounded-xl border bg-card p-4">
+      <MessageCircle aria-hidden="true" className="mt-0.5 size-4.5 shrink-0 text-muted-foreground" />
+      <div className="grid min-w-0 gap-2">
+        {before !== undefined && <Said before={before} lang={lang} explainIn={explainIn} />}
+        {situation !== undefined && (
+          <p className="text-[0.9375rem]">
+            <span className="text-muted-foreground">{t('situation')}</span>{' '}
+            <span lang={explainIn}>
+              <ExplainText text={situation[explainIn]} lang={lang} />
+            </span>
+          </p>
+        )}
+      </div>
     </div>
   );
 }
