@@ -13,7 +13,7 @@ export function NoCourse({ isUnreadable }: { isUnreadable: boolean }) {
       <h2 className="font-display text-[1.375rem] font-semibold tracking-tight">
         {t(isUnreadable ? 'unreadableTitle' : 'goneTitle')}
       </h2>
-      <p className="mt-2 text-muted-foreground">{t(isUnreadable ? 'unreadableBody' : 'goneBody')}</p>
+      <p className="mt-2 max-w-[60ch] text-muted-foreground">{t(isUnreadable ? 'unreadableBody' : 'goneBody')}</p>
       <Button asChild variant="outline" className="mt-5 h-11 px-4">
         <Link to="/practice">{t('course:back')}</Link>
       </Button>

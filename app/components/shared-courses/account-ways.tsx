@@ -10,12 +10,12 @@ export function AccountWays() {
   const { pathname } = useLocation();
   return (
     <div className="px-4 pb-6">
-      <p className="text-sm">{t('shareAccount')}</p>
+      <p className="max-w-[60ch] text-sm">{t('shareAccount')}</p>
       <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
         <Button asChild className="h-11 px-5">
           <Link to="/sign-up">{t('shareAccountNew')}</Link>
         </Button>
-        <Link to={`/sign-in?next=${encodeURIComponent(pathname)}`} className="inline-flex min-h-11 items-center text-sm underline underline-offset-4">
+        <Link to={`/sign-in?next=${encodeURIComponent(pathname)}`} className="inline-flex min-h-11 items-center text-sm underline underline-offset-4 hover:no-underline">
           {t('shareAccountIn')}
         </Link>
       </div>

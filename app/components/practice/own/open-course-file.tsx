@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
 import { toast } from 'sonner';
 
+import { FaultLine } from '#app/components/own-course/fault-line';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -95,9 +96,7 @@ export function OpenCourseFile() {
         }}
       />
       {fault !== null && (
-        <p role="alert" className="w-full text-sm">
-          {t(FAULTS[fault])}
-        </p>
+        <FaultLine className="mt-0 w-full">{t(FAULTS[fault])}</FaultLine>
       )}
       <AlertDialog open={newer !== null} onOpenChange={(isOpen) => !isOpen && setNewer(null)}>
         <AlertDialogContent>

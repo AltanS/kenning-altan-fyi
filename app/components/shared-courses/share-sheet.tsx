@@ -28,8 +28,8 @@ export function ShareSheet({ open, onOpenChange, ...content }: ShareSheetProps) 
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent className="w-full gap-0 overflow-y-auto sm:max-w-lg">
         <SheetHeader className="pr-14">
-          <SheetTitle className="text-xl">{t('shareTitle')}</SheetTitle>
-          <SheetDescription className="text-foreground">{t('shareBody')}</SheetDescription>
+          <SheetTitle className="font-display text-xl tracking-tight">{t('shareTitle')}</SheetTitle>
+          <SheetDescription>{t('shareBody')}</SheetDescription>
         </SheetHeader>
         <ShareContent {...content} onDone={() => onOpenChange(false)} />
       </SheetContent>
@@ -49,7 +49,7 @@ export function ShareContent({ shelfCourse, lastName, onSent, onDone }: ShareCon
   if (view === 'account') return <AccountWays />;
   if (userId === null) {
     return (
-      <output className="block px-4 text-sm">{t('shareNotSent')}</output>
+      <output className="block px-4 pb-6 text-sm">{t('shareNotSent')}</output>
     );
   }
   return (

@@ -9,7 +9,7 @@ import { PageTitle } from '#app/components/practice/ui/page-title';
 import { MAKE_PATH, readNewIntent } from '#app/lib/own-course/addresses';
 import { maker } from '#app/lib/own-course/client';
 import type { CourseModels } from '#app/lib/own-course/course-models';
-import { screenOf } from '#app/lib/own-course/maker-screen-of';
+import { screenOf, type MakerScreenName } from '#app/lib/own-course/maker-screen-of';
 import { EMPTY_DRAFT, wishDraft } from '#app/lib/own-course/wish-draft';
 import type { RunView } from '#app/lib/own-course/worker/protocol';
 import { QuestionView, RefusedView } from './ask-view';
@@ -18,6 +18,7 @@ import { PasteCourse } from './paste-course';
 import { PlanView } from './plan-view';
 import { PlanningView } from './planning-view';
 import { SavingView } from './saving-view';
+import { Stages } from './stages';
 import { useCourseModels } from './use-course-models';
 import { useRun } from './use-maker';
 import { WishForm } from './wish-form';
@@ -47,34 +48,18 @@ function PlanOfRun({ run, models }: { run: RunView; models: CourseModels }) {
   );
 }
 
-function Body() {
-  const setup = useLearner();
-  const models = useCourseModels();
-  const { run, isRunKnown } = useRun();
-  const draft = useSyncExternalStore(wishDraft.subscribe, wishDraft.read, () => EMPTY_DRAFT);
-  const navigate = useNavigate();
-  const { hash } = useLocation();
-  const wantsNew = readNewIntent(hash) !== null;
+interface RunScreenProps {
+  screen: Exclude<MakerScreenName, 'loading' | 'wish' | 'paste'>;
+  run: RunView;
+  models: CourseModels;
+  /** The learner goes on with the run and does not want a new one. */
+  onGoOn: () => void;
+}
 
-  // A looked-up word, or the tutor, brings a wish in the address. It moves into the field once.
-  useEffect(() => {
-    const intent = readNewIntent(hash);
-    if (intent === null || intent.wish === null) return;
-    const { wish, ...rest } = intent;
-    wishDraft.change({ ...rest, request: wish, isPasting: false });
-    void navigate(`${MAKE_PATH}#new=1`, { replace: true });
-  }, [hash, navigate]);
-
-  if (setup === null || models === null) return <ContentLoading />;
-  const screen = screenOf({ isReady: isRunKnown, run, wantsNew, isPasting: draft.isPasting && models.reach !== 'ready' });
-  const dropIntent = (): void => void navigate(MAKE_PATH, { replace: true });
-
-  if (screen === 'wish') return <WishForm draft={draft} setup={setup} models={models} onSent={dropIntent} />;
-  if (screen === 'paste') return <PasteCourse draft={draft} setup={setup} />;
-  if (run === null || screen === 'loading') return <ContentLoading />;
+function RunScreen({ screen, run, models, onGoOn }: RunScreenProps) {
   switch (screen) {
     case 'open-run':
-      return <OpenRun run={run} onGoOn={dropIntent} onRemove={discard} />;
+      return <OpenRun run={run} onGoOn={onGoOn} onRemove={discard} />;
     case 'planning':
       return <PlanningView request={run.wish.request} isFree={run.isFree} onCancel={() => changeWish(run)} />;
     case 'question':
@@ -102,6 +87,47 @@ function Body() {
     case 'saving':
       return <SavingView run={run} />;
   }
+}
+
+function Body() {
+  const setup = useLearner();
+  const models = useCourseModels();
+  const { run, isRunKnown } = useRun();
+  const draft = useSyncExternalStore(wishDraft.subscribe, wishDraft.read, () => EMPTY_DRAFT);
+  const navigate = useNavigate();
+  const { hash } = useLocation();
+  const wantsNew = readNewIntent(hash) !== null;
+
+  // A looked-up word, or the tutor, brings a wish in the address. It moves into the field once.
+  useEffect(() => {
+    const intent = readNewIntent(hash);
+    if (intent === null || intent.wish === null) return;
+    const { wish, ...rest } = intent;
+    wishDraft.change({ ...rest, request: wish, isPasting: false });
+    void navigate(`${MAKE_PATH}#new=1`, { replace: true });
+  }, [hash, navigate]);
+
+  if (setup === null || models === null) return <ContentLoading />;
+  const screen = screenOf({ isReady: isRunKnown, run, wantsNew, isPasting: draft.isPasting && models.reach !== 'ready' });
+  const dropIntent = (): void => void navigate(MAKE_PATH, { replace: true });
+
+  if (screen === 'paste') return <PasteCourse draft={draft} setup={setup} />;
+  if (screen === 'wish') {
+    return (
+      <>
+        <Stages screen={screen} />
+        <WishForm draft={draft} setup={setup} models={models} onSent={dropIntent} />
+      </>
+    );
+  }
+  if (run === null || screen === 'loading') return <ContentLoading />;
+  return (
+    <>
+      {/* One part that is written again has no wish and no plan of its own. */}
+      {run.rewrite === null && <Stages screen={screen} />}
+      <RunScreen screen={screen} run={run} models={models} onGoOn={dropIntent} />
+    </>
+  );
 }
 
 export function MakerScreen() {

@@ -4,12 +4,14 @@ import { useTranslation } from 'react-i18next';
 
 import { Link } from '#app/components/link';
 import { inPlace } from '#app/components/own-course/in-place';
+import { PANEL } from '#app/components/own-course/panel';
 import { DevicePageServices } from '#app/components/page/device-page-services';
 import { ListenButton } from '#app/components/page/icon-button';
 import { Button } from '#app/components/ui/button';
 import { Switch } from '#app/components/ui/switch';
 import { plain, type ExplainLang, type Lang } from '#app/lib/lang';
 import type { OwnCourse } from '#app/lib/own-course/format';
+import { cn } from '#app/lib/utils';
 import { ExplainText } from '../text/explain-text';
 import { InkedText } from '../text/target-text';
 import { PageTitle } from '../ui/page-title';
@@ -31,7 +33,7 @@ function DialogueLine({ line: { who, text, meaning }, lang, explainIn, isAllOpen
   const meaningId = useId();
   const isOpen = isAllOpen || isTapped;
   return (
-    <li className="flex items-start justify-between gap-3 border-b py-2.5">
+    <li className="flex items-start justify-between gap-3 border-b py-3">
       <div className="min-w-0 flex-1">
         <button
           type="button"
@@ -41,7 +43,7 @@ function DialogueLine({ line: { who, text, meaning }, lang, explainIn, isAllOpen
           onClick={() => setIsTapped((was) => !was)}
           className="w-full rounded-sm text-left outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
         >
-          <span className="block text-[0.8125rem] font-semibold">{who}</span>
+          <span className="block text-xs font-semibold text-muted-foreground">{who}</span>
           <span lang={lang} className="block text-lg leading-8 wrap-anywhere">
             <InkedText text={text} />
           </span>
@@ -59,6 +61,7 @@ function DialoguePage({ course, dialogue }: { course: OwnCourse; dialogue: Dialo
   const { t } = useTranslation(['own', 'course']);
   const [isAllOpen, setIsAllOpen] = useState(false);
   const switchId = useId();
+  const hintId = useId();
   const { lang, explainIn } = course;
   return (
     <DevicePageServices>
@@ -68,12 +71,18 @@ function DialoguePage({ course, dialogue }: { course: OwnCourse; dialogue: Dialo
       <p lang={explainIn} className="mt-3 max-w-[60ch] text-[1.0625rem]">
         <ExplainText text={dialogue.setting} lang={lang} />
       </p>
-      <label htmlFor={switchId} className="mt-4 flex min-h-11 w-fit items-center gap-3 text-sm">
-        <Switch id={switchId} checked={isAllOpen} onCheckedChange={setIsAllOpen} />
-        {t('meanings')}
-      </label>
-      <p className="text-xs text-muted-foreground">{t('meaningsHint')}</p>
-      <ul className="mt-4 border-t">
+      <div className={cn('mt-5 flex items-center justify-between gap-4 px-4 py-3', PANEL)}>
+        <div className="min-w-0">
+          <label htmlFor={switchId} className="cursor-pointer">
+            {t('meanings')}
+          </label>
+          <p id={hintId} className="mt-0.5 text-xs text-muted-foreground">
+            {t('meaningsHint')}
+          </p>
+        </div>
+        <Switch id={switchId} aria-describedby={hintId} checked={isAllOpen} onCheckedChange={setIsAllOpen} className="relative after:absolute after:-inset-3.5" />
+      </div>
+      <ul className="mt-6 border-t">
         {inPlace(dialogue.lines).map(({ at, entry }) => (
           <DialogueLine key={at} line={entry} lang={lang} explainIn={explainIn} isAllOpen={isAllOpen} />
         ))}

@@ -1,5 +1,6 @@
 /** What it costs to write one part again, what was wrong with it, and then the way to the page that shows the writing. */
 import { useEffect, useId, useState } from 'react';
+import { TriangleAlert } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
 
@@ -56,15 +57,16 @@ function RewriteContent({ course, partId, n, models, onPrice }: ContentProps) {
     <>
       <AlertDialogHeader>
         <AlertDialogTitle>{t('againTitle', { n })}</AlertDialogTitle>
-        <AlertDialogDescription>
+        <AlertDialogDescription className="tabular-nums">
           {isCostless && `${t('priceFree')} `}
           {partUsd !== null && `${t('againPrice', { price: formatUsd(partUsd, i18n.language) })} `}
           {t('againBody')}
         </AlertDialogDescription>
       </AlertDialogHeader>
       {run !== null && (
-        <p className="text-sm font-medium max-sm:text-center">
-          {t('againOpenRun', { title: run.plan?.title ?? run.wish.request })}
+        <p className="flex items-start gap-2 text-sm">
+          <TriangleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-warning" />
+          <span className="min-w-0 break-words">{t('againOpenRun', { title: run.plan?.title ?? run.wish.request })}</span>
         </p>
       )}
       {chosen === null && <p className="text-sm max-sm:text-center">{t('againConnect')}</p>}

@@ -2,9 +2,11 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { late } from '#app/components/late';
+import { PANEL } from '#app/components/own-course/panel';
 import { formatUsd } from '#app/components/own-course/use-format';
 import { Button } from '#app/components/ui/button';
 import type { OwnCourse } from '#app/lib/own-course/format';
+import { cn } from '#app/lib/utils';
 import { CourseRow, ROW_BUTTON } from './course-row';
 
 /** The maker comes with it. It is loaded with the page, and its worker starts when the dialog opens. */
@@ -25,7 +27,7 @@ export function RewriteRow(props: RewriteRowProps) {
   const [priceUsd, setPriceUsd] = useState<number | null>(null);
   const hint = priceUsd === null ? t('againHint') : t('againHintPrice', { price: formatUsd(priceUsd, i18n.language) });
   return (
-    <div className="mt-8 border-t">
+    <div className={cn('mt-8', PANEL)}>
       <CourseRow title={t('again')} hint={hint}>
         <Button type="button" variant="outline" className={ROW_BUTTON} onClick={() => setIsOpen(true)}>
           {t('againAction')}

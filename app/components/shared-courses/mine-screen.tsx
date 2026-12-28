@@ -6,6 +6,8 @@ import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { Link } from '#app/components/link';
+import { FaultLine } from '#app/components/own-course/fault-line';
+import { PANEL } from '#app/components/own-course/panel';
 import { languageName } from '#app/components/practice/text/language-name';
 import { ContentLoading } from '#app/components/practice/ui/content-loading';
 import { PageTitle } from '#app/components/practice/ui/page-title';
@@ -20,6 +22,7 @@ import { sharedByMe, stateOfVersion, type SharedByMe } from '#app/lib/shared-cou
 import { SHARED_PATH, sharedCoursePath } from '#app/lib/shared-courses/paths';
 import { sheetViewOf } from '#app/lib/shared-courses/share-state';
 import { useLive } from '#app/lib/store/use-live';
+import { cn } from '#app/lib/utils';
 import { AccountWays } from './account-ways';
 import { useRequest, useShelf } from './hooks';
 import { Notice } from './parts';
@@ -38,7 +41,7 @@ export function MineScreen() {
         {t('mineTitle')}
       </PageTitle>
       {view === 'account' && (
-        <div className="mt-6 -mx-4">
+        <div className={cn('mt-6 pt-4', PANEL)}>
           <AccountWays />
         </div>
       )}
@@ -71,15 +74,15 @@ function Mine({ userId }: { userId: number }) {
   if (courses.length === 0) {
     return (
       <Notice>
-        <output>{t('mineEmpty')}</output>
-        <Link to="/practice" className={ROW_LINK}>
-          {t('mineEmptyWay')}
-        </Link>
+        <output className="text-base font-semibold">{t('mineEmpty')}</output>
+        <Button asChild variant="outline" className="mt-1.5 h-11 px-4">
+          <Link to="/practice">{t('mineEmptyWay')}</Link>
+        </Button>
       </Notice>
     );
   }
   return (
-    <ul className="mt-6 border-t">
+    <ul className="mt-6 grid gap-3">
       {courses.map((course) => (
         <MineRow key={course.id} course={course} userId={userId} isHere={[...here.courses, ...here.newerApp].some(({ id }) => id === course.id)} onTaken={reload} />
       ))}
@@ -100,6 +103,7 @@ function MineRow({ course, userId, isHere, onTaken }: MineRowProps) {
   const [isBusy, setIsBusy] = useState(false);
   const [problem, setProblem] = useState<TakeBackProblem | null>(null);
   const isPublic = course.versions.some(({ state }) => state === 'public');
+  const hasActions = isHere || isPublic || course.canTakeBack;
 
   async function takeBack(): Promise<void> {
     setIsBusy(true);
@@ -111,40 +115,42 @@ function MineRow({ course, userId, isHere, onTaken }: MineRowProps) {
   }
 
   return (
-    <li className="border-b py-3.5">
-      <h3 className="font-semibold break-words">{course.title}</h3>
-      <p className="text-xs text-muted-foreground">
-        {languageName(course.lang, i18n.language)}, {course.level}
-      </p>
-      {course.versions.map((version) => (
-        <div key={version.version} className="mt-2">
-          <p className="text-sm">{t('mineVersion', { n: version.version })}</p>
-          <ShareStateText state={stateOfVersion(version)} />
-          <ShareReason state={stateOfVersion(version)} />
-        </div>
-      ))}
-      <div className="mt-1 flex flex-wrap items-center gap-x-5">
-        {isHere && (
-          <Link to={madeCoursePath(course.id)} className={ROW_LINK}>
-            {t('open')}
-          </Link>
-        )}
-        {isPublic && (
-          <Link to={sharedCoursePath(course.id)} className={ROW_LINK}>
-            {t(isHere ? 'sharePublicOpen' : 'mineBring')}
-          </Link>
-        )}
-        {course.canTakeBack && (
-          <Button variant="outline" className="ml-auto h-11" pending={isBusy} onClick={() => void takeBack()}>
-            {t('shareTakeBack')}
-          </Button>
-        )}
-      </div>
-      {problem !== null && (
-        <p className="mt-2 text-sm text-destructive" role="alert">
-          {t(takeBackProblemKey(problem))}
+    <li className={PANEL}>
+      <div className="px-4 pt-4">
+        <h3 className="text-lg leading-snug font-semibold break-words">{course.title}</h3>
+        <p className="mt-0.5 text-xs text-muted-foreground">
+          {languageName(course.lang, i18n.language)}, {course.level}
         </p>
+        <ul className="mt-3 divide-y border-t">
+          {course.versions.map((version) => (
+            <li key={version.version} className="py-3">
+              <p className="text-sm font-medium tabular-nums">{t('mineVersion', { n: version.version })}</p>
+              <ShareStateText state={stateOfVersion(version)} />
+              <ShareReason state={stateOfVersion(version)} />
+            </li>
+          ))}
+        </ul>
+      </div>
+      {hasActions && (
+        <div className="flex flex-wrap items-center gap-x-5 border-t px-4 py-2">
+          {isHere && (
+            <Link to={madeCoursePath(course.id)} className={ROW_LINK}>
+              {t('open')}
+            </Link>
+          )}
+          {isPublic && (
+            <Link to={sharedCoursePath(course.id)} className={ROW_LINK}>
+              {t(isHere ? 'sharePublicOpen' : 'mineBring')}
+            </Link>
+          )}
+          {course.canTakeBack && (
+            <Button variant="outline" className="ml-auto h-11" pending={isBusy} onClick={() => void takeBack()}>
+              {t('shareTakeBack')}
+            </Button>
+          )}
+        </div>
       )}
+      {problem !== null && <FaultLine className="mt-0 px-4 pb-3">{t(takeBackProblemKey(problem))}</FaultLine>}
     </li>
   );
 }

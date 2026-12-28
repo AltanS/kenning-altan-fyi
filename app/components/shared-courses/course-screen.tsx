@@ -1,4 +1,5 @@
 import { useCallback, useState } from 'react';
+import { Flag } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { Link } from '#app/components/link';
@@ -13,6 +14,7 @@ import type { ShelfCourse } from '#app/lib/own-course/shelf';
 import { coursesClient, type CourseProblem } from '#app/lib/shared-courses/client';
 import type { PublicCourse } from '#app/lib/shared-courses/contract';
 import { madeCoursePath } from '#app/lib/own-course/addresses';
+import { courseCounts } from '#app/lib/shared-courses/course-facts';
 import { SHARED_PATH } from '#app/lib/shared-courses/paths';
 import { standingOf, type Standing } from '#app/lib/shared-courses/standing';
 import { StoreError } from '#app/lib/store/store-error';
@@ -20,6 +22,7 @@ import { useLive } from '#app/lib/store/use-live';
 import { AddAction } from './add-action';
 import { CourseBody } from './course-body';
 import { CourseClaims } from '#app/components/own-course/course-claims';
+import { CourseSize } from '#app/components/own-course/course-size';
 import { useRequest, useShelf } from './hooks';
 import { BackTitle, Notice } from './parts';
 import { ReportSheet } from './report-sheet';
@@ -100,6 +103,7 @@ function Found({ found, standing }: { found: PublicCourse; standing: Standing | 
   const { t } = useTranslation(['shared', 'own']);
   const [isReporting, setIsReporting] = useState(false);
   const { course, sharedBy, readBy, rough } = found;
+  const { parts, items } = courseCounts(course);
   return (
     <div className="mx-auto w-full max-w-[42rem]">
       <BackTitle backTo={SHARED_PATH} backLabel={t('back')}>
@@ -108,7 +112,10 @@ function Found({ found, standing }: { found: PublicCourse; standing: Standing | 
       <p className="mt-3 max-w-[60ch] text-[1.0625rem] break-words">
         <ExplainText text={course.goal} lang={course.lang} />
       </p>
-      {sharedBy !== null && <p className="mt-3 text-sm break-words">{t('own:courseBy', { name: sharedBy })}</p>}
+      <p className="mt-2 text-sm text-muted-foreground">
+        <CourseSize lang={course.lang} level={course.level} explainIn={course.explainIn} parts={parts} exercises={items} />
+      </p>
+      {sharedBy !== null && <p className="mt-1 text-sm break-words">{t('own:courseBy', { name: sharedBy })}</p>}
       <CourseClaims course={course} isMadeHere={false} readBy={readBy} rough={rough} />
       {standing === null ?
         <Notice>
@@ -116,7 +123,8 @@ function Found({ found, standing }: { found: PublicCourse; standing: Standing | 
         </Notice>
       : <AddAction course={course} standing={standing} />}
       <CourseBody found={found} />
-      <TextButton className="mt-4" aria-haspopup="dialog" onClick={() => setIsReporting(true)}>
+      <TextButton className="mt-4 text-muted-foreground hover:text-foreground" aria-haspopup="dialog" onClick={() => setIsReporting(true)}>
+        <Flag aria-hidden="true" />
         {t('report')}
       </TextButton>
       <ReportSheet course={course} exercise={null} open={isReporting} onOpenChange={setIsReporting} />

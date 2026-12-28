@@ -72,7 +72,7 @@ export function OwnExercises({ own, part, unit }: OwnExercisesProps) {
   return (
     <Section title={t('exercises')}>
       <p className="max-w-[60ch] text-sm text-muted-foreground">{t('exercisesBody')}</p>
-      <TextButton aria-expanded={isOpen} aria-controls={listId} onClick={() => setIsOpen((was) => !was)}>
+      <TextButton className="mt-1 tabular-nums" aria-expanded={isOpen} aria-controls={listId} onClick={() => setIsOpen((was) => !was)}>
         <Chevron aria-hidden="true" />
         {t(isOpen ? 'hideExercises' : 'showExercises', { count: part.items.length })}
       </TextButton>

@@ -1,16 +1,45 @@
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { Fact, Facts } from '#app/components/own-course/facts';
 import { inPlace } from '#app/components/own-course/in-place';
+import { PANEL } from '#app/components/own-course/panel';
 import { ExplainText } from '#app/components/practice/text/explain-text';
 import { languageName } from '#app/components/practice/text/language-name';
 import { Section } from '#app/components/practice/ui/section';
 import { COURSE_LICENCE, type PublicCourse } from '#app/lib/shared-courses/contract';
-import type { OwnCourse } from '#app/lib/own-course/format';
+import { plain } from '#app/lib/lang';
+import type { OwnCourse, OwnPart } from '#app/lib/own-course/format';
 import { formatDay } from '#app/lib/shared-courses/format-day';
+import { cn } from '#app/lib/utils';
 import { Ruled, RuledItem } from './parts';
 
 const LEVEL_KEYS = { A1: 'own:levelA1', A2: 'own:levelA2', B1: 'own:levelB1', B2: 'own:levelB2', C1: 'own:levelC1' } as const satisfies Record<OwnCourse['level'], string>;
+
+/** One part before the course is added: what it teaches, and its first example as a taste of the language. */
+function PartOutline({ part: { title, goal, rule }, n, lang, explainIn }: Pick<OwnCourse, 'lang' | 'explainIn'> & { part: OwnPart; n: number }) {
+  const [example] = rule.examples;
+  return (
+    <li className="grid grid-cols-[1.75rem_1fr] items-baseline gap-x-3 border-b py-3.5">
+      <span aria-hidden="true" className="text-sm text-muted-foreground tabular-nums">
+        {n}
+      </span>
+      <div className="min-w-0 break-words">
+        <p lang={explainIn} className="font-semibold">
+          {title}
+        </p>
+        <p lang={explainIn} className="mt-0.5 text-sm">
+          <ExplainText text={goal} lang={lang} />
+        </p>
+        {example !== undefined && (
+          <p lang={lang} className="mt-1 text-[0.9375rem] text-muted-foreground">
+            {plain(example.target)}
+          </p>
+        )}
+      </div>
+    </li>
+  );
+}
 
 /** What is in a course, and the facts about this version. */
 export function CourseBody({ found }: { found: PublicCourse }) {
@@ -30,17 +59,7 @@ export function CourseBody({ found }: { found: PublicCourse }) {
       <Section title={t('inIt')}>
         <ol className="border-t">
           {course.parts.map((part, place) => (
-            <li key={part.id} className="grid grid-cols-[2rem_1fr] gap-x-2 border-b py-3.5">
-              <span aria-hidden="true" className="text-sm text-muted-foreground">
-                {place + 1}
-              </span>
-              <div className="min-w-0 break-words">
-                <p className="font-semibold">{part.title}</p>
-                <p className="mt-0.5 text-sm">
-                  <ExplainText text={part.goal} lang={course.lang} />
-                </p>
-              </div>
-            </li>
+            <PartOutline key={part.id} part={part} n={place + 1} lang={course.lang} explainIn={course.explainIn} />
           ))}
         </ol>
       </Section>
@@ -57,19 +76,20 @@ export function CourseBody({ found }: { found: PublicCourse }) {
       )}
       {course.notHere !== '' && (
         <Section title={t('own:notHereTitle')}>
-          <p className="border-y py-3 text-sm break-words">
+          <p className="max-w-[60ch] text-sm break-words text-muted-foreground">
             <ExplainText text={course.notHere} lang={course.lang} />
           </p>
         </Section>
       )}
-      <dl className="mt-8 border-t text-sm">
-        {facts.map(([label, value]) => (
-          <div key={label} className="grid grid-cols-[minmax(0,9rem)_1fr] gap-x-4 border-b py-3">
-            <dt className="text-muted-foreground">{label}</dt>
-            <dd className="min-w-0 break-words">{value}</dd>
-          </div>
-        ))}
-      </dl>
+      <div className={cn('mt-8 tabular-nums', PANEL)}>
+        <Facts>
+          {facts.map(([label, value]) => (
+            <Fact key={label} term={label}>
+              {value}
+            </Fact>
+          ))}
+        </Facts>
+      </div>
     </>
   );
 }

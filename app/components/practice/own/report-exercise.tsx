@@ -1,8 +1,10 @@
 import { useState } from 'react';
+import { Flag } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { late } from '#app/components/late';
 import type { ReportSheetProps } from '#app/components/shared-courses/report-sheet';
+import { cn } from '#app/lib/utils';
 import { TextButton } from '../ui/text-link';
 
 const ReportSheet = late(async () => (await import('#app/components/shared-courses/report-sheet')).ReportSheet);
@@ -20,13 +22,14 @@ export function ReportButton({ course, exercise, className }: ReportButtonProps)
   return (
     <>
       <TextButton
-        className={className}
+        className={cn('text-muted-foreground hover:text-foreground', className)}
         aria-haspopup="dialog"
         onClick={() => {
           setWasOpened(true);
           setIsOpen(true);
         }}
       >
+        <Flag aria-hidden="true" />
         {t(exercise === null ? 'report' : 'reportExercise')}
       </TextButton>
       {wasOpened && <ReportSheet course={course} exercise={exercise} open={isOpen} onOpenChange={setIsOpen} />}

@@ -4,11 +4,15 @@ import { useTranslation } from 'react-i18next';
 import { late } from '#app/components/late';
 import { Link } from '#app/components/link';
 import { CourseClaims } from '#app/components/own-course/course-claims';
+import { CourseSize } from '#app/components/own-course/course-size';
+import { PANEL } from '#app/components/own-course/panel';
 import { Button } from '#app/components/ui/button';
 import { asShared } from '#app/lib/own-course/copy';
 import { toCourseFile } from '#app/lib/own-course/course-file';
 import type { ShelfCourse } from '#app/lib/own-course/shelf';
+import { courseCounts } from '#app/lib/shared-courses/course-facts';
 import { sharedCoursePath } from '#app/lib/shared-courses/paths';
+import { cn } from '#app/lib/utils';
 import { UnitLine } from '../course/unit-line';
 import type { UnitRow } from '../course/unit-states';
 import { ExplainText } from '../text/explain-text';
@@ -63,9 +67,9 @@ function ThisCourse({ own }: { own: ShelfCourse }) {
   const { t } = useTranslation('own');
   const { course } = own;
   return (
-    <Section title={t('thisCourse')}>
-      {!isByOthers(own) && <ShareRow shelfCourse={own} />}
-      <div className={isByOthers(own) ? 'border-t' : undefined}>
+    <Section title={t('thisCourse')} className="mt-10">
+      <div className={cn('divide-y', PANEL)}>
+        {!isByOthers(own) && <ShareRow shelfCourse={own} />}
         <CourseRow title={t('file')} hint={t('fileHint')}>
           <Button type="button" variant="outline" className={ROW_BUTTON} onClick={() => saveFile(toCourseFile(course))}>
             {t('fileAction')}
@@ -78,13 +82,13 @@ function ThisCourse({ own }: { own: ShelfCourse }) {
   );
 }
 
-const LINK = 'mt-1 inline-flex min-h-11 items-center text-sm underline underline-offset-4 hover:no-underline';
+const LINK = 'inline-flex min-h-11 items-center text-sm underline underline-offset-4 hover:no-underline';
 
 /** Without this line a learner finds one course twice, and an empty calendar in the one that was opened. */
 function CopyNote({ original }: { original: string }) {
   const { t } = useTranslation('own');
   return (
-    <div className="mt-5 border-y py-3.5 text-sm">
+    <div className={cn('mt-5 px-4 pt-3 pb-1 text-sm', PANEL)}>
       <p className="max-w-[60ch]">{t('copyBody')}</p>
       <Link to={ownCoursePath(original)} className={LINK}>
         {t('copyOther')}
@@ -95,7 +99,8 @@ function CopyNote({ original }: { original: string }) {
 
 function CoursePage({ own, rows, original }: { own: ShelfCourse; rows: readonly UnitRow[]; original: string | null }) {
   const { t } = useTranslation(['course', 'own']);
-  const { title, goal, lang, explainIn, rough } = own.course;
+  const { title, goal, lang, level, explainIn, rough } = own.course;
+  const { parts, items } = courseCounts(own.course);
   const isMadeHere = own.origin.from === 'made' || own.origin.from === 'pasted';
   return (
     <>
@@ -104,6 +109,9 @@ function CoursePage({ own, rows, original }: { own: ShelfCourse; rows: readonly 
       </PageTitle>
       <p lang={explainIn} className="mt-3 max-w-[60ch] text-[1.0625rem]">
         <ExplainText text={goal} lang={lang} />
+      </p>
+      <p className="mt-2 text-sm text-muted-foreground">
+        <CourseSize lang={lang} level={level} explainIn={explainIn} parts={parts} exercises={items} />
       </p>
       <CourseClaims course={own.course} isMadeHere={isMadeHere} readBy={isMadeHere ? null : undefined} rough={rough} />
       {/* A tap, and no question to the server from here: nobody is told which courses a learner opens. */}

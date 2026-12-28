@@ -1,12 +1,13 @@
 import { useId, useState, type FormEvent } from 'react';
-import { ChevronDown, ChevronUp, TriangleAlert } from 'lucide-react';
+import { ChevronDown, ChevronUp } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { CourseClaims } from '#app/components/own-course/course-claims';
 import { ReadCourse } from '#app/components/own-course/course-reader';
+import { FaultLine } from '#app/components/own-course/fault-line';
 import { inPlace } from '#app/components/own-course/in-place';
+import { Panel, PANEL } from '#app/components/own-course/panel';
 import { ExplainText } from '#app/components/practice/text/explain-text';
-import { Section } from '#app/components/practice/ui/section';
 import { TextButton } from '#app/components/practice/ui/text-link';
 import { toExplainLang } from '#app/components/practice/learner/learner-setup';
 import { Button } from '#app/components/ui/button';
@@ -16,8 +17,10 @@ import type { OwnCourse } from '#app/lib/own-course/format';
 import { COURSE_LICENCE } from '#app/lib/shared-courses/contract';
 import { courseCounts } from '#app/lib/shared-courses/course-facts';
 import { sendCourse, type SendOutcome } from '#app/lib/shared-courses/send-course';
-import { MAIN_BUTTON, Ruled, RuledItem } from './parts';
+import { cn } from '#app/lib/utils';
 import { AccountWays } from './account-ways';
+import { ChoiceRow } from './choice-row';
+import { MAIN_BUTTON } from './parts';
 import { ShareError } from './share-error';
 
 export interface ShareFormProps {
@@ -36,6 +39,8 @@ export function ShareForm({ course, userId, lastName, onSent }: ShareFormProps) 
   const [outcome, setOutcome] = useState<Exclude<SendOutcome, { kind: 'waiting' }> | null>(null);
   const id = useId();
   const { parts, items, talks } = courseCounts(course);
+  const isReady = hasAgreed && isOwnWork;
+  const isNameFault = outcome?.kind === 'problem' && (outcome.problem === 'invalid-name' || outcome.problem === 'name-taken');
 
   async function send(): Promise<void> {
     setIsBusy(true);
@@ -51,61 +56,55 @@ export function ShareForm({ course, userId, lastName, onSent }: ShareFormProps) 
 
   function submit(event: FormEvent): void {
     event.preventDefault();
-    if (hasAgreed && isOwnWork) void send();
+    if (isReady) void send();
   }
 
   if (outcome?.kind === 'problem' && outcome.problem === 'signed-out') return <AccountWays />;
   return (
     <form className="px-4 pb-6" onSubmit={submit} noValidate>
-      <Section title={t('shareSent')} className="mt-4">
-        <Ruled>
-          <RuledItem>{t('shareSentCourse')}</RuledItem>
-          <RuledItem>{t('shareSentParts', { parts, items, count: talks })}</RuledItem>
-          <RuledItem>{t('shareSentModels')}</RuledItem>
-        </Ruled>
+      <Panel title={t('shareSent')} className="mt-2">
+        <ul className="grid gap-1.5 px-4 pt-3 text-sm">
+          <li>{t('shareSentCourse')}</li>
+          <li className="tabular-nums">{t('shareSentParts', { parts, items, count: talks })}</li>
+          <li>{t('shareSentModels')}</li>
+        </ul>
         <WordForWord course={course} />
-      </Section>
-      <Section title={t('shareKept')}>
-        <Ruled>
-          <RuledItem>{t('shareKeptList')}</RuledItem>
-        </Ruled>
-      </Section>
-      <div className="mt-8 border-b pb-4">
+      </Panel>
+      <Panel title={t('shareKept')} className="mt-3">
+        <p className="px-4 py-3 text-sm">{t('shareKeptList')}</p>
+      </Panel>
+      <div className="mt-6">
         <label htmlFor={`${id}name`} className="mb-2 block text-sm font-semibold">
           {t('shareName')}
         </label>
-        <Input id={`${id}name`} className="h-11" value={name} maxLength={PUBLIC_NAME_MAX_CHARS} autoComplete="nickname" aria-describedby={`${id}hint`} onChange={(event) => setName(event.target.value)} />
+        <Input id={`${id}name`} className="h-11" value={name} maxLength={PUBLIC_NAME_MAX_CHARS} autoComplete="nickname" aria-describedby={`${id}hint`} aria-invalid={isNameFault} onChange={(event) => setName(event.target.value)} />
         <p id={`${id}hint`} className="mt-2 text-xs text-muted-foreground">
           {t('shareNameHint')}
         </p>
       </div>
-      <Yes isChecked={hasAgreed} onChange={setHasAgreed} text={COURSE_LICENCE.text[toExplainLang(i18n.language)]} />
+      <div className={cn('mt-6 divide-y overflow-hidden', PANEL)}>
+        <ChoiceRow type="checkbox" checked={hasAgreed} onChange={(event) => setHasAgreed(event.target.checked)}>
+          {COURSE_LICENCE.text[toExplainLang(i18n.language)]}
+        </ChoiceRow>
+        <ChoiceRow type="checkbox" checked={isOwnWork} onChange={(event) => setIsOwnWork(event.target.checked)}>
+          {t('shareOwnWork')}
+        </ChoiceRow>
+      </div>
       {/* Outside the label, or a tap on it would tick the box. */}
-      <a href={COURSE_LICENCE.deed[toExplainLang(i18n.language)]} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center text-sm underline underline-offset-4 hover:no-underline">
+      <a href={COURSE_LICENCE.deed[toExplainLang(i18n.language)]} target="_blank" rel="noreferrer" className="mt-1 flex min-h-11 w-fit items-center text-sm underline underline-offset-4 hover:no-underline">
         {t('shareDeed')}
       </a>
-      <Yes isChecked={isOwnWork} onChange={setIsOwnWork} text={t('shareOwnWork')} />
       {outcome !== null && (
-        <p className="mt-4 grid grid-cols-[1.25rem_1fr] gap-x-2 text-sm" role="alert">
-          <TriangleAlert aria-hidden="true" className="mt-0.5 size-4 text-warning" />
+        <FaultLine>
           <ShareError outcome={outcome} />
-        </p>
+        </FaultLine>
       )}
-      <Button type="submit" className={`mt-5 ${MAIN_BUTTON}`} disabled={!hasAgreed || !isOwnWork} pending={isBusy}>
+      <Button type="submit" className={`mt-4 ${MAIN_BUTTON}`} disabled={!isReady} pending={isBusy}>
         {t('shareSend')}
       </Button>
+      {!isReady && <p className="mt-2 text-sm">{t('shareTickBoth')}</p>}
       <p className="mt-3 text-xs text-muted-foreground">{t('shareBack')}</p>
     </form>
-  );
-}
-
-/** Something the author says yes to before the course is sent. */
-function Yes({ isChecked, onChange, text }: { isChecked: boolean; onChange: (isChecked: boolean) => void; text: string }) {
-  return (
-    <label className="flex min-h-11 cursor-pointer items-start gap-3 border-b py-3 text-sm">
-      <input type="checkbox" checked={isChecked} onChange={(event) => onChange(event.target.checked)} className="mt-0.5 size-4.5 shrink-0 accent-primary" />
-      <span>{text}</span>
-    </label>
   );
 }
 
@@ -116,12 +115,14 @@ function WordForWord({ course }: { course: OwnCourse }) {
   const Chevron = isOpen ? ChevronUp : ChevronDown;
   return (
     <>
-      <TextButton aria-expanded={isOpen} onClick={() => setIsOpen(!isOpen)}>
-        <Chevron aria-hidden="true" />
-        {t('shareRead')}
-      </TextButton>
+      <div className="px-4 py-1">
+        <TextButton aria-expanded={isOpen} onClick={() => setIsOpen(!isOpen)}>
+          <Chevron aria-hidden="true" />
+          {t('shareRead')}
+        </TextButton>
+      </div>
       {isOpen && (
-        <div className="border-y py-3 wrap-anywhere">
+        <div className="border-t p-4 wrap-anywhere">
           <p className="font-semibold">{course.title}</p>
           <p className="mt-1 text-sm">
             <ExplainText text={course.goal} lang={course.lang} />

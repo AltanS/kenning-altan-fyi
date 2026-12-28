@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 
 import { Link } from '#app/components/link';
+import { PANEL } from '#app/components/own-course/panel';
 import { Button } from '#app/components/ui/button';
 import { useEffectiveUserId } from '#app/hooks/use-effective-user-id';
 import { coursesClient } from '#app/lib/shared-courses/client';
@@ -13,6 +14,7 @@ import { exerciseChanges } from '#app/lib/shared-courses/course-facts';
 import { takeCourse, type Standing } from '#app/lib/shared-courses/standing';
 import { madeCoursePath } from '#app/lib/own-course/addresses';
 import { reportError } from '#app/lib/report-error';
+import { cn } from '#app/lib/utils';
 import { useShelf } from './hooks';
 import { MAIN_BUTTON } from './parts';
 
@@ -48,12 +50,12 @@ export function AddAction({ course, standing }: { course: OwnCourse; standing: S
     <Link to={madeCoursePath(standing.kind === 'here' ? standing.id : course.id)}>{t('open')}</Link>
   );
   return (
-    <div className="mt-5 border-b border-foreground pb-6">
+    <div className={cn('mt-6 p-4', PANEL)}>
       {standing.kind === 'older' && (
-        <div className="mb-4 grid grid-cols-[1.25rem_1fr] gap-x-3 border-y py-3.5">
-          <RefreshCw aria-hidden="true" className="mt-0.5 size-4" />
-          <div className="text-sm">
-            <p className="font-semibold">{t('updateTitle')}</p>
+        <div className="mb-4 flex gap-3">
+          <RefreshCw aria-hidden="true" className="mt-0.5 size-5 shrink-0" />
+          <div className="min-w-0 max-w-[60ch] text-sm tabular-nums">
+            <p className="text-base leading-6 font-semibold">{t('updateTitle')}</p>
             <p className="mt-1 text-muted-foreground">{t('updateBody', { ...exerciseChanges({ from: standing.local.course, to: course }) })}</p>
           </div>
         </div>
@@ -86,7 +88,7 @@ export function AddAction({ course, standing }: { course: OwnCourse; standing: S
             </span>
           </>
         )}
-        {isNew && <p className="text-sm text-muted-foreground">{t('privacy')}</p>}
+        {isNew && <p className="min-w-0 text-xs text-muted-foreground sm:flex-1">{t('privacy')}</p>}
       </div>
     </div>
   );

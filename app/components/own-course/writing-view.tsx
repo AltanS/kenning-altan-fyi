@@ -4,7 +4,6 @@ import { Hourglass } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { TextButton } from '#app/components/practice/ui/text-link';
-import { PlanHead } from '#app/components/practice/plan/plan-card';
 import { Button } from '#app/components/ui/button';
 import { maker } from '#app/lib/own-course/client';
 import {
@@ -20,10 +19,13 @@ import { guessPrice } from '#app/lib/own-course/estimate';
 import { haltOf } from '#app/lib/own-course/halt';
 import { partState, readyParts } from '#app/lib/own-course/part-line-of';
 import type { RunView } from '#app/lib/own-course/worker/protocol';
-import { BUTTON } from './buttons';
+import { cn } from '#app/lib/utils';
+import { BUTTON, MAIN_BUTTON } from './buttons';
 import { HaltNotice } from './halt-notice';
 import { Notice } from './notice';
+import { PANEL } from './panel';
 import { PartLine } from './part-line';
+import { ProgressHead } from './progress-head';
 import { formatDuration, useMoney } from './use-format';
 import { useRun } from './use-maker';
 import { useElapsed, useWakeLock, useWhenOnline } from './use-writing';
@@ -60,48 +62,27 @@ export function WritingView({ run, models, onChange }: WritingViewProps) {
   useWakeLock(isWriting);
   useWhenOnline(halt === 'offline', goOn);
 
+  function factsText(): string | null {
+    if (elapsed === null) return null;
+    const time = formatDuration(elapsed);
+    return run.isFree ? t('writingFactsFree', { time }) : t('writingFacts', { time, spent: money(run.spentUsd), limit: money(run.limitUsd) });
+  }
+
   return (
     <>
       <WishLine text={run.wish.request} />
-      {total > 0 && (
-        <>
-          <div className="mt-7 tabular-nums">
-            <p className="mb-1 font-semibold">{run.plan?.title}</p>
-            <PlanHead
-              title={t('ready', { count: ready, total })}
-              action={
-                isWriting ? (
-                  <Button type="button" variant="outline" className={BUTTON} onClick={() => maker.send({ type: 'stop' })}>
-                    {t('stop')}
-                  </Button>
-                ) : null
-              }
-            >
-              {elapsed !== null && (
-                <p className="max-w-[44ch] text-sm">
-                  {run.isFree
-                    ? t('writingFactsFree', { time: formatDuration(elapsed) })
-                    : t('writingFacts', { time: formatDuration(elapsed), spent: money(run.spentUsd), limit: money(run.limitUsd) })}
-                </p>
-              )}
-            </PlanHead>
-          </div>
-          <div aria-hidden="true" className="mt-4 h-0.5 bg-border">
-            <div className="h-full bg-brand-ink" style={{ width: `${(ready / total) * 100}%` }} />
-          </div>
-        </>
-      )}
+      {/* Above the parts, because nothing goes on until this is read. */}
       {isGoPending && (
-        <div className={total > 0 ? '-mt-px' : 'mt-6'}>
+        <div className="mt-6">
           <Notice icon={Hourglass} title={t('waitLast')} body={[t('waitLastBody')]}>
-            <Button type="button" className={BUTTON} pending>
+            <Button type="button" className={MAIN_BUTTON} pending>
               {t('goOn')}
             </Button>
           </Notice>
         </div>
       )}
       {!isGoPending && halt !== null && (
-        <div className={total > 0 ? '-mt-px' : 'mt-6'}>
+        <div className="mt-6">
           <HaltNotice
             kind={halt}
             run={run}
@@ -113,20 +94,36 @@ export function WritingView({ run, models, onChange }: WritingViewProps) {
           />
         </div>
       )}
-      <ol>
-        {run.parts.map((part, index) => (
-          <PartLine key={part.title} n={index + 1} part={part} state={partState(part, run)} models={run.models} lang={run.wish.lang}>
-            {isReady && !isGoPending && (
-              <>
-                <Button type="button" variant="outline" className={BUTTON} onClick={goOn}>
-                  {partUsd === undefined ? t('againAction') : `${t('againAction')}, ${money(partUsd)}`}
+      {total > 0 && (
+        <section className={cn(PANEL, isGoPending || halt !== null ? 'mt-4' : 'mt-6')}>
+          <ProgressHead
+            title={run.plan?.title}
+            states={run.parts.map((part) => partState(part, run))}
+            facts={factsText()}
+            action={
+              isWriting ? (
+                <Button type="button" variant="outline" className={BUTTON} onClick={() => maker.send({ type: 'stop' })}>
+                  {t('stop')}
                 </Button>
-                {ready > 0 && run.rewrite === null && <TextButton onClick={finish}>{t('finishWith', { count: ready })}</TextButton>}
-              </>
-            )}
-          </PartLine>
-        ))}
-      </ol>
+              ) : null
+            }
+          />
+          <ol className="divide-y">
+            {run.parts.map((part, index) => (
+              <PartLine key={part.title} n={index + 1} part={part} state={partState(part, run)} models={run.models} lang={run.wish.lang}>
+                {isReady && !isGoPending && (
+                  <>
+                    <Button type="button" variant="outline" className={BUTTON} onClick={goOn}>
+                      {partUsd === undefined ? t('againAction') : `${t('againAction')}, ${money(partUsd)}`}
+                    </Button>
+                    {ready > 0 && run.rewrite === null && <TextButton onClick={finish}>{t('finishWith', { count: ready })}</TextButton>}
+                  </>
+                )}
+              </PartLine>
+            ))}
+          </ol>
+        </section>
+      )}
       {isWriting && (
         <div className="mt-4 grid max-w-[60ch] gap-1 text-sm">
           <p>{t(usesDeviceEngine(run.models, models.connections) ? 'keepInSight' : 'keepOpen')}</p>
@@ -134,7 +131,7 @@ export function WritingView({ run, models, onChange }: WritingViewProps) {
         </div>
       )}
       {total === 0 && (
-        <div className="mt-5">
+        <div className="mt-4">
           <Button type="button" variant="outline" className={BUTTON} onClick={onChange}>
             {t('changeWish')}
           </Button>

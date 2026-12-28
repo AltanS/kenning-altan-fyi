@@ -13,10 +13,11 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '#app/components/ui/alert-dialog';
-import { Button } from '#app/components/ui/button';
+import { Button, buttonVariants } from '#app/components/ui/button';
 import { createShelf, type ShelfCourse } from '#app/lib/own-course/shelf';
 import { reportError } from '#app/lib/report-error';
 import { useStore } from '#app/lib/store/use-live';
+import { cn } from '#app/lib/utils';
 import { CourseRow, ROW_BUTTON } from './course-row';
 
 /** The answers of the learner stay in the log, as with everything that is deleted, so no text here says otherwise. */
@@ -40,7 +41,7 @@ export function DeleteCourse({ own: { course, origin } }: { own: ShelfCourse }) 
 
   return (
     <CourseRow title={t('delete')} hint={t('deleteHint')}>
-      <Button type="button" variant="outline" className={ROW_BUTTON} onClick={() => setIsAsking(true)}>
+      <Button type="button" variant="outline" className={cn(ROW_BUTTON, 'text-destructive hover:text-destructive')} onClick={() => setIsAsking(true)}>
         {t('deleteAction')}
       </Button>
       <AlertDialog open={isAsking} onOpenChange={setIsAsking}>
@@ -54,7 +55,7 @@ export function DeleteCourse({ own: { course, origin } }: { own: ShelfCourse }) 
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel className="h-11">{t('keep')}</AlertDialogCancel>
-            <AlertDialogAction className="h-11" onClick={() => void remove()}>
+            <AlertDialogAction className={cn(buttonVariants({ variant: 'destructive' }), 'h-11')} onClick={() => void remove()}>
               {t('deleteAction')}
             </AlertDialogAction>
           </AlertDialogFooter>

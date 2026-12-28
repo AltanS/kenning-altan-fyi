@@ -3,10 +3,13 @@
  * course, the reason and the text, which the sheet says.
  */
 import { useId, useState, type FormEvent } from 'react';
+import { Check } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { ReadExercises } from '#app/components/own-course/course-reader';
 import { exercisePlaces } from '#app/components/own-course/exercise-places';
+import { FaultLine } from '#app/components/own-course/fault-line';
+import { PANEL } from '#app/components/own-course/panel';
 import { Button } from '#app/components/ui/button';
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '#app/components/ui/sheet';
 import { Textarea } from '#app/components/ui/textarea';
@@ -14,6 +17,8 @@ import type { OwnCourse, OwnItem } from '#app/lib/own-course/format';
 import { coursesClient, type Problem } from '#app/lib/shared-courses/client';
 import { COURSE_LIMITS, REPORT_REASONS, type ReportReason } from '#app/lib/shared-courses/contract';
 import { reportProblemKey } from '#app/lib/shared-courses/messages';
+import { cn } from '#app/lib/utils';
+import { ChoiceRow } from './choice-row';
 import { MAIN_BUTTON } from './parts';
 
 const REASON_KEYS = { language: 'reportLanguage', insult: 'reportHurts', copied: 'reportCopied', other: 'reportOther' } as const satisfies Record<ReportReason, string>;
@@ -32,7 +37,7 @@ export function ReportSheet({ course, exercise, open, onOpenChange }: ReportShee
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent className="w-full gap-0 overflow-y-auto sm:max-w-lg" aria-describedby={undefined}>
         <SheetHeader className="pr-14">
-          <SheetTitle className="text-xl">{t(exercise === null ? 'report' : 'reportExercise')}</SheetTitle>
+          <SheetTitle className="font-display text-xl tracking-tight">{t(exercise === null ? 'report' : 'reportExercise')}</SheetTitle>
           <SheetDescription className="sr-only">{t('reportNote')}</SheetDescription>
         </SheetHeader>
         <ReportForm course={course} exercise={exercise} />
@@ -67,31 +72,31 @@ function ReportForm({ course, exercise }: Pick<ReportSheetProps, 'course' | 'exe
 
   if (sent.state === 'sent') {
     return (
-      <output className="block px-4 text-sm">{t('reportSent')}</output>
+      <output className={cn('mx-4 mt-2 flex items-center gap-3 p-4 text-sm', PANEL)}>
+        <Check aria-hidden="true" className="size-5 shrink-0 text-success" />
+        {t('reportSent')}
+      </output>
     );
   }
   return (
     <form className="px-4 pb-6" onSubmit={submit}>
       {exercise !== null && <ReadExercises items={[exercise]} places={exercisePlaces(course.parts)} lang={course.lang} explainIn={course.explainIn} />}
-      <fieldset className="mt-5">
+      <fieldset className={exercise === null ? 'mt-2' : 'mt-6'}>
         <legend className="mb-2 text-sm font-semibold">{t('reportWhat')}</legend>
-        <div className="border-t">
+        <div className={cn('divide-y overflow-hidden', PANEL)}>
           {REPORT_REASONS.map((value) => (
-            <label key={value} className="flex min-h-11 cursor-pointer items-center gap-3 border-b py-2">
-              <input type="radio" name={`${id}reason`} value={value} checked={reason === value} onChange={() => setReason(value)} className="size-4 shrink-0 accent-primary" />
-              <span>{t(REASON_KEYS[value])}</span>
-            </label>
+            <ChoiceRow key={value} type="radio" name={`${id}reason`} value={value} checked={reason === value} onChange={() => setReason(value)}>
+              {t(REASON_KEYS[value])}
+            </ChoiceRow>
           ))}
         </div>
       </fieldset>
-      <label htmlFor={`${id}text`} className="mt-5 mb-1.5 block text-sm">
+      <label htmlFor={`${id}text`} className="mt-6 mb-2 block text-sm font-semibold">
         {t('reportText')}
       </label>
       <Textarea id={`${id}text`} value={text} maxLength={COURSE_LIMITS.reportText} onChange={(event) => setText(event.target.value)} />
       {sent.state === 'failed' && (
-        <p className="mt-3 text-sm text-destructive" role="alert">
-          {t(reportProblemKey(sent.problem))}
-        </p>
+        <FaultLine className="mt-4">{t(reportProblemKey(sent.problem))}</FaultLine>
       )}
       <Button type="submit" className={`mt-5 ${MAIN_BUTTON}`} disabled={reason === null} pending={sent.state === 'sending'}>
         {t('reportSend')}

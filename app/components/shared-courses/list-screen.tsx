@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router';
 
 import { Link } from '#app/components/link';
+import { PANEL } from '#app/components/own-course/panel';
 import { useLearner } from '#app/components/practice/learner/use-learner';
 import { languageName } from '#app/components/practice/text/language-name';
 import { ContentLoading } from '#app/components/practice/ui/content-loading';
@@ -19,6 +20,7 @@ import type { ShelfEntry } from '#app/lib/own-course/shelf';
 import { MINE_PATH } from '#app/lib/shared-courses/paths';
 import { standingsOf, type CardStanding, type Standing } from '#app/lib/shared-courses/standing';
 import { useEffectiveUserId } from '#app/hooks/use-effective-user-id';
+import { cn } from '#app/lib/utils';
 import { useRequest, useShelf } from './hooks';
 import { FiltersBar, type FilterName } from './list-filters-bar';
 import { ListRow } from './list-row';
@@ -37,7 +39,7 @@ export function ListScreen() {
       </PageTitle>
       <p className="mt-3 max-w-[60ch] text-sm text-muted-foreground">{t('intro')}</p>
       {userId !== null && (
-        <Link to={MINE_PATH} className="inline-flex min-h-11 items-center text-sm underline underline-offset-4 hover:no-underline">
+        <Link to={MINE_PATH} className="mt-1 inline-flex min-h-11 items-center text-sm underline underline-offset-4 hover:no-underline">
           {t('mineTitle')}
         </Link>
       )}
@@ -87,20 +89,20 @@ function Results({ list, query, onSet }: { list: CourseList; query: CourseQuery;
   const kindOf = (id: string): Standing['kind'] => standings.find((standing) => standing.id === id)?.kind ?? 'absent';
   return (
     <section className="mt-7">
-      <h3 className="mb-2 text-sm font-semibold">
+      <h3 className="mb-3 text-sm font-semibold tabular-nums">
         <output>{t('count', { count: list.total })}</output>
       </h3>
-      <ul className="border-t">
+      <ul className="grid gap-3">
         {list.courses.map((card) => (
           <ListRow key={card.id} card={card} standing={kindOf(card.id)} />
         ))}
       </ul>
       {list.pages > 1 && (
-        <nav className="mt-4 flex items-center justify-between gap-3 text-sm">
+        <nav className="mt-5 flex items-center justify-between gap-3 text-sm">
           <Button variant="outline" className="h-11" disabled={list.page <= 1} onClick={() => onSet('page', String(list.page - 1))}>
             {t('previous')}
           </Button>
-          <span>{t('pageOf', { page: list.page, pages: list.pages })}</span>
+          <span className="text-center text-muted-foreground tabular-nums">{t('pageOf', { page: list.page, pages: list.pages })}</span>
           <Button variant="outline" className="h-11" disabled={list.page >= list.pages} onClick={() => onSet('page', String(list.page + 1))}>
             {t('next')}
           </Button>
@@ -125,10 +127,10 @@ function Empty({ query, own, onAllLanguages }: EmptyProps) {
   const way =
     first === undefined ? { to: MAKE_PATH, label: t('make') } : { to: own.length === 1 ? madeCoursePath(first.id) : '/practice', label: t('emptyShare') };
   return (
-    <div className="mt-8">
-      <output className="block text-[1.375rem] leading-snug font-semibold tracking-tight">{title}</output>
-      <p className="mt-1 text-muted-foreground">{t('emptyBody')}</p>
-      <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
+    <div className={cn('mt-6 p-5', PANEL)}>
+      <output className="block text-lg leading-snug font-semibold tracking-tight text-balance">{title}</output>
+      <p className="mt-1.5 max-w-[60ch] text-sm text-muted-foreground">{t('emptyBody')}</p>
+      <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
         <Button asChild className="h-11 flex-1 px-5 whitespace-normal sm:flex-none">
           <Link to={way.to}>{way.label}</Link>
         </Button>

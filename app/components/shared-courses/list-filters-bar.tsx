@@ -1,6 +1,7 @@
 import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { PANEL } from '#app/components/own-course/panel';
 import { languageName } from '#app/components/practice/text/language-name';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '#app/components/ui/select';
 import { EXPLAIN_LANGS, LANGS } from '#app/lib/lang';
@@ -43,7 +44,7 @@ export function FiltersBar({ query, onChange }: { query: CourseQuery; onChange: 
   const { t, i18n } = useTranslation('shared');
   const nameOf = (code: (typeof LANGS)[number]): Option => ({ value: code, label: languageName(code, i18n.language) });
   return (
-    <div className="mt-5 grid grid-cols-2 gap-x-2 gap-y-2 sm:grid-cols-3">
+    <div className={cn('mt-5 grid grid-cols-2 gap-3 p-3 sm:grid-cols-3 sm:p-4', PANEL)}>
       <Filter
         className="col-span-2 sm:col-span-1"
         label={t('filterLanguage')}

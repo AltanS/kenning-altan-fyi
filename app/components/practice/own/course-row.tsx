@@ -1,12 +1,12 @@
 import type { ReactNode } from 'react';
 
-/** One ruled row about the course, with its button at the right. */
+/** One row about the course inside a panel, with its button at the right. */
 export function CourseRow({ title, hint, children }: { title: string; hint: string; children: ReactNode }) {
   return (
-    <div className="flex items-center justify-between gap-4 border-b py-3">
+    <div className="flex items-center justify-between gap-4 px-4 py-3">
       <div className="min-w-0">
         <p>{title}</p>
-        <p className="text-xs text-muted-foreground">{hint}</p>
+        <p className="mt-0.5 text-xs text-muted-foreground tabular-nums">{hint}</p>
       </div>
       {children}
     </div>

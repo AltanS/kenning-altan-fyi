@@ -3,7 +3,9 @@ import type { ReactNode } from 'react';
 import { ArrowLeft } from 'lucide-react';
 
 import { Link } from '#app/components/link';
+import { PANEL } from '#app/components/own-course/panel';
 import { Button } from '#app/components/ui/button';
+import { cn } from '#app/lib/utils';
 
 /** The one filled button of a screen: wide on a phone, as wide as its text above that. */
 export const MAIN_BUTTON = 'h-11 w-full whitespace-normal sm:w-auto sm:px-5';
@@ -22,9 +24,9 @@ export function BackTitle({ backTo, backLabel, children }: { backTo: string; bac
   );
 }
 
-/** A sentence about the state of the page, between two rules. */
+/** A sentence about the state of the page, and the way on under it. */
 export function Notice({ children }: { children: ReactNode }) {
-  return <div className="mt-6 grid justify-items-start gap-1 border-y py-3.5 text-sm">{children}</div>;
+  return <div className={cn('mt-6 grid justify-items-start gap-1.5 p-4 text-sm', PANEL)}>{children}</div>;
 }
 
 export function Ruled({ children }: { children: ReactNode }) {

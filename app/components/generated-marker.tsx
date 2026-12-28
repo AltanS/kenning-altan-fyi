@@ -1,5 +1,8 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
+import { ChevronDown, Cpu } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+
+import { cn } from '#app/lib/utils';
 
 /**
  * The "Generated" marker, which explains itself.
@@ -12,6 +15,7 @@ import { useTranslation } from 'react-i18next';
 export function GeneratedMarker() {
   const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
+  const hintId = useId();
   const hint = t('translation.generatedHint');
 
   return (
@@ -20,15 +24,18 @@ export function GeneratedMarker() {
         type="button"
         title={hint}
         aria-expanded={isOpen}
+        aria-controls={hintId}
         onClick={() => setIsOpen((previous) => !previous)}
-        // A 44px tap target on a phone and the card's own compact height from
-        // `sm` up: this marker sits inline with the word, so a permanent 44px
-        // box would push every answer line apart on a desktop card.
-        className="inline-flex min-h-11 items-center rounded-full bg-muted px-2 py-0.5 text-xs text-muted-foreground outline-none hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 sm:min-h-0"
+        // The marker is quiet and small, and the area around it that takes a tap is 44px high.
+        className="relative inline-flex min-h-6 items-center gap-1.5 rounded-full border bg-background px-2.5 py-0.5 text-xs text-muted-foreground transition-colors outline-none after:absolute after:-inset-x-1 after:-inset-y-2.5 hover:border-brand-ink/40 hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
       >
+        <Cpu aria-hidden="true" className="size-3.5 shrink-0" />
         {t('translation.generated')}
+        <ChevronDown aria-hidden="true" className={cn('size-3.5 shrink-0', isOpen && 'rotate-180')} />
       </button>
-      {isOpen && <p className="mt-1 basis-full text-sm text-muted-foreground">{hint}</p>}
+      <p id={hintId} hidden={!isOpen} className="mt-1 max-w-[60ch] basis-full text-sm text-muted-foreground">
+        {hint}
+      </p>
     </>
   );
 }

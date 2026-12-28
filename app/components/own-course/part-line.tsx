@@ -1,4 +1,4 @@
-/** One ruled part of a run: what is under way, what the check found, and what can be done when it failed. */
+/** One part of a run, as a row of its panel: what is under way, what the check found, and what can be done when it failed. */
 import { useId, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Check, ChevronDown, ChevronUp, TriangleAlert } from 'lucide-react';
@@ -18,7 +18,7 @@ const STATE_TEXT = { writing: 'stateWriting', checking: 'stateChecking', ready: 
 function StateMark({ state }: { state: PartState }) {
   const { t } = useTranslation('own');
   return (
-    <span className="inline-flex items-center gap-1.5 text-xs whitespace-nowrap text-muted-foreground">
+    <span className={cn('inline-flex shrink-0 items-center gap-1.5 text-xs whitespace-nowrap', state === 'notYet' ? 'text-muted-foreground' : 'font-medium')}>
       {(state === 'writing' || state === 'checking') && <Dots />}
       {state === 'ready' && <Check aria-hidden="true" className="size-4 text-success" />}
       {state === 'failed' && <TriangleAlert aria-hidden="true" className="size-4 text-warning" />}
@@ -68,7 +68,7 @@ function Changes({ changes, lang }: { changes: readonly PartChange[]; lang: Lang
         <Chevron aria-hidden="true" />
         {t('whatChanged')}
       </TextButton>
-      <ul id={listId} hidden={!isOpen} className="grid gap-2">
+      <ul id={listId} hidden={!isOpen} className="grid gap-2 pb-1">
         {changes.map((change) => (
           <li key={`${change.key} ${change.given} ${change.reason}`} className="text-sm">
             {change.given !== null && (
@@ -97,19 +97,22 @@ export interface PartLineProps {
 export function PartLine({ n, part, state, models, lang, children }: PartLineProps) {
   const line = useStepLine(part, state, models);
   return (
-    <li className="grid grid-cols-[1.75rem_1fr_auto] items-baseline gap-x-3 border-b py-3.5">
+    <li className="grid grid-cols-[1.25rem_1fr] items-baseline gap-x-3 px-4 py-3.5">
       <span aria-hidden="true" className="text-sm text-muted-foreground tabular-nums">
         {n}
       </span>
-      <span className={cn('min-w-0 font-semibold', state === 'notYet' && 'text-muted-foreground')}>{part.title}</span>
-      <StateMark state={state} />
-      {line !== null && <span className="col-start-2 col-end-4 mt-0.5 text-sm text-muted-foreground">{line}</span>}
+      {/* On a phone the state stands under the title, so a long title keeps its line. */}
+      <div className="flex min-w-0 flex-col gap-x-4 gap-y-1 sm:flex-row sm:items-baseline sm:justify-between">
+        <span className={cn('min-w-0 font-semibold break-words', state === 'notYet' && 'text-muted-foreground')}>{part.title}</span>
+        <StateMark state={state} />
+      </div>
+      {line !== null && <p className="col-start-2 mt-1 max-w-[60ch] text-sm text-muted-foreground tabular-nums">{line}</p>}
       {state === 'ready' && part.changes.length > 0 && (
-        <div className="col-start-2 col-end-4">
+        <div className="col-start-2">
           <Changes changes={part.changes} lang={lang} />
         </div>
       )}
-      {state === 'failed' && children !== undefined && <div className="col-start-2 col-end-4 mt-2 flex flex-wrap items-center gap-x-4">{children}</div>}
+      {state === 'failed' && children !== undefined && <div className="col-start-2 mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">{children}</div>}
     </li>
   );
 }

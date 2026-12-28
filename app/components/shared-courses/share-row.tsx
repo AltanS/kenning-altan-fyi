@@ -6,6 +6,7 @@ import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { Link } from '#app/components/link';
+import { FaultLine } from '#app/components/own-course/fault-line';
 import { TextButton } from '#app/components/practice/ui/text-link';
 import { Button } from '#app/components/ui/button';
 import { useEffectiveUserId } from '#app/hooks/use-effective-user-id';
@@ -19,6 +20,7 @@ import { ShareSheet } from './share-sheet';
 import { ShareReason, ShareStateText } from './share-state-text';
 
 const SEND_KEYS = { share: 'shareAction', again: 'shareAgain', new: 'shareNewSend', newer: 'shareReplace' } as const;
+const LINK = 'inline-flex min-h-11 items-center text-sm underline underline-offset-4 hover:no-underline';
 const NOT_SHARED: ShareStanding = { state: { kind: 'none' }, canTakeBack: false, lastName: null };
 
 export function ShareRow({ shelfCourse }: { shelfCourse: ShelfCourse }) {
@@ -33,6 +35,8 @@ export function ShareRow({ shelfCourse }: { shelfCourse: ShelfCourse }) {
 
   const standing = userId === null ? NOT_SHARED : value?.ok === true ? shareStandingOf({ versions: value.value, courseId, localVersion: version }) : null;
   const action = standing === null ? null : sendActionOf(standing.state);
+  const isPublic = standing?.state.kind === 'public' || standing?.state.kind === 'changed';
+  const hasShared = value?.ok === true && value.value.length > 0;
 
   async function takeBack(asUser: number): Promise<void> {
     setIsBusy(true);
@@ -44,7 +48,7 @@ export function ShareRow({ shelfCourse }: { shelfCourse: ShelfCourse }) {
   }
 
   return (
-    <div className="border-y py-3.5">
+    <div className="px-4 py-3">
       <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <div className="min-w-0 flex-1 basis-40">
           <p>{t('share')}</p>
@@ -66,21 +70,21 @@ export function ShareRow({ shelfCourse }: { shelfCourse: ShelfCourse }) {
       </div>
       {standing !== null && <ShareReason state={standing.state} />}
       {standing === null && value !== null && <TextButton onClick={reload}>{t('practice:tryAgain')}</TextButton>}
-      {(standing?.state.kind === 'public' || standing?.state.kind === 'changed') && (
-        <Link to={sharedCoursePath(courseId)} className="inline-flex min-h-11 items-center text-sm underline underline-offset-4">
-          {t('sharePublicOpen')}
-        </Link>
+      {(isPublic || hasShared) && (
+        <div className="mt-1 flex flex-wrap gap-x-5">
+          {isPublic && (
+            <Link to={sharedCoursePath(courseId)} className={LINK}>
+              {t('sharePublicOpen')}
+            </Link>
+          )}
+          {hasShared && (
+            <Link to={MINE_PATH} className={LINK}>
+              {t('mineTitle')}
+            </Link>
+          )}
+        </div>
       )}
-      {value?.ok === true && value.value.length > 0 && (
-        <Link to={MINE_PATH} className="flex min-h-11 w-fit items-center text-sm underline underline-offset-4">
-          {t('mineTitle')}
-        </Link>
-      )}
-      {problem !== null && (
-        <p className="mt-2 text-sm text-destructive" role="alert">
-          {t(takeBackProblemKey(problem))}
-        </p>
-      )}
+      {problem !== null && <FaultLine>{t(takeBackProblemKey(problem))}</FaultLine>}
       <ShareSheet shelfCourse={shelfCourse} open={isOpen} onOpenChange={setIsOpen} lastName={standing?.lastName ?? null} onSent={reload} />
     </div>
   );

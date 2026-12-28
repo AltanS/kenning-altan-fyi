@@ -13,7 +13,7 @@ import { allowMoreUsd, HALTS, type Halt, type HaltAction, type HaltKind } from '
 import { isSameModel } from '#app/lib/own-course/model-facts';
 import { modelName } from '#app/lib/own-course/model-names';
 import type { RunView } from '#app/lib/own-course/worker/protocol';
-import { BUTTON } from './buttons';
+import { BUTTON, MAIN_BUTTON } from './buttons';
 import { Notice } from './notice';
 import { useCount, useMoney } from './use-format';
 
@@ -27,23 +27,25 @@ interface Choice {
   does: Way;
 }
 
-function HaltButton({ choice: { label, does }, variant }: { choice: Choice; variant: 'default' | 'outline' }) {
+function HaltButton({ choice: { label, does }, isMain }: { choice: Choice; isMain: boolean }) {
+  const variant = isMain ? 'default' : 'outline';
+  const className = `${isMain ? MAIN_BUTTON : BUTTON} tabular-nums`;
   switch (does.way) {
     case 'click':
       return (
-        <Button type="button" variant={variant} className={BUTTON} onClick={does.onClick}>
+        <Button type="button" variant={variant} className={className} onClick={does.onClick}>
           {label}
         </Button>
       );
     case 'page':
       return (
-        <Button asChild variant={variant} className={BUTTON}>
+        <Button asChild variant={variant} className={className}>
           <Link to={does.to}>{label}</Link>
         </Button>
       );
     case 'web':
       return (
-        <Button asChild variant={variant} className={BUTTON}>
+        <Button asChild variant={variant} className={className}>
           <a href={does.href} target="_blank" rel="noreferrer">
             <ExternalLink aria-hidden="true" />
             {label}
@@ -127,7 +129,7 @@ export function HaltNotice({ kind, run, models, ready, onGo, onAllow, onFinish }
     return (
       <>
         {choices.map((choice, index) => (
-          <HaltButton key={choice.label} choice={choice} variant={index === 0 ? 'default' : 'outline'} />
+          <HaltButton key={choice.label} choice={choice} isMain={index === 0} />
         ))}
         {hasFinish && <TextButton onClick={onFinish}>{t('finishWith', { count: ready })}</TextButton>}
       </>
