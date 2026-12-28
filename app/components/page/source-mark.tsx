@@ -3,6 +3,7 @@ import { BookOpen, ChevronDown, Cpu, HardDrive, Languages, type LucideIcon } fro
 import { useTranslation } from 'react-i18next';
 
 import { Link } from '#app/components/link';
+import { PILL, pillClasses } from '#app/components/page/status-pill';
 import type { SourceMark as Source } from '#app/lib/dictionary/contracts';
 import { cn } from '#app/lib/utils';
 
@@ -12,22 +13,20 @@ interface Mark {
   className: string;
 }
 
-/** A guess looks like a guess: its line is broken. Text of the model has a full, dark line. */
+/** A guess looks like a guess: its line is broken. Text of the model has the dots and the violet of every model. */
 const MARKS = {
-  list: { icon: BookOpen, name: 'word:sourceList', className: '' },
-  device: { icon: HardDrive, name: 'word:sourceDevice', className: '' },
-  guess: { icon: Languages, name: 'word:sourceGuess', className: 'border-dashed' },
-  model: { icon: Cpu, name: 'word:sourceAi', className: 'border-brand-ink font-semibold' },
+  list: { icon: BookOpen, name: 'word:sourceList', className: pillClasses('quiet') },
+  device: { icon: HardDrive, name: 'word:sourceDevice', className: pillClasses('quiet') },
+  guess: { icon: Languages, name: 'word:sourceGuess', className: cn(PILL, 'border-dashed border-border-strong bg-card') },
+  model: { icon: Cpu, name: 'word:sourceAi', className: pillClasses('hint') },
 } satisfies Record<Source, Mark>;
-
-const PILL = 'inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-xs whitespace-nowrap';
 
 export function SourceMark({ source }: { source: Source }) {
   const { t } = useTranslation('word');
   const { icon: Icon, name, className } = MARKS[source];
   return (
-    <span className={cn(PILL, className)}>
-      <Icon className="size-3.25" aria-hidden="true" />
+    <span className={className}>
+      <Icon className="size-3.25 shrink-0" aria-hidden="true" />
       {t(name)}
     </span>
   );
@@ -44,8 +43,8 @@ export function OwnSource({ isPhrase = false, className }: { isPhrase?: boolean;
     <details className={cn('group/source text-xs', className)}>
       <summary
         className={cn(
-          PILL,
-          'relative cursor-pointer list-none outline-none hover:bg-primary/5 focus-visible:ring-[3px] focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden',
+          pillClasses('quiet'),
+          'relative cursor-pointer list-none bg-card outline-none hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 [&::-webkit-details-marker]:hidden',
           // The mark stays small, the place to tap is 44 px.
           'before:absolute before:-inset-x-1 before:top-1/2 before:h-11 before:-translate-y-1/2',
         )}

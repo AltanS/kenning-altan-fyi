@@ -43,7 +43,7 @@ export function StoreGate({ current, children }: StoreGateProps) {
 
   if (!isOff) return children;
   return (
-    <div className="mx-auto flex w-full max-w-2xl flex-col gap-4">
+    <div className="mx-auto flex w-full max-w-5xl flex-col gap-5">
       <NotebookViews current={current} />
       <p className="max-w-[46ch] py-4">{t('noStorage')}</p>
     </div>

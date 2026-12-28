@@ -1,9 +1,9 @@
 /** One role: what it does, the model that has it, and one honest line. The whole row opens the sheet of the role. */
 import { useTranslation } from 'react-i18next';
-import { ChevronRight } from 'lucide-react';
+import { ChevronRight, Cpu } from 'lucide-react';
 
+import { StatusPill } from '#app/components/page/status-pill';
 import type { Role } from '#app/lib/ai/model/port';
-import { cn } from '#app/lib/utils';
 
 export const ROLE_COPY = {
   tutor: { name: 'role.tutor', hint: 'role.tutorHint', pick: 'pick.tutor' },
@@ -28,7 +28,7 @@ export function RoleRow({ role, model, line, onOpen }: RoleRowProps) {
       <button
         type="button"
         onClick={onOpen}
-        className="-mx-2 grid min-h-14 w-[calc(100%+1rem)] cursor-pointer grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 rounded-md px-2 py-2 text-left outline-none transition-colors hover:bg-primary/5 focus-visible:ring-[3px] focus-visible:ring-ring/50"
+        className="-mx-2 grid min-h-14 w-[calc(100%+1rem)] cursor-pointer grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 rounded-md px-2 py-2 text-left outline-none transition-colors hover:bg-surface-subtle focus-visible:ring-[3px] focus-visible:ring-ring/50"
       >
         <span className="grid min-w-0 gap-x-6 gap-y-1.5 sm:grid-cols-2 sm:items-center">
           <span className="min-w-0">
@@ -36,7 +36,12 @@ export function RoleRow({ role, model, line, onOpen }: RoleRowProps) {
             <span className="block text-xs text-muted-foreground">{t(hint)}</span>
           </span>
           <span className="min-w-0 sm:text-right">
-            <span className={cn('block text-sm wrap-anywhere', model === null ? 'text-muted-foreground' : 'font-semibold')}>{model ?? t('role.empty')}</span>
+            {model === null ?
+              <StatusPill tone="quiet">{t('role.empty')}</StatusPill>
+            : <StatusPill tone="hint" icon={Cpu}>
+                {model}
+              </StatusPill>
+            }
             {line !== null && <span className="block text-xs text-muted-foreground tabular-nums">{line}</span>}
           </span>
         </span>

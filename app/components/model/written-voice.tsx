@@ -45,7 +45,7 @@ export function WrittenVoice({ blocks, lang, hasLinks }: WrittenVoiceProps) {
         <ul className="mt-2 border-t">
           {rows.map(({ form, says }) => (
             <li key={form + says} className="grid grid-cols-[minmax(0,9rem)_1fr] gap-x-4 border-b py-2.5">
-              <span lang={lang} className="font-mono wrap-anywhere">
+              <span lang={lang} className="font-mono wrap-anywhere text-target">
                 <InkedText text={form} />
               </span>
               <span className="text-sm text-muted-foreground">{says}</span>

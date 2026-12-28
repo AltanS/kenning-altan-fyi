@@ -49,22 +49,16 @@ function Notes({ notes, anchor, model }: NotesProps) {
     case 'reading':
       return <NotesBox {...box} by={null} parts={[]} examples={null} isWriting />;
     case 'none':
-      return (
-        <div className="mt-3 border-t pt-3">
-          <AskNotice text={t('noNotes')} />
-        </div>
-      );
+      return <AskNotice text={t('noNotes')} />;
     case 'problem':
       return (
-        <div className="mt-3 border-t pt-3">
-          <AskProblem
-            problem={shownProblem(state.problem)}
-            who={whoOf(model)}
-            onAgain={explain}
-            onClose={close}
-            hasWords={false}
-          />
-        </div>
+        <AskProblem
+          problem={shownProblem(state.problem)}
+          who={whoOf(model)}
+          onAgain={explain}
+          onClose={close}
+          hasWords={false}
+        />
       );
     case 'shown': {
       const { parts, examples, mark, isComplete } = state;
@@ -100,7 +94,7 @@ export function Help({ anchor, second: request, model }: SentenceHelpProps & { m
   return (
     <>
       {(canExplain || canTranslate) && (
-        <div className="mt-3">
+        <div>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
             {canExplain && (
               <Button type="button" variant="outline" className="min-h-11" onClick={notes.explain}>
@@ -115,7 +109,7 @@ export function Help({ anchor, second: request, model }: SentenceHelpProps & { m
             )}
           </div>
           {/* A tap sends the sentence, so the place stands here too. The open field below says it for the whole card. */}
-          <div className="mt-1.5 mb-3 in-[section:has([data-asks])]:hidden">
+          <div className="mt-1.5 in-[section:has([data-asks])]:hidden">
             <PlaceLine who={whoOf(model)} />
           </div>
         </div>

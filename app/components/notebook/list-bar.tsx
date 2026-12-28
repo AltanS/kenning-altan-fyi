@@ -18,7 +18,7 @@ function Chip({ isPressed, onClick, children }: { isPressed: boolean; onClick: (
       onClick={onClick}
       className={cn(
         'min-h-11 rounded-full border px-3.5 text-sm outline-none wrap-anywhere focus-visible:ring-[3px] focus-visible:ring-ring/50',
-        isPressed ? 'border-transparent bg-primary text-primary-foreground' : 'hover:border-brand-ink/40 hover:bg-primary/5',
+        isPressed ? 'border-target bg-target-subtle font-semibold text-target shadow-xs' : 'bg-card hover:border-border-strong',
       )}
     >
       {children}
@@ -96,7 +96,7 @@ export function ListBar({ lists, filter, hasUnstarred, onFilter, onCreate, onRen
         <button
           type="button"
           onClick={() => setEditing('new')}
-          className="flex min-h-11 items-center gap-1.5 rounded-full border border-dashed px-3.5 text-sm outline-none hover:border-brand-ink/40 focus-visible:ring-[3px] focus-visible:ring-ring/50"
+          className="flex min-h-11 items-center gap-1.5 rounded-full border border-dashed border-border-strong px-3.5 text-sm outline-none hover:bg-surface-subtle focus-visible:ring-[3px] focus-visible:ring-ring/50"
         >
           <Plus className="size-4" aria-hidden="true" />
           {t('newList')}

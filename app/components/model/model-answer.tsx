@@ -1,9 +1,10 @@
-/** One question and its answer, written into the page. No bubble, no box, and nothing moves while a model writes. */
-import { Check, PencilLine } from 'lucide-react';
+/** One question and its answer. No bubble, and nothing moves while a model writes. */
+import { PencilLine } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { Link } from '#app/components/link';
+import { StatusPill } from '#app/components/page/status-pill';
 import { ExplainText } from '#app/components/practice/text/explain-text';
 import type { InfoLine } from '#app/lib/ai/tutor/ask-table';
 import { plain, type Lang } from '#app/lib/lang';
@@ -105,9 +106,8 @@ export function KeptLinks({ noteId, onMore }: { noteId: string; onMore?: () => v
   const { t } = useTranslation('tutor');
   return (
     <>
-      <output className="flex min-h-11 items-center gap-1.5 text-sm">
-        <Check className="size-4 text-success" aria-hidden="true" />
-        {t('ask.kept')}
+      <output className="flex min-h-11 items-center">
+        <StatusPill tone="ready">{t('ask.kept')}</StatusPill>
       </output>
       <Link
         to={`/notes/${encodeURIComponent(noteId)}`}

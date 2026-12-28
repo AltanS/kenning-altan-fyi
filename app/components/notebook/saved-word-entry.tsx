@@ -6,7 +6,9 @@ import { ItemActionsMenu } from '#app/components/item-actions-menu';
 import { Link } from '#app/components/link';
 import { AskBox } from '#app/components/model/ask-slot';
 import { isHeldFor } from '#app/components/model/held-question';
+import { HINT_BOX } from '#app/components/model/hint-box';
 import { PracticeWhen } from '#app/components/page/practice-when';
+import { LangBadge } from '#app/components/page/status-pill';
 import { Button } from '#app/components/ui/button';
 import { writeFragment } from '#app/lib/shell/contract';
 import type { PracticeState } from '#app/lib/page/practice-mark';
@@ -31,7 +33,7 @@ export interface SavedWordEntryProps {
   onNote: (place: NotePlace, note: string) => void;
 }
 
-/** One ruled row: the word, when it comes back, its meaning, the star and the menu. */
+/** One card: the word, when it comes back, its meaning, the star and the menu. */
 export function SavedWordEntry(props: SavedWordEntryProps) {
   const { word, status, lists, listId, isCovered, onReveal, onStar, onMove, onRemoveFromList, onDelete, onNote } = props;
   const { t } = useTranslation(['notebook', 'tutor']);
@@ -52,28 +54,46 @@ export function SavedWordEntry(props: SavedWordEntryProps) {
   // The text goes into the fragment, which a browser never sends.
   const lookup = `/${writeFragment({ q: word.lemma, from: word.from ?? 'detect', to: word.to })}`;
 
+  // A field or a box needs the whole width of the page.
+  const isWide = editing !== null || (asks > 0 && anchor !== null);
+
   return (
-    <li className="flex flex-wrap items-start gap-x-1 border-b">
+    <li
+      className={cn(
+        'flex min-w-0 flex-wrap items-start gap-x-1 rounded-xl border bg-card px-4 shadow-xs',
+        isWide ? 'border-border-strong shadow-sm lg:col-span-2' : 'hover:border-border-strong',
+      )}
+    >
       {/* The word and its cover are two places to tap, 44 px each, and neither lies on the other. */}
       <div className="min-w-0 flex-1 pt-4 pb-3">
-        <div className="flex items-baseline justify-between gap-3">
-          <Link
-            to={lookup}
-            lang={word.from ?? undefined}
-            className="relative min-w-0 rounded-sm text-base font-medium wrap-anywhere underline-offset-4 outline-none after:absolute after:-inset-x-1 after:-top-4 after:-bottom-1 after:min-w-11 hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50"
-          >
-            {word.lemma}
-          </Link>
-          <span className="shrink-0 text-xs text-muted-foreground tabular-nums">
-            {status !== null && <PracticeWhen now={status} />}
+        {/* The pill goes under the word when both do not fit in one line. */}
+        <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-2">
+          <span className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-1">
+            <Link
+              to={lookup}
+              lang={word.from ?? undefined}
+              className="relative min-w-0 rounded-sm text-base font-medium wrap-anywhere underline-offset-4 outline-none after:absolute after:-inset-x-1 after:-top-4 after:-bottom-1 after:min-w-11 hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50"
+            >
+              {word.lemma}
+            </Link>
+            {word.from !== null && word.to !== null && (
+              <LangBadge>
+                {word.from} → {word.to}
+              </LangBadge>
+            )}
           </span>
+          {status !== null && (
+            <span className="max-w-full tabular-nums">
+              <PracticeWhen now={status} />
+            </span>
+          )}
         </div>
         {/* The covered and the shown meaning take the same height, so uncovering moves nothing. */}
         <div className="mt-1.5 flex min-h-8 items-center">
           {isCovered ? (
             <button
               type="button"
-              className="relative min-h-8 rounded-md border border-dashed border-brand-ink/50 px-3 text-[0.8125rem] outline-none after:absolute after:-inset-x-1.5 after:-top-0.5 after:-bottom-3 focus-visible:ring-[3px] focus-visible:ring-ring/50"
+              className="relative min-h-8 rounded-md border border-dashed border-target bg-target-subtle px-3 text-[0.8125rem] text-target outline-none after:absolute after:-inset-x-1.5 after:-top-0.5 after:-bottom-3 focus-visible:ring-[3px] focus-visible:ring-ring/50"
               aria-label={t('uncoverWord', { word: word.lemma })}
               onClick={onReveal}
             >
@@ -97,7 +117,7 @@ export function SavedWordEntry(props: SavedWordEntryProps) {
       <Button
         type="button"
         variant="ghost"
-        className="mt-1.5 size-11 shrink-0"
+        className="mt-1.5 size-11 shrink-0 aria-pressed:bg-primary aria-pressed:text-primary-foreground"
         disabled={!canStar}
         aria-pressed={word.favorite !== null}
         aria-label={t('star', { word: word.lemma })}
@@ -159,7 +179,7 @@ export function SavedWordEntry(props: SavedWordEntryProps) {
           }}
         />
       )}
-      {asks > 0 && anchor !== null && <AskBox anchor={anchor} taps={asks} className="min-w-0 basis-full pb-4" />}
+      {asks > 0 && anchor !== null && <AskBox anchor={anchor} taps={asks} className={cn('mb-4 min-w-0 basis-full', HINT_BOX)} />}
     </li>
   );
 }

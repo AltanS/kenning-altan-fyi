@@ -1,6 +1,7 @@
 import { Languages, TriangleAlert } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
+import { AnswerCard } from '#app/components/page/answer-card';
 import { NoteBox } from '#app/components/page/note-box';
 import { PackProgress } from '#app/components/page/pack-progress';
 import { SentenceCard } from '#app/components/page/sentence-card';
@@ -31,8 +32,8 @@ function NeedsTap({ request }: { request: PageRequest }) {
   const { t } = useTranslation('translate');
   const pair = usePairName(request);
   return (
-    <div>
-      <p className="flex gap-3 rounded-lg border bg-card p-4 text-sm shadow-sm">
+    <div className="min-w-0">
+      <p className="flex gap-3 rounded-2xl border bg-card p-5 text-sm shadow-sm">
         <Languages className="size-5 shrink-0" aria-hidden="true" />
         {t('needsTap', { pair })}
       </p>
@@ -41,7 +42,10 @@ function NeedsTap({ request }: { request: PageRequest }) {
   );
 }
 
-/** The place of the answer. One lookup shows one thing here at a time. */
+/**
+ * The place of the answer, one lookup at a time. Each step draws one box, which is the second pane of the desk. An
+ * answer draws two more under both panes: the note of a tapped word, and what else can be asked about it.
+ */
 export function RunView({ state, ui, active, hasTapped, onAgain, onCancel, onImprove }: RunViewProps) {
   const { t, i18n } = useTranslation(['translate', 'states']);
   switch (state.step) {
@@ -58,9 +62,9 @@ export function RunView({ state, ui, active, hasTapped, onAgain, onCancel, onImp
       );
     case 'working':
       return (
-        <div className="rounded-2xl border bg-card px-5 pt-1 pb-5 shadow-sm">
+        <AnswerCard label={t('answer')}>
           <WaitingLines label={t('submitting')} />
-        </div>
+        </AnswerCard>
       );
     case 'unknown-language':
       return <UnknownLanguageNote />;

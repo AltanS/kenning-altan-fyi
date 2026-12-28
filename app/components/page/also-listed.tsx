@@ -34,7 +34,7 @@ export function AlsoListed({ request: { text, from, to }, entryId, studied }: Al
 
   if (headword === null) return null;
   return (
-    <div ref={area} className="mt-1">
+    <div ref={area}>
       <TextButton
         ref={button}
         aria-expanded={isOpen}

@@ -6,11 +6,13 @@ import type { TFunction } from 'i18next';
 import { Cpu } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
+import { pillClasses } from '#app/components/page/status-pill';
 import { languageName } from '#app/components/practice/text/language-name';
 import type { Place } from '#app/lib/ai/model/port';
 import { isWithinLimits, type InfoLine } from '#app/lib/ai/tutor/ask-table';
 import { whereOf, type ModelMark, type TutorModel } from '#app/lib/ai/tutor/contracts';
 import { providerName } from '#app/lib/own-course/model-names';
+import { cn } from '#app/lib/utils';
 
 /** The part of a mark that a sentence names. */
 export type ModelWho = Pick<ModelMark, 'model' | 'name' | 'maker' | 'provider' | 'place'>;
@@ -95,7 +97,7 @@ export function ModelLine({ who, info, group = 'answers' }: ModelLineProps) {
   const place = placeText(who, t);
   return (
     <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1">
-      <span className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-brand-ink px-2 py-0.5 text-xs font-semibold">
+      <span className={cn(pillClasses('hint'), 'bg-card')}>
         <Cpu className="size-3.25 shrink-0" aria-hidden="true" />
         <span className="min-w-0 wrap-anywhere">{who.model}</span>
       </span>

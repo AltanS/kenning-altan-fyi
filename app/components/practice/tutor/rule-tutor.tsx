@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 
 import { AskFlow } from '#app/components/model/ask-flow';
 import { useKeptFocus } from '#app/components/model/ask-slot';
+import { HINT_BOX } from '#app/components/model/hint-box';
 import { useAsk } from '#app/components/model/use-ask';
 import type { Lang } from '#app/lib/lang';
 import { reportError } from '#app/lib/report-error';
@@ -29,7 +30,7 @@ export function RuleTutor({ unitId, lang }: RuleTutorProps) {
   return (
     <div ref={root} tabIndex={-1} className="mt-6 outline-none">
       {ask.state.step === 'closed' ?
-        <div className="flex flex-wrap items-center gap-x-6 border-y py-1">
+        <div className="flex flex-wrap items-center gap-x-6 rounded-2xl border bg-card px-5 py-1 shadow-sm">
           <TextButton onClick={open}>
             <PencilLine aria-hidden="true" />
             {t('ask.rule')}
@@ -37,10 +38,10 @@ export function RuleTutor({ unitId, lang }: RuleTutorProps) {
           {make}
         </div>
       : <>
-          <section aria-label={t('ask.rule')} className="border-y border-t-brand-ink py-4">
+          <section aria-label={t('ask.rule')} className={HINT_BOX}>
             <AskFlow ask={ask} />
           </section>
-          <div className="border-b py-1">{make}</div>
+          <div className="mt-2">{make}</div>
         </>
       }
       {ask.sheet}

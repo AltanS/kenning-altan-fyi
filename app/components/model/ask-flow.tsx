@@ -42,7 +42,7 @@ function WrittenAlone({ ask }: { ask: Ask }) {
   const isEmpty = written.length === 0;
   return (
     <>
-      <WrittenVoice blocks={written} lang={run.anchor.lang} hasLinks={hasLinks(run.anchor)} />
+      {!isEmpty && <WrittenVoice blocks={written} lang={run.anchor.lang} hasLinks={hasLinks(run.anchor)} />}
       {/* The line went away for good, but a tap is never answered with an empty box. */}
       {(!isRefused || isEmpty) && (
         <NoModelLine
@@ -71,7 +71,7 @@ function Earlier({ ask, titleOf }: { ask: Ask; titleOf: (question: string | null
   const { t } = useTranslation('tutor');
   const { anchor } = ask.run;
   return ask.state.before.map(({ id, question, sentences, mark, unitIds, noteId }) => (
-    <div key={id} className="mb-4 border-b pb-2">
+    <div key={id} className="mb-4 border-b border-hint-border/60 pb-2">
       <ModelAnswer
         lang={anchor.lang}
         question={titleOf(question)}

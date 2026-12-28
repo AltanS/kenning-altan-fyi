@@ -22,13 +22,13 @@ export function AddWays({ isPhone, isLeaving, onSignIn, onOpen, onBack }: AddWay
     <>
       {onBack !== null && <BackRow label={t('add.backToRole')} onBack={onBack} />}
       <p className="-mt-2 text-sm text-muted-foreground">{t('add.intro')}</p>
-      <div className="mt-4 border-t border-brand-ink pt-4">
+      <div className="mt-4 mb-4 rounded-xl border border-border-strong bg-card p-4 shadow-xs">
         <p className="font-semibold">{t('add.signIn')}</p>
         <p className="mt-1 text-sm">{t('add.signInBody')}</p>
         <WideButton className="mt-3" pending={isLeaving} onClick={onSignIn}>
           {t('add.signIn')}
         </WideButton>
-        <p className="mt-2 mb-5 text-xs text-muted-foreground">{t('add.signInLimit', { limit: money(KEY_LIMIT_USD) })}</p>
+        <p className="mt-2 text-xs text-muted-foreground">{t('add.signInLimit', { limit: money(KEY_LIMIT_USD) })}</p>
       </div>
       {!isPhone && <StepRow className="max-sm:hidden" title={t('add.local')} note={t('add.localBody')} onOpen={() => onOpen('local')} />}
       <StepRow title={t('add.key')} note={t('add.keyBody')} onOpen={() => onOpen('key')} />

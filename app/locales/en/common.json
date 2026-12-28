@@ -14,6 +14,12 @@
     "notebook": "Notebook",
     "sources": "Sources"
   },
+  "learning": {
+    "now": "Learning now",
+    "choose": "Choose a language",
+    "context": "Learning {{language}}",
+    "explained": "Explanations in {{language}}"
+  },
   "common": {
     "cancel": "Cancel",
     "close": "Close",

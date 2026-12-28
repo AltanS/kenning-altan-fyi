@@ -5,10 +5,10 @@ import { Switch } from '#app/components/ui/switch';
 import { cn } from '#app/lib/utils';
 
 /** A link like `/settings#data` leads here and puts the focus on the heading (`use-section-link.ts`). */
-export function SettingsSection({ id, title, hint, children }: { id?: string; title: string; hint?: string; children: ReactNode }) {
+export function SettingsSection({ id, title, hint, className, children }: { id?: string; title: string; hint?: string; className?: string; children: ReactNode }) {
   const headingId = useId();
   return (
-    <section id={id} aria-labelledby={headingId} className="pt-9 first-of-type:pt-1">
+    <section id={id} aria-labelledby={headingId} className={cn('min-w-0', className)}>
       <h2 id={headingId} tabIndex={-1} className="font-display text-lg font-semibold tracking-tight outline-none">
         {title}
       </h2>
@@ -19,12 +19,12 @@ export function SettingsSection({ id, title, hint, children }: { id?: string; ti
 }
 
 /** One surface with its rows. Where a section has more than one, a title says what each is about. */
-export function SettingsGroup({ title, hint, children }: { title?: string; hint?: string; children: ReactNode }) {
+export function SettingsGroup({ title, hint, className, children }: { title?: string; hint?: string; className?: string; children: ReactNode }) {
   return (
-    <div className={title === undefined ? 'mt-3' : 'mt-6 first-of-type:mt-4'}>
+    <div className={cn(title === undefined ? 'mt-3' : 'mt-6 first-of-type:mt-4', className)}>
       {title !== undefined && <h3 className="text-sm font-semibold">{title}</h3>}
       {hint !== undefined && <p className="mt-0.5 max-w-[60ch] text-xs text-muted-foreground">{hint}</p>}
-      <div className={cn('divide-y rounded-lg border bg-card px-4 shadow-sm', title !== undefined && 'mt-2')}>{children}</div>
+      <div className={cn('divide-y rounded-2xl border bg-card px-5 shadow-sm', title !== undefined && 'mt-2')}>{children}</div>
     </div>
   );
 }

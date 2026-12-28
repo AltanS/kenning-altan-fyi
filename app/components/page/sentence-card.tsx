@@ -3,13 +3,15 @@ import { useTranslation } from 'react-i18next';
 import { AskSlot } from '#app/components/model/ask-slot';
 import { SentenceHelp } from '#app/components/model/sentence-help';
 import { AlsoListed } from '#app/components/page/also-listed';
-import { AnswerCard } from '#app/components/page/answer-card';
+import { AnswerCard, MoreCard } from '#app/components/page/answer-card';
 import { BetterAnswerOffer } from '#app/components/page/better-answer';
 import { CopyButton, ListenButton } from '#app/components/page/icon-button';
+import { WithNoteSlot } from '#app/components/page/note-slot';
 import { PivotLine } from '#app/components/page/pivot-line';
 import { RuleLinks } from '#app/components/page/rule-links';
 import { OwnSource } from '#app/components/page/source-mark';
 import { StandingNote } from '#app/components/page/standing-note';
+import { StatusPill } from '#app/components/page/status-pill';
 import { StudyLine } from '#app/components/page/study-line';
 import { ForWhom } from '#app/components/page/written-line';
 import type { PhraseText } from '#app/lib/dictionary/contracts';
@@ -31,6 +33,7 @@ export interface SentenceCardProps {
   onImprove: () => void;
 }
 
+/** The translation in its pane, and under it all that can be asked and read about the sentence. */
 export function SentenceCard({ request, answer, entryId, studied, hasTapHint, better, onImprove }: SentenceCardProps) {
   const { t } = useTranslation('translate');
   const { text, from, to } = request;
@@ -53,41 +56,51 @@ export function SentenceCard({ request, answer, entryId, studied, hasTapHint, be
     </>
   );
   return (
-    <AnswerCard label={t('answer')}>
-      <div className="-mt-2 -mr-2 mb-1 flex min-h-11 items-center justify-between">
-        <span className="text-sm font-medium">{nativeName(to)}</span>
-        {!isPaired && <div className="flex">{actionsFor(answer.text)}</div>}
-      </div>
-      {lines.map(({ text: translation, register }) => (
-        <div key={translation} className={cn(isPaired && 'mb-2 border-t pt-1')}>
-          {isPaired && register !== undefined && (
-            <ForWhom register={register} lang={to} actions={actionsFor(translation)} />
+    <>
+      <WithNoteSlot>
+        <AnswerCard label={t('answer')}>
+          <div className="-mt-2 -mr-2 mb-1 flex min-h-11 items-center justify-between gap-2">
+            <StatusPill tone="target">{nativeName(to)}</StatusPill>
+            {!isPaired && <div className="flex shrink-0">{actionsFor(answer.text)}</div>}
+          </div>
+          {lines.map(({ text: translation, register }) => (
+            <div key={translation} className={cn(isPaired && 'mb-2 border-t border-target-border/60 pt-1')}>
+              {isPaired && register !== undefined && (
+                <ForWhom register={register} lang={to} actions={actionsFor(translation)} />
+              )}
+              {isTargetStudied ?
+                <StudyLine text={translation} lang={to} into={from} gloss={text} entryId={entryId} />
+              : <p lang={to} className="pt-1.5 pb-2 text-xl font-medium whitespace-pre-line wrap-anywhere">
+                  {translation}
+                </p>
+              }
+            </div>
+          ))}
+          {!isTargetStudied && (
+            <StudyLine
+              key={text}
+              text={text}
+              lang={from}
+              into={to}
+              gloss={answer.text}
+              entryId={entryId}
+              size="small"
+            />
           )}
-          {isTargetStudied ?
-            <StudyLine text={translation} lang={to} into={from} gloss={text} entryId={entryId} />
-          : <p lang={to} className="pt-1.5 pb-2 text-xl font-medium whitespace-pre-line wrap-anywhere">
-              {translation}
-            </p>
-          }
-        </div>
-      ))}
-      {!isTargetStudied && (
-        <StudyLine key={text} text={text} lang={from} into={to} gloss={answer.text} entryId={entryId} size="small" />
-      )}
-      {hasTapHint && <p className="pt-1 pb-2 text-sm text-muted-foreground">{t('tapHint')}</p>}
-      {answer.written !== null && (
-        <>
-          <OwnSource isPhrase className="mt-3" />
-          <AlsoListed request={request} entryId={entryId} studied={studied} />
-        </>
-      )}
-      <PivotLine answer={answer} to={to} />
-      {better !== null && <BetterAnswerOffer direction={{ from, to }} better={better} onImprove={onImprove} />}
-      {/* A sentence of the phrasebook needs no second opinion. */}
-      <SentenceHelp anchor={anchor} second={answer.written === null ? { text, from, to, first: answer.text } : null} />
-      <RuleLinks text={studiedText} lang={studied} />
-      <StandingNote entryId={entryId} />
-      <AskSlot anchor={anchor} />
-    </AnswerCard>
+          {hasTapHint && <p className="pt-1 pb-2 text-sm text-muted-foreground">{t('tapHint')}</p>}
+          {answer.written !== null && <OwnSource isPhrase className="mt-3" />}
+          <PivotLine answer={answer} to={to} />
+          {better !== null && <BetterAnswerOffer direction={{ from, to }} better={better} onImprove={onImprove} />}
+        </AnswerCard>
+      </WithNoteSlot>
+      <MoreCard>
+        {answer.written !== null && <AlsoListed request={request} entryId={entryId} studied={studied} />}
+        {/* A sentence of the phrasebook needs no second opinion. */}
+        <SentenceHelp anchor={anchor} second={answer.written === null ? { text, from, to, first: answer.text } : null} />
+        <RuleLinks text={studiedText} lang={studied} />
+        <StandingNote entryId={entryId} />
+        <AskSlot anchor={anchor} />
+      </MoreCard>
+    </>
   );
 }

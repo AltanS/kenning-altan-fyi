@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { Link } from '#app/components/link';
 import { AskWord } from '#app/components/model/ask-word';
 import { CardLinks } from '#app/components/model/card-links';
+import { HINT_BOX } from '#app/components/model/hint-box';
 import { TutorText } from '#app/components/model/model-answer';
 import { ModelLine, WentLine, type InfoGroup } from '#app/components/model/model-line';
 import { useTutorServices } from '#app/components/model/tutor-services';
@@ -111,7 +112,7 @@ function AnswerNote({ note, explain }: TutorNoteProps) {
         {blocks.map(
           (block) =>
             block.kind === 'model' && (
-              <div key={block.text}>
+              <div key={block.text} className={HINT_BOX}>
                 <TutorText sentences={block.text.split('\n').filter((line) => line.trim() !== '')} lang={lang} />
                 <NoteMark mark={block.mark} move={MOVES[anchor.kind]} group="answers" lang={lang} />
               </div>
@@ -134,7 +135,7 @@ function TalkNote({ note, talk, mark }: { note: TutorNoteBody; talk: NonNullable
   const { kind, lang } = note.anchor;
   const entries = talk.lines.map(({ who, text }, id) => ({ id, kind: who, text }));
   return (
-    <div>
+    <div className="max-w-3xl">
       <TalkScript entries={entries} partner={mark.model} playedBy={mark.model} lang={lang} />
       <NoteMark mark={mark} move={MOVES[kind]} group="lines" lang={lang} />
       {talk.suggestions.length > 0 && (

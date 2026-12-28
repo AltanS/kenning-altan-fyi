@@ -1,3 +1,4 @@
+import { BookOpen } from 'lucide-react';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -22,8 +23,11 @@ export function RuleLinks({ text, lang }: { text: string; lang: Lang }) {
   );
   if (units.length === 0) return null;
   return (
-    <div className="mt-4 border-t pt-4">
-      <p className="text-xs text-muted-foreground">{t('ruleHere')}</p>
+    <div className="rounded-xl border border-dotted border-hint-border bg-hint-subtle px-4 pt-3 pb-1">
+      <p className="flex items-center gap-1.5 text-xs font-semibold text-hint">
+        <BookOpen className="size-3.5 shrink-0" aria-hidden="true" />
+        {t('ruleHere')}
+      </p>
       {units.map((unit) => (
         <UnitRow key={unit.id} unitId={unit.id} title={unit.title[explain]} />
       ))}

@@ -3,6 +3,7 @@ import { useLocation } from 'react-router';
 import { useTranslation } from 'react-i18next';
 
 import { KenningMark } from '#app/components/kenning-mark';
+import { LearningLangSwitcher } from '#app/components/learning-lang-switcher';
 import { Link } from '#app/components/link';
 import { useInstallPrompt } from '#app/hooks/use-install-prompt';
 import { APP_NAME } from '#app/lib/app-name';
@@ -21,8 +22,10 @@ import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '
 /** One drawer row's classes. Active rows carry the brand the same way the sidebar's do. */
 function drawerItemClasses(isActive: boolean): string {
   return cn(
-    'flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm outline-none transition-colors focus-visible:ring-[3px] focus-visible:ring-ring/50 [&_svg]:size-4.5 [&_svg]:shrink-0',
-    isActive ? 'bg-primary/10 font-semibold text-brand-ink' : 'font-medium text-foreground hover:bg-primary/5 [&_svg]:text-muted-foreground',
+    'flex min-h-11 items-center gap-3 rounded-lg border px-3 text-sm outline-none transition-colors focus-visible:ring-[3px] focus-visible:ring-ring/50 [&_svg]:size-4.5 [&_svg]:shrink-0',
+    isActive ?
+      'bg-card font-semibold text-foreground shadow-xs'
+    : 'border-transparent font-medium text-foreground hover:bg-card [&_svg]:text-muted-foreground',
   );
 }
 
@@ -74,7 +77,7 @@ function InstallDrawerRow({ onNavigate }: { onNavigate: () => void }) {
         onNavigate();
         offer.install();
       }}
-      className={cn(drawerItemClasses(false), 'w-full border-0 bg-transparent text-left')}
+      className={cn(drawerItemClasses(false), 'w-full bg-transparent text-left')}
     >
       <installNavigationAction.icon aria-hidden="true" />
       <span>{t(installNavigationAction.labelKey)}</span>
@@ -102,7 +105,7 @@ export function NavDrawerSheet({ isOpen, onOpenChange, opener }: NavDrawerSheetP
     <Sheet open={isOpen} onOpenChange={onOpenChange}>
       <SheetContent
         side="left"
-        className="w-72 gap-0 p-0 md:hidden"
+        className="w-72 gap-0 overflow-y-auto p-0 md:hidden"
         onCloseAutoFocus={(event) => {
           event.preventDefault();
           opener.current?.focus();
@@ -118,6 +121,9 @@ export function NavDrawerSheet({ isOpen, onOpenChange, opener }: NavDrawerSheetP
           </SheetTitle>
           <SheetDescription className="sr-only">{t('nav.drawerDescription')}</SheetDescription>
         </SheetHeader>
+        <div className="p-2 pb-0">
+          <LearningLangSwitcher />
+        </div>
         <nav aria-label={t('nav.groupLabel')} className="flex flex-col gap-1 p-2">
           {primaryNavigationItems.map((item) => (
             <DrawerRow key={item.to} item={item} isActive={activeHref === item.to} onNavigate={close} />

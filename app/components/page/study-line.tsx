@@ -1,8 +1,10 @@
-/** A sentence in the language the reader studies. Each word is a button, and its note opens under the line. */
+/** A sentence in the language the reader studies. Each word is a button, and its note opens under the line or the desk. */
 import { useId, useRef, useState, type KeyboardEvent } from 'react';
+import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 
 import { late } from '#app/components/late';
+import { useNoteSlot } from '#app/components/page/note-slot';
 import { useEscape } from '#app/components/page/use-escape';
 import type { Lang } from '#app/lib/lang';
 import { keepWordTapped } from '#app/lib/page/tapped-word';
@@ -24,14 +26,19 @@ export interface StudyLineProps {
   size?: 'large' | 'small';
 }
 
-/** An ink line under each word, and the marker over the open one. The marker is the one amber thing in the line. */
+/**
+ * Dots in cobalt under each word, and a small card around the open one. The line and the room of that card are there
+ * from the start, and the letters of the mono face are equally wide in bold, so opening a word moves nothing. The card
+ * is narrow, because the mark after a word stands close to it.
+ */
 const WORD = cn(
-  'relative -mx-[0.06em] max-w-full cursor-pointer whitespace-normal border-b border-brand-ink/50 bg-[linear-gradient(var(--color-primary),var(--color-primary))] bg-[length:0_100%] bg-no-repeat px-[0.14em] pt-[0.1em] pb-[0.06em] leading-tight',
+  'relative -mx-[0.05em] max-w-full cursor-pointer rounded-md border border-transparent px-[0.14em] py-[0.08em] leading-tight whitespace-normal outline-none',
+  'underline decoration-target decoration-dotted decoration-2 underline-offset-4',
   // The word is as high as its letters, the place to tap is 44 px.
   'before:absolute before:inset-x-0 before:top-1/2 before:h-11 before:-translate-y-1/2',
-  'hover:border-brand-ink hover:shadow-[inset_0_-1px_0_var(--color-brand-ink)]',
-  'aria-expanded:rounded-[3px] aria-expanded:border-transparent aria-expanded:bg-[length:100%_100%] aria-expanded:text-primary-foreground aria-expanded:shadow-none',
-  'motion-safe:transition-[background-size,color] motion-safe:duration-150 motion-safe:ease-out',
+  'hover:text-target hover:decoration-solid focus-visible:ring-[3px] focus-visible:ring-ring/50',
+  'aria-expanded:border-target aria-expanded:bg-card aria-expanded:font-semibold aria-expanded:text-target aria-expanded:no-underline aria-expanded:shadow-xs',
+  'motion-safe:transition-colors motion-safe:duration-150',
 );
 
 export function StudyLine({
@@ -67,6 +74,23 @@ export function StudyLine({
     buttons.current.get(next)?.focus();
   };
   useEscape(line, open !== null, close);
+  const slot = useNoteSlot();
+  const note = opened !== undefined && open !== null && (
+    <WordNote
+      key={opened.key}
+      id={noteId}
+      surface={opened.word}
+      isFirst={open === 0}
+      lang={lang}
+      into={into}
+      sentence={text}
+      sentenceGloss={gloss}
+      entryId={entryId}
+      goesIntoPractice={goesIntoPractice}
+      onClose={close}
+      className={slot === null ? 'mt-2 mb-3' : undefined}
+    />
+  );
 
   return (
     <div ref={line}>
@@ -125,21 +149,7 @@ export function StudyLine({
           );
         })}
       </fieldset>
-      {opened !== undefined && open !== null && (
-        <WordNote
-          key={opened.key}
-          id={noteId}
-          surface={opened.word}
-          isFirst={open === 0}
-          lang={lang}
-          into={into}
-          sentence={text}
-          sentenceGloss={gloss}
-          entryId={entryId}
-          goesIntoPractice={goesIntoPractice}
-          onClose={close}
-        />
-      )}
+      {slot === null ? note : createPortal(note, slot)}
     </div>
   );
 }

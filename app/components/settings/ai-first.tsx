@@ -35,7 +35,7 @@ export interface FirstWaysProps {
 
 function Way({ title, lines, isMain, children }: { title: string; lines: readonly string[]; isMain: boolean; children: ReactNode }) {
   return (
-    <section className={cn('border-t py-4', isMain && 'border-brand-ink')}>
+    <section className={cn('mt-3 rounded-xl border bg-card p-4 shadow-xs', isMain && 'border-border-strong')}>
       <p className="font-semibold">{title}</p>
       {lines.map((line, at) => (
         <p key={line} className={cn('mt-1 text-sm', at > 0 && 'text-muted-foreground')}>

@@ -20,18 +20,22 @@ interface PickProps {
   label: string;
   value: Pair['from'];
   onPick: (value: string) => void;
+  className?: string;
   children?: ReactNode;
 }
 
 /** The select of the browser: on a phone it opens the wheel or the list that the reader knows from everywhere. */
-function LanguagePick({ label, value, onPick, children }: PickProps) {
+function LanguagePick({ label, value, onPick, className, children }: PickProps) {
   return (
     <span className="relative block min-w-0">
       <select
         aria-label={label}
         value={value}
         onChange={(event) => onPick(event.target.value)}
-        className="h-11 w-full cursor-pointer appearance-none truncate rounded-md border bg-background pr-8 pl-3 text-sm shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 dark:bg-input/30"
+        className={cn(
+          'h-11 w-full cursor-pointer appearance-none truncate rounded-xl border border-border-strong bg-card pr-8 pl-3.5 text-sm font-medium shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50',
+          className,
+        )}
       >
         {children}
         {LANGUAGE_CHOICES.map(({ lang, name }) => (
@@ -55,7 +59,7 @@ export function PageLanguageBar({ pair, detected, ui, onChange }: PageLanguageBa
   return (
     <div
       className={cn(
-        'grid gap-2 sm:grid-cols-[1fr_auto_1fr]',
+        'grid gap-2 sm:grid-cols-[1fr_auto_1fr] lg:col-span-2',
         isDetecting ? 'grid-cols-[1.6fr_auto_1fr]' : 'grid-cols-[1fr_auto_1fr]',
       )}
     >
@@ -74,7 +78,7 @@ export function PageLanguageBar({ pair, detected, ui, onChange }: PageLanguageBa
         type="button"
         variant="outline"
         size="icon"
-        className="size-11"
+        className="size-11 rounded-xl border-border-strong bg-card"
         aria-label={t('swap')}
         onClick={() => onChange(swapped(pair, detected, ui))}
       >
@@ -83,6 +87,8 @@ export function PageLanguageBar({ pair, detected, ui, onChange }: PageLanguageBa
       <LanguagePick
         label={t('into')}
         value={pair.to}
+        // The colour of the pane under it.
+        className="border-target-border text-target"
         onPick={(value) => {
           if (isLang(value)) onChange(withTo(pair, value));
         }}

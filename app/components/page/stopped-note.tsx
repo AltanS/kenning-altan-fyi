@@ -106,7 +106,7 @@ export function StoppedNote({ stopped, onAgain }: { stopped: Stopped; onAgain: (
   const pair = usePairName(stopped.request);
   const { icon, title, body, isWarning, action } = messageFor({ stopped, pair, language: i18n.language, t });
   return (
-    <>
+    <div className="min-w-0">
       <NoteBox icon={icon} title={title} body={body} isWarning={isWarning}>
         {action === 'again' && (
           <Button type="button" variant="outline" className="h-11" onClick={onAgain}>
@@ -120,6 +120,6 @@ export function StoppedNote({ stopped, onAgain }: { stopped: Stopped; onAgain: (
         )}
       </NoteBox>
       <WaitWords request={stopped.request} className="pt-4" />
-    </>
+    </div>
   );
 }

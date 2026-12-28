@@ -1,4 +1,4 @@
-/** The field of a question. A line on the page and no box, because the question is written into the page. */
+/** The field of a question. It has a box of its own, so that it is clear where to write. */
 import { useEffect, useId, useRef, type FormEvent, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -65,7 +65,7 @@ export function AskField({ label, standing, who, value, onChange, onAsk, onStand
           event.preventDefault();
           ask();
         }}
-        className="mt-1 block field-sizing-content min-h-13 w-full resize-none rounded-none border-0 border-b-2 border-brand-ink bg-transparent px-1 py-1.5 text-lg wrap-anywhere outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+        className="mt-2 block field-sizing-content min-h-12 w-full resize-none rounded-xl border border-border-strong bg-card px-3.5 py-2.5 text-lg wrap-anywhere shadow-xs outline-none focus-visible:border-target focus-visible:ring-2 focus-visible:ring-target/20"
       />
       <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1">
         <Button type="submit" variant="outline" className="h-11 min-w-24">
@@ -82,7 +82,7 @@ export function AskField({ label, standing, who, value, onChange, onAsk, onStand
         <Button
           type="button"
           variant="outline"
-          className="mt-3 h-auto min-h-11 max-w-full rounded-full px-4 py-2 text-left font-normal whitespace-normal"
+          className="mt-3 h-auto min-h-11 max-w-full rounded-full bg-card px-4 py-2 text-left font-normal whitespace-normal"
           onClick={onStanding}
         >
           {standing}

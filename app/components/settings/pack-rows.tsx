@@ -1,7 +1,8 @@
-import { Check, ChevronRight, TriangleAlert } from 'lucide-react';
+import { ChevronRight, TriangleAlert } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { runWrite } from '#app/components/notebook/undo-toast';
+import { StatusPill } from '#app/components/page/status-pill';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -85,7 +86,7 @@ function Progress({ label, received, total }: { label: string; received: number;
       aria-label={label}
       value={received}
       max={total}
-      className="block h-1.5 w-full appearance-none overflow-hidden rounded-full border-0 bg-accent [&::-moz-progress-bar]:bg-brand-ink [&::-webkit-progress-bar]:bg-accent [&::-webkit-progress-value]:bg-brand-ink"
+      className="block h-1.5 w-full appearance-none overflow-hidden rounded-full border-0 bg-accent [&::-moz-progress-bar]:bg-target [&::-webkit-progress-bar]:bg-accent [&::-webkit-progress-value]:bg-target"
     />
   );
 }
@@ -136,31 +137,54 @@ function PackControls({ pack, name, state, actions }: { pack: PackEntry; name: s
   );
 }
 
-function PackRow({ pack, state, actions }: { pack: PackEntry; state: PackState; actions: PackActions }) {
+/** Two packs side by side on a wide screen. With an even number, the left one of the last row needs no line either. */
+const PACK_LIST = 'lg:grid lg:grid-cols-2 lg:gap-x-8';
+const PACK_LINE = 'border-b last:border-b-0 lg:[&:nth-last-child(2):nth-child(odd)]:border-b-0';
+
+/** Ready and not here are one short pill. A failure is a whole sentence, so it gets a box. A download is plain numbers. */
+function PackStatus({ pack, state }: { pack: PackEntry; state: PackState }) {
   const { t } = useTranslation('settings');
   const size = useSize();
+  const line = statusLine({ pack, state, size, t });
+  if (state.state === 'ready' || state.state === 'absent') {
+    return (
+      <div className="mt-0.5">
+        <StatusPill tone={state.state === 'ready' ? 'ready' : 'quiet'} className="tabular-nums">
+          {line}
+        </StatusPill>
+      </div>
+    );
+  }
+  if (state.state === 'failed') {
+    return (
+      <div role="alert" className="mt-1 flex items-start gap-2 rounded-lg border border-dashed border-miss-border bg-miss-subtle px-3 py-2 text-sm">
+        <TriangleAlert className="mt-0.5 size-4 shrink-0 text-miss" aria-hidden="true" />
+        <span className="min-w-0">{line}</span>
+      </div>
+    );
+  }
+  return <div className="text-xs text-muted-foreground tabular-nums">{line}</div>;
+}
+
+function PackRow({ pack, state, actions }: { pack: PackEntry; state: PackState; actions: PackActions }) {
   const name = usePackName()(pack);
   const showsBar = state.state === 'downloading' || state.state === 'paused';
   // Two buttons, or one beside a long sentence, leave no room for the name on a phone.
   const isStacked = state.state === 'paused' || state.state === 'failed';
 
   return (
-    <li className="border-b last:border-b-0">
+    <li className={cn('@container', PACK_LINE)}>
       <div className="grid min-h-14 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 py-3">
-        <div className={cn('min-w-0', isStacked && 'col-span-2 sm:col-span-1')}>
+        <div className={cn('min-w-0', isStacked && 'col-span-2 @md:col-span-1')}>
           <div className="wrap-break-word hyphens-auto">{name}</div>
-          <div className="flex items-start gap-1.5 text-xs text-muted-foreground tabular-nums" role={state.state === 'failed' ? 'alert' : undefined}>
-            {state.state === 'ready' && <Check className="mt-px size-3.5 shrink-0 text-success" aria-hidden="true" />}
-            {state.state === 'failed' && <TriangleAlert className="mt-px size-3.5 shrink-0 text-warning" aria-hidden="true" />}
-            <span className="min-w-0">{statusLine({ pack, state, size, t })}</span>
-          </div>
+          <PackStatus pack={pack} state={state} />
         </div>
         {showsBar && (
-          <div className="col-span-2 mt-2 sm:row-start-2">
+          <div className="col-span-2 mt-2 @md:row-start-2">
             <Progress label={name} received={state.received} total={state.total} />
           </div>
         )}
-        <div className={cn(isStacked && 'col-span-2 mt-3 sm:col-span-1 sm:col-start-2 sm:row-start-1 sm:mt-0', state.state === 'downloading' && 'col-start-2 row-start-1')}>
+        <div className={cn(isStacked && 'col-span-2 mt-3 @md:col-span-1 @md:col-start-2 @md:row-start-1 @md:mt-0', state.state === 'downloading' && 'col-start-2 row-start-1')}>
           <PackControls pack={pack} name={name} state={state} actions={actions} />
         </div>
       </div>
@@ -172,9 +196,11 @@ function PackRow({ pack, state, actions }: { pack: PackEntry; state: PackState; 
 export function PacksPlace({ reader }: { reader: ReaderLanguages }) {
   return (
     <div aria-busy="true">
-      {Array.from({ length: usualRows(reader) }, (_, row) => (
-        <div key={row} className="h-17.25 border-b" />
-      ))}
+      <div className={PACK_LIST}>
+        {Array.from({ length: usualRows(reader) }, (_, row) => (
+          <div key={row} className="h-18.25 border-b" />
+        ))}
+      </div>
       <div className="h-11" />
     </div>
   );
@@ -209,7 +235,7 @@ export function PackRows({ packs, reader }: { packs: Packs; reader: ReaderLangua
   );
   return (
     <>
-      <ul>{main.map(toRow)}</ul>
+      <ul className={PACK_LIST}>{main.map(toRow)}</ul>
       {more.length > 0 && (
         <Collapsible>
           <CollapsibleTrigger className="group flex min-h-11 w-full items-center gap-2 rounded-sm text-sm underline-offset-4 outline-none hover:underline focus-visible:ring-[3px] focus-visible:ring-ring/50">
@@ -217,7 +243,7 @@ export function PackRows({ packs, reader }: { packs: Packs; reader: ReaderLangua
             {t('moreLanguages')}
           </CollapsibleTrigger>
           <CollapsibleContent>
-            <ul className="border-t">{more.map(toRow)}</ul>
+            <ul className={cn('border-t', PACK_LIST)}>{more.map(toRow)}</ul>
           </CollapsibleContent>
         </Collapsible>
       )}

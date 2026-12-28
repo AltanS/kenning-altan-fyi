@@ -1,11 +1,12 @@
 import { X } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { AnswerLayers } from '#app/components/page/answer-layers';
 import { IconButton, ListenButton } from '#app/components/page/icon-button';
 import { PracticeFoot } from '#app/components/page/practice-foot';
 import { StarButton } from '#app/components/page/star-button';
+import { useEscape } from '#app/components/page/use-escape';
 import type { WordAnswer } from '#app/lib/dictionary/contracts';
 import type { Lang } from '#app/lib/lang';
 import { headOf, learnerWord, layerOf, type LearnerWord } from '#app/lib/page/learner-word';
@@ -14,6 +15,7 @@ import { byItsSentence } from '#app/lib/page/sense-in-sentence';
 import { usePageServices } from '#app/lib/page/services';
 import { reportError } from '#app/lib/report-error';
 import { useStore } from '#app/lib/store/use-live';
+import { cn } from '#app/lib/utils';
 
 export interface WordNoteProps {
   id: string;
@@ -28,6 +30,7 @@ export interface WordNoteProps {
   /** False for the example of a first visit: nobody looked that sentence up. */
   goesIntoPractice: boolean;
   onClose: () => void;
+  className?: string;
 }
 
 interface Found {
@@ -63,24 +66,34 @@ function useOpenedWord(props: WordNoteProps, round: number): Found | null {
   return found;
 }
 
-/** The note under the line. It is not a sheet, so the sentence stays readable and the next word is one tap away. */
+/** The card of a tapped word. It is not a sheet, so the sentence stays readable and the next word is one tap away. */
 export function WordNote(props: WordNoteProps) {
-  const { id, surface, lang, sentence, sentenceGloss, entryId, onClose } = props;
+  const { id, surface, lang, sentence, sentenceGloss, entryId, onClose, className } = props;
   const { t } = useTranslation('word');
   const [round, setRound] = useState(0);
   const found = useOpenedWord(props, round);
+  const area = useRef<HTMLElement>(null);
+  // The line cannot hear a key that is pressed in here when the note stands under the desk.
+  useEscape(area, true, onClose);
   const list = found === null ? null : layerOf(found.answer, 'list');
   const head = list === null ? (found?.word?.lemma ?? surface) : headOf(list);
   return (
     <section
+      ref={area}
       id={id}
       aria-label={head}
       aria-busy={found === null}
-      className="mt-1 mb-4 rounded-lg bg-muted p-4 text-base dark:**:border-foreground/20 motion-safe:animate-in motion-safe:duration-200 motion-safe:fade-in motion-safe:slide-in-from-top-1.5"
+      className={cn(
+        '@container rounded-2xl border border-border-strong bg-card p-5 text-base text-card-foreground shadow-sm motion-safe:animate-in motion-safe:duration-200 motion-safe:fade-in motion-safe:slide-in-from-top-1.5',
+        className,
+      )}
     >
       <div className="-mt-1.5 -mr-2 flex items-start gap-1">
-        <p className="min-w-0 flex-1 pt-1.5">
-          <b lang={lang} className="mr-2 font-mono text-xl font-semibold tracking-tight break-words">
+        <p className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-2.5 gap-y-1 pt-1.5">
+          <b
+            lang={lang}
+            className="max-w-full rounded-lg border border-target-border bg-target-subtle px-2.5 py-0.5 font-mono text-xl font-semibold tracking-tight wrap-anywhere text-target"
+          >
             {head}
           </b>
           {list !== null && <span className="text-sm text-muted-foreground">{t(`pos.${list.pos}`)}</span>}

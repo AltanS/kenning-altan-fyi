@@ -9,10 +9,12 @@ import { useTranslation } from 'react-i18next';
 
 import { AskFlow } from '#app/components/model/ask-flow';
 import { useKeptFocus } from '#app/components/model/ask-slot';
+import { HINT_BOX } from '#app/components/model/hint-box';
 import { PlaceLine, type ModelWho } from '#app/components/model/model-line';
 import { QuietButton } from '#app/components/model/quiet-button';
 import { useAsk, type Ask } from '#app/components/model/use-ask';
 import { Button } from '#app/components/ui/button';
+import { cn } from '#app/lib/utils';
 import type { LanguageContent } from '../content/language-content';
 import type { LearnerSetup } from '../learner/learner-setup';
 import { TextButton } from '../ui/text-link';
@@ -88,7 +90,7 @@ export function AfterMiss(props: AfterMissProps) {
         </div>
       )}
       {isTold && (
-        <section aria-label={t('miss.explain')} className="mt-4 border-t border-brand-ink pt-4">
+        <section aria-label={t('miss.explain')} className={cn('mt-4', HINT_BOX)}>
           <AskFlow ask={ask} />
           {ask.state.step === 'answer' && <RuleSources unitIds={ask.state.unitIds} content={content} setup={setup} />}
         </section>

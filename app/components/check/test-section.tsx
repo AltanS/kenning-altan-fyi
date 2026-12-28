@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
 
+import { Warn } from '#app/components/settings/ai-parts';
 import { SettingsGroup, SettingsSection } from '#app/components/settings/row';
 import { Button } from '#app/components/ui/button';
 import { isInstalled } from './choice';
@@ -16,7 +17,7 @@ function RunStatus({ run }: { run: TestRun }) {
   if (run.phase === 'preparing') {
     return <p>{run.progress > 0 ? t('test.preparingPercent', { percent: labels.number(run.progress * 100) }) : t('test.preparing')}</p>;
   }
-  if (run.phase === 'failed') return <p role="alert">{t(`test.failed.${run.failure ?? 'unknown'}`)}</p>;
+  if (run.phase === 'failed') return <Warn isAlert>{t(`test.failed.${run.failure ?? 'unknown'}`)}</Warn>;
   if (run.phase === 'running') {
     return <p>{t('test.running', { done: run.sentences.length, total: TEST_SENTENCES[run.from].length })}</p>;
   }
@@ -64,7 +65,7 @@ export function TestSection({ pair, pairs, run, onStart }: TestSectionProps) {
   const isBusy = run?.phase === 'preparing' || run?.phase === 'running';
   const row = pair === null ? undefined : pairs?.find((candidate) => isSameDirection(candidate, pair));
   return (
-    <SettingsSection id="test" title={t('test.title')} hint={pair === null ? undefined : t('test.body', { pair: labels.pair(pair) })}>
+    <SettingsSection id="test" title={t('test.title')} hint={pair === null ? undefined : t('test.body', { pair: labels.pair(pair) })} className="lg:col-span-2">
       {row?.packBytes !== null && row?.packBytes !== undefined && (
         <p className="mt-1 text-sm text-muted-foreground">{t('test.download', { size: labels.size(row.packBytes) })}</p>
       )}

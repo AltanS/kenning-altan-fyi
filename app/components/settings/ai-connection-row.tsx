@@ -7,6 +7,7 @@ import { toast } from 'sonner';
 import { QuietButton } from '#app/components/model/quiet-button';
 import type { AiProblem, Connections, ConnectionView, ModelRef } from '#app/lib/ai/model/port';
 import { reportError } from '#app/lib/report-error';
+import { cn } from '#app/lib/utils';
 import { keyProvider, PAY_ADDRESSES, problemLine, stateLine, type RowAction } from './ai-connection-state';
 import { connectionName } from './ai-names';
 import { Done, Warn } from './ai-parts';
@@ -27,11 +28,11 @@ export interface RowViewProps {
 
 /** Three states that can be told apart at a glance: a tick, a sign, or plain words. */
 function StateText({ state, isWarning = false, isReady = false }: Pick<RowViewProps, 'state' | 'isWarning' | 'isReady'>) {
-  if (isWarning) return <Warn>{state}</Warn>;
+  if (isWarning) return <Warn isCompact>{state}</Warn>;
   if (!isReady) return <p className="text-muted-foreground">{state}</p>;
   return (
-    <p className="flex items-start gap-2 text-muted-foreground">
-      <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-success" />
+    <p className="flex items-start gap-2 text-success">
+      <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
       <span className="min-w-0">{state}</span>
     </p>
   );
@@ -134,7 +135,7 @@ export function ConnectionRowView({ connection, outcome, busy, onAct }: Connecti
       isReady={connection.status.state === 'ready'}
       more={
         <>
-          {line.how !== undefined && <p className="mt-1 pl-6 text-sm text-muted-foreground">{text.words(line.how)}</p>}
+          {line.how !== undefined && <p className={cn('mt-1 text-sm text-muted-foreground', line.isWarning ? 'pl-8' : 'pl-6')}>{text.words(line.how)}</p>}
           {line.actions.includes('test') && <TestLine connection={connection} outcome={outcome} />}
         </>
       }

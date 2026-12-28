@@ -7,7 +7,7 @@ export interface NoteBoxProps {
   icon: LucideIcon;
   title: string;
   body: string;
-  /** Something went wrong. The icon says it too, so the colour is not alone. */
+  /** Something went wrong. The icon and the broken line say it too, so the colour is not alone. */
   isWarning?: boolean;
   children?: ReactNode;
 }
@@ -15,8 +15,13 @@ export interface NoteBoxProps {
 /** A plain message where an answer would stand: what happened, what is still there, and one thing to do. */
 export function NoteBox({ icon: Icon, title, body, isWarning = false, children }: NoteBoxProps) {
   return (
-    <div className="flex gap-3 rounded-lg border bg-card p-4 shadow-sm">
-      <Icon className={cn('mt-0.5 size-5 shrink-0', isWarning && 'text-warning')} aria-hidden="true" />
+    <div
+      className={cn(
+        'flex min-w-0 gap-3 rounded-2xl border p-5 shadow-sm',
+        isWarning ? 'border-dashed border-miss-border bg-miss-subtle' : 'bg-card',
+      )}
+    >
+      <Icon className={cn('mt-0.5 size-5 shrink-0', isWarning && 'text-miss')} aria-hidden="true" />
       <div className="min-w-0 flex-1">
         <p className="font-semibold">{title}</p>
         <p className="mt-1 max-w-[60ch] text-sm text-muted-foreground">{body}</p>

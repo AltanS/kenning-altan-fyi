@@ -8,6 +8,7 @@ import type { ModelMark, TutorAnswer, TutorModel } from '#app/lib/ai/tutor/contr
 import type { Lang } from '#app/lib/lang';
 import { reportError } from '#app/lib/report-error';
 import { AskNotice, AskProblem } from './ask-problem';
+import { HINT_BOX } from './hint-box';
 import { useAbortable } from './hooks';
 import { StillWriting } from './model-answer';
 import { ModelLine, whoOf } from './model-line';
@@ -86,38 +87,30 @@ export function SecondTranslation({ second, model, to }: SecondTranslationProps)
       return null;
     case 'writing':
       return (
-        <output className="mt-3 block min-h-14 border-t pt-3">
+        <output className="block min-h-14">
           <StillWriting>{t('page.secondWriting', { model: model.label })}</StillWriting>
         </output>
       );
     case 'same':
-      return (
-        <output className="mt-3 block border-t pt-3 text-sm">{t('page.secondSame', { model: model.label })}</output>
-      );
+      return <output className="block text-sm">{t('page.secondSame', { model: model.label })}</output>;
     case 'refused':
-      return (
-        <div className="mt-3 border-t pt-3">
-          <AskNotice text={t('problem.refused')} />
-        </div>
-      );
+      return <AskNotice text={t('problem.refused')} />;
     case 'problem':
       return (
-        <div className="mt-3 border-t pt-3">
-          <AskProblem
-            problem={shownProblem(state.problem)}
-            who={whoOf(model)}
-            onAgain={ask}
-            onClose={close}
-            hasWords={false}
-          />
-        </div>
+        <AskProblem
+          problem={shownProblem(state.problem)}
+          who={whoOf(model)}
+          onAgain={ask}
+          onClose={close}
+          hasWords={false}
+        />
       );
     case 'ok': {
       const { family, cls } = state.mark;
       return (
-        <div className="mt-3 border-t pt-3">
+        <div className={HINT_BOX}>
           <p className="text-sm font-semibold">{t('explain:secondLabel')}</p>
-          <p lang={to} className="mt-1 text-lg whitespace-pre-line wrap-anywhere">
+          <p lang={to} className="mt-1 text-lg font-medium whitespace-pre-line wrap-anywhere">
             {state.text}
           </p>
           <ModelLine who={state.mark} info={tutor.infoOf({ family, cls, move: 'second-translation', lang: to })} />

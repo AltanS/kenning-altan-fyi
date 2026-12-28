@@ -8,6 +8,7 @@ import { deleteEntry } from '#app/components/page/delete-entry';
 import { EntryNote } from '#app/components/page/entry-note';
 import { CopyButton, IconButton, ListenButton } from '#app/components/page/icon-button';
 import { OpenWord } from '#app/components/page/open-word';
+import { LangBadge } from '#app/components/page/status-pill';
 import { StudyLine } from '#app/components/page/study-line';
 import { useEscape } from '#app/components/page/use-escape';
 import type { Lang } from '#app/lib/lang';
@@ -92,7 +93,7 @@ function DeleteEntryButton({ entry, hasNote, onDelete }: { entry: Entry; hasNote
   );
 }
 
-/** One line of the page. Closed it is quiet, opened in place its words can be tapped again. */
+/** One card of the page. Closed it is quiet, opened in place its words can be tapped again. */
 export function EntryRow({ entry, note, otherDay, today, ui, active, isCovered = false, onReveal }: EntryRowProps) {
   const { t, i18n } = useTranslation(['translate', 'notebook']);
   const [isOpen, setIsOpen] = useState(false);
@@ -110,7 +111,13 @@ export function EntryRow({ entry, note, otherDay, today, ui, active, isCovered =
   });
 
   return (
-    <article ref={row} className="border-t last:border-b">
+    <article
+      ref={row}
+      className={cn(
+        'min-w-0 rounded-xl border bg-card px-4 shadow-xs',
+        isOpen ? 'border-border-strong shadow-sm lg:col-span-2' : 'hover:border-border-strong',
+      )}
+    >
       <button
         ref={head}
         type="button"
@@ -119,7 +126,7 @@ export function EntryRow({ entry, note, otherDay, today, ui, active, isCovered =
         aria-label={isOpen ? entry.query : undefined}
         onClick={() => setIsOpen(!isOpen)}
         className={cn(
-          '-mx-2 grid w-[calc(100%+1rem)] cursor-pointer grid-cols-[1fr_auto] items-baseline gap-x-3 rounded-md px-2 text-left outline-none hover:bg-primary/5 focus-visible:ring-[3px] focus-visible:ring-ring/50',
+          '-mx-4 grid w-[calc(100%+2rem)] cursor-pointer grid-cols-[1fr_auto] items-baseline gap-x-3 rounded-xl px-4 text-left outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50',
           isOpen ? 'min-h-11 items-center' : 'min-h-14 py-2.5',
           isAnswerCovered && 'min-h-11 pb-0',
         )}
@@ -133,9 +140,9 @@ export function EntryRow({ entry, note, otherDay, today, ui, active, isCovered =
         >
           {entry.query}
         </span>
-        <span className="text-xs whitespace-nowrap text-muted-foreground">
+        <LangBadge>
           {entry.from} → {entry.to}
-        </span>
+        </LangBadge>
         {!isOpen && !isAnswerCovered && answer !== null && (
           <span
             lang={entry.to}
@@ -154,7 +161,7 @@ export function EntryRow({ entry, note, otherDay, today, ui, active, isCovered =
       {isAnswerCovered && (
         <button
           type="button"
-          className="relative mt-0.5 mb-2.5 min-h-8 rounded-md border border-dashed border-brand-ink/50 px-3 text-[0.8125rem] outline-none after:absolute after:-inset-2 focus-visible:ring-[3px] focus-visible:ring-ring/50"
+          className="relative mt-0.5 mb-2.5 min-h-8 rounded-md border border-dashed border-target bg-target-subtle px-3 text-[0.8125rem] text-target outline-none after:absolute after:-inset-2 focus-visible:ring-[3px] focus-visible:ring-ring/50"
           aria-label={t('notebook:uncoverWord', { word: entry.query })}
           onClick={onReveal}
         >

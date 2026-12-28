@@ -19,7 +19,7 @@ export function WaitWords({ request, className }: { request: PageRequest; classN
             <dt lang={request.from} className="text-sm text-muted-foreground">
               {word}
             </dt>
-            <dd lang={request.to} className="font-mono">
+            <dd lang={request.to} className="font-mono font-medium text-target">
               {answer}
             </dd>
           </div>

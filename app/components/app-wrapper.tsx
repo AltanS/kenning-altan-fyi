@@ -7,6 +7,7 @@ import { AvatarMenuLater } from '#app/components/avatar-menu-later';
 import { late } from '#app/components/late';
 import { APP_NAME } from '#app/lib/app-name';
 import { KenningMark } from '#app/components/kenning-mark';
+import { LearningContextPill, LearningLangPill, LearningLangProvider } from '#app/components/learning-lang-switcher';
 import { routeTitle } from '#app/lib/route-title';
 import { hasTabBar } from '#app/lib/shell/contract';
 import { cn } from '#app/lib/utils';
@@ -105,16 +106,18 @@ export default function AppWrapper({
   children: React.ReactNode;
 }) {
   return (
-    <SidebarProvider>
-      <AppSidebar />
-      {/* `min-w-0`: as a flex item beside the sidebar, `main` would otherwise grow to the
-          min-content width of a wide table and push the page sideways. */}
-      <SidebarInset className="min-w-0">
-        <InnerContent title={title} backTo={backTo}>
-          {children}
-        </InnerContent>
-      </SidebarInset>
-    </SidebarProvider>
+    <LearningLangProvider>
+      <SidebarProvider>
+        <AppSidebar />
+        {/* `min-w-0`: as a flex item beside the sidebar, `main` would otherwise grow to the
+            min-content width of a wide table and push the page sideways. */}
+        <SidebarInset className="min-w-0">
+          <InnerContent title={title} backTo={backTo}>
+            {children}
+          </InnerContent>
+        </SidebarInset>
+      </SidebarProvider>
+    </LearningLangProvider>
   );
 }
 
@@ -177,22 +180,23 @@ function InnerContent({ title, backTo, children }: { title?: string; backTo?: st
           <SidebarTrigger className="-ml-1 hidden md:inline-flex pointer-coarse:size-11" />
           <Separator orientation="vertical" className="mr-2 hidden h-4 md:block" />
           <NavDrawer />
-          <div className="flex flex-1 items-center justify-between">
-            {/* THE TITLE IS THE ONLY THING IN THIS CELL NOW. It shared a
-                two-line column with a mobile wordmark eyebrow, and had a
-                separate mark-link home to the left of that column. Both are
-                gone: the drawer trigger beside this cell draws the mark, and
-                the bottom nav's first tab is the way home, so the header spends
-                one line on the one thing that changes per screen. `min-w-0` is
-                what lets the `truncate` below act, since a flex item does not
-                shrink below its content width without it. */}
-            <div className="flex min-w-0 flex-1 items-center">
+          <div className="flex min-w-0 flex-1 items-center justify-between gap-2">
+            {/* THE TITLE, AND WHAT IS LEARNED HERE. The title is the one thing
+                that changes per screen, so it gives way last: `min-w-0` is what
+                lets its `truncate` act, since a flex item does not shrink below
+                its content width without it. The language beside it is a line to
+                read. It is changed in the sidebar, which is on screen here. */}
+            <div className="flex min-w-0 flex-1 items-center gap-3">
               {/* `truncate`, because a long title would otherwise wrap the
                   header to a second line on a narrow phone. */}
               <h1 className="truncate font-display text-lg font-semibold leading-tight tracking-tight md:text-xl">
                 {title ?? handleTitle ?? activeLabel ?? APP_NAME}
               </h1>
+              <LearningContextPill className="hidden shrink-0 md:inline-flex" />
             </div>
+            {/* A phone has no sidebar, so there the language is changed here. Not
+                in a session or a talk: the change would start another one. */}
+            {isAboveTabBar && <LearningLangPill className="md:hidden" />}
             {/* THE ACCOUNT AND THE DEVICE, IN ONE CONTROL. This cell used to
                 hold the reader's address beside the theme button, under a
                 `min-w-0` and a 40% width cap: an address is a long, variable

@@ -16,6 +16,7 @@ import { cn } from '#app/lib/utils';
 import { Link } from '#app/components/link';
 import { APP_NAME } from '#app/lib/app-name';
 import { KenningMark } from '#app/components/kenning-mark';
+import { LearningLangPill, LearningLangSwitcher } from '#app/components/learning-lang-switcher';
 import { useInstallPrompt } from '#app/hooks/use-install-prompt';
 import { useMe } from '#app/hooks/use-me';
 import { TABS, tabOf, type TabId } from '#app/lib/shell/contract';
@@ -212,13 +213,36 @@ const TOUCH_ROW =
   'pointer-coarse:h-11 pointer-coarse:group-data-[collapsible=icon]:size-11! pointer-coarse:group-data-[collapsible=icon]:p-3.5!';
 const TOUCH_GROUP = 'pointer-coarse:group-data-[collapsible=icon]:px-px';
 
+/** The active row is a card on the paper of the sidebar. A ring, and no border, so its icon stays in the middle of the rail. */
+const ROW = cn(
+  TOUCH_ROW,
+  'h-9 data-[active=true]:font-semibold data-[active=true]:shadow-xs data-[active=true]:ring-1 data-[active=true]:ring-sidebar-border data-[active=true]:focus-visible:ring-2 data-[active=true]:focus-visible:ring-sidebar-ring',
+);
+
+/** What is learned now, under the name of the app. The collapsed rail has room for its code only. */
+function LearningNow() {
+  const { state } = useSidebar();
+  if (state === 'collapsed') {
+    return (
+      <div className="flex shrink-0 justify-center pt-3">
+        <LearningLangPill isRail />
+      </div>
+    );
+  }
+  return (
+    <div className="shrink-0 overflow-hidden p-2 pt-3">
+      <LearningLangSwitcher />
+    </div>
+  );
+}
+
 /** One sidebar row, shared by the primary group and the footer group. */
 function NavigationRow({ item, isActive }: { item: NavigationItem; isActive: boolean }) {
   const { t } = useTranslation();
 
   return (
     <SidebarMenuItem>
-      <SidebarMenuButton asChild isActive={isActive} className={TOUCH_ROW}>
+      <SidebarMenuButton asChild isActive={isActive} className={ROW}>
         <Link to={item.to}>
           <item.icon />
           <span>{t(item.labelKey)}</span>
@@ -244,7 +268,7 @@ function InstallRow() {
 
   return (
     <SidebarMenuItem>
-      <SidebarMenuButton onClick={offer.install} className={TOUCH_ROW}>
+      <SidebarMenuButton onClick={offer.install} className={ROW}>
         <installNavigationAction.icon />
         <span>{t(installNavigationAction.labelKey)}</span>
       </SidebarMenuButton>
@@ -273,10 +297,11 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
           up the two rules sit at the same height and meet in the middle of the
           screen, so an untinted one here would show as a colour break. */}
       <SidebarHeader className="h-16 border-b border-brand-ink/20 px-0">
-        <div className="flex h-full items-center">
+        <div className="flex h-full items-center group-data-[collapsible=icon]:justify-center">
           <Logo />
         </div>
       </SidebarHeader>
+      <LearningNow />
       <SidebarContent>
         <SidebarGroup className={TOUCH_GROUP}>
           <SidebarGroupLabel>{t('nav.groupLabel')}</SidebarGroupLabel>

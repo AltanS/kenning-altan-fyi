@@ -60,7 +60,7 @@ export function DeviceSection({ packs, readStorage }: { packs: Packs | null; rea
   const { t } = useTranslation(['settings', 'check']);
   const reader = useReaderLanguages();
   return (
-    <SettingsSection id="device" title={t('device')} hint={t('deviceBody')}>
+    <SettingsSection id="device" title={t('device')} hint={t('deviceBody')} className="lg:col-span-2">
       <SettingsGroup>
         {packs === null || !reader.isKnown ? <PacksPlace reader={reader} /> : <PackRows packs={packs} reader={reader} />}
         <DictionaryRow />

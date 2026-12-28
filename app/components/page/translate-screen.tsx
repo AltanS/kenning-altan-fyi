@@ -11,8 +11,10 @@ import { useLocation, useNavigate } from 'react-router';
 import { late } from '#app/components/late';
 import { Link } from '#app/components/link';
 import { FirstExample, FirstHeading } from '#app/components/page/first-visit';
+import { PageLanguageBar } from '#app/components/page/language-bar';
+import { learningPair } from '#app/components/page/learning-pair';
 import { TranslateBox } from '#app/components/page/translate-box';
-import { TranslateFrame } from '#app/components/page/translate-frame';
+import { AnswerPlace, DESK, TranslateFrame } from '#app/components/page/translate-frame';
 import { useAttempt } from '#app/components/page/use-attempt';
 import { useEngineStatus } from '#app/components/page/use-engine-status';
 import { useLexicon } from '#app/components/page/use-lexicon';
@@ -72,9 +74,10 @@ function useKept(ui: Lang): Kept | null {
         store.rows.notes.list(),
         hasTappedWord(store),
       ]);
-      const first = firstPair(ui);
-      const pair = from === undefined || to === undefined || from === to ? first : { from, to };
       const active = me?.kind === 'person' ? me.activeLang : null;
+      // Until the reader picks a pair, the box goes into the language that they learn.
+      const first = active === null ? firstPair(ui) : learningPair({ lang: active, ui, from: null });
+      const pair = from === undefined || to === undefined || from === to ? first : { from, to };
       return { pair, active, entries, notes: notesByEntry(notes), hasTapped };
     }, [store, ui]),
     atStart,
@@ -90,7 +93,7 @@ function WrittenPage({ kept, shownId, ui }: { kept: Kept; shownId: string | null
   const { entries, notes, active } = kept;
   // The entry that is open above is not written twice on one screen.
   const days = newestDays(byDay(entries.filter((entry) => entry.id !== shownId)), SHOWN);
-  if (days.length === 0) return <p className="border-t py-3 text-sm text-muted-foreground">{t('emptyPage')}</p>;
+  if (days.length === 0) return <p className="text-sm text-muted-foreground">{t('emptyPage')}</p>;
   // Each day brings its own room above, so the gap of the column is taken back.
   return (
     <div className="-mt-4">
@@ -120,6 +123,7 @@ interface PageProps {
 }
 
 function Page({ kept, ui, list }: PageProps) {
+  const { t } = useTranslation('translate');
   const store = useStore();
   const attempt = useAttempt();
   const services = usePageServices();
@@ -136,6 +140,14 @@ function Page({ kept, ui, list }: PageProps) {
   const [isReading, setIsReading] = useState(false);
   /** The address whose text is on the screen already. */
   const shownHash = useRef<string | null>(null);
+
+  /** The learned language that the box has followed so far. */
+  const [followed, setFollowed] = useState(kept.active);
+  // It was changed in the sidebar while this screen is open. A text in the box keeps its pair until the box is empty.
+  if (kept.active !== followed && text.trim() === '') {
+    setFollowed(kept.active);
+    if (kept.active !== null) setPair(learningPair({ lang: kept.active, ui, from: pair.from }));
+  }
 
   const detected = pair.from === 'detect' ? detectedLanguage({ text, ui, lexicon, detect }) : null;
   const direction = directionOf(pair, detected ?? ui, ui);
@@ -183,6 +195,8 @@ function Page({ kept, ui, list }: PageProps) {
 
   const changePair = (next: Pair): void => {
     setPair(next);
+    // A pair that the reader picks here counts more than an earlier change of the learned language.
+    setFollowed(kept.active);
     attempt('keep-pair', async () => {
       await Promise.all([store.kv.set('sourceLanguage', next.from), store.kv.set('targetLanguage', next.to)]);
     });
@@ -228,43 +242,44 @@ function Page({ kept, ui, list }: PageProps) {
   const isSignedIn = hint !== null && hint.pause === undefined;
   const isQuiet = drawn.step === 'idle';
   return (
-    <div className="mx-auto flex w-full max-w-2xl flex-col gap-4">
+    <div className="mx-auto flex w-full max-w-6xl flex-col gap-5">
       {isFirst && isQuiet && <FirstHeading isSignedIn={isSignedIn} />}
-      <TranslateBox
-        text={text}
-        pair={pair}
-        detected={detected}
-        direction={direction}
-        ui={ui}
-        cost={cost}
-        busy={
-          isReading ? 'working'
-          : drawn.step === 'working' || busy === 'getting' ?
-            busy
-          : null
-        }
-        onText={setText}
-        onPair={changePair}
-        onSubmit={() => {
-          if (request !== null && busy === null && !isReading) submit(request);
-        }}
-      />
-      <output className="sr-only" lang={spoken?.lang}>
-        {spoken?.text}
-      </output>
-      <RunView
-        state={drawn}
-        ui={ui}
-        active={kept.active}
-        hasTapped={kept.hasTapped}
-        onAgain={again}
-        onCancel={run.cancel}
-        onImprove={run.improve}
-      />
+      <div className={DESK}>
+        <PageLanguageBar pair={pair} detected={detected} ui={ui} onChange={changePair} />
+        <TranslateBox
+          text={text}
+          pair={pair}
+          detected={detected}
+          direction={direction}
+          cost={cost}
+          busy={
+            isReading ? 'working'
+            : drawn.step === 'working' || busy === 'getting' ?
+              busy
+            : null
+          }
+          onText={setText}
+          onSubmit={() => {
+            if (request !== null && busy === null && !isReading) submit(request);
+          }}
+        />
+        <output className="sr-only" lang={spoken?.lang}>
+          {spoken?.text}
+        </output>
+        {isQuiet && isFirst && <FirstExample ui={ui} />}
+        {isQuiet && !isFirst && <AnswerPlace>{t('answerPlace')}</AnswerPlace>}
+        <RunView
+          state={drawn}
+          ui={ui}
+          active={kept.active}
+          hasTapped={kept.hasTapped}
+          onAgain={again}
+          onCancel={run.cancel}
+          onImprove={run.improve}
+        />
+      </div>
       {isQuiet && !isFirst && <PracticeStrip />}
-      {isFirst && isQuiet ?
-        <FirstExample ui={ui} />
-      : <WrittenPage kept={kept} shownId={entryIdOf(drawn)} ui={ui} />}
+      <WrittenPage kept={kept} shownId={entryIdOf(drawn)} ui={ui} />
     </div>
   );
 }

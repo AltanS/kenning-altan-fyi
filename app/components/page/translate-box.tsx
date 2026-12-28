@@ -2,7 +2,6 @@ import { useEffect, useId, useRef, type KeyboardEvent, type RefObject } from 're
 import { useTranslation } from 'react-i18next';
 
 import { CostLine } from '#app/components/page/cost-line';
-import { PageLanguageBar } from '#app/components/page/language-bar';
 import { Button } from '#app/components/ui/button';
 import type { EngineStatus } from '#app/lib/ai/contracts';
 import type { Lang } from '#app/lib/lang';
@@ -14,12 +13,10 @@ export interface TranslateBoxProps {
   detected: Lang | null;
   /** The direction the next tap goes. */
   direction: Direction;
-  ui: Lang;
   cost: EngineStatus | null;
   /** 'working' translates, 'getting' downloads. In both the button waits. */
   busy: 'working' | 'getting' | null;
   onText: (text: string) => void;
-  onPair: (pair: Pair) => void;
   onSubmit: () => void;
 }
 
@@ -40,8 +37,9 @@ function useSlashFocus(field: RefObject<HTMLTextAreaElement | null>): void {
   }, [field]);
 }
 
+/** What the reader types. On a wide screen it is the left half of the desk, and it keeps its height beside a long answer. */
 export function TranslateBox(props: TranslateBoxProps) {
-  const { text, pair, detected, direction, ui, cost, busy, onText, onPair, onSubmit } = props;
+  const { text, pair, detected, direction, cost, busy, onText, onSubmit } = props;
   const { t } = useTranslation('translate');
   const field = useRef<HTMLTextAreaElement>(null);
   const id = useId();
@@ -68,36 +66,34 @@ export function TranslateBox(props: TranslateBoxProps) {
   return (
     <form
       noValidate
-      className="flex flex-col gap-4"
+      className="flex min-w-0 flex-col rounded-2xl border bg-card p-5 lg:self-start text-card-foreground shadow-sm has-[textarea:focus-visible]:border-ring has-[textarea:focus-visible]:ring-[3px] has-[textarea:focus-visible]:ring-ring/50"
       onSubmit={(event) => {
         event.preventDefault();
         submit();
       }}
     >
-      <PageLanguageBar pair={pair} detected={detected} ui={ui} onChange={onPair} />
-      <div className="rounded-2xl border bg-card p-5 text-card-foreground shadow-sm has-[textarea:focus-visible]:border-ring has-[textarea:focus-visible]:ring-[3px] has-[textarea:focus-visible]:ring-ring/50">
-        <textarea
-          ref={field}
-          id={id}
-          rows={2}
-          value={text}
-          lang={pair.from === 'detect' ? (detected ?? undefined) : pair.from}
-          aria-label={t('fieldLabel')}
-          aria-describedby={costId}
-          placeholder={t('placeholder')}
-          enterKeyHint="go"
-          autoComplete="off"
-          className="block field-sizing-content max-h-56 min-h-[3.6rem] w-full resize-none bg-transparent text-lg leading-relaxed outline-none placeholder:text-muted-foreground"
-          onChange={(event) => onText(event.target.value)}
-          onKeyDown={onKey}
-        />
-        <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <CostLine id={costId} direction={direction} cost={cost} />
-          <Button type="submit" className="h-11 px-4" pending={busy === 'working'} disabled={busy === 'getting'}>
-            {busy === 'working' && t('submitting')}
-            {busy !== 'working' && t(cost === null ? 'submit' : 'submitFirst')}
-          </Button>
-        </div>
+      {/* High enough on the desk for a few lines, so a longer text does not push the button down at once. */}
+      <textarea
+        ref={field}
+        id={id}
+        rows={2}
+        value={text}
+        lang={pair.from === 'detect' ? (detected ?? undefined) : pair.from}
+        aria-label={t('fieldLabel')}
+        aria-describedby={costId}
+        placeholder={t('placeholder')}
+        enterKeyHint="go"
+        autoComplete="off"
+        className="block field-sizing-content max-h-56 min-h-[3.6rem] w-full resize-none bg-transparent text-lg leading-relaxed outline-none placeholder:text-muted-foreground lg:min-h-48"
+        onChange={(event) => onText(event.target.value)}
+        onKeyDown={onKey}
+      />
+      <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <CostLine id={costId} direction={direction} cost={cost} />
+        <Button type="submit" className="h-11 px-5" pending={busy === 'working'} disabled={busy === 'getting'}>
+          {busy === 'working' && t('submitting')}
+          {busy !== 'working' && t(cost === null ? 'submit' : 'submitFirst')}
+        </Button>
       </div>
     </form>
   );

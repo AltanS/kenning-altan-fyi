@@ -37,6 +37,7 @@
   "addNote": "Add a note",
   "noteSaved": "Note saved.",
   "answer": "Translation",
+  "answerPlace": "The translation appears here",
   "downloadedPercent": "{{n}} percent",
   "metered": "Your device says that this connection is limited. The download counts against it.",
   "needsTap": "{{pair}} is not on this device yet. The button above gets it.",

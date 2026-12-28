@@ -6,8 +6,8 @@ export function WaitingLines({ label, isPulsing = true }: { label: string; isPul
     <div aria-busy="true">
       <span className="sr-only">{label}</span>
       {['w-3/5', 'w-4/5', 'w-2/5'].map((width) => (
-        <div key={width} className="h-11 border-b pt-4.5">
-          <div className={cn('h-2.75 rounded-sm bg-accent', width, isPulsing && 'motion-safe:animate-pulse')} />
+        <div key={width} className="h-11 border-b border-target-border/60 pt-4.5">
+          <div className={cn('h-2.75 rounded-sm bg-target/15', width, isPulsing && 'motion-safe:animate-pulse')} />
         </div>
       ))}
     </div>

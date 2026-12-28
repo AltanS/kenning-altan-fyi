@@ -14,6 +14,12 @@
     "notebook": "Heft",
     "sources": "Quellen"
   },
+  "learning": {
+    "now": "Ich lerne",
+    "choose": "Wähle eine Sprache",
+    "context": "Du lernst {{language}}",
+    "explained": "Erklärungen auf {{language}}"
+  },
   "common": {
     "cancel": "Abbrechen",
     "close": "Schließen",

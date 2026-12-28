@@ -1,5 +1,7 @@
 import { useTranslation } from 'react-i18next';
 
+import { TARGET_PANE } from '#app/components/page/answer-card';
+import { WithNoteSlot } from '#app/components/page/note-slot';
 import { StudyLine } from '#app/components/page/study-line';
 import type { Lang } from '#app/lib/lang';
 
@@ -7,7 +9,7 @@ import type { Lang } from '#app/lib/lang';
 export function FirstHeading({ isSignedIn }: { isSignedIn: boolean }) {
   const { t } = useTranslation('translate');
   return (
-    <div className="py-1">
+    <div className="max-w-2xl py-1">
       <h2 className="font-display text-[1.75rem] leading-[1.15] font-semibold tracking-[-0.02em]">
         {t('firstHeading')}
       </h2>
@@ -23,16 +25,15 @@ export function FirstExample({ ui }: { ui: Lang }) {
   const { t } = useTranslation('translate');
   const source = t('example.source');
   return (
-    <section className="mt-3">
-      <h2 className="pb-2 text-sm font-semibold">{t('exampleLabel')}</h2>
-      <div className="border-t pt-3 pb-4">
-        <p lang={ui} className="text-[1.0625rem]">
+    <WithNoteSlot>
+      <section className={TARGET_PANE}>
+        <h2 className="text-sm font-semibold">{t('exampleLabel')}</h2>
+        <p lang={ui} className="mt-3 text-[1.0625rem]">
           {source}
         </p>
         {/* Nobody looked this up, so its words do not go into practice by themselves. A star still puts one there. */}
         <StudyLine text={EXAMPLE} lang="tr" into={ui} gloss={source} entryId={null} goesIntoPractice={false} />
-      </div>
-      <p className="pt-3 text-sm text-muted-foreground">{t('emptyPage')}</p>
-    </section>
+      </section>
+    </WithNoteSlot>
   );
 }

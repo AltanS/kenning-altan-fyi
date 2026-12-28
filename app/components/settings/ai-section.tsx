@@ -28,7 +28,7 @@ import { stepAgain, useSteps, type Steps } from './use-steps';
 export function AiSection({ ai }: { ai: AiServices | null }) {
   const { t } = useTranslation('ai');
   return (
-    <SettingsSection id="ai" title={t('title')}>
+    <SettingsSection id="ai" title={t('title')} className="lg:col-span-2">
       {ai !== null && <Loaded ai={ai} />}
     </SettingsSection>
   );

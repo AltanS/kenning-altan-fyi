@@ -11,11 +11,14 @@ import { Sheet, SheetContent, SheetTitle } from '#app/components/ui/sheet';
 import { cn } from '#app/lib/utils';
 import type { Option } from './row';
 
-/** Something needs the learner. The sign says so without the colour. */
-export function Warn({ children, isAlert = false }: { children: ReactNode; isAlert?: boolean }) {
+/** Something needs the learner. The sign and the broken line say so without the colour. `isCompact` is for a row of a list. */
+export function Warn({ children, isAlert = false, isCompact = false }: { children: ReactNode; isAlert?: boolean; isCompact?: boolean }) {
   return (
-    <p role={isAlert ? 'alert' : undefined} className="flex items-start gap-2 text-sm">
-      <TriangleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-warning" />
+    <p
+      role={isAlert ? 'alert' : undefined}
+      className={cn('flex items-start gap-2 rounded-lg border border-dashed border-miss-border bg-miss-subtle text-sm text-foreground', isCompact ? 'w-fit max-w-full px-2 py-1' : 'px-3 py-2')}
+    >
+      <TriangleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-miss" />
       <span className="min-w-0">{children}</span>
     </p>
   );
@@ -24,8 +27,8 @@ export function Warn({ children, isAlert = false }: { children: ReactNode; isAle
 /** Something has worked. A screen reader says it by itself. */
 export function Done({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <output className={cn('flex items-center gap-2 text-sm', className)}>
-      <Check aria-hidden="true" className="size-4 shrink-0 text-success" />
+    <output className={cn('flex items-center gap-2 text-sm text-success', className)}>
+      <Check aria-hidden="true" className="size-4 shrink-0" />
       <span className="min-w-0">{children}</span>
     </output>
   );
@@ -46,14 +49,14 @@ export function BackRow({ label, onBack }: { label?: string; onBack: () => void 
   );
 }
 
-/** A ruled row that opens the next step. It looks as RowLink does, and it is no link. */
+/** A card that opens the next step. It is no link. */
 export function StepRow({ title, note, className, onOpen }: { title: string; note: string; className?: string; onOpen: () => void }) {
   return (
     <button
       type="button"
       onClick={onOpen}
       className={cn(
-        'group -mt-px grid min-h-14 w-full cursor-pointer grid-cols-[1fr_auto] items-center gap-x-4 gap-y-0.5 border-y py-3.5 text-left outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50',
+        'group mt-2 grid min-h-14 w-full cursor-pointer grid-cols-[1fr_auto] items-center gap-x-4 gap-y-0.5 rounded-xl border bg-card p-4 text-left shadow-xs outline-none hover:bg-surface-subtle focus-visible:ring-[3px] focus-visible:ring-ring/50',
         className,
       )}
     >
@@ -75,7 +78,12 @@ export interface RadioRowProps {
 
 export function RadioRow({ group, title, lines, isOn, onPick }: RadioRowProps) {
   return (
-    <label className="grid min-h-11 cursor-pointer grid-cols-[1.25rem_1fr] gap-x-2.5 border-b py-3">
+    <label
+      className={cn(
+        'mt-2 grid min-h-11 cursor-pointer grid-cols-[1.25rem_1fr] gap-x-2.5 rounded-lg border p-3 shadow-xs',
+        isOn ? 'border-target bg-target-subtle' : 'bg-card',
+      )}
+    >
       <input type="radio" name={group} checked={isOn} onChange={onPick} className="mt-0.75 size-4.5 accent-primary" />
       <span className="min-w-0">
         <span className={cn('block wrap-anywhere', isOn && 'font-medium')}>{title}</span>
@@ -177,7 +185,7 @@ export function Bar({ done, total, label }: { done: number; total: number; label
       aria-label={label}
       value={done}
       max={total}
-      className="mt-2 block h-1.5 w-full appearance-none overflow-hidden rounded-full border-0 bg-accent [&::-moz-progress-bar]:bg-brand-ink [&::-webkit-progress-bar]:bg-accent [&::-webkit-progress-value]:bg-brand-ink"
+      className="mt-2 block h-1.5 w-full appearance-none overflow-hidden rounded-full border-0 bg-accent [&::-moz-progress-bar]:bg-target [&::-webkit-progress-bar]:bg-accent [&::-webkit-progress-value]:bg-target"
     />
   );
 }

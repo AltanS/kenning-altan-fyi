@@ -18,7 +18,7 @@ export interface DayListProps {
   onReveal?: (id: string) => void;
 }
 
-/** The written page: a day, then its lookups as ruled rows. */
+/** The written page: a day, then its lookups as cards. */
 export function DayList({ days, others, notes, today, ui, active, covers, onReveal }: DayListProps) {
   const { t, i18n } = useTranslation('translate');
   return days.map(({ day, entries }) => {
@@ -30,19 +30,21 @@ export function DayList({ days, others, notes, today, ui, active, covers, onReve
           {name === null ? date : t(name)}
           {name !== null && <span className="text-xs font-normal text-muted-foreground">{date}</span>}
         </h2>
-        {entries.map((entry) => (
-          <EntryRow
-            key={entry.id}
-            entry={entry}
-            note={notes.get(entry.id) ?? null}
-            otherDay={others.get(entry.id) ?? null}
-            today={today}
-            ui={ui}
-            active={active}
-            isCovered={covers?.(entry.id) ?? false}
-            onReveal={() => onReveal?.(entry.id)}
-          />
-        ))}
+        <div className="grid grid-cols-1 items-start gap-3 lg:grid-cols-2">
+          {entries.map((entry) => (
+            <EntryRow
+              key={entry.id}
+              entry={entry}
+              note={notes.get(entry.id) ?? null}
+              otherDay={others.get(entry.id) ?? null}
+              today={today}
+              ui={ui}
+              active={active}
+              isCovered={covers?.(entry.id) ?? false}
+              onReveal={() => onReveal?.(entry.id)}
+            />
+          ))}
+        </div>
       </section>
     );
   });

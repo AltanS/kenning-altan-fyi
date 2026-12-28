@@ -5,13 +5,14 @@ import { useNavigate } from 'react-router';
 
 import { ExplanationBody } from '#app/components/explanation-body';
 import { Link } from '#app/components/link';
+import { HINT_BOX } from '#app/components/model/hint-box';
 import { QuietButton } from '#app/components/model/quiet-button';
 import { RoomSections } from '#app/components/rooms/room-sections';
 import type { Stored } from '#app/lib/store/ports';
 import { useLive, useStore } from '#app/lib/store/use-live';
 import { EmptyPage } from './empty-page';
 import { deleteDocument } from './delete-document';
-import { NoteKind } from './note-kind';
+import { ModelSign, NoteKind } from './note-kind';
 import { isFromBeforeTheUpdate, isNoteDocument, noteHead, parseNoteBody, type NoteDocumentRow } from './notes-model';
 import { SentenceNotesView } from './sentence-notes-view';
 import { TutorNoteView } from './tutor-note-view';
@@ -21,7 +22,15 @@ import { runUndoable } from './undo-toast';
 function NoteDocument({ doc }: { doc: NoteDocumentRow }) {
   const { t } = useTranslation('notebook');
   const body = parseNoteBody(doc);
-  if (body.kind === 'explanation') return <ExplanationBody answer={body.answer} from={doc.from ?? 'en'} to={doc.to ?? 'en'} variant="page" />;
+  if (body.kind === 'explanation') {
+    return (
+      <div className={HINT_BOX}>
+        <div className="max-w-[65ch]">
+          <ExplanationBody answer={body.answer} from={doc.from ?? 'en'} to={doc.to ?? 'en'} variant="page" />
+        </div>
+      </div>
+    );
+  }
   if (body.kind === 'sentence-notes') return <SentenceNotesView notes={body.notes} />;
   if (body.kind === 'tutor-note') return <TutorNoteView note={body.note} explain={doc.to ?? 'en'} />;
   if (body.kind === 'unanswered') return <p>{t('noAnswer')}</p>;
@@ -48,8 +57,11 @@ function NoteTitle({ doc }: { doc: NoteDocumentRow }) {
   const isShownBelow = doc.kind === 'sentence-notes' || head.kindKey === 'tutor:page.kindBetter';
   return (
     <header>
-      <p className="text-xs text-muted-foreground">
-        <NoteKind head={head} at={doc.at} />
+      <p className="mb-1 flex items-start gap-1.5 text-xs text-muted-foreground">
+        <ModelSign />
+        <span className="min-w-0 self-center wrap-anywhere">
+          <NoteKind head={head} at={doc.at} />
+        </span>
       </p>
       {head.title !== '' && (
         <h2 lang={head.titleLang ?? undefined} className={isShownBelow ? 'sr-only' : 'text-xl leading-snug font-semibold tracking-tight wrap-anywhere'}>
@@ -80,14 +92,14 @@ export function NoteScreen({ id }: { id: string }) {
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-2xl flex-col gap-4">
+    <div className="mx-auto flex w-full max-w-5xl flex-col gap-5">
       <Link to="/notes" className="inline-flex min-h-11 items-center gap-2 self-start text-sm underline underline-offset-4">
         <ArrowLeft className="size-4" aria-hidden="true" />
         {t('backToNotes')}
       </Link>
       {doc === null && <EmptyPage title={t('noteMissingTitle')} body={t('noteMissingBody')} />}
       {doc !== null && doc !== undefined && (
-        <article className="flex flex-col gap-4">
+        <article className="flex w-full flex-col gap-4 rounded-2xl border bg-card p-5 shadow-sm sm:p-6">
           <NoteTitle doc={doc} />
           <NoteDocument doc={doc} />
           {isFromBeforeTheUpdate(doc.id) && <p className="text-xs text-muted-foreground">{t('olderAnswer')}</p>}

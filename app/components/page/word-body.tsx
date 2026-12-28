@@ -158,7 +158,7 @@ export function WordBody(props: WordBodyProps) {
   return (
     <>
       <Listed {...props} />
-      <Forms forms={forms} lang={lang} />
+      <Forms forms={forms} lang={lang} className="mt-3" />
       <OwnSource className="mt-3" />
       {device !== null && <DeviceLayer layer={device} into={into} className="mt-4 border-t pt-4" />}
       {guess !== null && <GuessLayer layer={guess} into={into} className="mt-4 border-t pt-4" />}

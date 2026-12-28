@@ -10,7 +10,6 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '#
 import { Switch } from '#app/components/ui/switch';
 import { writeFragment } from '#app/lib/shell/contract';
 import { useLive, useStore } from '#app/lib/store/use-live';
-import { cn } from '#app/lib/utils';
 import { EmptyPage } from './empty-page';
 import { filterFragment, readFilterFragment } from './list-address';
 import { ListBar } from './list-bar';
@@ -64,7 +63,7 @@ export function SavedScreen() {
   if (page === null) {
     // The switch stands where it will stand, so the answer moves nothing.
     return (
-      <div className="mx-auto flex w-full max-w-2xl flex-col gap-4" aria-busy="true">
+      <div className="mx-auto flex w-full max-w-5xl flex-col gap-5" aria-busy="true">
         <NotebookViews current="saved" />
       </div>
     );
@@ -86,7 +85,7 @@ export function SavedScreen() {
   };
 
   return (
-    <div className="mx-auto flex w-full max-w-2xl flex-col gap-4">
+    <div className="mx-auto flex w-full max-w-5xl flex-col gap-5">
       <NotebookViews current="saved" />
       {words.length === 0 && lists.length === 0 ? (
         <EmptyPage title={t('savedEmptyTitle')} body={t('savedEmptyBody')}>
@@ -125,7 +124,7 @@ export function SavedScreen() {
               </SelectContent>
             </Select>
           </div>
-          <ul className={cn(shown.length > 0 && 'border-t')}>
+          <ul className="grid grid-cols-1 items-start gap-3 lg:grid-cols-2">
             {shown.map((word) => (
               <SavedWordEntry
                 key={word.key}

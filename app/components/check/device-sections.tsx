@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
-import { Check } from 'lucide-react';
+import { X } from 'lucide-react';
 
+import { StatusPill } from '#app/components/page/status-pill';
 import { SettingsGroup, SettingsRow, SettingsSection } from '#app/components/settings/row';
 import type { Capability } from '#app/lib/ai/contracts';
 import { useLabels } from './labels';
@@ -24,7 +25,12 @@ export function ModelSection({ capability }: { capability: Read<Capability> }) {
         {capability === undefined || capability === null ?
           <Unread value={capability} />
         : <SettingsRow label={t(canRun ? 'model.yes' : 'model.no')} hint={t(`model.why.${capability.reason}`)}>
-            {canRun && <Check aria-hidden="true" className="size-4 text-success" />}
+            {canRun ?
+              <StatusPill tone="ready">{t('pairs.state.ready')}</StatusPill>
+            : <StatusPill tone="problem" icon={X}>
+                {t('pairs.state.none')}
+              </StatusPill>
+            }
           </SettingsRow>
         }
       </SettingsGroup>

@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { AskSlot } from '#app/components/model/ask-slot';
-import { AnswerCard } from '#app/components/page/answer-card';
+import { AnswerCard, MoreCard } from '#app/components/page/answer-card';
 import { PracticeFoot } from '#app/components/page/practice-foot';
 import { StandingNote } from '#app/components/page/standing-note';
 import { useAttempt } from '#app/components/page/use-attempt';
@@ -58,13 +58,17 @@ export function WordCard({ answer, lexicon, word: first, entryId, studied }: Wor
   };
 
   return (
-    <AnswerCard label={t('answer')}>
-      <div className="-mt-2">
-        <WordBody answer={answer} lexicon={lexicon} studied={studied} word={word} entryId={entryId} onPick={pick} />
-      </div>
-      <StandingNote entryId={entryId} />
-      {word !== null && <PracticeFoot word={word} className="mt-4" />}
-      <AskSlot anchor={askedWord(answer, word)} />
-    </AnswerCard>
+    <>
+      <AnswerCard label={t('answer')}>
+        <div className="-mt-2">
+          <WordBody answer={answer} lexicon={lexicon} studied={studied} word={word} entryId={entryId} onPick={pick} />
+        </div>
+        {word !== null && <PracticeFoot word={word} className="mt-4 border-target-border/60" />}
+      </AnswerCard>
+      <MoreCard>
+        <StandingNote entryId={entryId} />
+        <AskSlot anchor={askedWord(answer, word)} />
+      </MoreCard>
+    </>
   );
 }

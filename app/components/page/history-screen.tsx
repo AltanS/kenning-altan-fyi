@@ -80,10 +80,10 @@ export function HistoryScreen() {
     return byDay((kept?.entries ?? []).filter((entry) => matchesEntry(entry, { search, note: noteOf(entry.id) })));
   }, [kept, search]);
 
-  if (kept === null) return <div className="mx-auto w-full max-w-2xl" aria-busy="true" />;
+  if (kept === null) return <div className="mx-auto flex w-full max-w-5xl flex-col gap-5" aria-busy="true" />;
   if (kept.entries.length === 0) {
     return (
-      <div className="mx-auto flex w-full max-w-2xl flex-col gap-4">
+      <div className="mx-auto flex w-full max-w-5xl flex-col gap-5">
         <NotebookViews current="byDay" />
         <EmptyPage title={t('historyEmptyTitle')} body={t('historyEmptyBody')}>
           <Button asChild className="h-11">
@@ -99,11 +99,11 @@ export function HistoryScreen() {
     await Promise.all(kept.entries.map((entry) => store.rows.history.remove(entry.id)));
   };
   return (
-    <div className="mx-auto flex w-full max-w-2xl flex-col gap-4">
+    <div className="mx-auto flex w-full max-w-5xl flex-col gap-5">
       <NotebookViews current="byDay" />
-      <div>
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-5">
         <SearchField value={search} onSearch={setSearch} />
-        <div className="mt-2 flex min-h-11 items-center gap-3">
+        <div className="flex min-h-11 items-center gap-3">
           <Switch
             id={coverId}
             checked={cover.isOn}
@@ -115,7 +115,7 @@ export function HistoryScreen() {
           </Label>
         </div>
       </div>
-      <div className="-mt-6">
+      <div className="-mt-7">
         <DayList
           days={days}
           others={others}

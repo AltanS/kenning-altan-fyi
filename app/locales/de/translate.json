@@ -37,6 +37,7 @@
   "addNote": "Notiz hinzufügen",
   "noteSaved": "Notiz gespeichert.",
   "answer": "Übersetzung",
+  "answerPlace": "Hier erscheint die Übersetzung",
   "downloadedPercent": "{{n}} Prozent",
   "metered": "Dein Gerät meldet eine begrenzte Verbindung. Der Download geht von deinem Datenvolumen ab.",
   "needsTap": "{{pair}} ist noch nicht auf diesem Gerät. Der Knopf oben lädt es.",

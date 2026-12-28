@@ -61,7 +61,7 @@ export function OpenWord(props: OpenWordProps) {
   const [round, setRound] = useState(0);
   const found = useFoundWord(props, round);
   return (
-    <div id={id} className="mt-1 rounded-lg bg-muted px-4 py-3 dark:**:border-foreground/20" aria-busy={found === null}>
+    <div id={id} className="mt-1 rounded-xl border bg-surface-subtle px-4 py-3" aria-busy={found === null}>
       {found === null && <p className="text-sm text-muted-foreground">{t('lookingUp')}</p>}
       {found !== null && <WordBody {...found} studied={studied} entryId={entryId} />}
       {found?.answer.layers.length === 0 && (

@@ -36,7 +36,7 @@ export function ModelOnItsWay({ arrival, onPause, onGoOn, onClose }: ModelOnItsW
         aria-label={t('ask.loadingBar')}
         value={doneBytes}
         max={totalBytes}
-        className="mt-2 block h-1.5 w-full appearance-none overflow-hidden rounded-full border-0 bg-accent [&::-moz-progress-bar]:bg-brand-ink [&::-webkit-progress-bar]:bg-accent [&::-webkit-progress-value]:bg-brand-ink"
+        className="mt-2 block h-1.5 w-full appearance-none overflow-hidden rounded-full border-0 bg-accent [&::-moz-progress-bar]:bg-target [&::-webkit-progress-bar]:bg-accent [&::-webkit-progress-value]:rounded-full [&::-webkit-progress-value]:bg-target"
       />
       <div className="flex flex-wrap gap-x-5">
         <QuietButton onClick={isPaused ? onGoOn : onPause}>
@@ -48,11 +48,11 @@ export function ModelOnItsWay({ arrival, onPause, onGoOn, onClose }: ModelOnItsW
   );
 }
 
-/** One quiet line under a written answer. After "Not now" it never comes back unasked. */
+/** One quiet line under a written answer, or alone where there is none. After "Not now" it never comes back unasked. */
 export function NoModelLine({ onSee, onRefuse }: { onSee: () => void; onRefuse?: () => void }) {
   const { t } = useTranslation('tutor');
   return (
-    <div className="mt-3 flex flex-wrap items-center gap-x-5 border-t pt-1">
+    <div className="mt-3 flex flex-wrap items-center gap-x-5 border-t pt-1 first:mt-0 first:border-t-0 first:pt-0">
       <p className="flex min-h-11 items-center gap-2 text-sm">
         <Cpu className="size-4 shrink-0" aria-hidden="true" />
         {t('ask.none')}

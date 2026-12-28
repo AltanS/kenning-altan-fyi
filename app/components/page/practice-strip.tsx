@@ -46,7 +46,7 @@ export function StripRow({ today, onHide }: { today: Today; onHide: () => void }
   const { t, i18n } = useTranslation('practice');
   const { title, minutes } = planHeadline({ today, uiLanguage: i18n.language, t });
   return (
-    <div className="flex flex-wrap items-center gap-x-3 border-y border-brand-ink py-3">
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-2xl border border-border-strong bg-card px-5 py-3 shadow-sm">
       <p className="min-w-0 grow">
         <b className="text-[1.0625rem] font-semibold tabular-nums">{title}</b>{' '}
         <span className="text-sm text-muted-foreground">{minutes}</span>

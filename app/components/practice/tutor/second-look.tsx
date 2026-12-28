@@ -4,12 +4,14 @@ import { Equal, EqualNot } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { AskNotice, AskProblem } from '#app/components/model/ask-problem';
+import { HINT_BOX } from '#app/components/model/hint-box';
 import { StillWriting, TutorText } from '#app/components/model/model-answer';
 import { ModelLine, type ModelWho } from '#app/components/model/model-line';
 import { QuietButton } from '#app/components/model/quiet-button';
 import { useTutorServices } from '#app/components/model/tutor-services';
 import type { ModelMark } from '#app/lib/ai/tutor/contracts';
 import type { Lang } from '#app/lib/lang';
+import { cn } from '#app/lib/utils';
 import type { SecondLook } from './use-second-look';
 
 interface LookAnswerProps {
@@ -55,7 +57,7 @@ export function SecondLookBox({ second, who, lang, ifYes, ifNo }: SecondLookBoxP
   const { look, ask, close } = second;
   if (look.step === 'closed' || look.step === 'no-model') return null;
   return (
-    <section aria-label={t('miss.maybe')} aria-live="polite" className="mt-4 border-t border-brand-ink pt-4">
+    <section aria-label={t('miss.maybe')} aria-live="polite" className={cn('mt-4', HINT_BOX)}>
       {look.step === 'reading' && (
         <p>
           <StillWriting>{t('miss.reading')}</StillWriting>

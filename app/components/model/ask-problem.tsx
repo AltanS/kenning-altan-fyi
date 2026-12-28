@@ -62,9 +62,9 @@ const LINK = 'inline-flex min-h-11 items-center text-sm text-brand-ink underline
 /** A sentence instead of an answer, with its links. It is said aloud, because the learner waits for it. */
 export function AskNotice({ text, isWarning = false, children }: { text: string; isWarning?: boolean; children?: ReactNode }) {
   return (
-    <div>
+    <div className={isWarning ? 'rounded-xl border border-dashed border-miss-border bg-miss-subtle px-4 py-3' : undefined}>
       <output className="flex max-w-[60ch] items-start gap-2 text-sm">
-        {isWarning && <TriangleAlert className="mt-0.5 size-4 shrink-0 text-warning" aria-hidden="true" />}
+        {isWarning && <TriangleAlert className="mt-0.5 size-4 shrink-0 text-miss" aria-hidden="true" />}
         <span className="min-w-0">{text}</span>
       </output>
       <div className="flex flex-wrap items-center gap-x-5">{children}</div>

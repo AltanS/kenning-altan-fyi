@@ -12,9 +12,5 @@ export function StandingNote({ entryId }: { entryId: string }) {
     false,
   );
   if (!hasNote) return null;
-  return (
-    <div className="mt-4 border-t pt-2">
-      <EntryNote entryId={entryId} />
-    </div>
-  );
+  return <EntryNote entryId={entryId} />;
 }

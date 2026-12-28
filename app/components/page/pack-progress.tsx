@@ -30,13 +30,13 @@ export function PackProgress({ request, progress, bytes, isElsewhere, onCancel }
     });
   };
   return (
-    <section className="rounded-2xl border bg-card p-5 text-card-foreground shadow-sm">
+    <section className="min-w-0 rounded-2xl border bg-card p-5 text-card-foreground shadow-sm">
       <p className="font-semibold">{t('downloading', { pair })}</p>
       <progress
         max={100}
         value={isElsewhere ? undefined : done}
         aria-label={t('downloading', { pair })}
-        className="mt-3 mb-2 block h-1.5 w-full appearance-none overflow-hidden rounded-full bg-accent [&::-moz-progress-bar]:bg-brand-ink [&::-webkit-progress-bar]:bg-accent [&::-webkit-progress-value]:rounded-full [&::-webkit-progress-value]:bg-brand-ink"
+        className="mt-3 mb-2 block h-1.5 w-full appearance-none overflow-hidden rounded-full bg-accent [&::-moz-progress-bar]:bg-target [&::-webkit-progress-bar]:bg-accent [&::-webkit-progress-value]:rounded-full [&::-webkit-progress-value]:bg-target"
       />
       <div className="flex min-h-11 items-center justify-between gap-3">
         <span className="text-sm text-muted-foreground tabular-nums">{size()}</span>

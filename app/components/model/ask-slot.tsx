@@ -9,6 +9,7 @@ import { cn } from '#app/lib/utils';
 import { AskFlow } from './ask-flow';
 import type { AskAnchor } from './ask-run';
 import { NoModelLine } from './ask-waiting';
+import { HINT_BOX } from './hint-box';
 import { useAsk, type Ask } from './use-ask';
 import { useIsOfferDue, useOfferAnswer } from './use-tutor-offer';
 
@@ -44,12 +45,12 @@ export function useKeptFocus(ask: Ask): RefObject<HTMLDivElement | null> {
 
 export interface AskSlotProps {
   anchor: AskedAnchor;
-  /** The line around the closed row and around the open box. */
+  /** The classes around the closed row and around the open box. */
   rowClassName?: string;
   boxClassName?: string;
 }
 
-function AskPlace({ anchor, rowClassName = 'mt-1 border-t pt-1', boxClassName = 'mt-4 border-t border-brand-ink pt-4' }: AskSlotProps) {
+function AskPlace({ anchor, rowClassName = '', boxClassName = HINT_BOX }: AskSlotProps) {
   const { t } = useTranslation('tutor');
   const ask = useAsk(anchor);
   const root = useKeptFocus(ask);

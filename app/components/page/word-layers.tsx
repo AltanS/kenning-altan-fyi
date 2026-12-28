@@ -1,5 +1,6 @@
 /** The labelled answers about one word, in the order of trust. They stand under each other and are never merged. */
 import type { TFunction } from 'i18next';
+import { BookOpen } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { LangNotes } from '#app/components/lang-notes';
@@ -57,7 +58,7 @@ function Parts({ parts, lang }: { parts: readonly MarkedPart[]; lang: Lang }) {
         <span
           key={`${part.inked ? 'ink' : 'stem'} ${part.text}`}
           className={cn(
-            part.inked && 'font-bold',
+            part.inked && 'font-bold text-target',
             part.inked && !isStemAndEnding && 'underline decoration-2 underline-offset-4',
           )}
         >
@@ -90,13 +91,16 @@ function labelOf(form: FormMatch, lang: Lang, t: TFunction<'word'>) {
 }
 
 /** How the tapped form is built. Two readings of one spelling both stand here: the code cannot know which one it is. */
-export function Forms({ forms, lang }: { forms: readonly FormMatch[]; lang: Lang }) {
+export function Forms({ forms, lang, className }: { forms: readonly FormMatch[]; lang: Lang; className?: string }) {
   const { t } = useTranslation('word');
   if (forms.length === 0) return null;
   const builds = [...groupBy(forms, (form) => `${form.lemma} ${form.parts.map((part) => part.text).join('+')}`)];
   return (
-    <div className="mt-3">
-      <p className="text-xs text-muted-foreground">{t('formLabel')}</p>
+    <div className={cn('rounded-xl border border-dotted border-hint-border bg-hint-subtle px-4 py-3', className)}>
+      <p className="flex items-center gap-1.5 text-xs font-semibold text-hint">
+        <BookOpen className="size-3.5 shrink-0" aria-hidden="true" />
+        {t('formLabel')}
+      </p>
       {builds.map(([key, readings]) => (
         <div key={key}>
           <Parts parts={readings[0]?.parts ?? []} lang={lang} />
@@ -139,22 +143,27 @@ export function ListLayer({ layer, answer, isFirst }: { layer: Layer<'list'>; an
     <div className={cn(!isFirst && 'mt-3 border-t pt-3')}>
       {!isFirst && (
         <p>
-          <span lang={lang} className="mr-2 font-mono font-semibold">
+          <span lang={lang} className="mr-2 font-mono font-semibold text-target">
             {headOf(layer)}
           </span>
           <span className="text-sm text-muted-foreground">{t(`pos.${layer.pos}`)}</span>
         </p>
       )}
-      <Senses senses={layer.senses} lang={lang} into={into} />
-      <Forms forms={isFirst ? forms : []} lang={lang} />
-      {layer.plural !== null && (
-        <p className="mt-2 text-sm">
-          <span className="text-muted-foreground">{t('plural')}</span>{' '}
-          <span lang={lang} className="font-mono">
-            {layer.plural}
-          </span>
-        </p>
-      )}
+      {/* The meanings, and beside them the form where there is room. */}
+      <div className="grid items-start gap-x-6 gap-y-3 @2xl:grid-cols-2">
+        <div className="min-w-0">
+          <Senses senses={layer.senses} lang={lang} into={into} />
+          {layer.plural !== null && (
+            <p className="mt-2 text-sm">
+              <span className="text-muted-foreground">{t('plural')}</span>{' '}
+              <span lang={lang} className="font-mono text-target">
+                {layer.plural}
+              </span>
+            </p>
+          )}
+        </div>
+        <Forms forms={isFirst ? forms : []} lang={lang} className="@2xl:mt-3" />
+      </div>
     </div>
   );
 }
