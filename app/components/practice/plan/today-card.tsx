@@ -16,11 +16,7 @@ import { LanguagePill } from './language-pill';
 import { LookUpButton } from './look-up-button';
 import { TEXT_LINK } from './plan-card';
 import type { PlanPage } from './read-plan';
-
-interface Stat {
-  label: string;
-  value: string | number;
-}
+import { Stats, type Stat } from './stats';
 
 /** At most three: how much there is to do, what of, and where in the course. A number that is zero has no tile. */
 function useStats({ units, today, dueTomorrow }: PlanPage): Stat[] {
@@ -39,23 +35,6 @@ function useStats({ units, today, dueTomorrow }: PlanPage): Stat[] {
   if (stats.length === 0 || unit === null) return stats;
   const label = unit.state === 'start' ? t('course:stateStart') : t('practice:stat.unit', { total: units.length });
   return [...stats, { label, value: t('course:unit', { n: unit.n }) }];
-}
-
-function Stats({ stats }: { stats: readonly Stat[] }) {
-  if (stats.length === 0) return null;
-  return (
-    <dl className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-[repeat(auto-fit,minmax(7rem,1fr))] sm:gap-3">
-      {stats.map(({ label, value }) => (
-        <div
-          key={label}
-          className="flex min-w-0 flex-col-reverse justify-end rounded-xl border bg-surface-subtle px-4 py-3 max-sm:last:odd:col-span-2"
-        >
-          <dt className="text-xs text-muted-foreground">{label}</dt>
-          <dd className="text-2xl leading-tight font-bold tracking-tight tabular-nums">{value}</dd>
-        </div>
-      ))}
-    </dl>
-  );
 }
 
 interface Head {

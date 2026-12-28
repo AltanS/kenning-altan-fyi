@@ -34,6 +34,8 @@ export interface LanguageContent {
   /** The learner's own courses. Empty until a screen adds them, because they can change at any time. */
   own: OwnCourses;
   tags: ReadonlyMap<string, ErrorTag>;
+  /** The whole word list, in its order. Empty until its file is on this device. */
+  concepts: readonly Concept[];
   conceptOf: (conceptId: string) => Concept | null;
   /** Every meaning the word list has for a dictionary form, in its order. A lookup keeps the first one. */
   sensesOf: (lemma: string) => readonly Concept[];
@@ -97,6 +99,7 @@ export function buildLanguageContent({
     course,
     own: NO_OWN_COURSES,
     tags: new Map((pack?.tags ?? []).map((tag) => [tag.id, tag])),
+    concepts,
     conceptOf: (conceptId) => byId.get(conceptId) ?? null,
     sensesOf: (lemma) => senses.get(lemma) ?? [],
     wordOf: (lemma) => byLemma.get(lemma) ?? null,

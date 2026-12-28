@@ -1,7 +1,7 @@
 /** Reads the store once and lays out the page: what was solved today, and what comes now. */
 import type { ReadWeek } from '#app/lib/ai/tutor/contracts';
 import type { Lang } from '#app/lib/lang';
-import type { Store } from '#app/lib/store/ports';
+import type { LearnerItem, Store } from '#app/lib/store/ports';
 import { candidateKeys } from '#app/lib/tutor/own-words/recall-items';
 import { langOfKey, ownPartOf, unitIdOfKey } from '#app/lib/tutor/plan/item-key';
 import { liveEvents } from '#app/lib/tutor/schedule/fold';
@@ -26,15 +26,21 @@ import { repairClock } from '../learner/clock-repair';
 import type { LearnerSetup } from '../learner/learner-setup';
 import { chooseLanguage, startCourse } from '../learner/profile-writes';
 import { readOwnCourses } from '../own/own-courses';
+import { wordStack } from '../vocab/word-stack';
 import { keyOf, weekEntries, weekOf, type Week } from '../week/week-topics';
-import { entriesOf, reasonFor, type PlannedStep, type StepSources } from './resolve-step';
+import { entriesOf, reasonFor, type PlannedStep, type ReasonOfStep, type StepSources } from './resolve-step';
 import type { SessionStart } from './session-state';
 import { setupForTask, type Task } from './task';
 import { unitSteps } from './unit-steps';
+import { wordRound, type WordRequest, type WordRound } from './word-round';
 import { lemmaOfKey, wordTask } from './word-view';
 import { rightAnswerOf, writtenLine, type LineStatus, type WrittenLine } from './written-line';
 
-export type SessionRequest = { kind: 'plan'; isShort: boolean } | { kind: 'unit'; unitId: string } | { kind: 'week' };
+export type SessionRequest =
+  | { kind: 'plan'; isShort: boolean }
+  | { kind: 'unit'; unitId: string }
+  | { kind: 'week' }
+  | WordRequest;
 
 export interface StartedSession extends SessionStart {
   /** With the own courses as they were at the start: what is asked must not change under the hands of the learner. */
@@ -50,10 +56,12 @@ export interface StartedSession extends SessionStart {
   startsShort: boolean;
   /** The day was done and this begins another round: the first line says so too. */
   startsMore: boolean;
-  /** Finishing the plan finishes the day. Practising one unit by hand does not, and the lesson of the week neither. */
+  /** Finishing the plan finishes the day. A unit or words by hand do not, and the lesson of the week neither. */
   countsForDay: boolean;
   /** Only in the lesson of the week. */
   week: Week | null;
+  /** Only in a session of words that was opened by hand: whether another round of it holds something. */
+  words: { hasMore: boolean } | null;
 }
 
 export interface StartInput {
@@ -134,7 +142,7 @@ async function stepsOf({
   units,
   seed,
 }: {
-  request: Exclude<SessionRequest, { kind: 'week' }>;
+  request: Extract<SessionRequest, { kind: 'plan' | 'unit' }>;
   today: Today;
   store: Store;
   units: readonly Unit[];
@@ -171,14 +179,41 @@ async function beginUnit({ store, content, setup }: StartInput, unitId: string):
   if (ownPartOf(unitId) !== null && !hasLanguage) await chooseLanguage(store, { lang, explainIn });
 }
 
-/** What the request asks for: steps of the plan or of a unit, or the lesson of the week. */
+interface Asked {
+  steps: readonly PlannedStep[];
+  week: Week | null;
+  words: WordRound | null;
+}
+
+interface AskedInput {
+  today: Today;
+  units: readonly Unit[];
+  rows: readonly LearnerItem[];
+  seed: string;
+}
+
+/** What the request asks for: steps of the plan or of a unit, the lesson of the week, or words. */
 async function askedFor(
-  { request, readWeek, clock, store }: StartInput,
-  { today, units, seed }: { today: Today; units: readonly Unit[]; seed: string },
-): Promise<{ steps: readonly PlannedStep[]; week: Week | null }> {
-  if (request.kind !== 'week') return { steps: await stepsOf({ request, today, store, units, seed }), week: null };
-  const lesson = await readWeek(clock.now);
-  return { steps: [], week: lesson === null ? null : weekOf(lesson, units) };
+  { request, readWeek, clock, store, content, setup }: StartInput,
+  { today, units, rows, seed }: AskedInput,
+): Promise<Asked> {
+  if (request.kind === 'plan' || request.kind === 'unit')
+    return { steps: await stepsOf({ request, today, store, units, seed }), week: null, words: null };
+  if (request.kind === 'week') {
+    const lesson = await readWeek(clock.now);
+    return { steps: [], week: lesson === null ? null : weekOf(lesson, units), words: null };
+  }
+  const { day } = today.card;
+  const cards = await store.cards.upcoming(0, Number.MAX_SAFE_INTEGER);
+  const stack = wordStack({ rows, cards, content, glossLang: setup.glossLang, today: day });
+  const words = wordRound(request, { stack, concepts: content.concepts, today: day });
+  return { steps: words.steps.map((step) => ({ step, isRepeat: false })), week: null, words };
+}
+
+function reasonIn(request: SessionRequest, { today, words }: { today: Today; words: WordRound | null }): ReasonOfStep {
+  if (words !== null) return words.reasonOf;
+  if (request.kind === 'unit') return () => ({ kind: 'rule', unitId: request.unitId, isNew: false });
+  return (step) => reasonFor(step, today);
 }
 
 export async function startSession(input: StartInput): Promise<StartedSession> {
@@ -197,7 +232,7 @@ export async function startSession(input: StartInput): Promise<StartedSession> {
   const rows = items.filter((row) => row.lang === content.lang);
   const answers = answersOf(recent, { day, lang: content.lang });
   const seed = `${deviceId}:${day}:${answers.length}`;
-  const { steps, week } = await askedFor(input, { today, units, seed });
+  const { steps, week, words } = await askedFor(input, { today, units, rows, seed });
   const stepKeys = [...steps.map(({ step }) => step.itemKey), ...(week?.topics ?? []).map(keyOf)];
   const [cards, hidden] = await Promise.all([
     readCards(store, [...rows.flatMap(candidateKeys), ...stepKeys, ...answers.map((event) => event.itemKey)]),
@@ -212,11 +247,7 @@ export async function startSession(input: StartInput): Promise<StartedSession> {
     units,
     resolveExercise: planner.resolveExercise,
   };
-  const planned = entriesOf(steps, {
-    sources,
-    reasonOf: (step) =>
-      request.kind === 'unit' ? { kind: 'rule', unitId: request.unitId, isNew: false } : reasonFor(step, today),
-  });
+  const planned = entriesOf(steps, { sources, reasonOf: reasonIn(request, { today, words }) });
   const isPlan = request.kind === 'plan';
   return {
     queue: week === null ? planned : weekEntries(week),
@@ -235,5 +266,6 @@ export async function startSession(input: StartInput): Promise<StartedSession> {
     startsMore: request.kind === 'plan' && today.startsRound === true,
     countsForDay: isPlan,
     week,
+    words: words === null ? null : { hasMore: words.hasMore },
   };
 }

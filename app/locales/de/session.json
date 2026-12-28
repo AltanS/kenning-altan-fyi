@@ -198,5 +198,7 @@
   "railToday": "Heute erledigt",
   "railCount": "{{n}} erledigt",
   "railEmpty": "Was du löst, steht dann hier.",
-  "railAll": "Alle {{n}} zeigen"
+  "railAll": "Alle {{n}} zeigen",
+  "endWordsTitle": "Das war es mit diesen Wörtern.",
+  "nothingTopicBody": "Von diesem Thema lässt sich gerade kein Wort üben. Nimm ein anderes."
 }

@@ -48,13 +48,51 @@ export function openRunText({ state, ready }: OpenRun, t: TFunction<'own'>): str
   return ready === null ? t('runStopped') : t('runStoppedAt', ready);
 }
 
-/** `lang` is the language of the page. A course in another one says so. */
-export function MoreCourses({ lang }: { lang: Lang | null }) {
+export interface OwnCourseRowsProps {
+  /** The language of the page. A course in another one says so. */
+  lang: Lang | null;
+  /** Only the courses of this language, and at most so many. All of them when left out. */
+  limit?: number;
+}
+
+/** The learner's own courses and the one that is being written. Nothing at all before the first one. */
+export function OwnCourseRows({ lang, limit }: OwnCourseRowsProps) {
   const { t, i18n } = useTranslation('own');
-  const { t: tPractice } = useTranslation('practice');
-  const { rows, newerApp } = useShelfRows(lang);
+  const shelf = useShelfRows(lang);
   const run = useOpenRun();
-  const hasRows = rows.length + newerApp.length > 0 || run !== null;
+  const isAll = limit === undefined;
+  const rows = isAll ? shelf.rows : shelf.rows.filter((row) => row.lang === lang).slice(0, limit);
+  const newerApp = isAll ? shelf.newerApp : [];
+  if (rows.length + newerApp.length === 0 && run === null) return null;
+  return (
+    <div>
+      {rows.map((row) => (
+        <RowLink key={row.id} to={ownCoursePath(row.id)} title={<span lang={row.explainIn}>{row.title}</span>}>
+          <span className="tabular-nums">
+            {row.isCopy && `${t('copy')}. `}
+            {row.lang !== lang && `${languageName(row.lang, i18n.language)}. `}
+            {t('partOf', { n: row.n, total: row.total })}
+          </span>
+        </RowLink>
+      ))}
+      {newerApp.map(({ id, title, explainIn }) => (
+        <RowLink key={id} to={ownCoursePath(id)} title={<span lang={explainIn ?? undefined}>{title}</span>}>
+          {t('needsNewerApp')}
+        </RowLink>
+      ))}
+      {run !== null && (
+        <RowLink to={MAKE_PATH} title={run.title}>
+          <span className="tabular-nums">{openRunText(run, t)}</span>
+        </RowLink>
+      )}
+    </div>
+  );
+}
+
+/** `lang` is the language of the page. */
+export function MoreCourses({ lang }: { lang: Lang | null }) {
+  const { t } = useTranslation('own');
+  const { t: tPractice } = useTranslation('practice');
   return (
     <section aria-label={t('more')} className="grid grid-cols-[minmax(0,1fr)] gap-4">
       <Panel
@@ -65,30 +103,10 @@ export function MoreCourses({ lang }: { lang: Lang | null }) {
           </Pill>
         }
       >
-        {hasRows && (
-          <div className="mb-4">
-            {rows.map((row) => (
-              <RowLink key={row.id} to={ownCoursePath(row.id)} title={<span lang={row.explainIn}>{row.title}</span>}>
-                <span className="tabular-nums">
-                  {row.isCopy && `${t('copy')}. `}
-                  {row.lang !== lang && `${languageName(row.lang, i18n.language)}. `}
-                  {t('partOf', { n: row.n, total: row.total })}
-                </span>
-              </RowLink>
-            ))}
-            {newerApp.map(({ id, title, explainIn }) => (
-              <RowLink key={id} to={ownCoursePath(id)} title={<span lang={explainIn ?? undefined}>{title}</span>}>
-                {t('needsNewerApp')}
-              </RowLink>
-            ))}
-            {run !== null && (
-              <RowLink to={MAKE_PATH} title={run.title}>
-                <span className="tabular-nums">{openRunText(run, t)}</span>
-              </RowLink>
-            )}
-          </div>
-        )}
-        <p className="text-sm text-muted-foreground">{t('makeBody')}</p>
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-4">
+          <OwnCourseRows lang={lang} />
+          <p className="text-sm text-muted-foreground">{t('makeBody')}</p>
+        </div>
         <Button asChild variant="outline" className="mt-3 h-11 w-full">
           <Link to={newCourseAddress()}>
             <PenLine aria-hidden="true" />

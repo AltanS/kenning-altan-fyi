@@ -198,5 +198,7 @@
   "railToday": "Completed today",
   "railCount": "{{n}} done",
   "railEmpty": "What you solve shows up here.",
-  "railAll": "Show all {{n}}"
+  "railAll": "Show all {{n}}",
+  "endWordsTitle": "That is it for these words.",
+  "nothingTopicBody": "No word of this topic can be practised right now. Pick another topic."
 }

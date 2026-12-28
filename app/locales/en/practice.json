@@ -152,5 +152,34 @@
   "noPackOffline": "It loads by itself when you have a connection. Practice with your own words works without it.",
   "courseArriving": "The course for {{language}} is loading.",
   "courseFailed": "The course for {{language}} did not load.",
-  "planning": "Your plan is being made."
+  "planning": "Your plan is being made.",
+  "section": {
+    "label": "Parts of practice",
+    "today": "Today",
+    "grammar": "Grammar",
+    "vocabulary": "Vocabulary",
+    "talk": "Talk & Courses"
+  },
+  "grammarBody": "One rule on one card, with exercises.",
+  "quickLinks": "Quick links",
+  "vocab": {
+    "title": "Your word stack",
+    "body": "What you look up collects here. What is due comes first.",
+    "bodyEmpty": "Start with words everybody needs. What you look up joins them.",
+    "saved_one": "word looked up or saved",
+    "saved_other": "words looked up or saved",
+    "due_one": "word due today",
+    "due_other": "words due today",
+    "inPractice_one": "word practised",
+    "inPractice_other": "words practised",
+    "practise": "Practise vocabulary",
+    "recent": "Your latest words",
+    "openSaved": "Open saved words",
+    "practised": "Practised",
+    "practisedCount": "{{n}} practised",
+    "topics": "Words by topic",
+    "noList": "The word list is not on this device yet. It loads by itself when you have a connection.",
+    "allTopics": "All topics",
+    "practiseTopic": "Practise this topic"
+  }
 }

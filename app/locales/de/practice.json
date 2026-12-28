@@ -152,5 +152,34 @@
   "noPackOffline": "Er wird von selbst geladen, sobald du eine Verbindung hast. Mit deinen eigenen Wörtern kannst du auch so üben.",
   "courseArriving": "Der Kurs für {{language}} wird geladen.",
   "courseFailed": "Der Kurs für {{language}} wurde nicht geladen.",
-  "planning": "Dein Plan wird erstellt."
+  "planning": "Dein Plan wird erstellt.",
+  "section": {
+    "label": "Bereiche beim Üben",
+    "today": "Heute",
+    "grammar": "Grammatik",
+    "vocabulary": "Wortschatz",
+    "talk": "Gespräche & Kurse"
+  },
+  "grammarBody": "Eine Regel auf einer Karte, mit Übungen.",
+  "quickLinks": "Schnellzugriff",
+  "vocab": {
+    "title": "Deine Wörter",
+    "body": "Was du nachschlägst, sammelt sich hier. Was heute dran ist, kommt zuerst.",
+    "bodyEmpty": "Fang mit Wörtern an, die man immer braucht. Was du nachschlägst, kommt dazu.",
+    "saved_one": "Wort nachgeschlagen oder gespeichert",
+    "saved_other": "Wörter nachgeschlagen oder gespeichert",
+    "due_one": "Wort heute dran",
+    "due_other": "Wörter heute dran",
+    "inPractice_one": "Wort geübt",
+    "inPractice_other": "Wörter geübt",
+    "practise": "Wortschatz üben",
+    "recent": "Deine neuesten Wörter",
+    "openSaved": "Gespeicherte Wörter öffnen",
+    "practised": "Geübt",
+    "practisedCount": "{{n}} geübt",
+    "topics": "Wörter nach Thema",
+    "noList": "Die Wortliste ist noch nicht auf diesem Gerät. Sie wird von selbst geladen, sobald du eine Verbindung hast.",
+    "allTopics": "Alle Themen",
+    "practiseTopic": "Dieses Thema üben"
+  }
 }

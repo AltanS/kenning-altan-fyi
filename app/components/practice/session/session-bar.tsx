@@ -20,6 +20,8 @@ export interface SessionBarProps {
   segments: readonly Segment[];
   /** null at the end: then the bar leads back to Practice. */
   onStop: (() => void) | null;
+  /** The part of Practice where the session was opened. */
+  backTo: string;
   /** For who has to know how much of the screen the bar takes. */
   barRef?: RefObject<HTMLElement | null>;
 }
@@ -28,7 +30,7 @@ export interface SessionBarProps {
  * The way out, how far the page is, and nothing else. It takes back the padding of the page frame,
  * so its line runs from edge to edge.
  */
-export function SessionBar({ segments, onStop, barRef }: SessionBarProps): ReactNode {
+export function SessionBar({ segments, onStop, backTo, barRef }: SessionBarProps): ReactNode {
   const { t } = useTranslation('session');
   const total = segments.length;
   const current = segments.findIndex(({ state }) => state === 'current');
@@ -41,7 +43,7 @@ export function SessionBar({ segments, onStop, barRef }: SessionBarProps): React
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-5 pt-1 pb-3 sm:min-h-15 sm:flex-nowrap sm:py-2">
         {onStop === null ?
           <Button asChild variant="ghost" className="-ml-3 h-11">
-            <Link to="/practice">
+            <Link to={backTo}>
               <ArrowLeft aria-hidden="true" />
               {t('back')}
             </Link>

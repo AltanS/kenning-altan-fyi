@@ -53,6 +53,9 @@ export function reasonFor(step: Step, today: Pick<Today, 'full' | 'reasons'>): S
   return today.reasons[at] ?? null;
 }
 
+/** Why a step is on the page. null when nobody knows. */
+export type ReasonOfStep = (step: Step) => StepReason | null;
+
 export interface PlannedStep {
   step: Step;
   /** A second try after a miss, from the session that was stopped. */
@@ -61,7 +64,7 @@ export interface PlannedStep {
 
 export function entriesOf(
   steps: readonly PlannedStep[],
-  { sources, reasonOf }: { sources: StepSources; reasonOf: (step: Step) => StepReason | null },
+  { sources, reasonOf }: { sources: StepSources; reasonOf: ReasonOfStep },
 ): Entry[] {
   return steps.flatMap(({ step, isRepeat }, index) => {
     const task = taskOf(step, sources);

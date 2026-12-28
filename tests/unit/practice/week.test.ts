@@ -4,7 +4,7 @@ import { describe, it } from 'node:test';
 
 import { withOwnCourses } from '#app/components/practice/content/language-content';
 import { NO_OWN_COURSES } from '#app/components/practice/own/own-courses';
-import { sessionRequest } from '#app/components/practice/session/session-screen';
+import { sessionRequest } from '#app/components/practice/session/request';
 import type { WrittenLine } from '#app/components/practice/session/written-line';
 import { WEEK_SESSION_PATH } from '#app/components/practice/week/paths';
 import { readWeekPage, weekFacts, weekOf, weekResults } from '#app/components/practice/week/week-topics';

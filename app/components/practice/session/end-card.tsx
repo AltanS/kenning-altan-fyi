@@ -7,18 +7,22 @@ import { Button } from '#app/components/ui/button';
 import { countText } from '../text/count-text';
 import { TextButton } from '../ui/text-link';
 import type { EndFacts } from './end-session';
+import { backPathOf } from './request';
+import type { SessionRequest } from './start-session';
 
-const TITLES = { day: 'endTitle', unit: 'endUnitTitle', part: 'endPartTitle' } as const;
+const TITLES = { day: 'endTitle', unit: 'endUnitTitle', part: 'endPartTitle', words: 'endWordsTitle' } as const;
 
 export interface EndCardProps {
   facts: EndFacts;
-  /** A unit or a part that was practised by hand does not declare the day done. */
+  /** A unit, a part or words that were practised by hand do not declare the day done. */
   practised: keyof typeof TITLES;
+  /** The part of Practice where the session was opened. */
+  backTo: string;
   onMore: () => void;
 }
 
 /** Two facts, and the way out. No points and no praise. */
-export function EndCard({ facts, practised, onMore }: EndCardProps) {
+export function EndCard({ facts, practised, backTo, onMore }: EndCardProps) {
   const { t } = useTranslation('session');
   const { t: tPractice } = useTranslation('practice');
   const headRef = useRef<HTMLHeadingElement>(null);
@@ -55,7 +59,7 @@ export function EndCard({ facts, practised, onMore }: EndCardProps) {
       )}
       <div className="mt-6 flex flex-wrap gap-2">
         <Button asChild className="h-11 px-4 max-sm:flex-1">
-          <Link to={isToPage ? '/' : '/practice'}>
+          <Link to={isToPage ? '/' : backTo}>
             {t(isToPage ? 'toPage' : 'toPractice')}
             <ArrowRight aria-hidden="true" />
           </Link>
@@ -70,14 +74,14 @@ export function EndCard({ facts, practised, onMore }: EndCardProps) {
   );
 }
 
-export function NothingHere() {
+export function NothingHere({ request }: { request: SessionRequest }) {
   const { t } = useTranslation('session');
   return (
     <div>
       <h2 className="font-display text-[1.375rem] font-semibold tracking-tight">{t('nothingTitle')}</h2>
-      <p className="mt-2 max-w-[46ch] text-muted-foreground">{t('nothingBody')}</p>
+      <p className="mt-2 max-w-[46ch] text-muted-foreground">{t(request.kind === 'topic' ? 'nothingTopicBody' : 'nothingBody')}</p>
       <Button asChild className="mt-5 h-11 px-4">
-        <Link to="/practice">{t('toPractice')}</Link>
+        <Link to={backPathOf(request)}>{t('toPractice')}</Link>
       </Button>
     </div>
   );

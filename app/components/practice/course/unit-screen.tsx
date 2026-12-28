@@ -13,6 +13,7 @@ import { useCourseArrival, useLanguageContent } from '../content/use-language-co
 import { setupFor, type LearnerSetup } from '../learner/learner-setup';
 import { useLearner } from '../learner/use-learner';
 import { practisePath, rulePath } from '../own/paths';
+import { sectionPath } from '../plan/sections';
 import { languageName } from '../text/language-name';
 import { RuleTutor } from '../tutor/rule-tutor';
 import { ContentLoading } from '../ui/content-loading';
@@ -97,7 +98,7 @@ function RuleCard({
   const rows = useLive(query, NO_ROWS);
   return (
     <>
-      <PageTitle backTo="/practice/course" backLabel={t('backCourse')}>
+      <PageTitle backTo={sectionPath('grammar')} backLabel={t('backGrammar')}>
         {t('unit', { n })}
       </PageTitle>
       <div className="mt-4 grid grid-cols-[minmax(0,1fr)] items-start gap-6 lg:grid-cols-[minmax(0,1.45fr)_minmax(290px,0.85fr)]">
@@ -128,7 +129,7 @@ function RuleCard({
               </Link>
             </Button>
             <Button asChild variant="outline" className="h-11 px-4">
-              <Link to="/practice/course">{t('allUnits')}</Link>
+              <Link to={sectionPath('grammar')}>{t('allUnits')}</Link>
             </Button>
           </div>
           <UnitList unitId={unit.id} content={content} setup={setup} />
@@ -145,7 +146,7 @@ function NoUnit() {
       <h2 className="font-display text-[1.375rem] font-semibold tracking-tight">{t('notFoundTitle')}</h2>
       <p className="mt-2 text-muted-foreground">{t('notFoundBody')}</p>
       <Button asChild variant="outline" className="mt-5 h-11 px-4">
-        <Link to="/practice/course">{t('allUnits')}</Link>
+        <Link to={sectionPath('grammar')}>{t('allUnits')}</Link>
       </Button>
     </div>
   );

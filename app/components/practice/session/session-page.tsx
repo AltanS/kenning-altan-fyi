@@ -26,6 +26,7 @@ import { CurrentLine } from './current-line';
 import { EndCard, NothingHere, SessionFailed } from './end-card';
 import { progressSegments } from './progress-segments';
 import { railUnit } from './rail-unit';
+import { backPathOf } from './request';
 import { SessionBar } from './session-bar';
 import { RuleCard, SolvedCard } from './session-rail';
 import type { SessionRequest, StartedSession } from './start-session';
@@ -59,23 +60,26 @@ function StopDialog({ isOpen, onClose, onStop }: { isOpen: boolean; onClose: () 
 const SPLIT = 'grid grid-cols-[minmax(0,1fr)] items-start gap-6 lg:grid-cols-[minmax(0,1.45fr)_minmax(290px,0.85fr)]';
 
 interface RunningProps {
+  request: SessionRequest;
   started: StartedSession;
   setup: LearnerSetup;
   onMore: () => void;
 }
 
-function RunningSession({ started, setup, onMore }: RunningProps) {
+function RunningSession({ request, started, setup, onMore }: RunningProps) {
   const { t } = useTranslation('session');
   const navigate = useNavigate();
   const session = useSession({ started, setup });
   const [isAsking, setIsAsking] = useState(false);
   const { state, entry, facts, isUnsaved } = session;
   const { queue, index, lines, cards, attempt } = state;
-  const { week } = started;
+  const { week, words } = started;
+  const backTo = backPathOf(request);
   const lineId = entry === null ? 'end' : `${entry.id}:${attempt}`;
   const isOver = entry === null;
   const isOwnPart = queue.some(({ task }) => ownPartOf(unitOf(task)?.id ?? '') !== null);
-  const byHand = isOwnPart ? 'part' : 'unit';
+  const ofCourse = isOwnPart ? 'part' : 'unit';
+  const byHand = words === null ? ofCourse : 'words';
   const practised = started.countsForDay ? 'day' : byHand;
   /** What was answered in this visit. */
   const written = lines.slice(started.lines.length);
@@ -93,7 +97,7 @@ function RunningSession({ started, setup, onMore }: RunningProps) {
   /** Beside the exercise, and at the end over the full width. The end of the week has its own list, an empty page none. */
   const hasRail = !isOver || (lines.length > 0 && week === null);
 
-  const leave = (): void => void navigate('/practice');
+  const leave = (): void => void navigate(backTo);
   const solved = (
     <WrittenLines
       lines={lines}
@@ -113,6 +117,7 @@ function RunningSession({ started, setup, onMore }: RunningProps) {
         barRef={barRef}
         segments={progressSegments({ before: started.done, queue, index, written })}
         onStop={isOver ? null : stop}
+        backTo={backTo}
       />
       {/*
        * useLineInView moves the page. The browser, with its own idea of what to hold on to, would move it once more.
@@ -133,10 +138,15 @@ function RunningSession({ started, setup, onMore }: RunningProps) {
                 </p>
               )}
               {entry !== null && <CurrentLine session={session} entry={entry} started={started} setup={setup} />}
-              {isOver && queue.length === 0 && <NothingHere />}
+              {isOver && queue.length === 0 && <NothingHere request={request} />}
               {isOver && queue.length > 0 && facts === null && <RuledLines />}
               {isOver && facts !== null && week === null && (
-                <EndCard facts={facts} practised={practised} onMore={onMore} />
+                <EndCard
+                  facts={words === null ? facts : { ...facts, hasMore: words.hasMore }}
+                  practised={practised}
+                  backTo={backTo}
+                  onMore={onMore}
+                />
               )}
               {isOver && facts !== null && week !== null && (
                 <WeekEnd
@@ -184,7 +194,8 @@ export interface SessionPageProps {
 export function SessionPage({ request, content, setup, onAgain }: SessionPageProps) {
   const { t } = useTranslation('session');
   const start = useStartedSession({ request, content, setup });
-  if (start.state === 'ready') return <RunningSession started={start.started} setup={setup} onMore={onAgain} />;
+  if (start.state === 'ready')
+    return <RunningSession request={request} started={start.started} setup={setup} onMore={onAgain} />;
   return (
     <div className="mx-auto w-full max-w-3xl">
       <div className={FOCAL_PANEL}>
