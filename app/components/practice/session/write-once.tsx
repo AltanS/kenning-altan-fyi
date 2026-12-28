@@ -1,4 +1,7 @@
-/** After a miss: the learner writes the answer once and is told how it went. They can go on without it. */
+/**
+ * After a miss: the learner writes the answer once and is told how it went. They can go on without it, so it stands in
+ * a box of its own with a quieter line than the one that was asked for.
+ */
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { Check, Pencil } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -74,13 +77,13 @@ export function WriteOnce({ answer, lang, onDone }: WriteOnceProps) {
       ref={formRef}
       noValidate
       onSubmit={submit}
-      className="mt-3 scroll-mt-16 scroll-mb-4 rounded-lg bg-muted p-4 [&_input]:scroll-mt-28 [&_input]:scroll-mb-32"
+      className="mt-6 mb-2 scroll-mt-16 scroll-mb-4 rounded-lg border bg-card p-4 shadow-sm [&_input]:scroll-mt-28 [&_input]:scroll-mb-32"
     >
       <p id={noteId} aria-live="polite" className="text-sm">
         <WriteOnceNote result={result} lang={lang} />
       </p>
       <InkField
-        kind="line"
+        kind="spare"
         lang={lang}
         value={text}
         onChange={setText}
@@ -88,7 +91,7 @@ export function WriteOnce({ answer, lang, onDone }: WriteOnceProps) {
         fieldRef={fieldRef}
         describedBy={noteId}
       />
-      {!isWritten && <LetterKeys lang={lang} fieldRef={fieldRef} onChange={setText} />}
+      {!isWritten && <LetterKeys lang={lang} fieldRef={fieldRef} />}
     </form>
   );
 }

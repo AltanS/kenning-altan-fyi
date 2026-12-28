@@ -11,7 +11,7 @@ export function ActionRow({ className, children }: { className?: string; childre
 }
 
 /** The one filled button of a line. It takes the free width on a phone. The margin keeps it out from under the bar. */
-export const MAIN_ACTION = 'h-11 scroll-mt-20 flex-[1_1_9rem] sm:min-w-36 sm:flex-none';
+export const MAIN_ACTION = 'h-11 scroll-mt-20 flex-[1_1_7rem] sm:min-w-36 sm:flex-none';
 
 export interface AnswerActionsProps {
   canCheck: boolean;

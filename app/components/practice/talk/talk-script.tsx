@@ -32,7 +32,7 @@ function ScriptEntry({ entry, partner, playedBy, lang }: Partner & { entry: Talk
       return (
         <>
           <p className="text-xs font-semibold">{t('you')}</p>
-          <p lang={lang} className="font-mono text-lg wrap-anywhere">
+          <p lang={lang} className="mt-0.5 font-mono text-lg leading-snug wrap-anywhere">
             {entry.text}
           </p>
         </>
@@ -41,7 +41,7 @@ function ScriptEntry({ entry, partner, playedBy, lang }: Partner & { entry: Talk
       return (
         <>
           <PartnerName partner={partner} playedBy={playedBy} />
-          <p lang={lang} className="text-lg wrap-anywhere">
+          <p lang={lang} className="mt-0.5 text-lg leading-snug wrap-anywhere">
             {entry.text}
           </p>
         </>
@@ -62,7 +62,7 @@ export interface TalkScriptProps {
 export function TalkScript({ entries, partner, playedBy, lang, isWaiting = false }: TalkScriptProps) {
   const { t } = useTranslation('talk');
   return (
-    <ol aria-label={t('scriptLabel')} aria-live="polite" className="space-y-4">
+    <ol aria-label={t('scriptLabel')} aria-live="polite" className="space-y-5">
       {entries.map((entry) => (
         <li key={entry.id}>
           <ScriptEntry entry={entry} partner={partner} playedBy={playedBy} lang={lang} />

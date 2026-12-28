@@ -23,8 +23,8 @@ function Units({ content, setup }: { content: LanguageContent; setup: LearnerSet
   if (rows === null) return <RuledLines />;
   return (
     <>
-      <p className="mt-4 max-w-[60ch] text-muted-foreground">{t('intro', { count: rows.length })}</p>
-      <p className="mt-3 max-w-[60ch] text-sm">{t(checkClaim(rows.map(({ unit }) => unit)))}</p>
+      <p className="mt-4 max-w-[60ch]">{t('intro', { count: rows.length })}</p>
+      <p className="mt-2 max-w-[60ch] text-sm text-muted-foreground">{t(checkClaim(rows.map(({ unit }) => unit)))}</p>
       <ol className="mt-6 border-t">
         {rows.map((row) => (
           <UnitLine key={row.unit.id} row={row} lang={content.lang} explainIn={setup.explainIn} />

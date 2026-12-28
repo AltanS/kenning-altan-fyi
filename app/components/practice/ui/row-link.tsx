@@ -14,7 +14,7 @@ export function RowLink({ to, title, children }: { to: string; title: ReactNode;
   return (
     <Link to={to} className={ROW}>
       <span className={ROW_TITLE}>{title}</span>
-      <ChevronRight aria-hidden="true" className="row-span-2 size-4" />
+      <ChevronRight aria-hidden="true" className="row-span-2 size-4 text-muted-foreground" />
       <span className={ROW_NOTE}>{children}</span>
     </Link>
   );

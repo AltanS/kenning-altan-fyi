@@ -8,6 +8,7 @@ import { chooseOptions } from '#app/lib/tutor/exercise/choose-options';
 import type { ChooseItem } from '#app/lib/tutor/types';
 import { cn } from '#app/lib/utils';
 import { pickGloss, type LearnerSetup } from '../../learner/learner-setup';
+import { languageName } from '../../text/language-name';
 import { isGapAll, splitGap } from '../word-view';
 import { ActionRow } from './actions';
 import { CueLine } from './cue-line';
@@ -66,6 +67,20 @@ function OptionMark({ state }: { state: OptionState }) {
   );
 }
 
+/** The blank of the sentence, and in its place the right answer once one was picked. */
+function Blank({ answer }: { answer: string | null }) {
+  if (answer !== null) return <b className="border-b-2 border-brand-ink/50 px-1 font-mono font-semibold">{answer}</b>;
+  return (
+    <>
+      <span
+        aria-hidden="true"
+        className="inline-block h-7 min-w-18 border-b-2 border-brand-ink/50 align-baseline"
+      />
+      <span className="sr-only">...</span>
+    </>
+  );
+}
+
 /** One sentence with a blank and two to four words for it, or two to four whole sentences. A tap is the answer. */
 export function ChooseExercise({
   item,
@@ -77,7 +92,7 @@ export function ChooseExercise({
   onPick,
   onReveal,
 }: ChooseExerciseProps) {
-  const { t } = useTranslation('session');
+  const { t, i18n } = useTranslation('session');
   const options = useMemo(() => chooseOptions({ item, lang, seed }), [item, lang, seed]);
   const firstRef = useRef<HTMLButtonElement>(null);
   const isAnswered = picked !== null;
@@ -103,17 +118,13 @@ export function ChooseExercise({
       {!isSentence && (
         <p lang={lang} className="mt-2 text-[1.375rem] leading-[2.75rem]">
           {before}
-          <span
-            aria-hidden="true"
-            className="inline-block h-7 min-w-18 border-b-2 border-brand-ink/50 align-baseline"
-          />
-          <span className="sr-only">...</span>
+          <Blank answer={isAnswered ? rightAnswer : null} />
           {after}
         </p>
       )}
       {item.cue !== undefined && !isSentence && <CueLine cue={item.cue} lang={lang} />}
       <fieldset
-        aria-label={t(isSentence ? 'chooseSentence' : 'choose')}
+        aria-label={t(isSentence ? 'chooseSentence' : 'choose', { language: languageName(lang, i18n.language) })}
         className={cn('mt-4 grid gap-2', !isSentence && (options.length === 4 ? 'sm:grid-cols-2' : 'sm:grid-cols-3'))}
       >
         {options.map((option, index) => {

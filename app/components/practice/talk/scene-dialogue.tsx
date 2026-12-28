@@ -11,6 +11,7 @@ import type { LanguageContent } from '../content/language-content';
 import { pickGloss, type LearnerSetup, type ShownGloss } from '../learner/learner-setup';
 import { AfterAnswer } from '../session/after-answer';
 import { ExerciseView } from '../session/exercise/exercise-view';
+import { taskText } from '../session/task-text';
 import { useLineInView } from '../session/use-line-in-view';
 import { VerdictNote } from '../session/verdict';
 import { AnswerLine, Target } from '../text/target-text';
@@ -35,7 +36,7 @@ function Goals({
               type="checkbox"
               checked={talk.said.includes(goal)}
               onChange={(event) => talk.tick(goal.id, event.target.checked)}
-              className="peer size-5 shrink-0 appearance-none rounded-sm border border-brand-ink outline-offset-2"
+              className="peer size-5 shrink-0 appearance-none rounded-xs border border-brand-ink outline-offset-2"
             />
             <Check
               aria-hidden="true"
@@ -51,9 +52,9 @@ function Goals({
 
 function ScriptLine({ who, gloss, children }: { who: string; gloss: ShownGloss | null; children: ReactNode }) {
   return (
-    <li className="py-2">
+    <li className="py-2.5">
       <p className="text-[0.8125rem] font-semibold">{who}</p>
-      <p className="text-lg leading-8">{children}</p>
+      <p className="mt-0.5 text-lg leading-snug wrap-anywhere">{children}</p>
       {gloss !== null && (
         <p lang={gloss.lang} className="text-sm text-muted-foreground">
           {gloss.text}
@@ -68,7 +69,7 @@ function PartnerLine({ scene, index, setup }: { scene: Scene; index: number; set
   if (turn === undefined) return null;
   return (
     <ScriptLine who={scene.partner.name} gloss={pickGloss(turn.gloss, setup)}>
-      <Target lang={scene.lang}>{turn.partner}</Target>
+      <span lang={scene.lang}>{turn.partner}</span>
     </ScriptLine>
   );
 }
@@ -139,10 +140,10 @@ function SceneEnd({
         note={t('lineFor')}
       />
       <div className="mt-6 flex flex-wrap gap-2">
-        <Button asChild className="h-11 px-4">
+        <Button asChild className="h-11 px-4 max-sm:flex-1">
           <Link to="/practice">{t('backToPractice')}</Link>
         </Button>
-        <Button type="button" variant="outline" className="h-11 px-4" onClick={onAgain}>
+        <Button type="button" variant="outline" className="h-11 px-4 max-sm:flex-1" onClick={onAgain}>
           {t('again')}
         </Button>
       </div>
@@ -154,14 +155,15 @@ function YourLine({
   talk,
   content,
   setup,
-  sceneId,
+  scene,
 }: {
   talk: SceneTalk;
   content: LanguageContent;
   setup: LearnerSetup;
-  sceneId: string;
+  scene: Scene;
 }) {
-  const { t } = useTranslation('talk');
+  const { t, i18n } = useTranslation('talk');
+  const { t: tSession } = useTranslation('session');
   const { state, task } = talk;
   const { shown } = state;
   const { lineRef } = useLineInView({
@@ -174,13 +176,21 @@ function YourLine({
   if (task === null) return null;
   return (
     <section ref={lineRef} aria-label={t('you')} className="border-t-2 border-brand-ink pt-3">
-      <p className="text-[0.8125rem] font-semibold">{t('you')}</p>
+      <p className="flex items-baseline justify-between gap-4 text-[0.8125rem]">
+        <span className="font-semibold">{t('you')}</span>
+        <span className="text-muted-foreground tabular-nums">
+          {t('turn', { n: state.index + 1, total: scene.turns.length })}
+        </span>
+      </p>
+      <p className="mt-1 font-semibold">
+        {taskText(task, { lang: content.lang, uiLanguage: i18n.language, t: tSession })}
+      </p>
       <ExerciseView
         task={task}
         shown={shown}
         isHinted={state.isHinted}
         nudge={state.nudge}
-        seed={sceneId}
+        seed={scene.id}
         lang={content.lang}
         setup={setup}
         onCheck={talk.check}
@@ -221,7 +231,7 @@ export function SceneDialogue({ scene, content, setup, onAgain }: SceneDialogueP
   return (
     // The browser would hold on to the text at the end of the page, and so push the words of the partner out of sight.
     <div className="[overflow-anchor:none]">
-      <p className="mt-2 text-xs text-muted-foreground">{t('written', { name: scene.partner.name })}</p>
+      <p className="mt-2 max-w-[60ch] text-sm text-muted-foreground">{t('written', { name: scene.partner.name })}</p>
       <Section title={t('phrases')} className="mt-5">
         <Goals goals={scene.goals} talk={talk} explainIn={setup.explainIn} />
       </Section>
@@ -239,10 +249,7 @@ export function SceneDialogue({ scene, content, setup, onAgain }: SceneDialogueP
         <PartnerLine scene={scene} index={index} setup={setup} />
       </ol>
       <div className="mt-2 pb-[30vh]">
-        <YourLine key={`${index}:${attempt}`} talk={talk} content={content} setup={setup} sceneId={scene.id} />
-        <p className="mt-3 text-xs text-muted-foreground tabular-nums">
-          {t('turn', { n: index + 1, total: scene.turns.length })}
-        </p>
+        <YourLine key={`${index}:${attempt}`} talk={talk} content={content} setup={setup} scene={scene} />
       </div>
     </div>
   );

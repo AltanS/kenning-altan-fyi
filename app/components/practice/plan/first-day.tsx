@@ -17,8 +17,11 @@ function FirstSession() {
   return (
     <Section title={t('firstSession.heading')}>
       <ol className="border-t">
-        {PARTS.map((part) => (
-          <li key={part} className="border-b py-3">
+        {PARTS.map((part, index) => (
+          <li key={part} className="grid grid-cols-[1.5rem_1fr] border-b py-3">
+            <span aria-hidden="true" className="text-sm leading-6 font-medium text-muted-foreground tabular-nums">
+              {index + 1}
+            </span>
             {t(`firstSession.${part}`)}
           </li>
         ))}

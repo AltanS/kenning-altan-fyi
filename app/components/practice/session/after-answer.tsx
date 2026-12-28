@@ -46,7 +46,9 @@ export function AfterAnswer({
   const removeButton =
     kind === 'right' || onRemove === undefined ?
       null
-    : <TextButton onClick={onRemove}>{t(task.kind === 'exercise' ? 'hide' : 'leaveOut')}</TextButton>;
+    : <TextButton onClick={onRemove} className="text-muted-foreground">
+        {t(task.kind === 'exercise' ? 'hide' : 'leaveOut')}
+      </TextButton>;
 
   useEffect(() => {
     mainRef.current?.focus({ preventScroll: true });

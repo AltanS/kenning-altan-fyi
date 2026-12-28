@@ -18,10 +18,10 @@ export function NudgeText({ reason, lang, explainIn }: NudgeTextProps) {
   const { t } = useTranslation('session');
   if (reason instanceof Object) {
     return (
-      <p lang={explainIn} className="mt-2 text-sm font-medium">
+      <p lang={explainIn} className="mt-3 text-sm font-medium">
         <ExplainText text={reason.says[explainIn]} lang={lang} />
       </p>
     );
   }
-  return <p className="mt-2 text-sm font-medium">{t(`nudge.${reason}`, { articles: ARTICLES[lang] })}</p>;
+  return <p className="mt-3 text-sm font-medium">{t(`nudge.${reason}`, { articles: ARTICLES[lang] })}</p>;
 }

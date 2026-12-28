@@ -42,13 +42,19 @@ export function EndCard({ facts, practised, onMore }: EndCardProps) {
       >
         {t(TITLES[practised])}
       </h2>
-      {sentences.length > 0 && <p className="mt-2 max-w-[60ch]">{sentences.join(' ')}</p>}
-      <div className="mt-5 flex flex-wrap gap-2">
-        <Button asChild className="h-11 px-4">
+      {sentences.length > 0 && (
+        <div className="mt-3 grid max-w-[60ch] gap-1 tabular-nums">
+          {sentences.map((sentence) => (
+            <p key={sentence}>{sentence}</p>
+          ))}
+        </div>
+      )}
+      <div className="mt-6 flex flex-wrap gap-2">
+        <Button asChild className="h-11 px-4 max-sm:flex-1">
           <Link to={isToPage ? '/' : '/practice'}>{t(isToPage ? 'toPage' : 'toPractice')}</Link>
         </Button>
         {hasMore && (
-          <Button type="button" variant="outline" className="h-11 px-4" onClick={onMore}>
+          <Button type="button" variant="outline" className="h-11 px-4 max-sm:flex-1" onClick={onMore}>
             {t('more')}
           </Button>
         )}

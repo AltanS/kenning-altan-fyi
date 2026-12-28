@@ -6,10 +6,8 @@ import { Button } from '#app/components/ui/button';
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '#app/components/ui/sheet';
 import type { Lang } from '#app/lib/lang';
 import type { Unit } from '#app/lib/tutor/types';
-import { cn } from '#app/lib/utils';
 import { RuleBody } from '../course/rule-body';
 import type { LearnerSetup } from '../learner/learner-setup';
-import { titleFace } from '../own/title-face';
 import { TextButton } from '../ui/text-link';
 
 export interface RuleLinkProps {
@@ -34,7 +32,8 @@ export function RuleLink({ unit, lang, setup, label }: RuleLinkProps) {
       <Sheet open={isOpen} onOpenChange={setIsOpen}>
         <SheetContent side="right" className="w-full gap-0 overflow-y-auto sm:max-w-lg">
           <SheetHeader className="pr-12">
-            <SheetTitle className={cn('text-xl', titleFace(unit.id))}>{title}</SheetTitle>
+            {/* A title quotes words of the learned language, and the display face has no ş, ğ and İ. */}
+            <SheetTitle className="text-xl">{title}</SheetTitle>
             <SheetDescription className="sr-only">{unit.goal[setup.explainIn]}</SheetDescription>
           </SheetHeader>
           <div className="px-4 pb-6">

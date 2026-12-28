@@ -132,6 +132,14 @@ export function splitGap(sentence: string): GapParts {
   return { before, after };
 }
 
+/**
+ * The word is written into its own sentence. Not when the sentence bends it, and not when its article is asked too:
+ * the sentence has an article of its own, and the two would stand there side by side.
+ */
+export function isAskedInSentence({ context, lemma, article }: Pick<WordView, 'context' | 'lemma' | 'article'>): boolean {
+  return context !== null && context.form === lemma && article === null;
+}
+
 /** The gap is the whole sentence, so whole sentences are the choice and a blank would say nothing. */
 export function isGapAll(sentence: string): boolean {
   return sentence.trim() === GAP_MARK;

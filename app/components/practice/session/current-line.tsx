@@ -1,18 +1,15 @@
 /** The line that is being written: what is asked, the field, and after the answer both forms. */
 import { useCallback } from 'react';
 import { toast } from 'sonner';
-import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
 
 import { whoOf } from '#app/components/model/model-line';
 import { useLiveModel } from '#app/components/model/use-live-model';
 import type { Lang } from '#app/lib/lang';
-import { resolveAnswerMode } from '#app/lib/tutor/exercise/answer-mode';
 import { unitsOf, type LanguageContent } from '../content/language-content';
 import { pickGloss, type LearnerSetup } from '../learner/learner-setup';
 import { isByOthers, ownCourseOf, setupForCourse } from '../own/own-courses';
 import { OwnExerciseNote, useOwnTakeOut } from '../own/own-exercise-note';
-import { languageName } from '../text/language-name';
 import { reasonText } from '../text/reason-text';
 import { SentenceAuthors } from '../text/sentence-authors';
 import { UncheckedLook } from '../tutor/after-miss';
@@ -26,24 +23,12 @@ import { RuleStep } from './rule-step';
 import type { Shown } from './session-state';
 import type { StartedSession } from './start-session';
 import { unitOf, type Entry, type Task } from './task';
+import { taskText } from './task-text';
 import type { Session } from './use-session';
 import { useReadBack } from './use-read-back';
 import { VerdictNote } from './verdict';
 import { FlipWord, MeetWord } from './word-card';
-import { isGapAll } from './word-view';
 import { authorsOf } from './written-line';
-
-function kindText(
-  task: Task,
-  { language, isStemPrinted, t }: { language: string; isStemPrinted: boolean; t: TFunction<'session'> },
-): string {
-  if (task.kind === 'rule') return t(task.form === 'full' ? 'ruleNew' : 'ruleRecap');
-  if (task.kind === 'topic') return t('tutor:week.title');
-  if (task.kind !== 'exercise') return t(task.kind);
-  if (task.item.type === 'translate') return t('translate', { language });
-  if (task.item.type === 'choose' && isGapAll(task.item.sentence)) return t('chooseSentence');
-  return task.item.type === 'gap' && !isStemPrinted ? t('gapWord') : t(task.item.type);
-}
 
 function LineHead({
   entry,
@@ -60,9 +45,7 @@ function LineHead({
   const { t: tPractice } = useTranslation('practice');
   const { task, reason, isRepeat } = entry;
   const { lang } = content;
-  const isStemPrinted =
-    task.kind === 'exercise' && task.item.type === 'gap' && resolveAnswerMode(task.item, lang).mode === 'ending';
-  const kind = kindText(task, { language: languageName(lang, i18n.language), isStemPrinted, t });
+  const kind = taskText(task, { lang, uiLanguage: i18n.language, t });
   const ownTitle = ownCourseOf(content.own, unitOf(task))?.course.title ?? null;
   const context = { today, uiLanguage: i18n.language, explainIn: setup.explainIn, units: unitsOf(content), ownTitle };
   // A rule of our course needs no word about where it is from. One of an own course says which course it is.
@@ -70,9 +53,9 @@ function LineHead({
   const why = isPlain ? null : reasonText(reason, { ...context, t: tPractice });
   const from = task.kind === 'topic' ? t('tutor:week.step', { n: task.n, total: task.total }) : why;
   return (
-    <p className="flex flex-wrap items-baseline gap-x-2">
-      <span className="text-sm font-semibold">{isRepeat ? `${t('again')}: ${kind}` : kind}</span>
-      {from !== null && <span className="text-[0.8125rem] text-muted-foreground">{from}</span>}
+    <p className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
+      <span className="font-semibold">{isRepeat ? `${t('again')}: ${kind}` : kind}</span>
+      {from !== null && <span className="text-[0.8125rem] text-muted-foreground tabular-nums">{from}</span>}
     </p>
   );
 }
@@ -116,7 +99,11 @@ export function CurrentLine({ session, entry, started, setup: learner }: Current
   }, [task, act, t]);
 
   const head = <LineHead entry={entry} content={content} setup={setup} today={started.day} />;
-  const leaveOut = <TextButton onClick={remove}>{t('leaveOut')}</TextButton>;
+  const leaveOut = (
+    <TextButton onClick={remove} className="text-muted-foreground">
+      {t('leaveOut')}
+    </TextButton>
+  );
 
   if (task.kind === 'rule') {
     return (

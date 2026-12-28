@@ -7,15 +7,15 @@ import type { Lang } from '#app/lib/lang';
 import { resolveAnswerMode } from '#app/lib/tutor/exercise/answer-mode';
 import type { FormItem, GapItem, NudgeReason } from '#app/lib/tutor/types';
 import { pickGloss, type LearnerSetup, type ShownGloss } from '../../learner/learner-setup';
-import { ExplainText } from '../../text/explain-text';
 import { SlotTitle } from '../../text/slot-title';
 import { Target } from '../../text/target-text';
 import { GuessMark } from '../../ui/guess-mark';
 import type { AnswerTask } from '../check-answer';
-import type { WordView } from '../task';
-import { splitGap } from '../word-view';
+import type { WordContext, WordView } from '../task';
+import { isAskedInSentence, splitGap } from '../word-view';
 import { AnswerActions } from './actions';
 import { CueLine } from './cue-line';
+import { HintLine } from './hint-line';
 import { hintText } from './hint-text';
 import { InkField, type InkKind } from './ink-field';
 import { LetterKeys, type Field } from './letter-keys';
@@ -62,16 +62,76 @@ function WordQuestion({ word }: { word: WordView }) {
   );
 }
 
-/** The sentence of a word, with a blank where the word stands. Only when it stands there in its basic form. */
-function WordInSentence({ word, lang }: { word: WordView; lang: Lang }) {
-  const { context, lemma } = word;
-  if (context === null || context.form !== lemma) return null;
+/** A sentence of the learned language with the field where the word is missing. It is the only blank on the page. */
+function SentenceWithField({
+  before,
+  after,
+  lang,
+  children,
+}: {
+  before: string;
+  after: string;
+  lang: Lang;
+  children: ReactNode;
+}) {
   return (
-    <p lang={lang} className="mt-2 text-xl leading-[2.75rem]">
-      {context.before}
-      <span aria-hidden="true" className="inline-block h-6 min-w-18 border-b-2 border-brand-ink/50 align-baseline" />
-      {context.after}
+    <p lang={lang} className="mt-2 text-[1.375rem] leading-[2.75rem]">
+      {before}
+      <span className="whitespace-nowrap">{children}</span>
+      {after}
     </p>
+  );
+}
+
+/** What the sentence with the field says, so that a word with many meanings has one. */
+function SentenceMeaning({ gloss }: { gloss: ShownGloss | null }) {
+  if (gloss === null) return null;
+  return (
+    <p lang={gloss.lang} className="mt-0.5 text-muted-foreground">
+      {gloss.text}
+    </p>
+  );
+}
+
+/** The sentence for a noun that is asked with its article. "Der der Kaffee" would be wrong in it, so it holds no field. */
+function ExampleSentence({ context: { before, after, gloss }, lang }: { context: WordContext; lang: Lang }) {
+  return (
+    <div className="mt-3">
+      <p lang={lang}>
+        {before}
+        …
+        {after}
+      </p>
+      {gloss !== null && (
+        <p lang={gloss.lang} className="text-sm text-muted-foreground">
+          {gloss.text}
+        </p>
+      )}
+    </div>
+  );
+}
+
+/** The word in the learner's language. Its sentence comes with it only when the word stands there in its basic form. */
+function RecallQuestion({ word, lang, field }: { word: WordView; lang: Lang; field: ReactNode }) {
+  const { context, lemma } = word;
+  const sentence = context !== null && context.form === lemma ? context : null;
+  if (sentence === null || !isAskedInSentence(word)) {
+    return (
+      <>
+        <WordQuestion word={word} />
+        {sentence !== null && <ExampleSentence context={sentence} lang={lang} />}
+        {field}
+      </>
+    );
+  }
+  return (
+    <>
+      <WordQuestion word={word} />
+      <SentenceWithField before={sentence.before} after={sentence.after} lang={lang}>
+        {field}
+      </SentenceWithField>
+      <SentenceMeaning gloss={sentence.gloss} />
+    </>
   );
 }
 
@@ -81,14 +141,10 @@ function GapSentence({ item, lang, field }: { item: GapItem; lang: Lang; field: 
   const isStemPrinted = mode.mode === 'ending';
   return (
     <>
-      <p lang={lang} className="mt-2 text-[1.375rem] leading-[2.75rem]">
-        {before}
-        <span className="whitespace-nowrap">
-          {isStemPrinted && <span className="font-mono font-medium">{mode.stem}</span>}
-          {field}
-        </span>
-        {after}
-      </p>
+      <SentenceWithField before={before} after={after} lang={lang}>
+        {isStemPrinted && <span className="font-mono font-medium">{mode.stem}</span>}
+        {field}
+      </SentenceWithField>
       {!isStemPrinted && item.cue !== undefined && <CueLine cue={item.cue} isLetter={item.open === true} lang={lang} />}
     </>
   );
@@ -105,22 +161,26 @@ function FormQuestion({
   setup: LearnerSetup;
   field: ReactNode;
 }) {
+  const { t } = useTranslation('session');
   const gloss = pickGloss(item.gloss, setup);
   const mode = resolveAnswerMode(item, lang);
   return (
     <>
-      <p className="mt-3 text-2xl leading-snug font-medium tracking-tight">
-        <SlotTitle slot={item.slot} lang={lang} />
-      </p>
-      <p className="mt-1.5">
-        <Target lang={lang} className="text-lg">
+      <p className="mt-3 flex flex-wrap items-baseline gap-x-2.5">
+        <Target lang={lang} className="text-2xl leading-snug font-semibold tracking-tight">
           {item.lemma}
-        </Target>{' '}
+        </Target>
         {gloss !== null && (
           <span lang={gloss.lang} className="text-muted-foreground">
             {gloss.text}
           </span>
         )}
+      </p>
+      <p className="mt-1.5 text-lg leading-snug">
+        <span className="text-base text-muted-foreground">{t('askedForm')}</span>{' '}
+        <span className="font-semibold">
+          <SlotTitle slot={item.slot} lang={lang} />
+        </span>
       </p>
       {mode.mode === 'whole' ?
         field
@@ -143,7 +203,7 @@ function withoutStem(task: AnswerTask, answer: string, lang: Lang): string {
 }
 
 function fieldKindOf(task: AnswerTask, lang: Lang): InkKind {
-  if (task.kind === 'recall') return 'line';
+  if (task.kind === 'recall') return isAskedInSentence(task.word) ? 'gap' : 'line';
   const { item } = task;
   if (item.type === 'form') return resolveAnswerMode(item, lang).mode === 'ending' ? 'gap' : 'line';
   if (item.type === 'gap') return 'gap';
@@ -161,15 +221,7 @@ function QuestionOf({
   setup: LearnerSetup;
   field: ReactNode;
 }) {
-  if (task.kind === 'recall') {
-    return (
-      <>
-        <WordQuestion word={task.word} />
-        <WordInSentence word={task.word} lang={lang} />
-        {field}
-      </>
-    );
-  }
+  if (task.kind === 'recall') return <RecallQuestion word={task.word} lang={lang} field={field} />;
   const { item, word } = task;
   const sentence = pickGloss(item.gloss, setup);
   if (item.type === 'gap') {
@@ -179,11 +231,7 @@ function QuestionOf({
           <Question gloss={sentence} isLarge={false} />
         : <WordQuestion word={word} />}
         <GapSentence item={item} lang={lang} field={field} />
-        {word !== null && sentence !== null && (
-          <p lang={sentence.lang} className="text-sm text-muted-foreground">
-            {sentence.text}
-          </p>
-        )}
+        {word !== null && <SentenceMeaning gloss={sentence} />}
       </>
     );
   }
@@ -193,14 +241,6 @@ function QuestionOf({
       <Question gloss={sentence} isLarge />
       {field}
     </>
-  );
-}
-
-function Hint({ text, lang }: { text: string; lang: Lang }) {
-  return (
-    <p className="mt-2 text-sm">
-      <ExplainText text={text} lang={lang} />
-    </p>
   );
 }
 
@@ -245,9 +285,11 @@ export function TypedExercise(props: TypedExerciseProps) {
   return (
     <form noValidate onSubmit={submit}>
       <QuestionOf task={task} lang={lang} setup={setup} field={field} />
-      {!isAnswered && <LetterKeys lang={lang} fieldRef={fieldRef} onChange={setText} />}
+      {!isAnswered && <LetterKeys lang={lang} fieldRef={fieldRef} />}
       <div id={noteId} aria-live="polite">
-        {!isAnswered && isHinted && <Hint text={hintText(task, { lang, explainIn: setup.explainIn, t })} lang={lang} />}
+        {!isAnswered && isHinted && (
+          <HintLine text={hintText(task, { lang, explainIn: setup.explainIn, t })} lang={lang} />
+        )}
         {!isAnswered && nudge !== null && <NudgeText reason={nudge} lang={lang} explainIn={setup.explainIn} />}
       </div>
       {!isAnswered && <AnswerActions canCheck isHinted={isHinted} onHint={askHint} onReveal={onReveal} />}

@@ -20,7 +20,7 @@ function WordHead({ word, lang }: { word: WordView; lang: Lang }) {
         {wordWithArticle(word)}
       </p>
       {context !== null && (
-        <p lang={lang} className="mt-2 text-[1.0625rem]">
+        <p lang={lang} className="mt-2 text-lg leading-snug">
           {context.before}
           <b className="font-mono font-semibold">{context.form}</b>
           {context.after}
@@ -44,7 +44,7 @@ function Meaning({ word }: { word: WordView }) {
       {hint !== null && <p className="text-sm text-muted-foreground">{hint}</p>}
       <LangNotes notes={notes} />
       {context?.gloss != null && (
-        <p lang={context.gloss.lang} className="mt-1 text-sm text-muted-foreground">
+        <p lang={context.gloss.lang} className="mt-2 text-muted-foreground">
           {context.gloss.text}
         </p>
       )}
@@ -131,11 +131,14 @@ export function FlipWord({
       <WordHead word={word} lang={lang} />
       <div aria-live="polite">{isTurned && <Meaning word={word} />}</div>
       {!isTurned && (
-        <ActionRow>
-          <Button ref={turnRef} type="button" onClick={() => setIsTurned(true)} className={MAIN_ACTION}>
-            {t('turn')}
-          </Button>
-        </ActionRow>
+        <>
+          <p className="mt-4 text-sm text-muted-foreground">{t('flipNote')}</p>
+          <ActionRow>
+            <Button ref={turnRef} type="button" onClick={() => setIsTurned(true)} className={MAIN_ACTION}>
+              {t('turn')}
+            </Button>
+          </ActionRow>
+        </>
       )}
       {isTurned && (
         <fieldset ref={gradesRef} aria-label={t('judgeWord')} tabIndex={-1} className="outline-none">

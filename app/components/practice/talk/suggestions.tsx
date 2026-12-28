@@ -26,7 +26,7 @@ export function SuggestionText({ suggestion, lang }: SuggestionTextProps) {
   return (
     <>
       <p className="text-xs text-muted-foreground">{t('talk.said')}</p>
-      <p className="text-lg wrap-anywhere">
+      <p className="text-lg wrap-anywhere text-muted-foreground">
         <Target lang={lang}>
           <InkedParts
             parts={inkChanges(

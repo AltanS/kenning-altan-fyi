@@ -68,7 +68,7 @@ function letterTexts({ letters }: LetterSlip, t: TFunction<'session'>): string[]
   return [...new Set(texts)];
 }
 
-/** "You wrote okulda. Here it is okula." After "Show me" only the second half. */
+/** "You wrote okulda.", and in larger type below it "Here it is okula." After "Show me" only the second line. */
 function MissHead({ shown, isChosen, lang }: { shown: Shown; isChosen: boolean; lang: Lang }) {
   const { t } = useTranslation('session');
   const { feedback, letters } = shown;
@@ -80,21 +80,21 @@ function MissHead({ shown, isChosen, lang }: { shown: Shown; isChosen: boolean; 
       <Pencil aria-hidden="true" className="mt-0.5 size-5 shrink-0" />
       <span className="min-w-0 wrap-anywhere">
         {feedback.given !== '' && (
-          <>
+          <span className="mb-0.5 block text-base font-normal text-muted-foreground">
             <Fill text={given.text}>
-              <Target lang={lang} className="font-medium">
-                {given.answer}
-              </Target>
-            </Fill>{' '}
-          </>
+              <Target lang={lang}>{given.answer}</Target>
+            </Fill>
+          </span>
         )}
-        <Fill text={right.text}>
-          <Target lang={lang}>
-            {letters === null && !isWholeWord ?
-              <DiffText parts={feedback.diff} />
-            : <InkedText text={right.answer} />}
-          </Target>
-        </Fill>
+        <span className="block">
+          <Fill text={right.text}>
+            <Target lang={lang}>
+              {letters === null && !isWholeWord ?
+                <DiffText parts={feedback.diff} />
+              : <InkedText text={right.answer} />}
+            </Target>
+          </Fill>
+        </span>
       </span>
     </p>
   );

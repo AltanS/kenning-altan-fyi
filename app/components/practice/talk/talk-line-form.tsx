@@ -54,7 +54,7 @@ export function TalkLineForm(props: TalkLineFormProps) {
     <form onSubmit={send} className="mt-6 scroll-mb-4 border-t pt-3">
       <PlaceLine who={who} />
       <div className="mt-2 flex items-end gap-2">
-        <label className="block min-w-0 flex-1 text-xs text-muted-foreground">
+        <label className="block min-w-0 flex-1 text-sm font-semibold">
           {t('talk:inputLabel', { language })}
           <textarea
             ref={fieldRef}
@@ -76,7 +76,7 @@ export function TalkLineForm(props: TalkLineFormProps) {
               event.preventDefault();
               send();
             }}
-            className="mt-1 block field-sizing-content min-h-11 w-full min-w-0 resize-none rounded-md border border-input bg-transparent px-3 py-2 font-mono text-base text-foreground shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 dark:bg-input/30"
+            className="mt-1.5 block field-sizing-content min-h-11 w-full min-w-0 resize-none rounded-md border border-input bg-transparent px-3 py-2 font-mono text-base font-normal shadow-xs outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 dark:bg-input/30"
           />
         </label>
         {speak.canSpeak && (

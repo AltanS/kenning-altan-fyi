@@ -3,10 +3,10 @@ import { useTranslation } from 'react-i18next';
 
 import type { Lang } from '#app/lib/lang';
 import type { NudgeReason, OrderItem } from '#app/lib/tutor/types';
-import { ExplainText } from '../../text/explain-text';
 import { pickGloss, type LearnerSetup } from '../../learner/learner-setup';
 import type { AnswerTask } from '../check-answer';
 import { AnswerActions } from './actions';
+import { HintLine } from './hint-line';
 import { hintText } from './hint-text';
 import { NudgeText } from './nudge-text';
 import { Question } from './typed-exercise';
@@ -92,6 +92,9 @@ export function OrderExercise({
         aria-label={t('lineLabel')}
         className="mt-4 flex min-h-14 flex-wrap items-end gap-1.5 border-b-2 border-brand-ink pb-1.5"
       >
+        {line.length === 0 && !isAnswered && (
+          <span className="self-center px-1 text-muted-foreground">{t('orderCue')}</span>
+        )}
         {line.map(token)}
       </fieldset>
       {!isAnswered && (
@@ -101,9 +104,7 @@ export function OrderExercise({
       )}
       <div id={noteId} aria-live="polite">
         {!isAnswered && isHinted && (
-          <p className="mt-2 text-sm">
-            <ExplainText text={hintText(task, { lang, explainIn: setup.explainIn, t })} lang={lang} />
-          </p>
+          <HintLine text={hintText(task, { lang, explainIn: setup.explainIn, t })} lang={lang} />
         )}
         {!isAnswered && nudge !== null && <NudgeText reason={nudge} lang={lang} explainIn={setup.explainIn} />}
       </div>

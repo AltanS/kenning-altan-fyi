@@ -1,4 +1,5 @@
 import type { TFunction } from 'i18next';
+import { ChevronRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { Link } from '#app/components/link';
@@ -34,7 +35,7 @@ export function UnitLine({ row, lang, explainIn }: UnitLineProps) {
   return (
     <li
       className={cn(
-        'relative grid grid-cols-[2rem_1fr_auto] items-baseline gap-x-2 border-b py-3.5',
+        'group relative grid grid-cols-[2rem_1fr_auto] items-baseline gap-x-2 border-b py-3.5',
         isCurrent && '-mt-px border-y border-y-brand-ink py-4',
       )}
     >
@@ -45,14 +46,26 @@ export function UnitLine({ row, lang, explainIn }: UnitLineProps) {
         to={rulePath(unit.id)}
         lang={explainIn}
         className={cn(
-          'min-w-0 font-semibold underline underline-offset-4 hover:no-underline',
-          !isCurrent && 'after:absolute after:inset-0',
+          'min-w-0 font-semibold underline-offset-4',
+          // A row that is one link says so with its arrow. The unit of now has buttons, so its title is a link of its own.
+          isCurrent ? 'col-start-2 col-end-4 underline hover:no-underline' : 'group-hover:underline after:absolute after:inset-0',
           isLater && 'text-muted-foreground',
         )}
       >
         {unit.title[explainIn]}
       </Link>
-      <span className="text-xs text-muted-foreground">{stateText(row, t)}</span>
+      <span
+        className={cn(
+          'flex items-center gap-2 text-xs text-muted-foreground',
+          isCurrent && 'col-start-2 col-end-4 row-start-1 mb-0.5 font-semibold text-foreground',
+        )}
+      >
+        {stateText(row, t)}
+        {/* Without a word beside it the arrow would stand on the baseline, higher than in the other rows. */}
+        {!isCurrent && (
+          <ChevronRight aria-hidden="true" className={cn('size-4 self-center', state === 'later' && 'translate-y-1')} />
+        )}
+      </span>
       {example !== undefined && (
         <span
           lang={lang}

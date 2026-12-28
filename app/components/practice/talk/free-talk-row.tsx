@@ -28,7 +28,7 @@ export function FreeTalkRow() {
       {model === null ?
         <button type="button" className={ROW} onClick={() => setOpen(true)}>
           <span className={ROW_TITLE}>{t('talk.free')}</span>
-          <ChevronRight aria-hidden="true" className="row-span-2 size-4" />
+          <ChevronRight aria-hidden="true" className="row-span-2 size-4 text-muted-foreground" />
           <span className={ROW_NOTE}>{t('talk.freeNeeds')}</span>
         </button>
       : <RowLink to={FREE_TALK_PATH} title={t('talk.free')}>

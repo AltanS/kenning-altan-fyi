@@ -62,7 +62,7 @@ export function FreeStart({ language, who, info, onStart }: FreeStartProps) {
                 onClick={() => setTopic(isOn ? '' : idea)}
                 className={cn(
                   'inline-flex min-h-11 cursor-pointer items-center rounded-full border px-3.5 text-sm outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50',
-                  isOn && 'border-brand-ink font-semibold',
+                  isOn ? 'border-brand-ink bg-accent' : 'hover:border-brand-ink/40 hover:bg-primary/5',
                 )}
               >
                 {idea}

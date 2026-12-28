@@ -6,8 +6,8 @@ import { cn } from '#app/lib/utils';
 import { languageName } from '../../text/language-name';
 import type { Field } from './letter-keys';
 
-/** 'gap' stands inside a sentence, 'line' is one line of the page, 'text' grows with a sentence. */
-export type InkKind = 'gap' | 'line' | 'text';
+/** 'gap' stands inside a sentence, 'line' is one line of the page, 'text' grows with a sentence, 'spare' is not asked for. */
+export type InkKind = 'gap' | 'line' | 'text' | 'spare';
 
 export interface InkFieldProps {
   kind: InkKind;
@@ -27,12 +27,22 @@ function submitOnEnter(event: KeyboardEvent<HTMLTextAreaElement>): void {
   event.currentTarget.form?.requestSubmit();
 }
 
+/** Once the answer is in, the line fades and the field takes no wash: nobody shall try to write there. */
 const INK =
-  'rounded-none border-b-2 border-brand-ink bg-transparent font-mono font-semibold outline-none focus:rounded-t-md focus:bg-muted';
+  'rounded-none border-b-2 border-brand-ink bg-transparent font-mono font-semibold outline-none placeholder:font-sans placeholder:text-base placeholder:font-normal placeholder:text-muted-foreground read-only:border-brand-ink/40 focus:rounded-t-md focus:bg-muted read-only:focus:bg-transparent';
+
+const ONE_LINE = {
+  gap: 'field-sizing-content h-10 max-w-full min-w-18',
+  line: 'mt-3 block h-13 w-full text-[1.375rem]',
+  spare: 'mt-1 block h-11 w-full border-brand-ink/40 text-lg focus:border-brand-ink',
+} as const satisfies Record<Exclude<InkKind, 'text'>, string>;
 
 /** A field that looks like the line one writes on. The ink line under it is the field at rest and with focus. */
 export function InkField({ kind, lang, value, onChange, isLocked, fieldRef, describedBy }: InkFieldProps) {
   const { t, i18n } = useTranslation('session');
+  const label = t('yourAnswer', { language: languageName(lang, i18n.language) });
+  // A gap has its sentence around it, and the spare line has its invitation above it.
+  const hasCue = !isLocked && (kind === 'line' || kind === 'text');
   const shared = {
     lang,
     value,
@@ -42,7 +52,8 @@ export function InkField({ kind, lang, value, onChange, isLocked, fieldRef, desc
     autoCorrect: 'off',
     spellCheck: false,
     enterKeyHint: 'go',
-    'aria-label': t('yourAnswer', { language: languageName(lang, i18n.language) }),
+    placeholder: hasCue ? label : undefined,
+    'aria-label': label,
     'aria-describedby': describedBy,
   } as const;
 
@@ -72,11 +83,7 @@ export function InkField({ kind, lang, value, onChange, isLocked, fieldRef, desc
       }}
       type="text"
       onChange={(event) => onChange(event.target.value)}
-      className={cn(
-        INK,
-        'px-1 py-0.5',
-        kind === 'line' ? 'mt-3 block h-13 w-full text-[1.375rem]' : 'field-sizing-content h-10 max-w-full min-w-18',
-      )}
+      className={cn(INK, 'px-1 py-0.5', ONE_LINE[kind])}
     />
   );
 }

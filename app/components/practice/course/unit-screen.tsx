@@ -46,7 +46,9 @@ function RuleCard({
       <PageTitle backTo="/practice/course" backLabel={t('backCourse')}>
         {t('unit', { n })}
       </PageTitle>
-      <p className="mt-3 mb-1.5 text-sm text-muted-foreground">{unit.title[setup.explainIn]}</p>
+      <p lang={setup.explainIn} className="mt-2 mb-4 text-muted-foreground">
+        {unit.title[setup.explainIn]}
+      </p>
       <RuleBody
         unit={unit}
         lang={content.lang}
@@ -55,10 +57,10 @@ function RuleCard({
       />
       <RuleTutor key={unit.id} unitId={unit.id} lang={content.lang} />
       <div className="mt-8 flex flex-wrap gap-2">
-        <Button asChild className="h-11 px-4">
+        <Button asChild className="h-11 px-4 max-sm:flex-1">
           <Link to={`/practice/session?unit=${unit.id}`}>{t('practiseThis')}</Link>
         </Button>
-        <Button asChild variant="outline" className="h-11 px-4">
+        <Button asChild variant="outline" className="h-11 px-4 max-sm:flex-1">
           <Link to="/practice/course">{t('allUnits')}</Link>
         </Button>
       </div>

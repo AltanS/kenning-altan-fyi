@@ -24,18 +24,20 @@ export function TalkGoals({ scene, used, explainIn, onUse }: TalkGoalsProps) {
         {scene.goals.map((goal) => {
           const isUsed = used.includes(goal.id);
           return (
-            <li key={goal.id} className="flex items-center gap-3 py-1">
-              <span aria-hidden="true" className="grid size-4.5 shrink-0 place-items-center rounded-sm border">
+            <li key={goal.id} className="flex items-center gap-3 py-2">
+              <span aria-hidden="true" className="grid size-4.5 shrink-0 place-items-center rounded-xs border">
                 {isUsed && <Check className="size-3.5" />}
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block text-sm text-muted-foreground">{goal.say[explainIn]}</span>
-                <Target lang={scene.lang} className="block">
+                <Target lang={scene.lang} className="block wrap-anywhere">
                   {goal.model}
                 </Target>
                 {isUsed && <span className="sr-only">{t('said')}</span>}
               </span>
-              <QuietButton onClick={() => onUse(goal.model)}>{t('useLine')}</QuietButton>
+              <QuietButton aria-label={`${t('useLine')}: ${goal.model}`} onClick={() => onUse(goal.model)}>
+                {t('useLine')}
+              </QuietButton>
             </li>
           );
         })}

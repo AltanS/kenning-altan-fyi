@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 
 import type { Lang } from '#app/lib/lang';
 import type { Card } from '#app/lib/tutor/types';
+import { cn } from '#app/lib/utils';
 import { SentenceAuthors } from '../text/sentence-authors';
 import { AnswerLine } from '../text/target-text';
 import { lineNote, type StatusIcon } from './line-status';
@@ -36,7 +37,13 @@ export function WrittenLines({ lines, cards, today, lang, firstNew, isFinal }: W
         return (
           <li
             key={line.id}
-            className={`grid grid-cols-[1fr_auto] items-baseline gap-x-4 gap-y-0.5 border-b py-3 ${index >= firstNew ? 'motion-safe:animate-in motion-safe:fade-in-20 motion-safe:slide-in-from-bottom-3 motion-safe:duration-[260ms]' : ''}`}
+            className={cn(
+              'grid grid-cols-[1fr_auto] items-baseline gap-x-4 gap-y-0.5 border-b py-3',
+              // The ink rule says where the solved lines end and the line of now begins.
+              !isFinal && 'last:border-brand-ink',
+              index >= firstNew &&
+                'motion-safe:animate-in motion-safe:fade-in-20 motion-safe:slide-in-from-bottom-3 motion-safe:duration-[260ms]',
+            )}
           >
             <p className="min-w-0 text-[1.0625rem] wrap-anywhere">
               <AnswerLine parts={line.parts} lang={lang} />
