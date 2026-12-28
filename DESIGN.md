@@ -1,198 +1,117 @@
 # kenning.altan.fyi Design Language
 
-This product has its own look. A pure neutral scale on every surface, the
-mark's amber on the controls and nowhere else, a display grotesque for the chrome, and monospaced
-headwords. The chrome means the surrounding browser frame and UI shell. The
-visual feel is a quiet study tool: clean, text-forward, and unhurried. It is
-neither a playful consumer app nor a dense dashboard.
-
-The palette has moved twice, and the reason matters more than the values. It
-was teal and a display serif until M186, both copied from openplate
-(`openplate/DESIGN.md`), a sibling product. It became "Open blue" in M186, the
-operator's own choice. It became warm on 2026-09-05, read off the
-Kenning brand mark, a stack of rounded cards drawn in amber and coral. It became
-monochrome on 2026-09-06, when two attempts at a warm brand colour both read as
-brown and the operator chose "Mono Amber" from a ten-palette playground. The
-mark still came first: its amber is the one colour that survived. Do not read a
-token value or a font name back out of openplate, and do not repaint a token
-without asking what it does to the mark.
-
-What DOES still come from openplate is the component library: the shadcn
-primitives under `app/components/ui/` and the shape of the outer shell. That
-shared base saves work and keeps the two products structurally familiar, and it
-carries no colour and no face of its own, so the two can look nothing alike and
-still share it. This document defines the interface rules for THIS product. Use
-these recipes for all new UI. Do not invent new patterns.
+This product uses the **Ink & Saffron** design system (chosen by the operator on
+2026-12-28): warm ivory-stone paper (`#f4f2ec`) lifting crisp white cards in
+light mode, deep charcoal-slate (`#101114`) lifting elevated slate cards in dark
+mode, purposeful semantic colours paired with icons and line patterns for
+colour-blind clarity, Bricolage Grotesque for display headings, Inter Variable
+for copy and numbers, and Victor Mono Variable for target-language headwords.
 
 ---
 
-## 0. Two rules that override everything
+## 0. Rules that override everything
 
-These operator rules are enforced by a unit test
-(`tests/unit/design-rules.test.ts`). Code review forgets, but tests run on every
-build.
+These operator rules are enforced by unit tests (`tests/unit/design-rules.test.ts`).
 
-1. **Never use a thick left border to accentuate an element.** Do not use
-   `border-l-4`, `border-l-[3px]`, `border-left: 4px`, or `border-left: 3px`.
-   Lift a block with a background wash, a full hairline border, or an icon.
+1. **No single-side accent borders or 3D bottom lips on rounded corners.** Never
+   put `border-l-3`, `border-l-4`, `border-b-2`, `border-b-3`, `border-t-2`, or
+   hard bottom-lip shadows (`shadow-[0_2px_0_...]`) on any element with rounded
+   corners (`rounded-*`). Every rounded box uses a **uniform border on all four
+   sides** plus a soft neutral shadow (`shadow-xs`, `shadow-sm`, `shadow-md`).
+   Single-side hairlines (`border-b`, `border-r`) belong ONLY on flat,
+   square-cornered structural dividers (bars, sidebars, table rows).
 2. **Never use em dashes in copy, use a comma instead.** This rule applies to
    user-facing strings, code comments, and CLI output.
+3. **Never rely on colour alone (colour-blind accessibility).** Every semantic
+   state combines **colour + icon + line or border pattern**:
+   - **Target language / active blank:** Cobalt (`target`, `target-subtle`,
+     `target-border`) + language/pen icon + **uniform 4-sided dashed border** on
+     interactive blanks (`border-2 border-dashed border-target`, solid on focus).
+   - **Right / ready:** Emerald (`success`, `success-subtle`, `success-border`) +
+     check icon + **uniform solid border**.
+   - **Miss / retry:** Crimson (`miss`, `miss-subtle`, `miss-border`) + X or
+     retry icon + **uniform dashed border** (and `.bg-miss-striped` on progress
+     bar segments).
+   - **Grammar rule / hint:** Violet (`hint`, `hint-subtle`, `hint-border`) +
+     book or lightbulb icon + **uniform dotted border**.
+   - **Tappable target words & highlighted cue words:** Dotted text underline
+     (`underline decoration-dotted decoration-2 underline-offset-4`), never a
+     bottom border on a rounded box.
 
 ---
 
 ## 1. Principles
 
-1. **Neutrals carry everything, the amber carries the action.** Almost every
-   element is a pure neutral. Reserve the amber for elements that need user focus: the
-   primary button and a pressed control. No screen has a hero card.
-2. **The word is the subject.** Treat a search result as writing, not as a data
-   row. Format text with care: set a readable line width, add generous line
-   spacing, and maintain clear contrast between the translation, the
-   explanation, and the examples.
-3. **Feedback is mandatory.** Every asynchronous action shows its state. A
+1. **Purposeful colour, never decoration.** Warm stone paper separates elevated
+   white cards cleanly; cobalt signals the language you are learning; saffron
+   marks primary actions; emerald, crimson and violet carry feedback and
+   grammar context.
+2. **Use desktop space wisely.** Never strand a 600 px strip inside an empty
+   2000 px white void on desktop. At `lg:` and `xl:`, use balanced 2-column
+   workspaces (`max-w-6xl`): an elevated focal card paired with a context rail
+   (session progress, completed items, unit rule card, or side-by-side panes).
+   Collapse cleanly into one calm column on 390 px phones.
+3. **Global active learning language.** The sidebar (desktop) and header/drawer
+   (mobile) keep the learner's active language (`person.activeLang`) always
+   visible and one tap away. Practice, Make a Course, Community Courses, and
+   Translate follow it automatically.
+4. **Feedback is mandatory.** Every asynchronous action shows its state. A
    pending button displays a spinner and a dynamic label. A data update triggers
    a toast message. A destructive action opens a confirmation dialog.
    `window.confirm` is banned. Never leave the interface looking frozen.
-4. **Dark mode is a first-class parallel palette**, not an inversion. Every
-   recipe below includes an explicit dark variant. Ship both palettes with every
-   new component.
-5. **Soft but dense.** Combine generous corner curves, subtle shadows, and
-   compact data density.
-6. **A control that names the data must name the data that was USED.** Where the
-   app resolves, repairs or detects a value, the control shows the resolved
-   value, never the one the reader asked for. The language bar rendered the
-   requested target `Deutsch` over results that were already in English, and
-   every result link on the same page said `to=en`. Nothing on
-   screen looked broken, which is what makes this class of bug expensive. If a
-   label and a query can be taken from two different values, they eventually
-   will be, so take both from one.
+5. **Dark mode is a first-class parallel palette**, not an inversion. Ship both
+   light and dark tokens with every component.
+6. **A control that names the data must name the data that was USED.** If a
+   label and a query can be taken from two different values, take both from one.
 
 ---
 
-## 2. Color tokens
+## 2. Color tokens (Ink & Saffron)
 
-Semantic tokens live in `app/app.css` as HSL triplets, following shadcn
-convention. Every surface and hairline border is a pure neutral: zero
-saturation, no tint in either direction. The one colour in the interface is the
-mark's amber, and it appears only on filled controls. The values below are the
-ones in `app/app.css`. Change them in one place and copy them here in the same
-edit: a token table that drifts from the stylesheet is worse than no table.
+Semantic tokens live in `app/app.css` as HSL triplets and Tailwind `@theme`
+colours. Keep this table synced with `app/app.css`.
 
-| Token                  | Light           | Dark            | Usage                         |
-| ---------------------- | --------------- | --------------- | ----------------------------- |
-| `--background`         | `0 0% 100%`     | `0 0% 4%`       | page                          |
-| `--foreground`         | `0 0% 8%`       | `0 0% 97%`      | text                          |
-| `--card`               | `0 0% 100%`     | `0 0% 8%`       | card surfaces                 |
-| `--muted`              | `0 0% 96%`      | `0 0% 14%`      | hover surfaces, subdued fills |
-| `--accent`             | `0 0% 93%`      | `0 0% 17%`      | hover surfaces, subdued fills |
-| `--muted-foreground`   | `0 0% 38%`      | `0 0% 70%`      | secondary text                |
-| `--border` / `--input` | `0 0% 86%`      | `0 0% 18%`      | hairlines                     |
-| `--primary`            | `39 95% 54%`    | `39 95% 58%`    | filled controls only          |
-| `--primary-foreground` | `0 0% 8%`       | `0 0% 6%`       | dark ink ON primary           |
-| `--brand-ink`          | `0 0% 8%`       | `0 0% 97%`      | brand text, hairlines, indicators |
-| `--brand-1`            | `39 95% 54%`    | `39 95% 60%`    | the amber washes              |
-| `--destructive`        | `356 78% 42%`   | `356 85% 66%`   | delete, disconnect            |
-| `--success`            | `150 75% 26%`   | `150 64% 55%`   | confirmed state               |
-| `--warning`            | `40 96% 27%`    | `42 95% 58%`    | caution state                 |
-| `--ring`               | `0 0% 8%`       | `0 0% 97%`      | focus rings                   |
+| Token | Light | Dark | Usage |
+| --- | --- | --- | --- |
+| `--background` | `45 25% 95%` | `225 12% 7%` | warm paper / dark slate canvas |
+| `--card` | `0 0% 100%` | `222 16% 13%` | elevated card surfaces |
+| `--surface-subtle` | `48 25% 97%` | `220 18% 10%` | nested prompt & stat panels |
+| `--sidebar-background` | `44 24% 90%` | `223 14% 10%` | desktop navigation sidebar |
+| `--foreground` | `40 8% 9%` | `220 14% 96%` | primary ink |
+| `--muted-foreground` | `42 7% 34%` | `220 13% 69%` | secondary text |
+| `--border` / `--border-strong` | `42 18% 83%` / `42 14% 70%` | `221 16% 20%` / `222 16% 28%` | hairlines & card outlines |
+| `--primary` / `--primary-foreground` | `38 81% 50%` / `42 63% 6%` | `39 91% 56%` / `42 59% 6%` | saffron filled controls + dark ink |
+| `--target` / `--target-subtle` / `--target-border` | `224 76% 48%` / `221 100% 97%` / `221 92% 78%` | `213 94% 68%` / `220 42% 16%` / `217 62% 42%` | target language, blanks, active lang badge |
+| `--success` / `--success-subtle` / `--success-border` | `142 71% 29%` / `145 81% 96%` / `142 77% 73%` | `142 69% 58%` / `148 36% 14%` / `142 50% 34%` | right answers, offline ready |
+| `--miss` / `--miss-subtle` / `--miss-border` | `0 74% 42%` / `0 86% 97%` / `0 94% 82%` | `0 91% 71%` / `0 38% 16%` / `0 54% 40%` | wrong answers, retry markers |
+| `--hint` / `--hint-subtle` / `--hint-border` | `263 70% 50%` / `252 100% 98%` / `255 92% 85%` | `255 92% 85%` / `258 34% 17%` / `256 46% 42%` | grammar rules, hints, AI course badges |
 
-**The page and the card are both pure white, and that is the palette.** Cards
-separate by their border, never by their fill. The greys (`--muted`, `--accent`,
-`--secondary`, the `--sidebar-*` set) carry hover, chrome and depth. Never
-reintroduce a tinted page to "lift" a card.
+**Saffron text contrast:** `--primary` takes dark ink (`--primary-foreground`)
+on both light and dark themes. Never put white text on `--primary`.
 
-**Mono Amber, chosen 2026-09-06.** The operator picked this from a ten-palette
-playground built on one real screen. Two warm palettes were rejected before it,
-and the history is kept here because it explains the shape of the tokens.
+**Colour is never the only signal (WCAG 1.4.1):** Every semantic state pairs
+colour with an icon and a border or line style (solid for right/confirmed,
+dashed for blanks and misses, dotted for grammar hints and tappable words,
+diagonal stripe `.bg-miss-striped` for missed progress segments). Links stay
+underlined at rest or sit inside an obvious button or card.
 
-**Saturation is literally zero on every surface, hairline and glyph.** The
-mark's amber is the only colour in the interface, and it lands on exactly one
-kind of thing: a filled control. Everything a warm palette said with hue, this
-one says with weight, spacing and a hairline.
+**Uniform borders on rounded surfaces:** Rounded elements (`rounded-*`) always
+carry a uniform border on all four sides plus a soft neutral shadow. Never add
+a thicker or contrasting `border-b-*`, `border-l-*`, `border-t-*`, or
+`border-r-*` to a rounded element, and never add 3D bottom-lip shadows
+(`shadow-[0_2px_0_...]`).
 
-**Why the two warm palettes failed.** The mark is drawn in `hsl(39 95% 54%)`
-amber and `hsl(7 93% 62%)` coral. That amber measures **1.93:1** on white, so
-`--primary` was twice the amber darkened until white text could sit on it:
-`hsl(32 90% 30%)`, then `hsl(18 95% 40%)`. Both cleared 4.5:1 and both read as
-brown. Darkening a 54%-lightness amber that far IS brown. The constraint was
-never the amber, it was the white text.
+**Where semantic styling shows up:**
 
-**So the text flips, and that survives into this palette.** `--primary` is the
-drawn amber untouched and it takes a near-black `--primary-foreground`, which
-measures **9.51:1** on it in light and **10.47:1** in dark. Buttons are the
-colour of the logo. Never put white text on `--primary`.
-
-**`--brand-ink` is not a colour here, and it is still a token.** A fill can take
-dark text; a glyph cannot. Brand-weighted TEXT owes 4.5:1 to the page and the
-amber gives 1.93:1, so under this palette every brand glyph, hairline, focus
-ring and 2px indicator resolves to the page's own ink: `0 0% 8%` light,
-`0 0% 97%` dark. Keep the token separate from `--foreground`. Repointing it is
-how brand colour returns to the text if this palette ever softens, and
-collapsing the two would make that a find-and-replace across 30 call sites.
-
-**Colour is never a link's only cue, because here there is no colour to spare.**
-A link that was `text-brand-ink hover:underline` is invisible as a link under
-this palette. Every such link is underlined at rest. Hover states that only
-changed the text colour now change the underline instead. Any NEW link follows
-the same rule: underline at rest, or a shape the reader can see without hue.
-
-**The mark's coral is no longer a token.** `--brand-2` had one job, the middle
-stop of a wash, and a monochrome palette has no room for a second hue in a wash. The mark still draws its coral card
-as a literal in `kenning-mark.tsx`, because a mark is artwork and never reads a
-UI token, so the logo is unchanged.
-
-**Shadows are neutral black.** They were tinted hue 28 while the surfaces were
-warm cream. On a pure white page a tinted shadow reads as a stain.
-
-The measured values, so nobody re-derives them: `--foreground` is 18.36:1 on the
-light page, `--muted-foreground` 6.20:1. In dark, `--foreground` is 17.19:1 on
-the card, `--muted-foreground` 8.71:1, and the amber as a fill 10.05:1.
-
-**The three state tokens, and the one honest weakness in them.** `--destructive`,
-`--success` and `--warning` are the only status colours. `--success` and
-`--warning` are new: the badge, alert and toast primitives were carrying raw
-`green-*`, `amber-*` and `orange-*` utilities, which stayed cold and un-themed
-when the palette went warm. Soft fills are alpha over the token
-(`bg-success/10 text-success`), so neither needs a `-foreground`. Measured as
-text: success 5.83:1 light and 9.65:1 dark, warning 5.96:1 and 10.62:1,
-destructive 6.26:1 and 5.68:1.
-
-`--destructive`, `--success` and `--warning` are the ONLY saturated colours in
-the app besides the amber. In a monochrome interface that makes them carry more
-weight than they did, which is correct: a state is exactly what should interrupt
-a neutral page. Dark `--destructive` was `0 70% 45%` before 2026-09-05 and
-measured **3.08:1** on the dark card, below the 4.5:1 floor. That was a live
-accessibility failure and it stays fixed.
-
-**`--warning` sits close to `--primary`, and this palette makes that worse, not
-better.** The brand IS amber and amber is what caution looks like. There is no
-warm hue left that reads as "caution" and not as "brand". So the rule is not a
-colour rule: **a warning state must always carry its icon, and
-colour is never its only signal.** That is WCAG 1.4.1 regardless, and here it is
-also the thing that makes the state legible at all. Never ship a warning that is
-distinguished by hue alone, and never put a `--warning` fill next to a
-`--primary` one.
-
-**`--brand-1` is not a second primary.** It is the drawn amber at full strength
-and it has one job: the stops of the wash below. It carries no text, no control,
-no state and no meaning, which is why full strength is safe: the wash puts it
-under 0.15 alpha, where contrast does not apply. `--brand-1` and
-`--primary` hold the same value today and are still separate tokens. One is a
-wash, the other is a control surface, and a future control-contrast fix must not
-repaint the wash with it.
-
-**Brand discipline.** Every neutral in the app is untinted. There is one saturated
-surface, `.surface-brand-soft` in `app.css`: a gradient over
-`hsl(var(--brand-1) / ...)`, paired with `border-dashed`. Only the offline screen
-uses it. Cards, rows and inputs use `bg-card` and never take a brand fill, and
-there is no hero card on any screen.
-
-**Where the brand shows up otherwise**, use only these token-based treatments:
-
-| Surface                          | Treatment                                                                            |
-| -------------------------------- | ------------------------------------------------------------------------------------ |
-| Section labels above a block      | `text-[11px] font-semibold uppercase tracking-[0.11em] text-brand-ink`, optional hairline at `bg-brand-ink/20` |
-| Card titles, app-wide             | `font-display` (Bricolage Grotesque) via the `CardTitle` primitive, never on a live figure |
+| Surface | Treatment |
+| --- | --- |
+| Primary action button | `bg-primary text-primary-foreground shadow-xs` (saffron + dark ink) |
+| Target-language stage / badge | `bg-target-subtle border border-target-border text-target` + language/pen icon |
+| Interactive exercise blank | `rounded-lg border-2 border-dashed border-target bg-card text-target` (uniform all 4 sides; solid border on focus) |
+| Right / ready banner or tag | `bg-success-subtle border border-success-border text-success` + check icon |
+| Miss / retry banner or tag | `bg-miss-subtle border border-dashed border-miss-border text-miss` + X or retry icon |
+| Rule / hint reference box | `bg-hint-subtle border border-dotted border-hint-border text-hint` + book or lightbulb icon |
+| Card titles, app-wide | `font-display` (Bricolage Grotesque) via `CardTitle`, never on live numbers (use `tabular-nums`) |
 | Interactive row or chip hover     | `hover:border-brand-ink/40 hover:bg-primary/5`                                        |
 | Active bottom-nav tab             | `bg-primary/5` plus an `after:` top rule at `bg-brand-ink`                             |
 | Active sidebar row                | the `SidebarMenuButton` `isActive` state, which already carries the brand              |
