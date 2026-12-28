@@ -55,7 +55,7 @@ export function InstallCard({ offer }: { offer: InstallOffer }): ReactElement | 
   if (offer.kind === 'pending') return null;
 
   return (
-    <div className="rounded-xl border bg-card p-6">
+    <div className="rounded-lg border bg-card p-4 shadow-sm">
       <h2 className="font-display text-base font-semibold">{t('settings.installTitle')}</h2>
       <p className="mt-2 text-sm text-muted-foreground">{t('settings.installBody')}</p>
       {offer.kind === 'installed' && <p className="mt-4 text-sm">{t('settings.installedNote')}</p>}
