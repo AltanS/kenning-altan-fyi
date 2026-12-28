@@ -6,12 +6,13 @@ import type { PartState } from '#app/lib/own-course/part-line-of';
 import { cn } from '#app/lib/utils';
 import { inPlace } from './in-place';
 
+/** A part that failed has stripes, so the bar can be read without its colours. */
 const BAR = {
-  ready: 'bg-brand-ink',
-  writing: 'pulse-soft bg-brand-ink/50',
-  checking: 'pulse-soft bg-brand-ink/50',
-  failed: 'bg-warning',
-  notYet: 'bg-accent',
+  ready: 'border-success bg-success',
+  writing: 'pulse-soft border-target bg-target',
+  checking: 'pulse-soft border-target bg-target',
+  failed: 'border-miss bg-miss-striped',
+  notYet: 'bg-muted',
 } as const satisfies Record<PartState, string>;
 
 export interface ProgressHeadProps {
@@ -28,7 +29,7 @@ export function ProgressHead({ title, states, facts, action }: ProgressHeadProps
   const { t } = useTranslation('own');
   const ready = states.filter((state) => state === 'ready').length;
   return (
-    <div className="border-b p-4">
+    <div>
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0">
           {title !== undefined && <p className="text-sm break-words text-muted-foreground">{title}</p>}
@@ -37,9 +38,9 @@ export function ProgressHead({ title, states, facts, action }: ProgressHeadProps
         {action}
       </div>
       {/* The sentence above says the same in words. */}
-      <div aria-hidden="true" className="mt-4 flex gap-1">
+      <div aria-hidden="true" className="mt-4 flex gap-1.5">
         {inPlace(states).map(({ at, entry: state }) => (
-          <div key={at} className={cn('h-1.5 flex-1 rounded-full transition-colors', BAR[state])} />
+          <div key={at} className={cn('h-2.5 flex-1 rounded-full border transition-colors', BAR[state])} />
         ))}
       </div>
       {facts !== null && <p className="mt-3 max-w-[60ch] text-sm text-muted-foreground tabular-nums">{facts}</p>}

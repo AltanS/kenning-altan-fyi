@@ -1,4 +1,4 @@
-/** The written line of the wish: the ink line of the lookup field, and it grows with the text. Enter sends. */
+/** Where the wish is written: a dashed field, as every blank of the app, and solid while it is written in. Enter sends. */
 import type { ComponentProps } from 'react';
 
 export function InkTextarea({ onEnter, ...props }: ComponentProps<'textarea'> & { onEnter: () => void }) {
@@ -12,7 +12,7 @@ export function InkTextarea({ onEnter, ...props }: ComponentProps<'textarea'> & 
         event.preventDefault();
         onEnter();
       }}
-      className="field-sizing-content mt-2 block min-h-13 w-full resize-none rounded-none border-0 border-b-2 border-brand-ink bg-transparent px-1 py-1.5 font-mono text-[1.375rem] leading-[1.6] font-semibold wrap-anywhere outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+      className="mt-3 block field-sizing-content min-h-15 w-full resize-none rounded-xl border-2 border-dashed border-target-border bg-card px-4 py-3 font-mono text-xl leading-relaxed wrap-anywhere shadow-xs transition-[border-color,box-shadow] outline-none hover:border-target focus:border-solid focus:border-target focus:ring-2 focus:ring-target/20 aria-invalid:border-miss aria-invalid:focus:ring-miss/20"
     />
   );
 }

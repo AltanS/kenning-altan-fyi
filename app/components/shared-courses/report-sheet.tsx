@@ -3,13 +3,14 @@
  * course, the reason and the text, which the sheet says.
  */
 import { useId, useState, type FormEvent } from 'react';
-import { Check } from 'lucide-react';
+import { CircleCheck } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { ReadExercises } from '#app/components/own-course/course-reader';
 import { exercisePlaces } from '#app/components/own-course/exercise-places';
 import { FaultLine } from '#app/components/own-course/fault-line';
 import { PANEL } from '#app/components/own-course/panel';
+import { BOX, INK } from '#app/components/own-course/tones';
 import { Button } from '#app/components/ui/button';
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '#app/components/ui/sheet';
 import { Textarea } from '#app/components/ui/textarea';
@@ -72,8 +73,8 @@ function ReportForm({ course, exercise }: Pick<ReportSheetProps, 'course' | 'exe
 
   if (sent.state === 'sent') {
     return (
-      <output className={cn('mx-4 mt-2 flex items-center gap-3 p-4 text-sm', PANEL)}>
-        <Check aria-hidden="true" className="size-5 shrink-0 text-success" />
+      <output className={cn('mx-4 mt-2 flex items-center gap-3 rounded-xl p-4 text-sm', BOX.success)}>
+        <CircleCheck aria-hidden="true" className={cn('size-5 shrink-0', INK.success)} />
         {t('reportSent')}
       </output>
     );

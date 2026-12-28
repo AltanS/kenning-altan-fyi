@@ -8,7 +8,7 @@ import { useTranslation } from 'react-i18next';
 import { Link } from '#app/components/link';
 import { FaultLine } from '#app/components/own-course/fault-line';
 import { PANEL } from '#app/components/own-course/panel';
-import { languageName } from '#app/components/practice/text/language-name';
+import { LangPill, Pill } from '#app/components/own-course/pill';
 import { ContentLoading } from '#app/components/practice/ui/content-loading';
 import { PageTitle } from '#app/components/practice/ui/page-title';
 import { TextButton } from '#app/components/practice/ui/text-link';
@@ -36,12 +36,12 @@ export function MineScreen() {
   const userId = useEffectiveUserId();
   const view = sheetViewOf({ isOpen: true, userId, meStatus: me.status });
   return (
-    <div className="mx-auto w-full max-w-[42rem]">
+    <div className="mx-auto w-full max-w-6xl">
       <PageTitle backTo={SHARED_PATH} backLabel={t('back')}>
         {t('mineTitle')}
       </PageTitle>
       {view === 'account' && (
-        <div className={cn('mt-6 pt-4', PANEL)}>
+        <div className={cn('mt-6 max-w-2xl pt-4', PANEL)}>
           <AccountWays />
         </div>
       )}
@@ -82,7 +82,7 @@ function Mine({ userId }: { userId: number }) {
     );
   }
   return (
-    <ul className="mt-6 grid gap-3">
+    <ul className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-2">
       {courses.map((course) => (
         <MineRow key={course.id} course={course} userId={userId} isHere={[...here.courses, ...here.newerApp].some(({ id }) => id === course.id)} onTaken={reload} />
       ))}
@@ -99,7 +99,7 @@ interface MineRowProps {
 }
 
 function MineRow({ course, userId, isHere, onTaken }: MineRowProps) {
-  const { t, i18n } = useTranslation('shared');
+  const { t } = useTranslation('shared');
   const [isBusy, setIsBusy] = useState(false);
   const [problem, setProblem] = useState<TakeBackProblem | null>(null);
   const isPublic = course.versions.some(({ state }) => state === 'public');
@@ -115,15 +115,18 @@ function MineRow({ course, userId, isHere, onTaken }: MineRowProps) {
   }
 
   return (
-    <li className={PANEL}>
-      <div className="px-4 pt-4">
+    <li className={cn('flex flex-col', PANEL)}>
+      <div className="p-4 sm:p-5">
         <h3 className="text-lg leading-snug font-semibold break-words">{course.title}</h3>
-        <p className="mt-0.5 text-xs text-muted-foreground">
-          {languageName(course.lang, i18n.language)}, {course.level}
-        </p>
-        <ul className="mt-3 divide-y border-t">
+        <div className="mt-2.5 flex flex-wrap gap-2">
+          <LangPill lang={course.lang} />
+          <Pill tone="neutral" className="text-foreground">
+            {course.level}
+          </Pill>
+        </div>
+        <ul className="mt-4 grid gap-4">
           {course.versions.map((version) => (
-            <li key={version.version} className="py-3">
+            <li key={version.version}>
               <p className="text-sm font-medium tabular-nums">{t('mineVersion', { n: version.version })}</p>
               <ShareStateText state={stateOfVersion(version)} />
               <ShareReason state={stateOfVersion(version)} />
@@ -131,8 +134,10 @@ function MineRow({ course, userId, isHere, onTaken }: MineRowProps) {
           ))}
         </ul>
       </div>
+      {problem !== null && <FaultLine className="mx-4 mt-0 mb-4 sm:mx-5">{t(takeBackProblemKey(problem))}</FaultLine>}
+      {/* At the foot, so two cards side by side end on the same line. */}
       {hasActions && (
-        <div className="flex flex-wrap items-center gap-x-5 border-t px-4 py-2">
+        <div className="mt-auto flex flex-wrap items-center gap-x-5 border-t px-4 py-2 sm:px-5">
           {isHere && (
             <Link to={madeCoursePath(course.id)} className={ROW_LINK}>
               {t('open')}
@@ -150,7 +155,6 @@ function MineRow({ course, userId, isHere, onTaken }: MineRowProps) {
           )}
         </div>
       )}
-      {problem !== null && <FaultLine className="mt-0 px-4 pb-3">{t(takeBackProblemKey(problem))}</FaultLine>}
     </li>
   );
 }

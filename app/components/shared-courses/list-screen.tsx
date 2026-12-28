@@ -1,4 +1,4 @@
-import { useCallback } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router';
 
@@ -14,13 +14,14 @@ import { useIsOffline } from '#app/hooks/use-is-offline';
 import { useLive } from '#app/lib/store/use-live';
 import { coursesClient, type Problem } from '#app/lib/shared-courses/client';
 import type { CourseList, CourseQuery } from '#app/lib/shared-courses/contract';
-import { ALL, readFilters, withFilter, type LearnerDefaults } from '#app/lib/shared-courses/list-filters';
+import { ALL, readFilters, type LearnerDefaults } from '#app/lib/shared-courses/list-filters';
 import { MAKE_PATH, madeCoursePath } from '#app/lib/own-course/addresses';
 import type { ShelfEntry } from '#app/lib/own-course/shelf';
 import { MINE_PATH } from '#app/lib/shared-courses/paths';
 import { standingsOf, type CardStanding, type Standing } from '#app/lib/shared-courses/standing';
 import { useEffectiveUserId } from '#app/hooks/use-effective-user-id';
 import { cn } from '#app/lib/utils';
+import { addressAfter, addressAfterSwitch } from './filter-address';
 import { useRequest, useShelf } from './hooks';
 import { FiltersBar, type FilterName } from './list-filters-bar';
 import { ListRow } from './list-row';
@@ -33,31 +34,46 @@ export function ListScreen() {
   const userId = useEffectiveUserId();
   const learner = useLearner();
   return (
-    <div className="mx-auto w-full max-w-[42rem]">
-      <PageTitle backTo="/practice" backLabel={t('course:back')}>
-        {t('title')}
-      </PageTitle>
-      <p className="mt-3 max-w-[60ch] text-sm text-muted-foreground">{t('intro')}</p>
-      {userId !== null && (
-        <Link to={MINE_PATH} className="mt-1 inline-flex min-h-11 items-center text-sm underline underline-offset-4 hover:no-underline">
-          {t('mineTitle')}
-        </Link>
-      )}
+    <div className="mx-auto w-full max-w-6xl">
+      <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+        <div className="min-w-0">
+          <PageTitle backTo="/practice" backLabel={t('course:back')}>
+            {t('title')}
+          </PageTitle>
+          <p className="mt-2 max-w-[60ch] text-sm text-muted-foreground">{t('intro')}</p>
+        </div>
+        {userId !== null && (
+          <Button asChild variant="outline" className="h-11 px-4">
+            <Link to={MINE_PATH}>{t('mineTitle')}</Link>
+          </Button>
+        )}
+      </div>
       {learner === null ? <ContentLoading /> : <Catalogue learner={learner} />}
     </div>
   );
 }
 
+function useFirstPageOnSwitch({ lang }: LearnerDefaults, setParams: ReturnType<typeof useSearchParams>[1]): void {
+  const last = useRef(lang);
+  useEffect(() => {
+    if (last.current === lang) return;
+    last.current = lang;
+    setParams(addressAfterSwitch, { replace: true });
+  }, [lang, setParams]);
+}
+
 function Catalogue({ learner }: { learner: LearnerDefaults }) {
   const [params, setParams] = useSearchParams();
+  useFirstPageOnSwitch(learner, setParams);
   const { lang, level, explainIn, page } = readFilters(params, learner);
   const load = useCallback(() => coursesClient.list({ lang, level, explainIn, page }), [lang, level, explainIn, page]);
   const { value, reload } = useRequest(load);
-  const set = (name: FilterName | 'page', next: string): void => setParams(withFilter(params, { name, value: next }), { replace: name !== 'page' });
+  const set = (name: FilterName | 'page', next: string): void =>
+    setParams(addressAfter(params, { name, value: next }, learner.lang), { replace: name !== 'page' });
   const query: CourseQuery = { lang, level, explainIn, page };
   return (
     <>
-      <FiltersBar query={query} onChange={set} />
+      <FiltersBar query={query} learning={learner.lang} onChange={set} />
       {value === null && <ContentLoading />}
       {value?.ok === false && <ListProblem problem={value.problem} onRetry={reload} />}
       {value?.ok === true && <Results list={value.value} query={query} onSet={set} />}
@@ -88,17 +104,17 @@ function Results({ list, query, onSet }: { list: CourseList; query: CourseQuery;
   }
   const kindOf = (id: string): Standing['kind'] => standings.find((standing) => standing.id === id)?.kind ?? 'absent';
   return (
-    <section className="mt-7">
+    <section className="mt-6">
       <h3 className="mb-3 text-sm font-semibold tabular-nums">
         <output>{t('count', { count: list.total })}</output>
       </h3>
-      <ul className="grid gap-3">
+      <ul className="grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-2">
         {list.courses.map((card) => (
           <ListRow key={card.id} card={card} standing={kindOf(card.id)} />
         ))}
       </ul>
       {list.pages > 1 && (
-        <nav className="mt-5 flex items-center justify-between gap-3 text-sm">
+        <nav className="mt-6 flex items-center justify-between gap-3 text-sm">
           <Button variant="outline" className="h-11" disabled={list.page <= 1} onClick={() => onSet('page', String(list.page - 1))}>
             {t('previous')}
           </Button>
@@ -127,7 +143,7 @@ function Empty({ query, own, onAllLanguages }: EmptyProps) {
   const way =
     first === undefined ? { to: MAKE_PATH, label: t('make') } : { to: own.length === 1 ? madeCoursePath(first.id) : '/practice', label: t('emptyShare') };
   return (
-    <div className={cn('mt-6 p-5', PANEL)}>
+    <div className={cn('mt-6 p-5 sm:p-6', PANEL)}>
       <output className="block text-lg leading-snug font-semibold tracking-tight text-balance">{title}</output>
       <p className="mt-1.5 max-w-[60ch] text-sm text-muted-foreground">{t('emptyBody')}</p>
       <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">

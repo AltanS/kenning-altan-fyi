@@ -13,7 +13,7 @@ export function OpenRun({ run, onGoOn, onRemove }: { run: RunView; onGoOn: () =>
   const { t } = useTranslation('own');
   return (
     <div className="mt-6">
-      <Notice icon={PencilLine} title={t('openRun', { title: run.plan?.title ?? run.wish.request })} body={[t('openRunBody', { done: readyParts(run) })]}>
+      <Notice icon={PencilLine} tone="target" title={t('openRun', { title: run.plan?.title ?? run.wish.request })} body={[t('openRunBody', { done: readyParts(run) })]}>
         <Button type="button" className={MAIN_BUTTON} onClick={onGoOn}>
           {t('openRunGo')}
         </Button>

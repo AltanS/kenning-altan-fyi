@@ -24,7 +24,7 @@ export function WishGoes({ chosen, connections }: { chosen: MakerModels; connect
   if (route === null) return null;
   const name = list(route.names);
   return (
-    <p className="mt-2.5 max-w-[60ch] text-xs text-muted-foreground">
+    <p className="max-w-[60ch] text-xs text-muted-foreground">
       {route.way === 'away' ? t('wishGoes', { name }) : t(HOME_KEYS[route.key], { name })}
     </p>
   );

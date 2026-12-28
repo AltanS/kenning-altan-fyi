@@ -137,7 +137,8 @@ export function HaltNotice({ kind, run, models, ready, onGo, onAllow, onFinish }
   }
 
   return (
-    <Notice icon={ICONS[halt.icon]} title={t(halt.title, values)} body={body} isWarning={halt.icon === 'warning'}>
+    // "A model is connected again" is good news. Everything else holds the writing up.
+    <Notice icon={ICONS[halt.icon]} tone={kind === 'connected' ? 'target' : 'miss'} title={t(halt.title, values)} body={body}>
       {buttons()}
     </Notice>
   );

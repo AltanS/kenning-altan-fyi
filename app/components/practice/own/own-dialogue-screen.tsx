@@ -4,7 +4,9 @@ import { useTranslation } from 'react-i18next';
 
 import { Link } from '#app/components/link';
 import { inPlace } from '#app/components/own-course/in-place';
-import { PANEL } from '#app/components/own-course/panel';
+import { PANEL, SPLIT } from '#app/components/own-course/panel';
+import { LangPill } from '#app/components/own-course/pill';
+import { BOX } from '#app/components/own-course/tones';
 import { DevicePageServices } from '#app/components/page/device-page-services';
 import { ListenButton } from '#app/components/page/icon-button';
 import { Button } from '#app/components/ui/button';
@@ -33,7 +35,7 @@ function DialogueLine({ line: { who, text, meaning }, lang, explainIn, isAllOpen
   const meaningId = useId();
   const isOpen = isAllOpen || isTapped;
   return (
-    <li className="flex items-start justify-between gap-3 border-b py-3">
+    <li className={cn('flex items-start justify-between gap-3 p-4 transition-colors', PANEL, isOpen && BOX.target)}>
       <div className="min-w-0 flex-1">
         <button
           type="button"
@@ -68,28 +70,38 @@ function DialoguePage({ course, dialogue }: { course: OwnCourse; dialogue: Dialo
       <PageTitle backTo={ownCoursePath(course.id)} backLabel={t('course:backCourse')} writtenIn={explainIn}>
         {dialogue.title}
       </PageTitle>
-      <p lang={explainIn} className="mt-3 max-w-[60ch] text-[1.0625rem]">
-        <ExplainText text={dialogue.setting} lang={lang} />
-      </p>
-      <div className={cn('mt-5 flex items-center justify-between gap-4 px-4 py-3', PANEL)}>
-        <div className="min-w-0">
-          <label htmlFor={switchId} className="cursor-pointer">
-            {t('meanings')}
-          </label>
-          <p id={hintId} className="mt-0.5 text-xs text-muted-foreground">
-            {t('meaningsHint')}
-          </p>
+      <div className={cn('mt-4', SPLIT)}>
+        {/* First on a phone, because the setting comes before the first line. */}
+        <div className={cn('divide-y lg:sticky lg:top-6 lg:order-last', PANEL)}>
+          <div className="p-4">
+            <LangPill lang={lang} />
+            <p lang={explainIn} className="mt-3 max-w-[60ch] text-[1.0625rem]">
+              <ExplainText text={dialogue.setting} lang={lang} />
+            </p>
+          </div>
+          <div className="flex items-center justify-between gap-4 px-4 py-3">
+            <div className="min-w-0">
+              <label htmlFor={switchId} className="cursor-pointer text-sm font-medium">
+                {t('meanings')}
+              </label>
+              <p id={hintId} className="mt-0.5 text-xs text-muted-foreground">
+                {t('meaningsHint')}
+              </p>
+            </div>
+            <Switch id={switchId} aria-describedby={hintId} checked={isAllOpen} onCheckedChange={setIsAllOpen} className="relative after:absolute after:-inset-3.5" />
+          </div>
         </div>
-        <Switch id={switchId} aria-describedby={hintId} checked={isAllOpen} onCheckedChange={setIsAllOpen} className="relative after:absolute after:-inset-3.5" />
+        <div>
+          <ul className="grid grid-cols-[minmax(0,1fr)] gap-3">
+            {inPlace(dialogue.lines).map(({ at, entry }) => (
+              <DialogueLine key={at} line={entry} lang={lang} explainIn={explainIn} isAllOpen={isAllOpen} />
+            ))}
+          </ul>
+          <Button asChild variant="outline" className="mt-5 h-11 px-4">
+            <Link to={ownCoursePath(course.id)}>{t('course:backCourse')}</Link>
+          </Button>
+        </div>
       </div>
-      <ul className="mt-6 border-t">
-        {inPlace(dialogue.lines).map(({ at, entry }) => (
-          <DialogueLine key={at} line={entry} lang={lang} explainIn={explainIn} isAllOpen={isAllOpen} />
-        ))}
-      </ul>
-      <Button asChild variant="outline" className="mt-6 h-11 px-4">
-        <Link to={ownCoursePath(course.id)}>{t('course:backCourse')}</Link>
-      </Button>
     </DevicePageServices>
   );
 }
@@ -99,7 +111,7 @@ export function OwnDialogueScreen({ courseId }: { courseId: string }) {
   const course = page?.state === 'here' ? page.own.course : null;
   const dialogue = course?.dialogue ?? null;
   return (
-    <div className="mx-auto w-full max-w-[42rem]">
+    <div className="mx-auto w-full max-w-5xl">
       {page?.state !== 'here' && <CourseIsNotHere page={page} />}
       {course !== null && dialogue === null && <NoCourse isUnreadable={false} />}
       {course !== null && dialogue !== null && <DialoguePage course={course} dialogue={dialogue} />}

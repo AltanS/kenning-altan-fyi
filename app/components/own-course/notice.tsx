@@ -1,27 +1,23 @@
-/** A message in a panel. The icon says that something stands still, so the colour is not alone. */
+/** A message in a box. The icon and the line say what kind it is, so the colour is not alone. */
 import type { ReactNode } from 'react';
 import type { LucideIcon } from 'lucide-react';
 
 import { cn } from '#app/lib/utils';
-import { PANEL } from './panel';
+import { BOX, INK, type Tone } from './tones';
 
-export function Notice({
-  icon: Icon,
-  title,
-  body,
-  isWarning = false,
-  children,
-}: {
+export interface NoticeProps {
   icon: LucideIcon;
+  tone: Tone;
   title: string;
   body: readonly string[];
-  isWarning?: boolean;
   children?: ReactNode;
-}) {
+}
+
+export function Notice({ icon: Icon, tone, title, body, children }: NoticeProps) {
   return (
-    <div className={cn(PANEL, 'p-4')}>
+    <div className={cn('rounded-xl p-4 shadow-xs sm:p-5', BOX[tone])}>
       <div className="flex gap-3">
-        <Icon aria-hidden="true" className={cn('mt-0.5 size-5 shrink-0', isWarning && 'text-warning')} />
+        <Icon aria-hidden="true" className={cn('mt-0.5 size-5 shrink-0', INK[tone])} />
         <div className="min-w-0 flex-1">
           <p className="font-semibold break-words">{title}</p>
           {body.map((line) => (

@@ -22,14 +22,15 @@ import type { RunView } from '#app/lib/own-course/worker/protocol';
 import { cn } from '#app/lib/utils';
 import { BUTTON, MAIN_BUTTON } from './buttons';
 import { HaltNotice } from './halt-notice';
+import { RunModels } from './model-box';
 import { Notice } from './notice';
-import { PANEL } from './panel';
+import { FOCAL_PANEL, PANEL } from './panel';
 import { PartLine } from './part-line';
 import { ProgressHead } from './progress-head';
+import { RunFrame } from './run-frame';
 import { formatDuration, useMoney } from './use-format';
 import { useRun } from './use-maker';
 import { useElapsed, useWakeLock, useWhenOnline } from './use-writing';
-import { WishLine } from './wish-line';
 
 const finish = (): void => maker.send({ type: 'finish' });
 
@@ -68,34 +69,41 @@ export function WritingView({ run, models, onChange }: WritingViewProps) {
     return run.isFree ? t('writingFactsFree', { time }) : t('writingFacts', { time, spent: money(run.spentUsd), limit: money(run.limitUsd) });
   }
 
-  return (
+  const aside = (
     <>
-      <WishLine text={run.wish.request} />
+      <RunModels models={run.models} />
+      {isWriting && (
+        <div className={cn('grid gap-1.5 px-4 py-3 text-sm', PANEL)}>
+          <p>{t(usesDeviceEngine(run.models, models.connections) ? 'keepInSight' : 'keepOpen')}</p>
+          <p className="text-muted-foreground">{t(staysConnected(run.models, models.connections) ? 'closeStay' : 'closeMemory')}</p>
+        </div>
+      )}
+    </>
+  );
+
+  return (
+    <RunFrame run={run} aside={aside}>
       {/* Above the parts, because nothing goes on until this is read. */}
       {isGoPending && (
-        <div className="mt-6">
-          <Notice icon={Hourglass} title={t('waitLast')} body={[t('waitLastBody')]}>
-            <Button type="button" className={MAIN_BUTTON} pending>
-              {t('goOn')}
-            </Button>
-          </Notice>
-        </div>
+        <Notice icon={Hourglass} tone="target" title={t('waitLast')} body={[t('waitLastBody')]}>
+          <Button type="button" className={MAIN_BUTTON} pending>
+            {t('goOn')}
+          </Button>
+        </Notice>
       )}
       {!isGoPending && halt !== null && (
-        <div className="mt-6">
-          <HaltNotice
-            kind={halt}
-            run={run}
-            models={models}
-            ready={ready}
-            onGo={goOn}
-            onAllow={(usd) => go(run.limitUsd + usd)}
-            onFinish={finish}
-          />
-        </div>
+        <HaltNotice
+          kind={halt}
+          run={run}
+          models={models}
+          ready={ready}
+          onGo={goOn}
+          onAllow={(usd) => go(run.limitUsd + usd)}
+          onFinish={finish}
+        />
       )}
       {total > 0 && (
-        <section className={cn(PANEL, isGoPending || halt !== null ? 'mt-4' : 'mt-6')}>
+        <section className={cn('grid grid-cols-[minmax(0,1fr)] gap-5 p-4 sm:p-6', FOCAL_PANEL)}>
           <ProgressHead
             title={run.plan?.title}
             states={run.parts.map((part) => partState(part, run))}
@@ -108,7 +116,7 @@ export function WritingView({ run, models, onChange }: WritingViewProps) {
               ) : null
             }
           />
-          <ol className="divide-y">
+          <ol className="grid grid-cols-[minmax(0,1fr)] gap-3">
             {run.parts.map((part, index) => (
               <PartLine key={part.title} n={index + 1} part={part} state={partState(part, run)} models={run.models} lang={run.wish.lang}>
                 {isReady && !isGoPending && (
@@ -124,19 +132,13 @@ export function WritingView({ run, models, onChange }: WritingViewProps) {
           </ol>
         </section>
       )}
-      {isWriting && (
-        <div className="mt-4 grid max-w-[60ch] gap-1 text-sm">
-          <p>{t(usesDeviceEngine(run.models, models.connections) ? 'keepInSight' : 'keepOpen')}</p>
-          <p className="text-muted-foreground">{t(staysConnected(run.models, models.connections) ? 'closeStay' : 'closeMemory')}</p>
-        </div>
-      )}
       {total === 0 && (
-        <div className="mt-4">
+        <div>
           <Button type="button" variant="outline" className={BUTTON} onClick={onChange}>
             {t('changeWish')}
           </Button>
         </div>
       )}
-    </>
+    </RunFrame>
   );
 }

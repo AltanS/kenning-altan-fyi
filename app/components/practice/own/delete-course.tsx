@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Trash2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
 import { toast } from 'sonner';
@@ -40,7 +41,7 @@ export function DeleteCourse({ own: { course, origin } }: { own: ShelfCourse }) 
   };
 
   return (
-    <CourseRow title={t('delete')} hint={t('deleteHint')}>
+    <CourseRow icon={Trash2} title={t('delete')} hint={t('deleteHint')}>
       <Button type="button" variant="outline" className={cn(ROW_BUTTON, 'text-destructive hover:text-destructive')} onClick={() => setIsAsking(true)}>
         {t('deleteAction')}
       </Button>

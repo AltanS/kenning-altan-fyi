@@ -11,9 +11,11 @@
  * writes the rest as text, so a tag in it is a tag to read.
  */
 import type { ReactNode } from 'react';
+import { Check, Info, X, type LucideIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import type { OwnCourse, OwnItem, OwnPart } from '#app/lib/own-course/format';
+import { cn } from '#app/lib/utils';
 import { ExplainText } from '../practice/text/explain-text';
 import { languageName } from '../practice/text/language-name';
 import { AnswerLine } from '../practice/text/target-text';
@@ -21,6 +23,8 @@ import { exercisePlaces, type ExercisePlaces } from './exercise-places';
 import { inPlace } from './in-place';
 import { Before, Block, Dialogue, Mistakes, Rule, Words, type Languages } from './reader-blocks';
 import { itemTexts } from './reader-texts';
+import { PANEL } from './panel';
+import { BOX, INK, type Tone } from './tones';
 
 /** The address of an exercise on its page. It is made of the id, which stays when the exercise moves to another place. */
 export function exerciseAnchor(exerciseId: string): string {
@@ -45,6 +49,16 @@ const KIND_KEYS = {
   translate: 'session:translate',
 } as const satisfies Record<OwnItem['type'], string>;
 
+/** One line about the answers. The sign says whether they are right, wrong or neither, and the words say it too. */
+function AnswerNote({ icon: Icon, tone, children }: { icon: LucideIcon; tone: Tone; children: ReactNode }) {
+  return (
+    <p className="mt-1.5 flex gap-2 text-sm">
+      <Icon aria-hidden="true" className={cn('mt-0.5 size-4 shrink-0', INK[tone])} />
+      <span className="min-w-0">{children}</span>
+    </p>
+  );
+}
+
 interface ExerciseProps extends Languages, ReaderSlots {
   /** From `exercisePlaces`, over all the parts of the course. */
   places: ExercisePlaces;
@@ -55,10 +69,10 @@ function ReadExercise({ item, places, lang, explainIn, aside, below }: ExerciseP
   const { solved, alsoRight, mistakes, others } = itemTexts(item, lang);
   const isWithGap = item.type === 'gap' || item.type === 'choose';
   return (
-    <li id={exerciseAnchor(item.id)} className="grid scroll-mt-4 grid-cols-[minmax(0,1fr)_auto] items-start border-b py-3.5 wrap-anywhere">
+    <li id={exerciseAnchor(item.id)} className={cn('grid scroll-mt-4 grid-cols-[minmax(0,1fr)_auto] items-start p-4 wrap-anywhere', PANEL)}>
       <div>
         <p className="text-xs text-muted-foreground">
-          <span className="mr-2 tabular-nums">{places.get(item.id)}</span>
+          <span className="mr-2 font-semibold text-foreground tabular-nums">{places.get(item.id)}</span>
           {t(KIND_KEYS[item.type], { language: languageName(lang, i18n.language) })}
           {isWithGap && item.hint !== null && `: ${item.hint}`}
         </p>
@@ -68,24 +82,34 @@ function ReadExercise({ item, places, lang, explainIn, aside, below }: ExerciseP
             {item.situation}
           </p>
         )}
-        <p className="mt-1 text-lg">
-          <AnswerLine parts={solved} lang={lang} />
-        </p>
-        <p lang={explainIn} className="text-sm text-muted-foreground">
-          {item.meaning}
-        </p>
+        <div className={cn('mt-2 rounded-lg px-3 py-2', BOX.target)}>
+          <p className="text-lg">
+            <AnswerLine parts={solved} lang={lang} />
+          </p>
+          <p lang={explainIn} className="text-sm text-muted-foreground">
+            {item.meaning}
+          </p>
+        </div>
         {item.why !== null && (
-          <p lang={explainIn} className="mt-1.5 text-sm">
+          <p lang={explainIn} className="mt-2 text-sm">
             <ExplainText text={item.why} lang={lang} />
           </p>
         )}
-        {alsoRight.length > 0 && <p className="mt-1.5 text-sm">{t('own:alsoRight', { answers: alsoRight.join(' / ') })}</p>}
+        {alsoRight.length > 0 && (
+          <AnswerNote icon={Check} tone="success">
+            {t('own:alsoRight', { answers: alsoRight.join(' / ') })}
+          </AnswerNote>
+        )}
         {item.type === 'order' && <p className="mt-1.5 text-sm">{t('own:chips', { chips: item.chips.join(' / ') })}</p>}
-        {mistakes.length > 0 && <p className="mt-1.5 text-sm">{t('own:countsWrong', { answers: mistakes.join(isWithGap ? ', ' : ' / ') })}</p>}
+        {mistakes.length > 0 && (
+          <AnswerNote icon={X} tone="miss">
+            {t('own:countsWrong', { answers: mistakes.join(isWithGap ? ', ' : ' / ') })}
+          </AnswerNote>
+        )}
         {inPlace(others).map(({ at, entry: { answers, says } }) => (
-          <p key={at} className="mt-1.5 text-sm">
+          <AnswerNote key={at} icon={Info} tone="neutral">
             {t('own:noMistake', { answer: closed(answers.join(' / ')) })} <span lang={explainIn}><ExplainText text={says} lang={lang} /></span>
-          </p>
+          </AnswerNote>
         ))}
       </div>
       <div className="ml-4 empty:hidden">{aside?.(item)}</div>
@@ -97,7 +121,7 @@ function ReadExercise({ item, places, lang, explainIn, aside, below }: ExerciseP
 /** The exercises alone, for a page that shows the rule in its own way. */
 export function ReadExercises({ items, ...rest }: ExerciseProps & { items: readonly OwnItem[] }) {
   return (
-    <ol className="border-t">
+    <ol className="grid grid-cols-[minmax(0,1fr)] gap-3">
       {items.map((item) => (
         <ReadExercise key={item.id} item={item} {...rest} />
       ))}
@@ -118,7 +142,7 @@ export function ReadPart({ part, number, places, isWithRule = true, lang, explai
   const { title, goal, rule, mistakes, words, items } = part;
   return (
     <section className="mt-10 wrap-anywhere">
-      <h3 className="text-lg font-semibold">
+      <h3 className="border-t pt-5 text-xl font-semibold tracking-tight">
         {number}. {title}
       </h3>
       {isWithRule && (

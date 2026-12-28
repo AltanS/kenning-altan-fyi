@@ -7,9 +7,11 @@ import { OWN_COURSE_BYTES, type OwnCourse } from '#app/lib/own-course/format';
 import type { CourseState } from '#app/lib/shared-courses/contract';
 import { dayInWords } from '#app/lib/shared-courses/day-in-words';
 import { INTENT, MAY_OBJECT } from '#app/lib/shared-courses/decision';
+import { cn } from '#app/lib/utils';
 import type { AuthorRecord, CourseUnderReview } from '#app/models/course-review.server';
 import { exercisePlaces, type ExercisePlaces } from '../own-course/exercise-places';
 import { inPlace } from '../own-course/in-place';
+import { PANEL } from '../own-course/panel';
 import { ExplainText } from '../practice/text/explain-text';
 import { TextButton } from '../practice/ui/text-link';
 import { ExerciseLink } from './exercise-link';
@@ -17,7 +19,7 @@ import { plainWriter } from './writer-words';
 
 function Fact({ name, children }: { name: string; children: ReactNode }) {
   return (
-    <div className="grid min-h-11 grid-cols-[6.5rem_1fr] items-baseline gap-x-3 border-b py-3 text-sm">
+    <div className="grid min-h-11 grid-cols-[6.5rem_1fr] items-baseline gap-x-3 px-4 py-3 text-sm">
       <dt className="text-muted-foreground">{name}</dt>
       <dd className="min-w-0 wrap-anywhere">{children}</dd>
     </div>
@@ -150,7 +152,7 @@ function recordInWords({ public: published, refused, takenDown, accountSince }: 
 export function CourseFacts({ found, isBusy }: { found: CourseUnderReview; isBusy: boolean }) {
   const { course, publicName, version, state, day, changedDay, publicVersion, check, bytes, author, reason, licence } = found;
   return (
-    <dl className="mt-4 border-t">
+    <dl className={cn('mt-4 divide-y', PANEL)}>
       {course !== null && <FactsOfFile course={course} publicName={publicName} />}
       <Fact name="Version">
         {version}, {STATE_WORDS[state]} since {dayInWords(day)}

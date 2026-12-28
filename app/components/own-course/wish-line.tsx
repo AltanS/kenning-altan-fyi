@@ -1,12 +1,19 @@
-/** The wish as a written line of the page. */
+/** The wish, once it is written. The field was dashed, and this is solid. */
+import { PenLine } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+
+import { cn } from '#app/lib/utils';
+import { PANEL } from './panel';
 
 export function WishLine({ text }: { text: string }) {
   const { t } = useTranslation('own');
   return (
-    <div className="mt-5">
-      <p className="text-xs text-muted-foreground">{t('yourWish')}</p>
-      <p className="mt-0.5 border-b-2 border-brand-ink px-1 pb-1.5 font-mono text-lg leading-snug font-semibold wrap-anywhere">{text}</p>
+    <div className={cn('px-4 py-3', PANEL)}>
+      <p className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
+        <PenLine aria-hidden="true" className="size-3.5 shrink-0 text-target" />
+        {t('yourWish')}
+      </p>
+      <p className="mt-1 font-mono text-lg leading-snug wrap-anywhere">{text}</p>
     </div>
   );
 }

@@ -6,5 +6,5 @@ import type { RunView } from '#app/lib/own-course/worker/protocol';
 export function SpentLittle({ run }: { run: Pick<RunView, 'spentUsd' | 'isFree'> }) {
   const { t } = useTranslation('own');
   if (run.isFree || run.spentUsd >= 0.01) return null;
-  return <p className="mt-3 text-xs text-muted-foreground">{t('spentLittle')}</p>;
+  return <p className="text-xs text-muted-foreground">{t('spentLittle')}</p>;
 }

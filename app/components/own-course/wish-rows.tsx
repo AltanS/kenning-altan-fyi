@@ -1,16 +1,17 @@
 /** The shape of the course: its language, the language of the explanations, the level and, when it was asked for, the length. */
 import { useId } from 'react';
+import { Languages } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { languageName } from '#app/components/practice/text/language-name';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '#app/components/ui/select';
-import { EXPLAIN_LANGS, LANGS } from '#app/lib/lang';
+import { EXPLAIN_LANGS, LANGS, type Lang } from '#app/lib/lang';
 import { LEVELS } from '#app/lib/own-course/format';
 import type { CourseWish } from '#app/lib/own-course/prompts';
-import type { MakerSize } from '#app/lib/own-course/run';
-import { wishDraft } from '#app/lib/own-course/wish-draft';
+import { wishDraft, type WishDraft } from '#app/lib/own-course/wish-draft';
 import { cn } from '#app/lib/utils';
-import { Panel } from './panel';
+import { Pill } from './pill';
+import { isLearning, langChoice } from './wish';
 
 const LEVEL_TEXT = { A1: 'levelA1', A2: 'levelA2', B1: 'levelB1', B2: 'levelB2', C1: 'levelC1' } as const;
 const NO_LEVEL = 'none';
@@ -18,13 +19,15 @@ const NO_LEVEL = 'none';
 interface ChoiceProps {
   label: string;
   hint?: string;
+  /** The id of a sentence elsewhere that belongs to the choice too. */
+  describedBy?: string;
   value: string;
   options: readonly { value: string; label: string }[];
   className?: string;
   onChange: (value: string) => void;
 }
 
-function Choice({ label, hint, value, options, className, onChange }: ChoiceProps) {
+function Choice({ label, hint, describedBy, value, options, className, onChange }: ChoiceProps) {
   const id = useId();
   const [labelId, hintId] = [`${id}label`, `${id}hint`];
   return (
@@ -35,7 +38,7 @@ function Choice({ label, hint, value, options, className, onChange }: ChoiceProp
       <Select value={value} onValueChange={onChange}>
         <SelectTrigger
           aria-labelledby={labelId}
-          aria-describedby={hint === undefined ? undefined : hintId}
+          aria-describedby={hint === undefined ? describedBy : hintId}
           className="w-full min-w-0 bg-background data-[size=default]:h-11"
         >
           <SelectValue />
@@ -59,22 +62,37 @@ function Choice({ label, hint, value, options, className, onChange }: ChoiceProp
 
 export interface WishRowsProps {
   wish: CourseWish;
-  /** null: nobody asked for a length, so there is no field for it. */
-  size: MakerSize | null;
+  draft: Pick<WishDraft, 'lang' | 'size'>;
+  /** The language that the learner learns now, all over the app. null: none was picked yet. */
+  learning: Lang | null;
 }
 
-export function WishRows({ wish, size }: WishRowsProps) {
+export function WishRows({ wish, draft, learning }: WishRowsProps) {
   const { t, i18n } = useTranslation('own');
+  const followsId = useId();
   const languages = (langs: readonly CourseWish['lang'][]) => langs.map((lang) => ({ value: lang, label: languageName(lang, i18n.language) }));
+  const isFollowing = isLearning(draft, learning);
+  const { size } = draft;
   return (
-    <Panel title={t('shape')}>
+    <section>
+      <div className="flex min-h-7 flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
+        <h3 className="text-sm font-semibold">{t('shape')}</h3>
+        {isFollowing && (
+          <span id={followsId}>
+            <Pill tone="target" icon={Languages}>
+              {t('followsLearning')}
+            </Pill>
+          </span>
+        )}
+      </div>
       {/* The two languages are short words and share a line on a phone too. */}
-      <div className="grid grid-cols-2 gap-x-3 gap-y-4 p-4">
+      <div className="mt-3 grid grid-cols-2 gap-x-3 gap-y-4">
         <Choice
           label={t('language')}
+          describedBy={isFollowing ? followsId : undefined}
           value={wish.lang}
           options={languages(LANGS)}
-          onChange={(value) => wishDraft.change({ lang: LANGS.find((lang) => lang === value) ?? null })}
+          onChange={(value) => wishDraft.change({ lang: langChoice(LANGS.find((lang) => lang === value) ?? null, learning) })}
         />
         <Choice
           label={t('explainIn')}
@@ -103,6 +121,6 @@ export function WishRows({ wish, size }: WishRowsProps) {
           />
         )}
       </div>
-    </Panel>
+    </section>
   );
 }

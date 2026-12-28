@@ -1,5 +1,6 @@
 /** "Open a course file": puts the course of a file on the shelf, and goes to its page. */
 import { useRef, useState } from 'react';
+import { FileInput } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
 import { toast } from 'sonner';
@@ -82,7 +83,10 @@ export function OpenCourseFile() {
 
   return (
     <>
-      <TextButton onClick={() => inputRef.current?.click()}>{t('wayFile')}</TextButton>
+      <TextButton onClick={() => inputRef.current?.click()}>
+        <FileInput aria-hidden="true" />
+        {t('wayFile')}
+      </TextButton>
       <input
         ref={inputRef}
         type="file"

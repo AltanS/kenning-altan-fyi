@@ -8,7 +8,7 @@ export interface ChoiceRowProps extends Omit<ComponentProps<'input'>, 'type' | '
 
 export function ChoiceRow({ children, ...input }: ChoiceRowProps) {
   return (
-    <label className="flex min-h-11 cursor-pointer items-start gap-3 px-4 py-3 text-sm hover:bg-muted/60 has-checked:bg-primary/5">
+    <label className="flex min-h-11 cursor-pointer items-start gap-3 px-4 py-3 text-sm hover:bg-surface-subtle has-checked:bg-target-subtle">
       <input {...input} className="mt-px size-4.5 shrink-0 accent-primary" />
       <span className="min-w-0">{children}</span>
     </label>

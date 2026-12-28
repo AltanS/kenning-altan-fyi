@@ -1,5 +1,5 @@
 import { useId, useState } from 'react';
-import { ChevronDown, Cpu } from 'lucide-react';
+import { ChevronDown, Sparkles } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { cn } from '#app/lib/utils';
@@ -11,6 +11,9 @@ import { cn } from '#app/lib/utils';
  * has no way to know whether it means "computed", "recent" or "unreliable", so
  * the marker carries the sentence with it: `title` for a pointer, and a press
  * that reveals the same line for a touch screen, which has no hover at all.
+ *
+ * VIOLET WITH A DOTTED LINE, like everything that a model wrote (DESIGN.md
+ * section 0), so the marker can be told from the other pills beside it.
  */
 export function GeneratedMarker() {
   const { t } = useTranslation();
@@ -27,9 +30,9 @@ export function GeneratedMarker() {
         aria-controls={hintId}
         onClick={() => setIsOpen((previous) => !previous)}
         // The marker is quiet and small, and the area around it that takes a tap is 44px high.
-        className="relative inline-flex min-h-6 items-center gap-1.5 rounded-full border bg-background px-2.5 py-0.5 text-xs text-muted-foreground transition-colors outline-none after:absolute after:-inset-x-1 after:-inset-y-2.5 hover:border-brand-ink/40 hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
+        className="relative inline-flex min-h-6 items-center gap-1.5 rounded-full border border-dotted border-hint-border bg-hint-subtle px-2.5 py-0.5 text-xs font-medium text-hint transition-colors outline-none after:absolute after:-inset-x-1 after:-inset-y-2.5 hover:border-hint focus-visible:ring-[3px] focus-visible:ring-ring/50"
       >
-        <Cpu aria-hidden="true" className="size-3.5 shrink-0" />
+        <Sparkles aria-hidden="true" className="size-3.5 shrink-0" />
         {t('translation.generated')}
         <ChevronDown aria-hidden="true" className={cn('size-3.5 shrink-0', isOpen && 'rotate-180')} />
       </button>

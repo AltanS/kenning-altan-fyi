@@ -7,7 +7,7 @@ export function Facts({ children }: { children: ReactNode }) {
 
 export function Fact({ term, children }: { term: string; children: ReactNode }) {
   return (
-    <div className="grid grid-cols-[6rem_1fr] items-baseline gap-x-3 px-4 py-3 text-sm sm:grid-cols-[7.5rem_1fr]">
+    <div className="grid grid-cols-[6rem_1fr] items-baseline gap-x-3 px-4 py-3 text-sm">
       <dt className="text-muted-foreground">{term}</dt>
       <dd className="min-w-0 break-words">{children}</dd>
     </div>

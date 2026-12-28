@@ -61,7 +61,7 @@ function RunScreen({ screen, run, models, onGoOn }: RunScreenProps) {
     case 'open-run':
       return <OpenRun run={run} onGoOn={onGoOn} onRemove={discard} />;
     case 'planning':
-      return <PlanningView request={run.wish.request} isFree={run.isFree} onCancel={() => changeWish(run)} />;
+      return <PlanningView run={run} onCancel={() => changeWish(run)} />;
     case 'question':
       return (
         <QuestionView
@@ -134,7 +134,7 @@ export function MakerScreen() {
   const { t } = useTranslation(['own', 'common']);
   const isRewrite = (useRun().run?.rewrite ?? null) !== null;
   return (
-    <div className="mx-auto w-full max-w-[42rem]">
+    <div className="mx-auto w-full max-w-5xl">
       <PageTitle backTo="/practice" backLabel={t('common:nav.back')}>
         {t(isRewrite ? 'again' : 'make')}
       </PageTitle>

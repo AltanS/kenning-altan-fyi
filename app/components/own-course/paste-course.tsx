@@ -1,7 +1,7 @@
 /** The way without an account at a provider: copy the prompt, paste the answer. */
 import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Check, Copy } from 'lucide-react';
+import { CircleCheck, Copy } from 'lucide-react';
 
 import type { LearnerSetup } from '#app/components/practice/learner/learner-setup';
 import { Button } from '#app/components/ui/button';
@@ -14,17 +14,18 @@ import { cn } from '#app/lib/utils';
 import { BUTTON, MAIN_BUTTON } from './buttons';
 import { FaultLine } from './fault-line';
 import { PANEL } from './panel';
+import { BOX, INK } from './tones';
 import { useKeep } from './use-keep';
 import { wishFrom } from './wish';
 import { WishLine } from './wish-line';
 
 function Step({ n, title, children }: { n: number; title: string; children: ReactNode }) {
   return (
-    <li className="grid grid-cols-[1.25rem_1fr] gap-x-3 p-4">
-      <span aria-hidden="true" className="text-sm leading-6 text-muted-foreground tabular-nums">
+    <li className={cn('flex gap-3 p-4 sm:p-5', PANEL)}>
+      <span aria-hidden="true" className={cn('flex size-8 shrink-0 items-center justify-center rounded-lg text-sm font-semibold tabular-nums', BOX.target, INK.target)}>
         {n}
       </span>
-      <div className="min-w-0">
+      <div className="min-w-0 flex-1 pt-1">
         <p className="font-semibold">{title}</p>
         {children}
       </div>
@@ -53,10 +54,11 @@ export function PasteCourse({ draft, setup }: { draft: WishDraft; setup: Learner
   }
 
   return (
-    <>
+    <div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-5">
       <WishLine text={wish.request} />
-      <p className="mt-6 max-w-[60ch] text-sm">{t('chatIntro')}</p>
-      <ol className={cn('mt-4 divide-y', PANEL)}>
+      <p className="max-w-[60ch] text-sm">{t('chatIntro')}</p>
+      {/* The two steps stand side by side where there is room, in the order in which they are done. */}
+      <ol className="grid grid-cols-[minmax(0,1fr)] items-start gap-4 lg:grid-cols-2">
         <Step n={1} title={t('chatStepCopy')}>
           <p className="mt-1 max-w-[60ch] text-sm text-muted-foreground">{t('chatParts')}</p>
           <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
@@ -67,7 +69,7 @@ export function PasteCourse({ draft, setup }: { draft: WishDraft; setup: Learner
             <output className="inline-flex items-center gap-1.5 text-sm">
               {isCopied && (
                 <>
-                  <Check aria-hidden="true" className="size-4 text-success" />
+                  <CircleCheck aria-hidden="true" className={cn('size-4 shrink-0', INK.success)} />
                   {t('copied')}
                 </>
               )}
@@ -92,11 +94,11 @@ export function PasteCourse({ draft, setup }: { draft: WishDraft; setup: Learner
           </div>
         </Step>
       </ol>
-      <div className="mt-4">
+      <div>
         <Button type="button" variant="outline" className={BUTTON} onClick={() => wishDraft.change({ isPasting: false })}>
           {t('changeWish')}
         </Button>
       </div>
-    </>
+    </div>
   );
 }

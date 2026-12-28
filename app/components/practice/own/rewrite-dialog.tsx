@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
 
 import { Link } from '#app/components/link';
+import { BOX, INK } from '#app/components/own-course/tones';
 import { useCourseModels } from '#app/components/own-course/use-course-models';
 import { formatUsd } from '#app/components/own-course/use-format';
 import { useRun } from '#app/components/own-course/use-maker';
@@ -24,6 +25,7 @@ import { MAKE_PATH, MODELS_PATH } from '#app/lib/own-course/addresses';
 import { maker } from '#app/lib/own-course/client';
 import { isFree, pricesOf, type CourseModels } from '#app/lib/own-course/course-models';
 import { guessPrice } from '#app/lib/own-course/estimate';
+import { cn } from '#app/lib/utils';
 import type { RewriteRowProps } from './rewrite-row';
 
 const NOTE_MAX = 300;
@@ -64,8 +66,8 @@ function RewriteContent({ course, partId, n, models, onPrice }: ContentProps) {
         </AlertDialogDescription>
       </AlertDialogHeader>
       {run !== null && (
-        <p className="flex items-start gap-2 text-sm">
-          <TriangleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-warning" />
+        <p className={cn('flex items-start gap-2 rounded-lg px-3 py-2 text-left text-sm', BOX.miss)}>
+          <TriangleAlert aria-hidden="true" className={cn('mt-0.5 size-4 shrink-0', INK.miss)} />
           <span className="min-w-0 break-words">{t('againOpenRun', { title: run.plan?.title ?? run.wish.request })}</span>
         </p>
       )}

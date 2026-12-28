@@ -4,8 +4,11 @@ import { Form } from 'react-router';
 
 import { dayInWords } from '#app/lib/shared-courses/day-in-words';
 import { INTENT, REPORT_WORDS } from '#app/lib/shared-courses/decision';
+import { cn } from '#app/lib/utils';
 import type { ReportLine } from '#app/models/course-review.server';
 import type { ExercisePlaces } from '../own-course/exercise-places';
+import { PANEL } from '../own-course/panel';
+import { BOX, INK } from '../own-course/tones';
 import { TextButton } from '../practice/ui/text-link';
 import { ExerciseLink } from './exercise-link';
 
@@ -46,9 +49,9 @@ export interface ReportsProps {
 
 export function ReportsAtExercise({ reports, isBusy }: ReportsProps) {
   return (
-    <div className="mt-3 border-t pt-3 text-sm">
+    <div className={cn('mt-3 rounded-lg px-3 pt-3 pb-1 text-sm', BOX.miss)}>
       <p className="flex items-center gap-2 font-semibold">
-        <Flag aria-hidden="true" className="size-4 shrink-0" />
+        <Flag aria-hidden="true" className={cn('size-4 shrink-0', INK.miss)} />
         Reported {reports.length === 1 ? '1 time' : `${reports.length} times`}
       </p>
       {reports.map((report) => (
@@ -70,9 +73,9 @@ export function ReportList({ reports, isBusy, places }: ReportsProps & { places:
   return (
     <section className="mt-8 text-sm">
       <h3 className="mb-2 font-semibold">Reports, {reports.length}</h3>
-      <ul className="border-t">
+      <ul className={cn('divide-y', PANEL)}>
         {reports.map((report) => (
-          <li key={report.id} className="border-b py-3">
+          <li key={report.id} className="px-4 py-3">
             {report.exerciseId !== null && places.has(report.exerciseId) ?
               <p className="wrap-anywhere">
                 <ExerciseLink exerciseId={report.exerciseId}>{subjectOf({ exerciseId: report.exerciseId, place: places.get(report.exerciseId) })}</ExerciseLink>

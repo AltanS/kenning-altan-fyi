@@ -1,5 +1,6 @@
-/** The wish: one field on the ink line, the shape of the course, and then who writes it. */
+/** The wish and the shape of the course in one card, and beside it who writes it and what that costs. */
 import { useId, useState } from 'react';
+import { Lightbulb } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { OpenCourseFile } from '#app/components/practice/own/open-course-file';
@@ -9,11 +10,12 @@ import type { CourseModels } from '#app/lib/own-course/course-models';
 import { usualParts } from '#app/lib/own-course/estimate';
 import { wishDraft, type WishDraft } from '#app/lib/own-course/wish-draft';
 import type { LearnerSetup } from '#app/components/practice/learner/learner-setup';
-import { MAIN_BUTTON } from './buttons';
+import { cn } from '#app/lib/utils';
 import { FaultLine } from './fault-line';
 import { InkTextarea } from './ink-textarea';
 import { ModelFacts } from './model-facts';
 import { ModelNotes } from './model-notes';
+import { FOCAL_PANEL, RAIL } from './panel';
 import { WhoWrites } from './who-writes';
 import { faultOf, WISH_MAX, wishFrom, type WishFault } from './wish';
 import { WishGoes } from './wish-goes';
@@ -26,15 +28,16 @@ function Examples({ onPick }: { onPick: (wish: string) => void }) {
   const labelId = useId();
   return (
     <div className="mt-4">
-      <p id={labelId} className="text-xs text-muted-foreground">
+      <p id={labelId} className="flex items-center gap-1.5 text-xs text-muted-foreground">
+        <Lightbulb aria-hidden="true" className="size-3.5 shrink-0" />
         {t('examples')}
       </p>
-      <ul aria-labelledby={labelId} className="mt-1.5 flex flex-wrap gap-2">
+      <ul aria-labelledby={labelId} className="mt-2 flex flex-wrap gap-2">
         {EXAMPLES.map((key) => (
           <li key={key}>
             <button
               type="button"
-              className="min-h-11 rounded-full border bg-background px-4 text-left text-sm transition-colors outline-none hover:border-brand-ink/40 hover:bg-primary/5 focus-visible:ring-[3px] focus-visible:ring-ring/50"
+              className="min-h-11 rounded-full border bg-surface-subtle px-4 text-left text-sm shadow-xs transition-colors outline-none hover:border-target-border hover:bg-target-subtle focus-visible:ring-[3px] focus-visible:ring-ring/50"
               onClick={() => onPick(t(key))}
             >
               {t(key)}
@@ -84,8 +87,8 @@ export function WishForm({ draft, setup, models, onSent }: WishFormProps) {
   const faultText = { empty: t('wishEmpty'), long: t('wishLong', { max: WISH_MAX }) } as const;
 
   return (
-    <>
-      <section className="mt-6">
+    <div className="mt-6 grid grid-cols-[minmax(0,1fr)] items-start gap-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(300px,0.85fr)]">
+      <div className={cn('p-5 sm:p-6', FOCAL_PANEL)}>
         <h2 className="font-display text-2xl leading-tight font-semibold tracking-tight text-balance">
           <label htmlFor={fieldId}>{t('wishLabel')}</label>
         </h2>
@@ -102,31 +105,34 @@ export function WishForm({ draft, setup, models, onSent }: WishFormProps) {
         />
         {fault !== null && <FaultLine id={faultId}>{faultText[fault]}</FaultLine>}
         {draft.request === '' && wish.lang === 'tr' && <Examples onPick={write} />}
-      </section>
-      <WishRows wish={wish} size={draft.size} />
-      {chosen !== null ? (
-        <>
-          <ModelFacts models={models} chosen={chosen} size={size}>
-            <ModelNotes models={models} parts={usualParts(size)} />
-          </ModelFacts>
-          <div className="mt-5 flex">
-            <Button type="button" className={MAIN_BUTTON} onClick={plan}>
-              {t('planIt')}
-            </Button>
-          </div>
-          <WishGoes chosen={chosen} connections={models.connections} />
-          <div className="mt-6 border-t pt-2">
-            <OpenCourseFile />
-          </div>
-        </>
-      ) : (
-        <WhoWrites
-          isKeyGone={models.reach === 'needs-key'}
-          onPaste={() => {
-            if (check()) wishDraft.change({ isPasting: true });
-          }}
-        />
-      )}
-    </>
+        <div className="mt-6 border-t pt-5">
+          <WishRows wish={wish} draft={draft} learning={setup.lang} />
+        </div>
+      </div>
+      {/* The price comes before the button on every width. */}
+      <div className={RAIL}>
+        {chosen !== null ? (
+          <>
+            <ModelFacts models={models} chosen={chosen} size={size}>
+              <ModelNotes models={models} parts={usualParts(size)} />
+              <Button type="button" className="h-11 w-full px-4" onClick={plan}>
+                {t('planIt')}
+              </Button>
+              <WishGoes chosen={chosen} connections={models.connections} />
+            </ModelFacts>
+            <div className="flex flex-wrap px-1">
+              <OpenCourseFile />
+            </div>
+          </>
+        ) : (
+          <WhoWrites
+            isKeyGone={models.reach === 'needs-key'}
+            onPaste={() => {
+              if (check()) wishDraft.change({ isPasting: true });
+            }}
+          />
+        )}
+      </div>
+    </div>
   );
 }

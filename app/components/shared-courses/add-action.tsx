@@ -1,11 +1,12 @@
 /** The one thing to do with a shared course: add it, take the new version, or open it. */
 import { useState } from 'react';
-import { Check, RefreshCw } from 'lucide-react';
+import { CircleCheck, Info, RefreshCw } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 
 import { Link } from '#app/components/link';
-import { PANEL } from '#app/components/own-course/panel';
+import { FOCAL_PANEL } from '#app/components/own-course/panel';
+import { BOX, INK } from '#app/components/own-course/tones';
 import { Button } from '#app/components/ui/button';
 import { useEffectiveUserId } from '#app/hooks/use-effective-user-id';
 import { coursesClient } from '#app/lib/shared-courses/client';
@@ -16,7 +17,10 @@ import { madeCoursePath } from '#app/lib/own-course/addresses';
 import { reportError } from '#app/lib/report-error';
 import { cn } from '#app/lib/utils';
 import { useShelf } from './hooks';
-import { MAIN_BUTTON } from './parts';
+
+/** As wide as the column, which is narrow on a wide screen. Between the two it is as wide as its text. */
+const ACTION = 'h-11 w-full whitespace-normal sm:max-lg:w-auto sm:max-lg:px-5';
+const STATE = 'mb-4 flex gap-2.5 rounded-lg px-3 py-2.5 text-sm';
 
 /** Throws when the server cannot say: a course of the reader's own must not be saved as one of somebody else. */
 async function isSharedBy(userId: number, courseId: string): Promise<boolean> {
@@ -50,46 +54,51 @@ export function AddAction({ course, standing }: { course: OwnCourse; standing: S
     <Link to={madeCoursePath(standing.kind === 'here' ? standing.id : course.id)}>{t('open')}</Link>
   );
   return (
-    <div className={cn('mt-6 p-4', PANEL)}>
+    <div className={cn('p-4 sm:p-5', FOCAL_PANEL)}>
       {standing.kind === 'older' && (
-        <div className="mb-4 flex gap-3">
-          <RefreshCw aria-hidden="true" className="mt-0.5 size-5 shrink-0" />
-          <div className="min-w-0 max-w-[60ch] text-sm tabular-nums">
-            <p className="text-base leading-6 font-semibold">{t('updateTitle')}</p>
-            <p className="mt-1 text-muted-foreground">{t('updateBody', { ...exerciseChanges({ from: standing.local.course, to: course }) })}</p>
+        <div className={cn(STATE, BOX.target)}>
+          <RefreshCw aria-hidden="true" className={cn('mt-0.5 size-4 shrink-0', INK.target)} />
+          <div className="min-w-0 max-w-[60ch] tabular-nums">
+            <p className="font-semibold">{t('updateTitle')}</p>
+            <p className="mt-1">{t('updateBody', { ...exerciseChanges({ from: standing.local.course, to: course }) })}</p>
           </div>
         </div>
       )}
-      {standing.kind === 'other' && <p className="mb-4 max-w-[60ch] text-sm">{t('otherHere')}</p>}
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+      {standing.kind === 'other' && (
+        <div className={cn(STATE, BOX.neutral)}>
+          <Info aria-hidden="true" className={cn('mt-0.5 size-4 shrink-0', INK.neutral)} />
+          <p className="min-w-0 max-w-[60ch]">{t('otherHere')}</p>
+        </div>
+      )}
+      {standing.kind === 'here' && (
+        <div className={cn(STATE, BOX.success)}>
+          <CircleCheck aria-hidden="true" className={cn('mt-0.5 size-4 shrink-0', INK.success)} />
+          <p className="min-w-0 font-medium">{t('here')}</p>
+        </div>
+      )}
+      <div className="flex flex-wrap items-center gap-2">
         {isNew && (
-          <Button className={MAIN_BUTTON} pending={isBusy} onClick={() => void take()}>
+          <Button className={ACTION} pending={isBusy} onClick={() => void take()}>
             {t('add')}
           </Button>
         )}
         {standing.kind === 'older' && (
           <>
-            <Button className={MAIN_BUTTON} pending={isBusy} onClick={() => void take()}>
+            <Button className={ACTION} pending={isBusy} onClick={() => void take()}>
               {t('updateTake')}
             </Button>
-            <Button asChild variant="outline" className={MAIN_BUTTON}>
+            <Button asChild variant="outline" className={ACTION}>
               {open}
             </Button>
           </>
         )}
         {standing.kind === 'here' && (
-          <>
-            <Button asChild className="h-11 flex-1 sm:flex-none sm:px-5">
-              {open}
-            </Button>
-            <span className="flex items-center gap-2 text-sm text-muted-foreground">
-              <Check aria-hidden="true" className="size-4 text-success" />
-              {t('here')}
-            </span>
-          </>
+          <Button asChild className={ACTION}>
+            {open}
+          </Button>
         )}
-        {isNew && <p className="min-w-0 text-xs text-muted-foreground sm:flex-1">{t('privacy')}</p>}
       </div>
+      {isNew && <p className="mt-3 text-xs text-muted-foreground">{t('privacy')}</p>}
     </div>
   );
 }

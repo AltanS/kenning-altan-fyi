@@ -10,7 +10,9 @@ import { Sheet, SheetClose, SheetContent, SheetDescription, SheetHeader, SheetTi
 import { Textarea } from '#app/components/ui/textarea';
 import { COURSE_LIMITS } from '#app/lib/shared-courses/contract';
 import { DECISION_REASON_IDS, DECISION_REASONS, INTENT, MAY_OBJECT, WHAT_TO_LOOK_FOR, type ReasonIntent } from '#app/lib/shared-courses/decision';
+import { cn } from '#app/lib/utils';
 import type { CourseUnderReview } from '#app/models/course-review.server';
+import { PANEL } from '../own-course/panel';
 
 const MAIN = 'h-11 flex-[1_1_9rem] px-4 sm:min-w-36 sm:flex-none';
 
@@ -53,9 +55,9 @@ function ReasonSheet({ intent, version, sending, error }: DecisionProps & { inte
           <input type="hidden" name="version" value={version} />
           <fieldset>
             <legend className="mb-2 text-sm font-semibold">The reason, for the author to read</legend>
-            <div className="border-t">
+            <div className={cn('divide-y overflow-hidden', PANEL)}>
               {DECISION_REASON_IDS.map((reason) => (
-                <label key={reason} className="grid min-h-11 cursor-pointer grid-cols-[1.25rem_1fr] items-center gap-2.5 border-b py-2.5">
+                <label key={reason} className="grid min-h-11 cursor-pointer grid-cols-[1.25rem_1fr] items-center gap-2.5 px-4 py-2.5 hover:bg-surface-subtle has-checked:bg-target-subtle">
                   <input
                     type="radio"
                     name="reason"

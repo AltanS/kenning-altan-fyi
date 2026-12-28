@@ -2,7 +2,7 @@
  * Who wrote a course, what was checked and who read it: one list, the same everywhere. It comes from what the course
  * says about itself, except for the reader of it and the mark for rough words.
  */
-import { Check, Cpu, Info, TriangleAlert, type LucideIcon } from 'lucide-react';
+import { CircleCheck, Info, Sparkles, TriangleAlert, type LucideIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 import { languageName } from '#app/components/practice/text/language-name';
@@ -11,6 +11,8 @@ import { solvedWords, writtenWords } from '#app/components/shared-courses/writer
 import { courseCounts } from '#app/lib/shared-courses/course-facts';
 import { formatDay } from '#app/lib/shared-courses/format-day';
 import { cn } from '#app/lib/utils';
+import { Panel } from './panel';
+import { BOX, INK, type Tone } from './tones';
 
 export interface CourseClaimsProps {
   course: OwnCourse;
@@ -33,13 +35,13 @@ interface Claim {
   text: string | null;
 }
 
-/** What was checked is quiet. What a learner has to know before they trust the course is in ink. */
+/** What was checked is a quiet line. Who wrote it, and what can be wrong with it, stands in a box. */
 const LOOKS = {
-  written: { icon: Cpu, tone: '', iconTone: '' },
-  checked: { icon: Check, tone: 'text-muted-foreground', iconTone: '' },
-  note: { icon: Info, tone: '', iconTone: '' },
-  caution: { icon: TriangleAlert, tone: '', iconTone: 'text-warning' },
-} as const satisfies Record<ClaimKind, { icon: LucideIcon; tone: string; iconTone: string }>;
+  written: { icon: Sparkles, tone: 'hint', className: cn('rounded-lg px-3 py-2.5', BOX.hint) },
+  checked: { icon: CircleCheck, tone: 'success', className: 'text-muted-foreground' },
+  note: { icon: Info, tone: 'neutral', className: '' },
+  caution: { icon: TriangleAlert, tone: 'miss', className: cn('rounded-lg px-3 py-2.5', BOX.miss) },
+} as const satisfies Record<ClaimKind, { icon: LucideIcon; tone: Tone; className: string }>;
 
 /** The places of the parts that hold exercises whose check did not finish, as the learner counts them. */
 function unfinishedParts({ parts, checked }: OwnCourse): string[] {
@@ -74,17 +76,29 @@ export function CourseClaims({ course, isMadeHere, readBy, rough }: CourseClaims
     { kind: 'note', text: rough ? t('rough') : null },
   ];
   return (
-    <ul className="mt-4 grid max-w-[60ch] gap-1.5 text-sm">
+    <ul className="grid max-w-[60ch] gap-2 text-sm">
       {claims.map(({ kind, text }) => {
         if (text === null) return null;
-        const { icon: Icon, tone, iconTone } = LOOKS[kind];
+        const { icon: Icon, tone, className } = LOOKS[kind];
         return (
-          <li key={text} className={cn('flex gap-2.5', tone)}>
-            <Icon aria-hidden="true" className={cn('mt-0.5 size-4 shrink-0', iconTone)} />
+          <li key={text} className={cn('flex gap-2.5', className)}>
+            <Icon aria-hidden="true" className={cn('mt-0.5 size-4 shrink-0', INK[tone])} />
             <span className="min-w-0 break-words">{text}</span>
           </li>
         );
       })}
     </ul>
+  );
+}
+
+/** The same list in a box of its own, for the page of a course. */
+export function CourseClaimsPanel(props: CourseClaimsProps) {
+  const { t } = useTranslation('own');
+  return (
+    <Panel title={t('claimsTitle')}>
+      <div className="p-4">
+        <CourseClaims {...props} />
+      </div>
+    </Panel>
   );
 }

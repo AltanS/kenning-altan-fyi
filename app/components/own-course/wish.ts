@@ -17,6 +17,19 @@ export function wishFrom(draft: WishDraft, setup: Pick<LearnerSetup, 'lang' | 'e
   return { request: draft.request.trim(), lang, explainIn: explainLangFor(lang, draft.explainIn ?? setup.explainIn), level: draft.level };
 }
 
+/**
+ * True while nobody chose another language for the course. Then it goes along when the learner changes the language
+ * that they learn, wherever in the app they do that.
+ */
+export function isLearning(draft: Pick<WishDraft, 'lang'>, learning: Lang | null): boolean {
+  return learning !== null && draft.lang === null;
+}
+
+/** What the draft keeps of a choice. The language that is learned anyway is no choice, so the wish follows it again. */
+export function langChoice(chosen: Lang | null, learning: Lang | null): Lang | null {
+  return chosen === learning ? null : chosen;
+}
+
 export type WishFault = 'empty' | 'long';
 
 export function faultOf({ request }: Pick<CourseWish, 'request'>): WishFault | null {

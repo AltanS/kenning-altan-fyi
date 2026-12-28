@@ -20,19 +20,22 @@ const LEVEL_KEYS = { A1: 'own:levelA1', A2: 'own:levelA2', B1: 'own:levelB1', B2
 function PartOutline({ part: { title, goal, rule }, n, lang, explainIn }: Pick<OwnCourse, 'lang' | 'explainIn'> & { part: OwnPart; n: number }) {
   const [example] = rule.examples;
   return (
-    <li className="grid grid-cols-[1.75rem_1fr] items-baseline gap-x-3 border-b py-3.5">
-      <span aria-hidden="true" className="text-sm text-muted-foreground tabular-nums">
+    <li className={cn('flex gap-3 p-4', PANEL)}>
+      <span
+        aria-hidden="true"
+        className="flex size-9 shrink-0 items-center justify-center rounded-lg border bg-surface-subtle text-sm font-semibold text-muted-foreground tabular-nums"
+      >
         {n}
       </span>
-      <div className="min-w-0 break-words">
+      <div className="min-w-0 flex-1 break-words">
         <p lang={explainIn} className="font-semibold">
           {title}
         </p>
-        <p lang={explainIn} className="mt-0.5 text-sm">
+        <p lang={explainIn} className="mt-0.5 max-w-[60ch] text-sm">
           <ExplainText text={goal} lang={lang} />
         </p>
         {example !== undefined && (
-          <p lang={lang} className="mt-1 text-[0.9375rem] text-muted-foreground">
+          <p lang={lang} className="mt-1.5 text-[0.9375rem] text-muted-foreground">
             {plain(example.target)}
           </p>
         )}
@@ -41,23 +44,13 @@ function PartOutline({ part: { title, goal, rule }, n, lang, explainIn }: Pick<O
   );
 }
 
-/** What is in a course, and the facts about this version. */
-export function CourseBody({ found }: { found: PublicCourse }) {
-  const { t, i18n } = useTranslation(['shared', 'own']);
-  const { course, day, licence } = found;
-  const licenceName = licence === COURSE_LICENCE.id ? t('licenceName') : licence;
-  const tags: [string, ReactNode][] = course.tags.length > 0 ? [[t('own:tags'), course.tags.join(', ')]] : [];
-  const facts: [string, ReactNode][] = [
-    [t('filterLevel'), t(LEVEL_KEYS[course.level])],
-    [t('filterExplain'), languageName(course.explainIn, i18n.language)],
-    [t('version'), t('versionLine', { n: course.version, day: formatDay(day, { uiLanguage: i18n.language, withYear: true }) })],
-    [t('licence'), licenceName],
-    ...tags,
-  ];
+/** What is in a course: its parts, what it takes for granted, and what it leaves out. */
+export function CourseBody({ course }: { course: OwnCourse }) {
+  const { t } = useTranslation(['shared', 'own']);
   return (
-    <>
-      <Section title={t('inIt')}>
-        <ol className="border-t">
+    <div>
+      <Section title={t('inIt')} className="mt-0">
+        <ol className="grid grid-cols-[minmax(0,1fr)] gap-3">
           {course.parts.map((part, place) => (
             <PartOutline key={part.id} part={part} n={place + 1} lang={course.lang} explainIn={course.explainIn} />
           ))}
@@ -81,15 +74,31 @@ export function CourseBody({ found }: { found: PublicCourse }) {
           </p>
         </Section>
       )}
-      <div className={cn('mt-8 tabular-nums', PANEL)}>
-        <Facts>
-          {facts.map(([label, value]) => (
-            <Fact key={label} term={label}>
-              {value}
-            </Fact>
-          ))}
-        </Facts>
-      </div>
-    </>
+    </div>
+  );
+}
+
+/** The facts about this version of a course. */
+export function VersionFacts({ found: { course, day, licence } }: { found: PublicCourse }) {
+  const { t, i18n } = useTranslation(['shared', 'own']);
+  const licenceName = licence === COURSE_LICENCE.id ? t('licenceName') : licence;
+  const tags: [string, ReactNode][] = course.tags.length > 0 ? [[t('own:tags'), course.tags.join(', ')]] : [];
+  const facts: [string, ReactNode][] = [
+    [t('filterLevel'), t(LEVEL_KEYS[course.level])],
+    [t('filterExplain'), languageName(course.explainIn, i18n.language)],
+    [t('version'), t('versionLine', { n: course.version, day: formatDay(day, { uiLanguage: i18n.language, withYear: true }) })],
+    [t('licence'), licenceName],
+    ...tags,
+  ];
+  return (
+    <div className={cn('tabular-nums', PANEL)}>
+      <Facts>
+        {facts.map(([label, value]) => (
+          <Fact key={label} term={label}>
+            {value}
+          </Fact>
+        ))}
+      </Facts>
+    </div>
   );
 }
