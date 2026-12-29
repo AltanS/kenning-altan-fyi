@@ -22,6 +22,9 @@ export * from './schema/shared-courses';
 /** Anonymous counters for the limits on mails and forms. */
 export * from './schema/abuse';
 
+/** Hosted MCP tokens, OAuth 2.1 grants, and metadata-only tool audit logs. */
+export * from './schema/mcp';
+
 /** The tables of the old app, kept for the way back. */
 export * from './schema/old-app';
 

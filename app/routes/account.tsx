@@ -76,12 +76,13 @@ interface AccountData {
   userId: number | null;
   email: string | null;
   mode: SignUpMode;
+  mcpEnabled: boolean;
 }
 
 /** Anonymous is a NORMAL state here: this screen reports it rather than ending it. */
 export async function loader({ request }: Route.LoaderArgs): Promise<AccountData> {
   const user = await resolveUser(request);
-  return { userId: user?.id ?? null, email: user?.email ?? null, mode: CONFIG.signUp.mode };
+  return { userId: user?.id ?? null, email: user?.email ?? null, mode: CONFIG.signUp.mode, mcpEnabled: CONFIG.mcp.enabled };
 }
 
 export async function action({ request }: Route.ActionArgs) {
@@ -197,6 +198,14 @@ export default function AccountRoute({ loaderData, actionData }: Route.Component
           {t('account.sharedOpen')}
         </Link>
       </AccountSection>
+
+      {loaderData.mcpEnabled && (
+        <AccountSection title={t('account.mcpSectionTitle')} body={t('account.mcpSectionBody')}>
+          <Link to="/account/access" className={buttonVariants({ variant: 'outline', className: AUTH_BUTTON_CLASSES })}>
+            {t('account.mcpSectionOpen')}
+          </Link>
+        </AccountSection>
+      )}
 
       {/* The export draws its own heading and frame, and Settings shows the same one. */}
       <div className="border-t py-6">

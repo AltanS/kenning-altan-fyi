@@ -160,6 +160,19 @@ export const CONFIG = {
   packs: {
     dir: optionalEnv('PACKS_DIR', 'packs'),
   },
+
+  /**
+   * Hosted Cloud MCP server (`/mcp`, `/mcp/public`, `/oauth/*`, `/.well-known/*`).
+   *
+   * Off by default until `MCP_ENABLED=true` is set, so any installation can
+   * disable remote agent access cleanly without touching sync or the web app.
+   * Read on demand so unit and integration tests can flip it in-process.
+   */
+  mcp: {
+    get enabled(): boolean {
+      return optionalBoolEnv('MCP_ENABLED', false);
+    },
+  },
 } as const;
 
 export type Config = typeof CONFIG;

@@ -186,6 +186,7 @@ export function PrivacyContent() {
         <P className="mt-4">{t('privacy.s7Body3')}</P>
         <P className="mt-4">{t('privacy.s7Body4')}</P>
         <P className="mt-4">{t('privacy.s7Body5')}</P>
+        <P className="mt-4">{t('privacy.s7BodyMcp')}</P>
       </section>
 
       <section className="mb-8">
@@ -275,6 +276,7 @@ export function PrivacyContent() {
           <li>{t('privacy.s14Item5')}</li>
           <li>{t('privacy.s14Item6')}</li>
           <li>{t('privacy.s14ItemShared')}</li>
+          <li>{t('privacy.s14ItemMcp')}</li>
           {ANALYTICS_ENABLED && <li>{t('privacy.s14Item7')}</li>}
         </ul>
         <P className="mt-4">{t('privacy.s14Body2')}</P>

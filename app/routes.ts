@@ -129,6 +129,8 @@ export default [
       // loader already answers `null` for an anonymous visitor and never
       // redirects, which is the contract a public account screen needs.
       route('/account', 'routes/account.tsx'),
+      // Connected AI agents, Personal Access Tokens, and metadata-only MCP activity.
+      route('/account/access', 'routes/account.access.tsx'),
       // Attribution is a licence obligation, so it has to be readable by anybody
       // who can see the data, and that is everybody now.
       route('/attribution', 'routes/attribution.tsx'),
@@ -148,6 +150,7 @@ export default [
       route('/verify-email', 'routes/verify-email.tsx'),
       route('/forgot-password', 'routes/forgot-password.tsx'),
       route('/reset-password', 'routes/reset-password.tsx'),
+      route('/oauth/authorize', 'routes/oauth.authorize.tsx'),
     ]),
 
     layout('routes/_public.tsx', { id: '_public' }, [

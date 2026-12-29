@@ -34,7 +34,17 @@ export interface Learner {
   answered: AnswerEvent[];
 }
 
-export async function readLearner({ store, now, buildTime }: { store: PlannerStore; now: number; buildTime: number }): Promise<Learner> {
+export async function readLearner({
+  store,
+  now,
+  buildTime,
+  offsetMinutes,
+}: {
+  store: PlannerStore;
+  now: number;
+  buildTime: number;
+  offsetMinutes?: number;
+}): Promise<Learner> {
   const [profiles, items, recent, events] = await Promise.all([
     store.rows.profile.list(),
     store.rows.items.list(),
@@ -45,10 +55,10 @@ export async function readLearner({ store, now, buildTime }: { store: PlannerSto
   const lang = activeLangOf({ profiles, items });
   const answers = liveEvents([...recent, ...events]).filter((event): event is AnswerEvent => event.kind === 'answer');
   // A clock behind the build is broken, so it judges no date.
-  const clockDay = now < buildTime ? null : learningDay(now);
+  const clockDay = now < buildTime ? null : learningDay(now, offsetMinutes);
   const isAhead = (event: ReviewEvent): boolean => event.kind === 'answer' && clockDay !== null && isFutureDay(event.day, clockDay);
   const last = answers.findLast((event) => !isAhead(event)) ?? null;
-  const today = resolveToday({ now, buildTime, lastEventDay: last?.day ?? null });
+  const today = resolveToday({ now, buildTime, lastEventDay: last?.day ?? null, offsetMinutes });
   const ofLang = events.filter((event) => langOfKey(event.itemKey) === lang);
   const isOfToday = (event: ReviewEvent): boolean => event.kind === 'answer' && event.day === today && langOfKey(event.itemKey) === lang;
   const profile = profiles.find((row): row is Stored<LanguageProfile> => row.kind === 'language' && row.id === lang) ?? null;

@@ -494,7 +494,7 @@ export function createPlanner(deps: PlannerDeps): Planner {
 
   const planToday: PlanToday = async (now) => {
     const once = readingOnce(deps);
-    const learner = await readLearner({ store: once.store, now, buildTime: once.buildTime });
+    const learner = await readLearner({ store: once.store, now, buildTime: once.buildTime, offsetMinutes: once.offsetMinutes });
     const current = await gather({ deps: once, learner, now });
     units = current.units;
     const { built, ...day } = await dayOfPlan({ deps: once, learner, current, now });

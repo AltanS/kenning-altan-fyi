@@ -22,7 +22,7 @@ import { reportError } from '#app/lib/report-error';
 import { isBuildRequest } from '#app/lib/shell/build-request';
 import { isAppPath } from '#app/lib/shell/contract';
 import { DocumentInfoProvider, type DocumentInfo } from '#app/lib/shell/document-info';
-import { documentPolicy, POLICY_HEADER } from '#app/lib/shell/policy';
+import { documentPolicy, EXTRA_FORM_ACTION_HEADER, POLICY_HEADER } from '#app/lib/shell/policy';
 
 /** How long a page may take before it is cut off. */
 const RENDER_TIMEOUT_MS = 6_000;
@@ -51,8 +51,11 @@ function describeDocument(request: Request): DocumentInfo {
 
 function setDocumentHeaders(headers: Headers, { nonce, isAnalyticsEnabled }: DocumentInfo): void {
   headers.set('Content-Type', 'text/html; charset=utf-8');
+  const extraOrigin = headers.get(EXTRA_FORM_ACTION_HEADER);
+  headers.delete(EXTRA_FORM_ACTION_HEADER);
   if (nonce === undefined) return;
-  headers.set(POLICY_HEADER, documentPolicy({ nonce, isAnalyticsEnabled }));
+  const extraFormActions = extraOrigin !== null && extraOrigin.trim() !== '' ? [extraOrigin.trim()] : undefined;
+  headers.set(POLICY_HEADER, documentPolicy({ nonce, isAnalyticsEnabled, extraFormActions }));
 }
 
 export default function handleRequest(

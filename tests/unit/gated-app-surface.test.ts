@@ -23,10 +23,14 @@ const OPERATOR_LAYOUT = 'routes/_super.tsx';
 const OPEN_PAGES = [
   // Says "nobody" to a stranger, and shows one reader their own account.
   '/account',
+  // Inline-gated by CONFIG.mcp.enabled and resolveUser (redirects anonymous callers to /sign-in).
+  '/account/access',
   // The questions that were public. Says 410.
   '/browse/explanations/:id?',
   // The account doors. A reader at one of them has no session yet.
   '/forgot-password',
+  // OAuth 2.1 consent door, inline-gated by CONFIG.mcp.enabled and resolveUser (redirects to /sign-in).
+  '/oauth/authorize',
   '/reset-password',
   '/sign-in',
   '/sign-up',

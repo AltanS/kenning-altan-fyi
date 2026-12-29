@@ -16,6 +16,9 @@ import { endOldJobs } from '#app/models/old-jobs.server';
 import { CLIENT_IP_HEADER } from '#app/middleware/rate-limit';
 import { canonicalHostRedirect } from '#app/lib/canonical-host';
 import { PACKS_PATH } from '#app/lib/packs/manifest';
+import { createOAuthRouter } from '#app/lib/mcp/oauth.server';
+import { MCP_HTTP_PATH } from '#app/lib/mcp/scopes';
+import { createMcpRouter } from '#app/lib/mcp/server.server';
 import { dropTrailingSlash, guideOldTabs, isolate, logWithoutQuery } from '#app/lib/shell/request-rules.server';
 import { servePacks } from '#app/lib/shell/serve-packs.server';
 import { readBuiltShell, serveAssets, serveDoor, serveShell } from '#app/lib/shell/serve-shell.server';
@@ -107,8 +110,18 @@ app.use((req, res, next) => {
 // Before compression, the log and the session. See the module for why.
 app.use(PACKS_PATH, servePacks({ directory: CONFIG.packs.dir }));
 
-app.use(compression());
+app.use(
+  compression({
+    filter: (req, res) => {
+      if (req.path === MCP_HTTP_PATH || req.path.startsWith(`${MCP_HTTP_PATH}/`)) return false;
+      if (String(res.getHeader('Content-Type') ?? '').includes('text/event-stream')) return false;
+      return compression.filter(req, res);
+    },
+  }),
+);
 app.use(dropTrailingSlash);
+app.use(createOAuthRouter());
+app.use(createMcpRouter());
 
 if (viteDevServer) {
   app.get(DOOR_PATH, serveDoor(doorDocument('/app/lib/ai/model/gate.worker.ts')));

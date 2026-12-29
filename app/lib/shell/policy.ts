@@ -24,13 +24,18 @@ export const POLICY_HEADER = 'Content-Security-Policy';
 /** Our own Matomo. `app/components/site/matomo.tsx` loads its script and posts to it. */
 const ANALYTICS_ORIGIN = 'https://matomo.sprqvntrs.com';
 
+/** Internal header used by `/oauth/authorize` to allow a single validated redirect origin in `form-action`. Removed before sending. */
+export const EXTRA_FORM_ACTION_HEADER = 'X-Kenning-Form-Action-Origin';
+
 interface PolicyParts {
   /** What may run besides our own files: hashes or a nonce, each in its quotes. */
   inlineScripts: readonly string[];
   isAnalyticsEnabled: boolean;
+  /** Additional origins allowed in `form-action` (only for validated OAuth 2.1 consent redirects). */
+  extraFormActions?: readonly string[];
 }
 
-function writePolicy({ inlineScripts, isAnalyticsEnabled }: PolicyParts): string {
+function writePolicy({ inlineScripts, isAnalyticsEnabled, extraFormActions = [] }: PolicyParts): string {
   const analytics = isAnalyticsEnabled ? [ANALYTICS_ORIGIN] : [];
   const directives = {
     'default-src': ["'self'"],
@@ -48,7 +53,7 @@ function writePolicy({ inlineScripts, isAnalyticsEnabled }: PolicyParts): string
     'manifest-src': ["'self'"],
     'object-src': ["'none'"],
     'base-uri': ["'none'"],
-    'form-action': ["'self'"],
+    'form-action': ["'self'", ...extraFormActions],
     'frame-ancestors': ["'none'"],
   };
   return Object.entries(directives)
@@ -91,6 +96,14 @@ export function shellPolicy(scriptHashes: readonly string[]): string {
 }
 
 /** The policy of one server page. */
-export function documentPolicy({ nonce, isAnalyticsEnabled }: { nonce: string; isAnalyticsEnabled: boolean }): string {
-  return writePolicy({ inlineScripts: [`'nonce-${nonce}'`], isAnalyticsEnabled });
+export function documentPolicy({
+  nonce,
+  isAnalyticsEnabled,
+  extraFormActions,
+}: {
+  nonce: string;
+  isAnalyticsEnabled: boolean;
+  extraFormActions?: readonly string[];
+}): string {
+  return writePolicy({ inlineScripts: [`'nonce-${nonce}'`], isAnalyticsEnabled, extraFormActions });
 }

@@ -108,6 +108,45 @@ function course({ courseId, userId }: { courseId: string; userId: number }): sch
 const SEEDS = {
   'user_tokens.user_id': ({ userId }) =>
     db.insert(schema.userTokens).values({ userId, kind: 'reset', tokenHash: MARK, expiresAt: new Date() }),
+  'mcp_tokens.user_id': ({ userId }) =>
+    db.insert(schema.mcpTokens).values({
+      userId,
+      kind: 'pat',
+      label: MARK,
+      prefix: 'kn_pat_test',
+      tokenHash: `${MARK}-pat`,
+      resource: 'https://kenning.altan.fyi/mcp',
+      scopes: ['progress:read'],
+    }),
+  'oauth_codes.user_id': ({ userId }) =>
+    db.insert(schema.oauthCodes).values({
+      codeHash: `${MARK}-code`,
+      userId,
+      clientId: 'kn_cli_test',
+      clientName: MARK,
+      redirectUri: 'https://example.invalid/callback',
+      codeChallenge: 'challenge',
+      resource: 'https://kenning.altan.fyi/mcp',
+      scopes: ['progress:read'],
+      expiresAt: new Date(Date.now() + 60_000),
+    }),
+  'oauth_refresh_tokens.user_id': ({ userId }) =>
+    db.insert(schema.oauthRefreshTokens).values({
+      familyId: randomUUID(),
+      userId,
+      clientId: 'kn_cli_test',
+      clientName: MARK,
+      tokenHash: `${MARK}-refresh`,
+      resource: 'https://kenning.altan.fyi/mcp',
+      scopes: ['progress:read'],
+      expiresAt: new Date(Date.now() + 60_000),
+    }),
+  'mcp_audit_logs.user_id': ({ userId }) =>
+    db.insert(schema.mcpAuditLogs).values({
+      userId,
+      toolName: 'learner_overview',
+      outcome: 'ok',
+    }),
   'sync_users.user_id': ({ userId }) => db.insert(schema.syncUsers).values({ userId }),
   'sync_rows.user_id': ({ userId }) =>
     db.insert(schema.syncRows).values({

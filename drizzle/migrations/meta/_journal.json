@@ -274,6 +274,13 @@
       "when": 1798367110933,
       "tag": "0038_foamy_smiling_tiger",
       "breakpoints": true
+    },
+    {
+      "idx": 39,
+      "version": "7",
+      "when": 1798557454630,
+      "tag": "0039_noisy_virginia_dare",
+      "breakpoints": true
     }
   ]
 }

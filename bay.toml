@@ -24,6 +24,7 @@ SIGN_UP = "invite"
 TRUST_PROXY = "1"
 EMAIL_FROM = "no-reply@kenning.altan.fyi"
 PACKS_DIR = "/packs"
+MCP_ENABLED = "true"
 
 # Engines, models, word lists and courses. scripts/packs/push.ts fills it: about 140 MB with
 # --without lm-gemma-4-e4b-web,lm-gemma-4-e4b-gguf,engine-litert,engine-wllama, about 7 GB with them. They are

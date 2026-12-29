@@ -31,6 +31,8 @@ export interface BankSentence {
 export interface PlannerDeps {
   store: PlannerStore;
   buildTime: number;
+  /** Learner UTC offset in minutes (e.g. 60 for UTC+1). Undefined uses host timezone. */
+  offsetMinutes?: number;
   /** null when the course of the language is absent or under its floor. */
   course: (lang: Lang) => Promise<CoursePack | null>;
   /**

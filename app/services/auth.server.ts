@@ -54,6 +54,7 @@ import { isAcceptablePassword } from '#app/lib/auth/password-rule';
 import { SIGN_IN_PATH } from '#app/lib/auth/paths';
 import { buildTokenUrl, expiryFor, generateToken, hashToken } from '#app/lib/auth/tokens';
 import { createComponentLogger } from '#app/lib/logger';
+import { revokeAllOAuthForUser } from '#app/lib/mcp/tokens.server';
 import { readFormToken } from '#app/middleware/form-token.server';
 import { countFormRefusal, isFirstCapOfDay, takeResetMail, takeSignUpMail } from '#app/models/mail-quota.server';
 import { confirmSignUp, createSignUpRequest, markMailed, readSignUpRequest } from '#app/models/signup-requests.server';
@@ -459,5 +460,6 @@ async function writeNewPassword(input: { userId: number; password: string }): Pr
     .update(users)
     .set({ passwordHash: await bcrypt.hash(input.password, BCRYPT_COST), passwordChangedAt })
     .where(eq(users.id, input.userId));
+  await revokeAllOAuthForUser(getRawDb(), input.userId);
   return passwordChangedAt;
 }

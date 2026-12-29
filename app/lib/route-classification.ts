@@ -87,6 +87,16 @@ export const ROUTE_CLASSIFICATION = {
     reason:
       'Reports the signed-out state rather than ending it. Its loader answers `null` for an anonymous visitor and never redirects.',
   },
+  'account.access.tsx': {
+    access: 'gated-inline',
+    reason:
+      'Checks `CONFIG.mcp.enabled` and calls `resolveUser` in both its loader and action, redirecting signed-out callers to `/sign-in`.',
+  },
+  'oauth.authorize.tsx': {
+    access: 'gated-inline',
+    reason:
+      'Checks `CONFIG.mcp.enabled` and calls `resolveUser` in both its loader and action, redirecting signed-out callers to `/sign-in` before showing or acting on OAuth 2.1 consent.',
+  },
   'sign-up.tsx': {
     access: 'public',
     reason:
