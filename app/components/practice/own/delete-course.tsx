@@ -19,6 +19,7 @@ import { createShelf, type ShelfCourse } from '#app/lib/own-course/shelf';
 import { reportError } from '#app/lib/report-error';
 import { useStore } from '#app/lib/store/use-live';
 import { cn } from '#app/lib/utils';
+import { sectionPath } from '../plan/sections';
 import { CourseRow, ROW_BUTTON } from './course-row';
 
 /** The answers of the learner stay in the log, as with everything that is deleted, so no text here says otherwise. */
@@ -30,7 +31,7 @@ export function DeleteCourse({ own: { course, origin } }: { own: ShelfCourse }) 
 
   const remove = async (): Promise<void> => {
     // First, or this page would say for a moment that the course is not here.
-    await navigate('/practice', { replace: true });
+    await navigate(sectionPath('talk'), { replace: true });
     try {
       await createShelf({ store }).remove(course.id);
       toast(t('deleted'));

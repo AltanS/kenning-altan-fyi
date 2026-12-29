@@ -2,36 +2,67 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { sectionOf, sectionPath, topicPath, type SectionId } from '#app/components/practice/plan/sections';
+import {
+  legacySectionRedirect,
+  sectionOf,
+  sectionPath,
+  topicPath,
+  type SectionId,
+} from '#app/components/practice/plan/sections';
 import {
   backPathOf,
   sessionRequest,
   topicSessionPath,
   VOCAB_SESSION_PATH,
 } from '#app/components/practice/session/request';
-import { TOPIC_ICONS, topicOf, TOPICS } from '#app/components/practice/vocab/topics';
+import { TOPIC_ICONS, topicById, topicOf, TOPICS } from '#app/components/practice/vocab/topics';
 import { concepts } from './real-content';
 
 const searchOf = (address: string): URLSearchParams => new URL(address, 'https://example.org').searchParams;
 const requestOf = (search: string) => sessionRequest(new URLSearchParams(search));
 
 describe('the parts of Practice', () => {
-  it('are named by the address, and lead back to themselves', () => {
-    const sections: SectionId[] = ['today', 'grammar', 'vocabulary', 'talk'];
-    for (const section of sections) assert.equal(sectionOf(searchOf(sectionPath(section))), section);
+  it('each have their own top-level address', () => {
+    const paths: readonly (readonly [SectionId, string])[] = [
+      ['today', '/practice'],
+      ['grammar', '/grammar'],
+      ['vocabulary', '/vocabulary'],
+      ['talk', '/talk'],
+    ];
+    for (const [section, expected] of paths) {
+      assert.equal(sectionPath(section), expected);
+    }
   });
 
-  it('open on today without a name, or with one that nobody knows', () => {
-    assert.equal(sectionPath('today'), '/practice');
-    for (const search of ['', 'section=', 'section=verbs', 'week']) {
+  it('still read legacy ?section= parameters, falling back to today', () => {
+    assert.equal(sectionOf(new URLSearchParams('section=grammar')), 'grammar');
+    assert.equal(sectionOf(new URLSearchParams('section=vocabulary')), 'vocabulary');
+    assert.equal(sectionOf(new URLSearchParams('section=talk')), 'talk');
+    for (const search of ['', 'section=', 'section=today', 'section=verbs', 'week']) {
       assert.equal(sectionOf(new URLSearchParams(search)), 'today', search);
     }
   });
 
-  it('keep the open topic in the address of Vocabulary', () => {
-    const search = searchOf(topicPath('food'));
-    assert.equal(sectionOf(search), 'vocabulary');
-    assert.equal(topicOf(search), 'food');
+  it('redirect legacy /practice?section= addresses to the top-level routes', () => {
+    assert.equal(legacySectionRedirect(new URLSearchParams('section=grammar')), '/grammar');
+    assert.equal(legacySectionRedirect(new URLSearchParams('section=vocabulary')), '/vocabulary');
+    assert.equal(legacySectionRedirect(new URLSearchParams('section=vocabulary&topic=food')), '/vocabulary/food');
+    assert.equal(legacySectionRedirect(new URLSearchParams('section=vocabulary&topic=dragons')), '/vocabulary');
+    assert.equal(legacySectionRedirect(new URLSearchParams('section=talk')), '/talk');
+    for (const search of ['', 'section=', 'section=today', 'section=verbs', 'week', 'week&section=grammar', 'topic=food']) {
+      assert.equal(legacySectionRedirect(new URLSearchParams(search)), null, search);
+    }
+  });
+
+  it('address each vocabulary topic under /vocabulary/:topic and validate topic ids', () => {
+    assert.equal(topicPath('food'), '/vocabulary/food');
+    assert.equal(topicPath('free-time'), '/vocabulary/free-time');
+    assert.equal(topicById('food'), 'food');
+    assert.equal(topicById('free-time'), 'free-time');
+    for (const bad of ['dragons', '', null, undefined]) {
+      assert.equal(topicById(bad), null, String(bad));
+    }
+    assert.equal(topicOf(new URLSearchParams('topic=food')), 'food');
     assert.equal(topicOf(new URLSearchParams('section=vocabulary&topic=dragons')), null);
   });
 
@@ -69,7 +100,7 @@ describe('what a session asks', () => {
     assert.equal(backPathOf({ kind: 'plan', isShort: false }), '/practice');
     assert.equal(backPathOf({ kind: 'unit', unitId: 'tr.a1.01' }), '/practice');
     assert.equal(backPathOf({ kind: 'week' }), '/practice');
-    assert.equal(backPathOf({ kind: 'vocab' }), '/practice?section=vocabulary');
-    assert.equal(backPathOf({ kind: 'topic', topicId: 'food' }), '/practice?section=vocabulary&topic=food');
+    assert.equal(backPathOf({ kind: 'vocab' }), '/vocabulary');
+    assert.equal(backPathOf({ kind: 'topic', topicId: 'food' }), '/vocabulary/food');
   });
 });

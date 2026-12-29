@@ -9,6 +9,7 @@ import { Link } from '#app/components/link';
 import { FaultLine } from '#app/components/own-course/fault-line';
 import { PANEL } from '#app/components/own-course/panel';
 import { LangPill, Pill } from '#app/components/own-course/pill';
+import { sectionPath } from '#app/components/practice/plan/sections';
 import { ContentLoading } from '#app/components/practice/ui/content-loading';
 import { PageTitle } from '#app/components/practice/ui/page-title';
 import { TextButton } from '#app/components/practice/ui/text-link';
@@ -76,7 +77,7 @@ function Mine({ userId }: { userId: number }) {
       <Notice>
         <output className="text-base font-semibold">{t('mineEmpty')}</output>
         <Button asChild variant="outline" className="mt-1.5 h-11 px-4">
-          <Link to="/practice">{t('mineEmptyWay')}</Link>
+          <Link to={sectionPath('talk')}>{t('mineEmptyWay')}</Link>
         </Button>
       </Notice>
     );

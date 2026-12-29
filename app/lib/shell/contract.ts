@@ -14,6 +14,10 @@ import type { Lang } from '#app/lib/lang';
 export const APP_SCREENS = [
   '/',
   '/practice',
+  '/grammar',
+  '/vocabulary',
+  '/vocabulary/:topic',
+  '/talk',
   '/practice/session',
   '/practice/shared',
   '/practice/shared/mine',
@@ -102,7 +106,10 @@ export function hasTabBar(pathname: string): boolean {
 export function tabOf(pathname: string): TabId | null {
   if (pathname === '/') return 'translate';
   if (!hasTabBar(pathname)) return null;
-  if (pathname === '/practice' || pathname.startsWith('/practice/')) return 'practice';
+  const isPractice = ['/practice', '/grammar', '/vocabulary', '/talk'].some(
+    (root) => pathname === root || pathname.startsWith(`${root}/`),
+  );
+  if (isPractice) return 'practice';
   const isNotebook = ['/history', '/saved', '/notes'].some((root) => pathname === root || pathname.startsWith(`${root}/`));
   return isNotebook ? 'notebook' : null;
 }

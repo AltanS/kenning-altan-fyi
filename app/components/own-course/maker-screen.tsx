@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router';
 
 import { useLearner } from '#app/components/practice/learner/use-learner';
+import { sectionPath } from '#app/components/practice/plan/sections';
 import { ContentLoading } from '#app/components/practice/ui/content-loading';
 import { PageTitle } from '#app/components/practice/ui/page-title';
 import { MAKE_PATH, readNewIntent } from '#app/lib/own-course/addresses';
@@ -135,7 +136,7 @@ export function MakerScreen() {
   const isRewrite = (useRun().run?.rewrite ?? null) !== null;
   return (
     <div className="mx-auto w-full max-w-5xl">
-      <PageTitle backTo="/practice" backLabel={t('common:nav.back')}>
+      <PageTitle backTo={sectionPath('talk')} backLabel={t('common:nav.back')}>
         {t(isRewrite ? 'again' : 'make')}
       </PageTitle>
       <Body />

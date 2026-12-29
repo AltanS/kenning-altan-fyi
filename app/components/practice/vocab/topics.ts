@@ -47,8 +47,12 @@ export const TOPICS: readonly TopicId[] = [
   'qualities',
 ];
 
+/** The topic with this id, or null when the word list does not have it. */
+export function topicById(named: string | null | undefined): TopicId | null {
+  return TOPICS.find((topic) => topic === named) ?? null;
+}
+
 /** The topic in the address. null when there is none, or one that the word list does not have. */
 export function topicOf(search: URLSearchParams): TopicId | null {
-  const named = search.get('topic');
-  return TOPICS.find((topic) => topic === named) ?? null;
+  return topicById(search.get('topic'));
 }

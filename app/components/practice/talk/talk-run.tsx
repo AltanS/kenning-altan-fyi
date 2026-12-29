@@ -11,6 +11,7 @@ import type { TutorDraft, TutorModel } from '#app/lib/ai/tutor/contracts';
 import type { ExplainLang } from '#app/lib/lang';
 import type { Scene } from '#app/lib/tutor/types';
 import { cn } from '#app/lib/utils';
+import { sectionPath } from '../plan/sections';
 import { languageName } from '../text/language-name';
 import { FOCAL_PANEL } from '../ui/panel';
 import { Suggestions } from './suggestions';
@@ -80,7 +81,7 @@ export function TalkRun({ anchor, draft, model, scene, explainIn, onAgain, onNoM
         <Button type="button" variant="outline" className="h-11 px-4" onClick={onAgain}>
           {t('talk:again')}
         </Button>
-        <Link to="/practice" className={TALK_LINK}>
+        <Link to={sectionPath('talk')} className={TALK_LINK}>
           {t('talk:backToPractice')}
         </Link>
       </Suggestions>

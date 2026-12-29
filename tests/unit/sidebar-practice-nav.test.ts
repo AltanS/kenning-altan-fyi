@@ -24,9 +24,9 @@ describe('practiceSubItems', () => {
       practiceSubItems.map(({ id, to }) => ({ id, to })),
       [
         { id: 'today', to: '/practice' },
-        { id: 'grammar', to: '/practice?section=grammar' },
-        { id: 'vocabulary', to: '/practice?section=vocabulary' },
-        { id: 'talk', to: '/practice?section=talk' },
+        { id: 'grammar', to: '/grammar' },
+        { id: 'vocabulary', to: '/vocabulary' },
+        { id: 'talk', to: '/talk' },
       ],
     );
     for (const { id, to } of practiceSubItems) assert.equal(sectionAt(to), id);
@@ -34,24 +34,44 @@ describe('practiceSubItems', () => {
 });
 
 describe('activePracticeSection', () => {
-  it('lights nothing outside of Practice, also when the search names a part', () => {
-    assertAll(null, ['/', '/history', '/settings', '/super/courses', '/practices', '/history?section=grammar']);
+  it('lights nothing outside of Practice, also when the search names a part or the prefix looks alike', () => {
+    assertAll(null, [
+      '/',
+      '/history',
+      '/settings',
+      '/super/courses',
+      '/practices',
+      '/grammars',
+      '/vocabularys',
+      '/talks',
+      '/history?section=grammar',
+    ]);
   });
 
   it('lights Today without a part, or with one that nobody knows', () => {
     assertAll('today', ['/practice', '/practice/', '/practice?section=verbs', '/practice?week']);
   });
 
-  it('keeps Vocabulary lit on the page of a topic', () => {
-    assertAll('vocabulary', ['/practice?section=vocabulary&topic=food']);
+  it('keeps Vocabulary lit on /vocabulary, its topics, and legacy ?section=vocabulary links', () => {
+    assertAll('vocabulary', [
+      '/vocabulary',
+      '/vocabulary/',
+      '/vocabulary/food',
+      '/vocabulary/free-time',
+      '/practice?section=vocabulary',
+      '/practice?section=vocabulary&topic=food',
+    ]);
   });
 
-  it('lights Grammar for the course and its units', () => {
-    assertAll('grammar', ['/practice/course', '/practice/course/a1-4']);
+  it('lights Grammar for /grammar, the course, its units, and legacy ?section=grammar links', () => {
+    assertAll('grammar', ['/grammar', '/grammar/', '/practice/course', '/practice/course/a1-4', '/practice?section=grammar']);
   });
 
-  it('lights Talk for talks, own courses and shared courses', () => {
+  it('lights Talk for /talk, talks, own courses, shared courses, and legacy ?section=talk links', () => {
     assertAll('talk', [
+      '/talk',
+      '/talk/',
+      '/practice?section=talk',
       '/practice/talk/free',
       '/practice/talk/cafe',
       '/practice/own/new',

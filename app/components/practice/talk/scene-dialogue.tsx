@@ -9,6 +9,7 @@ import type { Scene, SceneGoal } from '#app/lib/tutor/types';
 import { cn } from '#app/lib/utils';
 import type { LanguageContent } from '../content/language-content';
 import { pickGloss, type LearnerSetup, type ShownGloss } from '../learner/learner-setup';
+import { sectionPath } from '../plan/sections';
 import { AfterAnswer } from '../session/after-answer';
 import { ExerciseView } from '../session/exercise/exercise-view';
 import { TaskHead } from '../session/task-head';
@@ -112,7 +113,7 @@ function SceneEnd({
       <GoalsAfter scene={scene} used={said.map(({ id }) => id)} explainIn={setup.explainIn} />
       <div className="mt-6 flex flex-wrap gap-2">
         <Button asChild className="h-11 px-4 max-sm:flex-1">
-          <Link to="/practice">{t('backToPractice')}</Link>
+          <Link to={sectionPath('talk')}>{t('backToPractice')}</Link>
         </Button>
         <Button type="button" variant="outline" className="h-11 px-4 max-sm:flex-1" onClick={onAgain}>
           {t('again')}

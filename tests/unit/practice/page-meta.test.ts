@@ -4,6 +4,7 @@ import type { MetaDescriptor, MetaFunction } from 'react-router';
 
 import { DOCUMENT_ROUTE_ID } from '#app/i18n/meta-title';
 import { APP_NAME } from '#app/lib/app-name';
+import { meta as grammar } from '#app/routes/grammar';
 import { meta as plan } from '#app/routes/practice';
 import { meta as course } from '#app/routes/practice.course';
 import { meta as unit } from '#app/routes/practice.course.$unitId';
@@ -11,9 +12,11 @@ import { meta as ownCourse } from '#app/routes/practice.own.$id';
 import { meta as ownPart } from '#app/routes/practice.own.$id.$part';
 import { meta as ownDialogue } from '#app/routes/practice.own.$id.dialogue';
 import { meta as session } from '#app/routes/practice.session';
-import { meta as talk } from '#app/routes/practice.talk.$sceneId';
+import { meta as talkScene } from '#app/routes/practice.talk.$sceneId';
+import { meta as talk } from '#app/routes/talk';
+import { meta as vocabulary } from '#app/routes/vocabulary';
 
-const PAGES = [plan, course, unit, session, talk, ownCourse, ownPart, ownDialogue];
+const PAGES = [plan, grammar, vocabulary, talk, course, unit, session, talkScene, ownCourse, ownPart, ownDialogue];
 
 function tagsOf(meta: MetaFunction, language: string): MetaDescriptor[] {
   const match = {

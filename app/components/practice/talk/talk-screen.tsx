@@ -13,6 +13,7 @@ import { useCourseArrival, useLanguageContent } from '../content/use-language-co
 import { CourseNotice } from '../course/course-notice';
 import { setupFor, type LearnerSetup } from '../learner/learner-setup';
 import { useLearner } from '../learner/use-learner';
+import { sectionPath } from '../plan/sections';
 import { languageName } from '../text/language-name';
 import { ContentLoading } from '../ui/content-loading';
 import { PageTitle } from '../ui/page-title';
@@ -32,7 +33,7 @@ function NoScene() {
       <h2 className="font-display text-[1.375rem] font-semibold tracking-tight">{t('notFoundTitle')}</h2>
       <p className="mt-2 text-muted-foreground">{t('notFoundBody')}</p>
       <Button asChild variant="outline" className="mt-5 h-11 px-4">
-        <Link to="/practice">{t('backToPractice')}</Link>
+        <Link to={sectionPath('talk')}>{t('backToPractice')}</Link>
       </Button>
     </div>
   );
@@ -109,7 +110,7 @@ function SceneView(props: SceneViewProps) {
   const { t } = useTranslation('talk');
   return (
     <>
-      <PageTitle backTo="/practice" backLabel={t('back')}>
+      <PageTitle backTo={sectionPath('talk')} backLabel={t('back')}>
         {props.scene.title[props.setup.explainIn]}
       </PageTitle>
       <SceneTalk {...props} />

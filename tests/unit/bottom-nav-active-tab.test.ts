@@ -26,10 +26,10 @@ describe('activeTabHref', () => {
     assert.equal(activeTabHref('/entry/42'), null);
   });
 
-  it('lights Practice for the course and its units', () => {
-    assert.equal(activeTabHref('/practice'), '/practice');
-    assert.equal(activeTabHref('/practice/course'), '/practice');
-    assert.equal(activeTabHref('/practice/course/a1-4'), '/practice');
+  it('lights Practice for /practice, /grammar, /vocabulary, /talk, and their subpaths', () => {
+    for (const path of ['/practice', '/grammar', '/vocabulary', '/vocabulary/food', '/talk', '/practice/course', '/practice/course/a1-4']) {
+      assert.equal(activeTabHref(path), '/practice', path);
+    }
   });
 
   it('lights Notebook for what the reader has kept', () => {
@@ -45,8 +45,9 @@ describe('activeTabHref', () => {
   });
 
   it('does not treat a lookalike prefix as a place', () => {
-    assert.equal(activeTabHref('/practices'), null);
-    assert.equal(activeTabHref('/notesbook'), null);
+    for (const path of ['/practices', '/grammars', '/vocabularys', '/talks', '/notesbook']) {
+      assert.equal(activeTabHref(path), null, path);
+    }
   });
 });
 
@@ -59,6 +60,8 @@ describe('activeNavigationHref', () => {
 
   it('lights the place of a screen that has no row', () => {
     assert.equal(activeNavigationHref('/saved'), '/history');
-    assert.equal(activeNavigationHref('/practice/course'), '/practice');
+    for (const path of ['/grammar', '/vocabulary', '/vocabulary/food', '/talk', '/practice/course']) {
+      assert.equal(activeNavigationHref(path), '/practice', path);
+    }
   });
 });

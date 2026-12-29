@@ -9,6 +9,7 @@ import { Button } from '#app/components/ui/button';
 import type { ExplainLang, Lang } from '#app/lib/lang';
 import { cn } from '#app/lib/utils';
 import { useLearner } from '../learner/use-learner';
+import { sectionPath } from '../plan/sections';
 import { languageName } from '../text/language-name';
 import { PageTitle } from '../ui/page-title';
 import { FOCAL_PANEL } from '../ui/panel';
@@ -42,7 +43,7 @@ function FreeTalk({ lang, explainIn }: { lang: Lang; explainIn: ExplainLang }) {
   const isReady = model !== undefined && talk !== undefined;
   return (
     <>
-      <PageTitle backTo="/practice" backLabel={t('talk:back')} writtenIn={topic === null ? undefined : null}>
+      <PageTitle backTo={sectionPath('talk')} backLabel={t('talk:back')} writtenIn={topic === null ? undefined : null}>
         {topic ?? t('tutor:talk.free')}
       </PageTitle>
       {!isReady && <RuledLines />}

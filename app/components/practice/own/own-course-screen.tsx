@@ -16,6 +16,7 @@ import { courseCounts } from '#app/lib/shared-courses/course-facts';
 import { sharedCoursePath } from '#app/lib/shared-courses/paths';
 import { cn } from '#app/lib/utils';
 import { currentUnit, type UnitRow } from '../course/unit-states';
+import { sectionPath } from '../plan/sections';
 import { ExplainText } from '../text/explain-text';
 import { PageTitle } from '../ui/page-title';
 import { CourseRow, ROW_BUTTON } from './course-row';
@@ -132,7 +133,7 @@ function CoursePage({ own, rows, original }: { own: ShelfCourse; rows: readonly 
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
       <header className={cn('p-5 sm:p-6', FOCAL_PANEL)}>
-        <PageTitle backTo="/practice" backLabel={t('back')} writtenIn={explainIn}>
+        <PageTitle backTo={sectionPath('talk')} backLabel={t('back')} writtenIn={explainIn}>
           {title}
         </PageTitle>
         <p lang={explainIn} className="mt-2 max-w-[60ch] text-[1.0625rem]">

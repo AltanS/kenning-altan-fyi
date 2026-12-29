@@ -215,9 +215,12 @@ function sectionOfSession(search: URLSearchParams): SectionId {
  * @returns `null` outside of Practice.
  */
 export function activePracticeSection(pathname: string, search: string): SectionId | null {
+  if (isAtOrUnder(pathname, '/grammar') || isAtOrUnder(pathname, '/practice/course')) return 'grammar';
+  if (isAtOrUnder(pathname, '/vocabulary')) return 'vocabulary';
+  if (['/talk', '/practice/talk', '/practice/own', '/practice/shared'].some((root) => isAtOrUnder(pathname, root))) {
+    return 'talk';
+  }
   if (!isAtOrUnder(pathname, '/practice')) return null;
-  if (isAtOrUnder(pathname, '/practice/course')) return 'grammar';
-  if (['/practice/talk', '/practice/own', '/practice/shared'].some((root) => isAtOrUnder(pathname, root))) return 'talk';
   const params = new URLSearchParams(search);
   return pathname === '/practice/session' ? sectionOfSession(params) : sectionOf(params);
 }

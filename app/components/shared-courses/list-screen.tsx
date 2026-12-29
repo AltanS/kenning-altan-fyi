@@ -5,6 +5,7 @@ import { useSearchParams } from 'react-router';
 import { Link } from '#app/components/link';
 import { PANEL } from '#app/components/own-course/panel';
 import { useLearner } from '#app/components/practice/learner/use-learner';
+import { sectionPath } from '#app/components/practice/plan/sections';
 import { languageName } from '#app/components/practice/text/language-name';
 import { ContentLoading } from '#app/components/practice/ui/content-loading';
 import { PageTitle } from '#app/components/practice/ui/page-title';
@@ -37,7 +38,7 @@ export function ListScreen() {
     <div className="mx-auto w-full max-w-6xl">
       <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
         <div className="min-w-0">
-          <PageTitle backTo="/practice" backLabel={t('course:back')}>
+          <PageTitle backTo={sectionPath('talk')} backLabel={t('course:back')}>
             {t('title')}
           </PageTitle>
           <p className="mt-2 max-w-[60ch] text-sm text-muted-foreground">{t('intro')}</p>
@@ -141,7 +142,7 @@ function Empty({ query, own, onAllLanguages }: EmptyProps) {
   const title = query.lang === undefined ? t('emptyAll') : t('emptyTitle', { language: languageName(query.lang, i18n.language) });
   const [first] = own;
   const way =
-    first === undefined ? { to: MAKE_PATH, label: t('make') } : { to: own.length === 1 ? madeCoursePath(first.id) : '/practice', label: t('emptyShare') };
+    first === undefined ? { to: MAKE_PATH, label: t('make') } : { to: own.length === 1 ? madeCoursePath(first.id) : sectionPath('talk'), label: t('emptyShare') };
   return (
     <div className={cn('mt-6 p-5 sm:p-6', PANEL)}>
       <output className="block text-lg leading-snug font-semibold tracking-tight text-balance">{title}</output>
