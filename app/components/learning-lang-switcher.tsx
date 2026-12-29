@@ -1,15 +1,16 @@
 /**
- * The language that is learned, in the chrome of every screen: a card in the sidebar and in the drawer, a pill in the
+ * The language that is learned, in the chrome of every screen: a select in the sidebar and in the drawer, a pill in the
  * header. Practice, the courses and Translate all read the same profile row, so one tap here changes all of them.
  *
  * THE CHROME BRINGS THE STORE ITSELF. `AppWrapper` also stands around the pages that a server writes (`_super.tsx`,
  * `_doc.screens.tsx`), and those have no `StoreProvider`. The store is read in effects only, so a server draws the
- * card without a choice in it, and the first answer fills it in.
+ * select without a choice in it, and the first answer fills it in.
  */
-import { createContext, useContext, useEffect, useId, useMemo, useRef, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ChevronDown, Languages } from 'lucide-react';
 
+import { LangFace, NoLangFace, SWITCHER_BOX } from '#app/components/learning-lang-face';
 import { keepLearningPair } from '#app/components/page/learning-pair';
 import { useChooseLanguage } from '#app/components/practice/learner/use-choose-language';
 import { toExplainLang } from '#app/components/practice/learner/learner-setup';
@@ -20,10 +21,11 @@ import { isLang, type ExplainLang, type Lang } from '#app/lib/lang';
 import { explainLangOf } from '#app/lib/page/app-lang';
 import { reportError } from '#app/lib/report-error';
 import { appStore } from '#app/lib/shell/app-store';
+import { latePart, useLatePart } from '#app/lib/shell/late-part';
 import { StoreProvider, useStore } from '#app/lib/store/use-live';
 import { cn } from '#app/lib/utils';
 
-/** The order of the four chips. The two that most readers learn stand first. */
+/** The order of the four languages. The two that most readers learn stand first. */
 const CHOICES = ['tr', 'de', 'es', 'en'] as const satisfies readonly Lang[];
 
 interface Learning {
@@ -77,44 +79,58 @@ export function LearningLangProvider({ children }: { children: ReactNode }) {
 
 const CODE = 'rounded-full border border-dashed border-target-border bg-target-subtle font-bold text-target';
 
-/** The card with the four languages. Nothing at all outside of the provider. */
+const learningLangSelect = latePart(async () => (await import('./learning-lang-select')).LearningLangSelect);
+
+/**
+ * One select under the name of the app, as a tool for many websites has its switcher. Its place is there at once and
+ * the list comes after the first text. A tap that is faster opens the list when it is there. Nothing at all outside
+ * of the provider.
+ */
 export function LearningLangSwitcher({ className }: { className?: string }) {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const learning = useContext(LearningContext);
+  const LearningLangSelect = useLatePart(learningLangSelect);
+  const [wasTapped, setWasTapped] = useState(false);
+  const [hasFocus, setHasFocus] = useState(false);
   const labelId = useId();
   if (learning === null) return null;
   const { now, choose } = learning;
   const lang = now?.lang ?? null;
-  const isUnchosen = now !== null && lang === null;
+  const isKnown = now !== null;
   return (
-    <div className={cn('rounded-xl border bg-card p-3 text-card-foreground shadow-xs', className)}>
-      <div className="flex min-h-6 items-center justify-between gap-2">
-        <p id={labelId} className="text-[0.6875rem] font-semibold tracking-wider text-muted-foreground uppercase">
-          {t(isUnchosen ? 'learning.choose' : 'learning.now')}
-        </p>
-        {lang !== null && <span className={cn(CODE, 'px-2 py-0.5 text-xs uppercase')}>{lang}</span>}
-      </div>
-      <fieldset aria-labelledby={labelId} className="mt-2 grid min-w-0 grid-cols-2 gap-1.5">
-        {CHOICES.map((choice) => (
-          <button
-            key={choice}
-            type="button"
-            aria-pressed={choice === lang}
-            onClick={() => choose(choice)}
-            className={cn(
-              'flex min-h-8 min-w-0 items-center justify-between gap-1 rounded-lg border px-2 text-xs outline-none transition-colors focus-visible:ring-[3px] focus-visible:ring-ring/50 pointer-coarse:min-h-11',
-              choice === lang ?
-                'border-target bg-target-subtle font-semibold text-target shadow-xs'
-              : 'bg-surface-subtle font-medium text-muted-foreground hover:border-border-strong hover:text-foreground',
-            )}
-          >
-            <span className="truncate">{languageName(choice, i18n.language)}</span>
-            <span aria-hidden="true" className="font-mono text-[0.625rem] font-bold uppercase">
-              {choice}
-            </span>
-          </button>
-        ))}
-      </fieldset>
+    <div className={className}>
+      <p
+        id={labelId}
+        className="mb-2 px-0.5 text-[0.6875rem] leading-4 font-semibold tracking-wider text-muted-foreground uppercase"
+      >
+        {t('learning.now')}
+      </p>
+      {LearningLangSelect === null ?
+        <button
+          type="button"
+          aria-labelledby={labelId}
+          aria-haspopup="listbox"
+          aria-expanded={false}
+          onClick={() => setWasTapped(true)}
+          onFocus={() => setHasFocus(true)}
+          onBlur={() => setHasFocus(false)}
+          className={SWITCHER_BOX}
+        >
+          {lang === null ?
+            <NoLangFace isKnown={isKnown} />
+          : <LangFace lang={lang} />}
+          <ChevronDown className="size-4 shrink-0 text-muted-foreground opacity-50" aria-hidden="true" />
+        </button>
+      : <LearningLangSelect
+          lang={lang}
+          isKnown={isKnown}
+          choices={CHOICES}
+          labelId={labelId}
+          defaultOpen={wasTapped}
+          takesFocus={hasFocus}
+          onChoose={choose}
+        />
+      }
     </div>
   );
 }

@@ -1,7 +1,7 @@
 import { KenningMark } from '#app/components/kenning-mark';
 import { TranslateFrame } from '#app/components/page/translate-frame';
 import { APP_NAME } from '#app/lib/app-name';
-import { primaryNavigationItems } from './app-sidebar';
+import { practiceSubItems, primaryNavigationItems } from './app-sidebar';
 
 /**
  * A text in the static file. The file is the same for every language, so the place
@@ -15,6 +15,23 @@ function FrameText({ place }: { place: string }) {
 
 function frameText(place: string) {
   return <FrameText place={place} />;
+}
+
+/** The parts of Practice, open as the sidebar has them, so the places under them do not move. */
+function PracticeParts() {
+  return (
+    <div className="mx-3.5 flex translate-x-px flex-col gap-1 border-l border-sidebar-border px-2.5 py-0.5">
+      {practiceSubItems.map(({ id, labelKey, icon: Icon }) => (
+        <span
+          key={id}
+          className="flex h-8 -translate-x-px items-center gap-2 px-2 text-sm text-muted-foreground pointer-coarse:h-11"
+        >
+          <Icon className="size-4 shrink-0" />
+          <FrameText place={labelKey.replace(':', '.')} />
+        </span>
+      ))}
+    </div>
+  );
 }
 
 /**
@@ -38,16 +55,24 @@ export function AppFrame() {
           <KenningMark className="size-8 shrink-0" />
           <span className="font-display text-lg font-semibold">{APP_NAME}</span>
         </div>
-        <div className="px-2 pt-3">
-          <div className="h-[132px] rounded-xl border bg-card/60" />
+        <div className="p-2 pt-3">
+          <div className="h-[64px] rounded-xl border bg-card/60 pointer-coarse:h-[68px]" />
         </div>
-        <div className="flex flex-col gap-1 px-2 pt-4">
-          {primaryNavigationItems.map((item) => (
-            <span key={item.to} className="flex h-8 items-center gap-2 p-2 text-sm">
-              <item.icon className="size-4 shrink-0" />
-              <FrameText place={`common.${item.labelKey}`} />
-            </span>
-          ))}
+        <div className="p-2">
+          <span className="flex h-8 items-center px-2 text-xs font-medium text-sidebar-foreground/70">
+            <FrameText place="common.nav.groupLabel" />
+          </span>
+          <div className="flex flex-col gap-1">
+            {primaryNavigationItems.map((item) => (
+              <div key={item.to}>
+                <span className="flex h-9 items-center gap-2 p-2 text-sm pointer-coarse:h-11">
+                  <item.icon className="size-4 shrink-0" />
+                  <FrameText place={`common.${item.labelKey}`} />
+                </span>
+                {item.tab === 'practice' && <PracticeParts />}
+              </div>
+            ))}
+          </div>
         </div>
       </div>
       <div className="flex min-w-0 flex-1 flex-col bg-background">

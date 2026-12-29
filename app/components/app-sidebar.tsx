@@ -1,7 +1,12 @@
 import * as React from 'react';
 import {
+  BookOpen,
+  CalendarCheck,
+  ChevronRight,
   Download,
   GraduationCap,
+  Languages,
+  MessagesSquare,
   NotebookPen,
   ScrollText,
   Search,
@@ -17,6 +22,7 @@ import { Link } from '#app/components/link';
 import { APP_NAME } from '#app/lib/app-name';
 import { KenningMark } from '#app/components/kenning-mark';
 import { LearningLangPill, LearningLangSwitcher } from '#app/components/learning-lang-switcher';
+import { sectionOf, sectionPath, type SectionId } from '#app/components/practice/plan/sections';
 import { useInstallPrompt } from '#app/hooks/use-install-prompt';
 import { useMe } from '#app/hooks/use-me';
 import { TABS, tabOf, type TabId } from '#app/lib/shell/contract';
@@ -28,8 +34,12 @@ import {
   SidebarGroupLabel,
   SidebarHeader,
   SidebarMenu,
+  SidebarMenuAction,
   SidebarMenuButton,
   SidebarMenuItem,
+  SidebarMenuSub,
+  SidebarMenuSubButton,
+  SidebarMenuSubItem,
   SidebarRail,
   SidebarSeparator,
   useSidebar,
@@ -90,6 +100,25 @@ export const navigationItems: NavigationItem[] = [
   // never a 404, and `superadminMiddleware` re-checks the flag on every
   // request this link can lead to.
   { labelKey: 'nav.admin', to: '/super', icon: ShieldCheck, group: 'footer', requiresSuperadmin: true },
+];
+
+export type PracticeSubItem = {
+  id: SectionId;
+  /** With its namespace, because the navigation reads `common` by itself. */
+  labelKey: string;
+  to: string;
+  icon: LucideIcon;
+};
+
+/**
+ * The four parts of Practice. The sidebar and the drawer nest them under the place, and the bar on the page itself
+ * (`practice/plan/section-bar.tsx`) reads them too, so all three show one name and one icon for one part.
+ */
+export const practiceSubItems: readonly PracticeSubItem[] = [
+  { id: 'today', labelKey: 'practice:section.today', to: sectionPath('today'), icon: CalendarCheck },
+  { id: 'grammar', labelKey: 'practice:section.grammar', to: sectionPath('grammar'), icon: BookOpen },
+  { id: 'vocabulary', labelKey: 'practice:section.vocabulary', to: sectionPath('vocabulary'), icon: Languages },
+  { id: 'talk', labelKey: 'practice:section.talk', to: sectionPath('talk'), icon: MessagesSquare },
 ];
 
 /**
@@ -173,6 +202,31 @@ export function activeNavigationHref(pathname: string): string | null {
   return own ?? activeTabHref(pathname);
 }
 
+function isAtOrUnder(pathname: string, root: string): boolean {
+  return pathname === root || pathname.startsWith(`${root}/`);
+}
+
+/** The part that a session practises. It asks in the order of `sessionRequest`, which reads the same address. */
+function sectionOfSession(search: URLSearchParams): SectionId {
+  if (search.has('week')) return 'today';
+  if (search.get('unit')) return 'grammar';
+  return search.has('topic') || search.get('vocab') === '1' ? 'vocabulary' : 'today';
+}
+
+/**
+ * The part of Practice that a URL belongs to, for the nested rows of the sidebar and the drawer.
+ *
+ * @param search - the current `location.search`, with or without its question mark.
+ * @returns `null` outside of Practice.
+ */
+export function activePracticeSection(pathname: string, search: string): SectionId | null {
+  if (!isAtOrUnder(pathname, '/practice')) return null;
+  if (isAtOrUnder(pathname, '/practice/course')) return 'grammar';
+  if (['/practice/talk', '/practice/own', '/practice/shared'].some((root) => isAtOrUnder(pathname, root))) return 'talk';
+  const params = new URLSearchParams(search);
+  return pathname === '/practice/session' ? sectionOfSession(params) : sectionOf(params);
+}
+
 /**
  * The brand mark, with the wordmark beside it while the rail is expanded.
  *
@@ -252,6 +306,74 @@ function NavigationRow({ item, isActive }: { item: NavigationItem; isActive: boo
   );
 }
 
+/** A nested row. The open part wears the colour of the learned language, as the bar on the page does. */
+const SUB_ROW = cn(
+  'h-8 text-muted-foreground pointer-coarse:h-11 [&>svg]:text-current',
+  'data-[active=true]:bg-target-subtle data-[active=true]:font-semibold data-[active=true]:text-target data-[active=true]:ring-1 data-[active=true]:ring-target-border data-[active=true]:focus-visible:ring-2 data-[active=true]:focus-visible:ring-sidebar-ring',
+);
+
+/**
+ * Practice with its four parts under it, open until somebody closes it.
+ *
+ * ONE ROW IS LIT. While the parts are on screen the open one is, and Practice itself is only a little bolder. Closed,
+ * or in the collapsed rail, nobody sees the parts, and Practice is lit like every other place.
+ */
+function PracticeRows({ item }: { item: NavigationItem }) {
+  const { t } = useTranslation();
+  const { state } = useSidebar();
+  const { pathname, search } = useLocation();
+  const [isOpen, setIsOpen] = React.useState(true);
+  const partsId = React.useId();
+  const section = activePracticeSection(pathname, search);
+  const showsParts = isOpen && state === 'expanded';
+
+  return (
+    <SidebarMenuItem>
+      <SidebarMenuButton
+        asChild
+        isActive={section !== null && !showsParts}
+        className={cn(
+          ROW,
+          'pointer-coarse:group-has-data-[sidebar=menu-action]/menu-item:pr-11',
+          section !== null && 'font-medium',
+        )}
+      >
+        <Link to={item.to}>
+          <item.icon />
+          <span>{t(item.labelKey)}</span>
+        </Link>
+      </SidebarMenuButton>
+      <SidebarMenuAction
+        type="button"
+        aria-label={t('practice:section.label')}
+        aria-expanded={isOpen}
+        aria-controls={isOpen ? partsId : undefined}
+        onClick={() => setIsOpen(!isOpen)}
+        className="w-7 peer-data-[size=default]/menu-button:top-1 pointer-coarse:right-0 pointer-coarse:w-11 pointer-coarse:peer-data-[size=default]/menu-button:top-0"
+      >
+        <ChevronRight
+          aria-hidden="true"
+          className={cn('transition-transform motion-reduce:transition-none', isOpen && 'rotate-90')}
+        />
+      </SidebarMenuAction>
+      {isOpen && (
+        <SidebarMenuSub id={partsId}>
+          {practiceSubItems.map(({ id, labelKey, to, icon: Icon }) => (
+            <SidebarMenuSubItem key={id}>
+              <SidebarMenuSubButton asChild isActive={id === section} className={SUB_ROW}>
+                <Link to={to} aria-current={id === section ? 'page' : undefined}>
+                  <Icon aria-hidden="true" />
+                  <span>{t(labelKey)}</span>
+                </Link>
+              </SidebarMenuSubButton>
+            </SidebarMenuSubItem>
+          ))}
+        </SidebarMenuSub>
+      )}
+    </SidebarMenuItem>
+  );
+}
+
 /**
  * The install row, in the footer group beside the other things you do once.
  *
@@ -306,9 +428,11 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
         <SidebarGroup className={TOUCH_GROUP}>
           <SidebarGroupLabel>{t('nav.groupLabel')}</SidebarGroupLabel>
           <SidebarMenu>
-            {primaryNavigationItems.map((item) => (
-              <NavigationRow key={item.to} item={item} isActive={activeHref === item.to} />
-            ))}
+            {primaryNavigationItems.map((item) =>
+              item.tab === 'practice' ?
+                <PracticeRows key={item.to} item={item} />
+              : <NavigationRow key={item.to} item={item} isActive={activeHref === item.to} />,
+            )}
           </SidebarMenu>
         </SidebarGroup>
       </SidebarContent>

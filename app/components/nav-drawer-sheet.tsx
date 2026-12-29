@@ -1,4 +1,4 @@
-import type { RefObject } from 'react';
+import { Fragment, type RefObject } from 'react';
 import { useLocation } from 'react-router';
 import { useTranslation } from 'react-i18next';
 
@@ -7,10 +7,13 @@ import { LearningLangSwitcher } from '#app/components/learning-lang-switcher';
 import { Link } from '#app/components/link';
 import { useInstallPrompt } from '#app/hooks/use-install-prompt';
 import { APP_NAME } from '#app/lib/app-name';
+import type { SectionId } from '#app/components/practice/plan/sections';
 import { cn } from '#app/lib/utils';
 import {
   activeNavigationHref,
+  activePracticeSection,
   installNavigationAction,
+  practiceSubItems,
   primaryNavigationItems,
   useIsSuperadmin,
   visibleFooterNavigationItems,
@@ -51,6 +54,32 @@ function DrawerRow({
       <item.icon aria-hidden="true" />
       <span>{t(item.labelKey)}</span>
     </Link>
+  );
+}
+
+/** The four parts of Practice, always open here: the drawer has the room, and one tap less leads to each of them. */
+function PracticeDrawerRows({ section, onNavigate }: { section: SectionId | null; onNavigate: () => void }) {
+  const { t } = useTranslation();
+
+  return (
+    <ul className="ml-5 flex flex-col gap-1 border-l pl-2">
+      {practiceSubItems.map(({ id, labelKey, to, icon: Icon }) => (
+        <li key={id}>
+          <Link
+            to={to}
+            onClick={onNavigate}
+            aria-current={id === section ? 'page' : undefined}
+            className={cn(
+              drawerItemClasses(false),
+              id === section && 'border-target-border bg-target-subtle font-semibold text-target hover:bg-target-subtle [&_svg]:text-target',
+            )}
+          >
+            <Icon aria-hidden="true" />
+            <span>{t(labelKey)}</span>
+          </Link>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -98,6 +127,7 @@ export function NavDrawerSheet({ isOpen, onOpenChange, opener }: NavDrawerSheetP
   const location = useLocation();
   const close = (): void => onOpenChange(false);
   const activeHref = activeNavigationHref(location.pathname);
+  const section = activePracticeSection(location.pathname, location.search);
   // Same source and same convenience-not-a-gate reasoning as `AppSidebar`.
   const footerItems = visibleFooterNavigationItems(useIsSuperadmin());
 
@@ -125,8 +155,16 @@ export function NavDrawerSheet({ isOpen, onOpenChange, opener }: NavDrawerSheetP
           <LearningLangSwitcher />
         </div>
         <nav aria-label={t('nav.groupLabel')} className="flex flex-col gap-1 p-2">
+          {/* The open part of Practice is the lit row, so Practice itself stays calm. */}
           {primaryNavigationItems.map((item) => (
-            <DrawerRow key={item.to} item={item} isActive={activeHref === item.to} onNavigate={close} />
+            <Fragment key={item.to}>
+              <DrawerRow
+                item={item}
+                isActive={activeHref === item.to && item.tab !== 'practice'}
+                onNavigate={close}
+              />
+              {item.tab === 'practice' && <PracticeDrawerRows section={section} onNavigate={close} />}
+            </Fragment>
           ))}
           {/* The same rule the sidebar draws: the things you set once are under it. */}
           <Separator className="my-2" />
