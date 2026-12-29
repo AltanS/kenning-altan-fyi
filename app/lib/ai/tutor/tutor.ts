@@ -4,7 +4,8 @@
  */
 import type { ChatMessage } from '#app/lib/ai/contracts';
 import { styleOf, type AskStyle, type TutorMove } from '#app/lib/ai/tutor/ask-table';
-import type { TutorReading } from '#app/lib/ai/tutor/content';
+import { createCheckTranslation, createExploreEntry } from '#app/lib/ai/tutor/capable-moves';
+import { readExplainLang, type TutorReading } from '#app/lib/ai/tutor/content';
 import { phrasePattern } from '#app/lib/ai/features/find-phrase';
 import { groundQuestion, type Grounding } from '#app/lib/ai/tutor/grounding';
 import { STANDING_QUESTIONS } from '#app/lib/ai/tutor/moves/standing';
@@ -25,6 +26,7 @@ import { createWritten, type WrittenDeps } from '#app/lib/ai/tutor/written';
 
 export interface TutorDeps extends TutorReading, MoveDeps {
   model: () => Promise<TutorModel | null>;
+  capableModel?: () => Promise<TutorModel | null>;
   talk: Pick<Tutor, 'secondLook' | 'openTalk'>;
   wishText: (wish: WishText) => string;
   slotText: WrittenDeps['slotText'];
@@ -107,6 +109,8 @@ export function createTutor(deps: TutorDeps): Tutor {
 
   const parts = createSentenceParts(deps);
   const examples = createExamples(deps);
+  const capableModel = deps.capableModel ?? deps.model;
+  const capableDeps = { port: deps.port, info: deps.info, capableModel, explainIn: () => readExplainLang(deps.store) };
 
   const moreExamples: Tutor['moreExamples'] = async (anchor, { phrase, signal }) => {
     const { lang } = anchor;
@@ -120,9 +124,12 @@ export function createTutor(deps: TutorDeps): Tutor {
 
   return {
     model: deps.model,
+    capableModel,
     sentenceParts: ({ text, lang, translation, translationLang }, signal) => parts({ sentence: text, lang, translation, translationLang, signal }),
     moreExamples,
     secondTranslation: createSecondTranslation(deps),
+    checkTranslation: createCheckTranslation(capableDeps),
+    exploreEntry: createExploreEntry(capableDeps),
     infoOf: deps.info,
     written: createWritten({ ...deps, readWeek: week, now }),
     ask,

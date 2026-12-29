@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 
 import { AskSlot } from '#app/components/model/ask-slot';
+import { CapableDeskActions } from '#app/components/model/capable-desk';
 import { SentenceHelp } from '#app/components/model/sentence-help';
 import { AlsoListed } from '#app/components/page/also-listed';
 import { AnswerCard, MoreCard } from '#app/components/page/answer-card';
@@ -13,6 +14,7 @@ import { OwnSource } from '#app/components/page/source-mark';
 import { StandingNote } from '#app/components/page/standing-note';
 import { StatusPill } from '#app/components/page/status-pill';
 import { StudyLine } from '#app/components/page/study-line';
+import { useLexicon } from '#app/components/page/use-lexicon';
 import { ForWhom } from '#app/components/page/written-line';
 import type { PhraseText } from '#app/lib/dictionary/contracts';
 import { nativeName } from '#app/lib/dictionary/languages';
@@ -36,6 +38,7 @@ export interface SentenceCardProps {
 /** The translation in its pane, and under it all that can be asked and read about the sentence. */
 export function SentenceCard({ request, answer, entryId, studied, hasTapHint, better, onImprove }: SentenceCardProps) {
   const { t } = useTranslation('translate');
+  const lexicon = useLexicon() ?? null;
   const { text, from, to } = request;
   const isTargetStudied = studied === to;
   const lines: readonly PhraseText[] = answer.written ?? [{ text: answer.text }];
@@ -95,8 +98,19 @@ export function SentenceCard({ request, answer, entryId, studied, hasTapHint, be
       </WithNoteSlot>
       <MoreCard>
         {answer.written !== null && <AlsoListed request={request} entryId={entryId} studied={studied} />}
-        {/* A sentence of the phrasebook needs no second opinion. */}
-        <SentenceHelp anchor={anchor} second={answer.written === null ? { text, from, to, first: answer.text } : null} />
+        <CapableDeskActions
+          key={`${entryId}:${from}:${to}:${text}`}
+          source={text}
+          from={from}
+          to={to}
+          studied={studied}
+          shown={[{ text: answer.text, source: answer.written !== null ? 'phrase' : 'guess' }]}
+          isWord={false}
+          noteAnchor={anchor}
+          translation={answer.text}
+          lexicon={lexicon}
+        />
+        <SentenceHelp anchor={anchor} second={null} />
         <RuleLinks text={studiedText} lang={studied} />
         <StandingNote entryId={entryId} />
         <AskSlot anchor={anchor} />

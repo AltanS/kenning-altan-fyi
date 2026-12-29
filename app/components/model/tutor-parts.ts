@@ -5,7 +5,7 @@
 import { readExplainLang, type TutorContent } from '#app/lib/ai/tutor/content';
 import { checkText } from '#app/lib/ai/tutor/guards';
 import { createReadLearnerCard } from '#app/lib/ai/tutor/learner-card';
-import { readTutorModel } from '#app/lib/ai/tutor/model';
+import { readCapableModel, readTutorModel } from '#app/lib/ai/tutor/model';
 import { createTutorNotes } from '#app/lib/ai/tutor/notes';
 import { createPracticeDoor, type PracticeDoorDeps } from '#app/lib/ai/tutor/practice-door';
 import { infoOf } from '#app/lib/ai/tutor/results';
@@ -31,10 +31,11 @@ export type TutorParts = Pick<TutorServices, 'tutor' | 'notes' | 'door'>;
 
 export function createTutorParts({ store, port, content, translate, copy, now }: TutorPartsInput): TutorParts {
   const model = () => readTutorModel({ kv: store.kv, port });
+  const capableModel = () => readCapableModel({ kv: store.kv, port });
   const readCard = createReadLearnerCard({ store, content, readWeek: createReadWeek({ store, content }) });
   const talk = createTalk({ port, model, readCard, content, now });
   const { wishText, slotText } = copy;
-  const tutor = createTutor({ store, content, port, check: checkText, info: infoOf, model, talk, wishText, slotText, now });
+  const tutor = createTutor({ store, content, port, check: checkText, info: infoOf, model, capableModel, talk, wishText, slotText, now });
   const loadCopy = async (): Promise<void> => copy.load(await readExplainLang(store));
 
   return {

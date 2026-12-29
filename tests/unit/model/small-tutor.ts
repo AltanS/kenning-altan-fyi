@@ -67,6 +67,7 @@ export function smallTutor({ model = SONNET, written = [], answers = [] }: Small
   const now: Now = { model, arrival: null, isStoreBroken: false };
   const tutor: Tutor = {
     model: () => Promise.resolve(now.model),
+    capableModel: () => Promise.resolve(now.model),
     infoOf: ({ family, move, lang }) => infoLine({ results: [], family, move, lang, askHash: '' }),
     written: () => Promise.resolve(written),
     ask: (_anchor, options) => {
@@ -78,6 +79,8 @@ export function smallTutor({ model = SONNET, written = [], answers = [] }: Small
     sentenceParts: nobodyAsks,
     moreExamples: nobodyAsks,
     secondTranslation: nobodyAsks,
+    checkTranslation: nobodyAsks,
+    exploreEntry: nobodyAsks,
     secondLook: nobodyAsks,
     openTalk: nobodyAsks,
     week: nobodyAsks,

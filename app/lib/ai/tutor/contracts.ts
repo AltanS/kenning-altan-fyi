@@ -18,6 +18,37 @@ import type { SecondRequest, SentenceNote, TalkLine } from '#app/lib/ai/contract
 import type { ExplainLang, Lang } from '#app/lib/lang';
 import type { GuardName, InfoLine, ModelClass, Standing, TutorMove } from './ask-table';
 import type { AiProblem, ModelRef, Place, ProviderId } from '#app/lib/ai/model/port';
+import type {
+  CheckTranslationAlternative,
+  CheckTranslationExample,
+  CheckTranslationRequest,
+  CheckTranslationResult,
+  CheckVerdict,
+  ShownTranslation,
+  ShownTranslationSource,
+} from './moves/check-translation';
+import type {
+  ExploreEntryRequest,
+  ExploreEntryResult,
+  ExploreExample,
+  ExploreRelatedItem,
+  ExploreRelatedKind,
+} from './moves/explore-entry';
+
+export type {
+  CheckTranslationAlternative,
+  CheckTranslationExample,
+  CheckTranslationRequest,
+  CheckTranslationResult,
+  CheckVerdict,
+  ShownTranslation,
+  ShownTranslationSource,
+  ExploreEntryRequest,
+  ExploreEntryResult,
+  ExploreExample,
+  ExploreRelatedItem,
+  ExploreRelatedKind,
+};
 
 // ───────────────────────── where the tutor is asked ─────────────────────────
 
@@ -281,6 +312,8 @@ export interface AskOptions {
 export interface Tutor {
   /** null: no model is set, or its connection is gone. It loads nothing and asks nothing. */
   model(): Promise<TutorModel | null>;
+  /** null: no capable model is set (checks advanced, then tutor, then fast). It loads nothing and asks nothing. */
+  capableModel(): Promise<TutorModel | null>;
   /** What we know about a model from our tests, for the line under it. Also for the mark of a kept note. */
   infoOf(asked: { family: string; cls: ModelClass; move: TutorMove; lang: Lang }): InfoLine;
   /** The written voice for an anchor. Always answers, on every device, with no network. May be empty for 'free'. */
@@ -293,6 +326,10 @@ export interface Tutor {
   moreExamples(anchor: Extract<TutorAnchor, { kind: 'word' | 'sentence' }>, asked: { phrase: string; signal?: AbortSignal }): Promise<TutorAnswer<SentenceNote[]>>;
   /** A second translation beside the one of the engine. It never replaces it. 'isSame': the model found the same words. */
   secondTranslation(request: SecondRequest): Promise<TutorAnswer<{ text: string; isSame: boolean }>>;
+  /** Verify the shown translation(s) against the source using the capable model. */
+  checkTranslation(request: CheckTranslationRequest): Promise<TutorAnswer<CheckTranslationResult>>;
+  /** Expand a word or phrase in the studied language with related items and examples. */
+  exploreEntry(request: ExploreEntryRequest): Promise<TutorAnswer<ExploreEntryResult>>;
   /** "Could mine be right too?" The value is a note for the learner. The verdict of the checker stands. */
   secondLook(anchor: Extract<TutorAnchor, { kind: 'miss' }>, signal?: AbortSignal): Promise<TutorAnswer<{ couldBeRight: boolean; note: string }>>;
   /**

@@ -11,6 +11,8 @@ import type { SentenceNote, TalkLine } from '#app/lib/ai/contracts';
 import type { AiProblem } from '#app/lib/ai/model/port';
 import type { GuardName, InfoLine, ModelClass } from '#app/lib/ai/tutor/ask-table';
 import type {
+  CheckTranslationResult,
+  ExploreEntryResult,
   ModelMark,
   Suggestion,
   TalkTurn,
@@ -65,6 +67,8 @@ export interface FakeTalk {
 export interface FakeTutorState {
   /** null: no model is set. The model moves then answer 'no-model', and no talk opens. */
   model: TutorModel | null;
+  /** Optional override for capableModel(); falls back to `model` when left out. */
+  capableModel?: TutorModel | null;
   written: readonly TutorBlock[];
   ask: TutorAnswer<string>;
   /** Sentences that reach `onSentence`. Left out: those of the value of an 'ok' answer, and none for the others. */
@@ -73,6 +77,8 @@ export interface FakeTutorState {
   sentenceParts: TutorAnswer<SentenceNote[]>;
   moreExamples: TutorAnswer<SentenceNote[]>;
   secondTranslation: TutorAnswer<{ text: string; isSame: boolean }>;
+  checkTranslation: TutorAnswer<CheckTranslationResult>;
+  exploreEntry: TutorAnswer<ExploreEntryResult>;
   talk: FakeTalk;
   week: WeekLesson | null;
   courseWish: Awaited<ReturnType<Tutor['courseWish']>>;
@@ -103,6 +109,20 @@ const DEFAULTS: FakeTutorState = {
   sentenceParts: fakeOk<SentenceNote[]>([{ kind: 'part', words: ['Eve'], text: 'home' }]),
   moreExamples: fakeOk<SentenceNote[]>([{ kind: 'example', words: ['ev'], text: 'Ev büyük.' }]),
   secondTranslation: fakeOk({ text: 'I am going home.', isSame: false }),
+  checkTranslation: fakeOk<CheckTranslationResult>({
+    verdict: 'good',
+    best: 'ev',
+    alternatives: [],
+    note: 'Accurate everyday translation.',
+    example: { target: 'Ev büyük.', gloss: 'The house is big.' },
+  }),
+  exploreEntry: fakeOk<ExploreEntryResult>({
+    headword: 'ev',
+    summary: 'A house or home in everyday Turkish.',
+    related: [{ term: 'ev sahibi', gloss: 'host or landlord', kind: 'compound', note: null }],
+    examples: [{ target: 'Eve gidiyorum.', gloss: 'I am going home.' }],
+    watchOut: null,
+  }),
   week: null,
   courseWish: null,
   info: { standing: 'untested', family: FAKE_TUTOR_MODEL.family, lang: 'tr', samples: null, wrong: null, misfit: null, readBy: null },
@@ -138,6 +158,8 @@ export function createFakeTutor(start: Partial<FakeTutorState> = {}): FakeTutor 
   let state: FakeTutorState = { ...DEFAULTS, ...start };
   const calls: FakeTutorCall[] = [];
   const answerOf = <Value>(answer: TutorAnswer<Value>): TutorAnswer<Value> => (state.model === null ? fakeNoModel() : answer);
+  const capableOf = (): TutorModel | null => (state.capableModel === undefined ? state.model : state.capableModel);
+  const capableAnswerOf = <Value>(answer: TutorAnswer<Value>): TutorAnswer<Value> => (capableOf() === null ? fakeNoModel() : answer);
 
   return {
     calls,
@@ -147,6 +169,10 @@ export function createFakeTutor(start: Partial<FakeTutorState> = {}): FakeTutor 
     async model() {
       calls.push({ name: 'model' });
       return state.model;
+    },
+    async capableModel() {
+      calls.push({ name: 'capableModel' });
+      return capableOf();
     },
     infoOf({ family, lang }) {
       return { ...state.info, family, lang };
@@ -174,6 +200,14 @@ export function createFakeTutor(start: Partial<FakeTutorState> = {}): FakeTutor 
     async secondTranslation({ text }) {
       calls.push({ name: 'secondTranslation', question: text });
       return answerOf(state.secondTranslation);
+    },
+    async checkTranslation({ source }) {
+      calls.push({ name: 'checkTranslation', question: source });
+      return capableAnswerOf(state.checkTranslation);
+    },
+    async exploreEntry({ source }) {
+      calls.push({ name: 'exploreEntry', question: source });
+      return capableAnswerOf(state.exploreEntry);
     },
     async secondLook(anchor) {
       calls.push({ name: 'secondLook', anchor });

@@ -1,6 +1,6 @@
 /** Which model the tutor has on this device. It reads values and the list of the port, and asks no model. */
 import { modelName } from '#app/lib/ai/model/names';
-import type { Connection, ModelPort } from '#app/lib/ai/model/port';
+import type { Connection, ModelPort, Role } from '#app/lib/ai/model/port';
 import { rowOf } from '#app/lib/ai/tutor/ask-table';
 import type { TutorModel } from '#app/lib/ai/tutor/contracts';
 import type { Kv } from '#app/lib/store/ports';
@@ -52,8 +52,8 @@ export function whomOf({ place, provider, baseUrl, label }: Connection, model: s
   return { name: PROVIDER_NAMES[provider], maker: maker ?? null };
 }
 
-export async function readTutorModel({ kv, port }: TutorModelDeps): Promise<TutorModel | null> {
-  const ref = (await kv.get('aiRoles'))?.tutor ?? null;
+async function readRoleModel({ kv, port }: TutorModelDeps, role: Role): Promise<TutorModel | null> {
+  const ref = (await kv.get('aiRoles'))?.[role] ?? null;
   if (ref === null) return null;
   const connection = (await kv.get('aiConnections'))?.find(({ id }) => id === ref.connectionId);
   if (connection === undefined) return null;
@@ -63,4 +63,18 @@ export async function readTutorModel({ kv, port }: TutorModelDeps): Promise<Tuto
   const row = rowOf(ref.model, place);
   const chosen = (await kv.get('aiClass'))?.[ref.connectionId + ' ' + ref.model];
   return { ref, provider, place, ...whomOf(connection, ref.model), label: modelName({ ref, place, info }), cls: chosen ?? row.cls, family: row.family };
+}
+
+export async function readTutorModel(deps: TutorModelDeps): Promise<TutorModel | null> {
+  return readRoleModel(deps, 'tutor');
+}
+
+const CAPABLE_ROLES: readonly Role[] = ['advanced', 'tutor', 'fast'];
+
+export async function readCapableModel(deps: TutorModelDeps): Promise<TutorModel | null> {
+  for (const role of CAPABLE_ROLES) {
+    const model = await readRoleModel(deps, role);
+    if (model !== null) return model;
+  }
+  return null;
 }
