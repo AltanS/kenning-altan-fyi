@@ -17,19 +17,21 @@ function frameText(place: string) {
   return <FrameText place={place} />;
 }
 
-/** The parts of Practice, open as the sidebar has them, so the places under them do not move. */
-function PracticeParts() {
+/** First-level Practice rows in the static frame, matching the real sidebar so nothing shifts on hydration. */
+function PracticeGroupFrame() {
   return (
-    <div className="mx-3.5 flex translate-x-px flex-col gap-1 border-l border-sidebar-border px-2.5 py-0.5">
-      {practiceSubItems.map(({ id, labelKey, icon: Icon }) => (
-        <span
-          key={id}
-          className="flex h-8 -translate-x-px items-center gap-2 px-2 text-sm text-muted-foreground pointer-coarse:h-11"
-        >
-          <Icon className="size-4 shrink-0" />
-          <FrameText place={labelKey.replace(':', '.')} />
-        </span>
-      ))}
+    <div className="p-2">
+      <span className="flex h-8 items-center px-2 text-xs font-medium text-sidebar-foreground/70">
+        <FrameText place="common.nav.practice" />
+      </span>
+      <div className="flex flex-col gap-1">
+        {practiceSubItems.map(({ id, labelKey, icon: Icon }) => (
+          <span key={id} className="flex h-9 items-center gap-2 p-2 text-sm pointer-coarse:h-11">
+            <Icon className="size-4 shrink-0" />
+            <FrameText place={labelKey.replace(':', '.')} />
+          </span>
+        ))}
+      </div>
     </div>
   );
 }
@@ -63,17 +65,17 @@ export function AppFrame() {
             <FrameText place="common.nav.groupLabel" />
           </span>
           <div className="flex flex-col gap-1">
-            {primaryNavigationItems.map((item) => (
-              <div key={item.to}>
-                <span className="flex h-9 items-center gap-2 p-2 text-sm pointer-coarse:h-11">
+            {primaryNavigationItems
+              .filter((item) => item.tab !== 'practice')
+              .map((item) => (
+                <span key={item.to} className="flex h-9 items-center gap-2 p-2 text-sm pointer-coarse:h-11">
                   <item.icon className="size-4 shrink-0" />
                   <FrameText place={`common.${item.labelKey}`} />
                 </span>
-                {item.tab === 'practice' && <PracticeParts />}
-              </div>
-            ))}
+              ))}
           </div>
         </div>
+        <PracticeGroupFrame />
       </div>
       <div className="flex min-w-0 flex-1 flex-col bg-background">
         <div className="flex min-h-14 shrink-0 items-center gap-2.5 border-b border-brand-ink/20 bg-card px-4 md:min-h-16">

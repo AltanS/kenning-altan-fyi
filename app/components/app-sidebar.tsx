@@ -2,7 +2,6 @@ import * as React from 'react';
 import {
   BookOpen,
   CalendarCheck,
-  ChevronRight,
   Download,
   GraduationCap,
   Languages,
@@ -34,12 +33,8 @@ import {
   SidebarGroupLabel,
   SidebarHeader,
   SidebarMenu,
-  SidebarMenuAction,
   SidebarMenuButton,
   SidebarMenuItem,
-  SidebarMenuSub,
-  SidebarMenuSubButton,
-  SidebarMenuSubItem,
   SidebarRail,
   SidebarSeparator,
   useSidebar,
@@ -267,10 +262,10 @@ const TOUCH_ROW =
   'pointer-coarse:h-11 pointer-coarse:group-data-[collapsible=icon]:size-11! pointer-coarse:group-data-[collapsible=icon]:p-3.5!';
 const TOUCH_GROUP = 'pointer-coarse:group-data-[collapsible=icon]:px-px';
 
-/** The active row is a card on the paper of the sidebar. A ring, and no border, so its icon stays in the middle of the rail. */
+/** The active row wears the colour of the learned language. A ring, and no border, so its icon stays centered in the collapsed rail. */
 const ROW = cn(
   TOUCH_ROW,
-  'h-9 data-[active=true]:font-semibold data-[active=true]:shadow-xs data-[active=true]:ring-1 data-[active=true]:ring-sidebar-border data-[active=true]:focus-visible:ring-2 data-[active=true]:focus-visible:ring-sidebar-ring',
+  'h-9 data-[active=true]:bg-target-subtle data-[active=true]:font-semibold data-[active=true]:text-target data-[active=true]:shadow-xs data-[active=true]:ring-1 data-[active=true]:ring-target-border data-[active=true]:focus-visible:ring-2 data-[active=true]:focus-visible:ring-sidebar-ring [&[data-active=true]>svg]:text-target',
 );
 
 /** What is learned now, under the name of the app. The collapsed rail has room for its code only. */
@@ -290,87 +285,49 @@ function LearningNow() {
   );
 }
 
-/** One sidebar row, shared by the primary group and the footer group. */
+/** One sidebar row, shared by the primary groups and the footer group. */
 function NavigationRow({ item, isActive }: { item: NavigationItem; isActive: boolean }) {
   const { t } = useTranslation();
+  const label = t(item.labelKey);
 
   return (
     <SidebarMenuItem>
       <SidebarMenuButton asChild isActive={isActive} className={ROW}>
-        <Link to={item.to}>
+        <Link to={item.to} title={label} aria-current={isActive ? 'page' : undefined}>
           <item.icon />
-          <span>{t(item.labelKey)}</span>
+          <span>{label}</span>
         </Link>
       </SidebarMenuButton>
     </SidebarMenuItem>
   );
 }
 
-/** A nested row. The open part wears the colour of the learned language, as the bar on the page does. */
-const SUB_ROW = cn(
-  'h-8 text-muted-foreground pointer-coarse:h-11 [&>svg]:text-current',
-  'data-[active=true]:bg-target-subtle data-[active=true]:font-semibold data-[active=true]:text-target data-[active=true]:ring-1 data-[active=true]:ring-target-border data-[active=true]:focus-visible:ring-2 data-[active=true]:focus-visible:ring-sidebar-ring',
-);
-
-/**
- * Practice with its four parts under it, open until somebody closes it.
- *
- * ONE ROW IS LIT. While the parts are on screen the open one is, and Practice itself is only a little bolder. Closed,
- * or in the collapsed rail, nobody sees the parts, and Practice is lit like every other place.
- */
-function PracticeRows({ item }: { item: NavigationItem }) {
+/** First-level Practice destinations: Today, Grammar, Vocabulary, and Talk & Courses. */
+function PracticeGroup() {
   const { t } = useTranslation();
-  const { state } = useSidebar();
   const { pathname, search } = useLocation();
-  const [isOpen, setIsOpen] = React.useState(true);
-  const partsId = React.useId();
   const section = activePracticeSection(pathname, search);
-  const showsParts = isOpen && state === 'expanded';
 
   return (
-    <SidebarMenuItem>
-      <SidebarMenuButton
-        asChild
-        isActive={section !== null && !showsParts}
-        className={cn(
-          ROW,
-          'pointer-coarse:group-has-data-[sidebar=menu-action]/menu-item:pr-11',
-          section !== null && 'font-medium',
-        )}
-      >
-        <Link to={item.to}>
-          <item.icon />
-          <span>{t(item.labelKey)}</span>
-        </Link>
-      </SidebarMenuButton>
-      <SidebarMenuAction
-        type="button"
-        aria-label={t('practice:section.label')}
-        aria-expanded={isOpen}
-        aria-controls={isOpen ? partsId : undefined}
-        onClick={() => setIsOpen(!isOpen)}
-        className="w-7 peer-data-[size=default]/menu-button:top-1 pointer-coarse:right-0 pointer-coarse:w-11 pointer-coarse:peer-data-[size=default]/menu-button:top-0"
-      >
-        <ChevronRight
-          aria-hidden="true"
-          className={cn('transition-transform motion-reduce:transition-none', isOpen && 'rotate-90')}
-        />
-      </SidebarMenuAction>
-      {isOpen && (
-        <SidebarMenuSub id={partsId}>
-          {practiceSubItems.map(({ id, labelKey, to, icon: Icon }) => (
-            <SidebarMenuSubItem key={id}>
-              <SidebarMenuSubButton asChild isActive={id === section} className={SUB_ROW}>
-                <Link to={to} aria-current={id === section ? 'page' : undefined}>
+    <SidebarGroup className={TOUCH_GROUP}>
+      <SidebarGroupLabel>{t('nav.practice')}</SidebarGroupLabel>
+      <SidebarMenu>
+        {practiceSubItems.map(({ id, labelKey, to, icon: Icon }) => {
+          const isActive = id === section;
+          const label = t(labelKey);
+          return (
+            <SidebarMenuItem key={id}>
+              <SidebarMenuButton asChild isActive={isActive} className={ROW}>
+                <Link to={to} title={label} aria-current={isActive ? 'page' : undefined}>
                   <Icon aria-hidden="true" />
-                  <span>{t(labelKey)}</span>
+                  <span>{label}</span>
                 </Link>
-              </SidebarMenuSubButton>
-            </SidebarMenuSubItem>
-          ))}
-        </SidebarMenuSub>
-      )}
-    </SidebarMenuItem>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          );
+        })}
+      </SidebarMenu>
+    </SidebarGroup>
   );
 }
 
@@ -428,13 +385,14 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
         <SidebarGroup className={TOUCH_GROUP}>
           <SidebarGroupLabel>{t('nav.groupLabel')}</SidebarGroupLabel>
           <SidebarMenu>
-            {primaryNavigationItems.map((item) =>
-              item.tab === 'practice' ?
-                <PracticeRows key={item.to} item={item} />
-              : <NavigationRow key={item.to} item={item} isActive={activeHref === item.to} />,
-            )}
+            {primaryNavigationItems
+              .filter((item) => item.tab !== 'practice')
+              .map((item) => (
+                <NavigationRow key={item.to} item={item} isActive={activeHref === item.to} />
+              ))}
           </SidebarMenu>
         </SidebarGroup>
+        <PracticeGroup />
       </SidebarContent>
       {/* Settings and Account are things you set once, not places you go every
           day, so they sit below a rule rather than as two more equal rows. */}

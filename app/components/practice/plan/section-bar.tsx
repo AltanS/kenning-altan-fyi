@@ -9,7 +9,7 @@ import type { SectionId } from './sections';
 export function SectionBar({ current }: { current: SectionId }) {
   const { t } = useTranslation('practice');
   return (
-    <nav aria-label={t('section.label')} className="mb-4 lg:mb-6">
+    <nav aria-label={t('section.label')} className="mb-4 md:hidden">
       <ul className="grid grid-cols-2 gap-2 lg:grid-cols-4 lg:gap-3">
         {practiceSubItems.map(({ id, labelKey, to, icon: Icon }) => {
           const isCurrent = id === current;

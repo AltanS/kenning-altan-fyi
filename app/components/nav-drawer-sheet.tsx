@@ -1,4 +1,4 @@
-import { Fragment, type RefObject } from 'react';
+import type { RefObject } from 'react';
 import { useLocation } from 'react-router';
 import { useTranslation } from 'react-i18next';
 
@@ -22,12 +22,12 @@ import {
 import { Separator } from './ui/separator';
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from './ui/sheet';
 
-/** One drawer row's classes. Active rows carry the brand the same way the sidebar's do. */
+/** One drawer row's classes. Active rows wear the colour of the learned language, matching the desktop sidebar. */
 function drawerItemClasses(isActive: boolean): string {
   return cn(
     'flex min-h-11 items-center gap-3 rounded-lg border px-3 text-sm outline-none transition-colors focus-visible:ring-[3px] focus-visible:ring-ring/50 [&_svg]:size-4.5 [&_svg]:shrink-0',
     isActive ?
-      'bg-card font-semibold text-foreground shadow-xs'
+      'border-target-border bg-target-subtle font-semibold text-target shadow-xs [&_svg]:text-target'
     : 'border-transparent font-medium text-foreground hover:bg-card [&_svg]:text-muted-foreground',
   );
 }
@@ -57,29 +57,29 @@ function DrawerRow({
   );
 }
 
-/** The four parts of Practice, always open here: the drawer has the room, and one tap less leads to each of them. */
+/** First-level Practice rows inside the mobile drawer, matching the desktop sidebar groups. */
 function PracticeDrawerRows({ section, onNavigate }: { section: SectionId | null; onNavigate: () => void }) {
   const { t } = useTranslation();
 
   return (
-    <ul className="ml-5 flex flex-col gap-1 border-l pl-2">
-      {practiceSubItems.map(({ id, labelKey, to, icon: Icon }) => (
-        <li key={id}>
+    <>
+      <p className="mt-3 px-3 pb-1 text-xs font-medium text-muted-foreground">{t('nav.practice')}</p>
+      {practiceSubItems.map(({ id, labelKey, to, icon: Icon }) => {
+        const isActive = id === section;
+        return (
           <Link
+            key={id}
             to={to}
             onClick={onNavigate}
-            aria-current={id === section ? 'page' : undefined}
-            className={cn(
-              drawerItemClasses(false),
-              id === section && 'border-target-border bg-target-subtle font-semibold text-target hover:bg-target-subtle [&_svg]:text-target',
-            )}
+            aria-current={isActive ? 'page' : undefined}
+            className={drawerItemClasses(isActive)}
           >
             <Icon aria-hidden="true" />
             <span>{t(labelKey)}</span>
           </Link>
-        </li>
-      ))}
-    </ul>
+        );
+      })}
+    </>
   );
 }
 
@@ -155,17 +155,12 @@ export function NavDrawerSheet({ isOpen, onOpenChange, opener }: NavDrawerSheetP
           <LearningLangSwitcher />
         </div>
         <nav aria-label={t('nav.groupLabel')} className="flex flex-col gap-1 p-2">
-          {/* The open part of Practice is the lit row, so Practice itself stays calm. */}
-          {primaryNavigationItems.map((item) => (
-            <Fragment key={item.to}>
-              <DrawerRow
-                item={item}
-                isActive={activeHref === item.to && item.tab !== 'practice'}
-                onNavigate={close}
-              />
-              {item.tab === 'practice' && <PracticeDrawerRows section={section} onNavigate={close} />}
-            </Fragment>
-          ))}
+          {primaryNavigationItems
+            .filter((item) => item.tab !== 'practice')
+            .map((item) => (
+              <DrawerRow key={item.to} item={item} isActive={activeHref === item.to} onNavigate={close} />
+            ))}
+          <PracticeDrawerRows section={section} onNavigate={close} />
           {/* The same rule the sidebar draws: the things you set once are under it. */}
           <Separator className="my-2" />
           {footerItems.map((item) => (
